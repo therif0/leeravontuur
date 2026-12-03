@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.28.1 — Een eigen licentie
+- **Leeravontuur heeft een eigen licentie:** alle rechten voorbehouden bij Solve It Now (zie `LICENSE`). Versies tot en
+  met 0.28.0 stonden onder CC BY-NC-SA 4.0.
+- Op het titelscherm, onderaan het hoofdmenu en bij `--versie` staat nu de nieuwe licentie; het woord "gratis" is weg.
+- Voor het kind verandert er verder niets.
+
 ## 0.28.0 — De bouwstenen voor de nieuwe schermen (je ziet niets anders)
 - **Voor het kind verandert er niets** (nagekeken: elk onderwerp toont dezelfde schermen als vroeger).
 - Onder de motorkap: de vakken, de indeling van het scherm (van 80×24 tot 120×40, op een groter scherm in het midden)

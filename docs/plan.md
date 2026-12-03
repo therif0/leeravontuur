@@ -570,6 +570,8 @@ vaardigheidsbestand.
 8. De structuur laat ook **andere regio's** toe (bv. een pakket `nederland` met groep 7/8), zonder dat de app verandert.
 
 ### Gratis voor iedereen
+*Vervangen (de vader, 4/12/2026): een eigen licentie, alle rechten voorbehouden, met tijdslicenties en een demo.
+Zie [werk/licentie.md](../werk/licentie.md). Wat hieronder staat, is de oude keuze.*
 - **Startscherm en "Over":** *Leeravontuur, een gratis leerprogramma van Solve It Now. Iedereen moet kunnen leren.*
   Ook in de README en in `--versie`.
 - **Licentie: CC BY-NC-SA 4.0** (jouw keuze): gratis gebruiken, delen en aanpassen mag, met vermelding van
