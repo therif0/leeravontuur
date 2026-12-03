@@ -23,6 +23,7 @@ Afgesproken met de vader op 12/11/2026. Hier worden nieuwe functies en updates u
 Code, tests en documenten voor het kind of de ouder (CHANGELOG, testlijst, handleiding): die komen pas bij het
 bouwen, op hun gewone plaats.
 
+<<<<<<< HEAD
 ## Overzicht
 | Bestand | Status |
 |---|---|
@@ -32,3 +33,6 @@ bouwen, op hun gewone plaats.
 | [rekentaal.md](rekentaal.md) | idee, in overleg (3/12: een oefenbundel als voorbeeld; wacht op de keuzes van de vader) |
 | [schermen.md](schermen.md) | klaar voor actie (schermen 1.0, vakken zoals btop; 8 fasen) |
 | [schermen-inventaris.md](schermen-inventaris.md) | inventaris, alle vragen beantwoord (22/11, fase 0 van schermen 1.0) |
+=======
+
+>>>>>>> e6130b9 (Update werk documentation)

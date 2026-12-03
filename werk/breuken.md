@@ -1,7 +1,6 @@
 # Breuken: zoals op papier, en begrijpen in plaats van een truc
 
-**Status:** geparkeerd tot wiskunde v2 (wiskunde is bevroren, de vader 12/11/2026). Deel A en B zijn al gekozen; deel C
-is een brainstorm.
+**Status:** GO
 
 ## Waarom (12/11/2026)
 - **Een werkblad van school** (ongelijknamige breuken gelijknamig maken, dan optellen of aftrekken): 21 van de 22 juist.
@@ -68,5 +67,4 @@ honderdveld (procenten).
 - Eerst alleen kijken en verdelen (zonder punten), of meteen met vragen?
 - Balk (aanbevolen: makkelijk te verdelen en te vergelijken), taart, of allebei?
 
-## Fasen
-Nog niet: eerst wiskunde v2 en de open vragen.
+
