@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.30.0 — Nieuwe schermen (bèta): de gewone rekenvragen in vakken
+- **Zonder `LEERAVONTUUR_BETA=1` verandert er niets.**
+- Met de bèta krijgen ook de gewone rekenvragen (Getallen, Hoofdrekenen, Breuken en procenten, Formules,
+  Tijd, geld en snelheid) de nieuwe schermen: de vraag op een band, het **klad als kolom** (waar er klad is), het vak
+  **Tip** ("Tip 2 van 3 ●●○"), de spiekbrief open waar er plaats is, het maatje en de reeks bovenaan.
+- **Na een fout:** jouw klad (✔ ✘ ! per regel) met daaronder **Zo kan het**, en de uitleg in **Wat ging er mis?**.
+- **F3 = Rustig:** alleen de vraag en het klad. F1 geeft toch een tip. Leeravontuur onthoudt de keuze per kind.
+- Een vraag met een tekening (getallenlijn, breukbalk, klok …) en Eenheden omzetten blijven nog op het oude scherm.
+- Hersteld in de bèta: vrij oefenen bij Cijferen liep vast, en de spiekbrief knipte soms een letter af.
+
 ## 0.29.2 — Een nieuwe slogan; geen macOS meer
 - **Nieuwe slogan** op het titelscherm, onderaan het hoofdmenu en in de README: **Jij en de leerstof.** Elke oefening
   een stap verder in je avontuur, zonder afleiding.

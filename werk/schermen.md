@@ -239,12 +239,31 @@ niet netjes op te lossen is, en bij elke **schets** (★).
    - Kern: de regels met rollen voor Reeks, Vandaag, Herhaalbak, fris houden, laatst geoefend.
    - Tests: elk object en elk model past in zijn vak op elke grootte; klikken in tests via de zone van een actie, niet
      via (y, x).
-3. **De Oefenaar met gewone vragen** (Hoofdrekenen, Breuken en procenten, Meten met Eenheden, Tijd/geld/snelheid,
-   Getallen zonder model):
+3. ✔ **De Oefenaar met gewone vragen** (0.30.0, branch `schermen-3-oefenaar`; Hoofdrekenen, Breuken en procenten,
+   Meten, Tijd/geld/snelheid, Getallen zonder model):
    - Vraag (band), Klad-kolom (alleen waar er klad is), Tip ("Tip 1 van n"), Maatje, Reeks bovenaan, spiekbrief open
      waar er plaats is; vrij oefenen, examen, tweede kans.
    - Na een fout: jouw klad, "Zo kan het" (waar de kern het heeft), "Wat ging er mis?".
    - **Rustig (F3)**, onthouden per kind (als dat een migratie vraagt: stoppen).
+   - Gebouwd (3/12):
+     - Alleen een vraag met een **gewoon antwoordvak** (`beta.gewoon`): een vraag met een model, de getallenlijn of het
+       klokje blijft op het gewone scherm tot fase 4 (in één reeks kunnen dus beide schermen voorkomen).
+     - **Afwijking:** *Meten › Eenheden omzetten* gebruikt de eenhedentabel, een invoer-object met een eigen scherm;
+       het schuift mee naar fase 4. In Meten krijgt nu alleen *Formules* de nieuwe schermen.
+     - Vraag: de vraag op de band, het antwoordvak erachter als het past (anders eronder), daaronder de melding en
+       de hint; na het nakijken de uitslag (✔ / ✘). De rand: "F3 rustig" (klikbaar).
+     - Klad: een kolom met Tab in de rand; de meldingen van het klad en "Rekenregel + Enter …" staan onderaan in het
+       klad, niet meer onder de vraag. Een lange regel eindigt op … (het einde van de typregel blijft zichtbaar).
+     - Tip: vóór F1 "F1 = tip 1 van n"; daarna "Tip 2 van 3 ●●○" in de rand en de tip; de onderrand zegt wat F1 nu
+       doet (volgende, spiekbrief). Na de laatste tip: staat de spiekbrief open, dan springt ze naar het stuk van
+       de vraag (▸); anders opent F1 ze over het hele scherm, zoals altijd.
+     - Na een fout: "Jouw klad" (✔ ✘ ! per regel, met het nummer) en daaronder "Zo kan het" in de klad-kolom; "Wat
+       ging er mis?" onder de vraag.
+     - Examen: geen Tip, geen spiekbrief, geen tweede kans; "Je antwoord is bewaard."; de vraag krijgt de vrije plaats.
+     - Rustig: `Instellingen.rustig` (in de JSON van het kind, **geen migratie**). Alleen Vraag en Klad (geen reeks,
+       geen maatje, geen spiekbrief); F1 toont de tip tot de volgende toets; na het nakijken staat de uitleg er wel.
+     - Hersteld in de beta van fase 2: vrij oefenen liep vast op de regel Reeks (Cijferen › vrij), en de spiekbrief
+       knipte de laatste letter van een lange regel af.
 4. **Modellen en invoer-objecten:** getallenlijn (en aanduiden met zoom), breukbalk, cm²-veld, schatkaart, klok
    (wijzers, digitaal klokje, klokvenster), groepjes, strook, figuur, hoek: volle breedte links. Cijferen (rooster,
    staartdeling) op de nieuwe bouwstenen.
