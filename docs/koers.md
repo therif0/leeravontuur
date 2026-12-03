@@ -6,8 +6,8 @@ Eén pagina om altijd in de juiste richting te werken. De details staan in [plan
 ## Het doel
 **Twee doelen, even zwaar, om beurten:**
 - 🧒 **de zoon:** wat hij dit schooljaar nodig heeft, en dat hij niet vergeet wat hij al kan;
-- 🌍 **het product:** een gratis leerprogramma dat ook andere Vlaamse kinderen kunnen gebruiken (Taal, Frans,
-  coach, publicatie).
+- 🌍 **het product:** een leerprogramma dat ook andere Vlaamse kinderen, scholen en coaches kunnen gebruiken (Taal,
+  Frans, coach, licenties: `werk/licentie.md`).
 
 Elke periode hieronder dient vooral één van de twee. Zo krijgt elk doel zijn beurt.
 

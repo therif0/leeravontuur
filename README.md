@@ -1,6 +1,6 @@
 # Leeravontuur
 
-**Een gratis leerprogramma van Solve It Now. Iedereen moet kunnen leren.**
+**Een leerprogramma van Solve It Now. Iedereen moet kunnen leren.**
 
 Leeravontuur is een leerprogramma in de terminal voor kinderen in Vlaanderen. Het werkt op Windows, macOS en Linux,
 is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit tot rekenen, taal en Frans
@@ -254,5 +254,5 @@ antwoordtijd). Er worden geen gegevens verstuurd: alles blijft op de computer.
 - Tests: `python3 -m unittest discover -s tests`. Ze draaien ook automatisch op Windows, macOS en Linux (GitHub Actions).
 
 ## Licentie
-[CC BY-NC-SA 4.0](LICENSE): gratis gebruiken, delen en aanpassen, met vermelding van Solve It Now,
-niet commercieel, en aanpassingen onder dezelfde licentie.
+Alle rechten voorbehouden ([LICENSE](LICENSE)): gebruiken, kopiëren, verspreiden of aanpassen mag alleen met een
+schriftelijke licentie van Solve It Now. Versies tot en met 0.28.0 stonden onder CC BY-NC-SA 4.0.

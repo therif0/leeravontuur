@@ -55,7 +55,7 @@ Deze doen één ding in de terminal en starten het programma niet:
 
 | Argument | Wat je ziet |
 |---|---|
-| `--versie` | bv. `Leeravontuur 0.15.0 · een gratis leerprogramma van Solve It Now · CC BY-NC-SA 4.0` |
+| `--versie` | bv. `Leeravontuur 0.28.1 · een leerprogramma van Solve It Now · alle rechten voorbehouden` |
 | `--test` | Alle automatische tests lopen (een paar honderd); op het einde `OK` of wat er misliep. |
 | `--fouten` | De laatste 3 meldingen uit het foutenlogboek, en waar het bestand staat. Zie [Problemen oplossen](problemen-oplossen.md#het-foutenlogboek). |
 | `--wachtwoord-vergeten` | Vraagt `JA` en wist dan het ouderwachtwoord (de gegevens blijven). |

@@ -14,7 +14,7 @@ from . import LICENTIE, MAKER, MOTTO, NAAM, VERSIE  # noqa: E402
 def maak_parser():
     p = argparse.ArgumentParser(
         prog="leeravontuur.py",
-        description=f"{NAAM}: een gratis leerprogramma van {MAKER}. {MOTTO}.")
+        description=f"{NAAM}: een leerprogramma van {MAKER}. {MOTTO}.")
     p.add_argument("--kleurenblind", nargs="?", const="rood-groen", choices=["rood-groen", "blauw-geel"],
                    help="kleuren voor kleurenblindheid (standaard: rood-groen)")
     p.add_argument("--contrast", action="store_true", help="hoog contrast (zwart-wit)")
@@ -56,7 +56,7 @@ def snelkoppeling():
     bestand = map_ / "leeravontuur.desktop"
     bestand.write_text(
         "[Desktop Entry]\nType=Application\nName=Leeravontuur\n"
-        f"Comment=Gratis leerprogramma van {MAKER}\n"
+        f"Comment=Leerprogramma van {MAKER}\n"
         f"Exec={exec_regel}\nTerminal={terminal}\nIcon=accessories-calculator\n"
         "Categories=Education;\n", encoding="utf-8")
     print(f"Snelkoppeling gemaakt: {bestand}")
@@ -108,7 +108,7 @@ def draai_tests():
 def main(argv=None):
     args = lees_argumenten(sys.argv[1:] if argv is None else argv)
     if args.versie:
-        print(f"{NAAM} {VERSIE} · een gratis leerprogramma van {MAKER} · {LICENTIE}")
+        print(f"{NAAM} {VERSIE} · een leerprogramma van {MAKER} · {LICENTIE}")
         return 0
     if args.test:
         return draai_tests()
@@ -195,7 +195,7 @@ def main(argv=None):
         print(f"De fout staat in {foutlog.pad()} (bekijk ze met --fouten).")
     if opslag.probleem:
         print(opslag.probleem)
-    print(f"{NAAM} · een gratis leerprogramma van {MAKER}")
+    print(f"{NAAM} · een leerprogramma van {MAKER}")
     return 1 if mislukt is not None else 0
 
 

@@ -188,7 +188,7 @@ class App:
                 ("", ""),
                 ("rekenen · taal · Frans", "info"),
                 ("", ""),
-                (f"Een gratis leerprogramma van {MAKER}", "bold"),
+                (f"Een leerprogramma van {MAKER}", "bold"),
                 (MOTTO, "dim"),
                 ("", ""),
                 ("Druk op een toets om te beginnen", "goed"),
@@ -200,7 +200,7 @@ class App:
                 s.put(y + i, x + 1 + (breedte - 2 - len(tekst)) // 2, tekst, rol)
                 s.put(y + i, x + breedte - 1, "│", "accent2")
             s.put(y + len(regels) + 1, x, "└" + "─" * (breedte - 2) + "┘", "accent2")
-            s.put(y + len(regels) + 3, x, f"versie {VERSIE} · {LICENTIE}", "dim")
+            s.put(y + len(regels) + 3, x, f"versie {VERSIE} · {MAKER} · {LICENTIE}", "dim")
             s.zones.voeg(1, 0, h - 2, w, 10)
             k = s.toets()
             if k == curses.KEY_RESIZE:
@@ -243,7 +243,7 @@ class App:
                 keuzes.append(("Stoppen", "terug naar het beginscherm", None))
                 k = self.s.menu([HOOFD], f"Hallo{' ' + naam if naam else ''}! Wat wil je doen?",
                                 [(label, uitleg) for label, uitleg, _ in keuzes], info=info,
-                                onder=f"{MAKER} · gratis · {MOTTO.lower()}", extra=self.teken_avatar_menu,
+                                onder=f"{MAKER} · {MOTTO.lower()}", extra=self.teken_avatar_menu,
                                 uitleg_tot=self.avatar_links(), koppen=koppen, grijs=grijs, esc="stoppen")
                 if k is None or keuzes[k][2] is None:  # Esc of Stoppen: naar het titelscherm
                     if stopslot.heeft_slot(self.opslag, self.kind.id) and not self.slotscherm():

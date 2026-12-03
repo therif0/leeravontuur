@@ -1,0 +1,47 @@
+# Licenties: een eigen licentie, tijdslicenties en een demo
+
+**Status:** in uitvoering (4/12/2026, "actie" van de vader). A gebouwd in 0.28.1 (de teksten); B (0.29.0) en C
+(0.29.1) worden gebouwd, **uitgeschakeld** tot de vader ze aanzet. **Geen juridisch advies:** de licentietekst komt
+van de jurist.
+
+## Wat de jurist zegt (de vader, 4/12)
+Niemand downloadde de code (volgens de tellers van GitHub kwamen alleen crawlers en de vader op de pagina), dus de
+vader mag de licentie vrij veranderen.
+
+## Gekozen (de vader, 4/12)
+- **Een eigen licentie:** alle rechten voorbehouden bij Solve It Now. Voorlopige tekst in `LICENSE` tot die van de
+  jurist er is. Versies tot en met 0.28.0 stonden onder CC BY-NC-SA 4.0.
+- **"Gratis" weg** uit het programma en de documenten (behalve in de winkel, waar "gratis" de items zijn die elk kind
+  heeft: een bewaarde sleutel).
+- **Tijdslicenties:** elke klant krijgt een eigen licentiesleutel met een einddatum. Zonder geldige sleutel start een
+  **demo**.
+- **De demo:** één kind en een paar onderwerpen (het eerste domein van Wiskunde en Zinsontleding in Taal); het
+  ouderdeel en de export op slot, behalve het scherm om een licentie in te voeren. Bewaarde antwoorden gaan nooit weg.
+- **De geheime sleutel staat alleen op de computer van de vader.** Het programma bevat alleen de publieke sleutel.
+- **Alles uitgeschakeld** tot de vader het aanzet. De repo privé zetten doet de vader in de instellingen van GitHub.
+
+## Hoe het werkt
+| Onderdeel | Hoe |
+|---|---|
+| Licentiesleutel | een tekst die de ouder plakt: `LA1-` + base32 van (JSON met klant, editie, begin, einde, max. kinderen) + de handtekening |
+| Handtekening | **Ed25519** (RFC 8032), in zuiver Python (`kern/ed25519.py`, alleen de standaardbibliotheek). Met de publieke sleutel kan je controleren, niet zelf sleutels maken |
+| Controle | `kern/licentie.py` (geen curses): geldig, vervalst, verlopen, onleesbaar; de tijd via `kern/klok.py`; de laatst geziene datum blijft bewaard (wie de klok terugzet, wint niets). Nooit een crash |
+| De schakelaar | `kern/licentie.ACTIEF = False`: uit = alles open zoals nu. `LEERAVONTUUR_LICENTIE=1` zet hem aan om te testen |
+| Bewaren | via `kern/opslag.py` (`algemeen`): geen migratie |
+| Sleutels maken | `tools/licentie_maken.py`, alleen voor de vader: leest de geheime sleutel uit een bestand buiten de repo (bv. `~/.leeravontuur/geheim.key`); `--nieuw` maakt één keer een sleutelpaar en toont de publieke sleutel voor de code |
+| De demo | uit het leerplan (`demo=True` op een domein), de rest grijs met "In de volledige versie"; de controle alleen in de menu's en bij het starten, nooit midden in een oefening |
+| Ouders › Licentie | een sleutel plakken, van wie en tot wanneer; 30 dagen voor het einde een melding voor de ouder |
+
+## Veiligheid
+- De geheime sleutel komt nooit in de repo, een chat of een pull request (`.gitignore`: `*.key`).
+- Een controle in een Python-programma kan iemand met de code omzeilen. Daarom later gebouwde versies (Nuitka) en een
+  private repo; het contract blijft de echte bescherming.
+
+## Fasen
+- ✔ **A · 0.28.1** de teksten (`LICENSE`, `LICENTIE`, titelscherm, `--versie`, README, CLAUDE.md, koers, handleiding).
+- **B · 0.29.0** `kern/ed25519.py`, `kern/licentie.py`, `tools/licentie_maken.py`, tests. Uitgeschakeld.
+- **C · 0.29.1** de demo en Ouders › Licentie, `--licentie BESTAND`. Uitgeschakeld.
+- **Later:** gebouwde versies per systeem (Nuitka); de schakelaar aanzetten (de vader).
+
+**Niet aangepast:** de schermafdrukken van de handleiding (ze tonen nog 0.19 met "gratis" en de oude licentie); ze
+worden in het handleidingproject opnieuw gemaakt.
