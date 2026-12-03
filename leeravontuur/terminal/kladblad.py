@@ -5,12 +5,19 @@ een regel meteen na (✔ klopt, ✘ rekenfout, · niets na te kijken) met een me
 Backspace op een lege regel haalt de vorige terug; een klik op een regel ook. Het nakijken zit in kern/klad.py.
 """
 
+import textwrap
+
 from ..kern.klad import lees_regel
 from .scherm import BACKSPACE, ENTER
 
 KLAD_TEKENS = set("0123456789,.+-−*xX×:/()=%€? ") | set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ²³")
 LEEG = "typ hier je rekenregels: 3 x 4 = 12"
 LEEG_ENTER = "leeg"  # Enter op een lege regel: het scherm gaat verder (bv. naar het antwoord)
+
+
+def kort(tekst, breed):
+    """Een regel die niet past, eindigt op … (het klad is in een smalle kolom soms smaller dan de regel)."""
+    return tekst if len(tekst) <= breed else tekst[:max(0, breed - 1)] + "…"
 
 
 class Kladblad:
@@ -34,18 +41,22 @@ class Kladblad:
         zicht = self.regels[-(hoogte - 1):] if hoogte > 1 and len(self.regels) >= hoogte else self.regels
         eerste_nr = len(self.regels) - len(zicht)
         for i, (tekst, regel) in enumerate(zicht):
-            s.put(y + i, x, (regel.netjes or tekst)[:breed - 4], "")
+            s.put(y + i, x, kort(regel.netjes or tekst, breed - 4), "")
             teken, rol = {True: ("✔", "goed"), False: ("✘", "fout")}.get(regel.juist, ("·", "dim"))
             s.put(y + i, x + breed - 2, teken, rol)
             s.zones.voeg(y + i, x, 1, breed, ("klad", eerste_nr + i))
         yy = y + len(zicht)
         if actief:
-            s.put(yy, x, self.buf + " " * (breed - 4 - len(self.buf)), "veld")
-            return yy, x + len(self.buf)
+            zicht_buf = self.buf if len(self.buf) <= breed - 5 else "…" + self.buf[-(breed - 6):]  # lang: het einde
+            s.put(yy, x, zicht_buf + " " * (breed - 4 - len(zicht_buf)), "veld")
+            return yy, x + len(zicht_buf)
         if not self.regels:
-            s.put(yy, x, LEEG[:breed - 2], "dim")
+            uitleg, voorbeeld = LEEG.split(": ")
+            stukken = [LEEG] if len(LEEG) <= breed - 2 else textwrap.wrap(uitleg + ":", breed - 2) + [voorbeeld]
+            for i, stuk in enumerate(stukken[:max(1, hoogte)]):  # smal: over twee regels
+                s.put(yy + i, x, stuk[:breed - 2], "dim")
             if leeg_actie is not None:
-                s.zones.voeg(yy, x, 1, breed - 4, leeg_actie)
+                s.zones.voeg(yy, x, len(stukken[:max(1, hoogte)]), breed - 4, leeg_actie)
         return None
 
     def toets(self, k, ch, breed=54):
@@ -85,15 +96,7 @@ class Kladblad:
         eerste = len(self.regels) - n
         for i, (tekst, regel) in enumerate(self.regels[eerste:]):
             nr = eerste + i
-            st = status[nr] if status and nr < len(status) else None
-            if st == "denk":
-                teken, rol = "!", "accent"
-            elif st == "reken" or regel.juist is False:
-                teken, rol = "✘", "fout"
-            elif st in ("goed", "ok") or regel.juist:
-                teken, rol = "✔", "goed"
-            else:
-                teken, rol = "·", "dim"
+            teken, rol = self.merk(nr, status)
             inhoud = f"{nr + 1} {regel.netjes or tekst}"
             if len(inhoud) > breed - 6:
                 inhoud = inhoud[:breed - 7] + "…"
@@ -103,6 +106,18 @@ class Kladblad:
             s.put(y + 1 + i, x + breed - 4, f" {teken} │", "dim")
             s.put(y + 1 + i, x + breed - 3, teken, rol)
         s.put(y + 1 + n, x, "└" + "─" * (breed - 2) + "┘", "dim")
+
+    def merk(self, nr, status=None):
+        """Het teken en de rol van regel nr na het nakijken: ! (een denkfout), ✘ (een rekenfout), ✔ of ·."""
+        st = status[nr] if status and nr < len(status) else None
+        regel = self.regels[nr][1]
+        if st == "denk":
+            return "!", "accent"
+        if st == "reken" or regel.juist is False:
+            return "✘", "fout"
+        if st in ("goed", "ok") or regel.juist:
+            return "✔", "goed"
+        return "·", "dim"
 
     def rond_af(self):
         """Het kind gaat weg uit het klad (Tab, een klik): een getypte regel zonder Enter niet laten verdwijnen,

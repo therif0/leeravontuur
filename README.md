@@ -100,9 +100,11 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   Tegenwoordige tijd (ik werk, hij wordt, word jij?), de verleden tijd van zwakke werkwoorden met 't kofschip en
   van sterke werkwoorden (de rijtjes: lopen – liep – gelopen), het voltooid deelwoord (gewerkt, gespeeld,
   gelopen), en een zin van de tegenwoordige naar de verleden tijd zetten.
-- **Nieuwe schermen (bèta, 0.27):** met `LEERAVONTUUR_BETA=1` krijgt Wiskunde › Cijferen schermen met vakken (zoals
-  btop): de reeks bovenaan, de vraag op een band, het vak Tip en de spiekbrief open waar er plaats is. Het plan:
-  [werk/schermen.md](werk/schermen.md).
+- **Nieuwe schermen (bèta, 0.27–0.30):** met `LEERAVONTUUR_BETA=1` krijgen Cijferen en de gewone rekenvragen
+  (Getallen, Hoofdrekenen, Breuken en procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
+  bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de spiekbrief open waar er
+  plaats is. Na een fout staan jouw klad en "Zo kan het" naast elkaar. **F3 = Rustig:** alleen de vraag en het klad.
+  Het plan: [werk/schermen.md](werk/schermen.md).
 - **Niveaus volgens het leerjaar:**
   - Makkelijk = een jaar lager, Normaal = eigen leerjaar, Moeilijk = een jaar hoger, Heel moeilijk = twee jaar hoger.
   - Het leerjaar stelt de ouder in (Ouders › Kinderen). Volgend schooljaar schuift alles mee.
