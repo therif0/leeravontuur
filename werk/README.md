@@ -27,6 +27,7 @@ bouwen, op hun gewone plaats.
 | Bestand | Status |
 |---|---|
 | [breuken.md](breuken.md) | geparkeerd tot wiskunde v2 (wiskunde is bevroren) |
+| [licentie.md](licentie.md) | idee, in overleg (4/12: licenties verkopen, de broncode sluiten) |
 | [opruimen.md](opruimen.md) | gebouwd (16/11, drie pull requests) |
 | [rekentaal.md](rekentaal.md) | idee, in overleg (3/12: een oefenbundel als voorbeeld; wacht op de keuzes van de vader) |
 | [schermen.md](schermen.md) | klaar voor actie (schermen 1.0, vakken zoals btop; 8 fasen) |
