@@ -82,5 +82,5 @@ ging iets mis". Alleen nodig om een fout te zoeken.
 | `LEERAVONTUUR_ZAAD` | Altijd dezelfde vragen (gebruikt voor de schermafdrukken van deze handleiding). |
 | `LEERAVONTUUR_AAP`, `LEERAVONTUUR_AAP_SEEDS`, `LEERAVONTUUR_AAP_RONDES` | Voor de automatische "aapjestest": hoe lang die willekeurig op toetsen drukt. |
 
-Voorbeeld (Linux/macOS): `LEERAVONTUUR_DATA=~/proef python3 leeravontuur.py`. Op Windows (PowerShell):
+Voorbeeld (Linux): `LEERAVONTUUR_DATA=~/proef python3 leeravontuur.py`. Op Windows (PowerShell):
 `$env:LEERAVONTUUR_DATA="C:\proef"; python leeravontuur.py`.

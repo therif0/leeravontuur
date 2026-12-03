@@ -8,7 +8,7 @@ import time
 from contextlib import contextmanager
 from dataclasses import replace
 
-from .. import LICENTIE, MAKER, MOTTO, VERSIE
+from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE
 from ..kern import feedback, foutlog, herhaling, klok, leerjaren, licentie, stopslot
 from ..kern.instellingen import Instellingen
 from ..kern.sessie import Sessie
@@ -198,17 +198,18 @@ class App:
             s.cursor(False)
             s.nieuw([HOOFD], [("Enter", "starten", 10), ("Esc", "stoppen", ESC)])
             h, w = s.maat()
-            breedte = 50
+            breedte = 68  # de ondertitel past op één regel (en het geheel in 80 breed)
             x = (w - breedte) // 2
-            y = max(2, (h - 12) // 2)
+            y = max(2, (h - 14) // 2)
             regels = [
                 ("", ""),
                 ("L E E R A V O N T U U R", "accent"),
                 ("", ""),
-                ("rekenen · taal · Frans", "info"),
+                (MOTTO, "bold"),
+                (ONDERTITEL, ""),
                 ("", ""),
-                (f"Een leerprogramma van {MAKER}", "bold"),
-                (MOTTO, "dim"),
+                ("rekenen · taal · Frans", "info"),
+                (f"Een leerprogramma van {MAKER}", "dim"),
                 ("", ""),
                 *([("Demo: zonder licentie", "accent"), ("", "")] if self.demo else []),
                 ("Druk op een toets om te beginnen", "goed"),
@@ -263,7 +264,7 @@ class App:
                 keuzes.append(("Stoppen", "terug naar het beginscherm", None))
                 k = self.s.menu([HOOFD], f"Hallo{' ' + naam if naam else ''}! Wat wil je doen?",
                                 [(label, uitleg) for label, uitleg, _ in keuzes], info=info,
-                                onder=f"{MAKER} · {MOTTO.lower()}", extra=self.teken_avatar_menu,
+                                onder=f"{MAKER} · {MOTTO}", extra=self.teken_avatar_menu,
                                 uitleg_tot=self.avatar_links(), koppen=koppen, grijs=grijs, esc="stoppen")
                 if k is None or keuzes[k][2] is None:  # Esc of Stoppen: naar het titelscherm
                     if stopslot.heeft_slot(self.opslag, self.kind.id) and not self.slotscherm():

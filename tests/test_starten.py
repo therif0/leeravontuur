@@ -9,8 +9,7 @@ from pathlib import Path
 from leeravontuur import VERSIE
 
 WORTEL = Path(__file__).resolve().parent.parent
-STARTBESTANDEN = {"win32": "leeravontuur-win.bat", "darwin": "leeravontuur-mac.command",
-                  "linux": "leeravontuur-linux.sh"}
+STARTBESTANDEN = {"win32": "leeravontuur-win.bat", "linux": "leeravontuur-linux.sh"}  # macOS niet meer (4/12/2026)
 
 
 def versie(opdracht):
@@ -34,10 +33,10 @@ class TestStarten(unittest.TestCase):
                 self.assertIn("leeravontuur.py", (WORTEL / naam).read_text(encoding="ascii"))
 
     def test_regeleinden(self):
-        """Windows wil CRLF in een .bat, macOS en Linux LF (anders start het script niet)."""
+        """Windows wil CRLF in een .bat, Linux LF (anders start het script niet)."""
         bat = (WORTEL / STARTBESTANDEN["win32"]).read_bytes()
         self.assertEqual(bat.count(b"\n"), bat.count(b"\r\n"))
-        for naam in (STARTBESTANDEN["darwin"], STARTBESTANDEN["linux"]):
+        for naam in (STARTBESTANDEN["linux"],):
             with self.subTest(naam):
                 tekst = (WORTEL / naam).read_bytes()
                 self.assertNotIn(b"\r", tekst)
@@ -45,7 +44,7 @@ class TestStarten(unittest.TestCase):
 
     @unittest.skipIf(sys.platform == "win32", "uitvoerbaar-bit bestaat niet op Windows")
     def test_uitvoerbaar(self):
-        for naam in (STARTBESTANDEN["darwin"], STARTBESTANDEN["linux"]):
+        for naam in (STARTBESTANDEN["linux"],):
             with self.subTest(naam):
                 self.assertTrue(os.access(WORTEL / naam, os.X_OK))
 

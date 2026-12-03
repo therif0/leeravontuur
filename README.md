@@ -1,8 +1,9 @@
 # Leeravontuur
 
-**Een leerprogramma van Solve It Now. Iedereen moet kunnen leren.**
+**Jij en de leerstof.** Elke oefening een stap verder in je avontuur, zonder afleiding.
+Een leerprogramma van Solve It Now.
 
-Leeravontuur is een leerprogramma in de terminal voor kinderen in Vlaanderen. Het werkt op Windows, macOS en Linux,
+Leeravontuur is een leerprogramma in de terminal voor kinderen in Vlaanderen. Het werkt op Windows en Linux,
 is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit tot rekenen, taal en Frans
 (zie [het plan](docs/plan.md)).
 
@@ -161,16 +162,6 @@ cd leeravontuur
 (of `python3 leeravontuur.py`). Een snelkoppeling in het startmenu maken (eenmalig):
 `python3 leeravontuur.py --snelkoppeling`
 
-### macOS
-Installeer Python via [python.org](https://www.python.org/downloads/) (of `brew install python`) en doe daarna in de Terminal:
-```bash
-git clone https://github.com/therif0/leeravontuur.git
-cd leeravontuur
-python3 leeravontuur.py
-```
-Daarna kun je ook dubbelklikken op **leeravontuur-mac.command** in de map (de eerste keer misschien: rechtsklik ›
-Open).
-
 ### Windows
 1. Installeer Python via [python.org](https://www.python.org/downloads/) of de Microsoft Store.
 2. Open **Windows Terminal** (aanbevolen; het gewone opdrachtvenster werkt ook) en doe:
@@ -182,13 +173,13 @@ py leeravontuur.py
 ```
 Daarna start je het ook met een **dubbelklik op leeravontuur-win.bat** in de map (zet er gerust een snelkoppeling
 van op het bureaublad).
-`requirements.txt` installeert op Windows één klein pakket (`windows-curses`). Op Linux en macOS installeert het niets.
+`requirements.txt` installeert op Windows één klein pakket (`windows-curses`). Op Linux installeert het niets.
 
 Het venster moet minstens **80×24** tekens groot zijn.
 
 De wijzerklok (bij **De klok**) verschijnt in een eigen venster met tkinter, dat bij Python hoort. Op Linux moet je
 dat soms apart installeren: `sudo apt install python3-tk` (Ubuntu, Debian) of `sudo dnf install python3-tkinter`
-(Fedora); op macOS met Homebrew: `brew install python-tk`. Zonder tkinter tekent de terminal de klok zelf.
+(Fedora). Zonder tkinter tekent de terminal de klok zelf.
 
 ### Bijwerken
 ```bash
@@ -234,7 +225,6 @@ afschermen, geef je kind dan een eigen gebruikersaccount op de computer.
 | Systeem | Map |
 |---|---|
 | Windows | `%APPDATA%\Leeravontuur` |
-| macOS | `~/Library/Application Support/Leeravontuur` |
 | Linux | `~/.local/share/leeravontuur` |
 
 Daar staat het bestand `leeravontuur.db` met de kinderen, hun instellingen en elk antwoord (met datum en
@@ -251,7 +241,7 @@ antwoordtijd). Er worden geen gegevens verstuurd: alles blijft op de computer.
 
 ## Voor ontwikkelaars
 - Structuur en afspraken: [CLAUDE.md](CLAUDE.md). Het volledige plan: [docs/plan.md](docs/plan.md).
-- Tests: `python3 -m unittest discover -s tests`. Ze draaien ook automatisch op Windows, macOS en Linux (GitHub Actions).
+- Tests: `python3 -m unittest discover -s tests`. Ze draaien ook automatisch op Windows en Linux (GitHub Actions).
 
 ## Licentie
 Alle rechten voorbehouden ([LICENSE](LICENSE)): gebruiken, kopiëren, verspreiden of aanpassen mag alleen met een

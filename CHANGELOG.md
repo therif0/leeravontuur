@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.29.2 — Een nieuwe slogan; geen macOS meer
+- **Nieuwe slogan** op het titelscherm, onderaan het hoofdmenu en in de README: **Jij en de leerstof.** Elke oefening
+  een stap verder in je avontuur, zonder afleiding.
+- **macOS wordt niet meer ondersteund:** het startbestand `leeravontuur-mac.command` is weg en de tests draaien alleen
+  nog op Linux en Windows.
+
 ## 0.29.1 — De demo en het scherm Licentie (nog uitgeschakeld)
 - **Voor het kind en de ouder verandert er niets:** de licenties staan nog uit.
 - Klaar voor later: zonder licentie draait Leeravontuur als **demo**: Getallen (Wiskunde) en Zinsontleding (Taal)
