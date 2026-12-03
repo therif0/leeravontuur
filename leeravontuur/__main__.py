@@ -14,7 +14,7 @@ from . import LICENTIE, MAKER, MOTTO, NAAM, VERSIE  # noqa: E402
 def maak_parser():
     p = argparse.ArgumentParser(
         prog="leeravontuur.py",
-        description=f"{NAAM}: een leerprogramma van {MAKER}. {MOTTO}.")
+        description=f"{NAAM}: {MOTTO} Een leerprogramma van {MAKER}.")
     p.add_argument("--kleurenblind", nargs="?", const="rood-groen", choices=["rood-groen", "blauw-geel"],
                    help="kleuren voor kleurenblindheid (standaard: rood-groen)")
     p.add_argument("--contrast", action="store_true", help="hoog contrast (zwart-wit)")

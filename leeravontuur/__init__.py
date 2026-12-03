@@ -1,7 +1,8 @@
-"""Leeravontuur: een leerprogramma van Solve It Now. Iedereen moet kunnen leren."""
+"""Leeravontuur: Jij en de leerstof. Elke oefening een stap verder in je avontuur, zonder afleiding. Een leerprogramma van Solve It Now."""
 
 NAAM = "Leeravontuur"
-VERSIE = "0.29.1"
+VERSIE = "0.29.2"
 MAKER = "Solve It Now"
-MOTTO = "Iedereen moet kunnen leren"
+MOTTO = "Jij en de leerstof."
+ONDERTITEL = "Elke oefening een stap verder in je avontuur, zonder afleiding."
 LICENTIE = "alle rechten voorbehouden"

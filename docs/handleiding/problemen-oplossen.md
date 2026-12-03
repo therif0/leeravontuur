@@ -12,7 +12,6 @@ Alles staat in één **gegevensmap** op de computer. Er wordt niets verstuurd.
 | Systeem | Gegevensmap |
 |---|---|
 | Windows | `%APPDATA%\Leeravontuur` (bv. `C:\Users\<naam>\AppData\Roaming\Leeravontuur`) |
-| macOS | `~/Library/Application Support/Leeravontuur` |
 | Linux | `~/.local/share/leeravontuur` |
 
 Met de omgevingsvariabele `LEERAVONTUUR_DATA` kies je een andere map (zie [Startargumenten](startargumenten.md)).

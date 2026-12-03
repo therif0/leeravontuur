@@ -1,6 +1,6 @@
 # Leeravontuur: afspraken voor wie aan deze code werkt
 
-Leerprogramma van **Solve It Now** ("Iedereen moet kunnen leren"), alle rechten voorbehouden (`LICENSE`; licenties: `werk/licentie.md`).
+Leerprogramma van **Solve It Now** ("Jij en de leerstof. Elke oefening een stap verder in je avontuur, zonder afleiding."), alle rechten voorbehouden (`LICENSE`; licenties: `werk/licentie.md`).
 Voor kinderen in Vlaanderen (nu een kind in het 5de leerjaar). Alle teksten in het programma zijn
 Nederlands (Vlaams), met komma als decimaalteken.
 **Het doel:** twee doelen, even zwaar, om beurten: de zoon (wat hij dit jaar nodig heeft, en niets vergeten) en het
@@ -45,14 +45,14 @@ Alle menu's komen uit het leerplan `terminal/curriculum/` (`Vak` › `Domein` �
 hernoemen; hoogstens 10 items per menu; over de indeling beslist de vader (eerst een voorstel, dan bouwen).
 
 ## Platformen
-Windows, macOS en Linux. Alleen de standaardbibliotheek; op Windows `windows-curses` (requirements.txt).
+Windows en Linux (macOS niet meer, de vader 4/12/2026). Alleen de standaardbibliotheek; op Windows `windows-curses` (requirements.txt).
 Python 3.10+.
 Starten: `leeravontuur.py` (de Python-versie en curses nakijken, dan `leeravontuur/__main__.py`), met een
-dubbelklik-bestand per systeem: `leeravontuur-win.bat`, `leeravontuur-mac.command`, `leeravontuur-linux.sh`
+dubbelklik-bestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh`
 (`.gitattributes` bewaakt CRLF/LF). `oefeningen.py` is de oude naam en start `leeravontuur.py`.
 
 ## Testen
-- `python3 -m unittest discover -s tests` (of `python3 leeravontuur.py --test`). Draait ook in CI op 3 systemen.
+- `python3 -m unittest discover -s tests` (of `python3 leeravontuur.py --test`). Draait ook in CI op Linux en Windows.
 - Schermen testen zonder terminal met `terminal/nepscherm.py` (toetsen, ("klik_op", actie), ("wiel", ±1)); een klik
   via de zone van een actie, niet via ("klik", y, x), zodat een test juist blijft als een vak verschuift.
 - Een echte terminaltest: tmux 80×24. Muisklikken sturen in tmux met SGR-codes:

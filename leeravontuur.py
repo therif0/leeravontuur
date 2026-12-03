@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Leeravontuur starten: python3 leeravontuur.py   (hulp: python3 leeravontuur.py --help)
 
-Een leerprogramma van Solve It Now. Iedereen moet kunnen leren.
+Jij en de leerstof. Elke oefening een stap verder in je avontuur, zonder afleiding.
+Een leerprogramma van Solve It Now.
 """
 
 import sys

@@ -4,7 +4,7 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
 (of gebruik **Zeg het ons** in het programma). Starten: `python3 leeravontuur.py` in de map van het programma.
 
 ## 1. Starten en kind
-- [ ] Dubbelklik op **leeravontuur-win.bat** (Windows) of **leeravontuur-mac.command** (macOS): het programma start.
+- [ ] Dubbelklik op **leeravontuur-win.bat** (Windows) of **leeravontuur-linux.sh** (Linux): het programma start.
   `py oefeningen.py` (de oude naam) start ook nog.
 - [ ] Het startscherm toont "Leeravontuur" en "Solve It Now"; Enter gaat verder, Esc sluit het programma.
 - [ ] "Wie ben jij?" toont je kind(eren). Kies je kind: het hoofdmenu zegt "Hallo …!".
@@ -191,7 +191,7 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
   - [ ] **Esc** (of Stoppen): "Stoppen staat op slot. Vraag een ouder of leerkracht." Esc = terug naar het
     hoofdmenu; 3 keer een foute pin = terug; de juiste pin = het titelscherm.
   - [ ] **Ctrl-C** in het hoofdmenu en in een oefening doet niets (ook op **Windows** nakijken: dat kon ik niet zelf
-    testen). Op macOS/Linux ook Ctrl-Z en Ctrl-\.
+    testen). Op Linux ook Ctrl-Z en Ctrl-\.
   - [ ] `python3 leeravontuur.py --ouder` → Kinderen › kind › Stoppen op slot: "nee". De volgende start is weer
     gewoon (het titelscherm).
   - [ ] **Wachtwoord en ouderpin › Ouderpin weghalen**: geen enkel kind staat nog op slot.
