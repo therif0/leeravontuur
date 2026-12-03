@@ -4,7 +4,7 @@ import curses
 import textwrap
 from datetime import date
 
-from ...kern import feedback, foutlog, klok, leerjaren, rapporten, reeks, stopslot, wachtwoord
+from ...kern import feedback, foutlog, klok, leerjaren, licentie, rapporten, reeks, stopslot, wachtwoord
 from ...kern.instellingen import STRAFFEN
 from ...kern.paden import documenten_map
 from .. import curriculum
@@ -208,29 +208,56 @@ class Ouderdeel:
 
     def menu(self):
         while True:
-            k = self.s.menu(KR, "Ouderdeel", [
-                ("Rapporten", "per dag, week, maand · kalender · export"),
-                ("Antwoorden", "elke vraag en wat je kind antwoordde"),
-                ("Kinderen", "naam, leerjaar, timer, pincode, slot, wissen"),
-                ("Punten", "logboek bekijken, bonuspunten geven"),
-                ("Wachtwoord en ouderpin", "ouderpin = Stoppen op slot openen"),
-                (f"Opmerkingen ({len(feedback.lees())})", "wat er via 'Zeg het ons' geschreven werd"),
-                ("Sluiten", "")],
-                info=["Het ouderdeel sluit vanzelf na 10 minuten zonder toets."] + self.fouten_info())
-            if k is None or k == 6:
+            self.app.ververs_licentie()
+            lic = self.app.lic
+            keuzes = [] if self.app.demo else [
+                ("Rapporten", "per dag, week, maand · kalender · export", self.rapporten),
+                ("Antwoorden", "elke vraag en wat je kind antwoordde", self.antwoorden),
+                ("Kinderen", "naam, leerjaar, timer, pincode, slot, wissen", self.kinderen),
+                ("Punten", "logboek bekijken, bonuspunten geven", self.punten),
+                ("Wachtwoord en ouderpin", "ouderpin = Stoppen op slot openen", self.wachtwoord_en_pin),
+                (f"Opmerkingen ({len(feedback.lees())})", "wat er via 'Zeg het ons' geschreven werd",
+                 self.opmerkingen)]
+            if licentie.actief():  # de licenties staan aan (kern/licentie.py)
+                keuzes.append(("Licentie", "Demo: een licentiesleutel invoeren" if self.app.demo else
+                               f"tot {licentie._datum(lic.tot)}", self.licentie))
+            keuzes.append(("Sluiten", "", None))
+            info = ["Het ouderdeel sluit vanzelf na 10 minuten zonder toets."] + self.fouten_info()
+            if self.app.demo:
+                info = ["Dit is de demo. Met een licentie gaat het hele ouderdeel open."]
+            elif lic.bijna_op:
+                info.append(f"! De licentie loopt af op {licentie._datum(lic.tot)} (nog {lic.dagen_over} dagen).")
+            k = self.s.menu(KR, "Ouderdeel", [(label, uitleg) for label, uitleg, _ in keuzes], info=info)
+            if k is None or keuzes[k][2] is None:
                 return
-            if k == 0:
-                self.rapporten()
-            elif k == 1:
-                self.antwoorden()
-            elif k == 2:
-                self.kinderen()
-            elif k == 3:
-                self.punten()
-            elif k == 4:
-                self.wachtwoord_en_pin()
-            elif k == 5:
-                self.opmerkingen()
+            keuzes[k][2]()
+
+    # ---- licentie (kern/licentie.py) -------------------------------------------------
+
+    def licentie(self):
+        kr = KR + ["Licentie"]
+        melding = ""
+        while True:
+            self.app.ververs_licentie()
+            lic = self.app.lic
+            regels = [(licentie.uitleg(lic), "goed" if lic.geldig else "accent"), ("", "")]
+            if lic.geldig and lic.reden == "geldig":
+                regels += [(f"Voor:       {lic.klant or '-'}", ""), (f"Tot en met: {licentie._datum(lic.tot)}", ""),
+                           (f"Kinderen:   {lic.kinderen or 'geen grens'}", "")]
+            regels += [("", ""), ("Een licentiesleutel krijg je van Solve It Now. Ze begint met LA1-.", "dim")]
+            if melding:
+                regels += [("", ""), (melding, "goed" if melding.startswith("✔") else "fout")]
+            keuze = self.s.lezer(kr, regels, [("S", "sleutel invoeren", ("sleutel",)), ("Esc", "terug", ("terug",))],
+                                 {ord("s"): "s", ord("S"): "s", ("sleutel",): "s", ESC: None, ("terug",): None})
+            if keuze is None:
+                return
+            tekst = self.s.invoer(kr + ["Sleutel"], "Plak de licentiesleutel en druk Enter:", max_lengte=600,
+                                  breedte=70, vrij=True, uitleg=["De sleutel is lang: plak ze in één keer."])
+            if not tekst:
+                continue
+            nieuw = licentie.bewaar(self.o, tekst)
+            self.app.ververs_licentie()
+            melding = ("✔ " if nieuw.geldig else "✘ ") + licentie.uitleg(nieuw)
 
     def opmerkingen(self):
         kr = KR + ["Opmerkingen"]

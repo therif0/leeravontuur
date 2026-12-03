@@ -27,6 +27,7 @@ python3 leeravontuur.py --help
 | `--zonder-klokvenster` | de wijzerklok in de terminal tekenen, niet in een eigen venster |
 | `--ouder` | meteen naar het ouderdeel (rapporten, kinderen, Stoppen op slot openen) |
 | `--wachtwoord-vergeten` | het ouderwachtwoord wissen (de gegevens van de kinderen blijven bewaard) |
+| `--licentie` | een licentiesleutel uit dit bestand invoeren en tonen of ze geldig is |
 | `--snelkoppeling` | menu-snelkoppeling maken (Linux) |
 | `--fouten` | de laatste fouten uit het foutenlogboek tonen |
 | `--debug` | bij een fout meteen stoppen met de volledige melding |
@@ -56,6 +57,7 @@ Deze doen één ding in de terminal en starten het programma niet:
 | Argument | Wat je ziet |
 |---|---|
 | `--versie` | bv. `Leeravontuur 0.28.1 · een leerprogramma van Solve It Now · alle rechten voorbehouden` |
+| `--licentie BESTAND` | De licentiesleutel uit dat bestand wordt ingevoerd; je ziet of ze geldig is en tot wanneer (zie [werk/licentie.md](../../werk/licentie.md)). |
 | `--test` | Alle automatische tests lopen (een paar honderd); op het einde `OK` of wat er misliep. |
 | `--fouten` | De laatste 3 meldingen uit het foutenlogboek, en waar het bestand staat. Zie [Problemen oplossen](problemen-oplossen.md#het-foutenlogboek). |
 | `--wachtwoord-vergeten` | Vraagt `JA` en wist dan het ouderwachtwoord (de gegevens blijven). |

@@ -14,9 +14,10 @@ from ..scherm import ENTER, ESC
 TITEL = "Gemengd oefenen"
 
 
-def themas():
-    """(items voor de afvinklijst zonder uitleg, kopjes, {thema: label}, {thema: ids}) uit het leerplan."""
-    lijst = CU.gemengd_themas()
+def themas(alleen_demo=False):
+    """(items voor de afvinklijst zonder uitleg, kopjes, {thema: label}, {thema: ids}) uit het leerplan. alleen_demo:
+    alleen de domeinen die in de demo open zijn."""
+    lijst = [t for t in CU.gemengd_themas() if t[1].demo or not alleen_demo]
     koppen, items, vorige = {}, [], None
     for i, (v, d, _) in enumerate(lijst):
         if v is not vorige and len(CU.VAKKEN) > 1:  # één vak: geen kopje nodig
@@ -70,7 +71,7 @@ class Gemengd:
                             toetsen, scroll_uitleg="")
 
     def open(self):
-        items, koppen, namen, ids = themas()
+        items, koppen, namen, ids = themas(alleen_demo=self.app.demo)
         alle = [t for t, _ in items]
         zelfde = None  # na "nog een reeks": dezelfde thema's, zonder opnieuw te kiezen
         while True:

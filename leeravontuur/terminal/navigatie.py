@@ -32,6 +32,8 @@ def toetsen_voor(app, onderwerp):
 
 def start(app, onderwerp, toets, kr):
     """Wat er gebeurt na een toets op een onderwerp (kr eindigt op het onderwerp)."""
+    if dicht(app, CU.domein_van(onderwerp)):
+        return
     if toets == CU.SPIEK_TOETS:
         onderwerp.spiek.toon(app, kr + ["Spiekbrief"])
         return
@@ -69,9 +71,20 @@ def _menu(app, kr, vraag, items, open_item, grijs=None):
                 raise
 
 
+DICHT = "{label}: in de volledige versie (met een licentie)."
+
+
+def dicht(app, domein_):
+    """Is dit domein dicht in de demo (zonder licentie, kern/licentie.py)?"""
+    return getattr(app, "demo", False) and not domein_.demo
+
+
 def vak(app, vak_, kr):
-    """Hoofdmenu › Vak: de domeinen. Een domein zonder onderwerpen (nog niet gebouwd) staat er grijs."""
+    """Hoofdmenu › Vak: de domeinen. Een domein zonder onderwerpen (nog niet gebouwd) staat er grijs, net als een
+    domein dat in de demo dicht is."""
     grijs = {i: f"{d.label} komt binnenkort." for i, d in enumerate(vak_.domeinen) if not d.onderwerpen}
+    grijs.update({i: DICHT.format(label=d.label) for i, d in enumerate(vak_.domeinen)
+                  if d.onderwerpen and dicht(app, d)})
     _menu(app, kr + [vak_.label], "Welk onderwerp?", vak_.domeinen, lambda d, kr_: domein(app, d, kr_), grijs)
 
 
@@ -130,10 +143,11 @@ def _spiek_domeinen(app, vak_, kr):
             brieven[0].toon(app, kr_)
         else:
             _spiek_lijst(app, keuze.domein, kr_)
-    if len(keuzes) == 1:  # één domein met spiekbrieven (bv. Taal nu): meteen open
+    grijs = {i: DICHT.format(label=k.label) for i, k in enumerate(keuzes) if dicht(app, k.domein)}
+    if len(keuzes) == 1 and not grijs:  # één domein met spiekbrieven (bv. Taal nu): meteen open
         open_domein(keuzes[0], kr + [keuzes[0].label])
         return
-    _menu(app, kr, "Welke spiekbrief?", keuzes, open_domein)
+    _menu(app, kr, "Welke spiekbrief?", keuzes, open_domein, grijs)
 
 
 def _spiek_lijst(app, domein_, kr):

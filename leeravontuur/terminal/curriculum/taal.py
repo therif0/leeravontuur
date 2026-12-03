@@ -22,7 +22,7 @@ def oefenaar(id_, label, kern, domein, spiek):
 TAAL = Vak("taal", "Taal", (
     Domein("taal.zinsontleding", ZINSONTLEDING, (
         oefenaar("zinsontleding.zinsdelen", "Zinsdelen", ZO.ZINSONTLEDING, ZINSONTLEDING, "Zinsontleding"),
-    ), "pv, onderwerp, lijdend en meewerkend voorwerp"),
+    ), "pv, onderwerp, lijdend en meewerkend voorwerp", demo=True),
     Domein("taal.werkwoordspelling", WERKWOORDSPELLING, (
         oefenaar("werkwoordspelling.tt", "Tegenwoordige tijd", WW.TEGENWOORDIGE_TIJD, WERKWOORDSPELLING,
                  "Tegenwoordige tijd"),

@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from dataclasses import replace
 
 from .. import LICENTIE, MAKER, MOTTO, VERSIE
-from ..kern import feedback, foutlog, herhaling, klok, leerjaren, stopslot
+from ..kern import feedback, foutlog, herhaling, klok, leerjaren, licentie, stopslot
 from ..kern.instellingen import Instellingen
 from ..kern.sessie import Sessie
 from .scherm import ENTER, ESC, Scherm, TerugNaar, Vergrendeld
@@ -60,6 +60,25 @@ class App:
         self.inst = replace(self.basis, **self.voorrang)
         self.s = Scherm(win, self.inst, kleuren)
         self.zet_klokvenster()
+        self.ververs_licentie()
+
+    # ---- de licentie (kern/licentie.py; uitgeschakeld = alles open) ----------------
+
+    def ververs_licentie(self):
+        self.lic = licentie.status(self.opslag)
+
+    @property
+    def demo(self):
+        """Zonder geldige licentie (en met de licenties aan): de demo."""
+        return not self.lic.geldig
+
+    def aan_de_beurt(self):
+        """De herhaalvragen van vandaag (in de demo alleen die van de open onderwerpen)."""
+        items = herhaling.aan_de_beurt(self.opslag, self.kind.id)
+        if self.demo:
+            open_ = CU.demo_ids()
+            items = [i for i in items if i["vaardigheid"] in open_]
+        return items
 
     # ---- het actieve kind ------------------------------------------------------
 
@@ -191,6 +210,7 @@ class App:
                 (f"Een leerprogramma van {MAKER}", "bold"),
                 (MOTTO, "dim"),
                 ("", ""),
+                *([("Demo: zonder licentie", "accent"), ("", "")] if self.demo else []),
                 ("Druk op een toets om te beginnen", "goed"),
                 ("", ""),
             ]
@@ -224,7 +244,7 @@ class App:
                     info.append(f"Je pakje is aangekomen: {item.naam}! Kijk in je kast.")
                 if self.opslag.probleem:
                     info.append(self.opslag.probleem)
-                te_herhalen = len(herhaling.aan_de_beurt(self.opslag, self.kind.id))
+                te_herhalen = len(self.aan_de_beurt())
                 # in groepen, zoals in een spel (de vader, 0.23): kopjes vóór de vakken, "jij" en feedback
                 keuzes = [("▶ Verder", self.voorstel()[0], lambda: self.voorstel()[1]()),
                           (f"Herhalen ({te_herhalen})", "herhaalvragen en gemengd oefenen", self.herhalen)]
@@ -333,7 +353,7 @@ class App:
     def voorstel(self):
         """(uitleg, actie) voor 'Verder': de vorige oefening. Was die af en staan er herhaalvragen klaar, dan vraagt
         Verder eerst of het kind wil herhalen (Verder gekozen). Geen vorige oefening: herhalen, anders kiezen."""
-        n = len(herhaling.aan_de_beurt(self.opslag, self.kind.id))
+        n = len(self.aan_de_beurt())
         try:
             vorige = self._vorige_voorstel()
         except (KeyError, IndexError, TypeError, ValueError, AttributeError, StopIteration):  # oude of vreemde gegevens
@@ -369,6 +389,8 @@ class App:
         vorige = self.laatste_oefening()
         if not isinstance(vorige, dict):
             return None
+        if self.demo and not self._open_in_demo(vorige):
+            return None  # een oefening die in de demo dicht is: dan gewoon kiezen
         if vorige.get("onderwerp") == "oefenaar" and not 0 <= vorige["niveau"] < len(leerjaren.NIVEAUS):
             return None
         if vorige.get("onderwerp") == "oefenaar":
@@ -388,11 +410,17 @@ class App:
             return f"eenheden · {vorm} · {vorige['soort'].lower()}", lambda: EH.MatenOefenaar(self, kr).hervat(vorige)
         return None
 
+    def _open_in_demo(self, vorige):
+        if vorige.get("onderwerp") == "gemengd":
+            return True
+        vid = vorige.get("vaardigheid") if vorige.get("onderwerp") == "oefenaar" else OMZETTEN.id
+        return vid in CU.demo_ids()
+
     def herhalen(self):
         """Herhalen (0.24): de herhaalvragen, of Gemengd oefenen (zodat het kind niets vergeet)."""
         kr = [HOOFD, "Herhalen"]
         while True:
-            n = len(herhaling.aan_de_beurt(self.opslag, self.kind.id))
+            n = len(self.aan_de_beurt())
             k = self.s.menu(kr, "Wat wil je herhalen?", [
                 (f"Mijn herhaalvragen ({n})", "wat je moeilijk vond" if n else "vandaag niets"),
                 ("Gemengd oefenen", "door elkaar, zodat je niets vergeet")])
@@ -409,7 +437,7 @@ class App:
 
     def herhaalvragen(self):
         kr = [HOOFD, "Herhalen", "Mijn herhaalvragen"]
-        items = herhaling.aan_de_beurt(self.opslag, self.kind.id)[:10]
+        items = self.aan_de_beurt()[:10]
         if not items:
             self.s.lezer(kr, [("Vandaag is er niets te herhalen. Goed zo!", "goed"), ("", ""),
                               ("Vragen die je fout had, komen hier de volgende dagen terug, met nieuwe getallen.",

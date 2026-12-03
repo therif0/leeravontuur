@@ -196,6 +196,12 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
     gewoon (het titelscherm).
   - [ ] **Wachtwoord en ouderpin › Ouderpin weghalen**: geen enkel kind staat nog op slot.
 
+## 6b. Licenties (pas als de vader ze aanzet; nu uitgeschakeld)
+- [ ] Zonder licentie: "Demo" op het titelscherm; in Wiskunde zijn alleen Getallen, in Taal alleen Zinsontleding open;
+      de rest staat grijs met "in de volledige versie". Eén kind kan oefenen.
+- [ ] Ouders: alleen **Licentie**. Een sleutel plakken (`tools/licentie_maken.py`): "✔ Geldige licentie …", daarna is
+      alles open. Een verlopen of valse sleutel: "✘ …", de demo blijft.
+
 ## 7. Speciale standen
 - [ ] `python3 leeravontuur.py --kleurenblind`: juist en fout zijn nog altijd duidelijk (✔ ✘ en andere kleuren).
 - [ ] `python3 leeravontuur.py --ascii`: alles is leesbaar met gewone tekens.

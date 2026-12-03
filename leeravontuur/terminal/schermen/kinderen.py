@@ -29,7 +29,8 @@ def _kies_kind(app):
         opties.append(("+ Nieuw kind", "een eigen account maken"))
         opties.append(("Ouders", "rapporten en instellingen (met wachtwoord)"))
         info = [opslag.probleem] if opslag.probleem else []
-        k = s.menu(KRUIMEL, "Wie ben jij?", opties, start=start, info=info)
+        grijs = grijs_kinderen(app, kinderen, start)
+        k = s.menu(KRUIMEL, "Wie ben jij?", opties, start=start, info=info, grijs=grijs)
         if k is None:
             return None
         if k < len(kinderen):
@@ -43,6 +44,23 @@ def _kies_kind(app):
             from .ouder import Ouderdeel
             Ouderdeel(app).open()
             app.herlaad_kind()
+
+
+def grijs_kinderen(app, kinderen, laatste):
+    """Wat er grijs staat bij "Wie ben jij?" (kern/licentie.py): in de demo kan alleen het laatst gekozen kind oefenen
+    en komt er geen kind bij; met een licentie voor n kinderen komt er na n geen kind meer bij. De gegevens van de
+    andere kinderen blijven bewaard."""
+    grijs = {}
+    lic = getattr(app, "lic", None)
+    if lic is None or not kinderen:
+        return grijs
+    if not lic.geldig:
+        grijs.update({i: "In de demo kan één kind oefenen. Met een licentie kunnen er meer."
+                      for i in range(len(kinderen)) if i != laatste})
+        grijs[len(kinderen)] = "In de demo kan één kind oefenen. Met een licentie kunnen er meer."
+    elif lic.kinderen and len(kinderen) >= lic.kinderen:
+        grijs[len(kinderen)] = f"Deze licentie is voor {lic.kinderen} kinderen."
+    return grijs
 
 
 def pincode_ok(app, kind):

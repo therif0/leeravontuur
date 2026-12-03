@@ -26,6 +26,8 @@ def maak_parser():
     p.add_argument("--ouder", action="store_true", help="meteen naar het ouderdeel (rapporten, kinderen, Stoppen op slot openen)")
     p.add_argument("--wachtwoord-vergeten", action="store_true",
                    help="het ouderwachtwoord wissen (de gegevens van de kinderen blijven bewaard)")
+    p.add_argument("--licentie", metavar="BESTAND",
+                   help="een licentiesleutel uit dit bestand invoeren en tonen of ze geldig is")
     p.add_argument("--snelkoppeling", action="store_true", help="menu-snelkoppeling maken (Linux)")
     p.add_argument("--fouten", action="store_true", help="de laatste fouten uit het foutenlogboek tonen")
     p.add_argument("--debug", action="store_true", help="bij een fout meteen stoppen met de volledige melding")
@@ -80,6 +82,23 @@ def wachtwoord_vergeten():
     return 0
 
 
+def licentie_invoeren(bestand):
+    from .kern import licentie
+    from .kern.opslag import Opslag
+    try:
+        tekst = Path(bestand).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"Kan {bestand} niet lezen: {e}")
+        return 1
+    opslag = Opslag.open()
+    lic = licentie.bewaar(opslag, tekst)
+    opslag.sluit()
+    print(("✔ " if lic.geldig else "✘ ") + licentie.uitleg(lic))
+    if lic.geldig and not licentie.actief():
+        print("(De licenties staan nog uit: het programma is helemaal open.)")
+    return 0 if lic.geldig else 1
+
+
 def toon_fouten():
     from .kern import foutlog
     meldingen = foutlog.meldingen()
@@ -116,6 +135,8 @@ def main(argv=None):
         return snelkoppeling()
     if args.wachtwoord_vergeten:
         return wachtwoord_vergeten()
+    if args.licentie:
+        return licentie_invoeren(args.licentie)
     if args.fouten:
         return toon_fouten()
     if args.debug:
