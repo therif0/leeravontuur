@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.29.0 — Licenties onder de motorkap (nog uitgeschakeld)
+- **Voor het kind en de ouder verandert er niets:** de licenties staan nog uit.
+- Onder de motorkap: een licentiesleutel per klant met een einddatum, ondertekend door Solve It Now, die het programma
+  zonder internet kan nakijken. Wie de klok terugzet, wint niets. Een kapotte of valse sleutel geeft nooit een fout.
+- Voor Solve It Now: `tools/licentie_maken.py` maakt de sleutels; de geheime sleutel blijft buiten de repo.
+
 ## 0.28.1 — Een eigen licentie
 - **Leeravontuur heeft een eigen licentie:** alle rechten voorbehouden bij Solve It Now (zie `LICENSE`). Versies tot en
   met 0.28.0 stonden onder CC BY-NC-SA 4.0.
