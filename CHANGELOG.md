@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.29.1 — De demo en het scherm Licentie (nog uitgeschakeld)
+- **Voor het kind en de ouder verandert er niets:** de licenties staan nog uit.
+- Klaar voor later: zonder licentie draait Leeravontuur als **demo**: Getallen (Wiskunde) en Zinsontleding (Taal)
+  zijn open, de andere domeinen staan grijs; één kind kan oefenen (de gegevens van de andere kinderen blijven bewaard);
+  het ouderdeel toont alleen **Licentie**. Op het titelscherm staat "Demo".
+- **Ouders › Licentie:** een licentiesleutel plakken, zien voor wie en tot wanneer; 30 dagen voor het einde een melding
+  in het ouderdeel. Of bij het starten: `--licentie BESTAND`.
+
 ## 0.29.0 — Licenties onder de motorkap (nog uitgeschakeld)
 - **Voor het kind en de ouder verandert er niets:** de licenties staan nog uit.
 - Onder de motorkap: een licentiesleutel per klant met een einddatum, ondertekend door Solve It Now, die het programma

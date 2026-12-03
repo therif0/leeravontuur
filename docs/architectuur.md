@@ -150,6 +150,12 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   geldige licentie = demo; wat de demo toelaat, staat in het leerplan en de schermen, niet in de kern.
 - Sleutels maken: `tools/licentie_maken.py`, alleen bij Solve It Now. De geheime sleutel staat buiten de repo
   (`*.key` in `.gitignore`, het script weigert een pad in de repo); het programma kent alleen `PUBLIEKE_SLEUTEL`.
+  Er is bewust geen omgevingsvariabele om een andere publieke sleutel te zetten (dan kan iedereen zelf sleutels maken).
+- De demo (0.29.1): `Domein.demo` in het leerplan zegt wat open is (`CU.demo_ids()`); `App.demo`, `App.lic` en
+  `App.aan_de_beurt()` (herhaalvragen alleen van open onderwerpen); `navigatie.dicht()` zet dichte domeinen grijs (ook in
+  Leerstof) en `navigatie.start` weigert ze; Verder valt terug op kiezen; "Wie ben jij?" laat één kind kiezen
+  (`kinderen.grijs_kinderen`, ook de grens van een licentie voor n kinderen); het ouderdeel toont alleen Licentie.
+  De controle gebeurt in menu's en bij het starten, nooit midden in een oefening; niets wordt gewist.
 
 ## Gemengd oefenen (een reeks uit verschillende onderwerpen)
 - **Een reeks uit verschillende onderwerpen** (0.24, `kern/reeks.py`; Gemengd oefenen nu, de examens later):

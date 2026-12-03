@@ -1,7 +1,7 @@
 # Licenties: een eigen licentie, tijdslicenties en een demo
 
-**Status:** in uitvoering (4/12/2026, "actie" van de vader). A gebouwd in 0.28.1 (de teksten); B (0.29.0) en C
-(0.29.1) worden gebouwd, **uitgeschakeld** tot de vader ze aanzet. **Geen juridisch advies:** de licentietekst komt
+**Status:** gebouwd (4/12/2026): A in 0.28.1 (de teksten), B in 0.29.0 (de kern), C in 0.29.1 (de demo), alles
+**uitgeschakeld** tot de vader het aanzet (zijn publieke sleutel in `PUBLIEKE_SLEUTEL`, dan `ACTIEF = True`). **Geen juridisch advies:** de licentietekst komt
 van de jurist.
 
 ## Wat de jurist zegt (de vader, 4/12)
@@ -40,7 +40,7 @@ vader mag de licentie vrij veranderen.
 ## Fasen
 - ✔ **A · 0.28.1** de teksten (`LICENSE`, `LICENTIE`, titelscherm, `--versie`, README, CLAUDE.md, koers, handleiding).
 - ✔ **B · 0.29.0** `kern/ed25519.py`, `kern/licentie.py`, `tools/licentie_maken.py`, tests. Uitgeschakeld.
-- **C · 0.29.1** de demo en Ouders › Licentie, `--licentie BESTAND`. Uitgeschakeld.
+- ✔ **C · 0.29.1** de demo en Ouders › Licentie, `--licentie BESTAND`. Uitgeschakeld.
 - **Later:** gebouwde versies per systeem (Nuitka); de schakelaar aanzetten (de vader).
 
 **Niet aangepast:** de schermafdrukken van de handleiding (ze tonen nog 0.19 met "gratis" en de oude licentie); ze

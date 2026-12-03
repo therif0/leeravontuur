@@ -656,23 +656,26 @@ class Scherm:
 
     @deelscherm
     def invoer(self, kruimel, vraag, start="", max_lengte=20, verborgen=False, uitleg=(), cijfers=False,
-               vrij=False):
+               vrij=False, breedte=None):
         """Eén regel tekst laten typen (bv. een naam of wachtwoord). Geeft de tekst of None bij Esc.
 
         verborgen = toon bolletjes in plaats van de tekens; cijfers = alleen cijfers (pincode);
-        vrij = alle tekens (ook leestekens), bv. voor een opmerking.
+        vrij = alle tekens (ook leestekens), bv. voor een opmerking; breedte = zo breed is het vak (standaard
+        max_lengte): een langere tekst schuift, het einde blijft zichtbaar (bv. een licentiesleutel).
         """
         buf = start
+        breedte = breedte or max_lengte
         knoppen = [("Enter", "ok", 10), ("Esc", "terug", ESC)]
         while True:
             if self.te_klein():
                 continue
             self.nieuw(kruimel, knoppen)
             self.put(4, 4, vraag, "bold")
-            self.tekstvak(6, 4, "•" * len(buf) if verborgen else buf, max_lengte, "veld")
+            zicht = ("•" * len(buf) if verborgen else buf)[-breedte:]
+            self.tekstvak(6, 4, zicht, breedte, "veld")
             for i, regel in enumerate(uitleg):
                 self.put(8 + i, 4, regel, "dim")
-            self.cursor(True, 6, 5 + len(buf))
+            self.cursor(True, 6, 5 + len(zicht))
             k = self.toets()
             if k == ESC:
                 self.cursor(False)
