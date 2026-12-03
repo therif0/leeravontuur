@@ -142,6 +142,15 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   `App.slotscherm` (Esc of 3× fout = terug), en `zonder_onderbreken` negeert Ctrl-C (ook Ctrl-\ en Ctrl-Z) zolang
   dat kind actief is. Openen: de pin, of `--ouder` › Kinderen › kind › Stoppen op slot.
 
+## Licenties (0.29, werk/licentie.md)
+- `kern/licentie.py`: een tijdslicentie per klant (`LA1-…`, JSON + Ed25519-handtekening, `kern/ed25519.py` in zuiver
+  Python). `controleer` geeft altijd een `Licentie` (geldig, reden …), nooit een fout. `status(opslag)` gebruikt de
+  bewaarde sleutel (`opslag.algemeen("licentie")`) en de laatst geziene datum (de klok terugzetten helpt niet).
+- De schakelaar `licentie.ACTIEF` staat uit (alles open); `LEERAVONTUUR_LICENTIE=1` zet hem aan om te testen. Zonder
+  geldige licentie = demo; wat de demo toelaat, staat in het leerplan en de schermen, niet in de kern.
+- Sleutels maken: `tools/licentie_maken.py`, alleen bij Solve It Now. De geheime sleutel staat buiten de repo
+  (`*.key` in `.gitignore`, het script weigert een pad in de repo); het programma kent alleen `PUBLIEKE_SLEUTEL`.
+
 ## Gemengd oefenen (een reeks uit verschillende onderwerpen)
 - **Een reeks uit verschillende onderwerpen** (0.24, `kern/reeks.py`; Gemengd oefenen nu, de examens later):
   - thema's = de domeinen van het leerplan (`curriculum.gemengd_themas`, als data aan de kern gegeven; Taal komt er

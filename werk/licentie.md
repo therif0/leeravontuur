@@ -39,7 +39,7 @@ vader mag de licentie vrij veranderen.
 
 ## Fasen
 - ✔ **A · 0.28.1** de teksten (`LICENSE`, `LICENTIE`, titelscherm, `--versie`, README, CLAUDE.md, koers, handleiding).
-- **B · 0.29.0** `kern/ed25519.py`, `kern/licentie.py`, `tools/licentie_maken.py`, tests. Uitgeschakeld.
+- ✔ **B · 0.29.0** `kern/ed25519.py`, `kern/licentie.py`, `tools/licentie_maken.py`, tests. Uitgeschakeld.
 - **C · 0.29.1** de demo en Ouders › Licentie, `--licentie BESTAND`. Uitgeschakeld.
 - **Later:** gebouwde versies per systeem (Nuitka); de schakelaar aanzetten (de vader).
 
