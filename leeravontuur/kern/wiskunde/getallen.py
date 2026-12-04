@@ -52,26 +52,21 @@ class Plaatswaarde(_Getallen):
     def maak_met(self, p, rng, data=None):
         cijfers = rng.randint(max(2, p["max_cijfers"] - 2), p["max_cijfers"])
         dec = rng.randint(0, p["decimalen"])
+        g = _getal(rng, cijfers, dec)
         soort = data["soort"] if data and "soort" in data else rng.choice(["cijfer", "waarde", "samenstellen"])
-        for _ in range(100):
-            g = _getal(rng, cijfers, dec)
-            plaatsen = [k for k in range(cijfers - 1, -dec - 1, -1) if _cijfer_op(g, k) != 0]
-            if soort == "waarde":  # "Hoeveel is de 2 waard?": alleen een cijfer dat er één keer in staat (#75)
-                alle = [_cijfer_op(g, k) for k in range(cijfers - 1, -dec - 1, -1)]
-                plaatsen = [k for k in plaatsen if alle.count(_cijfer_op(g, k)) == 1]
-            if plaatsen:
-                break
-        else:  # (bijna onmogelijk) geen enkel cijfer staat er één keer in: dan toch een vraag, nooit een crash
-            plaatsen = [k for k in range(cijfers - 1, -dec - 1, -1) if _cijfer_op(g, k) != 0]
+        plaatsen = [k for k in range(cijfers - 1, -dec - 1, -1) if _cijfer_op(g, k) != 0]
         k = rng.choice(plaatsen)
         c = _cijfer_op(g, k)
         d = {"soort": soort, "getal": str(g), "k": k, "cijfers": cijfers, "dec": dec, "onderwerp": soort}
         if soort == "cijfer":
             return Vraag(self.id, f"{self.id}:cijfer:{fmt(g)}:{k}",
                          f"Welk cijfer staat bij de {NAAM[k]} in {fmt_groot(g)}?", D(c), data=d)
-        if soort == "waarde":
-            return Vraag(self.id, f"{self.id}:waarde:{fmt(g)}:{k}",
-                         f"Hoeveel is de {c} waard in {fmt_groot(g)}?", D(c).scaleb(k), data=d)
+        if soort == "waarde":  # de bedoelde c valt op: er kunnen er meer in het getal staan (#75)
+            begin, getal = f"Hoeveel is de {c} waard in ", fmt_groot(g)
+            plekken = [i for i, ch in enumerate(getal) if ch.isdigit()]
+            voor_komma = sum(ch.isdigit() for ch in getal.partition(",")[0])
+            return Vraag(self.id, f"{self.id}:waarde:{fmt(g)}:{k}", f"{begin}{getal}?", D(c).scaleb(k), data=d,
+                         nadruk=(len(begin) + plekken[voor_komma - 1 - k],))
         delen = [(kk, _cijfer_op(g, kk)) for kk in range(cijfers - 1, -dec - 1, -1) if _cijfer_op(g, kk)]
         rng.shuffle(delen)
         tekst = " + ".join(f"{c_} {AFK[kk]}" for kk, c_ in delen)

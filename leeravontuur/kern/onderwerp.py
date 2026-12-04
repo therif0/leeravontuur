@@ -43,6 +43,7 @@ class Vraag:
     model: object = None   # een visueel model (bv. kern.modellen.Getallenlijn)
     verwacht_tekst: str = ""  # zo tonen we het juiste antwoord, als het anders is dan het getal (bv. "64 rest 4")
     model_na: object = None   # een model dat pas na het nakijken getoond wordt (uitleg die het antwoord verklapt)
+    nadruk: tuple = ()        # plaatsen (indexen in tekst) van tekens die opvallen, bv. welke 2 bedoeld is (#75)
 
     @property
     def verwacht(self):

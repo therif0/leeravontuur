@@ -156,13 +156,13 @@ class Scherm:
         h, w = self.win.getmaxyx()
         if y < 0 or y >= h or x < 0 or x >= w:
             return
-        if self.ascii:
-            s = tekens.naar_ascii(s)
         s = s[:max(0, w - x - (1 if y == h - 1 else 0))]
-        try:
-            self.win.addstr(y, x, s, attr)
-        except curses.error:
-            pass
+        for i, stuk, op in tekens.stukken(s):  # een gemarkeerd teken (tekens.markeer): omgekeerd
+            try:
+                self.win.addstr(y, x + i, tekens.naar_ascii(stuk) if self.ascii else stuk,
+                                attr ^ curses.A_REVERSE if op else attr)
+            except curses.error:
+                pass
 
     def cursor(self, aan, y=None, x=None):
         try:

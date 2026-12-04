@@ -17,7 +17,7 @@ from ..kern.klad import analyseer
 from ..kern.modellen import Getallenlijn
 from ..kern.wiskunde.grootheden import klok_cijfers
 from . import digitaal as DG
-from . import maatje
+from . import maatje, tekens
 from . import voortgang as VG
 from . import modellen as M
 from . import balk as B
@@ -278,9 +278,9 @@ class Oefenaar:
                 pass
             elif lijnen or obj or (len(v.tekst) <= 54 if digi else
                                    vx + VAK.get(v.invoer, 12) + 2 + len(v.eenheid) <= 62):  # past (links van het maatje)
-                s.put(y, x, v.tekst + "  ", "bold")
+                s.put(y, x, tekens.markeer(v.tekst, v.nadruk) + "  ", "bold")
             else:  # lange vraag: over meer regels, het antwoordvak eronder
-                regels = textwrap.wrap(v.tekst, 54)
+                regels = textwrap.wrap(tekens.markeer(v.tekst, v.nadruk), 54)
                 for i, regel in enumerate(regels):
                     s.put(y - 1 + i, x, regel, "bold")
                 vy, vx = y - 1 + len(regels), x

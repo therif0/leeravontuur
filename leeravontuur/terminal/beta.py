@@ -23,7 +23,7 @@ from . import avatar as AV
 from . import digitaal as DG
 from . import indeling as I
 from . import modellen as M
-from . import vak
+from . import tekens, vak
 from ..kern import avatar as A
 from ..kern import overzicht as OZ
 from ..kern.getal import fmt
@@ -264,7 +264,7 @@ class BetaOefenaar(VraagstukVakken, Oefenaar):
                   ord("r") if bezig and richting is not None else None)
         for r in range(vy - groot, vy + groot + 1):  # de band: één spatie van de rand
             s.put(r, links.x + 2, " " * (links.w - 4), "band")
-        s.put(vy, links.x + 4, ruim(v.tekst)[:links.w - 8], "vraag")
+        s.put(vy, links.x + 4, ruim(tekens.markeer(v.tekst, v.nadruk))[:links.w - 8], "vraag")
         self.teken_tip(o, v, obj, tip_r, b.w, bezig, tip, spiek, kop, rol, uitleg)
         self.spiek_zicht = None
         if spiek_r:  # de spiekbrief, altijd open (de vader, 22/11); in een examen niet
@@ -608,9 +608,9 @@ class BetaOefenaar(VraagstukVakken, Oefenaar):
         vak_b = VAK.get(v.invoer, 12)
         ruimte = links.w - 7  # van links.x + 4 tot drie kolommen voor de rechterrand
         achter = (2 + vak_b + 2 + (1 + len(v.eenheid) if v.eenheid else 0)) if vakje else 0
-        tekst = vraag_ruim(v.tekst)
+        tekst = vraag_ruim(tekens.markeer(v.tekst, v.nadruk))
         if len(tekst) + achter > ruimte:  # met lucht past het vak er niet achter: dan zonder lucht
-            tekst = v.tekst
+            tekst = tekens.markeer(v.tekst, v.nadruk)
         op_band = len(tekst) + achter <= ruimte
         lijnen = [tekst] if op_band else regels(tekst, ruimte)
         top = links.y + 1
