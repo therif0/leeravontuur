@@ -564,6 +564,19 @@ class TestExamen(unittest.TestCase):
 
 
 class TestSpeurneus(unittest.TestCase):
+    def test_backspace_zet_de_hint_terug(self):
+        """Toch een andere regel (Backspace of een klik op stap 1): de hint van stap 1 staat er weer."""
+        v = next(v for v in (VS.SPEURNEUS.maak("5", rng=random.Random(z)) for z in range(50)) if v.model.fout)
+        for terug in (curses.KEY_BACKSPACE, ("terug",)):
+            with self.subTest(terug=terug):
+                obj = SpeurInvoer(v, VS.SPEURNEUS)
+                begin = obj.hint
+                obj.toets(ord("1"))
+                self.assertIn("reden", obj.hint)
+                obj.toets(terug)
+                self.assertIsNone(obj.regel)
+                self.assertEqual(obj.hint, begin)
+
     def test_elke_soort_fout(self):
         soorten = set()
         for jaar in ["4", "5", "6", "m1"]:
