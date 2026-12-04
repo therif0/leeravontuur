@@ -46,6 +46,7 @@ class VraagstukInvoer(Plaats):
     eigen_tekst = True
     eigen_tip = True
     geen_tweede_kans = True  # een eigen tweede kans per stap
+    uitwerking = True        # na het nakijken de oplossing tonen; zonder hulp (een examen) niet: dat zet de Oefenaar
 
     def __init__(self, v, o):
         self.v, self.o, self.m = v, o, v.model
@@ -93,6 +94,8 @@ class VraagstukInvoer(Plaats):
         return max(2, min(MAX_KLAD, 16 - self.verhaal_h() - 6))
 
     def hoogte(self, nagekeken=False):
+        if nagekeken and not self.uitwerking:
+            return self.verhaal_h() + 1
         if nagekeken:
             return self.verhaal_h() + 4 + len(self.m.stappen) + len(self.controle_regels())
         return self.verhaal_h() + 4 + self.klad_h() + 2
@@ -114,8 +117,15 @@ class VraagstukInvoer(Plaats):
         if bezig:
             self.teken_stappen(s, r)
             self.hint = self.hint_tekst()
-        else:
+        elif self.uitwerking:
             self.teken_uitwerking(s, r, uitslag)
+        else:  # zonder hulp (een examen): alleen wat het kind zelf schreef, niet of het juist was
+            s.put(r, self.x0, "Antwoord:", "bold")
+            s.put(r, self.x_stap, self.jouw_antwoordzin()[:max(0, self.rechter - self.x_stap)], "")
+
+    def jouw_antwoordzin(self):
+        voor, na = self.m.antwoordzin
+        return f"{voor}{self.antw.strip()}{na}"
 
     def teken_verhaal(self, s, y, bezig):
         breed = VS.BREEDTE + 4
@@ -141,15 +151,15 @@ class VraagstukInvoer(Plaats):
                     if gid:
                         if bezig and self.fase == LEES and not self.onder and self.ids[self.cur] == gid:
                             rol = "invulcursor" if vraagzin else "cursor"
-                        elif gid in self.aangeduid:
+                        elif gid in self.aangeduid and (bezig or self.uitwerking):
                             rol = "goedvak" if gid in nodig else "foutvak"
-                        elif self.tips >= 1 or not bezig:
+                        elif self.tips >= 1 or not bezig and self.uitwerking:
                             rol = "accent2" if gid in nodig else "dim"
                         else:
                             rol = "bold"
                         if bezig:
                             s.zones.voeg(yy, x, 1, len(tekst), ("gegeven", gid))
-                    elif sleutel and (self.tips >= 1 or not bezig):
+                    elif sleutel and (self.tips >= 1 or not bezig and self.uitwerking):
                         rol = "accent"
                     s.put(yy, x, tekst, rol)
                     x += len(tekst)
@@ -691,6 +701,7 @@ def teken_kader(s, y, lijnen, sleutels=False, titel="Het verhaal", x0=X):
 
 
 class _MetTip(Plaats):
+    uitwerking = True  # na het nakijken tonen wat juist was; zonder hulp (een examen) niet: dat zet de Oefenaar
     x0 = X
     """Een invoer-object dat zelf de tip toont (onderaan) en bewaart of er een tip gebruikt werd."""
     eigen_tekst = True
@@ -747,7 +758,9 @@ class SpeurInvoer(_MetTip):
             gekozen = self.regel == i or (self.regel is None and bezig and self.sel == i)
             teken = " "
             rol = "cursor" if gekozen and bezig else ""
-            if not bezig:
+            if not bezig and not self.uitwerking:  # een examen: alleen wat het kind koos
+                teken = "•" if self.regel == i else " "
+            elif not bezig:
                 if i == self.m.fout:
                     teken, rol = "✘", "fout"
                 elif self.regel == i:
@@ -855,7 +868,9 @@ class KeuzeInvoer(_MetTip):
         r += len(self.vraag) + 1
         for j, optie in enumerate(self.m.opties):
             teken, rol = " ", "cursor" if bezig and self.sel == j else ""
-            if not bezig:
+            if not bezig and not self.uitwerking:  # een examen: alleen wat het kind koos
+                teken = "•" if j == self.gekozen else " "
+            elif not bezig:
                 if j == self.m.juist:
                     teken, rol = "✔", "goed"
                 elif j == self.gekozen:

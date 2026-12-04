@@ -223,6 +223,8 @@ class Oefenaar:
         obj = INVOER[v.invoer](v, o) if v.invoer in INVOER else None          # rooster, staartdeling, balk …
         if hasattr(obj, "tweede_kans"):  # een object met een eigen tweede kans volgt de Hulp (een examen: uit)
             obj.tweede_kans = self.hulp.tweede_kans
+        if hasattr(obj, "uitwerking"):  # een vraagstuk toont na het nakijken de oplossing; in een examen niet
+            obj.uitwerking = self.hulp.uitleg_na
         if hasattr(obj, "plaatswaarden"):  # het rooster: de keuze van het kind (#18)
             obj.plaatswaarden = self.app.inst.plaatswaarden
         digi = v.invoer == "klok"  # een tijdstip typ je op een digitaal klokje (#21)
