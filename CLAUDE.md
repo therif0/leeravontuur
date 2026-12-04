@@ -85,7 +85,7 @@ dubbelklik-bestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh`
 - Een fout of iets vreemds gezien buiten de opdracht: melden en voorstellen, niet zelf de opdracht uitbreiden.
   Een kleine fout die het kind zou merken: melden, en na akkoord meteen in dezelfde branch.
 - Testen door de vader gebeurt op een kopie van de gegevens (`LEERAVONTUUR_DATA`), met een testlijst.
-- **Claude voegt nooit samen**, maakt geen tags of releases en verwijdert geen branches: dat doet de vader.
+- **Claude voegt nooit samen** en verwijdert geen branches: dat doet de vader. Tags en releases: zie Uitbrengen.
   De geschiedenis van `main` wordt nooit herschreven.
 - Taal: in het programma en in de documenten van de repo Vlaams-Nederlands; Claude antwoordt de vader in het
   Engels (hij schrijft Nederlands of Engels).
@@ -95,7 +95,9 @@ dubbelklik-bestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh`
 - Elke fase of verbetering op een eigen branch vanaf `main` (bv. `fase-13-werkwoorden`), met een pull request
   naar `main`. Samenvoegen pas als de CI groen is én de vader akkoord geeft (merge-commit, geen squash).
 - Elke versie: `VERSIE` in `leeravontuur/__init__.py`, een stukje in `CHANGELOG.md` (in gewone taal), README
-  bijwerken, na het samenvoegen een tag `vX.Y.Z` en een GitHub-release met de tekst uit de changelog.
+  bijwerken. Een release (de vader, 4/12/2026): alleen bij een nieuwe hoofd- of tussenversie (`X.0.0`, `0.Y.0`),
+  niet bij een herstelversie (`0.34.1`). Na het samenvoegen door de vader maakt Claude dan de tag `vX.Y.Z` op `main`
+  en de GitHub-release met de tekst uit de changelog (ook die van de herstelversies sinds de vorige release).
 - De handleiding (`docs/handleiding/`) wordt niet meer per versie herschreven: dat gebeurt in één
   **handleidingproject** (een volledige test van alle functies + de handleiding voor kind, ouder en coach), als de
   vader het vraagt. Tot dan:
