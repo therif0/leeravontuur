@@ -26,6 +26,7 @@ bouwen, op hun gewone plaats.
 ## Overzicht
 | Bestand | Status |
 |---|---|
+| [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
 | [breuken.md](breuken.md) | geparkeerd tot wiskunde v2 (wiskunde is bevroren) |
 | [licentie.md](licentie.md) | in uitvoering (4/12: eigen licentie in 0.28.1; tijdslicenties en demo, uitgeschakeld) |
 | [opruimen.md](opruimen.md) | gebouwd (16/11, drie pull requests) |
