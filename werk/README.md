@@ -29,6 +29,7 @@ bouwen, op hun gewone plaats.
 | [breuken.md](breuken.md) | geparkeerd tot wiskunde v2 (wiskunde is bevroren) |
 | [licentie.md](licentie.md) | in uitvoering (4/12: eigen licentie in 0.28.1; tijdslicenties en demo, uitgeschakeld) |
 | [opruimen.md](opruimen.md) | gebouwd (16/11, drie pull requests) |
+| [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de vader) |
 | [rekentaal.md](rekentaal.md) | idee, in overleg (3/12: een oefenbundel als voorbeeld; wacht op de keuzes van de vader) |
 | [schermen.md](schermen.md) | klaar voor actie (schermen 1.0, vakken zoals btop; 8 fasen) |
 | [schermen-inventaris.md](schermen-inventaris.md) | inventaris, alle vragen beantwoord (22/11, fase 0 van schermen 1.0) |
