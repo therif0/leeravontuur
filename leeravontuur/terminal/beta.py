@@ -94,7 +94,7 @@ def hint_regels(tekst, breed):
 
 class BetaOefenaar(VraagstukVakken, Oefenaar):
     def _stel_vraag(self, kr, o, v, soort, ses, nr, resultaten, vrij):
-        if v.invoer == "vraagstuk":  # Oplossen (fase 5a, terminal/beta_vraagstuk.py)
+        if v.invoer in ("vraagstuk", "speur", "keuze"):  # de vraagstukken (fase 5, terminal/beta_vraagstuk.py)
             return self._stel_vraagstuk(kr, o, v, soort, ses, nr, resultaten, vrij)
         if v.invoer in INVOER_BETA:
             return self._stel_rooster(kr, o, v, soort, ses, nr, resultaten, vrij)

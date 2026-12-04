@@ -1,5 +1,5 @@
-"""Schermen 1.0, fase 5a: een vraagstuk (Oplossen) in vakken (werk/vraagstukken-scherm.md). Alleen met
-LEERAVONTUUR_BETA=1; een mengklasse voor BetaOefenaar (terminal/beta.py).
+"""Schermen 1.0, fase 5: de vraagstukken in vakken (werk/vraagstukken-scherm.md): Oplossen (5a), Speurneus en
+Schatten en controleren (5b). Alleen met LEERAVONTUUR_BETA=1; een mengklasse voor BetaOefenaar (terminal/beta.py).
 
 - Vraag: het verhaal (zonder band, de vraagzin in de rol `vraagzin`), daaronder de stap van nu (Lees, Plan, Controle),
   de melding en de hint. Na het nakijken: het verhaal en juist/fout.
@@ -7,8 +7,10 @@ LEERAVONTUUR_BETA=1; een mengklasse voor BetaOefenaar (terminal/beta.py).
 - Tip (de tips van het vraagstuk, "Tip n van 4" in de rand) en de Spiekbrief, waar er plaats is.
 - Rechts het maatje en daaronder Stappen (✔ gedaan, ▸ nu, met kort wat er al is); zonder maatje de hele kolom.
 - Na het nakijken: Jouw klad naast Zo kan het, en "Wat ging er mis?" (of "Goed!"); in een examen alleen jouw klad.
-Het vraagstuk zelf (terminal/vraagstuk.py, VraagstukInvoer met vakken = True) doet de toetsen, de tips en het
-nakijken; het bewaren gebeurt zoals in Oefenaar._stel_vraag (de weg van een object met eigen_tekst)."""
+Speurneus en Schatten (5b): het verhaal en de keuzes (`vak_regels` van het object) in Vraag, de tip in Tip, de
+spiekbrief; rechts het maatje, bij de Speurneus met Stappen (Welke regel? Waarom fout?) eronder.
+Het object zelf (terminal/vraagstuk.py; VraagstukInvoer met vakken = True) doet de toetsen, de tips en het nakijken;
+het bewaren gebeurt zoals in Oefenaar._stel_vraag (de weg van een object met eigen_tekst)."""
 
 import curses
 import random
@@ -24,7 +26,7 @@ from .indeling import Rechthoek
 from .kladblad import kort
 from .oefenaar import KORT_HULP, LOF, TAB, vraagtekst
 from .scherm import ENTER, ESC, HULP
-from .vraagstuk import CONTROLE, LEES, PLAN, REKEN, VraagstukInvoer
+from .vraagstuk import CONTROLE, INVOER, LEES, PLAN, REKEN, VraagstukInvoer
 
 VRAAG_B = VS.BREEDTE + 2 * I.BINNEN_X  # zo breed moet Vraag zijn voor een klad-kolom ernaast (het verhaal ongebroken)
 KLAD_B = 34                            # het klad onder het verhaal (80×24); Tip krijgt de rest
@@ -36,15 +38,37 @@ def regels(tekst, breed, inspring=""):
     return textwrap.wrap(tekst, breed, subsequent_indent=inspring) or [""]
 
 
+def vraag_vanaf(zinnen):
+    """Het hoeveelste woord de vraagzin (de laatste zin, met een ?) begint, of None."""
+    vraag = zinnen[-1] if zinnen else []
+    return len(V.woorden(zinnen[:-1])) if "?" in "".join(st.tekst for st in vraag) else None
+
+
+def teken_verhaal(s, y, x, lijnen, vanaf):
+    """Het verhaal zonder aanduiden (Speurneus, Schatten): de gegevens vet, de vraagzin in de rol vraagzin."""
+    nr = 0
+    for i, regel in enumerate(lijnen):
+        xx = x
+        for woord in regel:
+            for tekst, gid, _ in woord:
+                s.put(y + i, xx, tekst, "bold" if gid else "vraagzin" if vanaf is not None and nr >= vanaf else "")
+                xx += len(tekst)
+            xx += 1
+            nr += 1
+
+
 class VraagstukVakken:
     """Voor BetaOefenaar: _stel_vraagstuk (de lus) en teken_vraagstuk (de vakken)."""
 
     def _stel_vraagstuk(self, kr, o, v, soort, ses, nr, resultaten, vrij):
         s = self.s
-        obj = VraagstukInvoer(v, o)
-        obj.vakken = True
+        obj = INVOER[v.invoer](v, o)  # Oplossen, de Speurneus of een keuzevraag (Schatten en controleren)
+        oplossen = isinstance(obj, VraagstukInvoer)
+        if oplossen:
+            obj.vakken = True
+            obj.tweede_kans = self.hulp.tweede_kans
         obj.uitwerking = self.hulp.uitleg_na
-        obj.tweede_kans = self.hulp.tweede_kans
+        teken = self.teken_vraagstuk if oplossen else self.teken_keuzevraag
         spiek = bool(o.spiekbrief()) and self.hulp.spiekbrief
         goed, buf, getal, d, extra = None, "", None, None, ""
         tip = tip_gebruikt = False
@@ -66,8 +90,8 @@ class VraagstukVakken:
             if not self.hulp.tips:  # zonder hulp (een examen): geen F1
                 knoppen = [kn for kn in knoppen if kn[2] != HULP]
             s.nieuw(kr, knoppen)
-            self.teken_vraagstuk(o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg,
-                                 gezicht, ballon, spring)
+            teken(o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg, gezicht, ballon,
+                  spring)
             if spring:
                 s.pauze(170)
                 spring = False
@@ -126,15 +150,20 @@ class VraagstukVakken:
 
     # ---- tekenen ---------------------------------------------------------------------------------------
 
-    def vraagstuk_indeling(self):
+    def vraagstuk_indeling(self, klad=True, stappen=True):
         """De vakken: oefenscherm met een klad-kolom waar Vraag dan nog VRAAG_B breed is; de rechterkolom = het maatje
-        (als het kind het wil) en daaronder Stappen. Geeft (ind, maatje, stappen)."""
+        (als het kind het wil) en daaronder Stappen. Zonder Stappen (Schatten): de kolom alleen voor het maatje.
+        Geeft (ind, maatje, stappen)."""
         s = self.s
         h, w = s.maat()
         klok = s.klokvenster is not None and s.klokvenster.toont()
-        ind = I.oefenscherm(h, w, maatje=not klok, klokvenster=klok, klad=True, vraag_b=VRAAG_B)
+        avatar = self.app.inst.avatar
+        ind = I.oefenscherm(h, w, maatje=not klok and (stappen or avatar), klokvenster=klok, klad=klad,
+                            vraag_b=VRAAG_B)
         kolom, maatje_r, stappen_r = ind.maatje, None, None
-        if kolom and self.app.inst.avatar:
+        if kolom and not stappen:
+            maatje_r = kolom
+        elif kolom and avatar:
             maatje_r = Rechthoek(kolom.y, kolom.x, I.MAATJE_H, kolom.w)
             stappen_r = Rechthoek(kolom.y + I.MAATJE_H, kolom.x, kolom.h - I.MAATJE_H, kolom.w)
         elif kolom:
@@ -234,9 +263,14 @@ class VraagstukVakken:
                 s.put(y + len(kop_r), x, kort("Jouw antwoord: " + obj.jouw_antwoordzin(), rechts - x), "")
         self.spiek_zicht = None
         if bezig:
+            inhoud = self.vraagstuk_tip(obj, spiek, tip_r)
+            tip_r, spiek_r = self.groei_tip(tip_r, spiek_r, inhoud[2])
+            if wide and klad_r:  # het klad stopt boven de spiekbrief (die kan door de tip gekrompen zijn)
+                klad_r = Rechthoek(klad_r.y, klad_r.x, (spiek_r.y if spiek_r else links.onder) - klad_r.y, klad_r.w)
             if klad_r:
                 self.teken_vraagstuk_klad(obj, klad_r)
-            self.teken_vraagstuk_tip(obj, tip_r, spiek)
+            if tip_r and tip_r.h >= 3:
+                self.teken_tipvak(tip_r, *inhoud)
         else:
             self.teken_vraagstuk_na(o, v, obj, links, vraag_r, breed, goed, rol, uitleg, spiek)
             spiek_r = None
@@ -263,26 +297,35 @@ class VraagstukVakken:
         if actief and plek:
             obj.cursor_pos = plek
 
-    def teken_vraagstuk_tip(self, obj, r, spiek):
-        """Het vak Tip: de tips van het vraagstuk, met "Tip n van 4" in de rand."""
-        if r is None or r.h < 3:
-            return
+    def vraagstuk_tip(self, obj, spiek, r):
+        """Wat in het vak Tip komt: (titel, knop in de rand, tekst, rol); de tips van het vraagstuk, "Tip n van 4"."""
         if not self.hulp.tips:
-            self.teken_tipvak(r, "Tip", "", "Geen tips in deze reeks.", "dim")
-            return
-        if obj.tiptekst:
-            titel = f"Tip {min(obj.tips, 4)} van 4"
-            tekst = re.sub(r"^Tip \d: ", "", obj.tiptekst)  # het nummer staat al in de rand
-            tekst = tekst[:1].upper() + tekst[1:]
-            if tekst.endswith(KORT_HULP):
-                tekst = tekst[:-len(KORT_HULP)]
-            if spiek and obj.tips_op and len(regels(tekst + KORT_HULP, r.binnen.w)) <= r.h - 2:
-                tekst += KORT_HULP
-            trol = "accent"
-        else:
-            titel, tekst, trol = "Tip", "F1 = tip 1 van 4", "dim"
-        knop = "F1 spiekbrief" if spiek and obj.tips_op else "F1 volgende" if obj.tips else "F1"
-        self.teken_tipvak(r, titel, knop, tekst, trol)
+            return "Tip", "", "Geen tips in deze reeks.", "dim"
+        if not obj.tiptekst:
+            return "Tip", "F1", "F1 = tip 1 van 4", "dim"
+        tekst = re.sub(r"^Tip \d: ", "", obj.tiptekst)  # het nummer staat al in de rand
+        tekst = tekst[:1].upper() + tekst[1:]
+        if tekst.endswith(KORT_HULP):
+            tekst = tekst[:-len(KORT_HULP)]
+        if spiek and obj.tips_op:
+            tekst += KORT_HULP
+        knop = "F1 spiekbrief" if spiek and obj.tips_op else "F1 volgende"
+        return f"Tip {min(obj.tips, 4)} van 4", knop, tekst, "accent"
+
+    @staticmethod
+    def groei_tip(tip_r, spiek_r, tekst):
+        """Past de tip niet in het vak Tip, dan groeit het vak in de spiekbrief: die krimpt, of valt weg als er minder
+        dan SPIEK_MIN rijen zouden overblijven. Geeft (tip, spiekbrief)."""
+        if tip_r is None or spiek_r is None:
+            return tip_r, spiek_r
+        nodig = len(regels(tekst, tip_r.binnen.w)) + 2
+        if nodig <= tip_r.h:
+            return tip_r, spiek_r
+        extra = nodig - tip_r.h
+        if spiek_r.h - extra >= I.SPIEK_MIN:
+            return (Rechthoek(tip_r.y, tip_r.x, nodig, tip_r.w),
+                    Rechthoek(spiek_r.y + extra, spiek_r.x, spiek_r.h - extra, spiek_r.w))
+        return Rechthoek(tip_r.y, tip_r.x, spiek_r.onder - tip_r.y, tip_r.w), None
 
     def teken_stappenvak(self, obj, r, goed):
         """Rechts: de 4 stappen (✔ gedaan, ▸ nu) met eronder kort wat er al is; een klik = naar die stap."""
@@ -329,3 +372,77 @@ class VraagstukVakken:
         sy = uy + max(0, uh)
         if spiek and links.onder - sy >= I.SPIEK_MIN:
             self.teken_spiek(o, v, Rechthoek(sy, links.x, links.onder - sy, breed))
+
+    def teken_keuzevraag(self, o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg,
+                         gezicht, ballon, spring):
+        """De Speurneus en een keuzevraag (Schatten en controleren, 5b): Vraag (het verhaal en de keuzes), Tip, de
+        spiekbrief; rechts het maatje, bij de Speurneus met Stappen. Na het nakijken: de uitleg in plaats van Tip."""
+        s = self.s
+        speur = hasattr(obj, "stappen_regels")
+        ind, maatje_r, stappen_r = self.vraagstuk_indeling(klad=False, stappen=speur)
+        links, b = ind.links, ind.links.binnen
+        bezig = goed is None
+        m = obj.m
+        obj.plaats(b.x, b.w)
+        lijnen = V.regels(m.verhaal.zinnen, b.w)
+        from .beta import hint_regels
+        hint = hint_regels(obj.hint, b.w)[:2] if bezig else []
+        onder = [] if bezig else regels(kop, b.w)  # juist/fout (een examen: "bewaard"; de keuze staat er met •)
+        grens = links.h - (3 if bezig else UITLEG_MIN)
+        rijen = obj.vak_regels(b.w, goed)
+
+        def hoogte():
+            return 1 + len(lijnen) + 1 + len(rijen) + 1 + (len(hint) if bezig else len(onder)) + 1
+        while hoogte() > grens and hint:  # te hoog: eerst de hint, dan korter (Speurneus: alleen de gekozen regel)
+            hint.pop()
+        if hoogte() > grens:
+            rijen = obj.vak_regels(b.w, goed, kort=True)
+        self.teken_reeks(ind, ses, nr, resultaten, vrij, goed)
+        titel, niveau = self.vraag_titel(links, soort, nr, vrij, goed)
+        vraag_r, tip_r, spiek_r = I.verdeel(links, min(hoogte(), links.h), bezig, spiek)
+        vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau)
+        x, y = b.x, vraag_r.y + 1
+        teken_verhaal(s, y, x, lijnen, vraag_vanaf(m.verhaal.zinnen))
+        y += len(lijnen) + 1
+        for tekst, ro, actie in rijen:
+            if y < vraag_r.onder - 1:
+                s.put(y, x, tekst[:b.w], ro)
+                if actie:
+                    s.zones.voeg(y, x, 1, b.w, actie)
+            y += 1
+        y += 1
+        for i, stuk in enumerate(hint if bezig else onder):
+            if y + i < vraag_r.onder - 1:
+                s.put(y + i, x, stuk, "dim" if bezig else rol)
+        self.spiek_zicht = None
+        if bezig:
+            if not self.hulp.tips:
+                inhoud = ("Tip", "", "Geen tips in deze reeks.", "dim")
+            elif obj.tip_aan:
+                inhoud = ("Tip", "F1 spiekbrief" if spiek else "F1", obj.hulp(o) + (KORT_HULP if spiek else ""),
+                          "accent")
+            else:
+                inhoud = ("Tip", "F1", "F1 = een tip.", "dim")
+            tip_r, spiek_r = self.groei_tip(tip_r, spiek_r, inhoud[2])
+            if tip_r and tip_r.h >= 3:
+                self.teken_tipvak(tip_r, *inhoud)
+        elif obj.uitwerking and tip_r:
+            inhoud = list(dict.fromkeys(uitleg))
+            nodig = sum(len(regels(r[0] if isinstance(r, tuple) else r, tip_r.binnen.w)) for r in inhoud) + 2
+            uh = min(I.UITLEG_H, nodig, links.onder - tip_r.y)  # zo hoog als de uitleg; de rest: de spiekbrief
+            if inhoud and uh >= 3:
+                self.teken_uitleg(Rechthoek(tip_r.y, tip_r.x, uh, tip_r.w), rol, inhoud)
+                rest = links.onder - (tip_r.y + uh)
+                spiek_r = Rechthoek(tip_r.y + uh, links.x, rest, links.w) if spiek and rest >= I.SPIEK_MIN else None
+            else:
+                spiek_r = (Rechthoek(tip_r.y, links.x, links.onder - tip_r.y, links.w)
+                           if spiek and links.onder - tip_r.y >= I.SPIEK_MIN else None)
+        else:
+            spiek_r = None
+        if spiek_r:
+            self.teken_spiek(o, v, spiek_r)
+        if stappen_r and stappen_r.h >= 4:
+            self.teken_stappenvak(obj, stappen_r, goed)
+        if maatje_r:
+            self.teken_maatje(maatje_r, goed, tip, gezicht, ballon, spring)
+        s.cursor(False)
