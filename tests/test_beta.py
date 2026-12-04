@@ -734,3 +734,24 @@ class TestSpeurneusSchatten(Basis):
                             if "[F1]" in b:
                                 tip = next(i for i, r in enumerate(rijen) if "╭─┤ Tip" in r)
                                 self.assertNotIn("╰", rijen[tip + 1][ind.links.x:ind.links.x + 3])
+
+
+class TestMaatjeBallon(unittest.TestCase):
+    """De ballon van het maatje staat er heel of niet: nooit afgebroken midden in een zin (een kort vak boven
+    Stappen)."""
+
+    def ballon(self, h, tekst):
+        from types import SimpleNamespace
+        from leeravontuur.terminal import beta as B, indeling as I
+        gezet = []
+        s = SimpleNamespace(put=lambda y, x, t, rol=None: gezet.append((y, t)))
+        zelf = SimpleNamespace(s=s, app=None)
+        with mock.patch.object(B.AV, "kan_pixels", lambda s: False), mock.patch.object(B.vak, "teken", lambda *a, **k: None):
+            B.BetaOefenaar.teken_maatje(zelf, I.Rechthoek(1, 60, h, 20), False, False, "normaal", tekst, False)
+        return [t for y, t in gezet if y >= 1 + I.MAATJE_H - 2]
+
+    def test_heel_of_niet(self):
+        from leeravontuur.terminal import indeling as I
+        self.assertEqual(self.ballon(I.MAATJE_H, "Niet erg, volgende lukt!"), [])  # 2 regels, plaats voor 1
+        self.assertEqual(self.ballon(I.MAATJE_H, "Goed zo!"), ["Goed zo!"])
+        self.assertEqual(self.ballon(22, "Niet erg, volgende lukt!"), ["Niet erg,", "volgende lukt!"])

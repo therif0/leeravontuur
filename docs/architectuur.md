@@ -243,6 +243,11 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   maatje (`MAATJE_H`) en daaronder Stappen. Nakijken en bewaren zoals de weg van een object met `eigen_tekst` in
   `Oefenaar._stel_vraag` (`tests/test_beta.TestVraagstuk` vergelijkt de bewaarde antwoorden). Zonder hulp (een examen):
   `uitwerking = False` en `tweede_kans = False` op het object (oud en nieuw scherm; de Oefenaar zet ze).
+  Speurneus (`"speur"`, `SpeurInvoer`) en Schatten en controleren (`"keuze"`, `KeuzeInvoer`) gaan door dezelfde lus
+  (`INVOER[v.invoer]`) en worden getekend door `teken_keuzevraag`: het verhaal en `vak_regels` in Vraag, Stappen alleen
+  bij de Speurneus (`SpeurInvoer.stappen_regels`; een klik op stap 1 = de actie `("terug",)` = Backspace), zonder
+  Stappen krijgt het maatje de hele kolom (`vraagstuk_indeling(klad=False, stappen=...)`). Een lange tip groeit in de
+  spiekbrief (`groei_tip`); na het nakijken is de uitleg zo hoog als nodig (tot `UITLEG_H`).
 - `BetaOefenaar._stel_gewoon`: dezelfde werkwijze, hetzelfde nakijken en bewaren als `Oefenaar._stel_vraag`
   (`tests/test_beta.py` bewaakt het klad, de tweede kans, het examen en wat er bewaard wordt).
   Een model (`v.model`, na het nakijken `v.model_na`), aanduiden op de getallenlijn (de zoomstapel en

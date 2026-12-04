@@ -303,7 +303,10 @@ niet netjes op te lossen is, en bij elke **schets** (★).
      examen) geen oplossing, geen ✔ ✘ en geen eigen tweede kans meer, ook in Speurneus en Schatten (oud scherm ook).
      - **Gezien:** de uitleg herhaalde soms een regel (de diagnose en de uitleg zeggen hetzelfde, ook op het oude
        scherm); de vakken tonen elke regel één keer.
-   - 5b (0.34.0): Speurneus en Schatten en controleren.
+   - **5b ✔ (0.34.0, branch `schermen-5b-speurneus-schatten`):** Speurneus (met Stappen: Welke regel? Waarom fout?)
+     en Schatten en controleren (zonder Stappen) in vakken. Het oude scherm blijft gelijk (2158 beelden vergeleken).
+     - **Gezien:** in de Speurneus blijft na Backspace de hint "↑↓ of a, b, c …" staan tot je een regel kiest (ook op
+       het oude scherm).
 6. **Taal:** Zinsdelen (scherm 3); Werkwoordspelling (★ eerst een schets: kofschip, bron, gevonden). Tab blijft.
 7. **Rond de oefening:**
    - Menu's met een kaartje (scherm 4; nieuw in de kern: "Moeilijk voor jou").
