@@ -2,6 +2,18 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.31.0 — Nieuwe schermen (bèta): tekeningen, de getallenlijn en het klokje in het vak Vraag
+- **Zonder `LEERAVONTUUR_BETA=1` verandert er niets.**
+- Met de bèta staan nu ook de vragen met een **tekening** in de nieuwe schermen: het honderdveld, de procentstrook,
+  de breukbalken, de groepjes, de figuur op het rooster, de wijzerklok en de getallenlijn. De tekening staat in het vak
+  Vraag, onder de vraag. Naast een hoge tekening (het honderdveld, de klok) staan het antwoord en de meldingen ernaast.
+- **Aanduiden op de getallenlijn** (met ←→, een klik, + en − om te zoomen, of het scrollwiel) en het **digitale
+  klokje** (een tijdstip typen) staan ook in het vak Vraag. Met het klokvenster blijft de kolom van het maatje vrij.
+- Is een tekening te breed, dan wijkt eerst het maatje; is er dan nog geen plaats voor de klad-kolom, dan komt het klad
+  onder de vraag, met Tip ernaast.
+- De invoer-objecten (zelf kleuren in het honderdveld of de breukbalk, de wijzers zetten, de schatkaart) en
+  Eenheden omzetten blijven nog op het oude scherm (de volgende versie).
+
 ## 0.30.0 — Nieuwe schermen (bèta): de gewone rekenvragen in vakken
 - **Zonder `LEERAVONTUUR_BETA=1` verandert er niets.**
 - Met de bèta krijgen ook de gewone rekenvragen (Getallen, Hoofdrekenen, Breuken en procenten, Formules,

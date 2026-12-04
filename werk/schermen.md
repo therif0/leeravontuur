@@ -266,7 +266,25 @@ niet netjes op te lossen is, en bij elke **schets** (★).
        knipte de laatste letter van een lange regel af.
 4. **Modellen en invoer-objecten:** getallenlijn (en aanduiden met zoom), breukbalk, cm²-veld, schatkaart, klok
    (wijzers, digitaal klokje, klokvenster), groepjes, strook, figuur, hoek: volle breedte links. Cijferen (rooster,
-   staartdeling) op de nieuwe bouwstenen.
+   staartdeling) op de nieuwe bouwstenen. In twee versies:
+   - ✔ **4a · modellen** (0.31.0, branch `schermen-4a-modellen`). Gebouwd (3/12):
+     - `beta.gewoon` = geen invoer-object: een vraag met een model, aanduiden op de getallenlijn en het digitale
+       klokje gaan nu ook naar het vak Vraag (`BetaOefenaar.vraag_inhoud`).
+     - Het model staat onder de band; na het nakijken `v.model_na` (zoals het oude scherm). Naast een hoog model
+       (honderdveld, figuur, wijzerklok) komen het antwoordvak, het klokje, de melding en de hint ernaast.
+     - Aanduiden: dezelfde zoomstapel en `lijn_toets` als het oude scherm; een rij "Ingezoomd (n×) …" boven de lijn;
+       het wiel zoomt op de lijn (de spiekbrief scrollt dan met PgUp/PgDn). Geen klad (zoals vroeger).
+     - Het digitale klokje: met kader als het past, anders compact (naast een hoge klok altijd compact).
+     - Het klokvenster: de klok wordt eerst in het venster gezet, daarna gekozen; de kolom van het maatje blijft vrij.
+     - De indeling (`kies_indeling`): de eerste die past, gemeten: met maatje → zonder maatje; met klad: klad-kolom
+       (Vraag 36 breed, dan zo breed als kan) → het klad onder de vraag met Tip ernaast (geen spiekbrief); als het
+       moet zonder lege rij onder de band. Een test bewaakt dat in elk onderwerp op 80×24, 120×40 en 240×67 altijd
+       een indeling past.
+     - **Gezien:** na het nakijken kan de indeling veranderen (bv. Breuken optellen: tijdens de vraag geen tekening,
+       daarna de brede breukbalken: het maatje wijkt en het klad gaat onder de vraag).
+     - **Vraag voor de vader:** een breed model op 80×24: het maatje wijkt (zo gebouwd), of de tekening kleiner?
+   - **4b · invoer-objecten** (0.32.0, branch `schermen-4b-objecten`): breukbalk, honderdveld, schatkaart, wijzers
+     in het vak Vraag; Eenheden omzetten; Cijferen op dezelfde stukken.
 5. **Vraagstukken** (★ eerst een schets van het ontwerp, ook de kleuren): het verhaal, Stappen rechts, de klad-kolom,
    de pijltjes, tips in Tip; Speurneus en Schatten en controleren.
 6. **Taal:** Zinsdelen (scherm 3); Werkwoordspelling (★ eerst een schets: kofschip, bron, gevonden). Tab blijft.
