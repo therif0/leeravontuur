@@ -47,6 +47,7 @@ class VraagstukInvoer(Plaats):
     eigen_tip = True
     geen_tweede_kans = True  # een eigen tweede kans per stap
     uitwerking = True        # na het nakijken de oplossing tonen; zonder hulp (een examen) niet: dat zet de Oefenaar
+    tweede_kans = True       # de eigen tweede kans (een hulpje en klad maken); een examen: uit (zet de Oefenaar)
 
     def __init__(self, v, o):
         self.v, self.o, self.m = v, o, v.model
@@ -593,7 +594,7 @@ class VraagstukInvoer(Plaats):
             return None
         juist = self.o.nakijken(self.v, getal)
         analyse = VS.analyseer_klad(self.m, [r for _, r in self.klad])
-        if not juist and self.eerste is None:
+        if not juist and self.eerste is None and self.tweede_kans:
             # eerste poging fout: een hulpje en klad maken
             self.eerste = self.antw.strip()
             d = self.o.diagnose(self.v, getal)

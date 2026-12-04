@@ -44,6 +44,7 @@ class VraagstukVakken:
         obj = VraagstukInvoer(v, o)
         obj.vakken = True
         obj.uitwerking = self.hulp.uitleg_na
+        obj.tweede_kans = self.hulp.tweede_kans
         spiek = bool(o.spiekbrief()) and self.hulp.spiekbrief
         goed, buf, getal, d, extra = None, "", None, None, ""
         tip = tip_gebruikt = False
@@ -319,7 +320,7 @@ class VraagstukVakken:
             s.put(y + 1 + i, links.x + jw + 2, kort(st.reken, breed - jw - 4), "")
         uy = y + kh
         inhoud = list(dict.fromkeys(uitleg)) + [("Antwoord: " + VS.antwoordzin(m, v.antwoord), "")]  # geen dubbels
-        if m.controle:
+        if m.controle and not any(m.controle[2] in (r[0] if isinstance(r, tuple) else r) for r in inhoud):
             inhoud.append((f"Kan dat? {m.controle[2]}", "dim"))
         nodig = sum(len(regels(r[0] if isinstance(r, tuple) else r, breed - 2 * I.BINNEN_X)) for r in inhoud) + 2
         uh = min(I.UITLEG_H, nodig, links.onder - uy)  # zo hoog als de uitleg: de rest is voor de spiekbrief
