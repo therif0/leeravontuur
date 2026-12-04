@@ -645,3 +645,113 @@ class TestVraagstuk(Basis):
                         if "[F1]" in b:
                             tip = next(i for i, r in enumerate(rijen) if "╭─┤ Tip" in r)
                             self.assertNotIn("╰", rijen[tip + 1][ind.links.x:ind.links.x + 3])
+
+
+class TestSpeurneusSchatten(Basis):
+    """Fase 5b: de Speurneus (met Stappen: Welke regel? Waarom fout?) en Schatten en controleren (zonder Stappen) in
+    vakken: het verhaal en de keuzes in Vraag, de tip in Tip, de spiekbrief, het maatje."""
+
+    def vragen(self, oid, jaar, n=6):
+        o = ONDERWERPEN[oid]
+        return o, [o.maak(jaar, rng=random.Random(z)) for z in range(n)]
+
+    def speel_vast(self, oid, jaar, toetsen, aan="1", n=6, **opties):
+        o, vragen = self.vragen(oid, jaar, n)
+        with MetBeta(aan), mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, j: [(o, v) for v in vragen]):
+            scherm, app = self.speel([*naar(o, "Enter"), *toetsen, ESC, ESC, ESC, ESC, ESC, ESC], **opties)
+        return scherm, app, vragen
+
+    def test_bewaard_zoals_op_het_gewone_scherm(self):
+        D = curses.KEY_DOWN
+        gevallen = [("wiskunde.vraagstukken.speurneus", [F1, "1", "b", OK, D, OK, D, OK, OK, "2", "a", OK, "0"]),
+                    ("wiskunde.vraagstukken.schatten", [F1, "b", OK, D, OK, OK, "a", OK])]
+        velden = ("vraag", "gegeven", "juist", "diagnose", "hulp", "extra", "verwacht", "vaardigheid", "modus")
+        for oid, toetsen in gevallen:
+            with self.subTest(oid=oid):
+                uit = []
+                for aan in ("1", None):
+                    self.tearDown()
+                    self.setUp()
+                    scherm, app, _ = self.speel_vast(oid, "5", toetsen, aan=aan)
+                    uit.append([{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)])
+                    self.assertEqual(self.ergens(scherm, "╭─┤ Vraag 1 van 6 ├"), aan == "1")
+                self.assertGreaterEqual(len(uit[0]), 3)
+                self.assertEqual(uit[0], uit[1])
+
+    def test_speurneus_stappen_en_klikken(self):
+        scherm, _, vragen = self.speel_vast("wiskunde.vraagstukken.speurneus", "5", ["1"])
+        beeld = next(b for b in reversed(scherm.beelden) if "╭─┤ Stappen ├" in b)
+        for tekst in ("✔ 1 Welke regel?", "regel 1", "▸ 2 Waarom fout?", "Wat ging er mis in regel 1?", "▸ a)",
+                      "┤ Maatje ├", "╭─┤ Tip ├"):
+            self.assertIn(tekst, beeld)
+        scherm, _, _ = self.speel_vast("wiskunde.vraagstukken.speurneus", "5", ["1", ("klik_op", ("terug",))])
+        self.assertIn("▸ 1 Welke regel?", next(b for b in reversed(scherm.beelden) if "╭─┤ Stappen ├" in b))
+
+    def test_schatten_zonder_stappen_de_tip_in_tip(self):
+        scherm, _, vragen = self.speel_vast("wiskunde.vraagstukken.schatten", "5", [F1])
+        beeld = next(b for b in reversed(scherm.beelden) if "┤ Vraag 1 van 6 ├" in b)
+        self.assertNotIn("Stappen", beeld)
+        self.assertIn("┤ Maatje ├", beeld)
+        self.assertIn("Rond de getallen af", beeld)
+        self.assertIn("┤ F1 spiekbrief ├", beeld)
+
+    def test_examen_niets_verklappen(self):
+        from leeravontuur.kern import reeks
+        for oid, toetsen in (("wiskunde.vraagstukken.speurneus", ["1", "b"]), ("wiskunde.vraagstukken.schatten", ["b"])):
+            with self.subTest(oid=oid), mock.patch.object(reeks.Hulp, "ALLES", reeks.Hulp.EXAMEN):
+                scherm, app, _ = self.speel_vast(oid, "5", toetsen)
+                beeld = next(b for b in scherm.beelden if "Je antwoord is bewaard." in b)
+                beeld = "\n".join(beeld.splitlines()[2:])  # de kop (de reeks) hoort niet bij het vraagstuk
+                for tekst in ("✔", "✘", "Wat ging er mis?", "[F1]", "┤ Spiekbrief ├"):
+                    self.assertNotIn(tekst, beeld)
+                self.assertIn("•", beeld)
+
+    def test_past_op_elke_grootte_in_elk_leerjaar(self):
+        """Elke Speurneus en elke keuzevraag (12 per leerjaar): geen tekst over een rand, het hele verhaal staat er en
+        Tip heeft minstens één rij; ook als de redenen er staan en na het nakijken."""
+        from leeravontuur.terminal import indeling as I
+        rand = set("│╭╮╰╯├┤─ ")
+        gevallen = [("wiskunde.vraagstukken.speurneus", [F1, "1", "b", OK], ("4", "5", "6", "m1")),
+                    ("wiskunde.vraagstukken.schatten", [F1, "b", OK], ("3", "4", "5", "6", "m1"))]
+        for oid, per_vraag, jaren in gevallen:
+            for jaar in jaren:
+                for h, w in ((24, 80), (40, 120), (67, 240)):
+                    with self.subTest(oid=oid, jaar=jaar, maat=(h, w)):
+                        self.tearDown()
+                        self.setUp()
+                        scherm, app, vragen = self.speel_vast(oid, jaar, per_vraag * 12, n=12, hoogte=h, breedte=w)
+                        self.assertEqual(len(app.opslag.antwoorden(app.kind.id)), 12)
+                        ind = I.oefenscherm(h, w, maatje=True)
+                        kolommen = {ind.links.x, ind.links.rechts - 1, ind.maatje.x, ind.maatje.rechts - 1}
+                        beelden = [b for b in scherm.beelden if "╭─┤ Vraag" in b]
+                        self.assertGreater(len(beelden), 24)
+                        for b in beelden:
+                            rijen = b.splitlines()
+                            for y in range(ind.blok.y + (3 if ind.groot else 1), ind.blok.onder):
+                                for x in kolommen:
+                                    self.assertIn(rijen[y][x], rand, f"rij {y}, kolom {x}:\n{b}")
+                            self.assertIn("?", b)
+                            if "[F1]" in b:
+                                tip = next(i for i, r in enumerate(rijen) if "╭─┤ Tip" in r)
+                                self.assertNotIn("╰", rijen[tip + 1][ind.links.x:ind.links.x + 3])
+
+
+class TestMaatjeBallon(unittest.TestCase):
+    """De ballon van het maatje staat er heel of niet: nooit afgebroken midden in een zin (een kort vak boven
+    Stappen)."""
+
+    def ballon(self, h, tekst):
+        from types import SimpleNamespace
+        from leeravontuur.terminal import beta as B, indeling as I
+        gezet = []
+        s = SimpleNamespace(put=lambda y, x, t, rol=None: gezet.append((y, t)))
+        zelf = SimpleNamespace(s=s, app=None)
+        with mock.patch.object(B.AV, "kan_pixels", lambda s: False), mock.patch.object(B.vak, "teken", lambda *a, **k: None):
+            B.BetaOefenaar.teken_maatje(zelf, I.Rechthoek(1, 60, h, 20), False, False, "normaal", tekst, False)
+        return [t for y, t in gezet if y >= 1 + I.MAATJE_H - 2]
+
+    def test_heel_of_niet(self):
+        from leeravontuur.terminal import indeling as I
+        self.assertEqual(self.ballon(I.MAATJE_H, "Niet erg, volgende lukt!"), [])  # 2 regels, plaats voor 1
+        self.assertEqual(self.ballon(I.MAATJE_H, "Goed zo!"), ["Goed zo!"])
+        self.assertEqual(self.ballon(22, "Niet erg, volgende lukt!"), ["Niet erg,", "volgende lukt!"])

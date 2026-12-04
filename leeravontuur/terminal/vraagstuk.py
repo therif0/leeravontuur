@@ -800,6 +800,8 @@ class SpeurInvoer(_MetTip):
             if k[0] == "reden":
                 self.reden = k[1]
                 return self.klaar()
+            if k[0] == "terug":  # een klik op stap 1 of op de gekozen regel: zoals Backspace
+                self.regel = None
             return None
         ch = teken_van(k)
         if self.regel is None:
@@ -823,6 +825,62 @@ class SpeurInvoer(_MetTip):
         elif k in BACKSPACE:
             self.regel = None  # toch een andere regel
         return None
+
+    def vak_regels(self, breed, uitslag=None, kort=False):
+        """De schermen met vakken: wat onder het verhaal komt, als (tekst, rol, klik) per rij, gebroken op breed.
+        kort: als het vak te klein is (eens een regel gekozen: alleen die regel, geen lege rijen)."""
+        bezig, m = uitslag is None, self.m
+        uit = [(stuk, "bold", None) for stuk in textwrap.wrap(f"{m.wie} loste het zo op. Zit er een fout in?", breed)]
+        if not kort:
+            uit.append(("", "", None))
+        for i, tekst in enumerate(m.regels, 1):
+            if kort and bezig and self.regel is not None and i != self.regel:
+                continue
+            gekozen = self.regel == i or (self.regel is None and bezig and self.sel == i)
+            teken, rol = ("▸", "bold") if gekozen and bezig else (" ", "")
+            if not bezig and not self.uitwerking:  # een examen: alleen wat het kind koos
+                teken = "•" if self.regel == i else " "
+            elif not bezig:
+                if i == m.fout:
+                    teken, rol = "✘", "fout"
+                elif self.regel == i:
+                    teken, rol = "?", "accent"
+            actie = ("regel", i) if bezig and self.regel is None else ("terug",) if bezig else None
+            for j, stuk in enumerate(textwrap.wrap(tekst, breed - 5) or [""]):
+                uit.append(((f"{teken} {i}  " if j == 0 else "     ") + stuk, rol, actie))
+        if bezig and self.regel is None:
+            uit.append((f"{'▸' if self.sel == 0 else ' '} 0  Alles is juist!", "bold" if self.sel == 0 else "goed",
+                        ("regel", 0)))
+        elif bezig:
+            if not kort:
+                uit.append(("", "", None))
+            uit.append((f"Wat ging er mis in regel {self.regel}?", "bold", None))
+            for j, reden in enumerate(m.redenen):
+                for k, stuk in enumerate(textwrap.wrap(f"{'abc'[j]}) {reden}", breed - 2, subsequent_indent="   ")):
+                    uit.append(((("▸ " if self.reden == j else "  ") if k == 0 else "  ") + stuk,
+                                "bold" if self.reden == j else "", ("reden", j)))
+        return uit
+
+    def stappen_regels(self, uitslag=None, examen=False):
+        """Het vak Stappen: 1 Welke regel? en 2 Waarom fout? (✔ gedaan, ▸ nu; na het nakijken ✔ of ✘)."""
+        m = self.m
+        if uitslag is None:
+            een = ("✔", "goed") if self.regel else ("▸", "bold")
+            twee = ("▸", "bold") if self.regel else (" ", "dim")
+        elif examen:
+            een, twee = ("·", ""), ((" ", "") if self.sel == 0 else ("·", ""))
+        else:
+            regel_ok = (self.sel == 0 and not m.fout) or (self.regel is not None and self.regel == m.fout)
+            een = ("✔", "goed") if regel_ok else ("✘", "fout")
+            twee = ((" ", "") if self.sel == 0 or self.regel is None or not regel_ok else
+                    ("✔", "goed") if self.reden == m.reden else ("✘", "fout"))
+        uit = [(f"{een[0]} 1 Welke regel?", een[1], ("terug",) if uitslag is None and self.regel else None)]
+        if self.regel:
+            uit.append((f"    regel {self.regel}", "dim", None))
+        elif uitslag is not None and self.sel == 0:
+            uit.append(("    alles juist", "dim", None))
+        uit.append((f"{twee[0]} 2 Waarom fout?", twee[1], None))
+        return uit
 
     def kies_regel(self):
         if self.sel == 0:
@@ -907,6 +965,25 @@ class KeuzeInvoer(_MetTip):
         elif k in ENTER:
             return self.klaar()
         return None
+
+    def vak_regels(self, breed, uitslag=None, kort=False):
+        """De schermen met vakken: de vraag en de keuzes onder het verhaal, als (tekst, rol, klik) per rij."""
+        bezig = uitslag is None
+        uit = [(stuk, "bold", None) for stuk in textwrap.wrap(self.m.vraag, breed)]
+        if not kort:
+            uit.append(("", "", None))
+        for j, optie in enumerate(self.m.opties):
+            teken, rol = ("▸", "bold") if bezig and self.sel == j else (" ", "")
+            if not bezig and not self.uitwerking:  # een examen: alleen wat het kind koos
+                teken = "•" if j == self.gekozen else " "
+            elif not bezig:
+                if j == self.m.juist:
+                    teken, rol = "✔", "goed"
+                elif j == self.gekozen:
+                    teken, rol = "✘", "fout"
+            for k, stuk in enumerate(textwrap.wrap(f"{'abc'[j]}) {optie}", breed - 2, subsequent_indent="   ")):
+                uit.append(((f"{teken} " if k == 0 else "  ") + stuk, rol, ("optie", j) if bezig else None))
+        return uit
 
     def klaar(self):
         self.gekozen = self.sel

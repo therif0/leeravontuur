@@ -94,7 +94,7 @@ def hint_regels(tekst, breed):
 
 class BetaOefenaar(VraagstukVakken, Oefenaar):
     def _stel_vraag(self, kr, o, v, soort, ses, nr, resultaten, vrij):
-        if v.invoer == "vraagstuk":  # Oplossen (fase 5a, terminal/beta_vraagstuk.py)
+        if v.invoer in ("vraagstuk", "speur", "keuze"):  # de vraagstukken (fase 5, terminal/beta_vraagstuk.py)
             return self._stel_vraagstuk(kr, o, v, soort, ses, nr, resultaten, vrij)
         if v.invoer in INVOER_BETA:
             return self._stel_rooster(kr, o, v, soort, ses, nr, resultaten, vrij)
@@ -377,8 +377,9 @@ class BetaOefenaar(VraagstukVakken, Oefenaar):
             AV.teken(s, r.y + 1 - spring, r.x + 2, self.app.avatar_config(), uitdrukking)
         else:
             s.put(r.y + 4, r.x + 2, A.TEKSTGEZICHT.get(uitdrukking, A.TEKSTGEZICHT["normaal"]), "accent")
-        if ballon:  # hoogstens 3 regels, en niet onder de rand (een kort vak boven Stappen: 1 regel)
-            for i, stuk in enumerate(regels(ballon, r.w - 4)[:max(0, min(3, r.onder - 1 - (r.y + I.MAATJE_H - 2)))]):
+        stukken = regels(ballon, r.w - 4) if ballon else []
+        if len(stukken) <= min(3, r.onder - 1 - (r.y + I.MAATJE_H - 2)):  # heel of niet (een kort vak boven Stappen)
+            for i, stuk in enumerate(stukken):
                 s.put(r.y + I.MAATJE_H - 2 + i, r.x + 2, stuk, "accent")
 
     # ---- een vraag met een gewoon antwoordvak (fase 3) ----------------------------------

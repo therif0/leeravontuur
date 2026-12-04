@@ -1,6 +1,6 @@
 # Vraagstukken in vakken (schermen 1.0, fase 5): de schets
 
-**Status:** in uitvoering. Akkoord en "actie" van de vader (4/12/2026); 5a gebouwd (0.33.0), 5b volgt.
+**Status:** in uitvoering. Akkoord en "actie" van de vader (4/12/2026); 5a gebouwd (0.33.0), 5b gebouwd (0.34.0).
 
 ## Gekozen (de vader, 4/12)
 De 5 aanbevelingen hieronder: het verhaal zonder band met de vraagzin in het oranje (rol `vraagzin`); het klad op

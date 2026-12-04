@@ -2,6 +2,20 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.34.0 — Nieuwe schermen (bèta): Speurneus en Schatten en controleren in vakken
+- **Zonder `LEERAVONTUUR_BETA=1` verandert er niets** aan wat je ziet.
+- Met de bèta staan nu ook **Speurneus** en **Schatten en controleren** in vakken, zoals Oplossen: het verhaal en de
+  keuzes in het vak Vraag (de vraagzin in het oranje), de tip in het vak Tip, de spiekbrief eronder en het maatje
+  rechts.
+- **Speurneus** heeft het vak **Stappen**: 1 Welke regel? (✔ met de regel die je koos), 2 Waarom fout?. Klik op stap
+  1 om een andere regel te kiezen (zoals Backspace). **Schatten en controleren** heeft geen Stappen: het maatje krijgt
+  de hele kolom.
+- Een lange tip krijgt plaats: het vak Tip wordt groter en de spiekbrief kleiner.
+- **Na het nakijken:** "Wat ging er mis?" (of "Goed!") met de uitleg, zo groot als nodig, en de spiekbrief eronder.
+  In een reeks zonder hulp (een examen): geen ✔ of ✘ en geen uitleg, alleen een • bij wat je koos.
+- Wat het maatje zegt, staat er heel of niet: niet meer afgebroken midden in een zin als het vak klein is
+  (een grote avatar boven Stappen).
+
 ## 0.33.0 — Nieuwe schermen (bèta): vraagstukken oplossen in vakken
 - **Zonder `LEERAVONTUUR_BETA=1` verandert er niets** aan wat je ziet.
 - Met de bèta staat **Vraagstukken › Oplossen** in vakken. Het verhaal staat in het vak Vraag, zonder band; de
