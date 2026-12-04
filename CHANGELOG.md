@@ -2,6 +2,24 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.33.0 — Nieuwe schermen (bèta): vraagstukken oplossen in vakken
+- **Zonder `LEERAVONTUUR_BETA=1` verandert er niets** aan wat je ziet.
+- Met de bèta staat **Vraagstukken › Oplossen** in vakken. Het verhaal staat in het vak Vraag, zonder band; de
+  **vraagzin is oranje** (wit in de kleurenblinde thema's), zodat je meteen ziet wat er gevraagd wordt. Het getal waar
+  je op staat is donkergeel, zoals in het rooster.
+- Rechts onder het maatje staat het vak **Stappen** (1 Lees, 2 Plan, 3 Reken, 4 Controle): ▸ waar je bent, ✔ wat
+  klaar is, en kort wat je al deed ("3 van 3", "+ dan :", "2 regels ✔"). Klik op een stap om erheen te gaan.
+- **Het klad:** op een groot scherm een kolom naast het verhaal; op 80×24 onder het verhaal (in stap 3 en 4), met
+  het vak Tip ernaast. De tips staan in het vak Tip ("Tip 2 van 4" in de rand).
+- **De toetsen:** **Tab** = naar het klad en terug naar waar je was; **↑↓** = de vorige of volgende stap (in stap 1
+  eerst naar Gevraagd); ←→ blijven binnen een stap. Een getal typen springt nog altijd naar het klad, Enter op een lege
+  kladregel naar Controle, a = meteen antwoorden. Shift-Tab doet niets meer.
+- **Na het nakijken:** jouw klad naast "Zo kan het", daaronder "Wat ging er mis?" (of "Goed!") met het antwoord en
+  "Kan dat?". De uitleg herhaalt geen regels meer.
+- **Klaar voor een examen** (dat er nog niet is): in een reeks zonder hulp tonen de vraagstukken na het nakijken
+  geen oplossing meer en geen ✔ of ✘ (Oplossen, Speurneus, Schatten en controleren), en een vraagstuk geeft dan geen
+  eigen tweede kans. Op het oude scherm ook.
+
 ## 0.32.0 — Nieuwe schermen (bèta): zelf kleuren, de wijzers en Eenheden omzetten in vakken
 - **Zonder `LEERAVONTUUR_BETA=1` verandert er niets.**
 - Met de bèta staan nu ook de **invoer-objecten** in het vak Vraag: zelf kleuren in het honderdveld of de breukbalk,

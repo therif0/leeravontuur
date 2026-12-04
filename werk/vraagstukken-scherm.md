@@ -1,7 +1,12 @@
 # Vraagstukken in vakken (schermen 1.0, fase 5): de schets
 
-**Status:** schets (4/12/2026), wacht op het akkoord van de vader (★ in [schermen.md](schermen.md)). Er is nog niets
-gebouwd. Na akkoord en "actie": fase 5a en 5b (onderaan).
+**Status:** in uitvoering. Akkoord en "actie" van de vader (4/12/2026); 5a gebouwd (0.33.0), 5b volgt.
+
+## Gekozen (de vader, 4/12)
+De 5 aanbevelingen hieronder: het verhaal zonder band met de vraagzin in het oranje (rol `vraagzin`); het klad op
+80×24 onder het verhaal met Tip ernaast, op 120×40 een kolom; Tab = het klad en terug, ↑↓ = een andere stap,
+Shift-Tab vervalt; een korte samenvatting in Stappen; geen Stappen bij Schatten en controleren.
+Ook: in een examen niets verklappen, ook op het oude scherm.
 
 **Zie ook:** [wiskunde-vraagstukken.md](wiskunde-vraagstukken.md) (de inhoud uit Op.stap). Het scherm past daarbij:
 de 4 stappen zijn die van Polya (begrijpen, plannen, uitvoeren, terugblikken); nieuwe soorten vraagstukken

@@ -297,7 +297,13 @@ niet netjes op te lossen is, en bij elke **schets** (★).
      - **Gezien:** de uitleg bij a → dam² zegt "0 plaatsen" en "gedeeld door 1" (de inhoud, ook op het oude scherm).
 5. **Vraagstukken** (★ eerst een schets van het ontwerp, ook de kleuren): het verhaal, Stappen rechts, de klad-kolom,
    de pijltjes, tips in Tip; Speurneus en Schatten en controleren. **De schets (4/12):**
-   [vraagstukken-scherm.md](vraagstukken-scherm.md), wacht op het akkoord van de vader.
+   [vraagstukken-scherm.md](vraagstukken-scherm.md), akkoord van de vader (4/12, alle 5 aanbevelingen).
+   - **5a ✔ (0.33.0, branch `schermen-5a-oplossen`):** Oplossen in vakken (`terminal/beta_vraagstuk.py`), zoals de
+     schets. Het oude scherm blijft gelijk (alle beelden voor en na vergeleken). Erbij (akkoord 4/12): zonder hulp (een
+     examen) geen oplossing, geen ✔ ✘ en geen eigen tweede kans meer, ook in Speurneus en Schatten (oud scherm ook).
+     - **Gezien:** de uitleg herhaalde soms een regel (de diagnose en de uitleg zeggen hetzelfde, ook op het oude
+       scherm); de vakken tonen elke regel één keer.
+   - 5b (0.34.0): Speurneus en Schatten en controleren.
 6. **Taal:** Zinsdelen (scherm 3); Werkwoordspelling (★ eerst een schets: kofschip, bron, gevonden). Tab blijft.
 7. **Rond de oefening:**
    - Menu's met een kaartje (scherm 4; nieuw in de kern: "Moeilijk voor jou").
