@@ -31,6 +31,8 @@ in de huidige periode = in de rij; al de rest = hier geparkeerd.
 - [ ] Dagtaak: ook in schoolweken, in een lichtere vorm (bv. 15 minuten), om de gewoonte te bouwen? Of alleen in de
       vakanties?
 - [ ] Begrijpend lezen: wie schrijft de leesteksten? (Claude schrijft, de ouders kijken na; of teksten van school)
+- [ ] Vaardigheidspunten (zoals ELO): oefeningen die zich aanpassen, een grappige rang voor het kind, de echte
+      punten voor de leerkracht; de basis voor het ontdekkersdagboek. Zie [werk/vaardigheidspunten.md](../werk/vaardigheidspunten.md) (4/12).
 
 ## Geparkeerd: wiskunde v2 (met feedback, na de bevriezing)
 - [ ] Groep C wacht: #19 (QoL vermenigvuldigen), #20c (spiekbrieven, rest), #17 (staartdeling)
