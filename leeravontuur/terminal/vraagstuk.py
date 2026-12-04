@@ -737,6 +737,7 @@ class _MetTip(Plaats):
 
 class SpeurInvoer(_MetTip):
     """Kies de foute regel (of 'alles is juist'), en dan waarom (a, b of c)."""
+    HINT_REGEL = "↑↓ = kies een regel · Enter = hier zit de fout (of kies 'Alles is juist')"
     geen_tweede_kans = True  # kiezen: raden is te makkelijk
 
     def __init__(self, v, o):
@@ -747,7 +748,7 @@ class SpeurInvoer(_MetTip):
         self.melding, self.melding_rol = "", "fout"
         self.fouten, self.diagnose, self.cursor_pos = 0, None, None
         self.uitleg_na, self.extra = [], None
-        self.hint = "↑↓ = kies een regel · Enter = hier zit de fout (of kies 'Alles is juist')"
+        self.hint = self.HINT_REGEL
 
     def hoogte(self, nagekeken=False):
         return len(self.lijnen) + 2 + 1 + self.n + (1 if self.regel is None and not nagekeken else 0) + \
@@ -801,7 +802,7 @@ class SpeurInvoer(_MetTip):
                 self.reden = k[1]
                 return self.klaar()
             if k[0] == "terug":  # een klik op stap 1 of op de gekozen regel: zoals Backspace
-                self.regel = None
+                self.andere_regel()
             return None
         ch = teken_van(k)
         if self.regel is None:
@@ -823,8 +824,13 @@ class SpeurInvoer(_MetTip):
         elif k in ENTER:
             return self.klaar()
         elif k in BACKSPACE:
-            self.regel = None  # toch een andere regel
+            self.andere_regel()
         return None
+
+    def andere_regel(self):
+        """Toch een andere regel kiezen (Backspace, of een klik): terug naar stap 1, met de hint van stap 1."""
+        self.regel = None
+        self.hint = self.HINT_REGEL
 
     def vak_regels(self, breed, uitslag=None, kort=False):
         """De schermen met vakken: wat onder het verhaal komt, als (tekst, rol, klik) per rij, gebroken op breed.

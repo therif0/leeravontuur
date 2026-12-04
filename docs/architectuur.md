@@ -24,6 +24,10 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     Muis en toetsenbord delen zo één codepad.
   - Speciale tekens worden in ASCII-modus 1-op-1 vervangen (`terminal/tekens.py`); voeg nieuwe tekens daar toe
     (een test controleert elk teken in de code en de inhoud; letters met een accent worden de gewone letter).
+  - Een teken dat moet opvallen in een tekst uit de kern (bv. welke 2 bedoeld is in "Hoeveel is de 2 waard in
+    2 309 540,527?", #75): de kern zet de plaats in `Vraag.nadruk` (geen kleur); het scherm tekent
+    `tekens.markeer(v.tekst, v.nadruk)` en `Scherm.put` zet dat teken omgekeerd (de rol eromheen met `A_REVERSE`
+    omgedraaid, dus ook zonder kleur en op de band). De tekst blijft even lang: afbreken, lucht en afknippen werken.
   - Alles moet passen in 80×24.
 
 ## Gegevens, opslag en stabiliteit

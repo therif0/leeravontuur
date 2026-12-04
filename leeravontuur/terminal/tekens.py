@@ -21,6 +21,36 @@ _ASCII = {
 TABEL = str.maketrans(_ASCII)
 
 
+_NADRUK = 0xF0000  # een teken dat opvalt: verschoven naar een privé-bereik van Unicode (even lang, nooit getoond)
+
+
+def markeer(tekst, plaatsen=()):
+    """De tekens op die plaatsen (indexen) vallen op: Scherm.put tekent ze omgekeerd (bv. welke 2 bedoeld is). De tekst
+    blijft even lang, dus afbreken, lucht en afknippen werken gewoon."""
+    if not plaatsen:
+        return tekst
+    t = list(tekst)
+    for i in plaatsen:
+        if 0 <= i < len(t) and ord(t[i]) < 0x10000:
+            t[i] = chr(_NADRUK + ord(t[i]))
+    return "".join(t)
+
+
+def stukken(tekst):
+    """De tekst in stukken [(begin, tekst, valt op)], met de gemarkeerde tekens weer gewoon."""
+    if not tekst or max(tekst) < chr(_NADRUK):
+        return [(0, tekst, False)]
+    uit = []
+    for i, ch in enumerate(tekst):
+        op = ord(ch) >= _NADRUK
+        ch = chr(ord(ch) - _NADRUK) if op else ch
+        if uit and uit[-1][2] == op:
+            uit[-1][1] += ch
+        else:
+            uit.append([i, ch, op])
+    return [tuple(s) for s in uit]
+
+
 def _gewoon(ch):
     """Een letter met een accent wordt de letter zelf (é → e); iets anders onbekends wordt '?'."""
     if ord(ch) < 128:

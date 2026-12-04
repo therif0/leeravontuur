@@ -1,4 +1,5 @@
 import curses
+import os
 import random
 import unittest
 from decimal import ROUND_HALF_UP, Decimal
@@ -46,6 +47,29 @@ class TestGeneratoren(unittest.TestCase):
                     o.diagnose(v, v.antwoord if isinstance(v.antwoord, str) else v.antwoord + 1)
                     self.assertIsNotNone(o.onderwerp_van_sleutel(v.sleutel), v.sleutel)
                     self.controleer(o, v)
+
+    def test_plaatswaarde_de_bedoelde_cijfer_valt_op(self):
+        """"Hoeveel is de 2 waard?": een cijfer mag er meer keren in staan (de vader, #75); de bedoelde valt op
+        (Vraag.nadruk), en wat die waard is, is het antwoord."""
+        o = next(o for o in G.ALLE if o.id == "wiskunde.getallen.plaatswaarde")
+        dubbel = 0
+        for jaar in leerjaren.LEERJAREN:
+            if not o.aangeboden(jaar):
+                continue
+            for zaad in range(300):
+                v = o.maak(jaar, rng=random.Random(zaad), data={"soort": "waarde"})
+                with self.subTest(jaar=jaar, zaad=zaad, tekst=v.tekst):
+                    self.assertEqual(len(v.nadruk), 1)
+                    i = v.nadruk[0]
+                    getal = v.tekst.split(" in ", 1)[1].rstrip("?")
+                    begin = v.tekst.index(getal)
+                    voor, _, na = getal.partition(",")
+                    j = i - begin
+                    plaats = (sum(ch.isdigit() for ch in voor[j + 1:]) if j < len(voor) else
+                              -sum(ch.isdigit() for ch in na[:j - len(voor)]))
+                    self.assertEqual(D(v.tekst[i]).scaleb(plaats), v.antwoord)
+                    dubbel += getal.count(v.tekst[i]) > 1
+        self.assertGreater(dubbel, 100)  # ook vragen met dezelfde cijfer meer keren (zoals 2 309 540,527)
 
     def controleer(self, o, v):
         d = v.data
@@ -160,7 +184,61 @@ def aanduid_vraag():
 NAAR_LIJN = naar_onderwerp(G.GETALLENLIJN)
 
 
+class TestNadruk(unittest.TestCase):
+    """Een teken dat opvalt (tekens.markeer): even lang, en Scherm.put tekent het omgekeerd."""
+
+    def test_markeer_en_stukken(self):
+        from leeravontuur.terminal import tekens
+        m = tekens.markeer("de 2 in 2 309", (8,))
+        self.assertEqual(len(m), len("de 2 in 2 309"))
+        self.assertEqual(tekens.stukken(m), [(0, "de 2 in ", False), (8, "2", True), (9, " 309", False)])
+        self.assertEqual(tekens.stukken("gewoon"), [(0, "gewoon", False)])
+        self.assertEqual(tekens.markeer("abc", ()), "abc")
+
+    def test_scherm_tekent_omgekeerd(self):
+        from leeravontuur.kern.instellingen import Instellingen
+        from leeravontuur.terminal import tekens
+        from leeravontuur.terminal.nepscherm import NepScherm
+        from leeravontuur.terminal.scherm import Scherm
+        for ascii_ in (False, True):
+            inst = Instellingen()
+            inst.ascii = ascii_
+            s = Scherm(NepScherm(), inst, kleuren=False)
+            gezet = []
+            s.win.addstr = lambda y, x, t, attr=0: gezet.append((x, t, attr))
+            s.put(1, 2, tekens.markeer("de 2 in 2 309", (8,)), "bold")
+            (x1, t1, a1), (x2, t2, a2), (x3, t3, a3) = gezet
+            self.assertEqual((x1, t1, x2, t2, x3, t3), (2, "de 2 in ", 10, "2", 11, " 309"))
+            self.assertEqual((a2, a3), (a1 ^ curses.A_REVERSE, a1))
+
+
 class TestSchermen(Basis):
+    def test_plaatswaarde_de_bedoelde_cijfer_omgekeerd(self):
+        """#75: in 4 586 606,62 staat de 6 vier keer; de bedoelde staat omgekeerd, op het gewone scherm en in de bèta."""
+        from leeravontuur.terminal.nepscherm import NepScherm
+        o = next(o for o in G.ALLE if o.id == "wiskunde.getallen.plaatswaarde")
+        vraag = o.maak("5", rng=random.Random(5), data={"soort": "waarde"})
+        i = vraag.nadruk[0]
+        for beta in (None, "1"):
+            with self.subTest(beta=beta):
+                gezet, echt = [], NepScherm.addstr
+
+                def addstr(win, y, x, t, attr=0):
+                    gezet.append((y, x, t, attr))
+                    return echt(win, y, x, t, attr)
+                with mock.patch.dict(os.environ, {"LEERAVONTUUR_BETA": beta} if beta else {}), \
+                        mock.patch.object(NepScherm, "addstr", addstr), \
+                        mock.patch.object(o, "maak", side_effect=lambda *a, **k: vraag):
+                    if not beta:
+                        os.environ.pop("LEERAVONTUUR_BETA", None)
+                    scherm, _ = self.speel([*naar_onderwerp(o), "Enter", ESC, ESC, ESC, ESC, ESC, ESC])
+                self.assertTrue(self.ergens(scherm, vraag.tekst[i - 10:i + 6]))  # gewoon leesbaar
+                self.assertFalse(any(max(b) >= "\U000F0000" for b in scherm.beelden if b))
+                paren = [(a, b) for a, b in zip(gezet, gezet[1:]) if b[2] == vraag.tekst[i] and a[0] == b[0]
+                         and a[1] + len(a[2]) == b[1] and a[2].endswith(vraag.tekst[i - 1])]
+                self.assertTrue(paren)
+                self.assertTrue(all(b[3] == a[3] ^ curses.A_REVERSE for a, b in paren))
+
     def test_aanduiden_met_inzoomen(self):
         o = self.opslag(("Test", "5"))
         with mock.patch.object(G.GETALLENLIJN, "maak", side_effect=[aanduid_vraag(), aanduid_vraag()]):

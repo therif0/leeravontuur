@@ -61,9 +61,12 @@ class Plaatswaarde(_Getallen):
         if soort == "cijfer":
             return Vraag(self.id, f"{self.id}:cijfer:{fmt(g)}:{k}",
                          f"Welk cijfer staat bij de {NAAM[k]} in {fmt_groot(g)}?", D(c), data=d)
-        if soort == "waarde":
-            return Vraag(self.id, f"{self.id}:waarde:{fmt(g)}:{k}",
-                         f"Hoeveel is de {c} waard in {fmt_groot(g)}?", D(c).scaleb(k), data=d)
+        if soort == "waarde":  # de bedoelde c valt op: er kunnen er meer in het getal staan (#75)
+            begin, getal = f"Hoeveel is de {c} waard in ", fmt_groot(g)
+            plekken = [i for i, ch in enumerate(getal) if ch.isdigit()]
+            voor_komma = sum(ch.isdigit() for ch in getal.partition(",")[0])
+            return Vraag(self.id, f"{self.id}:waarde:{fmt(g)}:{k}", f"{begin}{getal}?", D(c).scaleb(k), data=d,
+                         nadruk=(len(begin) + plekken[voor_komma - 1 - k],))
         delen = [(kk, _cijfer_op(g, kk)) for kk in range(cijfers - 1, -dec - 1, -1) if _cijfer_op(g, kk)]
         rng.shuffle(delen)
         tekst = " + ".join(f"{c_} {AFK[kk]}" for kk, c_ in delen)
