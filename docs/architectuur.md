@@ -233,6 +233,16 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 ## Schermen met vakken (schermen 1.0, in opbouw: werk/schermen.md)
 - Nog achter de schakelaar `LEERAVONTUUR_BETA=1` (`terminal/beta.py`: de domeinen van `DOMEINEN`, en Eenheden
   omzetten via `schermen/eenheden.maten_klasse`); zonder is alles zoals vroeger.
+- Een vraagstuk (Oplossen, `v.invoer == "vraagstuk"`): `BetaOefenaar._stel_vraagstuk` (mengklasse
+  `terminal/beta_vraagstuk.VraagstukVakken`). Het object (`vraagstuk.VraagstukInvoer`) krijgt `vakken = True`: Tab =
+  het klad en terug (`van`), ↑↓ = een andere stap (`toets_vakken`), Shift-Tab niets; zonder `vakken` alles zoals
+  vroeger. Het object tekent in losse stukken (`teken_tekst` met de rol `vraagzin`, `teken_lees`, `teken_plan`,
+  `teken_controle`, `teken_samenvatting`, `stappen_regels`); het oude scherm gebruikt dezelfde stukken (beelden voor en
+  na vergeleken: gelijk). De indeling: `oefenscherm(..., klad=True, vraag_b=VRAAG_B)` (een klad-kolom als het verhaal
+  ongebroken past), anders het klad onder Vraag in stap 3 en 4 (`KLAD_B`) met Tip ernaast; de rechterkolom = het
+  maatje (`MAATJE_H`) en daaronder Stappen. Nakijken en bewaren zoals de weg van een object met `eigen_tekst` in
+  `Oefenaar._stel_vraag` (`tests/test_beta.TestVraagstuk` vergelijkt de bewaarde antwoorden). Zonder hulp (een examen):
+  `uitwerking = False` en `tweede_kans = False` op het object (oud en nieuw scherm; de Oefenaar zet ze).
 - `BetaOefenaar._stel_gewoon`: dezelfde werkwijze, hetzelfde nakijken en bewaren als `Oefenaar._stel_vraag`
   (`tests/test_beta.py` bewaakt het klad, de tweede kans, het examen en wat er bewaard wordt).
   Een model (`v.model`, na het nakijken `v.model_na`), aanduiden op de getallenlijn (de zoomstapel en

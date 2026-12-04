@@ -492,3 +492,156 @@ class TestKladblad(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def vraagstukken(jaar, zaden=(0,)):
+    """Een vraagstuk van elke structuur van een leerjaar (en per structuur het met het langste verhaal)."""
+    from leeravontuur.kern import verhaal as V
+    from leeravontuur.kern.wiskunde import vraagstukken as VS
+    o = VS.VRAAGSTUKKEN
+    uit = []
+    for keuze in o.parameters(jaar)["structuren"]:
+        s, var = keuze.split("/")
+        kandidaten = [o.maak_met(o.parameters(jaar), random.Random(z), {"structuur": s, "variant": var}) for z in zaden]
+        uit.append(max(kandidaten, key=lambda v: (len(V.regels(v.model.zinnen, 54)), max(map(len, v.model.opties)))))
+    return uit
+
+
+def fout_getal(v):
+    """Een fout antwoord dat het programma kan lezen (ook een tijdstip of een duur)."""
+    from leeravontuur.kern.wiskunde import vraagstukken as VS
+    from leeravontuur.kern.wiskunde.grootheden import klok_cijfers
+    o = VS.VRAAGSTUKKEN
+    for tekst in ("7777", "8888", "0101", "0202", "77", "88"):
+        if getattr(v.model, "soort", "getal") == "klok" and klok_cijfers(tekst) is None:
+            continue
+        g = o.lees_vraag(v, tekst)
+        if g is not None and not o.nakijken(v, g):
+            return tekst
+    raise AssertionError(v.tekst)
+
+
+class TestVraagstuk(Basis):
+    """Fase 5a: Oplossen in vakken (terminal/beta_vraagstuk.py): Vraag, Klad, Tip, Spiekbrief, Maatje en Stappen."""
+
+    OID = "wiskunde.vraagstukken.oplossen"
+
+    def speel_vs(self, vragen, toetsen, aan="1", vorm="Enter", **opties):
+        o = ONDERWERPEN[self.OID]
+        with MetBeta(aan), mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, jaar: [(o, v) for v in vragen]):
+            return self.speel([*naar(o, vorm), *toetsen, ESC, ESC, ESC, ESC, ESC, ESC], **opties)
+
+    def test_keuze(self):
+        o = ONDERWERPEN[self.OID]
+        self.assertEqual(o.maak("5").invoer, "vraagstuk")
+        self.assertIn("Vraagstukken", beta.DOMEINEN)
+
+    def test_bewaard_zoals_op_het_gewone_scherm(self):
+        """Dezelfde toetsen (met dezelfde betekenis op beide schermen: Enter, getallen, een lege kladregel, F1) geven
+        dezelfde bewaarde antwoorden: juist, fout met een tweede kans, meteen antwoorden."""
+        R, D = curses.KEY_RIGHT, curses.KEY_DOWN
+        vragen = [v for v in vraagstukken("5") if getattr(v.model, "soort", "getal") == "getal"][:3]
+        juist = [str(v.antwoord).replace(".", ",") for v in vragen]
+        toetsen = [R, " ", R, " ", D, " ", D, "+", OK, *"3x4=12", OK, OK, *fout_getal(vragen[0]), OK, OK, *juist[0], OK,
+                   OK,
+                   F1, F1, "a", *fout_getal(vragen[1]), OK, "a", *fout_getal(vragen[1]), OK, OK,
+                   "a", *juist[2], OK, OK]
+        velden = ("vraag", "gegeven", "juist", "diagnose", "hulp", "extra", "verwacht", "vaardigheid", "modus")
+        uit = []
+        for aan in ("1", None):
+            self.tearDown()
+            self.setUp()
+            scherm, app = self.speel_vs(vragen, toetsen, aan=aan)
+            uit.append([{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)])
+            self.assertEqual(self.ergens(scherm, "╭─┤ Stappen ├"), aan == "1")
+        self.assertEqual(len(uit[0]), 3)
+        self.assertEqual([r["juist"] for r in uit[0]], [1, 0, 1])
+        self.assertEqual(uit[0], uit[1])
+
+    def test_vakken_stappen_en_klikken(self):
+        v = vraagstukken("5")[0]
+        scherm, app = self.speel_vs([v], [("klik_op", ("fase", 1)), "+", ("klik_op", ("fase", 2)), *"3x4=12", OK])
+        beeld = next(b for b in reversed(scherm.beelden) if "╭─┤ Stappen ├" in b)
+        self.assertIn("╭─┤ Klad ├", beeld)        # 80×24: het klad onder het verhaal
+        self.assertIn("╭─┤ Tip ├", beeld)         # met Tip ernaast
+        self.assertIn("▸ 3 Reken", beeld)
+        self.assertIn("✔ 2 Plan", beeld)
+        self.assertIn("1 regel", beeld)           # kort wat er al is
+        self.assertIn("Plan: eerst +", beeld)     # Lees en Plan in één regel
+        self.assertIn("[Tab] uit het klad", beeld)
+        self.assertIn("┤ Maatje ├", beeld)
+
+    def test_na_een_fout_jouw_klad_zo_kan_het_en_de_uitleg(self):
+        v = vraagstukken("5")[0]
+        fout = fout_getal(v)
+        scherm, _ = self.speel_vs([v], [*"3x4=12", OK, OK, *fout, OK, curses.KEY_DOWN, *fout, OK])
+        beeld = next(b for b in scherm.beelden if "Het juiste antwoord is" in b)
+        for tekst in ("╭─┤ Jouw klad ├", "╭─┤ Zo kan het ├", "╭─┤ Wat ging er mis? ├", "✘ 4 Controle",
+                      v.model.stappen[0].reken, "Antwoord: "):
+            self.assertIn(tekst, beeld)
+
+    def test_breed_scherm_een_klad_kolom(self):
+        v = vraagstukken("5")[0]
+        scherm, _ = self.speel_vs([v], [], hoogte=40, breedte=120)
+        beeld = next(b for b in reversed(scherm.beelden) if "╭─┤ Stappen ├" in b).splitlines()
+        rij = next(r for r in beeld if "┤ Vrij oefenen" in r or "┤ Vraag 1 van 1 ├" in r)
+        self.assertIn("╭─┤ Klad ├", rij)          # naast Vraag
+        self.assertTrue(any("╭─┤ Spiekbrief ├" in r for r in beeld))
+
+    def test_zonder_maatje_stappen_in_de_hele_kolom(self):
+        v = vraagstukken("5")[0]
+        scherm, _ = self.speel_vs([v], [], opslag=self.opslag(("Test", "5", {"avatar": False})))
+        beeld = next(b for b in reversed(scherm.beelden) if "╭─┤ Stappen ├" in b)
+        self.assertNotIn("┤ Maatje ├", beeld)
+        self.assertIn("╭─┤ Stappen ├", beeld.splitlines()[1])  # bovenaan de kolom
+
+    def test_examen_niets_verklappen(self):
+        from leeravontuur.kern import reeks
+        v = vraagstukken("5")[0]
+        with mock.patch.object(reeks.Hulp, "ALLES", reeks.Hulp.EXAMEN):
+            scherm, app = self.speel_vs([v], [*"3x4=12", OK, OK, *fout_getal(v), OK])
+        beeld = next(b for b in scherm.beelden if "Je antwoord is bewaard." in b)
+        for tekst in ("Zo kan het", "Wat ging er mis?", "Niet juist", "✘ 4 Controle", "[F1]", "┤ Spiekbrief ├",
+                      v.model.stappen[0].reken):
+            self.assertNotIn(tekst, beeld)
+        self.assertIn("╭─┤ Jouw klad ├", beeld)
+        self.assertIn("Jouw antwoord: ", beeld)
+        self.assertEqual(len(app.opslag.antwoorden(app.kind.id)), 1)
+
+    def test_past_op_elke_grootte_in_elk_leerjaar(self):
+        """Elk vraagstuk (elke structuur, het langste verhaal van 3) in elk leerjaar, in elke stap en na het nakijken:
+        geen tekst over een rand van een vak (de randen van Vraag, het klad en de rechterkolom blijven heel), het
+        hele verhaal staat er (tot het vraagteken) en Tip heeft minstens één rij."""
+        from leeravontuur.terminal import indeling as I
+        from leeravontuur.terminal.beta_vraagstuk import VRAAG_B
+        R, D, U = curses.KEY_RIGHT, curses.KEY_DOWN, curses.KEY_UP
+        rand = set("│╭╮╰╯├┤─ ")  # een rand, of leeg (onder de vakken na het nakijken)
+        for jaar in ("3", "4", "5", "6", "m1"):
+            vragen = vraagstukken(jaar, zaden=(0, 1, 2))
+            toetsen = []
+            for v in vragen:
+                fout = fout_getal(v)
+                toetsen += [R, " ", R, " ", D, R, R, " ", D, "+", ":", D, *"12+3=15", OK, F1, F1, F1, F1, D,
+                            *fout, OK, TAB, *fout, OK, OK]
+            for h, w in ((24, 80), (40, 120), (67, 240)):
+                with self.subTest(jaar=jaar, maat=(h, w)):
+                    self.tearDown()
+                    self.setUp()
+                    scherm, app = self.speel_vs(vragen, toetsen, hoogte=h, breedte=w)
+                    self.assertEqual(len(app.opslag.antwoorden(app.kind.id)), len(vragen))
+                    ind = I.oefenscherm(h, w, maatje=True, klad=True, vraag_b=VRAAG_B)
+                    # de linkerrand, de rechterrand van links en het klad samen (daar eindigen ook de spiekbrief en de
+                    # vakken na het nakijken) en de randen van de rechterkolom
+                    kolommen = {ind.links.x, ind.maatje.x, ind.maatje.rechts - 1,
+                                (ind.klad.rechts if ind.klad else ind.links.rechts) - 1}
+                    beelden = [b for b in scherm.beelden if "╭─┤ Stappen ├" in b]
+                    self.assertGreater(len(beelden), 10 * len(vragen) // 2)
+                    for b in beelden:
+                        rijen = b.splitlines()
+                        for y in range(ind.blok.y + (3 if ind.groot else 1), ind.blok.onder):
+                            for x in kolommen:
+                                self.assertIn(rijen[y][x], rand, f"rij {y}, kolom {x}:\n{b}")
+                        self.assertIn("?", b)
+                        if "[F1]" in b:
+                            tip = next(i for i, r in enumerate(rijen) if "╭─┤ Tip" in r)
+                            self.assertNotIn("╰", rijen[tip + 1][ind.links.x:ind.links.x + 3])

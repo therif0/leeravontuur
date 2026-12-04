@@ -423,6 +423,146 @@ class TestInvoer(unittest.TestCase):
         self.assertIn("klopt", self.obj.melding)
 
 
+class TestVakken(unittest.TestCase):
+    """Fase 5a (de schermen met vakken, vakken = True): Tab = naar het klad en terug naar waar je was, Shift-Tab doet
+    niets, ↑↓ = de vorige of volgende stap (in stap 1 eerst naar Gevraagd); de vraagzin in de rol vraagzin."""
+
+    def setUp(self):
+        self.v = maak("5", "wisselgeld", "meer", 8)
+        self.obj = VraagstukInvoer(self.v, O)
+        self.obj.vakken = True
+
+    def stap(self):
+        return self.obj.fase, self.obj.onder
+
+    def test_tab_naar_het_klad_en_terug(self):
+        o = self.obj
+        o.toets(curses.KEY_DOWN)  # Lees, op Gevraagd
+        o.toets(9)
+        self.assertEqual(self.stap(), (2, False))
+        o.toets(9)
+        self.assertEqual(self.stap(), (0, True))  # terug op Gevraagd
+        o.toets(curses.KEY_DOWN)  # Plan
+        o.toets(9)
+        o.toets(9)
+        self.assertEqual(self.stap(), (1, False))
+        o.toets(ord("4"))  # een getal typen = meteen in het klad; Tab gaat dan naar Controle
+        self.assertEqual(o.fase, 2)
+        o.toets(9)
+        self.assertEqual(o.fase, 3)
+
+    def test_tab_uit_het_klad_houdt_de_regel(self):
+        o = self.obj
+        o.toets(9)
+        for c in "3 x 4 = 12":
+            o.toets(ord(c))
+        o.toets(9)
+        self.assertEqual((o.fase, o.buf, o.kb.teksten), (0, "", ["3 x 4 = 12"]))
+
+    def test_shift_tab_doet_niets(self):
+        self.obj.toets(curses.KEY_BTAB)
+        self.assertEqual(self.stap(), (0, False))
+
+    def test_pijltjes_naar_een_andere_stap(self):
+        o, D, U = self.obj, curses.KEY_DOWN, curses.KEY_UP
+        stappen = []
+        for k in (D, D, D, D, D, U, U, U, U, U):
+            o.toets(k)
+            stappen.append(self.stap())
+        self.assertEqual(stappen, [(0, True), (1, False), (2, False), (3, False), (3, False),
+                                   (2, False), (1, False), (0, True), (0, False), (0, False)])
+
+    def test_zonder_vakken_zoals_vroeger(self):
+        o = VraagstukInvoer(self.v, O)
+        o.toets(9)
+        self.assertEqual(o.fase, 1)  # Tab = de volgende stap
+        o.toets(curses.KEY_BTAB)
+        self.assertEqual(o.fase, 0)
+
+    def test_de_vraagzin_in_een_eigen_rol(self):
+        from types import SimpleNamespace
+        puts = []
+        s = SimpleNamespace(put=lambda y, x, tekst, rol="": puts.append((tekst, rol)),
+                            zones=SimpleNamespace(voeg=lambda *a: None))
+        self.obj.tips = 0
+        self.obj.teken_tekst(s, 0, 0, True, vraagzin=True)
+        vraag = [t for t, r in puts if r == "vraagzin"]
+        self.assertIn("Hoeveel", vraag)
+        self.assertTrue(vraag[-1].endswith("?"))
+        self.assertNotIn("vraagzin", {r for t, r in puts[:3]})  # het begin van het verhaal niet
+        puts.clear()
+        self.obj.teken_tekst(s, 0, 0, True)  # het oude scherm: geen vraagzin
+        self.assertNotIn("vraagzin", {r for _, r in puts})
+
+
+class TestExamen(unittest.TestCase):
+    """Zonder hulp (een examen, Hulp.EXAMEN): na het nakijken toont geen enkel vraagstukscherm de oplossing, niet
+    welke regel of keuze juist was en niet welke getallen nodig waren. Met hulp wel (zoals altijd)."""
+
+    def beeld(self, obj, uitslag, uitwerking):
+        from leeravontuur.kern.instellingen import Instellingen
+        from leeravontuur.terminal.nepscherm import NepScherm
+        from leeravontuur.terminal.scherm import Scherm
+        obj.uitwerking = uitwerking
+        win = NepScherm([])
+        s = Scherm(win, Instellingen())
+        obj.teken(s, 4, uitslag)
+        return win.tekst()
+
+    def test_oplossen(self):
+        v = maak("5", "wisselgeld", "meer", 8)
+        obj = VraagstukInvoer(v, O)
+        nodig = next(g for g, x in v.model.gegevens.items() if x.nodig)
+        obj.cur = obj.ids.index(nodig)
+        obj.duid_aan()
+        obj.toets(ord("a"))
+        for c in "1":
+            obj.toets(ord(c))
+        stap = v.model.stappen[0].reken
+        met = self.beeld(obj, False, True)
+        self.assertIn(stap, met)
+        self.assertIn("Oplossing:", met)
+        zonder = self.beeld(obj, False, False)
+        self.assertNotIn(stap, zonder)
+        self.assertNotIn("Oplossing:", zonder)
+        self.assertNotIn(VS.antwoordzin(v.model, v.antwoord), zonder)
+        self.assertIn(obj.jouw_antwoordzin(), zonder)  # wat het kind schreef (€ 1), zonder ✔ of ✘
+        self.assertEqual(obj.hoogte(True), obj.verhaal_h() + 1)
+
+    def test_geen_eigen_tweede_kans(self):
+        """Een fout antwoord: met hulp eerst een hulpje (de eigen tweede kans), zonder hulp meteen nagekeken."""
+        v = maak("5", "wisselgeld", "meer", 8)
+        for tweede, verwacht in ((True, None), (False, "1")):
+            obj = VraagstukInvoer(v, O)
+            obj.tweede_kans = tweede
+            obj.toets(ord("a"))
+            obj.toets(ord("1"))
+            uit = obj.toets(10)
+            self.assertEqual(uit and uit[0], verwacht)
+
+    def test_speurneus(self):
+        v = next(v for v in (VS.SPEURNEUS.maak("5", rng=random.Random(z)) for z in range(50)) if v.model.fout)
+        obj = SpeurInvoer(v, VS.SPEURNEUS)
+        obj.toets(ord(str(v.model.fout % len(v.model.regels) + 1)))  # een andere regel dan de foute
+        met = self.beeld(obj, False, True)
+        self.assertIn("✘", met)
+        zonder = self.beeld(obj, False, False)
+        self.assertNotIn("✘", zonder)
+        self.assertNotIn("?", zonder.split("Zit er een fout in?")[1])
+        self.assertIn("•", zonder)
+
+    def test_schatten(self):
+        v = VS.SCHATTEN.maak("5", rng=random.Random(2))
+        obj = KeuzeInvoer(v, VS.SCHATTEN)
+        obj.toets(ord("abc"[(v.model.juist + 1) % len(v.model.opties)]))
+        met = self.beeld(obj, False, True)
+        self.assertIn("✔", met)
+        zonder = self.beeld(obj, False, False)
+        self.assertNotIn("✔", zonder)
+        self.assertNotIn("✘", zonder)
+        self.assertIn("•", zonder)
+
+
 class TestSpeurneus(unittest.TestCase):
     def test_elke_soort_fout(self):
         soorten = set()
