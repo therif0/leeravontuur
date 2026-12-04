@@ -52,9 +52,17 @@ class Plaatswaarde(_Getallen):
     def maak_met(self, p, rng, data=None):
         cijfers = rng.randint(max(2, p["max_cijfers"] - 2), p["max_cijfers"])
         dec = rng.randint(0, p["decimalen"])
-        g = _getal(rng, cijfers, dec)
         soort = data["soort"] if data and "soort" in data else rng.choice(["cijfer", "waarde", "samenstellen"])
-        plaatsen = [k for k in range(cijfers - 1, -dec - 1, -1) if _cijfer_op(g, k) != 0]
+        for _ in range(100):
+            g = _getal(rng, cijfers, dec)
+            plaatsen = [k for k in range(cijfers - 1, -dec - 1, -1) if _cijfer_op(g, k) != 0]
+            if soort == "waarde":  # "Hoeveel is de 2 waard?": alleen een cijfer dat er één keer in staat (#75)
+                alle = [_cijfer_op(g, k) for k in range(cijfers - 1, -dec - 1, -1)]
+                plaatsen = [k for k in plaatsen if alle.count(_cijfer_op(g, k)) == 1]
+            if plaatsen:
+                break
+        else:  # (bijna onmogelijk) geen enkel cijfer staat er één keer in: dan toch een vraag, nooit een crash
+            plaatsen = [k for k in range(cijfers - 1, -dec - 1, -1) if _cijfer_op(g, k) != 0]
         k = rng.choice(plaatsen)
         c = _cijfer_op(g, k)
         d = {"soort": soort, "getal": str(g), "k": k, "cijfers": cijfers, "dec": dec, "onderwerp": soort}

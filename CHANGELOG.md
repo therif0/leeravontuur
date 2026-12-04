@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.34.1 — Twee kleine fouten weg
+- **Plaatswaarde:** "Hoeveel is de 2 waard in 2 309 540,527?" kon twee juiste antwoorden hebben (de 2 stond er twee
+  keer in), maar maar één werd goed gerekend. Nu vraagt het programma alleen naar een cijfer dat er één keer in staat.
+- **Speurneus:** als je toch een andere regel kiest (Backspace, of een klik op stap 1), staat er weer de juiste hulp
+  onderaan ("↑↓ = kies een regel …"), niet meer die van de reden.
+
 ## 0.34.0 — Nieuwe schermen (bèta): Speurneus en Schatten en controleren in vakken
 - **Zonder `LEERAVONTUUR_BETA=1` verandert er niets** aan wat je ziet.
 - Met de bèta staan nu ook **Speurneus** en **Schatten en controleren** in vakken, zoals Oplossen: het verhaal en de

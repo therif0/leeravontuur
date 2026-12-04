@@ -47,6 +47,19 @@ class TestGeneratoren(unittest.TestCase):
                     self.assertIsNotNone(o.onderwerp_van_sleutel(v.sleutel), v.sleutel)
                     self.controleer(o, v)
 
+    def test_plaatswaarde_nooit_twee_antwoorden(self):
+        """"Hoeveel is de 2 waard?": dat cijfer staat er maar één keer in (#75: 2 309 540,527 had er twee)."""
+        o = next(o for o in G.ALLE if o.id == "wiskunde.getallen.plaatswaarde")
+        for jaar in leerjaren.LEERJAREN:
+            if not o.aangeboden(jaar):
+                continue
+            for zaad in range(400):
+                v = o.maak(jaar, rng=random.Random(zaad), data={"soort": "waarde"})
+                g, k = D(v.data["getal"]), v.data["k"]
+                cijfers = str(abs(g)).replace(".", "")
+                with self.subTest(jaar=jaar, zaad=zaad, getal=v.data["getal"]):
+                    self.assertEqual(cijfers.count(str(G._cijfer_op(g, k))), 1)
+
     def controleer(self, o, v):
         d = v.data
         if o is G.PLAATSWAARDE:
