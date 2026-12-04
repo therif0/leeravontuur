@@ -3,11 +3,16 @@
 **Status:** schets (4/12/2026), wacht op het akkoord van de vader (★ in [schermen.md](schermen.md)). Er is nog niets
 gebouwd. Na akkoord en "actie": fase 5a en 5b (onderaan).
 
+**Zie ook:** [wiskunde-vraagstukken.md](wiskunde-vraagstukken.md) (de inhoud uit Op.stap). Het scherm past daarbij:
+de 4 stappen zijn die van Polya (begrijpen, plannen, uitvoeren, terugblikken); nieuwe soorten vraagstukken
+(signaalwoorden, ongelijke verdeling, mengsels …) zijn inhoud in de kern en vragen geen ander scherm; een heuristiek
+als tip ("Een tekening helpt hier", aanbeveling daar) komt in het vak Tip.
+
 ## Al beslist (de vader, 22/11; inventaris vraag 8 en 9)
 - Het **verhaal** in het vak Vraag; gegevens aanduiden zoals nu. Plan en Controle staan ook in dat vak.
 - De **stappen** in een vak **Stappen** rechts (✔ gedaan, ▸ nu), zoals scherm 3 (zinsdelen).
 - **Geen eigen klad meer:** stap 3 Reken gebruikt het gewone klad; **Tab = het klad** en terug, zoals overal.
-- De **tips** in het gewone vak Tip, met "Tip 1 van n" in de rand; na de laatste tip de spiekbrief.
+- De **tips** in het gewone vak Tip, met "Tip 1 van n" in de rand; na de laatste tip de leerstof.
 - **De pijltjes** = naar een andere stap: ↓ voorbij het laatste in een stap = volgende stap, ↑ bovenaan = vorige.
   Een klik werkt overal (een klik op een stap = naar die stap).
 
@@ -19,7 +24,8 @@ en een eigen tipregel.
 
 ## De schetsen (80×24, het kleinste scherm)
 Het voorbeeld is een echt vraagstuk uit het programma (5de leerjaar). Het maatje is hier een tekstgezicht; in het
-programma is het de getekende avatar. De tekst van de spiekbrief en de tips is hier ingekort.
+programma is het de getekende avatar. De tekst van de leerstof en de tips is hier ingekort. De spiekbrief heet
+**Leerstof** (de vader, 3/12, [overzicht.md](overzicht.md)); het hernoemen in de bestaande schermen is een eigen taak.
 
 1 · Stap 1 Lees: het verhaal in Vraag, de stappen rechts onder een korter maatje
 ```
@@ -41,7 +47,7 @@ programma is het de getekende avatar. De tekst van de spiekbrief en de tips is h
 │  F1 = tip 1 van 4                                        ││   3 Reken        │
 │                                                          ││   4 Controle     │
 ╰───────────────────────────────────────────────────┤ F1 ├─╯│                  │
-╭─┤ Spiekbrief ├─────────────────┤ Vraagstukken oplossen ├─╮│                  │
+╭─┤ Leerstof ├───────────────────┤ Vraagstukken oplossen ├─╮│                  │
 │ ▸ 1 LEES: wat weet je (gegeven)? wat wil je weten?       ││                  │
 │   2 PLAN: welke bewerking? welke eerst?                  ││                  │
 │   3 REKEN: één stap per regel in je klad                 ││                  │
@@ -187,10 +193,10 @@ klad-kolom); Lees en Plan staan in één regel samengevat
 │                                                          ││                  │
 │                                                          ││                  │
 ╰───────────────────────────────────────────────────┤ F1 ├─╯╰──────────────────╯
- [↑↓] kiezen  [Enter] ok  [F1] spiekbrief  [Esc] stoppen
+ [↑↓] kiezen  [Enter] ok  [F1] leerstof    [Esc] stoppen
 ```
 
-## Op een groter scherm (120×40): het klad als kolom naast de vraag, de spiekbrief open
+## Op een groter scherm (120×40): het klad als kolom naast de vraag, de leerstof open
 ```
  Leeravontuur › Wiskunde › Vraagstukken › Oplossen › Reeks van 10
 ╭─┤ Reeks ├────────────────────────────────────────────────────────────────────────────────────────╮╭─┤ Maatje ├───────╮
@@ -218,7 +224,7 @@ klad-kolom); Lees en Plan staan in één regel samengevat
 │                                                              ││  Enter = nakijken · ↑ = Plan     ││                  │
 │                                                              ││                                  ││                  │
 ╰──────────────────────────────────────────────┤ F1 volgende ├─╯╰──────────────────────────┤ Tab ├─╯│                  │
-╭─┤ Spiekbrief ├─────────────────────────────────────────────────────────┤ Vraagstukken oplossen ├─╮│                  │
+╭─┤ Leerstof ├───────────────────────────────────────────────────────────┤ Vraagstukken oplossen ├─╮│                  │
 │   1 LEES: wat weet je (gegeven)? wat wil je weten (gevraagd)?                                    ││                  │
 │   2 PLAN: welke bewerking? welke eerst?                                                          ││                  │
 │ ▸ 3 REKEN: één stap per regel in je klad; schrijf de uitkomst achter =                           ││                  │
