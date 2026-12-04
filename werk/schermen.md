@@ -296,7 +296,8 @@ niet netjes op te lossen is, en bij elke **schets** (★).
        voor en na vergeleken: gelijk).
      - **Gezien:** de uitleg bij a → dam² zegt "0 plaatsen" en "gedeeld door 1" (de inhoud, ook op het oude scherm).
 5. **Vraagstukken** (★ eerst een schets van het ontwerp, ook de kleuren): het verhaal, Stappen rechts, de klad-kolom,
-   de pijltjes, tips in Tip; Speurneus en Schatten en controleren.
+   de pijltjes, tips in Tip; Speurneus en Schatten en controleren. **De schets (4/12):**
+   [vraagstukken-scherm.md](vraagstukken-scherm.md), wacht op het akkoord van de vader.
 6. **Taal:** Zinsdelen (scherm 3); Werkwoordspelling (★ eerst een schets: kofschip, bron, gevonden). Tab blijft.
 7. **Rond de oefening:**
    - Menu's met een kaartje (scherm 4; nieuw in de kern: "Moeilijk voor jou").
