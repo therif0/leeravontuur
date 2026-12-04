@@ -231,15 +231,20 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 
 
 ## Schermen met vakken (schermen 1.0, in opbouw: werk/schermen.md)
-- Nog achter de schakelaar `LEERAVONTUUR_BETA=1` (`terminal/beta.py`: Cijferen, en de vragen zonder invoer-object
-  in Getallen, Hoofdrekenen, Breuken en procenten, Meten en Tijd/geld/snelheid); zonder is alles zoals vroeger.
+- Nog achter de schakelaar `LEERAVONTUUR_BETA=1` (`terminal/beta.py`: de domeinen van `DOMEINEN`, en Eenheden
+  omzetten via `schermen/eenheden.maten_klasse`); zonder is alles zoals vroeger.
 - `BetaOefenaar._stel_gewoon`: dezelfde werkwijze, hetzelfde nakijken en bewaren als `Oefenaar._stel_vraag`
   (`tests/test_beta.py` bewaakt het klad, de tweede kans, het examen en wat er bewaard wordt).
   Een model (`v.model`, na het nakijken `v.model_na`), aanduiden op de getallenlijn (de zoomstapel en
   `Oefenaar.lijn_toets`) en het digitale klokje staan in het vak Vraag (`vraag_inhoud`); naast een hoog model (meer dan
   `HOOG` rijen) komen het antwoord en de meldingen ernaast. `kies_indeling` meet de inhoud op een `_Meetvlak` en neemt
   de eerste indeling die past: met maatje, zonder maatje; met klad eerst een klad-kolom, dan het klad onder de vraag;
-  als het moet zonder lege rij onder de band. Een invoer-object gaat nog naar het gewone scherm (`beta.gewoon`). **Rustig** (F3) is `Instellingen.rustig` (per kind, in de JSON: geen migratie). Het plan en de fasen: `werk/schermen.md`, de inventaris: `werk/schermen-inventaris.md`.
+  als het moet zonder lege rij onder de band. De invoer-objecten van `INVOER_BETA` (rooster, staartdeling, breukbalk,
+  honderdveld, schatkaart, wijzers) gaan naar `_stel_rooster`: het object krijgt zijn plaats met `plaats(x, breed)`
+  (protocol `terminal/invoer.Plaats`), dezelfde tweede kans als `_stel_vraag` (behalve `GEEN_TWEEDE_KANS`), de hulp
+  van het object in Tip (`teken_tipvak`, ook voor een gewone vraag) en na het nakijken `teken_uitleg`. Een object met
+  een eigen scherm (Eenheden: `tabel.TabelInvoer`/`EenheidInvoer`) tekent `Oefenaar.teken_scherm`; de beta tekent het
+  in het vak Vraag (`plaats(x, breed, y, onder)`: in een vak breekt de tekst af op de breedte en stopt boven de rand). **Rustig** (F3) is `Instellingen.rustig` (per kind, in de JSON: geen migratie). Het plan en de fasen: `werk/schermen.md`, de inventaris: `werk/schermen-inventaris.md`.
 - `terminal/vak.py`: een vak met een rand en een titel in de rand (zoals btop), een toets in de onderrand (klikbaar),
   een rand in de rol `rand_focus` voor het vak waar het kind typt, en scrollen (`lijst`, `scroll_rand`, `scroll_stap`:
   PgUp, PgDn, het wiel, een klik in de rand). In ASCII-modus worden de randen + - | (`tekens.py`).

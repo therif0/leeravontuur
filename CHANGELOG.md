@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.32.0 — Nieuwe schermen (bèta): zelf kleuren, de wijzers en Eenheden omzetten in vakken
+- **Zonder `LEERAVONTUUR_BETA=1` verandert er niets.**
+- Met de bèta staan nu ook de **invoer-objecten** in het vak Vraag: zelf kleuren in het honderdveld of de breukbalk,
+  de wijzers van de klok zetten en een punt aanduiden op de schatkaart (Meetkunde). Is het fout, dan krijg je een
+  **tweede kans** met een hulpje, zoals op het oude scherm. De tip staat in het vak Tip; nog eens F1 = de spiekbrief.
+- **Eenheden omzetten** (het antwoordvak en de eenhedentabel) staat in het vak Vraag, met het maatje ernaast als de
+  tabel smal genoeg is. De typrichting staat in de rand van het vak (klikken = omdraaien). Op een klein scherm
+  breekt de uitleg netjes af op de breedte van het vak.
+- Cijferen tekent de vakken Tip en "Wat ging er mis?" nu op dezelfde manier als de andere vragen (je ziet hetzelfde).
+
 ## 0.31.0 — Nieuwe schermen (bèta): tekeningen, de getallenlijn en het klokje in het vak Vraag
 - **Zonder `LEERAVONTUUR_BETA=1` verandert er niets.**
 - Met de bèta staan nu ook de vragen met een **tekening** in de nieuwe schermen: het honderdveld, de procentstrook,

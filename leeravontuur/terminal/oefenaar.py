@@ -161,15 +161,7 @@ class Oefenaar:
                 laatste = not vrij and nr == self.totaal - 1
                 knoppen = [("Enter", "naar je resultaat" if laatste else obj.volgende, 10), ("Esc", "stoppen", ESC)]
             s.nieuw(kr, knoppen)
-            if vrij:
-                s.put(2, 4, f"Vrij oefenen: {self.vrij_goed + bool(goed)} van "
-                            f"{self.vrij_aantal + (goed is not None)} juist", "bold")
-                s.put(3, 4, soort, "dim")
-            else:
-                self.voortgang(2, nr, resultaten, soort)
-            obj.teken(s, goed)
-            maatje.teken(self.app, "denken" if obj.denkt and goed is None else gezicht, ballon, ruim=obj.maatje_ruim,
-                         hoog=spring)
+            self.teken_scherm(obj, ses, soort, nr, resultaten, vrij, goed, gezicht, ballon, spring)
             if spring:
                 s.pauze(170)
                 spring = False
@@ -208,6 +200,19 @@ class Oefenaar:
             if not self.hulp.uitleg_na:
                 gezicht, ballon, spring = "normaal", "", False
             obj.nagekeken(goed, d, tijd, punten, lof, self.hulp.uitleg_na)
+
+    def teken_scherm(self, obj, ses, soort, nr, resultaten, vrij, goed, gezicht, ballon, spring):
+        """Een vraag met een eigen scherm: de voortgang, het object (het hele scherm eronder) en het maatje."""
+        s = self.s
+        if vrij:
+            s.put(2, 4, f"Vrij oefenen: {self.vrij_goed + bool(goed)} van "
+                        f"{self.vrij_aantal + (goed is not None)} juist", "bold")
+            s.put(3, 4, soort, "dim")
+        else:
+            self.voortgang(2, nr, resultaten, soort)
+        obj.teken(s, goed)
+        maatje.teken(self.app, "denken" if obj.denkt and goed is None else gezicht, ballon, ruim=obj.maatje_ruim,
+                     hoog=spring)
 
     def _stel_vraag(self, kr, o, v, soort, ses, nr, resultaten, vrij):
         s = self.s

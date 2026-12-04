@@ -1,7 +1,8 @@
 """De beta van de schermen 1.0 (werk/schermen.md): de oefeningen in vakken, alleen met LEERAVONTUUR_BETA=1.
 Fase 2: Cijferen (rooster en staartdeling). Fase 3: de vragen met een gewoon antwoordvak (Getallen, Hoofdrekenen,
 Breuken en procenten, Meten, Tijd/geld/snelheid), met klad, tips, spiekbrief, tweede kans en Rustig (F3).
-Fase 4a: een model, de getallenlijn (aanduiden, met zoom) en het digitale klokje in het vak Vraag."""
+Fase 4a: een model, de getallenlijn (aanduiden, met zoom) en het digitale klokje in het vak Vraag.
+Fase 4b: de invoer-objecten (breukbalk, honderdveld, schatkaart, wijzers) en Eenheden omzetten in het vak Vraag."""
 
 import curses
 import json
@@ -17,7 +18,7 @@ from leeravontuur.terminal.nepscherm import NepKlokvenster
 from leeravontuur.terminal.oefenaar import Oefenaar
 
 from test_getallen import aanduid_vraag
-from test_schermen import F1, OK, Basis, naar
+from test_schermen import ESC, F1, OK, Basis, naar
 
 TAB = 9
 F3 = curses.KEY_F3
@@ -277,6 +278,11 @@ class TestGewoneVraag(Basis):
                     for b in scherm.beelden:
                         self.assertTrue(all(len(r) <= w for r in b.splitlines()))
                         self.assertLessEqual(len(b.splitlines()), h)
+                        if "╭─┤ Vraag" in b and "[F1]" in b and "F3 alles" not in b:  # ook bij een invoer-object:
+                            self.assertIn("╭─┤ Tip", b)  # de vraag laat altijd plaats voor het vak Tip
+                            rijen = b.splitlines()
+                            tip = next(i for i, r in enumerate(rijen) if "╭─┤ Tip" in r)
+                            self.assertNotIn("╰", rijen[tip + 1][:3])  # met minstens één rij tekst
 
 
 def klokvraag(soort, t=None):
@@ -367,6 +373,14 @@ class TestModellen(Basis):
              ["1", OK, "2", OK]),
             ("wiskunde.eenheden.klok", [klokvraag("later")], [*"1201", OK]),
             ("wiskunde.procenten.honderdveld", [eerste("wiskunde.procenten.honderdveld", beta.gewoon)], ["7", OK, "8", OK]),
+            # fase 4b: de invoer-objecten (fout = een tweede kans, zoals op het gewone scherm)
+            ("wiskunde.procenten.honderdveld", [eerste("wiskunde.procenten.honderdveld", lambda v: v.invoer == "veld")],
+             [" ", OK, "r", OK]),
+            ("wiskunde.breuken.herkennen", [eerste("wiskunde.breuken.herkennen", lambda v: v.invoer == "balk")],
+             [" ", curses.KEY_RIGHT, " ", OK, " ", OK]),
+            ("wiskunde.meetkunde.coordinaten", [eerste("wiskunde.meetkunde.coordinaten", lambda v: v.invoer == "coord")],
+             [OK, curses.KEY_LEFT, OK]),
+            ("wiskunde.eenheden.klok", [klokvraag("zetten")], [OK, "+", OK]),
         ]
         velden = ("vraag", "gegeven", "juist", "diagnose", "hulp", "extra", "verwacht", "vaardigheid")
         for oid, vragen, toetsen in gevallen:
@@ -380,6 +394,26 @@ class TestModellen(Basis):
                 self.assertTrue(uit[0])
                 self.assertEqual(uit[0], uit[1])
 
+    def test_invoer_objecten_in_het_vak_vraag(self):
+        """Fase 4b: het honderdveld, de breukbalk, de schatkaart en de wijzers in het vak Vraag; fout = een tweede
+        kans met een hulpje; de wijzers in het klokvenster: de kolom van het maatje blijft vrij."""
+        v = eerste("wiskunde.procenten.honderdveld", lambda v: v.invoer == "veld")
+        scherm, app = self.speel_vast("wiskunde.procenten.honderdveld", [v], [" ", OK])
+        beeld = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├")
+        self.assertIn("▶ □", beeld)
+        self.assertIn("╭─┤ Tip", beeld)
+        self.assertTrue(self.ergens(scherm, "Probeer nog eens."))
+        self.assertEqual(app.opslag.antwoorden(app.kind.id), [])  # nog niet bewaard: de tweede kans
+        kv = NepKlokvenster()
+        scherm, _ = self.speel_vast("wiskunde.eenheden.klok", [klokvraag("zetten")], [], klokvenster=kv)
+        beeld = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├")
+        self.assertIn("De klok staat in een eigen venster", beeld)
+        self.assertNotIn("┤ Maatje ├", beeld)
+        scherm, _ = self.speel_vast("wiskunde.eenheden.klok", [klokvraag("zetten")], [])
+        beeld = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├").splitlines()
+        rij_6 = next(i for i, r in enumerate(beeld) if r.strip("│ ").startswith("6"))  # de klok heel (ook de 6)
+        self.assertLess(rij_6, next(i for i, r in enumerate(beeld) if r.startswith("╰")))
+
     def test_een_breed_model_het_maatje_wijkt_en_het_klad_onder_de_vraag(self):
         v = eerste("wiskunde.procenten.van", lambda v: v.model is not None and len(v.tekst) < 25)
         scherm, _ = self.speel_vast("wiskunde.procenten.van", [v], [])
@@ -389,6 +423,59 @@ class TestModellen(Basis):
         vraag_onder = next(i for i, r in enumerate(beeld) if "┤ F3 rustig ├" in r)
         self.assertGreater(klad, vraag_onder)  # het klad staat onder de vraag
         self.assertIn("┤ Tip ├", beeld[klad])  # met Tip ernaast
+
+
+class TestEenheden(Basis):
+    """Fase 4b: Eenheden omzetten (het antwoordvak en de eenhedentabel) in het vak Vraag."""
+
+    def speel_maat(self, menu, vorm, toetsen, aan="1", seed=3, **opties):
+        random.seed(seed)
+        with MetBeta(aan):
+            return self.speel([*naar(menu, vorm), *toetsen, ESC, ESC, ESC, ESC, ESC, ESC], **opties)
+
+    def test_keuze(self):
+        from leeravontuur.terminal.schermen import eenheden as EH
+        with MetBeta(None):
+            self.assertIs(EH.maten_klasse(), EH.MatenOefenaar)
+        with MetBeta("1"):
+            self.assertIs(EH.maten_klasse(), EH.BetaMatenOefenaar)
+
+    def test_in_vakken_en_bewaard_zoals_op_het_gewone_scherm(self):
+        gevallen = [("wiskunde.meten.lengte", "Enter", ["3", OK, "5", OK]),
+                    ("wiskunde.meten.massa", "v", [F1, "7", OK, OK, "2", ",", "5", OK]),
+                    ("wiskunde.meten.oppervlakte", "h", ["2", ",", curses.KEY_DOWN, "4", OK, OK, "1", OK])]
+        velden = ("vraag", "gegeven", "juist", "diagnose", "hulp", "extra", "verwacht", "vaardigheid", "modus")
+        for menu, vorm, toetsen in gevallen:
+            with self.subTest(menu=menu, vorm=vorm):
+                uit = []
+                for aan in ("1", None):
+                    self.tearDown()  # elke keer een lege databank
+                    self.setUp()
+                    scherm, app = self.speel_maat(menu, vorm, toetsen, aan=aan)
+                    uit.append([{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)])
+                    vakken = self.ergens(scherm, "╭─┤ Vraag 1 van 10 ├") or self.ergens(scherm, "╭─┤ Vrij oefenen: ")
+                    self.assertEqual(bool(vakken), aan == "1")
+                self.assertTrue(uit[0])
+                self.assertEqual(uit[0], uit[1])
+
+    def test_de_tabel_past_op_80x24(self):
+        """Elke tabel (ook die van oppervlakte met de kopregel ha a ca) en de hele uitleg na een fout: binnen 80×24,
+        niets afgekapt (…); een smalle tabel laat het maatje staan."""
+        for menu in ("lengte", "massa", "inhoud", "oppervlakte", "volume"):
+            with self.subTest(menu=menu):
+                scherm, _ = self.speel_maat(f"wiskunde.meten.{menu}", "h", ["2", ",", curses.KEY_DOWN, "7", "7", OK])
+                beeld = next(b for b in reversed(scherm.beelden) if "Het juiste antwoord is" in b)
+                rijen = beeld.splitlines()
+                self.assertTrue(all(len(r) <= 80 for r in rijen))
+                self.assertIn("De komma springt van", beeld)
+                self.assertFalse(any(r.strip("│ ") == "…" for r in rijen))
+                if menu in ("lengte", "inhoud"):
+                    self.assertIn("┤ Maatje ├", beeld)
+
+    def test_typrichting_in_de_rand_klikbaar(self):
+        scherm, app = self.speel_maat("wiskunde.meten.lengte", "h", [("klik_op", ("richting",))])
+        self.assertTrue(self.ergens(scherm, "┤ typrichting → ├"))
+        self.assertTrue(self.ergens(scherm, "┤ typrichting ← ├"))
 
 
 class TestKladblad(unittest.TestCase):

@@ -283,8 +283,18 @@ niet netjes op te lossen is, en bij elke **schets** (★).
      - **Gezien:** na het nakijken kan de indeling veranderen (bv. Breuken optellen: tijdens de vraag geen tekening,
        daarna de brede breukbalken: het maatje wijkt en het klad gaat onder de vraag).
      - **Vraag voor de vader:** een breed model op 80×24: het maatje wijkt (zo gebouwd), of de tekening kleiner?
-   - **4b · invoer-objecten** (0.32.0, branch `schermen-4b-objecten`): breukbalk, honderdveld, schatkaart, wijzers
-     in het vak Vraag; Eenheden omzetten; Cijferen op dezelfde stukken.
+   - ✔ **4b · invoer-objecten** (0.32.0, branch `schermen-4b-objecten`). Gebouwd (4/12):
+     - Breukbalk, honderdveld, schatkaart en wijzers in het vak Vraag (`INVOER_BETA`, `_stel_rooster`); Meetkunde in
+       `DOMEINEN`. De tweede kans zoals het oude scherm (hulpje "… Probeer nog eens." tot de volgende toets); de hulp
+       van het object in Tip; nog eens F1 op dezelfde plek = de spiekbrief. Het object wordt eerst getekend (de
+       wijzers zetten zo de klok in het klokvenster), dan gekozen; de hoogte is gemeten (de 6 van de klok valt niet weg).
+     - Eenheden omzetten: `BetaMatenOefenaar` (gekozen met `maten_klasse()` in het leerplan en bij "Verder"); het object
+       tekent zichzelf in het vak Vraag. Een brede tabel (massa, oppervlakte, volume): het maatje wijkt. In een vak
+       zonder lege rij boven de vraag en onder het antwoord: zo past de tabel van oppervlakte met de hele uitleg op 80×24.
+       Het oude scherm blijft precies gelijk (de tekst wordt daar niet gebroken).
+     - Cijferen: Tip en "Wat ging er mis?" via dezelfde `teken_tipvak`/`teken_uitleg` als een gewone vraag (278 beelden
+       voor en na vergeleken: gelijk).
+     - **Gezien:** de uitleg bij a → dam² zegt "0 plaatsen" en "gedeeld door 1" (de inhoud, ook op het oude scherm).
 5. **Vraagstukken** (★ eerst een schets van het ontwerp, ook de kleuren): het verhaal, Stappen rechts, de klad-kolom,
    de pijltjes, tips in Tip; Speurneus en Schatten en controleren.
 6. **Taal:** Zinsdelen (scherm 3); Werkwoordspelling (★ eerst een schets: kofschip, bron, gevonden). Tab blijft.

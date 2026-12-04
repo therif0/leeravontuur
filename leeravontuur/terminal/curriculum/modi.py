@@ -28,7 +28,7 @@ def _oefenaar(vid, vorm, domein, app, kr):
 
 
 def _eenheden(maat, vorm, app, kr):
-    EH.MatenOefenaar(app, kr).oefen(vorm, maat, kr + [_EENHEDEN_VORM[vorm]])
+    EH.maten_oefenaar(app, kr).oefen(vorm, maat, kr + [_EENHEDEN_VORM[vorm]])
 
 
 def _snel(soort, modus, app, kr):

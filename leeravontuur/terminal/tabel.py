@@ -27,6 +27,9 @@ class _Maat(Plaats):
     vraag_is_zin = True  # "3 km = ? m" eindigt niet op een vraagteken, maar is wel de hele vraag
     volgende = "volgende vraag"
     lof = springt = maatje_ruim = True
+    eerste_rij = 6  # de eerste rij die het object tekent, vanaf y0 (in een vak: net onder de rand)
+    onder = None    # in een vak: de rand onderaan (daar stopt de uitleg, met …)
+    lucht = 1       # in een vak: zoveel lege rijen tussen de rand en de vraag
 
     def __init__(self, v, o):
         self.v, self.o, self.om = v, o, E.omzetting(v)
@@ -46,9 +49,22 @@ class _Maat(Plaats):
     def nagekeken(self, goed, d, tijd, punten, lof, uitleg_na):
         self.goed, self.d, self.tijd, self.punten, self.lof_tekst, self.uitleg_na = goed, d, tijd, punten, lof, uitleg_na
 
-    def plaats(self, x, breed, y=0):
+    def plaats(self, x, breed, y=0, onder=None):
         super().plaats(x, breed)
-        self.y0 = y
+        self.y0, self.onder = y, onder
+
+    def regels(self, s, y, lijst, breed=None):
+        """Regels (tekst, rol) onder elkaar vanaf rij y, in een vak gebroken op de breedte van het vak (anders op breed,
+        of niet: het gewone scherm blijft zoals het was). In een vak stopt het boven de rand, met … als er nog meer
+        was. Geeft de rij eronder."""
+        breed = self.breed if self.in_vak else breed
+        stukken = [(stuk, rol) for tekst, rol in lijst
+                   for stuk in ((textwrap.wrap(tekst, breed) if breed else [tekst]) or [""])]
+        if self.onder is not None and y + len(stukken) > self.onder:
+            stukken = stukken[:max(0, self.onder - y - 1)] + [("…", "dim")]
+        for i, (stuk, rol) in enumerate(stukken):
+            s.put(y + i, self.x0, stuk, rol)
+        return y + len(stukken)
 
     def teken_voor_maat(self, s, uitslag):
         self.teken(s, uitslag)
@@ -87,11 +103,12 @@ class EenheidInvoer(_Maat):
         s.tekstvak(y, vx, self.buf, 14, rol)
         s.put(y, vx + 17, v.naar, "bold")
         if goed is None:
-            s.put(y + 3, x, self.melding, "fout")
             if self.tip:
-                s.put(y + 3, x, "Tip: " + E.regel_uitleg(v)[0], "accent")
-                s.put(y + 4, x, "Nog hulp nodig? Druk nog eens F1: je spiekbrief.", "dim")
-            s.put(y + 6, x, "Kommagetal? Gebruik een komma: 0,25", "dim")
+                yy = self.regels(s, y + 3, [("Tip: " + E.regel_uitleg(v)[0], "accent"),
+                                            ("Nog hulp nodig? Druk nog eens F1: je spiekbrief.", "dim")])
+            else:
+                yy = self.regels(s, y + 3, [(self.melding, "fout")])
+            s.put(max(y + 6, yy + 1), x, "Kommagetal? Gebruik een komma: 0,25", "dim")
             s.cursor(True, y, vx + 1 + len(self.buf))
         elif not self.uitleg_na:  # zonder hulp (later een examen): niet zeggen of het juist was
             s.cursor(False)
@@ -99,19 +116,16 @@ class EenheidInvoer(_Maat):
         else:
             s.cursor(False)
             if goed:
-                s.put(y + 3, x, "✔ " + self.lof_tekst + self.tijd + self.punten, "goed")
+                kop = ("✔ " + self.lof_tekst + self.tijd + self.punten, "goed")
                 uitleg = E.regel_uitleg(v) + E.tabel_uitleg(v) if self.vrij else []
             else:
-                s.put(y + 3, x, f"✘ Niet juist. Het juiste antwoord is {fmt(v.antwoord)} {v.naar}.{self.tijd}", "fout")
+                kop = (f"✘ Niet juist. Het juiste antwoord is {fmt(v.antwoord)} {v.naar}.{self.tijd}", "fout")
                 d = E.diagnose(v, lees_getal(self.buf))
                 uitleg = ([d[1]] if d else []) + E.regel_uitleg(v)[:1]
                 if self.vrij:
                     uitleg += E.regel_uitleg(v)[1:] + E.tabel_uitleg(v)
-            yy = y + 5
-            for regel in uitleg:
-                for stuk in textwrap.wrap(regel, 70):
-                    s.put(yy, x, stuk, "accent")
-                    yy += 1
+            yy = self.regels(s, y + 3, [kop])
+            self.regels(s, yy + 1, [(regel, "accent") for regel in uitleg], 70)
 
     def toets(self, k):
         if k == HULP and self.vrij and self.tip:  # na de tip: de spiekbrief (#20); Esc = terug naar de vraag
@@ -135,6 +149,8 @@ class EenheidInvoer(_Maat):
 class TabelInvoer(_Maat):
     """De eenhedentabel: cijfers in de vakjes, de komma verzetten, dan het antwoord aflezen."""
     x0 = 4
+    eerste_rij = 4
+    lucht = 0  # de tabel van oppervlakte (met de kopregel ha a ca) en de uitleg passen net op 80×24
     volgende = "volgende oefening"
     lof = springt = maatje_ruim = False
 
@@ -198,6 +214,7 @@ class TabelInvoer(_Maat):
         tx, ty = self.x0 + TABEL_X - 4, y0 + TABEL_Y
         ya = teken_tabel(s, ty, tx, v, rijen, self.pos if goed is None and self.pos < n else None,
                          klikbaar=goed is None) + 1
+        g = 1 if self.in_vak else 2  # in een vak: geen lege rij tussen het antwoord en wat eronder komt
         s.put(ya, self.x0, "Antwoord:", "bold")
         if goed is None:
             rol = "cursor" if self.pos == n else "veld"
@@ -215,8 +232,8 @@ class TabelInvoer(_Maat):
                     tekst = f"Aflezen met de komma achter {plek}: {gelezen} {plek}"
                 else:
                     tekst = f"Aflezen: {gelezen}, maar bij {plek} hoort geen eenheid."
-                s.put(ya + 2, self.x0, tekst, "accent2")
-            s.put(ya + 3, self.x0, self.melding, "fout")
+                s.put(ya + g, self.x0, tekst, "accent2")
+            self.regels(s, ya + g + 1, [(self.melding, "fout")])
             if self.pos < n:
                 s.cursor(True, ty + 2 + kop_hoogte, tx + 1 + self.pos * (cw + 1) + cw // 2)
             else:
@@ -225,26 +242,21 @@ class TabelInvoer(_Maat):
         s.cursor(False)
         cijfers_ok = all(o is not False for o in self.oordeel)
         if goed:
-            s.put(ya + 2, self.x0, "✔ Je antwoord is juist!" + self.tijd + self.punten, "goed")
+            uit = [("✔ Je antwoord is juist!" + self.tijd + self.punten, "goed")]
         else:
-            s.put(ya + 2, self.x0, f"✘ Niet juist. Het juiste antwoord is {fmt(v.antwoord)} {v.naar}.{self.tijd}", "fout")
-        yy = ya + 3
+            uit = [(f"✘ Niet juist. Het juiste antwoord is {fmt(v.antwoord)} {v.naar}.{self.tijd}", "fout")]
         if self.tabel_ok:
-            s.put(yy, self.x0, "✔ Je tabel en je komma zijn juist.", "goed")
-            yy += 1
+            uit.append(("✔ Je tabel en je komma zijn juist.", "goed"))
         if not cijfers_ok:
-            s.put(yy, self.x0, "✘ Kijk naar de vakjes met ! : de rij 'Juist' toont hoe het moet.", "fout")
-            yy += 1
+            uit.append(("✘ Kijk naar de vakjes met ! : de rij 'Juist' toont hoe het moet.", "fout"))
         if self.eigen_komma is None:
-            s.put(yy, self.x0, f"✘ Je hebt de komma niet verzet: die moet achter {v.naar}.", "fout")
-            yy += 1
+            uit.append((f"✘ Je hebt de komma niet verzet: die moet achter {v.naar}.", "fout"))
         elif not komma_ok:
-            s.put(yy, self.x0, f"✘ Je komma stond achter {E.eenheid_bij(v.cat, self.eigen_komma) or 'een leeg vakje'}, "
-                  f"maar moest achter {v.naar}.", "fout")
-            yy += 1
-        s.put(yy, self.x0, E.regel_uitleg(v)[0], "accent")
-        s.put(yy + 1, self.x0, f"De komma springt van {v.van} naar {v.naar}: lees af → {fmt(v.antwoord)} {v.naar}.",
-              "accent")
+            uit.append((f"✘ Je komma stond achter {E.eenheid_bij(v.cat, self.eigen_komma) or 'een leeg vakje'}, "
+                        f"maar moest achter {v.naar}.", "fout"))
+        uit += [(E.regel_uitleg(v)[0], "accent"),
+                (f"De komma springt van {v.van} naar {v.naar}: lees af → {fmt(v.antwoord)} {v.naar}.", "accent")]
+        self.regels(s, ya + g, uit)
 
     def toets(self, k):
         n, inst = self.n, self.app.inst
