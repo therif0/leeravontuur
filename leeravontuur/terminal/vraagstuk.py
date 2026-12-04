@@ -150,7 +150,7 @@ class VraagstukInvoer(Plaats):
                     rol = "vraagzin" if in_vraag else ""
                     if gid:
                         if bezig and self.fase == LEES and not self.onder and self.ids[self.cur] == gid:
-                            rol = "invulcursor" if vraagzin else "cursor"
+                            rol = self.cursor_rol
                         elif gid in self.aangeduid and (bezig or self.uitwerking):
                             rol = "goedvak" if gid in nodig else "foutvak"
                         elif self.tips >= 1 or not bezig and self.uitwerking:
@@ -166,6 +166,11 @@ class VraagstukInvoer(Plaats):
                 x += 1
                 nr += 1
 
+    @property
+    def cursor_rol(self):
+        """De cursor op een getal of een keuze: in de schermen met vakken donkergeel (zoals in het rooster)."""
+        return "invulcursor" if self.vakken else "cursor"
+
     def kop(self, s, y, fase):
         plan = VS.STAPPENPLAN[fase]
         actief = fase == self.fase
@@ -178,7 +183,7 @@ class VraagstukInvoer(Plaats):
         op de rij eronder, voor een smal vak). Geeft het aantal rijen."""
         m = self.m
         s.put(r, x, "Gegeven:", "dim")
-        xx = x + 9
+        xx = x + (10 if self.vakken else 9)  # met vakken: onder elkaar met Gevraagd en Plan
         if not self.aangeduid:
             s.put(r, xx, "duid aan wat nodig is (←→ en spatie, klik)"[:max(0, rechts - xx)], "dim")
         for gid in self.aangeduid:
@@ -199,7 +204,7 @@ class VraagstukInvoer(Plaats):
             if gevraagd_onder and gx + 3 + len(tekst) + len(teller) > rechts:
                 tekst = tekst[:max(1, rechts - gx - 4 - len(teller))] + "…"
             s.put(gy, gx, "◂", "accent" if kies else "dim")
-            s.put(gy, gx + 2, tekst, ("invulcursor" if gevraagd_onder else "cursor") if kies else "")
+            s.put(gy, gx + 2, tekst, self.cursor_rol if kies else "")
             s.put(gy, gx + 3 + len(tekst), teller, "accent" if kies else "dim")
             s.zones.voeg(gy, gx, 1, 1, ("optie", -1))
             s.zones.voeg(gy, gx + 2, 1, len(tekst), ("kies",))
@@ -210,9 +215,9 @@ class VraagstukInvoer(Plaats):
             uitleg = "✔" if ok else "✘ lees de vraag nog eens (←→ = opnieuw kiezen)"
             s.put(gy, gx, tekst, "goed" if ok else "fout")
             ux = gx + 1 + len(tekst)
-            if gevraagd_onder and ux + len(uitleg) > rechts:
+            if (gevraagd_onder or self.vakken) and ux + len(uitleg) > rechts:
                 uitleg = "✔" if ok else "✘ (←→ = opnieuw)"
-            s.put(gy, ux, uitleg, "goed" if ok else "fout")
+            s.put(gy, ux, uitleg[:max(1, rechts - ux)] if self.vakken else uitleg, "goed" if ok else "fout")
         return 3 if gevraagd_onder else 2
 
     def plan_tekst(self):
@@ -378,6 +383,8 @@ class VraagstukInvoer(Plaats):
             return "Typ een tijdstip, bv. 11.20 of 1120 (de : komt vanzelf), en druk Enter."
         if soort == "duur":
             return "Typ uren en minuten, bv. 1 u 35 min (of 95 voor 95 minuten), en druk Enter."
+        if self.vakken:  # korter: zo past "↑ = Reken" er nog bij
+            return "Typ je antwoord (een getal, met een komma), dan Enter."
         return "Typ je antwoord (een getal, met een komma) en druk Enter."
 
     # ---- toetsen -------------------------------------------------------------------------------------

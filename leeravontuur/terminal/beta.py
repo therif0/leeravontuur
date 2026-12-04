@@ -34,11 +34,12 @@ from .invoer import _Meetvlak
 from .kladblad import LEEG_ENTER, Kladblad, kort
 from .oefenaar import (ANTWOORD, GEEN_TWEEDE_KANS, HINTS, INVOER, KLAD, KLAD_BREED, KLAD_HINT, KORT_HULP, LOF,
                        MEER_HULP, ONLEESBAAR, TAB, VAK, Oefenaar, vraagtekst)
+from .beta_vraagstuk import VraagstukVakken
 from .scherm import ENTER, ESC, HULP, teken_van
 
 # waar de beta geldt (het label van het domein in het leerplan): Cijferen (fase 2) en de domeinen van fase 3
 DOMEINEN = {"Cijferen", "Getallen", "Hoofdrekenen", "Breuken en procenten", "Meten", "Tijd, geld en snelheid",
-            "Meetkunde"}
+            "Meetkunde", "Vraagstukken"}
 # de invoer-objecten in het vak Vraag: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
 # schatkaart en de wijzers (fase 4b)
 INVOER_BETA = {"rooster", "staart", "balk", "veld", "coord", "wijzers"}
@@ -91,8 +92,10 @@ def hint_regels(tekst, breed):
     return [r for u in uit for r in regels(u, breed)]
 
 
-class BetaOefenaar(Oefenaar):
+class BetaOefenaar(VraagstukVakken, Oefenaar):
     def _stel_vraag(self, kr, o, v, soort, ses, nr, resultaten, vrij):
+        if v.invoer == "vraagstuk":  # Oplossen (fase 5a, terminal/beta_vraagstuk.py)
+            return self._stel_vraagstuk(kr, o, v, soort, ses, nr, resultaten, vrij)
         if v.invoer in INVOER_BETA:
             return self._stel_rooster(kr, o, v, soort, ses, nr, resultaten, vrij)
         if gewoon(v):
@@ -374,8 +377,8 @@ class BetaOefenaar(Oefenaar):
             AV.teken(s, r.y + 1 - spring, r.x + 2, self.app.avatar_config(), uitdrukking)
         else:
             s.put(r.y + 4, r.x + 2, A.TEKSTGEZICHT.get(uitdrukking, A.TEKSTGEZICHT["normaal"]), "accent")
-        if ballon:
-            for i, stuk in enumerate(regels(ballon, r.w - 4)[:3]):
+        if ballon:  # hoogstens 3 regels, en niet onder de rand (een kort vak boven Stappen: 1 regel)
+            for i, stuk in enumerate(regels(ballon, r.w - 4)[:max(0, min(3, r.onder - 1 - (r.y + I.MAATJE_H - 2)))]):
                 s.put(r.y + I.MAATJE_H - 2 + i, r.x + 2, stuk, "accent")
 
     # ---- een vraag met een gewoon antwoordvak (fase 3) ----------------------------------
