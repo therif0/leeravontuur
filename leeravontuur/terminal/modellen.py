@@ -120,10 +120,29 @@ def teken_groepjes(s, y, g, x0=8, breedte=68):
     return yy - y + 1, rechts - x0
 
 
-def teken_model(s, y, model, x0=8, uitslag=None, tekst="", breedte=None):
+def lijn_marges(model):
+    """Hoeveel plaats een getallenlijn in een vak links en rechts nodig heeft (de labels staan in het midden onder hun
+    streepje, de eenheid en ▶ rechts)."""
+    half = max(len(fmt(w)) for w in model.streepjes()) // 2 + 1
+    links = max(2, half, max((len(t) // 2 for t in model.markeringen.values()), default=0), 3)
+    rechts = max(3 + (len(model.eenheid) + 1 if model.eenheid else 0), half)
+    return links, rechts
+
+
+def lijn_nodig(model):
+    """Zo breed moet een vak minstens zijn voor deze getallenlijn: de labels mogen elkaar niet raken."""
+    n = max(1, len(model.streepjes()) - 1)
+    label = max(len(fmt(w)) for w in model.streepjes()) + 1
+    sp = max(2, -(-label // max(1, model.label_elke)))
+    links, rechts = lijn_marges(model)
+    return n * sp + links + rechts
+
+
+def teken_model(s, y, model, x0=8, uitslag=None, tekst="", breedte=None, goed_bij=None):
     """Tekent een model uit kern/modellen.py. Geeft (hoogte, breedte). uitslag (True/False/None, na het nakijken)
     en tekst (de vraag) gebruikt alleen de klok, voor het klokvenster. breedte = zoveel kolommen vanaf x0 (een vak);
-    None = de vaste breedte van vroeger (de gewone schermen)."""
+    None = de vaste breedte van vroeger (de gewone schermen). goed_bij = op een getallenlijn: waar het juiste
+    antwoord ligt (na een fout)."""
     if isinstance(model, Breukbalk):
         rechts = teken_balk(s, y, model.noemer, model.gearceerd, x0, model.label)
         return 2, rechts - x0 + 2 + len(model.label)
@@ -137,12 +156,10 @@ def teken_model(s, y, model, x0=8, uitslag=None, tekst="", breedte=None):
         return teken_groepjes(s, y, model, x0) if breedte is None else teken_groepjes(s, y, model, x0, min(68, breedte))
     if isinstance(model, Getallenlijn):
         if breedte is None:
-            teken_getallenlijn(s, y + 1, model)
+            teken_getallenlijn(s, y + 1, model, goed_bij=goed_bij)
             return 5, 76
-        half = max(len(fmt(w)) for w in model.streepjes()) // 2 + 1  # een label staat in het midden onder zijn streepje
-        links = max(2, half, max((len(t) // 2 for t in model.markeringen.values()), default=0), 3)
-        rechts = max(3 + (len(model.eenheid) + 1 if model.eenheid else 0), half)
-        teken_getallenlijn(s, y + 1, model, x0=x0 + links, breedte=breedte - links - rechts)
+        links, rechts = lijn_marges(model)
+        teken_getallenlijn(s, y + 1, model, goed_bij=goed_bij, x0=x0 + links, breedte=breedte - links - rechts)
         return 5, breedte
     if isinstance(model, Honderdveld):
         return teken_veld(s, y, model.gekleurd) if breedte is None else teken_veld(s, y, model.gekleurd, x0)

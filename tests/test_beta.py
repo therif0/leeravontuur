@@ -1,18 +1,22 @@
 """De beta van de schermen 1.0 (werk/schermen.md): de oefeningen in vakken, alleen met LEERAVONTUUR_BETA=1.
 Fase 2: Cijferen (rooster en staartdeling). Fase 3: de vragen met een gewoon antwoordvak (Getallen, Hoofdrekenen,
-Breuken en procenten, Meten, Tijd/geld/snelheid), met klad, tips, spiekbrief, tweede kans en Rustig (F3)."""
+Breuken en procenten, Meten, Tijd/geld/snelheid), met klad, tips, spiekbrief, tweede kans en Rustig (F3).
+Fase 4a: een model, de getallenlijn (aanduiden, met zoom) en het digitale klokje in het vak Vraag."""
 
 import curses
 import json
 import os
+import random
 import unittest
 from unittest import mock
 
 from leeravontuur.kern.onderwerp import ONDERWERPEN
 from leeravontuur.terminal import beta
 from leeravontuur.terminal import curriculum as CU
+from leeravontuur.terminal.nepscherm import NepKlokvenster
 from leeravontuur.terminal.oefenaar import Oefenaar
 
+from test_getallen import aanduid_vraag
 from test_schermen import F1, OK, Basis, naar
 
 TAB = 9
@@ -49,12 +53,13 @@ class TestKeuze(unittest.TestCase):
                 self.assertIs(beta.oefenaar_klasse(label), beta.BetaOefenaar if label in beta.DOMEINEN else Oefenaar)
 
     def test_gewone_vraag(self):
-        """Fase 3 tekent alleen een gewoon antwoordvak; een model, een getallenlijn of het klokje volgt in fase 4."""
+        """Fase 3 en 4a: een gewoon antwoordvak, een model, de getallenlijn en het klokje; een invoer-object (rooster,
+        breukbalk, wijzers …) volgt in fase 4b."""
         tafel = ONDERWERPEN["wiskunde.hoofdrekenen.tafels"].maak("5")
         self.assertTrue(beta.gewoon(tafel))
-        lijn = ONDERWERPEN["wiskunde.getallen.getallenlijn"]
-        self.assertFalse(any(beta.gewoon(lijn.maak("5")) for _ in range(20)))
+        self.assertTrue(beta.gewoon(aanduid_vraag()))
         self.assertFalse(beta.gewoon(ONDERWERPEN["wiskunde.cijferen.optellen"].maak("5")))
+        self.assertFalse(beta.gewoon(klokvraag("zetten")))  # de wijzers zetten: een invoer-object
 
     def test_vraag_ruim_alleen_een_berekening(self):
         self.assertEqual(beta.vraag_ruim("7 × 8 ="), "7  ×  8  =")
@@ -240,10 +245,14 @@ class TestGewoneVraag(Basis):
         self.assertFalse(self.ergens(scherm, "Wat ging er mis?"))
         self.assertEqual(len(app.opslag.antwoorden(app.kind.id)), 1)  # geen tweede kans
 
-    def test_een_vraag_met_een_model_blijft_op_het_gewone_scherm(self):
+    def test_een_model_staat_in_het_vak_vraag(self):
         scherm, _ = self.speel_beta("wiskunde.procenten.van", [])
-        self.assertFalse(self.ergens(scherm, "╭─┤ Vraag"))
-        self.assertTrue(self.ergens(scherm, "Vraag 1 van 10"))
+        beeld = vraagbeeld(scherm)
+        self.assertIn("100 %", beeld)  # de procentstrook
+        vraag = beeld.splitlines()
+        boven = next(i for i, r in enumerate(vraag) if "┤ Vraag 1 van 10 ├" in r)
+        onder = next(i for i, r in enumerate(vraag) if "┤ F3 rustig ├" in r)
+        self.assertTrue(any("100 %" in r for r in vraag[boven:onder]))
 
     def test_past_op_elke_grootte_in_elk_domein(self):
         """Elk onderwerp met gewone vragen: de vraag staat in het vak Vraag en niets valt buiten het scherm."""
@@ -254,10 +263,132 @@ class TestGewoneVraag(Basis):
                 continue
             for h, w in ((24, 80), (40, 120), (67, 240)):
                 with self.subTest(oid=oid, maat=(h, w)):
-                    scherm, _ = self.speel_beta(oid, [*"12", OK], hoogte=h, breedte=w)
+                    niet = []  # elke indeling die niet paste (een model, het klokje … te groot voor de vakken)
+                    echt = beta.BetaOefenaar.kies_indeling
+
+                    def kies(zelf, v, t, bezig):
+                        uit = echt(zelf, v, t, bezig)
+                        if not zelf.past:
+                            niet.append((v.tekst, bezig))
+                        return uit
+                    with mock.patch.object(beta.BetaOefenaar, "kies_indeling", kies):
+                        scherm, _ = self.speel_beta(oid, [*"12", OK, *"12", OK, OK] * 4, hoogte=h, breedte=w)
+                    self.assertEqual(niet, [])
                     for b in scherm.beelden:
                         self.assertTrue(all(len(r) <= w for r in b.splitlines()))
                         self.assertLessEqual(len(b.splitlines()), h)
+
+
+def klokvraag(soort, t=None):
+    from decimal import Decimal
+    from leeravontuur.kern.modellen import Wijzerklok
+    from leeravontuur.kern.wiskunde import klok as K
+    v = K.KLOK.maak_met(K.KLOK.parameters("5"), random.Random(1), {"soort": soort, "t": t})
+    if t is not None and v.data.get("t") != t:  # zoals TestKlok.vaste_vraag: de tijd vast
+        v.data["t"], v.antwoord = t, Decimal(t)
+        v.verwacht_tekst = K.klok12(t)
+        if isinstance(v.model, Wijzerklok) and soort != "zetten":
+            v.model = Wijzerklok(t)
+    return v
+
+
+def eerste(oid, past, jaar="5"):
+    """De eerste vraag van een onderwerp (vaste seed) waarvoor past(v)."""
+    o = ONDERWERPEN[oid]
+    for n in range(500):
+        random.seed(n)
+        v = o.maak(jaar)
+        if past(v):
+            return v
+    raise AssertionError(f"geen vraag gevonden in {oid}")
+
+
+class TestModellen(Basis):
+    """Fase 4a: een model, de getallenlijn (aanduiden, met zoom) en het digitale klokje in het vak Vraag."""
+
+    def speel_vast(self, oid, vragen, toetsen, aan="1", **opties):
+        """Speelt een reeks met vaste vragen (de reeks is zo lang als de lijst)."""
+        o = ONDERWERPEN[oid]
+        with MetBeta(aan), mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, jaar: [(o, v) for v in vragen]):
+            return self.speel([*naar(o, "Enter"), *toetsen], **opties)
+
+    def test_aanduiden_met_inzoomen(self):
+        R = curses.KEY_RIGHT
+        scherm, app = self.speel_vast("wiskunde.getallen.getallenlijn", [aanduid_vraag()],
+                                      [R, R, R, "+", *[R] * 7, OK])
+        beeld = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├")
+        self.assertIn("[+] zoom in", beeld)
+        self.assertIn("┤ F3 rustig ├", beeld)  # onderaan past F3 niet meer naast de knoppen van de lijn
+        self.assertTrue(self.ergens(scherm, "Ingezoomd (1×): tussen 23 en 24"))
+        rij = app.opslag.antwoorden(app.kind.id)[0]
+        self.assertEqual((rij["gegeven"], rij["juist"]), ("23,7", 1))
+        self.assertTrue(self.ergens(scherm, "✔"))
+
+    def test_aanduiden_klik_tweede_kans_en_het_wiel(self):
+        """Een klik op een streepje; fout = een tweede kans (de pijl blijft staan); het wiel zoomt."""
+        scherm, app = self.speel_vast("wiskunde.getallen.getallenlijn", [aanduid_vraag()],
+                                      [("klik_op", ("lijn", 4)), OK, ("wiel", -1), ("wiel", 1), OK])
+        self.assertTrue(self.ergens(scherm, "Zoom in met +"))
+        self.assertTrue(self.ergens(scherm, "Ingezoomd (1×)"))  # het wiel omhoog: inzoomen
+        rij = app.opslag.antwoorden(app.kind.id)[0]
+        self.assertEqual((rij["gegeven"], rij["juist"], rij["diagnose"]), ("24", 0, "niet_ingezoomd"))
+        self.assertEqual(json.loads(rij["extra"])["eerste_fout"], "24")
+        na = next(b for b in scherm.beelden if "✘ Niet juist" in b)
+        self.assertIn("juist", na.split("✘ Niet juist")[0])  # ▼ juist boven het goede streepje
+
+    def test_digitaal_klokje_in_het_vak_vraag(self):
+        v = klokvraag("digitaal")
+        self.assertIsNone(v.model)
+        scherm, app = self.speel_vast("wiskunde.eenheden.klok", [v], [*"10x0", "5", OK])
+        beeld = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├")
+        self.assertIn("┌" + "─" * 31 + "┐", beeld)  # het klokje met kader (er is plaats)
+        rij = app.opslag.antwoorden(app.kind.id)[0]
+        self.assertEqual(rij["gegeven"], "1005")  # de x telt niet: het klokje neemt alleen een tijdstip
+        self.assertTrue(rij["juist"])
+
+    def test_klokje_naast_de_wijzerklok_en_het_klokvenster(self):
+        v = klokvraag("later")
+        scherm, _ = self.speel_vast("wiskunde.eenheden.klok", [v], [])
+        beeld = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├")
+        rij_12 = next(r for r in beeld.splitlines() if " 12 " in r)
+        self.assertIn("░", beeld.splitlines()[beeld.splitlines().index(rij_12)])  # compact, naast de klok
+        kv = NepKlokvenster()
+        scherm, _ = self.speel_vast("wiskunde.eenheden.klok", [v], [], klokvenster=kv)
+        beeld = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├")
+        self.assertIn("De klok staat in een eigen venster", beeld)
+        self.assertNotIn("┤ Maatje ├", beeld)  # daar staat het venster
+        self.assertTrue(any(b.get("doe") == "toon" for b in kv.gekregen))
+
+    def test_bewaard_zoals_op_het_gewone_scherm(self):
+        """Dezelfde vragen en toetsen: dezelfde bewaarde antwoorden met en zonder de beta."""
+        gevallen = [
+            ("wiskunde.getallen.getallenlijn", [aanduid_vraag()], [curses.KEY_RIGHT, OK, OK]),
+            ("wiskunde.procenten.van", [eerste("wiskunde.procenten.van", lambda v: v.model is not None)],
+             ["1", OK, "2", OK]),
+            ("wiskunde.eenheden.klok", [klokvraag("later")], [*"1201", OK]),
+            ("wiskunde.procenten.honderdveld", [eerste("wiskunde.procenten.honderdveld", beta.gewoon)], ["7", OK, "8", OK]),
+        ]
+        velden = ("vraag", "gegeven", "juist", "diagnose", "hulp", "extra", "verwacht", "vaardigheid")
+        for oid, vragen, toetsen in gevallen:
+            with self.subTest(oid=oid):
+                uit = []
+                for aan in ("1", None):
+                    self.tearDown()  # elke keer een lege databank
+                    self.setUp()
+                    _, app = self.speel_vast(oid, vragen, toetsen, aan=aan)
+                    uit.append([{k: r[k] for k in velden if k in r.keys()} for r in app.opslag.antwoorden(app.kind.id)])
+                self.assertTrue(uit[0])
+                self.assertEqual(uit[0], uit[1])
+
+    def test_een_breed_model_het_maatje_wijkt_en_het_klad_onder_de_vraag(self):
+        v = eerste("wiskunde.procenten.van", lambda v: v.model is not None and len(v.tekst) < 25)
+        scherm, _ = self.speel_vast("wiskunde.procenten.van", [v], [])
+        beeld = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├").splitlines()
+        self.assertTrue(all(len(r) <= 80 for r in beeld))
+        klad = next(i for i, r in enumerate(beeld) if "┤ Klad ├" in r)
+        vraag_onder = next(i for i, r in enumerate(beeld) if "┤ F3 rustig ├" in r)
+        self.assertGreater(klad, vraag_onder)  # het klad staat onder de vraag
+        self.assertIn("┤ Tip ├", beeld[klad])  # met Tip ernaast
 
 
 class TestKladblad(unittest.TestCase):
