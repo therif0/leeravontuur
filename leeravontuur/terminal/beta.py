@@ -4,8 +4,11 @@ De gewone schermen blijven zoals ze zijn. BetaOefenaar tekent in de domeinen van
 - een rooster of een staartdeling (Cijferen, fase 2);
 - een vraag met een gewoon antwoordvak (fase 3): Vraag, Klad (waar er klad is), Tip, Spiekbrief, Maatje en Reeks;
   Rustig (F3) toont alleen Vraag, Antwoord en Klad. Een model, de getallenlijn (ook aanduiden, met zoom) en het
-  digitale klokje staan in het vak Vraag (fase 4a).
-Al de rest (de andere invoer-objecten; niveau, reeks, rapport, herhaalbak, punten) is de gewone Oefenaar. Het nakijken en bewaren gebeurt zoals in Oefenaar._stel_vraag.
+  digitale klokje staan in het vak Vraag (fase 4a);
+- een invoer-object (fase 4b): de breukbalk, het honderdveld, de schatkaart en de wijzers, en Eenheden omzetten (een
+  object met een eigen scherm: teken_scherm, met schermen/eenheden.BetaMatenOefenaar).
+Al de rest (niveau, reeks, rapport, herhaalbak, punten) is de gewone Oefenaar. Het nakijken en bewaren gebeurt zoals in
+Oefenaar._stel_vraag.
 """
 
 import curses
@@ -34,8 +37,11 @@ from .oefenaar import (ANTWOORD, GEEN_TWEEDE_KANS, HINTS, INVOER, KLAD, KLAD_BRE
 from .scherm import ENTER, ESC, HULP, teken_van
 
 # waar de beta geldt (het label van het domein in het leerplan): Cijferen (fase 2) en de domeinen van fase 3
-DOMEINEN = {"Cijferen", "Getallen", "Hoofdrekenen", "Breuken en procenten", "Meten", "Tijd, geld en snelheid"}
-INVOER_BETA = {"rooster", "staart"}
+DOMEINEN = {"Cijferen", "Getallen", "Hoofdrekenen", "Breuken en procenten", "Meten", "Tijd, geld en snelheid",
+            "Meetkunde"}
+# de invoer-objecten in het vak Vraag: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
+# schatkaart en de wijzers (fase 4b)
+INVOER_BETA = {"rooster", "staart", "balk", "veld", "coord", "wijzers"}
 GEEN_TIP = {"rooster": "F1 = een tip voor dit vakje.", "staart": "F1 = een tip voor deze stap."}
 RUSTIG = curses.KEY_F3  # Rustig: alleen Vraag, Antwoord en Klad (de keuze van het kind wordt onthouden)
 SPIEK_TIP = "Kijk in je spiekbrief hieronder: het stuk met ▸ hoort bij deze vraag."
@@ -46,7 +52,7 @@ KLAD_ONDER = 5  # het klad onder de vraag (als een breed model geen plaats laat 
 
 def gewoon(v):
     """Een vraag in het vak Vraag: een gewoon antwoordvak (fase 3), met een model, de getallenlijn (aanduiden) of het
-    digitale klokje (fase 4a). Een invoer-object (rooster, breukbalk, schatkaart …) volgt in fase 4b."""
+    digitale klokje (fase 4a). Een invoer-object (INVOER_BETA) heeft zijn eigen weg (_stel_rooster)."""
     return v.invoer not in INVOER
 
 
@@ -94,7 +100,9 @@ class BetaOefenaar(Oefenaar):
         return super()._stel_vraag(kr, o, v, soort, ses, nr, resultaten, vrij)
 
     def _stel_rooster(self, kr, o, v, soort, ses, nr, resultaten, vrij):
-        """Een rooster of een staartdeling in vakken (fase 2)."""
+        """Een invoer-object in vakken: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
+        schatkaart en de wijzers (fase 4b). Hetzelfde nakijken en bewaren als Oefenaar._stel_vraag, ook de tweede
+        kans (niet waar het object zelf stap voor stap nakijkt: GEEN_TWEEDE_KANS)."""
         s = self.s
         obj = INVOER[v.invoer](v, o)
         if hasattr(obj, "plaatswaarden"):  # het rooster: de keuze van het kind (#18)
@@ -105,6 +113,9 @@ class BetaOefenaar(Oefenaar):
         laatste_hulp = None  # nog eens F1 op dezelfde plek = de spiekbrief
         gezicht, ballon, spring = "normaal", "", False
         kop, rol, uitleg = "", "", []
+        tweede = v.invoer not in GEEN_TWEEDE_KANS and self.hulp.tweede_kans
+        eerste_fout = None
+        self.kans_melding = ""  # na een eerste fout: het hulpje (tot de volgende toets), in plaats van obj.melding
         self.spiek_top, self.spiek_zicht = None, None  # None = bij het stuk van de vraag; zicht = (top, plaats)
         self.herkansing = False
         ses.vraag_getoond()
@@ -159,13 +170,24 @@ class BetaOefenaar(Oefenaar):
                 self.app.inst.plaatswaarden = obj.plaatswaarden  # p: onthouden voor dit kind
                 self.app.bewaar()
             if uit is None:
+                self.kans_melding = ""
                 continue
             buf, getal = uit
             goed = o.nakijken(v, getal) and not obj.fouten
             d = (obj.diagnose or o.diagnose_rijen(v, obj.rijen())) or o.diagnose(v, getal)
+            if not goed and tweede and eerste_fout is None:  # de tweede kans (zoals Oefenaar._stel_vraag)
+                eerste_fout = buf.strip()
+                self.kans_melding = (d[1] if d else "Nog niet juist.") + " Probeer nog eens."
+                goed, d, getal = None, None, None
+                gezicht, ballon = "denken", "Probeer nog eens!"
+                continue
             self.laatste_d = d
+            self.herkansing = eerste_fout is not None
+            extra_data = {"stapfouten": obj.fouten} if obj.fouten else {}
+            if eerste_fout is not None:
+                extra_data["eerste_fout"] = eerste_fout
             ses.antwoord(v.sleutel, vraagtekst(v), buf.strip(), goed, d[0] if d else None, hulp=tip_gebruikt,
-                         extra={"stapfouten": obj.fouten} if obj.fouten else None, verwacht=v.verwacht, vaardigheid=o.id, leerjaar=v.leerjaar)
+                         extra=extra_data or None, verwacht=v.verwacht, vaardigheid=o.id, leerjaar=v.leerjaar)
             extra = self.tijd_tekst(ses) + (f"  +{ses.laatste_punten} punten" if ses.laatste_punten else "")
             gezicht, ballon = A.reactie(goed, ses.op_rij, d[0] if d else None)
             spring = goed and self.app.inst.animaties and self.app.inst.avatar
@@ -190,10 +212,11 @@ class BetaOefenaar(Oefenaar):
         dan krijgt het de volle breedte (zonder maatje)."""
         s = self.s
         h, w = s.maat()
+        breed = obj.breedte(s)  # eerst meten: de wijzers zetten zo ook de klok in het klokvenster (of niet)
         klok = s.klokvenster is not None and s.klokvenster.toont()
         ind = I.oefenscherm(h, w, maatje=self.app.inst.avatar, klokvenster=klok)
         obj.plaats(ind.links.binnen.x, ind.links.binnen.w)
-        if ind.maatje and obj.breedte(s) > ind.links.binnen.w:
+        if ind.maatje and max(breed, obj.breedte(s)) > ind.links.binnen.w:
             ind = I.oefenscherm(h, w, maatje=False)
             obj.plaats(ind.links.binnen.x, ind.links.binnen.w)
         return ind
@@ -207,31 +230,38 @@ class BetaOefenaar(Oefenaar):
         self.teken_reeks(ind, ses, nr, resultaten, vrij, goed)
         vy = links.y + 1 + groot      # de vraag, op een band (op een groot scherm 3 rijen hoog)
         oy = vy + 2 + groot           # het object, na een lege rij
-        onder = oy + obj.hoogte(not bezig)  # de eerste rij onder het object: daar komt de rand (of de melding)
-        mel = regels(obj.melding, b.w)[:2] if bezig and obj.melding else []
-        hint = hint_regels(obj.hint, b.w)[:2] if bezig else []
-        while hint and onder + 1 + max(1, len(mel)) + len(hint) + 3 > links.onder:  # Tip heeft 3 rijen nodig
+        obj.teken(s, oy, goed, tip)   # eerst: de wijzers weten pas dan of de klok in het klokvenster staat
+        # de eerste rij onder het object: daar komt de rand (of de melding); gemeten, want niet elk object telt zijn
+        # hoogte vanaf dezelfde rij (de wijzers tekenen een rij lager)
+        onder = oy + max(obj.hoogte(not bezig), obj.meet(s, staten=(goed,)).onder)
+        melding = getattr(self, "kans_melding", "") or obj.melding
+        melding_rol = "fout" if getattr(self, "kans_melding", "") else obj.melding_rol
+        ob = obj.breedte(s)
+        naast = bool(getattr(obj, "naast", None)) and b.w - ob - 3 >= DIGI_B  # een hoog object: de tekst ernaast
+        if naast:
+            mx, mw, my = b.x + ob + 3, b.w - ob - 3, oy + 3
+        else:
+            mx, mw, my = b.x, b.w, onder + 1
+        mel = regels(melding, mw)[:3 if naast else 2] if bezig and melding else []
+        hint = hint_regels(obj.hint, mw)[:4 if naast else 2] if bezig else []
+        grens = onder if naast else links.onder - 4  # de onderrand van Vraag, dan Tip: minstens 3 rijen
+        while hint and my + max(1, len(mel)) + len(hint) > grens:
             hint.pop()
-        if bezig:  # een lege rij onder het object, dan de melding en de hint
-            onder += 1
+        if bezig:  # de melding en de hint: onder het object (na een lege rij) of ernaast
             for i, stuk in enumerate(mel):
-                s.put(onder + i, b.x, stuk, obj.melding_rol)
+                s.put(my + i, mx, stuk, melding_rol)
             for i, stuk in enumerate(hint):
-                s.put(onder + max(1, len(mel)) + i, b.x, stuk, "dim")
-            onder += max(1, len(mel)) + len(hint)
+                s.put(my + max(1, len(mel)) + i, mx, stuk, "dim")
+            if not naast:
+                onder = my + max(1, len(mel)) + len(hint)
         vraag_r, tip_r, spiek_r = I.verdeel(links, onder - links.y + 1, bezig, spiek)
-        titel = (f"Vrij oefenen: {self.vrij_goed + bool(goed)} van {self.vrij_aantal + (goed is not None)} juist"
-                 if vrij else f"Vraag {nr + 1} van {self.totaal}")
-        niveau = soort.split(" · ")[-1]  # het onderwerp staat al in de broodkruimel
-        if len(niveau) + len(titel) + 14 > links.w:
-            niveau = niveau.split(" (")[0]
+        titel, niveau = self.vraag_titel(links, soort, nr, vrij, goed)
         richting = getattr(obj, "links", None)  # het rooster: een klik op de typrichting = r
         vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau, obj.randtekst() if bezig else "",
                   ord("r") if bezig and richting is not None else None)
         for r in range(vy - groot, vy + groot + 1):  # de band: één spatie van de rand
             s.put(r, links.x + 2, " " * (links.w - 4), "band")
         s.put(vy, links.x + 4, ruim(v.tekst)[:links.w - 8], "vraag")
-        obj.teken(s, oy, goed, tip)
         self.teken_tip(o, v, obj, tip_r, b.w, bezig, tip, spiek, kop, rol, uitleg)
         self.spiek_zicht = None
         if spiek_r:  # de spiekbrief, altijd open (de vader, 22/11); in een examen niet
@@ -243,30 +273,55 @@ class BetaOefenaar(Oefenaar):
         else:
             s.cursor(False)
 
+    def vraag_titel(self, links, soort, nr, vrij, goed):
+        """De titel van het vak Vraag (de hoeveelste vraag) en rechts in de rand het niveau."""
+        titel = (f"Vrij oefenen: {self.vrij_goed + bool(goed)} van {self.vrij_aantal + (goed is not None)} juist"
+                 if vrij else f"Vraag {nr + 1} van {self.totaal}")
+        niveau = soort.split(" · ")[-1]  # het onderwerp staat al in de broodkruimel
+        if len(niveau) + len(titel) + 14 > links.w:
+            niveau = niveau.split(" (")[0]
+        return titel, niveau
+
+    def teken_scherm(self, obj, ses, soort, nr, resultaten, vrij, goed, gezicht, ballon, spring):
+        """Een object met een eigen scherm (Eenheden omzetten: terminal/tabel.py, fase 4b) in vakken: de reeks, het
+        vak Vraag met het object (dat zelf de vraag, de tip en de uitleg tekent) en het maatje. Past het object niet
+        naast het maatje (breedte of hoogte, gemeten in beide toestanden), dan krijgt het de volle breedte."""
+        s = self.s
+        h, w = s.maat()
+        klok = s.klokvenster is not None and s.klokvenster.toont()
+        ind = I.oefenscherm(h, w, maatje=self.app.inst.avatar, klokvenster=klok)
+        for poging in (1, 2):
+            links, b = ind.links, ind.links.binnen
+            obj.plaats(b.x, b.w, b.y + obj.lucht - obj.eerste_rij)
+            m = obj.meet(s)
+            if poging == 2 or not ind.maatje or (m.rechts <= b.rechts and m.onder <= links.onder - 1):
+                break
+            ind = I.oefenscherm(h, w, maatje=False)
+        obj.onder = links.onder - 1  # de uitleg stopt boven de rand
+        bezig = goed is None
+        self.teken_reeks(ind, ses, nr, resultaten, vrij, goed)
+        titel, niveau = self.vraag_titel(links, soort, nr, vrij, goed)
+        vak.teken(s, links.y, links.x, links.h, links.w, titel, niveau, obj.randtekst() if bezig else "",
+                  ("richting",) if bezig and obj.randtekst() else None)
+        obj.teken(s, goed)
+        if ind.maatje:
+            self.teken_maatje(ind.maatje, goed, obj.denkt, gezicht, ballon, spring)
+
     def teken_tip(self, o, v, obj, r, tw, bezig, tip, spiek, kop, rol, uitleg):
-        """Het vak onder de vraag: de tip tijdens het rekenen, de uitleg na het nakijken."""
-        s, x = self.s, r.binnen.x
-        if bezig:
-            vak.teken(s, r.y, r.x, r.h, r.w, "Tip", "", "F1" if self.hulp.tips else "", HULP)
-            if not self.hulp.tips:
-                tekst, trol = "Geen tips in deze reeks.", "dim"
-            elif tip:
-                tekst, trol = obj.hulp(o), "accent"
-                if spiek and len(regels(tekst + KORT_HULP, tw)) <= r.h - 2:
-                    tekst += KORT_HULP
-            else:
-                tekst, trol = GEEN_TIP[v.invoer], "dim"
-            vak.lijst(s, r.y + 1, x, r.h - 2, tw, [(stuk, trol) for stuk in regels(tekst, tw)])
+        """Het vak onder een invoer-object: de tip tijdens het rekenen, de uitleg na het nakijken (dezelfde vakken als
+        bij een gewone vraag: teken_tipvak en teken_uitleg)."""
+        if not bezig:
+            self.teken_uitleg(r, rol, [(kop, rol), ("", "")] + list(uitleg))
             return
-        titel = {"goed": "Goed!", "fout": "Wat ging er mis?"}.get(rol, "Uitleg")  # een examen ("info"): niets verklappen
-        vak.teken(s, r.y, r.x, r.h, r.w, titel)
-        uit = [(stuk, rol) for stuk in regels(kop, tw)] + [("", "")]
-        for regel in uitleg:
-            tekst, ro = regel if isinstance(regel, tuple) else (regel, "accent")
-            uit += [(stuk, ro) for stuk in regels(tekst, tw, "  " if ro == "" else "")]
-        if len(uit) > r.h - 2:
-            uit = uit[:r.h - 3] + [("…", "dim")]
-        vak.lijst(s, r.y + 1, x, r.h - 2, tw, uit)
+        if not self.hulp.tips:
+            tekst, trol = "Geen tips in deze reeks.", "dim"
+        elif tip:
+            tekst, trol = obj.hulp(o), "accent"
+            if spiek and len(regels(tekst + KORT_HULP, tw)) <= r.h - 2:
+                tekst += KORT_HULP
+        else:
+            tekst, trol = GEEN_TIP.get(v.invoer, "F1 = een tip."), "dim"
+        self.teken_tipvak(r, "Tip", "F1" if self.hulp.tips else "", tekst, trol)
 
     def teken_reeks(self, ind, ses, nr, resultaten, vrij, goed):
         """Bovenaan, onder de broodkruimel: hoe ver je bent (de regel komt uit kern/overzicht.py). Op een groot scherm
@@ -768,6 +823,11 @@ class BetaOefenaar(Oefenaar):
             onder = "F1 spiekbrief"
         else:
             onder = "F1 volgende" if t.tip and t.tip_nr else "F1"
+        self.teken_tipvak(r, titel, onder, tekst, rol)
+
+    def teken_tipvak(self, r, titel, onder, tekst, rol):
+        """Het vak Tip: de titel in de rand, onderaan F1 (klikbaar), de tekst gebroken op de breedte van het vak."""
+        s, b = self.s, r.binnen
         vak.teken(s, r.y, r.x, r.h, r.w, titel, "", onder, HULP)
         vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, [(stuk, rol) for stuk in regels(tekst, b.w)])
 

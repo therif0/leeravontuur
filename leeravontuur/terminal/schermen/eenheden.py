@@ -10,6 +10,8 @@ import curses
 from ...kern import leerjaren
 from ...kern.getal import fmt, lees_getal
 from ...kern.wiskunde import eenheden as E
+from ..beta import BetaOefenaar
+from ..beta import aan as beta_aan
 from ..oefenaar import Oefenaar
 from ..scherm import ENTER, ESC
 
@@ -132,6 +134,20 @@ class MatenOefenaar(Oefenaar):
         regels += [("   " + l, "") for l in E.regel_uitleg(om)]
         regels += [("   " + l, "info") for l in E.tabel_uitleg(om)]
         return regels + [("", "")]
+
+
+class BetaMatenOefenaar(MatenOefenaar, BetaOefenaar):
+    """Eenheden omzetten in vakken (de beta, fase 4b): de tabel of het antwoordvak in het vak Vraag
+    (BetaOefenaar.teken_scherm); de rest is MatenOefenaar."""
+
+
+def maten_klasse():
+    """De Oefenaar voor Eenheden omzetten: de beta als LEERAVONTUUR_BETA=1, anders de gewone."""
+    return BetaMatenOefenaar if beta_aan() else MatenOefenaar
+
+
+def maten_oefenaar(app, kr):
+    return maten_klasse()(app, kr)
 
 
 def herhalen(app, kr, items):

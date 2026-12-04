@@ -408,7 +408,7 @@ class App:
         if vorige.get("onderwerp") == "eenheden":
             vorm = {"vrij": "vrij oefenen", "reeks": "reeks van 10", "tabel": "tabel-oefening"}[vorige["vorm"]]
             kr = self.kruimel_van(OMZETTEN.id)[0][:-1]
-            return f"eenheden · {vorm} · {vorige['soort'].lower()}", lambda: EH.MatenOefenaar(self, kr).hervat(vorige)
+            return f"eenheden · {vorm} · {vorige['soort'].lower()}", lambda: EH.maten_oefenaar(self, kr).hervat(vorige)
         return None
 
     def _open_in_demo(self, vorige):
