@@ -312,7 +312,7 @@ niet netjes op te lossen is, en bij elke **schets** (★).
      van Vraag en de open spiekbrief bij de stap van nu. Het oude scherm blijft gelijk (2449 beelden vergeleken).
      Afwijkingen van de schets: de reeks blijft bovenaan (zoals fase 3–5), de melding en de hulp staan in Vraag
      (geen apart vak Antwoord, zoals 5b), geen voortgangsregel in Vraag (Stappen toont het).
-   - 6b: Werkwoordspelling, eerst de schets (★).
+   - 6b: Werkwoordspelling, eerst de schets (★): [werkwoord-scherm.md](werkwoord-scherm.md), wacht op het akkoord.
 7. **Rond de oefening:**
    - Menu's met een kaartje (scherm 4; nieuw in de kern: "Moeilijk voor jou").
    - Spiekbrieven, Gemengd en Herhalen.
