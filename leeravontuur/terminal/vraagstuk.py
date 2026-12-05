@@ -105,7 +105,7 @@ class VraagstukInvoer(Plaats):
         k = [("Tab", ("uit het klad" if self.fase == REKEN else "klad") if self.vakken else "volgende stap", TAB)]
         if self.fase == LEES:
             k.append(("Spatie", "aanduiden" if not self.onder else "kiezen", ord(" ")))
-        k.append(("F1", "spiekbrief" if self.tips_op else f"tip ({max(0, 4 - self.tips)} over)", HULP))
+        k.append(("F1", "leerstof" if self.tips_op else f"tip ({max(0, 4 - self.tips)} over)", HULP))
         k.append(("Enter", "controleren" if self.fase == CONTROLE else "ok", 10))
         return k + [("Esc", "stoppen", ESC)]
 
@@ -665,8 +665,8 @@ class VraagstukInvoer(Plaats):
                 ontbreekt = [st.naam for st in m.stappen if st.id not in analyse["gedekt"]]
                 self.tiptekst = ("Tip 4: je klad ziet er goed uit. Nog uit te rekenen: " + ", ".join(ontbreekt) + "."
                                  if ontbreekt else "Tip 4: je klad is klaar. Schrijf je antwoord in stap 4.")
-        if len(textwrap.wrap(self.tiptekst + " Nog eens F1: je spiekbrief.", 76)) <= 2:
-            self.tiptekst += " Nog eens F1: je spiekbrief."
+        if len(textwrap.wrap(self.tiptekst + " Nog eens F1: de leerstof.", 76)) <= 2:
+            self.tiptekst += " Nog eens F1: de leerstof."
 
     @property
     def tips_op(self):
@@ -755,7 +755,7 @@ class SpeurInvoer(_MetTip):
             (4 if self.regel and not nagekeken else 0) + (0 if nagekeken else self.tip_h())
 
     def knoppen(self):
-        return [("↑↓", "kiezen", None), ("Enter", "ok", 10), ("F1", "spiekbrief" if self.tip_aan else "tip", HULP),
+        return [("↑↓", "kiezen", None), ("Enter", "ok", 10), ("F1", "leerstof" if self.tip_aan else "tip", HULP),
                 ("Esc", "stoppen", ESC)]
 
     def teken(self, s, y, uitslag=None, hulp=False):
@@ -929,7 +929,7 @@ class KeuzeInvoer(_MetTip):
         return len(self.lijnen) + 2 + len(self.vraag) + 1 + len(self.m.opties) + (0 if nagekeken else self.tip_h())
 
     def knoppen(self):
-        return [("↑↓", "kiezen", None), ("Enter", "ok", 10), ("F1", "spiekbrief" if self.tip_aan else "tip", HULP),
+        return [("↑↓", "kiezen", None), ("Enter", "ok", 10), ("F1", "leerstof" if self.tip_aan else "tip", HULP),
                 ("Esc", "stoppen", ESC)]
 
     def teken(self, s, y, uitslag=None, hulp=False):

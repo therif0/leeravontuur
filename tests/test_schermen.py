@@ -628,9 +628,9 @@ class TestWerkwijze(Basis):
         aantal = max(1, len(H.TAFELS.tips(v)) + bool(H.TAFELS.klad_voor(v)))
         toetsen = [*self.vast(H.TAFELS, v), antwoord[0], *[F1] * aantal]
         scherm, _ = self.speel(toetsen, opslag=o)
-        self.assertIn("[F1] spiekbrief", next(b for b in reversed(scherm.beelden) if v.tekst in b))
+        self.assertIn("[F1] leerstof", next(b for b in reversed(scherm.beelden) if v.tekst in b))
         scherm, app = self.speel([*toetsen, F1, ESC, F1, *antwoord[1:], OK], opslag=o)
-        brief = next(b for b in scherm.beelden if "› Spiekbrief" in b)
+        brief = next(b for b in scherm.beelden if "› Leerstof" in b)
         self.assertIn("TAFELS", [r.strip() for r in brief.split("\n")[2:5]], brief)  # meteen bij het kopje
         self.assertIn("[Esc] terug naar je vraag", brief)
         terug = scherm.beelden[scherm.beelden.index(brief) + 1]
@@ -647,12 +647,12 @@ class TestWerkwijze(Basis):
                           (ONDERWERPEN["wiskunde.vraagstukken.oplossen"], 5, "EEN VRAAGSTUK IN 4 STAPPEN")):
             with self.subTest(o.id):
                 scherm, _ = self.speel([*naar(o), *[F1] * n, ESC])
-                brief = next(b for b in scherm.beelden if "› Spiekbrief" in b)
+                brief = next(b for b in scherm.beelden if "› Leerstof" in b)
                 self.assertIn(kop, [r.strip() for r in brief.split("\n")[2:5]])
-                self.assertFalse(any("› Spiekbrief" in b for b in scherm.beelden[:scherm.beelden.index(brief)]))
+                self.assertFalse(any("› Leerstof" in b for b in scherm.beelden[:scherm.beelden.index(brief)]))
         scherm, _ = self.speel([*naar("wiskunde.meten.massa"), F1, F1, ESC])
-        self.assertTrue(self.ergens(scherm, "Nog hulp nodig? Druk nog eens F1: je spiekbrief."))
-        brief = next(b for b in scherm.beelden if "› Spiekbrief" in b)
+        self.assertTrue(self.ergens(scherm, "Nog hulp nodig? Druk nog eens F1: de leerstof."))
+        brief = next(b for b in scherm.beelden if "› Leerstof" in b)
         self.assertIn("[Esc] terug naar je vraag", brief)
 
     def test_elk_spiekkopje_bestaat(self):
@@ -716,10 +716,10 @@ class TestWerkwijze(Basis):
         """In de spiekbrief vanuit een vraag: de broodkruimel vraagt eerst; Esc gaat gewoon terug naar de vraag."""
         scherm, _ = self.speel([*self.plusmin(), *"14", *[F1] * 4, self.KRUIMEL_WISKUNDE, OK])
         self.assertTrue(self.ergens(scherm, "Wil je stoppen met deze vraag?"))
-        self.assertIn("› Spiekbrief", na_het_kader(scherm))  # Nee: terug in de spiekbrief
+        self.assertIn("› Leerstof", na_het_kader(scherm))  # Nee: terug in de spiekbrief
         scherm, _ = self.speel([*self.plusmin(), *"14", *[F1] * 4, ESC])
         self.assertFalse(self.ergens(scherm, "Wil je stoppen"))
-        brief = max(i for i, b in enumerate(scherm.beelden) if "› Spiekbrief" in b)
+        brief = max(i for i, b in enumerate(scherm.beelden) if "› Leerstof" in b)
         self.assertIn("47 + 99 =", scherm.beelden[brief + 1])  # Esc: meteen terug naar de vraag
 
     def test_kruimel_na_het_nakijken_meteen(self):
@@ -1023,9 +1023,9 @@ class TestMenuToetsen(unittest.TestCase):
     """Het menu met lettertoetsen per keuze (de onderwerpenlijst): de aanroeper bepaalt de toetsen."""
 
     OPTIES = [("Tafels", ""), ("Gemengd", ""), ("Hoeken", "")]
-    TOETSEN = [[("Enter", "reeks"), ("v", "vrij"), ("s", "spiekbrief"), ("t", "60 s"), ("z", "20 sommen")],
+    TOETSEN = [[("Enter", "reeks"), ("v", "vrij"), ("s", "leerstof"), ("t", "60 s"), ("z", "20 sommen")],
                [("Enter", "20 sommen"), ("z", "20 sommen")],   # bv. zonder zichtbare timer
-               [("Enter", "reeks"), ("v", "vrij"), ("s", "spiekbrief")]]
+               [("Enter", "reeks"), ("v", "vrij"), ("s", "leerstof")]]
 
     def menu(self, toetsen, met_toetsen=True, **inst):
         win = NepScherm(toetsen)
@@ -1063,7 +1063,7 @@ class TestMenuToetsen(unittest.TestCase):
     def test_langste_voetregel_past_met_esc(self):
         _, win = self.menu([])
         voet = win.beelden[0].splitlines()[-1]
-        for knop in ("[Enter] reeks", "[V] vrij", "[S] spiekbrief", "[T] 60 s", "[Z] 20 sommen", "[Esc] terug"):
+        for knop in ("[Enter] reeks", "[V] vrij", "[S] leerstof", "[T] 60 s", "[Z] 20 sommen", "[Esc] terug"):
             self.assertIn(knop, voet)
         self.assertLessEqual(len(voet.rstrip()), 79)
 

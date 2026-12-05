@@ -89,7 +89,7 @@ class EenheidInvoer(_Maat):
     def knoppen(self):
         k = [("Enter", "controleren", 10), ("Esc", "stoppen", ESC)]
         if self.vrij:
-            k.insert(1, ("F1", "spiekbrief" if self.tip else "tip", HULP))
+            k.insert(1, ("F1", "leerstof" if self.tip else "tip", HULP))
         return k
 
     def teken(self, s, goed):
@@ -105,7 +105,7 @@ class EenheidInvoer(_Maat):
         if goed is None:
             if self.tip:
                 yy = self.regels(s, y + 3, [("Tip: " + E.regel_uitleg(v)[0], "accent"),
-                                            ("Nog hulp nodig? Druk nog eens F1: je spiekbrief.", "dim")])
+                                            ("Nog hulp nodig? Druk nog eens F1: de leerstof.", "dim")])
             else:
                 yy = self.regels(s, y + 3, [(self.melding, "fout")])
             s.put(max(y + 6, yy + 1), x, "Kommagetal? Gebruik een komma: 0,25", "dim")

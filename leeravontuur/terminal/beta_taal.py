@@ -24,7 +24,7 @@ class TaalVakken:
         if not self.hulp.tips:
             return "Tip", "", "Geen tips in deze reeks.", "dim"
         if not obj.tiptekst:
-            return "Tip", "F1", f"F1 = tip 1 van {obj.tip_aantal()}" + (", daarna de spiekbrief." if spiek else "."), \
+            return "Tip", "F1", f"F1 = tip 1 van {obj.tip_aantal()}" + (", daarna de leerstof." if spiek else "."), \
                 "dim"
         nummer = re.match(r"^Tip (\d+): ", obj.tiptekst)
         tekst = obj.tiptekst[nummer.end():] if nummer else obj.tiptekst  # het nummer staat in de rand
@@ -33,7 +33,7 @@ class TaalVakken:
         if spiek and obj.tips_op:
             tekst += KORT_HULP
         titel = f"Tip {nummer.group(1)} van {obj.aantal_tips}" if nummer else "Tip"
-        return titel, "F1 spiekbrief" if spiek and obj.tips_op else "F1 volgende", tekst, "accent"
+        return titel, "F1 leerstof" if spiek and obj.tips_op else "F1 volgende", tekst, "accent"
 
     def teken_zinsdelen(self, o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg,
                         gezicht, ballon, spring):

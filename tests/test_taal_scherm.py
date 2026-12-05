@@ -63,13 +63,13 @@ class TestStapVoorStap(Basis):
         self.assertEqual(len(app.opslag.herhaalbak(app.kind.id)), 1)
 
     def test_na_de_tips_de_spiekbrief_bij_de_stap(self):
-        """F1, F1: de twee tips (de tweede zegt "Nog eens F1: je spiekbrief."), F1: de spiekbrief bij het kopje van
+        """F1, F1: de twee tips (de tweede zegt "Nog eens F1: de leerstof."), F1: de spiekbrief bij het kopje van
         de stap; Esc = terug naar de vraag, en daarna begint het weer bij tip 1."""
         scherm, _ = self.speel_zin(OMA, [R, OK, F1, F1, F1, ESC, F1, ESC, ESC, ESC])
         tip2 = next(b for b in scherm.beelden if "Tip 2:" in b)
-        self.assertIn("spiekbrief.", " ".join(tip2.split()))  # de tip staat over twee regels
-        self.assertIn("Nog eens F1: je spiekbrief.", " ".join(tip2.split()))
-        brief = next(b for b in scherm.beelden if "› Spiekbrief" in b)
+        self.assertIn("leerstof.", " ".join(tip2.split()))  # de tip staat over twee regels
+        self.assertIn("Nog eens F1: de leerstof.", " ".join(tip2.split()))
+        brief = next(b for b in scherm.beelden if "› Leerstof" in b)
         self.assertIn("HET ONDERWERP (o)", "\n".join(brief.splitlines()[:5]))  # geopend bij de stap van het o
         self.assertIn("[Esc] terug naar je vraag", brief)
         na = scherm.beelden[scherm.beelden.index(brief) + 1:]
@@ -202,7 +202,7 @@ class TestTweePersoonsvormen(Basis):
 
     def test_f1_opent_de_spiekbrief_bij_twee_persoonsvormen(self):
         scherm, _ = self.speel_zin(GROOT, [F1, F1, F1, ESC, ESC, ESC])
-        brief = next(b for b in scherm.beelden if "› Spiekbrief" in b)
+        brief = next(b for b in scherm.beelden if "› Leerstof" in b)
         self.assertIn("ZINNEN MET TWEE PERSOONSVORMEN", brief)
 
     def test_zonder_kleur_en_eenvoudige_tekens(self):

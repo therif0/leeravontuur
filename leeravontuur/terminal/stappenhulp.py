@@ -29,7 +29,7 @@ class StappenHulp(Plaats):
         self.tiptekst = f"Tip {self.tip_nr + 1}: {tips[self.tip_nr]}"
         self.tip_nr += 1
         if self.tip_nr >= len(tips) and self.spiekbrief_aan:
-            self.tiptekst += " Nog eens F1: je spiekbrief."
+            self.tiptekst += " Nog eens F1: de leerstof."
 
     @property
     def tips_op(self):

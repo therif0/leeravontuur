@@ -735,7 +735,7 @@ SPIEKBRIEF_VD = [
     ("", ""),
     (KOP["rijtjes"], "accent"),
     ("  Een sterk werkwoord volgt de regel niet: gelopen, gegeven.", ""),
-    ("  Zeg het rijtje hardop (lopen, liep, gelopen) of kijk op de spiekbrief", ""),
+    ("  Zeg het rijtje hardop (lopen, liep, gelopen) of kijk in de leerstof", ""),
     ("  Sterke werkwoorden.", ""),
     ("", ""),
     ("TWIJFEL JE TUSSEN D EN T?", "accent"),
