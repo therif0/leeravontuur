@@ -2,6 +2,24 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.36.0 — Nieuwe schermen (bèta): Werkwoordspelling in vakken
+- **Zonder `LEERAVONTUUR_BETA=1` verandert er niets** aan wat je ziet.
+- Met de bèta staat **Taal › Werkwoordspelling** in vakken, zoals Zinsdelen: alle vijf de onderwerpen (tegenwoordige
+  tijd, verleden tijd zwak en sterk, voltooid deelwoord, zet in de verleden tijd).
+- In het vak **Vraag**: de opdracht ("Stap 3 van 4: Zit de k in 't kofschip?"), de zin met het gat, de keuzes of het
+  vak om te typen, en 't kofschip (bij de verleden tijd zwak en het voltooid deelwoord, zoals vroeger). Een lange zin
+  breekt af over meer regels. Bij **Zet in de verleden tijd** staat de zin van nu achter **"Nu:"** en de zin met het
+  vak achter **"Toen:"**.
+- Het vak **Stappen** onder het maatje: ✔ wat je al vond (bv. "stam" met eronder "kook"), ▸ de stap van nu. Dat
+  vervangt de regel "✔ één · stam: kook · 't kofschip: -te".
+- **Tab** wisselt nog altijd tussen stap voor stap en meteen typen; het staat ook in de rand van Vraag ("Tab meteen
+  typen" of "Tab stappen", klikbaar). Typ je meteen (met Tab, of altijd op Moeilijk), dan is er geen vak Stappen en
+  krijgt het maatje de hele kolom.
+- De tips staan in het vak **Tip**, daarna de leerstof, bij het stuk van de stap waar je nu bent.
+- **Na een fout:** "Jij schreef: ‘kookt’", dan de zin met de juiste vorm in kleur, en eronder "Wat ging er mis?" met
+  de uitleg per stap. In een reeks zonder hulp (een examen): geen ✔ of ✘, geen juiste vorm en geen uitleg, alleen "Je
+  antwoord is bewaard."
+
 ## 0.35.1 — De spiekbrief heet nu Leerstof
 - Overal waar je "spiekbrief" las, staat nu **Leerstof**: het vak onder de vraag, de knop "F1 leerstof", de tip "Nog
   eens F1: de leerstof.", de toets **S** in het menu ("[S] leerstof") en "Welke leerstof?" in het menu Leerstof. Zo heet

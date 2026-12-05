@@ -256,11 +256,18 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   Stappen krijgt het maatje de hele kolom (`vraagstuk_indeling(klad=False, stappen=...)`). Een lange tip groeit in de
   spiekbrief (`groei_tip`); na het nakijken is de uitleg zo hoog als nodig (tot `UITLEG_H`).
   Zinsdelen (`"zinsdelen"`, `ZinsdelenInvoer`, fase 6a) gaat door dezelfde lus (de Oefenaar zet `tweede_kans` en
-  `spiekbrief_aan` op het object) en wordt getekend door `TaalVakken.teken_zinsdelen` (`terminal/beta_taal.py`). Het
+  `spiekbrief_aan` op het object) en wordt getekend door `TaalVakken.teken_taal` (`terminal/beta_taal.py`). Het
   object geeft de stukken: `opdracht_regels`, `teken_zin(..., x0, breed)` (met `breed` breekt de zin af, 3 rijen per
   regel; zonder `breed` precies het oude scherm), `stappen_regels` (afgebroken waar het past, anders één regel per
   zinsdeel met …), `tip_aantal` en `spiek_kop` (de open spiekbrief staat bij de stap van nu). Na het nakijken:
   `juiste_kleuren` in Vraag en de uitleg eronder, zo hoog als nodig; de spiekbrief krijgt de rest.
+  Werkwoordspelling (`"werkwoord"`, `WerkwoordInvoer`, fase 6b) gaat door dezelfde lus en dezelfde `teken_taal`
+  (`TAAL` in `beta_vraagstuk.py`). Elk Taal-object geeft dezelfde stukken: `opdracht_regels`, `vak_hoogte` en
+  `teken_vak(s, y, x, breed, uitslag, examen)` (het werk in Vraag; met `s = None` alleen meten), `na_regels(examen)`
+  (boven de juiste zin na het nakijken: "Jij schreef: ‘…’" en het kopje), `hint_tekst`, `tab_tekst` (de klikbare
+  Tab in de rand), `toon_stappen` (meteen typen = geen Stappen), `stappen_regels`, `tip_aantal`, `spiek_kop` en
+  `cursor_pos` (het tekstvak). De zin breekt woord per woord af (`WerkwoordInvoer.leg_zin`/`leg`); het oude scherm
+  tekent nog met `teken_zin` zonder `x` (precies zoals vroeger).
 - `BetaOefenaar._stel_gewoon`: dezelfde werkwijze, hetzelfde nakijken en bewaren als `Oefenaar._stel_vraag`
   (`tests/test_beta.py` bewaakt het klad, de tweede kans, het examen en wat er bewaard wordt).
   Een model (`v.model`, na het nakijken `v.model_na`), aanduiden op de getallenlijn (de zoomstapel en

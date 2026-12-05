@@ -230,6 +230,29 @@ class ZinsdelenInvoer(StappenHulp):
             x += len(stuk) + 4
 
     # ---- de schermen met vakken (terminal/beta_taal.py) ----------------------------------------------------
+    toon_stappen = True  # het vak Stappen staat er altijd
+
+    def tab_tekst(self):
+        """In de rand van Vraag (klikbaar = Tab), of niets als er niet gewisseld kan worden."""
+        if self.stap_voor_stap and self.label != VERDELEN:
+            return "Tab stappen" if self.vrij else "Tab vrij"
+        return ""
+
+    def na_regels(self, examen):
+        """Na het nakijken, onder juist/fout in Vraag (boven de zin)."""
+        return [] if examen else [("", ""), ("Zo ontleed je deze zin:", "bold")]
+
+    def vak_hoogte(self, breed, uitslag=None, examen=False):
+        return self.zin_hoogte(breed)
+
+    def teken_vak(self, s, y, x, breed, uitslag=None, examen=False):
+        """De zin in Vraag: tijdens de vraag wat er nu gekleurd is; nagekeken de juiste ontleding (een examen: zonder
+        kleuren)."""
+        if uitslag is None:
+            self.teken_zin(s, y, self.kleuren_nu(), bezig=True, x0=x, breed=breed)
+        else:
+            self.teken_zin(s, y, {} if examen else self.juiste_kleuren(), bezig=False, x0=x, breed=breed)
+
     def opdracht_regels(self, breed):
         """De opdracht bovenaan het vak Vraag: [(tekst, rol)], gebroken op breed."""
         if self.vrij:

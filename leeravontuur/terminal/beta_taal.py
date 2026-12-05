@@ -1,10 +1,12 @@
-"""Schermen 1.0, fase 6 (beta): Taal in vakken. 6a = Zinsdelen (werk/schermen.md, scherm 3).
+"""Schermen 1.0, fase 6 (beta): Taal in vakken. 6a = Zinsdelen (werk/schermen.md, scherm 3), 6b = Werkwoordspelling
+(werk/werkwoord-scherm.md).
 
 Dezelfde lus als de vraagstukken (VraagstukVakken._stel_vraagstuk: nakijken en bewaren zoals de gewone Oefenaar);
-hier alleen het tekenen. Links: Vraag (de opdracht, de zin, de melding en de hint; in de rand "Tab vrij" of
-"Tab stappen", klikbaar), Tip en de spiekbrief. Rechts: het maatje en Stappen (✔ gevonden, ▸ nu, ✘ niet gevonden).
-Na het nakijken: de juiste ontleding in Vraag, de uitleg eronder, dan de spiekbrief (waar er plaats is).
-Het ontleden zelf (toetsen, klikken, nakijken) blijft in terminal/zinsdelen.py; de logica in kern/taal/.
+hier alleen het tekenen. Links: Vraag (de opdracht, het werk, de melding en de hint; in de rand Tab, klikbaar), Tip
+en de leerstof. Rechts: het maatje en Stappen (✔ gevonden, ▸ nu, ✘ niet gevonden; niet bij één stap).
+Na het nakijken: de juiste ontleding of vorm in Vraag, de uitleg eronder, dan de leerstof (waar er plaats is).
+De toetsen, klikken en het nakijken blijven in terminal/zinsdelen.py en terminal/werkwoord.py; de logica in
+kern/taal/.
 """
 
 import re
@@ -13,13 +15,12 @@ from . import indeling as I
 from . import vak
 from .indeling import Rechthoek
 from .oefenaar import KORT_HULP, TAB
-from .zinsdelen import VERDELEN
 
 
 class TaalVakken:
-    """Voor BetaOefenaar: teken_zinsdelen (de vakken van Zinsdelen)."""
+    """Voor BetaOefenaar: teken_taal (de vakken van Zinsdelen en Werkwoordspelling)."""
 
-    def zinsdelen_tip(self, obj, spiek):
+    def taal_tip(self, obj, spiek):
         """Wat in het vak Tip komt: (titel, knop in de rand, tekst, rol)."""
         if not self.hulp.tips:
             return "Tip", "", "Geen tips in deze reeks.", "dim"
@@ -35,15 +36,19 @@ class TaalVakken:
         titel = f"Tip {nummer.group(1)} van {obj.aantal_tips}" if nummer else "Tip"
         return titel, "F1 leerstof" if spiek and obj.tips_op else "F1 volgende", tekst, "accent"
 
-    def teken_zinsdelen(self, o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg,
-                        gezicht, ballon, spring):
+    def teken_taal(self, o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg,
+                   gezicht, ballon, spring):
+        """Zinsdelen en Werkwoordspelling: het object geeft de stukken (opdracht_regels, vak_hoogte en teken_vak,
+        na_regels, hint_tekst, tab_tekst, stappen_regels, toon_stappen, tip_aantal, spiek_kop)."""
         from .beta import hint_regels, regels
         s = self.s
-        ind, maatje_r, stappen_r = self.vraagstuk_indeling(klad=False)
+        ind, maatje_r, stappen_r = self.vraagstuk_indeling(klad=False, stappen=obj.toon_stappen)
         links, b = ind.links, ind.links.binnen
         bezig = goed is None
+        examen = not self.hulp.uitleg_na
         obj.plaats(b.x, b.w)
-        zin_h = obj.zin_hoogte(b.w)
+        uitslag = None if bezig else goed
+        werk_h = obj.vak_hoogte(b.w, uitslag, examen)
         if bezig:
             boven = obj.opdracht_regels(b.w)
             mel = regels(obj.melding, b.w)[:2] if obj.melding else []
@@ -51,46 +56,41 @@ class TaalVakken:
             grens = links.h - 3  # het vak Tip krijgt minstens 3 rijen
 
             def hoogte():
-                return 1 + len(boven) + 1 + zin_h + max(1, len(mel)) + len(hint) + 1
+                return 1 + len(boven) + 1 + werk_h + max(1, len(mel)) + len(hint) + 1
             while hoogte() > grens and (hint or len(mel) > 1):  # te hoog: eerst de hint, dan een regel van de melding
                 (hint or mel).pop()
         else:
-            boven = [(r, rol) for r in regels(kop, b.w)]
-            if self.hulp.uitleg_na:
-                boven += [("", ""), ("Zo ontleed je deze zin:", "bold")]
+            boven = [(r, rol) for r in regels(kop, b.w)] + obj.na_regels(examen)
             mel, hint = [], []
 
             def hoogte():
-                return 1 + len(boven) + 1 + zin_h + 1
+                return 1 + len(boven) + (1 + werk_h if werk_h else 0) + 1
         self.teken_reeks(ind, ses, nr, resultaten, vrij, goed)
         titel, niveau = self.vraag_titel(links, soort, nr, vrij, goed)
         vraag_r, tip_r, spiek_r = I.verdeel(links, min(hoogte(), links.h), bezig, spiek)
-        wissel = bezig and obj.stap_voor_stap and obj.label != VERDELEN
-        vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau,
-                  ("Tab stappen" if obj.vrij else "Tab vrij") if wissel else "", TAB if wissel else None)
+        rand = obj.tab_tekst() if bezig else ""
+        vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau, rand, TAB if rand else None)
         y = vraag_r.y + 1
         for tekst, ro in boven:
             s.put(y, b.x, tekst, ro)
             y += 1
-        y += 1
-        if bezig:
-            obj.teken_zin(s, y, obj.kleuren_nu(), bezig=True, x0=b.x, breed=b.w)
-        else:  # de juiste ontleding in kleur; in een examen de zin zonder kleuren
-            obj.teken_zin(s, y, obj.juiste_kleuren() if self.hulp.uitleg_na else {}, bezig=False, x0=b.x, breed=b.w)
-        y += zin_h
+        obj.cursor_pos = None
+        if werk_h:
+            obj.teken_vak(s, y + 1, b.x, b.w, uitslag, examen)
+            y += 1 + werk_h
         for i, stuk in enumerate(mel):
             s.put(y + i, b.x, stuk, obj.melding_rol)
         for i, stuk in enumerate(hint):
             s.put(y + max(1, len(mel)) + i, b.x, stuk, "dim")
         self.spiek_zicht = None
         if bezig:
-            v.data["spiek_kop"] = obj.spiek_kop()  # de spiekbrief staat open: ▸ bij de stap van nu
-            inhoud = self.zinsdelen_tip(obj, spiek)
+            v.data["spiek_kop"] = obj.spiek_kop()  # de leerstof staat open: ▸ bij de stap van nu
+            inhoud = self.taal_tip(obj, spiek)
             tip_r, spiek_r = self.groei_tip(tip_r, spiek_r, inhoud[2])
             if tip_r and tip_r.h >= 3:
                 self.teken_tipvak(tip_r, *inhoud)
         else:
-            spiek_r = self.zinsdelen_uitleg(links, vraag_r, rol, uitleg, spiek)
+            spiek_r = self.taal_uitleg(links, vraag_r, rol, uitleg, spiek)
         if spiek_r:
             self.teken_spiek(o, v, spiek_r)
         if stappen_r and stappen_r.h >= 4:
@@ -98,9 +98,12 @@ class TaalVakken:
             self.teken_stappenvak(obj, stappen_r, goed)
         if maatje_r:
             self.teken_maatje(maatje_r, goed, tip, gezicht, ballon, spring)
-        s.cursor(False)
+        if bezig and obj.cursor_pos:
+            s.cursor(True, *obj.cursor_pos)
+        else:
+            s.cursor(False)
 
-    def zinsdelen_uitleg(self, links, vraag_r, rol, uitleg, spiek):
+    def taal_uitleg(self, links, vraag_r, rol, uitleg, spiek):
         """Na het nakijken: de uitleg onder Vraag, zo hoog als nodig (dat is het leerstuk); de spiekbrief krijgt wat
         overblijft (minstens SPIEK_MIN rijen). Geeft de rechthoek van de spiekbrief (of None)."""
         from .beta import regels
