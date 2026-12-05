@@ -252,6 +252,12 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   bij de Speurneus (`SpeurInvoer.stappen_regels`; een klik op stap 1 = de actie `("terug",)` = Backspace), zonder
   Stappen krijgt het maatje de hele kolom (`vraagstuk_indeling(klad=False, stappen=...)`). Een lange tip groeit in de
   spiekbrief (`groei_tip`); na het nakijken is de uitleg zo hoog als nodig (tot `UITLEG_H`).
+  Zinsdelen (`"zinsdelen"`, `ZinsdelenInvoer`, fase 6a) gaat door dezelfde lus (de Oefenaar zet `tweede_kans` en
+  `spiekbrief_aan` op het object) en wordt getekend door `TaalVakken.teken_zinsdelen` (`terminal/beta_taal.py`). Het
+  object geeft de stukken: `opdracht_regels`, `teken_zin(..., x0, breed)` (met `breed` breekt de zin af, 3 rijen per
+  regel; zonder `breed` precies het oude scherm), `stappen_regels` (afgebroken waar het past, anders één regel per
+  zinsdeel met …), `tip_aantal` en `spiek_kop` (de open spiekbrief staat bij de stap van nu). Na het nakijken:
+  `juiste_kleuren` in Vraag en de uitleg eronder, zo hoog als nodig; de spiekbrief krijgt de rest.
 - `BetaOefenaar._stel_gewoon`: dezelfde werkwijze, hetzelfde nakijken en bewaren als `Oefenaar._stel_vraag`
   (`tests/test_beta.py` bewaakt het klad, de tweede kans, het examen en wat er bewaard wordt).
   Een model (`v.model`, na het nakijken `v.model_na`), aanduiden op de getallenlijn (de zoomstapel en

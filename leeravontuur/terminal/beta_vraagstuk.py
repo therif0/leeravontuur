@@ -19,6 +19,7 @@ import textwrap
 
 from . import indeling as I
 from . import vak
+from . import zinsdelen as ZD
 from ..kern import avatar as A
 from ..kern import verhaal as V
 from ..kern.wiskunde import vraagstukken as VS
@@ -62,14 +63,20 @@ class VraagstukVakken:
 
     def _stel_vraagstuk(self, kr, o, v, soort, ses, nr, resultaten, vrij):
         s = self.s
-        obj = INVOER[v.invoer](v, o)  # Oplossen, de Speurneus of een keuzevraag (Schatten en controleren)
+        zinsdelen = v.invoer == "zinsdelen"  # Taal: Zinsdelen (fase 6a, terminal/beta_taal.py)
+        # Oplossen, de Speurneus, een keuzevraag (Schatten en controleren) of Zinsdelen
+        obj = (ZD.ZinsdelenInvoer if zinsdelen else INVOER[v.invoer])(v, o)
         oplossen = isinstance(obj, VraagstukInvoer)
+        spiek = bool(o.spiekbrief()) and self.hulp.spiekbrief
         if oplossen:
             obj.vakken = True
+        if oplossen or zinsdelen:  # een eigen tweede kans: volgens de Hulp (zoals Oefenaar._stel_vraag)
             obj.tweede_kans = self.hulp.tweede_kans
+        if zinsdelen:
+            obj.spiekbrief_aan = spiek
         obj.uitwerking = self.hulp.uitleg_na
-        teken = self.teken_vraagstuk if oplossen else self.teken_keuzevraag
-        spiek = bool(o.spiekbrief()) and self.hulp.spiekbrief
+        teken = (self.teken_zinsdelen if zinsdelen else self.teken_vraagstuk if oplossen else
+                 self.teken_keuzevraag)
         goed, buf, getal, d, extra = None, "", None, None, ""
         tip = tip_gebruikt = False
         gezicht, ballon, spring = "normaal", "", False
@@ -140,8 +147,9 @@ class VraagstukVakken:
             extra = self.tijd_tekst(ses) + (f"  +{ses.laatste_punten} punten" if ses.laatste_punten else "")
             gezicht, ballon = A.reactie(goed, ses.op_rij, d[0] if d else None)
             spring = goed and self.app.inst.animaties and self.app.inst.avatar
-            kop, rol = (("✔ " + lof + extra, "goed") if goed else
-                        (f"✘ Niet juist. Het juiste antwoord is {v.verwacht}.{extra}", "fout"))
+            kop, rol = (("✔ " + lof + extra, "goed") if goed else  # Zinsdelen: de juiste ontleding staat eronder
+                        (f"✘ Niet juist.{extra}" if zinsdelen else
+                         f"✘ Niet juist. Het juiste antwoord is {v.verwacht}.{extra}", "fout"))
             uitleg = ([] if goed or not d else [d[1]]) + (obj.uitleg_na if goed is False or vrij else
                                                          obj.uitleg_na[:1])
             if not self.hulp.uitleg_na:  # zonder hulp (een examen): niet zeggen of het juist was
@@ -332,7 +340,7 @@ class VraagstukVakken:
         s = self.s
         vak.teken(s, r.y, r.x, r.h, r.w, "Stappen")
         for i, (tekst, rol, actie) in enumerate(obj.stappen_regels(goed, examen=not self.hulp.uitleg_na)[:r.h - 2]):
-            s.put(r.y + 1 + i, r.x + 2, tekst[:r.w - 4], rol)
+            s.put(r.y + 1 + i, r.x + 2, kort(tekst, r.w - 4), rol)
             if actie:
                 s.zones.voeg(r.y + 1 + i, r.x + 1, 1, r.w - 2, actie)
 

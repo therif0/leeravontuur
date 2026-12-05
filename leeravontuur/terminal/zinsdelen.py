@@ -114,12 +114,16 @@ class ZinsdelenInvoer(StappenHulp):
             self.hint = self.hint_tekst()
         else:  # nagekeken: de juiste ontleding, in kleur
             s.put(y + RIJ - 2, self.x0, "Zo ontleed je deze zin:", "bold")  # onder het maatje (dat staat tot rij 9)
-            juist = {}
-            for label in self.stappen:
-                if label != VERDELEN:
-                    for p in Z.verwacht(self.zin, label) or ():
-                        juist.setdefault(p, label)
-            self.teken_zin(s, y + RIJ, juist, bezig=False)
+            self.teken_zin(s, y + RIJ, self.juiste_kleuren(), bezig=False)
+
+    def juiste_kleuren(self):
+        """positie -> label van de juiste ontleding (na het nakijken)."""
+        juist = {}
+        for label in self.stappen:
+            if label != VERDELEN:
+                for p in Z.verwacht(self.zin, label) or ():
+                    juist.setdefault(p, label)
+        return juist
 
     def teken_opdracht(self, s, y):
         if self.vrij:
@@ -146,47 +150,66 @@ class ZinsdelenInvoer(StappenHulp):
             uit.update({p: "pv" for p in self.gekozen})
         return uit
 
-    def teken_zin(self, s, y, kleuren, bezig):
-        """De woorden (rij y), gemarkeerd als met een markeerstift in de kleur van het zinsdeel, met de afkorting
-        eronder (y+2). Waar het kind staat (de groep die het kiest), staat een streep onder de woorden (y+1): zo lijkt
-        de cursor niet op de gele pv."""
-        x, plekken = self.x0 + 3, []
-        groep = set(self.groep()) if bezig and self.label != VERDELEN else set()
-        for i, w in enumerate(self.zin.woorden):
+    def plekken(self, x0, breed=None):
+        """Waar elk woord staat: [(rij, kolom)], de rij in stappen van 3 (woorden, streep, afkorting). Met breed breekt
+        de zin af (de schermen met vakken); een leesteken blijft tegen het woord ervoor."""
+        x, rij, uit = x0, 0, []
+        woorden = self.zin.woorden
+        for i, w in enumerate(woorden):
             if w.leesteken and i:
                 x -= 2  # een leesteken staat tegen het woord ervoor
-            plekken.append(x)
-            s.put(y, x, w.tekst, rol(kleuren[i]) if i in kleuren else "bold" if i in groep else "")
-            if i in groep:
-                s.put(y + 1, x, "▀" * len(w.tekst), "accent")
-                if i + 1 in groep:
-                    s.put(y + 1, x + len(w.tekst), "▀▀", "accent")
-            if bezig and not w.leesteken:
-                s.zones.voeg(y, x, 1, len(w.tekst), ("woord", self.woorden.index(i)))
+            elif breed and x > x0:
+                lang = len(w.tekst) + sum(len(n.tekst) for n in woorden[i + 1:i + 2] if n.leesteken)
+                if x + lang > x0 + breed:
+                    x, rij = x0, rij + 3
+            uit.append((rij, x))
             x += len(w.tekst) + 2
-        # de markeerstift loopt door tussen de woorden van één zinsdeel, en de afkorting staat eronder
+        return uit
+
+    def zin_hoogte(self, breed=None):
+        return self.plekken(0, breed)[-1][0] + 3
+
+    def teken_zin(self, s, y, kleuren, bezig, x0=None, breed=None):
+        """De woorden (rij y), gemarkeerd als met een markeerstift in de kleur van het zinsdeel, met de afkorting
+        eronder (y+2). Waar het kind staat (de groep die het kiest), staat een streep onder de woorden (y+1): zo lijkt
+        de cursor niet op de gele pv. Met breed (de schermen met vakken) breekt de zin af, drie rijen per regel."""
+        plekken = self.plekken(self.x0 + 3 if x0 is None else x0, breed)
+        groep = set(self.groep()) if bezig and self.label != VERDELEN else set()
+        n = len(self.zin.woorden)
+        for i, w in enumerate(self.zin.woorden):
+            r, x = plekken[i]
+            s.put(y + r, x, w.tekst, rol(kleuren[i]) if i in kleuren else "bold" if i in groep else "")
+            if i in groep:
+                s.put(y + r + 1, x, "▀" * len(w.tekst), "accent")
+                if i + 1 in groep and plekken[i + 1][0] == r:
+                    s.put(y + r + 1, x + len(w.tekst), "▀▀", "accent")
+            if bezig and not w.leesteken:
+                s.zones.voeg(y + r, x, 1, len(w.tekst), ("woord", self.woorden.index(i)))
+        # de markeerstift loopt door tussen de woorden van één zinsdeel (op dezelfde regel), de afkorting eronder
         i = 0
-        while i < len(self.zin.woorden):
+        while i < n:
             label = kleuren.get(i)
             if not label:
                 i += 1
                 continue
             j = i
-            while j + 1 < len(self.zin.woorden) and kleuren.get(j + 1) == label and not \
+            while j + 1 < n and kleuren.get(j + 1) == label and plekken[j + 1][0] == plekken[i][0] and not \
                     (Z.soort(label) == "pv" or kleuren.get(j) == "pv"):
                 j += 1
-            begin, eind = plekken[i], plekken[j] + len(self.zin.woorden[j].tekst)
+            r = plekken[i][0]
+            begin, eind = plekken[i][1], plekken[j][1] + len(self.zin.woorden[j].tekst)
             for k in range(i, j):
-                s.put(y, plekken[k] + len(self.zin.woorden[k].tekst), "  ", rol(label))
+                s.put(y + r, plekken[k][1] + len(self.zin.woorden[k].tekst), "  ", rol(label))
             naam = Z.soort(label)
-            s.put(y + 2, begin + max(0, (eind - begin - len(naam)) // 2), naam, rol(label))
+            s.put(y + r + 2, begin + max(0, (eind - begin - len(naam)) // 2), naam, rol(label))
             i = j + 1
         if bezig and self.label == VERDELEN:  # de grenzen tussen de woorden en de cursor op een gat
             for k in range(1, len(self.woorden)):
-                gx = plekken[self.woorden[k]] - 1
+                r, x = plekken[self.woorden[k]]
+                gx = x - 1
                 teken = "|" if k in self.grenzen else " "
-                s.put(y, gx, teken, "cursor" if k == self.gat else "accent")
-                s.zones.voeg(y, gx - 1, 1, 2, ("gat", k))
+                s.put(y + r, gx, teken, "cursor" if k == self.gat else "accent")
+                s.zones.voeg(y + r, gx - 1, 1, 2, ("gat", k))
 
     def teken_voortgang(self, s, y):
         if self.vrij or self.label == VERDELEN:
@@ -205,6 +228,76 @@ class ZinsdelenInvoer(StappenHulp):
                 break
             s.put(y, x, stuk, r)
             x += len(stuk) + 4
+
+    # ---- de schermen met vakken (terminal/beta_taal.py) ----------------------------------------------------
+    def opdracht_regels(self, breed):
+        """De opdracht bovenaan het vak Vraag: [(tekst, rol)], gebroken op breed."""
+        if self.vrij:
+            namen = " · ".join(f"{l.upper()} {LETTERS[l]}" for l in LETTERS if LETTERS[l] in self.gevraagd)
+            kop = "Kleur alle persoonsvormen en hun onderwerp." if self.zin.samengesteld else "Kleur de zinsdelen."
+            return [(r, "bold") for r in textwrap.wrap(kop, breed)] + [(r, "dim") for r in textwrap.wrap(namen, breed)]
+        uit = [(r, "bold") for r in textwrap.wrap(f"Stap {self.stap + 1} van {len(self.stappen)}: {self.vraag()}",
+                                                  breed)]
+        if self.label in KAN_GEEN:
+            uit += [(r, "dim") for r in textwrap.wrap("Duid het aan, of druk N (er is er geen).", breed)]
+        return uit
+
+    def label_nu(self):
+        """Waar de tips en de spiekbrief nu over gaan: de stap van nu (vrij kleuren: het eerste zinsdeel dat nog niet
+        juist is, of None als alles juist is)."""
+        if not self.vrij:
+            return self.label
+        uit = Z.nakijken_vrij(self.zin, self.gevraagd, self.markering)
+        return next((l for l, (juist, _) in uit.items() if not juist), None)
+
+    def tip_aantal(self):
+        """Hoeveel tips de stap van nu heeft."""
+        label = self.label_nu()
+        if label is None:
+            return 1
+        return len(Z.TIP_VERDELEN if label == VERDELEN else Z.tips(self.zin, label))
+
+    def spiek_kop(self):
+        """Het kopje van de spiekbrief bij de stap van nu (zoals volgende_tip het na de laatste tip zet)."""
+        kop = "twee" if self.zin.samengesteld else self.label_nu()
+        return Z.SPIEK_KOP.get(kop, Z.SPIEK_KOP["pv"])
+
+    stappen_breed = None  # de maat van het vak Stappen (gezet door het scherm): de tekst van een zinsdeel breekt af,
+    stappen_hoog = None   # tenzij het dan niet meer past (dan één regel, met … op het einde)
+
+    def stappen_regels(self, uitslag=None, examen=False):
+        """Het vak Stappen: per stap (tekst, rol, klik): ✔ gevonden (met wat het is), ✘ niet gevonden (de uitleg kwam),
+        ▸ nu. Vrij kleuren: de letters in de kleur van hun zinsdeel; na het nakijken ✔ of ✘ per zinsdeel."""
+        if self.vrij and uitslag is None:
+            return [("vrij kleuren", "dim", TAB if self.stap_voor_stap else None)] + [
+                (f"{l.upper()}  {LETTERS[l]}", rol(LETTERS[l]), None) for l in LETTERS if LETTERS[l] in self.gevraagd]
+        kop, lang, kort = [], [], []  # per stap: de kopregel, de regels eronder (afgebroken) en één korte regel
+        for nr, label in enumerate(self.stappen, 1):
+            naam = "verdelen" if label == VERDELEN else Z.soort(label)
+            klaar = self.verdeeld if label == VERDELEN else label in self.gevonden
+            if examen and (klaar or uitslag is not None):
+                teken, r = "·", ""
+            elif label in self.mislukt:
+                teken, r = "✘", "fout"
+            elif klaar:
+                teken, r = "✔", "goed"
+            elif uitslag is None and label == self.label:
+                teken, r = "▸", "bold"
+            else:
+                teken, r = " ", "dim"
+            kop.append((f"{teken} {nr}  {naam}", r, None))
+            onder = []
+            if naam != label and label != VERDELEN:  # een zin met twee pv's: bij welke pv dit onderwerp hoort
+                onder.append((Z.naam_van_stap(self.zin, label)[len(naam) + 1:], "dim"))
+            if label != VERDELEN and klaar and not examen:
+                posities = self.gevonden.get(label)
+                onder.append((Z.kort(self.zin, label, posities), rol(label)) if posities else ("(geen)", "dim"))
+            breed = (self.stappen_breed or 99) - 5
+            lang.append([(f"     {stuk}", ro, None) for tekst, ro in onder for stuk in textwrap.wrap(tekst, breed)])
+            kort.append([(f"     {t if len(t) <= breed else t[:breed - 1] + '…'}", ro, None)
+                         for t, ro in onder[-1:]])
+        rijen = lang if not self.stappen_hoog or sum(1 + len(x) for x in lang) <= self.stappen_hoog else kort
+        return [regel for k, rest in zip(kop, rijen) for regel in (k, *rest)]
 
     def hint_tekst(self):
         if self.label == VERDELEN:
