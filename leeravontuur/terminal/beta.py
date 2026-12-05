@@ -40,7 +40,7 @@ from .scherm import ENTER, ESC, HULP, teken_van
 
 # waar de beta geldt (het label van het domein in het leerplan): Cijferen (fase 2) en de domeinen van fase 3
 DOMEINEN = {"Cijferen", "Getallen", "Hoofdrekenen", "Breuken en procenten", "Meten", "Tijd, geld en snelheid",
-            "Meetkunde", "Vraagstukken", "Zinsontleding"}
+            "Meetkunde", "Vraagstukken", "Zinsontleding", "Werkwoordspelling"}
 # de invoer-objecten in het vak Vraag: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
 # schatkaart en de wijzers (fase 4b)
 INVOER_BETA = {"rooster", "staart", "balk", "veld", "coord", "wijzers"}
@@ -95,7 +95,7 @@ def hint_regels(tekst, breed):
 
 class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
     def _stel_vraag(self, kr, o, v, soort, ses, nr, resultaten, vrij):
-        if v.invoer in ("vraagstuk", "speur", "keuze", "zinsdelen"):  # vraagstukken (fase 5), Zinsdelen (fase 6a)
+        if v.invoer in ("vraagstuk", "speur", "keuze", "zinsdelen", "werkwoord"):  # vraagstukken (5), Taal (6)
             return self._stel_vraagstuk(kr, o, v, soort, ses, nr, resultaten, vrij)
         if v.invoer in INVOER_BETA:
             return self._stel_rooster(kr, o, v, soort, ses, nr, resultaten, vrij)

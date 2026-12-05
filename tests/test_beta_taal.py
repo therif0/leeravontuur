@@ -1,18 +1,21 @@
-"""Schermen 1.0, fase 6a (beta): Zinsdelen in vakken (terminal/beta_taal.py), alleen met LEERAVONTUUR_BETA=1.
-Vraag (de opdracht, de zin, de melding, de hint; "Tab vrij" in de rand), Tip, de spiekbrief, het maatje en Stappen.
-Het gewone scherm blijft zoals het was (tests/test_taal_scherm.py)."""
+"""Schermen 1.0, fase 6 (beta): Taal in vakken (terminal/beta_taal.py), alleen met LEERAVONTUUR_BETA=1. 6a = Zinsdelen,
+6b = Werkwoordspelling. Vraag (de opdracht, het werk, de melding, de hint; Tab in de rand), Tip, de leerstof, het
+maatje en Stappen. De gewone schermen blijven zoals ze waren (tests/test_taal_scherm.py, test_taal_werkwoorden.py)."""
 
 import curses
 import random
 from unittest import mock
 
 from leeravontuur.terminal import beta
-from leeravontuur.terminal.curriculum.taal import ZINSONTLEDING
+from leeravontuur.kern.taal import werkwoorden as W
+from leeravontuur.terminal.curriculum.taal import WERKWOORDSPELLING, ZINSONTLEDING
 from leeravontuur.terminal.oefenaar import Oefenaar
 
 from test_beta import MetBeta
 from test_schermen import ESC, F1, OK, Basis, naar
 from test_taal_scherm import EMMA, GROOT, GROOT_JUIST, JUF, OMA, OMA_JUIST, ONDERWERP, vaste_zin
+import test_taal_werkwoorden as TW
+from test_taal_werkwoorden import FIETS, FIETS_JUIST, GEFIETST, LIEP, NU, ONDERWERPEN, WORD
 
 L, R = curses.KEY_LEFT, curses.KEY_RIGHT
 SP, TAB = " ", "\t"
@@ -162,3 +165,154 @@ class TestZinsdelenInVakken(Basis):
         scherm, _ = self.speel_zin(OMA, OMA_JUIST, aan=None)
         self.assertFalse(self.ergens(scherm, "╭─┤ Stappen ├"))
         self.assertTrue(self.ergens(scherm, "Elk zinsdeel juist, meteen!"))
+
+
+BS = "\b"
+
+
+class TestWerkwoordInVakken(Basis):
+    """6b: Werkwoordspelling in vakken (werk/werkwoord-scherm.md, de 7 aanbevelingen, de vader 5/12)."""
+
+    def speel_zin(self, z, toetsen, aan="1", niveau=OK, **opties):
+        with MetBeta(aan):
+            return TW.TestHetScherm.speel_zin(self, z, [*toetsen, *[ESC] * 6], niveau=niveau, **opties)
+
+    def laatste(self, scherm, tekst):
+        return next(b for b in reversed(scherm.beelden) if tekst in b)
+
+    def test_keuze(self):
+        self.assertIn(WERKWOORDSPELLING, beta.DOMEINEN)
+        with MetBeta("1"):
+            self.assertIs(beta.oefenaar_klasse(WERKWOORDSPELLING), beta.BetaOefenaar)
+
+    def test_bewaard_zoals_op_het_gewone_scherm(self):
+        """Dezelfde toetsen geven met en zonder beta dezelfde bewaarde antwoorden, in elk onderwerp: meteen juist, een
+        fout in de vorm (tweede kans), twee keer fout, een fout in een stap, Tab (meteen typen)."""
+        reeksen = [
+            (FIETS, [*FIETS_JUIST, OK,
+                     "1", *"fiets", OK, "j", *"fietsde", OK, BS, BS, *"te", OK, OK,
+                     "1", *"fiets", OK, "j", *"fietsde", OK, OK, OK,
+                     "1", *"fietsen", OK, BS, BS, "s", OK, "j", *"fietste", OK, OK,
+                     TAB, *"fietste", OK, OK]),
+            (NU, [OK, curses.KEY_RIGHT, OK, "2", "1", *"fietst", OK, *"e", OK, OK,
+                  ("klik_op", ("woord", 1)), "1", *"fietste", OK, OK]),
+            (GEFIETST, [*"fiets", OK, "j", *"gefietst", OK, OK, *"fiets", OK, "n", *"gefietsd", OK, OK, OK]),
+            (LIEP, ["1", *"loopte", OK, F1, F1, *[BS] * 6, *"liep", OK, OK]),
+            (WORD, ["2", *"word", OK, "2", "1", *"word", OK, OK]),
+        ]
+        velden = ("vraag", "gegeven", "juist", "diagnose", "hulp", "extra", "verwacht", "vaardigheid", "modus")
+        for z, toetsen in reeksen:
+            with self.subTest(z.inf):
+                uit = []
+                for aan in ("1", None):
+                    self.tearDown()
+                    self.setUp()
+                    scherm, app = self.speel_zin(z, toetsen, aan=aan)
+                    uit.append([{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)])
+                    self.assertEqual(self.ergens(scherm, "╭─┤ Stappen ├"), aan == "1")
+                self.assertTrue(uit[0])
+                self.assertEqual(uit[0], uit[1])
+
+    def test_stappen_kofschip_en_de_leerstof_bij_de_stap(self):
+        scherm, _ = self.speel_zin(FIETS, ["1", *"fiets", OK])
+        begin = next(b for b in scherm.beelden if "╭─┤ Stappen ├" in b)
+        for tekst in ("Stap 1 van 4: Is het onderwerp één, of meer dan één?", "Gisteren ___ Noor in het park.",
+                      "1  één", "▸ 1  één of meer", "  4  vorm", "┤ Tab meteen typen ├", "'t  k o f s c h i p",
+                      "F1 = tip 1 van", "┤ Maatje ├"):
+            self.assertIn(tekst, begin)
+        beeld = self.laatste(scherm, "Stap 3 van 4")
+        for tekst in ("✔ 1  één of meer", "✔ 2  stam", "fiets", "▸ 3  't kofschip", "Zonder -en: ‘fiets’.",
+                      "1  ja: -te of -ten", "▸ 'T KOFSCHIP"):
+            self.assertIn(tekst, beeld)
+        self.assertFalse(self.ergens(scherm, "✔ één · stam"))  # de regel "gevonden" staat nu in Stappen
+
+    def test_zet_in_de_verleden_tijd_nu_en_toen(self):
+        scherm, _ = self.speel_zin(NU, [curses.KEY_RIGHT, OK, "1"])
+        zoek = next(b for b in scherm.beelden if "Stap 1 van 3" in b)
+        self.assertIn("Nu:    Daarna  fietst  Noor", zoek)
+        self.assertIn("▀▀▀▀", zoek)
+        beeld = self.laatste(scherm, "Stap 3 van 3")
+        self.assertIn("Toen:  Daarna", beeld)
+        for tekst in ("✔ 1  pv", "fietst", "✔ 2  zwak/sterk", "▸ 3  vorm"):
+            self.assertIn(tekst, beeld)
+        self.assertNotIn("Verleden tijd:", beeld)
+
+    def test_tab_in_de_rand_klikbaar_en_meteen_typen_zonder_stappen(self):
+        scherm, _ = self.speel_zin(FIETS, [("klik_op", 9)])
+        beeld = self.laatste(scherm, "Typ de juiste vorm van ‘fietsen’.")
+        self.assertIn("┤ Tab stappen ├", beeld)
+        self.assertNotIn("╭─┤ Stappen ├", beeld)  # meteen typen: het maatje krijgt de hele kolom
+        self.assertNotIn("k o f s c h i p", beeld)
+        scherm, _ = self.speel_zin(FIETS, [*"fietste", OK], niveau="3")  # Moeilijk: altijd meteen, geen Tab
+        self.assertFalse(self.ergens(scherm, "╭─┤ Stappen ├"))
+        self.assertFalse(self.ergens(scherm, "Tab "))
+        self.assertTrue(self.ergens(scherm, "Meteen juist!"))
+
+    def test_na_een_fout_jij_schreef_de_zin_en_de_uitleg(self):
+        scherm, _ = self.speel_zin(FIETS, ["1", *"fiets", OK, "j", *"fietsde", OK, OK])
+        beeld = self.laatste(scherm, "Wat ging er mis? ├")
+        for tekst in ("✘ Niet juist.", "Jij schreef: ‘fietsde’", "De zin met de juiste vorm:",
+                      "Gisteren fietste Noor in het park.", "╭─┤ Wat ging er mis? ├", "Zo vind je de vorm:",
+                      "✘ 4  vorm", "fietste", "[Enter] volgende vraag"):
+            self.assertIn(tekst, beeld)
+        self.assertNotIn("Het juiste antwoord is", beeld)
+        scherm, _ = self.speel_zin(FIETS, FIETS_JUIST)
+        beeld = self.laatste(scherm, "De zin met de juiste vorm:")
+        self.assertIn("Meteen juist!", beeld)
+        self.assertIn("✔ 4  vorm", beeld)
+        self.assertNotIn("Jij schreef", beeld)
+
+    def test_examen_niets_verklappen(self):
+        from leeravontuur.kern import reeks
+        with mock.patch.object(reeks.Hulp, "ALLES", reeks.Hulp.EXAMEN):
+            scherm, app = self.speel_zin(FIETS, ["1", *"fiets", OK, "j", *"fietsde", OK])
+        beeld = self.laatste(scherm, "Je antwoord is bewaard.")
+        beeld = "\n".join(beeld.splitlines()[2:])  # de kop (de reeks) hoort niet bij de vraag
+        for tekst in ("✔", "✘", "fietste", "De zin met", "Wat ging er mis?", "[F1]", "┤ Leerstof ├"):
+            self.assertNotIn(tekst, beeld)
+        self.assertIn("Jij schreef: ‘fietsde’", beeld)
+        self.assertEqual(len(app.opslag.antwoorden(app.kind.id)), 1)
+
+    def test_een_lange_zin_breekt_af(self):
+        lang = W.WwZin("Gisteren na school", "Noor met haar fiets in het park.", "fietsen", "vt", "hij", "Noor",
+                       "fietste", "inversie")  # 65 tekens (W.BREED = 66): breder dan Vraag op 80×24
+        scherm, _ = self.speel_zin(lang, ["1", *"fiets", OK, "j", *"fiets"])
+        beeld = self.laatste(scherm, "Stap 4 van 4")
+        rijen = beeld.splitlines()
+        self.assertTrue(all(len(r) <= 80 for r in rijen))
+        self.assertTrue(all(r[59] in "│╮╯" for r in rijen[2:12]), beeld)  # niets over de rand van Vraag
+        links = [r[:60] for r in rijen]
+        tekst = " ".join(" ".join(r.strip("│ ").split()) for r in links)
+        self.assertIn("park. (fietsen)", tekst)
+
+    def test_past_op_elke_grootte_op_elk_niveau(self):
+        """Willekeurige vragen in elk onderwerp, op elk niveau, met tips, keuzes, typen, Tab en na het nakijken: geen
+        tekst over de randen van links en de rechterkolom, en Tip heeft minstens één rij."""
+        from leeravontuur.terminal import indeling as I
+        rand = set("│╭╮╰╯├┤─ ")
+        pool = [F1, "1", "2", "j", "n", OK, OK, TAB, curses.KEY_RIGHT, curses.KEY_DOWN, *"kookte", BS]
+        for o in ONDERWERPEN:
+            for niveau in ("1", OK, "3"):
+                for h, w in ((24, 80), (40, 120), (67, 240)):
+                    with self.subTest(o=o.id, niveau=niveau, maat=(h, w)):
+                        self.tearDown()
+                        self.setUp()
+                        rng = random.Random(len(o.id) + h)
+                        random.seed(h)
+                        toetsen = [rng.choice(pool) for _ in range(120)]
+                        with MetBeta("1"):
+                            scherm, app = self.speel([*naar(o.id, "Enter", niveau=niveau), *toetsen, *[ESC] * 6],
+                                                     hoogte=h, breedte=w)
+                        ind = I.oefenscherm(h, w, maatje=True)
+                        kolommen = {ind.links.x, ind.links.rechts - 1, ind.maatje.x, ind.maatje.rechts - 1}
+                        beelden = [b for b in scherm.beelden if "╭─┤ Vraag" in b]
+                        self.assertGreater(len(beelden), 20)
+                        for b in beelden:
+                            rijen = b.splitlines()
+                            self.assertTrue(all(len(r) <= w for r in rijen))
+                            for y in range(ind.blok.y + (3 if ind.groot else 1), ind.blok.onder):
+                                for x in kolommen:
+                                    self.assertIn(rijen[y][x], rand, f"rij {y}, kolom {x}:\n{b}")
+                            if "[F1]" in b:
+                                tip = next(i for i, r in enumerate(rijen) if "╭─┤ Tip" in r)
+                                self.assertNotIn("╰", rijen[tip + 1][ind.links.x:ind.links.x + 3])

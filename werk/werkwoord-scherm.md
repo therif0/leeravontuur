@@ -1,6 +1,9 @@
 # Werkwoordspelling in vakken (schermen 1.0, fase 6b): de schets ★
 
-**Status:** in overleg (5/12/2026). Eerst het akkoord van de vader op de schets, dan "actie" voor 6b.
+**Status:** gebouwd in 0.36.0 (branch `schermen-6b-werkwoordspelling`). **Gekozen:** de vader 5/12, alle 7
+aanbevelingen hieronder. Afwijkingen bij het bouwen: 't kofschip staat er bij de verleden tijd zwak **en** het
+voltooid deelwoord (zoals nu, dat is "zoals nu" uit vraag 1); in Stappen heet de stap "zwak/sterk" (past in de smalle
+kolom op 80×24).
 
 ## Waarom
 Fase 6 van `werk/schermen.md`: "Werkwoordspelling (★ eerst een schets: kofschip, bron, gevonden). Tab blijft."

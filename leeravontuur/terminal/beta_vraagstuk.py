@@ -19,6 +19,7 @@ import textwrap
 
 from . import indeling as I
 from . import vak
+from . import werkwoord as WW
 from . import zinsdelen as ZD
 from ..kern import avatar as A
 from ..kern import verhaal as V
@@ -58,24 +59,27 @@ def teken_verhaal(s, y, x, lijnen, vanaf):
             nr += 1
 
 
+TAAL = {"zinsdelen": ZD.ZinsdelenInvoer, "werkwoord": WW.WerkwoordInvoer}  # de invoer-objecten van Taal
+
+
 class VraagstukVakken:
     """Voor BetaOefenaar: _stel_vraagstuk (de lus) en teken_vraagstuk (de vakken)."""
 
     def _stel_vraagstuk(self, kr, o, v, soort, ses, nr, resultaten, vrij):
         s = self.s
-        zinsdelen = v.invoer == "zinsdelen"  # Taal: Zinsdelen (fase 6a, terminal/beta_taal.py)
-        # Oplossen, de Speurneus, een keuzevraag (Schatten en controleren) of Zinsdelen
-        obj = (ZD.ZinsdelenInvoer if zinsdelen else INVOER[v.invoer])(v, o)
+        taal = TAAL.get(v.invoer)  # Taal: Zinsdelen en Werkwoordspelling (fase 6, terminal/beta_taal.py)
+        # Oplossen, de Speurneus, een keuzevraag (Schatten en controleren), Zinsdelen of Werkwoordspelling
+        obj = (taal or INVOER[v.invoer])(v, o)
         oplossen = isinstance(obj, VraagstukInvoer)
         spiek = bool(o.spiekbrief()) and self.hulp.spiekbrief
         if oplossen:
             obj.vakken = True
-        if oplossen or zinsdelen:  # een eigen tweede kans: volgens de Hulp (zoals Oefenaar._stel_vraag)
+        if oplossen or taal:  # een eigen tweede kans: volgens de Hulp (zoals Oefenaar._stel_vraag)
             obj.tweede_kans = self.hulp.tweede_kans
-        if zinsdelen:
+        if taal:
             obj.spiekbrief_aan = spiek
         obj.uitwerking = self.hulp.uitleg_na
-        teken = (self.teken_zinsdelen if zinsdelen else self.teken_vraagstuk if oplossen else
+        teken = (self.teken_taal if taal else self.teken_vraagstuk if oplossen else
                  self.teken_keuzevraag)
         goed, buf, getal, d, extra = None, "", None, None, ""
         tip = tip_gebruikt = False
@@ -147,8 +151,8 @@ class VraagstukVakken:
             extra = self.tijd_tekst(ses) + (f"  +{ses.laatste_punten} punten" if ses.laatste_punten else "")
             gezicht, ballon = A.reactie(goed, ses.op_rij, d[0] if d else None)
             spring = goed and self.app.inst.animaties and self.app.inst.avatar
-            kop, rol = (("✔ " + lof + extra, "goed") if goed else  # Zinsdelen: de juiste ontleding staat eronder
-                        (f"✘ Niet juist.{extra}" if zinsdelen else
+            kop, rol = (("✔ " + lof + extra, "goed") if goed else  # Taal: het juiste antwoord staat eronder
+                        (f"✘ Niet juist.{extra}" if taal else
                          f"✘ Niet juist. Het juiste antwoord is {v.verwacht}.{extra}", "fout"))
             uitleg = ([] if goed or not d else [d[1]]) + (obj.uitleg_na if goed is False or vrij else
                                                          obj.uitleg_na[:1])
