@@ -141,13 +141,13 @@ class BetaMatenOefenaar(MatenOefenaar, BetaOefenaar):
     (BetaOefenaar.teken_scherm); de rest is MatenOefenaar."""
 
 
-def maten_klasse():
-    """De Oefenaar voor Eenheden omzetten: de beta als LEERAVONTUUR_BETA=1, anders de gewone."""
-    return BetaMatenOefenaar if beta_aan() else MatenOefenaar
+def maten_klasse(app=None):
+    """De Oefenaar voor Eenheden omzetten: het nieuwe scherm als de nieuwe schermen aan staan (beta.aan)."""
+    return BetaMatenOefenaar if beta_aan(app) else MatenOefenaar
 
 
 def maten_oefenaar(app, kr):
-    return maten_klasse()(app, kr)
+    return maten_klasse(app)(app, kr)
 
 
 def herhalen(app, kr, items):

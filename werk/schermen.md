@@ -328,6 +328,11 @@ niet netjes op te lossen is, en bij elke **schets** (★).
      **stoppen en vragen**.
    - Open vragen voor de vader: de naam in het menu ("Nieuwe schermen"?); alleen per kind, of ook per domein; alleen
      de ouder mag hem omzetten (aanbeveling: ja, het kind kiest dit niet zelf).
+   - **7b ✔ (0.37.0, branch `nieuwe-schermen-schakelaar`):** de vader (5/12): "nieuwe schermen" in deze laatste
+     ronde, en **standaard aan** (een klant ziet het programma op 6/12). De aanbevelingen: "Nieuwe schermen" bij
+     Weergave, alleen per kind, alleen de ouder. Geen migratie. `LEERAVONTUUR_BETA=0` zet alles terug op de oude
+     schermen. Fase 7 (de menu's, de leerstof, Gemengd, Herhalen, Snelrekenen, het einde van een reeks) blijft in de
+     oude stijl tot later.
 8. **Beta → iedereen:**
    - **Pas als de vader zijn zoon een tijd op de nieuwe schermen liet oefenen en akkoord geeft**: de schakelaar
      (`nieuwe_schermen` en `LEERAVONTUUR_BETA`) en de oude weg verdwijnen (één codepad).

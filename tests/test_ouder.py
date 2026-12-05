@@ -130,7 +130,8 @@ class TestKinderenBeheren(OuderBasis):
 
 class TestWeergave(OuderBasis):
     """Ouders › Kinderen › kind › Weergave (de 3de keuze): de instellingen die vroeger in Opties stonden.
-    In de lijst: 0 Eenvoudige tekens, 1 Muis, 2 Typrichting, 3 Avatar, 4 Animaties, 5 Klokvenster, 6 Plaatswaarden."""
+    In de lijst: 0 Eenvoudige tekens, 1 Muis, 2 Typrichting, 3 Avatar, 4 Animaties, 5 Klokvenster, 6 Plaatswaarden,
+    7 Nieuwe schermen."""
 
     def weergave(self, o, *klikken, start=(OK, "3"), voorrang=None):
         toetsen = [*start, *WW, OK, "3", "1", ("klik_op", ("kies", 2)), *[("klik_op", ("kies", i)) for i in klikken],

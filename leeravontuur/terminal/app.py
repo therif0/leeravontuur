@@ -401,7 +401,7 @@ class App:
                 vorm = {"vrij": "vrij oefenen", "reeks": "reeks van 10"}[vorige["vorm"]]
                 kr, d = self.kruimel_van(o.id)
                 return (f"{o.naam.lower()} · {vorm}",
-                        lambda: oefenaar_klasse(d.label)(self, kr, [o], d.label).start(o, vorige["vorm"], vorige["niveau"]))
+                        lambda: oefenaar_klasse(d.label, self)(self, kr, [o], d.label).start(o, vorige["vorm"], vorige["niveau"]))
         if vorige.get("onderwerp") == "gemengd":
             from ..kern.reeks import GEMENGD_AANTAL
             return f"gemengd oefenen · {GEMENGD_AANTAL} vragen", self.gemengd

@@ -1,4 +1,6 @@
-"""Beta van de schermen 1.0 (werk/schermen.md): de oefeningen in vakken, zoals btop. Alleen met LEERAVONTUUR_BETA=1.
+"""De nieuwe schermen (schermen 1.0, werk/schermen.md): de oefeningen in vakken, zoals btop. Standaard aan (0.37.0);
+de ouder kan ze per kind uitzetten (Ouders › Kinderen › kind › Weergave › Nieuwe schermen). LEERAVONTUUR_BETA=1 geeft
+altijd de nieuwe schermen, LEERAVONTUUR_BETA=0 altijd de oude (testen, of terug als er iets misloopt): zie aan().
 
 De gewone schermen blijven zoals ze zijn. BetaOefenaar tekent in de domeinen van DOMEINEN twee soorten vragen anders:
 - een rooster of een staartdeling (Cijferen, fase 2);
@@ -65,13 +67,18 @@ def vraag_ruim(tekst):
     return re.sub(r" ([+−×:=])(?= |$)", r"  \1 ", tekst).strip()
 
 
-def aan():
-    return os.environ.get("LEERAVONTUUR_BETA") == "1"
+def aan(app=None):
+    """De nieuwe schermen? LEERAVONTUUR_BETA=1: altijd, LEERAVONTUUR_BETA=0: nooit; anders de keuze voor het kind van
+    nu (Instellingen.nieuwe_schermen, standaard aan). Zonder app (en zonder LEERAVONTUUR_BETA): de oude schermen."""
+    keuze = os.environ.get("LEERAVONTUUR_BETA")
+    if keuze in ("0", "1"):
+        return keuze == "1"
+    return bool(getattr(getattr(app, "inst", None), "nieuwe_schermen", False))
 
 
-def oefenaar_klasse(domein):
-    """De Oefenaar voor een domein: de beta voor Cijferen als ze aan staat, anders de gewone."""
-    return BetaOefenaar if aan() and domein in DOMEINEN else Oefenaar
+def oefenaar_klasse(domein, app=None):
+    """De Oefenaar voor een domein: de nieuwe schermen als ze aan staan (aan) en het domein ze heeft, anders de oude."""
+    return BetaOefenaar if domein in DOMEINEN and aan(app) else Oefenaar
 
 
 def ruim(tekst):
