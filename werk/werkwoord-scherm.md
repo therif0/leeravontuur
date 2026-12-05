@@ -18,7 +18,7 @@ hetzelfde uitzien.
 - **Tab** = meteen de vorm typen, en terug. Op Moeilijk typ je altijd meteen.
 
 ## Gekozen (eerdere keuzes van de vader)
-- **De vakken zoals 6a:** de reeks bovenaan, Vraag links, Tip en de spiekbrief eronder, het maatje en Stappen rechts.
+- **De vakken zoals 6a:** de reeks bovenaan, Vraag links, Tip en de Leerstof eronder, het maatje en Stappen rechts.
   (inventaris 22/11, Zinsdelen 0.35.0)
 - **Tab blijft:** wisselen tussen stap voor stap en meteen typen. (schermen.md, fase 6)
 - **Kleuren alleen via de rollen van het thema;** juist en fout altijd ook met ✔ ✘.
@@ -43,9 +43,9 @@ hetzelfde uitzien.
 │  ↑↓ of het cijfer, Enter = kies                          ││ ✔ 1  wie         │
 ╰─────────────────────────────────────┤ Tab meteen typen ├─╯│      één         │
 ╭─┤ Tip ├──────────────────────────────────────────────────╮│ ✔ 2  stam        │
-│  F1 = tip 1 van 2, daarna de spiekbrief.                 ││      bak         │
+│  F1 = tip 1 van 2, daarna de leerstof.                   ││      bak         │
 ╰───────────────────────────────────────────────────┤ F1 ├─╯│ ▸ 3  regel       │
-╭─┤ Spiekbrief ├───────────┤ Verleden tijd ('t kofschip) ├─╮│   4  vorm        │
+╭─┤ Leerstof ├─────────────┤ Verleden tijd ('t kofschip) ├─╮│   4  vorm        │
 │ ▸ 'T KOFSCHIP                                            ││                  │
 │     Neem het werkwoord zonder -en: werk(en), spel(en).   ││                  │
 ╰─────────────────────────────────────────┤ ▲▼ PgUp PgDn ├─╯╰──────────────────╯
@@ -106,11 +106,11 @@ hetzelfde uitzien.
 │  ✘ ‘bakk’ eindigt op k: die zit in 't kofschip, dus -te. ││      -te         │
 │  ✘ De juiste vorm is ‘bakte’: stam + te.                 ││ ✘ 4  vorm        │
 ╰──────────────────────────────────────────────────────────╯│      bakte       │
-╭─┤ Spiekbrief ├───────────┤ Verleden tijd ('t kofschip) ├─╮│                  │
+╭─┤ Leerstof ├─────────────┤ Verleden tijd ('t kofschip) ├─╮│                  │
 ```
 
 **5. Groot scherm (120×40):** dezelfde vakken, breder. Vraag krijgt meer lucht (een lege rij tussen de zin en de
-keuzes), de spiekbrief staat helemaal open.
+keuzes), de Leerstof staat helemaal open.
 
 ## Kleuren (alleen bestaande rollen)
 | Wat | Rol | Zonder kleur |
