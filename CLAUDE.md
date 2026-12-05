@@ -83,6 +83,8 @@ dubbelklik-bestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh`
 - **Zuinig met tokens** (de vader, 16/11/2026): korte plannen en verslagen, het planbestand bevat alleen de huidige
   taak, testoutput alleen de laatste regels. CLAUDE.md blijft kort; details komen in `docs/architectuur.md`.
 - Een fout of iets vreemds gezien buiten de opdracht: melden en voorstellen, niet zelf de opdracht uitbreiden.
+  Wat niet meteen moet, wordt een **GitHub-issue** (de vader, 5/12/2026; via `gh api repos/…/issues`), niet
+  `docs/todo.md`.
   Een kleine fout die het kind zou merken: melden, en na akkoord meteen in dezelfde branch.
 - Testen door de vader gebeurt op een kopie van de gegevens (`LEERAVONTUUR_DATA`), met een testlijst.
 - **Claude voegt nooit samen** en verwijdert geen branches: dat doet de vader. Tags en releases: zie Uitbrengen.
