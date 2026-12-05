@@ -100,7 +100,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   Tegenwoordige tijd (ik werk, hij wordt, word jij?), de verleden tijd van zwakke werkwoorden met 't kofschip en
   van sterke werkwoorden (de rijtjes: lopen – liep – gelopen), het voltooid deelwoord (gewerkt, gespeeld,
   gelopen), en een zin van de tegenwoordige naar de verleden tijd zetten.
-- **Nieuwe schermen (bèta, 0.27–0.34):** met `LEERAVONTUUR_BETA=1` krijgen Cijferen en de gewone rekenvragen
+- **Nieuwe schermen (bèta, 0.27–0.35):** met `LEERAVONTUUR_BETA=1` krijgen Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken en procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de spiekbrief open waar er
   plaats is. Na een fout staan jouw klad en "Zo kan het" naast elkaar. **F3 = Rustig:** alleen de vraag en het klad.
@@ -109,6 +109,8 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   **Vraagstukken oplossen:** het verhaal in Vraag (de vraagzin in het oranje), het vak Stappen onder het maatje, het
   klad naast of onder het verhaal; Tab = het klad, ↑↓ = een andere stap. **Speurneus** en **Schatten en
   controleren** op dezelfde manier (Speurneus met de stappen Welke regel? en Waarom fout?).
+  **Zinsdelen:** de opdracht en de zin in Vraag (een lange zin breekt af), Stappen met wat je al vond, Tab = vrij
+  kleuren (ook in de rand van Vraag).
   Het plan: [werk/schermen.md](werk/schermen.md).
 - **Niveaus volgens het leerjaar:**
   - Makkelijk = een jaar lager, Normaal = eigen leerjaar, Moeilijk = een jaar hoger, Heel moeilijk = twee jaar hoger.

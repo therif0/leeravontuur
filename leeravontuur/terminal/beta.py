@@ -34,12 +34,13 @@ from .invoer import _Meetvlak
 from .kladblad import LEEG_ENTER, Kladblad, kort
 from .oefenaar import (ANTWOORD, GEEN_TWEEDE_KANS, HINTS, INVOER, KLAD, KLAD_BREED, KLAD_HINT, KORT_HULP, LOF,
                        MEER_HULP, ONLEESBAAR, TAB, VAK, Oefenaar, vraagtekst)
+from .beta_taal import TaalVakken
 from .beta_vraagstuk import VraagstukVakken
 from .scherm import ENTER, ESC, HULP, teken_van
 
 # waar de beta geldt (het label van het domein in het leerplan): Cijferen (fase 2) en de domeinen van fase 3
 DOMEINEN = {"Cijferen", "Getallen", "Hoofdrekenen", "Breuken en procenten", "Meten", "Tijd, geld en snelheid",
-            "Meetkunde", "Vraagstukken"}
+            "Meetkunde", "Vraagstukken", "Zinsontleding"}
 # de invoer-objecten in het vak Vraag: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
 # schatkaart en de wijzers (fase 4b)
 INVOER_BETA = {"rooster", "staart", "balk", "veld", "coord", "wijzers"}
@@ -92,9 +93,9 @@ def hint_regels(tekst, breed):
     return [r for u in uit for r in regels(u, breed)]
 
 
-class BetaOefenaar(VraagstukVakken, Oefenaar):
+class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
     def _stel_vraag(self, kr, o, v, soort, ses, nr, resultaten, vrij):
-        if v.invoer in ("vraagstuk", "speur", "keuze"):  # de vraagstukken (fase 5, terminal/beta_vraagstuk.py)
+        if v.invoer in ("vraagstuk", "speur", "keuze", "zinsdelen"):  # vraagstukken (fase 5), Zinsdelen (fase 6a)
             return self._stel_vraagstuk(kr, o, v, soort, ses, nr, resultaten, vrij)
         if v.invoer in INVOER_BETA:
             return self._stel_rooster(kr, o, v, soort, ses, nr, resultaten, vrij)

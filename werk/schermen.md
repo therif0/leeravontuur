@@ -308,6 +308,11 @@ niet netjes op te lossen is, en bij elke **schets** (★).
      - **Gezien:** in de Speurneus blijft na Backspace de hint "↑↓ of a, b, c …" staan tot je een regel kiest (ook op
        het oude scherm).
 6. **Taal:** Zinsdelen (scherm 3); Werkwoordspelling (★ eerst een schets: kofschip, bron, gevonden). Tab blijft.
+   - **6a ✔ (0.35.0, branch `schermen-6a-zinsdelen`):** Zinsdelen in vakken (scherm 3), met Stappen, Tab in de rand
+     van Vraag en de open spiekbrief bij de stap van nu. Het oude scherm blijft gelijk (2449 beelden vergeleken).
+     Afwijkingen van de schets: de reeks blijft bovenaan (zoals fase 3–5), de melding en de hulp staan in Vraag
+     (geen apart vak Antwoord, zoals 5b), geen voortgangsregel in Vraag (Stappen toont het).
+   - 6b: Werkwoordspelling, eerst de schets (★).
 7. **Rond de oefening:**
    - Menu's met een kaartje (scherm 4; nieuw in de kern: "Moeilijk voor jou").
    - Spiekbrieven, Gemengd en Herhalen.

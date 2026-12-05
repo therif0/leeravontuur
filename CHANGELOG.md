@@ -2,6 +2,22 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.35.0 — Nieuwe schermen (bèta): Zinsdelen in vakken
+- **Zonder `LEERAVONTUUR_BETA=1` verandert er niets** aan wat je ziet.
+- Met de bèta staat **Taal › Zinsontleding › Zinsdelen** in vakken. In het vak **Vraag**: de opdracht ("Stap 2 van 4:
+  zoek het onderwerp"), de zin met de streep onder de woorden die je kiest, wat je al vond in kleur, en eronder de
+  melding en de hulp. Een lange zin breekt af over meer regels.
+- Het vak **Stappen** onder het maatje: ✔ wat je al vond (met de woorden in hun kleur), ▸ de stap van nu, ✘ wat je
+  niet vond. Bij een zin met twee persoonsvormen staat erbij bij welke pv het onderwerp hoort. Vrij kleuren: de
+  letters (P, O, L, M …) in hun kleur.
+- **Tab** wisselt nog altijd tussen stap voor stap en vrij kleuren; het staat ook in de rand van Vraag ("Tab vrij",
+  klikbaar).
+- De tips staan in het vak **Tip** ("Tip 1 van 2"), daarna de spiekbrief. De spiekbrief staat open waar er plaats is,
+  bij het stuk van de stap waar je nu bent.
+- **Na het nakijken:** "Zo ontleed je deze zin:" met de juiste ontleding in kleur, eronder "Wat ging er mis?" (of
+  "Goed!") met de uitleg per zinsdeel. In een reeks zonder hulp (een examen): geen ✔ of ✘, geen ontleding en geen
+  uitleg.
+
 ## 0.34.1 — Twee kleine fouten weg
 - **Plaatswaarde:** in "Hoeveel is de 2 waard in 2 309 540,527?" staat de 2 er twee keer in. Nu staat **de bedoelde 2
   omgekeerd** in het getal (wit op donker), zodat je weet naar welke 2 gevraagd wordt.
