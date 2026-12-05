@@ -25,7 +25,7 @@ def toetsen_voor(app, onderwerp):
     if "vrij" in modi:
         uit.append((CU.TOETS["vrij"], CU.MODI["vrij"]))
     if onderwerp.spiek:
-        uit.append((CU.SPIEK_TOETS, "spiekbrief"))
+        uit.append((CU.SPIEK_TOETS, "leerstof"))
     uit += [(CU.TOETS[m], CU.MODI[m]) for m in ("60s", "20sommen", "tabel") if m in modi]
     return uit
 
@@ -35,7 +35,7 @@ def start(app, onderwerp, toets, kr):
     if dicht(app, CU.domein_van(onderwerp)):
         return
     if toets == CU.SPIEK_TOETS:
-        onderwerp.spiek.toon(app, kr + ["Spiekbrief"])
+        onderwerp.spiek.toon(app, kr + ["Leerstof"])
         return
     modi = modi_voor(app, onderwerp)
     modus = enter_modus(modi) if toets == "Enter" else next(m for m, t in CU.TOETS.items() if t == toets)
@@ -134,7 +134,7 @@ def _spiek_domeinen(app, vak_, kr):
         brieven = brieven_van(d)
         if brieven:
             uitleg = d.uitleg if len(brieven) == 1 else \
-                f"{len(brieven)} spiekbrieven: " + ", ".join(b.titel for b in brieven)
+                "leerstof: " + ", ".join(b.titel for b in brieven)
             keuzes.append(_SpiekKeuze(d.label, uitleg, d))
 
     def open_domein(keuze, kr_):
@@ -147,7 +147,7 @@ def _spiek_domeinen(app, vak_, kr):
     if len(keuzes) == 1 and not grijs:  # één domein met spiekbrieven (bv. Taal nu): meteen open
         open_domein(keuzes[0], kr + [keuzes[0].label])
         return
-    _menu(app, kr, "Welke spiekbrief?", keuzes, open_domein, grijs)
+    _menu(app, kr, "Welke leerstof?", keuzes, open_domein, grijs)
 
 
 def _spiek_lijst(app, domein_, kr):
@@ -155,7 +155,7 @@ def _spiek_lijst(app, domein_, kr):
     sel = 0
     while True:
         try:
-            k = app.s.menu(kr, "Welke spiekbrief?", [(b.titel, "") for b in brieven], start=sel)
+            k = app.s.menu(kr, "Welke leerstof?", [(b.titel, "") for b in brieven], start=sel)
             if k is None:
                 return
             sel = k

@@ -31,5 +31,7 @@ in de huidige periode = in de rij; al de rest = hier geparkeerd. De ideeën zelf
 - [ ] Geparkeerd (`docs/werkwijzen.md`): Ctrl-C, Enter op het resultaat, toets q, Maten volgens de vaste werkwijze,
       lange voetregels, de tip bij "Hoe laat kom je aan?"
 - [ ] Handleidingproject (volledige test + handleiding kind, ouder, coach; schermafdrukken tonen nog 0.19)
+  - daarbij: de handleiding zegt nog "spiekbrief" (sinds 0.35.1 heet het in het programma Leerstof); de pagina
+    `spiekbrieven.md` wordt `leerstof.md`.
 - [ ] Hoofdmenu: nog plaats voor 1 keuze (Gemengd oefenen staat onder Herhalen); Examens, Dagtaak, Frans en
       Avontuur komen eraan = eerst samen een oplossing kiezen

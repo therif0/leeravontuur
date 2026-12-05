@@ -100,7 +100,7 @@ class TestScherm(Basis):
         with MetBeta("1"):
             scherm, _ = self.speel([*naar(o, "Enter")], hoogte=46, breedte=150)
         beeld = next(b for b in scherm.beelden if "Vraag 1 van 10" in b)
-        self.assertIn("┤ Spiekbrief ├", beeld)
+        self.assertIn("┤ Leerstof ├", beeld)
         self.assertIn("▸ OPTELLEN", beeld)
         self.assertFalse(Hulp.EXAMEN.spiekbrief)  # in een examen: geen spiekbrief (spiek = ... and hulp.spiekbrief)
 
@@ -110,7 +110,7 @@ class TestScherm(Basis):
         o = ONDERWERPEN["wiskunde.cijferen.vermenigvuldigen"]
         with MetBeta("1"):
             scherm, _ = self.speel([*naar(o, "Enter"), curses.KEY_NPAGE, ("wiel", 1)], hoogte=34, breedte=110)
-        beelden = [b for b in scherm.beelden if "┤ Spiekbrief ├" in b]
+        beelden = [b for b in scherm.beelden if "┤ Leerstof ├" in b]
         self.assertIn("PgUp PgDn", beelden[0])
         self.assertIn("▸ VERMENIGVULDIGEN", beelden[0])
         self.assertNotIn("▸ VERMENIGVULDIGEN", beelden[-1])
@@ -128,8 +128,8 @@ class TestScherm(Basis):
         o = ONDERWERPEN["wiskunde.hoofdrekenen.plusmin"]
         with MetBeta("1"):
             scherm, _ = self.speel([*naar(o, "Enter")], hoogte=40, breedte=120)
-        beeld = vraagbeeld(scherm, "┤ Spiekbrief ├")
-        rijen = [r.split("│")[1] for r in beeld.splitlines() if "│" in r and "┤ Spiekbrief" not in r]
+        beeld = vraagbeeld(scherm, "┤ Leerstof ├")
+        rijen = [r.split("│")[1] for r in beeld.splitlines() if "│" in r and "┤ Leerstof" not in r]
         brief = " ".join(w for r in rijen for w in r.split())
         self.assertIn("de tafel van 7 met een 0", brief)
 
@@ -205,8 +205,8 @@ class TestGewoneVraag(Basis):
         scherm, app = self.speel_beta("wiskunde.hoofdrekenen.plusmin", [F1, F1, F1, F1])
         self.assertTrue(self.ergens(scherm, "┤ Tip 1 van 3  ●○○ ├"))
         self.assertTrue(self.ergens(scherm, "┤ Tip 2 van 3  ●●○ ├"))
-        self.assertTrue(self.ergens(scherm, "┤ F1 spiekbrief ├"))
-        self.assertTrue(self.ergens(scherm, "Kijk in je spiekbrief"))  # de spiekbrief staat open: naar het stuk
+        self.assertTrue(self.ergens(scherm, "┤ F1 leerstof ├"))
+        self.assertTrue(self.ergens(scherm, "Kijk in de leerstof"))  # de spiekbrief staat open: naar het stuk
         self.assertFalse(self.ergens(scherm, "terug naar je vraag"))
         self.assertGreater(len(o.tips(o.maak("5"))), 0)
         with mock.patch.object(beta.I, "SPIEK_MIN", 99):  # geen plaats: over het hele scherm
@@ -218,7 +218,7 @@ class TestGewoneVraag(Basis):
         rustig = [b for b in scherm.beelden if "┤ F3 alles ├" in b]
         self.assertTrue(rustig)
         self.assertNotIn("┤ Tip ├", rustig[0])
-        self.assertNotIn("┤ Spiekbrief ├", rustig[0])
+        self.assertNotIn("┤ Leerstof ├", rustig[0])
         self.assertNotIn("┤ Maatje ├", rustig[0])
         self.assertEqual(rustig[0].splitlines()[1].strip(), "")  # geen reeks
         self.assertIn("┤ Klad ├", rustig[0])
@@ -239,7 +239,7 @@ class TestGewoneVraag(Basis):
             scherm, app = self.speel_beta("wiskunde.hoofdrekenen.plusmin", [F1, "1", OK])
         beeld = vraagbeeld(scherm)
         self.assertNotIn("┤ Tip", beeld)
-        self.assertNotIn("┤ Spiekbrief ├", beeld)
+        self.assertNotIn("┤ Leerstof ├", beeld)
         self.assertNotIn("[F1]", beeld)
         self.assertTrue(self.ergens(scherm, "Je antwoord is bewaard."))
         self.assertFalse(self.ergens(scherm, "Niet juist"))
@@ -586,7 +586,7 @@ class TestVraagstuk(Basis):
         beeld = next(b for b in reversed(scherm.beelden) if "╭─┤ Stappen ├" in b).splitlines()
         rij = next(r for r in beeld if "┤ Vrij oefenen" in r or "┤ Vraag 1 van 1 ├" in r)
         self.assertIn("╭─┤ Klad ├", rij)          # naast Vraag
-        self.assertTrue(any("╭─┤ Spiekbrief ├" in r for r in beeld))
+        self.assertTrue(any("╭─┤ Leerstof ├" in r for r in beeld))
 
     def test_zonder_maatje_stappen_in_de_hele_kolom(self):
         v = vraagstukken("5")[0]
@@ -601,7 +601,7 @@ class TestVraagstuk(Basis):
         with mock.patch.object(reeks.Hulp, "ALLES", reeks.Hulp.EXAMEN):
             scherm, app = self.speel_vs([v], [*"3x4=12", OK, OK, *fout_getal(v), OK])
         beeld = next(b for b in scherm.beelden if "Je antwoord is bewaard." in b)
-        for tekst in ("Zo kan het", "Wat ging er mis?", "Niet juist", "✘ 4 Controle", "[F1]", "┤ Spiekbrief ├",
+        for tekst in ("Zo kan het", "Wat ging er mis?", "Niet juist", "✘ 4 Controle", "[F1]", "┤ Leerstof ├",
                       v.model.stappen[0].reken):
             self.assertNotIn(tekst, beeld)
         self.assertIn("╭─┤ Jouw klad ├", beeld)
@@ -693,7 +693,7 @@ class TestSpeurneusSchatten(Basis):
         self.assertNotIn("Stappen", beeld)
         self.assertIn("┤ Maatje ├", beeld)
         self.assertIn("Rond de getallen af", beeld)
-        self.assertIn("┤ F1 spiekbrief ├", beeld)
+        self.assertIn("┤ F1 leerstof ├", beeld)
 
     def test_examen_niets_verklappen(self):
         from leeravontuur.kern import reeks
@@ -702,7 +702,7 @@ class TestSpeurneusSchatten(Basis):
                 scherm, app, _ = self.speel_vast(oid, "5", toetsen)
                 beeld = next(b for b in scherm.beelden if "Je antwoord is bewaard." in b)
                 beeld = "\n".join(beeld.splitlines()[2:])  # de kop (de reeks) hoort niet bij het vraagstuk
-                for tekst in ("✔", "✘", "Wat ging er mis?", "[F1]", "┤ Spiekbrief ├"):
+                for tekst in ("✔", "✘", "Wat ging er mis?", "[F1]", "┤ Leerstof ├"):
                     self.assertNotIn(tekst, beeld)
                 self.assertIn("•", beeld)
 

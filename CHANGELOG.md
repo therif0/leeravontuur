@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.35.1 — De spiekbrief heet nu Leerstof
+- Overal waar je "spiekbrief" las, staat nu **Leerstof**: het vak onder de vraag, de knop "F1 leerstof", de tip "Nog
+  eens F1: de leerstof.", de toets **S** in het menu ("[S] leerstof") en "Welke leerstof?" in het menu Leerstof. Zo heet
+  het hetzelfde als het menu Leerstof in het hoofdmenu.
+- Op de oude schermen en op de nieuwe schermen (bèta). Wat er bewaard is, verandert niet.
+
 ## 0.35.0 — Nieuwe schermen (bèta): Zinsdelen in vakken
 - **Zonder `LEERAVONTUUR_BETA=1` verandert er niets** aan wat je ziet.
 - Met de bèta staat **Taal › Zinsontleding › Zinsdelen** in vakken. In het vak **Vraag**: de opdracht ("Stap 2 van 4:

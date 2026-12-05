@@ -27,7 +27,7 @@ class TestInvoerObjecten(unittest.TestCase):
         h.geef_tip(["eerst dit", "dan dat"], "KOP")
         self.assertEqual((h.tiptekst, h.tips_op, h.v.data["spiek_kop"]), ("Tip 1: eerst dit", False, "KOP"))
         h.geef_tip(["eerst dit", "dan dat"], "KOP")
-        self.assertTrue(h.tiptekst.endswith("Nog eens F1: je spiekbrief.") and h.tips_op)
+        self.assertTrue(h.tiptekst.endswith("Nog eens F1: de leerstof.") and h.tips_op)
         h.spiekbrief_bekeken()
         self.assertEqual((h.tip_nr, h.tiptekst, h.tips), (0, "", 3))
         h.spiekbrief_aan = False

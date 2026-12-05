@@ -59,8 +59,8 @@ GEEN_TWEEDE_KANS = {"janee", "vergelijk"} | {k for k, c in INVOER.items() if get
 TAB, KLAD, ANTWOORD = 9, "klad", "antwoord"
 KLAD_BREED, KLAD_HOOG = 54, 6
 KLAD_HINT = "Rekenregel + Enter (bv. 70 : 7 = 10) · lege regel of Tab = antwoord"
-MEER_HULP = " Nog hulp nodig? Druk nog eens F1: je spiekbrief."  # na de laatste tip (#20)
-KORT_HULP = " Nog eens F1: je spiekbrief."  # na de hulp van een invoer-object
+MEER_HULP = " Nog hulp nodig? Druk nog eens F1: de leerstof."  # na de laatste tip (#20)
+KORT_HULP = " Nog eens F1: de leerstof."  # na de hulp van een invoer-object
 
 
 def vraagtekst(v):
@@ -182,7 +182,7 @@ class Oefenaar:
             uit = obj.toets(k)
             if obj.wil_spiekbrief:  # na de tip: de spiekbrief (#20); Esc = terug naar de vraag
                 obj.wil_spiekbrief = False
-                self.spiekbrief(kr + ["Spiekbrief"], o, v)
+                self.spiekbrief(kr + ["Leerstof"], o, v)
                 continue
             if uit is None:
                 continue
@@ -248,7 +248,7 @@ class Oefenaar:
         while True:
             if s.te_klein():
                 continue
-            tip_knop = "spiekbrief" if spiek and tip_nr % periode == periode - 1 else "tip"
+            tip_knop = "leerstof" if spiek and tip_nr % periode == periode - 1 else "tip"
             if goed is not None:
                 laatste = not vrij and nr == self.totaal - 1
                 knoppen = [("Enter", "naar je resultaat" if laatste else "volgende vraag", 10),
@@ -361,7 +361,7 @@ class Oefenaar:
                     tn = (4 if getattr(obj, "naast", None) else 2) if obj else 3
                     if tekst.endswith(MEER_HULP):  # de wenk naar de spiekbrief alleen als hij helemaal past
                         tekst = tekst[:-len(MEER_HULP)]
-                    if spiek and (obj or tip_knop == "spiekbrief") and \
+                    if spiek and (obj or tip_knop == "leerstof") and \
                             len(textwrap.wrap(tekst + (KORT_HULP if obj else MEER_HULP), tw)) <= tn:
                         tekst += KORT_HULP if obj else MEER_HULP
                     van = fb + (2 if len(melding) > breed else 1) if obj or melding else fb
@@ -454,12 +454,12 @@ class Oefenaar:
                 tip = tip_gebruikt = True
                 if eigen_tip:  # het object gaf al zijn tips: nu de spiekbrief
                     getattr(obj, "spiekbrief_bekeken", lambda: None)()
-                    self.spiekbrief(kr + ["Spiekbrief"], o, v)
+                    self.spiekbrief(kr + ["Leerstof"], o, v)
                 elif obj:
                     hulp = obj.hulp(o)
                     if spiek and hulp == laatste_hulp:
                         laatste_hulp, tip = None, False
-                        self.spiekbrief(kr + ["Spiekbrief"], o, v)
+                        self.spiekbrief(kr + ["Leerstof"], o, v)
                     else:
                         laatste_hulp = hulp
                 else:
@@ -467,7 +467,7 @@ class Oefenaar:
                     tiptekst = self.volgende_tip(o, v, tips, tip_nr, kb, spiek)
                     if tiptekst is None:
                         tip = False
-                        self.spiekbrief(kr + ["Spiekbrief"], o, v)
+                        self.spiekbrief(kr + ["Leerstof"], o, v)
                 continue
             if kb and isinstance(k, tuple) and k[0] in ("focus", "klad"):  # een klik op het klad of het antwoord
                 if k[0] == "klad":

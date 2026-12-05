@@ -270,7 +270,7 @@ class Formules(_Meetkunde):
                 "trapezium_opp": "Trapezium: (grote basis + kleine basis) × hoogte : 2.",
                 "rechthoek_omtrek": "Omtrek = alle 4 zijden samen.",
                 "vierkant_omtrek": "Omtrek = alle 4 zijden samen."}.get(
-            s, "Oppervlakte = hoeveel vakjes van 1 cm² erin passen. Kijk op de spiekbrief voor de formule.")
+            s, "Oppervlakte = hoeveel vakjes van 1 cm² erin passen. Kijk in de leerstof voor de formule.")
 
     def diagnose(self, v, getal):
         if getal is None or getal == v.antwoord:

@@ -125,7 +125,7 @@ class VraagstukVakken:
                 if spiek and obj.tips_op:  # alle tips gegeven: de spiekbrief (zoals Oefenaar._stel_vraag)
                     tip = tip_gebruikt = True
                     obj.spiekbrief_bekeken()
-                    self.spiekbrief(kr + ["Spiekbrief"], o, v)
+                    self.spiekbrief(kr + ["Leerstof"], o, v)
                     continue
             uit = obj.toets(k)  # ook F1 (de volgende tip) en een klik
             if uit is None:
@@ -317,7 +317,7 @@ class VraagstukVakken:
             tekst = tekst[:-len(KORT_HULP)]
         if spiek and obj.tips_op:
             tekst += KORT_HULP
-        knop = "F1 spiekbrief" if spiek and obj.tips_op else "F1 volgende"
+        knop = "F1 leerstof" if spiek and obj.tips_op else "F1 volgende"
         return f"Tip {min(obj.tips, 4)} van 4", knop, tekst, "accent"
 
     @staticmethod
@@ -427,7 +427,7 @@ class VraagstukVakken:
             if not self.hulp.tips:
                 inhoud = ("Tip", "", "Geen tips in deze reeks.", "dim")
             elif obj.tip_aan:
-                inhoud = ("Tip", "F1 spiekbrief" if spiek else "F1", obj.hulp(o) + (KORT_HULP if spiek else ""),
+                inhoud = ("Tip", "F1 leerstof" if spiek else "F1", obj.hulp(o) + (KORT_HULP if spiek else ""),
                           "accent")
             else:
                 inhoud = ("Tip", "F1", "F1 = een tip.", "dim")

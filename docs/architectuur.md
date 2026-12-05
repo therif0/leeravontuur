@@ -63,6 +63,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   Nieuwe onderdelen: test `test_avatar.py` controleert dat gezicht en ankers op het lijf staan.
 
 ## De vaste werkwijze
+- **Spiekbrief = Leerstof** (de vader, 3/12/2026; in het programma sinds 0.35.1): het kind en de ouder lezen overal
+  "Leerstof". In de code blijft de naam `spiekbrief` (klassen, methodes, `Hulp.spiekbrief`, de toets `SPIEK_TOETS`):
+  bewaarde ids en namen worden niet hernoemd. Een nieuwe tekst op het scherm zegt dus "leerstof".
 - **De vaste werkwijze** (elke oefening dezelfde, zodat het kind niet verloren loopt): lees, klad (`Tab`), antwoord;
   **F1** (`scherm.HULP`; niet `?`: dat typt het kind in zijn klad als vraag aan zichzelf, `KladRegel.vraag`) =
   getrapte tips (`Onderwerp.tips`), na de laatste tip de spiekbrief bij het kopje van de vraag

@@ -538,8 +538,8 @@ class TestHetScherm(Basis):
         scherm, _ = self.speel_zin(FIETS, ["1", *"fiets", OK, F1, F1, F1, ESC, F1, ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "Tip 1: Neem het werkwoord zonder -en"))
         tip2 = next(b for b in scherm.beelden if "Tip 2:" in b)
-        self.assertIn("Nog eens F1: je spiekbrief.", " ".join(tip2.split()))
-        brief = next(b for b in scherm.beelden if "› Spiekbrief" in b)
+        self.assertIn("Nog eens F1: de leerstof.", " ".join(tip2.split()))
+        brief = next(b for b in scherm.beelden if "› Leerstof" in b)
         self.assertIn("'T KOFSCHIP", brief)
         self.assertIn("[Esc] terug naar je vraag", brief)
 

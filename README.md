@@ -10,7 +10,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
 **Wat er nu in zit (versie 0.20, bèta):**
 - **Zo vind je alles:** Wiskunde › een domein (Getallen, Hoofdrekenen, Cijferen, Breuken en procenten, Meten,
   Tijd, geld en snelheid, Meetkunde, Vraagstukken) › een onderwerp. Bij elk onderwerp: **Enter** = een reeks van
-  10, **V** = vrij oefenen, **S** = spiekbrief, en waar het kan **T** = 60 seconden, **Z** = 20 sommen en
+  10, **V** = vrij oefenen, **S** = leerstof, en waar het kan **T** = 60 seconden, **Z** = 20 sommen en
   **H** = tabel-oefening. Onderaan staat welke toetsen er zijn; je kunt er ook op klikken.
 - **Eenheden omzetten:** lengte (km … mm), massa (t … mg), inhoud (hl … ml), oppervlakte (km² … mm², ha, a,
   ca; vanaf het 5de leerjaar) en volume (m³, dm³, cm³ en de liter; vanaf het 6de), of alles **door elkaar**
@@ -22,10 +22,10 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
     - Met `,` (of een klik op de rand tussen twee vakjes) zet je zelf de komma, en je ziet meteen wat je afleest.
     - Met `r` draai je de typrichting om.
     - Bij oppervlakte heeft elke eenheid 2 vakjes, bij volume 3; ha, a, ca en de liters staan eronder.
-  - **Spiekbrief** met uitleg en voorbeelden.
+  - **Leerstof** met uitleg en voorbeelden.
 - **Elke oefening op dezelfde manier:** lees de vraag, reken in het **klad** (`Tab`; elke regel wordt meteen
   nagekeken), typ je antwoord. **F1** geeft telkens een volgende tip (nooit het antwoord), na de laatste tip
-  opent F1 de **spiekbrief** bij het juiste kopje (Esc = terug naar je vraag), een fout antwoord krijgt een
+  opent F1 de **leerstof** bij het juiste kopje (Esc = terug naar je vraag), een fout antwoord krijgt een
   **tweede kans**, en na het nakijken staat "Zo kan het:" in klad-regels, met je eigen klad ernaast (! = daar
   week je af).
 - **Hoofdrekenen:** maal- en deeltafels, optellen en aftrekken, × en : met 10/100/1000, verdubbelen en halveren,
@@ -93,7 +93,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
 - **Taal › Zinsontleding** (de eerste stap van Taal, volgens het katholieke leerplan): een zin ontleden, stap voor
   stap zoals op school (pv, onderwerp, lijdend en meewerkend voorwerp; op Moeilijk ook het gezegde, de bwb en zinnen
   met twee persoonsvormen), of vrij kleuren met Tab. De zinnen komen van een zinnenmachine en uit een nagekeken lijst. Elk zinsdeel heeft een eigen kleur en zijn afkorting; F1 geeft de vraag van school en het
-  proefje, daarna de spiekbrief. De andere delen van Taal (woordsoorten, spelling …) staan al in het menu,
+  proefje, daarna de leerstof. De andere delen van Taal (woordsoorten, spelling …) staan al in het menu,
   in het grijs. Het plan: [docs/taal.md](docs/taal.md).
 - **Taal › Werkwoordspelling** (0.26): een zin met een gat ("Gisteren ___ Noor in het park. (fietsen)"), stap voor
   stap zoals het denkschema van school (wie doet het, de stam, de regel, de vorm), of meteen typen met Tab.
@@ -102,7 +102,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   gelopen), en een zin van de tegenwoordige naar de verleden tijd zetten.
 - **Nieuwe schermen (bèta, 0.27–0.35):** met `LEERAVONTUUR_BETA=1` krijgen Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken en procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
-  bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de spiekbrief open waar er
+  bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er
   plaats is. Na een fout staan jouw klad en "Zo kan het" naast elkaar. **F3 = Rustig:** alleen de vraag en het klad.
   Een tekening (honderdveld, breukbalk, klok …), aanduiden op de getallenlijn, het digitale klokje, zelf kleuren, de
   wijzers, de schatkaart en Eenheden omzetten (ook de eenhedentabel) staan in het vak Vraag.

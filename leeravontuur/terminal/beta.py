@@ -46,7 +46,7 @@ DOMEINEN = {"Cijferen", "Getallen", "Hoofdrekenen", "Breuken en procenten", "Met
 INVOER_BETA = {"rooster", "staart", "balk", "veld", "coord", "wijzers"}
 GEEN_TIP = {"rooster": "F1 = een tip voor dit vakje.", "staart": "F1 = een tip voor deze stap."}
 RUSTIG = curses.KEY_F3  # Rustig: alleen Vraag, Antwoord en Klad (de keuze van het kind wordt onthouden)
-SPIEK_TIP = "Kijk in je spiekbrief hieronder: het stuk met ▸ hoort bij deze vraag."
+SPIEK_TIP = "Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraag."
 DIGI_B = 4 * (DG.CIJFER_B + 1) + 2  # het digitale klokje zonder kader (compact): 22 kolommen
 HOOG = 7  # een model met meer rijen is hoog: wat eronder zou komen (het antwoord, de melding) komt ernaast
 KLAD_ONDER = 5  # het klad onder de vraag (als een breed model geen plaats laat voor een klad-kolom): minstens zoveel rijen
@@ -165,7 +165,7 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
                 hulp = obj.hulp(o)
                 if spiek and hulp == laatste_hulp:
                     laatste_hulp, tip = None, False
-                    self.spiekbrief(kr + ["Spiekbrief"], o, v)
+                    self.spiekbrief(kr + ["Leerstof"], o, v)
                 else:
                     laatste_hulp = hulp
                 continue
@@ -362,7 +362,7 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
             if i_kop is not None:  # het stuk van de vraag: van het kopje tot de volgende lege regel
                 stuk = i >= i_kop and (stuk or i == i_kop) and not (i > i_kop and not tekst.strip())
             getoond.append((("▸ " if i == i_kop else "  ") + tekst, (ro or "") if stuk or i_kop is None else "dim"))
-        vak.teken(s, r.y, r.x, r.h, r.w, "Spiekbrief", o.naam)
+        vak.teken(s, r.y, r.x, r.h, r.w, "Leerstof", o.naam)
         top = self.spiek_top if self.spiek_top is not None else (i_kop or 0)
         top, boven, onder = vak.lijst(s, r.y + 1, r.x + 2, r.h - 2, r.w - 4, getoond, top)
         if boven or onder:
@@ -417,7 +417,7 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
                 knoppen = [("Enter", "naar je resultaat" if laatste else "volgende vraag", 10),
                            ("Esc", "stoppen", ESC)]
             else:
-                tip_knop = "spiekbrief" if spiek and t.tip_nr % periode == periode - 1 else "tip"
+                tip_knop = "leerstof" if spiek and t.tip_nr % periode == periode - 1 else "tip"
                 if lijnen:  # aanduiden: de pijl, zoomen en Enter (zoals Oefenaar._stel_vraag)
                     eerst = [("←→", "pijl", None), ("+", "zoom in", ord("+")), ("−", "zoom uit", ord("-")),
                              ("Enter", "hier!", 10)]
@@ -468,7 +468,7 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
                         self.spiek_top, t.tiptekst = None, SPIEK_TIP
                     else:  # geen plaats (of Rustig): over het hele scherm, zoals altijd
                         t.tip = False
-                        self.spiekbrief(kr + ["Spiekbrief"], o, v)
+                        self.spiekbrief(kr + ["Leerstof"], o, v)
                 continue
             if kb and isinstance(k, tuple) and k[0] in ("focus", "klad"):  # een klik op het klad of het antwoord
                 if k[0] == "klad":
@@ -813,7 +813,7 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
         s, b = self.s, r.binnen
         i = (t.tip_nr - 1) % periode + 1 if t.tip_nr else 0
         if t.tip and t.tiptekst == SPIEK_TIP:
-            titel, tekst, rol = "Spiekbrief", SPIEK_TIP, "accent"
+            titel, tekst, rol = "Leerstof", SPIEK_TIP, "accent"
         elif t.tip and t.tiptekst:
             titel = f"Tip {i} van {aantal}  " + "●" * i + "○" * (aantal - i) if aantal > 1 else "Tip"
             tekst = t.tiptekst.removesuffix(MEER_HULP)
@@ -823,9 +823,9 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
         else:
             volgende = t.tip_nr % periode + 1
             titel, rol = "Tip", "dim"
-            tekst = (f"F1 = tip {volgende} van {aantal}" if volgende <= aantal else "F1 = je spiekbrief")
+            tekst = (f"F1 = tip {volgende} van {aantal}" if volgende <= aantal else "F1 = de leerstof")
         if spiek and t.tip_nr % periode == periode - 1:
-            onder = "F1 spiekbrief"
+            onder = "F1 leerstof"
         else:
             onder = "F1 volgende" if t.tip and t.tip_nr else "F1"
         self.teken_tipvak(r, titel, onder, tekst, rol)
