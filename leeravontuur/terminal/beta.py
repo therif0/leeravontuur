@@ -108,6 +108,7 @@ def hint_regels(tekst, breed):
 
 class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
     toon_soort = False  # Gemengd oefenen: per vraag het thema en het onderwerp in de rand van Vraag (vraag_titel)
+    uitleg_naast = False  # na het nakijken: de uitleg staat naast een hoog model (vraag_inhoud)
 
     def speel(self, *args, soorten=None, **kwargs):
         self.toon_soort = bool(soorten)
@@ -277,7 +278,11 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
                 s.put(my + max(1, len(mel)) + i, mx, stuk, "dim")
             if not naast:
                 onder = my + max(1, len(mel)) + len(hint)
-        vraag_r, tip_r, spiek_r = I.verdeel(links, onder - links.y + 1, bezig, spiek)
+        if bezig:
+            vraag_r, tip_r, spiek_r = I.verdeel(links, onder - links.y + 1, True, spiek)
+        else:
+            vraag_r, tip_r, spiek_r = self.verdeel_uitleg(links, onder - links.y + 1, spiek,
+                                                          [(kop, rol), ("", "")] + list(uitleg))
         titel, niveau = self.vraag_titel(links, soort, nr, vrij, goed)
         richting = getattr(obj, "links", None)  # het rooster: een klik op de typrichting = r
         vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau, obj.randtekst() if bezig else "",
@@ -301,8 +306,16 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
         titel = (f"Vrij oefenen: {self.vrij_goed + bool(goed)} van {self.vrij_aantal + (goed is not None)} juist"
                  if vrij else f"Vraag {nr + 1} van {self.totaal}")
         niveau = soort.split(" · ")[-1]  # het onderwerp staat al in de broodkruimel
-        if self.toon_soort and len(soort) + len(titel) + 14 <= links.w:
-            niveau = soort  # Gemengd oefenen: dezelfde broodkruimel voor elke vraag, dus het thema · het onderwerp
+        if self.toon_soort and not vrij:
+            # Gemengd oefenen: dezelfde broodkruimel voor elke vraag, dus het thema · het onderwerp in de rand; past
+            # het niet, dan het onderwerp, korter, en anders links "7/20 · het onderwerp" (het mag nooit wegvallen)
+            for n in (soort, niveau, niveau.split(" (")[0]):
+                if len(n) + len(titel) + 14 <= links.w:
+                    return titel, n
+            links_titel = f"{nr + 1}/{self.totaal} · {niveau}"
+            if len(links_titel) > links.w - 8:
+                links_titel = kort(f"{nr + 1}/{self.totaal} · {niveau.split(' (')[0]}", links.w - 8)
+            return links_titel, ""
         if len(niveau) + len(titel) + 14 > links.w:
             niveau = niveau.split(" (")[0]
         return titel, niveau
@@ -354,14 +367,15 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
         s, r = self.s, ind.reeks
         naam = "Vrij oefenen" if vrij else "Reeks"
         goed_lijst = [x["goed"] for x in resultaten or []] + ([goed] if goed is not None else [])  # vrij: geen lijst
-        regel = OZ.reeks_regel(goed_lijst, nr, self.totaal, ses.punten if ses.met_punten else None, ses.op_rij,
-                               (self.vrij_goed + bool(goed), self.vrij_aantal + (goed is not None)) if vrij else None)
         if ind.groot:
             vak.teken(s, r.y, r.x, r.h, r.w, naam)
             y, x = r.y + 1, r.x + 3
         else:
             s.put(r.y, r.x + 1, naam, "accent")
             y, x = r.y, r.x + 1 + len(naam) + 3
+        regel = OZ.reeks_regel(goed_lijst, nr, self.totaal, ses.punten if ses.met_punten else None, ses.op_rij,
+                               (self.vrij_goed + bool(goed), self.vrij_aantal + (goed is not None)) if vrij else None,
+                               breed=r.rechts - 2 - x)
         for tekst, rol in regel:
             s.put(y, x, tekst[:max(0, r.rechts - 2 - x)], rol)
             x += len(tekst)
@@ -597,8 +611,10 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
             t.kop, t.rol, t.na, t.zo, t.waarom, t.status = "Je antwoord is bewaard.", "info", [], [], [], None
 
     def zo_in_kolom(self, ind, t):
-        """Komt "Zo kan het" in de klad-kolom (onder jouw klad)? Alleen als er een klad-kolom is en het past."""
-        return bool(ind.klad and t.zo and ind.klad.h - (len(t.zo) + 2) >= 4)
+        """Komt "Zo kan het" in de klad-kolom (onder jouw klad)? Alleen als er een klad-kolom is en het past (ook in de
+        breedte: anders in de uitleg, waar het niet afgekapt wordt)."""
+        return bool(ind.klad and t.zo and ind.klad.h - (len(t.zo) + 2) >= 4
+                    and all(len(r) <= ind.klad.w - 5 for r in t.zo))
 
     def uitleg_gewoon(self, ind, t):
         """De regels van het vak "Wat ging er mis?" (of "Goed!"): "Zo kan het" staat erin als het niet in de klad-kolom
@@ -616,12 +632,14 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
             return None
         return v.model if t.goed is None else (v.model_na or v.model)
 
-    def vraag_inhoud(self, s, links, groot, v, t, bezig, max_y, krap=False, meten=False):
+    def vraag_inhoud(self, s, links, groot, v, t, bezig, max_y, krap=False, meten=False, naast_uitleg=None):
         """Wat er in het vak Vraag staat, van boven naar onder: de vraag op de band (het antwoordvak erachter als het
         past), het model of de getallenlijn, dan het antwoordvak of het digitale klokje, de melding en de hint (na het
         nakijken de kop). Naast een hoog model (HOOG) komt dat laatste ernaast, zoals op het gewone scherm.
         max_y = de eerste rij die niet meer mag (de hint wijkt); krap = geen lege rij onder de band; meten = op een
-        _Meetvlak, om een indeling te kiezen (de melding telt dan voor één rij, de hint niet).
+        _Meetvlak, om een indeling te kiezen (de melding telt dan voor één rij, de hint niet). naast_uitleg = na het
+        nakijken de uitleg: naast een hoog model komt ze onder de kop als ze daar past (zoals op het gewone scherm),
+        dan is self.uitleg_naast True en is er geen vak "Wat ging er mis?" nodig.
         Geeft (de rij onder de inhoud, de plaats van de cursor of None, de breedte die het model minstens nodig heeft)."""
         b = links.binnen
         lijn = t.lijnen[-1] if t.lijnen else None
@@ -715,6 +733,13 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
             for stuk in regels(t.kop, fw)[:3]:
                 s.put(fy, fx, stuk, t.rol)
                 fy += 1
+            if naast and naast_uitleg and not meten:
+                extra = self.uitleg_regels(naast_uitleg, fw)
+                if fy + 1 + len(extra) <= links.onder - 1:
+                    for i, (stuk, ro) in enumerate(extra):
+                        s.put(fy + 1 + i, fx, stuk, ro)
+                    fy += 1 + len(extra)
+                    self.uitleg_naast = True
         return (max(fy, y + mh) if naast else fy), cursor, nodig
 
     def kies_indeling(self, v, t, bezig):
@@ -774,7 +799,10 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
             self.teken_reeks(ind, ses, nr, resultaten, vrij, t.goed)
         tip = bezig and self.hulp.tips and (not rustig or t.tip)
         reserve = KLAD_ONDER if onder else (3 if tip or (not bezig and self.hulp.uitleg_na) else 0)
-        y, cursor, _ = self.vraag_inhoud(s, links, groot, v, t, bezig, links.onder - 1 - reserve, krap)
+        self.uitleg_naast = False
+        naast_uitleg = self.uitleg_gewoon(ind, t) if not bezig and not onder and self.hulp.uitleg_na else None
+        y, cursor, _ = self.vraag_inhoud(s, links, groot, v, t, bezig, links.onder - 1 - reserve, krap,
+                                         naast_uitleg=naast_uitleg)
         vraag_h = min(y - links.y + 1, links.h - reserve)
         tip_r = spiek_r = None
         if onder:  # het klad onder de vraag, met Tip (of de uitleg) ernaast; geen spiekbrief
@@ -793,11 +821,11 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
             if zij:
                 tip_r = I.Rechthoek(ry, links.x, rh, links.w - ind.klad.w)
         else:
-            uitleg = [] if bezig else self.uitleg_gewoon(ind, t)
+            uitleg = [] if bezig or self.uitleg_naast else self.uitleg_gewoon(ind, t)
             if tip:
                 vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, True, spiek and not rustig)
             elif uitleg:
-                vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, False, spiek and not rustig)
+                vraag_r, tip_r, spiek_r = self.verdeel_uitleg(links, vraag_h, spiek and not rustig, uitleg)
             else:  # een examen, Rustig zonder tip, of niets uit te leggen: de vraag krijgt de vrije plaats
                 vraag_r = links
         titel, niveau = self.vraag_titel(links, soort, nr, vrij, t.goed)
@@ -853,14 +881,28 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
         vak.teken(s, r.y, r.x, r.h, r.w, titel, "", onder, HULP)
         vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, [(stuk, rol) for stuk in regels(tekst, b.w)])
 
+    @staticmethod
+    def uitleg_regels(uitleg, breed):
+        """De regels van het vak "Wat ging er mis?", gebroken op breed."""
+        uit = []
+        for regel in uitleg:
+            tekst, ro = regel if isinstance(regel, tuple) else (regel, "accent")
+            uit += [(stuk, ro) for stuk in regels(tekst, breed, "  " if ro == "" else "")]
+        return uit
+
+    def verdeel_uitleg(self, links, vraag_h, spiek, uitleg):
+        """Na het nakijken: Vraag, de uitleg en de Spiekbrief. Past de uitleg niet naast de Spiekbrief, dan wijkt de
+        Spiekbrief: wat er misging, gaat voor (0.37.1; vroeger bleef er bij een hoog model één rij "…" over)."""
+        vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, False, spiek)
+        if spiek_r and len(self.uitleg_regels(uitleg, tip_r.binnen.w)) > tip_r.h - 2:
+            return I.verdeel(links, vraag_h, False, False)
+        return vraag_r, tip_r, spiek_r
+
     def teken_uitleg(self, r, rol, uitleg):
         """Na het nakijken: "Wat ging er mis?" (of "Goed!") met de uitleg; past ze niet, dan eindigt ze op …"""
         s, b = self.s, r.binnen
         vak.teken(s, r.y, r.x, r.h, r.w, {"goed": "Goed!", "fout": "Wat ging er mis?"}.get(rol, "Uitleg"))
-        uit = []
-        for regel in uitleg:
-            tekst, ro = regel if isinstance(regel, tuple) else (regel, "accent")
-            uit += [(stuk, ro) for stuk in regels(tekst, b.w, "  " if ro == "" else "")]
+        uit = self.uitleg_regels(uitleg, b.w)
         if len(uit) > r.h - 2:
             uit = uit[:r.h - 3] + [("…", "dim")]
         vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, uit)

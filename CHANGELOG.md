@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.37.2 — Gemengd oefenen nagekeken op de nieuwe schermen
+- **Na een fout staat de hele uitleg er weer**, ook bij een grote tekening: bij de schatkaart, de klok en de
+  grafiek zag je vroeger alleen "…". Nu staan "Niet juist, het juiste antwoord is …" en de uitleg er volledig (bij
+  de klok naast de klok, zoals vroeger). De leerstof gaat dan even opzij.
+- **Schatten en controleren:** ook de laatste regel van de uitleg ("Controle: …") past er nu op.
+- **Je punten blijven bovenaan zichtbaar**, ook in een lange reeks (20 vragen): is de regel te lang, dan valt eerst
+  "vraag 7 van 20" weg (dat staat ook in het vak Vraag), dan "juist …" (de vinkjes tonen het al).
+- **Gemengd oefenen: het onderwerp van de vraag valt nooit meer weg.** Is er weinig plaats (met het klad ernaast),
+  dan staat het links in de rand: "7/20 · Breuk van een getal".
+
 ## 0.37.1 — Herhalen en Gemengd oefenen ook in vakken
 - **Herhalen** (je herhaalvragen) en **Gemengd oefenen** tonen de vragen nu ook in vakken, zoals de gewone
   oefeningen. Zo wisselt het scherm niet meer van stijl als je na een oefening gaat herhalen.
