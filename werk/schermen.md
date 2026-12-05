@@ -336,6 +336,10 @@ niet netjes op te lossen is, en bij elke **schets** (★).
    - **0.37.1 (branch `herhalen-gemengd-vakken`):** de vragen van Herhalen en Gemengd oefenen in vakken (de vader,
      5/12), met dezelfde bewaarde antwoorden als het oude scherm; in Gemengd het thema in de rand van Vraag. De
      afvinklijst van Gemengd blijft fase 7.
+   - **0.37.2 (branch `gemengd-schermen-nazicht`):** het nazicht van Gemengd en Herhalen (de vader, 5/12: "het meest
+     gebruikte scherm"): elk onderwerp, oud en nieuw naast elkaar, vóór en na het nakijken, 80×24 en 120×40. Hersteld:
+     de uitleg na een fout (hoog model: de leerstof wijkt; naast de klok), Schatten, de punten in de regel Reeks, het
+     onderwerp in de rand. Alleen de nieuwe schermen (de oude verdwijnen).
 8. **Beta → iedereen:**
    - **Pas als de vader zijn zoon een tijd op de nieuwe schermen liet oefenen en akkoord geeft**: de schakelaar
      (`nieuwe_schermen` en `LEERAVONTUUR_BETA`) en de oude weg verdwijnen (één codepad).

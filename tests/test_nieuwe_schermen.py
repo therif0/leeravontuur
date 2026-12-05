@@ -3,6 +3,7 @@ Standaard aan (de vader, 5/12); de ouder zet hem uit bij Ouders › Kinderen ›
 geeft altijd de nieuwe schermen, LEERAVONTUUR_BETA=0 altijd de oude. Bewaard in de instellingen van het kind (JSON):
 geen migratie, een kind van vroeger (zonder het veld) krijgt de nieuwe schermen."""
 
+import curses
 import json
 from types import SimpleNamespace
 
@@ -172,3 +173,54 @@ class TestHerhalenEnGemengd(OuderBasis):
         self.assertFalse(self.ergens(oud_scherm, VAK))
         self.assertGreaterEqual(len([r for r in nieuw[0] if r["modus"] == "gemengd"]), 3)
         self.assertEqual(nieuw, oud)
+
+
+class TestGemengdNazicht(OuderBasis):
+    """0.37.2: het nazicht van Gemengd oefenen op de nieuwe schermen (80×24), vergeleken met wat het oude scherm
+    toonde: de punten blijven in de regel Reeks, het onderwerp valt nooit weg uit de rand van Vraag, en na het
+    nakijken staan het oordeel en de hele uitleg er (ook bij een hoog model: schatkaart, klok, schatten)."""
+
+    def gemengd(self, vids, toetsen, midden=False):
+        """midden = de vraag is nog niet nagekeken: Esc vraagt eerst "Wil je stoppen?" (Enter = ja)."""
+        from unittest import mock
+        from leeravontuur.kern import reeks
+        try:
+            from . import test_gemengd as TG
+        except ImportError:
+            import test_gemengd as TG
+        b = TG.Basis()
+        b.opslag, b.met_wachtwoord = self.opslag, self.met_wachtwoord
+        o = b.met_oefeningen(*dict.fromkeys(vids))
+        plan = b.vast_plan(o, [(".".join(v.split(".")[:2]), v) for v in vids])
+        a = [TG.antwoord(rv) for rv in plan.vragen]
+        with MetBeta("1"), mock.patch.object(reeks, "gemengd_plan", return_value=plan):
+            scherm, _ = self.speel([*TG.NAAR_GEMENGD, OK, *toetsen(a), *([ESC, curses.KEY_LEFT, OK] if midden else []), *[ESC] * 8],
+                                   opslag=o)
+        self.assertFalse(self.ergens(scherm, "Oei, er ging iets mis"))
+        return scherm
+
+    def test_de_punten_blijven_in_de_regel_reeks(self):
+        scherm = self.gemengd(["wiskunde.hoofdrekenen.tafels"] * 20,
+                              lambda a: [k for i in range(6) for k in [*a[i], OK, OK]], midden=True)
+        self.assertTrue(any("✔✔✔✔✔✔◉" in b and "punten +" in b and "6 op rij" in b for b in scherm.beelden))
+
+    def test_het_onderwerp_valt_nooit_weg(self):
+        scherm = self.gemengd(["wiskunde.hoofdrekenen.splitsen"] * 2, lambda a: [], midden=True)
+        self.assertTrue(self.ergens(scherm, "┤ 1/2 · Slim × en : (splitsen) ├"))  # naast het klad: links in de rand
+
+    def test_schatkaart_het_oordeel_en_de_uitleg(self):
+        scherm = self.gemengd(["wiskunde.meetkunde.coordinaten"] * 2, lambda a: ["1", OK, "1", OK])
+        self.assertTrue(self.ergens(scherm, "✘ Niet juist. Het juiste antwoord is"))
+        self.assertTrue(self.ergens(scherm, "Eerst de kolom (de letter onderaan)"))
+        self.assertFalse(self.ergens(scherm, "│  …"))  # vroeger: één rij "…" onder de schatkaart
+
+    def test_klok_de_uitleg_naast_de_klok(self):
+        scherm = self.gemengd(["wiskunde.eenheden.klok"] * 2, lambda a: ["1", OK, "1", OK])
+        self.assertTrue(self.ergens(scherm, "Zo kan het:"))
+        self.assertTrue(self.ergens(scherm, "Is het 's avonds? Dan"))
+        self.assertFalse(self.ergens(scherm, "│  …"))
+
+    def test_schatten_de_hele_uitleg(self):
+        scherm = self.gemengd(["wiskunde.vraagstukken.schatten"] * 2, lambda a: ["1", OK])
+        self.assertTrue(self.ergens(scherm, "Controle: In één wagentje"))
+        self.assertFalse(self.ergens(scherm, "│  …"))

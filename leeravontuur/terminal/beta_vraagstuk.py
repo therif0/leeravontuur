@@ -400,7 +400,11 @@ class VraagstukVakken:
         from .beta import hint_regels
         hint = hint_regels(obj.hint, b.w)[:2] if bezig else []
         onder = [] if bezig else regels(kop, b.w)  # juist/fout (een examen: "bewaard"; de keuze staat er met •)
-        grens = links.h - (3 if bezig else UITLEG_MIN)
+        uitleg_h = UITLEG_MIN
+        if not bezig and obj.uitwerking:  # na het nakijken: plaats voor de hele uitleg (0.37.1), hoogstens UITLEG_H
+            nodig = sum(len(regels(r[0] if isinstance(r, tuple) else r, b.w)) for r in dict.fromkeys(uitleg)) + 2
+            uitleg_h = max(UITLEG_MIN, min(I.UITLEG_H, nodig))
+        grens = links.h - (3 if bezig else uitleg_h)
         rijen = obj.vak_regels(b.w, goed)
 
         def hoogte():

@@ -25,19 +25,28 @@ def bolletjes(goed, nr, totaal):
     return uit
 
 
-def reeks_regel(goed, nr, totaal, punten=None, op_rij=0, vrij=None):
+def reeks_regel(goed, nr, totaal, punten=None, op_rij=0, vrij=None, breed=None):
     """De regel Reeks: de bolletjes en "vraag 3 van 10 · juist 1 van 2 · punten +5 · 3 op rij". vrij = (juist, gedaan)
-    bij vrij oefenen (geen bolletjes); punten = None als de reeks geen punten geeft (een examen)."""
+    bij vrij oefenen (geen bolletjes); punten = None als de reeks geen punten geeft (een examen). breed = zoveel tekens
+    is er plaats: past het niet, dan valt eerst "vraag 3 van 10" weg (dat staat ook in de rand van Vraag), dan "juist"
+    (de bolletjes tonen het) en dan "op rij"; de punten blijven altijd staan (0.37.1)."""
     if vrij is not None:
-        regel, delen = [], [f"juist {vrij[0]} van {vrij[1]}"]
+        regel, delen = [], [("juist", f"juist {vrij[0]} van {vrij[1]}")]
     else:
         regel = bolletjes(goed, nr, totaal) + [("   ", "")]
-        delen = [f"vraag {nr + 1} van {totaal}"] + ([f"juist {sum(goed)} van {len(goed)}"] if goed else [])
+        delen = [("vraag", f"vraag {nr + 1} van {totaal}")] + ([("juist", f"juist {sum(goed)} van {len(goed)}")]
+                                                              if goed else [])
     if punten is not None:
-        delen.append(f"punten +{punten}")
+        delen.append(("punten", f"punten +{punten}"))
     if op_rij >= 2:
-        delen.append(f"{op_rij} op rij")
-    return regel + [("  ·  ".join(delen), "dim")]
+        delen.append(("op_rij", f"{op_rij} op rij"))
+    lengte = sum(len(t) for t, _ in regel)
+    for weg in ("vraag", "juist", "op_rij"):
+        if breed is None or lengte + len("  ·  ".join(t for _, t in delen)) <= breed:
+            break
+        if regel or weg != "juist":  # vrij oefenen: geen bolletjes, dus "juist" blijft
+            delen = [d for d in delen if d[0] != weg]
+    return regel + [("  ·  ".join(t for _, t in delen), "dim")]
 
 
 def vandaag_regel(opslag, kind_id):

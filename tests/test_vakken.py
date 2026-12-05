@@ -198,6 +198,16 @@ class TestOverzicht(unittest.TestCase):
         self.assertIn("3 op rij", OZ.tekst(OZ.reeks_regel([True] * 3, 3, 10, op_rij=3)))
         self.assertEqual(OZ.tekst(OZ.reeks_regel([], 0, 10, vrij=(2, 3))), "juist 2 van 3")  # geen punten: een examen
 
+    def test_reeks_regel_past_in_de_breedte(self):
+        """0.37.1: past het niet, dan valt eerst "vraag", dan "juist", dan "op rij" weg; de punten blijven."""
+        lang = OZ.reeks_regel([True] * 6, 6, 20, punten=60, op_rij=6)
+        self.assertEqual(OZ.tekst(lang), "✔✔✔✔✔✔◉○○○○○○○○○○○○○   vraag 7 van 20  ·  juist 6 van 6  ·  punten +60  ·  6 op rij")
+        for breed, rest in ((70, "juist 6 van 6  ·  punten +60  ·  6 op rij"), (50, "punten +60  ·  6 op rij"),
+                            (30, "punten +60")):
+            self.assertEqual(OZ.tekst(OZ.reeks_regel([True] * 6, 6, 20, punten=60, op_rij=6, breed=breed)),
+                             "✔✔✔✔✔✔◉○○○○○○○○○○○○○   " + rest)
+        self.assertEqual(OZ.tekst(OZ.reeks_regel([], 0, 10, vrij=(2, 3), breed=5)), "juist 2 van 3")  # vrij: blijft
+
     def test_elk_teken_met_een_symbool(self):
         """Juist en fout hebben ook een symbool (er is een kleurenblind thema)."""
         self.assertEqual({t for t, _ in OZ.bolletjes([True, False], 2, 4)}, {"✔", "✘", "◉", "○"})
