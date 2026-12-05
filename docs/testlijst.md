@@ -18,21 +18,21 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
   het programma sluiten.
 - [ ] **Wiskunde** toont 8 domeinen. Breuken en procenten heeft 10 onderwerpen: toets **0** kiest het tiende.
 - [ ] Loop met ↑↓ door de onderwerpen van Hoofdrekenen: onderaan staan alleen de toetsen van het gemarkeerde
-  onderwerp (bij Tafels: `[Enter] reeks  [V] vrij  [S] spiekbrief  [T] 60 s  [Z] 20 sommen  [Esc] terug`).
+  onderwerp (bij Tafels: `[Enter] reeks  [V] vrij  [S] leerstof  [T] 60 s  [Z] 20 sommen  [Esc] terug`).
 - [ ] V, S, T en Z werken ook als kleine letter; een letter die er niet bij hoort, doet niets; een klik op een
   knop onderaan doet hetzelfde als de toets. Na de oefening sta je terug op hetzelfde onderwerp.
 - [ ] Een klik op de broodkruimel bovenaan (bv. "Wiskunde") midden in een vraag vraagt eerst "Wil je stoppen?"; ← en
   Enter (Ja) brengt je naar dat menu. Na het nakijken gaat het meteen.
 - [ ] **Leerstof** (vroeger Spiekbrieven) toont meteen de 8 domeinen (geen "Welk vak?" meer), met wat erin staat. **Getallen** opent
-  meteen de spiekbrief; **Meten** vraagt eerst welke: Eenheden omzetten of Oppervlakte en formules.
+  meteen de leerstof; **Meten** vraagt eerst welke: Eenheden omzetten of Oppervlakte en formules.
 - [ ] **▶ Verder** start de vorige oefening. Was die af (een reeks tot het resultaat) en staan er herhaalvragen
   klaar, dan vraagt Verder eerst: [Eerst herhalen] [Verder], met Verder gekozen.
 
 ## 3. Eén oefening per domein (telkens: **Wiskunde › domein › onderwerp**, **V** = vrij oefenen, *Normaal*)
 - [ ] **De vaste werkwijze** (bv. Hoofdrekenen → Optellen en aftrekken): `Tab` gaat naar het klad, typ
   `47 + 100 = 147` en Enter (✔); een lege regel + Enter gaat terug naar het antwoord. **F1** drie keer: de aanpak, het
-  begin van het klad, hulp bij je klad ("Tip 1 van 3" …, bij de laatste: "Nog hulp nodig? Druk nog eens F1: je
-  spiekbrief."); een vierde keer: de **spiekbrief**, bij het kopje over compenseren. Esc: terug naar je vraag (je
+  begin van het klad, hulp bij je klad ("Tip 1 van 3" …, bij de laatste: "Nog hulp nodig? Druk nog eens F1: de
+  leerstof."); een vierde keer: de **leerstof**, bij het kopje over compenseren. Esc: terug naar je vraag (je
   antwoord en klad staan er nog); nog eens F1: weer tip 1. Een `?` in het klad
   (bv. `47 + 99 = ?`) is gewoon een vraag aan jezelf: geen tip en geen ✘.
   Typ een fout antwoord: een hulpje en een tweede kans. Nog eens fout: het antwoord en "Zo kan het:".
@@ -48,7 +48,7 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
 - [ ] **Getallen → Getallenlijn:** bij "Duid … aan" beweegt de pijl met ← →, `+` zoomt in, een klik zet de pijl.
 - [ ] **Cijferen → Optellen:** je typt van rechts naar links; F1 geeft hulp bij het vakje. Onthouden: typ het
   laatste cijfer, ↑, typ wat je onthoudt (de cursor blijft in die kolom), ↓: je staat er recht onder.
-  Nog eens F1 op hetzelfde vakje: de spiekbrief bij OPTELLEN; Esc = terug naar je som.
+  Nog eens F1 op hetzelfde vakje: de leerstof bij OPTELLEN; Esc = terug naar je som.
 - [ ] **Cijferen → Optellen, plaatswaarden:** druk `p`: boven de kolommen staat `TD  D  H  T  E` (bij kommagetallen
   ook `t h`), de kolommen worden iets breder en rechts staat "◂ je staat bij de E (eenheden)". Typ een cijfer: de
   T licht op. Bij de volgende vraag (en morgen) staan ze er nog; nog eens `p` = weg. Bij vermenigvuldigen met een
@@ -79,7 +79,7 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
 - [ ] **Meetkunde → Schatkaart:** bij "Zet een kruisje op …" verplaats je het kruisje met de pijltjes of een klik.
 - [ ] **Vraagstukken:** duid met ← → en spatie de getallen aan, kies met ↓ wat er gevraagd wordt, ga met Tab naar
   het klad en typ bv. `3 x 2,15 = 6,45` (✔ of ✘ ernaast). Druk F1: de belangrijke woorden lichten op. Na de
-  4 tips zegt de knop onderaan "spiekbrief": nog eens F1 opent "Een vraagstuk in 4 stappen".
+  4 tips zegt de knop onderaan "leerstof": nog eens F1 opent "Een vraagstuk in 4 stappen".
 - [ ] **Vraagstukken:** druk `a` en typ meteen een fout antwoord: je krijgt een hulpje en een tweede kans.
 - [ ] **Vraagstukken → Speurneus:** kies met ↑↓ de foute regel (of "Alles is juist!") en dan de reden (a, b of c).
 - [ ] **Vraagstukken** met tijd (bv. "Hoe laat komt de trein aan?"): typ in het klad `9.45 u + 35 min = 10.20 u`
@@ -99,7 +99,7 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
   Spatie = het volgende woord erbij, Enter = kiezen. Een juist zinsdeel wordt gemarkeerd als met een markeerstift (pv geel, o blauw, lv groen, mv roze), met de afkorting.
   Daarna het onderwerp, het lijdend voorwerp en het meewerkend voorwerp; is er geen, dan **N**.
 - [ ] Kies met opzet het eerste woord als pv: een uitleg en een tweede kans. **F1** twee keer = de twee tips, een
-  derde keer = de spiekbrief bij het kopje van de stap (Esc = terug naar de zin).
+  derde keer = de leerstof bij het kopje van de stap (Esc = terug naar de zin).
 - [ ] **Tab** = vrij kleuren met P, O, L, M (Backspace = wissen), Enter = nakijken. Tab = terug naar de stappen.
 - [ ] **Makkelijk:** eerst de zin verdelen (←→ naar een plek tussen twee woorden, Spatie = een |, Enter).
   **Moeilijk:** meteen vrij kleuren, ook G (wwg), N (nwg) en B (bwb).
@@ -112,7 +112,7 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
   niet maakt ("De kinderen van de buren spelen buiten.", "Vertelt opa jullie een verhaal?").
 - [ ] Zijn de zinnen goed Nederlands? Klopt de ontleding met wat op school geleerd wordt (de afkortingen, de vraag
   "wie of wat + pv + o?")? Schrijf de zin op als iets niet klopt.
-- [ ] **Leerstof** vraagt eerst welk vak; **Taal** opent meteen de spiekbrief Zinsontleding.
+- [ ] **Leerstof** vraagt eerst welk vak; **Taal** opent meteen de leerstof Zinsontleding.
 - [ ] Het rapport van de ouder toont Taal › Zinsontleding; Herhalen › Gemengd oefenen toont het kopje TAAL.
 
 ## 3c. Taal › Werkwoordspelling (nieuw, 0.26.0)
@@ -126,11 +126,11 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
   **Moeilijk:** altijd meteen typen, ook leefde, reisde, praatte, antwoordde.
 - [ ] **Tegenwoordige tijd › Normaal:** een zin met "jij" achter het werkwoord ("___ jij snel moe? (worden)"): kies
   bij stap 3 met opzet "de stam + t": "Kijk waar ‘jij’ staat: voor of achter het werkwoord?".
-- [ ] **F1** twee keer = de twee tips van de stap, een derde keer = de spiekbrief (Esc = terug naar de zin).
-  **S** in het menu en **Leerstof › Taal › Werkwoordspelling** tonen de twee spiekbrieven.
+- [ ] **F1** twee keer = de twee tips van de stap, een derde keer = de leerstof (Esc = terug naar de zin).
+  **S** in het menu en **Leerstof › Taal › Werkwoordspelling** tonen de leerstof van de twee onderwerpen.
 - [ ] **Verleden tijd: sterke werkwoorden** (0.26.1): "Gisteren ___ Noor in het park. (lopen)". Typ `loopte`: "‘lopen’
   is een sterk werkwoord: in de verleden tijd verandert de klank." F1 twee keer: een stukje van het rijtje. De
-  spiekbrief (S) toont alle rijtjes.
+  leerstof (S) toont alle rijtjes.
 - [ ] **Voltooid deelwoord** (0.26.1): "Noor heeft gisteren in het park ___. (fietsen)": de stam, "Zit de s in
   't kofschip?", dan `gefietst`. Typ met opzet `gefietsd` (d of t) en bij vertellen `geverteld` (ge- te veel).
   Een sterk werkwoord (lopen) typ je meteen.
@@ -216,7 +216,7 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
   bent terug in het menu. Probeer ook Maten (tabel), een vraagstuk en Tafels met T (60 seconden: de klok staat stil
   zolang het kader openstaat). Na het nakijken stopt Esc meteen.
 - [ ] **De broodkruimel midden in een vraag** (klik bv. op "Wiskunde" bovenaan): hetzelfde kader. Nee: alles staat er
-  nog. Ook in de spiekbrief die je met F1 vanuit een vraag opende (Esc daar = gewoon terug naar de vraag). Bij 60
+  nog. Ook in de leerstof die je met F1 vanuit een vraag opende (Esc daar = gewoon terug naar de vraag). Bij 60
   seconden: na Ja eerst de uitslag, dan het menu.
 - [ ] **Esc** gaat overal een stap terug. In het hoofdmenu: naar het titelscherm; daar sluit Esc het programma met
   "Tot de volgende keer".

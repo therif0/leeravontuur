@@ -237,8 +237,8 @@ class TestNavigatie(TestModiStarten):
         self.assertIn("Welk vak?", beeld)
         self.assertIn("2. Taal", beeld)
         beeld = self.speel([OK, OK, spiek, "2"])[-1]
-        self.assertIn("Welke spiekbrief?", beeld)
-        self.assertIn(" spiekbrieven: Tegenwoordige tijd", beeld)
+        self.assertIn("Welke leerstof?", beeld)
+        self.assertIn("leerstof: Tegenwoordige tijd", beeld)
         beeld = self.speel([OK, OK, spiek, "2", "1"])[-1]
         self.assertIn("Zinsontleding: zo vind je de zinsdelen", beeld)
         self.assertEqual(self.app.s.kruimel[-2:], ["Taal", "Zinsontleding"])
@@ -246,9 +246,9 @@ class TestNavigatie(TestModiStarten):
         self.assertIn("Verleden tijd van zwakke werkwoorden: 't kofschip", beeld)
         spiek = [spiek, "1"]
         beeld = self.speel([OK, OK, *spiek])[-1]
-        self.assertIn("Welke spiekbrief?", beeld)
+        self.assertIn("Welke leerstof?", beeld)
         self.assertIn("1. Getallen", beeld)
-        self.assertIn("2 spiekbrieven: Breuken, Procenten", beeld)
+        self.assertIn("leerstof: Breuken, Procenten", beeld)
         getallen = next(i for i, d in enumerate(CU.VAKKEN[0].domeinen, 1) if d.id == "wiskunde.getallen")
         beeld = self.speel([OK, OK, *spiek, str(getallen)])[-1]
         self.assertIn("PLAATSWAARDE", beeld)

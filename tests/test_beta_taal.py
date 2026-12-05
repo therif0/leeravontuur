@@ -57,7 +57,7 @@ class TestZinsdelenInVakken(Basis):
         scherm, _ = self.speel_zin(OMA, [R, OK])
         begin = next(b for b in scherm.beelden if "╭─┤ Stappen ├" in b)
         for tekst in ("Stap 1 van 4: Zoek de persoonsvorm (pv).", "▸ 1  pv", "┤ Tab vrij ├", "╭─┤ Tip ├",
-                      "F1 = tip 1 van 2, daarna de spiekbrief.", "▸ DE PERSOONSVORM (pv)", "┤ Maatje ├",
+                      "F1 = tip 1 van 2, daarna de leerstof.", "▸ DE PERSOONSVORM (pv)", "┤ Maatje ├",
                       "Morgen  geeft  oma"):
             self.assertIn(tekst, begin)
         beeld = self.laatste(scherm, "Stap 2 van 4")
@@ -74,9 +74,9 @@ class TestZinsdelenInVakken(Basis):
         scherm, _ = self.speel_zin(OMA, [F1, F1, F1])
         self.assertIn("Maak er een vraag van", self.laatste(scherm, "┤ Tip 1 van 2 ├"))
         tip2 = self.laatste(scherm, "┤ Tip 2 van 2 ├")
-        self.assertIn("┤ F1 spiekbrief ├", tip2)
-        self.assertIn("Nog eens F1: je", " ".join(tip2.split()))
-        self.assertTrue(self.ergens(scherm, "› Spiekbrief"))  # F1 na de laatste tip: de hele spiekbrief
+        self.assertIn("┤ F1 leerstof ├", tip2)
+        self.assertIn("Nog eens F1: de", " ".join(tip2.split()))
+        self.assertTrue(self.ergens(scherm, "› Leerstof"))  # F1 na de laatste tip: de hele spiekbrief
 
     def test_na_het_nakijken_de_ontleding_en_de_uitleg(self):
         scherm, _ = self.speel_zin(OMA, [OK, OK, *OMA_JUIST[2:]])
@@ -114,7 +114,7 @@ class TestZinsdelenInVakken(Basis):
             scherm, app = self.speel_zin(OMA, [OK, *OMA_JUIST[2:]])
         beeld = self.laatste(scherm, "Je antwoord is bewaard.")
         beeld = "\n".join(beeld.splitlines()[2:])  # de kop (de reeks) hoort niet bij de zin
-        for tekst in ("✔", "✘", "Zo ontleed", "Wat ging er mis?", "[F1]", "┤ Spiekbrief ├"):
+        for tekst in ("✔", "✘", "Zo ontleed", "Wat ging er mis?", "[F1]", "┤ Leerstof ├"):
             self.assertNotIn(tekst, beeld)
         self.assertIn("· 1  pv", beeld)
         self.assertEqual(len(app.opslag.antwoorden(app.kind.id)), 1)
