@@ -25,15 +25,14 @@ F3 = curses.KEY_F3
 
 
 class MetBeta:
+    """LEERAVONTUUR_BETA tijdens de test: "1" = de nieuwe schermen, None = de oude schermen ("0"), "" = de keuze van
+    het kind (Instellingen.nieuwe_schermen, standaard aan)."""
     def __init__(self, waarde):
-        self.waarde = waarde
+        self.waarde = "0" if waarde is None else waarde
 
     def __enter__(self):
         self.oud = os.environ.get("LEERAVONTUUR_BETA")
-        if self.waarde is None:
-            os.environ.pop("LEERAVONTUUR_BETA", None)
-        else:
-            os.environ["LEERAVONTUUR_BETA"] = self.waarde
+        os.environ["LEERAVONTUUR_BETA"] = self.waarde
 
     def __exit__(self, *_):
         if self.oud is None:

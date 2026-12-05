@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.37.0 — De nieuwe schermen staan aan
+- **De oefeningen staan nu voor elk kind in vakken** (de nieuwe schermen): rekenen (Getallen, Hoofdrekenen, Cijferen,
+  Breuken en procenten, Meten, Tijd/geld/snelheid, Meetkunde, Eenheden omzetten), Vraagstukken, Zinsontleding en
+  Werkwoordspelling. Je hoeft niets in te stellen.
+- **De ouder kan ze per kind uitzetten:** Ouders › Kinderen › kind › Weergave › **Nieuwe schermen** (aan / uit).
+  Uit = de oude schermen, zoals vroeger. Het kind kan dit zelf niet veranderen. Wat er bewaard is, verandert niet.
+- Nog in de oude stijl (dat komt later): de menu's, de leerstof, Gemengd oefenen, Herhalen, Snelrekenen en het
+  einde van een reeks.
+- Voor wie test: `LEERAVONTUUR_BETA=1` geeft altijd de nieuwe schermen, `LEERAVONTUUR_BETA=0` altijd de oude.
+
 ## 0.36.0 — Nieuwe schermen (bèta): Werkwoordspelling in vakken
 - **Zonder `LEERAVONTUUR_BETA=1` verandert er niets** aan wat je ziet.
 - Met de bèta staat **Taal › Werkwoordspelling** in vakken, zoals Zinsdelen: alle vijf de onderwerpen (tegenwoordige

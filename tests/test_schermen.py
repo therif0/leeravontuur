@@ -5,6 +5,10 @@ import os
 import tempfile
 import unittest
 
+# De tests van de oude schermen: zonder LEERAVONTUUR_BETA de oude schermen (de nieuwe staan standaard aan, 0.37.0).
+# De nieuwe schermen testen met MetBeta("1") (tests/test_beta.py), de schakelaar met MetBeta("") (test_nieuwe_schermen).
+os.environ.setdefault("LEERAVONTUUR_BETA", "0")
+
 from leeravontuur.kern.instellingen import Instellingen
 from leeravontuur.kern.opslag import Opslag
 from leeravontuur.terminal import curriculum as CU

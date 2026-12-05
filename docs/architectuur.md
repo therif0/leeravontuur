@@ -238,8 +238,13 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 
 
 ## Schermen met vakken (schermen 1.0, in opbouw: werk/schermen.md)
-- Nog achter de schakelaar `LEERAVONTUUR_BETA=1` (`terminal/beta.py`: de domeinen van `DOMEINEN`, en Eenheden
-  omzetten via `schermen/eenheden.maten_klasse`); zonder is alles zoals vroeger.
+- De schakelaar (fase 7b, 0.37.0): `beta.aan(app)` kiest de nieuwe schermen voor de domeinen van `DOMEINEN`
+  (`oefenaar_klasse(domein, app)`) en Eenheden omzetten (`schermen/eenheden.maten_klasse(app)`).
+  `LEERAVONTUUR_BETA=1` = altijd nieuw, `=0` = altijd oud; anders `Instellingen.nieuwe_schermen` van het kind van nu
+  (standaard **aan**; de ouder zet het om bij Weergave). Bewaard in de JSON van de instellingen: geen migratie, een
+  kind van vroeger krijgt de standaard. Beide wegen blijven tot fase 8 (één codepad). De tests van de oude schermen
+  draaien met `LEERAVONTUUR_BETA=0` (`tests/test_schermen.py` zet dat als het niet gezet is); `MetBeta("1")` test
+  de nieuwe, `MetBeta("")` de keuze van het kind (`tests/test_nieuwe_schermen.py`).
 - Een vraagstuk (Oplossen, `v.invoer == "vraagstuk"`): `BetaOefenaar._stel_vraagstuk` (mengklasse
   `terminal/beta_vraagstuk.VraagstukVakken`). Het object (`vraagstuk.VraagstukInvoer`) krijgt `vakken = True`: Tab =
   het klad en terug (`van`), ↑↓ = een andere stap (`toets_vakken`), Shift-Tab niets; zonder `vakken` alles zoals
