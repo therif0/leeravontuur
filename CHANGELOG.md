@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.37.1 — Herhalen en Gemengd oefenen ook in vakken
+- **Herhalen** (je herhaalvragen) en **Gemengd oefenen** tonen de vragen nu ook in vakken, zoals de gewone
+  oefeningen. Zo wisselt het scherm niet meer van stijl als je na een oefening gaat herhalen.
+- In Gemengd oefenen staat het thema van elke vraag in de rand van het vak Vraag (bv. "Hoofdrekenen · Tafels").
+- Staan de nieuwe schermen uit (Ouders › Kinderen › kind › Weergave), dan is ook Herhalen en Gemengd oefenen zoals
+  vroeger. Wat er bewaard wordt, is hetzelfde.
+
 ## 0.37.0 — De nieuwe schermen staan aan
 - **De oefeningen staan nu voor elk kind in vakken** (de nieuwe schermen): rekenen (Getallen, Hoofdrekenen, Cijferen,
   Breuken en procenten, Meten, Tijd/geld/snelheid, Meetkunde, Eenheden omzetten), Vraagstukken, Zinsontleding en

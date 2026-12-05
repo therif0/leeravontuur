@@ -245,6 +245,10 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   kind van vroeger krijgt de standaard. Beide wegen blijven tot fase 8 (één codepad). De tests van de oude schermen
   draaien met `LEERAVONTUUR_BETA=0` (`tests/test_schermen.py` zet dat als het niet gezet is); `MetBeta("1")` test
   de nieuwe, `MetBeta("")` de keuze van het kind (`tests/test_nieuwe_schermen.py`).
+  Herhalen en Gemengd oefenen (0.37.1) kiezen met `beta.oefenaar_voor(app)` (alle domeinen: `BetaOefenaar` kan elke
+  soort vraag aan); Herhalen van Eenheden omzetten via `maten_klasse(app)`. Met `soorten` (Gemengd) zet
+  `BetaOefenaar.speel` `toon_soort`: dan staat "thema · onderwerp" rechts in de rand van Vraag (`vraag_titel`, als
+  het past), want de broodkruimel is voor elke vraag dezelfde.
 - Een vraagstuk (Oplossen, `v.invoer == "vraagstuk"`): `BetaOefenaar._stel_vraagstuk` (mengklasse
   `terminal/beta_vraagstuk.VraagstukVakken`). Het object (`vraagstuk.VraagstukInvoer`) krijgt `vakken = True`: Tab =
   het klad en terug (`van`), ↑↓ = een andere stap (`toets_vakken`), Shift-Tab niets; zonder `vakken` alles zoals
