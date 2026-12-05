@@ -92,3 +92,83 @@ class TestDeKeuze(OuderBasis):
                         *[ESC] * 6], opslag=o)
         ander, test = (o.instellingen_van(k.id) for k in o.kinderen())
         self.assertEqual((ander.nieuwe_schermen, test.nieuwe_schermen), (False, True))
+
+
+class TestHerhalenEnGemengd(OuderBasis):
+    """0.37.1: Herhalen en Gemengd oefenen gebruiken ook de nieuwe schermen (beta.oefenaar_voor), met dezelfde
+    bewaarde antwoorden als de oude schermen."""
+
+    VELDEN = ("vaardigheid", "vraag", "gegeven", "juist", "diagnose", "hulp", "extra", "verwacht", "modus")
+
+    def bewaard(self, o):
+        kind = o.kinderen()[0]
+        return ([{k: r[k] for k in self.VELDEN} for r in o.antwoorden(kind.id)],
+                sorted((i["onderwerp"], i["bak"]) for i in o.herhaalbak(kind.id)))
+
+    def herhalen(self, aan):
+        from datetime import datetime, timedelta
+        from decimal import Decimal
+        from unittest import mock
+        import random
+        from leeravontuur.kern import herhaling, klok
+        from leeravontuur.kern.wiskunde import eenheden as E
+        try:
+            from .test_schermen import hm
+        except ImportError:
+            from test_schermen import hm
+        o = self.met_wachtwoord(("Test", "5"))
+        kind = o.kinderen()[0]
+        klok.zet(datetime.now().astimezone() - timedelta(days=1))
+        herhaling.fout(o, kind.id, E.OMZETTEN.id, "km>m", {"van": "km", "naar": "m", "tabel": False})
+        herhaling.fout(o, kind.id, "wiskunde.hoofdrekenen.tafels", "tafel 7", {"tafel": 7, "onderwerp": "tafel 7"})
+        klok.zet(None)
+        vast = E.Omzetting(E.LENGTE, "km", "m", Decimal(2))
+        random.seed(3)
+        with MetBeta(aan), mock.patch.object(E, "maak_herhaling", return_value=vast):
+            # een lege Enter telt niet ("Typ eerst je antwoord."): zo komt 630 zeker bij de tafelvraag (7 × 90)
+            scherm, _ = self.speel([OK, OK, hm("Herhalen"), "1", *"2000", OK, OK, OK, OK, *"630", OK, OK, OK, OK,
+                                    ESC, ESC, ESC], opslag=o)
+        self.assertFalse(self.ergens(scherm, "Oei, er ging iets mis"))
+        return scherm, self.bewaard(o)
+
+    def test_herhalen(self):
+        nieuw_scherm, nieuw = self.herhalen("")
+        self.assertTrue(self.ergens(nieuw_scherm, VAK))
+        self.assertTrue(self.ergens(nieuw_scherm, "Je herhaalde 2 vragen"))
+        self.tearDown()
+        self.setUp()
+        oud_scherm, oud = self.herhalen(None)
+        self.assertFalse(self.ergens(oud_scherm, VAK))
+        self.assertEqual(len(nieuw[0]), 2)
+        self.assertEqual(nieuw, oud)
+
+    def gemengd(self, aan):
+        from unittest import mock
+        from leeravontuur.kern import reeks
+        try:
+            from . import test_gemengd as TG
+        except ImportError:
+            import test_gemengd as TG
+        b = TG.Basis()
+        b.opslag, b.met_wachtwoord = self.opslag, self.met_wachtwoord
+        o = b.met_oefeningen()
+        keuze = [(TG.HOOFDREKENEN, TG.TAFELS), (TG.METEN, TG.MATEN), (TG.HOOFDREKENEN, TG.TAFELS)]
+        plan = b.vast_plan(o, keuze)
+        a, m, _ = (TG.antwoord(rv) for rv in plan.vragen)
+        with MetBeta(aan), mock.patch.object(reeks, "gemengd_plan", return_value=plan):
+            scherm, _ = self.speel([*TG.NAAR_GEMENGD, OK, *a, OK, OK, *m, OK, OK, *"0", OK, *"0", OK, OK,
+                                    ESC, ESC, ESC], opslag=o)
+        self.assertFalse(self.ergens(scherm, "Oei, er ging iets mis"))
+        return scherm, self.bewaard(o)
+
+    def test_gemengd_oefenen(self):
+        nieuw_scherm, nieuw = self.gemengd("")
+        self.assertTrue(self.ergens(nieuw_scherm, VAK))
+        self.assertTrue(self.ergens(nieuw_scherm, "┤ Hoofdrekenen · Tafels ├"))  # het thema in de rand van Vraag
+        self.assertTrue(self.ergens(nieuw_scherm, "Per thema: Hoofdrekenen 1/2 · Meten 1/1"))
+        self.tearDown()
+        self.setUp()
+        oud_scherm, oud = self.gemengd(None)
+        self.assertFalse(self.ergens(oud_scherm, VAK))
+        self.assertGreaterEqual(len([r for r in nieuw[0] if r["modus"] == "gemengd"]), 3)
+        self.assertEqual(nieuw, oud)

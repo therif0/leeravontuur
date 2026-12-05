@@ -16,8 +16,7 @@ from .scherm import ENTER, ESC, Scherm, TerugNaar, Vergrendeld
 from ..kern.wiskunde.eenheden import OMZETTEN
 from . import curriculum as CU
 from . import navigatie
-from .beta import oefenaar_klasse
-from .oefenaar import Oefenaar
+from .beta import oefenaar_klasse, oefenaar_voor
 from .schermen import eenheden as EH
 from .schermen.kinderen import kies_kind
 from .venster import Klokvenster
@@ -453,7 +452,7 @@ class App:
             r, gestopt = EH.herhalen(self, kr, eenheden)
             res += r
         if andere and not gestopt:
-            r, _ = Oefenaar(self, kr, [], "Herhalen").herhalen(kr, andere, catalogus.ONDERWERPEN)
+            r, _ = oefenaar_voor(self)(self, kr, [], "Herhalen").herhalen(kr, andere, catalogus.ONDERWERPEN)
             res += r
         items = eenheden + andere
         if not res:

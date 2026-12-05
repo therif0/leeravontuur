@@ -152,7 +152,7 @@ def maten_oefenaar(app, kr):
 
 def herhalen(app, kr, items):
     """Vragen uit de herhaalbak (met nieuwe getallen), op het eigen leerjaar van het kind; altijd als gewone vraag."""
-    return MatenOefenaar(app, kr).herhalen(kr, items, {E.OMZETTEN.id: E.Maten()}, soort="Herhalen · eenheden")
+    return maten_klasse(app)(app, kr).herhalen(kr, items, {E.OMZETTEN.id: E.Maten()}, soort="Herhalen · eenheden")
 
 
 def spiekbrief(app, kr):

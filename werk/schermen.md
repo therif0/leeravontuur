@@ -333,6 +333,9 @@ niet netjes op te lossen is, en bij elke **schets** (★).
      Weergave, alleen per kind, alleen de ouder. Geen migratie. `LEERAVONTUUR_BETA=0` zet alles terug op de oude
      schermen. Fase 7 (de menu's, de leerstof, Gemengd, Herhalen, Snelrekenen, het einde van een reeks) blijft in de
      oude stijl tot later.
+   - **0.37.1 (branch `herhalen-gemengd-vakken`):** de vragen van Herhalen en Gemengd oefenen in vakken (de vader,
+     5/12), met dezelfde bewaarde antwoorden als het oude scherm; in Gemengd het thema in de rand van Vraag. De
+     afvinklijst van Gemengd blijft fase 7.
 8. **Beta → iedereen:**
    - **Pas als de vader zijn zoon een tijd op de nieuwe schermen liet oefenen en akkoord geeft**: de schakelaar
      (`nieuwe_schermen` en `LEERAVONTUUR_BETA`) en de oude weg verdwijnen (één codepad).

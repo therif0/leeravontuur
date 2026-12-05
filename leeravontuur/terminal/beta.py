@@ -81,6 +81,12 @@ def oefenaar_klasse(domein, app=None):
     return BetaOefenaar if domein in DOMEINEN and aan(app) else Oefenaar
 
 
+def oefenaar_voor(app):
+    """De Oefenaar voor vragen uit verschillende domeinen (Herhalen, Gemengd oefenen, 0.37.1): de nieuwe schermen als
+    ze aan staan (aan). BetaOefenaar kan elke soort vraag aan (wat geen vakken heeft, tekent de gewone Oefenaar)."""
+    return BetaOefenaar if aan(app) else Oefenaar
+
+
 def ruim(tekst):
     """De vraag met meer lucht rond + − × : = (ze moet opvallen; groter kan niet in een terminal)."""
     return re.sub(r" ?([+−×:=]) ?", r"  \1  ", tekst).strip()
@@ -101,6 +107,12 @@ def hint_regels(tekst, breed):
 
 
 class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
+    toon_soort = False  # Gemengd oefenen: per vraag het thema en het onderwerp in de rand van Vraag (vraag_titel)
+
+    def speel(self, *args, soorten=None, **kwargs):
+        self.toon_soort = bool(soorten)
+        return super().speel(*args, soorten=soorten, **kwargs)
+
     def _stel_vraag(self, kr, o, v, soort, ses, nr, resultaten, vrij):
         if v.invoer in ("vraagstuk", "speur", "keuze", "zinsdelen", "werkwoord"):  # vraagstukken (5), Taal (6)
             return self._stel_vraagstuk(kr, o, v, soort, ses, nr, resultaten, vrij)
@@ -289,6 +301,8 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
         titel = (f"Vrij oefenen: {self.vrij_goed + bool(goed)} van {self.vrij_aantal + (goed is not None)} juist"
                  if vrij else f"Vraag {nr + 1} van {self.totaal}")
         niveau = soort.split(" · ")[-1]  # het onderwerp staat al in de broodkruimel
+        if self.toon_soort and len(soort) + len(titel) + 14 <= links.w:
+            niveau = soort  # Gemengd oefenen: dezelfde broodkruimel voor elke vraag, dus het thema · het onderwerp
         if len(niveau) + len(titel) + 14 > links.w:
             niveau = niveau.split(" (")[0]
         return titel, niveau
@@ -786,11 +800,7 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
                 vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, False, spiek and not rustig)
             else:  # een examen, Rustig zonder tip, of niets uit te leggen: de vraag krijgt de vrije plaats
                 vraag_r = links
-        titel = (f"Vrij oefenen: {self.vrij_goed + bool(t.goed)} van {self.vrij_aantal + (t.goed is not None)} juist"
-                 if vrij else f"Vraag {nr + 1} van {self.totaal}")
-        niveau = soort.split(" · ")[-1]  # het onderwerp staat al in de broodkruimel
-        if len(niveau) + len(titel) + 14 > links.w:
-            niveau = niveau.split(" (")[0]
+        titel, niveau = self.vraag_titel(links, soort, nr, vrij, t.goed)
         vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau,
                   "F3 alles" if rustig else "F3 rustig", RUSTIG)
         if tip_r and bezig:
