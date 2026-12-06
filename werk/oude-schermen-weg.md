@@ -6,8 +6,8 @@ op de nieuwe schermen") vervalt: de vader beslist nu.
 
 ## Hervatten (na een compact: lees eerst dit)
 - Het plan = dit bestand. Vink af wat klaar is; de huidige fase staat bij **Nu**.
-- **Nu:** fase B klaar (0.39.0, branch `oude-schermen-b`, op A). **Stoppunt:** de vader test met de zoon; daarna
-  C en D in één keer (branches `oude-schermen-c`, `-d`, gestapeld).
+- **Nu:** fase C (0.39.1, branch `oude-schermen-c` vanaf main; B is samengevoegd, de vader testte, 6/12). Dan D
+  (gestapeld), dan de audit `werk/consistentie.md` en stoppen.
 - Werkwijze: per fase een branch vanaf `main` (of gestapeld als de vader meer fasen tegelijk goedkeurt), een PR,
   bewijs, dan stoppen. Bevindingen buiten de opdracht = een GitHub-issue.
 - Snel meten: `LEERAVONTUUR_BETA=1 python3 -m unittest discover -s tests` (de suite op de nieuwe schermen) en
@@ -67,6 +67,11 @@ een eerste fout viel op 80 × 24 na 2 regels weg; nu tot 4 regels).
 - De dubbele tip-code van zinsdelen/werkwoord samen (`werk/opruimen.md`, punt 1 en 2), als ze er dan nog is.
 - Documenten: `docs/architectuur.md`, de structuurkaart (`leeravontuur structuur/`), CLAUDE.md,
   `werk/schermen.md` (fase 8 ✔), `docs/testlijst.md`.
+- **Compact-regel** (de vader, 6/12): in CLAUDE.md één regel die naar het actieve werkbestand wijst (Status: in
+  aanbouw, het blok "Hervatten" en de regel "Nu"); in `werk/README.md` het vaste blok Hervatten als sjabloon (Nu,
+  Wacht op de vader, Bewijs, Valkuilen).
+- Daarna: de audit `werk/consistentie.md` (taak van de vader, 6/12: inventaris, fasen, vragen; stoppen, bouwen pas na
+  "actie").
 
 Daarna (apart, als issue of eigen werkbestand): #85, #86 (kleine dingen op de nieuwe schermen), fase 7.
 
