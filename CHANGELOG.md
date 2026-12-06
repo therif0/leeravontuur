@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.40.0 — Schermen 1.0: elke oefening in vakken
+- **Voor het kind verandert er niets** tegenover 0.39.1: dit is de afronding van schermen 1.0. Elke oefening (rekenen,
+  Cijferen, Eenheden, Vraagstukken, Zinsdelen, Werkwoordspelling, Herhalen, Gemengd oefenen) staat in vakken en
+  gebruikt nu één en dezelfde code. Nagekeken op 30 000 beelden: alles ziet er precies hetzelfde uit.
+- **Testlijst:** een nieuwe regel om de vakken, Rustig (F3) en een groter venster na te kijken.
+- Samen met 0.38.0, 0.39.0 en 0.39.1 (hieronder): de oude schermen zijn weg, ook de keuze in Ouders › Weergave.
+
 ## 0.39.1 — De oude schermen weg uit de code
 - **Voor het kind verandert er niets.** De code van de oude schermen (die sinds 0.39.0 nooit meer liep) is weg:
   742 regels minder in het programma. Elk scherm ziet er precies hetzelfde uit (nagekeken op 30 000 beelden).

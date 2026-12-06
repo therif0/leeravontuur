@@ -100,7 +100,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   Tegenwoordige tijd (ik werk, hij wordt, word jij?), de verleden tijd van zwakke werkwoorden met 't kofschip en
   van sterke werkwoorden (de rijtjes: lopen – liep – gelopen), het voltooid deelwoord (gewerkt, gespeeld,
   gelopen), en een zin van de tegenwoordige naar de verleden tijd zetten.
-- **Nieuwe schermen (0.27–0.39, sinds 0.39 voor iedereen en altijd; ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
+- **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken en procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er
   plaats is. Na een fout staan jouw klad en "Zo kan het" naast elkaar. **F3 = Rustig:** alleen de vraag en het klad.

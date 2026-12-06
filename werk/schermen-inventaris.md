@@ -38,7 +38,7 @@ Elke regel is afvinkbaar (`[ ]` → `[x]` als het gebouwd én in tmux bekeken is
       `breedte()`/`hoogte()`.
 - [x] `beta.KORTER` en het wegfilteren van "deel → maal …" in `InVak.put`: tekst die in een rand hoort, moet het
       object als gegeven teruggeven, niet als getekende tekst.
-- [ ] `BetaOefenaar` overschrijft een stuk van `Oefenaar._stel_vraag`: straks is er één Oefenaar (gouden regel 3).
+- [x] `BetaOefenaar` overschrijft een stuk van `Oefenaar._stel_vraag`: straks is er één Oefenaar (gouden regel 3). ✔ 0.40.0
 - [x] De rollen `b_vraag`, `b_band`, `b_cursor` (in alle 5 thema's van `thema.py`): straks gewone rollen
       (bv. `vraag`, `band`), ook in de schermkleuren die het kind in de winkel koopt (vraag 19).
 - [x] De vaste getallen bovenaan `beta.py` (`RECHTS`, `MAATJE_H`, `TIP_H`, `KLAD_MIN/MAX`, `SPIEK_MIN`,

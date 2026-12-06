@@ -5,13 +5,14 @@ weer slank". Dit is fase 8 van `werk/schermen.md` ("Beta → iedereen"); de voor
 op de nieuwe schermen") vervalt: de vader beslist nu.
 
 ## Hervatten (na een compact: lees eerst dit)
-- Het plan = dit bestand. Vink af wat klaar is; de huidige fase staat bij **Nu**.
-- **Nu:** fase C klaar (0.39.1, `oude-schermen-c`); fase D (0.40.0, `oude-schermen-d`, op C). Dan de audit
+- **Nu:** fase D klaar (0.40.0, `oude-schermen-d`, gestapeld op C = therif0/leeravontuur#92). Dan de audit
   `werk/consistentie.md` en stoppen.
-- Werkwijze: per fase een branch vanaf `main` (of gestapeld als de vader meer fasen tegelijk goedkeurt), een PR,
-  bewijs, dan stoppen. Bevindingen buiten de opdracht = een GitHub-issue.
-- Snel meten: `LEERAVONTUUR_BETA=1 python3 -m unittest discover -s tests` (de suite op de nieuwe schermen) en
-  `wc -l leeravontuur/terminal/*.py leeravontuur/terminal/schermen/*.py | tail -1`.
+- **Wacht op de vader:** samenvoegen van C en D (daarna de tag `v0.40.0` en de release); "actie" voor de audit.
+- **Bewijs:** de volledige suite, de lange aapjestest (`LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=20
+  LEERAVONTUUR_AAP_RONDES=3`, `-p test_stabiliteit.py`), de Gemengd-aapjestest (`-p test_gemengd.py -k aapjes`) en de
+  beelden vergeleken met de vorige fase (NepScherm, vaste seed, 80×24 en 120×40).
+- **Valkuilen:** tests roepen oude methodes rechtstreeks aan (meet met `trace` vanuit `App.start`, niet alleen over
+  de suite); tijdelijke paden en de versie in de beelden gelijkmaken voor het vergelijken.
 
 ## Inventaris (6/12, main fb0f096)
 **De schakelaar** (kiest oud of nieuw):
@@ -29,7 +30,7 @@ op de nieuwe schermen") vervalt: de vader beslist nu.
 - [x] de eigen `teken`-code van de invoer-objecten: weg in `vraagstuk.py` (−200), `werkwoord.py` (−80),
   `zinsdelen.py` (−46). De rest van die bestanden loopt nog: de nieuwe schermen gebruiken de objecten (toetsen,
   `vak_regels`, `teken_controle` …). `tabel.py` en `rooster.py`: hun `teken` is ook het nieuwe scherm (blijft).
-- [ ] `MatenOefenaar`: geen oud scherm meer, wel de basis van `BetaMatenOefenaar` → samen in fase D
+- [x] `MatenOefenaar`: `BetaMatenOefenaar` weg, `MatenOefenaar` is een gewone Oefenaar (fase D)
 
 **Tests:** 736 tests; op de nieuwe schermen falen er **33** (`LEERAVONTUUR_BETA=1`): test_schermen 18 (Werkwijze,
 Vraagstuk, Reeks), test_taal_werkwoorden 10, test_taal_scherm 3, test_grootheden 1, test_cijferen 1. Ze kijken naar
@@ -63,7 +64,9 @@ een eerste fout viel op 80 × 24 na 2 regels weg; nu tot 4 regels).
 - Ook: de vergelijkingstests oud ↔ nieuw (vervangen door de tests van fase A).
 - Bewijs: het aantal regels vóór/na in de PR; de aapjestest (lang) groen.
 
-**D · 0.40.0 — Eén Oefenaar, nette namen.** Opruimen zonder gedrag te veranderen.
+**D · 0.40.0 — Eén Oefenaar, nette namen.** ✔ Opruimen zonder gedrag te veranderen (beelden: 0 verschillen).
+Gekozen: `beta.py` → `oefenscherm.py` (mengklasse `OefenScherm`), de vaste waarden in `werkwijze.py` (anders een
+kring van imports); de tip-code van zinsdelen/werkwoord was al samen (`stappenhulp.py`).
 - `BetaOefenaar` in `Oefenaar` (geen "beta" meer in de code): `beta.py` → in `oefenaar.py` of `oefenscherm.py`,
   `beta_taal.py` → `taalvakken.py`, `beta_vraagstuk.py` → `vraagstukvakken.py` (keuze in de PR).
 - De dubbele tip-code van zinsdelen/werkwoord samen (`werk/opruimen.md`, punt 1 en 2), als ze er dan nog is.

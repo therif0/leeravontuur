@@ -71,9 +71,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   getrapte tips (`Onderwerp.tips`), na de laatste tip de spiekbrief bij het kopje van de vraag
   (`Onderwerp.spiek_kop`/`kop_op_spiekbrief`; een test kijkt na dat elk kopje bestaat; Esc = terug naar de vraag),
   daarna weer tip 1; fout = één tweede kans (niet bij janee/vergelijk/keuze en objecten met een
-  eigen stappenlogica: `GEEN_TWEEDE_KANS` in `terminal/oefenaar.py`, voor een invoer-object het attribuut
+  eigen stappenlogica: `GEEN_TWEEDE_KANS` in `terminal/werkwijze.py`, voor een invoer-object het attribuut
   `geen_tweede_kans = True`), daarna "Zo kan het:" in klad-regels, met het
-  eigen klad ernaast (`Kladblad.teken_kader`: ✔ ✘ en ! waar `analyseer` een denkfout ziet). Het klad
+  eigen klad ernaast (de klad-kolom, `OefenScherm.teken_klad`: ✔ ✘ en ! waar `analyseer` een denkfout ziet). Het klad
   is één onderdeel voor alles: `terminal/kladblad.py` (ook in het vraagstuk). **Elk nieuw rekenonderwerp** zet
   `klad = "ja"` (of `"verplicht"`, met `klad_klaar`) en geeft `oplossing(v)` in klad-regels (`kern/klad.stap`,
   `oplossing_van`, `fout_pad`); `tests/test_werkwijze.py` kijkt na dat elke regel klopt en op het antwoord eindigt.
@@ -98,7 +98,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   automatisch `terminal/oefenaar.py` (vrij, reeks, rapport, fouten opnieuw, herhaalbak, punten, maatje).
   Maten (eenheden omzetten) speelt ook in de Oefenaar: `kern/wiskunde/eenheden.Maten` (zelfde namen als een Onderwerp; een
   `Omzetting` wordt een `Vraag` met `invoer="eenheid"` of `"tabel"`) en de invoer-objecten in `terminal/tabel.py`, die
-  het scherm onder de voortgang zelf tekenen (`eigen_scherm`). `terminal/schermen/eenheden.MatenOefenaar` heeft alleen
+  hun inhoud in het vak Vraag zelf tekenen (`eigen_scherm`). `terminal/schermen/eenheden.MatenOefenaar` heeft alleen
   wat Maten anders heeft (zelf kiezen, het niveau, de tabel in het resultaat). De tabel is data (`TABELLEN` in `kern/wiskunde/eenheden.py`):
   een eenheid kan meer vakjes hebben (oppervlakte 2, volume 3) en aliassen (ha, l …) via `ALIASSEN`.
   Een `Vraag` kan `invoer="janee"` (typ ja/nee), `"lijn"` (aanduiden op de getallenlijn, met zoom),
@@ -233,60 +233,60 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   - 0.26.2: `ZetInDeVerledenTijd` (`omzetten = True`): de `WwZin` heeft dan `omzetten`, `bron` (de zin in de
     tegenwoordige tijd, zonder tijdwoord dat maar in één tijd past: `BEGIN`) en `pv_plek`. De stappen: "pv" (soort
     `"woord"`: een woord aanduiden in de zin), "soort" (zwak of sterk) en de vorm. `lijst_voor` kiest eerst zwak of
-    sterk (even vaak); het groepje is `zwak/stamsoort` of `sterk/werkwoord`. Het scherm tekent de bron
-    (`teken_bron`, de gevonden pv in de rol `z_pv`) en eronder de zin van toen met het vak.
+    sterk (even vaak); het groepje is `zwak/stamsoort` of `sterk/werkwoord`. Vraag toont de bron
+    (`teken_vak`, de gevonden pv in de rol `z_pv`) en eronder de zin van toen met het vak.
 
 
-## Schermen met vakken (schermen 1.0, in opbouw: werk/schermen.md)
-- Geen schakelaar meer (0.39.0, werk/oude-schermen-weg.md fase B): `oefenaar_klasse(domein, app)` geeft
-  `BetaOefenaar` voor de domeinen van `DOMEINEN`, Eenheden omzetten altijd `BetaMatenOefenaar`
-  (`schermen/eenheden.maten_klasse`). `Instellingen.nieuwe_schermen` (0.37) blijft in de JSON van een kind staan
-  (niets wissen), maar niemand kijkt er nog naar. Wat de oude schermen bewaarden, is vastgelegd in
-  `tests/vast/bewaard_vroeger.json`; `zoals_vroeger` (`tests/test_beta.py`) bewaakt dat de nieuwe hetzelfde bewaren.
-  Herhalen en Gemengd oefenen (0.37.1) kiezen met `beta.oefenaar_voor(app)` (alle domeinen: `BetaOefenaar` kan elke
-  soort vraag aan); Herhalen van Eenheden omzetten via `maten_klasse(app)`. Met `soorten` (Gemengd) zet
-  `BetaOefenaar.speel` `toon_soort`: dan staat "thema · onderwerp" rechts in de rand van Vraag (`vraag_titel`, als
-  het past), want de broodkruimel is voor elke vraag dezelfde.
-- Een vraagstuk (Oplossen, `v.invoer == "vraagstuk"`): `BetaOefenaar._stel_vraagstuk` (mengklasse
-  `terminal/beta_vraagstuk.VraagstukVakken`). Het object (`vraagstuk.VraagstukInvoer`) krijgt `vakken = True`: Tab =
+## Schermen met vakken (schermen 1.0: werk/schermen.md)
+- **Eén Oefenaar** (0.40.0, werk/oude-schermen-weg.md): `terminal/oefenaar.Oefenaar` = de loop (niveau, reeks,
+  rapport, herhaalbak, punten) + drie mengklassen die tekenen: `oefenscherm.OefenScherm` (gewone vragen, het rooster,
+  de invoer-objecten, het eigen scherm van Eenheden en de tabel), `vraagstukvakken.VraagstukVakken` (vraagstukken) en
+  `taalvakken.TaalVakken` (Zinsdelen, Werkwoordspelling). De vaste waarden van de werkwijze (`INVOER`, `HINTS`,
+  `GEEN_TWEEDE_KANS`, het klad, `LOF` …) staan in `terminal/werkwijze.py`. Elk menu, Herhalen en Gemengd oefenen
+  maken gewoon een `Oefenaar`; Eenheden omzetten een `schermen/eenheden.MatenOefenaar` (een Oefenaar).
+  De oude schermen (zonder vakken) zijn weg sinds 0.39.1; `Instellingen.nieuwe_schermen` (0.37) blijft in de JSON
+  van een kind staan (niets wissen), maar niemand kijkt er nog naar. Wat de oude schermen bewaarden, is vastgelegd in
+  `tests/vast/bewaard_vroeger.json`; `zoals_vroeger` (`tests/test_oefenscherm.py`) bewaakt dat de vakken hetzelfde
+  bewaren. Met `soorten` (Gemengd) zet `Oefenaar.speel` `toon_soort`: dan staat "thema · onderwerp" rechts in de rand
+  van Vraag (`vraag_titel`, als het past), want de broodkruimel is voor elke vraag dezelfde.
+- Een vraagstuk (Oplossen, `v.invoer == "vraagstuk"`): `Oefenaar._stel_vraagstuk` (mengklasse
+  `terminal/vraagstukvakken.VraagstukVakken`). Het object (`vraagstuk.VraagstukInvoer`) krijgt `vakken = True`: Tab =
   het klad en terug (`van`), ↑↓ = een andere stap (`toets_vakken`), Shift-Tab niets; zonder `vakken` alles zoals
   vroeger. Het object tekent in losse stukken (`teken_tekst` met de rol `vraagzin`, `teken_lees`, `teken_plan`,
-  `teken_controle`, `teken_samenvatting`, `stappen_regels`); het oude scherm gebruikt dezelfde stukken (beelden voor en
-  na vergeleken: gelijk). De indeling: `oefenscherm(..., klad=True, vraag_b=VRAAG_B)` (een klad-kolom als het verhaal
+  `teken_controle`, `teken_samenvatting`, `stappen_regels`). De indeling: `oefenscherm(..., klad=True, vraag_b=VRAAG_B)` (een klad-kolom als het verhaal
   ongebroken past), anders het klad onder Vraag in stap 3 en 4 (`KLAD_B`) met Tip ernaast; de rechterkolom = het
-  maatje (`MAATJE_H`) en daaronder Stappen. Nakijken en bewaren zoals de weg van een object met `eigen_tekst` in
-  `Oefenaar._stel_vraag` (`tests/test_beta.TestVraagstuk` vergelijkt de bewaarde antwoorden). Zonder hulp (een examen):
-  `uitwerking = False` en `tweede_kans = False` op het object (oud en nieuw scherm; de Oefenaar zet ze).
+  maatje (`MAATJE_H`) en daaronder Stappen. Nakijken en bewaren: zoals vroeger (`tests/test_oefenscherm.TestVraagstuk` vergelijkt de bewaarde
+  antwoorden). Zonder hulp (een examen):
+  `uitwerking = False` en `tweede_kans = False` op het object (de Oefenaar zet ze).
   Speurneus (`"speur"`, `SpeurInvoer`) en Schatten en controleren (`"keuze"`, `KeuzeInvoer`) gaan door dezelfde lus
   (`INVOER[v.invoer]`) en worden getekend door `teken_keuzevraag`: het verhaal en `vak_regels` in Vraag, Stappen alleen
   bij de Speurneus (`SpeurInvoer.stappen_regels`; een klik op stap 1 = de actie `("terug",)` = Backspace), zonder
   Stappen krijgt het maatje de hele kolom (`vraagstuk_indeling(klad=False, stappen=...)`). Een lange tip groeit in de
   spiekbrief (`groei_tip`); na het nakijken is de uitleg zo hoog als nodig (tot `UITLEG_H`).
   Zinsdelen (`"zinsdelen"`, `ZinsdelenInvoer`, fase 6a) gaat door dezelfde lus (de Oefenaar zet `tweede_kans` en
-  `spiekbrief_aan` op het object) en wordt getekend door `TaalVakken.teken_taal` (`terminal/beta_taal.py`). Het
+  `spiekbrief_aan` op het object) en wordt getekend door `TaalVakken.teken_taal` (`terminal/taalvakken.py`). Het
   object geeft de stukken: `opdracht_regels`, `teken_zin(..., x0, breed)` (met `breed` breekt de zin af, 3 rijen per
-  regel; zonder `breed` precies het oude scherm), `stappen_regels` (afgebroken waar het past, anders één regel per
+  regel), `stappen_regels` (afgebroken waar het past, anders één regel per
   zinsdeel met …), `tip_aantal` en `spiek_kop` (de open spiekbrief staat bij de stap van nu). Na het nakijken:
   `juiste_kleuren` in Vraag en de uitleg eronder, zo hoog als nodig; de spiekbrief krijgt de rest.
   Werkwoordspelling (`"werkwoord"`, `WerkwoordInvoer`, fase 6b) gaat door dezelfde lus en dezelfde `teken_taal`
-  (`TAAL` in `beta_vraagstuk.py`). Elk Taal-object geeft dezelfde stukken: `opdracht_regels`, `vak_hoogte` en
+  (`TAAL` in `vraagstukvakken.py`). Elk Taal-object geeft dezelfde stukken: `opdracht_regels`, `vak_hoogte` en
   `teken_vak(s, y, x, breed, uitslag, examen)` (het werk in Vraag; met `s = None` alleen meten), `na_regels(examen)`
   (boven de juiste zin na het nakijken: "Jij schreef: ‘…’" en het kopje), `hint_tekst`, `tab_tekst` (de klikbare
   Tab in de rand), `toon_stappen` (meteen typen = geen Stappen), `stappen_regels`, `tip_aantal`, `spiek_kop` en
-  `cursor_pos` (het tekstvak). De zin breekt woord per woord af (`WerkwoordInvoer.leg_zin`/`leg`); het oude scherm
-  tekent nog met `teken_zin` zonder `x` (precies zoals vroeger).
-- `BetaOefenaar._stel_gewoon`: dezelfde werkwijze, hetzelfde nakijken en bewaren als `Oefenaar._stel_vraag`
-  (`tests/test_beta.py` bewaakt het klad, de tweede kans, het examen en wat er bewaard wordt).
+  `cursor_pos` (het tekstvak). De zin breekt woord per woord af (`WerkwoordInvoer.leg_zin`/`leg`).
+- `Oefenaar._stel_gewoon`: de vaste werkwijze en hetzelfde nakijken en bewaren als vroeger
+  (`tests/test_oefenscherm.py` bewaakt het klad, de tweede kans, het examen en wat er bewaard wordt).
   Een model (`v.model`, na het nakijken `v.model_na`), aanduiden op de getallenlijn (de zoomstapel en
   `Oefenaar.lijn_toets`) en het digitale klokje staan in het vak Vraag (`vraag_inhoud`); naast een hoog model (meer dan
   `HOOG` rijen) komen het antwoord en de meldingen ernaast. `kies_indeling` meet de inhoud op een `_Meetvlak` en neemt
   de eerste indeling die past: met maatje, zonder maatje; met klad eerst een klad-kolom, dan het klad onder de vraag;
-  als het moet zonder lege rij onder de band. De invoer-objecten van `INVOER_BETA` (rooster, staartdeling, breukbalk,
+  als het moet zonder lege rij onder de band. De invoer-objecten van `INVOER_VAK` (rooster, staartdeling, breukbalk,
   honderdveld, schatkaart, wijzers) gaan naar `_stel_rooster`: het object krijgt zijn plaats met `plaats(x, breed)`
-  (protocol `terminal/invoer.Plaats`), dezelfde tweede kans als `_stel_vraag` (behalve `GEEN_TWEEDE_KANS`), de hulp
+  (protocol `terminal/invoer.Plaats`), dezelfde tweede kans (behalve `GEEN_TWEEDE_KANS`), de hulp
   van het object in Tip (`teken_tipvak`, ook voor een gewone vraag) en na het nakijken `teken_uitleg`. Een object met
-  een eigen scherm (Eenheden: `tabel.TabelInvoer`/`EenheidInvoer`) tekent `Oefenaar.teken_scherm`; de beta tekent het
-  in het vak Vraag (`plaats(x, breed, y, onder)`: in een vak breekt de tekst af op de breedte en stopt boven de rand). **Rustig** (F3) is `Instellingen.rustig` (per kind, in de JSON: geen migratie). Het plan en de fasen: `werk/schermen.md`, de inventaris: `werk/schermen-inventaris.md`.
+  een eigen scherm (Eenheden: `tabel.TabelInvoer`/`EenheidInvoer`) gaat door `Oefenaar._stel_vraag_scherm`;
+  `OefenScherm.teken_scherm` tekent het in het vak Vraag (`plaats(x, breed, y, onder)`: in een vak breekt de tekst af op de breedte en stopt boven de rand). **Rustig** (F3) is `Instellingen.rustig` (per kind, in de JSON: geen migratie). Het plan en de fasen: `werk/schermen.md`, de inventaris: `werk/schermen-inventaris.md`.
 - `terminal/vak.py`: een vak met een rand en een titel in de rand (zoals btop), een toets in de onderrand (klikbaar),
   een rand in de rol `rand_focus` voor het vak waar het kind typt, en scrollen (`lijst`, `scroll_rand`, `scroll_stap`:
   PgUp, PgDn, het wiel, een klik in de rand). In ASCII-modus worden de randen + - | (`tekens.py`).
