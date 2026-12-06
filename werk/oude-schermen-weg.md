@@ -1,12 +1,12 @@
 # De oude schermen weg: één codepad, een slanke app
 
-**Status:** voorstel (6/12/2026), wacht op "actie" van de vader. Doel van de vader: "de oude schermen weg en de app
+**Status:** akkoord van de vader (6/12/2026), in aanbouw. Doel van de vader: "de oude schermen weg en de app
 weer slank". Dit is fase 8 van `werk/schermen.md` ("Beta → iedereen"); de voorwaarde daar ("de zoon oefende een tijd
 op de nieuwe schermen") vervalt: de vader beslist nu.
 
 ## Hervatten (na een compact: lees eerst dit)
 - Het plan = dit bestand. Vink af wat klaar is; de huidige fase staat bij **Nu**.
-- **Nu:** nog niets gebouwd. Volgende stap: fase A na "actie".
+- **Nu:** fase A (branch `oude-schermen-a`, gestapeld: B op A).
 - Werkwijze: per fase een branch vanaf `main` (of gestapeld als de vader meer fasen tegelijk goedkeurt), een PR,
   bewijs, dan stoppen. Bevindingen buiten de opdracht = een GitHub-issue.
 - Snel meten: `LEERAVONTUUR_BETA=1 python3 -m unittest discover -s tests` (de suite op de nieuwe schermen) en
@@ -66,7 +66,15 @@ Elke fase: eigen branch en PR, de volledige suite + aapjestest groen, tmux 80×2
 
 Daarna (apart, als issue of eigen werkbestand): #85, #86 (kleine dingen op de nieuwe schermen), fase 7.
 
-## Vragen voor de vader (met aanbeveling)
+## Beslist (de vader, 6/12)
+- A, B, C, D als "grotere stukken": één akkoord, een PR per versie, **stoppen na B** (de vader test met de zoon),
+  dan C en D in één keer.
+- B haalt "Nieuwe schermen" uit het ouderdeel (geen terugweg).
+- Fase 7 (menu's, leerstof, Snelrekenen, einde van een reeks): **geparkeerd**, eigen verbeteringen later (de vader
+  heeft zijn ideeën op papier).
+- Versies 0.38.0 … 0.40.0; **alleen een release voor 0.40.0** (de laatste), geen tussenreleases.
+
+## Vragen voor de vader (met aanbeveling) — beantwoord, zie Beslist
 1. **Volgorde en stoppunten:** A, B, C, D na elkaar als "grotere stukken" (één akkoord, een PR per versie, één
    verslag op het einde)? *Aanbeveling:* ja, maar **stop na B** (dan gebruikt iedereen alleen nog de nieuwe
    schermen; jij test even met de zoon), en C+D daarna in één keer.

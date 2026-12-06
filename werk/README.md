@@ -33,7 +33,7 @@ bouwen, op hun gewone plaats.
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de vader) |
 | [rekentaal.md](rekentaal.md) | idee, in overleg (3/12: een oefenbundel als voorbeeld; wacht op de keuzes van de vader) |
 | [schermen.md](schermen.md) | klaar voor actie (schermen 1.0, vakken zoals btop; 8 fasen) |
-| [oude-schermen-weg.md](oude-schermen-weg.md) | voorstel (6/12): de oude schermen weg, fasen A–D |
+| [oude-schermen-weg.md](oude-schermen-weg.md) | akkoord (6/12), in aanbouw: de oude schermen weg, fasen A–D |
 | [schermen-inventaris.md](schermen-inventaris.md) | inventaris, alle vragen beantwoord (22/11, fase 0 van schermen 1.0) |
 | [werkwoord-scherm.md](werkwoord-scherm.md) | gebouwd (0.36.0: Werkwoordspelling in vakken, fase 6b van schermen 1.0; de 7 aanbevelingen, de vader 5/12) |
 | [vaardigheidspunten.md](vaardigheidspunten.md) | idee (4/12: punten per vaardigheid zoals ELO, oefeningen passen zich aan; een grappige rang voor het kind, de echte punten voor de leerkracht) |
