@@ -6,7 +6,8 @@ op de nieuwe schermen") vervalt: de vader beslist nu.
 
 ## Hervatten (na een compact: lees eerst dit)
 - Het plan = dit bestand. Vink af wat klaar is; de huidige fase staat bij **Nu**.
-- **Nu:** fase A (branch `oude-schermen-a`, gestapeld: B op A).
+- **Nu:** fase A klaar (0.38.0, branch `oude-schermen-a`); volgende: fase B (branch `oude-schermen-b`, op A), dan
+  stoppen.
 - Werkwijze: per fase een branch vanaf `main` (of gestapeld als de vader meer fasen tegelijk goedkeurt), een PR,
   bewijs, dan stoppen. Bevindingen buiten de opdracht = een GitHub-issue.
 - Snel meten: `LEERAVONTUUR_BETA=1 python3 -m unittest discover -s tests` (de suite op de nieuwe schermen) en
@@ -30,7 +31,8 @@ op de nieuwe schermen") vervalt: de vader beslist nu.
 
 **Tests:** 736 tests; op de nieuwe schermen falen er **33** (`LEERAVONTUUR_BETA=1`): test_schermen 18 (Werkwijze,
 Vraagstuk, Reeks), test_taal_werkwoorden 10, test_taal_scherm 3, test_grootheden 1, test_cijferen 1. Ze kijken naar
-teksten of plaatsen van het oude scherm. `tests/test_schermen.py` zet nu `LEERAVONTUUR_BETA=0` als standaard.
+teksten of plaatsen van het oude scherm. ✔ 0.38.0: alle 33 bewaken nu de nieuwe schermen; `tests/test_schermen.py`
+zet `LEERAVONTUUR_BETA=1` als standaard (hulp: `staat_in`, vindt een zin ook als een vak hem breekt).
 - [ ] `tests/test_beta.py`, `test_beta_taal.py`, `test_nieuwe_schermen.py`: de vergelijkingen oud ↔ nieuw
 
 **Blijft (geen oud scherm, één codepad):** de menu's, de leerstof, Snelrekenen, het einde van een reeks, ouderdeel,
@@ -39,7 +41,8 @@ winkel. Die in de nieuwe stijl zetten is fase 7 van `werk/schermen.md`: niet in 
 ## Fasen
 Elke fase: eigen branch en PR, de volledige suite + aapjestest groen, tmux 80×24 (en 120×40), dan stoppen.
 
-**A · 0.38.0 — De tests op de nieuwe schermen.** Niets verandert voor het kind.
+**A · 0.38.0 — De tests op de nieuwe schermen.** ✔ Niets verandert voor het kind (op één fout na: het hulpje na
+een eerste fout viel op 80 × 24 na 2 regels weg; nu tot 4 regels).
 - De 33 tests zo herschrijven dat ze hetzelfde gedrag op de nieuwe schermen bewaken (zelfde bewaarde antwoorden,
   zelfde werkwijze: klad, tips, tweede kans, leerstof), via klikzones en rollen, niet via plaatsen.
 - De standaard in de tests wordt "nieuw"; de oude schermen houden alleen nog hun vergelijkingstests.

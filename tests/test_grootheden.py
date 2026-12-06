@@ -147,7 +147,6 @@ class TestSchermen(Basis):
         beeld = next(b for b in reversed(scherm.beelden) if "Je vertrekt om" in b)
         self.assertIn("░░░░", beeld)       # nog lege cijfers
         self.assertIn("   █", beeld)       # de 1, in grote cijfers
-        self.assertIn("┌" + "─" * 31 + "┐", beeld)
         self.assertNotIn("1a", beeld)      # een letter kan geen tijdstip worden
         uur, minuut = divmod(int(v.antwoord), 60)
         with mock.patch.object(T.TIJD, "maak", side_effect=[v, v]):

@@ -13,9 +13,9 @@ from leeravontuur.kern.taal import werkwoorden as W
 from leeravontuur.terminal import werkwoord as WS
 from leeravontuur.terminal.nepscherm import HangtFout
 try:
-    from .test_schermen import ESC, F1, OK, Basis, naar
+    from .test_schermen import ESC, F1, OK, Basis, naar, staat_in
 except ImportError:  # ook zo te starten: python -m unittest discover -s tests
-    from test_schermen import ESC, F1, OK, Basis, naar
+    from test_schermen import ESC, F1, OK, Basis, naar, staat_in
 
 TAB = "\t"
 TT, VT = W.TEGENWOORDIGE_TIJD, W.VERLEDEN_TIJD_ZWAK
@@ -481,7 +481,7 @@ class TestHetScherm(Basis):
                       "(fietsen)", "✔ Het onderwerp is ‘Noor’: één.", "Stap 2 van 4: Typ de stam",
                       "✔ De stam van ‘fietsen’ is ‘fiets’.", "Stap 3 van 4: Zit de s in 't kofschip?",
                       "Zonder -en: ‘fiets’.", "'t  k o f s c h i p", "Stap 4 van 4: Typ nu de vorm in de zin.",
-                      "✔ één · stam: fiets · 't kofschip: -te", "De zin met de juiste vorm:",
+                      "✔ 2  stam fiets ✔ 3  't kofschip -te", "De zin met de juiste vorm:",  # het vak Stappen
                       "Gisteren fietste Noor in het park.", "Meteen juist!"):
             self.assertTrue(self.ergens(scherm, tekst), tekst)
         a = self.antwoord(app)
@@ -504,7 +504,9 @@ class TestHetScherm(Basis):
 
     def test_twee_keer_fout_dan_het_antwoord(self):
         scherm, app = self.speel_zin(FIETS, ["1", *"fiets", OK, "j", *"fietsde", OK, OK, ESC, ESC])
-        self.assertTrue(self.ergens(scherm, "✘ Niet juist. Het juiste antwoord is fietste."))
+        self.assertTrue(self.ergens(scherm, "✘ Niet juist."))
+        self.assertTrue(self.ergens(scherm, "Jij schreef: ‘fietsde’"))
+        self.assertTrue(self.ergens(scherm, "De zin met de juiste vorm: Gisteren fietste Noor in het park."))
         self.assertTrue(self.ergens(scherm, "Zo vind je de vorm:"))
         self.assertTrue(self.ergens(scherm, "‘fiets’ eindigt op s: die zit wel in 't kofschip, dus -te."))
         a = self.antwoord(app)
@@ -532,13 +534,14 @@ class TestHetScherm(Basis):
         self.assertTrue(self.ergens(scherm, "Meteen juist!"))
         scherm, _ = self.speel_zin(FIETS, ["1", TAB, TAB, ESC, ESC, ESC])
         terug = scherm.beelden[max(i for i, b in enumerate(scherm.beelden) if "Typ de juiste vorm" in b) + 1:]
-        self.assertTrue(any("Stap 2 van 4" in b and "✔ één" in b for b in terug))  # wat gevonden was, blijft
+        self.assertTrue(any("Stap 2 van 4" in b and "✔ 1  één of meer" in b for b in terug))  # wat gevonden was, blijft
 
     def test_f1_tips_en_dan_de_spiekbrief_bij_de_stap(self):
         scherm, _ = self.speel_zin(FIETS, ["1", *"fiets", OK, F1, F1, F1, ESC, F1, ESC, ESC, ESC])
-        self.assertTrue(self.ergens(scherm, "Tip 1: Neem het werkwoord zonder -en"))
-        tip2 = next(b for b in scherm.beelden if "Tip 2:" in b)
-        self.assertIn("Nog eens F1: de leerstof.", " ".join(tip2.split()))
+        self.assertTrue(self.ergens(scherm, "Tip 1 van 2"))  # het nummer in de rand van het vak Tip
+        self.assertTrue(self.ergens(scherm, "Neem het werkwoord zonder -en"))
+        tip2 = next(b for b in scherm.beelden if "Tip 2 van 2" in b)
+        self.assertTrue(staat_in(tip2, "Nog eens F1: de leerstof."))
         brief = next(b for b in scherm.beelden if "› Leerstof" in b)
         self.assertIn("'T KOFSCHIP", brief)
         self.assertIn("[Esc] terug naar je vraag", brief)
@@ -568,7 +571,7 @@ class TestHetScherm(Basis):
         scherm, app = self.speel_zin(LIEP, ["1", *"loopte", OK, F1, F1, *["\b"] * 6, *"liep", OK, ESC, ESC])
         for tekst in ("Stap 1 van 2: Is het onderwerp één, of meer dan één?", "Stap 2 van 2: Typ nu de vorm in de zin.",
                       "✘ ‘lopen’ is een sterk werkwoord: in de verleden tijd verandert de klank.",
-                      "Tip 2: Een stukje van het rijtje: het voltooid deelwoord is ‘gelopen’.",
+                      "Tip 2 van 2", "Een stukje van het rijtje: het voltooid deelwoord is ‘gelopen’.",
                       "Gisteren liep Noor in het park.", "Juist, met een tweede kans bij: de vorm."):
             self.assertTrue(self.ergens(scherm, tekst), tekst)
         self.assertFalse(self.ergens(scherm, "'t  k o f s c h i p"))  # geen kofschip bij een sterk werkwoord
@@ -577,7 +580,7 @@ class TestHetScherm(Basis):
     def test_het_voltooid_deelwoord(self):
         scherm, app = self.speel_zin(GEFIETST, [*"fiets", OK, "j", *"gefietst", OK, ESC, ESC])
         for tekst in ("Noor heeft gisteren in het park ___.", "Stap 2 van 3: Zit de s in 't kofschip?",
-                      "ja: op het einde een t", "✔ stam: fiets · 't kofschip: t",
+                      "ja: op het einde een t", "✔ 1  stam fiets ✔ 2  't kofschip t",
                       "Noor heeft gisteren in het park gefietst.", "Meteen juist!"):
             self.assertTrue(self.ergens(scherm, tekst), tekst)
         self.assertEqual(self.antwoord(app, VD)["gegeven"], "gefietst")
@@ -590,7 +593,7 @@ class TestHetScherm(Basis):
                       "Stap 2 van 3: Is ‘fietsen’ zwak of sterk?", "✘ Zeg het hardop met ‘gisteren’",
                       "✔ ‘fietsen’ is zwak: de klank blijft (fietsen – fietste).",
                       "Stap 3 van 3: Typ de persoonsvorm in de verleden tijd.", "Verleden tijd:",
-                      "✔ pv: fietst · zwak", "✘ Dat is nog de tegenwoordige tijd.", "De zin in de verleden tijd:",
+                      "✔ 1  pv fietst ✔ 2  zwak/sterk", "✘ Dat is nog de tegenwoordige tijd.", "De zin in de verleden tijd:",
                       "Daarna fietste Noor in het park.",
                       "Juist, met een tweede kans bij: de persoonsvorm, zwak of sterk,"):
             self.assertTrue(self.ergens(scherm, tekst), tekst)

@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.38.0 — De tests kijken naar de nieuwe schermen
+- **Voor het kind verandert er bijna niets.** De automatische tests bewaken nu de nieuwe schermen (klad, tips,
+  tweede kans, leerstof, Vraagstukken, Zinsdelen, Werkwoordspelling) in plaats van de oude. Zo kunnen de oude
+  schermen straks weg (0.39) zonder dat er iets stukgaat.
+- **Na een eerste fout staat het hele hulpje er weer** op een klein scherm (80 × 24): vroeger viel het einde weg
+  ("… je deed het omgekeerd. Maak eens klad (Tab): reken stap voor stap.").
+
 ## 0.37.2 — Gemengd oefenen nagekeken op de nieuwe schermen
 - **Na een fout staat de hele uitleg er weer**, ook bij een grote tekening: bij de schatkaart, de klok en de
   grafiek zag je vroeger alleen "…". Nu staan "Niet juist, het juiste antwoord is …" en de uitleg er volledig (bij
