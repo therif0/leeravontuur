@@ -12,7 +12,7 @@ import unittest
 from unittest import mock
 
 from leeravontuur.kern.onderwerp import ONDERWERPEN
-from leeravontuur.terminal import beta
+from leeravontuur.terminal import oefenscherm as OS
 from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal.nepscherm import NepKlokvenster
 from leeravontuur.terminal.oefenaar import Oefenaar
@@ -37,26 +37,31 @@ def zoals_vroeger(test, sleutel, bewaard):
 
 
 class TestKeuze(unittest.TestCase):
-    def test_alleen_de_domeinen_van_de_beta(self):
-        labels = {d.label for v in CU.VAKKEN for d in v.domeinen}
-        self.assertLessEqual(beta.DOMEINEN, labels)  # elk domein van de beta bestaat in het leerplan
-        for label in labels:
-            self.assertIs(beta.oefenaar_klasse(label), beta.BetaOefenaar if label in beta.DOMEINEN else Oefenaar)
+    def test_een_oefenaar(self):
+        """0.40.0: één Oefenaar met de vakken (geen tweede klasse of keuze meer); Eenheden omzetten is er een."""
+        from leeravontuur.terminal import taalvakken, vraagstukvakken
+        from leeravontuur.terminal.schermen import eenheden as EH
+        self.assertTrue(issubclass(Oefenaar, OS.OefenScherm))
+        self.assertTrue(issubclass(Oefenaar, taalvakken.TaalVakken) and issubclass(Oefenaar, vraagstukvakken.VraagstukVakken))
+        self.assertTrue(issubclass(EH.MatenOefenaar, Oefenaar))
+        import leeravontuur.terminal as T
+        namen = os.listdir(os.path.dirname(T.__file__))
+        self.assertFalse([n for n in namen if n.startswith("beta")])
 
     def test_gewone_vraag(self):
         """Fase 3 en 4a: een gewoon antwoordvak, een model, de getallenlijn en het klokje; een invoer-object (rooster,
         breukbalk, wijzers …) volgt in fase 4b."""
         tafel = ONDERWERPEN["wiskunde.hoofdrekenen.tafels"].maak("5")
-        self.assertTrue(beta.gewoon(tafel))
-        self.assertTrue(beta.gewoon(aanduid_vraag()))
-        self.assertFalse(beta.gewoon(ONDERWERPEN["wiskunde.cijferen.optellen"].maak("5")))
-        self.assertFalse(beta.gewoon(klokvraag("zetten")))  # de wijzers zetten: een invoer-object
+        self.assertTrue(OS.gewoon(tafel))
+        self.assertTrue(OS.gewoon(aanduid_vraag()))
+        self.assertFalse(OS.gewoon(ONDERWERPEN["wiskunde.cijferen.optellen"].maak("5")))
+        self.assertFalse(OS.gewoon(klokvraag("zetten")))  # de wijzers zetten: een invoer-object
 
     def test_vraag_ruim_alleen_een_berekening(self):
-        self.assertEqual(beta.vraag_ruim("7 × 8 ="), "7  ×  8  =")
-        self.assertEqual(beta.vraag_ruim("35 : 7 = ?"), "35  :  7  =  ?")
-        self.assertEqual(beta.vraag_ruim("Hoeveel is 3 + 4 ?"), "Hoeveel is 3 + 4 ?")  # een zin: niet
-        self.assertEqual(beta.vraag_ruim("-5 + 3 ="), "-5  +  3  =")  # een min voor een getal blijft vast
+        self.assertEqual(OS.vraag_ruim("7 × 8 ="), "7  ×  8  =")
+        self.assertEqual(OS.vraag_ruim("35 : 7 = ?"), "35  :  7  =  ?")
+        self.assertEqual(OS.vraag_ruim("Hoeveel is 3 + 4 ?"), "Hoeveel is 3 + 4 ?")  # een zin: niet
+        self.assertEqual(OS.vraag_ruim("-5 + 3 ="), "-5  +  3  =")  # een min voor een getal blijft vast
 
 
 class TestScherm(Basis):
@@ -135,12 +140,12 @@ def vraagbeeld(scherm, tekst="┤ Vraag 1 van 10 ├"):
 class TestGewoneVraag(Basis):
     """Fase 3: een vraag met een gewoon antwoordvak in vakken."""
 
-    def speel_beta(self, o, toetsen, vorm="Enter", **opties):
+    def speel_vakken(self, o, toetsen, vorm="Enter", **opties):
         return self.speel([*naar(ONDERWERPEN[o], vorm), *toetsen], **opties)
 
     def test_in_vakken_en_bewaard_zoals_altijd(self):
         o = "wiskunde.hoofdrekenen.tafels"
-        scherm, app = self.speel_beta(o, ["0", OK, "0", OK, OK] * 10)  # fout, nog eens fout, verder
+        scherm, app = self.speel_vakken(o, ["0", OK, "0", OK, OK] * 10)  # fout, nog eens fout, verder
         beeld = vraagbeeld(scherm)
         self.assertIn("╭─┤ Vraag 1 van 10 ├", beeld)
         self.assertIn("┤ Tip ├", beeld)
@@ -156,7 +161,7 @@ class TestGewoneVraag(Basis):
 
     def test_tweede_kans(self):
         """Fout = één tweede kans: de vraag blijft open, en pas het tweede antwoord wordt bewaard (met het eerste)."""
-        scherm, app = self.speel_beta("wiskunde.hoofdrekenen.plusmin", ["1", OK, "2", OK])
+        scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", ["1", OK, "2", OK])
         self.assertTrue(self.ergens(scherm, "Nog niet juist") or self.ergens(scherm, "Probeer nog"))
         rijen = app.opslag.antwoorden(app.kind.id)
         self.assertEqual(len(rijen), 1)
@@ -164,7 +169,7 @@ class TestGewoneVraag(Basis):
         self.assertEqual(json.loads(rijen[0]["extra"])["eerste_fout"], "1")
 
     def test_klad_kolom_en_na_een_fout_jouw_klad_en_zo_kan_het(self):
-        scherm, app = self.speel_beta("wiskunde.hoofdrekenen.plusmin",
+        scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin",
                                       [TAB, *"100-1=99", OK, *"5+5=11", OK, TAB, "1", OK, "2", OK], hoogte=40,
                                       breedte=120)
         self.assertTrue(self.ergens(scherm, "┤ Klad ├"))
@@ -178,7 +183,7 @@ class TestGewoneVraag(Basis):
         self.assertEqual(json.loads(rij["extra"])["klad"], ["100-1=99", "5+5=11"])
 
     def test_geen_klad_kolom_waar_geen_klad_is(self):
-        scherm, _ = self.speel_beta("wiskunde.getallen.afronden", [])
+        scherm, _ = self.speel_vakken("wiskunde.getallen.afronden", [])
         self.assertTrue(self.ergens(scherm, "┤ Vraag 1 van 10 ├"))
         self.assertFalse(self.ergens(scherm, "┤ Klad ├"))
         self.assertFalse(self.ergens(scherm, "[Tab]"))
@@ -187,19 +192,19 @@ class TestGewoneVraag(Basis):
         """F1 = tip 1 van n (met ●○ in de rand), … dan de spiekbrief: open waar er plaats is, anders over het hele
         scherm (zoals altijd)."""
         o = ONDERWERPEN["wiskunde.hoofdrekenen.plusmin"]
-        scherm, app = self.speel_beta("wiskunde.hoofdrekenen.plusmin", [F1, F1, F1, F1])
+        scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", [F1, F1, F1, F1])
         self.assertTrue(self.ergens(scherm, "┤ Tip 1 van 3  ●○○ ├"))
         self.assertTrue(self.ergens(scherm, "┤ Tip 2 van 3  ●●○ ├"))
         self.assertTrue(self.ergens(scherm, "┤ F1 leerstof ├"))
         self.assertTrue(self.ergens(scherm, "Kijk in de leerstof"))  # de spiekbrief staat open: naar het stuk
         self.assertFalse(self.ergens(scherm, "terug naar je vraag"))
         self.assertGreater(len(o.tips(o.maak("5"))), 0)
-        with mock.patch.object(beta.I, "SPIEK_MIN", 99):  # geen plaats: over het hele scherm
-            scherm, _ = self.speel_beta("wiskunde.hoofdrekenen.plusmin", [F1, F1, F1, F1])
+        with mock.patch.object(OS.I, "SPIEK_MIN", 99):  # geen plaats: over het hele scherm
+            scherm, _ = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", [F1, F1, F1, F1])
         self.assertTrue(self.ergens(scherm, "terug naar je vraag"))
 
     def test_rustig_f3_alleen_vraag_en_klad_en_onthouden(self):
-        scherm, app = self.speel_beta("wiskunde.hoofdrekenen.plusmin", [F3, F1])
+        scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", [F3, F1])
         rustig = [b for b in scherm.beelden if "┤ F3 alles ├" in b]
         self.assertTrue(rustig)
         self.assertNotIn("┤ Tip ├", rustig[0])
@@ -210,18 +215,18 @@ class TestGewoneVraag(Basis):
         self.assertIn("┤ Tip", rustig[-1])  # F1 geeft toch een tip
         self.assertTrue(app.inst.rustig)
         self.assertTrue(app.opslag.instellingen_van(app.kind.id).rustig)  # onthouden voor dit kind
-        scherm, app = self.speel_beta("wiskunde.hoofdrekenen.plusmin", [F3], opslag=app.opslag)
+        scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", [F3], opslag=app.opslag)
         self.assertFalse(app.inst.rustig)  # nog eens F3: alles tonen
 
     def test_vrij_oefenen(self):
-        scherm, app = self.speel_beta("wiskunde.hoofdrekenen.tafels", ["0", OK, "0", OK], vorm="v")
+        scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.tafels", ["0", OK, "0", OK], vorm="v")
         self.assertTrue(self.ergens(scherm, "╭─┤ Vrij oefenen: 0 van 0 juist ├"))
         self.assertEqual(len(app.opslag.antwoorden(app.kind.id)), 1)
 
     def test_examen_geen_tips_geen_tweede_kans_niets_verklappen(self):
         from leeravontuur.kern import reeks
         with mock.patch.object(reeks.Hulp, "ALLES", reeks.Hulp.EXAMEN):
-            scherm, app = self.speel_beta("wiskunde.hoofdrekenen.plusmin", [F1, "1", OK])
+            scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", [F1, "1", OK])
         beeld = vraagbeeld(scherm)
         self.assertNotIn("┤ Tip", beeld)
         self.assertNotIn("┤ Leerstof ├", beeld)
@@ -232,7 +237,7 @@ class TestGewoneVraag(Basis):
         self.assertEqual(len(app.opslag.antwoorden(app.kind.id)), 1)  # geen tweede kans
 
     def test_een_model_staat_in_het_vak_vraag(self):
-        scherm, _ = self.speel_beta("wiskunde.procenten.van", [])
+        scherm, _ = self.speel_vakken("wiskunde.procenten.van", [])
         beeld = vraagbeeld(scherm)
         self.assertIn("100 %", beeld)  # de procentstrook
         vraag = beeld.splitlines()
@@ -242,23 +247,23 @@ class TestGewoneVraag(Basis):
 
     def test_past_op_elke_grootte_in_elk_domein(self):
         """Elk onderwerp met gewone vragen: de vraag staat in het vak Vraag en niets valt buiten het scherm."""
-        ids = {m.opslag[0] for d in CU.VAKKEN[0].domeinen if d.label in beta.DOMEINEN for m in d.onderwerpen
+        ids = {m.opslag[0] for d in CU.VAKKEN[0].domeinen for m in d.onderwerpen
                if m.opslag and m.opslag[0] in ONDERWERPEN}
         for oid in sorted(ids):
-            if not any(beta.gewoon(ONDERWERPEN[oid].maak("5")) for _ in range(30)):
+            if not any(OS.gewoon(ONDERWERPEN[oid].maak("5")) for _ in range(30)):
                 continue
             for h, w in ((24, 80), (40, 120), (67, 240)):
                 with self.subTest(oid=oid, maat=(h, w)):
                     niet = []  # elke indeling die niet paste (een model, het klokje … te groot voor de vakken)
-                    echt = beta.BetaOefenaar.kies_indeling
+                    echt = Oefenaar.kies_indeling
 
                     def kies(zelf, v, t, bezig):
                         uit = echt(zelf, v, t, bezig)
                         if not zelf.past:
                             niet.append((v.tekst, bezig))
                         return uit
-                    with mock.patch.object(beta.BetaOefenaar, "kies_indeling", kies):
-                        scherm, _ = self.speel_beta(oid, [*"12", OK, *"12", OK, OK] * 4, hoogte=h, breedte=w)
+                    with mock.patch.object(Oefenaar, "kies_indeling", kies):
+                        scherm, _ = self.speel_vakken(oid, [*"12", OK, *"12", OK, OK] * 4, hoogte=h, breedte=w)
                     self.assertEqual(niet, [])
                     for b in scherm.beelden:
                         self.assertTrue(all(len(r) <= w for r in b.splitlines()))
@@ -357,7 +362,7 @@ class TestModellen(Basis):
             ("wiskunde.procenten.van", [eerste("wiskunde.procenten.van", lambda v: v.model is not None)],
              ["1", OK, "2", OK]),
             ("wiskunde.eenheden.klok", [klokvraag("later")], [*"1201", OK]),
-            ("wiskunde.procenten.honderdveld", [eerste("wiskunde.procenten.honderdveld", beta.gewoon)], ["7", OK, "8", OK]),
+            ("wiskunde.procenten.honderdveld", [eerste("wiskunde.procenten.honderdveld", OS.gewoon)], ["7", OK, "8", OK]),
             # fase 4b: de invoer-objecten (fout = een tweede kans, zoals op het gewone scherm)
             ("wiskunde.procenten.honderdveld", [eerste("wiskunde.procenten.honderdveld", lambda v: v.invoer == "veld")],
              [" ", OK, "r", OK]),
@@ -417,7 +422,7 @@ class TestEenheden(Basis):
 
     def test_keuze(self):
         from leeravontuur.terminal.schermen import eenheden as EH
-        self.assertIs(EH.maten_klasse(), EH.BetaMatenOefenaar)
+        self.assertTrue(issubclass(EH.MatenOefenaar, Oefenaar))
 
     def test_in_vakken_en_bewaard_zoals_op_het_gewone_scherm(self):
         gevallen = [("wiskunde.meten.lengte", "Enter", ["3", OK, "5", OK]),
@@ -498,7 +503,7 @@ def fout_getal(v):
 
 
 class TestVraagstuk(Basis):
-    """Fase 5a: Oplossen in vakken (terminal/beta_vraagstuk.py): Vraag, Klad, Tip, Spiekbrief, Maatje en Stappen."""
+    """Fase 5a: Oplossen in vakken (terminal/vraagstukvakken.py): Vraag, Klad, Tip, Spiekbrief, Maatje en Stappen."""
 
     OID = "wiskunde.vraagstukken.oplossen"
 
@@ -510,7 +515,6 @@ class TestVraagstuk(Basis):
     def test_keuze(self):
         o = ONDERWERPEN[self.OID]
         self.assertEqual(o.maak("5").invoer, "vraagstuk")
-        self.assertIn("Vraagstukken", beta.DOMEINEN)
 
     def test_bewaard_zoals_op_het_gewone_scherm(self):
         """Dezelfde toetsen (met dezelfde betekenis op beide schermen: Enter, getallen, een lege kladregel, F1) geven
@@ -584,7 +588,7 @@ class TestVraagstuk(Basis):
         geen tekst over een rand van een vak (de randen van Vraag, het klad en de rechterkolom blijven heel), het
         hele verhaal staat er (tot het vraagteken) en Tip heeft minstens één rij."""
         from leeravontuur.terminal import indeling as I
-        from leeravontuur.terminal.beta_vraagstuk import VRAAG_B
+        from leeravontuur.terminal.vraagstukvakken import VRAAG_B
         R, D, U = curses.KEY_RIGHT, curses.KEY_DOWN, curses.KEY_UP
         rand = set("│╭╮╰╯├┤─ ")  # een rand, of leeg (onder de vakken na het nakijken)
         for jaar in ("3", "4", "5", "6", "m1"):
@@ -711,12 +715,12 @@ class TestMaatjeBallon(unittest.TestCase):
 
     def ballon(self, h, tekst):
         from types import SimpleNamespace
-        from leeravontuur.terminal import beta as B, indeling as I
+        from leeravontuur.terminal import indeling as I
         gezet = []
         s = SimpleNamespace(put=lambda y, x, t, rol=None: gezet.append((y, t)))
         zelf = SimpleNamespace(s=s, app=None)
-        with mock.patch.object(B.AV, "kan_pixels", lambda s: False), mock.patch.object(B.vak, "teken", lambda *a, **k: None):
-            B.BetaOefenaar.teken_maatje(zelf, I.Rechthoek(1, 60, h, 20), False, False, "normaal", tekst, False)
+        with mock.patch.object(OS.AV, "kan_pixels", lambda s: False), mock.patch.object(OS.vak, "teken", lambda *a, **k: None):
+            Oefenaar.teken_maatje(zelf, I.Rechthoek(1, 60, h, 20), False, False, "normaal", tekst, False)
         return [t for y, t in gezet if y >= 1 + I.MAATJE_H - 2]
 
     def test_heel_of_niet(self):

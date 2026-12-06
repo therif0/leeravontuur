@@ -1,4 +1,4 @@
-"""Schermen 1.0, fase 6 (beta): Taal in vakken. 6a = Zinsdelen (werk/schermen.md, scherm 3), 6b = Werkwoordspelling
+"""Schermen 1.0, fase 6: Taal in vakken. 6a = Zinsdelen (werk/schermen.md, scherm 3), 6b = Werkwoordspelling
 (werk/werkwoord-scherm.md).
 
 Dezelfde lus als de vraagstukken (VraagstukVakken._stel_vraagstuk: nakijken en bewaren zoals de gewone Oefenaar);
@@ -14,11 +14,12 @@ import re
 from . import indeling as I
 from . import vak
 from .indeling import Rechthoek
-from .oefenaar import KORT_HULP, TAB
+from .oefenscherm import hint_regels, regels
+from .werkwijze import KORT_HULP, TAB
 
 
 class TaalVakken:
-    """Voor BetaOefenaar: teken_taal (de vakken van Zinsdelen en Werkwoordspelling)."""
+    """Voor de Oefenaar (mengklasse): teken_taal (de vakken van Zinsdelen en Werkwoordspelling)."""
 
     def taal_tip(self, obj, spiek):
         """Wat in het vak Tip komt: (titel, knop in de rand, tekst, rol)."""
@@ -40,7 +41,6 @@ class TaalVakken:
                    gezicht, ballon, spring):
         """Zinsdelen en Werkwoordspelling: het object geeft de stukken (opdracht_regels, vak_hoogte en teken_vak,
         na_regels, hint_tekst, tab_tekst, stappen_regels, toon_stappen, tip_aantal, spiek_kop)."""
-        from .beta import hint_regels, regels
         s = self.s
         ind, maatje_r, stappen_r = self.vraagstuk_indeling(klad=False, stappen=obj.toon_stappen)
         links, b = ind.links, ind.links.binnen
@@ -106,7 +106,6 @@ class TaalVakken:
     def taal_uitleg(self, links, vraag_r, rol, uitleg, spiek):
         """Na het nakijken: de uitleg onder Vraag, zo hoog als nodig (dat is het leerstuk); de spiekbrief krijgt wat
         overblijft (minstens SPIEK_MIN rijen). Geeft de rechthoek van de spiekbrief (of None)."""
-        from .beta import regels
         inhoud = []
         for regel in dict.fromkeys(uitleg):  # ✔ en ✘ in hun kleur, de rest als uitleg
             tekst = regel[0] if isinstance(regel, tuple) else regel

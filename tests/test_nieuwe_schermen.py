@@ -4,29 +4,20 @@ de JSON van het kind (geen migratie, niets gewist). Ook: Herhalen en Gemengd oef
 
 import curses
 import json
-from types import SimpleNamespace
 
-from leeravontuur.kern.instellingen import Instellingen
-from leeravontuur.terminal import beta
-from leeravontuur.terminal.curriculum.taal import ZINSONTLEDING
-from leeravontuur.terminal.schermen import eenheden as EH
 
 try:
-    from .test_beta import zoals_vroeger
+    from .test_oefenscherm import zoals_vroeger
     from .test_ouder import WW, OuderBasis
     from .test_schermen import ESC, OK, naar
     from .test_taal_scherm import OMA, OMA_JUIST, ONDERWERP, vaste_zin
 except ImportError:  # ook zo te starten: python -m unittest discover -s tests
-    from test_beta import zoals_vroeger
+    from test_oefenscherm import zoals_vroeger
     from test_ouder import WW, OuderBasis
     from test_schermen import ESC, OK, naar
     from test_taal_scherm import OMA, OMA_JUIST, ONDERWERP, vaste_zin
 
 VAK = "╭─┤ Vraag"  # alleen de nieuwe schermen tekenen vakken
-
-
-def app_met(aan):
-    return SimpleNamespace(inst=Instellingen(nieuwe_schermen=aan))
 
 
 class TestGeenSchakelaarMeer(OuderBasis):
@@ -51,10 +42,6 @@ class TestGeenSchakelaarMeer(OuderBasis):
         self.assertTrue(self.ergens(scherm, VAK))
         self.assertTrue(self.ergens(scherm, "Elk zinsdeel juist, meteen!"))
         self.assertFalse(o.instellingen_van(o.kinderen()[0].id).nieuwe_schermen)  # niets gewist
-        for aan in (True, False):
-            self.assertIs(beta.oefenaar_klasse(ZINSONTLEDING, app_met(aan)), beta.BetaOefenaar)
-            self.assertIs(beta.oefenaar_voor(app_met(aan)), beta.BetaOefenaar)
-            self.assertIs(EH.maten_klasse(app_met(aan)), EH.BetaMatenOefenaar)
 
     def test_een_kind_van_voor_0_37(self):
         o = self.opslag(("Test", "5"))
@@ -76,7 +63,7 @@ class TestGeenSchakelaarMeer(OuderBasis):
 
 
 class TestHerhalenEnGemengd(OuderBasis):
-    """0.37.1: Herhalen en Gemengd oefenen gebruiken ook de nieuwe schermen (beta.oefenaar_voor), met dezelfde
+    """0.37.1: Herhalen en Gemengd oefenen gebruiken ook de nieuwe schermen (één Oefenaar), met dezelfde
     bewaarde antwoorden als vroeger op de oude schermen (tests/vast/bewaard_vroeger.json)."""
 
     VELDEN = ("vaardigheid", "vraag", "gegeven", "juist", "diagnose", "hulp", "extra", "verwacht", "modus")

@@ -1,5 +1,5 @@
 """Schermen 1.0, fase 5: de vraagstukken in vakken (werk/vraagstukken-scherm.md): Oplossen (5a), Speurneus en
-Schatten en controleren (5b). Een mengklasse voor BetaOefenaar (terminal/beta.py).
+Schatten en controleren (5b). Een mengklasse voor de Oefenaar (terminal/oefenaar.py).
 
 - Vraag: het verhaal (zonder band, de vraagzin in de rol `vraagzin`), daaronder de stap van nu (Lees, Plan, Controle),
   de melding en de hint. Na het nakijken: het verhaal en juist/fout.
@@ -26,9 +26,10 @@ from ..kern import verhaal as V
 from ..kern.wiskunde import vraagstukken as VS
 from .indeling import Rechthoek
 from .kladblad import kort
-from .oefenaar import KORT_HULP, LOF, TAB, vraagtekst
+from .oefenscherm import hint_regels
 from .scherm import ENTER, ESC, HULP
 from .vraagstuk import CONTROLE, INVOER, LEES, PLAN, REKEN, VraagstukInvoer
+from .werkwijze import KORT_HULP, LOF, TAB, vraagtekst
 
 VRAAG_B = VS.BREEDTE + 2 * I.BINNEN_X  # zo breed moet Vraag zijn voor een klad-kolom ernaast (het verhaal ongebroken)
 KLAD_B = 34                            # het klad onder het verhaal (80×24); Tip krijgt de rest
@@ -63,11 +64,11 @@ TAAL = {"zinsdelen": ZD.ZinsdelenInvoer, "werkwoord": WW.WerkwoordInvoer}  # de 
 
 
 class VraagstukVakken:
-    """Voor BetaOefenaar: _stel_vraagstuk (de lus) en teken_vraagstuk (de vakken)."""
+    """Voor de Oefenaar (mengklasse): _stel_vraagstuk (de lus) en teken_vraagstuk (de vakken)."""
 
     def _stel_vraagstuk(self, kr, o, v, soort, ses, nr, resultaten, vrij):
         s = self.s
-        taal = TAAL.get(v.invoer)  # Taal: Zinsdelen en Werkwoordspelling (fase 6, terminal/beta_taal.py)
+        taal = TAAL.get(v.invoer)  # Taal: Zinsdelen en Werkwoordspelling (fase 6, terminal/taalvakken.py)
         # Oplossen, de Speurneus, een keuzevraag (Schatten en controleren), Zinsdelen of Werkwoordspelling
         obj = (taal or INVOER[v.invoer])(v, o)
         oplossen = isinstance(obj, VraagstukInvoer)
@@ -198,7 +199,6 @@ class VraagstukVakken:
             stap_h = 1
         else:
             stap_h = antw_h
-        from .beta import hint_regels
         mel = regels(obj.melding, b.w)[:2] if obj.melding else []
         hint = hint_regels(obj.hint_tekst(), b.w)[:2]
         return stap_h, mel, hint, gevraagd_onder
@@ -397,7 +397,6 @@ class VraagstukVakken:
         m = obj.m
         obj.plaats(b.x, b.w)
         lijnen = V.regels(m.verhaal.zinnen, b.w)
-        from .beta import hint_regels
         hint = hint_regels(obj.hint, b.w)[:2] if bezig else []
         onder = [] if bezig else regels(kop, b.w)  # juist/fout (een examen: "bewaard"; de keuze staat er met •)
         uitleg_h = UITLEG_MIN

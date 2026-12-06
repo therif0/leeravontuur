@@ -2,7 +2,8 @@
 
 Vrij oefenen, de reeks van 10, de tabel-oefening, het resultaat, fouten opnieuw en de herhaalbak doet de gewone
 Oefenaar. Hier staat alleen wat Maten anders heeft: zelf eenheden kiezen, de keuze van het niveau, en in het resultaat
-de tabel (juist antwoord, maar een fout in de tabel telt ook als fout).
+de tabel (juist antwoord, maar een fout in de tabel telt ook als fout). De tabel of het antwoordvak staat in het
+vak Vraag (OefenScherm.teken_scherm).
 """
 
 import curses
@@ -10,7 +11,6 @@ import curses
 from ...kern import leerjaren
 from ...kern.getal import fmt, lees_getal
 from ...kern.wiskunde import eenheden as E
-from ..beta import BetaOefenaar
 from ..oefenaar import Oefenaar
 from ..scherm import ENTER, ESC
 
@@ -135,23 +135,13 @@ class MatenOefenaar(Oefenaar):
         return regels + [("", "")]
 
 
-class BetaMatenOefenaar(MatenOefenaar, BetaOefenaar):
-    """Eenheden omzetten in vakken (de beta, fase 4b): de tabel of het antwoordvak in het vak Vraag
-    (BetaOefenaar.teken_scherm); de rest is MatenOefenaar."""
-
-
-def maten_klasse(app=None):
-    """De Oefenaar voor Eenheden omzetten: het nieuwe scherm (sinds 0.39.0 altijd)."""
-    return BetaMatenOefenaar
-
-
 def maten_oefenaar(app, kr):
-    return maten_klasse(app)(app, kr)
+    return MatenOefenaar(app, kr)
 
 
 def herhalen(app, kr, items):
     """Vragen uit de herhaalbak (met nieuwe getallen), op het eigen leerjaar van het kind; altijd als gewone vraag."""
-    return maten_klasse(app)(app, kr).herhalen(kr, items, {E.OMZETTEN.id: E.Maten()}, soort="Herhalen · eenheden")
+    return MatenOefenaar(app, kr).herhalen(kr, items, {E.OMZETTEN.id: E.Maten()}, soort="Herhalen · eenheden")
 
 
 def spiekbrief(app, kr):

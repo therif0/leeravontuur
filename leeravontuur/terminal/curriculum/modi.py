@@ -7,7 +7,6 @@ from functools import partial
 
 from ...kern import catalogus
 from ...kern import snelrekenen as SR
-from ..beta import oefenaar_klasse
 from ..oefenaar import Oefenaar
 from ..schermen import eenheden as EH
 from ..schermen.snelrekenen import Snelrekenen
@@ -18,7 +17,7 @@ _EENHEDEN_VORM = {"vrij": "Vrij oefenen", "reeks": "Reeks van 10", "tabel": "Tab
 
 def _oefenaar(vid, vorm, domein, app, kr):
     o = catalogus.ONDERWERPEN[vid]
-    scherm = oefenaar_klasse(domein, app)(app, kr, [o], domein)  # de nieuwe schermen (beta.DOMEINEN)
+    scherm = Oefenaar(app, kr, [o], domein)
     niveau = scherm.kies_niveau(kr + [_VORM_NAAM[vorm]], o)
     if niveau is None:
         return

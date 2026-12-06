@@ -8,7 +8,7 @@ from dataclasses import replace
 
 from ...kern import reeks
 from .. import curriculum as CU
-from ..beta import oefenaar_voor
+from ..oefenaar import Oefenaar
 from ..scherm import ENTER, ESC
 
 TITEL = "Gemengd oefenen"
@@ -96,7 +96,7 @@ class Gemengd:
                 continue
             self.app.onthoud_oefening({"onderwerp": "gemengd"})
             self.app.oefening_af(False)
-            af, nog = oefenaar_voor(self.app)(self.app, self.kruimel, [], TITEL).speel_plan(self.kruimel, plan, namen, labels())
+            af, nog = Oefenaar(self.app, self.kruimel, [], TITEL).speel_plan(self.kruimel, plan, namen, labels())
             if af:
                 self.app.oefening_af(True)
                 na = reeks.na_reeks(self.app.inst)  # "één keer" van de ouder vervalt
