@@ -82,9 +82,6 @@ class ZinsdelenInvoer(StappenHulp):
         return tuple(self.woorden[a:b + 1])
 
     # ---- vorm ---------------------------------------------------------------------------------------
-    def hoogte(self, nagekeken=False):
-        return RIJ + 4 if nagekeken else RIJ + 9
-
     def knoppen(self):
         if self.label == VERDELEN:
             k = [("←→", "gat", None), ("Spatie", "grens", ord(" ")), ("Enter", "klaar", 10)]
@@ -103,19 +100,6 @@ class ZinsdelenInvoer(StappenHulp):
         return k + [("Esc", "stoppen", ESC)]
 
     # ---- tekenen ------------------------------------------------------------------------------------
-    def teken(self, s, y, uitslag=None, hulp=False):
-        self.cursor_pos = None
-        if uitslag is None:
-            self.teken_opdracht(s, y)
-            self.teken_zin(s, y + RIJ, self.kleuren_nu(), bezig=True)
-            self.teken_voortgang(s, y + RIJ + 4)
-            for i, regel in enumerate(textwrap.wrap(self.tiptekst, 72)[:2]):
-                s.put(y + RIJ + 6 + i, self.x0, regel, "accent")
-            self.hint = self.hint_tekst()
-        else:  # nagekeken: de juiste ontleding, in kleur
-            s.put(y + RIJ - 2, self.x0, "Zo ontleed je deze zin:", "bold")  # onder het maatje (dat staat tot rij 9)
-            self.teken_zin(s, y + RIJ, self.juiste_kleuren(), bezig=False)
-
     def juiste_kleuren(self):
         """positie -> label van de juiste ontleding (na het nakijken)."""
         juist = {}
@@ -124,18 +108,6 @@ class ZinsdelenInvoer(StappenHulp):
                 for p in Z.verwacht(self.zin, label) or ():
                     juist.setdefault(p, label)
         return juist
-
-    def teken_opdracht(self, s, y):
-        if self.vrij:
-            namen = " · ".join(f"{l.upper()} {LETTERS[l]}" for l in LETTERS if LETTERS[l] in self.gevraagd)
-            s.put(y, self.x0, "Kleur alle persoonsvormen en hun onderwerp." if self.zin.samengesteld else
-                  "Kleur de zinsdelen.", "bold")
-            for i, regel in enumerate(textwrap.wrap(namen, OPDRACHT_BREED)[:2]):
-                s.put(y + 1 + i, self.x0, regel, "dim")
-        else:
-            s.put(y, self.x0, f"Stap {self.stap + 1} van {len(self.stappen)}: {self.vraag()}", "bold")
-            if self.label in KAN_GEEN:
-                s.put(y + 1, self.x0, "Duid het aan, of druk N (er is er geen).", "dim")
 
     def kleuren_nu(self):
         """positie -> label van wat er nu gekleurd staat (nagekeken stappen, of wat het kind vrij kleurde)."""
@@ -210,24 +182,6 @@ class ZinsdelenInvoer(StappenHulp):
                 teken = "|" if k in self.grenzen else " "
                 s.put(y + r, gx, teken, "cursor" if k == self.gat else "accent")
                 s.zones.voeg(y + r, gx - 1, 1, 2, ("gat", k))
-
-    def teken_voortgang(self, s, y):
-        if self.vrij or self.label == VERDELEN:
-            return
-        x = self.x0
-        for label in self.stappen:
-            if label == VERDELEN:
-                continue
-            if label in self.gevonden:
-                posities = self.gevonden[label]
-                tekst = Z.kort(self.zin, label, posities) if posities else "(geen)"
-                stuk, r = f"{Z.soort(label)} {tekst}", rol(label)
-            else:
-                stuk, r = f"{Z.soort(label)} …", "dim"
-            if x + len(stuk) > self.x0 + 74:
-                break
-            s.put(y, x, stuk, r)
-            x += len(stuk) + 4
 
     # ---- de schermen met vakken (terminal/beta_taal.py) ----------------------------------------------------
     toon_stappen = True  # het vak Stappen staat er altijd

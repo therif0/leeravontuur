@@ -133,7 +133,7 @@ class TestPast(unittest.TestCase):
         nakijken komt in fase 3 in het vak eronder)."""
         gezien = set()
         for o, v in VRAGEN:
-            if v.invoer not in INVOER:
+            if not hasattr(INVOER.get(v.invoer), "teken"):  # Vraagstukken en Taal: tests/test_beta*.py (past_op_elke_grootte)
                 continue
             gezien.add(v.invoer)
             for pw in (False, True):
@@ -157,7 +157,7 @@ class TestPast(unittest.TestCase):
                         self.assertLessEqual(rechts, b.x + b.w, [p for p in s.puts if p[2] > b.x + b.w][:2])
                         hoog = obj.hoogte(False)
                         self.assertLessEqual(hoog, b.h, v.invoer)
-        self.assertGreaterEqual(gezien, set(INVOER) - {"speur", "keuze"} | {"rooster", "staart", "tabel"})
+        self.assertGreaterEqual(gezien, {k for k, c in INVOER.items() if hasattr(c, "teken")} | {"rooster", "staart", "tabel"})
 
     def test_cijferen_past_met_de_vraag_de_tip_en_de_rand(self):
         """De beta (rooster en staartdeling): de band, het object, de melding en het vak Tip passen ook in de hoogte."""

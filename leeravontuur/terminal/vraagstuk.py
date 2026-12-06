@@ -26,22 +26,11 @@ OPWOORD = {"+": "optellen", "−": "aftrekken", "×": "vermenigvuldigen", ":": "
            "pct": "het procent berekenen", "heel": "delen", "rest": "delen (de rest)", "boven": "delen"}
 PLAN_TOETS = {"+": "+", "-": "−", "−": "−", "x": "×", "X": "×", "*": "×", ":": ":", "/": ":", "o": "omzetten"}
 ANTW_TEKENS = set("0123456789,.€ -:umin")  # ook 11.20 en 1 u 35 min
-MAX_KLAD = 8
 NAAST_MAATJE, MAATJE_ONDER = 58, 9   # tot rij 9 staat rechts het maatje: daar is een regel hoogstens 58 breed
 
 
 class VraagstukInvoer(Plaats):
     x0 = X                      # de linkerkant (het verhaal, de namen van de stappen)
-
-    @property
-    def x_stap(self):
-        """Waar de inhoud van een stap begint."""
-        return self.x0 + KOP - X
-
-    @property
-    def rechter(self):
-        """De rechterkant: in een vak die van het vak, anders kolom 78 (zoals vroeger)."""
-        return self.x0 + self.breed if self.in_vak else 78
 
     eigen_tekst = True
     eigen_tip = True
@@ -88,19 +77,6 @@ class VraagstukInvoer(Plaats):
         self.kb.buf = tekst
 
     # ---- vorm ----------------------------------------------------------------------------------------
-    def verhaal_h(self):
-        return len(self.lijnen) + 2
-
-    def klad_h(self):
-        return max(2, min(MAX_KLAD, 16 - self.verhaal_h() - 6))
-
-    def hoogte(self, nagekeken=False):
-        if nagekeken and not self.uitwerking:
-            return self.verhaal_h() + 1
-        if nagekeken:
-            return self.verhaal_h() + 4 + len(self.m.stappen) + len(self.controle_regels())
-        return self.verhaal_h() + 4 + self.klad_h() + 2
-
     def knoppen(self):
         k = [("Tab", ("uit het klad" if self.fase == REKEN else "klad") if self.vakken else "volgende stap", TAB)]
         if self.fase == LEES:
@@ -110,32 +86,9 @@ class VraagstukInvoer(Plaats):
         return k + [("Esc", "stoppen", ESC)]
 
     # ---- tekenen -------------------------------------------------------------------------------------
-    def teken(self, s, y, uitslag=None, hulp=False):
-        bezig = uitslag is None
-        self.cursor_pos = None
-        self.teken_verhaal(s, y, bezig)
-        r = y + self.verhaal_h()
-        if bezig:
-            self.teken_stappen(s, r)
-            self.hint = self.hint_tekst()
-        elif self.uitwerking:
-            self.teken_uitwerking(s, r, uitslag)
-        else:  # zonder hulp (een examen): alleen wat het kind zelf schreef, niet of het juist was
-            s.put(r, self.x0, "Antwoord:", "bold")
-            s.put(r, self.x_stap, self.jouw_antwoordzin()[:max(0, self.rechter - self.x_stap)], "")
-
     def jouw_antwoordzin(self):
         voor, na = self.m.antwoordzin
         return f"{voor}{self.antw.strip()}{na}"
-
-    def teken_verhaal(self, s, y, bezig):
-        breed = VS.BREEDTE + 4
-        s.put(y, self.x0, "┌ Het verhaal " + "─" * (breed - 15) + "┐", "dim")
-        for i in range(len(self.lijnen)):
-            s.put(y + 1 + i, self.x0, "│", "dim")
-            s.put(y + 1 + i, self.x0 + breed - 1, "│", "dim")
-        self.teken_tekst(s, y + 1, self.x0 + 2, bezig)
-        s.put(y + len(self.lijnen) + 1, self.x0, "└" + "─" * (breed - 2) + "┘", "dim")
 
     def teken_tekst(self, s, y, x0, bezig, vraagzin=False):
         """Het verhaal zelf (zonder kader), vanaf rij y en kolom x0: de gegevens om aan te duiden (klikbaar), na tip 1
@@ -171,13 +124,6 @@ class VraagstukInvoer(Plaats):
     def cursor_rol(self):
         """De cursor op een getal of een keuze: in de schermen met vakken donkergeel (zoals in het rooster)."""
         return "invulcursor" if self.vakken else "cursor"
-
-    def kop(self, s, y, fase):
-        plan = VS.STAPPENPLAN[fase]
-        actief = fase == self.fase
-        tekst = f"{'▸' if actief else ' '}{plan['nr']} {plan['naam']}"
-        s.put(y, self.x0, tekst, "accent" if actief else "bold")
-        s.zones.voeg(y, self.x0, 1, KOP - X - 1, ("fase", fase))
 
     def teken_lees(self, s, r, x, rechts=78, gevraagd_onder=False):
         """Stap 1: de aangeduide gegevens (rij r) en wat er gevraagd wordt (rij r + 1, of met gevraagd_onder de keuze
@@ -273,28 +219,6 @@ class VraagstukInvoer(Plaats):
             s.put(y, px, plan, "" if self.plan else "dim")
             s.zones.voeg(y, px, 1, len(plan), ("fase", PLAN))
 
-    def teken_stappen(self, s, r):
-        # 1 Lees: gegeven en gevraagd
-        self.kop(s, r, LEES)
-        self.teken_lees(s, r, self.x_stap)
-        # 2 Plan
-        self.kop(s, r + 2, PLAN)
-        self.teken_plan(s, r + 2, self.x_stap)
-        # 3 Reken: het klad
-        self.kop(s, r + 3, REKEN)
-        kh = self.klad_h()
-        plek = self.kb.teken(s, r + 3, self.x_stap, 54, kh, self.fase == REKEN, ("fase", REKEN))
-        if plek:
-            self.cursor_pos = plek
-        # 4 Controle: de antwoordzin
-        yc = r + 3 + kh
-        self.kop(s, yc, CONTROLE)
-        self.teken_controle(s, yc, self.x_stap)
-        # de tip
-        if self.tiptekst:
-            for i, stuk in enumerate(textwrap.wrap(self.tiptekst, self.breed if self.in_vak else 76)[:2]):
-                s.put(yc + 1 + i, self.x0, stuk, "accent")
-
     def stappen_regels(self, uitslag=None, examen=False):
         """Het vak Stappen (de schermen met vakken): per stap (tekst, rol, klik), ✔ gedaan, ▸ nu, met eronder kort wat
         er al is (bv. "3 van 3", "+ dan :", "2 regels ✔")."""
@@ -325,45 +249,6 @@ class VraagstukInvoer(Plaats):
             if kort[fase]:
                 uit.append((f"    {kort[fase]}", "dim", ("fase", fase) if uitslag is None else None))
         return uit
-
-    def teken_uitwerking(self, s, r, uitslag):
-        m = self.m
-        nodig = [g for g in m.gegevens.values() if g.nodig]
-        overbodig = [g for g in m.gegevens.values() if not g.nodig]
-        s.put(r, self.x0, "Gegeven:", "bold")
-        tekst = "  ·  ".join(f"{g.tekst} ({g.naam})" for g in nodig)
-        if len(tekst) > 66:
-            tekst = "  ·  ".join(g.tekst for g in nodig)
-        if self.in_vak:  # in een vak: alleen wat binnen de rand past
-            ruimte = self.rechter - self.x_stap
-            s.put(r, self.x_stap, tekst[:ruimte], "")
-            rest = ruimte - len(tekst) - 3
-            if overbodig and rest > 0:
-                s.put(r, self.x_stap + len(tekst) + 3, f"niet nodig: {overbodig[0].tekst}"[:rest], "dim")
-        else:
-            s.put(r, self.x_stap, tekst[:66], "")
-            if overbodig:
-                s.put(r, self.x_stap + min(len(tekst), 66) + 3,
-                      f"niet nodig: {overbodig[0].tekst}"[:78 - KOP - len(tekst) - 3], "dim")
-        s.put(r + 1, self.x0, "Gevraagd:", "bold")
-        s.put(r + 1, self.x_stap, m.gevraagd, "")
-        s.put(r + 2, self.x0, "Oplossing:", "bold")
-        for i, st in enumerate(m.stappen):
-            s.put(r + 2 + i, self.x_stap, st.reken, "")
-            rest = (self.rechter - self.x_stap if self.in_vak else 78 - KOP) - len(st.reken) - 3
-            if rest > 0 or not self.in_vak:
-                s.put(r + 2 + i, self.x_stap + len(st.reken) + 3, f"← {st.naam}"[:rest], "dim")
-        ya = r + 2 + len(m.stappen)
-        s.put(ya, self.x0, "Antwoord:", "bold")
-        s.put(ya, self.x_stap, VS.antwoordzin(m, self.v.antwoord), "goed" if uitslag else "")
-        for i, regel in enumerate(self.controle_regels()):
-            s.put(ya + 1 + i, self.x_stap, regel, "dim")
-
-    def controle_regels(self):
-        """'Kan dat? …' onder het antwoord, over hoogstens 2 regels."""
-        if not self.m.controle:
-            return []
-        return textwrap.wrap(f"Kan dat? {self.m.controle[2]}", self.rechter - self.x_stap)[:2]
 
     def hint_tekst(self):
         hint = self._hint()
@@ -690,24 +575,6 @@ INVOER = {"vraagstuk": VraagstukInvoer}
 
 # ---- de Speurneus en de keuzevragen (schatten, kan dat kloppen?) ------------------------------------------
 
-def teken_kader(s, y, lijnen, sleutels=False, titel="Het verhaal", x0=X):
-    """Het verhaal in een kader (zonder aanduiden). Geeft de hoogte."""
-    breed = VS.BREEDTE + 4
-    s.put(y, x0, f"┌ {titel} " + "─" * (breed - 4 - len(titel)) + "┐", "dim")
-    for i, regel in enumerate(lijnen):
-        yy = y + 1 + i
-        s.put(yy, x0, "│", "dim")
-        s.put(yy, x0 + breed - 1, "│", "dim")
-        x = x0 + 2
-        for woord in regel:
-            for tekst, gid, sleutel in woord:
-                s.put(yy, x, tekst, "bold" if gid else "accent" if sleutel and sleutels else "")
-                x += len(tekst)
-            x += 1
-    s.put(y + len(lijnen) + 1, x0, "└" + "─" * (breed - 2) + "┘", "dim")
-    return len(lijnen) + 2
-
-
 class _MetTip(Plaats):
     uitwerking = True  # na het nakijken tonen wat juist was; zonder hulp (een examen) niet: dat zet de Oefenaar
     x0 = X
@@ -723,13 +590,6 @@ class _MetTip(Plaats):
 
     def spiekbrief_bekeken(self):
         pass  # de tip telt al
-
-    def tip_h(self):
-        return 1 if self.tip_aan else 0
-
-    def teken_tip(self, s, y):
-        if self.tip_aan:
-            s.put(y, self.x0, ("Tip: " + self.o.tip(self.v))[:76], "accent")
 
     def bewaar(self):
         self.extra = {"tips": 1} if self.tip_aan else None
@@ -750,45 +610,9 @@ class SpeurInvoer(_MetTip):
         self.uitleg_na, self.extra = [], None
         self.hint = self.HINT_REGEL
 
-    def hoogte(self, nagekeken=False):
-        return len(self.lijnen) + 2 + 1 + self.n + (1 if self.regel is None and not nagekeken else 0) + \
-            (4 if self.regel and not nagekeken else 0) + (0 if nagekeken else self.tip_h())
-
     def knoppen(self):
         return [("↑↓", "kiezen", None), ("Enter", "ok", 10), ("F1", "leerstof" if self.tip_aan else "tip", HULP),
                 ("Esc", "stoppen", ESC)]
-
-    def teken(self, s, y, uitslag=None, hulp=False):
-        bezig = uitslag is None
-        r = y + teken_kader(s, y, self.lijnen, x0=self.x0)
-        s.put(r, self.x0, f"{self.m.wie} loste het zo op. Zit er een fout in?", "bold")
-        for i, tekst in enumerate(self.m.regels, 1):
-            yy = r + i
-            gekozen = self.regel == i or (self.regel is None and bezig and self.sel == i)
-            teken = " "
-            rol = "cursor" if gekozen and bezig else ""
-            if not bezig and not self.uitwerking:  # een examen: alleen wat het kind koos
-                teken = "•" if self.regel == i else " "
-            elif not bezig:
-                if i == self.m.fout:
-                    teken, rol = "✘", "fout"
-                elif self.regel == i:
-                    teken, rol = "?", "accent"
-            s.put(yy, self.x0 + 2, f"{i}. {teken} {tekst}"[:NAAST_MAATJE if yy <= MAATJE_ONDER else 76], rol)
-            if bezig and self.regel is None:
-                s.zones.voeg(yy, self.x0, 1, 76, ("regel", i))
-        yy = r + self.n + 1
-        if bezig and self.regel is None:
-            s.put(yy, self.x0 + 2, "0.   Alles is juist!", "cursor" if self.sel == 0 else "goed")
-            s.zones.voeg(yy, self.x0, 1, 30, ("regel", 0))
-        elif bezig:
-            s.put(yy, self.x0, f"Wat ging er mis in regel {self.regel}?", "bold")
-            for j, reden in enumerate(self.m.redenen):
-                s.put(yy + 1 + j, self.x0 + 2, f"{'abc'[j]}) {reden}"[:76], "cursor" if self.reden == j else "")
-                s.zones.voeg(yy + 1 + j, self.x0, 1, 76, ("reden", j))
-            yy += 3
-        if bezig:
-            self.teken_tip(s, yy + 1)
 
     def toets(self, k):
         if k == HULP:
@@ -925,33 +749,9 @@ class KeuzeInvoer(_MetTip):
         letters = ", ".join("abc"[:len(self.m.opties)])
         self.hint = f"{letters} (of ↑↓ en Enter, of klik) = kies"
 
-    def hoogte(self, nagekeken=False):
-        return len(self.lijnen) + 2 + len(self.vraag) + 1 + len(self.m.opties) + (0 if nagekeken else self.tip_h())
-
     def knoppen(self):
         return [("↑↓", "kiezen", None), ("Enter", "ok", 10), ("F1", "leerstof" if self.tip_aan else "tip", HULP),
                 ("Esc", "stoppen", ESC)]
-
-    def teken(self, s, y, uitslag=None, hulp=False):
-        bezig = uitslag is None
-        r = y + teken_kader(s, y, self.lijnen, x0=self.x0)
-        for i, regel in enumerate(self.vraag):
-            s.put(r + i, self.x0, regel, "bold")
-        r += len(self.vraag) + 1
-        for j, optie in enumerate(self.m.opties):
-            teken, rol = " ", "cursor" if bezig and self.sel == j else ""
-            if not bezig and not self.uitwerking:  # een examen: alleen wat het kind koos
-                teken = "•" if j == self.gekozen else " "
-            elif not bezig:
-                if j == self.m.juist:
-                    teken, rol = "✔", "goed"
-                elif j == self.gekozen:
-                    teken, rol = "✘", "fout"
-            s.put(r + j, self.x0 + 2, f"{teken} {'abc'[j]}) {optie}", rol)
-            if bezig:
-                s.zones.voeg(r + j, self.x0, 1, 60, ("optie", j))
-        if bezig:
-            self.teken_tip(s, r + len(self.m.opties))
 
     def toets(self, k):
         if k == HULP:

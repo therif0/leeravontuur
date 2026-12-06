@@ -88,25 +88,6 @@ class Kladblad:
             self.buf += ch
         return None
 
-    def teken_kader(self, s, y, x, breed, n, status=None):
-        """Na het nakijken: de laatste n regels in een kader "Jouw klad" (#22), elk met zijn nummer en ✔ / ✘ / ! / ·.
-        status = per regel uit kern/klad.analyseer ('goed', 'ok', 'reken', 'denk' of None); zonder status telt alleen
-        of de som klopt. Neemt n + 2 rijen."""
-        s.put(y, x, "┌ Jouw klad " + "─" * (breed - 13) + "┐", "dim")
-        eerste = len(self.regels) - n
-        for i, (tekst, regel) in enumerate(self.regels[eerste:]):
-            nr = eerste + i
-            teken, rol = self.merk(nr, status)
-            inhoud = f"{nr + 1} {regel.netjes or tekst}"
-            if len(inhoud) > breed - 6:
-                inhoud = inhoud[:breed - 7] + "…"
-            s.put(y + 1 + i, x, "│ " + inhoud.ljust(breed - 6), "dim")
-            s.put(y + 1 + i, x + 2, inhoud[:len(str(nr + 1))], "dim")
-            s.put(y + 1 + i, x + 2 + len(str(nr + 1)) + 1, inhoud[len(str(nr + 1)) + 1:], "")
-            s.put(y + 1 + i, x + breed - 4, f" {teken} │", "dim")
-            s.put(y + 1 + i, x + breed - 3, teken, rol)
-        s.put(y + 1 + n, x, "└" + "─" * (breed - 2) + "┘", "dim")
-
     def merk(self, nr, status=None):
         """Het teken en de rol van regel nr na het nakijken: ! (een denkfout), ✘ (een rekenfout), ✔ of ·."""
         st = status[nr] if status and nr < len(status) else None

@@ -48,9 +48,6 @@ class WerkwoordInvoer(StappenHulp):
         return self.stappen[min(self.stap, len(self.stappen) - 1)]
 
     # ---- vorm ---------------------------------------------------------------------------------------
-    def hoogte(self, nagekeken=False):
-        return RIJ + 2 if nagekeken else RIJ + 9
-
     def knoppen(self):
         if self.nu.soort == "keuze":
             k = [("↑↓", "kies", None), ("Enter", "ok", 10)]
@@ -64,78 +61,6 @@ class WerkwoordInvoer(StappenHulp):
         return k + [("Esc", "stoppen", ESC)]
 
     # ---- tekenen ------------------------------------------------------------------------------------
-    def teken(self, s, y, uitslag=None, hulp=False):
-        self.cursor_pos = None
-        if uitslag is not None:  # nagekeken: de zin met de juiste vorm
-            s.put(y + RIJ - 2, self.x0, "De zin in de verleden tijd:" if self.zin.omzetten else "De zin met de juiste vorm:",
-                  "bold")
-            self.teken_zin(s, y + RIJ, self.zin.antwoord, "goed")
-            return
-        stap = self.nu
-        kop = stap.vraag if len(self.stappen) == 1 else f"Stap {self.stap + 1} van {len(self.stappen)}: {stap.vraag}"
-        s.put(y, self.x0, kop, "bold")
-        if stap.sub:
-            s.put(y + 1, self.x0, stap.sub, "dim")
-        rij = y + RIJ + 2
-        if self.zin.omzetten:  # de zin van nu (met de pv aangeduid), en eronder de zin van toen met het vak
-            self.teken_bron(s, y + RIJ)
-            if stap.naam == "vorm":
-                s.put(rij, self.x0, "Verleden tijd:", "dim")
-                self.teken_zin(s, rij + 1, self.buf, "veld")
-        else:
-            self.teken_zin(s, y + RIJ, self.buf if stap.naam == "vorm" else None, "veld")
-        if stap.soort == "keuze":
-            for i, tekst in enumerate(stap.opties):
-                regel = f" {i + 1}  {tekst} "
-                s.put(rij + i, self.x0 + 3, regel, "cursor" if i == self.keuze else "")
-                s.zones.voeg(rij + i, self.x0 + 3, 1, len(regel), ("optie", i))
-        elif stap.soort == "typ" and stap.naam != "vorm":  # een woord typen (de stam)
-            s.put(rij, self.x0 + 3, stap.voor, "bold")
-            x = self.x0 + 3 + len(stap.voor) + 1
-            s.tekstvak(rij, x, self.buf, MAX_WOORD, "veld")
-            self.cursor_pos = (rij, x + 1 + len(self.buf))
-        if any(st.kofschip for st in self.alle) and not self.direct:
-            self.teken_kofschip(s, y + RIJ + 5)
-        self.teken_gevonden(s, y + RIJ + 6)
-        for i, regel in enumerate(textwrap.wrap(self.tiptekst, 72)[:2]):
-            s.put(y + RIJ + 7 + i, self.x0, regel, "accent")
-        self.hint = {"keuze": "↑↓ of het cijfer, Enter = kies", "woord": "←→ woord, Enter = dit is de persoonsvorm"
-                     }.get(stap.soort, "Typ het woord, Enter = klaar")
-
-    def teken_zin(self, s, y, vak, rol, x=None):
-        """De zin (rij y): vak = None (het gat ___), of de tekst in het vak (bij het typen en na het nakijken)."""
-        zin, x = self.zin, self.x0 + 3 if x is None else x
-        if zin.voor:
-            s.put(y, x, zin.voor)
-            x += len(zin.voor) + 1
-        if vak is None:
-            s.put(y, x, W.GAT, "bold")
-            x += len(W.GAT)
-        elif rol == "veld":
-            breed = max(len(zin.antwoord), len(vak), 8) + 2
-            s.tekstvak(y, x, vak, breed, "veld")
-            self.cursor_pos = (y, x + 1 + len(vak))
-            x += breed + 2
-        else:  # nagekeken: de juiste vorm, met een hoofdletter als de zin ermee begint
-            vorm = vak if zin.voor else vak[:1].upper() + vak[1:]
-            s.put(y, x, vorm, rol)
-            x += len(vorm)
-        na = zin.na if zin.na[:1] in ".?!," else " " + zin.na
-        s.put(y, x, na)
-        if not zin.omzetten:
-            s.put(y, x + len(na) + 2, f"({zin.inf})", "dim")
-
-    def teken_bron(self, s, y):
-        """De zin in de tegenwoordige tijd, woord per woord: de cursor bij het zoeken van de pv; is de pv gevonden,
-        dan staat ze in de kleur van de pv (zoals bij Zinsdelen)."""
-        zoeken, x = self.nu.soort == "woord", self.x0 + 3
-        for i, woord in enumerate(self.woorden):
-            pv = i == self.zin.pv_plek and "pv" in self.gedaan
-            s.put(y, x, woord, "cursor" if zoeken and i == self.keuze else "z_pv" if pv else "")
-            if zoeken:
-                s.zones.voeg(y, x, 1, len(woord), ("woord", i))
-            x += len(woord) + 1
-
     def teken_kofschip(self, s, y, x=None):
         """'t kofschip, letter per letter; de letter van dit werkwoord licht op zodra die stap klaar is."""
         licht = next((st.kofschip for st in self.alle if st.kofschip and st.naam in self.gedaan), "")
@@ -144,11 +69,6 @@ class WerkwoordInvoer(StappenHulp):
             aan = bool(licht) and stuk.strip("'") in licht and stuk not in ("o", "i")
             s.put(y, x, stuk, "cursor" if aan else "dim")
             x += len(stuk) + 1 + (stuk == "'t")
-
-    def teken_gevonden(self, s, y):
-        stukken = [self.gedaan[st.naam] for st in self.alle if st.naam in self.gedaan and self.gedaan[st.naam]]
-        if stukken and not self.direct:
-            s.put(y, self.x0, ("✔ " + " · ".join(stukken))[:74], "goed")
 
     # ---- de schermen met vakken (terminal/beta_taal.py) ----------------------------------------------------
     stappen_breed = None  # de maat van het vak Stappen (gezet door het scherm): de tekst van een stap breekt af,
@@ -243,7 +163,7 @@ class WerkwoordInvoer(StappenHulp):
         return y - y0
 
     def leg_zin(self, s, y, x, breed, vak, rol):
-        """De zin zoals teken_zin, maar woord per woord binnen breed (een lange zin breekt af). Geeft het aantal
+        """De zin woord per woord binnen breed (een lange zin breekt af). Geeft het aantal
         rijen; met s = None wordt er alleen gemeten."""
         zin = self.zin
         stukken = [dict(t=w) for w in zin.voor.split()]
