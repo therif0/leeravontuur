@@ -108,9 +108,9 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
             return self._stel_vraagstuk(kr, o, v, soort, ses, nr, resultaten, vrij)
         if v.invoer in INVOER_BETA:
             return self._stel_rooster(kr, o, v, soort, ses, nr, resultaten, vrij)
-        if gewoon(v):
-            return self._stel_gewoon(kr, o, v, soort, ses, nr, resultaten, vrij)
-        return super()._stel_vraag(kr, o, v, soort, ses, nr, resultaten, vrij)
+        # al de rest heeft een gewoon antwoordvak (gewoon(v)); Maten en de tabel hebben een eigen scherm
+        # (Oefenaar._stel_vraag_scherm) en komen hier niet
+        return self._stel_gewoon(kr, o, v, soort, ses, nr, resultaten, vrij)
 
     def _stel_rooster(self, kr, o, v, soort, ses, nr, resultaten, vrij):
         """Een invoer-object in vakken: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
