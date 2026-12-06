@@ -76,5 +76,5 @@ Module-level code that runs when the file is imported (registrations, class bodi
 | tip | A hint (F1). |
 | denkfout | A recognised thinking error, with its own hint. |
 | invoer-object | A class that draws and handles one kind of answer (grid, fraction bar, clock hands, ...). |
-| vak (panel) | A bordered panel of the newer screen layout, behind `LEERAVONTUUR_BETA=1`. |
+| vak (panel) | A bordered panel of the screen layout (the only layout since 0.39.0). |
 | werkbestand | A short plan in `werk/` that comes before building. |

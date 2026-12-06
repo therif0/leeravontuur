@@ -1,6 +1,6 @@
-"""Schermen 1.0, fase 6 (beta): Taal in vakken (terminal/beta_taal.py), alleen met LEERAVONTUUR_BETA=1. 6a = Zinsdelen,
+"""Schermen 1.0, fase 6: Taal in vakken (terminal/beta_taal.py; sinds 0.39.0 altijd). 6a = Zinsdelen,
 6b = Werkwoordspelling. Vraag (de opdracht, het werk, de melding, de hint; Tab in de rand), Tip, de leerstof, het
-maatje en Stappen. De gewone schermen blijven zoals ze waren (tests/test_taal_scherm.py, test_taal_werkwoorden.py)."""
+maatje en Stappen. Zie ook tests/test_taal_scherm.py en test_taal_werkwoorden.py."""
 
 import curses
 import random
@@ -9,9 +9,8 @@ from unittest import mock
 from leeravontuur.terminal import beta
 from leeravontuur.kern.taal import werkwoorden as W
 from leeravontuur.terminal.curriculum.taal import WERKWOORDSPELLING, ZINSONTLEDING
-from leeravontuur.terminal.oefenaar import Oefenaar
 
-from test_beta import MetBeta
+from test_beta import zoals_vroeger
 from test_schermen import ESC, F1, OK, Basis, naar
 from test_taal_scherm import EMMA, GROOT, GROOT_JUIST, JUF, OMA, OMA_JUIST, ONDERWERP, vaste_zin
 import test_taal_werkwoorden as TW
@@ -23,8 +22,8 @@ SP, TAB = " ", "\t"
 
 class TestZinsdelenInVakken(Basis):
 
-    def speel_zin(self, haakjes, toetsen, aan="1", niveau=OK, **opties):
-        with MetBeta(aan), vaste_zin(haakjes):
+    def speel_zin(self, haakjes, toetsen, niveau=OK, **opties):
+        with vaste_zin(haakjes):
             return self.speel([*naar(ONDERWERP, "Enter", niveau=niveau), *toetsen, *[ESC] * 6], **opties)
 
     def laatste(self, scherm, tekst):
@@ -32,13 +31,10 @@ class TestZinsdelenInVakken(Basis):
 
     def test_keuze(self):
         self.assertIn(ZINSONTLEDING, beta.DOMEINEN)
-        with MetBeta("1"):
-            self.assertIs(beta.oefenaar_klasse(ZINSONTLEDING), beta.BetaOefenaar)
-        with MetBeta(None):
-            self.assertIs(beta.oefenaar_klasse(ZINSONTLEDING), Oefenaar)
+        self.assertIs(beta.oefenaar_klasse(ZINSONTLEDING), beta.BetaOefenaar)
 
     def test_bewaard_zoals_op_het_gewone_scherm(self):
-        """Dezelfde toetsen geven met en zonder beta dezelfde bewaarde antwoorden: meteen juist, fout met een tip en
+        """Dezelfde toetsen geven dezelfde bewaarde antwoorden als vroeger op de oude schermen: meteen juist, fout met een tip en
         een tweede kans, twee keer fout (de uitleg), Tab heen en terug, vrij kleuren."""
         toetsen = [*OMA_JUIST, OK,
                    OK, F1, F1, R, OK, *OMA_JUIST[2:], OK,
@@ -46,15 +42,11 @@ class TestZinsdelenInVakken(Basis):
                    R, OK, TAB, TAB, *OMA_JUIST[2:], OK,
                    TAB, R, "p", R, "o", R, SP, "l", R, SP, "m", OK, OK, OK]
         velden = ("vraag", "gegeven", "juist", "diagnose", "hulp", "extra", "verwacht", "vaardigheid", "modus")
-        uit = []
-        for aan in ("1", None):
-            self.tearDown()
-            self.setUp()
-            scherm, app = self.speel_zin(OMA, toetsen, aan=aan)
-            uit.append([{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)])
-            self.assertEqual(self.ergens(scherm, "╭─┤ Stappen ├"), aan == "1")
-        self.assertEqual([r["juist"] for r in uit[0]], [1, 1, 0, 1, 0])
-        self.assertEqual(uit[0], uit[1])
+        scherm, app = self.speel_zin(OMA, toetsen)
+        uit = [{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)]
+        self.assertTrue(self.ergens(scherm, "╭─┤ Stappen ├"))
+        self.assertEqual([r["juist"] for r in uit], [1, 1, 0, 1, 0])
+        zoals_vroeger(self, "TestZinsdelenInVakken.test_bewaard_zoals_op_het_gewone_scherm", uit)
 
     def test_vakken_stappen_en_de_spiekbrief_bij_de_stap(self):
         scherm, _ = self.speel_zin(OMA, [R, OK])
@@ -143,9 +135,8 @@ class TestZinsdelenInVakken(Basis):
                     self.tearDown()
                     self.setUp()
                     random.seed(7)
-                    with MetBeta("1"):
-                        scherm, app = self.speel([*naar(ONDERWERP, "Enter", niveau=niveau), *[F1, SP, OK, R, OK, OK] * 30,
-                                                  *[ESC] * 6], hoogte=h, breedte=w)
+                    scherm, app = self.speel([*naar(ONDERWERP, "Enter", niveau=niveau), *[F1, SP, OK, R, OK, OK] * 30,
+                                              *[ESC] * 6], hoogte=h, breedte=w)
                     self.assertGreaterEqual(len(app.opslag.antwoorden(app.kind.id)), 4)
                     ind = I.oefenscherm(h, w, maatje=True)
                     kolommen = {ind.links.x, ind.links.rechts - 1, ind.maatje.x, ind.maatje.rechts - 1}
@@ -161,10 +152,6 @@ class TestZinsdelenInVakken(Basis):
                             tip = next(i for i, r in enumerate(rijen) if "╭─┤ Tip" in r)
                             self.assertNotIn("╰", rijen[tip + 1][ind.links.x:ind.links.x + 3])
 
-    def test_zonder_beta_het_gewone_scherm(self):
-        scherm, _ = self.speel_zin(OMA, OMA_JUIST, aan=None)
-        self.assertFalse(self.ergens(scherm, "╭─┤ Stappen ├"))
-        self.assertTrue(self.ergens(scherm, "Elk zinsdeel juist, meteen!"))
 
 
 BS = "\b"
@@ -173,20 +160,18 @@ BS = "\b"
 class TestWerkwoordInVakken(Basis):
     """6b: Werkwoordspelling in vakken (werk/werkwoord-scherm.md, de 7 aanbevelingen, de vader 5/12)."""
 
-    def speel_zin(self, z, toetsen, aan="1", niveau=OK, **opties):
-        with MetBeta(aan):
-            return TW.TestHetScherm.speel_zin(self, z, [*toetsen, *[ESC] * 6], niveau=niveau, **opties)
+    def speel_zin(self, z, toetsen, niveau=OK, **opties):
+        return TW.TestHetScherm.speel_zin(self, z, [*toetsen, *[ESC] * 6], niveau=niveau, **opties)
 
     def laatste(self, scherm, tekst):
         return next(b for b in reversed(scherm.beelden) if tekst in b)
 
     def test_keuze(self):
         self.assertIn(WERKWOORDSPELLING, beta.DOMEINEN)
-        with MetBeta("1"):
-            self.assertIs(beta.oefenaar_klasse(WERKWOORDSPELLING), beta.BetaOefenaar)
+        self.assertIs(beta.oefenaar_klasse(WERKWOORDSPELLING), beta.BetaOefenaar)
 
     def test_bewaard_zoals_op_het_gewone_scherm(self):
-        """Dezelfde toetsen geven met en zonder beta dezelfde bewaarde antwoorden, in elk onderwerp: meteen juist, een
+        """Dezelfde toetsen geven dezelfde bewaarde antwoorden als vroeger op de oude schermen, in elk onderwerp: meteen juist, een
         fout in de vorm (tweede kans), twee keer fout, een fout in een stap, Tab (meteen typen)."""
         reeksen = [
             (FIETS, [*FIETS_JUIST, OK,
@@ -201,17 +186,15 @@ class TestWerkwoordInVakken(Basis):
             (WORD, ["2", *"word", OK, "2", "1", *"word", OK, OK]),
         ]
         velden = ("vraag", "gegeven", "juist", "diagnose", "hulp", "extra", "verwacht", "vaardigheid", "modus")
-        for z, toetsen in reeksen:
+        for i, (z, toetsen) in enumerate(reeksen):
             with self.subTest(z.inf):
-                uit = []
-                for aan in ("1", None):
-                    self.tearDown()
-                    self.setUp()
-                    scherm, app = self.speel_zin(z, toetsen, aan=aan)
-                    uit.append([{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)])
-                    self.assertEqual(self.ergens(scherm, "╭─┤ Stappen ├"), aan == "1")
-                self.assertTrue(uit[0])
-                self.assertEqual(uit[0], uit[1])
+                self.tearDown()
+                self.setUp()
+                scherm, app = self.speel_zin(z, toetsen)
+                uit = [{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)]
+                self.assertTrue(self.ergens(scherm, "╭─┤ Stappen ├"))
+                self.assertTrue(uit)
+                zoals_vroeger(self, f"TestWerkwoordInVakken.test_bewaard_zoals_op_het_gewone_scherm:{i}:{z.inf}", uit)
 
     def test_stappen_kofschip_en_de_leerstof_bij_de_stap(self):
         scherm, _ = self.speel_zin(FIETS, ["1", *"fiets", OK])
@@ -300,9 +283,8 @@ class TestWerkwoordInVakken(Basis):
                         rng = random.Random(len(o.id) + h)
                         random.seed(h)
                         toetsen = [rng.choice(pool) for _ in range(120)]
-                        with MetBeta("1"):
-                            scherm, app = self.speel([*naar(o.id, "Enter", niveau=niveau), *toetsen, *[ESC] * 6],
-                                                     hoogte=h, breedte=w)
+                        scherm, app = self.speel([*naar(o.id, "Enter", niveau=niveau), *toetsen, *[ESC] * 6],
+                                                 hoogte=h, breedte=w)
                         ind = I.oefenscherm(h, w, maatje=True)
                         kolommen = {ind.links.x, ind.links.rechts - 1, ind.maatje.x, ind.maatje.rechts - 1}
                         beelden = [b for b in scherm.beelden if "╭─┤ Vraag" in b]

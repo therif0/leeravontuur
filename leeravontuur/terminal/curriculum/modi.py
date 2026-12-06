@@ -18,7 +18,7 @@ _EENHEDEN_VORM = {"vrij": "Vrij oefenen", "reeks": "Reeks van 10", "tabel": "Tab
 
 def _oefenaar(vid, vorm, domein, app, kr):
     o = catalogus.ONDERWERPEN[vid]
-    scherm = oefenaar_klasse(domein, app)(app, kr, [o], domein)  # de nieuwe schermen als ze aan staan (beta.aan)
+    scherm = oefenaar_klasse(domein, app)(app, kr, [o], domein)  # de nieuwe schermen (beta.DOMEINEN)
     niveau = scherm.kies_niveau(kr + [_VORM_NAAM[vorm]], o)
     if niveau is None:
         return

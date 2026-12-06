@@ -214,23 +214,20 @@ class TestNadruk(unittest.TestCase):
 
 class TestSchermen(Basis):
     def test_plaatswaarde_de_bedoelde_cijfer_omgekeerd(self):
-        """#75: in 4 586 606,62 staat de 6 vier keer; de bedoelde staat omgekeerd, op het gewone scherm en in de bèta."""
+        """#75: in 4 586 606,62 staat de 6 vier keer; de bedoelde staat omgekeerd."""
         from leeravontuur.terminal.nepscherm import NepScherm
         o = next(o for o in G.ALLE if o.id == "wiskunde.getallen.plaatswaarde")
         vraag = o.maak("5", rng=random.Random(5), data={"soort": "waarde"})
         i = vraag.nadruk[0]
-        for beta in (None, "1"):
-            with self.subTest(beta=beta):
+        for _ in range(1):  # vroeger: op het oude en het nieuwe scherm (sinds 0.39.0 alleen het nieuwe)
+            with self.subTest():
                 gezet, echt = [], NepScherm.addstr
 
                 def addstr(win, y, x, t, attr=0):
                     gezet.append((y, x, t, attr))
                     return echt(win, y, x, t, attr)
-                with mock.patch.dict(os.environ, {"LEERAVONTUUR_BETA": beta} if beta else {}), \
-                        mock.patch.object(NepScherm, "addstr", addstr), \
+                with mock.patch.object(NepScherm, "addstr", addstr), \
                         mock.patch.object(o, "maak", side_effect=lambda *a, **k: vraag):
-                    if not beta:
-                        os.environ.pop("LEERAVONTUUR_BETA", None)
                     scherm, _ = self.speel([*naar_onderwerp(o), "Enter", ESC, ESC, ESC, ESC, ESC, ESC])
                 self.assertTrue(self.ergens(scherm, vraag.tekst[i - 10:i + 6]))  # gewoon leesbaar
                 self.assertFalse(any(max(b) >= "\U000F0000" for b in scherm.beelden if b))

@@ -1,4 +1,4 @@
-"""De beta van de schermen 1.0 (werk/schermen.md): de oefeningen in vakken, alleen met LEERAVONTUUR_BETA=1.
+"""De nieuwe schermen (schermen 1.0, werk/schermen.md): de oefeningen in vakken (sinds 0.39.0 altijd).
 Fase 2: Cijferen (rooster en staartdeling). Fase 3: de vragen met een gewoon antwoordvak (Getallen, Hoofdrekenen,
 Breuken en procenten, Meten, Tijd/geld/snelheid), met klad, tips, spiekbrief, tweede kans en Rustig (F3).
 Fase 4a: een model, de getallenlijn (aanduiden, met zoom) en het digitale klokje in het vak Vraag.
@@ -24,33 +24,24 @@ TAB = 9
 F3 = curses.KEY_F3
 
 
-class MetBeta:
-    """LEERAVONTUUR_BETA tijdens de test: "1" = de nieuwe schermen, None = de oude schermen ("0"), "" = de keuze van
-    het kind (Instellingen.nieuwe_schermen, standaard aan)."""
-    def __init__(self, waarde):
-        self.waarde = "0" if waarde is None else waarde
+VROEGER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vast", "bewaard_vroeger.json")
 
-    def __enter__(self):
-        self.oud = os.environ.get("LEERAVONTUUR_BETA")
-        os.environ["LEERAVONTUUR_BETA"] = self.waarde
 
-    def __exit__(self, *_):
-        if self.oud is None:
-            os.environ.pop("LEERAVONTUUR_BETA", None)
-        else:
-            os.environ["LEERAVONTUUR_BETA"] = self.oud
+def zoals_vroeger(test, sleutel, bewaard):
+    """De nieuwe schermen bewaren hetzelfde als de oude schermen vroeger: wat die bewaarden, is vastgelegd in 0.39.0,
+    toen ze er nog waren (tests/vast/bewaard_vroeger.json, per test en geval). Zo blijft dat bewaakt zonder de oude
+    code."""
+    with open(VROEGER, encoding="utf-8") as f:
+        verwacht = json.load(f)[sleutel]
+    test.assertEqual(json.loads(json.dumps(bewaard)), verwacht)
 
 
 class TestKeuze(unittest.TestCase):
-    def test_alleen_de_domeinen_van_de_beta_en_alleen_als_ze_aan_staat(self):
+    def test_alleen_de_domeinen_van_de_beta(self):
         labels = {d.label for v in CU.VAKKEN for d in v.domeinen}
         self.assertLessEqual(beta.DOMEINEN, labels)  # elk domein van de beta bestaat in het leerplan
-        with MetBeta(None):
-            for label in labels:
-                self.assertIs(beta.oefenaar_klasse(label), Oefenaar)
-        with MetBeta("1"):
-            for label in labels:
-                self.assertIs(beta.oefenaar_klasse(label), beta.BetaOefenaar if label in beta.DOMEINEN else Oefenaar)
+        for label in labels:
+            self.assertIs(beta.oefenaar_klasse(label), beta.BetaOefenaar if label in beta.DOMEINEN else Oefenaar)
 
     def test_gewone_vraag(self):
         """Fase 3 en 4a: een gewoon antwoordvak, een model, de getallenlijn en het klokje; een invoer-object (rooster,
@@ -71,8 +62,7 @@ class TestKeuze(unittest.TestCase):
 class TestScherm(Basis):
     def test_staartdeling_in_vakken_en_bewaard(self):
         o = ONDERWERPEN["wiskunde.cijferen.delen"]
-        with MetBeta("1"):
-            scherm, app = self.speel([*naar(o, "Enter"), *["0", OK] * 40])
+        scherm, app = self.speel([*naar(o, "Enter"), *["0", OK] * 40])
         beeld = next(b for b in scherm.beelden if "Vraag 1 van 10" in b)
         self.assertIn("╭─┤ Vraag 1 van 10 ├", beeld)
         self.assertIn("┤ Tip ├", beeld)
@@ -87,8 +77,7 @@ class TestScherm(Basis):
         """De vader 22/11: Cijferen krijgt geen klad-kolom (het rooster is het rekenwerk); Tab houdt in het rooster zijn
         betekenis (volgende rij)."""
         o = ONDERWERPEN["wiskunde.cijferen.vermenigvuldigen"]
-        with MetBeta("1"):
-            scherm, _ = self.speel([*naar(o, "Enter"), TAB], hoogte=40, breedte=120)
+        scherm, _ = self.speel([*naar(o, "Enter"), TAB], hoogte=40, breedte=120)
         self.assertFalse(self.ergens(scherm, "┤ Klad ├"))
         self.assertFalse(self.ergens(scherm, "[Tab] klad"))
         self.assertTrue(self.ergens(scherm, "Tab = volgende rij"))
@@ -96,8 +85,7 @@ class TestScherm(Basis):
     def test_spiekbrief_onderaan_op_een_groot_scherm_niet_in_een_examen(self):
         from leeravontuur.kern.reeks import Hulp
         o = ONDERWERPEN["wiskunde.cijferen.optellen"]
-        with MetBeta("1"):
-            scherm, _ = self.speel([*naar(o, "Enter")], hoogte=46, breedte=150)
+        scherm, _ = self.speel([*naar(o, "Enter")], hoogte=46, breedte=150)
         beeld = next(b for b in scherm.beelden if "Vraag 1 van 10" in b)
         self.assertIn("┤ Leerstof ├", beeld)
         self.assertIn("▸ OPTELLEN", beeld)
@@ -107,8 +95,7 @@ class TestScherm(Basis):
         """Past de spiekbrief niet: PgDn en het scrollwiel tonen de rest."""
         import curses
         o = ONDERWERPEN["wiskunde.cijferen.vermenigvuldigen"]
-        with MetBeta("1"):
-            scherm, _ = self.speel([*naar(o, "Enter"), curses.KEY_NPAGE, ("wiel", 1)], hoogte=34, breedte=110)
+        scherm, _ = self.speel([*naar(o, "Enter"), curses.KEY_NPAGE, ("wiel", 1)], hoogte=34, breedte=110)
         beelden = [b for b in scherm.beelden if "┤ Leerstof ├" in b]
         self.assertIn("PgUp PgDn", beelden[0])
         self.assertIn("▸ VERMENIGVULDIGEN", beelden[0])
@@ -118,26 +105,26 @@ class TestScherm(Basis):
     def test_vrij_oefenen_cijferen(self):
         """Vrij oefenen heeft geen lijst met resultaten: de regel Reeks mag daar niet op vastlopen."""
         o = ONDERWERPEN["wiskunde.cijferen.optellen"]
-        with MetBeta("1"):
-            scherm, _ = self.speel([*naar(o, "v")])
+        scherm, _ = self.speel([*naar(o, "v")])
         self.assertTrue(self.ergens(scherm, "╭─┤ Vrij oefenen: 0 van 0 juist ├"))
 
     def test_spiekbrief_verliest_geen_letters(self):
         """Een lange regel in de spiekbrief wordt gebroken, nooit afgeknipt (ook met "▸ " ervoor)."""
         o = ONDERWERPEN["wiskunde.hoofdrekenen.plusmin"]
-        with MetBeta("1"):
-            scherm, _ = self.speel([*naar(o, "Enter")], hoogte=40, breedte=120)
+        scherm, _ = self.speel([*naar(o, "Enter")], hoogte=40, breedte=120)
         beeld = vraagbeeld(scherm, "┤ Leerstof ├")
         rijen = [r.split("│")[1] for r in beeld.splitlines() if "│" in r and "┤ Leerstof" not in r]
         brief = " ".join(w for r in rijen for w in r.split())
         self.assertIn("de tafel van 7 met een 0", brief)
 
-    def test_zonder_beta_het_gewone_scherm(self):
+    def test_altijd_de_nieuwe_schermen(self):
+        """Sinds 0.39.0 is er geen schakelaar meer: ook een kind dat de oude schermen had (nieuwe_schermen uit in zijn
+        bewaarde instellingen) oefent in vakken."""
+        from leeravontuur.kern.instellingen import Instellingen
         o = ONDERWERPEN["wiskunde.cijferen.delen"]
-        with MetBeta(None):
-            scherm, _ = self.speel([*naar(o, "Enter")])
-        self.assertFalse(self.ergens(scherm, "╭─┤"))
-        self.assertTrue(self.ergens(scherm, "Vraag 1 van 10"))
+        scherm, _ = self.speel([*naar(o, "Enter")], opslag=self.opslag(("Test", "5", {"nieuwe_schermen": False})))
+        self.assertTrue(self.ergens(scherm, "╭─┤ Vraag 1 van 10 ├"))
+        self.assertFalse(Instellingen(nieuwe_schermen=False).gecontroleerd().nieuwe_schermen)  # blijft wel bewaard
 
 
 
@@ -149,8 +136,7 @@ class TestGewoneVraag(Basis):
     """Fase 3: een vraag met een gewoon antwoordvak in vakken."""
 
     def speel_beta(self, o, toetsen, vorm="Enter", **opties):
-        with MetBeta("1"):
-            return self.speel([*naar(ONDERWERPEN[o], vorm), *toetsen], **opties)
+        return self.speel([*naar(ONDERWERPEN[o], vorm), *toetsen], **opties)
 
     def test_in_vakken_en_bewaard_zoals_altijd(self):
         o = "wiskunde.hoofdrekenen.tafels"
@@ -311,10 +297,10 @@ def eerste(oid, past, jaar="5"):
 class TestModellen(Basis):
     """Fase 4a: een model, de getallenlijn (aanduiden, met zoom) en het digitale klokje in het vak Vraag."""
 
-    def speel_vast(self, oid, vragen, toetsen, aan="1", **opties):
+    def speel_vast(self, oid, vragen, toetsen, **opties):
         """Speelt een reeks met vaste vragen (de reeks is zo lang als de lijst)."""
         o = ONDERWERPEN[oid]
-        with MetBeta(aan), mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, jaar: [(o, v) for v in vragen]):
+        with mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, jaar: [(o, v) for v in vragen]):
             return self.speel([*naar(o, "Enter"), *toetsen], **opties)
 
     def test_aanduiden_met_inzoomen(self):
@@ -365,7 +351,7 @@ class TestModellen(Basis):
         self.assertTrue(any(b.get("doe") == "toon" for b in kv.gekregen))
 
     def test_bewaard_zoals_op_het_gewone_scherm(self):
-        """Dezelfde vragen en toetsen: dezelfde bewaarde antwoorden met en zonder de beta."""
+        """Dezelfde vragen en toetsen: dezelfde bewaarde antwoorden als vroeger op de oude schermen."""
         gevallen = [
             ("wiskunde.getallen.getallenlijn", [aanduid_vraag()], [curses.KEY_RIGHT, OK, OK]),
             ("wiskunde.procenten.van", [eerste("wiskunde.procenten.van", lambda v: v.model is not None)],
@@ -382,16 +368,14 @@ class TestModellen(Basis):
             ("wiskunde.eenheden.klok", [klokvraag("zetten")], [OK, "+", OK]),
         ]
         velden = ("vraag", "gegeven", "juist", "diagnose", "hulp", "extra", "verwacht", "vaardigheid")
-        for oid, vragen, toetsen in gevallen:
+        for i, (oid, vragen, toetsen) in enumerate(gevallen):
             with self.subTest(oid=oid):
-                uit = []
-                for aan in ("1", None):
-                    self.tearDown()  # elke keer een lege databank
-                    self.setUp()
-                    _, app = self.speel_vast(oid, vragen, toetsen, aan=aan)
-                    uit.append([{k: r[k] for k in velden if k in r.keys()} for r in app.opslag.antwoorden(app.kind.id)])
-                self.assertTrue(uit[0])
-                self.assertEqual(uit[0], uit[1])
+                self.tearDown()  # elke keer een lege databank
+                self.setUp()
+                _, app = self.speel_vast(oid, vragen, toetsen)
+                uit = [{k: r[k] for k in velden if k in r.keys()} for r in app.opslag.antwoorden(app.kind.id)]
+                self.assertTrue(uit)
+                zoals_vroeger(self, f"TestModellen.test_bewaard_zoals_op_het_gewone_scherm:{i}:{oid}", uit)
 
     def test_invoer_objecten_in_het_vak_vraag(self):
         """Fase 4b: het honderdveld, de breukbalk, de schatkaart en de wijzers in het vak Vraag; fout = een tweede
@@ -427,17 +411,13 @@ class TestModellen(Basis):
 class TestEenheden(Basis):
     """Fase 4b: Eenheden omzetten (het antwoordvak en de eenhedentabel) in het vak Vraag."""
 
-    def speel_maat(self, menu, vorm, toetsen, aan="1", seed=3, **opties):
+    def speel_maat(self, menu, vorm, toetsen, seed=3, **opties):
         random.seed(seed)
-        with MetBeta(aan):
-            return self.speel([*naar(menu, vorm), *toetsen, ESC, ESC, ESC, ESC, ESC, ESC], **opties)
+        return self.speel([*naar(menu, vorm), *toetsen, ESC, ESC, ESC, ESC, ESC, ESC], **opties)
 
     def test_keuze(self):
         from leeravontuur.terminal.schermen import eenheden as EH
-        with MetBeta(None):
-            self.assertIs(EH.maten_klasse(), EH.MatenOefenaar)
-        with MetBeta("1"):
-            self.assertIs(EH.maten_klasse(), EH.BetaMatenOefenaar)
+        self.assertIs(EH.maten_klasse(), EH.BetaMatenOefenaar)
 
     def test_in_vakken_en_bewaard_zoals_op_het_gewone_scherm(self):
         gevallen = [("wiskunde.meten.lengte", "Enter", ["3", OK, "5", OK]),
@@ -446,16 +426,13 @@ class TestEenheden(Basis):
         velden = ("vraag", "gegeven", "juist", "diagnose", "hulp", "extra", "verwacht", "vaardigheid", "modus")
         for menu, vorm, toetsen in gevallen:
             with self.subTest(menu=menu, vorm=vorm):
-                uit = []
-                for aan in ("1", None):
-                    self.tearDown()  # elke keer een lege databank
-                    self.setUp()
-                    scherm, app = self.speel_maat(menu, vorm, toetsen, aan=aan)
-                    uit.append([{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)])
-                    vakken = self.ergens(scherm, "╭─┤ Vraag 1 van 10 ├") or self.ergens(scherm, "╭─┤ Vrij oefenen: ")
-                    self.assertEqual(bool(vakken), aan == "1")
-                self.assertTrue(uit[0])
-                self.assertEqual(uit[0], uit[1])
+                self.tearDown()  # elke keer een lege databank
+                self.setUp()
+                scherm, app = self.speel_maat(menu, vorm, toetsen)
+                uit = [{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)]
+                self.assertTrue(self.ergens(scherm, "╭─┤ Vraag 1 van 10 ├") or self.ergens(scherm, "╭─┤ Vrij oefenen: "))
+                self.assertTrue(uit)
+                zoals_vroeger(self, f"TestEenheden.test_in_vakken_en_bewaard_zoals_op_het_gewone_scherm:{menu}", uit)
 
     def test_de_tabel_past_op_80x24(self):
         """Elke tabel (ook die van oppervlakte met de kopregel ha a ca) en de hele uitleg na een fout: binnen 80×24,
@@ -525,9 +502,9 @@ class TestVraagstuk(Basis):
 
     OID = "wiskunde.vraagstukken.oplossen"
 
-    def speel_vs(self, vragen, toetsen, aan="1", vorm="Enter", **opties):
+    def speel_vs(self, vragen, toetsen, vorm="Enter", **opties):
         o = ONDERWERPEN[self.OID]
-        with MetBeta(aan), mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, jaar: [(o, v) for v in vragen]):
+        with mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, jaar: [(o, v) for v in vragen]):
             return self.speel([*naar(o, vorm), *toetsen, ESC, ESC, ESC, ESC, ESC, ESC], **opties)
 
     def test_keuze(self):
@@ -546,16 +523,11 @@ class TestVraagstuk(Basis):
                    F1, F1, "a", *fout_getal(vragen[1]), OK, "a", *fout_getal(vragen[1]), OK, OK,
                    "a", *juist[2], OK, OK]
         velden = ("vraag", "gegeven", "juist", "diagnose", "hulp", "extra", "verwacht", "vaardigheid", "modus")
-        uit = []
-        for aan in ("1", None):
-            self.tearDown()
-            self.setUp()
-            scherm, app = self.speel_vs(vragen, toetsen, aan=aan)
-            uit.append([{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)])
-            self.assertEqual(self.ergens(scherm, "╭─┤ Stappen ├"), aan == "1")
-        self.assertEqual(len(uit[0]), 3)
-        self.assertEqual([r["juist"] for r in uit[0]], [1, 0, 1])
-        self.assertEqual(uit[0], uit[1])
+        scherm, app = self.speel_vs(vragen, toetsen)
+        uit = [{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)]
+        self.assertTrue(self.ergens(scherm, "╭─┤ Stappen ├"))
+        self.assertEqual([r["juist"] for r in uit], [1, 0, 1])
+        zoals_vroeger(self, "TestVraagstuk.test_bewaard_zoals_op_het_gewone_scherm", uit)
 
     def test_vakken_stappen_en_klikken(self):
         v = vraagstukken("5")[0]
@@ -654,9 +626,9 @@ class TestSpeurneusSchatten(Basis):
         o = ONDERWERPEN[oid]
         return o, [o.maak(jaar, rng=random.Random(z)) for z in range(n)]
 
-    def speel_vast(self, oid, jaar, toetsen, aan="1", n=6, **opties):
+    def speel_vast(self, oid, jaar, toetsen, n=6, **opties):
         o, vragen = self.vragen(oid, jaar, n)
-        with MetBeta(aan), mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, j: [(o, v) for v in vragen]):
+        with mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, j: [(o, v) for v in vragen]):
             scherm, app = self.speel([*naar(o, "Enter"), *toetsen, ESC, ESC, ESC, ESC, ESC, ESC], **opties)
         return scherm, app, vragen
 
@@ -667,15 +639,13 @@ class TestSpeurneusSchatten(Basis):
         velden = ("vraag", "gegeven", "juist", "diagnose", "hulp", "extra", "verwacht", "vaardigheid", "modus")
         for oid, toetsen in gevallen:
             with self.subTest(oid=oid):
-                uit = []
-                for aan in ("1", None):
-                    self.tearDown()
-                    self.setUp()
-                    scherm, app, _ = self.speel_vast(oid, "5", toetsen, aan=aan)
-                    uit.append([{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)])
-                    self.assertEqual(self.ergens(scherm, "╭─┤ Vraag 1 van 6 ├"), aan == "1")
-                self.assertGreaterEqual(len(uit[0]), 3)
-                self.assertEqual(uit[0], uit[1])
+                self.tearDown()
+                self.setUp()
+                scherm, app, _ = self.speel_vast(oid, "5", toetsen)
+                uit = [{k: r[k] for k in velden} for r in app.opslag.antwoorden(app.kind.id)]
+                self.assertTrue(self.ergens(scherm, "╭─┤ Vraag 1 van 6 ├"))
+                self.assertGreaterEqual(len(uit), 3)
+                zoals_vroeger(self, f"TestSpeurneusSchatten.test_bewaard_zoals_op_het_gewone_scherm:{oid}", uit)
 
     def test_speurneus_stappen_en_klikken(self):
         scherm, _, vragen = self.speel_vast("wiskunde.vraagstukken.speurneus", "5", ["1"])

@@ -609,9 +609,7 @@ class Ouderdeel:
                      ("Animaties", "aan" if inst.animaties else "uit"),
                      ("Klok in een eigen venster", "aan" if inst.klokvenster else "uit (de klok in de terminal)"),
                      ("Plaatswaarden bij cijferen", "aan (E T H … boven de kolommen)" if inst.plaatswaarden else
-                      "uit (het kind zet ze aan met p)"),
-                     ("Nieuwe schermen", "aan (de oefeningen in vakken)" if inst.nieuwe_schermen else
-                      "uit (de oude schermen)")]
+                      "uit (het kind zet ze aan met p)")]
             sel = self.lijst(kr, f"Weergave voor {kind.naam}", items, sel, melding)
             if sel is None:
                 return
@@ -629,8 +627,6 @@ class Ouderdeel:
                 inst.klokvenster = not inst.klokvenster
             elif sel == 6:
                 inst.plaatswaarden = not inst.plaatswaarden
-            elif sel == 7:
-                inst.nieuwe_schermen = not inst.nieuwe_schermen
             self.o.bewaar_instellingen(kind.id, inst)
             self.app.herlaad_kind()
 

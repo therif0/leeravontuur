@@ -11,7 +11,6 @@ from ...kern import leerjaren
 from ...kern.getal import fmt, lees_getal
 from ...kern.wiskunde import eenheden as E
 from ..beta import BetaOefenaar
-from ..beta import aan as beta_aan
 from ..oefenaar import Oefenaar
 from ..scherm import ENTER, ESC
 
@@ -142,8 +141,8 @@ class BetaMatenOefenaar(MatenOefenaar, BetaOefenaar):
 
 
 def maten_klasse(app=None):
-    """De Oefenaar voor Eenheden omzetten: het nieuwe scherm als de nieuwe schermen aan staan (beta.aan)."""
-    return BetaMatenOefenaar if beta_aan(app) else MatenOefenaar
+    """De Oefenaar voor Eenheden omzetten: het nieuwe scherm (sinds 0.39.0 altijd)."""
+    return BetaMatenOefenaar
 
 
 def maten_oefenaar(app, kr):

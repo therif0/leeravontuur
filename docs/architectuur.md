@@ -238,13 +238,11 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 
 
 ## Schermen met vakken (schermen 1.0, in opbouw: werk/schermen.md)
-- De schakelaar (fase 7b, 0.37.0): `beta.aan(app)` kiest de nieuwe schermen voor de domeinen van `DOMEINEN`
-  (`oefenaar_klasse(domein, app)`) en Eenheden omzetten (`schermen/eenheden.maten_klasse(app)`).
-  `LEERAVONTUUR_BETA=1` = altijd nieuw, `=0` = altijd oud; anders `Instellingen.nieuwe_schermen` van het kind van nu
-  (standaard **aan**; de ouder zet het om bij Weergave). Bewaard in de JSON van de instellingen: geen migratie, een
-  kind van vroeger krijgt de standaard. Beide wegen blijven tot fase 8 (één codepad). De tests van de oude schermen
-  draaien met `LEERAVONTUUR_BETA=0` (`tests/test_schermen.py` zet dat als het niet gezet is); `MetBeta("1")` test
-  de nieuwe, `MetBeta("")` de keuze van het kind (`tests/test_nieuwe_schermen.py`).
+- Geen schakelaar meer (0.39.0, werk/oude-schermen-weg.md fase B): `oefenaar_klasse(domein, app)` geeft
+  `BetaOefenaar` voor de domeinen van `DOMEINEN`, Eenheden omzetten altijd `BetaMatenOefenaar`
+  (`schermen/eenheden.maten_klasse`). `Instellingen.nieuwe_schermen` (0.37) blijft in de JSON van een kind staan
+  (niets wissen), maar niemand kijkt er nog naar. Wat de oude schermen bewaarden, is vastgelegd in
+  `tests/vast/bewaard_vroeger.json`; `zoals_vroeger` (`tests/test_beta.py`) bewaakt dat de nieuwe hetzelfde bewaren.
   Herhalen en Gemengd oefenen (0.37.1) kiezen met `beta.oefenaar_voor(app)` (alle domeinen: `BetaOefenaar` kan elke
   soort vraag aan); Herhalen van Eenheden omzetten via `maten_klasse(app)`. Met `soorten` (Gemengd) zet
   `BetaOefenaar.speel` `toon_soort`: dan staat "thema · onderwerp" rechts in de rand van Vraag (`vraag_titel`, als

@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.39.0 — Altijd de nieuwe schermen
+- **Elk kind oefent nu op de nieuwe schermen** (in vakken), ook een kind voor wie de ouder ze had uitgezet. De oude
+  schermen kunnen niet meer terug.
+- **Ouders › Kinderen › kind › Weergave:** "Nieuwe schermen" staat er niet meer.
+- Wat er bewaard is (antwoorden, punten, herhaalvragen, instellingen), blijft zoals het was: er wordt niets gewist.
+- Voor wie test: `LEERAVONTUUR_BETA` bestaat niet meer.
+
 ## 0.38.0 — De tests kijken naar de nieuwe schermen
 - **Voor het kind verandert er bijna niets.** De automatische tests bewaken nu de nieuwe schermen (klad, tips,
   tweede kans, leerstof, Vraagstukken, Zinsdelen, Werkwoordspelling) in plaats van de oude. Zo kunnen de oude

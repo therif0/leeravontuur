@@ -5,9 +5,6 @@ import os
 import tempfile
 import unittest
 
-# De tests draaien op de nieuwe schermen (0.38.0, werk/oude-schermen-weg.md fase A). De oude schermen alleen nog met
-# MetBeta(None) (tests/test_beta.py), de schakelaar met MetBeta("") (test_nieuwe_schermen); beide verdwijnen in fase B/C.
-os.environ.setdefault("LEERAVONTUUR_BETA", "1")
 
 from leeravontuur.kern.instellingen import Instellingen
 from leeravontuur.kern.opslag import Opslag

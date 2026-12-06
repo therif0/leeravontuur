@@ -1,6 +1,5 @@
-"""De nieuwe schermen (schermen 1.0, werk/schermen.md): de oefeningen in vakken, zoals btop. Standaard aan (0.37.0);
-de ouder kan ze per kind uitzetten (Ouders › Kinderen › kind › Weergave › Nieuwe schermen). LEERAVONTUUR_BETA=1 geeft
-altijd de nieuwe schermen, LEERAVONTUUR_BETA=0 altijd de oude (testen, of terug als er iets misloopt): zie aan().
+"""De nieuwe schermen (schermen 1.0, werk/schermen.md): de oefeningen in vakken, zoals btop. Sinds 0.39.0 voor
+iedereen en altijd (de schakelaar is weg, werk/oude-schermen-weg.md fase B).
 
 De gewone schermen blijven zoals ze zijn. BetaOefenaar tekent in de domeinen van DOMEINEN twee soorten vragen anders:
 - een rooster of een staartdeling (Cijferen, fase 2);
@@ -15,7 +14,6 @@ Oefenaar._stel_vraag.
 
 import curses
 import dataclasses
-import os
 import random
 import re
 import textwrap
@@ -67,24 +65,15 @@ def vraag_ruim(tekst):
     return re.sub(r" ([+−×:=])(?= |$)", r"  \1 ", tekst).strip()
 
 
-def aan(app=None):
-    """De nieuwe schermen? LEERAVONTUUR_BETA=1: altijd, LEERAVONTUUR_BETA=0: nooit; anders de keuze voor het kind van
-    nu (Instellingen.nieuwe_schermen, standaard aan). Zonder app (en zonder LEERAVONTUUR_BETA): de oude schermen."""
-    keuze = os.environ.get("LEERAVONTUUR_BETA")
-    if keuze in ("0", "1"):
-        return keuze == "1"
-    return bool(getattr(getattr(app, "inst", None), "nieuwe_schermen", False))
-
-
 def oefenaar_klasse(domein, app=None):
-    """De Oefenaar voor een domein: de nieuwe schermen als ze aan staan (aan) en het domein ze heeft, anders de oude."""
-    return BetaOefenaar if domein in DOMEINEN and aan(app) else Oefenaar
+    """De Oefenaar voor een domein: de nieuwe schermen als het domein ze heeft (DOMEINEN), anders de gewone."""
+    return BetaOefenaar if domein in DOMEINEN else Oefenaar
 
 
 def oefenaar_voor(app):
-    """De Oefenaar voor vragen uit verschillende domeinen (Herhalen, Gemengd oefenen, 0.37.1): de nieuwe schermen als
-    ze aan staan (aan). BetaOefenaar kan elke soort vraag aan (wat geen vakken heeft, tekent de gewone Oefenaar)."""
-    return BetaOefenaar if aan(app) else Oefenaar
+    """De Oefenaar voor vragen uit verschillende domeinen (Herhalen, Gemengd oefenen, 0.37.1): de nieuwe schermen.
+    BetaOefenaar kan elke soort vraag aan (wat geen vakken heeft, tekent de gewone Oefenaar)."""
+    return BetaOefenaar
 
 
 def ruim(tekst):
