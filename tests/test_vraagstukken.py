@@ -497,7 +497,7 @@ class TestVakken(unittest.TestCase):
 
 class TestExamen(unittest.TestCase):
     """Zonder hulp (een examen, Hulp.EXAMEN). Wat het scherm na het nakijken toont (niets verklappen): de tests
-    test_examen_niets_verklappen in tests/test_beta.py (Oplossen, Speurneus, Schatten)."""
+    test_examen_niets_verklappen in tests/test_oefenscherm.py (Oplossen, Speurneus, Schatten)."""
 
     def test_geen_eigen_tweede_kans(self):
         """Een fout antwoord: met hulp eerst een hulpje (de eigen tweede kans), zonder hulp meteen nagekeken."""

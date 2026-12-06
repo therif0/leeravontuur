@@ -1,4 +1,4 @@
-"""Schermen 1.0, fase 6: Taal in vakken (terminal/beta_taal.py; sinds 0.39.0 altijd). 6a = Zinsdelen,
+"""Schermen 1.0, fase 6: Taal in vakken (terminal/taalvakken.py; sinds 0.39.0 altijd). 6a = Zinsdelen,
 6b = Werkwoordspelling. Vraag (de opdracht, het werk, de melding, de hint; Tab in de rand), Tip, de leerstof, het
 maatje en Stappen. Zie ook tests/test_taal_scherm.py en test_taal_werkwoorden.py."""
 
@@ -6,11 +6,11 @@ import curses
 import random
 from unittest import mock
 
-from leeravontuur.terminal import beta
 from leeravontuur.kern.taal import werkwoorden as W
+from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal.curriculum.taal import WERKWOORDSPELLING, ZINSONTLEDING
 
-from test_beta import zoals_vroeger
+from test_oefenscherm import zoals_vroeger
 from test_schermen import ESC, F1, OK, Basis, naar
 from test_taal_scherm import EMMA, GROOT, GROOT_JUIST, JUF, OMA, OMA_JUIST, ONDERWERP, vaste_zin
 import test_taal_werkwoorden as TW
@@ -30,8 +30,7 @@ class TestZinsdelenInVakken(Basis):
         return next(b for b in reversed(scherm.beelden) if tekst in b)
 
     def test_keuze(self):
-        self.assertIn(ZINSONTLEDING, beta.DOMEINEN)
-        self.assertIs(beta.oefenaar_klasse(ZINSONTLEDING), beta.BetaOefenaar)
+        self.assertIn(ZINSONTLEDING, {d.label for v in CU.VAKKEN for d in v.domeinen if d.onderwerpen})
 
     def test_bewaard_zoals_op_het_gewone_scherm(self):
         """Dezelfde toetsen geven dezelfde bewaarde antwoorden als vroeger op de oude schermen: meteen juist, fout met een tip en
@@ -167,8 +166,7 @@ class TestWerkwoordInVakken(Basis):
         return next(b for b in reversed(scherm.beelden) if tekst in b)
 
     def test_keuze(self):
-        self.assertIn(WERKWOORDSPELLING, beta.DOMEINEN)
-        self.assertIs(beta.oefenaar_klasse(WERKWOORDSPELLING), beta.BetaOefenaar)
+        self.assertIn(WERKWOORDSPELLING, {d.label for v in CU.VAKKEN for d in v.domeinen if d.onderwerpen})
 
     def test_bewaard_zoals_op_het_gewone_scherm(self):
         """Dezelfde toetsen geven dezelfde bewaarde antwoorden als vroeger op de oude schermen, in elk onderwerp: meteen juist, een

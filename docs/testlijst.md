@@ -29,6 +29,9 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
   klaar, dan vraagt Verder eerst: [Eerst herhalen] [Verder], met Verder gekozen.
 
 ## 3. Eén oefening per domein (telkens: **Wiskunde › domein › onderwerp**, **V** = vrij oefenen, *Normaal*)
+- [ ] **Vakken** (sinds 0.39.0 altijd): elke oefening staat in vakken met een titel in de rand (Vraag, Klad, Tip,
+  Leerstof, Maatje, Reeks). **F3** = Rustig: alleen Vraag, Antwoord en Klad; nog eens F3 = alles terug (onthouden per kind). Maak het
+  venster groter: de vakken groeien mee.
 - [ ] **De vaste werkwijze** (bv. Hoofdrekenen → Optellen en aftrekken): `Tab` gaat naar het klad, typ
   `47 + 100 = 147` en Enter (✔); een lege regel + Enter gaat terug naar het antwoord. **F1** drie keer: de aanpak, het
   begin van het klad, hulp bij je klad ("Tip 1 van 3" …, bij de laatste: "Nog hulp nodig? Druk nog eens F1: de

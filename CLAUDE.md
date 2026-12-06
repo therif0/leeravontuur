@@ -26,7 +26,8 @@ Gouden regels:
 ## Altijd (de details staan in `docs/architectuur.md`)
 - De kern importeert nooit curses; teksten uit de kern hebben een *rol*, geen kleur. Kleuren alleen via de rollen van
   `terminal/thema.py`; juist/fout altijd ook met een symbool (✔ ✘ !).
-- Elk klikbaar element krijgt een klikzone met dezelfde actie als de toets. Alles past in 80×24. Nieuwe speciale tekens
+- Elk klikbaar element krijgt een klikzone met dezelfde actie als de toets. Alles past in 80×24 en groeit mee tot
+  120×40 (`terminal/indeling.py`). Nieuwe speciale tekens
   in `terminal/tekens.py`. Een getypt teken via `scherm.teken_van(k)`, nooit `chr(k)`.
 - Exact rekenen met `Decimal`/`Fraction`. Tijd via `kern/klok.py`. Opslag alleen via `kern/opslag.py`; elke oefening via
   een `Sessie`.
@@ -80,6 +81,8 @@ dubbelklik-bestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh`
 - **Werkbestanden** (de vader, 12/11/2026): elke nieuwe functie of update wordt eerst uitgedacht in een md-bestand in
   `werk/` (vragen, keuzes, fasen; zie `werk/README.md`). Pas als de vader "actie" zegt, wordt er gebouwd. Plannen
   blijven kort: het werkbestand is het plan.
+- **Na een compact of een pauze** (de vader, 6/12/2026): eerst het werkbestand met **Status: in aanbouw** in `werk/`
+  lezen, het blok **Hervatten** en de regel **Nu**; daar verder.
 - **Zuinig met tokens** (de vader, 16/11/2026): korte plannen en verslagen, het planbestand bevat alleen de huidige
   taak, testoutput alleen de laatste regels. CLAUDE.md blijft kort; details komen in `docs/architectuur.md`.
 - Een fout of iets vreemds gezien buiten de opdracht: melden en voorstellen, niet zelf de opdracht uitbreiden.

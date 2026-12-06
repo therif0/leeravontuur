@@ -1,15 +1,13 @@
-"""De nieuwe schermen (schermen 1.0, werk/schermen.md): de oefeningen in vakken, zoals btop. Sinds 0.39.0 voor
-iedereen en altijd (de schakelaar is weg, werk/oude-schermen-weg.md fase B).
+"""Het scherm met vakken (schermen 1.0, werk/schermen.md), zoals btop: hoe de Oefenaar een vraag stelt en tekent.
 
-De gewone schermen blijven zoals ze zijn. BetaOefenaar tekent in de domeinen van DOMEINEN twee soorten vragen anders:
-- een rooster of een staartdeling (Cijferen, fase 2);
-- een vraag met een gewoon antwoordvak (fase 3): Vraag, Klad (waar er klad is), Tip, Spiekbrief, Maatje en Reeks;
+- een rooster of een staartdeling (Cijferen);
+- een vraag met een gewoon antwoordvak: Vraag, Klad (waar er klad is), Tip, Spiekbrief, Maatje en Reeks;
   Rustig (F3) toont alleen Vraag, Antwoord en Klad. Een model, de getallenlijn (ook aanduiden, met zoom) en het
-  digitale klokje staan in het vak Vraag (fase 4a);
-- een invoer-object (fase 4b): de breukbalk, het honderdveld, de schatkaart en de wijzers, en Eenheden omzetten (een
-  object met een eigen scherm: teken_scherm, met schermen/eenheden.BetaMatenOefenaar).
-Al de rest (niveau, reeks, rapport, herhaalbak, punten) is de gewone Oefenaar. Het nakijken en bewaren gebeurt zoals in
-Oefenaar._stel_vraag.
+  digitale klokje staan in het vak Vraag;
+- een invoer-object: de breukbalk, het honderdveld, de schatkaart en de wijzers; Eenheden omzetten en de tabel hebben
+  een eigen scherm (teken_scherm, via Oefenaar._stel_vraag_scherm; schermen/eenheden.MatenOefenaar).
+Vraagstukken: vraagstukvakken.py; Taal: taalvakken.py. De loop (niveau, reeks, rapport, herhaalbak, punten) staat in
+oefenaar.py.
 """
 
 import curses
@@ -32,18 +30,13 @@ from ..kern.modellen import Getallenlijn, Wijzerklok
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .invoer import _Meetvlak
 from .kladblad import LEEG_ENTER, Kladblad, kort
-from .oefenaar import (ANTWOORD, GEEN_TWEEDE_KANS, HINTS, INVOER, KLAD, KLAD_BREED, KLAD_HINT, KORT_HULP, LOF,
-                       MEER_HULP, ONLEESBAAR, TAB, VAK, Oefenaar, vraagtekst)
-from .beta_taal import TaalVakken
-from .beta_vraagstuk import VraagstukVakken
 from .scherm import ENTER, ESC, HULP, teken_van
+from .werkwijze import (ANTWOORD, GEEN_TWEEDE_KANS, HINTS, INVOER, KLAD, KLAD_BREED, KLAD_HINT, KORT_HULP, LOF,
+                        MEER_HULP, ONLEESBAAR, TAB, VAK, vraagtekst)
 
-# waar de beta geldt (het label van het domein in het leerplan): Cijferen (fase 2) en de domeinen van fase 3
-DOMEINEN = {"Cijferen", "Getallen", "Hoofdrekenen", "Breuken en procenten", "Meten", "Tijd, geld en snelheid",
-            "Meetkunde", "Vraagstukken", "Zinsontleding", "Werkwoordspelling"}
 # de invoer-objecten in het vak Vraag: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
 # schatkaart en de wijzers (fase 4b)
-INVOER_BETA = {"rooster", "staart", "balk", "veld", "coord", "wijzers"}
+INVOER_VAK = {"rooster", "staart", "balk", "veld", "coord", "wijzers"}
 GEEN_TIP = {"rooster": "F1 = een tip voor dit vakje.", "staart": "F1 = een tip voor deze stap."}
 RUSTIG = curses.KEY_F3  # Rustig: alleen Vraag, Antwoord en Klad (de keuze van het kind wordt onthouden)
 SPIEK_TIP = "Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraag."
@@ -54,7 +47,7 @@ KLAD_ONDER = 5  # het klad onder de vraag (als een breed model geen plaats laat 
 
 def gewoon(v):
     """Een vraag in het vak Vraag: een gewoon antwoordvak (fase 3), met een model, de getallenlijn (aanduiden) of het
-    digitale klokje (fase 4a). Een invoer-object (INVOER_BETA) heeft zijn eigen weg (_stel_rooster)."""
+    digitale klokje (fase 4a). Een invoer-object (INVOER_VAK) heeft zijn eigen weg (_stel_rooster)."""
     return v.invoer not in INVOER
 
 
@@ -63,17 +56,6 @@ def vraag_ruim(tekst):
     if re.search(r"[^\W\d_]{4}", tekst):
         return tekst
     return re.sub(r" ([+−×:=])(?= |$)", r"  \1 ", tekst).strip()
-
-
-def oefenaar_klasse(domein, app=None):
-    """De Oefenaar voor een domein: de nieuwe schermen als het domein ze heeft (DOMEINEN), anders de gewone."""
-    return BetaOefenaar if domein in DOMEINEN else Oefenaar
-
-
-def oefenaar_voor(app):
-    """De Oefenaar voor vragen uit verschillende domeinen (Herhalen, Gemengd oefenen, 0.37.1): de nieuwe schermen.
-    BetaOefenaar kan elke soort vraag aan (wat geen vakken heeft, tekent de gewone Oefenaar)."""
-    return BetaOefenaar
 
 
 def ruim(tekst):
@@ -95,18 +77,13 @@ def hint_regels(tekst, breed):
     return [r for u in uit for r in regels(u, breed)]
 
 
-class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
-    toon_soort = False  # Gemengd oefenen: per vraag het thema en het onderwerp in de rand van Vraag (vraag_titel)
-    uitleg_naast = False  # na het nakijken: de uitleg staat naast een hoog model (vraag_inhoud)
-
-    def speel(self, *args, soorten=None, **kwargs):
-        self.toon_soort = bool(soorten)
-        return super().speel(*args, soorten=soorten, **kwargs)
+class OefenScherm:
+    """Het deel van de Oefenaar dat een vraag in vakken stelt en tekent (mixin: alleen samen met Oefenaar)."""
 
     def _stel_vraag(self, kr, o, v, soort, ses, nr, resultaten, vrij):
         if v.invoer in ("vraagstuk", "speur", "keuze", "zinsdelen", "werkwoord"):  # vraagstukken (5), Taal (6)
             return self._stel_vraagstuk(kr, o, v, soort, ses, nr, resultaten, vrij)
-        if v.invoer in INVOER_BETA:
+        if v.invoer in INVOER_VAK:
             return self._stel_rooster(kr, o, v, soort, ses, nr, resultaten, vrij)
         # al de rest heeft een gewoon antwoordvak (gewoon(v)); Maten en de tabel hebben een eigen scherm
         # (Oefenaar._stel_vraag_scherm) en komen hier niet

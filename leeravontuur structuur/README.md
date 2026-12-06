@@ -4,6 +4,16 @@ This folder explains every file of the project, down to every function and who c
 code can be inspected in full detail without reading it all. It reflects `main` at commit `6f33a3b` (merge of
 pull request #64, version 0.28.0).
 
+**Changed since this snapshot** (the map is not remade until the father asks; then the counterparts below change too):
+- 0.39.1: the old screens are gone: `terminal/voortgang.py`, `Oefenaar._stel_vraag`/`teken_scherm`/`voortgang`,
+  `Kladblad.teken_kader` and the own `teken` code of the Vraagstuk, Speurneus, Keuze, Zinsdelen and Werkwoord objects.
+- 0.40.0: one `Oefenaar` (`terminal/oefenaar.py`) = the loop + the mixins `OefenScherm` (`terminal/oefenscherm.py`,
+  was `beta.py` with `BetaOefenaar`), `TaalVakken` (`taalvakken.py`, was `beta_taal.py`) and `VraagstukVakken`
+  (`vraagstukvakken.py`, was `beta_vraagstuk.py`). The constants of the fixed way of working (`INVOER`, `HINTS` …)
+  moved to `terminal/werkwijze.py`. `DOMEINEN`, `oefenaar_klasse`, `oefenaar_voor`, `maten_klasse` and
+  `BetaMatenOefenaar` are gone. Tests: `test_beta.py` → `test_oefenscherm.py`, `test_beta_taal.py` →
+  `test_taalvakken.py`.
+
 ## What is in here
 
 | File | What |

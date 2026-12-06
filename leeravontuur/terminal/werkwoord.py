@@ -70,7 +70,7 @@ class WerkwoordInvoer(StappenHulp):
             s.put(y, x, stuk, "cursor" if aan else "dim")
             x += len(stuk) + 1 + (stuk == "'t")
 
-    # ---- de schermen met vakken (terminal/beta_taal.py) ----------------------------------------------------
+    # ---- de schermen met vakken (terminal/taalvakken.py) ----------------------------------------------------
     stappen_breed = None  # de maat van het vak Stappen (gezet door het scherm): de tekst van een stap breekt af,
     stappen_hoog = None   # tenzij het dan niet meer past (dan één regel, met … op het einde)
 

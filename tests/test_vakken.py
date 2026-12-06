@@ -10,7 +10,7 @@ from leeravontuur.kern.leerjaren import LEERJAREN
 from leeravontuur.kern.wiskunde import eenheden as E
 from leeravontuur.terminal import indeling as I
 from leeravontuur.terminal import modellen as M
-from leeravontuur.terminal.oefenaar import INVOER
+from leeravontuur.terminal.werkwijze import INVOER
 
 GROOTTES = [(24, 80), (30, 100), (40, 120), (67, 240)]
 ZADEN = range(6)
@@ -117,7 +117,7 @@ class TestIndeling(unittest.TestCase):
 
 class TestPast(unittest.TestCase):
     def plaats(self, obj, h, w):
-        """Zoals de beta: links in het vak Vraag, en de volle breedte (zonder maatje) als het te breed is."""
+        """Zoals op het scherm met vakken: links in het vak Vraag, en de volle breedte (zonder maatje) als het te breed is."""
         ind = I.oefenscherm(h, w)
         b = ind.links.binnen
         obj.plaats(b.x, b.w)
@@ -133,7 +133,7 @@ class TestPast(unittest.TestCase):
         nakijken komt in fase 3 in het vak eronder)."""
         gezien = set()
         for o, v in VRAGEN:
-            if not hasattr(INVOER.get(v.invoer), "teken"):  # Vraagstukken en Taal: tests/test_beta*.py (past_op_elke_grootte)
+            if not hasattr(INVOER.get(v.invoer), "teken"):  # Vraagstukken en Taal: tests/test_oefenscherm.py, test_taalvakken.py (past_op_elke_grootte)
                 continue
             gezien.add(v.invoer)
             for pw in (False, True):
@@ -160,7 +160,7 @@ class TestPast(unittest.TestCase):
         self.assertGreaterEqual(gezien, {k for k, c in INVOER.items() if hasattr(c, "teken")} | {"rooster", "staart", "tabel"})
 
     def test_cijferen_past_met_de_vraag_de_tip_en_de_rand(self):
-        """De beta (rooster en staartdeling): de band, het object, de melding en het vak Tip passen ook in de hoogte."""
+        """Het rooster en de staartdeling: de band, het object, de melding en het vak Tip passen ook in de hoogte."""
         for o, v in VRAGEN:
             if v.invoer not in ("rooster", "staart"):
                 continue

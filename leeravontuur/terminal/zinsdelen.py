@@ -183,7 +183,7 @@ class ZinsdelenInvoer(StappenHulp):
                 s.put(y + r, gx, teken, "cursor" if k == self.gat else "accent")
                 s.zones.voeg(y + r, gx - 1, 1, 2, ("gat", k))
 
-    # ---- de schermen met vakken (terminal/beta_taal.py) ----------------------------------------------------
+    # ---- de schermen met vakken (terminal/taalvakken.py) ----------------------------------------------------
     toon_stappen = True  # het vak Stappen staat er altijd
 
     def tab_tekst(self):

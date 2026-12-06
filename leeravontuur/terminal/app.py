@@ -16,7 +16,7 @@ from .scherm import ENTER, ESC, Scherm, TerugNaar, Vergrendeld
 from ..kern.wiskunde.eenheden import OMZETTEN
 from . import curriculum as CU
 from . import navigatie
-from .beta import oefenaar_klasse, oefenaar_voor
+from .oefenaar import Oefenaar
 from .schermen import eenheden as EH
 from .schermen.kinderen import kies_kind
 from .venster import Klokvenster
@@ -400,7 +400,7 @@ class App:
                 vorm = {"vrij": "vrij oefenen", "reeks": "reeks van 10"}[vorige["vorm"]]
                 kr, d = self.kruimel_van(o.id)
                 return (f"{o.naam.lower()} · {vorm}",
-                        lambda: oefenaar_klasse(d.label, self)(self, kr, [o], d.label).start(o, vorige["vorm"], vorige["niveau"]))
+                        lambda: Oefenaar(self, kr, [o], d.label).start(o, vorige["vorm"], vorige["niveau"]))
         if vorige.get("onderwerp") == "gemengd":
             from ..kern.reeks import GEMENGD_AANTAL
             return f"gemengd oefenen · {GEMENGD_AANTAL} vragen", self.gemengd
@@ -452,7 +452,7 @@ class App:
             r, gestopt = EH.herhalen(self, kr, eenheden)
             res += r
         if andere and not gestopt:
-            r, _ = oefenaar_voor(self)(self, kr, [], "Herhalen").herhalen(kr, andere, catalogus.ONDERWERPEN)
+            r, _ = Oefenaar(self, kr, [], "Herhalen").herhalen(kr, andere, catalogus.ONDERWERPEN)
             res += r
         items = eenheden + andere
         if not res:

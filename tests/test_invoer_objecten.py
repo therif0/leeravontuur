@@ -3,7 +3,7 @@
 import unittest
 from types import SimpleNamespace
 
-from leeravontuur.terminal import oefenaar as OE
+from leeravontuur.terminal import werkwijze as OE
 from leeravontuur.terminal.stappenhulp import StappenHulp
 
 
