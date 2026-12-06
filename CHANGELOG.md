@@ -2,6 +2,10 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.39.1 — De oude schermen weg uit de code
+- **Voor het kind verandert er niets.** De code van de oude schermen (die sinds 0.39.0 nooit meer liep) is weg:
+  742 regels minder in het programma. Elk scherm ziet er precies hetzelfde uit (nagekeken op 30 000 beelden).
+
 ## 0.39.0 — Altijd de nieuwe schermen
 - **Elk kind oefent nu op de nieuwe schermen** (in vakken), ook een kind voor wie de ouder ze had uitgezet. De oude
   schermen kunnen niet meer terug.

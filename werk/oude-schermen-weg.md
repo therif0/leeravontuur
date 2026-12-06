@@ -6,8 +6,8 @@ op de nieuwe schermen") vervalt: de vader beslist nu.
 
 ## Hervatten (na een compact: lees eerst dit)
 - Het plan = dit bestand. Vink af wat klaar is; de huidige fase staat bij **Nu**.
-- **Nu:** fase C (0.39.1, branch `oude-schermen-c` vanaf main; B is samengevoegd, de vader testte, 6/12). Dan D
-  (gestapeld), dan de audit `werk/consistentie.md` en stoppen.
+- **Nu:** fase C klaar (0.39.1, `oude-schermen-c`); fase D (0.40.0, `oude-schermen-d`, op C). Dan de audit
+  `werk/consistentie.md` en stoppen.
 - Werkwijze: per fase een branch vanaf `main` (of gestapeld als de vader meer fasen tegelijk goedkeurt), een PR,
   bewijs, dan stoppen. Bevindingen buiten de opdracht = een GitHub-issue.
 - Snel meten: `LEERAVONTUUR_BETA=1 python3 -m unittest discover -s tests` (de suite op de nieuwe schermen) en
@@ -23,11 +23,13 @@ op de nieuwe schermen") vervalt: de vader beslist nu.
 - [x] `LEERAVONTUUR_BETA` weg (startargumenten, architectuur, structuurkaart-woordenlijst; CHANGELOG blijft)
 
 **Oude tekencode** (alleen het oude scherm gebruikt ze; precies te meten in fase C):
-- [ ] `terminal/oefenaar.py`: `_stel_vraag` (±360 regels), `_stel_vraag_scherm`, `teken_scherm`, `voortgang`
-- [ ] `terminal/voortgang.py` (ook gebruikt door `zinsdelen.py`, `tabel.py`, winkel? nakijken)
-- [ ] de eigen `teken`-code van de invoer-objecten waar de nieuwe schermen zelf tekenen: `vraagstuk.py` (1007 r.),
-  `zinsdelen.py` (553), `werkwoord.py` (451), `tabel.py` (379), `rooster.py` (350)
-- [ ] `MatenOefenaar` (het oude Maten-scherm)
+- [x] `terminal/oefenaar.py`: `_stel_vraag` (357 r.), `teken_scherm`, `voortgang` weg; `_stel_vraag_scherm` blijft
+  (Eenheden en de tabel gebruiken het nog)
+- [x] `terminal/voortgang.py` weg (alleen de oude Oefenaar gebruikte het); ook `Kladblad.teken_kader`
+- [x] de eigen `teken`-code van de invoer-objecten: weg in `vraagstuk.py` (−200), `werkwoord.py` (−80),
+  `zinsdelen.py` (−46). De rest van die bestanden loopt nog: de nieuwe schermen gebruiken de objecten (toetsen,
+  `vak_regels`, `teken_controle` …). `tabel.py` en `rooster.py`: hun `teken` is ook het nieuwe scherm (blijft).
+- [ ] `MatenOefenaar`: geen oud scherm meer, wel de basis van `BetaMatenOefenaar` → samen in fase D
 
 **Tests:** 736 tests; op de nieuwe schermen falen er **33** (`LEERAVONTUUR_BETA=1`): test_schermen 18 (Werkwijze,
 Vraagstuk, Reeks), test_taal_werkwoorden 10, test_taal_scherm 3, test_grootheden 1, test_cijferen 1. Ze kijken naar
@@ -55,7 +57,7 @@ een eerste fout viel op 80 × 24 na 2 regels weg; nu tot 4 regels).
 - `LEERAVONTUUR_BETA` weg (startargumenten, architectuur).
 - Bewijs: een kopie van echte gegevens met de schakelaar uit → opent op de nieuwe schermen, alles bewaard.
 
-**C · 0.39.1 — De oude tekencode weg.** Pas na B, want dan is ze echt dood.
+**C · 0.39.1 — De oude tekencode weg.** ✔ −742 regels in `terminal/` (10 044 → 9 302).
 - Meten wat nooit meer loopt met `trace` uit de standaardbibliotheek (`python3 -m trace --count` over de suite en
   de aapjestest), dan weghalen in kleine commits per bestand; na elke commit de suite.
 - Ook: de vergelijkingstests oud ↔ nieuw (vervangen door de tests van fase A).
