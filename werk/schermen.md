@@ -340,7 +340,7 @@ niet netjes op te lossen is, en bij elke **schets** (★).
      gebruikte scherm"): elk onderwerp, oud en nieuw naast elkaar, vóór en na het nakijken, 80×24 en 120×40. Hersteld:
      de uitleg na een fout (hoog model: de leerstof wijkt; naast de klok), Schatten, de punten in de regel Reeks, het
      onderwerp in de rand. Alleen de nieuwe schermen (de oude verdwijnen).
-8. **Beta → iedereen:**
+8. **Beta → iedereen:** (het plan: `werk/oude-schermen-weg.md`, 6/12)
    - **Pas als de vader zijn zoon een tijd op de nieuwe schermen liet oefenen en akkoord geeft**: de schakelaar
      (`nieuwe_schermen` en `LEERAVONTUUR_BETA`) en de oude weg verdwijnen (één codepad).
    - Een kader rond ouderdeel, kinderkeuze, winkel, slot, oeps en opmerkingen.

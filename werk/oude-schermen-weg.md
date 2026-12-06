@@ -1,0 +1,89 @@
+# De oude schermen weg: één codepad, een slanke app
+
+**Status:** akkoord van de vader (6/12/2026), in aanbouw. Doel van de vader: "de oude schermen weg en de app
+weer slank". Dit is fase 8 van `werk/schermen.md` ("Beta → iedereen"); de voorwaarde daar ("de zoon oefende een tijd
+op de nieuwe schermen") vervalt: de vader beslist nu.
+
+## Hervatten (na een compact: lees eerst dit)
+- Het plan = dit bestand. Vink af wat klaar is; de huidige fase staat bij **Nu**.
+- **Nu:** fase A klaar (0.38.0, branch `oude-schermen-a`); volgende: fase B (branch `oude-schermen-b`, op A), dan
+  stoppen.
+- Werkwijze: per fase een branch vanaf `main` (of gestapeld als de vader meer fasen tegelijk goedkeurt), een PR,
+  bewijs, dan stoppen. Bevindingen buiten de opdracht = een GitHub-issue.
+- Snel meten: `LEERAVONTUUR_BETA=1 python3 -m unittest discover -s tests` (de suite op de nieuwe schermen) en
+  `wc -l leeravontuur/terminal/*.py leeravontuur/terminal/schermen/*.py | tail -1`.
+
+## Inventaris (6/12, main fb0f096)
+**De schakelaar** (kiest oud of nieuw):
+- [ ] `terminal/beta.py`: `aan`, `oefenaar_klasse`, `oefenaar_voor`, `DOMEINEN`
+- [ ] `terminal/schermen/eenheden.py`: `maten_klasse` (MatenOefenaar / BetaMatenOefenaar)
+- [ ] gebruikt in `app.py` (Herhalen, Verder), `curriculum/modi.py`, `schermen/gemengd.py`
+- [ ] `kern/instellingen.py`: `nieuwe_schermen` (in de JSON van elk kind)
+- [ ] `schermen/ouder.py`: Weergave › item 7 "Nieuwe schermen"
+- [ ] `LEERAVONTUUR_BETA` (docs: `startargumenten.md`, architectuur, CHANGELOG-tekst blijft)
+
+**Oude tekencode** (alleen het oude scherm gebruikt ze; precies te meten in fase C):
+- [ ] `terminal/oefenaar.py`: `_stel_vraag` (±360 regels), `_stel_vraag_scherm`, `teken_scherm`, `voortgang`
+- [ ] `terminal/voortgang.py` (ook gebruikt door `zinsdelen.py`, `tabel.py`, winkel? nakijken)
+- [ ] de eigen `teken`-code van de invoer-objecten waar de nieuwe schermen zelf tekenen: `vraagstuk.py` (1007 r.),
+  `zinsdelen.py` (553), `werkwoord.py` (451), `tabel.py` (379), `rooster.py` (350)
+- [ ] `MatenOefenaar` (het oude Maten-scherm)
+
+**Tests:** 736 tests; op de nieuwe schermen falen er **33** (`LEERAVONTUUR_BETA=1`): test_schermen 18 (Werkwijze,
+Vraagstuk, Reeks), test_taal_werkwoorden 10, test_taal_scherm 3, test_grootheden 1, test_cijferen 1. Ze kijken naar
+teksten of plaatsen van het oude scherm. ✔ 0.38.0: alle 33 bewaken nu de nieuwe schermen; `tests/test_schermen.py`
+zet `LEERAVONTUUR_BETA=1` als standaard (hulp: `staat_in`, vindt een zin ook als een vak hem breekt).
+- [ ] `tests/test_beta.py`, `test_beta_taal.py`, `test_nieuwe_schermen.py`: de vergelijkingen oud ↔ nieuw
+
+**Blijft (geen oud scherm, één codepad):** de menu's, de leerstof, Snelrekenen, het einde van een reeks, ouderdeel,
+winkel. Die in de nieuwe stijl zetten is fase 7 van `werk/schermen.md`: niet in dit plan (zie vraag 3).
+
+## Fasen
+Elke fase: eigen branch en PR, de volledige suite + aapjestest groen, tmux 80×24 (en 120×40), dan stoppen.
+
+**A · 0.38.0 — De tests op de nieuwe schermen.** ✔ Niets verandert voor het kind (op één fout na: het hulpje na
+een eerste fout viel op 80 × 24 na 2 regels weg; nu tot 4 regels).
+- De 33 tests zo herschrijven dat ze hetzelfde gedrag op de nieuwe schermen bewaken (zelfde bewaarde antwoorden,
+  zelfde werkwijze: klad, tips, tweede kans, leerstof), via klikzones en rollen, niet via plaatsen.
+- De standaard in de tests wordt "nieuw"; de oude schermen houden alleen nog hun vergelijkingstests.
+- Bewijs: suite groen met de standaard; geen test meer die alleen het oude scherm bewaakt (lijst in de PR).
+
+**B · 0.39.0 — De schakelaar weg.** Iedereen krijgt altijd de nieuwe schermen.
+- `beta.aan` & co. weg: Oefenaar = de nieuwe Oefenaar; Ouders › Weergave zonder "Nieuwe schermen".
+- `nieuwe_schermen` in de JSON van een kind: wordt genegeerd (geen migratie; gouden regel 4: niets wissen).
+- `LEERAVONTUUR_BETA` weg (startargumenten, architectuur).
+- Bewijs: een kopie van echte gegevens met de schakelaar uit → opent op de nieuwe schermen, alles bewaard.
+
+**C · 0.39.1 — De oude tekencode weg.** Pas na B, want dan is ze echt dood.
+- Meten wat nooit meer loopt met `trace` uit de standaardbibliotheek (`python3 -m trace --count` over de suite en
+  de aapjestest), dan weghalen in kleine commits per bestand; na elke commit de suite.
+- Ook: de vergelijkingstests oud ↔ nieuw (vervangen door de tests van fase A).
+- Bewijs: het aantal regels vóór/na in de PR; de aapjestest (lang) groen.
+
+**D · 0.40.0 — Eén Oefenaar, nette namen.** Opruimen zonder gedrag te veranderen.
+- `BetaOefenaar` in `Oefenaar` (geen "beta" meer in de code): `beta.py` → in `oefenaar.py` of `oefenscherm.py`,
+  `beta_taal.py` → `taalvakken.py`, `beta_vraagstuk.py` → `vraagstukvakken.py` (keuze in de PR).
+- De dubbele tip-code van zinsdelen/werkwoord samen (`werk/opruimen.md`, punt 1 en 2), als ze er dan nog is.
+- Documenten: `docs/architectuur.md`, de structuurkaart (`leeravontuur structuur/`), CLAUDE.md,
+  `werk/schermen.md` (fase 8 ✔), `docs/testlijst.md`.
+
+Daarna (apart, als issue of eigen werkbestand): #85, #86 (kleine dingen op de nieuwe schermen), fase 7.
+
+## Beslist (de vader, 6/12)
+- A, B, C, D als "grotere stukken": één akkoord, een PR per versie, **stoppen na B** (de vader test met de zoon),
+  dan C en D in één keer.
+- B haalt "Nieuwe schermen" uit het ouderdeel (geen terugweg).
+- Fase 7 (menu's, leerstof, Snelrekenen, einde van een reeks): **geparkeerd**, eigen verbeteringen later (de vader
+  heeft zijn ideeën op papier).
+- Versies 0.38.0 … 0.40.0; **alleen een release voor 0.40.0** (de laatste), geen tussenreleases.
+
+## Vragen voor de vader (met aanbeveling) — beantwoord, zie Beslist
+1. **Volgorde en stoppunten:** A, B, C, D na elkaar als "grotere stukken" (één akkoord, een PR per versie, één
+   verslag op het einde)? *Aanbeveling:* ja, maar **stop na B** (dan gebruikt iedereen alleen nog de nieuwe
+   schermen; jij test even met de zoon), en C+D daarna in één keer.
+2. **"Nieuwe schermen" uit het ouderdeel halen** in B (de ouder kan niet meer terug)? *Aanbeveling:* ja; een
+   terugweg houden betekent de oude code houden.
+3. **Fase 7** (menu's, leerstof, Snelrekenen, einde van een reeks in de nieuwe stijl) hoort **niet** bij dit plan?
+   *Aanbeveling:* niet erbij: die schermen hebben maar één codepad, dus ze maken de app niet dik. Eerst slank,
+   dan mooi.
+4. **Versienummers** zoals hierboven (0.38.0 … 0.40.0)? *Aanbeveling:* ja.

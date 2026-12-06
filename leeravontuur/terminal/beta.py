@@ -720,7 +720,7 @@ class BetaOefenaar(TaalVakken, VraagstukVakken, Oefenaar):
             if meten:
                 fy += 1
             else:
-                mel = regels(t.melding, fw)[:max(1, min(2, max_y - fy))] if t.melding and not in_klad else []
+                mel = regels(t.melding, fw)[:max(1, min(4, max_y - fy))] if t.melding and not in_klad else []  # voor de hint
                 for i, stuk in enumerate(mel):
                     s.put(fy + i, fx, stuk, t.melding_rol)
                 fy += max(1, len(mel))

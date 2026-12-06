@@ -5,9 +5,9 @@ import os
 import tempfile
 import unittest
 
-# De tests van de oude schermen: zonder LEERAVONTUUR_BETA de oude schermen (de nieuwe staan standaard aan, 0.37.0).
-# De nieuwe schermen testen met MetBeta("1") (tests/test_beta.py), de schakelaar met MetBeta("") (test_nieuwe_schermen).
-os.environ.setdefault("LEERAVONTUUR_BETA", "0")
+# De tests draaien op de nieuwe schermen (0.38.0, werk/oude-schermen-weg.md fase A). De oude schermen alleen nog met
+# MetBeta(None) (tests/test_beta.py), de schakelaar met MetBeta("") (test_nieuwe_schermen); beide verdwijnen in fase B/C.
+os.environ.setdefault("LEERAVONTUUR_BETA", "1")
 
 from leeravontuur.kern.instellingen import Instellingen
 from leeravontuur.kern.opslag import Opslag
@@ -56,6 +56,31 @@ def na_het_kader(scherm):
     """Het eerste beeld na het (laatste) kader "Wil je stoppen?" (#33)."""
     i = max(i for i, b in enumerate(scherm.beelden) if "Wil je stoppen" in b)
     return next(b for b in scherm.beelden[i + 1:] if "Wil je stoppen" not in b)
+
+
+RAND = "│╭╮╰╯"
+
+
+def leestekst(beeld):
+    """De tekst van een beeld zoals je hem leest: per vak (de stukken tussen de randen, rij na rij aan elkaar) en ook
+    het hele beeld, telkens met de witruimte samengevoegd. Zo vindt een test een zin ook als een vak hem over twee
+    rijen breekt of de sommen ruimer zet ("47  +  99  =")."""
+    kolommen = {}
+    for regel in beeld.splitlines():
+        stukken = [regel]
+        for teken in RAND:
+            stukken = [d for st in stukken for d in st.split(teken)]
+        for i, stuk in enumerate(stukken):
+            kolommen.setdefault(i, []).append(stuk.strip("─┤├ "))
+    return [" ".join(" ".join(k).split()) for k in kolommen.values()] + [" ".join(beeld.split())]
+
+
+def staat_in(beeld, tekst):
+    """tekst staat letterlijk in het beeld, of zoals je hem leest (leestekst)."""
+    if tekst in beeld:
+        return True
+    zoek = " ".join(tekst.split())
+    return any(zoek in t for t in leestekst(beeld))
 
 
 def plek(scherm, tekst):
@@ -122,7 +147,7 @@ class Basis(unittest.TestCase):
         return scherm, app
 
     def ergens(self, scherm, tekst):
-        return any(tekst in b for b in scherm.beelden)
+        return any(staat_in(b, tekst) for b in scherm.beelden)
 
 
 class TestStart(Basis):
@@ -218,12 +243,12 @@ class TestReeks(Basis):
         o = self.opslag(("Test", "5"))
         scherm, app = self.speel([*naar(snel, toets="Enter", niveau=None), OK,
                                   ESC, ESC, ESC, ESC, ESC, ESC], opslag=o)
-        self.assertTrue(self.ergens(scherm, "Snelheid · Moeilijk (6de leerjaar)"))
+        self.assertTrue(self.ergens(scherm, "┤ Moeilijk ├"))  # het niveau in de rand van Vraag
         self.assertTrue(self.ergens(scherm, "pas vanaf het 6de leerjaar"))
         scherm, app = self.speel([*naar(snel, toets="Enter", niveau=None), "1", OK,
                                   ESC, ESC, ESC, ESC, ESC, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Dit oefen je pas vanaf het 6de leerjaar. Kies Moeilijk."))
-        self.assertTrue(self.ergens(scherm, "Snelheid · Moeilijk (6de leerjaar)"))
+        self.assertTrue(self.ergens(scherm, "┤ Moeilijk ├"))
 
     def test_esc_bij_maten_vraagt_eerst(self):
         """#33: ook bij Maten (vrij en de tabel-oefening)."""
@@ -388,8 +413,8 @@ class TestVraagstuk(Basis):
         o = self.opslag(("Test", "5"))
         scherm, app = self.speel([*self.start(), "a", *self.antwoord(self.v.antwoord), OK, ESC, ESC, ESC, ESC, ESC],
                                  opslag=o)
-        self.assertTrue(self.ergens(scherm, "Het verhaal"))
-        self.assertTrue(self.ergens(scherm, "Oplossing:"))
+        self.assertTrue(self.ergens(scherm, "┤ Stappen ├"))  # het verhaal staat in Vraag, de stappen ernaast
+        self.assertTrue(self.ergens(scherm, "┤ Zo kan het ├"))
         rij = o.antwoorden(app.kind.id)[-1]
         self.assertEqual((rij["juist"], rij["vaardigheid"]), (1, "wiskunde.vraagstukken.oplossen"))
         self.assertIn('"tips": 0', rij["extra"])
@@ -401,8 +426,9 @@ class TestVraagstuk(Basis):
         toetsen = [*self.start(), F1, F1, "a", *self.antwoord(fout), OK]
         scherm, _ = self.speel(toetsen + [ESC, ESC, ESC, ESC, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "nog niet klaar"))
-        self.assertTrue(self.ergens(scherm, "Tip 2: gevraagd is het wisselgeld"))
-        toetsen += [9, 9, 9, *self.antwoord(self.v.antwoord), OK]
+        self.assertTrue(self.ergens(scherm, "Tip 2 van 4"))
+        self.assertTrue(self.ergens(scherm, "Gevraagd is het wisselgeld"))
+        toetsen += [("klik_op", ("fase", 3)), *self.antwoord(self.v.antwoord), OK]  # stap 4 Controle (vak Stappen)
         scherm, app = self.speel(toetsen + [ESC, ESC, ESC, ESC, ESC], opslag=o)
         rij = o.antwoorden(app.kind.id)[-1]
         self.assertEqual(rij["juist"], 1)
@@ -413,7 +439,7 @@ class TestVraagstuk(Basis):
 
     def test_aanduiden_met_de_muis_en_ascii(self):
         scherm, _ = self.speel([*self.start()], voorrang={"ascii": True})
-        beeld = next(b for b in scherm.beelden if "Het verhaal" in b).split("\n")
+        beeld = next(b for b in scherm.beelden if "koopt" in b).split("\n")
         y = next(i for i, regel in enumerate(beeld) if "koopt" in regel)
         x = beeld[y].index("koopt") + len("koopt ")
         scherm, _ = self.speel([*self.start(), ("klik", y, x), ESC, ESC, ESC, ESC], voorrang={"ascii": True})
@@ -601,7 +627,7 @@ class TestWerkwijze(Basis):
         o = self.opslag(("Test", "5"))
         toetsen = [*self.plusmin(), TAB, *"47 + 100 = 147", OK, *"147 - 1 = 146", OK, TAB, *"146", OK]
         scherm, app = self.speel(toetsen + [ESC] * 5, opslag=o)
-        self.assertTrue(self.ergens(scherm, "▸ Klad"))
+        self.assertTrue(self.ergens(scherm, "[Tab] antwoord  [Enter] regel nakijken"))  # de focus in het klad
         self.assertTrue(self.ergens(scherm, "147 − 1 = 146"))  # netjes, met ✔
         rij = o.antwoorden(app.kind.id)[-1]
         self.assertEqual(rij["juist"], 1)
@@ -613,33 +639,34 @@ class TestWerkwijze(Basis):
         o = self.opslag(("Test", "5"))
         toetsen = [*self.plusmin(), TAB, *"47 + 100 = 147", TAB]
         scherm, app = self.speel(toetsen, opslag=o)
-        laatste = next(b for b in reversed(scherm.beelden) if "47 + 99 =" in b)
+        laatste = next(b for b in reversed(scherm.beelden) if staat_in(b, "47 + 99 ="))
         self.assertIn("47 + 100 = 147", laatste)
-        self.assertIn("Klad (Tab)", laatste)  # de focus staat weer op het antwoord
-        self.assertNotIn("typ hier je rekenregels", laatste)
+        self.assertIn("[Tab] klad  [Enter] controleren", laatste)  # de focus staat weer op het antwoord
+        self.assertFalse(staat_in(laatste, "typ hier je rekenregels"))
         scherm, app = self.speel(toetsen + [*"146", OK, ESC, ESC, ESC, ESC, ESC], opslag=o)
         self.assertIn('"klad": ["47 + 100 = 147"]', o.antwoorden(app.kind.id)[-1]["extra"])
 
     def test_na_de_tips_de_spiekbrief(self):
         """#20: na de laatste tip opent nog eens ? de spiekbrief (bij het juiste kopje); Esc = terug naar dezelfde vraag
-        (niets kwijt); daarna begint ? weer bij tip 1. De spiekbrief telt als een tip."""
+        (niets kwijt); daarna begint ? weer bij tip 1. De spiekbrief telt als een tip. Over het hele scherm in Rustig;
+        anders staat de leerstof al in een vak (test_tips_draaien_rond)."""
         import random
         from leeravontuur.kern.wiskunde import hoofdrekenen as H
         v = next(v for v in (H.TAFELS.maak_met(H.TAFELS.parameters("5"), random.Random(z)) for z in range(50))
                  if v.antwoord >= 10 and v.tekst.count("×") == 1 and not v.tekst.startswith("-"))
         antwoord = str(v.antwoord)
-        o = self.opslag(("Test", "5"))
+        o = self.opslag(("Test", "5", {"rustig": True}))
         aantal = max(1, len(H.TAFELS.tips(v)) + bool(H.TAFELS.klad_voor(v)))
         toetsen = [*self.vast(H.TAFELS, v), antwoord[0], *[F1] * aantal]
         scherm, _ = self.speel(toetsen, opslag=o)
-        self.assertIn("[F1] leerstof", next(b for b in reversed(scherm.beelden) if v.tekst in b))
+        self.assertIn("[F1] leerstof", next(b for b in reversed(scherm.beelden) if staat_in(b, v.tekst)))
         scherm, app = self.speel([*toetsen, F1, ESC, F1, *antwoord[1:], OK], opslag=o)
         brief = next(b for b in scherm.beelden if "› Leerstof" in b)
         self.assertIn("TAFELS", [r.strip() for r in brief.split("\n")[2:5]], brief)  # meteen bij het kopje
         self.assertIn("[Esc] terug naar je vraag", brief)
         terug = scherm.beelden[scherm.beelden.index(brief) + 1]
-        self.assertIn(v.tekst, terug)
-        self.assertTrue(self.ergens(scherm, "Tip 1 van") or self.ergens(scherm, "Tip:"))
+        self.assertTrue(staat_in(terug, v.tekst))
+        self.assertTrue(self.ergens(scherm, "Tip 1 van"))
         rij = o.antwoorden(app.kind.id)[-1]
         self.assertEqual((rij["gegeven"], rij["juist"]), (antwoord, 1))  # het eerste cijfer bleef staan
         self.assertIn(f'"tips": {aantal + 2}', rij["extra"])            # de spiekbrief telt als een tip
@@ -687,7 +714,7 @@ class TestWerkwijze(Basis):
         o = self.opslag(("Test", "5"))
         scherm, app = self.speel([*self.plusmin(), *"14", ESC, ESC, "6", OK], opslag=o)
         na = na_het_kader(scherm)
-        self.assertIn("47 + 99 =", na)
+        self.assertTrue(staat_in(na, "47 + 99 ="))
         self.assertEqual(o.antwoorden(app.kind.id)[-1]["gegeven"], "146")  # verder getypt: 14 + 6
         scherm, app = self.speel([*self.plusmin(), *"14", ESC, curses.KEY_LEFT, OK], opslag=o)
         self.assertEqual(len(o.antwoorden(app.kind.id)), 1)  # niets bijgekomen
@@ -705,7 +732,7 @@ class TestWerkwijze(Basis):
         scherm, app = self.speel([*self.plusmin(), TAB, *"47 + 100 = 147", OK, TAB, *"14", self.KRUIMEL_WISKUNDE,
                                   OK, *"6", OK], opslag=o)
         self.assertTrue(self.ergens(scherm, "Wil je stoppen met deze vraag?"))
-        self.assertIn("47 + 99 =", na_het_kader(scherm))
+        self.assertTrue(staat_in(na_het_kader(scherm), "47 + 99 ="))
         rij = o.antwoorden(app.kind.id)[-1]
         self.assertEqual((rij["gegeven"], rij["juist"]), ("146", 1))
         self.assertIn('"klad": ["47 + 100 = 147"]', rij["extra"])
@@ -717,14 +744,16 @@ class TestWerkwijze(Basis):
         self.assertEqual(o.antwoorden(app.kind.id), [])
 
     def test_kruimel_vanuit_de_spiekbrief_in_een_vraag(self):
-        """In de spiekbrief vanuit een vraag: de broodkruimel vraagt eerst; Esc gaat gewoon terug naar de vraag."""
-        scherm, _ = self.speel([*self.plusmin(), *"14", *[F1] * 4, self.KRUIMEL_WISKUNDE, OK])
+        """In de spiekbrief vanuit een vraag: de broodkruimel vraagt eerst; Esc gaat gewoon terug naar de vraag.
+        De spiekbrief over het hele scherm: in Rustig (F3), anders staat de leerstof al in een vak."""
+        o = self.opslag(("Test", "5", {"rustig": True}))
+        scherm, _ = self.speel([*self.plusmin(), *"14", *[F1] * 4, self.KRUIMEL_WISKUNDE, OK], opslag=o)
         self.assertTrue(self.ergens(scherm, "Wil je stoppen met deze vraag?"))
         self.assertIn("› Leerstof", na_het_kader(scherm))  # Nee: terug in de spiekbrief
-        scherm, _ = self.speel([*self.plusmin(), *"14", *[F1] * 4, ESC])
+        scherm, _ = self.speel([*self.plusmin(), *"14", *[F1] * 4, ESC], opslag=o)
         self.assertFalse(self.ergens(scherm, "Wil je stoppen"))
         brief = max(i for i, b in enumerate(scherm.beelden) if "› Leerstof" in b)
-        self.assertIn("47 + 99 =", scherm.beelden[brief + 1])  # Esc: meteen terug naar de vraag
+        self.assertTrue(staat_in(scherm.beelden[brief + 1], "47 + 99 ="))  # Esc: meteen terug naar de vraag
 
     def test_kruimel_na_het_nakijken_meteen(self):
         scherm, _ = self.speel([*self.plusmin(), *"146", OK, self.KRUIMEL_WISKUNDE])
@@ -769,14 +798,14 @@ class TestWerkwijze(Basis):
         self.assertIn("Jouw klad", beeld)
         regel = next(r for r in beeld.split("\n") if "147 + 1 = 148" in r)
         self.assertIn("!", regel)
-        self.assertIn("Dat zie je in je klad, regel 2 (!).", beeld)
+        self.assertTrue(staat_in(beeld, "Dat zie je in je klad, regel 2 (!)."), beeld)
 
     def test_klad_kader_ook_bij_juist_en_niet_zonder_klad(self):
         scherm, _ = self.speel([*self.plusmin(), TAB, *"47 + 100 = 147", OK, *"147 - 1 = 146", OK, TAB, *"146", OK])
         beeld = next(b for b in reversed(scherm.beelden) if "Jouw klad" in b)
-        self.assertIn("✔", next(r for r in beeld.split("\n") if "│ 2 147 − 1 = 146" in r))
-        scherm, _ = self.speel([*self.plusmin(), *"146", OK])
-        self.assertFalse(self.ergens(scherm, "Jouw klad"))
+        self.assertIn("✔", next(r for r in beeld.split("\n") if "2 147 − 1 = 146" in r))
+        scherm, _ = self.speel([*self.plusmin(), *"146", OK])  # zonder klad: de kolom zegt het
+        self.assertTrue(self.ergens(scherm, "Je maakte geen klad."))
 
     def test_klad_kader_past_overal(self):
         """Na twee foute antwoorden met 6 klad-regels: het kader staat heel (niets schrijft erover), binnen 80 × 24."""
@@ -844,21 +873,23 @@ class TestWerkwijze(Basis):
 
     def test_twee_keer_fout_zo_kan_het(self):
         scherm, _ = self.speel([*self.plusmin(), *"148", OK, *"148", OK, ESC, ESC, ESC, ESC, ESC])
-        beeld = next(b for b in scherm.beelden if "Zo kan het:" in b)
+        beeld = next(b for b in scherm.beelden if "┤ Zo kan het ├" in b)
         self.assertIn("47 + 100 = 147", beeld)
         self.assertIn("147 − 1 = 146", beeld)
 
     def test_tips_getrapt(self):
         scherm, _ = self.speel([*self.plusmin(), F1, F1, F1, ESC, ESC, ESC, ESC, ESC])
-        self.assertTrue(self.ergens(scherm, "Tip 1 van 3: Maak er eerst een rond getal van"))
-        self.assertTrue(self.ergens(scherm, "Tip 2 van 3: Begin je klad zo: 47 + 100 = …"))
-        self.assertTrue(self.ergens(scherm, "Tip 3 van 3: schrijf je eerste stap in het klad"))
+        for n, tekst in ((1, "Maak er eerst een rond getal van"), (2, "Begin je klad zo: 47 + 100 = …"),
+                         (3, "schrijf je eerste stap in het klad")):
+            self.assertTrue(any(f"┤ Tip {n} van 3 " in b and staat_in(b, tekst) for b in scherm.beelden), n)
 
     def test_tips_draaien_rond(self):
         """#15: na de laatste tip (en de spiekbrief, #20) begint ? opnieuw bij de eerste."""
-        scherm, _ = self.speel([*self.plusmin(), F1, F1, F1, F1, ESC, F1])
-        tips = [b for b in scherm.beelden if "Tip " in b]
-        self.assertIn("Tip 1 van 3: Maak er eerst een rond getal van", tips[-1].replace("\n", " "))
+        scherm, _ = self.speel([*self.plusmin(), F1, F1, F1, F1, F1])  # 3 tips, de leerstof (hieronder), tip 1
+        self.assertTrue(self.ergens(scherm, "Kijk in de leerstof hieronder"))
+        tips = [b for b in scherm.beelden if "┤ Tip " in b]
+        self.assertIn("┤ Tip 1 van 3 ", tips[-1])
+        self.assertTrue(staat_in(tips[-1], "Maak er eerst een rond getal van"))
 
     def test_f1_geeft_de_volgende_tip(self):
         """#14: F1 geeft de volgende tip, ook in het klad (en typt daar niets)."""
@@ -871,8 +902,8 @@ class TestWerkwijze(Basis):
         scherm, _ = self.speel([*self.plusmin(), TAB, *"47 + 99 = ?", OK, ESC, ESC, ESC, ESC, ESC])
         self.assertFalse(self.ergens(scherm, "Tip 1 van 3"))
         laatste = next(b for b in reversed(scherm.beelden) if "47 + 99 = ?" in b)
-        self.assertIn("Een vraag voor jezelf. Reken ze uit op een volgende regel.", laatste)
-        self.assertNotIn("Dit kan ik niet lezen", laatste)
+        self.assertTrue(staat_in(laatste, "Een vraag voor jezelf. Reken ze uit op een volgende regel."), laatste)
+        self.assertFalse(staat_in(laatste, "Dit kan ik niet lezen"))
         scherm, _ = self.speel([*self.plusmin(), *"14?", ESC, ESC, ESC])  # in het antwoordvak: niets
         self.assertFalse(self.ergens(scherm, "Tip 1 van 3"))
 

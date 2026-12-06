@@ -11,9 +11,9 @@ from leeravontuur.kern.taal.zinnen import lees_haakjes
 from leeravontuur.terminal.nepscherm import HangtFout
 from leeravontuur.terminal.zinsdelen import ZinsdelenInvoer
 try:
-    from .test_schermen import ESC, F1, OK, Basis, naar
+    from .test_schermen import ESC, F1, OK, Basis, naar, staat_in
 except ImportError:  # ook zo te starten: python -m unittest discover -s tests
-    from test_schermen import ESC, F1, OK, Basis, naar
+    from test_schermen import ESC, F1, OK, Basis, naar, staat_in
 
 L, R = curses.KEY_LEFT, curses.KEY_RIGHT
 SP, TAB = " ", "\t"
@@ -53,8 +53,10 @@ class TestStapVoorStap(Basis):
         # pv: eerst Morgen (fout), dan een tip, dan juist; de rest juist
         scherm, app = self.speel_zin(OMA, [OK, F1, F1, R, OK, *OMA_JUIST[2:], ESC, ESC])
         self.assertTrue(self.ergens(scherm, "De pv staat niet altijd vooraan"))
-        self.assertTrue(self.ergens(scherm, "Tip 1: Maak er een vraag van"))
-        self.assertTrue(self.ergens(scherm, "Tip 2: De tijdproef"))
+        self.assertTrue(self.ergens(scherm, "Tip 1 van 2"))  # het nummer in de rand van het vak Tip
+        self.assertTrue(self.ergens(scherm, "Maak er een vraag van"))
+        self.assertTrue(self.ergens(scherm, "Tip 2 van 2"))
+        self.assertTrue(self.ergens(scherm, "De tijdproef"))
         self.assertTrue(self.ergens(scherm, "Juist, met een tweede kans bij: pv."))
         a = app.opslag.recente_antwoorden(app.kind.id, "taal.zinsontleding", 5)[0]
         self.assertTrue(a["juist"])
@@ -66,15 +68,14 @@ class TestStapVoorStap(Basis):
         """F1, F1: de twee tips (de tweede zegt "Nog eens F1: de leerstof."), F1: de spiekbrief bij het kopje van
         de stap; Esc = terug naar de vraag, en daarna begint het weer bij tip 1."""
         scherm, _ = self.speel_zin(OMA, [R, OK, F1, F1, F1, ESC, F1, ESC, ESC, ESC])
-        tip2 = next(b for b in scherm.beelden if "Tip 2:" in b)
-        self.assertIn("leerstof.", " ".join(tip2.split()))  # de tip staat over twee regels
-        self.assertIn("Nog eens F1: de leerstof.", " ".join(tip2.split()))
+        tip2 = next(b for b in scherm.beelden if "Tip 2 van 2" in b)
+        self.assertTrue(staat_in(tip2, "Nog eens F1: de leerstof."))  # de tip staat over twee regels
         brief = next(b for b in scherm.beelden if "› Leerstof" in b)
         self.assertIn("HET ONDERWERP (o)", "\n".join(brief.splitlines()[:5]))  # geopend bij de stap van het o
         self.assertIn("[Esc] terug naar je vraag", brief)
         na = scherm.beelden[scherm.beelden.index(brief) + 1:]
         self.assertTrue(any("Stap 2 van 4" in b for b in na))
-        self.assertTrue(any("Tip 1:" in b for b in na))
+        self.assertTrue(any("F1 = tip 1 van 2" in b for b in na))  # het begint weer bij tip 1
 
     def test_s_in_het_menu_opent_de_spiekbrief(self):
         from leeravontuur.terminal import curriculum as CU
@@ -198,7 +199,8 @@ class TestTweePersoonsvormen(Basis):
 
     def test_het_leesteken_staat_tegen_het_woord(self):
         scherm, _ = self.speel_zin(GROOT, [ESC, ESC])
-        self.assertTrue(self.ergens(scherm, "grond  ligt."))
+        self.assertTrue(self.ergens(scherm, "ligt."))
+        self.assertFalse(self.ergens(scherm, "ligt ."))
 
     def test_f1_opent_de_spiekbrief_bij_twee_persoonsvormen(self):
         scherm, _ = self.speel_zin(GROOT, [F1, F1, F1, ESC, ESC, ESC])

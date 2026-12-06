@@ -15,10 +15,10 @@ from leeravontuur.terminal.rooster import MAATJE_ONDER, MAATJE_X, RoosterInvoer
 from leeravontuur.terminal.scherm import Scherm
 
 try:
-    from .test_schermen import ESC, F1, OK, Basis, naar_spiekbrief
+    from .test_schermen import ESC, F1, OK, Basis, naar_spiekbrief, staat_in
     from .test_schermen import naar as naar_onderwerp
 except ImportError:
-    from test_schermen import ESC, F1, OK, Basis, naar_spiekbrief
+    from test_schermen import ESC, F1, OK, Basis, naar_spiekbrief, staat_in
     from test_schermen import naar as naar_onderwerp
 
 D = Decimal
@@ -340,7 +340,7 @@ class TestSchermen(Basis):
         with mock.patch.object(C.OPTELLEN, "maak", side_effect=[optel_vraag()] * 3):
             scherm, app = self.speel([*naar(1), "p", *"234", OK, OK, ESC], opslag=o)
         self.assertTrue(o.instellingen_van(app.kind.id).plaatswaarden)
-        vragen = [b for b in scherm.beelden if "347 + 85" in b and "Plaatswaarden aan" not in b]
+        vragen = [b for b in scherm.beelden if staat_in(b, "347 + 85") and "Plaatswaarden aan" not in b]
         self.assertIn("◂ je staat bij de E (eenheden)", vragen[-1])  # de tweede vraag: meteen aan
         with mock.patch.object(C.OPTELLEN, "maak", side_effect=[optel_vraag()] * 2):
             scherm, _ = self.speel([*naar(1), ESC], opslag=o)
