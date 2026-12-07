@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.42.0 — Staartdeling: zelf nadenken vanaf Normaal
+- **Makkelijk** blijft het stappenplan: de vraag per stap ("Hoeveel keer gaat 7 in 45?").
+- **Normaal:** alleen de soort stap ("Stap 1: deel", "maal", "min", "neer"), zonder getallen: je zoekt zelf welke
+  getallen je nodig hebt. Wat je typt, staat meteen op zijn plaats in de staartdeling (de cursor staat waar het hoort).
+  Bij **neer** duw je spatie (of Enter) en het cijfer komt vanzelf naar beneden.
+- **Een stippellijn** ┆ toont welk cijfer naar beneden kwam (op Makkelijk en Normaal).
+- Moeilijk en Heel moeilijk werken voorlopig zoals Normaal; in 0.43.0 maak je daar de staartdeling helemaal zelf,
+  zoals op papier.
+
 ## 0.41.0 — Cijferen ×: meer hulp op Makkelijk en Normaal
 - **Makkelijk** (vermenigvuldigen met 2 cijfers onderaan):
   - Rij 2 schuift vanzelf een plaats op: de 0 staat er al en je begint bij de tientallen.

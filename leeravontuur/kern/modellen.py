@@ -150,18 +150,38 @@ class Staartdeling:
 
     def beeld(self, gedaan):
         """Na `gedaan` stappen: (regels links als tekst, quotiënt als tekst)."""
+        t = self.tekening(gedaan)
+        return t["regels"], t["quotient"]
+
+    def tekening(self, gedaan, bezig=None):
+        """Wat er staat na `gedaan` stappen, en (bezig = wat het kind al typte, ook "") de stap die nu bezig is (#17):
+        {"regels": tekst links, "quotient": tekst, "plek": waar de cursor staat (("q", kolom) in het quotiënt of
+        (regel, kolom) links, of None), "getypt": {(regel, kolom)} van wat het kind nu typt, "stippels": {(regel,
+        kolom)} van de stippellijn: bij elke stap neer, van het cijfer van het deeltal naar beneden (lege plaatsen)}."""
         k = self.komma_index()
         regels = [{self.kolom(i): c for i, c in enumerate(self.cijfers())}]
         if k < len(self.cijfers()):
             regels[0][self.kolom(k) - 1] = ","
         quotient = ""
+        stippels = set()
 
         def rechts_op(getal, p, voor=""):
             tekst = str(getal)
             regel = {self.kolom(p - j): c for j, c in enumerate(reversed(tekst))}
-            if voor:
+            if voor and tekst:
                 regel[self.kolom(p - len(tekst) + 1) - 2] = voor
             return regel
+
+        def streep(p):
+            links = min(regels[-1]) + (2 if regels[-1].get(min(regels[-1])) == "−" else 0)
+            regels.append({x: "─" for x in range(links, self.kolom(p) + 1)})
+
+        def neer(p, getal):
+            if len(regels) > 1:
+                regels[-1] = rechts_op(getal, p)
+            else:
+                regels.append(rechts_op(getal, p))
+            stippels.update((r, self.kolom(p)) for r in range(1, len(regels) - 1))
 
         for st in self.stappen[:gedaan]:
             if st.soort == "deel":
@@ -169,16 +189,36 @@ class Staartdeling:
             elif st.soort == "maal":
                 regels.append(rechts_op(st.antwoord, st.plaats, "−"))
             elif st.soort == "min":
-                links = min(regels[-1]) + (2 if regels[-1].get(min(regels[-1])) == "−" else 0)
-                regels.append({x: "─" for x in range(links, self.kolom(st.plaats) + 1)})
+                streep(st.plaats)
                 regels.append(rechts_op(st.antwoord, st.plaats))
             elif st.soort == "neer":
-                if len(regels) > 1:
-                    regels[-1] = rechts_op(st.antwoord, st.plaats)
-                else:
-                    regels.append(rechts_op(st.antwoord, st.plaats))
-        tekst = ["".join(r.get(x, " ") for x in range(max(r) + 1)) for r in regels]
-        return tekst, quotient
+                neer(st.plaats, st.antwoord)
+        plek, getypt = None, set()
+        if bezig is not None and gedaan < len(self.stappen):
+            st = self.stappen[gedaan]
+            if st.soort == "deel":
+                quotient += ("," if st.komma_ervoor else "") + bezig
+                plek = ("q", len(quotient))
+            elif st.soort in ("maal", "min"):
+                if st.soort == "min":
+                    streep(st.plaats)
+                regels.append(rechts_op(bezig, st.plaats, "−" if st.soort == "maal" else ""))
+                r = len(regels) - 1
+                getypt = {(r, self.kolom(st.plaats - j)) for j in range(len(bezig))}
+                plek = (r, self.kolom(st.plaats) + 1)
+            else:  # neer: de stippellijn tot waar het cijfer komt
+                if len(regels) == 1:
+                    regels.append({})
+                r = len(regels) - 1
+                stippels.update((rr, self.kolom(st.plaats)) for rr in range(1, r))
+                plek = (r, self.kolom(st.plaats))
+        stippels = {(r, x) for r, x in stippels if x not in regels[r]}
+        for regel in regels:  # nooit links van de rand (een te lang getal valt daar weg)
+            for x in [x for x in regel if x < 0]:
+                del regel[x]
+        getypt = {(r, x) for r, x in getypt if x in regels[r]}
+        tekst = ["".join(r.get(x, " ") for x in range(max(r, default=-1) + 1)) for r in regels]
+        return {"regels": tekst, "quotient": quotient, "plek": plek, "getypt": getypt, "stippels": stippels}
 
 
 @dataclass
