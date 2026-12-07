@@ -374,6 +374,45 @@ class Vermenigvuldigen(_Cijferen):
                 return tekst
         return "In deze kolom komt niets."
 
+    # ---- hulp op Makkelijk en Normaal (#19) ----------------------------------------------------
+    # Makkelijk: rij 2 schuift vanzelf op, de aanpak staat onder het rooster en de onthouden-rij wordt nagekeken voor
+    # de uitkomst. Makkelijk en Normaal: F1 zegt het als een rij die je al afwerkte een redeneringsfout heeft.
+
+    def aanpak(self, v):
+        """De hint onder het rooster op Makkelijk (alleen als er meer rijen zijn)."""
+        return ("Onthoud: eerst × de eenheden, dan × de tientallen · Daarna tel je de twee uitkomsten op."
+                if self.ABr(v)[1] >= 10 else "")
+
+    def opschuiven(self, rij):
+        """De melding als rij 2 (of verder) vanzelf opschuift op Makkelijk."""
+        return f"Rij {rij + 1}: je rekent nu × de {NAAM[rij]}, dus alles schuift {rij} plaats op. De 0 staat er al."
+
+    def onthouden_fout(self, v, onth):
+        """De kolommen van de onthouden-rij {kolom: cijfer} met een cijfer dat bij geen enkele rij klopt: niet bij een
+        maalrij en niet bij het optellen van de rijen (er is maar één onthouden-rij). Een 0 is nooit fout."""
+        A, B, _ = self.ABr(v)
+        br = v.model.breedte
+        mag = {}
+        delen = [(A, int(c), r) for r, c in enumerate(reversed(str(B)))]
+        kols = [k for d in delen for k in maal_rij(*d)]
+        if len(delen) > 1:
+            kols += optel_kolommen([a * c * 10 ** r for a, c, r in delen])
+        for k, _, onth_in, *_ in kols:
+            if onth_in:
+                mag.setdefault(br - 1 - k, set()).add(str(onth_in))
+        return {kol for kol, cijfer in onth.items() if cijfer != "0" and cijfer not in mag.get(kol, set())}
+
+    def rij_klopt(self, v, rij, cellen):
+        """Klopt een maalrij {kolom: cijfer}? Een leeg vakje telt als 0 (opgeschoven zonder 0 te schrijven)."""
+        waarde = sum(int(c) * 10 ** (v.model.breedte - 1 - k) for k, c in cellen.items())
+        return waarde == int(v.model.verwacht[rij])
+
+    def redeneringsfout(self, v, rij):
+        """Wat F1 zegt als een afgewerkte rij niet klopt (niet waar de fout zit: hij zoekt zelf)."""
+        A, B, _ = self.ABr(v)
+        c = str(B)[-1 - rij]
+        return f"Hé, je hebt een redeneringsfout in rij {rij + 1} ({A} × {c}" + (f" {NAAM[rij]}" if rij else "") + ")."
+
     def onderwerp_van_sleutel(self, sleutel):
         if not sleutel.startswith(self.id + ":"):
             return None

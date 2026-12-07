@@ -236,6 +236,93 @@ class TestPlaatswaarden(unittest.TestCase):
                 self.assertLessEqual(len(voet) + 1, 80, voet)
 
 
+class TestMaalHulp(unittest.TestCase):
+    """#19: Cijferen × op Makkelijk (vanzelf opschuiven, de aanpak, de onthouden-rij nagekeken) en Normaal (F1 zegt
+    het als een afgewerkte rij een redeneringsfout heeft). 23 × 45: rij 1 = 115, rij 2 = 920, uitkomst 1035."""
+
+    def rooster(self, niveau):
+        ri = RoosterInvoer(maal_vraag(), C.VERMENIGVULDIGEN)
+        ri.zet_niveau(niveau)
+        return ri
+
+    def typ(self, ri, *toetsen):
+        for k in toetsen:
+            ri.toets(ord(k) if isinstance(k, str) and len(k) == 1 and k != TAB else (9 if k == TAB else k))
+
+    def test_kern(self):
+        v, M = maal_vraag(), C.VERMENIGVULDIGEN
+        self.assertEqual(M.onthouden_fout(v, {2: "1", 1: "1", 0: "1", 3: "0"}), set())  # rij 1, rij 2 en de som
+        self.assertEqual(M.onthouden_fout(v, {2: "2", 3: "5"}), {2, 3})
+        self.assertTrue(M.rij_klopt(v, 0, {1: "1", 2: "1", 3: "5"}))
+        self.assertTrue(M.rij_klopt(v, 1, {1: "9", 2: "2"}))  # opgeschoven zonder 0: geen fout
+        self.assertFalse(M.rij_klopt(v, 1, {2: "9", 3: "2"}))  # niet opgeschoven
+        self.assertIn("redeneringsfout in rij 2 (23 × 4 tientallen)", M.redeneringsfout(v, 1))
+        self.assertTrue(M.aanpak(v).startswith("Onthoud: eerst × de eenheden"))
+
+    def test_makkelijk_schuift_rij_2_vanzelf_op(self):
+        ri = self.rooster(0)
+        self.assertTrue(ri.hint.startswith("Onthoud: eerst × de eenheden"))
+        self.typ(ri, *"511", TAB)
+        self.assertEqual((ri.rij, ri.kol, ri.cellen[1]), (1, 2, {3: "0"}))
+        self.assertIn("schuift 1 plaats op", ri.melding)
+        self.typ(ri, curses.KEY_UP, curses.KEY_UP, curses.KEY_DOWN)  # ↓ uit de onthouden-rij: terug naar rij 2
+        self.assertEqual((ri.rij, ri.kol), (1, 2))
+        self.typ(ri, TAB, TAB, TAB)  # rij 1, rij 2 nog eens (alleen de 0): weer bij de tientallen
+        self.assertEqual((ri.rij, ri.kol), (1, 2))
+        self.typ(ri, *"29")
+        self.assertEqual(ri.rijen()[1], "920")
+
+    def test_normaal_en_moeilijk_schuiven_niet_op(self):
+        for niveau in (1, 2):
+            ri = self.rooster(niveau)
+            self.assertFalse(ri.hint.startswith("Onthoud"))
+            self.typ(ri, *"511", TAB)
+            self.assertEqual((ri.kol, ri.cellen[1]), (3, {}))
+
+    def test_makkelijk_kijkt_de_onthouden_rij_na(self):
+        ri = self.rooster(0)
+        ri.onth = {2: "2"}  # fout: 3 × 5 = 15, dus onthoud 1
+        self.typ(ri, *"511", TAB, *"29", TAB)
+        self.assertEqual((ri.rij, ri.onth_fout), (2, {2}))
+        self.assertIn("Redeneringsfout", ri.melding)
+        self.typ(ri, *"5301")
+        self.assertEqual(ri.onth_fout, {2})  # al in het rood getoond: Enter blokkeert daarvoor niet opnieuw
+        ri.onth[3] = "5"  # een nieuwe fout na het tonen
+        self.assertIsNone(ri.toets(10))  # Enter: eerst de onthouden-rij nog eens
+        self.assertIn("Enter = toch nakijken", ri.melding)
+        self.assertEqual(ri.toets(10), ("1035", D(1035)))  # nog eens Enter: toch nakijken
+        ri.rij, ri.kol = -1, 2
+        self.typ(ri, "1")  # verbeterd: niet meer in het rood
+        self.assertEqual(ri.onth_fout, {3})
+
+    def test_normaal_onthouden_niet_nagekeken(self):
+        ri = self.rooster(1)
+        ri.onth = {2: "2"}
+        self.typ(ri, *"511", TAB, *"029", TAB, *"5301")
+        self.assertEqual(ri.onth_fout, set())
+        self.assertEqual(ri.toets(10), ("1035", D(1035)))
+
+    def test_f1_zegt_de_redeneringsfout_op_makkelijk_en_normaal(self):
+        for niveau, verwacht in ((0, True), (1, True), (2, False), (3, False)):
+            ri = self.rooster(niveau)
+            self.typ(ri, *"411", TAB)  # rij 1 fout (114)
+            self.assertEqual("redeneringsfout in rij 1" in ri.hulp(C.VERMENIGVULDIGEN), verwacht, niveau)
+        ri = self.rooster(1)
+        self.typ(ri, *"411")
+        self.assertNotIn("redeneringsfout", ri.hulp(C.VERMENIGVULDIGEN))  # nog in rij 1: pas na de rijwissel
+        ri = self.rooster(1)
+        self.typ(ri, *"511", TAB)
+        self.assertNotIn("redeneringsfout", ri.hulp(C.VERMENIGVULDIGEN))  # rij 1 klopt
+
+    def test_optellen_krijgt_niets(self):
+        ri = RoosterInvoer(optel_vraag(), C.OPTELLEN)
+        ri.zet_niveau(0)
+        self.assertFalse(ri.hint.startswith("Onthoud"))
+        ri.onth = {0: "7"}
+        self.typ(ri, *"234")
+        self.assertEqual(ri.toets(10), ("432", D(432)))
+
+
 def staart_vraag():
     g, st, q, r = C.staart_stappen(D(452), 7, 0)
     return Vraag(C.DELEN.id, f"{C.DELEN.id}:452:7", "452 : 7 =", q, invoer="staart", model=Staartdeling(g, 7, st, r),
@@ -265,6 +352,18 @@ STOP = [ESC] * 7
 
 
 class TestSchermen(Basis):
+    def test_maal_makkelijk_en_normaal(self):
+        """#19 op het scherm: het niveau komt tot bij het rooster."""
+        o = self.opslag(("Test", "5"))
+        with mock.patch.object(C.VERMENIGVULDIGEN, "maak", side_effect=[maal_vraag(), maal_vraag()]):
+            scherm, _ = self.speel([*naar_onderwerp(C.ALLE[2], niveau="1"), *"511", TAB, *STOP], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Onthoud: eerst × de eenheden, dan × de tientallen"))
+        self.assertTrue(self.ergens(scherm, "Rij 2: je rekent nu × de tientallen"))
+        with mock.patch.object(C.VERMENIGVULDIGEN, "maak", side_effect=[maal_vraag(), maal_vraag()]):
+            scherm, _ = self.speel([*naar(3), *"411", TAB, F1, *STOP], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Hé, je hebt een redeneringsfout in rij 1 (23 × 5)."))
+        self.assertFalse(self.ergens(scherm, "Rij 2: je rekent nu"))
+
     def test_optellen_in_rooster(self):
         o = self.opslag(("Test", "5"))
         with mock.patch.object(C.OPTELLEN, "maak", side_effect=[optel_vraag(), optel_vraag()]):

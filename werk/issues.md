@@ -5,7 +5,8 @@ schets voor #17; daarna de audit (`werk/consistentie.md`) en de schets voor #95.
 
 **Hervatten:** lees de regel **Nu**; elke fase op een eigen branch met een pull request (zie CLAUDE.md).
 
-**Nu:** I1 klaar (branch `issues`, pull request open); volgende: #88 sluiten, dan I2 op `cijferen-maal`.
+**Nu:** I1 en I2 klaar (pull requests open; I2 op `cijferen-maal`, gestapeld op `issues`); #88 gesloten. Volgende:
+de schets voor #17 in `werk/staartdeling.md`, dan stoppen.
 
 ## De open issues
 | Issue | Wat | Oplossing | Kind merkt | Werk |
@@ -22,8 +23,11 @@ schets voor #17; daarna de audit (`werk/consistentie.md`) en de schets voor #95.
 - [x] **I1 · 0.40.1 — Drie kleine fouten** (#87, #86, #85): één branch, een test per issue, beelden vergeleken (alleen
   de hint en de rand mogen verschillen, en die verschillen worden opgesomd in de PR), tmux 80×24. Sluit #87, #86, #85.
   Afwijking: bij de Schatkaart van het 1ste middelbaar (assenstelsel 11×11) past de laatste hintregel niet op 80×24.
-- **#88:** sluiten met jouw antwoord.
-- **I2 · 0.41.0 — Cijferen** (#19, en #17 als je de schets goedkeurt): alleen als je dat nu wil (vraag 2).
+- [x] **#88:** gesloten met het antwoord van de vader.
+- [x] **I2 · 0.41.0 — Cijferen ×** (#19): Makkelijk = rij 2 schuift vanzelf op (de 0 staat er al), de aanpak onder het
+  rooster, de onthouden-rij nagekeken als je naar de uitkomst gaat of Enter duwt (fout = rood + "! Redeneringsfout");
+  Makkelijk en Normaal = F1 zegt het als een afgewerkte rij niet klopt. Moeilijk en hoger: niets.
+- [ ] **#17:** eerst een schets (`werk/staartdeling.md`), dan stoppen.
 
 ## Beslist (de vader, 7/12)
 1. **#88:** zo laten, en sluiten.

@@ -38,6 +38,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         self.laatste_d = None
         self.herkansing = False  # het laatste antwoord was pas juist na een tweede kans (telt als fout om te herhalen)
         self.hulp = reeks.Hulp.ALLES  # welke hulp er is (een examen zet ze later uit: kern/reeks.py)
+        self.niveau = 1  # het gekozen niveau (leerjaren.NIVEAUS): Normaal, behalve na "Hoe moeilijk?" (start)
         self.per_thema = ""  # Gemengd oefenen: "Per thema: …" in het resultaat
         self.uitslag_extra = {}  # wat een invoer-object over het laatste antwoord meegeeft (Maten: de tabel juist?)
 
@@ -63,6 +64,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
 
     def start(self, o, vorm, niveau):
         jaar = leerjaren.leerjaar_voor_niveau(self.app.inst.leerjaar, niveau)
+        self.niveau = niveau
         soort = f"{o.naam} · {leerjaren.NIVEAUS[niveau][0]} ({leerjaren.NAMEN[jaar]})"
         if vorm == "vrij":
             self.vrij_oefenen(o, jaar, soort)

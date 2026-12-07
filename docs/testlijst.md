@@ -57,6 +57,11 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
   T licht op. Bij de volgende vraag (en morgen) staan ze er nog; nog eens `p` = weg. Bij vermenigvuldigen met een
   kommagetal zegt `p` dat het daar niet gaat. **Ouders › Kinderen › kind › Weergave › Plaatswaarden bij cijferen**
   zet ze ook aan of uit.
+- [ ] **Cijferen → Vermenigvuldigen, Makkelijk** (een som met 2 cijfers onderaan): onder het rooster staat "Onthoud:
+  eerst × de eenheden, dan × de tientallen". Vul rij 1 in, Tab: in rij 2 staat de 0 er al en je staat bij de
+  tientallen. Zet een fout cijfer in de onthouden-rij en ga naar de uitkomst: het cijfer staat in het rood met
+  "! Redeneringsfout". **Normaal:** geen 0 vanzelf; vul rij 1 fout in, Tab, F1: "Hé, je hebt een redeneringsfout in
+  rij 1". **Moeilijk:** F1 geeft gewoon de hulp bij het vakje.
 - [ ] **Cijferen → Staartdeling:** de deling groeit stap voor stap mee.
 - [ ] **Breuken en procenten → Herkennen:** bij "Arceer …" kleur je stukken met spatie of een klik.
 - [ ] **Breuken en procenten → Honderdveld:** `r` kleurt een hele rij; "35 van de 100" telt mee.
