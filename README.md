@@ -49,7 +49,9 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - **vermenigvuldigen op Makkelijk:** rij 2 schuift vanzelf een plaats op (de 0 staat er al), onder het rooster
     staat de aanpak, en wie naar de uitkomst gaat, krijgt de onthouden-rij nagekeken (een fout cijfer in het rood);
     **op Makkelijk en Normaal** zegt F1 het als een rij die je al afwerkte een redeneringsfout heeft
-  - **staartdeling stap voor stap**: deel, vermenigvuldig, trek af, haal neer; de staartdeling groeit mee
+  - **staartdeling stap voor stap**: deel, vermenigvuldig, trek af, haal neer; de staartdeling groeit mee. Op
+    **Makkelijk** het stappenplan (de vraag per stap); vanaf **Normaal** alleen de soort stap ("deel", "maal" …) en je
+    typt in de staartdeling zelf; neer = spatie. Een stippellijn toont welk cijfer naar beneden kwam
 - **Breuken** met de **breukbalk**: de noemer bepaalt in hoeveel stukken de balk verdeeld is (`↑` `↓`), met
   `←` `→` en spatie (of een klik) arceer je stukken, met `v` voeg je stukken samen (vereenvoudigen)
   - herkennen en arceren, gelijkwaardige breuken en vereenvoudigen, vergelijken (`<` `>` `=`), optellen en

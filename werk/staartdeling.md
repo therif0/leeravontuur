@@ -1,7 +1,7 @@
 # Staartdeling: zelf nadenken en zelf navigeren (#17)
 
-**Status:** in overleg: alle vragen beantwoord door de vader (7/12); wacht op "actie". Geen code. Uit
-`werk/issues.md` (de vader, 7/12: "#17: eerst een schets").
+**Status:** in aanbouw ("actie", 7/12). **Nu:** S1 gebouwd (branch `staartdeling-s1`, pull request); daarna stoppen
+voor het akkoord van de vader, dan S2. Uit `werk/issues.md` (de vader, 7/12: "#17: eerst een schets").
 
 **Het issue:** de stappen zijn té duidelijk ("Hoeveel keer gaat 7 in 45?"): goed voor Makkelijk, maar daarboven
 denkt het kind niet meer na. En het kind moet zelf kunnen navigeren in de staartdeling.
@@ -82,10 +82,10 @@ Backspace, klik op een vakje).
    neergehaald, of in de verkeerde kolom): leren uit fouten.
 
 ## Fasen (na "actie")
-- **S1 · 0.42.0 — Normaal:** de vraag wordt de soort stap; de cursor staat in de staartdeling; neer = spatie, met de
+- [x] **S1 · 0.42.0 — Normaal:** de vraag wordt de soort stap; de cursor staat in de staartdeling; neer = spatie, met de
   stippellijn; de stappen en het nakijken blijven. Makkelijk blijft het stappenplan (+ de stippellijn).
   Klein (alleen `StaartInvoer` en de kern geeft de soort stap).
-- **S2 · 0.43.0 — Moeilijk en Heel moeilijk:** het nieuwe rooster voor de staartdeling (zelf navigeren met de
+- [ ] **S2 · 0.43.0 — Moeilijk en Heel moeilijk:** het nieuwe rooster voor de staartdeling (zelf navigeren met de
   pijltjes, de komma met `,`), de stippellijn, nakijken bij Enter (fout = de eerste foute tussenregel, en de
   stippellijn licht op waar het misging), F1 per blok. Groot: eerst
   een korte inventaris (wat de staartdeling nu kan: rest, komma, nullen in het

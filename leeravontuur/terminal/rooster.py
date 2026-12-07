@@ -317,6 +317,17 @@ class StaartInvoer(Plaats):
         self.melding, self.melding_rol = "", "fout"
         self.fouten, self.diagnose, self.cursor_pos = 0, None, None
         self.hint = "Typ het antwoord op de stap en druk Enter. Zo bouw je de staartdeling op."
+        self.niveau = 1
+
+    def zet_niveau(self, niveau):
+        """Makkelijk = het stappenplan (de vraag per stap); vanaf Normaal alleen de soort stap, en je typt in de
+        staartdeling zelf; neer = spatie (#17)."""
+        self.niveau = niveau
+        if self.zelf():
+            self.hint = "Typ op de plaats van de cursor en druk Enter · Neer: spatie haalt het cijfer naar beneden"
+
+    def zelf(self):
+        return self.niveau >= 1
 
     def hoogte(self, nagekeken=False):
         return self.VENSTER + 2
@@ -330,13 +341,26 @@ class StaartInvoer(Plaats):
     def teken(self, s, y, uitslag=None, hulp=False):
         m = self.m
         bezig = uitslag is None
-        regels, quotient = m.beeld(self.i)
+        nu = m.stappen[self.i] if bezig and self.i < len(m.stappen) else None
+        typen = nu is not None and (self.zelf() or nu.soort == "neer")  # Makkelijk: alleen de stippellijn van neer
+        t = m.tekening(self.i, (self.buf if self.zelf() else "") if typen else None)
+        regels, quotient = t["regels"], t["quotient"]
         venster = self.VENSTER if bezig else self.VENSTER + 2
-        if len(regels) > venster:
-            regels = [regels[0], "  ⋮"] + regels[-(venster - 2):]
+        weg = max(0, len(regels) - (venster - 2)) if len(regels) > venster else 0
+
+        def rij(r):  # de rij op het scherm (None = weggevallen boven "⋮")
+            return r if not weg or r == 0 else (r - weg + 2 if r >= weg else None)
+        if weg:
+            regels = [regels[0], "  ⋮"] + regels[weg:]
         x2 = self.x0 + 2
         for j, regel in enumerate(regels):
             s.put(y + j, x2, regel, "bold" if j == 0 else "")
+        for r, x in t["stippels"]:  # de stippellijn: welk cijfer naar beneden kwam (of komt)
+            if rij(r) is not None:
+                s.put(y + rij(r), x2 + x, "┆", "dim")
+        for r, x in t["getypt"]:
+            if rij(r) is not None:
+                s.put(y + rij(r), x2 + x, t["regels"][r][x], "accent")
         xb = x2 + m.kolom(len(m.cijfers()) - 1) + 3
         for j in range(max(3, len(regels))):
             s.put(y + j, xb, "│" if j != 1 else "├", "dim")
@@ -347,8 +371,16 @@ class StaartInvoer(Plaats):
         if not bezig and m.rest and not self.v.data.get("dec"):
             s.put(y + 3, xb + 2, f"rest {m.rest}", "accent")
         self.cursor_pos = None
-        if bezig and self.i < len(m.stappen):
-            st = m.stappen[self.i]
+        if nu is not None and self.zelf():  # alleen de soort stap; de cursor staat in de staartdeling (#17)
+            yy, x = y + self.VENSTER + 1, self.x0
+            s.put(yy, x, f"Stap {self.i + 1}: {nu.soort}", "bold")
+            plek = t["plek"]
+            if plek and plek[0] == "q":
+                self.cursor_pos = (y + 2, xb + 2 + plek[1])
+            elif plek and rij(plek[0]) is not None:
+                self.cursor_pos = (y + rij(plek[0]), x2 + plek[1])
+        elif nu is not None:
+            st = nu
             yy = y + self.VENSTER + 1
             vraag = f"Stap {self.i + 1}: {st.vraag}"
             x = self.x0
@@ -362,10 +394,19 @@ class StaartInvoer(Plaats):
         m = self.m
         if isinstance(k, tuple):
             return None
+        nu = m.stappen[self.i] if self.i < len(m.stappen) else None
+        if self.zelf() and nu is not None and nu.soort == "neer":  # neer: spatie (of Enter) haalt het cijfer neer
+            if k == ord(" ") or k in ENTER:
+                self.buf = ""
+                self.melding, self.melding_rol = f"✔ De {m.cijfers()[nu.plaats]} komt naar beneden → {nu.antwoord}", "goed"
+                return self.verder()
+            if isinstance(k, int) and 48 <= k <= 57:
+                self.melding, self.melding_rol = "Druk op spatie: het cijfer komt vanzelf naar beneden.", "info"
+            return None
         if k in BACKSPACE:
             self.buf = self.buf[:-1]
             return None
-        if isinstance(k, int) and 48 <= k <= 57 and len(self.buf) < 6:
+        if isinstance(k, int) and 48 <= k <= 57 and len(self.buf) < self.ruimte(nu):
             self.buf += chr(k)
             return None
         if k not in ENTER:
@@ -389,6 +430,13 @@ class StaartInvoer(Plaats):
             return self.verder()
         self.melding, self.melding_rol = f"✘ {uitleg} Probeer nog eens.", "fout"
         return None
+
+    def ruimte(self, nu):
+        """Hoeveel cijfers het kind mag typen. Normaal typt in de staartdeling zelf: een cijfer van het quotiënt, of een
+        getal dat links niet buiten het deeltal komt."""
+        if nu is None or not self.zelf():
+            return 6
+        return 1 if nu.soort == "deel" else nu.plaats + 1
 
     def verder(self):
         self.i += 1

@@ -41,7 +41,7 @@ bouwen, op hun gewone plaats.
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
 | [breuken.md](breuken.md) | geparkeerd tot wiskunde v2 (wiskunde is niet meer bevroren sinds 7/12: de vader kiest wanneer) |
 | [issues.md](issues.md) | in aanbouw (7/12): de open GitHub-issues oplossen (#85–#88, #17, #19, #95) |
-| [staartdeling.md](staartdeling.md) | in overleg (7/12): de staartdeling per niveau, zelf navigeren (#17); alle vragen beslist, wacht op "actie" |
+| [staartdeling.md](staartdeling.md) | in aanbouw (7/12): de staartdeling per niveau (#17); S1 gebouwd, S2 na akkoord |
 | [licentie.md](licentie.md) | in uitvoering (4/12: eigen licentie in 0.28.1; tijdslicenties en demo, uitgeschakeld) |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de vader) |
 | [rekentaal.md](rekentaal.md) | idee, in overleg (3/12: een oefenbundel als voorbeeld; wacht op de keuzes van de vader) |

@@ -62,7 +62,10 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
   tientallen. Zet een fout cijfer in de onthouden-rij en ga naar de uitkomst: het cijfer staat in het rood met
   "! Redeneringsfout". **Normaal:** geen 0 vanzelf; vul rij 1 fout in, Tab, F1: "Hé, je hebt een redeneringsfout in
   rij 1". **Moeilijk:** F1 geeft gewoon de hulp bij het vakje.
-- [ ] **Cijferen → Staartdeling:** de deling groeit stap voor stap mee.
+- [ ] **Cijferen → Staartdeling:** de deling groeit stap voor stap mee. **Makkelijk:** de vraag per stap ("Hoeveel
+  keer gaat 7 in 45?"). **Normaal:** alleen "Stap 1: deel"; wat je typt, staat in de deling zelf (de cursor staat waar
+  het hoort); bij "Stap 4: neer" duw je spatie en het cijfer komt naar beneden. Op beide niveaus toont een
+  stippellijn ┆ welk cijfer naar beneden kwam.
 - [ ] **Breuken en procenten → Herkennen:** bij "Arceer …" kleur je stukken met spatie of een klik.
 - [ ] **Breuken en procenten → Honderdveld:** `r` kleurt een hele rij; "35 van de 100" telt mee.
 - [ ] **Meten → Oppervlakte (m²), toets H (tabel-oefening):** de tabel heeft 2 vakjes per eenheid, met ha, a en ca eronder.

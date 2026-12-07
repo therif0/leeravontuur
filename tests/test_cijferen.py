@@ -11,7 +11,7 @@ from leeravontuur.kern.modellen import Rooster, Staartdeling
 from leeravontuur.kern.onderwerp import Vraag
 from leeravontuur.kern.wiskunde import cijferen as C
 from leeravontuur.terminal.nepscherm import NepScherm
-from leeravontuur.terminal.rooster import MAATJE_ONDER, MAATJE_X, RoosterInvoer
+from leeravontuur.terminal.rooster import MAATJE_ONDER, MAATJE_X, RoosterInvoer, StaartInvoer
 from leeravontuur.terminal.scherm import Scherm
 
 try:
@@ -72,6 +72,11 @@ class TestGeneratoren(unittest.TestCase):
             self.assertTrue(all(len(r) < 40 for r in regels))
         _, quotient = m.beeld(len(m.stappen))
         self.assertEqual(lees_getal(quotient), v.antwoord)
+        for i, st in enumerate(m.stappen):  # #17: tijdens elke stap een plaats voor de cursor, de stippellijn leeg
+            t = m.tekening(i, "1")
+            self.assertIsNotNone(t["plek"], (v.tekst, i))
+            for r, x in t["stippels"]:
+                self.assertEqual(t["regels"][r][x:x + 1].strip(), "", (v.tekst, i))
 
     def test_herhaling(self):
         v = C.AFTREKKEN.maak("5", data={"soort": "komma"})
@@ -410,24 +415,71 @@ class TestSchermen(Basis):
             scherm, app = self.speel([*naar(3), *"57", RECHTS, ",", OK, *STOP], opslag=o)
         self.assertEqual(o.antwoorden(app.kind.id)[0]["gegeven"], "7,5")
 
-    def test_staartdeling(self):
+    def test_staartdeling_makkelijk_het_stappenplan(self):
         o = self.opslag(("Test", "5"))
         stappen = ["6", "42", "3", "32", "4", "28", "4"]
         toetsen = [t for st in stappen for t in (*st, OK)]
         with mock.patch.object(C.DELEN, "maak", side_effect=[staart_vraag(), staart_vraag()]):
-            scherm, app = self.speel([*naar(4), *toetsen, *STOP], opslag=o)
+            scherm, app = self.speel([*naar_onderwerp(C.DELEN, niveau="1"), *toetsen, *STOP], opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
         self.assertTrue(rij["juist"])
         self.assertEqual(rij["gegeven"], "64 rest 4")
         self.assertTrue(self.ergens(scherm, "Hoeveel keer gaat 7 in 45?"))
-        self.assertTrue(self.ergens(scherm, "Haal de 2 neer"))
+        neer = next(b for b in scherm.beelden if "Haal de 2 neer" in b)
+        self.assertIn("− 4 2 ┆", neer)  # de stippellijn ook op Makkelijk (#17)
+
+    def test_staartdeling_normaal_zelf_in_de_deling(self):
+        """#17: Normaal = alleen de soort stap, typen in de staartdeling zelf, neer = spatie (met de stippellijn)."""
+        o = self.opslag(("Test", "5"))
+        toetsen = [*"6", OK, *"42", OK, *"3", OK, " ", *"4", OK, *"28", OK, *"4", OK]
+        with mock.patch.object(C.DELEN, "maak", side_effect=[staart_vraag(), staart_vraag()]):
+            scherm, app = self.speel([*naar(4), *toetsen, *STOP], opslag=o)
+        rij = o.antwoorden(app.kind.id)[0]
+        self.assertEqual((rij["juist"], rij["gegeven"]), (1, "64 rest 4"))
+        self.assertTrue(self.ergens(scherm, "Stap 1: deel"))
+        self.assertFalse(self.ergens(scherm, "Hoeveel keer gaat 7 in 45?"))  # geen getallen in de stap
+        neer = next(b for b in scherm.beelden if "Stap 4: neer" in b)
+        self.assertIn("− 4 2 ┆", neer)
+        self.assertIn("─── ┆", neer)
+        self.assertTrue(self.ergens(scherm, "✔ De 2 komt naar beneden → 32"))
+        self.assertTrue(any("− 4" in b and "Stap 2: maal" in b for b in scherm.beelden))  # getypt in de deling
+
+    def test_staartdeling_normaal_neer_met_een_cijfer(self):
+        si = StaartInvoer(staart_vraag(), C.DELEN)
+        si.zet_niveau(1)
+        for st in ("6", "42", "3"):
+            for k in (*st, "\n"):
+                si.toets(10 if k == "\n" else ord(k))
+        self.assertEqual(si.i, 3)
+        si.toets(ord("3"))  # neer: typen helpt niet
+        self.assertEqual((si.i, si.melding_rol), (3, "info"))
+        si.toets(ord(" "))
+        self.assertEqual(si.i, 4)
+
+    def test_staartdeling_normaal_niet_buiten_de_deling(self):
+        """Normaal: te veel cijfers typen kan niet (een getal komt nooit links van het deeltal), en de tekening van de
+        kern laat een te lang getal nooit buiten de rand vallen (#17)."""
+        si = StaartInvoer(staart_vraag(), C.DELEN)
+        si.zet_niveau(1)
+        for k in "6666":
+            si.toets(ord(k))
+        self.assertEqual(si.buf, "6")  # deel: één cijfer van het quotiënt
+        si.toets(10)
+        for k in "4242424242":
+            si.toets(ord(k))
+        self.assertLessEqual(len(si.buf), si.m.stappen[1].plaats + 1)
+        t = si.m.tekening(1, "9" * 9)
+        self.assertTrue(all(0 <= x < len(t["regels"][r]) for r, x in t["getypt"]))
+        scherm = Scherm(NepScherm(), Instellingen(), False)
+        si.buf = "9" * 9
+        si.teken(scherm, 0)
 
     def test_staartdeling_met_fout(self):
         o = self.opslag(("Test", "5"))
         stappen = ["7", "6", "42", "3", "32", "4", "28", "4"]  # eerst 7 (te veel), daarna juist
         toetsen = [t for st in stappen for t in (*st, OK)]
         with mock.patch.object(C.DELEN, "maak", side_effect=[staart_vraag(), staart_vraag()]):
-            scherm, app = self.speel([*naar(4), *toetsen, *STOP], opslag=o)
+            scherm, app = self.speel([*naar_onderwerp(C.DELEN, niveau="1"), *toetsen, *STOP], opslag=o)
         rij = o.antwoorden(app.kind.id)[0]
         self.assertFalse(rij["juist"])
         self.assertEqual(rij["diagnose"], "staart_te_veel")
