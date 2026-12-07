@@ -54,15 +54,26 @@ nieuw invoer-object (een rooster voor de staartdeling), met dezelfde toetsen als
 Backspace, klik op een vakje).
 
 ## Te beslissen (de vader)
-1. **Normaal:** alleen de soort stap ("deel", "maal", "min", "neer") en typen in de staartdeling zelf?
-   **Aanbeveling:** ja. Het kind moet zelf zien welke getallen hij nodig heeft, maar verdwaalt niet.
+1. **Normaal:** alleen de soort stap ("deel", "maal", "min", "neer") en typen in de staartdeling zelf? => ja
+   **Aanbeveling:** ja. Het kind moet zelf zien welke getallen hij nodig heeft, maar verdwaalt niet. op een toets drukken daalt het cijfer (zoals voorbeeld hierboven),
+   misschien gewoon met "spatie"?
+   ### Normaal (schets, 80×24)
+```
+│      4 5 2  │ 7                       │
+│    − 4 2 |  ├─────                    │
+│      ─── |  │ 6▮      ← de cursor: hier komt het volgende cijfer
+│        3 2  │                         │
+│                                       │
+│  Stap 5: deel  (deel → maal → min → neer)
+│  Typ het cijfer op de plaats van de cursor en druk Enter.
+```
 2. **Moeilijk en Heel moeilijk:** helemaal zelf, zoals op papier, nagekeken bij Enter, F1 = redeneringsfout per
-   blok? **Aanbeveling:** ja.
+   blok? **Aanbeveling:** ja. => ja, zelf navigeren met pijltjes (alle kanten op); 
 3. **Wat telt bij Moeilijk:** alleen het quotiënt (en de rest), of ook de tussenregels? **Aanbeveling:** het
    quotiënt en de rest bepalen juist/fout; een fout in een tussenregel zegt F1, en na het nakijken staat de
-   uitwerking eronder (zoals nu).
+   uitwerking eronder (zoals nu). => als de uitkomst niet klopt, dan kijken naar tussenregels, geen tussenregels? dan => fout
 4. **De komma** (kommagetallen in het 5de/6de): bij Moeilijk zet het kind de komma in het quotiënt zelf met `,`
-   (zoals bij ×). **Aanbeveling:** ja.
+   (zoals bij ×). **Aanbeveling:** ja. => yes OK
 5. **`docs/koers.md`** zegt "wiskunde bevroren". Dit is een verbetering, geen fout. **Aanbeveling:** fase S1 nu (klein),
    S2 na de audit en voor Taal verdergaat, of parkeren tot na de periode van Taal.
 
