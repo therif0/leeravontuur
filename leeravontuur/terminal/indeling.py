@@ -1,4 +1,4 @@
-"""De indeling van de schermen met vakken (werk/schermen.md): welk vak waar staat, volgens de grootte van het scherm.
+"""De indeling van de schermen met vakken (werk/afgewerkt/schermen.md): welk vak waar staat, volgens de grootte van het scherm.
 
 Eén plaats voor alle maten, zodat geen enkel scherm zelf kolommen telt:
 - van 80×24 (de ondergrens) groeien de vakken mee tot GRENS_B × GRENS_H; op een groter scherm (bv. de tty, 240×67)

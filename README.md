@@ -112,7 +112,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   **Zinsdelen:** de opdracht en de zin in Vraag (een lange zin breekt af), Stappen met wat je al vond, Tab = vrij
   kleuren (ook in de rand van Vraag). **Werkwoordspelling:** de zin, de keuzes en 't kofschip in Vraag ("Nu:" en
   "Toen:" bij Zet in de verleden tijd), Stappen met wat je al vond, Tab = meteen typen (dan zonder Stappen).
-  Het plan: [werk/schermen.md](werk/schermen.md).
+  Het plan: [werk/afgewerkt/schermen.md](werk/afgewerkt/schermen.md).
 - **Niveaus volgens het leerjaar:**
   - Makkelijk = een jaar lager, Normaal = eigen leerjaar, Moeilijk = een jaar hoger, Heel moeilijk = twee jaar hoger.
   - Het leerjaar stelt de ouder in (Ouders › Kinderen). Volgend schooljaar schuift alles mee.

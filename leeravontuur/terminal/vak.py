@@ -1,4 +1,4 @@
-"""Een vak met een rand en een titel in de rand, zoals btop: de bouwsteen van de schermen 1.0 (werk/schermen.md).
+"""Een vak met een rand en een titel in de rand, zoals btop: de bouwsteen van de schermen 1.0 (werk/afgewerkt/schermen.md).
 
 Alleen weergave: wat er in het vak staat, tekent het scherm zelf binnen de rand (`indeling.Rechthoek.binnen`).
 - `teken`: de rand, de titel (links boven), een tekst rechts boven, een toets in de onderrand (klikbaar, dezelfde actie

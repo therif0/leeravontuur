@@ -11,7 +11,7 @@ import curses
 # (de vader, 8/11: de kleuren van de stiften thuis): zwarte tekst op een lichte achtergrond. pv geel, o blauw,
 # lv groen, mv roze, het gezegde (wwg of nwg, nooit samen in een zin) oranje, de bwb paars.
 ZINSDEEL_ROLLEN = ("z_pv", "z_o", "z_wwg", "z_nwg", "z_lv", "z_mv", "z_bwb")
-# de schermen met vakken (werk/schermen.md, de vader 22/11): de vraag in oranje op een donkergrijze band, de cursor waar
+# de schermen met vakken (werk/afgewerkt/schermen.md, de vader 22/11): de vraag in oranje op een donkergrijze band, de cursor waar
 # je invult donkergeel, de rand van een vak gedimd (het vak waar je typt: in een kleur). Een vraagstuk: de vraagzin in
 # het oranje van de vraag, zonder band (de vader, 4/12; werk/afgewerkt/vraagstukken-scherm.md).
 VAK_ROLLEN = ("vraag", "band", "invulcursor", "rand", "rand_focus", "vraagzin")

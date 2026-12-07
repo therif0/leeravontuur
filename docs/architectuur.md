@@ -237,7 +237,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     (`teken_vak`, de gevonden pv in de rol `z_pv`) en eronder de zin van toen met het vak.
 
 
-## Schermen met vakken (schermen 1.0: werk/schermen.md)
+## Schermen met vakken (schermen 1.0: werk/afgewerkt/schermen.md)
 - **Eén Oefenaar** (0.40.0, werk/afgewerkt/oude-schermen-weg.md): `terminal/oefenaar.Oefenaar` = de loop (niveau, reeks,
   rapport, herhaalbak, punten) + drie mengklassen die tekenen: `oefenscherm.OefenScherm` (gewone vragen, het rooster,
   de invoer-objecten, het eigen scherm van Eenheden en de tabel), `vraagstukvakken.VraagstukVakken` (vraagstukken) en
@@ -286,7 +286,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   (protocol `terminal/invoer.Plaats`), dezelfde tweede kans (behalve `GEEN_TWEEDE_KANS`), de hulp
   van het object in Tip (`teken_tipvak`, ook voor een gewone vraag) en na het nakijken `teken_uitleg`. Een object met
   een eigen scherm (Eenheden: `tabel.TabelInvoer`/`EenheidInvoer`) gaat door `Oefenaar._stel_vraag_scherm`;
-  `OefenScherm.teken_scherm` tekent het in het vak Vraag (`plaats(x, breed, y, onder)`: in een vak breekt de tekst af op de breedte en stopt boven de rand). **Rustig** (F3) is `Instellingen.rustig` (per kind, in de JSON: geen migratie). Het plan en de fasen: `werk/schermen.md`, de inventaris: `werk/schermen-inventaris.md`.
+  `OefenScherm.teken_scherm` tekent het in het vak Vraag (`plaats(x, breed, y, onder)`: in een vak breekt de tekst af op de breedte en stopt boven de rand). **Rustig** (F3) is `Instellingen.rustig` (per kind, in de JSON: geen migratie). Het plan en de fasen: `werk/afgewerkt/schermen.md`, de inventaris: `werk/afgewerkt/schermen-inventaris.md`.
 - `terminal/vak.py`: een vak met een rand en een titel in de rand (zoals btop), een toets in de onderrand (klikbaar),
   een rand in de rol `rand_focus` voor het vak waar het kind typt, en scrollen (`lijst`, `scroll_rand`, `scroll_stap`:
   PgUp, PgDn, het wiel, een klik in de rand). In ASCII-modus worden de randen + - | (`tekens.py`).

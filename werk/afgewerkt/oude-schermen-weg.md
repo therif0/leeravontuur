@@ -1,7 +1,7 @@
 # De oude schermen weg: één codepad, een slanke app
 
 **Status:** gebouwd (0.38.0–0.40.0, samengevoegd 6/12/2026: therif0/leeravontuur#92, #93). Doel van de vader: "de oude schermen weg en de app
-weer slank". Dit is fase 8 van `werk/schermen.md` ("Beta → iedereen"); de voorwaarde daar ("de zoon oefende een tijd
+weer slank". Dit is fase 8 van `werk/afgewerkt/schermen.md` ("Beta → iedereen"); de voorwaarde daar ("de zoon oefende een tijd
 op de nieuwe schermen") vervalt: de vader beslist nu.
 
 ## Hervatten (na een compact: lees eerst dit)
@@ -39,7 +39,7 @@ zet `LEERAVONTUUR_BETA=1` als standaard (hulp: `staat_in`, vindt een zin ook als
   wat de oude schermen bewaarden, staat vast in `tests/vast/bewaard_vroeger.json`; `zoals_vroeger` vergelijkt)
 
 **Blijft (geen oud scherm, één codepad):** de menu's, de leerstof, Snelrekenen, het einde van een reeks, ouderdeel,
-winkel. Die in de nieuwe stijl zetten is fase 7 van `werk/schermen.md`: niet in dit plan (zie vraag 3).
+winkel. Die in de nieuwe stijl zetten is fase 7 van `werk/afgewerkt/schermen.md`: niet in dit plan (zie vraag 3).
 
 ## Fasen
 Elke fase: eigen branch en PR, de volledige suite + aapjestest groen, tmux 80×24 (en 120×40), dan stoppen.
@@ -70,7 +70,7 @@ kring van imports); de tip-code van zinsdelen/werkwoord was al samen (`stappenhu
   `beta_taal.py` → `taalvakken.py`, `beta_vraagstuk.py` → `vraagstukvakken.py` (keuze in de PR).
 - De dubbele tip-code van zinsdelen/werkwoord samen (`werk/afgewerkt/opruimen.md`, punt 1 en 2), als ze er dan nog is.
 - Documenten: `docs/architectuur.md`, de structuurkaart (`leeravontuur structuur/`), CLAUDE.md,
-  `werk/schermen.md` (fase 8 ✔), `docs/testlijst.md`.
+  `werk/afgewerkt/schermen.md` (fase 8 ✔), `docs/testlijst.md`.
 - **Compact-regel** (de vader, 6/12): in CLAUDE.md één regel die naar het actieve werkbestand wijst (Status: in
   aanbouw, het blok "Hervatten" en de regel "Nu"); in `werk/README.md` het vaste blok Hervatten als sjabloon (Nu,
   Wacht op de vader, Bewijs, Valkuilen).

@@ -1,5 +1,5 @@
 """Wat elk invoer-object kan (rooster, staartdeling, breukbalk, zinsdelen, vraagstuk …): een rechthoek krijgen en zeggen
-hoe groot het is (de bouwstenen van de schermen 1.0, werk/schermen.md).
+hoe groot het is (de bouwstenen van de schermen 1.0, werk/afgewerkt/schermen.md).
 
 - `x0`: de linkerkant van wat het object tekent. Zonder `plaats` is dat de vaste kolom van vroeger, zodat de gewone
   schermen niet veranderen.

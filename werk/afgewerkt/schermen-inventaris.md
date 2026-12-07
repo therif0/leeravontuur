@@ -218,7 +218,7 @@ randtekst (bv. "deel → maal → min → neer", typrichting) als gegeven terug.
 - [ ] `docs/testlijst.md`: een stuk per verbouwd scherm.
 - [ ] `CHANGELOG.md`, `VERSIE`, `README.md`: per versie.
 - [ ] `docs/handleiding/` + schermafdrukken: in het handleidingproject (niet per versie).
-- [ ] `werk/schermen.md`: na elke fase bijwerken.
+- [ ] `werk/afgewerkt/schermen.md`: na elke fase bijwerken.
 
 ## L. Van beta naar iedereen
 - [ ] De schakelaar `LEERAVONTUUR_BETA=1` en `beta.DOMEINEN = {"Cijferen"}`: per domein uitbreiden, of in één keer?

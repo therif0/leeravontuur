@@ -6,7 +6,7 @@ voltooid deelwoord (zoals nu, dat is "zoals nu" uit vraag 1); in Stappen heet de
 kolom op 80×24).
 
 ## Waarom
-Fase 6 van `werk/schermen.md`: "Werkwoordspelling (★ eerst een schets: kofschip, bron, gevonden). Tab blijft."
+Fase 6 van `werk/afgewerkt/schermen.md`: "Werkwoordspelling (★ eerst een schets: kofschip, bron, gevonden). Tab blijft."
 Zinsdelen staat sinds 0.35.0 (6a) in vakken. Werkwoordspelling krijgt dezelfde opbouw, zodat de twee Taal-schermen er
 hetzelfde uitzien.
 
@@ -146,4 +146,4 @@ Kleurenblind en hoog contrast: dezelfde rollen, dus de thema's werken zoals over
 - **6b (0.36.0):** Werkwoordspelling in vakken (alle vijf onderwerpen), met hetzelfde bewijs als 6a: het oude scherm
   blijft gelijk (beelden vergeleken), dezelfde bewaarde antwoorden met en zonder bèta, past op 80×24, 120×40 en 240×67,
   de aapjestest met bèta, tmux.
-- Daarna fase 7 van `werk/schermen.md` (rond de oefening).
+- Daarna fase 7 van `werk/afgewerkt/schermen.md` (rond de oefening).
