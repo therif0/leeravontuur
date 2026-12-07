@@ -1,4 +1,4 @@
-"""Het scherm met vakken (schermen 1.0, werk/schermen.md), zoals btop: hoe de Oefenaar een vraag stelt en tekent.
+"""Het scherm met vakken (schermen 1.0, werk/afgewerkt/schermen.md), zoals btop: hoe de Oefenaar een vraag stelt en tekent.
 
 - een rooster of een staartdeling (Cijferen);
 - een vraag met een gewoon antwoordvak: Vraag, Klad (waar er klad is), Tip, Spiekbrief, Maatje en Reeks;

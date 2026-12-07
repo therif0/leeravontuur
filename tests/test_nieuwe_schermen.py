@@ -1,5 +1,5 @@
 """De nieuwe schermen voor iedereen. 0.37.0 had een schakelaar per kind (Instellingen.nieuwe_schermen, Ouders ›
-Weergave); sinds 0.39.0 is die weg (werk/oude-schermen-weg.md, fase B): altijd de nieuwe schermen. Het veld blijft in
+Weergave); sinds 0.39.0 is die weg (werk/afgewerkt/oude-schermen-weg.md, fase B): altijd de nieuwe schermen. Het veld blijft in
 de JSON van het kind (geen migratie, niets gewist). Ook: Herhalen en Gemengd oefenen bewaren hetzelfde als vroeger."""
 
 import curses

@@ -1,4 +1,4 @@
-"""De nieuwe schermen (schermen 1.0, werk/schermen.md): de oefeningen in vakken (sinds 0.39.0 altijd).
+"""De nieuwe schermen (schermen 1.0, werk/afgewerkt/schermen.md): de oefeningen in vakken (sinds 0.39.0 altijd).
 Fase 2: Cijferen (rooster en staartdeling). Fase 3: de vragen met een gewoon antwoordvak (Getallen, Hoofdrekenen,
 Breuken en procenten, Meten, Tijd/geld/snelheid), met klad, tips, spiekbrief, tweede kans en Rustig (F3).
 Fase 4a: een model, de getallenlijn (aanduiden, met zoom) en het digitale klokje in het vak Vraag.

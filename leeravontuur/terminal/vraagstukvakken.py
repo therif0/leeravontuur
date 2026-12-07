@@ -1,4 +1,4 @@
-"""Schermen 1.0, fase 5: de vraagstukken in vakken (werk/vraagstukken-scherm.md): Oplossen (5a), Speurneus en
+"""Schermen 1.0, fase 5: de vraagstukken in vakken (werk/afgewerkt/vraagstukken-scherm.md): Oplossen (5a), Speurneus en
 Schatten en controleren (5b). Een mengklasse voor de Oefenaar (terminal/oefenaar.py).
 
 - Vraag: het verhaal (zonder band, de vraagzin in de rol `vraagzin`), daaronder de stap van nu (Lees, Plan, Controle),

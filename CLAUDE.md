@@ -79,6 +79,8 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
 - **Bewijs vóór "klaar":** de volledige suite (bij grote wijzigingen ook de lange aapjestest), schermen echt bekeken
   in tmux 80×24, en bij een verbouwing een vergelijking met de vorige versie op een kopie van echte gegevens. Wat niet
   nagekeken is, heet niet "klaar".
+- **Geen suite voor alleen documenten** (de vader, 7/12): md-bestanden verplaatsen of hernoemen (en de links
+  aanpassen) vraagt geen testsuite. Wel als het Python raakt: een py-bestand verplaatsen, een import of code.
 - **Na een compact of pauze:** eerst het werkbestand met **Status: in aanbouw** in `werk/` lezen (het blok
   **Hervatten** en de regel **Nu**) en daar verdergaan.
 - **Zuinig met tokens:** korte plannen en verslagen, testoutput alleen de laatste regels. CLAUDE.md blijft kort;

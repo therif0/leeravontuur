@@ -1,8 +1,8 @@
 # Schermen 1.0: vakken zoals btop
 
 **Status:** gebouwd tot en met fase 8 (0.40.0, 6/12/2026): elke oefening in vakken, één codepad (de oude schermen
-zijn weg, `werk/oude-schermen-weg.md`). Nog open uit fase 8: een kader rond ouderdeel, kinderkeuze, winkel, slot, oeps
-en opmerkingen. De inventaris (fase 0) staat in [schermen-inventaris.md](schermen-inventaris.md).
+zijn weg, `werk/afgewerkt/oude-schermen-weg.md`). Het kader rond ouderdeel, kinderkeuze, winkel, slot, oeps en
+opmerkingen is een GitHub-issue geworden (therif0/leeravontuur#95). De inventaris (fase 0) staat in [schermen-inventaris.md](schermen-inventaris.md).
 
 ## Waarom
 De vader (21/11): het scherm wordt slecht benut, vooral rechts onder het maatje. Op een groter venster blijft alles
@@ -341,10 +341,10 @@ niet netjes op te lossen is, en bij elke **schets** (★).
      gebruikte scherm"): elk onderwerp, oud en nieuw naast elkaar, vóór en na het nakijken, 80×24 en 120×40. Hersteld:
      de uitleg na een fout (hoog model: de leerstof wijkt; naast de klok), Schatten, de punten in de regel Reeks, het
      onderwerp in de rand. Alleen de nieuwe schermen (de oude verdwijnen).
-8. **Beta → iedereen:** (het plan: `werk/oude-schermen-weg.md`, 6/12)
+8. **Beta → iedereen:** (het plan: `werk/afgewerkt/oude-schermen-weg.md`, 6/12)
    - ✔ De schakelaar (`nieuwe_schermen` en `LEERAVONTUUR_BETA`) en de oude weg zijn weg (0.39.0–0.40.0): één
      codepad, één `Oefenaar`. De vader testte met zijn zoon (6/12).
-   - Open: een kader rond ouderdeel, kinderkeuze, winkel, slot, oeps en opmerkingen.
+   - Het kader rond ouderdeel, kinderkeuze, winkel, slot, oeps en opmerkingen: therif0/leeravontuur#95.
    - ✔ Documenten: `docs/architectuur.md` (schermen: vakken en indeling), CLAUDE.md ("past in 80×24 en groeit mee"),
      `docs/testlijst.md`, CHANGELOG, README.
    - Het hoofdmenu en het titelscherm blijven buiten dit plan (vraag 6).

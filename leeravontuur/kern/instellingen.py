@@ -38,7 +38,7 @@ class Instellingen:
     klokvenster: bool = True  # de wijzerklok in een eigen venster (tkinter), als dat kan
     plaatswaarden: bool = False  # bij cijferen: E T H … boven de kolommen (#18; het kind zet ze aan met p)
     nieuwe_schermen: bool = True  # niet meer gebruikt sinds 0.39.0 (altijd de nieuwe schermen); blijft bewaard (regel 4)
-    rustig: bool = False  # nieuwe schermen (werk/schermen.md): F3 = alleen Vraag, Antwoord en Klad (het kind kiest)
+    rustig: bool = False  # nieuwe schermen (werk/afgewerkt/schermen.md): F3 = alleen Vraag, Antwoord en Klad (het kind kiest)
     stoppen_slot: bool = False  # de ouder zette Stoppen op slot: start meteen bij dit kind (kern/stopslot.py)
     # Gemengd oefenen (kern/reeks.py): de thema's die het kind koos (None = alles), en wat de ouder koos
     gemengd_themas: list | None = None
