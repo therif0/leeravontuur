@@ -1,6 +1,6 @@
 # Staartdeling: zelf nadenken en zelf navigeren (#17)
 
-**Status:** in overleg: vraag 1–5 beantwoord door de vader (7/12); wacht op vraag 6–7 en "actie". Geen code. Uit
+**Status:** in overleg: alle vragen beantwoord door de vader (7/12); wacht op "actie". Geen code. Uit
 `werk/issues.md` (de vader, 7/12: "#17: eerst een schets").
 
 **Het issue:** de stappen zijn té duidelijk ("Hoeveel keer gaat 7 in 45?"): goed voor Makkelijk, maar daarboven
@@ -75,18 +75,19 @@ Backspace, klik op een vakje).
 5. **Wanneer:** wiskunde is niet meer bevroren ("unfreeze it", 7/12; `docs/koers.md` aangepast). Volgorde zoals
    voorgesteld: S1 (Normaal) eerst, S2 (Moeilijk) daarna.
 
-## Te beslissen (de vader)
-6. **Neer met spatie, ook op Makkelijk?** **Aanbeveling:** nee, Makkelijk blijft zoals nu ("Haal de 2 neer. Welk getal
-   krijg je?"): daar leert hij wat neerhalen is. De stippellijn wel, op Makkelijk en Normaal.
-7. **Neer op Moeilijk:** typt hij het cijfer zelf (zoals op papier), of mag spatie ook? **Aanbeveling:** zelf typen,
-   en geen stippellijn: op Moeilijk geen hulp.
+6. **Makkelijk = het stappenplan** (zoals nu): de vraag per stap, ook "Haal de 2 neer. Welk getal krijg je?"; geen
+   spatie. Wel de stippellijn.
+7. **Moeilijk:** hij typt het neergehaalde cijfer zelf, en **de stippellijn staat er ook**, ook als hij een fout cijfer
+   neerhaalt. Is de uitkomst fout, dan licht de stippellijn op waar het misging (bv. het verkeerde cijfer
+   neergehaald, of in de verkeerde kolom): leren uit fouten.
 
 ## Fasen (na "actie")
 - **S1 · 0.42.0 — Normaal:** de vraag wordt de soort stap; de cursor staat in de staartdeling; neer = spatie, met de
-  stippellijn; de stappen en het nakijken blijven. Makkelijk blijft zoals nu (+ de stippellijn, als vraag 6 ja is).
+  stippellijn; de stappen en het nakijken blijven. Makkelijk blijft het stappenplan (+ de stippellijn).
   Klein (alleen `StaartInvoer` en de kern geeft de soort stap).
 - **S2 · 0.43.0 — Moeilijk en Heel moeilijk:** het nieuwe rooster voor de staartdeling (zelf navigeren met de
-  pijltjes, de komma met `,`), nakijken bij Enter (fout = de eerste foute tussenregel), F1 per blok. Groot: eerst
+  pijltjes, de komma met `,`), de stippellijn, nakijken bij Enter (fout = de eerste foute tussenregel, en de
+  stippellijn licht op waar het misging), F1 per blok. Groot: eerst
   een korte inventaris (wat de staartdeling nu kan: rest, komma, nullen in het
   quotiënt, lange delers).
 - Elke fase: tests, beelden vergeleken (alleen de staartdeling mag verschillen), tmux 80×24, pull request.
