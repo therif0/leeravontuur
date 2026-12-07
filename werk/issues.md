@@ -1,8 +1,11 @@
 # Issues opruimen (7/12/2026)
 
-**Status:** in overleg: wacht op de keuzes van de vader en "actie". Vraag van de vader: "zoveel mogelijk issues
-oplossen, met een efficiënte oplossing voor elk". Komt vóór de audit (`werk/consistentie.md`): die wordt dan
-0.40.2–0.40.4.
+**Status:** in aanbouw (de vader: "actie", 7/12). Volgorde: I1 (0.40.1), #88 sluiten, I2 (0.41.0, #19), dan de
+schets voor #17; daarna de audit (`werk/consistentie.md`) en de schets voor #95.
+
+**Hervatten:** lees de regel **Nu**; elke fase op een eigen branch met een pull request (zie CLAUDE.md).
+
+**Nu:** I1 klaar (branch `issues`, pull request open); volgende: #88 sluiten, dan I2 op `cijferen-maal`.
 
 ## De open issues
 | Issue | Wat | Oplossing | Kind merkt | Werk |
@@ -16,15 +19,16 @@ oplossen, met een efficiënte oplossing voor elk". Komt vóór de audit (`werk/c
 | #17 | Staartdeling: de stappen zijn te duidelijk (behalve Makkelijk); zelf navigeren | zie vraag 2: eerst een schets | ja | groot |
 
 ## Fasen (na "actie")
-- **I1 · 0.40.1 — Drie kleine fouten** (#87, #86, #85): één branch, een test per issue, beelden vergeleken (alleen de
-  hint en de rand mogen verschillen, en die verschillen worden opgesomd in de PR), tmux 80×24. Sluit #87, #86, #85.
+- [x] **I1 · 0.40.1 — Drie kleine fouten** (#87, #86, #85): één branch, een test per issue, beelden vergeleken (alleen
+  de hint en de rand mogen verschillen, en die verschillen worden opgesomd in de PR), tmux 80×24. Sluit #87, #86, #85.
+  Afwijking: bij de Schatkaart van het 1ste middelbaar (assenstelsel 11×11) past de laatste hintregel niet op 80×24.
 - **#88:** sluiten met jouw antwoord.
 - **I2 · 0.41.0 — Cijferen** (#19, en #17 als je de schets goedkeurt): alleen als je dat nu wil (vraag 2).
 
-## Te beslissen (de vader)
-1. **#88:** zo laten? **Aanbeveling:** ja, en sluiten.
+## Beslist (de vader, 7/12)
+1. **#88:** zo laten, en sluiten.
 2. **#19 en #17 (Cijferen):** `docs/koers.md` zegt "wiskunde bevroren, alleen nog fouten die het kind merkt". Dit zijn
-   verbeteringen, geen fouten. **Aanbeveling:** #19 nu (het is duidelijk beschreven: Makkelijk = vanzelf opschuiven +
+   verbeteringen, geen fouten. **Beslist:** #19 nu (het is duidelijk beschreven: Makkelijk = vanzelf opschuiven +
    de hint + het onthouden in het rood nakijken voor het antwoord; Normaal = nakijken als hij F1 duwt; hoger = niets);
    voor #17 eerst een schets in een werkbestand (hoe navigeert het kind zelf, en wat zie je per niveau).
-3. **#95:** na de audit, met een schets? **Aanbeveling:** ja.
+3. **#95:** na de audit, met een schets.

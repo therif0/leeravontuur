@@ -150,9 +150,12 @@ class Afronden(_Getallen):
 
     def onderwerp_van_sleutel(self, sleutel):
         delen = sleutel.split(":")
-        if len(delen) < 3 or delen[0] != self.id or not delen[1].isdigit():  # een vreemde sleutel: geen crash (#87)
+        if len(delen) < 3 or delen[0] != self.id:
             return None
-        return NAAM.get(int(delen[1]))
+        try:  # de plaats kan negatief zijn (-1 = op 0,1); een vreemde sleutel: geen crash (#87)
+            return NAAM.get(int(delen[1]))
+        except ValueError:
+            return None
 
 
 # ---- deelbaarheid, delers, veelvouden ------------------------------------------------------------

@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.40.1 — Drie kleine fouten opgelost
+- **De hele hint staat er weer** onder (of naast) de oefening. Vroeger viel het einde weg op een klein scherm
+  (80 × 24): bij het honderdveld "r (of klik op ▶) = hele rij", bij de klok "Backspace = terug". Is er weinig plaats,
+  dan valt eerst een lege rij weg. Alleen bij de Schatkaart van het 1ste middelbaar past de laatste regel echt niet;
+  de knop [Enter] hier! staat dan onderaan.
+- **Herhalen, Fouten opnieuw en Gelijkaardige vragen** tonen in de rand van Vraag weer waarover de vraag gaat
+  (bv. "Hoofdrekenen · Tafels"), zoals bij Gemengd oefenen.
+- Een oude of vreemde herhaalvraag bij Afronden kan het programma niet meer laten vastlopen.
+
 ## 0.40.0 — Schermen 1.0: elke oefening in vakken
 - **Voor het kind verandert er niets** tegenover 0.39.1: dit is de afronding van schermen 1.0. Elke oefening (rekenen,
   Cijferen, Eenheden, Vraagstukken, Zinsdelen, Werkwoordspelling, Herhalen, Gemengd oefenen) staat in vakken en
