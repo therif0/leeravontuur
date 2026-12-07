@@ -1,7 +1,7 @@
 # Schermen 1.0: vakken zoals btop
 
 **Status:** gebouwd tot en met fase 8 (0.40.0, 6/12/2026): elke oefening in vakken, één codepad (de oude schermen
-zijn weg, `werk/oude-schermen-weg.md`). Nog open uit fase 8: een kader rond ouderdeel, kinderkeuze, winkel, slot, oeps
+zijn weg, `werk/afgewerkt/oude-schermen-weg.md`). Nog open uit fase 8: een kader rond ouderdeel, kinderkeuze, winkel, slot, oeps
 en opmerkingen. De inventaris (fase 0) staat in [schermen-inventaris.md](schermen-inventaris.md).
 
 ## Waarom
@@ -298,7 +298,7 @@ niet netjes op te lossen is, en bij elke **schets** (★).
      - **Gezien:** de uitleg bij a → dam² zegt "0 plaatsen" en "gedeeld door 1" (de inhoud, ook op het oude scherm).
 5. **Vraagstukken** (★ eerst een schets van het ontwerp, ook de kleuren): het verhaal, Stappen rechts, de klad-kolom,
    de pijltjes, tips in Tip; Speurneus en Schatten en controleren. **De schets (4/12):**
-   [vraagstukken-scherm.md](vraagstukken-scherm.md), akkoord van de vader (4/12, alle 5 aanbevelingen).
+   [vraagstukken-scherm.md](afgewerkt/vraagstukken-scherm.md), akkoord van de vader (4/12, alle 5 aanbevelingen).
    - **5a ✔ (0.33.0, branch `schermen-5a-oplossen`):** Oplossen in vakken (`terminal/beta_vraagstuk.py`), zoals de
      schets. Het oude scherm blijft gelijk (alle beelden voor en na vergeleken). Erbij (akkoord 4/12): zonder hulp (een
      examen) geen oplossing, geen ✔ ✘ en geen eigen tweede kans meer, ook in Speurneus en Schatten (oud scherm ook).
@@ -314,7 +314,7 @@ niet netjes op te lossen is, en bij elke **schets** (★).
      Afwijkingen van de schets: de reeks blijft bovenaan (zoals fase 3–5), de melding en de hulp staan in Vraag
      (geen apart vak Antwoord, zoals 5b), geen voortgangsregel in Vraag (Stappen toont het).
    - **6b ✔ (0.36.0, branch `schermen-6b-werkwoordspelling`):** Werkwoordspelling in vakken (alle vijf de
-     onderwerpen), volgens de schets [werkwoord-scherm.md](werkwoord-scherm.md) met de 7 aanbevelingen (de vader
+     onderwerpen), volgens de schets [werkwoord-scherm.md](afgewerkt/werkwoord-scherm.md) met de 7 aanbevelingen (de vader
      5/12). Het oude scherm blijft gelijk (4369 beelden vergeleken), Zinsdelen ook (oud en bèta).
 7. **Rond de oefening:**
    - Menu's met een kaartje (scherm 4; nieuw in de kern: "Moeilijk voor jou").
@@ -341,7 +341,7 @@ niet netjes op te lossen is, en bij elke **schets** (★).
      gebruikte scherm"): elk onderwerp, oud en nieuw naast elkaar, vóór en na het nakijken, 80×24 en 120×40. Hersteld:
      de uitleg na een fout (hoog model: de leerstof wijkt; naast de klok), Schatten, de punten in de regel Reeks, het
      onderwerp in de rand. Alleen de nieuwe schermen (de oude verdwijnen).
-8. **Beta → iedereen:** (het plan: `werk/oude-schermen-weg.md`, 6/12)
+8. **Beta → iedereen:** (het plan: `werk/afgewerkt/oude-schermen-weg.md`, 6/12)
    - ✔ De schakelaar (`nieuwe_schermen` en `LEERAVONTUUR_BETA`) en de oude weg zijn weg (0.39.0–0.40.0): één
      codepad, één `Oefenaar`. De vader testte met zijn zoon (6/12).
    - Open: een kader rond ouderdeel, kinderkeuze, winkel, slot, oeps en opmerkingen.

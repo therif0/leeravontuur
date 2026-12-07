@@ -13,7 +13,7 @@ import curses
 ZINSDEEL_ROLLEN = ("z_pv", "z_o", "z_wwg", "z_nwg", "z_lv", "z_mv", "z_bwb")
 # de schermen met vakken (werk/schermen.md, de vader 22/11): de vraag in oranje op een donkergrijze band, de cursor waar
 # je invult donkergeel, de rand van een vak gedimd (het vak waar je typt: in een kleur). Een vraagstuk: de vraagzin in
-# het oranje van de vraag, zonder band (de vader, 4/12; werk/vraagstukken-scherm.md).
+# het oranje van de vraag, zonder band (de vader, 4/12; werk/afgewerkt/vraagstukken-scherm.md).
 VAK_ROLLEN = ("vraag", "band", "invulcursor", "rand", "rand_focus", "vraagzin")
 ROLLEN = ("titel", "voet", "knop", "bold", "dim", "goed", "fout", "accent", "accent2",
           "cursor", "goedvak", "foutvak", "veld", "info", *ZINSDEEL_ROLLEN, *VAK_ROLLEN)

@@ -1,5 +1,5 @@
 """Schermen 1.0, fase 6: Taal in vakken. 6a = Zinsdelen (werk/schermen.md, scherm 3), 6b = Werkwoordspelling
-(werk/werkwoord-scherm.md).
+(werk/afgewerkt/werkwoord-scherm.md).
 
 Dezelfde lus als de vraagstukken (VraagstukVakken._stel_vraagstuk: nakijken en bewaren zoals de gewone Oefenaar);
 hier alleen het tekenen. Links: Vraag (de opdracht, het werk, de melding en de hint; in de rand Tab, klikbaar), Tip

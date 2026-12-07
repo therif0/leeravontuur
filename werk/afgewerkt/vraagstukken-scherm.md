@@ -1,6 +1,6 @@
 # Vraagstukken in vakken (schermen 1.0, fase 5): de schets
 
-**Status:** in uitvoering. Akkoord en "actie" van de vader (4/12/2026); 5a gebouwd (0.33.0), 5b gebouwd (0.34.0).
+**Status:** gebouwd. Akkoord en "actie" van de vader (4/12/2026); 5a gebouwd (0.33.0), 5b gebouwd (0.34.0).
 
 ## Gekozen (de vader, 4/12)
 De 5 aanbevelingen hieronder: het verhaal zonder band met de vraagzin in het oranje (rol `vraagzin`); het klad op
@@ -8,7 +8,7 @@ De 5 aanbevelingen hieronder: het verhaal zonder band met de vraagzin in het ora
 Shift-Tab vervalt; een korte samenvatting in Stappen; geen Stappen bij Schatten en controleren.
 Ook: in een examen niets verklappen, ook op het oude scherm.
 
-**Zie ook:** [wiskunde-vraagstukken.md](wiskunde-vraagstukken.md) (de inhoud uit Op.stap). Het scherm past daarbij:
+**Zie ook:** [wiskunde-vraagstukken.md](../wiskunde-vraagstukken.md) (de inhoud uit Op.stap). Het scherm past daarbij:
 de 4 stappen zijn die van Polya (begrijpen, plannen, uitvoeren, terugblikken); nieuwe soorten vraagstukken
 (signaalwoorden, ongelijke verdeling, mengsels …) zijn inhoud in de kern en vragen geen ander scherm; een heuristiek
 als tip ("Een tekening helpt hier", aanbeveling daar) komt in het vak Tip.
@@ -30,7 +30,7 @@ en een eigen tipregel.
 ## De schetsen (80×24, het kleinste scherm)
 Het voorbeeld is een echt vraagstuk uit het programma (5de leerjaar). Het maatje is hier een tekstgezicht; in het
 programma is het de getekende avatar. De tekst van de leerstof en de tips is hier ingekort. De spiekbrief heet
-**Leerstof** (de vader, 3/12, [overzicht.md](overzicht.md)); het hernoemen in de bestaande schermen is een eigen taak.
+**Leerstof** (de vader, 3/12, [overzicht.md](../overzicht.md)); het hernoemen in de bestaande schermen is een eigen taak.
 
 1 · Stap 1 Lees: het verhaal in Vraag, de stappen rechts onder een korter maatje
 ```

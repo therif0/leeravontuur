@@ -157,7 +157,7 @@ BS = "\b"
 
 
 class TestWerkwoordInVakken(Basis):
-    """6b: Werkwoordspelling in vakken (werk/werkwoord-scherm.md, de 7 aanbevelingen, de vader 5/12)."""
+    """6b: Werkwoordspelling in vakken (werk/afgewerkt/werkwoord-scherm.md, de 7 aanbevelingen, de vader 5/12)."""
 
     def speel_zin(self, z, toetsen, niveau=OK, **opties):
         return TW.TestHetScherm.speel_zin(self, z, [*toetsen, *[ESC] * 6], niveau=niveau, **opties)

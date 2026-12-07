@@ -238,7 +238,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 
 
 ## Schermen met vakken (schermen 1.0: werk/schermen.md)
-- **Eén Oefenaar** (0.40.0, werk/oude-schermen-weg.md): `terminal/oefenaar.Oefenaar` = de loop (niveau, reeks,
+- **Eén Oefenaar** (0.40.0, werk/afgewerkt/oude-schermen-weg.md): `terminal/oefenaar.Oefenaar` = de loop (niveau, reeks,
   rapport, herhaalbak, punten) + drie mengklassen die tekenen: `oefenscherm.OefenScherm` (gewone vragen, het rooster,
   de invoer-objecten, het eigen scherm van Eenheden en de tabel), `vraagstukvakken.VraagstukVakken` (vraagstukken) en
   `taalvakken.TaalVakken` (Zinsdelen, Werkwoordspelling). De vaste waarden van de werkwijze (`INVOER`, `HINTS`,

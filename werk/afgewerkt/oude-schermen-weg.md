@@ -1,13 +1,12 @@
 # De oude schermen weg: één codepad, een slanke app
 
-**Status:** akkoord van de vader (6/12/2026), in aanbouw. Doel van de vader: "de oude schermen weg en de app
+**Status:** gebouwd (0.38.0–0.40.0, samengevoegd 6/12/2026: therif0/leeravontuur#92, #93). Doel van de vader: "de oude schermen weg en de app
 weer slank". Dit is fase 8 van `werk/schermen.md` ("Beta → iedereen"); de voorwaarde daar ("de zoon oefende een tijd
 op de nieuwe schermen") vervalt: de vader beslist nu.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** fase D klaar (0.40.0, `oude-schermen-d`, gestapeld op C = therif0/leeravontuur#92). Dan de audit
-  `werk/consistentie.md` en stoppen.
-- **Wacht op de vader:** samenvoegen van C en D (daarna de tag `v0.40.0` en de release); "actie" voor de audit.
+- **Nu:** klaar. Alle fasen A–D zijn samengevoegd; het vervolg is de audit `werk/consistentie.md`.
+- **Wacht op de vader:** niets (de release van 0.40.0: `release-0.40.0.sh`, de sessie mocht geen tag maken).
 - **Bewijs:** de volledige suite, de lange aapjestest (`LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=20
   LEERAVONTUUR_AAP_RONDES=3`, `-p test_stabiliteit.py`), de Gemengd-aapjestest (`-p test_gemengd.py -k aapjes`) en de
   beelden vergeleken met de vorige fase (NepScherm, vaste seed, 80×24 en 120×40).
@@ -69,7 +68,7 @@ Gekozen: `beta.py` → `oefenscherm.py` (mengklasse `OefenScherm`), de vaste waa
 kring van imports); de tip-code van zinsdelen/werkwoord was al samen (`stappenhulp.py`).
 - `BetaOefenaar` in `Oefenaar` (geen "beta" meer in de code): `beta.py` → in `oefenaar.py` of `oefenscherm.py`,
   `beta_taal.py` → `taalvakken.py`, `beta_vraagstuk.py` → `vraagstukvakken.py` (keuze in de PR).
-- De dubbele tip-code van zinsdelen/werkwoord samen (`werk/opruimen.md`, punt 1 en 2), als ze er dan nog is.
+- De dubbele tip-code van zinsdelen/werkwoord samen (`werk/afgewerkt/opruimen.md`, punt 1 en 2), als ze er dan nog is.
 - Documenten: `docs/architectuur.md`, de structuurkaart (`leeravontuur structuur/`), CLAUDE.md,
   `werk/schermen.md` (fase 8 ✔), `docs/testlijst.md`.
 - **Compact-regel** (de vader, 6/12): in CLAUDE.md één regel die naar het actieve werkbestand wijst (Status: in
