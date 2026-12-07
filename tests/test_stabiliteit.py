@@ -53,6 +53,13 @@ class TempData(unittest.TestCase):
 
 
 class TestGeneratoren(TempData):
+    def test_vreemde_sleutel_geen_crash(self):
+        """Een oude of vreemde sleutel in de herhaalbak of het foutlog: geen crash (#87)."""
+        for oid, o in catalogus.ONDERWERPEN.items():
+            for sleutel in ("", "x", oid, oid + ":", f"{oid}:oud:1", f"{oid}:a:b:c", f"{oid}::", "::::"):
+                with self.subTest(oid=oid, sleutel=sleutel):
+                    o.onderwerp_van_sleutel(sleutel)
+
     def test_elk_onderwerp_elk_leerjaar(self):
         rng = random.Random(42)
         for oid, o in catalogus.ONDERWERPEN.items():
