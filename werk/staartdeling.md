@@ -1,0 +1,76 @@
+# Staartdeling: zelf nadenken en zelf navigeren (#17)
+
+**Status:** schets: wacht op de keuzes van de vader en "actie". Geen code. Uit `werk/issues.md` (de vader, 7/12:
+"#17: eerst een schets").
+
+**Het issue:** de stappen zijn té duidelijk ("Hoeveel keer gaat 7 in 45?"): goed voor Makkelijk, maar daarboven
+denkt het kind niet meer na. En het kind moet zelf kunnen navigeren in de staartdeling.
+
+## Nu (op elk niveau hetzelfde)
+De vraag van de stap staat onder de deling; het kind typt het antwoord in een vakje; Enter = de volgende stap.
+```
+│      4 5 2  │ 7                       │
+│    − 4 2    ├─────                    │
+│      ───    │ 6                       │
+│        3 2  │                         │
+│                                       │
+│  Stap 5: Hoeveel keer gaat 7 in 32? [  ]
+│  ✔ Haal de 2 neer. Welk getal krijg je → 32
+╰──────────────────┤ deel → maal → min → neer ├─╯
+```
+
+## Voorstel per niveau
+| Niveau | Wat het kind ziet | Wie navigeert | Nakijken |
+|---|---|---|---|
+| **Makkelijk** | zoals nu: de vraag per stap ("Hoeveel keer gaat 7 in 45?") | het programma | elke stap |
+| **Normaal** | alleen de soort stap, **geen getallen**: "Stap 5: deel"; je typt **in de staartdeling zelf**, op de plaats waar de cursor staat | het programma zet de cursor op de juiste plaats | elke stap (fout = de tip van die stap) |
+| **Moeilijk, Heel moeilijk** | de lege staartdeling, zoals op papier | **het kind**: pijltjes, Tab = volgende regel, klik op een vakje | pas bij Enter (het quotiënt en de rest); F1 zegt of een blok een redeneringsfout heeft (zoals #19) |
+
+### Normaal (schets, 80×24)
+```
+│      4 5 2  │ 7                       │
+│    − 4 2    ├─────                    │
+│      ───    │ 6▮      ← de cursor: hier komt het volgende cijfer
+│        3 2  │                         │
+│                                       │
+│  Stap 5: deel  (deel → maal → min → neer)
+│  Typ het cijfer op de plaats van de cursor en druk Enter.
+```
+
+### Moeilijk (schets, 80×24)
+```
+│      4 5 2  │ 7                       │
+│    − 4 2    ├─────                    │
+│      ───    │ 6 4                     │
+│        3 2  │                         │
+│      − 2 8▮ │                         │
+│        ───  │                         │
+│                                       │
+│  Pijltjes = verplaatsen · Tab = volgende regel · - = min-teken
+│  r = rest · Enter = klaar
+```
+Het kind schrijft alles zelf: het quotiënt rechts, de producten en verschillen links (een regel per stap). Een
+nieuw invoer-object (een rooster voor de staartdeling), met dezelfde toetsen als Cijferen (cijfers, pijltjes, Tab,
+Backspace, klik op een vakje).
+
+## Te beslissen (de vader)
+1. **Normaal:** alleen de soort stap ("deel", "maal", "min", "neer") en typen in de staartdeling zelf?
+   **Aanbeveling:** ja. Het kind moet zelf zien welke getallen hij nodig heeft, maar verdwaalt niet.
+2. **Moeilijk en Heel moeilijk:** helemaal zelf, zoals op papier, nagekeken bij Enter, F1 = redeneringsfout per
+   blok? **Aanbeveling:** ja.
+3. **Wat telt bij Moeilijk:** alleen het quotiënt (en de rest), of ook de tussenregels? **Aanbeveling:** het
+   quotiënt en de rest bepalen juist/fout; een fout in een tussenregel zegt F1, en na het nakijken staat de
+   uitwerking eronder (zoals nu).
+4. **De komma** (kommagetallen in het 5de/6de): bij Moeilijk zet het kind de komma in het quotiënt zelf met `,`
+   (zoals bij ×). **Aanbeveling:** ja.
+5. **`docs/koers.md`** zegt "wiskunde bevroren". Dit is een verbetering, geen fout. **Aanbeveling:** fase S1 nu (klein),
+   S2 na de audit en voor Taal verdergaat, of parkeren tot na de periode van Taal.
+
+## Fasen (na "actie")
+- **S1 · 0.42.0 — Normaal:** de vraag wordt de soort stap; de cursor staat in de staartdeling; de stappen en het
+  nakijken blijven. Makkelijk blijft zoals nu. Klein (alleen `StaartInvoer` en de kern geeft de soort stap).
+- **S2 · 0.43.0 — Moeilijk en Heel moeilijk:** het nieuwe rooster voor de staartdeling (zelf navigeren), nakijken bij
+  Enter, F1 per blok. Groot: eerst een korte inventaris (wat de staartdeling nu kan: rest, komma, nullen in het
+  quotiënt, lange delers).
+- Elke fase: tests, beelden vergeleken (alleen de staartdeling mag verschillen), tmux 80×24, pull request.
+- Geen databankmigratie: het antwoord wordt bewaard zoals nu (`stapfouten` in extra).

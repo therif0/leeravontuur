@@ -33,6 +33,19 @@ class RoosterInvoer(Plaats):
         self.melding, self.melding_rol = "", "fout"
         self.fouten, self.diagnose, self.cursor_pos = 0, None, None
         self.hint = "Typ van rechts naar links · ↑ = onthouden-rij · Tab = volgende rij"
+        self.niveau = 1  # Normaal; de Oefenaar zet het gekozen niveau (zet_niveau)
+        self.verlaten = set()  # de maalrijen die het kind al afwerkte (en verliet): F1 kijkt ze na (#19)
+        self.onth_fout = set()  # Makkelijk: de kolommen van de onthouden-rij die niet kloppen (in het rood, #19)
+
+    def zet_niveau(self, niveau):
+        """0 = Makkelijk, 1 = Normaal … (leerjaren.NIVEAUS). Makkelijk: de aanpak bij × in de hint (#19)."""
+        self.niveau = niveau
+        if self.maal() and niveau == 0 and self.o.aanpak(self.v):
+            self.hint = self.o.aanpak(self.v) + " · " + self.hint
+
+    def maal(self):
+        """× met meer rijen of niet: alleen daar is de hulp van #19."""
+        return self.r.teken == "×" and hasattr(self.o, "rij_klopt")
 
     # ---- vorm --------------------------------------------------------------------------
     def hoogte(self, nagekeken=False):
@@ -90,7 +103,8 @@ class RoosterInvoer(Plaats):
         # onthouden-rij
         for c in range(r.breedte):
             tekst = self.onth.get(c, "·")
-            rol = cursor if bezig and self.rij == -1 and c == self.kol else ("accent2" if c in self.onth else "dim")
+            rol = cursor if bezig and self.rij == -1 and c == self.kol else \
+                ("fout" if bezig and c in self.onth_fout else ("accent2" if c in self.onth else "dim"))
             s.put(y, self.x(c), tekst, rol)
             if bezig:
                 s.zones.voeg(y, self.x(c), 1, 1, ("cel", -1, c))
@@ -159,6 +173,41 @@ class RoosterInvoer(Plaats):
         self.kol = min(self.r.breedte - 1, max(0, self.kol + d))
 
     def toets(self, k):
+        van = self.rij
+        uit = self._toets(k)
+        if self.rij != van:
+            self.nieuwe_rij(van, isinstance(k, tuple))
+        return uit
+
+    def nieuwe_rij(self, van, klik):
+        """Na een rijwissel bij × (#19): de verlaten maalrij onthouden (F1 kijkt ze na); op Makkelijk schuift een lege
+        rij 2 vanzelf op, en wie naar de uitkomst gaat, krijgt de onthouden-rij nagekeken."""
+        if not self.maal():
+            return
+        n = len(self.r.invul)
+        if 0 <= van < n - 1 and self.cellen[van]:
+            self.verlaten.add(van)
+        if self.niveau != 0:
+            return
+        nullen = {self.r.breedte - 1 - j: "0" for j in range(max(self.rij, 0))}
+        if 1 <= self.rij < n - 1 and self.cellen[self.rij] in ({}, nullen):  # nog leeg (of alleen de 0 van ons)
+            self.cellen[self.rij].update(nullen)
+            self.typ_rij = self.rij  # ↓ uit de onthouden-rij komt hier terug (#16)
+            if not klik:
+                self.kol = self.r.breedte - 1 - self.rij
+            self.melding, self.melding_rol = self.o.opschuiven(self.rij), "info"
+        elif self.rij == n - 1 and n > 1:
+            self.kijk_onthouden()
+
+    def kijk_onthouden(self):
+        """Makkelijk (#19): de onthouden-rij nakijken; wat niet klopt, staat in het rood. True = er is een fout."""
+        self.onth_fout = self.o.onthouden_fout(self.v, self.onth)
+        if self.onth_fout:
+            self.melding = "! Redeneringsfout in de onthouden-rij (in het rood). Kijk het nog eens na."
+            self.melding_rol = "fout"
+        return bool(self.onth_fout)
+
+    def _toets(self, k):
         r = self.r
         rij_cellen = self.onth if self.rij == -1 else self.cellen[self.rij]
         if isinstance(k, tuple):
@@ -172,6 +221,11 @@ class RoosterInvoer(Plaats):
             if tekst is None:
                 self.melding, self.melding_rol = melding, "fout"
                 return None
+            if self.maal() and self.niveau == 0:  # Makkelijk: eerst de onthouden-rij; nog eens Enter = toch (#19)
+                getoond = self.onth_fout
+                if self.kijk_onthouden() and self.onth_fout != getoond:
+                    self.melding += " Enter = toch nakijken."
+                    return None
             return tekst, lees_getal(tekst)
         if k == curses.KEY_LEFT:
             self.kol = max(0, self.kol - 1)
@@ -191,6 +245,8 @@ class RoosterInvoer(Plaats):
             if self.kol not in rij_cellen:
                 self.stap(-1)
             rij_cellen.pop(self.kol, None)
+            if self.rij == -1:
+                self.onth_fout.discard(self.kol)
         elif k in (ord(" "), curses.KEY_DC):
             rij_cellen.pop(self.kol, None)
             self.stap(1)
@@ -218,6 +274,7 @@ class RoosterInvoer(Plaats):
         elif isinstance(k, int) and 48 <= k <= 57:
             rij_cellen[self.kol] = chr(k)
             if self.rij == -1:  # onthouden: blijf in deze kolom, ↓ = het cijfer eronder (#16)
+                self.onth_fout.discard(self.kol)  # verbeterd: niet meer in het rood
                 self.melding = ""
                 return None
             self.typ_rij = self.rij
@@ -232,6 +289,10 @@ class RoosterInvoer(Plaats):
         self.rij = len(self.r.invul) - 1
 
     def hulp(self, o):
+        if self.maal() and self.niveau <= 1:  # Makkelijk en Normaal: eerst een afgewerkte rij die niet klopt (#19)
+            for i in sorted(self.verlaten):
+                if self.cellen[i] and not o.rij_klopt(self.v, i, self.cellen[i]):
+                    return o.redeneringsfout(self.v, i)
         return o.kolom_hulp(self.v, self.rij, self.kol)
 
     def rijen(self):

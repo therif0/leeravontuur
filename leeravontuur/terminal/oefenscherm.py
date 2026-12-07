@@ -97,6 +97,8 @@ class OefenScherm:
         obj = INVOER[v.invoer](v, o)
         if hasattr(obj, "plaatswaarden"):  # het rooster: de keuze van het kind (#18)
             obj.plaatswaarden = self.app.inst.plaatswaarden
+        if hasattr(obj, "zet_niveau"):  # het rooster: hulp op Makkelijk en Normaal (#19)
+            obj.zet_niveau(self.niveau)
         spiek = bool(o.spiekbrief()) and self.hulp.spiekbrief
         goed, buf, getal, d, extra = None, "", None, None, ""
         tip = tip_gebruikt = False

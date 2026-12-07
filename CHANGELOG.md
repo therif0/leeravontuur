@@ -2,6 +2,17 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.41.0 — Cijferen ×: meer hulp op Makkelijk en Normaal
+- **Makkelijk** (vermenigvuldigen met 2 cijfers onderaan):
+  - Rij 2 schuift vanzelf een plaats op: de 0 staat er al en je begint bij de tientallen.
+  - Onder het rooster staat de aanpak: "Onthoud: eerst × de eenheden, dan × de tientallen. Daarna tel je de twee
+    uitkomsten op."
+  - Ga je naar de uitkomst (of duw je Enter), dan wordt de onthouden-rij nagekeken. Een cijfer dat niet klopt, staat
+    in het rood met "! Redeneringsfout". Je verbetert het zelf; nog eens Enter = toch nakijken.
+- **Makkelijk en Normaal:** duw je F1 nadat je een rij afwerkte, en klopt die rij niet, dan zegt de tip: "Hé, je hebt
+  een redeneringsfout in rij 1 (… × …)." Waar de fout zit, zoek je zelf.
+- **Moeilijk en Heel moeilijk:** niets veranderd; daar denk je er zelf over na.
+
 ## 0.40.1 — Drie kleine fouten opgelost
 - **De hele hint staat er weer** onder (of naast) de oefening. Vroeger viel het einde weg op een klein scherm
   (80 × 24): bij het honderdveld "r (of klik op ▶) = hele rij", bij de klok "Backspace = terug". Is er weinig plaats,
