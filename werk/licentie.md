@@ -1,47 +1,45 @@
-# Licenties: een eigen licentie, tijdslicenties en een demo
+Leeravontuur
+Copyright © 2026 Solve It Now. Alle rechten voorbehouden.
 
-**Status:** gebouwd (4/12/2026): A in 0.28.1 (de teksten), B in 0.29.0 (de kern), C in 0.29.1 (de demo), alles
-**uitgeschakeld** tot de vader het aanzet (zijn publieke sleutel in `PUBLIEKE_SLEUTEL`, dan `ACTIEF = True`). **Geen juridisch advies:** de licentietekst komt
-van de jurist.
+1. Eigendom
+Leeravontuur, met inbegrip van de broncode, de oefeningen, de inhoud en de
+documentatie (samen "de software"), is eigendom van Solve It Now en wordt
+beschermd door het auteursrecht. Deze licentie draagt geen eigendomsrechten
+over; ze verleent alleen het gebruiksrecht uit artikel 2.
 
-## Wat de jurist zegt (de vader, 4/12)
-Niemand downloadde de code (volgens de tellers van GitHub kwamen alleen crawlers en de vader op de pagina), dus de
-vader mag de licentie vrij veranderen.
+2. Gebruiksrecht
+Wie een geldige licentiesleutel van Solve It Now heeft ontvangen, krijgt een
+persoonlijk, niet-exclusief en niet-overdraagbaar recht om de software te
+gebruiken binnen de voorwaarden van die licentie, zoals het aantal kinderen en
+de looptijd. Het gebruiksrecht eindigt op de einddatum van de licentie.
+Zonder geldige licentiesleutel mag de software alleen als demoversie worden
+gebruikt.
 
-## Gekozen (de vader, 4/12)
-- **Een eigen licentie:** alle rechten voorbehouden bij Solve It Now. Voorlopige tekst in `LICENSE` tot die van de
-  jurist er is. Versies tot en met 0.28.0 stonden onder CC BY-NC-SA 4.0.
-- **"Gratis" weg** uit het programma en de documenten (behalve in de winkel, waar "gratis" de items zijn die elk kind
-  heeft: een bewaarde sleutel).
-- **Tijdslicenties:** elke klant krijgt een eigen licentiesleutel met een einddatum. Zonder geldige sleutel start een
-  **demo**.
-- **De demo:** één kind en een paar onderwerpen (het eerste domein van Wiskunde en Zinsontleding in Taal); het
-  ouderdeel en de export op slot, behalve het scherm om een licentie in te voeren. Bewaarde antwoorden gaan nooit weg.
-- **De geheime sleutel staat alleen op de computer van de vader.** Het programma bevat alleen de publieke sleutel.
-- **Alles uitgeschakeld** tot de vader het aanzet. De repo privé zetten doet de vader in de instellingen van GitHub.
+3. Beperkingen
+Behalve voor zover de wet dit uitdrukkelijk toestaat, is het niet toegestaan om:
+- de software of licentiesleutels te kopiëren, te verspreiden, te verhuren,
+  te verkopen of op een andere manier aan derden ter beschikking te stellen;
+- de software te wijzigen of er afgeleide werken van te maken;
+- de software te decompileren of te reverse-engineeren;
+- de licentiecontrole te omzeilen of uit te schakelen;
+- vermeldingen van auteursrecht of eigendom te verwijderen.
 
-## Hoe het werkt
-| Onderdeel | Hoe |
-|---|---|
-| Licentiesleutel | een tekst die de ouder plakt: `LA1-` + base32 van (JSON met klant, editie, begin, einde, max. kinderen) + de handtekening |
-| Handtekening | **Ed25519** (RFC 8032), in zuiver Python (`kern/ed25519.py`, alleen de standaardbibliotheek). Met de publieke sleutel kan je controleren, niet zelf sleutels maken |
-| Controle | `kern/licentie.py` (geen curses): geldig, vervalst, verlopen, onleesbaar; de tijd via `kern/klok.py`; de laatst geziene datum blijft bewaard (wie de klok terugzet, wint niets). Nooit een crash |
-| De schakelaar | `kern/licentie.ACTIEF = False`: uit = alles open zoals nu. `LEERAVONTUUR_LICENTIE=1` zet hem aan om te testen |
-| Bewaren | via `kern/opslag.py` (`algemeen`): geen migratie |
-| Sleutels maken | `tools/licentie_maken.py`, alleen voor de vader: leest de geheime sleutel uit een bestand buiten de repo (bv. `~/.leeravontuur/geheim.key`); `--nieuw` maakt één keer een sleutelpaar en toont de publieke sleutel voor de code |
-| De demo | uit het leerplan (`demo=True` op een domein), de rest grijs met "In de volledige versie"; de controle alleen in de menu's en bij het starten, nooit midden in een oefening |
-| Ouders › Licentie | een sleutel plakken, van wie en tot wanneer; 30 dagen voor het einde een melding voor de ouder |
+4. Geen garantie
+De software wordt geleverd zoals ze is. Voor zover wettelijk toegestaan, geeft
+Solve It Now geen garantie dat de software foutloos werkt of geschikt is voor
+een bepaald doel. De wettelijke rechten van consumenten blijven onverminderd
+van toepassing.
 
-## Veiligheid
-- De geheime sleutel komt nooit in de repo, een chat of een pull request (`.gitignore`: `*.key`).
-- Een controle in een Python-programma kan iemand met de code omzeilen. Daarom later gebouwde versies (Nuitka) en een
-  private repo; het contract blijft de echte bescherming.
+5. Aansprakelijkheid
+Voor zover wettelijk toegestaan, is Solve It Now niet aansprakelijk voor
+indirecte schade, waaronder verlies van gegevens, die voortvloeit uit het
+gebruik van de software. De aansprakelijkheid van Solve It Now is in elk geval
+beperkt tot het bedrag dat voor de licentie werd betaald.
 
-## Fasen
-- ✔ **A · 0.28.1** de teksten (`LICENSE`, `LICENTIE`, titelscherm, `--versie`, README, CLAUDE.md, koers, handleiding).
-- ✔ **B · 0.29.0** `kern/ed25519.py`, `kern/licentie.py`, `tools/licentie_maken.py`, tests. Uitgeschakeld.
-- ✔ **C · 0.29.1** de demo en Ouders › Licentie, `--licentie BESTAND`. Uitgeschakeld.
-- **Later:** gebouwde versies per systeem (Nuitka); de schakelaar aanzetten (de vader).
+6. Beëindiging
+Bij een schending van deze voorwaarden vervalt het gebruiksrecht onmiddellijk.
 
-**Niet aangepast:** de schermafdrukken van de handleiding (ze tonen nog 0.19 met "gratis" en de oude licentie); ze
-worden in het handleidingproject opnieuw gemaakt.
+7. Toepasselijk recht
+Op deze licentie is het Belgische recht van toepassing.
+
+Contact via Stuur bericht naar eigenaar.
