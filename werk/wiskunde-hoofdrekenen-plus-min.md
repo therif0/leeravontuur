@@ -48,7 +48,7 @@ leerlijn van L3 blijft onder Op.stap (tot 1 000). Wat ontbreekt:
 
 ## Open vragen
 1. **L3 terug naar 1 000** zoals Op.stap (nu: tot 100 in L3)? Dat is een fout in de leerlijn, geen nieuwe functie.
-   **Aanbeveling:** ja, in wiskunde v2 (wiskunde is bevroren).
+   **Aanbeveling:** ja, in wiskunde v2 (wiskunde is niet meer bevroren sinds 7/12: de vader kiest wanneer).
 2. **"Welke manier is handig?"** als meerkeuzevraag na het antwoord, zoals de "leg uit"-vragen in breuken.md.
    **Aanbeveling:** ja, af en toe (1 op 5), zonder punten te verliezen.
 

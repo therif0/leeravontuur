@@ -68,7 +68,7 @@ een opmaakfout in het bestand).
 5. **Woord ↔ teken**: het kind leest het woord (helft, dubbel, voor, na) en kiest de bewerking.
 
 ## Voorstel (de vader beslist)
-Dit gaat in tegen de afspraak "wiskunde is bevroren" (`docs/koers.md`): daarom eerst de vragen, dan bouwen.
+Wiskunde is niet meer bevroren (de vader, 7/12; `docs/koers.md`); toch eerst de vragen, dan bouwen.
 
 **Vragen**
 1. **Wanneer?** Nu, als uitzondering voor deze oefeningen · of geparkeerd tot wiskunde v2 (`docs/todo.md`).

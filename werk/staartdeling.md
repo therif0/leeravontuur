@@ -1,6 +1,6 @@
 # Staartdeling: zelf nadenken en zelf navigeren (#17)
 
-**Status:** in overleg: vraag 1–4 beantwoord door de vader (7/12); wacht op vraag 5–7 en "actie". Geen code. Uit
+**Status:** in overleg: vraag 1–5 beantwoord door de vader (7/12); wacht op vraag 6–7 en "actie". Geen code. Uit
 `werk/issues.md` (de vader, 7/12: "#17: eerst een schets").
 
 **Het issue:** de stappen zijn té duidelijk ("Hoeveel keer gaat 7 in 45?"): goed voor Makkelijk, maar daarboven
@@ -72,10 +72,10 @@ Backspace, klik op een vakje).
    programma naar de tussenregels en zegt waar de eerste fout zit ("Je eerste fout zit bij 45 − 42."). Geen
    tussenregels ingevuld: gewoon fout (met de uitwerking eronder, zoals nu).
 4. **De komma:** bij Moeilijk zet het kind de komma in het quotiënt zelf met `,` (zoals bij ×).
+5. **Wanneer:** wiskunde is niet meer bevroren ("unfreeze it", 7/12; `docs/koers.md` aangepast). Volgorde zoals
+   voorgesteld: S1 (Normaal) eerst, S2 (Moeilijk) daarna.
 
 ## Te beslissen (de vader)
-5. **Wanneer?** `docs/koers.md` zegt "wiskunde bevroren"; dit is een verbetering, geen fout. **Aanbeveling:** S1
-   (Normaal) nu, want klein; S2 (Moeilijk) na de audit, voor Taal verdergaat.
 6. **Neer met spatie, ook op Makkelijk?** **Aanbeveling:** nee, Makkelijk blijft zoals nu ("Haal de 2 neer. Welk getal
    krijg je?"): daar leert hij wat neerhalen is. De stippellijn wel, op Makkelijk en Normaal.
 7. **Neer op Moeilijk:** typt hij het cijfer zelf (zoals op papier), of mag spatie ook? **Aanbeveling:** zelf typen,
