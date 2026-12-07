@@ -318,12 +318,19 @@ class StaartInvoer(Plaats):
         self.fouten, self.diagnose, self.cursor_pos = 0, None, None
         self.hint = "Typ het antwoord op de stap en druk Enter. Zo bouw je de staartdeling op."
         self.niveau = 1
+        self.papier = False  # Moeilijk en Heel moeilijk: alles zelf, zoals op papier (#17 S2)
 
     def zet_niveau(self, niveau):
         """Makkelijk = het stappenplan (de vraag per stap); vanaf Normaal alleen de soort stap, en je typt in de
         staartdeling zelf; neer = spatie (#17)."""
         self.niveau = niveau
-        if self.zelf():
+        if niveau >= 2:
+            self.papier = True
+            self.vel, self.q, self.komma = {}, {}, None  # het vel: regel → {index: cijfer}; het quotiënt {plaats: cijfer}
+            self.pos, self.terug, self.links = (1, 0), 1, True  # (regel, index) of ("q", plaats); typrichting ←
+            self.fout = None  # na het nakijken: de eerste fout op papier (die licht op)
+            self.hint = "Pijltjes = verplaatsen · Tab = volgende regel · , = komma · Enter = klaar"
+        elif self.zelf():
             self.hint = "Typ op de plaats van de cursor en druk Enter · Neer: spatie haalt het cijfer naar beneden"
 
     def zelf(self):
@@ -333,12 +340,19 @@ class StaartInvoer(Plaats):
         return self.VENSTER + 2
 
     def knoppen(self):
+        if self.papier:
+            return [("Enter", "klaar", 10), ("F1", "hulp", HULP), ("r", "richting", ord("r")), (",", "komma", ord(",")),
+                    ("Esc", "stoppen", ESC)]
         return [("Enter", "ok", 10), ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
 
     def randtekst(self):
+        if self.papier:
+            return f"{self.STAPPEN} · typrichting {'←' if self.links else '→'}"
         return self.STAPPEN
 
     def teken(self, s, y, uitslag=None, hulp=False):
+        if self.papier:
+            return self.teken_papier(s, y, uitslag)
         m = self.m
         bezig = uitslag is None
         nu = m.stappen[self.i] if bezig and self.i < len(m.stappen) else None
@@ -391,6 +405,8 @@ class StaartInvoer(Plaats):
                 s.put(yy, x + len(vraag) + 12, self.STAPPEN[:max(0, 78 - len(vraag) - 18)], "dim")
 
     def toets(self, k):
+        if self.papier:
+            return self.toets_papier(k)
         m = self.m
         if isinstance(k, tuple):
             return None
@@ -448,12 +464,205 @@ class StaartInvoer(Plaats):
         return tekst, self.v.antwoord
 
     def hulp(self, o):
+        if self.papier:
+            return o.papier_hulp(self.v, self.vel, self.q, self.komma)
         if self.i < len(self.m.stappen):
             return self.m.stappen[self.i].tip
         return o.tip(self.v)
 
     def rijen(self):
         return []
+
+    # ---- op papier (Moeilijk en Heel moeilijk, #17 S2): het kind schrijft alles zelf -----------------------------
+    def teken_papier(self, s, y, uitslag):
+        m, bezig = self.m, uitslag is None
+        n = len(m.cijfers())
+        r_nu = self.pos[0] if bezig and self.pos[0] != "q" else 0
+        t = m.papier(self.vel, self.q, self.komma, tot=r_nu)
+        regels = t["regels"]
+        fout = self.fout if uitslag is False else None
+        venster = self.VENSTER if bezig else self.VENSTER + 2
+        if bezig:
+            focus = m.lijn(r_nu) if r_nu else len(regels) - 1
+        else:
+            focus = m.lijn(fout["rij"]) if fout and fout["soort"] != "q" else len(regels) - 1
+        start = 1
+        if len(regels) > venster and focus >= venster:  # te lang: het deeltal, dan ⋮ en het stuk rond de cursor (of de fout)
+            start = max(2, min(focus - (venster - 3), len(regels) - (venster - 2)))
+
+        def rij(lijn):  # de rij op het scherm (None = niet in beeld)
+            if lijn == 0 or start == 1:
+                return lijn if lijn < venster else None
+            return lijn - start + 2 if start <= lijn < start + venster - 2 else None
+        x2 = self.x0 + 2
+        cursor = "invulcursor" if self.in_vak else "cursor"
+        if start > 1:
+            s.put(y + 1, x2, "  ⋮", "dim")
+        for j, regel in enumerate(regels):
+            if rij(j) is not None:
+                s.put(y + rij(j), x2, regel, "bold" if j == 0 else "")
+        for lijn, x in t["stippels"]:  # de stippellijn: welk cijfer naar beneden kwam (ook een fout cijfer)
+            if rij(lijn) is not None:
+                fel = fout and fout["soort"] == "neer" and fout.get("stippel") is not None and x == m.kolom(fout["stippel"])
+                s.put(y + rij(lijn), x2 + x, "┆", "fout" if fel else "dim")
+        if fout and fout["soort"] != "q" and rij(m.lijn(fout["rij"])) is not None:  # de eerste fout: in het rood, met ✘
+            yy = y + rij(m.lijn(fout["rij"]))
+            s.put(yy, self.x0, "✘", "fout")
+            for i, c in (self.vel.get(fout["rij"]) or {}).items():
+                s.put(yy, x2 + m.kolom(i), c, "fout")
+        if bezig:  # de vakjes: klikken = daar schrijven
+            for r in range(1, min(m.max_regels(), max([r_nu] + list(self.vel)) + 1) + 1):
+                if rij(m.lijn(r)) is not None:
+                    for i in range(n):
+                        s.zones.voeg(y + rij(m.lijn(r)), x2 + m.kolom(i), 1, 1, ("cel", r, i))
+        xb = x2 + m.kolom(n - 1) + 3
+        hoog = min(venster, max(3, len(regels) if start == 1 else venster))
+        for j in range(hoog):
+            s.put(y + j, xb, "│" if j != 1 else "├", "dim")
+        breed = max(len(str(m.deler)), n + 1, 3) + 2
+        s.put(y, xb + 2, str(m.deler), "bold")
+        s.put(y + 1, xb + 1, "─" * breed, "dim")
+        rol_q = "goed" if uitslag else ("accent" if bezig else "fout")
+        for k in range(n):
+            x = xb + 2 + self.q_x(k)
+            if k in self.q:
+                s.put(y + 2, x, self.q[k], "fout" if fout and fout["soort"] == "q" and fout.get("vak") == k else rol_q)
+            if self.komma == k and k < n - 1:
+                s.put(y + 2, x + 1, ",", rol_q)
+            if bezig:
+                s.zones.voeg(y + 2, x, 1, 1, ("q", k))
+        if fout and fout["soort"] == "q":
+            s.put(y + 2, xb + 2 + self.q_x(n - 1) + 2, "✘", "fout")
+        self.cursor_pos = None
+        if bezig:
+            if self.pos[0] == "q":
+                yy, xx = y + 2, xb + 2 + self.q_x(self.pos[1])
+                tekst = self.q.get(self.pos[1], " ")
+            else:
+                r, i = self.pos
+                yy, xx = (y + rij(m.lijn(r)) if rij(m.lijn(r)) is not None else None), x2 + m.kolom(i)
+                regel = regels[m.lijn(r)] if m.lijn(r) < len(regels) else ""
+                tekst = (self.vel.get(r) or {}).get(i) or ("┆" if (m.lijn(r), m.kolom(i)) in t["stippels"] else
+                                                           regel[m.kolom(i)] if m.kolom(i) < len(regel) else " ")
+            if yy is not None:
+                s.put(yy, xx, tekst, cursor)
+                self.cursor_pos = (yy, xx)
+
+    def q_x(self, k):
+        """De kolom van plaats k van het quotiënt (na de komma een plaats verder)."""
+        return k + (1 if self.komma is not None and self.komma < k else 0)
+
+    def toets_papier(self, k):
+        m = self.m
+        n, laatste = len(m.cijfers()), m.max_regels()
+        if isinstance(k, tuple):
+            if k[0] == "cel":
+                self.ga(k[1], k[2])
+            elif k[0] == "q":
+                self.pos = ("q", k[1])
+            return None
+        in_q = self.pos[0] == "q"
+        if k in ENTER:
+            uit = self.o.papier_nakijken(self.v, self.vel, self.q, self.komma)
+            if uit[0] is None:
+                self.melding, self.melding_rol = uit[1], "fout"
+                return None
+            tekst, getal, self.diagnose = uit
+            self.fout = m.nakijken_papier(self.vel, self.q, self.komma)["fout"]
+            return tekst, getal
+        if k in (ord("r"), ord("R")):
+            self.links = not self.links
+            self.melding, self.melding_rol = (f"Typrichting: {'← van rechts naar links' if self.links else '→ van links naar rechts'}"
+                                              " (het quotiënt schrijf je altijd van links naar rechts)"), "info"
+            return None
+        if k == ord(","):
+            if not in_q:
+                self.melding, self.melding_rol = "De komma zet je in het quotiënt (rechts, onder de deler).", "info"
+                return None
+            plek = self.pos[1] if self.pos[1] in self.q else self.pos[1] - 1  # na het cijfer dat je net schreef
+            self.komma = None if self.komma == plek or plek < 0 else plek
+            self.melding = ""
+            return None
+        if in_q:
+            j = self.pos[1]
+            if k == curses.KEY_LEFT:
+                if j == 0:
+                    self.ga(self.terug, n - 1)
+                else:
+                    self.pos = ("q", j - 1)
+            elif k == curses.KEY_RIGHT:
+                self.pos = ("q", min(n - 1, j + 1))
+            elif k in (curses.KEY_DOWN, TAB):
+                self.ga(self.terug if k == curses.KEY_DOWN else 1, None)
+            elif k in BACKSPACE:
+                if j not in self.q and j > 0:
+                    j -= 1
+                self.q.pop(j, None)
+                self.pos = ("q", j)
+                if not self.q:
+                    self.komma = None
+            elif k in (ord(" "), curses.KEY_DC):
+                self.q.pop(j, None)
+                self.pos = ("q", min(n - 1, j + 1))
+            elif isinstance(k, int) and 48 <= k <= 57:
+                self.q[j] = chr(k)
+                self.pos = ("q", min(n - 1, j + 1))
+            else:
+                return None
+            self.melding = ""
+            return None
+        r, i = self.pos
+        cel = self.vel.setdefault(r, {})
+        if k == curses.KEY_LEFT:
+            self.pos = (r, max(0, i - 1))
+        elif k == curses.KEY_RIGHT:
+            if i >= n - 1:
+                self.terug = r
+                self.pos = ("q", min(len(self.q), n - 1))
+            else:
+                self.pos = (r, i + 1)
+        elif k == curses.KEY_UP:
+            if r == 1:
+                self.terug = r
+                self.pos = ("q", min(len(self.q), n - 1))
+            else:
+                self.pos = (r - 1, i)
+        elif k == curses.KEY_DOWN:
+            self.pos = (min(laatste, r + 1), i)
+        elif k == TAB:
+            self.ga(min(laatste, r + 1), None)
+        elif k in BACKSPACE:
+            if i not in cel:
+                self.stap(-1)
+            cel.pop(self.pos[1], None)
+        elif k in (ord(" "), curses.KEY_DC):
+            cel.pop(i, None)
+            self.stap(1)
+        elif isinstance(k, int) and 48 <= k <= 57:
+            cel[i] = chr(k)
+            self.stap(1)
+        else:
+            return None
+        self.melding = ""
+        return None
+
+    def ga(self, r, i):
+        """Naar regel r; i = None: waar je daar begint (wat er al staat, of onder de regel erboven)."""
+        n = len(self.m.cijfers())
+        if i is None:
+            cel = self.vel.get(r) or self.vel.get(r - 1) or {}
+            if cel:
+                i = max(cel) if self.links else min(cel)
+            else:
+                i = (len(str(self.m.deler)) - 1) if self.links else 0
+        self.pos = (max(1, min(r, self.m.max_regels())), max(0, min(n - 1, i)))
+        self.terug = self.pos[0]
+
+    def stap(self, richting):
+        """Een vakje verder in de typrichting (richting = +1) of terug (−1), binnen de regel."""
+        r, i = self.pos
+        d = (-1 if self.links else 1) * richting
+        self.pos = (r, max(0, min(len(self.m.cijfers()) - 1, i + d)))
 
 
 INVOER = {"rooster": RoosterInvoer, "staart": StaartInvoer}

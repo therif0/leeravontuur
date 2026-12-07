@@ -108,6 +108,10 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   `p` zet in het rooster de plaatswaarden aan (`Rooster.plaats_naam`, `PLAATSEN`; niet bij × met een komma), per
   kind bewaard in `Instellingen.plaatswaarden` (de Oefenaar geeft de keuze door en bewaart ze).
   Hulp per vakje komt uit `Onderwerp.kolom_hulp`, diagnose uit alle rijen uit `Onderwerp.diagnose_rijen`.
+  De staartdeling per niveau (#17): Makkelijk = de vraag per stap, Normaal = alleen de soort stap (typen in de deling,
+  `Staartdeling.tekening`), Moeilijk en Heel moeilijk = op papier: het kind schrijft alles zelf
+  (`Staartdeling.papier`, `controles`, `nakijken_papier`); juist of fout en de meldingen komen uit
+  `Delen.papier_nakijken` en `Delen.papier_hulp` (F1 = alleen het blok met een redeneringsfout).
   Verder: `"duur"` (typ `2 u 15 min`) en `"klok"` (typ `11.15`), beide in `kern/wiskunde/grootheden.py`; `"klok"`
   toont het getypte op een digitaal klokje (`terminal/digitaal.py`, wat erop staat komt uit `klok_cijfers`; compact
   naast een hoog model);

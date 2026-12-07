@@ -522,6 +522,56 @@ class Delen(_Cijferen):
     def stap_fout(self, v, stap, gegeven):
         return staart_fout(stap, gegeven, v.model.deler)
 
+    # ---- op papier (Moeilijk en Heel moeilijk, #17 S2) ------------------------------------------------------
+    def papier_nakijken(self, v, rijen, qcijfers, komma):
+        """Het kind is klaar (Enter). Geeft (getypt antwoord, getal of None, diagnose of None), of (None, melding)
+        als er nog geen quotiënt staat. Juist = het quotiënt klopt en een rest staat onderaan; tussenfouten bij een
+        juiste uitkomst tellen niet (de vader, 7/12)."""
+        m = v.model
+        nk = m.nakijken_papier(rijen, qcijfers, komma)
+        if nk["uitkomst"] is None:
+            return None, "Er staat een gat in je quotiënt."
+        if not nk["uitkomst"]:
+            return None, "Schrijf eerst het quotiënt: rechts, onder de deler."
+        getal = lees_getal(nk["uitkomst"])
+        met_rest = bool(m.rest) and not v.data.get("dec")
+        tekst = nk["uitkomst"] + (f" rest {nk['rest']}" if met_rest and nk["rest"] is not None else "")
+        rest_goed = not met_rest or nk["rest"] == m.rest
+        if getal == v.antwoord and rest_goed:
+            return tekst, getal, None
+        return tekst, (getal if rest_goed else None), self.papier_diagnose(v, nk, getal == v.antwoord)
+
+    def papier_diagnose(self, v, nk, uitkomst_goed):
+        """Waar het misging: de eerste foute plaats op papier (beslissing 3 van de vader); geen tussenregels = None."""
+        f, deler = nk["fout"], v.model.deler
+        if not nk["regels"]:
+            return None if not uitkomst_goed else (None, "Schrijf de rest onderaan: wat blijft er over?")
+        if f and f["stand"] == "leeg":
+            return None, f"Je eerste fout zit bij regel {f['rij']}: daar ontbreekt iets."
+        if f and f["soort"] == "q":
+            code = "staart_te_veel" if f.get("gegeven", 0) > f["waarde"] else "staart_te_weinig"
+            return code, f"Je eerste fout zit in het quotiënt: hoeveel keer gaat {deler} in {f['cur']}?"
+        if f and f["soort"] == "maal":
+            return "staart_maal", f"Je eerste fout zit bij {f['q']} × {deler} (regel {f['rij']})."
+        if f and f["soort"] == "min":
+            return "staart_min", f"Je eerste fout zit bij {f['cur']} − {f['product']} (regel {f['rij']})."
+        if f:
+            return ("staart_neer", f"Je eerste fout zit bij het neerhalen van de {f['cijfer']} (regel {f['rij']}): "
+                    "kijk naar de stippellijn.")
+        if nk["te_vroeg"]:
+            return None, "Je tussenregels kloppen, maar ze stoppen te vroeg. Schrijf elke stap op."
+        if uitkomst_goed:
+            return None, "Schrijf de rest onderaan: wat blijft er over?"
+        return None, "Je tussenregels kloppen. Kijk het quotiënt na (ook de komma)."
+
+    def papier_hulp(self, v, rijen, qcijfers, komma):
+        """F1 op papier: alleen in welk blok een redeneringsfout zit (zoals bij ×, #19); anders de gewone tip."""
+        f = v.model.nakijken_papier(rijen, qcijfers, komma)["fout"]
+        if f:
+            b = f["blok"]
+            return f"Hé, je hebt een redeneringsfout in blok {b} (regel {2 * b - 1} en {2 * b})."
+        return self.tip(v)
+
     def lees(self, tekst):
         m = re.match(r"\s*([-−]?[\d.,]+)", tekst or "")
         return lees_getal(m.group(1)) if m else None
