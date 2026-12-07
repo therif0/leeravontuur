@@ -137,6 +137,48 @@ def vraagbeeld(scherm, tekst="┤ Vraag 1 van 10 ├"):
     return next(b for b in scherm.beelden if tekst in b)
 
 
+HINT_TE_KRAP = {  # (onderwerp, leerjaar): waar de hint op 80×24 echt niet past, en waarom dat mag
+    ("wiskunde.meetkunde.coordinaten", "m1"): "het assenstelsel van 11×11 vult Vraag; de knoppenbalk toont [Enter] hier!",
+}
+
+
+class TestHeleHint(Basis):
+    """#86: de hint onder (of naast) het object staat er helemaal, voor elke soort vraag van elk onderwerp."""
+
+    def test_elke_hint_helemaal_in_beeld(self):
+        from leeravontuur.kern import leerjaren
+        from leeravontuur.terminal import taalvakken, vraagstukvakken
+        gezien, echt = [], OS.hint_regels
+
+        def onthoud(tekst, breed):
+            gezien.append((tekst, breed))
+            return echt(tekst, breed)
+
+        for oid, o in ONDERWERPEN.items():
+            soorten = {}
+            for jaar in leerjaren.LEERJAREN:
+                if not o.aangeboden(jaar):
+                    continue
+                for z in range(25):
+                    random.seed(z)
+                    v = o.maak(jaar)
+                    soort = v.data.get("soort") if isinstance(v.data, dict) else None
+                    soorten.setdefault((v.invoer, type(v.model).__name__, str(soort)), (jaar, v))
+            for (jaar, v) in soorten.values():
+                gezien.clear()
+                with mock.patch.object(OS, "hint_regels", onthoud), \
+                        mock.patch.object(taalvakken, "hint_regels", onthoud), \
+                        mock.patch.object(vraagstukvakken, "hint_regels", onthoud), \
+                        mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, j, o=o, v=v: [(o, v)]):
+                    scherm, _ = self.speel(naar(o, "Enter"), opslag=self.opslag(("T", jaar)))
+                if (oid, jaar) in HINT_TE_KRAP:
+                    continue
+                for tekst, breed in set(gezien):
+                    for regel in echt(tekst, breed):
+                        with self.subTest(oid=oid, jaar=jaar, invoer=v.invoer):
+                            self.assertTrue(self.ergens(scherm, regel.strip()), regel)
+
+
 class TestGewoneVraag(Basis):
     """Fase 3: een vraag met een gewoon antwoordvak in vakken."""
 

@@ -233,17 +233,22 @@ class OefenScherm:
         else:
             mx, mw, my = b.x, b.w, onder + 1
         mel = regels(melding, mw)[:3 if naast else 2] if bezig and melding else []
-        hint = hint_regels(obj.hint, mw)[:4 if naast else 2] if bezig else []
+        hint = hint_regels(obj.hint, mw) if bezig else []  # de hele hint (#86)
         grens = onder if naast else links.onder - 4  # de onderrand van Vraag, dan Tip: minstens 3 rijen
-        while hint and my + max(1, len(mel)) + len(hint) > grens:
+        tussen = max(1, len(mel))  # een rij voor de melding, ook als er (nog) geen is
+        if not naast and my + tussen + len(hint) > grens and not mel:
+            tussen = 0  # te weinig plaats: eerst de lege rij voor de melding weg
+        if not naast and my + tussen + len(hint) > grens:
+            my -= 1  # dan de lege rij onder het object
+        while hint and my + tussen + len(hint) > grens:
             hint.pop()
         if bezig:  # de melding en de hint: onder het object (na een lege rij) of ernaast
             for i, stuk in enumerate(mel):
                 s.put(my + i, mx, stuk, melding_rol)
             for i, stuk in enumerate(hint):
-                s.put(my + max(1, len(mel)) + i, mx, stuk, "dim")
+                s.put(my + tussen + i, mx, stuk, "dim")
             if not naast:
-                onder = my + max(1, len(mel)) + len(hint)
+                onder = my + tussen + len(hint)
         if bezig:
             vraag_r, tip_r, spiek_r = I.verdeel(links, onder - links.y + 1, True, spiek)
         else:
@@ -690,7 +695,7 @@ class OefenScherm:
                 for i, stuk in enumerate(mel):
                     s.put(fy + i, fx, stuk, t.melding_rol)
                 fy += max(1, len(mel))
-                for stuk in hint_regels(HINTS.get(v.invoer, HINTS["getal"]), fw)[:3]:
+                for stuk in hint_regels(HINTS.get(v.invoer, HINTS["getal"]), fw):  # tot max_y (#86)
                     if fy >= max_y:
                         break
                     s.put(fy, fx, stuk, "dim")
