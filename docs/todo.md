@@ -26,8 +26,8 @@ in de huidige periode = in de rij; al de rest = hier geparkeerd. De ideeën zelf
 - [ ] Vaardigheidspunten (zoals ELO): oefeningen die zich aanpassen, een grappige rang voor het kind, de echte
       punten voor de leerkracht; de basis voor het ontdekkersdagboek. Zie [werk/vaardigheidspunten.md](../werk/vaardigheidspunten.md) (4/12).
 
-## Geparkeerd: wiskunde v2 (met feedback, na de bevriezing)
-- [ ] Groep C wacht: #19 (QoL vermenigvuldigen), #20c (spiekbrieven, rest), #17 (staartdeling)
+## Wiskunde v2 (met feedback; niet meer bevroren sinds 7/12/2026)
+- [ ] Groep C: ✔ #19 (QoL vermenigvuldigen, 0.41.0), #20c (spiekbrieven, rest), #17 (staartdeling: `werk/staartdeling.md`)
 - [ ] Geparkeerd (`docs/werkwijzen.md`): Ctrl-C, Enter op het resultaat, toets q, Maten volgens de vaste werkwijze,
       lange voetregels, de tip bij "Hoe laat kom je aan?"
 - [ ] Handleidingproject (volledige test + handleiding kind, ouder, coach; schermafdrukken tonen nog 0.19)

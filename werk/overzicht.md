@@ -49,7 +49,7 @@ De Excel-bestanden en de PDF staan nu in de root van de repo. Ze zijn van Kathol
 6. **Nieuwe domeinen en een nieuw vak:** Statistiek en kans (wiskunde), Schrijven (taal), Frans (een derde vak in
    het hoofdmenu). Het hoofdmenu en de menu's (max. 10) beslist de vader. **Aanbeveling:** eerst de domeinen binnen
    de bestaande vakken; Frans na Taal T2.
-7. **Volgorde:** wiskunde is bevroren tot wiskunde v2 (`docs/koers.md`); Taal loopt nu (T2 woordsoorten).
+7. **Volgorde:** wiskunde is niet meer bevroren (de vader, 7/12; `docs/koers.md`); Taal loopt nu (T2 woordsoorten).
    **Aanbeveling:** dit overzicht verandert de koers niet. Bij elke nieuwe periode kiest de vader welke bestanden in
    overleg gaan. Voorstel voor de eerste keuze: de Taal-bestanden die bij T4 (spelling) en T5 (woordenschat en lezen)
    horen, en de "lijm" van de leerlijnen (vraag 8).
