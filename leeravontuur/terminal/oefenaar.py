@@ -256,7 +256,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                     if uit is None:
                         return resultaten, True
                     resultaten.append(dict(o=o, v=v, antw=uit[0], goed=uit[1], tijd=ses.laatste_tijd_ms,
-                                           d=self.laatste_d, **self.uitslag_extra))
+                                           d=self.laatste_d, **self.uitslag_extra,
+                                           soort=soorten[nr] if soorten else None))  # voor Fouten opnieuw (#85)
                     self.verwerk(o, v, uit[1] and not self.herkansing, items[nr] if items else None)
                     if uit[-1]:
                         return resultaten, True
@@ -294,13 +295,15 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         while True:
             keuze = self.rapport(kr, soort, res, gestopt)
             fouten = [r for r in res if self.is_fout(r)]
+            soorten = [r["soort"] for r in fouten] if all(r.get("soort") for r in fouten) else None  # #85
             if keuze == "fouten" and fouten:
                 res, gestopt = self.speel(kr + ["Fouten opnieuw"], soort, "fouten_opnieuw", jaar,
-                                          [(r["o"], r["v"]) for r in fouten])
+                                          [(r["o"], r["v"]) for r in fouten], soorten=soorten)
             elif keuze == "gelijkaardig" and fouten:
                 vermijd = {r["v"].sleutel for r in res}
                 vragen = [(r["o"], r["o"].maak_herhaling(r["o"].herhaal_data(r["v"]), jaar, vermijd)) for r in fouten]
-                res, gestopt = self.speel(kr + ["Gelijkaardige vragen"], soort, "gelijkaardig", jaar, vragen)
+                res, gestopt = self.speel(kr + ["Gelijkaardige vragen"], soort, "gelijkaardig", jaar, vragen,
+                                          soorten=soorten)
             else:
                 return keuze == "nieuw"
             if gestopt and not res:
@@ -426,14 +429,16 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             self.per_thema = ""
         return not gestopt, nog
 
-    def herhalen(self, kr, items, onderwerp_van, soort="Herhalen"):
-        """Herhaalbak-items (met nieuwe getallen), op het eigen leerjaar."""
+    def herhalen(self, kr, items, onderwerp_van, soort="Herhalen", namen=None):
+        """Herhaalbak-items (met nieuwe getallen), op het eigen leerjaar. namen = {vaardigheid: "domein · onderwerp"}
+        uit het leerplan: de regel in de rand van Vraag, zodat het kind weet waarover de vraag gaat (#85)."""
         jaar = self.app.inst.leerjaar
-        vragen = []
+        vragen, soorten = [], []
         for i in items:
             o = onderwerp_van[i["vaardigheid"]]
             vragen.append((o, o.maak_herhaling(i["data"], jaar)))
-        return self.speel(kr, soort, "herhaalbak", jaar, vragen, items)
+            soorten.append((namen or {}).get(i["vaardigheid"], o.naam))
+        return self.speel(kr, soort, "herhaalbak", jaar, vragen, items, soorten=soorten if namen else None)
 
 
 class EenVoorEen:

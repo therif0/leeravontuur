@@ -109,6 +109,7 @@ class TestDeReeks(Basis):
         with mock.patch.object(reeks, "gemengd_plan", return_value=plan):
             scherm, _ = self.speel([*NAAR_GEMENGD, OK, *"0", OK, OK, "f", *juist, OK, OK, ESC, ESC, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Gemengd oefenen › Fouten opnieuw"))
+        self.assertTrue(any("Fouten opnieuw" in b and "┤ Meten · Maten ├" in b for b in scherm.beelden))  # #85
         self.assertTrue(self.ergens(scherm, f"Juist is: {juist} {E.omzetting(plan.vragen[0].vraag).naar}"))
 
     def test_de_keuze_van_het_kind_wordt_bewaard(self):
