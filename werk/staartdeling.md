@@ -1,7 +1,7 @@
 # Staartdeling: zelf nadenken en zelf navigeren (#17)
 
-**Status:** schets: wacht op de keuzes van de vader en "actie". Geen code. Uit `werk/issues.md` (de vader, 7/12:
-"#17: eerst een schets").
+**Status:** in overleg: vraag 1–4 beantwoord door de vader (7/12); wacht op vraag 5–7 en "actie". Geen code. Uit
+`werk/issues.md` (de vader, 7/12: "#17: eerst een schets").
 
 **Het issue:** de stappen zijn té duidelijk ("Hoeveel keer gaat 7 in 45?"): goed voor Makkelijk, maar daarboven
 denkt het kind niet meer na. En het kind moet zelf kunnen navigeren in de staartdeling.
@@ -53,35 +53,41 @@ Het kind schrijft alles zelf: het quotiënt rechts, de producten en verschillen 
 nieuw invoer-object (een rooster voor de staartdeling), met dezelfde toetsen als Cijferen (cijfers, pijltjes, Tab,
 Backspace, klik op een vakje).
 
-## Te beslissen (de vader)
-1. **Normaal:** alleen de soort stap ("deel", "maal", "min", "neer") en typen in de staartdeling zelf? => ja
-   **Aanbeveling:** ja. Het kind moet zelf zien welke getallen hij nodig heeft, maar verdwaalt niet. op een toets drukken daalt het cijfer (zoals voorbeeld hierboven),
-   misschien gewoon met "spatie"?
-   ### Normaal (schets, 80×24)
+## Beslist (de vader, 7/12)
+1. **Normaal:** ja: alleen de soort stap ("deel", "maal", "min", "neer"), en je typt in de staartdeling zelf. **Neer:**
+   je typt het getal niet, je drukt op een toets (voorstel: spatie) en het cijfer daalt. Een stippellijn in de kolom
+   toont welk cijfer naar beneden komt:
 ```
 │      4 5 2  │ 7                       │
-│    − 4 2 |  ├─────                    │
-│      ─── |  │ 6▮      ← de cursor: hier komt het volgende cijfer
-│        3 2  │                         │
+│    − 4 2 ┆  ├─────                    │
+│      ─── ┆  │ 6                       │
+│        3 ▮  │                         │
 │                                       │
-│  Stap 5: deel  (deel → maal → min → neer)
-│  Typ het cijfer op de plaats van de cursor en druk Enter.
+│  Stap 4: neer  (deel → maal → min → neer)
+│  Spatie = het volgende cijfer naar beneden halen.
 ```
-2. **Moeilijk en Heel moeilijk:** helemaal zelf, zoals op papier, nagekeken bij Enter, F1 = redeneringsfout per
-   blok? **Aanbeveling:** ja. => ja, zelf navigeren met pijltjes (alle kanten op); 
-3. **Wat telt bij Moeilijk:** alleen het quotiënt (en de rest), of ook de tussenregels? **Aanbeveling:** het
-   quotiënt en de rest bepalen juist/fout; een fout in een tussenregel zegt F1, en na het nakijken staat de
-   uitwerking eronder (zoals nu). => als de uitkomst niet klopt, dan kijken naar tussenregels, geen tussenregels? dan => fout
-4. **De komma** (kommagetallen in het 5de/6de): bij Moeilijk zet het kind de komma in het quotiënt zelf met `,`
-   (zoals bij ×). **Aanbeveling:** ja. => yes OK
-5. **`docs/koers.md`** zegt "wiskunde bevroren". Dit is een verbetering, geen fout. **Aanbeveling:** fase S1 nu (klein),
-   S2 na de audit en voor Taal verdergaat, of parkeren tot na de periode van Taal.
+2. **Moeilijk en Heel moeilijk:** ja: helemaal zelf, zoals op papier; navigeren met de pijltjes, alle kanten op;
+   nagekeken bij Enter; F1 = redeneringsfout per blok.
+3. **Nakijken bij Moeilijk:** het quotiënt en de rest bepalen juist of fout. Klopt de uitkomst niet, dan kijkt het
+   programma naar de tussenregels en zegt waar de eerste fout zit ("Je eerste fout zit bij 45 − 42."). Geen
+   tussenregels ingevuld: gewoon fout (met de uitwerking eronder, zoals nu).
+4. **De komma:** bij Moeilijk zet het kind de komma in het quotiënt zelf met `,` (zoals bij ×).
+
+## Te beslissen (de vader)
+5. **Wanneer?** `docs/koers.md` zegt "wiskunde bevroren"; dit is een verbetering, geen fout. **Aanbeveling:** S1
+   (Normaal) nu, want klein; S2 (Moeilijk) na de audit, voor Taal verdergaat.
+6. **Neer met spatie, ook op Makkelijk?** **Aanbeveling:** nee, Makkelijk blijft zoals nu ("Haal de 2 neer. Welk getal
+   krijg je?"): daar leert hij wat neerhalen is. De stippellijn wel, op Makkelijk en Normaal.
+7. **Neer op Moeilijk:** typt hij het cijfer zelf (zoals op papier), of mag spatie ook? **Aanbeveling:** zelf typen,
+   en geen stippellijn: op Moeilijk geen hulp.
 
 ## Fasen (na "actie")
-- **S1 · 0.42.0 — Normaal:** de vraag wordt de soort stap; de cursor staat in de staartdeling; de stappen en het
-  nakijken blijven. Makkelijk blijft zoals nu. Klein (alleen `StaartInvoer` en de kern geeft de soort stap).
-- **S2 · 0.43.0 — Moeilijk en Heel moeilijk:** het nieuwe rooster voor de staartdeling (zelf navigeren), nakijken bij
-  Enter, F1 per blok. Groot: eerst een korte inventaris (wat de staartdeling nu kan: rest, komma, nullen in het
+- **S1 · 0.42.0 — Normaal:** de vraag wordt de soort stap; de cursor staat in de staartdeling; neer = spatie, met de
+  stippellijn; de stappen en het nakijken blijven. Makkelijk blijft zoals nu (+ de stippellijn, als vraag 6 ja is).
+  Klein (alleen `StaartInvoer` en de kern geeft de soort stap).
+- **S2 · 0.43.0 — Moeilijk en Heel moeilijk:** het nieuwe rooster voor de staartdeling (zelf navigeren met de
+  pijltjes, de komma met `,`), nakijken bij Enter (fout = de eerste foute tussenregel), F1 per blok. Groot: eerst
+  een korte inventaris (wat de staartdeling nu kan: rest, komma, nullen in het
   quotiënt, lange delers).
 - Elke fase: tests, beelden vergeleken (alleen de staartdeling mag verschillen), tmux 80×24, pull request.
 - Geen databankmigratie: het antwoord wordt bewaard zoals nu (`stapfouten` in extra).
