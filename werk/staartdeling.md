@@ -1,7 +1,7 @@
 # Staartdeling: zelf nadenken en zelf navigeren (#17)
 
-**Status:** in aanbouw ("actie", 7/12). **Nu:** S1 gebouwd (branch `staartdeling-s1`, pull request); daarna stoppen
-voor het akkoord van de vader, dan S2. Uit `werk/issues.md` (de vader, 7/12: "#17: eerst een schets").
+**Status:** in aanbouw ("actie" voor S2, 7/12). **Nu:** S2 bouwen op de branch `staartdeling-s2` (S1 = 0.42.0 is
+samengevoegd); daarna stoppen met een verslag. Uit `werk/issues.md` (de vader, 7/12: "#17: eerst een schets").
 
 **Het issue:** de stappen zijn té duidelijk ("Hoeveel keer gaat 7 in 45?"): goed voor Makkelijk, maar daarboven
 denkt het kind niet meer na. En het kind moet zelf kunnen navigeren in de staartdeling.
@@ -90,5 +90,23 @@ Backspace, klik op een vakje).
   stippellijn licht op waar het misging), F1 per blok. Groot: eerst
   een korte inventaris (wat de staartdeling nu kan: rest, komma, nullen in het
   quotiënt, lange delers).
+### S2: inventaris (wat de staartdeling nu kan, 7/12)
+- [x] Soorten: met rest (de rest staat onderaan), zonder rest, kommagetal (de nullen staan al in het deeltal).
+- [x] Nullen in het quotiënt (een 0 = geen maal- en minregel, het volgende cijfer komt gewoon mee naar beneden).
+- [x] Delers met 1 en 2 cijfers; hoogstens 6 cijfers in het deeltal, 5 cijfers in het quotiënt, 10 tussenregels.
+- [x] Elke staartdeling begint met een maalregel (2000 van 2000 nagekeken): de regels zijn altijd maal, min, maal, min…
+- [x] Bewaard: het getypte antwoord, de diagnose (staart_te_veel, staart_te_weinig, staart_maal, staart_min,
+  staart_neer) en `stapfouten`. Geen nieuwe diagnose, geen migratie.
+- [x] Herhalen en Gemengd oefenen gebruiken hetzelfde invoer-object: Moeilijk werkt daar ook.
+
+### S2: hoe het werkt (keuzes van Claude, in de pull request)
+- De regels wisselen vast af: maalregel (het − en de streep komen vanzelf), minregel (met de neergehaalde cijfers).
+- Typrichting ← zoals bij Cijferen (r = omdraaien); het quotiënt typ je altijd van links naar rechts.
+- Tab = volgende regel; ↑ boven de eerste regel = het quotiënt; → voorbij de laatste kolom = het quotiënt.
+- Juist = het quotiënt klopt, en bij een rest staat die rest onderaan. Tussenfouten bij een juiste uitkomst tellen
+  niet (beslissing 3).
+- Fout: de eerste foute plaats (in het quotiënt, een maal-, min- of neerhaalfout) staat in het rood met ✘; bij
+  neerhalen licht de stippellijn op. F1 zegt alleen in welk blok een redeneringsfout zit.
+
 - Elke fase: tests, beelden vergeleken (alleen de staartdeling mag verschillen), tmux 80×24, pull request.
 - Geen databankmigratie: het antwoord wordt bewaard zoals nu (`stapfouten` in extra).
