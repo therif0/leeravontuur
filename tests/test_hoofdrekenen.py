@@ -185,6 +185,7 @@ class TestSchermen(Basis):
         with mock.patch.object(H.TAFELS, "maak_herhaling", return_value=vast):
             scherm, _ = self.speel([OK, OK, hm("Herhalen"), "1", *"21", OK, OK, OK, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Je herhaalde 1 vraag: 1 juist."))
+        self.assertTrue(self.ergens(scherm, "┤ Hoofdrekenen · Tafels ├"))  # het onderwerp in de rand van Vraag (#85)
         self.assertEqual(o.herhaalbak(kind.id)[0]["bak"], 2)
         self.assertEqual(len(herhaling.aan_de_beurt(o, kind.id)), 0)
 

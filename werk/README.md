@@ -40,6 +40,7 @@ bouwen, op hun gewone plaats.
 |---|---|
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
 | [breuken.md](breuken.md) | geparkeerd tot wiskunde v2 (wiskunde is bevroren) |
+| [issues.md](issues.md) | in overleg (7/12): de open GitHub-issues oplossen (#85–#88, #17, #19, #95) |
 | [licentie.md](licentie.md) | in uitvoering (4/12: eigen licentie in 0.28.1; tijdslicenties en demo, uitgeschakeld) |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de vader) |
 | [rekentaal.md](rekentaal.md) | idee, in overleg (3/12: een oefenbundel als voorbeeld; wacht op de keuzes van de vader) |

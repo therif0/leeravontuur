@@ -452,7 +452,8 @@ class App:
             r, gestopt = EH.herhalen(self, kr, eenheden)
             res += r
         if andere and not gestopt:
-            r, _ = Oefenaar(self, kr, [], "Herhalen").herhalen(kr, andere, catalogus.ONDERWERPEN)
+            namen = {i: f"{d} · {o}" for i, (_, d, o) in CU.indeling().items()}
+            r, _ = Oefenaar(self, kr, [], "Herhalen").herhalen(kr, andere, catalogus.ONDERWERPEN, namen=namen)
             res += r
         items = eenheden + andere
         if not res:
