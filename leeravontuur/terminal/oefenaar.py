@@ -15,12 +15,13 @@ from ..kern import avatar as A
 from ..kern import herhaling, leerjaren, reeks, selectie
 from ..kern import punten as P
 from ..kern.klad import analyseer
+from ..kern.werkwijze import BEWAARD, LOF, MEER_HULP, tip_titel
 from . import vak
 from .oefenscherm import OefenScherm
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP
 from .taalvakken import TaalVakken
 from .vraagstukvakken import VraagstukVakken
-from .werkwijze import BEWAARD, INVOER, LOF, MEER_HULP, REEKS, vraagtekst
+from .werkwijze import INVOER, REEKS, vraagtekst
 
 
 class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
@@ -212,7 +213,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
     def _tip(o, v, tips, i, aantal, kb):
         if not tips and kb is None:
             return "Tip: lees de vraag nog eens rustig."
-        kop = f"Tip {i} van {aantal}" if aantal > 1 else "Tip"
+        kop = tip_titel(i if aantal > 1 else 0, aantal)
         if i <= len(tips):
             return f"{kop}: {tips[i - 1]}"
         opl = o.oplossing_of_niets(v)

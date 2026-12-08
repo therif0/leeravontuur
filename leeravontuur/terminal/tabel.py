@@ -13,6 +13,7 @@ import curses
 import textwrap
 
 from ..kern.getal import fmt, lees_getal
+from ..kern.werkwijze import BEWAARD, GEEN_GETAL, LEEG
 from ..kern.wiskunde import eenheden as E
 from .invoer import Plaats
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP
@@ -112,7 +113,7 @@ class EenheidInvoer(_Maat):
             s.cursor(True, y, vx + 1 + len(self.buf))
         elif not self.uitleg_na:  # zonder hulp (later een examen): niet zeggen of het juist was
             s.cursor(False)
-            s.put(y + 3, x, "Je antwoord is bewaard.", "info")
+            s.put(y + 3, x, BEWAARD, "info")
         else:
             s.cursor(False)
             if goed:
@@ -136,8 +137,7 @@ class EenheidInvoer(_Maat):
             getal = lees_getal(self.buf)
             if getal is None:
                 self.tip = False
-                self.melding = ("Typ eerst je antwoord." if not self.buf.strip()
-                                else "Dat is geen getal. Gebruik een komma voor kommagetallen, bv. 0,25.")
+                self.melding = LEEG if not self.buf.strip() else GEEN_GETAL
                 return None
             return self.buf, getal
         else:  # ook ("teken", ch): een getypt teken met de code van een curses-toets
@@ -287,7 +287,7 @@ class TabelInvoer(_Maat):
                 self.melding = "Vul ook je antwoord in (met ↓ of Tab ga je naar het antwoordvak)."
                 self.pos = n
             elif getal is None:
-                self.melding = "Dat is geen getal. Gebruik een komma voor kommagetallen, bv. 0,25."
+                self.melding = GEEN_GETAL
                 self.pos = n
             else:
                 self.oordeel = E.controleer_tabel(self.om, self.cellen)

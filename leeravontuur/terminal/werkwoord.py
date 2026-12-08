@@ -304,7 +304,7 @@ class WerkwoordInvoer(StappenHulp):
         if self.nu.naam != "vorm":
             self.buf = ""
         self.keuze, self.melding = 0, ""
-        self.tip_nr, self.tiptekst = 0, ""
+        self.tip_nr, self.tiptekst, self.tip_getoond = 0, "", 0
 
     # ---- een stap nakijken --------------------------------------------------------------------------
     def kies(self, antwoord):
@@ -335,7 +335,7 @@ class WerkwoordInvoer(StappenHulp):
     def volgende(self):
         self.stap += 1
         self.keuze, self.buf = 0, ""
-        self.tip_nr, self.tiptekst = 0, ""
+        self.tip_nr, self.tiptekst, self.tip_getoond = 0, "", 0
         return None
 
     # ---- tips ---------------------------------------------------------------------------------------

@@ -9,6 +9,7 @@ Beide zijn 'invoer-objecten' voor terminal/oefenaar.py (met de rechthoek van ter
 import curses
 
 from ..kern.getal import lees_getal
+from ..kern.werkwijze import LEEG
 from .invoer import Plaats
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB
 
@@ -427,7 +428,7 @@ class StaartInvoer(Plaats):
         if k not in ENTER:
             return None
         if not self.buf:
-            self.melding, self.melding_rol = "Typ eerst je antwoord.", "fout"
+            self.melding, self.melding_rol = LEEG, "fout"
             return None
         st = m.stappen[self.i]
         gegeven = int(self.buf)

@@ -1,0 +1,66 @@
+"""De teksten van de vaste werkwijze (docs/architectuur.md), voor elke oefening dezelfde: lof, de hint per soort
+invoer, wat er staat als een antwoord niet te lezen is, de tweede kans, de tips en de kop na het nakijken.
+
+Hier en niet in een scherm (gouden regel 1 en 2): de terminal toont ze alleen (terminal/werkwijze.py)."""
+
+import re
+
+LOF = ["Goed zo!", "Super!", "Knap gedaan!", "Prima!", "Helemaal juist!", "Top!"]
+HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -5",
+         "janee": "Typ ja of nee en druk Enter.",
+         "lijn": "Pijl ▼ op het juiste streepje en Enter. Ligt het ertussen? Zoom in met +",
+         "breuk": "Typ een breuk met /: 3/4 · een gemengd getal met een spatie: 1 3/4",
+         "vergelijk": "Typ < (kleiner dan), > (groter dan) of = (gelijk aan) en druk Enter.",
+         "duur": "Typ uren en minuten, bv. 2 u 15 min (of 2u15).",
+         "klok": "Typ zoals altijd: 11.15 of 1115 (de : komt vanzelf). Backspace = terug.",
+         "woord": "Typ scherp, recht, stomp, gestrekt of vol en druk Enter.",
+         "plek": "Eerst de letter (of x), dan het getal (of y): bv. C4 of (3, −2).",
+         "klokwoord": "Typ in woorden, bv. kwart over drie of vijf voor half vier."}
+ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 3/4).",
+              "vergelijk": "Typ <, > of =.",
+              "duur": "Typ uren en minuten, bv. 2 u 15 min. Minuten: hoogstens 59.",
+              "klok": "Typ een tijdstip, bv. 11.15 u. Minuten: hoogstens 59.",
+              "woord": "Typ scherp, recht, stomp, gestrekt of vol.",
+              "plek": "Typ bv. C4 (of (3, −2) in een assenstelsel).",
+              "klokwoord": "Typ bv. kwart over drie, half vier of vijf voor half vier."}
+GEEN_GETAL = "Dat is geen getal. Gebruik een komma voor kommagetallen, bv. 0,25."  # ONLEESBAAR voor de rest
+LEEG = "Typ eerst je antwoord."
+KLAD_HINT = "Rekenregel + Enter (bv. 70 : 7 = 10) · lege regel of Tab = antwoord"
+MEER_HULP = " Nog hulp nodig? Druk nog eens F1: de leerstof."  # na de laatste tip (#20)
+KORT_HULP = " Nog eens F1: de leerstof."  # na de hulp van een invoer-object
+SPIEK_TIP = "Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraag."
+GEEN_TIPS = "Geen tips in deze reeks."  # zonder hulp (een examen)
+BEWAARD = "Je antwoord is bewaard."  # zonder hulp (een examen): na het nakijken
+
+# de tweede kans
+NOG_NIET = "Nog niet juist."  # als de denkfout niet herkend is
+NOG_EENS = " Probeer nog eens."
+NOG_EENS_MAATJE = "Probeer nog eens!"
+MAAK_KLAD = " Maak eens klad (Tab): reken stap voor stap."
+KLAD_NAKIJKEN = " Kijk je klad nog eens na."
+
+
+def tip_titel(nr, aantal, bolletjes=False):
+    """De titel van het vak Tip: "Tip 2 van 3" (met bolletjes: "Tip 2 van 3  ●●○"), of "Tip" zonder nummer."""
+    if not nr:
+        return "Tip"
+    return f"Tip {nr} van {aantal}" + ("  " + "●" * nr + "○" * (aantal - nr) if bolletjes else "")
+
+
+def tip_zonder_nummer(tekst):
+    """De tip zonder "Tip 2: " of "Tip 2 van 3: " vooraan (het nummer staat in de rand van het vak Tip)."""
+    return re.sub(r"^Tip \d+( van \d+)?: ", "", tekst)
+
+
+def kop_goed(lof, extra):
+    return "✔ " + lof + extra
+
+
+def kop_fout(verwacht, extra):
+    """Na een fout antwoord; verwacht = None: het juiste antwoord staat eronder (Taal)."""
+    return f"✘ Niet juist.{extra}" if verwacht is None else f"✘ Niet juist. Het juiste antwoord is {verwacht}.{extra}"
+
+
+def kop_onderweg(fouten, extra):
+    """De uitkomst is juist, maar een stap onderweg niet (een invoer-object dat stap voor stap nakijkt)."""
+    return f"! De uitkomst klopt, maar onderweg ging het {fouten} keer mis.{extra}"

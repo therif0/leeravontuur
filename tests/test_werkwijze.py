@@ -81,3 +81,39 @@ class TestWerkwijze(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTekstenInDeKern(unittest.TestCase):
+    """E2 (0.43.2): de teksten van de werkwijze staan in de kern (kern/werkwijze.py); de schermen tonen ze alleen."""
+
+    def test_tip_titel_en_nummer(self):
+        from leeravontuur.kern import werkwijze as W
+        self.assertEqual(W.tip_titel(0, 3), "Tip")
+        self.assertEqual(W.tip_titel(2, 4), "Tip 2 van 4")
+        self.assertEqual(W.tip_titel(2, 3, bolletjes=True), "Tip 2 van 3  ●●○")
+        for tekst in ("Tip 2: eerst dit", "Tip 2 van 3: eerst dit", "Tip: eerst dit"[5:]):
+            self.assertEqual(W.tip_zonder_nummer(tekst), "eerst dit")
+        self.assertEqual(W.kop_fout(None, ""), "✘ Niet juist.")
+        self.assertEqual(W.kop_fout("12", "  1 s"), "✘ Niet juist. Het juiste antwoord is 12.  1 s")
+
+    def test_schermen_hebben_geen_eigen_kopie(self):
+        """Een tekst uit kern/werkwijze.py staat nergens nog letterlijk in de terminal."""
+        import pathlib
+        from leeravontuur.kern import werkwijze as W
+        teksten = [f'"{t}"' for t in (W.LEEG, W.GEEN_GETAL, W.GEEN_TIPS, W.BEWAARD, W.SPIEK_TIP, *W.LOF,
+                                      *W.HINTS.values(), *W.ONLEESBAAR.values())]  # als losse tekst in de code
+        teksten += ["Het juiste antwoord is {v.verwacht}", "loste het zo op", "Probeer nog eens!"]
+        terminal = pathlib.Path(W.__file__).parent.parent / "terminal"
+        for p in terminal.rglob("*.py"):
+            code = p.read_text(encoding="utf-8")
+            for tekst in teksten:
+                self.assertFalse(tekst in code, f"{p.name}: {tekst}")
+
+    def test_vraagstuk_tips_uit_de_kern(self):
+        from leeravontuur.kern.wiskunde import vraagstukken as VS
+        o = ONDERWERPEN["wiskunde.vraagstukken.oplossen"] if "wiskunde.vraagstukken.oplossen" in ONDERWERPEN else \
+            next(o for o in ONDERWERPEN.values() if o.id.endswith("oplossen"))
+        v = o.maak(LEERJAREN[1], rng=random.Random(1))
+        for nr in range(1, VS.AANTAL_TIPS + 1):
+            tekst = VS.tip(v.model, nr, [], set())
+            self.assertTrue(tekst and not tekst.startswith("Tip"), (nr, tekst))

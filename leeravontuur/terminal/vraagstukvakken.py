@@ -13,7 +13,6 @@ Het object zelf (terminal/vraagstuk.py; VraagstukInvoer met vakken = True) doet 
 het bewaren gebeurt zoals bij de andere invoer-objecten (OefenScherm._stel_rooster)."""
 
 import random
-import re
 from types import SimpleNamespace
 
 from . import indeling as I
@@ -21,13 +20,13 @@ from . import vak
 from . import werkwoord as WW
 from . import zinsdelen as ZD
 from ..kern import verhaal as V
+from ..kern.werkwijze import GEEN_TIPS, KORT_HULP, LOF, kop_fout, kop_goed, tip_titel, tip_zonder_nummer
 from ..kern.wiskunde import vraagstukken as VS
 from .indeling import Rechthoek
 from .kladblad import kort
 from .scherm import HULP, TAB
 from .tekst import hint_regels, regels
 from .vraagstuk import CONTROLE, INVOER, LEES, PLAN, REKEN, VraagstukInvoer
-from .werkwijze import KORT_HULP, LOF
 
 VRAAG_B = VS.BREEDTE + 2 * I.BINNEN_X  # zo breed moet Vraag zijn voor een klad-kolom ernaast (het verhaal ongebroken)
 
@@ -106,9 +105,8 @@ class VraagstukVakken:
                     d = None
             tijd, punten = self.bewaar_antwoord(ses, o, v, t, t.buf, goed, d, tip_gebruikt, extra_data or None)
             extra = tijd + punten
-            t.kop, t.rol = (("✔ " + lof + extra, "goed") if goed else  # Taal: het juiste antwoord staat eronder
-                            (f"✘ Niet juist.{extra}" if taal else
-                             f"✘ Niet juist. Het juiste antwoord is {v.verwacht}.{extra}", "fout"))
+            t.kop, t.rol = ((kop_goed(lof, extra), "goed") if goed else  # Taal: het juiste antwoord staat eronder
+                            (kop_fout(None if taal else v.verwacht, extra), "fout"))
             t.uitleg = ([] if goed or not d else [d[1]]) + (obj.uitleg_na if goed is False or vrij else
                                                            obj.uitleg_na[:1])
             if not self.hulp.uitleg_na:
@@ -271,17 +269,17 @@ class VraagstukVakken:
     def vraagstuk_tip(self, obj, spiek, r):
         """Wat in het vak Tip komt: (titel, knop in de rand, tekst, rol); de tips van het vraagstuk, "Tip n van 4"."""
         if not self.hulp.tips:
-            return "Tip", "", "Geen tips in deze reeks.", "dim"
+            return "Tip", "", GEEN_TIPS, "dim"
         if not obj.tiptekst:
-            return "Tip", "F1", "F1 = tip 1 van 4", "dim"
-        tekst = re.sub(r"^Tip \d: ", "", obj.tiptekst)  # het nummer staat al in de rand
+            return "Tip", "F1", f"F1 = tip 1 van {obj.aantal_tips}", "dim"
+        tekst = tip_zonder_nummer(obj.tiptekst)  # het nummer staat al in de rand
         tekst = tekst[:1].upper() + tekst[1:]
         if tekst.endswith(KORT_HULP):
             tekst = tekst[:-len(KORT_HULP)]
         if spiek and obj.tips_op:
             tekst += KORT_HULP
         knop = "F1 leerstof" if spiek and obj.tips_op else "F1 volgende"
-        return f"Tip {min(obj.tips, 4)} van 4", knop, tekst, "accent"
+        return tip_titel(obj.tip_getoond, obj.aantal_tips), knop, tekst, "accent"
 
     @staticmethod
     def groei_tip(tip_r, spiek_r, tekst):
@@ -391,7 +389,7 @@ class VraagstukVakken:
         self.spiek_zicht = None
         if bezig:
             if not self.hulp.tips:
-                inhoud = ("Tip", "", "Geen tips in deze reeks.", "dim")
+                inhoud = ("Tip", "", GEEN_TIPS, "dim")
             elif obj.tip_aan:
                 inhoud = ("Tip", "F1 leerstof" if spiek else "F1", obj.hulp(o) + (KORT_HULP if spiek else ""),
                           "accent")

@@ -1433,3 +1433,40 @@ class Schatten(Onderwerp):
 
 SCHATTEN = Schatten()
 ALLE = [VRAAGSTUKKEN, SPEURNEUS, SCHATTEN]
+
+
+# ---- de tips en teksten bij Oplossen en de Speurneus (voor het kind; de terminal toont ze alleen) ------------
+
+AANTAL_TIPS = 4
+OPWOORD = {"+": "optellen", "−": "aftrekken", "×": "vermenigvuldigen", ":": "delen", "omzet": "omzetten",
+           "pct": "het procent berekenen", "heel": "delen", "rest": "delen (de rest)", "boven": "delen"}
+GEEN_TIPS_MEER = "Meer tips zijn er niet. Probeer iets en kijk na het nakijken naar de uitleg."
+
+
+def tip(model, nr, klad, aangeduid):
+    """Tip nr (1 tot AANTAL_TIPS) bij Oplossen, zonder "Tip n: " (het nummer staat in de rand van het vak Tip).
+    klad = de regels van het klad, aangeduid = de gegevens die het kind aanduidde. Nooit het antwoord."""
+    m = model
+    if nr == 1:
+        return "de belangrijke woorden en de getallen die je nodig hebt, zijn nu aangeduid in het verhaal."
+    if nr == 2:
+        return f"gevraagd is {m.gevraagd}" + (f" (in {m.eenheid})." if m.eenheid else ".")
+    if nr == 3:
+        rest = [OPWOORD.get(st.op, st.op) for st in m.stappen[1:]]
+        return m.stappen[0].hint + (f" Daarna: {', dan '.join(rest)}." if rest else "")
+    analyse = analyseer_klad(m, klad)
+    nodig = [k for k, g in m.gegevens.items() if g.nodig]
+    if analyse["eerste"]:
+        return analyse["eerste"][2]
+    if not all(n in aangeduid for n in nodig):
+        return "je hebt nog niet alle getallen aangeduid die je nodig hebt (stap 1)."
+    if not klad:
+        return f"begin je klad (stap 3) met {m.stappen[0].naam}."
+    ontbreekt = [st.naam for st in m.stappen if st.id not in analyse["gedekt"]]
+    return ("je klad ziet er goed uit. Nog uit te rekenen: " + ", ".join(ontbreekt) + "." if ontbreekt
+            else "je klad is klaar. Schrijf je antwoord in stap 4.")
+
+
+def speur_vraag(model):
+    """De Speurneus: de zin boven de oplossing van het andere kind."""
+    return f"{model.wie} loste het zo op. Zit er een fout in?"

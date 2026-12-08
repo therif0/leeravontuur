@@ -27,20 +27,21 @@ from ..kern import overzicht as OZ
 from ..kern.getal import fmt
 from ..kern.klad import analyseer
 from ..kern.modellen import Getallenlijn, Wijzerklok
+from ..kern.werkwijze import (GEEN_GETAL, GEEN_TIPS, HINTS, KLAD_HINT, KLAD_NAKIJKEN, KORT_HULP, LEEG, LOF,
+                              MAAK_KLAD, MEER_HULP, NOG_EENS, NOG_EENS_MAATJE, NOG_NIET, ONLEESBAAR, SPIEK_TIP,
+                              kop_fout, kop_goed, kop_onderweg, tip_titel, tip_zonder_nummer)
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .invoer import _Meetvlak
 from .kladblad import LEEG_ENTER, Kladblad, kort
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .tekst import hint_regels, regels, uitleg_regels
-from .werkwijze import (ANTWOORD, GEEN_TWEEDE_KANS, HINTS, INVOER, KLAD, KLAD_BREED, KLAD_HINT, KORT_HULP, LOF,
-                        MEER_HULP, ONLEESBAAR, VAK, VAK_STANDAARD)
+from .werkwijze import ANTWOORD, GEEN_TWEEDE_KANS, INVOER, KLAD, KLAD_BREED, VAK, VAK_STANDAARD
 
 # de invoer-objecten in het vak Vraag: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
 # schatkaart en de wijzers (fase 4b)
 INVOER_VAK = {"rooster", "staart", "balk", "veld", "coord", "wijzers"}
 GEEN_TIP = {"rooster": "F1 = een tip voor dit vakje.", "staart": "F1 = een tip voor deze stap."}
 RUSTIG = curses.KEY_F3  # Rustig: alleen Vraag, Antwoord en Klad (de keuze van het kind wordt onthouden)
-SPIEK_TIP = "Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraag."
 
 
 def gewoon(v):
@@ -118,8 +119,8 @@ class OefenScherm:
             d = (obj.diagnose or o.diagnose_rijen(v, obj.rijen())) or o.diagnose(v, getal)
             if not goed and tweede and t.eerste_fout is None:  # de tweede kans (zoals _stel_gewoon)
                 t.eerste_fout = t.buf.strip()
-                self.kans_melding = (d[1] if d else "Nog niet juist.") + " Probeer nog eens."
-                t.gezicht, t.ballon = "denken", "Probeer nog eens!"
+                self.kans_melding = (d[1] if d else NOG_NIET) + NOG_EENS
+                t.gezicht, t.ballon = "denken", NOG_EENS_MAATJE
                 return
             t.goed = goed
             self.herkansing = t.eerste_fout is not None
@@ -129,12 +130,12 @@ class OefenScherm:
             tijd, punten = self.bewaar_antwoord(ses, o, v, t, t.buf, goed, d, tip_gebruikt, extra_data or None)
             extra = tijd + punten
             if goed:
-                t.kop, t.rol, t.uitleg = "✔ " + lof + extra, "goed", self.uitwerking(o, v) if vrij else []
+                t.kop, t.rol, t.uitleg = kop_goed(lof, extra), "goed", self.uitwerking(o, v) if vrij else []
             elif obj.fouten and getal == v.antwoord:
-                t.kop, t.rol = f"! De uitkomst klopt, maar onderweg ging het {obj.fouten} keer mis.{extra}", "accent"
+                t.kop, t.rol = kop_onderweg(obj.fouten, extra), "accent"
                 t.uitleg = ([d[1]] if d else []) + o.uitleg(v)
             else:
-                t.kop, t.rol = f"✘ Niet juist. Het juiste antwoord is {v.verwacht}.{extra}", "fout"
+                t.kop, t.rol = kop_fout(v.verwacht, extra), "fout"
                 t.uitleg = ([d[1]] if d else []) + self.uitwerking(o, v)
             if not self.hulp.uitleg_na:
                 self.zonder_uitslag(t)
@@ -275,7 +276,7 @@ class OefenScherm:
             self.teken_uitleg(r, rol, [(kop, rol), ("", "")] + list(uitleg))
             return
         if not self.hulp.tips:
-            tekst, trol = "Geen tips in deze reeks.", "dim"
+            tekst, trol = GEEN_TIPS, "dim"
         elif tip:
             tekst, trol = obj.hulp(o), "accent"
             if spiek and len(regels(tekst + KORT_HULP, tw)) <= r.h - 2:
@@ -446,8 +447,7 @@ class OefenScherm:
                     t.melding, t.melding_rol, t.focus = nodig, "accent", KLAD
                     return
             if getal is None:
-                t.melding, t.melding_rol = ("Typ eerst je antwoord." if not t.buf.strip() else ONLEESBAAR.get(
-                    v.invoer, "Dat is geen getal. Gebruik een komma voor kommagetallen, bv. 0,25.")), "fout"
+                t.melding, t.melding_rol = (LEEG if not t.buf.strip() else ONLEESBAAR.get(v.invoer, GEEN_GETAL)), "fout"
                 return
             goed = o.nakijken(v, getal)
             d = o.diagnose(v, getal)
@@ -458,17 +458,16 @@ class OefenScherm:
             if not goed and tweede and eerste_fout is None:
                 # de tweede kans: een hulpje (als de denkfout herkend is) en de vraag om klad te maken
                 eerste_fout = t.buf.strip()
-                hulp = d[1] if d else "Nog niet juist."
+                hulp = d[1] if d else NOG_NIET
                 if kb:
-                    hulp += (" Maak eens klad (Tab): reken stap voor stap." if not kb.regels else
-                             " Kijk je klad nog eens na." + (f" {analyse['eerste'][2]}" if analyse and
-                                                             analyse["eerste"] else ""))
+                    hulp += (MAAK_KLAD if not kb.regels else
+                             KLAD_NAKIJKEN + (f" {analyse['eerste'][2]}" if analyse and analyse["eerste"] else ""))
                 else:
-                    hulp += " Probeer nog eens."
+                    hulp += NOG_EENS
                 t.melding, t.melding_rol = hulp, "fout"
                 if not lijnen:  # op de getallenlijn blijft de pijl staan
                     t.buf = ""
-                t.gezicht, t.ballon = "denken", "Probeer nog eens!"
+                t.gezicht, t.ballon = "denken", NOG_EENS_MAATJE
                 return
             t.goed = goed
             werkwijze = {"tips": t.tip_nr, "eerste_fout": eerste_fout}
@@ -493,12 +492,12 @@ class OefenScherm:
         waarom = ([st.waarom for st in opl.stappen if st.waarom] or o.uitleg(v)[:2]) if stappen else o.uitleg(v)
         t.zo, t.waarom = [], []
         if goed:
-            t.kop, t.rol = "✔ " + extra, "goed"
+            t.kop, t.rol = kop_goed("", extra), "goed"
             t.na = ["Je klad is helemaal juist. Netjes gewerkt!"] if klad_ok else []
             if vrij:
                 t.zo, t.waarom = stappen, waarom
         else:
-            t.kop, t.rol = f"✘ Niet juist. Het juiste antwoord is {v.verwacht}.{extra}", "fout"
+            t.kop, t.rol = kop_fout(v.verwacht, extra), "fout"
             eerste_klad = analyse["eerste"] if analyse else None
             in_klad = ([] if not eerste_klad else
                        [f"Dat zie je in je klad, regel {eerste_klad[0]} (!)."] if d and eerste_klad[1] == d[0] else
@@ -506,8 +505,8 @@ class OefenScherm:
             t.na = ([d[1]] if d else []) + in_klad
             t.zo, t.waarom = stappen, waarom
         if not self.hulp.uitleg_na:  # zonder hulp (een examen): niet zeggen of het juist was
-            t.gezicht, t.ballon, t.spring = "normaal", "", False
-            t.kop, t.rol, t.na, t.zo, t.waarom, t.status = "Je antwoord is bewaard.", "info", [], [], [], None
+            self.zonder_uitslag(t)
+            t.na, t.zo, t.waarom, t.status = [], [], [], None
 
     def zo_in_kolom(self, ind, t):
         """Komt "Zo kan het" in de klad-kolom (onder jouw klad)? Alleen als er een klad-kolom is en het past (ook in de
@@ -753,15 +752,12 @@ class OefenScherm:
 
     def teken_tip_gewoon(self, t, r, spiek, aantal, periode):
         """Het vak Tip: vóór F1 alleen welke tip er komt; daarna "Tip 2 van 3 ●●○" in de rand en de tip."""
-        s, b = self.s, r.binnen
         i = (t.tip_nr - 1) % periode + 1 if t.tip_nr else 0
         if t.tip and t.tiptekst == SPIEK_TIP:
             titel, tekst, rol = "Leerstof", SPIEK_TIP, "accent"
         elif t.tip and t.tiptekst:
-            titel = f"Tip {i} van {aantal}  " + "●" * i + "○" * (aantal - i) if aantal > 1 else "Tip"
-            tekst = t.tiptekst.removesuffix(MEER_HULP)
-            if tekst.startswith("Tip") and ": " in tekst:  # "Tip 1 van 3: …": het nummer staat al in de rand
-                tekst = tekst.split(": ", 1)[1]
+            titel = tip_titel(i if aantal > 1 else 0, aantal, bolletjes=True)
+            tekst = tip_zonder_nummer(t.tiptekst.removesuffix(MEER_HULP))  # het nummer staat al in de rand
             rol = "accent"
         else:
             volgende = t.tip_nr % periode + 1
