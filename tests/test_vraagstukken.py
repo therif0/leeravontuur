@@ -581,6 +581,9 @@ class TestSchatten(unittest.TestCase):
         for jaar in ["3", "4", "5", "6", "m1"]:
             for zaad in range(60):
                 v = VS.SCHATTEN.maak(jaar, rng=random.Random(zaad))
+                if v.invoer == "meerkeuze":  # zonder verhaal (0.48): test_inzicht.py
+                    self.assertIn(v.data["soort"], VS.KAAL)
+                    continue
                 m = v.model
                 with self.subTest(jaar=jaar, zaad=zaad):
                     self.assertEqual(len(set(m.opties)), len(m.opties))

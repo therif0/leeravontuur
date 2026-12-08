@@ -259,6 +259,8 @@ Kies met a, b of c (of ↑↓ en Enter, of klik). Met `?` komt er een tip.
 | **noemers** | — | 2, 3, 4, 5, 10 | + 8 | + 6 | 3, 4, 5, 6, 8, 10, 12 |
 | **kans op een overbodig gegeven** | 15 % | 25 % | 35 % | 45 % | 50 % |
 | **kans op een inleidende zin** | 30 % | idem | 25 % | 20 % | idem |
+| **kaal** | bewerking | + genoeg | idem | idem | idem |
+| **zonder_verhaal** | 0,3 | idem | idem | idem | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -267,6 +269,7 @@ Kies met a, b of c (of ↑↓ en Enter, of klik). Met `?` komt er een tip.
 - 10 keer te groot of te klein geschat
 - een antwoord dat niet kan kloppen, niet opgemerkt
 - een antwoord dat kan kloppen, afgewezen
+- verkeerd geschat of het geld genoeg is
 <!-- /auto -->
 
 ## Punten

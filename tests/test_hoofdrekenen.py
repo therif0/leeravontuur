@@ -28,6 +28,13 @@ def reken(tekst):
     return {"+": a + b, "-": a - b, "*": a * b, "/": a / b}[op]
 
 
+def nieuw(v):
+    """Een soort vraag van rekenen met inzicht (0.48, kern/wiskunde/inzicht.py): elders getest."""
+    from leeravontuur.kern.wiskunde import inzicht as I
+    d = v.data
+    return d.get("soort") in I.TAFEL_SOORTEN + I.SPLITS_SOORTEN or d.get("strategie") in I.PLUSMIN_SOORTEN
+
+
 class TestGeneratoren(unittest.TestCase):
     def test_alle_leerjaren(self):
         rng = random.Random(3)
@@ -37,6 +44,8 @@ class TestGeneratoren(unittest.TestCase):
                     continue
                 for _ in range(400):
                     v = o.maak(jaar, rng=rng)
+                    if nieuw(v):  # rekenen met inzicht (0.48): test_inzicht.py
+                        continue
                     if o is not H.DUBBELHELFT:
                         self.assertEqual(reken(v.tekst), v.antwoord, v.tekst)
                     else:
@@ -51,6 +60,8 @@ class TestGeneratoren(unittest.TestCase):
         rng = random.Random(4)
         for _ in range(200):  # 0.47: L3 tot 1 000 zonder komma; kommagetallen vanaf L4 (tot op 1 h)
             v = H.PLUSMIN.maak("3", rng=rng)
+            if nieuw(v):
+                continue
             self.assertEqual(v.antwoord, v.antwoord.to_integral_value())
             self.assertGreaterEqual(v.antwoord, 0)
             self.assertLessEqual(v.antwoord, 1000)

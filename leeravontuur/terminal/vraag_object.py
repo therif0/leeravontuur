@@ -20,9 +20,24 @@ INVOER_VAK = {"rooster", "staart", "balk", "veld", "coord", "wijzers", "meerkeuz
 GEEN_TIP = {"rooster": "F1 = een tip voor dit vakje.", "staart": "F1 = een tip voor deze stap."}
 
 
+VRAAG_MAX = 3  # zoveel rijen mag de vraag boven een invoer-object krijgen (een lange zin breekt af, 0.48)
+
+
 def ruim(tekst):
-    """De vraag met meer lucht rond + − × : = (ze moet opvallen; groter kan niet in een terminal)."""
+    """De vraag met meer lucht rond + − × : = (ze moet opvallen; groter kan niet in een terminal). Een zin (een woord
+    van 4 letters) niet: "Foutenjager: …" blijft zoals het is (zoals vraag_ruim bij een gewone vraag)."""
+    if re.search(r"[^\W\d_]{4}", tekst):
+        return tekst
     return re.sub(r" ?([+−×:=]) ?", r"  \1  ", tekst).strip()
+
+
+def vraag_regels(tekst, breed):
+    """De vraag boven een invoer-object, afgebroken op breed: hoogstens VRAAG_MAX rijen."""
+    uit = regels(tekst, breed)
+    if len(uit) > VRAAG_MAX:
+        uit = uit[:VRAAG_MAX]
+        uit[-1] = uit[-1][:breed - 1] + "…"
+    return uit
 
 
 class ObjectVraag:
@@ -122,7 +137,8 @@ class ObjectVraag:
         bezig = goed is None
         self.teken_reeks(ind, ses, nr, resultaten, vrij, goed)
         vy = links.y + 1 + groot      # de vraag, op een band (op een groot scherm 3 rijen hoog)
-        oy = vy + 2 + groot           # het object, na een lege rij
+        vraag = vraag_regels(ruim(tekens.markeer(v.tekst, v.nadruk)), links.w - 8)
+        oy = vy + 1 + len(vraag) + groot  # het object, na een lege rij
         obj.teken(s, oy, goed, tip)   # eerst: de wijzers weten pas dan of de klok in het klokvenster staat
         # de eerste rij onder het object: daar komt de rand (of de melding); gemeten, want niet elk object telt zijn
         # hoogte vanaf dezelfde rij (de wijzers tekenen een rij lager)
@@ -158,9 +174,10 @@ class ObjectVraag:
         richting = getattr(obj, "links", None)  # het rooster: een klik op de typrichting = r
         vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau, obj.randtekst() if bezig else "",
                   ord("r") if bezig and richting is not None else None)
-        for r in range(vy - groot, vy + groot + 1):  # de band: één spatie van de rand
+        for r in range(vy - groot, vy + len(vraag) + groot):  # de band: één spatie van de rand
             s.put(r, links.x + 2, " " * (links.w - 4), "band")
-        s.put(vy, links.x + 4, ruim(tekens.markeer(v.tekst, v.nadruk))[:links.w - 8], "vraag")
+        for i, regel in enumerate(vraag):
+            s.put(vy + i, links.x + 4, regel, "vraag")
         self.teken_tip(o, v, obj, tip_r, b.w, bezig, tip, spiek, kop, rol, uitleg)
         self.spiek_zicht = None
         if spiek_r:  # de spiekbrief, altijd open (de vader, 22/11); in een examen niet

@@ -33,6 +33,10 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - elke uitleg toont een strategie stap voor stap (compenseren, splitsen, × 9 = × 10 − 1 …)
   - herkent denkfouten (bv. *"bij compenseren moest je 1 aftrekken, je deed het omgekeerd"*)
   - vanaf het 1ste middelbaar ook met negatieve getallen
+  - rekenen met inzicht (0.48), door elkaar met de andere vragen: delen met rest (`29 : 4 = 7 r 1`), de
+    rekenvolgorde (vanaf het 5de met haakjes), som, verschil, product en quotiënt, welke bewerking past bij een
+    verhaal, schakelen (`4 × 17 × 25`), het verschil blijft gelijk (`83 − 29 = 84 − 30`), `× 5 = × 10 : 2`,
+    `× 0,5 = : 2`, en "welke berekening geeft hetzelfde?"
 - **Getallen:** plaatswaarde (E, T, H … t, h, d; sinds 0.47 ook getallen lezen en schrijven in woorden, miljoenen
   en miljarden, herstructureren en Romeinse cijfers), afronden, deelbaarheid (kenmerken, delers; vanaf het 6de
   ook priemgetallen, ggd en kgv) en de **getallenlijn**:
@@ -51,6 +55,8 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
     kind (de ouder kan het ook aanzetten bij Weergave)
   - herkent denkfouten: onthouden vergeten, de kleinste van de grootste afgetrokken, de tweede rij niet
     opgeschoven, de komma op de verkeerde plaats
+  - **Foutenjager** (0.48), tussen de gewone vragen van optellen en aftrekken: een uitgewerkte som van een ander kind
+    met één fout; in welke kolom ging het mis?
   - **vermenigvuldigen op Makkelijk:** rij 2 schuift vanzelf een plaats op (de 0 staat er al), onder het rooster
     staat de aanpak, en wie naar de uitkomst gaat, krijgt de onthouden-rij nagekeken (een fout cijfer in het rood);
     **op Makkelijk en Normaal** zegt F1 het als een rij die je al afwerkte een redeneringsfout heeft
@@ -97,7 +103,8 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
     juist antwoord via een verzonnen getal (`640 − 20 = 620`) wordt gemeld. Splitsen mag.
   - ook "wat overblijft na twee delen": 392 bloemkolen, 150 op woensdag en 131 op zaterdag, hoeveel de andere dagen?
   - **Speurneus**: zoek de fout in het klad van een ander kind, en zeg waarom
-  - **schatten en controleren**: ongeveer hoeveel? Kan dat antwoord kloppen?
+  - **schatten en controleren**: ongeveer hoeveel? Kan dat antwoord kloppen? Sinds 0.48 ook zonder verhaal: een kale
+    bewerking schatten (298 × 7 is ongeveer 2 100) en "heb je genoeg geld?"
   - ook met tijd: hoe lang duurt de film, hoe laat komt de trein aan? Het klad kent kloktijden (`9.45 u + 35 min`)
 - **Snelrekenen** (Hoofdrekenen › Tafels, Optellen en aftrekken of Gemengd, met T of Z): 60 seconden zoveel mogelijk, of 20 sommen om het snelst, met een klok die
   meeloopt, records (+25 punten) en een overzicht van je laatste rondes. Zet de ouder de timer uit, dan is

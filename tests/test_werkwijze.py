@@ -72,8 +72,12 @@ class TestWerkwijze(unittest.TestCase):
 
     def test_splitsen_vraagt_eerst_een_splitsing(self):
         o = ONDERWERPEN["wiskunde.hoofdrekenen.splitsen"]
+        from leeravontuur.kern.wiskunde.inzicht import SPLITS_SOORTEN
         for jaar, zaad, v in vragen(o):
             with self.subTest(jaar=jaar, zaad=zaad, vraag=v.tekst):
+                if v.data["soort"] in SPLITS_SOORTEN:  # handig rekenen (0.48): klad mag, maar moet niet
+                    self.assertNotEqual(o.klad_voor(v), "verplicht")
+                    continue
                 self.assertFalse(o.klad_klaar(v, [])[0])
                 self.assertFalse(o.klad_klaar(v, [lees_regel(f"{v.tekst} {fmt(v.antwoord)}")])[0])
                 self.assertTrue(o.klad_klaar(v, [lees_regel(st.reken) for st in o.oplossing(v).stappen])[0])

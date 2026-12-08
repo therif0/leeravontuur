@@ -569,19 +569,21 @@ class Meerkeuze:
     van de juiste. De vraag heeft invoer "meerkeuze"; maak ze met meerkeuze() hieronder."""
     opties: list
     juist: int
+    boven: list = field(default_factory=list)  # vaste regels boven de opties, bv. een uitgewerkte som (Foutenjager)
 
 
 LETTERS = "abcd"
 
 
-def meerkeuze(opties, juist, rng=None):
+def meerkeuze(opties, juist, rng=None, boven=()):
     """De velden voor een Vraag met invoer "meerkeuze": {model, antwoord, verwacht_tekst}. juist = de juiste optie
-    (tekst); met rng komen de opties door elkaar. Het antwoord is de tekst van de juiste optie."""
+    (tekst); met rng komen de opties door elkaar. Het antwoord is de tekst van de juiste optie. boven = regels die
+    boven de opties staan (letter voor letter, niet afgebroken)."""
     opties = list(opties)
     if rng is not None:
         rng.shuffle(opties)
     j = opties.index(juist)
-    return {"model": Meerkeuze(opties, j), "antwoord": juist, "verwacht_tekst": f"{LETTERS[j]}) {juist}"}
+    return {"model": Meerkeuze(opties, j, list(boven)), "antwoord": juist, "verwacht_tekst": f"{LETTERS[j]}) {juist}"}
 
 
 @dataclass

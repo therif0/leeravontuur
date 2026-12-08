@@ -70,7 +70,7 @@ veelvoud (kgv). De uitleg geeft het kenmerk ("het laatste cijfer is 0").
 <!-- auto:leerlijn wiskunde.getallen.deelbaarheid -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | deelbaar door …? | idem | + alle delers | + priemgetal?, ggd, kgv | deelbaar door …?, priemgetal?, ggd, kgv |
+| **soorten vragen** | deelbaar door …? | + rest | + alle delers | + priemgetal?, ggd, kgv | deelbaar door …?, priemgetal?, ggd, kgv, rest |
 | **deelbaar door** | 2, 5, 10 | + 100 | + 3, 4, 9, 25 | + 6 | 3, 4, 6, 9, 25 |
 | **getallen tot** | 100 | 1000 | 10 000 | 100 000 | 1 000 000 |
 <!-- /auto -->

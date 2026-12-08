@@ -126,7 +126,12 @@ class TestHerhalenEnGemengd(OuderBasis):
         return scherm, self.bewaard(o)
 
     def test_gemengd_oefenen(self):
-        scherm, bewaard = self.gemengd()
+        try:
+            from .test_oefenscherm import zonder_nieuwe_soorten
+        except ImportError:
+            from test_oefenscherm import zonder_nieuwe_soorten
+        with zonder_nieuwe_soorten():  # met hetzelfde zaad dezelfde vragen als in 0.39
+            scherm, bewaard = self.gemengd()
         self.assertTrue(self.ergens(scherm, VAK))
         self.assertTrue(self.ergens(scherm, "┤ Hoofdrekenen · Tafels ├"))  # het thema in de rand van Vraag
         self.assertTrue(self.ergens(scherm, "Per thema: Hoofdrekenen 1/2 · Meten 1/1"))

@@ -39,6 +39,9 @@ class TestGeneratoren(unittest.TestCase):
                     self.assertTrue(v.sleutel.startswith(o.id + ":"))
                     self.assertIsNotNone(o.onderwerp_van_sleutel(v.sleutel))
                     self.assertTrue(o.uitleg(v))
+                    if v.invoer == "meerkeuze":  # de Foutenjager (0.48): test_inzicht.py
+                        self.assertEqual(v.data["soort"], "foutenjager")
+                        continue
                     o.diagnose(v, v.antwoord + 1)
                     if v.invoer == "rooster":
                         self.controleer_rooster(o, v)
@@ -171,7 +174,7 @@ class TestPlaatswaarden(unittest.TestCase):
                 if not o.aangeboden(jaar):
                     continue
                 for _ in range(60):
-                    r = o.maak(jaar, rng=rng).model
+                    r = o.maak(jaar, rng=rng, data={"soort": "natuurlijk"} if o is not C.VERMENIGVULDIGEN else None).model
                     if r.plaatswaarden_kloppen():
                         with self.subTest(o=o.id, jaar=jaar, gegeven=r.gegeven):
                             self.assertTrue(all(r.plaats_naam(c) for c in range(r.breedte)))
@@ -229,7 +232,7 @@ class TestPlaatswaarden(unittest.TestCase):
             for jaar in leerjaren.LEERJAREN:
                 if not o.aangeboden(jaar):
                     continue
-                v = max((o.maak(jaar, rng=rng) for _ in range(60)), key=lambda v: v.model.breedte)
+                v = max((o.maak(jaar, rng=rng) for _ in range(60)), key=lambda v: getattr(v.model, "breedte", 0))
                 ri = RoosterInvoer(v, o)
                 ri.plaatswaarden = True
                 for kol in range(v.model.breedte):
