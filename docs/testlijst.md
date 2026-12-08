@@ -190,6 +190,9 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
 - [ ] **Rapporten:** kies je kind en "Vandaag": je ziet wat er geoefend werd per vak › domein, met de denkfouten.
   Snelrekenen staat apart onder zijn onderwerp (ook in de status). Exporteren (E): de CSV heeft achteraan vak
   en domein.
+- [ ] **Rapporten › Zelf kiezen:** typ `01102026` in het vak `../../....` (de `/` staan er al); `31022026` zegt
+  "✘ Dat is geen geldige datum.". Kies daarna een dag met de pijltjes, PgUp/PgDn en een klik; de geoefende dagen
+  zijn gekleurd. "Tot en met" staat al op vandaag.
 - [ ] **Antwoorden** (nieuw, tweede keuze): kies je kind. Je ziet de laatste antwoorden, nieuwste eerst, met ✔ of
   ✘, de vraag met het antwoord van je kind en bij een fout het juiste antwoord. Enter = de details (vraag,
   antwoord, denkfout, tijd, klad). **H** = in de herhaalbak: "Deze vraag komt morgen terug bij Herhalen". Kijk

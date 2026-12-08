@@ -9,6 +9,7 @@ from ...kern.instellingen import STRAFFEN
 from ...kern.paden import documenten_map
 from .. import curriculum
 from ..scherm import ENTER, ENTER_TOETS, ESC, TerugNaar, Vergrendeld
+from .datumkeuze import kies_datum
 from .gemengd import namen_tekst
 
 HOOFD = "Leeravontuur"
@@ -280,12 +281,12 @@ class Ouderdeel:
             if kind is None:
                 return
             while True:
-                periode = self.kies_periode(kr + [kind.naam])
+                periode = self.kies_periode(kr + [kind.naam], kind)
                 if periode is None:
                     break
                 self.toon_rapport(kr + [kind.naam], kind, periode)
 
-    def kies_periode(self, kr):
+    def kies_periode(self, kr, kind):
         opties = rapporten.periodes()
         k = self.s.menu(kr, "Welke periode?", [(p.naam.capitalize(), p.tekst.split(" (")[0]) for p in opties]
                         + [("Zelf kiezen", "van … tot …")])
@@ -294,27 +295,16 @@ class Ouderdeel:
         if k < len(opties):
             return opties[k]
         vandaag = klok.nu().date()
-        van = self.vraag_datum(kr, "Vanaf welke dag? (bv. 01/10/2026)")
+        kr = kr + ["Zelf kiezen"]
+        geoefend = lambda jaar, maand: rapporten.kalender(self.o, kind.id, jaar, maand)  # noqa: E731
+        van = kies_datum(self.s, kr, "Vanaf welke dag?", vandaag, geoefend=geoefend)
         if van is None:
             return None
-        tot = self.vraag_datum(kr, "Tot en met welke dag? (leeg = vandaag)", leeg=vandaag)
+        tot = kies_datum(self.s, kr, "Tot en met welke dag?", vandaag, begin=vandaag, geoefend=geoefend)
         if tot is None:
             return None
         van, tot = min(van, tot), max(van, tot)
         return rapporten.Periode(van, tot, "zelf gekozen")
-
-    def vraag_datum(self, kr, vraag, leeg=None):
-        uitleg = []
-        while True:
-            t = self.s.invoer(kr, vraag, max_lengte=10, uitleg=uitleg)
-            if t is None:
-                return None
-            if not t and leeg:
-                return leeg
-            d = rapporten.lees_datum(t)
-            if d:
-                return d
-            uitleg = ["Dat is geen geldige datum. Schrijf ze zo: 24/10/2026"]
 
     def toon_rapport(self, kr, kind, periode):
         r = rapporten.maak_rapport(self.o, kind, periode)

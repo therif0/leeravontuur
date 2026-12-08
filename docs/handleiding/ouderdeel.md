@@ -36,7 +36,8 @@ Kies een kind en een periode:
 ![Welke periode?](beelden/ouder-periode.svg)
 
 Vandaag, deze week, deze maand, de laatste 30 dagen, dit schooljaar (vanaf 1 september), of **Zelf kiezen**: typ
-een begin- en einddatum (`24/10/2026`, `24/10` of `2026-10-24`).
+een begin- en einddatum in het vak `../../....` (alleen de cijfers, bv. `24102026`), of kies een dag in de kalender
+eronder (pijltjes, PgUp/PgDn of een klik). De dagen waarop geoefend werd, zijn gekleurd.
 
 ![Een rapport](beelden/ouder-rapport.svg)
 

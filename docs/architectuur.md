@@ -174,6 +174,10 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   Rapporten en export zitten in `kern/rapporten.py` (geeft regels met rollen terug; ook het logboek:
   `antwoorden_lijst`, `punten_regels`, `zet_in_herhaalbak` voor Ouders › Antwoorden, #24); het ouderdeel in
   `terminal/schermen/ouder.py` zet `Scherm.slot` (vergrendelen na inactiviteit).
+- **Een datum kiezen** (0.45.0, #105): `kern/datumveld.py` (`DatumVeld`: de cijfers in het patroon `../../....`, de
+  cursor, `datum()`, een dag/week/maand verder, `kalender_plekken`, de teksten) en het scherm
+  `terminal/schermen/datumkeuze.kies_datum` (het vak, de kalender met de geoefende dagen in de rol `goedvak`, de
+  gekozen dag tussen haakjes, een klikzone per dag). Gebruikt in Ouders › Rapporten › Zelf kiezen.
 - **Stoppen op slot** (0.23.2, `kern/stopslot.py`): per kind `Instellingen.stoppen_slot`, open te maken met de
   ouderpin (`Opslag.ouder_pin`, 4 cijfers). Zonder ouderpin geldt geen slot (niemand zit vast). `App.start` gaat dan
   meteen naar `vergrendeld_kind` (geen titelscherm, geen "Wie ben jij?"), Esc/Stoppen in het hoofdmenu =

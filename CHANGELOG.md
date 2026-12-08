@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.45.0 — Een datum kiezen met een kalender
+- **Ouders › Rapporten › Zelf kiezen:** een datum typ je nu in een vak met het patroon `../../....`. De `/` staan er
+  al: je typt alleen de cijfers (bv. `01102026` wordt `01/10/2026`). Vroeger kon je de `/` niet typen (issue #105).
+- **Of kies een dag in de kalender** onder het vak: ←→ is een dag, ↑↓ een week, PgUp en PgDn een maand, of klik op
+  een dag. De dagen waarop geoefend werd, zijn gekleurd, zodat je meteen ziet welke periode zin heeft.
+- "Tot en met" staat al op vandaag. Een onmogelijke datum (bv. 31/02) zegt "✘ Dat is geen geldige datum."; typ dan
+  gewoon opnieuw.
+
 ## 0.44.1 — De melding bij Vraagstukken staat in het klad
 - Bij **Vraagstukken › Oplossen** staat elke melding (ook "Dit kan ik niet lezen." en de lange uitleg na een fout
   antwoord) nu **helemaal in het vak Klad**, onderaan. Vroeger stond ze in het vak Vraag en viel een lange melding na

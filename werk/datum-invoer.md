@@ -1,6 +1,9 @@
 # Datum-invoer: een vast patroon en een kalender (issue #105)
 
-**Status:** voorstel (8/12/2026). Er wordt niets gebouwd voor de vader "actie" zegt.
+**Status:** in aanbouw ("actie": de vader, 8/12/2026, alle vier de aanbevelingen).
+
+**Hervatten:** branch `datum-invoer` (0.45.0), daarna een pull request naar `main`.
+**Nu:** gebouwd, bewijs groen; pull request open. Na het samenvoegen: naar `werk/afgewerkt/`.
 
 ## Waarom
 Ouderdeel › Rapporten › kind › *Zelf kiezen* vraagt een datum ("bv. 01/10/2026"), maar het invoervak laat geen `/`
@@ -38,13 +41,13 @@ Eén scherm per datum (Vanaf, daarna Tot en met), passend in 80×24:
 - `rapporten.lees_datum` blijft (voor wie het nog gebruikt); `vraag_datum` in `terminal/schermen/ouder.py` gebruikt
   het nieuwe scherm. Geen databank, geen migratie.
 
-## Vragen voor de vader (met aanbeveling)
-1. **De kalender altijd onder het vak** (aanbeveling), of pas open met een toets?
-2. **De dagen waarop geoefend werd gekleurd**, zoals in Rapport › Kalender (aanbeveling: ja, dan zie je meteen welke
-   periode zin heeft)?
-3. **Waar de kalender start:** Vanaf = vandaag, leeg vak; Tot en met = het vak al ingevuld met vandaag (aanbeveling; nu
-   staat er "leeg = vandaag").
-4. **Versie 0.45.0** (een nieuwe soort invoer, met release; aanbeveling) of 0.44.2?
+## Gekozen (de vader, 8/12: "ok, all four recommendations, actie")
+1. De kalender staat altijd onder het vak.
+2. De dagen waarop geoefend werd, zijn gekleurd.
+3. Vanaf: leeg vak, de kalender op vandaag. Tot en met: het vak al ingevuld met vandaag.
+4. Versie 0.45.0, met release.
+De vader vroeg ook of het betrouwbaar is en of een apart venster (zoals de klok) beter is: nee, in de terminal (de
+standaardbibliotheek rekent de datums; een venster vraagt tkinter, een terugval en twee codepaden).
 
 ## Fase (na "actie")
 - **0.45.0 — Datum met patroon en kalender** (sluit #105). Tests: cijfers typen, `/` overslaan, Backspace, een
