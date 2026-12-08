@@ -1,0 +1,239 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/schermen/datumkeuze.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 73,
+ "source_sha256": "18533c45c2a317cc7531eb0d6aa6f3091bb006f59e1c5102547ec2054d79be55",
+ "purpose": "The date screen of the parent area: the ../../.... field at the top and a month calendar under it; it only draws and passes keys and clicks to kern/datumveld.DatumVeld.",
+ "details": "kies_datum is used by Ouderdeel.kies_periode ('Zelf kiezen'). Arrows move the day, PgUp/PgDn the month, digits are read with teken_van, Backspace removes a digit; every day number is a click zone ('dag', d) with the same effect as choosing it by keys. Practised days (from rapporten.kalender) get the role goedvak, today accent, the chosen day is shown as [ d] in bold. Everything fits 80×24.",
+ "module_docstring": "Een datum kiezen (werk/afgewerkt/datum-invoer.md, #105): bovenaan het vak met het patroon ../../...., eronder de kalender van een maand. Typen, pijltjes, PgUp/PgDn en een klik op een dag doen hetzelfde als in de kern (kern/datumveld.py).",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["datumveld"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/datumveld.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["BACKSPACE", "ENTER", "ENTER_TOETS", "ESC", "teken_van"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/terminal/schermen/ouder.py"],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "X",
+   "line": 9,
+   "value_type": "Tuple",
+   "value_preview": "(4, 2, 4)",
+   "explanation": "Left margin, the field row (VELD_Y) and the first calendar row (KAL_Y)."
+  },
+  {"name": "VELD_Y", "line": 9, "value_type": "Tuple", "value_preview": "(4, 2, 4)", "explanation": ""},
+  {"name": "KAL_Y", "line": 9, "value_type": "Tuple", "value_preview": "(4, 2, 4)", "explanation": ""},
+  {
+   "name": "KAL_X",
+   "line": 10,
+   "value_type": "BinOp",
+   "value_preview": "X + 5",
+   "explanation": "Left edge of the calendar, indented so the brackets of the chosen day fit in the gap."
+  },
+  {
+   "name": "PIJLEN",
+   "line": 11,
+   "value_type": "Dict",
+   "value_preview": "{curses.KEY_LEFT: -1, curses.KEY_RIGHT: 1, curses.KEY_UP: -7, curses.…",
+   "explanation": "Arrow key → days to move (±1, ±7)."
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "kies_datum",
+   "qualname": "kies_datum",
+   "kind": "function",
+   "lines": [14, 46],
+   "params": [
+    {"name": "s", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kruimel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vraag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vandaag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "begin", "kind": "positional", "default": "None", "annotation": null},
+    {"name": "geoefend", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Geeft de gekozen datum, of None bij Esc. geoefend(jaar, maand) = de dagen waarop geoefend werd (gekleurd).",
+   "explanation": "The loop of the date screen: draws, reads a key or click and applies it to the DatumVeld; Enter returns the date (or shows the message from fout()), Esc returns None.",
+   "calls": [
+    {"target": "leeravontuur/kern/datumveld.py::DatumVeld.__init__", "lines": [16]},
+    {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [46]},
+    {"target": "leeravontuur/terminal/schermen/datumkeuze.py::teken", "lines": [24]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "s.cursor",
+     "lines": [28, 33],
+     "candidates": [
+      "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
+      "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
+      "leeravontuur/terminal/scherm.py::Scherm.cursor"
+     ],
+     "candidates_count": 3
+    },
+    {
+     "expr": "s.nieuw",
+     "lines": [23],
+     "candidates": ["leeravontuur/terminal/scherm.py::Scherm.nieuw"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "s.te_klein",
+     "lines": [21],
+     "candidates": ["leeravontuur/terminal/scherm.py::Scherm.te_klein"],
+     "candidates_count": 1
+    },
+    {"expr": "s.toets", "lines": [25], "candidates": [], "candidates_count": 17},
+    {
+     "expr": "veld.blader",
+     "lines": [40, 42],
+     "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.blader"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "veld.datum",
+     "lines": [34],
+     "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.datum"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "veld.fout",
+     "lines": [31],
+     "candidates": [
+      "leeravontuur/kern/datumveld.py::DatumVeld.fout",
+      "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.fout"
+     ],
+     "candidates_count": 2
+    },
+    {
+     "expr": "veld.kies_dag",
+     "lines": [44],
+     "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.kies_dag"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "veld.schuif",
+     "lines": [38],
+     "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.schuif"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "veld.terug",
+     "lines": [36],
+     "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.terug"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "veld.typ",
+     "lines": [46],
+     "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.typ"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["isinstance"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [300, 303]}
+   ]
+  },
+  {
+   "name": "teken",
+   "qualname": "teken",
+   "kind": "function",
+   "lines": [49, 73],
+   "params": [
+    {"name": "s", "kind": "positional", "default": null, "annotation": null},
+    {"name": "veld", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vraag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "fout", "kind": "positional", "default": null, "annotation": null},
+    {"name": "geoefend", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Draws the question, the field (role veld, with the cursor), the help line, the month heading, the weekday header and the days with their click zones and roles, and the message when there is one.",
+   "calls": [
+    {"target": "leeravontuur/kern/datumveld.py::kalender_plekken", "lines": [58]}
+   ],
+   "unresolved_calls": [
+    {"expr": "geoefend", "lines": [56], "candidates": [], "candidates_count": 0},
+    {
+     "expr": "s.cursor",
+     "lines": [73],
+     "candidates": [
+      "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
+      "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
+      "leeravontuur/terminal/scherm.py::Scherm.cursor"
+     ],
+     "candidates_count": 3
+    },
+    {
+     "expr": "s.put",
+     "lines": [50, 54, 55, 62, 64, 65, 68, 70, 72],
+     "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+     "candidates_count": 2
+    },
+    {
+     "expr": "s.tekstvak",
+     "lines": [52],
+     "candidates": [
+      "leeravontuur/terminal/invoer.py::_Meetvlak.tekstvak",
+      "leeravontuur/terminal/scherm.py::Scherm.tekstvak"
+     ],
+     "candidates_count": 2
+    },
+    {
+     "expr": "s.zones.voeg",
+     "lines": [66],
+     "candidates": [
+      "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
+      "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
+      "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
+     ],
+     "candidates_count": 3
+    },
+    {
+     "expr": "veld.cursor",
+     "lines": [73],
+     "candidates": [
+      "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
+      "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
+      "leeravontuur/terminal/scherm.py::Scherm.cursor"
+     ],
+     "candidates_count": 3
+    },
+    {
+     "expr": "veld.kop",
+     "lines": [54],
+     "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.kop"],
+     "candidates_count": 1
+    },
+    {"expr": "veld.tekst", "lines": [52], "candidates": [], "candidates_count": 7}
+   ],
+   "external_calls": [".timetuple", "len", "set"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/datumkeuze.py::kies_datum", "lines": [24]}
+   ]
+  }
+ ]
+}

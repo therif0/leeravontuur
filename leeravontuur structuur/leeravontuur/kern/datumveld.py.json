@@ -1,0 +1,450 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/datumveld.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 139,
+ "source_sha256": "d5ae0b4240bf2c23000174559f21fc83237f24297b36382c07395e904ce073f9",
+ "purpose": "Choosing a date (#105): the logic of a field with the fixed pattern ../../.... (only digits, the slashes are already there) and of the month calendar under it.",
+ "details": "DatumVeld keeps the typed digits and the shown month; typing, arrows, PgUp/PgDn and a click all end in kies() or typ(), so every route gives the same date. Impossible dates (31/02) are None and fout() gives the message. Date arithmetic uses datetime and calendar only; the year stays within 1..9999. Used by terminal/schermen/datumkeuze.py (drawing) and tested in tests/test_datumveld.py.",
+ "module_docstring": "Een datum kiezen (werk/afgewerkt/datum-invoer.md, #105): een vak met het patroon ../../.... (alleen cijfers, de / staan er al) en een maandkalender eronder. Hier de logica en de teksten; de terminal tekent alleen (terminal/schermen/datumke…",
+ "imports": [
+  {"module": "calendar", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {
+   "module": "datetime",
+   "names": ["date", "timedelta"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern.rapporten",
+   "names": ["DAGEN", "MAANDEN"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/rapporten.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/terminal/schermen/datumkeuze.py", "tests/test_datumveld.py"],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "PATROON",
+   "line": 10,
+   "value_type": "Constant",
+   "value_preview": "'../../....'",
+   "explanation": "The field pattern ../../.... (dd/mm/yyyy)."
+  },
+  {
+   "name": "CIJFERS",
+   "line": 11,
+   "value_type": "Constant",
+   "value_preview": "8",
+   "explanation": "8 digits make a full date."
+  },
+  {
+   "name": "UITLEG",
+   "line": 12,
+   "value_type": "Constant",
+   "value_preview": "'Typ de datum, of kies een dag: ←→↑↓, PgUp PgDn (maand), klik.'",
+   "explanation": "The help line under the question."
+  },
+  {
+   "name": "GEOEFEND",
+   "line": 13,
+   "value_type": "Constant",
+   "value_preview": "'Gekleurde dagen: er werd geoefend.'",
+   "explanation": "Explains the coloured days (practised)."
+  },
+  {
+   "name": "ONGELDIG",
+   "line": 14,
+   "value_type": "Constant",
+   "value_preview": "'✘ Dat is geen geldige datum.'",
+   "explanation": "Message for an impossible date."
+  },
+  {
+   "name": "LEEG",
+   "line": 15,
+   "value_type": "Constant",
+   "value_preview": "'✘ Typ een datum of kies een dag.'",
+   "explanation": "Message for Enter on an empty field."
+  },
+  {
+   "name": "KOLOM",
+   "line": 16,
+   "value_type": "Constant",
+   "value_preview": "4",
+   "explanation": "Columns per day in the calendar (4, as in rapporten.kalender_regels)."
+  },
+  {
+   "name": "DAGEN_KOP",
+   "line": 129,
+   "value_type": "Call",
+   "value_preview": "''.join((f'{d:>2}'.ljust(KOLOM) for d in DAGEN)).rstrip()",
+   "explanation": "The weekday header of the calendar, aligned with KOLOM."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "DatumVeld",
+   "qualname": "DatumVeld",
+   "lines": [19, 126],
+   "bases": [],
+   "decorators": [],
+   "docstring": "De cijfers in het vak en de maand van de kalender. `gekozen` = de dag in het vak (alleen als het vak een geldige datum is); `maand` = (jaar, maand) die de kalender toont.",
+   "explanation": "The date field and its calendar: `cijfers` (up to 8 typed digits), `maand` (year, month shown), `vandaag` (where the arrows start when nothing is chosen).",
+   "attributes": [
+    {"name": "vandaag", "line": 24, "scope": "instance", "value_preview": null},
+    {"name": "cijfers", "line": 25, "scope": "instance", "value_preview": null},
+    {"name": "maand", "line": 26, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/terminal/schermen/datumkeuze.py::kies_datum", "lines": [16]},
+    {
+     "caller": "tests/test_datumveld.py::TestKalender.test_begint_bij_vandaag_of_de_begindatum",
+     "lines": [61, 63]
+    },
+    {"caller": "tests/test_datumveld.py::TestKalender.test_bladeren_een_dag_gaat_mee", "lines": [76, 81]},
+    {"caller": "tests/test_datumveld.py::TestKalender.test_grenzen_van_de_kalender", "lines": [94, 98]},
+    {"caller": "tests/test_datumveld.py::TestKalender.test_klik_op_een_dag", "lines": [88]},
+    {
+     "caller": "tests/test_datumveld.py::TestKalender.test_pijltjes_vanaf_vandaag_en_over_de_grens",
+     "lines": [67]
+    },
+    {"caller": "tests/test_datumveld.py::TestKalender.test_plekken_en_kop", "lines": [106]},
+    {"caller": "tests/test_datumveld.py::TestVak.veld", "lines": [13]}
+   ],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "DatumVeld.__init__",
+     "kind": "method",
+     "lines": [23, 28],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vandaag", "kind": "positional", "default": null, "annotation": null},
+      {"name": "begin", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Starts empty on today's month, or on the begin date (filled in) when given.",
+     "calls": [
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld.kies", "lines": [28]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/schermen/datumkeuze.py::kies_datum", "lines": [16]},
+      {
+       "caller": "tests/test_datumveld.py::TestKalender.test_begint_bij_vandaag_of_de_begindatum",
+       "lines": [61, 63]
+      },
+      {"caller": "tests/test_datumveld.py::TestKalender.test_bladeren_een_dag_gaat_mee", "lines": [76, 81]},
+      {"caller": "tests/test_datumveld.py::TestKalender.test_grenzen_van_de_kalender", "lines": [94, 98]},
+      {"caller": "tests/test_datumveld.py::TestKalender.test_klik_op_een_dag", "lines": [88]},
+      {
+       "caller": "tests/test_datumveld.py::TestKalender.test_pijltjes_vanaf_vandaag_en_over_de_grens",
+       "lines": [67]
+      },
+      {"caller": "tests/test_datumveld.py::TestKalender.test_plekken_en_kop", "lines": [106]},
+      {"caller": "tests/test_datumveld.py::TestVak.veld", "lines": [13]}
+     ]
+    },
+    {
+     "name": "tekst",
+     "qualname": "DatumVeld.tekst",
+     "kind": "method",
+     "lines": [31, 40],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het vak zoals het kind (de ouder) het ziet: de getypte cijfers in het patroon, bv. '01/10/....'.",
+     "explanation": "The field as shown: the typed digits filled into the pattern, the rest stays '.' and '/'.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "cursor",
+     "qualname": "DatumVeld.cursor",
+     "kind": "method",
+     "lines": [42, 47],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De plaats van de cursor in het vak (de / worden overgeslagen); achter het laatste cijfer als het vol is.",
+     "explanation": "Column of the cursor in the field, skipping the slashes; after the last digit when full.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["enumerate", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "typ",
+     "qualname": "DatumVeld.typ",
+     "kind": "method",
+     "lines": [49, 60],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "teken", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een getypt teken: alleen een cijfer telt. Is het vak al vol, dan begint een cijfer een nieuwe datum (na een onmogelijke datum hoeft niemand 8 keer Backspace te drukken). Een volledige geldige datum zet de kalender erop.",
+     "explanation": "Accepts one digit (anything else returns False). A digit on a full field starts a new date. A complete valid date moves the calendar to its month.",
+     "calls": [
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld.datum", "lines": [57]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "terug",
+     "qualname": "DatumVeld.terug",
+     "kind": "method",
+     "lines": [62, 64],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Backspace: het laatste cijfer weg.",
+     "explanation": "Backspace: removes the last digit.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "datum",
+     "qualname": "DatumVeld.datum",
+     "kind": "method",
+     "lines": [66, 74],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De datum in het vak, of None (onvolledig of onmogelijk, bv. 31/02/2026).",
+     "explanation": "The date in the field, or None when incomplete or impossible.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["datetime.date", "int", "len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/datumveld.py::DatumVeld.fout", "lines": [78]},
+      {"caller": "leeravontuur/kern/datumveld.py::DatumVeld.gekozen", "lines": [85]},
+      {"caller": "leeravontuur/kern/datumveld.py::DatumVeld.typ", "lines": [57]}
+     ]
+    },
+    {
+     "name": "fout",
+     "qualname": "DatumVeld.fout",
+     "kind": "method",
+     "lines": [76, 80],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Wat Enter zegt als er (nog) geen datum is: None als het vak een geldige datum is.",
+     "explanation": "The message for Enter without a valid date: 'type a date' when empty, 'not a valid date' otherwise; None when valid.",
+     "calls": [
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld.datum", "lines": [78]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "gekozen",
+     "qualname": "DatumVeld.gekozen",
+     "kind": "property",
+     "lines": [84, 85],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "Property: the chosen day (the field's date) or None.",
+     "calls": [
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld.datum", "lines": [85]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kies",
+     "qualname": "DatumVeld.kies",
+     "kind": "method",
+     "lines": [87, 92],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "d", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een dag kiezen (pijltje, klik, de begindatum): het vak krijgt die datum, de kalender die maand.",
+     "explanation": "Puts a date in the field and shows its month; ignored outside years 1..9999.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".strftime"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/datumveld.py::DatumVeld.__init__", "lines": [28]},
+      {"caller": "leeravontuur/kern/datumveld.py::DatumVeld.blader", "lines": [113]},
+      {"caller": "leeravontuur/kern/datumveld.py::DatumVeld.kies_dag", "lines": [117]},
+      {"caller": "leeravontuur/kern/datumveld.py::DatumVeld.schuif", "lines": [98]}
+     ]
+    },
+    {
+     "name": "schuif",
+     "qualname": "DatumVeld.schuif",
+     "kind": "method",
+     "lines": [94, 100],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "dagen", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "←→ (1 dag) en ↑↓ (7 dagen) vanaf de gekozen dag, of vanaf vandaag als er nog geen dag gekozen is.",
+     "explanation": "Arrows: moves the chosen day by ±1 or ±7 days, starting from today (or the 1st of the shown month) when nothing is chosen; overflow at the year limits is ignored.",
+     "calls": [
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld._in_maand", "lines": [96]},
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld.kies", "lines": [98]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "blader",
+     "qualname": "DatumVeld.blader",
+     "kind": "method",
+     "lines": [102, 113],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "maanden", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "PgUp/PgDn: een maand terug of verder. Een gekozen dag gaat mee (31 januari → 28 of 29 februari).",
+     "explanation": "PgUp/PgDn: one month back or forward; a chosen day moves along, clipped to the month length (31 January → 28/29 February).",
+     "calls": [
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld.kies", "lines": [113]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["calendar.monthrange", "datetime.date", "min"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kies_dag",
+     "qualname": "DatumVeld.kies_dag",
+     "kind": "method",
+     "lines": [115, 117],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "dag", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een klik op een dag van de getoonde maand.",
+     "explanation": "A click on a day number of the shown month.",
+     "calls": [
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld.kies", "lines": [117]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["datetime.date"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kop",
+     "qualname": "DatumVeld.kop",
+     "kind": "method",
+     "lines": [119, 122],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Boven de kalender: de maand en het jaar, bv. 'December 2026'.",
+     "explanation": "The calendar heading, e.g. 'December 2026'.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_in_maand",
+     "qualname": "DatumVeld._in_maand",
+     "kind": "method",
+     "lines": [124, 126],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "d", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Vandaag, of de eerste dag van de getoonde maand als die een andere maand is.",
+     "explanation": "Today when it is in the shown month, else the 1st of the shown month.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["datetime.date"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/datumveld.py::DatumVeld.schuif", "lines": [96]}
+     ]
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "kalender_plekken",
+   "qualname": "kalender_plekken",
+   "kind": "function",
+   "lines": [132, 139],
+   "params": [
+    {"name": "jaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "maand", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Waar elke dag in de kalender staat: {dag: (week, kolom)}; week 0 = de eerste week, kolom vanaf 0 (maandag).",
+   "explanation": "Where each day of a month sits in the calendar: {day: (week row, column)}, weeks starting on Monday, KOLOM columns per day.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".monthdayscalendar", "calendar.Calendar", "enumerate"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/datumkeuze.py::teken", "lines": [58]},
+    {"caller": "tests/test_datumveld.py::TestKalender.test_plekken_en_kop", "lines": [104]}
+   ]
+  }
+ ]
+}

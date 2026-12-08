@@ -1,0 +1,478 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_datumveld.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 111,
+ "source_sha256": "bcb413184326e33a29d6029ec7ba4e5f5de6cdc1a745c46eb10a3ecaeede412d",
+ "purpose": "Tests for the date field and calendar of kern/datumveld.py (0.45.0, #105), without a screen.",
+ "details": "TestVak covers the field (pattern and cursor, digits only, a full field restarting, Backspace, valid and impossible dates and their messages); TestKalender covers the calendar (start month, arrows across month and year borders, PgUp/PgDn with the day clipped, clicking a day, the year limits 1 and 9999, day positions and the heading).",
+ "module_docstring": "Een datum kiezen (0.45.0, #105): het vak met het patroon ../../.... en de kalender (kern/datumveld.py).",
+ "imports": [
+  {"module": "unittest", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "datetime", "names": ["date"], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["datumveld"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/datumveld.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["datetime.date", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "VANDAAG",
+   "line": 8,
+   "value_type": "Call",
+   "value_preview": "date(2026, 12, 8)",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestVak",
+   "qualname": "TestVak",
+   "lines": [11, 56],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The ../../.... field.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "veld",
+     "qualname": "TestVak.veld",
+     "kind": "method",
+     "lines": [12, 16],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "cijfers", "kind": "positional", "default": "''", "annotation": null},
+      {"name": "begin", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper: a DatumVeld on 8/12/2026 with the given digits typed.",
+     "calls": [
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld.__init__", "lines": [13]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "v.typ",
+       "lines": [15],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.typ"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_datumveld.py::TestVak.test_alleen_cijfers_en_een_vol_vak_begint_opnieuw",
+       "lines": [27]
+      },
+      {"caller": "tests/test_datumveld.py::TestVak.test_backspace", "lines": [35]},
+      {"caller": "tests/test_datumveld.py::TestVak.test_datum_en_fout", "lines": [43, 44, 46, 47, 48, 49, 50]},
+      {"caller": "tests/test_datumveld.py::TestVak.test_een_volledige_datum_zet_de_kalender", "lines": [53]},
+      {"caller": "tests/test_datumveld.py::TestVak.test_patroon_en_cursor", "lines": [19, 21, 23]}
+     ]
+    },
+    {
+     "name": "test_patroon_en_cursor",
+     "qualname": "TestVak.test_patroon_en_cursor",
+     "kind": "method",
+     "lines": [18, 24],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The pattern fills in and the cursor skips the slashes.",
+     "calls": [
+      {"target": "tests/test_datumveld.py::TestVak.veld", "lines": [19, 21, 23]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "v.cursor",
+       "lines": [20, 22, 24],
+       "candidates": [
+        "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
+        "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
+        "leeravontuur/terminal/scherm.py::Scherm.cursor"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "v.tekst", "lines": [20, 22, 24], "candidates": [], "candidates_count": 7}
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_alleen_cijfers_en_een_vol_vak_begint_opnieuw",
+     "qualname": "TestVak.test_alleen_cijfers_en_een_vol_vak_begint_opnieuw",
+     "kind": "method",
+     "lines": [26, 32],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Anything but a digit (None, letters, '²') is refused; a digit on a full field starts again.",
+     "calls": [
+      {"target": "tests/test_datumveld.py::TestVak.veld", "lines": [27]}
+     ],
+     "unresolved_calls": [
+      {"expr": "v.tekst", "lines": [28, 32], "candidates": [], "candidates_count": 7},
+      {
+       "expr": "v.typ",
+       "lines": [29, 30, 31],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.typ"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_backspace",
+     "qualname": "TestVak.test_backspace",
+     "kind": "method",
+     "lines": [34, 40],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Backspace removes the last digit, down to the empty pattern.",
+     "calls": [
+      {"target": "tests/test_datumveld.py::TestVak.veld", "lines": [35]}
+     ],
+     "unresolved_calls": [
+      {"expr": "v.tekst", "lines": [37, 40], "candidates": [], "candidates_count": 7},
+      {
+       "expr": "v.terug",
+       "lines": [36, 39],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.terug"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_datum_en_fout",
+     "qualname": "TestVak.test_datum_en_fout",
+     "kind": "method",
+     "lines": [42, 50],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A valid date, an impossible date (31/02) and an empty field give the right date or message.",
+     "calls": [
+      {"target": "tests/test_datumveld.py::TestVak.veld", "lines": [43, 44, 46, 47, 48, 49, 50]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.veld('0110').fout",
+       "lines": [49],
+       "candidates": [
+        "leeravontuur/kern/datumveld.py::DatumVeld.fout",
+        "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.fout"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.veld('01102026').datum",
+       "lines": [43],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.datum"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.veld('01102026').fout",
+       "lines": [50],
+       "candidates": [
+        "leeravontuur/kern/datumveld.py::DatumVeld.fout",
+        "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.fout"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.veld('29022028').datum",
+       "lines": [44],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.datum"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.veld().fout",
+       "lines": [48],
+       "candidates": [
+        "leeravontuur/kern/datumveld.py::DatumVeld.fout",
+        "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.fout"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.veld(cijfers).datum",
+       "lines": [46],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.datum"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.veld(cijfers).fout",
+       "lines": [47],
+       "candidates": [
+        "leeravontuur/kern/datumveld.py::DatumVeld.fout",
+        "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.fout"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIsNone", "datetime.date"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_volledige_datum_zet_de_kalender",
+     "qualname": "TestVak.test_een_volledige_datum_zet_de_kalender",
+     "kind": "method",
+     "lines": [52, 56],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Typing a full date moves the calendar to that month.",
+     "calls": [
+      {"target": "tests/test_datumveld.py::TestVak.veld", "lines": [53]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "v.typ",
+       "lines": [55],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.typ"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestKalender",
+   "qualname": "TestKalender",
+   "lines": [59, 107],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The month calendar.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_begint_bij_vandaag_of_de_begindatum",
+     "qualname": "TestKalender.test_begint_bij_vandaag_of_de_begindatum",
+     "kind": "method",
+     "lines": [60, 64],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Starts on today's month, or filled in with the begin date.",
+     "calls": [
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld.__init__", "lines": [61, 63]}
+     ],
+     "unresolved_calls": [
+      {"expr": "v.tekst", "lines": [64], "candidates": [], "candidates_count": 7}
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_pijltjes_vanaf_vandaag_en_over_de_grens",
+     "qualname": "TestKalender.test_pijltjes_vanaf_vandaag_en_over_de_grens",
+     "kind": "method",
+     "lines": [66, 73],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Arrows start at today and cross month and year borders.",
+     "calls": [
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld.__init__", "lines": [67]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "v.schuif",
+       "lines": [68, 70, 72],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.schuif"],
+       "candidates_count": 1
+      },
+      {"expr": "v.tekst", "lines": [71], "candidates": [], "candidates_count": 7}
+     ],
+     "external_calls": [".assertEqual", "datetime.date"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_bladeren_een_dag_gaat_mee",
+     "qualname": "TestKalender.test_bladeren_een_dag_gaat_mee",
+     "kind": "method",
+     "lines": [75, 85],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "PgUp/PgDn move the month and carry the day (31 January → 28 February).",
+     "calls": [
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld.__init__", "lines": [76, 81]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "v.blader",
+       "lines": [77, 79, 82],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.blader"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "v.schuif",
+       "lines": [84],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.schuif"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "datetime.date"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_klik_op_een_dag",
+     "qualname": "TestKalender.test_klik_op_een_dag",
+     "kind": "method",
+     "lines": [87, 91],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A click on a day chooses it.",
+     "calls": [
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld.__init__", "lines": [88]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "v.blader",
+       "lines": [89],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.blader"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "v.kies_dag",
+       "lines": [90],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.kies_dag"],
+       "candidates_count": 1
+      },
+      {"expr": "v.tekst", "lines": [91], "candidates": [], "candidates_count": 7}
+     ],
+     "external_calls": [".assertEqual", "datetime.date"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_grenzen_van_de_kalender",
+     "qualname": "TestKalender.test_grenzen_van_de_kalender",
+     "kind": "method",
+     "lines": [93, 101],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Nothing breaks at the years 1 and 9999.",
+     "calls": [
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld.__init__", "lines": [94, 98]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "v.blader",
+       "lines": [96, 100],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.blader"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "v.schuif",
+       "lines": [95, 99],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.schuif"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "datetime.date"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_plekken_en_kop",
+     "qualname": "TestKalender.test_plekken_en_kop",
+     "kind": "method",
+     "lines": [103, 107],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Day positions start on Monday; the heading names month and year.",
+     "calls": [
+      {"target": "leeravontuur/kern/datumveld.py::DatumVeld.__init__", "lines": [106]},
+      {"target": "leeravontuur/kern/datumveld.py::kalender_plekken", "lines": [104]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "DV.DatumVeld(VANDAAG).kop",
+       "lines": [106],
+       "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.kop"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

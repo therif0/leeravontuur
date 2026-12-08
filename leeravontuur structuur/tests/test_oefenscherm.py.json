@@ -3,8 +3,8 @@
  "path": "tests/test_oefenscherm.py",
  "kind": "test",
  "layer": "tests",
- "lines": 785,
- "source_sha256": "9b4a019b1c7bd18af5dae6a67a015c1bed3181ef2cc8b71ac29ce1a6cc082aa5",
+ "lines": 799,
+ "source_sha256": "330932739f707552f5797ac30e0f15e5426b46ccc80b24720ae6afd895a133eb",
  "purpose": "Tests for the panel screens (schermen 1.0): every exercise in panels, phase by phase, stored the same as the old screens did.",
  "details": "Formerly test_beta.py. Many tests play keys on a NepScherm at 80×24 and 120×40 and check that nothing crosses a panel border, that hints and stories are complete, and that stored answers match tests/vast/bewaard_vroeger.json (recorded from the old screens in 0.39.0). Helpers from tests/hulp.py.",
  "module_docstring": "De nieuwe schermen (schermen 1.0, werk/afgewerkt/schermen.md): de oefeningen in vakken (sinds 0.39.0 altijd). Fase 2: Cijferen (rooster en staartdeling). Fase 3: de vragen met een gewoon antwoordvak (Getallen, Hoofdrekenen, Breuken en proc…",
@@ -263,6 +263,14 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern",
+   "names": ["werkwijze"],
+   "alias": null,
+   "line": 644,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.terminal",
    "names": ["indeling"],
    "alias": null,
@@ -271,10 +279,34 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.terminal.tekst",
+   "names": ["hint_regels"],
+   "alias": null,
+   "line": 646,
+   "resolves_to": ["leeravontuur/terminal/tekst.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.terminal.vraagstukvakken",
    "names": ["VRAAG_B"],
    "alias": null,
-   "line": 646,
+   "line": 647,
+   "resolves_to": ["leeravontuur/terminal/vraagstukvakken.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["indeling"],
+   "alias": null,
+   "line": 659,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.vraagstukvakken",
+   "names": ["VRAAG_B"],
+   "alias": null,
+   "line": 660,
    "resolves_to": ["leeravontuur/terminal/vraagstukvakken.py"],
    "internal": true
   },
@@ -282,7 +314,7 @@
    "module": "leeravontuur.kern",
    "names": ["reeks"],
    "alias": null,
-   "line": 727,
+   "line": 741,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/reeks.py"],
    "internal": true
   },
@@ -290,7 +322,7 @@
    "module": "leeravontuur.terminal",
    "names": ["indeling"],
    "alias": null,
-   "line": 740,
+   "line": 754,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
    "internal": true
   },
@@ -298,7 +330,7 @@
    "module": "types",
    "names": ["SimpleNamespace"],
    "alias": null,
-   "line": 772,
+   "line": 786,
    "resolves_to": [],
    "internal": false
   },
@@ -306,7 +338,7 @@
    "module": "leeravontuur.terminal",
    "names": ["indeling"],
    "alias": null,
-   "line": 773,
+   "line": 787,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
    "internal": true
   },
@@ -314,7 +346,7 @@
    "module": "leeravontuur.terminal",
    "names": ["indeling"],
    "alias": null,
-   "line": 782,
+   "line": 796,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
    "internal": true
   }
@@ -1709,7 +1741,7 @@
   {
    "name": "TestVraagstuk",
    "qualname": "TestVraagstuk",
-   "lines": [560, 677],
+   "lines": [560, 691],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "Fase 5a: Oplossen in vakken (terminal/vraagstukvakken.py): Vraag, Klad, Tip, Spiekbrief, Maatje en Stappen.",
@@ -1762,7 +1794,7 @@
       },
       {
        "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_past_op_elke_grootte_in_elk_leerjaar",
-       "lines": [660]
+       "lines": [674]
       },
       {"caller": "tests/test_oefenscherm.py::TestVraagstuk.test_vakken_stappen_en_klikken", "lines": [593]},
       {
@@ -1950,10 +1982,31 @@
      "called_by": []
     },
     {
+     "name": "test_elke_hint_past_helemaal",
+     "qualname": "TestVraagstuk.test_elke_hint_past_helemaal",
+     "kind": "method",
+     "lines": [641, 653],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "0.45.1: elke hint van Oplossen (kern/werkwijze.VRAAGSTUK_HINTS, met \"↑↓ = andere stap\" of \"↑ = Reken\") past in HINT_KLEIN_MAX regels, ook in het smalste vak Vraag (80×24): er valt niets weg.",
+     "explanation": "0.45.1: every Oplossen hint (each key of VRAAGSTUK_HINTS, with its ↑↓ or ↑ addition) fits completely in Vraag at 80×24 and 120×40.",
+     "calls": [
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [648]},
+      {"target": "leeravontuur/terminal/tekst.py::hint_regels", "lines": [653]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertLessEqual", ".subTest", "len", "min"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_past_op_elke_grootte_in_elk_leerjaar",
      "qualname": "TestVraagstuk.test_past_op_elke_grootte_in_elk_leerjaar",
      "kind": "method",
-     "lines": [641, 677],
+     "lines": [655, 691],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1962,15 +2015,15 @@
      "docstring": "Elk vraagstuk (elke structuur, het langste verhaal van 3) in elk leerjaar, in elke stap en na het nakijken: geen tekst over een rand van een vak (de randen van Vraag, het klad en de rechterkolom blijven heel), het hele verhaal staat er (to…",
      "explanation": "Every structure in every school year fits at every size and step.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [662]},
-      {"target": "tests/test_oefenscherm.py::TestVraagstuk.speel_vs", "lines": [660]},
-      {"target": "tests/test_oefenscherm.py::fout_getal", "lines": [653]},
-      {"target": "tests/test_oefenscherm.py::vraagstukken", "lines": [650]}
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [676]},
+      {"target": "tests/test_oefenscherm.py::TestVraagstuk.speel_vs", "lines": [674]},
+      {"target": "tests/test_oefenscherm.py::fout_getal", "lines": [667]},
+      {"target": "tests/test_oefenscherm.py::vraagstukken", "lines": [664]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.opslag.antwoorden",
-       "lines": [661],
+       "lines": [675],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2000,7 +2053,7 @@
   {
    "name": "TestSpeurneusSchatten",
    "qualname": "TestSpeurneusSchatten",
-   "lines": [680, 764],
+   "lines": [694, 778],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "Fase 5b: de Speurneus (met Stappen: Welke regel? Waarom fout?) en Schatten en controleren (zonder Stappen) in vakken: het verhaal en de keuzes in Vraag, de tip in Tip, de spiekbrief, het maatje.",
@@ -2012,7 +2065,7 @@
      "name": "vragen",
      "qualname": "TestSpeurneusSchatten.vragen",
      "kind": "method",
-     "lines": [684, 686],
+     "lines": [698, 700],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "oid", "kind": "positional", "default": null, "annotation": null},
@@ -2027,7 +2080,7 @@
      "unresolved_calls": [
       {
        "expr": "o.maak",
-       "lines": [686],
+       "lines": [700],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -2038,14 +2091,14 @@
      "external_calls": ["random.Random", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [689]}
+      {"caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [703]}
      ]
     },
     {
      "name": "speel_vast",
      "qualname": "TestSpeurneusSchatten.speel_vast",
      "kind": "method",
-     "lines": [688, 692],
+     "lines": [702, 706],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "oid", "kind": "positional", "default": null, "annotation": null},
@@ -2059,12 +2112,12 @@
      "docstring": "",
      "explanation": "Plays fixed questions.",
      "calls": [
-      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.vragen", "lines": [689]}
+      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.vragen", "lines": [703]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [691],
+       "lines": [705],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -2077,23 +2130,23 @@
      "called_by": [
       {
        "caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.test_bewaard_zoals_op_het_gewone_scherm",
-       "lines": [703]
+       "lines": [717]
       },
       {
        "caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.test_examen_niets_verklappen",
-       "lines": [730]
+       "lines": [744]
       },
       {
        "caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.test_past_op_elke_grootte_in_elk_leerjaar",
-       "lines": [750]
+       "lines": [764]
       },
       {
        "caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.test_schatten_zonder_stappen_de_tip_in_tip",
-       "lines": [719]
+       "lines": [733]
       },
       {
        "caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.test_speurneus_stappen_en_klikken",
-       "lines": [710, 715]
+       "lines": [724, 729]
       }
      ]
     },
@@ -2101,7 +2154,7 @@
      "name": "test_bewaard_zoals_op_het_gewone_scherm",
      "qualname": "TestSpeurneusSchatten.test_bewaard_zoals_op_het_gewone_scherm",
      "kind": "method",
-     "lines": [694, 707],
+     "lines": [708, 721],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2110,13 +2163,13 @@
      "docstring": "",
      "explanation": "Stored as on the old screens.",
      "calls": [
-      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [703]},
-      {"target": "tests/test_oefenscherm.py::zoals_vroeger", "lines": [707]}
+      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [717]},
+      {"target": "tests/test_oefenscherm.py::zoals_vroeger", "lines": [721]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.opslag.antwoorden",
-       "lines": [704],
+       "lines": [718],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2132,7 +2185,7 @@
      "name": "test_speurneus_stappen_en_klikken",
      "qualname": "TestSpeurneusSchatten.test_speurneus_stappen_en_klikken",
      "kind": "method",
-     "lines": [709, 716],
+     "lines": [723, 730],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2141,7 +2194,7 @@
      "docstring": "",
      "explanation": "Speurneus steps and clicking.",
      "calls": [
-      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [710, 715]}
+      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [724, 729]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", "next", "reversed"],
@@ -2152,7 +2205,7 @@
      "name": "test_schatten_zonder_stappen_de_tip_in_tip",
      "qualname": "TestSpeurneusSchatten.test_schatten_zonder_stappen_de_tip_in_tip",
      "kind": "method",
-     "lines": [718, 724],
+     "lines": [732, 738],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2161,7 +2214,7 @@
      "docstring": "",
      "explanation": "Schatten without steps, the tip in Tip.",
      "calls": [
-      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [719]}
+      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [733]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertNotIn", "next", "reversed"],
@@ -2172,7 +2225,7 @@
      "name": "test_examen_niets_verklappen",
      "qualname": "TestSpeurneusSchatten.test_examen_niets_verklappen",
      "kind": "method",
-     "lines": [726, 735],
+     "lines": [740, 749],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2181,7 +2234,7 @@
      "docstring": "",
      "explanation": "Exam: nothing revealed.",
      "calls": [
-      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [730]}
+      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [744]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertNotIn", ".subTest", "next", "unittest.mock.patch.object"],
@@ -2192,7 +2245,7 @@
      "name": "test_past_op_elke_grootte_in_elk_leerjaar",
      "qualname": "TestSpeurneusSchatten.test_past_op_elke_grootte_in_elk_leerjaar",
      "kind": "method",
-     "lines": [737, 764],
+     "lines": [751, 778],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2201,13 +2254,13 @@
      "docstring": "Elke Speurneus en elke keuzevraag (12 per leerjaar): geen tekst over een rand, het hele verhaal staat er en Tip heeft minstens één rij; ook als de redenen er staan en na het nakijken.",
      "explanation": "Every Speurneus and choice question fits; the whole story is shown.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [752]},
-      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [750]}
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [766]},
+      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [764]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.opslag.antwoorden",
-       "lines": [751],
+       "lines": [765],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2237,7 +2290,7 @@
   {
    "name": "TestMaatjeBallon",
    "qualname": "TestMaatjeBallon",
-   "lines": [767, 785],
+   "lines": [781, 799],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "De ballon van het maatje staat er heel of niet: nooit afgebroken midden in een zin (een kort vak boven Stappen).",
@@ -2249,7 +2302,7 @@
      "name": "ballon",
      "qualname": "TestMaatjeBallon.ballon",
      "kind": "method",
-     "lines": [771, 779],
+     "lines": [785, 793],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "h", "kind": "positional", "default": null, "annotation": null},
@@ -2260,21 +2313,21 @@
      "docstring": "",
      "explanation": "Draws the buddy with a balloon at a height.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [778]},
-      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje", "lines": [778]}
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [792]},
+      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje", "lines": [792]}
      ],
      "unresolved_calls": [],
      "external_calls": ["types.SimpleNamespace", "unittest.mock.patch.object"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_oefenscherm.py::TestMaatjeBallon.test_heel_of_niet", "lines": [783, 784, 785]}
+      {"caller": "tests/test_oefenscherm.py::TestMaatjeBallon.test_heel_of_niet", "lines": [797, 798, 799]}
      ]
     },
     {
      "name": "test_heel_of_niet",
      "qualname": "TestMaatjeBallon.test_heel_of_niet",
      "kind": "method",
-     "lines": [781, 785],
+     "lines": [795, 799],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2283,7 +2336,7 @@
      "docstring": "",
      "explanation": "The balloon is whole or absent.",
      "calls": [
-      {"target": "tests/test_oefenscherm.py::TestMaatjeBallon.ballon", "lines": [783, 784, 785]}
+      {"target": "tests/test_oefenscherm.py::TestMaatjeBallon.ballon", "lines": [797, 798, 799]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -2323,7 +2376,7 @@
     },
     {
      "caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.test_bewaard_zoals_op_het_gewone_scherm",
-     "lines": [707]
+     "lines": [721]
     },
     {
      "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_bewaard_zoals_op_het_gewone_scherm",
@@ -2460,7 +2513,7 @@
     },
     {
      "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_past_op_elke_grootte_in_elk_leerjaar",
-     "lines": [650]
+     "lines": [664]
     },
     {"caller": "tests/test_oefenscherm.py::TestVraagstuk.test_vakken_stappen_en_klikken", "lines": [592]},
     {
@@ -2513,7 +2566,7 @@
     },
     {
      "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_past_op_elke_grootte_in_elk_leerjaar",
-     "lines": [653]
+     "lines": [667]
     }
    ]
   }

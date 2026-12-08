@@ -1,0 +1,155 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/schermmaat.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 43,
+ "source_sha256": "eaa49c23b04ec219601a3e2d6b548ac54e7c6d98041ae6e18613cd070eefe0c4",
+ "purpose": "The window sizes in one place: the smallest (80×24) and the best (120×40), and the texts of the Venster screen shown at start-up below the best size.",
+ "details": "terminal/indeling.py takes MIN_B/MIN_H and GRENS_B/GRENS_H from MINIMUM and BESTE, so the limits exist once. App.venster_maat draws regels(); the kern decides the text and the role (bold, goed, dim) per line, the terminal only places them. MATEN holds what each size gives the child, as measured on all screen tests (8/12/2026); the text for 120×40 is the father's.",
+ "module_docstring": "De grootte van het venster (werk/afgewerkt/schermgrootte.md): de kleinste en de beste maat, en wat het scherm Venster bij het opstarten zegt als het venster kleiner is dan de beste maat. Teksten met een rol, geen kleur (de terminal tekent).",
+ "imports": [],
+ "imported_by": ["leeravontuur/terminal/app.py", "leeravontuur/terminal/indeling.py", "tests/test_schermen.py"],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "MINIMUM",
+   "line": 4,
+   "value_type": "Tuple",
+   "value_preview": "(80, 24)",
+   "explanation": "(80, 24): below this the screen says the window is too small."
+  },
+  {
+   "name": "BESTE",
+   "line": 5,
+   "value_type": "Tuple",
+   "value_preview": "(120, 40)",
+   "explanation": "(120, 40): the panels grow up to here; bigger changes nothing."
+  },
+  {
+   "name": "MATEN",
+   "line": 8,
+   "value_type": "Tuple",
+   "value_preview": "((80, 24, ('het kleinste: lange zinnen vallen soms weg,', 'het klad s…",
+   "explanation": "Per size (width, height, lines of text): what the child gets at that size."
+  },
+  {
+   "name": "TITEL",
+   "line": 15,
+   "value_type": "Constant",
+   "value_preview": "'Venster'",
+   "explanation": "The breadcrumb title 'Venster'."
+  },
+  {
+   "name": "UITLEG",
+   "line": 16,
+   "value_type": "Constant",
+   "value_preview": "'Sleep de rand van het venster groter, of zet het op volledig scherm.'",
+   "explanation": "The advice: drag the border or go full screen."
+  },
+  {
+   "name": "GOED",
+   "line": 17,
+   "value_type": "Constant",
+   "value_preview": "'✔ Zo is het goed!'",
+   "explanation": "Shown once the window reaches the best size."
+  },
+  {
+   "name": "VERDER",
+   "line": 18,
+   "value_type": "Tuple",
+   "value_preview": "('verder', 'toch verder', 'stoppen')",
+   "explanation": "The button texts of the Venster screen (Enter and Esc)."
+  },
+  {
+   "name": "TOCH_VERDER",
+   "line": 18,
+   "value_type": "Tuple",
+   "value_preview": "('verder', 'toch verder', 'stoppen')",
+   "explanation": ""
+  },
+  {
+   "name": "STOPPEN",
+   "line": 18,
+   "value_type": "Tuple",
+   "value_preview": "('verder', 'toch verder', 'stoppen')",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "past",
+   "qualname": "past",
+   "kind": "function",
+   "lines": [21, 23],
+   "params": [
+    {"name": "maat", "kind": "positional", "default": null, "annotation": null},
+    {"name": "breedte", "kind": "positional", "default": null, "annotation": null},
+    {"name": "hoogte", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Is het venster minstens zo groot (beide richtingen)?",
+   "explanation": "True when the window is at least that size in both directions.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/schermmaat.py::is_beste", "lines": [27]},
+    {"caller": "leeravontuur/kern/schermmaat.py::regels", "lines": [39]}
+   ]
+  },
+  {
+   "name": "is_beste",
+   "qualname": "is_beste",
+   "kind": "function",
+   "lines": [26, 27],
+   "params": [
+    {"name": "breedte", "kind": "positional", "default": null, "annotation": null},
+    {"name": "hoogte", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "True at 120×40 or bigger (then App.venster_maat shows nothing).",
+   "calls": [
+    {"target": "leeravontuur/kern/schermmaat.py::past", "lines": [27]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/schermmaat.py::regels", "lines": [32]},
+    {"caller": "leeravontuur/terminal/app.py::App.venster_maat", "lines": [200, 207]}
+   ]
+  },
+  {
+   "name": "regels",
+   "qualname": "regels",
+   "kind": "function",
+   "lines": [30, 43],
+   "params": [
+    {"name": "breedte", "kind": "positional", "default": null, "annotation": null},
+    {"name": "hoogte", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Wat het scherm Venster toont: [(tekst, rol)], van boven naar onder (een lege regel = (\"\", \"\")).",
+   "explanation": "The lines of the Venster screen as (text, role): the current size (and the best size when smaller), the advice or '✔ Zo is het goed!', an empty line, then per size in MATEN a ✔ or ✘ with its text (role goed or dim).",
+   "calls": [
+    {"target": "leeravontuur/kern/schermmaat.py::is_beste", "lines": [32]},
+    {"target": "leeravontuur/kern/schermmaat.py::past", "lines": [39]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["enumerate"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.venster_maat", "lines": [211]},
+    {"caller": "tests/test_schermen.py::TestVenster.test_past_in_80x24_en_ascii", "lines": [235]}
+   ]
+  }
+ ]
+}

@@ -70,7 +70,12 @@
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/schermen/ouder.py", "tests/test_rapporten.py", "tests/test_reeks.py"],
+ "imported_by": [
+  "leeravontuur/kern/datumveld.py",
+  "leeravontuur/terminal/schermen/ouder.py",
+  "tests/test_rapporten.py",
+  "tests/test_reeks.py"
+ ],
  "module_calls": [
   {
    "scope": "<class Rapport>",
@@ -141,8 +146,8 @@
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/rapporten.py::periodes", "lines": [52, 53, 54, 55, 56]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [668]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [304]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [658]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [307]},
     {"caller": "tests/test_rapporten.py::TestIndeling.setUp", "lines": [219]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_cijfers", "lines": [59]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_export", "lines": [100]},
@@ -286,7 +291,7 @@
    "external_calls": [".date", ".weekday", "datetime.timedelta"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [289]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [290]},
     {"caller": "tests/test_rapporten.py::TestDatums.test_periodes", "lines": [37, 41]},
     {"caller": "tests/test_reeks.py::TestFrisInHetRapport.test_status_per_vaardigheid", "lines": [64]}
    ]
@@ -311,7 +316,6 @@
    "external_calls": [".date", "datetime.date", "int", "re.fullmatch"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.vraag_datum", "lines": [314]},
     {"caller": "tests/test_rapporten.py::TestDatums.test_lees_datum", "lines": [29, 30, 31, 32, 33, 34]}
    ]
   },
@@ -363,8 +367,8 @@
    "external_calls": [".isoformat", "bool", "collections.Counter", "len", "list"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [668]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toon_rapport", "lines": [320]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [658]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toon_rapport", "lines": [310]},
     {"caller": "tests/test_rapporten.py::TestIndeling.setUp", "lines": [219]},
     {
      "caller": "tests/test_rapporten.py::TestIndeling.test_status_een_snelle_ronde_verandert_de_gewone_status_niet",
@@ -602,7 +606,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/rapporten.py::exporteer", "lines": [349]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toon_rapport", "lines": [326]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toon_rapport", "lines": [316]},
     {"caller": "tests/test_rapporten.py::TestIndeling.test_per_onderwerp_past_in_de_lezer", "lines": [265]},
     {
      "caller": "tests/test_rapporten.py::TestIndeling.test_snelrekenen_apart_onder_zijn_onderwerp",
@@ -723,7 +727,8 @@
    "external_calls": [".isoformat", "calendar.monthrange", "datetime.date", "int"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kalender", "lines": [351]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kalender", "lines": [341]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [299]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_kalender", "lines": [93]}
    ]
   },
@@ -746,7 +751,7 @@
    "external_calls": [".monthdayscalendar", "calendar.Calendar", "enumerate"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kalender", "lines": [355]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kalender", "lines": [345]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_kalender", "lines": [95]}
    ]
   },
@@ -794,8 +799,8 @@
    "external_calls": [".mkdir", ".write_text", ".writerow", "csv.writer", "open", "pathlib.Path", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer", "lines": [336]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [669]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer", "lines": [326]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [659]},
     {
      "caller": "tests/test_rapporten.py::TestIndeling.test_export_zelfde_kolommen_plus_vak_en_domein",
      "lines": [325]
@@ -838,7 +843,7 @@
    "external_calls": [".mkdir", ".write_text", "json.dumps", "pathlib.Path", "re.sub"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [670]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [660]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_export", "lines": [110]}
    ]
   },
@@ -942,7 +947,7 @@
    "external_calls": ["bool", "dict", "isinstance", "round"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden_van", "lines": [388]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden_van", "lines": [378]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_antwoorden_nieuwste_eerst", "lines": [163]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_in_de_herhaalbak", "lines": [179, 181]}
    ]
@@ -967,7 +972,7 @@
    "external_calls": ["len", "max"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden_van", "lines": [403]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden_van", "lines": [393]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_vraag_netjes_en_te_lang", "lines": [156, 160]}
    ]
   },
@@ -1026,7 +1031,7 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.punten", "lines": [480]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.punten", "lines": [470]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_punten_met_de_vraag", "lines": [173]}
    ]
   },
@@ -1085,8 +1090,8 @@
    "external_calls": ["any", "bool"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoord_details", "lines": [459]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.herhaal", "lines": [438]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoord_details", "lines": [449]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.herhaal", "lines": [428]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_in_de_herhaalbak", "lines": [180, 184]}
    ]
   },
@@ -1113,7 +1118,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.herhaal", "lines": [440]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.herhaal", "lines": [430]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_in_de_herhaalbak", "lines": [183]}
    ]
   }
