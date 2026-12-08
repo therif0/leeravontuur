@@ -1,4 +1,4 @@
-"""Een datum kiezen (werk/datum-invoer.md, #105): bovenaan het vak met het patroon ../../...., eronder de kalender van
+"""Een datum kiezen (werk/afgewerkt/datum-invoer.md, #105): bovenaan het vak met het patroon ../../...., eronder de kalender van
 een maand. Typen, pijltjes, PgUp/PgDn en een klik op een dag doen hetzelfde als in de kern (kern/datumveld.py)."""
 
 import curses

@@ -1,4 +1,4 @@
-"""Een datum kiezen (werk/datum-invoer.md, #105): een vak met het patroon ../../.... (alleen cijfers, de / staan er al)
+"""Een datum kiezen (werk/afgewerkt/datum-invoer.md, #105): een vak met het patroon ../../.... (alleen cijfers, de / staan er al)
 en een maandkalender eronder. Hier de logica en de teksten; de terminal tekent alleen (terminal/schermen/datumkeuze.py).
 Rekenen met datums gebeurt met de standaardbibliotheek (datetime, calendar)."""
 
