@@ -1059,8 +1059,7 @@ class TestMenuToetsen(unittest.TestCase):
         self.assertIn("[T] 60 s", voet[0])
         self.assertNotIn("[V]", voet[1])
         self.assertIn("[Enter] 20 sommen", voet[1])
-        x = voet[0].index("[V]") + 1
-        self.assertEqual(self.menu([("klik", 23, x)])[0], (0, "v"))
+        self.assertEqual(self.menu([("klik_op", ord("v"))])[0], (0, "v"))  # de knop [V] in de voetregel
 
     def test_langste_voetregel_past_met_esc(self):
         _, win = self.menu([])

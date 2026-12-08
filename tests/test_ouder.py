@@ -340,3 +340,29 @@ class TestStoppenOpSlot(OuderBasis):
     def beheer_slot(self, o, *toetsen):
         """Ouderdeel → Kinderen → het eerste kind, dan de gegeven toetsen."""
         return self.speel([OK, "3", *WW, OK, "3", "1", *toetsen, ESC, ESC, ESC, ESC, ESC], opslag=o)
+
+
+
+
+class TestWachtwoordEnDatum(OuderBasis):
+    """E3 (0.43.3): Ouderdeel › Wachtwoord wijzigen en een zelfgekozen periode (vraag_datum) lopen in een test."""
+
+    def test_wachtwoord_wijzigen(self):
+        o = self.met_wachtwoord(("Test", "5"))
+        # eerst een fout huidig wachtwoord: niets veranderd; dan het juiste en twee keer het nieuwe
+        scherm, _ = self.speel([OK, "3", *WW, OK, "5", "1", *"fout99", OK, OK,
+                                "1", *WW, OK, *"nieuw22", OK, *"nieuw22", OK, OK, ESC, ESC, ESC, ESC], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Dat was niet het huidige wachtwoord. Er is niets veranderd."))
+        self.assertTrue(self.ergens(scherm, "✔ Het nieuwe wachtwoord is bewaard."))
+        self.assertTrue(wachtwoord.controleer("nieuw22", o.ouder_wachtwoord()))
+        self.assertFalse(wachtwoord.controleer(WW, o.ouder_wachtwoord()))
+
+    def test_zelf_een_periode_kiezen(self):
+        o = self.met_wachtwoord(("Test", "5"))
+        # Rapporten › Test › Zelf kiezen: een foute datum, dan 01-10-2026 en leeg (= vandaag)
+        # ("/" kan het invoervak nu niet typen, zie de issue over vraag_datum)
+        scherm, _ = self.speel([OK, "3", *WW, OK, "1", "1", "6", *"32-13-2026", OK, *"01-10-2026", OK, OK,
+                                ESC, ESC, ESC, ESC, ESC, ESC], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Dat is geen geldige datum. Schrijf ze zo: 24/10/2026"))
+        self.assertTrue(self.ergens(scherm, "Periode: 01/10/2026 – "))
+        self.assertTrue(self.ergens(scherm, "(zelf gekozen)"))
