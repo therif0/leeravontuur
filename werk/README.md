@@ -40,11 +40,11 @@ bouwen, op hun gewone plaats.
 |---|---|
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
 | [breuken.md](breuken.md) | geparkeerd tot wiskunde v2 (wiskunde is niet meer bevroren sinds 7/12: de vader kiest wanneer) |
-| [issues.md](issues.md) | in aanbouw (7/12): de open GitHub-issues oplossen (#85–#88, #17, #19, #95) |
+| [issues.md](issues.md) | in aanbouw (7/12): de open GitHub-issues oplossen; alleen #95 blijft (wacht op de schets) |
 | [licentie.md](licentie.md) | in uitvoering (4/12: eigen licentie in 0.28.1; tijdslicenties en demo, uitgeschakeld) |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de vader) |
 | [rekentaal.md](rekentaal.md) | idee, in overleg (3/12: een oefenbundel als voorbeeld; wacht op de keuzes van de vader) |
-| [schermgrootte.md](schermgrootte.md) | klaar voor actie (8/12: een scherm Venster vóór het titelscherm onder 120×40; de meldingen van Oplossen in het vak Klad, #102) |
+| [structuur.md](structuur.md) | gebouwd (23/11), bijgewerkt voor 0.43.3 (8/12): de kaart van de code in `leeravontuur structuur/`; wacht op het nakijken door de vader |
 | [vaardigheidspunten.md](vaardigheidspunten.md) | idee (4/12: punten per vaardigheid zoals ELO, oefeningen passen zich aan; een grappige rang voor het kind, de echte punten voor de leerkracht) |
 
 ## Afgewerkt (`werk/afgewerkt/`)
@@ -58,3 +58,6 @@ bouwen, op hun gewone plaats.
 | [oude-schermen-weg.md](afgewerkt/oude-schermen-weg.md) | 0.38.0–0.40.0: de oude schermen weg, één Oefenaar |
 | [staartdeling.md](afgewerkt/staartdeling.md) | 0.42.0–0.43.0: de staartdeling per niveau (#17): Normaal in de deling, Moeilijk op papier |
 | [consistentie.md](afgewerkt/consistentie.md) | 0.43.1–0.43.3: één codepad, één stijl (de audit, E1–E3) |
+| [schermgrootte.md](afgewerkt/schermgrootte.md) | 0.44.0–0.44.1: het scherm Venster bij het opstarten; de meldingen van Oplossen in het vak Klad (#102) |
+| [datum-invoer.md](afgewerkt/datum-invoer.md) | 0.45.0: een datum kiezen in het ouderdeel, met een kalender (#105) |
+| [hint-vraagstukken.md](afgewerkt/hint-vraagstukken.md) | 0.45.1: de hint van Vraagstukken past helemaal, de teksten in de kern |
