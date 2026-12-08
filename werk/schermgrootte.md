@@ -1,0 +1,81 @@
+# Schermgrootte: bij het opstarten helpen om de beste grootte te kiezen
+
+**Status:** in overleg (8/12/2026). Er wordt niets gebouwd voor de vader "actie" zegt.
+
+## Waarom
+De vader testte Vraagstukken › Oplossen op 80×24: de melding ("! Dit kan ik niet lezen. Kijk je getallen en tekens
+na.") en de hint eten de plaats op in het vak Vraag, en een lange melding valt na 2 regels weg (issue #102). Op een
+groter venster gebeurt dat minder. De schermen groeien mee tot **120×40** (`GRENS_B, GRENS_H` in
+`terminal/indeling.py`); daarboven blijft het blok zo groot en staat het in het midden.
+
+## Gekozen (de vader, 8/12)
+- **Het minimum niet verhogen.** In de plaats: bij het opstarten een scherm **Venster** dat de grootte van nu toont
+  (live, terwijl je de rand sleept), met per maat wat dat betekent. **Alleen als het venster niet 120×40 (of groter)
+  is**; op 120×40 start het programma gewoon.
+- De tekst bij 120×40: **"Optimale grootte. Beste ervaring."**
+- Een hulpje om te meten tijdens het overleg: `venstermaat.py` (niet in de repo).
+
+## Gemeten (8/12, `main` 4c6fffc)
+Alle schermtests (375 tests, ±31 700 beelden) gespeeld op elke grootte. Geteld: hoe vaak een tekst afgekapt wordt
+(tekenbeurten, niet verschillende teksten) en waar het klad staat.
+
+| Waar valt tekst weg | 80×24 | 100×30 | 120×30 | 120×40 |
+|---|---|---|---|---|
+| Taal: de melding (`taalvakken`) | 33 | 0 | 0 | 0 |
+| Gewone vraag: melding en kop (`vraag_gewoon`) | 13 | 0 | 0 | 0 |
+| Vraagstukken: de melding (`vraagstukvakken`) | 22 | 16 | 16 | 16 |
+| Vraagstukken: de hint (`vraagstukvakken`) | 300 | 220 | 300 | 300 |
+| **Het klad onder de vraag** (geen kolom) | 2 183 beelden | 2 183 | 0 | 0 |
+
+Wat dat zegt:
+1. **Vanaf 100×30** valt bij Taal en bij een gewone vraag niets meer weg.
+2. **Vraagstukken kappen af op elke grootte, ook op 120×40:** het vak Vraag blijft daar even breed (de extra
+   breedte gaat naar het klad) en de grens van 2 regels staat vast. Dat is #102, niet de grootte. Zolang #102 niet
+   opgelost is, klopt "Beste ervaring" bij Vraagstukken niet helemaal.
+3. **Vanaf 120 breed** staat het klad altijd als kolom naast de vraag.
+
+## Schets (het scherm Venster moet zelf in 80×24 passen)
+```
+ Leeravontuur › Venster
+
+    Je venster is nu 100 × 30.  Het best is 120 × 40.
+    Sleep de rand van het venster groter, of zet het venster op volledig scherm.
+
+    ✔ 80 × 24    het kleinste: lange zinnen vallen soms weg,
+                 het klad staat onder de vraag
+    ✔ 100 × 30   beter: alleen bij Vraagstukken valt soms nog tekst weg
+    ✘ 120 × 30   het klad staat altijd naast de vraag
+    ✘ 120 × 40   Optimale grootte. Beste ervaring.
+
+ [Enter] toch verder  [Esc] stoppen
+```
+De teksten (behalve die van 120×40) zijn een voorstel; de vader beslist. Kleiner dan 80×24: zoals nu het scherm
+"Het venster is te klein".
+
+## Vragen voor de vader (met aanbeveling)
+1. **Wanneer?** Alleen bij het opstarten (aanbeveling). Tijdens het oefenen passen de vakken zich al aan als het
+   venster van grootte verandert.
+2. **Wordt het 120×40 terwijl het scherm openstaat?** Dan "✔ Zo is het goed!" en Enter = verder (aanbeveling), niet
+   vanzelf verder: het kind ziet dat het gelukt is.
+3. **Een computer die geen 120×40 haalt** (een kleine laptop) ziet het scherm bij elke start. Aanbeveling: een toets
+   "N = niet meer tonen op deze computer", bewaard bij de algemene instellingen (via `kern/opslag.py`, geen migratie).
+4. **#102 eerst of samen?** Aanbeveling: samen, zodat "Beste ervaring" ook bij Vraagstukken klopt (keuze 1 van #102:
+   de melding krijgt de rijen die er zijn, tot 4).
+5. **Op welk scherm?** Aanbeveling: meteen na het titelscherm, voor "Wie ben jij?" (één keer per start, ook voor de
+   ouder).
+
+## Inventaris (wat er verandert)
+- [ ] Een nieuw scherm Venster in de terminal; de teksten en de maten uit de kern (welke maat wat betekent), zoals
+      de andere teksten voor het kind (`kern/werkwijze.py` of een eigen bestand).
+- [ ] `MIN_B, MIN_H` staat twee keer (`terminal/indeling.py`, `terminal/scherm.py`) → één plaats, met de beste maat
+      (`GRENS_B, GRENS_H`) erbij.
+- [ ] De klik: Enter en Esc (en N) krijgen een klikzone zoals elke knop.
+- [ ] Tests: het scherm verschijnt alleen onder 120×40, verdwijnt op 120×40, Enter gaat verder, Esc stopt, N
+      onthoudt; op 80×24 past alles. De bestaande schermtests (op 80×24) mogen het scherm niet zien → een
+      startargument of instelling om het over te slaan in tests.
+- [ ] Documenten: `docs/architectuur.md`, `docs/testlijst.md`, de handleiding (in `NOG_TE_BESCHRIJVEN` of
+      `problemen-oplossen.md`).
+
+## Fasen (na de keuzes en "actie")
+- **V1 · 0.44.0 — Het scherm Venster.** Met tests, tmux op 80×24, 100×30 en 120×40.
+- **V2 · 0.44.1 — #102** (als de vader het kiest): de melding en de hint bij Vraagstukken en Taal helemaal in beeld.
