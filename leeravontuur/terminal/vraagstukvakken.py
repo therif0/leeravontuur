@@ -12,23 +12,22 @@ spiekbrief; rechts het maatje, bij de Speurneus met Stappen (Welke regel? Waarom
 Het object zelf (terminal/vraagstuk.py; VraagstukInvoer met vakken = True) doet de toetsen, de tips en het nakijken;
 het bewaren gebeurt zoals bij de andere invoer-objecten (OefenScherm._stel_rooster)."""
 
-import curses
 import random
 import re
+from types import SimpleNamespace
 
 from . import indeling as I
 from . import vak
 from . import werkwoord as WW
 from . import zinsdelen as ZD
-from ..kern import avatar as A
 from ..kern import verhaal as V
 from ..kern.wiskunde import vraagstukken as VS
 from .indeling import Rechthoek
 from .kladblad import kort
-from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB
+from .scherm import HULP, TAB
 from .tekst import hint_regels, regels
 from .vraagstuk import CONTROLE, INVOER, LEES, PLAN, REKEN, VraagstukInvoer
-from .werkwijze import KORT_HULP, LOF, vraagtekst
+from .werkwijze import KORT_HULP, LOF
 
 VRAAG_B = VS.BREEDTE + 2 * I.BINNEN_X  # zo breed moet Vraag zijn voor een klad-kolom ernaast (het verhaal ongebroken)
 
@@ -59,7 +58,6 @@ class VraagstukVakken:
     """Voor de Oefenaar (mengklasse): _stel_vraagstuk (de lus) en teken_vraagstuk (de vakken)."""
 
     def _stel_vraagstuk(self, kr, o, v, soort, ses, nr, resultaten, vrij):
-        s = self.s
         taal = TAAL.get(v.invoer)  # Taal: Zinsdelen en Werkwoordspelling (fase 6, terminal/taalvakken.py)
         # Oplossen, de Speurneus, een keuzevraag (Schatten en controleren), Zinsdelen of Werkwoordspelling
         obj = (taal or INVOER[v.invoer])(v, o)
@@ -74,62 +72,30 @@ class VraagstukVakken:
         obj.uitwerking = self.hulp.uitleg_na
         teken = (self.teken_taal if taal else self.teken_vraagstuk if oplossen else
                  self.teken_keuzevraag)
-        goed, buf, getal, d, extra = None, "", None, None, ""
-        tip = tip_gebruikt = False
-        gezicht, ballon, spring = "normaal", "", False
-        kop, rol, uitleg = "", "", []
+        t = SimpleNamespace(goed=None, buf="", tip=False, gezicht="normaal", ballon="", spring=False, kop="", rol="",
+                            uitleg=[])
+        tip_gebruikt = False
         self.spiek_top, self.spiek_zicht = None, None
         self.herkansing = False
         ses.vraag_getoond()
         lof = random.choice(LOF)
-        while True:
-            if s.te_klein():
-                continue
-            if goed is not None:
-                laatste = not vrij and nr == self.totaal - 1
-                knoppen = [("Enter", "naar je resultaat" if laatste else "volgende vraag", ENTER_TOETS),
-                           ("Esc", "stoppen", ESC)]
-            else:
-                knoppen = obj.knoppen()
-            if not self.hulp.tips:  # zonder hulp (een examen): geen F1
-                knoppen = [kn for kn in knoppen if kn[2] != HULP]
-            s.nieuw(kr, knoppen)
-            teken(o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg, gezicht, ballon,
-                  spring)
-            if spring:
-                s.pauze(170)
-                spring = False
-                continue
-            self.open = goed is None  # voor de bewaker: nog niet nagekeken
-            k = s.toets()
-            if k == curses.KEY_RESIZE:
-                continue
-            if self.spiek_zicht and (top := vak.scroll_stap(k, *self.spiek_zicht)) is not None:  # de spiekbrief
-                self.spiek_top = max(0, top)
-                continue
-            if goed is not None:
-                if k in ENTER or k == ord(" "):
-                    return buf, goed, False
-                if k == ESC:
-                    return buf, goed, True
-                continue
-            if k == ESC:  # al bevestigd in het kader (Scherm.bewaak, #33)
-                s.cursor(False)
-                return None
+
+        def toets(k):
+            nonlocal tip_gebruikt
             if k == HULP:
                 if not self.hulp.tips:
-                    continue
+                    return
                 if spiek and obj.tips_op:  # alle tips gegeven: de spiekbrief (zoals _stel_gewoon)
-                    tip = tip_gebruikt = True
+                    t.tip = tip_gebruikt = True
                     obj.spiekbrief_bekeken()
                     self.spiekbrief(kr + ["Leerstof"], o, v)
-                    continue
+                    return
             uit = obj.toets(k)  # ook F1 (de volgende tip) en een klik
             if uit is None:
-                continue
-            buf, getal = uit
+                return
+            t.buf, getal = uit
             # nakijken en bewaren zoals _stel_rooster (een object met een eigen tweede kans)
-            goed = o.nakijken(v, getal) and not obj.fouten
+            t.goed = goed = o.nakijken(v, getal) and not obj.fouten
             d = (obj.diagnose or o.diagnose_rijen(v, obj.rijen())) or o.diagnose(v, getal)
             extra_data = {"stapfouten": obj.fouten} if obj.fouten else None
             if obj.extra:
@@ -138,20 +104,21 @@ class VraagstukVakken:
                 self.herkansing = obj.extra.get("eerste_fout") is not None
                 if goed:
                     d = None
-            self.laatste_d = d
-            ses.antwoord(v.sleutel, vraagtekst(v), buf.strip(), goed, d[0] if d else None, hulp=tip_gebruikt,
-                         extra=extra_data or None, verwacht=v.verwacht, vaardigheid=o.id, leerjaar=v.leerjaar)
-            extra = self.tijd_tekst(ses) + (f"  +{ses.laatste_punten} punten" if ses.laatste_punten else "")
-            gezicht, ballon = A.reactie(goed, ses.op_rij, d[0] if d else None)
-            spring = goed and self.app.inst.animaties and self.app.inst.avatar
-            kop, rol = (("✔ " + lof + extra, "goed") if goed else  # Taal: het juiste antwoord staat eronder
-                        (f"✘ Niet juist.{extra}" if taal else
-                         f"✘ Niet juist. Het juiste antwoord is {v.verwacht}.{extra}", "fout"))
-            uitleg = ([] if goed or not d else [d[1]]) + (obj.uitleg_na if goed is False or vrij else
-                                                         obj.uitleg_na[:1])
-            if not self.hulp.uitleg_na:  # zonder hulp (een examen): niet zeggen of het juist was
-                gezicht, ballon, spring = "normaal", "", False
-                kop, rol, uitleg = "Je antwoord is bewaard.", "info", []
+            tijd, punten = self.bewaar_antwoord(ses, o, v, t, t.buf, goed, d, tip_gebruikt, extra_data or None)
+            extra = tijd + punten
+            t.kop, t.rol = (("✔ " + lof + extra, "goed") if goed else  # Taal: het juiste antwoord staat eronder
+                            (f"✘ Niet juist.{extra}" if taal else
+                             f"✘ Niet juist. Het juiste antwoord is {v.verwacht}.{extra}", "fout"))
+            t.uitleg = ([] if goed or not d else [d[1]]) + (obj.uitleg_na if goed is False or vrij else
+                                                           obj.uitleg_na[:1])
+            if not self.hulp.uitleg_na:
+                self.zonder_uitslag(t)
+                t.uitleg = []
+
+        return self.vraag_lus(kr, nr, vrij, t, lambda: self.zonder_f1(obj.knoppen()),
+                              lambda: teken(o, v, obj, soort, ses, nr, resultaten, vrij, t.goed, t.tip, spiek, t.kop,
+                                            t.rol, t.uitleg, t.gezicht, t.ballon, t.spring),
+                              toets)
 
     # ---- tekenen ---------------------------------------------------------------------------------------
 

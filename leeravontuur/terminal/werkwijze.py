@@ -41,6 +41,7 @@ KLAD_BREED = 54
 KLAD_HINT = "Rekenregel + Enter (bv. 70 : 7 = 10) · lege regel of Tab = antwoord"
 MEER_HULP = " Nog hulp nodig? Druk nog eens F1: de leerstof."  # na de laatste tip (#20)
 KORT_HULP = " Nog eens F1: de leerstof."  # na de hulp van een invoer-object
+BEWAARD = "Je antwoord is bewaard."  # zonder hulp (een examen): na het nakijken
 
 
 def vraagtekst(v):
