@@ -638,6 +638,20 @@ class TestVraagstuk(Basis):
         self.assertIn("Jouw antwoord: ", beeld)
         self.assertEqual(len(app.opslag.antwoorden(app.kind.id)), 1)
 
+    def test_elke_hint_past_helemaal(self):
+        """0.45.1: elke hint van Oplossen (kern/werkwijze.VRAAGSTUK_HINTS, met "↑↓ = andere stap" of "↑ = Reken") past
+        in HINT_KLEIN_MAX regels, ook in het smalste vak Vraag (80×24): er valt niets weg."""
+        from leeravontuur.kern import werkwijze as W
+        from leeravontuur.terminal import indeling as I
+        from leeravontuur.terminal.tekst import hint_regels
+        from leeravontuur.terminal.vraagstukvakken import VRAAG_B
+        breed = min(I.oefenscherm(h, w, maatje=True, klad=True, vraag_b=VRAAG_B).links.binnen.w
+                    for h, w in ((24, 80), (30, 100), (40, 120)))
+        for sleutel, hint in W.VRAAGSTUK_HINTS.items():
+            for erbij in ("", W.VRAAGSTUK_ANDERE_STAP, W.VRAAGSTUK_NAAR_REKEN):
+                with self.subTest(sleutel=sleutel, erbij=erbij):
+                    self.assertLessEqual(len(hint_regels(hint + erbij, breed)), I.HINT_KLEIN_MAX)
+
     def test_past_op_elke_grootte_in_elk_leerjaar(self):
         """Elk vraagstuk (elke structuur, het langste verhaal van 3) in elk leerjaar, in elke stap en na het nakijken:
         geen tekst over een rand van een vak (de randen van Vraag, het klad en de rechterkolom blijven heel), het

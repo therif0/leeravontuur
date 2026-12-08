@@ -9,7 +9,7 @@ Meteen antwoorden mag. Is dat fout, dan krijgt het kind één keer een hulpje en
 import curses
 
 from ..kern import verhaal as V
-from ..kern.werkwijze import KLAD_NAKIJKEN, LEEG
+from ..kern.werkwijze import KLAD_NAKIJKEN, LEEG, VRAAGSTUK_ANDERE_STAP, VRAAGSTUK_HINTS, VRAAGSTUK_NAAR_REKEN
 from ..kern.wiskunde import vraagstukken as VS
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .invoer import Plaats
@@ -243,27 +243,24 @@ class VraagstukInvoer(Plaats):
         return uit
 
     def hint_tekst(self):
-        hint = self._hint()
+        """De hint van de stap van nu (de teksten in kern/werkwijze.py, VRAAGSTUK_HINTS)."""
+        hint = VRAAGSTUK_HINTS[self._hint()]
         if self.vakken and self.fase != LEES:  # de schermen met vakken: ↑↓ = een andere stap
-            hint += " · ↑↓ = andere stap" if self.fase < CONTROLE else " · ↑ = Reken"
+            hint += VRAAGSTUK_ANDERE_STAP if self.fase < CONTROLE else VRAAGSTUK_NAAR_REKEN
         return hint
 
     def _hint(self):
+        """Welke hint: de sleutel in VRAAGSTUK_HINTS."""
         if self.fase == LEES:
-            return ("←→ = wat wordt er gevraagd? · spatie = kiezen · ↑ = terug naar de getallen"
-                    if self.onder else "←→ = naar een getal · spatie = aanduiden · ↓ = gevraagd · a = antwoorden")
+            return "lees_gevraagd" if self.onder else "lees"
         if self.fase == PLAN:
-            return "Typ de bewerkingen in volgorde: + - x : (o = omzetten) · Enter = verder"
+            return "plan"
         if self.fase == REKEN:
-            return "Eén stap per regel · typ x voor maal, : voor delen · Enter = nakijken"
+            return "reken"
         soort = getattr(self.m, "soort", "getal")
-        if soort == "klok":
-            return "Typ een tijdstip, bv. 11.20 of 1120 (de : komt vanzelf), en druk Enter."
-        if soort == "duur":
-            return "Typ uren en minuten, bv. 1 u 35 min (of 95 voor 95 minuten), en druk Enter."
-        if self.vakken:  # korter: zo past "↑ = Reken" er nog bij
-            return "Typ je antwoord (een getal, met een komma), dan Enter."
-        return "Typ je antwoord (een getal, met een komma) en druk Enter."
+        if soort in ("klok", "duur"):
+            return soort
+        return "getal_kort" if self.vakken else "getal"
 
     # ---- toetsen -------------------------------------------------------------------------------------
     def ga(self, fase):
