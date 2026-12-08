@@ -15,8 +15,8 @@ from .tekst import hint_regels, regels
 from .werkwijze import GEEN_TWEEDE_KANS, INVOER
 
 # de invoer-objecten in het vak Vraag: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
-# schatkaart en de wijzers (fase 4b)
-INVOER_VAK = {"rooster", "staart", "balk", "veld", "coord", "wijzers"}
+# schatkaart en de wijzers (fase 4b), de meerkeuzevraag en de ordenlijst (0.46)
+INVOER_VAK = {"rooster", "staart", "balk", "veld", "coord", "wijzers", "meerkeuze", "orden"}
 GEEN_TIP = {"rooster": "F1 = een tip voor dit vakje.", "staart": "F1 = een tip voor deze stap."}
 
 

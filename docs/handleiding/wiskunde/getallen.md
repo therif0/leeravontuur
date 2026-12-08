@@ -112,7 +112,7 @@ Na het nakijken staat het juiste streepje er groen bij ("juist ▼").
 <!-- auto:leerlijn wiskunde.getallen.getallenlijn -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | aflezen, aanduiden, sprongen | idem | + thermometer | idem | idem |
+| **soorten vragen** | aflezen, aanduiden, sprongen, vergelijk, grootste, orden | + klopt | + thermometer | idem | idem |
 | **getallen tot** | 1000 | 10 000 | idem | 100 000 | idem |
 | **hoogstens cijfers na de komma** | 0 | 1 | 2 | 3 | idem |
 | **ook negatieve getallen** | nee | idem | ja | idem | idem |
@@ -124,6 +124,9 @@ Na het nakijken staat het juiste streepje er groen bij ("juist ▼").
 - één streepje ernaast
 - niet ver genoeg ingezoomd
 - de verkeerde kant op gesprongen
+- een kommagetal met meer cijfers na de komma groter gevonden
+- bij negatieve getallen groter en kleiner omgewisseld
+- van groot naar klein gezet in plaats van klein naar groot (of omgekeerd)
 <!-- /auto -->
 
 ## Spiekbrief
@@ -159,6 +162,14 @@ GETALLENLIJN
   Hoeveel is één streepje waard? Plus = naar rechts, min = naar links.
   Tussen twee streepjes? Zoom in met +: 10 kleinere streepjes.
   Onder nul: −5 is kouder (kleiner) dan −2. Hoe verder links, hoe kleiner.
+
+VERGELIJKEN EN ORDENEN (bij de getallenlijn)
+  < kleiner dan · > groter dan · = gelijk aan
+  ≤ kleiner dan of gelijk aan (typ <=) · ≥ groter dan of gelijk aan (typ >=)
+  Eerst het aantal cijfers voor de komma, dan cijfer per cijfer van links.
+  Kommagetallen: maak ze even lang. 0,5 = 0,50 en dat is meer dan 0,45.
+  Negatief: hoe verder links op de getallenlijn, hoe kleiner: −5 < −2 < 0.
+  Ordenen: zoek eerst het kleinste, dan het kleinste van wat overblijft …
 ```
 <!-- /auto -->
 

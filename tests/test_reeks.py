@@ -11,6 +11,7 @@ from leeravontuur.kern.instellingen import Instellingen
 from leeravontuur.kern.opslag import Opslag
 from leeravontuur.kern.sessie import Sessie
 from leeravontuur.kern.wiskunde import eenheden as E
+from leeravontuur.terminal import curriculum as CU
 
 CET = timezone(timedelta(hours=1))
 DAG = datetime(2026, 11, 7, 15, 0, tzinfo=CET)
@@ -210,6 +211,15 @@ class TestWieKiest(unittest.TestCase):
         slecht = Instellingen(gemengd_themas="meten", gemengd_ouder=[1]).gecontroleerd()
         self.assertIsNone(slecht.gemengd_themas)
         self.assertEqual(slecht.gemengd_ouder, {"stand": reeks.KIND, "themas": []})
+
+    def test_gesplitst_thema(self):
+        """0.46: Breuken en procenten werd Breuken + Procenten; een bewaarde keuze houdt beide thema's."""
+        inst = Instellingen(gemengd_themas=["wiskunde.breuken_procenten", "wiskunde.meten"],
+                            gemengd_ouder={"stand": reeks.VAST, "themas": ["wiskunde.breuken_procenten"]}).gecontroleerd()
+        self.assertEqual(inst.gemengd_themas, ["wiskunde.breuken", "wiskunde.procenten", "wiskunde.meten"])
+        self.assertEqual(inst.gemengd_ouder["themas"], ["wiskunde.breuken", "wiskunde.procenten"])
+        alle = [d.id for _, d, _ in CU.gemengd_themas()]
+        self.assertEqual(reeks.themas_voor_reeks(inst, alle), (["wiskunde.breuken", "wiskunde.procenten"], False))
 
 
 if __name__ == "__main__":

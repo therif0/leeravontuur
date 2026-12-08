@@ -43,7 +43,8 @@ def eenheid(soort, id_, label):
 GETALLEN = "Getallen"
 HOOFDREKENEN = "Hoofdrekenen"
 CIJFEREN = "Cijferen"
-BREUKEN_PROCENTEN = "Breuken en procenten"
+BREUKEN = "Breuken"
+PROCENTEN = "Procenten"
 METEN = "Meten"
 TIJD_GELD_SNELHEID = "Tijd, geld en snelheid"
 MEETKUNDE = "Meetkunde"
@@ -76,24 +77,21 @@ WISKUNDE = Vak("wiskunde", "Wiskunde", (
         oefenaar("cijferen.vermenigvuldigen", "Vermenigvuldigen", C.VERMENIGVULDIGEN, CIJFEREN, "Cijferen"),
         oefenaar("cijferen.staartdeling", "Staartdeling", C.DELEN, CIJFEREN, "Cijferen"),
     ), "onder elkaar: + − × en de staartdeling"),
-    Domein("wiskunde.breuken_procenten", BREUKEN_PROCENTEN, (
-        oefenaar("breuken_procenten.herkennen", "Herkennen", BR.HERKENNEN, BREUKEN_PROCENTEN, "Breuken"),
-        oefenaar("breuken_procenten.vergelijken", "Vergelijken", BR.VERGELIJKEN, BREUKEN_PROCENTEN, "Breuken"),
-        oefenaar("breuken_procenten.vereenvoudigen", "Vereenvoudigen", BR.GELIJKWAARDIG, BREUKEN_PROCENTEN,
-                 "Breuken"),
-        oefenaar("breuken_procenten.breuk_van_getal", "Breuk van een getal", BR.BREUK_VAN, BREUKEN_PROCENTEN,
-                 "Breuken"),
-        oefenaar("breuken_procenten.optellen_aftrekken", "Optellen en aftrekken", BR.OPTELLEN, BREUKEN_PROCENTEN,
-                 "Breuken"),
-        oefenaar("breuken_procenten.breuk_kommagetal", "Breuk en kommagetal", BR.KOMMAGETAL, BREUKEN_PROCENTEN,
-                 "Breuken"),
-        oefenaar("breuken_procenten.honderdveld", "Honderdveld", PR.VELD, BREUKEN_PROCENTEN, "Procenten"),
-        oefenaar("breuken_procenten.procent_breuk_kommagetal", "Procent, breuk en kommagetal", PR.OMZETTEN,
-                 BREUKEN_PROCENTEN, "Procenten"),
-        oefenaar("breuken_procenten.procent_van_getal", "Procent van een getal", PR.PROCENT_VAN, BREUKEN_PROCENTEN,
+    Domein("wiskunde.breuken", BREUKEN, (
+        oefenaar("breuken.herkennen", "Herkennen", BR.HERKENNEN, BREUKEN, "Breuken"),
+        oefenaar("breuken.vergelijken", "Vergelijken", BR.VERGELIJKEN, BREUKEN, "Breuken"),
+        oefenaar("breuken.vereenvoudigen", "Vereenvoudigen", BR.GELIJKWAARDIG, BREUKEN, "Breuken"),
+        oefenaar("breuken.breuk_van_getal", "Breuk van een getal", BR.BREUK_VAN, BREUKEN, "Breuken"),
+        oefenaar("breuken.optellen_aftrekken", "Optellen en aftrekken", BR.OPTELLEN, BREUKEN, "Breuken"),
+        oefenaar("breuken.breuk_kommagetal", "Breuk en kommagetal", BR.KOMMAGETAL, BREUKEN, "Breuken"),
+    ), "herkennen, vergelijken, rekenen met breuken"),
+    Domein("wiskunde.procenten", PROCENTEN, (
+        oefenaar("procenten.honderdveld", "Honderdveld", PR.VELD, PROCENTEN, "Procenten"),
+        oefenaar("procenten.procent_breuk_kommagetal", "Procent, breuk en kommagetal", PR.OMZETTEN, PROCENTEN,
                  "Procenten"),
-        oefenaar("breuken_procenten.korting_btw", "Korting en btw", PR.KORTING, BREUKEN_PROCENTEN, "Procenten"),
-    ), "breuken, procenten, korting en btw"),
+        oefenaar("procenten.procent_van_getal", "Procent van een getal", PR.PROCENT_VAN, PROCENTEN, "Procenten"),
+        oefenaar("procenten.korting_btw", "Korting en btw", PR.KORTING, PROCENTEN, "Procenten"),
+    ), "honderdveld, procent van, korting en btw"),
     Domein("wiskunde.meten", METEN, (
         eenheid(E.LENGTE, "lengte", "Lengte (m)"),
         eenheid(E.MASSA, "massa", "Massa (g)"),

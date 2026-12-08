@@ -153,7 +153,7 @@ class TestSchermen(Basis):
         self.assertTrue(self.ergens(scherm, "100 %"))
 
     def test_spiekbrief(self):
-        scherm, _ = self.speel([*naar_spiekbrief("Breuken en procenten", 2), ESC, ESC, ESC, ESC])
+        scherm, _ = self.speel([*naar_spiekbrief("Procenten"), ESC, ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "PROCENT = PER HONDERD"))
 
 

@@ -226,7 +226,7 @@ class TestNavigatie(TestModiStarten):
              "domein": "Procenten"}))
         beelden = self.speel([OK, OK, "1"])
         self.assertTrue(any(re.search(r"▶ Verder +procent van een getal", b) for b in beelden))
-        self.assertIn("Breuken en procenten", self.app.s.kruimel)
+        self.assertIn("Procenten", self.app.s.kruimel)
         self.assertIn("Procent van een getal", self.app.s.kruimel)
 
     def test_spiekbrieven_kort(self):
@@ -248,7 +248,7 @@ class TestNavigatie(TestModiStarten):
         beeld = self.speel([OK, OK, *spiek])[-1]
         self.assertIn("Welke leerstof?", beeld)
         self.assertIn("1. Getallen", beeld)
-        self.assertIn("leerstof: Breuken, Procenten", beeld)
+        self.assertIn("leerstof: De klok, Tijd, geld en snelheid", beeld)
         getallen = next(i for i, d in enumerate(CU.VAKKEN[0].domeinen, 1) if d.id == "wiskunde.getallen")
         beeld = self.speel([OK, OK, *spiek, str(getallen)])[-1]
         self.assertIn("PLAATSWAARDE", beeld)

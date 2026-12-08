@@ -15,6 +15,21 @@ THEMAS = {
 }
 
 
+# Gemengd oefenen: een thema (domein-id) dat gesplitst werd, staat in de bewaarde keuze voor de nieuwe thema's
+# (0.46: Breuken en procenten werd Breuken + Procenten). De bewaarde instellingen zelf veranderen niet.
+GESPLITSTE_THEMAS = {"wiskunde.breuken_procenten": ("wiskunde.breuken", "wiskunde.procenten")}
+
+
+def nieuwe_themas(themas):
+    """De thema's met de gesplitste vervangen door hun nieuwe (de volgorde blijft, geen dubbels)."""
+    uit = []
+    for t in themas:
+        for n in GESPLITSTE_THEMAS.get(t, (t,)):
+            if n not in uit:
+                uit.append(n)
+    return uit
+
+
 STRAFFEN = {
     "pakje": "pakje komt na 10 juiste antwoorden",
     "tijd": "pakje komt na 15 minuten oefenen",
@@ -65,8 +80,13 @@ class Instellingen:
         if self.gemengd_themas is not None and not (isinstance(self.gemengd_themas, list) and
                                                      all(isinstance(t, str) for t in self.gemengd_themas)):
             self.gemengd_themas = None
+        if self.gemengd_themas is not None:
+            self.gemengd_themas = nieuwe_themas(self.gemengd_themas)
         if not isinstance(self.gemengd_ouder, dict):
             self.gemengd_ouder = Instellingen().gemengd_ouder
+        elif isinstance(self.gemengd_ouder.get("themas"), list):
+            self.gemengd_ouder = {**self.gemengd_ouder, "themas": nieuwe_themas(
+                [t for t in self.gemengd_ouder["themas"] if isinstance(t, str)])}
         for veld in ("timer_zichtbaar", "avatar", "animaties", "klokvenster", "plaatswaarden", "rustig", "stoppen_slot",
                      "nieuwe_schermen"):
             if not isinstance(getattr(self, veld), bool):

@@ -1,0 +1,179 @@
+"""Twee bouwstenen voor elk onderwerp (werk/wiskunde/README.md, 0.46): de gewone meerkeuzevraag (B1: a, b, c of d)
+en de ordenlijst (B2: getallen in volgorde zetten). Invoer-objecten in het vak Vraag (vraag_object.py), zoals het
+honderdveld; de opties en de getallen komen uit de kern (kern/modellen.py: Meerkeuze, Ordenlijst)."""
+
+import curses
+import textwrap
+
+from ..kern.modellen import LETTERS, orden_tekst
+from ..kern.werkwijze import HINTS
+from .invoer import Plaats
+from .scherm import ENTER, ENTER_TOETS, ESC, HULP, teken_van
+
+BREED = 60  # zo breed hoogstens zonder vak
+
+
+class _Object(Plaats):
+    x0 = 8
+
+    def __init__(self, v, o):
+        self.v, self.o, self.m = v, o, v.model
+        self.melding, self.melding_rol = "", "fout"
+        self.fouten, self.diagnose, self.cursor_pos = 0, None, None
+
+    def breed_tekst(self):
+        return max(10, (self.breed or BREED) - 2)
+
+    def hulp(self, o):
+        return o.tip(self.v)
+
+    def rijen(self):
+        return []
+
+
+class MeerkeuzeInvoer(_Object):
+    """B1: een gewone meerkeuzevraag: de letter typen, ↑↓ en Enter, of klikken op een optie."""
+    geen_tweede_kans = True  # kiezen: raden is te makkelijk
+
+    def __init__(self, v, o):
+        super().__init__(v, o)
+        self.sel, self.gekozen = 0, None
+        self.hint = HINTS["meerkeuze"]
+
+    def letters(self):
+        return LETTERS[:len(self.m.opties)]
+
+    def regels(self, uitslag=None):
+        """[(tekst, rol, actie)] per rij: elke optie met haar letter, lange opties afgebroken."""
+        bezig = uitslag is None
+        uit = []
+        for j, optie in enumerate(self.m.opties):
+            teken, rol = ("▸", "bold") if bezig and self.sel == j else (" ", "")
+            if not bezig:
+                if j == self.m.juist:
+                    teken, rol = "✔", "goed"
+                elif j == self.gekozen:
+                    teken, rol = "✘", "fout"
+                else:
+                    rol = "dim"
+            stukken = textwrap.wrap(f"{LETTERS[j]}) {optie}", self.breed_tekst() - 2, subsequent_indent="   ") or [""]
+            for k, stuk in enumerate(stukken):
+                uit.append(((f"{teken} " if k == 0 else "  ") + stuk, rol, ("optie", j) if bezig else None))
+        return uit
+
+    def hoogte(self, nagekeken=False):
+        return 1 + len(self.regels(nagekeken or None))
+
+    def knoppen(self):
+        return [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
+
+    def teken(self, s, y, uitslag=None, hulp=False):
+        for i, (tekst, rol, actie) in enumerate(self.regels(uitslag)):
+            s.put(y + 1 + i, self.x0, tekst, rol)
+            if actie:
+                s.zones.voeg(y + 1 + i, self.x0, 1, max(len(tekst), 4), actie)
+
+    def toets(self, k):
+        if isinstance(k, tuple):
+            if k[0] == "optie" and 0 <= k[1] < len(self.m.opties):
+                self.sel = k[1]
+                return self.klaar()
+            return None
+        ch = teken_van(k)
+        if k in (curses.KEY_UP, curses.KEY_DOWN):
+            self.sel = (self.sel + (1 if k == curses.KEY_DOWN else -1)) % len(self.m.opties)
+        elif ch and ch.lower() in self.letters():
+            self.sel = self.letters().index(ch.lower())
+            return self.klaar()
+        elif k in ENTER:
+            return self.klaar()
+        return None
+
+    def klaar(self):
+        self.gekozen = self.sel
+        optie = self.m.opties[self.sel]
+        return f"{LETTERS[self.sel]}) {optie}", optie
+
+
+class OrdenInvoer(_Object):
+    """B2: getallen in volgorde zetten. ←→ = naar een getal; spatie (of een klik) = het getal oppakken, ←→ schuift
+    het dan mee, spatie (of een klik op de nieuwe plek) = neerleggen; Enter = klaar."""
+
+    def __init__(self, v, o):
+        super().__init__(v, o)
+        self.items = list(self.m.items)
+        self.cursor, self.vast = 0, None  # vast = de plaats van het opgepakte getal
+        self.hint = HINTS["orden"]
+
+    def vakken(self):
+        """De vakjes: [(x, tekst)] vanaf x0, allemaal even breed (zo verschuift er niets bij het wisselen). Past het niet
+        met randjes ("[ 1 205 ] < "), dan zonder randjes, en pas als laatste zonder lucht rond het teken."""
+        lang = max(len(t) for t in self.items)
+        n = len(self.items)
+        for rand, tussen in ((True, f" {self.m.teken} "), (False, f" {self.m.teken} "), (False, self.m.teken)):
+            b = lang + 2 if rand else lang
+            breed = n * (b + 2 if rand else b) + (n - 1) * len(tussen)
+            if breed <= self.breed_tekst():
+                break
+        uit, x = [], self.x0
+        for t in self.items:
+            uit.append((x, f"[{t.center(b)}]" if rand else t.rjust(b)))
+            x += len(uit[-1][1]) + len(tussen)
+        return uit, tussen
+
+    def hoogte(self, nagekeken=False):
+        return 4
+
+    def knoppen(self):
+        return [("←→", "kiezen", None), ("spatie", "oppakken", ord(" ")), ("Enter", "klaar", ENTER_TOETS),
+                ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
+
+    def teken(self, s, y, uitslag=None, hulp=False):
+        bezig = uitslag is None
+        vakken, tussen = self.vakken()
+        juist = self.v.antwoord.split(f" {self.m.teken} ") if not bezig else []
+        for i, (x, tekst) in enumerate(vakken):
+            if i:
+                s.put(y + 2, x - len(tussen), tussen, "dim")
+            rij, rol = y + 2, "bold" if bezig and i == self.cursor else ""
+            if bezig and i == self.vast:
+                rij, rol = y + 1, "accent"  # opgepakt: een rij hoger
+            elif not bezig:
+                rol = "goed" if i < len(juist) and self.items[i] == juist[i] else "fout"
+            s.put(rij, x, tekst, rol)
+            if bezig:
+                s.put(y + 3, x + len(tekst) // 2, "▲" if i == self.cursor else " ", "accent" if i == self.vast else "dim")
+                s.zones.voeg(y + 1, x, 3, len(tekst), ("item", i))
+            elif rol == "fout":
+                s.put(y + 3, x + len(tekst) // 2, "✘", "fout")
+
+    def toets(self, k):
+        if isinstance(k, tuple):
+            if k[0] == "item" and 0 <= k[1] < len(self.items):
+                if self.vast is None:
+                    self.cursor = self.vast = k[1]
+                else:
+                    self.schuif(k[1])
+                    self.vast = None
+            return None
+        if k in (curses.KEY_LEFT, curses.KEY_RIGHT):
+            naar = min(len(self.items) - 1, max(0, self.cursor + (1 if k == curses.KEY_RIGHT else -1)))
+            if self.vast is not None:
+                self.schuif(naar)
+            self.cursor = naar
+        elif k == ord(" "):
+            self.vast = None if self.vast is not None else self.cursor
+        elif k in ENTER:
+            self.vast = None
+            tekst = orden_tekst(self.items, self.m.teken)
+            return tekst, tekst
+        return None
+
+    def schuif(self, naar):
+        """Het opgepakte getal naar plaats `naar` (de andere schuiven op)."""
+        item = self.items.pop(self.vast)
+        self.items.insert(naar, item)
+        self.cursor = self.vast = naar
+
+
+INVOER = {"meerkeuze": MeerkeuzeInvoer, "orden": OrdenInvoer}
