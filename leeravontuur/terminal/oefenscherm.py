@@ -31,6 +31,7 @@ from ..kern.wiskunde.grootheden import klok_cijfers
 from .invoer import _Meetvlak
 from .kladblad import LEEG_ENTER, Kladblad, kort
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
+from .tekst import hint_regels, regels, uitleg_regels
 from .werkwijze import (ANTWOORD, GEEN_TWEEDE_KANS, HINTS, INVOER, KLAD, KLAD_BREED, KLAD_HINT, KORT_HULP, LOF,
                         MEER_HULP, ONLEESBAAR, VAK, VAK_STANDAARD, vraagtekst)
 
@@ -58,20 +59,6 @@ def vraag_ruim(tekst):
 def ruim(tekst):
     """De vraag met meer lucht rond + − × : = (ze moet opvallen; groter kan niet in een terminal)."""
     return re.sub(r" ?([+−×:=]) ?", r"  \1  ", tekst).strip()
-
-
-def regels(tekst, breed, inspring=""):
-    return textwrap.wrap(tekst, breed, subsequent_indent=inspring) or [""]
-
-
-def hint_regels(tekst, breed):
-    """Een hint met " · " ertussen: een nieuwe regel tussen de stukken, niet midden in een stuk."""
-    uit = [""]
-    for stuk in tekst.split(" · "):
-        if uit[-1] and len(uit[-1]) + 3 + len(stuk) > breed:
-            uit.append("")
-        uit[-1] += (" · " if uit[-1] else "") + stuk
-    return [r for u in uit for r in regels(u, breed)]
 
 
 class OefenScherm:
@@ -701,7 +688,7 @@ class OefenScherm:
                 s.put(fy, fx, stuk, t.rol)
                 fy += 1
             if naast and naast_uitleg and not meten:
-                extra = self.uitleg_regels(naast_uitleg, fw)
+                extra = uitleg_regels(naast_uitleg, fw)
                 if fy + 1 + len(extra) <= links.onder - 1:
                     for i, (stuk, ro) in enumerate(extra):
                         s.put(fy + 1 + i, fx, stuk, ro)
@@ -848,20 +835,11 @@ class OefenScherm:
         vak.teken(s, r.y, r.x, r.h, r.w, titel, "", onder, HULP)
         vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, [(stuk, rol) for stuk in regels(tekst, b.w)])
 
-    @staticmethod
-    def uitleg_regels(uitleg, breed):
-        """De regels van het vak "Wat ging er mis?", gebroken op breed."""
-        uit = []
-        for regel in uitleg:
-            tekst, ro = regel if isinstance(regel, tuple) else (regel, "accent")
-            uit += [(stuk, ro) for stuk in regels(tekst, breed, "  " if ro == "" else "")]
-        return uit
-
     def verdeel_uitleg(self, links, vraag_h, spiek, uitleg):
         """Na het nakijken: Vraag, de uitleg en de Spiekbrief. Past de uitleg niet naast de Spiekbrief, dan wijkt de
         Spiekbrief: wat er misging, gaat voor (0.37.1; vroeger bleef er bij een hoog model één rij "…" over)."""
         vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, False, spiek)
-        if spiek_r and len(self.uitleg_regels(uitleg, tip_r.binnen.w)) > tip_r.h - 2:
+        if spiek_r and len(uitleg_regels(uitleg, tip_r.binnen.w)) > tip_r.h - 2:
             return I.verdeel(links, vraag_h, False, False)
         return vraag_r, tip_r, spiek_r
 
@@ -869,7 +847,7 @@ class OefenScherm:
         """Na het nakijken: "Wat ging er mis?" (of "Goed!") met de uitleg; past ze niet, dan eindigt ze op …"""
         s, b = self.s, r.binnen
         vak.teken(s, r.y, r.x, r.h, r.w, {"goed": "Goed!", "fout": "Wat ging er mis?"}.get(rol, "Uitleg"))
-        uit = self.uitleg_regels(uitleg, b.w)
+        uit = uitleg_regels(uitleg, b.w)
         if len(uit) > r.h - 2:
             uit = uit[:r.h - 3] + [("…", "dim")]
         vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, uit)

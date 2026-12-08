@@ -14,8 +14,8 @@ import re
 from . import indeling as I
 from . import vak
 from .indeling import Rechthoek
-from .oefenscherm import hint_regels, regels
 from .scherm import TAB
+from .tekst import hint_regels, regels
 from .werkwijze import KORT_HULP
 
 

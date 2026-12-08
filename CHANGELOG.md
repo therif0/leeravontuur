@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.43.1 — Opgeruimd achter de schermen (1/3)
+- **Niets verandert voor het kind:** elk scherm ziet er precies hetzelfde uit (alle beelden vergeleken op 80×24 en
+  120×40).
+- Code die niet meer gebruikt werd, is weg. De vaste getallen (de maten van de vakken, hoeveel regels een melding of
+  tip krijgt, de toetsen Tab en Enter) staan nu elk op één plaats, en het afbreken van een tekst in een vak gebeurt
+  overal op dezelfde manier.
+- Gevonden: in Vraagstukken en Zinsdelen valt een lange melding of tip soms na 2 regels weg. Dat blijft voorlopig zo;
+  de vader beslist hoe het beter kan (issue #102).
+
 ## 0.43.0 — Staartdeling op papier (Moeilijk en Heel moeilijk)
 - **Moeilijk en Heel moeilijk:** je maakt de staartdeling helemaal zelf, zoals op papier. Je schrijft de maalregel
   (het − en de streep komen vanzelf), met Tab ga je naar de volgende regel, je haalt de cijfers zelf naar beneden en

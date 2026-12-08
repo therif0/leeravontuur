@@ -15,7 +15,6 @@ het bewaren gebeurt zoals bij de andere invoer-objecten (OefenScherm._stel_roost
 import curses
 import random
 import re
-import textwrap
 
 from . import indeling as I
 from . import vak
@@ -26,16 +25,12 @@ from ..kern import verhaal as V
 from ..kern.wiskunde import vraagstukken as VS
 from .indeling import Rechthoek
 from .kladblad import kort
-from .oefenscherm import hint_regels
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB
+from .tekst import hint_regels, regels
 from .vraagstuk import CONTROLE, INVOER, LEES, PLAN, REKEN, VraagstukInvoer
 from .werkwijze import KORT_HULP, LOF, vraagtekst
 
 VRAAG_B = VS.BREEDTE + 2 * I.BINNEN_X  # zo breed moet Vraag zijn voor een klad-kolom ernaast (het verhaal ongebroken)
-
-
-def regels(tekst, breed, inspring=""):
-    return textwrap.wrap(tekst, breed, subsequent_indent=inspring) or [""]
 
 
 def vraag_vanaf(zinnen):

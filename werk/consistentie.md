@@ -1,11 +1,12 @@
 # Consistentie: één codepad, één stijl
 
-**Status:** in overleg (8/12/2026): de vragen zijn beantwoord (zie "Beslist"), wacht op "actie" van de vader. Bouwt verder op
+**Status:** in aanbouw (de vader: "actie", 8/12/2026; de vragen zijn beantwoord, zie "Beslist"). Bouwt verder op
 `werk/oude-schermen-weg.md` (C en D zijn gebouwd: 0.39.1 en 0.40.0). **Niets verandert voor het kind**, behalve wat
 onder "Te beslissen" staat.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** wacht op "actie". Daarna E1 op `consistentie-e1` (vanaf `main` = 0.43.0), dan E2 en E3 gestapeld.
+- **Nu:** E1 (0.43.1, `consistentie-e1`) klaar, PR open; dan E2 op `consistentie-e2` (gestapeld op E1), dan E3.
+  Gevonden in E1: afgekapte melding/hint in Vraagstukken en Taal = issue #102 (de vader beslist).
 - **Eerst opnieuw meten:** de audit is gemeten op 0.40.0; sinds 0.40.1–0.43.0 veranderden `oefenscherm.py`,
   `oefenaar.py`, `rooster.py` en `cijferen.py`. De regelnummers hieronder zijn dus richtwaarden.
 - **Bewijs (per commit):** de volledige suite, de lange aapjestest (`LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=20

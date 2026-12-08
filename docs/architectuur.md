@@ -297,7 +297,11 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - `terminal/indeling.py`: welk vak waar staat. Van 80×24 groeien de vakken mee tot 120×40; daarboven (bv. de tty,
   240×67) blijft het blok zo groot en staat het in het midden. Bovenaan de reeks (een vak vanaf 30 rijen), links Vraag,
   Tip en Spiekbrief (`verdeel`), het klad als kolom (alleen waar er een klad is), rechts het maatje; met het
-  klokvenster open blijft de kolom van het maatje leeg. Geen enkel scherm telt zelf kolommen.
+  klokvenster open blijft de kolom van het maatje leeg. Geen enkel scherm telt zelf kolommen. Ook de vaste maten
+  (`HOOG`, `KLAD_ONDER`, `UITLEG_MIN`) en hoeveel regels een melding, hint of kop hoogstens krijgt (`KOP_MAX`,
+  `MELDING_MAX`, …) staan hier, elk met een naam.
+- `terminal/tekst.py`: tekst afbreken voor een vak (`regels`, `hint_regels` met " · " als breekpunt, `uitleg_regels`);
+  elk scherm met vakken gebruikt deze functies.
 - Elk invoer-object krijgt een rechthoek (`terminal/invoer.Plaats`): `x0` (de linkerkant; zonder `plaats` de vaste
   kolom van vroeger), `plaats(x, breed)` (in een vak: de stijl van de vakken, tekst voor de rand niet in het vak),
   `breedte()` (gemeten op wat het tekent), `hoogte(nagekeken)` en `randtekst()` (bv. "typrichting ←"). Een object dat
