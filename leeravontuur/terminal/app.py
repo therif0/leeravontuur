@@ -191,7 +191,7 @@ class App:
             self.startscherm()  # Esc op het titelscherm sluit het programma
 
     def venster_maat(self):
-        """Het scherm Venster (werk/schermgrootte.md): alleen bij het opstarten en alleen onder de beste maat. Toont de
+        """Het scherm Venster (werk/afgewerkt/schermgrootte.md): alleen bij het opstarten en alleen onder de beste maat. Toont de
         grootte van nu (live, terwijl het kind de rand sleept) en wat elke maat betekent; Enter = verder."""
         s = self.s
         if getattr(s.win, "nep", False) and not getattr(s.win, "schermmaat", False):

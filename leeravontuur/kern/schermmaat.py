@@ -1,4 +1,4 @@
-"""De grootte van het venster (werk/schermgrootte.md): de kleinste en de beste maat, en wat het scherm Venster bij het
+"""De grootte van het venster (werk/afgewerkt/schermgrootte.md): de kleinste en de beste maat, en wat het scherm Venster bij het
 opstarten zegt als het venster kleiner is dan de beste maat. Teksten met een rol, geen kleur (de terminal tekent)."""
 
 MINIMUM = (80, 24)   # kleiner kan niet: dan "Het venster is te klein"
