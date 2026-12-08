@@ -21,9 +21,18 @@ def vaardigheid(soort):
     return f"snelrekenen.{soort}"
 
 
+def _alleen_kaal(onderwerp, rng):
+    """Snelrekenen kent alleen kale sommen met een getal als antwoord (geen rest, meerkeuze of verhaal)."""
+    if onderwerp is H.TAFELS:
+        return {"soort": "tafel"}
+    if onderwerp is H.PLUSMIN:
+        return {"strategie": rng.choice(["compenseren", "splitsen"])}
+    return None
+
+
 def vraag(soort, leerjaar, vermijd=(), rng=random):
     onderwerp = rng.choice(SOORTEN[soort][1])
-    return onderwerp, onderwerp.maak(leerjaar, vermijd, rng=rng)
+    return onderwerp, onderwerp.maak(leerjaar, vermijd, rng=rng, data=_alleen_kaal(onderwerp, rng))
 
 
 def score(modus, ronde):

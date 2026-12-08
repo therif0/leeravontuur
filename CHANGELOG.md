@@ -19,6 +19,7 @@ Alles staat bij een onderwerp dat er al was, door elkaar met de andere vragen (g
 - **Cijferen › Optellen en Aftrekken**: de **Foutenjager**: een uitgewerkte som van een ander kind met één fout
   (onthouden vergeten, de kleinste van de grootste, lenen zonder de kolom links kleiner te maken). In welke kolom
   ging het mis?
+- **Snelrekenen** blijft bij kale sommen (geen rest, verhaal of meerkeuze tussen de snelle sommen).
 - Achter de schermen: een meerkeuzevraag kan nu ook regels boven de opties tonen (zoals de som bij de Foutenjager).
 
 ## 0.47.0 — Getallen lezen en schrijven, tellen en patronen
