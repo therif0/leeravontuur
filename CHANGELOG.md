@@ -2,6 +2,17 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.43.0 — Staartdeling op papier (Moeilijk en Heel moeilijk)
+- **Moeilijk en Heel moeilijk:** je maakt de staartdeling helemaal zelf, zoals op papier. Je schrijft de maalregel
+  (het − en de streep komen vanzelf), met Tab ga je naar de volgende regel, je haalt de cijfers zelf naar beneden en
+  je schrijft het quotiënt rechts, onder de deler (met ↑ boven de eerste regel, de komma met `,`). Met de pijltjes ga
+  je alle kanten op, en klikken op een vakje kan ook. `r` draait de typrichting om.
+- **De stippellijn** ┆ staat er ook hier, ook als je een fout cijfer neerhaalt.
+- **Enter = nakijken:** juist als het quotiënt klopt (en bij een rest: die staat onderaan). Is het fout, dan staat je
+  eerste fout in het rood met ✘ ("Je eerste fout zit bij 45 − 42."); ging het mis bij het neerhalen, dan licht de
+  stippellijn op. Schreef je geen tussenregels, dan is het gewoon fout, met de uitwerking eronder.
+- **F1** zegt alleen in welk blok je een redeneringsfout hebt; waar precies, zoek je zelf.
+
 ## 0.42.0 — Staartdeling: zelf nadenken vanaf Normaal
 - **Makkelijk** blijft het stappenplan: de vraag per stap ("Hoeveel keer gaat 7 in 45?").
 - **Normaal:** alleen de soort stap ("Stap 1: deel", "maal", "min", "neer"), zonder getallen: je zoekt zelf welke

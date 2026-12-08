@@ -12,7 +12,7 @@ from leeravontuur.kern.onderwerp import Vraag
 from leeravontuur.kern.wiskunde import cijferen as C
 from leeravontuur.terminal.nepscherm import NepScherm
 from leeravontuur.terminal.rooster import MAATJE_ONDER, MAATJE_X, RoosterInvoer, StaartInvoer
-from leeravontuur.terminal.scherm import Scherm
+from leeravontuur.terminal.scherm import BACKSPACE, Scherm
 
 try:
     from .test_schermen import ESC, F1, OK, Basis, naar_spiekbrief, staat_in
@@ -328,6 +328,116 @@ class TestMaalHulp(unittest.TestCase):
         self.assertEqual(ri.toets(10), ("432", D(432)))
 
 
+def papier_van(m):
+    """Het volledig juiste papier van een staartdeling: (regels, quotiënt, komma), zoals het kind het zou schrijven."""
+    rijen, q, komma = {}, {}, None
+    for c in m.controles():
+        if c["soort"] == "q":
+            q[c["plaats"]] = str(c["waarde"])
+        elif c["soort"] in ("maal", "min"):
+            cel = rijen.setdefault(c["rij"], {})
+            for j, d in enumerate(reversed(str(c["waarde"]))):
+                cel[c["plaats"] - j] = d
+        else:
+            rijen.setdefault(c["rij"], {})[c["index"]] = c["cijfer"]
+    deel = [st for st in m.stappen if st.soort == "deel"]
+    for k, st in enumerate(deel):
+        if st.komma_ervoor:
+            komma = k - 1
+    return rijen, q, komma
+
+
+class TestStaartPapier(unittest.TestCase):
+    """#17 S2: Moeilijk en Heel moeilijk = de staartdeling helemaal zelf, zoals op papier (de kern kijkt na)."""
+
+    def vragen(self):
+        for lj in leerjaren.LEERJAREN:
+            p = C.DELEN.parameters(lj)
+            for s in range(60 if p else 0):
+                yield C.DELEN.maak_met(p, random.Random(s))
+
+    def test_juist_papier_is_juist(self):
+        for v in self.vragen():
+            m = v.model
+            self.assertEqual(m.controles()[1]["soort"], "maal", v.tekst)  # altijd eerst een maalregel
+            rijen, q, komma = papier_van(m)
+            nk = m.nakijken_papier(rijen, q, komma)
+            self.assertIsNone(nk["fout"], v.tekst)
+            tekst, getal, d = C.DELEN.papier_nakijken(v, rijen, q, komma)
+            self.assertEqual((getal, d), (v.antwoord, None), v.tekst)
+            self.assertTrue(C.DELEN.nakijken(v, getal))
+            self.assertEqual(tekst, v.verwacht.replace(".", ","), v.tekst)
+
+    def test_elke_fout_is_de_eerste_fout(self):
+        """Eén cijfer fout op papier: de kern wijst precies die plaats aan, en bij neerhalen ook de stippellijn."""
+        for v in list(self.vragen())[::7]:
+            m = v.model
+            for j, c in enumerate(m.controles()):
+                rijen, q, komma = papier_van(m)
+                rijen = {r: dict(cel) for r, cel in rijen.items()}
+                if c["soort"] == "q":
+                    q[c["plaats"]] = str((c["waarde"] + 1) % 10)
+                elif c["soort"] == "neer":
+                    rijen[c["rij"]][c["index"]] = str((int(c["cijfer"]) + 1) % 10)
+                else:
+                    cel = rijen[c["rij"]]
+                    cel[c["plaats"]] = str((int(cel[c["plaats"]]) + 1) % 10)
+                f = m.nakijken_papier(rijen, q, komma)["fout"]
+                self.assertIsNotNone(f, (v.tekst, c))
+                self.assertEqual((f["soort"], f["rij"]), (c["soort"], c["rij"]), (v.tekst, c))
+                if c["soort"] == "neer":
+                    self.assertEqual(f["stippel"], c["index"])
+
+    def test_verkeerde_kolom_neergehaald(self):
+        m = staart_vraag().model  # 452 : 7
+        rijen = {1: {0: "4", 1: "2"}, 2: {1: "3"}, 3: {1: "2", 2: "8"}}
+        t = m.papier(rijen | {2: {1: "3", 2: "2"}})
+        self.assertIn((1, m.kolom(2)), t["stippels"])  # de stippellijn: de 2 kwam naar beneden
+        f = m.nakijken_papier(rijen | {2: {0: "3", 1: "2"}}, {0: "6", 1: "4"}, None)["fout"]
+        self.assertEqual(f["soort"], "min")  # 32 onder de 4 en de 5: de aftrekking klopt niet meer
+
+    def test_meldingen(self):
+        v = staart_vraag()
+        juist = {1: {0: "4", 1: "2"}, 2: {1: "3", 2: "2"}, 3: {1: "2", 2: "8"}, 4: {2: "4"}}
+        self.assertEqual(C.DELEN.papier_nakijken(v, juist, {}, None), (None, "Schrijf eerst het quotiënt: rechts, onder de deler."))
+        self.assertEqual(C.DELEN.papier_nakijken(v, juist, {0: "6", 2: "4"}, None)[0], None)  # een gat
+        # juist quotiënt, de rest ontbreekt: fout
+        tekst, getal, d = C.DELEN.papier_nakijken(v, {}, {0: "6", 1: "4"}, None)
+        self.assertEqual((tekst, getal, d[1]), ("64", None, "Schrijf de rest onderaan: wat blijft er over?"))
+        # geen tussenregels en fout: gewoon fout (de gewone diagnose)
+        self.assertIsNone(C.DELEN.papier_nakijken(v, {}, {0: "6", 1: "5"}, None)[2])
+        # de tussenregels kloppen maar stoppen te vroeg
+        d = C.DELEN.papier_nakijken(v, {1: {0: "4", 1: "2"}, 2: {1: "3"}}, {0: "6"}, None)[2]
+        self.assertIn("stoppen te vroeg", d[1])
+        # … maar een fout cijfer verder in het quotiënt wordt wel aangewezen
+        d = C.DELEN.papier_nakijken(v, {1: {0: "4", 1: "2"}, 2: {1: "3"}}, {0: "6", 1: "5"}, None)[2]
+        self.assertEqual(d, ("staart_te_veel", "Je eerste fout zit in het quotiënt: hoeveel keer gaat 7 in 32?"))
+        # te veel geschat in het quotiënt
+        d = C.DELEN.papier_nakijken(v, {1: {0: "4", 1: "9"}}, {0: "7"}, None)[2]
+        self.assertEqual(d[0], "staart_te_veel")
+        d = C.DELEN.papier_nakijken(v, juist | {2: {1: "2", 2: "2"}}, {0: "6", 1: "3"}, None)[2]
+        self.assertEqual(d, ("staart_min", "Je eerste fout zit bij 45 − 42 (regel 2)."))
+        # tussenfouten bij een juiste uitkomst tellen niet (beslissing 3)
+        self.assertIsNone(C.DELEN.papier_nakijken(v, juist | {3: {1: "2", 2: "9"}}, {0: "6", 1: "4"}, None)[2])
+
+    def test_f1_zegt_alleen_het_blok(self):
+        v = staart_vraag()
+        rijen = {1: {0: "4", 1: "2"}, 2: {1: "3", 2: "2"}, 3: {1: "2", 2: "1"}}
+        self.assertEqual(C.DELEN.papier_hulp(v, rijen, {0: "6", 1: "3"}, None),
+                         "Hé, je hebt een redeneringsfout in blok 2 (regel 3 en 4).")
+        self.assertEqual(C.DELEN.papier_hulp(v, rijen | {3: {1: "2", 2: "8"}}, {0: "6", 1: "4"}, None), C.DELEN.tip(v))
+
+    def test_komma_in_het_quotient(self):
+        for v in self.vragen():
+            if v.data["soort"] != "komma":
+                continue
+            rijen, q, komma = papier_van(v.model)
+            self.assertIsNotNone(komma, v.tekst)
+            self.assertEqual(C.DELEN.papier_nakijken(v, rijen, q, None)[1] == v.antwoord, False, v.tekst)
+            self.assertIn("komma", C.DELEN.papier_nakijken(v, rijen, q, None)[2][1])
+            break
+
+
 def staart_vraag():
     g, st, q, r = C.staart_stappen(D(452), 7, 0)
     return Vraag(C.DELEN.id, f"{C.DELEN.id}:452:7", "452 : 7 =", q, invoer="staart", model=Staartdeling(g, 7, st, r),
@@ -473,6 +583,58 @@ class TestSchermen(Basis):
         scherm = Scherm(NepScherm(), Instellingen(), False)
         si.buf = "9" * 9
         si.teken(scherm, 0)
+
+    def test_staartdeling_moeilijk_op_papier(self):
+        """#17 S2: Moeilijk = alles zelf; Tab = volgende regel, ↑ boven regel 1 = het quotiënt; juist = bewaard."""
+        o = self.opslag(("Test", "5"))
+        toetsen = ["r", *"42", TAB, curses.KEY_RIGHT, *"32", TAB, *"28", TAB, curses.KEY_RIGHT, "4",
+                   *[curses.KEY_UP] * 4, *"64", OK]
+        with mock.patch.object(C.DELEN, "maak", side_effect=[staart_vraag(), staart_vraag()]):
+            scherm, app = self.speel([*naar_onderwerp(C.DELEN, niveau="3"), *toetsen, *STOP], opslag=o)
+        rij = o.antwoorden(app.kind.id)[0]
+        self.assertEqual((rij["juist"], rij["gegeven"]), (1, "64 rest 4"))
+        bezig = next(b for b in scherm.beelden if "Tab = volgende regel" in b and "  4  │" in b)
+        self.assertIn("− 4 2 ┆", bezig)  # de stippellijn: de 2 kwam naar beneden
+        self.assertIn("[,] komma", bezig)
+
+    def test_staartdeling_moeilijk_eerste_fout(self):
+        """Fout: de eerste fout op papier staat met ✘ en in de uitleg; bewaard met de diagnose."""
+        o = self.opslag(("Test", "5"))
+        toetsen = ["r", *"42", TAB, curses.KEY_RIGHT, *"31", TAB, *"21", TAB, *"10", *[curses.KEY_UP] * 4, *"63", OK]
+        with mock.patch.object(C.DELEN, "maak", side_effect=[staart_vraag(), staart_vraag()]):
+            scherm, app = self.speel([*naar_onderwerp(C.DELEN, niveau="4"), *toetsen, *STOP], opslag=o)
+        rij = o.antwoorden(app.kind.id)[0]
+        self.assertEqual((rij["juist"], rij["diagnose"], rij["gegeven"]), (0, "staart_neer", "63 rest 10"))
+        fout = next(b for b in scherm.beelden if "Je eerste fout zit bij het neerhalen van de 2" in b)
+        self.assertIn("✘     3 1", fout)
+
+    def test_staartdeling_moeilijk_klikken_en_komma(self):
+        """Klikken op een vakje = daar schrijven; de komma zet je met , in het quotiënt; nooit een crash."""
+        v = staart_vraag()
+        si = StaartInvoer(v, C.DELEN)
+        si.zet_niveau(2)
+        scherm = Scherm(NepScherm(), Instellingen(), False)
+        si.teken(scherm, 0)
+        si.toets(("q", 0))
+        for k in "6,4":
+            si.toets(ord(k))
+        self.assertEqual((si.q, si.komma), ({0: "6", 1: "4"}, 0))
+        si.toets(curses.KEY_LEFT)
+        si.toets(curses.KEY_LEFT)
+        si.toets(ord(","))  # op de 6: nog eens = weg
+        self.assertIsNone(si.komma)
+        si.toets(ord(","))
+        self.assertEqual(si.komma, 0)
+        si.toets(("cel", 1, 1))
+        self.assertEqual(si.pos, (1, 1))
+        rng = random.Random(3)
+        toetsen = [*b"0123456789 ,rR", TAB, OK, *BACKSPACE, curses.KEY_LEFT, curses.KEY_RIGHT, curses.KEY_UP,
+                   curses.KEY_DOWN, curses.KEY_DC, ("cel", 9, 9), ("q", 5)]
+        for _ in range(3000):  # aapjes: elke toets, telkens tekenen
+            si.toets(rng.choice(toetsen))
+            si.teken(Scherm(NepScherm(), Instellingen(), False), 0)
+            si.teken(Scherm(NepScherm(), Instellingen(), False), 0, False)
+            si.hulp(C.DELEN)
 
     def test_staartdeling_met_fout(self):
         o = self.opslag(("Test", "5"))

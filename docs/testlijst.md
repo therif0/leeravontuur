@@ -65,7 +65,11 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
 - [ ] **Cijferen → Staartdeling:** de deling groeit stap voor stap mee. **Makkelijk:** de vraag per stap ("Hoeveel
   keer gaat 7 in 45?"). **Normaal:** alleen "Stap 1: deel"; wat je typt, staat in de deling zelf (de cursor staat waar
   het hoort); bij "Stap 4: neer" duw je spatie en het cijfer komt naar beneden. Op beide niveaus toont een
-  stippellijn ┆ welk cijfer naar beneden kwam.
+  stippellijn ┆ welk cijfer naar beneden kwam. **Moeilijk en Heel moeilijk:** alles zelf, zoals op papier: de
+  maalregel (het − en de streep komen vanzelf), Tab = de minregel, de cijfers neerhalen, ↑ boven de eerste regel = het
+  quotiënt (`,` = de komma). Enter: juist als het quotiënt (en de rest onderaan) klopt. Maak eens een fout: de eerste
+  foute regel staat met ✘ in het rood (bij neerhalen ook de stippellijn) en de uitleg zegt waar. F1 zegt alleen in welk
+  blok een redeneringsfout zit.
 - [ ] **Breuken en procenten → Herkennen:** bij "Arceer …" kleur je stukken met spatie of een klik.
 - [ ] **Breuken en procenten → Honderdveld:** `r` kleurt een hele rij; "35 van de 100" telt mee.
 - [ ] **Meten → Oppervlakte (m²), toets H (tabel-oefening):** de tabel heeft 2 vakjes per eenheid, met ha, a en ca eronder.

@@ -220,6 +220,157 @@ class Staartdeling:
         tekst = ["".join(r.get(x, " ") for x in range(max(r, default=-1) + 1)) for r in regels]
         return {"regels": tekst, "quotient": quotient, "plek": plek, "getypt": getypt, "stippels": stippels}
 
+    # ---- op papier (Moeilijk en Heel moeilijk, #17 S2) -----------------------------------------------------------
+    # Het kind schrijft alles zelf. `rijen` = {regel: {index van een cijfer van het deeltal: "cijfer"}}; regel 1, 3, 5…
+    # zijn maalregels (het − en de streep komen vanzelf), regel 2, 4, 6… minregels met de neergehaalde cijfers.
+    # `qcijfers` = {plaats: "cijfer"} van het quotiënt (van links), `komma` = na welke plaats de komma staat (of None).
+
+    @staticmethod
+    def lijn(r):
+        """De tekenregel van regel r (0 = het deeltal; tussen een maal- en een minregel staat de streep)."""
+        return 3 * ((r + 1) // 2) - 2 * (r % 2) if r else 0
+
+    def max_regels(self):
+        """Zoveel regels mag het kind schrijven: de regels van de uitwerking en een blok extra."""
+        return sum(st.soort in ("maal", "min") for st in self.stappen) + 2
+
+    @staticmethod
+    def quotient_tekst(qcijfers, komma):
+        """Het quotiënt zoals het kind het schreef ("" = leeg, None = er staat een gat in)."""
+        if not qcijfers:
+            return ""
+        n = max(qcijfers) + 1
+        if any(i not in qcijfers for i in range(n)):
+            return None
+        return "".join(qcijfers[i] + ("," if komma == i and i < n - 1 else "") for i in range(n))
+
+    def neergehaald(self, rijen, r):
+        """De indexen van de neergehaalde cijfers in minregel r: rechts van de maalregel erboven."""
+        boven = rijen.get(r - 1) or {}
+        if r % 2 or not boven:
+            return set()
+        return {i for i in (rijen.get(r) or {}) if i > max(boven)}
+
+    def papier(self, rijen, qcijfers=None, komma=None, tot=0):
+        """Wat er op papier staat: {"regels": tekst links, "quotient": tekst, "stippels": {(tekenregel, kolom)}}.
+        `tot` = toon zeker de regels tot daar (de cursor)."""
+        k = self.komma_index()
+        lijnen = [{self.kolom(i): c for i, c in enumerate(self.cijfers())}]
+        if k < len(self.cijfers()):
+            lijnen[0][self.kolom(k) - 1] = ","
+        laatste = max([r for r, cel in rijen.items() if cel] + [tot, 0])
+        for r in range(1, laatste + 1):
+            while len(lijnen) <= self.lijn(r):
+                lijnen.append({})
+            cel = rijen.get(r) or {}
+            lijnen[self.lijn(r)].update({self.kolom(i): c for i, c in cel.items() if 0 <= i < len(self.cijfers())})
+            if r % 2 and cel:  # een maalregel: het minteken en de streep eronder
+                lijnen[self.lijn(r)][self.kolom(min(cel)) - 2] = "−"
+                if r < laatste:
+                    lijnen.append({})
+                    lijnen[self.lijn(r) + 1].update({x: "─" for x in range(self.kolom(min(cel)), self.kolom(max(cel)) + 1)})
+        stippels = set()
+        for r in range(2, laatste + 1, 2):
+            for i in self.neergehaald(rijen, r):
+                stippels.update((rr, self.kolom(i)) for rr in range(1, self.lijn(r)))
+        stippels = {(rr, x) for rr, x in stippels if x not in lijnen[rr]}
+        tekst = ["".join(r.get(x, " ") for x in range(max(r, default=-1) + 1)) for r in lijnen]
+        q = self.quotient_tekst(qcijfers or {}, komma)
+        return {"regels": tekst, "quotient": q or "", "stippels": stippels}
+
+    def controles(self):
+        """Wat er op papier moet staan, in de volgorde waarin je het schrijft: dicts met "soort" (q, maal, min, neer),
+        "rij" (de regel), "blok" en wat ervoor nodig is (waarde, plaats, cur, q, product, index, cijfer)."""
+        cijfers = self.cijfers()
+        uit, rij, cur, q, wacht = [], 0, None, None, None
+        for st in self.stappen:
+            if st.soort == "deel":
+                if cur is None:
+                    cur = int(cijfers[:st.plaats + 1])
+                q = st.antwoord
+                wacht = {"soort": "q", "plaats": sum(c["soort"] == "q" for c in uit), "waarde": q, "cur": cur,
+                         "rij": rij}
+                uit.append(wacht)
+            elif st.soort == "maal":
+                rij += 1 + (rij % 2)  # altijd een maalregel (oneven)
+                if wacht:
+                    wacht["rij"] = rij
+                uit.append({"soort": "maal", "rij": rij, "waarde": st.antwoord, "plaats": st.plaats, "q": q, "cur": cur})
+            elif st.soort == "min":
+                rij += 1
+                uit.append({"soort": "min", "rij": rij, "waarde": st.antwoord, "plaats": st.plaats, "cur": cur,
+                            "product": cur - st.antwoord})
+            else:
+                if rij == 0 or rij % 2:
+                    rij += 2 - rij % 2
+                uit.append({"soort": "neer", "rij": rij, "index": st.plaats, "cijfer": cijfers[st.plaats]})
+                cur = st.antwoord
+            wacht = wacht if st.soort == "deel" else None
+        for c in uit:
+            c["rij"] = max(c["rij"], 1)
+            c["blok"] = (c["rij"] + 1) // 2
+        return uit
+
+    def nakijken_papier(self, rijen, qcijfers, komma):
+        """Kijkt het papier na: {"uitkomst": quotiënt als tekst (of None), "rest": de onderste minregel als getal (of
+        None), "regels": of er tussenregels staan, "fout": de eerste foute controle (met "stand" fout of leeg en
+        eventueel "stippel": de index van een verkeerd neergehaald cijfer) of None, "te_vroeg": de tussenregels
+        kloppen maar stoppen te vroeg}. Juist of fout beslist het onderwerp (het quotiënt en de rest)."""
+        rijen = {r: cel for r, cel in rijen.items() if cel}
+        q = [qcijfers[i] for i in sorted(qcijfers)]
+        controles = self.controles()
+        nul = 0  # een 0 vooraan in het quotiënt telt niet
+        if controles and controles[0]["soort"] == "q" and controles[0]["waarde"]:
+            while len(q) > 1 and q[0] == "0":
+                q.pop(0)
+                nul += 1
+        standen = []
+        neer_bij = {}
+        for c in controles:
+            if c["soort"] == "neer":
+                neer_bij.setdefault(c["rij"], set()).add(c["index"])
+        for c in controles:
+            cel = rijen.get(c["rij"], {})
+            stand, stippel = "leeg", None
+            if c["soort"] == "q":
+                if c["plaats"] < len(q):
+                    stand = "goed" if q[c["plaats"]] == str(c["waarde"]) else "fout"
+            elif c["soort"] in ("maal", "min"):
+                links = {i: d for i, d in cel.items() if i <= c["plaats"]}
+                rechts = set(cel) - set(links) - (neer_bij.get(c["rij"], set()) if c["soort"] == "min" else set())
+                if c["soort"] == "min" and not links and cel and c["waarde"] == 0:
+                    stand = "goed"  # 42 − 42: de 0 hoef je niet te schrijven
+                elif links or (c["soort"] == "maal" and cel):
+                    waarde = sum(int(d) * 10 ** (c["plaats"] - i) for i, d in links.items())
+                    stand = "goed" if waarde == c["waarde"] and not (c["soort"] == "maal" and rechts) else "fout"
+            else:
+                if c["index"] in cel:
+                    stand = "goed" if cel[c["index"]] == c["cijfer"] else "fout"
+                    stippel = c["index"] if stand == "fout" else None
+                else:
+                    vreemd = sorted(i for i in self.neergehaald(rijen, c["rij"]) if i not in neer_bij.get(c["rij"], ()))
+                    if vreemd:  # in de verkeerde kolom neergehaald
+                        stand, stippel = "fout", vreemd[0]
+            standen.append((c, stand, stippel))
+        grens = max([j for j, (c, stand, _) in enumerate(standen) if stand != "leeg" and c["soort"] != "q"], default=-1)
+        fout = None
+        na = [(c, stand, stippel) for c, stand, stippel in standen[grens + 1:] if c["soort"] == "q" and stand == "fout"]
+        for c, stand, stippel in standen[:grens + 1] + na[:1]:  # na de laatste regel: nog een fout cijfer in het quotiënt
+            if stand != "goed":
+                fout = dict(c, stand=stand, stippel=stippel)
+                if c["soort"] == "q":
+                    fout["vak"] = sorted(qcijfers)[c["plaats"] + nul] if c["plaats"] + nul < len(qcijfers) else None
+                    if c["plaats"] < len(q):
+                        fout["gegeven"] = int(q[c["plaats"]])
+                break
+        laatste_min = max([c["rij"] for c in controles if c["soort"] == "min"], default=None)
+        rest = None
+        if laatste_min in rijen:
+            rest = int("".join(rijen[laatste_min][i] for i in sorted(rijen[laatste_min])))
+        return {"uitkomst": self.quotient_tekst(qcijfers, komma), "rest": rest, "regels": bool(rijen), "fout": fout,
+                "te_vroeg": fout is None and grens < len(standen) - 1 and bool(rijen),
+                "laatste": max(rijen, default=0)}
+
 
 @dataclass
 class Breukbalk:
