@@ -2,7 +2,7 @@
 
 This folder explains every file of the project, down to every function and who calls it. It exists so that the
 code can be inspected in full detail without reading it all. First made for version 0.28.0 (commit `6f33a3b`), brought
-up to date for version 0.43.3 (the consistency audit, `werk/consistentie.md`).
+up to date for version 0.43.3 (the consistency audit, `werk/afgewerkt/consistentie.md`).
 
 **How the 0.43.3 update was done** (the father, 8/12: only what changed since 0.28.0, plus `index.json`):
 - The facts (line numbers, parameters, imports, calls, `called_by`) were made again from the syntax tree for every

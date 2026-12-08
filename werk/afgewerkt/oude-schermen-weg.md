@@ -5,7 +5,7 @@ weer slank". Dit is fase 8 van `werk/afgewerkt/schermen.md` ("Beta → iedereen"
 op de nieuwe schermen") vervalt: de vader beslist nu.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** klaar. Alle fasen A–D zijn samengevoegd; het vervolg is de audit `werk/consistentie.md`.
+- **Nu:** klaar. Alle fasen A–D zijn samengevoegd; het vervolg is de audit `werk/afgewerkt/consistentie.md`.
 - **Wacht op de vader:** niets (de release van 0.40.0: `release-0.40.0.sh`, de sessie mocht geen tag maken).
 - **Bewijs:** de volledige suite, de lange aapjestest (`LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=20
   LEERAVONTUUR_AAP_RONDES=3`, `-p test_stabiliteit.py`), de Gemengd-aapjestest (`-p test_gemengd.py -k aapjes`) en de
@@ -74,7 +74,7 @@ kring van imports); de tip-code van zinsdelen/werkwoord was al samen (`stappenhu
 - **Compact-regel** (de vader, 6/12): in CLAUDE.md één regel die naar het actieve werkbestand wijst (Status: in
   aanbouw, het blok "Hervatten" en de regel "Nu"); in `werk/README.md` het vaste blok Hervatten als sjabloon (Nu,
   Wacht op de vader, Bewijs, Valkuilen).
-- Daarna: de audit `werk/consistentie.md` (taak van de vader, 6/12: inventaris, fasen, vragen; stoppen, bouwen pas na
+- Daarna: de audit `werk/afgewerkt/consistentie.md` (taak van de vader, 6/12: inventaris, fasen, vragen; stoppen, bouwen pas na
   "actie").
 
 Daarna (apart, als issue of eigen werkbestand): #85, #86 (kleine dingen op de nieuwe schermen), fase 7.

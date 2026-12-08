@@ -1,12 +1,12 @@
 # Issues opruimen (7/12/2026)
 
 **Status:** in aanbouw (de vader: "actie", 7/12). Volgorde: I1 (0.40.1), #88 sluiten, I2 (0.41.0, #19), dan de
-schets voor #17; daarna de audit (`werk/consistentie.md`) en de schets voor #95.
+schets voor #17; daarna de audit (`werk/afgewerkt/consistentie.md`) en de schets voor #95.
 
 **Hervatten:** lees de regel **Nu**; elke fase op een eigen branch met een pull request (zie CLAUDE.md).
 
 **Nu:** I1 (0.40.1), I2 (0.41.0, #19) en #17 (0.42.0–0.43.0, `werk/afgewerkt/staartdeling.md`) zijn samengevoegd;
-#88 en #17 gesloten. Wacht op de vader: de audit (`werk/consistentie.md`), dan de schets voor #95.
+#88 en #17 gesloten. Wacht op de vader: de audit (`werk/afgewerkt/consistentie.md`), dan de schets voor #95.
 
 ## De open issues
 | Issue | Wat | Oplossing | Kind merkt | Werk |
