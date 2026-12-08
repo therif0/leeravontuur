@@ -14,7 +14,7 @@ from ..kern.modellen import Breukbalk, Wijzerklok
 from ..kern.wiskunde.grootheden import klok_tekst
 from . import modellen as M
 from .invoer import Plaats
-from .scherm import ENTER, ESC, HULP
+from .scherm import ENTER, ENTER_TOETS, ESC, HULP
 
 NOEMER_MAX = 20
 
@@ -38,10 +38,10 @@ class BalkInvoer(Plaats):
 
     def knoppen(self):
         if self.vast:
-            return [("spatie", "arceer", ord(" ")), ("Enter", "klaar", 10), ("F1", "tip", HULP),
+            return [("spatie", "arceer", ord(" ")), ("Enter", "klaar", ENTER_TOETS), ("F1", "tip", HULP),
                     ("Esc", "stoppen", ESC)]
         return [("spatie", "arceer", ord(" ")), ("↑", "", curses.KEY_UP), ("↓", "noemer", curses.KEY_DOWN),
-                ("v", "vereenvoudig", ord("v")), ("Enter", "ok", 10), ("Esc", "stop", ESC)]
+                ("v", "vereenvoudig", ord("v")), ("Enter", "ok", ENTER_TOETS), ("Esc", "stop", ESC)]
 
     def teken(self, s, y, uitslag=None, hulp=False):
         bezig = uitslag is None
@@ -119,7 +119,7 @@ class VeldInvoer(Plaats):
         return 10
 
     def knoppen(self):
-        return [("spatie", "kleur", ord(" ")), ("r", "hele rij", ord("r")), ("Enter", "klaar", 10),
+        return [("spatie", "kleur", ord(" ")), ("r", "hele rij", ord("r")), ("Enter", "klaar", ENTER_TOETS),
                 ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
 
     def teken(self, s, y, uitslag=None, hulp=False):
@@ -185,7 +185,7 @@ class CoordInvoer(Plaats):
         return len(self.kaart.ys()) + 1
 
     def knoppen(self):
-        return [("←→↑↓", "verplaats", None), ("Enter", "hier!", 10), ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
+        return [("←→↑↓", "verplaats", None), ("Enter", "hier!", ENTER_TOETS), ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
 
     def teken(self, s, y, uitslag=None, hulp=False):
         bezig = uitslag is None
@@ -249,7 +249,7 @@ class KlokInvoer(Plaats):
         return self.h
 
     def knoppen(self):
-        return [("←→↑↓", "draaien", None), ("Enter", "zo staat hij goed", 10), ("F1", "tip", HULP),
+        return [("←→↑↓", "draaien", None), ("Enter", "zo staat hij goed", ENTER_TOETS), ("F1", "tip", HULP),
                 ("Esc", "stoppen", ESC)]
 
     def teken(self, s, y, uitslag=None, hulp=False):

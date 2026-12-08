@@ -8,7 +8,7 @@ from ...kern import feedback, foutlog, klok, leerjaren, licentie, rapporten, ree
 from ...kern.instellingen import STRAFFEN
 from ...kern.paden import documenten_map
 from .. import curriculum
-from ..scherm import ENTER, ESC, TerugNaar, Vergrendeld
+from ..scherm import ENTER, ENTER_TOETS, ESC, TerugNaar, Vergrendeld
 from .gemengd import namen_tekst
 
 HOOFD = "Leeravontuur"
@@ -167,7 +167,7 @@ class Ouderdeel:
     def lijst(self, kr, titel, items, sel=0, melding=""):
         """Een lijst 'naam: waarde' om te wijzigen. Geeft de gekozen index of None (Esc)."""
         s = self.s
-        knoppen = [("↑↓", "kiezen", None), ("Enter", "wijzigen", 10), ("Esc", "terug", ESC)]
+        knoppen = [("↑↓", "kiezen", None), ("Enter", "wijzigen", ENTER_TOETS), ("Esc", "terug", ESC)]
         while True:
             if s.te_klein():
                 continue
@@ -381,7 +381,7 @@ class Ouderdeel:
     def antwoorden_van(self, kr, kind):
         """De laatste antwoorden (nieuwste eerst): ↑↓ kiezen, Enter = details, H = in de herhaalbak."""
         s = self.s
-        knoppen = [("↑↓", "kiezen", None), ("Enter", "details", 10), ("H", "in de herhaalbak", ord("h")),
+        knoppen = [("↑↓", "kiezen", None), ("Enter", "details", ENTER_TOETS), ("H", "in de herhaalbak", ord("h")),
                    ("Esc", "terug", ESC)]
         sel = top = 0
         melding = ""

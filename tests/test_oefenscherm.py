@@ -142,6 +142,19 @@ HINT_TE_KRAP = {  # (onderwerp, leerjaar): waar de hint op 80×24 echt niet past
 }
 
 
+class TestEenAfbreking(unittest.TestCase):
+    """E1 (0.43.1): elk scherm met vakken breekt een melding, hint en uitleg met dezelfde functies (terminal/tekst.py)."""
+
+    def test_een_plaats(self):
+        from leeravontuur.terminal import taalvakken, tekst, vraagstukvakken
+        for mod in (OS, taalvakken, vraagstukvakken):
+            self.assertIs(mod.regels, tekst.regels, mod.__name__)
+            self.assertIs(mod.hint_regels, tekst.hint_regels, mod.__name__)
+        self.assertIs(OS.uitleg_regels, tekst.uitleg_regels)
+        self.assertEqual(tekst.regels("", 10), [""])
+        self.assertEqual(tekst.hint_regels("Typ een getal · Enter", 14), ["Typ een getal", "Enter"])
+
+
 class TestHeleHint(Basis):
     """#86: de hint onder (of naast) het object staat er helemaal, voor elke soort vraag van elk onderwerp."""
 

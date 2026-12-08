@@ -1,5 +1,5 @@
 """De werkwoordmachine: een zin met een gat, het denkschema in stappen (Taal › Werkwoordspelling, docs/taal.md). Een
-invoer-object voor terminal/oefenaar.py, zoals de zinsontleder (eigen_tekst, eigen_tip, extra, uitleg_na).
+invoer-object voor terminal/oefenaar.py, zoals de zinsontleder (extra, uitleg_na).
 
 De vader (10/11):
 - stap voor stap zoals bij Zinsdelen: wie doet het, de stam, de regel ('t kofschip), dan de vorm typen;
@@ -14,11 +14,9 @@ import curses
 import textwrap
 
 from ..kern.taal import werkwoorden as W
-from .scherm import BACKSPACE, ENTER, ESC, HULP, teken_van
+from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .stappenhulp import StappenHulp
 
-TAB = 9
-RIJ = 6                # de zin: RIJ rijen onder de opdracht (onder het maatje), op kolom x0 + 3
 OPDRACHT_BREED = 56    # tot rij 9 staat rechts het maatje
 MAX_WOORD = 16         # zoveel letters kan je typen
 
@@ -50,11 +48,11 @@ class WerkwoordInvoer(StappenHulp):
     # ---- vorm ---------------------------------------------------------------------------------------
     def knoppen(self):
         if self.nu.soort == "keuze":
-            k = [("↑↓", "kies", None), ("Enter", "ok", 10)]
+            k = [("↑↓", "kies", None), ("Enter", "ok", ENTER_TOETS)]
         elif self.nu.soort == "woord":
-            k = [("←→", "woord", None), ("Enter", "kies", 10)]
+            k = [("←→", "woord", None), ("Enter", "kies", ENTER_TOETS)]
         else:
-            k = [("Enter", "controleren", 10)]
+            k = [("Enter", "controleren", ENTER_TOETS)]
         k.append(("F1", "tip", HULP))
         if self.kan_wisselen:
             k.append(("Tab", "stappen" if self.direct else "meteen typen", TAB))

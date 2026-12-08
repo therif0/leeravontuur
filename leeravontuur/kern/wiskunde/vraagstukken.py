@@ -20,7 +20,7 @@ from pathlib import Path
 
 from .. import verhaal as V
 from ..getal import fmt, fmt_groot, lees_getal
-from ..klad import analyseer, lees_regel
+from ..klad import analyseer
 from ..modellen import Gegeven, Keuze, Rekenstap, Speur, Verhaal
 from ..onderwerp import Onderwerp, Vraag
 from .grootheden import duur_tekst, klok_tekst, lees_duur, lees_klok

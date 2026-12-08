@@ -36,6 +36,7 @@ def compact_beeld(c):
     return uit
 
 
+COMPACT_B = 4 * (CIJFER_B + 1) + 2  # zonder kader: 22 kolommen
 COMPACT_H = 3  # zonder kader: als er weinig plaats is (de klok in de terminal staat ernaast)
 
 

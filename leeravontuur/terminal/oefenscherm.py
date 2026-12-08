@@ -30,9 +30,10 @@ from ..kern.modellen import Getallenlijn, Wijzerklok
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .invoer import _Meetvlak
 from .kladblad import LEEG_ENTER, Kladblad, kort
-from .scherm import ENTER, ESC, HULP, teken_van
+from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
+from .tekst import hint_regels, regels, uitleg_regels
 from .werkwijze import (ANTWOORD, GEEN_TWEEDE_KANS, HINTS, INVOER, KLAD, KLAD_BREED, KLAD_HINT, KORT_HULP, LOF,
-                        MEER_HULP, ONLEESBAAR, TAB, VAK, vraagtekst)
+                        MEER_HULP, ONLEESBAAR, VAK, VAK_STANDAARD, vraagtekst)
 
 # de invoer-objecten in het vak Vraag: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
 # schatkaart en de wijzers (fase 4b)
@@ -40,9 +41,6 @@ INVOER_VAK = {"rooster", "staart", "balk", "veld", "coord", "wijzers"}
 GEEN_TIP = {"rooster": "F1 = een tip voor dit vakje.", "staart": "F1 = een tip voor deze stap."}
 RUSTIG = curses.KEY_F3  # Rustig: alleen Vraag, Antwoord en Klad (de keuze van het kind wordt onthouden)
 SPIEK_TIP = "Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraag."
-DIGI_B = 4 * (DG.CIJFER_B + 1) + 2  # het digitale klokje zonder kader (compact): 22 kolommen
-HOOG = 7  # een model met meer rijen is hoog: wat eronder zou komen (het antwoord, de melding) komt ernaast
-KLAD_ONDER = 5  # het klad onder de vraag (als een breed model geen plaats laat voor een klad-kolom): minstens zoveel rijen
 
 
 def gewoon(v):
@@ -63,20 +61,6 @@ def ruim(tekst):
     return re.sub(r" ?([+−×:=]) ?", r"  \1  ", tekst).strip()
 
 
-def regels(tekst, breed, inspring=""):
-    return textwrap.wrap(tekst, breed, subsequent_indent=inspring) or [""]
-
-
-def hint_regels(tekst, breed):
-    """Een hint met " · " ertussen: een nieuwe regel tussen de stukken, niet midden in een stuk."""
-    uit = [""]
-    for stuk in tekst.split(" · "):
-        if uit[-1] and len(uit[-1]) + 3 + len(stuk) > breed:
-            uit.append("")
-        uit[-1] += (" · " if uit[-1] else "") + stuk
-    return [r for u in uit for r in regels(u, breed)]
-
-
 class OefenScherm:
     """Het deel van de Oefenaar dat een vraag in vakken stelt en tekent (mixin: alleen samen met Oefenaar)."""
 
@@ -91,7 +75,7 @@ class OefenScherm:
 
     def _stel_rooster(self, kr, o, v, soort, ses, nr, resultaten, vrij):
         """Een invoer-object in vakken: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
-        schatkaart en de wijzers (fase 4b). Hetzelfde nakijken en bewaren als Oefenaar._stel_vraag, ook de tweede
+        schatkaart en de wijzers (fase 4b). Hetzelfde nakijken en bewaren als _stel_gewoon, ook de tweede
         kans (niet waar het object zelf stap voor stap nakijkt: GEEN_TWEEDE_KANS)."""
         s = self.s
         obj = INVOER[v.invoer](v, o)
@@ -117,7 +101,7 @@ class OefenScherm:
                 continue
             if goed is not None:
                 laatste = not vrij and nr == self.totaal - 1
-                knoppen = [("Enter", "naar je resultaat" if laatste else "volgende vraag", 10),
+                knoppen = [("Enter", "naar je resultaat" if laatste else "volgende vraag", ENTER_TOETS),
                            ("Esc", "stoppen", ESC)]
             else:
                 knoppen = obj.knoppen()
@@ -167,7 +151,7 @@ class OefenScherm:
             buf, getal = uit
             goed = o.nakijken(v, getal) and not obj.fouten
             d = (obj.diagnose or o.diagnose_rijen(v, obj.rijen())) or o.diagnose(v, getal)
-            if not goed and tweede and eerste_fout is None:  # de tweede kans (zoals Oefenaar._stel_vraag)
+            if not goed and tweede and eerste_fout is None:  # de tweede kans (zoals _stel_gewoon)
                 eerste_fout = buf.strip()
                 self.kans_melding = (d[1] if d else "Nog niet juist.") + " Probeer nog eens."
                 goed, d, getal = None, None, None
@@ -229,7 +213,7 @@ class OefenScherm:
         melding = getattr(self, "kans_melding", "") or obj.melding
         melding_rol = "fout" if getattr(self, "kans_melding", "") else obj.melding_rol
         ob = obj.breedte(s)
-        naast = bool(getattr(obj, "naast", None)) and b.w - ob - 3 >= DIGI_B  # een hoog object: de tekst ernaast
+        naast = bool(getattr(obj, "naast", None)) and b.w - ob - 3 >= DG.COMPACT_B  # een hoog object: de tekst ernaast
         if naast:
             mx, mw, my = b.x + ob + 3, b.w - ob - 3, oy + 3
         else:
@@ -394,11 +378,10 @@ class OefenScherm:
     # ---- een vraag met een gewoon antwoordvak (fase 3) ----------------------------------
 
     def _stel_gewoon(self, kr, o, v, soort, ses, nr, resultaten, vrij):
-        """Een vraag met een gewoon antwoordvak in vakken. Dezelfde werkwijze, hetzelfde nakijken en bewaren als
-        Oefenaar._stel_vraag: klad (Tab, waar er klad is), getrapte tips (F1), dan de spiekbrief, één tweede kans.
+        """Een vraag met een gewoon antwoordvak in vakken. De vaste werkwijze: klad (Tab, waar er klad is), getrapte tips (F1), dan de spiekbrief, één tweede kans.
         F3 = Rustig aan of uit (onthouden per kind)."""
         s = self.s
-        lijnen = [v.model] if v.invoer == "lijn" else None  # aanduiden: de zoomstapel (zoals Oefenaar._stel_vraag)
+        lijnen = [v.model] if v.invoer == "lijn" else None  # aanduiden: de zoomstapel
         digi = v.invoer == "klok"  # een tijdstip typ je op het digitale klokje (#21)
         kb = Kladblad() if not lijnen and o.klad_voor(v) else None
         verplicht = kb is not None and o.klad_voor(v) == "verplicht"
@@ -422,16 +405,16 @@ class OefenScherm:
             rustig = self.app.inst.rustig
             if t.goed is not None:
                 laatste = not vrij and nr == self.totaal - 1
-                knoppen = [("Enter", "naar je resultaat" if laatste else "volgende vraag", 10),
+                knoppen = [("Enter", "naar je resultaat" if laatste else "volgende vraag", ENTER_TOETS),
                            ("Esc", "stoppen", ESC)]
             else:
                 tip_knop = "leerstof" if spiek and t.tip_nr % periode == periode - 1 else "tip"
-                if lijnen:  # aanduiden: de pijl, zoomen en Enter (zoals Oefenaar._stel_vraag)
+                if lijnen:  # aanduiden: de pijl, zoomen en Enter
                     eerst = [("←→", "pijl", None), ("+", "zoom in", ord("+")), ("−", "zoom uit", ord("-")),
-                             ("Enter", "hier!", 10)]
+                             ("Enter", "hier!", ENTER_TOETS)]
                 else:
                     eerst = ([("Tab", "antwoord" if t.focus == KLAD else "klad", TAB)] if kb else []) + [
-                        ("Enter", "regel nakijken" if t.focus == KLAD else "controleren", 10)]
+                        ("Enter", "regel nakijken" if t.focus == KLAD else "controleren", ENTER_TOETS)]
                 knoppen = eerst + ([("F1", tip_knop, HULP)] if self.hulp.tips else []) + [
                     ("Esc", "stoppen", ESC), ("F3", "alles tonen" if rustig else "rustig", RUSTIG)]
             s.nieuw(kr, knoppen)
@@ -509,7 +492,7 @@ class OefenScherm:
             elif k not in ENTER:
                 if digi and (ch := teken_van(k)) is not None and klok_cijfers(t.buf + ch) is None:
                     continue  # het klokje neemt alleen wat een tijdstip kan worden
-                t.buf = s.bewerk(t.buf, k, VAK.get(v.invoer, 12))
+                t.buf = s.bewerk(t.buf, k, VAK.get(v.invoer, VAK_STANDAARD))
                 t.melding = ""
                 continue
             getal = o.lees_vraag(v, t.buf)
@@ -560,8 +543,7 @@ class OefenScherm:
 
     def nagekeken(self, o, v, t, goed, d, analyse, klad_ok, extra, vrij):
         """Wat er na het nakijken staat: de kop (in het vak Vraag), de uitleg ("Wat ging er mis?") en, waar de kern
-        een voorbeeld heeft, "Zo kan het" (de stappen; naast jouw klad als er een klad-kolom is). Dezelfde teksten als
-        in Oefenaar._stel_vraag."""
+        een voorbeeld heeft, "Zo kan het" (de stappen; naast jouw klad als er een klad-kolom is)."""
         opl = o.oplossing_of_niets(v) if o.klad_voor(v) else None
         stappen = [st.reken for st in opl.stappen] if opl and opl.stappen else []
         waarom = ([st.waarom for st in opl.stappen if st.waarom] or o.uitleg(v)[:2]) if stappen else o.uitleg(v)
@@ -599,8 +581,7 @@ class OefenScherm:
     # ---- het vak Vraag: de band, het model (of de getallenlijn), het antwoord, de melding (fase 3 en 4a) ----------
 
     def huidig_model(self, v, t):
-        """Het model dat nu bij de vraag hoort: tijdens de vraag v.model, na het nakijken v.model_na (zoals
-        Oefenaar._stel_vraag). Bij aanduiden is de getallenlijn zelf het antwoord: geen model."""
+        """Het model dat nu bij de vraag hoort: tijdens de vraag v.model, na het nakijken v.model_na. Bij aanduiden is de getallenlijn zelf het antwoord: geen model."""
         if t.lijnen:
             return None
         return v.model if t.goed is None else (v.model_na or v.model)
@@ -608,7 +589,7 @@ class OefenScherm:
     def vraag_inhoud(self, s, links, groot, v, t, bezig, max_y, krap=False, meten=False, naast_uitleg=None):
         """Wat er in het vak Vraag staat, van boven naar onder: de vraag op de band (het antwoordvak erachter als het
         past), het model of de getallenlijn, dan het antwoordvak of het digitale klokje, de melding en de hint (na het
-        nakijken de kop). Naast een hoog model (HOOG) komt dat laatste ernaast, zoals op het gewone scherm.
+        nakijken de kop). Naast een hoog model (I.HOOG) komt dat laatste ernaast, zoals op het gewone scherm.
         max_y = de eerste rij die niet meer mag (de hint wijkt); krap = geen lege rij onder de band; meten = op een
         _Meetvlak, om een indeling te kiezen (de melding telt dan voor één rij, de hint niet). naast_uitleg = na het
         nakijken de uitleg: naast een hoog model komt ze onder de kop als ze daar past (zoals op het gewone scherm),
@@ -618,7 +599,7 @@ class OefenScherm:
         lijn = t.lijnen[-1] if t.lijnen else None
         digi = v.invoer == "klok"
         vakje = lijn is None and not digi  # een gewoon antwoordvak
-        vak_b = VAK.get(v.invoer, 12)
+        vak_b = VAK.get(v.invoer, VAK_STANDAARD)
         ruimte = links.w - 7  # van links.x + 4 tot drie kolommen voor de rechterrand
         achter = (2 + vak_b + 2 + (1 + len(v.eenheid) if v.eenheid else 0)) if vakje else 0
         tekst = vraag_ruim(tekens.markeer(v.tekst, v.nadruk))
@@ -671,7 +652,7 @@ class OefenScherm:
                 s.put(y, b.x, "x" * mw)
             else:
                 M.teken_model(s, y, model, x0=b.x, breedte=b.w, uitslag=t.goed, tekst=v.tekst)
-        naast = mh > HOOG and b.w - mw - 3 >= DIGI_B
+        naast = mh > I.HOOG and b.w - mw - 3 >= DG.COMPACT_B
         if naast:
             fy, fx, fw = y, b.x + mw + 3, b.w - mw - 3
         else:
@@ -687,13 +668,13 @@ class OefenScherm:
             DG.teken(s, fy, fx, klok_cijfers(t.buf), "bold" if bezig else ("goed" if t.goed else "fout"),
                      "accent" if bezig and t.focus == ANTWOORD else "dim", actie, compact=compact)
             fy += (DG.COMPACT_H if compact else DG.HOOGTE) + 1
-            nodig = max(nodig, DIGI_B)
+            nodig = max(nodig, DG.COMPACT_B)
         in_klad = bool(t.kb and t.focus == KLAD)  # de melding staat dan bij het klad
         if bezig:
             if meten:
                 fy += 1
             else:
-                mel = regels(t.melding, fw)[:max(1, min(4, max_y - fy))] if t.melding and not in_klad else []  # voor de hint
+                mel = regels(t.melding, fw)[:max(1, min(I.MELDING_MAX, max_y - fy))] if t.melding and not in_klad else []  # voor de hint
                 for i, stuk in enumerate(mel):
                     s.put(fy + i, fx, stuk, t.melding_rol)
                 fy += max(1, len(mel))
@@ -703,11 +684,11 @@ class OefenScherm:
                     s.put(fy, fx, stuk, "dim")
                     fy += 1
         else:
-            for stuk in regels(t.kop, fw)[:3]:
+            for stuk in regels(t.kop, fw)[:I.KOP_MAX]:
                 s.put(fy, fx, stuk, t.rol)
                 fy += 1
             if naast and naast_uitleg and not meten:
-                extra = self.uitleg_regels(naast_uitleg, fw)
+                extra = uitleg_regels(naast_uitleg, fw)
                 if fy + 1 + len(extra) <= links.onder - 1:
                     for i, (stuk, ro) in enumerate(extra):
                         s.put(fy + 1 + i, fx, stuk, ro)
@@ -740,7 +721,7 @@ class OefenScherm:
         for ind, onder in kandidaten:
             if t.kb is not None and not onder and ind.klad is None:
                 continue  # geen plaats voor een klad-kolom
-            reserve = KLAD_ONDER if onder else (3 if tip or uitleg else 0)
+            reserve = I.KLAD_ONDER if onder else (3 if tip or uitleg else 0)
             for krap in (False, True):
                 meet = _Meetvlak(s)
                 meet.klokvenster = None  # meten opent geen klokvenster (vraag_inhoud kent het al)
@@ -771,7 +752,7 @@ class OefenScherm:
         if not rustig:
             self.teken_reeks(ind, ses, nr, resultaten, vrij, t.goed)
         tip = bezig and self.hulp.tips and (not rustig or t.tip)
-        reserve = KLAD_ONDER if onder else (3 if tip or (not bezig and self.hulp.uitleg_na) else 0)
+        reserve = I.KLAD_ONDER if onder else (3 if tip or (not bezig and self.hulp.uitleg_na) else 0)
         self.uitleg_naast = False
         naast_uitleg = self.uitleg_gewoon(ind, t) if not bezig and not onder and self.hulp.uitleg_na else None
         y, cursor, _ = self.vraag_inhoud(s, links, groot, v, t, bezig, links.onder - 1 - reserve, krap,
@@ -854,20 +835,11 @@ class OefenScherm:
         vak.teken(s, r.y, r.x, r.h, r.w, titel, "", onder, HULP)
         vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, [(stuk, rol) for stuk in regels(tekst, b.w)])
 
-    @staticmethod
-    def uitleg_regels(uitleg, breed):
-        """De regels van het vak "Wat ging er mis?", gebroken op breed."""
-        uit = []
-        for regel in uitleg:
-            tekst, ro = regel if isinstance(regel, tuple) else (regel, "accent")
-            uit += [(stuk, ro) for stuk in regels(tekst, breed, "  " if ro == "" else "")]
-        return uit
-
     def verdeel_uitleg(self, links, vraag_h, spiek, uitleg):
         """Na het nakijken: Vraag, de uitleg en de Spiekbrief. Past de uitleg niet naast de Spiekbrief, dan wijkt de
         Spiekbrief: wat er misging, gaat voor (0.37.1; vroeger bleef er bij een hoog model één rij "…" over)."""
         vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, False, spiek)
-        if spiek_r and len(self.uitleg_regels(uitleg, tip_r.binnen.w)) > tip_r.h - 2:
+        if spiek_r and len(uitleg_regels(uitleg, tip_r.binnen.w)) > tip_r.h - 2:
             return I.verdeel(links, vraag_h, False, False)
         return vraag_r, tip_r, spiek_r
 
@@ -875,7 +847,7 @@ class OefenScherm:
         """Na het nakijken: "Wat ging er mis?" (of "Goed!") met de uitleg; past ze niet, dan eindigt ze op …"""
         s, b = self.s, r.binnen
         vak.teken(s, r.y, r.x, r.h, r.w, {"goed": "Goed!", "fout": "Wat ging er mis?"}.get(rol, "Uitleg"))
-        uit = self.uitleg_regels(uitleg, b.w)
+        uit = uitleg_regels(uitleg, b.w)
         if len(uit) > r.h - 2:
             uit = uit[:r.h - 3] + [("…", "dim")]
         vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, uit)
@@ -892,7 +864,7 @@ class OefenScherm:
                 return
             onder = []  # onderaan in het vak: de melding van het klad, of hoe het werkt
             if actief:
-                onder = ([(stuk, t.melding_rol) for stuk in regels(t.melding, kw - 1)[:6]] if t.melding else
+                onder = ([(stuk, t.melding_rol) for stuk in regels(t.melding, kw - 1)[:I.MELDING_UITLEG_MAX]] if t.melding else
                          [(stuk, "dim") for deel in KLAD_HINT.split(" · ") for stuk in regels(deel, kw - 1)])
                 onder = onder if len(kb.regels) + 2 + len(onder) <= k.h - 2 else onder[:max(0, k.h - 4 - len(kb.regels))]
             if bezig:  # een klik in het vak = naar het klad (een klik op een regel haalt die terug)

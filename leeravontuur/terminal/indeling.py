@@ -19,6 +19,15 @@ KLAD_MIN, KLAD_MAX = 24, 34  # de kolom van het klad: zoveel kolommen moeten ove
 TIP_H, UITLEG_H = 6, 14      # het vak Tip (tijdens de vraag) en de uitleg (na het nakijken): hoogstens zo hoog
 SPIEK_MIN = 4                # de spiekbrief komt onderaan als er zoveel rijen over zijn
 BINNEN_X = 3                 # tekst in een vak: de rand, dan twee spaties
+HOOG = 7                     # een model met meer rijen is hoog: het antwoord en de melding komen ernaast
+KLAD_ONDER = 5               # het klad onder de vraag (geen plaats voor een klad-kolom): minstens zoveel rijen
+KLAD_ONDER_B = 34            # het klad onder het verhaal van een vraagstuk (80×24); Tip krijgt de rest
+UITLEG_MIN = 5               # na het nakijken: zoveel rijen blijven minstens over voor de uitleg
+# Hoeveel regels een tekst in een vak hoogstens krijgt (de rest valt weg):
+KOP_MAX = 3                  # de kop boven de vraag
+MELDING_MAX = 4              # de melding onder het antwoord (gewoon scherm; de hint loopt tot onderaan)
+MELDING_UITLEG_MAX = 6       # de melding in het vak Uitleg na het nakijken
+MELDING_KLEIN_MAX = HINT_KLEIN_MAX = 2  # in de smalle vakken van Vraagstukken en Taal
 
 
 @dataclass(frozen=True)

@@ -10,9 +10,8 @@ import curses
 
 from ..kern.getal import lees_getal
 from .invoer import Plaats
-from .scherm import BACKSPACE, ENTER, ESC, HULP
+from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB
 
-TAB = 9
 MAATJE_X, MAATJE_ONDER = 60, 9  # tot rij 9 staat rechts het maatje (vanaf kolom 60)
 
 
@@ -74,7 +73,7 @@ class RoosterInvoer(Plaats):
         return self.x0 + 3 + (3 if self.toont_plaatswaarden() else 2) * kol  # met plaatswaarden iets breder (TD, HD)
 
     def knoppen(self):
-        k = [("Enter", "klaar", 10), ("F1", "hulp", HULP), ("r", "richting", ord("r"))]
+        k = [("Enter", "klaar", ENTER_TOETS), ("F1", "hulp", HULP), ("r", "richting", ord("r"))]
         if self.r.komma_zelf:
             k.append((",", "komma", ord(",")))
         if self.r.plaatswaarden_kloppen():  # naast [,] komma past "plaatswaarden" niet in 80 tekens
@@ -341,9 +340,9 @@ class StaartInvoer(Plaats):
 
     def knoppen(self):
         if self.papier:
-            return [("Enter", "klaar", 10), ("F1", "hulp", HULP), ("r", "richting", ord("r")), (",", "komma", ord(",")),
+            return [("Enter", "klaar", ENTER_TOETS), ("F1", "hulp", HULP), ("r", "richting", ord("r")), (",", "komma", ord(",")),
                     ("Esc", "stoppen", ESC)]
-        return [("Enter", "ok", 10), ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
+        return [("Enter", "ok", ENTER_TOETS), ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
 
     def randtekst(self):
         if self.papier:

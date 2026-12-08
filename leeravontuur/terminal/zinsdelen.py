@@ -1,5 +1,5 @@
 """De zinsontleder: een zin als woordblokjes, de zinsdelen aanduiden (Taal, docs/taal.md). Een invoer-object voor
-terminal/oefenaar.py, zoals het vraagstuk (eigen_tekst, eigen_tip, extra, uitleg_na).
+terminal/oefenaar.py, zoals het vraagstuk (extra, uitleg_na).
 
 De vader (7/11):
 - stap voor stap zoals op school (pv → o → lv → mv; op Makkelijk eerst in zinsdelen verdelen);
@@ -15,11 +15,9 @@ import curses
 import textwrap
 
 from ..kern.taal import zinsontleding as Z
-from .scherm import BACKSPACE, ENTER, ESC, HULP, teken_van
+from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .stappenhulp import StappenHulp
 
-TAB = 9
-RIJ = 6                # de zin: RIJ rijen onder de opdracht, op kolom x0 + 3 (2 spaties tussen de woorden)
 OPDRACHT_BREED = 56    # tot rij 9 staat rechts het maatje
 VERDELEN = "verdelen"
 LETTERS = {"p": "pv", "o": "o", "g": "wwg", "n": "nwg", "l": "lv", "m": "mv", "b": "bwb"}
@@ -84,14 +82,14 @@ class ZinsdelenInvoer(StappenHulp):
     # ---- vorm ---------------------------------------------------------------------------------------
     def knoppen(self):
         if self.label == VERDELEN:
-            k = [("←→", "gat", None), ("Spatie", "grens", ord(" ")), ("Enter", "klaar", 10)]
+            k = [("←→", "gat", None), ("Spatie", "grens", ord(" ")), ("Enter", "klaar", ENTER_TOETS)]
         elif self.vrij:
             letters = " ".join(l.upper() for l, lab in LETTERS.items() if lab in self.gevraagd)
-            k = [(letters, "kleur", None), ("Enter", "nakijken", 10)]
+            k = [(letters, "kleur", None), ("Enter", "nakijken", ENTER_TOETS)]
         elif self.meer:
-            k = [("Spatie", "aanduiden", ord(" ")), ("Enter", "klaar", 10)]
+            k = [("Spatie", "aanduiden", ord(" ")), ("Enter", "klaar", ENTER_TOETS)]
         else:
-            k = [("Spatie", "woord erbij", ord(" ")), ("Enter", "kies", 10)]
+            k = [("Spatie", "woord erbij", ord(" ")), ("Enter", "kies", ENTER_TOETS)]
             if self.label in KAN_GEEN:
                 k.append(("N", "geen", ord("n")))
         k.append(("F1", "tip", HULP))
