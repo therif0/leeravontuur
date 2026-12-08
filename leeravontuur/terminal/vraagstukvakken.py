@@ -1,9 +1,10 @@
 """Schermen 1.0, fase 5: de vraagstukken in vakken (werk/afgewerkt/vraagstukken-scherm.md): Oplossen (5a), Speurneus en
 Schatten en controleren (5b). Een mengklasse voor de Oefenaar (terminal/oefenaar.py).
 
-- Vraag: het verhaal (zonder band, de vraagzin in de rol `vraagzin`), daaronder de stap van nu (Lees, Plan, Controle),
-  de melding en de hint. Na het nakijken: het verhaal en juist/fout.
-- Klad: op een breed scherm een kolom naast Vraag; op 80×24 onder Vraag in stap 3 en 4, met Tip ernaast.
+- Vraag: het verhaal (zonder band, de vraagzin in de rol `vraagzin`), daaronder de stap van nu (Lees, Plan, Controle)
+  en de hint. Na het nakijken: het verhaal en juist/fout.
+- Klad: op een breed scherm een kolom naast Vraag; op 80×24 onder Vraag, met Tip ernaast (sinds 0.44.1 in elke stap).
+  De melding staat helemaal onderaan in Klad (0.44.1, #102), niet meer in Vraag.
 - Tip (de tips van het vraagstuk, "Tip n van 4" in de rand) en de Spiekbrief, waar er plaats is.
 - Rechts het maatje en daaronder Stappen (✔ gedaan, ▸ nu, met kort wat er al is); zonder maatje de hele kolom.
 - Na het nakijken: Jouw klad naast Zo kan het, en "Wat ging er mis?" (of "Goed!"); in een examen alleen jouw klad.
@@ -141,8 +142,9 @@ class VraagstukVakken:
             stappen_r = kolom
         return ind, maatje_r, stappen_r
 
-    def vraag_rijen(self, obj, b, wide, bezig, kop):
-        """Wat er in Vraag komt (onder het verhaal) en hoeveel rijen: (stap_h, melding, hint, gevraagd_onder)."""
+    def vraag_rijen(self, obj, b, wide, bezig, kop, in_klad=False):
+        """Wat er in Vraag komt (onder het verhaal) en hoeveel rijen: (stap_h, melding, hint, gevraagd_onder).
+        in_klad: de melding staat in het vak Klad, niet in Vraag."""
         m = obj.m
         if not bezig:
             kop_r = regels(kop, b.w)
@@ -157,7 +159,7 @@ class VraagstukVakken:
             stap_h = 1
         else:
             stap_h = antw_h
-        mel = regels(obj.melding, b.w)[:I.MELDING_KLEIN_MAX] if obj.melding else []
+        mel = regels(obj.melding, b.w)[:I.MELDING_KLEIN_MAX] if obj.melding and not in_klad else []
         hint = hint_regels(obj.hint_tekst(), b.w)[:I.HINT_KLEIN_MAX]
         return stap_h, mel, hint, gevraagd_onder
 
@@ -173,11 +175,13 @@ class VraagstukVakken:
         obj.plaats(b.x, b.w)
         obj.lijnen = V.regels(obj.m.zinnen, b.w)
         n = len(obj.lijnen)
-        onder = bezig and not wide and obj.fase in (REKEN, CONTROLE)  # het klad onder het verhaal
-        stap_h, mel, hint, gevraagd_onder = self.vraag_rijen(obj, b, wide, bezig, kop)
-        rest = (max(1, len(mel)) + len(hint) + 1) if bezig else 0
+        onder = bezig and not wide  # het klad onder het verhaal, in elke stap (de melding staat erin, #102)
+        in_klad = bezig and (wide or onder)  # de melding helemaal in het vak Klad (#102)
+        stap_h, mel, hint, gevraagd_onder = self.vraag_rijen(obj, b, wide, bezig, kop, in_klad)
+        rest = ((0 if in_klad else max(1, len(mel))) + len(hint) + 1) if bezig else 0
         vraag_h = 1 + n + 1 + stap_h + 1 + rest
-        grens = links.h - (I.KLAD_ONDER if onder else 3 if bezig else I.UITLEG_MIN + 3)
+        klad_mel = len(self.klad_melding(obj, I.KLAD_ONDER_B)) + 1 if onder and obj.melding else 0
+        grens = links.h - (I.KLAD_ONDER + klad_mel if onder else 3 if bezig else I.UITLEG_MIN + 3)
         while vraag_h > grens and (hint or len(mel) > 1):  # te hoog: eerst de hint, dan een regel van de melding
             (hint or mel).pop()
             vraag_h -= 1
@@ -221,7 +225,7 @@ class VraagstukVakken:
             else:
                 y += obj.teken_controle(s, y, x, rechts)
             y += 1
-            vak.melding_hint(s, y, x, mel, obj.melding_rol, hint)
+            vak.melding_hint(s, y, x, mel, obj.melding_rol, hint, tussen=0 if in_klad else None)
         else:
             kop_r = regels(kop, rechts - x)
             for i, stuk in enumerate(kop_r):
@@ -260,9 +264,20 @@ class VraagstukVakken:
         s.zones.voeg(r.y + 1, r.x + 1, r.h - 2, r.w - 2, ("fase", REKEN))
         kx, kw = r.x + 2, r.w - 2  # het klad zet ✔ ✘ op kx + kw - 2, net binnen de rand (zoals teken_klad)
         obj.klad_breed = kw
-        plek = obj.kb.teken(s, r.y + 1, kx, kw, max(2, r.h - 2), actief, ("fase", REKEN))
+        binnen = r.h - 2
+        mel = self.klad_melding(obj, r.w)
+        kh = max(2, binnen - len(mel) - 1) if mel else max(2, binnen)  # een lege regel tussen het klad en de melding
+        mel = mel[:max(0, binnen - kh)]  # alleen in een heel klein vak: het klad houdt 2 rijen
+        for i, stuk in enumerate(mel):  # onderaan in het vak, helemaal (#102)
+            s.put(r.y + 1 + binnen - len(mel) + i, kx, stuk, obj.melding_rol)
+        plek = obj.kb.teken(s, r.y + 1, kx, kw, kh, actief, ("fase", REKEN))
         if actief and plek:
             obj.cursor_pos = plek
+
+    @staticmethod
+    def klad_melding(obj, klad_w):
+        """De melding van Oplossen, afgebroken op de breedte van het vak Klad (de rand en een spatie aan elke kant)."""
+        return regels(obj.melding, klad_w - 4) if obj.melding else []
 
     def vraagstuk_tip(self, obj, spiek, r):
         """Wat in het vak Tip komt: (titel, knop in de rand, tekst, rol); de tips van het vraagstuk, "Tip n van 4"."""
