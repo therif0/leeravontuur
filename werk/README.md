@@ -39,7 +39,7 @@ bouwen, op hun gewone plaats.
 ## Overzicht
 | Bestand | Status |
 |---|---|
-| [wiskunde/](wiskunde/README.md) | **in overleg (8/12): de kaart** van alle wiskunde-hiaten L3–L6 tegen de schooldemo (15/2/2027): 8 bouwstenen, 9 clusters, de vragen per cluster; met de 42 bronbestanden, breuken.md en rekentaal.md |
+| [wiskunde/](wiskunde/README.md) | **in aanbouw (8/12, "actie"): de kaart** van alle wiskunde-hiaten L3–L6 tegen de schooldemo (15/2/2027): 8 bouwstenen, 9 clusters, de vragen per cluster; met de 42 bronbestanden, breuken.md en rekentaal.md |
 | [taal/](taal/) | idee (4/12): 27 bestanden uit Op.stap; na Wiskunde L1–L2 krijgt Taal dezelfde kaart |
 | [frans/](frans/) | idee (4/12): 6 bestanden uit Op.stap; na Taal |
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
