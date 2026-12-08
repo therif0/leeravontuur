@@ -41,7 +41,6 @@ bouwen, op hun gewone plaats.
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
 | [breuken.md](breuken.md) | geparkeerd tot wiskunde v2 (wiskunde is niet meer bevroren sinds 7/12: de vader kiest wanneer) |
 | [issues.md](issues.md) | in aanbouw (7/12): de open GitHub-issues oplossen (#85–#88, #17, #19, #95) |
-| [staartdeling.md](staartdeling.md) | in aanbouw (7/12): de staartdeling per niveau (#17); S1 = 0.42.0 samengevoegd, S2 in aanbouw |
 | [licentie.md](licentie.md) | in uitvoering (4/12: eigen licentie in 0.28.1; tijdslicenties en demo, uitgeschakeld) |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de vader) |
 | [rekentaal.md](rekentaal.md) | idee, in overleg (3/12: een oefenbundel als voorbeeld; wacht op de keuzes van de vader) |
@@ -56,3 +55,4 @@ bouwen, op hun gewone plaats.
 | [vraagstukken-scherm.md](afgewerkt/vraagstukken-scherm.md) | 0.33.0–0.34.0: Vraagstukken in vakken (fase 5 van schermen 1.0) |
 | [werkwoord-scherm.md](afgewerkt/werkwoord-scherm.md) | 0.36.0: Werkwoordspelling in vakken (fase 6b van schermen 1.0) |
 | [oude-schermen-weg.md](afgewerkt/oude-schermen-weg.md) | 0.38.0–0.40.0: de oude schermen weg, één Oefenaar |
+| [staartdeling.md](afgewerkt/staartdeling.md) | 0.42.0–0.43.0: de staartdeling per niveau (#17): Normaal in de deling, Moeilijk op papier |

@@ -1,7 +1,7 @@
 # Staartdeling: zelf nadenken en zelf navigeren (#17)
 
-**Status:** in aanbouw ("actie" voor S2, 7/12). **Nu:** S2 gebouwd (branch `staartdeling-s2`, pull request); wacht op het
-akkoord van de vader. Daarna is #17 af. Uit `werk/issues.md` (de vader, 7/12: "#17: eerst een schets").
+**Status:** gebouwd. S1 = 0.42.0 (therif0/leeravontuur#99), S2 = 0.43.0 (therif0/leeravontuur#100); #17 gesloten
+(8/12). Uit `werk/issues.md` (de vader, 7/12: "#17: eerst een schets").
 
 **Het issue:** de stappen zijn té duidelijk ("Hoeveel keer gaat 7 in 45?"): goed voor Makkelijk, maar daarboven
 denkt het kind niet meer na. En het kind moet zelf kunnen navigeren in de staartdeling.
