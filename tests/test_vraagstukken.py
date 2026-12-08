@@ -14,6 +14,7 @@ from leeravontuur.terminal.vraagstuk import KeuzeInvoer, SpeurInvoer, VraagstukI
 
 O = VS.VRAAGSTUKKEN
 JAREN = ["3", "4", "5", "6", "m1"]
+INSPRING = 15  # de antwoordzin en een klad-regel beginnen hoogstens zo ver van links (vroeger KOP in terminal/vraagstuk.py)
 
 
 def maak(jaar, structuur, variant, zaad=1):
@@ -52,16 +53,15 @@ class TestVerhaalmachine(unittest.TestCase):
                         self.assertTrue(O.nakijken(v, O.lees_vraag(v, v.verwacht)))
 
     def test_antwoordzin_en_oplossing_passen_in_80_kolommen(self):
-        from leeravontuur.terminal.vraagstuk import KOP
         for jaar in JAREN:
             for keuze in O.parameters(jaar)["structuren"]:
                 for zaad in range(40):
                     m = maak(jaar, *keuze.split("/"), zaad).model
                     voor, na = m.antwoordzin
                     with self.subTest(jaar=jaar, keuze=keuze, zaad=zaad):
-                        self.assertLessEqual(KOP + len(voor) + 12 + len(na), 80, (voor, na))  # 12 = het antwoordvak
+                        self.assertLessEqual(INSPRING + len(voor) + 12 + len(na), 80, (voor, na))  # 12 = het antwoordvak
                         for st in m.stappen:  # de uitwerking: "rekenregel   ← naam" (teken_uitwerking knipt op 78)
-                            self.assertLessEqual(KOP + len(st.reken) + 3 + len(f"← {st.naam}"), 78, st.naam)
+                            self.assertLessEqual(INSPRING + len(st.reken) + 3 + len(f"← {st.naam}"), 78, st.naam)
 
     def test_veel_verschillende_verhalen(self):
         p = O.parameters("5")
@@ -296,11 +296,10 @@ class TestWatOverblijft(unittest.TestCase):
                 self.assertTrue(uit["compleet"])
 
     def test_de_antwoordzin_past(self):
-        from leeravontuur.terminal.vraagstuk import KOP
         for jaar in ("4", "5", "6", "m1"):
             for zaad in range(40):
                 voor, na = maak(jaar, "samen", "rest", zaad).model.antwoordzin
-                self.assertLessEqual(KOP + len(voor) + 12 + len(na), 80, (voor, na))  # 12 = het antwoordvak
+                self.assertLessEqual(INSPRING + len(voor) + 12 + len(na), 80, (voor, na))  # 12 = het antwoordvak
 
     def test_alleen_met_een_derde_moment(self):
         derde = {i["rest"][1] for w in VS.WERELDEN["werelden"] for i in w.get("tel", []) if "rest" in i}
