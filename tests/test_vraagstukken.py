@@ -14,7 +14,7 @@ from leeravontuur.terminal.vraagstuk import KeuzeInvoer, SpeurInvoer, VraagstukI
 
 O = VS.VRAAGSTUKKEN
 JAREN = ["3", "4", "5", "6", "m1"]
-INSPRING = 15  # de antwoordzin en een klad-regel beginnen hoogstens zo ver van links (vroeger KOP in terminal/vraagstuk.py)
+INSPRING = 15  # antwoordzin en klad-regel: zo ver van links (vroeger KOP in terminal/vraagstuk.py)
 
 
 def maak(jaar, structuur, variant, zaad=1):
