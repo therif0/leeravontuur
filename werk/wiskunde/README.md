@@ -66,11 +66,12 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   toetsen), B3 vergelijken met ≤ en ≥, B2 Ordenlijst (getallen in volgorde zetten: pijltjes of muis), het domein
   Breuken en procenten gesplitst in Breuken en Procenten. Geen nieuwe onderwerpen behalve wat de bouwstenen toont.
   **Af:** suite, aapjestests, tmux 80×24 (toetsen en muis); PR geopend.
-- [ ] ▶ **W2 · 0.47.0 · `w2-getallen`:** C1 (Vergelijken en ordenen verder: breuk/%/komma door elkaar; Getallen
+- [x] **W2 · 0.47.0 · `w2-getallen`:** C1 (Vergelijken en ordenen verder: breuk/%/komma door elkaar; Getallen
   lezen en schrijven met B7 bij Plaatswaarde, Patronen bij de Getallenlijn, Plaatswaarde+, Getallenlijn+, Afronden+;
   zie "Inpassen") + de leerlijnen van C2 (L3 tot 1 000, alle tafels in L3,
   TE × TE, rest, kommagetallen tot 1 d, × 0,5 in L5).
-- [ ] **W3 · 0.48.0 · `w3-rekenen`:** C2 Handig rekenen, Bewerkingen begrijpen; C3 (schatten, Foutenjager, rest met
+  **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen (breuk/%/komma → W4, rest en × 0,5 → W3).
+- [ ] ▶ **W3 · 0.48.0 · `w3-rekenen`:** C2 Handig rekenen, Bewerkingen begrijpen; C3 (schatten, Foutenjager, rest met
   een kenmerk).
 - [ ] **W4 · 0.49.0 · `w4-breuken`:** B4 Invultabel, B8 het geheel zoeken; C4; C9 Verhoudingen.
 - [ ] **W5 · 0.50.0 · `w5-meten`:** C5 (met B6 verticale schaal: Aflezen) + C6.
@@ -90,6 +91,21 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
 - **W1:** ≤ en ≥ typt het kind als `<=` en `>=` (een toetsenbord heeft ze niet); bij "Welk teken past?" telt elk teken
   dat klopt (3 ≤ 5 is ook juist). Meerkeuze: geen tweede kans (zoals Schatten: raden is te makkelijk); de ordenlijst
   wel. In ASCII-terminals worden ≤ ≥ tot < > (één teken blijft één teken).
+- **W2:** alles ingepast, geen nieuw onderwerp en geen nieuw menu-item. **Plaatswaarde** kreeg de soorten `lezen`
+  (meerkeuze: hoe lees je het getal?), `schrijven` (woorden → cijfers), `herstructureren`, `miljoen` (vanaf L5) en
+  `romeins` (L6, m1). **Getallenlijn** kreeg `rij` (tellen met sprongen), `voor_na`, `patroon` (vanaf L4: × 2 of × 3,
+  een groeiende sprong, om beurten + en −) en `afstand` (vanaf L5, waar negatieve getallen beginnen; de lijn heeft
+  hoogstens 31 streepjes). Getallen in woorden schrijft het programma volgens de Taalunie (`kern/getalwoorden.py`).
+- **W2, uitgesteld:** breuk, procent en kommagetal door elkaar vergelijken → W4 (bij C4); een aantal schatten en de
+  grootteorde → W3 (C3) of later (de grootteorde vraagt een lijst met wereldkennis die de vader nakijkt); deling met
+  rest → W3 ("rest met een kenmerk"); × 0,5 → W3 (Handig rekenen); een getal in woorden **typen** (B7) blijft een
+  keuzevraag (staat op de snijlijn); figuurpatronen → W6 (B5 Rasterveld).
+- **W2, leerlijnen volgens de bronbestanden:** plusmin rekent met kommagetallen tot 2 cijfers na de komma in L4 en
+  3 in L5–L6 (volgens de bronbestanden; vroeger minder); L3: tot
+  1 000 en alle tafels met delen; Splitsen: TE × TE vanaf L4. **Fout hersteld:** × en : met 0,1, 0,01 en 0,001
+  kwamen nooit (een float in de leerlijn); dat raakt ook m1.
+- **W2, kleine fout hersteld:** een lang getal brak over twee regels op een duizendtalspatie (`terminal/tekst.py`
+  houdt het nu heel; getest).
 
 ## Waarom
 De 42 werkbestanden (van 4/12, uit het leerplan Op.stap; de vader stak er veel werk in) vragen elk om oefeningen die

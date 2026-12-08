@@ -68,6 +68,16 @@ class TestNieuweSoorten(unittest.TestCase):
         a = next(v for v in (G.GETALLENLIJN.maak("5", rng=random.Random(i), data={"soort": "afstand"})
                              for i in range(50)) if v.data["a"] < 0 < v.data["b"])
         self.assertEqual(G.GETALLENLIJN.diagnose(a, D(a.data["a"] + a.data["b"]))[0], "afstand_over_nul")
+        p = next(v for v in (G.GETALLENLIJN.maak("5", rng=random.Random(i), data={"soort": "patroon"})
+                             for i in range(200)) if v.data["vorm"] == "maal" and v.data["gat"] == 4)
+        rij = [D(x) for x in p.data["rij"]]
+        self.assertEqual(G.GETALLENLIJN.diagnose(p, 2 * rij[3] - rij[2])[0], "patroon_vaste_sprong")
+
+    def test_patronen(self):
+        vormen = {G.GETALLENLIJN.maak(j, rng=random.Random(i), data={"soort": "patroon"}).data["vorm"]
+                  for j in ("4", "6") for i in range(60)}
+        self.assertEqual(vormen, set(G.PATRONEN))
+        self.assertNotIn("patroon", G.GETALLENLIJN.parameters("3")["soorten"])
 
 
 class TestLeerlijnenC2(unittest.TestCase):

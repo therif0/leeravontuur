@@ -115,7 +115,7 @@ Na het nakijken staat het juiste streepje er groen bij ("juist ▼").
 <!-- auto:leerlijn wiskunde.getallen.getallenlijn -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | aflezen, aanduiden, sprongen, vergelijk, grootste, orden, rij, voor_na | + klopt | + thermometer, afstand | idem | idem |
+| **soorten vragen** | aflezen, aanduiden, sprongen, vergelijk, grootste, orden, rij, voor_na | + klopt, patroon | + thermometer, afstand | idem | idem |
 | **getallen tot** | 1000 | 10 000 | idem | 100 000 | idem |
 | **hoogstens cijfers na de komma** | 0 | 1 | 2 | 3 | idem |
 | **ook negatieve getallen** | nee | idem | ja | idem | idem |
@@ -129,6 +129,7 @@ Na het nakijken staat het juiste streepje er groen bij ("juist ▼").
 - de verkeerde kant op gesprongen
 - bij de afstand over nul de stukken afgetrokken in plaats van opgeteld
 - een getallenrij de verkeerde kant op verdergezet
+- een patroon (× 2, een groeiende sprong) verdergezet met een vaste sprong
 - een kommagetal met meer cijfers na de komma groter gevonden
 - bij negatieve getallen groter en kleiner omgewisseld
 - van groot naar klein gezet in plaats van klein naar groot (of omgekeerd)
@@ -173,6 +174,7 @@ GETALLENLIJN
   Tussen twee streepjes? Zoom in met +: 10 kleinere streepjes.
   Onder nul: −5 is kouder (kleiner) dan −2. Hoe verder links, hoe kleiner.
   Een getallenrij: kijk wat er telkens bij komt of af gaat (250, 500, 750 …).
+  Een patroon: is het telkens × 2 (3, 6, 12, 24) of groeit de sprong (1, 2, 4, 7, 11)?
   Net na 999 komt 1 000; net vóór 4 komt 3,9 als je in tienden telt.
   Afstand over nul: van −3 tot 5 = 3 + 5 = 8.
 

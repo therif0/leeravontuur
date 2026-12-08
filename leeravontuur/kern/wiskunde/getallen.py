@@ -485,7 +485,8 @@ def _teken(a, b):
     return "<" if a < b else (">" if a > b else "=")
 
 
-TEL_SOORTEN = ("rij", "voor_na", "afstand")  # tellen met sprongen (patronen), net voor of na, afstand (vanaf 5)
+TEL_SOORTEN = ("rij", "voor_na", "afstand", "patroon")  # tellen met sprongen, net voor of na, afstand, patronen
+PATRONEN = ("maal", "groei", "afwissel")  # × 2 (of 3), een sprong die telkens groter wordt, om beurten + en −
 
 
 class _TelSoorten:
@@ -511,6 +512,31 @@ class _TelSoorten:
             vraag = "Wat komt erna?" if gat == 4 else "Welk getal ontbreekt?"
             return Vraag(self.id, f"{self.id}:rij:{fmt(rij[0])}:{fmt(stap)}:{gat}", f"{vraag}  {tekst}",
                          rij[gat].normalize(), data=d)
+        if soort == "patroon":
+            vorm = rng.choice(PATRONEN)
+            if vorm == "maal":
+                f = rng.choice([2, 2, 3] + ([10] if p["max"] >= 100000 else []))
+                b = rng.randint(1, 6 if f < 10 else 9)
+                rij = [b * f ** i for i in range(5)]
+                d.update(f=f)
+            elif vorm == "groei":
+                s, b = rng.randint(1, 3), rng.randint(1, 20)
+                rij = [b + s * i * (i + 1) // 2 for i in range(5)]  # + s, + 2s, + 3s, + 4s
+                d.update(s=s)
+            else:
+                plus, min_ = rng.randint(3, 10), rng.randint(1, 5)
+                min_ = min(min_, plus - 1)
+                b = rng.randint(0, 30)
+                rij = [b]
+                for i in range(4):
+                    rij.append(rij[-1] + (plus if i % 2 == 0 else -min_))
+                d.update(plus=plus, min=min_)
+            gat = 4 if rng.random() < 0.7 else rng.randint(1, 3)
+            d.update(vorm=vorm, rij=[str(x) for x in rij], gat=gat)
+            tekst = " · ".join("…" if i == gat else fmt_groot(D(x)) for i, x in enumerate(rij))
+            vraag = "Wat komt erna?" if gat == 4 else "Welk getal ontbreekt?"
+            return Vraag(self.id, f"{self.id}:patroon:{vorm}:{':'.join(map(str, rij[:3]))}:{gat}", f"{vraag}  {tekst}",
+                         D(rij[gat]), data=d)
         if soort == "voor_na":
             na = rng.random() < 0.5
             if p["decimalen"] and rng.random() < 0.4:  # tellen in tienden: net na 2,9 is 3, net vóór 4 is 3,9
@@ -541,6 +567,14 @@ class _TelSoorten:
 
     def uitleg_tellen(self, v):
         d = v.data
+        if d["soort"] == "patroon":
+            rij = " · ".join(fmt_groot(D(x)) for x in d["rij"])
+            if d["vorm"] == "maal":
+                return [f"Elke keer × {d['f']}: het verschil blijft niet gelijk.", rij]
+            if d["vorm"] == "groei":
+                s = d["s"]
+                return [f"De sprong wordt telkens groter: + {s}, + {2 * s}, + {3 * s}, + {4 * s}.", rij]
+            return [f"Om beurten + {d['plus']} en − {d['min']}.", rij]
         if d["soort"] == "rij":
             stap = D(d["stap"])
             return [f"Elke keer {'−' if d['terug'] else '+'} {fmt(stap)}.",
@@ -558,6 +592,9 @@ class _TelSoorten:
         s = v.data["soort"]
         if s == "rij":
             return "Hoeveel komt er telkens bij (of gaat er af)? Kijk naar twee getallen naast elkaar."
+        if s == "patroon":
+            return "Kijk naar het verschil tussen twee buren. Blijft het niet gelijk? Misschien is het telkens ×, of " \
+                   "groeit de sprong."
         if s == "voor_na":
             return "Net na: één stap verder tellen. Net vóór: één stap terug. Let op bij de 9 (en de 0)."
         return "Tel van het ene getal tot 0, en van 0 tot het andere getal."
@@ -568,6 +605,10 @@ class _TelSoorten:
             return None
         if d["soort"] == "afstand" and d["a"] < 0 < d["b"] and getal == d["b"] + d["a"]:
             return "afstand_over_nul", "Over nul tel je beide stukken samen: van A tot 0 en van 0 tot B."
+        if d["soort"] == "patroon" and d["vorm"] in ("maal", "groei") and d["gat"] == 4:
+            rij = [D(x) for x in d["rij"]]
+            if getal == rij[3] + (rij[3] - rij[2]):
+                return "patroon_vaste_sprong", "De sprong blijft hier niet gelijk: kijk hoe hij verandert."
         if d["soort"] == "rij":
             stap = D(d["stap"])
             if getal == v.antwoord + 2 * stap * (1 if d["terug"] else -1) or \
@@ -683,7 +724,8 @@ class GetallenlijnOnderwerp(_TelSoorten, _VergelijkSoorten, _Getallen):
     denkfouten = {"streepje_ernaast": "één streepje ernaast", "niet_ingezoomd": "niet ver genoeg ingezoomd",
                   "sprong_verkeerde_kant": "de verkeerde kant op gesprongen",
                   "afstand_over_nul": "bij de afstand over nul de stukken afgetrokken in plaats van opgeteld",
-                  "rij_verkeerde_kant": "een getallenrij de verkeerde kant op verdergezet", **_VergelijkSoorten.denkfouten}
+                  "rij_verkeerde_kant": "een getallenrij de verkeerde kant op verdergezet",
+                  "patroon_vaste_sprong": "een patroon (× 2, een groeiende sprong) verdergezet met een vaste sprong", **_VergelijkSoorten.denkfouten}
     vast = ("soort",)
 
     def maak_met(self, p, rng, data=None):
@@ -835,6 +877,7 @@ SPIEKBRIEF = [
     ("  Tussen twee streepjes? Zoom in met +: 10 kleinere streepjes.", ""),
     ("  Onder nul: −5 is kouder (kleiner) dan −2. Hoe verder links, hoe kleiner.", ""),
     ("  Een getallenrij: kijk wat er telkens bij komt of af gaat (250, 500, 750 …).", ""),
+    ("  Een patroon: is het telkens × 2 (3, 6, 12, 24) of groeit de sprong (1, 2, 4, 7, 11)?", ""),
     ("  Net na 999 komt 1 000; net vóór 4 komt 3,9 als je in tienden telt.", ""),
     ("  Afstand over nul: van −3 tot 5 = 3 + 5 = 8.", ""),
     ("", ""),

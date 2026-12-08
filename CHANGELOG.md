@@ -2,6 +2,22 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.47.0 — Getallen lezen en schrijven, tellen en patronen
+- **Wiskunde › Getallen › Plaatswaarde** heeft nieuwe soorten vragen, door elkaar met de andere: een getal **in
+  woorden lezen** (kies a, b, c of d: "vierduizend zeventig"), een getal **in cijfers schrijven**, **herstructureren**
+  (14 H + 3 T = ?), vanaf het 5de leerjaar **miljoenen en miljarden**, en in het 6de **Romeinse cijfers**. Het
+  programma herkent "een nul vergeten" en "de stukken gewoon achter elkaar geschreven".
+- **Wiskunde › Getallen › Getallenlijn**: **getallenrijen** verderzetten (ook terug, onder 0 en met kommagetallen),
+  vanaf het 4de **patronen** (× 2, een sprong die telkens groter wordt, om beurten + en −), welk getal komt **net
+  vóór of net na** (net na 999 is 1 000; in tienden: net vóór 4 is 3,9), en vanaf het 5de **de afstand** tussen twee
+  getallen op een getallenlijn, ook over 0.
+- **Afronden** gaat in het 6de tot op miljoenen en miljarden.
+- **Hoofdrekenen** volgt het leerplan beter: het 3de leerjaar rekent tot 1 000 en oefent alle tafels (ook delen);
+  optellen en aftrekken met kommagetallen tot op 2 cijfers na de komma in het 4de en 3 in het 5de en 6de; "Slim × en
+  :" vanaf het 4de ook met een getal tussen 11 en 19 (24 × 13); × en : met 10, 100, 1 000 vanaf het 5de ook met
+  0,1, 0,01 en 0,001 (dat stond er al, maar kwam door een fout nooit).
+- Een groot getal (9 971 683 113,6) wordt niet meer over twee regels gebroken.
+
 ## 0.46.0 — Kiezen, ordenen en ≤ ≥ (de bouwstenen voor de nieuwe wiskunde)
 - **Wiskunde › Getallen › Getallenlijn** heeft nieuwe soorten vragen, door elkaar met de andere: welk teken past,
   <, > of =? Vanaf het 4de leerjaar ook **≤ en ≥** (typ `<=` en `>=`), en "Klopt het? 7 ≥ 7". Het grootste of
