@@ -125,6 +125,9 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   verplicht bij splitsen en compenseren). Schatten zonder verhaal wordt pas gekozen nadat de vraag met verhaal
   gemaakt is: zo blijven de vragen met hetzelfde zaad dezelfde (de vastgelegde tests van 0.39). Een quotiënt dat
   zelf in de splitsing staat (125 : 5 = 100 : 5 + 25 : 5) komt niet meer: de tip verklapte het antwoord.
+- **W3, schermen:** na het nakijken van een meerkeuzevraag staan alleen nog de juiste en de gekozen optie (zo past
+  de uitleg op 80×24); een lange vraag boven een invoer-object loopt over hoogstens 3 rijen, en in een zin worden
+  + − × : niet meer uit elkaar gezet.
 - **W3, gezien (niet opgelost, melden):** de tip van Cijferen zegt nog "Druk ? terwijl je in een vakje staat" (de
   hulptoets is F1).
 
