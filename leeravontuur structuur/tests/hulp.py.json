@@ -1,0 +1,124 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/hulp.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 45,
+ "source_sha256": "9804574601f6cc5ac763736c2b9d7353e06011f2c3a21365a1114d5ace05ff8a",
+ "purpose": "Shared helpers for the screen tests (0.43.3): find text in a frame as you read it, the position of a text, the frame of a question.",
+ "details": "Collected in E3 from copies in test_schermen, test_oefenscherm, test_taalvakken and others. leestekst joins the text inside each panel row after row, so a test still finds a sentence that wraps inside a panel.",
+ "module_docstring": "Hulpjes voor de schermtests, op één plaats (E3, 0.43.3): een tekst zoeken in een beeld zoals je hem leest, de plek van een tekst, het beeld van een vraag. Geen tests: unittest neemt dit bestand niet mee (het begint niet met test_).",
+ "imports": [],
+ "imported_by": [
+  "tests/test_cijferen.py",
+  "tests/test_schermen.py",
+  "tests/test_taal_scherm.py",
+  "tests/test_taal_werkwoorden.py"
+ ],
+ "module_calls": [],
+ "constants": [
+  {"name": "RAND", "line": 4, "value_type": "Constant", "value_preview": "'│╭╮╰╯'", "explanation": ""}
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "leestekst",
+   "qualname": "leestekst",
+   "kind": "function",
+   "lines": [7, 18],
+   "params": [
+    {"name": "beeld", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De tekst van een beeld zoals je hem leest: per vak (de stukken tussen de randen, rij na rij aan elkaar) en ook het hele beeld, telkens met de witruimte samengevoegd. Zo vindt een test een zin ook als een vak hem over twee rijen breekt of d…",
+   "explanation": "The frame's text as read: per panel, the pieces between borders joined row after row.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["enumerate"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/hulp.py::staat_in", "lines": [26]}
+   ]
+  },
+  {
+   "name": "staat_in",
+   "qualname": "staat_in",
+   "kind": "function",
+   "lines": [21, 26],
+   "params": [
+    {"name": "beeld", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "tekst staat letterlijk in het beeld, of zoals je hem leest (leestekst).",
+   "explanation": "Whether a text is in a frame, literally or as read (leestekst).",
+   "calls": [
+    {"target": "tests/hulp.py::leestekst", "lines": [26]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["any"],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "plek",
+   "qualname": "plek",
+   "kind": "function",
+   "lines": [29, 35],
+   "params": [
+    {"name": "scherm", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(rij, kolom) van tekst in het laatste beeld waarin hij staat (ook als het scherm daarna nog veranderde).",
+   "explanation": "The (row, column) of a text in a frame.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["AssertionError", "enumerate", "reversed"],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "vraagbeeld",
+   "qualname": "vraagbeeld",
+   "kind": "function",
+   "lines": [38, 40],
+   "params": [
+    {"name": "scherm", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tekst", "kind": "positional", "default": "'┤ Vraag 1 van 10 ├'", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het eerste beeld waarin tekst staat (standaard: de eerste vraag van een reeks).",
+   "explanation": "The first frame containing a text (by default the first question of a series).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["next"],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "laatste",
+   "qualname": "laatste",
+   "kind": "function",
+   "lines": [43, 45],
+   "params": [
+    {"name": "scherm", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het laatste beeld waarin tekst staat.",
+   "explanation": "The last frame containing a text.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["next", "reversed"],
+   "dynamic": [],
+   "called_by": []
+  }
+ ]
+}

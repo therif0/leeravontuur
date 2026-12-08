@@ -1,0 +1,734 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_nieuwe_schermen.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 185,
+ "source_sha256": "4194e300154039838ac467d3944b2e5189c00fb67c6edc875c6ae3773c49084b",
+ "purpose": "Tests that every child gets the panel screens: the per-child switch of 0.37 is gone since 0.39.0, and review and Gemengd use the same Oefenaar.",
+ "details": "The stored setting Instellingen.nieuwe_schermen stays in old JSON and is ignored. Also compares the Gemengd review at 80×24 with what the old screen showed.",
+ "module_docstring": "De nieuwe schermen voor iedereen. 0.37.0 had een schakelaar per kind (Instellingen.nieuwe_schermen, Ouders › Weergave); sinds 0.39.0 is die weg (werk/afgewerkt/oude-schermen-weg.md, fase B): altijd de nieuwe schermen. Het veld blijft in de…",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {
+   "module": "tests.test_oefenscherm",
+   "names": ["zoals_vroeger"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["tests/test_oefenscherm.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_ouder",
+   "names": ["WW", "OuderBasis"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["tests/test_ouder.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "naar"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_taal_scherm",
+   "names": ["OMA", "OMA_JUIST", "ONDERWERP", "vaste_zin"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["tests/test_taal_scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "test_oefenscherm",
+   "names": ["zoals_vroeger"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_ouder",
+   "names": ["WW", "OuderBasis"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "naar"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_taal_scherm",
+   "names": ["OMA", "OMA_JUIST", "ONDERWERP", "vaste_zin"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "datetime",
+   "names": ["datetime", "timedelta"],
+   "alias": null,
+   "line": 77,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 78, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 79, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 80, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["herhaling", "klok"],
+   "alias": null,
+   "line": 81,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/herhaling.py", "leeravontuur/kern/klok.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["eenheden"],
+   "alias": null,
+   "line": 82,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/eenheden.py"],
+   "internal": true
+  },
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 110, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["reeks"],
+   "alias": null,
+   "line": 111,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/reeks.py"],
+   "internal": true
+  },
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 144, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["reeks"],
+   "alias": null,
+   "line": 145,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/reeks.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["hm"],
+   "alias": null,
+   "line": 84,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "tests",
+   "names": ["test_gemengd"],
+   "alias": null,
+   "line": 113,
+   "resolves_to": ["tests/__init__.py", "tests/test_gemengd.py"],
+   "internal": true
+  },
+  {
+   "module": "tests",
+   "names": ["test_gemengd"],
+   "alias": null,
+   "line": 147,
+   "resolves_to": ["tests/__init__.py", "tests/test_gemengd.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["hm"],
+   "alias": null,
+   "line": 86,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "test_gemengd", "names": [], "alias": "TG", "line": 115, "resolves_to": [], "internal": false},
+  {"module": "test_gemengd", "names": [], "alias": "TG", "line": 149, "resolves_to": [], "internal": false}
+ ],
+ "imported_by": [],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "VAK",
+   "line": 20,
+   "value_type": "Constant",
+   "value_preview": "'╭─┤ Vraag'",
+   "explanation": "Width of the answer box per answer type (default 12)."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestGeenSchakelaarMeer",
+   "qualname": "TestGeenSchakelaarMeer",
+   "lines": [23, 62],
+   "bases": ["OuderBasis"],
+   "decorators": [],
+   "docstring": "0.39.0: geen schakelaar meer, altijd de nieuwe schermen. Instellingen.nieuwe_schermen blijft in de JSON van een kind staan (regel 4: niets wissen), maar niemand kijkt er nog naar.",
+   "explanation": "0.39.0: no switch any more, always the panel screens; the stored setting stays in the JSON.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "oefen",
+     "qualname": "TestGeenSchakelaarMeer.oefen",
+     "kind": "method",
+     "lines": [27, 29],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Practises a short series.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [29],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["test_schermen.naar", "test_taal_scherm.vaste_zin"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_nieuwe_schermen.py::TestGeenSchakelaarMeer.test_een_kind_van_voor_0_37",
+       "lines": [54]
+      },
+      {
+       "caller": "tests/test_nieuwe_schermen.py::TestGeenSchakelaarMeer.test_het_kind_oefent_op_de_nieuwe_schermen",
+       "lines": [33]
+      },
+      {
+       "caller": "tests/test_nieuwe_schermen.py::TestGeenSchakelaarMeer.test_ook_een_kind_dat_ze_uit_had",
+       "lines": [41]
+      }
+     ]
+    },
+    {
+     "name": "test_het_kind_oefent_op_de_nieuwe_schermen",
+     "qualname": "TestGeenSchakelaarMeer.test_het_kind_oefent_op_de_nieuwe_schermen",
+     "kind": "method",
+     "lines": [31, 36],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A child practises on the panel screens.",
+     "calls": [
+      {"target": "tests/test_nieuwe_schermen.py::TestGeenSchakelaarMeer.oefen", "lines": [33]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [36],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", ".met_wachtwoord", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_ook_een_kind_dat_ze_uit_had",
+     "qualname": "TestGeenSchakelaarMeer.test_ook_een_kind_dat_ze_uit_had",
+     "kind": "method",
+     "lines": [38, 44],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een kind dat de oude schermen had (de ouder zette ze uit in 0.37): nu ook de nieuwe; de keuze blijft bewaard.",
+     "explanation": "A child who had them switched off also gets them; the setting stays stored.",
+     "calls": [
+      {"target": "tests/test_nieuwe_schermen.py::TestGeenSchakelaarMeer.oefen", "lines": [41]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.instellingen_van",
+       "lines": [44],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [44],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens", ".met_wachtwoord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_kind_van_voor_0_37",
+     "qualname": "TestGeenSchakelaarMeer.test_een_kind_van_voor_0_37",
+     "kind": "method",
+     "lines": [46, 55],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A child stored before 0.37 works.",
+     "calls": [
+      {"target": "tests/test_nieuwe_schermen.py::TestGeenSchakelaarMeer.oefen", "lines": [54]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.instellingen_van",
+       "lines": [53],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [48],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertTrue", ".ergens", ".execute", ".fetchone", ".opslag", "json.dumps", "json.loads"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_niet_meer_in_weergave",
+     "qualname": "TestGeenSchakelaarMeer.test_niet_meer_in_weergave",
+     "kind": "method",
+     "lines": [57, 62],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The switch is gone from Ouders › Weergave.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [59],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertIn", ".assertNotIn", ".met_wachtwoord", "next"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestHerhalenEnGemengd",
+   "qualname": "TestHerhalenEnGemengd",
+   "lines": [65, 134],
+   "bases": ["OuderBasis"],
+   "decorators": [],
+   "docstring": "0.37.1: Herhalen en Gemengd oefenen gebruiken ook de nieuwe schermen (één Oefenaar), met dezelfde bewaarde antwoorden als vroeger op de oude schermen (tests/vast/bewaard_vroeger.json).",
+   "explanation": "Review and Gemengd oefenen use the same Oefenaar and store the same answers.",
+   "attributes": [
+    {
+     "name": "VELDEN",
+     "line": 69,
+     "scope": "class",
+     "value_preview": "('vaardigheid', 'vraag', 'gegeven', 'juist', 'diagnose', 'h…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "bewaard",
+     "qualname": "TestHerhalenEnGemengd.bewaard",
+     "kind": "method",
+     "lines": [71, 74],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The stored answers.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.antwoorden",
+       "lines": [73],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "o.herhaalbak",
+       "lines": [74],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaalbak"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [72],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["sorted"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_nieuwe_schermen.py::TestHerhalenEnGemengd.gemengd", "lines": [126]},
+      {"caller": "tests/test_nieuwe_schermen.py::TestHerhalenEnGemengd.herhalen", "lines": [100]}
+     ]
+    },
+    {
+     "name": "herhalen",
+     "qualname": "TestHerhalenEnGemengd.herhalen",
+     "kind": "method",
+     "lines": [76, 100],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays a review series.",
+     "calls": [
+      {"target": "leeravontuur/kern/herhaling.py::fout", "lines": [90, 91]},
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [89, 92]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::Omzetting", "lines": [93]},
+      {"target": "tests/test_nieuwe_schermen.py::TestHerhalenEnGemengd.bewaard", "lines": [100]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.kinderen",
+       "lines": [88],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [97],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertFalse",
+      ".astimezone",
+      ".ergens",
+      ".met_wachtwoord",
+      "datetime.datetime.now",
+      "datetime.timedelta",
+      "decimal.Decimal",
+      "random.seed",
+      "test_schermen.hm",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_nieuwe_schermen.py::TestHerhalenEnGemengd.test_herhalen", "lines": [103]}
+     ]
+    },
+    {
+     "name": "test_herhalen",
+     "qualname": "TestHerhalenEnGemengd.test_herhalen",
+     "kind": "method",
+     "lines": [102, 107],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Review on the panel screens stores as before.",
+     "calls": [
+      {"target": "tests/test_nieuwe_schermen.py::TestHerhalenEnGemengd.herhalen", "lines": [103]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "len", "test_oefenscherm.zoals_vroeger"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "gemengd",
+     "qualname": "TestHerhalenEnGemengd.gemengd",
+     "kind": "method",
+     "lines": [109, 126],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays a Gemengd series.",
+     "calls": [
+      {"target": "tests/test_nieuwe_schermen.py::TestHerhalenEnGemengd.bewaard", "lines": [126]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [123],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertFalse",
+      ".ergens",
+      ".met_oefeningen",
+      ".vast_plan",
+      "TG.Basis",
+      "TG.antwoord",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_nieuwe_schermen.py::TestHerhalenEnGemengd.test_gemengd_oefenen", "lines": [129]}
+     ]
+    },
+    {
+     "name": "test_gemengd_oefenen",
+     "qualname": "TestHerhalenEnGemengd.test_gemengd_oefenen",
+     "kind": "method",
+     "lines": [128, 134],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Gemengd on the panel screens stores as before.",
+     "calls": [
+      {"target": "tests/test_nieuwe_schermen.py::TestHerhalenEnGemengd.gemengd", "lines": [129]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertGreaterEqual", ".assertTrue", ".ergens", "len", "test_oefenscherm.zoals_vroeger"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestGemengdNazicht",
+   "qualname": "TestGemengdNazicht",
+   "lines": [137, 185],
+   "bases": ["OuderBasis"],
+   "decorators": [],
+   "docstring": "0.37.2: het nazicht van Gemengd oefenen op de nieuwe schermen (80×24), vergeleken met wat het oude scherm toonde: de punten blijven in de regel Reeks, het onderwerp valt nooit weg uit de rand van Vraag, en na het nakijken staan het oordeel…",
+   "explanation": "The Gemengd review screen at 80×24 compared with what the old screen showed.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "gemengd",
+     "qualname": "TestGemengdNazicht.gemengd",
+     "kind": "method",
+     "lines": [142, 159],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vids", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "midden", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "midden = de vraag is nog niet nagekeken: Esc vraagt eerst \"Wil je stoppen?\" (Enter = ja).",
+     "explanation": "Plays Gemengd with given topics and keys; midden = stop before checking.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [156],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      },
+      {"expr": "toetsen", "lines": [156], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [
+      ".assertFalse",
+      ".ergens",
+      ".met_oefeningen",
+      ".vast_plan",
+      "TG.Basis",
+      "TG.antwoord",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.test_de_punten_blijven_in_de_regel_reeks",
+       "lines": [162]
+      },
+      {
+       "caller": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.test_het_onderwerp_valt_nooit_weg",
+       "lines": [167]
+      },
+      {
+       "caller": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.test_klok_de_uitleg_naast_de_klok",
+       "lines": [177]
+      },
+      {
+       "caller": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.test_schatkaart_het_oordeel_en_de_uitleg",
+       "lines": [171]
+      },
+      {
+       "caller": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.test_schatten_de_hele_uitleg",
+       "lines": [183]
+      }
+     ]
+    },
+    {
+     "name": "test_de_punten_blijven_in_de_regel_reeks",
+     "qualname": "TestGemengdNazicht.test_de_punten_blijven_in_de_regel_reeks",
+     "kind": "method",
+     "lines": [161, 164],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The points stay in the progress row.",
+     "calls": [
+      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [162]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", "any", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_onderwerp_valt_nooit_weg",
+     "qualname": "TestGemengdNazicht.test_het_onderwerp_valt_nooit_weg",
+     "kind": "method",
+     "lines": [166, 168],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The topic name never falls off.",
+     "calls": [
+      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [167]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_schatkaart_het_oordeel_en_de_uitleg",
+     "qualname": "TestGemengdNazicht.test_schatkaart_het_oordeel_en_de_uitleg",
+     "kind": "method",
+     "lines": [170, 174],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Treasure map: verdict and explanation shown.",
+     "calls": [
+      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [171]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_klok_de_uitleg_naast_de_klok",
+     "qualname": "TestGemengdNazicht.test_klok_de_uitleg_naast_de_klok",
+     "kind": "method",
+     "lines": [176, 180],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Clock: the explanation next to the clock.",
+     "calls": [
+      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [177]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_schatten_de_hele_uitleg",
+     "qualname": "TestGemengdNazicht.test_schatten_de_hele_uitleg",
+     "kind": "method",
+     "lines": [182, 185],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Schatten: the whole explanation shown.",
+     "calls": [
+      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [183]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

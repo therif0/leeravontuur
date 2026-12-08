@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/curriculum/modi.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 63,
- "source_sha256": "d9e25ecde2788f9d7c4d23b7ede058166d6c5fd072f73a3c8dabf3cff6772ca2",
+ "lines": 62,
+ "source_sha256": "bcd94438edc1d5cdfb3d5be235360e912e922e859c278cc1728f1147d7436928",
  "purpose": "The starters of the practice modes: each is a function f(app, breadcrumb) that opens an existing screen.",
  "details": "They do what the old menus did after a form was chosen: ask for the level where relevant, remember the exercise for 'Verder' (continue), and start it. Registered in the curriculum as functools.partial objects so the menu can call them. The practice-screen class comes from terminal/beta (the new panel layout for Cijferen when LEERAVONTUUR_BETA=1).",
  "module_docstring": "Starters voor de modi: elk een functie f(app, kruimel) die een bestaand oefenscherm opent.",
@@ -34,18 +34,10 @@
    "internal": true
   },
   {
-   "module": "leeravontuur.terminal.beta",
-   "names": ["oefenaar_klasse"],
-   "alias": null,
-   "line": 10,
-   "resolves_to": ["leeravontuur/terminal/beta.py"],
-   "internal": true
-  },
-  {
    "module": "leeravontuur.terminal.oefenaar",
    "names": ["Oefenaar"],
    "alias": null,
-   "line": 11,
+   "line": 10,
    "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
    "internal": true
   },
@@ -53,7 +45,7 @@
    "module": "leeravontuur.terminal.schermen",
    "names": ["eenheden"],
    "alias": null,
-   "line": 12,
+   "line": 11,
    "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/eenheden.py"],
    "internal": true
   },
@@ -61,7 +53,7 @@
    "module": "leeravontuur.terminal.schermen.snelrekenen",
    "names": ["Snelrekenen"],
    "alias": null,
-   "line": 13,
+   "line": 12,
    "resolves_to": ["leeravontuur/terminal/schermen/snelrekenen.py"],
    "internal": true
   }
@@ -71,21 +63,21 @@
  "constants": [
   {
    "name": "_VORM_NAAM",
-   "line": 15,
+   "line": 14,
    "value_type": "Dict",
    "value_preview": "{'vrij': 'Vrij oefenen', 'reeks': 'Reeks van 10'}",
    "explanation": "Display names of the forms of an ordinary exercise."
   },
   {
    "name": "_EENHEDEN_VORM",
-   "line": 16,
+   "line": 15,
    "value_type": "Dict",
    "value_preview": "{'vrij': 'Vrij oefenen', 'reeks': 'Reeks van 10', 'tabel': 'Tabel-oef…",
    "explanation": "Display names of the forms of unit conversion."
   },
   {
    "name": "spiek_eenheden",
-   "line": 63,
+   "line": 62,
    "value_type": "Name",
    "value_preview": "_spiek_eenheden",
    "explanation": "The units cheat-sheet starter (the function itself)."
@@ -98,7 +90,7 @@
    "name": "_oefenaar",
    "qualname": "_oefenaar",
    "kind": "function",
-   "lines": [19, 27],
+   "lines": [18, 26],
    "params": [
     {"name": "vid", "kind": "positional", "default": null, "annotation": null},
     {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
@@ -111,19 +103,18 @@
    "docstring": "",
    "explanation": "Opens the ordinary practice screen for a topic: asks the level, remembers the exercise for Verder and starts the series or free practice.",
    "calls": [
-    {"target": "leeravontuur/terminal/beta.py::oefenaar_klasse", "lines": [21]}
+    {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [20]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.onthoud_oefening",
-     "lines": [25],
+     "lines": [24],
      "candidates": ["leeravontuur/terminal/app.py::App.onthoud_oefening"],
      "candidates_count": 1
     },
-    {"expr": "oefenaar_klasse(domein)", "lines": [21], "candidates": [], "candidates_count": 0},
     {
      "expr": "scherm.kies_niveau",
-     "lines": [22],
+     "lines": [21],
      "candidates": [
       "leeravontuur/terminal/oefenaar.py::Oefenaar.kies_niveau",
       "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.kies_niveau"
@@ -132,7 +123,7 @@
     },
     {
      "expr": "scherm.start",
-     "lines": [27],
+     "lines": [26],
      "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
      "candidates_count": 2
     }
@@ -145,7 +136,7 @@
    "name": "_eenheden",
    "qualname": "_eenheden",
    "kind": "function",
-   "lines": [30, 31],
+   "lines": [29, 30],
    "params": [
     {"name": "maat", "kind": "positional", "default": null, "annotation": null},
     {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
@@ -157,12 +148,12 @@
    "docstring": "",
    "explanation": "Opens the unit-conversion practice (series, free or table) for the chosen unit kinds.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [31]}
+    {"target": "leeravontuur/terminal/schermen/eenheden.py::maten_oefenaar", "lines": [30]}
    ],
    "unresolved_calls": [
     {
-     "expr": "EH.MatenOefenaar(app, kr).oefen",
-     "lines": [31],
+     "expr": "EH.maten_oefenaar(app, kr).oefen",
+     "lines": [30],
      "candidates": ["leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.oefen"],
      "candidates_count": 1
     }
@@ -175,7 +166,7 @@
    "name": "_snel",
    "qualname": "_snel",
    "kind": "function",
-   "lines": [34, 35],
+   "lines": [33, 34],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
     {"name": "modus", "kind": "positional", "default": null, "annotation": null},
@@ -187,12 +178,12 @@
    "docstring": "",
    "explanation": "Starts a speed-practice round of a kind and mode.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.__init__", "lines": [35]}
+    {"target": "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.__init__", "lines": [34]}
    ],
    "unresolved_calls": [
     {
      "expr": "Snelrekenen(app).ronde",
-     "lines": [35],
+     "lines": [34],
      "candidates": ["leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.ronde"],
      "candidates_count": 1
     }
@@ -205,7 +196,7 @@
    "name": "_spiek_oefenaar",
    "qualname": "_spiek_oefenaar",
    "kind": "function",
-   "lines": [38, 40],
+   "lines": [37, 39],
    "params": [
     {"name": "vid", "kind": "positional", "default": null, "annotation": null},
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
@@ -216,10 +207,10 @@
    "docstring": "",
    "explanation": "Opens a topic's cheat sheet from the menu.",
    "calls": [
-    {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [40]}
+    {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [39]}
    ],
    "unresolved_calls": [
-    {"expr": "Oefenaar(app, kr, [o], '').spiekbrief", "lines": [40], "candidates": [], "candidates_count": 22}
+    {"expr": "Oefenaar(app, kr, [o], '').spiekbrief", "lines": [39], "candidates": [], "candidates_count": 22}
    ],
    "external_calls": [],
    "dynamic": [],
@@ -229,7 +220,7 @@
    "name": "_spiek_eenheden",
    "qualname": "_spiek_eenheden",
    "kind": "function",
-   "lines": [43, 44],
+   "lines": [42, 43],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -239,7 +230,7 @@
    "docstring": "",
    "explanation": "Opens the units cheat sheet.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [44]}
+    {"target": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [43]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -250,7 +241,7 @@
    "name": "oefenaar",
    "qualname": "oefenaar",
    "kind": "function",
-   "lines": [47, 48],
+   "lines": [46, 47],
    "params": [
     {"name": "vid", "kind": "positional", "default": null, "annotation": null},
     {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
@@ -273,7 +264,7 @@
    "name": "eenheden",
    "qualname": "eenheden",
    "kind": "function",
-   "lines": [51, 52],
+   "lines": [50, 51],
    "params": [
     {"name": "maat", "kind": "positional", "default": null, "annotation": null},
     {"name": "vorm", "kind": "positional", "default": null, "annotation": null}
@@ -294,7 +285,7 @@
    "name": "snel",
    "qualname": "snel",
    "kind": "function",
-   "lines": [55, 56],
+   "lines": [54, 55],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
     {"name": "modus", "kind": "positional", "default": null, "annotation": null}
@@ -316,7 +307,7 @@
    "name": "spiek_oefenaar",
    "qualname": "spiek_oefenaar",
    "kind": "function",
-   "lines": [59, 60],
+   "lines": [58, 59],
    "params": [
     {"name": "vid", "kind": "positional", "default": null, "annotation": null}
    ],

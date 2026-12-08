@@ -3,13 +3,13 @@
  "path": "leeravontuur/terminal/digitaal.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 75,
- "source_sha256": "465c3bc97a3056327d5bd7c09e404fbbb3c4ac2f93f58d9369179402b7995f53",
+ "lines": 76,
+ "source_sha256": "92ab9c38110fed1d54ad887af346625a30c362dd89ec5ee6a1e9d2c4797f6eb3",
  "purpose": "A digital clock display with big 7-segment digits in which a clock time is typed (#21).",
  "details": "What shows comes from kern/wiskunde/grootheden.klok_cijfers (4 characters, '_' = not typed yet, ' ' = no digit). A full version has a frame and 5-row digits; a compact version (3 rows, no frame) is used when a tall model leaves little room. In ASCII mode the blocks are replaced via tekens.py.",
  "module_docstring": "Een digitaal klokje met grote cijfers (7 segmenten) om een tijdstip op te typen (#21).",
  "imports": [],
- "imported_by": ["leeravontuur/terminal/oefenaar.py"],
+ "imported_by": ["leeravontuur/terminal/vraag_gewoon.py", "leeravontuur/terminal/vraag_object.py"],
  "module_calls": [],
  "constants": [
   {
@@ -48,8 +48,15 @@
    "explanation": "Width with the frame (33)."
   },
   {
-   "name": "COMPACT_H",
+   "name": "COMPACT_B",
    "line": 39,
+   "value_type": "BinOp",
+   "value_preview": "4 * (CIJFER_B + 1) + 2",
+   "explanation": ""
+  },
+  {
+   "name": "COMPACT_H",
+   "line": 40,
    "value_type": "Constant",
    "value_preview": "3",
    "explanation": "Height of the compact version."
@@ -76,7 +83,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/digitaal.py::compact_beeld", "lines": [31]},
-    {"caller": "leeravontuur/terminal/digitaal.py::teken", "lines": [62]}
+    {"caller": "leeravontuur/terminal/digitaal.py::teken", "lines": [63]}
    ]
   },
   {
@@ -98,14 +105,14 @@
    "external_calls": ["zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/digitaal.py::teken", "lines": [48]}
+    {"caller": "leeravontuur/terminal/digitaal.py::teken", "lines": [49]}
    ]
   },
   {
    "name": "teken",
    "qualname": "teken",
    "kind": "function",
-   "lines": [42, 75],
+   "lines": [43, 76],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -121,19 +128,19 @@
    "docstring": "Tekent het klokje met linksboven (y, x). cijfers = 4 tekens of None (onleesbaar: leeg klokje). rol = de kleur van de cijfers (bold tijdens het typen, goed/fout na het nakijken). compact = 3 regels hoog zonder kader (COMPACT_H), anders HOOG…",
    "explanation": "Draws the clock with its top-left at (y, x): frame or compact, the digits in a role (bold while typing, good or wrong after checking), the colon, and optionally a click zone.",
    "calls": [
-    {"target": "leeravontuur/terminal/digitaal.py::cijfer_beeld", "lines": [62]},
-    {"target": "leeravontuur/terminal/digitaal.py::compact_beeld", "lines": [48]}
+    {"target": "leeravontuur/terminal/digitaal.py::cijfer_beeld", "lines": [63]},
+    {"target": "leeravontuur/terminal/digitaal.py::compact_beeld", "lines": [49]}
    ],
    "unresolved_calls": [
     {
      "expr": "s.put",
-     "lines": [52, 55, 60, 61, 65, 66, 69, 72],
+     "lines": [53, 56, 61, 62, 66, 67, 70, 73],
      "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
      "candidates_count": 2
     },
     {
      "expr": "s.zones.voeg",
-     "lines": [58, 75],
+     "lines": [59, 76],
      "candidates": [
       "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
       "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
@@ -145,7 +152,7 @@
    "external_calls": ["enumerate", "range", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar._stel_vraag", "lines": [325]}
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [315]}
    ]
   }
  ]

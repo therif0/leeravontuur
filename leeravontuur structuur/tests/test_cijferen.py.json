@@ -3,8 +3,8 @@
  "path": "tests/test_cijferen.py",
  "kind": "test",
  "layer": "tests",
- "lines": 355,
- "source_sha256": "8754d85bcf4606c05cde655d0221a715e53f52e140c30b90291b31f9ef2ce701",
+ "lines": 670,
+ "source_sha256": "d8643d6d3f6c8ecbbf7e81a9eb6f6f5ce08e50c6cecd04c0da800f94b71df118",
  "purpose": "Tests Cijferen (column arithmetic): generators, thinking errors, the grid model and object, place values and the screens.",
  "details": "Covers kern/wiskunde/cijferen (C.ALLE, C.OPTELLEN, C.AFTREKKEN, C.VERMENIGVULDIGEN, C.DELEN, staart_stappen, staart_fout), the Rooster model, terminal/rooster.RoosterInvoer / StaartInvoer, the place-value letters (#18) and screens with patched questions.",
  "module_docstring": "",
@@ -72,7 +72,7 @@
   },
   {
    "module": "leeravontuur.terminal.rooster",
-   "names": ["MAATJE_ONDER", "MAATJE_X", "RoosterInvoer"],
+   "names": ["MAATJE_ONDER", "MAATJE_X", "RoosterInvoer", "StaartInvoer"],
    "alias": null,
    "line": 14,
    "resolves_to": ["leeravontuur/terminal/rooster.py"],
@@ -80,17 +80,25 @@
   },
   {
    "module": "leeravontuur.terminal.scherm",
-   "names": ["Scherm"],
+   "names": ["BACKSPACE", "Scherm"],
    "alias": null,
    "line": 15,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   },
   {
+   "module": "tests.hulp",
+   "names": ["staat_in"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["tests/hulp.py"],
+   "internal": true
+  },
+  {
    "module": "tests.test_schermen",
    "names": ["ESC", "F1", "OK", "Basis", "naar_spiekbrief"],
    "alias": null,
-   "line": 18,
+   "line": 19,
    "resolves_to": ["tests/test_schermen.py"],
    "internal": true
   },
@@ -98,15 +106,16 @@
    "module": "tests.test_schermen",
    "names": ["naar"],
    "alias": null,
-   "line": 19,
+   "line": 20,
    "resolves_to": ["tests/test_schermen.py"],
    "internal": true
   },
+  {"module": "hulp", "names": ["staat_in"], "alias": null, "line": 22, "resolves_to": [], "internal": false},
   {
    "module": "test_schermen",
    "names": ["ESC", "F1", "OK", "Basis", "naar_spiekbrief"],
    "alias": null,
-   "line": 21,
+   "line": 23,
    "resolves_to": [],
    "internal": false
   },
@@ -114,7 +123,7 @@
    "module": "test_schermen",
    "names": ["naar"],
    "alias": null,
-   "line": 22,
+   "line": 24,
    "resolves_to": [],
    "internal": false
   }
@@ -124,29 +133,29 @@
   {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
  ],
  "constants": [
-  {"name": "D", "line": 24, "value_type": "Name", "value_preview": "Decimal", "explanation": ""},
+  {"name": "D", "line": 26, "value_type": "Name", "value_preview": "Decimal", "explanation": ""},
   {
    "name": "TAB",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('\\t', curses.KEY_RIGHT)",
-   "explanation": ""
+   "explanation": "Key code of Tab."
   },
   {
    "name": "RECHTS",
-   "line": 25,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "('\\t', curses.KEY_RIGHT)",
    "explanation": ""
   },
-  {"name": "STOP", "line": 264, "value_type": "BinOp", "value_preview": "[ESC] * 7", "explanation": ""}
+  {"name": "STOP", "line": 468, "value_type": "BinOp", "value_preview": "[ESC] * 7", "explanation": ""}
  ],
  "registries": [],
  "classes": [
   {
    "name": "TestGeneratoren",
    "qualname": "TestGeneratoren",
-   "lines": [28, 81],
+   "lines": [30, 88],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -158,7 +167,7 @@
      "name": "test_alle_leerjaren",
      "qualname": "TestGeneratoren.test_alle_leerjaren",
      "kind": "method",
-     "lines": [29, 44],
+     "lines": [31, 46],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -167,28 +176,28 @@
      "docstring": "",
      "explanation": "Every topic makes valid questions in every year offered.",
      "calls": [
-      {"target": "tests/test_cijferen.py::TestGeneratoren.controleer_rooster", "lines": [42]},
-      {"target": "tests/test_cijferen.py::TestGeneratoren.controleer_staart", "lines": [44]}
+      {"target": "tests/test_cijferen.py::TestGeneratoren.controleer_rooster", "lines": [44]},
+      {"target": "tests/test_cijferen.py::TestGeneratoren.controleer_staart", "lines": [46]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.aangeboden",
-       "lines": [33],
+       "lines": [35],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
-      {"expr": "o.diagnose", "lines": [40], "candidates": [], "candidates_count": 37},
+      {"expr": "o.diagnose", "lines": [42], "candidates": [], "candidates_count": 37},
       {
        "expr": "o.maak",
-       "lines": [36],
+       "lines": [38],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
        "candidates_count": 2
       },
-      {"expr": "o.onderwerp_van_sleutel", "lines": [38], "candidates": [], "candidates_count": 25},
-      {"expr": "o.uitleg", "lines": [39], "candidates": [], "candidates_count": 39}
+      {"expr": "o.onderwerp_van_sleutel", "lines": [40], "candidates": [], "candidates_count": 25},
+      {"expr": "o.uitleg", "lines": [41], "candidates": [], "candidates_count": 39}
      ],
      "external_calls": [".assertIsNotNone", ".assertTrue", "random.Random", "range"],
      "dynamic": [],
@@ -198,7 +207,7 @@
      "name": "controleer_rooster",
      "qualname": "TestGeneratoren.controleer_rooster",
      "kind": "method",
-     "lines": [46, 62],
+     "lines": [48, 64],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -209,14 +218,14 @@
      "docstring": "",
      "explanation": "The grid model's answer equals the question answer and the grid fits in 80 columns.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [48]},
-      {"target": "leeravontuur/kern/wiskunde/cijferen.py::_decimalen", "lines": [59]}
+      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [50]},
+      {"target": "leeravontuur/kern/wiskunde/cijferen.py::_decimalen", "lines": [61]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [54], "candidates": [], "candidates_count": 0},
+      {"expr": "D", "lines": [56], "candidates": [], "candidates_count": 0},
       {
        "expr": "o.kolom_hulp",
-       "lines": [62],
+       "lines": [64],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.kolom_hulp",
         "leeravontuur/kern/wiskunde/cijferen.py::Optellen.kolom_hulp",
@@ -227,7 +236,7 @@
       },
       {
        "expr": "r.plaats",
-       "lines": [51],
+       "lines": [53],
        "candidates": [
         "leeravontuur/kern/modellen.py::Rooster.plaats",
         "leeravontuur/terminal/invoer.py::Plaats.plaats",
@@ -251,14 +260,14 @@
      ],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_cijferen.py::TestGeneratoren.test_alle_leerjaren", "lines": [42]}
+      {"caller": "tests/test_cijferen.py::TestGeneratoren.test_alle_leerjaren", "lines": [44]}
      ]
     },
     {
      "name": "controleer_staart",
      "qualname": "TestGeneratoren.controleer_staart",
      "kind": "method",
-     "lines": [64, 74],
+     "lines": [66, 81],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -268,28 +277,34 @@
      "docstring": "",
      "explanation": "A long-division model matches the dividend, divisor and answer.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [74]}
+      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [76]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [67], "candidates": [], "candidates_count": 0},
+      {"expr": "D", "lines": [69], "candidates": [], "candidates_count": 0},
       {
        "expr": "m.beeld",
-       "lines": [71, 73],
+       "lines": [73, 75],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.beeld"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "m.tekening",
+       "lines": [78],
+       "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.tekening"],
        "candidates_count": 1
       }
      ],
-     "external_calls": [".assertEqual", ".assertLess", ".assertTrue", "all", "len", "range"],
+     "external_calls": [".assertEqual", ".assertIsNotNone", ".assertLess", ".assertTrue", "all", "enumerate", "len", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_cijferen.py::TestGeneratoren.test_alle_leerjaren", "lines": [44]}
+      {"caller": "tests/test_cijferen.py::TestGeneratoren.test_alle_leerjaren", "lines": [46]}
      ]
     },
     {
      "name": "test_herhaling",
      "qualname": "TestGeneratoren.test_herhaling",
      "kind": "method",
-     "lines": [76, 81],
+     "lines": [83, 88],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -301,7 +316,7 @@
      "unresolved_calls": [
       {
        "expr": "C.AFTREKKEN.herhaal_data",
-       "lines": [79],
+       "lines": [86],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data"
@@ -310,7 +325,7 @@
       },
       {
        "expr": "C.AFTREKKEN.maak",
-       "lines": [77],
+       "lines": [84],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -319,7 +334,7 @@
       },
       {
        "expr": "C.DELEN.aangeboden",
-       "lines": [81],
+       "lines": [88],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       }
@@ -333,7 +348,7 @@
   {
    "name": "TestDiagnose",
    "qualname": "TestDiagnose",
-   "lines": [84, 120],
+   "lines": [91, 127],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -345,7 +360,7 @@
      "name": "rooster_vraag",
      "qualname": "TestDiagnose.rooster_vraag",
      "kind": "method",
-     "lines": [85, 86],
+     "lines": [92, 93],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -359,7 +374,7 @@
      "unresolved_calls": [
       {
        "expr": "o.maak",
-       "lines": [86],
+       "lines": [93],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -375,7 +390,7 @@
      "name": "test_onthouden_vergeten",
      "qualname": "TestDiagnose.test_onthouden_vergeten",
      "kind": "method",
-     "lines": [88, 92],
+     "lines": [95, 99],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -384,11 +399,11 @@
      "docstring": "",
      "explanation": "Forgetting the carry is recognised.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [89, 91]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [96, 98]}
      ],
      "unresolved_calls": [
-      {"expr": "C.OPTELLEN.diagnose", "lines": [90, 92], "candidates": [], "candidates_count": 37},
-      {"expr": "D", "lines": [89, 90, 91, 92], "candidates": [], "candidates_count": 0}
+      {"expr": "C.OPTELLEN.diagnose", "lines": [97, 99], "candidates": [], "candidates_count": 37},
+      {"expr": "D", "lines": [96, 97, 98, 99], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -398,7 +413,7 @@
      "name": "test_aftrekken",
      "qualname": "TestDiagnose.test_aftrekken",
      "kind": "method",
-     "lines": [94, 100],
+     "lines": [101, 107],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -407,48 +422,13 @@
      "docstring": "",
      "explanation": "Subtracting the smaller digit from the bigger is recognised.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [98]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [95]}
+      {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [105]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [102]}
      ],
      "unresolved_calls": [
-      {"expr": "C.AFTREKKEN.diagnose", "lines": [96, 97], "candidates": [], "candidates_count": 37},
+      {"expr": "C.AFTREKKEN.diagnose", "lines": [103, 104], "candidates": [], "candidates_count": 37},
       {
        "expr": "C.AFTREKKEN.kolom_hulp",
-       "lines": [99, 100],
-       "candidates": [
-        "leeravontuur/kern/onderwerp.py::Onderwerp.kolom_hulp",
-        "leeravontuur/kern/wiskunde/cijferen.py::Optellen.kolom_hulp",
-        "leeravontuur/kern/wiskunde/cijferen.py::Aftrekken.kolom_hulp",
-        "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.kolom_hulp"
-       ],
-       "candidates_count": 4
-      },
-      {"expr": "D", "lines": [95, 96, 97], "candidates": [], "candidates_count": 0}
-     ],
-     "external_calls": [".assertEqual", ".assertIn"],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
-     "name": "test_vermenigvuldigen",
-     "qualname": "TestDiagnose.test_vermenigvuldigen",
-     "kind": "method",
-     "lines": [102, 109],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "Column multiplication errors (shift, carry) are recognised.",
-     "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [104]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [103, 108]}
-     ],
-     "unresolved_calls": [
-      {"expr": "C.VERMENIGVULDIGEN.diagnose", "lines": [105, 109], "candidates": [], "candidates_count": 37},
-      {
-       "expr": "C.VERMENIGVULDIGEN.kolom_hulp",
        "lines": [106, 107],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.kolom_hulp",
@@ -458,7 +438,42 @@
        ],
        "candidates_count": 4
       },
-      {"expr": "D", "lines": [103, 105, 108, 109], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [102, 103, 104], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".assertEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vermenigvuldigen",
+     "qualname": "TestDiagnose.test_vermenigvuldigen",
+     "kind": "method",
+     "lines": [109, 116],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Column multiplication errors (shift, carry) are recognised.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [111]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [110, 115]}
+     ],
+     "unresolved_calls": [
+      {"expr": "C.VERMENIGVULDIGEN.diagnose", "lines": [112, 116], "candidates": [], "candidates_count": 37},
+      {
+       "expr": "C.VERMENIGVULDIGEN.kolom_hulp",
+       "lines": [113, 114],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.kolom_hulp",
+        "leeravontuur/kern/wiskunde/cijferen.py::Optellen.kolom_hulp",
+        "leeravontuur/kern/wiskunde/cijferen.py::Aftrekken.kolom_hulp",
+        "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.kolom_hulp"
+       ],
+       "candidates_count": 4
+      },
+      {"expr": "D", "lines": [110, 112, 115, 116], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -468,7 +483,7 @@
      "name": "test_staart_fouten",
      "qualname": "TestDiagnose.test_staart_fouten",
      "kind": "method",
-     "lines": [111, 120],
+     "lines": [118, 127],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -477,11 +492,11 @@
      "docstring": "",
      "explanation": "Long-division step errors (too much, too little) are recognised.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/cijferen.py::staart_fout", "lines": [114, 115]},
-      {"target": "leeravontuur/kern/wiskunde/cijferen.py::staart_stappen", "lines": [112, 116, 119]}
+      {"target": "leeravontuur/kern/wiskunde/cijferen.py::staart_fout", "lines": [121, 122]},
+      {"target": "leeravontuur/kern/wiskunde/cijferen.py::staart_stappen", "lines": [119, 123, 126]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [112, 116, 117, 119], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [119, 123, 124, 126], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".assertEqual", ".assertTrue", "any"],
      "dynamic": [],
@@ -492,7 +507,7 @@
   {
    "name": "TestRooster",
    "qualname": "TestRooster",
-   "lines": [123, 148],
+   "lines": [130, 155],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -504,7 +519,7 @@
      "name": "test_lees",
      "qualname": "TestRooster.test_lees",
      "kind": "method",
-     "lines": [124, 132],
+     "lines": [131, 139],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -513,13 +528,13 @@
      "docstring": "",
      "explanation": "Rooster.lees reads typed cells to a number text; gaps give no result.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [125, 130]}
+      {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [132, 137]}
      ],
      "unresolved_calls": [
-      {"expr": "r.lees", "lines": [126, 127, 128, 129, 131], "candidates": [], "candidates_count": 10},
+      {"expr": "r.lees", "lines": [133, 134, 135, 136, 138], "candidates": [], "candidates_count": 10},
       {
        "expr": "r.plaats",
-       "lines": [132],
+       "lines": [139],
        "candidates": [
         "leeravontuur/kern/modellen.py::Rooster.plaats",
         "leeravontuur/terminal/invoer.py::Plaats.plaats",
@@ -537,7 +552,7 @@
      "name": "test_onthouden_blijft_in_de_kolom",
      "qualname": "TestRooster.test_onthouden_blijft_in_de_kolom",
      "kind": "method",
-     "lines": [134, 140],
+     "lines": [141, 147],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -546,11 +561,11 @@
      "docstring": "#16: een cijfer in de onthouden-rij schuift niet op; ↓ gaat terug naar dezelfde kolom eronder.",
      "explanation": "A digit in the carry row stays in its column; ↓ returns to the column below (#16).",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.__init__", "lines": [136]},
-      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [136]}
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.__init__", "lines": [143]},
+      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [143]}
      ],
      "unresolved_calls": [
-      {"expr": "ri.toets", "lines": [138], "candidates": [], "candidates_count": 17}
+      {"expr": "ri.toets", "lines": [145], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertEqual", "ord"],
      "dynamic": [],
@@ -560,7 +575,7 @@
      "name": "test_onthouden_en_terug_naar_dezelfde_rij",
      "qualname": "TestRooster.test_onthouden_en_terug_naar_dezelfde_rij",
      "kind": "method",
-     "lines": [142, 148],
+     "lines": [149, 155],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -569,11 +584,11 @@
      "docstring": "#16: in rij 2 van een vermenigvuldiging getypt, naar de onthouden-rij en met ↓ terug naar rij 2.",
      "explanation": "After typing in row 2 and visiting the carry row, ↓ returns to row 2.",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.__init__", "lines": [144]},
-      {"target": "tests/test_cijferen.py::maal_vraag", "lines": [144]}
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.__init__", "lines": [151]},
+      {"target": "tests/test_cijferen.py::maal_vraag", "lines": [151]}
      ],
      "unresolved_calls": [
-      {"expr": "ri.toets", "lines": [147], "candidates": [], "candidates_count": 17}
+      {"expr": "ri.toets", "lines": [154], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertEqual", "ord"],
      "dynamic": [],
@@ -584,7 +599,7 @@
   {
    "name": "TestPlaatswaarden",
    "qualname": "TestPlaatswaarden",
-   "lines": [151, 236],
+   "lines": [158, 243],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "#18: p zet E T H … boven de kolommen.",
@@ -596,7 +611,7 @@
      "name": "teken",
      "qualname": "TestPlaatswaarden.teken",
      "kind": "method",
-     "lines": [154, 157],
+     "lines": [161, 164],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "ri", "kind": "positional", "default": null, "annotation": null}
@@ -606,15 +621,15 @@
      "docstring": "",
      "explanation": "Draws the grid object on the fake screen and returns its text lines.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [155]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [155]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [155]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [162]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [162]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [162]}
      ],
      "unresolved_calls": [
-      {"expr": "ri.teken", "lines": [156], "candidates": [], "candidates_count": 16},
+      {"expr": "ri.teken", "lines": [163], "candidates": [], "candidates_count": 11},
       {
        "expr": "s.win.tekst",
-       "lines": [157],
+       "lines": [164],
        "candidates": [
         "leeravontuur/kern/rapporten.py::Periode.tekst",
         "leeravontuur/kern/taal/werkwoorden.py::WwZin.tekst",
@@ -629,17 +644,17 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_aan_en_uit", "lines": [182, 186, 190]},
-      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_klik_met_plaatswaarden", "lines": [200]},
-      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_maal_met_komma", "lines": [213]},
-      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_past_overal", "lines": [231]}
+      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_aan_en_uit", "lines": [189, 193, 197]},
+      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_klik_met_plaatswaarden", "lines": [207]},
+      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_maal_met_komma", "lines": [220]},
+      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_past_overal", "lines": [238]}
      ]
     },
     {
      "name": "test_elke_kolom_heeft_een_naam",
      "qualname": "TestPlaatswaarden.test_elke_kolom_heeft_een_naam",
      "kind": "method",
-     "lines": [159, 172],
+     "lines": [166, 179],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -651,13 +666,13 @@
      "unresolved_calls": [
       {
        "expr": "o.aangeboden",
-       "lines": [164],
+       "lines": [171],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
       {
        "expr": "o.maak",
-       "lines": [167],
+       "lines": [174],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -666,13 +681,13 @@
       },
       {
        "expr": "r.plaats_naam",
-       "lines": [170],
+       "lines": [177],
        "candidates": ["leeravontuur/kern/modellen.py::Rooster.plaats_naam"],
        "candidates_count": 1
       },
       {
        "expr": "r.plaatswaarden_kloppen",
-       "lines": [168],
+       "lines": [175],
        "candidates": ["leeravontuur/kern/modellen.py::Rooster.plaatswaarden_kloppen"],
        "candidates_count": 1
       }
@@ -685,7 +700,7 @@
      "name": "test_namen",
      "qualname": "TestPlaatswaarden.test_namen",
      "kind": "method",
-     "lines": [174, 178],
+     "lines": [181, 185],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -694,18 +709,18 @@
      "docstring": "",
      "explanation": "Place-value letters H T E t h and their long names.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [175, 178]}
+      {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [182, 185]}
      ],
      "unresolved_calls": [
       {
        "expr": "Rooster('×', ['2,5', '3'], 3, 0, komma_zelf=True).plaats_na…",
-       "lines": [178],
+       "lines": [185],
        "candidates": ["leeravontuur/kern/modellen.py::Rooster.plaats_naam"],
        "candidates_count": 1
       },
       {
        "expr": "r.plaats_naam",
-       "lines": [176, 177],
+       "lines": [183, 184],
        "candidates": ["leeravontuur/kern/modellen.py::Rooster.plaats_naam"],
        "candidates_count": 1
       }
@@ -718,7 +733,7 @@
      "name": "test_aan_en_uit",
      "qualname": "TestPlaatswaarden.test_aan_en_uit",
      "kind": "method",
-     "lines": [180, 194],
+     "lines": [187, 201],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -727,12 +742,12 @@
      "docstring": "",
      "explanation": "Place values show only when switched on.",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.__init__", "lines": [181]},
-      {"target": "tests/test_cijferen.py::TestPlaatswaarden.teken", "lines": [182, 186, 190]},
-      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [181]}
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.__init__", "lines": [188]},
+      {"target": "tests/test_cijferen.py::TestPlaatswaarden.teken", "lines": [189, 193, 197]},
+      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [188]}
      ],
      "unresolved_calls": [
-      {"expr": "ri.toets", "lines": [184, 189, 192], "candidates": [], "candidates_count": 17}
+      {"expr": "ri.toets", "lines": [191, 196, 199], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertEqual", ".assertFalse", ".assertIn", ".assertNotIn", ".assertTrue", "ord"],
      "dynamic": [],
@@ -742,7 +757,7 @@
      "name": "test_klik_met_plaatswaarden",
      "qualname": "TestPlaatswaarden.test_klik_met_plaatswaarden",
      "kind": "method",
-     "lines": [196, 203],
+     "lines": [203, 210],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -751,20 +766,20 @@
      "docstring": "Met de bredere kolommen kiest een klik nog altijd het juiste vakje.",
      "explanation": "A click picks the right cell with the wider columns.",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.__init__", "lines": [198]},
-      {"target": "tests/test_cijferen.py::TestPlaatswaarden.teken", "lines": [200]},
-      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [198]}
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.__init__", "lines": [205]},
+      {"target": "tests/test_cijferen.py::TestPlaatswaarden.teken", "lines": [207]},
+      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [205]}
      ],
      "unresolved_calls": [
       {
        "expr": "ri.x",
-       "lines": [202, 203],
+       "lines": [209, 210],
        "candidates": ["leeravontuur/terminal/rooster.py::RoosterInvoer.x"],
        "candidates_count": 1
       },
       {
        "expr": "s.zones.zoek",
-       "lines": [202],
+       "lines": [209],
        "candidates": [
         "docs/tools/schermafdrukken.py::Draai.zoek",
         "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -781,7 +796,7 @@
      "name": "test_maal_met_komma",
      "qualname": "TestPlaatswaarden.test_maal_met_komma",
      "kind": "method",
-     "lines": [205, 215],
+     "lines": [212, 222],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -790,18 +805,18 @@
      "docstring": "",
      "explanation": "For multiplication with a comma place values are off and a message says why.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [207]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [206]},
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.__init__", "lines": [208]},
-      {"target": "tests/test_cijferen.py::TestPlaatswaarden.teken", "lines": [213]}
+      {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [214]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [213]},
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.__init__", "lines": [215]},
+      {"target": "tests/test_cijferen.py::TestPlaatswaarden.teken", "lines": [220]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [206], "candidates": [], "candidates_count": 0},
-      {"expr": "ri.knoppen", "lines": [209], "candidates": [], "candidates_count": 13},
-      {"expr": "ri.toets", "lines": [210], "candidates": [], "candidates_count": 17},
+      {"expr": "D", "lines": [213], "candidates": [], "candidates_count": 0},
+      {"expr": "ri.knoppen", "lines": [216], "candidates": [], "candidates_count": 13},
+      {"expr": "ri.toets", "lines": [217], "candidates": [], "candidates_count": 17},
       {
        "expr": "ri.x",
-       "lines": [215],
+       "lines": [222],
        "candidates": ["leeravontuur/terminal/rooster.py::RoosterInvoer.x"],
        "candidates_count": 1
       }
@@ -814,7 +829,7 @@
      "name": "test_past_overal",
      "qualname": "TestPlaatswaarden.test_past_overal",
      "kind": "method",
-     "lines": [217, 236],
+     "lines": [224, 243],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -823,26 +838,26 @@
      "docstring": "Het breedste rooster in elk leerjaar, met plaatswaarden: binnen 80 tekens, niet over het maatje, en de voetregel past.",
      "explanation": "The widest grid with place values stays within 80 columns, away from the buddy, and the footer fits.",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.__init__", "lines": [226]},
-      {"target": "tests/test_cijferen.py::TestPlaatswaarden.teken", "lines": [231]}
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.__init__", "lines": [233]},
+      {"target": "tests/test_cijferen.py::TestPlaatswaarden.teken", "lines": [238]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.aangeboden",
-       "lines": [223],
+       "lines": [230],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
       {
        "expr": "o.maak",
-       "lines": [225],
+       "lines": [232],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
        "candidates_count": 2
       },
-      {"expr": "ri.knoppen", "lines": [235], "candidates": [], "candidates_count": 13}
+      {"expr": "ri.knoppen", "lines": [242], "candidates": [], "candidates_count": 13}
      ],
      "external_calls": [".assertIn", ".assertLessEqual", ".subTest", "enumerate", "len", "max", "random.Random", "range"],
      "dynamic": [],
@@ -851,9 +866,558 @@
    ]
   },
   {
+   "name": "TestMaalHulp",
+   "qualname": "TestMaalHulp",
+   "lines": [246, 330],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "#19: Cijferen × op Makkelijk (vanzelf opschuiven, de aanpak, de onthouden-rij nagekeken) en Normaal (F1 zegt het als een afgewerkte rij een redeneringsfout heeft). 23 × 45: rij 1 = 115, rij 2 = 920, uitkomst 1035.",
+   "explanation": "#19: multiplication help on Makkelijk (row shifts by itself, approach hint, carry row checked) and Normaal (F1 names the reasoning error).",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "rooster",
+     "qualname": "TestMaalHulp.rooster",
+     "kind": "method",
+     "lines": [250, 253],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "niveau", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes a multiplication grid at a level.",
+     "calls": [
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.__init__", "lines": [251]},
+      {"target": "tests/test_cijferen.py::maal_vraag", "lines": [251]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ri.zet_niveau",
+       "lines": [252],
+       "candidates": [
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.zet_niveau",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.zet_niveau"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_cijferen.py::TestMaalHulp.test_f1_zegt_de_redeneringsfout_op_makkelijk_en_normaal",
+       "lines": [314, 317, 320]
+      },
+      {
+       "caller": "tests/test_cijferen.py::TestMaalHulp.test_makkelijk_kijkt_de_onthouden_rij_na",
+       "lines": [290]
+      },
+      {
+       "caller": "tests/test_cijferen.py::TestMaalHulp.test_makkelijk_schuift_rij_2_vanzelf_op",
+       "lines": [270]
+      },
+      {
+       "caller": "tests/test_cijferen.py::TestMaalHulp.test_normaal_en_moeilijk_schuiven_niet_op",
+       "lines": [284]
+      },
+      {"caller": "tests/test_cijferen.py::TestMaalHulp.test_normaal_onthouden_niet_nagekeken", "lines": [306]}
+     ]
+    },
+    {
+     "name": "typ",
+     "qualname": "TestMaalHulp.typ",
+     "kind": "method",
+     "lines": [255, 257],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "ri", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "vararg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Types keys into a row of the grid.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "ri.toets", "lines": [257], "candidates": [], "candidates_count": 17}
+     ],
+     "external_calls": ["isinstance", "len", "ord"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_cijferen.py::TestMaalHulp.test_f1_zegt_de_redeneringsfout_op_makkelijk_en_normaal",
+       "lines": [315, 318, 321]
+      },
+      {
+       "caller": "tests/test_cijferen.py::TestMaalHulp.test_makkelijk_kijkt_de_onthouden_rij_na",
+       "lines": [292, 295, 302]
+      },
+      {
+       "caller": "tests/test_cijferen.py::TestMaalHulp.test_makkelijk_schuift_rij_2_vanzelf_op",
+       "lines": [272, 275, 277, 279]
+      },
+      {
+       "caller": "tests/test_cijferen.py::TestMaalHulp.test_normaal_en_moeilijk_schuiven_niet_op",
+       "lines": [286]
+      },
+      {"caller": "tests/test_cijferen.py::TestMaalHulp.test_normaal_onthouden_niet_nagekeken", "lines": [308]},
+      {"caller": "tests/test_cijferen.py::TestMaalHulp.test_optellen_krijgt_niets", "lines": [329]}
+     ]
+    },
+    {
+     "name": "test_kern",
+     "qualname": "TestMaalHulp.test_kern",
+     "kind": "method",
+     "lines": [259, 267],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The kern functions for the multiplication help give the expected results.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::maal_vraag", "lines": [260]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "M.aanpak",
+       "lines": [267],
+       "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.aanpak"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "M.onthouden_fout",
+       "lines": [261, 262],
+       "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.onthouden_fout"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "M.redeneringsfout",
+       "lines": [266],
+       "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.redeneringsfout"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "M.rij_klopt",
+       "lines": [263, 264, 265],
+       "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.rij_klopt"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertIn", ".assertTrue", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_makkelijk_schuift_rij_2_vanzelf_op",
+     "qualname": "TestMaalHulp.test_makkelijk_schuift_rij_2_vanzelf_op",
+     "kind": "method",
+     "lines": [269, 280],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "On Makkelijk row 2 shifts by itself.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::TestMaalHulp.rooster", "lines": [270]},
+      {"target": "tests/test_cijferen.py::TestMaalHulp.typ", "lines": [272, 275, 277, 279]}
+     ],
+     "unresolved_calls": [
+      {"expr": "ri.rijen", "lines": [280], "candidates": [], "candidates_count": 10}
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_normaal_en_moeilijk_schuiven_niet_op",
+     "qualname": "TestMaalHulp.test_normaal_en_moeilijk_schuiven_niet_op",
+     "kind": "method",
+     "lines": [282, 287],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "On Normaal and Moeilijk rows do not shift.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::TestMaalHulp.rooster", "lines": [284]},
+      {"target": "tests/test_cijferen.py::TestMaalHulp.typ", "lines": [286]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_makkelijk_kijkt_de_onthouden_rij_na",
+     "qualname": "TestMaalHulp.test_makkelijk_kijkt_de_onthouden_rij_na",
+     "kind": "method",
+     "lines": [289, 303],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "On Makkelijk the carry row is checked and wrong digits marked.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::TestMaalHulp.rooster", "lines": [290]},
+      {"target": "tests/test_cijferen.py::TestMaalHulp.typ", "lines": [292, 295, 302]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [300], "candidates": [], "candidates_count": 0},
+      {"expr": "ri.toets", "lines": [298, 300], "candidates": [], "candidates_count": 17}
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertIsNone"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_normaal_onthouden_niet_nagekeken",
+     "qualname": "TestMaalHulp.test_normaal_onthouden_niet_nagekeken",
+     "kind": "method",
+     "lines": [305, 310],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "On Normaal the carry row is not checked.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::TestMaalHulp.rooster", "lines": [306]},
+      {"target": "tests/test_cijferen.py::TestMaalHulp.typ", "lines": [308]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [310], "candidates": [], "candidates_count": 0},
+      {"expr": "ri.toets", "lines": [310], "candidates": [], "candidates_count": 17}
+     ],
+     "external_calls": [".assertEqual", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_f1_zegt_de_redeneringsfout_op_makkelijk_en_normaal",
+     "qualname": "TestMaalHulp.test_f1_zegt_de_redeneringsfout_op_makkelijk_en_normaal",
+     "kind": "method",
+     "lines": [312, 322],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "F1 names a reasoning error in a finished row on Makkelijk and Normaal.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::TestMaalHulp.rooster", "lines": [314, 317, 320]},
+      {"target": "tests/test_cijferen.py::TestMaalHulp.typ", "lines": [315, 318, 321]}
+     ],
+     "unresolved_calls": [
+      {"expr": "ri.hulp", "lines": [316, 319, 322], "candidates": [], "candidates_count": 10}
+     ],
+     "external_calls": [".assertEqual", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_optellen_krijgt_niets",
+     "qualname": "TestMaalHulp.test_optellen_krijgt_niets",
+     "kind": "method",
+     "lines": [324, 330],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Addition gets none of the multiplication help.",
+     "calls": [
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.__init__", "lines": [325]},
+      {"target": "tests/test_cijferen.py::TestMaalHulp.typ", "lines": [329]},
+      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [325]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [330], "candidates": [], "candidates_count": 0},
+      {"expr": "ri.toets", "lines": [330], "candidates": [], "candidates_count": 17},
+      {
+       "expr": "ri.zet_niveau",
+       "lines": [326],
+       "candidates": [
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.zet_niveau",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.zet_niveau"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestStaartPapier",
+   "qualname": "TestStaartPapier",
+   "lines": [352, 440],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "#17 S2: Moeilijk en Heel moeilijk = de staartdeling helemaal zelf, zoals op papier (de kern kijkt na).",
+   "explanation": "#17 S2: free long division on Moeilijk and Heel moeilijk, checked by the kern.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "vragen",
+     "qualname": "TestStaartPapier.vragen",
+     "kind": "method",
+     "lines": [355, 359],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Long-division questions used by the tests.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "C.DELEN.maak_met", "lines": [359], "candidates": [], "candidates_count": 39},
+      {
+       "expr": "C.DELEN.parameters",
+       "lines": [357],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["random.Random", "range"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_cijferen.py::TestStaartPapier.test_elke_fout_is_de_eerste_fout", "lines": [375]},
+      {"caller": "tests/test_cijferen.py::TestStaartPapier.test_juist_papier_is_juist", "lines": [362]},
+      {"caller": "tests/test_cijferen.py::TestStaartPapier.test_komma_in_het_quotient", "lines": [433]}
+     ]
+    },
+    {
+     "name": "test_juist_papier_is_juist",
+     "qualname": "TestStaartPapier.test_juist_papier_is_juist",
+     "kind": "method",
+     "lines": [361, 371],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Correct paper is checked as correct.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::TestStaartPapier.vragen", "lines": [362]},
+      {"target": "tests/test_cijferen.py::papier_van", "lines": [365]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "C.DELEN.nakijken",
+       "lines": [370],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
+        "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
+        "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.nakijken",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.nakijken",
+        "leeravontuur/kern/wiskunde/klok.py::Klok.nakijken"
+       ],
+       "candidates_count": 5
+      },
+      {
+       "expr": "C.DELEN.papier_nakijken",
+       "lines": [368],
+       "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Delen.papier_nakijken"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "m.controles",
+       "lines": [364],
+       "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.controles"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "m.nakijken_papier",
+       "lines": [366],
+       "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.nakijken_papier"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIsNone", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_fout_is_de_eerste_fout",
+     "qualname": "TestStaartPapier.test_elke_fout_is_de_eerste_fout",
+     "kind": "method",
+     "lines": [373, 391],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Eén cijfer fout op papier: de kern wijst precies die plaats aan, en bij neerhalen ook de stippellijn.",
+     "explanation": "One wrong digit: the kern points at exactly that place.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::TestStaartPapier.vragen", "lines": [375]},
+      {"target": "tests/test_cijferen.py::papier_van", "lines": [378]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "m.controles",
+       "lines": [377],
+       "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.controles"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "m.nakijken_papier",
+       "lines": [387],
+       "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.nakijken_papier"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIsNotNone", "dict", "enumerate", "int", "list", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_verkeerde_kolom_neergehaald",
+     "qualname": "TestStaartPapier.test_verkeerde_kolom_neergehaald",
+     "kind": "method",
+     "lines": [393, 399],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Bringing down into the wrong column is found.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::staart_vraag", "lines": [394]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "m.kolom",
+       "lines": [397],
+       "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.kolom"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "m.nakijken_papier",
+       "lines": [398],
+       "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.nakijken_papier"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "m.papier",
+       "lines": [396],
+       "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.papier"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_meldingen",
+     "qualname": "TestStaartPapier.test_meldingen",
+     "kind": "method",
+     "lines": [401, 423],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The messages for unreadable or incomplete paper.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::staart_vraag", "lines": [402]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "C.DELEN.papier_nakijken",
+       "lines": [404, 405, 407, 410, 412, 415, 418, 420, 423],
+       "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Delen.papier_nakijken"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertIsNone"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_f1_zegt_alleen_het_blok",
+     "qualname": "TestStaartPapier.test_f1_zegt_alleen_het_blok",
+     "kind": "method",
+     "lines": [425, 430],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "F1 names only the block with the error.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::staart_vraag", "lines": [426]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "C.DELEN.papier_hulp",
+       "lines": [428, 430],
+       "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Delen.papier_hulp"],
+       "candidates_count": 1
+      },
+      {"expr": "C.DELEN.tip", "lines": [430], "candidates": [], "candidates_count": 36}
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_komma_in_het_quotient",
+     "qualname": "TestStaartPapier.test_komma_in_het_quotient",
+     "kind": "method",
+     "lines": [432, 440],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A comma in the quotient is read and checked.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::TestStaartPapier.vragen", "lines": [433]},
+      {"target": "tests/test_cijferen.py::papier_van", "lines": [436]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "C.DELEN.papier_nakijken",
+       "lines": [438, 439],
+       "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Delen.papier_nakijken"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertIsNotNone"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
    "name": "TestSchermen",
    "qualname": "TestSchermen",
-   "lines": [267, 351],
+   "lines": [471, 666],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -862,10 +1426,41 @@
    "instantiated_by": [],
    "methods": [
     {
+     "name": "test_maal_makkelijk_en_normaal",
+     "qualname": "TestSchermen.test_maal_makkelijk_en_normaal",
+     "kind": "method",
+     "lines": [472, 482],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "#19 op het scherm: het niveau komt tot bij het rooster.",
+     "explanation": "#19 on screen: the level reaches the grid.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::maal_vraag", "lines": [475, 479]},
+      {"target": "tests/test_cijferen.py::naar", "lines": [480]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [476, 480],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens", ".opslag", "test_schermen.naar", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_optellen_in_rooster",
      "qualname": "TestSchermen.test_optellen_in_rooster",
      "kind": "method",
-     "lines": [268, 276],
+     "lines": [484, 492],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -874,13 +1469,13 @@
      "docstring": "",
      "explanation": "Filling the addition grid and checking.",
      "calls": [
-      {"target": "tests/test_cijferen.py::naar", "lines": [271]},
-      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [270]}
+      {"target": "tests/test_cijferen.py::naar", "lines": [487]},
+      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [486]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [272],
+       "lines": [488],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -889,7 +1484,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [271],
+       "lines": [487],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -905,7 +1500,7 @@
      "name": "test_onthouden_vergeten_en_onthoudrij",
      "qualname": "TestSchermen.test_onthouden_vergeten_en_onthoudrij",
      "kind": "method",
-     "lines": [278, 286],
+     "lines": [494, 502],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -914,13 +1509,13 @@
      "docstring": "",
      "explanation": "Forgetting the carry shows the thinking error; the carry row works.",
      "calls": [
-      {"target": "tests/test_cijferen.py::naar", "lines": [282]},
-      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [281]}
+      {"target": "tests/test_cijferen.py::naar", "lines": [498]},
+      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [497]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [284],
+       "lines": [500],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -929,7 +1524,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [282],
+       "lines": [498],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -945,7 +1540,7 @@
      "name": "test_leeg_vakje",
      "qualname": "TestSchermen.test_leeg_vakje",
      "kind": "method",
-     "lines": [288, 293],
+     "lines": [504, 509],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -954,13 +1549,13 @@
      "docstring": "",
      "explanation": "An empty cell gives a message.",
      "calls": [
-      {"target": "tests/test_cijferen.py::naar", "lines": [291]},
-      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [290]}
+      {"target": "tests/test_cijferen.py::naar", "lines": [507]},
+      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [506]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [293],
+       "lines": [509],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -969,7 +1564,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [291],
+       "lines": [507],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -985,7 +1580,7 @@
      "name": "test_vermenigvuldigen_met_rijen_en_klik",
      "qualname": "TestSchermen.test_vermenigvuldigen_met_rijen_en_klik",
      "kind": "method",
-     "lines": [295, 303],
+     "lines": [511, 519],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -994,13 +1589,13 @@
      "docstring": "",
      "explanation": "Multiplication with row-by-row input and a click.",
      "calls": [
-      {"target": "tests/test_cijferen.py::maal_vraag", "lines": [298]},
-      {"target": "tests/test_cijferen.py::naar", "lines": [299]}
+      {"target": "tests/test_cijferen.py::maal_vraag", "lines": [514]},
+      {"target": "tests/test_cijferen.py::naar", "lines": [515]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [301],
+       "lines": [517],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -1009,7 +1604,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [299],
+       "lines": [515],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -1025,7 +1620,7 @@
      "name": "test_komma_zelf_zetten",
      "qualname": "TestSchermen.test_komma_zelf_zetten",
      "kind": "method",
-     "lines": [305, 312],
+     "lines": [521, 528],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1034,15 +1629,15 @@
      "docstring": "",
      "explanation": "The child places the comma in the result.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [308]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [307]},
-      {"target": "tests/test_cijferen.py::naar", "lines": [311]}
+      {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [524]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [523]},
+      {"target": "tests/test_cijferen.py::naar", "lines": [527]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [307], "candidates": [], "candidates_count": 0},
+      {"expr": "D", "lines": [523], "candidates": [], "candidates_count": 0},
       {
        "expr": "o.antwoorden",
-       "lines": [312],
+       "lines": [528],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -1051,7 +1646,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [311],
+       "lines": [527],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -1064,25 +1659,24 @@
      "called_by": []
     },
     {
-     "name": "test_staartdeling",
-     "qualname": "TestSchermen.test_staartdeling",
+     "name": "test_staartdeling_makkelijk_het_stappenplan",
+     "qualname": "TestSchermen.test_staartdeling_makkelijk_het_stappenplan",
      "kind": "method",
-     "lines": [314, 324],
+     "lines": [530, 541],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "A long division answered step by step.",
+     "explanation": "Makkelijk long division shows the step plan.",
      "calls": [
-      {"target": "tests/test_cijferen.py::naar", "lines": [319]},
-      {"target": "tests/test_cijferen.py::staart_vraag", "lines": [318]}
+      {"target": "tests/test_cijferen.py::staart_vraag", "lines": [534]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [320],
+       "lines": [536],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -1091,7 +1685,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [319],
+       "lines": [535],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -1099,7 +1693,260 @@
        "candidates_count": 2
       }
      ],
-     "external_calls": [".assertEqual", ".assertTrue", ".ergens", ".opslag", "unittest.mock.patch.object"],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIn",
+      ".assertTrue",
+      ".ergens",
+      ".opslag",
+      "next",
+      "test_schermen.naar",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_staartdeling_normaal_zelf_in_de_deling",
+     "qualname": "TestSchermen.test_staartdeling_normaal_zelf_in_de_deling",
+     "kind": "method",
+     "lines": [543, 557],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "#17: Normaal = alleen de soort stap, typen in de staartdeling zelf, neer = spatie (met de stippellijn).",
+     "explanation": "Normaal: only the step kind, typing in the division itself, Space brings down.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::naar", "lines": [548]},
+      {"target": "tests/test_cijferen.py::staart_vraag", "lines": [547]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.antwoorden",
+       "lines": [549],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [548],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertFalse",
+      ".assertIn",
+      ".assertTrue",
+      ".ergens",
+      ".opslag",
+      "any",
+      "next",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_staartdeling_normaal_neer_met_een_cijfer",
+     "qualname": "TestSchermen.test_staartdeling_normaal_neer_met_een_cijfer",
+     "kind": "method",
+     "lines": [559, 569],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Normaal: bringing down by typing the digit.",
+     "calls": [
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.__init__", "lines": [560]},
+      {"target": "tests/test_cijferen.py::staart_vraag", "lines": [560]}
+     ],
+     "unresolved_calls": [
+      {"expr": "si.toets", "lines": [564, 566, 568], "candidates": [], "candidates_count": 17},
+      {
+       "expr": "si.zet_niveau",
+       "lines": [561],
+       "candidates": [
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.zet_niveau",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.zet_niveau"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_staartdeling_normaal_niet_buiten_de_deling",
+     "qualname": "TestSchermen.test_staartdeling_normaal_niet_buiten_de_deling",
+     "kind": "method",
+     "lines": [571, 587],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Normaal: te veel cijfers typen kan niet (een getal komt nooit links van het deeltal), en de tekening van de kern laat een te lang getal nooit buiten de rand vallen (#17).",
+     "explanation": "Normaal: typing too many digits is impossible and the drawing stays inside.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [585]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [585]},
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.__init__", "lines": [574]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [585]},
+      {"target": "tests/test_cijferen.py::staart_vraag", "lines": [574]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "si.m.tekening",
+       "lines": [583],
+       "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.tekening"],
+       "candidates_count": 1
+      },
+      {"expr": "si.teken", "lines": [587], "candidates": [], "candidates_count": 11},
+      {"expr": "si.toets", "lines": [577, 579, 581], "candidates": [], "candidates_count": 17},
+      {
+       "expr": "si.zet_niveau",
+       "lines": [575],
+       "candidates": [
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.zet_niveau",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.zet_niveau"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertLessEqual", ".assertTrue", "all", "len", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_staartdeling_moeilijk_op_papier",
+     "qualname": "TestSchermen.test_staartdeling_moeilijk_op_papier",
+     "kind": "method",
+     "lines": [589, 600],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "#17 S2: Moeilijk = alles zelf; Tab = volgende regel, ↑ boven regel 1 = het quotiënt; juist = bewaard.",
+     "explanation": "Moeilijk: everything by hand; Tab next line, ↑ to the quotient; a correct answer is stored.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::staart_vraag", "lines": [594]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.antwoorden",
+       "lines": [596],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [595],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".opslag", "next", "test_schermen.naar", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_staartdeling_moeilijk_eerste_fout",
+     "qualname": "TestSchermen.test_staartdeling_moeilijk_eerste_fout",
+     "kind": "method",
+     "lines": [602, 611],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Fout: de eerste fout op papier staat met ✘ en in de uitleg; bewaard met de diagnose.",
+     "explanation": "Moeilijk: the first error is marked ✘, explained and stored with the diagnosis.",
+     "calls": [
+      {"target": "tests/test_cijferen.py::staart_vraag", "lines": [606]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.antwoorden",
+       "lines": [608],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [607],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".opslag", "next", "test_schermen.naar", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_staartdeling_moeilijk_klikken_en_komma",
+     "qualname": "TestSchermen.test_staartdeling_moeilijk_klikken_en_komma",
+     "kind": "method",
+     "lines": [613, 639],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Klikken op een vakje = daar schrijven; de komma zet je met , in het quotiënt; nooit een crash.",
+     "explanation": "Moeilijk: clicking a cell writes there, the comma works, never a crash.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [618, 637, 638]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [618, 637, 638]},
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.__init__", "lines": [616]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [618, 637, 638]},
+      {"target": "tests/test_cijferen.py::staart_vraag", "lines": [615]}
+     ],
+     "unresolved_calls": [
+      {"expr": "si.hulp", "lines": [639], "candidates": [], "candidates_count": 10},
+      {"expr": "si.teken", "lines": [619, 637, 638], "candidates": [], "candidates_count": 11},
+      {
+       "expr": "si.toets",
+       "lines": [620, 622, 624, 625, 626, 628, 630, 636],
+       "candidates": [],
+       "candidates_count": 17
+      },
+      {
+       "expr": "si.zet_niveau",
+       "lines": [617],
+       "candidates": [
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.zet_niveau",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.zet_niveau"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIsNone", ".choice", "ord", "random.Random", "range"],
      "dynamic": [],
      "called_by": []
     },
@@ -1107,7 +1954,7 @@
      "name": "test_staartdeling_met_fout",
      "qualname": "TestSchermen.test_staartdeling_met_fout",
      "kind": "method",
-     "lines": [326, 335],
+     "lines": [641, 650],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1116,13 +1963,12 @@
      "docstring": "",
      "explanation": "A wrong step gives a hint and a retry; the mistake count is stored.",
      "calls": [
-      {"target": "tests/test_cijferen.py::naar", "lines": [331]},
-      {"target": "tests/test_cijferen.py::staart_vraag", "lines": [330]}
+      {"target": "tests/test_cijferen.py::staart_vraag", "lines": [645]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [332],
+       "lines": [647],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -1131,7 +1977,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [331],
+       "lines": [646],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -1139,7 +1985,15 @@
        "candidates_count": 2
       }
      ],
-     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", ".ergens", ".opslag", "unittest.mock.patch.object"],
+     "external_calls": [
+      ".assertEqual",
+      ".assertFalse",
+      ".assertTrue",
+      ".ergens",
+      ".opslag",
+      "test_schermen.naar",
+      "unittest.mock.patch.object"
+     ],
      "dynamic": [],
      "called_by": []
     },
@@ -1147,7 +2001,7 @@
      "name": "test_plaatswaarden_onthouden",
      "qualname": "TestSchermen.test_plaatswaarden_onthouden",
      "kind": "method",
-     "lines": [337, 347],
+     "lines": [652, 662],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1156,19 +2010,19 @@
      "docstring": "#18: p bij de eerste vraag; de volgende vraag en een nieuwe start hebben ze ook (per kind bewaard).",
      "explanation": "The place-value choice is stored per child and kept for the next question and start.",
      "calls": [
-      {"target": "tests/test_cijferen.py::naar", "lines": [341, 346]},
-      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [340, 345]}
+      {"target": "tests/test_cijferen.py::naar", "lines": [656, 661]},
+      {"target": "tests/test_cijferen.py::optel_vraag", "lines": [655, 660]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [342],
+       "lines": [657],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [341, 346],
+       "lines": [656, 661],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -1176,7 +2030,7 @@
        "candidates_count": 2
       }
      ],
-     "external_calls": [".assertIn", ".assertTrue", ".ergens", ".opslag", "unittest.mock.patch.object"],
+     "external_calls": [".assertIn", ".assertTrue", ".ergens", ".opslag", "hulp.staat_in", "unittest.mock.patch.object"],
      "dynamic": [],
      "called_by": []
     },
@@ -1184,7 +2038,7 @@
      "name": "test_spiekbrief",
      "qualname": "TestSchermen.test_spiekbrief",
      "kind": "method",
-     "lines": [349, 351],
+     "lines": [664, 666],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1196,7 +2050,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [350],
+       "lines": [665],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -1213,91 +2067,148 @@
  ],
  "functions": [
   {
+   "name": "papier_van",
+   "qualname": "papier_van",
+   "kind": "function",
+   "lines": [333, 349],
+   "params": [
+    {"name": "m", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het volledig juiste papier van een staartdeling: (regels, quotiënt, komma), zoals het kind het zou schrijven.",
+   "explanation": "The fully correct paper of a long division as the child would write it.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "m.controles",
+     "lines": [336],
+     "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.controles"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["enumerate", "reversed", "str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_cijferen.py::TestStaartPapier.test_elke_fout_is_de_eerste_fout", "lines": [378]},
+    {"caller": "tests/test_cijferen.py::TestStaartPapier.test_juist_papier_is_juist", "lines": [365]},
+    {"caller": "tests/test_cijferen.py::TestStaartPapier.test_komma_in_het_quotient", "lines": [436]}
+   ]
+  },
+  {
    "name": "staart_vraag",
    "qualname": "staart_vraag",
    "kind": "function",
-   "lines": [239, 243],
+   "lines": [443, 447],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "",
    "explanation": "A fixed '452 : 7' long-division question.",
    "calls": [
-    {"target": "leeravontuur/kern/modellen.py::Staartdeling", "lines": [241]},
-    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [241]},
-    {"target": "leeravontuur/kern/wiskunde/cijferen.py::staart_stappen", "lines": [240]}
+    {"target": "leeravontuur/kern/modellen.py::Staartdeling", "lines": [445]},
+    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [445]},
+    {"target": "leeravontuur/kern/wiskunde/cijferen.py::staart_stappen", "lines": [444]}
    ],
    "unresolved_calls": [
-    {"expr": "D", "lines": [240], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [444], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling", "lines": [318]},
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_met_fout", "lines": [330]}
+    {
+     "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_makkelijk_het_stappenplan",
+     "lines": [534]
+    },
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_met_fout", "lines": [645]},
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_moeilijk_eerste_fout", "lines": [606]},
+    {
+     "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_moeilijk_klikken_en_komma",
+     "lines": [615]
+    },
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_moeilijk_op_papier", "lines": [594]},
+    {
+     "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_normaal_neer_met_een_cijfer",
+     "lines": [560]
+    },
+    {
+     "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_normaal_niet_buiten_de_deling",
+     "lines": [574]
+    },
+    {
+     "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_normaal_zelf_in_de_deling",
+     "lines": [547]
+    },
+    {"caller": "tests/test_cijferen.py::TestStaartPapier.test_f1_zegt_alleen_het_blok", "lines": [426]},
+    {"caller": "tests/test_cijferen.py::TestStaartPapier.test_meldingen", "lines": [402]},
+    {"caller": "tests/test_cijferen.py::TestStaartPapier.test_verkeerde_kolom_neergehaald", "lines": [394]}
    ]
   },
   {
    "name": "optel_vraag",
    "qualname": "optel_vraag",
    "kind": "function",
-   "lines": [246, 249],
+   "lines": [450, 453],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "",
    "explanation": "A fixed '347 + 85' grid question.",
    "calls": [
-    {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [248]},
-    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [247]}
+    {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [452]},
+    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [451]}
    ],
    "unresolved_calls": [
-    {"expr": "D", "lines": [247], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [451], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_aan_en_uit", "lines": [181]},
-    {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_klik_met_plaatswaarden", "lines": [198]},
-    {"caller": "tests/test_cijferen.py::TestRooster.test_onthouden_blijft_in_de_kolom", "lines": [136]},
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_leeg_vakje", "lines": [290]},
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_onthouden_vergeten_en_onthoudrij", "lines": [281]},
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_optellen_in_rooster", "lines": [270]},
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_plaatswaarden_onthouden", "lines": [340, 345]}
+    {"caller": "tests/test_cijferen.py::TestMaalHulp.test_optellen_krijgt_niets", "lines": [325]},
+    {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_aan_en_uit", "lines": [188]},
+    {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_klik_met_plaatswaarden", "lines": [205]},
+    {"caller": "tests/test_cijferen.py::TestRooster.test_onthouden_blijft_in_de_kolom", "lines": [143]},
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_leeg_vakje", "lines": [506]},
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_onthouden_vergeten_en_onthoudrij", "lines": [497]},
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_optellen_in_rooster", "lines": [486]},
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_plaatswaarden_onthouden", "lines": [655, 660]}
    ]
   },
   {
    "name": "maal_vraag",
    "qualname": "maal_vraag",
    "kind": "function",
-   "lines": [252, 256],
+   "lines": [456, 460],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "",
    "explanation": "A fixed '23 × 45' grid question.",
    "calls": [
-    {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [254]},
-    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [253]}
+    {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [458]},
+    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [457]}
    ],
    "unresolved_calls": [
-    {"expr": "D", "lines": [253], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [457], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
+    {"caller": "tests/test_cijferen.py::TestMaalHulp.rooster", "lines": [251]},
+    {"caller": "tests/test_cijferen.py::TestMaalHulp.test_kern", "lines": [260]},
     {
      "caller": "tests/test_cijferen.py::TestRooster.test_onthouden_en_terug_naar_dezelfde_rij",
-     "lines": [144]
+     "lines": [151]
     },
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_vermenigvuldigen_met_rijen_en_klik", "lines": [298]}
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_maal_makkelijk_en_normaal", "lines": [475, 479]},
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_vermenigvuldigen_met_rijen_en_klik", "lines": [514]}
    ]
   },
   {
    "name": "naar",
    "qualname": "naar",
    "kind": "function",
-   "lines": [259, 261],
+   "lines": [463, 465],
    "params": [
     {"name": "onderwerp", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1310,14 +2221,17 @@
    "external_calls": ["test_schermen.naar"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_komma_zelf_zetten", "lines": [311]},
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_leeg_vakje", "lines": [291]},
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_onthouden_vergeten_en_onthoudrij", "lines": [282]},
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_optellen_in_rooster", "lines": [271]},
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_plaatswaarden_onthouden", "lines": [341, 346]},
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling", "lines": [319]},
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_met_fout", "lines": [331]},
-    {"caller": "tests/test_cijferen.py::TestSchermen.test_vermenigvuldigen_met_rijen_en_klik", "lines": [299]}
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_komma_zelf_zetten", "lines": [527]},
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_leeg_vakje", "lines": [507]},
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_maal_makkelijk_en_normaal", "lines": [480]},
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_onthouden_vergeten_en_onthoudrij", "lines": [498]},
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_optellen_in_rooster", "lines": [487]},
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_plaatswaarden_onthouden", "lines": [656, 661]},
+    {
+     "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_normaal_zelf_in_de_deling",
+     "lines": [548]
+    },
+    {"caller": "tests/test_cijferen.py::TestSchermen.test_vermenigvuldigen_met_rijen_en_klik", "lines": [515]}
    ]
   }
  ]

@@ -1,0 +1,479 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/licentie.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 170,
+ "source_sha256": "82dff5592152b79ff2e54d04d79a25f6082277895647102c3702ce905770197a",
+ "purpose": "Time licences per customer, signed by Solve It Now and checked with the public key; switched off until the father turns it on.",
+ "details": "A key is base32 text of signed JSON data (customer, until-date, kind). ACTIEF = False and PUBLIEKE_SLEUTEL = None keep everything open; LEERAVONTUUR_LICENTIE=1 only switches the check on for tests, no environment variable can replace the public key. _vandaag never goes back before the last date the program saw (stored via kern/opslag), so turning the clock back does not extend a licence. Used by terminal/app.py (demo mode), navigatie, kinderen and the parent screen.",
+ "module_docstring": "Licenties: een tijdslicentie per klant, ondertekend door Solve It Now (werk/licentie.md).",
+ "imports": [
+  {"module": "base64", "names": [], "alias": null, "line": 14, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 15, "resolves_to": [], "internal": false},
+  {"module": "os", "names": [], "alias": null, "line": 16, "resolves_to": [], "internal": false},
+  {
+   "module": "dataclasses",
+   "names": ["dataclass"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "datetime", "names": ["date"], "alias": null, "line": 18, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["ed25519", "klok"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/ed25519.py", "leeravontuur/kern/klok.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/__main__.py",
+  "leeravontuur/terminal/app.py",
+  "leeravontuur/terminal/schermen/ouder.py",
+  "tests/test_licentie.py",
+  "tests/test_licentie_demo.py",
+  "tools/licentie_maken.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.dataclass"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {"name": "ACTIEF", "line": 22, "value_type": "Constant", "value_preview": "False", "explanation": ""},
+  {
+   "name": "PUBLIEKE_SLEUTEL",
+   "line": 23,
+   "value_type": "Constant",
+   "value_preview": "None",
+   "explanation": ""
+  },
+  {"name": "VOORVOEGSEL", "line": 24, "value_type": "Constant", "value_preview": "'LA1'", "explanation": ""},
+  {"name": "WAARSCHUW_DAGEN", "line": 25, "value_type": "Constant", "value_preview": "30", "explanation": ""},
+  {
+   "name": "SLEUTEL_OPSLAG",
+   "line": 26,
+   "value_type": "Constant",
+   "value_preview": "'licentie'",
+   "explanation": ""
+  },
+  {
+   "name": "GEZIEN_OPSLAG",
+   "line": 27,
+   "value_type": "Constant",
+   "value_preview": "'licentie_gezien'",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Licentie",
+   "qualname": "Licentie",
+   "lines": [31, 42],
+   "bases": [],
+   "decorators": ["dataclass(frozen=True)"],
+   "docstring": "",
+   "explanation": "Result of a check: valid or not, the reason, the customer and the end date; also used for 'switched off'.",
+   "attributes": [
+    {"name": "geldig", "line": 32, "scope": "class", "value_preview": null},
+    {"name": "reden", "line": 33, "scope": "class", "value_preview": null},
+    {"name": "klant", "line": 34, "scope": "class", "value_preview": "''"},
+    {"name": "editie", "line": 35, "scope": "class", "value_preview": "''"},
+    {"name": "tot", "line": 36, "scope": "class", "value_preview": "''"},
+    {"name": "kinderen", "line": 37, "scope": "class", "value_preview": "0"},
+    {"name": "dagen_over", "line": 38, "scope": "class", "value_preview": "0"}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/licentie.py::controleer", "lines": [91, 93, 96, 99, 105, 109, 111, 112]},
+    {"caller": "leeravontuur/kern/licentie.py::status", "lines": [134]},
+    {"caller": "tests/test_licentie.py::TestSleutel.test_uitleg_voor_elke_reden", "lines": [101]}
+   ],
+   "methods": [
+    {
+     "name": "bijna_op",
+     "qualname": "Licentie.bijna_op",
+     "kind": "property",
+     "lines": [41, 42],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "True when the licence ends within the warning period.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "actief",
+   "qualname": "actief",
+   "kind": "function",
+   "lines": [45, 47],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Staan de licenties aan? (ACTIEF in de code, of LEERAVONTUUR_LICENTIE=1 om te testen.)",
+   "explanation": "Whether licences are switched on (ACTIEF in the code, or LEERAVONTUUR_LICENTIE=1 in tests).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["os.environ.get"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/__main__.py::licentie_invoeren", "lines": [97]},
+    {"caller": "leeravontuur/kern/licentie.py::status", "lines": [133]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu", "lines": [221]},
+    {"caller": "tests/test_licentie.py::TestSchakelaar.test_aan_zonder_sleutel_is_demo", "lines": [122]},
+    {"caller": "tests/test_licentie.py::TestSchakelaar.test_standaard_uit_alles_open", "lines": [116]}
+   ]
+  },
+  {
+   "name": "_publiek",
+   "qualname": "_publiek",
+   "kind": "function",
+   "lines": [50, 53],
+   "params": [
+    {"name": "publiek", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The public key to use: the argument (tests) or PUBLIEKE_SLEUTEL.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/licentie.py::controleer", "lines": [89]}
+   ]
+  },
+  {
+   "name": "_naar_tekst",
+   "qualname": "_naar_tekst",
+   "kind": "function",
+   "lines": [58, 61],
+   "params": [
+    {"name": "ruw", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Encodes raw key bytes as grouped base32 text for the customer.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["base64.b32encode", "len", "range"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/licentie.py::maak_sleutel", "lines": [84]},
+    {"caller": "tests/test_licentie.py::TestSleutel.test_vervalst", "lines": [78]}
+   ]
+  },
+  {
+   "name": "_uit_tekst",
+   "qualname": "_uit_tekst",
+   "kind": "function",
+   "lines": [64, 77],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De bytes uit een geplakte sleutel (spaties, regeleinden, streepjes en kleine letters mogen), of None.",
+   "explanation": "Decodes a pasted key back to bytes, tolerating spaces, newlines, dashes and lower case; None when invalid.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["base64.b32decode", "isinstance", "len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/licentie.py::controleer", "lines": [94]},
+    {"caller": "tests/test_licentie.py::TestSleutel.test_vervalst", "lines": [77]}
+   ]
+  },
+  {
+   "name": "maak_sleutel",
+   "qualname": "maak_sleutel",
+   "kind": "function",
+   "lines": [80, 84],
+   "params": [
+    {"name": "geheim", "kind": "positional", "default": null, "annotation": null},
+    {"name": "gegevens", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een licentiesleutel (tekst) voor deze gegevens, ondertekend met de geheime sleutel. Alleen voor tools/licentie_maken.py en de tests: de geheime sleutel zit nooit in het programma.",
+   "explanation": "Makes a signed licence key for the given data; only for tools/licentie_maken.py.",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::onderteken", "lines": [84]},
+    {"target": "leeravontuur/kern/licentie.py::_naar_tekst", "lines": [84]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["json.dumps"],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_licentie.py::TestSleutel.test_ondertekende_maar_onvolledige_gegevens",
+     "lines": [91]
+    },
+    {"caller": "tests/test_licentie.py::sleutel", "lines": [25]},
+    {"caller": "tests/test_licentie_demo.py::sleutel", "lines": [33]},
+    {"caller": "tools/licentie_maken.py::main", "lines": [100]}
+   ]
+  },
+  {
+   "name": "controleer",
+   "qualname": "controleer",
+   "kind": "function",
+   "lines": [87, 112],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vandaag", "kind": "positional", "default": "None", "annotation": null},
+    {"name": "publiek", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een licentiesleutel nakijken op een datum (standaard vandaag). Geeft een Licentie, nooit een fout.",
+   "explanation": "Checks a key on a date and returns a Licentie; never raises.",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::controleer", "lines": [98]},
+    {"target": "leeravontuur/kern/klok.py::nu", "lines": [106]},
+    {"target": "leeravontuur/kern/licentie.py::Licentie", "lines": [91, 93, 96, 99, 105, 109, 111, 112]},
+    {"target": "leeravontuur/kern/licentie.py::_publiek", "lines": [89]},
+    {"target": "leeravontuur/kern/licentie.py::_uit_tekst", "lines": [94]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".date", ".isoformat", "datetime.date.fromisoformat", "dict", "int", "json.loads", "len", "str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/licentie.py::bewaar", "lines": [144]},
+    {"caller": "leeravontuur/kern/licentie.py::status", "lines": [135]},
+    {"caller": "tests/test_licentie.py::TestScript.test_nieuw_maken_nakijken", "lines": [168]},
+    {
+     "caller": "tests/test_licentie.py::TestSleutel.test_de_grenzen_van_de_periode",
+     "lines": [65, 66, 67, 68]
+    },
+    {"caller": "tests/test_licentie.py::TestSleutel.test_geldig", "lines": [57, 62]},
+    {
+     "caller": "tests/test_licentie.py::TestSleutel.test_geplakt_met_spaties_regeleinden_en_kleine_letters",
+     "lines": [73]
+    },
+    {
+     "caller": "tests/test_licentie.py::TestSleutel.test_ondertekende_maar_onvolledige_gegevens",
+     "lines": [92]
+    },
+    {"caller": "tests/test_licentie.py::TestSleutel.test_rommel_nooit_een_crash", "lines": [86]},
+    {"caller": "tests/test_licentie.py::TestSleutel.test_uitleg_voor_elke_reden", "lines": [102]},
+    {"caller": "tests/test_licentie.py::TestSleutel.test_vervalst", "lines": [79, 80]},
+    {
+     "caller": "tests/test_licentie.py::TestSleutel.test_zonder_publieke_sleutel_in_het_programma",
+     "lines": [96]
+    },
+    {"caller": "tools/licentie_maken.py::main", "lines": [86]}
+   ]
+  },
+  {
+   "name": "_vandaag",
+   "qualname": "_vandaag",
+   "kind": "function",
+   "lines": [117, 128],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Vandaag, maar nooit vroeger dan de laatste datum die het programma al zag; die datum wordt bijgewerkt.",
+   "explanation": "Today, but never earlier than the last date the program saw; stores the new date.",
+   "calls": [
+    {"target": "leeravontuur/kern/klok.py::nu", "lines": [119]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen",
+     "lines": [121],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.zet_algemeen",
+     "lines": [127],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [".date", ".isoformat", "datetime.date.fromisoformat"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/licentie.py::bewaar", "lines": [144]},
+    {"caller": "leeravontuur/kern/licentie.py::status", "lines": [135]}
+   ]
+  },
+  {
+   "name": "status",
+   "qualname": "status",
+   "kind": "function",
+   "lines": [131, 135],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "publiek", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De licentie van deze installatie. Uitgeschakeld = alles open (geldig, reden \"uitgeschakeld\").",
+   "explanation": "The licence of this installation; when switched off everything is open with reason 'uitgeschakeld'.",
+   "calls": [
+    {"target": "leeravontuur/kern/licentie.py::Licentie", "lines": [134]},
+    {"target": "leeravontuur/kern/licentie.py::_vandaag", "lines": [135]},
+    {"target": "leeravontuur/kern/licentie.py::actief", "lines": [133]},
+    {"target": "leeravontuur/kern/licentie.py::controleer", "lines": [135]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen",
+     "lines": [135],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/licentie.py::is_demo", "lines": [139]},
+    {"caller": "leeravontuur/terminal/app.py::App.ververs_licentie", "lines": [67]},
+    {"caller": "tests/test_licentie.py::TestSchakelaar.test_aan_zonder_sleutel_is_demo", "lines": [123]},
+    {"caller": "tests/test_licentie.py::TestSchakelaar.test_bewaren_alleen_als_ze_geldig_is", "lines": [131]},
+    {
+     "caller": "tests/test_licentie.py::TestSchakelaar.test_de_klok_terugzetten_helpt_niet",
+     "lines": [138, 140]
+    },
+    {"caller": "tests/test_licentie.py::TestSchakelaar.test_rare_datum_in_de_opslag", "lines": [146]},
+    {"caller": "tests/test_licentie.py::TestSchakelaar.test_standaard_uit_alles_open", "lines": [117]}
+   ]
+  },
+  {
+   "name": "is_demo",
+   "qualname": "is_demo",
+   "kind": "function",
+   "lines": [138, 139],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "publiek", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "True when licences are on and there is no valid licence, so the program runs as a demo.",
+   "calls": [
+    {"target": "leeravontuur/kern/licentie.py::status", "lines": [139]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_licentie.py::TestSchakelaar.test_aan_zonder_sleutel_is_demo", "lines": [124]},
+    {"caller": "tests/test_licentie.py::TestSchakelaar.test_bewaren_alleen_als_ze_geldig_is", "lines": [132]},
+    {"caller": "tests/test_licentie.py::TestSchakelaar.test_standaard_uit_alles_open", "lines": [118]}
+   ]
+  },
+  {
+   "name": "bewaar",
+   "qualname": "bewaar",
+   "kind": "function",
+   "lines": [142, 147],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
+    {"name": "publiek", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een geplakte sleutel nakijken en, als ze geldig is, bewaren. Geeft de Licentie (ook als ze niet geldig is).",
+   "explanation": "Checks a pasted key and stores it when valid; returns the Licentie either way.",
+   "calls": [
+    {"target": "leeravontuur/kern/licentie.py::_vandaag", "lines": [144]},
+    {"target": "leeravontuur/kern/licentie.py::controleer", "lines": [144]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.zet_algemeen",
+     "lines": [146],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/__main__.py::licentie_invoeren", "lines": [94]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.licentie", "lines": [258]},
+    {
+     "caller": "tests/test_licentie.py::TestSchakelaar.test_bewaren_alleen_als_ze_geldig_is",
+     "lines": [128, 130]
+    },
+    {"caller": "tests/test_licentie.py::TestSchakelaar.test_de_klok_terugzetten_helpt_niet", "lines": [136]},
+    {"caller": "tests/test_licentie.py::TestSchakelaar.test_rare_datum_in_de_opslag", "lines": [145]},
+    {"caller": "tests/test_licentie_demo.py::TestDemo.test_licentie_voor_twee_kinderen", "lines": [87]}
+   ]
+  },
+  {
+   "name": "uitleg",
+   "qualname": "uitleg",
+   "kind": "function",
+   "lines": [150, 162],
+   "params": [
+    {"name": "lic", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een korte zin voor de ouder over deze licentie.",
+   "explanation": "One sentence for the parent describing the licence state.",
+   "calls": [
+    {"target": "leeravontuur/kern/licentie.py::_datum", "lines": [156, 160]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/__main__.py::licentie_invoeren", "lines": [96]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.licentie", "lines": [243, 260]},
+    {"caller": "tests/test_licentie.py::TestSleutel.test_uitleg_voor_elke_reden", "lines": [101, 102]},
+    {"caller": "tools/licentie_maken.py::main", "lines": [87]}
+   ]
+  },
+  {
+   "name": "_datum",
+   "qualname": "_datum",
+   "kind": "function",
+   "lines": [165, 170],
+   "params": [
+    {"name": "iso", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Parses an ISO date, or None.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["datetime.date.fromisoformat"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/licentie.py::uitleg", "lines": [156, 160]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.licentie", "lines": [245]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu", "lines": [223, 229]}
+   ]
+  }
+ ]
+}

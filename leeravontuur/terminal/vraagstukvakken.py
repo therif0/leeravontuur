@@ -26,7 +26,8 @@ from .indeling import Rechthoek
 from .kladblad import kort
 from .scherm import HULP, TAB
 from .tekst import hint_regels, regels
-from .vraagstuk import CONTROLE, INVOER, LEES, PLAN, REKEN, VraagstukInvoer
+from .vraagstuk import CONTROLE, LEES, PLAN, REKEN, VraagstukInvoer
+from .werkwijze import INVOER
 
 VRAAG_B = VS.BREEDTE + 2 * I.BINNEN_X  # zo breed moet Vraag zijn voor een klad-kolom ernaast (het verhaal ongebroken)
 

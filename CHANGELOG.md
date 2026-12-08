@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.43.3 — Opgeruimd achter de schermen (3/3)
+- **Niets verandert voor het kind:** elk scherm ziet er precies hetzelfde uit (alle beelden vergeleken op 80×24 en
+  120×40).
+- De grote bestanden van de schermen zijn opgesplitst per taak (een gewone vraag, de invoer-objecten, de Speurneus,
+  Schatten en controleren), de hulpjes van de tests staan op één plaats, en er zijn tests bij voor het wachtwoord
+  wijzigen en het zelf kiezen van een periode in het ouderdeel.
+- Gevonden: in het ouderdeel kan je bij "Zelf kiezen" geen `/` typen in een datum (met `-` lukt het wel). Dat blijft
+  voorlopig zo; de vader beslist (issue #105).
+- De kaart van de code (`leeravontuur structuur/`) is bijgewerkt.
+
 ## 0.43.2 — Opgeruimd achter de schermen (2/3)
 - **Niets verandert voor het kind:** elk scherm ziet er precies hetzelfde uit (alle beelden vergeleken op 80×24 en
   120×40), met woord voor woord dezelfde teksten.

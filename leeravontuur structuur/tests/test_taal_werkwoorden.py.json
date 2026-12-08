@@ -3,8 +3,8 @@
  "path": "tests/test_taal_werkwoorden.py",
  "kind": "test",
  "layer": "tests",
- "lines": 671,
- "source_sha256": "59e602d924543993fd1943a65291b1f979d7eefcf98d04e86329141786f4d66a",
+ "lines": 678,
+ "source_sha256": "953d1594de2a8d64f3bd50f75b87a1ca0dadde8d1a2456ce3835b3c0e9eb29ea",
  "purpose": "Tests Werkwoordspelling (Taal T3): the verb list against the rules, the sentence with a gap, the thinking steps, thinking errors, strong verbs and past participle, 'put in the past', and the screen.",
  "details": "The verb list (kern/taal/werkwoorden, W) is checked against the spelling rules ('t kofschip) so a typo in the data turns red. The screen tests use a fixed sentence (vaste_zin patches W.maak_zin) and play terminal/werkwoord.WerkwoordInvoer through the real app on the fake screen; the topics are TT (present), VT (past, weak), STERK (strong), VD (past participle) and NAAR (put into the past).",
  "module_docstring": "Taal T3 (0.26): Werkwoordspelling. De werkwoordenlijst tegenover de regels, de zin met het gat, het denkschema in stappen, de denkfouten, en het scherm (stappen, Tab, tweede kans, de spiekbrief).",
@@ -55,18 +55,27 @@
    "internal": true
   },
   {
+   "module": "tests.hulp",
+   "names": ["staat_in"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["tests/hulp.py"],
+   "internal": true
+  },
+  {
    "module": "tests.test_schermen",
    "names": ["ESC", "F1", "OK", "Basis", "naar"],
    "alias": null,
-   "line": 16,
+   "line": 17,
    "resolves_to": ["tests/test_schermen.py"],
    "internal": true
   },
+  {"module": "hulp", "names": ["staat_in"], "alias": null, "line": 19, "resolves_to": [], "internal": false},
   {
    "module": "test_schermen",
    "names": ["ESC", "F1", "OK", "Basis", "naar"],
    "alias": null,
-   "line": 18,
+   "line": 20,
    "resolves_to": [],
    "internal": false
   },
@@ -74,7 +83,7 @@
    "module": "tests.test_stabiliteit",
    "names": ["TestAapjes"],
    "alias": null,
-   "line": 652,
+   "line": 659,
    "resolves_to": ["tests/test_stabiliteit.py"],
    "internal": true
   },
@@ -82,7 +91,7 @@
    "module": "test_stabiliteit",
    "names": ["TestAapjes"],
    "alias": null,
-   "line": 654,
+   "line": 661,
    "resolves_to": [],
    "internal": false
   }
@@ -92,7 +101,7 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/taal/werkwoorden.py::WwZin", "lines": [455, 456, 457, 458, 459]}
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::WwZin", "lines": [459, 460, 461, 462, 463]}
    ],
    "unresolved_calls": [],
    "external_calls": ["unittest.main"],
@@ -100,101 +109,114 @@
   }
  ],
  "constants": [
-  {"name": "TAB", "line": 20, "value_type": "Constant", "value_preview": "'\\t'", "explanation": ""},
+  {
+   "name": "OPDRACHT_BREED",
+   "line": 22,
+   "value_type": "Constant",
+   "value_preview": "56",
+   "explanation": "Maximum width of the assignment text (the buddy stands at the right until row 9)."
+  },
+  {
+   "name": "TAB",
+   "line": 24,
+   "value_type": "Constant",
+   "value_preview": "'\\t'",
+   "explanation": "Key code of Tab."
+  },
   {
    "name": "TT",
-   "line": 21,
+   "line": 25,
    "value_type": "Tuple",
    "value_preview": "(W.TEGENWOORDIGE_TIJD, W.VERLEDEN_TIJD_ZWAK)",
    "explanation": ""
   },
   {
    "name": "VT",
-   "line": 21,
+   "line": 25,
    "value_type": "Tuple",
    "value_preview": "(W.TEGENWOORDIGE_TIJD, W.VERLEDEN_TIJD_ZWAK)",
    "explanation": ""
   },
   {
    "name": "STERK",
-   "line": 22,
+   "line": 26,
    "value_type": "Tuple",
    "value_preview": "(W.VERLEDEN_TIJD_STERK, W.VOLTOOID_DEELWOORD, W.ZET_IN_DE_VERLEDEN_TI…",
    "explanation": ""
   },
   {
    "name": "VD",
-   "line": 22,
+   "line": 26,
    "value_type": "Tuple",
    "value_preview": "(W.VERLEDEN_TIJD_STERK, W.VOLTOOID_DEELWOORD, W.ZET_IN_DE_VERLEDEN_TI…",
    "explanation": ""
   },
   {
    "name": "NAAR",
-   "line": 22,
+   "line": 26,
    "value_type": "Tuple",
    "value_preview": "(W.VERLEDEN_TIJD_STERK, W.VOLTOOID_DEELWOORD, W.ZET_IN_DE_VERLEDEN_TI…",
    "explanation": ""
   },
   {
    "name": "ONDERWERPEN",
-   "line": 23,
+   "line": 27,
    "value_type": "Tuple",
    "value_preview": "(TT, VT, STERK, VD, NAAR)",
    "explanation": ""
   },
   {
    "name": "JAREN",
-   "line": 24,
+   "line": 28,
    "value_type": "Tuple",
    "value_preview": "('4', '5', '6', 'm1')",
    "explanation": ""
   },
   {
    "name": "VOORVOEGSELS",
-   "line": 25,
+   "line": 29,
    "value_type": "Tuple",
    "value_preview": "('be', 'ge', 'ver', 'ont', 'her')",
    "explanation": ""
   },
   {
    "name": "FIETS",
-   "line": 455,
+   "line": 459,
    "value_type": "Call",
    "value_preview": "W.WwZin('Gisteren', 'Noor in het park.', 'fietsen', 'vt', 'hij', 'Noo…",
    "explanation": ""
   },
   {
    "name": "WORD",
-   "line": 456,
+   "line": 460,
    "value_type": "Call",
    "value_preview": "W.WwZin('', 'jij snel moe?', 'worden', 'tt', 'jij_inv', 'jij', 'word'…",
    "explanation": ""
   },
   {
    "name": "LIEP",
-   "line": 457,
+   "line": 461,
    "value_type": "Call",
    "value_preview": "W.WwZin('Gisteren', 'Noor in het park.', 'lopen', 'vt', 'hij', 'Noor'…",
    "explanation": ""
   },
   {
    "name": "NU",
-   "line": 458,
+   "line": 462,
    "value_type": "Call",
    "value_preview": "W.WwZin('Daarna', 'Noor in het park.', 'fietsen', 'vt', 'hij', 'Noor'…",
    "explanation": ""
   },
   {
    "name": "GEFIETST",
-   "line": 459,
+   "line": 463,
    "value_type": "Call",
    "value_preview": "W.WwZin('Noor heeft gisteren in het park', '.', 'fietsen', 'vd', 'hij…",
    "explanation": ""
   },
   {
    "name": "FIETS_JUIST",
-   "line": 460,
+   "line": 464,
    "value_type": "List",
    "value_preview": "['1', *'fiets', OK, 'j', *'fietste', OK]",
    "explanation": ""
@@ -205,7 +227,7 @@
   {
    "name": "TestDeLijst",
    "qualname": "TestDeLijst",
-   "lines": [38, 98],
+   "lines": [42, 102],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "Elke vorm staat uitgeschreven; wat een regel volgt, rekent de test na (een tikfout in de lijst wordt rood).",
@@ -217,7 +239,7 @@
      "name": "test_de_velden",
      "qualname": "TestDeLijst.test_de_velden",
      "kind": "method",
-     "lines": [41, 62],
+     "lines": [45, 66],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -226,7 +248,7 @@
      "docstring": "",
      "explanation": "Every verb has all fields, at least 110 verbs, no duplicates.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [42]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [46]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertFalse", ".assertGreaterEqual", ".assertIn", ".assertTrue", "len", "set"],
@@ -237,7 +259,7 @@
      "name": "test_de_tegenwoordige_tijd_volgt_de_regel",
      "qualname": "TestDeLijst.test_de_tegenwoordige_tijd_volgt_de_regel",
      "kind": "method",
-     "lines": [64, 71],
+     "lines": [68, 75],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -246,8 +268,8 @@
      "docstring": "",
      "explanation": "Only gaan, staan, slaan, zijn, hebben differ from the present-tense rule.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [65, 67]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::regel_tt", "lines": [65]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [69, 71]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::regel_tt", "lines": [69]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertFalse", "len"],
@@ -258,7 +280,7 @@
      "name": "test_elke_zwakke_vorm_volgt_t_kofschip",
      "qualname": "TestDeLijst.test_elke_zwakke_vorm_volgt_t_kofschip",
      "kind": "method",
-     "lines": [73, 80],
+     "lines": [77, 84],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -267,9 +289,9 @@
      "docstring": "",
      "explanation": "Every weak past form follows 't kofschip.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [74, 78]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::regel_vd", "lines": [80]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::regel_vt", "lines": [77]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [78, 82]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::regel_vd", "lines": [84]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::regel_vt", "lines": [81]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertGreaterEqual", "len"],
@@ -280,7 +302,7 @@
      "name": "test_een_sterk_werkwoord_volgt_de_regel_niet",
      "qualname": "TestDeLijst.test_een_sterk_werkwoord_volgt_de_regel_niet",
      "kind": "method",
-     "lines": [82, 86],
+     "lines": [86, 90],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -289,8 +311,8 @@
      "docstring": "",
      "explanation": "Strong verbs differ from the weak rule.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [83]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::regel_vt", "lines": [85]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [87]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::regel_vt", "lines": [89]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertNotEqual"],
@@ -301,7 +323,7 @@
      "name": "test_de_regels",
      "qualname": "TestDeLijst.test_de_regels",
      "kind": "method",
-     "lines": [88, 98],
+     "lines": [92, 102],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -310,12 +332,12 @@
      "docstring": "",
      "explanation": "The stem-letter rule and 't kofschip decision for example verbs.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::in_kofschip", "lines": [92]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::letter", "lines": [92]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::regel_vd", "lines": [97]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::regel_vt", "lines": [95, 96]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::stamsoort", "lines": [93]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [93, 95, 96, 97]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::in_kofschip", "lines": [96]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::letter", "lines": [96]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::regel_vd", "lines": [101]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::regel_vt", "lines": [99, 100]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::stamsoort", "lines": [97]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [97, 99, 100, 101]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -327,7 +349,7 @@
   {
    "name": "TestDeZin",
    "qualname": "TestDeZin",
-   "lines": [101, 135],
+   "lines": [105, 139],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -339,7 +361,7 @@
      "name": "test_de_vorm_past_bij_de_persoon",
      "qualname": "TestDeZin.test_de_vorm_past_bij_de_persoon",
      "kind": "method",
-     "lines": [102, 112],
+     "lines": [106, 116],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -348,7 +370,7 @@
      "docstring": "",
      "explanation": "The right form per person (ik word, jij wordt, jij_inv word ...).",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [106, 110, 111, 112]}
+      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [110, 114, 115, 116]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertTrue"],
@@ -359,7 +381,7 @@
      "name": "test_de_drie_patronen",
      "qualname": "TestDeZin.test_de_drie_patronen",
      "kind": "method",
-     "lines": [114, 121],
+     "lines": [118, 125],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -368,14 +390,14 @@
      "docstring": "",
      "explanation": "The three sentence patterns: normal, inversion and 'dat' clauses.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::maak_zin", "lines": [121]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [121]},
-      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [115, 116, 117, 120]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::maak_zin", "lines": [125]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [125]},
+      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [119, 120, 121, 124]}
      ],
      "unresolved_calls": [
       {
        "expr": "vraag.vol",
-       "lines": [119],
+       "lines": [123],
        "candidates": ["leeravontuur/kern/taal/werkwoorden.py::WwZin.vol"],
        "candidates_count": 1
       }
@@ -388,7 +410,7 @@
      "name": "test_het_onderwerp_staat_niet_ook_achteraan",
      "qualname": "TestDeZin.test_het_onderwerp_staat_niet_ook_achteraan",
      "kind": "method",
-     "lines": [123, 128],
+     "lines": [127, 132],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -397,13 +419,13 @@
      "docstring": "",
      "explanation": "The subject does not appear twice.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::maak_zin", "lines": [127]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [127]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::maak_zin", "lines": [131]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [131]}
      ],
      "unresolved_calls": [
       {
        "expr": "z.vol",
-       "lines": [128],
+       "lines": [132],
        "candidates": ["leeravontuur/kern/taal/werkwoorden.py::WwZin.vol"],
        "candidates_count": 1
       }
@@ -416,7 +438,7 @@
      "name": "test_nakijken",
      "qualname": "TestDeZin.test_nakijken",
      "kind": "method",
-     "lines": [130, 135],
+     "lines": [134, 139],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -425,8 +447,8 @@
      "docstring": "",
      "explanation": "Answers are checked leniently on case/spaces and allowed variants (rij for rijd).",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::nakijken", "lines": [132, 133, 134, 135]},
-      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [131, 134]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::nakijken", "lines": [136, 137, 138, 139]},
+      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [135, 138]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertTrue", "all"],
@@ -438,7 +460,7 @@
   {
    "name": "TestStappenEnDenkfouten",
    "qualname": "TestStappenEnDenkfouten",
-   "lines": [138, 215],
+   "lines": [142, 219],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -450,7 +472,7 @@
      "name": "test_het_denkschema",
      "qualname": "TestStappenEnDenkfouten.test_het_denkschema",
      "kind": "method",
-     "lines": [139, 159],
+     "lines": [143, 163],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -459,8 +481,8 @@
      "docstring": "",
      "explanation": "The steps: wie, stam, regel, vorm for the right cases.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::stappen", "lines": [141, 146, 151, 155, 159]},
-      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [140, 145, 154, 159]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::stappen", "lines": [145, 150, 155, 159, 163]},
+      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [144, 149, 158, 163]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertFalse", ".assertIn", "set"],
@@ -471,7 +493,7 @@
      "name": "test_de_stappen_nakijken",
      "qualname": "TestStappenEnDenkfouten.test_de_stappen_nakijken",
      "kind": "method",
-     "lines": [161, 173],
+     "lines": [165, 177],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -482,11 +504,11 @@
      "calls": [
       {
        "target": "leeravontuur/kern/taal/werkwoorden.py::diagnose_stap",
-       "lines": [165, 167, 169, 170, 172, 173]
+       "lines": [169, 171, 173, 174, 176, 177]
       },
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::nakijken_stap", "lines": [163, 164]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::stappen", "lines": [162, 167, 169, 170, 172, 173]},
-      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [162, 165, 166, 168, 171]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::nakijken_stap", "lines": [167, 168]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::stappen", "lines": [166, 171, 173, 174, 176, 177]},
+      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [166, 169, 170, 172, 175]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIsNone", ".assertTrue"],
@@ -497,7 +519,7 @@
      "name": "test_de_denkfouten_in_de_vorm",
      "qualname": "TestStappenEnDenkfouten.test_de_denkfouten_in_de_vorm",
      "kind": "method",
-     "lines": [175, 207],
+     "lines": [179, 211],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -506,8 +528,8 @@
      "docstring": "",
      "explanation": "Typical wrong forms map to the right thinking-error codes.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::diagnose_vorm", "lines": [201, 206, 207]},
-      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [200, 206, 207]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::diagnose_vorm", "lines": [205, 210, 211]},
+      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [204, 210, 211]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertIsNone", ".assertIsNotNone", ".assertNotIn"],
@@ -518,7 +540,7 @@
      "name": "test_de_uitleg",
      "qualname": "TestStappenEnDenkfouten.test_de_uitleg",
      "kind": "method",
-     "lines": [209, 215],
+     "lines": [213, 219],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -527,8 +549,8 @@
      "docstring": "",
      "explanation": "The explanation names the stem and the rule.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::uitleg", "lines": [210, 214, 215]},
-      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [210, 214, 215]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::uitleg", "lines": [214, 218, 219]},
+      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [214, 218, 219]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertTrue", "any"],
@@ -540,7 +562,7 @@
   {
    "name": "TestElkOnderwerpInElkLeerjaar",
    "qualname": "TestElkOnderwerpInElkLeerjaar",
-   "lines": [218, 285],
+   "lines": [222, 289],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -552,7 +574,7 @@
      "name": "test_de_vragen",
      "qualname": "TestElkOnderwerpInElkLeerjaar.test_de_vragen",
      "kind": "method",
-     "lines": [219, 255],
+     "lines": [223, 259],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -561,14 +583,14 @@
      "docstring": "",
      "explanation": "Every topic makes valid questions in every year and its cheat sheet has the headings it points at.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [223]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::stappen", "lines": [239]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::vorm_van", "lines": [229]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [227]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::stappen", "lines": [243]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::vorm_van", "lines": [233]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kandidaten",
-       "lines": [224, 231],
+       "lines": [228, 235],
        "candidates": [
         "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.kandidaten",
         "leeravontuur/kern/taal/werkwoorden.py::TegenwoordigeTijd.kandidaten",
@@ -579,7 +601,7 @@
       },
       {
        "expr": "o.kop_op_spiekbrief",
-       "lines": [247],
+       "lines": [251],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.kop_op_spiekbrief",
         "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.kop_op_spiekbrief",
@@ -589,10 +611,10 @@
        ],
        "candidates_count": 5
       },
-      {"expr": "o.lees_vraag", "lines": [230], "candidates": [], "candidates_count": 11},
+      {"expr": "o.lees_vraag", "lines": [234], "candidates": [], "candidates_count": 11},
       {
        "expr": "o.maak",
-       "lines": [226],
+       "lines": [230],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -601,7 +623,7 @@
       },
       {
        "expr": "o.nakijken",
-       "lines": [230],
+       "lines": [234],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
         "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
@@ -611,12 +633,12 @@
        ],
        "candidates_count": 5
       },
-      {"expr": "o.onderwerp_van_sleutel", "lines": [236], "candidates": [], "candidates_count": 25},
-      {"expr": "o.spiekbrief", "lines": [221], "candidates": [], "candidates_count": 22},
-      {"expr": "o.uitleg", "lines": [255], "candidates": [], "candidates_count": 39},
+      {"expr": "o.onderwerp_van_sleutel", "lines": [240], "candidates": [], "candidates_count": 25},
+      {"expr": "o.spiekbrief", "lines": [225], "candidates": [], "candidates_count": 22},
+      {"expr": "o.uitleg", "lines": [259], "candidates": [], "candidates_count": 39},
       {
        "expr": "z.vol",
-       "lines": [237],
+       "lines": [241],
        "candidates": ["leeravontuur/kern/taal/werkwoorden.py::WwZin.vol"],
        "candidates_count": 1
       }
@@ -641,7 +663,7 @@
      "name": "test_de_leerlijn",
      "qualname": "TestElkOnderwerpInElkLeerjaar.test_de_leerlijn",
      "kind": "method",
-     "lines": [257, 269],
+     "lines": [261, 273],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -650,12 +672,12 @@
      "docstring": "",
      "explanation": "The easy level uses simple persons and patterns.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::stamsoort", "lines": [262, 266, 268]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::stamsoort", "lines": [266, 270, 272]}
      ],
      "unresolved_calls": [
       {
        "expr": "TT.maak",
-       "lines": [258, 260, 265],
+       "lines": [262, 264, 269],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -664,7 +686,7 @@
       },
       {
        "expr": "VT.maak",
-       "lines": [266, 267],
+       "lines": [270, 271],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -680,7 +702,7 @@
      "name": "test_herhalen_geeft_hetzelfde_groepje",
      "qualname": "TestElkOnderwerpInElkLeerjaar.test_herhalen_geeft_hetzelfde_groepje",
      "kind": "method",
-     "lines": [271, 279],
+     "lines": [275, 283],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -689,12 +711,12 @@
      "docstring": "",
      "explanation": "Repeat data keeps the person/pattern group.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::stamsoort", "lines": [279]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::stamsoort", "lines": [283]}
      ],
      "unresolved_calls": [
       {
        "expr": "TT.maak",
-       "lines": [278],
+       "lines": [282],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -703,7 +725,7 @@
       },
       {
        "expr": "o.herhaal_data",
-       "lines": [276],
+       "lines": [280],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data"
@@ -712,7 +734,7 @@
       },
       {
        "expr": "o.maak",
-       "lines": [274],
+       "lines": [278],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -721,7 +743,7 @@
       },
       {
        "expr": "o.maak_herhaling",
-       "lines": [276],
+       "lines": [280],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling"
@@ -737,7 +759,7 @@
      "name": "test_de_spiekbrieven_passen",
      "qualname": "TestElkOnderwerpInElkLeerjaar.test_de_spiekbrieven_passen",
      "kind": "method",
-     "lines": [281, 285],
+     "lines": [285, 289],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -747,7 +769,7 @@
      "explanation": "Cheat sheets exist and fit.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "o.spiekbrief", "lines": [283, 284], "candidates": [], "candidates_count": 22}
+      {"expr": "o.spiekbrief", "lines": [287, 288], "candidates": [], "candidates_count": 22}
      ],
      "external_calls": [".assertLessEqual", ".assertTrue", "len"],
      "dynamic": [],
@@ -758,7 +780,7 @@
   {
    "name": "TestSterkEnVoltooidDeelwoord",
    "qualname": "TestSterkEnVoltooidDeelwoord",
-   "lines": [288, 387],
+   "lines": [292, 391],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "0.26.1: de verleden tijd van sterke werkwoorden, het voltooid deelwoord, en verhuist of verhuisd.",
@@ -770,7 +792,7 @@
      "name": "test_de_zin_met_het_voltooid_deelwoord",
      "qualname": "TestSterkEnVoltooidDeelwoord.test_de_zin_met_het_voltooid_deelwoord",
      "kind": "method",
-     "lines": [291, 302],
+     "lines": [295, 306],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -779,13 +801,13 @@
      "docstring": "",
      "explanation": "The participle sentence has a gap at the end after 'heeft'.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [298]},
-      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [292, 295, 296, 297]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [302]},
+      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [296, 299, 300, 301]}
      ],
      "unresolved_calls": [
       {
        "expr": "z.vol",
-       "lines": [294],
+       "lines": [298],
        "candidates": ["leeravontuur/kern/taal/werkwoorden.py::WwZin.vol"],
        "candidates_count": 1
       }
@@ -798,7 +820,7 @@
      "name": "test_de_stappen",
      "qualname": "TestSterkEnVoltooidDeelwoord.test_de_stappen",
      "kind": "method",
-     "lines": [304, 314],
+     "lines": [308, 318],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -807,11 +829,11 @@
      "docstring": "",
      "explanation": "Steps for strong verbs and the participle.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::kort", "lines": [310]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::rijtje", "lines": [311]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::stappen", "lines": [305, 306, 307, 310, 312]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [311]},
-      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [305, 306, 307, 310, 312]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::kort", "lines": [314]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::rijtje", "lines": [315]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::stappen", "lines": [309, 310, 311, 314, 316]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [315]},
+      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [309, 310, 311, 314, 316]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertNotIn"],
@@ -822,7 +844,7 @@
      "name": "test_de_denkfouten",
      "qualname": "TestSterkEnVoltooidDeelwoord.test_de_denkfouten",
      "kind": "method",
-     "lines": [316, 343],
+     "lines": [320, 347],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -831,8 +853,8 @@
      "docstring": "",
      "explanation": "Strong verbs given weak endings are diagnosed.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::diagnose_vorm", "lines": [338, 343]},
-      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [337, 343]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::diagnose_vorm", "lines": [342, 347]},
+      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [341, 347]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertIsNone", ".assertIsNotNone", ".assertNotIn"],
@@ -843,7 +865,7 @@
      "name": "test_de_uitleg",
      "qualname": "TestSterkEnVoltooidDeelwoord.test_de_uitleg",
      "kind": "method",
-     "lines": [345, 350],
+     "lines": [349, 354],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -852,8 +874,8 @@
      "docstring": "",
      "explanation": "The explanation lists the three forms (lopen - liep - gelopen).",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::uitleg", "lines": [346, 347, 348, 349, 350]},
-      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [346, 347, 348, 349, 350]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::uitleg", "lines": [350, 351, 352, 353, 354]},
+      {"target": "tests/test_taal_werkwoorden.py::zin", "lines": [350, 351, 352, 353, 354]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertIn", ".assertTrue", "any"],
@@ -864,7 +886,7 @@
      "name": "test_de_leerlijn",
      "qualname": "TestSterkEnVoltooidDeelwoord.test_de_leerlijn",
      "kind": "method",
-     "lines": [352, 363],
+     "lines": [356, 367],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -876,7 +898,7 @@
      "unresolved_calls": [
       {
        "expr": "STERK.maak",
-       "lines": [362, 363],
+       "lines": [366, 367],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -885,7 +907,7 @@
       },
       {
        "expr": "VD.maak",
-       "lines": [353, 355, 359],
+       "lines": [357, 359, 363],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -901,7 +923,7 @@
      "name": "test_een_sterk_werkwoord_komt_terug_in_een_andere_zin",
      "qualname": "TestSterkEnVoltooidDeelwoord.test_een_sterk_werkwoord_komt_terug_in_een_andere_zin",
      "kind": "method",
-     "lines": [365, 372],
+     "lines": [369, 376],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -910,12 +932,12 @@
      "docstring": "",
      "explanation": "Repeat keeps the verb but changes the sentence.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::stamsoort", "lines": [372]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::stamsoort", "lines": [376]}
      ],
      "unresolved_calls": [
       {
        "expr": "VD.maak",
-       "lines": [371],
+       "lines": [375],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -924,7 +946,7 @@
       },
       {
        "expr": "o.herhaal_data",
-       "lines": [369],
+       "lines": [373],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data"
@@ -933,7 +955,7 @@
       },
       {
        "expr": "o.maak",
-       "lines": [367],
+       "lines": [371],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -942,7 +964,7 @@
       },
       {
        "expr": "o.maak_herhaling",
-       "lines": [369],
+       "lines": [373],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling"
@@ -958,7 +980,7 @@
      "name": "test_verhuist_of_verhuisd_op_heel_moeilijk",
      "qualname": "TestSterkEnVoltooidDeelwoord.test_verhuist_of_verhuisd_op_heel_moeilijk",
      "kind": "method",
-     "lines": [374, 387],
+     "lines": [378, 391],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -967,13 +989,13 @@
      "docstring": "",
      "explanation": "Homophones like verhuist/verhuisd appear only on the hardest level.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::homofoon", "lines": [375, 379]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [375]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::homofoon", "lines": [379, 383]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [379]}
      ],
      "unresolved_calls": [
       {
        "expr": "TT.herhaal_data",
-       "lines": [386, 387],
+       "lines": [390, 391],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data"
@@ -982,7 +1004,7 @@
       },
       {
        "expr": "TT.maak",
-       "lines": [378, 384],
+       "lines": [382, 388],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -991,7 +1013,7 @@
       },
       {
        "expr": "TT.maak_herhaling",
-       "lines": [386, 387],
+       "lines": [390, 391],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling"
@@ -1008,7 +1030,7 @@
   {
    "name": "TestZetInDeVerledenTijd",
    "qualname": "TestZetInDeVerledenTijd",
-   "lines": [390, 452],
+   "lines": [394, 456],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "0.26.2: een zin in de tegenwoordige tijd; de pv zoeken en in de verleden tijd zetten.",
@@ -1020,7 +1042,7 @@
      "name": "omzet",
      "qualname": "TestZetInDeVerledenTijd.omzet",
      "kind": "method",
-     "lines": [393, 395],
+     "lines": [397, 399],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "inf", "kind": "positional", "default": null, "annotation": null},
@@ -1032,8 +1054,8 @@
      "docstring": "",
      "explanation": "Builds a 'put in the past' sentence for a verb and person.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::maak_zin", "lines": [395]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [395]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::maak_zin", "lines": [399]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [399]}
      ],
      "unresolved_calls": [],
      "external_calls": ["next", "random.Random", "range"],
@@ -1041,15 +1063,15 @@
      "called_by": [
       {
        "caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.test_de_denkfouten_en_de_uitleg",
-       "lines": [428, 431, 432, 437]
+       "lines": [432, 435, 436, 441]
       },
       {
        "caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.test_de_stappen",
-       "lines": [413, 421, 425]
+       "lines": [417, 425, 429]
       },
       {
        "caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.test_de_zin",
-       "lines": [398, 406, 408]
+       "lines": [402, 410, 412]
       }
      ]
     },
@@ -1057,7 +1079,7 @@
      "name": "test_de_zin",
      "qualname": "TestZetInDeVerledenTijd.test_de_zin",
      "kind": "method",
-     "lines": [397, 410],
+     "lines": [401, 414],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1066,18 +1088,18 @@
      "docstring": "",
      "explanation": "The present-tense source sentence and the past answer.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.omzet", "lines": [398, 406, 408]}
+      {"target": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.omzet", "lines": [402, 410, 412]}
      ],
      "unresolved_calls": [
       {
        "expr": "vraag.vol",
-       "lines": [410],
+       "lines": [414],
        "candidates": ["leeravontuur/kern/taal/werkwoorden.py::WwZin.vol"],
        "candidates_count": 1
       },
       {
        "expr": "z.vol",
-       "lines": [403],
+       "lines": [407],
        "candidates": ["leeravontuur/kern/taal/werkwoorden.py::WwZin.vol"],
        "candidates_count": 1
       }
@@ -1090,7 +1112,7 @@
      "name": "test_de_stappen",
      "qualname": "TestZetInDeVerledenTijd.test_de_stappen",
      "kind": "method",
-     "lines": [412, 425],
+     "lines": [416, 429],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1099,11 +1121,11 @@
      "docstring": "",
      "explanation": "Steps: find the verb (word pick), weak/strong, then the form.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::diagnose_stap", "lines": [418, 419]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::kort", "lines": [420]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::nakijken_stap", "lines": [417]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::stappen", "lines": [414, 422, 423, 424, 425]},
-      {"target": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.omzet", "lines": [413, 421, 425]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::diagnose_stap", "lines": [422, 423]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::kort", "lines": [424]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::nakijken_stap", "lines": [421]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::stappen", "lines": [418, 426, 427, 428, 429]},
+      {"target": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.omzet", "lines": [417, 425, 429]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertNotIn", ".assertTrue"],
@@ -1114,7 +1136,7 @@
      "name": "test_de_denkfouten_en_de_uitleg",
      "qualname": "TestZetInDeVerledenTijd.test_de_denkfouten_en_de_uitleg",
      "kind": "method",
-     "lines": [427, 437],
+     "lines": [431, 441],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1123,11 +1145,11 @@
      "docstring": "",
      "explanation": "A still-present form is diagnosed 'ws_tijd'; the explanation.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::diagnose_vorm", "lines": [429, 430, 431, 432]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::uitleg", "lines": [433, 437]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::diagnose_vorm", "lines": [433, 434, 435, 436]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::uitleg", "lines": [437, 441]},
       {
        "target": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.omzet",
-       "lines": [428, 431, 432, 437]
+       "lines": [432, 435, 436, 441]
       }
      ],
      "unresolved_calls": [],
@@ -1139,7 +1161,7 @@
      "name": "test_de_leerlijn",
      "qualname": "TestZetInDeVerledenTijd.test_de_leerlijn",
      "kind": "method",
-     "lines": [439, 452],
+     "lines": [443, 456],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1151,7 +1173,7 @@
      "unresolved_calls": [
       {
        "expr": "NAAR.herhaal_data",
-       "lines": [450],
+       "lines": [454],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data"
@@ -1160,7 +1182,7 @@
       },
       {
        "expr": "NAAR.maak",
-       "lines": [440, 442, 446, 448, 451],
+       "lines": [444, 446, 450, 452, 455],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -1169,7 +1191,7 @@
       },
       {
        "expr": "NAAR.maak_herhaling",
-       "lines": [450],
+       "lines": [454],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling"
@@ -1186,7 +1208,7 @@
   {
    "name": "TestHetScherm",
    "qualname": "TestHetScherm",
-   "lines": [468, 626],
+   "lines": [472, 633],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -1198,7 +1220,7 @@
      "name": "speel_zin",
      "qualname": "TestHetScherm.speel_zin",
      "kind": "method",
-     "lines": [469, 473],
+     "lines": [473, 477],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "z", "kind": "positional", "default": null, "annotation": null},
@@ -1211,12 +1233,12 @@
      "docstring": "",
      "explanation": "Plays keys on a fixed sentence with the right topic.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::vaste_zin", "lines": [472]}
+      {"target": "tests/test_taal_werkwoorden.py::vaste_zin", "lines": [476]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [473],
+       "lines": [477],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -1227,50 +1249,50 @@
      "external_calls": ["test_schermen.naar"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_alles_meteen_juist", "lines": [479]},
+      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_alles_meteen_juist", "lines": [483]},
       {
        "caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_cijfers_en_tekens_typ_je_niet",
-       "lines": [619]
+       "lines": [626]
       },
       {
        "caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_de_keuze_met_pijlen_enter_en_de_muis",
-       "lines": [526]
+       "lines": [532]
       },
       {
        "caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_een_stap_fout_dan_tweede_kans_en_dan_de_uitleg",
-       "lines": [517]
+       "lines": [523]
       },
-      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_een_sterk_werkwoord", "lines": [568]},
+      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_een_sterk_werkwoord", "lines": [575]},
       {
        "caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_f1_tips_en_dan_de_spiekbrief_bij_de_stap",
-       "lines": [538]
+       "lines": [544]
       },
       {
        "caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_fout_in_de_vorm_dan_tweede_kans",
-       "lines": [497]
+       "lines": [501]
       },
-      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_het_voltooid_deelwoord", "lines": [578]},
-      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_moeilijk_typt_meteen", "lines": [552]},
+      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_het_voltooid_deelwoord", "lines": [585]},
+      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_moeilijk_typt_meteen", "lines": [559]},
       {
        "caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_tab_meteen_typen_en_terug",
-       "lines": [530, 533]
+       "lines": [536, 539]
       },
       {
        "caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_tegenwoordige_tijd_jij_achter_het_werkwoord",
-       "lines": [559]
+       "lines": [566]
       },
       {
        "caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_twee_keer_fout_dan_het_antwoord",
-       "lines": [506]
+       "lines": [510]
       },
-      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_zet_in_de_verleden_tijd", "lines": [587]},
+      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_zet_in_de_verleden_tijd", "lines": [594]},
       {
        "caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_zet_in_de_verleden_tijd_met_de_muis_en_tab",
-       "lines": [604, 606]
+       "lines": [611, 613]
       },
       {
        "caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_zonder_kleur_en_eenvoudige_tekens",
-       "lines": [624]
+       "lines": [631]
       }
      ]
     },
@@ -1278,7 +1300,7 @@
      "name": "antwoord",
      "qualname": "TestHetScherm.antwoord",
      "kind": "method",
-     "lines": [475, 476],
+     "lines": [479, 480],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "app", "kind": "positional", "default": null, "annotation": null},
@@ -1292,7 +1314,7 @@
      "unresolved_calls": [
       {
        "expr": "app.opslag.recente_antwoorden",
-       "lines": [476],
+       "lines": [480],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
        "candidates_count": 1
       }
@@ -1300,33 +1322,33 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_alles_meteen_juist", "lines": [487]},
+      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_alles_meteen_juist", "lines": [491]},
       {
        "caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_een_stap_fout_dan_tweede_kans_en_dan_de_uitleg",
-       "lines": [521]
+       "lines": [527]
       },
-      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_een_sterk_werkwoord", "lines": [575]},
+      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_een_sterk_werkwoord", "lines": [582]},
       {
        "caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_fout_in_de_vorm_dan_tweede_kans",
-       "lines": [500]
+       "lines": [504]
       },
-      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_het_voltooid_deelwoord", "lines": [583]},
+      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_het_voltooid_deelwoord", "lines": [590]},
       {
        "caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_tegenwoordige_tijd_jij_achter_het_werkwoord",
-       "lines": [565]
+       "lines": [572]
       },
       {
        "caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_twee_keer_fout_dan_het_antwoord",
-       "lines": [510]
+       "lines": [516]
       },
-      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_zet_in_de_verleden_tijd", "lines": [598]}
+      {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.test_zet_in_de_verleden_tijd", "lines": [605]}
      ]
     },
     {
      "name": "test_alles_meteen_juist",
      "qualname": "TestHetScherm.test_alles_meteen_juist",
      "kind": "method",
-     "lines": [478, 493],
+     "lines": [482, 497],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1335,8 +1357,8 @@
      "docstring": "",
      "explanation": "All steps right at once; the step titles and the sentence with the gap show.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [487]},
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [479]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [491]},
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [483]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertLessEqual", ".assertTrue", ".ergens", "len"],
@@ -1347,7 +1369,7 @@
      "name": "test_fout_in_de_vorm_dan_tweede_kans",
      "qualname": "TestHetScherm.test_fout_in_de_vorm_dan_tweede_kans",
      "kind": "method",
-     "lines": [495, 503],
+     "lines": [499, 507],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1356,13 +1378,13 @@
      "docstring": "",
      "explanation": "A wrong form gives a hint and a second try.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [500]},
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [497]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [504]},
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [501]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.opslag.herhaalbak",
-       "lines": [503],
+       "lines": [507],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaalbak"],
        "candidates_count": 1
       }
@@ -1375,7 +1397,7 @@
      "name": "test_twee_keer_fout_dan_het_antwoord",
      "qualname": "TestHetScherm.test_twee_keer_fout_dan_het_antwoord",
      "kind": "method",
-     "lines": [505, 512],
+     "lines": [509, 518],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1384,8 +1406,8 @@
      "docstring": "",
      "explanation": "Two wrong forms show the answer.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [510]},
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [506]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [516]},
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [510]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", ".ergens"],
@@ -1396,7 +1418,7 @@
      "name": "test_een_stap_fout_dan_tweede_kans_en_dan_de_uitleg",
      "qualname": "TestHetScherm.test_een_stap_fout_dan_tweede_kans_en_dan_de_uitleg",
      "kind": "method",
-     "lines": [514, 521],
+     "lines": [520, 527],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1405,8 +1427,8 @@
      "docstring": "",
      "explanation": "A wrong step: second chance, then the explanation.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [521]},
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [517]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [527]},
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [523]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens"],
@@ -1417,7 +1439,7 @@
      "name": "test_de_keuze_met_pijlen_enter_en_de_muis",
      "qualname": "TestHetScherm.test_de_keuze_met_pijlen_enter_en_de_muis",
      "kind": "method",
-     "lines": [523, 527],
+     "lines": [529, 533],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1426,7 +1448,7 @@
      "docstring": "",
      "explanation": "Choice steps work with arrows, Enter and a click.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [526]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [532]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens"],
@@ -1437,7 +1459,7 @@
      "name": "test_tab_meteen_typen_en_terug",
      "qualname": "TestHetScherm.test_tab_meteen_typen_en_terug",
      "kind": "method",
-     "lines": [529, 535],
+     "lines": [535, 541],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1446,7 +1468,7 @@
      "docstring": "",
      "explanation": "Tab goes to typing the form at once and back.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [530, 533]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [536, 539]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens", "any", "enumerate", "max"],
@@ -1457,7 +1479,7 @@
      "name": "test_f1_tips_en_dan_de_spiekbrief_bij_de_stap",
      "qualname": "TestHetScherm.test_f1_tips_en_dan_de_spiekbrief_bij_de_stap",
      "kind": "method",
-     "lines": [537, 544],
+     "lines": [543, 551],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1466,10 +1488,10 @@
      "docstring": "",
      "explanation": "F1 tips, then the cheat sheet at the step; Esc returns.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [538]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [544]}
      ],
      "unresolved_calls": [],
-     "external_calls": [".assertIn", ".assertTrue", ".ergens", "next"],
+     "external_calls": [".assertIn", ".assertTrue", ".ergens", "hulp.staat_in", "next"],
      "dynamic": [],
      "called_by": []
     },
@@ -1477,7 +1499,7 @@
      "name": "test_s_in_het_menu_opent_de_spiekbrief",
      "qualname": "TestHetScherm.test_s_in_het_menu_opent_de_spiekbrief",
      "kind": "method",
-     "lines": [546, 549],
+     "lines": [553, 556],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1489,7 +1511,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [548],
+       "lines": [555],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -1505,7 +1527,7 @@
      "name": "test_moeilijk_typt_meteen",
      "qualname": "TestHetScherm.test_moeilijk_typt_meteen",
      "kind": "method",
-     "lines": [551, 556],
+     "lines": [558, 563],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1514,7 +1536,7 @@
      "docstring": "",
      "explanation": "On the hard level the form is typed at once.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [552]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [559]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertTrue", ".ergens"],
@@ -1525,7 +1547,7 @@
      "name": "test_tegenwoordige_tijd_jij_achter_het_werkwoord",
      "qualname": "TestHetScherm.test_tegenwoordige_tijd_jij_achter_het_werkwoord",
      "kind": "method",
-     "lines": [558, 565],
+     "lines": [565, 572],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1534,8 +1556,8 @@
      "docstring": "",
      "explanation": "'Jij' after the verb (inversion): the verb has no -t.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [565]},
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [559]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [572]},
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [566]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens"],
@@ -1546,7 +1568,7 @@
      "name": "test_een_sterk_werkwoord",
      "qualname": "TestHetScherm.test_een_sterk_werkwoord",
      "kind": "method",
-     "lines": [567, 575],
+     "lines": [574, 582],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1555,8 +1577,8 @@
      "docstring": "",
      "explanation": "A strong verb: the weak form is corrected to the strong one.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [575]},
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [568]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [582]},
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [575]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertTrue", ".ergens"],
@@ -1567,7 +1589,7 @@
      "name": "test_het_voltooid_deelwoord",
      "qualname": "TestHetScherm.test_het_voltooid_deelwoord",
      "kind": "method",
-     "lines": [577, 583],
+     "lines": [584, 590],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1576,8 +1598,8 @@
      "docstring": "",
      "explanation": "The participle sentence is played.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [583]},
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [578]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [590]},
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [585]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
@@ -1588,7 +1610,7 @@
      "name": "test_zet_in_de_verleden_tijd",
      "qualname": "TestHetScherm.test_zet_in_de_verleden_tijd",
      "kind": "method",
-     "lines": [585, 600],
+     "lines": [592, 607],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1597,8 +1619,8 @@
      "docstring": "",
      "explanation": "The 'put in the past' flow: find the verb, soort, form.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [598]},
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [587]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.antwoord", "lines": [605]},
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [594]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", ".ergens", "bool"],
@@ -1609,7 +1631,7 @@
      "name": "test_zet_in_de_verleden_tijd_met_de_muis_en_tab",
      "qualname": "TestHetScherm.test_zet_in_de_verleden_tijd_met_de_muis_en_tab",
      "kind": "method",
-     "lines": [602, 609],
+     "lines": [609, 616],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1618,7 +1640,7 @@
      "docstring": "",
      "explanation": "The same with a click on the word and Tab.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [604, 606]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [611, 613]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertTrue", ".ergens"],
@@ -1629,7 +1651,7 @@
      "name": "test_de_spiekbrief_met_de_rijtjes",
      "qualname": "TestHetScherm.test_de_spiekbrief_met_de_rijtjes",
      "kind": "method",
-     "lines": [611, 616],
+     "lines": [618, 623],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1641,7 +1663,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [614],
+       "lines": [621],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -1657,7 +1679,7 @@
      "name": "test_cijfers_en_tekens_typ_je_niet",
      "qualname": "TestHetScherm.test_cijfers_en_tekens_typ_je_niet",
      "kind": "method",
-     "lines": [618, 621],
+     "lines": [625, 628],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1666,7 +1688,7 @@
      "docstring": "",
      "explanation": "Digits and symbols are not typed in the word box.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [619]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [626]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens"],
@@ -1677,7 +1699,7 @@
      "name": "test_zonder_kleur_en_eenvoudige_tekens",
      "qualname": "TestHetScherm.test_zonder_kleur_en_eenvoudige_tekens",
      "kind": "method",
-     "lines": [623, 626],
+     "lines": [630, 633],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1686,7 +1708,7 @@
      "docstring": "",
      "explanation": "No colour and ASCII still shows the result.",
      "calls": [
-      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [624]}
+      {"target": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [631]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens", "all", "ord"],
@@ -1698,7 +1720,7 @@
   {
    "name": "TestZonderHulp",
    "qualname": "TestZonderHulp",
-   "lines": [629, 643],
+   "lines": [636, 650],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "Hulp.EXAMEN (later): de Oefenaar zet tweede_kans uit; dan is één fout meteen het einde van de vraag.",
@@ -1710,7 +1732,7 @@
      "name": "test_een_fout_is_fout",
      "qualname": "TestZonderHulp.test_een_fout_is_fout",
      "kind": "method",
-     "lines": [632, 643],
+     "lines": [639, 650],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1719,23 +1741,23 @@
      "docstring": "",
      "explanation": "Without a second chance (exam) one mistake ends the question.",
      "calls": [
-      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.__init__", "lines": [635]},
-      {"target": "tests/test_taal_werkwoorden.py::vaste_zin", "lines": [633]}
+      {"target": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.__init__", "lines": [642]},
+      {"target": "tests/test_taal_werkwoorden.py::vaste_zin", "lines": [640]}
      ],
      "unresolved_calls": [
       {
        "expr": "VT.maak",
-       "lines": [634],
+       "lines": [641],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
        "candidates_count": 2
       },
-      {"expr": "obj.toets", "lines": [637, 641, 642], "candidates": [], "candidates_count": 17},
+      {"expr": "obj.toets", "lines": [644, 648, 649], "candidates": [], "candidates_count": 17},
       {
        "expr": "obj.wissel",
-       "lines": [639],
+       "lines": [646],
        "candidates": [
         "leeravontuur/terminal/balk.py::BalkInvoer.wissel",
         "leeravontuur/terminal/venster.py::Klokvenster.wissel",
@@ -1754,7 +1776,7 @@
   {
    "name": "TestGerichteAap",
    "qualname": "TestGerichteAap",
-   "lines": [646, 667],
+   "lines": [653, 674],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "Willekeurig drukken in de werkwoordmachine op elk niveau: geen fout en niets mag blijven hangen. Ook in de lange aapjestest (LEERAVONTUUR_AAP_RONDES).",
@@ -1766,7 +1788,7 @@
      "name": "test_aapjes_in_de_werkwoordmachine",
      "qualname": "TestGerichteAap.test_aapjes_in_de_werkwoordmachine",
      "kind": "method",
-     "lines": [650, 667],
+     "lines": [657, 674],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1778,7 +1800,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [662],
+       "lines": [669],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -1812,7 +1834,7 @@
    "name": "zin",
    "qualname": "zin",
    "kind": "function",
-   "lines": [28, 35],
+   "lines": [32, 39],
    "params": [
     {"name": "inf", "kind": "positional", "default": null, "annotation": null},
     {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
@@ -1824,8 +1846,8 @@
    "docstring": "Een zin voor dit werkwoord met deze persoon (en dit patroon).",
    "explanation": "A sentence for a verb, form, person and pattern (searches 50 draws with a fixed seed).",
    "calls": [
-    {"target": "leeravontuur/kern/taal/werkwoorden.py::maak_zin", "lines": [32]},
-    {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [32]}
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::maak_zin", "lines": [36]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [36]}
    ],
    "unresolved_calls": [],
    "external_calls": ["AssertionError", "random.Random", "range"],
@@ -1833,44 +1855,44 @@
    "called_by": [
     {
      "caller": "tests/test_taal_werkwoorden.py::TestDeZin.test_de_drie_patronen",
-     "lines": [115, 116, 117, 120]
+     "lines": [119, 120, 121, 124]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestDeZin.test_de_vorm_past_bij_de_persoon",
-     "lines": [106, 110, 111, 112]
+     "lines": [110, 114, 115, 116]
     },
-    {"caller": "tests/test_taal_werkwoorden.py::TestDeZin.test_nakijken", "lines": [131, 134]},
+    {"caller": "tests/test_taal_werkwoorden.py::TestDeZin.test_nakijken", "lines": [135, 138]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestStappenEnDenkfouten.test_de_denkfouten_in_de_vorm",
-     "lines": [200, 206, 207]
+     "lines": [204, 210, 211]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestStappenEnDenkfouten.test_de_stappen_nakijken",
-     "lines": [162, 165, 166, 168, 171]
+     "lines": [166, 169, 170, 172, 175]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestStappenEnDenkfouten.test_de_uitleg",
-     "lines": [210, 214, 215]
+     "lines": [214, 218, 219]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestStappenEnDenkfouten.test_het_denkschema",
-     "lines": [140, 145, 154, 159]
+     "lines": [144, 149, 158, 163]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_de_denkfouten",
-     "lines": [337, 343]
+     "lines": [341, 347]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_de_stappen",
-     "lines": [305, 306, 307, 310, 312]
+     "lines": [309, 310, 311, 314, 316]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_de_uitleg",
-     "lines": [346, 347, 348, 349, 350]
+     "lines": [350, 351, 352, 353, 354]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_de_zin_met_het_voltooid_deelwoord",
-     "lines": [292, 295, 296, 297]
+     "lines": [296, 299, 300, 301]
     }
    ]
   },
@@ -1878,7 +1900,7 @@
    "name": "vaste_zin",
    "qualname": "vaste_zin",
    "kind": "function",
-   "lines": [463, 465],
+   "lines": [467, 469],
    "params": [
     {"name": "z", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1891,8 +1913,8 @@
    "external_calls": ["unittest.mock.patch.object"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [472]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestZonderHulp.test_een_fout_is_fout", "lines": [633]}
+    {"caller": "tests/test_taal_werkwoorden.py::TestHetScherm.speel_zin", "lines": [476]},
+    {"caller": "tests/test_taal_werkwoorden.py::TestZonderHulp.test_een_fout_is_fout", "lines": [640]}
    ]
   }
  ]

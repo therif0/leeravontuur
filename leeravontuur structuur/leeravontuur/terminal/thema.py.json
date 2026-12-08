@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/thema.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 220,
- "source_sha256": "b1276c25581d00b9cd24b9a153b2c5b12930ccf81b96dd1c42d182cdd8e0386a",
+ "lines": 224,
+ "source_sha256": "30094977994b12850760efb68330d25b7c3fd7f13c6e28a85d7b1952d0ffbad3",
  "purpose": "The colour themes: screens ask for a ROLE (good, wrong, accent ...), never a colour; this file maps roles to curses attributes per theme, and builds avatar pixel colour pairs.",
  "details": "Themes: standard, two colour-blind themes (Okabe-Ito colours: red-green and blue-yellow), high contrast and no colour (only bold, underline, reverse, also for terminals without colours). Right and wrong always also have a symbol on screen. Roles include the sentence-part colours (z_pv ... z_bwb, like highlighter pens, with the abbreviation always shown too) and the panel-screen roles (vraag, band, invulcursor, rand, rand_focus). Colours are written by name (8 colours) or (number for 256 colours, name for 8). maak() builds {role: attribute}; pixel() and rol_pixel() create colour pairs for half-block pixels lazily from pair number 32. No colour code elsewhere in the program (a test guards it).",
  "module_docstring": "Kleurenthema's. Schermen vragen een ROL (\"goed\", \"fout\", \"accent\" …), nooit een kleur.",
@@ -28,64 +28,64 @@
   },
   {
    "name": "VAK_ROLLEN",
-   "line": 16,
+   "line": 17,
    "value_type": "Tuple",
-   "value_preview": "('vraag', 'band', 'invulcursor', 'rand', 'rand_focus')",
+   "value_preview": "('vraag', 'band', 'invulcursor', 'rand', 'rand_focus', 'vraagzin')",
    "explanation": "Roles of the panel screens."
   },
   {
    "name": "ROLLEN",
-   "line": 17,
+   "line": 18,
    "value_type": "Tuple",
    "value_preview": "('titel', 'voet', 'knop', 'bold', 'dim', 'goed', 'fout', 'accent', 'a…",
    "explanation": "All roles."
   },
   {
    "name": "_ZWART",
-   "line": 21,
+   "line": 22,
    "value_type": "Tuple",
    "value_preview": "('zwart', 'wit')",
    "explanation": ""
   },
-  {"name": "_WIT", "line": 21, "value_type": "Tuple", "value_preview": "('zwart', 'wit')", "explanation": ""},
+  {"name": "_WIT", "line": 22, "value_type": "Tuple", "value_preview": "('zwart', 'wit')", "explanation": ""},
   {
    "name": "PALETTEN",
-   "line": 23,
+   "line": 24,
    "value_type": "Dict",
    "value_preview": "{'standaard': {'titel': ('zwart', 'cyaan', False), 'voet': ('zwart', …",
    "explanation": "Per theme: role to (foreground, background, bold)."
   },
   {
    "name": "_ACHT",
-   "line": 96,
+   "line": 100,
    "value_type": "Dict",
    "value_preview": "{'zwart': 'COLOR_BLACK', 'rood': 'COLOR_RED', 'groen': 'COLOR_GREEN',…",
    "explanation": "Colour name to curses constant."
   },
   {
    "name": "_EERSTE",
-   "line": 136,
+   "line": 140,
    "value_type": "Constant",
    "value_preview": "32",
    "explanation": "First colour pair number used for pixels."
   },
   {
    "name": "_paren",
-   "line": 137,
+   "line": 141,
    "value_type": "Dict",
    "value_preview": "{}",
    "explanation": "Cache of pixel colour pairs."
   },
   {
    "name": "_ACHT_RGB",
-   "line": 138,
+   "line": 142,
    "value_type": "Dict",
    "value_preview": "{'COLOR_BLACK': (0, 0, 0), 'COLOR_RED': (205, 49, 49), 'COLOR_GREEN':…",
    "explanation": "Approximate RGB of the 8 basic colours."
   },
   {
    "name": "PIXELROLLEN",
-   "line": 176,
+   "line": 180,
    "value_type": "Dict",
    "value_preview": "{'vulling': 'accent2', 'rand': 'accent', 'lijn': ((240, 'wit'),)}",
    "explanation": "Pixel roles that follow a theme colour (fill, border) or have their own colour (line)."
@@ -98,7 +98,7 @@
    "name": "_mono",
    "qualname": "_mono",
    "kind": "function",
-   "lines": [82, 93],
+   "lines": [86, 97],
    "params": [],
    "returns": null,
    "decorators": [],
@@ -109,14 +109,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/thema.py::maak", "lines": [111]}
+    {"caller": "leeravontuur/terminal/thema.py::maak", "lines": [115]}
    ]
   },
   {
    "name": "_kleur",
    "qualname": "_kleur",
    "kind": "function",
-   "lines": [100, 106],
+   "lines": [104, 110],
    "params": [
     {"name": "k", "kind": "positional", "default": null, "annotation": null},
     {"name": "veel", "kind": "positional", "default": null, "annotation": null},
@@ -131,15 +131,15 @@
    "external_calls": ["getattr", "isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/thema.py::_pixelkleur", "lines": [184]},
-    {"caller": "leeravontuur/terminal/thema.py::maak", "lines": [126]}
+    {"caller": "leeravontuur/terminal/thema.py::_pixelkleur", "lines": [188]},
+    {"caller": "leeravontuur/terminal/thema.py::maak", "lines": [130]}
    ]
   },
   {
    "name": "maak",
    "qualname": "maak",
    "kind": "function",
-   "lines": [109, 130],
+   "lines": [113, 134],
    "params": [
     {"name": "naam", "kind": "positional", "default": null, "annotation": null},
     {"name": "kleuren", "kind": "positional", "default": "True", "annotation": null}
@@ -149,8 +149,8 @@
    "docstring": "Geeft {rol: curses-attribuut}. Zonder (mogelijke) kleuren: het mono-thema.",
    "explanation": "Builds {role: curses attribute} for a theme; falls back to the mono theme when there are no colours or the theme is 'geen-kleur'.",
    "calls": [
-    {"target": "leeravontuur/terminal/thema.py::_kleur", "lines": [126]},
-    {"target": "leeravontuur/terminal/thema.py::_mono", "lines": [111]}
+    {"target": "leeravontuur/terminal/thema.py::_kleur", "lines": [130]},
+    {"target": "leeravontuur/terminal/thema.py::_mono", "lines": [115]}
    ],
    "unresolved_calls": [],
    "external_calls": [
@@ -164,7 +164,7 @@
    ],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/scherm.py::Scherm.pas_toe", "lines": [134]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.pas_toe", "lines": [136]},
     {"caller": "tests/test_architectuur.py::TestThemas.test_zonder_kleur_alle_rollen", "lines": [49]}
    ]
   },
@@ -172,7 +172,7 @@
    "name": "_rgb",
    "qualname": "_rgb",
    "kind": "function",
-   "lines": [143, 144],
+   "lines": [147, 148],
    "params": [
     {"name": "hexkleur", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -185,15 +185,15 @@
    "external_calls": ["int", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/thema.py::_naar_256", "lines": [148]},
-    {"caller": "leeravontuur/terminal/thema.py::_naar_8", "lines": [162]}
+    {"caller": "leeravontuur/terminal/thema.py::_naar_256", "lines": [152]},
+    {"caller": "leeravontuur/terminal/thema.py::_naar_8", "lines": [166]}
    ]
   },
   {
    "name": "_naar_256",
    "qualname": "_naar_256",
    "kind": "function",
-   "lines": [147, 158],
+   "lines": [151, 162],
    "params": [
     {"name": "hexkleur", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -202,10 +202,10 @@
    "docstring": "",
    "explanation": "The nearest 256-colour number (colour cube or grey ramp) for a hex colour.",
    "calls": [
-    {"target": "leeravontuur/terminal/thema.py::_rgb", "lines": [148]}
+    {"target": "leeravontuur/terminal/thema.py::_rgb", "lines": [152]}
    ],
    "unresolved_calls": [
-    {"expr": "stap", "lines": [150], "candidates": [], "candidates_count": 0}
+    {"expr": "stap", "lines": [154], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": ["max", "min", "round", "sum", "zip"],
    "dynamic": [],
@@ -215,7 +215,7 @@
    "name": "_naar_8",
    "qualname": "_naar_8",
    "kind": "function",
-   "lines": [161, 164],
+   "lines": [165, 168],
    "params": [
     {"name": "hexkleur", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -224,7 +224,7 @@
    "docstring": "",
    "explanation": "The nearest of the 8 basic colours.",
    "calls": [
-    {"target": "leeravontuur/terminal/thema.py::_rgb", "lines": [162]}
+    {"target": "leeravontuur/terminal/thema.py::_rgb", "lines": [166]}
    ],
    "unresolved_calls": [],
    "external_calls": ["getattr", "min", "sum", "zip"],
@@ -235,7 +235,7 @@
    "name": "pixels_mogelijk",
    "qualname": "pixels_mogelijk",
    "kind": "function",
-   "lines": [167, 172],
+   "lines": [171, 176],
    "params": [],
    "returns": null,
    "decorators": [],
@@ -247,14 +247,14 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/avatar.py::kan_pixels", "lines": [14]},
-    {"caller": "leeravontuur/terminal/modellen.py::kan_pixels_rooster", "lines": [241]}
+    {"caller": "leeravontuur/terminal/modellen.py::kan_pixels_rooster", "lines": [258]}
    ]
   },
   {
    "name": "_pixelkleur",
    "qualname": "_pixelkleur",
    "kind": "function",
-   "lines": [179, 184],
+   "lines": [183, 188],
    "params": [
     {"name": "rol", "kind": "positional", "default": null, "annotation": null},
     {"name": "thema_naam", "kind": "positional", "default": null, "annotation": null},
@@ -265,20 +265,20 @@
    "docstring": "",
    "explanation": "The colour of a pixel role (fill, border, line) in a theme.",
    "calls": [
-    {"target": "leeravontuur/terminal/thema.py::_kleur", "lines": [184]}
+    {"target": "leeravontuur/terminal/thema.py::_kleur", "lines": [188]}
    ],
    "unresolved_calls": [],
    "external_calls": ["isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/thema.py::rol_pixel", "lines": [198]}
+    {"caller": "leeravontuur/terminal/thema.py::rol_pixel", "lines": [202]}
    ]
   },
   {
    "name": "rol_pixel",
    "qualname": "rol_pixel",
    "kind": "function",
-   "lines": [187, 202],
+   "lines": [191, 206],
    "params": [
     {"name": "boven", "kind": "positional", "default": null, "annotation": null},
     {"name": "onder", "kind": "positional", "default": "None", "annotation": null},
@@ -289,22 +289,22 @@
    "docstring": "Curses-attribuut voor een halfblok met de kleuren van twee pixelrollen (\"vulling\", \"rand\", \"lijn\" of None) in dit thema. 0 als het niet kan (bv. de kleurparen zijn op).",
    "explanation": "The attribute for a half block coloured by two pixel roles in this theme (0 when pairs run out).",
    "calls": [
-    {"target": "leeravontuur/terminal/thema.py::_pixelkleur", "lines": [198]}
+    {"target": "leeravontuur/terminal/thema.py::_pixelkleur", "lines": [202]}
    ],
    "unresolved_calls": [],
    "external_calls": ["curses.color_pair", "curses.init_pair", "len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::kan_pixels_rooster", "lines": [242]},
-    {"caller": "leeravontuur/terminal/modellen.py::teken_figuur", "lines": [258, 260, 262, 265]},
-    {"caller": "leeravontuur/terminal/modellen.py::teken_pixels", "lines": [431, 433, 435]}
+    {"caller": "leeravontuur/terminal/modellen.py::kan_pixels_rooster", "lines": [259]},
+    {"caller": "leeravontuur/terminal/modellen.py::teken_figuur", "lines": [275, 277, 279, 282]},
+    {"caller": "leeravontuur/terminal/modellen.py::teken_pixels", "lines": [448, 450, 452]}
    ]
   },
   {
    "name": "pixel",
    "qualname": "pixel",
    "kind": "function",
-   "lines": [205, 220],
+   "lines": [209, 224],
    "params": [
     {"name": "voor", "kind": "positional", "default": null, "annotation": null},
     {"name": "achter", "kind": "positional", "default": "None", "annotation": null}
@@ -315,7 +315,7 @@
    "explanation": "The attribute for a half block with a foreground and background hex colour (0 when pairs run out).",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "omzet", "lines": [216], "candidates": [], "candidates_count": 0}
+    {"expr": "omzet", "lines": [220], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": ["curses.color_pair", "curses.init_pair", "len"],
    "dynamic": [],

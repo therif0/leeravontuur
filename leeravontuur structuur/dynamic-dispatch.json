@@ -1,6 +1,6 @@
 {
  "schema": "leeravontuur-structuur/dispatch/1",
- "based_on_commit": "6f33a3b",
+ "based_on_commit": "93af5e4",
  "note": "Where the code reaches other code through a table, a registry, getattr with a computed name, a callback or duck typing, so the call cannot be followed as an ordinary call edge in the counterparts. 'dynamic_calls' are the sites the syntax-tree helper detected (a call on a subscript such as X[k](...) and getattr with a computed name). The helper cannot see every site: a method called on a variable whose type is unknown is an 'unresolved_call' in the counterpart of the file, and the protocols below say which classes can be behind such variables.",
  "dynamic_calls": [
   {
@@ -34,7 +34,7 @@
    "path": "leeravontuur/terminal/app.py",
    "function": "App.hoofdmenu",
    "kind": "subscript-call",
-   "line": 229,
+   "line": 249,
    "expr": "self.voorstel()[1]",
    "leads_to": "the action returned by App.voorstel()",
    "explanation": "One of: App.herhaalvragen; a function that resumes the last exercise (built by _vorige_voorstel); App.herhalen_of_verder (asks 'eerst herhalen?' when the last exercise was finished and repeat questions are due); or navigatie.vak(app, first subject)."
@@ -43,25 +43,16 @@
    "path": "leeravontuur/terminal/app.py",
    "function": "App.hoofdmenu",
    "kind": "subscript-call",
-   "line": 252,
+   "line": 272,
    "expr": "keuzes[k][2]",
    "leads_to": "the callbacks in the local list `keuzes` of the main menu",
    "explanation": "App.herhalen, navigatie.vak(self, vak, [HOOFD]) for each subject, navigatie.spiekbrieven (Leerstof), App.mijn_avatar, App.winkel, App.zeg_het_ons, or None (Stoppen)."
   },
   {
-   "path": "leeravontuur/terminal/beta.py",
-   "function": "BetaOefenaar._stel_vraag",
-   "kind": "subscript-call",
-   "line": 60,
-   "expr": "INVOER[v.invoer]",
-   "leads_to": "oefenaar.INVOER",
-   "explanation": "RoosterInvoer or StaartInvoer (INVOER_BETA = rooster, staart)."
-  },
-  {
    "path": "leeravontuur/terminal/navigatie.py",
    "function": "start",
    "kind": "subscript-call",
-   "line": 40,
+   "line": 42,
    "expr": "modi[modus]",
    "leads_to": "Onderwerp.modi of the curriculum",
    "explanation": "The callbacks built in terminal/curriculum/modi.py (oefenaar, eenheden, snel, spiek_oefenaar ...) for the modes reeks, vrij, 60s, 20sommen, tabel; they open the Oefenaar, MatenOefenaar or Snelrekenen screens."
@@ -70,19 +61,28 @@
    "path": "leeravontuur/terminal/oefenaar.py",
    "function": "Oefenaar._stel_vraag_scherm",
    "kind": "subscript-call",
-   "line": 149,
+   "line": 169,
    "expr": "INVOER[v.invoer]",
-   "leads_to": "oefenaar.INVOER",
+   "leads_to": "werkwijze.INVOER",
    "explanation": "The input-object class for the question's answer type; here only classes with eigen_scherm = True (terminal/tabel.py: EenheidInvoer, TabelInvoer) are used."
   },
   {
-   "path": "leeravontuur/terminal/oefenaar.py",
-   "function": "Oefenaar._stel_vraag",
+   "path": "leeravontuur/terminal/schermen/ouder.py",
+   "function": "Ouderdeel.menu",
    "kind": "subscript-call",
-   "line": 218,
+   "line": 233,
+   "expr": "keuzes[k][2]",
+   "leads_to": "the callbacks in the local list `keuzes` of the parent menu",
+   "explanation": "The Ouderdeel methods of the menu items (rapporten, kinderen, weergave, wachtwoord, timer, opmerkingen, antwoorden, licentie when switched on), chosen by key or click."
+  },
+  {
+   "path": "leeravontuur/terminal/vraag_object.py",
+   "function": "ObjectVraag._stel_rooster",
+   "kind": "subscript-call",
+   "line": 35,
    "expr": "INVOER[v.invoer]",
-   "leads_to": "oefenaar.INVOER",
-   "explanation": "Any input-object class: RoosterInvoer, StaartInvoer, BalkInvoer, VeldInvoer, CoordInvoer, KlokInvoer, VraagstukInvoer, SpeurInvoer, KeuzeInvoer, ZinsdelenInvoer, WerkwoordInvoer. Its methods (hoogte, knoppen, teken, toets, hulp, rijen ...) are then called through duck typing and show up as unresolved calls."
+   "leads_to": "werkwijze.INVOER",
+   "explanation": "Any input-object class: RoosterInvoer, StaartInvoer, BalkInvoer, VeldInvoer, CoordInvoer, KlokInvoer, VraagstukInvoer, SpeurInvoer (terminal/speurneus.py), KeuzeInvoer (terminal/schatten.py), ZinsdelenInvoer, WerkwoordInvoer. Its methods (hoogte, knoppen, teken, toets, hulp, rijen ...) are then called through duck typing and show up as unresolved calls."
   },
   {
    "path": "tests/test_vakken.py",
@@ -90,7 +90,7 @@
    "kind": "subscript-call",
    "line": 140,
    "expr": "INVOER[v.invoer]",
-   "leads_to": "oefenaar.INVOER",
+   "leads_to": "werkwijze.INVOER",
    "explanation": "Every input-object class; the test draws each one on a recording screen."
   },
   {
@@ -99,7 +99,7 @@
    "kind": "subscript-call",
    "line": 168,
    "expr": "INVOER[v.invoer]",
-   "leads_to": "oefenaar.INVOER",
+   "leads_to": "werkwijze.INVOER",
    "explanation": "RoosterInvoer or StaartInvoer."
   }
  ],
@@ -312,12 +312,14 @@
  "protocols": [
   {
    "name": "Input object",
-   "where": "terminal/oefenaar.py (INVOER)",
+   "where": "terminal/werkwijze.py (INVOER, with speurneus.INVOER and schatten.INVOER)",
    "contract": "Attributes and methods the Oefenaar calls without knowing the class: v, o, hoogte(nagekeken), knoppen(), teken(s, y, uitslag, hulp), toets(k) -> None or (typed answer, number), hulp(o), rijen(), melding, melding_rol, fouten, diagnose, cursor_pos, hint; optional eigen_tekst, eigen_tip, eigen_scherm, geen_tweede_kans, vraag_is_zin, tips_op, spiekbrief_bekeken, naast, extra, uitleg_na, plaatswaarden, tweede_kans, spiekbrief_aan.",
    "implementers": [
     "terminal/rooster.py: RoosterInvoer, StaartInvoer",
     "terminal/balk.py: BalkInvoer, VeldInvoer, CoordInvoer, KlokInvoer",
-    "terminal/vraagstuk.py: VraagstukInvoer, SpeurInvoer, KeuzeInvoer",
+    "terminal/vraagstuk.py: VraagstukInvoer",
+    "terminal/speurneus.py: SpeurInvoer",
+    "terminal/schatten.py: KeuzeInvoer",
     "terminal/tabel.py: EenheidInvoer, TabelInvoer",
     "terminal/zinsdelen.py: ZinsdelenInvoer",
     "terminal/werkwoord.py: WerkwoordInvoer"
@@ -326,7 +328,7 @@
     "terminal/invoer.py: Plaats",
     "terminal/stappenhulp.py: StappenHulp"
    ],
-   "consequence": "Calls like obj.toets(k) in Oefenaar._stel_vraag are listed as unresolved_calls with up to six candidates; the Oefenaar and the beta Oefenaar read optional attributes with getattr(obj, 'name', default)."
+   "consequence": "Calls like obj.toets(k) in the question loops (vraag_object, vraagstukvakken, taalvakken) are listed as unresolved_calls with up to six candidates; the Oefenaar reads optional attributes with getattr(obj, 'name', default)."
   },
   {
    "name": "Topic (Onderwerp)",

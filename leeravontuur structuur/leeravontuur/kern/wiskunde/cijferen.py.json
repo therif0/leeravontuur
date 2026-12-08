@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/wiskunde/cijferen.py",
  "kind": "python",
  "layer": "kern",
- "lines": 511,
- "source_sha256": "e32147c38a4fb02747479e97efa25695108c65a8b237714880680f89a2dbb440",
+ "lines": 600,
+ "source_sha256": "5c620562d47e23efda5f0e50a2e55e876f9fbb28b63015db3a9b9c934f13a2bd",
  "purpose": "The topics of column arithmetic: adding, subtracting and multiplying under each other in a grid (with carry rows), and long division step by step.",
  "details": "The helper functions optel_kolommen, aftrek_kolommen and maal_rij compute, per column from right to left, exactly what happens (digits, carry or borrow, the digit to write) and are used for both the explanation and the per-cell help of the grid input. Optellen, Aftrekken and Vermenigvuldigen make a Rooster model (kern/modellen.py) and expect the answer rows through the grid input object (terminal/rooster.py); Delen builds the steps of a long division (deel, maal, min, neer) with staart_stappen and gives a hint per wrong step with staart_fout (terminal/rooster.py plays them). A decimal comma is handled per topic (aligned for + and -, placed by the child for x). Delen is marked `lang` (counts as a long question in mixed series). Note: _Cijferen.tip tells the child to press '?' for help, but the grid's help key is F1; and _decimalen here duplicates kern/getal.decimalen.",
  "module_docstring": "Cijferen: optellen, aftrekken en vermenigvuldigen onder elkaar in een rooster (met onthouden-rij), en de staartdeling stap voor stap (deel, vermenigvuldig, trek af, haal neer).",
@@ -49,7 +49,7 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [507, 508, 509, 510]}
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [596, 597, 598, 599]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -73,35 +73,35 @@
   },
   {
    "name": "OPTELLEN",
-   "line": 507,
+   "line": 596,
    "value_type": "Call",
    "value_preview": "Optellen()",
    "explanation": "The one instance of the adding topic."
   },
   {
    "name": "AFTREKKEN",
-   "line": 508,
+   "line": 597,
    "value_type": "Call",
    "value_preview": "Aftrekken()",
    "explanation": "The one instance of the subtracting topic."
   },
   {
    "name": "VERMENIGVULDIGEN",
-   "line": 509,
+   "line": 598,
    "value_type": "Call",
    "value_preview": "Vermenigvuldigen()",
    "explanation": "The one instance of the multiplying topic."
   },
   {
    "name": "DELEN",
-   "line": 510,
+   "line": 599,
    "value_type": "Call",
    "value_preview": "Delen()",
    "explanation": "The one instance of the long-division topic."
   },
   {
    "name": "ALLE",
-   "line": 511,
+   "line": 600,
    "value_type": "List",
    "value_preview": "[OPTELLEN, AFTREKKEN, VERMENIGVULDIGEN, DELEN]",
    "explanation": "List of the four topics."
@@ -528,7 +528,7 @@
   {
    "name": "Vermenigvuldigen",
    "qualname": "Vermenigvuldigen",
-   "lines": [273, 383],
+   "lines": [273, 422],
    "bases": ["_Cijferen"],
    "decorators": [],
    "docstring": "",
@@ -603,8 +603,11 @@
      "external_calls": [".scaleb", "int"],
      "dynamic": [],
      "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.aanpak", "lines": [384]},
       {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.diagnose", "lines": [334]},
       {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.kolom_hulp", "lines": [344]},
+      {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.onthouden_fout", "lines": [393]},
+      {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.redeneringsfout", "lines": [412]},
       {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.uitleg", "lines": [316]}
      ]
     },
@@ -683,10 +686,117 @@
      "called_by": []
     },
     {
+     "name": "aanpak",
+     "qualname": "Vermenigvuldigen.aanpak",
+     "kind": "method",
+     "lines": [381, 384],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De hint onder het rooster op Makkelijk (alleen als er meer rijen zijn).",
+     "explanation": "The approach hint under the grid on Makkelijk for multi-row multiplication.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.ABr", "lines": [384]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "opschuiven",
+     "qualname": "Vermenigvuldigen.opschuiven",
+     "kind": "method",
+     "lines": [386, 388],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rij", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De melding als rij 2 (of verder) vanzelf opschuift op Makkelijk.",
+     "explanation": "The message when row 2 or later shifts by itself on Makkelijk.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "onthouden_fout",
+     "qualname": "Vermenigvuldigen.onthouden_fout",
+     "kind": "method",
+     "lines": [390, 403],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "onth", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De kolommen van de onthouden-rij {kolom: cijfer} met een cijfer dat bij geen enkele rij klopt: niet bij een maalrij en niet bij het optellen van de rijen (er is maar één onthouden-rij). Een 0 is nooit fout.",
+     "explanation": "Columns of the carry row whose digit fits none of the partial products.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.ABr", "lines": [393]},
+      {"target": "leeravontuur/kern/wiskunde/cijferen.py::maal_rij", "lines": [397]},
+      {"target": "leeravontuur/kern/wiskunde/cijferen.py::optel_kolommen", "lines": [399]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["enumerate", "int", "len", "reversed", "set", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "rij_klopt",
+     "qualname": "Vermenigvuldigen.rij_klopt",
+     "kind": "method",
+     "lines": [405, 408],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rij", "kind": "positional", "default": null, "annotation": null},
+      {"name": "cellen", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Klopt een maalrij {kolom: cijfer}? Een leeg vakje telt als 0 (opgeschoven zonder 0 te schrijven).",
+     "explanation": "Whether a partial-product row is right; an empty cell counts as 0.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["int", "sum"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "redeneringsfout",
+     "qualname": "Vermenigvuldigen.redeneringsfout",
+     "kind": "method",
+     "lines": [410, 414],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rij", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Wat F1 zegt als een afgewerkte rij niet klopt (niet waar de fout zit: hij zoekt zelf).",
+     "explanation": "What F1 says when a finished row is wrong, without saying where.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.ABr", "lines": [412]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "onderwerp_van_sleutel",
      "qualname": "Vermenigvuldigen.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [377, 383],
+     "lines": [416, 422],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -706,29 +816,29 @@
   {
    "name": "Delen",
    "qualname": "Delen",
-   "lines": [443, 504],
+   "lines": [482, 593],
    "bases": ["_Cijferen"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.cijferen.delen: long division step by step (a long question).",
    "attributes": [
-    {"name": "id", "line": 444, "scope": "class", "value_preview": "'wiskunde.cijferen.delen'"},
-    {"name": "naam", "line": 445, "scope": "class", "value_preview": "'Staartdeling'"},
-    {"name": "lang", "line": 446, "scope": "class", "value_preview": "True"},
-    {"name": "spiek_kop", "line": 447, "scope": "class", "value_preview": "'STAARTDELING'"},
+    {"name": "id", "line": 483, "scope": "class", "value_preview": "'wiskunde.cijferen.delen'"},
+    {"name": "naam", "line": 484, "scope": "class", "value_preview": "'Staartdeling'"},
+    {"name": "lang", "line": 485, "scope": "class", "value_preview": "True"},
+    {"name": "spiek_kop", "line": 486, "scope": "class", "value_preview": "'STAARTDELING'"},
     {
      "name": "omschrijving",
-     "line": 448,
+     "line": 487,
      "scope": "class",
      "value_preview": "'stap voor stap: deel, maal, min, neer'"
     },
     {
      "name": "denkfouten",
-     "line": 449,
+     "line": 488,
      "scope": "class",
      "value_preview": "{'staart_te_veel': 'bij de staartdeling te veel keer gescha…"
     },
-    {"name": "vast", "line": 453, "scope": "class", "value_preview": "('soort',)"}
+    {"name": "vast", "line": 492, "scope": "class", "value_preview": "('soort',)"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -736,7 +846,7 @@
      "name": "maak_met",
      "qualname": "Delen.maak_met",
      "kind": "method",
-     "lines": [455, 481],
+     "lines": [494, 520],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -748,14 +858,14 @@
      "docstring": "",
      "explanation": "Makes a long-division question (dividend, divisor, with remainder, without remainder or with decimals) and its steps as a Staartdeling model with the staart input.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [477, 480]},
-      {"target": "leeravontuur/kern/modellen.py::Staartdeling", "lines": [476]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [480]},
-      {"target": "leeravontuur/kern/wiskunde/cijferen.py::_decimalen", "lines": [467]},
-      {"target": "leeravontuur/kern/wiskunde/cijferen.py::staart_stappen", "lines": [475]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [516, 519]},
+      {"target": "leeravontuur/kern/modellen.py::Staartdeling", "lines": [515]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [519]},
+      {"target": "leeravontuur/kern/wiskunde/cijferen.py::_decimalen", "lines": [506]},
+      {"target": "leeravontuur/kern/wiskunde/cijferen.py::staart_stappen", "lines": [514]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [465, 471, 473], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [504, 510, 512], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".normalize", ".randint", ".scaleb", "int", "max", "range", "str"],
      "dynamic": [],
@@ -765,7 +875,7 @@
      "name": "stap_fout",
      "qualname": "Delen.stap_fout",
      "kind": "method",
-     "lines": [483, 484],
+     "lines": [522, 523],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -777,9 +887,95 @@
      "docstring": "",
      "explanation": "Delegates a wrong step answer to staart_fout.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/cijferen.py::staart_fout", "lines": [484]}
+      {"target": "leeravontuur/kern/wiskunde/cijferen.py::staart_fout", "lines": [523]}
      ],
      "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "papier_nakijken",
+     "qualname": "Delen.papier_nakijken",
+     "kind": "method",
+     "lines": [526, 542],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rijen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "qcijfers", "kind": "positional", "default": null, "annotation": null},
+      {"name": "komma", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het kind is klaar (Enter). Geeft (getypt antwoord, getal of None, diagnose of None), of (None, melding) als er nog geen quotiënt staat. Juist = het quotiënt klopt en een rest staat onderaan; tussenfouten bij een juiste uitkomst tellen niet…",
+     "explanation": "Checks a finished free long division: the typed answer, its value and a diagnosis, or a message when it cannot be read.",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [536]},
+      {"target": "leeravontuur/kern/wiskunde/cijferen.py::Delen.papier_diagnose", "lines": [542]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "m.nakijken_papier",
+       "lines": [531],
+       "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.nakijken_papier"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["bool"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "papier_diagnose",
+     "qualname": "Delen.papier_diagnose",
+     "kind": "method",
+     "lines": [544, 565],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nk", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitkomst_goed", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Waar het misging: de eerste foute plaats op papier (beslissing 3 van de vader); geen tussenregels = None.",
+     "explanation": "The first wrong place on paper (the father's decision 3), or None when there are no intermediate lines.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.papier_nakijken", "lines": [542]}
+     ]
+    },
+    {
+     "name": "papier_hulp",
+     "qualname": "Delen.papier_hulp",
+     "kind": "method",
+     "lines": [567, 573],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rijen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "qcijfers", "kind": "positional", "default": null, "annotation": null},
+      {"name": "komma", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "F1 op papier: alleen in welk blok een redeneringsfout zit (zoals bij ×, #19); anders de gewone tip.",
+     "explanation": "F1 on paper: names only the block with a reasoning error, otherwise the normal tip.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/cijferen.py::Delen.tip", "lines": [573]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "v.model.nakijken_papier",
+       "lines": [569],
+       "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.nakijken_papier"],
+       "candidates_count": 1
+      }
+     ],
      "external_calls": [],
      "dynamic": [],
      "called_by": []
@@ -788,7 +984,7 @@
      "name": "lees",
      "qualname": "Delen.lees",
      "kind": "method",
-     "lines": [486, 488],
+     "lines": [575, 577],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
@@ -798,7 +994,7 @@
      "docstring": "",
      "explanation": "Reads the typed quotient, ignoring text after the number (for example 'rest 4').",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [488]}
+      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [577]}
      ],
      "unresolved_calls": [],
      "external_calls": [".group", "re.match"],
@@ -809,7 +1005,7 @@
      "name": "uitleg",
      "qualname": "Delen.uitleg",
      "kind": "method",
-     "lines": [490, 496],
+     "lines": [579, 585],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -819,10 +1015,10 @@
      "docstring": "",
      "explanation": "The result and the check quotient x divisor (+ remainder) = dividend.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [493, 494, 495]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [582, 583, 584]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [493], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [582], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -832,7 +1028,7 @@
      "name": "tip",
      "qualname": "Delen.tip",
      "kind": "method",
-     "lines": [498, 499],
+     "lines": [587, 588],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -845,13 +1041,15 @@
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
-     "called_by": []
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.papier_hulp", "lines": [573]}
+     ]
     },
     {
      "name": "onderwerp_van_sleutel",
      "qualname": "Delen.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [501, 504],
+     "lines": [590, 593],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -914,12 +1112,12 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Aftrekken.maak_met", "lines": [204, 208]},
-    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.maak_met", "lines": [467]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.maak_met", "lines": [506]},
     {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Optellen.maak_met", "lines": [111, 117]},
     {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.ABr", "lines": [312, 313]},
     {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.uitleg", "lines": [327]},
-    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::staart_stappen", "lines": [391]},
-    {"caller": "tests/test_cijferen.py::TestGeneratoren.controleer_rooster", "lines": [59]}
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::staart_stappen", "lines": [430]},
+    {"caller": "tests/test_cijferen.py::TestGeneratoren.controleer_rooster", "lines": [61]}
    ]
   },
   {
@@ -1014,7 +1212,8 @@
     {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Optellen.kolom_hulp", "lines": [155]},
     {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Optellen.maak_met", "lines": [113]},
     {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Optellen.uitleg", "lines": [131]},
-    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.kolom_hulp", "lines": [350]}
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.kolom_hulp", "lines": [350]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.onthouden_fout", "lines": [399]}
    ]
   },
   {
@@ -1062,14 +1261,15 @@
    "external_calls": ["enumerate", "int", "len", "range", "reversed", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.kolom_hulp", "lines": [364]}
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.kolom_hulp", "lines": [364]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.onthouden_fout", "lines": [397]}
    ]
   },
   {
    "name": "staart_stappen",
    "qualname": "staart_stappen",
    "kind": "function",
-   "lines": [388, 425],
+   "lines": [427, 464],
    "params": [
     {"name": "deeltal", "kind": "positional", "default": null, "annotation": null},
     {"name": "deler", "kind": "positional", "default": null, "annotation": null},
@@ -1080,25 +1280,25 @@
    "docstring": "Bouwt de stappen van deeltal : deler (deeltal als Decimal; het quotiënt krijgt hoogstens `decimalen` decimalen, of meer als het deeltal er zelf meer heeft). Geeft (getoond deeltal, stappen, quotiënt, rest).",
    "explanation": "Builds the steps of a long division: the displayed dividend (padded with zeros for decimals), a list of Stap (deel, maal, min, neer, with questions, answers and hints), the quotient and the remainder.",
    "calls": [
-    {"target": "leeravontuur/kern/modellen.py::Stap", "lines": [409, 412, 414, 420]},
-    {"target": "leeravontuur/kern/wiskunde/cijferen.py::_decimalen", "lines": [391]}
+    {"target": "leeravontuur/kern/modellen.py::Stap", "lines": [448, 451, 453, 459]},
+    {"target": "leeravontuur/kern/wiskunde/cijferen.py::_decimalen", "lines": [430]}
    ],
    "unresolved_calls": [
-    {"expr": "D", "lines": [393, 424], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [432, 463], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [".quantize", ".scaleb", "format", "int", "len", "max"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.maak_met", "lines": [475]},
-    {"caller": "tests/test_cijferen.py::TestDiagnose.test_staart_fouten", "lines": [112, 116, 119]},
-    {"caller": "tests/test_cijferen.py::staart_vraag", "lines": [240]}
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.maak_met", "lines": [514]},
+    {"caller": "tests/test_cijferen.py::TestDiagnose.test_staart_fouten", "lines": [119, 123, 126]},
+    {"caller": "tests/test_cijferen.py::staart_vraag", "lines": [444]}
    ]
   },
   {
    "name": "staart_fout",
    "qualname": "staart_fout",
    "kind": "function",
-   "lines": [428, 440],
+   "lines": [467, 479],
    "params": [
     {"name": "stap", "kind": "positional", "default": null, "annotation": null},
     {"name": "gegeven", "kind": "positional", "default": null, "annotation": null},
@@ -1113,8 +1313,8 @@
    "external_calls": ["int"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.stap_fout", "lines": [484]},
-    {"caller": "tests/test_cijferen.py::TestDiagnose.test_staart_fouten", "lines": [114, 115]}
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.stap_fout", "lines": [523]},
+    {"caller": "tests/test_cijferen.py::TestDiagnose.test_staart_fouten", "lines": [121, 122]}
    ]
   }
  ]

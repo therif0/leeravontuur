@@ -1,0 +1,2521 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_oefenscherm.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 785,
+ "source_sha256": "9b4a019b1c7bd18af5dae6a67a015c1bed3181ef2cc8b71ac29ce1a6cc082aa5",
+ "purpose": "Tests for the panel screens (schermen 1.0): every exercise in panels, phase by phase, stored the same as the old screens did.",
+ "details": "Formerly test_beta.py. Many tests play keys on a NepScherm at 80×24 and 120×40 and check that nothing crosses a panel border, that hints and stories are complete, and that stored answers match tests/vast/bewaard_vroeger.json (recorded from the old screens in 0.39.0). Helpers from tests/hulp.py.",
+ "module_docstring": "De nieuwe schermen (schermen 1.0, werk/afgewerkt/schermen.md): de oefeningen in vakken (sinds 0.39.0 altijd). Fase 2: Cijferen (rooster en staartdeling). Fase 3: de vragen met een gewoon antwoordvak (Getallen, Hoofdrekenen, Breuken en proc…",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "os", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 10, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 11, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 12, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["ONDERWERPEN"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["oefenscherm"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/oefenscherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["vraag_gewoon"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/vraag_gewoon.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["vraag_object"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/vraag_object.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.nepscherm",
+   "names": ["NepKlokvenster"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/terminal/nepscherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.oefenaar",
+   "names": ["Oefenaar"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
+   "internal": true
+  },
+  {"module": "hulp", "names": ["vraagbeeld"], "alias": null, "line": 22, "resolves_to": [], "internal": false},
+  {
+   "module": "test_getallen",
+   "names": ["aanduid_vraag"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "F1", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "decimal",
+   "names": ["Decimal"],
+   "alias": null,
+   "line": 334,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["Wijzerklok"],
+   "alias": null,
+   "line": 335,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["klok"],
+   "alias": null,
+   "line": 336,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/klok.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["verhaal"],
+   "alias": null,
+   "line": 535,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/verhaal.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["vraagstukken"],
+   "alias": null,
+   "line": 536,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/vraagstukken.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["vraagstukken"],
+   "alias": null,
+   "line": 548,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/vraagstukken.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde.grootheden",
+   "names": ["klok_cijfers"],
+   "alias": null,
+   "line": 549,
+   "resolves_to": ["leeravontuur/kern/wiskunde/grootheden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["taalvakken", "vraagstukvakken"],
+   "alias": null,
+   "line": 45,
+   "resolves_to": [
+    "leeravontuur/terminal/__init__.py",
+    "leeravontuur/terminal/taalvakken.py",
+    "leeravontuur/terminal/vraagstukvakken.py"
+   ],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen",
+   "names": ["eenheden"],
+   "alias": null,
+   "line": 46,
+   "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/eenheden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": [],
+   "alias": "T",
+   "line": 50,
+   "resolves_to": ["leeravontuur/terminal/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.reeks",
+   "names": ["Hulp"],
+   "alias": null,
+   "line": 94,
+   "resolves_to": ["leeravontuur/kern/reeks.py"],
+   "internal": true
+  },
+  {"module": "curses", "names": [], "alias": null, "line": 104, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.instellingen",
+   "names": ["Instellingen"],
+   "alias": null,
+   "line": 131,
+   "resolves_to": ["leeravontuur/kern/instellingen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["taalvakken", "tekst", "vraagstukvakken"],
+   "alias": null,
+   "line": 148,
+   "resolves_to": [
+    "leeravontuur/terminal/__init__.py",
+    "leeravontuur/terminal/taalvakken.py",
+    "leeravontuur/terminal/tekst.py",
+    "leeravontuur/terminal/vraagstukvakken.py"
+   ],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["leerjaren"],
+   "alias": null,
+   "line": 162,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerjaren.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["taalvakken", "vraagstukvakken"],
+   "alias": null,
+   "line": 163,
+   "resolves_to": [
+    "leeravontuur/terminal/__init__.py",
+    "leeravontuur/terminal/taalvakken.py",
+    "leeravontuur/terminal/vraagstukvakken.py"
+   ],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["reeks"],
+   "alias": null,
+   "line": 282,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/reeks.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen",
+   "names": ["eenheden"],
+   "alias": null,
+   "line": 479,
+   "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/eenheden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.kladblad",
+   "names": ["kort"],
+   "alias": null,
+   "line": 519,
+   "resolves_to": ["leeravontuur/terminal/kladblad.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.instellingen",
+   "names": ["Instellingen"],
+   "alias": null,
+   "line": 524,
+   "resolves_to": ["leeravontuur/kern/instellingen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["reeks"],
+   "alias": null,
+   "line": 629,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/reeks.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["indeling"],
+   "alias": null,
+   "line": 645,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.vraagstukvakken",
+   "names": ["VRAAG_B"],
+   "alias": null,
+   "line": 646,
+   "resolves_to": ["leeravontuur/terminal/vraagstukvakken.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["reeks"],
+   "alias": null,
+   "line": 727,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/reeks.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["indeling"],
+   "alias": null,
+   "line": 740,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
+   "internal": true
+  },
+  {
+   "module": "types",
+   "names": ["SimpleNamespace"],
+   "alias": null,
+   "line": 772,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["indeling"],
+   "alias": null,
+   "line": 773,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["indeling"],
+   "alias": null,
+   "line": 782,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["tests/test_nieuwe_schermen.py"],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["os.path.abspath", "os.path.dirname", "os.path.join", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "TAB",
+   "line": 26,
+   "value_type": "Constant",
+   "value_preview": "9",
+   "explanation": "Key code of Tab."
+  },
+  {"name": "F3", "line": 27, "value_type": "Attribute", "value_preview": "curses.KEY_F3", "explanation": ""},
+  {
+   "name": "VROEGER",
+   "line": 30,
+   "value_type": "Call",
+   "value_preview": "os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vast', 'bew…",
+   "explanation": ""
+  },
+  {
+   "name": "HINT_TE_KRAP",
+   "line": 139,
+   "value_type": "Dict",
+   "value_preview": "{('wiskunde.meetkunde.coordinaten', 'm1'): 'het assenstelsel van 11×1…",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestKeuze",
+   "qualname": "TestKeuze",
+   "lines": [42, 67],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Which questions take which path (one Oefenaar).",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_een_oefenaar",
+     "qualname": "TestKeuze.test_een_oefenaar",
+     "kind": "method",
+     "lines": [43, 52],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "0.40.0: één Oefenaar met de vakken (geen tweede klasse of keuze meer); Eenheden omzetten is er een.",
+     "explanation": "One Oefenaar with panels; Eenheden omzetten is one too.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertTrue", "issubclass", "os.listdir", "os.path.dirname"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_gewone_vraag",
+     "qualname": "TestKeuze.test_gewone_vraag",
+     "kind": "method",
+     "lines": [54, 61],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Fase 3 en 4a: een gewoon antwoordvak, een model, de getallenlijn en het klokje; een invoer-object (rooster, breukbalk, wijzers …) volgt in fase 4b.",
+     "explanation": "Plain field, model, number line and clock take the plain path; objects the object path.",
+     "calls": [
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::gewoon", "lines": [58, 59, 60, 61]},
+      {"target": "tests/test_oefenscherm.py::klokvraag", "lines": [61]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ONDERWERPEN['wiskunde.cijferen.optellen'].maak",
+       "lines": [60],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "ONDERWERPEN['wiskunde.hoofdrekenen.tafels'].maak",
+       "lines": [57],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertTrue", "test_getallen.aanduid_vraag"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vraag_ruim_alleen_een_berekening",
+     "qualname": "TestKeuze.test_vraag_ruim_alleen_een_berekening",
+     "kind": "method",
+     "lines": [63, 67],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Extra spacing only for a calculation.",
+     "calls": [
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::vraag_ruim", "lines": [64, 65, 66, 67]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestScherm",
+   "qualname": "TestScherm",
+   "lines": [70, 135],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Cijferen in panels: grid, long division, spiekbrief.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_staartdeling_in_vakken_en_bewaard",
+     "qualname": "TestScherm.test_staartdeling_in_vakken_en_bewaard",
+     "kind": "method",
+     "lines": [71, 82],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Long division in panels is stored.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [81],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [73],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertTrue", ".ergens", "all", "len", "next", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_geen_klad_bij_cijferen_tab_is_volgende_rij",
+     "qualname": "TestScherm.test_geen_klad_bij_cijferen_tab_is_volgende_rij",
+     "kind": "method",
+     "lines": [84, 91],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De vader 22/11: Cijferen krijgt geen klad-kolom (het rooster is het rekenwerk); Tab houdt in het rooster zijn betekenis (volgende rij).",
+     "explanation": "Cijferen has no scratch column; Tab goes to the next row.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [88],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_spiekbrief_onderaan_op_een_groot_scherm_niet_in_een_examen",
+     "qualname": "TestScherm.test_spiekbrief_onderaan_op_een_groot_scherm_niet_in_een_examen",
+     "kind": "method",
+     "lines": [93, 100],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Spiekbrief at the bottom on a large screen, not in an exam.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [96],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertIn", "next", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_spiekbrief_scrollt",
+     "qualname": "TestScherm.test_spiekbrief_scrollt",
+     "kind": "method",
+     "lines": [102, 111],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Past de spiekbrief niet: PgDn en het scrollwiel tonen de rest.",
+     "explanation": "PgDn and the wheel scroll the spiekbrief.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [106],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertIn", ".assertNotIn", ".assertTrue", "all", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vrij_oefenen_cijferen",
+     "qualname": "TestScherm.test_vrij_oefenen_cijferen",
+     "kind": "method",
+     "lines": [113, 117],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Vrij oefenen heeft geen lijst met resultaten: de regel Reeks mag daar niet op vastlopen.",
+     "explanation": "Free practice without a result list does not break the progress row.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [116],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertTrue", ".ergens", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_spiekbrief_verliest_geen_letters",
+     "qualname": "TestScherm.test_spiekbrief_verliest_geen_letters",
+     "kind": "method",
+     "lines": [119, 126],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een lange regel in de spiekbrief wordt gebroken, nooit afgeknipt (ook met \"▸ \" ervoor).",
+     "explanation": "Long spiekbrief lines wrap, never cut.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [122],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertIn", "hulp.vraagbeeld", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_altijd_de_nieuwe_schermen",
+     "qualname": "TestScherm.test_altijd_de_nieuwe_schermen",
+     "kind": "method",
+     "lines": [128, 135],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Sinds 0.39.0 is er geen schakelaar meer: ook een kind dat de oude schermen had (nieuwe_schermen uit in zijn bewaarde instellingen) oefent in vakken.",
+     "explanation": "Always the panel screens, also for a child who had the old ones.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [135]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "Instellingen(nieuwe_schermen=False).gecontroleerd",
+       "lines": [135],
+       "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [133],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens", ".opslag", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestEenAfbreking",
+   "qualname": "TestEenAfbreking",
+   "lines": [144, 155],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "E1 (0.43.1): elk scherm met vakken breekt een melding, hint en uitleg met dezelfde functies (terminal/tekst.py).",
+   "explanation": "E1: every panel screen wraps with the functions of terminal/tekst.py.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_een_plaats",
+     "qualname": "TestEenAfbreking.test_een_plaats",
+     "kind": "method",
+     "lines": [147, 155],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "No screen wraps text with its own code.",
+     "calls": [
+      {"target": "leeravontuur/terminal/tekst.py::hint_regels", "lines": [155]},
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [154]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIs"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestHeleHint",
+   "qualname": "TestHeleHint",
+   "lines": [158, 192],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "#86: de hint onder (of naast) het object staat er helemaal, voor elke soort vraag van elk onderwerp.",
+   "explanation": "#86: the hint under or next to the object is complete for every question kind.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elke_hint_helemaal_in_beeld",
+     "qualname": "TestHeleHint.test_elke_hint_helemaal_in_beeld",
+     "kind": "method",
+     "lines": [161, 192],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every hint of every topic is fully on screen.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "echt", "lines": [190], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "o.aangeboden",
+       "lines": [173],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.maak",
+       "lines": [177],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [186],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertTrue",
+      ".ergens",
+      ".opslag",
+      ".subTest",
+      "isinstance",
+      "leeravontuur.kern.onderwerp.ONDERWERPEN.items",
+      "random.seed",
+      "range",
+      "set",
+      "str",
+      "test_schermen.naar",
+      "type",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "onthoud",
+     "qualname": "TestHeleHint.test_elke_hint_helemaal_in_beeld.onthoud",
+     "kind": "nested",
+     "lines": [166, 168],
+     "params": [
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
+      {"name": "breed", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Records the hints that were wrapped.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "echt", "lines": [168], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestGewoneVraag",
+   "qualname": "TestGewoneVraag",
+   "lines": [195, 330],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "Fase 3: een vraag met een gewoon antwoordvak in vakken.",
+   "explanation": "Phase 3: plain answer field in panels.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel_vakken",
+     "qualname": "TestGewoneVraag.speel_vakken",
+     "kind": "method",
+     "lines": [198, 199],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vorm", "kind": "positional", "default": "'Enter'", "annotation": null},
+      {"name": "opties", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays keys on a plain question in panels.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [199],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["test_schermen.naar"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_oefenscherm.py::TestGewoneVraag.test_een_model_staat_in_het_vak_vraag",
+       "lines": [295]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestGewoneVraag.test_examen_geen_tips_geen_tweede_kans_niets_verklappen",
+       "lines": [284]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestGewoneVraag.test_geen_klad_kolom_waar_geen_klad_is",
+       "lines": [241]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestGewoneVraag.test_in_vakken_en_bewaard_zoals_altijd",
+       "lines": [203]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestGewoneVraag.test_klad_kolom_en_na_een_fout_jouw_klad_en_zo_kan_het",
+       "lines": [227]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestGewoneVraag.test_past_op_elke_grootte_in_elk_domein",
+       "lines": [321]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestGewoneVraag.test_rustig_f3_alleen_vraag_en_klad_en_onthouden",
+       "lines": [262, 273]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestGewoneVraag.test_tips_in_het_vak_tip_dan_de_spiekbrief",
+       "lines": [250, 258]
+      },
+      {"caller": "tests/test_oefenscherm.py::TestGewoneVraag.test_tweede_kans", "lines": [219]},
+      {"caller": "tests/test_oefenscherm.py::TestGewoneVraag.test_vrij_oefenen", "lines": [277]}
+     ]
+    },
+    {
+     "name": "test_in_vakken_en_bewaard_zoals_altijd",
+     "qualname": "TestGewoneVraag.test_in_vakken_en_bewaard_zoals_altijd",
+     "kind": "method",
+     "lines": [201, 215],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plain questions in panels store as always.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestGewoneVraag.speel_vakken", "lines": [203]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [212],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertTrue", ".ergens", "all", "hulp.vraagbeeld", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_tweede_kans",
+     "qualname": "TestGewoneVraag.test_tweede_kans",
+     "kind": "method",
+     "lines": [217, 224],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Fout = één tweede kans: de vraag blijft open, en pas het tweede antwoord wordt bewaard (met het eerste).",
+     "explanation": "A wrong answer gets one second chance; only the second is stored.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestGewoneVraag.speel_vakken", "lines": [219]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [221],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "json.loads", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_klad_kolom_en_na_een_fout_jouw_klad_en_zo_kan_het",
+     "qualname": "TestGewoneVraag.test_klad_kolom_en_na_een_fout_jouw_klad_en_zo_kan_het",
+     "kind": "method",
+     "lines": [226, 238],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Scratch column, and after a mistake 'Jouw klad' and 'Zo kan het'.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestGewoneVraag.speel_vakken", "lines": [227]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [237],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertTrue", ".ergens", "json.loads", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_geen_klad_kolom_waar_geen_klad_is",
+     "qualname": "TestGewoneVraag.test_geen_klad_kolom_waar_geen_klad_is",
+     "kind": "method",
+     "lines": [240, 244],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "No scratch column where there is no scratch pad.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestGewoneVraag.speel_vakken", "lines": [241]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_tips_in_het_vak_tip_dan_de_spiekbrief",
+     "qualname": "TestGewoneVraag.test_tips_in_het_vak_tip_dan_de_spiekbrief",
+     "kind": "method",
+     "lines": [246, 259],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "F1 = tip 1 van n (met ●○ in de rand), … dan de spiekbrief: open waar er plaats is, anders over het hele scherm (zoals altijd).",
+     "explanation": "F1 gives tip 1 of n in the Tip panel, then the spiekbrief.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestGewoneVraag.speel_vakken", "lines": [250, 258]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [256],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "o.tips",
+       "lines": [256],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.tips",
+        "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.tips"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertGreater", ".assertTrue", ".ergens", "len", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_rustig_f3_alleen_vraag_en_klad_en_onthouden",
+     "qualname": "TestGewoneVraag.test_rustig_f3_alleen_vraag_en_klad_en_onthouden",
+     "kind": "method",
+     "lines": [261, 274],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "F3 calm mode shows only Vraag and scratch and is remembered.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestGewoneVraag.speel_vakken", "lines": [262, 273]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.instellingen_van",
+       "lines": [272],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertIn", ".assertNotIn", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vrij_oefenen",
+     "qualname": "TestGewoneVraag.test_vrij_oefenen",
+     "kind": "method",
+     "lines": [276, 279],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Free practice works in panels.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestGewoneVraag.speel_vakken", "lines": [277]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [279],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_examen_geen_tips_geen_tweede_kans_niets_verklappen",
+     "qualname": "TestGewoneVraag.test_examen_geen_tips_geen_tweede_kans_niets_verklappen",
+     "kind": "method",
+     "lines": [281, 292],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Exam: no tips, no second chance, nothing revealed.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestGewoneVraag.speel_vakken", "lines": [284]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [292],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertFalse",
+      ".assertNotIn",
+      ".assertTrue",
+      ".ergens",
+      "hulp.vraagbeeld",
+      "len",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_model_staat_in_het_vak_vraag",
+     "qualname": "TestGewoneVraag.test_een_model_staat_in_het_vak_vraag",
+     "kind": "method",
+     "lines": [294, 301],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A model is drawn in Vraag.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestGewoneVraag.speel_vakken", "lines": [295]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertTrue", "any", "enumerate", "hulp.vraagbeeld", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_past_op_elke_grootte_in_elk_domein",
+     "qualname": "TestGewoneVraag.test_past_op_elke_grootte_in_elk_domein",
+     "kind": "method",
+     "lines": [303, 330],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Elk onderwerp met gewone vragen: de vraag staat in het vak Vraag en niets valt buiten het scherm.",
+     "explanation": "Every topic fits at every size.",
+     "calls": [
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::gewoon", "lines": [308]},
+      {"target": "tests/test_oefenscherm.py::TestGewoneVraag.speel_vakken", "lines": [321]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ONDERWERPEN[oid].maak",
+       "lines": [308],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIn",
+      ".assertLessEqual",
+      ".assertNotIn",
+      ".assertTrue",
+      ".subTest",
+      "all",
+      "any",
+      "enumerate",
+      "len",
+      "next",
+      "range",
+      "sorted",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kies",
+     "qualname": "TestGewoneVraag.test_past_op_elke_grootte_in_elk_domein.kies",
+     "kind": "nested",
+     "lines": [315, 319],
+     "params": [
+      {"name": "zelf", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "t", "kind": "positional", "default": null, "annotation": null},
+      {"name": "bezig", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Wraps kies_indeling to record the chosen layout.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "echt", "lines": [316], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestModellen",
+   "qualname": "TestModellen",
+   "lines": [357, 468],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "Fase 4a: een model, de getallenlijn (aanduiden, met zoom) en het digitale klokje in het vak Vraag.",
+   "explanation": "Phase 4a: model, number line with zoom and digital clock in Vraag.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel_vast",
+     "qualname": "TestModellen.speel_vast",
+     "kind": "method",
+     "lines": [360, 364],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "oid", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vragen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "opties", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Speelt een reeks met vaste vragen (de reeks is zo lang als de lijst).",
+     "explanation": "Plays a series with fixed questions.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [364],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["test_schermen.naar", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_oefenscherm.py::TestModellen.test_aanduiden_klik_tweede_kans_en_het_wiel",
+       "lines": [380]
+      },
+      {"caller": "tests/test_oefenscherm.py::TestModellen.test_aanduiden_met_inzoomen", "lines": [368]},
+      {
+       "caller": "tests/test_oefenscherm.py::TestModellen.test_bewaard_zoals_op_het_gewone_scherm",
+       "lines": [435]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestModellen.test_digitaal_klokje_in_het_vak_vraag",
+       "lines": [393]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestModellen.test_een_breed_model_het_maatje_wijkt_en_het_klad_onder_de_vraag",
+       "lines": [462]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestModellen.test_invoer_objecten_in_het_vak_vraag",
+       "lines": [444, 451, 455]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestModellen.test_klokje_naast_de_wijzerklok_en_het_klokvenster",
+       "lines": [402, 407]
+      }
+     ]
+    },
+    {
+     "name": "test_aanduiden_met_inzoomen",
+     "qualname": "TestModellen.test_aanduiden_met_inzoomen",
+     "kind": "method",
+     "lines": [366, 376],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Marking on the number line with zoom.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestModellen.speel_vast", "lines": [368]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [374],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertTrue", ".ergens", "hulp.vraagbeeld", "test_getallen.aanduid_vraag"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_aanduiden_klik_tweede_kans_en_het_wiel",
+     "qualname": "TestModellen.test_aanduiden_klik_tweede_kans_en_het_wiel",
+     "kind": "method",
+     "lines": [378, 388],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een klik op een streepje; fout = een tweede kans (de pijl blijft staan); het wiel zoomt.",
+     "explanation": "A click on a tick, a second chance and the wheel zoom.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestModellen.speel_vast", "lines": [380]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [384],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIn",
+      ".assertTrue",
+      ".ergens",
+      "json.loads",
+      "next",
+      "test_getallen.aanduid_vraag"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_digitaal_klokje_in_het_vak_vraag",
+     "qualname": "TestModellen.test_digitaal_klokje_in_het_vak_vraag",
+     "kind": "method",
+     "lines": [390, 398],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The digital clock in Vraag.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestModellen.speel_vast", "lines": [393]},
+      {"target": "tests/test_oefenscherm.py::klokvraag", "lines": [391]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [396],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertIsNone", ".assertTrue", "hulp.vraagbeeld"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_klokje_naast_de_wijzerklok_en_het_klokvenster",
+     "qualname": "TestModellen.test_klokje_naast_de_wijzerklok_en_het_klokvenster",
+     "kind": "method",
+     "lines": [400, 411],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The digital clock next to the analogue clock and the clock window.",
+     "calls": [
+      {"target": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [406]},
+      {"target": "tests/test_oefenscherm.py::TestModellen.speel_vast", "lines": [402, 407]},
+      {"target": "tests/test_oefenscherm.py::klokvraag", "lines": [401]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn", ".assertTrue", "any", "hulp.vraagbeeld", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_bewaard_zoals_op_het_gewone_scherm",
+     "qualname": "TestModellen.test_bewaard_zoals_op_het_gewone_scherm",
+     "kind": "method",
+     "lines": [413, 438],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Dezelfde vragen en toetsen: dezelfde bewaarde antwoorden als vroeger op de oude schermen.",
+     "explanation": "Same questions and keys store the same answers as the old screens.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestModellen.speel_vast", "lines": [435]},
+      {"target": "tests/test_oefenscherm.py::eerste", "lines": [417, 420, 422, 424, 426]},
+      {"target": "tests/test_oefenscherm.py::klokvraag", "lines": [419, 428]},
+      {"target": "tests/test_oefenscherm.py::zoals_vroeger", "lines": [438]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [436],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertTrue", ".setUp", ".subTest", ".tearDown", "enumerate", "test_getallen.aanduid_vraag"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_invoer_objecten_in_het_vak_vraag",
+     "qualname": "TestModellen.test_invoer_objecten_in_het_vak_vraag",
+     "kind": "method",
+     "lines": [440, 458],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Fase 4b: het honderdveld, de breukbalk, de schatkaart en de wijzers in het vak Vraag; fout = een tweede kans met een hulpje; de wijzers in het klokvenster: de kolom van het maatje blijft vrij.",
+     "explanation": "Hundred square, fraction bar, treasure map and clock hands in Vraag with a second chance.",
+     "calls": [
+      {"target": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [450]},
+      {"target": "tests/test_oefenscherm.py::TestModellen.speel_vast", "lines": [444, 451, 455]},
+      {"target": "tests/test_oefenscherm.py::eerste", "lines": [443]},
+      {"target": "tests/test_oefenscherm.py::klokvraag", "lines": [451, 455]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [449],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIn",
+      ".assertLess",
+      ".assertNotIn",
+      ".assertTrue",
+      ".ergens",
+      "enumerate",
+      "hulp.vraagbeeld",
+      "next"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_breed_model_het_maatje_wijkt_en_het_klad_onder_de_vraag",
+     "qualname": "TestModellen.test_een_breed_model_het_maatje_wijkt_en_het_klad_onder_de_vraag",
+     "kind": "method",
+     "lines": [460, 468],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A wide model pushes the buddy away and the scratch pad under the question.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestModellen.speel_vast", "lines": [462]},
+      {"target": "tests/test_oefenscherm.py::eerste", "lines": [461]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertGreater", ".assertIn", ".assertTrue", "all", "enumerate", "hulp.vraagbeeld", "len", "next"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestEenheden",
+   "qualname": "TestEenheden",
+   "lines": [471, 514],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "Fase 4b: Eenheden omzetten (het antwoordvak en de eenhedentabel) in het vak Vraag.",
+   "explanation": "Phase 4b: Eenheden omzetten in Vraag.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel_maat",
+     "qualname": "TestEenheden.speel_maat",
+     "kind": "method",
+     "lines": [474, 476],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "menu", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "seed", "kind": "positional", "default": "3", "annotation": null},
+      {"name": "opties", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays Eenheden omzetten.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [476],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["random.seed", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_oefenscherm.py::TestEenheden.test_de_tabel_past_op_80x24", "lines": [502]},
+      {
+       "caller": "tests/test_oefenscherm.py::TestEenheden.test_in_vakken_en_bewaard_zoals_op_het_gewone_scherm",
+       "lines": [491]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestEenheden.test_typrichting_in_de_rand_klikbaar",
+       "lines": [512]
+      }
+     ]
+    },
+    {
+     "name": "test_keuze",
+     "qualname": "TestEenheden.test_keuze",
+     "kind": "method",
+     "lines": [478, 480],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Eenheden omzetten takes its own path.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", "issubclass"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_in_vakken_en_bewaard_zoals_op_het_gewone_scherm",
+     "qualname": "TestEenheden.test_in_vakken_en_bewaard_zoals_op_het_gewone_scherm",
+     "kind": "method",
+     "lines": [482, 495],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Stored as on the old screen.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestEenheden.speel_maat", "lines": [491]},
+      {"target": "tests/test_oefenscherm.py::zoals_vroeger", "lines": [495]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [492],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertTrue", ".ergens", ".setUp", ".subTest", ".tearDown"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_tabel_past_op_80x24",
+     "qualname": "TestEenheden.test_de_tabel_past_op_80x24",
+     "kind": "method",
+     "lines": [497, 509],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Elke tabel (ook die van oppervlakte met de kopregel ha a ca) en de hele uitleg na een fout: binnen 80×24, niets afgekapt (…); een smalle tabel laat het maatje staan.",
+     "explanation": "Every table and the whole explanation fit 80×24.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestEenheden.speel_maat", "lines": [502]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertIn", ".assertTrue", ".subTest", "all", "any", "len", "next", "reversed"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_typrichting_in_de_rand_klikbaar",
+     "qualname": "TestEenheden.test_typrichting_in_de_rand_klikbaar",
+     "kind": "method",
+     "lines": [511, 514],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The typing direction in the border is clickable.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestEenheden.speel_maat", "lines": [512]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestKladblad",
+   "qualname": "TestKladblad",
+   "lines": [517, 526],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The scratch pad in a narrow column.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_een_lange_regel_eindigt_op_puntjes",
+     "qualname": "TestKladblad.test_een_lange_regel_eindigt_op_puntjes",
+     "kind": "method",
+     "lines": [518, 521],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A long scratch line ends in …",
+     "calls": [
+      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [520, 521]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_rustig_is_een_gewone_instelling",
+     "qualname": "TestKladblad.test_rustig_is_een_gewone_instelling",
+     "kind": "method",
+     "lines": [523, 526],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Calm mode is an ordinary setting.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [525, 526]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "Instellingen(rustig='ja').gecontroleerd",
+       "lines": [526],
+       "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertFalse"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestVraagstuk",
+   "qualname": "TestVraagstuk",
+   "lines": [560, 677],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "Fase 5a: Oplossen in vakken (terminal/vraagstukvakken.py): Vraag, Klad, Tip, Spiekbrief, Maatje en Stappen.",
+   "explanation": "Phase 5a: Oplossen in panels.",
+   "attributes": [
+    {"name": "OID", "line": 563, "scope": "class", "value_preview": "'wiskunde.vraagstukken.oplossen'"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel_vs",
+     "qualname": "TestVraagstuk.speel_vs",
+     "kind": "method",
+     "lines": [565, 568],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vragen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vorm", "kind": "positional", "default": "'Enter'", "annotation": null},
+      {"name": "opties", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays word problems in panels.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [568],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["test_schermen.naar", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_bewaard_zoals_op_het_gewone_scherm",
+       "lines": [585]
+      },
+      {"caller": "tests/test_oefenscherm.py::TestVraagstuk.test_breed_scherm_een_klad_kolom", "lines": [615]},
+      {"caller": "tests/test_oefenscherm.py::TestVraagstuk.test_examen_niets_verklappen", "lines": [632]},
+      {
+       "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_na_een_fout_jouw_klad_zo_kan_het_en_de_uitleg",
+       "lines": [607]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_past_op_elke_grootte_in_elk_leerjaar",
+       "lines": [660]
+      },
+      {"caller": "tests/test_oefenscherm.py::TestVraagstuk.test_vakken_stappen_en_klikken", "lines": [593]},
+      {
+       "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_zonder_maatje_stappen_in_de_hele_kolom",
+       "lines": [623]
+      }
+     ]
+    },
+    {
+     "name": "test_keuze",
+     "qualname": "TestVraagstuk.test_keuze",
+     "kind": "method",
+     "lines": [570, 572],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Word problems take the word-problem path.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [572],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_bewaard_zoals_op_het_gewone_scherm",
+     "qualname": "TestVraagstuk.test_bewaard_zoals_op_het_gewone_scherm",
+     "kind": "method",
+     "lines": [574, 589],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Dezelfde toetsen (met dezelfde betekenis op beide schermen: Enter, getallen, een lege kladregel, F1) geven dezelfde bewaarde antwoorden: juist, fout met een tweede kans, meteen antwoorden.",
+     "explanation": "Same keys store the same answers as the old screens.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestVraagstuk.speel_vs", "lines": [585]},
+      {"target": "tests/test_oefenscherm.py::fout_getal", "lines": [580, 582]},
+      {"target": "tests/test_oefenscherm.py::vraagstukken", "lines": [578]},
+      {"target": "tests/test_oefenscherm.py::zoals_vroeger", "lines": [589]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [586],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "getattr", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vakken_stappen_en_klikken",
+     "qualname": "TestVraagstuk.test_vakken_stappen_en_klikken",
+     "kind": "method",
+     "lines": [591, 602],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Panels, steps and clicking.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestVraagstuk.speel_vs", "lines": [593]},
+      {"target": "tests/test_oefenscherm.py::vraagstukken", "lines": [592]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", "next", "reversed"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_na_een_fout_jouw_klad_zo_kan_het_en_de_uitleg",
+     "qualname": "TestVraagstuk.test_na_een_fout_jouw_klad_zo_kan_het_en_de_uitleg",
+     "kind": "method",
+     "lines": [604, 611],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "After a mistake: 'Jouw klad', 'Zo kan het' and the explanation.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestVraagstuk.speel_vs", "lines": [607]},
+      {"target": "tests/test_oefenscherm.py::fout_getal", "lines": [606]},
+      {"target": "tests/test_oefenscherm.py::vraagstukken", "lines": [605]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_breed_scherm_een_klad_kolom",
+     "qualname": "TestVraagstuk.test_breed_scherm_een_klad_kolom",
+     "kind": "method",
+     "lines": [613, 619],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A wide screen gets a scratch column.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestVraagstuk.speel_vs", "lines": [615]},
+      {"target": "tests/test_oefenscherm.py::vraagstukken", "lines": [614]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertTrue", "any", "next", "reversed"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_zonder_maatje_stappen_in_de_hele_kolom",
+     "qualname": "TestVraagstuk.test_zonder_maatje_stappen_in_de_hele_kolom",
+     "kind": "method",
+     "lines": [621, 626],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Without the buddy the steps take the whole column.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestVraagstuk.speel_vs", "lines": [623]},
+      {"target": "tests/test_oefenscherm.py::vraagstukken", "lines": [622]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn", ".opslag", "next", "reversed"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_examen_niets_verklappen",
+     "qualname": "TestVraagstuk.test_examen_niets_verklappen",
+     "kind": "method",
+     "lines": [628, 639],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Exam: nothing revealed.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestVraagstuk.speel_vs", "lines": [632]},
+      {"target": "tests/test_oefenscherm.py::fout_getal", "lines": [632]},
+      {"target": "tests/test_oefenscherm.py::vraagstukken", "lines": [630]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [639],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertNotIn", "len", "next", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_past_op_elke_grootte_in_elk_leerjaar",
+     "qualname": "TestVraagstuk.test_past_op_elke_grootte_in_elk_leerjaar",
+     "kind": "method",
+     "lines": [641, 677],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Elk vraagstuk (elke structuur, het langste verhaal van 3) in elk leerjaar, in elke stap en na het nakijken: geen tekst over een rand van een vak (de randen van Vraag, het klad en de rechterkolom blijven heel), het hele verhaal staat er (to…",
+     "explanation": "Every structure in every school year fits at every size and step.",
+     "calls": [
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [662]},
+      {"target": "tests/test_oefenscherm.py::TestVraagstuk.speel_vs", "lines": [660]},
+      {"target": "tests/test_oefenscherm.py::fout_getal", "lines": [653]},
+      {"target": "tests/test_oefenscherm.py::vraagstukken", "lines": [650]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [661],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertGreater",
+      ".assertIn",
+      ".assertNotIn",
+      ".setUp",
+      ".subTest",
+      ".tearDown",
+      "enumerate",
+      "len",
+      "next",
+      "range",
+      "set"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestSpeurneusSchatten",
+   "qualname": "TestSpeurneusSchatten",
+   "lines": [680, 764],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "Fase 5b: de Speurneus (met Stappen: Welke regel? Waarom fout?) en Schatten en controleren (zonder Stappen) in vakken: het verhaal en de keuzes in Vraag, de tip in Tip, de spiekbrief, het maatje.",
+   "explanation": "Phase 5b: Speurneus and Schatten en controleren in panels.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "vragen",
+     "qualname": "TestSpeurneusSchatten.vragen",
+     "kind": "method",
+     "lines": [684, 686],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "oid", "kind": "positional", "default": null, "annotation": null},
+      {"name": "jaar", "kind": "positional", "default": null, "annotation": null},
+      {"name": "n", "kind": "positional", "default": "6", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Questions of a topic and school year.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [686],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["random.Random", "range"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [689]}
+     ]
+    },
+    {
+     "name": "speel_vast",
+     "qualname": "TestSpeurneusSchatten.speel_vast",
+     "kind": "method",
+     "lines": [688, 692],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "oid", "kind": "positional", "default": null, "annotation": null},
+      {"name": "jaar", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "n", "kind": "positional", "default": "6", "annotation": null},
+      {"name": "opties", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays fixed questions.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.vragen", "lines": [689]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [691],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["test_schermen.naar", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.test_bewaard_zoals_op_het_gewone_scherm",
+       "lines": [703]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.test_examen_niets_verklappen",
+       "lines": [730]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.test_past_op_elke_grootte_in_elk_leerjaar",
+       "lines": [750]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.test_schatten_zonder_stappen_de_tip_in_tip",
+       "lines": [719]
+      },
+      {
+       "caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.test_speurneus_stappen_en_klikken",
+       "lines": [710, 715]
+      }
+     ]
+    },
+    {
+     "name": "test_bewaard_zoals_op_het_gewone_scherm",
+     "qualname": "TestSpeurneusSchatten.test_bewaard_zoals_op_het_gewone_scherm",
+     "kind": "method",
+     "lines": [694, 707],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Stored as on the old screens.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [703]},
+      {"target": "tests/test_oefenscherm.py::zoals_vroeger", "lines": [707]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [704],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertGreaterEqual", ".assertTrue", ".ergens", ".setUp", ".subTest", ".tearDown", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_speurneus_stappen_en_klikken",
+     "qualname": "TestSpeurneusSchatten.test_speurneus_stappen_en_klikken",
+     "kind": "method",
+     "lines": [709, 716],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Speurneus steps and clicking.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [710, 715]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", "next", "reversed"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_schatten_zonder_stappen_de_tip_in_tip",
+     "qualname": "TestSpeurneusSchatten.test_schatten_zonder_stappen_de_tip_in_tip",
+     "kind": "method",
+     "lines": [718, 724],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Schatten without steps, the tip in Tip.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [719]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn", "next", "reversed"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_examen_niets_verklappen",
+     "qualname": "TestSpeurneusSchatten.test_examen_niets_verklappen",
+     "kind": "method",
+     "lines": [726, 735],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Exam: nothing revealed.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [730]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn", ".subTest", "next", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_past_op_elke_grootte_in_elk_leerjaar",
+     "qualname": "TestSpeurneusSchatten.test_past_op_elke_grootte_in_elk_leerjaar",
+     "kind": "method",
+     "lines": [737, 764],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Elke Speurneus en elke keuzevraag (12 per leerjaar): geen tekst over een rand, het hele verhaal staat er en Tip heeft minstens één rij; ook als de redenen er staan en na het nakijken.",
+     "explanation": "Every Speurneus and choice question fits; the whole story is shown.",
+     "calls": [
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [752]},
+      {"target": "tests/test_oefenscherm.py::TestSpeurneusSchatten.speel_vast", "lines": [750]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [751],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertGreater",
+      ".assertIn",
+      ".assertNotIn",
+      ".setUp",
+      ".subTest",
+      ".tearDown",
+      "enumerate",
+      "len",
+      "next",
+      "range",
+      "set"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestMaatjeBallon",
+   "qualname": "TestMaatjeBallon",
+   "lines": [767, 785],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "De ballon van het maatje staat er heel of niet: nooit afgebroken midden in een zin (een kort vak boven Stappen).",
+   "explanation": "The buddy's balloon is whole or absent, never cut mid-sentence.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "ballon",
+     "qualname": "TestMaatjeBallon.ballon",
+     "kind": "method",
+     "lines": [771, 779],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "h", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Draws the buddy with a balloon at a height.",
+     "calls": [
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [778]},
+      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje", "lines": [778]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["types.SimpleNamespace", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_oefenscherm.py::TestMaatjeBallon.test_heel_of_niet", "lines": [783, 784, 785]}
+     ]
+    },
+    {
+     "name": "test_heel_of_niet",
+     "qualname": "TestMaatjeBallon.test_heel_of_niet",
+     "kind": "method",
+     "lines": [781, 785],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The balloon is whole or absent.",
+     "calls": [
+      {"target": "tests/test_oefenscherm.py::TestMaatjeBallon.ballon", "lines": [783, 784, 785]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "zoals_vroeger",
+   "qualname": "zoals_vroeger",
+   "kind": "function",
+   "lines": [33, 39],
+   "params": [
+    {"name": "test", "kind": "positional", "default": null, "annotation": null},
+    {"name": "sleutel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "bewaard", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De nieuwe schermen bewaren hetzelfde als de oude schermen vroeger: wat die bewaarden, is vastgelegd in 0.39.0, toen ze er nog waren (tests/vast/bewaard_vroeger.json, per test en geval). Zo blijft dat bewaakt zonder de oude code.",
+   "explanation": "Asserts that the stored answers equal those recorded from the old screens.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".assertEqual", "json.dumps", "json.load", "json.loads", "open"],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_oefenscherm.py::TestEenheden.test_in_vakken_en_bewaard_zoals_op_het_gewone_scherm",
+     "lines": [495]
+    },
+    {
+     "caller": "tests/test_oefenscherm.py::TestModellen.test_bewaard_zoals_op_het_gewone_scherm",
+     "lines": [438]
+    },
+    {
+     "caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.test_bewaard_zoals_op_het_gewone_scherm",
+     "lines": [707]
+    },
+    {
+     "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_bewaard_zoals_op_het_gewone_scherm",
+     "lines": [589]
+    }
+   ]
+  },
+  {
+   "name": "klokvraag",
+   "qualname": "klokvraag",
+   "kind": "function",
+   "lines": [333, 343],
+   "params": [
+    {"name": "soort", "kind": "positional", "default": null, "annotation": null},
+    {"name": "t", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Makes a clock question of a kind.",
+   "calls": [
+    {"target": "leeravontuur/kern/modellen.py::Wijzerklok", "lines": [342]},
+    {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [340]}
+   ],
+   "unresolved_calls": [
+    {"expr": "K.KLOK.maak_met", "lines": [337], "candidates": [], "candidates_count": 39},
+    {
+     "expr": "K.KLOK.parameters",
+     "lines": [337],
+     "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["decimal.Decimal", "isinstance", "random.Random"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_oefenscherm.py::TestKeuze.test_gewone_vraag", "lines": [61]},
+    {
+     "caller": "tests/test_oefenscherm.py::TestModellen.test_bewaard_zoals_op_het_gewone_scherm",
+     "lines": [419, 428]
+    },
+    {
+     "caller": "tests/test_oefenscherm.py::TestModellen.test_digitaal_klokje_in_het_vak_vraag",
+     "lines": [391]
+    },
+    {
+     "caller": "tests/test_oefenscherm.py::TestModellen.test_invoer_objecten_in_het_vak_vraag",
+     "lines": [451, 455]
+    },
+    {
+     "caller": "tests/test_oefenscherm.py::TestModellen.test_klokje_naast_de_wijzerklok_en_het_klokvenster",
+     "lines": [401]
+    }
+   ]
+  },
+  {
+   "name": "eerste",
+   "qualname": "eerste",
+   "kind": "function",
+   "lines": [346, 354],
+   "params": [
+    {"name": "oid", "kind": "positional", "default": null, "annotation": null},
+    {"name": "past", "kind": "positional", "default": null, "annotation": null},
+    {"name": "jaar", "kind": "positional", "default": "'5'", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De eerste vraag van een onderwerp (vaste seed) waarvoor past(v).",
+   "explanation": "The first question of a topic (fixed seed) that satisfies a condition.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "o.maak",
+     "lines": [351],
+     "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.maak", "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"],
+     "candidates_count": 2
+    },
+    {"expr": "past", "lines": [352], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": ["AssertionError", "random.seed", "range"],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_oefenscherm.py::TestModellen.test_bewaard_zoals_op_het_gewone_scherm",
+     "lines": [417, 420, 422, 424, 426]
+    },
+    {
+     "caller": "tests/test_oefenscherm.py::TestModellen.test_een_breed_model_het_maatje_wijkt_en_het_klad_onder_de_vraag",
+     "lines": [461]
+    },
+    {
+     "caller": "tests/test_oefenscherm.py::TestModellen.test_invoer_objecten_in_het_vak_vraag",
+     "lines": [443]
+    }
+   ]
+  },
+  {
+   "name": "vraagstukken",
+   "qualname": "vraagstukken",
+   "kind": "function",
+   "lines": [533, 543],
+   "params": [
+    {"name": "jaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "zaden", "kind": "positional", "default": "(0,)", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een vraagstuk van elke structuur van een leerjaar (en per structuur het met het langste verhaal).",
+   "explanation": "One word problem of every structure in a school year (the longest story per structure).",
+   "calls": [
+    {"target": "leeravontuur/kern/verhaal.py::regels", "lines": [542]}
+   ],
+   "unresolved_calls": [
+    {"expr": "o.maak_met", "lines": [541], "candidates": [], "candidates_count": 39},
+    {
+     "expr": "o.parameters",
+     "lines": [539, 541],
+     "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["len", "map", "max", "random.Random"],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_bewaard_zoals_op_het_gewone_scherm",
+     "lines": [578]
+    },
+    {"caller": "tests/test_oefenscherm.py::TestVraagstuk.test_breed_scherm_een_klad_kolom", "lines": [614]},
+    {"caller": "tests/test_oefenscherm.py::TestVraagstuk.test_examen_niets_verklappen", "lines": [630]},
+    {
+     "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_na_een_fout_jouw_klad_zo_kan_het_en_de_uitleg",
+     "lines": [605]
+    },
+    {
+     "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_past_op_elke_grootte_in_elk_leerjaar",
+     "lines": [650]
+    },
+    {"caller": "tests/test_oefenscherm.py::TestVraagstuk.test_vakken_stappen_en_klikken", "lines": [592]},
+    {
+     "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_zonder_maatje_stappen_in_de_hele_kolom",
+     "lines": [622]
+    }
+   ]
+  },
+  {
+   "name": "fout_getal",
+   "qualname": "fout_getal",
+   "kind": "function",
+   "lines": [546, 557],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een fout antwoord dat het programma kan lezen (ook een tijdstip of een duur).",
+   "explanation": "A wrong answer the program can read.",
+   "calls": [
+    {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_cijfers", "lines": [552]}
+   ],
+   "unresolved_calls": [
+    {"expr": "o.lees_vraag", "lines": [554], "candidates": [], "candidates_count": 11},
+    {
+     "expr": "o.nakijken",
+     "lines": [555],
+     "candidates": [
+      "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
+      "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
+      "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.nakijken",
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.nakijken",
+      "leeravontuur/kern/wiskunde/klok.py::Klok.nakijken"
+     ],
+     "candidates_count": 5
+    }
+   ],
+   "external_calls": ["AssertionError", "getattr"],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_bewaard_zoals_op_het_gewone_scherm",
+     "lines": [580, 582]
+    },
+    {"caller": "tests/test_oefenscherm.py::TestVraagstuk.test_examen_niets_verklappen", "lines": [632]},
+    {
+     "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_na_een_fout_jouw_klad_zo_kan_het_en_de_uitleg",
+     "lines": [606]
+    },
+    {
+     "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_past_op_elke_grootte_in_elk_leerjaar",
+     "lines": [653]
+    }
+   ]
+  }
+ ]
+}

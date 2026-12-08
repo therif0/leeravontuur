@@ -1,0 +1,806 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_taalvakken.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 293,
+ "source_sha256": "dbbfa6c3c807cabfa5e9a1e4a2aef088e693f35c5cb0f80f810bca14fd87cf46",
+ "purpose": "Tests for Taal in panels: Zinsdelen (6a) and Werkwoordspelling (6b).",
+ "details": "Formerly test_beta_taal.py. Plays keys on a NepScherm, checks panels, steps, tips and the spiekbrief per step, and that stored answers match those of the old screens.",
+ "module_docstring": "Schermen 1.0, fase 6: Taal in vakken (terminal/taalvakken.py; sinds 0.39.0 altijd). 6a = Zinsdelen, 6b = Werkwoordspelling. Vraag (de opdracht, het werk, de melding, de hint; Tab in de rand), Tip, de leerstof, het maatje en Stappen. Zie oo…",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["werkwoorden"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/werkwoorden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.curriculum.taal",
+   "names": ["WERKWOORDSPELLING", "ZINSONTLEDING"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/terminal/curriculum/taal.py"],
+   "internal": true
+  },
+  {"module": "hulp", "names": ["laatste"], "alias": null, "line": 13, "resolves_to": [], "internal": false},
+  {
+   "module": "test_oefenscherm",
+   "names": ["zoals_vroeger"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "F1", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_taal_scherm",
+   "names": ["EMMA", "GROOT", "GROOT_JUIST", "JUF", "OMA", "OMA_JUIST", "ONDERWERP", "vaste_zin"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_taal_werkwoorden",
+   "names": [],
+   "alias": "TW",
+   "line": 17,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_taal_werkwoorden",
+   "names": ["FIETS", "FIETS_JUIST", "GEFIETST", "LIEP", "NU", "ONDERWERPEN", "WORD"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["reeks"],
+   "alias": null,
+   "line": 104,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/reeks.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["indeling"],
+   "alias": null,
+   "line": 127,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["reeks"],
+   "alias": null,
+   "line": 242,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/reeks.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["indeling"],
+   "alias": null,
+   "line": 267,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "L",
+   "line": 20,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_LEFT, curses.KEY_RIGHT)",
+   "explanation": ""
+  },
+  {
+   "name": "R",
+   "line": 20,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_LEFT, curses.KEY_RIGHT)",
+   "explanation": ""
+  },
+  {"name": "SP", "line": 21, "value_type": "Tuple", "value_preview": "(' ', '\\t')", "explanation": ""},
+  {
+   "name": "TAB",
+   "line": 21,
+   "value_type": "Tuple",
+   "value_preview": "(' ', '\\t')",
+   "explanation": "Key code of Tab."
+  },
+  {"name": "BS", "line": 154, "value_type": "Constant", "value_preview": "'\\x08'", "explanation": ""}
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestZinsdelenInVakken",
+   "qualname": "TestZinsdelenInVakken",
+   "lines": [24, 150],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "6a: Zinsdelen in panels.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel_zin",
+     "qualname": "TestZinsdelenInVakken.speel_zin",
+     "kind": "method",
+     "lines": [26, 28],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "haakjes", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "niveau", "kind": "positional", "default": "OK", "annotation": null},
+      {"name": "opties", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays a sentence with given keys and level.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [28],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["test_schermen.naar", "test_taal_scherm.vaste_zin"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_taalvakken.py::TestZinsdelenInVakken.test_bewaard_zoals_op_het_gewone_scherm",
+       "lines": [42]
+      },
+      {
+       "caller": "tests/test_taalvakken.py::TestZinsdelenInVakken.test_een_lange_zin_breekt_af",
+       "lines": [117]
+      },
+      {
+       "caller": "tests/test_taalvakken.py::TestZinsdelenInVakken.test_examen_niets_verklappen",
+       "lines": [106]
+      },
+      {
+       "caller": "tests/test_taalvakken.py::TestZinsdelenInVakken.test_makkelijk_eerst_verdelen",
+       "lines": [86]
+      },
+      {
+       "caller": "tests/test_taalvakken.py::TestZinsdelenInVakken.test_na_het_nakijken_de_ontleding_en_de_uitleg",
+       "lines": [74, 80]
+      },
+      {
+       "caller": "tests/test_taalvakken.py::TestZinsdelenInVakken.test_tab_in_de_rand_klikbaar",
+       "lines": [60]
+      },
+      {
+       "caller": "tests/test_taalvakken.py::TestZinsdelenInVakken.test_tips_in_het_vak_tip_dan_de_spiekbrief",
+       "lines": [66]
+      },
+      {
+       "caller": "tests/test_taalvakken.py::TestZinsdelenInVakken.test_twee_persoonsvormen",
+       "lines": [93, 100]
+      },
+      {
+       "caller": "tests/test_taalvakken.py::TestZinsdelenInVakken.test_vakken_stappen_en_de_spiekbrief_bij_de_stap",
+       "lines": [49]
+      }
+     ]
+    },
+    {
+     "name": "test_keuze",
+     "qualname": "TestZinsdelenInVakken.test_keuze",
+     "kind": "method",
+     "lines": [30, 31],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Zinsdelen takes the Taal path.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_bewaard_zoals_op_het_gewone_scherm",
+     "qualname": "TestZinsdelenInVakken.test_bewaard_zoals_op_het_gewone_scherm",
+     "kind": "method",
+     "lines": [33, 46],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Dezelfde toetsen geven dezelfde bewaarde antwoorden als vroeger op de oude schermen: meteen juist, fout met een tip en een tweede kans, twee keer fout (de uitleg), Tab heen en terug, vrij kleuren.",
+     "explanation": "Same keys store the same answers as the old screens.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestZinsdelenInVakken.speel_zin", "lines": [42]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [43],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "test_oefenscherm.zoals_vroeger"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vakken_stappen_en_de_spiekbrief_bij_de_stap",
+     "qualname": "TestZinsdelenInVakken.test_vakken_stappen_en_de_spiekbrief_bij_de_stap",
+     "kind": "method",
+     "lines": [48, 57],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Panels, steps and the spiekbrief for the current step.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestZinsdelenInVakken.speel_zin", "lines": [49]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", "hulp.laatste", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_tab_in_de_rand_klikbaar",
+     "qualname": "TestZinsdelenInVakken.test_tab_in_de_rand_klikbaar",
+     "kind": "method",
+     "lines": [59, 63],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Tab in the border is clickable.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestZinsdelenInVakken.speel_zin", "lines": [60]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", "hulp.laatste"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_tips_in_het_vak_tip_dan_de_spiekbrief",
+     "qualname": "TestZinsdelenInVakken.test_tips_in_het_vak_tip_dan_de_spiekbrief",
+     "kind": "method",
+     "lines": [65, 71],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Tips in Tip, then the spiekbrief.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestZinsdelenInVakken.speel_zin", "lines": [66]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertTrue", ".ergens", "hulp.laatste"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_na_het_nakijken_de_ontleding_en_de_uitleg",
+     "qualname": "TestZinsdelenInVakken.test_na_het_nakijken_de_ontleding_en_de_uitleg",
+     "kind": "method",
+     "lines": [73, 83],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "After checking: the analysis and the explanation.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestZinsdelenInVakken.speel_zin", "lines": [74, 80]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn", "hulp.laatste"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_makkelijk_eerst_verdelen",
+     "qualname": "TestZinsdelenInVakken.test_makkelijk_eerst_verdelen",
+     "kind": "method",
+     "lines": [85, 90],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makkelijk: split first.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestZinsdelenInVakken.speel_zin", "lines": [86]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", "hulp.laatste", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_twee_persoonsvormen",
+     "qualname": "TestZinsdelenInVakken.test_twee_persoonsvormen",
+     "kind": "method",
+     "lines": [92, 101],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Sentences with two finite verbs.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestZinsdelenInVakken.speel_zin", "lines": [93, 100]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.recente_antwoorden",
+       "lines": [99],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertIn", ".assertTrue", ".ergens", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_examen_niets_verklappen",
+     "qualname": "TestZinsdelenInVakken.test_examen_niets_verklappen",
+     "kind": "method",
+     "lines": [103, 112],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Exam: nothing revealed.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestZinsdelenInVakken.speel_zin", "lines": [106]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [112],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertNotIn", "hulp.laatste", "len", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_lange_zin_breekt_af",
+     "qualname": "TestZinsdelenInVakken.test_een_lange_zin_breekt_af",
+     "kind": "method",
+     "lines": [114, 122],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A long sentence wraps.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestZinsdelenInVakken.speel_zin", "lines": [117]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertTrue", "all", "hulp.laatste", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_past_op_elke_grootte_op_elk_niveau",
+     "qualname": "TestZinsdelenInVakken.test_past_op_elke_grootte_op_elk_niveau",
+     "kind": "method",
+     "lines": [124, 150],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Willekeurige zinnen op elk niveau, met tips, fouten (de uitleg) en na het nakijken: geen tekst over de randen van links en de rechterkolom, en Tip heeft minstens één rij.",
+     "explanation": "Random sentences at every level fit at every size.",
+     "calls": [
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [138]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [137],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [135],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertGreater",
+      ".assertGreaterEqual",
+      ".assertIn",
+      ".assertNotIn",
+      ".assertTrue",
+      ".setUp",
+      ".subTest",
+      ".tearDown",
+      "all",
+      "enumerate",
+      "len",
+      "next",
+      "random.seed",
+      "range",
+      "set",
+      "test_schermen.naar"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestWerkwoordInVakken",
+   "qualname": "TestWerkwoordInVakken",
+   "lines": [157, 293],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "6b: Werkwoordspelling in vakken (werk/afgewerkt/werkwoord-scherm.md, de 7 aanbevelingen, de vader 5/12).",
+   "explanation": "6b: Werkwoordspelling in panels.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel_zin",
+     "qualname": "TestWerkwoordInVakken.speel_zin",
+     "kind": "method",
+     "lines": [160, 161],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "z", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "niveau", "kind": "positional", "default": "OK", "annotation": null},
+      {"name": "opties", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays a verb question with given keys and level.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["TW.TestHetScherm.speel_zin"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_taalvakken.py::TestWerkwoordInVakken.test_bewaard_zoals_op_het_gewone_scherm",
+       "lines": [186]
+      },
+      {
+       "caller": "tests/test_taalvakken.py::TestWerkwoordInVakken.test_een_lange_zin_breekt_af",
+       "lines": [255]
+      },
+      {
+       "caller": "tests/test_taalvakken.py::TestWerkwoordInVakken.test_examen_niets_verklappen",
+       "lines": [244]
+      },
+      {
+       "caller": "tests/test_taalvakken.py::TestWerkwoordInVakken.test_na_een_fout_jij_schreef_de_zin_en_de_uitleg",
+       "lines": [228, 235]
+      },
+      {
+       "caller": "tests/test_taalvakken.py::TestWerkwoordInVakken.test_stappen_kofschip_en_de_leerstof_bij_de_stap",
+       "lines": [193]
+      },
+      {
+       "caller": "tests/test_taalvakken.py::TestWerkwoordInVakken.test_tab_in_de_rand_klikbaar_en_meteen_typen_zonder_stappen",
+       "lines": [217, 222]
+      },
+      {
+       "caller": "tests/test_taalvakken.py::TestWerkwoordInVakken.test_zet_in_de_verleden_tijd_nu_en_toen",
+       "lines": [206]
+      }
+     ]
+    },
+    {
+     "name": "test_keuze",
+     "qualname": "TestWerkwoordInVakken.test_keuze",
+     "kind": "method",
+     "lines": [163, 164],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Werkwoordspelling takes the Taal path.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_bewaard_zoals_op_het_gewone_scherm",
+     "qualname": "TestWerkwoordInVakken.test_bewaard_zoals_op_het_gewone_scherm",
+     "kind": "method",
+     "lines": [166, 190],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Dezelfde toetsen geven dezelfde bewaarde antwoorden als vroeger op de oude schermen, in elk onderwerp: meteen juist, een fout in de vorm (tweede kans), twee keer fout, een fout in een stap, Tab (meteen typen).",
+     "explanation": "Same keys store the same answers as the old screens, in every topic.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestWerkwoordInVakken.speel_zin", "lines": [186]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [187],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertTrue",
+      ".ergens",
+      ".setUp",
+      ".subTest",
+      ".tearDown",
+      "enumerate",
+      "test_oefenscherm.zoals_vroeger"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_stappen_kofschip_en_de_leerstof_bij_de_stap",
+     "qualname": "TestWerkwoordInVakken.test_stappen_kofschip_en_de_leerstof_bij_de_stap",
+     "kind": "method",
+     "lines": [192, 203],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Steps, 't kofschip and the material for the step.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestWerkwoordInVakken.speel_zin", "lines": [193]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertIn", ".ergens", "hulp.laatste", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_zet_in_de_verleden_tijd_nu_en_toen",
+     "qualname": "TestWerkwoordInVakken.test_zet_in_de_verleden_tijd_nu_en_toen",
+     "kind": "method",
+     "lines": [205, 214],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Past tense shows the source sentence.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestWerkwoordInVakken.speel_zin", "lines": [206]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn", "hulp.laatste", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_tab_in_de_rand_klikbaar_en_meteen_typen_zonder_stappen",
+     "qualname": "TestWerkwoordInVakken.test_tab_in_de_rand_klikbaar_en_meteen_typen_zonder_stappen",
+     "kind": "method",
+     "lines": [216, 225],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Tab in the border; typing at once has no steps panel.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestWerkwoordInVakken.speel_zin", "lines": [217, 222]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertIn", ".assertNotIn", ".assertTrue", ".ergens", "hulp.laatste"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_na_een_fout_jij_schreef_de_zin_en_de_uitleg",
+     "qualname": "TestWerkwoordInVakken.test_na_een_fout_jij_schreef_de_zin_en_de_uitleg",
+     "kind": "method",
+     "lines": [227, 239],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "After a mistake: what the child wrote and the explanation.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestWerkwoordInVakken.speel_zin", "lines": [228, 235]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn", "hulp.laatste"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_examen_niets_verklappen",
+     "qualname": "TestWerkwoordInVakken.test_examen_niets_verklappen",
+     "kind": "method",
+     "lines": [241, 250],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Exam: nothing revealed.",
+     "calls": [
+      {"target": "tests/test_taalvakken.py::TestWerkwoordInVakken.speel_zin", "lines": [244]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.antwoorden",
+       "lines": [250],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertNotIn", "hulp.laatste", "len", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_lange_zin_breekt_af",
+     "qualname": "TestWerkwoordInVakken.test_een_lange_zin_breekt_af",
+     "kind": "method",
+     "lines": [252, 262],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A long sentence wraps.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::WwZin", "lines": [253]},
+      {"target": "tests/test_taalvakken.py::TestWerkwoordInVakken.speel_zin", "lines": [255]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertTrue", "all", "hulp.laatste", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_past_op_elke_grootte_op_elk_niveau",
+     "qualname": "TestWerkwoordInVakken.test_past_op_elke_grootte_op_elk_niveau",
+     "kind": "method",
+     "lines": [264, 293],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Willekeurige vragen in elk onderwerp, op elk niveau, met tips, keuzes, typen, Tab en na het nakijken: geen tekst over de randen van links en de rechterkolom, en Tip heeft minstens één rij.",
+     "explanation": "Random questions at every level fit at every size.",
+     "calls": [
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [281]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [279],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertGreater",
+      ".assertIn",
+      ".assertNotIn",
+      ".assertTrue",
+      ".choice",
+      ".setUp",
+      ".subTest",
+      ".tearDown",
+      "all",
+      "enumerate",
+      "len",
+      "next",
+      "random.Random",
+      "random.seed",
+      "range",
+      "set",
+      "test_schermen.naar"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

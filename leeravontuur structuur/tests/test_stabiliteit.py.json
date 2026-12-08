@@ -3,8 +3,8 @@
  "path": "tests/test_stabiliteit.py",
  "kind": "test",
  "layer": "tests",
- "lines": 292,
- "source_sha256": "daa5f02d888dbfe88603c7292caf34c432b1f4e4b455a3d26dde2ab7ff55ec47",
+ "lines": 299,
+ "source_sha256": "5772f5c5d37bd7bb124ad92d5442954be985e7e50c30602128d457fe89b34483",
  "purpose": "Stability tests: no crashes and no lost data (generators, keys, database copies and damage, the safety net, and the monkey test).",
  "details": "TempData runs tests against a temporary data folder. TestGeneratoren makes questions for every topic and year and repeats them across years and with odd data; TestToetsen checks function keys type nothing; TestDatabank checks the daily copy, the backup for a damaged file, the copy before a migration, a locked database and damaged JSON; TestVangnet checks that an error in a screen returns to the menu and sessions are closed; TestAapjes presses random keys and clicks through the whole app (the long run is controlled by LEERAVONTUUR_AAP, _AAP_SEEDS and _AAP_RONDES).",
  "module_docstring": "Stabiliteit: geen crashes en geen verloren gegevens.",
@@ -117,7 +117,7 @@
    "module": "leeravontuur.terminal.oefenaar",
    "names": ["Oefenaar"],
    "alias": null,
-   "line": 185,
+   "line": 192,
    "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
    "internal": true
   },
@@ -125,7 +125,7 @@
    "module": "leeravontuur.terminal.oefenaar",
    "names": ["Oefenaar"],
    "alias": null,
-   "line": 197,
+   "line": 204,
    "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
    "internal": true
   },
@@ -133,7 +133,7 @@
    "module": "leeravontuur.kern.wiskunde",
    "names": ["hoofdrekenen"],
    "alias": null,
-   "line": 199,
+   "line": 206,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/hoofdrekenen.py"],
    "internal": true
   },
@@ -141,7 +141,7 @@
    "module": "leeravontuur.terminal",
    "names": ["navigatie"],
    "alias": null,
-   "line": 207,
+   "line": 214,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/navigatie.py"],
    "internal": true
   },
@@ -149,7 +149,7 @@
    "module": "leeravontuur.terminal",
    "names": ["curriculum"],
    "alias": null,
-   "line": 261,
+   "line": 268,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
    "internal": true
   },
@@ -157,13 +157,14 @@
    "module": "leeravontuur.terminal",
    "names": ["app"],
    "alias": null,
-   "line": 272,
+   "line": 279,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/app.py"],
    "internal": true
   }
  ],
  "imported_by": [
   "tests/test_gemengd.py",
+  "tests/test_licentie_demo.py",
   "tests/test_stopslot.py",
   "tests/test_taal_scherm.py",
   "tests/test_taal_werkwoorden.py"
@@ -246,7 +247,7 @@
   {
    "name": "TestGeneratoren",
    "qualname": "TestGeneratoren",
-   "lines": [55, 99],
+   "lines": [55, 106],
    "bases": ["TempData"],
    "decorators": [],
    "docstring": "",
@@ -255,10 +256,30 @@
    "instantiated_by": [],
    "methods": [
     {
+     "name": "test_vreemde_sleutel_geen_crash",
+     "qualname": "TestGeneratoren.test_vreemde_sleutel_geen_crash",
+     "kind": "method",
+     "lines": [56, 61],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een oude of vreemde sleutel in de herhaalbak of het foutlog: geen crash (#87).",
+     "explanation": "An old or unknown key in the review box or error log does not crash (#87).",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "o.onderwerp_van_sleutel", "lines": [61], "candidates": [], "candidates_count": 25}
+     ],
+     "external_calls": [".subTest"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_elk_onderwerp_elk_leerjaar",
      "qualname": "TestGeneratoren.test_elk_onderwerp_elk_leerjaar",
      "kind": "method",
-     "lines": [56, 81],
+     "lines": [63, 88],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -267,20 +288,20 @@
      "docstring": "",
      "explanation": "Every topic makes many questions in every year without error; answers check and diagnosis works.",
      "calls": [
-      {"target": "leeravontuur/kern/verhaal.py::regels", "lines": [67]}
+      {"target": "leeravontuur/kern/verhaal.py::regels", "lines": [74]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.aangeboden",
-       "lines": [76],
+       "lines": [83],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
-      {"expr": "o.diagnose", "lines": [81], "candidates": [], "candidates_count": 37},
-      {"expr": "o.lees_vraag", "lines": [72, 79], "candidates": [], "candidates_count": 11},
+      {"expr": "o.diagnose", "lines": [88], "candidates": [], "candidates_count": 37},
+      {"expr": "o.lees_vraag", "lines": [79, 86], "candidates": [], "candidates_count": 11},
       {
        "expr": "o.maak",
-       "lines": [62, 77],
+       "lines": [69, 84],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -289,7 +310,7 @@
       },
       {
        "expr": "o.nakijken",
-       "lines": [72, 80],
+       "lines": [79, 87],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
         "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
@@ -299,9 +320,9 @@
        ],
        "candidates_count": 5
       },
-      {"expr": "o.onderwerp_van_sleutel", "lines": [75], "candidates": [], "candidates_count": 25},
-      {"expr": "o.tip", "lines": [74], "candidates": [], "candidates_count": 36},
-      {"expr": "o.uitleg", "lines": [73], "candidates": [], "candidates_count": 39}
+      {"expr": "o.onderwerp_van_sleutel", "lines": [82], "candidates": [], "candidates_count": 25},
+      {"expr": "o.tip", "lines": [81], "candidates": [], "candidates_count": 36},
+      {"expr": "o.uitleg", "lines": [80], "candidates": [], "candidates_count": 39}
      ],
      "external_calls": [
       ".assertIsInstance",
@@ -320,7 +341,7 @@
      "name": "test_herhaling_over_leerjaren_heen",
      "qualname": "TestGeneratoren.test_herhaling_over_leerjaren_heen",
      "kind": "method",
-     "lines": [83, 93],
+     "lines": [90, 100],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -332,13 +353,13 @@
      "unresolved_calls": [
       {
        "expr": "o.aangeboden",
-       "lines": [87],
+       "lines": [94],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
       {
        "expr": "o.herhaal_data",
-       "lines": [90],
+       "lines": [97],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data"
@@ -347,14 +368,14 @@
       },
       {
        "expr": "o.maak",
-       "lines": [90, 92],
+       "lines": [97, 99],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
        "candidates_count": 2
       },
-      {"expr": "o.uitleg", "lines": [93], "candidates": [], "candidates_count": 39}
+      {"expr": "o.uitleg", "lines": [100], "candidates": [], "candidates_count": 39}
      ],
      "external_calls": ["random.Random", "range"],
      "dynamic": [],
@@ -364,7 +385,7 @@
      "name": "test_herhaling_met_vreemde_data",
      "qualname": "TestGeneratoren.test_herhaling_met_vreemde_data",
      "kind": "method",
-     "lines": [95, 99],
+     "lines": [102, 106],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -373,12 +394,12 @@
      "docstring": "",
      "explanation": "Strange stored repeat data still gives a question (no crash).",
      "calls": [
-      {"target": "leeravontuur/kern/foutlog.py::aantal", "lines": [99]}
+      {"target": "leeravontuur/kern/foutlog.py::aantal", "lines": [106]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.maak_herhaling",
-       "lines": [97],
+       "lines": [104],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling"
@@ -395,7 +416,7 @@
   {
    "name": "TestToetsen",
    "qualname": "TestToetsen",
-   "lines": [102, 114],
+   "lines": [109, 121],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -407,7 +428,7 @@
      "name": "test_functietoetsen_typen_niets",
      "qualname": "TestToetsen.test_functietoetsen_typen_niets",
      "kind": "method",
-     "lines": [103, 110],
+     "lines": [110, 117],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -416,8 +437,8 @@
      "docstring": "",
      "explanation": "Function and special keys never type characters.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.bewerk", "lines": [107, 108]},
-      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [109, 110]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.bewerk", "lines": [114, 115]},
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [116, 117]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", "ord", "range"],
@@ -428,7 +449,7 @@
      "name": "test_teken_met_toetscode_wordt_teken",
      "qualname": "TestToetsen.test_teken_met_toetscode_wordt_teken",
      "kind": "method",
-     "lines": [112, 114],
+     "lines": [119, 121],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -437,12 +458,12 @@
      "docstring": "",
      "explanation": "A typed character code becomes ('teken', char).",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [113]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [113]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [113]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [120]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [120]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [120]}
      ],
      "unresolved_calls": [
-      {"expr": "s.toets", "lines": [114], "candidates": [], "candidates_count": 17}
+      {"expr": "s.toets", "lines": [121], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -453,7 +474,7 @@
   {
    "name": "TestDatabank",
    "qualname": "TestDatabank",
-   "lines": [117, 180],
+   "lines": [124, 187],
    "bases": ["TempData"],
    "decorators": [],
    "docstring": "",
@@ -465,7 +486,7 @@
      "name": "pad",
      "qualname": "TestDatabank.pad",
      "kind": "method",
-     "lines": [118, 119],
+     "lines": [125, 126],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -480,14 +501,14 @@
      "called_by": [
       {
        "caller": "tests/test_stabiliteit.py::TestDatabank.test_beschadigd_bestand_krijgt_de_reservekopie",
-       "lines": [132, 135, 136]
+       "lines": [139, 142, 143]
       },
-      {"caller": "tests/test_stabiliteit.py::TestDatabank.test_beschadigde_json", "lines": [174]},
-      {"caller": "tests/test_stabiliteit.py::TestDatabank.test_dagkopie_en_opruimen", "lines": [125]},
-      {"caller": "tests/test_stabiliteit.py::TestDatabank.test_kopie_voor_migratie", "lines": [144, 150]},
+      {"caller": "tests/test_stabiliteit.py::TestDatabank.test_beschadigde_json", "lines": [181]},
+      {"caller": "tests/test_stabiliteit.py::TestDatabank.test_dagkopie_en_opruimen", "lines": [132]},
+      {"caller": "tests/test_stabiliteit.py::TestDatabank.test_kopie_voor_migratie", "lines": [151, 157]},
       {
        "caller": "tests/test_stabiliteit.py::TestDatabank.test_vergrendelde_databank_crasht_niet",
-       "lines": [156, 159]
+       "lines": [163, 166]
       }
      ]
     },
@@ -495,7 +516,7 @@
      "name": "test_dagkopie_en_opruimen",
      "qualname": "TestDatabank.test_dagkopie_en_opruimen",
      "kind": "method",
-     "lines": [121, 129],
+     "lines": [128, 136],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -504,14 +525,14 @@
      "docstring": "",
      "explanation": "A daily backup is made and old copies are cleaned up.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::zet", "lines": [124]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [125]},
-      {"target": "tests/test_stabiliteit.py::TestDatabank.pad", "lines": [125]}
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [131]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [132]},
+      {"target": "tests/test_stabiliteit.py::TestDatabank.pad", "lines": [132]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.sluit",
-       "lines": [126],
+       "lines": [133],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       }
@@ -534,7 +555,7 @@
      "name": "test_beschadigd_bestand_krijgt_de_reservekopie",
      "qualname": "TestDatabank.test_beschadigd_bestand_krijgt_de_reservekopie",
      "kind": "method",
-     "lines": [131, 141],
+     "lines": [138, 148],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -543,13 +564,13 @@
      "docstring": "",
      "explanation": "A damaged database file is replaced by the backup.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [132, 136]},
-      {"target": "tests/test_stabiliteit.py::TestDatabank.pad", "lines": [132, 135, 136]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [139, 143]},
+      {"target": "tests/test_stabiliteit.py::TestDatabank.pad", "lines": [139, 142, 143]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kinderen",
-       "lines": [138, 139],
+       "lines": [145, 146],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -558,13 +579,13 @@
       },
       {
        "expr": "o.nieuw_kind",
-       "lines": [133],
+       "lines": [140],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       },
       {
        "expr": "o.sluit",
-       "lines": [134, 141],
+       "lines": [141, 148],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       }
@@ -577,7 +598,7 @@
      "name": "test_kopie_voor_migratie",
      "qualname": "TestDatabank.test_kopie_voor_migratie",
      "kind": "method",
-     "lines": [143, 153],
+     "lines": [150, 160],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -586,13 +607,13 @@
      "docstring": "",
      "explanation": "A copy is made before a schema migration.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [150]},
-      {"target": "tests/test_stabiliteit.py::TestDatabank.pad", "lines": [144, 150]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [157]},
+      {"target": "tests/test_stabiliteit.py::TestDatabank.pad", "lines": [151, 157]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.sluit",
-       "lines": [153],
+       "lines": [160],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       }
@@ -617,7 +638,7 @@
      "name": "test_vergrendelde_databank_crasht_niet",
      "qualname": "TestDatabank.test_vergrendelde_databank_crasht_niet",
      "kind": "method",
-     "lines": [155, 171],
+     "lines": [162, 178],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -626,20 +647,23 @@
      "docstring": "",
      "explanation": "A locked database gives no crash (and no lost answer).",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::dag", "lines": [162]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [156]},
-      {"target": "tests/test_stabiliteit.py::TestDatabank.pad", "lines": [156, 159]}
+      {"target": "leeravontuur/kern/klok.py::dag", "lines": [169]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [163]},
+      {"target": "tests/test_stabiliteit.py::TestDatabank.pad", "lines": [163, 166]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.bewaar_antwoord",
-       "lines": [165],
-       "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_antwoord"],
-       "candidates_count": 1
+       "lines": [172],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.bewaar_antwoord",
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.bewaar_antwoord"
+       ],
+       "candidates_count": 2
       },
       {
        "expr": "o.kinderen",
-       "lines": [163, 170],
+       "lines": [170, 177],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -648,25 +672,25 @@
       },
       {
        "expr": "o.nieuw_kind",
-       "lines": [157],
+       "lines": [164],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       },
       {
        "expr": "o.punten_saldo",
-       "lines": [164],
+       "lines": [171],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
        "candidates_count": 1
       },
       {
        "expr": "o.sluit",
-       "lines": [171],
+       "lines": [178],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       },
       {
        "expr": "o.telling",
-       "lines": [162],
+       "lines": [169],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.telling"],
        "candidates_count": 1
       }
@@ -688,7 +712,7 @@
      "name": "test_beschadigde_json",
      "qualname": "TestDatabank.test_beschadigde_json",
      "kind": "method",
-     "lines": [173, 180],
+     "lines": [180, 187],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -697,37 +721,37 @@
      "docstring": "",
      "explanation": "Damaged settings JSON falls back to defaults.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [174]},
-      {"target": "tests/test_stabiliteit.py::TestDatabank.pad", "lines": [174]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [181]},
+      {"target": "tests/test_stabiliteit.py::TestDatabank.pad", "lines": [181]}
      ],
      "unresolved_calls": [
       {
        "expr": "o._schrijf",
-       "lines": [176, 177],
+       "lines": [183, 184],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag._schrijf"],
        "candidates_count": 1
       },
       {
        "expr": "o.avatar",
-       "lines": [179],
+       "lines": [186],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.avatar"],
        "candidates_count": 1
       },
       {
        "expr": "o.instellingen_van",
-       "lines": [178],
+       "lines": [185],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.nieuw_kind",
-       "lines": [175],
+       "lines": [182],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       },
       {
        "expr": "o.sluit",
-       "lines": [180],
+       "lines": [187],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       }
@@ -741,7 +765,7 @@
   {
    "name": "TestVangnet",
    "qualname": "TestVangnet",
-   "lines": [183, 210],
+   "lines": [190, 217],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -753,7 +777,7 @@
      "name": "test_fout_in_een_scherm_gaat_terug_naar_het_menu",
      "qualname": "TestVangnet.test_fout_in_een_scherm_gaat_terug_naar_het_menu",
      "kind": "method",
-     "lines": [184, 194],
+     "lines": [191, 201],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -762,12 +786,12 @@
      "docstring": "",
      "explanation": "An exception in a screen returns to the menu with a message and an error log entry.",
      "calls": [
-      {"target": "leeravontuur/kern/foutlog.py::meldingen", "lines": [191, 192]}
+      {"target": "leeravontuur/kern/foutlog.py::meldingen", "lines": [198, 199]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [189],
+       "lines": [196],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -791,7 +815,7 @@
      "name": "test_sessie_wordt_gesloten",
      "qualname": "TestVangnet.test_sessie_wordt_gesloten",
      "kind": "method",
-     "lines": [196, 204],
+     "lines": [203, 211],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -803,7 +827,7 @@
      "unresolved_calls": [
       {
        "expr": "o.kinderen",
-       "lines": [202],
+       "lines": [209],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -812,13 +836,13 @@
       },
       {
        "expr": "o.sessies",
-       "lines": [202],
+       "lines": [209],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sessies"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [201],
+       "lines": [208],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -842,7 +866,7 @@
      "name": "test_drie_keer_snel_dan_toch_stoppen",
      "qualname": "TestVangnet.test_drie_keer_snel_dan_toch_stoppen",
      "kind": "method",
-     "lines": [206, 210],
+     "lines": [213, 217],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -854,7 +878,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [210],
+       "lines": [217],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -871,7 +895,7 @@
   {
    "name": "TestAapjes",
    "qualname": "TestAapjes",
-   "lines": [213, 289],
+   "lines": [220, 296],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "Willekeurige toetsen en klikken door de hele app. Er mag nooit een fout komen, en niets mag blijven hangen.",
@@ -879,17 +903,17 @@
    "attributes": [
     {
      "name": "STAPPEN",
-     "line": 215,
+     "line": 222,
      "scope": "class",
      "value_preview": "int(os.environ.get('LEERAVONTUUR_AAP', '700'))"
     },
     {
      "name": "SEEDS",
-     "line": 216,
+     "line": 223,
      "scope": "class",
      "value_preview": "range(int(os.environ.get('LEERAVONTUUR_AAP_SEEDS', '12')))"
     },
-    {"name": "bereikt", "line": 262, "scope": "instance", "value_preview": null}
+    {"name": "bereikt", "line": 269, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -897,7 +921,7 @@
      "name": "gebeurtenissen",
      "qualname": "TestAapjes.gebeurtenissen",
      "kind": "method",
-     "lines": [218, 236],
+     "lines": [225, 243],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "rng", "kind": "positional", "default": null, "annotation": null},
@@ -912,15 +936,15 @@
      "external_calls": [".choice", ".random", ".randrange", "list", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_stabiliteit.py::TestAapjes.gericht", "lines": [277]},
-      {"caller": "tests/test_stabiliteit.py::TestAapjes.test_aapjes", "lines": [243]}
+      {"caller": "tests/test_stabiliteit.py::TestAapjes.gericht", "lines": [284]},
+      {"caller": "tests/test_stabiliteit.py::TestAapjes.test_aapjes", "lines": [250]}
      ]
     },
     {
      "name": "test_aapjes",
      "qualname": "TestAapjes.test_aapjes",
      "kind": "method",
-     "lines": [238, 256],
+     "lines": [245, 263],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -929,20 +953,20 @@
      "docstring": "",
      "explanation": "Random keys and clicks through the whole app for several seeds; no error and nothing hangs.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [245]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [243]},
-      {"target": "tests/test_stabiliteit.py::TestAapjes.gebeurtenissen", "lines": [243]}
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [252]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [250]},
+      {"target": "tests/test_stabiliteit.py::TestAapjes.gebeurtenissen", "lines": [250]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.start",
-       "lines": [247],
+       "lines": [254],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       },
       {
        "expr": "scherm.tekst",
-       "lines": [251, 253],
+       "lines": [258, 260],
        "candidates": [
         "leeravontuur/kern/rapporten.py::Periode.tekst",
         "leeravontuur/kern/taal/werkwoorden.py::WwZin.tekst",
@@ -962,7 +986,7 @@
      "name": "test_gerichte_aapjes_in_elke_oefening",
      "qualname": "TestAapjes.test_gerichte_aapjes_in_elke_oefening",
      "kind": "method",
-     "lines": [258, 269],
+     "lines": [265, 276],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -971,8 +995,8 @@
      "docstring": "Naar elke oefening (elk onderwerp van het leerplan, vrij oefenen en een reeks) en daar willekeurig drukken en klikken.",
      "explanation": "The same but aimed at every exercise (free and series).",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [263]},
-      {"target": "tests/test_stabiliteit.py::TestAapjes.gericht", "lines": [267]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [270]},
+      {"target": "tests/test_stabiliteit.py::TestAapjes.gericht", "lines": [274]}
      ],
      "unresolved_calls": [],
      "external_calls": [
@@ -992,7 +1016,7 @@
      "name": "gericht",
      "qualname": "TestAapjes.gericht",
      "kind": "method",
-     "lines": [271, 289],
+     "lines": [278, 296],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "onderwerpen", "kind": "positional", "default": null, "annotation": null},
@@ -1003,20 +1027,20 @@
      "docstring": "",
      "explanation": "Runs the aimed monkey run for a list of topics.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [281]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [279]},
-      {"target": "tests/test_stabiliteit.py::TestAapjes.gebeurtenissen", "lines": [277]}
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [288]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [286]},
+      {"target": "tests/test_stabiliteit.py::TestAapjes.gebeurtenissen", "lines": [284]}
      ],
      "unresolved_calls": [
       {
        "expr": "app_mod.App(scherm, opslag, kleuren=False).start",
-       "lines": [281],
+       "lines": [288],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       },
       {
        "expr": "scherm.tekst",
-       "lines": [285, 288],
+       "lines": [292, 295],
        "candidates": [
         "leeravontuur/kern/rapporten.py::Periode.tekst",
         "leeravontuur/kern/taal/werkwoorden.py::WwZin.tekst",
@@ -1033,7 +1057,7 @@
      "called_by": [
       {
        "caller": "tests/test_stabiliteit.py::TestAapjes.test_gerichte_aapjes_in_elke_oefening",
-       "lines": [267]
+       "lines": [274]
       }
      ]
     }

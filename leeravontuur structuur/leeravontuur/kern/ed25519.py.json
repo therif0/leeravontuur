@@ -1,0 +1,380 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/ed25519.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 137,
+ "source_sha256": "8c192a36e4afd3a4e5c4617f3dc4fc552832893bad548fa00b16c8dde8b13c88",
+ "purpose": "Ed25519 signatures (RFC 8032) in pure Python, so the licence check needs only the standard library.",
+ "details": "Small textbook implementation on the twisted Edwards curve with extended coordinates. publieke_sleutel and onderteken are only used by tools/licentie_maken.py (on the father's computer, with the private key); the program itself only calls controleer with the public key. controleer never raises: any malformed input gives False. Not constant-time, which is acceptable because the program only verifies.",
+ "module_docstring": "Ed25519-handtekeningen (RFC 8032), in zuiver Python: alleen de standaardbibliotheek.",
+ "imports": [
+  {"module": "hashlib", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false}
+ ],
+ "imported_by": [
+  "leeravontuur/kern/licentie.py",
+  "tests/test_licentie.py",
+  "tests/test_licentie_demo.py",
+  "tools/licentie_maken.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::_inv", "lines": [27, 71]},
+    {"target": "leeravontuur/kern/ed25519.py::_x_bij", "lines": [72]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["pow"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {"name": "P", "line": 11, "value_type": "BinOp", "value_preview": "2 ** 255 - 19", "explanation": ""},
+  {
+   "name": "L",
+   "line": 12,
+   "value_type": "BinOp",
+   "value_preview": "2 ** 252 + 27742317777372353535851937790883648493",
+   "explanation": ""
+  },
+  {
+   "name": "D",
+   "line": 27,
+   "value_type": "BinOp",
+   "value_preview": "-121665 * _inv(121666) % P",
+   "explanation": ""
+  },
+  {
+   "name": "_SQRT_M1",
+   "line": 28,
+   "value_type": "Call",
+   "value_preview": "pow(2, (P - 1) // 4, P)",
+   "explanation": ""
+  },
+  {"name": "_GY", "line": 71, "value_type": "BinOp", "value_preview": "4 * _inv(5) % P", "explanation": ""},
+  {"name": "_GX", "line": 72, "value_type": "Call", "value_preview": "_x_bij(_GY, 0)", "explanation": ""},
+  {
+   "name": "G",
+   "line": 73,
+   "value_type": "Tuple",
+   "value_preview": "(_GX, _GY, 1, _GX * _GY % P)",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "_sha512",
+   "qualname": "_sha512",
+   "kind": "function",
+   "lines": [15, 16],
+   "params": [
+    {"name": "delen", "kind": "vararg", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "SHA-512 of the concatenated byte strings.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".digest", "hashlib.sha512"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/ed25519.py::_geheim_uit", "lines": [95]},
+    {"caller": "leeravontuur/kern/ed25519.py::_sha512_mod_l", "lines": [20]}
+   ]
+  },
+  {
+   "name": "_sha512_mod_l",
+   "qualname": "_sha512_mod_l",
+   "kind": "function",
+   "lines": [19, 20],
+   "params": [
+    {"name": "delen", "kind": "vararg", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "SHA-512 of the parts as a little-endian integer reduced modulo the group order L.",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::_sha512", "lines": [20]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/ed25519.py::controleer", "lines": [134]},
+    {"caller": "leeravontuur/kern/ed25519.py::onderteken", "lines": [114, 116]}
+   ]
+  },
+  {
+   "name": "_inv",
+   "qualname": "_inv",
+   "kind": "function",
+   "lines": [23, 24],
+   "params": [
+    {"name": "x", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Modular inverse modulo the field prime (Fermat).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["pow"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/ed25519.py::<module>", "lines": [27, 71]},
+    {"caller": "leeravontuur/kern/ed25519.py::_comprimeer", "lines": [77]},
+    {"caller": "leeravontuur/kern/ed25519.py::_x_bij", "lines": [58]}
+   ]
+  },
+  {
+   "name": "_plus",
+   "qualname": "_plus",
+   "kind": "function",
+   "lines": [32, 38],
+   "params": [
+    {"name": "a", "kind": "positional", "default": null, "annotation": null},
+    {"name": "b", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Adds two curve points in extended coordinates.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/ed25519.py::_maal", "lines": [45, 46]},
+    {"caller": "leeravontuur/kern/ed25519.py::controleer", "lines": [135]}
+   ]
+  },
+  {
+   "name": "_maal",
+   "qualname": "_maal",
+   "kind": "function",
+   "lines": [41, 48],
+   "params": [
+    {"name": "s", "kind": "positional", "default": null, "annotation": null},
+    {"name": "punt", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Scalar multiplication by double-and-add.",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::_plus", "lines": [45, 46]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/ed25519.py::controleer", "lines": [135]},
+    {"caller": "leeravontuur/kern/ed25519.py::onderteken", "lines": [113, 115]},
+    {"caller": "leeravontuur/kern/ed25519.py::publieke_sleutel", "lines": [107]}
+   ]
+  },
+  {
+   "name": "_gelijk",
+   "qualname": "_gelijk",
+   "kind": "function",
+   "lines": [51, 52],
+   "params": [
+    {"name": "a", "kind": "positional", "default": null, "annotation": null},
+    {"name": "b", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Compares two points in extended coordinates without dividing.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/ed25519.py::controleer", "lines": [135]}
+   ]
+  },
+  {
+   "name": "_x_bij",
+   "qualname": "_x_bij",
+   "kind": "function",
+   "lines": [55, 68],
+   "params": [
+    {"name": "y", "kind": "positional", "default": null, "annotation": null},
+    {"name": "teken", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Recovers x from y and the sign bit; None when no square root exists.",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::_inv", "lines": [58]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["pow"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/ed25519.py::<module>", "lines": [72]},
+    {"caller": "leeravontuur/kern/ed25519.py::_decomprimeer", "lines": [88]}
+   ]
+  },
+  {
+   "name": "_comprimeer",
+   "qualname": "_comprimeer",
+   "kind": "function",
+   "lines": [76, 79],
+   "params": [
+    {"name": "punt", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Encodes a point as 32 bytes (y with the sign of x in the top bit).",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::_inv", "lines": [77]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/ed25519.py::onderteken", "lines": [113, 115]},
+    {"caller": "leeravontuur/kern/ed25519.py::publieke_sleutel", "lines": [107]}
+   ]
+  },
+  {
+   "name": "_decomprimeer",
+   "qualname": "_decomprimeer",
+   "kind": "function",
+   "lines": [82, 91],
+   "params": [
+    {"name": "s", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Decodes 32 bytes to a point, or None when the encoding is invalid.",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::_x_bij", "lines": [88]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/ed25519.py::controleer", "lines": [127, 128]}
+   ]
+  },
+  {
+   "name": "_geheim_uit",
+   "qualname": "_geheim_uit",
+   "kind": "function",
+   "lines": [94, 99],
+   "params": [
+    {"name": "geheim", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Expands a 32-byte secret into the clamped scalar and the prefix used for nonces.",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::_sha512", "lines": [95]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/ed25519.py::onderteken", "lines": [112]},
+    {"caller": "leeravontuur/kern/ed25519.py::publieke_sleutel", "lines": [106]}
+   ]
+  },
+  {
+   "name": "publieke_sleutel",
+   "qualname": "publieke_sleutel",
+   "kind": "function",
+   "lines": [102, 107],
+   "params": [
+    {"name": "geheim", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De publieke sleutel (32 bytes) bij een geheime sleutel (32 bytes).",
+   "explanation": "The 32-byte public key for a 32-byte secret key.",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::_comprimeer", "lines": [107]},
+    {"target": "leeravontuur/kern/ed25519.py::_geheim_uit", "lines": [106]},
+    {"target": "leeravontuur/kern/ed25519.py::_maal", "lines": [107]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["ValueError", "len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_licentie.py::<module>", "lines": [18, 19]},
+    {"caller": "tests/test_licentie.py::TestEd25519.test_rfc8032", "lines": [43]},
+    {"caller": "tests/test_licentie_demo.py::<module>", "lines": [29]},
+    {"caller": "tools/licentie_maken.py::main", "lines": [84]},
+    {"caller": "tools/licentie_maken.py::nieuw", "lines": [64]}
+   ]
+  },
+  {
+   "name": "onderteken",
+   "qualname": "onderteken",
+   "kind": "function",
+   "lines": [110, 118],
+   "params": [
+    {"name": "geheim", "kind": "positional", "default": null, "annotation": null},
+    {"name": "bericht", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De handtekening (64 bytes) van een bericht. Alleen voor tools/licentie_maken.py.",
+   "explanation": "Signs a message (64 bytes); only for tools/licentie_maken.py.",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::_comprimeer", "lines": [113, 115]},
+    {"target": "leeravontuur/kern/ed25519.py::_geheim_uit", "lines": [112]},
+    {"target": "leeravontuur/kern/ed25519.py::_maal", "lines": [113, 115]},
+    {"target": "leeravontuur/kern/ed25519.py::_sha512_mod_l", "lines": [114, 116]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/licentie.py::maak_sleutel", "lines": [84]},
+    {"caller": "tests/test_licentie.py::TestEd25519.test_rfc8032", "lines": [44]}
+   ]
+  },
+  {
+   "name": "controleer",
+   "qualname": "controleer",
+   "kind": "function",
+   "lines": [121, 137],
+   "params": [
+    {"name": "publiek", "kind": "positional", "default": null, "annotation": null},
+    {"name": "bericht", "kind": "positional", "default": null, "annotation": null},
+    {"name": "handtekening", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Is de handtekening van dit bericht gemaakt met de geheime sleutel bij deze publieke sleutel? Nooit een fout: alles wat niet klopt (ook rommel), geeft False.",
+   "explanation": "Verifies a signature against a public key; returns True or False and never raises.",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::_decomprimeer", "lines": [127, 128]},
+    {"target": "leeravontuur/kern/ed25519.py::_gelijk", "lines": [135]},
+    {"target": "leeravontuur/kern/ed25519.py::_maal", "lines": [135]},
+    {"target": "leeravontuur/kern/ed25519.py::_plus", "lines": [135]},
+    {"target": "leeravontuur/kern/ed25519.py::_sha512_mod_l", "lines": [134]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/licentie.py::controleer", "lines": [98]},
+    {"caller": "tests/test_licentie.py::TestEd25519.test_rfc8032", "lines": [45, 46, 47]},
+    {"caller": "tests/test_licentie.py::TestEd25519.test_rommel_geeft_false", "lines": [52]}
+   ]
+  }
+ ]
+}

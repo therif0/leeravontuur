@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/instellingen.py",
  "kind": "python",
  "layer": "kern",
- "lines": 85,
- "source_sha256": "35fdab69905407b693627466b5c2f58a989388f34987654bfb1ff230b038c6db",
+ "lines": 88,
+ "source_sha256": "70d1ec372de4c90330c20503066bf81ecfba07639afb1de724d1a7d1925b1824",
  "purpose": "The per-child settings (name, year, colours, mouse, locks, mixed-practice choices) and their validation.",
  "details": "Settings are stored per child as JSON in the database by Opslag; this module defines the dataclass and makes sure a damaged or hand-edited value falls back to a default instead of crashing. Start arguments override settings for one session only (App.voorrang in the terminal) and are not stored. The legacy file instellingen.json from the first phase is still readable through laad_json so it can be moved into the database on first start.",
  "module_docstring": "Instellingen van een kind (naam, leerjaar, kleuren, muis …). Ze worden bewaard via kern/opslag.py.",
@@ -41,8 +41,10 @@
   "leeravontuur/terminal/schermen/ouder.py",
   "leeravontuur/terminal/schermen/winkel.py",
   "tests/test_cijferen.py",
+  "tests/test_getallen.py",
   "tests/test_klok.py",
   "tests/test_menu_architecture.py",
+  "tests/test_oefenscherm.py",
   "tests/test_opslag.py",
   "tests/test_reeks.py",
   "tests/test_schermen.py",
@@ -79,7 +81,7 @@
   {
    "name": "Instellingen",
    "qualname": "Instellingen",
-   "lines": [27, 71],
+   "lines": [27, 74],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "",
@@ -97,45 +99,61 @@
     {"name": "winkel_straf", "line": 37, "scope": "class", "value_preview": "'pakje'"},
     {"name": "klokvenster", "line": 38, "scope": "class", "value_preview": "True"},
     {"name": "plaatswaarden", "line": 39, "scope": "class", "value_preview": "False"},
-    {"name": "stoppen_slot", "line": 40, "scope": "class", "value_preview": "False"},
-    {"name": "gemengd_themas", "line": 42, "scope": "class", "value_preview": "None"},
+    {"name": "nieuwe_schermen", "line": 40, "scope": "class", "value_preview": "True"},
+    {"name": "rustig", "line": 41, "scope": "class", "value_preview": "False"},
+    {"name": "stoppen_slot", "line": 42, "scope": "class", "value_preview": "False"},
+    {"name": "gemengd_themas", "line": 44, "scope": "class", "value_preview": "None"},
     {
      "name": "gemengd_ouder",
-     "line": 43,
+     "line": 45,
      "scope": "class",
      "value_preview": "field(default_factory=lambda: {'stand': 'kind', 'themas': […"
     },
-    {"name": "naam", "line": 50, "scope": "instance", "value_preview": null},
-    {"name": "leerjaar", "line": 52, "scope": "instance", "value_preview": null},
-    {"name": "thema", "line": 54, "scope": "instance", "value_preview": null},
-    {"name": "ascii", "line": 56, "scope": "instance", "value_preview": null},
-    {"name": "muis", "line": 58, "scope": "instance", "value_preview": null},
-    {"name": "typrichting", "line": 60, "scope": "instance", "value_preview": null},
-    {"name": "winkel_straf", "line": 62, "scope": "instance", "value_preview": null},
-    {"name": "gemengd_themas", "line": 65, "scope": "instance", "value_preview": null},
-    {"name": "gemengd_ouder", "line": 67, "scope": "instance", "value_preview": null}
+    {"name": "naam", "line": 52, "scope": "instance", "value_preview": null},
+    {"name": "leerjaar", "line": 54, "scope": "instance", "value_preview": null},
+    {"name": "thema", "line": 56, "scope": "instance", "value_preview": null},
+    {"name": "ascii", "line": 58, "scope": "instance", "value_preview": null},
+    {"name": "muis", "line": 60, "scope": "instance", "value_preview": null},
+    {"name": "typrichting", "line": 62, "scope": "instance", "value_preview": null},
+    {"name": "winkel_straf", "line": 64, "scope": "instance", "value_preview": null},
+    {"name": "gemengd_themas", "line": 67, "scope": "instance", "value_preview": null},
+    {"name": "gemengd_ouder", "line": 69, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd", "lines": [47, 67]},
-    {"caller": "leeravontuur/kern/instellingen.py::laad_json", "lines": [83, 85]},
+    {"caller": "leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd", "lines": [49, 69]},
+    {"caller": "leeravontuur/kern/instellingen.py::laad_json", "lines": [86, 88]},
     {"caller": "leeravontuur/kern/opslag.py::Opslag.instellingen_van", "lines": [402]},
     {"caller": "leeravontuur/kern/opslag.py::Opslag.nieuw_kind", "lines": [380]},
-    {"caller": "leeravontuur/terminal/app.py::App.__init__", "lines": [59]},
-    {"caller": "tests/test_cijferen.py::TestPlaatswaarden.teken", "lines": [155]},
+    {"caller": "leeravontuur/terminal/app.py::App.__init__", "lines": [58]},
+    {"caller": "tests/test_cijferen.py::TestPlaatswaarden.teken", "lines": [162]},
+    {
+     "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_moeilijk_klikken_en_komma",
+     "lines": [618, 637, 638]
+    },
+    {
+     "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_normaal_niet_buiten_de_deling",
+     "lines": [585]
+    },
+    {"caller": "tests/test_getallen.py::TestNadruk.test_scherm_tekent_omgekeerd", "lines": [204]},
     {"caller": "tests/test_klok.py::TestTekenen.test_past_en_ascii", "lines": [110]},
     {"caller": "tests/test_menu_architecture.py::TestModiStarten.setUp", "lines": [138]},
+    {
+     "caller": "tests/test_oefenscherm.py::TestKladblad.test_rustig_is_een_gewone_instelling",
+     "lines": [525, 526]
+    },
+    {"caller": "tests/test_oefenscherm.py::TestScherm.test_altijd_de_nieuwe_schermen", "lines": [135]},
     {"caller": "tests/test_reeks.py::TestWieKiest.test_bewaard_en_gecontroleerd", "lines": [210]},
     {"caller": "tests/test_reeks.py::TestWieKiest.test_een_keer_vervalt_na_de_reeks", "lines": [189]},
     {"caller": "tests/test_reeks.py::TestWieKiest.test_het_kind_kiest", "lines": [175]},
     {"caller": "tests/test_reeks.py::TestWieKiest.test_ongeldige_keuze_van_de_ouder", "lines": [198]},
     {"caller": "tests/test_reeks.py::TestWieKiest.test_vast", "lines": [183]},
-    {"caller": "tests/test_schermen.py::Basis.opslag", "lines": [103]},
-    {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1032]},
-    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [979]},
-    {"caller": "tests/test_stabiliteit.py::TestToetsen.test_teken_met_toetscode_wordt_teken", "lines": [113]},
+    {"caller": "tests/test_schermen.py::Basis.opslag", "lines": [99]},
+    {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1034]},
+    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [981]},
+    {"caller": "tests/test_stabiliteit.py::TestToetsen.test_teken_met_toetscode_wordt_teken", "lines": [120]},
     {
      "caller": "tests/test_vraagstukken.py::TestInvoer.test_tijdstip_als_op_een_digitaal_klokje",
-     "lines": [408, 412]
+     "lines": [409, 413]
     }
    ],
    "methods": [
@@ -143,7 +161,7 @@
      "name": "gecontroleerd",
      "qualname": "Instellingen.gecontroleerd",
      "kind": "method",
-     "lines": [45, 71],
+     "lines": [47, 74],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -152,7 +170,7 @@
      "docstring": "Zet ongeldige waarden terug op de standaard.",
      "explanation": "Resets every invalid field to its default (name trimmed to 20 characters, year in the known list, theme and penalty in their tables, booleans really boolean, mixed-practice choices well-formed) and returns self.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [47, 67]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [49, 69]}
      ],
      "unresolved_calls": [],
      "external_calls": ["all", "getattr", "isinstance", "setattr"],
@@ -167,14 +185,14 @@
    "name": "pad",
    "qualname": "pad",
    "kind": "function",
-   "lines": [74, 76],
+   "lines": [77, 79],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "Het instellingenbestand van fase 1. Wordt bij de eerste start overgezet naar de databank.",
    "explanation": "Path of the legacy instellingen.json in the data folder.",
    "calls": [
-    {"target": "leeravontuur/kern/paden.py::data_map", "lines": [76]}
+    {"target": "leeravontuur/kern/paden.py::data_map", "lines": [79]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -188,7 +206,7 @@
    "name": "laad_json",
    "qualname": "laad_json",
    "kind": "function",
-   "lines": [79, 85],
+   "lines": [82, 88],
    "params": [
     {"name": "bestand", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -197,12 +215,12 @@
    "docstring": "",
    "explanation": "Reads a settings JSON file, keeps only known fields, and returns validated Instellingen; any read or parse error gives the defaults.",
    "calls": [
-    {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [83, 85]}
+    {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [86, 88]}
    ],
    "unresolved_calls": [
     {
      "expr": "Instellingen(**{k: v for k, v in data.items() if k in namen…",
-     "lines": [85],
+     "lines": [88],
      "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
      "candidates_count": 1
     }

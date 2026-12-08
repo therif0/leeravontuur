@@ -5,7 +5,8 @@
 onder "Te beslissen" staat.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** E1 (0.43.1, PR #103) en E2 (0.43.2, `consistentie-e2`, gestapeld) klaar; dan E3 op `consistentie-e3`.
+- **Nu:** E1 (0.43.1, PR #103), E2 (0.43.2, PR #104) en E3 (0.43.3, `consistentie-e3`) klaar: het stoppunt, het
+  verslag aan de vader. Samenvoegen na zijn akkoord, in volgorde #103, #104, E3.
   Gevonden in E1: afgekapte melding/hint in Vraagstukken en Taal = issue #102 (de vader beslist). De melding-grens
   van het invoer-object (2 eronder, 3 ernaast) en `OPDRACHT_BREED`/`KOP` vond E1 niet: in E2 meegenomen.
 - **Eerst opnieuw meten:** de audit is gemeten op 0.40.0; sinds 0.40.1–0.43.0 veranderden `oefenscherm.py`,
@@ -81,29 +82,34 @@ Per punt: risico · merkt het kind iets? · fase.
   kern (data per soort invoer, de tips bij het vraagstuk). · middel · nee · E2
 
 **6. Te groot** (opsplitsen per taak, niet per grootte)
-- [ ] `oefenscherm.py` (913): gewone vraag · rooster/objecten · na het nakijken (uitleg, Zo kan het, klad-kolom). De
-  lus gaat naar E2 (punt 3), de rest in drie bestanden. · middel · nee · E3
+- [x] `oefenscherm.py` (913): gewone vraag · rooster/objecten · na het nakijken (uitleg, Zo kan het, klad-kolom). De
+  lus gaat naar E2 (punt 3), de rest in drie bestanden. · middel · nee · E3 — gedaan: `oefenscherm.py` (wat alle
+  vragen delen, ook de uitleg na het nakijken), `vraag_gewoon.py`, `vraag_object.py`.
 - [x] `_stel_gewoon` (164), `_stel_rooster` (103), `_stel_vraagstuk` (94): vanzelf kleiner door de ene lus (E2).
-- [ ] `vraag_inhoud` (109), `teken_vraagstuk` (93): meten en tekenen apart. · middel · nee · E3
-- [ ] `vraagstuk.py` (807): Oplossen, Speurneus en Schatten elk een eigen bestand. · laag · nee · E3
-- [ ] Laten zoals het is (geen schermen, of al één taak): `kern/wiskunde/vraagstukken.py` (data: de structuren),
+- [x] `vraag_inhoud` (109), `teken_vraagstuk` (93): meten en tekenen apart. · middel · nee · E3 — bewust niet: meten
+  gebeurt door te tekenen op een `_Meetvlak`, zodat meten en tekenen nooit uit elkaar lopen (één codepad).
+- [x] `vraagstuk.py` (807): Oplossen, Speurneus en Schatten elk een eigen bestand. · laag · nee · E3 — `speurneus.py`, `schatten.py`.
+- [x] Laten zoals het is (geen schermen, of al één taak): `kern/wiskunde/vraagstukken.py` (data: de structuren),
   `kern/taal/werkwoorden.py`, `Scherm.menu`, `klad.lees_regel`, `__main__.main`. · — · — · niet
 
 **7. Tests**
-- [ ] Dubbele hulpjes: `speel_zin` 5× (`test_taal_scherm.py:34,149`, `test_taal_werkwoorden.py:469`,
+- [x] Dubbele hulpjes: `speel_zin` 5× (`test_taal_scherm.py:34,149`, `test_taal_werkwoorden.py:469`,
   `test_taalvakken.py:25,162`), `laatste` 2× (`test_taalvakken.py:29,165`), `speel_vast` 3× (`test_gemengd.py:82`,
   `test_oefenscherm.py:305,633`), en `vraagbeeld`, `ergens`, `staat_in` die elk bestand opnieuw importeert. → Eén
-  `tests/hulp.py`. · laag · nee · E3
-- [ ] Tests die naar posities kijken: `("klik", y, x)` 1× (`test_schermen.py`), `splitlines()[n]`/vaste kolommen in
-  `test_oefenscherm.py` (5), `test_schermen.py` (3), `test_taalvakken.py` (2). → Tekst en klikzones. · laag · nee · E3
-- [ ] Gat: `Ouderdeel.wachtwoord_wijzigen` en `vraag_datum` lopen in geen enkele test. → Twee tests. · laag · nee · E3
+  `tests/hulp.py`. · laag · nee · E3 — gedaan voor `staat_in`, `plek`, `leestekst`, `vraagbeeld`,
+  `laatste`; `speel_zin` en `speel_vast` blijven per bestand (ze spelen elk iets anders).
+- [x] Tests die naar posities kijken: `("klik", y, x)` 1× (`test_schermen.py`), `splitlines()[n]`/vaste kolommen in
+  `test_oefenscherm.py` (5), `test_schermen.py` (3), `test_taalvakken.py` (2). → Tekst en klikzones. · laag · nee · E3 — de klik gaat nu via de zone; de
+  `splitlines()[n]` testen de indeling zelf (de reeks op rij 1, de voetregel onderaan) en blijven.
+- [x] Gat: `Ouderdeel.wachtwoord_wijzigen` en `vraag_datum` lopen in geen enkele test. → Twee tests. · laag · nee · E3 — gedaan; daarbij gevonden: een `/` kan je
+  niet typen in de datum (issue #105, de vader beslist).
 
 **8. Documenten over code die er niet meer is**
 - [x] Docstrings die naar het weggehaalde `Oefenaar._stel_vraag` verwijzen ("zoals Oefenaar._stel_vraag", 9× in
   `oefenscherm.py`, `vraagstukvakken.py`), `eigen_tekst` in `vraagstuk.py:4-5`, `werkwoord.py:2`, `zinsdelen.py:2`,
   `docs/architectuur.md` (de haakjes van een invoer-object). · laag · nee · E1
-- [ ] De structuurkaart (`leeravontuur structuur/`, momentopname 0.28.0, met een noot over 0.39.1–0.40.0). · zie
-  vraag 3 · E3
+- [x] De structuurkaart (`leeravontuur structuur/`, momentopname 0.28.0, met een noot over 0.39.1–0.40.0). · zie
+  vraag 3 · E3 — bijgewerkt voor 0.43.3 (zie de README van de kaart).
 
 ## Fasen (elk: eigen branch, gestapeld, PR naar `main`, herstelversie, CHANGELOG "niets verandert voor het kind")
 Aangepast tegenover de opdracht: de C en D van de opdracht zijn al gebouwd (0.39.1, 0.40.0). De rest wordt E1–E3,

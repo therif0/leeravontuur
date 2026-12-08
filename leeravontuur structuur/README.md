@@ -1,18 +1,18 @@
 # Leeravontuur structuur: a map of the whole code
 
 This folder explains every file of the project, down to every function and who calls it. It exists so that the
-code can be inspected in full detail without reading it all. It reflects `main` at commit `6f33a3b` (merge of
-pull request #64, version 0.28.0).
+code can be inspected in full detail without reading it all. First made for version 0.28.0 (commit `6f33a3b`), brought
+up to date for version 0.43.3 (the consistency audit, `werk/consistentie.md`).
 
-**Changed since this snapshot** (the map is not remade until the father asks; then the counterparts below change too):
-- 0.39.1: the old screens are gone: `terminal/voortgang.py`, `Oefenaar._stel_vraag`/`teken_scherm`/`voortgang`,
-  `Kladblad.teken_kader` and the own `teken` code of the Vraagstuk, Speurneus, Keuze, Zinsdelen and Werkwoord objects.
-- 0.40.0: one `Oefenaar` (`terminal/oefenaar.py`) = the loop + the mixins `OefenScherm` (`terminal/oefenscherm.py`,
-  was `beta.py` with `BetaOefenaar`), `TaalVakken` (`taalvakken.py`, was `beta_taal.py`) and `VraagstukVakken`
-  (`vraagstukvakken.py`, was `beta_vraagstuk.py`). The constants of the fixed way of working (`INVOER`, `HINTS` …)
-  moved to `terminal/werkwijze.py`. `DOMEINEN`, `oefenaar_klasse`, `oefenaar_voor`, `maten_klasse` and
-  `BetaMatenOefenaar` are gone. Tests: `test_beta.py` → `test_oefenscherm.py`, `test_beta_taal.py` →
-  `test_taalvakken.py`.
+**How the 0.43.3 update was done** (the father, 8/12: only what changed since 0.28.0, plus `index.json`):
+- The facts (line numbers, parameters, imports, calls, `called_by`) were made again from the syntax tree for every
+  file, because a changed file also changes the `called_by` and `imported_by` of the files it calls.
+- Explanations were written for the new and changed files, functions and classes only; the explanations of the rest
+  are those of 0.28.0. Text of a function that moved to another file (for example `SpeurInvoer` to
+  `terminal/speurneus.py`) moved with it.
+- The 72 idea files of 4/12 in `werk/` (made from the Op.stap curriculum, all in the same layout) got an explanation
+  built from their header fields (title, subject › domain, school years, Op.stap, minimum goals) and headings.
+- Counterparts of removed files are gone; `index.json` and `dynamic-dispatch.json` are made again.
 
 ## What is in here
 
@@ -23,7 +23,7 @@ pull request #64, version 0.28.0).
 | `dynamic-dispatch.json` | The places where code is called through a table, a registry or `getattr`, which cannot be followed statically. |
 | `schema.json` | The standard every counterpart follows (JSON Schema, draft-07). |
 
-**What is explained (227 files):** all Python (95 program files, 37 test files), the 49 JSON data files, the 39
+**What is explained (327 files):** all Python (106 program files, 42 test files), the 50 JSON data files, the 123
 markdown files, and the scripts and configuration. **Not explained:** the 132 handbook screenshots (SVG), 1 PNG and
 `LICENSE`.
 

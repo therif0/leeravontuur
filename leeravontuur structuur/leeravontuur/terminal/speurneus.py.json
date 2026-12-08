@@ -1,0 +1,308 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/speurneus.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 152,
+ "source_sha256": "f3fa9e65e6c6fa01087be3186b46a9cde4d6fadf1bc5de8c0be5b172da254147",
+ "purpose": "De Speurneus: another child solved a word problem; pick the wrong line (or 'all correct') and why. An input object for the Oefenaar.",
+ "details": "Split from terminal/vraagstuk.py in 0.43.3. SpeurInvoer builds on _MetTip and is registered in INVOER as 'speur'. Drawn by terminal/vraagstukvakken.py.",
+ "module_docstring": "De Speurneus: een ander kind loste een vraagstuk op; kies de foute regel (of 'alles is juist') en waarom. Een invoer-object voor de Oefenaar (vraagstukvakken.py tekent de vakken).",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "textwrap", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["verhaal"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/verhaal.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["vraagstukken"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/vraagstukken.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["BACKSPACE", "ENTER", "ENTER_TOETS", "ESC", "HULP", "teken_van"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.vraagstuk",
+   "names": ["_MetTip"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/terminal/vraagstuk.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/terminal/werkwijze.py", "tests/test_vraagstukken.py"],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "INVOER",
+   "line": 152,
+   "value_type": "Dict",
+   "value_preview": "{'speur': SpeurInvoer}",
+   "explanation": "See registries."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "SpeurInvoer",
+   "qualname": "SpeurInvoer",
+   "lines": [13, 149],
+   "bases": ["_MetTip"],
+   "decorators": [],
+   "docstring": "Kies de foute regel (of 'alles is juist'), en dan waarom (a, b of c).",
+   "explanation": "'Speurneus': pick the wrong line of someone else's solution (or 'everything is right'), then say why (a, b or c). Created for answer type 'speur'.",
+   "attributes": [
+    {
+     "name": "HINT_REGEL",
+     "line": 15,
+     "scope": "class",
+     "value_preview": "\"↑↓ = kies een regel · Enter = hier zit de fout (of kies 'A…"
+    },
+    {"name": "geen_tweede_kans", "line": 16, "scope": "class", "value_preview": "True"},
+    {"name": "lijnen", "line": 20, "scope": "instance", "value_preview": null},
+    {"name": "n", "line": 21, "scope": "instance", "value_preview": null},
+    {"name": "hint", "line": 26, "scope": "instance", "value_preview": null},
+    {"name": "tip_aan", "line": 34, "scope": "instance", "value_preview": null},
+    {"name": "reden", "line": 59, "scope": "instance", "value_preview": null},
+    {"name": "sel", "line": 38, "scope": "instance", "value_preview": null},
+    {"name": "regel", "line": 71, "scope": "instance", "value_preview": null},
+    {"name": "uitleg_na", "line": 141, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "tests/test_vraagstukken.py::TestSpeurneus.test_backspace_zet_de_hint_terug", "lines": [520]},
+    {"caller": "tests/test_vraagstukken.py::TestSpeurneus.test_invoer", "lines": [570]}
+   ],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "SpeurInvoer.__init__",
+     "kind": "method",
+     "lines": [18, 26],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Takes the question and topic; wraps the story, remembers the number of solution lines, starts with line 1 selected and no choice made; sets the first hint line.",
+     "calls": [
+      {"target": "leeravontuur/kern/verhaal.py::regels", "lines": [20]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_vraagstukken.py::TestSpeurneus.test_backspace_zet_de_hint_terug", "lines": [520]},
+      {"caller": "tests/test_vraagstukken.py::TestSpeurneus.test_invoer", "lines": [570]}
+     ]
+    },
+    {
+     "name": "knoppen",
+     "qualname": "SpeurInvoer.knoppen",
+     "kind": "method",
+     "lines": [28, 30],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Bottom bar buttons: arrows, Enter, F1 (tip or cheat sheet), Esc.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "toets",
+     "qualname": "SpeurInvoer.toets",
+     "kind": "method",
+     "lines": [32, 67],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Keys: F1 shows the tip; clicks on a line or reason; ↑/↓ and digits choose a line (0 = all correct); Enter confirms; once a line is chosen ↑/↓, a/b/c and Enter choose the reason and Backspace goes back to choose another line.",
+     "calls": [
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [46]},
+      {"target": "leeravontuur/terminal/speurneus.py::SpeurInvoer.andere_regel", "lines": [44, 66]},
+      {"target": "leeravontuur/terminal/speurneus.py::SpeurInvoer.kies_regel", "lines": [39, 54, 56]},
+      {"target": "leeravontuur/terminal/speurneus.py::SpeurInvoer.klaar", "lines": [42, 62, 64]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["int", "isinstance", "len", "list", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "andere_regel",
+     "qualname": "SpeurInvoer.andere_regel",
+     "kind": "method",
+     "lines": [69, 72],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Toch een andere regel kiezen (Backspace, of een klik): terug naar stap 1, met de hint van stap 1.",
+     "explanation": "Choose another line after all (Backspace or a click): back to step 1 with its hint.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/speurneus.py::SpeurInvoer.toets", "lines": [44, 66]}
+     ]
+    },
+    {
+     "name": "vak_regels",
+     "qualname": "SpeurInvoer.vak_regels",
+     "kind": "method",
+     "lines": [74, 107],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "breed", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "kort", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De schermen met vakken: wat onder het verhaal komt, als (tekst, rol, klik) per rij, gebroken op breed. kort: als het vak te klein is (eens een regel gekozen: alleen die regel, geen lege rijen).",
+     "explanation": "What goes under the story as (text, role, click) rows wrapped to the width.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::speur_vraag", "lines": [78]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["enumerate", "textwrap.wrap"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "stappen_regels",
+     "qualname": "SpeurInvoer.stappen_regels",
+     "kind": "method",
+     "lines": [109, 128],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "examen", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het vak Stappen: 1 Welke regel? en 2 Waarom fout? (✔ gedaan, ▸ nu; na het nakijken ✔ of ✘).",
+     "explanation": "The Stappen panel: 1 which line, 2 why wrong, with ✔/▸ and after checking ✔ or ✘.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kies_regel",
+     "qualname": "SpeurInvoer.kies_regel",
+     "kind": "method",
+     "lines": [130, 136],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Confirms the selected line: 'all correct' finishes at once, otherwise it opens the reasons and changes the hint.",
+     "calls": [
+      {"target": "leeravontuur/terminal/speurneus.py::SpeurInvoer.klaar", "lines": [132]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/speurneus.py::SpeurInvoer.toets", "lines": [39, 54, 56]}
+     ]
+    },
+    {
+     "name": "klaar",
+     "qualname": "SpeurInvoer.klaar",
+     "kind": "method",
+     "lines": [138, 143],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Finishes: builds the answer code ('0' or '<line><letter>') and a readable text, sets the explanation and `extra`, and returns (text, code) to the Oefenaar.",
+     "calls": [
+      {"target": "leeravontuur/terminal/vraagstuk.py::_MetTip.bewaar", "lines": [142]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/speurneus.py::SpeurInvoer.kies_regel", "lines": [132]},
+      {"caller": "leeravontuur/terminal/speurneus.py::SpeurInvoer.toets", "lines": [42, 62, 64]}
+     ]
+    },
+    {
+     "name": "hulp",
+     "qualname": "SpeurInvoer.hulp",
+     "kind": "method",
+     "lines": [145, 146],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The topic's tip for this question.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "o.tip", "lines": [146], "candidates": [], "candidates_count": 36}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "rijen",
+     "qualname": "SpeurInvoer.rijen",
+     "kind": "method",
+     "lines": [148, 149],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Returns an empty list (no rows).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

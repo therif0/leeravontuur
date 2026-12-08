@@ -13,10 +13,13 @@ from unittest import mock
 
 from leeravontuur.kern.onderwerp import ONDERWERPEN
 from leeravontuur.terminal import oefenscherm as OS
+from leeravontuur.terminal import vraag_gewoon as VG
+from leeravontuur.terminal import vraag_object as VO
 from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal.nepscherm import NepKlokvenster
 from leeravontuur.terminal.oefenaar import Oefenaar
 
+from hulp import vraagbeeld
 from test_getallen import aanduid_vraag
 from test_schermen import ESC, F1, OK, Basis, naar
 
@@ -52,16 +55,16 @@ class TestKeuze(unittest.TestCase):
         """Fase 3 en 4a: een gewoon antwoordvak, een model, de getallenlijn en het klokje; een invoer-object (rooster,
         breukbalk, wijzers …) volgt in fase 4b."""
         tafel = ONDERWERPEN["wiskunde.hoofdrekenen.tafels"].maak("5")
-        self.assertTrue(OS.gewoon(tafel))
-        self.assertTrue(OS.gewoon(aanduid_vraag()))
-        self.assertFalse(OS.gewoon(ONDERWERPEN["wiskunde.cijferen.optellen"].maak("5")))
-        self.assertFalse(OS.gewoon(klokvraag("zetten")))  # de wijzers zetten: een invoer-object
+        self.assertTrue(VG.gewoon(tafel))
+        self.assertTrue(VG.gewoon(aanduid_vraag()))
+        self.assertFalse(VG.gewoon(ONDERWERPEN["wiskunde.cijferen.optellen"].maak("5")))
+        self.assertFalse(VG.gewoon(klokvraag("zetten")))  # de wijzers zetten: een invoer-object
 
     def test_vraag_ruim_alleen_een_berekening(self):
-        self.assertEqual(OS.vraag_ruim("7 × 8 ="), "7  ×  8  =")
-        self.assertEqual(OS.vraag_ruim("35 : 7 = ?"), "35  :  7  =  ?")
-        self.assertEqual(OS.vraag_ruim("Hoeveel is 3 + 4 ?"), "Hoeveel is 3 + 4 ?")  # een zin: niet
-        self.assertEqual(OS.vraag_ruim("-5 + 3 ="), "-5  +  3  =")  # een min voor een getal blijft vast
+        self.assertEqual(VG.vraag_ruim("7 × 8 ="), "7  ×  8  =")
+        self.assertEqual(VG.vraag_ruim("35 : 7 = ?"), "35  :  7  =  ?")
+        self.assertEqual(VG.vraag_ruim("Hoeveel is 3 + 4 ?"), "Hoeveel is 3 + 4 ?")  # een zin: niet
+        self.assertEqual(VG.vraag_ruim("-5 + 3 ="), "-5  +  3  =")  # een min voor een getal blijft vast
 
 
 class TestScherm(Basis):
@@ -133,10 +136,6 @@ class TestScherm(Basis):
 
 
 
-def vraagbeeld(scherm, tekst="┤ Vraag 1 van 10 ├"):
-    return next(b for b in scherm.beelden if tekst in b)
-
-
 HINT_TE_KRAP = {  # (onderwerp, leerjaar): waar de hint op 80×24 echt niet past, en waarom dat mag
     ("wiskunde.meetkunde.coordinaten", "m1"): "het assenstelsel van 11×11 vult Vraag; de knoppenbalk toont [Enter] hier!",
 }
@@ -147,10 +146,11 @@ class TestEenAfbreking(unittest.TestCase):
 
     def test_een_plaats(self):
         from leeravontuur.terminal import taalvakken, tekst, vraagstukvakken
-        for mod in (OS, taalvakken, vraagstukvakken):
+        for mod in (VG, VO, taalvakken, vraagstukvakken):
             self.assertIs(mod.regels, tekst.regels, mod.__name__)
             self.assertIs(mod.hint_regels, tekst.hint_regels, mod.__name__)
-        self.assertIs(OS.uitleg_regels, tekst.uitleg_regels)
+        for mod in (OS, VG):
+            self.assertIs(mod.uitleg_regels, tekst.uitleg_regels)
         self.assertEqual(tekst.regels("", 10), [""])
         self.assertEqual(tekst.hint_regels("Typ een getal · Enter", 14), ["Typ een getal", "Enter"])
 
@@ -161,7 +161,7 @@ class TestHeleHint(Basis):
     def test_elke_hint_helemaal_in_beeld(self):
         from leeravontuur.kern import leerjaren
         from leeravontuur.terminal import taalvakken, vraagstukvakken
-        gezien, echt = [], OS.hint_regels
+        gezien, echt = [], VG.hint_regels
 
         def onthoud(tekst, breed):
             gezien.append((tekst, breed))
@@ -179,7 +179,7 @@ class TestHeleHint(Basis):
                     soorten.setdefault((v.invoer, type(v.model).__name__, str(soort)), (jaar, v))
             for (jaar, v) in soorten.values():
                 gezien.clear()
-                with mock.patch.object(OS, "hint_regels", onthoud), \
+                with mock.patch.object(VG, "hint_regels", onthoud), mock.patch.object(VO, "hint_regels", onthoud), \
                         mock.patch.object(taalvakken, "hint_regels", onthoud), \
                         mock.patch.object(vraagstukvakken, "hint_regels", onthoud), \
                         mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, j, o=o, v=v: [(o, v)]):
@@ -305,7 +305,7 @@ class TestGewoneVraag(Basis):
         ids = {m.opslag[0] for d in CU.VAKKEN[0].domeinen for m in d.onderwerpen
                if m.opslag and m.opslag[0] in ONDERWERPEN}
         for oid in sorted(ids):
-            if not any(OS.gewoon(ONDERWERPEN[oid].maak("5")) for _ in range(30)):
+            if not any(VG.gewoon(ONDERWERPEN[oid].maak("5")) for _ in range(30)):
                 continue
             for h, w in ((24, 80), (40, 120), (67, 240)):
                 with self.subTest(oid=oid, maat=(h, w)):
@@ -417,7 +417,7 @@ class TestModellen(Basis):
             ("wiskunde.procenten.van", [eerste("wiskunde.procenten.van", lambda v: v.model is not None)],
              ["1", OK, "2", OK]),
             ("wiskunde.eenheden.klok", [klokvraag("later")], [*"1201", OK]),
-            ("wiskunde.procenten.honderdveld", [eerste("wiskunde.procenten.honderdveld", OS.gewoon)], ["7", OK, "8", OK]),
+            ("wiskunde.procenten.honderdveld", [eerste("wiskunde.procenten.honderdveld", VG.gewoon)], ["7", OK, "8", OK]),
             # fase 4b: de invoer-objecten (fout = een tweede kans, zoals op het gewone scherm)
             ("wiskunde.procenten.honderdveld", [eerste("wiskunde.procenten.honderdveld", lambda v: v.invoer == "veld")],
              [" ", OK, "r", OK]),

@@ -1,0 +1,166 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/werkwijze.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 31,
+ "source_sha256": "980f914c64d414084f8a31984c6c680b9ffa92f458ca4ca76c57a5ebfc0d729b",
+ "purpose": "The fixed way of working on the terminal side: the input kinds (INVOER) and their objects.",
+ "details": "Since 0.43.2 the child-facing texts are in kern/werkwijze.py; this file keeps the INVOER table (merged with speurneus.INVOER and schatten.INVOER in 0.43.3) and the default field width.",
+ "module_docstring": "De vaste werkwijze van elke oefening (docs/architectuur.md): de soorten invoer en hun hints, de tweede kans, het klad. De teksten voor het kind staan in kern/werkwijze.py. Eén plaats voor de Oefenaar en de vakken die hij tekent (oefenscher…",
+ "imports": [
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["balk"],
+   "alias": null,
+   "line": 5,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/balk.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["rooster"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/rooster.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["schatten"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/schatten.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["speurneus"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/speurneus.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["tabel"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/tabel.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["vraagstuk"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/vraagstuk.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["werkwoord"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/werkwoord.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["zinsdelen"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/zinsdelen.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/terminal/oefenaar.py",
+  "leeravontuur/terminal/vraag_gewoon.py",
+  "leeravontuur/terminal/vraag_object.py",
+  "leeravontuur/terminal/vraagstukvakken.py",
+  "tests/test_invoer_objecten.py",
+  "tests/test_vakken.py"
+ ],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["getattr"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "REEKS",
+   "line": 14,
+   "value_type": "Constant",
+   "value_preview": "10",
+   "explanation": "Number of questions in a standard series."
+  },
+  {
+   "name": "VAK",
+   "line": 15,
+   "value_type": "Dict",
+   "value_preview": "{'klokwoord': 22}",
+   "explanation": "Width of the answer box per answer type (default 12)."
+  },
+  {"name": "VAK_STANDAARD", "line": 16, "value_type": "Constant", "value_preview": "12", "explanation": ""},
+  {
+   "name": "INVOER",
+   "line": 18,
+   "value_type": "Dict",
+   "value_preview": "{**R.INVOER, **B.INVOER, **VI.INVOER, **SP.INVOER, **SC.INVOER, **T.I…",
+   "explanation": "See registries."
+  },
+  {
+   "name": "GEEN_TWEEDE_KANS",
+   "line": 22,
+   "value_type": "BinOp",
+   "value_preview": "{'janee', 'vergelijk'} | {k for k, c in INVOER.items() if getattr(c, …",
+   "explanation": "Answer types without a second chance: yes/no and comparison (too easy to guess) plus every input object that sets geen_tweede_kans."
+  },
+  {
+   "name": "KLAD",
+   "line": 23,
+   "value_type": "Tuple",
+   "value_preview": "('klad', 'antwoord')",
+   "explanation": "Focus name for the scratch pad."
+  },
+  {
+   "name": "ANTWOORD",
+   "line": 23,
+   "value_type": "Tuple",
+   "value_preview": "('klad', 'antwoord')",
+   "explanation": "Focus name for the answer box."
+  },
+  {
+   "name": "KLAD_BREED",
+   "line": 24,
+   "value_type": "Constant",
+   "value_preview": "54",
+   "explanation": "Width of the klad."
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "vraagtekst",
+   "qualname": "vraagtekst",
+   "kind": "function",
+   "lines": [27, 31],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De vraag zoals in het rapport ('7 × 8 = ?'; een vraagstuk eindigt zelf al op een vraagteken, een zin om te ontleden is de zin zelf, een zin met een gat ook).",
+   "explanation": "Returns the question text as stored in the report: adds ' ?' unless the text already ends in '?' or the input object says the question is itself a sentence (vraag_is_zin, e.g. zinsdelen). Also the text saved with every answer.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["getattr"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.bewaar_antwoord", "lines": [155]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.fout_regels", "lines": [413]},
+    {"caller": "tests/test_invoer_objecten.py::TestInvoerObjecten.test_vraagtekst", "lines": [18, 19, 20, 21]}
+   ]
+  }
+ ]
+}

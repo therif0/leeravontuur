@@ -1,0 +1,162 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tools/licentie_maken.py",
+ "kind": "python",
+ "layer": "root",
+ "lines": 108,
+ "source_sha256": "33fb980f4f149bd5c8d580489f510fc9ff5a17f280cb91b4e044b755e28376d6",
+ "purpose": "Makes licence keys; only for Solve It Now (the father), on his own computer.",
+ "details": "Creates a key pair outside the repo (refuses a path inside it), reads the private key from a file and prints a signed key for a customer and period. The private key never enters the repo; *.key is git-ignored.",
+ "module_docstring": "Licentiesleutels maken: alleen voor Solve It Now (de vader), op zijn eigen computer.",
+ "imports": [
+  {"module": "argparse", "names": [], "alias": null, "line": 17, "resolves_to": [], "internal": false},
+  {"module": "os", "names": [], "alias": null, "line": 18, "resolves_to": [], "internal": false},
+  {"module": "secrets", "names": [], "alias": null, "line": 19, "resolves_to": [], "internal": false},
+  {"module": "sys", "names": [], "alias": null, "line": 20, "resolves_to": [], "internal": false},
+  {"module": "datetime", "names": ["date"], "alias": null, "line": 21, "resolves_to": [], "internal": false},
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 22, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["ed25519", "licentie"],
+   "alias": null,
+   "line": 27,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/ed25519.py", "leeravontuur/kern/licentie.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "tools/licentie_maken.py::main", "lines": [108]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".resolve", "pathlib.Path", "pathlib.Path.home", "str", "sys.exit", "sys.path.insert"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "WORTEL",
+   "line": 24,
+   "value_type": "Attribute",
+   "value_preview": "Path(__file__).resolve().parent.parent",
+   "explanation": ""
+  },
+  {
+   "name": "STANDAARD",
+   "line": 29,
+   "value_type": "BinOp",
+   "value_preview": "Path.home() / '.leeravontuur' / 'geheim.key'",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "in_repo",
+   "qualname": "in_repo",
+   "kind": "function",
+   "lines": [32, 37],
+   "params": [
+    {"name": "pad", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Whether a path is inside the repository.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".relative_to", ".resolve"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tools/licentie_maken.py::main", "lines": [78]},
+    {"caller": "tools/licentie_maken.py::nieuw", "lines": [51]}
+   ]
+  },
+  {
+   "name": "lees_geheim",
+   "qualname": "lees_geheim",
+   "kind": "function",
+   "lines": [40, 47],
+   "params": [
+    {"name": "pad", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Reads the 32-byte private key from a file.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".read_text", "SystemExit", "len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tools/licentie_maken.py::main", "lines": [83]}
+   ]
+  },
+  {
+   "name": "nieuw",
+   "qualname": "nieuw",
+   "kind": "function",
+   "lines": [50, 64],
+   "params": [
+    {"name": "pad", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Makes a new key pair at a path outside the repo and prints the public key.",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::publieke_sleutel", "lines": [64]},
+    {"target": "tools/licentie_maken.py::in_repo", "lines": [51]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".exists", ".mkdir", ".write_text", "SystemExit", "os.chmod", "print", "secrets.token_bytes"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tools/licentie_maken.py::main", "lines": [81]}
+   ]
+  },
+  {
+   "name": "main",
+   "qualname": "main",
+   "kind": "function",
+   "lines": [67, 104],
+   "params": [
+    {"name": "argv", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Command line: new key pair, or a key for customer and period.",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::publieke_sleutel", "lines": [84]},
+    {"target": "leeravontuur/kern/licentie.py::controleer", "lines": [86]},
+    {"target": "leeravontuur/kern/licentie.py::maak_sleutel", "lines": [100]},
+    {"target": "leeravontuur/kern/licentie.py::uitleg", "lines": [87]},
+    {"target": "tools/licentie_maken.py::in_repo", "lines": [78]},
+    {"target": "tools/licentie_maken.py::lees_geheim", "lines": [83]},
+    {"target": "tools/licentie_maken.py::nieuw", "lines": [81]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [
+    ".add_argument",
+    ".error",
+    ".isoformat",
+    ".parse_args",
+    "SystemExit",
+    "argparse.ArgumentParser",
+    "datetime.date.fromisoformat",
+    "datetime.date.today",
+    "print",
+    "secrets.token_hex"
+   ],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tools/licentie_maken.py::<module>", "lines": [108]}
+   ]
+  }
+ ]
+}
