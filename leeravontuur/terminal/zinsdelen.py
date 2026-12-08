@@ -18,7 +18,6 @@ from ..kern.taal import zinsontleding as Z
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .stappenhulp import StappenHulp
 
-OPDRACHT_BREED = 56    # tot rij 9 staat rechts het maatje
 VERDELEN = "verdelen"
 LETTERS = {"p": "pv", "o": "o", "g": "wwg", "n": "nwg", "l": "lv", "m": "mv", "b": "bwb"}
 VRAAG = {"pv": "Zoek de persoonsvorm (pv).", "o": "Zoek het onderwerp (o).",

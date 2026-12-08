@@ -17,7 +17,6 @@ from ..kern.taal import werkwoorden as W
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .stappenhulp import StappenHulp
 
-OPDRACHT_BREED = 56    # tot rij 9 staat rechts het maatje
 MAX_WOORD = 16         # zoveel letters kan je typen
 
 

@@ -18,7 +18,6 @@ from .kladblad import LEEG_ENTER, Kladblad
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 
 X = 2                       # linkerrand
-KOP = 15                    # waar de inhoud van een stap begint
 LEES, PLAN, REKEN, CONTROLE = range(4)
 PLAN_TOETS = {"+": "+", "-": "−", "−": "−", "x": "×", "X": "×", "*": "×", ":": ":", "/": ":", "o": "omzetten"}
 ANTW_TEKENS = set("0123456789,.€ -:umin")  # ook 11.20 en 1 u 35 min

@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.43.2 — Opgeruimd achter de schermen (2/3)
+- **Niets verandert voor het kind:** elk scherm ziet er precies hetzelfde uit (alle beelden vergeleken op 80×24 en
+  120×40), met woord voor woord dezelfde teksten.
+- Elke soort vraag (een gewone vraag, cijferen en de andere invoer-objecten, vraagstukken, Taal, Maten) loopt nu door
+  dezelfde lus: nakijken, de tweede kans, de tips, de leerstof en bewaren gebeuren overal op één manier. Een nieuw
+  soort oefening krijgt zo vanzelf dezelfde werkwijze.
+- De teksten voor het kind (de lof, de hulp bij het typen, de tips bij een vraagstuk, "Tip 2 van 3") staan op één
+  plaats, los van het tekenen.
+
 ## 0.43.1 — Opgeruimd achter de schermen (1/3)
 - **Niets verandert voor het kind:** elk scherm ziet er precies hetzelfde uit (alle beelden vergeleken op 80×24 en
   120×40).
