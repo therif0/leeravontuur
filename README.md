@@ -192,7 +192,8 @@ Daarna start je het ook met een **dubbelklik op leeravontuur-win.bat** in de map
 van op het bureaublad).
 `requirements.txt` installeert op Windows één klein pakket (`windows-curses`). Op Linux installeert het niets.
 
-Het venster moet minstens **80×24** tekens groot zijn.
+Het venster moet minstens **80×24** tekens groot zijn; het best is **120×40**. Is het kleiner, dan toont het
+programma bij het opstarten eerst het scherm **Venster**: hoe groot het venster nu is en wat elke grootte betekent.
 
 De wijzerklok (bij **De klok**) verschijnt in een eigen venster met tkinter, dat bij Python hoort. Op Linux moet je
 dat soms apart installeren: `sudo apt install python3-tk` (Ubuntu, Debian) of `sudo dnf install python3-tkinter`

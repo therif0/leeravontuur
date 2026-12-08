@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from dataclasses import replace
 
 from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE
-from ..kern import feedback, foutlog, herhaling, klok, leerjaren, licentie, stopslot
+from ..kern import feedback, foutlog, herhaling, klok, leerjaren, licentie, schermmaat, stopslot
 from ..kern.instellingen import Instellingen
 from ..kern.sessie import Sessie
 from .scherm import ENTER, ENTER_TOETS, ESC, Scherm, TerugNaar, Vergrendeld
@@ -173,6 +173,7 @@ class App:
         # Stoppen op slot (de ouder koos het kind al): meteen naar dat kind, zonder titelscherm of "Wie ben jij?"
         vast = None if ouder else stopslot.vergrendeld_kind(self.opslag)
         if vast is None:
+            self.venster_maat()
             self.startscherm()
         if self.opslag.probleem:  # bv. een teruggezette reservekopie: meteen zeggen, niet pas in het hoofdmenu
             self.s.lezer([HOOFD, "Let op"], [("! " + self.opslag.probleem, "accent")],
@@ -188,6 +189,36 @@ class App:
                 with zonder_onderbreken(stopslot.heeft_slot(self.opslag, kind.id)):
                     self.hoofdmenu()
             self.startscherm()  # Esc op het titelscherm sluit het programma
+
+    def venster_maat(self):
+        """Het scherm Venster (werk/schermgrootte.md): alleen bij het opstarten en alleen onder de beste maat. Toont de
+        grootte van nu (live, terwijl het kind de rand sleept) en wat elke maat betekent; Enter = verder."""
+        s = self.s
+        if getattr(s.win, "nep", False) and not getattr(s.win, "schermmaat", False):
+            return  # de schermtests spelen op 80×24 en zien dit scherm niet
+        h, w = s.maat()
+        if schermmaat.is_beste(w, h):
+            return
+        while True:
+            if s.te_klein():
+                continue
+            s.cursor(False)
+            h, w = s.maat()
+            goed = schermmaat.is_beste(w, h)
+            s.nieuw([HOOFD, schermmaat.TITEL],
+                    [("Enter", schermmaat.VERDER if goed else schermmaat.TOCH_VERDER, ENTER_TOETS),
+                     ("Esc", schermmaat.STOPPEN, ESC)])
+            regels = schermmaat.regels(w, h)
+            breedte = max(len(tekst) for tekst, _ in regels)
+            x, y = max(2, (w - breedte) // 2), max(2, (h - len(regels)) // 2 - 1)
+            for i, (tekst, rol) in enumerate(regels):
+                s.put(y + i, x, tekst, rol)
+            k = s.toets()
+            if k in ENTER:
+                return
+            if k == ESC:
+                raise SystemExit
+            # een andere grootte (KEY_RESIZE) of een andere toets: opnieuw tekenen
 
     def startscherm(self):
         s = self.s

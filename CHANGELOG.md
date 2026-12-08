@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.44.0 — Het scherm Venster bij het opstarten
+- **Is het venster kleiner dan 120×40** (de beste grootte), dan zie je bij het opstarten eerst het scherm **Venster**,
+  nog vóór het titelscherm. Het toont hoe groot het venster nu is en wat elke grootte betekent (80×24, 100×30,
+  120×30, 120×40), met ✔ voor wat al lukt en ✘ voor wat nog niet.
+- Terwijl je de rand van het venster sleept, past het scherm zich meteen aan. Op 120×40 staat er "✔ Zo is het goed!"
+  en ga je met Enter verder. Met Enter kan het ook altijd "toch verder" op een kleiner venster; Esc stopt.
+- Op 120×40 of groter zie je het scherm niet: het programma start gewoon. Het komt alleen bij het opstarten, niet
+  als je later naar het titelscherm teruggaat.
+- De kleinste grootte blijft 80×24.
+
 ## 0.43.3 — Opgeruimd achter de schermen (3/3)
 - **Niets verandert voor het kind:** elk scherm ziet er precies hetzelfde uit (alle beelden vergeleken op 80×24 en
   120×40).

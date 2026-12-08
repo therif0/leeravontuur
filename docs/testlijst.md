@@ -224,6 +224,9 @@ Doe dit na elke nieuwe versie, op je eigen computer. Vink af wat klopt; schrijf 
   `9 - 1 = 8` met de toetsen van het klavier; de kleine Enter werkt in de menu's en in het antwoord.
 - [ ] De muis: klikken op een menukeuze, een knop onderaan of de broodkruimel bovenaan werkt.
 - [ ] Het venster kleiner maken dan 80×24 geeft een melding; weer groter maken werkt gewoon verder.
+- [ ] Opstarten in een venster kleiner dan 120×40: eerst het scherm **Venster** met de grootte van nu. De rand slepen
+  past het getal en de ✔/✘ meteen aan; op 120×40 staat er "✔ Zo is het goed!" en Enter gaat naar het titelscherm.
+  Esc stopt. Opstarten op 120×40 of groter: meteen het titelscherm.
 
 ## 8. Stoppen en terugkomen
 - [ ] **Esc midden in een vraag** (typ eerst iets, en een regel in het klad): het kader "Wil je stoppen met deze

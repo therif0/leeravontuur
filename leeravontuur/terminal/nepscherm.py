@@ -31,9 +31,11 @@ MAX_ZONDER_TOETS = 200
 
 class NepScherm:
     nep = True
+    schermmaat = False  # het scherm Venster bij het opstarten: alleen in de tests die het zelf aanzetten
 
-    def __init__(self, toetsen=(), hoogte=24, breedte=80):
+    def __init__(self, toetsen=(), hoogte=24, breedte=80, schermmaat=False):
         self.h, self.w = hoogte, breedte
+        self.schermmaat = schermmaat
         self.toetsen = list(toetsen)
         self.raster = [[" "] * breedte for _ in range(hoogte)]
         self.beelden = []  # tekst van elk getoond scherm (bij elke refresh)

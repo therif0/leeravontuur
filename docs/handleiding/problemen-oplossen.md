@@ -76,6 +76,7 @@ weg in het ouderdeel → Kinderen → Pincode.
 | Wat je ziet | Oplossing |
 |---|---|
 | "Het venster is te klein" | Maak het terminalvenster groter: minstens 80 × 24 tekens. |
+| Bij het opstarten het scherm "Venster" | Het venster is kleiner dan 120 × 40, de beste grootte. Sleep de rand groter of zet het op volledig scherm; Enter gaat altijd verder. |
 | Vreemde tekens in plaats van lijnen of symbolen | Opties → Eenvoudige tekens → aan, of start met `--ascii`. |
 | Kleuren zijn moeilijk te onderscheiden | Opties → Kleuren (kleurenblind, hoog contrast). |
 | Klikken doet rare dingen, of je wil tekst kopiëren | Opties → Muis → uit, of start met `--geen-muis`. |

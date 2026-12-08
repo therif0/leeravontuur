@@ -164,6 +164,86 @@ class TestStart(Basis):
         self.assertNotIn("thema", app.voorrang)
 
 
+class TestVenster(Basis):
+    """Het scherm Venster (0.44.0, werk/schermgrootte.md): bij het opstarten, alleen onder 120×40."""
+    TITEL = "Druk op een toets om te beginnen"
+
+    def speel_maat(self, toetsen, h=24, w=80, **opties):
+        return self.speel(toetsen, hoogte=h, breedte=w, schermmaat=True, **opties)
+
+    def eerste(self, scherm, tekst):
+        return next((i for i, b in enumerate(scherm.beelden) if tekst in b), None)
+
+    def test_onder_de_beste_maat_eerst_venster_dan_titelscherm(self):
+        scherm, _ = self.speel_maat([OK])
+        self.assertIn("Leeravontuur › Venster", scherm.beelden[0])
+        self.assertIn("Je venster is nu 80 × 24.  Het best is 120 × 40.", scherm.beelden[0])
+        self.assertIn("[Enter] toch verder", scherm.beelden[0].splitlines()[-1])
+        self.assertNotIn(self.TITEL, scherm.beelden[0])
+        self.assertIsNotNone(self.eerste(scherm, self.TITEL))
+
+    def test_per_maat_een_vinkje_of_een_kruisje(self):
+        scherm, _ = self.speel_maat([OK], h=30, w=100)
+        b = scherm.beelden[0]
+        for regel in ("✔ 80 × 24", "✔ 100 × 30", "✘ 120 × 30", "✘ 120 × 40   Optimale grootte. Beste ervaring."):
+            self.assertIn(regel, b)
+
+    def test_groter_slepen_tot_120x40_dan_zo_is_het_goed_en_enter(self):
+        scherm, _ = self.speel_maat([("grootte", 30, 100), ("grootte", 40, 120), OK])
+        self.assertTrue(any("Je venster is nu 100 × 30." in b for b in scherm.beelden))  # live
+        goed = self.eerste(scherm, "✔ Zo is het goed!")
+        self.assertIsNotNone(goed)
+        self.assertIn("[Enter] verder", scherm.beelden[goed].splitlines()[-1])
+        self.assertGreater(self.eerste(scherm, self.TITEL), goed)  # niet vanzelf: pas na Enter
+
+    def test_esc_stopt(self):
+        scherm, _ = self.speel_maat([ESC])
+        self.assertIsNone(self.eerste(scherm, self.TITEL))
+
+    def test_klikken_op_de_knoppen(self):
+        scherm, _ = self.speel_maat([("klik_op", 10)])  # de acties van de knoppen: Enter en Esc
+        self.assertIsNotNone(self.eerste(scherm, self.TITEL))
+        scherm, _ = self.speel_maat([("klik_op", 27)])
+        self.assertIsNone(self.eerste(scherm, self.TITEL))
+
+    def test_op_de_beste_maat_of_groter_geen_venster(self):
+        for h, w in ((40, 120), (67, 240)):
+            scherm, _ = self.speel_maat([OK, OK, ESC], h=h, w=w)
+            self.assertFalse(self.ergens(scherm, "› Venster"))
+            self.assertIn(self.TITEL, scherm.beelden[0])
+
+    def test_kleiner_dan_80x24_te_klein_en_terug(self):
+        scherm, _ = self.speel_maat([("grootte", 20, 70), OK, ("grootte", 24, 80), OK])
+        self.assertTrue(self.ergens(scherm, "Het venster is te klein."))
+        self.assertIsNotNone(self.eerste(scherm, self.TITEL))
+
+    def test_alleen_bij_het_opstarten(self):
+        """Stoppen → het titelscherm: daar komt het scherm Venster niet meer."""
+        o = self.opslag(("Amira", "3"), ("Imrane", "5"))
+        scherm, _ = self.speel_maat([OK, OK, "1", hm("Stoppen"), OK, "2"], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Hallo Amira!"))
+        titel = self.eerste(scherm, self.TITEL)
+        self.assertFalse(any("› Venster" in b for b in scherm.beelden[titel:]))
+
+    def test_past_in_80x24_en_ascii(self):
+        scherm, _ = self.speel_maat([OK], voorrang={"ascii": True})
+        b = scherm.beelden[0]
+        self.assertTrue(all(ord(c) < 128 for c in b), b)
+        self.assertIn("80 x 24", b)
+        from leeravontuur.kern import schermmaat
+        for w, h in ((80, 24), (100, 30), (119, 39), (120, 39), (120, 40)):
+            for tekst, _ in schermmaat.regels(w, h):
+                self.assertLessEqual(len(tekst) + 4, 80, tekst)
+
+    def test_willekeurige_toetsen_nooit_een_crash(self):
+        import random
+        rnd = random.Random(7)
+        keuze = [OK, ESC, "a", " ", 9, curses.KEY_DOWN, curses.KEY_UP, ("grootte", 20, 70), ("grootte", 24, 80),
+                 ("grootte", 30, 100), ("grootte", 40, 120), ("klik", 5, 5), ("wiel", 1)]
+        for _ in range(20):
+            self.speel_maat([rnd.choice(keuze) for _ in range(40)])  # ToetsenOp of SystemExit: netjes
+
+
 class TestReeks(Basis):
     def test_reeks_van_tien_wordt_bewaard(self):
         o = self.opslag(("Test", "5"))
