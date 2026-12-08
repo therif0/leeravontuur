@@ -4,6 +4,8 @@ vraagstukvakken)."""
 
 from . import balk as B
 from . import rooster as R
+from . import schatten as SC
+from . import speurneus as SP
 from . import tabel as T
 from . import vraagstuk as VI
 from . import werkwoord as WW
@@ -13,7 +15,7 @@ REEKS = 10
 VAK = {"klokwoord": 22}  # breedte van het antwoordvak (anders VAK_STANDAARD)
 VAK_STANDAARD = 12
 # invoersoorten met een eigen invoer-object
-INVOER = {**R.INVOER, **B.INVOER, **VI.INVOER, **T.INVOER, "zinsdelen": ZD.ZinsdelenInvoer,
+INVOER = {**R.INVOER, **B.INVOER, **VI.INVOER, **SP.INVOER, **SC.INVOER, **T.INVOER, "zinsdelen": ZD.ZinsdelenInvoer,
           "werkwoord": WW.WerkwoordInvoer}
 # de vaste werkwijze: geen tweede kans waar raden te makkelijk is, of waar het object zelf stap voor stap nakijkt
 # (een invoer-object zegt dat zelf met `geen_tweede_kans = True`)

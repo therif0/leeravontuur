@@ -10,7 +10,9 @@ from fractions import Fraction
 from leeravontuur.kern import punten as P
 from leeravontuur.kern import verhaal as V
 from leeravontuur.kern.wiskunde import vraagstukken as VS
-from leeravontuur.terminal.vraagstuk import KeuzeInvoer, SpeurInvoer, VraagstukInvoer
+from leeravontuur.terminal.schatten import KeuzeInvoer
+from leeravontuur.terminal.speurneus import SpeurInvoer
+from leeravontuur.terminal.vraagstuk import VraagstukInvoer
 
 O = VS.VRAAGSTUKKEN
 JAREN = ["3", "4", "5", "6", "m1"]
