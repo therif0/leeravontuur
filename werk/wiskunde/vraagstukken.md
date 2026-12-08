@@ -4,7 +4,7 @@
 **Vak › domein:** Wiskunde › Vraagstukken (Oplossen, Speurneus, Schatten en controleren bestaan) · **Leerjaren:**
 L1–L6 · **Op.stap:** Probleemoplossend denken (denkstappen, heuristieken); Vraagstukken · **Minimumdoelen:** 4-2.6.x
 (enkelvoudige vraagstukken; denkstappen; heuristieken: tekening, schema, tabel, patroon, gissen en missen), 6-2.6.x
-(samengestelde vraagstukken; Polya; extra heuristieken) · **Zie ook:** [wiskunde-verhoudingen.md](wiskunde-verhoudingen.md)
+(samengestelde vraagstukken; Polya; extra heuristieken) · **Zie ook:** [wiskunde-verhoudingen.md](verhoudingen.md)
 
 ## Waarom
 ✔ Vraagstukken in 4 stappen met klad, Speurneus en Schatten (L3–m1), met structuren als samen, verschil, groepen,
@@ -69,7 +69,7 @@ De diagnose van Vraagstukken heeft al denkfouten per structuur. Nieuw:
    omgekeerd redeneren (alle jaren), ongelijke verdeling, omgekeerd evenredig, intrest, mengsels, bevolkingsdichtheid.
 2. **Heuristiek kiezen** als extra stap in "plannen"? **Aanbeveling:** alleen een tip ("Een tekening helpt hier"),
    geen extra stap; het klad bestaat al.
-3. **Verhoudingen en de regel van drie** krijgen een eigen bestand ([wiskunde-verhoudingen.md](wiskunde-verhoudingen.md));
+3. **Verhoudingen en de regel van drie** krijgen een eigen bestand ([wiskunde-verhoudingen.md](verhoudingen.md));
    hier alleen de vraagstukken.
 
 ## Fasen

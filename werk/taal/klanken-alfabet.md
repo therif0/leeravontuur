@@ -42,7 +42,7 @@ programma.
 
 ## Open vragen
 1. **Kort of lang horen** vraagt geluid. **Aanbeveling:** zonder geluid alleen de geschreven vorm (en de regel van de
-   lettergreep); horen hoort bij de algemene vraag over geluid in [overzicht.md](overzicht.md).
+   lettergreep); horen hoort bij de algemene vraag over geluid in [overzicht.md](../overzicht.md).
 2. **Alfabetisch ordenen** past ook op het einde van L2–L3 voor oudere kinderen (woordenboek). **Aanbeveling:** ja,
    ook op Makkelijk in L4.
 

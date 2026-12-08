@@ -4,7 +4,7 @@ Eén pagina om altijd in de juiste richting te werken. De details staan in [plan
 [todo.md](todo.md). De vader beslist; deze pagina wordt bijgestuurd op het einde van elke periode.
 
 ## Het doel
-**Twee doelen, even zwaar, om beurten:**
+**Twee doelen, even zwaar, om beurten** (tot de demo van 15/2/2027 gaat het product voor, de vader 8/12):
 - 🧒 **de zoon:** wat hij dit schooljaar nodig heeft, en dat hij niet vergeet wat hij al kan;
 - 🌍 **het product:** een leerprogramma dat ook andere Vlaamse kinderen, scholen en coaches kunnen gebruiken (Taal,
   Frans, coach, licenties: `werk/licentie.md`).
@@ -15,27 +15,33 @@ Elke periode hieronder dient vooral één van de twee. Zo krijgt elk doel zijn b
 korte reeksen met vragen uit alle (of gekozen) onderwerpen, met meer gewicht voor wat lang niet geoefend werd.
 
 ## De vaste datum
-**1 september 2027:** het 6de leerjaar. Dan schuiven de niveaus mee ("Heel moeilijk" = 2de middelbaar) en moet de
-schooljaarwissel werken. Die datum verschuift niet; al de rest kan schuiven.
+**Maandag 15 februari 2027: de demo in een school** die interesse heeft (de vader stelt voor vanaf zijn laptop).
+Tegen **10 februari** moet alles werken en stabiel zijn: alle wiskunde-hiaten L3–L6 gebouwd, daarna niets nieuws
+meer, alleen fouten (de vader, 8/12/2026). Die datum verschuift niet; al de rest kan schuiven.
+De datums van de zoon (examens vóór juni, dagtaak, schooljaarwissel op 1/9/2027) vallen voorlopig weg (8/12). Op
+1 september 2027 breekt er niets: de ouder zet het leerjaar van de zoon met de hand op het 6de.
 
 ## De periodes
 | Periode | Voor | Wat |
 |---|---|---|
-| tot november 2026 | 🧒 | ✔ 0.23.2 het slot op Stoppen → ✔ 0.24.0 Gemengd oefenen (ook "fris houden" in het rapport) → wiskunde bevroren (tot 7/12/2026) |
-| nu → Pasen 2027 | 🌍 🧒 | **Wiskunde niet meer bevroren** (de vader, 7/12/2026): verbeteringen aan wiskunde mogen weer, naast Taal (eerst een werkbestand, zoals altijd) · **Taal** (het plan: [taal.md](taal.md)): eerst ✔ **zinsontleding** (de vader, 7/11; 0.25), dan ✔ **werkwoordspelling** met de verleden tijd (0.26.0–0.26.2, 8/11: vóór de woordsoorten), dan **woordsoorten**, met de woordenlijsten |
-| Pasen → juni 2027 | 🧒 | **Examens** (de ouder stelt samen, het kind maakt het zonder hulp), klaar vóór de examens van juni · **rekenpuzzels** ("lolly + lolly = ijsje …") |
-| juni → 1 juli 2027 | 🧒 | **Dagtaak / vakantiewerk**: elke dag een taak van 30 à 60 minuten met pauzes en een gekozen rustdag; gemengd met spelletjes (woordzoeker, foutenzoeker, rekenpuzzels) en **begrijpend lezen** (een tekst met meerkeuzevragen) |
-| juli → 1 september 2027 | 🌍 🧒 | **Schooljaarwissel + leerlijnen tot 2de middelbaar** (de vaste datum) · wiskunde v2 uit de feedback van het jaar (schuift na september als het krap wordt) |
-| later | 🌍 | Taal 2–4 (spelling, zinsontleding, woordenschat en lezen), dictee, Frans, coach, Avontuur, handleidingproject, publicatie |
+| tot november 2026 | 🧒 | ✔ 0.23.2 het slot op Stoppen → ✔ 0.24.0 Gemengd oefenen → wiskunde bevroren (tot 7/12/2026) |
+| 7/11 → 8/12/2026 | 🧒 🌍 | ✔ Taal: zinsontleding (0.25), werkwoordspelling (0.26) · ✔ schermen 1.0 (0.27–0.40) · ✔ de audit (0.43) · ✔ het scherm Venster, de datum met kalender (0.44–0.45) |
+| **9/12/2026 → 10/2/2027** | 🌍 | **Wiskunde L3–L6 af** volgens de kaart [werk/wiskunde/README.md](../werk/wiskunde/README.md): 8 bouwstenen, 9 clusters, 0.46–0.51 · **1–10 februari bevroren**: testen, demo-gegevens, generale repetitie |
+| 15/2/2027 | 🌍 | **de demo** |
+| maart 2027 → | 🌍 | **Wiskunde L1–L2** (1ste graad; de 2de graad L3–L4 is er al): `L1` en `L2` in `kern/leerjaren.py`, elke leerlijn L1–L2 of "pas vanaf" |
+| daarna | 🌍 | **Taal L1–L6** (27 bestanden in `werk/taal/`, eerst een kaart zoals bij Wiskunde) → **Frans L5–L6** (`werk/frans/`) |
+| daarna | 🌍 | **Leerlingen:** vaardigheidspunten, rapporten voor de leerkracht, het niveau per leerling, een wachtwoord per leerling |
+| daarna | 🌍 | **Servermodus** (een eigen werkbestand): het programma op één server, leerlingen loggen in via SSH (PuTTY) of een webterminal |
+| daarna | 🌍 | **Beveiliging voor scholen** (zodra hun eisen er zijn), met de licentie |
+| geparkeerd | 🧒 | examens, rekenpuzzels, dagtaak/vakantiewerk, schooljaarwissel en leerlijnen tot 2de middelbaar, coach, Avontuur, dictee, handleidingproject, publicatie |
 
 ## De bouwstenen (waarom deze volgorde)
-**Gemengd oefenen → Examens → Dagtaak.** Elke stap bouwt op de vorige:
-- Elk onderwerp geeft op dezelfde manier een nieuwe vraag (`Onderwerp.maak(jaar)`, alle onderwerpen in
-  `kern/catalogus.py`), en één oefenscherm speelt een gemengde lijst (`Oefenaar.speel`, zoals Herhalen al doet).
-- Een **examen** = een gemengde reeks uit gekozen onderwerpen, zonder hulp, met het resultaat bewaard.
-- Een **dagtaak** = een gemengde reeks + een spelletje + een leestekst, elke dag, met een kalender.
-- Nog nodig: Maten (de eenhedentabel) in het gedeelde oefenscherm, schakelaars "zonder hulp" (geen tips, geen
-  tweede kans) en een plaats in de databank voor examens (een migratie).
+**Eerst wat overal terugkomt, dan de onderwerpen.** De 42 wiskundebestanden overlappen sterk; daarom komen eerst
+de gedeelde bouwstenen (een gewone keuzevraag, een ordenlijst, ≤ en ≥, een invultabel, een rasterveld, weergaven
+voor grafieken en figuren), daarna de clusters die erop steunen. Het rasterveld en de weergaven komen het laatst:
+die zijn het grootst, en wat erop steunt (Ruimtefiguren, een staafdiagram maken) staat bovenaan de snijlijn als het
+krap wordt. Elk onderwerp gebruikt de bestaande machine: `Onderwerp.maak(jaar)`, `kern/catalogus.py`, één
+Oefenaar, de vaste werkwijze.
 
 ## De regel voor nieuwe ideeën
 1. **Een fout die het kind merkt** → meteen (een eigen branch en PR).

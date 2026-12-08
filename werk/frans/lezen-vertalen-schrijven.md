@@ -45,7 +45,7 @@ het **onderwerp, de gedachtegang en specifieke informatie** te herkennen. Luiste
 
 ## Open vragen
 1. **Luisteren en spreken** vragen geluid (afspelen) en een microfoon (opnemen). **Aanbeveling:** niet nu; zie de
-   algemene vraag over geluid in [overzicht.md](overzicht.md). Voor Frans is luisteren wel belangrijk: bij de
+   algemene vraag over geluid in [overzicht.md](../overzicht.md). Voor Frans is luisteren wel belangrijk: bij de
    beslissing over geluid eerst aan Frans denken.
 2. **Vertalen nakijken** (typen) heeft veel juiste varianten. **Aanbeveling:** eerst woorden ordenen of meerkeuze;
    typen alleen voor korte zinnen met een lijst van toegelaten antwoorden.

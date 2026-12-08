@@ -1,4 +1,4 @@
-# Leeravontuur: to-do (stand 4/12/2026, 0.34.1)
+# Leeravontuur: to-do (stand 8/12/2026, 0.45.1)
 
 De richting en de volgorde staan in [koers.md](koers.md). Nieuwe ideeën: een fout die het kind merkt = meteen; past
 in de huidige periode = in de rij; al de rest = hier geparkeerd. De ideeën zelf staan in [werk/](../werk/README.md).
@@ -13,7 +13,9 @@ in de huidige periode = in de rij; al de rest = hier geparkeerd. De ideeën zelf
       [werk/structuur.md](../werk/structuur.md) nakijken.
 
 ## Volgende bouwstap (pas na akkoord)
-- [ ] Taal T2: Woordsoorten; later T6 de tekstoefening (het taaldossier). Zie [taal.md](taal.md).
+- [ ] **Wiskunde L3–L6 tegen de demo van 15/2/2027** (de vader, 8/12): eerst de antwoorden per cluster in
+      [werk/wiskunde/README.md](../werk/wiskunde/README.md), dan 0.46.0 (B1 Keuze, B3 ≤ ≥, B2 Ordenlijst, de
+      menu-indeling). De volgorde daarna: [koers.md](koers.md).
 - [ ] Opruimen voor pyflakes (een kleine aparte branch): ongebruikte imports, twee f-strings zonder {…}, een
       lusvariabele `random` in een test; de imports van `kern/catalogus.py` met een uitleg laten staan. Daarna kan
       pyflakes in de CI (de vader 23/11: akkoord).

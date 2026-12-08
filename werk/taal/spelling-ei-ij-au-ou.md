@@ -30,7 +30,7 @@ oefenbladen van het lager onderwijs en staat al in het grijze menu.
 - **Geen regel, wel woordbeelden.** Leer ze in groepjes: *ei*: klein, trein, geheim, plein, eind … · *ij*: tijd,
   wijs, rijk, prijs, blij …
 - **Woordfamilies** houden dezelfde letters: *tijd, tijdens, tijdschrift*.
-- **-lijk** is altijd met ij (zie [taal-spelling-doffe-klank.md](taal-spelling-doffe-klank.md)); **-heid** met ei.
+- **-lijk** is altijd met ij (zie [taal-spelling-doffe-klank.md](spelling-doffe-klank.md)); **-heid** met ei.
 - **au** in *auto, saus, paus, blauw, nauw*; **ou** in *oud, goud, koud, hout, touw, vrouw*.
 
 ## Denkfouten

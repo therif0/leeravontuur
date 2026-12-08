@@ -4,7 +4,7 @@
 **Vak › domein:** Taal › Spelling (grijs, "komt binnenkort") · **Leerjaren:** L1–L4 · **Op.stap:** Schrijven › Correct
 schrijven › Woorden schrijven (klankzuivere km/mk/mkm-woorden, woorden eindigend op een klinker, tweetekenklanken,
 aai/oei/ooi/eeuw/ieuw/uw, ng/nk, meerdere medeklinkers) · **Minimumdoel:** 4-1.2.5 (spelling van woordcategorieën)
-· **Zie ook:** [overzicht.md](overzicht.md) (spelling zonder dictee), `docs/taal.md` (T4)
+· **Zie ook:** [overzicht.md](../overzicht.md) (spelling zonder dictee), `docs/taal.md` (T4)
 
 ## Waarom
 Spelling staat in het menu als grijs domein. Dit bestand is de basis: woorden die je schrijft zoals je ze hoort, en de
@@ -47,7 +47,7 @@ Zonder dictee (geen geluid), dus het kind leest of ziet het woord niet voluit:
 
 ## Open vragen
 1. **Spelling zonder dictee:** het programma heeft geen geluid. **Aanbeveling:** zie de algemene vraag in
-   [overzicht.md](overzicht.md); hier: gatenwoord, foutenjager en woord bij een omschrijving.
+   [overzicht.md](../overzicht.md); hier: gatenwoord, foutenjager en woord bij een omschrijving.
 2. **Woordenlijsten:** per categorie een nagekeken lijst in `inhoud/taal/` (zoals `woorden.json`). **Aanbeveling:**
    Claude stelt ze op met de categorie en het leerjaar, de vader kijkt na.
 

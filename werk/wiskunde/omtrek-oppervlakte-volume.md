@@ -63,7 +63,7 @@ Volume: balk = lengte × breedte × hoogte; kubus = ribbe × ribbe × ribbe; cil
 ## Open vragen
 1. **Formules afleiden** (Op.stap) in de terminal: een figuur die je knipt en verschuift met halve blokjes?
    **Aanbeveling:** in de leerstof als stappenplaatje, niet als oefening.
-2. **Ruimtefiguren** (oppervlakte en volume): hier of bij [wiskunde-ruimtefiguren.md](wiskunde-ruimtefiguren.md)?
+2. **Ruimtefiguren** (oppervlakte en volume): hier of bij [wiskunde-ruimtefiguren.md](ruimtefiguren.md)?
    **Aanbeveling:** het rekenen hier, het herkennen en de ontvouwingen daar.
 
 ## Fasen

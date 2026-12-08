@@ -47,7 +47,7 @@ Op.stap vraagt daarnaast:
 ## Open vragen
 1. **"Snel uit het hoofd"** als snelrekenen-modus (60 s, 20 sommen) bij Procent, breuk en kommagetal? **Aanbeveling:**
    ja, want Op.stap noemt het paraat [F], net als de tafels.
-2. **Ordenen door elkaar:** zelfde invoer als bij Getallenas en ordenen ([wiskunde-getallenas-ordenen.md](wiskunde-getallenas-ordenen.md)).
+2. **Ordenen door elkaar:** zelfde invoer als bij Getallenas en ordenen ([wiskunde-getallenas-ordenen.md](getallenas-ordenen.md)).
 
 ## Fasen
 Pas als alles gekozen is.

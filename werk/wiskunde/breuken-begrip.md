@@ -61,7 +61,7 @@ breukenmuur). Dit bestand gaat over **wat** er geoefend wordt; de keuzes daar ge
    beide horen bij wiskunde v2.
 2. **Het geheel zoeken** als nieuw onderwerp of als soort in Herkennen? **Aanbeveling:** nieuwe soort in Herkennen
    (zelfde breukbalk), met een groter wordende balk.
-3. **L2 (helft, kwart, dubbel)** hangt af van "L1–L2 in het programma" ([overzicht.md](overzicht.md)).
+3. **L2 (helft, kwart, dubbel)** hangt af van "L1–L2 in het programma" ([overzicht.md](../overzicht.md)).
 
 ## Fasen
 Pas als alles gekozen is.

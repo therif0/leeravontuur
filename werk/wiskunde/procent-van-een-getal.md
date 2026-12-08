@@ -48,7 +48,7 @@ L5–L6 · **Op.stap:** Bewerkingen › Breuk/procent van een getal; Getallenken
 
 ## Open vragen
 1. **Groeipercentage van m1 naar L6** (zoals Op.stap)? **Aanbeveling:** ja.
-2. **Relatief vergelijken** hier of bij Verhoudingen ([wiskunde-verhoudingen.md](wiskunde-verhoudingen.md))?
+2. **Relatief vergelijken** hier of bij Verhoudingen ([wiskunde-verhoudingen.md](verhoudingen.md))?
    **Aanbeveling:** bij Verhoudingen; hier alleen een verwijzing in de leerstof.
 
 ## Fasen

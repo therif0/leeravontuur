@@ -47,7 +47,7 @@ De diagnose van De klok heeft al codes (half drie = 3:30, wijzers verwisseld …
 - (nog niets)
 
 ## Open vragen
-1. **L1–L2 leerlijn** (alleen uren, dan halve uren): hangt af van "L1–L2 in het programma" ([overzicht.md](overzicht.md)).
+1. **L1–L2 leerlijn** (alleen uren, dan halve uren): hangt af van "L1–L2 in het programma" ([overzicht.md](../overzicht.md)).
 2. **Anker-stap:** zie de keuze in rekentaal.md; dit bestand neemt die over.
 
 ## Fasen

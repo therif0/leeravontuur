@@ -4,7 +4,7 @@
 **Vak › domein:** Wiskunde › Getallen › Afronden (bestaat) · **Leerjaren:** L3–L6 · **Op.stap:** Getallenkennis ›
 Natuurlijke getallen › "afronden en schatten" (≤ 1 000 tot ≤ 10 miljard); Positieve rationale getallen (decimale
 getallen en procenten afronden) · **Minimumdoelen:** 4-2.1.x, 6-2.1.x · **Zie ook:**
-[wiskunde-schattend-rekenen.md](wiskunde-schattend-rekenen.md)
+[wiskunde-schattend-rekenen.md](schattend-rekenen.md)
 
 ## Waarom
 ✔ `wiskunde.getallen.afronden` rondt af op een gevraagde plaats (L6 tot op 1 d). Nog niet:

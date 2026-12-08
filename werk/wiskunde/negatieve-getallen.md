@@ -3,7 +3,7 @@
 **Status:** idee (3/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
 **Vak › domein:** Wiskunde › Getallen · **Leerjaren:** L4–L6 · **Op.stap:** Getallenkennis › Gehele getallen
 (getallenas, schematische voorstellingen, begrippen) · **Minimumdoelen:** 4-2.1.x (tot −10), 6-2.1.x (tot −20,
-afstand) · **Zie ook:** [wiskunde-temperatuur.md](wiskunde-temperatuur.md)
+afstand) · **Zie ook:** [wiskunde-temperatuur.md](temperatuur.md)
 
 ## Waarom
 ◐ De Getallenlijn heeft vanaf L5 `negatief: true` en een soort "temperatuur". Wat ontbreekt:

@@ -8,7 +8,7 @@ aftrekken tot 20 paraat)
 ## Waarom
 Hoofdrekenen › Optellen en aftrekken begint in L3 (tot 100). Op.stap legt in L1 de **sommen tot 20 paraat** [F] en de
 vaste **types** met een vaste denkstap (splits de tweede term). In L2 komen die types tot 100. Zonder deze basis kan
-een jonger kind het programma niet gebruiken. Hangt af van "L1–L2 in het programma" ([overzicht.md](overzicht.md)).
+een jonger kind het programma niet gebruiken. Hangt af van "L1–L2 in het programma" ([overzicht.md](../overzicht.md)).
 
 ## Wat het kind moet kennen en kunnen
 | Leerjaar | Types (in de volgorde van Op.stap) | Handig |

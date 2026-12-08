@@ -32,7 +32,7 @@ was, of het moet het juiste woord bij een prentje of omschrijving kiezen. Hardop
 
 ## Leerstof
 - **Lange woorden:** splits in klankgroepen of in stukjes die je kent (voorvoegsel, grondwoord, achtervoegsel).
-- **Vreemde woorden:** een lijst klank → letters (zie [taal-leenwoorden.md](taal-leenwoorden.md)).
+- **Vreemde woorden:** een lijst klank → letters (zie [taal-leenwoorden.md](leenwoorden.md)).
 
 ## Denkfouten
 | Code | Het kind doet | Wat het programma zegt |
@@ -46,7 +46,7 @@ was, of het moet het juiste woord bij een prentje of omschrijving kiezen. Hardop
 1. **Hardop lezen meten** kan alleen met een microfoon en spraakherkenning. **Aanbeveling:** niet doen; flitslezen en
    tempo met Enter (de ouder luistert mee) zijn genoeg.
 2. **Voor wie:** technisch lezen is vooral L1–L3. **Aanbeveling:** wachten op de keuze "L1–L2 in het programma"
-   ([overzicht.md](overzicht.md)); de L3–L4-leenwoorden kunnen eerder, samen met de spelling van leenwoorden.
+   ([overzicht.md](../overzicht.md)); de L3–L4-leenwoorden kunnen eerder, samen met de spelling van leenwoorden.
 
 ## Fasen
 Pas als alles gekozen is.

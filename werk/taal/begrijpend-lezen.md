@@ -45,7 +45,7 @@ Een korte tekst (± 150–400 woorden volgens het leerjaar, op 80 × 24 met scro
 - **Voor het lezen:** titel en prentjes bekijken, wat weet ik al, waarom lees ik dit?
 - **Tijdens:** stop bij een moeilijk woord (de zin rond het woord), volg verwijswoorden terug.
 - **Na:** wat is het belangrijkste? kan ik het in één zin zeggen?
-- **Signaalwoorden** (zie [taal-zinnen-en-teksten-schrijven.md](taal-zinnen-en-teksten-schrijven.md)).
+- **Signaalwoorden** (zie [taal-zinnen-en-teksten-schrijven.md](zinnen-en-teksten-schrijven.md)).
 - **Terugzoeken:** het antwoord op een letterlijke vraag staat in de tekst; zoek het woord uit de vraag.
 
 ## Denkfouten

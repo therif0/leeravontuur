@@ -8,7 +8,7 @@
 Het programma begint in het 3de leerjaar (`kern/leerjaren.py`). Alles wat een kind in L1 en L2 over getallen leert,
 ontbreekt dus. Op.stap noemt de splitsingen tot 10 en de getalbeelden **paraat** [F]: dat is de basis van al het
 rekenen erna. Voor het product (andere Vlaamse kinderen) is dit het eerste wat een ouder van een kind in L1 zoekt.
-Hangt af van de vraag "L1 en L2 in het programma?" in [overzicht.md](overzicht.md).
+Hangt af van de vraag "L1 en L2 in het programma?" in [overzicht.md](../overzicht.md).
 
 ## Wat het kind moet kennen en kunnen
 | | L1 (tot 20) | L2 (tot 100) |

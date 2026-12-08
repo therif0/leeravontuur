@@ -4,7 +4,7 @@
 **Vak › domein:** Wiskunde › Meten (of Tijd, geld en snelheid) · **Leerjaren:** L3–L6 · **Op.stap:** Meten en metend
 rekenen › Temperatuur (vriespunt, smeltpunt, kookpunt; aflezen en noteren; temperatuurintervallen) ·
 **Minimumdoelen:** 4-2.3.x (0 °C, 100 °C; tot op 1 °C), 6-2.3.x (temperatuurintervallen) · **Zie ook:**
-[wiskunde-negatieve-getallen.md](wiskunde-negatieve-getallen.md)
+[wiskunde-negatieve-getallen.md](negatieve-getallen.md)
 
 ## Waarom
 ◐ De Getallenlijn heeft vanaf L5 een soort "temperatuur". Op.stap heeft een eigen subdomein vanaf **L3**: °C, vriespunt
