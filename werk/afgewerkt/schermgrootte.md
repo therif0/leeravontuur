@@ -1,14 +1,12 @@
 # Schermgrootte: bij het opstarten helpen om de beste grootte te kiezen
 
-**Status:** in aanbouw ("actie" voor V1 en V2: de vader, 8/12/2026).
-
-**Hervatten:** V1 op branch `venster-v1` (0.44.0), V2 erop gestapeld op `venster-v2` (0.44.1). Elke versie een pull
-request naar `main`; samenvoegen pas na akkoord van de vader. Daarna een volledig verslag.
-**Nu:** V1 klaar (PR #110). V2 gebouwd (variant A), wacht op de keuze van de vader:
-- **A (gebouwd):** op een smal venster staat het klad in elke stap onder Vraag (anders paste de lange melding na een
-  fout antwoord in stap 1 nergens). Gevolg: op 80×24 geen spiekbrief meer in stap 1 en 2 (vroeger in 766 van de
-  1 133 beelden).
-- **B:** op een smal venster in stap 1 en 2 de oude indeling met spiekbrief; de melding daar helemaal in Vraag.
+**Status:** gebouwd (0.44.0–0.44.1, samengevoegd 8/12/2026: therif0/leeravontuur#110, #111). Release v0.44.0.
+- **0.44.0:** het scherm Venster bij het opstarten (onder 120×40), de maten op één plaats (`kern/schermmaat.py`).
+- **0.44.1:** elke melding van Oplossen helemaal in het vak Klad (#102). Afwijking van het plan: op een smal venster
+  staat het klad in elke stap onder Vraag (anders paste de lange melding na een fout antwoord in stap 1 nergens).
+  Gevolg: op 80×24 geen spiekbrief in stap 1 en 2. De vader voegde het zo samen (variant A).
+- Na 0.44.1 nog afgekapt (gemeten): de hint bij Vraagstukken op elke grootte (2 regels), de melding bij Taal en bij
+  een gewone vraag alleen op 80×24. De vader beslist of de hint meer regels krijgt.
 
 ## Waarom
 De vader testte Vraagstukken › Oplossen op 80×24: de melding ("! Dit kan ik niet lezen. Kijk je getallen en tekens
