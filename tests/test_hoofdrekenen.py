@@ -49,12 +49,13 @@ class TestGeneratoren(unittest.TestCase):
 
     def test_niveaus(self):
         rng = random.Random(4)
-        for _ in range(200):
-            v = H.PLUSMIN.maak("4", rng=rng)
+        for _ in range(200):  # 0.47: L3 tot 1 000 zonder komma; kommagetallen vanaf L4 (tot op 1 h)
+            v = H.PLUSMIN.maak("3", rng=rng)
             self.assertEqual(v.antwoord, v.antwoord.to_integral_value())
             self.assertGreaterEqual(v.antwoord, 0)
+            self.assertLessEqual(v.antwoord, 1000)
         self.assertTrue(any(H.PLUSMIN.maak("m1", rng=rng).antwoord < 0 for _ in range(300)))
-        self.assertFalse(H.MAALDEEL10.aangeboden("3"))
+        self.assertTrue(H.MAALDEEL10.aangeboden("3"))  # 0.47: × en : 10 en 100 al in L3
 
     def test_herhaling_behoudt_de_tafel(self):
         v = H.TAFELS.maak("5", data={"tafel": 7})

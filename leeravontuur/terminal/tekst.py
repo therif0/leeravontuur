@@ -1,11 +1,16 @@
 """Tekst afbreken voor een vak: één plaats, zodat elk scherm een melding, hint of uitleg op dezelfde manier breekt."""
 
+import re
 import textwrap
+
+_DUIZENDTAL = re.compile(r"(?<=\d) (?=\d{3}(?!\d))")  # de spatie in 9 971 683: daar breekt een getal nooit
+_VAST = "\u00a0"  # textwrap breekt niet op een harde spatie
 
 
 def regels(tekst, breed, inspring=""):
-    """De tekst gebroken op breed (minstens één regel, ook als de tekst leeg is)."""
-    return textwrap.wrap(tekst, breed, subsequent_indent=inspring) or [""]
+    """De tekst gebroken op breed (minstens één regel, ook als de tekst leeg is); een groot getal blijft heel."""
+    vast = _DUIZENDTAL.sub(_VAST, tekst)
+    return [r.replace(_VAST, " ") for r in textwrap.wrap(vast, breed, subsequent_indent=inspring)] or [""]
 
 
 def hint_regels(tekst, breed):

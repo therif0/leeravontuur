@@ -73,7 +73,9 @@ class TestGeneratoren(unittest.TestCase):
 
     def controleer(self, o, v):
         d = v.data
-        if o is G.PLAATSWAARDE:
+        if o is G.PLAATSWAARDE and d["soort"] in G.LEES_SOORTEN:
+            pass  # lezen en schrijven, miljoen, romeins: tests/test_getallen_c1.py
+        elif o is G.PLAATSWAARDE:
             g = D(d["getal"])
             cijfer = int(abs(g).scaleb(-d["k"])) % 10
             if d["soort"] == "cijfer":
@@ -88,8 +90,8 @@ class TestGeneratoren(unittest.TestCase):
         elif o is G.DEELBAARHEID and d["soort"] == "deelbaar":
             self.assertEqual(v.antwoord, "ja" if d["n"] % d["deler"] == 0 else "nee")
             self.assertEqual(v.invoer, "janee")
-        elif o is G.GETALLENLIJN and d["soort"] in G.VERGELIJK_SOORTEN:
-            pass  # vergelijken en ordenen: tests/test_bouwstenen.py
+        elif o is G.GETALLENLIJN and (d["soort"] in G.VERGELIJK_SOORTEN or d["soort"] in G.TEL_SOORTEN):
+            pass  # vergelijken en ordenen (tests/test_bouwstenen.py), tellen (tests/test_getallen_c1.py)
         elif o is G.GETALLENLIJN:
             lijn = v.model
             self.assertIsInstance(lijn, Getallenlijn)
@@ -109,6 +111,9 @@ class TestGeneratoren(unittest.TestCase):
     def test_negatief_pas_vanaf_5(self):
         rng = random.Random(2)
         def kleinste(v):
+            if v.data["soort"] in G.TEL_SOORTEN:
+                return min([D(x) for x in v.data.get("rij", [])] + [D(v.data.get("a", 0)), D(v.data.get("g", 0)),
+                                                                    v.antwoord])
             if v.data["soort"] in G.VERGELIJK_SOORTEN:
                 return min(D(g) for g in v.data.get("getallen", [v.data.get("a"), v.data.get("b")]))
             return v.model.van
@@ -289,7 +294,8 @@ class TestSchermen(Basis):
 
     def test_spiekbrief(self):
         scherm, _ = self.speel([*naar_spiekbrief("Getallen"), ESC, ESC, ESC, ESC])
-        self.assertTrue(self.ergens(scherm, "DEELBAAR DOOR"))
+        self.assertTrue(self.ergens(scherm, "PLAATSWAARDE"))
+        self.assertTrue(self.ergens(scherm, "vierduizend zeventig"))
 
 
 if __name__ == "__main__":

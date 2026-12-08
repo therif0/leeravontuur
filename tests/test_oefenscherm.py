@@ -153,6 +153,10 @@ class TestEenAfbreking(unittest.TestCase):
             self.assertIs(mod.uitleg_regels, tekst.uitleg_regels)
         self.assertEqual(tekst.regels("", 10), [""])
         self.assertEqual(tekst.hint_regels("Typ een getal · Enter", 14), ["Typ een getal", "Enter"])
+        # een groot getal breekt nooit midden in (9 971 683 113,6 op één regel), andere spaties wel
+        self.assertEqual(tekst.regels("de honderdtallen in 9 971 683 113,6?", 30),
+                         ["de honderdtallen in", "9 971 683 113,6?"])
+        self.assertEqual(tekst.regels("van 12 345 tot 999", 10), ["van 12 345", "tot 999"])
 
 
 class TestHeleHint(Basis):

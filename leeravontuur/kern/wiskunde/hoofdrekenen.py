@@ -281,7 +281,7 @@ class MaalDeel10(Onderwerp):
     vast = ("op", "m")
 
     def maak_met(self, p, rng, data=None):
-        machten = [D(m) for m in p["machten"]]
+        machten = [D(str(m)) for m in p["machten"]]  # str: 0.1 uit JSON is een float (D(0.1) is niet precies 0,1)
         for _ in range(200):
             m = D(data["m"]) if data and "m" in data else rng.choice(machten)
             op = data["op"] if data and "op" in data else rng.choice("×:")
@@ -460,7 +460,10 @@ class Splitsen(Onderwerp):
         else:
             soort = "maal_splitsen"
             f = D(rng.randint(3, 9))
-            if p["komma"] and rng.random() < 0.4:
+            if p["te_te"] and rng.random() < 0.3:  # TE × TE (vanaf het 4de): 23 × 14 = 20 × 14 + 3 × 14
+                f = D(rng.randint(11, 19))
+                a = D(rng.choice([x for x in range(21, 100) if x % 10]))
+            elif p["komma"] and rng.random() < 0.4:
                 a = D(rng.choice([x for x in range(11, 100) if x % 10])) / 10   # 2,4
             else:
                 a = D(rng.choice([x for x in range(11, max(12, p["groot"]) + 1) if x % 10]))
