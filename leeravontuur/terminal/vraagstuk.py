@@ -1,8 +1,6 @@
 """Een vraagstuk oplossen in 4 stappen: Lees (gegeven en gevraagd), Plan, Reken (klad) en Controle (antwoord).
 
 Een invoer-object voor terminal/oefenaar.py (zie terminal/rooster.py), met een paar extra's:
-  eigen_tekst  het object tekent zelf het verhaal (de Oefenaar zet de vraag niet bovenaan)
-  eigen_tip    '?' gaat naar het object: elke keer een volgende tip (die tekent het object zelf)
   extra        wat er bij het antwoord bewaard wordt (tips, klad, eerste poging …), ook voor de punten
   uitleg_na    de uitleg na het nakijken (in de plaats van Onderwerp.uitleg)
 Meteen antwoorden mag. Is dat fout, dan krijgt het kind één keer een hulpje en de vraag om klad te maken.
@@ -32,8 +30,6 @@ NAAST_MAATJE, MAATJE_ONDER = 58, 9   # tot rij 9 staat rechts het maatje: daar i
 class VraagstukInvoer(Plaats):
     x0 = X                      # de linkerkant (het verhaal, de namen van de stappen)
 
-    eigen_tekst = True
-    eigen_tip = True
     geen_tweede_kans = True  # een eigen tweede kans per stap
     uitwerking = True        # na het nakijken de oplossing tonen; zonder hulp (een examen) niet: dat zet de Oefenaar
     tweede_kans = True       # de eigen tweede kans (een hulpje en klad maken); een examen: uit (zet de Oefenaar)
@@ -579,8 +575,6 @@ class _MetTip(Plaats):
     uitwerking = True  # na het nakijken tonen wat juist was; zonder hulp (een examen) niet: dat zet de Oefenaar
     x0 = X
     """Een invoer-object dat zelf de tip toont (onderaan) en bewaart of er een tip gebruikt werd."""
-    eigen_tekst = True
-    eigen_tip = True
     tip_aan = False
 
     @property

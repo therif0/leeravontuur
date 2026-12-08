@@ -1,5 +1,5 @@
 """De werkwoordmachine: een zin met een gat, het denkschema in stappen (Taal › Werkwoordspelling, docs/taal.md). Een
-invoer-object voor terminal/oefenaar.py, zoals de zinsontleder (eigen_tekst, eigen_tip, extra, uitleg_na).
+invoer-object voor terminal/oefenaar.py, zoals de zinsontleder (extra, uitleg_na).
 
 De vader (10/11):
 - stap voor stap zoals bij Zinsdelen: wie doet het, de stam, de regel ('t kofschip), dan de vorm typen;
@@ -18,7 +18,6 @@ from .scherm import BACKSPACE, ENTER, ESC, HULP, teken_van
 from .stappenhulp import StappenHulp
 
 TAB = 9
-RIJ = 6                # de zin: RIJ rijen onder de opdracht (onder het maatje), op kolom x0 + 3
 OPDRACHT_BREED = 56    # tot rij 9 staat rechts het maatje
 MAX_WOORD = 16         # zoveel letters kan je typen
 

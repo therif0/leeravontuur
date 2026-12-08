@@ -10,7 +10,7 @@ Schatten en controleren (5b). Een mengklasse voor de Oefenaar (terminal/oefenaar
 Speurneus en Schatten (5b): het verhaal en de keuzes (`vak_regels` van het object) in Vraag, de tip in Tip, de
 spiekbrief; rechts het maatje, bij de Speurneus met Stappen (Welke regel? Waarom fout?) eronder.
 Het object zelf (terminal/vraagstuk.py; VraagstukInvoer met vakken = True) doet de toetsen, de tips en het nakijken;
-het bewaren gebeurt zoals in Oefenaar._stel_vraag (de weg van een object met eigen_tekst)."""
+het bewaren gebeurt zoals bij de andere invoer-objecten (OefenScherm._stel_rooster)."""
 
 import curses
 import random
@@ -75,7 +75,7 @@ class VraagstukVakken:
         spiek = bool(o.spiekbrief()) and self.hulp.spiekbrief
         if oplossen:
             obj.vakken = True
-        if oplossen or taal:  # een eigen tweede kans: volgens de Hulp (zoals Oefenaar._stel_vraag)
+        if oplossen or taal:  # een eigen tweede kans: volgens de Hulp (zoals _stel_gewoon)
             obj.tweede_kans = self.hulp.tweede_kans
         if taal:
             obj.spiekbrief_aan = spiek
@@ -127,7 +127,7 @@ class VraagstukVakken:
             if k == HULP:
                 if not self.hulp.tips:
                     continue
-                if spiek and obj.tips_op:  # alle tips gegeven: de spiekbrief (zoals Oefenaar._stel_vraag)
+                if spiek and obj.tips_op:  # alle tips gegeven: de spiekbrief (zoals _stel_gewoon)
                     tip = tip_gebruikt = True
                     obj.spiekbrief_bekeken()
                     self.spiekbrief(kr + ["Leerstof"], o, v)
@@ -136,7 +136,7 @@ class VraagstukVakken:
             if uit is None:
                 continue
             buf, getal = uit
-            # nakijken en bewaren zoals Oefenaar._stel_vraag (een object met eigen_tekst en een eigen tweede kans)
+            # nakijken en bewaren zoals _stel_rooster (een object met een eigen tweede kans)
             goed = o.nakijken(v, getal) and not obj.fouten
             d = (obj.diagnose or o.diagnose_rijen(v, obj.rijen())) or o.diagnose(v, getal)
             extra_data = {"stapfouten": obj.fouten} if obj.fouten else None

@@ -7,8 +7,6 @@ from .invoer import Plaats
 
 class StappenHulp(Plaats):
     x0 = 4                    # de linkerkant: de opdracht; de zin staat 3 verder
-    eigen_tekst = True        # het object tekent zelf de vraag
-    eigen_tip = True          # F1 gaat naar het object
     geen_tweede_kans = True   # het object kijkt zelf stap voor stap na (met een eigen tweede kans)
     vraag_is_zin = True       # in het rapport is de vraag de zin zelf (geen " ?" erachter)
 

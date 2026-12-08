@@ -4,7 +4,6 @@ De keuze en de vragen komen uit de kern (kern/reeks.py); de thema's zijn de dome
 (curriculum.gemengd_themas), dus Taal komt er later vanzelf bij. Het kind kiest de thema's, of de ouder legde ze vast
 (Ouders › Kinderen › kind › Gemengd oefenen: vast, of één keer)."""
 
-from dataclasses import replace
 
 from ...kern import reeks
 from .. import curriculum as CU

@@ -29,7 +29,6 @@ ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 
               "plek": "Typ bv. C4 (of (3, −2) in een assenstelsel).",
               "klokwoord": "Typ bv. kwart over drie, half vier of vijf voor half vier."}
 VAK = {"klokwoord": 22}  # breedte van het antwoordvak (standaard 12)
-LINKS = 60  # met een klokvenster blijft de tekst links van deze kolom (het venster is hoogstens een kwart breed)
 # invoersoorten met een eigen invoer-object
 INVOER = {**R.INVOER, **B.INVOER, **VI.INVOER, **T.INVOER, "zinsdelen": ZD.ZinsdelenInvoer,
           "werkwoord": WW.WerkwoordInvoer}

@@ -91,7 +91,7 @@ class OefenScherm:
 
     def _stel_rooster(self, kr, o, v, soort, ses, nr, resultaten, vrij):
         """Een invoer-object in vakken: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
-        schatkaart en de wijzers (fase 4b). Hetzelfde nakijken en bewaren als Oefenaar._stel_vraag, ook de tweede
+        schatkaart en de wijzers (fase 4b). Hetzelfde nakijken en bewaren als _stel_gewoon, ook de tweede
         kans (niet waar het object zelf stap voor stap nakijkt: GEEN_TWEEDE_KANS)."""
         s = self.s
         obj = INVOER[v.invoer](v, o)
@@ -167,7 +167,7 @@ class OefenScherm:
             buf, getal = uit
             goed = o.nakijken(v, getal) and not obj.fouten
             d = (obj.diagnose or o.diagnose_rijen(v, obj.rijen())) or o.diagnose(v, getal)
-            if not goed and tweede and eerste_fout is None:  # de tweede kans (zoals Oefenaar._stel_vraag)
+            if not goed and tweede and eerste_fout is None:  # de tweede kans (zoals _stel_gewoon)
                 eerste_fout = buf.strip()
                 self.kans_melding = (d[1] if d else "Nog niet juist.") + " Probeer nog eens."
                 goed, d, getal = None, None, None
@@ -394,11 +394,10 @@ class OefenScherm:
     # ---- een vraag met een gewoon antwoordvak (fase 3) ----------------------------------
 
     def _stel_gewoon(self, kr, o, v, soort, ses, nr, resultaten, vrij):
-        """Een vraag met een gewoon antwoordvak in vakken. Dezelfde werkwijze, hetzelfde nakijken en bewaren als
-        Oefenaar._stel_vraag: klad (Tab, waar er klad is), getrapte tips (F1), dan de spiekbrief, één tweede kans.
+        """Een vraag met een gewoon antwoordvak in vakken. De vaste werkwijze: klad (Tab, waar er klad is), getrapte tips (F1), dan de spiekbrief, één tweede kans.
         F3 = Rustig aan of uit (onthouden per kind)."""
         s = self.s
-        lijnen = [v.model] if v.invoer == "lijn" else None  # aanduiden: de zoomstapel (zoals Oefenaar._stel_vraag)
+        lijnen = [v.model] if v.invoer == "lijn" else None  # aanduiden: de zoomstapel
         digi = v.invoer == "klok"  # een tijdstip typ je op het digitale klokje (#21)
         kb = Kladblad() if not lijnen and o.klad_voor(v) else None
         verplicht = kb is not None and o.klad_voor(v) == "verplicht"
@@ -426,7 +425,7 @@ class OefenScherm:
                            ("Esc", "stoppen", ESC)]
             else:
                 tip_knop = "leerstof" if spiek and t.tip_nr % periode == periode - 1 else "tip"
-                if lijnen:  # aanduiden: de pijl, zoomen en Enter (zoals Oefenaar._stel_vraag)
+                if lijnen:  # aanduiden: de pijl, zoomen en Enter
                     eerst = [("←→", "pijl", None), ("+", "zoom in", ord("+")), ("−", "zoom uit", ord("-")),
                              ("Enter", "hier!", 10)]
                 else:
@@ -560,8 +559,7 @@ class OefenScherm:
 
     def nagekeken(self, o, v, t, goed, d, analyse, klad_ok, extra, vrij):
         """Wat er na het nakijken staat: de kop (in het vak Vraag), de uitleg ("Wat ging er mis?") en, waar de kern
-        een voorbeeld heeft, "Zo kan het" (de stappen; naast jouw klad als er een klad-kolom is). Dezelfde teksten als
-        in Oefenaar._stel_vraag."""
+        een voorbeeld heeft, "Zo kan het" (de stappen; naast jouw klad als er een klad-kolom is)."""
         opl = o.oplossing_of_niets(v) if o.klad_voor(v) else None
         stappen = [st.reken for st in opl.stappen] if opl and opl.stappen else []
         waarom = ([st.waarom for st in opl.stappen if st.waarom] or o.uitleg(v)[:2]) if stappen else o.uitleg(v)
@@ -599,8 +597,7 @@ class OefenScherm:
     # ---- het vak Vraag: de band, het model (of de getallenlijn), het antwoord, de melding (fase 3 en 4a) ----------
 
     def huidig_model(self, v, t):
-        """Het model dat nu bij de vraag hoort: tijdens de vraag v.model, na het nakijken v.model_na (zoals
-        Oefenaar._stel_vraag). Bij aanduiden is de getallenlijn zelf het antwoord: geen model."""
+        """Het model dat nu bij de vraag hoort: tijdens de vraag v.model, na het nakijken v.model_na. Bij aanduiden is de getallenlijn zelf het antwoord: geen model."""
         if t.lijnen:
             return None
         return v.model if t.goed is None else (v.model_na or v.model)

@@ -14,7 +14,7 @@ en een probleem met het venster het programma nooit doet vastlopen. Praten gaat 
 
 Het venster moet de oefening nooit in de weg zitten: het blijft bovenop zolang er een klok in beeld is (en
 verdwijnt daarna), neemt de toetsen niet over (Windows), en komt naast de terminal of rechtsboven, nooit breder
-dan een kwart van het scherm. De terminal houdt dan zijn tekst links (terminal/oefenaar.py, LINKS).
+dan een kwart van het scherm. De terminal laat dan de kolom van het maatje vrij (terminal/indeling.py).
 Een bewaarde plek (LEERAVONTUUR_KLOKPLEK, JSON) gaat voor.
 """
 

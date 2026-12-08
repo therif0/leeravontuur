@@ -1,5 +1,5 @@
 """De zinsontleder: een zin als woordblokjes, de zinsdelen aanduiden (Taal, docs/taal.md). Een invoer-object voor
-terminal/oefenaar.py, zoals het vraagstuk (eigen_tekst, eigen_tip, extra, uitleg_na).
+terminal/oefenaar.py, zoals het vraagstuk (extra, uitleg_na).
 
 De vader (7/11):
 - stap voor stap zoals op school (pv → o → lv → mv; op Makkelijk eerst in zinsdelen verdelen);
@@ -19,7 +19,6 @@ from .scherm import BACKSPACE, ENTER, ESC, HULP, teken_van
 from .stappenhulp import StappenHulp
 
 TAB = 9
-RIJ = 6                # de zin: RIJ rijen onder de opdracht, op kolom x0 + 3 (2 spaties tussen de woorden)
 OPDRACHT_BREED = 56    # tot rij 9 staat rechts het maatje
 VERDELEN = "verdelen"
 LETTERS = {"p": "pv", "o": "o", "g": "wwg", "n": "nwg", "l": "lv", "m": "mv", "b": "bwb"}

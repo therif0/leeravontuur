@@ -6,7 +6,6 @@ import textwrap
 from ...kern import avatar as A
 from ...kern import winkel as W
 from ...kern import instellingen
-from ...kern.instellingen import STRAFFEN
 from .. import avatar as AV
 from ..scherm import BACKSPACE, ENTER, ESC
 
