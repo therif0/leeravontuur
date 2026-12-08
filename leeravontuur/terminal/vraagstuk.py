@@ -14,9 +14,8 @@ from ..kern.wiskunde import vraagstukken as VS
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .invoer import Plaats
 from .kladblad import LEEG_ENTER, Kladblad
-from .scherm import BACKSPACE, ENTER, ESC, HULP, teken_van
+from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 
-TAB = 9
 X = 2                       # linkerrand
 KOP = 15                    # waar de inhoud van een stap begint
 LEES, PLAN, REKEN, CONTROLE = range(4)
@@ -78,7 +77,7 @@ class VraagstukInvoer(Plaats):
         if self.fase == LEES:
             k.append(("Spatie", "aanduiden" if not self.onder else "kiezen", ord(" ")))
         k.append(("F1", "leerstof" if self.tips_op else f"tip ({max(0, 4 - self.tips)} over)", HULP))
-        k.append(("Enter", "controleren" if self.fase == CONTROLE else "ok", 10))
+        k.append(("Enter", "controleren" if self.fase == CONTROLE else "ok", ENTER_TOETS))
         return k + [("Esc", "stoppen", ESC)]
 
     # ---- tekenen -------------------------------------------------------------------------------------
@@ -605,7 +604,7 @@ class SpeurInvoer(_MetTip):
         self.hint = self.HINT_REGEL
 
     def knoppen(self):
-        return [("↑↓", "kiezen", None), ("Enter", "ok", 10), ("F1", "leerstof" if self.tip_aan else "tip", HULP),
+        return [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("F1", "leerstof" if self.tip_aan else "tip", HULP),
                 ("Esc", "stoppen", ESC)]
 
     def toets(self, k):
@@ -744,7 +743,7 @@ class KeuzeInvoer(_MetTip):
         self.hint = f"{letters} (of ↑↓ en Enter, of klik) = kies"
 
     def knoppen(self):
-        return [("↑↓", "kiezen", None), ("Enter", "ok", 10), ("F1", "leerstof" if self.tip_aan else "tip", HULP),
+        return [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("F1", "leerstof" if self.tip_aan else "tip", HULP),
                 ("Esc", "stoppen", ESC)]
 
     def toets(self, k):

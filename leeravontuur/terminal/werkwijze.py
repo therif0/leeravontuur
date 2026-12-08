@@ -28,14 +28,15 @@ ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 
               "woord": "Typ scherp, recht, stomp, gestrekt of vol.",
               "plek": "Typ bv. C4 (of (3, −2) in een assenstelsel).",
               "klokwoord": "Typ bv. kwart over drie, half vier of vijf voor half vier."}
-VAK = {"klokwoord": 22}  # breedte van het antwoordvak (standaard 12)
+VAK = {"klokwoord": 22}  # breedte van het antwoordvak (anders VAK_STANDAARD)
+VAK_STANDAARD = 12
 # invoersoorten met een eigen invoer-object
 INVOER = {**R.INVOER, **B.INVOER, **VI.INVOER, **T.INVOER, "zinsdelen": ZD.ZinsdelenInvoer,
           "werkwoord": WW.WerkwoordInvoer}
 # de vaste werkwijze: geen tweede kans waar raden te makkelijk is, of waar het object zelf stap voor stap nakijkt
 # (een invoer-object zegt dat zelf met `geen_tweede_kans = True`)
 GEEN_TWEEDE_KANS = {"janee", "vergelijk"} | {k for k, c in INVOER.items() if getattr(c, "geen_tweede_kans", False)}
-TAB, KLAD, ANTWOORD = 9, "klad", "antwoord"
+KLAD, ANTWOORD = "klad", "antwoord"
 KLAD_BREED = 54
 KLAD_HINT = "Rekenregel + Enter (bv. 70 : 7 = 10) · lege regel of Tab = antwoord"
 MEER_HULP = " Nog hulp nodig? Druk nog eens F1: de leerstof."  # na de laatste tip (#20)

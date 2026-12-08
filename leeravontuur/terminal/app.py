@@ -12,7 +12,7 @@ from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE
 from ..kern import feedback, foutlog, herhaling, klok, leerjaren, licentie, stopslot
 from ..kern.instellingen import Instellingen
 from ..kern.sessie import Sessie
-from .scherm import ENTER, ESC, Scherm, TerugNaar, Vergrendeld
+from .scherm import ENTER, ENTER_TOETS, ESC, Scherm, TerugNaar, Vergrendeld
 from ..kern.wiskunde.eenheden import OMZETTEN
 from . import curriculum as CU
 from . import navigatie
@@ -195,7 +195,7 @@ class App:
             if s.te_klein():
                 continue
             s.cursor(False)
-            s.nieuw([HOOFD], [("Enter", "starten", 10), ("Esc", "stoppen", ESC)])
+            s.nieuw([HOOFD], [("Enter", "starten", ENTER_TOETS), ("Esc", "stoppen", ESC)])
             h, w = s.maat()
             breedte = 68  # de ondertitel past op één regel (en het geheel in 80 breed)
             x = (w - breedte) // 2
@@ -221,7 +221,7 @@ class App:
                 s.put(y + i, x + breedte - 1, "│", "accent2")
             s.put(y + len(regels) + 1, x, "└" + "─" * (breedte - 2) + "┘", "accent2")
             s.put(y + len(regels) + 3, x, f"versie {VERSIE} · {MAKER} · {LICENTIE}", "dim")
-            s.zones.voeg(1, 0, h - 2, w, 10)
+            s.zones.voeg(1, 0, h - 2, w, ENTER_TOETS)
             k = s.toets()
             if k == curses.KEY_RESIZE:
                 continue

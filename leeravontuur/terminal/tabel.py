@@ -15,7 +15,7 @@ import textwrap
 from ..kern.getal import fmt, lees_getal
 from ..kern.wiskunde import eenheden as E
 from .invoer import Plaats
-from .scherm import BACKSPACE, ENTER, ESC, HULP
+from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP
 
 TABEL_X, TABEL_Y = 12, 7  # waar de tabel staat op het gewone scherm (x0 = 4, y0 = 0)
 
@@ -87,7 +87,7 @@ class EenheidInvoer(_Maat):
         return self.tip
 
     def knoppen(self):
-        k = [("Enter", "controleren", 10), ("Esc", "stoppen", ESC)]
+        k = [("Enter", "controleren", ENTER_TOETS), ("Esc", "stoppen", ESC)]
         if self.vrij:
             k.insert(1, ("F1", "leerstof" if self.tip else "tip", HULP))
         return k
@@ -181,7 +181,7 @@ class TabelInvoer(_Maat):
 
     def knoppen(self):
         return [("Tab", "verder", 9), ("←", "terug", curses.KEY_LEFT), (",", "komma", ord(",")),
-                ("↓", "antwoord", curses.KEY_DOWN), ("Enter", "nakijken", 10), ("Esc", "stop", ESC)]
+                ("↓", "antwoord", curses.KEY_DOWN), ("Enter", "nakijken", ENTER_TOETS), ("Esc", "stop", ESC)]
 
     def teken(self, s, goed):
         self.s = s

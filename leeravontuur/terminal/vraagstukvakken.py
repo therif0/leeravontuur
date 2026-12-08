@@ -27,14 +27,11 @@ from ..kern.wiskunde import vraagstukken as VS
 from .indeling import Rechthoek
 from .kladblad import kort
 from .oefenscherm import hint_regels
-from .scherm import ENTER, ESC, HULP
+from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB
 from .vraagstuk import CONTROLE, INVOER, LEES, PLAN, REKEN, VraagstukInvoer
-from .werkwijze import KORT_HULP, LOF, TAB, vraagtekst
+from .werkwijze import KORT_HULP, LOF, vraagtekst
 
 VRAAG_B = VS.BREEDTE + 2 * I.BINNEN_X  # zo breed moet Vraag zijn voor een klad-kolom ernaast (het verhaal ongebroken)
-KLAD_B = 34                            # het klad onder het verhaal (80×24); Tip krijgt de rest
-ONDER_MIN = 5                          # het klad onder het verhaal: minstens zoveel rijen
-UITLEG_MIN = 5                         # na het nakijken: zoveel rijen blijven minstens over voor de uitleg
 
 
 def regels(tekst, breed, inspring=""):
@@ -95,7 +92,7 @@ class VraagstukVakken:
                 continue
             if goed is not None:
                 laatste = not vrij and nr == self.totaal - 1
-                knoppen = [("Enter", "naar je resultaat" if laatste else "volgende vraag", 10),
+                knoppen = [("Enter", "naar je resultaat" if laatste else "volgende vraag", ENTER_TOETS),
                            ("Esc", "stoppen", ESC)]
             else:
                 knoppen = obj.knoppen()
@@ -199,8 +196,8 @@ class VraagstukVakken:
             stap_h = 1
         else:
             stap_h = antw_h
-        mel = regels(obj.melding, b.w)[:2] if obj.melding else []
-        hint = hint_regels(obj.hint_tekst(), b.w)[:2]
+        mel = regels(obj.melding, b.w)[:I.MELDING_KLEIN_MAX] if obj.melding else []
+        hint = hint_regels(obj.hint_tekst(), b.w)[:I.HINT_KLEIN_MAX]
         return stap_h, mel, hint, gevraagd_onder
 
     def teken_vraagstuk(self, o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg,
@@ -219,7 +216,7 @@ class VraagstukVakken:
         stap_h, mel, hint, gevraagd_onder = self.vraag_rijen(obj, b, wide, bezig, kop)
         rest = (max(1, len(mel)) + len(hint) + 1) if bezig else 0
         vraag_h = 1 + n + 1 + stap_h + 1 + rest
-        grens = links.h - (ONDER_MIN if onder else 3 if bezig else UITLEG_MIN + 3)
+        grens = links.h - (I.KLAD_ONDER if onder else 3 if bezig else I.UITLEG_MIN + 3)
         while vraag_h > grens and (hint or len(mel) > 1):  # te hoog: eerst de hint, dan een regel van de melding
             (hint or mel).pop()
             vraag_h -= 1
@@ -237,8 +234,8 @@ class VraagstukVakken:
         elif onder:
             vraag_r = Rechthoek(links.y, links.x, vraag_h, links.w)
             h = links.onder - vraag_r.onder
-            klad_r = Rechthoek(vraag_r.onder, links.x, h, KLAD_B)
-            tip_r = Rechthoek(vraag_r.onder, links.x + KLAD_B, h, links.w - KLAD_B)
+            klad_r = Rechthoek(vraag_r.onder, links.x, h, I.KLAD_ONDER_B)
+            tip_r = Rechthoek(vraag_r.onder, links.x + I.KLAD_ONDER_B, h, links.w - I.KLAD_ONDER_B)
         else:
             vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, True, spiek)
         # Vraag: het verhaal, dan de stap van nu (of juist/fout), de melding en de hint
@@ -355,7 +352,7 @@ class VraagstukVakken:
         rest = links.onder - vraag_r.onder
         toon = obj.uitwerking
         kh = max(len(kb.regels), len(m.stappen) if toon else 0, 1) + 2
-        kh = max(3, min(kh, rest - (UITLEG_MIN if toon else 0)))
+        kh = max(3, min(kh, rest - (I.UITLEG_MIN if toon else 0)))
         jw = breed // 2 if toon else breed
         y = vraag_r.onder
         vak.teken(s, y, links.x, kh, jw, "Jouw klad")
@@ -397,12 +394,12 @@ class VraagstukVakken:
         m = obj.m
         obj.plaats(b.x, b.w)
         lijnen = V.regels(m.verhaal.zinnen, b.w)
-        hint = hint_regels(obj.hint, b.w)[:2] if bezig else []
+        hint = hint_regels(obj.hint, b.w)[:I.HINT_KLEIN_MAX] if bezig else []
         onder = [] if bezig else regels(kop, b.w)  # juist/fout (een examen: "bewaard"; de keuze staat er met •)
-        uitleg_h = UITLEG_MIN
+        uitleg_h = I.UITLEG_MIN
         if not bezig and obj.uitwerking:  # na het nakijken: plaats voor de hele uitleg (0.37.1), hoogstens UITLEG_H
             nodig = sum(len(regels(r[0] if isinstance(r, tuple) else r, b.w)) for r in dict.fromkeys(uitleg)) + 2
-            uitleg_h = max(UITLEG_MIN, min(I.UITLEG_H, nodig))
+            uitleg_h = max(I.UITLEG_MIN, min(I.UITLEG_H, nodig))
         grens = links.h - (3 if bezig else uitleg_h)
         rijen = obj.vak_regels(b.w, goed)
 

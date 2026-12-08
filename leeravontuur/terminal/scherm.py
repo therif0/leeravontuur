@@ -13,6 +13,8 @@ from .klikzones import Klikzones
 
 MIN_B, MIN_H = 80, 24
 ENTER = (10, 13, curses.KEY_ENTER)
+ENTER_TOETS = ENTER[0]  # de toets achter een knop [Enter] (een klik op de knop = Enter)
+TAB = 9
 BACKSPACE = (curses.KEY_BACKSPACE, 127, 8)
 ESC = 27
 NIETS = -1
@@ -427,7 +429,7 @@ class Scherm:
         while sel in grijs and len(grijs) < len(opties):
             sel = (sel + 1) % len(opties)
         breed = max(len(o[0]) for o in opties)
-        knoppen = [("↑↓", "kiezen", None), ("Enter", "ok", 10), ("Esc", esc, ESC)]
+        knoppen = [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("Esc", esc, ESC)]
         melding = ""
 
         def gekozen(i, toets="Enter"):
@@ -445,7 +447,7 @@ class Scherm:
                 continue
             self.cursor(False)
             if toetsen is not None:
-                knoppen = [("Enter", uitleg, 10) if t == "Enter" else (t.upper(), uitleg, ord(t))
+                knoppen = [("Enter", uitleg, ENTER_TOETS) if t == "Enter" else (t.upper(), uitleg, ord(t))
                            for t, uitleg in toetsen[sel]] + [("Esc", esc, ESC)]
             self.nieuw(kruimel, knoppen)
             h, w = self.win.getmaxyx()
@@ -522,7 +524,7 @@ class Scherm:
         aan = {i for i, _, _ in items if i in set(aan)}
         sel, melding = 0, ""
         breed = max(len(label) for _, label, _ in items)
-        knoppen = [("Spatie", "aan/uit", ord(" ")), ("A", "alles", ord("a")), ("Enter", ok, 10),
+        knoppen = [("Spatie", "aan/uit", ord(" ")), ("A", "alles", ord("a")), ("Enter", ok, ENTER_TOETS),
                    ("Esc", "terug", ESC)]
         while True:
             if self.te_klein():
@@ -639,7 +641,7 @@ class Scherm:
                 self.put(y + 4, kx, tekst, "cursor" if sel == i else "knop")
                 self.zones.voeg(y + 4, kx, 1, len(tekst), ("bevestig", i == 0))
                 kx += len(tekst) + 3
-            self.voet([("←→", "kiezen", None), ("Enter", "ok", 10), ("Esc", nee.split(",")[-1].strip(), ESC)])
+            self.voet([("←→", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("Esc", nee.split(",")[-1].strip(), ESC)])
             k = self.toets()
             if isinstance(k, tuple) and k[0] == "bevestig":
                 return k[1]
@@ -665,7 +667,7 @@ class Scherm:
         """
         buf = start
         breedte = breedte or max_lengte
-        knoppen = [("Enter", "ok", 10), ("Esc", "terug", ESC)]
+        knoppen = [("Enter", "ok", ENTER_TOETS), ("Esc", "terug", ESC)]
         while True:
             if self.te_klein():
                 continue

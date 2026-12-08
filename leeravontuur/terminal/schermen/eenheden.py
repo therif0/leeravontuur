@@ -12,7 +12,7 @@ from ...kern import leerjaren
 from ...kern.getal import fmt, lees_getal
 from ...kern.wiskunde import eenheden as E
 from ..oefenaar import Oefenaar
-from ..scherm import ENTER, ESC
+from ..scherm import ENTER, ENTER_TOETS, ESC
 
 
 class MatenOefenaar(Oefenaar):
@@ -75,7 +75,7 @@ class MatenOefenaar(Oefenaar):
         s = self.s
         kolommen = [E.EENHEDEN[c] for c in E.SOORTEN]
         aan, kol, rij, melding = set(), 0, 0, ""
-        knoppen = [("Spatie", "aan/uit", ord(" ")), ("Enter", "klaar", 10), ("Esc", "terug", ESC)]
+        knoppen = [("Spatie", "aan/uit", ord(" ")), ("Enter", "klaar", ENTER_TOETS), ("Esc", "terug", ESC)]
         while True:
             if s.te_klein():
                 continue

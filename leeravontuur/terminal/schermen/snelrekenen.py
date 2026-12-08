@@ -5,7 +5,7 @@ import time
 
 from ...kern import snelrekenen as SR
 from .. import maatje
-from ..scherm import BACKSPACE, ENTER, ESC, NIETS, TerugNaar, teken_van
+from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, NIETS, TerugNaar, teken_van
 
 
 class Snelrekenen:
@@ -62,7 +62,7 @@ class Snelrekenen:
                     break
                 if s.te_klein():
                     continue
-                s.nieuw(kr, [("Enter", "ok", 10), ("Esc", "stoppen", ESC)])
+                s.nieuw(kr, [("Enter", "ok", ENTER_TOETS), ("Esc", "stoppen", ESC)])
                 if modus == "snel60":
                     rest = max(0, SR.SECONDEN - int(verstreken))
                     balk = "█" * (rest // 3) + "░" * ((SR.SECONDEN - rest) // 3)

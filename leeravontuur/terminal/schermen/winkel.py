@@ -7,7 +7,7 @@ from ...kern import avatar as A
 from ...kern import winkel as W
 from ...kern import instellingen
 from .. import avatar as AV
-from ..scherm import BACKSPACE, ENTER, ESC
+from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC
 
 HOOFD = "Leeravontuur"
 
@@ -132,7 +132,7 @@ class AvatarSchermen:
         s = self.s
         items = W.catalogus(laag)
         sel = 0
-        knoppen = [("↑↓", "kiezen", None), ("Enter", "kopen of aantrekken", 10), ("Esc", "terug", ESC)]
+        knoppen = [("↑↓", "kiezen", None), ("Enter", "kopen of aantrekken", ENTER_TOETS), ("Esc", "terug", ESC)]
         while True:
             if s.te_klein():
                 continue
@@ -172,7 +172,7 @@ class AvatarSchermen:
         """Een rekenvraag met een antwoordvak (alleen cijfers). Geeft het getal of None (Esc)."""
         s = self.s
         buf = ""
-        knoppen = [("Enter", "ok", 10), ("Esc", "toch niet kopen", ESC)]
+        knoppen = [("Enter", "ok", ENTER_TOETS), ("Esc", "toch niet kopen", ESC)]
         while True:
             if s.te_klein():
                 continue

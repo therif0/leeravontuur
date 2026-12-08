@@ -15,10 +15,9 @@ import curses
 import textwrap
 
 from ..kern.taal import zinsontleding as Z
-from .scherm import BACKSPACE, ENTER, ESC, HULP, teken_van
+from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .stappenhulp import StappenHulp
 
-TAB = 9
 OPDRACHT_BREED = 56    # tot rij 9 staat rechts het maatje
 VERDELEN = "verdelen"
 LETTERS = {"p": "pv", "o": "o", "g": "wwg", "n": "nwg", "l": "lv", "m": "mv", "b": "bwb"}
@@ -83,14 +82,14 @@ class ZinsdelenInvoer(StappenHulp):
     # ---- vorm ---------------------------------------------------------------------------------------
     def knoppen(self):
         if self.label == VERDELEN:
-            k = [("←→", "gat", None), ("Spatie", "grens", ord(" ")), ("Enter", "klaar", 10)]
+            k = [("←→", "gat", None), ("Spatie", "grens", ord(" ")), ("Enter", "klaar", ENTER_TOETS)]
         elif self.vrij:
             letters = " ".join(l.upper() for l, lab in LETTERS.items() if lab in self.gevraagd)
-            k = [(letters, "kleur", None), ("Enter", "nakijken", 10)]
+            k = [(letters, "kleur", None), ("Enter", "nakijken", ENTER_TOETS)]
         elif self.meer:
-            k = [("Spatie", "aanduiden", ord(" ")), ("Enter", "klaar", 10)]
+            k = [("Spatie", "aanduiden", ord(" ")), ("Enter", "klaar", ENTER_TOETS)]
         else:
-            k = [("Spatie", "woord erbij", ord(" ")), ("Enter", "kies", 10)]
+            k = [("Spatie", "woord erbij", ord(" ")), ("Enter", "kies", ENTER_TOETS)]
             if self.label in KAN_GEEN:
                 k.append(("N", "geen", ord("n")))
         k.append(("F1", "tip", HULP))

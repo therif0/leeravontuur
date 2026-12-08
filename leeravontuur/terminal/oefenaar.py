@@ -16,7 +16,7 @@ from ..kern import punten as P
 from ..kern.klad import analyseer
 from . import maatje
 from .oefenscherm import OefenScherm
-from .scherm import ENTER, ESC
+from .scherm import ENTER, ENTER_TOETS, ESC
 from .taalvakken import TaalVakken
 from .vraagstukvakken import VraagstukVakken
 from .werkwijze import INVOER, LOF, MEER_HULP, REEKS, vraagtekst
@@ -113,7 +113,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                 knoppen = obj.knoppen()
             else:
                 laatste = not vrij and nr == self.totaal - 1
-                knoppen = [("Enter", "naar je resultaat" if laatste else obj.volgende, 10), ("Esc", "stoppen", ESC)]
+                knoppen = [("Enter", "naar je resultaat" if laatste else obj.volgende, ENTER_TOETS), ("Esc", "stoppen", ESC)]
             s.nieuw(kr, knoppen)
             self.teken_scherm(obj, ses, soort, nr, resultaten, vrij, goed, gezicht, ballon, spring)
             if spring:

@@ -15,7 +15,8 @@ from . import indeling as I
 from . import vak
 from .indeling import Rechthoek
 from .oefenscherm import hint_regels, regels
-from .werkwijze import KORT_HULP, TAB
+from .scherm import TAB
+from .werkwijze import KORT_HULP
 
 
 class TaalVakken:
@@ -51,8 +52,8 @@ class TaalVakken:
         werk_h = obj.vak_hoogte(b.w, uitslag, examen)
         if bezig:
             boven = obj.opdracht_regels(b.w)
-            mel = regels(obj.melding, b.w)[:2] if obj.melding else []
-            hint = hint_regels(obj.hint_tekst(), b.w)[:2]
+            mel = regels(obj.melding, b.w)[:I.MELDING_KLEIN_MAX] if obj.melding else []
+            hint = hint_regels(obj.hint_tekst(), b.w)[:I.HINT_KLEIN_MAX]
             grens = links.h - 3  # het vak Tip krijgt minstens 3 rijen
 
             def hoogte():
