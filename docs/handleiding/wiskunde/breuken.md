@@ -38,7 +38,7 @@ Welke breuk is gearceerd (typ de breuk), en zelf een breuk arceren op de balk.
 <!-- auto:leerlijn wiskunde.breuken.herkennen -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar |
 |---|---|---|---|---|
-| **soorten vragen** | aflezen, arceren | idem | idem | idem |
+| **soorten vragen** | aflezen, arceren, geheel | + getallenas | + onecht | + deling |
 | **noemers** | 2, 3, 4, 5, 6, 8, 10 | + 12 | 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 16 | 5, 6, 7, 8, 9, 10, 12, 15, 16, 18, 20 |
 <!-- /auto -->
 
@@ -48,6 +48,11 @@ Welke breuk is gearceerd (typ de breuk), en zelf een breuk arceren op de balk.
 - teller en noemer omgewisseld
 - de stukken die niet gearceerd zijn geteld
 - gearceerd tegen niet-gearceerd vergeleken (in plaats van tegen het geheel)
+- bij het geheel zoeken de breuk van het deel genomen
+- bij het geheel zoeken alleen het stuk van 1 deel (1/n) gezocht
+- op de getallenlijn de streepjes van de hele lijn als noemer geteld
+- een onechte breuk niet als gemengd getal geschreven (of omgekeerd)
+- bij een breuk als deling teller en noemer omgewisseld
 <!-- /auto -->
 
 ## Gelijkwaardig en vereenvoudigen
@@ -120,7 +125,7 @@ De klassieke fout "tellers én noemers opgeteld" wordt herkend en uitgelegd:
 <!-- auto:leerlijn wiskunde.breuken.optellen -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | — | gelijknamig | + ongelijknamig | + gemengde getallen | ongelijknamig, gemengde getallen, met negatieve uitkomst |
+| **soorten vragen** | — | gelijknamig, ongelijknamig | idem | + gemengde getallen | ongelijknamig, gemengde getallen, met negatieve uitkomst |
 | **noemers tot** | — | 10 | 12 | idem | 15 |
 | **gelijknamig maken met het kgv** | — | nee | idem | ja | idem |
 | **uitkomst vereenvoudigen** | — | nee | ja | idem | idem |
@@ -133,6 +138,8 @@ De klassieke fout "tellers én noemers opgeteld" wordt herkend en uitgelegd:
 <!-- auto:denkfouten wiskunde.breuken.optellen -->
 - tellers én noemers opgeteld (1/2 + 1/3 = 2/5)
 - niet gelijknamig gemaakt (tellers opgeteld, één noemer gehouden)
+- opgeteld in plaats van afgetrokken (of omgekeerd)
+- bij aftrekken de tweede breuk min de eerste gedaan
 <!-- /auto -->
 
 ## Breuk van een getal
@@ -150,7 +157,7 @@ breuk : breuk.
 <!-- auto:leerlijn wiskunde.breuken.van -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | — | breuk van een getal | + breuk × getal | + breuk × breuk, breuk : getal | breuk × breuk, breuk : getal, breuk : breuk |
+| **soorten vragen** | — | breuk van een getal | + breuk × getal, breuk × breuk | + breuk : getal, breuk : breuk, nat_deel | breuk × breuk, breuk : getal, breuk : breuk, nat_deel |
 | **noemers tot** | — | 10 | idem | 12 | idem |
 | **alleen stambreuken (1/n)** | — | ja | nee | idem | idem |
 | **getallen tot** | — | 50 | 100 | 200 | idem |

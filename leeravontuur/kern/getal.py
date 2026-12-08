@@ -12,8 +12,9 @@ def decimalen(d):
 
 
 def fmt(d):
-    """Decimal -> tekst met komma, zonder wetenschappelijke notatie (negatief met het minteken −)."""
-    d = Decimal(d)
+    """Decimal -> tekst met komma, zonder wetenschappelijke notatie (negatief met het minteken −). Een Fraction mag
+    (een getallenlijn in breuken: alleen de gehele getallen krijgen een getal)."""
+    d = Decimal(d.numerator) / Decimal(d.denominator) if isinstance(d, Fraction) else Decimal(d)
     tekst = format(abs(d).normalize(), "f").replace(".", ",")
     return ("−" + tekst) if d < 0 else tekst
 

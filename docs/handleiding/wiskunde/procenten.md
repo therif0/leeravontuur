@@ -67,6 +67,7 @@ Rechts telt het mee: "15 van de 100 = 15 %".
 <!-- auto:denkfouten wiskunde.procenten.omzetten -->
 - kommagetal en procent: de komma 2 plaatsen verkeerd
 - niet volledig vereenvoudigd
+- de cijfers van de breuk overgenomen (1/4 = 14 %)
 <!-- /auto -->
 
 ## Procent van een getal
@@ -83,7 +84,7 @@ na het nakijken staat het deel onder de pijl. De uitleg kiest een handige strate
 <!-- auto:leerlijn wiskunde.procenten.van -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | — | — | procent van een getal | + hoeveel %? | idem |
+| **soorten vragen** | — | — | procent van een getal, geheel | + hoeveel %? | idem |
 | **procenten** | — | — | 10, 20, 25, 50, 75 | + 5, 15, 30, 40, 60, 80 | 1, 2, 4, 5, 8, 12, 15, 35, 45, 65, 85 |
 | **getallen tot** | — | — | 200 | 400 | 600 |
 
@@ -96,6 +97,7 @@ na het nakijken staat het deel onder de pijl. De uitleg kiest een handige strate
 - het percentage zelf als antwoord gegeven
 - door het percentage gedeeld
 - het andere deel berekend (100 % − …)
+- bij het geheel zoeken het procent van het deel genomen
 <!-- /auto -->
 
 ## Korting en btw
@@ -110,7 +112,7 @@ daling ("Hoeveel procent duurder?").
 <!-- auto:leerlijn wiskunde.procenten.korting -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | — | — | — | korting, btw | + stijging, daling |
+| **soorten vragen** | — | — | — | korting, btw, stijging, daling | idem |
 
 — = komt nog niet aan bod in het 3de leerjaar, 4de leerjaar en 5de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
 <!-- /auto -->

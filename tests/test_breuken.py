@@ -68,7 +68,13 @@ class TestGeneratoren(unittest.TestCase):
     def controleer(self, o, v):
         d = v.data
         s = d["soort"]
-        if o is B.HERKENNEN:
+        if o is B.HERKENNEN and s == "geheel":
+            self.assertEqual(v.antwoord, d["n"] * d["m"])
+        elif o is B.HERKENNEN and s == "onecht":
+            self.assertEqual(v.antwoord, d["heel"] + F(d["r"], d["n"]))
+        elif o is B.HERKENNEN and s == "deling":
+            self.assertEqual(v.antwoord, F(d["a"], d["b"]))
+        elif o is B.HERKENNEN:
             self.assertEqual(v.antwoord, F(d["t"], d["n"]))
         elif o is B.GELIJKWAARDIG:
             if s == "vereenvoudigen":
@@ -96,7 +102,7 @@ class TestGeneratoren(unittest.TestCase):
         self.assertTrue(B.HERKENNEN.aangeboden("3"))
         rng = random.Random(2)
         soorten = {B.BREUK_VAN.maak("5", rng=rng).data["soort"] for _ in range(100)}
-        self.assertEqual(soorten, {"van", "maal_nat"})
+        self.assertEqual(soorten, {"van", "maal_nat", "maal_breuk"})
 
 
 class TestDiagnose(unittest.TestCase):
@@ -228,3 +234,53 @@ class TestSchermen(Basis):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestW4(unittest.TestCase):
+    """0.49: het geheel zoeken, de getallenlijn, onechte breuken, een breuk als deling, delen door een breuk."""
+
+    def test_geheel(self):
+        v = B.HERKENNEN.maak("5", rng=random.Random(1), data={"soort": "geheel", "t": 3, "n": 5, "m": 6, "zin": 0})
+        self.assertEqual(v.antwoord, 30)
+        self.assertIn("3/5 van de klas zijn 18", v.tekst)
+        self.assertEqual(B.HERKENNEN.diagnose(v, D("10.8"))[0], "geheel_deel")
+        self.assertEqual(B.HERKENNEN.diagnose(v, D(6))[0], "geheel_half")
+        self.assertEqual([st.reken for st in B.HERKENNEN.oplossing(v).stappen], ["18 : 3 = 6", "5 × 6 = 30"])
+        self.assertEqual(B.HERKENNEN.klad_voor(v), "ja")
+
+    def test_getallenas(self):
+        v = B.HERKENNEN.maak("5", rng=random.Random(1), data={"soort": "getallenas", "t": 7, "n": 4, "tot": 3})
+        self.assertEqual(v.model.pijl, F(7, 4))
+        self.assertTrue(B.HERKENNEN.nakijken(v, lees_breuk("1 3/4")))
+        self.assertEqual(B.HERKENNEN.diagnose(v, lees_breuk("7/12"))[0], "noemer_hele_lijn")
+
+    def test_onecht(self):
+        o = B.HERKENNEN
+        v = o.maak("5", rng=random.Random(1), data={"soort": "onecht", "n": 4, "heel": 2, "r": 3,
+                                                    "richting": "naar_gemengd"})
+        self.assertTrue(o.nakijken(v, lees_breuk("2 3/4")))
+        self.assertFalse(o.nakijken(v, lees_breuk("11/4")))
+        self.assertEqual(o.diagnose(v, lees_breuk("11/4"))[0], "niet_gemengd")
+        v = o.maak("5", rng=random.Random(1), data={"soort": "onecht", "n": 4, "heel": 2, "r": 3,
+                                                    "richting": "naar_onecht"})
+        self.assertTrue(o.nakijken(v, lees_breuk("11/4")))
+        self.assertFalse(o.nakijken(v, lees_breuk("2 3/4")))
+
+    def test_deling(self):
+        v = B.HERKENNEN.maak("6", rng=random.Random(1), data={"soort": "deling", "a": 3, "b": 4, "zin": 0})
+        self.assertEqual(v.antwoord, F(3, 4))
+        self.assertEqual(B.HERKENNEN.diagnose(v, lees_breuk("4/3"))[0], "deling_omgekeerd")
+
+    def test_aftrekken_plus_min_en_omgedraaid(self):
+        v = Vraag(B.OPTELLEN.id, "k", "2/3 − 1/9 =", F(5, 9), invoer="breuk",
+                  data={"soort": "ongelijknamig", "x": "2/3", "y": "1/9", "op": "−", "vereenvoudigd": True})
+        self.assertEqual(B.OPTELLEN.diagnose(v, lees_breuk("7/9"))[0], "plus_min_verwisseld")
+        self.assertEqual(B.OPTELLEN.diagnose(v, lees_breuk("-5/9"))[0], "omgedraaid")
+
+    def test_getal_gedeeld_door_breuk(self):
+        for i in range(50):
+            v = B.BREUK_VAN.maak("6", rng=random.Random(i), data={"soort": "nat_deel"})
+            x, y = F(v.data["x"]), F(v.data["y"])
+            self.assertEqual(x.denominator, 1)
+            self.assertEqual(v.antwoord, x / y)
+            self.assertEqual(B.BREUK_VAN.diagnose(v, lees_breuk(B._kb(x * y)))[0], "niet_omgekeerd")

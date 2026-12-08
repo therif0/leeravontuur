@@ -11,7 +11,7 @@ from fractions import Fraction
 
 from ..getal import GetypteBreuk, fmt, fmt_breuk
 from ..klad import oplossing_van
-from ..modellen import Breukbalk, Breukbalken, Groepjes
+from ..modellen import Breukbalk, Breukbalken, Getallenlijn, Groepjes
 from ..onderwerp import Onderwerp, Vraag
 
 F = Fraction
@@ -102,6 +102,15 @@ SPIEKBRIEF = [
 ]
 
 
+HERKEN_NIEUW = ("geheel", "getallenas", "onecht", "deling")
+GEHEEL_ZINNEN = ["{b} van de klas zijn {deel} kinderen. Hoeveel kinderen zitten er in de klas?",
+                 "{b} van een strook is {deel} cm. Hoe lang is de hele strook (in cm)?",
+                 "{b} van de knikkers zijn rood: dat zijn er {deel}. Hoeveel knikkers zijn er in totaal?",
+                 "Je las al {b} van je boek: dat zijn {deel} bladzijden. Hoeveel bladzijden heeft het boek?"]
+DELING_ZINNEN = ["{a} pizza's worden eerlijk verdeeld onder {b} kinderen. Hoeveel pizza krijgt elk kind?",
+                 "{a} liter limonade wordt eerlijk verdeeld over {b} flessen. Hoeveel liter in elke fles?"]
+
+
 class _Breuken(Onderwerp):
     vast = ("soort",)
 
@@ -132,10 +141,17 @@ class Herkennen(_Breuken):
     omschrijving = "welke breuk is gearceerd? zelf arceren"
     denkfouten = {"teller_noemer_omgewisseld": "teller en noemer omgewisseld",
                   "ongearceerd_geteld": "de stukken die niet gearceerd zijn geteld",
-                  "deel_tegen_deel": "gearceerd tegen niet-gearceerd vergeleken (in plaats van tegen het geheel)"}
+                  "deel_tegen_deel": "gearceerd tegen niet-gearceerd vergeleken (in plaats van tegen het geheel)",
+                  "geheel_deel": "bij het geheel zoeken de breuk van het deel genomen",
+                  "geheel_half": "bij het geheel zoeken alleen het stuk van 1 deel (1/n) gezocht",
+                  "noemer_hele_lijn": "op de getallenlijn de streepjes van de hele lijn als noemer geteld",
+                  "niet_gemengd": "een onechte breuk niet als gemengd getal geschreven (of omgekeerd)",
+                  "deling_omgekeerd": "bij een breuk als deling teller en noemer omgewisseld"}
 
     def maak_met(self, p, rng, data=None):
         soort = self.soort(p, rng, data)
+        if soort in HERKEN_NIEUW:
+            return getattr(self, "_" + soort)(p, rng, data or {})
         n = rng.choice(p["noemers"])
         t = rng.randint(1, n - 1)
         d = {"soort": soort, "t": t, "n": n, "onderwerp": soort}
@@ -147,17 +163,140 @@ class Herkennen(_Breuken):
         return Vraag(self.id, f"{self.id}:arceren:{t}/{n}", f"Arceer {t}/{n} van de balk.", F(t, n), data=d,
                      invoer="balk", model=Breukbalk(n), verwacht_tekst=f"{t}/{n}")
 
+    # ---- het geheel zoeken (B8), op de getallenlijn, onechte breuken, een breuk als deling ----
+
+    def _geheel(self, p, rng, data):
+        n = data.get("n") or rng.choice([x for x in p["noemers"] if x <= 10])
+        t = data.get("t") or rng.randint(1, n - 1)
+        while math.gcd(t, n) != 1:
+            t = rng.randint(1, n - 1)
+        m = data.get("m") or rng.randint(2, 12)
+        zin = data.get("zin", rng.randrange(len(GEHEEL_ZINNEN)))
+        deel, geheel = t * m, n * m
+        d = {"soort": "geheel", "t": t, "n": n, "m": m, "zin": zin, "onderwerp": "geheel", "klad": "ja"}
+        tekst = GEHEEL_ZINNEN[zin].format(b=f"{t}/{n}", deel=deel)
+        return Vraag(self.id, f"{self.id}:geheel:{t}/{n}={deel}", tekst, D(geheel), data=d,
+                     model=Breukbalk.van(t, n, f"{t}/{n} = {deel}"),
+                     model_na=Breukbalk.van(n, n, f"{n}/{n} = {geheel}"))
+
+    def _getallenas(self, p, rng, data):
+        n = data.get("n") or rng.choice([x for x in p["noemers"] if x <= 8])
+        tot = data.get("tot") or (3 if n <= 4 else 2)
+        t = data.get("t") or rng.choice([x for x in range(1, n * tot) if math.gcd(x, n) == 1])
+        d = {"soort": "getallenas", "t": t, "n": n, "tot": tot, "onderwerp": "getallenas"}
+        lijn = Getallenlijn(F(0), F(tot), F(1, n), label_elke=n, pijl=F(t, n))
+        f = F(t, n)
+        return Vraag(self.id, f"{self.id}:getallenas:{t}/{n}", "Welke breuk staat bij de pijl?", f, data=d,
+                     invoer="breuk", model=lijn, verwacht_tekst=_b(f))
+
+    def _onecht(self, p, rng, data):
+        n = data.get("n") or rng.choice([x for x in p["noemers"] if x <= 12])
+        heel = data.get("heel") or rng.randint(1, 4)
+        r = data.get("r") or rng.choice([x for x in range(1, n) if math.gcd(x, n) == 1])
+        richting = data.get("richting") or rng.choice(["naar_gemengd", "naar_onecht"])
+        f = heel + F(r, n)
+        d = {"soort": "onecht", "n": n, "heel": heel, "r": r, "richting": richting, "onderwerp": "onecht"}
+        t = heel * n + r
+        if richting == "naar_gemengd":
+            return Vraag(self.id, f"{self.id}:onecht:{t}/{n}", f"{t}/{n} = ?  (als gemengd getal)", f, data=d,
+                         invoer="breuk", verwacht_tekst=f"{heel} {r}/{n}",
+                         model_na=Breukbalken([Breukbalk.van(n, n, "1")] * heel + [Breukbalk.van(r, n, f"{r}/{n}")])
+                         if n <= BALK_MAX and heel <= 3 else None)
+        return Vraag(self.id, f"{self.id}:onecht:{heel} {r}/{n}", f"{heel} {r}/{n} = ?  (als onechte breuk)", f,
+                     data=d, invoer="breuk", verwacht_tekst=f"{t}/{n}")
+
+    def _deling(self, p, rng, data):
+        b = data.get("b") or rng.randint(2, 8)
+        a = data.get("a") or rng.randint(1, 2 * b)
+        while a % b == 0:
+            a = rng.randint(1, 2 * b)
+        zin = data.get("zin", rng.randrange(len(DELING_ZINNEN) + 1))
+        d = {"soort": "deling", "a": a, "b": b, "zin": zin, "onderwerp": "deling"}
+        f = F(a, b)
+        if zin == len(DELING_ZINNEN):
+            tekst = f"{a} : {b} = ?  (als breuk)"
+        else:
+            tekst = DELING_ZINNEN[zin].format(a=a, b=b)
+        return Vraag(self.id, f"{self.id}:deling:{a}:{b}:{zin}", tekst, f, data=d, invoer="breuk",
+                     verwacht_tekst=f"{a}/{b}")
+
+    def nakijken(self, v, getal):
+        if v.data.get("soort") == "onecht" and isinstance(getal, GetypteBreuk) and getal.waarde == v.antwoord:
+            if v.data["richting"] == "naar_gemengd":
+                return getal.geheel > 0 and getal.teller < getal.noemer
+            return getal.geheel == 0
+        return super().nakijken(v, getal)
+
     def uitleg(self, v):
+        s = v.data["soort"]
+        if s == "geheel":
+            t, n, m = v.data["t"], v.data["n"], v.data["m"]
+            regels = [f"{t}/{n} is {t * m}." + (f" Dan is 1/{n} = {t * m} : {t} = {m}." if t > 1 else "")]
+            return regels + [f"Het geheel is {n}/{n} = {n} × {m} = {n * m}."]
+        if s == "getallenas":
+            t, n = v.data["t"], v.data["n"]
+            return [f"Van 0 tot 1 zijn er {n} gelijke stukken: de noemer is {n}.",
+                    f"De pijl staat {t} {'stukje' if t == 1 else 'stukjes'} na 0: {t}/{n}" + (f" = {_b(F(t, n), True)}." if t > n else ".")]
+        if s == "onecht":
+            n, heel, r = v.data["n"], v.data["heel"], v.data["r"]
+            return [f"1 geheel = {n}/{n}, dus {heel} = {heel * n}/{n}.",
+                    f"{heel * n}/{n} + {r}/{n} = {heel * n + r}/{n} = {heel} {r}/{n}."]
+        if s == "deling":
+            a, b = v.data["a"], v.data["b"]
+            f = F(a, b)
+            anders = [x for x in dict.fromkeys((_b(f), _b(f, True))) if x != f"{a}/{b}"]
+            return [f"Een breuk is een deling: {a} : {b} = " + " = ".join([f"{a}/{b}"] + anders) + ".",
+                    "Wat je verdeelt, staat boven de streep (de teller)."]
         t, n = v.data["t"], v.data["n"]
         return [f"De balk is verdeeld in {n} gelijke stukken: de noemer is {n}.",
                 f"{t} {'stuk is' if t == 1 else 'stukken zijn'} gearceerd: de teller is {t}. Dus {t}/{n}."]
 
     def tip(self, v):
+        s = v.data["soort"]
+        if s == "geheel":
+            return f"Zoek eerst hoeveel 1/{v.data['n']} is. Dan weet je ook {v.data['n']}/{v.data['n']}."
+        if s == "getallenas":
+            return "Tel de stukjes tussen 0 en 1: dat is de noemer. Tel dan de stukjes van 0 tot de pijl."
+        if s == "onecht":
+            return f"Eén geheel is {v.data['n']}/{v.data['n']}."
+        if s == "deling":
+            return "Een breuk is een deling: 3 : 4 = 3/4."
         return "Tel eerst alle stukken (de noemer), dan de gearceerde stukken (de teller)."
 
+    def oplossing(self, v):
+        if v.data.get("soort") != "geheel":
+            return None
+        t, n, m = v.data["t"], v.data["n"], v.data["m"]
+        return oplossing_van(f"{t * m} : {t} = {m}" if t > 1 else "", f"{n} × {m} = {n * m}")
+
     def diagnose(self, v, getal):
+        s = v.data["soort"]
+        if s == "geheel":
+            t, n, m = v.data["t"], v.data["n"], v.data["m"]
+            if not isinstance(getal, Decimal) or getal == n * m:
+                return None
+            if getal == F(t * m * t, n):
+                return "geheel_deel", f"{t * m} is al het deel. Zoek eerst 1/{n}, dan {n}/{n}."
+            if t > 1 and getal == m:
+                return "geheel_half", f"{m} is 1/{n}. Het geheel is {n}/{n}: neem er {n}."
+            return None
+        if s == "onecht":
+            if isinstance(getal, GetypteBreuk) and getal.waarde == v.antwoord:
+                return ("niet_gemengd", "Juist, maar schrijf het als gemengd getal: eerst de gehelen, dan de rest."
+                        if v.data["richting"] == "naar_gemengd" else
+                        "Juist, maar schrijf het als één breuk (zonder gehelen).")
+            return None
         w = _waarde(getal)
         if w is None or w == v.antwoord:
+            return None
+        if s == "getallenas":
+            if w == F(v.data["t"], v.data["n"] * v.data["tot"]):
+                return ("noemer_hele_lijn", f"De noemer is het aantal stukjes van 0 tot 1 ({v.data['n']}), niet van "
+                        "de hele lijn.")
+            return None
+        if s == "deling":
+            if w == F(v.data["b"], v.data["a"]):
+                return "deling_omgekeerd", f"Wat je verdeelt ({v.data['a']}) komt boven de streep: {v.data['a']}/{v.data['b']}."
             return None
         t, n = v.data["t"], v.data["n"]
         if w == F(n - t, n):
@@ -325,7 +464,9 @@ class Optellen(_Breuken):
     spiek_kop = "VERGELIJKEN EN OPTELLEN"
     omschrijving = "gelijknamig, ongelijknamig, gemengde getallen"
     denkfouten = {"tellers_en_noemers": "tellers én noemers opgeteld (1/2 + 1/3 = 2/5)",
-                  "niet_gelijknamig": "niet gelijknamig gemaakt (tellers opgeteld, één noemer gehouden)"}
+                  "niet_gelijknamig": "niet gelijknamig gemaakt (tellers opgeteld, één noemer gehouden)",
+                  "plus_min_verwisseld": "opgeteld in plaats van afgetrokken (of omgekeerd)",
+                  "omgedraaid": "bij aftrekken de tweede breuk min de eerste gedaan"}
 
     def maak_met(self, p, rng, data=None):
         soort = self.soort(p, rng, data)
@@ -427,6 +568,10 @@ class Optellen(_Breuken):
             return None
         x, y = self.xy(v)
         plus = v.data["op"] == "+"
+        if w == (x - y if plus else x + y):
+            return "plus_min_verwisseld", f"Kijk naar het teken: hier moet je {'optellen' if plus else 'aftrekken'}."
+        if not plus and x != y and w == y - x:
+            return "omgedraaid", "Begin bij de eerste breuk en trek de tweede ervan af."
         if isinstance(getal, GetypteBreuk) and not getal.geheel and x.denominator + y.denominator and \
                 getal.noemer == (x.denominator + y.denominator if plus else abs(x.denominator - y.denominator)):
             return ("tellers_en_noemers", "Je telde (of trok) ook de noemers op. De noemer zegt hoe groot de stukken "
@@ -478,6 +623,10 @@ class BreukVan(_Breuken):
             x, k = F(*_breuk(rng, nm)), rng.randint(2, 6)
             y = F(k)
             tekst, uit = f"{_b(x)} : {k} =", x / k
+        elif soort == "nat_deel":  # een natuurlijk getal : een breuk (hoeveel keer past 1/4 in 3?)
+            k, y = rng.randint(2, 6), F(*_breuk(rng, min(nm, 8)))
+            x = F(k)
+            tekst, uit = f"{k} : {_b(y)} =", x / y
         else:  # deel_breuk
             x, y = F(*_breuk(rng, nm)), F(*_breuk(rng, nm))
             tekst, uit = f"{_b(x)} : {_b(y)} =", x / y
@@ -508,8 +657,11 @@ class BreukVan(_Breuken):
             tekst = f"{x.numerator}/{x.denominator * y.numerator}"
             return [f"Delen door {y.numerator} = de noemer × {y.numerator}: {tekst}" +
                     (f" = {v.verwacht}." if tekst != v.verwacht else ".")]
-        return [f"Delen door {_b(y)} = vermenigvuldigen met het omgekeerde ({y.denominator}/{y.numerator}).",
-                f"{_b(x)} × {y.denominator}/{y.numerator} = {v.verwacht}."]
+        regels = [f"Delen door {_b(y)} = vermenigvuldigen met het omgekeerde ({y.denominator}/{y.numerator}).",
+                  f"{_b(x)} × {y.denominator}/{y.numerator} = {v.verwacht}."]
+        if s == "nat_deel" and y.numerator == 1:
+            regels.insert(0, f"Hoeveel keer past {_b(y)} in {_b(x)}? In 1 past {_b(y)} {y.denominator} keer.")
+        return regels
 
     klad = "ja"
 
@@ -536,7 +688,9 @@ class BreukVan(_Breuken):
                 "maal_nat": "Getal × breuk: vermenigvuldig de teller, de noemer blijft.",
                 "maal_breuk": "Teller × teller, noemer × noemer. Vereenvoudig op het einde.",
                 "deel_nat": "Een breuk delen door een getal: vermenigvuldig de noemer met dat getal.",
-                "deel_breuk": "Delen door een breuk = vermenigvuldigen met het omgekeerde."}[v.data["soort"]]
+                "deel_breuk": "Delen door een breuk = vermenigvuldigen met het omgekeerde.",
+                "nat_deel": "Hoeveel keer past de breuk in het getal? Of: vermenigvuldig met het omgekeerde."}[
+            v.data["soort"]]
 
     def diagnose(self, v, getal):
         d = self.niet_vereenvoudigd(v, getal)
@@ -557,6 +711,9 @@ class BreukVan(_Breuken):
         if s == "maal_nat" and isinstance(getal, GetypteBreuk) and \
                 getal.noemer == y.denominator * x.numerator:
             return "noemer_ook_maal", "Bij getal × breuk wordt alleen de teller vermenigvuldigd."
+        if s == "nat_deel" and w == x * y:
+            return ("niet_omgekeerd", f"Hoeveel keer past {_b(y)} in {_b(x)}? Dat is meer dan {_b(x)}: vermenigvuldig "
+                    "met het omgekeerde.")
         if s == "deel_breuk" and w == x * y:
             return "niet_omgekeerd", "Je vermenigvuldigde gewoon. Bij delen door een breuk keer je ze eerst om."
         return None

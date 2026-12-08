@@ -1,14 +1,17 @@
-"""Snelrekenen: 60 seconden zoveel mogelijk, of 20 sommen om het snelst. Met records en een verloop."""
+"""Snelrekenen: 60 seconden zoveel mogelijk, of 20 sommen om het snelst. Met records en een verloop.
+Ook "paraat": de breuken, procenten en kommagetallen die je vanbuiten kent (1/4 = 25 % = 0,25)."""
 
 import random
 
 from . import klok
 from .wiskunde import hoofdrekenen as H
+from .wiskunde import procenten as PR
 
 SOORTEN = {
     "tafels": ("Tafels", [H.TAFELS]),
     "plusmin": ("Plus en min", [H.PLUSMIN]),
     "gemengd": ("Gemengd", [H.TAFELS, H.PLUSMIN, H.DUBBELHELFT]),
+    "paraat": ("Breuk, procent en kommagetal", [PR.OMZETTEN]),
 }
 MODI = {"snel60": "60 seconden", "snel20": "20 sommen"}
 SECONDEN = 60
@@ -27,6 +30,8 @@ def _alleen_kaal(onderwerp, rng):
         return {"soort": "tafel"}
     if onderwerp is H.PLUSMIN:
         return {"strategie": rng.choice(["compenseren", "splitsen"])}
+    if onderwerp is PR.OMZETTEN:
+        return {"paraat": True}
     return None
 
 

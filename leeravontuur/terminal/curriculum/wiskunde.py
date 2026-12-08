@@ -88,7 +88,7 @@ WISKUNDE = Vak("wiskunde", "Wiskunde", (
     Domein("wiskunde.procenten", PROCENTEN, (
         oefenaar("procenten.honderdveld", "Honderdveld", PR.VELD, PROCENTEN, "Procenten"),
         oefenaar("procenten.procent_breuk_kommagetal", "Procent, breuk en kommagetal", PR.OMZETTEN, PROCENTEN,
-                 "Procenten"),
+                 "Procenten", snel="paraat"),
         oefenaar("procenten.procent_van_getal", "Procent van een getal", PR.PROCENT_VAN, PROCENTEN, "Procenten"),
         oefenaar("procenten.korting_btw", "Korting en btw", PR.KORTING, PROCENTEN, "Procenten"),
     ), "honderdveld, procent van, korting en btw"),

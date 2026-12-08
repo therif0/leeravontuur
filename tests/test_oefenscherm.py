@@ -40,17 +40,24 @@ def zoals_vroeger(test, sleutel, bewaard):
 
 
 def zonder_nieuwe_soorten():
-    """De onderwerpen zoals vóór 0.48 (zonder de vragen van rekenen met inzicht en schatten zonder verhaal): voor de
+    """De onderwerpen zoals vóór 0.48 (zonder de vragen van rekenen met inzicht en schatten zonder verhaal, en zonder
+    de nieuwe soorten van breuken en procenten van 0.49): voor de
     tests die met een vast zaad precies de vragen van vroeger verwachten."""
     from contextlib import ExitStack
     from leeravontuur.kern.wiskunde import hoofdrekenen as H, vraagstukken as VS
     stapel = ExitStack()
     from leeravontuur.kern.wiskunde import cijferen as C, inzicht as I
+    from leeravontuur.kern.wiskunde import breuken as B, getallen as G, procenten as P
     nieuw = set(I.SPLITS_SOORTEN)
+    nieuw_49 = {*B.HERKEN_NIEUW, "nat_deel"}
     for o, uit in ((VS.SCHATTEN, lambda p: {"zonder_verhaal": 0}), (H.PLUSMIN, lambda p: {"handig": []}),
                    (H.TAFELS, lambda p: {"soorten": ["tafel"]}), (C.OPTELLEN, lambda p: {"foutenjager": 0}),
                    (C.AFTREKKEN, lambda p: {"foutenjager": 0}),
-                   (H.SPLITSEN, lambda p: {"soorten": [s for s in p["soorten"] if s not in nieuw]})):
+                   (H.SPLITSEN, lambda p: {"soorten": [s for s in p["soorten"] if s not in nieuw]}),
+                   # 0.49: breuken en procenten
+                   (G.GETALLENLIJN, lambda p: {"door_elkaar": 0}),
+                   *((o, lambda p: {"soorten": [s for s in p["soorten"] if s not in nieuw_49]})
+                     for o in (B.HERKENNEN, B.BREUK_VAN, P.PROCENT_VAN))):
         stapel.enter_context(mock.patch.object(o, "parameters", lambda j, uit=uit, orig=o.parameters:
                                                None if orig(j) is None else {**orig(j), **uit(orig(j))}))
     return stapel
@@ -246,9 +253,10 @@ class TestGewoneVraag(Basis):
         self.assertEqual(json.loads(rijen[0]["extra"])["eerste_fout"], "1")
 
     def test_klad_kolom_en_na_een_fout_jouw_klad_en_zo_kan_het(self):
-        scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin",
-                                      [TAB, *"100-1=99", OK, *"5+5=11", OK, TAB, "1", OK, "2", OK], hoogte=40,
-                                      breedte=120)
+        with zonder_nieuwe_soorten():  # een vraag met klad (geen meerkeuze van handig rekenen)
+            scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin",
+                                          [TAB, *"100-1=99", OK, *"5+5=11", OK, TAB, "1", OK, "2", OK], hoogte=40,
+                                          breedte=120)
         self.assertTrue(self.ergens(scherm, "┤ Klad ├"))
         self.assertTrue(self.ergens(scherm, "100 − 1 = 99"))
         na = next(b for b in scherm.beelden if "┤ Jouw klad ├" in b)
@@ -436,6 +444,10 @@ class TestModellen(Basis):
 
     def test_bewaard_zoals_op_het_gewone_scherm(self):
         """Dezelfde vragen en toetsen: dezelfde bewaarde antwoorden als vroeger op de oude schermen."""
+        with zonder_nieuwe_soorten():
+            self._bewaard_zoals_op_het_gewone_scherm()
+
+    def _bewaard_zoals_op_het_gewone_scherm(self):
         gevallen = [
             ("wiskunde.getallen.getallenlijn", [aanduid_vraag()], [curses.KEY_RIGHT, OK, OK]),
             ("wiskunde.procenten.van", [eerste("wiskunde.procenten.van", lambda v: v.model is not None)],

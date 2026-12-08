@@ -85,8 +85,8 @@ class Snelrekenen:
                 if k == ESC:  # al bevestigd in het kader (Scherm.bewaak, #33)
                     break
                 if k in ENTER and buf.strip():
-                    getal = o.lees(buf)
-                    goed = getal is not None and getal == v.antwoord
+                    getal = o.lees_vraag(v, buf)
+                    goed = getal is not None and o.nakijken(v, getal)
                     ses.antwoord(v.sleutel, v.tekst + " ?", buf.strip(), goed, None, verwacht=v.verwacht,
                                  vaardigheid=o.id, leerjaar=v.leerjaar)
                     juist += goed
@@ -100,7 +100,7 @@ class Snelrekenen:
                 elif isinstance(k, int):
                     if k in BACKSPACE:
                         buf = buf[:-1]
-                    elif (teken_van(k) or "x") in "0123456789,-−" and len(buf) < 10:
+                    elif (teken_van(k) or "x") in "0123456789,-−/ " and len(buf) < 10:
                         buf += teken_van(k)
 
     def uitslag(self, kr, modus, soort, ronde, vorig_record, bonussen):
