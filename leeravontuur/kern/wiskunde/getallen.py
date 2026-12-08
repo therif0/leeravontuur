@@ -6,12 +6,14 @@ import math
 from decimal import ROUND_HALF_UP, Decimal
 
 from ..getal import fmt, fmt_groot
+from ..getalwoorden import ROMEINS, in_woorden, romeins
 from ..modellen import Getallenlijn, Ordenlijst, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag, teken_klopt
 
 D = Decimal
 
 PLAATSEN = [  # (macht van 10, naam, afkorting)
+    (10, "tienmiljarden", "TMd"), (9, "miljarden", "Md"), (8, "honderdmiljoenen", "HM"), (7, "tienmiljoenen", "TM"),
     (6, "miljoenen", "M"), (5, "honderdduizendtallen", "HD"), (4, "tienduizendtallen", "TD"),
     (3, "duizendtallen", "D"), (2, "honderdtallen", "H"), (1, "tientallen", "T"), (0, "eenheden", "E"),
     (-1, "tienden", "t"), (-2, "honderdsten", "h"), (-3, "duizendsten", "d"),
@@ -40,20 +42,64 @@ class _Getallen(Onderwerp):
 
 # ---- plaatswaarde ----------------------------------------------------------------------
 
+LEES_SOORTEN = ("schrijven", "lezen", "herstructureren", "miljoen", "romeins")
+LEES_TIPS = {
+    "schrijven": "Schrijf eerst de miljoenen, dan de duizendtallen, dan de rest. Een lege plaats krijgt een 0.",
+    "lezen": "Lees het getal per groepje van drie cijfers: eerst de duizenden, dan de rest.",
+    "herstructureren": "10 eenheden = 1 tiental, 10 tientallen = 1 honderdtal: schuif door naar links.",
+    "miljoen": "1 miljoen = 1 000 000 (6 nullen), 1 miljard = 1 000 000 000 (9 nullen).",
+    "romeins": "I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. Een kleiner teken vóór een groter: aftrekken.",
+}
+
+
+def _met_nullen(rng, cijfers):
+    """Een natuurlijk getal met `cijfers` cijfers en liefst nullen ertussen (daar zit de denkfout: 4 070)."""
+    tekst = str(rng.randint(1, 9)) + "".join(str(rng.randint(1, 9)) if rng.random() < 0.45 else "0"
+                                           for _ in range(cijfers - 1))
+    return int(tekst)
+
+
+def _buren_van(n):
+    """Getallen die erop lijken (een 0 meer of minder, een cijfer verschoven): de foute keuzes bij "lezen"."""
+    tekst, uit = str(n), set()
+    uit.add(n * 10)
+    if n % 10 == 0:
+        uit.add(n // 10)
+    for i in range(1, len(tekst)):
+        if tekst[i] == "0" and tekst[i - 1] != "0":
+            uit.add(int(tekst[:i - 1] + "0" + tekst[i - 1] + tekst[i + 1:]))  # het cijfer een plaats naar rechts
+        if tekst[i] != "0" and tekst[i - 1] == "0":
+            uit.add(int(tekst[:i - 1] + tekst[i] + "0" + tekst[i + 1:]))
+    if "0" in tekst[1:]:
+        uit.add(int(tekst.replace("0", "", 1)))
+    uit.discard(n)
+    return sorted(uit)
+
+
+def _aaneen(delen):
+    """Wat er staat als je de stukken gewoon achter elkaar schrijft (4 H + 13 T + 5 E → 4135): de denkfout."""
+    per_plaats = dict(delen)
+    return D("".join(str(per_plaats.get(k, 0)) for k in range(max(per_plaats), -1, -1)))
+
+
 class Plaatswaarde(_Getallen):
     id = "wiskunde.getallen.plaatswaarde"
     naam = "Plaatswaarde"
     spiek_kop = "PLAATSWAARDE"
-    omschrijving = "wat is elk cijfer waard? (E, T, H … t, h)"
+    omschrijving = "elk cijfer, lezen en schrijven, miljoen"
     denkfouten = {"cijfer_ipv_waarde": "het cijfer gegeven in plaats van zijn waarde",
-                  "verkeerde_plaats": "een plaats ernaast gekeken"}
+                  "verkeerde_plaats": "een plaats ernaast gekeken",
+                  "nul_vergeten": "een 0 vergeten op een lege plaats",
+                  "herstructureren_overdracht": "bij herstructureren de 10 niet doorgeschoven"}
     vast = ("soort",)
 
     def maak_met(self, p, rng, data=None):
+        soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
+        if soort in LEES_SOORTEN:
+            return self.maak_lezen(soort, p, rng)
         cijfers = rng.randint(max(2, p["max_cijfers"] - 2), p["max_cijfers"])
         dec = rng.randint(0, p["decimalen"])
         g = _getal(rng, cijfers, dec)
-        soort = data["soort"] if data and "soort" in data else rng.choice(["cijfer", "waarde", "samenstellen"])
         plaatsen = [k for k in range(cijfers - 1, -dec - 1, -1) if _cijfer_op(g, k) != 0]
         k = rng.choice(plaatsen)
         c = _cijfer_op(g, k)
@@ -75,6 +121,8 @@ class Plaatswaarde(_Getallen):
 
     def uitleg(self, v):
         d = v.data
+        if d["soort"] in LEES_SOORTEN:
+            return self.uitleg_lezen(v)
         g, k = D(d["getal"]), d["k"]
         rij = "  ".join(f"{AFK[kk]}:{_cijfer_op(g, kk)}" for kk in range(d["cijfers"] - 1, -d["dec"] - 1, -1))
         if d["soort"] == "cijfer":
@@ -88,17 +136,111 @@ class Plaatswaarde(_Getallen):
                 "Een plaats zonder cijfer krijgt een 0."]
 
     def tip(self, v):
+        if v.data["soort"] in LEES_SOORTEN:
+            return LEES_TIPS[v.data["soort"]]
         return "Tel vanaf de komma (of vanaf rechts): E, T, H, D, TD … en na de komma t, h, d."
 
     def diagnose(self, v, getal):
         if getal is None or getal == v.antwoord:
             return None
         d = v.data
+        if d["soort"] in LEES_SOORTEN:
+            return self.diagnose_lezen(v, getal)
         g, k = D(d["getal"]), d["k"]
         if d["soort"] == "waarde" and getal == _cijfer_op(g, k):
             return "cijfer_ipv_waarde", "Je gaf het cijfer. Gevraagd is wat het waard is: denk aan zijn plaats."
         if d["soort"] == "cijfer" and getal in (_cijfer_op(g, k + 1), _cijfer_op(g, k - 1)):
             return "verkeerde_plaats", "Dat cijfer staat één plaats ernaast. Tel de plaatsen nog eens."
+        return None
+
+    def maak_lezen(self, soort, p, rng):
+        d = {"soort": soort, "onderwerp": soort}
+        if soort == "schrijven":  # woorden → cijfers
+            for _ in range(50):
+                n = _met_nullen(rng, rng.randint(3, min(7, p["max_cijfers"])))
+                if len(in_woorden(n)) <= 70:
+                    break
+            d["getal"] = n
+            return Vraag(self.id, f"{self.id}:schrijven:{n}", f"Schrijf in cijfers: {in_woorden(n)}", D(n), data=d)
+        if soort == "lezen":  # cijfers → woorden: kiezen
+            for _ in range(50):
+                n = _met_nullen(rng, rng.randint(3, min(5, p["max_cijfers"])))
+                buren = [b for b in _buren_van(n) if len(in_woorden(b)) <= 44]
+                if len(buren) >= 3 and len(in_woorden(n)) <= 44:
+                    break
+            d["getal"] = n
+            opties = [in_woorden(n)] + [in_woorden(b) for b in rng.sample(buren, 3)]
+            return Vraag(self.id, f"{self.id}:lezen:{n}", f"Hoe lees je {fmt_groot(D(n))}?", data=d,
+                         invoer="meerkeuze", **meerkeuze(opties, in_woorden(n), rng))
+        if soort == "herstructureren":  # 4 H + 13 T + 5 E
+            for _ in range(50):
+                n = rng.randint(100, 10 ** min(4, p["max_cijfers"]) - 1)
+                cijfers = [int(c) for c in str(n)]  # van links (hoogste plaats) naar rechts
+                plekken = [i for i in range(len(cijfers) - 1) if cijfers[i] > 0]
+                if not plekken:
+                    continue
+                i = rng.choice(plekken)
+                cijfers[i] -= 1
+                cijfers[i + 1] += 10
+                hoogste = len(cijfers) - 1
+                delen = [(hoogste - j, c) for j, c in enumerate(cijfers) if c]
+                if _aaneen(delen) != n:  # 10 H + 2 T + 6 E: achter elkaar geschreven al juist, dan leert het niets
+                    break
+            d.update(getal=n, delen=delen)
+            tekst = " + ".join(f"{c} {AFK[k]}" for k, c in delen)
+            return Vraag(self.id, f"{self.id}:herstructureren:{tekst}", f"Schrijf als getal: {tekst} =", D(n),
+                         data=d)
+        if soort == "miljoen":
+            woord, macht = ("miljard", 9) if p["max_cijfers"] >= 10 and rng.random() < 0.4 else ("miljoen", 6)
+            x = D(rng.choice([rng.randint(2, 99) * 10 + 5, rng.randint(11, 99) * 10, rng.randint(101, 999)])) / 100
+            x = x.normalize()
+            getal = (x * D(10) ** macht).quantize(D(1))
+            d.update(x=str(x), woord=woord, macht=macht)
+            if rng.random() < 0.5:
+                return Vraag(self.id, f"{self.id}:miljoen:{fmt(x)}{woord}", f"{fmt(x)} {woord} = … (in cijfers)",
+                             getal, data=d)
+            return Vraag(self.id, f"{self.id}:miljoen:{fmt(getal)}", f"{fmt_groot(getal)} = … {woord}", x,
+                         eenheid=woord, data=dict(d, terug=True))
+        n = rng.randint(1, 100) if rng.random() < 0.7 else rng.randint(1900, 2030)  # romeins
+        d["getal"] = n
+        return Vraag(self.id, f"{self.id}:romeins:{n}", f"Hoeveel is {romeins(n)}?", D(n), data=d)
+
+    def uitleg_lezen(self, v):
+        d = v.data
+        s = d["soort"]
+        if s in ("schrijven", "lezen"):
+            n = d["getal"]
+            return [f"{fmt_groot(D(n))} = {in_woorden(n)}",
+                    "Lees per groepje van drie cijfers; een lege plaats is een 0 (die zeg je niet)."]
+        if s == "herstructureren":
+            return [" + ".join(f"{c} {AFK[k]} = {fmt_groot(D(c) * D(10) ** k)}" for k, c in d["delen"]),
+                    f"Samen: {fmt_groot(v.antwoord)}. Meer dan 9 op een plaats? Schuif 10 door naar links."]
+        if s == "miljoen":
+            x, macht = D(d["x"]), d["macht"]
+            return [f"1 {d['woord']} = {fmt_groot(D(10) ** macht)}",
+                    f"{fmt(x)} {d['woord']} = {fmt(x)} × {fmt_groot(D(10) ** macht)} = {fmt_groot(x * D(10) ** macht)}"]
+        n = d["getal"]
+        delen = []
+        rest = n
+        for waarde, teken in ROMEINS:
+            while rest >= waarde:
+                delen.append(f"{teken} = {waarde}")
+                rest -= waarde
+        return [f"{romeins(n)}: " + ", ".join(delen), f"Samen: {n}."]
+
+    def diagnose_lezen(self, v, getal):
+        d = v.data
+        if d["soort"] in ("schrijven", "herstructureren") and isinstance(getal, Decimal):
+            juist, kind = str(int(v.antwoord)), str(int(getal)) if getal == getal.to_integral_value() else ""
+            if d["soort"] == "schrijven" and kind and len(kind) < len(juist) and juist.replace("0", "") == kind.replace("0", ""):
+                return "nul_vergeten", "Je vergat een 0. Een plaats zonder cijfer krijgt een 0: tel de plaatsen."
+            if d["soort"] == "herstructureren" and getal == _aaneen(d["delen"]):  # 4 H + 13 T + 5 E → 4135
+                return ("herstructureren_overdracht", "Meer dan 9 op een plaats past niet: 13 T = 1 H en 3 T. "
+                            "Schuif de 10 door naar links.")
+        if d["soort"] == "lezen":
+            gekozen = next((n for n in [d["getal"], *_buren_van(d["getal"])] if in_woorden(n) == getal), None)
+            if gekozen is not None and len(str(gekozen)) != len(str(d["getal"])):
+                return "nul_vergeten", "Tel de cijfers: hoeveel plaatsen heeft het getal? Een 0 zeg je niet, maar hij telt."
         return None
 
     def onderwerp_van_sleutel(self, sleutel):
@@ -343,6 +485,97 @@ def _teken(a, b):
     return "<" if a < b else (">" if a > b else "=")
 
 
+TEL_SOORTEN = ("rij", "voor_na", "afstand")  # tellen met sprongen (patronen), net voor of na, afstand (vanaf 5)
+
+
+class _TelSoorten:
+    """Tellen op de getallenlijn (C1, 0.47): een getallenrij (wat komt erna, wat ontbreekt?), net voor of net na een
+    getal (ook in tienden), en de afstand tussen twee getallen (ook over nul)."""
+
+    def maak_tellen(self, soort, p, rng):
+        d = {"soort": soort, "onderwerp": soort}
+        if soort == "rij":
+            stappen = [2, 5, 10, 25, 50, 100] + ([D("0.1"), 250, 500] if p["decimalen"] else []) + \
+                ([D("0.25"), D("0.01"), 1000] if p["decimalen"] >= 2 else [])
+            stap = D(rng.choice(stappen))
+            terug = rng.random() < 0.35
+            onder_nul = p["negatief"] and terug and stap >= 1 and rng.random() < 0.6
+            if onder_nul:
+                begin = stap * rng.randint(1, 3)
+            else:
+                begin = stap * rng.randint(4 if terug else 0, max(5, min(int(p["max"] / stap) // 2, 200)))
+            rij = [begin + (-stap if terug else stap) * i for i in range(5)]
+            gat = 4 if rng.random() < 0.6 else rng.randint(1, 3)
+            d.update(rij=[str(x) for x in rij], gat=gat, stap=str(stap), terug=terug)
+            tekst = " · ".join("…" if i == gat else fmt_groot(x) for i, x in enumerate(rij))
+            vraag = "Wat komt erna?" if gat == 4 else "Welk getal ontbreekt?"
+            return Vraag(self.id, f"{self.id}:rij:{fmt(rij[0])}:{fmt(stap)}:{gat}", f"{vraag}  {tekst}",
+                         rij[gat].normalize(), data=d)
+        if soort == "voor_na":
+            na = rng.random() < 0.5
+            if p["decimalen"] and rng.random() < 0.4:  # tellen in tienden: net na 2,9 is 3, net vóór 4 is 3,9
+                stap, wat = D("0.1"), "in tienden"
+                g = D(rng.randint(0, 9)) + D("0.9") if na else D(rng.randint(1, 9))
+            else:
+                stap, wat = D(1), ""
+                ronde = [m * k for m in (10, 100, 1000, 10000) for k in range(1, 10) if m * k <= p["max"]]
+                g = D(rng.choice(ronde))
+                if na and rng.random() < 0.4:
+                    g -= 1  # net na 999 is 1 000
+            antwoord = (g + stap if na else g - stap).normalize()
+            d.update(g=str(g), na=na, stap=str(stap))
+            tekst = f"Welk getal komt net {'na' if na else 'vóór'} {fmt_groot(g)}" + (f" ({wat})?" if wat else "?")
+            return Vraag(self.id, f"{self.id}:voor_na:{fmt(g)}:{'na' if na else 'voor'}:{fmt(stap)}", tekst, antwoord,
+                         data=d)
+        grens = rng.choice([8, 12])  # afstand, met een getallenlijn erbij (hoogstens 31 streepjes: past op het scherm)
+        a = rng.randint(-grens + 1, -1)
+        b = rng.randint(1, grens - 1) if rng.random() < 0.7 else rng.randint(-grens + 1, grens - 1)
+        if a == b:
+            b = a + rng.randint(2, 6)
+        a, b = sorted((a, b))
+        d.update(a=a, b=b)
+        van, tot = (a - 2) // 5 * 5, -(-(b + 2) // 5) * 5
+        lijn = Getallenlijn(D(van), D(tot), D(1), label_elke=5, markeringen={D(a): "A", D(b): "B"})
+        return Vraag(self.id, f"{self.id}:afstand:{a}:{b}", f"Hoe ver liggen A ({fmt(D(a))}) en B ({fmt(D(b))}) uit "
+                     "elkaar?", D(b - a), data=d, model=lijn)
+
+    def uitleg_tellen(self, v):
+        d = v.data
+        if d["soort"] == "rij":
+            stap = D(d["stap"])
+            return [f"Elke keer {'−' if d['terug'] else '+'} {fmt(stap)}.",
+                    " · ".join(fmt_groot(D(x)) for x in d["rij"])]
+        if d["soort"] == "voor_na":
+            g, stap = D(d["g"]), D(d["stap"])
+            return [f"{fmt_groot(g)} {'+' if d['na'] else '−'} {fmt(stap)} = {fmt_groot(v.antwoord)}",
+                    "Net na = 1 stap verder; net vóór = 1 stap terug."]
+        a, b = d["a"], d["b"]
+        if a < 0 < b:
+            return [f"Van {fmt(D(a))} tot 0 is {-a}, van 0 tot {b} is {b}.", f"Samen: {-a} + {b} = {b - a}."]
+        return [f"Tel de sprongen van {fmt(D(a))} tot {fmt(D(b))}: {b - a}."]
+
+    def tip_tellen(self, v):
+        s = v.data["soort"]
+        if s == "rij":
+            return "Hoeveel komt er telkens bij (of gaat er af)? Kijk naar twee getallen naast elkaar."
+        if s == "voor_na":
+            return "Net na: één stap verder tellen. Net vóór: één stap terug. Let op bij de 9 (en de 0)."
+        return "Tel van het ene getal tot 0, en van 0 tot het andere getal."
+
+    def diagnose_tellen(self, v, getal):
+        d = v.data
+        if getal is None or getal == v.antwoord:
+            return None
+        if d["soort"] == "afstand" and d["a"] < 0 < d["b"] and getal == d["b"] + d["a"]:
+            return "afstand_over_nul", "Over nul tel je beide stukken samen: van A tot 0 en van 0 tot B."
+        if d["soort"] == "rij":
+            stap = D(d["stap"])
+            if getal == v.antwoord + 2 * stap * (1 if d["terug"] else -1) or \
+                    (d["gat"] == 4 and getal == D(d["rij"][3]) + (stap if d["terug"] else -stap)):
+                return "rij_verkeerde_kant", "Kijk of de rij groter of kleiner wordt."
+        return None
+
+
 class _VergelijkSoorten:
     """De vergelijk-soorten voor de getallenlijn (mengklasse)."""
 
@@ -442,19 +675,23 @@ class _VergelijkSoorten:
 
 # ---- de getallenlijn ----------------------------------------------------------------------------
 
-class GetallenlijnOnderwerp(_VergelijkSoorten, _Getallen):
+class GetallenlijnOnderwerp(_TelSoorten, _VergelijkSoorten, _Getallen):
     id = "wiskunde.getallen.getallenlijn"
     naam = "Getallenlijn"
     spiek_kop = "GETALLENLIJN"
-    omschrijving = "aflezen, sprongen, vergelijken, ordenen"
+    omschrijving = "aflezen, tellen, vergelijken, ordenen"
     denkfouten = {"streepje_ernaast": "één streepje ernaast", "niet_ingezoomd": "niet ver genoeg ingezoomd",
-                  "sprong_verkeerde_kant": "de verkeerde kant op gesprongen", **_VergelijkSoorten.denkfouten}
+                  "sprong_verkeerde_kant": "de verkeerde kant op gesprongen",
+                  "afstand_over_nul": "bij de afstand over nul de stukken afgetrokken in plaats van opgeteld",
+                  "rij_verkeerde_kant": "een getallenrij de verkeerde kant op verdergezet", **_VergelijkSoorten.denkfouten}
     vast = ("soort",)
 
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
         if soort in VERGELIJK_SOORTEN:
             return self.maak_vergelijk(soort, p, rng)
+        if soort in TEL_SOORTEN:
+            return self.maak_tellen(soort, p, rng)
         dec = p["decimalen"]
         d = {"soort": soort, "onderwerp": soort}
         if soort in ("aflezen", "aanduiden"):
@@ -510,6 +747,8 @@ class GetallenlijnOnderwerp(_VergelijkSoorten, _Getallen):
         s = d["soort"]
         if s in VERGELIJK_SOORTEN:
             return self.uitleg_vergelijk(v)
+        if s in TEL_SOORTEN:
+            return self.uitleg_tellen(v)
         if s == "aflezen":
             return [f"Elk streepje is {fmt(D(d['stap']))} verder.", f"Tel vanaf {fmt(v.model.van)}: de pijl staat bij "
                     f"{fmt(v.antwoord)}."]
@@ -535,6 +774,8 @@ class GetallenlijnOnderwerp(_VergelijkSoorten, _Getallen):
         s = v.data["soort"]
         if s in VERGELIJK_SOORTEN:
             return self.tip_vergelijk(v)
+        if s in TEL_SOORTEN:
+            return self.tip_tellen(v)
         if s == "aanduiden":
             return "Beweeg de pijl met ← en →. Ligt het getal tussen twee streepjes? Zoom in met + (en terug met −)."
         if s == "aflezen":
@@ -544,6 +785,8 @@ class GetallenlijnOnderwerp(_VergelijkSoorten, _Getallen):
     def diagnose(self, v, getal):
         if v.data.get("soort") in VERGELIJK_SOORTEN:
             return self.diagnose_vergelijk(v, getal)
+        if v.data.get("soort") in TEL_SOORTEN:
+            return self.diagnose_tellen(v, getal)
         if getal is None or getal == v.antwoord:
             return None
         d = v.data
@@ -572,6 +815,11 @@ SPIEKBRIEF = [
     ("  t = tienden, h = honderdsten, d = duizendsten", ""),
     ("  Nog groter dan M: TM = tienmiljoenen.", ""),
     ("  In 3 405,7 is de 4 vierhonderd waard (4 H), de 7 zeven tienden (0,7).", ""),
+    ("  Lezen per groepje van drie: 4 070 = vierduizend zeventig (de 0 zeg je niet).", ""),
+    ("  Aaneen tot duizend, daarna een spatie: tweeduizend vierhonderd, drie miljoen.", ""),
+    ("  Herstructureren: 13 T = 1 H + 3 T, dus 4 H + 13 T + 5 E = 535.", ""),
+    ("  1 miljoen = 1 000 000 · 1 miljard = 1 000 000 000 · 2,5 miljoen = 2 500 000", ""),
+    ("  Romeins: I 1 · V 5 · X 10 · L 50 · C 100 · D 500 · M 1000; IV = 4, XC = 90.", ""),
     ("", ""),
     ("AFRONDEN", "accent"),
     ("  Kijk naar het cijfer rechts: 0-4 naar beneden, 5-9 naar boven.", ""),
@@ -586,6 +834,9 @@ SPIEKBRIEF = [
     ("  Hoeveel is één streepje waard? Plus = naar rechts, min = naar links.", ""),
     ("  Tussen twee streepjes? Zoom in met +: 10 kleinere streepjes.", ""),
     ("  Onder nul: −5 is kouder (kleiner) dan −2. Hoe verder links, hoe kleiner.", ""),
+    ("  Een getallenrij: kijk wat er telkens bij komt of af gaat (250, 500, 750 …).", ""),
+    ("  Net na 999 komt 1 000; net vóór 4 komt 3,9 als je in tienden telt.", ""),
+    ("  Afstand over nul: van −3 tot 5 = 3 + 5 = 8.", ""),
     ("", ""),
     ("VERGELIJKEN EN ORDENEN (bij de getallenlijn)", "accent"),
     ("  < kleiner dan · > groter dan · = gelijk aan", "bold"),

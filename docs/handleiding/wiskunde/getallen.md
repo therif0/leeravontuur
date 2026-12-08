@@ -19,8 +19,9 @@ met inzoomen, sprongen en een thermometer).
 <!-- auto:leerlijn wiskunde.getallen.plaatswaarde -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **hoogstens cijfers** | 4 | 5 | 7 | idem | idem |
+| **hoogstens cijfers** | 4 | 5 | 7 | 11 | idem |
 | **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
+| **soorten vragen** | cijfer, waarde, samenstellen, schrijven, de wijzerklok lezen, herstructureren | idem | + miljoen | + romeins | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -28,6 +29,8 @@ met inzoomen, sprongen en een thermometer).
 <!-- auto:denkfouten wiskunde.getallen.plaatswaarde -->
 - het cijfer gegeven in plaats van zijn waarde
 - een plaats ernaast gekeken
+- een 0 vergeten op een lege plaats
+- bij herstructureren de 10 niet doorgeschoven
 <!-- /auto -->
 
 ## Afronden
@@ -42,8 +45,8 @@ Afronden op tientallen, honderdtallen … en vanaf het 5de op tienden. De uitleg
 <!-- auto:leerlijn wiskunde.getallen.afronden -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **afronden op** | tientallen, honderdtallen | tientallen, honderdtallen, duizendtallen, eenheden | tientallen, honderdtallen, duizendtallen, eenheden, tienden | tientallen, honderdtallen, duizendtallen, tienduizendtallen, eenheden, tienden, honderdsten | honderdtallen, duizendtallen, tienduizendtallen, honderdduizendtallen, eenheden, tienden, honderdsten |
-| **hoogstens cijfers** | 3 | 5 | 6 | 7 | idem |
+| **afronden op** | tientallen, honderdtallen | tientallen, honderdtallen, duizendtallen, eenheden | tientallen, honderdtallen, duizendtallen, eenheden, tienden | miljarden, miljoenen, tienduizendtallen, duizendtallen, honderdtallen, tientallen, eenheden, tienden, honderdsten | miljarden, miljoenen, honderdduizendtallen, tienduizendtallen, duizendtallen, honderdtallen, eenheden, tienden, honderdsten |
+| **hoogstens cijfers** | 3 | 5 | 6 | 10 | idem |
 | **hoogstens cijfers na de komma** | 0 | 1 | 2 | 3 | idem |
 <!-- /auto -->
 
@@ -112,7 +115,7 @@ Na het nakijken staat het juiste streepje er groen bij ("juist ▼").
 <!-- auto:leerlijn wiskunde.getallen.getallenlijn -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | aflezen, aanduiden, sprongen, vergelijk, grootste, orden | + klopt | + thermometer | idem | idem |
+| **soorten vragen** | aflezen, aanduiden, sprongen, vergelijk, grootste, orden, rij, voor_na | + klopt | + thermometer, afstand | idem | idem |
 | **getallen tot** | 1000 | 10 000 | idem | 100 000 | idem |
 | **hoogstens cijfers na de komma** | 0 | 1 | 2 | 3 | idem |
 | **ook negatieve getallen** | nee | idem | ja | idem | idem |
@@ -124,6 +127,8 @@ Na het nakijken staat het juiste streepje er groen bij ("juist ▼").
 - één streepje ernaast
 - niet ver genoeg ingezoomd
 - de verkeerde kant op gesprongen
+- bij de afstand over nul de stukken afgetrokken in plaats van opgeteld
+- een getallenrij de verkeerde kant op verdergezet
 - een kommagetal met meer cijfers na de komma groter gevonden
 - bij negatieve getallen groter en kleiner omgewisseld
 - van groot naar klein gezet in plaats van klein naar groot (of omgekeerd)
@@ -140,6 +145,11 @@ PLAATSWAARDE
   t = tienden, h = honderdsten, d = duizendsten
   Nog groter dan M: TM = tienmiljoenen.
   In 3 405,7 is de 4 vierhonderd waard (4 H), de 7 zeven tienden (0,7).
+  Lezen per groepje van drie: 4 070 = vierduizend zeventig (de 0 zeg je niet).
+  Aaneen tot duizend, daarna een spatie: tweeduizend vierhonderd, drie miljoen.
+  Herstructureren: 13 T = 1 H + 3 T, dus 4 H + 13 T + 5 E = 535.
+  1 miljoen = 1 000 000 · 1 miljard = 1 000 000 000 · 2,5 miljoen = 2 500 000
+  Romeins: I 1 · V 5 · X 10 · L 50 · C 100 · D 500 · M 1000; IV = 4, XC = 90.
 
 AFRONDEN
   Kijk naar het cijfer rechts: 0-4 naar beneden, 5-9 naar boven.
@@ -162,6 +172,9 @@ GETALLENLIJN
   Hoeveel is één streepje waard? Plus = naar rechts, min = naar links.
   Tussen twee streepjes? Zoom in met +: 10 kleinere streepjes.
   Onder nul: −5 is kouder (kleiner) dan −2. Hoe verder links, hoe kleiner.
+  Een getallenrij: kijk wat er telkens bij komt of af gaat (250, 500, 750 …).
+  Net na 999 komt 1 000; net vóór 4 komt 3,9 als je in tienden telt.
+  Afstand over nul: van −3 tot 5 = 3 + 5 = 8.
 
 VERGELIJKEN EN ORDENEN (bij de getallenlijn)
   < kleiner dan · > groter dan · = gelijk aan

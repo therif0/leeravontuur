@@ -26,9 +26,9 @@ De uitleg toont een strategie die past bij de tafel: × 9 = × 10 min één keer
 <!-- auto:leerlijn wiskunde.hoofdrekenen.tafels -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **tafels** | 1, 2, 3, 4, 5, 10 | + 6, 7, 8, 9 | 2, 3, 4, 5, 6, 7, 8, 9 | 3, 4, 6, 7, 8, 9, 11, 12 | idem |
+| **tafels** | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 | idem | 2, 3, 4, 5, 6, 7, 8, 9 | 3, 4, 6, 7, 8, 9, 11, 12 | idem |
 | **tafel tot** | 10 | idem | idem | 12 | idem |
-| **ook deeltafels** | nee | ja | idem | idem | idem |
+| **ook deeltafels** | ja | idem | idem | idem | idem |
 | **ook met tientallen (7 × 80)** | nee | idem | ja | idem | idem |
 | **ook negatieve getallen** | nee | idem | idem | idem | ja |
 <!-- /auto -->
@@ -57,8 +57,8 @@ rond is, anders **splitsen** in honderdtallen, tientallen en eenheden.
 <!-- auto:leerlijn wiskunde.hoofdrekenen.plusmin -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **getallen tot** | 100 | 1000 | 10 000 | idem | idem |
-| **hoogstens cijfers na de komma** | 0 | idem | idem | 2 | idem |
+| **getallen tot** | 1000 | idem | 10 000 | idem | idem |
+| **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
 | **ook negatieve getallen** | nee | idem | idem | idem | ja |
 <!-- /auto -->
 
@@ -82,11 +82,9 @@ verschuift.
 <!-- auto:leerlijn wiskunde.hoofdrekenen.maaldeel10 -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **× en : met** | — | 10, 100 | + 1000 | idem | + 0,1, 0,01 |
-| **hoogstens cijfers na de komma** | — | 0 | 2 | 3 | idem |
-| **getallen tot** | — | 1000 | 10 000 | idem | idem |
-
-— = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+| **× en : met** | 10, 100 | + 1000 | + 0,1, 0,01, 0,001 | idem | idem |
+| **hoogstens cijfers na de komma** | 0 | idem | 2 | 3 | idem |
+| **getallen tot** | 100 | 1000 | 10 000 | idem | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -145,6 +143,7 @@ wordt het antwoord gewoon nagekeken (met een tweede kans).
 | **delen: getallen tot** | 100 | 200 | 1000 | idem | idem |
 | **compenseren met** | — | 9, 19, 29 | 19, 29, 49, 99, 199 | 49, 99, 199, 999 | 99, 199, 999 |
 | **ook kommagetallen (2,4 × 6)** | nee | idem | idem | ja | idem |
+| **te_te** | nee | ja | idem | idem | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
