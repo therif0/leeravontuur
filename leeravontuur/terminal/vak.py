@@ -51,6 +51,18 @@ def lijst(s, y, x, h, w, regels, top=0):
     return top, top > 0, top + h < len(regels)
 
 
+def melding_hint(s, y, x, mel, rol, hint, tussen=None):
+    """De melding (in haar rol: fout, goed, accent) en daaronder de hint (dim), voor elk scherm hetzelfde.
+    tussen = de rijen die de melding krijgt (standaard minstens één, ook zonder melding: de hint springt niet op en
+    neer). Geeft de rij onder de hint."""
+    tussen = max(1, len(mel)) if tussen is None else tussen
+    for i, stuk in enumerate(mel):
+        s.put(y + i, x, stuk, rol)
+    for i, stuk in enumerate(hint):
+        s.put(y + tussen + i, x, stuk, "dim")
+    return y + tussen + len(hint)
+
+
 def scroll_rand(s, y, x, h, w, boven, onder, rand="rand"):
     """▲ ▼ PgUp PgDn rechts in de onderrand van een vak (y, x, h, w); PgUp en PgDn zijn klikbaar (dezelfde actie als
     de toets). Alleen tekenen als er iets te scrollen is."""

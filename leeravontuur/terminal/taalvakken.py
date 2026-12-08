@@ -77,10 +77,7 @@ class TaalVakken:
         if werk_h:
             obj.teken_vak(s, y + 1, b.x, b.w, uitslag, examen)
             y += 1 + werk_h
-        for i, stuk in enumerate(mel):
-            s.put(y + i, b.x, stuk, obj.melding_rol)
-        for i, stuk in enumerate(hint):
-            s.put(y + max(1, len(mel)) + i, b.x, stuk, "dim")
+        vak.melding_hint(s, y, b.x, mel, obj.melding_rol, hint)
         self.spiek_zicht = None
         if bezig:
             v.data["spiek_kop"] = obj.spiek_kop()  # de leerstof staat open: ▸ bij de stap van nu

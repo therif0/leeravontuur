@@ -90,6 +90,27 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   Een gestopte reeks met al minstens één antwoord toont het resultaat van wat gedaan is (`na_reeks(..., gestopt)`:
   "Je stopte na 2 van de 10 vragen."). Esc of Stoppen in het hoofdmenu = het titelscherm (`App.start` is een lus:
   titelscherm → Wie ben jij? → hoofdmenu); Esc op het titelscherm sluit het programma.
+- **Eén vraag-lus** (0.43.2): elke soort vraag loopt door `Oefenaar.vraag_lus` (tekenen, de knoppen na het
+  nakijken, Esc, de spiekbrief scrollen) en bewaart met `Oefenaar.bewaar_antwoord` (de punten, het maatje);
+  `zonder_uitslag` en `zonder_f1` zijn de regels van een examen. Per soort (`_stel_gewoon`, `_stel_rooster`,
+  `_stel_vraagstuk`, `_stel_vraag_scherm`) verschillen alleen de knoppen, het tekenen en wat een toets doet. Een
+  nieuwe soort vraag maakt geen eigen lus.
+- **Teksten voor het kind** staan in de kern: `kern/werkwijze.py` (lof, de hint per soort invoer, onleesbaar, de
+  tweede kans, de koppen na het nakijken, `tip_titel` "Tip 2 van 3"), de tips van een vraagstuk in
+  `kern/wiskunde/vraagstukken.py` (`tip`, `speur_vraag`). Een test (`TestTekstenInDeKern`) kijkt na dat de terminal
+  geen eigen kopie heeft. Een melding en de hint eronder tekent elk scherm met `vak.melding_hint`.
+- **Woordenlijst** (dezelfde naam = hetzelfde begrip):
+
+  | Naam | Wat |
+  |---|---|
+  | `melding`, `melding_rol` | wat er na een toets of Enter onder het antwoord staat (rol: `fout`, `goed`, `accent`) |
+  | `kans_melding` | het hulpje na de eerste fout (de tweede kans) bij een invoer-object; gaat vóór `obj.melding` |
+  | `hint`, `hint_tekst()` | de vaste uitleg hoe je typt (dim, onder de melding); `hint_tekst()` als ze per stap verandert |
+  | `tiptekst`, `tip_getoond`, `aantal_tips` | de tip van F1, het nummer in de rand en hoeveel tips er zijn |
+  | `tab_tekst()` | Taal: de klikbare tekst in de rand van Vraag voor Tab ("Tab stappen", "Tab vrij") |
+  | `randtekst()` | een invoer-object: de tekst in de onderrand van Vraag ("typrichting ←") |
+  | `kop`, `rol` | na het nakijken: ✔ of ✘ met de tijd en de punten |
+  | `uitleg`, `uitleg_na` | na het nakijken: "Wat ging er mis?" (`uitleg_na` = wat het object zelf toont) |
 
 ## Nieuwe onderwerpen en soorten invoer
 - **Nieuwe onderwerpen** maak je als subklasse van `kern/onderwerp.Onderwerp` (maak_met, uitleg, tip, diagnose,

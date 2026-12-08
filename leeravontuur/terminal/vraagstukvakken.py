@@ -220,10 +220,7 @@ class VraagstukVakken:
             else:
                 y += obj.teken_controle(s, y, x, rechts)
             y += 1
-            for i, stuk in enumerate(mel):
-                s.put(y + i, x, stuk, obj.melding_rol)
-            for i, stuk in enumerate(hint):
-                s.put(y + max(1, len(mel)) + i, x, stuk, "dim")
+            vak.melding_hint(s, y, x, mel, obj.melding_rol, hint)
         else:
             kop_r = regels(kop, rechts - x)
             for i, stuk in enumerate(kop_r):

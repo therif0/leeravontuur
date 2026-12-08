@@ -185,7 +185,7 @@ class OefenScherm:
             mx, mw, my = b.x + ob + 3, b.w - ob - 3, oy + 3
         else:
             mx, mw, my = b.x, b.w, onder + 1
-        mel = regels(melding, mw)[:3 if naast else 2] if bezig and melding else []
+        mel = regels(melding, mw)[:I.MELDING_NAAST_MAX if naast else I.MELDING_ONDER_MAX] if bezig and melding else []
         hint = hint_regels(obj.hint, mw) if bezig else []  # de hele hint (#86)
         grens = onder if naast else links.onder - 4  # de onderrand van Vraag, dan Tip: minstens 3 rijen
         tussen = max(1, len(mel))  # een rij voor de melding, ook als er (nog) geen is
@@ -196,12 +196,9 @@ class OefenScherm:
         while hint and my + tussen + len(hint) > grens:
             hint.pop()
         if bezig:  # de melding en de hint: onder het object (na een lege rij) of ernaast
-            for i, stuk in enumerate(mel):
-                s.put(my + i, mx, stuk, melding_rol)
-            for i, stuk in enumerate(hint):
-                s.put(my + tussen + i, mx, stuk, "dim")
+            onder_hint = vak.melding_hint(s, my, mx, mel, melding_rol, hint, tussen)
             if not naast:
-                onder = my + tussen + len(hint)
+                onder = onder_hint
         if bezig:
             vraag_r, tip_r, spiek_r = I.verdeel(links, onder - links.y + 1, True, spiek)
         else:
@@ -618,14 +615,8 @@ class OefenScherm:
                 fy += 1
             else:
                 mel = regels(t.melding, fw)[:max(1, min(I.MELDING_MAX, max_y - fy))] if t.melding and not in_klad else []  # voor de hint
-                for i, stuk in enumerate(mel):
-                    s.put(fy + i, fx, stuk, t.melding_rol)
-                fy += max(1, len(mel))
-                for stuk in hint_regels(HINTS.get(v.invoer, HINTS["getal"]), fw):  # tot max_y (#86)
-                    if fy >= max_y:
-                        break
-                    s.put(fy, fx, stuk, "dim")
-                    fy += 1
+                hint = hint_regels(HINTS.get(v.invoer, HINTS["getal"]), fw)[:max(0, max_y - fy - max(1, len(mel)))]
+                fy = vak.melding_hint(s, fy, fx, mel, t.melding_rol, hint)  # de hint tot max_y (#86)
         else:
             for stuk in regels(t.kop, fw)[:I.KOP_MAX]:
                 s.put(fy, fx, stuk, t.rol)
