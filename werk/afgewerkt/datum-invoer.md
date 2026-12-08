@@ -1,9 +1,8 @@
 # Datum-invoer: een vast patroon en een kalender (issue #105)
 
-**Status:** in aanbouw ("actie": de vader, 8/12/2026, alle vier de aanbevelingen).
-
-**Hervatten:** branch `datum-invoer` (0.45.0), daarna een pull request naar `main`.
-**Nu:** gebouwd, bewijs groen; pull request open. Na het samenvoegen: naar `werk/afgewerkt/`.
+**Status:** gebouwd (0.45.0, samengevoegd 8/12/2026: therif0/leeravontuur#113, sluit #105). Zoals gekozen, met
+drie kleine keuzes (in de pull request): een vol vak begint opnieuw bij een nieuw cijfer, een pijltje zonder gekozen
+dag begint bij vandaag, PgUp/PgDn neemt de dag mee (31/01 → 28/02).
 
 ## Waarom
 Ouderdeel › Rapporten › kind › *Zelf kiezen* vraagt een datum ("bv. 01/10/2026"), maar het invoervak laat geen `/`
