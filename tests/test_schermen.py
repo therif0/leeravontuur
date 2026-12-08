@@ -715,7 +715,8 @@ class TestWerkwijze(Basis):
         anders staat de leerstof al in een vak (test_tips_draaien_rond)."""
         import random
         from leeravontuur.kern.wiskunde import hoofdrekenen as H
-        v = next(v for v in (H.TAFELS.maak_met(H.TAFELS.parameters("5"), random.Random(z)) for z in range(50))
+        v = next(v for v in (H.TAFELS.maak_met(H.TAFELS.parameters("5"), random.Random(z), {"soort": "tafel"})
+                             for z in range(50))
                  if v.antwoord >= 10 and v.tekst.count("×") == 1 and not v.tekst.startswith("-"))
         antwoord = str(v.antwoord)
         o = self.opslag(("Test", "5", {"rustig": True}))

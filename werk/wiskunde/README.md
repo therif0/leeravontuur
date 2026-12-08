@@ -71,9 +71,10 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   zie "Inpassen") + de leerlijnen van C2 (L3 tot 1 000, alle tafels in L3,
   TE × TE, rest, kommagetallen tot 1 d, × 0,5 in L5).
   **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen (breuk/%/komma → W4, rest en × 0,5 → W3).
-- [ ] ▶ **W3 · 0.48.0 · `w3-rekenen`:** C2 Handig rekenen, Bewerkingen begrijpen; C3 (schatten, Foutenjager, rest met
+- [x] **W3 · 0.48.0 · `w3-rekenen`:** C2 Handig rekenen, Bewerkingen begrijpen; C3 (schatten, Foutenjager, rest met
   een kenmerk).
-- [ ] **W4 · 0.49.0 · `w4-breuken`:** B4 Invultabel, B8 het geheel zoeken; C4; C9 Verhoudingen.
+  **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen.
+- [ ] ▶ **W4 · 0.49.0 · `w4-breuken`:** B4 Invultabel, B8 het geheel zoeken; C4; C9 Verhoudingen.
 - [ ] **W5 · 0.50.0 · `w5-meten`:** C5 (met B6 verticale schaal: Aflezen) + C6.
 - [ ] **W6 · 0.51.0 · `w6-meetkunde-data`:** B5 Rasterveld + B6 weergaven; C7 + C8 (het domein Data, kans en
   logica); C9 de nieuwe vraagstukstructuren.
@@ -106,6 +107,26 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   kwamen nooit (een float in de leerlijn); dat raakt ook m1.
 - **W2, kleine fout hersteld:** een lang getal brak over twee regels op een duizendtalspatie (`terminal/tekst.py`
   houdt het nu heel; getest).
+- **W3:** alles ingepast, geen nieuw onderwerp of menu-item. **Maal- en deeltafels** kreeg `rest`, `namen` (product,
+  quotiënt), `volgorde` (rekenvolgorde, met haakjes vanaf L5) en `verhaal`; **Optellen en aftrekken** `schakelen`,
+  `gelijk_verschil`, `namen` (som, verschil), `verhaal` en `welke_manier`; **Slim × en :** `maal_handig` (× 5, × 50,
+  × 25, × 0,5, × 0,25), `schakelen` en `welke_manier`. De code staat samen in `kern/wiskunde/inzicht.py`.
+  **Deelbaarheid** kreeg `rest` (de rest met het kenmerk, vanaf L4); **Schatten en controleren** vragen zonder
+  verhaal (`bewerking`, en `genoeg` vanaf L4: 30 % van de vragen); **Cijferen** de **Foutenjager** bij optellen en
+  aftrekken (20 % van de vragen; kies de kolom waar het misging, de som staat boven de opties).
+- **W3, anders dan de aanbeveling:** delen met rest typt het kind als `7 r 1` (of `7 rest 1`) in het gewone
+  antwoordvak, niet in het restvak van de staartdeling (dat hoort bij het rooster). De Foutenjager zit bij + en −,
+  nog niet bij × en : (komt in de bevroren periode alleen als er tijd is). De negenproef staat er nog niet bij als
+  tip (de uitleg toont gewoon de juiste kolom).
+- **W3, nakijken door de vader:** de 16 korte verhalen bij "Welke bewerking past?"
+  (`inhoud/vraagstukken/bewerkingsverhalen.json`) en de dingen bij "genoeg geld?" (`DINGEN` in
+  `kern/wiskunde/vraagstukken.py`).
+- **W3, kleine keuzes:** bij de nieuwe soorten van Slim × en : mag het klad, maar het moet niet (het klad blijft
+  verplicht bij splitsen en compenseren). Schatten zonder verhaal wordt pas gekozen nadat de vraag met verhaal
+  gemaakt is: zo blijven de vragen met hetzelfde zaad dezelfde (de vastgelegde tests van 0.39). Een quotiënt dat
+  zelf in de splitsing staat (125 : 5 = 100 : 5 + 25 : 5) komt niet meer: de tip verklapte het antwoord.
+- **W3, gezien (niet opgelost, melden):** de tip van Cijferen zegt nog "Druk ? terwijl je in een vakje staat" (de
+  hulptoets is F1).
 
 ## Waarom
 De 42 werkbestanden (van 4/12, uit het leerplan Op.stap; de vader stak er veel werk in) vragen elk om oefeningen die

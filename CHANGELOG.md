@@ -2,6 +2,25 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.48.0 — Rekenen met inzicht, schatten en de Foutenjager
+Alles staat bij een onderwerp dat er al was, door elkaar met de andere vragen (geen nieuwe menu's).
+- **Hoofdrekenen › Maal- en deeltafels**: **delen met rest** (typ `7 r 1` of `7 rest 1`; het programma ziet het als
+  de rest te groot is of als je de rest vergeet), vanaf het 4de **de rekenvolgorde** (eerst × en :, vanaf het 5de
+  ook haakjes) en **product en quotiënt**, en **welke bewerking past bij het verhaal?** (kies a, b, c of d).
+- **Hoofdrekenen › Optellen en aftrekken**: **schakelen** (25 + 38 + 75: eerst 25 + 75), vanaf het 4de **het
+  verschil blijft gelijk** (83 − 29 = 84 − …) en **som en verschil**, vanaf het 5de **welke berekening geeft
+  hetzelfde?** (254 + 98 = 254 + 100 − 2).
+- **Hoofdrekenen › Slim × en :**: vanaf het 4de **× 5 = × 10 : 2**, × 50 en **schakelen** (4 × 17 × 25), vanaf het
+  5de × 25 en **× 0,5 = de helft**, in het 6de × 0,25, en welke berekening hetzelfde geeft (99 × 7 = 100 × 7 − 7).
+  Bij deze vragen mag het klad, maar het moet niet.
+- **Getallen › Deelbaarheid**: vanaf het 4de **de rest met het kenmerk** (de rest van 4 735 : 9? Tel de cijfers op).
+- **Vraagstukken › Schatten en controleren**: ook vragen **zonder verhaal**: een bewerking schatten (ongeveer
+  hoeveel is 298 × 7?) en vanaf het 4de **heb je genoeg geld?** (3 schriften van € 6,95 met € 20).
+- **Cijferen › Optellen en Aftrekken**: de **Foutenjager**: een uitgewerkte som van een ander kind met één fout
+  (onthouden vergeten, de kleinste van de grootste, lenen zonder de kolom links kleiner te maken). In welke kolom
+  ging het mis?
+- Achter de schermen: een meerkeuzevraag kan nu ook regels boven de opties tonen (zoals de som bij de Foutenjager).
+
 ## 0.47.0 — Getallen lezen en schrijven, tellen en patronen
 - **Wiskunde › Getallen › Plaatswaarde** heeft nieuwe soorten vragen, door elkaar met de andere: een getal **in
   woorden lezen** (kies a, b, c of d: "vierduizend zeventig"), een getal **in cijfers schrijven**, **herstructureren**

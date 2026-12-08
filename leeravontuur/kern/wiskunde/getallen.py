@@ -343,6 +343,13 @@ class Deelbaarheid(_Getallen):
             d.update(deler=deler, n=n, onderwerp=f"deelbaar door {deler}")
             return Vraag(self.id, f"{self.id}:deelbaar:{deler}:{n}", f"Is {fmt_groot(D(n))} deelbaar door {deler}? "
                          "(ja of nee)", "ja" if n % deler == 0 else "nee", data=d, invoer="janee")
+        if soort == "rest":  # de rest met het kenmerk (vanaf het 4de): 4 735 : 9 → 4 + 7 + 3 + 5 = 19 → rest 1
+            deler = data["deler"] if data and data.get("deler") in REST_KENMERK else \
+                rng.choice([x for x in p["delers"] if x in REST_KENMERK])
+            n = rng.randint(max(p["max"] // 20, 11), p["max"])
+            d.update(deler=deler, n=n, onderwerp=f"rest bij {deler}")
+            return Vraag(self.id, f"{self.id}:rest:{deler}:{n}", f"Wat is de rest als je {fmt_groot(D(n))} deelt door "
+                         f"{deler}? Gebruik het kenmerk.", D(n % deler), data=d)
         if soort == "priem":
             n = rng.randint(2, 100)
             d["n"] = n
@@ -372,6 +379,8 @@ class Deelbaarheid(_Getallen):
                               f"deelbaar door {door}.")
             regels.append(f"{fmt_groot(D(n))} : {deler} = {fmt(D(n) / deler)}, dus {'ja' if n % deler == 0 else 'nee'}.")
             return regels
+        if s == "rest":
+            return _uitleg_rest(d["n"], d["deler"])
         if s == "priem":
             n = d["n"]
             if _priem(n):
@@ -395,21 +404,46 @@ class Deelbaarheid(_Getallen):
     def tip(self, v):
         if v.data["soort"] == "deelbaar":
             return f"Kenmerk: {REGELS[v.data['deler']]}."
+        if v.data["soort"] == "rest":
+            return REST_KENMERK[v.data["deler"]] + "."
         return {"priem": "Een priemgetal heeft precies 2 delers: 1 en zichzelf.",
                 "delers": "Zoek de delers in paren: 1 × 24, 2 × 12, 3 × 8 …",
                 "ggd": "Schrijf de delers van allebei op en zoek de grootste die ze samen hebben.",
                 "kgv": "Schrijf de veelvouden van allebei op en zoek het kleinste dat ze samen hebben."}[v.data["soort"]]
 
     def diagnose(self, v, getal):
-        if getal is None or getal == v.antwoord or v.data["soort"] != "deelbaar":
+        if getal is None or getal == v.antwoord or v.data["soort"] not in ("deelbaar", "rest"):
             return None
+        if v.data["soort"] == "rest":
+            return "kenmerk", f"Gebruik het kenmerk: {REST_KENMERK[v.data['deler']].lower()}."
         return "kenmerk", f"Gebruik het kenmerk: {REGELS[v.data['deler']]}."
 
     def onderwerp_van_sleutel(self, sleutel):
         delen = sleutel.split(":")
         if len(delen) < 3 or delen[0] != self.id:
             return None
+        if delen[1] == "rest":
+            return f"rest bij {delen[2]}"
         return f"deelbaar door {delen[2]}" if delen[1] == "deelbaar" else delen[1]
+
+
+REST_KENMERK = {2: "Kijk naar het laatste cijfer", 5: "Kijk naar het laatste cijfer",
+                10: "De rest is het laatste cijfer", 4: "Kijk naar de laatste twee cijfers",
+                25: "Kijk naar de laatste twee cijfers", 100: "De rest is het getal van de laatste twee cijfers",
+                3: "Tel de cijfers op en kijk naar de rest van die som", 9: "Tel de cijfers op en kijk naar de rest van die som"}
+
+
+def _uitleg_rest(n, deler):
+    r = n % deler
+    if deler in (3, 9):
+        som = sum(int(c) for c in str(n))
+        return [f"Tel de cijfers op: {' + '.join(str(n))} = {som}.",
+                f"{som} : {deler} geeft rest {som % deler}: dat is ook de rest van {fmt_groot(D(n))} : {deler}."]
+    if deler in (2, 5, 10):
+        laatste = n % 10
+        return [f"Alleen het laatste cijfer telt: {laatste}.", f"{laatste} : {deler} geeft rest {r}."]
+    laatste = n % 100
+    return [f"Alleen de laatste twee cijfers tellen: {laatste}.", f"{laatste} : {deler} geeft rest {r}."]
 
 
 # ---- vergelijken en ordenen: soorten van de getallenlijn (0.46, met de bouwstenen B1 meerkeuze, B2 ordenlijst en B3

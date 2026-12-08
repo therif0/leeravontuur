@@ -45,12 +45,14 @@ vinden, bv. "onthouden vergeten" of "de tweede rij niet opgeschoven".
 | **hoogstens cijfers** | 3 | 5 | 6 | 7 | idem |
 | **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
 | **hoogstens getallen onder elkaar** | 2 | idem | 3 | idem | idem |
+| **foutenjager** | 0,2 | idem | idem | idem | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
 
 <!-- auto:denkfouten wiskunde.cijferen.optellen -->
 - onthouden vergeten bij het optellen
+- bij de Foutenjager niet de eerste kolom gekozen die niet klopt
 <!-- /auto -->
 
 ### Cijferend aftrekken
@@ -60,6 +62,7 @@ vinden, bv. "onthouden vergeten" of "de tweede rij niet opgeschoven".
 |---|---|---|---|---|---|
 | **hoogstens cijfers** | 3 | 5 | 6 | 7 | idem |
 | **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
+| **foutenjager** | 0,2 | idem | idem | idem | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -67,6 +70,7 @@ vinden, bv. "onthouden vergeten" of "de tweede rij niet opgeschoven".
 <!-- auto:denkfouten wiskunde.cijferen.aftrekken -->
 - per kolom de kleinste van de grootste afgetrokken
 - geleend, maar de kolom links niet 1 kleiner gemaakt
+- bij de Foutenjager niet de eerste kolom gekozen die niet klopt
 <!-- /auto -->
 
 ### Cijferend vermenigvuldigen

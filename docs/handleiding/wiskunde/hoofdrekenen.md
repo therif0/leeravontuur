@@ -31,6 +31,8 @@ De uitleg toont een strategie die past bij de tafel: × 9 = × 10 min één keer
 | **ook deeltafels** | ja | idem | idem | idem | idem |
 | **ook met tientallen (7 × 80)** | nee | idem | ja | idem | idem |
 | **ook negatieve getallen** | nee | idem | idem | idem | ja |
+| **soorten vragen** | tafel, rest, verhaal | + namen, volgorde | idem | idem | idem |
+| **haakjes** | nee | idem | ja | idem | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -39,6 +41,12 @@ De uitleg toont een strategie die past bij de tafel: × 9 = × 10 min één keer
 - opgeteld in plaats van vermenigvuldigd
 - één stap ernaast in de tafel
 - vermenigvuldigd in plaats van gedeeld
+- bij delen met rest een rest die groter is dan de deler
+- bij delen met rest de rest vergeten
+- som, verschil, product of quotiënt verward
+- van links naar rechts gerekend in plaats van eerst × en :
+- niet eerst uitgerekend wat tussen haakjes staat
+- de verkeerde bewerking gekozen bij een verhaal
 <!-- /auto -->
 
 ## Optellen en aftrekken
@@ -60,6 +68,7 @@ rond is, anders **splitsen** in honderdtallen, tientallen en eenheden.
 | **getallen tot** | 1000 | idem | 10 000 | idem | idem |
 | **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
 | **ook negatieve getallen** | nee | idem | idem | idem | ja |
+| **handig** | schakelen, verhaal | + gelijk_verschil, namen | + welke_manier | idem | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -68,6 +77,10 @@ rond is, anders **splitsen** in honderdtallen, tientallen en eenheden.
 - bij compenseren de verkeerde kant op verbeterd
 - een tiental of honderdtal vergeten (onthouden)
 - opgeteld en afgetrokken door elkaar
+- bij 'het verschil blijft gelijk' de getallen niet evenveel veranderd
+- som, verschil, product of quotiënt verward
+- de verkeerde bewerking gekozen bij een verhaal
+- een berekening gekozen die niet hetzelfde geeft
 <!-- /auto -->
 
 ## × en : met 10, 100, 1000
@@ -137,13 +150,14 @@ wordt het antwoord gewoon nagekeken (met een tweede kans).
 <!-- auto:leerlijn wiskunde.hoofdrekenen.splitsen -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | × met splitsen (14 × 7), : met splitsen (91 : 7) | + × met compenseren (99 × 6) | idem | idem | idem |
+| **soorten vragen** | × met splitsen (14 × 7), : met splitsen (91 : 7) | + × met compenseren (99 × 6), maal_handig, schakelen | + welke_manier | idem | idem |
 | **× met getallen tot** | 50 | 99 | 999 | idem | idem |
 | **delen door hoogstens** | 5 | 9 | idem | idem | idem |
 | **delen: getallen tot** | 100 | 200 | 1000 | idem | idem |
 | **compenseren met** | — | 9, 19, 29 | 19, 29, 49, 99, 199 | 49, 99, 199, 999 | 99, 199, 999 |
 | **ook kommagetallen (2,4 × 6)** | nee | idem | idem | ja | idem |
 | **te_te** | nee | ja | idem | idem | idem |
+| **handig_factoren** |  | 5, 50 | + 25, 0.5 | + 0.25 | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -153,6 +167,9 @@ wordt het antwoord gewoon nagekeken (met een tweede kans).
 - bij splitsen een stuk niet gedeeld of vermenigvuldigd
 - bij compenseren de verkeerde kant op verbeterd
 - bij compenseren maar 1 keer verbeterd in plaats van × het getal
+- bij × 5, × 25 of × 50 vergeten te delen na × 10 of × 100
+- bij × 0,5 of × 0,25 groter gemaakt in plaats van kleiner
+- een berekening gekozen die niet hetzelfde geeft
 <!-- /auto -->
 
 ## Spiekbrief
@@ -160,6 +177,16 @@ wordt het antwoord gewoon nagekeken (met een tweede kans).
 <!-- auto:spiekbrief wiskunde.hoofdrekenen.tafels -->
 ```text
 Slimme trucjes voor hoofdrekenen
+
+HANDIG REKENEN
+  Schakelen: 25 + 38 + 75 = 25 + 75 + 38 = 100 + 38   ·   4 × 17 × 25 = 100 × 17
+  Het verschil blijft gelijk: 83 − 29 = 84 − 30 = 54 (allebei + 1)
+  × 5 = × 10 : 2   × 50 = × 100 : 2   × 25 = × 100 : 4   × 0,5 = : 2   × 0,25 = : 4
+
+BEWERKINGEN
+  som (+) · verschil (−) · product (×) · quotiënt (:)
+  Eerst wat tussen haakjes staat, dan × en :, dan + en −:  3 + 4 × 5 = 3 + 20 = 23
+  Delen met rest: 29 : 4 = 7 rest 1, want 7 × 4 = 28 en 29 − 28 = 1. De rest < de deler.
 
 COMPENSEREN  (een getal dat bijna rond is)
   47 + 99  = 47 + 100 − 1  = 146

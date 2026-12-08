@@ -5,8 +5,8 @@ en de staartdeling stap voor stap (deel, vermenigvuldig, trek af, haal neer).
 import re
 from decimal import Decimal
 
-from ..getal import fmt, lees_getal
-from ..modellen import Rooster, Staartdeling, Stap
+from ..getal import fmt, fmt_groot, lees_getal
+from ..modellen import Rooster, Staartdeling, Stap, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from .getallen import AFK, NAAM, _getal
 
@@ -75,6 +75,56 @@ class _Cijferen(Onderwerp):
         return "Begin rechts. Druk ? terwijl je in een vakje staat voor hulp bij die kolom."
 
 
+# ---- Foutenjager (0.48): een uitgewerkte som met één fout; in welke kolom ging het mis? ---------------------
+
+FOUTENJAGER = {"fj_onthouden": "het onthouden vergeten",
+               "fj_kleinste": "de kleinste van de grootste afgetrokken",
+               "fj_lenen": "geleend, maar de kolom links niet 1 kleiner gemaakt"}
+DENK_FJ = {"foutenjager_kolom": "bij de Foutenjager niet de eerste kolom gekozen die niet klopt"}
+
+
+def _kolom_naam(k):
+    return f"in de {NAAM[k]} ({AFK[k]})"
+
+
+def _rij(cijfers, kolommen, teken=" ", na=""):
+    return f"  {teken} " + "".join(f"{cijfers[k] if k in cijfers else '':>3}" for k in kolommen) + na
+
+
+def maak_foutenjager(o, op, a, b, juist, fout, k, soort, wie, uitleg, rng):
+    """Een Vraag met invoer "meerkeuze": de som van wie staat erboven, kolom per kolom; k = de eerste kolom (van
+    rechts) die niet klopt. De opties zijn de kolommen, van rechts naar links."""
+    ca, cb, cf = _cijfers(a), _cijfers(b), _cijfers(fout)
+    hoog = max(max(ca), max(cb), max(cf), max(_cijfers(juist)))
+    kolommen = list(range(hoog, -1, -1))
+    boven = ["    " + "".join(f"{AFK[x]:>3}" for x in kolommen), _rij(ca, kolommen), _rij(cb, kolommen, op),
+             "    " + "───" * len(kolommen), _rij(cf, kolommen, " ", f"   ← {wie}")]
+    keuzes = sorted(set([k] + [x for x in range(0, hoog + 1)][:4]))[:4]
+    if k not in keuzes:
+        keuzes = keuzes[:3] + [k]
+    opties = [_kolom_naam(x) for x in sorted(keuzes)]
+    d = {"soort": "foutenjager", "fout": soort, "a": str(a), "b": str(b), "op": op, "k": k, "wie": wie,
+         "juist": str(juist), "gegeven": str(fout), "uitleg": uitleg, "onderwerp": "foutenjager", "klad": "nee"}
+    tekst = f"Foutenjager: {wie} rekende {fmt_groot(a)} {op} {fmt_groot(b)} uit. In welke kolom ging het mis?"
+    return Vraag(o.id, f"{o.id}:foutenjager:{fmt(a)}{op}{fmt(b)}:{soort}", tekst, invoer="meerkeuze", data=d,
+                 **meerkeuze(opties, _kolom_naam(k), boven=boven))
+
+
+def foutenjager_diagnose(v, gekozen):
+    k = next((x for x in NAAM if isinstance(gekozen, str) and gekozen == _kolom_naam(x)), None)
+    if k is not None and k < v.data["k"]:
+        return "foutenjager_kolom", "Die kolom klopt nog: de fout zit verder naar links."
+    return "foutenjager_kolom", "Daar is het al fout, maar het ging eerder mis: kijk meer naar rechts."
+
+
+FJ_TIP = "Reken zelf, van rechts naar links, kolom per kolom. Waar staat het eerste verschil?"
+
+
+def _wie(rng):
+    from .vraagstukken import NAMEN
+    return rng.choice(NAMEN)
+
+
 # ---- optellen ----------------------------------------------------------------------------------------
 
 def optel_kolommen(getallen):
@@ -96,13 +146,16 @@ class Optellen(_Cijferen):
     id = "wiskunde.cijferen.optellen"
     naam = "Cijferend optellen"
     spiek_kop = "OPTELLEN"
-    omschrijving = "onder elkaar, met onthouden"
-    denkfouten = {"onthouden_vergeten": "onthouden vergeten bij het optellen"}
+    omschrijving = "onder elkaar, met onthouden; Foutenjager"
+    denkfouten = {"onthouden_vergeten": "onthouden vergeten bij het optellen", **DENK_FJ}
     vast = ("soort",)
 
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and "soort" in data else \
+            "foutenjager" if p["foutenjager"] and rng.random() < p["foutenjager"] else \
             ("komma" if p["decimalen"] and rng.random() < 0.5 else "natuurlijk")
+        if soort == "foutenjager":
+            return self._foutenjager(p, rng)
         dec = max(1, p["decimalen"]) if soort == "komma" else 0
         termen = rng.randint(2, p["termen"])
         for _ in range(60):
@@ -123,10 +176,29 @@ class Optellen(_Cijferen):
         return Vraag(self.id, f"{self.id}:{'+'.join(teksten)}", " + ".join(teksten) + " =", som, data=d,
                      invoer="rooster", model=model)
 
+    def _foutenjager(self, p, rng):
+        """Een optelling met het onthouden vergeten in één kolom."""
+        for _ in range(100):
+            a = _getal(rng, p["cijfers"], 0, verschillend=False)
+            b = _getal(rng, rng.randint(max(2, p["cijfers"] - 1), p["cijfers"]), 0, verschillend=False)
+            kols = [kol for kol in optel_kolommen([a, b]) if kol[2] and kol[0] > 0]
+            if kols:
+                break
+        k, cijfers, onth, som, schrijf, _ = rng.choice(kols)
+        juist, fout, wie = a + b, a + b - D(10) ** k, _wie(rng)
+        uitleg = [f"{AFK[k]}: {_som_tekst(cijfers, onth)} = {som}. {wie} vergat de onthouden {onth}.",
+                  f"Juist is {fmt_groot(juist)}."]
+        return maak_foutenjager(self, "+", max(a, b), min(a, b), juist, fout, k, "fj_onthouden", wie, uitleg, rng)
+
     def getallen(self, v):
         return [D(t) for t in v.data["termen"]]
 
+    def tip(self, v):
+        return FJ_TIP if v.data.get("soort") == "foutenjager" else super().tip(v)
+
     def uitleg(self, v):
+        if v.data.get("soort") == "foutenjager":
+            return list(v.data["uitleg"])
         regels = ["Begin rechts en tel elke kolom op:"]
         for k, cijfers, onth, som, schrijf, uit in optel_kolommen(self.getallen(v)):
             deel = _som_tekst(cijfers, onth)
@@ -139,6 +211,8 @@ class Optellen(_Cijferen):
     def diagnose(self, v, getal):
         if getal is None or getal == v.antwoord:
             return None
+        if v.data.get("soort") == "foutenjager":
+            return foutenjager_diagnose(v, getal)
         kols = optel_kolommen(self.getallen(v))
         zonder = sum(D(sum(cijfers) % 10).scaleb(k) for k, cijfers, *_ in kols)
         if getal == zonder:
@@ -183,18 +257,38 @@ def aftrek_kolommen(a, b):
     return uit
 
 
+def _aftrek_met_fout(a, b, k, soort):
+    """De uitkomst van a − b met één fout in kolom k: de kleinste van de grootste (zonder lenen), of wel lenen maar
+    de kolom links niet 1 kleiner maken."""
+    ca, cb = _cijfers(a), _cijfers(b)
+    uit, leen = D(0), 0
+    for x in range(0, max(ca) + 1):
+        nu, onder = ca.get(x, 0) - leen, cb.get(x, 0)
+        if x == k and soort == "fj_kleinste" and nu < onder:
+            schrijf, leen = onder - nu, 0
+        elif nu < onder:
+            schrijf, leen = nu + 10 - onder, 0 if (x == k and soort == "fj_lenen") else 1
+        else:
+            schrijf, leen = nu - onder, 0
+        uit += D(schrijf) * D(10) ** x
+    return uit
+
+
 class Aftrekken(_Cijferen):
     id = "wiskunde.cijferen.aftrekken"
     naam = "Cijferend aftrekken"
     spiek_kop = "AFTREKKEN"
-    omschrijving = "onder elkaar, met lenen"
+    omschrijving = "onder elkaar, met lenen; Foutenjager"
     denkfouten = {"kleinste_van_grootste": "per kolom de kleinste van de grootste afgetrokken",
-                  "lenen_vergeten": "geleend, maar de kolom links niet 1 kleiner gemaakt"}
+                  "lenen_vergeten": "geleend, maar de kolom links niet 1 kleiner gemaakt", **DENK_FJ}
     vast = ("soort",)
 
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and "soort" in data else \
+            "foutenjager" if p["foutenjager"] and rng.random() < p["foutenjager"] else \
             ("komma" if p["decimalen"] and rng.random() < 0.5 else "natuurlijk")
+        if soort == "foutenjager":
+            return self._foutenjager(p, rng)
         dec = max(1, p["decimalen"]) if soort == "komma" else 0
         for _ in range(60):
             a = _getal(rng, rng.randint(max(2, p["cijfers"] - 1), p["cijfers"]), rng.randint(0, dec),
@@ -214,10 +308,46 @@ class Aftrekken(_Cijferen):
         return Vraag(self.id, f"{self.id}:{teksten[0]}-{teksten[1]}", f"{teksten[0]} − {teksten[1]} =", a - b, data=d,
                      invoer="rooster", model=model)
 
+    def _foutenjager(self, p, rng):
+        """Een aftrekking met één fout: de kleinste van de grootste, of lenen zonder de kolom links kleiner te maken."""
+        for _ in range(200):
+            a = _getal(rng, p["cijfers"], 0, verschillend=False)
+            b = _getal(rng, rng.randint(max(2, p["cijfers"] - 1), p["cijfers"]), 0, verschillend=False)
+            if b >= a:
+                continue
+            kols = aftrek_kolommen(a, b)
+            ca = _cijfers(a)  # geen kolom met een 0 die zelf al uitgeleend werd: dat wordt te moeilijk om uit te leggen
+            lenend = [kol for kol in kols if kol[4] and kol[0] + 1 <= max(ca) and kol[1] - kol[3] >= 0
+                      and ca.get(kol[0] + 1, 0) >= 1]
+            if lenend:
+                break
+        soort, wie = rng.choice(["fj_kleinste", "fj_lenen"]), _wie(rng)
+        if soort == "fj_kleinste":  # 11 − 6 en 6 − 1 geven allebei 5: daar is de fout niet te zien
+            lenend = [kol for kol in lenend if kol[2] - (kol[1] - kol[3]) != kol[5]] or lenend
+            if lenend[0][2] - (lenend[0][1] - lenend[0][3]) == lenend[0][5]:
+                soort = "fj_lenen"
+        k, boven, onder, leen, _, schrijf = rng.choice(lenend)
+        fout = _aftrek_met_fout(a, b, k, soort)
+        if soort == "fj_kleinste":
+            nu = boven - leen
+            eerst = f"de {boven} werd {nu} (er werd 1 geleend), en " if leen else ""
+            uitleg = [f"{AFK[k]}: {eerst}{nu} − {onder} kan niet. {wie} deed {onder} − {nu}.",
+                      f"Leen 1: {nu + 10} − {onder} = {schrijf}. Juist is {fmt_groot(a - b)}."]
+        else:
+            k = k + 1
+            uitleg = [f"{AFK[k]}: {wie} leende hier 1, maar maakte de {_cijfers(a).get(k, 0)} niet 1 kleiner.",
+                      f"Juist is {fmt_groot(a - b)}."]
+        return maak_foutenjager(self, "−", a, b, a - b, fout, k, soort, wie, uitleg, rng)
+
     def ab(self, v):
         return D(v.data["a"]), D(v.data["b"])
 
+    def tip(self, v):
+        return FJ_TIP if v.data.get("soort") == "foutenjager" else super().tip(v)
+
     def uitleg(self, v):
+        if v.data.get("soort") == "foutenjager":
+            return list(v.data["uitleg"])
         regels = ["Begin rechts. Is het bovenste cijfer te klein, leen dan 1 bij de kolom links:"]
         for k, boven, onder, leen, leent, schrijf in aftrek_kolommen(*self.ab(v)):
             if leent:
@@ -229,6 +359,8 @@ class Aftrekken(_Cijferen):
     def diagnose(self, v, getal):
         if getal is None or getal == v.antwoord:
             return None
+        if v.data.get("soort") == "foutenjager":
+            return foutenjager_diagnose(v, getal)
         kols = aftrek_kolommen(*self.ab(v))
         if getal == sum(D(abs(boven - onder)).scaleb(k) for k, boven, onder, *_ in kols):
             return ("kleinste_van_grootste", "Je trok telkens de kleinste van de grootste af. Is het bovenste cijfer "

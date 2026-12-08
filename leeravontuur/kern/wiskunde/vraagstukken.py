@@ -21,7 +21,7 @@ from pathlib import Path
 from .. import verhaal as V
 from ..getal import fmt, fmt_groot, lees_getal
 from ..klad import analyseer
-from ..modellen import Gegeven, Keuze, Rekenstap, Speur, Verhaal
+from ..modellen import Gegeven, Keuze, Rekenstap, Speur, Verhaal, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from .grootheden import duur_tekst, klok_tekst, lees_duur, lees_klok
 from .procenten import geld
@@ -1334,6 +1334,10 @@ def schat(x):
     return mooi(round(x / stap) * stap, 6).normalize()
 
 
+KAAL = ("bewerking", "genoeg")  # soorten zonder verhaal (0.48)
+DINGEN = ["schriften", "boeken", "potten verf", "zakjes snoep", "tickets", "balpennen", "puzzels", "kaarten"]
+
+
 class Schatten(Onderwerp):
     id = "wiskunde.vraagstukken.schatten"
     naam = "Schatten en controleren"
@@ -1341,7 +1345,8 @@ class Schatten(Onderwerp):
     omschrijving = "ongeveer hoeveel? en: kan dat antwoord kloppen?"
     denkfouten = {"vs_schat_10": "10 keer te groot of te klein geschat",
                   "vs_kan_ja": "een antwoord dat niet kan kloppen, niet opgemerkt",
-                  "vs_kan_nee": "een antwoord dat kan kloppen, afgewezen"}
+                  "vs_kan_nee": "een antwoord dat kan kloppen, afgewezen",
+                  "vs_genoeg": "verkeerd geschat of het geld genoeg is"}
     vast = ("structuur", "variant", "soort")
 
     def kies_onderwerp(self, gewichten, p, rng):
@@ -1352,6 +1357,19 @@ class Schatten(Onderwerp):
         return delen[1].split("/")[0] if len(delen) >= 3 and delen[0] == self.id else None
 
     def maak_met(self, p, rng, data=None):
+        kaal = (data or {}).get("soort")
+        if kaal in KAAL and kaal in p["kaal"]:  # zonder verhaal (0.48): een kale bewerking schatten, genoeg geld?
+            return self._kaal(kaal, p, rng)
+        v = self._met_verhaal(p, rng, data)
+        # pas na de vraag met verhaal (zo blijven die vragen dezelfde bij hetzelfde zaad): soms een vraag zonder verhaal
+        if not data and p["kaal"] and rng.random() < p["zonder_verhaal"]:
+            return self._kaal(rng.choice(p["kaal"]), p, rng)
+        return v
+
+    def _kaal(self, soort, p, rng):
+        return (self._bewerking if soort == "bewerking" else self._genoeg)(p, rng)
+
+    def _met_verhaal(self, p, rng, data=None):
         for poging in range(200):
             v = VRAAGSTUKKEN.maak_met(p, rng, data)
             soort = (data or {}).get("soort") if (data or {}).get("soort") in p["soorten"] else rng.choice(p["soorten"])
@@ -1405,26 +1423,79 @@ class Schatten(Onderwerp):
                   f"Het juiste antwoord is {v.verwacht}."]
         return vraag, opties, 0 if kan else 1, uitleg, f"/{'ja' if kan else 'nee'}"
 
+    def _bewerking(self, p, rng):
+        """Reken niet uit, maar schat: 298 × 7 is ongeveer 2 100 (elk getal afgerond op 1 cijfer)."""
+        for _ in range(100):
+            op = rng.choice("+−×")
+            if op == "×":
+                a, b = rng.randint(12, max(13, min(p["max"] // 10, 999))), rng.randint(3, 9 if p["max"] < 100000 else 99)
+            else:
+                a, b = rng.randint(p["max"] // 20, p["max"] // 2), rng.randint(p["max"] // 40, p["max"] // 4)
+                if op == "−" and b >= a:
+                    a, b = b, a
+            sa, sb = schat(a), schat(b)
+            ruw = sa * sb if op == "×" else sa + sb if op == "+" else sa - sb
+            if ruw <= 0 or a % 10 == 0 or b % 10 == 0 or len({ruw, ruw * 10, ruw / 10}) < 3:
+                continue
+            precies = a * b if op == "×" else a + b if op == "+" else a - b
+            waarden = [ruw, ruw * 10, ruw / 10]
+            opties = [f"ongeveer {fmt_groot(D(w).normalize())}" for w in waarden]
+            uitleg = [f"Rond af: {fmt_groot(D(sa))} {op} {fmt_groot(D(sb))} = {fmt_groot(D(ruw))}.",
+                      f"Precies is het {fmt_groot(D(precies))}: dat is ongeveer {fmt_groot(D(ruw))}."]
+            d = {"soort": "bewerking", "a": a, "b": b, "op": op, "uitleg": uitleg, "onderwerp": "bewerking",
+                 "klad": "nee"}
+            tekst = f"Reken niet uit, maar schat: hoeveel is {fmt_groot(D(a))} {op} {fmt_groot(D(b))} ongeveer?"
+            return Vraag(self.id, f"{self.id}:bewerking:{a}{op}{b}", tekst, invoer="meerkeuze", data=d,
+                         **meerkeuze(opties, opties[0], rng))
+        raise RuntimeError("geen schatvraag")
+
+    def _genoeg(self, p, rng):
+        """Genoeg geld? 3 × € 6,95 is bijna 3 × € 7 = € 21."""
+        k, n = rng.randint(2, 15), rng.randint(2, 5)
+        prijs = D(k) - rng.choice([D("0.05"), D("0.01"), D("0.10")])
+        genoeg = rng.random() < 0.5
+        budget = n * k if genoeg else n * k - n
+        ding = rng.choice(DINGEN)
+        totaal = n * prijs
+        opties = ["ja, dat is genoeg", "nee, dat is te weinig"]
+        uitleg = [f"€ {geld(prijs)} is bijna € {k}: {n} × € {k} = € {n * k}.",
+                  f"Precies: {n} × € {geld(prijs)} = € {geld(totaal)}. Met € {budget} is dat "
+                  f"{'genoeg' if genoeg else 'te weinig'}."]
+        d = {"soort": "genoeg", "k": k, "n": n, "prijs": str(prijs), "budget": budget, "uitleg": uitleg,
+             "onderwerp": "genoeg", "klad": "nee"}
+        wie = _naam(rng)
+        tekst = f"{wie} heeft € {budget} en koopt {n} {ding} van € {geld(prijs)}. Heeft {wie} genoeg geld?"
+        return Vraag(self.id, f"{self.id}:genoeg:{n}x{prijs}:{budget}", tekst, invoer="meerkeuze", data=d,
+                     **meerkeuze(opties, opties[0 if genoeg else 1]))
+
     def lees(self, tekst):
         t = (tekst or "").strip().lower()[:1]
         return t if t in ("a", "b", "c") else None
 
     def lees_vraag(self, v, tekst):
+        if v.invoer == "meerkeuze":
+            return super().lees_vraag(v, tekst)
         return self.lees(tekst)
 
     def diagnose(self, v, getal):
         if not isinstance(getal, str) or getal == v.antwoord:
             return None
-        if v.data.get("soort") == "ongeveer":
+        if v.data.get("soort") == "genoeg":
+            return "vs_genoeg", "Rond de prijs naar boven af en reken ruw: is het meer of minder dan je geld?"
+        if v.data.get("soort") in ("ongeveer", "bewerking"):
             return "vs_schat_10", "Dat is 10 keer te groot of te klein."
         if v.antwoord == "b":
             return "vs_kan_ja", "Dat kan niet kloppen."
         return "vs_kan_nee", "Dat kan wel kloppen."
 
     def uitleg(self, v):
+        if v.data.get("soort") in KAAL:
+            return list(v.data["uitleg"])
         return list(v.model.uitleg)
 
     def tip(self, v):
+        if v.data.get("soort") == "bewerking":
+            return "Rond elk getal af op 1 cijfer (298 is bijna 300) en reken dan."
         return "Rond de getallen af en reken ruw: 4 × € 2,95 is ongeveer 4 × € 3."
 
     def spiekbrief(self):

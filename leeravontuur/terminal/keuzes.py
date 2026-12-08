@@ -46,32 +46,32 @@ class MeerkeuzeInvoer(_Object):
     def regels(self, uitslag=None):
         """[(tekst, rol, actie)] per rij: elke optie met haar letter, lange opties afgebroken."""
         bezig = uitslag is None
-        uit = []
+        uit = [(r, "", None) for r in getattr(self.m, "boven", []) or []]
         for j, optie in enumerate(self.m.opties):
             teken, rol = ("▸", "bold") if bezig and self.sel == j else (" ", "")
-            if not bezig:
+            if not bezig:  # nagekeken: alleen de juiste en de gekozen optie (zo is er plaats voor de uitleg, 0.48)
                 if j == self.m.juist:
                     teken, rol = "✔", "goed"
                 elif j == self.gekozen:
                     teken, rol = "✘", "fout"
                 else:
-                    rol = "dim"
+                    continue
             stukken = textwrap.wrap(f"{LETTERS[j]}) {optie}", self.breed_tekst() - 2, subsequent_indent="   ") or [""]
             for k, stuk in enumerate(stukken):
                 uit.append(((f"{teken} " if k == 0 else "  ") + stuk, rol, ("optie", j) if bezig else None))
         return uit
 
     def hoogte(self, nagekeken=False):
-        return 1 + len(self.regels(nagekeken or None))
+        return len(self.regels(nagekeken or None))  # meteen onder de lege rij na de vraag (0.48: plaats voor de uitleg)
 
     def knoppen(self):
         return [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
 
     def teken(self, s, y, uitslag=None, hulp=False):
         for i, (tekst, rol, actie) in enumerate(self.regels(uitslag)):
-            s.put(y + 1 + i, self.x0, tekst, rol)
+            s.put(y + i, self.x0, tekst, rol)
             if actie:
-                s.zones.voeg(y + 1 + i, self.x0, 1, max(len(tekst), 4), actie)
+                s.zones.voeg(y + i, self.x0, 1, max(len(tekst), 4), actie)
 
     def toets(self, k):
         if isinstance(k, tuple):

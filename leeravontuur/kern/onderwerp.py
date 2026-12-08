@@ -49,7 +49,8 @@ class Vraag:
     #                        "veld" (kleuren in het honderdveld), "duur" (typ 2 u 15 min), "klok" (typ 11.15),
     #                        "woord" (een hoek benoemen), "plek" (typ C4) of "coord" (kruisje op de schatkaart),
     #                        "meerkeuze" (a, b, c of d kiezen: modellen.meerkeuze) en "orden" (getallen in
-    #                        volgorde zetten: modellen.Ordenlijst); bij "vergelijk" mogen ≤ en ≥ met data["met_gelijk"]
+    #                        volgorde zetten: modellen.Ordenlijst), "rest" (typ 7 r 1); bij "vergelijk" mogen ≤ en ≥
+    #                        met data["met_gelijk"]
     model: object = None   # een visueel model (bv. kern.modellen.Getallenlijn)
     verwacht_tekst: str = ""  # zo tonen we het juiste antwoord, als het anders is dan het getal (bv. "64 rest 4")
     model_na: object = None   # een model dat pas na het nakijken getoond wordt (uitleg die het antwoord verklapt)
@@ -238,6 +239,9 @@ class Onderwerp:
             if letter and LETTERS.find(letter) in range(len(opties)) and (len(t) == 1 or t[1] == ")"):
                 return opties[LETTERS.index(letter)]
             return t if t in opties else None
+        if v.invoer == "rest":  # "7 r 1" of "7 rest 1" (delen met rest bij Hoofdrekenen)
+            from .wiskunde.inzicht import lees_rest
+            return lees_rest(tekst)
         if v.invoer == "orden":  # "1 025 < 1 205 < 1 250": zoals de ordenlijst het geeft
             return " ".join(tekst.split()) or None
         return self.lees(tekst)

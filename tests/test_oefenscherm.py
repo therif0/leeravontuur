@@ -39,6 +39,23 @@ def zoals_vroeger(test, sleutel, bewaard):
     test.assertEqual(json.loads(json.dumps(bewaard)), verwacht)
 
 
+def zonder_nieuwe_soorten():
+    """De onderwerpen zoals vóór 0.48 (zonder de vragen van rekenen met inzicht en schatten zonder verhaal): voor de
+    tests die met een vast zaad precies de vragen van vroeger verwachten."""
+    from contextlib import ExitStack
+    from leeravontuur.kern.wiskunde import hoofdrekenen as H, vraagstukken as VS
+    stapel = ExitStack()
+    from leeravontuur.kern.wiskunde import cijferen as C, inzicht as I
+    nieuw = set(I.SPLITS_SOORTEN)
+    for o, uit in ((VS.SCHATTEN, lambda p: {"zonder_verhaal": 0}), (H.PLUSMIN, lambda p: {"handig": []}),
+                   (H.TAFELS, lambda p: {"soorten": ["tafel"]}), (C.OPTELLEN, lambda p: {"foutenjager": 0}),
+                   (C.AFTREKKEN, lambda p: {"foutenjager": 0}),
+                   (H.SPLITSEN, lambda p: {"soorten": [s for s in p["soorten"] if s not in nieuw]})):
+        stapel.enter_context(mock.patch.object(o, "parameters", lambda j, uit=uit, orig=o.parameters:
+                                               None if orig(j) is None else {**orig(j), **uit(orig(j))}))
+    return stapel
+
+
 class TestKeuze(unittest.TestCase):
     def test_een_oefenaar(self):
         """0.40.0: één Oefenaar met de vakken (geen tweede klasse of keuze meer); Eenheden omzetten is er een."""
@@ -220,7 +237,8 @@ class TestGewoneVraag(Basis):
 
     def test_tweede_kans(self):
         """Fout = één tweede kans: de vraag blijft open, en pas het tweede antwoord wordt bewaard (met het eerste)."""
-        scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", ["1", OK, "2", OK])
+        with zonder_nieuwe_soorten():  # (een meerkeuzevraag heeft geen tweede kans)
+            scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", ["1", OK, "2", OK])
         self.assertTrue(self.ergens(scherm, "Nog niet juist") or self.ergens(scherm, "Probeer nog"))
         rijen = app.opslag.antwoorden(app.kind.id)
         self.assertEqual(len(rijen), 1)
@@ -251,19 +269,21 @@ class TestGewoneVraag(Basis):
         """F1 = tip 1 van n (met ●○ in de rand), … dan de spiekbrief: open waar er plaats is, anders over het hele
         scherm (zoals altijd)."""
         o = ONDERWERPEN["wiskunde.hoofdrekenen.plusmin"]
-        scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", [F1, F1, F1, F1])
+        with zonder_nieuwe_soorten():
+            scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", [F1, F1, F1, F1])
         self.assertTrue(self.ergens(scherm, "┤ Tip 1 van 3  ●○○ ├"))
         self.assertTrue(self.ergens(scherm, "┤ Tip 2 van 3  ●●○ ├"))
         self.assertTrue(self.ergens(scherm, "┤ F1 leerstof ├"))
         self.assertTrue(self.ergens(scherm, "Kijk in de leerstof"))  # de spiekbrief staat open: naar het stuk
         self.assertFalse(self.ergens(scherm, "terug naar je vraag"))
         self.assertGreater(len(o.tips(o.maak("5"))), 0)
-        with mock.patch.object(OS.I, "SPIEK_MIN", 99):  # geen plaats: over het hele scherm
+        with mock.patch.object(OS.I, "SPIEK_MIN", 99), zonder_nieuwe_soorten():  # geen plaats: over het hele scherm
             scherm, _ = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", [F1, F1, F1, F1])
         self.assertTrue(self.ergens(scherm, "terug naar je vraag"))
 
     def test_rustig_f3_alleen_vraag_en_klad_en_onthouden(self):
-        scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", [F3, F1])
+        with zonder_nieuwe_soorten():
+            scherm, app = self.speel_vakken("wiskunde.hoofdrekenen.plusmin", [F3, F1])
         rustig = [b for b in scherm.beelden if "┤ F3 alles ├" in b]
         self.assertTrue(rustig)
         self.assertNotIn("┤ Tip ├", rustig[0])
@@ -700,8 +720,10 @@ class TestSpeurneusSchatten(Basis):
     vakken: het verhaal en de keuzes in Vraag, de tip in Tip, de spiekbrief, het maatje."""
 
     def vragen(self, oid, jaar, n=6):
+        """n vragen met een verhaal (Schatten heeft sinds 0.48 ook vragen zonder verhaal: die test test_inzicht.py)."""
         o = ONDERWERPEN[oid]
-        return o, [o.maak(jaar, rng=random.Random(z)) for z in range(n)]
+        with zonder_nieuwe_soorten():
+            return o, [o.maak(jaar, rng=random.Random(z)) for z in range(n)]
 
     def speel_vast(self, oid, jaar, toetsen, n=6, **opties):
         o, vragen = self.vragen(oid, jaar, n)

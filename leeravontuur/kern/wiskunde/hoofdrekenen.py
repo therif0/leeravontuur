@@ -10,12 +10,17 @@ from ..getal import decimalen, fmt
 from ..klad import DEEL, MAAL, MIN, PLUS, fout_pad, oplossing_van, stap
 from ..modellen import Oplossing
 from ..onderwerp import Onderwerp, Vraag
+from . import inzicht as I
 
 D = Decimal
 
 
 def _f(x):
     return fmt(D(x))
+
+
+def _fouten(*codes):
+    return {c: I.DENKFOUTEN[c] for c in codes}
 
 
 def _plaats(n, k):
@@ -28,22 +33,43 @@ class Tafels(Onderwerp):
     id = "wiskunde.hoofdrekenen.tafels"
     naam = "Maal- en deeltafels"
     spiek_kop = "TAFELS"
-    omschrijving = "de tafels van vermenigvuldiging en de deeltafels"
+    omschrijving = "de tafels, delen met rest, rekenvolgorde"
     denkfouten = {"plus_ipv_maal": "opgeteld in plaats van vermenigvuldigd",
                   "buurtafel": "één stap ernaast in de tafel",
-                  "deel_omgekeerd": "vermenigvuldigd in plaats van gedeeld"}
-    vast = ("tafel",)
-    klad = "ja"  # alleen bij uitbreiden (7 × 80): een tafel uit het hoofd kent geen klad
+                  "deel_omgekeerd": "vermenigvuldigd in plaats van gedeeld",
+                  **_fouten("rest_te_groot", "rest_vergeten", "naam_verward", "rekenvolgorde", "haakjes_vergeten",
+                            "verhaal_bewerking")}
+    vast = ("tafel", "soort")
+    klad = "ja"  # alleen bij uitbreiden (7 × 80) en de rekenvolgorde: een tafel uit het hoofd kent geen klad
 
     def klad_voor(self, v):
         d = v.data
+        if d.get("soort") in I.TAFEL_SOORTEN:
+            return "ja" if d["soort"] == "volgorde" else None
         return "ja" if d.get("veelvoud") and not d.get("delen") and d.get("a", 0) > 0 and d.get("b", 0) > 0 else None
 
     def oplossing(self, v):
+        if v.data.get("soort") == "volgorde":
+            return I.oplossing_volgorde(v.data, v.antwoord)
         t, m = v.data["a"], v.data["b"]
         return oplossing_van(f"{t} × {m // 10} = {t * m // 10}", f"{t * m // 10} × 10 = {t * m}")
 
     def maak_met(self, p, rng, data=None):
+        soorten = p["soorten"]
+        if data and data.get("soort") in soorten:
+            soort = data["soort"]
+        elif (data and "tafel" in data) or len(soorten) == 1 or rng.random() < 0.55:
+            soort = "tafel"
+        else:
+            soort = rng.choice([s for s in soorten if s != "tafel"])
+        if soort == "rest":
+            return I.maak_rest(self.id, p["tafels"], p["max_factor"], rng, (data or {}).get("tafel"))
+        if soort == "namen":
+            return I.maak_namen(self.id, ["product", "quotiënt"], rng)
+        if soort == "volgorde":
+            return I.maak_volgorde(self.id, p["haakjes"], rng)
+        if soort == "verhaal":
+            return I.maak_verhaal(self.id, ["×", ":"], rng, (data or {}).get("op"))
         tafel = data["tafel"] if data and "tafel" in data else rng.choice(p["tafels"])
         f = rng.randint(1, p["max_factor"])
         veelvoud = p["veelvoud"] and rng.random() < 0.25
@@ -55,7 +81,8 @@ class Tafels(Onderwerp):
             else:
                 b = -b
         c = a * b
-        d = {"tafel": tafel, "a": a, "b": b, "delen": delen, "veelvoud": veelvoud, "onderwerp": f"tafel {tafel}"}
+        d = {"soort": "tafel", "tafel": tafel, "a": a, "b": b, "delen": delen, "veelvoud": veelvoud,
+             "onderwerp": f"tafel {tafel}"}
         if delen and b != 0:
             return Vraag(self.id, f"{self.id}:t{tafel}:{c}:{a}", f"{_f(c)} : {_f(a)} =", D(b), data=d)
         links, rechts = (a, b) if rng.random() < 0.5 else (b, a)
@@ -63,16 +90,29 @@ class Tafels(Onderwerp):
         return Vraag(self.id, f"{self.id}:t{tafel}:{links}x{rechts}", f"{_f(links)} × {_f(rechts)} =", D(c), data=d)
 
     def kies_onderwerp(self, gewichten, p, rng):
-        tafels = p["tafels"]
-        w = [gewichten.get(f"tafel {t}", 1.0) for t in tafels]
-        return {"tafel": rng.choices(tafels, weights=w, k=1)[0]}
+        opties = [{"tafel": t} for t in p["tafels"]] + [{"soort": s} for s in p["soorten"] if s != "tafel"]
+        w = [gewichten.get(f"tafel {o['tafel']}" if "tafel" in o else o["soort"], 1.0) for o in opties]
+        return rng.choices(opties, weights=w, k=1)[0]
 
     def onderwerp_van_sleutel(self, sleutel):
         delen = sleutel.split(":")
-        return f"tafel {delen[1][1:]}" if len(delen) >= 3 and delen[0] == self.id else None
+        if len(delen) < 3 or delen[0] != self.id:
+            return None
+        if delen[1] in I.TAFEL_SOORTEN:
+            return delen[1]
+        return f"tafel {delen[1][1:]}"
 
     def uitleg(self, v):
         d = v.data
+        s = d.get("soort")
+        if s == "rest":
+            return I.uitleg_rest(d)
+        if s == "namen":
+            return I.uitleg_namen(d)
+        if s == "volgorde":
+            return I.uitleg_volgorde(d, v.antwoord)
+        if s == "verhaal":
+            return [I.UITLEG_OP[d["op"]], f"{d['a']} {d['op']} {d['b']}"]
         a, b = d["a"], d["b"]
         c = a * b
         regels = []
@@ -104,13 +144,32 @@ class Tafels(Onderwerp):
         return regels
 
     def tip(self, v):
-        return "Zoek een tafel die je al kent en reken van daaruit verder." if not v.data["delen"] else \
+        d = v.data
+        s = d.get("soort")
+        if s == "rest":
+            return f"Zoek in de tafel van {d['tafel']} het grootste getal dat niet groter is dan {d['n']}."
+        if s == "namen":
+            return "som = +, verschil = −, product = ×, quotiënt = :"
+        if s == "volgorde":
+            return "Eerst wat tussen haakjes staat, dan × en :, dan pas + en −."
+        if s == "verhaal":
+            return "Zijn het groepjes van evenveel (×), of wordt er verdeeld (:)?"
+        return "Zoek een tafel die je al kent en reken van daaruit verder." if not d["delen"] else \
             "Delen is omgekeerd vermenigvuldigen: welk getal maal …?"
 
     def diagnose(self, v, getal):
         d = v.data
         if getal is None or getal == v.antwoord:
             return None
+        s = d.get("soort")
+        if s == "rest":
+            return I.diagnose_rest(d, getal)
+        if s == "namen":
+            return I.diagnose_namen(d, getal)
+        if s == "volgorde":
+            return I.diagnose_volgorde(d, getal)
+        if s == "verhaal":
+            return I.diagnose_verhaal(d, getal)
         a, b = d["a"], d["b"]
         if d["delen"]:
             if getal == a * b * a:
@@ -135,12 +194,15 @@ class PlusMin(Onderwerp):
     omschrijving = "uit het hoofd optellen en aftrekken met strategieën"
     denkfouten = {"compenseren_verkeerd": "bij compenseren de verkeerde kant op verbeterd",
                   "onthouden": "een tiental of honderdtal vergeten (onthouden)",
-                  "verkeerde_bewerking": "opgeteld en afgetrokken door elkaar"}
+                  "verkeerde_bewerking": "opgeteld en afgetrokken door elkaar",
+                  **_fouten("gelijk_verschil_kant", "naam_verward", "verhaal_bewerking", "welke_manier_fout")}
     vast = ("op", "strategie")
     klad = "ja"
 
     def oplossing(self, v):
         d = v.data
+        if d["strategie"] in I.PLUSMIN_SOORTEN:
+            return I.oplossing_plusmin(d, v.antwoord)
         a, b, op = D(d["a"]), D(d["b"]), d["op"]
         if d["strategie"] == "compenseren" and "rond" in d:
             rond, verschil = D(d["rond"]) / d["schaal"], D(d["verschil"]) / d["schaal"]
@@ -163,7 +225,15 @@ class PlusMin(Onderwerp):
         schaal = 10 ** p["decimalen"]
         maximum = p["max"] * schaal if not p["decimalen"] else p["max"] * schaal // 10
         op = data["op"] if data and "op" in data else rng.choice("+−")
-        strategie = data["strategie"] if data and "strategie" in data else rng.choice(["compenseren", "splitsen"])
+        handig = p["handig"]
+        if data and "strategie" in data:
+            strategie = data["strategie"]
+        elif handig and rng.random() < 0.4:
+            strategie = rng.choice(handig)
+        else:
+            strategie = rng.choice(["compenseren", "splitsen"])
+        if strategie in I.PLUSMIN_SOORTEN:
+            return self._maak_handig(strategie, p, rng, (data or {}).get("op"))
         d = {}
         if strategie == "compenseren":
             k = rng.randint(1, max(1, len(str(maximum)) - 2))
@@ -190,8 +260,25 @@ class PlusMin(Onderwerp):
         return Vraag(self.id, f"{self.id}:{d['onderwerp']}:{fmt(A_)}{op}{fmt(B_)}", f"{fmt(A_)} {op} {fmt(B_)} =",
                      U, data=d)
 
+    def _maak_handig(self, strategie, p, rng, op):
+        if strategie == "schakelen":
+            return I.maak_schakelen_plus(self.id, rng)
+        if strategie == "gelijk_verschil":
+            return I.maak_gelijk_verschil(self.id, rng)
+        if strategie == "welke_manier":
+            return I.maak_welke_plusmin(self.id, rng, op)
+        if strategie == "namen":
+            v = I.maak_namen(self.id, ["som", "verschil"], rng, p["max"], op)
+        else:
+            v = I.maak_verhaal(self.id, ["+", "−"], rng, op)
+        o = f"{'plus' if v.data['op'] == '+' else 'min'} {strategie}"
+        v.data.update(strategie=strategie, onderwerp=o)
+        v.sleutel = f"{self.id}:{o}:" + v.sleutel.split(":", 2)[2]
+        return v
+
     def kies_onderwerp(self, gewichten, p, rng):
         opties = [(op, s) for op in "+−" for s in ("compenseren", "splitsen")]
+        opties += [(op, s) for s in p["handig"] for op in {"schakelen": "+", "gelijk_verschil": "−"}.get(s, "+−")]
         w = [gewichten.get(f"{'plus' if op == '+' else 'min'} {s}", 1.0) for op, s in opties]
         op, s = rng.choices(opties, weights=w, k=1)[0]
         return {"op": op, "strategie": s}
@@ -202,6 +289,8 @@ class PlusMin(Onderwerp):
 
     def uitleg(self, v):
         d = v.data
+        if d["strategie"] in I.PLUSMIN_SOORTEN:
+            return I.uitleg_plusmin(d, v.antwoord)
         a, b, op = D(d["a"]), D(d["b"]), d["op"]
         regels = []
         if d["strategie"] == "compenseren" and "rond" in d:
@@ -225,6 +314,8 @@ class PlusMin(Onderwerp):
         return regels
 
     def tip(self, v):
+        if v.data["strategie"] in I.PLUSMIN_SOORTEN:
+            return I.tip_plusmin(v.data)
         if v.data["strategie"] == "compenseren":
             return "Maak er eerst een rond getal van, en verbeter daarna."
         return "Splits het tweede getal in honderdtallen, tientallen en eenheden."
@@ -233,6 +324,8 @@ class PlusMin(Onderwerp):
         d = v.data
         if getal is None or getal == v.antwoord:
             return None
+        if d["strategie"] in I.PLUSMIN_SOORTEN:
+            return I.diagnose_plusmin(d, getal)
         a, b, op, schaal = D(d["a"]), D(d["b"]), d["op"], d["schaal"]
         if "rond" in d:
             verschil = D(d["verschil"]) / schaal
@@ -437,19 +530,27 @@ class Splitsen(Onderwerp):
     denkfouten = {"split_deel_vergeten": "bij splitsen een stuk vergeten",
                   "split_niet_gedeeld": "bij splitsen een stuk niet gedeeld of vermenigvuldigd",
                   "compenseren_richting": "bij compenseren de verkeerde kant op verbeterd",
-                  "compenseren_te_weinig": "bij compenseren maar 1 keer verbeterd in plaats van × het getal"}
+                  "compenseren_te_weinig": "bij compenseren maar 1 keer verbeterd in plaats van × het getal",
+                  **_fouten("handig_deling_vergeten", "maal_klein_omgekeerd", "welke_manier_fout")}
     klad = "verplicht"
     vast = ("soort",)
 
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
+        if soort == "maal_handig":
+            return I.maak_maal_handig(self.id, p["handig_factoren"], rng)
+        if soort == "schakelen":
+            return I.maak_schakelen_maal(self.id, rng)
+        if soort == "welke_manier":
+            return I.maak_welke_maal(self.id, rng)
         if soort == "deel_splitsen":
             for _ in range(50):
                 d = rng.randint(3, p["deler_max"])
                 q_max = min(99, p["deeltal_max"] // d)
                 if q_max >= 11:
                     break
-            q = rng.choice([x for x in range(11, q_max + 1) if x % 10]) if q_max >= 11 else 13
+            # geen quotiënt dat zelf in de splitsing staat (125 : 5 = 100 : 5 + 25 : 5 verklapt 25)
+            q = rng.choice([x for x in range(11, q_max + 1) if x % 10 and d * (x % 10) != x]) if q_max >= 11 else 13
             a, f, op, antwoord = D(d * q), D(d), ":", D(q)
             delen = [D(d * (q // 10) * 10), D(d * (q % 10))]  # een tafel met een 0, en de rest
         elif soort == "maal_compenseren":
@@ -487,6 +588,8 @@ class Splitsen(Onderwerp):
         return d["soort"], D(d["a"]), D(d["f"]), [D(x) for x in d["delen"]]
 
     def oplossing(self, v):
+        if v.data["soort"] in I.SPLITS_SOORTEN:
+            return I.oplossing_splits(v.data, v.antwoord)
         soort, a, f, delen = self._getallen(v)
         if soort == "deel_splitsen":
             q = [x / f for x in delen]
@@ -513,6 +616,8 @@ class Splitsen(Onderwerp):
         return Oplossing([stap(reken, hint=self.tip(v), waarom=waarom)], paden)
 
     def tip(self, v):
+        if v.data["soort"] in I.SPLITS_SOORTEN:
+            return I.tip_splits(v.data)
         soort, a, f, delen = self._getallen(v)
         if soort == "deel_splitsen":
             return f"Splits {fmt(a)} in een getal uit de tafel van {fmt(f)} met een 0 erachter, en de rest. Deel dan elk stuk door {fmt(f)}."
@@ -524,6 +629,8 @@ class Splitsen(Onderwerp):
                 f"elk stuk met {fmt(f)}.")
 
     def uitleg(self, v):
+        if v.data["soort"] in I.SPLITS_SOORTEN:
+            return I.uitleg_splits(v.data, v.antwoord)
         opl = self.oplossing(v)
         return [opl.stappen[0].reken, opl.stappen[0].waarom]
 
@@ -554,6 +661,8 @@ class Splitsen(Onderwerp):
     def diagnose(self, v, getal):
         if getal is None or getal == v.antwoord:
             return None
+        if v.data["soort"] in I.SPLITS_SOORTEN:
+            return I.diagnose_splits(v.data, getal)
         soort, a, f, delen = self._getallen(v)
         if soort == "deel_splitsen":
             q = [x / f for x in delen]
@@ -583,6 +692,8 @@ class Splitsen(Onderwerp):
 
 SPIEKBRIEF = [
     ("Slimme trucjes voor hoofdrekenen", "accent"),
+    ("", ""),
+    *I.SPIEKBRIEF,
     ("", ""),
     ("COMPENSEREN  (een getal dat bijna rond is)", "accent"),
     ("  47 + 99  = 47 + 100 − 1  = 146", ""),
