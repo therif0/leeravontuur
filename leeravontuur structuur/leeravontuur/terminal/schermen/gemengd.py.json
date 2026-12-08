@@ -4,24 +4,16 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 107,
- "source_sha256": "016afbc12f7fb91dacb675325e830ccde9ab5bdabbd5083ea44bd698b2ba2a73",
+ "source_sha256": "cf22cad46f04e9a9448f7e94d6297f16885cd477c5c9e99f3dcc93b6a8a9ba60",
  "purpose": "Herhalen › Gemengd oefenen: questions from several themes mixed in one series so the child forgets nothing.",
  "details": "The plan (which questions, which themes) comes from kern/reeks.py; the themes are the domains of the curriculum (curriculum.gemengd_themas). The Gemengd class lets the child tick themes (afvinklijst) or, if the parent fixed them, shows them and starts. Then it builds a Reeksplan with reeks.gemengd_plan and plays it with Oefenaar.speel_plan; after a finished series a one-time parent choice expires (reeks.na_reeks) and the new settings are stored. The child can play 'another series' with the same themes without choosing again.",
  "module_docstring": "Herhalen › Gemengd oefenen: vragen uit verschillende thema's door elkaar, zodat het kind niets vergeet.",
  "imports": [
   {
-   "module": "dataclasses",
-   "names": ["replace"],
-   "alias": null,
-   "line": 7,
-   "resolves_to": [],
-   "internal": false
-  },
-  {
    "module": "leeravontuur.kern",
    "names": ["reeks"],
    "alias": null,
-   "line": 9,
+   "line": 8,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/reeks.py"],
    "internal": true
   },
@@ -29,7 +21,7 @@
    "module": "leeravontuur.terminal",
    "names": ["curriculum"],
    "alias": null,
-   "line": 10,
+   "line": 9,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
    "internal": true
   },
@@ -37,7 +29,7 @@
    "module": "leeravontuur.terminal.oefenaar",
    "names": ["Oefenaar"],
    "alias": null,
-   "line": 11,
+   "line": 10,
    "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
    "internal": true
   },
@@ -45,7 +37,7 @@
    "module": "leeravontuur.terminal.scherm",
    "names": ["ENTER", "ESC"],
    "alias": null,
-   "line": 12,
+   "line": 11,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   }
@@ -55,7 +47,7 @@
  "constants": [
   {
    "name": "TITEL",
-   "line": 14,
+   "line": 13,
    "value_type": "Constant",
    "value_preview": "'Gemengd oefenen'",
    "explanation": "Title of the mixed series."
@@ -77,7 +69,7 @@
     {"name": "kruimel", "line": 47, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.gemengd", "lines": [408]}
+    {"caller": "leeravontuur/terminal/app.py::App.gemengd", "lines": [436]}
    ],
    "methods": [
     {
@@ -99,7 +91,7 @@
      "external_calls": ["list"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.gemengd", "lines": [408]}
+      {"caller": "leeravontuur/terminal/app.py::App.gemengd", "lines": [436]}
      ]
     },
     {
@@ -262,11 +254,13 @@
    "name": "themas",
    "qualname": "themas",
    "kind": "function",
-   "lines": [17, 26],
-   "params": [],
+   "lines": [16, 26],
+   "params": [
+    {"name": "alleen_demo", "kind": "positional", "default": "False", "annotation": null}
+   ],
    "returns": null,
    "decorators": [],
-   "docstring": "(items voor de afvinklijst zonder uitleg, kopjes, {thema: label}, {thema: ids}) uit het leerplan.",
+   "docstring": "(items voor de afvinklijst zonder uitleg, kopjes, {thema: label}, {thema: ids}) uit het leerplan. alleen_demo: alleen de domeinen die in de demo open zijn.",
    "explanation": "Reads the mixable themes from the curriculum: returns the items for the tick list, section headings per subject (only when there is more than one subject), a map theme → label and a map theme → stored skill ids.",
    "calls": [
     {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [19]}
@@ -276,7 +270,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.open", "lines": [73]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.gemengd_oefenen", "lines": [559]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.gemengd_oefenen", "lines": [586]},
     {"caller": "leeravontuur/terminal/schermen/ouder.py::gemengd_waarde", "lines": [28]}
    ]
   },
@@ -319,7 +313,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.ouder_koos", "lines": [65]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.gemengd_oefenen", "lines": [568]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.gemengd_oefenen", "lines": [595]},
     {"caller": "leeravontuur/terminal/schermen/ouder.py::gemengd_waarde", "lines": [30]}
    ]
   }

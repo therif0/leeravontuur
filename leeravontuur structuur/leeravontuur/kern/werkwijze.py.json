@@ -1,0 +1,267 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/werkwijze.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 66,
+ "source_sha256": "142230f04acf9e0063448ab0df37e41b9cd368f192b2c69e0422cb51d7ee1583",
+ "purpose": "The child-facing texts of the fixed way of working, the same for every exercise: praise, the hint per input kind, the messages for unreadable or empty answers, tips and the result headings.",
+ "details": "Moved word for word from the terminal in 0.43.2 so that the kern owns every sentence the child reads and the screens only draw them. Used by terminal/oefenaar.py, oefenscherm, vraag_gewoon, vraag_object, taalvakken, vraagstukvakken and tabel. tests/test_werkwijze.py checks that no copy of these texts remains in the terminal.",
+ "module_docstring": "De teksten van de vaste werkwijze (docs/architectuur.md), voor elke oefening dezelfde: lof, de hint per soort invoer, wat er staat als een antwoord niet te lezen is, de tweede kans, de tips en de kop na het nakijken.",
+ "imports": [
+  {"module": "re", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false}
+ ],
+ "imported_by": [
+  "leeravontuur/terminal/oefenaar.py",
+  "leeravontuur/terminal/rooster.py",
+  "leeravontuur/terminal/taalvakken.py",
+  "leeravontuur/terminal/tabel.py",
+  "leeravontuur/terminal/vraag_gewoon.py",
+  "leeravontuur/terminal/vraag_object.py",
+  "leeravontuur/terminal/vraagstuk.py",
+  "leeravontuur/terminal/vraagstukvakken.py",
+  "tests/test_werkwijze.py"
+ ],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "LOF",
+   "line": 8,
+   "value_type": "List",
+   "value_preview": "['Goed zo!', 'Super!', 'Knap gedaan!', 'Prima!', 'Helemaal juist!', '…",
+   "explanation": "Praise phrases; one is picked per question."
+  },
+  {
+   "name": "HINTS",
+   "line": 9,
+   "value_type": "Dict",
+   "value_preview": "{'getal': 'Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min…",
+   "explanation": "Per answer type the grey hint line under the answer ('Typ een breuk met /' ...); 'getal' is the default."
+  },
+  {
+   "name": "ONLEESBAAR",
+   "line": 19,
+   "value_type": "Dict",
+   "value_preview": "{'janee': 'Typ ja of nee.', 'breuk': 'Typ een breuk, bv. 3/4 (of 1 3/…",
+   "explanation": "Per answer type the message when the typed text cannot be read as an answer."
+  },
+  {
+   "name": "GEEN_GETAL",
+   "line": 26,
+   "value_type": "Constant",
+   "value_preview": "'Dat is geen getal. Gebruik een komma voor kommagetallen, bv. 0,25.'",
+   "explanation": ""
+  },
+  {
+   "name": "LEEG",
+   "line": 27,
+   "value_type": "Constant",
+   "value_preview": "'Typ eerst je antwoord.'",
+   "explanation": ""
+  },
+  {
+   "name": "KLAD_HINT",
+   "line": 28,
+   "value_type": "Constant",
+   "value_preview": "'Rekenregel + Enter (bv. 70 : 7 = 10) · lege regel of Tab = antwoord'",
+   "explanation": "Hint line shown when the klad has focus."
+  },
+  {
+   "name": "MEER_HULP",
+   "line": 29,
+   "value_type": "Constant",
+   "value_preview": "' Nog hulp nodig? Druk nog eens F1: de leerstof.'",
+   "explanation": "Suffix appended to the last tip: another F1 gives the cheat sheet."
+  },
+  {
+   "name": "KORT_HULP",
+   "line": 30,
+   "value_type": "Constant",
+   "value_preview": "' Nog eens F1: de leerstof.'",
+   "explanation": "Short version of MEER_HULP for input objects."
+  },
+  {
+   "name": "SPIEK_TIP",
+   "line": 31,
+   "value_type": "Constant",
+   "value_preview": "'Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraag.'",
+   "explanation": ""
+  },
+  {
+   "name": "GEEN_TIPS",
+   "line": 32,
+   "value_type": "Constant",
+   "value_preview": "'Geen tips in deze reeks.'",
+   "explanation": ""
+  },
+  {
+   "name": "BEWAARD",
+   "line": 33,
+   "value_type": "Constant",
+   "value_preview": "'Je antwoord is bewaard.'",
+   "explanation": ""
+  },
+  {
+   "name": "NOG_NIET",
+   "line": 36,
+   "value_type": "Constant",
+   "value_preview": "'Nog niet juist.'",
+   "explanation": ""
+  },
+  {
+   "name": "NOG_EENS",
+   "line": 37,
+   "value_type": "Constant",
+   "value_preview": "' Probeer nog eens.'",
+   "explanation": ""
+  },
+  {
+   "name": "NOG_EENS_MAATJE",
+   "line": 38,
+   "value_type": "Constant",
+   "value_preview": "'Probeer nog eens!'",
+   "explanation": ""
+  },
+  {
+   "name": "MAAK_KLAD",
+   "line": 39,
+   "value_type": "Constant",
+   "value_preview": "' Maak eens klad (Tab): reken stap voor stap.'",
+   "explanation": ""
+  },
+  {
+   "name": "KLAD_NAKIJKEN",
+   "line": 40,
+   "value_type": "Constant",
+   "value_preview": "' Kijk je klad nog eens na.'",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "tip_titel",
+   "qualname": "tip_titel",
+   "kind": "function",
+   "lines": [43, 47],
+   "params": [
+    {"name": "nr", "kind": "positional", "default": null, "annotation": null},
+    {"name": "aantal", "kind": "positional", "default": null, "annotation": null},
+    {"name": "bolletjes", "kind": "positional", "default": "False", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De titel van het vak Tip: \"Tip 2 van 3\" (met bolletjes: \"Tip 2 van 3 ●●○\"), of \"Tip\" zonder nummer.",
+   "explanation": "Title of the Tip panel: 'Tip 2 van 3', optionally with dots, or just 'Tip'.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar._tip", "lines": [216]},
+    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_tip", "lines": [36]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_tip_gewoon", "lines": [457]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_tip", "lines": [280]},
+    {"caller": "tests/test_werkwijze.py::TestTekstenInDeKern.test_tip_titel_en_nummer", "lines": [91, 92, 93]}
+   ]
+  },
+  {
+   "name": "tip_zonder_nummer",
+   "qualname": "tip_zonder_nummer",
+   "kind": "function",
+   "lines": [50, 52],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De tip zonder \"Tip 2: \" of \"Tip 2 van 3: \" vooraan (het nummer staat in de rand van het vak Tip).",
+   "explanation": "Strips a leading 'Tip n: ' or 'Tip n van m: ' because the number is in the panel border.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["re.sub"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_tip", "lines": [31]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_tip_gewoon", "lines": [458]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_tip", "lines": [273]},
+    {"caller": "tests/test_werkwijze.py::TestTekstenInDeKern.test_tip_titel_en_nummer", "lines": [95]}
+   ]
+  },
+  {
+   "name": "kop_goed",
+   "qualname": "kop_goed",
+   "kind": "function",
+   "lines": [55, 56],
+   "params": [
+    {"name": "lof", "kind": "positional", "default": null, "annotation": null},
+    {"name": "extra", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Heading after a correct answer: the praise plus an optional extra.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.nagekeken", "lines": [199]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag._stel_rooster.toets", "lines": [87]},
+    {
+     "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken._stel_vraagstuk.toets",
+     "lines": [109]
+    }
+   ]
+  },
+  {
+   "name": "kop_fout",
+   "qualname": "kop_fout",
+   "kind": "function",
+   "lines": [59, 61],
+   "params": [
+    {"name": "verwacht", "kind": "positional", "default": null, "annotation": null},
+    {"name": "extra", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Na een fout antwoord; verwacht = None: het juiste antwoord staat eronder (Taal).",
+   "explanation": "Heading after a wrong answer, with the expected answer or, for Taal, without it.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.nagekeken", "lines": [204]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag._stel_rooster.toets", "lines": [92]},
+    {
+     "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken._stel_vraagstuk.toets",
+     "lines": [110]
+    },
+    {"caller": "tests/test_werkwijze.py::TestTekstenInDeKern.test_tip_titel_en_nummer", "lines": [96, 97]}
+   ]
+  },
+  {
+   "name": "kop_onderweg",
+   "qualname": "kop_onderweg",
+   "kind": "function",
+   "lines": [64, 66],
+   "params": [
+    {"name": "fouten", "kind": "positional", "default": null, "annotation": null},
+    {"name": "extra", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De uitkomst is juist, maar een stap onderweg niet (een invoer-object dat stap voor stap nakijkt).",
+   "explanation": "Heading when the result is right but a step on the way was wrong.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag._stel_rooster.toets", "lines": [89]}
+   ]
+  }
+ ]
+}

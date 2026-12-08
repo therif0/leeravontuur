@@ -1,0 +1,121 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/tekst.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 27,
+ "source_sha256": "6181f8b1f6b55177a023e683ade8ed4189ca35d09951f8cce47217080b678728",
+ "purpose": "Wrapping text for a panel in one place, so every screen breaks a message, hint or explanation the same way.",
+ "details": "Added in 0.43.1 (consistency audit). Used by oefenscherm, vraag_gewoon, vraag_object, taalvakken, vraagstukvakken and vak.py. The line limits per kind of text are in terminal/indeling.py.",
+ "module_docstring": "Tekst afbreken voor een vak: één plaats, zodat elk scherm een melding, hint of uitleg op dezelfde manier breekt.",
+ "imports": [
+  {"module": "textwrap", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false}
+ ],
+ "imported_by": [
+  "leeravontuur/terminal/oefenscherm.py",
+  "leeravontuur/terminal/taalvakken.py",
+  "leeravontuur/terminal/vraag_gewoon.py",
+  "leeravontuur/terminal/vraag_object.py",
+  "leeravontuur/terminal/vraagstukvakken.py",
+  "tests/test_oefenscherm.py"
+ ],
+ "module_calls": [],
+ "constants": [],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "regels",
+   "qualname": "regels",
+   "kind": "function",
+   "lines": [6, 8],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
+    {"name": "breed", "kind": "positional", "default": null, "annotation": null},
+    {"name": "inspring", "kind": "positional", "default": "''", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De tekst gebroken op breed (minstens één regel, ook als de tekst leeg is).",
+   "explanation": "Wraps text to a width with an optional indent; always at least one line.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["textwrap.wrap"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje", "lines": [141]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak", "lines": [150]},
+    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_uitleg", "lines": [111]},
+    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [53, 62]},
+    {"caller": "leeravontuur/terminal/tekst.py::hint_regels", "lines": [18]},
+    {"caller": "leeravontuur/terminal/tekst.py::uitleg_regels", "lines": [26]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [482, 483]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [256, 324, 328]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [138]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken_tip", "lines": [185]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.groei_tip", "lines": [288]},
+    {
+     "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag",
+     "lines": [356, 359, 401]
+    },
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [226]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_na", "lines": [335]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraag_rijen", "lines": [148, 160]},
+    {"caller": "tests/test_oefenscherm.py::TestEenAfbreking.test_een_plaats", "lines": [154]}
+   ]
+  },
+  {
+   "name": "hint_regels",
+   "qualname": "hint_regels",
+   "kind": "function",
+   "lines": [11, 18],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
+    {"name": "breed", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een hint met \" · \" ertussen: een nieuwe regel tussen de stukken, niet midden in een stuk.",
+   "explanation": "Wraps a hint made of ' · '-separated pieces, breaking between pieces rather than inside one.",
+   "calls": [
+    {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [18]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [54]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [325]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [139]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [355]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraag_rijen", "lines": [161]},
+    {"caller": "tests/test_oefenscherm.py::TestEenAfbreking.test_een_plaats", "lines": [155]}
+   ]
+  },
+  {
+   "name": "uitleg_regels",
+   "qualname": "uitleg_regels",
+   "kind": "function",
+   "lines": [21, 27],
+   "params": [
+    {"name": "uitleg", "kind": "positional", "default": null, "annotation": null},
+    {"name": "breed", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De regels van het vak \"Wat ging er mis?\", gebroken op breed: (tekst, rol); een regel zonder rol springt in.",
+   "explanation": "The (text, role) lines of the 'Wat ging er mis?' panel; lines without a role are indented.",
+   "calls": [
+    {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [26]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["isinstance"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [164]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_uitleg", "lines": [156]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [332]}
+   ]
+  }
+ ]
+}

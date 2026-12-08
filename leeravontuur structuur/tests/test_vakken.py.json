@@ -3,11 +3,11 @@
  "path": "tests/test_vakken.py",
  "kind": "test",
  "layer": "tests",
- "lines": 207,
- "source_sha256": "7db83f08b4023d8fc8cdaaaa54e598fbc1d769ae419664bba63c398da5ddd005",
+ "lines": 217,
+ "source_sha256": "6e26189def58a74f56c5d283c079ba092035b31970a740241f5f055925c25c50",
  "purpose": "Tests the building blocks of the new screen layout: the layout rectangles, and that every input object and model fits its panel at every screen size.",
  "details": "TestIndeling tests terminal/indeling.py; TestPast draws every topic's question with an Opnemer (a recording fake screen) at 80×24, 120×40 and 240×67 and checks the drawing stays inside the panel; TestOverzicht tests kern/overzicht lines.",
- "module_docstring": "De bouwstenen van de schermen 1.0 (werk/schermen.md, fase 2): de indeling, en elk invoer-object en elk model past in zijn vak, op elke grootte (80×24, 120×40 en 240×67: de tty van de zoon).",
+ "module_docstring": "De bouwstenen van de schermen 1.0 (werk/afgewerkt/schermen.md, fase 2): de indeling, en elk invoer-object en elk model past in zijn vak, op elke grootte (80×24, 120×40 en 240×67: de tty van de zoon).",
  "imports": [
   {"module": "random", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
   {"module": "unittest", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
@@ -60,11 +60,11 @@
    "internal": true
   },
   {
-   "module": "leeravontuur.terminal.oefenaar",
+   "module": "leeravontuur.terminal.werkwijze",
    "names": ["INVOER"],
    "alias": null,
    "line": 13,
-   "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
+   "resolves_to": ["leeravontuur/terminal/werkwijze.py"],
    "internal": true
   }
  ],
@@ -434,7 +434,7 @@
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "Zoals de beta: links in het vak Vraag, en de volle breedte (zonder maatje) als het te breed is.",
+     "docstring": "Zoals op het scherm met vakken: links in het vak Vraag, en de volle breedte (zonder maatje) als het te breed is.",
      "explanation": "Places an object in the left panel, or full width without the buddy when it is too wide.",
      "calls": [
       {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [121, 125]}
@@ -485,7 +485,7 @@
       {"target": "tests/test_vakken.py::TestPast.plaats", "lines": [144]}
      ],
      "unresolved_calls": [
-      {"expr": "obj.hoogte", "lines": [158], "candidates": [], "candidates_count": 12},
+      {"expr": "obj.hoogte", "lines": [158], "candidates": [], "candidates_count": 7},
       {
        "expr": "obj.meet",
        "lines": [150],
@@ -503,7 +503,18 @@
        "candidates_count": 3
       }
      ],
-     "external_calls": [".assertGreaterEqual", ".assertLessEqual", ".subTest", "getattr", "hasattr", "max", "min", "set"],
+     "external_calls": [
+      ".assertGreaterEqual",
+      ".assertLessEqual",
+      ".subTest",
+      "getattr",
+      "hasattr",
+      "leeravontuur.terminal.werkwijze.INVOER.get",
+      "leeravontuur.terminal.werkwijze.INVOER.items",
+      "max",
+      "min",
+      "set"
+     ],
      "dynamic": [
       {"kind": "subscript-call", "line": 140, "expr": "INVOER[v.invoer]"}
      ],
@@ -519,13 +530,13 @@
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "De beta (rooster en staartdeling): de band, het object, de melding en het vak Tip passen ook in de hoogte.",
+     "docstring": "Het rooster en de staartdeling: de band, het object, de melding en het vak Tip passen ook in de hoogte.",
      "explanation": "The beta Cijferen layout (band, object, message, Tip panel) fits the height.",
      "calls": [
       {"target": "tests/test_vakken.py::TestPast.plaats", "lines": [172]}
      ],
      "unresolved_calls": [
-      {"expr": "obj.hoogte", "lines": [173], "candidates": [], "candidates_count": 12}
+      {"expr": "obj.hoogte", "lines": [173], "candidates": [], "candidates_count": 7}
      ],
      "external_calls": [".assertLessEqual", ".subTest", "hasattr"],
      "dynamic": [
@@ -560,7 +571,7 @@
   {
    "name": "TestOverzicht",
    "qualname": "TestOverzicht",
-   "lines": [192, 203],
+   "lines": [192, 213],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -590,10 +601,31 @@
      "called_by": []
     },
     {
+     "name": "test_reeks_regel_past_in_de_breedte",
+     "qualname": "TestOverzicht.test_reeks_regel_past_in_de_breedte",
+     "kind": "method",
+     "lines": [201, 209],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "0.37.1: past het niet, dan valt eerst \"vraag\", dan \"juist\", dan \"op rij\" weg; de punten blijven.",
+     "explanation": "When the progress row does not fit, words drop in a fixed order and the points stay.",
+     "calls": [
+      {"target": "leeravontuur/kern/overzicht.py::reeks_regel", "lines": [203, 207, 209]},
+      {"target": "leeravontuur/kern/overzicht.py::tekst", "lines": [204, 207, 209]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_elk_teken_met_een_symbool",
      "qualname": "TestOverzicht.test_elk_teken_met_een_symbool",
      "kind": "method",
-     "lines": [201, 203],
+     "lines": [211, 213],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -602,7 +634,7 @@
      "docstring": "Juist en fout hebben ook een symbool (er is een kleurenblind thema).",
      "explanation": "Right and wrong have symbols too (for the colour-blind theme).",
      "calls": [
-      {"target": "leeravontuur/kern/overzicht.py::bolletjes", "lines": [203]}
+      {"target": "leeravontuur/kern/overzicht.py::bolletjes", "lines": [213]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],

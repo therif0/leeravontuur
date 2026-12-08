@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 291,
- "source_sha256": "77d952935549b1546a2168eb5b8f958e951d4330bfab305e7e79057ddaae1f8b",
+ "source_sha256": "02bf01e7a3f87b0ee1f5072051a8ce375a9419928eb8fa5ea8795eada54ff81f",
  "purpose": "Four interactive model input objects: fraction bar (shade pieces), hundred-square (colour cells), treasure map / coordinate grid (place a cross) and analogue clock (set the hands).",
  "details": "BalkInvoer ('balk'), VeldInvoer ('veld'), CoordInvoer ('coord') and KlokInvoer ('wijzers') follow the same input-object protocol as terminal/rooster.py: hoogte, knoppen, teken, toets (returns None until the answer is submitted, then (text, number)), hulp, rijen, plus attributes melding, melding_rol, fouten, diagnose, cursor_pos, hint (and optionally naast). Drawing is delegated to terminal/modellen.py (teken_balk, teken_veld, teken_kaart, teken_klok), whose click callbacks create the click actions ('stuk', 'vak', 'rij', 'punt', 'wijzer') that toets handles. The data models (Breukbalk, Wijzerklok, kaart) come from kern/modellen.py. The table INVOER at the bottom is merged into terminal/oefenaar.py's INVOER.",
  "module_docstring": "Interactieve modellen als invoer-objecten voor terminal/oefenaar.py (zelfde vorm als terminal/rooster.py): de breukbalk (arceren, noemer kiezen, vereenvoudigen), het honderdveld (vakjes kleuren), de schatkaart (een kruisje zetten) en de wi…",
@@ -62,14 +62,14 @@
   },
   {
    "module": "leeravontuur.terminal.scherm",
-   "names": ["ENTER", "ESC", "HULP"],
+   "names": ["ENTER", "ENTER_TOETS", "ESC", "HULP"],
    "alias": null,
    "line": 17,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/oefenaar.py", "tests/test_klok.py"],
+ "imported_by": ["leeravontuur/terminal/werkwijze.py", "tests/test_klok.py"],
  "module_calls": [],
  "constants": [
   {

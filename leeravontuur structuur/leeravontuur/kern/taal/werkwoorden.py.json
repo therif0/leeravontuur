@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "kern",
  "lines": 1023,
- "source_sha256": "8db871863fdbb6a5a3d827cab6dce9c9915f3b2a3c0880adb4005bd5507f04b9",
+ "source_sha256": "43b915dd3d2d21b799fb1bb1fab76ab92f23e4b8fc20d2b6c41f5987e4b65916",
  "purpose": "Verb spelling (werkwoordspelling): the verb list access, the rules, the sentence with a gap, the thinking scheme in steps, checking, thinking errors, hints, explanations, cheat sheets and the five exercise topics.",
  "details": "A question is a WwZin: a sentence with a gap and the infinitive in brackets ('Gisteren ___ Noor in het park. (fietsen)'). Every form is written out in inhoud/taal/werkwoorden.json and the answer always comes from that list; the rule functions (regel_tt, regel_vt, regel_vd) only explain and are used by tests to recompute every weak form, so a typo in the list turns red. The steps (stappen) are data: a choice, a word to type or a word to point at; the last step is always the form itself; Tab (or Moeilijk) gives only that last step. The mnemonic is 't kofschip. Five topics are made by subclasses of Werkwoordspelling (present tense, weak past, strong past, past participle, 'turn into the past tense'); each makes a leerlijn-driven choice of verbs and sentence patterns and a repetition group such as 'jij_inv/d'. The input object that plays the steps is terminal/werkwoord.py. No curses.",
  "module_docstring": "Werkwoordspelling (T3, 0.26): de werkwoordenlijst, de zin met een gat, het denkschema in stappen, het nakijken, de denkfouten, de tips, de uitleg en de spiekbrieven. Zonder curses.",
@@ -41,7 +41,8 @@
   "leeravontuur/kern/catalogus.py",
   "leeravontuur/terminal/curriculum/taal.py",
   "leeravontuur/terminal/werkwoord.py",
-  "tests/test_taal_werkwoorden.py"
+  "tests/test_taal_werkwoorden.py",
+  "tests/test_taalvakken.py"
  ],
  "module_calls": [
   {
@@ -317,7 +318,8 @@
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::maak_zin", "lines": [241, 256]},
-    {"caller": "tests/test_taal_werkwoorden.py::<module>", "lines": [455, 456, 457, 458, 459]}
+    {"caller": "tests/test_taal_werkwoorden.py::<module>", "lines": [459, 460, 461, 462, 463]},
+    {"caller": "tests/test_taalvakken.py::TestWerkwoordInVakken.test_een_lange_zin_breekt_af", "lines": [253]}
    ],
    "methods": [
     {
@@ -1346,24 +1348,24 @@
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::_rijtjes", "lines": [695]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_tegenwoordige_tijd_volgt_de_regel",
-     "lines": [65, 67]
+     "lines": [69, 71]
     },
-    {"caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_velden", "lines": [42]},
+    {"caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_velden", "lines": [46]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_een_sterk_werkwoord_volgt_de_regel_niet",
-     "lines": [83]
+     "lines": [87]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_elke_zwakke_vorm_volgt_t_kofschip",
-     "lines": [74, 78]
+     "lines": [78, 82]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_de_zin_met_het_voltooid_deelwoord",
-     "lines": [298]
+     "lines": [302]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_verhuist_of_verhuisd_op_heel_moeilijk",
-     "lines": [375]
+     "lines": [379]
     }
    ]
   },
@@ -1408,15 +1410,15 @@
    "called_by": [
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::WwZin.ww", "lines": [188]},
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::maak_zin", "lines": [233]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_regels", "lines": [93, 95, 96, 97]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestDeZin.test_de_drie_patronen", "lines": [121]},
+    {"caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_regels", "lines": [97, 99, 100, 101]},
+    {"caller": "tests/test_taal_werkwoorden.py::TestDeZin.test_de_drie_patronen", "lines": [125]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestDeZin.test_het_onderwerp_staat_niet_ook_achteraan",
-     "lines": [127]
+     "lines": [131]
     },
-    {"caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_de_stappen", "lines": [311]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.omzet", "lines": [395]},
-    {"caller": "tests/test_taal_werkwoorden.py::zin", "lines": [32]}
+    {"caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_de_stappen", "lines": [315]},
+    {"caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.omzet", "lines": [399]},
+    {"caller": "tests/test_taal_werkwoorden.py::zin", "lines": [36]}
    ]
   },
   {
@@ -1472,7 +1474,7 @@
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::diagnose_vorm", "lines": [540, 541]},
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::stappen", "lines": [401]},
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::uitleg", "lines": [595]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_regels", "lines": [92]}
+    {"caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_regels", "lines": [96]}
    ]
   },
   {
@@ -1498,7 +1500,7 @@
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::regel_vt", "lines": [91]},
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::stappen", "lines": [401]},
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::uitleg", "lines": [595]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_regels", "lines": [92]}
+    {"caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_regels", "lines": [96]}
    ]
   },
   {
@@ -1521,7 +1523,7 @@
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::TegenwoordigeTijd.past", "lines": [881]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_tegenwoordige_tijd_volgt_de_regel",
-     "lines": [65]
+     "lines": [69]
     }
    ]
   },
@@ -1545,14 +1547,14 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::diagnose_vorm", "lines": [492]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_regels", "lines": [95, 96]},
+    {"caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_regels", "lines": [99, 100]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_een_sterk_werkwoord_volgt_de_regel_niet",
-     "lines": [85]
+     "lines": [89]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_elke_zwakke_vorm_volgt_t_kofschip",
-     "lines": [77]
+     "lines": [81]
     }
    ]
   },
@@ -1576,10 +1578,10 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::_diagnose_vd", "lines": [569]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_regels", "lines": [97]},
+    {"caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_regels", "lines": [101]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_elke_zwakke_vorm_volgt_t_kofschip",
-     "lines": [80]
+     "lines": [84]
     }
    ]
   },
@@ -1616,18 +1618,18 @@
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::diagnose_stap", "lines": [458, 475]},
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::diagnose_vorm", "lines": [488]},
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::uitleg", "lines": [611, 612]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_regels", "lines": [93]},
+    {"caller": "tests/test_taal_werkwoorden.py::TestDeLijst.test_de_regels", "lines": [97]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestElkOnderwerpInElkLeerjaar.test_de_leerlijn",
-     "lines": [262, 266, 268]
+     "lines": [266, 270, 272]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestElkOnderwerpInElkLeerjaar.test_herhalen_geeft_hetzelfde_groepje",
-     "lines": [279]
+     "lines": [283]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_een_sterk_werkwoord_komt_terug_in_een_andere_zin",
-     "lines": [372]
+     "lines": [376]
     }
    ]
   },
@@ -1767,7 +1769,7 @@
    "called_by": [
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::WwZin.bron_vorm", "lines": [169]},
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::maak_zin", "lines": [233, 256]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestElkOnderwerpInElkLeerjaar.test_de_vragen", "lines": [229]}
+    {"caller": "tests/test_taal_werkwoorden.py::TestElkOnderwerpInElkLeerjaar.test_de_vragen", "lines": [233]}
    ]
   },
   {
@@ -1798,13 +1800,13 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.maak_met", "lines": [825, 827]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestDeZin.test_de_drie_patronen", "lines": [121]},
+    {"caller": "tests/test_taal_werkwoorden.py::TestDeZin.test_de_drie_patronen", "lines": [125]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestDeZin.test_het_onderwerp_staat_niet_ook_achteraan",
-     "lines": [127]
+     "lines": [131]
     },
-    {"caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.omzet", "lines": [395]},
-    {"caller": "tests/test_taal_werkwoorden.py::zin", "lines": [32]}
+    {"caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.omzet", "lines": [399]},
+    {"caller": "tests/test_taal_werkwoorden.py::zin", "lines": [36]}
    ]
   },
   {
@@ -1827,9 +1829,10 @@
    "called_by": [
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken", "lines": [846]},
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::diagnose_vorm", "lines": [485]},
-    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.kies", "lines": [234]},
-    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.klaar", "lines": [270]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestDeZin.test_nakijken", "lines": [132, 133, 134, 135]}
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.juist_getypt", "lines": [98]},
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.kies", "lines": [311]},
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.klaar", "lines": [347]},
+    {"caller": "tests/test_taal_werkwoorden.py::TestDeZin.test_nakijken", "lines": [136, 137, 138, 139]}
    ]
   },
   {
@@ -1877,7 +1880,7 @@
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::_rijtjes", "lines": [695]},
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::stappen", "lines": [369]},
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::uitleg", "lines": [602]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_de_stappen", "lines": [311]}
+    {"caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_de_stappen", "lines": [315]}
    ]
   },
   {
@@ -1961,24 +1964,24 @@
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.tip", "lines": [855]},
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.tips", "lines": [858]},
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::uitleg", "lines": [592, 600]},
-    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.__init__", "lines": [30, 33]},
-    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.wissel", "lines": [222]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestElkOnderwerpInElkLeerjaar.test_de_vragen", "lines": [239]},
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.__init__", "lines": [27, 30]},
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.wissel", "lines": [299]},
+    {"caller": "tests/test_taal_werkwoorden.py::TestElkOnderwerpInElkLeerjaar.test_de_vragen", "lines": [243]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestStappenEnDenkfouten.test_de_stappen_nakijken",
-     "lines": [162, 167, 169, 170, 172, 173]
+     "lines": [166, 171, 173, 174, 176, 177]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestStappenEnDenkfouten.test_het_denkschema",
-     "lines": [141, 146, 151, 155, 159]
+     "lines": [145, 150, 155, 159, 163]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_de_stappen",
-     "lines": [305, 306, 307, 310, 312]
+     "lines": [309, 310, 311, 314, 316]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.test_de_stappen",
-     "lines": [414, 422, 423, 424, 425]
+     "lines": [418, 426, 427, 428, 429]
     }
    ]
   },
@@ -2001,12 +2004,12 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::diagnose_stap", "lines": [445]},
-    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.kies", "lines": [234]},
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.kies", "lines": [311]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestStappenEnDenkfouten.test_de_stappen_nakijken",
-     "lines": [163, 164]
+     "lines": [167, 168]
     },
-    {"caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.test_de_stappen", "lines": [417]}
+    {"caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.test_de_stappen", "lines": [421]}
    ]
   },
   {
@@ -2036,12 +2039,12 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.kies", "lines": [240]},
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.kies", "lines": [317]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestStappenEnDenkfouten.test_de_stappen_nakijken",
-     "lines": [165, 167, 169, 170, 172, 173]
+     "lines": [169, 171, 173, 174, 176, 177]
     },
-    {"caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.test_de_stappen", "lines": [418, 419]}
+    {"caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.test_de_stappen", "lines": [422, 423]}
    ]
   },
   {
@@ -2077,15 +2080,15 @@
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::diagnose_stap", "lines": [448]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestStappenEnDenkfouten.test_de_denkfouten_in_de_vorm",
-     "lines": [201, 206, 207]
+     "lines": [205, 210, 211]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_de_denkfouten",
-     "lines": [338, 343]
+     "lines": [342, 347]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.test_de_denkfouten_en_de_uitleg",
-     "lines": [429, 430, 431, 432]
+     "lines": [433, 434, 435, 436]
     }
    ]
   },
@@ -2149,18 +2152,18 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.uitleg", "lines": [852]},
-    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.klaar", "lines": [280]},
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.klaar", "lines": [357]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestStappenEnDenkfouten.test_de_uitleg",
-     "lines": [210, 214, 215]
+     "lines": [214, 218, 219]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_de_uitleg",
-     "lines": [346, 347, 348, 349, 350]
+     "lines": [350, 351, 352, 353, 354]
     },
     {
      "caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.test_de_denkfouten_en_de_uitleg",
-     "lines": [433, 437]
+     "lines": [437, 441]
     }
    ]
   },
@@ -2205,7 +2208,7 @@
     {"caller": "leeravontuur/kern/taal/werkwoorden.py::TegenwoordigeTijd.kandidaten", "lines": [889]},
     {
      "caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_verhuist_of_verhuisd_op_heel_moeilijk",
-     "lines": [375, 379]
+     "lines": [379, 383]
     }
    ]
   },
@@ -2227,9 +2230,9 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.kies", "lines": [237, 253]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_de_stappen", "lines": [310]},
-    {"caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.test_de_stappen", "lines": [420]}
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.kies", "lines": [314, 330]},
+    {"caller": "tests/test_taal_werkwoorden.py::TestSterkEnVoltooidDeelwoord.test_de_stappen", "lines": [314]},
+    {"caller": "tests/test_taal_werkwoorden.py::TestZetInDeVerledenTijd.test_de_stappen", "lines": [424]}
    ]
   }
  ]

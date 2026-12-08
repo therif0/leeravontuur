@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/tekens.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 42,
- "source_sha256": "faaaa873dd3422fc7feb1a34616af08c09e5f4da9276ca59764d2a02bde76459",
+ "lines": 72,
+ "source_sha256": "3b012770cb0bb5769819f10b162a6ee0c8b7e486a160cac0c7622802e603aea5",
  "purpose": "Fallback to plain ASCII for terminals without UTF-8, replacing every special character by exactly one plain character so the layout stays in place.",
  "details": "The table maps box-drawing, symbols, arrows, accented letters and similar to one ASCII character each; any other non-ASCII letter becomes its plain letter, anything else '?'. A test checks that every special character used in the code and content is in the table (CLAUDE.md: new characters must be added here).",
  "module_docstring": "Terugval naar gewone ASCII-tekens voor terminals zonder UTF-8.",
@@ -13,7 +13,13 @@
   {"module": "sys", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
   {"module": "unicodedata", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false}
  ],
- "imported_by": ["leeravontuur/terminal/scherm.py", "tests/test_architectuur.py"],
+ "imported_by": [
+  "leeravontuur/terminal/scherm.py",
+  "leeravontuur/terminal/vraag_gewoon.py",
+  "leeravontuur/terminal/vraag_object.py",
+  "tests/test_architectuur.py",
+  "tests/test_getallen.py"
+ ],
  "module_calls": [],
  "constants": [
   {
@@ -29,16 +35,62 @@
    "value_type": "Call",
    "value_preview": "str.maketrans(_ASCII)",
    "explanation": "The translation table made from _ASCII."
-  }
+  },
+  {"name": "_NADRUK", "line": 24, "value_type": "Constant", "value_preview": "983040", "explanation": ""}
  ],
  "registries": [],
  "classes": [],
  "functions": [
   {
+   "name": "markeer",
+   "qualname": "markeer",
+   "kind": "function",
+   "lines": [27, 36],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
+    {"name": "plaatsen", "kind": "positional", "default": "()", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De tekens op die plaatsen (indexen) vallen op: Scherm.put tekent ze omgekeerd (bv. welke 2 bedoeld is). De tekst blijft even lang, dus afbreken, lucht en afknippen werken gewoon.",
+   "explanation": "Marks characters at given indexes so Scherm.put draws them reversed (for example which 2 is meant).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["chr", "len", "list", "ord"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [252, 254]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [163]},
+    {"caller": "tests/test_getallen.py::TestNadruk.test_markeer_en_stukken", "lines": [192, 196]},
+    {"caller": "tests/test_getallen.py::TestNadruk.test_scherm_tekent_omgekeerd", "lines": [209]}
+   ]
+  },
+  {
+   "name": "stukken",
+   "qualname": "stukken",
+   "kind": "function",
+   "lines": [39, 51],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De tekst in stukken [(begin, tekst, valt op)], met de gemarkeerde tekens weer gewoon.",
+   "explanation": "Splits a marked text into (start, text, marked) pieces.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["chr", "enumerate", "max", "ord", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [162]},
+    {"caller": "tests/test_getallen.py::TestNadruk.test_markeer_en_stukken", "lines": [194, 195]}
+   ]
+  },
+  {
    "name": "_gewoon",
    "qualname": "_gewoon",
    "kind": "function",
-   "lines": [24, 29],
+   "lines": [54, 59],
    "params": [
     {"name": "ch", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -51,14 +103,14 @@
    "external_calls": ["len", "ord", "unicodedata.category", "unicodedata.normalize"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/tekens.py::naar_ascii", "lines": [36]}
+    {"caller": "leeravontuur/terminal/tekens.py::naar_ascii", "lines": [66]}
    ]
   },
   {
    "name": "naar_ascii",
    "qualname": "naar_ascii",
    "kind": "function",
-   "lines": [32, 36],
+   "lines": [62, 66],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -67,13 +119,13 @@
    "docstring": "",
    "explanation": "A text to ASCII using the table and the plain-letter fallback.",
    "calls": [
-    {"target": "leeravontuur/terminal/tekens.py::_gewoon", "lines": [36]}
+    {"target": "leeravontuur/terminal/tekens.py::_gewoon", "lines": [66]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [160]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [164]},
     {
      "caller": "tests/test_architectuur.py::TestThemas.test_elk_speciaal_teken_heeft_een_ascii_vervanging",
      "lines": [65]
@@ -84,7 +136,7 @@
    "name": "ascii_nodig",
    "qualname": "ascii_nodig",
    "kind": "function",
-   "lines": [39, 42],
+   "lines": [69, 72],
    "params": [],
    "returns": null,
    "decorators": [],
@@ -95,7 +147,7 @@
    "external_calls": ["getattr", "locale.getpreferredencoding"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/scherm.py::Scherm.pas_toe", "lines": [133]}
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.pas_toe", "lines": [135]}
    ]
   }
  ]

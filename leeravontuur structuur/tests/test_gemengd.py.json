@@ -3,8 +3,8 @@
  "path": "tests/test_gemengd.py",
  "kind": "test",
  "layer": "tests",
- "lines": 210,
- "source_sha256": "9822bbd3475c5de81ac2b2c61615e8cb347c607a2fe87f4d60ee9c0995ba1e16",
+ "lines": 211,
+ "source_sha256": "f62d6a7d3000c91f93ca0353be4374dbf487afb7990bfc63d0a2e05bd47057b4",
  "purpose": "Tests Herhalen › Gemengd oefenen: themes, the mixed series with Maten, the result per theme, the parent's control, exam help and a monkey test.",
  "details": "Basis extends OuderBasis (test_ouder) with helpers to create practice history and fixed plans. Covers terminal/schermen/gemengd, kern/reeks (Hulp.EXAMEN), the parent's three modes (child chooses, fixed, once), and a monkey test that presses random keys.",
  "module_docstring": "Herhalen › Gemengd oefenen (0.24): de thema's, de reeks met Maten erin, het resultaat per thema, de ouder.",
@@ -98,7 +98,7 @@
    "module": "leeravontuur.terminal.app",
    "names": ["App"],
    "alias": null,
-   "line": 182,
+   "line": 183,
    "resolves_to": ["leeravontuur/terminal/app.py"],
    "internal": true
   },
@@ -106,7 +106,7 @@
    "module": "tests.test_stabiliteit",
    "names": ["TestAapjes"],
    "alias": null,
-   "line": 184,
+   "line": 185,
    "resolves_to": ["tests/test_stabiliteit.py"],
    "internal": true
   },
@@ -114,12 +114,12 @@
    "module": "test_stabiliteit",
    "names": ["TestAapjes"],
    "alias": null,
-   "line": 186,
+   "line": 187,
    "resolves_to": [],
    "internal": false
   }
  ],
- "imported_by": [],
+ "imported_by": ["tests/test_nieuwe_schermen.py"],
  "module_calls": [
   {
    "scope": "module",
@@ -212,13 +212,13 @@
      "called_by": [
       {
        "caller": "tests/test_gemengd.py::TestDeOuderKiest.test_een_keer_vervalt_na_het_resultaat",
-       "lines": [134]
+       "lines": [135]
       },
-      {"caller": "tests/test_gemengd.py::TestDeOuderKiest.test_in_het_ouderdeel", "lines": [144]},
-      {"caller": "tests/test_gemengd.py::TestDeOuderKiest.test_vast_geen_afvinklijst", "lines": [126]},
+      {"caller": "tests/test_gemengd.py::TestDeOuderKiest.test_in_het_ouderdeel", "lines": [145]},
+      {"caller": "tests/test_gemengd.py::TestDeOuderKiest.test_vast_geen_afvinklijst", "lines": [127]},
       {
        "caller": "tests/test_gemengd.py::TestDeReeks.test_de_keuze_van_het_kind_wordt_bewaard",
-       "lines": [115]
+       "lines": [116]
       },
       {"caller": "tests/test_gemengd.py::TestDeReeks.test_fouten_opnieuw_ook_met_maten", "lines": [106]},
       {
@@ -226,10 +226,10 @@
        "lines": [88]
       },
       {"caller": "tests/test_gemengd.py::TestDeReeks.test_twintig_vragen_met_het_thema_erbij", "lines": [73]},
-      {"caller": "tests/test_gemengd.py::TestGerichteAap.test_aapjes_in_gemengd_oefenen", "lines": [194]},
+      {"caller": "tests/test_gemengd.py::TestGerichteAap.test_aapjes_in_gemengd_oefenen", "lines": [195]},
       {
        "caller": "tests/test_gemengd.py::TestZonderHulp.test_geen_tip_geen_tweede_kans_geen_uitleg_geen_herhaalbak_geen_punten",
-       "lines": [161]
+       "lines": [162]
       }
      ]
     },
@@ -268,7 +268,7 @@
      "called_by": [
       {
        "caller": "tests/test_gemengd.py::TestDeOuderKiest.test_een_keer_vervalt_na_het_resultaat",
-       "lines": [136]
+       "lines": [137]
       },
       {"caller": "tests/test_gemengd.py::TestDeReeks.speel_vast", "lines": [83]},
       {"caller": "tests/test_gemengd.py::TestDeReeks.test_fouten_opnieuw_ook_met_maten", "lines": [107]},
@@ -278,7 +278,7 @@
       },
       {
        "caller": "tests/test_gemengd.py::TestZonderHulp.test_geen_tip_geen_tweede_kans_geen_uitleg_geen_herhaalbak_geen_punten",
-       "lines": [163]
+       "lines": [164]
       }
      ]
     }
@@ -356,7 +356,7 @@
   {
    "name": "TestDeReeks",
    "qualname": "TestDeReeks",
-   "lines": [71, 121],
+   "lines": [71, 122],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -491,7 +491,7 @@
      "name": "test_fouten_opnieuw_ook_met_maten",
      "qualname": "TestDeReeks.test_fouten_opnieuw_ook_met_maten",
      "kind": "method",
-     "lines": [105, 112],
+     "lines": [105, 113],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -500,7 +500,7 @@
      "docstring": "",
      "explanation": "'Fouten opnieuw' also works with Maten questions.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [112]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [113]},
       {"target": "tests/test_gemengd.py::Basis.met_oefeningen", "lines": [106]},
       {"target": "tests/test_gemengd.py::Basis.vast_plan", "lines": [107]},
       {"target": "tests/test_gemengd.py::antwoord", "lines": [108]}
@@ -516,7 +516,7 @@
        "candidates_count": 2
       }
      ],
-     "external_calls": [".assertTrue", ".ergens", "unittest.mock.patch.object"],
+     "external_calls": [".assertTrue", ".ergens", "any", "unittest.mock.patch.object"],
      "dynamic": [],
      "called_by": []
     },
@@ -524,7 +524,7 @@
      "name": "test_de_keuze_van_het_kind_wordt_bewaard",
      "qualname": "TestDeReeks.test_de_keuze_van_het_kind_wordt_bewaard",
      "kind": "method",
-     "lines": [114, 121],
+     "lines": [115, 122],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -533,18 +533,18 @@
      "docstring": "",
      "explanation": "The child's ticked themes are stored in the settings.",
      "calls": [
-      {"target": "tests/test_gemengd.py::Basis.met_oefeningen", "lines": [115]}
+      {"target": "tests/test_gemengd.py::Basis.met_oefeningen", "lines": [116]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [118],
+       "lines": [119],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [118],
+       "lines": [119],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -553,7 +553,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [117, 120],
+       "lines": [118, 121],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -570,7 +570,7 @@
   {
    "name": "TestDeOuderKiest",
    "qualname": "TestDeOuderKiest",
-   "lines": [124, 154],
+   "lines": [125, 155],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -582,7 +582,7 @@
      "name": "test_vast_geen_afvinklijst",
      "qualname": "TestDeOuderKiest.test_vast_geen_afvinklijst",
      "kind": "method",
-     "lines": [125, 131],
+     "lines": [126, 132],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -591,12 +591,12 @@
      "docstring": "",
      "explanation": "With fixed themes there is no tick list.",
      "calls": [
-      {"target": "tests/test_gemengd.py::Basis.met_oefeningen", "lines": [126]}
+      {"target": "tests/test_gemengd.py::Basis.met_oefeningen", "lines": [127]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [127],
+       "lines": [128],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -612,7 +612,7 @@
      "name": "test_een_keer_vervalt_na_het_resultaat",
      "qualname": "TestDeOuderKiest.test_een_keer_vervalt_na_het_resultaat",
      "kind": "method",
-     "lines": [133, 141],
+     "lines": [134, 142],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -621,21 +621,21 @@
      "docstring": "",
      "explanation": "A one-time choice is gone after the result.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::ouder_keuze", "lines": [139, 141]},
-      {"target": "tests/test_gemengd.py::Basis.met_oefeningen", "lines": [134]},
-      {"target": "tests/test_gemengd.py::Basis.vast_plan", "lines": [136]},
-      {"target": "tests/test_gemengd.py::antwoord", "lines": [140]}
+      {"target": "leeravontuur/kern/reeks.py::ouder_keuze", "lines": [140, 142]},
+      {"target": "tests/test_gemengd.py::Basis.met_oefeningen", "lines": [135]},
+      {"target": "tests/test_gemengd.py::Basis.vast_plan", "lines": [137]},
+      {"target": "tests/test_gemengd.py::antwoord", "lines": [141]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [139, 141],
+       "lines": [140, 142],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [135],
+       "lines": [136],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -644,7 +644,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [138, 140],
+       "lines": [139, 141],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -660,7 +660,7 @@
      "name": "test_in_het_ouderdeel",
      "qualname": "TestDeOuderKiest.test_in_het_ouderdeel",
      "kind": "method",
-     "lines": [143, 154],
+     "lines": [144, 155],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -669,19 +669,19 @@
      "docstring": "",
      "explanation": "The parent can set the mode and themes in the parent area.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::ouder_keuze", "lines": [154]},
-      {"target": "tests/test_gemengd.py::Basis.met_oefeningen", "lines": [144]}
+      {"target": "leeravontuur/kern/reeks.py::ouder_keuze", "lines": [155]},
+      {"target": "tests/test_gemengd.py::Basis.met_oefeningen", "lines": [145]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [149, 154],
+       "lines": [150, 155],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [145],
+       "lines": [146],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -690,7 +690,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [147, 153],
+       "lines": [148, 154],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -707,7 +707,7 @@
   {
    "name": "TestZonderHulp",
    "qualname": "TestZonderHulp",
-   "lines": [157, 175],
+   "lines": [158, 176],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "Hulp.EXAMEN (voor de examens later): nu al getest, zodat het examen op een geteste basis bouwt.",
@@ -719,7 +719,7 @@
      "name": "test_geen_tip_geen_tweede_kans_geen_uitleg_geen_herhaalbak_geen_punten",
      "qualname": "TestZonderHulp.test_geen_tip_geen_tweede_kans_geen_uitleg_geen_herhaalbak_geen_punten",
      "kind": "method",
-     "lines": [160, 175],
+     "lines": [161, 176],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -728,15 +728,15 @@
      "docstring": "",
      "explanation": "With Hulp.EXAMEN there are no tips, no second chance, no explanation, no repeat bin and no points.",
      "calls": [
-      {"target": "leeravontuur/kern/herhaling.py::aan_de_beurt", "lines": [173]},
-      {"target": "tests/test_gemengd.py::Basis.met_oefeningen", "lines": [161]},
-      {"target": "tests/test_gemengd.py::Basis.vast_plan", "lines": [163]},
-      {"target": "tests/test_gemengd.py::antwoord", "lines": [166]}
+      {"target": "leeravontuur/kern/herhaling.py::aan_de_beurt", "lines": [174]},
+      {"target": "tests/test_gemengd.py::Basis.met_oefeningen", "lines": [162]},
+      {"target": "tests/test_gemengd.py::Basis.vast_plan", "lines": [164]},
+      {"target": "tests/test_gemengd.py::antwoord", "lines": [167]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kinderen",
-       "lines": [162],
+       "lines": [163],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -745,19 +745,19 @@
       },
       {
        "expr": "o.punten_saldo",
-       "lines": [164, 174],
+       "lines": [165, 175],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
        "candidates_count": 1
       },
       {
        "expr": "o.recente_antwoorden",
-       "lines": [175],
+       "lines": [176],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [166],
+       "lines": [167],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -774,7 +774,7 @@
   {
    "name": "TestGerichteAap",
    "qualname": "TestGerichteAap",
-   "lines": [178, 206],
+   "lines": [179, 207],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "Willekeurig drukken in Gemengd oefenen: geen fout en niets mag blijven hangen.",
@@ -786,7 +786,7 @@
      "name": "test_aapjes_in_gemengd_oefenen",
      "qualname": "TestGerichteAap.test_aapjes_in_gemengd_oefenen",
      "kind": "method",
-     "lines": [181, 206],
+     "lines": [182, 207],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -795,20 +795,20 @@
      "docstring": "",
      "explanation": "A monkey test of random keys in Gemengd oefenen never crashes or hangs.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [199]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [197]},
-      {"target": "tests/test_gemengd.py::Basis.met_oefeningen", "lines": [194]}
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [200]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [198]},
+      {"target": "tests/test_gemengd.py::Basis.met_oefeningen", "lines": [195]}
      ],
      "unresolved_calls": [
       {
        "expr": "App(scherm, o, kleuren=False).start",
-       "lines": [199],
+       "lines": [200],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       },
       {
        "expr": "scherm.tekst",
-       "lines": [203, 205],
+       "lines": [204, 206],
        "candidates": [
         "leeravontuur/kern/rapporten.py::Periode.tekst",
         "leeravontuur/kern/taal/werkwoorden.py::WwZin.tekst",
@@ -903,7 +903,7 @@
    "called_by": [
     {
      "caller": "tests/test_gemengd.py::TestDeOuderKiest.test_een_keer_vervalt_na_het_resultaat",
-     "lines": [140]
+     "lines": [141]
     },
     {"caller": "tests/test_gemengd.py::TestDeReeks.test_fouten_opnieuw_ook_met_maten", "lines": [108]},
     {
@@ -912,7 +912,7 @@
     },
     {
      "caller": "tests/test_gemengd.py::TestZonderHulp.test_geen_tip_geen_tweede_kans_geen_uitleg_geen_herhaalbak_geen_punten",
-     "lines": [166]
+     "lines": [167]
     }
    ]
   }

@@ -3,29 +3,30 @@
  "path": "tests/test_getallen.py",
  "kind": "test",
  "layer": "tests",
- "lines": 214,
- "source_sha256": "dd5315600497fa3e5643b0b6ebcd9f4d06de916123b15e23946f7a70bec8ac8e",
+ "lines": 289,
+ "source_sha256": "d1850e229da05551035e7c273cea2dc7c3c2ed6284e909a307c04dfc9ea6810a",
  "purpose": "Tests the Getallen (numbers) topics: place value, rounding, divisibility, number line; generators, diagnosis, model and screens.",
  "details": "Covers kern/wiskunde/getallen (G.ALLE, G.PLAATSWAARDE, G.AFRONDEN, G.DEELBAARHEID, G.GETALLENLIJN), the Getallenlijn model (zooming) and the number-line screen with clicks, zoom and yes/no answers.",
  "module_docstring": "",
  "imports": [
   {"module": "curses", "names": [], "alias": null, "line": 1, "resolves_to": [], "internal": false},
-  {"module": "random", "names": [], "alias": null, "line": 2, "resolves_to": [], "internal": false},
-  {"module": "unittest", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "os", "names": [], "alias": null, "line": 2, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
   {
    "module": "decimal",
    "names": ["ROUND_HALF_UP", "Decimal"],
    "alias": null,
-   "line": 4,
+   "line": 5,
    "resolves_to": [],
    "internal": false
   },
-  {"module": "unittest", "names": ["mock"], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 6, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern",
    "names": ["leerjaren"],
    "alias": null,
-   "line": 7,
+   "line": 8,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerjaren.py"],
    "internal": true
   },
@@ -33,7 +34,7 @@
    "module": "leeravontuur.kern.modellen",
    "names": ["Getallenlijn", "lijn_rond"],
    "alias": null,
-   "line": 8,
+   "line": 9,
    "resolves_to": ["leeravontuur/kern/modellen.py"],
    "internal": true
   },
@@ -41,7 +42,7 @@
    "module": "leeravontuur.kern.onderwerp",
    "names": ["Vraag"],
    "alias": null,
-   "line": 9,
+   "line": 10,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
    "internal": true
   },
@@ -49,7 +50,7 @@
    "module": "leeravontuur.kern.wiskunde",
    "names": ["getallen"],
    "alias": null,
-   "line": 10,
+   "line": 11,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/getallen.py"],
    "internal": true
   },
@@ -57,7 +58,7 @@
    "module": "leeravontuur.terminal",
    "names": ["modellen"],
    "alias": null,
-   "line": 11,
+   "line": 12,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/modellen.py"],
    "internal": true
   },
@@ -65,7 +66,7 @@
    "module": "tests.test_schermen",
    "names": ["ESC", "OK", "Basis", "naar_spiekbrief"],
    "alias": null,
-   "line": 14,
+   "line": 15,
    "resolves_to": ["tests/test_schermen.py"],
    "internal": true
   },
@@ -73,7 +74,7 @@
    "module": "tests.test_schermen",
    "names": ["naar"],
    "alias": null,
-   "line": 15,
+   "line": 16,
    "resolves_to": ["tests/test_schermen.py"],
    "internal": true
   },
@@ -81,7 +82,7 @@
    "module": "test_schermen",
    "names": ["ESC", "OK", "Basis", "naar_spiekbrief"],
    "alias": null,
-   "line": 17,
+   "line": 18,
    "resolves_to": [],
    "internal": false
   },
@@ -89,9 +90,57 @@
    "module": "test_schermen",
    "names": ["naar"],
    "alias": null,
-   "line": 18,
+   "line": 19,
    "resolves_to": [],
    "internal": false
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["tekens"],
+   "alias": null,
+   "line": 191,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/tekens.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.instellingen",
+   "names": ["Instellingen"],
+   "alias": null,
+   "line": 199,
+   "resolves_to": ["leeravontuur/kern/instellingen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["tekens"],
+   "alias": null,
+   "line": 200,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/tekens.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.nepscherm",
+   "names": ["NepScherm"],
+   "alias": null,
+   "line": 201,
+   "resolves_to": ["leeravontuur/terminal/nepscherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["Scherm"],
+   "alias": null,
+   "line": 202,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.nepscherm",
+   "names": ["NepScherm"],
+   "alias": null,
+   "line": 218,
+   "resolves_to": ["leeravontuur/terminal/nepscherm.py"],
+   "internal": true
   }
  ],
  "imported_by": [],
@@ -105,24 +154,24 @@
   }
  ],
  "constants": [
-  {"name": "D", "line": 20, "value_type": "Name", "value_preview": "Decimal", "explanation": ""},
+  {"name": "D", "line": 21, "value_type": "Name", "value_preview": "Decimal", "explanation": ""},
   {
    "name": "LINKS",
-   "line": 21,
+   "line": 22,
    "value_type": "Tuple",
    "value_preview": "(curses.KEY_LEFT, curses.KEY_RIGHT)",
-   "explanation": ""
+   "explanation": "Column left of which text must stay when the clock window (venster) is open."
   },
   {
    "name": "RECHTS",
-   "line": 21,
+   "line": 22,
    "value_type": "Tuple",
    "value_preview": "(curses.KEY_LEFT, curses.KEY_RIGHT)",
    "explanation": ""
   },
   {
    "name": "NAAR_LIJN",
-   "line": 160,
+   "line": 184,
    "value_type": "Call",
    "value_preview": "naar_onderwerp(G.GETALLENLIJN)",
    "explanation": ""
@@ -133,7 +182,7 @@
   {
    "name": "TestGeneratoren",
    "qualname": "TestGeneratoren",
-   "lines": [34, 101],
+   "lines": [35, 125],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -145,7 +194,7 @@
      "name": "test_alle_leerjaren",
      "qualname": "TestGeneratoren.test_alle_leerjaren",
      "kind": "method",
-     "lines": [35, 48],
+     "lines": [36, 49],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -154,30 +203,65 @@
      "docstring": "",
      "explanation": "Every topic makes valid questions in every year; the value is reachable on the line.",
      "calls": [
-      {"target": "tests/test_getallen.py::TestGeneratoren.controleer", "lines": [48]}
+      {"target": "tests/test_getallen.py::TestGeneratoren.controleer", "lines": [49]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.aangeboden",
-       "lines": [39],
+       "lines": [40],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
-      {"expr": "o.diagnose", "lines": [46], "candidates": [], "candidates_count": 37},
+      {"expr": "o.diagnose", "lines": [47], "candidates": [], "candidates_count": 37},
       {
        "expr": "o.maak",
-       "lines": [42],
+       "lines": [43],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
        "candidates_count": 2
       },
-      {"expr": "o.onderwerp_van_sleutel", "lines": [47], "candidates": [], "candidates_count": 25},
-      {"expr": "o.tip", "lines": [45], "candidates": [], "candidates_count": 36},
-      {"expr": "o.uitleg", "lines": [44], "candidates": [], "candidates_count": 39}
+      {"expr": "o.onderwerp_van_sleutel", "lines": [48], "candidates": [], "candidates_count": 25},
+      {"expr": "o.tip", "lines": [46], "candidates": [], "candidates_count": 36},
+      {"expr": "o.uitleg", "lines": [45], "candidates": [], "candidates_count": 39}
      ],
      "external_calls": [".assertIsNotNone", ".assertTrue", "isinstance", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_plaatswaarde_de_bedoelde_cijfer_valt_op",
+     "qualname": "TestGeneratoren.test_plaatswaarde_de_bedoelde_cijfer_valt_op",
+     "kind": "method",
+     "lines": [51, 72],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "\"Hoeveel is de 2 waard?\": een cijfer mag er meer keren in staan (de vader, #75); de bedoelde valt op (Vraag.nadruk), en wat die waard is, is het antwoord.",
+     "explanation": "'Hoeveel is de 2 waard?': the meant digit is marked even when it occurs more than once (#75).",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [70], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "o.aangeboden",
+       "lines": [57],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.maak",
+       "lines": [60],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertGreater", ".scaleb", ".subTest", "len", "next", "random.Random", "range", "sum"],
      "dynamic": [],
      "called_by": []
     },
@@ -185,7 +269,7 @@
      "name": "controleer",
      "qualname": "TestGeneratoren.controleer",
      "kind": "method",
-     "lines": [50, 81],
+     "lines": [74, 105],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -196,13 +280,13 @@
      "docstring": "",
      "explanation": "Per topic, checks that the data matches the answer.",
      "calls": [
-      {"target": "tests/test_getallen.py::bereikbaar", "lines": [76]}
+      {"target": "tests/test_getallen.py::bereikbaar", "lines": [100]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [53, 58, 60, 62, 63, 76], "candidates": [], "candidates_count": 0},
+      {"expr": "D", "lines": [77, 82, 84, 86, 87, 100], "candidates": [], "candidates_count": 0},
       {
        "expr": "lijn.streepjes",
-       "lines": [70, 73],
+       "lines": [94, 97],
        "candidates": ["leeravontuur/kern/modellen.py::Getallenlijn.streepjes"],
        "candidates_count": 1
       }
@@ -222,14 +306,14 @@
      ],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_getallen.py::TestGeneratoren.test_alle_leerjaren", "lines": [48]}
+      {"caller": "tests/test_getallen.py::TestGeneratoren.test_alle_leerjaren", "lines": [49]}
      ]
     },
     {
      "name": "test_negatief_pas_vanaf_5",
      "qualname": "TestGeneratoren.test_negatief_pas_vanaf_5",
      "kind": "method",
-     "lines": [83, 89],
+     "lines": [107, 113],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -241,7 +325,7 @@
      "unresolved_calls": [
       {
        "expr": "G.GETALLENLIJN.maak",
-       "lines": [86, 89],
+       "lines": [110, 113],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -257,7 +341,7 @@
      "name": "test_ggd_kgv_pas_vanaf_6",
      "qualname": "TestGeneratoren.test_ggd_kgv_pas_vanaf_6",
      "kind": "method",
-     "lines": [91, 94],
+     "lines": [115, 118],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -269,7 +353,7 @@
      "unresolved_calls": [
       {
        "expr": "G.DEELBAARHEID.maak",
-       "lines": [93, 94],
+       "lines": [117, 118],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -285,7 +369,7 @@
      "name": "test_herhaling_behoudt_soort",
      "qualname": "TestGeneratoren.test_herhaling_behoudt_soort",
      "kind": "method",
-     "lines": [96, 101],
+     "lines": [120, 125],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -297,7 +381,7 @@
      "unresolved_calls": [
       {
        "expr": "G.DEELBAARHEID.herhaal_data",
-       "lines": [98],
+       "lines": [122],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data"
@@ -306,7 +390,7 @@
       },
       {
        "expr": "G.DEELBAARHEID.maak",
-       "lines": [97],
+       "lines": [121],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -315,7 +399,7 @@
       },
       {
        "expr": "G.DEELBAARHEID.maak_herhaling",
-       "lines": [101],
+       "lines": [125],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling"
@@ -332,7 +416,7 @@
   {
    "name": "TestDiagnose",
    "qualname": "TestDiagnose",
-   "lines": [104, 133],
+   "lines": [128, 157],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -344,7 +428,7 @@
      "name": "test_plaatswaarde",
      "qualname": "TestDiagnose.test_plaatswaarde",
      "kind": "method",
-     "lines": [105, 110],
+     "lines": [129, 134],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -354,11 +438,11 @@
      "explanation": "Place-value errors (digit instead of value) are recognised.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "D", "lines": [107, 108], "candidates": [], "candidates_count": 0},
-      {"expr": "G.PLAATSWAARDE.diagnose", "lines": [110], "candidates": [], "candidates_count": 37},
+      {"expr": "D", "lines": [131, 132], "candidates": [], "candidates_count": 0},
+      {"expr": "G.PLAATSWAARDE.diagnose", "lines": [134], "candidates": [], "candidates_count": 37},
       {
        "expr": "G.PLAATSWAARDE.maak",
-       "lines": [106],
+       "lines": [130],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -374,7 +458,7 @@
      "name": "test_afronden",
      "qualname": "TestDiagnose.test_afronden",
      "kind": "method",
-     "lines": [112, 116],
+     "lines": [136, 140],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -383,12 +467,12 @@
      "docstring": "",
      "explanation": "'Cut off' and 'wrong place' rounding errors are recognised.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [113]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [137]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [113, 114, 115], "candidates": [], "candidates_count": 0},
-      {"expr": "G.AFRONDEN.diagnose", "lines": [114, 115], "candidates": [], "candidates_count": 37},
-      {"expr": "G.AFRONDEN.uitleg", "lines": [116], "candidates": [], "candidates_count": 39}
+      {"expr": "D", "lines": [137, 138, 139], "candidates": [], "candidates_count": 0},
+      {"expr": "G.AFRONDEN.diagnose", "lines": [138, 139], "candidates": [], "candidates_count": 37},
+      {"expr": "G.AFRONDEN.uitleg", "lines": [140], "candidates": [], "candidates_count": 39}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -398,7 +482,7 @@
      "name": "test_deelbaarheid_uitleg",
      "qualname": "TestDiagnose.test_deelbaarheid_uitleg",
      "kind": "method",
-     "lines": [118, 125],
+     "lines": [142, 149],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -407,17 +491,17 @@
      "docstring": "",
      "explanation": "The divisibility explanation shows the digit sum (2 + 8 + 5 + 3 = 18).",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [119]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [143]}
      ],
      "unresolved_calls": [
-      {"expr": "G.DEELBAARHEID.diagnose", "lines": [122], "candidates": [], "candidates_count": 37},
+      {"expr": "G.DEELBAARHEID.diagnose", "lines": [146], "candidates": [], "candidates_count": 37},
       {
        "expr": "G.DEELBAARHEID.lees_vraag",
-       "lines": [123, 124, 125],
+       "lines": [147, 148, 149],
        "candidates": [],
        "candidates_count": 11
       },
-      {"expr": "G.DEELBAARHEID.uitleg", "lines": [121], "candidates": [], "candidates_count": 39}
+      {"expr": "G.DEELBAARHEID.uitleg", "lines": [145], "candidates": [], "candidates_count": 39}
      ],
      "external_calls": [".assertEqual", ".assertIn", ".assertIsNone"],
      "dynamic": [],
@@ -427,7 +511,7 @@
      "name": "test_getallenlijn",
      "qualname": "TestDiagnose.test_getallenlijn",
      "kind": "method",
-     "lines": [127, 133],
+     "lines": [151, 157],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -436,15 +520,15 @@
      "docstring": "",
      "explanation": "Jump direction errors on the line are recognised.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::lijn_rond", "lines": [130]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [130]}
+      {"target": "leeravontuur/kern/modellen.py::lijn_rond", "lines": [154]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [154]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [129, 130, 132, 133], "candidates": [], "candidates_count": 0},
-      {"expr": "G.GETALLENLIJN.diagnose", "lines": [129, 132, 133], "candidates": [], "candidates_count": 37},
+      {"expr": "D", "lines": [153, 154, 156, 157], "candidates": [], "candidates_count": 0},
+      {"expr": "G.GETALLENLIJN.diagnose", "lines": [153, 156, 157], "candidates": [], "candidates_count": 37},
       {
        "expr": "G.GETALLENLIJN.maak",
-       "lines": [128],
+       "lines": [152],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -461,7 +545,7 @@
   {
    "name": "TestModel",
    "qualname": "TestModel",
-   "lines": [136, 150],
+   "lines": [160, 174],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -473,7 +557,7 @@
      "name": "test_inzoomen",
      "qualname": "TestModel.test_inzoomen",
      "kind": "method",
-     "lines": [137, 145],
+     "lines": [161, 169],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -482,37 +566,37 @@
      "docstring": "",
      "explanation": "Zooming in on a line divides the interval into ten.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::lijn_rond", "lines": [138]}
+      {"target": "leeravontuur/kern/modellen.py::lijn_rond", "lines": [162]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [140, 141, 142, 143, 144, 145], "candidates": [], "candidates_count": 0},
+      {"expr": "D", "lines": [164, 165, 166, 167, 168, 169], "candidates": [], "candidates_count": 0},
       {
        "expr": "lijn.dichtst",
-       "lines": [145],
+       "lines": [169],
        "candidates": ["leeravontuur/kern/modellen.py::Getallenlijn.dichtst"],
        "candidates_count": 1
       },
       {
        "expr": "lijn.inzoomen",
-       "lines": [140],
+       "lines": [164],
        "candidates": ["leeravontuur/kern/modellen.py::Getallenlijn.inzoomen"],
        "candidates_count": 1
       },
       {
        "expr": "lijn.streepjes",
-       "lines": [139],
+       "lines": [163],
        "candidates": ["leeravontuur/kern/modellen.py::Getallenlijn.streepjes"],
        "candidates_count": 1
       },
       {
        "expr": "z.kan_inzoomen",
-       "lines": [143, 144],
+       "lines": [167, 168],
        "candidates": ["leeravontuur/kern/modellen.py::Getallenlijn.kan_inzoomen"],
        "candidates_count": 1
       },
       {
        "expr": "z.streepjes",
-       "lines": [142],
+       "lines": [166],
        "candidates": ["leeravontuur/kern/modellen.py::Getallenlijn.streepjes"],
        "candidates_count": 1
       }
@@ -525,7 +609,7 @@
      "name": "test_posities_passen_in_80",
      "qualname": "TestModel.test_posities_passen_in_80",
      "kind": "method",
-     "lines": [147, 150],
+     "lines": [171, 174],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -534,8 +618,8 @@
      "docstring": "",
      "explanation": "The tick positions fit in 80 columns.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::lijn_rond", "lines": [148]},
-      {"target": "leeravontuur/terminal/modellen.py::posities", "lines": [149]}
+      {"target": "leeravontuur/kern/modellen.py::lijn_rond", "lines": [172]},
+      {"target": "leeravontuur/terminal/modellen.py::posities", "lines": [173]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertLessEqual"],
@@ -545,9 +629,73 @@
    ]
   },
   {
+   "name": "TestNadruk",
+   "qualname": "TestNadruk",
+   "lines": [187, 212],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "Een teken dat opvalt (tekens.markeer): even lang, en Scherm.put tekent het omgekeerd.",
+   "explanation": "A marked character (tekens.markeer) keeps the length and is drawn reversed.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_markeer_en_stukken",
+     "qualname": "TestNadruk.test_markeer_en_stukken",
+     "kind": "method",
+     "lines": [190, 196],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "markeer and stukken round-trip.",
+     "calls": [
+      {"target": "leeravontuur/terminal/tekens.py::markeer", "lines": [192, 196]},
+      {"target": "leeravontuur/terminal/tekens.py::stukken", "lines": [194, 195]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_scherm_tekent_omgekeerd",
+     "qualname": "TestNadruk.test_scherm_tekent_omgekeerd",
+     "kind": "method",
+     "lines": [198, 212],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Scherm.put draws marked characters reversed.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [204]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [206]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [206]},
+      {"target": "leeravontuur/terminal/tekens.py::markeer", "lines": [209]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "s.put",
+       "lines": [209],
+       "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
    "name": "TestSchermen",
    "qualname": "TestSchermen",
-   "lines": [163, 210],
+   "lines": [215, 285],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -556,10 +704,86 @@
    "instantiated_by": [],
    "methods": [
     {
+     "name": "test_plaatswaarde_de_bedoelde_cijfer_omgekeerd",
+     "qualname": "TestSchermen.test_plaatswaarde_de_bedoelde_cijfer_omgekeerd",
+     "kind": "method",
+     "lines": [216, 237],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "#75: in 4 586 606,62 staat de 6 vier keer; de bedoelde staat omgekeerd.",
+     "explanation": "#75 on screen: the meant digit is reversed.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [220],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [231],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertFalse",
+      ".assertTrue",
+      ".ergens",
+      ".subTest",
+      "all",
+      "any",
+      "len",
+      "max",
+      "next",
+      "random.Random",
+      "range",
+      "test_schermen.naar",
+      "unittest.mock.patch.object",
+      "zip"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "addstr",
+     "qualname": "TestSchermen.test_plaatswaarde_de_bedoelde_cijfer_omgekeerd.addstr",
+     "kind": "nested",
+     "lines": [226, 228],
+     "params": [
+      {"name": "win", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "x", "kind": "positional", "default": null, "annotation": null},
+      {"name": "t", "kind": "positional", "default": null, "annotation": null},
+      {"name": "attr", "kind": "positional", "default": "0", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Fake addstr that records attributes.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "echt", "lines": [228], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_aanduiden_met_inzoomen",
      "qualname": "TestSchermen.test_aanduiden_met_inzoomen",
      "kind": "method",
-     "lines": [164, 174],
+     "lines": [239, 249],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -568,12 +792,12 @@
      "docstring": "",
      "explanation": "Pointing at 23,7 by moving the arrow, zooming in with + and confirming.",
      "calls": [
-      {"target": "tests/test_getallen.py::aanduid_vraag", "lines": [166]}
+      {"target": "tests/test_getallen.py::aanduid_vraag", "lines": [241]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [169],
+       "lines": [244],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -582,7 +806,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [167],
+       "lines": [242],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -598,7 +822,7 @@
      "name": "test_klikken_en_niet_ingezoomd",
      "qualname": "TestSchermen.test_klikken_en_niet_ingezoomd",
      "kind": "method",
-     "lines": [176, 184],
+     "lines": [251, 259],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -607,12 +831,12 @@
      "docstring": "",
      "explanation": "A click on a tick chooses it without zooming.",
      "calls": [
-      {"target": "tests/test_getallen.py::aanduid_vraag", "lines": [178]}
+      {"target": "tests/test_getallen.py::aanduid_vraag", "lines": [253]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [180],
+       "lines": [255],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -621,7 +845,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [179],
+       "lines": [254],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -637,7 +861,7 @@
      "name": "test_uitzoomen",
      "qualname": "TestSchermen.test_uitzoomen",
      "kind": "method",
-     "lines": [186, 191],
+     "lines": [261, 266],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -646,12 +870,12 @@
      "docstring": "",
      "explanation": "- zooms out again.",
      "calls": [
-      {"target": "tests/test_getallen.py::aanduid_vraag", "lines": [188]}
+      {"target": "tests/test_getallen.py::aanduid_vraag", "lines": [263]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [191],
+       "lines": [266],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -660,7 +884,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [189],
+       "lines": [264],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -676,7 +900,7 @@
      "name": "test_ja_nee",
      "qualname": "TestSchermen.test_ja_nee",
      "kind": "method",
-     "lines": [193, 206],
+     "lines": [268, 281],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -685,12 +909,12 @@
      "docstring": "",
      "explanation": "Yes/no divisibility questions: typing ja/nee is checked.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [195]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [270]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [203],
+       "lines": [278],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -699,7 +923,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [200],
+       "lines": [275],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -715,7 +939,7 @@
      "name": "test_spiekbrief",
      "qualname": "TestSchermen.test_spiekbrief",
      "kind": "method",
-     "lines": [208, 210],
+     "lines": [283, 285],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -727,7 +951,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [209],
+       "lines": [284],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
@@ -747,7 +971,7 @@
    "name": "bereikbaar",
    "qualname": "bereikbaar",
    "kind": "function",
-   "lines": [24, 31],
+   "lines": [25, 32],
    "params": [
     {"name": "lijn", "kind": "positional", "default": null, "annotation": null},
     {"name": "waarde", "kind": "positional", "default": null, "annotation": null},
@@ -761,19 +985,19 @@
    "unresolved_calls": [
     {
      "expr": "lijn.inzoomen",
-     "lines": [31],
+     "lines": [32],
      "candidates": ["leeravontuur/kern/modellen.py::Getallenlijn.inzoomen"],
      "candidates_count": 1
     },
     {
      "expr": "lijn.kan_inzoomen",
-     "lines": [29],
+     "lines": [30],
      "candidates": ["leeravontuur/kern/modellen.py::Getallenlijn.kan_inzoomen"],
      "candidates_count": 1
     },
     {
      "expr": "lijn.streepjes",
-     "lines": [27],
+     "lines": [28],
      "candidates": ["leeravontuur/kern/modellen.py::Getallenlijn.streepjes"],
      "candidates_count": 1
     }
@@ -781,32 +1005,32 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_getallen.py::TestGeneratoren.controleer", "lines": [76]}
+    {"caller": "tests/test_getallen.py::TestGeneratoren.controleer", "lines": [100]}
    ]
   },
   {
    "name": "aanduid_vraag",
    "qualname": "aanduid_vraag",
    "kind": "function",
-   "lines": [153, 156],
+   "lines": [177, 180],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "",
    "explanation": "A fixed 'point at 23,7' question.",
    "calls": [
-    {"target": "leeravontuur/kern/modellen.py::lijn_rond", "lines": [155]},
-    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [154]}
+    {"target": "leeravontuur/kern/modellen.py::lijn_rond", "lines": [179]},
+    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [178]}
    ],
    "unresolved_calls": [
-    {"expr": "D", "lines": [155], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [179], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_getallen.py::TestSchermen.test_aanduiden_met_inzoomen", "lines": [166]},
-    {"caller": "tests/test_getallen.py::TestSchermen.test_klikken_en_niet_ingezoomd", "lines": [178]},
-    {"caller": "tests/test_getallen.py::TestSchermen.test_uitzoomen", "lines": [188]}
+    {"caller": "tests/test_getallen.py::TestSchermen.test_aanduiden_met_inzoomen", "lines": [241]},
+    {"caller": "tests/test_getallen.py::TestSchermen.test_klikken_en_niet_ingezoomd", "lines": [253]},
+    {"caller": "tests/test_getallen.py::TestSchermen.test_uitzoomen", "lines": [263]}
    ]
   }
  ]

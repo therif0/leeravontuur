@@ -3,8 +3,8 @@
  "path": "tests/test_werkwijze.py",
  "kind": "test",
  "layer": "tests",
- "lines": 83,
- "source_sha256": "090f26d50e7645a21c0cb41244d898053885da8cba5b08f8d88e7d0526622fbc",
+ "lines": 119,
+ "source_sha256": "97f6c403d21c22af2f6efc42a3e859392333e765a4d7a4e2b0402d2491b0cacf",
  "purpose": "Guards the fixed work method: every calculation topic knows its solution in klad lines, and the tips never give away the answer.",
  "details": "Generates questions for every topic and school year with fixed seeds and checks the worked solution (Oplossing) against the answer and the tips against leaking it.",
  "module_docstring": "De vaste werkwijze bewaken: elk onderwerp met klad kent zijn oplossing in klad-regels, en de tips verklappen niets.",
@@ -58,6 +58,31 @@
    "alias": null,
    "line": 12,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["werkwijze"],
+   "alias": null,
+   "line": 90,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {"module": "pathlib", "names": [], "alias": null, "line": 101, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["werkwijze"],
+   "alias": null,
+   "line": 102,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["vraagstukken"],
+   "alias": null,
+   "line": 113,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/vraagstukken.py"],
    "internal": true
   }
  ],
@@ -220,6 +245,96 @@
       {"expr": "o.oplossing", "lines": [79], "candidates": [], "candidates_count": 15}
      ],
      "external_calls": [".assertFalse", ".assertTrue", ".subTest"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestTekstenInDeKern",
+   "qualname": "TestTekstenInDeKern",
+   "lines": [86, 119],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "E2 (0.43.2): de teksten van de werkwijze staan in de kern (kern/werkwijze.py); de schermen tonen ze alleen.",
+   "explanation": "E2: the texts of the way of working live in kern/werkwijze.py; screens only show them.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_tip_titel_en_nummer",
+     "qualname": "TestTekstenInDeKern.test_tip_titel_en_nummer",
+     "kind": "method",
+     "lines": [89, 97],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "tip_titel and tip_zonder_nummer.",
+     "calls": [
+      {"target": "leeravontuur/kern/werkwijze.py::kop_fout", "lines": [96, 97]},
+      {"target": "leeravontuur/kern/werkwijze.py::tip_titel", "lines": [91, 92, 93]},
+      {"target": "leeravontuur/kern/werkwijze.py::tip_zonder_nummer", "lines": [95]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_schermen_hebben_geen_eigen_kopie",
+     "qualname": "TestTekstenInDeKern.test_schermen_hebben_geen_eigen_kopie",
+     "kind": "method",
+     "lines": [99, 110],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een tekst uit kern/werkwijze.py staat nergens nog letterlijk in de terminal.",
+     "explanation": "No text from kern/werkwijze.py is repeated literally in the terminal.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".read_text", ".rglob", "pathlib.Path"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vraagstuk_tips_uit_de_kern",
+     "qualname": "TestTekstenInDeKern.test_vraagstuk_tips_uit_de_kern",
+     "kind": "method",
+     "lines": [112, 119],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Word-problem tips come from the kern without the number prefix.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::tip", "lines": [118]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [116],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertTrue",
+      "leeravontuur.kern.onderwerp.ONDERWERPEN.values",
+      "next",
+      "random.Random",
+      "range",
+      "set"
+     ],
      "dynamic": [],
      "called_by": []
     }

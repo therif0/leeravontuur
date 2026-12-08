@@ -266,7 +266,11 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - **Eén Oefenaar** (0.40.0, werk/afgewerkt/oude-schermen-weg.md): `terminal/oefenaar.Oefenaar` = de loop (niveau, reeks,
   rapport, herhaalbak, punten) + drie mengklassen die tekenen: `oefenscherm.OefenScherm` (gewone vragen, het rooster,
   de invoer-objecten, het eigen scherm van Eenheden en de tabel), `vraagstukvakken.VraagstukVakken` (vraagstukken) en
-  `taalvakken.TaalVakken` (Zinsdelen, Werkwoordspelling). De vaste waarden van de werkwijze (`INVOER`, `HINTS`,
+  `taalvakken.TaalVakken` (Zinsdelen, Werkwoordspelling). Sinds 0.43.3 is `OefenScherm` opgesplitst per taak:
+  `oefenscherm.py` houdt wat alle vragen delen (de reeks, Tip, Spiekbrief, maatje, de uitleg), `vraag_gewoon.GewoneVraag`
+  de vraag met een gewoon antwoordvak en `vraag_object.ObjectVraag` de invoer-objecten. De Speurneus staat in
+  `speurneus.py`, Schatten en controleren in `schatten.py` (elk met een eigen `INVOER`, samengevoegd in
+  `werkwijze.INVOER`); `vraagstuk.py` houdt Oplossen. De vaste waarden van de werkwijze (`INVOER`, `HINTS`,
   `GEEN_TWEEDE_KANS`, het klad, `LOF` …) staan in `terminal/werkwijze.py`. Elk menu, Herhalen en Gemengd oefenen
   maken gewoon een `Oefenaar`; Eenheden omzetten een `schermen/eenheden.MatenOefenaar` (een Oefenaar).
   De oude schermen (zonder vakken) zijn weg sinds 0.39.1; `Instellingen.nieuwe_schermen` (0.37) blijft in de JSON

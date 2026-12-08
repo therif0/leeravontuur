@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "kern",
  "lines": 546,
- "source_sha256": "4741a97743dd332ee3f4d7fc3e31c6244a7884c39c646e122e7b481a4e48b304",
+ "source_sha256": "a26ecca796b3ca8fd8c944cc24748588864cb0ddb35e7cf30520744aeac3ec2f",
  "purpose": "Converting units with the units table (length, mass, capacity, area, volume): the table as data, questions, checking, explanations, thinking errors, the cheat sheet, and the 'Maten' adapter that lets the exercise run in the normal practice screen.",
  "details": "The table consists of cells (each holds one digit, with a power of ten); length, mass and capacity have one cell per unit, area two (x100 per unit) and volume three (x1000 per unit). Some units are another name for a cell (1 ha = 1 hm2, 1 l = 1 dm3, 1 ml = 1 cm3). The registered skill is OMZETTEN (wiskunde.eenheden.omzetten). It is pure logic: an Omzetting dataclass holds one conversion (kind, from, to, number) with its steps and answer; maak_vraag draws one within the leerlijn's limits (loosening them after 3000 tries), and the table functions compute which cells must be filled. Unlike the other topics it is not an Onderwerp subclass; the Maten class at the end wraps it with the same method names so the Oefenaar, repetition and mixed series treat it like one (since 0.27.0, an Omzetting becomes a Vraag with input kind 'eenheid' or 'tabel', drawn by terminal/tabel.py). Note: maak_vraag uses the global random module, not an injected generator, and the module also registers its thinking-error codes in the shared DENKFOUTEN at import time.",
  "module_docstring": "Eenheden omzetten met de eenhedentabel: lengte, massa, inhoud, oppervlakte en volume.",
@@ -12,7 +12,7 @@
   {"module": "random", "names": [], "alias": null, "line": 11, "resolves_to": [], "internal": false},
   {
    "module": "dataclasses",
-   "names": ["dataclass", "field"],
+   "names": ["dataclass"],
    "alias": null,
    "line": 12,
    "resolves_to": [],
@@ -75,6 +75,7 @@
   "tests/test_eenheden.py",
   "tests/test_gemengd.py",
   "tests/test_herhaling.py",
+  "tests/test_nieuwe_schermen.py",
   "tests/test_rapporten.py",
   "tests/test_reeks.py",
   "tests/test_vakken.py"
@@ -255,7 +256,8 @@
     {"caller": "tests/test_eenheden.py::omz", "lines": [10]},
     {"caller": "tests/test_eenheden.py::omz_in", "lines": [102]},
     {"caller": "tests/test_herhaling.py::TestSchermen.test_herhalen_en_verder", "lines": [115]},
-    {"caller": "tests/test_herhaling.py::TestSelectie.test_onderwerp_van_sleutel", "lines": [90]}
+    {"caller": "tests/test_herhaling.py::TestSelectie.test_onderwerp_van_sleutel", "lines": [90]},
+    {"caller": "tests/test_nieuwe_schermen.py::TestHerhalenEnGemengd.herhalen", "lines": [93]}
    ],
    "methods": [
     {
@@ -354,9 +356,9 @@
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/reeks.py::<module>", "lines": [86]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.speel_vorm", "lines": [52, 54, 56]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [139]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [143]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.speel_vorm", "lines": [53, 55, 57]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [144]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [148]},
     {"caller": "tests/test_vakken.py::vragen", "lines": [27]}
    ],
    "methods": [
@@ -382,10 +384,10 @@
       {"caller": "leeravontuur/kern/reeks.py::<module>", "lines": [86]},
       {
        "caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.speel_vorm",
-       "lines": [52, 54, 56]
+       "lines": [53, 55, 57]
       },
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [139]},
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [143]},
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [144]},
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [148]},
       {"caller": "tests/test_vakken.py::vragen", "lines": [27]}
      ]
     },
@@ -797,8 +799,8 @@
    "called_by": [
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::kop_tekst", "lines": [377]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::tabel_tekst", "lines": [391]},
-    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken", "lines": [174]},
-    {"caller": "leeravontuur/terminal/tabel.py::teken_tabel", "lines": [318]}
+    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken", "lines": [190]},
+    {"caller": "leeravontuur/terminal/tabel.py::teken_tabel", "lines": [330]}
    ]
   },
   {
@@ -821,7 +823,7 @@
    "called_by": [
     {"caller": "docs/tools/scenarios.py::vul_tabel", "lines": [188]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::alias_kop", "lines": [110]},
-    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.__init__", "lines": [145]},
+    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.__init__", "lines": [161]},
     {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_tabel_met_meer_vakjes", "lines": [124]}
    ]
   },
@@ -843,7 +845,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken", "lines": [211, 214, 242]},
+    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken", "lines": [228, 231, 255]},
     {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_tabel_met_meer_vakjes", "lines": [124]}
    ]
   },
@@ -865,7 +867,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::kop_tekst", "lines": [378]},
-    {"caller": "leeravontuur/terminal/tabel.py::teken_tabel", "lines": [322]}
+    {"caller": "leeravontuur/terminal/tabel.py::teken_tabel", "lines": [334]}
    ]
   },
   {
@@ -888,7 +890,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::kop_tekst", "lines": [382]},
-    {"caller": "leeravontuur/terminal/tabel.py::teken_tabel", "lines": [332]}
+    {"caller": "leeravontuur/terminal/tabel.py::teken_tabel", "lines": [344]}
    ]
   },
   {
@@ -961,7 +963,7 @@
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::controleer_tabel", "lines": [163]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::spiekbrief", "lines": [428, 430]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::tabel_uitleg", "lines": [224]},
-    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken", "lines": [196]},
+    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken", "lines": [212]},
     {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_tabel_met_meer_vakjes", "lines": [119]},
     {"caller": "tests/test_eenheden.py::TestTabel.test_verwachte_cijfers", "lines": [34, 35, 36]}
    ]
@@ -986,8 +988,8 @@
    "external_calls": ["zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken_voor_maat", "lines": [162]},
-    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.toets", "lines": [281]},
+    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken_voor_maat", "lines": [178]},
+    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.toets", "lines": [293]},
     {"caller": "tests/test_eenheden.py::TestTabel.test_controleer_tabel", "lines": [40, 41, 42]}
    ]
   },
@@ -1009,7 +1011,7 @@
    "external_calls": ["enumerate", "max", "min", "range", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken", "lines": [210]},
+    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken", "lines": [227]},
     {"caller": "tests/test_eenheden.py::TestTabel.test_aflezen", "lines": [45, 46, 47, 48, 49]}
    ]
   },
@@ -1056,9 +1058,9 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.uitleg", "lines": [526]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [132]},
-    {"caller": "leeravontuur/terminal/tabel.py::EenheidInvoer.teken", "lines": [92, 103, 107, 109]},
-    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken", "lines": [245]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [133]},
+    {"caller": "leeravontuur/terminal/tabel.py::EenheidInvoer.teken", "lines": [108, 121, 125, 127]},
+    {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken", "lines": [257]},
     {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_soorten_per_leerjaar", "lines": [147]},
     {"caller": "tests/test_eenheden.py::TestVragenMaken.test_per_leerjaar", "lines": [78]}
    ]
@@ -1111,8 +1113,8 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.uitleg_tabel", "lines": [530]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [133]},
-    {"caller": "leeravontuur/terminal/tabel.py::EenheidInvoer.teken", "lines": [103, 109]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [134]},
+    {"caller": "leeravontuur/terminal/tabel.py::EenheidInvoer.teken", "lines": [121, 127]},
     {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_soorten_per_leerjaar", "lines": [148]},
     {"caller": "tests/test_eenheden.py::TestVragenMaken.test_per_leerjaar", "lines": [79]}
    ]
@@ -1139,8 +1141,8 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.diagnose", "lines": [518]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [129]},
-    {"caller": "leeravontuur/terminal/tabel.py::EenheidInvoer.teken", "lines": [106]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [130]},
+    {"caller": "leeravontuur/terminal/tabel.py::EenheidInvoer.teken", "lines": [124]},
     {"caller": "tests/test_eenheden.py::TestDiagnose.test_denkfouten", "lines": [55, 56, 57, 58, 59, 60, 61]},
     {
      "caller": "tests/test_eenheden.py::TestMeerEenheden.test_diagnose_een_vakje_per_eenheid",
@@ -1258,7 +1260,7 @@
    "called_by": [
     {"caller": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [159]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak", "lines": [484]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.keuze", "lines": [61]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.keuze", "lines": [62]},
     {
      "caller": "tests/test_eenheden.py::TestMeerEenheden.test_soorten_per_leerjaar",
      "lines": [134, 135, 136, 137, 139]
@@ -1378,7 +1380,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::tabel_tekst", "lines": [397]},
-    {"caller": "leeravontuur/terminal/tabel.py::teken_tabel", "lines": [353]}
+    {"caller": "leeravontuur/terminal/tabel.py::teken_tabel", "lines": [365]}
    ]
   },
   {
@@ -1514,9 +1516,9 @@
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp", "lines": [502]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.uitleg", "lines": [526]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.uitleg_tabel", "lines": [530]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [123]},
-    {"caller": "leeravontuur/terminal/tabel.py::_Maat.__init__", "lines": [32]},
-    {"caller": "tests/test_gemengd.py::TestDeReeks.test_fouten_opnieuw_ook_met_maten", "lines": [112]}
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [124]},
+    {"caller": "leeravontuur/terminal/tabel.py::_Maat.__init__", "lines": [36]},
+    {"caller": "tests/test_gemengd.py::TestDeReeks.test_fouten_opnieuw_ook_met_maten", "lines": [113]}
    ]
   }
  ]

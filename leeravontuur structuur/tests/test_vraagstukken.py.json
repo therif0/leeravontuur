@@ -3,8 +3,8 @@
  "path": "tests/test_vraagstukken.py",
  "kind": "test",
  "layer": "tests",
- "lines": 501,
- "source_sha256": "61a4e9ac7c3da90568afb101cefa4299799bf2081d802c4209be0562fdeb1170",
+ "lines": 602,
+ "source_sha256": "5b6ffefa31b364afb69a28b67abb7253bc9a4378e8f3fb536adffbee62f7c936",
  "purpose": "Tests word problems: the story machine, the wrong paths, the klad, the four-step object, the Speurneus and the estimating questions.",
  "details": "Covers kern/wiskunde/vraagstukken (O = the VRAAGSTUKKEN topic, VS module helpers), kern/verhaal and terminal/vraagstuk objects (VraagstukInvoer, SpeurInvoer, KeuzeInvoer) without a screen: keys in, state out. `maak` builds a problem for a year, structure, variant and seed; `r` formats a number with a comma.",
  "module_docstring": "Vraagstukken: de verhaalmachine, de foute paden, het klad en het scherm met de 4 stappen.",
@@ -47,26 +47,26 @@
    "internal": true
   },
   {
-   "module": "leeravontuur.terminal.vraagstuk",
-   "names": ["KeuzeInvoer", "SpeurInvoer", "VraagstukInvoer"],
+   "module": "leeravontuur.terminal.schatten",
+   "names": ["KeuzeInvoer"],
    "alias": null,
    "line": 13,
-   "resolves_to": ["leeravontuur/terminal/vraagstuk.py"],
+   "resolves_to": ["leeravontuur/terminal/schatten.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.speurneus",
+   "names": ["SpeurInvoer"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/terminal/speurneus.py"],
    "internal": true
   },
   {
    "module": "leeravontuur.terminal.vraagstuk",
-   "names": ["KOP"],
+   "names": ["VraagstukInvoer"],
    "alias": null,
-   "line": 55,
-   "resolves_to": ["leeravontuur/terminal/vraagstuk.py"],
-   "internal": true
-  },
-  {
-   "module": "leeravontuur.terminal.vraagstuk",
-   "names": ["KOP"],
-   "alias": null,
-   "line": 299,
+   "line": 15,
    "resolves_to": ["leeravontuur/terminal/vraagstuk.py"],
    "internal": true
   },
@@ -74,7 +74,7 @@
    "module": "leeravontuur.terminal.nepscherm",
    "names": ["NepScherm"],
    "alias": null,
-   "line": 404,
+   "line": 405,
    "resolves_to": ["leeravontuur/terminal/nepscherm.py"],
    "internal": true
   },
@@ -82,7 +82,7 @@
    "module": "leeravontuur.terminal.scherm",
    "names": ["Scherm"],
    "alias": null,
-   "line": 405,
+   "line": 406,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   },
@@ -90,15 +90,23 @@
    "module": "leeravontuur.kern.instellingen",
    "names": ["Instellingen"],
    "alias": null,
-   "line": 406,
+   "line": 407,
    "resolves_to": ["leeravontuur/kern/instellingen.py"],
    "internal": true
+  },
+  {
+   "module": "types",
+   "names": ["SimpleNamespace"],
+   "alias": null,
+   "line": 484,
+   "resolves_to": [],
+   "internal": false
   },
   {
    "module": "leeravontuur.kern.klad",
    "names": ["lees_regel"],
    "alias": null,
-   "line": 449,
+   "line": 550,
    "resolves_to": ["leeravontuur/kern/klad.py"],
    "internal": true
   }
@@ -108,21 +116,22 @@
   {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
  ],
  "constants": [
-  {"name": "O", "line": 15, "value_type": "Attribute", "value_preview": "VS.VRAAGSTUKKEN", "explanation": ""},
+  {"name": "O", "line": 17, "value_type": "Attribute", "value_preview": "VS.VRAAGSTUKKEN", "explanation": ""},
   {
    "name": "JAREN",
-   "line": 16,
+   "line": 18,
    "value_type": "List",
    "value_preview": "['3', '4', '5', '6', 'm1']",
    "explanation": ""
-  }
+  },
+  {"name": "INSPRING", "line": 19, "value_type": "Constant", "value_preview": "15", "explanation": ""}
  ],
  "registries": [],
  "classes": [
   {
    "name": "TestVerhaalmachine",
    "qualname": "TestVerhaalmachine",
-   "lines": [27, 101],
+   "lines": [30, 103],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -134,7 +143,7 @@
      "name": "test_elke_structuur_in_elk_leerjaar",
      "qualname": "TestVerhaalmachine.test_elke_structuur_in_elk_leerjaar",
      "kind": "method",
-     "lines": [28, 52],
+     "lines": [31, 55],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -143,16 +152,16 @@
      "docstring": "",
      "explanation": "Every structure of every year builds a consistent problem (answer, steps, givens).",
      "calls": [
-      {"target": "leeravontuur/kern/verhaal.py::regels", "lines": [40]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [50]},
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [34]}
+      {"target": "leeravontuur/kern/verhaal.py::regels", "lines": [43]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [53]},
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [37]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [51], "candidates": [], "candidates_count": 37},
-      {"expr": "O.lees_vraag", "lines": [52], "candidates": [], "candidates_count": 11},
+      {"expr": "O.diagnose", "lines": [54], "candidates": [], "candidates_count": 37},
+      {"expr": "O.lees_vraag", "lines": [55], "candidates": [], "candidates_count": 11},
       {
        "expr": "O.nakijken",
-       "lines": [52],
+       "lines": [55],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
         "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
@@ -164,7 +173,7 @@
       },
       {
        "expr": "O.parameters",
-       "lines": [30],
+       "lines": [33],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       }
@@ -190,7 +199,7 @@
      "name": "test_antwoordzin_en_oplossing_passen_in_80_kolommen",
      "qualname": "TestVerhaalmachine.test_antwoordzin_en_oplossing_passen_in_80_kolommen",
      "kind": "method",
-     "lines": [54, 64],
+     "lines": [57, 66],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -199,12 +208,12 @@
      "docstring": "",
      "explanation": "The answer sentence and solution lines fit in 80 columns.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [59]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [61]}
      ],
      "unresolved_calls": [
       {
        "expr": "O.parameters",
-       "lines": [57],
+       "lines": [59],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       }
@@ -217,7 +226,7 @@
      "name": "test_veel_verschillende_verhalen",
      "qualname": "TestVerhaalmachine.test_veel_verschillende_verhalen",
      "kind": "method",
-     "lines": [66, 72],
+     "lines": [68, 74],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -227,10 +236,10 @@
      "explanation": "Many different stories come out of 500 draws.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "O.maak_met", "lines": [69, 71], "candidates": [], "candidates_count": 39},
+      {"expr": "O.maak_met", "lines": [71, 73], "candidates": [], "candidates_count": 39},
       {
        "expr": "O.parameters",
-       "lines": [67],
+       "lines": [69],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       }
@@ -243,7 +252,7 @@
      "name": "test_herhaling_houdt_de_structuur_en_wisselt_de_wereld",
      "qualname": "TestVerhaalmachine.test_herhaling_houdt_de_structuur_en_wisselt_de_wereld",
      "kind": "method",
-     "lines": [74, 83],
+     "lines": [76, 85],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -252,12 +261,12 @@
      "docstring": "",
      "explanation": "Repeating keeps the structure but changes the story world.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [75]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [77]}
      ],
      "unresolved_calls": [
       {
        "expr": "O.herhaal_data",
-       "lines": [78],
+       "lines": [80],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data"
@@ -266,14 +275,14 @@
       },
       {
        "expr": "O.maak_herhaling",
-       "lines": [78],
+       "lines": [80],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling"
        ],
        "candidates_count": 2
       },
-      {"expr": "O.onderwerp_van_sleutel", "lines": [82, 83], "candidates": [], "candidates_count": 25}
+      {"expr": "O.onderwerp_van_sleutel", "lines": [84, 85], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual", ".assertGreater", ".assertIsNone", "len", "range", "set"],
      "dynamic": [],
@@ -283,7 +292,7 @@
      "name": "test_meervoud_en_hoofdletters",
      "qualname": "TestVerhaalmachine.test_meervoud_en_hoofdletters",
      "kind": "method",
-     "lines": [85, 95],
+     "lines": [87, 97],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -292,10 +301,10 @@
      "docstring": "",
      "explanation": "Plurals and capital letters are right in generated sentences.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Gegeven", "lines": [87]},
-      {"target": "leeravontuur/kern/verhaal.py::vul", "lines": [93]},
-      {"target": "leeravontuur/kern/verhaal.py::vul_tekst", "lines": [89, 91, 92]},
-      {"target": "leeravontuur/kern/verhaal.py::woord", "lines": [86]}
+      {"target": "leeravontuur/kern/modellen.py::Gegeven", "lines": [89]},
+      {"target": "leeravontuur/kern/verhaal.py::vul", "lines": [95]},
+      {"target": "leeravontuur/kern/verhaal.py::vul_tekst", "lines": [91, 93, 94]},
+      {"target": "leeravontuur/kern/verhaal.py::woord", "lines": [88]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertTrue", "decimal.Decimal"],
@@ -306,7 +315,7 @@
      "name": "test_omtrek_is_nooit_gelijk_aan_de_oppervlakte",
      "qualname": "TestVerhaalmachine.test_omtrek_is_nooit_gelijk_aan_de_oppervlakte",
      "kind": "method",
-     "lines": [97, 101],
+     "lines": [99, 103],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -315,7 +324,7 @@
      "docstring": "",
      "explanation": "For rectangles the perimeter never equals the area (so a mix-up is detectable).",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [99]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [101]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertNotEqual", "range"],
@@ -327,7 +336,7 @@
   {
    "name": "TestFoutePaden",
    "qualname": "TestFoutePaden",
-   "lines": [104, 175],
+   "lines": [106, 177],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -339,7 +348,7 @@
      "name": "test_wisselgeld",
      "qualname": "TestFoutePaden.test_wisselgeld",
      "kind": "method",
-     "lines": [105, 113],
+     "lines": [107, 115],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -348,10 +357,10 @@
      "docstring": "",
      "explanation": "Typical mistakes in change problems are diagnosed.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [106]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [108]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [109, 110, 111, 112, 113], "candidates": [], "candidates_count": 37}
+      {"expr": "O.diagnose", "lines": [111, 112, 113, 114, 115], "candidates": [], "candidates_count": 37}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -361,7 +370,7 @@
      "name": "test_per_kg_omzetten_vergeten",
      "qualname": "TestFoutePaden.test_per_kg_omzetten_vergeten",
      "kind": "method",
-     "lines": [115, 120],
+     "lines": [117, 122],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -370,10 +379,10 @@
      "docstring": "",
      "explanation": "Forgetting the unit conversion is recognised.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [116]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [118]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [118], "candidates": [], "candidates_count": 37}
+      {"expr": "O.diagnose", "lines": [120], "candidates": [], "candidates_count": 37}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -383,7 +392,7 @@
      "name": "test_minder_is_hier_optellen",
      "qualname": "TestFoutePaden.test_minder_is_hier_optellen",
      "kind": "method",
-     "lines": [122, 125],
+     "lines": [124, 127],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -392,10 +401,10 @@
      "docstring": "",
      "explanation": "The 'minder dan' trap (adding) is recognised.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [123]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [125]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [125], "candidates": [], "candidates_count": 37}
+      {"expr": "O.diagnose", "lines": [127], "candidates": [], "candidates_count": 37}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -405,7 +414,7 @@
      "name": "test_rest_en_naar_boven",
      "qualname": "TestFoutePaden.test_rest_en_naar_boven",
      "kind": "method",
-     "lines": [127, 131],
+     "lines": [129, 133],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -414,10 +423,10 @@
      "docstring": "",
      "explanation": "Forgetting to round up or taking the quotient is recognised.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [128, 130]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [130, 132]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [129, 131], "candidates": [], "candidates_count": 37}
+      {"expr": "O.diagnose", "lines": [131, 133], "candidates": [], "candidates_count": 37}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -427,7 +436,7 @@
      "name": "test_korting_procent_als_euro",
      "qualname": "TestFoutePaden.test_korting_procent_als_euro",
      "kind": "method",
-     "lines": [133, 140],
+     "lines": [135, 142],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -436,10 +445,10 @@
      "docstring": "",
      "explanation": "Giving the percentage as euros is recognised.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [135]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [137]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [138], "candidates": [], "candidates_count": 37}
+      {"expr": "O.diagnose", "lines": [140], "candidates": [], "candidates_count": 37}
      ],
      "external_calls": [".assertEqual", ".fail", "range"],
      "dynamic": [],
@@ -449,7 +458,7 @@
      "name": "test_overbodig_gegeven",
      "qualname": "TestFoutePaden.test_overbodig_gegeven",
      "kind": "method",
-     "lines": [142, 151],
+     "lines": [144, 153],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -458,10 +467,10 @@
      "docstring": "",
      "explanation": "An unneeded given appears with some probability.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [144]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [146]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [149], "candidates": [], "candidates_count": 37}
+      {"expr": "O.diagnose", "lines": [151], "candidates": [], "candidates_count": 37}
      ],
      "external_calls": [".assertEqual", ".fail", "range"],
      "dynamic": [],
@@ -471,7 +480,7 @@
      "name": "test_nieuwe_structuren",
      "qualname": "TestFoutePaden.test_nieuwe_structuren",
      "kind": "method",
-     "lines": [153, 168],
+     "lines": [155, 170],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -480,12 +489,12 @@
      "docstring": "",
      "explanation": "New structures (tiles, perimeter, ...) have their wrong paths.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [154, 157, 160, 162, 164, 167]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [156, 159, 162, 164, 166, 169]}
      ],
      "unresolved_calls": [
       {
        "expr": "O.diagnose",
-       "lines": [156, 159, 161, 163, 166, 168],
+       "lines": [158, 161, 163, 165, 168, 170],
        "candidates": [],
        "candidates_count": 37
       }
@@ -498,7 +507,7 @@
      "name": "test_codes_hebben_een_omschrijving",
      "qualname": "TestFoutePaden.test_codes_hebben_een_omschrijving",
      "kind": "method",
-     "lines": [170, 175],
+     "lines": [172, 177],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -507,12 +516,12 @@
      "docstring": "",
      "explanation": "Every thinking-error code has a description.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [173]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [175]}
      ],
      "unresolved_calls": [
       {
        "expr": "O.parameters",
-       "lines": [172],
+       "lines": [174],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       }
@@ -526,15 +535,15 @@
   {
    "name": "TestKlad",
    "qualname": "TestKlad",
-   "lines": [178, 226],
+   "lines": [180, 228],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
    "explanation": "Klad analysis.",
    "attributes": [
-    {"name": "v", "line": 180, "scope": "instance", "value_preview": null},
-    {"name": "m", "line": 181, "scope": "instance", "value_preview": null},
-    {"name": "st", "line": 184, "scope": "instance", "value_preview": null}
+    {"name": "v", "line": 182, "scope": "instance", "value_preview": null},
+    {"name": "m", "line": 183, "scope": "instance", "value_preview": null},
+    {"name": "st", "line": 186, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -542,7 +551,7 @@
      "name": "setUp",
      "qualname": "TestKlad.setUp",
      "kind": "method",
-     "lines": [179, 184],
+     "lines": [181, 186],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -551,7 +560,7 @@
      "docstring": "",
      "explanation": "Builds a per-kg change problem and its givens and steps.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [180]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [182]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -562,7 +571,7 @@
      "name": "test_juist_klad",
      "qualname": "TestKlad.test_juist_klad",
      "kind": "method",
-     "lines": [186, 192],
+     "lines": [188, 194],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -571,8 +580,8 @@
      "docstring": "",
      "explanation": "A right klad is judged right and complete.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [187]},
-      {"target": "tests/test_vraagstukken.py::r", "lines": [187, 188, 189]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [189]},
+      {"target": "tests/test_vraagstukken.py::r", "lines": [189, 190, 191]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIsNone", ".assertTrue"],
@@ -583,7 +592,7 @@
      "name": "test_denkfout_in_het_klad",
      "qualname": "TestKlad.test_denkfout_in_het_klad",
      "kind": "method",
-     "lines": [194, 198],
+     "lines": [196, 200],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -592,8 +601,8 @@
      "docstring": "",
      "explanation": "A thinking error in a klad line is recognised.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [195, 197]},
-      {"target": "tests/test_vraagstukken.py::r", "lines": [195, 197]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [197, 199]},
+      {"target": "tests/test_vraagstukken.py::r", "lines": [197, 199]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -604,7 +613,7 @@
      "name": "test_rekenfout_in_het_klad",
      "qualname": "TestKlad.test_rekenfout_in_het_klad",
      "kind": "method",
-     "lines": [200, 205],
+     "lines": [202, 207],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -613,8 +622,8 @@
      "docstring": "",
      "explanation": "A calculation slip is reported as a slip, not a thinking error.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [201]},
-      {"target": "tests/test_vraagstukken.py::r", "lines": [201, 202]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [203]},
+      {"target": "tests/test_vraagstukken.py::r", "lines": [203, 204]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn"],
@@ -625,7 +634,7 @@
      "name": "test_de_juiste_oplossing_is_nooit_een_verzonnen_getal",
      "qualname": "TestKlad.test_de_juiste_oplossing_is_nooit_een_verzonnen_getal",
      "kind": "method",
-     "lines": [207, 219],
+     "lines": [209, 221],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -634,13 +643,13 @@
      "docstring": "De herkomstregel: de oplossing van elke structuur in elk leerjaar geeft geen vals alarm.",
      "explanation": "The model solution never uses a number that is not in the story or a result (no false alarm).",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [215, 218]},
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [212]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [217, 220]},
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [214]}
      ],
      "unresolved_calls": [
       {
        "expr": "O.parameters",
-       "lines": [210],
+       "lines": [212],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       }
@@ -653,7 +662,7 @@
      "name": "test_een_andere_juiste_weg_is_geen_fout",
      "qualname": "TestKlad.test_een_andere_juiste_weg_is_geen_fout",
      "kind": "method",
-     "lines": [221, 226],
+     "lines": [223, 228],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -662,8 +671,8 @@
      "docstring": "",
      "explanation": "Another valid way of solving is not marked wrong.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [224]},
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [222]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [226]},
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [224]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIsNone", ".assertTrue"],
@@ -675,7 +684,7 @@
   {
    "name": "TestWatOverblijft",
    "qualname": "TestWatOverblijft",
-   "lines": [229, 310],
+   "lines": [231, 311],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "samen/rest: een totaal min twee delen (het appelvraagstuk: 4620 appels, 2320 rood, 1680 groen, hoeveel rot?).",
@@ -687,7 +696,7 @@
      "name": "test_de_juiste_wegen",
      "qualname": "TestWatOverblijft.test_de_juiste_wegen",
      "kind": "method",
-     "lines": [232, 244],
+     "lines": [234, 246],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -696,8 +705,8 @@
      "docstring": "",
      "explanation": "Right ways for 'total minus two parts' problems.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [242]},
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [234]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [244]},
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [236]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIsNone", ".assertTrue", ".subTest", "range"],
@@ -708,7 +717,7 @@
      "name": "test_de_twee_delen_van_elkaar_aftrekken",
      "qualname": "TestWatOverblijft.test_de_twee_delen_van_elkaar_aftrekken",
      "kind": "method",
-     "lines": [246, 254],
+     "lines": [248, 256],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -717,8 +726,8 @@
      "docstring": "",
      "explanation": "Subtracting the two parts from each other is a diagnosed mistake.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [252]},
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [248]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [254]},
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [250]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertGreater", ".assertIn", ".subTest", "range"],
@@ -729,7 +738,7 @@
      "name": "test_een_deel_vergeten",
      "qualname": "TestWatOverblijft.test_een_deel_vergeten",
      "kind": "method",
-     "lines": [256, 260],
+     "lines": [258, 262],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -738,10 +747,10 @@
      "docstring": "",
      "explanation": "Forgetting one part is diagnosed.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [257]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [259]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [259, 260], "candidates": [], "candidates_count": 37}
+      {"expr": "O.diagnose", "lines": [261, 262], "candidates": [], "candidates_count": 37}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -751,7 +760,7 @@
      "name": "test_waar_komt_dit_getal_vandaan",
      "qualname": "TestWatOverblijft.test_waar_komt_dit_getal_vandaan",
      "kind": "method",
-     "lines": [262, 281],
+     "lines": [264, 283],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -760,8 +769,8 @@
      "docstring": "Het klad van de zoon: een juist antwoord, maar via een verzonnen getal (de 20).",
      "explanation": "A correct answer via a made-up number (the child's '20') is flagged in the klad.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [271, 274, 279]},
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [264]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [273, 276, 281]},
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [266]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertFalse", ".assertIn"],
@@ -772,7 +781,7 @@
      "name": "test_splitsen_is_geen_verzonnen_getal",
      "qualname": "TestWatOverblijft.test_splitsen_is_geen_verzonnen_getal",
      "kind": "method",
-     "lines": [283, 296],
+     "lines": [285, 298],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -781,8 +790,8 @@
      "docstring": "",
      "explanation": "Splitting a number is not a made-up number.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [294]},
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [284]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [296]},
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [286]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIsNone", ".assertTrue", ".subTest", "next", "range"],
@@ -793,7 +802,7 @@
      "name": "test_de_antwoordzin_past",
      "qualname": "TestWatOverblijft.test_de_antwoordzin_past",
      "kind": "method",
-     "lines": [298, 303],
+     "lines": [300, 304],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -802,7 +811,7 @@
      "docstring": "",
      "explanation": "The answer sentence fits in all years.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [302]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [303]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertLessEqual", "len", "range"],
@@ -813,7 +822,7 @@
      "name": "test_alleen_met_een_derde_moment",
      "qualname": "TestWatOverblijft.test_alleen_met_een_derde_moment",
      "kind": "method",
-     "lines": [305, 310],
+     "lines": [306, 311],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -822,7 +831,7 @@
      "docstring": "",
      "explanation": "Only worlds with a third item are used for 'what is left'.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [309]}
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [310]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertGreaterEqual", ".assertTrue", "any", "len", "range"],
@@ -834,7 +843,7 @@
   {
    "name": "TestPunten",
    "qualname": "TestPunten",
-   "lines": [313, 322],
+   "lines": [314, 323],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -846,7 +855,7 @@
      "name": "test_punten_voor_een_vraagstuk",
      "qualname": "TestPunten.test_punten_voor_een_vraagstuk",
      "kind": "method",
-     "lines": [314, 322],
+     "lines": [315, 323],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -855,10 +864,10 @@
      "docstring": "",
      "explanation": "Points for a word problem depend on tips, a first mistake and a good klad.",
      "calls": [
-      {"target": "leeravontuur/kern/punten.py::voor_antwoord", "lines": [316, 322]}
+      {"target": "leeravontuur/kern/punten.py::voor_antwoord", "lines": [317, 323]}
      ],
      "unresolved_calls": [
-      {"expr": "p", "lines": [317, 318, 319, 320, 321], "candidates": [], "candidates_count": 0}
+      {"expr": "p", "lines": [318, 319, 320, 321, 322], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -869,14 +878,14 @@
   {
    "name": "TestInvoer",
    "qualname": "TestInvoer",
-   "lines": [325, 423],
+   "lines": [326, 424],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "Het invoer-object zonder scherm: toetsen in, toestand eruit.",
    "explanation": "The four-step object.",
    "attributes": [
-    {"name": "v", "line": 329, "scope": "instance", "value_preview": null},
-    {"name": "obj", "line": 330, "scope": "instance", "value_preview": null}
+    {"name": "v", "line": 330, "scope": "instance", "value_preview": null},
+    {"name": "obj", "line": 331, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -884,7 +893,7 @@
      "name": "setUp",
      "qualname": "TestInvoer.setUp",
      "kind": "method",
-     "lines": [328, 330],
+     "lines": [329, 331],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -893,8 +902,8 @@
      "docstring": "",
      "explanation": "Builds a problem and its input object.",
      "calls": [
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.__init__", "lines": [330]},
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [329]}
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.__init__", "lines": [331]},
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [330]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -905,7 +914,7 @@
      "name": "typ",
      "qualname": "TestInvoer.typ",
      "kind": "method",
-     "lines": [332, 336],
+     "lines": [333, 337],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
@@ -916,23 +925,23 @@
      "explanation": "Types text into the object key by key.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [335], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [336], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": ["ord"],
      "dynamic": [],
      "called_by": [
       {
        "caller": "tests/test_vraagstukken.py::TestInvoer.test_fout_geeft_een_tweede_kans_met_klad",
-       "lines": [347, 355, 356, 357]
+       "lines": [348, 356, 357, 358]
       },
-      {"caller": "tests/test_vraagstukken.py::TestInvoer.test_meteen_juist_antwoorden", "lines": [340]},
+      {"caller": "tests/test_vraagstukken.py::TestInvoer.test_meteen_juist_antwoorden", "lines": [341]},
       {
        "caller": "tests/test_vraagstukken.py::TestInvoer.test_tab_uit_het_klad_houdt_de_regel",
-       "lines": [419]
+       "lines": [420]
       },
       {
        "caller": "tests/test_vraagstukken.py::TestInvoer.test_tweede_keer_fout_is_definitief",
-       "lines": [364, 368]
+       "lines": [365, 369]
       }
      ]
     },
@@ -940,7 +949,7 @@
      "name": "test_meteen_juist_antwoorden",
      "qualname": "TestInvoer.test_meteen_juist_antwoorden",
      "kind": "method",
-     "lines": [338, 343],
+     "lines": [339, 344],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -949,11 +958,11 @@
      "docstring": "",
      "explanation": "Answering right at once is accepted.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::TestInvoer.typ", "lines": [340]},
-      {"target": "tests/test_vraagstukken.py::r", "lines": [340]}
+      {"target": "tests/test_vraagstukken.py::TestInvoer.typ", "lines": [341]},
+      {"target": "tests/test_vraagstukken.py::r", "lines": [341]}
      ],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [339], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [340], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertEqual", ".assertIsNone", "ord"],
      "dynamic": [],
@@ -963,7 +972,7 @@
      "name": "test_fout_geeft_een_tweede_kans_met_klad",
      "qualname": "TestInvoer.test_fout_geeft_een_tweede_kans_met_klad",
      "kind": "method",
-     "lines": [345, 360],
+     "lines": [346, 361],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -972,11 +981,11 @@
      "docstring": "",
      "explanation": "A wrong immediate answer gives one hint and asks for a klad.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::TestInvoer.typ", "lines": [347, 355, 356, 357]},
-      {"target": "tests/test_vraagstukken.py::r", "lines": [347, 355, 356, 357, 360]}
+      {"target": "tests/test_vraagstukken.py::TestInvoer.typ", "lines": [348, 356, 357, 358]},
+      {"target": "tests/test_vraagstukken.py::r", "lines": [348, 356, 357, 358, 361]}
      ],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [346, 351, 352], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [347, 352, 353], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertEqual", ".assertIn", ".assertIsNone", ".assertTrue", "ord"],
      "dynamic": [],
@@ -986,7 +995,7 @@
      "name": "test_tweede_keer_fout_is_definitief",
      "qualname": "TestInvoer.test_tweede_keer_fout_is_definitief",
      "kind": "method",
-     "lines": [362, 369],
+     "lines": [363, 370],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -995,10 +1004,10 @@
      "docstring": "",
      "explanation": "A second wrong answer is final.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::TestInvoer.typ", "lines": [364, 368]}
+      {"target": "tests/test_vraagstukken.py::TestInvoer.typ", "lines": [365, 369]}
      ],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [363, 365, 366, 367], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [364, 366, 367, 368], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertEqual", "ord"],
      "dynamic": [],
@@ -1008,7 +1017,7 @@
      "name": "test_tips_en_aanduiden",
      "qualname": "TestInvoer.test_tips_en_aanduiden",
      "kind": "method",
-     "lines": [371, 385],
+     "lines": [372, 386],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1018,7 +1027,7 @@
      "explanation": "Presses F1 five times and checks that exactly four tips are counted and the fifth gives 'Meer tips zijn er niet'; then clicks every needed given (('gegeven', id)) and checks they are all marked; presses ↓ and → to the right 'what is asked' option and Space, and checks gevraagd_eerst is True.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [373, 378, 380, 383, 384], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [374, 379, 381, 384, 385], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertEqual", ".assertIn", ".assertTrue", "ord", "range", "set"],
      "dynamic": [],
@@ -1028,7 +1037,7 @@
      "name": "test_tip_verklapt_de_uitkomst_niet",
      "qualname": "TestInvoer.test_tip_verklapt_de_uitkomst_niet",
      "kind": "method",
-     "lines": [387, 390],
+     "lines": [388, 391],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1037,10 +1046,10 @@
      "docstring": "",
      "explanation": "No tip contains the answer.",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::r", "lines": [390]}
+      {"target": "tests/test_vraagstukken.py::r", "lines": [391]}
      ],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [389], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [390], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertNotIn", "range"],
      "dynamic": [],
@@ -1050,7 +1059,7 @@
      "name": "test_een_getal_typen_gaat_naar_het_klad",
      "qualname": "TestInvoer.test_een_getal_typen_gaat_naar_het_klad",
      "kind": "method",
-     "lines": [392, 394],
+     "lines": [393, 395],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1060,7 +1069,7 @@
      "explanation": "Typing a digit goes to the klad.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [393], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [394], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertEqual", "ord"],
      "dynamic": [],
@@ -1070,7 +1079,7 @@
      "name": "test_tijdstip_als_op_een_digitaal_klokje",
      "qualname": "TestInvoer.test_tijdstip_als_op_een_digitaal_klokje",
      "kind": "method",
-     "lines": [396, 415],
+     "lines": [397, 416],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1079,18 +1088,23 @@
      "docstring": "#21: een tijdstip als antwoord staat er als 14:5_ (de : komt vanzelf); een letter kan er niet in.",
      "explanation": "A clock-time answer shows like 14:5_; letters are refused (#21).",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [408, 412]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [407, 411]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [408, 412]},
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.__init__", "lines": [399]},
-      {"target": "tests/test_vraagstukken.py::maak", "lines": [398]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [409, 413]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [408, 412]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [409, 413]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.__init__", "lines": [400]},
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [399]}
      ],
      "unresolved_calls": [
-      {"expr": "obj.teken", "lines": [408, 412], "candidates": [], "candidates_count": 16},
-      {"expr": "obj.toets", "lines": [400, 402, 410, 414], "candidates": [], "candidates_count": 17},
+      {
+       "expr": "obj.teken_controle",
+       "lines": [409, 413],
+       "candidates": ["leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.teken_controle"],
+       "candidates_count": 1
+      },
+      {"expr": "obj.toets", "lines": [401, 403, 411, 415], "candidates": [], "candidates_count": 17},
       {
        "expr": "win.tekst",
-       "lines": [409, 413],
+       "lines": [410, 414],
        "candidates": [
         "leeravontuur/kern/rapporten.py::Periode.tekst",
         "leeravontuur/kern/taal/werkwoorden.py::WwZin.tekst",
@@ -1110,7 +1124,7 @@
      "name": "test_tab_uit_het_klad_houdt_de_regel",
      "qualname": "TestInvoer.test_tab_uit_het_klad_houdt_de_regel",
      "kind": "method",
-     "lines": [417, 423],
+     "lines": [418, 424],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1119,10 +1133,10 @@
      "docstring": "#22: een klad-regel zonder Enter en dan Tab (naar Controle): de regel staat in het klad, nagekeken.",
      "explanation": "Tab from the klad keeps and checks the half-typed line (#22).",
      "calls": [
-      {"target": "tests/test_vraagstukken.py::TestInvoer.typ", "lines": [419]}
+      {"target": "tests/test_vraagstukken.py::TestInvoer.typ", "lines": [420]}
      ],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [420], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [421], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -1131,9 +1145,245 @@
    ]
   },
   {
+   "name": "TestVakken",
+   "qualname": "TestVakken",
+   "lines": [427, 496],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "Fase 5a (de schermen met vakken, vakken = True): Tab = naar het klad en terug naar waar je was, Shift-Tab doet niets, ↑↓ = de vorige of volgende stap (in stap 1 eerst naar Gevraagd); de vraagzin in de rol vraagzin.",
+   "explanation": "Phase 5a keys: Tab to the scratch pad and back, Shift-Tab does nothing, arrows change step.",
+   "attributes": [
+    {"name": "v", "line": 432, "scope": "instance", "value_preview": null},
+    {"name": "obj", "line": 433, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "TestVakken.setUp",
+     "kind": "method",
+     "lines": [431, 434],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes a word problem object in panel mode.",
+     "calls": [
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.__init__", "lines": [433]},
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [432]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "stap",
+     "qualname": "TestVakken.stap",
+     "kind": "method",
+     "lines": [436, 437],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The current step.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_vraagstukken.py::TestVakken.test_pijltjes_naar_een_andere_stap", "lines": [472]},
+      {"caller": "tests/test_vraagstukken.py::TestVakken.test_shift_tab_doet_niets", "lines": [465]},
+      {
+       "caller": "tests/test_vraagstukken.py::TestVakken.test_tab_naar_het_klad_en_terug",
+       "lines": [443, 445, 449]
+      }
+     ]
+    },
+    {
+     "name": "test_tab_naar_het_klad_en_terug",
+     "qualname": "TestVakken.test_tab_naar_het_klad_en_terug",
+     "kind": "method",
+     "lines": [439, 453],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Tab goes to the scratch pad and back.",
+     "calls": [
+      {"target": "tests/test_vraagstukken.py::TestVakken.stap", "lines": [443, 445, 449]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.toets",
+       "lines": [441, 442, 444, 446, 447, 448, 450, 452],
+       "candidates": [],
+       "candidates_count": 17
+      }
+     ],
+     "external_calls": [".assertEqual", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_tab_uit_het_klad_houdt_de_regel",
+     "qualname": "TestVakken.test_tab_uit_het_klad_houdt_de_regel",
+     "kind": "method",
+     "lines": [455, 461],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Leaving the scratch pad keeps the line.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "o.toets", "lines": [457, 459, 460], "candidates": [], "candidates_count": 17}
+     ],
+     "external_calls": [".assertEqual", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_shift_tab_doet_niets",
+     "qualname": "TestVakken.test_shift_tab_doet_niets",
+     "kind": "method",
+     "lines": [463, 465],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Shift-Tab does nothing.",
+     "calls": [
+      {"target": "tests/test_vraagstukken.py::TestVakken.stap", "lines": [465]}
+     ],
+     "unresolved_calls": [
+      {"expr": "self.obj.toets", "lines": [464], "candidates": [], "candidates_count": 17}
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_pijltjes_naar_een_andere_stap",
+     "qualname": "TestVakken.test_pijltjes_naar_een_andere_stap",
+     "kind": "method",
+     "lines": [467, 474],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Arrows move to another step.",
+     "calls": [
+      {"target": "tests/test_vraagstukken.py::TestVakken.stap", "lines": [472]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.toets", "lines": [471], "candidates": [], "candidates_count": 17}
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_zonder_vakken_zoals_vroeger",
+     "qualname": "TestVakken.test_zonder_vakken_zoals_vroeger",
+     "kind": "method",
+     "lines": [476, 481],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Without panel mode the keys behave as before.",
+     "calls": [
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.__init__", "lines": [477]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.toets", "lines": [478, 480], "candidates": [], "candidates_count": 17}
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_vraagzin_in_een_eigen_rol",
+     "qualname": "TestVakken.test_de_vraagzin_in_een_eigen_rol",
+     "kind": "method",
+     "lines": [483, 496],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The question sentence has its own role.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.obj.teken_tekst",
+       "lines": [489, 495],
+       "candidates": ["leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.teken_tekst"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertIn", ".assertNotIn", ".assertTrue", "types.SimpleNamespace"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestExamen",
+   "qualname": "TestExamen",
+   "lines": [499, 512],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "Zonder hulp (een examen, Hulp.EXAMEN). Wat het scherm na het nakijken toont (niets verklappen): de tests test_examen_niets_verklappen in tests/test_oefenscherm.py (Oplossen, Speurneus, Schatten).",
+   "explanation": "Exam (no help): nothing revealed after checking.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_geen_eigen_tweede_kans",
+     "qualname": "TestExamen.test_geen_eigen_tweede_kans",
+     "kind": "method",
+     "lines": [503, 512],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een fout antwoord: met hulp eerst een hulpje (de eigen tweede kans), zonder hulp meteen nagekeken.",
+     "explanation": "With help a wrong answer gets a hint first; without help it is checked at once.",
+     "calls": [
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.__init__", "lines": [507]},
+      {"target": "tests/test_vraagstukken.py::maak", "lines": [505]}
+     ],
+     "unresolved_calls": [
+      {"expr": "obj.toets", "lines": [509, 510, 511], "candidates": [], "candidates_count": 17}
+     ],
+     "external_calls": [".assertEqual", "ord"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
    "name": "TestSpeurneus",
    "qualname": "TestSpeurneus",
-   "lines": [426, 472],
+   "lines": [514, 573],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -1142,10 +1392,41 @@
    "instantiated_by": [],
    "methods": [
     {
+     "name": "test_backspace_zet_de_hint_terug",
+     "qualname": "TestSpeurneus.test_backspace_zet_de_hint_terug",
+     "kind": "method",
+     "lines": [515, 526],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Toch een andere regel (Backspace of een klik op stap 1): de hint van stap 1 staat er weer.",
+     "explanation": "Choosing another line brings back the step 1 hint.",
+     "calls": [
+      {"target": "leeravontuur/terminal/speurneus.py::SpeurInvoer.__init__", "lines": [520]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "VS.SPEURNEUS.maak",
+       "lines": [517],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 2
+      },
+      {"expr": "obj.toets", "lines": [522, 524], "candidates": [], "candidates_count": 17}
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertIsNone", ".subTest", "next", "ord", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_elke_soort_fout",
      "qualname": "TestSpeurneus.test_elke_soort_fout",
      "kind": "method",
-     "lines": [427, 446],
+     "lines": [528, 547],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1155,10 +1436,10 @@
      "explanation": "All kinds of mistakes appear across years.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "VS.SPEURNEUS.diagnose", "lines": [445], "candidates": [], "candidates_count": 37},
+      {"expr": "VS.SPEURNEUS.diagnose", "lines": [546], "candidates": [], "candidates_count": 37},
       {
        "expr": "VS.SPEURNEUS.maak",
-       "lines": [431],
+       "lines": [532],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -1174,7 +1455,7 @@
      "name": "test_rekenfout_klopt_echt_niet",
      "qualname": "TestSpeurneus.test_rekenfout_klopt_echt_niet",
      "kind": "method",
-     "lines": [448, 456],
+     "lines": [549, 557],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1183,12 +1464,12 @@
      "docstring": "",
      "explanation": "A calculation-slip line really is wrong when read by the klad reader.",
      "calls": [
-      {"target": "leeravontuur/kern/klad.py::lees_regel", "lines": [453, 456]}
+      {"target": "leeravontuur/kern/klad.py::lees_regel", "lines": [554, 557]}
      ],
      "unresolved_calls": [
       {
        "expr": "VS.SPEURNEUS.maak",
-       "lines": [451],
+       "lines": [552],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -1204,7 +1485,7 @@
      "name": "test_diagnose",
      "qualname": "TestSpeurneus.test_diagnose",
      "kind": "method",
-     "lines": [458, 465],
+     "lines": [559, 566],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1214,10 +1495,10 @@
      "explanation": "Missing the mistake is diagnosed.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "VS.SPEURNEUS.diagnose", "lines": [461, 463, 465], "candidates": [], "candidates_count": 37},
+      {"expr": "VS.SPEURNEUS.diagnose", "lines": [562, 564, 566], "candidates": [], "candidates_count": 37},
       {
        "expr": "VS.SPEURNEUS.maak",
-       "lines": [459],
+       "lines": [560],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -1233,7 +1514,7 @@
      "name": "test_invoer",
      "qualname": "TestSpeurneus.test_invoer",
      "kind": "method",
-     "lines": [467, 472],
+     "lines": [568, 573],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1242,19 +1523,19 @@
      "docstring": "",
      "explanation": "The SpeurInvoer accepts the right line number.",
      "calls": [
-      {"target": "leeravontuur/terminal/vraagstuk.py::SpeurInvoer.__init__", "lines": [469]}
+      {"target": "leeravontuur/terminal/speurneus.py::SpeurInvoer.__init__", "lines": [570]}
      ],
      "unresolved_calls": [
       {
        "expr": "VS.SPEURNEUS.maak",
-       "lines": [468],
+       "lines": [569],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
        "candidates_count": 2
       },
-      {"expr": "obj.toets", "lines": [470, 471], "candidates": [], "candidates_count": 17}
+      {"expr": "obj.toets", "lines": [571, 572], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertEqual", ".assertIsNone", "next", "ord", "random.Random", "range", "str"],
      "dynamic": [],
@@ -1265,7 +1546,7 @@
   {
    "name": "TestSchatten",
    "qualname": "TestSchatten",
-   "lines": [475, 497],
+   "lines": [576, 598],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -1277,7 +1558,7 @@
      "name": "test_schatten",
      "qualname": "TestSchatten.test_schatten",
      "kind": "method",
-     "lines": [476, 488],
+     "lines": [577, 589],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1286,12 +1567,12 @@
      "docstring": "",
      "explanation": "schat rounds numbers to sensible estimates.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::schat", "lines": [477, 478, 479]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::schat", "lines": [578, 579, 580]}
      ],
      "unresolved_calls": [
       {
        "expr": "VS.SCHATTEN.maak",
-       "lines": [482],
+       "lines": [583],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -1307,7 +1588,7 @@
      "name": "test_invoer",
      "qualname": "TestSchatten.test_invoer",
      "kind": "method",
-     "lines": [490, 497],
+     "lines": [591, 598],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1316,19 +1597,19 @@
      "docstring": "",
      "explanation": "KeuzeInvoer shows a tip and accepts a choice.",
      "calls": [
-      {"target": "leeravontuur/terminal/vraagstuk.py::KeuzeInvoer.__init__", "lines": [492]}
+      {"target": "leeravontuur/terminal/schatten.py::KeuzeInvoer.__init__", "lines": [593]}
      ],
      "unresolved_calls": [
       {
        "expr": "VS.SCHATTEN.maak",
-       "lines": [491],
+       "lines": [592],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
        "candidates_count": 2
       },
-      {"expr": "obj.toets", "lines": [493, 495], "candidates": [], "candidates_count": 17}
+      {"expr": "obj.toets", "lines": [594, 596], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertEqual", ".assertTrue", "ord", "random.Random"],
      "dynamic": [],
@@ -1342,7 +1623,7 @@
    "name": "maak",
    "qualname": "maak",
    "kind": "function",
-   "lines": [19, 20],
+   "lines": [22, 23],
    "params": [
     {"name": "jaar", "kind": "positional", "default": null, "annotation": null},
     {"name": "structuur", "kind": "positional", "default": null, "annotation": null},
@@ -1355,10 +1636,10 @@
    "explanation": "Builds a word problem for a year, structure/variant and seed.",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "O.maak_met", "lines": [20], "candidates": [], "candidates_count": 39},
+    {"expr": "O.maak_met", "lines": [23], "candidates": [], "candidates_count": 39},
     {
      "expr": "O.parameters",
-     "lines": [20],
+     "lines": [23],
      "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
      "candidates_count": 1
     }
@@ -1366,65 +1647,67 @@
    "external_calls": ["random.Random"],
    "dynamic": [],
    "called_by": [
+    {"caller": "tests/test_vraagstukken.py::TestExamen.test_geen_eigen_tweede_kans", "lines": [505]},
     {
      "caller": "tests/test_vraagstukken.py::TestFoutePaden.test_codes_hebben_een_omschrijving",
-     "lines": [173]
+     "lines": [175]
     },
-    {"caller": "tests/test_vraagstukken.py::TestFoutePaden.test_korting_procent_als_euro", "lines": [135]},
-    {"caller": "tests/test_vraagstukken.py::TestFoutePaden.test_minder_is_hier_optellen", "lines": [123]},
+    {"caller": "tests/test_vraagstukken.py::TestFoutePaden.test_korting_procent_als_euro", "lines": [137]},
+    {"caller": "tests/test_vraagstukken.py::TestFoutePaden.test_minder_is_hier_optellen", "lines": [125]},
     {
      "caller": "tests/test_vraagstukken.py::TestFoutePaden.test_nieuwe_structuren",
-     "lines": [154, 157, 160, 162, 164, 167]
+     "lines": [156, 159, 162, 164, 166, 169]
     },
-    {"caller": "tests/test_vraagstukken.py::TestFoutePaden.test_overbodig_gegeven", "lines": [144]},
-    {"caller": "tests/test_vraagstukken.py::TestFoutePaden.test_per_kg_omzetten_vergeten", "lines": [116]},
-    {"caller": "tests/test_vraagstukken.py::TestFoutePaden.test_rest_en_naar_boven", "lines": [128, 130]},
-    {"caller": "tests/test_vraagstukken.py::TestFoutePaden.test_wisselgeld", "lines": [106]},
-    {"caller": "tests/test_vraagstukken.py::TestInvoer.setUp", "lines": [329]},
+    {"caller": "tests/test_vraagstukken.py::TestFoutePaden.test_overbodig_gegeven", "lines": [146]},
+    {"caller": "tests/test_vraagstukken.py::TestFoutePaden.test_per_kg_omzetten_vergeten", "lines": [118]},
+    {"caller": "tests/test_vraagstukken.py::TestFoutePaden.test_rest_en_naar_boven", "lines": [130, 132]},
+    {"caller": "tests/test_vraagstukken.py::TestFoutePaden.test_wisselgeld", "lines": [108]},
+    {"caller": "tests/test_vraagstukken.py::TestInvoer.setUp", "lines": [330]},
     {
      "caller": "tests/test_vraagstukken.py::TestInvoer.test_tijdstip_als_op_een_digitaal_klokje",
-     "lines": [398]
+     "lines": [399]
     },
-    {"caller": "tests/test_vraagstukken.py::TestKlad.setUp", "lines": [180]},
+    {"caller": "tests/test_vraagstukken.py::TestKlad.setUp", "lines": [182]},
     {
      "caller": "tests/test_vraagstukken.py::TestKlad.test_de_juiste_oplossing_is_nooit_een_verzonnen_getal",
-     "lines": [212]
+     "lines": [214]
     },
-    {"caller": "tests/test_vraagstukken.py::TestKlad.test_een_andere_juiste_weg_is_geen_fout", "lines": [222]},
+    {"caller": "tests/test_vraagstukken.py::TestKlad.test_een_andere_juiste_weg_is_geen_fout", "lines": [224]},
+    {"caller": "tests/test_vraagstukken.py::TestVakken.setUp", "lines": [432]},
     {
      "caller": "tests/test_vraagstukken.py::TestVerhaalmachine.test_antwoordzin_en_oplossing_passen_in_80_kolommen",
-     "lines": [59]
+     "lines": [61]
     },
     {
      "caller": "tests/test_vraagstukken.py::TestVerhaalmachine.test_elke_structuur_in_elk_leerjaar",
-     "lines": [34]
+     "lines": [37]
     },
     {
      "caller": "tests/test_vraagstukken.py::TestVerhaalmachine.test_herhaling_houdt_de_structuur_en_wisselt_de_wereld",
-     "lines": [75]
+     "lines": [77]
     },
     {
      "caller": "tests/test_vraagstukken.py::TestVerhaalmachine.test_omtrek_is_nooit_gelijk_aan_de_oppervlakte",
-     "lines": [99]
+     "lines": [101]
     },
     {
      "caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_alleen_met_een_derde_moment",
-     "lines": [309]
+     "lines": [310]
     },
-    {"caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_de_antwoordzin_past", "lines": [302]},
-    {"caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_de_juiste_wegen", "lines": [234]},
+    {"caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_de_antwoordzin_past", "lines": [303]},
+    {"caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_de_juiste_wegen", "lines": [236]},
     {
      "caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_de_twee_delen_van_elkaar_aftrekken",
-     "lines": [248]
+     "lines": [250]
     },
-    {"caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_een_deel_vergeten", "lines": [257]},
+    {"caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_een_deel_vergeten", "lines": [259]},
     {
      "caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_splitsen_is_geen_verzonnen_getal",
-     "lines": [284]
+     "lines": [286]
     },
     {
      "caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_waar_komt_dit_getal_vandaan",
-     "lines": [264]
+     "lines": [266]
     }
    ]
   },
@@ -1432,7 +1715,7 @@
    "name": "r",
    "qualname": "r",
    "kind": "function",
-   "lines": [23, 24],
+   "lines": [26, 27],
    "params": [
     {"name": "x", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1447,13 +1730,13 @@
    "called_by": [
     {
      "caller": "tests/test_vraagstukken.py::TestInvoer.test_fout_geeft_een_tweede_kans_met_klad",
-     "lines": [347, 355, 356, 357, 360]
+     "lines": [348, 356, 357, 358, 361]
     },
-    {"caller": "tests/test_vraagstukken.py::TestInvoer.test_meteen_juist_antwoorden", "lines": [340]},
-    {"caller": "tests/test_vraagstukken.py::TestInvoer.test_tip_verklapt_de_uitkomst_niet", "lines": [390]},
-    {"caller": "tests/test_vraagstukken.py::TestKlad.test_denkfout_in_het_klad", "lines": [195, 197]},
-    {"caller": "tests/test_vraagstukken.py::TestKlad.test_juist_klad", "lines": [187, 188, 189]},
-    {"caller": "tests/test_vraagstukken.py::TestKlad.test_rekenfout_in_het_klad", "lines": [201, 202]}
+    {"caller": "tests/test_vraagstukken.py::TestInvoer.test_meteen_juist_antwoorden", "lines": [341]},
+    {"caller": "tests/test_vraagstukken.py::TestInvoer.test_tip_verklapt_de_uitkomst_niet", "lines": [391]},
+    {"caller": "tests/test_vraagstukken.py::TestKlad.test_denkfout_in_het_klad", "lines": [197, 199]},
+    {"caller": "tests/test_vraagstukken.py::TestKlad.test_juist_klad", "lines": [189, 190, 191]},
+    {"caller": "tests/test_vraagstukken.py::TestKlad.test_rekenfout_in_het_klad", "lines": [203, 204]}
    ]
   }
  ]

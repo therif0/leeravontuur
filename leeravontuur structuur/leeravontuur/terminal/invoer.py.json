@@ -4,16 +4,17 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 78,
- "source_sha256": "7e23e037722248dabd93bc21a2c2512d2097ee3e9e933d1493afddf547f7dd2e",
+ "source_sha256": "d81945414b4abadbfa07cfc1fb55e0556e89723719047e7691c9b9eac14e6454",
  "purpose": "What every input object (grid, fraction bar, sentence parts, word problem ...) can do: get a rectangle and say how big it is.",
  "details": "Building blocks of the panel screens (werk/schermen.md). x0 is the left side of what it draws (without plaats(), the old fixed column, so ordinary screens do not change); plaats(x, width) puts it in a panel; breedte() measures the width needed by drawing on a measuring surface (_Meetvlak) during the question and after checking, then restores the object's state; hoogte() and randtekst() are supplied by each object. Plaats is the base class of most input objects.",
- "module_docstring": "Wat elk invoer-object kan (rooster, staartdeling, breukbalk, zinsdelen, vraagstuk …): een rechthoek krijgen en zeggen hoe groot het is (de bouwstenen van de schermen 1.0, werk/schermen.md).",
+ "module_docstring": "Wat elk invoer-object kan (rooster, staartdeling, breukbalk, zinsdelen, vraagstuk …): een rechthoek krijgen en zeggen hoe groot het is (de bouwstenen van de schermen 1.0, werk/afgewerkt/schermen.md).",
  "imports": [],
  "imported_by": [
   "leeravontuur/terminal/balk.py",
   "leeravontuur/terminal/rooster.py",
   "leeravontuur/terminal/stappenhulp.py",
   "leeravontuur/terminal/tabel.py",
+  "leeravontuur/terminal/vraag_gewoon.py",
   "leeravontuur/terminal/vraagstuk.py"
  ],
  "module_calls": [],
@@ -34,7 +35,10 @@
     {"name": "onder", "line": 25, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/invoer.py::Plaats.meet", "lines": [70]}
+    {"caller": "leeravontuur/terminal/invoer.py::Plaats.meet", "lines": [70]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [367]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [390]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [294]}
    ],
    "methods": [
     {
@@ -55,7 +59,10 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/invoer.py::Plaats.meet", "lines": [70]}
+      {"caller": "leeravontuur/terminal/invoer.py::Plaats.meet", "lines": [70]},
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [367]},
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [390]},
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [294]}
      ]
     },
     {
@@ -235,7 +242,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/tabel.py::_Maat.plaats", "lines": [50]}
+      {"caller": "leeravontuur/terminal/tabel.py::_Maat.plaats", "lines": [54]}
      ]
     },
     {
@@ -272,7 +279,7 @@
      "explanation": "Draws once on a measuring surface (an object may override this).",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self.teken", "lines": [61], "candidates": [], "candidates_count": 16}
+      {"expr": "self.teken", "lines": [61], "candidates": [], "candidates_count": 11}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -324,7 +331,7 @@
      "dynamic": [],
      "called_by": [
       {"caller": "leeravontuur/terminal/invoer.py::Plaats.breedte", "lines": [66]},
-      {"caller": "leeravontuur/terminal/tabel.py::_Maat.hoogte", "lines": [58]}
+      {"caller": "leeravontuur/terminal/tabel.py::_Maat.hoogte", "lines": [75]}
      ]
     }
    ]

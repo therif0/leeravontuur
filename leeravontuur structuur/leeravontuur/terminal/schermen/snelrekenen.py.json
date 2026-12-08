@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 127,
- "source_sha256": "4b0af6c472a9fe4ef0ac0b2bf1d08e2a3bb9b54fe45f8ed9022eaccfd15e3f16",
+ "source_sha256": "abe7a2950a331774b49983cebf9ca299b475c5176d0411ec596f5e987f584645",
  "purpose": "The Snelrekenen (speed arithmetic) screen: a 60-second or 20-sum round with a running clock, records and a history of recent rounds.",
  "details": "Snelrekenen.ronde wraps one round: it plays (speel), catches the TerugNaar of a confirmed stop via the breadcrumb so that the result is shown first, stores bonuses (kern/snelrekenen.beloon) and shows the result with records and the last rounds (uitslag), then re-raises. speel runs inside Scherm.bewaak with `ronde=True` so that the 'Wil je stoppen?' dialog pauses the clock. The question source and the records come from kern/snelrekenen.py; `klok` is a class attribute (time.monotonic) so tests can replace the clock.",
  "module_docstring": "Snelrekenen: een klok die meeloopt, records en een verloop over de dagen.",
@@ -29,7 +29,7 @@
   },
   {
    "module": "leeravontuur.terminal.scherm",
-   "names": ["BACKSPACE", "ENTER", "ESC", "NIETS", "TerugNaar", "teken_van"],
+   "names": ["BACKSPACE", "ENTER", "ENTER_TOETS", "ESC", "NIETS", "TerugNaar", "teken_van"],
    "alias": null,
    "line": 8,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
@@ -64,7 +64,7 @@
     {"name": "o", "line": 17, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/curriculum/modi.py::_snel", "lines": [35]}
+    {"caller": "leeravontuur/terminal/curriculum/modi.py::_snel", "lines": [34]}
    ],
    "methods": [
     {
@@ -85,7 +85,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/curriculum/modi.py::_snel", "lines": [35]}
+      {"caller": "leeravontuur/terminal/curriculum/modi.py::_snel", "lines": [34]}
      ]
     },
     {

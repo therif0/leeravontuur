@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/overzicht.py",
  "kind": "python",
  "layer": "kern",
- "lines": 77,
- "source_sha256": "a87d1900790e87171dab952ce093ed9a259c41edaf838b656e4bef6ede8c5caf",
+ "lines": 86,
+ "source_sha256": "d926b86891156d42aea88264f5bc24579e54c52ff8883bf8c5208a329f2fdb7f",
  "purpose": "Builds the small status lines shown around an exercise (series bar, today's score, repeat bin, per-topic card) as lists of (text, role).",
  "details": "Following golden rules 1 and 2, the core decides what is shown and the screen only draws it: each line is a list of (text, role) pieces with roles such as good, wrong, accent and dim. These feed the Reeks and Vandaag panels of the newer screen layout and the topic card in menus.",
  "module_docstring": "Wat de vakken rond een oefening tonen (Reeks, Vandaag, Herhaalbak, fris houden, laatst geoefend), als regels met rollen (gouden regels 1 en 2: de kern rekent, het scherm tekent alleen). Zonder curses.",
@@ -23,7 +23,7 @@
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/beta.py", "tests/test_vakken.py"],
+ "imported_by": ["leeravontuur/terminal/oefenscherm.py", "tests/test_vakken.py"],
  "module_calls": [],
  "constants": [
   {
@@ -75,7 +75,11 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_vakken.py::TestOverzicht.test_reeks_regel", "lines": [195, 198, 199]}
+    {"caller": "tests/test_vakken.py::TestOverzicht.test_reeks_regel", "lines": [195, 198, 199]},
+    {
+     "caller": "tests/test_vakken.py::TestOverzicht.test_reeks_regel_past_in_de_breedte",
+     "lines": [204, 207, 209]
+    }
    ]
   },
   {
@@ -97,43 +101,48 @@
    "external_calls": ["len", "range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/overzicht.py::reeks_regel", "lines": [34]},
-    {"caller": "tests/test_vakken.py::TestOverzicht.test_elk_teken_met_een_symbool", "lines": [203]}
+    {"caller": "leeravontuur/kern/overzicht.py::reeks_regel", "lines": [36]},
+    {"caller": "tests/test_vakken.py::TestOverzicht.test_elk_teken_met_een_symbool", "lines": [213]}
    ]
   },
   {
    "name": "reeks_regel",
    "qualname": "reeks_regel",
    "kind": "function",
-   "lines": [28, 40],
+   "lines": [28, 49],
    "params": [
     {"name": "goed", "kind": "positional", "default": null, "annotation": null},
     {"name": "nr", "kind": "positional", "default": null, "annotation": null},
     {"name": "totaal", "kind": "positional", "default": null, "annotation": null},
     {"name": "punten", "kind": "positional", "default": "None", "annotation": null},
     {"name": "op_rij", "kind": "positional", "default": "0", "annotation": null},
-    {"name": "vrij", "kind": "positional", "default": "None", "annotation": null}
+    {"name": "vrij", "kind": "positional", "default": "None", "annotation": null},
+    {"name": "breed", "kind": "positional", "default": "None", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "De regel Reeks: de bolletjes en \"vraag 3 van 10 · juist 1 van 2 · punten +5 · 3 op rij\". vrij = (juist, gedaan) bij vrij oefenen (geen bolletjes); punten = None als de reeks geen punten geeft (een examen).",
+   "docstring": "De regel Reeks: de bolletjes en \"vraag 3 van 10 · juist 1 van 2 · punten +5 · 3 op rij\". vrij = (juist, gedaan) bij vrij oefenen (geen bolletjes); punten = None als de reeks geen punten geeft (een examen). breed = zoveel tekens is er plaat…",
    "explanation": "The Reeks line: the circles and 'vraag 3 van 10 · juist 1 van 2 · punten +5 · 3 op rij'; in free practice just the correct count; the points part is omitted when the series gives no points (an exam).",
    "calls": [
-    {"target": "leeravontuur/kern/overzicht.py::bolletjes", "lines": [34]}
+    {"target": "leeravontuur/kern/overzicht.py::bolletjes", "lines": [36]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/beta.py::BetaOefenaar.teken_reeks", "lines": [238]},
-    {"caller": "tests/test_vakken.py::TestOverzicht.test_reeks_regel", "lines": [194, 198, 199]}
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_reeks", "lines": [101]},
+    {"caller": "tests/test_vakken.py::TestOverzicht.test_reeks_regel", "lines": [194, 198, 199]},
+    {
+     "caller": "tests/test_vakken.py::TestOverzicht.test_reeks_regel_past_in_de_breedte",
+     "lines": [203, 207, 209]
+    }
    ]
   },
   {
    "name": "vandaag_regel",
    "qualname": "vandaag_regel",
    "kind": "function",
-   "lines": [43, 46],
+   "lines": [52, 55],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -143,12 +152,12 @@
    "docstring": "'14 van 17 juist' vandaag, of [] als er vandaag nog niets geoefend werd.",
    "explanation": "'14 van 17 juist' for today, or an empty line when nothing was practised today.",
    "calls": [
-    {"target": "leeravontuur/kern/klok.py::dag", "lines": [45]}
+    {"target": "leeravontuur/kern/klok.py::dag", "lines": [54]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.telling",
-     "lines": [45],
+     "lines": [54],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.telling"],
      "candidates_count": 1
     }
@@ -161,7 +170,7 @@
    "name": "herhaalbak_regel",
    "qualname": "herhaalbak_regel",
    "kind": "function",
-   "lines": [49, 52],
+   "lines": [58, 61],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -171,7 +180,7 @@
    "docstring": "Hoeveel herhaalvragen er vandaag aan de beurt zijn.",
    "explanation": "How many repeat questions are due today, in accent colour when there are some.",
    "calls": [
-    {"target": "leeravontuur/kern/herhaling.py::aan_de_beurt", "lines": [51]}
+    {"target": "leeravontuur/kern/herhaling.py::aan_de_beurt", "lines": [60]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len"],
@@ -182,7 +191,7 @@
    "name": "_dagen",
    "qualname": "_dagen",
    "kind": "function",
-   "lines": [55, 56],
+   "lines": [64, 65],
    "params": [
     {"name": "n", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -195,14 +204,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/overzicht.py::onderwerp_regels", "lines": [68]}
+    {"caller": "leeravontuur/kern/overzicht.py::onderwerp_regels", "lines": [77]}
    ]
   },
   {
    "name": "onderwerp_regels",
    "qualname": "onderwerp_regels",
    "kind": "function",
-   "lines": [59, 77],
+   "lines": [68, 86],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -213,19 +222,19 @@
    "docstring": "Over één onderwerp (het kaartje bij een menu): laatst geoefend, juist van de laatste antwoorden, fris houden en de herhaalbak. Een lijst (label, waarde, rol); [] als het nog nooit geoefend werd.",
    "explanation": "Rows (label, value, role) for one topic card: last practised, correct of the last 10 answers, the 'fris houden' state or days left, and the number of repeat-bin questions; empty when never practised.",
    "calls": [
-    {"target": "leeravontuur/kern/overzicht.py::_dagen", "lines": [68]},
-    {"target": "leeravontuur/kern/reeks.py::stand", "lines": [62]}
+    {"target": "leeravontuur/kern/overzicht.py::_dagen", "lines": [77]},
+    {"target": "leeravontuur/kern/reeks.py::stand", "lines": [71]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.herhaalbak",
-     "lines": [74],
+     "lines": [83],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaalbak"],
      "candidates_count": 1
     },
     {
      "expr": "opslag.recente_antwoorden",
-     "lines": [66],
+     "lines": [75],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
      "candidates_count": 1
     }

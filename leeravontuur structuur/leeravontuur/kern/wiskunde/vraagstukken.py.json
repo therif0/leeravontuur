@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/wiskunde/vraagstukken.py",
  "kind": "python",
  "layer": "kern",
- "lines": 1435,
- "source_sha256": "cdfb49350a3a4147d5861e00aebfc3de1d2121d44d45be83e19313f618208ef6",
+ "lines": 1472,
+ "source_sha256": "f001b309247f5671d18bfe87f6292f66c0983a709607c02f41e281e8bbbb93c7",
  "purpose": "The word-problem machine: a calculation structure times a world times a wording times numbers, the automatic wrong paths, the klad check, and the topics Vraagstukken, Speurneus and Schatten.",
  "details": "A structure (Samen, Verschil, Groepen, ... 20 classes, as Python) chooses nice numbers and describes the solution as steps (operation, operands, what it finds, a hint without numbers, an explanation with numbers). A world (inhoud/vraagstukken/werelden.json) supplies words and realistic ranges (a baker with trays of rolls, a mason with rows of bricks); the wordings (zinnen.json, templates of kern/verhaal.py) make sentences, sometimes in another order or with a superfluous fact. The wrong paths (thinking errors) follow automatically from the steps (foute_paden). The topic is the structure, so repetition gives another world. Vraagstukken makes the questions (input kind 'vraagstuk', terminal/vraagstuk.py); Speurneus (another child's klad with one fault or none; method chosen at run time with getattr('_' + kind) at line 1213) and Schatten (estimate, can this be right) build on it. The klad is checked by analyseer_klad using kern/klad.analyseer, including the 'where does this number come from' rule. Names such as Snelheid, Schaal, Korting, BreukVan and Rest also exist as topic classes in other modules; here they are structures.",
  "module_docstring": "Vraagstukken: een verhaalmachine (rekenstructuur × wereld × verwoording × getallen) en het nakijken van het klad.",
@@ -40,7 +40,7 @@
   },
   {
    "module": "leeravontuur.kern.klad",
-   "names": ["analyseer", "lees_regel"],
+   "names": ["analyseer"],
    "alias": null,
    "line": 23,
    "resolves_to": ["leeravontuur/kern/klad.py"],
@@ -82,11 +82,16 @@
  "imported_by": [
   "leeravontuur/kern/catalogus.py",
   "leeravontuur/terminal/curriculum/wiskunde.py",
+  "leeravontuur/terminal/schatten.py",
+  "leeravontuur/terminal/speurneus.py",
   "leeravontuur/terminal/vraagstuk.py",
+  "leeravontuur/terminal/vraagstukvakken.py",
   "tests/test_klok.py",
+  "tests/test_oefenscherm.py",
   "tests/test_schermen.py",
   "tests/test_stabiliteit.py",
-  "tests/test_vraagstukken.py"
+  "tests/test_vraagstukken.py",
+  "tests/test_werkwijze.py"
  ],
  "module_calls": [
   {
@@ -290,6 +295,21 @@
    "value_type": "List",
    "value_preview": "[VRAAGSTUKKEN, SPEURNEUS, SCHATTEN]",
    "explanation": "List of the three topics."
+  },
+  {"name": "AANTAL_TIPS", "line": 1440, "value_type": "Constant", "value_preview": "4", "explanation": ""},
+  {
+   "name": "OPWOORD",
+   "line": 1441,
+   "value_type": "Dict",
+   "value_preview": "{'+': 'optellen', '−': 'aftrekken', '×': 'vermenigvuldigen', ':': 'de…",
+   "explanation": "Operation symbol to a word, used in tip 3 ('Daarna: delen, ...')."
+  },
+  {
+   "name": "GEEN_TIPS_MEER",
+   "line": 1443,
+   "value_type": "Constant",
+   "value_preview": "'Meer tips zijn er niet. Probeer iets en kijk na het nakijken naar de…",
+   "explanation": ""
   }
  ],
  "registries": [
@@ -737,9 +757,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": ["max", "min", "range"],
@@ -803,9 +824,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       },
       {
        "expr": "b.t",
@@ -876,9 +898,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": ["max"],
@@ -944,9 +967,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       },
       {
        "expr": "b.t",
@@ -1017,9 +1041,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": ["max"],
@@ -1090,9 +1115,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": ["max", "min"],
@@ -1165,9 +1191,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": ["max", "min"],
@@ -1240,9 +1267,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": [],
@@ -1309,9 +1337,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       },
       {
        "expr": "b.t",
@@ -1382,9 +1411,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": ["math.ceil", "str"],
@@ -1447,9 +1477,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": [".choice", "range"],
@@ -1516,9 +1547,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": [".choice", ".randint", "math.gcd", "max", "str"],
@@ -1590,9 +1622,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       },
       {
        "expr": "b.t",
@@ -1665,9 +1698,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": [".randint", "enumerate", "len", "list", "max", "min", "range", "set", "str", "sum", "zip"],
@@ -1733,9 +1767,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": [".choice", "max"],
@@ -1807,9 +1842,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": [],
@@ -1875,9 +1911,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": [".choice"],
@@ -1942,9 +1979,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": [".choice"],
@@ -2015,9 +2053,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": ["min"],
@@ -2083,9 +2122,10 @@
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
-        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap"
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": [],
@@ -3011,7 +3051,7 @@
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::schat", "lines": [1334]},
     {
      "caller": "tests/test_vraagstukken.py::TestVerhaalmachine.test_elke_structuur_in_elk_leerjaar",
-     "lines": [50]
+     "lines": [53]
     }
    ]
   },
@@ -3375,29 +3415,30 @@
    "external_calls": ["isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.controleer", "lines": [451]},
-    {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.volgende_tip", "lines": [511]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::tip", "lines": [1457]},
+    {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.controleer", "lines": [473]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_na", "lines": [319]},
     {"caller": "tests/test_klok.py::TestTijdInVraagstukken.test_klad_en_antwoord", "lines": [146]},
     {
      "caller": "tests/test_vraagstukken.py::TestKlad.test_de_juiste_oplossing_is_nooit_een_verzonnen_getal",
-     "lines": [215, 218]
+     "lines": [217, 220]
     },
-    {"caller": "tests/test_vraagstukken.py::TestKlad.test_denkfout_in_het_klad", "lines": [195, 197]},
-    {"caller": "tests/test_vraagstukken.py::TestKlad.test_een_andere_juiste_weg_is_geen_fout", "lines": [224]},
-    {"caller": "tests/test_vraagstukken.py::TestKlad.test_juist_klad", "lines": [187]},
-    {"caller": "tests/test_vraagstukken.py::TestKlad.test_rekenfout_in_het_klad", "lines": [201]},
-    {"caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_de_juiste_wegen", "lines": [242]},
+    {"caller": "tests/test_vraagstukken.py::TestKlad.test_denkfout_in_het_klad", "lines": [197, 199]},
+    {"caller": "tests/test_vraagstukken.py::TestKlad.test_een_andere_juiste_weg_is_geen_fout", "lines": [226]},
+    {"caller": "tests/test_vraagstukken.py::TestKlad.test_juist_klad", "lines": [189]},
+    {"caller": "tests/test_vraagstukken.py::TestKlad.test_rekenfout_in_het_klad", "lines": [203]},
+    {"caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_de_juiste_wegen", "lines": [244]},
     {
      "caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_de_twee_delen_van_elkaar_aftrekken",
-     "lines": [252]
+     "lines": [254]
     },
     {
      "caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_splitsen_is_geen_verzonnen_getal",
-     "lines": [294]
+     "lines": [296]
     },
     {
      "caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_waar_komt_dit_getal_vandaan",
-     "lines": [271, 274, 279]
+     "lines": [273, 276, 281]
     }
    ]
   },
@@ -3452,7 +3493,7 @@
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._denkfout", "lines": [1276, 1284]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._rekenfout", "lines": [1263]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.uitleg", "lines": [1135]},
-    {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.teken_uitwerking", "lines": [252]}
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_na", "lines": [332]}
    ]
   },
   {
@@ -3557,7 +3598,53 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._ongeveer", "lines": [1373, 1377]},
-    {"caller": "tests/test_vraagstukken.py::TestSchatten.test_schatten", "lines": [477, 478, 479]}
+    {"caller": "tests/test_vraagstukken.py::TestSchatten.test_schatten", "lines": [578, 579, 580]}
+   ]
+  },
+  {
+   "name": "tip",
+   "qualname": "tip",
+   "kind": "function",
+   "lines": [1446, 1467],
+   "params": [
+    {"name": "model", "kind": "positional", "default": null, "annotation": null},
+    {"name": "nr", "kind": "positional", "default": null, "annotation": null},
+    {"name": "klad", "kind": "positional", "default": null, "annotation": null},
+    {"name": "aangeduid", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Tip nr (1 tot AANTAL_TIPS) bij Oplossen, zonder \"Tip n: \" (het nummer staat in de rand van het vak Tip). klad = de regels van het klad, aangeduid = de gegevens die het kind aanduidde. Nooit het antwoord.",
+   "explanation": "Tip nr for Oplossen without the 'Tip n: ' prefix; depends on the scratch pad and the marked data.",
+   "calls": [
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [1457]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["all"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.volgende_tip", "lines": [523]},
+    {"caller": "tests/test_werkwijze.py::TestTekstenInDeKern.test_vraagstuk_tips_uit_de_kern", "lines": [118]}
+   ]
+  },
+  {
+   "name": "speur_vraag",
+   "qualname": "speur_vraag",
+   "kind": "function",
+   "lines": [1470, 1472],
+   "params": [
+    {"name": "model", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De Speurneus: de zin boven de oplossing van het andere kind.",
+   "explanation": "The Speurneus sentence above the other child's solution.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/speurneus.py::SpeurInvoer.vak_regels", "lines": [78]}
    ]
   }
  ]

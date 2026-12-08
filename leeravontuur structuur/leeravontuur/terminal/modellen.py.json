@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/modellen.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 483,
- "source_sha256": "6a861493b936f39627c273a7947bec87df9203e0d186fd58c61783ea0b842587",
+ "lines": 500,
+ "source_sha256": "217a9537737d139976389fc5fa38a26b7054832c1849f69516b14fcd7c4426f5",
  "purpose": "Draws the visual models (number line, fraction bars, groups of dots, hundred-square, percentage strip, cm² figure, treasure map / axes, angle, analogue clock) from the data classes of kern/modellen.py.",
  "details": "Pure drawing functions: each takes the Scherm `s`, a row y and the kern model and returns (height, width) or the right edge, and registers click zones when given an `actie` callback (used by the interactive input objects in balk.py and by oefenaar.py for the number-line question). teken_model is the dispatcher that picks the right drawer by the model's class (isinstance chain, not a table). Figures and the clock are drawn as 'pixels' with half-block characters when the theme and terminal allow (kan_pixels_rooster, thema.pixels_mogelijk), with a text fallback otherwise. The clock can be handed over to the separate clock window (terminal/venster.py) when s.klokvenster exists and works; the terminal then only draws a pointer.",
  "module_docstring": "Visuele modellen tekenen (de data komt uit kern/modellen.py).",
@@ -49,7 +49,7 @@
  ],
  "imported_by": [
   "leeravontuur/terminal/balk.py",
-  "leeravontuur/terminal/oefenaar.py",
+  "leeravontuur/terminal/vraag_gewoon.py",
   "tests/test_breuken.py",
   "tests/test_getallen.py",
   "tests/test_klok.py",
@@ -74,49 +74,49 @@
   },
   {
    "name": "STROOK_B",
-   "line": 180,
+   "line": 197,
    "value_type": "Constant",
    "value_preview": "50",
    "explanation": "Width of the percentage strip."
   },
   {
    "name": "VAK_B",
-   "line": 207,
+   "line": 224,
    "value_type": "Constant",
    "value_preview": "4",
    "explanation": "Width of one cell of the cm² grid in character mode."
   },
   {
    "name": "KAART_B",
-   "line": 305,
+   "line": 322,
    "value_type": "Constant",
    "value_preview": "3",
    "explanation": "Column width on the treasure map."
   },
   {
    "name": "HOEK_R",
-   "line": 348,
+   "line": 365,
    "value_type": "Constant",
    "value_preview": "6",
    "explanation": "Length of an angle's arm in rows."
   },
   {
    "name": "KLOK_R",
-   "line": 389,
+   "line": 406,
    "value_type": "Constant",
    "value_preview": "10",
    "explanation": "Radius of the clock in pixels."
   },
   {
    "name": "VENSTER_TEKST",
-   "line": 439,
+   "line": 456,
    "value_type": "Constant",
    "value_preview": "'De klok staat in een eigen venster.'",
    "explanation": "Text pointing to the clock window."
   },
   {
    "name": "VENSTER_HULP",
-   "line": 440,
+   "line": 457,
    "value_type": "Constant",
    "value_preview": "'Zie je hem niet? Druk F2: dan komt hij hier.'",
    "explanation": "Hint to press F2 to bring the clock back into the terminal."
@@ -152,7 +152,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/modellen.py::teken_getallenlijn", "lines": [33]},
-    {"caller": "tests/test_getallen.py::TestModel.test_posities_passen_in_80", "lines": [149]}
+    {"caller": "tests/test_getallen.py::TestModel.test_posities_passen_in_80", "lines": [173]}
    ]
   },
   {
@@ -213,8 +213,8 @@
    "external_calls": ["enumerate", "len", "max", "range", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [140, 145]},
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar._stel_vraag", "lines": [306, 313]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [159, 162]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [280, 286]}
    ]
   },
   {
@@ -286,7 +286,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/balk.py::BalkInvoer.teken", "lines": [49]},
-    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [128, 133]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [147, 152]}
    ]
   },
   {
@@ -317,14 +317,75 @@
    "external_calls": ["len", "max", "range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [137]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [156]}
+   ]
+  },
+  {
+   "name": "lijn_marges",
+   "qualname": "lijn_marges",
+   "kind": "function",
+   "lines": [123, 129],
+   "params": [
+    {"name": "model", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Hoeveel plaats een getallenlijn in een vak links en rechts nodig heeft (de labels staan in het midden onder hun streepje, de eenheid en ▶ rechts).",
+   "explanation": "How much room a number line needs left and right in a panel for its centred labels.",
+   "calls": [
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [126]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "model.streepjes",
+     "lines": [126],
+     "candidates": ["leeravontuur/kern/modellen.py::Getallenlijn.streepjes"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["len", "max"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/modellen.py::lijn_nodig", "lines": [137]},
+    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [161]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [279, 285]}
+   ]
+  },
+  {
+   "name": "lijn_nodig",
+   "qualname": "lijn_nodig",
+   "kind": "function",
+   "lines": [132, 138],
+   "params": [
+    {"name": "model", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Zo breed moet een vak minstens zijn voor deze getallenlijn: de labels mogen elkaar niet raken.",
+   "explanation": "The minimum panel width for a number line so labels do not touch.",
+   "calls": [
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [135]},
+    {"target": "leeravontuur/terminal/modellen.py::lijn_marges", "lines": [137]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "model.streepjes",
+     "lines": [134, 135],
+     "candidates": ["leeravontuur/kern/modellen.py::Getallenlijn.streepjes"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["len", "max"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [283, 288]}
    ]
   },
   {
    "name": "teken_model",
    "qualname": "teken_model",
    "kind": "function",
-   "lines": [123, 159],
+   "lines": [141, 176],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -332,36 +393,31 @@
     {"name": "x0", "kind": "positional", "default": "8", "annotation": null},
     {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
     {"name": "tekst", "kind": "positional", "default": "''", "annotation": null},
-    {"name": "breedte", "kind": "positional", "default": "None", "annotation": null}
+    {"name": "breedte", "kind": "positional", "default": "None", "annotation": null},
+    {"name": "goed_bij", "kind": "positional", "default": "None", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
    "docstring": "Tekent een model uit kern/modellen.py. Geeft (hoogte, breedte). uitslag (True/False/None, na het nakijken) en tekst (de vraag) gebruikt alleen de klok, voor het klokvenster. breedte = zoveel kolommen vanaf x0 (een vak); None = de vaste bre…",
    "explanation": "Dispatcher: draws any kern model by its class (Breukbalk, Breukbalken, Groepjes, Getallenlijn, Honderdveld, Procentstrook, Figuur, Kaart, Hoek, Wijzerklok) and returns (height, width); unknown models return (0, 0). With `breedte` it adapts to a panel width.",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [142]},
-    {"target": "leeravontuur/terminal/modellen.py::teken_balk", "lines": [128, 133]},
-    {"target": "leeravontuur/terminal/modellen.py::teken_figuur", "lines": [152]},
-    {"target": "leeravontuur/terminal/modellen.py::teken_getallenlijn", "lines": [140, 145]},
-    {"target": "leeravontuur/terminal/modellen.py::teken_groepjes", "lines": [137]},
-    {"target": "leeravontuur/terminal/modellen.py::teken_hoek", "lines": [156]},
-    {"target": "leeravontuur/terminal/modellen.py::teken_kaart", "lines": [154]},
-    {"target": "leeravontuur/terminal/modellen.py::teken_klok", "lines": [158]},
-    {"target": "leeravontuur/terminal/modellen.py::teken_strook", "lines": [150]},
-    {"target": "leeravontuur/terminal/modellen.py::teken_veld", "lines": [148]}
+    {"target": "leeravontuur/terminal/modellen.py::lijn_marges", "lines": [161]},
+    {"target": "leeravontuur/terminal/modellen.py::teken_balk", "lines": [147, 152]},
+    {"target": "leeravontuur/terminal/modellen.py::teken_figuur", "lines": [169]},
+    {"target": "leeravontuur/terminal/modellen.py::teken_getallenlijn", "lines": [159, 162]},
+    {"target": "leeravontuur/terminal/modellen.py::teken_groepjes", "lines": [156]},
+    {"target": "leeravontuur/terminal/modellen.py::teken_hoek", "lines": [173]},
+    {"target": "leeravontuur/terminal/modellen.py::teken_kaart", "lines": [171]},
+    {"target": "leeravontuur/terminal/modellen.py::teken_klok", "lines": [175]},
+    {"target": "leeravontuur/terminal/modellen.py::teken_strook", "lines": [167]},
+    {"target": "leeravontuur/terminal/modellen.py::teken_veld", "lines": [165]}
    ],
-   "unresolved_calls": [
-    {
-     "expr": "model.streepjes",
-     "lines": [142],
-     "candidates": ["leeravontuur/kern/modellen.py::Getallenlijn.streepjes"],
-     "candidates_count": 1
-    }
-   ],
+   "unresolved_calls": [],
    "external_calls": ["enumerate", "isinstance", "len", "max", "min"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar._stel_vraag", "lines": [316]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [390]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [296, 301]},
     {"caller": "tests/test_vakken.py::TestPast.test_elk_model_past_in_het_vak", "lines": [184]}
    ]
   },
@@ -369,7 +425,7 @@
    "name": "teken_veld",
    "qualname": "teken_veld",
    "kind": "function",
-   "lines": [164, 177],
+   "lines": [181, 194],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -385,17 +441,17 @@
    "explanation": "Draws the hundred-square: 10 rows of 10 squares (■ coloured, □ empty), optional cursor, click zone per cell and per row arrow. Returns (10, width).",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "actie", "lines": [176], "candidates": [], "candidates_count": 0},
-    {"expr": "rij_actie", "lines": [169], "candidates": [], "candidates_count": 0},
+    {"expr": "actie", "lines": [193], "candidates": [], "candidates_count": 0},
+    {"expr": "rij_actie", "lines": [186], "candidates": [], "candidates_count": 0},
     {
      "expr": "s.put",
-     "lines": [168, 174],
+     "lines": [185, 191],
      "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
      "candidates_count": 2
     },
     {
      "expr": "s.zones.voeg",
-     "lines": [169, 176],
+     "lines": [186, 193],
      "candidates": [
       "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
       "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
@@ -408,14 +464,14 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/balk.py::VeldInvoer.teken", "lines": [128]},
-    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [148]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [165]}
    ]
   },
   {
    "name": "teken_strook",
    "qualname": "teken_strook",
    "kind": "function",
-   "lines": [183, 202],
+   "lines": [200, 219],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -427,13 +483,13 @@
    "docstring": "Procentstrook: 0 % … 100 % boven 0 … totaal, met een pijl bij het gevraagde percentage.",
    "explanation": "Draws a percentage strip: arrow with the percentage, a filled bar, the 0/25/50/75/100 % scale and the total (and the part when toon_deel). Returns (4, width).",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [188, 196, 199]},
-    {"target": "leeravontuur/terminal/modellen.py::teken_strook.x", "lines": [187, 193]}
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [205, 213, 216]},
+    {"target": "leeravontuur/terminal/modellen.py::teken_strook.x", "lines": [204, 210]}
    ],
    "unresolved_calls": [
     {
      "expr": "s.put",
-     "lines": [188, 190, 193, 195, 197, 201],
+     "lines": [205, 207, 210, 212, 214, 218],
      "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
      "candidates_count": 2
     }
@@ -441,14 +497,14 @@
    "external_calls": ["len", "min", "range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [150]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [167]}
    ]
   },
   {
    "name": "x",
    "qualname": "teken_strook.x",
    "kind": "nested",
-   "lines": [185, 186],
+   "lines": [202, 203],
    "params": [
     {"name": "p", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -461,14 +517,14 @@
    "external_calls": ["decimal.Decimal", "int"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_strook", "lines": [187, 193]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_strook", "lines": [204, 210]}
    ]
   },
   {
    "name": "figuur_pixels",
    "qualname": "figuur_pixels",
    "kind": "function",
-   "lines": [210, 234],
+   "lines": [227, 251],
    "params": [
     {"name": "fig", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -477,13 +533,13 @@
    "docstring": "Het cm²-rooster als pixels (elk vakje 4 × 4: 1 pixel lijn en 3 × 3 vulling, dus vierkant). Geeft een raster van pixelrollen: None, \"lijn\", \"vulling\" of \"rand\" (de omtrek, als fig.rand).",
    "explanation": "Builds the cm² grid as a raster of pixel roles (lines, fill, outline); each cell is 4×4 pixels (1 line + 3×3 fill); half cells are filled as a lower-left triangle; the outline marks borders between filled and empty cells.",
    "calls": [
-    {"target": "leeravontuur/terminal/modellen.py::figuur_pixels.gekleurd", "lines": [223, 228, 231]}
+    {"target": "leeravontuur/terminal/modellen.py::figuur_pixels.gekleurd", "lines": [240, 245, 248]}
    ],
    "unresolved_calls": [],
    "external_calls": ["range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_figuur", "lines": [251]},
+    {"caller": "leeravontuur/terminal/modellen.py::teken_figuur", "lines": [268]},
     {"caller": "tests/test_meetkunde.py::TestModellen.test_rand_ligt_op_de_omtrek", "lines": [59]},
     {"caller": "tests/test_meetkunde.py::TestModellen.test_rooster_vakjes_zijn_vierkant", "lines": [45]}
    ]
@@ -492,7 +548,7 @@
    "name": "gekleurd",
    "qualname": "figuur_pixels.gekleurd",
    "kind": "nested",
-   "lines": [213, 214],
+   "lines": [230, 231],
    "params": [
     {"name": "r", "kind": "positional", "default": null, "annotation": null},
     {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -506,14 +562,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::figuur_pixels", "lines": [223, 228, 231]}
+    {"caller": "leeravontuur/terminal/modellen.py::figuur_pixels", "lines": [240, 245, 248]}
    ]
   },
   {
    "name": "kan_pixels_rooster",
    "qualname": "kan_pixels_rooster",
    "kind": "function",
-   "lines": [237, 242],
+   "lines": [254, 259],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -522,22 +578,22 @@
    "docstring": "Kan het rooster met gekleurde halfblokken (anders: met lijntekens)?",
    "explanation": "Whether the figure can be drawn with coloured half-blocks: colours on, not ASCII mode, a theme other than 'geen-kleur', and the theme provides pixel colours.",
    "calls": [
-    {"target": "leeravontuur/terminal/thema.py::pixels_mogelijk", "lines": [241]},
-    {"target": "leeravontuur/terminal/thema.py::rol_pixel", "lines": [242]}
+    {"target": "leeravontuur/terminal/thema.py::pixels_mogelijk", "lines": [258]},
+    {"target": "leeravontuur/terminal/thema.py::rol_pixel", "lines": [259]}
    ],
    "unresolved_calls": [],
    "external_calls": ["getattr"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_figuur", "lines": [248]},
-    {"caller": "leeravontuur/terminal/modellen.py::teken_klok", "lines": [469, 478]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_figuur", "lines": [265]},
+    {"caller": "leeravontuur/terminal/modellen.py::teken_klok", "lines": [486, 495]}
    ]
   },
   {
    "name": "teken_figuur",
    "qualname": "teken_figuur",
    "kind": "function",
-   "lines": [245, 275],
+   "lines": [262, 292],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -549,15 +605,15 @@
    "docstring": "Een figuur op een rooster; elk vakje = 1 cm², een echt vierkant. Met fig.rand wordt de omtrek aangeduid. Geeft (hoogte, breedte).",
    "explanation": "Draws a figure on a cm² grid with half-block pixels (or hands over to teken_figuur_tekens), plus a legend '= 1 cm²' (and 'een half vakje'). Returns (height, width).",
    "calls": [
-    {"target": "leeravontuur/terminal/modellen.py::figuur_pixels", "lines": [251]},
-    {"target": "leeravontuur/terminal/modellen.py::kan_pixels_rooster", "lines": [248]},
-    {"target": "leeravontuur/terminal/modellen.py::teken_figuur_tekens", "lines": [249]},
-    {"target": "leeravontuur/terminal/thema.py::rol_pixel", "lines": [258, 260, 262, 265]}
+    {"target": "leeravontuur/terminal/modellen.py::figuur_pixels", "lines": [268]},
+    {"target": "leeravontuur/terminal/modellen.py::kan_pixels_rooster", "lines": [265]},
+    {"target": "leeravontuur/terminal/modellen.py::teken_figuur_tekens", "lines": [266]},
+    {"target": "leeravontuur/terminal/thema.py::rol_pixel", "lines": [275, 277, 279, 282]}
    ],
    "unresolved_calls": [
     {
      "expr": "s.put",
-     "lines": [258, 260, 262, 266, 267, 268, 271, 272, 273],
+     "lines": [275, 277, 279, 283, 284, 285, 288, 289, 290],
      "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
      "candidates_count": 2
     }
@@ -565,14 +621,14 @@
    "external_calls": ["enumerate", "len", "max", "range", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [152]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [169]}
    ]
   },
   {
    "name": "teken_figuur_tekens",
    "qualname": "teken_figuur_tekens",
    "kind": "function",
-   "lines": [278, 302],
+   "lines": [295, 319],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -584,12 +640,12 @@
    "docstring": "Terugval zonder kleuren of in ASCII-modus: het rooster met lijntekens.",
    "explanation": "Fallback of teken_figuur using line characters ┼ ─ │ and ███ / ▒▒▒ for cells, with a text legend; the outline is drawn with heavy lines.",
    "calls": [
-    {"target": "leeravontuur/terminal/modellen.py::teken_figuur_tekens.gekleurd", "lines": [287, 290]}
+    {"target": "leeravontuur/terminal/modellen.py::teken_figuur_tekens.gekleurd", "lines": [304, 307]}
    ],
    "unresolved_calls": [
     {
      "expr": "s.put",
-     "lines": [285, 288, 291, 293, 295, 298, 299, 301],
+     "lines": [302, 305, 308, 310, 312, 315, 316, 318],
      "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
      "candidates_count": 2
     }
@@ -597,14 +653,14 @@
    "external_calls": ["len", "max", "range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_figuur", "lines": [249]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_figuur", "lines": [266]}
    ]
   },
   {
    "name": "gekleurd",
    "qualname": "teken_figuur_tekens.gekleurd",
    "kind": "nested",
-   "lines": [280, 281],
+   "lines": [297, 298],
    "params": [
     {"name": "r", "kind": "positional", "default": null, "annotation": null},
     {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -618,14 +674,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_figuur_tekens", "lines": [287, 290]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_figuur_tekens", "lines": [304, 307]}
    ]
   },
   {
    "name": "kaart_plaats",
    "qualname": "kaart_plaats",
    "kind": "function",
-   "lines": [308, 310],
+   "lines": [325, 327],
    "params": [
     {"name": "kaart", "kind": "positional", "default": null, "annotation": null},
     {"name": "x", "kind": "positional", "default": null, "annotation": null},
@@ -641,13 +697,13 @@
    "unresolved_calls": [
     {
      "expr": "kaart.xs",
-     "lines": [310],
+     "lines": [327],
      "candidates": ["leeravontuur/kern/modellen.py::Kaart.xs"],
      "candidates_count": 1
     },
     {
      "expr": "kaart.ys",
-     "lines": [310],
+     "lines": [327],
      "candidates": ["leeravontuur/kern/modellen.py::Kaart.ys"],
      "candidates_count": 1
     }
@@ -655,14 +711,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_kaart", "lines": [321, 338]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_kaart", "lines": [338, 355]}
    ]
   },
   {
    "name": "teken_kaart",
    "qualname": "teken_kaart",
    "kind": "function",
-   "lines": [313, 341],
+   "lines": [330, 358],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y0", "kind": "positional", "default": null, "annotation": null},
@@ -676,38 +732,38 @@
    "docstring": "De schatkaart (kolommen A, B … onderaan, rij 1 onderaan) of een assenstelsel. cursor = (x, y) van het kind, actie(x, y) = klikactie per punt. Geeft (hoogte, breedte).",
    "explanation": "Draws the treasure map (columns A, B ... along the bottom, row 1 at the bottom) or a coordinate system with axes; points and the cursor bracket [ ] are drawn; optional click zone per point. Returns (height, width).",
    "calls": [
-    {"target": "leeravontuur/terminal/modellen.py::fmt_getal", "lines": [319, 339]},
-    {"target": "leeravontuur/terminal/modellen.py::kaart_plaats", "lines": [321, 338]}
+    {"target": "leeravontuur/terminal/modellen.py::fmt_getal", "lines": [336, 356]},
+    {"target": "leeravontuur/terminal/modellen.py::kaart_plaats", "lines": [338, 355]}
    ],
    "unresolved_calls": [
-    {"expr": "actie", "lines": [335], "candidates": [], "candidates_count": 0},
+    {"expr": "actie", "lines": [352], "candidates": [], "candidates_count": 0},
     {
      "expr": "kaart.naam",
-     "lines": [339],
+     "lines": [356],
      "candidates": ["leeravontuur/kern/modellen.py::Kaart.naam"],
      "candidates_count": 1
     },
     {
      "expr": "kaart.xs",
-     "lines": [316],
+     "lines": [333],
      "candidates": ["leeravontuur/kern/modellen.py::Kaart.xs"],
      "candidates_count": 1
     },
     {
      "expr": "kaart.ys",
-     "lines": [316],
+     "lines": [333],
      "candidates": ["leeravontuur/kern/modellen.py::Kaart.ys"],
      "candidates_count": 1
     },
     {
      "expr": "s.put",
-     "lines": [319, 323, 326, 330, 332, 333, 340],
+     "lines": [336, 340, 343, 347, 349, 350, 357],
      "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
      "candidates_count": 2
     },
     {
      "expr": "s.zones.voeg",
-     "lines": [335],
+     "lines": [352],
      "candidates": [
       "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
       "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
@@ -720,14 +776,14 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/balk.py::CoordInvoer.teken", "lines": [197]},
-    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [154]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [171]}
    ]
   },
   {
    "name": "fmt_getal",
    "qualname": "fmt_getal",
    "kind": "function",
-   "lines": [344, 345],
+   "lines": [361, 362],
    "params": [
     {"name": "n", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -740,14 +796,14 @@
    "external_calls": ["str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_kaart", "lines": [319, 339]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_kaart", "lines": [336, 356]}
    ]
   },
   {
    "name": "hoek_teken",
    "qualname": "hoek_teken",
    "kind": "function",
-   "lines": [351, 359],
+   "lines": [368, 376],
    "params": [
     {"name": "graden", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -760,14 +816,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_hoek", "lines": [371]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_hoek", "lines": [388]}
    ]
   },
   {
    "name": "teken_hoek",
    "qualname": "teken_hoek",
    "kind": "function",
-   "lines": [362, 384],
+   "lines": [379, 401],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -779,12 +835,12 @@
    "docstring": "Een hoek: het ene been naar rechts, het andere onder `graden` (tegen de klok in). Geeft (hoogte, breedte). Het schuine been krijgt één lijnteken per rij; bij een vlakke hoek verbindt '_' de tekens.",
    "explanation": "Draws an angle: one arm to the right, the other at the given degrees (counter-clockwise) with one line character per row, a connecting '_' for flat angles and a dot at the vertex. Returns (height, width).",
    "calls": [
-    {"target": "leeravontuur/terminal/modellen.py::hoek_teken", "lines": [371]}
+    {"target": "leeravontuur/terminal/modellen.py::hoek_teken", "lines": [388]}
    ],
    "unresolved_calls": [
     {
      "expr": "s.put",
-     "lines": [366, 369, 380, 381, 383],
+     "lines": [383, 386, 397, 398, 400],
      "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
      "candidates_count": 2
     }
@@ -792,7 +848,7 @@
    "external_calls": ["abs", "int", "math.radians", "math.tan", "max", "min", "range", "round", "sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [156]},
+    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [173]},
     {"caller": "tests/test_meetkunde.py::TestModellen.test_hoek_tekening_past", "lines": [76]}
    ]
   },
@@ -800,7 +856,7 @@
    "name": "klok_pixels",
    "qualname": "klok_pixels",
    "kind": "function",
-   "lines": [392, 419],
+   "lines": [409, 436],
    "params": [
     {"name": "klok", "kind": "positional", "default": null, "annotation": null},
     {"name": "r", "kind": "positional", "default": "KLOK_R", "annotation": null}
@@ -813,7 +869,7 @@
    "unresolved_calls": [
     {
      "expr": "klok.hoeken",
-     "lines": [405],
+     "lines": [422],
      "candidates": ["leeravontuur/kern/modellen.py::Wijzerklok.hoeken"],
      "candidates_count": 1
     }
@@ -821,7 +877,7 @@
    "external_calls": ["abs", "math.cos", "math.hypot", "math.radians", "math.sin", "range", "round"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_klok", "lines": [463]},
+    {"caller": "leeravontuur/terminal/modellen.py::teken_klok", "lines": [480]},
     {"caller": "tests/test_klok.py::TestTekenen.test_wijzers_op_de_juiste_plek", "lines": [98]}
    ]
   },
@@ -829,7 +885,7 @@
    "name": "teken_pixels",
    "qualname": "teken_pixels",
    "kind": "function",
-   "lines": [422, 436],
+   "lines": [439, 453],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -841,12 +897,12 @@
    "docstring": "Een raster van pixelrollen tekenen met ▀/▄-halfblokken (2 pixels per teken). Geeft het aantal rijen.",
    "explanation": "Draws a raster of pixel roles with ▀ ▄ █ half-blocks (two pixels per character) using the theme's pixel colours. Returns the number of rows used.",
    "calls": [
-    {"target": "leeravontuur/terminal/thema.py::rol_pixel", "lines": [431, 433, 435]}
+    {"target": "leeravontuur/terminal/thema.py::rol_pixel", "lines": [448, 450, 452]}
    ],
    "unresolved_calls": [
     {
      "expr": "s.put",
-     "lines": [431, 433, 435],
+     "lines": [448, 450, 452],
      "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
      "candidates_count": 2
     }
@@ -854,14 +910,14 @@
    "external_calls": ["enumerate", "len", "range", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/modellen.py::teken_klok", "lines": [470]}
+    {"caller": "leeravontuur/terminal/modellen.py::teken_klok", "lines": [487]}
    ]
   },
   {
    "name": "teken_klok",
    "qualname": "teken_klok",
    "kind": "function",
-   "lines": [443, 483],
+   "lines": [460, 500],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -877,21 +933,21 @@
    "docstring": "Een ronde wijzerklok. Staat er een klokvenster open (terminal/venster.py), dan komt de klok daar en tekent de terminal alleen een verwijzing: geeft dan (2, breedte). Anders een klok met 12, 3, 6 en 9 erbuiten: (13, 25). Met actie(dx, dy) i…",
    "explanation": "Draws a round analogue clock. When a working clock window exists it sends the time, question, clickability and verdict there and draws only a pointer ('De klok staat in een eigen venster'); otherwise draws the clock itself (pixels or characters) with 12/3/6/9 and optional click zones per pixel (dx, dy from the centre). Returns (height, width).",
    "calls": [
-    {"target": "leeravontuur/terminal/modellen.py::kan_pixels_rooster", "lines": [469, 478]},
-    {"target": "leeravontuur/terminal/modellen.py::klok_pixels", "lines": [463]},
-    {"target": "leeravontuur/terminal/modellen.py::teken_pixels", "lines": [470]}
+    {"target": "leeravontuur/terminal/modellen.py::kan_pixels_rooster", "lines": [486, 495]},
+    {"target": "leeravontuur/terminal/modellen.py::klok_pixels", "lines": [480]},
+    {"target": "leeravontuur/terminal/modellen.py::teken_pixels", "lines": [487]}
    ],
    "unresolved_calls": [
-    {"expr": "actie", "lines": [482], "candidates": [], "candidates_count": 0},
+    {"expr": "actie", "lines": [499], "candidates": [], "candidates_count": 0},
     {
      "expr": "s.put",
-     "lines": [458, 459, 465, 466, 467, 468, 477, 478],
+     "lines": [475, 476, 482, 483, 484, 485, 494, 495],
      "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
      "candidates_count": 2
     },
     {
      "expr": "s.zones.voeg",
-     "lines": [460, 482],
+     "lines": [477, 499],
      "candidates": [
       "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
       "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
@@ -901,7 +957,7 @@
     },
     {
      "expr": "venster.toon",
-     "lines": [456],
+     "lines": [473],
      "candidates": ["leeravontuur/terminal/venster.py::Klokvenster.toon"],
      "candidates_count": 1
     }
@@ -910,7 +966,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/balk.py::KlokInvoer.teken", "lines": [256]},
-    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [158]},
+    {"caller": "leeravontuur/terminal/modellen.py::teken_model", "lines": [175]},
     {"caller": "tests/test_klok.py::TestTekenen.test_past_en_ascii", "lines": [113]}
    ]
   }
