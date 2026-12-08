@@ -26,6 +26,19 @@ ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 
 GEEN_GETAL = "Dat is geen getal. Gebruik een komma voor kommagetallen, bv. 0,25."  # ONLEESBAAR voor de rest
 LEEG = "Typ eerst je antwoord."
 KLAD_HINT = "Rekenregel + Enter (bv. 70 : 7 = 10) · lege regel of Tab = antwoord"
+# Vraagstukken › Oplossen: de hint per stap (terminal/vraagstuk.py, hint_tekst) en wat er op de schermen met vakken bij
+# komt (↑↓ = een andere stap); de hint krijgt hoogstens 3 regels (indeling.HINT_KLEIN_MAX, 0.45.1)
+VRAAGSTUK_HINTS = {
+    "lees": "←→ = naar een getal · spatie = aanduiden · ↓ = gevraagd · a = antwoorden",
+    "lees_gevraagd": "←→ = wat wordt er gevraagd? · spatie = kiezen · ↑ = terug naar de getallen",
+    "plan": "Typ de bewerkingen in volgorde: + - x : (o = omzetten) · Enter = verder",
+    "reken": "Eén stap per regel · typ x voor maal, : voor delen · Enter = nakijken",
+    "klok": "Typ een tijdstip, bv. 11.20 of 1120 (de : komt vanzelf), en druk Enter.",
+    "duur": "Typ uren en minuten, bv. 1 u 35 min (of 95 voor 95 minuten), en druk Enter.",
+    "getal": "Typ je antwoord (een getal, met een komma) en druk Enter.",
+    "getal_kort": "Typ je antwoord (een getal, met een komma), dan Enter.",  # met vakken: "↑ = Reken" erbij
+}
+VRAAGSTUK_ANDERE_STAP, VRAAGSTUK_NAAR_REKEN = " · ↑↓ = andere stap", " · ↑ = Reken"
 MEER_HULP = " Nog hulp nodig? Druk nog eens F1: de leerstof."  # na de laatste tip (#20)
 KORT_HULP = " Nog eens F1: de leerstof."  # na de hulp van een invoer-object
 SPIEK_TIP = "Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraag."

@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.45.1 — De hint bij Vraagstukken staat er helemaal
+- Bij **Vraagstukken › Oplossen** viel bij een antwoord met een tijd ("Typ uren en minuten …" en "Typ een tijdstip …")
+  het laatste stukje van de hint weg ("↑ = Reken"), ook op een groot venster. De hint mag nu 3 regels krijgen, dus
+  staat ze er helemaal. Er is plaats genoeg sinds de meldingen in het klad staan (0.44.1).
+- Achter de schermen: de teksten van die hints staan nu bij de andere teksten voor het kind (in de kern), woord voor
+  woord dezelfde.
+
 ## 0.45.0 — Een datum kiezen met een kalender
 - **Ouders › Rapporten › Zelf kiezen:** een datum typ je nu in een vak met het patroon `../../....`. De `/` staan er
   al: je typt alleen de cijfers (bv. `01102026` wordt `01/10/2026`). Vroeger kon je de `/` niet typen (issue #105).

@@ -295,7 +295,8 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   `teken_controle`, `teken_samenvatting`, `stappen_regels`). De indeling: `oefenscherm(..., klad=True, vraag_b=VRAAG_B)` (een klad-kolom als het verhaal
   ongebroken past), anders het klad onder Vraag in elke stap (`KLAD_ONDER_B`, sinds 0.44.1) met Tip ernaast; de
   rechterkolom = het maatje (`MAATJE_H`) en daaronder Stappen. De melding (`obj.melding`) staat helemaal onderaan in
-  het vak Klad (`klad_melding`, #102), niet in Vraag; in Vraag blijft alleen de hint. De Speurneus en Schatten (geen
+  het vak Klad (`klad_melding`, #102), niet in Vraag; in Vraag blijft alleen de hint. De teksten van de hint per stap staan in
+  `kern/werkwijze.VRAAGSTUK_HINTS`; ze krijgen hoogstens `HINT_KLEIN_MAX` (3) regels, de melding `MELDING_KLEIN_MAX` (2). De Speurneus en Schatten (geen
   klad) houden hun melding in Vraag. Nakijken en bewaren: zoals vroeger (`tests/test_oefenscherm.TestVraagstuk` vergelijkt de bewaarde
   antwoorden). Zonder hulp (een examen):
   `uitwerking = False` en `tweede_kans = False` op het object (de Oefenaar zet ze).
