@@ -29,7 +29,7 @@ BEWAARD = {
     "taal.werkwoordspelling.vt_sterk", "taal.werkwoordspelling.vd", "taal.werkwoordspelling.naar_vt",
     "wiskunde.eenheden.omzetten",
     "wiskunde.getallen.plaatswaarde", "wiskunde.getallen.afronden", "wiskunde.getallen.deelbaarheid",
-    "wiskunde.getallen.getallenlijn", "wiskunde.getallen.vergelijken",
+    "wiskunde.getallen.getallenlijn",
     "wiskunde.hoofdrekenen.tafels", "wiskunde.hoofdrekenen.plusmin", "wiskunde.hoofdrekenen.maaldeel10",
     "wiskunde.hoofdrekenen.dubbelhelft", "wiskunde.hoofdrekenen.splitsen",
     "wiskunde.cijferen.optellen", "wiskunde.cijferen.aftrekken", "wiskunde.cijferen.vermenigvuldigen",

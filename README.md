@@ -34,9 +34,10 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - herkent denkfouten (bv. *"bij compenseren moest je 1 aftrekken, je deed het omgekeerd"*)
   - vanaf het 1ste middelbaar ook met negatieve getallen
 - **Getallen:** plaatswaarde (E, T, H … t, h, d), afronden, deelbaarheid (kenmerken, delers; vanaf het 6de
-  ook priemgetallen, ggd en kgv), **vergelijken en ordenen** (0.46: <, >, =, vanaf het 4de ook ≤ en ≥; het grootste
-  of kleinste kiezen met a, b, c of d; getallen in volgorde zetten met de pijltjes of de muis) en de **getallenlijn**:
+  ook priemgetallen, ggd en kgv) en de **getallenlijn**:
   - aflezen bij een pijl, sprongen (plus = naar rechts, min = naar links), een thermometer met negatieve getallen
+  - vergelijken en ordenen (0.46): <, >, =, vanaf het 4de ook ≤ en ≥; het grootste of kleinste kiezen met a, b, c
+    of d; getallen in volgorde zetten met de pijltjes of de muis
   - **aanduiden**: zet de pijl met `←` `→` of een muisklik op het juiste streepje; ligt het getal tussen twee
     streepjes, dan **zoom je in** met `+` of het scrollwiel (en terug met `−`)
 - **Cijferen** onder elkaar in een rooster: optellen, aftrekken en vermenigvuldigen (ook met 2 cijfers en

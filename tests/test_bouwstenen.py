@@ -1,5 +1,6 @@
 """De bouwstenen van 0.46 (werk/wiskunde/README.md): B1 de gewone meerkeuzevraag, B2 de ordenlijst, B3 vergelijken
-met ≤ en ≥, en het onderwerp dat ze toont (Getallen › Vergelijken en ordenen)."""
+met ≤ en ≥, en waar ze nu staan: soorten vragen bij Getallen › Getallenlijn (de vader: wat bij een bestaand onderwerp
+past, komt erbij als soort vraag)."""
 
 import curses
 import random
@@ -21,7 +22,7 @@ except ImportError:
     from test_schermen import naar as naar_onderwerp
 
 D = Decimal
-O = G.VERGELIJKEN
+O = G.GETALLENLIJN
 LINKS, RECHTS, NEER = curses.KEY_LEFT, curses.KEY_RIGHT, curses.KEY_DOWN
 STOP = [ESC] * 7
 
@@ -67,10 +68,12 @@ class TestKern(unittest.TestCase):
         for jaar in leerjaren.LEERJAREN:
             for _ in range(400):
                 v = O.maak(jaar, rng=rng)
+                if v.data["soort"] not in G.VERGELIJK_SOORTEN:
+                    continue
                 self.assertTrue(v.sleutel.startswith(O.id + ":"))
                 self.assertIsNotNone(O.onderwerp_van_sleutel(v.sleutel))
                 self.assertTrue(O.uitleg(v) and O.tip(v))
-                gegeven = O.lees_vraag(v, v.antwoord) if v.invoer in ("vergelijk", "janee") else v.antwoord
+                gegeven = O.lees_vraag(v, v.verwacht)  # ook "b) 1 250" en "1 025 < 1 205" zijn te lezen
                 self.assertTrue(O.nakijken(v, gegeven), (v.tekst, v.verwacht))
                 self.assertIsNone(O.diagnose(v, gegeven))
                 if v.invoer == "orden":
@@ -79,6 +82,12 @@ class TestKern(unittest.TestCase):
                 if v.invoer == "meerkeuze":
                     self.assertEqual(len(set(v.model.opties)), 4)
         self.assertNotIn("klopt", O.parameters("3")["soorten"])  # ≤ en ≥ vanaf het 4de leerjaar
+        self.assertIn("klopt", O.parameters("4")["soorten"])
+
+    def test_meerkeuze_lezen(self):
+        v = keuze_vraag()
+        self.assertEqual([O.lees_vraag(v, t) for t in ("a", "B", "a) 0,5", "0,45", "e", "0,7")],
+                         ["0,5", "0,45", "0,5", "0,45", None, None])
 
     def test_denkfouten(self):
         self.assertEqual(O.diagnose(vergelijk_vraag("0.5", "0.45"), "<")[0], "langer_is_groter")

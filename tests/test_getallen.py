@@ -88,6 +88,8 @@ class TestGeneratoren(unittest.TestCase):
         elif o is G.DEELBAARHEID and d["soort"] == "deelbaar":
             self.assertEqual(v.antwoord, "ja" if d["n"] % d["deler"] == 0 else "nee")
             self.assertEqual(v.invoer, "janee")
+        elif o is G.GETALLENLIJN and d["soort"] in G.VERGELIJK_SOORTEN:
+            pass  # vergelijken en ordenen: tests/test_bouwstenen.py
         elif o is G.GETALLENLIJN:
             lijn = v.model
             self.assertIsInstance(lijn, Getallenlijn)
@@ -106,11 +108,16 @@ class TestGeneratoren(unittest.TestCase):
 
     def test_negatief_pas_vanaf_5(self):
         rng = random.Random(2)
+        def kleinste(v):
+            if v.data["soort"] in G.VERGELIJK_SOORTEN:
+                return min(D(g) for g in v.data.get("getallen", [v.data.get("a"), v.data.get("b")]))
+            return v.model.van
+
         for _ in range(200):
             v = G.GETALLENLIJN.maak("4", rng=rng)
-            self.assertGreaterEqual(v.model.van, 0)
+            self.assertGreaterEqual(kleinste(v), 0)
             self.assertNotEqual(v.data["soort"], "temperatuur")
-        self.assertTrue(any(G.GETALLENLIJN.maak("5", rng=rng).model.van < 0 for _ in range(200)))
+        self.assertTrue(any(kleinste(G.GETALLENLIJN.maak("5", rng=rng)) < 0 for _ in range(200)))
 
     def test_ggd_kgv_pas_vanaf_6(self):
         rng = random.Random(3)

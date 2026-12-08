@@ -41,11 +41,32 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
 - **De menu-indeling:** 10 wiskundedomeinen, Breuken en procenten wordt **Breuken** + **Procenten**, nieuw
   **Data, kans en logica**. Het hoofdmenu verandert niet.
 - 1–10 februari bevroren; de snijlijn hieronder als het krap wordt.
+- **Inpassen, niet verspreiden** (de vader en zijn team, 8/12): wat bij een bestaand onderwerp past, wordt daar een
+  extra soort vraag (door elkaar in dezelfde reeks), geen nieuw menu-item; anders wordt het te verspreid. Een nieuw
+  onderwerp alleen als niets past. Zo gaan de "NIEUW"-onderwerpen van de kaart (vragen alleen als het niet duidelijk
+  is):
+
+  | Was nieuw | Wordt een soort vraag bij |
+  |---|---|
+  | Vergelijken en ordenen | Getallen › Getallenlijn (gedaan in W1) |
+  | Getallen lezen en schrijven | Getallen › Plaatswaarde |
+  | Patronen (getallenrijen) | Getallen › Getallenlijn |
+  | Handig rekenen | Hoofdrekenen › Slim × en : en Optellen en aftrekken |
+  | Bewerkingen begrijpen | verdeeld over de onderwerpen van Hoofdrekenen |
+  | Foutenjager | Cijferen (een soort vraag bij elke bewerking) |
+  | Kalender | Tijd, geld en snelheid › Tijd |
+  | Aflezen (thermometer, weegschaal, maatbeker) | Meten (en de thermometer van de Getallenlijn) |
+  | Meten in het echt | Meten › Maten gemengd |
+  | Gemiddelde | Vraagstukken |
+
+  Blijven nieuw (niets past): Verhoudingen, Figuren, Spiegelen en het domein Data, kans en logica.
 
 ## Fasen (▶ = nu)
 - [ ] ▶ **W1 · 0.46.0 · `w1-bouwstenen`:** B1 Keuze (een gewone meerkeuzevraag a/b/c/d voor elk onderwerp, muis en
   toetsen), B3 vergelijken met ≤ en ≥, B2 Ordenlijst (getallen in volgorde zetten: pijltjes of muis), het domein
   Breuken en procenten gesplitst in Breuken en Procenten. Geen nieuwe onderwerpen behalve wat de bouwstenen toont.
+  **Stand:** alles gebouwd en getest (de vergelijk-soorten bij de Getallenlijn); nog: volledige suite, aapjestests,
+  tmux, PR.
 - [ ] **W2 · 0.47.0 · `w2-getallen`:** C1 (Vergelijken en ordenen, Getallen lezen en schrijven met B7, Patronen
   (getallen), Plaatswaarde+, Getallenlijn+, Afronden+) + de leerlijnen van C2 (L3 tot 1 000, alle tafels in L3,
   TE × TE, rest, kommagetallen tot 1 d, × 0,5 in L5).
@@ -59,7 +80,16 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   repetitie.
 
 ## Afwijkingen en kleine keuzes (bijhouden per versie)
-- (nog niets)
+- **W1:** "Vergelijken en ordenen" (C1) kwam al in W1, om de bouwstenen te tonen, en werd na de regel "inpassen" van
+  de vader soorten vragen bij de **Getallenlijn** (`vergelijk`, `klopt` = ≤ ≥ vanaf L4, `grootste` = meerkeuze,
+  `orden` = ordenlijst; 5 getallen en ook van groot naar klein vanaf L5). Geen nieuw kern-id, geen nieuw menu-item.
+- **W1:** de menu-ids van Breuken en Procenten zijn nieuw (`wiskunde.breuken.*`, `wiskunde.procenten.*`); ze worden
+  nergens bewaard ("Verder" bewaart het kern-id). De domein-ids staan wel in de Gemengd-keuze: een bewaarde
+  `wiskunde.breuken_procenten` leest als Breuken + Procenten (`kern/instellingen.py`, GESPLITSTE_THEMAS; geen
+  migratie, de opslag verandert niet).
+- **W1:** ≤ en ≥ typt het kind als `<=` en `>=` (een toetsenbord heeft ze niet); bij "Welk teken past?" telt elk teken
+  dat klopt (3 ≤ 5 is ook juist). Meerkeuze: geen tweede kans (zoals Schatten: raden is te makkelijk); de ordenlijst
+  wel. In ASCII-terminals worden ≤ ≥ tot < > (één teken blijft één teken).
 
 ## Waarom
 De 42 werkbestanden (van 4/12, uit het leerplan Op.stap; de vader stak er veel werk in) vragen elk om oefeningen die

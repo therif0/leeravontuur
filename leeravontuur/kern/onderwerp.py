@@ -12,6 +12,7 @@ from fractions import Fraction
 
 from . import foutlog, leerlijnen
 from .leerjaren import LEERJAREN
+from .modellen import LETTERS
 from .getal import GetypteBreuk, fmt, fmt_breuk, lees_breuk, lees_getal
 from .vaardigheden import DENKFOUTEN, Vaardigheid, registreer
 
@@ -230,6 +231,15 @@ class Onderwerp:
             return t if t in ("<", ">", "=") else None
         if v.invoer in ("breuk", "balk"):
             return lees_breuk(tekst)
+        if v.invoer == "meerkeuze":  # "b", "b) 1 250" of "1 250": de tekst van de optie
+            opties = list(getattr(v.model, "opties", []))
+            t = tekst.strip()
+            letter = t[:1].lower()
+            if letter and LETTERS.find(letter) in range(len(opties)) and (len(t) == 1 or t[1] == ")"):
+                return opties[LETTERS.index(letter)]
+            return t if t in opties else None
+        if v.invoer == "orden":  # "1 025 < 1 205 < 1 250": zoals de ordenlijst het geeft
+            return " ".join(tekst.split()) or None
         return self.lees(tekst)
 
     def onderwerp_van_sleutel(self, sleutel):
