@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.44.1 — De melding bij Vraagstukken staat in het klad
+- Bij **Vraagstukken › Oplossen** staat elke melding (ook "Dit kan ik niet lezen." en de lange uitleg na een fout
+  antwoord) nu **helemaal in het vak Klad**, onderaan. Vroeger stond ze in het vak Vraag en viel een lange melding na
+  twee regels weg (issue #102). Zo blijft het vak Vraag rustig; de korte hint (de toetsen) blijft er wel.
+- Op een smal venster (bv. 80×24) staat het vak Klad nu in elke stap onder de vraag, met Tip ernaast (vroeger alleen
+  in stap 3 en 4), zodat de melding er altijd in past. Op een breed venster stond het klad al altijd naast de vraag.
+- De Speurneus en Schatten en controleren hebben geen klad: daar blijft de melding in het vak Vraag.
+
 ## 0.44.0 — Het scherm Venster bij het opstarten
 - **Is het venster kleiner dan 120×40** (de beste grootte), dan zie je bij het opstarten eerst het scherm **Venster**,
   nog vóór het titelscherm. Het toont hoe groot het venster nu is en wat elke grootte betekent (80×24, 100×30,

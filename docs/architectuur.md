@@ -289,8 +289,10 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   het klad en terug (`van`), ↑↓ = een andere stap (`toets_vakken`), Shift-Tab niets; zonder `vakken` alles zoals
   vroeger. Het object tekent in losse stukken (`teken_tekst` met de rol `vraagzin`, `teken_lees`, `teken_plan`,
   `teken_controle`, `teken_samenvatting`, `stappen_regels`). De indeling: `oefenscherm(..., klad=True, vraag_b=VRAAG_B)` (een klad-kolom als het verhaal
-  ongebroken past), anders het klad onder Vraag in stap 3 en 4 (`KLAD_B`) met Tip ernaast; de rechterkolom = het
-  maatje (`MAATJE_H`) en daaronder Stappen. Nakijken en bewaren: zoals vroeger (`tests/test_oefenscherm.TestVraagstuk` vergelijkt de bewaarde
+  ongebroken past), anders het klad onder Vraag in elke stap (`KLAD_ONDER_B`, sinds 0.44.1) met Tip ernaast; de
+  rechterkolom = het maatje (`MAATJE_H`) en daaronder Stappen. De melding (`obj.melding`) staat helemaal onderaan in
+  het vak Klad (`klad_melding`, #102), niet in Vraag; in Vraag blijft alleen de hint. De Speurneus en Schatten (geen
+  klad) houden hun melding in Vraag. Nakijken en bewaren: zoals vroeger (`tests/test_oefenscherm.TestVraagstuk` vergelijkt de bewaarde
   antwoorden). Zonder hulp (een examen):
   `uitwerking = False` en `tweede_kans = False` op het object (de Oefenaar zet ze).
   Speurneus (`"speur"`, `SpeurInvoer`) en Schatten en controleren (`"keuze"`, `KeuzeInvoer`) gaan door dezelfde lus

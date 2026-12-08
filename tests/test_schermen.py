@@ -484,6 +484,22 @@ class TestVraagstuk(Basis):
         self.assertEqual(o.punten_saldo(app.kind.id), 5)  # (2 × 10) : 2 − 2 × 3 = 4 → minstens 5
         self.assertEqual(len(o.herhaalbak(app.kind.id)), 1)  # pas na een tweede kans: herhalen
 
+    def test_melding_helemaal_in_het_klad(self):
+        """#102 (0.44.1): de melding van Oplossen staat helemaal in het vak Klad (onder Vraag of als kolom), niet in
+        Vraag; ook op 80×24 en ook in stap 1 (na een fout antwoord zonder klad)."""
+        fout = self.v.model.stappen[0].uitkomst
+        toetsen = [*self.start(), "a", *self.antwoord(fout), OK, ESC, ESC, ESC, ESC, ESC]
+        for h, w in ((24, 80), (30, 100), (40, 120)):
+            scherm, _ = self.speel(toetsen, hoogte=h, breedte=w)
+            beeld = next(b for b in scherm.beelden if "! Dat is" in b).split("\n")
+            kop = next(i for i, r in enumerate(beeld) if "┤ Klad ├" in r)
+            kx = beeld[kop].index("┤ Klad ├") - 2  # de linkerrand van het vak Klad
+            mel = [i for i, r in enumerate(beeld) if "! Dat is" in r]
+            self.assertEqual(len(mel), 1, (h, w))
+            self.assertGreater(mel[0], kop, (h, w))
+            self.assertGreater(beeld[mel[0]].index("! Dat is"), kx, (h, w))  # binnen Klad, niet in Vraag
+            self.assertTrue(any("stap voor stap." in r[kx:] for r in beeld[mel[0]:]), (h, w))  # helemaal
+
     def test_aanduiden_met_de_muis_en_ascii(self):
         scherm, _ = self.speel([*self.start()], voorrang={"ascii": True})
         beeld = next(b for b in scherm.beelden if "koopt" in b).split("\n")

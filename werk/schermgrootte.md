@@ -4,7 +4,11 @@
 
 **Hervatten:** V1 op branch `venster-v1` (0.44.0), V2 erop gestapeld op `venster-v2` (0.44.1). Elke versie een pull
 request naar `main`; samenvoegen pas na akkoord van de vader. Daarna een volledig verslag.
-**Nu:** V1: code, tests en documenten klaar; bewijs (suite, aapjes, beelden, tmux) loopt.
+**Nu:** V1 klaar (PR #110). V2 gebouwd (variant A), wacht op de keuze van de vader:
+- **A (gebouwd):** op een smal venster staat het klad in elke stap onder Vraag (anders paste de lange melding na een
+  fout antwoord in stap 1 nergens). Gevolg: op 80×24 geen spiekbrief meer in stap 1 en 2 (vroeger in 766 van de
+  1 133 beelden).
+- **B:** op een smal venster in stap 1 en 2 de oude indeling met spiekbrief; de melding daar helemaal in Vraag.
 
 ## Waarom
 De vader testte Vraagstukken › Oplossen op 80×24: de melding ("! Dit kan ik niet lezen. Kijk je getallen en tekens
