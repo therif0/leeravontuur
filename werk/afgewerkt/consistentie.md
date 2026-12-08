@@ -1,12 +1,11 @@
 # Consistentie: één codepad, één stijl
 
-**Status:** in aanbouw (de vader: "actie", 8/12/2026; de vragen zijn beantwoord, zie "Beslist"). Bouwt verder op
-`werk/oude-schermen-weg.md` (C en D zijn gebouwd: 0.39.1 en 0.40.0). **Niets verandert voor het kind**, behalve wat
-onder "Te beslissen" staat.
+**Status:** gebouwd (0.43.1–0.43.3, samengevoegd 8/12/2026: therif0/leeravontuur#103, #104, #106). Bouwde verder op
+`werk/afgewerkt/oude-schermen-weg.md`. **Niets veranderde voor het kind.** Wat overblijft, staat in issues: #102
+(afgekapte melding/hint) en #105 (geen `/` in een datum in het ouderdeel); de vader beslist.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** E1 (0.43.1, PR #103), E2 (0.43.2, PR #104) en E3 (0.43.3, `consistentie-e3`) klaar: het stoppunt, het
-  verslag aan de vader. Samenvoegen na zijn akkoord, in volgorde #103, #104, E3.
+- **Nu:** klaar. E1 (0.43.1, #103), E2 (0.43.2, #104) en E3 (0.43.3, #106) zijn samengevoegd.
   Gevonden in E1: afgekapte melding/hint in Vraagstukken en Taal = issue #102 (de vader beslist). De melding-grens
   van het invoer-object (2 eronder, 3 ernaast) en `OPDRACHT_BREED`/`KOP` vond E1 niet: in E2 meegenomen.
 - **Eerst opnieuw meten:** de audit is gemeten op 0.40.0; sinds 0.40.1–0.43.0 veranderden `oefenscherm.py`,
