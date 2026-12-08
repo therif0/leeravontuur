@@ -144,5 +144,19 @@ class TestFoutenjager(unittest.TestCase):
                     self.assertNotEqual(o.klad_voor(v), "verplicht")
 
 
+
+class TestSnelrekenen(unittest.TestCase):
+    def test_alleen_kale_sommen(self):
+        """Snelrekenen krijgt geen rest, meerkeuze of verhaal (het scherm kan alleen een getal lezen)."""
+        from leeravontuur.kern import snelrekenen as SR
+        for soort in SR.SOORTEN:
+            for jaar in ("3", "4", "5", "6"):
+                for i in range(150):
+                    o, v = SR.vraag(soort, jaar, rng=random.Random(i))
+                    self.assertEqual(v.invoer, "getal", v.tekst)
+                    self.assertIsInstance(v.antwoord, D, v.tekst)
+                    self.assertLessEqual(len(v.tekst), 30, v.tekst)
+
+
 if __name__ == "__main__":
     unittest.main()
