@@ -1,5 +1,5 @@
 """De vaste werkwijze van elke oefening (docs/architectuur.md): de soorten invoer en hun hints, de tweede kans, het
-klad, de teksten na een tip. Eén plaats voor de Oefenaar en de vakken die hij tekent (oefenscherm, taalvakken,
+klad. De teksten voor het kind staan in kern/werkwijze.py. Eén plaats voor de Oefenaar en de vakken die hij tekent (oefenscherm, taalvakken,
 vraagstukvakken)."""
 
 from . import balk as B
@@ -10,24 +10,6 @@ from . import werkwoord as WW
 from . import zinsdelen as ZD
 
 REEKS = 10
-LOF = ["Goed zo!", "Super!", "Knap gedaan!", "Prima!", "Helemaal juist!", "Top!"]
-HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -5",
-         "janee": "Typ ja of nee en druk Enter.",
-         "lijn": "Pijl ▼ op het juiste streepje en Enter. Ligt het ertussen? Zoom in met +",
-         "breuk": "Typ een breuk met /: 3/4 · een gemengd getal met een spatie: 1 3/4",
-         "vergelijk": "Typ < (kleiner dan), > (groter dan) of = (gelijk aan) en druk Enter.",
-         "duur": "Typ uren en minuten, bv. 2 u 15 min (of 2u15).",
-         "klok": "Typ zoals altijd: 11.15 of 1115 (de : komt vanzelf). Backspace = terug.",
-         "woord": "Typ scherp, recht, stomp, gestrekt of vol en druk Enter.",
-         "plek": "Eerst de letter (of x), dan het getal (of y): bv. C4 of (3, −2).",
-         "klokwoord": "Typ in woorden, bv. kwart over drie of vijf voor half vier."}
-ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 3/4).",
-              "vergelijk": "Typ <, > of =.",
-              "duur": "Typ uren en minuten, bv. 2 u 15 min. Minuten: hoogstens 59.",
-              "klok": "Typ een tijdstip, bv. 11.15 u. Minuten: hoogstens 59.",
-              "woord": "Typ scherp, recht, stomp, gestrekt of vol.",
-              "plek": "Typ bv. C4 (of (3, −2) in een assenstelsel).",
-              "klokwoord": "Typ bv. kwart over drie, half vier of vijf voor half vier."}
 VAK = {"klokwoord": 22}  # breedte van het antwoordvak (anders VAK_STANDAARD)
 VAK_STANDAARD = 12
 # invoersoorten met een eigen invoer-object
@@ -38,9 +20,6 @@ INVOER = {**R.INVOER, **B.INVOER, **VI.INVOER, **T.INVOER, "zinsdelen": ZD.Zinsd
 GEEN_TWEEDE_KANS = {"janee", "vergelijk"} | {k for k, c in INVOER.items() if getattr(c, "geen_tweede_kans", False)}
 KLAD, ANTWOORD = "klad", "antwoord"
 KLAD_BREED = 54
-KLAD_HINT = "Rekenregel + Enter (bv. 70 : 7 = 10) · lege regel of Tab = antwoord"
-MEER_HULP = " Nog hulp nodig? Druk nog eens F1: de leerstof."  # na de laatste tip (#20)
-KORT_HULP = " Nog eens F1: de leerstof."  # na de hulp van een invoer-object
 
 
 def vraagtekst(v):

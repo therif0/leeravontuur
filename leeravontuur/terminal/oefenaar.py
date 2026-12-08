@@ -9,17 +9,19 @@ taalvakken.py (Zinsdelen, Werkwoordspelling). De vaste werkwijze (soorten invoer
 import curses
 import random
 from decimal import Decimal
+from types import SimpleNamespace
 
 from ..kern import avatar as A
 from ..kern import herhaling, leerjaren, reeks, selectie
 from ..kern import punten as P
 from ..kern.klad import analyseer
-from . import maatje
+from ..kern.werkwijze import BEWAARD, LOF, MEER_HULP, tip_titel
+from . import vak
 from .oefenscherm import OefenScherm
-from .scherm import ENTER, ENTER_TOETS, ESC
+from .scherm import ENTER, ENTER_TOETS, ESC, HULP
 from .taalvakken import TaalVakken
 from .vraagstukvakken import VraagstukVakken
-from .werkwijze import INVOER, LOF, MEER_HULP, REEKS, vraagtekst
+from .werkwijze import INVOER, REEKS, vraagtekst
 
 
 class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
@@ -96,64 +98,104 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                 return self._stel_vraag_scherm(kr, o, v, soort, ses, nr, resultaten, vrij)
             return self._stel_vraag(kr, o, v, soort, ses, nr, resultaten, vrij)
 
-    def _stel_vraag_scherm(self, kr, o, v, soort, ses, nr, resultaten, vrij):
-        """Een vraag met een invoer-object dat het hele scherm onder de voortgang zelf tekent (terminal/tabel.py).
-        De Oefenaar tekent de voortgang en het maatje, en kijkt na, bewaart en geeft de punten."""
+    # ---- de ene lus voor elke vraag (E2, 0.43.2) --------------------------------------
+    # Elke soort vraag (gewoon antwoordvak, invoer-object, vraagstuk of Taal, eigen scherm) gebruikt dezelfde lus en
+    # hetzelfde bewaren; per soort verschillen alleen de knoppen, het tekenen en wat een toets doet.
+
+    def vraag_lus(self, kr, nr, vrij, t, knoppen, teken, toets, volgende="volgende vraag", eerst=None,
+                  scroll=lambda k: True):
+        """Tot de vraag nagekeken is en het kind verder wil. t = de staat (goed, buf, spring); knoppen() = de knoppen
+        tijdens de vraag; teken() tekent alles; toets(k) = een toets tijdens de vraag (nakijken zet t.goed).
+        eerst(k) = True als de toets al afgehandeld is (vóór de spiekbrief: F3); scroll(k) = mag de spiekbrief deze
+        toets nemen (de getallenlijn houdt het wiel voor zichzelf). Geeft (antwoord, goed?, stoppen?) of None bij
+        Esc (al bevestigd in het kader: Scherm.bewaak, #33)."""
         s = self.s
-        obj = INVOER[v.invoer](v, o)
-        obj.app, obj.vrij = self.app, vrij
-        goed, gezicht, ballon, spring = None, "normaal", "", False
-        self.herkansing = False
-        ses.vraag_getoond()
-        lof = random.choice(LOF) if obj.lof else ""
         while True:
             if s.te_klein():
                 continue
-            if goed is None:
-                knoppen = obj.knoppen()
-            else:
+            if t.goed is not None:
                 laatste = not vrij and nr == self.totaal - 1
-                knoppen = [("Enter", "naar je resultaat" if laatste else obj.volgende, ENTER_TOETS), ("Esc", "stoppen", ESC)]
-            s.nieuw(kr, knoppen)
-            self.teken_scherm(obj, ses, soort, nr, resultaten, vrij, goed, gezicht, ballon, spring)
-            if spring:
+                kn = [("Enter", "naar je resultaat" if laatste else volgende, ENTER_TOETS), ("Esc", "stoppen", ESC)]
+            else:
+                kn = knoppen()
+            s.nieuw(kr, kn)
+            teken()
+            if t.spring:
                 s.pauze(170)
-                spring = False
+                t.spring = False
                 continue
-            self.open = goed is None  # voor de bewaker: nog niet nagekeken
+            self.open = t.goed is None  # voor de bewaker: nog niet nagekeken
             k = s.toets()
             if k == curses.KEY_RESIZE:  # opnieuw tekenen (ook na "Nee, verder" in het kader)
                 continue
-            if goed is not None:
-                if k in ENTER or k == ord(" "):
-                    return obj.buf, goed, False
-                if k == ESC:
-                    return obj.buf, goed, True
+            if eerst and eerst(k):
                 continue
-            if k == ESC:  # al bevestigd in het kader (Scherm.bewaak, #33)
+            if scroll(k) and self.spiek_zicht and (top := vak.scroll_stap(k, *self.spiek_zicht)) is not None:
+                self.spiek_top = max(0, top)  # de spiekbrief scrolt
+                continue
+            if t.goed is not None:
+                if k in ENTER or k == ord(" "):
+                    return t.buf, t.goed, False
+                if k == ESC:
+                    return t.buf, t.goed, True
+                continue
+            if k == ESC:
                 s.cursor(False)
                 return None
+            toets(k)
+
+    def zonder_f1(self, knoppen):
+        """Zonder hulp (een examen): geen knop F1."""
+        return knoppen if self.hulp.tips else [kn for kn in knoppen if kn[2] != HULP]
+
+    def bewaar_antwoord(self, ses, o, v, t, buf, goed, d, hulp, extra, springt=True):
+        """Na het nakijken, voor elke soort vraag: bewaren (met de punten) en het maatje laten reageren.
+        Geeft (de tijd, de punten) als tekst voor de kop."""
+        self.laatste_d = d
+        ses.antwoord(v.sleutel, vraagtekst(v), buf.strip(), goed, d[0] if d else None, hulp=hulp,
+                     extra=extra, verwacht=v.verwacht, vaardigheid=o.id, leerjaar=v.leerjaar)
+        t.gezicht, t.ballon = A.reactie(goed, ses.op_rij, d[0] if d else None)
+        t.spring = goed and springt and self.app.inst.animaties and self.app.inst.avatar
+        return self.tijd_tekst(ses), (f"  +{ses.laatste_punten} punten" if ses.laatste_punten else "")
+
+    def zonder_uitslag(self, t):
+        """Zonder hulp (een examen): niet zeggen of het juist was; het maatje blijft gewoon."""
+        t.gezicht, t.ballon, t.spring = "normaal", "", False
+        t.kop, t.rol = BEWAARD, "info"
+
+    def _stel_vraag_scherm(self, kr, o, v, soort, ses, nr, resultaten, vrij):
+        """Een vraag met een invoer-object dat het hele scherm onder de voortgang zelf tekent (terminal/tabel.py).
+        De Oefenaar tekent de voortgang en het maatje, en kijkt na, bewaart en geeft de punten."""
+        obj = INVOER[v.invoer](v, o)
+        obj.app, obj.vrij = self.app, vrij
+        t = SimpleNamespace(goed=None, buf="", gezicht="normaal", ballon="", spring=False)
+        self.herkansing = False
+        ses.vraag_getoond()
+        lof = random.choice(LOF) if obj.lof else ""
+
+        def toets(k):
             uit = obj.toets(k)
             if obj.wil_spiekbrief:  # na de tip: de spiekbrief (#20); Esc = terug naar de vraag
                 obj.wil_spiekbrief = False
                 self.spiekbrief(kr + ["Leerstof"], o, v)
-                continue
+                return
             if uit is None:
-                continue
+                return
             buf, getal = uit
-            goed = o.nakijken(v, getal)
+            t.goed = goed = o.nakijken(v, getal)
             d = o.diagnose(v, getal)
-            self.laatste_d = d
             self.uitslag_extra = obj.uitslag or {}
-            ses.antwoord(v.sleutel, vraagtekst(v), buf.strip(), goed, d[0] if d else None, hulp=obj.hulp_gebruikt,
-                         extra=obj.extra, verwacht=v.verwacht, vaardigheid=o.id, leerjaar=v.leerjaar)
-            tijd = self.tijd_tekst(ses)
-            punten = f"  +{ses.laatste_punten} punten" if ses.laatste_punten else ""
-            gezicht, ballon = A.reactie(goed, ses.op_rij, d[0] if d else None)
-            spring = goed and obj.springt and self.app.inst.animaties and self.app.inst.avatar
+            tijd, punten = self.bewaar_antwoord(ses, o, v, t, buf, goed, d, obj.hulp_gebruikt, obj.extra,
+                                                springt=obj.springt)
+            t.buf = obj.buf
             if not self.hulp.uitleg_na:
-                gezicht, ballon, spring = "normaal", "", False
+                self.zonder_uitslag(t)
             obj.nagekeken(goed, d, tijd, punten, lof, self.hulp.uitleg_na)
+
+        return self.vraag_lus(kr, nr, vrij, t, obj.knoppen,
+                              lambda: self.teken_scherm(obj, ses, soort, nr, resultaten, vrij, t.goed, t.gezicht,
+                                                        t.ballon, t.spring),
+                              toets, volgende=obj.volgende, scroll=lambda k: False)
 
     @classmethod
     def volgende_tip(cls, o, v, tips, nr, kb, spiek=False):
@@ -171,7 +213,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
     def _tip(o, v, tips, i, aantal, kb):
         if not tips and kb is None:
             return "Tip: lees de vraag nog eens rustig."
-        kop = f"Tip {i} van {aantal}" if aantal > 1 else "Tip"
+        kop = tip_titel(i if aantal > 1 else 0, aantal)
         if i <= len(tips):
             return f"{kop}: {tips[i - 1]}"
         opl = o.oplossing_of_niets(v)

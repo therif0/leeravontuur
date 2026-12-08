@@ -10,6 +10,7 @@ import curses
 import textwrap
 
 from ..kern import verhaal as V
+from ..kern.werkwijze import KLAD_NAKIJKEN, LEEG
 from ..kern.wiskunde import vraagstukken as VS
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .invoer import Plaats
@@ -17,10 +18,7 @@ from .kladblad import LEEG_ENTER, Kladblad
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 
 X = 2                       # linkerrand
-KOP = 15                    # waar de inhoud van een stap begint
 LEES, PLAN, REKEN, CONTROLE = range(4)
-OPWOORD = {"+": "optellen", "−": "aftrekken", "×": "vermenigvuldigen", ":": "delen", "omzet": "omzetten",
-           "pct": "het procent berekenen", "heel": "delen", "rest": "delen (de rest)", "boven": "delen"}
 PLAN_TOETS = {"+": "+", "-": "−", "−": "−", "x": "×", "X": "×", "*": "×", ":": ":", "/": ":", "o": "omzetten"}
 ANTW_TEKENS = set("0123456789,.€ -:umin")  # ook 11.20 en 1 u 35 min
 NAAST_MAATJE, MAATJE_ONDER = 58, 9   # tot rij 9 staat rechts het maatje: daar is een regel hoogstens 58 breed
@@ -32,6 +30,7 @@ class VraagstukInvoer(Plaats):
     geen_tweede_kans = True  # een eigen tweede kans per stap
     uitwerking = True        # na het nakijken de oplossing tonen; zonder hulp (een examen) niet: dat zet de Oefenaar
     tweede_kans = True       # de eigen tweede kans (een hulpje en klad maken); een examen: uit (zet de Oefenaar)
+    aantal_tips = VS.AANTAL_TIPS
 
     def __init__(self, v, o):
         self.v, self.o, self.m = v, o, v.model
@@ -76,7 +75,7 @@ class VraagstukInvoer(Plaats):
         k = [("Tab", ("uit het klad" if self.fase == REKEN else "klad") if self.vakken else "volgende stap", TAB)]
         if self.fase == LEES:
             k.append(("Spatie", "aanduiden" if not self.onder else "kiezen", ord(" ")))
-        k.append(("F1", "leerstof" if self.tips_op else f"tip ({max(0, 4 - self.tips)} over)", HULP))
+        k.append(("F1", "leerstof" if self.tips_op else f"tip ({max(0, self.aantal_tips - self.tips)} over)", HULP))
         k.append(("Enter", "controleren" if self.fase == CONTROLE else "ok", ENTER_TOETS))
         return k + [("Esc", "stoppen", ESC)]
 
@@ -464,7 +463,7 @@ class VraagstukInvoer(Plaats):
     # ---- nakijken ------------------------------------------------------------------------------------
     def controleer(self):
         if not self.antw.strip():
-            self.melding, self.melding_rol = "Typ eerst je antwoord.", "fout"
+            self.melding, self.melding_rol = LEEG, "fout"
             return None
         getal = self.o.lees_vraag(self.v, self.antw)
         if getal is None:
@@ -483,7 +482,7 @@ class VraagstukInvoer(Plaats):
                 hulp += " Maak eens klad: duid eerst de gegevens aan en reken stap voor stap."
                 self.ga(LEES)
             else:
-                hulp += " Kijk je klad nog eens na." + (f" {analyse['eerste'][2]}" if analyse["eerste"] else "")
+                hulp += KLAD_NAKIJKEN + (f" {analyse['eerste'][2]}" if analyse["eerste"] else "")
                 self.ga(REKEN)
             self.melding, self.melding_rol = "! " + hulp, "accent"
             self.antw = ""
@@ -519,39 +518,21 @@ class VraagstukInvoer(Plaats):
 
     # ---- tips ----------------------------------------------------------------------------------------
     def volgende_tip(self):
-        if self.tips >= 4:
-            self.tiptekst = "Meer tips zijn er niet. Probeer iets en kijk na het nakijken naar de uitleg."
+        if self.tips >= self.aantal_tips:
+            self.tiptekst = VS.GEEN_TIPS_MEER
             return
         self.tips += 1
-        m = self.m
-        if self.tips == 1:
-            self.tiptekst = ("Tip 1: de belangrijke woorden en de getallen die je nodig hebt, zijn nu aangeduid in "
-                             "het verhaal.")
-        elif self.tips == 2:
-            self.tiptekst = f"Tip 2: gevraagd is {m.gevraagd}" + (f" (in {m.eenheid})." if m.eenheid else ".")
-        elif self.tips == 3:
-            rest = [OPWOORD.get(st.op, st.op) for st in m.stappen[1:]]
-            self.tiptekst = "Tip 3: " + m.stappen[0].hint + (f" Daarna: {', dan '.join(rest)}." if rest else "")
-        else:
-            analyse = VS.analyseer_klad(m, [r for _, r in self.klad])
-            nodig = [k for k, g in m.gegevens.items() if g.nodig]
-            if analyse["eerste"]:
-                self.tiptekst = "Tip 4: " + analyse["eerste"][2]
-            elif not all(n in self.aangeduid for n in nodig):
-                self.tiptekst = "Tip 4: je hebt nog niet alle getallen aangeduid die je nodig hebt (stap 1)."
-            elif not self.klad:
-                self.tiptekst = f"Tip 4: begin je klad (stap 3) met {m.stappen[0].naam}."
-            else:
-                ontbreekt = [st.naam for st in m.stappen if st.id not in analyse["gedekt"]]
-                self.tiptekst = ("Tip 4: je klad ziet er goed uit. Nog uit te rekenen: " + ", ".join(ontbreekt) + "."
-                                 if ontbreekt else "Tip 4: je klad is klaar. Schrijf je antwoord in stap 4.")
-        if len(textwrap.wrap(self.tiptekst + " Nog eens F1: de leerstof.", 76)) <= 2:
-            self.tiptekst += " Nog eens F1: de leerstof."
+        self.tiptekst = VS.tip(self.m, self.tips, [r for _, r in self.klad], self.aangeduid)
+
+    @property
+    def tip_getoond(self):
+        """Het nummer in de rand van het vak Tip ("Tip 2 van 4")."""
+        return min(self.tips, self.aantal_tips)
 
     @property
     def tips_op(self):
-        """Alle tips gegeven: de Oefenaar opent dan bij ? de spiekbrief (#20)."""
-        return self.tips >= 4
+        """Alle tips gegeven: de Oefenaar opent dan bij F1 de spiekbrief (#20)."""
+        return self.tips >= self.aantal_tips
 
     def spiekbrief_bekeken(self):
         self.tips += 1  # telt als een tip (voor de punten)
@@ -653,7 +634,7 @@ class SpeurInvoer(_MetTip):
         """De schermen met vakken: wat onder het verhaal komt, als (tekst, rol, klik) per rij, gebroken op breed.
         kort: als het vak te klein is (eens een regel gekozen: alleen die regel, geen lege rijen)."""
         bezig, m = uitslag is None, self.m
-        uit = [(stuk, "bold", None) for stuk in textwrap.wrap(f"{m.wie} loste het zo op. Zit er een fout in?", breed)]
+        uit = [(stuk, "bold", None) for stuk in textwrap.wrap(VS.speur_vraag(m), breed)]
         if not kort:
             uit.append(("", "", None))
         for i, tekst in enumerate(m.regels, 1):

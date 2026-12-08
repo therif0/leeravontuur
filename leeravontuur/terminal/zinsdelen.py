@@ -18,7 +18,6 @@ from ..kern.taal import zinsontleding as Z
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .stappenhulp import StappenHulp
 
-OPDRACHT_BREED = 56    # tot rij 9 staat rechts het maatje
 VERDELEN = "verdelen"
 LETTERS = {"p": "pv", "o": "o", "g": "wwg", "n": "nwg", "l": "lv", "m": "mv", "b": "bwb"}
 VRAAG = {"pv": "Zoek de persoonsvorm (pv).", "o": "Zoek het onderwerp (o).",
@@ -404,7 +403,7 @@ class ZinsdelenInvoer(StappenHulp):
 
     def volgende(self):
         self.stap += 1
-        self.tip_nr, self.tiptekst = 0, ""
+        self.tip_nr, self.tiptekst, self.tip_getoond = 0, "", 0
         self.cur = self.anker = 0
         self.gekozen = set()
         if self.stap < len(self.stappen):
@@ -480,7 +479,7 @@ class ZinsdelenInvoer(StappenHulp):
             uit = Z.nakijken_vrij(self.zin, self.gevraagd, self.markering)
             label = next((l for l, (juist, _) in uit.items() if not juist), None)
             if label is None:
-                self.tiptekst = "Alles ziet er juist uit. Druk Enter om na te kijken."
+                self.tiptekst, self.tip_getoond = "Alles ziet er juist uit. Druk Enter om na te kijken.", 0
                 return
         tips = Z.TIP_VERDELEN if label == VERDELEN else Z.tips(self.zin, label)
         kop = "twee" if self.zin.samengesteld else label

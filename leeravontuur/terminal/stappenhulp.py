@@ -12,6 +12,7 @@ class StappenHulp(Plaats):
 
     def begin_hulp(self):
         self.tips, self.tip_nr, self.tiptekst = 0, 0, ""
+        self.tip_getoond = 0  # het nummer van de tip die er nu staat (0 = geen nummer): "Tip 2 van 3" in de rand
         self.tweede_kans = True     # de Oefenaar zet het volgens de Hulp (een examen later: uit)
         self.spiekbrief_aan = True  # idem: na de laatste tip opent F1 de spiekbrief (bij het kopje van de stap)
         self.aantal_tips = 2
@@ -21,11 +22,12 @@ class StappenHulp(Plaats):
         self.aantal_tips = len(tips)
         self.v.data["spiek_kop"] = kop
         if self.tip_nr >= len(tips):
-            self.tiptekst = "Meer tips zijn er niet. Probeer het, en lees daarna de uitleg."
+            self.tiptekst, self.tip_getoond = "Meer tips zijn er niet. Probeer het, en lees daarna de uitleg.", 0
             return
         self.tips += 1
         self.tiptekst = f"Tip {self.tip_nr + 1}: {tips[self.tip_nr]}"
         self.tip_nr += 1
+        self.tip_getoond = self.tip_nr
         if self.tip_nr >= len(tips) and self.spiekbrief_aan:
             self.tiptekst += " Nog eens F1: de leerstof."
 
@@ -37,7 +39,7 @@ class StappenHulp(Plaats):
     def spiekbrief_bekeken(self):
         """Na de spiekbrief begint het weer bij tip 1 (de vaste werkwijze)."""
         self.tips += 1
-        self.tip_nr, self.tiptekst = 0, ""
+        self.tip_nr, self.tiptekst, self.tip_getoond = 0, "", 0
 
     def hulp(self, o):
         return self.tiptekst

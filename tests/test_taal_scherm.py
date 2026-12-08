@@ -15,6 +15,8 @@ try:
 except ImportError:  # ook zo te starten: python -m unittest discover -s tests
     from test_schermen import ESC, F1, OK, Basis, naar, staat_in
 
+OPDRACHT_BREED = 56  # de opdracht past naast het maatje (vroeger een constante in de terminal)
+
 L, R = curses.KEY_LEFT, curses.KEY_RIGHT
 SP, TAB = " ", "\t"
 ONDERWERP = "taal.zinsontleding.zinsdelen"
@@ -253,9 +255,9 @@ class TestDeTekstPast(unittest.TestCase):
                         obj.vrij = vrij
                         self.assertLessEqual(len(obj.hint_tekst()), 72, (jaar, label, obj.hint_tekst()))
                     if label != ZD.VERDELEN:
-                        self.assertLessEqual(len(f"Stap 1 van 3: {obj.vraag()}"), ZD.OPDRACHT_BREED, obj.vraag())
+                        self.assertLessEqual(len(f"Stap 1 van 3: {obj.vraag()}"), OPDRACHT_BREED, obj.vraag())
                 namen = " · ".join(f"{l.upper()} {ZD.LETTERS[l]}" for l in ZD.LETTERS if ZD.LETTERS[l] in obj.gevraagd)
-                self.assertLessEqual(len(namen), ZD.OPDRACHT_BREED)
+                self.assertLessEqual(len(namen), OPDRACHT_BREED)
 
 
 class TestZonderTweedeKans(unittest.TestCase):

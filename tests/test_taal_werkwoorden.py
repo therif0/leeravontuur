@@ -17,6 +17,8 @@ try:
 except ImportError:  # ook zo te starten: python -m unittest discover -s tests
     from test_schermen import ESC, F1, OK, Basis, naar, staat_in
 
+OPDRACHT_BREED = 56  # de opdracht past naast het maatje (vroeger een constante in de terminal)
+
 TAB = "\t"
 TT, VT = W.TEGENWOORDIGE_TIJD, W.VERLEDEN_TIJD_ZWAK
 STERK, VD, NAAR = W.VERLEDEN_TIJD_STERK, W.VOLTOOID_DEELWOORD, W.ZET_IN_DE_VERLEDEN_TIJD
@@ -240,8 +242,8 @@ class TestElkOnderwerpInElkLeerjaar(unittest.TestCase):
                         self.assertEqual(stappen[-1].naam, "vorm")
                         for i, st in enumerate(stappen):
                             kop = st.vraag if len(stappen) == 1 else f"Stap {i + 1} van {len(stappen)}: {st.vraag}"
-                            self.assertLessEqual(len(kop), WS.OPDRACHT_BREED, kop)
-                            self.assertLessEqual(len(st.sub), WS.OPDRACHT_BREED, st.sub)
+                            self.assertLessEqual(len(kop), OPDRACHT_BREED, kop)
+                            self.assertLessEqual(len(st.sub), OPDRACHT_BREED, st.sub)
                             self.assertEqual(len(st.tips), 2, st.naam)
                             v.data["spiek_kop"] = st.kop  # (dat doet het scherm bij F1)
                             self.assertIn(o.kop_op_spiekbrief(v), koppen, (o.id, st.naam))

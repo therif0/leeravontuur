@@ -9,14 +9,13 @@ De toetsen, klikken en het nakijken blijven in terminal/zinsdelen.py en terminal
 kern/taal/.
 """
 
-import re
 
 from . import indeling as I
 from . import vak
+from ..kern.werkwijze import GEEN_TIPS, KORT_HULP, tip_titel, tip_zonder_nummer
 from .indeling import Rechthoek
 from .scherm import TAB
 from .tekst import hint_regels, regels
-from .werkwijze import KORT_HULP
 
 
 class TaalVakken:
@@ -25,17 +24,16 @@ class TaalVakken:
     def taal_tip(self, obj, spiek):
         """Wat in het vak Tip komt: (titel, knop in de rand, tekst, rol)."""
         if not self.hulp.tips:
-            return "Tip", "", "Geen tips in deze reeks.", "dim"
+            return "Tip", "", GEEN_TIPS, "dim"
         if not obj.tiptekst:
             return "Tip", "F1", f"F1 = tip 1 van {obj.tip_aantal()}" + (", daarna de leerstof." if spiek else "."), \
                 "dim"
-        nummer = re.match(r"^Tip (\d+): ", obj.tiptekst)
-        tekst = obj.tiptekst[nummer.end():] if nummer else obj.tiptekst  # het nummer staat in de rand
+        tekst = tip_zonder_nummer(obj.tiptekst)  # het nummer staat in de rand
         if tekst.endswith(KORT_HULP):
             tekst = tekst[:-len(KORT_HULP)]
         if spiek and obj.tips_op:
             tekst += KORT_HULP
-        titel = f"Tip {nummer.group(1)} van {obj.aantal_tips}" if nummer else "Tip"
+        titel = tip_titel(obj.tip_getoond, obj.aantal_tips)
         return titel, "F1 leerstof" if spiek and obj.tips_op else "F1 volgende", tekst, "accent"
 
     def teken_taal(self, o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg,
@@ -79,10 +77,7 @@ class TaalVakken:
         if werk_h:
             obj.teken_vak(s, y + 1, b.x, b.w, uitslag, examen)
             y += 1 + werk_h
-        for i, stuk in enumerate(mel):
-            s.put(y + i, b.x, stuk, obj.melding_rol)
-        for i, stuk in enumerate(hint):
-            s.put(y + max(1, len(mel)) + i, b.x, stuk, "dim")
+        vak.melding_hint(s, y, b.x, mel, obj.melding_rol, hint)
         self.spiek_zicht = None
         if bezig:
             v.data["spiek_kop"] = obj.spiek_kop()  # de leerstof staat open: ▸ bij de stap van nu

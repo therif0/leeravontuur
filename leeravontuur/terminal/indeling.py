@@ -28,6 +28,7 @@ KOP_MAX = 3                  # de kop boven de vraag
 MELDING_MAX = 4              # de melding onder het antwoord (gewoon scherm; de hint loopt tot onderaan)
 MELDING_UITLEG_MAX = 6       # de melding in het vak Uitleg na het nakijken
 MELDING_KLEIN_MAX = HINT_KLEIN_MAX = 2  # in de smalle vakken van Vraagstukken en Taal
+MELDING_ONDER_MAX, MELDING_NAAST_MAX = 2, 3  # een invoer-object: de melding eronder of ernaast
 
 
 @dataclass(frozen=True)

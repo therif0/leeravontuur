@@ -27,20 +27,21 @@ from ..kern import overzicht as OZ
 from ..kern.getal import fmt
 from ..kern.klad import analyseer
 from ..kern.modellen import Getallenlijn, Wijzerklok
+from ..kern.werkwijze import (GEEN_GETAL, GEEN_TIPS, HINTS, KLAD_HINT, KLAD_NAKIJKEN, KORT_HULP, LEEG, LOF,
+                              MAAK_KLAD, MEER_HULP, NOG_EENS, NOG_EENS_MAATJE, NOG_NIET, ONLEESBAAR, SPIEK_TIP,
+                              kop_fout, kop_goed, kop_onderweg, tip_titel, tip_zonder_nummer)
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .invoer import _Meetvlak
 from .kladblad import LEEG_ENTER, Kladblad, kort
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .tekst import hint_regels, regels, uitleg_regels
-from .werkwijze import (ANTWOORD, GEEN_TWEEDE_KANS, HINTS, INVOER, KLAD, KLAD_BREED, KLAD_HINT, KORT_HULP, LOF,
-                        MEER_HULP, ONLEESBAAR, VAK, VAK_STANDAARD, vraagtekst)
+from .werkwijze import ANTWOORD, GEEN_TWEEDE_KANS, INVOER, KLAD, KLAD_BREED, VAK, VAK_STANDAARD
 
 # de invoer-objecten in het vak Vraag: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
 # schatkaart en de wijzers (fase 4b)
 INVOER_VAK = {"rooster", "staart", "balk", "veld", "coord", "wijzers"}
 GEEN_TIP = {"rooster": "F1 = een tip voor dit vakje.", "staart": "F1 = een tip voor deze stap."}
 RUSTIG = curses.KEY_F3  # Rustig: alleen Vraag, Antwoord en Klad (de keuze van het kind wordt onthouden)
-SPIEK_TIP = "Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraag."
 
 
 def gewoon(v):
@@ -77,107 +78,73 @@ class OefenScherm:
         """Een invoer-object in vakken: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
         schatkaart en de wijzers (fase 4b). Hetzelfde nakijken en bewaren als _stel_gewoon, ook de tweede
         kans (niet waar het object zelf stap voor stap nakijkt: GEEN_TWEEDE_KANS)."""
-        s = self.s
         obj = INVOER[v.invoer](v, o)
         if hasattr(obj, "plaatswaarden"):  # het rooster: de keuze van het kind (#18)
             obj.plaatswaarden = self.app.inst.plaatswaarden
         if hasattr(obj, "zet_niveau"):  # het rooster: hulp op Makkelijk en Normaal (#19)
             obj.zet_niveau(self.niveau)
         spiek = bool(o.spiekbrief()) and self.hulp.spiekbrief
-        goed, buf, getal, d, extra = None, "", None, None, ""
-        tip = tip_gebruikt = False
-        laatste_hulp = None  # nog eens F1 op dezelfde plek = de spiekbrief
-        gezicht, ballon, spring = "normaal", "", False
-        kop, rol, uitleg = "", "", []
+        t = SimpleNamespace(goed=None, buf="", tip=False, gezicht="normaal", ballon="", spring=False, kop="", rol="",
+                            uitleg=[], eerste_fout=None, laatste_hulp=None)  # laatste_hulp: nog eens F1 = de spiekbrief
+        tip_gebruikt = False
         tweede = v.invoer not in GEEN_TWEEDE_KANS and self.hulp.tweede_kans
-        eerste_fout = None
         self.kans_melding = ""  # na een eerste fout: het hulpje (tot de volgende toets), in plaats van obj.melding
         self.spiek_top, self.spiek_zicht = None, None  # None = bij het stuk van de vraag; zicht = (top, plaats)
         self.herkansing = False
         ses.vraag_getoond()
         lof = random.choice(LOF)
-        while True:
-            if s.te_klein():
-                continue
-            if goed is not None:
-                laatste = not vrij and nr == self.totaal - 1
-                knoppen = [("Enter", "naar je resultaat" if laatste else "volgende vraag", ENTER_TOETS),
-                           ("Esc", "stoppen", ESC)]
-            else:
-                knoppen = obj.knoppen()
-            if not self.hulp.tips:  # zonder hulp (een examen): geen F1
-                knoppen = [kn for kn in knoppen if kn[2] != HULP]
-            s.nieuw(kr, knoppen)
-            self.teken(o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg,
-                       gezicht, ballon, spring)
-            if spring:
-                s.pauze(170)
-                spring = False
-                continue
-            self.open = goed is None  # voor de bewaker: nog niet nagekeken
-            k = s.toets()
-            if k == curses.KEY_RESIZE:
-                continue
-            if self.spiek_zicht and (top := vak.scroll_stap(k, *self.spiek_zicht)) is not None:  # de spiekbrief
-                self.spiek_top = max(0, top)
-                continue
-            if goed is not None:
-                if k in ENTER or k == ord(" "):
-                    return buf, goed, False
-                if k == ESC:
-                    return buf, goed, True
-                continue
-            if k == ESC:  # al bevestigd in het kader (Scherm.bewaak, #33)
-                s.cursor(False)
-                return None
+
+        def toets(k):
+            nonlocal tip_gebruikt
             if k == HULP:
                 if not self.hulp.tips:
-                    continue
-                tip = tip_gebruikt = True
+                    return
+                t.tip = tip_gebruikt = True
                 hulp = obj.hulp(o)
-                if spiek and hulp == laatste_hulp:
-                    laatste_hulp, tip = None, False
+                if spiek and hulp == t.laatste_hulp:
+                    t.laatste_hulp, t.tip = None, False
                     self.spiekbrief(kr + ["Leerstof"], o, v)
                 else:
-                    laatste_hulp = hulp
-                continue
+                    t.laatste_hulp = hulp
+                return
             uit = obj.toets(k)
             if getattr(obj, "plaatswaarden", None) not in (None, self.app.inst.plaatswaarden):
                 self.app.inst.plaatswaarden = obj.plaatswaarden  # p: onthouden voor dit kind
                 self.app.bewaar()
             if uit is None:
                 self.kans_melding = ""
-                continue
-            buf, getal = uit
+                return
+            t.buf, getal = uit
             goed = o.nakijken(v, getal) and not obj.fouten
             d = (obj.diagnose or o.diagnose_rijen(v, obj.rijen())) or o.diagnose(v, getal)
-            if not goed and tweede and eerste_fout is None:  # de tweede kans (zoals _stel_gewoon)
-                eerste_fout = buf.strip()
-                self.kans_melding = (d[1] if d else "Nog niet juist.") + " Probeer nog eens."
-                goed, d, getal = None, None, None
-                gezicht, ballon = "denken", "Probeer nog eens!"
-                continue
-            self.laatste_d = d
-            self.herkansing = eerste_fout is not None
+            if not goed and tweede and t.eerste_fout is None:  # de tweede kans (zoals _stel_gewoon)
+                t.eerste_fout = t.buf.strip()
+                self.kans_melding = (d[1] if d else NOG_NIET) + NOG_EENS
+                t.gezicht, t.ballon = "denken", NOG_EENS_MAATJE
+                return
+            t.goed = goed
+            self.herkansing = t.eerste_fout is not None
             extra_data = {"stapfouten": obj.fouten} if obj.fouten else {}
-            if eerste_fout is not None:
-                extra_data["eerste_fout"] = eerste_fout
-            ses.antwoord(v.sleutel, vraagtekst(v), buf.strip(), goed, d[0] if d else None, hulp=tip_gebruikt,
-                         extra=extra_data or None, verwacht=v.verwacht, vaardigheid=o.id, leerjaar=v.leerjaar)
-            extra = self.tijd_tekst(ses) + (f"  +{ses.laatste_punten} punten" if ses.laatste_punten else "")
-            gezicht, ballon = A.reactie(goed, ses.op_rij, d[0] if d else None)
-            spring = goed and self.app.inst.animaties and self.app.inst.avatar
+            if t.eerste_fout is not None:
+                extra_data["eerste_fout"] = t.eerste_fout
+            tijd, punten = self.bewaar_antwoord(ses, o, v, t, t.buf, goed, d, tip_gebruikt, extra_data or None)
+            extra = tijd + punten
             if goed:
-                kop, rol, uitleg = "✔ " + lof + extra, "goed", self.uitwerking(o, v) if vrij else []
+                t.kop, t.rol, t.uitleg = kop_goed(lof, extra), "goed", self.uitwerking(o, v) if vrij else []
             elif obj.fouten and getal == v.antwoord:
-                kop, rol = f"! De uitkomst klopt, maar onderweg ging het {obj.fouten} keer mis.{extra}", "accent"
-                uitleg = ([d[1]] if d else []) + o.uitleg(v)
+                t.kop, t.rol = kop_onderweg(obj.fouten, extra), "accent"
+                t.uitleg = ([d[1]] if d else []) + o.uitleg(v)
             else:
-                kop, rol = f"✘ Niet juist. Het juiste antwoord is {v.verwacht}.{extra}", "fout"
-                uitleg = ([d[1]] if d else []) + self.uitwerking(o, v)
-            if not self.hulp.uitleg_na:  # zonder hulp (een examen): niet zeggen of het juist was
-                gezicht, ballon, spring = "normaal", "", False
-                kop, rol, uitleg = "Je antwoord is bewaard.", "info", []
+                t.kop, t.rol = kop_fout(v.verwacht, extra), "fout"
+                t.uitleg = ([d[1]] if d else []) + self.uitwerking(o, v)
+            if not self.hulp.uitleg_na:
+                self.zonder_uitslag(t)
+                t.uitleg = []
+
+        return self.vraag_lus(kr, nr, vrij, t, lambda: self.zonder_f1(obj.knoppen()),
+                              lambda: self.teken(o, v, obj, soort, ses, nr, resultaten, vrij, t.goed, t.tip, spiek,
+                                                 t.kop, t.rol, t.uitleg, t.gezicht, t.ballon, t.spring),
+                              toets)
 
     # ---- tekenen in vakken -------------------------------------------------------------
     # bovenaan de reeks; links Vraag, Tip (of de uitleg) en de Spiekbrief; rechts het maatje (terminal/indeling.py).
@@ -218,7 +185,7 @@ class OefenScherm:
             mx, mw, my = b.x + ob + 3, b.w - ob - 3, oy + 3
         else:
             mx, mw, my = b.x, b.w, onder + 1
-        mel = regels(melding, mw)[:3 if naast else 2] if bezig and melding else []
+        mel = regels(melding, mw)[:I.MELDING_NAAST_MAX if naast else I.MELDING_ONDER_MAX] if bezig and melding else []
         hint = hint_regels(obj.hint, mw) if bezig else []  # de hele hint (#86)
         grens = onder if naast else links.onder - 4  # de onderrand van Vraag, dan Tip: minstens 3 rijen
         tussen = max(1, len(mel))  # een rij voor de melding, ook als er (nog) geen is
@@ -229,12 +196,9 @@ class OefenScherm:
         while hint and my + tussen + len(hint) > grens:
             hint.pop()
         if bezig:  # de melding en de hint: onder het object (na een lege rij) of ernaast
-            for i, stuk in enumerate(mel):
-                s.put(my + i, mx, stuk, melding_rol)
-            for i, stuk in enumerate(hint):
-                s.put(my + tussen + i, mx, stuk, "dim")
+            onder_hint = vak.melding_hint(s, my, mx, mel, melding_rol, hint, tussen)
             if not naast:
-                onder = my + tussen + len(hint)
+                onder = onder_hint
         if bezig:
             vraag_r, tip_r, spiek_r = I.verdeel(links, onder - links.y + 1, True, spiek)
         else:
@@ -309,7 +273,7 @@ class OefenScherm:
             self.teken_uitleg(r, rol, [(kop, rol), ("", "")] + list(uitleg))
             return
         if not self.hulp.tips:
-            tekst, trol = "Geen tips in deze reeks.", "dim"
+            tekst, trol = GEEN_TIPS, "dim"
         elif tip:
             tekst, trol = obj.hulp(o), "accent"
             if spiek and len(regels(tekst + KORT_HULP, tw)) <= r.h - 2:
@@ -399,58 +363,36 @@ class OefenScherm:
         self.herkansing = False
         ses.vraag_getoond()
         lof = random.choice(LOF)
-        while True:
-            if s.te_klein():
-                continue
+
+        def knoppen():
             rustig = self.app.inst.rustig
-            if t.goed is not None:
-                laatste = not vrij and nr == self.totaal - 1
-                knoppen = [("Enter", "naar je resultaat" if laatste else "volgende vraag", ENTER_TOETS),
-                           ("Esc", "stoppen", ESC)]
+            tip_knop = "leerstof" if spiek and t.tip_nr % periode == periode - 1 else "tip"
+            if lijnen:  # aanduiden: de pijl, zoomen en Enter
+                eerst = [("←→", "pijl", None), ("+", "zoom in", ord("+")), ("−", "zoom uit", ord("-")),
+                         ("Enter", "hier!", ENTER_TOETS)]
             else:
-                tip_knop = "leerstof" if spiek and t.tip_nr % periode == periode - 1 else "tip"
-                if lijnen:  # aanduiden: de pijl, zoomen en Enter
-                    eerst = [("←→", "pijl", None), ("+", "zoom in", ord("+")), ("−", "zoom uit", ord("-")),
-                             ("Enter", "hier!", ENTER_TOETS)]
-                else:
-                    eerst = ([("Tab", "antwoord" if t.focus == KLAD else "klad", TAB)] if kb else []) + [
-                        ("Enter", "regel nakijken" if t.focus == KLAD else "controleren", ENTER_TOETS)]
-                knoppen = eerst + ([("F1", tip_knop, HULP)] if self.hulp.tips else []) + [
-                    ("Esc", "stoppen", ESC), ("F3", "alles tonen" if rustig else "rustig", RUSTIG)]
-            s.nieuw(kr, knoppen)
-            self.teken_gewoon(o, v, t, soort, ses, nr, resultaten, vrij, spiek, aantal, periode)
-            if t.spring:
-                s.pauze(170)
-                t.spring = False
-                continue
-            self.open = t.goed is None  # voor de bewaker: nog niet nagekeken
-            k = s.toets()
-            if k == curses.KEY_RESIZE:
-                continue
+                eerst = ([("Tab", "antwoord" if t.focus == KLAD else "klad", TAB)] if kb else []) + [
+                    ("Enter", "regel nakijken" if t.focus == KLAD else "controleren", ENTER_TOETS)]
+            return eerst + ([("F1", tip_knop, HULP)] if self.hulp.tips else []) + [
+                ("Esc", "stoppen", ESC), ("F3", "alles tonen" if rustig else "rustig", RUSTIG)]
+
+        def rustig_toets(k):
             if k == RUSTIG:  # Rustig aan of uit: onthouden voor dit kind
-                self.app.inst.rustig = not rustig
+                self.app.inst.rustig = not self.app.inst.rustig
                 self.app.bewaar()
-                continue
-            wiel = isinstance(k, tuple) and k[0] == "scroll"
-            if lijnen and wiel and t.goed is None:  # op de getallenlijn zoomt het wiel (zoals altijd)
-                pass
-            elif self.spiek_zicht and (top := vak.scroll_stap(k, *self.spiek_zicht)) is not None:  # de spiekbrief
-                self.spiek_top = max(0, top)
-                continue
-            if t.goed is not None:
-                if k in ENTER or k == ord(" "):
-                    return t.buf, t.goed, False
-                if k == ESC:
-                    return t.buf, t.goed, True
-                continue
-            if k == ESC:  # al bevestigd in het kader (Scherm.bewaak, #33)
-                s.cursor(False)
-                return None
-            if rustig and k != HULP:  # in Rustig staat een tip er maar even
+                return True
+            return False
+
+        def scroll(k):  # op de getallenlijn zoomt het wiel (zoals altijd)
+            return not (lijnen and isinstance(k, tuple) and k[0] == "scroll" and t.goed is None)
+
+        def toets(k):
+            nonlocal tip_gebruikt, eerste_fout, klad_ok, analyse
+            if self.app.inst.rustig and k != HULP:  # in Rustig staat een tip er maar even
                 t.tip = False
             if k == HULP:
                 if not self.hulp.tips:  # zonder hulp (een examen): F1 doet niets
-                    continue
+                    return
                 t.tip = tip_gebruikt = True
                 t.tip_nr += 1
                 t.tiptekst = self.volgende_tip(o, v, tips, t.tip_nr, kb, spiek)
@@ -460,7 +402,7 @@ class OefenScherm:
                     else:  # geen plaats (of Rustig): over het hele scherm, zoals altijd
                         t.tip = False
                         self.spiekbrief(kr + ["Leerstof"], o, v)
-                continue
+                return
             if kb and isinstance(k, tuple) and k[0] in ("focus", "klad"):  # een klik op het klad of het antwoord
                 if k[0] == "klad":
                     t.focus = KLAD
@@ -469,7 +411,7 @@ class OefenScherm:
                     t.focus = k[1]
                 if t.focus != KLAD:
                     kb.rond_af()
-                continue
+                return
             if kb and k == TAB:
                 t.melding = ""
                 if t.focus == KLAD:  # een regel zonder Enter verdwijnt niet: eerst nakijken (#22)
@@ -477,34 +419,33 @@ class OefenScherm:
                     kb.rond_af()
                     t.melding, t.melding_rol = kb.melding, kb.melding_rol or "fout"
                 t.focus = ANTWOORD if t.focus == KLAD else KLAD
-                continue
+                return
             if kb and t.focus == KLAD:
                 kb.melding = ""
                 if kb.toets(k, teken_van(k), KLAD_BREED) == LEEG_ENTER:
                     t.focus = ANTWOORD
                 t.melding, t.melding_rol = kb.melding, kb.melding_rol or "fout"
-                continue
+                return
             if lijnen:  # aanduiden: ←→, + −, het wiel of een klik; Enter = hier
                 t.cursor, klaar = self.lijn_toets(lijnen, t.cursor, k, v)
                 if not klaar:
-                    continue
+                    return
                 t.buf = fmt(lijnen[-1].streepjes()[t.cursor])
             elif k not in ENTER:
                 if digi and (ch := teken_van(k)) is not None and klok_cijfers(t.buf + ch) is None:
-                    continue  # het klokje neemt alleen wat een tijdstip kan worden
+                    return  # het klokje neemt alleen wat een tijdstip kan worden
                 t.buf = s.bewerk(t.buf, k, VAK.get(v.invoer, VAK_STANDAARD))
                 t.melding = ""
-                continue
+                return
             getal = o.lees_vraag(v, t.buf)
             if verplicht and getal is not None:  # eerst het klad: zien hoe het kind het aanpakt
                 ok, nodig = o.klad_klaar(v, kb.gelezen)
                 if not ok:
                     t.melding, t.melding_rol, t.focus = nodig, "accent", KLAD
-                    continue
+                    return
             if getal is None:
-                t.melding, t.melding_rol = ("Typ eerst je antwoord." if not t.buf.strip() else ONLEESBAAR.get(
-                    v.invoer, "Dat is geen getal. Gebruik een komma voor kommagetallen, bv. 0,25.")), "fout"
-                continue
+                t.melding, t.melding_rol = (LEEG if not t.buf.strip() else ONLEESBAAR.get(v.invoer, GEEN_GETAL)), "fout"
+                return
             goed = o.nakijken(v, getal)
             d = o.diagnose(v, getal)
             opl = o.oplossing_of_niets(v) if kb else None
@@ -514,32 +455,31 @@ class OefenScherm:
             if not goed and tweede and eerste_fout is None:
                 # de tweede kans: een hulpje (als de denkfout herkend is) en de vraag om klad te maken
                 eerste_fout = t.buf.strip()
-                hulp = d[1] if d else "Nog niet juist."
+                hulp = d[1] if d else NOG_NIET
                 if kb:
-                    hulp += (" Maak eens klad (Tab): reken stap voor stap." if not kb.regels else
-                             " Kijk je klad nog eens na." + (f" {analyse['eerste'][2]}" if analyse and
-                                                             analyse["eerste"] else ""))
+                    hulp += (MAAK_KLAD if not kb.regels else
+                             KLAD_NAKIJKEN + (f" {analyse['eerste'][2]}" if analyse and analyse["eerste"] else ""))
                 else:
-                    hulp += " Probeer nog eens."
+                    hulp += NOG_EENS
                 t.melding, t.melding_rol = hulp, "fout"
                 if not lijnen:  # op de getallenlijn blijft de pijl staan
                     t.buf = ""
-                t.gezicht, t.ballon = "denken", "Probeer nog eens!"
-                continue
+                t.gezicht, t.ballon = "denken", NOG_EENS_MAATJE
+                return
             t.goed = goed
             werkwijze = {"tips": t.tip_nr, "eerste_fout": eerste_fout}
             if kb:
                 werkwijze.update(klad=kb.teksten, klad_ok=klad_ok)
             extra_data = {k_: w for k_, w in werkwijze.items() if w not in (None, 0, [])}
             self.herkansing = eerste_fout is not None
-            self.laatste_d = d
-            ses.antwoord(v.sleutel, vraagtekst(v), t.buf.strip(), goed, d[0] if d else None, hulp=tip_gebruikt,
-                         extra=extra_data or None, verwacht=v.verwacht, vaardigheid=o.id, leerjaar=v.leerjaar)
-            extra = self.tijd_tekst(ses) + (f"  +{ses.laatste_punten} punten" if ses.laatste_punten else "")
-            t.gezicht, t.ballon = A.reactie(goed, ses.op_rij, d[0] if d else None)
-            t.spring = goed and self.app.inst.animaties and self.app.inst.avatar
+            tijd, punten = self.bewaar_antwoord(ses, o, v, t, t.buf, goed, d, tip_gebruikt, extra_data or None)
             t.status = analyse["status"] if analyse else None
-            self.nagekeken(o, v, t, goed, d, analyse, klad_ok, lof + extra if goed else extra, vrij)
+            self.nagekeken(o, v, t, goed, d, analyse, klad_ok, lof + tijd + punten if goed else tijd + punten, vrij)
+
+        return self.vraag_lus(kr, nr, vrij, t, knoppen,
+                              lambda: self.teken_gewoon(o, v, t, soort, ses, nr, resultaten, vrij, spiek, aantal,
+                                                        periode),
+                              toets, eerst=rustig_toets, scroll=scroll)
 
     def nagekeken(self, o, v, t, goed, d, analyse, klad_ok, extra, vrij):
         """Wat er na het nakijken staat: de kop (in het vak Vraag), de uitleg ("Wat ging er mis?") en, waar de kern
@@ -549,12 +489,12 @@ class OefenScherm:
         waarom = ([st.waarom for st in opl.stappen if st.waarom] or o.uitleg(v)[:2]) if stappen else o.uitleg(v)
         t.zo, t.waarom = [], []
         if goed:
-            t.kop, t.rol = "✔ " + extra, "goed"
+            t.kop, t.rol = kop_goed("", extra), "goed"
             t.na = ["Je klad is helemaal juist. Netjes gewerkt!"] if klad_ok else []
             if vrij:
                 t.zo, t.waarom = stappen, waarom
         else:
-            t.kop, t.rol = f"✘ Niet juist. Het juiste antwoord is {v.verwacht}.{extra}", "fout"
+            t.kop, t.rol = kop_fout(v.verwacht, extra), "fout"
             eerste_klad = analyse["eerste"] if analyse else None
             in_klad = ([] if not eerste_klad else
                        [f"Dat zie je in je klad, regel {eerste_klad[0]} (!)."] if d and eerste_klad[1] == d[0] else
@@ -562,8 +502,8 @@ class OefenScherm:
             t.na = ([d[1]] if d else []) + in_klad
             t.zo, t.waarom = stappen, waarom
         if not self.hulp.uitleg_na:  # zonder hulp (een examen): niet zeggen of het juist was
-            t.gezicht, t.ballon, t.spring = "normaal", "", False
-            t.kop, t.rol, t.na, t.zo, t.waarom, t.status = "Je antwoord is bewaard.", "info", [], [], [], None
+            self.zonder_uitslag(t)
+            t.na, t.zo, t.waarom, t.status = [], [], [], None
 
     def zo_in_kolom(self, ind, t):
         """Komt "Zo kan het" in de klad-kolom (onder jouw klad)? Alleen als er een klad-kolom is en het past (ook in de
@@ -675,14 +615,8 @@ class OefenScherm:
                 fy += 1
             else:
                 mel = regels(t.melding, fw)[:max(1, min(I.MELDING_MAX, max_y - fy))] if t.melding and not in_klad else []  # voor de hint
-                for i, stuk in enumerate(mel):
-                    s.put(fy + i, fx, stuk, t.melding_rol)
-                fy += max(1, len(mel))
-                for stuk in hint_regels(HINTS.get(v.invoer, HINTS["getal"]), fw):  # tot max_y (#86)
-                    if fy >= max_y:
-                        break
-                    s.put(fy, fx, stuk, "dim")
-                    fy += 1
+                hint = hint_regels(HINTS.get(v.invoer, HINTS["getal"]), fw)[:max(0, max_y - fy - max(1, len(mel)))]
+                fy = vak.melding_hint(s, fy, fx, mel, t.melding_rol, hint)  # de hint tot max_y (#86)
         else:
             for stuk in regels(t.kop, fw)[:I.KOP_MAX]:
                 s.put(fy, fx, stuk, t.rol)
@@ -809,15 +743,12 @@ class OefenScherm:
 
     def teken_tip_gewoon(self, t, r, spiek, aantal, periode):
         """Het vak Tip: vóór F1 alleen welke tip er komt; daarna "Tip 2 van 3 ●●○" in de rand en de tip."""
-        s, b = self.s, r.binnen
         i = (t.tip_nr - 1) % periode + 1 if t.tip_nr else 0
         if t.tip and t.tiptekst == SPIEK_TIP:
             titel, tekst, rol = "Leerstof", SPIEK_TIP, "accent"
         elif t.tip and t.tiptekst:
-            titel = f"Tip {i} van {aantal}  " + "●" * i + "○" * (aantal - i) if aantal > 1 else "Tip"
-            tekst = t.tiptekst.removesuffix(MEER_HULP)
-            if tekst.startswith("Tip") and ": " in tekst:  # "Tip 1 van 3: …": het nummer staat al in de rand
-                tekst = tekst.split(": ", 1)[1]
+            titel = tip_titel(i if aantal > 1 else 0, aantal, bolletjes=True)
+            tekst = tip_zonder_nummer(t.tiptekst.removesuffix(MEER_HULP))  # het nummer staat al in de rand
             rol = "accent"
         else:
             volgende = t.tip_nr % periode + 1
