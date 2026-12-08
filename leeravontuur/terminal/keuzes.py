@@ -106,15 +106,18 @@ class OrdenInvoer(_Object):
         self.hint = HINTS["orden"]
 
     def vakken(self):
-        """De vakjes: [(x, tekst)] vanaf x0, allemaal even breed (zo verschuift er niets bij het wisselen)."""
-        b = max(len(t) for t in self.items) + 2
-        tussen = f" {self.m.teken} "
-        if len(self.items) * (b + 2) + (len(self.items) - 1) * len(tussen) > self.breed_tekst():
-            b, tussen = b - 2, f"{self.m.teken}"  # smal: zonder randjes en lucht
-        smal = len(tussen) == 1
+        """De vakjes: [(x, tekst)] vanaf x0, allemaal even breed (zo verschuift er niets bij het wisselen). Past het niet
+        met randjes ("[ 1 205 ] < "), dan zonder randjes, en pas als laatste zonder lucht rond het teken."""
+        lang = max(len(t) for t in self.items)
+        n = len(self.items)
+        for rand, tussen in ((True, f" {self.m.teken} "), (False, f" {self.m.teken} "), (False, self.m.teken)):
+            b = lang + 2 if rand else lang
+            breed = n * (b + 2 if rand else b) + (n - 1) * len(tussen)
+            if breed <= self.breed_tekst():
+                break
         uit, x = [], self.x0
         for t in self.items:
-            uit.append((x, t.center(b) if smal else f"[{t.center(b)}]"))
+            uit.append((x, f"[{t.center(b)}]" if rand else t.rjust(b)))
             x += len(uit[-1][1]) + len(tussen)
         return uit, tussen
 

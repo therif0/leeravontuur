@@ -62,13 +62,13 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   Blijven nieuw (niets past): Verhoudingen, Figuren, Spiegelen en het domein Data, kans en logica.
 
 ## Fasen (▶ = nu)
-- [ ] ▶ **W1 · 0.46.0 · `w1-bouwstenen`:** B1 Keuze (een gewone meerkeuzevraag a/b/c/d voor elk onderwerp, muis en
+- [x] **W1 · 0.46.0 · `w1-bouwstenen`:** B1 Keuze (een gewone meerkeuzevraag a/b/c/d voor elk onderwerp, muis en
   toetsen), B3 vergelijken met ≤ en ≥, B2 Ordenlijst (getallen in volgorde zetten: pijltjes of muis), het domein
   Breuken en procenten gesplitst in Breuken en Procenten. Geen nieuwe onderwerpen behalve wat de bouwstenen toont.
-  **Stand:** alles gebouwd en getest (de vergelijk-soorten bij de Getallenlijn); nog: volledige suite, aapjestests,
-  tmux, PR.
-- [ ] **W2 · 0.47.0 · `w2-getallen`:** C1 (Vergelijken en ordenen, Getallen lezen en schrijven met B7, Patronen
-  (getallen), Plaatswaarde+, Getallenlijn+, Afronden+) + de leerlijnen van C2 (L3 tot 1 000, alle tafels in L3,
+  **Af:** suite, aapjestests, tmux 80×24 (toetsen en muis); PR geopend.
+- [ ] ▶ **W2 · 0.47.0 · `w2-getallen`:** C1 (Vergelijken en ordenen verder: breuk/%/komma door elkaar; Getallen
+  lezen en schrijven met B7 bij Plaatswaarde, Patronen bij de Getallenlijn, Plaatswaarde+, Getallenlijn+, Afronden+;
+  zie "Inpassen") + de leerlijnen van C2 (L3 tot 1 000, alle tafels in L3,
   TE × TE, rest, kommagetallen tot 1 d, × 0,5 in L5).
 - [ ] **W3 · 0.48.0 · `w3-rekenen`:** C2 Handig rekenen, Bewerkingen begrijpen; C3 (schatten, Foutenjager, rest met
   een kenmerk).
