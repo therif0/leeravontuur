@@ -11,8 +11,10 @@ De rijen 0 (de broodkruimel) en h - 1 (de toetsen) horen bij het hele scherm.
 
 from dataclasses import dataclass
 
-MIN_B, MIN_H = 80, 24
-GRENS_B, GRENS_H = 120, 40
+from ..kern.schermmaat import BESTE, MINIMUM
+
+MIN_B, MIN_H = MINIMUM      # de kleinste maat (kern/schermmaat.py: één plaats)
+GRENS_B, GRENS_H = BESTE    # de beste maat: tot hier groeien de vakken mee
 GROOT_H = 30                 # vanaf zoveel rijen: de reeks in een vak en een band van 3 rijen rond de vraag
 MAATJE_B, MAATJE_H = 20, 11  # de kolom van het maatje; zijn vak: 8 rijen pixels, het tekstje en de rand
 KLAD_MIN, KLAD_MAX = 24, 34  # de kolom van het klad: zoveel kolommen moeten over zijn, en hoogstens zo breed

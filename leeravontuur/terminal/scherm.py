@@ -9,9 +9,9 @@ import time
 from dataclasses import dataclass
 
 from . import tekens, thema
+from .indeling import MIN_B, MIN_H
 from .klikzones import Klikzones
 
-MIN_B, MIN_H = 80, 24
 ENTER = (10, 13, curses.KEY_ENTER)
 ENTER_TOETS = ENTER[0]  # de toets achter een knop [Enter] (een klik op de knop = Enter)
 TAB = 9

@@ -29,6 +29,12 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     `tekens.markeer(v.tekst, v.nadruk)` en `Scherm.put` zet dat teken omgekeerd (de rol eromheen met `A_REVERSE`
     omgedraaid, dus ook zonder kleur en op de band). De tekst blijft even lang: afbreken, lucht en afknippen werken.
   - Alles moet passen in 80×24.
+  - De kleinste en de beste maat (80×24 en 120×40) staan op één plaats: `kern/schermmaat.py` (`MINIMUM`, `BESTE`);
+    `terminal/indeling.py` (`MIN_B`, `GRENS_B` …) en `terminal/scherm.py` nemen ze over. Bij het opstarten, vóór het
+    titelscherm en alleen onder 120×40, toont `App.venster_maat` het scherm **Venster** met de teksten van
+    `schermmaat.regels(b, h)` (live bij KEY_RESIZE; Enter = verder, Esc = stoppen). Niet bij "Stoppen op slot" (meteen
+    naar het kind) en niet bij een terugkeer naar het titelscherm. In de schermtests (`NepScherm`) staat het uit,
+    behalve met `NepScherm(..., schermmaat=True)` (`TestVenster`).
 
 ## Gegevens, opslag en stabiliteit
 - Hiërarchie **Vak → Domein → Vaardigheid** (`kern/vaardigheden.py`). Elke vaardigheid heeft een

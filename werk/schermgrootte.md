@@ -1,6 +1,10 @@
 # Schermgrootte: bij het opstarten helpen om de beste grootte te kiezen
 
-**Status:** klaar voor actie (8/12/2026: alle vragen beantwoord). Er wordt niets gebouwd voor de vader "actie" zegt.
+**Status:** in aanbouw ("actie" voor V1 en V2: de vader, 8/12/2026).
+
+**Hervatten:** V1 op branch `venster-v1` (0.44.0), V2 erop gestapeld op `venster-v2` (0.44.1). Elke versie een pull
+request naar `main`; samenvoegen pas na akkoord van de vader. Daarna een volledig verslag.
+**Nu:** V1: code, tests en documenten klaar; bewijs (suite, aapjes, beelden, tmux) loopt.
 
 ## Waarom
 De vader testte Vraagstukken › Oplossen op 80×24: de melding ("! Dit kan ik niet lezen. Kijk je getallen en tekens
@@ -46,7 +50,7 @@ Wat dat zegt:
  Leeravontuur › Venster
 
     Je venster is nu 100 × 30.  Het best is 120 × 40.
-    Sleep de rand van het venster groter, of zet het venster op volledig scherm.
+    Sleep de rand van het venster groter, of zet het op volledig scherm.
 
     ✔ 80 × 24    het kleinste: lange zinnen vallen soms weg,
                  het klad staat onder de vraag
