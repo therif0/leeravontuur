@@ -1,6 +1,6 @@
 # Schermgrootte: bij het opstarten helpen om de beste grootte te kiezen
 
-**Status:** in overleg (8/12/2026). Er wordt niets gebouwd voor de vader "actie" zegt.
+**Status:** klaar voor actie (8/12/2026: alle vragen beantwoord). Er wordt niets gebouwd voor de vader "actie" zegt.
 
 ## Waarom
 De vader testte Vraagstukken › Oplossen op 80×24: de melding ("! Dit kan ik niet lezen. Kijk je getallen en tekens
@@ -14,6 +14,13 @@ groter venster gebeurt dat minder. De schermen groeien mee tot **120×40** (`GRE
   is**; op 120×40 start het programma gewoon.
 - De tekst bij 120×40: **"Optimale grootte. Beste ervaring."**
 - Een hulpje om te meten tijdens het overleg: `venstermaat.py` (niet in de repo).
+- **Alleen bij het opstarten**, **vóór het titelscherm** (het eerste wat je ziet). Tijdens het oefenen niet: de vakken
+  passen zich al aan.
+- **Wordt het 120×40 terwijl het scherm openstaat:** "✔ Zo is het goed!", en Enter = verder (niet vanzelf).
+- **Geen toets "niet meer tonen":** "we zijn in 2026", elke computer haalt 120×40.
+- **#102 samen, maar anders dan de keuzes in de issue:** elke melding van Oplossen (ook "Dit kan ik niet lezen.")
+  komt **helemaal in het vak Klad**, niet meer in Vraag. Zo blijft Vraag rustig, zeker op de optimale grootte. De
+  korte hint (de toetsen) blijft in Vraag. De Speurneus en Schatten hebben geen klad: hun melding blijft in Vraag.
 
 ## Gemeten (8/12, `main` 4c6fffc)
 Alle schermtests (375 tests, ±31 700 beelden) gespeeld op elke grootte. Geteld: hoe vaak een tekst afgekapt wordt
@@ -52,30 +59,25 @@ Wat dat zegt:
 De teksten (behalve die van 120×40) zijn een voorstel; de vader beslist. Kleiner dan 80×24: zoals nu het scherm
 "Het venster is te klein".
 
-## Vragen voor de vader (met aanbeveling)
-1. **Wanneer?** Alleen bij het opstarten (aanbeveling). Tijdens het oefenen passen de vakken zich al aan als het
-   venster van grootte verandert.
-2. **Wordt het 120×40 terwijl het scherm openstaat?** Dan "✔ Zo is het goed!" en Enter = verder (aanbeveling), niet
-   vanzelf verder: het kind ziet dat het gelukt is.
-3. **Een computer die geen 120×40 haalt** (een kleine laptop) ziet het scherm bij elke start. Aanbeveling: een toets
-   "N = niet meer tonen op deze computer", bewaard bij de algemene instellingen (via `kern/opslag.py`, geen migratie).
-4. **#102 eerst of samen?** Aanbeveling: samen, zodat "Beste ervaring" ook bij Vraagstukken klopt (keuze 1 van #102:
-   de melding krijgt de rijen die er zijn, tot 4).
-5. **Op welk scherm?** Aanbeveling: meteen na het titelscherm, voor "Wie ben jij?" (één keer per start, ook voor de
-   ouder).
+## Vragen voor de vader
+Geen: alle vragen zijn beantwoord (zie Gekozen).
 
 ## Inventaris (wat er verandert)
-- [ ] Een nieuw scherm Venster in de terminal; de teksten en de maten uit de kern (welke maat wat betekent), zoals
+- [ ] Een nieuw scherm Venster in de terminal, vóór het titelscherm; de teksten en de maten uit de kern (welke maat wat betekent), zoals
       de andere teksten voor het kind (`kern/werkwijze.py` of een eigen bestand).
 - [ ] `MIN_B, MIN_H` staat twee keer (`terminal/indeling.py`, `terminal/scherm.py`) → één plaats, met de beste maat
       (`GRENS_B, GRENS_H`) erbij.
-- [ ] De klik: Enter en Esc (en N) krijgen een klikzone zoals elke knop.
-- [ ] Tests: het scherm verschijnt alleen onder 120×40, verdwijnt op 120×40, Enter gaat verder, Esc stopt, N
-      onthoudt; op 80×24 past alles. De bestaande schermtests (op 80×24) mogen het scherm niet zien → een
+- [ ] De klik: Enter en Esc krijgen een klikzone zoals elke knop.
+- [ ] Tests: het scherm verschijnt alleen onder 120×40, verdwijnt op 120×40 ("✔ Zo is het goed!"), Enter gaat verder, Esc
+      stopt; op 80×24 past alles. De bestaande schermtests (op 80×24) mogen het scherm niet zien → een
       startargument of instelling om het over te slaan in tests.
 - [ ] Documenten: `docs/architectuur.md`, `docs/testlijst.md`, de handleiding (in `NOG_TE_BESCHRIJVEN` of
       `problemen-oplossen.md`).
 
 ## Fasen (na de keuzes en "actie")
 - **V1 · 0.44.0 — Het scherm Venster.** Met tests, tmux op 80×24, 100×30 en 120×40.
-- **V2 · 0.44.1 — #102** (als de vader het kiest): de melding en de hint bij Vraagstukken en Taal helemaal in beeld.
+- **V2 · 0.44.1 — #102:** de meldingen van Oplossen helemaal in het vak Klad (op elke grootte: als kolom naast de
+  vraag of eronder). Bewijs: de meting van hierboven geeft 0 afgekapte meldingen bij Oplossen; de beelden van de
+  andere oefeningen blijven gelijk.
+- Daarna: de afgekapte hint bij Vraagstukken (gemeten, ook op 120×40) en de melding bij Taal op 80×24 opnieuw
+  meten en aan de vader tonen.

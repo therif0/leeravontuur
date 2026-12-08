@@ -44,7 +44,7 @@ bouwen, op hun gewone plaats.
 | [licentie.md](licentie.md) | in uitvoering (4/12: eigen licentie in 0.28.1; tijdslicenties en demo, uitgeschakeld) |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de vader) |
 | [rekentaal.md](rekentaal.md) | idee, in overleg (3/12: een oefenbundel als voorbeeld; wacht op de keuzes van de vader) |
-| [schermgrootte.md](schermgrootte.md) | in overleg (8/12: bij het opstarten een scherm Venster als het venster kleiner is dan 120×40) |
+| [schermgrootte.md](schermgrootte.md) | klaar voor actie (8/12: een scherm Venster vóór het titelscherm onder 120×40; de meldingen van Oplossen in het vak Klad, #102) |
 | [vaardigheidspunten.md](vaardigheidspunten.md) | idee (4/12: punten per vaardigheid zoals ELO, oefeningen passen zich aan; een grappige rang voor het kind, de echte punten voor de leerkracht) |
 
 ## Afgewerkt (`werk/afgewerkt/`)
