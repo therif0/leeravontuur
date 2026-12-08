@@ -27,7 +27,7 @@ in de huidige periode = in de rij; al de rest = hier geparkeerd. De ideeën zelf
       punten voor de leerkracht; de basis voor het ontdekkersdagboek. Zie [werk/vaardigheidspunten.md](../werk/vaardigheidspunten.md) (4/12).
 
 ## Wiskunde v2 (met feedback; niet meer bevroren sinds 7/12/2026)
-- [ ] Groep C: ✔ #19 (QoL vermenigvuldigen, 0.41.0), #20c (spiekbrieven, rest), #17 (staartdeling: `werk/staartdeling.md`)
+- [ ] Groep C: ✔ #19 (QoL vermenigvuldigen, 0.41.0), #20c (spiekbrieven, rest), ✔ #17 (staartdeling, 0.42.0–0.43.0)
 - [ ] Geparkeerd (`docs/werkwijzen.md`): Ctrl-C, Enter op het resultaat, toets q, Maten volgens de vaste werkwijze,
       lange voetregels, de tip bij "Hoe laat kom je aan?"
 - [ ] Handleidingproject (volledige test + handleiding kind, ouder, coach; schermafdrukken tonen nog 0.19)

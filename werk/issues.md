@@ -5,8 +5,8 @@ schets voor #17; daarna de audit (`werk/consistentie.md`) en de schets voor #95.
 
 **Hervatten:** lees de regel **Nu**; elke fase op een eigen branch met een pull request (zie CLAUDE.md).
 
-**Nu:** I1 en I2 klaar (pull requests open; I2 op `cijferen-maal`, gestapeld op `issues`); #88 gesloten; de schets
-voor #17 staat in `werk/staartdeling.md`. Gestopt: wacht op de vader (samenvoegen, de keuzes van #17, de audit).
+**Nu:** I1 (0.40.1), I2 (0.41.0, #19) en #17 (0.42.0–0.43.0, `werk/afgewerkt/staartdeling.md`) zijn samengevoegd;
+#88 en #17 gesloten. Wacht op de vader: de audit (`werk/consistentie.md`), dan de schets voor #95.
 
 ## De open issues
 | Issue | Wat | Oplossing | Kind merkt | Werk |
@@ -27,7 +27,7 @@ voor #17 staat in `werk/staartdeling.md`. Gestopt: wacht op de vader (samenvoege
 - [x] **I2 · 0.41.0 — Cijferen ×** (#19): Makkelijk = rij 2 schuift vanzelf op (de 0 staat er al), de aanpak onder het
   rooster, de onthouden-rij nagekeken als je naar de uitkomst gaat of Enter duwt (fout = rood + "! Redeneringsfout");
   Makkelijk en Normaal = F1 zegt het als een afgewerkte rij niet klopt. Moeilijk en hoger: niets.
-- [x] **#17:** de schets staat in `werk/staartdeling.md`; wacht op de keuzes van de vader.
+- [x] **#17:** gebouwd in 0.42.0 en 0.43.0 (`werk/afgewerkt/staartdeling.md`); gesloten.
 
 ## Beslist (de vader, 7/12)
 1. **#88:** zo laten, en sluiten.
