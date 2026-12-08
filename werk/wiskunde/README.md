@@ -75,6 +75,12 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   een kenmerk).
   **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen.
 - [ ] ▶ **W4 · 0.49.0 · `w4-breuken`:** B4 Invultabel, B8 het geheel zoeken; C4; C9 Verhoudingen.
+  **Deelplan:** (1) kern: Herkennen + `geheel`, `onecht`, `getallenas`, `deling`; Optellen: denkfouten plus/min
+  verwisseld en omgedraaid, ongelijknamig vanaf L4; Breuk van een getal: × breuk L5, : breuk L6, getal : breuk;
+  Procent van een getal + `geheel`; Korting: stijging/daling in L6; Omzetten: paraat in Snelrekenen (60 s, 20
+  sommen); Getallenlijn: breuk/%/komma door elkaar (vergelijk, orden). (2) breuken gestapeld (vraag, antwoord in
+  twee vakjes, uitleg waar het past). (3) B4 invultabel + Vraagstukken › Verhoudingen (nieuw kern-id).
+  **Nu:** (1).
 - [ ] **W5 · 0.50.0 · `w5-meten`:** C5 (met B6 verticale schaal: Aflezen) + C6.
 - [ ] **W6 · 0.51.0 · `w6-meetkunde-data`:** B5 Rasterveld + B6 weergaven; C7 + C8 (het domein Data, kans en
   logica); C9 de nieuwe vraagstukstructuren.
