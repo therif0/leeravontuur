@@ -3,10 +3,10 @@
  "path": "tests/test_schermen.py",
  "kind": "test",
  "layer": "tests",
- "lines": 1083,
- "source_sha256": "08b5b0f1c062a4bfc55f302b7da47744bb0aedb3637d4a916695e99566eaa540",
+ "lines": 1179,
+ "source_sha256": "44de2787caa9ba7e52365f7309cab361f0e6dd2af27b7b1cd9a702ab0e55beff",
  "purpose": "Screen tests without a real terminal: keys, mouse clicks and the scroll wheel through NepScherm, for most of the program.",
- "details": "Defines the shared Basis (temporary data folder, speel() plays keys through App on a NepScherm and returns (screen, app), ergens() searches the frames) and helpers (hm, hm_klik, naar, plek, naar_spiekbrief, leerstof_vak, na_het_kader) that other test files import. Classes cover start, series, mouse, word problems, clock (also in the separate window using a NepKlokvenster), the fixed work method (klad, tips, second chance, 'Wil je stoppen?'), typing, the numeric keypad and the menu with letter keys.",
+ "details": "Defines the shared Basis (temporary data folder, speel() plays keys through App on a NepScherm and returns (screen, app), ergens() searches the frames) and helpers (hm, hm_klik, naar, plek, naar_spiekbrief, leerstof_vak, na_het_kader) that other test files import. Classes cover start (including the Venster screen), series, mouse, word problems, clock (also in the separate window using a NepKlokvenster), the fixed work method (klad, tips, second chance, 'Wil je stoppen?'), typing, the numeric keypad and the menu with letter keys.",
  "module_docstring": "Schermtests zonder echte terminal: toetsen, muisklikken en het scrollwiel via NepScherm.",
  "imports": [
   {"module": "curses", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
@@ -78,19 +78,28 @@
    "internal": false
   },
   {
+   "module": "leeravontuur.kern",
+   "names": ["schermmaat"],
+   "alias": null,
+   "line": 233,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/schermmaat.py"],
+   "internal": true
+  },
+  {"module": "random", "names": [], "alias": null, "line": 239, "resolves_to": [], "internal": false},
+  {
    "module": "leeravontuur.kern.onderwerp",
    "names": ["ONDERWERPEN"],
    "alias": null,
-   "line": 208,
+   "line": 288,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
    "internal": true
   },
-  {"module": "json", "names": [], "alias": null, "line": 277, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 357, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern.wiskunde",
    "names": ["hoofdrekenen"],
    "alias": null,
-   "line": 278,
+   "line": 358,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/hoofdrekenen.py"],
    "internal": true
   },
@@ -98,45 +107,45 @@
    "module": "leeravontuur.terminal.app",
    "names": ["App"],
    "alias": null,
-   "line": 313,
+   "line": 393,
    "resolves_to": ["leeravontuur/terminal/app.py"],
    "internal": true
   },
-  {"module": "random", "names": [], "alias": null, "line": 364, "resolves_to": [], "internal": false},
-  {"module": "unittest", "names": ["mock"], "alias": null, "line": 365, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 444, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 445, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern.wiskunde",
    "names": ["vraagstukken"],
    "alias": null,
-   "line": 366,
+   "line": 446,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/vraagstukken.py"],
    "internal": true
   },
-  {"module": "random", "names": [], "alias": null, "line": 428, "resolves_to": [], "internal": false},
-  {"module": "unittest", "names": ["mock"], "alias": null, "line": 429, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 524, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 525, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern.wiskunde",
    "names": ["vraagstukken"],
    "alias": null,
-   "line": 430,
+   "line": 526,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/vraagstukken.py"],
    "internal": true
   },
-  {"module": "random", "names": [], "alias": null, "line": 448, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 544, "resolves_to": [], "internal": false},
   {
    "module": "decimal",
    "names": ["Decimal"],
    "alias": null,
-   "line": 449,
+   "line": 545,
    "resolves_to": [],
    "internal": false
   },
-  {"module": "unittest", "names": ["mock"], "alias": null, "line": 450, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 546, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern.modellen",
    "names": ["Wijzerklok"],
    "alias": null,
-   "line": 451,
+   "line": 547,
    "resolves_to": ["leeravontuur/kern/modellen.py"],
    "internal": true
   },
@@ -144,16 +153,16 @@
    "module": "leeravontuur.kern.wiskunde",
    "names": ["klok"],
    "alias": null,
-   "line": 452,
+   "line": 548,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/klok.py"],
    "internal": true
   },
-  {"module": "unittest", "names": ["mock"], "alias": null, "line": 578, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 674, "resolves_to": [], "internal": false},
   {
    "module": "decimal",
    "names": ["Decimal"],
    "alias": null,
-   "line": 585,
+   "line": 681,
    "resolves_to": [],
    "internal": false
   },
@@ -161,7 +170,7 @@
    "module": "leeravontuur.kern.onderwerp",
    "names": ["Vraag"],
    "alias": null,
-   "line": 586,
+   "line": 682,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
    "internal": true
   },
@@ -169,16 +178,16 @@
    "module": "leeravontuur.kern.wiskunde",
    "names": ["hoofdrekenen"],
    "alias": null,
-   "line": 587,
+   "line": 683,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/hoofdrekenen.py"],
    "internal": true
   },
-  {"module": "random", "names": [], "alias": null, "line": 620, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 716, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern.wiskunde",
    "names": ["hoofdrekenen"],
    "alias": null,
-   "line": 621,
+   "line": 717,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/hoofdrekenen.py"],
    "internal": true
   },
@@ -186,16 +195,16 @@
    "module": "leeravontuur.kern.onderwerp",
    "names": ["ONDERWERPEN"],
    "alias": null,
-   "line": 643,
+   "line": 739,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
    "internal": true
   },
-  {"module": "random", "names": [], "alias": null, "line": 658, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 754, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern.onderwerp",
    "names": ["ONDERWERPEN"],
    "alias": null,
-   "line": 659,
+   "line": 755,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
    "internal": true
   },
@@ -203,16 +212,16 @@
    "module": "leeravontuur.kern.wiskunde",
    "names": ["hoofdrekenen"],
    "alias": null,
-   "line": 732,
+   "line": 828,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/hoofdrekenen.py"],
    "internal": true
   },
-  {"module": "random", "names": [], "alias": null, "line": 779, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 875, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern.leerjaren",
    "names": ["LEERJAREN"],
    "alias": null,
-   "line": 780,
+   "line": 876,
    "resolves_to": ["leeravontuur/kern/leerjaren.py"],
    "internal": true
   },
@@ -220,7 +229,7 @@
    "module": "leeravontuur.kern.onderwerp",
    "names": ["ONDERWERPEN"],
    "alias": null,
-   "line": 781,
+   "line": 877,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
    "internal": true
   },
@@ -228,7 +237,7 @@
    "module": "leeravontuur.terminal",
    "names": ["avatar"],
    "alias": null,
-   "line": 815,
+   "line": 911,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/avatar.py"],
    "internal": true
   },
@@ -236,7 +245,7 @@
    "module": "decimal",
    "names": ["Decimal"],
    "alias": null,
-   "line": 889,
+   "line": 985,
    "resolves_to": [],
    "internal": false
   },
@@ -244,7 +253,7 @@
    "module": "leeravontuur.kern.onderwerp",
    "names": ["Vraag"],
    "alias": null,
-   "line": 890,
+   "line": 986,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
    "internal": true
   },
@@ -252,7 +261,7 @@
    "module": "leeravontuur.kern.wiskunde",
    "names": ["getallen"],
    "alias": null,
-   "line": 891,
+   "line": 987,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/getallen.py"],
    "internal": true
   },
@@ -260,7 +269,7 @@
    "module": "decimal",
    "names": ["Decimal"],
    "alias": null,
-   "line": 902,
+   "line": 998,
    "resolves_to": [],
    "internal": false
   },
@@ -268,7 +277,7 @@
    "module": "leeravontuur.kern.onderwerp",
    "names": ["Vraag"],
    "alias": null,
-   "line": 903,
+   "line": 999,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
    "internal": true
   },
@@ -276,16 +285,16 @@
    "module": "leeravontuur.kern.wiskunde",
    "names": ["hoofdrekenen"],
    "alias": null,
-   "line": 904,
+   "line": 1000,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/hoofdrekenen.py"],
    "internal": true
   },
-  {"module": "random", "names": [], "alias": null, "line": 919, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 1015, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern.leerjaren",
    "names": ["LEERJAREN"],
    "alias": null,
-   "line": 920,
+   "line": 1016,
    "resolves_to": ["leeravontuur/kern/leerjaren.py"],
    "internal": true
   },
@@ -293,16 +302,16 @@
    "module": "leeravontuur.kern.onderwerp",
    "names": ["ONDERWERPEN"],
    "alias": null,
-   "line": 921,
+   "line": 1017,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
    "internal": true
   },
-  {"module": "unittest", "names": ["mock"], "alias": null, "line": 974, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 1070, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.terminal",
    "names": ["scherm"],
    "alias": null,
-   "line": 975,
+   "line": 1071,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/scherm.py"],
    "internal": true
   },
@@ -310,25 +319,25 @@
    "module": "leeravontuur.terminal.scherm",
    "names": ["ENTER", "teken_van"],
    "alias": null,
-   "line": 985,
+   "line": 1081,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   },
-  {"module": "unittest", "names": ["mock"], "alias": null, "line": 1006, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 1102, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.terminal",
    "names": ["scherm"],
    "alias": null,
-   "line": 1007,
+   "line": 1103,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/scherm.py"],
    "internal": true
   },
-  {"module": "unittest", "names": ["mock"], "alias": null, "line": 1013, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 1109, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.terminal",
    "names": ["scherm"],
    "alias": null,
-   "line": 1014,
+   "line": 1110,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/scherm.py"],
    "internal": true
   },
@@ -336,12 +345,12 @@
    "module": "leeravontuur.terminal.scherm",
    "names": ["teken_van"],
    "alias": null,
-   "line": 1015,
+   "line": 1111,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   },
-  {"module": "unittest", "names": ["mock"], "alias": null, "line": 792, "resolves_to": [], "internal": false},
-  {"module": "unittest", "names": ["mock"], "alias": null, "line": 932, "resolves_to": [], "internal": false}
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 888, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 1028, "resolves_to": [], "internal": false}
  ],
  "imported_by": [
   "tests/test_avatar.py",
@@ -368,7 +377,7 @@
   {
    "scope": "<class TestKlok>",
    "calls": [
-    {"target": "tests/test_schermen.py::naar", "lines": [445]}
+    {"target": "tests/test_schermen.py::naar", "lines": [541]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -388,21 +397,21 @@
   },
   {
    "name": "TAB",
-   "line": 944,
+   "line": 1040,
    "value_type": "Constant",
    "value_preview": "9",
    "explanation": "Key code of Tab."
   },
   {
    "name": "INVOER_OBJECTEN",
-   "line": 945,
+   "line": 1041,
    "value_type": "Set",
    "value_preview": "{'rooster', 'staart', 'vraagstuk', 'speur', 'keuze', 'balk', 'veld', …",
    "explanation": ""
   },
   {
    "name": "PAD",
-   "line": 965,
+   "line": 1061,
    "value_type": "Dict",
    "value_preview": "{'/': 458, 'Enter': 459, 'Ctrl+Enter': 460, 'Alt+Enter': 461, '.': 46…",
    "explanation": ""
@@ -442,9 +451,9 @@
      "external_calls": ["os.environ.get", "tempfile.TemporaryDirectory"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_schermen.py::TestMuis.test_verder_na_een_afgewerkte_oefening", "lines": [301]},
-      {"caller": "tests/test_schermen.py::TestNumeriekKlavier.setUp", "lines": [973]},
-      {"caller": "tests/test_schermen.py::TestVraagstuk.setUp", "lines": [363]}
+      {"caller": "tests/test_schermen.py::TestMuis.test_verder_na_een_afgewerkte_oefening", "lines": [381]},
+      {"caller": "tests/test_schermen.py::TestNumeriekKlavier.setUp", "lines": [1069]},
+      {"caller": "tests/test_schermen.py::TestVraagstuk.setUp", "lines": [443]}
      ]
     },
     {
@@ -471,7 +480,7 @@
      "external_calls": [".cleanup", "os.environ.pop"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_schermen.py::TestMuis.test_verder_na_een_afgewerkte_oefening", "lines": [300]}
+      {"caller": "tests/test_schermen.py::TestMuis.test_verder_na_een_afgewerkte_oefening", "lines": [380]}
      ]
     },
     {
@@ -515,29 +524,29 @@
      "dynamic": [],
      "called_by": [
       {"caller": "tests/test_schermen.py::Basis.speel", "lines": [108]},
-      {"caller": "tests/test_schermen.py::TestKlok.test_half_vier_is_geen_half_vijf", "lines": [477]},
-      {"caller": "tests/test_schermen.py::TestKlok.test_in_woorden", "lines": [486]},
-      {"caller": "tests/test_schermen.py::TestKlok.test_lezen_ook_in_ascii", "lines": [466]},
-      {"caller": "tests/test_schermen.py::TestKlok.test_wijzers_zetten", "lines": [494]},
-      {"caller": "tests/test_schermen.py::TestKlokvenster.test_lezen_in_het_venster", "lines": [507]},
-      {"caller": "tests/test_schermen.py::TestKlokvenster.test_versleepte_plek_onthouden", "lines": [565]},
+      {"caller": "tests/test_schermen.py::TestKlok.test_half_vier_is_geen_half_vijf", "lines": [573]},
+      {"caller": "tests/test_schermen.py::TestKlok.test_in_woorden", "lines": [582]},
+      {"caller": "tests/test_schermen.py::TestKlok.test_lezen_ook_in_ascii", "lines": [562]},
+      {"caller": "tests/test_schermen.py::TestKlok.test_wijzers_zetten", "lines": [590]},
+      {"caller": "tests/test_schermen.py::TestKlokvenster.test_lezen_in_het_venster", "lines": [603]},
+      {"caller": "tests/test_schermen.py::TestKlokvenster.test_versleepte_plek_onthouden", "lines": [661]},
       {
        "caller": "tests/test_schermen.py::TestKlokvenster.test_wijzers_zetten_met_een_klik_in_het_venster",
-       "lines": [522]
+       "lines": [618]
       },
-      {"caller": "tests/test_schermen.py::TestMuis.test_schermkleuren_met_de_muis", "lines": [255]},
-      {"caller": "tests/test_schermen.py::TestMuis.verder_klaar", "lines": [279]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_schermkleuren_met_de_muis", "lines": [335]},
+      {"caller": "tests/test_schermen.py::TestMuis.verder_klaar", "lines": [359]},
       {
        "caller": "tests/test_schermen.py::TestNumeriekKlavier.test_menu_en_klad_met_het_numeriek_klavier",
-       "lines": [993]
+       "lines": [1089]
       },
-      {"caller": "tests/test_schermen.py::TestReeks.test_esc_bij_maten_vraagt_eerst", "lines": [222]},
-      {"caller": "tests/test_schermen.py::TestReeks.test_f1_is_ook_een_tip", "lines": [237]},
-      {"caller": "tests/test_schermen.py::TestReeks.test_niveau_dat_nog_niet_bestaat", "lines": [210]},
-      {"caller": "tests/test_schermen.py::TestReeks.test_reeks_van_tien_wordt_bewaard", "lines": [169]},
-      {"caller": "tests/test_schermen.py::TestReeks.test_vrij_oefenen_tip", "lines": [198]},
-      {"caller": "tests/test_schermen.py::TestSpeurneusEnSchatten.test_schatten_met_de_muis", "lines": [435]},
-      {"caller": "tests/test_schermen.py::TestSpeurneusEnSchatten.test_speurneus", "lines": [420]},
+      {"caller": "tests/test_schermen.py::TestReeks.test_esc_bij_maten_vraagt_eerst", "lines": [302]},
+      {"caller": "tests/test_schermen.py::TestReeks.test_f1_is_ook_een_tip", "lines": [317]},
+      {"caller": "tests/test_schermen.py::TestReeks.test_niveau_dat_nog_niet_bestaat", "lines": [290]},
+      {"caller": "tests/test_schermen.py::TestReeks.test_reeks_van_tien_wordt_bewaard", "lines": [249]},
+      {"caller": "tests/test_schermen.py::TestReeks.test_vrij_oefenen_tip", "lines": [278]},
+      {"caller": "tests/test_schermen.py::TestSpeurneusEnSchatten.test_schatten_met_de_muis", "lines": [531]},
+      {"caller": "tests/test_schermen.py::TestSpeurneusEnSchatten.test_speurneus", "lines": [516]},
       {"caller": "tests/test_schermen.py::TestStart.test_dubbele_naam", "lines": [138]},
       {"caller": "tests/test_schermen.py::TestStart.test_eerste_start_maakt_kind", "lines": [122]},
       {"caller": "tests/test_schermen.py::TestStart.test_schermkleuren_kiezen_bewaart_ze", "lines": [158]},
@@ -546,47 +555,48 @@
        "caller": "tests/test_schermen.py::TestStart.test_wissel_van_kind_met_eigen_instellingen",
        "lines": [144]
       },
-      {"caller": "tests/test_schermen.py::TestTypen.test_accenten_typen", "lines": [957]},
-      {"caller": "tests/test_schermen.py::TestTypen.test_broodkruimel_bij_een_nieuw_kind", "lines": [952]},
-      {"caller": "tests/test_schermen.py::TestVraagstuk.test_meteen_juist", "lines": [380]},
-      {"caller": "tests/test_schermen.py::TestVraagstuk.test_tweede_kans_en_tips", "lines": [391]},
+      {"caller": "tests/test_schermen.py::TestTypen.test_accenten_typen", "lines": [1053]},
+      {"caller": "tests/test_schermen.py::TestTypen.test_broodkruimel_bij_een_nieuw_kind", "lines": [1048]},
+      {"caller": "tests/test_schermen.py::TestVenster.test_alleen_bij_het_opstarten", "lines": [222]},
+      {"caller": "tests/test_schermen.py::TestVraagstuk.test_meteen_juist", "lines": [460]},
+      {"caller": "tests/test_schermen.py::TestVraagstuk.test_tweede_kans_en_tips", "lines": [471]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_esc_esc_blijft_en_links_enter_stopt",
-       "lines": [681]
+       "lines": [777]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_esc_vraagt_eerst_en_nee_houdt_alles",
-       "lines": [671]
+       "lines": [767]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_gestopte_reeks_toont_het_resultaat",
-       "lines": [735]
+       "lines": [831]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_hoofdmenu_uitleg_stopt_voor_de_avatar",
-       "lines": [816]
+       "lines": [912]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_ja_nee_zonder_tweede_kans", "lines": [895]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_klad_met_tab_en_dan_antwoorden", "lines": [594]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_ja_gaat_naar_dat_menu", "lines": [708]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_ja_nee_zonder_tweede_kans", "lines": [991]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_klad_met_tab_en_dan_antwoorden", "lines": [690]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_ja_gaat_naar_dat_menu", "lines": [804]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_vanuit_de_spiekbrief_in_een_vraag",
-       "lines": [716]
+       "lines": [812]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_vraagt_eerst_en_nee_houdt_alles",
-       "lines": [698]
+       "lines": [794]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_lege_regel_in_het_klad_gaat_terug_naar_het_antwoord",
-       "lines": [826]
+       "lines": [922]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_na_de_tips_de_spiekbrief", "lines": [625]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_splitsen_eerst_het_klad", "lines": [908]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tab_zonder_enter_houdt_de_regel", "lines": [606]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_na_de_tips_de_spiekbrief", "lines": [721]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_splitsen_eerst_het_klad", "lines": [1004]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tab_zonder_enter_houdt_de_regel", "lines": [702]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_tweede_kans_halve_punten_en_herhaalbak",
-       "lines": [831]
+       "lines": [927]
       }
      ]
     },
@@ -623,60 +633,60 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_schermen.py::TestKlok.test_half_vier_is_geen_half_vijf", "lines": [478]},
-      {"caller": "tests/test_schermen.py::TestKlok.test_in_woorden", "lines": [487]},
-      {"caller": "tests/test_schermen.py::TestKlok.test_lezen_ook_in_ascii", "lines": [467]},
-      {"caller": "tests/test_schermen.py::TestKlok.test_wijzers_zetten", "lines": [495]},
+      {"caller": "tests/test_schermen.py::TestKlok.test_half_vier_is_geen_half_vijf", "lines": [574]},
+      {"caller": "tests/test_schermen.py::TestKlok.test_in_woorden", "lines": [583]},
+      {"caller": "tests/test_schermen.py::TestKlok.test_lezen_ook_in_ascii", "lines": [563]},
+      {"caller": "tests/test_schermen.py::TestKlok.test_wijzers_zetten", "lines": [591]},
       {
        "caller": "tests/test_schermen.py::TestKlokvenster.test_f2_klok_in_de_terminal_en_terug",
-       "lines": [545, 552]
+       "lines": [641, 648]
       },
-      {"caller": "tests/test_schermen.py::TestKlokvenster.test_lezen_in_het_venster", "lines": [509]},
+      {"caller": "tests/test_schermen.py::TestKlokvenster.test_lezen_in_het_venster", "lines": [605]},
       {
        "caller": "tests/test_schermen.py::TestKlokvenster.test_tekst_blijft_links_van_het_venster",
-       "lines": [558]
+       "lines": [654]
       },
       {
        "caller": "tests/test_schermen.py::TestKlokvenster.test_venster_gesloten_dan_klok_in_de_terminal",
-       "lines": [537]
+       "lines": [633]
       },
-      {"caller": "tests/test_schermen.py::TestKlokvenster.test_versleepte_plek_onthouden", "lines": [570]},
+      {"caller": "tests/test_schermen.py::TestKlokvenster.test_versleepte_plek_onthouden", "lines": [666]},
       {
        "caller": "tests/test_schermen.py::TestKlokvenster.test_wijzers_zetten_met_een_klik_in_het_venster",
-       "lines": [525]
+       "lines": [621]
       },
-      {"caller": "tests/test_schermen.py::TestMuis.test_broodkruimel_terug_naar_hoofdmenu", "lines": [351]},
-      {"caller": "tests/test_schermen.py::TestMuis.test_een_volle_reeks_is_af", "lines": [315, 318]},
-      {"caller": "tests/test_schermen.py::TestMuis.test_hoofdmenu_in_groepen", "lines": [336, 342, 345, 347]},
-      {"caller": "tests/test_schermen.py::TestMuis.test_knop_in_voetbalk", "lines": [271]},
-      {"caller": "tests/test_schermen.py::TestMuis.test_schermkleuren_met_de_muis", "lines": [257]},
-      {"caller": "tests/test_schermen.py::TestMuis.test_scrollwiel_in_spiekbrief", "lines": [355]},
-      {"caller": "tests/test_schermen.py::TestMuis.test_stoppen_en_esc_naar_het_titelscherm", "lines": [326]},
-      {"caller": "tests/test_schermen.py::TestMuis.test_tabel_klikken_en_komma", "lines": [250]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_broodkruimel_terug_naar_hoofdmenu", "lines": [431]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_een_volle_reeks_is_af", "lines": [395, 398]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_hoofdmenu_in_groepen", "lines": [416, 422, 425, 427]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_knop_in_voetbalk", "lines": [351]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_schermkleuren_met_de_muis", "lines": [337]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_scrollwiel_in_spiekbrief", "lines": [435]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_stoppen_en_esc_naar_het_titelscherm", "lines": [406]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_tabel_klikken_en_komma", "lines": [330]},
       {
        "caller": "tests/test_schermen.py::TestMuis.test_verder_na_een_afgewerkte_oefening",
-       "lines": [291, 302]
+       "lines": [371, 382]
       },
       {
        "caller": "tests/test_schermen.py::TestMuis.test_verder_zonder_kader_als_de_oefening_niet_af_was",
-       "lines": [307]
+       "lines": [387]
       },
-      {"caller": "tests/test_schermen.py::TestMuis.test_voetbalk_van_mijn_avatar", "lines": [264, 267]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_voetbalk_van_mijn_avatar", "lines": [344, 347]},
       {
        "caller": "tests/test_schermen.py::TestNumeriekKlavier.test_menu_en_klad_met_het_numeriek_klavier",
-       "lines": [998]
+       "lines": [1094]
       },
       {
        "caller": "tests/test_schermen.py::TestReeks.test_esc_bij_maten_vraagt_eerst",
-       "lines": [223, 226, 231]
+       "lines": [303, 306, 311]
       },
-      {"caller": "tests/test_schermen.py::TestReeks.test_f1_is_ook_een_tip", "lines": [238]},
-      {"caller": "tests/test_schermen.py::TestReeks.test_niveau_dat_nog_niet_bestaat", "lines": [211, 215]},
-      {"caller": "tests/test_schermen.py::TestReeks.test_reeks_van_tien_wordt_bewaard", "lines": [172, 184]},
-      {"caller": "tests/test_schermen.py::TestReeks.test_vrij_oefenen_tip", "lines": [200]},
-      {"caller": "tests/test_schermen.py::TestReeks.test_zelf_kiezen_met_het_toetsenbord", "lines": [192]},
-      {"caller": "tests/test_schermen.py::TestSpeurneusEnSchatten.test_schatten_met_de_muis", "lines": [436]},
-      {"caller": "tests/test_schermen.py::TestSpeurneusEnSchatten.test_speurneus", "lines": [421]},
+      {"caller": "tests/test_schermen.py::TestReeks.test_f1_is_ook_een_tip", "lines": [318]},
+      {"caller": "tests/test_schermen.py::TestReeks.test_niveau_dat_nog_niet_bestaat", "lines": [291, 295]},
+      {"caller": "tests/test_schermen.py::TestReeks.test_reeks_van_tien_wordt_bewaard", "lines": [252, 264]},
+      {"caller": "tests/test_schermen.py::TestReeks.test_vrij_oefenen_tip", "lines": [280]},
+      {"caller": "tests/test_schermen.py::TestReeks.test_zelf_kiezen_met_het_toetsenbord", "lines": [272]},
+      {"caller": "tests/test_schermen.py::TestSpeurneusEnSchatten.test_schatten_met_de_muis", "lines": [532]},
+      {"caller": "tests/test_schermen.py::TestSpeurneusEnSchatten.test_speurneus", "lines": [517]},
       {"caller": "tests/test_schermen.py::TestStart.test_ascii", "lines": [152]},
       {"caller": "tests/test_schermen.py::TestStart.test_dubbele_naam", "lines": [139]},
       {"caller": "tests/test_schermen.py::TestStart.test_eerste_start_maakt_kind", "lines": [123]},
@@ -686,89 +696,91 @@
        "caller": "tests/test_schermen.py::TestStart.test_wissel_van_kind_met_eigen_instellingen",
        "lines": [145]
       },
-      {"caller": "tests/test_schermen.py::TestTypen.test_accenten_typen", "lines": [957]},
-      {"caller": "tests/test_schermen.py::TestTypen.test_broodkruimel_bij_een_nieuw_kind", "lines": [951]},
-      {"caller": "tests/test_schermen.py::TestTypen.test_te_klein_venster", "lines": [961]},
+      {"caller": "tests/test_schermen.py::TestTypen.test_accenten_typen", "lines": [1053]},
+      {"caller": "tests/test_schermen.py::TestTypen.test_broodkruimel_bij_een_nieuw_kind", "lines": [1047]},
+      {"caller": "tests/test_schermen.py::TestTypen.test_te_klein_venster", "lines": [1057]},
+      {"caller": "tests/test_schermen.py::TestVenster.speel_maat", "lines": [172]},
       {
        "caller": "tests/test_schermen.py::TestVraagstuk.test_aanduiden_met_de_muis_en_ascii",
-       "lines": [408, 412]
+       "lines": [504, 508]
       },
-      {"caller": "tests/test_schermen.py::TestVraagstuk.test_meteen_juist", "lines": [381]},
-      {"caller": "tests/test_schermen.py::TestVraagstuk.test_tweede_kans_en_tips", "lines": [394, 399]},
+      {"caller": "tests/test_schermen.py::TestVraagstuk.test_melding_helemaal_in_het_klad", "lines": [493]},
+      {"caller": "tests/test_schermen.py::TestVraagstuk.test_meteen_juist", "lines": [461]},
+      {"caller": "tests/test_schermen.py::TestVraagstuk.test_tweede_kans_en_tips", "lines": [474, 479]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_elk_rekenonderwerp_past_met_het_klad_open",
-       "lines": [936]
+       "lines": [1032]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_esc_esc_blijft_en_links_enter_stopt",
-       "lines": [682, 686]
+       "lines": [778, 782]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_esc_klik_op_ja", "lines": [691]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_esc_klik_op_ja", "lines": [787]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_esc_na_het_nakijken_stopt_meteen",
-       "lines": [756]
+       "lines": [852]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_esc_vraagt_eerst_en_nee_houdt_alles",
-       "lines": [672]
+       "lines": [768]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_f1_geeft_de_volgende_tip", "lines": [863]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_gestopte_reeks_bij_maten", "lines": [749]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_f1_geeft_de_volgende_tip", "lines": [959]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_gestopte_reeks_bij_maten", "lines": [845]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_gestopte_reeks_toont_het_resultaat",
-       "lines": [736, 744]
+       "lines": [832, 840]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_hoofdmenu_uitleg_stopt_voor_de_avatar",
-       "lines": [817]
+       "lines": [913]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_ja_nee_zonder_tweede_kans", "lines": [896]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_ja_nee_zonder_tweede_kans", "lines": [992]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_klad_blijft_staan_na_het_nakijken",
-       "lines": [762]
+       "lines": [858]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_klad_kader_ook_bij_juist_en_niet_zonder_klad",
-       "lines": [771, 774]
+       "lines": [867, 870]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_klad_kader_past_overal", "lines": [797]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_klad_met_tab_en_dan_antwoorden", "lines": [596]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_klik_op_het_klad", "lines": [885]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_ja_gaat_naar_dat_menu", "lines": [709]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_na_het_nakijken_meteen", "lines": [726]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_klad_kader_past_overal", "lines": [893]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_klad_met_tab_en_dan_antwoorden", "lines": [692]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_klik_op_het_klad", "lines": [981]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_ja_gaat_naar_dat_menu", "lines": [805]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_na_het_nakijken_meteen", "lines": [822]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_vanuit_de_spiekbrief_in_een_vraag",
-       "lines": [717, 720]
+       "lines": [813, 816]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_vraagt_eerst_en_nee_houdt_alles",
-       "lines": [699]
+       "lines": [795]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_lege_regel_in_het_klad_gaat_terug_naar_het_antwoord",
-       "lines": [827]
+       "lines": [923]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_na_de_tips_de_spiekbrief", "lines": [628, 630]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_na_de_tips_de_spiekbrief", "lines": [724, 726]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_spiekbrief_na_de_tips_overal",
-       "lines": [647, 651]
+       "lines": [743, 747]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_splitsen_eerst_het_klad", "lines": [910, 914]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_splitsen_eerst_het_klad", "lines": [1006, 1010]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_tab_zonder_enter_houdt_de_regel",
-       "lines": [608, 613]
+       "lines": [704, 709]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tip_terwijl_je_in_het_klad_typt", "lines": [879]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tips_draaien_rond", "lines": [855]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tips_getrapt", "lines": [848]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_twee_keer_fout_zo_kan_het", "lines": [842]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tip_terwijl_je_in_het_klad_typt", "lines": [975]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tips_draaien_rond", "lines": [951]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tips_getrapt", "lines": [944]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_twee_keer_fout_zo_kan_het", "lines": [938]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_tweede_kans_halve_punten_en_herhaalbak",
-       "lines": [832]
+       "lines": [928]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_vraagteken_in_het_klad_is_gewoon_een_teken",
-       "lines": [869, 874]
+       "lines": [965, 970]
       }
      ]
     },
@@ -791,46 +803,46 @@
      "external_calls": ["any", "hulp.staat_in"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_schermen.py::TestKlok.test_half_vier_is_geen_half_vijf", "lines": [479]},
-      {"caller": "tests/test_schermen.py::TestKlok.test_lezen_ook_in_ascii", "lines": [469]},
-      {"caller": "tests/test_schermen.py::TestKlokvenster.test_lezen_in_het_venster", "lines": [511]},
-      {"caller": "tests/test_schermen.py::TestMuis.test_hoofdmenu_in_groepen", "lines": [343, 344, 346, 348]},
-      {"caller": "tests/test_schermen.py::TestMuis.test_schermkleuren_met_de_muis", "lines": [260, 261]},
-      {"caller": "tests/test_schermen.py::TestMuis.test_scrollwiel_in_spiekbrief", "lines": [356]},
-      {"caller": "tests/test_schermen.py::TestMuis.test_stoppen_en_esc_naar_het_titelscherm", "lines": [327]},
-      {"caller": "tests/test_schermen.py::TestMuis.test_tabel_klikken_en_komma", "lines": [251]},
+      {"caller": "tests/test_schermen.py::TestKlok.test_half_vier_is_geen_half_vijf", "lines": [575]},
+      {"caller": "tests/test_schermen.py::TestKlok.test_lezen_ook_in_ascii", "lines": [565]},
+      {"caller": "tests/test_schermen.py::TestKlokvenster.test_lezen_in_het_venster", "lines": [607]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_hoofdmenu_in_groepen", "lines": [423, 424, 426, 428]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_schermkleuren_met_de_muis", "lines": [340, 341]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_scrollwiel_in_spiekbrief", "lines": [436]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_stoppen_en_esc_naar_het_titelscherm", "lines": [407]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_tabel_klikken_en_komma", "lines": [331]},
       {
        "caller": "tests/test_schermen.py::TestMuis.test_verder_na_een_afgewerkte_oefening",
-       "lines": [292, 293]
+       "lines": [372, 373]
       },
       {
        "caller": "tests/test_schermen.py::TestMuis.test_verder_zonder_kader_als_de_oefening_niet_af_was",
-       "lines": [308, 309]
+       "lines": [388, 389]
       },
-      {"caller": "tests/test_schermen.py::TestMuis.test_voetbalk_van_mijn_avatar", "lines": [268]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_voetbalk_van_mijn_avatar", "lines": [348]},
       {
        "caller": "tests/test_schermen.py::TestNumeriekKlavier.test_menu_en_klad_met_het_numeriek_klavier",
-       "lines": [999]
+       "lines": [1095]
       },
       {
        "caller": "tests/test_schermen.py::TestReeks.test_esc_bij_maten_vraagt_eerst",
-       "lines": [224, 227, 232]
+       "lines": [304, 307, 312]
       },
-      {"caller": "tests/test_schermen.py::TestReeks.test_f1_is_ook_een_tip", "lines": [240, 241]},
+      {"caller": "tests/test_schermen.py::TestReeks.test_f1_is_ook_een_tip", "lines": [320, 321]},
       {
        "caller": "tests/test_schermen.py::TestReeks.test_niveau_dat_nog_niet_bestaat",
-       "lines": [213, 214, 217, 218]
+       "lines": [293, 294, 297, 298]
       },
       {
        "caller": "tests/test_schermen.py::TestReeks.test_reeks_van_tien_wordt_bewaard",
-       "lines": [173, 174, 186]
+       "lines": [253, 254, 266]
       },
-      {"caller": "tests/test_schermen.py::TestReeks.test_vrij_oefenen_tip", "lines": [201]},
+      {"caller": "tests/test_schermen.py::TestReeks.test_vrij_oefenen_tip", "lines": [281]},
       {
        "caller": "tests/test_schermen.py::TestReeks.test_zelf_kiezen_met_het_toetsenbord",
-       "lines": [193, 194, 195]
+       "lines": [273, 274, 275]
       },
-      {"caller": "tests/test_schermen.py::TestSpeurneusEnSchatten.test_speurneus", "lines": [422, 423]},
+      {"caller": "tests/test_schermen.py::TestSpeurneusEnSchatten.test_speurneus", "lines": [518, 519]},
       {"caller": "tests/test_schermen.py::TestStart.test_dubbele_naam", "lines": [140]},
       {"caller": "tests/test_schermen.py::TestStart.test_eerste_start_maakt_kind", "lines": [124, 125]},
       {"caller": "tests/test_schermen.py::TestStart.test_schermkleuren_kiezen_bewaart_ze", "lines": [161]},
@@ -839,57 +851,66 @@
        "caller": "tests/test_schermen.py::TestStart.test_wissel_van_kind_met_eigen_instellingen",
        "lines": [146]
       },
-      {"caller": "tests/test_schermen.py::TestTypen.test_broodkruimel_bij_een_nieuw_kind", "lines": [953]},
-      {"caller": "tests/test_schermen.py::TestTypen.test_te_klein_venster", "lines": [962]},
-      {"caller": "tests/test_schermen.py::TestVraagstuk.test_aanduiden_met_de_muis_en_ascii", "lines": [413]},
-      {"caller": "tests/test_schermen.py::TestVraagstuk.test_meteen_juist", "lines": [383, 384]},
-      {"caller": "tests/test_schermen.py::TestVraagstuk.test_tweede_kans_en_tips", "lines": [395, 396, 397]},
+      {"caller": "tests/test_schermen.py::TestTypen.test_broodkruimel_bij_een_nieuw_kind", "lines": [1049]},
+      {"caller": "tests/test_schermen.py::TestTypen.test_te_klein_venster", "lines": [1058]},
+      {"caller": "tests/test_schermen.py::TestVenster.test_alleen_bij_het_opstarten", "lines": [224]},
+      {
+       "caller": "tests/test_schermen.py::TestVenster.test_kleiner_dan_80x24_te_klein_en_terug",
+       "lines": [217]
+      },
+      {
+       "caller": "tests/test_schermen.py::TestVenster.test_op_de_beste_maat_of_groter_geen_venster",
+       "lines": [212]
+      },
+      {"caller": "tests/test_schermen.py::TestVraagstuk.test_aanduiden_met_de_muis_en_ascii", "lines": [509]},
+      {"caller": "tests/test_schermen.py::TestVraagstuk.test_meteen_juist", "lines": [463, 464]},
+      {"caller": "tests/test_schermen.py::TestVraagstuk.test_tweede_kans_en_tips", "lines": [475, 476, 477]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_esc_na_het_nakijken_stopt_meteen",
-       "lines": [757, 758]
+       "lines": [853, 854]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_esc_vraagt_eerst_en_nee_houdt_alles",
-       "lines": [674, 675]
+       "lines": [770, 771]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_f1_geeft_de_volgende_tip", "lines": [864, 865]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_f1_geeft_de_volgende_tip", "lines": [960, 961]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_gestopte_reeks_toont_het_resultaat",
-       "lines": [745]
+       "lines": [841]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_ja_nee_zonder_tweede_kans", "lines": [899]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_ja_nee_zonder_tweede_kans", "lines": [995]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_klad_kader_ook_bij_juist_en_niet_zonder_klad",
-       "lines": [775]
+       "lines": [871]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_klad_met_tab_en_dan_antwoorden",
-       "lines": [597, 598]
+       "lines": [693, 694]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_klik_op_het_klad", "lines": [886]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_klik_op_het_klad", "lines": [982]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_na_het_nakijken_meteen",
-       "lines": [727, 728]
+       "lines": [823, 824]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_vanuit_de_spiekbrief_in_een_vraag",
-       "lines": [718, 721]
+       "lines": [814, 817]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_vraagt_eerst_en_nee_houdt_alles",
-       "lines": [701]
+       "lines": [797]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_na_de_tips_de_spiekbrief", "lines": [636]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_spiekbrief_na_de_tips_overal", "lines": [652]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_splitsen_eerst_het_klad", "lines": [911]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tips_draaien_rond", "lines": [856]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_na_de_tips_de_spiekbrief", "lines": [732]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_spiekbrief_na_de_tips_overal", "lines": [748]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_splitsen_eerst_het_klad", "lines": [1007]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tips_draaien_rond", "lines": [952]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_tweede_kans_halve_punten_en_herhaalbak",
-       "lines": [833, 834]
+       "lines": [929, 930]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_vraagteken_in_het_klad_is_gewoon_een_teken",
-       "lines": [870, 875]
+       "lines": [966, 971]
       }
      ]
     }
@@ -1080,9 +1101,325 @@
    ]
   },
   {
+   "name": "TestVenster",
+   "qualname": "TestVenster",
+   "lines": [167, 244],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "Het scherm Venster (0.44.0, werk/afgewerkt/schermgrootte.md): bij het opstarten, alleen onder 120×40.",
+   "explanation": "The Venster screen at start-up (0.44.0): only below 120×40, only once per start.",
+   "attributes": [
+    {"name": "TITEL", "line": 169, "scope": "class", "value_preview": "'Druk op een toets om te beginnen'"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel_maat",
+     "qualname": "TestVenster.speel_maat",
+     "kind": "method",
+     "lines": [171, 172],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "h", "kind": "positional", "default": "24", "annotation": null},
+      {"name": "w", "kind": "positional", "default": "80", "annotation": null},
+      {"name": "opties", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper: plays keys on a NepScherm of the given size with the Venster screen switched on (schermmaat=True).",
+     "calls": [
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [172]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_schermen.py::TestVenster.test_alleen_bij_het_opstarten", "lines": [223]},
+      {"caller": "tests/test_schermen.py::TestVenster.test_esc_stopt", "lines": [200]},
+      {
+       "caller": "tests/test_schermen.py::TestVenster.test_groter_slepen_tot_120x40_dan_zo_is_het_goed_en_enter",
+       "lines": [192]
+      },
+      {
+       "caller": "tests/test_schermen.py::TestVenster.test_kleiner_dan_80x24_te_klein_en_terug",
+       "lines": [216]
+      },
+      {"caller": "tests/test_schermen.py::TestVenster.test_klikken_op_de_knoppen", "lines": [204, 206]},
+      {
+       "caller": "tests/test_schermen.py::TestVenster.test_onder_de_beste_maat_eerst_venster_dan_titelscherm",
+       "lines": [178]
+      },
+      {
+       "caller": "tests/test_schermen.py::TestVenster.test_op_de_beste_maat_of_groter_geen_venster",
+       "lines": [211]
+      },
+      {"caller": "tests/test_schermen.py::TestVenster.test_past_in_80x24_en_ascii", "lines": [229]},
+      {
+       "caller": "tests/test_schermen.py::TestVenster.test_per_maat_een_vinkje_of_een_kruisje",
+       "lines": [186]
+      },
+      {
+       "caller": "tests/test_schermen.py::TestVenster.test_willekeurige_toetsen_nooit_een_crash",
+       "lines": [244]
+      }
+     ]
+    },
+    {
+     "name": "eerste",
+     "qualname": "TestVenster.eerste",
+     "kind": "method",
+     "lines": [174, 175],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "scherm", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper: the index of the first frame that contains a text (or None).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["enumerate", "next"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_schermen.py::TestVenster.test_alleen_bij_het_opstarten", "lines": [225]},
+      {"caller": "tests/test_schermen.py::TestVenster.test_esc_stopt", "lines": [201]},
+      {
+       "caller": "tests/test_schermen.py::TestVenster.test_groter_slepen_tot_120x40_dan_zo_is_het_goed_en_enter",
+       "lines": [194, 197]
+      },
+      {
+       "caller": "tests/test_schermen.py::TestVenster.test_kleiner_dan_80x24_te_klein_en_terug",
+       "lines": [218]
+      },
+      {"caller": "tests/test_schermen.py::TestVenster.test_klikken_op_de_knoppen", "lines": [205, 207]},
+      {
+       "caller": "tests/test_schermen.py::TestVenster.test_onder_de_beste_maat_eerst_venster_dan_titelscherm",
+       "lines": [183]
+      }
+     ]
+    },
+    {
+     "name": "test_onder_de_beste_maat_eerst_venster_dan_titelscherm",
+     "qualname": "TestVenster.test_onder_de_beste_maat_eerst_venster_dan_titelscherm",
+     "kind": "method",
+     "lines": [177, 183],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Below 120×40 the Venster screen comes first; Enter goes to the title screen.",
+     "calls": [
+      {"target": "tests/test_schermen.py::TestVenster.eerste", "lines": [183]},
+      {"target": "tests/test_schermen.py::TestVenster.speel_maat", "lines": [178]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertIsNotNone", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_per_maat_een_vinkje_of_een_kruisje",
+     "qualname": "TestVenster.test_per_maat_een_vinkje_of_een_kruisje",
+     "kind": "method",
+     "lines": [185, 189],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Each size line gets ✔ when the window is big enough, else ✘.",
+     "calls": [
+      {"target": "tests/test_schermen.py::TestVenster.speel_maat", "lines": [186]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_groter_slepen_tot_120x40_dan_zo_is_het_goed_en_enter",
+     "qualname": "TestVenster.test_groter_slepen_tot_120x40_dan_zo_is_het_goed_en_enter",
+     "kind": "method",
+     "lines": [191, 197],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Resizing to 120×40 shows '✔ Zo is het goed!' and the button 'verder'.",
+     "calls": [
+      {"target": "tests/test_schermen.py::TestVenster.eerste", "lines": [194, 197]},
+      {"target": "tests/test_schermen.py::TestVenster.speel_maat", "lines": [192]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertGreater", ".assertIn", ".assertIsNotNone", ".assertTrue", "any"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_esc_stopt",
+     "qualname": "TestVenster.test_esc_stopt",
+     "kind": "method",
+     "lines": [199, 201],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Esc on the Venster screen stops the program.",
+     "calls": [
+      {"target": "tests/test_schermen.py::TestVenster.eerste", "lines": [201]},
+      {"target": "tests/test_schermen.py::TestVenster.speel_maat", "lines": [200]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIsNone"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_klikken_op_de_knoppen",
+     "qualname": "TestVenster.test_klikken_op_de_knoppen",
+     "kind": "method",
+     "lines": [203, 207],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Clicking the buttons does the same as Enter and Esc.",
+     "calls": [
+      {"target": "tests/test_schermen.py::TestVenster.eerste", "lines": [205, 207]},
+      {"target": "tests/test_schermen.py::TestVenster.speel_maat", "lines": [204, 206]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIsNone", ".assertIsNotNone"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_op_de_beste_maat_of_groter_geen_venster",
+     "qualname": "TestVenster.test_op_de_beste_maat_of_groter_geen_venster",
+     "kind": "method",
+     "lines": [209, 213],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "At 120×40 or bigger the screen does not appear.",
+     "calls": [
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [212]},
+      {"target": "tests/test_schermen.py::TestVenster.speel_maat", "lines": [211]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_kleiner_dan_80x24_te_klein_en_terug",
+     "qualname": "TestVenster.test_kleiner_dan_80x24_te_klein_en_terug",
+     "kind": "method",
+     "lines": [215, 218],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Below 80×24 the 'too small' message, then back to the Venster screen.",
+     "calls": [
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [217]},
+      {"target": "tests/test_schermen.py::TestVenster.eerste", "lines": [218]},
+      {"target": "tests/test_schermen.py::TestVenster.speel_maat", "lines": [216]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIsNotNone", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_alleen_bij_het_opstarten",
+     "qualname": "TestVenster.test_alleen_bij_het_opstarten",
+     "kind": "method",
+     "lines": [220, 226],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Stoppen → het titelscherm: daar komt het scherm Venster niet meer.",
+     "explanation": "After Stoppen the title screen comes back without the Venster screen.",
+     "calls": [
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [224]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [222]},
+      {"target": "tests/test_schermen.py::TestVenster.eerste", "lines": [225]},
+      {"target": "tests/test_schermen.py::TestVenster.speel_maat", "lines": [223]},
+      {"target": "tests/test_schermen.py::hm", "lines": [223]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertTrue", "any"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_past_in_80x24_en_ascii",
+     "qualname": "TestVenster.test_past_in_80x24_en_ascii",
+     "kind": "method",
+     "lines": [228, 236],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The screen fits 80×24 and works in ASCII mode.",
+     "calls": [
+      {"target": "leeravontuur/kern/schermmaat.py::regels", "lines": [235]},
+      {"target": "tests/test_schermen.py::TestVenster.speel_maat", "lines": [229]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertLessEqual", ".assertTrue", "all", "len", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_willekeurige_toetsen_nooit_een_crash",
+     "qualname": "TestVenster.test_willekeurige_toetsen_nooit_een_crash",
+     "kind": "method",
+     "lines": [238, 244],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Random keys never crash it.",
+     "calls": [
+      {"target": "tests/test_schermen.py::TestVenster.speel_maat", "lines": [244]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
    "name": "TestReeks",
    "qualname": "TestReeks",
-   "lines": [167, 242],
+   "lines": [247, 322],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -1094,7 +1431,7 @@
      "name": "test_reeks_van_tien_wordt_bewaard",
      "qualname": "TestReeks.test_reeks_van_tien_wordt_bewaard",
      "kind": "method",
-     "lines": [168, 186],
+     "lines": [248, 266],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1103,21 +1440,21 @@
      "docstring": "",
      "explanation": "A series of ten is stored with ten answers.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [173, 174, 186]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [169]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [172, 184]},
-      {"target": "tests/test_schermen.py::naar", "lines": [171]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [253, 254, 266]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [249]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [252, 264]},
+      {"target": "tests/test_schermen.py::naar", "lines": [251]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.vandaag",
-       "lines": [182],
+       "lines": [262],
        "candidates": ["leeravontuur/terminal/app.py::App.vandaag"],
        "candidates_count": 1
       },
       {
        "expr": "o.antwoorden",
-       "lines": [175],
+       "lines": [255],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -1126,7 +1463,7 @@
       },
       {
        "expr": "o.sessies",
-       "lines": [179],
+       "lines": [259],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sessies"],
        "candidates_count": 1
       }
@@ -1139,7 +1476,7 @@
      "name": "test_zelf_kiezen_met_het_toetsenbord",
      "qualname": "TestReeks.test_zelf_kiezen_met_het_toetsenbord",
      "kind": "method",
-     "lines": [188, 195],
+     "lines": [268, 275],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1148,9 +1485,9 @@
      "docstring": "",
      "explanation": "Choosing your own units with the keyboard.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [193, 194, 195]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [192]},
-      {"target": "tests/test_schermen.py::naar", "lines": [190]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [273, 274, 275]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [272]},
+      {"target": "tests/test_schermen.py::naar", "lines": [270]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue"],
@@ -1161,7 +1498,7 @@
      "name": "test_vrij_oefenen_tip",
      "qualname": "TestReeks.test_vrij_oefenen_tip",
      "kind": "method",
-     "lines": [197, 203],
+     "lines": [277, 283],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1170,15 +1507,15 @@
      "docstring": "",
      "explanation": "In free practice of Maten (mass) presses F1, answers 5 and checks that 'Tip:' was shown and that the stored answer has hulp=1 and mode 'vrij'.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [201]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [198]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [200]},
-      {"target": "tests/test_schermen.py::naar", "lines": [199]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [281]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [278]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [280]},
+      {"target": "tests/test_schermen.py::naar", "lines": [279]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [202],
+       "lines": [282],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -1194,7 +1531,7 @@
      "name": "test_niveau_dat_nog_niet_bestaat",
      "qualname": "TestReeks.test_niveau_dat_nog_niet_bestaat",
      "kind": "method",
-     "lines": [205, 218],
+     "lines": [285, 298],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1203,10 +1540,10 @@
      "docstring": "#27: Snelheid bestaat pas vanaf het 6de. Voor een kind van het 5de staat \"Hoe moeilijk?\" op Moeilijk (Enter werkt meteen); Makkelijk kiezen zegt waarom het niet gaat en zet de keuze op Moeilijk.",
      "explanation": "A level that does not exist for the child's year is explained and starts at the nearest one (#27).",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [213, 214, 217, 218]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [210]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [211, 215]},
-      {"target": "tests/test_schermen.py::naar", "lines": [211, 215]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [293, 294, 297, 298]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [290]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [291, 295]},
+      {"target": "tests/test_schermen.py::naar", "lines": [291, 295]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue"],
@@ -1217,7 +1554,7 @@
      "name": "test_esc_bij_maten_vraagt_eerst",
      "qualname": "TestReeks.test_esc_bij_maten_vraagt_eerst",
      "kind": "method",
-     "lines": [220, 233],
+     "lines": [300, 313],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1226,16 +1563,16 @@
      "docstring": "#33: ook bij Maten (vrij en de tabel-oefening).",
      "explanation": "Esc in Maten asks 'Wil je stoppen?' first (#33).",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [224, 227, 232]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [222]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [223, 226, 231]},
-      {"target": "tests/test_schermen.py::na_het_kader", "lines": [233]},
-      {"target": "tests/test_schermen.py::naar", "lines": [223, 226, 230]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [304, 307, 312]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [302]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [303, 306, 311]},
+      {"target": "tests/test_schermen.py::na_het_kader", "lines": [313]},
+      {"target": "tests/test_schermen.py::naar", "lines": [303, 306, 310]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [225],
+       "lines": [305],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -1251,7 +1588,7 @@
      "name": "test_f1_is_ook_een_tip",
      "qualname": "TestReeks.test_f1_is_ook_een_tip",
      "kind": "method",
-     "lines": [235, 242],
+     "lines": [315, 322],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1260,15 +1597,15 @@
      "docstring": "#14: F1 geeft een tip (eigen scherm van de maten); ? doet niets meer (0.21.7).",
      "explanation": "F1 is a tip; ? does nothing any more (#14).",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [240, 241]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [237]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [238]},
-      {"target": "tests/test_schermen.py::naar", "lines": [238]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [320, 321]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [317]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [318]},
+      {"target": "tests/test_schermen.py::naar", "lines": [318]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [242],
+       "lines": [322],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -1285,7 +1622,7 @@
   {
    "name": "TestMuis",
    "qualname": "TestMuis",
-   "lines": [245, 356],
+   "lines": [325, 436],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -1297,7 +1634,7 @@
      "name": "test_tabel_klikken_en_komma",
      "qualname": "TestMuis.test_tabel_klikken_en_komma",
      "kind": "method",
-     "lines": [246, 251],
+     "lines": [326, 331],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1306,9 +1643,9 @@
      "docstring": "",
      "explanation": "Clicking cells and commas in the unit table.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [251]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [250]},
-      {"target": "tests/test_schermen.py::naar", "lines": [247]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [331]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [330]},
+      {"target": "tests/test_schermen.py::naar", "lines": [327]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue"],
@@ -1319,7 +1656,7 @@
      "name": "test_schermkleuren_met_de_muis",
      "qualname": "TestMuis.test_schermkleuren_met_de_muis",
      "kind": "method",
-     "lines": [253, 261],
+     "lines": [333, 341],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1328,15 +1665,15 @@
      "docstring": "Hoofdmenu › Mijn avatar (klik) › klik op de regel [L] schermkleuren › klik op het 2de thema.",
      "explanation": "Mijn avatar > colours by clicking.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [260, 261]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [255]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [257]},
-      {"target": "tests/test_schermen.py::hm_klik", "lines": [256]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [340, 341]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [335]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [337]},
+      {"target": "tests/test_schermen.py::hm_klik", "lines": [336]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [259],
+       "lines": [339],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       }
@@ -1349,7 +1686,7 @@
      "name": "test_voetbalk_van_mijn_avatar",
      "qualname": "TestMuis.test_voetbalk_van_mijn_avatar",
      "kind": "method",
-     "lines": [263, 268],
+     "lines": [343, 348],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1358,9 +1695,9 @@
      "docstring": "",
      "explanation": "The avatar footer shows [L] schermkleuren.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [268]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [264, 267]},
-      {"target": "tests/test_schermen.py::hm", "lines": [264, 267]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [348]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [344, 347]},
+      {"target": "tests/test_schermen.py::hm", "lines": [344, 347]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertTrue", "hulp.plek"],
@@ -1371,7 +1708,7 @@
      "name": "test_knop_in_voetbalk",
      "qualname": "TestMuis.test_knop_in_voetbalk",
      "kind": "method",
-     "lines": [270, 273],
+     "lines": [350, 353],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1380,8 +1717,8 @@
      "docstring": "",
      "explanation": "A click on a footer button acts like its key.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [271]},
-      {"target": "tests/test_schermen.py::hm", "lines": [271]}
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [351]},
+      {"target": "tests/test_schermen.py::hm", "lines": [351]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn"],
@@ -1392,7 +1729,7 @@
      "name": "verder_klaar",
      "qualname": "TestMuis.verder_klaar",
      "kind": "method",
-     "lines": [275, 285],
+     "lines": [355, 365],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "af", "kind": "positional", "default": null, "annotation": null}
@@ -1402,18 +1739,18 @@
      "docstring": "Een kind met een vorige oefening (af of niet) en een herhaalvraag die vandaag aan de beurt is.",
      "explanation": "A child with a finished last exercise and a repeat question due today.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [279]}
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [359]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.herhaal_zet",
-       "lines": [284],
+       "lines": [364],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaal_zet"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [280],
+       "lines": [360],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -1422,7 +1759,7 @@
       },
       {
        "expr": "o.zet_algemeen",
-       "lines": [281],
+       "lines": [361],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
        "candidates_count": 1
       }
@@ -1430,14 +1767,14 @@
      "external_calls": ["json.dumps"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_schermen.py::TestMuis.test_een_volle_reeks_is_af", "lines": [314]},
+      {"caller": "tests/test_schermen.py::TestMuis.test_een_volle_reeks_is_af", "lines": [394]},
       {
        "caller": "tests/test_schermen.py::TestMuis.test_verder_na_een_afgewerkte_oefening",
-       "lines": [290, 302]
+       "lines": [370, 382]
       },
       {
        "caller": "tests/test_schermen.py::TestMuis.test_verder_zonder_kader_als_de_oefening_niet_af_was",
-       "lines": [306]
+       "lines": [386]
       }
      ]
     },
@@ -1445,7 +1782,7 @@
      "name": "test_verder_na_een_afgewerkte_oefening",
      "qualname": "TestMuis.test_verder_na_een_afgewerkte_oefening",
      "kind": "method",
-     "lines": [287, 303],
+     "lines": [367, 383],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1454,21 +1791,21 @@
      "docstring": "0.23: was de vorige oefening af en staan er herhaalvragen klaar, dan vraagt Verder eerst, met Verder gekozen (Enter = verder met de oefening, ← Enter = eerst herhalen).",
      "explanation": "'Verder' proposes repeating first after a finished exercise.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [292, 293]},
-      {"target": "tests/test_schermen.py::Basis.setUp", "lines": [301]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [291, 302]},
-      {"target": "tests/test_schermen.py::Basis.tearDown", "lines": [300]},
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [372, 373]},
+      {"target": "tests/test_schermen.py::Basis.setUp", "lines": [381]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [371, 382]},
+      {"target": "tests/test_schermen.py::Basis.tearDown", "lines": [380]},
       {
        "target": "tests/test_schermen.py::TestMuis.test_verder_na_een_afgewerkte_oefening.erna",
-       "lines": [297, 303]
+       "lines": [377, 383]
       },
-      {"target": "tests/test_schermen.py::TestMuis.verder_klaar", "lines": [290, 302]},
-      {"target": "tests/test_schermen.py::hm", "lines": [291, 302]}
+      {"target": "tests/test_schermen.py::TestMuis.verder_klaar", "lines": [370, 382]},
+      {"target": "tests/test_schermen.py::hm", "lines": [371, 382]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.open[-1].sluit",
-       "lines": [298],
+       "lines": [378],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       }
@@ -1481,7 +1818,7 @@
      "name": "erna",
      "qualname": "TestMuis.test_verder_na_een_afgewerkte_oefening.erna",
      "kind": "nested",
-     "lines": [294, 296],
+     "lines": [374, 376],
      "params": [
       {"name": "scherm", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1496,7 +1833,7 @@
      "called_by": [
       {
        "caller": "tests/test_schermen.py::TestMuis.test_verder_na_een_afgewerkte_oefening",
-       "lines": [297, 303]
+       "lines": [377, 383]
       }
      ]
     },
@@ -1504,7 +1841,7 @@
      "name": "test_verder_zonder_kader_als_de_oefening_niet_af_was",
      "qualname": "TestMuis.test_verder_zonder_kader_als_de_oefening_niet_af_was",
      "kind": "method",
-     "lines": [305, 309],
+     "lines": [385, 389],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1513,10 +1850,10 @@
      "docstring": "",
      "explanation": "No prompt when the last exercise was not finished.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [308, 309]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [307]},
-      {"target": "tests/test_schermen.py::TestMuis.verder_klaar", "lines": [306]},
-      {"target": "tests/test_schermen.py::hm", "lines": [307]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [388, 389]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [387]},
+      {"target": "tests/test_schermen.py::TestMuis.verder_klaar", "lines": [386]},
+      {"target": "tests/test_schermen.py::hm", "lines": [387]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertTrue"],
@@ -1527,7 +1864,7 @@
      "name": "test_een_volle_reeks_is_af",
      "qualname": "TestMuis.test_een_volle_reeks_is_af",
      "kind": "method",
-     "lines": [311, 319],
+     "lines": [391, 399],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1536,14 +1873,14 @@
      "docstring": "Een reeks tot het resultaat = af; vrij oefenen nooit (dat bepaalt of Verder eerst herhalen voorstelt).",
      "explanation": "A full series is 'done'; free practice never is.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [315, 318]},
-      {"target": "tests/test_schermen.py::TestMuis.verder_klaar", "lines": [314]},
-      {"target": "tests/test_schermen.py::naar", "lines": [315, 318]}
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [395, 398]},
+      {"target": "tests/test_schermen.py::TestMuis.verder_klaar", "lines": [394]},
+      {"target": "tests/test_schermen.py::naar", "lines": [395, 398]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.laatste_oefening",
-       "lines": [317, 319],
+       "lines": [397, 399],
        "candidates": ["leeravontuur/terminal/app.py::App.laatste_oefening"],
        "candidates_count": 1
       }
@@ -1556,7 +1893,7 @@
      "name": "test_stoppen_en_esc_naar_het_titelscherm",
      "qualname": "TestMuis.test_stoppen_en_esc_naar_het_titelscherm",
      "kind": "method",
-     "lines": [321, 331],
+     "lines": [401, 411],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1565,9 +1902,9 @@
      "docstring": "0.23: Stoppen en Esc in het hoofdmenu brengen je naar het titelscherm (zonder kader). Daar is Enter = \"Wie ben jij?\" en Esc = het programma sluiten.",
      "explanation": "Stoppen and Esc in the main menu lead to the title screen.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [327]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [326]},
-      {"target": "tests/test_schermen.py::hm", "lines": [324]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [407]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [406]},
+      {"target": "tests/test_schermen.py::hm", "lines": [404]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertFalse", ".assertGreaterEqual", ".assertIn", ".subTest", "enumerate", "len"],
@@ -1578,7 +1915,7 @@
      "name": "test_hoofdmenu_in_groepen",
      "qualname": "TestMuis.test_hoofdmenu_in_groepen",
      "kind": "method",
-     "lines": [333, 348],
+     "lines": [413, 428],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1587,9 +1924,9 @@
      "docstring": "0.23: kopjes VAKKEN, JIJ, FEEDBACK; Winkel en Leerstof rechtstreeks. Taal is er sinds 0.25 (de domeinen die nog niet gebouwd zijn, staan grijs in het menu van Taal).",
      "explanation": "The main menu groups VAKKEN, JIJ, FEEDBACK.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [343, 344, 346, 348]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [336, 342, 345, 347]},
-      {"target": "tests/test_schermen.py::hm", "lines": [342, 347]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [423, 424, 426, 428]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [416, 422, 425, 427]},
+      {"target": "tests/test_schermen.py::hm", "lines": [422, 427]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertTrue", "len", "next"],
@@ -1600,7 +1937,7 @@
      "name": "test_broodkruimel_terug_naar_hoofdmenu",
      "qualname": "TestMuis.test_broodkruimel_terug_naar_hoofdmenu",
      "kind": "method",
-     "lines": [350, 352],
+     "lines": [430, 432],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1609,8 +1946,8 @@
      "docstring": "",
      "explanation": "A breadcrumb click returns to the main menu.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [351]},
-      {"target": "tests/test_schermen.py::hm", "lines": [351]}
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [431]},
+      {"target": "tests/test_schermen.py::hm", "lines": [431]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn"],
@@ -1621,7 +1958,7 @@
      "name": "test_scrollwiel_in_spiekbrief",
      "qualname": "TestMuis.test_scrollwiel_in_spiekbrief",
      "kind": "method",
-     "lines": [354, 356],
+     "lines": [434, 436],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1630,9 +1967,9 @@
      "docstring": "",
      "explanation": "The wheel scrolls a cheat sheet.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [356]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [355]},
-      {"target": "tests/test_schermen.py::naar_spiekbrief", "lines": [355]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [436]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [435]},
+      {"target": "tests/test_schermen.py::naar_spiekbrief", "lines": [435]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue"],
@@ -1644,13 +1981,13 @@
   {
    "name": "TestVraagstuk",
    "qualname": "TestVraagstuk",
-   "lines": [359, 415],
+   "lines": [439, 511],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "Wiskunde › Vraagstukken › Oplossen › V (vrij oefenen), met een vast vraagstuk.",
    "explanation": "Word problem screen.",
    "attributes": [
-    {"name": "v", "line": 368, "scope": "instance", "value_preview": null}
+    {"name": "v", "line": 448, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -1658,7 +1995,7 @@
      "name": "setUp",
      "qualname": "TestVraagstuk.setUp",
      "kind": "method",
-     "lines": [362, 371],
+     "lines": [442, 451],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1667,19 +2004,19 @@
      "docstring": "",
      "explanation": "Patches the word-problem maker to a fixed problem.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.setUp", "lines": [363]}
+      {"target": "tests/test_schermen.py::Basis.setUp", "lines": [443]}
      ],
      "unresolved_calls": [
-      {"expr": "o.maak_met", "lines": [368], "candidates": [], "candidates_count": 39},
+      {"expr": "o.maak_met", "lines": [448], "candidates": [], "candidates_count": 39},
       {
        "expr": "o.parameters",
-       "lines": [368],
+       "lines": [448],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       },
       {
        "expr": "patch.start",
-       "lines": [370],
+       "lines": [450],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       }
@@ -1692,7 +2029,7 @@
      "name": "start",
      "qualname": "TestVraagstuk.start",
      "kind": "method",
-     "lines": [373, 374],
+     "lines": [453, 454],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1701,7 +2038,7 @@
      "docstring": "",
      "explanation": "Key sequence to free practice of word problems.",
      "calls": [
-      {"target": "tests/test_schermen.py::naar", "lines": [374]}
+      {"target": "tests/test_schermen.py::naar", "lines": [454]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1709,17 +2046,18 @@
      "called_by": [
       {
        "caller": "tests/test_schermen.py::TestVraagstuk.test_aanduiden_met_de_muis_en_ascii",
-       "lines": [408, 412]
+       "lines": [504, 508]
       },
-      {"caller": "tests/test_schermen.py::TestVraagstuk.test_meteen_juist", "lines": [381]},
-      {"caller": "tests/test_schermen.py::TestVraagstuk.test_tweede_kans_en_tips", "lines": [393]}
+      {"caller": "tests/test_schermen.py::TestVraagstuk.test_melding_helemaal_in_het_klad", "lines": [491]},
+      {"caller": "tests/test_schermen.py::TestVraagstuk.test_meteen_juist", "lines": [461]},
+      {"caller": "tests/test_schermen.py::TestVraagstuk.test_tweede_kans_en_tips", "lines": [473]}
      ]
     },
     {
      "name": "antwoord",
      "qualname": "TestVraagstuk.antwoord",
      "kind": "method",
-     "lines": [376, 377],
+     "lines": [456, 457],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "x", "kind": "positional", "default": null, "annotation": null}
@@ -1733,15 +2071,16 @@
      "external_calls": ["list", "str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_schermen.py::TestVraagstuk.test_meteen_juist", "lines": [381]},
-      {"caller": "tests/test_schermen.py::TestVraagstuk.test_tweede_kans_en_tips", "lines": [393, 398]}
+      {"caller": "tests/test_schermen.py::TestVraagstuk.test_melding_helemaal_in_het_klad", "lines": [491]},
+      {"caller": "tests/test_schermen.py::TestVraagstuk.test_meteen_juist", "lines": [461]},
+      {"caller": "tests/test_schermen.py::TestVraagstuk.test_tweede_kans_en_tips", "lines": [473, 478]}
      ]
     },
     {
      "name": "test_meteen_juist",
      "qualname": "TestVraagstuk.test_meteen_juist",
      "kind": "method",
-     "lines": [379, 388],
+     "lines": [459, 468],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1750,16 +2089,16 @@
      "docstring": "",
      "explanation": "Answering a word problem right at once.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [383, 384]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [380]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [381]},
-      {"target": "tests/test_schermen.py::TestVraagstuk.antwoord", "lines": [381]},
-      {"target": "tests/test_schermen.py::TestVraagstuk.start", "lines": [381]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [463, 464]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [460]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [461]},
+      {"target": "tests/test_schermen.py::TestVraagstuk.antwoord", "lines": [461]},
+      {"target": "tests/test_schermen.py::TestVraagstuk.start", "lines": [461]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [385],
+       "lines": [465],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -1768,7 +2107,7 @@
       },
       {
        "expr": "o.punten_saldo",
-       "lines": [388],
+       "lines": [468],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
        "candidates_count": 1
       }
@@ -1781,7 +2120,7 @@
      "name": "test_tweede_kans_en_tips",
      "qualname": "TestVraagstuk.test_tweede_kans_en_tips",
      "kind": "method",
-     "lines": [390, 405],
+     "lines": [470, 485],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1790,16 +2129,16 @@
      "docstring": "",
      "explanation": "A wrong immediate answer, tips and the second chance.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [395, 396, 397]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [391]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [394, 399]},
-      {"target": "tests/test_schermen.py::TestVraagstuk.antwoord", "lines": [393, 398]},
-      {"target": "tests/test_schermen.py::TestVraagstuk.start", "lines": [393]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [475, 476, 477]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [471]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [474, 479]},
+      {"target": "tests/test_schermen.py::TestVraagstuk.antwoord", "lines": [473, 478]},
+      {"target": "tests/test_schermen.py::TestVraagstuk.start", "lines": [473]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [400],
+       "lines": [480],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -1808,13 +2147,13 @@
       },
       {
        "expr": "o.herhaalbak",
-       "lines": [405],
+       "lines": [485],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaalbak"],
        "candidates_count": 1
       },
       {
        "expr": "o.punten_saldo",
-       "lines": [404],
+       "lines": [484],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
        "candidates_count": 1
       }
@@ -1824,10 +2163,32 @@
      "called_by": []
     },
     {
+     "name": "test_melding_helemaal_in_het_klad",
+     "qualname": "TestVraagstuk.test_melding_helemaal_in_het_klad",
+     "kind": "method",
+     "lines": [487, 501],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "#102 (0.44.1): de melding van Oplossen staat helemaal in het vak Klad (onder Vraag of als kolom), niet in Vraag; ook op 80×24 en ook in stap 1 (na een fout antwoord zonder klad).",
+     "explanation": "#102 (0.44.1): the Oplossen message is completely in the Klad panel (under Vraag or as a column), not in Vraag.",
+     "calls": [
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [493]},
+      {"target": "tests/test_schermen.py::TestVraagstuk.antwoord", "lines": [491]},
+      {"target": "tests/test_schermen.py::TestVraagstuk.start", "lines": [491]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertGreater", ".assertTrue", "any", "enumerate", "len", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_aanduiden_met_de_muis_en_ascii",
      "qualname": "TestVraagstuk.test_aanduiden_met_de_muis_en_ascii",
      "kind": "method",
-     "lines": [407, 415],
+     "lines": [503, 511],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1836,9 +2197,9 @@
      "docstring": "",
      "explanation": "Marking givens with the mouse and ASCII drawing.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [413]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [408, 412]},
-      {"target": "tests/test_schermen.py::TestVraagstuk.start", "lines": [408, 412]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [509]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [504, 508]},
+      {"target": "tests/test_schermen.py::TestVraagstuk.start", "lines": [504, 508]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", "all", "enumerate", "len", "next", "ord"],
@@ -1850,7 +2211,7 @@
   {
    "name": "TestSpeurneusEnSchatten",
    "qualname": "TestSpeurneusEnSchatten",
-   "lines": [418, 440],
+   "lines": [514, 536],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -1862,7 +2223,7 @@
      "name": "test_speurneus",
      "qualname": "TestSpeurneusEnSchatten.test_speurneus",
      "kind": "method",
-     "lines": [419, 425],
+     "lines": [515, 521],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1871,15 +2232,15 @@
      "docstring": "",
      "explanation": "The Speurneus screen accepts 'all right' and shows the result.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [422, 423]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [420]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [421]},
-      {"target": "tests/test_schermen.py::naar", "lines": [421]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [518, 519]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [516]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [517]},
+      {"target": "tests/test_schermen.py::naar", "lines": [517]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [424],
+       "lines": [520],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -1895,7 +2256,7 @@
      "name": "test_schatten_met_de_muis",
      "qualname": "TestSpeurneusEnSchatten.test_schatten_met_de_muis",
      "kind": "method",
-     "lines": [427, 440],
+     "lines": [523, 536],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1904,14 +2265,14 @@
      "docstring": "",
      "explanation": "The estimating question can be answered with a click.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [435]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [436]},
-      {"target": "tests/test_schermen.py::naar", "lines": [436]}
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [531]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [532]},
+      {"target": "tests/test_schermen.py::naar", "lines": [532]}
      ],
      "unresolved_calls": [
       {
        "expr": "VS.SCHATTEN.maak",
-       "lines": [431],
+       "lines": [527],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -1920,7 +2281,7 @@
       },
       {
        "expr": "o.antwoorden",
-       "lines": [438],
+       "lines": [534],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -1929,7 +2290,7 @@
       },
       {
        "expr": "patch.start",
-       "lines": [433],
+       "lines": [529],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       }
@@ -1943,7 +2304,7 @@
   {
    "name": "TestKlok",
    "qualname": "TestKlok",
-   "lines": [443, 498],
+   "lines": [539, 594],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "Wiskunde › Tijd, geld en snelheid › De klok › V (vrij oefenen), met een vaste vraag.",
@@ -1951,7 +2312,7 @@
    "attributes": [
     {
      "name": "START",
-     "line": 445,
+     "line": 541,
      "scope": "class",
      "value_preview": "naar('wiskunde.tijd_geld_snelheid.klok')"
     }
@@ -1962,7 +2323,7 @@
      "name": "vaste_vraag",
      "qualname": "TestKlok.vaste_vraag",
      "kind": "method",
-     "lines": [447, 462],
+     "lines": [543, 558],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "soort", "kind": "positional", "default": null, "annotation": null},
@@ -1973,21 +2334,21 @@
      "docstring": "",
      "explanation": "Patches the clock maker to a fixed question.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Wijzerklok", "lines": [458]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [456]},
-      {"target": "leeravontuur/kern/wiskunde/klok.py::woorden", "lines": [456]}
+      {"target": "leeravontuur/kern/modellen.py::Wijzerklok", "lines": [554]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::klok12", "lines": [552]},
+      {"target": "leeravontuur/kern/wiskunde/klok.py::woorden", "lines": [552]}
      ],
      "unresolved_calls": [
-      {"expr": "K.KLOK.maak_met", "lines": [453], "candidates": [], "candidates_count": 39},
+      {"expr": "K.KLOK.maak_met", "lines": [549], "candidates": [], "candidates_count": 39},
       {
        "expr": "K.KLOK.parameters",
-       "lines": [453],
+       "lines": [549],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       },
       {
        "expr": "patch.start",
-       "lines": [460],
+       "lines": [556],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       }
@@ -1995,27 +2356,27 @@
      "external_calls": [".addCleanup", "decimal.Decimal", "isinstance", "random.Random", "unittest.mock.patch.object"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_schermen.py::TestKlok.test_half_vier_is_geen_half_vijf", "lines": [476]},
-      {"caller": "tests/test_schermen.py::TestKlok.test_in_woorden", "lines": [485]},
-      {"caller": "tests/test_schermen.py::TestKlok.test_lezen_ook_in_ascii", "lines": [465]},
-      {"caller": "tests/test_schermen.py::TestKlok.test_wijzers_zetten", "lines": [491]},
+      {"caller": "tests/test_schermen.py::TestKlok.test_half_vier_is_geen_half_vijf", "lines": [572]},
+      {"caller": "tests/test_schermen.py::TestKlok.test_in_woorden", "lines": [581]},
+      {"caller": "tests/test_schermen.py::TestKlok.test_lezen_ook_in_ascii", "lines": [561]},
+      {"caller": "tests/test_schermen.py::TestKlok.test_wijzers_zetten", "lines": [587]},
       {
        "caller": "tests/test_schermen.py::TestKlokvenster.test_f2_klok_in_de_terminal_en_terug",
-       "lines": [543]
+       "lines": [639]
       },
-      {"caller": "tests/test_schermen.py::TestKlokvenster.test_lezen_in_het_venster", "lines": [506]},
+      {"caller": "tests/test_schermen.py::TestKlokvenster.test_lezen_in_het_venster", "lines": [602]},
       {
        "caller": "tests/test_schermen.py::TestKlokvenster.test_tekst_blijft_links_van_het_venster",
-       "lines": [556]
+       "lines": [652]
       },
       {
        "caller": "tests/test_schermen.py::TestKlokvenster.test_venster_gesloten_dan_klok_in_de_terminal",
-       "lines": [535]
+       "lines": [631]
       },
-      {"caller": "tests/test_schermen.py::TestKlokvenster.test_versleepte_plek_onthouden", "lines": [569]},
+      {"caller": "tests/test_schermen.py::TestKlokvenster.test_versleepte_plek_onthouden", "lines": [665]},
       {
        "caller": "tests/test_schermen.py::TestKlokvenster.test_wijzers_zetten_met_een_klik_in_het_venster",
-       "lines": [521]
+       "lines": [617]
       }
      ]
     },
@@ -2023,7 +2384,7 @@
      "name": "test_lezen_ook_in_ascii",
      "qualname": "TestKlok.test_lezen_ook_in_ascii",
      "kind": "method",
-     "lines": [464, 473],
+     "lines": [560, 569],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2032,15 +2393,15 @@
      "docstring": "",
      "explanation": "Reading the clock, also in ASCII.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [469]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [466]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [467]},
-      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [465]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [565]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [562]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [563]},
+      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [561]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [470],
+       "lines": [566],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2056,7 +2417,7 @@
      "name": "test_half_vier_is_geen_half_vijf",
      "qualname": "TestKlok.test_half_vier_is_geen_half_vijf",
      "kind": "method",
-     "lines": [475, 482],
+     "lines": [571, 578],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2065,15 +2426,15 @@
      "docstring": "",
      "explanation": "Answering 'half vier' as 4.30 is explained.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [479]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [477]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [478]},
-      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [476]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [575]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [573]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [574]},
+      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [572]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [480],
+       "lines": [576],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2089,7 +2450,7 @@
      "name": "test_in_woorden",
      "qualname": "TestKlok.test_in_woorden",
      "kind": "method",
-     "lines": [484, 488],
+     "lines": [580, 584],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2098,14 +2459,14 @@
      "docstring": "",
      "explanation": "Typing the time in words.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [486]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [487]},
-      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [485]}
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [582]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [583]},
+      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [581]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [488],
+       "lines": [584],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2121,7 +2482,7 @@
      "name": "test_wijzers_zetten",
      "qualname": "TestKlok.test_wijzers_zetten",
      "kind": "method",
-     "lines": [490, 498],
+     "lines": [586, 594],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2130,14 +2491,14 @@
      "docstring": "",
      "explanation": "Setting the hands with keys.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [494]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [495]},
-      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [491]}
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [590]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [591]},
+      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [587]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [496],
+       "lines": [592],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2154,7 +2515,7 @@
   {
    "name": "TestKlokvenster",
    "qualname": "TestKlokvenster",
-   "lines": [501, 571],
+   "lines": [597, 667],
    "bases": ["TestKlok"],
    "decorators": [],
    "docstring": "De klok in een eigen venster (zonder echt proces): de terminal verwijst ernaar, klikken en toetsen uit het venster komen in de oefening, en zonder klok in beeld verdwijnt het venster.",
@@ -2166,7 +2527,7 @@
      "name": "test_lezen_in_het_venster",
      "qualname": "TestKlokvenster.test_lezen_in_het_venster",
      "kind": "method",
-     "lines": [505, 518],
+     "lines": [601, 614],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2175,16 +2536,16 @@
      "docstring": "",
      "explanation": "Reading the clock with the clock in the (fake) window; keys from the window arrive.",
      "calls": [
-      {"target": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [508]},
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [511]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [507]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [509]},
-      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [506]}
+      {"target": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [604]},
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [607]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [603]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [605]},
+      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [602]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [512],
+       "lines": [608],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2200,7 +2561,7 @@
      "name": "test_wijzers_zetten_met_een_klik_in_het_venster",
      "qualname": "TestKlokvenster.test_wijzers_zetten_met_een_klik_in_het_venster",
      "kind": "method",
-     "lines": [520, 532],
+     "lines": [616, 628],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2209,15 +2570,15 @@
      "docstring": "",
      "explanation": "A click in the window sets the hands.",
      "calls": [
-      {"target": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [524]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [522]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [525]},
-      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [521]}
+      {"target": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [620]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [618]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [621]},
+      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [617]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [527],
+       "lines": [623],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2233,7 +2594,7 @@
      "name": "test_venster_gesloten_dan_klok_in_de_terminal",
      "qualname": "TestKlokvenster.test_venster_gesloten_dan_klok_in_de_terminal",
      "kind": "method",
-     "lines": [534, 540],
+     "lines": [630, 636],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2242,9 +2603,9 @@
      "docstring": "",
      "explanation": "After the window closes the terminal draws the clock.",
      "calls": [
-      {"target": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [536]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [537]},
-      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [535]}
+      {"target": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [632]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [633]},
+      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [631]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertNotIn", "next", "reversed"],
@@ -2255,7 +2616,7 @@
      "name": "test_f2_klok_in_de_terminal_en_terug",
      "qualname": "TestKlokvenster.test_f2_klok_in_de_terminal_en_terug",
      "kind": "method",
-     "lines": [542, 553],
+     "lines": [638, 649],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2264,9 +2625,9 @@
      "docstring": "",
      "explanation": "F2 moves the clock to the terminal and back.",
      "calls": [
-      {"target": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [544, 551]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [545, 552]},
-      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [543]}
+      {"target": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [640, 647]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [641, 648]},
+      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [639]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertNotIn", ".assertTrue"],
@@ -2277,7 +2638,7 @@
      "name": "test_tekst_blijft_links_van_het_venster",
      "qualname": "TestKlokvenster.test_tekst_blijft_links_van_het_venster",
      "kind": "method",
-     "lines": [555, 562],
+     "lines": [651, 658],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2286,9 +2647,9 @@
      "docstring": "",
      "explanation": "The text stays left of the window column.",
      "calls": [
-      {"target": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [557]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [558]},
-      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [556]}
+      {"target": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [653]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [654]},
+      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [652]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertLessEqual", "len", "next"],
@@ -2299,7 +2660,7 @@
      "name": "test_versleepte_plek_onthouden",
      "qualname": "TestKlokvenster.test_versleepte_plek_onthouden",
      "kind": "method",
-     "lines": [564, 571],
+     "lines": [660, 667],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2308,10 +2669,10 @@
      "docstring": "",
      "explanation": "A moved window's position is stored.",
      "calls": [
-      {"target": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [567]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [565]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [570]},
-      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [569]}
+      {"target": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [663]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [661]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [666]},
+      {"target": "tests/test_schermen.py::TestKlok.vaste_vraag", "lines": [665]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -2323,7 +2684,7 @@
   {
    "name": "TestWerkwijze",
    "qualname": "TestWerkwijze",
-   "lines": [574, 941],
+   "lines": [670, 1037],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "De vaste werkwijze in elke oefening: klad met Tab, getrapte tips, een tweede kans en \"Zo kan het:\".",
@@ -2331,7 +2692,7 @@
    "attributes": [
     {
      "name": "KRUIMEL_WISKUNDE",
-     "line": 694,
+     "line": 790,
      "scope": "class",
      "value_preview": "('klik_op', ('kruimel', 1))"
     }
@@ -2342,7 +2703,7 @@
      "name": "vast",
      "qualname": "TestWerkwijze.vast",
      "kind": "method",
-     "lines": [577, 582],
+     "lines": [673, 678],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -2353,12 +2714,12 @@
      "docstring": "",
      "explanation": "Patches a topic's maker to a fixed question.",
      "calls": [
-      {"target": "tests/test_schermen.py::naar", "lines": [582]}
+      {"target": "tests/test_schermen.py::naar", "lines": [678]}
      ],
      "unresolved_calls": [
       {
        "expr": "patch.start",
-       "lines": [580],
+       "lines": [676],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       }
@@ -2366,17 +2727,17 @@
      "external_calls": [".addCleanup", "unittest.mock.patch.object"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [591]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_ja_nee_zonder_tweede_kans", "lines": [896]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_na_de_tips_de_spiekbrief", "lines": [627]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_splitsen_eerst_het_klad", "lines": [909]}
+      {"caller": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [687]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_ja_nee_zonder_tweede_kans", "lines": [992]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_na_de_tips_de_spiekbrief", "lines": [723]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_splitsen_eerst_het_klad", "lines": [1005]}
      ]
     },
     {
      "name": "plusmin",
      "qualname": "TestWerkwijze.plusmin",
      "kind": "method",
-     "lines": [584, 591],
+     "lines": [680, 687],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2385,8 +2746,8 @@
      "docstring": "",
      "explanation": "Key sequence to a fixed plus/minus question.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [588]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.vast", "lines": [591]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [684]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.vast", "lines": [687]}
      ],
      "unresolved_calls": [],
      "external_calls": ["decimal.Decimal"],
@@ -2394,62 +2755,62 @@
      "called_by": [
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_esc_esc_blijft_en_links_enter_stopt",
-       "lines": [682, 686]
+       "lines": [778, 782]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_esc_klik_op_ja", "lines": [691]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_esc_klik_op_ja", "lines": [787]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_esc_na_het_nakijken_stopt_meteen",
-       "lines": [756]
+       "lines": [852]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_esc_vraagt_eerst_en_nee_houdt_alles",
-       "lines": [672]
+       "lines": [768]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_f1_geeft_de_volgende_tip", "lines": [863]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_f1_geeft_de_volgende_tip", "lines": [959]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_gestopte_reeks_toont_het_resultaat",
-       "lines": [733]
+       "lines": [829]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_hoofdmenu_uitleg_stopt_voor_de_avatar",
-       "lines": [817]
+       "lines": [913]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_klad_blijft_staan_na_het_nakijken",
-       "lines": [762]
+       "lines": [858]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_klad_kader_ook_bij_juist_en_niet_zonder_klad",
-       "lines": [771, 774]
+       "lines": [867, 870]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_klad_met_tab_en_dan_antwoorden", "lines": [595]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_klik_op_het_klad", "lines": [884]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_ja_gaat_naar_dat_menu", "lines": [709]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_na_het_nakijken_meteen", "lines": [726]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_klad_met_tab_en_dan_antwoorden", "lines": [691]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_klik_op_het_klad", "lines": [980]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_ja_gaat_naar_dat_menu", "lines": [805]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_na_het_nakijken_meteen", "lines": [822]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_vanuit_de_spiekbrief_in_een_vraag",
-       "lines": [717, 720]
+       "lines": [813, 816]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_vraagt_eerst_en_nee_houdt_alles",
-       "lines": [699]
+       "lines": [795]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_lege_regel_in_het_klad_gaat_terug_naar_het_antwoord",
-       "lines": [827]
+       "lines": [923]
       },
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tab_zonder_enter_houdt_de_regel", "lines": [607]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tip_terwijl_je_in_het_klad_typt", "lines": [879]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tips_draaien_rond", "lines": [855]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tips_getrapt", "lines": [848]},
-      {"caller": "tests/test_schermen.py::TestWerkwijze.test_twee_keer_fout_zo_kan_het", "lines": [842]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tab_zonder_enter_houdt_de_regel", "lines": [703]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tip_terwijl_je_in_het_klad_typt", "lines": [975]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tips_draaien_rond", "lines": [951]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_tips_getrapt", "lines": [944]},
+      {"caller": "tests/test_schermen.py::TestWerkwijze.test_twee_keer_fout_zo_kan_het", "lines": [938]},
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_tweede_kans_halve_punten_en_herhaalbak",
-       "lines": [832]
+       "lines": [928]
       },
       {
        "caller": "tests/test_schermen.py::TestWerkwijze.test_vraagteken_in_het_klad_is_gewoon_een_teken",
-       "lines": [869, 874]
+       "lines": [965, 970]
       }
      ]
     },
@@ -2457,7 +2818,7 @@
      "name": "test_klad_met_tab_en_dan_antwoorden",
      "qualname": "TestWerkwijze.test_klad_met_tab_en_dan_antwoorden",
      "kind": "method",
-     "lines": [593, 602],
+     "lines": [689, 698],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2466,15 +2827,15 @@
      "docstring": "",
      "explanation": "Klad with Tab and then answering.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [597, 598]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [594]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [596]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [595]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [693, 694]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [690]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [692]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [691]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [599],
+       "lines": [695],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2483,7 +2844,7 @@
       },
       {
        "expr": "o.punten_saldo",
-       "lines": [602],
+       "lines": [698],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
        "candidates_count": 1
       }
@@ -2496,7 +2857,7 @@
      "name": "test_tab_zonder_enter_houdt_de_regel",
      "qualname": "TestWerkwijze.test_tab_zonder_enter_houdt_de_regel",
      "kind": "method",
-     "lines": [604, 614],
+     "lines": [700, 710],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2505,14 +2866,14 @@
      "docstring": "#22: een klad-regel getypt zonder Enter en dan Tab: de regel blijft staan (nagekeken), niet weg.",
      "explanation": "A klad line without Enter followed by Tab stays and is checked (#22).",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [606]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [608, 613]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [607]}
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [702]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [704, 709]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [703]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [614],
+       "lines": [710],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2528,7 +2889,7 @@
      "name": "test_na_de_tips_de_spiekbrief",
      "qualname": "TestWerkwijze.test_na_de_tips_de_spiekbrief",
      "kind": "method",
-     "lines": [616, 639],
+     "lines": [712, 735],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2537,15 +2898,15 @@
      "docstring": "#20: na de laatste tip opent nog eens ? de spiekbrief (bij het juiste kopje); Esc = terug naar dezelfde vraag (niets kwijt); daarna begint ? weer bij tip 1. De spiekbrief telt als een tip. Over het hele scherm in Rustig; anders staat de le…",
      "explanation": "After the last tip F1 opens the cheat sheet at the right heading; Esc returns (#20).",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [636]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [625]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [628, 630]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.vast", "lines": [627]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [732]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [721]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [724, 726]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.vast", "lines": [723]}
      ],
      "unresolved_calls": [
       {
        "expr": "H.TAFELS.klad_voor",
-       "lines": [626],
+       "lines": [722],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.klad_voor",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.klad_voor",
@@ -2554,16 +2915,16 @@
        ],
        "candidates_count": 4
       },
-      {"expr": "H.TAFELS.maak_met", "lines": [622], "candidates": [], "candidates_count": 39},
+      {"expr": "H.TAFELS.maak_met", "lines": [718], "candidates": [], "candidates_count": 39},
       {
        "expr": "H.TAFELS.parameters",
-       "lines": [622],
+       "lines": [718],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       },
       {
        "expr": "H.TAFELS.tips",
-       "lines": [626],
+       "lines": [722],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.tips",
         "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.tips"
@@ -2572,7 +2933,7 @@
       },
       {
        "expr": "o.antwoorden",
-       "lines": [637],
+       "lines": [733],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2601,7 +2962,7 @@
      "name": "test_spiekbrief_na_de_tips_overal",
      "qualname": "TestWerkwijze.test_spiekbrief_na_de_tips_overal",
      "kind": "method",
-     "lines": [641, 654],
+     "lines": [737, 750],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2610,9 +2971,9 @@
      "docstring": "#20: rooster (? twee keer op hetzelfde vakje), vraagstuk (na de 4 tips) en Maten (na de tip).",
      "explanation": "The same for the grid, word problems and Maten.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [652]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [647, 651]},
-      {"target": "tests/test_schermen.py::naar", "lines": [647, 651]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [748]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [743, 747]},
+      {"target": "tests/test_schermen.py::naar", "lines": [743, 747]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertIn", ".assertTrue", ".subTest", "any", "next"],
@@ -2623,7 +2984,7 @@
      "name": "test_elk_spiekkopje_bestaat",
      "qualname": "TestWerkwijze.test_elk_spiekkopje_bestaat",
      "kind": "method",
-     "lines": [656, 667],
+     "lines": [752, 763],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2635,13 +2996,13 @@
      "unresolved_calls": [
       {
        "expr": "o.jaar_voor",
-       "lines": [663],
+       "lines": [759],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.jaar_voor"],
        "candidates_count": 1
       },
       {
        "expr": "o.kop_op_spiekbrief",
-       "lines": [664],
+       "lines": [760],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.kop_op_spiekbrief",
         "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.kop_op_spiekbrief",
@@ -2653,14 +3014,14 @@
       },
       {
        "expr": "o.maak",
-       "lines": [663],
+       "lines": [759],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
        "candidates_count": 2
       },
-      {"expr": "o.spiekbrief", "lines": [661], "candidates": [], "candidates_count": 22}
+      {"expr": "o.spiekbrief", "lines": [757], "candidates": [], "candidates_count": 22}
      ],
      "external_calls": [".assertIn", ".subTest", "leeravontuur.kern.onderwerp.ONDERWERPEN.values", "random.Random", "range"],
      "dynamic": [],
@@ -2670,7 +3031,7 @@
      "name": "test_esc_vraagt_eerst_en_nee_houdt_alles",
      "qualname": "TestWerkwijze.test_esc_vraagt_eerst_en_nee_houdt_alles",
      "kind": "method",
-     "lines": [669, 678],
+     "lines": [765, 774],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2679,15 +3040,15 @@
      "docstring": "#33: Esc midden in een vraag vraagt eerst \"Wil je stoppen?\"; Nee (gekozen) houdt antwoord en klad.",
      "explanation": "Esc mid-question asks first; No keeps answer and klad (#33).",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [674, 675]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [671]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [672]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [672]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [770, 771]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [767]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [768]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [768]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [676],
+       "lines": [772],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2703,7 +3064,7 @@
      "name": "test_esc_esc_blijft_en_links_enter_stopt",
      "qualname": "TestWerkwijze.test_esc_esc_blijft_en_links_enter_stopt",
      "kind": "method",
-     "lines": [680, 688],
+     "lines": [776, 784],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2712,15 +3073,15 @@
      "docstring": "",
      "explanation": "Esc twice stays; ← Enter stops.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [681]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [682, 686]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [682, 686]},
-      {"target": "tests/test_schermen.py::na_het_kader", "lines": [683, 688]}
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [777]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [778, 782]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [778, 782]},
+      {"target": "tests/test_schermen.py::na_het_kader", "lines": [779, 784]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [685, 687],
+       "lines": [781, 783],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2736,7 +3097,7 @@
      "name": "test_esc_klik_op_ja",
      "qualname": "TestWerkwijze.test_esc_klik_op_ja",
      "kind": "method",
-     "lines": [690, 692],
+     "lines": [786, 788],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2745,9 +3106,9 @@
      "docstring": "",
      "explanation": "Clicking Yes stops.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [691]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [691]},
-      {"target": "tests/test_schermen.py::na_het_kader", "lines": [692]}
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [787]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [787]},
+      {"target": "tests/test_schermen.py::na_het_kader", "lines": [788]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn"],
@@ -2758,7 +3119,7 @@
      "name": "test_kruimel_vraagt_eerst_en_nee_houdt_alles",
      "qualname": "TestWerkwijze.test_kruimel_vraagt_eerst_en_nee_houdt_alles",
      "kind": "method",
-     "lines": [696, 705],
+     "lines": [792, 801],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2767,16 +3128,16 @@
      "docstring": "#33 (opnieuw): een klik op de broodkruimel midden in een vraag vraagt ook eerst \"Wil je stoppen?\".",
      "explanation": "A breadcrumb click asks first too.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [701]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [698]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [699]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [699]},
-      {"target": "tests/test_schermen.py::na_het_kader", "lines": [702]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [797]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [794]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [795]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [795]},
+      {"target": "tests/test_schermen.py::na_het_kader", "lines": [798]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [703],
+       "lines": [799],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2792,7 +3153,7 @@
      "name": "test_kruimel_ja_gaat_naar_dat_menu",
      "qualname": "TestWerkwijze.test_kruimel_ja_gaat_naar_dat_menu",
      "kind": "method",
-     "lines": [707, 711],
+     "lines": [803, 807],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2801,15 +3162,15 @@
      "docstring": "",
      "explanation": "Yes on the breadcrumb goes to that menu.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [708]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [709]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [709]},
-      {"target": "tests/test_schermen.py::na_het_kader", "lines": [710]}
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [804]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [805]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [805]},
+      {"target": "tests/test_schermen.py::na_het_kader", "lines": [806]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [711],
+       "lines": [807],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -2825,7 +3186,7 @@
      "name": "test_kruimel_vanuit_de_spiekbrief_in_een_vraag",
      "qualname": "TestWerkwijze.test_kruimel_vanuit_de_spiekbrief_in_een_vraag",
      "kind": "method",
-     "lines": [713, 723],
+     "lines": [809, 819],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2834,11 +3195,11 @@
      "docstring": "In de spiekbrief vanuit een vraag: de broodkruimel vraagt eerst; Esc gaat gewoon terug naar de vraag. De spiekbrief over het hele scherm: in Rustig (F3), anders staat de leerstof al in een vak.",
      "explanation": "The breadcrumb from a cheat sheet in a question asks first; Esc goes back.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [718, 721]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [716]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [717, 720]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [717, 720]},
-      {"target": "tests/test_schermen.py::na_het_kader", "lines": [719]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [814, 817]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [812]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [813, 816]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [813, 816]},
+      {"target": "tests/test_schermen.py::na_het_kader", "lines": [815]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertIn", ".assertTrue", "enumerate", "hulp.staat_in", "max"],
@@ -2849,7 +3210,7 @@
      "name": "test_kruimel_na_het_nakijken_meteen",
      "qualname": "TestWerkwijze.test_kruimel_na_het_nakijken_meteen",
      "kind": "method",
-     "lines": [725, 728],
+     "lines": [821, 824],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2858,9 +3219,9 @@
      "docstring": "",
      "explanation": "After checking the breadcrumb leaves at once.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [727, 728]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [726]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [726]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [823, 824]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [822]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [822]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertTrue"],
@@ -2871,7 +3232,7 @@
      "name": "test_gestopte_reeks_toont_het_resultaat",
      "qualname": "TestWerkwijze.test_gestopte_reeks_toont_het_resultaat",
      "kind": "method",
-     "lines": [730, 746],
+     "lines": [826, 842],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2880,12 +3241,12 @@
      "docstring": "Werkwijzen fase 2: een reeks die je halverwege stopt, toont het resultaat van wat al gedaan is.",
      "explanation": "A series stopped halfway shows the result so far.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [745]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [735]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [736, 744]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [733]},
-      {"target": "tests/test_schermen.py::na_het_kader", "lines": [746]},
-      {"target": "tests/test_schermen.py::naar", "lines": [734]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [841]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [831]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [832, 840]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [829]},
+      {"target": "tests/test_schermen.py::na_het_kader", "lines": [842]},
+      {"target": "tests/test_schermen.py::naar", "lines": [830]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertIn", "next"],
@@ -2896,7 +3257,7 @@
      "name": "test_gestopte_reeks_bij_maten",
      "qualname": "TestWerkwijze.test_gestopte_reeks_bij_maten",
      "kind": "method",
-     "lines": [748, 753],
+     "lines": [844, 849],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2905,8 +3266,8 @@
      "docstring": "",
      "explanation": "The same for Maten.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [749]},
-      {"target": "tests/test_schermen.py::naar", "lines": [749]}
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [845]},
+      {"target": "tests/test_schermen.py::naar", "lines": [845]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", "next"],
@@ -2917,7 +3278,7 @@
      "name": "test_esc_na_het_nakijken_stopt_meteen",
      "qualname": "TestWerkwijze.test_esc_na_het_nakijken_stopt_meteen",
      "kind": "method",
-     "lines": [755, 758],
+     "lines": [851, 854],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2926,9 +3287,9 @@
      "docstring": "",
      "explanation": "Esc after checking stops at once.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [757, 758]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [756]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [756]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [853, 854]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [852]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [852]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertTrue"],
@@ -2939,7 +3300,7 @@
      "name": "test_klad_blijft_staan_na_het_nakijken",
      "qualname": "TestWerkwijze.test_klad_blijft_staan_na_het_nakijken",
      "kind": "method",
-     "lines": [760, 768],
+     "lines": [856, 864],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2948,8 +3309,8 @@
      "docstring": "#22: na het nakijken staat je klad in een kader \"Jouw klad\", met ! op de regel waar het misging.",
      "explanation": "After checking the klad stays in a frame 'Jouw klad' with ! at the wrong line (#22).",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [762]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [762]}
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [858]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [858]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertTrue", "hulp.staat_in", "next", "reversed"],
@@ -2960,7 +3321,7 @@
      "name": "test_klad_kader_ook_bij_juist_en_niet_zonder_klad",
      "qualname": "TestWerkwijze.test_klad_kader_ook_bij_juist_en_niet_zonder_klad",
      "kind": "method",
-     "lines": [770, 775],
+     "lines": [866, 871],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2969,9 +3330,9 @@
      "docstring": "",
      "explanation": "The frame also after a right answer but not without a klad.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [775]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [771, 774]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [771, 774]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [871]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [867, 870]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [867, 870]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertTrue", "next", "reversed"],
@@ -2982,7 +3343,7 @@
      "name": "test_klad_kader_past_overal",
      "qualname": "TestWerkwijze.test_klad_kader_past_overal",
      "kind": "method",
-     "lines": [777, 811],
+     "lines": [873, 907],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2991,19 +3352,19 @@
      "docstring": "Na twee foute antwoorden met 6 klad-regels: het kader staat heel (niets schrijft erover), binnen 80 × 24.",
      "explanation": "With six klad lines the frame stays whole within 80×24.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [797]},
-      {"target": "tests/test_schermen.py::naar", "lines": [796]}
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [893]},
+      {"target": "tests/test_schermen.py::naar", "lines": [892]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.aangeboden",
-       "lines": [786],
+       "lines": [882],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
       {
        "expr": "o.klad_voor",
-       "lines": [788, 796],
+       "lines": [884, 892],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.klad_voor",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.klad_voor",
@@ -3014,7 +3375,7 @@
       },
       {
        "expr": "o.maak",
-       "lines": [788],
+       "lines": [884],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -3042,7 +3403,7 @@
      "name": "test_hoofdmenu_uitleg_stopt_voor_de_avatar",
      "qualname": "TestWerkwijze.test_hoofdmenu_uitleg_stopt_voor_de_avatar",
      "kind": "method",
-     "lines": [813, 823],
+     "lines": [909, 919],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3051,9 +3412,9 @@
      "docstring": "De uitleg in het hoofdmenu liep onder de avatar door (\"vraagst▄\"); nu stopt ze ervoor (met … als het moet).",
      "explanation": "The main-menu explanation stops before the avatar (with an ellipsis).",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [816]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [817]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [817]}
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [912]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [913]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [913]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertTrue", "any", "next", "reversed"],
@@ -3064,7 +3425,7 @@
      "name": "test_lege_regel_in_het_klad_gaat_terug_naar_het_antwoord",
      "qualname": "TestWerkwijze.test_lege_regel_in_het_klad_gaat_terug_naar_het_antwoord",
      "kind": "method",
-     "lines": [825, 828],
+     "lines": [921, 924],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3073,14 +3434,14 @@
      "docstring": "",
      "explanation": "An empty klad line returns to the answer.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [826]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [827]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [827]}
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [922]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [923]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [923]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [828],
+       "lines": [924],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -3096,7 +3457,7 @@
      "name": "test_tweede_kans_halve_punten_en_herhaalbak",
      "qualname": "TestWerkwijze.test_tweede_kans_halve_punten_en_herhaalbak",
      "kind": "method",
-     "lines": [830, 839],
+     "lines": [926, 935],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3105,15 +3466,15 @@
      "docstring": "",
      "explanation": "A right second try earns half points and goes to the repeat bin.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [833, 834]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [831]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [832]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [832]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [929, 930]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [927]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [928]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [928]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [835, 836],
+       "lines": [931, 932],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -3122,13 +3483,13 @@
       },
       {
        "expr": "o.herhaalbak",
-       "lines": [839],
+       "lines": [935],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaalbak"],
        "candidates_count": 1
       },
       {
        "expr": "o.punten_saldo",
-       "lines": [838],
+       "lines": [934],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
        "candidates_count": 1
       }
@@ -3141,7 +3502,7 @@
      "name": "test_twee_keer_fout_zo_kan_het",
      "qualname": "TestWerkwijze.test_twee_keer_fout_zo_kan_het",
      "kind": "method",
-     "lines": [841, 845],
+     "lines": [937, 941],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3150,8 +3511,8 @@
      "docstring": "",
      "explanation": "Two wrong answers show 'Zo kan het:'.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [842]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [842]}
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [938]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [938]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", "next"],
@@ -3162,7 +3523,7 @@
      "name": "test_tips_getrapt",
      "qualname": "TestWerkwijze.test_tips_getrapt",
      "kind": "method",
-     "lines": [847, 851],
+     "lines": [943, 947],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3171,8 +3532,8 @@
      "docstring": "",
      "explanation": "Tips come one by one ('Tip 1 van 3').",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [848]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [848]}
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [944]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [944]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", "any", "hulp.staat_in"],
@@ -3183,7 +3544,7 @@
      "name": "test_tips_draaien_rond",
      "qualname": "TestWerkwijze.test_tips_draaien_rond",
      "kind": "method",
-     "lines": [853, 859],
+     "lines": [949, 955],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3192,9 +3553,9 @@
      "docstring": "#15: na de laatste tip (en de spiekbrief, #20) begint ? opnieuw bij de eerste.",
      "explanation": "After the last tip and the cheat sheet the tips restart (#15).",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [856]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [855]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [855]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [952]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [951]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [951]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertTrue", "hulp.staat_in"],
@@ -3205,7 +3566,7 @@
      "name": "test_f1_geeft_de_volgende_tip",
      "qualname": "TestWerkwijze.test_f1_geeft_de_volgende_tip",
      "kind": "method",
-     "lines": [861, 865],
+     "lines": [957, 961],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3214,9 +3575,9 @@
      "docstring": "#14: F1 geeft de volgende tip, ook in het klad (en typt daar niets).",
      "explanation": "F1 gives the next tip, also in the klad, and types nothing (#14).",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [864, 865]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [863]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [863]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [960, 961]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [959]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [959]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue"],
@@ -3227,7 +3588,7 @@
      "name": "test_vraagteken_in_het_klad_is_gewoon_een_teken",
      "qualname": "TestWerkwijze.test_vraagteken_in_het_klad_is_gewoon_een_teken",
      "kind": "method",
-     "lines": [867, 875],
+     "lines": [963, 971],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3236,9 +3597,9 @@
      "docstring": "0.21.7: het kind schrijft ? in zijn klad als vraag aan zichzelf: geen tip, geen ✘ of !.",
      "explanation": "A ? in the klad is just a character.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [870, 875]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [869, 874]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [869, 874]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [966, 971]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [965, 970]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [965, 970]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertTrue", "hulp.staat_in", "next", "reversed"],
@@ -3249,7 +3610,7 @@
      "name": "test_tip_terwijl_je_in_het_klad_typt",
      "qualname": "TestWerkwijze.test_tip_terwijl_je_in_het_klad_typt",
      "kind": "method",
-     "lines": [877, 881],
+     "lines": [973, 977],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3258,8 +3619,8 @@
      "docstring": "#15: F1 midden in een klad-regel geeft een tip, en de regel blijft staan.",
      "explanation": "F1 mid-line gives a tip and keeps the line (#15).",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [879]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [879]}
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [975]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [975]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", "next", "reversed"],
@@ -3270,7 +3631,7 @@
      "name": "test_klik_op_het_klad",
      "qualname": "TestWerkwijze.test_klik_op_het_klad",
      "kind": "method",
-     "lines": [883, 886],
+     "lines": [979, 982],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3279,9 +3640,9 @@
      "docstring": "",
      "explanation": "A click on the klad gives it focus.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [886]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [885]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [884]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [982]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [981]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [980]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue"],
@@ -3292,7 +3653,7 @@
      "name": "test_ja_nee_zonder_tweede_kans",
      "qualname": "TestWerkwijze.test_ja_nee_zonder_tweede_kans",
      "kind": "method",
-     "lines": [888, 899],
+     "lines": [984, 995],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3301,16 +3662,16 @@
      "docstring": "",
      "explanation": "Yes/no questions have no second chance.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [892]},
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [899]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [895]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [896]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.vast", "lines": [896]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [988]},
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [995]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [991]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [992]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.vast", "lines": [992]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [897],
+       "lines": [993],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -3326,7 +3687,7 @@
      "name": "test_splitsen_eerst_het_klad",
      "qualname": "TestWerkwijze.test_splitsen_eerst_het_klad",
      "kind": "method",
-     "lines": [901, 915],
+     "lines": [997, 1011],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3335,16 +3696,16 @@
      "docstring": "",
      "explanation": "The splitting topic starts in the klad.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [905]},
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [911]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [908]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [910, 914]},
-      {"target": "tests/test_schermen.py::TestWerkwijze.vast", "lines": [909]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1001]},
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [1007]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [1004]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [1006, 1010]},
+      {"target": "tests/test_schermen.py::TestWerkwijze.vast", "lines": [1005]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [912, 915],
+       "lines": [1008, 1011],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -3360,7 +3721,7 @@
      "name": "test_elk_rekenonderwerp_past_met_het_klad_open",
      "qualname": "TestWerkwijze.test_elk_rekenonderwerp_past_met_het_klad_open",
      "kind": "method",
-     "lines": [917, 941],
+     "lines": [1013, 1037],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3369,19 +3730,19 @@
      "docstring": "In elk leerjaar: 6 klad-regels en 3 tips, en alles blijft binnen 80 × 24 (de knoppen blijven zichtbaar).",
      "explanation": "Every calculation topic fits in 80×24 with six klad lines and three tips.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [936]},
-      {"target": "tests/test_schermen.py::naar", "lines": [935]}
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [1032]},
+      {"target": "tests/test_schermen.py::naar", "lines": [1031]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.aangeboden",
-       "lines": [926],
+       "lines": [1022],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
       {
        "expr": "o.klad_voor",
-       "lines": [928, 935],
+       "lines": [1024, 1031],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.klad_voor",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.klad_voor",
@@ -3392,7 +3753,7 @@
       },
       {
        "expr": "o.maak",
-       "lines": [928],
+       "lines": [1024],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
@@ -3422,7 +3783,7 @@
   {
    "name": "TestTypen",
    "qualname": "TestTypen",
-   "lines": [948, 962],
+   "lines": [1044, 1058],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -3434,7 +3795,7 @@
      "name": "test_broodkruimel_bij_een_nieuw_kind",
      "qualname": "TestTypen.test_broodkruimel_bij_een_nieuw_kind",
      "kind": "method",
-     "lines": [949, 954],
+     "lines": [1045, 1050],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3443,9 +3804,9 @@
      "docstring": "Een klik op \"Wie ben jij?\" terwijl je je naam typt: terug naar de keuze, nooit een fout.",
      "explanation": "A breadcrumb click while typing a name returns without error.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [953]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [952]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [951]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [1049]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [1048]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [1047]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertTrue"],
@@ -3456,7 +3817,7 @@
      "name": "test_accenten_typen",
      "qualname": "TestTypen.test_accenten_typen",
      "kind": "method",
-     "lines": [956, 958],
+     "lines": [1052, 1054],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3465,8 +3826,8 @@
      "docstring": "",
      "explanation": "Accented characters can be typed (Zoë).",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [957]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [957]}
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [1053]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [1053]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -3477,7 +3838,7 @@
      "name": "test_te_klein_venster",
      "qualname": "TestTypen.test_te_klein_venster",
      "kind": "method",
-     "lines": [960, 962],
+     "lines": [1056, 1058],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3486,8 +3847,8 @@
      "docstring": "",
      "explanation": "A too-small window shows 'te klein'.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [962]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [961]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [1058]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [1057]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue"],
@@ -3499,7 +3860,7 @@
   {
    "name": "TestNumeriekKlavier",
    "qualname": "TestNumeriekKlavier",
-   "lines": [968, 1021],
+   "lines": [1064, 1117],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "Het numeriek klavier op Windows (#11): PDCurses geeft eigen codes voor / * - + . en Enter.",
@@ -3511,7 +3872,7 @@
      "name": "setUp",
      "qualname": "TestNumeriekKlavier.setUp",
      "kind": "method",
-     "lines": [972, 978],
+     "lines": [1068, 1074],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3520,12 +3881,12 @@
      "docstring": "",
      "explanation": "Patches the Windows keypad codes.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.setUp", "lines": [973]}
+      {"target": "tests/test_schermen.py::Basis.setUp", "lines": [1069]}
      ],
      "unresolved_calls": [
       {
        "expr": "patch.start",
-       "lines": [977],
+       "lines": [1073],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       }
@@ -3538,7 +3899,7 @@
      "name": "toetsen",
      "qualname": "TestNumeriekKlavier.toetsen",
      "kind": "method",
-     "lines": [980, 982],
+     "lines": [1076, 1078],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "codes", "kind": "positional", "default": null, "annotation": null}
@@ -3548,26 +3909,26 @@
      "docstring": "",
      "explanation": "Reads keys through a Scherm.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [981]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [981]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [981]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [1077]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [1077]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [1077]}
      ],
      "unresolved_calls": [
-      {"expr": "s.toets", "lines": [982], "candidates": [], "candidates_count": 17}
+      {"expr": "s.toets", "lines": [1078], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_elders_ongewijzigd", "lines": [1009]},
-      {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_linux_op_naam", "lines": [1019]},
-      {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_tekens_en_enter", "lines": [986, 988]}
+      {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_elders_ongewijzigd", "lines": [1105]},
+      {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_linux_op_naam", "lines": [1115]},
+      {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_tekens_en_enter", "lines": [1082, 1084]}
      ]
     },
     {
      "name": "test_tekens_en_enter",
      "qualname": "TestNumeriekKlavier.test_tekens_en_enter",
      "kind": "method",
-     "lines": [984, 989],
+     "lines": [1080, 1085],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3576,8 +3937,8 @@
      "docstring": "",
      "explanation": "Keypad / * - + . and Enter give the right characters.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [987]},
-      {"target": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [986, 988]}
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [1083]},
+      {"target": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1082, 1084]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", "list"],
@@ -3588,7 +3949,7 @@
      "name": "test_menu_en_klad_met_het_numeriek_klavier",
      "qualname": "TestNumeriekKlavier.test_menu_en_klad_met_het_numeriek_klavier",
      "kind": "method",
-     "lines": [991, 1002],
+     "lines": [1087, 1098],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3597,14 +3958,14 @@
      "docstring": "Enter van het klavier kiest in de menu's; + en - komen in het klad; Enter kijkt het antwoord na.",
      "explanation": "Keypad Enter chooses in menus; + and - go in the klad.",
      "calls": [
-      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [999]},
-      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [993]},
-      {"target": "tests/test_schermen.py::Basis.speel", "lines": [998]}
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [1095]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [1089]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [1094]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [1000],
+       "lines": [1096],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
@@ -3620,7 +3981,7 @@
      "name": "test_elders_ongewijzigd",
      "qualname": "TestNumeriekKlavier.test_elders_ongewijzigd",
      "kind": "method",
-     "lines": [1004, 1009],
+     "lines": [1100, 1105],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3629,7 +3990,7 @@
      "docstring": "Op Linux en macOS (ncurses) blijven die codes wat ze zijn.",
      "explanation": "On Linux/macOS those codes keep their meaning.",
      "calls": [
-      {"target": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1009]}
+      {"target": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1105]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", "unittest.mock.patch.object"],
@@ -3640,7 +4001,7 @@
      "name": "test_linux_op_naam",
      "qualname": "TestNumeriekKlavier.test_linux_op_naam",
      "kind": "method",
-     "lines": [1011, 1021],
+     "lines": [1107, 1117],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3649,8 +4010,8 @@
      "docstring": "ncurses: het klavier in toepassingsmodus geeft extra toetsen (code boven KEY_MAX) met een naam.",
      "explanation": "ncurses keypad-mode keys above KEY_MAX are read by name.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [1020]},
-      {"target": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1019]}
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [1116]},
+      {"target": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1115]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", "list", "unittest.mock.patch.object"],
@@ -3662,7 +4023,7 @@
   {
    "name": "TestMenuToetsen",
    "qualname": "TestMenuToetsen",
-   "lines": [1024, 1079],
+   "lines": [1120, 1175],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "Het menu met lettertoetsen per keuze (de onderwerpenlijst): de aanroeper bepaalt de toetsen.",
@@ -3670,13 +4031,13 @@
    "attributes": [
     {
      "name": "OPTIES",
-     "line": 1027,
+     "line": 1123,
      "scope": "class",
      "value_preview": "[('Tafels', ''), ('Gemengd', ''), ('Hoeken', '')]"
     },
     {
      "name": "TOETSEN",
-     "line": 1028,
+     "line": 1124,
      "scope": "class",
      "value_preview": "[[('Enter', 'reeks'), ('v', 'vrij'), ('s', 'leerstof'), ('t…"
     }
@@ -3687,7 +4048,7 @@
      "name": "menu",
      "qualname": "TestMenuToetsen.menu",
      "kind": "method",
-     "lines": [1032, 1039],
+     "lines": [1128, 1135],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
@@ -3699,14 +4060,14 @@
      "docstring": "",
      "explanation": "Runs a menu with letter keys on a fake screen.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [1034]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [1033]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [1034]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [1130]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [1129]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [1130]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.menu",
-       "lines": [1036],
+       "lines": [1132],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -3717,30 +4078,30 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_schermen.py::TestMenuToetsen.test_eenvoudige_tekens", "lines": [1072]},
+      {"caller": "tests/test_schermen.py::TestMenuToetsen.test_eenvoudige_tekens", "lines": [1168]},
       {
        "caller": "tests/test_schermen.py::TestMenuToetsen.test_enter_cijfer_en_klik_zijn_enter",
-       "lines": [1051, 1052, 1053]
+       "lines": [1147, 1148, 1149]
       },
       {
        "caller": "tests/test_schermen.py::TestMenuToetsen.test_hoofdletter_en_kleine_letter",
-       "lines": [1042, 1043, 1044]
+       "lines": [1138, 1139, 1140]
       },
       {
        "caller": "tests/test_schermen.py::TestMenuToetsen.test_langste_voetregel_past_met_esc",
-       "lines": [1065]
+       "lines": [1161]
       },
       {
        "caller": "tests/test_schermen.py::TestMenuToetsen.test_letter_die_niet_geldt_doet_niets",
-       "lines": [1047, 1048]
+       "lines": [1143, 1144]
       },
       {
        "caller": "tests/test_schermen.py::TestMenuToetsen.test_voetregel_volgt_de_markering_en_is_klikbaar",
-       "lines": [1056, 1062]
+       "lines": [1152, 1158]
       },
       {
        "caller": "tests/test_schermen.py::TestMenuToetsen.test_zonder_toetsen_zoals_vroeger",
-       "lines": [1076, 1077, 1078]
+       "lines": [1172, 1173, 1174]
       }
      ]
     },
@@ -3748,7 +4109,7 @@
      "name": "test_hoofdletter_en_kleine_letter",
      "qualname": "TestMenuToetsen.test_hoofdletter_en_kleine_letter",
      "kind": "method",
-     "lines": [1041, 1044],
+     "lines": [1137, 1140],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3757,7 +4118,7 @@
      "docstring": "",
      "explanation": "Upper and lower case letters both work.",
      "calls": [
-      {"target": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1042, 1043, 1044]}
+      {"target": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1138, 1139, 1140]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -3768,7 +4129,7 @@
      "name": "test_letter_die_niet_geldt_doet_niets",
      "qualname": "TestMenuToetsen.test_letter_die_niet_geldt_doet_niets",
      "kind": "method",
-     "lines": [1046, 1048],
+     "lines": [1142, 1144],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3777,7 +4138,7 @@
      "docstring": "",
      "explanation": "An invalid letter does nothing.",
      "calls": [
-      {"target": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1047, 1048]}
+      {"target": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1143, 1144]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -3788,7 +4149,7 @@
      "name": "test_enter_cijfer_en_klik_zijn_enter",
      "qualname": "TestMenuToetsen.test_enter_cijfer_en_klik_zijn_enter",
      "kind": "method",
-     "lines": [1050, 1053],
+     "lines": [1146, 1149],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3797,7 +4158,7 @@
      "docstring": "",
      "explanation": "Enter, a digit and a click all mean Enter on that item.",
      "calls": [
-      {"target": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1051, 1052, 1053]}
+      {"target": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1147, 1148, 1149]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -3808,7 +4169,7 @@
      "name": "test_voetregel_volgt_de_markering_en_is_klikbaar",
      "qualname": "TestMenuToetsen.test_voetregel_volgt_de_markering_en_is_klikbaar",
      "kind": "method",
-     "lines": [1055, 1062],
+     "lines": [1151, 1158],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3817,7 +4178,7 @@
      "docstring": "",
      "explanation": "The footer follows the highlighted item and is clickable.",
      "calls": [
-      {"target": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1056, 1062]}
+      {"target": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1152, 1158]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertNotIn", "ord"],
@@ -3828,7 +4189,7 @@
      "name": "test_langste_voetregel_past_met_esc",
      "qualname": "TestMenuToetsen.test_langste_voetregel_past_met_esc",
      "kind": "method",
-     "lines": [1064, 1069],
+     "lines": [1160, 1165],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3837,7 +4198,7 @@
      "docstring": "",
      "explanation": "The longest footer fits with Esc.",
      "calls": [
-      {"target": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1065]}
+      {"target": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1161]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertLessEqual", "len"],
@@ -3848,7 +4209,7 @@
      "name": "test_eenvoudige_tekens",
      "qualname": "TestMenuToetsen.test_eenvoudige_tekens",
      "kind": "method",
-     "lines": [1071, 1073],
+     "lines": [1167, 1169],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3857,7 +4218,7 @@
      "docstring": "",
      "explanation": "ASCII mode draws only ASCII.",
      "calls": [
-      {"target": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1072]}
+      {"target": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1168]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", "all", "ord"],
@@ -3868,7 +4229,7 @@
      "name": "test_zonder_toetsen_zoals_vroeger",
      "qualname": "TestMenuToetsen.test_zonder_toetsen_zoals_vroeger",
      "kind": "method",
-     "lines": [1075, 1079],
+     "lines": [1171, 1175],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3877,7 +4238,7 @@
      "docstring": "",
      "explanation": "Without letter keys the menu works as before.",
      "calls": [
-      {"target": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1076, 1077, 1078]}
+      {"target": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1172, 1173, 1174]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn"],
@@ -3905,21 +4266,22 @@
    "external_calls": ["str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_schermen.py::TestMuis.test_broodkruimel_terug_naar_hoofdmenu", "lines": [351]},
-    {"caller": "tests/test_schermen.py::TestMuis.test_hoofdmenu_in_groepen", "lines": [342, 347]},
-    {"caller": "tests/test_schermen.py::TestMuis.test_knop_in_voetbalk", "lines": [271]},
-    {"caller": "tests/test_schermen.py::TestMuis.test_stoppen_en_esc_naar_het_titelscherm", "lines": [324]},
-    {"caller": "tests/test_schermen.py::TestMuis.test_verder_na_een_afgewerkte_oefening", "lines": [291, 302]},
+    {"caller": "tests/test_schermen.py::TestMuis.test_broodkruimel_terug_naar_hoofdmenu", "lines": [431]},
+    {"caller": "tests/test_schermen.py::TestMuis.test_hoofdmenu_in_groepen", "lines": [422, 427]},
+    {"caller": "tests/test_schermen.py::TestMuis.test_knop_in_voetbalk", "lines": [351]},
+    {"caller": "tests/test_schermen.py::TestMuis.test_stoppen_en_esc_naar_het_titelscherm", "lines": [404]},
+    {"caller": "tests/test_schermen.py::TestMuis.test_verder_na_een_afgewerkte_oefening", "lines": [371, 382]},
     {
      "caller": "tests/test_schermen.py::TestMuis.test_verder_zonder_kader_als_de_oefening_niet_af_was",
-     "lines": [307]
+     "lines": [387]
     },
-    {"caller": "tests/test_schermen.py::TestMuis.test_voetbalk_van_mijn_avatar", "lines": [264, 267]},
+    {"caller": "tests/test_schermen.py::TestMuis.test_voetbalk_van_mijn_avatar", "lines": [344, 347]},
     {"caller": "tests/test_schermen.py::TestStart.test_schermkleuren_kiezen_bewaart_ze", "lines": [159]},
     {
      "caller": "tests/test_schermen.py::TestStart.test_wissel_van_kind_met_eigen_instellingen",
      "lines": [145]
     },
+    {"caller": "tests/test_schermen.py::TestVenster.test_alleen_bij_het_opstarten", "lines": [223]},
     {"caller": "tests/test_schermen.py::naar", "lines": [53]},
     {"caller": "tests/test_schermen.py::naar_spiekbrief", "lines": [69]}
    ]
@@ -3941,7 +4303,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_schermen.py::TestMuis.test_schermkleuren_met_de_muis", "lines": [256]}
+    {"caller": "tests/test_schermen.py::TestMuis.test_schermkleuren_met_de_muis", "lines": [336]}
    ]
   },
   {
@@ -3992,30 +4354,30 @@
    "external_calls": ["str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_schermen.py::<class TestKlok>", "lines": [445]},
-    {"caller": "tests/test_schermen.py::TestMuis.test_een_volle_reeks_is_af", "lines": [315, 318]},
-    {"caller": "tests/test_schermen.py::TestMuis.test_tabel_klikken_en_komma", "lines": [247]},
-    {"caller": "tests/test_schermen.py::TestReeks.test_esc_bij_maten_vraagt_eerst", "lines": [223, 226, 230]},
-    {"caller": "tests/test_schermen.py::TestReeks.test_f1_is_ook_een_tip", "lines": [238]},
-    {"caller": "tests/test_schermen.py::TestReeks.test_niveau_dat_nog_niet_bestaat", "lines": [211, 215]},
-    {"caller": "tests/test_schermen.py::TestReeks.test_reeks_van_tien_wordt_bewaard", "lines": [171]},
-    {"caller": "tests/test_schermen.py::TestReeks.test_vrij_oefenen_tip", "lines": [199]},
-    {"caller": "tests/test_schermen.py::TestReeks.test_zelf_kiezen_met_het_toetsenbord", "lines": [190]},
-    {"caller": "tests/test_schermen.py::TestSpeurneusEnSchatten.test_schatten_met_de_muis", "lines": [436]},
-    {"caller": "tests/test_schermen.py::TestSpeurneusEnSchatten.test_speurneus", "lines": [421]},
-    {"caller": "tests/test_schermen.py::TestVraagstuk.start", "lines": [374]},
+    {"caller": "tests/test_schermen.py::<class TestKlok>", "lines": [541]},
+    {"caller": "tests/test_schermen.py::TestMuis.test_een_volle_reeks_is_af", "lines": [395, 398]},
+    {"caller": "tests/test_schermen.py::TestMuis.test_tabel_klikken_en_komma", "lines": [327]},
+    {"caller": "tests/test_schermen.py::TestReeks.test_esc_bij_maten_vraagt_eerst", "lines": [303, 306, 310]},
+    {"caller": "tests/test_schermen.py::TestReeks.test_f1_is_ook_een_tip", "lines": [318]},
+    {"caller": "tests/test_schermen.py::TestReeks.test_niveau_dat_nog_niet_bestaat", "lines": [291, 295]},
+    {"caller": "tests/test_schermen.py::TestReeks.test_reeks_van_tien_wordt_bewaard", "lines": [251]},
+    {"caller": "tests/test_schermen.py::TestReeks.test_vrij_oefenen_tip", "lines": [279]},
+    {"caller": "tests/test_schermen.py::TestReeks.test_zelf_kiezen_met_het_toetsenbord", "lines": [270]},
+    {"caller": "tests/test_schermen.py::TestSpeurneusEnSchatten.test_schatten_met_de_muis", "lines": [532]},
+    {"caller": "tests/test_schermen.py::TestSpeurneusEnSchatten.test_speurneus", "lines": [517]},
+    {"caller": "tests/test_schermen.py::TestVraagstuk.start", "lines": [454]},
     {
      "caller": "tests/test_schermen.py::TestWerkwijze.test_elk_rekenonderwerp_past_met_het_klad_open",
-     "lines": [935]
+     "lines": [1031]
     },
-    {"caller": "tests/test_schermen.py::TestWerkwijze.test_gestopte_reeks_bij_maten", "lines": [749]},
+    {"caller": "tests/test_schermen.py::TestWerkwijze.test_gestopte_reeks_bij_maten", "lines": [845]},
     {
      "caller": "tests/test_schermen.py::TestWerkwijze.test_gestopte_reeks_toont_het_resultaat",
-     "lines": [734]
+     "lines": [830]
     },
-    {"caller": "tests/test_schermen.py::TestWerkwijze.test_klad_kader_past_overal", "lines": [796]},
-    {"caller": "tests/test_schermen.py::TestWerkwijze.test_spiekbrief_na_de_tips_overal", "lines": [647, 651]},
-    {"caller": "tests/test_schermen.py::TestWerkwijze.vast", "lines": [582]}
+    {"caller": "tests/test_schermen.py::TestWerkwijze.test_klad_kader_past_overal", "lines": [892]},
+    {"caller": "tests/test_schermen.py::TestWerkwijze.test_spiekbrief_na_de_tips_overal", "lines": [743, 747]},
+    {"caller": "tests/test_schermen.py::TestWerkwijze.vast", "lines": [678]}
    ]
   },
   {
@@ -4035,24 +4397,24 @@
    "external_calls": ["enumerate", "max", "next"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_schermen.py::TestReeks.test_esc_bij_maten_vraagt_eerst", "lines": [233]},
+    {"caller": "tests/test_schermen.py::TestReeks.test_esc_bij_maten_vraagt_eerst", "lines": [313]},
     {
      "caller": "tests/test_schermen.py::TestWerkwijze.test_esc_esc_blijft_en_links_enter_stopt",
-     "lines": [683, 688]
+     "lines": [779, 784]
     },
-    {"caller": "tests/test_schermen.py::TestWerkwijze.test_esc_klik_op_ja", "lines": [692]},
+    {"caller": "tests/test_schermen.py::TestWerkwijze.test_esc_klik_op_ja", "lines": [788]},
     {
      "caller": "tests/test_schermen.py::TestWerkwijze.test_gestopte_reeks_toont_het_resultaat",
-     "lines": [746]
+     "lines": [842]
     },
-    {"caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_ja_gaat_naar_dat_menu", "lines": [710]},
+    {"caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_ja_gaat_naar_dat_menu", "lines": [806]},
     {
      "caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_vanuit_de_spiekbrief_in_een_vraag",
-     "lines": [719]
+     "lines": [815]
     },
     {
      "caller": "tests/test_schermen.py::TestWerkwijze.test_kruimel_vraagt_eerst_en_nee_houdt_alles",
-     "lines": [702]
+     "lines": [798]
     }
    ]
   },
@@ -4077,7 +4439,7 @@
    "external_calls": ["any", "len", "next", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_schermen.py::TestMuis.test_scrollwiel_in_spiekbrief", "lines": [355]}
+    {"caller": "tests/test_schermen.py::TestMuis.test_scrollwiel_in_spiekbrief", "lines": [435]}
    ]
   },
   {

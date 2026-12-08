@@ -2,7 +2,12 @@
 
 This folder explains every file of the project, down to every function and who calls it. It exists so that the
 code can be inspected in full detail without reading it all. First made for version 0.28.0 (commit `6f33a3b`), brought
-up to date for version 0.43.3 (the consistency audit, `werk/afgewerkt/consistentie.md`).
+up to date for version 0.43.3 (the consistency audit, `werk/afgewerkt/consistentie.md`) and again for version 0.45.1.
+
+**How the 0.45.1 update was done** (the father, 8/12): the same way as the 0.43.3 update below, for what changed since
+0.43.3: the facts again for every file; explanations for the 3 new program files (`kern/schermmaat.py`,
+`kern/datumveld.py`, `terminal/schermen/datumkeuze.py`), the new test file `tests/test_datumveld.py`, the 3 new work
+files in `werk/afgewerkt/`, and the changed functions, classes, constants and documents.
 
 **How the 0.43.3 update was done** (the father, 8/12: only what changed since 0.28.0, plus `index.json`):
 - The facts (line numbers, parameters, imports, calls, `called_by`) were made again from the syntax tree for every
@@ -23,7 +28,7 @@ up to date for version 0.43.3 (the consistency audit, `werk/afgewerkt/consistent
 | `dynamic-dispatch.json` | The places where code is called through a table, a registry or `getattr`, which cannot be followed statically. |
 | `schema.json` | The standard every counterpart follows (JSON Schema, draft-07). |
 
-**What is explained (327 files):** all Python (106 program files, 42 test files), the 50 JSON data files, the 123
+**What is explained (334 files):** all Python (109 program files, 43 test files), the 50 JSON data files, the 126
 markdown files, and the scripts and configuration. **Not explained:** the 132 handbook screenshots (SVG), 1 PNG and
 `LICENSE`.
 

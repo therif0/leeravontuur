@@ -1,6 +1,6 @@
 {
  "schema": "leeravontuur-structuur/dispatch/1",
- "based_on_commit": "93af5e4",
+ "based_on_commit": "489dd5b",
  "note": "Where the code reaches other code through a table, a registry, getattr with a computed name, a callback or duck typing, so the call cannot be followed as an ordinary call edge in the counterparts. 'dynamic_calls' are the sites the syntax-tree helper detected (a call on a subscript such as X[k](...) and getattr with a computed name). The helper cannot see every site: a method called on a variable whose type is unknown is an 'unresolved_call' in the counterpart of the file, and the protocols below say which classes can be behind such variables.",
  "dynamic_calls": [
   {
@@ -34,7 +34,7 @@
    "path": "leeravontuur/terminal/app.py",
    "function": "App.hoofdmenu",
    "kind": "subscript-call",
-   "line": 249,
+   "line": 280,
    "expr": "self.voorstel()[1]",
    "leads_to": "the action returned by App.voorstel()",
    "explanation": "One of: App.herhaalvragen; a function that resumes the last exercise (built by _vorige_voorstel); App.herhalen_of_verder (asks 'eerst herhalen?' when the last exercise was finished and repeat questions are due); or navigatie.vak(app, first subject)."
@@ -43,7 +43,7 @@
    "path": "leeravontuur/terminal/app.py",
    "function": "App.hoofdmenu",
    "kind": "subscript-call",
-   "line": 272,
+   "line": 303,
    "expr": "keuzes[k][2]",
    "leads_to": "the callbacks in the local list `keuzes` of the main menu",
    "explanation": "App.herhalen, navigatie.vak(self, vak, [HOOFD]) for each subject, navigatie.spiekbrieven (Leerstof), App.mijn_avatar, App.winkel, App.zeg_het_ons, or None (Stoppen)."
@@ -70,7 +70,7 @@
    "path": "leeravontuur/terminal/schermen/ouder.py",
    "function": "Ouderdeel.menu",
    "kind": "subscript-call",
-   "line": 233,
+   "line": 234,
    "expr": "keuzes[k][2]",
    "leads_to": "the callbacks in the local list `keuzes` of the parent menu",
    "explanation": "The Ouderdeel methods of the menu items (rapporten, kinderen, weergave, wachtwoord, timer, opmerkingen, antwoorden, licentie when switched on), chosen by key or click."

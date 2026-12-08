@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/vraagstuk.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 567,
- "source_sha256": "15ec01f17734293b0f63063f6f9b48fc47e0a0932d9aea10d7338a58dc42d398",
+ "lines": 564,
+ "source_sha256": "222b53ad00703560c1dd613af9ec52ffdcbc9150951a6bc3538f1918072ddbb4",
  "purpose": "Input objects for word problems: the four-step solver (read, plan, calculate in the klad, check), the 'Speurneus' (find the wrong line) and the multiple-choice 'kan dat kloppen' question.",
  "details": "Three input-object classes plug into terminal/oefenaar.py through the INVOER table: VraagstukInvoer ('vraagstuk'), SpeurInvoer ('speur') and KeuzeInvoer ('keuze'). All draw their own question text (eigen_tekst), handle F1 themselves (eigen_tip) and have no generic second chance (geen_tweede_kans); VraagstukInvoer gives its own single second chance at the answer step. The story, the model and the checking logic live in kern (kern/verhaal.py, kern/wiskunde/vraagstukken.py); this file only draws the story in a frame with clickable numbers, runs the four steps (LEES, PLAN, REKEN, CONTROLE), and collects what the Oefenaar stores with the answer (`extra`: tips, klad lines, first wrong answer, which givens were marked). The Oefenaar reads these objects through duck typing (attributes such as melding, fouten, uitleg_na, extra, hint, cursor_pos), so those names must stay.",
  "module_docstring": "Een vraagstuk oplossen in 4 stappen (Oplossen): Lees (gegeven en gevraagd), Plan, Reken (klad) en Controle (antwoord).",
@@ -20,7 +20,7 @@
   },
   {
    "module": "leeravontuur.kern.werkwijze",
-   "names": ["KLAD_NAKIJKEN", "LEEG"],
+   "names": ["KLAD_NAKIJKEN", "LEEG", "VRAAGSTUK_ANDERE_STAP", "VRAAGSTUK_HINTS", "VRAAGSTUK_NAAR_REKEN"],
    "alias": null,
    "line": 12,
    "resolves_to": ["leeravontuur/kern/werkwijze.py"],
@@ -129,7 +129,7 @@
   },
   {
    "name": "INVOER",
-   "line": 547,
+   "line": 544,
    "value_type": "Dict",
    "value_preview": "{'vraagstuk': VraagstukInvoer}",
    "explanation": "See registries."
@@ -146,7 +146,7 @@
   {
    "name": "VraagstukInvoer",
    "qualname": "VraagstukInvoer",
-   "lines": [25, 544],
+   "lines": [25, 541],
    "bases": ["Plaats"],
    "decorators": [],
    "docstring": "",
@@ -157,7 +157,7 @@
     {"name": "uitwerking", "line": 29, "scope": "class", "value_preview": "True"},
     {"name": "tweede_kans", "line": 30, "scope": "class", "value_preview": "True"},
     {"name": "aantal_tips", "line": 31, "scope": "class", "value_preview": "VS.AANTAL_TIPS"},
-    {"name": "extra", "line": 544, "scope": "class", "value_preview": "None"},
+    {"name": "extra", "line": 541, "scope": "class", "value_preview": "None"},
     {"name": "lijnen", "line": 35, "scope": "instance", "value_preview": null},
     {"name": "ids", "line": 36, "scope": "instance", "value_preview": null},
     {"name": "kb", "line": 45, "scope": "instance", "value_preview": null},
@@ -167,20 +167,20 @@
     {"name": "vraag_vanaf", "line": 55, "scope": "instance", "value_preview": null},
     {"name": "klad_breed", "line": 57, "scope": "instance", "value_preview": null},
     {"name": "cursor_pos", "line": 198, "scope": "instance", "value_preview": null},
-    {"name": "fase", "line": 274, "scope": "instance", "value_preview": null},
-    {"name": "onder", "line": 275, "scope": "instance", "value_preview": null},
-    {"name": "van", "line": 276, "scope": "instance", "value_preview": null},
-    {"name": "cur", "line": 342, "scope": "instance", "value_preview": null},
-    {"name": "optie", "line": 347, "scope": "instance", "value_preview": null},
-    {"name": "gevraagd", "line": 349, "scope": "instance", "value_preview": null},
-    {"name": "plan", "line": 357, "scope": "instance", "value_preview": null},
-    {"name": "melding", "line": 405, "scope": "instance", "value_preview": null},
-    {"name": "gevraagd_eerst", "line": 424, "scope": "instance", "value_preview": null},
-    {"name": "antw", "line": 450, "scope": "instance", "value_preview": null},
-    {"name": "extra", "line": 492, "scope": "instance", "value_preview": null},
-    {"name": "diagnose", "line": 489, "scope": "instance", "value_preview": null},
-    {"name": "tips", "line": 522, "scope": "instance", "value_preview": null},
-    {"name": "tiptekst", "line": 523, "scope": "instance", "value_preview": null}
+    {"name": "fase", "line": 271, "scope": "instance", "value_preview": null},
+    {"name": "onder", "line": 272, "scope": "instance", "value_preview": null},
+    {"name": "van", "line": 273, "scope": "instance", "value_preview": null},
+    {"name": "cur", "line": 339, "scope": "instance", "value_preview": null},
+    {"name": "optie", "line": 344, "scope": "instance", "value_preview": null},
+    {"name": "gevraagd", "line": 346, "scope": "instance", "value_preview": null},
+    {"name": "plan", "line": 354, "scope": "instance", "value_preview": null},
+    {"name": "melding", "line": 402, "scope": "instance", "value_preview": null},
+    {"name": "gevraagd_eerst", "line": 421, "scope": "instance", "value_preview": null},
+    {"name": "antw", "line": 447, "scope": "instance", "value_preview": null},
+    {"name": "extra", "line": 489, "scope": "instance", "value_preview": null},
+    {"name": "diagnose", "line": 486, "scope": "instance", "value_preview": null},
+    {"name": "tips", "line": 519, "scope": "instance", "value_preview": null},
+    {"name": "tiptekst", "line": 520, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "tests/test_vraagstukken.py::TestExamen.test_geen_eigen_tweede_kans", "lines": [507]},
@@ -583,16 +583,16 @@
      "name": "hint_tekst",
      "qualname": "VraagstukInvoer.hint_tekst",
      "kind": "method",
-     "lines": [245, 249],
+     "lines": [245, 250],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "",
-     "explanation": "The grey hint line for the current step (what keys do what); the answer step's hint depends on the answer type (number, time, duration).",
+     "docstring": "De hint van de stap van nu (de teksten in kern/werkwijze.py, VRAAGSTUK_HINTS).",
+     "explanation": "The grey hint line for the current step: the text from kern/werkwijze.VRAAGSTUK_HINTS for the key from _hint(), plus '↑↓ = andere stap' or '↑ = Reken' where that applies.",
      "calls": [
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer._hint", "lines": [246]}
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer._hint", "lines": [247]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -603,27 +603,27 @@
      "name": "_hint",
      "qualname": "VraagstukInvoer._hint",
      "kind": "method",
-     "lines": [251, 266],
+     "lines": [252, 263],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "",
-     "explanation": "The hint for the current step.",
+     "docstring": "Welke hint: de sleutel in VRAAGSTUK_HINTS.",
+     "explanation": "The key of the hint for the current step in VRAAGSTUK_HINTS (lees, lees_gevraagd, plan, reken, klok, duur, getal, getal_kort).",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": ["getattr"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.hint_tekst", "lines": [246]}
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.hint_tekst", "lines": [247]}
      ]
     },
     {
      "name": "ga",
      "qualname": "VraagstukInvoer.ga",
      "kind": "method",
-     "lines": [269, 276],
+     "lines": [266, 273],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "fase", "kind": "positional", "default": null, "annotation": null}
@@ -636,7 +636,7 @@
      "unresolved_calls": [
       {
        "expr": "self.kb.rond_af",
-       "lines": [271],
+       "lines": [268],
        "candidates": ["leeravontuur/terminal/kladblad.py::Kladblad.rond_af"],
        "candidates_count": 1
       }
@@ -644,18 +644,18 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.controleer", "lines": [481, 484]},
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.controleer", "lines": [478, 481]},
       {
        "caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.klik",
-       "lines": [338, 340, 345, 351, 355, 361]
+       "lines": [335, 337, 342, 348, 352, 358]
       },
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [287, 290, 295, 298]},
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_lees", "lines": [368, 396]},
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_plan", "lines": [437]},
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_reken", "lines": [443]},
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [284, 287, 292, 295]},
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_lees", "lines": [365, 393]},
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_plan", "lines": [434]},
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_reken", "lines": [440]},
       {
        "caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_vakken",
-       "lines": [313, 317, 326, 331]
+       "lines": [310, 314, 323, 328]
       }
      ]
     },
@@ -663,7 +663,7 @@
      "name": "toets",
      "qualname": "VraagstukInvoer.toets",
      "kind": "method",
-     "lines": [278, 305],
+     "lines": [275, 302],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -673,15 +673,15 @@
      "docstring": "",
      "explanation": "Key entry: tuple = a click (klik); F1 = next tip; Tab / Shift-Tab = next / previous step; 'a' in steps 1-2 jumps to the answer; typing a digit in step 1-2 jumps to the klad; otherwise passes the key to the handler of the current step. Returns None until an answer is submitted, then (typed answer, number).",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [292]},
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga", "lines": [287, 290, 295, 298]},
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.klik", "lines": [280]},
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_antwoord", "lines": [305]},
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_lees", "lines": [300]},
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_plan", "lines": [302]},
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_reken", "lines": [304]},
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_vakken", "lines": [284]},
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.volgende_tip", "lines": [282]}
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [289]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga", "lines": [284, 287, 292, 295]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.klik", "lines": [277]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_antwoord", "lines": [302]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_lees", "lines": [297]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_plan", "lines": [299]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_reken", "lines": [301]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_vakken", "lines": [281]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.volgende_tip", "lines": [279]}
      ],
      "unresolved_calls": [],
      "external_calls": ["getattr", "isinstance"],
@@ -692,7 +692,7 @@
      "name": "toets_vakken",
      "qualname": "VraagstukInvoer.toets_vakken",
      "kind": "method",
-     "lines": [307, 333],
+     "lines": [304, 330],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -702,20 +702,20 @@
      "docstring": "De schermen met vakken: Tab = naar het klad (stap 3) en terug naar waar je was; ↑↓ = de vorige/volgende stap (in stap 1 eerst naar Gevraagd); ←→ blijven binnen een stap. Geeft True als de toets hier gebruikt is.",
      "explanation": "Keys in the panel screens: Tab to the scratch pad and back, ↑↓ to the previous or next step.",
      "calls": [
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga", "lines": [313, 317, 326, 331]}
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga", "lines": [310, 314, 323, 328]}
      ],
      "unresolved_calls": [],
      "external_calls": ["getattr"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [284]}
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [281]}
      ]
     },
     {
      "name": "klik",
      "qualname": "VraagstukInvoer.klik",
      "kind": "method",
-     "lines": [335, 363],
+     "lines": [332, 360],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -725,17 +725,17 @@
      "docstring": "",
      "explanation": "Handles a click action: choose a step, mark a given, change/choose the 'Gevraagd' option, add or remove a plan operation, or restore a klad line. Returns None.",
      "calls": [
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.duid_aan", "lines": [343]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.duid_aan", "lines": [340]},
       {
        "target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga",
-       "lines": [338, 340, 345, 351, 355, 361]
+       "lines": [335, 337, 342, 348, 352, 358]
       },
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.kies_gevraagd", "lines": [353]}
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.kies_gevraagd", "lines": [350]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.kb.haal_terug",
-       "lines": [362],
+       "lines": [359],
        "candidates": ["leeravontuur/terminal/kladblad.py::Kladblad.haal_terug"],
        "candidates_count": 1
       }
@@ -743,14 +743,14 @@
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [280]}
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [277]}
      ]
     },
     {
      "name": "toets_lees",
      "qualname": "VraagstukInvoer.toets_lees",
      "kind": "method",
-     "lines": [365, 397],
+     "lines": [362, 394],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -761,22 +761,22 @@
      "docstring": "",
      "explanation": "Step 1 keys: ↓/↑ switch between the givens row and the 'Gevraagd' row, ←/→ move over the givens or the options, Space marks or chooses, Enter chooses or goes to step 2.",
      "calls": [
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.duid_aan", "lines": [387]},
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga", "lines": [368, 396]},
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.kies_gevraagd", "lines": [385, 392]}
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.duid_aan", "lines": [384]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga", "lines": [365, 393]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.kies_gevraagd", "lines": [382, 389]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [300]}
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [297]}
      ]
     },
     {
      "name": "duid_aan",
      "qualname": "VraagstukInvoer.duid_aan",
      "kind": "method",
-     "lines": [399, 415],
+     "lines": [396, 412],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -789,15 +789,15 @@
      "external_calls": ["all"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.klik", "lines": [343]},
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_lees", "lines": [387]}
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.klik", "lines": [340]},
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_lees", "lines": [384]}
      ]
     },
     {
      "name": "kies_gevraagd",
      "qualname": "VraagstukInvoer.kies_gevraagd",
      "kind": "method",
-     "lines": [417, 429],
+     "lines": [414, 426],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -810,15 +810,15 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.klik", "lines": [353]},
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_lees", "lines": [385, 392]}
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.klik", "lines": [350]},
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_lees", "lines": [382, 389]}
      ]
     },
     {
      "name": "toets_plan",
      "qualname": "VraagstukInvoer.toets_plan",
      "kind": "method",
-     "lines": [431, 438],
+     "lines": [428, 435],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -829,20 +829,20 @@
      "docstring": "",
      "explanation": "Step 2 keys: Backspace removes the last operation, +, -, x, :, o add an operation (at most 5), Enter goes to the klad.",
      "calls": [
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga", "lines": [437]}
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga", "lines": [434]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [302]}
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [299]}
      ]
     },
     {
      "name": "toets_reken",
      "qualname": "VraagstukInvoer.toets_reken",
      "kind": "method",
-     "lines": [440, 446],
+     "lines": [437, 443],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -853,22 +853,22 @@
      "docstring": "",
      "explanation": "Step 3 keys: passes the key to the Kladblad; an empty Enter moves to the answer step; a klad message is copied to the melding.",
      "calls": [
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga", "lines": [443]}
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga", "lines": [440]}
      ],
      "unresolved_calls": [
-      {"expr": "self.kb.toets", "lines": [442], "candidates": [], "candidates_count": 17}
+      {"expr": "self.kb.toets", "lines": [439], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [304]}
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [301]}
      ]
     },
     {
      "name": "toets_antwoord",
      "qualname": "VraagstukInvoer.toets_antwoord",
      "kind": "method",
-     "lines": [448, 459],
+     "lines": [445, 456],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -879,21 +879,21 @@
      "docstring": "",
      "explanation": "Step 4 keys: Backspace, Enter (check) and typing digits and a few symbols (at most 10 characters); for clock answers only characters that can still become a valid time.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_cijfers", "lines": [455]},
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.controleer", "lines": [453]}
+      {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_cijfers", "lines": [452]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.controleer", "lines": [450]}
      ],
      "unresolved_calls": [],
      "external_calls": ["getattr", "len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [305]}
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [302]}
      ]
     },
     {
      "name": "controleer",
      "qualname": "VraagstukInvoer.controleer",
      "kind": "method",
-     "lines": [462, 497],
+     "lines": [459, 494],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -902,16 +902,16 @@
      "docstring": "",
      "explanation": "Checks the answer: empty or unreadable gives a message; the topic's nakijken decides; the klad is analysed with kern's vraagstukken.analyseer_klad. A wrong first attempt gives one hint (with the klad advice, going back to step 1 or 3) and clears the answer; otherwise it stores the diagnosis and the `extra` dict (tips, first wrong answer, klad, klad_ok, marked givens, plan, first klad error), builds uitleg_na, and returns (answer, number).",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [473]},
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga", "lines": [481, 484]},
-      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.maak_uitleg", "lines": [496]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [470]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga", "lines": [478, 481]},
+      {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.maak_uitleg", "lines": [493]}
      ],
      "unresolved_calls": [
-      {"expr": "self.o.diagnose", "lines": [477, 489], "candidates": [], "candidates_count": 37},
-      {"expr": "self.o.lees_vraag", "lines": [466], "candidates": [], "candidates_count": 11},
+      {"expr": "self.o.diagnose", "lines": [474, 486], "candidates": [], "candidates_count": 37},
+      {"expr": "self.o.lees_vraag", "lines": [463], "candidates": [], "candidates_count": 11},
       {
        "expr": "self.o.nakijken",
-       "lines": [472],
+       "lines": [469],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
         "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
@@ -925,14 +925,14 @@
      "external_calls": ["bool", "getattr", "list"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_antwoord", "lines": [453]}
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets_antwoord", "lines": [450]}
      ]
     },
     {
      "name": "maak_uitleg",
      "qualname": "VraagstukInvoer.maak_uitleg",
      "kind": "method",
-     "lines": [499, 515],
+     "lines": [496, 512],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "juist", "kind": "positional", "default": null, "annotation": null},
@@ -948,14 +948,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.controleer", "lines": [496]}
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.controleer", "lines": [493]}
      ]
     },
     {
      "name": "volgende_tip",
      "qualname": "VraagstukInvoer.volgende_tip",
      "kind": "method",
-     "lines": [518, 523],
+     "lines": [515, 520],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -964,20 +964,20 @@
      "docstring": "",
      "explanation": "Gives tip 1 to 4 (highlights the givens; says what is asked; the first step's hint and the order of operations; then a klad-based tip); after four a message that there are no more. Appends 'Nog eens F1: je spiekbrief' when it fits in two lines.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::tip", "lines": [523]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::tip", "lines": [520]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [282]}
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [279]}
      ]
     },
     {
      "name": "tip_getoond",
      "qualname": "VraagstukInvoer.tip_getoond",
      "kind": "property",
-     "lines": [526, 528],
+     "lines": [523, 525],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -995,7 +995,7 @@
      "name": "tips_op",
      "qualname": "VraagstukInvoer.tips_op",
      "kind": "property",
-     "lines": [531, 533],
+     "lines": [528, 530],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1013,7 +1013,7 @@
      "name": "spiekbrief_bekeken",
      "qualname": "VraagstukInvoer.spiekbrief_bekeken",
      "kind": "method",
-     "lines": [535, 536],
+     "lines": [532, 533],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1031,7 +1031,7 @@
      "name": "hulp",
      "qualname": "VraagstukInvoer.hulp",
      "kind": "method",
-     "lines": [538, 539],
+     "lines": [535, 536],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null}
@@ -1050,7 +1050,7 @@
      "name": "rijen",
      "qualname": "VraagstukInvoer.rijen",
      "kind": "method",
-     "lines": [541, 542],
+     "lines": [538, 539],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1069,16 +1069,16 @@
   {
    "name": "_MetTip",
    "qualname": "_MetTip",
-   "lines": [552, 567],
+   "lines": [549, 564],
    "bases": ["Plaats"],
    "decorators": [],
    "docstring": "",
    "explanation": "Shared base of the two choice objects: remembers whether the one tip was shown and draws it. The leading underscore means 'not for use outside this file'.",
    "attributes": [
-    {"name": "uitwerking", "line": 553, "scope": "class", "value_preview": "True"},
-    {"name": "x0", "line": 554, "scope": "class", "value_preview": "X"},
-    {"name": "tip_aan", "line": 556, "scope": "class", "value_preview": "False"},
-    {"name": "extra", "line": 567, "scope": "instance", "value_preview": null}
+    {"name": "uitwerking", "line": 550, "scope": "class", "value_preview": "True"},
+    {"name": "x0", "line": 551, "scope": "class", "value_preview": "X"},
+    {"name": "tip_aan", "line": 553, "scope": "class", "value_preview": "False"},
+    {"name": "extra", "line": 564, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -1086,7 +1086,7 @@
      "name": "tips_op",
      "qualname": "_MetTip.tips_op",
      "kind": "property",
-     "lines": [559, 561],
+     "lines": [556, 558],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1104,7 +1104,7 @@
      "name": "spiekbrief_bekeken",
      "qualname": "_MetTip.spiekbrief_bekeken",
      "kind": "method",
-     "lines": [563, 564],
+     "lines": [560, 561],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1122,7 +1122,7 @@
      "name": "bewaar",
      "qualname": "_MetTip.bewaar",
      "kind": "method",
-     "lines": [566, 567],
+     "lines": [563, 564],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],

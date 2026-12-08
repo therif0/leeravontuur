@@ -1,6 +1,6 @@
 # Leeravontuur structuur: een kaart van de hele code
 
-**Status:** gebouwd, wacht op het nakijken door de vader (23/11/2026, "actie" van de vader). Branch `structuur`, één pull request, geen versie.
+**Status:** gebouwd (23/11/2026, "actie" van de vader); bijgewerkt voor 0.43.3 en 0.45.1 (8/12). Wacht op het nakijken door de vader.
 
 ## Waarom
 De vader wil de code van Claude tot in detail kunnen nakijken: elk bestand, elke klasse, elke functie en wie wie
