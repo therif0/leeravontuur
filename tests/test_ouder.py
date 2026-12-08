@@ -1,10 +1,12 @@
 """Schermtests voor het ouderdeel, de pincode en de timer."""
 
+import curses
 import os
+from datetime import datetime
 import tempfile
 from pathlib import Path
 
-from leeravontuur.kern import stopslot, wachtwoord
+from leeravontuur.kern import klok, stopslot, wachtwoord
 from leeravontuur.terminal.app import App
 from leeravontuur.terminal.nepscherm import NepScherm, ToetsenOp
 from leeravontuur.terminal.schermen import ouder
@@ -14,6 +16,7 @@ except ImportError:  # ook zo te starten: python -m unittest discover -s tests
     from test_schermen import ESC, HOOFDMENU, OK, Basis, hm, naar
 
 WW = "geheim1"
+ZELF = [OK, "3", *WW, OK, "1", "1", "6"]  # Ouders › Rapporten › Test › Zelf kiezen
 
 
 class OuderBasis(Basis):
@@ -345,7 +348,12 @@ class TestStoppenOpSlot(OuderBasis):
 
 
 class TestWachtwoordEnDatum(OuderBasis):
-    """E3 (0.43.3): Ouderdeel › Wachtwoord wijzigen en een zelfgekozen periode (vraag_datum) lopen in een test."""
+    """E3 (0.43.3): Ouderdeel › Wachtwoord wijzigen; een zelfgekozen periode (0.45.0: patroon en kalender)."""
+
+    def setUp(self):
+        super().setUp()
+        klok.zet(datetime(2026, 12, 8, 12, 0).astimezone())  # vandaag = 8/12/2026 (een dinsdag)
+        self.addCleanup(klok.zet, None)
 
     def test_wachtwoord_wijzigen(self):
         o = self.met_wachtwoord(("Test", "5"))
@@ -358,11 +366,42 @@ class TestWachtwoordEnDatum(OuderBasis):
         self.assertFalse(wachtwoord.controleer(WW, o.ouder_wachtwoord()))
 
     def test_zelf_een_periode_kiezen(self):
+        """0.45.0 (#105): het vak ../../.... (alleen cijfers, de / staan er al), een onmogelijke datum, dan Tot en met
+        (al ingevuld met vandaag)."""
         o = self.met_wachtwoord(("Test", "5"))
-        # Rapporten › Test › Zelf kiezen: een foute datum, dan 01-10-2026 en leeg (= vandaag)
-        # ("/" kan het invoervak nu niet typen, zie de issue over vraag_datum)
-        scherm, _ = self.speel([OK, "3", *WW, OK, "1", "1", "6", *"32-13-2026", OK, *"01-10-2026", OK, OK,
-                                ESC, ESC, ESC, ESC, ESC, ESC], opslag=o)
-        self.assertTrue(self.ergens(scherm, "Dat is geen geldige datum. Schrijf ze zo: 24/10/2026"))
-        self.assertTrue(self.ergens(scherm, "Periode: 01/10/2026 – "))
+        scherm, _ = self.speel([*ZELF, *"31022026", OK, *"0a1/10-2026", OK, OK, ESC, ESC, ESC, ESC, ESC, ESC],
+                               opslag=o)
+        self.assertTrue(self.ergens(scherm, "../../...."))
+        self.assertTrue(self.ergens(scherm, "✘ Dat is geen geldige datum."))
+        self.assertTrue(self.ergens(scherm, "01/10/2026"))
+        self.assertTrue(self.ergens(scherm, "08/12/2026"))  # Tot en met: vandaag staat er al
+        self.assertTrue(self.ergens(scherm, "Periode: 01/10/2026 – 08/12/2026"))
         self.assertTrue(self.ergens(scherm, "(zelf gekozen)"))
+
+    def test_kiezen_in_de_kalender(self):
+        """Pijltjes, PgUp en een klik op een dag; de gekozen dag tussen haakjes; Enter zonder datum zegt het."""
+        o = self.met_wachtwoord(("Test", "5"))
+        scherm, _ = self.speel([*ZELF, OK, curses.KEY_RIGHT, curses.KEY_UP, curses.KEY_PPAGE, OK,
+                                curses.KEY_PPAGE, ("klik_op", ("dag", 20)), OK, ESC, ESC, ESC, ESC, ESC, ESC],
+                               opslag=o)
+        self.assertTrue(self.ergens(scherm, "✘ Typ een datum of kies een dag."))
+        self.assertTrue(self.ergens(scherm, "[ 2]"))  # 8/12 → 9/12 → 2/12, gekozen
+        self.assertTrue(self.ergens(scherm, "November 2026"))
+        self.assertTrue(self.ergens(scherm, "Periode: 02/11/2026 – 20/11/2026"))
+
+    def test_geoefende_dagen_esc_en_ascii(self):
+        o = self.met_wachtwoord(("Test", "5"))
+        scherm, _ = self.speel([*ZELF, ESC, ESC, ESC, ESC, ESC, ESC], opslag=o, voorrang={"ascii": True})
+        beeld = next(b for b in scherm.beelden if "../../...." in b)
+        self.assertIn("Gekleurde dagen: er werd geoefend.", beeld)
+        self.assertTrue(all(ord(c) < 128 for c in beeld), beeld)
+        self.assertTrue(self.ergens(scherm, "Welke periode?"))  # Esc = terug naar de periodes
+
+    def test_willekeurige_toetsen_nooit_een_crash(self):
+        import random
+        rnd = random.Random(5)
+        o = self.met_wachtwoord(("Test", "5"))
+        keuze = [*"0123456789a/", OK, curses.KEY_BACKSPACE, curses.KEY_LEFT, curses.KEY_RIGHT, curses.KEY_UP,
+                 curses.KEY_DOWN, curses.KEY_PPAGE, curses.KEY_NPAGE, ("klik", 9, 15), ("grootte", 40, 120)]
+        for _ in range(10):
+            self.speel([*ZELF, *(rnd.choice(keuze) for _ in range(60))], opslag=o)
