@@ -8,7 +8,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
 (zie [het plan](docs/plan.md)).
 
 **Wat er nu in zit (versie 0.20, bèta):**
-- **Zo vind je alles:** Wiskunde › een domein (Getallen, Hoofdrekenen, Cijferen, Breuken en procenten, Meten,
+- **Zo vind je alles:** Wiskunde › een domein (Getallen, Hoofdrekenen, Cijferen, Breuken, Procenten, Meten,
   Tijd, geld en snelheid, Meetkunde, Vraagstukken) › een onderwerp. Bij elk onderwerp: **Enter** = een reeks van
   10, **V** = vrij oefenen, **S** = leerstof, en waar het kan **T** = 60 seconden, **Z** = 20 sommen en
   **H** = tabel-oefening. Onderaan staat welke toetsen er zijn; je kunt er ook op klikken.
@@ -34,7 +34,8 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - herkent denkfouten (bv. *"bij compenseren moest je 1 aftrekken, je deed het omgekeerd"*)
   - vanaf het 1ste middelbaar ook met negatieve getallen
 - **Getallen:** plaatswaarde (E, T, H … t, h, d), afronden, deelbaarheid (kenmerken, delers; vanaf het 6de
-  ook priemgetallen, ggd en kgv) en de **getallenlijn**:
+  ook priemgetallen, ggd en kgv), **vergelijken en ordenen** (0.46: <, >, =, vanaf het 4de ook ≤ en ≥; het grootste
+  of kleinste kiezen met a, b, c of d; getallen in volgorde zetten met de pijltjes of de muis) en de **getallenlijn**:
   - aflezen bij een pijl, sprongen (plus = naar rechts, min = naar links), een thermometer met negatieve getallen
   - **aanduiden**: zet de pijl met `←` `→` of een muisklik op het juiste streepje; ligt het getal tussen twee
     streepjes, dan **zoom je in** met `+` of het scrollwiel (en terug met `−`)
@@ -108,7 +109,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   van sterke werkwoorden (de rijtjes: lopen – liep – gelopen), het voltooid deelwoord (gewerkt, gespeeld,
   gelopen), en een zin van de tegenwoordige naar de verleden tijd zetten.
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
-  (Getallen, Hoofdrekenen, Breuken en procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
+  (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er
   plaats is. Na een fout staan jouw klad en "Zo kan het" naast elkaar. **F3 = Rustig:** alleen de vraag en het klad.
   Een tekening (honderdveld, breukbalk, klok …), aanduiden op de getallenlijn, het digitale klokje, zelf kleuren, de

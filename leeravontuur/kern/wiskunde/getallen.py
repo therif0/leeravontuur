@@ -6,8 +6,8 @@ import math
 from decimal import ROUND_HALF_UP, Decimal
 
 from ..getal import fmt, fmt_groot
-from ..modellen import Getallenlijn
-from ..onderwerp import Onderwerp, Vraag
+from ..modellen import Getallenlijn, Ordenlijst, meerkeuze, orden_tekst
+from ..onderwerp import Onderwerp, Vraag, teken_klopt
 
 D = Decimal
 
@@ -386,6 +386,182 @@ class GetallenlijnOnderwerp(_Getallen):
         return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
 
 
+
+# ---- vergelijken en ordenen (0.46: toont de bouwstenen B1 meerkeuze, B2 ordenlijst en B3 ≤ ≥) ------------------------
+
+SOORT_NAAM = {"vergelijk": "vergelijken", "klopt": "≤ en ≥", "grootste": "het grootste of kleinste", "orden": "ordenen"}
+
+
+def _cijfers(g):
+    """Het aantal cijfers na de komma."""
+    return max(0, -g.normalize().as_tuple().exponent)
+
+
+def _buur(rng, g, p, komma=True):
+    """Een getal dat op g lijkt (een denkval): twee cijfers gewisseld, één cijfer anders, of een cijfer na de komma
+    meer of minder (0,5 en 0,45)."""
+    tekst = format(abs(g), "f")
+    soort = rng.choice(["wissel", "cijfer", "komma"] if komma else ["wissel", "cijfer"])
+    cijfers = [i for i, c in enumerate(tekst) if c.isdigit()]
+    if soort == "wissel" and len(cijfers) >= 2:
+        i = rng.randrange(len(cijfers) - 1)
+        a, b = cijfers[i], cijfers[i + 1]
+        lijst = list(tekst)
+        lijst[a], lijst[b] = lijst[b], lijst[a]
+        tekst = "".join(lijst)
+    elif soort == "komma":
+        if "." in tekst and len(tekst.split(".")[1]) > 1 and rng.random() < 0.5:
+            tekst = tekst[:-1]
+        elif _cijfers(D(tekst)) < p["decimalen"]:
+            tekst = (tekst if "." in tekst else tekst + ".") + str(rng.randint(1, 9))
+        else:
+            tekst = tekst[:-1]
+    else:
+        i = rng.choice(cijfers)
+        c = int(tekst[i])
+        nieuw = (c + rng.choice([-1, 1])) % 10 if i != cijfers[0] else max(1, min(9, c + rng.choice([-1, 1])))
+        tekst = tekst[:i] + str(nieuw) + tekst[i + 1:]
+    uit = D(tekst.rstrip(".")) if tekst.strip(".") else D(0)
+    return -uit if g < 0 else uit
+
+
+def _reeks(rng, p, n, max_cijfers=None):
+    """n verschillende getallen die op elkaar lijken (allemaal even groot ongeveer), of (vanaf 5) negatieve getallen
+    rond nul. max_cijfers: hoogstens zoveel cijfers voor de komma (een ordenlijst moet op één rij passen)."""
+    if p.get("negatief") and rng.random() < 0.35:
+        grens = rng.choice([10, 20, 50])
+        uit = set()
+        while len(uit) < n:
+            uit.add(D(rng.randint(-grens, grens)))
+        return [g for g in rng.sample(sorted(uit), n)]
+    for _ in range(50):
+        hoogst = min(p["max_cijfers"], max_cijfers or p["max_cijfers"])
+        cijfers = rng.randint(max(2, hoogst - 2), hoogst)
+        dec = rng.randint(0, p["decimalen"])
+        if dec and cijfers > 3:
+            cijfers = rng.randint(1, 3)  # kommagetallen: het gaat om de cijfers na de komma
+        basis = _getal(rng, cijfers, dec, verschillend=False)
+        uit = {basis.normalize()}
+        for _ in range(40):
+            if len(uit) >= n:
+                break
+            b = _buur(rng, rng.choice(sorted(uit)), p, komma=dec > 0)
+            if b > 0:
+                uit.add(b.normalize())
+        if len(uit) >= n:
+            lijst = sorted(uit)
+            rng.shuffle(lijst)
+            return lijst[:n]
+    return [D(i) for i in rng.sample(range(1, 100), n)]
+
+
+def _teken(a, b):
+    return "<" if a < b else (">" if a > b else "=")
+
+
+class VergelijkenOrdenen(_Getallen):
+    id = "wiskunde.getallen.vergelijken"
+    naam = "Vergelijken en ordenen"
+    spiek_kop = "VERGELIJKEN EN ORDENEN"
+    omschrijving = "<, >, ≤, ≥; het grootste; in volgorde"
+    denkfouten = {"langer_is_groter": "een kommagetal met meer cijfers na de komma groter gevonden",
+                  "negatief_omgekeerd": "bij negatieve getallen groter en kleiner omgewisseld",
+                  "omgekeerd_geordend": "van groot naar klein gezet in plaats van klein naar groot (of omgekeerd)"}
+    vast = ("soort",)
+
+    def maak_met(self, p, rng, data=None):
+        soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
+        if soort == "vergelijk":
+            a, b = _reeks(rng, p, 2) if rng.random() < 0.85 else [_reeks(rng, p, 1)[0]] * 2
+            d = {"soort": soort, "a": str(a), "b": str(b), "met_gelijk": bool(p.get("met_gelijk"))}
+            return Vraag(self.id, f"{self.id}:{soort}:{fmt(a)}:{fmt(b)}", f"{fmt_groot(a)}  …  {fmt_groot(b)}",
+                         _teken(a, b), data=d, invoer="vergelijk")
+        if soort == "klopt":
+            a, b = _reeks(rng, p, 2) if rng.random() < 0.85 else [_reeks(rng, p, 1)[0]] * 2
+            waar = a == b or rng.random() < 0.5  # evenveel ja als nee (gelijk = altijd ja)
+            teken = ("≤" if a <= b else "≥") if waar else ("≥" if a < b else "≤")
+            d = {"soort": soort, "a": str(a), "b": str(b), "teken": teken}
+            return Vraag(self.id, f"{self.id}:{soort}:{fmt(a)}{teken}{fmt(b)}",
+                         f"Klopt het? {fmt_groot(a)} {teken} {fmt_groot(b)}", "ja" if teken_klopt(a, b, teken) else "nee",
+                         data=d, invoer="janee")
+        getallen = _reeks(rng, p, p["aantal"], 6) if soort == "orden" else _reeks(rng, p, 4)
+        teksten = [fmt_groot(g) for g in getallen]
+        if soort == "grootste":
+            groot = rng.random() < 0.5
+            juist = fmt_groot(max(getallen) if groot else min(getallen))
+            d = {"soort": soort, "getallen": [str(g) for g in getallen], "groot": groot}
+            return Vraag(self.id, f"{self.id}:{soort}:{'/'.join(teksten)}",
+                         f"Welk getal is het {'grootst' if groot else 'kleinst'}?", data=d, invoer="meerkeuze",
+                         **meerkeuze(teksten, juist))
+        teken = ">" if p.get("groot_naar_klein") and rng.random() < 0.3 else "<"
+        juist = [fmt_groot(g) for g in sorted(getallen, reverse=teken == ">")]
+        d = {"soort": "orden", "getallen": [str(g) for g in getallen], "teken": teken}
+        richting = "van groot naar klein" if teken == ">" else "van klein naar groot"
+        return Vraag(self.id, f"{self.id}:orden:{'/'.join(teksten)}", f"Zet {richting}.", orden_tekst(juist, teken),
+                     data=d, invoer="orden", model=Ordenlijst(teksten, teken))
+
+    def nakijken(self, v, getal):
+        if v.data.get("soort") == "vergelijk" and v.data.get("met_gelijk") and getal in ("≤", "≥"):
+            return teken_klopt(D(v.data["a"]), D(v.data["b"]), getal)  # 3 ≤ 5 klopt ook
+        return super().nakijken(v, getal)
+
+    def tip(self, v):
+        soort = v.data.get("soort")
+        if soort == "orden":
+            return "Zoek eerst het kleinste getal (of het grootste). Kijk naar het aantal cijfers voor de komma."
+        if soort == "klopt":
+            return "≤ betekent: kleiner dan of gelijk aan. ≥ betekent: groter dan of gelijk aan."
+        return "Vergelijk cijfer per cijfer, van links naar rechts. Kommagetallen: 0,5 = 0,50."
+
+    def uitleg(self, v):
+        soort = v.data.get("soort")
+        if soort == "vergelijk":
+            a, b = D(v.data["a"]), D(v.data["b"])
+            return [f"{fmt_groot(a)} {_teken(a, b)} {fmt_groot(b)}", self._waarom(a, b)]
+        if soort == "klopt":
+            a, b = D(v.data["a"]), D(v.data["b"])
+            return [f"{fmt_groot(a)} {_teken(a, b)} {fmt_groot(b)}, dus {fmt_groot(a)} {v.data['teken']} "
+                    f"{fmt_groot(b)} {'klopt' if v.antwoord == 'ja' else 'klopt niet'}.",
+                    "≤ klopt bij < en bij =; ≥ klopt bij > en bij =."]
+        getallen = sorted(D(g) for g in v.data["getallen"])
+        return [orden_tekst([fmt_groot(g) for g in getallen]), self._waarom(getallen[0], getallen[-1])]
+
+    def _waarom(self, a, b):
+        if a < 0 or b < 0:
+            return "Negatieve getallen: hoe verder van nul, hoe kleiner (−5 < −2)."
+        if _cijfers(a) != _cijfers(b):
+            return "Maak de kommagetallen even lang: 0,5 = 0,50. Meer cijfers na de komma is niet groter."
+        return "Kijk eerst naar het aantal cijfers, dan cijfer per cijfer van links."
+
+    def diagnose(self, v, getal):
+        soort = v.data.get("soort")
+        if getal is None or self.nakijken(v, getal):
+            return None
+        if soort == "vergelijk" and getal in ("<", ">"):
+            a, b = D(v.data["a"]), D(v.data["b"])
+            if a < 0 and b < 0:
+                return "negatief_omgekeerd", "Bij negatieve getallen is het omgekeerd: −5 is kleiner dan −2."
+            if _cijfers(a) != _cijfers(b) and teken_klopt(_cijfers(a), _cijfers(b), getal):
+                return "langer_is_groter", "Meer cijfers na de komma is niet groter. Maak ze even lang: 0,5 = 0,50."
+        if soort == "grootste":
+            getallen = [D(g) for g in v.data["getallen"]]
+            gekozen = next((g for g in getallen if fmt_groot(g) == getal), None)
+            if gekozen is not None and gekozen > 0 and _cijfers(gekozen) == max(_cijfers(g) for g in getallen) \
+                    and _cijfers(gekozen) > min(_cijfers(g) for g in getallen) and v.data.get("groot"):
+                return "langer_is_groter", "Meer cijfers na de komma is niet groter. Maak ze even lang: 0,5 = 0,50."
+        if soort == "orden":
+            omgekeerd = orden_tekst(list(reversed(v.antwoord.split(f" {v.data['teken']} "))), v.data["teken"])
+            if getal == omgekeerd:
+                return "omgekeerd_geordend", "Je zette ze in de omgekeerde volgorde. Lees de opdracht nog eens."
+        return None
+
+    def onderwerp(self, v):
+        return SOORT_NAAM.get(v.data.get("soort"), "vergelijken")
+
+    def onderwerp_van_sleutel(self, sleutel):
+        delen = sleutel.split(":")
+        return SOORT_NAAM.get(delen[1]) if len(delen) >= 3 and delen[0] == self.id else None
+
 SPIEKBRIEF = [
     ("PLAATSWAARDE", "accent"),
     ("  M  HD  TD  D  H  T  E , t  h  d", "bold"),
@@ -408,10 +584,19 @@ SPIEKBRIEF = [
     ("  Hoeveel is één streepje waard? Plus = naar rechts, min = naar links.", ""),
     ("  Tussen twee streepjes? Zoom in met +: 10 kleinere streepjes.", ""),
     ("  Onder nul: −5 is kouder (kleiner) dan −2. Hoe verder links, hoe kleiner.", ""),
+    ("", ""),
+    ("VERGELIJKEN EN ORDENEN", "accent"),
+    ("  < kleiner dan · > groter dan · = gelijk aan", "bold"),
+    ("  ≤ kleiner dan of gelijk aan (typ <=) · ≥ groter dan of gelijk aan (typ >=)", ""),
+    ("  Eerst het aantal cijfers voor de komma, dan cijfer per cijfer van links.", ""),
+    ("  Kommagetallen: maak ze even lang. 0,5 = 0,50 en dat is meer dan 0,45.", ""),
+    ("  Negatief: hoe verder links op de getallenlijn, hoe kleiner: −5 < −2 < 0.", ""),
+    ("  Ordenen: zoek eerst het kleinste, dan het kleinste van wat overblijft …", ""),
 ]
 
 PLAATSWAARDE = Plaatswaarde()
 AFRONDEN = Afronden()
 DEELBAARHEID = Deelbaarheid()
 GETALLENLIJN = GetallenlijnOnderwerp()
-ALLE = [PLAATSWAARDE, AFRONDEN, DEELBAARHEID, GETALLENLIJN]
+VERGELIJKEN = VergelijkenOrdenen()
+ALLE = [PLAATSWAARDE, AFRONDEN, DEELBAARHEID, GETALLENLIJN, VERGELIJKEN]

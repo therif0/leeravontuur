@@ -159,6 +159,14 @@ GETALLENLIJN
   Hoeveel is één streepje waard? Plus = naar rechts, min = naar links.
   Tussen twee streepjes? Zoom in met +: 10 kleinere streepjes.
   Onder nul: −5 is kouder (kleiner) dan −2. Hoe verder links, hoe kleiner.
+
+VERGELIJKEN EN ORDENEN
+  < kleiner dan · > groter dan · = gelijk aan
+  ≤ kleiner dan of gelijk aan (typ <=) · ≥ groter dan of gelijk aan (typ >=)
+  Eerst het aantal cijfers voor de komma, dan cijfer per cijfer van links.
+  Kommagetallen: maak ze even lang. 0,5 = 0,50 en dat is meer dan 0,45.
+  Negatief: hoe verder links op de getallenlijn, hoe kleiner: −5 < −2 < 0.
+  Ordenen: zoek eerst het kleinste, dan het kleinste van wat overblijft …
 ```
 <!-- /auto -->
 

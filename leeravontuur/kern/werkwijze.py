@@ -15,14 +15,27 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
          "klok": "Typ zoals altijd: 11.15 of 1115 (de : komt vanzelf). Backspace = terug.",
          "woord": "Typ scherp, recht, stomp, gestrekt of vol en druk Enter.",
          "plek": "Eerst de letter (of x), dan het getal (of y): bv. C4 of (3, −2).",
-         "klokwoord": "Typ in woorden, bv. kwart over drie of vijf voor half vier."}
+         "klokwoord": "Typ in woorden, bv. kwart over drie of vijf voor half vier.",
+         "vergelijk_gelijk": "Typ <, >, =, ≤ (typ <=) of ≥ (typ >=) en druk Enter.",
+         "meerkeuze": "Typ de letter (of ↑↓ en Enter, of klik) = kies",
+         "orden": "←→ = naar een getal · spatie of klik = oppakken en neerleggen · Enter = klaar"}
 ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 3/4).",
               "vergelijk": "Typ <, > of =.",
+              "vergelijk_gelijk": "Typ <, >, =, <= (voor ≤) of >= (voor ≥).",
               "duur": "Typ uren en minuten, bv. 2 u 15 min. Minuten: hoogstens 59.",
               "klok": "Typ een tijdstip, bv. 11.15 u. Minuten: hoogstens 59.",
               "woord": "Typ scherp, recht, stomp, gestrekt of vol.",
               "plek": "Typ bv. C4 (of (3, −2) in een assenstelsel).",
               "klokwoord": "Typ bv. kwart over drie, half vier of vijf voor half vier."}
+
+
+def soort_hint(v):
+    """De sleutel in HINTS en ONLEESBAAR voor deze vraag: de soort invoer, of "vergelijk_gelijk" als ≤ en ≥ mogen."""
+    if v.invoer == "vergelijk" and isinstance(v.data, dict) and v.data.get("met_gelijk"):
+        return "vergelijk_gelijk"
+    return v.invoer
+
+
 GEEN_GETAL = "Dat is geen getal. Gebruik een komma voor kommagetallen, bv. 0,25."  # ONLEESBAAR voor de rest
 LEEG = "Typ eerst je antwoord."
 KLAD_HINT = "Rekenregel + Enter (bv. 70 : 7 = 10) · lege regel of Tab = antwoord"

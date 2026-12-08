@@ -564,6 +564,41 @@ class Keuze:
 
 
 @dataclass
+class Meerkeuze:
+    """Een gewone meerkeuzevraag bij elk onderwerp (bouwsteen B1, 0.46): 2 tot 4 opties (a, b, c, d), juist = de index
+    van de juiste. De vraag heeft invoer "meerkeuze"; maak ze met meerkeuze() hieronder."""
+    opties: list
+    juist: int
+
+
+LETTERS = "abcd"
+
+
+def meerkeuze(opties, juist, rng=None):
+    """De velden voor een Vraag met invoer "meerkeuze": {model, antwoord, verwacht_tekst}. juist = de juiste optie
+    (tekst); met rng komen de opties door elkaar. Het antwoord is de tekst van de juiste optie."""
+    opties = list(opties)
+    if rng is not None:
+        rng.shuffle(opties)
+    j = opties.index(juist)
+    return {"model": Meerkeuze(opties, j), "antwoord": juist, "verwacht_tekst": f"{LETTERS[j]}) {juist}"}
+
+
+@dataclass
+class Ordenlijst:
+    """Getallen (als tekst) om in volgorde te zetten (bouwsteen B2, 0.46): de terminal laat ze verschuiven met de
+    pijltjes of de muis. items = de beginvolgorde; teken "<" = van klein naar groot, ">" = van groot naar klein.
+    De vraag heeft invoer "orden"; het antwoord is orden_tekst() van de juiste volgorde."""
+    items: list
+    teken: str = "<"
+
+
+def orden_tekst(items, teken="<"):
+    """Een volgorde als antwoord en om te tonen: "1 025 < 1 205 < 1 250"."""
+    return f" {teken} ".join(items)
+
+
+@dataclass
 class Wijzerklok:
     """Een wijzerklok die `minuten` (na middernacht) aanwijst. De terminal tekent ze rond, met 2 wijzers."""
     minuten: int

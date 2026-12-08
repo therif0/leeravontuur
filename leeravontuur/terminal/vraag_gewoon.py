@@ -16,8 +16,8 @@ from ..kern.getal import fmt
 from ..kern.klad import analyseer
 from ..kern.modellen import Getallenlijn, Wijzerklok
 from ..kern.werkwijze import (GEEN_GETAL, HINTS, KLAD_HINT, KLAD_NAKIJKEN, LEEG, LOF, MAAK_KLAD, MEER_HULP, NOG_EENS,
-                              NOG_EENS_MAATJE, NOG_NIET, ONLEESBAAR, SPIEK_TIP, kop_fout, kop_goed, tip_titel,
-                              tip_zonder_nummer)
+                              NOG_EENS_MAATJE, NOG_NIET, ONLEESBAAR, SPIEK_TIP, kop_fout, kop_goed, soort_hint,
+                              tip_titel, tip_zonder_nummer)
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .invoer import _Meetvlak
 from .kladblad import LEEG_ENTER, Kladblad, kort
@@ -151,7 +151,7 @@ class GewoneVraag:
                     t.melding, t.melding_rol, t.focus = nodig, "accent", KLAD
                     return
             if getal is None:
-                t.melding, t.melding_rol = (LEEG if not t.buf.strip() else ONLEESBAAR.get(v.invoer, GEEN_GETAL)), "fout"
+                t.melding, t.melding_rol = (LEEG if not t.buf.strip() else ONLEESBAAR.get(soort_hint(v), GEEN_GETAL)), "fout"
                 return
             goed = o.nakijken(v, getal)
             d = o.diagnose(v, getal)
@@ -322,7 +322,7 @@ class GewoneVraag:
                 fy += 1
             else:
                 mel = regels(t.melding, fw)[:max(1, min(I.MELDING_MAX, max_y - fy))] if t.melding and not in_klad else []  # voor de hint
-                hint = hint_regels(HINTS.get(v.invoer, HINTS["getal"]), fw)[:max(0, max_y - fy - max(1, len(mel)))]
+                hint = hint_regels(HINTS.get(soort_hint(v), HINTS["getal"]), fw)[:max(0, max_y - fy - max(1, len(mel)))]
                 fy = vak.melding_hint(s, fy, fx, mel, t.melding_rol, hint)  # de hint tot max_y (#86)
         else:
             for stuk in regels(t.kop, fw)[:I.KOP_MAX]:

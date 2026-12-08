@@ -16,6 +16,13 @@ from .getal import GetypteBreuk, fmt, fmt_breuk, lees_breuk, lees_getal
 from .vaardigheden import DENKFOUTEN, Vaardigheid, registreer
 
 ONDERWERPEN = {}  # vaardigheid-id -> Onderwerp
+# vergelijken met ≤ en ≥ (bouwsteen B3, 0.46; een vraag met data["met_gelijk"]): zo typt het kind ze
+GELIJK_TEKENS = {"<=": "≤", "=<": "≤", ">=": "≥", "=>": "≥"}
+
+
+def teken_klopt(a, b, teken):
+    """Klopt "a teken b"? (<, >, =, ≤, ≥)"""
+    return {"<": a < b, ">": a > b, "=": a == b, "≤": a <= b, "≥": a >= b}.get(teken, False)
 
 
 def begin_van(reken):
@@ -39,7 +46,9 @@ class Vraag:
     #                        "rooster" (cijferen onder elkaar), "staart" (staartdeling stap voor stap),
     #                        "breuk" (typ een breuk), "vergelijk" (<, > of =), "balk" (arceren op de breukbalk)
     #                        "veld" (kleuren in het honderdveld), "duur" (typ 2 u 15 min), "klok" (typ 11.15),
-    #                        "woord" (een hoek benoemen), "plek" (typ C4) of "coord" (kruisje op de schatkaart)
+    #                        "woord" (een hoek benoemen), "plek" (typ C4) of "coord" (kruisje op de schatkaart),
+    #                        "meerkeuze" (a, b, c of d kiezen: modellen.meerkeuze) en "orden" (getallen in
+    #                        volgorde zetten: modellen.Ordenlijst); bij "vergelijk" mogen ≤ en ≥ met data["met_gelijk"]
     model: object = None   # een visueel model (bv. kern.modellen.Getallenlijn)
     verwacht_tekst: str = ""  # zo tonen we het juiste antwoord, als het anders is dan het getal (bv. "64 rest 4")
     model_na: object = None   # een model dat pas na het nakijken getoond wordt (uitleg die het antwoord verklapt)
@@ -214,7 +223,10 @@ class Onderwerp:
             t = tekst.strip().lower()
             return {"ja": "ja", "j": "ja", "nee": "nee", "n": "nee", "neen": "nee"}.get(t)
         if v.invoer == "vergelijk":
-            t = tekst.strip()
+            t = tekst.replace(" ", "")
+            if v.data.get("met_gelijk"):
+                t = GELIJK_TEKENS.get(t, t)
+                return t if t in ("<", ">", "=", "≤", "≥") else None
             return t if t in ("<", ">", "=") else None
         if v.invoer in ("breuk", "balk"):
             return lees_breuk(tekst)

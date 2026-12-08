@@ -2,6 +2,18 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.46.0 — Kiezen, ordenen en ≤ ≥ (de bouwstenen voor de nieuwe wiskunde)
+- **Nieuw: Wiskunde › Getallen › Vergelijken en ordenen.** Welk teken past: <, > of =? Vanaf het 4de leerjaar ook
+  **≤ en ≥** (typ `<=` en `>=`), en "Klopt het? 7 ≥ 7". Het grootste of kleinste getal **kiezen** uit a, b, c en d.
+  Getallen **in volgorde zetten**: ←→ naar een getal, spatie (of een klik) pakt het op, ←→ schuift het mee, spatie
+  (of een klik op de nieuwe plek) legt het neer, Enter = klaar. Met kommagetallen (0,5 of 0,45?) en vanaf het 5de
+  met negatieve getallen. Het programma herkent "meer cijfers na de komma is groter" en "bij negatieve getallen
+  omgekeerd".
+- **Breuken en procenten** is nu twee domeinen: **Breuken** en **Procenten** (zo is er plaats voor wat nog komt).
+  Wat je al oefende, blijft; koos je of je ouder bij Gemengd oefenen "Breuken en procenten", dan staan nu Breuken
+  én Procenten aan.
+- Achter de schermen: de meerkeuzevraag en de ordenlijst kan voortaan elk onderwerp gebruiken (werk/wiskunde).
+
 ## 0.45.1 — De hint bij Vraagstukken staat er helemaal
 - Bij **Vraagstukken › Oplossen** viel bij een antwoord met een tijd ("Typ uren en minuten …" en "Typ een tijdstip …")
   het laatste stukje van de hint weg ("↑ = Reken"), ook op een groot venster. De hint mag nu 3 regels krijgen, dus
