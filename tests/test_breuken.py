@@ -222,7 +222,7 @@ class TestSchermen(Basis):
         self.assertTrue(self.ergens(scherm, "10/15 en 3/5 = 9/15"))
 
     def test_spiekbrief(self):
-        scherm, _ = self.speel([*naar_spiekbrief("Breuken en procenten", 1), ESC, ESC, ESC, ESC])
+        scherm, _ = self.speel([*naar_spiekbrief("Breuken"), ESC, ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "DE BREUKBALK"))
 
 
