@@ -657,7 +657,16 @@ onderweg (wat hij op school nodig had, ging voor). Status: **✔** klaar (met ve
 | ✔ 0.23.2 | – | **Het slot op Stoppen** | ouderpin, per kind "Stoppen op slot" (ook vooraf), herstart bij dat kind, Ctrl-C genegeerd |
 | ✔ 0.24.0 | G | **Gemengd oefenen** | Herhalen › Gemengd oefenen: 20 vragen door elkaar (ook Maten), thema's door het kind of de ouder (vast/één keer), "fris houden" in het rapport; de gedeelde reeks (`kern/reeks.py`) voor de examens |
 
-### Nog te doen (voorstel voor de volgorde; de vader beslist)
+### Nieuwe volgorde (de vader, 8/12/2026)
+Tot de schooldemo van **maandag 15 februari 2027**: **Wiskunde L3–L6 af** volgens de kaart
+[werk/wiskunde/README.md](../werk/wiskunde/README.md) (0.46–0.51), daarna 1–10 februari bevroren (testen, demo).
+Na de demo, in deze volgorde: Wiskunde L1–L2 (vanaf maart) → Taal L1–L6 → Frans → de leerlingen (vaardigheidspunten,
+rapporten, niveau en wachtwoord per leerling) → servermodus → beveiliging voor scholen. De richting staat in
+[koers.md](koers.md). De tabel hieronder is de oude rij: examens, rekenpuzzels, dagtaak, de schooljaarwissel, coach,
+Avontuur, dictee, het handleidingproject en de publicatie zijn **geparkeerd** tot de vader ze opnieuw inplant;
+T2, Taal 2–4 en Frans 1–2 gaan op in "Taal L1–L6" en "Frans".
+
+### Nog te doen (de oude rij, vóór 8/12/2026)
 | Status | # | Fase | Wat er daarna werkt |
 |---|---|---|---|
 | ✔ 0.25.0 | T1 | **Taal: zinsontleding** (plan: `docs/taal.md`) | de zinsontleder (pv, o, lv, mv; op Moeilijk wwg, nwg, bwb), stap voor stap of vrij kleuren, de proefjes als tips; Taal in het hoofdmenu. **0.25.1:** nagekeken zinnen en zinnen met twee pv's (Moeilijk) |

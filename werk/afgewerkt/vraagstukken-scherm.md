@@ -8,7 +8,7 @@ De 5 aanbevelingen hieronder: het verhaal zonder band met de vraagzin in het ora
 Shift-Tab vervalt; een korte samenvatting in Stappen; geen Stappen bij Schatten en controleren.
 Ook: in een examen niets verklappen, ook op het oude scherm.
 
-**Zie ook:** [wiskunde-vraagstukken.md](../wiskunde-vraagstukken.md) (de inhoud uit Op.stap). Het scherm past daarbij:
+**Zie ook:** [vraagstukken.md](../wiskunde/vraagstukken.md) (de inhoud uit Op.stap). Het scherm past daarbij:
 de 4 stappen zijn die van Polya (begrijpen, plannen, uitvoeren, terugblikken); nieuwe soorten vraagstukken
 (signaalwoorden, ongelijke verdeling, mengsels …) zijn inhoud in de kern en vragen geen ander scherm; een heuristiek
 als tip ("Een tekening helpt hier", aanbeveling daar) komt in het vak Tip.

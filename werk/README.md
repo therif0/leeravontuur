@@ -3,8 +3,9 @@
 Afgesproken met de vader op 12/11/2026. Hier worden nieuwe functies en updates uitgedacht, **voordat** er code komt.
 
 ## Zo werken we
-1. **Eén bestand per functie of update** (`werk/<onderwerp>.md`). Een nieuw idee = een nieuw bestand, of een stuk in
-   een bestaand bestand.
+1. **Eén bestand per functie of update** (`werk/<onderwerp>.md`; wat bij één vak hoort in `werk/wiskunde/`,
+   `werk/taal/` of `werk/frans/`, zonder het vak in de naam; de vader, 8/12). Een nieuw idee = een nieuw bestand,
+   of een stuk in een bestaand bestand.
 2. **Sprints van overleg:** in het bestand staan de vragen, de keuzes van de vader en de fasen. We werken het samen
    uit, zo vaak als nodig. Claude schrijft kort: wat er gekozen moet worden, met een aanbeveling.
 3. **"Actie"** van de vader = pas dan wordt er gebouwd, fase per fase, volgens wat in het bestand staat. Niets wordt
@@ -38,12 +39,13 @@ bouwen, op hun gewone plaats.
 ## Overzicht
 | Bestand | Status |
 |---|---|
+| [wiskunde/](wiskunde/README.md) | **in overleg (8/12): de kaart** van alle wiskunde-hiaten L3–L6 tegen de schooldemo (15/2/2027): 8 bouwstenen, 9 clusters, de vragen per cluster; met de 42 bronbestanden, breuken.md en rekentaal.md |
+| [taal/](taal/) | idee (4/12): 27 bestanden uit Op.stap; na Wiskunde L1–L2 krijgt Taal dezelfde kaart |
+| [frans/](frans/) | idee (4/12): 6 bestanden uit Op.stap; na Taal |
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
-| [breuken.md](breuken.md) | geparkeerd tot wiskunde v2 (wiskunde is niet meer bevroren sinds 7/12: de vader kiest wanneer) |
 | [issues.md](issues.md) | in aanbouw (7/12): de open GitHub-issues oplossen; alleen #95 blijft (wacht op de schets) |
 | [licentie.md](licentie.md) | in uitvoering (4/12: eigen licentie in 0.28.1; tijdslicenties en demo, uitgeschakeld) |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de vader) |
-| [rekentaal.md](rekentaal.md) | idee, in overleg (3/12: een oefenbundel als voorbeeld; wacht op de keuzes van de vader) |
 | [structuur.md](structuur.md) | gebouwd (23/11), bijgewerkt voor 0.43.3 en 0.45.1 (8/12): de kaart van de code in `leeravontuur structuur/`; wacht op het nakijken door de vader |
 | [vaardigheidspunten.md](vaardigheidspunten.md) | idee (4/12: punten per vaardigheid zoals ELO, oefeningen passen zich aan; een grappige rang voor het kind, de echte punten voor de leerkracht) |
 

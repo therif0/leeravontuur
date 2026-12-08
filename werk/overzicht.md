@@ -2,6 +2,8 @@
 
 **Status:** idee (4/12/2026). De kaart van alle werkbestanden die uit het leerplan komen. Elk bestand volgt
 [README.md](README.md): status, waarom, gekozen, open vragen, fasen. Niets wordt gebouwd zonder "actie".
+Sinds 8/12 staan de bestanden per vak in `wiskunde/`, `taal/` en `frans/`; voor Wiskunde L3–L6 is
+[wiskunde/README.md](wiskunde/README.md) de kaart die ze samenlegt en inplant.
 
 ## Waarom
 De vader wil het programma zo volledig mogelijk maken volgens het Vlaamse leerplan, liefst dat van het katholiek
@@ -20,7 +22,7 @@ uit te bouwen.
   vakdiscipline 2 (wiskunde), domein 1; **6-1.2.4** = 6de, Nederlands, schrijven, doel 4. Voor wiskunde staan de
   doelnummers niet exact in de bestanden ("x"): ze komen bij het bouwen uit de Excel (kolom MD).
 - **Het programma** zoals het nu is (`terminal/curriculum/`, `inhoud/leerlijnen/`), en de bestaande werkbestanden
-  ([breuken.md](breuken.md), [rekentaal.md](rekentaal.md)) en `docs/taal.md`.
+  ([breuken.md](wiskunde/breuken.md), [rekentaal.md](wiskunde/rekentaal.md)) en `docs/taal.md`.
 
 De Excel-bestanden en de PDF staan nu in de root van de repo. Ze zijn van Katholiek Onderwijs Vlaanderen.
 
@@ -74,7 +76,7 @@ De Excel-bestanden en de PDF staan nu in de root van de repo. Ze zijn van Kathol
    | Werkwoordspelling | vanaf L4 | tt vanaf L2, ovt vanaf L3 |
 9. **Niet in een terminal:** handschrift (pengreep, verbonden schrift) en het echte meten met een lat, weegschaal of
    geodriehoek. Die staan niet in een bestand. Spreken, luisteren en gesprekken staan in een geparkeerd bestand
-   ([taal-luisteren-spreken.md](taal-luisteren-spreken.md)).
+   ([luisteren-spreken.md](taal/luisteren-spreken.md)).
 
 ## Alle bestanden
 ◐ = het programma heeft al een deel · ✘ = nog niets. Elk bestand zegt wat er al is en wat ontbreekt.
@@ -82,123 +84,123 @@ De Excel-bestanden en de PDF staan nu in de root van de repo. Ze zijn van Kathol
 ### Wiskunde › Getallenkennis
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
-| [wiskunde-getallen-tot-100](wiskunde-getallen-tot-100.md) | Getallen tot 100: tellen, splitsen, tientallen en eenheden (L1–L2) | L1, L2 | ✘ nieuw | idee |
-| [wiskunde-getallen-lezen-schrijven](wiskunde-getallen-lezen-schrijven.md) | Getallen lezen en schrijven: cijfers ↔ woorden, miljoen en miljard | L1–L6 | ✘ nieuw | idee |
-| [wiskunde-plaatswaarde](wiskunde-plaatswaarde.md) | Plaatswaarde: splitsen, samenstellen en herstructureren | L1–L6 | ◐ deels | idee |
-| [wiskunde-getallenas-ordenen](wiskunde-getallenas-ordenen.md) | Getallenas, vergelijken, ordenen en tellen met sprongen | L1–L6 | ◐ deels | idee |
-| [wiskunde-afronden-schatten](wiskunde-afronden-schatten.md) | Afronden, schatten en grootteorde | L3–L6 | ◐ deels | idee |
-| [wiskunde-deelbaarheid](wiskunde-deelbaarheid.md) | Deelbaarheid, delers, veelvouden, ggd en kgv | L2–L6 | ◐ deels | idee |
-| [wiskunde-patronen](wiskunde-patronen.md) | Patronen en rijen: getallen en figuren | L1–L6 | ✘ nieuw | idee |
-| [wiskunde-negatieve-getallen](wiskunde-negatieve-getallen.md) | Negatieve getallen | L4–L6 | ✘ nieuw | idee |
-| [wiskunde-kommagetallen](wiskunde-kommagetallen.md) | Kommagetallen: tienden, honderdsten, duizendsten | L4–L6 | ✘ nieuw | idee |
-| [wiskunde-breuken-begrip](wiskunde-breuken-begrip.md) | Breuken: begrip, gelijkwaardig, vergelijken, vereenvoudigen | L2–L6 | ◐ deels | idee |
-| [wiskunde-breuk-procent-kommagetal](wiskunde-breuk-procent-kommagetal.md) | Breuk, procent en kommagetal: hetzelfde getal anders geschreven | L4–L6 | ◐ deels | idee |
+| [getallen-tot-100](wiskunde/getallen-tot-100.md) | Getallen tot 100: tellen, splitsen, tientallen en eenheden (L1–L2) | L1, L2 | ✘ nieuw | idee |
+| [getallen-lezen-schrijven](wiskunde/getallen-lezen-schrijven.md) | Getallen lezen en schrijven: cijfers ↔ woorden, miljoen en miljard | L1–L6 | ✘ nieuw | idee |
+| [plaatswaarde](wiskunde/plaatswaarde.md) | Plaatswaarde: splitsen, samenstellen en herstructureren | L1–L6 | ◐ deels | idee |
+| [getallenas-ordenen](wiskunde/getallenas-ordenen.md) | Getallenas, vergelijken, ordenen en tellen met sprongen | L1–L6 | ◐ deels | idee |
+| [afronden-schatten](wiskunde/afronden-schatten.md) | Afronden, schatten en grootteorde | L3–L6 | ◐ deels | idee |
+| [deelbaarheid](wiskunde/deelbaarheid.md) | Deelbaarheid, delers, veelvouden, ggd en kgv | L2–L6 | ◐ deels | idee |
+| [patronen](wiskunde/patronen.md) | Patronen en rijen: getallen en figuren | L1–L6 | ✘ nieuw | idee |
+| [negatieve-getallen](wiskunde/negatieve-getallen.md) | Negatieve getallen | L4–L6 | ✘ nieuw | idee |
+| [kommagetallen](wiskunde/kommagetallen.md) | Kommagetallen: tienden, honderdsten, duizendsten | L4–L6 | ✘ nieuw | idee |
+| [breuken-begrip](wiskunde/breuken-begrip.md) | Breuken: begrip, gelijkwaardig, vergelijken, vereenvoudigen | L2–L6 | ◐ deels | idee |
+| [breuk-procent-kommagetal](wiskunde/breuk-procent-kommagetal.md) | Breuk, procent en kommagetal: hetzelfde getal anders geschreven | L4–L6 | ◐ deels | idee |
 
 ### Wiskunde › Bewerkingen
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
-| [wiskunde-optellen-aftrekken-tot-100](wiskunde-optellen-aftrekken-tot-100.md) | Optellen en aftrekken tot 20 en tot 100 (L1–L2) | L1, L2 | ✘ nieuw | idee |
-| [wiskunde-hoofdrekenen-plus-min](wiskunde-hoofdrekenen-plus-min.md) | Hoofdrekenen: optellen en aftrekken tot 10 000 en met kommagetallen | L3–L6 | ◐ deels | idee |
-| [wiskunde-tafels](wiskunde-tafels.md) | Maal- en deeltafels | L2–L6 | ◐ deels | idee |
-| [wiskunde-bewerkingen-begrip](wiskunde-bewerkingen-begrip.md) | Bewerkingen begrijpen: betekenis, eigenschappen, rekenvolgorde en haakjes | L1–L6 | ✘ nieuw | idee |
-| [wiskunde-handig-rekenen](wiskunde-handig-rekenen.md) | Handig rekenen: compenseren, schakelen, × en : met 10 en andere handige getallen | L1–L6 | ◐ deels | idee |
-| [wiskunde-vermenigvuldigen-delen-uit-het-hoofd](wiskunde-vermenigvuldigen-delen-uit-het-hoofd.md) | Vermenigvuldigen en delen uit het hoofd (splitsen, verdelen) | L3–L6 | ◐ deels | idee |
-| [wiskunde-cijferen](wiskunde-cijferen.md) | Cijferen: onder elkaar optellen, aftrekken, vermenigvuldigen, delen | L3–L6 | ◐ deels | idee |
-| [wiskunde-schattend-rekenen](wiskunde-schattend-rekenen.md) | Schattend rekenen, controleren en de rekenmachine | L3–L6 | ◐ deels | idee |
-| [wiskunde-bewerkingen-breuken](wiskunde-bewerkingen-breuken.md) | Bewerkingen met breuken: optellen, aftrekken, vermenigvuldigen, delen | L4–L6 | ◐ deels | idee |
-| [wiskunde-procent-van-een-getal](wiskunde-procent-van-een-getal.md) | Procent van een getal, korting, btw en groeipercentage | L5–L6 | ◐ deels | idee |
+| [optellen-aftrekken-tot-100](wiskunde/optellen-aftrekken-tot-100.md) | Optellen en aftrekken tot 20 en tot 100 (L1–L2) | L1, L2 | ✘ nieuw | idee |
+| [hoofdrekenen-plus-min](wiskunde/hoofdrekenen-plus-min.md) | Hoofdrekenen: optellen en aftrekken tot 10 000 en met kommagetallen | L3–L6 | ◐ deels | idee |
+| [tafels](wiskunde/tafels.md) | Maal- en deeltafels | L2–L6 | ◐ deels | idee |
+| [bewerkingen-begrip](wiskunde/bewerkingen-begrip.md) | Bewerkingen begrijpen: betekenis, eigenschappen, rekenvolgorde en haakjes | L1–L6 | ✘ nieuw | idee |
+| [handig-rekenen](wiskunde/handig-rekenen.md) | Handig rekenen: compenseren, schakelen, × en : met 10 en andere handige getallen | L1–L6 | ◐ deels | idee |
+| [vermenigvuldigen-delen-uit-het-hoofd](wiskunde/vermenigvuldigen-delen-uit-het-hoofd.md) | Vermenigvuldigen en delen uit het hoofd (splitsen, verdelen) | L3–L6 | ◐ deels | idee |
+| [cijferen](wiskunde/cijferen.md) | Cijferen: onder elkaar optellen, aftrekken, vermenigvuldigen, delen | L3–L6 | ◐ deels | idee |
+| [schattend-rekenen](wiskunde/schattend-rekenen.md) | Schattend rekenen, controleren en de rekenmachine | L3–L6 | ◐ deels | idee |
+| [bewerkingen-breuken](wiskunde/bewerkingen-breuken.md) | Bewerkingen met breuken: optellen, aftrekken, vermenigvuldigen, delen | L4–L6 | ◐ deels | idee |
+| [procent-van-een-getal](wiskunde/procent-van-een-getal.md) | Procent van een getal, korting, btw en groeipercentage | L5–L6 | ◐ deels | idee |
 
 ### Wiskunde › Meten en metend rekenen
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
-| [wiskunde-lengte-oppervlakte-inhoud-volume](wiskunde-lengte-oppervlakte-inhoud-volume.md) | Lengte, oppervlakte, inhoud en volume: maten, herleiden, schatten | L1–L6 | ◐ deels | idee |
-| [wiskunde-massa](wiskunde-massa.md) | Massa: wegen, herleiden, ton, bruto, netto, tarra | L1–L6 | ◐ deels | idee |
-| [wiskunde-omtrek-oppervlakte-volume](wiskunde-omtrek-oppervlakte-volume.md) | Omtrek, oppervlakte en volume berekenen (formules) | L3–L6 | ◐ deels | idee |
-| [wiskunde-geld](wiskunde-geld.md) | Geld: betalen, teruggeven, prijzen, winst en verlies | L1–L6 | ◐ deels | idee |
-| [wiskunde-klok](wiskunde-klok.md) | De klok: tijdstip lezen, zetten, in woorden, 24 uur | L1–L6 | ◐ deels | idee |
-| [wiskunde-tijdsduur-kalender](wiskunde-tijdsduur-kalender.md) | Tijdsduur, kalender en jaartallen | L1–L6 | ◐ deels | idee |
-| [wiskunde-snelheid](wiskunde-snelheid.md) | Snelheid en gemiddelde snelheid | L5–L6 | ◐ deels | idee |
-| [wiskunde-temperatuur](wiskunde-temperatuur.md) | Temperatuur | L3–L6 | ✘ nieuw | idee |
-| [wiskunde-hoeken](wiskunde-hoeken.md) | Hoeken: soorten, meten en tekenen | L3–L6 | ◐ deels | idee |
-| [wiskunde-schaal](wiskunde-schaal.md) | Schaal: kaart en werkelijkheid | L5–L6 | ◐ deels | idee |
+| [lengte-oppervlakte-inhoud-volume](wiskunde/lengte-oppervlakte-inhoud-volume.md) | Lengte, oppervlakte, inhoud en volume: maten, herleiden, schatten | L1–L6 | ◐ deels | idee |
+| [massa](wiskunde/massa.md) | Massa: wegen, herleiden, ton, bruto, netto, tarra | L1–L6 | ◐ deels | idee |
+| [omtrek-oppervlakte-volume](wiskunde/omtrek-oppervlakte-volume.md) | Omtrek, oppervlakte en volume berekenen (formules) | L3–L6 | ◐ deels | idee |
+| [geld](wiskunde/geld.md) | Geld: betalen, teruggeven, prijzen, winst en verlies | L1–L6 | ◐ deels | idee |
+| [klok](wiskunde/klok.md) | De klok: tijdstip lezen, zetten, in woorden, 24 uur | L1–L6 | ◐ deels | idee |
+| [tijdsduur-kalender](wiskunde/tijdsduur-kalender.md) | Tijdsduur, kalender en jaartallen | L1–L6 | ◐ deels | idee |
+| [snelheid](wiskunde/snelheid.md) | Snelheid en gemiddelde snelheid | L5–L6 | ◐ deels | idee |
+| [temperatuur](wiskunde/temperatuur.md) | Temperatuur | L3–L6 | ✘ nieuw | idee |
+| [hoeken](wiskunde/hoeken.md) | Hoeken: soorten, meten en tekenen | L3–L6 | ◐ deels | idee |
+| [schaal](wiskunde/schaal.md) | Schaal: kaart en werkelijkheid | L5–L6 | ◐ deels | idee |
 
 ### Wiskunde › Meetkunde
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
-| [wiskunde-vlakke-figuren](wiskunde-vlakke-figuren.md) | Vlakke figuren: driehoeken, vierhoeken, veelhoeken, cirkel | L1–L6 | ✘ nieuw | idee |
-| [wiskunde-ruimtefiguren](wiskunde-ruimtefiguren.md) | Ruimtefiguren, ontvouwingen en aanzichten | L1–L6 | ✘ nieuw | idee |
-| [wiskunde-lijnen-evenwijdig-loodrecht](wiskunde-lijnen-evenwijdig-loodrecht.md) | Lijnen: punt, rechte, lijnstuk; evenwijdig, loodrecht, snijdend | L3–L6 | ✘ nieuw | idee |
-| [wiskunde-spiegelen-symmetrie](wiskunde-spiegelen-symmetrie.md) | Spiegelen, symmetrie, verschuiven, draaien, congruent en gelijkvormig | L1–L6 | ✘ nieuw | idee |
-| [wiskunde-plaatsbepaling](wiskunde-plaatsbepaling.md) | Plaatsbepaling: coördinaten, plattegrond, kijklijnen | L1–L6 | ◐ deels | idee |
-| [wiskunde-logica-verzamelingen](wiskunde-logica-verzamelingen.md) | Logica en verzamelingen: sorteren, Venndiagram, waar of niet waar | L1–L6 | ✘ nieuw | idee |
+| [vlakke-figuren](wiskunde/vlakke-figuren.md) | Vlakke figuren: driehoeken, vierhoeken, veelhoeken, cirkel | L1–L6 | ✘ nieuw | idee |
+| [ruimtefiguren](wiskunde/ruimtefiguren.md) | Ruimtefiguren, ontvouwingen en aanzichten | L1–L6 | ✘ nieuw | idee |
+| [lijnen-evenwijdig-loodrecht](wiskunde/lijnen-evenwijdig-loodrecht.md) | Lijnen: punt, rechte, lijnstuk; evenwijdig, loodrecht, snijdend | L3–L6 | ✘ nieuw | idee |
+| [spiegelen-symmetrie](wiskunde/spiegelen-symmetrie.md) | Spiegelen, symmetrie, verschuiven, draaien, congruent en gelijkvormig | L1–L6 | ✘ nieuw | idee |
+| [plaatsbepaling](wiskunde/plaatsbepaling.md) | Plaatsbepaling: coördinaten, plattegrond, kijklijnen | L1–L6 | ◐ deels | idee |
+| [logica-verzamelingen](wiskunde/logica-verzamelingen.md) | Logica en verzamelingen: sorteren, Venndiagram, waar of niet waar | L1–L6 | ✘ nieuw | idee |
 
 ### Wiskunde › Kansrekenen en statistiek
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
-| [wiskunde-tabellen-grafieken](wiskunde-tabellen-grafieken.md) | Tabellen, diagrammen en grafieken | L1–L6 | ✘ nieuw | idee |
-| [wiskunde-gemiddelde-mediaan](wiskunde-gemiddelde-mediaan.md) | Gemiddelde en mediaan | L5–L6 | ✘ nieuw | idee |
-| [wiskunde-kans](wiskunde-kans.md) | Kans | L5–L6 | ✘ nieuw | idee |
+| [tabellen-grafieken](wiskunde/tabellen-grafieken.md) | Tabellen, diagrammen en grafieken | L1–L6 | ✘ nieuw | idee |
+| [gemiddelde-mediaan](wiskunde/gemiddelde-mediaan.md) | Gemiddelde en mediaan | L5–L6 | ✘ nieuw | idee |
+| [kans](wiskunde/kans.md) | Kans | L5–L6 | ✘ nieuw | idee |
 
 ### Wiskunde › Probleemoplossend denken
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
-| [wiskunde-vraagstukken](wiskunde-vraagstukken.md) | Vraagstukken en probleemoplossend denken | L1–L6 | ◐ deels | idee |
-| [wiskunde-verhoudingen](wiskunde-verhoudingen.md) | Verhoudingen, verhoudingstabel en de regel van drie | L3–L6 | ✘ nieuw | idee |
+| [vraagstukken](wiskunde/vraagstukken.md) | Vraagstukken en probleemoplossend denken | L1–L6 | ◐ deels | idee |
+| [verhoudingen](wiskunde/verhoudingen.md) | Verhoudingen, verhoudingstabel en de regel van drie | L3–L6 | ✘ nieuw | idee |
 
 ### Taal › Lezen
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
-| [taal-technisch-lezen](taal-technisch-lezen.md) | Technisch lezen: woorden vlot lezen (decoderen) | L1–L5 | ✘ nieuw | idee |
-| [taal-begrijpend-lezen](taal-begrijpend-lezen.md) | Begrijpend lezen | L1–L6 | ✘ nieuw | idee |
-| [taal-tekstsoorten-conventies](taal-tekstsoorten-conventies.md) | Tekstsoorten en tekstconventies: leesdoel, titels, alinea's, inhoudsopgave, legende | L1–L6 | ✘ nieuw | idee |
+| [technisch-lezen](taal/technisch-lezen.md) | Technisch lezen: woorden vlot lezen (decoderen) | L1–L5 | ✘ nieuw | idee |
+| [begrijpend-lezen](taal/begrijpend-lezen.md) | Begrijpend lezen | L1–L6 | ✘ nieuw | idee |
+| [tekstsoorten-conventies](taal/tekstsoorten-conventies.md) | Tekstsoorten en tekstconventies: leesdoel, titels, alinea's, inhoudsopgave, legende | L1–L6 | ✘ nieuw | idee |
 
 ### Taal › Schrijven: spelling
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
-| [taal-klanken-alfabet](taal-klanken-alfabet.md) | Klanken, letters en het alfabet | L1–L3 | ✘ nieuw | idee |
-| [taal-spelling-klankzuivere-woorden](taal-spelling-klankzuivere-woorden.md) | Spelling: klankzuivere woorden, tweetekenklanken en medeklinkergroepen (L1–L4) | L1–L4 | ✘ nieuw | idee |
-| [taal-spelling-open-gesloten-lettergreep](taal-spelling-open-gesloten-lettergreep.md) | Spelling: open en gesloten lettergreep (verenkelen en verdubbelen) | L2–L6 | ✘ nieuw | idee |
-| [taal-spelling-eindletters](taal-spelling-eindletters.md) | Spelling: d of t, b of p, ch of g aan het eind | L2–L5 | ✘ nieuw | idee |
-| [taal-spelling-doffe-klank](taal-spelling-doffe-klank.md) | Spelling: de doffe klank (-e, -en, -er, -el, -ig, -lijk, -heid) | L1–L5 | ✘ nieuw | idee |
-| [taal-spelling-ei-ij-au-ou](taal-spelling-ei-ij-au-ou.md) | Spelling: ei of ij, au of ou (woordbeelden) | L1–L4 | ✘ nieuw | idee |
-| [taal-meervoud](taal-meervoud.md) | Meervoud: -en, -s, 's, -eren en afwijkende meervouden | L2–L6 | ✘ nieuw | idee |
-| [taal-verkleinwoord](taal-verkleinwoord.md) | Verkleinwoord: -je, -tje, -pje, -etje, -kje | L2–L6 | ✘ nieuw | idee |
-| [taal-hoofdletters-leestekens](taal-hoofdletters-leestekens.md) | Hoofdletters en leestekens | L1–L6 | ✘ nieuw | idee |
-| [taal-leenwoorden](taal-leenwoorden.md) | Leenwoorden en woorden die anders klinken dan ze geschreven worden | L3–L6 | ✘ nieuw | idee |
-| [taal-apostrof-trema-koppelteken-afkortingen](taal-apostrof-trema-koppelteken-afkortingen.md) | Apostrof, trema, koppelteken, accent en afkortingen | L5–L6 | ✘ nieuw | idee |
-| [taal-werkwoordspelling](taal-werkwoordspelling.md) | Werkwoordspelling: wat er nog ontbreekt (alle tijden) | L2–L6 | ◐ deels | idee |
+| [klanken-alfabet](taal/klanken-alfabet.md) | Klanken, letters en het alfabet | L1–L3 | ✘ nieuw | idee |
+| [spelling-klankzuivere-woorden](taal/spelling-klankzuivere-woorden.md) | Spelling: klankzuivere woorden, tweetekenklanken en medeklinkergroepen (L1–L4) | L1–L4 | ✘ nieuw | idee |
+| [spelling-open-gesloten-lettergreep](taal/spelling-open-gesloten-lettergreep.md) | Spelling: open en gesloten lettergreep (verenkelen en verdubbelen) | L2–L6 | ✘ nieuw | idee |
+| [spelling-eindletters](taal/spelling-eindletters.md) | Spelling: d of t, b of p, ch of g aan het eind | L2–L5 | ✘ nieuw | idee |
+| [spelling-doffe-klank](taal/spelling-doffe-klank.md) | Spelling: de doffe klank (-e, -en, -er, -el, -ig, -lijk, -heid) | L1–L5 | ✘ nieuw | idee |
+| [spelling-ei-ij-au-ou](taal/spelling-ei-ij-au-ou.md) | Spelling: ei of ij, au of ou (woordbeelden) | L1–L4 | ✘ nieuw | idee |
+| [meervoud](taal/meervoud.md) | Meervoud: -en, -s, 's, -eren en afwijkende meervouden | L2–L6 | ✘ nieuw | idee |
+| [verkleinwoord](taal/verkleinwoord.md) | Verkleinwoord: -je, -tje, -pje, -etje, -kje | L2–L6 | ✘ nieuw | idee |
+| [hoofdletters-leestekens](taal/hoofdletters-leestekens.md) | Hoofdletters en leestekens | L1–L6 | ✘ nieuw | idee |
+| [leenwoorden](taal/leenwoorden.md) | Leenwoorden en woorden die anders klinken dan ze geschreven worden | L3–L6 | ✘ nieuw | idee |
+| [apostrof-trema-koppelteken-afkortingen](taal/apostrof-trema-koppelteken-afkortingen.md) | Apostrof, trema, koppelteken, accent en afkortingen | L5–L6 | ✘ nieuw | idee |
+| [werkwoordspelling](taal/werkwoordspelling.md) | Werkwoordspelling: wat er nog ontbreekt (alle tijden) | L2–L6 | ◐ deels | idee |
 
 ### Taal › Schrijven: zinnen en teksten
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
-| [taal-zinnen-en-teksten-schrijven](taal-zinnen-en-teksten-schrijven.md) | Zinnen en teksten schrijven: zinsbouw, structuur, signaalwoorden, samenvatten | L1–L6 | ✘ nieuw | idee |
+| [zinnen-en-teksten-schrijven](taal/zinnen-en-teksten-schrijven.md) | Zinnen en teksten schrijven: zinsbouw, structuur, signaalwoorden, samenvatten | L1–L6 | ✘ nieuw | idee |
 
 ### Taal › Taalsysteem en taalgebruik
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
-| [taal-zinsontleding](taal-zinsontleding.md) | Zinsontleding: wat er nog ontbreekt (soorten zinnen, zinsdelen, L1–L6) | L1–L6 | ◐ deels | idee |
-| [taal-woordsoorten](taal-woordsoorten.md) | Woordsoorten | L2–L6 | ✘ nieuw | idee |
-| [taal-samenstellingen-afleidingen](taal-samenstellingen-afleidingen.md) | Woordvorming: samenstellingen, afleidingen, grondwoord, voor- en achtervoegsel | L2–L6 | ✘ nieuw | idee |
-| [taal-betekenisrelaties](taal-betekenisrelaties.md) | Woordenschat: synoniemen, tegenstellingen, trappen van vergelijking, overkoepelende woorden | L1–L6 | ✘ nieuw | idee |
-| [taal-figuurlijk-taalgebruik](taal-figuurlijk-taalgebruik.md) | Figuurlijk taalgebruik: uitdrukkingen, spreekwoorden, beeldspraak | L3–L6 | ✘ nieuw | idee |
-| [taal-taalgebruik](taal-taalgebruik.md) | Taalgebruik: formeel en informeel, dialect, communicatie, taalfamilie | L1–L6 | ✘ nieuw | idee |
+| [zinsontleding](taal/zinsontleding.md) | Zinsontleding: wat er nog ontbreekt (soorten zinnen, zinsdelen, L1–L6) | L1–L6 | ◐ deels | idee |
+| [woordsoorten](taal/woordsoorten.md) | Woordsoorten | L2–L6 | ✘ nieuw | idee |
+| [samenstellingen-afleidingen](taal/samenstellingen-afleidingen.md) | Woordvorming: samenstellingen, afleidingen, grondwoord, voor- en achtervoegsel | L2–L6 | ✘ nieuw | idee |
+| [betekenisrelaties](taal/betekenisrelaties.md) | Woordenschat: synoniemen, tegenstellingen, trappen van vergelijking, overkoepelende woorden | L1–L6 | ✘ nieuw | idee |
+| [figuurlijk-taalgebruik](taal/figuurlijk-taalgebruik.md) | Figuurlijk taalgebruik: uitdrukkingen, spreekwoorden, beeldspraak | L3–L6 | ✘ nieuw | idee |
+| [taalgebruik](taal/taalgebruik.md) | Taalgebruik: formeel en informeel, dialect, communicatie, taalfamilie | L1–L6 | ✘ nieuw | idee |
 
 ### Taal › Literatuur en mondeling
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
-| [taal-literatuur](taal-literatuur.md) | Literatuur: personage, plot, tijd, plaats, thema, ik-verteller | L1–L6 | ✘ nieuw | idee |
-| [taal-luisteren-spreken](taal-luisteren-spreken.md) | Luisteren, spreken en gesprekken (mondeling taalgebruik) | L1–L6 | ✘ nieuw | geparkeerd |
+| [literatuur](taal/literatuur.md) | Literatuur: personage, plot, tijd, plaats, thema, ik-verteller | L1–L6 | ✘ nieuw | idee |
+| [luisteren-spreken](taal/luisteren-spreken.md) | Luisteren, spreken en gesprekken (mondeling taalgebruik) | L1–L6 | ✘ nieuw | geparkeerd |
 
 ### Frans (L5–L6)
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
-| [frans-woordenschat](frans-woordenschat.md) | Frans: woordenschat (de woordenlijst Frans) | L5–L6 | ✘ nieuw | idee |
-| [frans-lidwoorden-naamwoorden](frans-lidwoorden-naamwoorden.md) | Frans: lidwoorden, zelfstandige en bijvoeglijke naamwoorden (mannelijk, vrouwelijk, meervoud) | L5–L6 | ✘ nieuw | idee |
-| [frans-werkwoorden](frans-werkwoorden.md) | Frans: werkwoorden (présent, futur proche, passé composé) | L5–L6 | ✘ nieuw | idee |
-| [frans-voornaamwoorden](frans-voornaamwoorden.md) | Frans: voornaamwoorden (je, moi, ce, mon, quel, le/la/les) | L5–L6 | ✘ nieuw | idee |
-| [frans-zinnen-vragen-ontkenning](frans-zinnen-vragen-ontkenning.md) | Frans: zinnen bouwen, vragen stellen, ontkennen | L5–L6 | ✘ nieuw | idee |
-| [frans-lezen-vertalen-schrijven](frans-lezen-vertalen-schrijven.md) | Frans: lezen, vertalen en schrijven (en luisteren) | L5–L6 | ✘ nieuw | idee |
-| [frans-cultuur](frans-cultuur.md) | Frans: de Franse taal en de francofone cultuur | L5–L6 | ✘ nieuw | idee |
+| [woordenschat](frans/woordenschat.md) | Frans: woordenschat (de woordenlijst Frans) | L5–L6 | ✘ nieuw | idee |
+| [lidwoorden-naamwoorden](frans/lidwoorden-naamwoorden.md) | Frans: lidwoorden, zelfstandige en bijvoeglijke naamwoorden (mannelijk, vrouwelijk, meervoud) | L5–L6 | ✘ nieuw | idee |
+| [werkwoorden](frans/werkwoorden.md) | Frans: werkwoorden (présent, futur proche, passé composé) | L5–L6 | ✘ nieuw | idee |
+| [voornaamwoorden](frans/voornaamwoorden.md) | Frans: voornaamwoorden (je, moi, ce, mon, quel, le/la/les) | L5–L6 | ✘ nieuw | idee |
+| [zinnen-vragen-ontkenning](frans/zinnen-vragen-ontkenning.md) | Frans: zinnen bouwen, vragen stellen, ontkennen | L5–L6 | ✘ nieuw | idee |
+| [lezen-vertalen-schrijven](frans/lezen-vertalen-schrijven.md) | Frans: lezen, vertalen en schrijven (en luisteren) | L5–L6 | ✘ nieuw | idee |
+| [cultuur](frans/cultuur.md) | Frans: de Franse taal en de francofone cultuur | L5–L6 | ✘ nieuw | idee |
 
 ## Fasen
 Geen: dit overzicht wordt bijgewerkt als een bestand van status verandert.

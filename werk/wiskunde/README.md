@@ -1,0 +1,217 @@
+# Wiskunde: de kaart (alle hiaten L3–L6 tegen de schooldemo)
+
+**Status:** in overleg (8/12/2026). De vader keurde het plan goed (8/12): tegen **10 februari 2027** alle
+wiskunde-hiaten L3–L6 uit de werkbestanden in deze map gebouwd en stabiel; **maandag 15 februari** de demo in een
+school, vanaf zijn laptop. Elk cluster wordt pas gebouwd als de vader zijn vragen beantwoordt en "actie" zegt.
+
+## Hervatten (na een compact: lees eerst dit)
+- **Nu:** de kaart ligt klaar; wacht op de antwoorden per cluster. Daarna 0.46.0 (B1 Keuze, B3 ≤ ≥, B2 Ordenlijst,
+  de menu-indeling).
+- **Wacht op de vader:** de menu-indeling (10 domeinen) en per cluster "akkoord met de aanbevelingen" (of wat anders).
+- **Bewijs:** per versie de volledige suite, de lange aapjestest, tmux 80×24 en 120×40 op een kopie van echte
+  gegevens, `BEWAARD` in `tests/test_menu_architecture.py`, `NOG_TE_BESCHRIJVEN` in `tests/test_handleiding.py`.
+- **Valkuilen:** hoogstens 10 per menu (Breuken en procenten is vol); `keuze` (schatten.py) hangt nu aan een
+  vraagstukverhaal en moet eerst algemeen worden; `terminal/rooster.py` is het cijferrooster, niet een tekenrooster
+  (het rasterveld bouwt op het honderdveld, `VeldInvoer` in `terminal/balk.py`).
+
+## Waarom
+De 42 werkbestanden (van 4/12, uit het leerplan Op.stap; de vader stak er veel werk in) vragen elk om oefeningen die
+sterk overlappen, met samen 81 open vragen. Los gebouwd lukt dat niet tegen februari. Samen gelegd worden het
+**8 bouwstenen** (één keer bouwen, overal gebruiken) en **9 clusters**. De bronbestanden blijven ongewijzigd in deze
+map; een bestand gaat naar `werk/afgewerkt/` zodra zijn cluster gebouwd is.
+
+## De kaart
+```
+WISKUNDE L3–L6
+├─ BOUWSTENEN
+│  ├─ B1 Keuze: een gewone meerkeuzevraag a/b/c/d ................................ bijna elk bestand
+│  ├─ B2 Ordenlijst: getallen in volgorde zetten (pijltjes en muis) ............... ordenen, kommagetallen, negatief, hoeken
+│  ├─ B3 Vergelijken met ≤ en ≥ ................................................... getallenas, kommagetallen, negatief
+│  ├─ B4 Invultabel: een tabel met lege vakjes ..................................... verhoudingen, snelheid, geld
+│  ├─ B5 Rasterveld: vakjes aanklikken op een rooster (bouwt op het honderdveld) ... spiegelen, breuk × breuk, staafdiagram,
+│  │                                                                                  grondplan, figuurpatronen, omtrek
+│  ├─ B6 Weergaven: grafieken, Venn-diagram, figuren en lijnen op het rooster
+│  │     (alleen recht en 45°), een verticale schaal (thermometer, weegschaal) ..... grafieken, logica, figuren, temperatuur, massa
+│  ├─ B7 Woorden-invoer: een getal in woorden typen en nakijken ..................... getallen lezen en schrijven
+│  └─ B8 Het geheel zoeken (een vraagsoort) ......................................... breuken, procenten, korting
+├─ C1 Getallen ............................... plaatswaarde · getallen-lezen-schrijven · kommagetallen · negatieve-getallen
+│                                              · getallenas-ordenen · afronden-schatten · patronen · rekentaal
+├─ C2 Rekenen met inzicht ..................... bewerkingen-begrip · handig-rekenen · hoofdrekenen-plus-min
+│                                              · vermenigvuldigen-delen-uit-het-hoofd · tafels
+├─ C3 Schatten en controleren ................. schattend-rekenen · cijferen (controle, foutenjager) · deelbaarheid
+├─ C4 Breuken en procenten .................... breuken-begrip · bewerkingen-breuken · breuk-procent-kommagetal
+│                                              · procent-van-een-getal · breuken.md
+├─ C5 Meten ................................... lengte-oppervlakte-inhoud-volume · massa · temperatuur
+│                                              · omtrek-oppervlakte-volume · schaal
+├─ C6 Tijd, geld en snelheid .................. klok · tijdsduur-kalender · geld · snelheid
+├─ C7 Meetkunde (alles op het rooster) ........ vlakke-figuren · lijnen-evenwijdig-loodrecht · hoeken · spiegelen-symmetrie
+│                                              · ruimtefiguren · plaatsbepaling
+├─ C8 Data, kans en logica (nieuw domein) ..... tabellen-grafieken · gemiddelde-mediaan · kans · logica-verzamelingen
+└─ C9 Vraagstukken+ ........................... verhoudingen · vraagstukken (+ de vraagstukken uit massa, geld, procent)
+```
+
+## Niet op de computer (geschrapt, of alleen als beeld)
+- Echt meten met lat, weegschaal of maatbeker; meten en tekenen met geodriehoek en passer.
+- Figuren knippen en omleggen om een formule af te leiden; bouwen met echte blokjes; met echte dobbelstenen gooien
+  (de computer simuleert het: alleen als beeld, zonder punten).
+- Zelf een rekenverhaal vertellen, een definitie formuleren, "zeg waarom": wordt een keuzevraag.
+- De digitale rekenmachine leren gebruiken; kijklijnen in 3D; schuine lijnen en cirkels tekenen.
+- **L1–L2** ([getallen-tot-100](getallen-tot-100.md), [optellen-aftrekken-tot-100](optellen-aftrekken-tot-100.md) en
+  de L1–L2-stukken van de andere bestanden): na de demo, vanaf maart.
+
+## Menu's (voorstel; de vader beslist)
+Wiskunde krijgt **10 domeinen** (het maximum): Getallen · Hoofdrekenen · Cijferen · **Breuken** · **Procenten** ·
+Meten · Tijd, geld en snelheid · Meetkunde · **Data, kans en logica** · Vraagstukken. Breuken en procenten is vol
+(10 onderwerpen) en wordt twee domeinen. Elk domein blijft ≤ 10. Een onderwerp dat verhuist, houdt zijn kern-id
+(bewaarde gegevens); de menu-ids worden vóór het verhuizen nagekeken op "Verder". Het hoofdmenu verandert niet.
+
+## Per cluster: wat er komt en de vragen (met de aanbeveling)
+Antwoord per cluster met "akkoord" of met wat anders. Waar de kaart afwijkt van het bronbestand, staat **anders:**.
+
+### C1 Getallen
+Komt: nieuw **Vergelijken en ordenen** (natuurlijke getallen, kommagetallen, negatieve getallen, breuk/%/komma door
+elkaar; B2 + B3) · nieuw **Getallen lezen en schrijven** · nieuw **Patronen** · Plaatswaarde+, Getallenlijn+,
+Afronden+.
+| Vraag (bron) | Aanbeveling |
+|---|---|
+| Kommagetallen: eigen onderwerp? ([kommagetallen](kommagetallen.md)) | **anders:** tellen in tienden en splitsen als soorten in Getallenlijn en Plaatswaarde; vergelijken en ordenen in het nieuwe Vergelijken en ordenen |
+| Negatieve getallen: eigen onderwerp? ([negatieve-getallen](negatieve-getallen.md)) | soorten in de Getallenlijn; vergelijken en ordenen in Vergelijken en ordenen |
+| Ordenen: slepen of typen? ([getallenas-ordenen](getallenas-ordenen.md)) | beide in één codepad (B2: pijltjes of muis) |
+| Voor en na: hier of in Rekentaal? | hier, als soort in de Getallenlijn (Rekentaal wordt geen eigen domein) |
+| Woorden typen of kiezen? ([getallen-lezen-schrijven](getallen-lezen-schrijven.md)) | Makkelijk en Normaal kiezen, Moeilijk typen (B7) |
+| Eigen onderwerp of soort in Plaatswaarde? | eigen onderwerp |
+| Romeinse cijfers? | ja, alleen Moeilijk en Heel moeilijk |
+| Herstructureren als soort? ([plaatswaarde](plaatswaarde.md)) | ja |
+| L6 tot 10 miljard (11 cijfers)? | ja, met spaties per drie cijfers |
+| Aantal schatten met een beeld dat verdwijnt ([afronden-schatten](afronden-schatten.md)) | ja, een stippenveld dat na enkele seconden verdwijnt, antwoord met keuze |
+| Grootteorde: kennis van de wereld | een nagekeken lijst in `inhoud/` (Claude schrijft, de vader kijkt na) |
+| Patronen: waar in het menu? ([patronen](patronen.md)) | in Getallen |
+| Figuurpatronen met kleur | alleen vormen (■ □ ▲ ●), nooit alleen kleur |
+
+### C2 Rekenen met inzicht
+Komt: nieuw **Handig rekenen** · nieuw **Bewerkingen begrijpen** · leerlijnen bijgesteld (L3 tot 1 000, alle tafels
+in L3, TE × TE, delen met rest, kommagetallen tot op 1 d).
+| Vraag (bron) | Aanbeveling |
+|---|---|
+| Eén onderwerp Bewerkingen begrijpen? ([bewerkingen-begrip](bewerkingen-begrip.md)) | ja, in Hoofdrekenen |
+| Een verhaal verzinnen | keuze uit 3 verhalen (nagekeken lijst) |
+| Handig rekenen: eigen domein? ([handig-rekenen](handig-rekenen.md)) | **anders:** één nieuw onderwerp in Hoofdrekenen, de bestaande blijven |
+| × 0,5 enz. van m1 naar L5? | ja |
+| L3 terug naar tot 1 000? ([hoofdrekenen-plus-min](hoofdrekenen-plus-min.md)) | ja (een fout in de leerlijn) |
+| "Welke manier is handig?" na het antwoord | ja, als keuzevraag (B1) |
+| Alle tafels in L3? ([tafels](tafels.md)) | ja |
+| Een tafelkaart in het rapport | na de demo (bij de rapporten voor leerlingen) |
+| De rest bij hoofdrekenen ([vermenigvuldigen-delen](vermenigvuldigen-delen-uit-het-hoofd.md)) | hetzelfde restvak als bij de staartdeling |
+
+### C3 Schatten en controleren
+Komt: kale bewerkingen schatten (keuze), "genoeg geld?", **Foutenjager** in Cijferen (een uitgewerkte oefening met
+één fout), de rest met een kenmerk.
+| Vraag (bron) | Aanbeveling |
+|---|---|
+| Een rekenmachine in het programma? ([schattend-rekenen](schattend-rekenen.md)) | **anders:** nee (niet op de computer, zie hoger) |
+| Schatten hier of in Hoofdrekenen? | in Schatten en controleren (Vraagstukken), één plaats |
+| Kommagetallen bij × en : laten? ([cijferen](cijferen.md)) | laten, alleen vanaf Normaal |
+| "Waar zit de fout?" in Cijferen | ja, het nieuwe onderwerp Foutenjager |
+| 3 en 9 in L5 laten? ([deelbaarheid](deelbaarheid.md)) | laten |
+| Rest met het kenmerk | ja, vanaf L4 |
+| Negenproef: waar? | als tip bij de Foutenjager |
+
+### C4 Breuken en procenten
+Komt: onechte breuken, breuk als deling, breuken op de getallenlijn, het geheel zoeken (B8), paraat (60 s),
+groeipercentage in L6, procent als factor, breuk × breuk met het rasterveld (B5), breuken gestapeld zoals op papier
+([breuken.md](breuken.md), al gekozen 12/11).
+| Vraag (bron) | Aanbeveling |
+|---|---|
+| Eerst de keuzes van breuken.md? ([breuken-begrip](breuken-begrip.md)) | ja, gestapeld komt mee in deze versie |
+| Het geheel zoeken: nieuw onderwerp? | een soort in Herkennen, en in Procent van een getal |
+| Leerlijn naar Op.stap? ([bewerkingen-breuken](bewerkingen-breuken.md)) | ja (ongelijknamig L4, × L5, : L6) |
+| Rooster en strook | eerst de strook (breukbalk); breuk × breuk op het rasterveld |
+| Paraat als snelrekenen? ([breuk-procent-kommagetal](breuk-procent-kommagetal.md)) | ja, 60 s en 20 sommen |
+| Ordenen door elkaar | in Vergelijken en ordenen (C1) |
+| Groeipercentage naar L6? ([procent-van-een-getal](procent-van-een-getal.md)) | ja |
+| Relatief vergelijken: hier of bij Verhoudingen? | bij Verhoudingen (C9) |
+
+### C5 Meten
+Komt: nieuw **Meten in het echt** (referentiematen, eenheid en grootteorde kiezen) · nieuw **Aflezen**
+(thermometer, weegschaal, maatbeker; B6) · eenhedentabel+ (t, mg, ha a ca, l ↔ dm³, oppervlakte vanaf L4) ·
+Formules+ (ruit, regelmatige veelhoek, oppervlakte balk en kubus, cilinder) · Schaal vanaf L5.
+| Vraag (bron) | Aanbeveling |
+|---|---|
+| Oppervlakte vanaf L4? ([lengte-oppervlakte-inhoud-volume](lengte-oppervlakte-inhoud-volume.md)) | ja, m², dm², cm² |
+| Meten in het echt: nieuw onderwerp? | ja, met een nagekeken lijst |
+| Landmaten en inhoud ↔ volume | als soorten in de tabel |
+| t en mg ([massa](massa.md)) | t als stap vóór kg; mg na g |
+| Bruto, netto, tarra | een soort hier en een vraagstukstructuur |
+| Temperatuur: eigen onderwerp? ([temperatuur](temperatuur.md)) | **anders:** in het nieuwe Aflezen, samen met weegschaal en maatbeker |
+| Formules afleiden door te knippen ([omtrek-oppervlakte-volume](omtrek-oppervlakte-volume.md)) | **anders:** niet (niet op de computer); de formule in woorden als keuzevraag |
+| Oppervlakte en volume van ruimtefiguren: waar? | hier, in Formules |
+| Schaal vanaf L5, zoeken in L6? ([schaal](schaal.md)) | ja |
+
+### C6 Tijd, geld en snelheid
+Komt: Klok+ (tot op 1 minuut in L3, dagdelen, de ankerstap) · nieuw **Kalender** · Geld+ (een bedrag met zo weinig
+mogelijk stukken, winst en verlies) · Snelheid vanaf L5.
+| Vraag (bron) | Aanbeveling |
+|---|---|
+| Ankerstap (half drie → 2:30 → "10 voor") ([klok](klok.md), [rekentaal](rekentaal.md)) | ja, als tip en als soort |
+| Kalender als nieuw onderwerp? ([tijdsduur-kalender](tijdsduur-kalender.md)) | ja |
+| Eeuwen en jaartallen | hier, in Kalender |
+| De beurs als nieuw invoer-object? ([geld](geld.md)) | **anders:** de invultabel (B4): per munt of biljet hoeveel stuks |
+| Winst, verlies, korting: waar? | hier; Korting en btw blijft bij Procenten |
+| Snelheid ook in L5? ([snelheid](snelheid.md)) | ja, met ronde tijden |
+
+### C7 Meetkunde
+Komt: nieuw **Lijnen en figuren** (vlakke figuren, eigenschappen, wie ben ik, ∥ en ⊥, soorten hoeken) · nieuw
+**Spiegelen** (B5) · nieuw **Ruimtefiguren** (benoemen, ribben en zijvlakken, aanzicht en grondplan, ontvouwing
+van een kubus) · Schatkaart+ (assenstelsel vanaf L5, een route).
+| Vraag (bron) | Aanbeveling |
+|---|---|
+| Figuren tekenen ([vlakke-figuren](vlakke-figuren.md)) | alleen op het rooster (rechte zijden, 45°); geen tkinter voor de demo |
+| Tekenen vanuit eigenschappen | vervangen door "kies de figuur die past" |
+| Schuine lijnen ([lijnen-evenwijdig-loodrecht](lijnen-evenwijdig-loodrecht.md)) | alleen horizontaal, verticaal, 45° |
+| Lijnen: eigen onderwerp? | samen met figuren: Lijnen en figuren |
+| De geodriehoek ([hoeken](hoeken.md)) | **anders:** niet (niet op de computer); hoeken vergelijken, ordenen en samenstellen wel |
+| Rooster voor spiegelen ([spiegelen-symmetrie](spiegelen-symmetrie.md)) | **anders:** het rasterveld (B5, op het honderdveld), niet `rooster.py` |
+| Draaien | alleen herkennen, niet tekenen |
+| 3D tonen ([ruimtefiguren](ruimtefiguren.md)) | grondplannen met getallen en aanzichten op het rooster |
+| Ontvouwingen | rasters van vierkantjes (kubus, balk) |
+| Assenstelsel naar L5? ([plaatsbepaling](plaatsbepaling.md)) | ja |
+| Kijklijnen en routes | routes ja; kijklijnen niet (3D) |
+
+### C8 Data, kans en logica (nieuw domein)
+Komt: nieuw **Tabellen en grafieken** (aflezen; een staafdiagram maken met B5) · nieuw **Gemiddelde en mediaan** ·
+nieuw **Kans** · nieuw **Sorteren en logica** (Venn als beeld, antwoord met keuze).
+| Vraag (bron) | Aanbeveling |
+|---|---|
+| Een nieuw domein? ([tabellen-grafieken](tabellen-grafieken.md)) | ja: **Data, kans en logica** (10de domein) |
+| De gegevens | de machine maakt de getallen, een nagekeken lijst de onderwerpen (vervoer, weer, sport) |
+| Eerlijk verdelen met blokjes ([gemiddelde-mediaan](gemiddelde-mediaan.md)) | als tip (een beeld), de oefening is het getal |
+| Een gesimuleerd experiment ([kans](kans.md)) | ja, als beeld zonder punten |
+| Logica: Meetkunde of Getallen? ([logica-verzamelingen](logica-verzamelingen.md)) | **anders:** in Data, kans en logica (sorteren = gegevens ordenen) |
+
+### C9 Vraagstukken+
+Komt: nieuw **Verhoudingen** (verhoudingstabel met B4, regel van drie, omgekeerd evenredig, relatief vergelijken) ·
+nieuwe structuren (ongelijke verdeling, mengsels, intrest, dichtheid, groeipercentage, bruto/netto/tarra, winst en
+verlies, gemiddelde) · overbodige gegevens en misleidende signaalwoorden.
+| Vraag (bron) | Aanbeveling |
+|---|---|
+| Verhoudingen: waar? ([verhoudingen](verhoudingen.md)) | in Vraagstukken |
+| De verhoudingstabel als invoer | de nieuwe invultabel (B4); `tabel.py` is alleen voor de eenhedentabel |
+| Nieuwe structuren ([vraagstukken](vraagstukken.md)) | ja, eerst de structuren die uit de andere bestanden komen |
+| Een heuristiek kiezen in "plannen" | alleen een tip ("Een tekening helpt hier") |
+
+## Planning (9 weken; elke versie: eigen branch, PR naar `main`, het gewone bewijs)
+| Week | Wat | Versie |
+|---|---|---|
+| 9–13 dec | deze kaart, `werk/` per vak, koers en plan herschreven; de antwoorden van de vader | docs |
+| 14–20 dec | B1 Keuze, B3 ≤ ≥, B2 Ordenlijst; de menu-indeling | 0.46.0 |
+| 21 dec–3 jan | C1 Getallen + de leerlijnen van C2 | 0.47.0 |
+| 4–10 jan | C2 Handig rekenen, Bewerkingen begrijpen; C3 | 0.48.0 |
+| 11–17 jan | B4 Invultabel, B8; C4; C9 Verhoudingen | 0.49.0 |
+| 18–24 jan | C5 (met de verticale schaal) + C6 | 0.50.0 |
+| 25–31 jan | B5 Rasterveld + B6 weergaven; C7 + C8; C9 structuren | 0.51.0 |
+| 1–10 feb | **bevroren**: alleen fouten; volledige test, demo-gegevens, generale repetitie op de laptop van de vader | 0.52.x |
+| ma 15 feb | de demo | |
+
+**Snijlijn** als het krap wordt (in deze volgorde schrappen, nooit de stabiliteit): Ruimtefiguren, een staafdiagram
+maken, Spiegelen (draaien en verschuiven), de kans-simulatie, getallen in woorden typen (kiezen blijft). Elke week
+een tussenstand: op schema, of welke regel van de snijlijn sneuvelt.
