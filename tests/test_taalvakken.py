@@ -10,6 +10,7 @@ from leeravontuur.kern.taal import werkwoorden as W
 from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal.curriculum.taal import WERKWOORDSPELLING, ZINSONTLEDING
 
+from hulp import laatste
 from test_oefenscherm import zoals_vroeger
 from test_schermen import ESC, F1, OK, Basis, naar
 from test_taal_scherm import EMMA, GROOT, GROOT_JUIST, JUF, OMA, OMA_JUIST, ONDERWERP, vaste_zin
@@ -25,9 +26,6 @@ class TestZinsdelenInVakken(Basis):
     def speel_zin(self, haakjes, toetsen, niveau=OK, **opties):
         with vaste_zin(haakjes):
             return self.speel([*naar(ONDERWERP, "Enter", niveau=niveau), *toetsen, *[ESC] * 6], **opties)
-
-    def laatste(self, scherm, tekst):
-        return next(b for b in reversed(scherm.beelden) if tekst in b)
 
     def test_keuze(self):
         self.assertIn(ZINSONTLEDING, {d.label for v in CU.VAKKEN for d in v.domeinen if d.onderwerpen})
@@ -54,40 +52,40 @@ class TestZinsdelenInVakken(Basis):
                       "F1 = tip 1 van 2, daarna de leerstof.", "▸ DE PERSOONSVORM (pv)", "┤ Maatje ├",
                       "Morgen  geeft  oma"):
             self.assertIn(tekst, begin)
-        beeld = self.laatste(scherm, "Stap 2 van 4")
+        beeld = laatste(scherm, "Stap 2 van 4")
         for tekst in ("✔ 1  pv", "geeft", "▸ 2  o", "✔ pv: geeft.", "▸ HET ONDERWERP (o)"):
             self.assertIn(tekst, beeld)
 
     def test_tab_in_de_rand_klikbaar(self):
         scherm, _ = self.speel_zin(OMA, [("klik_op", 9)])
-        beeld = self.laatste(scherm, "Kleur de zinsdelen.")
+        beeld = laatste(scherm, "Kleur de zinsdelen.")
         for tekst in ("┤ Tab stappen ├", "vrij kleuren", "P  pv", "M  mv"):
             self.assertIn(tekst, beeld)
 
     def test_tips_in_het_vak_tip_dan_de_spiekbrief(self):
         scherm, _ = self.speel_zin(OMA, [F1, F1, F1])
-        self.assertIn("Maak er een vraag van", self.laatste(scherm, "┤ Tip 1 van 2 ├"))
-        tip2 = self.laatste(scherm, "┤ Tip 2 van 2 ├")
+        self.assertIn("Maak er een vraag van", laatste(scherm, "┤ Tip 1 van 2 ├"))
+        tip2 = laatste(scherm, "┤ Tip 2 van 2 ├")
         self.assertIn("┤ F1 leerstof ├", tip2)
         self.assertIn("Nog eens F1: de", " ".join(tip2.split()))
         self.assertTrue(self.ergens(scherm, "› Leerstof"))  # F1 na de laatste tip: de hele spiekbrief
 
     def test_na_het_nakijken_de_ontleding_en_de_uitleg(self):
         scherm, _ = self.speel_zin(OMA, [OK, OK, *OMA_JUIST[2:]])
-        beeld = self.laatste(scherm, "Zo ontleed je deze zin:")
+        beeld = laatste(scherm, "Zo ontleed je deze zin:")
         for tekst in ("✘ Niet juist.", "╭─┤ Wat ging er mis? ├", "Niet gevonden: pv.", "✘ 1  pv", "✔ 2  o",
                       "[Enter] volgende vraag"):
             self.assertIn(tekst, beeld)
         self.assertNotIn("Het juiste antwoord is", beeld)  # de ontleding staat er in kleur
         scherm, _ = self.speel_zin(OMA, OMA_JUIST)
-        beeld = self.laatste(scherm, "Zo ontleed je deze zin:")
+        beeld = laatste(scherm, "Zo ontleed je deze zin:")
         self.assertIn("╭─┤ Goed! ├", beeld)
         self.assertIn("Elk zinsdeel juist, meteen!", beeld)
 
     def test_makkelijk_eerst_verdelen(self):
         scherm, _ = self.speel_zin(JUF, [R, SP, R, SP, OK], niveau="1")
         self.assertIn("▸ 1  verdelen", next(b for b in scherm.beelden if "Verdeel de zin" in b))
-        beeld = self.laatste(scherm, "Stap 2 van 3")
+        beeld = laatste(scherm, "Stap 2 van 3")
         self.assertIn("✔ 1  verdelen", beeld)
         self.assertIn("✔ Zo is de zin goed verdeeld.", beeld)
 
@@ -106,7 +104,7 @@ class TestZinsdelenInVakken(Basis):
         from leeravontuur.kern import reeks
         with mock.patch.object(reeks.Hulp, "ALLES", reeks.Hulp.EXAMEN):
             scherm, app = self.speel_zin(OMA, [OK, *OMA_JUIST[2:]])
-        beeld = self.laatste(scherm, "Je antwoord is bewaard.")
+        beeld = laatste(scherm, "Je antwoord is bewaard.")
         beeld = "\n".join(beeld.splitlines()[2:])  # de kop (de reeks) hoort niet bij de zin
         for tekst in ("✔", "✘", "Zo ontleed", "Wat ging er mis?", "[F1]", "┤ Leerstof ├"):
             self.assertNotIn(tekst, beeld)
@@ -117,7 +115,7 @@ class TestZinsdelenInVakken(Basis):
         lang = ("[bwb Na de lange vakantie aan de zee] [pv brachten] [o de vrolijke kinderen van de klas] "
                 "[mv hun juf] [lv een grote doos met schelpen]")
         scherm, _ = self.speel_zin(lang + ".", [*[R] * 7, OK])
-        beeld = self.laatste(scherm, "Stap 2 van")
+        beeld = laatste(scherm, "Stap 2 van")
         rijen = beeld.splitlines()
         self.assertTrue(all(len(r) <= 80 for r in rijen))
         tekst = " ".join(" ".join(r.strip("│ ").split()) for r in rijen)
@@ -162,9 +160,6 @@ class TestWerkwoordInVakken(Basis):
     def speel_zin(self, z, toetsen, niveau=OK, **opties):
         return TW.TestHetScherm.speel_zin(self, z, [*toetsen, *[ESC] * 6], niveau=niveau, **opties)
 
-    def laatste(self, scherm, tekst):
-        return next(b for b in reversed(scherm.beelden) if tekst in b)
-
     def test_keuze(self):
         self.assertIn(WERKWOORDSPELLING, {d.label for v in CU.VAKKEN for d in v.domeinen if d.onderwerpen})
 
@@ -201,7 +196,7 @@ class TestWerkwoordInVakken(Basis):
                       "1  één", "▸ 1  één of meer", "  4  vorm", "┤ Tab meteen typen ├", "'t  k o f s c h i p",
                       "F1 = tip 1 van", "┤ Maatje ├"):
             self.assertIn(tekst, begin)
-        beeld = self.laatste(scherm, "Stap 3 van 4")
+        beeld = laatste(scherm, "Stap 3 van 4")
         for tekst in ("✔ 1  één of meer", "✔ 2  stam", "fiets", "▸ 3  't kofschip", "Zonder -en: ‘fiets’.",
                       "1  ja: -te of -ten", "▸ 'T KOFSCHIP"):
             self.assertIn(tekst, beeld)
@@ -212,7 +207,7 @@ class TestWerkwoordInVakken(Basis):
         zoek = next(b for b in scherm.beelden if "Stap 1 van 3" in b)
         self.assertIn("Nu:    Daarna  fietst  Noor", zoek)
         self.assertIn("▀▀▀▀", zoek)
-        beeld = self.laatste(scherm, "Stap 3 van 3")
+        beeld = laatste(scherm, "Stap 3 van 3")
         self.assertIn("Toen:  Daarna", beeld)
         for tekst in ("✔ 1  pv", "fietst", "✔ 2  zwak/sterk", "▸ 3  vorm"):
             self.assertIn(tekst, beeld)
@@ -220,7 +215,7 @@ class TestWerkwoordInVakken(Basis):
 
     def test_tab_in_de_rand_klikbaar_en_meteen_typen_zonder_stappen(self):
         scherm, _ = self.speel_zin(FIETS, [("klik_op", 9)])
-        beeld = self.laatste(scherm, "Typ de juiste vorm van ‘fietsen’.")
+        beeld = laatste(scherm, "Typ de juiste vorm van ‘fietsen’.")
         self.assertIn("┤ Tab stappen ├", beeld)
         self.assertNotIn("╭─┤ Stappen ├", beeld)  # meteen typen: het maatje krijgt de hele kolom
         self.assertNotIn("k o f s c h i p", beeld)
@@ -231,14 +226,14 @@ class TestWerkwoordInVakken(Basis):
 
     def test_na_een_fout_jij_schreef_de_zin_en_de_uitleg(self):
         scherm, _ = self.speel_zin(FIETS, ["1", *"fiets", OK, "j", *"fietsde", OK, OK])
-        beeld = self.laatste(scherm, "Wat ging er mis? ├")
+        beeld = laatste(scherm, "Wat ging er mis? ├")
         for tekst in ("✘ Niet juist.", "Jij schreef: ‘fietsde’", "De zin met de juiste vorm:",
                       "Gisteren fietste Noor in het park.", "╭─┤ Wat ging er mis? ├", "Zo vind je de vorm:",
                       "✘ 4  vorm", "fietste", "[Enter] volgende vraag"):
             self.assertIn(tekst, beeld)
         self.assertNotIn("Het juiste antwoord is", beeld)
         scherm, _ = self.speel_zin(FIETS, FIETS_JUIST)
-        beeld = self.laatste(scherm, "De zin met de juiste vorm:")
+        beeld = laatste(scherm, "De zin met de juiste vorm:")
         self.assertIn("Meteen juist!", beeld)
         self.assertIn("✔ 4  vorm", beeld)
         self.assertNotIn("Jij schreef", beeld)
@@ -247,7 +242,7 @@ class TestWerkwoordInVakken(Basis):
         from leeravontuur.kern import reeks
         with mock.patch.object(reeks.Hulp, "ALLES", reeks.Hulp.EXAMEN):
             scherm, app = self.speel_zin(FIETS, ["1", *"fiets", OK, "j", *"fietsde", OK])
-        beeld = self.laatste(scherm, "Je antwoord is bewaard.")
+        beeld = laatste(scherm, "Je antwoord is bewaard.")
         beeld = "\n".join(beeld.splitlines()[2:])  # de kop (de reeks) hoort niet bij de vraag
         for tekst in ("✔", "✘", "fietste", "De zin met", "Wat ging er mis?", "[F1]", "┤ Leerstof ├"):
             self.assertNotIn(tekst, beeld)
@@ -258,7 +253,7 @@ class TestWerkwoordInVakken(Basis):
         lang = W.WwZin("Gisteren na school", "Noor met haar fiets in het park.", "fietsen", "vt", "hij", "Noor",
                        "fietste", "inversie")  # 65 tekens (W.BREED = 66): breder dan Vraag op 80×24
         scherm, _ = self.speel_zin(lang, ["1", *"fiets", OK, "j", *"fiets"])
-        beeld = self.laatste(scherm, "Stap 4 van 4")
+        beeld = laatste(scherm, "Stap 4 van 4")
         rijen = beeld.splitlines()
         self.assertTrue(all(len(r) <= 80 for r in rijen))
         self.assertTrue(all(r[59] in "│╮╯" for r in rijen[2:12]), beeld)  # niets over de rand van Vraag

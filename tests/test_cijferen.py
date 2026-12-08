@@ -15,10 +15,12 @@ from leeravontuur.terminal.rooster import MAATJE_ONDER, MAATJE_X, RoosterInvoer,
 from leeravontuur.terminal.scherm import BACKSPACE, Scherm
 
 try:
-    from .test_schermen import ESC, F1, OK, Basis, naar_spiekbrief, staat_in
+    from .hulp import staat_in
+    from .test_schermen import ESC, F1, OK, Basis, naar_spiekbrief
     from .test_schermen import naar as naar_onderwerp
 except ImportError:
-    from test_schermen import ESC, F1, OK, Basis, naar_spiekbrief, staat_in
+    from hulp import staat_in
+    from test_schermen import ESC, F1, OK, Basis, naar_spiekbrief
     from test_schermen import naar as naar_onderwerp
 
 D = Decimal

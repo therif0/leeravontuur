@@ -19,6 +19,7 @@ from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal.nepscherm import NepKlokvenster
 from leeravontuur.terminal.oefenaar import Oefenaar
 
+from hulp import vraagbeeld
 from test_getallen import aanduid_vraag
 from test_schermen import ESC, F1, OK, Basis, naar
 
@@ -133,10 +134,6 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "╭─┤ Vraag 1 van 10 ├"))
         self.assertFalse(Instellingen(nieuwe_schermen=False).gecontroleerd().nieuwe_schermen)  # blijft wel bewaard
 
-
-
-def vraagbeeld(scherm, tekst="┤ Vraag 1 van 10 ├"):
-    return next(b for b in scherm.beelden if tekst in b)
 
 
 HINT_TE_KRAP = {  # (onderwerp, leerjaar): waar de hint op 80×24 echt niet past, en waarom dat mag

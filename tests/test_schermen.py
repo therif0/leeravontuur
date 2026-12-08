@@ -12,6 +12,10 @@ from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal.app import App
 from leeravontuur.terminal.nepscherm import NepKlokvenster, NepScherm, ToetsenOp
 from leeravontuur.terminal.scherm import Scherm
+try:
+    from .hulp import plek, staat_in
+except ImportError:  # ook zo te starten: python -m unittest discover -s tests
+    from hulp import plek, staat_in
 
 ESC = "\x1b"
 OK = "\n"
@@ -53,40 +57,6 @@ def na_het_kader(scherm):
     """Het eerste beeld na het (laatste) kader "Wil je stoppen?" (#33)."""
     i = max(i for i, b in enumerate(scherm.beelden) if "Wil je stoppen" in b)
     return next(b for b in scherm.beelden[i + 1:] if "Wil je stoppen" not in b)
-
-
-RAND = "│╭╮╰╯"
-
-
-def leestekst(beeld):
-    """De tekst van een beeld zoals je hem leest: per vak (de stukken tussen de randen, rij na rij aan elkaar) en ook
-    het hele beeld, telkens met de witruimte samengevoegd. Zo vindt een test een zin ook als een vak hem over twee
-    rijen breekt of de sommen ruimer zet ("47  +  99  =")."""
-    kolommen = {}
-    for regel in beeld.splitlines():
-        stukken = [regel]
-        for teken in RAND:
-            stukken = [d for st in stukken for d in st.split(teken)]
-        for i, stuk in enumerate(stukken):
-            kolommen.setdefault(i, []).append(stuk.strip("─┤├ "))
-    return [" ".join(" ".join(k).split()) for k in kolommen.values()] + [" ".join(beeld.split())]
-
-
-def staat_in(beeld, tekst):
-    """tekst staat letterlijk in het beeld, of zoals je hem leest (leestekst)."""
-    if tekst in beeld:
-        return True
-    zoek = " ".join(tekst.split())
-    return any(zoek in t for t in leestekst(beeld))
-
-
-def plek(scherm, tekst):
-    """(rij, kolom) van tekst in het laatste beeld waarin hij staat (ook als het scherm daarna nog veranderde)."""
-    for beeld in reversed(scherm.beelden):
-        for y, regel in enumerate(beeld.splitlines()):
-            if tekst in regel:
-                return y, regel.index(tekst)
-    raise AssertionError(f"{tekst!r} niet op het scherm")
 
 
 def naar_spiekbrief(domein, nr=1):

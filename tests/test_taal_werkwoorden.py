@@ -13,9 +13,11 @@ from leeravontuur.kern.taal import werkwoorden as W
 from leeravontuur.terminal import werkwoord as WS
 from leeravontuur.terminal.nepscherm import HangtFout
 try:
-    from .test_schermen import ESC, F1, OK, Basis, naar, staat_in
+    from .hulp import staat_in
+    from .test_schermen import ESC, F1, OK, Basis, naar
 except ImportError:  # ook zo te starten: python -m unittest discover -s tests
-    from test_schermen import ESC, F1, OK, Basis, naar, staat_in
+    from hulp import staat_in
+    from test_schermen import ESC, F1, OK, Basis, naar
 
 OPDRACHT_BREED = 56  # de opdracht past naast het maatje (vroeger een constante in de terminal)
 
