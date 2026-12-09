@@ -126,6 +126,8 @@ class MatenOefenaar(Oefenaar):
 
     @staticmethod
     def fout_regels(i, r):
+        if "omzetting" not in r["v"].data:  # een vraag van Meten in het echt (Maten gemengd): de gewone regels
+            return Oefenaar.fout_regels(i, r)
         om = E.omzetting(r["v"])
         regels = [(f"Vraag {i + 1}:  {fmt(om.getal)} {om.van} = ? {om.naar}", "bold")]
         if r["goed"]:

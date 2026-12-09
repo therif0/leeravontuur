@@ -176,6 +176,16 @@ class TestMatenGemengd(unittest.TestCase):
     def test_niet_in_het_3de_zonder_leerlijn(self):
         self.assertTrue(ECHT.aangeboden("3"))
 
+    def test_resultaat_met_een_vraag_in_het_echt(self):
+        """Het resultaat van Maten gemengd (en Fouten opnieuw) toont een vraag in het echt zonder te crashen."""
+        from leeravontuur.terminal.schermen.eenheden import MatenOefenaar
+        m = MatenMetEcht(rng=random.Random(5))
+        for soort in ECHT.parameters("5")["soorten"]:
+            v = ECHT.maak("5", rng=random.Random(5), data={"soort": soort})
+            regels = MatenOefenaar.fout_regels(0, {"o": m, "v": v, "antw": "a" if v.invoer == "meerkeuze" else "1",
+                                                   "goed": False})
+            self.assertIn("Vraag 1", regels[0][0])
+
     def test_spiekbrief_maten_en_echt(self):
         teksten = [r[0] for r in MatenMetEcht().spiekbrief()]
         self.assertIn("METEN IN HET ECHT", teksten)
