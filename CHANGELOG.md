@@ -2,6 +2,22 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.56.0 — Spelling: meervoud, verkleinwoord, open en gesloten lettergreep
+- **Taal › Spelling** is geen grijs menu meer. Drie onderwerpen: **Meervoud** (-en, -s, 's, -eren, f wordt v, s
+  wordt z, -ën met een trema, uitzonderingen zoals stad → steden), **Verkleinwoord** (-je, -tje, -pje, -etje, -kje,
+  -ootje, uitzonderingen zoals schip → scheepje) en **Open en gesloten lettergreep** (bomen of bommen? manen of
+  mannen? piano, menu).
+- Elk woord komt uit een woordenlijst met de regel en het leerjaar erbij (249 woorden). Op Makkelijk de regels van
+  het 4de, op Normaal ook die van het 5de, op Moeilijk alles.
+- Vier soorten vragen: het woord typen ("het boek → de …"; een apostrof typ je gewoon: auto's), de letters in het gat
+  ("één boom → twee b_men (o of oo?)"), kiezen welke schrijfwijze juist is (een woord met een trema, zoals knieën,
+  kies je altijd) en de **foutenjager**: een zin met één fout geschreven woord. Wijs het aan (met de pijltjes of een
+  klik) en typ het juist.
+- Open en gesloten lettergreep: op Makkelijk en Normaal eerst een stap: hoe splits je het woord, hoor je een lange of
+  een korte klank (bo-men of bom-men)? Met Tab (en altijd op Moeilijk) typ je meteen.
+- Het programma ziet de klassieke fouten (autos, briefen, maanen, tafelen, baltje, autotje, boomtje, balen voor
+  ballen) en zegt welke regel je vergat, zonder het woord te verklappen. Een fout woord komt terug in Herhalen.
+
 ## 0.55.0 — Woordsoorten aanduiden en Alle tijden
 - **Taal › Woordsoorten** is geen grijs menu meer: **Woordsoorten aanduiden**. Elk woord van een zin krijgt zijn
   woordsoort, met een eigen kleur per woordsoort. Op Makkelijk en Normaal stap voor stap: eerst alle zelfstandige

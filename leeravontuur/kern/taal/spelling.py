@@ -86,8 +86,11 @@ def _meervoud_fouten(w):
     stam_en = {"s": "mv_s_en", "apostrof": "mv_apostrof", "f_v": "mv_f_v", "s_z": "mv_s_z", "open": "mv_open",
                "verdubbel": "mv_verdubbel", "eren": "mv_eren", "ie_ee": "mv_trema", "afwijkend": "mv_afwijkend"}
     zet(woord + "en", stam_en.get(regel, "sp_ander"))
-    zet(woord + "s", {"apostrof": "mv_apostrof", "eren": "mv_eren", "ie_ee": "mv_trema",
-                      "afwijkend": "mv_afwijkend"}.get(regel, "mv_en_s"))
+    if regel == "en" and woord.endswith("s"):          # geen "fietss", wel "fietzen" (s → z te veel)
+        zet(woord[:-1] + "zen", "sp_ander")
+    if not (regel == "en" and woord.endswith("s")):
+        zet(woord + "s", {"apostrof": "mv_apostrof", "eren": "mv_eren", "ie_ee": "mv_trema",
+                          "afwijkend": "mv_afwijkend"}.get(regel, "mv_en_s"))
     if _klinker(woord[-1]):
         zet(woord + "'s", "mv_apostrof_e" if woord.endswith("e") else "sp_ander")
     if regel in ("en", "verdubbel", "open", "f_v", "s_z", "afwijkend") and verdubbel(woord):
@@ -96,8 +99,13 @@ def _meervoud_fouten(w):
         zet(_fz(woord) + "en", "mv_open")      # roozen, neeven: de lange klank met twee letters
     if regel == "ie_ee":
         zet(woord + "n", "mv_trema")           # knien
-    # de typische fout vooraan (die komt in de foutenjager): autos, tante's
-    typisch = woord + "s" if regel == "apostrof" else woord + "'s" if regel == "s" and woord.endswith("e") else None
+    if regel == "eren" and verdubbel(woord):
+        zet(verdubbel(woord) + "en", "mv_eren")  # lammen
+    # de typische fout vooraan (die komt in de foutenjager): autos, tante's, lammen, gatten
+    typisch = {"apostrof": woord + "s", "eren": (verdubbel(woord) or "") + "en",
+               "afwijkend": (verdubbel(woord) or "") + "en"}.get(regel)
+    if regel == "s" and woord.endswith("e"):
+        typisch = woord + "'s"
     uit.sort(key=lambda vc: vc[0] != typisch)
     return uit
 
@@ -357,7 +365,8 @@ def zin_met_fout(soort, w):
     """(de Zin met het fout geschreven woord, de plaats van dat woord, de foute vorm) of None (geen zin)."""
     if not w.get("zin"):
         return None
-    fouten = [(v, c) for v, c in foute_vormen(soort, w) if c in DENKFOUT_TEKST and not met_teken(v)]
+    fouten = [(v, c) for v, c in foute_vormen(soort, w) if not met_teken(v)]
+    fouten.sort(key=lambda vc: vc[1] not in DENKFOUT_TEKST)   # een fout met een eigen regel eerst
     if not fouten:
         return None
     fout = fouten[0][0]

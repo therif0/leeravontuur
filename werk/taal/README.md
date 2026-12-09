@@ -1,13 +1,14 @@
 # Taal: de kaart (L3–L6, tot de demo)
 
-**Status:** in aanbouw (T1 in `main` 9/12/2026; T2 in aanbouw op `t2-spelling`). De vader koos op 9/12 alle aanbevelingen hieronder en schoof de demo
+**Status:** in aanbouw (T1 in `main` 9/12/2026; T2 klaar op `t2-spelling`, wacht op de vader). De vader koos op 9/12 alle aanbevelingen hieronder en schoof de demo
 6 maanden op: Taal wordt nu helemaal gebouwd vóór de demo, op ons eigen tempo. Deze kaart legt de 24 bronbestanden in
 deze map en het plan [docs/taal.md](../../docs/taal.md) samen, zoals [werk/wiskunde/README.md](../wiskunde/README.md)
 dat deed voor Wiskunde. **Er wordt gebouwd zodra de vader "actie" zegt**, versie per versie (zie Fasen).
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** zie de regel met ▶ in **Fasen** hieronder (versie, branch, wat af is, wat nog moet).
-- **Wacht op de vader:** niets (T2 kreeg "actie" op 9/12); daarna de lijsten van T2 nakijken in de PR.
+- **Wacht op de vader:** de lijsten van T2 nakijken in de PR (de woorden per regel en leerjaar, de zinnen, de
+  denkfoutteksten, de menuteksten), dan samenvoegen; T3 pas na "actie".
 - **T2 in 3 commits:** (1) de woordenlijsten `leeravontuur/inhoud/taal/spelling/*.json` + `kern/taal/spelling.py` (de
   foutmakers per regel, 3 onderwerpen, groepje `mv/woord`) + 3 leerlijnen + kern-tests; (2) invoer `spelling` (gewoon
   vak, met apostrof) en `SpellingInvoer` (`terminal/spellingstappen.py`: foutenjager en splitsen, Tab = meteen
@@ -76,7 +77,7 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
   (`taal.werkwoordspelling.alle_tijden`, het 6de onderwerp, vraag 9): welke tijd is het (ott, ovt, vtt, vvt; keuze),
   zet in de tijd, hebben of zijn (denkfout `ww_hulpww`), de gebiedende wijs; de werkwoordenlijst (144) krijgt per
   werkwoord het hulpwerkwoord (Claude vult in, de vader kijkt na in de PR).
-- [ ] ▶ **T2 · 0.56.0 · `t2-spelling`** (actie 9/12, in aanbouw): TC2 Spelling (1): de woordenlijst met een regel per woord (TB4, `inhoud/taal/spelling/…`, met
+- [ ] ▶ **T2 · 0.56.0 · `t2-spelling`** (actie 9/12; gebouwd in 3 commits, PR open, wacht op de vader): TC2 Spelling (1): de woordenlijst met een regel per woord (TB4, `inhoud/taal/spelling/…`, met
   het leerjaar) en de herhaalbak per woord (vraag 5); het gatenwoord (TB2), de foutenjager in een zin (TB1) en "welke
   schrijfwijze is juist?" (vraag 4). Onderwerpen: Meervoud, Verkleinwoord, Open en gesloten lettergreep (splitsen als
   stap op Makkelijk en Normaal, vraag 6).
@@ -131,3 +132,20 @@ vader kijkt ze na in de PR (vraag 3). Wat er al is, blijft werken; geen migratie
   (25 werkwoorden waar een bevel vreemd is: zijn, weten, verliezen, vallen …). Hebben of zijn: de helft van de
   vragen met een zijn-werkwoord. Heel moeilijk heeft geen gebiedende wijs (te makkelijk); Makkelijk heeft geen vvt.
 - Het antwoordvak van Alle tijden is 24 tekens breed (nieuwe invoer `tekst`; "hadden gesprongen").
+
+**T2 · 0.56.0**
+- De lijsten: meervoud 111, verkleinwoord 78, lettergreep 60 woorden. Leerjaar 2 = al gekend uit het 2de (komt
+  vanaf Makkelijk). De leerlijn filtert alleen op `max_leerjaar` (geen aparte lijst `regels`): de regel staat per
+  woord en het leerjaar beslist.
+- De foutenjager staat vanaf het 4de (2 op 10 vragen in het 4de en 5de, 3 in het 6de, 4 in m1), niet in het 3de.
+  De foutenjager kiest de typische fout (autos, tante's, baltje, autotje), niet een rare vorm.
+- Bij de lettergreep staat de vraag altijd mee ("één pot → twee po_en"): *poten* en *potten*, *bomen* en *bommen*
+  zijn allebei een woord. Bij het gat telt ook het hele woord als juist.
+- Een vrije klinker (piano, menu) heeft geen splitsstap: daar is niets te splitsen tussen lang en kort.
+- Een fout in een stap (het foute woord, het splitsen) telt zoals bij de werkwoordmachine: juist met een tweede
+  kans (`eerste_fout` in het antwoord), de vraag komt in de herhaalbak.
+- De denkfoutteksten bij een eerste fout noemen de regel, nooit het woord; de uitleg erna wel. Een test bewaakt dat.
+- De spiekbrief toont alle regels van het onderwerp (niet gefilterd per leerjaar): kort genoeg, en een kind van het
+  5de mag de uitzonderingen al zien.
+- Het groepje van de herhaalbak heeft het onderwerp ervoor (`mv/stad`, `vk/stad`): zo tellen ze apart. Geen migratie.
+- Het gewone antwoordvak neemt een apostrof alleen bij Spelling (`EXTRA_TEKENS`); de andere vakken veranderen niet.

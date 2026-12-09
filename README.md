@@ -163,6 +163,11 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
 - **Taal › Woordsoorten** (0.55): **Woordsoorten aanduiden**: elk woord van een zin zijn woordsoort, met een kleur
   per woordsoort. Stap voor stap (zn, lidw, bn, ww, dan de rest) op Makkelijk en Normaal, of vrij kleuren met een
   cijfer (Tab; altijd op Moeilijk). Het programma ziet bn ↔ bijw, telw ↔ lidw (*een*) en vz ↔ bijw (*op*).
+- **Taal › Spelling** (0.56): **Meervoud**, **Verkleinwoord** en **Open en gesloten lettergreep**, uit een
+  woordenlijst met per woord de regel en het leerjaar. Het woord typen, de letters in het gat, kiezen welke
+  schrijfwijze juist is (een trema kies je altijd), of de foutenjager (een fout woord in een zin aanwijzen en juist
+  typen). Bij de lettergreep op Makkelijk en Normaal eerst splitsen: lange of korte klank? Een fout woord komt terug
+  in Herhalen.
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er
