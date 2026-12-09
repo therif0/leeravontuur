@@ -256,6 +256,26 @@ class Figuren(Onderwerp):
                      "Een grondplan: het getal = zoveel blokjes op elkaar. Hoeveel blokjes hoog is elke kolom, van "
                      "voren gezien?", invul_tekst(str(h) for h in hoog), invoer="invultabel", model=tabel, data=d)
 
+    def _aanzicht_rechts(self, p, rng):
+        """W8 (0.53): hetzelfde grondplan, maar van rechts gezien: hoe hoog is elke rij? Het kind vult de lege kolom
+        rechts van het grondplan in (rij per rij, van boven naar onder)."""
+        rijen, kolommen = rng.choice([(2, 3), (3, 3), (3, 2), (2, 4)])
+        while True:
+            getallen = [[rng.randint(0, p["hoogste"]) for _ in range(kolommen)] for _ in range(rijen)]
+            hoog = [max(rij) for rij in getallen]
+            som = [sum(rij) for rij in getallen]
+            rechts = [rij[-1] for rij in getallen]
+            if min(hoog) > 0 and som != hoog and rechts != hoog:  # elke rij heeft blokjes; geen weggever
+                break
+        koppen = ["achteraan", "vooraan"] if rijen == 2 else ["achteraan", "midden", "vooraan"]
+        tabel = Invultabel(koppen, [[str(g) if g else "" for g in rij] + [None] for rij in getallen])
+        d = {"soort": "aanzicht_rechts", "onderwerp": "aanzicht", "klad": "nee", "getallen": getallen}
+        sleutel = "_".join("".join(str(g) for g in rij) for rij in getallen)
+        return Vraag(self.id, f"{self.id}:aanzicht_rechts:{sleutel}",
+                     "Een grondplan, nu van rechts gezien: hoeveel blokjes"
+                     " hoog is elke rij? Vul de lege kolom rechts in.", invul_tekst(str(h) for h in hoog),
+                     invoer="invultabel", model=tabel, data=d)
+
     def _ontvouwing(self, p, rng):
         geldig = rng.random() < 0.5
         vakjes = draai(set(rng.choice(NETTEN if geldig else GEEN_NETTEN)), rng)
@@ -281,6 +301,12 @@ class Figuren(Onderwerp):
             if invul_waarden(gegeven) == [str(g) for g in d["getallen"][-1]]:
                 return "aanzicht_voorste_rij", "Een hogere toren achteraan steekt boven de voorste rij uit."
             return None
+        if s == "aanzicht_rechts":
+            if invul_waarden(gegeven) == [str(sum(rij)) for rij in d["getallen"]]:
+                return "aanzicht_opgeteld", "Je telde op. Van rechts zie je alleen de hoogste toren per rij."
+            if invul_waarden(gegeven) == [str(rij[-1]) for rij in d["getallen"]]:
+                return "aanzicht_voorste_rij", "Een hogere toren verder links steekt boven de toren rechts uit."
+            return None
         if s == "grondplan" and gegeven == sum(1 for rij in d["getallen"] for g in rij if g):
             return "grondplan_vakjes", "Je telde de vakjes. Het getal in een vakje zegt hoeveel blokjes op elkaar staan."
         return None
@@ -301,6 +327,9 @@ class Figuren(Onderwerp):
             return ["Van voren zie je in elke kolom alleen de hoogste toren: het grootste getal van die kolom.",
                     "  " + " · ".join(f"kolom {i + 1}: {' en '.join(str(g) for g in k)} → {max(k)}"
                                       for i, k in enumerate(kolommen))]
+        if s == "aanzicht_rechts":
+            return ["Van rechts zie je per rij de hoogste toren: " +
+                    ", ".join(f"{k} {max(rij)}" for k, rij in zip(v.model.koppen, d["getallen"])) + "."]
         if s == "grondplan":
             som = " + ".join(str(g) for rij in d["getallen"] for g in rij if g)
             return [f"Tel alle getallen op: {som} = {v.antwoord}."]
@@ -320,6 +349,8 @@ class Figuren(Onderwerp):
             return "Het getal in een vakje = zoveel blokjes op elkaar. Tel alle getallen op."
         if s == "aanzicht":
             return "Kijk kolom per kolom van voren: een hoge toren achteraan steekt boven een lage vooraan uit."
+        if s == "aanzicht_rechts":
+            return "Kijk rij per rij van rechts: een hoge toren links steekt boven een lage toren rechts uit."
         return "Stel je voor dat je de vakjes omhoog plooit. Komt elk vlak van de kubus één keer?"
 
     def spiekbrief(self):
@@ -327,8 +358,8 @@ class Figuren(Onderwerp):
 
     def kop_op_spiekbrief(self, v):
         s = v.data.get("soort", "")
-        return "LIJNEN" if s == "lijnen" else "RUIMTEFIGUREN" if s in ("ruimte", "grondplan", "aanzicht", "ontvouwing") \
-            else self.spiek_kop
+        ruimte = ("ruimte", "grondplan", "aanzicht", "aanzicht_rechts", "ontvouwing")
+        return "LIJNEN" if s == "lijnen" else "RUIMTEFIGUREN" if s in ruimte else self.spiek_kop
 
 
 ZESHOKJES = _zeshokjes()

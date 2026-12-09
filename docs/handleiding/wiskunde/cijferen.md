@@ -45,7 +45,7 @@ vinden, bv. "onthouden vergeten" of "de tweede rij niet opgeschoven".
 | **hoogstens cijfers** | 3 | 5 | 6 | 7 | idem |
 | **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
 | **hoogstens getallen onder elkaar** | 2 | idem | 3 | idem | idem |
-| **foutenjager** | 0,2 | idem | idem | idem | idem |
+| **deel Foutenjager-vragen** | 0,2 | idem | idem | idem | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -62,7 +62,7 @@ vinden, bv. "onthouden vergeten" of "de tweede rij niet opgeschoven".
 |---|---|---|---|---|---|
 | **hoogstens cijfers** | 3 | 5 | 6 | 7 | idem |
 | **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
-| **foutenjager** | 0,2 | idem | idem | idem | idem |
+| **deel Foutenjager-vragen** | 0,2 | idem | idem | idem | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -81,6 +81,7 @@ vinden, bv. "onthouden vergeten" of "de tweede rij niet opgeschoven".
 | **cijfers van het eerste getal** | 2 | 3 | 4 | idem | idem |
 | **cijfers van het tweede getal** | 1 | 2 | idem | idem | idem |
 | **hoogstens cijfers na de komma** | 0 | idem | 2 | 3 | idem |
+| **deel Foutenjager-vragen** | 0 | 0,15 | idem | idem | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -88,6 +89,7 @@ vinden, bv. "onthouden vergeten" of "de tweede rij niet opgeschoven".
 <!-- auto:denkfouten wiskunde.cijferen.vermenigvuldigen -->
 - de tweede rij niet opgeschoven (de 0 vergeten)
 - de komma op de verkeerde plaats in het product
+- bij de Foutenjager niet de eerste regel gekozen die niet klopt
 <!-- /auto -->
 
 ## Staartdeling
@@ -116,6 +118,7 @@ de stap. Vanaf het 5de komt er soms een komma in het quotiënt, en een deling me
 | **cijfers van de deler** | — | 1 | 2 | idem | idem |
 | **hoogstens cijfers na de komma** | — | 0 | 1 | 2 | idem |
 | **ook met een rest** | — | ja | idem | idem | nee |
+| **deel Foutenjager-vragen** | — | 0,15 | idem | idem | idem |
 
 — = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
 <!-- /auto -->
@@ -128,6 +131,7 @@ de stap. Vanaf het 5de komt er soms een komma in het quotiënt, en een deling me
 - een maalfout in de staartdeling
 - een aftrekfout in de staartdeling
 - verkeerd neergehaald in de staartdeling
+- bij de Foutenjager niet de eerste regel gekozen die niet klopt
 <!-- /auto -->
 
 ## Spiekbrief

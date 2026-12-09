@@ -15,7 +15,7 @@ from . import werkwoord as WW
 from . import zinsdelen as ZD
 
 REEKS = 10
-VAK = {"klokwoord": 22}  # breedte van het antwoordvak (anders VAK_STANDAARD)
+VAK = {"klokwoord": 22, "getalwoord": 44}  # breedte van het antwoordvak (anders VAK_STANDAARD)
 VAK_STANDAARD = 12
 # invoersoorten met een eigen invoer-object
 INVOER = {**R.INVOER, **B.INVOER, **K.INVOER, **IT.INVOER, **RV.INVOER, **VI.INVOER, **SP.INVOER, **SC.INVOER,

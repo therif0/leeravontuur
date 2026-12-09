@@ -175,6 +175,8 @@ class TestPlaatswaarden(unittest.TestCase):
                     continue
                 for _ in range(60):
                     r = o.maak(jaar, rng=rng, data={"soort": "natuurlijk"} if o is not C.VERMENIGVULDIGEN else None).model
+                    if not hasattr(r, "plaatswaarden_kloppen"):
+                        continue  # de foutenjager bij × (0.53) heeft geen rooster
                     if r.plaatswaarden_kloppen():
                         with self.subTest(o=o.id, jaar=jaar, gegeven=r.gegeven):
                             self.assertTrue(all(r.plaats_naam(c) for c in range(r.breedte)))
@@ -359,7 +361,7 @@ class TestStaartPapier(unittest.TestCase):
         for lj in leerjaren.LEERJAREN:
             p = C.DELEN.parameters(lj)
             for s in range(60 if p else 0):
-                yield C.DELEN.maak_met(p, random.Random(s))
+                yield C.DELEN.maak_met({**p, "foutenjager": 0}, random.Random(s))  # zonder de foutenjager (0.53)
 
     def test_juist_papier_is_juist(self):
         for v in self.vragen():

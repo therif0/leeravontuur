@@ -118,6 +118,147 @@ def foutenjager_diagnose(v, gekozen):
 
 
 FJ_TIP = "Reken zelf, van rechts naar links, kolom per kolom. Waar staat het eerste verschil?"
+FJ_STAP_TIP = ("Reken elke regel zelf na, van boven naar onder. De eerste regel die niet klopt, is de fout. "
+               "Negenproef: tel de cijfers van elk getal op tot je één cijfer hebt; × of : met die cijfers moet "
+               "kloppen.")
+FOUTENJAGER_STAP = {"fj_nul": "de 0 vergeten (een rij niet opgeschoven, of een 0 in het quotiënt)",
+                    "fj_onthouden_maal": "bij het vermenigvuldigen het onthouden vergeten",
+                    "fj_optellen": "bij het optellen van de rijen het onthouden vergeten",
+                    "fj_rest_te_groot": "bij de staartdeling te weinig keer genomen (de rest is te groot)"}
+DENK_FJ_STAP = {"foutenjager_stap": "bij de Foutenjager niet de eerste regel gekozen die niet klopt"}
+
+
+def maak_foutenjager_stappen(o, som, regels, k, soort, wie, uitleg):
+    """W8 (0.53): de Foutenjager bij × en : (een uitwerking regel per regel, één regel is fout; de regels erna
+    rekenen netjes verder met die fout). De opties zijn de regels; k = de index van de eerste foute regel."""
+    d = {"soort": "foutenjager", "fout": soort, "k": k, "wie": wie, "regels": regels, "uitleg": uitleg,
+         "onderwerp": "foutenjager", "klad": "nee", "stappen": True}
+    tekst = f"Foutenjager: {wie} rekende {som} uit. In welke regel ging het mis?"
+    return Vraag(o.id, f"{o.id}:foutenjager:{som.replace(' ', '')}:{soort}", tekst, invoer="meerkeuze", data=d,
+                 **meerkeuze(regels, regels[k]))
+
+
+def foutenjager_stap_diagnose(v, gekozen):
+    if gekozen not in v.data["regels"]:
+        return None
+    if v.data["regels"].index(gekozen) < v.data["k"]:
+        return "foutenjager_stap", "Die regel klopt nog. Reken de regels eronder na."
+    return "foutenjager_stap", "Die regel is goed gerekend met wat erboven staat: de fout zit hoger."
+
+
+def _negen(n):
+    """De negenproef: de cijfersom tot één cijfer (9 telt als 0)."""
+    return int(n) % 9
+
+
+def _carries_maal(a, c):
+    """De kolommen (macht k) waar je bij a × c iets onthoudt, met wat je onthoudt: [(k, onthouden)]."""
+    uit, onth = [], 0
+    for k, cijfer in enumerate(reversed(str(a))):
+        p = int(cijfer) * c + onth
+        onth = p // 10
+        if onth and k + 1 < len(str(a)):
+            uit.append((k + 1, onth))
+    return uit
+
+
+def foutenjager_maal(o, p, rng):
+    """A × B (B met 2 cijfers): rij 1, rij 2 (opgeschoven), de som. Eén fout: de 0 vergeten in rij 2, het
+    onthouden vergeten in rij 1, of het onthouden vergeten bij het optellen."""
+    for _ in range(200):
+        A = int(_getal(rng, rng.randint(2, max(2, p["cijfers_a"])), 0, verschillend=False))
+        B = rng.randint(12, 98)
+        if B % 10 == 0:
+            continue
+        e, t = B % 10, B // 10
+        r1, r2 = A * e, A * t * 10
+        soort = rng.choice(["fj_nul", "fj_onthouden_maal", "fj_optellen"])
+        wie = _wie(rng)
+        if soort == "fj_nul":
+            f1, f2 = r1, r2 // 10
+            k = 1
+        elif soort == "fj_onthouden_maal":
+            carries = _carries_maal(A, e)
+            if not carries:
+                continue
+            kk, c = rng.choice(carries)
+            f1, f2 = r1 - c * 10 ** kk, r2
+            k = 0
+        else:
+            onth = [kk for kk in range(1, len(str(r1 + r2)))
+                    if (r1 % 10 ** kk + r2 % 10 ** kk) >= 10 ** kk]
+            if not onth:
+                continue
+            f1, f2 = r1, r2
+            k = 2
+        som = f1 + f2 - (10 ** rng.choice(onth) if soort == "fj_optellen" else 0)
+        regels = [f"{fmt_groot(D(A))} × {e} = {fmt_groot(D(f1))}", f"{fmt_groot(D(A))} × {t * 10} = {fmt_groot(D(f2))}",
+                  f"{fmt_groot(D(f1))} + {fmt_groot(D(f2))} = {fmt_groot(D(som))}"]
+        if len(set(regels)) < 3 or som == A * B:
+            continue
+        juist = [f"{fmt_groot(D(A))} × {e} = {fmt_groot(D(r1))}", f"{fmt_groot(D(A))} × {t * 10} = {fmt_groot(D(r2))}",
+                 f"{fmt_groot(D(r1))} + {fmt_groot(D(r2))} = {fmt_groot(D(A * B))}"]
+        uitleg = [f"Juist is: {juist[k]}.", {"fj_nul": f"{wie} vergat de 0: × {t * 10} is × {t} en een 0 erachter.",
+                                            "fj_onthouden_maal": f"{wie} vergat te onthouden.",
+                                            "fj_optellen": f"{wie} vergat te onthouden bij het optellen."}[soort],
+                  f"Negenproef: {fmt_groot(D(A))} → {_negen(A)}, {B} → {_negen(B)}, {_negen(A)} × {_negen(B)} → "
+                  f"{_negen(_negen(A) * _negen(B))}; {fmt_groot(D(som))} → {_negen(som)}"
+                  + (": klopt niet." if _negen(som) != _negen(A * B) else " (de negenproef ziet deze fout niet).")]
+        return maak_foutenjager_stappen(o, f"{fmt_groot(D(A))} × {B}", regels, k, soort, wie, uitleg)
+    return None
+
+
+def foutenjager_deel(o, p, rng):
+    """Een staartdeling door een getal van 1 cijfer, stap per stap, en de uitkomst. Eén fout: te weinig keer
+    genomen (de rest is groter dan de deler), of de 0 in het quotiënt vergeten."""
+    for _ in range(300):
+        deler = rng.randint(3, 9)
+        q = rng.randint(100, 999 if p["cijfers"] <= 3 else 2999)
+        soort = rng.choice(["fj_nul", "fj_rest_te_groot"])
+        qs = str(q)
+        if soort == "fj_nul":
+            if "0" not in qs[1:]:
+                q = int(qs[0] + "0" + qs[2:]) if len(qs) > 2 else q
+                qs = str(q)
+            if "0" not in qs[1:]:
+                continue
+        deeltal = q * deler
+        if len(str(deeltal)) > max(4, p["cijfers"]):
+            continue
+        # de stappen zoals op papier: telkens het volgende cijfer erbij
+        cijfers, stappen, cur, i = str(deeltal), [], 0, 0
+        while i < len(cijfers):
+            cur = cur * 10 + int(cijfers[i])
+            i += 1
+            if not stappen and cur < deler and i < len(cijfers):
+                continue
+            stappen.append([cur, cur // deler, cur % deler])
+            cur = cur % deler
+        wie = _wie(rng)
+        rest_eind = 0
+        if soort == "fj_rest_te_groot":  # de laatste stap: 1 keer te weinig, de rest is groter dan de deler
+            if stappen[-1][1] < 1:
+                continue
+            stappen[-1][1] -= 1
+            stappen[-1][2] += deler
+            rest_eind = stappen[-1][2]
+            k = len(stappen) - 1
+            uitkomst = "".join(str(qq) for _, qq, _ in stappen)
+        else:
+            uitkomst = "".join(str(qq) for _, qq, _ in stappen if qq) or "0"
+            k = len(stappen)
+        regels = [f"{c} : {deler} = {qq}, rest {r}" for c, qq, r in stappen] + \
+                 [f"Uitkomst: {fmt_groot(D(int(uitkomst)))}" + (f" rest {rest_eind}" if rest_eind else "")]
+        if len(regels) > 4 or len(set(regels)) < len(regels) or int(uitkomst) == q:
+            continue
+        if soort == "fj_nul":
+            waarom = f"{wie} vergat de 0: gaat de deler er 0 keer in, dan schrijf je een 0 in de uitkomst."
+        else:
+            waarom = (f"{wie} nam te weinig keer: de rest ({rest_eind}) is niet kleiner dan de deler ({deler}). "
+                      "De rest moet altijd kleiner zijn dan de deler.")
+        uitleg = [f"De juiste uitkomst is {fmt_groot(D(q))}.", waarom]
+        return maak_foutenjager_stappen(o, f"{fmt_groot(D(deeltal))} : {deler}", regels, k, soort, wie, uitleg)
+    return None
 
 
 def _wie(rng):
@@ -408,12 +549,15 @@ class Vermenigvuldigen(_Cijferen):
     spiek_kop = "VERMENIGVULDIGEN"
     omschrijving = "onder elkaar, ook met 2 cijfers en kommagetallen"
     denkfouten = {"niet_opgeschoven": "de tweede rij niet opgeschoven (de 0 vergeten)",
-                  "komma_product": "de komma op de verkeerde plaats in het product"}
+                  "komma_product": "de komma op de verkeerde plaats in het product", **DENK_FJ_STAP}
     vast = ("soort",)
 
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and "soort" in data else \
+            "foutenjager" if p.get("foutenjager") and rng.random() < p["foutenjager"] else \
             ("komma" if p["decimalen"] and rng.random() < 0.4 else "natuurlijk")
+        if soort == "foutenjager":  # W8 (0.53): de Foutenjager bij × (in welke regel ging het mis?)
+            return foutenjager_maal(self, p, rng)
         cb = rng.randint(1, p["cijfers_b"])
         ca = rng.randint(max(2, p["cijfers_a"] - 1), p["cijfers_a"])
         A = int(_getal(rng, ca, 0, verschillend=False))
@@ -444,7 +588,12 @@ class Vermenigvuldigen(_Cijferen):
         A, B = int(a.scaleb(_decimalen(a))), int(b.scaleb(_decimalen(b)))
         return A, B, _decimalen(a) + _decimalen(b)
 
+    def tip(self, v):
+        return FJ_STAP_TIP if v.data.get("soort") == "foutenjager" else super().tip(v)
+
     def uitleg(self, v):
+        if v.data.get("soort") == "foutenjager":
+            return list(v.data["uitleg"])
         A, B, dec = self.ABr(v)
         regels = []
         if B >= 10:
@@ -463,6 +612,8 @@ class Vermenigvuldigen(_Cijferen):
     def diagnose(self, v, getal):
         if getal is None or getal == v.antwoord:
             return None
+        if v.data.get("soort") == "foutenjager":
+            return foutenjager_stap_diagnose(v, getal)
         A, B, dec = self.ABr(v)
         for j in range(-5, 6):
             if j and getal.scaleb(j) == v.antwoord:
@@ -620,10 +771,13 @@ class Delen(_Cijferen):
     denkfouten = {"staart_te_veel": "bij de staartdeling te veel keer geschat",
                   "staart_te_weinig": "bij de staartdeling te weinig keer geschat (rest te groot)",
                   "staart_maal": "een maalfout in de staartdeling", "staart_min": "een aftrekfout in de staartdeling",
-                  "staart_neer": "verkeerd neergehaald in de staartdeling"}
+                  "staart_neer": "verkeerd neergehaald in de staartdeling", **DENK_FJ_STAP}
     vast = ("soort",)
 
     def maak_met(self, p, rng, data=None):
+        if (data or {}).get("soort") == "foutenjager" or (
+                not (data and "soort" in data) and p.get("foutenjager") and rng.random() < p["foutenjager"]):
+            return foutenjager_deel(self, p, rng)  # W8 (0.53): de Foutenjager bij de staartdeling
         soorten = ["rest" if p["rest"] else "opgaand"] + (["komma"] if p["decimalen"] else [])
         soort = data["soort"] if data and "soort" in data else rng.choice(soorten)
         lo = 10 ** (p["deler_cijfers"] - 1)
@@ -710,6 +864,8 @@ class Delen(_Cijferen):
 
     def uitleg(self, v):
         d = v.data
+        if d.get("soort") == "foutenjager":
+            return list(d["uitleg"])
         q = v.antwoord
         regels = [f"{fmt(D(d['deeltal']))} : {d['deler']} = {v.verwacht}"]
         controle = f"{fmt(q)} × {d['deler']}" + (f" + {d['rest']}" if d["rest"] else "")
@@ -717,7 +873,14 @@ class Delen(_Cijferen):
         return regels
 
     def tip(self, v):
+        if v.data.get("soort") == "foutenjager":
+            return FJ_STAP_TIP
         return "Deel → vermenigvuldig → trek af → haal neer. De rest moet kleiner zijn dan de deler."
+
+    def diagnose(self, v, getal):
+        if v.data.get("soort") == "foutenjager" and getal is not None and getal != v.antwoord:
+            return foutenjager_stap_diagnose(v, getal)
+        return super().diagnose(v, getal)
 
     def onderwerp_van_sleutel(self, sleutel):
         if not sleutel.startswith(self.id + ":"):

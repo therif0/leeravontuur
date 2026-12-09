@@ -41,7 +41,8 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
     verhaal, schakelen (`4 × 17 × 25`), het verschil blijft gelijk (`83 − 29 = 84 − 30`), `× 5 = × 10 : 2`,
     `× 0,5 = : 2`, en "welke berekening geeft hetzelfde?"
 - **Getallen:** plaatswaarde (E, T, H … t, h, d; sinds 0.47 ook getallen lezen en schrijven in woorden, miljoenen
-  en miljarden, herstructureren en Romeinse cijfers), afronden, deelbaarheid (kenmerken, delers; vanaf het 6de
+  en miljarden, herstructureren en Romeinse cijfers; sinds 0.53 getallenrelaties zoals "7 500 is … keer 2 500" en
+  "7 500 is 5 H minder dan …", de spin rond één getal, en op Moeilijk een getal in woorden typen), afronden, deelbaarheid (kenmerken, delers; vanaf het 6de
   ook priemgetallen, ggd en kgv) en de **getallenlijn**:
   - aflezen bij een pijl, sprongen (plus = naar rechts, min = naar links), een thermometer met negatieve getallen
   - vergelijken en ordenen (0.46): <, >, =, vanaf het 4de ook ≤ en ≥; het grootste of kleinste kiezen met a, b, c
@@ -60,7 +61,8 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - herkent denkfouten: onthouden vergeten, de kleinste van de grootste afgetrokken, de tweede rij niet
     opgeschoven, de komma op de verkeerde plaats
   - **Foutenjager** (0.48), tussen de gewone vragen van optellen en aftrekken: een uitgewerkte som van een ander kind
-    met één fout; in welke kolom ging het mis?
+    met één fout; in welke kolom ging het mis? Sinds 0.53 ook bij × en : (in welke regel ging het mis?), met de
+    negenproef als tip
   - **vermenigvuldigen op Makkelijk:** rij 2 schuift vanzelf een plaats op (de 0 staat er al), onder het rooster
     staat de aanpak, en wie naar de uitkomst gaat, krijgt de onthouden-rij nagekeken (een fout cijfer in het rood);
     **op Makkelijk en Normaal** zegt F1 het als een rij die je al afwerkte een redeneringsfout heeft
@@ -111,7 +113,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
     figuur symmetrisch, hoeveel symmetrieassen, en vanaf het 5de draaien (een kwartslag, een halve draai)
   - **figuren** (0.51): vlakke figuren benoemen bij een tekening, wie ben ik?, evenwijdig en loodrecht, ribben,
     zijvlakken en hoekpunten van ruimtefiguren, een grondplan met getallen en vanaf het 5de de ontvouwing van een
-    kubus; sinds 0.52 (vanaf het 5de) hoe hoog elke kolom is, van voren gezien
+    kubus; sinds 0.52 (vanaf het 5de) hoe hoog elke kolom is, van voren gezien, en sinds 0.53 ook van rechts
 - **Data, kans en logica** (0.51):
   - **tabellen en grafieken**: een staafdiagram, een lijndiagram en een tabel aflezen (hoeveel, waar het meest,
     hoeveel meer, samen) en in het 6de de mediaan
@@ -121,7 +123,8 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
 - **Vraagstukken:**
   - verhaaltjes in **4 stappen**: lees (gegevens aanduiden, kiezen wat er gevraagd wordt), plan, reken in het
     **klad** (typ `0,75 x 3,20 = 2,40`; elke regel wordt nagekeken) en controleer (kan het kloppen?)
-  - meteen antwoorden mag; fout = één tweede kans met een hulpje; tips met F1, nooit het antwoord
+  - meteen antwoorden mag; fout = één tweede kans met een hulpje; tips met F1, nooit het antwoord (sinds 0.53 ook
+    "Een tekening helpt hier" waar een tekening helpt)
   - een verhaalmachine mengt rekenstructuren met werelden (bakker, metselaar, boer …): duizenden verhalen,
     soms met een overbodig gegeven of een omgekeerde vraag
   - herkent denkfouten: een andere bewerking, gestopt na een tussenstap, niet omgezet, een overbodig gegeven …
@@ -130,7 +133,8 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - ook "wat overblijft na twee delen": 392 bloemkolen, 150 op woensdag en 131 op zaterdag, hoeveel de andere dagen?
   - **Speurneus**: zoek de fout in het klad van een ander kind, en zeg waarom
   - **schatten en controleren**: ongeveer hoeveel? Kan dat antwoord kloppen? Sinds 0.48 ook zonder verhaal: een kale
-    bewerking schatten (298 × 7 is ongeveer 2 100) en "heb je genoeg geld?"
+    bewerking schatten (298 × 7 is ongeveer 2 100) en "heb je genoeg geld?"; sinds 0.53 de grootteorde (hoeveel
+    weegt een olifant: 50 kg, 500 kg of 5 000 kg?) en een aantal stippen schatten dat na 3 seconden verdwijnt
   - ook met tijd: hoe lang duurt de film, hoe laat komt de trein aan? Het klad kent kloktijden (`9.45 u + 35 min`)
   - **verhoudingen** (0.49, vanaf het 4de): een verhoudingstabel aanvullen, de regel van drie, recht of omgekeerd
     evenredig, gelijke verhoudingen (2 : 5 = 6 : ?) en verhoudingsgewijs vergelijken

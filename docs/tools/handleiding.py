@@ -30,6 +30,13 @@ from leeravontuur.kern.wiskunde.getallen import NAAM as PLAATSNAAM  # noqa: E402
 
 PARAMETERS = {  # parameter → wat het betekent (vaardigheid.parameter gaat voor)
     "soorten": "soorten vragen",
+    "relaties": "getallenrelaties met (stuk, stuk, tot)",
+    "lezen_typen": "een getal in woorden typen",
+    "foutenjager": "deel Foutenjager-vragen",
+    "kaal": "zonder verhaal",
+    "zonder_verhaal": "deel vragen zonder verhaal",
+    "grootte_jaar": "grootteorde: vragen tot het leerjaar",
+    "stippen": "aantal schatten: stippen (van, tot)",
     "tafels": "tafels",
     "max_factor": "tafel tot",
     "delen": "ook deeltafels",
@@ -105,6 +112,13 @@ PARAMETERS = {  # parameter → wat het betekent (vaardigheid.parameter gaat voo
 }
 
 SOORTEN = {  # de interne namen van soorten vragen → leesbaar
+    # 0.53
+    "relatie": "getallenrelatie (7 500 is … keer 2 500)", "spin": "de spin (één getal, 4 omschrijvingen)",
+    "aanzicht_rechts": "aanzicht van rechts",
+    "wiskunde.vraagstukken.schatten.grootte": "grootteorde",
+    "wiskunde.vraagstukken.schatten.aantal": "aantal stippen schatten",
+    "wiskunde.vraagstukken.schatten.bewerking": "een bewerking schatten",
+    "wiskunde.vraagstukken.schatten.genoeg": "genoeg geld?",
     # hoofdrekenen, getallen
     "maal_splitsen": "× met splitsen (14 × 7)", "deel_splitsen": ": met splitsen (91 : 7)",
     "maal_compenseren": "× met compenseren (99 × 6)",
@@ -204,9 +218,15 @@ def waarde(vaardigheid, naam, w):
     if naam == "schalen":
         return ", ".join(f"1 : {getal(s)}" for s in w)
     if isinstance(w, list):
-        return ", ".join(SOORTEN.get(f"{vaardigheid}.{x}", SOORTEN.get(x, x)) if isinstance(x, str) else getal(x)
+        return ", ".join(SOORTEN.get(f"{vaardigheid}.{x}", SOORTEN.get(x, x)) if isinstance(x, str) else
+                         "(" + ", ".join(getal(y) for y in x) + ")" if isinstance(x, list) else getal(x)
                          for x in w)
     return getal(w)
+
+
+def _set(lijst):
+    """Een lijst als verzameling, ook met lijsten erin (bv. de structuren van de getallenrelaties)."""
+    return {tuple(x) if isinstance(x, list) else x for x in lijst}
 
 
 def leerlijn_tabel(vaardigheid):
@@ -227,7 +247,7 @@ def leerlijn_tabel(vaardigheid):
             elif w == vorige:
                 cellen.append("idem")
             elif isinstance(w, list) and isinstance(vorige, list) and vorige and naam not in ("plaatsen", "cijfers") \
-                    and set(vorige) < set(w):
+                    and _set(vorige) < _set(w):
                 cellen.append("+ " + waarde(vaardigheid, naam, [x for x in w if x not in vorige]))
             else:
                 cellen.append(waarde(vaardigheid, naam, w))

@@ -540,6 +540,7 @@ class Verhaal:
     controle: tuple | None = None  # (laagste, hoogste, uitleg): een antwoord daarbuiten kan niet kloppen
     paden: list = field(default_factory=list)  # foute paden: [(code, tekst, waarde, {stap-id: waarde})]
     soort: str = "getal"         # het antwoord: een getal, een tijdstip ('klok', in minuten) of een tijdsduur ('duur')
+    tekening: str = ""           # wat je kunt tekenen (de heuristiek als tip, 0.53; uit zinnen.json "tekening")
 
 
 @dataclass
@@ -571,20 +572,23 @@ class Meerkeuze:
     opties: list
     juist: int
     boven: list = field(default_factory=list)  # vaste regels boven de opties, bv. een uitgewerkte som (Foutenjager)
+    stippen: list = field(default_factory=list)  # (rij, kolom) van elke stip in een stippenveld boven de opties (0.53)
+    verdwijn_na: int = 0  # na zoveel seconden verdwijnen de stippen (aantal schatten, 0.53); 0 = ze blijven
 
 
 LETTERS = "abcd"
 
 
-def meerkeuze(opties, juist, rng=None, boven=()):
+def meerkeuze(opties, juist, rng=None, boven=(), stippen=(), verdwijn_na=0):
     """De velden voor een Vraag met invoer "meerkeuze": {model, antwoord, verwacht_tekst}. juist = de juiste optie
     (tekst); met rng komen de opties door elkaar. Het antwoord is de tekst van de juiste optie. boven = regels die
-    boven de opties staan (letter voor letter, niet afgebroken)."""
+    boven de opties staan (letter voor letter, niet afgebroken); stippen = een stippenveld boven de opties, dat na
+    verdwijn_na seconden verdwijnt (aantal schatten)."""
     opties = list(opties)
     if rng is not None:
         rng.shuffle(opties)
     j = opties.index(juist)
-    return {"model": Meerkeuze(opties, j, list(boven)), "antwoord": juist, "verwacht_tekst": f"{LETTERS[j]}) {juist}"}
+    return {"model": Meerkeuze(opties, j, list(boven), list(stippen), verdwijn_na), "antwoord": juist, "verwacht_tekst": f"{LETTERS[j]}) {juist}"}
 
 
 @dataclass

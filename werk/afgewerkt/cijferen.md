@@ -1,6 +1,6 @@
 # Cijferen: onder elkaar optellen, aftrekken, vermenigvuldigen, delen
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd tot en met 0.53.0 (W8), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
 **Vak › domein:** Wiskunde › Cijferen (4 onderwerpen bestaan) · **Leerjaren:** L3–L6 · **Op.stap:** Bewerkingen ›
 Andere rekenwijzen › Cijferen · **Minimumdoelen:** 4-2.2.x (+ en − tot 10 000), 6-2.2.x (× en : met vermenigvuldiger
 en deler (T)E)

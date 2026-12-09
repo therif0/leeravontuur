@@ -16,6 +16,7 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
          "woord": "Typ scherp, recht, stomp, gestrekt of vol en druk Enter.",
          "plek": "Eerst de letter (of x), dan het getal (of y): bv. C4 of (3, −2).",
          "klokwoord": "Typ in woorden, bv. kwart over drie of vijf voor half vier.",
+         "getalwoord": "Typ het getal in woorden, bv. vierduizend zeventig, en druk Enter.",
          "vergelijk_gelijk": "Typ <, >, =, ≤ (typ <=) of ≥ (typ >=) en druk Enter.",
          "meerkeuze": "Typ de letter (of ↑↓ en Enter, of klik) = kies",
          "orden": "←→ = naar een getal · spatie of klik = oppakken en neerleggen · Enter = klaar",
@@ -32,6 +33,7 @@ ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 
               "woord": "Typ scherp, recht, stomp, gestrekt of vol.",
               "plek": "Typ bv. C4 (of (3, −2) in een assenstelsel).",
               "klokwoord": "Typ bv. kwart over drie, half vier of vijf voor half vier.",
+              "getalwoord": "Typ het getal in woorden, met letters (geen cijfers).",
               "rest": "Typ bv. 7 r 1: het getal, een r en de rest.",
               "breuk_gestapeld": "Typ de teller, dan / (of ↓) en de noemer, bv. 3/4."}
 

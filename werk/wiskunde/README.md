@@ -15,8 +15,8 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   vader een kort bericht: wat er nieuw is, de testoutput (laatste regels), de PR-link.
 - **Fouten onderweg (de vader, 9/12):** blokkeert ze (crash, verkeerd nakijken, onbruikbaar scherm): meteen
   oplossen in de lopende branch; anders meteen een GitHub-issue, kort en makkelijk op te lossen beschreven.
-- **Wacht op de vader:** de PR van W7 samenvoegen (als de CI groen is); de bevroren fase 0.53.x begint pas na zijn
-  "actie", met eerst een werkbestand.
+- **Wacht op de vader:** de antwoorden op de Taal-kaart (`werk/taal/README.md`); de PR's samenvoegen als de CI
+  groen is.
 - **Bewijs per versie:** `python3 -m unittest discover -s tests` (alles groen); de lange aapjestest
   `LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=20 LEERAVONTUUR_AAP_RONDES=3 python3 -m unittest discover -s tests -p test_stabiliteit.py`;
   `-p test_gemengd.py -k aapjes`; elk nieuw scherm echt bekeken in tmux 80×24 (`TERM=xterm-256color`, op een kopie
@@ -108,8 +108,23 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   rijen), vul de hoogte van voren in. (4) Vraagstukken: de structuur `dichtheid` (L6, m1). (5) De bronbestanden die
   af zijn naar `werk/afgewerkt/` (de vader vroeg het, 9/12); wat nog een open stuk heeft, blijft hier.
   **Af:** suite, aapjestests, tmux 80×24 en 120×40 (toetsen en muis, ook Hoeken in L3); PR geopend. Zie Afwijkingen.
-- [ ] ▶ **Bevroren · 0.53.x (1–10 feb):** alleen fouten; demo-gegevens (voorbeeldkinderen); volledige test; generale
-  repetitie.
+- [x] **W8 · 0.53.0 · `w8-getallenrelaties`** (de vader, 10/12: de weken over gaan naar "de rest van Wiskunde"
+  en Taal; plan goedgekeurd). **Deelplan:** (1) **Getallenrelaties** (het werkblad "Structuur van 2500, 5000, 7500 en
+  10 000", Kompas 4): bij Plaatswaarde de soorten `relatie` ("7500 is _ keer 2500", het dubbel, de helft, een breuk
+  van, n H meer of minder, samen) en `spin` (één getal, omschrijvingen met een leeg vakje, in de invultabel); L3 tot
+  1 000, L4 tot 10 000, L5 tot 1 000 000, L6/m1 ook kommagetallen; denkfout meer/minder omgedraaid (de fout op het
+  blad), E/T/H/D verward, keer/plus verward. (2) Een getal in woorden **typen** op Moeilijk (B7). (3) De
+  **Foutenjager bij × en :** en de **negenproef** als tip. (4) **Grootteorde** (nagekeken lijst) en een **aantal
+  schatten** met een stippenveld dat verdwijnt. (5) De heuristiek als tip bij Vraagstukken ("Een tekening helpt
+  hier"). (6) Het aanzicht **van rechts** (Figuren).
+  **Af:** suite, aapjestests, tmux 80×24 en 120×40; PR geopend. Zie Afwijkingen.
+- [ ] ▶ **W9 · 0.54.0 · `w9-rasterveld-extra`** (#128; de vader koos 10/12 om het toch vóór de demo te doen): breuk ×
+  breuk op het rasterveld, zelf een staafdiagram maken, figuurpatronen, verschuiven bij Spiegelen, de kans-simulatie
+  als beeld zonder punten. Wat niet netjes in 80×24 past, valt af (melden).
+- [ ] **Taal (naast W8–W9):** eerst de kaart `werk/taal/README.md` (een documenten-PR); na de antwoorden van de vader
+  T1 · 0.55.0, T2 · 0.56.0 … tot 31/1; wat niet af is, gaat na de demo.
+- [ ] **Bevroren · 0.5x.y (1–10 feb):** alleen fouten; volledige test (elk onderwerp × niveau, tmux); generale
+  repetitie op de laptop van de vader. Geen demo-gegevens: de demo begint leeg (de vader, 10/12).
 
 ## Afwijkingen en kleine keuzes (bijhouden per versie)
 - **W1:** "Vergelijken en ordenen" (C1) kwam al in W1, om de bouwstenen te tonen, en werd na de regel "inpassen" van
@@ -236,13 +251,32 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   (l × b × h, dan × d).
 - **W7, bronbestanden:** de 30 bestanden die helemaal gebouwd zijn, staan nu in `werk/afgewerkt/` (de vader, 9/12).
   Hier blijven de bestanden met een open stuk: tabellen-grafieken, kans, spiegelen-symmetrie, patronen en
-  bewerkingen-breuken (#128); getallen-lezen-schrijven (een getal in woorden typen, B7); cijferen (Foutenjager bij
-  × en :, de negenproef als tip); afronden-schatten (de grootteorde, een aantal schatten met een beeld dat verdwijnt);
-  vraagstukken (de heuristiek als tip, "Een tekening helpt hier"); tafels (de tafelkaart in het rapport, na de demo);
+  bewerkingen-breuken (#128); getallen-lezen-schrijven, cijferen, afronden-schatten en vraagstukken (af in W8);
+  tafels (de tafelkaart in het rapport, na de demo);
   getallen-tot-100 en optellen-aftrekken-tot-100 (L1–L2, na de demo); breuken.md (breuken leren zien, geparkeerd) en
   rekentaal.md (een idee, ruimer dan wat gebouwd is). De L1–L2-stukken van de afgewerkte bestanden komen na de demo.
 - **W7, nakijken door de vader:** de stoffen en hun massa per cm³ (`kern/wiskunde/vraagstukken.py`, `STOFFEN`) en de
   hoeken samenstellen zonder graden (`kern/wiskunde/meetkunde.py`, `SAMEN_ZONDER_GRADEN`).
+- **W8, kleine keuzes:** de getallenrelaties zijn twee soorten bij Plaatswaarde (geen nieuw kern-id, geen menu-item):
+  `relatie` (één zin met …) en `spin` (4 omschrijvingen van één getal in de invultabel; geen klad). Een verschil van
+  1 H of 1 D is te makkelijk: een "n H meer/minder" heeft altijd n ≥ 2. Een getal in woorden typen alleen op Moeilijk
+  en Heel moeilijk (L6, m1); spaties, koppeltekens, hoofdletters en "één"/"een" tellen niet. De Foutenjager bij × en
+  : (vanaf L4, 15 % van de vragen) toont de uitwerking regel per regel; je kiest de regel met de fout (hoogstens 4
+  regels, a–d), de regels erna rekenen netjes verder met die fout; de negenproef staat in de tip en in de uitleg. Bij
+  de staartdeling zit de fout altijd in de laatste stap (anders worden de cijfers van het quotiënt onmogelijk).
+  Grootteorde en aantal schatten zijn soorten zonder verhaal bij Schatten (zoals de kale bewerking): de grootteorde
+  komt uit `inhoud/vraagstukken/grootteorde.json` (29 vragen, met een eerste leerjaar), het aantal schatten is een
+  stippenveld (L3 12–40, L4 20–80, L5–L6 40–120 stippen) dat na 3 seconden verdwijnt; de opties zijn de helft, de
+  ronde schatting en het dubbel. Na het nakijken staan de stippen er weer. "Een tekening helpt hier" staat in tip 2
+  bij 11 structuren (`inhoud/vraagstukken/zinnen.json`, `tekening`). Het aanzicht van rechts: het grondplan met een
+  lege kolom rechts (rij per rij de hoogste toren); bij meer lege vakjes in één kolom staat ✔ of ✘ naast het vakje.
+- **W8, buiten de opdracht:** tip 2 bij Vraagstukken zei "(in klok)" bij een aankomstuur: weg (één regel, in dezelfde
+  lijn). De uitleg bij het aanzicht van voren valt weg bij 3 rijen in 80×24: issue #133.
+- **W8, bronbestanden:** getallen-lezen-schrijven, cijferen, afronden-schatten en vraagstukken zijn af en staan nu in
+  `werk/afgewerkt/`.
+- **W8, nakijken door de vader:** de grootteorde (`inhoud/vraagstukken/grootteorde.json`), de structuren van de
+  getallenrelaties per leerjaar (`inhoud/leerlijnen/wiskunde.getallen.plaatswaarde.json`, `relaties`) en de teksten
+  "Een tekening helpt hier" (`inhoud/vraagstukken/zinnen.json`, `tekening`).
 
 ## Waarom
 De 42 werkbestanden (van 4/12, uit het leerplan Op.stap; de vader stak er veel werk in) vragen elk om oefeningen die
@@ -308,12 +342,12 @@ Afronden+.
 | Negatieve getallen: eigen onderwerp? ([negatieve-getallen](../afgewerkt/negatieve-getallen.md)) | soorten in de Getallenlijn; vergelijken en ordenen in Vergelijken en ordenen |
 | Ordenen: slepen of typen? ([getallenas-ordenen](../afgewerkt/getallenas-ordenen.md)) | beide in één codepad (B2: pijltjes of muis) |
 | Voor en na: hier of in Rekentaal? | hier, als soort in de Getallenlijn (Rekentaal wordt geen eigen domein) |
-| Woorden typen of kiezen? ([getallen-lezen-schrijven](getallen-lezen-schrijven.md)) | Makkelijk en Normaal kiezen, Moeilijk typen (B7) |
+| Woorden typen of kiezen? ([getallen-lezen-schrijven](../afgewerkt/getallen-lezen-schrijven.md)) | Makkelijk en Normaal kiezen, Moeilijk typen (B7) |
 | Eigen onderwerp of soort in Plaatswaarde? | eigen onderwerp |
 | Romeinse cijfers? | ja, alleen Moeilijk en Heel moeilijk |
 | Herstructureren als soort? ([plaatswaarde](../afgewerkt/plaatswaarde.md)) | ja |
 | L6 tot 10 miljard (11 cijfers)? | ja, met spaties per drie cijfers |
-| Aantal schatten met een beeld dat verdwijnt ([afronden-schatten](afronden-schatten.md)) | ja, een stippenveld dat na enkele seconden verdwijnt, antwoord met keuze |
+| Aantal schatten met een beeld dat verdwijnt ([afronden-schatten](../afgewerkt/afronden-schatten.md)) | ja, een stippenveld dat na enkele seconden verdwijnt, antwoord met keuze |
 | Grootteorde: kennis van de wereld | een nagekeken lijst in `inhoud/` (Claude schrijft, de vader kijkt na) |
 | Patronen: waar in het menu? ([patronen](patronen.md)) | in Getallen |
 | Figuurpatronen met kleur | alleen vormen (■ □ ▲ ●), nooit alleen kleur |
@@ -340,7 +374,7 @@ Komt: kale bewerkingen schatten (keuze), "genoeg geld?", **Foutenjager** in Cijf
 |---|---|
 | Een rekenmachine in het programma? ([schattend-rekenen](../afgewerkt/schattend-rekenen.md)) | **anders:** nee (niet op de computer, zie hoger) |
 | Schatten hier of in Hoofdrekenen? | in Schatten en controleren (Vraagstukken), één plaats |
-| Kommagetallen bij × en : laten? ([cijferen](cijferen.md)) | laten, alleen vanaf Normaal |
+| Kommagetallen bij × en : laten? ([cijferen](../afgewerkt/cijferen.md)) | laten, alleen vanaf Normaal |
 | "Waar zit de fout?" in Cijferen | ja, het nieuwe onderwerp Foutenjager |
 | 3 en 9 in L5 laten? ([deelbaarheid](../afgewerkt/deelbaarheid.md)) | laten |
 | Rest met het kenmerk | ja, vanaf L4 |
@@ -426,7 +460,7 @@ verlies, gemiddelde) · overbodige gegevens en misleidende signaalwoorden.
 |---|---|
 | Verhoudingen: waar? ([verhoudingen](../afgewerkt/verhoudingen.md)) | in Vraagstukken |
 | De verhoudingstabel als invoer | de nieuwe invultabel (B4); `tabel.py` is alleen voor de eenhedentabel |
-| Nieuwe structuren ([vraagstukken](vraagstukken.md)) | ja, eerst de structuren die uit de andere bestanden komen |
+| Nieuwe structuren ([vraagstukken](../afgewerkt/vraagstukken.md)) | ja, eerst de structuren die uit de andere bestanden komen |
 | Een heuristiek kiezen in "plannen" | alleen een tip ("Een tekening helpt hier") |
 
 ## Planning (9 weken; elke versie: eigen branch, PR naar `main`, het gewone bewijs)

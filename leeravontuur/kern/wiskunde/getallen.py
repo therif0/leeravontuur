@@ -11,6 +11,7 @@ from ..getal import fmt, fmt_breuk, fmt_groot
 from ..getalwoorden import ROMEINS, in_woorden, romeins
 from ..modellen import Getallenlijn, Ordenlijst, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag, teken_klopt
+from . import relaties
 
 D = Decimal
 
@@ -45,6 +46,7 @@ class _Getallen(Onderwerp):
 # ---- plaatswaarde ----------------------------------------------------------------------
 
 LEES_SOORTEN = ("schrijven", "lezen", "herstructureren", "miljoen", "romeins")
+RELATIE_SOORTEN = ("relatie", "spin")
 LEES_TIPS = {
     "schrijven": "Schrijf eerst de miljoenen, dan de duizendtallen, dan de rest. Een lege plaats krijgt een 0.",
     "lezen": "Lees het getal per groepje van drie cijfers: eerst de duizenden, dan de rest.",
@@ -78,6 +80,20 @@ def _buren_van(n):
     return sorted(uit)
 
 
+def _woordvorm(tekst):
+    """Een getal in woorden zonder spaties en koppeltekens (die zijn vergevingsgezind: "twee duizend" telt)."""
+    return "".join(c for c in (tekst or "").lower() if c.isalnum()).replace("één", "een").replace("ë", "e")
+
+
+def lees_getalwoord(tekst, juist):
+    """Leest een getal in woorden: de juiste schrijfwijze als het (op spaties en koppeltekens na) klopt, anders de
+    getypte tekst (voor de diagnose). None als er niets staat."""
+    t = " ".join((tekst or "").lower().split())
+    if not t:
+        return None
+    return juist if _woordvorm(t) == _woordvorm(juist) else t
+
+
 def _aaneen(delen):
     """Wat er staat als je de stukken gewoon achter elkaar schrijft (4 H + 13 T + 5 E → 4135): de denkfout."""
     per_plaats = dict(delen)
@@ -92,13 +108,23 @@ class Plaatswaarde(_Getallen):
     denkfouten = {"cijfer_ipv_waarde": "het cijfer gegeven in plaats van zijn waarde",
                   "verkeerde_plaats": "een plaats ernaast gekeken",
                   "nul_vergeten": "een 0 vergeten op een lege plaats",
-                  "herstructureren_overdracht": "bij herstructureren de 10 niet doorgeschoven"}
+                  "herstructureren_overdracht": "bij herstructureren de 10 niet doorgeschoven",
+                  "getalwoord_cijfers": "een getal in woorden gevraagd, in cijfers geschreven",
+                  **relaties.DENKFOUTEN}
     vast = ("soort",)
 
     def maak_met(self, p, rng, data=None):
         soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
         if soort in LEES_SOORTEN:
             return self.maak_lezen(soort, p, rng)
+        if soort in RELATIE_SOORTEN:  # W8 (0.53): getallenrelaties, zoals het werkblad "Structuur van 2500 …"
+            tekst, antwoord, invoer, model, d = relaties.maak(rng, p, soort)
+            d.update(soort=soort, onderwerp=soort)
+            if soort == "spin":
+                d["klad"] = "nee"
+            sleutel = f"{self.id}:{soort}:{d['vorm']}:{tekst}"
+            extra = {"invoer": invoer} if invoer else {"verwacht_tekst": fmt_groot(antwoord)}
+            return Vraag(self.id, sleutel, tekst, antwoord, model=model, data=d, **extra)
         cijfers = rng.randint(max(2, p["max_cijfers"] - 2), p["max_cijfers"])
         dec = rng.randint(0, p["decimalen"])
         g = _getal(rng, cijfers, dec)
@@ -127,6 +153,8 @@ class Plaatswaarde(_Getallen):
         d = v.data
         if d["soort"] in LEES_SOORTEN:
             return self.uitleg_lezen(v)
+        if d["soort"] in RELATIE_SOORTEN:
+            return relaties.uitleg(v)
         g, k = D(d["getal"]), d["k"]
         rij = "  ".join(f"{AFK[kk]}:{_cijfer_op(g, kk)}" for kk in range(d["cijfers"] - 1, -d["dec"] - 1, -1))
         if d["soort"] == "cijfer":
@@ -142,6 +170,8 @@ class Plaatswaarde(_Getallen):
     def tip(self, v):
         if v.data["soort"] in LEES_SOORTEN:
             return LEES_TIPS[v.data["soort"]]
+        if v.data["soort"] in RELATIE_SOORTEN:
+            return relaties.tip(v)
         return "Tel vanaf de komma (of vanaf rechts): E, T, H, D, TD … en na de komma t, h, d."
 
     def diagnose(self, v, getal):
@@ -150,6 +180,8 @@ class Plaatswaarde(_Getallen):
         d = v.data
         if d["soort"] in LEES_SOORTEN:
             return self.diagnose_lezen(v, getal)
+        if d["soort"] in RELATIE_SOORTEN:
+            return relaties.diagnose(v, getal)
         g, k = D(d["getal"]), d["k"]
         if d["soort"] == "waarde" and getal == _cijfer_op(g, k):
             return "cijfer_ipv_waarde", "Je gaf het cijfer. Gevraagd is wat het waard is: denk aan zijn plaats."
@@ -166,6 +198,14 @@ class Plaatswaarde(_Getallen):
                     break
             d["getal"] = n
             return Vraag(self.id, f"{self.id}:schrijven:{n}", f"Schrijf in cijfers: {in_woorden(n)}", D(n), data=d)
+        if soort == "lezen" and p.get("lezen_typen"):  # W8 (0.53): op Moeilijk het getal in woorden typen (B7)
+            for _ in range(50):
+                n = _met_nullen(rng, rng.randint(3, min(6, p["max_cijfers"])))
+                if len(in_woorden(n)) <= 44:
+                    break
+            d.update(getal=n, typen=True)
+            return Vraag(self.id, f"{self.id}:lezen:{n}", f"Schrijf in woorden: {fmt_groot(D(n))}", in_woorden(n),
+                         data=d, invoer="getalwoord")
         if soort == "lezen":  # cijfers → woorden: kiezen
             for _ in range(50):
                 n = _met_nullen(rng, rng.randint(3, min(5, p["max_cijfers"])))
@@ -232,8 +272,21 @@ class Plaatswaarde(_Getallen):
                 rest -= waarde
         return [f"{romeins(n)}: " + ", ".join(delen), f"Samen: {n}."]
 
+    def lees_vraag(self, v, tekst):
+        if v.invoer == "getalwoord":
+            return lees_getalwoord(tekst, v.antwoord)
+        return super().lees_vraag(v, tekst)
+
     def diagnose_lezen(self, v, getal):
         d = v.data
+        if d.get("typen") and isinstance(getal, str):
+            if any(c.isdigit() for c in getal):
+                return "getalwoord_cijfers", "Schrijf het getal in woorden, met letters."
+            buur = next((b for b in _buren_van(d["getal"]) if _woordvorm(in_woorden(b)) == _woordvorm(getal)), None)
+            if buur is not None:
+                return "nul_vergeten", (f"Dat is {fmt_groot(D(buur))}. Tel de plaatsen: een 0 zeg je niet, maar hij "
+                                        "telt.")
+            return None
         if d["soort"] in ("schrijven", "herstructureren") and isinstance(getal, Decimal):
             juist, kind = str(int(v.antwoord)), str(int(getal)) if getal == getal.to_integral_value() else ""
             if d["soort"] == "schrijven" and kind and len(kind) < len(juist) and juist.replace("0", "") == kind.replace("0", ""):
@@ -964,6 +1017,7 @@ SPIEKBRIEF = [
     ("  Herstructureren: 13 T = 1 H + 3 T, dus 4 H + 13 T + 5 E = 535.", ""),
     ("  1 miljoen = 1 000 000 · 1 miljard = 1 000 000 000 · 2,5 miljoen = 2 500 000", ""),
     ("  Romeins: I 1 · V 5 · X 10 · L 50 · C 100 · D 500 · M 1000; IV = 4, XC = 90.", ""),
+    *relaties.SPIEK,
     ("", ""),
     ("AFRONDEN", "accent"),
     ("  Kijk naar het cijfer rechts: 0-4 naar beneden, 5-9 naar boven.", ""),
