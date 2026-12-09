@@ -90,6 +90,16 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen.
 - [ ] ▶ **W6 · 0.51.0 · `w6-meetkunde-data`:** B5 Rasterveld + B6 weergaven; C7 + C8 (het domein Data, kans en
   logica); C9 de nieuwe vraagstukstructuren.
+  **Deelplan:** (1) B5 het rasterveld (een invoer-object: vakjes kleuren met pijltjes + spatie of een klik, zoals het
+  honderdveld) + nieuw **Meetkunde › Spiegelen** (spiegelen over een as op het rasterveld; symmetrieassen tellen en
+  draaien herkennen als keuzevraag). (2) B6 figuren en lijnen op het rooster + nieuw **Meetkunde › Figuren** (vlakke
+  figuren benoemen en eigenschappen, wie ben ik, ∥ en ⊥, ruimtefiguren: ribben, zijvlakken, hoekpunten, een grondplan
+  met getallen, de ontvouwing van een kubus) + Schatkaart: het assenstelsel vanaf L5. (3) Het domein **Data, kans en
+  logica** (10de domein, vóór Vraagstukken) met **Tabellen en grafieken** (staafdiagram, lijndiagram en tabel
+  aflezen; de mediaan), **Kans** (zeker, mogelijk, onmogelijk; de kans als breuk) en **Sorteren en logica** (Venn als
+  beeld, keuzevraag). (4) C9: de nieuwe structuren bij Vraagstukken › Oplossen (gemiddelde, ongelijke verdeling,
+  mengsel, intrest, groeipercentage).
+  **Nu:** (1).
 - [ ] **Bevroren · 0.52.x (1–10 feb):** alleen fouten; demo-gegevens (voorbeeldkinderen); volledige test; generale
   repetitie.
 
