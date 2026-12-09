@@ -663,7 +663,10 @@ Tot de schooldemo van **maandag 15 februari 2027**: **Wiskunde L3–L6 af** volg
 (testen, generale repetitie). **Bijgestuurd (de vader, 10/12):** de weken die over zijn, gaan naar de rest van
 Wiskunde (W8 · 0.53.0 getallenrelaties en de kleine open stukken; W9 · 0.54.0 de extra's op het rasterveld, #128) en
 naar Taal (eerst de kaart `werk/taal/README.md`, dan T1, T2 … tot 31/1; wat niet af is, na de demo).
-Na de demo, in deze volgorde: Wiskunde L1–L2 (vanaf maart) → Taal L1–L6 → Frans → de leerlingen (vaardigheidspunten,
+**Bijgestuurd (de vader, 9/12):** W8 en W9 zijn af; de demo schoof 6 maanden op (rond half augustus 2027). De
+tijd tot dan gaat naar **Taal L3–L6**, alle clusters van de kaart (T1 · 0.55.0 … T8 · 0.62.0), de laatste 2 weken
+bevroren.
+Na de demo, in deze volgorde: Wiskunde L1–L2 → Taal L1–L2 → Frans → de leerlingen (vaardigheidspunten,
 rapporten, niveau en wachtwoord per leerling) → servermodus → beveiliging voor scholen. De richting staat in
 [koers.md](koers.md). De tabel hieronder is de oude rij: examens, rekenpuzzels, dagtaak, de schooljaarwissel, coach,
 Avontuur, dictee, het handleidingproject en de publicatie zijn **geparkeerd** tot de vader ze opnieuw inplant;

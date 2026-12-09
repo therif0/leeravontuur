@@ -115,8 +115,8 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
   (ouderdeel › Opmerkingen).
 
 ## Plan
-- `docs/koers.md`: het doel, de vaste datum (de schooldemo op 15 februari 2027), de periodes en de regel voor
-  nieuwe ideeën (een fout die het kind merkt: meteen; past in de periode: in de rij; de rest: geparkeerd als
-  GitHub-issue).
+- `docs/koers.md`: het doel, de vaste datum (de schooldemo, op 9/12 6 maanden opgeschoven naar rond half augustus
+  2027), de periodes en de regel voor nieuwe ideeën (een fout die het kind merkt: meteen; past in de periode: in de
+  rij; de rest: geparkeerd als GitHub-issue).
 - `docs/plan.md`: de details en alle fasen. `werk/wiskunde/README.md`: de kaart van Wiskunde L3–L6 tot de demo.
-- `docs/taal.md`: het plan voor Taal (de keuzes van de vader, de domeinen, de kleuren per zinsdeel en woordsoort).
+- `werk/taal/README.md`: de kaart van Taal L3–L6 tot de demo (T1–T8). `docs/taal.md`: het plan voor Taal (de keuzes van de vader, de domeinen, de kleuren per zinsdeel en woordsoort).

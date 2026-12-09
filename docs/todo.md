@@ -14,8 +14,10 @@ in de huidige periode = in de rij; al de rest = hier geparkeerd. De ideeën zelf
 
 ## Volgende bouwstap (pas na akkoord)
 - [x] **Wiskunde L3–L6 tegen de demo** (0.46–0.52, af op 9/12; de kaart: [werk/wiskunde/README.md](../werk/wiskunde/README.md)).
-- [ ] **Tot 31/1 (de vader, 10/12):** W8 · 0.53.0 getallenrelaties en de kleine open stukken; W9 · 0.54.0 de extra's
-      op het rasterveld (#128); Taal: eerst de kaart `werk/taal/README.md`, dan T1, T2 … De volgorde: [koers.md](koers.md).
+- [x] **De rest van Wiskunde** (de vader, 10/12): W8 · 0.53.0 getallenrelaties en de kleine open stukken; W9 · 0.54.0
+      de extra's op het rasterveld (#128).
+- [ ] **Taal L3–L6 tegen de demo** (de demo schoof 6 maanden op; de vader, 9/12): de kaart
+      [werk/taal/README.md](../werk/taal/README.md) is gekozen, T1–T8. De volgorde: [koers.md](koers.md).
 - [ ] Opruimen voor pyflakes (een kleine aparte branch): ongebruikte imports, twee f-strings zonder {…}, een
       lusvariabele `random` in een test; de imports van `kern/catalogus.py` met een uitleg laten staan. Daarna kan
       pyflakes in de CI (de vader 23/11: akkoord).

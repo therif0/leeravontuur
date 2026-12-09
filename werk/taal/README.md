@@ -1,16 +1,18 @@
-# Taal: de kaart (L3–L6, tot de demo en daarna)
+# Taal: de kaart (L3–L6, tot de demo)
 
-**Status:** in overleg (10/12/2026). De vader koos op 10/12 dat de weken die over zijn na Wiskunde ook naar Taal gaan.
-Deze kaart legt de 24 bronbestanden in deze map en het plan [docs/taal.md](../../docs/taal.md) samen, zoals
-[werk/wiskunde/README.md](../wiskunde/README.md) dat deed voor Wiskunde. **Er wordt niets gebouwd voor de vader de
-vragen onderaan beantwoordt en "actie" zegt.**
+**Status:** klaar voor actie (9/12/2026). De vader koos op 9/12 alle aanbevelingen hieronder en schoof de demo
+6 maanden op: Taal wordt nu helemaal gebouwd vóór de demo, op ons eigen tempo. Deze kaart legt de 24 bronbestanden in
+deze map en het plan [docs/taal.md](../../docs/taal.md) samen, zoals [werk/wiskunde/README.md](../wiskunde/README.md)
+dat deed voor Wiskunde. **Er wordt gebouwd zodra de vader "actie" zegt**, versie per versie (zie Fasen).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** de kaart ligt bij de vader (de vragen per cluster). Wiskunde W8 en W9 worden ondertussen gebouwd.
-- **Wacht op de vader:** de antwoorden op "De vragen" hieronder, en welke clusters vóór 31/1 komen.
-- **Bewijs per versie:** zoals bij Wiskunde (de suite, de lange aapjestest, Gemengd, tmux 80×24 en 120×40).
+- **Nu:** zie de regel met ▶ in **Fasen** hieronder (versie, branch, wat af is, wat nog moet).
+- **Wacht op de vader:** "actie" voor T1; daarna per versie de lijsten om na te kijken (in de PR).
+- **Bewijs per versie:** de suite, de lange aapjestest, Gemengd, tmux 80×24 en 120×40 (toetsen en muis); VERSIE,
+  CHANGELOG, README, `python3 docs/tools/handleiding.py`; een nieuw onderwerp in `NOG_TE_BESCHRIJVEN`.
 - **Valkuilen:** een woordenlijst of tekst voor het kind wordt altijd door de vader nagekeken vóór ze in `main` komt;
-  geen geluid; ASCII-modus zet accenten om (oefeningen met é, ë werken daar niet); hoogstens 10 per menu.
+  geen geluid; ASCII-modus zet accenten om (oefeningen met é, ë werken daar niet); hoogstens 10 per menu; bewaarde
+  ids nooit hernoemen (de kern-ids van Zinsdelen en Werkwoordspelling blijven).
 
 ## Wat er al is
 - **Zinsontleding › Zinsdelen** (0.25): pv, o, lv, mv, wwg, nwg, bwb; stap voor stap of vrij kleuren; de zinnenmachine
@@ -45,7 +47,7 @@ vragen onderaan beantwoordt en "actie" zegt.**
 samen met Wiskunde L1–L2); [luisteren-spreken](luisteren-spreken.md) (geluid); [zinnen-en-teksten-schrijven](zinnen-en-teksten-schrijven.md)
 (vrije teksten kan het programma niet nakijken; later een checklist).
 
-## Menu's (voorstel; de vader beslist)
+## Menu's (gekozen 9/12: het voorstel van Claude)
 De 6 domeinen van taal.md blijven (geen nieuw domein vóór de demo):
 - **Woordsoorten:** Woordsoorten aanduiden (TC1).
 - **Spelling:** Meervoud · Verkleinwoord · Open en gesloten lettergreep · d/t, b/p, ch/g aan het eind · ei/ij, au/ou
@@ -56,21 +58,45 @@ De 6 domeinen van taal.md blijven (geen nieuw domein vóór de demo):
 - **Werkwoordspelling:** + Alle tijden. **Zinsontleding:** + Soorten zinnen, + Zin bouwen.
 - **Begrijpend lezen:** Teksten lezen (TC7).
 
-## Planning tot de demo (3 weken, 11–31 januari; elke versie een eigen branch en PR)
-| Versie | Wat (aanbeveling) | Waarom eerst |
-|---|---|---|
-| **T1 · 0.55.0** | TC1 Woordsoorten + TC5 Alle tijden | het ontwerp ligt klaar, de zinnen en werkwoorden bestaan; het grijze domein wordt het eerst echt |
-| **T2 · 0.56.0** | TC2 Spelling van woorden (TB2, TB4) | wat het kind van het 4de–6de het meest oefent; de woordenlijsten kijkt de vader na in de PR |
-| **T3 · 0.57.0** | TC4 Woordenschat + TC3 Hoofdletters en leestekens | lijsten, weinig nieuwe schermen |
-| na de demo | TC6, TC3 (rest), TC7 Begrijpend lezen | TC7 vraagt eerst nagekeken teksten (tijd van de vader) |
+## Fasen (▶ = nu; elke versie een eigen branch en PR, gestapeld zoals W8–W9)
+De demo schoof 6 maanden op (de vader, 9/12): alle clusters komen vóór de demo, in deze volgorde. Elke versie stopt
+pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tegelijk") zodra de vader dat zegt.
+- [ ] ▶ **T1 · 0.55.0 · `t1-woordsoorten`**: TC1 Woordsoorten + TC5 Alle tijden.
+  **Deelplan:** (1) De zinnen: elk woord van de nagekeken zinnen en van de zinnenmachine krijgt zijn woordsoort
+  (vandaag deels; een test bewaakt dat er geen woord zonder soort meer is). (2) **Woordsoorten aanduiden**
+  (`taal.woordsoorten.aanduiden`, het grijze domein wordt echt): het invoer-object van Zinsdelen (TB1), stap voor stap
+  per woordsoort (zn → lidw → bn → ww → de rest; Makkelijk en Normaal) en vrij kleuren met Tab (altijd op Moeilijk),
+  de kleuren per woordsoort uit taal.md. Leerlijn: Makkelijk (4de) zn, lidw, bn, ww, telw, vz, vw (vraag 2); Normaal
+  + bijw; Moeilijk + vnw; Heel moeilijk alles. Denkfouten bn ↔ bijw (*snel*), telw ↔ lidw (*een*), vz ↔ bijw (*op*).
+  Tips = de proefjes (*de/het* ervoor, kan je het vervoegen …), de Leerstof per woordsoort. (3) **Alle tijden**
+  (`taal.werkwoordspelling.alle_tijden`, het 6de onderwerp, vraag 9): welke tijd is het (ott, ovt, vtt, vvt; keuze),
+  zet in de tijd, hebben of zijn (denkfout `ww_hulpww`), de gebiedende wijs; de werkwoordenlijst (144) krijgt per
+  werkwoord het hulpwerkwoord (Claude vult in, de vader kijkt na in de PR).
+- [ ] **T2 · 0.56.0**: TC2 Spelling (1): de woordenlijst met een regel per woord (TB4, `inhoud/taal/spelling/…`, met
+  het leerjaar) en de herhaalbak per woord (vraag 5); het gatenwoord (TB2), de foutenjager in een zin (TB1) en "welke
+  schrijfwijze is juist?" (vraag 4). Onderwerpen: Meervoud, Verkleinwoord, Open en gesloten lettergreep (splitsen als
+  stap op Makkelijk en Normaal, vraag 6).
+- [ ] **T3 · 0.57.0**: TC2 Spelling (2): d/t, b/p, ch/g aan het eind (verlengen als stap op Makkelijk en Normaal,
+  vraag 7), ei/ij en au/ou, de doffe klank (-ig, -lijk), Gemengd (spelling).
+- [ ] **T4 · 0.58.0**: TC3 Tekens en leenwoorden: Hoofdletters en leestekens (TB1), Trema, apostrof, koppelteken
+  (kiezen, vraag 8), Leenwoorden.
+- [ ] **T5 · 0.59.0**: TC4 Woordenschat: Synoniemen en tegenstellingen, Uitdrukkingen en spreekwoorden, Woorden maken
+  (samenstellingen en afleidingen, de tussenletters op Moeilijk; vraag 10), Taal en mensen (vraag 11; tussentaal alleen
+  herkennen, nooit als juist antwoord).
+- [ ] **T6 · 0.60.0**: TC6 Zinsontleding+: Soorten zinnen, Zin bouwen (de ordenlijst, B2), zinsdelen verplaatsen.
+- [ ] **T7 · 0.61.0**: TC7 Begrijpend lezen (1): het scherm Leestekst (TB5: de tekst, de vragen, "waar staat het?"
+  licht op) + de teksten van het 5de (10).
+- [ ] **T8 · 0.62.0**: TC7 Begrijpend lezen (2): de teksten van het 4de en het 6de (10 + 10), tekstsoorten en
+  literatuur (vraag 12).
+- [ ] **Bevroren (de laatste 2 weken vóór de demo):** alleen fouten; volledige test; generale repetitie.
 
-Snijlijn als het krap wordt (in deze volgorde schrappen, nooit de stabiliteit): T3, dan de doffe klank en ei/ij uit
-T2. Lukt alles sneller (W8–W9 vroeger af), dan schuift T1 naar december.
+Elke lijst voor het kind (woorden, uitdrukkingen, teksten) schrijft Claude met per stuk de regel en het leerjaar; de
+vader kijkt ze na in de PR (vraag 3). Wat er al is, blijft werken; geen migratie (alleen nieuwe kern-ids).
 
-## De vragen (met de aanbeveling van Claude)
-| # | Vraag | Aanbeveling |
+## Gekozen (de vader, 9/12/2026: "Let's do your recommendations")
+| # | Vraag | Gekozen |
 |---|---|---|
-| 1 | Welke clusters vóór de demo? | **T1, T2, T3** zoals hierboven; Begrijpend lezen na de demo |
+| 1 | Welke clusters vóór de demo? | **alle**: T1–T8 hierboven (de demo schoof 6 maanden op) |
 | 2 | Woordsoorten op Makkelijk (4de) al met vz en vw (zoals Op.stap)? ([woordsoorten](woordsoorten.md)) | ja |
 | 3 | Wie maakt de woordenlijsten (spelling, woordenschat)? | Claude, met per woord de regel en het leerjaar; de vader kijkt ze na in de PR |
 | 4 | Spelling zonder dictee: welke vormen? | gatenwoord (TB2), foutenjager in een zin (TB1) en "welke schrijfwijze is juist?" (meerkeuze) |
@@ -80,5 +106,9 @@ T2. Lukt alles sneller (W8–W9 vroeger af), dan schuift T1 naar december.
 | 8 | Accenten en trema: typen of kiezen? ([apostrof-trema](apostrof-trema-koppelteken-afkortingen.md)) | kiezen (meerkeuze); typen alleen waar geen teken nodig is |
 | 9 | Werkwoordspelling: een 6de onderwerp "Alle tijden"? ([werkwoordspelling](werkwoordspelling.md)) | ja (hebben/zijn erbij in de lijst) |
 | 10 | Samenstellingen en afleidingen: Woordenschat of Spelling? ([samenstellingen](samenstellingen-afleidingen.md)) | Woordenschat, met de tussenletters (-s-, -e(n)-) op Moeilijk |
-| 11 | Taalgebruik (formeel, dialect): een onderwerp "Taal en mensen" in Woordenschat? ([taalgebruik](taalgebruik.md)) | ja, maar na de demo; tussentaal alleen herkennen, nooit als juist antwoord |
-| 12 | Begrijpend lezen: wie schrijft de teksten, hoeveel? ([begrijpend-lezen](begrijpend-lezen.md)) | Claude, 10 per leerjaar (L4–L6), de vader leest na; na de demo |
+| 11 | Taalgebruik (formeel, dialect): een onderwerp "Taal en mensen" in Woordenschat? ([taalgebruik](taalgebruik.md)) | ja, vóór de demo (T5); tussentaal alleen herkennen, nooit als juist antwoord |
+| 12 | Begrijpend lezen: wie schrijft de teksten, hoeveel? ([begrijpend-lezen](begrijpend-lezen.md)) | Claude, 10 per leerjaar (L4–L6), de vader leest na; vóór de demo (T7–T8) |
+| | De menu's | het voorstel hierboven (geen nieuw domein, het hoofdmenu blijft) |
+
+## Afwijkingen en kleine keuzes (bijhouden per versie)
+- (nog niets)
