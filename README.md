@@ -12,8 +12,11 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   Tijd, geld en snelheid, Meetkunde, Vraagstukken) › een onderwerp. Bij elk onderwerp: **Enter** = een reeks van
   10, **V** = vrij oefenen, **S** = leerstof, en waar het kan **T** = 60 seconden, **Z** = 20 sommen en
   **H** = tabel-oefening. Onderaan staat welke toetsen er zijn; je kunt er ook op klikken.
-- **Eenheden omzetten:** lengte (km … mm), massa (t … mg), inhoud (hl … ml), oppervlakte (km² … mm², ha, a,
-  ca; vanaf het 5de leerjaar) en volume (m³, dm³, cm³ en de liter; vanaf het 6de), of alles **door elkaar**
+- **Eenheden omzetten:** lengte (km … mm), massa (t … mg), inhoud (hl … ml), oppervlakte (m², dm², cm² vanaf het
+  4de leerjaar; km² … mm², ha, a, ca vanaf het 5de) en volume (m³, dm³, cm³ en de liter; vanaf het 6de), of alles
+  **door elkaar**
+  - **Maten gemengd** (0.50) zet er af en toe een vraag uit het echte leven tussen: een **thermometer, maatbeker of
+    weegschaal aflezen**, schatten (hoe zwaar is een appel?), de juiste eenheid kiezen, en bruto, netto en tarra
   - **Vrij oefenen:** zoveel vragen als je wil, met een tip (**F1**) en uitleg na elk antwoord.
   - **Reeks van 10:** daarna je score en uitleg bij elke fout. Het programma herkent typische denkfouten,
     bv. *"je schoof de komma de verkeerde kant op"*.
@@ -84,19 +87,23 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - herkent denkfouten: het percentage als antwoord, alleen de korting berekend, de korting opgeteld …
 - **Tijd, geld en snelheid:**
   - **de klok**: een echte wijzerklok in een eigen venster (of in de terminal) lezen en de wijzers zetten, tijden in woorden ("vijf voor half vier"), 24 uur (antwoorden op een digitaal klokje),
-    later en vroeger; herkent o.a. "half vier gelezen als 4.30"
+    later en vroeger; herkent o.a. "half vier gelezen als 4.30"; sinds 0.50 ook de dagdelen ('s morgens, 's avonds …) en
+    de ankerstap (bij "vijf voor vier" tel je vanaf 4.00 u)
   - tijd: u, min en s omrekenen, *"135 min = ? u ? min"* (typ `2 u 15 min`), tijdsduur en aankomstuur
     (typ `11.15`); herkent *"je rekende met 100 in plaats van 60"*
-  - geld: euro en cent, wisselgeld, wat je samen betaalt
-  - snelheid (vanaf het 6de): afstand = snelheid × tijd, en km/u ↔ m/s in het 1ste middelbaar
+  - de kalender (0.50): welke dag is het over 10 dagen, hoeveel dagen tot …, in welke eeuw (vanaf het 5de)
+  - geld: euro en cent, wisselgeld, wat je samen betaalt; sinds 0.50 een bedrag met zo weinig mogelijk biljetten en
+    munten (in een tabel), en vanaf het 5de winst en verlies
+  - snelheid (vanaf het 5de): afstand = snelheid × tijd, en km/u ↔ m/s in het 1ste middelbaar
 - **Meetkunde:**
   - oppervlakte en omtrek op een **cm²-rooster** (tel de vakjes en de randjes; ook halve vakjes bij een driehoek)
   - **formules** voor rechthoek, vierkant, driehoek, parallellogram, trapezium, cirkel en het volume van balk en
-    kubus, met de formule ingevuld in de uitleg
+    kubus, met de formule ingevuld in de uitleg; sinds 0.50 ook de ruit, de regelmatige veelhoek, de oppervlakte van
+    balk en kubus, het volume van een cilinder en "hoe bereken je …?" (de formule in woorden kiezen)
   - **hoeken** benoemen bij een tekening of een aantal graden, de derde hoek van een driehoek (6de)
   - **schatkaart**: lees de coördinaat af (`C4`) of zet een kruisje met de pijltjes of de muis; in het 1ste
     middelbaar een assenstelsel met negatieve getallen
-  - **schaal** (6de): 1 : 1000, van de kaart naar het echt en terug
+  - **schaal** (vanaf het 5de): 1 : 1000, van de kaart naar het echt en terug; de schaal zoeken in het 6de
 - **Vraagstukken:**
   - verhaaltjes in **4 stappen**: lees (gegevens aanduiden, kiezen wat er gevraagd wordt), plan, reken in het
     **klad** (typ `0,75 x 3,20 = 2,40`; elke regel wordt nagekeken) en controleer (kan het kloppen?)

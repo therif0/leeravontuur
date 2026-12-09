@@ -78,9 +78,17 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen.
 - [x] **W4 · 0.49.0 · `w4-breuken`:** B4 Invultabel, B8 het geheel zoeken; C4; C9 Verhoudingen.
   **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen.
-- [ ] ▶ **W5 · 0.50.0 · `w5-meten`:** C5 (met B6 verticale schaal: Aflezen) + C6.
-  **Nu:** nog niet begonnen (branch vanaf `w4-breuken`).
-- [ ] **W6 · 0.51.0 · `w6-meetkunde-data`:** B5 Rasterveld + B6 weergaven; C7 + C8 (het domein Data, kans en
+- [x] **W5 · 0.50.0 · `w5-meten`:** C5 (met B6 verticale schaal: Aflezen) + C6.
+  **Deelplan:** (1) C6 kern: Klok tot op 1 minuut in L3, dagdelen, ankerstap (soort + tip); Tijd + `kalender`
+  (dagen tellen, welke dag) en `eeuw` (jaartal → eeuw); Geld + `stukken` (zo weinig mogelijk munten en biljetten,
+  met de invultabel B4) en `winst` (winst en verlies); Snelheid vanaf L5 met ronde tijden. (2) C5 leerlijnen:
+  oppervlakte (m², dm², cm²) vanaf L4 in de eenhedentabel; Formules + ruit, regelmatige veelhoek, oppervlakte van
+  balk en kubus, cilinder, de formule in woorden (meerkeuze); Schaal vanaf L5 (de schaal zoeken in L6). (3) B6 de
+  verticale schaal (thermometer, maatbeker, weegschaal) + een verborgen kern-onderwerp `wiskunde.meten.echt`
+  ("Meten in het echt": aflezen, referentiematen, de eenheid kiezen, bruto/netto/tarra) dat tussen de vragen van
+  Meten › Maten gemengd komt (geen nieuw menu-item).
+  **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen.
+- [ ] ▶ **W6 · 0.51.0 · `w6-meetkunde-data`:** B5 Rasterveld + B6 weergaven; C7 + C8 (het domein Data, kans en
   logica); C9 de nieuwe vraagstukstructuren.
 - [ ] **Bevroren · 0.52.x (1–10 feb):** alleen fouten; demo-gegevens (voorbeeldkinderen); volledige test; generale
   repetitie.
@@ -157,6 +165,23 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   midden in "1 × 9", #124 de uitleg van breuken blijft plat als ze gestapeld niet past.
 - **W4, nakijken door de vader:** de situaties bij "recht of omgekeerd evenredig?" en de verhalen bij de regel van drie
   en verhoudingsgewijs vergelijken (`kern/wiskunde/verhoudingen.py`: `SITUATIES`, `DRIE`, `RELATIEF`).
+
+- **W5:** alles ingepast. **Meten in het echt** (`wiskunde.meten.echt`) is een kern-onderwerp zonder eigen menu-item:
+  in **Maten gemengd** (Reeks van 10 en Vrij oefenen, niet de Tabel-oefening) is 1 vraag op 4 een vraag in het echt
+  (`MatenMetEcht` in `kern/wiskunde/echt.py`). De antwoorden staan onder het eigen id (een nieuw bewaard id, geen
+  migratie; `reeks.vaardigheid_van`), zodat herhalen en Gemengd ze gewoon kennen; het menu-item Maten gemengd telt
+  beide ids. De verticale schaal (B6, `Meetschaal`) heeft hoogstens 9 streepjes (past bij 80 × 24) en de waarde ligt
+  altijd op een streepje; de weegschaal wijst aan met ◀, de thermometer en de maatbeker zijn gevuld.
+- **W5, leerlijnen:** Meten in het echt: L3 aflezen (thermometer, maatbeker), schatten, de eenheid kiezen; L4 +
+  weegschaal en bruto/netto/tarra; vanaf L5 onder nul en kommagetallen. Formules: L5 + ruit, regelmatige veelhoek,
+  de formule in woorden; L6/m1 + oppervlakte van balk en kubus, cilinder. Schaal L5 zonder "de schaal zoeken" (L6).
+  Oppervlakte in de eenhedentabel in L4 alleen m², dm², cm² (`opp_eenheden`). Klok L3 per minuut; Tijd: weekdag
+  vanaf L3, kalender vanaf L4, eeuw vanaf L5; Geld: stukken vanaf L3 (zonder 50 c in L3), winst vanaf L5; Snelheid
+  vanaf L5 met ronde tijden.
+- **W5, kleine fouten hersteld:** "Wat is de volume?" werd "Wat is het volume?"; een maat (50 g) breekt niet meer
+  over twee regels (`terminal/tekst.py`, getest).
+- **W5, nakijken door de vader:** de referentiematen (een appel ± 200 g …) en de situaties bij "welke eenheid?"
+  (`kern/wiskunde/echt.py`, REFERENTIES en EENHEID_KIEZEN).
 
 ## Waarom
 De 42 werkbestanden (van 4/12, uit het leerplan Op.stap; de vader stak er veel werk in) vragen elk om oefeningen die

@@ -95,6 +95,12 @@ def is_maten(o):
     return o is MATEN
 
 
+def vaardigheid_van(o, v):
+    """Onder welke vaardigheid het antwoord op vraag v komt: die van het onderwerp, behalve bij een onderwerp dat
+    vragen van een ander onderwerp tussen de zijne zet (Maten gemengd met Meten in het echt, 0.50)."""
+    return o.vaardigheid_van(v) if hasattr(o, "vaardigheid_van") else o.id
+
+
 def is_lang(vaardigheid):
     o = ONDERWERPEN.get(vaardigheid)
     return bool(o and o.lang)

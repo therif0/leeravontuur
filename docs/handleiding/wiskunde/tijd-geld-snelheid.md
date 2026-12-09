@@ -38,7 +38,7 @@ Bij een tijdsduur en een aankomstuur telt de uitleg in stapjes tot het volle uur
 <!-- auto:leerlijn wiskunde.eenheden.tijd -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | omrekenen (u, min, s …), 2 u 15 min = ? min, tijdsduur | + 135 min = ? u ? min, aankomstuur | idem | idem | idem |
+| **soorten vragen** | omrekenen (u, min, s …), 2 u 15 min = ? min, tijdsduur, weekdag | + 135 min = ? u ? min, aankomstuur, kalender | + eeuw | idem | idem |
 | **minuten in stappen van** | 15 | 5 | idem | 1 | idem |
 | **omrekenen tussen** | u ↔ min, min ↔ s, dag ↔ u | u ↔ min, min ↔ s, dag ↔ u, week ↔ dagen | u ↔ min, min ↔ s, dag ↔ u, week ↔ dagen, jaar ↔ maanden | idem | idem |
 | **tijdsduur hoogstens (minuten)** | 90 | 150 | 240 | 300 | 360 |
@@ -50,6 +50,8 @@ Bij een tijdsduur en een aankomstuur telt de uitleg in stapjes tot het volle uur
 - met 100 gerekend in plaats van met 60
 - 60 minuten niet omgezet in een uur
 - vermenigvuldigd in plaats van gedeeld (of omgekeerd)
+- de eeuw gelijk genomen aan de honderdtallen (1302 ligt in de 14de eeuw, niet de 13de)
+- gerekend alsof elke maand 30 dagen heeft
 <!-- /auto -->
 
 ## De klok
@@ -120,8 +122,8 @@ Zonder kleur of in ASCII ziet de klok er zo uit:
 <!-- auto:leerlijn wiskunde.eenheden.klok -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | de wijzerklok lezen, woorden → cijfers, cijfers → woorden, de wijzers zetten, later | + 24 uur, vroeger | idem | idem | de wijzerklok lezen, cijfers → woorden, de wijzers zetten, 24 uur, later, vroeger |
-| **minuten (lezen) in stappen van** | 5 | 1 | idem | idem | idem |
+| **soorten vragen** | de wijzerklok lezen, woorden → cijfers, cijfers → woorden, de wijzers zetten, later, dagdeel, anker | + 24 uur, vroeger | idem | idem | de wijzerklok lezen, cijfers → woorden, de wijzers zetten, 24 uur, later, vroeger |
+| **minuten (lezen) in stappen van** | 1 | idem | idem | idem | idem |
 | **later/vroeger: hoogstens (minuten)** | 60 | 120 | 180 | 240 | 300 |
 | **ook over middernacht** | nee | idem | idem | ja | idem |
 <!-- /auto -->
@@ -153,10 +155,12 @@ IN WOORDEN
   3.15 kwart over drie   3.40 tien over half vier
   3.20 tien voor half vier   3.45 kwart voor vier
   3.25 vijf voor half vier   3.55 vijf voor vier
+  Ankerstap: zoek eerst het vaste punt. Vijf over half vier: half vier = 3.30, + 5 = 3.35.
 
 24 UUR
   Na de middag tel je 12 bij het uur: 3.15 's middags = 15.15 u.
   00.00 u = middernacht   12.00 u = de middag
+  's nachts 0–6 u   's morgens 6–12 u   's middags 12–18 u   's avonds 18–24 u
 
 LATER EN VROEGER
   Een uur heeft 60 minuten! Tel in stapjes tot het volle uur.
@@ -182,8 +186,9 @@ voor een paar stuks fruit. Typ het bedrag met een komma (`8,80`); een `€` ervo
 <!-- auto:leerlijn wiskunde.eenheden.geld -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | euro → cent, cent → euro, wisselgeld | + samen betalen | idem | idem | idem |
+| **soorten vragen** | euro → cent, cent → euro, wisselgeld, stukken | + samen betalen | + winst | idem | idem |
 | **bedragen tot (cent)** | 999 | 2000 | 9999 | idem | idem |
+| **munten** | 2000, 1000, 500, 200, 100 | + 50 | idem | idem | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -191,6 +196,9 @@ voor een paar stuks fruit. Typ het bedrag met een komma (`8,80`); een `€` ervo
 <!-- auto:denkfouten wiskunde.eenheden.geld -->
 - de komma verkeerd: 1 euro = 100 cent
 - opgeteld in plaats van afgetrokken
+- het juiste bedrag, maar niet met zo weinig mogelijk stukken
+- de winst of het verlies voor één stuk berekend (niet × het aantal)
+- wat je verkoopt gegeven in plaats van de winst
 <!-- /auto -->
 
 ## Snelheid
@@ -206,10 +214,10 @@ minuten eerst om in uren (30 min = 0,5 u).
 <!-- auto:leerlijn wiskunde.eenheden.snelheid -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | — | — | — | afstand, tijd, snelheid | + km/u ↔ m/s |
-| **tijden (minuten)** | — | — | — | 30, 60, 90, 120, 180 | + 15, 45, 150 |
+| **soorten vragen** | — | — | afstand, tijd, snelheid | idem | + km/u ↔ m/s |
+| **tijden (minuten)** | — | — | 60, 120, 180 | + 30, 90 | + 15, 45, 150 |
 
-— = komt nog niet aan bod in het 3de leerjaar, 4de leerjaar en 5de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt nog niet aan bod in het 3de leerjaar en 4de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -232,11 +240,19 @@ TIJD
   Tijdsduur: tel in stapjes tot het volle uur.
   8.45 u → 9.00 u = 15 min, 9.00 u → 10.20 u = 1 u 20 min, samen 1 u 35 min
 
+KALENDER
+  30 dagen: april, juni, september, november. Februari 28 (of 29), de rest 31.
+  Na 7 dagen is het weer dezelfde dag.
+  De 14de eeuw = 1301 tot 1400. 1302 → 13 + 1 = 14de eeuw.
+
 GELD
   1 euro = 100 cent      € 3,45 = 345 cent      275 cent = € 2,75
   Wisselgeld = wat je betaalt − de prijs.  € 20 − € 12,35 = € 7,65
+  Zo weinig mogelijk stukken: begin met het grootste. € 37 = 20 + 10 + 5 + 2
+  Winst = verkoopprijs − inkoopprijs (per stuk, dan × het aantal).
+  Verlies: je verkoopt goedkoper dan je kocht.
 
-SNELHEID  (6de leerjaar)
+SNELHEID
   afstand = snelheid × tijd      tijd = afstand : snelheid
   snelheid = afstand : tijd
   60 km/u = 60 km in 1 uur.  30 min = 0,5 u   15 min = 0,25 u

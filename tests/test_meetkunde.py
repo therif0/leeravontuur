@@ -100,7 +100,8 @@ class TestGeneratoren(unittest.TestCase):
 
     def test_niveaus(self):
         self.assertTrue(MK.ROOSTER.aangeboden("3"))
-        self.assertFalse(MK.SCHAAL.aangeboden("5"))
+        self.assertFalse(MK.SCHAAL.aangeboden("4"))  # 0.50: vanaf het 5de leerjaar
+        self.assertTrue(MK.SCHAAL.aangeboden("5"))
         self.assertTrue(MK.SCHAAL.aangeboden("6"))
         for _ in range(100):
             self.assertNotIn(MK.FORMULES.maak("5").data["soort"], ("cirkel_opp", "balk_volume"))

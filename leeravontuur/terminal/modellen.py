@@ -12,7 +12,7 @@ from fractions import Fraction
 
 from ..kern.getal import fmt
 from ..kern.modellen import (Breukbalk, Breukbalken, Figuur, Getallenlijn, Groepjes, Hoek, Honderdveld, Kaart,
-                             Procentstrook, Wijzerklok)
+                             Meetschaal, Procentstrook, Wijzerklok)
 from . import thema
 
 HOOGTE = 4
@@ -183,7 +183,40 @@ def teken_model(s, y, model, x0=8, uitslag=None, tekst="", breedte=None, goed_bi
         return teken_hoek(s, y, model.graden, x0)
     if isinstance(model, Wijzerklok):
         return teken_klok(s, y, model, x0, uitslag=uitslag, tekst=tekst)
+    if isinstance(model, Meetschaal):
+        return teken_meetschaal(s, y, model, x0)
     return 0, 0
+
+
+# ---- meten: de verticale schaal (B6) ---------------------------------------------------------------------------
+
+VULLING = {"thermometer": ("███", "fout"), "maatbeker": ("≈≈≈", "accent"), "weegschaal": None}
+BODEM = {"thermometer": ("╰●●●╯", "fout"), "maatbeker": ("└───┘", "dim"), "weegschaal": ("┴───┴", "dim")}
+
+
+def teken_meetschaal(s, y, m, x0=8):
+    """Een thermometer, maatbeker of weegschaal rechtop: de eenheid bovenaan, dan elk streepje (de grootste waarde
+    bovenaan; een getal bij elke label_elke), onderaan de bodem. De thermometer en de maatbeker zijn gevuld tot de
+    waarde, de weegschaal wijst ze aan met ◀. Geeft (hoogte, breedte)."""
+    streepjes = m.streepjes()[::-1]
+    labels = {w: fmt(w) for w in streepjes if m.heeft_label(w)}
+    lb = max(len(t) for t in labels.values())
+    s.put(y, x0, m.eenheid.rjust(lb), "dim")
+    kx = x0 + lb + 1  # het streepje, dan de buis van 3 breed tussen twee randen
+    vulling = VULLING[m.toestel]
+    for i, w in enumerate(streepjes):
+        r = y + 1 + i
+        if w in labels:
+            s.put(r, x0, labels[w].rjust(lb), "bold")
+        s.put(r, kx, "─┤" if w in labels else " ┤", "dim")
+        vol = vulling is not None and w <= m.waarde
+        s.put(r, kx + 2, vulling[0] if vol else "   ", vulling[1] if vol else "dim")
+        s.put(r, kx + 5, "│", "dim")
+        if vulling is None and w == m.waarde:
+            s.put(r, kx + 7, "◀", "accent")
+    bodem, rol = BODEM[m.toestel]
+    s.put(y + 1 + len(streepjes), kx + 1, bodem, rol)
+    return len(streepjes) + 2, lb + 9
 
 
 # ---- procenten -----------------------------------------------------------------------------------------

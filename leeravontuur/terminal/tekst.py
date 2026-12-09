@@ -3,8 +3,10 @@
 import re
 import textwrap
 
-# de spatie in 9 971 683 (daar breekt een getal nooit) en in € 6 (het bedrag blijft bij het euroteken)
-_DUIZENDTAL = re.compile(r"(?<=\d) (?=\d{3}(?!\d))|(?<=€) (?=\d)")
+# de spatie in 9 971 683 (daar breekt een getal nooit), in € 6 (het bedrag blijft bij het euroteken) en in 50 g
+# (een maat blijft bij haar eenheid, 0.50)
+_EENHEDEN = "km|hm|dam|m|dm|cm|mm|kg|hg|dag|g|dg|cg|mg|hl|dal|l|dl|cl|ml|°C|ha|u|min|s"
+_DUIZENDTAL = re.compile(rf"(?<=\d) (?=\d{{3}}(?!\d))|(?<=€) (?=\d)|(?<=\d) (?=(?:{_EENHEDEN})(?![\w]))")
 _VAST = "\u00a0"  # textwrap breekt niet op een harde spatie
 
 

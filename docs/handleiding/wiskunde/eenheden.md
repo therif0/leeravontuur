@@ -97,7 +97,8 @@ de liters (hl, dal, l, dl, cl, ml) eronder: zo zie je dat 1 dm³ = 1 l.
 | **cijfers na de komma in het antwoord** | 0 | idem | 2 | 3 | idem |
 | **getal in de vraag kleiner dan** | 1000 | 10 000 | 100 000 | 1 000 000 | 10 000 000 |
 | **antwoord kleiner dan** | 10 000 | 100 000 | 1 000 000 | 10 000 000 | 100 000 000 |
-| **soorten eenheden** | lengte, massa, inhoud | idem | + oppervlakte | + volume | idem |
+| **soorten eenheden** | lengte, massa, inhoud | + oppervlakte | idem | + volume | idem |
+| **opp_eenheden** |  | m², dm², cm² |  | idem | idem |
 <!-- /auto -->
 
 "Komma hoogstens zoveel eenheden verschuiven" = hoe ver de twee eenheden uit elkaar liggen (km → m is 3).

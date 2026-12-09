@@ -2,6 +2,25 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.50.0 — Meten in het echt, de kalender en geld
+Alles staat bij een onderwerp dat er al was (geen nieuwe menu's).
+- **Meten › Maten gemengd**: af en toe een vraag uit het echte leven tussen de omzettingen: een **thermometer,
+  maatbeker of weegschaal aflezen** (hoeveel is één streepje waard?), **schatten** (hoe zwaar is een appel?), **de
+  juiste eenheid kiezen** (km of m?) en vanaf het 4de **bruto, netto en tarra**.
+- **Meten › Oppervlakte**: m², dm² en cm² al vanaf het 4de.
+- **Meten › Formules**: vanaf het 5de de **ruit**, de **regelmatige veelhoek** en "**hoe bereken je …?**" (de formule
+  in woorden kiezen); in het 6de ook de **oppervlakte van een balk en een kubus** en het **volume van een cilinder**.
+  Het programma ziet het als je het volume berekent in plaats van de oppervlakte, of maar één zijvlak.
+- **Meetkunde › Schaal** al vanaf het 5de; de schaal zelf zoeken in het 6de.
+- **Tijd › De klok**: de **dagdelen** (3.45 u is 's nachts) en de **ankerstap** (bij "vijf voor vier" tel je vanaf
+  4.00 u); in het 3de per minuut.
+- **Tijd › Uren en minuten**: de **kalender**: welke dag is het over 10 dagen, hoeveel dagen tot …, en vanaf het
+  5de **in welke eeuw** (1302 = de 14de eeuw).
+- **Tijd › Geld**: een bedrag met **zo weinig mogelijk biljetten en munten** (vul de tabel in), en vanaf het 5de
+  **winst en verlies**.
+- **Tijd › Snelheid** al vanaf het 5de (afstand, tijd en snelheid).
+- Een maat (50 g, 12 m²) wordt niet meer over twee regels gebroken.
+
 ## 0.49.0 — Breuken zoals op papier, procenten en verhoudingen
 - **Breuken staan nu zoals op papier**: de teller boven de streep, de noemer eronder, in de vraag, in het antwoord en
   in de uitleg (past de uitleg zo niet, dan blijft ze op één regel). Je antwoord typ je in twee vakjes: eerst de

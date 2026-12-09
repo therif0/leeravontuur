@@ -72,8 +72,8 @@ class TestGeneratoren(unittest.TestCase):
 
     def test_niveaus(self):
         self.assertTrue(T.TIJD.aangeboden("3"))
-        self.assertFalse(T.SNELHEID.aangeboden("5"))
-        self.assertTrue(T.SNELHEID.aangeboden("6"))
+        self.assertFalse(T.SNELHEID.aangeboden("4"))
+        self.assertTrue(T.SNELHEID.aangeboden("5"))  # sinds 0.50 vanaf het 5de, met ronde tijden
         for _ in range(100):  # km/u ↔ m/s pas in het 1ste middelbaar
             self.assertNotEqual(T.SNELHEID.maak("6").data["soort"], "omzetten")
 

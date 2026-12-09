@@ -8,7 +8,7 @@ from decimal import Decimal
 
 from ..getal import fmt, lees_getal
 from ..klad import oplossing_van
-from ..modellen import KOLOMLETTERS, Figuur, Hoek, Kaart, fmt_geheel
+from ..modellen import KOLOMLETTERS, Figuur, Hoek, Kaart, fmt_geheel, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 
 D = Decimal
@@ -137,7 +137,24 @@ FIGUREN = {  # figuur: (naam, wat, eenheid)
     "driehoek_opp": ("driehoek", "oppervlakte", "cm²"), "parallellogram_opp": ("parallellogram", "oppervlakte", "cm²"),
     "trapezium_opp": ("trapezium", "oppervlakte", "cm²"), "cirkel_omtrek": ("cirkel", "omtrek", "cm"),
     "cirkel_opp": ("cirkel", "oppervlakte", "cm²"), "balk_volume": ("balk", "volume", "cm³"),
-    "kubus_volume": ("kubus", "volume", "cm³")}
+    "kubus_volume": ("kubus", "volume", "cm³"),
+    # 0.50: ruit, regelmatige veelhoek, oppervlakte van balk en kubus, cilinder
+    "ruit_opp": ("ruit", "oppervlakte", "cm²"), "veelhoek_omtrek": ("veelhoek", "omtrek", "cm"),
+    "balk_opp": ("balk", "oppervlakte", "cm²"), "kubus_opp": ("kubus", "oppervlakte", "cm²"),
+    "cilinder_volume": ("cilinder", "volume", "cm³")}
+MATEN = ("l", "b", "h", "z", "B", "r", "D", "d", "n")  # de maten in de data van een vraag
+LIDWOORD = {"oppervlakte": "de oppervlakte", "omtrek": "de omtrek", "volume": "het volume"}
+VEELHOEKEN = {5: "vijfhoek", 6: "zeshoek", 8: "achthoek", 10: "tienhoek"}
+# de formule in woorden (meerkeuze "Hoe bereken je …?")
+WOORDEN = {
+    "rechthoek_opp": "lengte × breedte", "rechthoek_omtrek": "2 × (lengte + breedte)",
+    "vierkant_opp": "zijde × zijde", "vierkant_omtrek": "4 × zijde",
+    "driehoek_opp": "basis × hoogte : 2", "parallellogram_opp": "basis × hoogte",
+    "trapezium_opp": "(grote basis + kleine basis) × hoogte : 2", "cirkel_omtrek": "2 × π × straal",
+    "cirkel_opp": "π × straal × straal", "balk_volume": "lengte × breedte × hoogte",
+    "kubus_volume": "zijde × zijde × zijde", "ruit_opp": "grote diagonaal × kleine diagonaal : 2",
+    "veelhoek_omtrek": "aantal zijden × zijde", "balk_opp": "2 × (l × b + l × h + b × h)",
+    "kubus_opp": "6 × zijde × zijde", "cilinder_volume": "π × straal × straal × hoogte"}
 
 
 class Formules(_Meetkunde):
@@ -150,13 +167,17 @@ class Formules(_Meetkunde):
                   "omtrek_ipv_opp": "de omtrek berekend in plaats van de oppervlakte",
                   "opp_ipv_omtrek": "de oppervlakte berekend in plaats van de omtrek",
                   "maar_2_zijden": "maar 2 zijden opgeteld voor de omtrek",
-                  "straal_diameter": "straal en diameter verwisseld"}
+                  "straal_diameter": "straal en diameter verwisseld",
+                  "volume_ipv_opp": "het volume berekend in plaats van de oppervlakte",
+                  "een_zijvlak": "maar één zijvlak berekend (een kubus heeft er 6)"}
 
     def spiekbrief(self):
         return SPIEKBRIEF_OPPERVLAKTE
 
     def maak_met(self, p, rng, data=None):
         soort = self.soort(p, rng, data)
+        if soort == "formule_woorden":
+            return self._woorden(p, rng)
         fig, wat, eenheid = FIGUREN[soort]
         d = {"soort": soort, "onderwerp": soort}
 
@@ -191,18 +212,44 @@ class Formules(_Meetkunde):
             d.update(r=str(r), diameter=diameter)
             tekst = (f"Een cirkel heeft een diameter van {fmt(2 * r)} cm." if diameter else
                      f"Een cirkel heeft een straal van {fmt(r)} cm.") + " Neem π = 3,14."
+        elif fig == "ruit":
+            gd = maat(4)
+            kd = maat(2, max(2, int(gd) - 1))
+            d.update(D=str(gd), d=str(kd))
+            tekst = f"Een ruit heeft diagonalen van {fmt(gd)} cm en {fmt(kd)} cm."
+        elif fig == "veelhoek":
+            n, z = rng.choice(list(VEELHOEKEN)), maat(2)
+            d.update(n=n, z=str(z))
+            tekst = f"Een regelmatige {VEELHOEKEN[n]} heeft zijden van {fmt(z)} cm."
+        elif fig == "cilinder":
+            r, h = D(rng.randint(1, 5)), D(rng.randint(2, 10))
+            d.update(r=str(r), h=str(h), diameter=False)
+            tekst = f"Een cilinder heeft een straal van {fmt(r)} cm en een hoogte van {fmt(h)} cm. Neem π = 3,14."
         else:  # balk
             l, b, h = maat(2, 12), maat(2, 10), maat(2, 10)
             d.update(l=str(l), b=str(b), h=str(h))
             tekst = f"Een balk is {fmt(l)} cm lang, {fmt(b)} cm breed en {fmt(h)} cm hoog."
         antwoord = self.bereken(soort, d)
-        maten = "x".join(f"{k}{d[k]}" for k in ("l", "b", "h", "z", "B", "r") if k in d)
-        return Vraag(self.id, f"{self.id}:{soort}:{maten}{'d' if d.get('diameter') else ''}", f"{tekst} Wat is de {wat}?",
+        maten = "x".join(f"{k}{d[k]}" for k in MATEN if k in d)
+        return Vraag(self.id, f"{self.id}:{soort}:{maten}{'d' if d.get('diameter') else ''}", f"{tekst} Wat is {LIDWOORD[wat]}?",
                      antwoord, eenheid=eenheid, data=d)
+
+    def _woorden(self, p, rng):
+        """Hoe bereken je de oppervlakte van een driehoek? (de formule in woorden kiezen)"""
+        kan = [s for s in p["soorten"] if s in WOORDEN]
+        soort = rng.choice(kan)
+        fig, wat, _ = FIGUREN[soort]
+        naam = "regelmatige veelhoek" if fig == "veelhoek" else fig
+        fout = [w for s, w in WOORDEN.items() if s != soort and w != WOORDEN[soort]]
+        ook = [WOORDEN[s] for s in kan if s != soort and FIGUREN[s][0] == fig]  # van dezelfde figuur: de valkuil
+        opties = list(dict.fromkeys([WOORDEN[soort]] + ook + rng.sample(fout, 6)))[:4]
+        d = {"soort": "formule_woorden", "figuur": soort, "onderwerp": "formule_woorden", "klad": "nee"}
+        return Vraag(self.id, f"{self.id}:formule_woorden:{soort}", f"Hoe bereken je {LIDWOORD[wat]} van een {naam}?",
+                     invoer="meerkeuze", data=d, **meerkeuze(opties, WOORDEN[soort], rng))
 
     @staticmethod
     def bereken(soort, d):
-        g = {k: D(w) for k, w in d.items() if k in ("l", "b", "h", "z", "B", "r")}
+        g = {k: D(w) for k, w in d.items() if k in MATEN}
         return {
             "rechthoek_opp": lambda: g["l"] * g["b"], "rechthoek_omtrek": lambda: 2 * (g["l"] + g["b"]),
             "vierkant_opp": lambda: g["z"] * g["z"], "vierkant_omtrek": lambda: 4 * g["z"],
@@ -210,14 +257,28 @@ class Formules(_Meetkunde):
             "trapezium_opp": lambda: (g["B"] + g["b"]) * g["h"] / 2, "cirkel_omtrek": lambda: 2 * PI * g["r"],
             "cirkel_opp": lambda: PI * g["r"] * g["r"], "balk_volume": lambda: g["l"] * g["b"] * g["h"],
             "kubus_volume": lambda: g["z"] ** 3,
+            "ruit_opp": lambda: g["D"] * g["d"] / 2, "veelhoek_omtrek": lambda: g["n"] * g["z"],
+            "balk_opp": lambda: 2 * (g["l"] * g["b"] + g["l"] * g["h"] + g["b"] * g["h"]),
+            "kubus_opp": lambda: 6 * g["z"] * g["z"], "cilinder_volume": lambda: PI * g["r"] * g["r"] * g["h"],
         }[soort]()
 
     klad = "ja"
 
     def oplossing(self, v):
+        if v.data["soort"] == "formule_woorden":
+            return None
         d, s, a = v.data, v.data["soort"], fmt(v.antwoord)
-        f = {k: fmt(D(w)) for k, w in d.items() if k in ("l", "b", "h", "z", "B", "r")}
+        f = {k: fmt(D(w)) for k, w in d.items() if k in MATEN}
+        if s == "balk_opp":
+            vlakken = [D(d["l"]) * D(d["b"]), D(d["l"]) * D(d["h"]), D(d["b"]) * D(d["h"])]
+            return oplossing_van(f"{f['l']} × {f['b']} = {fmt(vlakken[0])}", f"{f['l']} × {f['h']} = {fmt(vlakken[1])}",
+                                 f"{f['b']} × {f['h']} = {fmt(vlakken[2])}",
+                                 f"2 × ({fmt(vlakken[0])} + {fmt(vlakken[1])} + {fmt(vlakken[2])}) = {a}")
         regel = {
+            "ruit_opp": f"{f.get('D')} × {f.get('d')} : 2 = {a}",
+            "veelhoek_omtrek": f"{f.get('n')} × {f.get('z')} = {a}",
+            "kubus_opp": f"6 × {f.get('z')} × {f.get('z')} = {a}",
+            "cilinder_volume": f"3,14 × {f.get('r')} × {f.get('r')} × {f.get('h')} = {a}",
             "rechthoek_opp": f"{f.get('l')} × {f.get('b')} = {a}",
             "rechthoek_omtrek": f"2 × ({f.get('l')} + {f.get('b')}) = {a}",
             "vierkant_opp": f"{f.get('z')} × {f.get('z')} = {a}",
@@ -237,10 +298,21 @@ class Formules(_Meetkunde):
         return lees_getal(tekst)
 
     def uitleg(self, v):
+        if v.data["soort"] == "formule_woorden":
+            s = v.data["figuur"]
+            fig, wat, _ = FIGUREN[s]
+            return [f"{wat.capitalize()} van een {'regelmatige veelhoek' if fig == 'veelhoek' else fig} = {WOORDEN[s]}."]
         d, s, a = v.data, v.data["soort"], fmt(v.antwoord)
-        f = {k: fmt(D(w)) for k, w in d.items() if k in ("l", "b", "h", "z", "B", "r")}
+        f = {k: fmt(D(w)) for k, w in d.items() if k in MATEN}
         eenheid = v.eenheid
         regels = {
+            "ruit_opp": f"Oppervlakte = D × d : 2 = {f.get('D')} × {f.get('d')} : 2 = {a} {eenheid}",
+            "veelhoek_omtrek": f"Omtrek = {f.get('n')} zijden × {f.get('z')} = {a} {eenheid}",
+            "balk_opp": f"Oppervlakte = 2 × (l × b + l × h + b × h) = 2 × ({f.get('l')} × {f.get('b')} + "
+                        f"{f.get('l')} × {f.get('h')} + {f.get('b')} × {f.get('h')}) = {a} {eenheid}",
+            "kubus_opp": f"Oppervlakte = 6 zijvlakken × z × z = 6 × {f.get('z')} × {f.get('z')} = {a} {eenheid}",
+            "cilinder_volume": f"Volume = grondvlak × hoogte = 3,14 × {f.get('r')} × {f.get('r')} × {f.get('h')} = "
+                               f"{a} {eenheid}",
             "rechthoek_opp": f"Oppervlakte = lengte × breedte = {f.get('l')} × {f.get('b')} = {a} {eenheid}",
             "rechthoek_omtrek": f"Omtrek = 2 × (lengte + breedte) = 2 × ({f.get('l')} + {f.get('b')}) = {a} {eenheid}",
             "vierkant_opp": f"Oppervlakte = zijde × zijde = {f.get('z')} × {f.get('z')} = {a} {eenheid}",
@@ -260,11 +332,25 @@ class Formules(_Meetkunde):
             uit.append("Een driehoek is de helft van een parallellogram met dezelfde basis en hoogte: daarom : 2.")
         elif s == "trapezium_opp":
             uit.append("Twee dezelfde trapeziums vormen samen een parallellogram: daarom : 2.")
+        elif s == "ruit_opp":
+            uit.append("Een ruit is de helft van de rechthoek rond haar diagonalen: daarom : 2.")
+        elif s == "balk_opp":
+            uit.append("Een balk heeft 6 zijvlakken: telkens 2 dezelfde.")
         return uit
 
     def tip(self, v):
         s = v.data["soort"]
-        if s.startswith("cirkel"):
+        if s == "formule_woorden":
+            return "Denk aan een tekening: wat vermenigvuldig je, en moet je daarna nog delen?"
+        if s in ("balk_opp", "kubus_opp"):
+            return "De oppervlakte van een balk of kubus = alle zijvlakken samen (er zijn er 6)."
+        if s == "ruit_opp":
+            return "Ruit: grote diagonaal × kleine diagonaal : 2."
+        if s == "veelhoek_omtrek":
+            return "Een regelmatige veelhoek heeft zijden die even lang zijn: tel ze en vermenigvuldig."
+        if s == "cilinder_volume":
+            return "Volume van een cilinder = grondvlak (een cirkel: π × r × r) × hoogte."
+        if s.startswith(("cirkel", "cilinder")):
             return "Straal = de helft van de diameter. Omtrek = 2 × π × r, oppervlakte = π × r × r."
         return {"driehoek_opp": "Driehoek: basis × hoogte, en dan : 2.",
                 "trapezium_opp": "Trapezium: (grote basis + kleine basis) × hoogte : 2.",
@@ -276,7 +362,13 @@ class Formules(_Meetkunde):
         if getal is None or getal == v.antwoord:
             return None
         d, s = v.data, v.data["soort"]
-        if s in ("driehoek_opp", "trapezium_opp") and getal == 2 * v.antwoord:
+        if s == "formule_woorden":
+            return None
+        if s == "balk_opp" and getal == self.bereken("balk_volume", d):
+            return "volume_ipv_opp", "Dat is het volume. De oppervlakte = alle zijvlakken samen."
+        if s == "kubus_opp" and getal == D(d["z"]) ** 2:
+            return "een_zijvlak", "Dat is maar één zijvlak. Een kubus heeft er 6."
+        if s in ("driehoek_opp", "trapezium_opp", "ruit_opp") and getal == 2 * v.antwoord:
             return "deel_door_2_vergeten", "Je vergat te delen door 2."
         if s.startswith(("rechthoek", "vierkant")):
             ander = s.replace("_opp", "_X").replace("_omtrek", "_opp").replace("_X", "_omtrek")
@@ -558,6 +650,10 @@ SPIEKBRIEF_OPPERVLAKTE = [
     ("  cirkel       omtrek = 2 × π × r      opp = π × r × r", ""),
     ("               (π ≈ 3,14; straal r = de helft van de diameter d)", ""),
     ("  balk         volume = l × b × h      kubus  volume = z × z × z", ""),
+    ("  ruit         opp = D × d : 2 (de diagonalen)", ""),
+    ("  regelmatige veelhoek   omtrek = aantal zijden × zijde", ""),
+    ("  balk         opp = 2 × (l × b + l × h + b × h)   kubus  opp = 6 × z × z", ""),
+    ("  cilinder     volume = π × r × r × h", ""),
 ]
 
 SPIEKBRIEF_MEETKUNDE = [

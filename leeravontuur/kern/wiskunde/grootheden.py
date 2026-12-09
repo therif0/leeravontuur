@@ -9,6 +9,7 @@ from decimal import Decimal
 
 from ..getal import fmt, lees_getal
 from ..klad import oplossing_van
+from ..modellen import Invultabel, invul_tekst, invul_waarden, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from .procenten import geld
 
@@ -94,19 +95,42 @@ OMREKENEN = [  # (groot, groot meervoud, klein, factor)
     ("jaar", "jaar", "maanden", 12)]
 
 
+DAGEN = ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"]
+MAANDEN = [("januari", 31), ("februari", 28), ("maart", 31), ("april", 30), ("mei", 31), ("juni", 30),
+           ("juli", 31), ("augustus", 31), ("september", 30), ("oktober", 31), ("november", 30), ("december", 31)]
+KALENDER = ("weekdag", "kalender", "eeuw")  # geen klad bij weekdag en eeuw
+
+
+def rang(n):
+    """14 → '14de', 1 → '1ste', 8 → '8ste', 21 → '21ste'."""
+    return f"{n}{'ste' if n in (1, 8) or n >= 20 else 'de'}"
+
+
+def eeuw(jaar):
+    """1302 → 14, 1300 → 13 (de 13de eeuw loopt van 1201 tot 1300)."""
+    return (jaar - 1) // 100 + 1
+
+
 class Tijd(_Grootheid):
     id = "wiskunde.eenheden.tijd"
     naam = "Tijd"
     spiek_kop = "TIJD"
+
+    def kop_op_spiekbrief(self, v):
+        return "KALENDER" if v.data.get("soort") in KALENDER else self.spiek_kop
     omschrijving = "uren, minuten, seconden en tijdsduur"
     denkfouten = {"tijd_met_100": "met 100 gerekend in plaats van met 60",
                   "tijd_uur_vergeten": "60 minuten niet omgezet in een uur",
-                  "tijd_verkeerde_kant": "vermenigvuldigd in plaats van gedeeld (of omgekeerd)"}
+                  "tijd_verkeerde_kant": "vermenigvuldigd in plaats van gedeeld (of omgekeerd)",
+                  "tijd_eeuw": "de eeuw gelijk genomen aan de honderdtallen (1302 ligt in de 14de eeuw, niet de 13de)",
+                  "tijd_maand_30": "gerekend alsof elke maand 30 dagen heeft"}
 
     def maak_met(self, p, rng, data=None):
         soort = self.soort(p, rng, data)
         d = {"soort": soort, "onderwerp": soort}
         stap = p["stap"]
+        if soort in KALENDER:
+            return getattr(self, "_" + soort)(rng, d)
         if soort == "omrekenen":
             i = rng.randrange(p["omrekenen"])
             groot, mv, klein, f = OMREKENEN[i]
@@ -139,7 +163,42 @@ class Tijd(_Grootheid):
                      f"Je vertrekt om {klok_tekst(begin)}. De rit duurt {duur_tekst(duur)}. Hoe laat kom je aan?",
                      D(begin + duur), data=d, invoer="klok", verwacht_tekst=klok_tekst(begin + duur))
 
+    def _weekdag(self, rng, d):
+        """Vandaag is het dinsdag. Welke dag is het over 10 dagen? (kies)"""
+        start, n = rng.randrange(7), rng.choice([2, 3, 4, 5, 8, 9, 10, 12, 14, 15, 20, 21])
+        j = (start + n) % 7
+        fout = [x for x in ((j - 1) % 7, (j + 1) % 7, start, (j + 2) % 7) if x != j]
+        opties = [DAGEN[j]] + [DAGEN[x] for x in dict.fromkeys(fout)][:3]
+        d.update(start=start, n=n, klad="nee")
+        return Vraag(self.id, f"{self.id}:weekdag:{start}+{n}",
+                     f"Vandaag is het {DAGEN[start]}. Welke dag is het over {n} dagen?", invoer="meerkeuze", data=d,
+                     **meerkeuze(opties, DAGEN[j], rng))
+
+    def _kalender(self, rng, d):
+        """Hoeveel dagen van 25 maart tot 3 april? Over het einde van de maand heen."""
+        m = rng.randrange(12)
+        naam, lengte = MAANDEN[m]
+        dag1 = rng.randint(lengte - 9, lengte - 1)
+        dag2 = rng.randint(1, 12)
+        volgende = MAANDEN[(m + 1) % 12][0]
+        d.update(m=m, dag1=dag1, dag2=dag2)
+        return Vraag(self.id, f"{self.id}:kalender:{dag1}{naam}>{dag2}",
+                     f"Hoeveel dagen is het van {dag1} {naam} tot {dag2} {volgende}?", D(lengte - dag1 + dag2),
+                     eenheid="dagen", data=d)
+
+    def _eeuw(self, rng, d):
+        """In welke eeuw ligt het jaar 1302? (soms een rond honderdtal: 1300 ligt in de 13de eeuw)"""
+        jaar = rng.randrange(1000, 2001, 100) if rng.random() < 0.2 else rng.randint(101, 2025)
+        d.update(jaar=jaar, klad="nee")
+        return Vraag(self.id, f"{self.id}:eeuw:{jaar}", f"In welke eeuw ligt het jaar {jaar}?", D(eeuw(jaar)),
+                     eenheid="eeuw", data=d, verwacht_tekst=f"de {rang(eeuw(jaar))} eeuw")
+
     def lees_vraag(self, v, tekst):
+        if v.invoer == "meerkeuze":
+            return super().lees_vraag(v, tekst)
+        if v.data.get("soort") == "eeuw":  # "14", "14de" of "de 14de eeuw"
+            m = re.search(r"\d+", tekst or "")
+            return D(m.group()) if m else None
         if v.invoer == "duur":
             return lees_duur(tekst)
         if v.invoer == "klok":
@@ -149,6 +208,21 @@ class Tijd(_Grootheid):
     def uitleg(self, v):
         d = v.data
         s = d["soort"]
+        if s == "weekdag":
+            weken, rest = divmod(d["n"], 7)
+            stuk = f"{d['n']} dagen = {weken} {'week' if weken == 1 else 'weken'} en {rest} dag{'en' if rest != 1 else ''}"
+            return [f"{stuk}. Na een hele week is het weer {DAGEN[d['start']]}.",
+                    f"Nog {rest} dag{'en' if rest != 1 else ''} verder: {DAGEN[(d['start'] + d['n']) % 7]}."]
+        if s == "kalender":
+            naam, lengte = MAANDEN[d["m"]]
+            return [f"{naam.capitalize()} heeft {lengte} dagen: van {d['dag1']} tot {lengte} {naam} is "
+                    f"{lengte - d['dag1']} dagen.", f"Dan nog {d['dag2']}: {lengte - d['dag1']} + {d['dag2']} = "
+                    f"{v.antwoord} dagen."]
+        if s == "eeuw":
+            j, e = d["jaar"], eeuw(d["jaar"])
+            return [f"De {rang(e)} eeuw loopt van {(e - 1) * 100 + 1} tot {e * 100}.",
+                    f"Dus {j} ligt in de {rang(e)} eeuw" + (" (een rond honderdtal hoort nog bij de eeuw ervoor)."
+                                                         if j % 100 == 0 else f": {j // 100} + 1 = {e}.")]
         if s == "omrekenen":
             groot, mv, klein, f = OMREKENEN[d["i"]]
             if d["richting"] == "naar_klein":
@@ -172,6 +246,12 @@ class Tijd(_Grootheid):
 
     def oplossing(self, v):
         d, s = v.data, v.data["soort"]
+        if s == "kalender":
+            lengte = MAANDEN[d["m"]][1]
+            return oplossing_van(f"{lengte} − {d['dag1']} = {lengte - d['dag1']}",
+                                 f"{lengte - d['dag1']} + {d['dag2']} = {v.antwoord}")
+        if s in KALENDER:
+            return None
         if s == "omrekenen":
             f, n = OMREKENEN[d["i"]][3], d["n"]
             return oplossing_van(f"{n} × {f} = {n * f}" if d["richting"] == "naar_klein" else f"{n * f} : {f} = {n}")
@@ -194,7 +274,14 @@ class Tijd(_Grootheid):
         return oplossing_van(f"{klok_tekst(b)} + {du} min = {klok_tekst(b + du)}")
 
     def tip(self, v):
-        if v.data["soort"] == "omrekenen":
+        s = v.data["soort"]
+        if s == "weekdag":
+            return "Na 7 dagen is het weer dezelfde dag. Haal er eerst de hele weken af."
+        if s == "kalender":
+            return "Hoeveel dagen heeft de maand? Tel eerst tot het einde van de maand, dan verder."
+        if s == "eeuw":
+            return "De 1ste eeuw = de jaren 1 tot 100. Dus het jaar 250 ligt in de 3de eeuw."
+        if s == "omrekenen":
             groot, _, klein, f = OMREKENEN[v.data["i"]]
             return f"1 {groot} = {f} {klein}. Naar een kleinere eenheid: maal. Naar een grotere: gedeeld door."
         return "Een uur heeft 60 minuten, geen 100! Tel in stapjes tot het volle uur."
@@ -204,6 +291,19 @@ class Tijd(_Grootheid):
             return None
         d = v.data
         s = d["soort"]
+        if s == "eeuw":
+            if getal == d["jaar"] // 100 and d["jaar"] % 100:
+                return "tijd_eeuw", f"De {rang(d['jaar'] // 100)} eeuw eindigt met {d['jaar'] // 100 * 100}. " \
+                                    f"{d['jaar']} komt daarna."
+            if getal == d["jaar"] // 100 + 1 and d["jaar"] % 100 == 0:
+                return "tijd_eeuw", f"{d['jaar']} is het laatste jaar van de {rang(d['jaar'] // 100)} eeuw."
+            return None
+        if s == "kalender":
+            if getal == 30 - d["dag1"] + d["dag2"] and MAANDEN[d["m"]][1] != 30:
+                return "tijd_maand_30", f"{MAANDEN[d['m']][0].capitalize()} heeft {MAANDEN[d['m']][1]} dagen, niet 30."
+            return None
+        if s == "weekdag":
+            return None
         if s == "omrekenen":
             f, n = OMREKENEN[d["i"]][3], D(d["n"])
             klein = d["richting"] == "naar_klein"
@@ -246,11 +346,18 @@ class Geld(_Grootheid):
     spiek_kop = "GELD"
     omschrijving = "euro en cent, betalen en wisselgeld"
     denkfouten = {"geld_komma": "de komma verkeerd: 1 euro = 100 cent",
-                  "wisselgeld_opgeteld": "opgeteld in plaats van afgetrokken"}
+                  "wisselgeld_opgeteld": "opgeteld in plaats van afgetrokken",
+                  "geld_niet_minst": "het juiste bedrag, maar niet met zo weinig mogelijk stukken",
+                  "geld_per_stuk": "de winst of het verlies voor één stuk berekend (niet × het aantal)",
+                  "geld_omzet": "wat je verkoopt gegeven in plaats van de winst"}
 
     def maak_met(self, p, rng, data=None):
         soort = self.soort(p, rng, data)
         d = {"soort": soort, "onderwerp": soort}
+        if soort == "stukken":
+            return self._stukken(p, rng, d)
+        if soort == "winst":
+            return self._winst(rng, d)
         if soort in ("euro_naar_cent", "cent_naar_euro"):
             cent = rng.randint(101, p["max_cent"])
             d["cent"] = cent
@@ -278,9 +385,50 @@ class Geld(_Grootheid):
                      f"Een {a} kost € {geld(pa)}, een {b} € {geld(pb)}. Wat betaal je voor {na} {amv} en "
                      f"{nb} {bmv}?", totaal, eenheid="euro", data=d, verwacht_tekst=f"{geld(totaal)} euro")
 
+    def _stukken(self, p, rng, d):
+        """Betaal € 37,50 met zo weinig mogelijk biljetten en munten: per biljet of munt hoeveel (de invultabel)."""
+        munten = p.get("munten") or [2000, 1000, 500, 200, 100]
+        stap = min(munten)
+        cent = rng.randrange(6 * 100, 2 * munten[0] + munten[0] // 2, stap)
+        aantallen, rest = [], cent
+        for m in munten:
+            aantallen.append(rest // m)
+            rest %= m
+        if rest or sum(aantallen) < 3:
+            return self._stukken(p, rng, d)
+        d.update(cent=cent, munten=munten, aantallen=aantallen, klad="nee")
+        model = Invultabel(["geld", "aantal"], [[munt_tekst(m) for m in munten], [None] * len(munten)])
+        bedrag = geld(D(cent) / 100)
+        return Vraag(self.id, f"{self.id}:stukken:{cent}",
+                     f"Betaal € {bedrag} met zo weinig mogelijk briefjes en munten. Hoeveel van elk? (0 = geen)",
+                     invul_tekst(str(a) for a in aantallen), invoer="invultabel", model=model, data=d)
+
+    def _winst(self, rng, d):
+        """Winst en verlies: een winkelier koopt n dingen en verkoopt ze duurder (of goedkoper)."""
+        ding, mv = rng.choice(HANDEL)
+        n, inkoop = rng.randint(3, 25), rng.randint(4, 30)
+        verlies = rng.random() < 0.25
+        verkoop = inkoop - rng.randint(1, 3) if verlies else inkoop + rng.randint(2, 9)
+        verschil = abs(verkoop - inkoop) * n
+        d.update(n=n, inkoop=inkoop, verkoop=verkoop, ding=ding, verlies=verlies)
+        woord = "verlies" if verlies else "winst"
+        return Vraag(self.id, f"{self.id}:winst:{n}:{inkoop}>{verkoop}",
+                     f"Een winkelier koopt {n} {mv} aan € {inkoop} en verkoopt ze aan € {verkoop} per stuk. "
+                     f"Hoeveel {woord} maakt hij?", D(verschil), eenheid="euro", data=d)
+
     def uitleg(self, v):
         d = v.data
         s = d["soort"]
+        if s == "stukken":
+            delen = [f"{a} × {munt_tekst(m)}" for a, m in zip(d["aantallen"], d["munten"]) if a]
+            return ["Begin met het grootste briefje dat past, dan het volgende, …",
+                    f"€ {geld(D(d['cent']) / 100)} = " + " + ".join(delen) + "."]
+        if s == "winst":
+            per = abs(d["verkoop"] - d["inkoop"])
+            woord = "verlies" if d["verlies"] else "winst"
+            return [f"Per stuk: € {d['verkoop']} − € {d['inkoop']} = € {per} winst."
+                    if not d["verlies"] else f"Per stuk: € {d['inkoop']} − € {d['verkoop']} = € {per} verlies.",
+                    f"{d['n']} stuks: {d['n']} × € {per} = € {v.antwoord} {woord}."]
         if s == "euro_naar_cent":
             return [f"1 euro = 100 cent, dus × 100: € {geld(D(d['cent']) / 100)} = {d['cent']} cent."]
         if s == "cent_naar_euro":
@@ -295,6 +443,12 @@ class Geld(_Grootheid):
 
     def oplossing(self, v):
         d, s = v.data, v.data["soort"]
+        if s == "stukken":
+            return None
+        if s == "winst":
+            per = abs(d["verkoop"] - d["inkoop"])
+            hoog, laag = max(d["verkoop"], d["inkoop"]), min(d["verkoop"], d["inkoop"])
+            return oplossing_van(f"{hoog} − {laag} = {per}", f"{d['n']} × {per} = {v.antwoord}")
         if s == "euro_naar_cent":
             return oplossing_van(f"{fmt(D(d['cent']) / 100)} × 100 = {d['cent']}")
         if s == "cent_naar_euro":
@@ -306,6 +460,10 @@ class Geld(_Grootheid):
                              f"{fmt(d['na'] * pa)} + {fmt(d['nb'] * pb)} = {fmt(v.antwoord)}")
 
     def tip(self, v):
+        if v.data["soort"] == "stukken":
+            return "Neem eerst zoveel mogelijk van het grootste briefje, dan van het volgende."
+        if v.data["soort"] == "winst":
+            return "Reken eerst de winst (of het verlies) voor één stuk uit, dan voor alle stuks."
         if v.data["soort"] == "wisselgeld":
             return "Wisselgeld = wat je betaalt − de prijs. Of tel aan tot het briefje."
         return "1 euro = 100 cent. De komma schuift 2 plaatsen."
@@ -315,12 +473,36 @@ class Geld(_Grootheid):
             return None
         d = v.data
         s = d["soort"]
+        if s == "stukken":
+            try:
+                gegeven = [int(w) for w in invul_waarden(getal)]
+            except ValueError:
+                return None
+            if len(gegeven) == len(d["munten"]) and sum(a * m for a, m in zip(gegeven, d["munten"])) == d["cent"]:
+                return "geld_niet_minst", "Dat is wel het juiste bedrag, maar het kan met minder stukken."
+            return None
+        if s == "winst":
+            per = abs(d["verkoop"] - d["inkoop"])
+            if getal == per:
+                return "geld_per_stuk", f"€ {per} is voor één stuk. Hij verkoopt er {d['n']}."
+            if getal == d["n"] * d["verkoop"]:
+                return "geld_omzet", "Dat is wat hij voor alles krijgt. Trek er af wat hij zelf betaalde."
+            return None
         if s in ("euro_naar_cent", "cent_naar_euro") and getal in (v.antwoord * 10, v.antwoord / 10,
                                                                     v.antwoord * 100, v.antwoord / 100):
             return "geld_komma", "Let op de komma: 1 euro = 100 cent, dus de komma schuift 2 plaatsen."
         if s == "wisselgeld" and getal == d["briefje"] + D(d["prijs"]):
             return "wisselgeld_opgeteld", "Wisselgeld: je trekt de prijs af van wat je betaalt."
         return None
+
+
+HANDEL = [("vaas", "vazen"), ("bal", "ballen"), ("lamp", "lampen"), ("pot honing", "potten honing"),
+          ("T-shirt", "T-shirts"), ("plant", "planten")]
+
+
+def munt_tekst(cent):
+    """2000 → '€ 20', 50 → '50 c'."""
+    return f"€ {cent // 100}" if cent >= 100 else f"{cent} c"
 
 
 # ---- snelheid --------------------------------------------------------------------------------------------
@@ -332,7 +514,7 @@ REIZIGERS = [("Een fietser", "fietst", 12, 24, 4), ("Een auto", "rijdt", 60, 120
 class Snelheid(_Grootheid):
     id = "wiskunde.eenheden.snelheid"
     naam = "Snelheid"
-    spiek_kop = "SNELHEID  (6de leerjaar)"
+    spiek_kop = "SNELHEID"
     omschrijving = "afstand, tijd en snelheid (km/u, m/s)"
     denkfouten = {"snelheid_bewerking": "vermenigvuldigd in plaats van gedeeld (of omgekeerd)",
                   "snelheid_minuten": "minuten niet omgezet in uren",
@@ -431,11 +613,19 @@ SPIEKBRIEF = [
     ("  Tijdsduur: tel in stapjes tot het volle uur.", ""),
     ("  8.45 u → 9.00 u = 15 min, 9.00 u → 10.20 u = 1 u 20 min, samen 1 u 35 min", ""),
     ("", ""),
+    ("KALENDER", "accent"),
+    ("  30 dagen: april, juni, september, november. Februari 28 (of 29), de rest 31.", ""),
+    ("  Na 7 dagen is het weer dezelfde dag.", ""),
+    ("  De 14de eeuw = 1301 tot 1400. 1302 → 13 + 1 = 14de eeuw.", ""),
+    ("", ""),
     ("GELD", "accent"),
     ("  1 euro = 100 cent      € 3,45 = 345 cent      275 cent = € 2,75", ""),
     ("  Wisselgeld = wat je betaalt − de prijs.  € 20 − € 12,35 = € 7,65", ""),
+    ("  Zo weinig mogelijk stukken: begin met het grootste. € 37 = 20 + 10 + 5 + 2", ""),
+    ("  Winst = verkoopprijs − inkoopprijs (per stuk, dan × het aantal).", ""),
+    ("  Verlies: je verkoopt goedkoper dan je kocht.", ""),
     ("", ""),
-    ("SNELHEID  (6de leerjaar)", "accent"),
+    ("SNELHEID", "accent"),
     ("  afstand = snelheid × tijd      tijd = afstand : snelheid", ""),
     ("  snelheid = afstand : tijd", ""),
     ("  60 km/u = 60 km in 1 uur.  30 min = 0,5 u   15 min = 0,25 u", ""),

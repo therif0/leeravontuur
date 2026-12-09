@@ -8,7 +8,7 @@ import re
 from decimal import Decimal
 
 from ..klad import oplossing_van
-from ..modellen import Wijzerklok
+from ..modellen import Wijzerklok, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from .grootheden import duur_tekst, klok_tekst, lees_klok
 
@@ -74,6 +74,11 @@ def lees_woorden(tekst):
     return None
 
 
+UREN_DAGDEEL = [1, 2, 3, 4, 8, 9, 10, 13, 14, 15, 16, 19, 20, 21, 22]  # niet op de grens van twee dagdelen
+UITLEG_DAGDEEL = {"'s nachts": "0 u en 6 u", "'s morgens": "6 u en 12 u", "'s middags": "12 u en 18 u",
+                  "'s avonds": "18 u en 24 u"}
+
+
 def dagdeel(minuten):
     u = int(minuten) // 60 % 24
     return next(naam for van, tot, naam in DAGDELEN if van <= u < tot)
@@ -91,10 +96,12 @@ SPIEKBRIEF = [
     ("  3.15 kwart over drie   3.40 tien over half vier", ""),
     ("  3.20 tien voor half vier   3.45 kwart voor vier", ""),
     ("  3.25 vijf voor half vier   3.55 vijf voor vier", ""),
+    ("  Ankerstap: zoek eerst het vaste punt. Vijf over half vier: half vier = 3.30, + 5 = 3.35.", ""),
     ("", ""),
     ("24 UUR", "accent"),
     ("  Na de middag tel je 12 bij het uur: 3.15 's middags = 15.15 u.", ""),
     ("  00.00 u = middernacht   12.00 u = de middag", ""),
+    ("  's nachts 0–6 u   's morgens 6–12 u   's middags 12–18 u   's avonds 18–24 u", ""),
     ("", ""),
     ("LATER EN VROEGER", "accent"),
     ("  Een uur heeft 60 minuten! Tel in stapjes tot het volle uur.", ""),
@@ -147,6 +154,10 @@ class Klok(Onderwerp):
         soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
         stap = p["stap"]
         d = {"soort": soort, "onderwerp": soort}
+        if soort == "dagdeel":
+            return self._dagdeel(rng, stap, d)
+        if soort == "anker":
+            return self._anker(rng, d)
         uur = rng.randint(1, 12)
         minuut = rng.randrange(0, 60, stap)
         t = uur % 12 * 60 + minuut
@@ -191,6 +202,27 @@ class Klok(Onderwerp):
                      f"Het is {klok_tekst(begin)}. Hoe laat is het {duur_tekst(duur)} {woord}?", D(eind), data=d,
                      invoer="klok", model=Wijzerklok(begin), verwacht_tekst=klok_tekst(eind))
 
+    def _dagdeel(self, rng, stap, d):
+        """Welk dagdeel is het om 15.20 u? (Geen uur op de grens: 6, 12, 18 of 0 uur.)"""
+        t = rng.choice(UREN_DAGDEEL) * 60 + rng.randrange(0, 60, max(5, stap))
+        d.update(t=t, klad="nee")
+        opties = [naam for _, _, naam in DAGDELEN]
+        return Vraag(self.id, f"{self.id}:dagdeel:{t}", f"Het is {klok_tekst(t)}. Welk dagdeel is dat?",
+                     invoer="meerkeuze", data=d, **meerkeuze(opties, dagdeel(t)))
+
+    def _anker(self, rng, d):
+        """De ankerstap: van welk vast punt tel je bij 'vijf over half vier'? (half vier = 3.30)"""
+        t = rng.randint(1, 12) % 12 * 60 + rng.choice([5, 10, 15, 20, 25, 35, 40, 45, 50, 55])
+        u, m = divmod(t, 60)
+        anker = u * 60 + 30 if 20 <= m <= 40 else u * 60 if m < 20 else (u + 1) * 60
+        kandidaten = [u * 60 + 30, (u + 1) * 60 + 30, u * 60, (u + 1) * 60]
+        d.update(t=t, anker=anker, klad="nee")
+        opties = [klok12(k) for k in sorted(set(k % 720 for k in kandidaten), key=lambda k: kandidaten.index(
+            next(c for c in kandidaten if c % 720 == k)))]
+        return Vraag(self.id, f"{self.id}:anker:{t}",
+                     f"'{woorden(t).capitalize()}': van welk vast punt tel je verder (de ankerstap)?",
+                     invoer="meerkeuze", data=d, **meerkeuze(opties, klok12(anker), rng))
+
     # ---- lezen en nakijken ---------------------------------------------------------------------------
     klad = "ja"  # maar alleen bij later, vroeger en 24 uur (klad_voor)
 
@@ -216,6 +248,8 @@ class Klok(Onderwerp):
         return oplossing_van(f"{klok_tekst(b)} − {du} min = {klok_tekst(eind)}")
 
     def lees_vraag(self, v, tekst):
+        if v.invoer == "meerkeuze":
+            return super().lees_vraag(v, tekst)
         if v.invoer == "klokwoord":
             return lees_woorden(tekst)
         if v.invoer == "wijzers":
@@ -225,6 +259,8 @@ class Klok(Onderwerp):
     def nakijken(self, v, getal):
         if getal is None:
             return False
+        if v.invoer == "meerkeuze":
+            return getal == v.antwoord
         s = v.data["soort"]
         if s == "24uur":
             return getal == v.antwoord
@@ -236,6 +272,14 @@ class Klok(Onderwerp):
         if getal is None or self.nakijken(v, getal):
             return None
         s, d = v.data["soort"], v.data
+        if s == "anker":
+            if lees_klok(getal) is not None and lees_klok(getal) % 720 == (d["anker"] + 60) % 720 and \
+                    d["anker"] % 60 == 30:
+                volgend = GETALLEN[uur12(d["anker"] // 60 + 1)]
+                return "klok_half", f"Half {volgend} is een half uur vóór {volgend}: {klok12(d['anker'])}."
+            return None
+        if s == "dagdeel":
+            return None
         t, g = int(v.antwoord) % 720, int(getal) % 720
         u, m = divmod(t, 60)
         if s in ("lezen", "zetten", "naar_woorden", "woorden_naar"):
@@ -277,6 +321,13 @@ class Klok(Onderwerp):
 
     def uitleg(self, v):
         s, d = v.data["soort"], v.data
+        if s == "dagdeel":
+            return [f"{klok_tekst(d['t'])} ligt tussen {UITLEG_DAGDEEL[dagdeel(d['t'])]}: {dagdeel(d['t'])}."]
+        if s == "anker":
+            t, a = d["t"], d["anker"]
+            stap = (t - a) % 720 if (t - a) % 720 < 360 else (t - a) % 720 - 720
+            return [f"Het vaste punt is {woorden(a)} = {klok12(a)}.",
+                    f"Dan {abs(stap)} minuten {'erbij' if stap > 0 else 'eraf'}: {woorden(t)} = {klok12(t)}."]
         t = int(v.antwoord)
         if s in ("lezen", "zetten"):
             u, m = divmod(t % 720, 60)
@@ -304,9 +355,10 @@ class Klok(Onderwerp):
         s = v.data["soort"]
         if s in ("lezen", "zetten"):
             return "Eerst de korte wijzer (het uur), dan de lange (tel per 5 minuten)."
-        if s in ("naar_woorden", "woorden_naar"):
-            return "Half vier = een half uur vóór vier. Na half: 'vijf over half', voor half: 'vijf voor half'."
-        if s == "24uur":
+        if s in ("naar_woorden", "woorden_naar", "anker"):
+            return ("Ankerstap: zoek eerst het vaste punt (half vier = 3.30, vier uur = 4.00) en tel dan 5 of 10 "
+                    "minuten erbij of eraf.")
+        if s in ("24uur", "dagdeel"):
             return "Na de middag tel je 12 bij het uur."
         return "Tel in stapjes tot het volle uur. Een uur heeft 60 minuten, geen 100!"
 
@@ -316,7 +368,7 @@ class Klok(Onderwerp):
     def kop_op_spiekbrief(self, v):
         s = v.data.get("soort")
         return {"lezen": "DE WIJZERKLOK", "zetten": "DE WIJZERKLOK", "naar_woorden": "IN WOORDEN",
-                "woorden_naar": "IN WOORDEN", "24uur": "24 UUR", "later": "LATER EN VROEGER",
+                "woorden_naar": "IN WOORDEN", "anker": "IN WOORDEN", "24uur": "24 UUR", "dagdeel": "24 UUR", "later": "LATER EN VROEGER",
                 "vroeger": "LATER EN VROEGER"}.get(s)
 
 

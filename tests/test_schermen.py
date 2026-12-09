@@ -283,10 +283,11 @@ class TestReeks(Basis):
         self.assertEqual((len(rijen), rijen[0]["hulp"], rijen[0]["modus"]), (1, 1, "vrij"))
 
     def test_niveau_dat_nog_niet_bestaat(self):
-        """#27: Snelheid bestaat pas vanaf het 6de. Voor een kind van het 5de staat "Hoe moeilijk?" op Moeilijk
-        (Enter werkt meteen); Makkelijk kiezen zegt waarom het niet gaat en zet de keuze op Moeilijk."""
+        """#27: Korting en btw bestaat pas vanaf het 6de (Snelheid sinds 0.50 al in het 5de). Voor een kind van het 5de
+        staat "Hoe moeilijk?" op Moeilijk (Enter werkt meteen); Makkelijk kiezen zegt waarom het niet gaat en zet de
+        keuze op Moeilijk."""
         from leeravontuur.kern.onderwerp import ONDERWERPEN
-        snel = ONDERWERPEN["wiskunde.eenheden.snelheid"]
+        snel = ONDERWERPEN["wiskunde.procenten.korting"]
         o = self.opslag(("Test", "5"))
         scherm, app = self.speel([*naar(snel, toets="Enter", niveau=None), OK,
                                   ESC, ESC, ESC, ESC, ESC, ESC], opslag=o)
@@ -887,7 +888,9 @@ class TestWerkwijze(Basis):
                     continue
                 with self.subTest(oid=oid, jaar=jaar, vraag=v.tekst):
                     from unittest import mock
-                    with mock.patch.object(o, "maak", return_value=v):
+                    from leeravontuur.kern.wiskunde.echt import MatenMetEcht
+                    # Meten in het echt staat in Maten gemengd: daar is dan elke vraag een vraag in het echt
+                    with mock.patch.object(o, "maak", return_value=v), mock.patch.object(MatenMetEcht, "KANS", 1):
                         regels = [k for _ in range(6) for k in [*"12 + 3 = 15", OK]]
                         fout = "1" if v.invoer != "breuk" else "1/7"
                         toetsen = [*naar(o)] + ([] if o.klad_voor(v) == "verplicht" else [TAB])
@@ -1027,7 +1030,9 @@ class TestWerkwijze(Basis):
                     continue
                 with self.subTest(oid=oid, jaar=jaar, vraag=v.tekst):
                     from unittest import mock
-                    with mock.patch.object(o, "maak", return_value=v):
+                    from leeravontuur.kern.wiskunde.echt import MatenMetEcht
+                    # Meten in het echt staat in Maten gemengd: daar is dan elke vraag een vraag in het echt
+                    with mock.patch.object(o, "maak", return_value=v), mock.patch.object(MatenMetEcht, "KANS", 1):
                         regels = [k for _ in range(6) for k in [*"12 + 3 = 15", OK]]
                         toetsen = [*naar(o)] + ([] if o.klad_voor(v) == "verplicht" else [TAB])
                         scherm, _ = self.speel([*toetsen, *regels, F1, F1, F1])
