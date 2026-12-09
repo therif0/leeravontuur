@@ -151,13 +151,18 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
 - **Taal › Zinsontleding** (de eerste stap van Taal, volgens het katholieke leerplan): een zin ontleden, stap voor
   stap zoals op school (pv, onderwerp, lijdend en meewerkend voorwerp; op Moeilijk ook het gezegde, de bwb en zinnen
   met twee persoonsvormen), of vrij kleuren met Tab. De zinnen komen van een zinnenmachine en uit een nagekeken lijst. Elk zinsdeel heeft een eigen kleur en zijn afkorting; F1 geeft de vraag van school en het
-  proefje, daarna de leerstof. De andere delen van Taal (woordsoorten, spelling …) staan al in het menu,
-  in het grijs. Het plan: [docs/taal.md](docs/taal.md).
+  proefje, daarna de leerstof. De andere delen van Taal (spelling …) staan al in het menu, in het
+  grijs. Het plan: [docs/taal.md](docs/taal.md).
 - **Taal › Werkwoordspelling** (0.26): een zin met een gat ("Gisteren ___ Noor in het park. (fietsen)"), stap voor
   stap zoals het denkschema van school (wie doet het, de stam, de regel, de vorm), of meteen typen met Tab.
   Tegenwoordige tijd (ik werk, hij wordt, word jij?), de verleden tijd van zwakke werkwoorden met 't kofschip en
   van sterke werkwoorden (de rijtjes: lopen – liep – gelopen), het voltooid deelwoord (gewerkt, gespeeld,
   gelopen), en een zin van de tegenwoordige naar de verleden tijd zetten.
+  Sinds 0.55 ook **Alle tijden**: welke tijd is het (ott, ovt, vtt, vvt), zet een zin in een andere tijd, hebben of
+  zijn, en de gebiedende wijs.
+- **Taal › Woordsoorten** (0.55): **Woordsoorten aanduiden**: elk woord van een zin zijn woordsoort, met een kleur
+  per woordsoort. Stap voor stap (zn, lidw, bn, ww, dan de rest) op Makkelijk en Normaal, of vrij kleuren met een
+  cijfer (Tab; altijd op Moeilijk). Het programma ziet bn ↔ bijw, telw ↔ lidw (*een*) en vz ↔ bijw (*op*).
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er

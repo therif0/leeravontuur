@@ -2,6 +2,23 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.55.0 — Woordsoorten aanduiden en Alle tijden
+- **Taal › Woordsoorten** is geen grijs menu meer: **Woordsoorten aanduiden**. Elk woord van een zin krijgt zijn
+  woordsoort, met een eigen kleur per woordsoort. Op Makkelijk en Normaal stap voor stap: eerst alle zelfstandige
+  naamwoorden, dan de lidwoorden, de bijvoeglijke naamwoorden, de werkwoorden en tot slot de rest (met een cijfer).
+  Met Tab (en altijd op Moeilijk) kleur je vrij: elk woord een cijfer van 1 tot 9. Makkelijk (4de): zn, lidw, bn,
+  ww, telw, vz en vw; Normaal (5de) ook het bijwoord; Moeilijk (6de) ook het voornaamwoord.
+- Het programma ziet de klassieke vergissingen: een bijvoeglijk naamwoord en een bijwoord verward (*de snelle
+  auto*, *hij loopt snel*), een telwoord en een lidwoord (*een*), een voorzetsel en een bijwoord (*op de tafel*,
+  *hij staat op*). F1 geeft de proefjes (kan er *de* of *het* voor? kan je het vervoegen?), de Leerstof heeft een
+  stukje per woordsoort.
+- **Werkwoordspelling › Alle tijden** (het 6de onderwerp): welke tijd is het (ott, ovt, vtt of vvt)? Zet een zin in
+  een andere tijd ("Zet in de vtt: We melden een probleem." → hebben gemeld). Hebben of zijn ("Opa ___ gevallen":
+  is)? En de gebiedende wijs ("___ de deur! (sluiten)" → Sluit). Het programma ziet het als je hebben en zijn
+  verwart, een hulpwerkwoord vergeet of een t achter een bevel zet.
+- Elk woord van de zinnen in Zinsontleding heeft nu ook zijn woordsoort (een test bewaakt dat er geen woord zonder
+  soort meer is).
+
 ## 0.54.0 — Kleuren op het rooster: breuk × breuk, een staafdiagram, figuurpatronen en verschuiven
 - **Breuken › Breuk van een getal** (5de en 6de): breuk × breuk op het rooster. Links van de stippellijn is 3/4;
   kleur daarvan 2/3 (de bovenste rijen). Na het nakijken: "6 van de 12 vakjes: 2/3 × 3/4 = 6/12 = 1/2". Wie hele
