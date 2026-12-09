@@ -395,8 +395,9 @@ class WoordsoortenInvoer(StappenHulp):
         for s in soorten:
             self.fout(s, d)
         if self.vrij_poging == 1 and self.tweede_kans:
-            self.melding = f"✘ Nog niet alles juist ({len(fout)} {'woord' if len(fout) == 1 else 'woorden'}). " + \
-                (d[1] if d else "") + " (F1 = tip)"
+            # hoogstens 2 regels (MELDING_KLEIN_MAX): de denkfout alleen, anders het aantal
+            self.melding = "✘ " + (d[1] if d else
+                                   f"Nog niet alles juist ({len(fout)} {'woord' if len(fout) == 1 else 'woorden'}). F1 = tip.")
             self.melding_rol = "fout"
             return None
         self.mislukt += [s for s in soorten if s not in self.mislukt]
@@ -411,6 +412,10 @@ class WoordsoortenInvoer(StappenHulp):
         self.geef_tip(tips, W.SPIEK_KOP.get(self.label_nu() or "zn"))
 
     # ---- klaar --------------------------------------------------------------------------------------
+    @staticmethod
+    def _namen(labels):
+        return ", ".join("de rest" if l == W.REST else l for l in labels)
+
     def klaar(self):
         juist = not self.mislukt
         self.extra = {"woordsoorten": 1, "tips": self.tips, "eerste_fout": self.eerste_fout,
@@ -418,9 +423,9 @@ class WoordsoortenInvoer(StappenHulp):
         if juist and self.eerste_fout is None:
             kop = ["Elk woord juist, meteen!"]
         elif juist:
-            kop = [f"Juist, met een tweede kans bij: {', '.join(self.pogingen)}."]
+            kop = [f"Juist, met een tweede kans bij: {self._namen(self.pogingen)}."]
         else:
-            kop = [f"Niet gevonden: {', '.join(self.mislukt)}. Lees de uitleg."]
+            kop = [f"Niet gevonden: {self._namen(self.mislukt)}. Lees de uitleg."]
         if self.vrij:
             regels = [("✘ " if r.split(":")[0] in self.mislukt else "✔ ") + r
                       for r in W.uitleg_vrij(self.zin, self.soorten)]

@@ -129,6 +129,23 @@ class TestScherm(Basis):
         a = app.opslag.recente_antwoorden(app.kind.id, ONDERWERP, 5)
         self.assertTrue(a and a[0]["juist"])
 
+    def test_een_lang_antwoord_typen(self):
+        """De vvt heeft twee werkwoorden (hadden gesprongen): het antwoordvak is breed genoeg (VAK["tekst"])."""
+        with vaste_vraag("zet/vvt"):
+            v = O.maak_met(leerlijnen.parameters(ONDERWERP, "5"), random.Random(5), {"onderwerp": "zet/vvt"})
+            scherm, app = self.speel([*naar(ONDERWERP, "Enter"), *v.antwoord, OK, ESC, ESC])
+        self.assertIn(" ", v.antwoord)
+        a = app.opslag.recente_antwoorden(app.kind.id, ONDERWERP, 5)
+        self.assertTrue(a and a[0]["juist"], v.antwoord)
+
+    def test_elk_antwoord_past_in_het_vak(self):
+        from leeravontuur.terminal.werkwijze import VAK
+        for jaar in ("4", "5", "6", "m1"):
+            for zaad in range(150):
+                v = O.maak(jaar, rng=random.Random(zaad))
+                if v.invoer == "tekst":
+                    self.assertLessEqual(len(v.antwoord), VAK["tekst"], v.antwoord)
+
     def test_zet_fout_dan_uitleg(self):
         with vaste_vraag("zet/vtt"):
             scherm, _ = self.speel([*naar(ONDERWERP, "Enter"), *"liep", OK, *"liep", OK, ESC, ESC])

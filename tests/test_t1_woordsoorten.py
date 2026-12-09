@@ -184,6 +184,36 @@ class TestKleuren(unittest.TestCase):
             self.assertLess(len(palet), T._EERSTE, f"{naam}: de kleurparen van de pixels beginnen te vroeg")
 
 
+class TestMeldingPast(unittest.TestCase):
+    def test_elke_melding_past_in_twee_regels(self):
+        """Na een fout staat de uitleg in het vak Vraag: hoogstens 2 regels (MELDING_KLEIN_MAX) van 56 tekens (de
+        binnenkant van het vak bij 80×24), anders valt het einde weg."""
+        import textwrap
+        from leeravontuur.terminal import indeling as I
+        o = WS_ONDERWERP()
+        zinnen = alle_nagekeken() + [o.maak(j, rng=random.Random(z)).model
+                                     for j in ("3", "4", "5", "6", "m1") for z in range(15)]
+        teksten = set()
+        for z in zinnen:
+            ps = W.woorden(z)
+            for p in ps:
+                for als in W.SOORTEN:
+                    if als != z.woorden[p].soort and W.denkfout(z, p, als):
+                        teksten.add(W.denkfout(z, p, als)[1])
+            for stap in W.STAP_SOORTEN:
+                v = set(W.verwacht(z, stap, W.SOORTEN))
+                for p in ps:
+                    d = W.diagnose(z, stap, tuple(sorted(v ^ {p})), W.SOORTEN)
+                    if d:
+                        teksten.add(d[1])
+        for t in teksten:
+            self.assertLessEqual(len(textwrap.wrap("✘ " + t, 56)), I.MELDING_KLEIN_MAX, t)
+
+
+def WS_ONDERWERP():
+    return W.WOORDSOORTEN_AANDUIDEN
+
+
 def vaste_zin(haakjes):
     return mock.patch.object(W.Woordsoorten, "maak_zin", side_effect=lambda *a, **k: zin(haakjes))
 
@@ -211,7 +241,7 @@ class TestScherm(Basis):
         # zn: eerst Morgen erbij (fout), dan Morgen weg en de drie zn
         toetsen = [SP, OK, SP, *OMA_JUIST[:10], OK, *OMA_JUIST[11:], ESC, ESC]
         scherm, app = self.speel_zin(OMA, toetsen)
-        self.assertTrue(self.ergens(scherm, "‘Morgen’ is geen zelfstandig naamwoord."))
+        self.assertTrue(self.ergens(scherm, "‘Morgen’ is hier geen zelfstandig naamwoord."))
         self.assertTrue(self.ergens(scherm, "Juist, met een tweede kans bij: zn."))
         a = app.opslag.recente_antwoorden(app.kind.id, ONDERWERP, 5)[0]
         self.assertIn('"eerste_fout": "zn"', a["extra"])
@@ -237,8 +267,8 @@ class TestScherm(Basis):
 
     def test_vrij_kleuren_fout_dan_tweede_kans(self):
         scherm, _ = self.speel_zin(OMA, [TAB, *"34162151", OK, ESC, ESC])  # Morgen als bn
-        self.assertTrue(self.ergens(scherm, "Nog niet alles juist (1 woord)."))
-        self.assertTrue(self.ergens(scherm, "Dan is het een"))
+        self.assertTrue(self.ergens(scherm, "‘Morgen’ zegt hier hoe iets gebeurt, niet hoe een zn is"))
+        self.assertTrue(self.ergens(scherm, "dan is het een bijwoord."))  # het einde valt niet weg
 
     def test_tab_terug_naar_de_stappen(self):
         scherm, _ = self.speel_zin(OMA, [*OMA_JUIST[:11], TAB, TAB, ESC, ESC, ESC])

@@ -102,6 +102,20 @@ def nakijken(zin, stap, gekozen, soorten):
         return not fout_gekleurd(zin, verwacht(zin, REST, soorten), gekozen)
     return set(gekozen) == set(verwacht(zin, stap, soorten))
 
+# het proefje kort, als vraag: in de melding na een fout (hoogstens 2 regels in het vak Vraag, een test bewaakt het)
+KORT = {
+    "zn": "Kan er de of het voor?",
+    "lidw": "De lidwoorden zijn de, het en een.",
+    "bn": "Zegt het hoe een zelfstandig naamwoord is?",
+    "ww": "Kan je het vervoegen (ik …, hij …)?",
+    "telw": "Zegt het hoeveel of de hoeveelste?",
+    "vz": "Staat het vóór een woordgroep (op de tafel)?",
+    "bijw": "Zegt het hoe, waar of wanneer iets gebeurt?",
+    "vw": "Verbindt het twee zinnen of twee woorden?",
+    "vnw": "Staat het in de plaats van een zelfstandig naamwoord?",
+}
+assert set(KORT) == set(SOORTEN)
+
 
 def fout_gekleurd(zin, posities, markering):
     """De woorden (posities) die niet of fout gekleurd zijn, in de volgorde van de zin."""
@@ -114,18 +128,15 @@ def denkfout(zin, p, als):
     paar = {als, echt}
     if paar == {"bn", "bijw"}:
         if echt == "bijw":
-            return "ws_bn_bijw", (f"‘{w}’ zegt hier niets over een zelfstandig naamwoord, maar hoe iets gebeurt "
-                                  "(bij het werkwoord). Dan is het een bijwoord.")
+            return "ws_bn_bijw", f"‘{w}’ zegt hier hoe iets gebeurt, niet hoe een zn is: dan is het een bijwoord."
         return "ws_bn_bijw", f"‘{w}’ zegt hier hoe een zelfstandig naamwoord is: dan is het een bijvoeglijk naamwoord."
     if paar == {"telw", "lidw"}:
         if echt == "lidw":
-            return "ws_telw_lidw", (f"‘{w}’ is hier een lidwoord: het staat voor een zelfstandig naamwoord, zoals de "
-                                    "en het. Een telwoord zegt hoeveel (één, twee …).")
+            return "ws_telw_lidw", f"‘{w}’ is hier een lidwoord, zoals de en het. Een telwoord zegt hoeveel."
         return "ws_telw_lidw", f"‘{w}’ zegt hoeveel: dat is een telwoord. De lidwoorden zijn de, het en een."
     if paar == {"vz", "bijw"}:
         if echt == "bijw":
-            return "ws_vz_bijw", (f"‘{w}’ staat hier niet vóór een woordgroep: het hoort bij het werkwoord "
-                                  "(opstaan, rondkijken). Dan is het een bijwoord.")
+            return "ws_vz_bijw", f"‘{w}’ hoort hier bij het werkwoord (opstaan, rondkijken): dan is het een bijwoord."
         return "ws_vz_bijw", f"‘{w}’ staat hier vóór een woordgroep ({w.lower()} de …): dan is het een voorzetsel."
     if paar == {"zn", "ww"}:
         if echt == "ww":
@@ -135,7 +146,7 @@ def denkfout(zin, p, als):
         return "ws_vnw", f"‘{w}’ staat in de plaats van een zelfstandig naamwoord: dat is een voornaamwoord."
     if als == REST or als is None:
         return "ws_ander", f"Kijk nog eens naar ‘{w}’."
-    return "ws_ander", f"‘{w}’ is geen {NAAM[als]}. {PROEF[als]}"
+    return "ws_ander", f"‘{w}’ is hier geen {NAAM[als]}. {KORT[als]}"
 
 
 def diagnose(zin, stap, gekozen, soorten):
@@ -154,8 +165,8 @@ def diagnose(zin, stap, gekozen, soorten):
         return denkfout(zin, te_veel[0], stap)
     n, k = len(juist), len(keuze & juist)
     if n == 1:
-        return "ws_vergeten", f"Er staat een {NAAM[stap]} in de zin. {PROEF[stap]}"
-    return "ws_vergeten", f"Deze zin heeft {n} {MEERVOUD[stap]}; je vond er {k}. {PROEF[stap]}"
+        return "ws_vergeten", f"Er staat een {NAAM[stap]} in de zin. {KORT[stap]}"
+    return "ws_vergeten", f"Deze zin heeft {n} {MEERVOUD[stap]}; je vond er {k}. {KORT[stap]}"
 
 
 def nakijken_vrij(zin, soorten, markering):
