@@ -11,8 +11,8 @@ from decimal import Decimal
 from fractions import Fraction
 
 from ..kern.getal import fmt
-from ..kern.modellen import (Breukbalk, Breukbalken, Figuur, Getallenlijn, Groepjes, Hoek, Honderdveld, Kaart,
-                             Meetschaal, Procentstrook, Wijzerklok)
+from ..kern.modellen import (Breukbalk, Breukbalken, Diagram, Figuur, Getallenlijn, Grondplan, Groepjes, Hoek, Honderdveld,
+                             Kaart, Meetschaal, Procentstrook, Rasterveld, Tabel, Wijzerklok)
 from . import thema
 
 HOOGTE = 4
@@ -185,7 +185,111 @@ def teken_model(s, y, model, x0=8, uitslag=None, tekst="", breedte=None, goed_bi
         return teken_klok(s, y, model, x0, uitslag=uitslag, tekst=tekst)
     if isinstance(model, Meetschaal):
         return teken_meetschaal(s, y, model, x0)
+    if isinstance(model, Rasterveld):
+        return teken_raster(s, y, model, x0)
+    if isinstance(model, Grondplan):
+        return teken_grondplan(s, y, model, x0)
+    if isinstance(model, Diagram):
+        return teken_diagram(s, y, model, x0)
+    if isinstance(model, Tabel):
+        return teken_tabel(s, y, model, x0)
     return 0, 0
+
+
+def teken_diagram(s, y, m, x0=8):
+    """Een staafdiagram (██) of een lijndiagram (●) uit Diagram.regels(): de titel vet, de as en de stippellijnen
+    zwak, de staven en de punten in de accentkleur."""
+    regels = m.regels()
+    for i, regel in enumerate(regels):
+        if i == 0 and m.titel:
+            s.put(y, x0 + 2, regel, "bold")
+            continue
+        s.put(y + i, x0 + 2, regel, "dim" if "┤" in regel or "│" in regel or "└" in regel else "")
+        for j, teken in enumerate(regel):
+            if teken in "█●":
+                s.put(y + i, x0 + 2 + j, teken, "accent")
+    return len(regels), 2 + max(len(r) for r in regels)
+
+
+def teken_tabel(s, y, m, x0=8):
+    """Een tabel met koppen (vet) en rijen, in een kader."""
+    kolommen = list(zip(m.koppen, *m.rijen))
+    breed = [max(len(str(c)) for c in kol) + 2 for kol in kolommen]
+    lijn = lambda l, mid, r: l + mid.join("─" * b for b in breed) + r  # noqa: E731
+
+    def rij(yy, cellen, rol):
+        xx = x0 + 2
+        s.put(yy, xx, "│", "dim")
+        for c, b in zip(cellen, breed):
+            s.put(yy, xx + 1, f" {c}".ljust(b), rol)
+            xx += b + 1
+            s.put(yy, xx, "│", "dim")
+
+    s.put(y, x0 + 2, lijn("┌", "┬", "┐"), "dim")
+    rij(y + 1, m.koppen, "bold")
+    s.put(y + 2, x0 + 2, lijn("├", "┼", "┤"), "dim")
+    for i, cellen in enumerate(m.rijen):
+        rij(y + 3 + i, cellen, "")
+    s.put(y + 3 + len(m.rijen), x0 + 2, lijn("└", "┴", "┘"), "dim")
+    return len(m.rijen) + 4, 3 + sum(breed) + len(breed)
+
+
+def teken_grondplan(s, y, plan, x0=8):
+    """Het grondplan als tabel: in elk vakje het aantal blokjes (een leeg vakje blijft leeg)."""
+    n = len(plan.getallen[0])
+    lijn = lambda l, m, r: l + m.join(["───"] * n) + r  # noqa: E731
+    s.put(y, x0 + 2, lijn("┌", "┬", "┐"), "dim")
+    for i, rij in enumerate(plan.getallen):
+        s.put(y + 1 + 2 * i, x0 + 2, "│", "dim")
+        for k, g in enumerate(rij):
+            s.put(y + 1 + 2 * i, x0 + 3 + 4 * k, f" {g} " if g else "   ", "bold")
+            s.put(y + 1 + 2 * i, x0 + 6 + 4 * k, "│", "dim")
+        s.put(y + 2 + 2 * i, x0 + 2, lijn("├", "┼", "┤") if i < len(plan.getallen) - 1 else lijn("└", "┴", "┘"),
+              "dim")
+    return 2 * len(plan.getallen) + 1, 3 + 4 * n
+
+
+# ---- het rasterveld (B5) ---------------------------------------------------------------------------------------
+
+def raster_x(m, k, x0):
+    """De x van kolom k: 2 tekens per vakje, de as neemt zelf 2 tekens."""
+    return x0 + 2 * k + (2 if m.as_kolom is not None and k >= m.as_kolom else 0)
+
+
+def raster_y(m, r, y):
+    return y + r + (1 if m.as_rij is not None and r >= m.as_rij else 0)
+
+
+def teken_raster(s, y, m, x0=8, cursor=None, actie=None, juist=None):
+    """Het rasterveld: ■ = gekleurd (de gegeven figuur in accent2, wat het kind kleurde in accent), □ = wit, de as
+    als stippellijn. cursor = (rij, kolom); actie(vakje) = klikactie; juist = na het nakijken de juiste vakjes (een
+    goed gekleurd vakje ✔ groen, een fout gekleurd rood, een vergeten vakje groen □). Geeft (hoogte, breedte)."""
+    breed = 2 * m.kolommen - 1 + (2 if m.as_kolom is not None else 0)
+    hoog = m.rijen + (1 if m.as_rij is not None else 0)
+    if m.as_kolom is not None:
+        for yy in range(y, y + hoog):
+            s.put(yy, x0 + 2 * m.as_kolom, "┆", "accent")
+    if m.as_rij is not None:
+        s.put(y + m.as_rij, x0, "┄" * breed, "accent")
+    for r in range(m.rijen):
+        for k in range(m.kolommen):
+            vak, yy, xx = (r, k), raster_y(m, r, y), raster_x(m, k, x0)
+            if vak in m.vast:
+                teken, rol = "■", "accent2"
+            elif juist is not None and vak in m.gekleurd:
+                teken, rol = "■", "goed" if vak in juist else "fout"
+            elif juist is not None and vak in juist:
+                teken, rol = "□", "goed"
+            elif vak in m.gekleurd:
+                teken, rol = "■", "accent"
+            else:
+                teken, rol = "□", "dim"
+            if cursor == vak:
+                rol = "cursor"
+            s.put(yy, xx, teken, rol)
+            if actie is not None and vak not in m.vast:
+                s.zones.voeg(yy, xx, 1, 2, actie(vak))
+    return hoog, breed
 
 
 # ---- meten: de verticale schaal (B6) ---------------------------------------------------------------------------

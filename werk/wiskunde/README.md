@@ -88,9 +88,19 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   ("Meten in het echt": aflezen, referentiematen, de eenheid kiezen, bruto/netto/tarra) dat tussen de vragen van
   Meten › Maten gemengd komt (geen nieuw menu-item).
   **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen.
-- [ ] ▶ **W6 · 0.51.0 · `w6-meetkunde-data`:** B5 Rasterveld + B6 weergaven; C7 + C8 (het domein Data, kans en
+- [x] **W6 · 0.51.0 · `w6-meetkunde-data`:** B5 Rasterveld + B6 weergaven; C7 + C8 (het domein Data, kans en
   logica); C9 de nieuwe vraagstukstructuren.
-- [ ] **Bevroren · 0.52.x (1–10 feb):** alleen fouten; demo-gegevens (voorbeeldkinderen); volledige test; generale
+  **Deelplan:** (1) B5 het rasterveld (een invoer-object: vakjes kleuren met pijltjes + spatie of een klik, zoals het
+  honderdveld) + nieuw **Meetkunde › Spiegelen** (spiegelen over een as op het rasterveld; symmetrieassen tellen en
+  draaien herkennen als keuzevraag). (2) B6 figuren en lijnen op het rooster + nieuw **Meetkunde › Figuren** (vlakke
+  figuren benoemen en eigenschappen, wie ben ik, ∥ en ⊥, ruimtefiguren: ribben, zijvlakken, hoekpunten, een grondplan
+  met getallen, de ontvouwing van een kubus) + Schatkaart: het assenstelsel vanaf L5. (3) Het domein **Data, kans en
+  logica** (10de domein, vóór Vraagstukken) met **Tabellen en grafieken** (staafdiagram, lijndiagram en tabel
+  aflezen; de mediaan), **Kans** (zeker, mogelijk, onmogelijk; de kans als breuk) en **Sorteren en logica** (Venn als
+  beeld, keuzevraag). (4) C9: de nieuwe structuren bij Vraagstukken › Oplossen (gemiddelde, ongelijke verdeling,
+  mengsel, intrest, groeipercentage).
+  **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen.
+- [ ] ▶ **Bevroren · 0.52.x (1–10 feb):** alleen fouten; demo-gegevens (voorbeeldkinderen); volledige test; generale
   repetitie.
 
 ## Afwijkingen en kleine keuzes (bijhouden per versie)
@@ -182,6 +192,30 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   over twee regels (`terminal/tekst.py`, getest).
 - **W5, nakijken door de vader:** de referentiematen (een appel ± 200 g …) en de situaties bij "welke eenheid?"
   (`kern/wiskunde/echt.py`, REFERENTIES en EENHEID_KIEZEN).
+- **W6:** drie nieuwe onderwerpen en één nieuw domein, zoals afgesproken: **Meetkunde › Spiegelen**
+  (`wiskunde.meetkunde.spiegelen`) en **Meetkunde › Figuren** (`wiskunde.meetkunde.figuren`), en het 10de domein
+  **Data, kans en logica** vóór Vraagstukken met `wiskunde.data.grafieken`, `wiskunde.data.kans` en
+  `wiskunde.data.logica`. Vraagstukken is nu het 10de domein: in het menu kies je het met **0** (zoals een 10de
+  onderwerp). Het gemiddelde zelf bestond al: nieuw is de ontbrekende dag (`gemiddelde/terug`). De mediaan staat bij
+  Tabellen en grafieken (L6; even aantallen vanaf m1).
+- **W6, bouwstenen:** B5 het rasterveld (`Rasterveld`, `terminal/rasterveld.py`: vakjes kleuren met de pijltjes en de
+  spatie of een klik); B6 als tekeningen in lijntekens boven de keuzes (figuren, lijnen, het Venndiagram), een
+  grondplan (`Grondplan`), een staaf- en lijndiagram (`Diagram.regels()`: één tekst, de terminal kleurt alleen) en
+  een tabel om af te lezen (`Tabel`).
+- **W6, niet gebouwd (geparkeerd in issue #128):** breuk × breuk op het rasterveld (uitgesteld uit W4), zelf een
+  staafdiagram maken op het rasterveld, figuurpatronen, verschuiven bij Spiegelen en de kans-simulatie als beeld.
+  Het lijndiagram toont punten zonder lijnen ertussen (lijnen in tekens zijn onleesbaar).
+- **W6, kleine keuzes:** het assenstelsel komt in L5 (−3 tot 3) en L6 (−4 tot 4), met negatieve getallen (die kennen
+  ze van de thermometer). Bij "welke figuur is dit?" staat een naam die ook juist is (een vierkant is ook een
+  rechthoek) nooit tussen de foute keuzes. Of een ontvouwing een kubus geeft, rekent het programma uit door een
+  dobbelsteen over de vakjes te rollen (alle 35 vormen van 6 vakjes: precies 11 zijn juist, getest). Een staaf- of
+  lijndiagram bij een keuzevraag is lager, zodat het met de keuzes in 80 × 24 past. De plant in het lijndiagram
+  groeit altijd; temperaturen worden nooit opgeteld. Bij "welk getal hoort er niet bij?" is er nooit een tweede
+  kenmerk dat een ander getal apart zet (getest). Een prijs stijgt hoogstens 25 %; intrest is 1 tot 5 %. Een procent
+  als factor (`× 1,2`, `× 0,8`) telt in het klad als een getal uit het verhaal.
+- **W6, nakijken door de vader:** de eigenschappen bij "wie ben ik?" (`kern/wiskunde/figuren.py`, `EIGENSCHAPPEN`), de
+  diagrammen en hun vragen (`kern/wiskunde/data.py`, `STAVEN`, `LIJNEN`), de kenmerken van het Venndiagram
+  (`KENMERKEN`) en de mengsels (`inhoud/vraagstukken/werelden.json`, `meng`).
 
 ## Waarom
 De 42 werkbestanden (van 4/12, uit het leerplan Op.stap; de vader stak er veel werk in) vragen elk om oefeningen die

@@ -594,6 +594,8 @@ class Gemiddelde(Structuur):
     id, naam, soort = "gemiddelde", "gemiddelde", "tel"
 
     def bouw(self, b, variant, item):
+        if variant == "terug":
+            return self.terug(b, item)
         n = 3 if variant == "drie" else 4
         b.ctx.update({f"m{i + 1}": d for i, d in enumerate(DAGEN)})
         lo, hi = item["bereik"]
@@ -616,6 +618,30 @@ class Gemiddelde(Structuur):
             b.extra.append(("vs_gemiddelde_aantal", F(sum(waarden)) / (n - 1),
                             "Je deelde door het verkeerde aantal. Tel hoeveel dagen het zijn."))
         b.kan(min(waarden), max(waarden), "Het gemiddelde ligt tussen het kleinste en het grootste getal.")
+
+    def terug(self, b, item):
+        """W6 (0.51): het gemiddelde is gegeven, één dag ontbreekt."""
+        b.ctx.update({f"m{i + 1}": d for i, d in enumerate(DAGEN)})
+        lo, hi = item["bereik"]
+        hi = min(hi, b.p["max"] // 4)
+        gem = b.getal(lo + (hi - lo) // 4, hi - (hi - lo) // 4)
+        spreiding = max(1, (hi - lo) // 4)
+        afwijking = [b.rng.randint(-spreiding, spreiding) for _ in range(3)]
+        waarden = [gem + a for a in afwijking] + [gem - sum(afwijking)]
+        if min(waarden) < 1 or len(set(waarden)) < 4:
+            raise Opnieuw("niet mooi")
+        for gid, w, i in zip("abc", waarden, range(3)):
+            b.geg(gid, w, "het aantal {ding.mv} {m" + str(i + 1) + "}")
+        b.geg("g", gem, "het gemiddelde per dag")
+        b.stap("×", ["g", 4], "s", "alle {ding.mv} samen",
+               "Gemiddeld {g} per dag, 4 dagen: reken eerst uit hoeveel het er samen zijn.", "{g} × 4.")
+        b.stap("+", ["a", "b", "c"], "k", "de eerste 3 dagen samen",
+               "Tel op wat je al kent: de eerste 3 dagen.", "{a} + {b} + {c}.")
+        b.stap("−", ["s", "k"], "d", "het aantal {ding.mv} {m4}",
+               "Wat overblijft, is voor de laatste dag.", "Samen {s}, waarvan {k} op de eerste 3 dagen: {s} − {k}.")
+        b.extra.append(("vs_gemiddelde_terug", F(gem), "Het gemiddelde is niet het aantal van één dag. Reken eerst uit "
+                        "hoeveel het er op 4 dagen samen zijn."))
+        b.kan(0, None, "Op de laatste dag kan het niet minder dan 0 zijn.")
 
 
 class Snelheid(Structuur):
@@ -793,9 +819,108 @@ class Tijdsduur(Structuur):
             b.kan(begin, 24 * 60, "Je komt later aan dan je vertrekt.")
 
 
+# ---- W6 (0.51): nieuwe structuren --------------------------------------------------------------------------
+
+class Ongelijk(Structuur):
+    """Ongelijk verdelen: de een krijgt er een aantal meer, of dubbel zoveel."""
+    id, naam, soort = "ongelijk", "ongelijk verdelen", "tel"
+
+    def bouw(self, b, variant, item):
+        if b.ctx["wie"] not in NAMEN:  # twee kinderen verdelen
+            b.ctx["wie"] = _naam(b.rng, (b.ctx["wie2"],))
+        lo, hi = item["bereik"]
+        hi = min(hi, b.p["max"] // 3)
+        x = b.getal(max(2, lo // 2), hi)
+        if variant == "dubbel":
+            b.geg("T", 3 * x, "het aantal {ding.mv} samen")
+            b.stap(":", ["T", 3], "x", "wat {wie} krijgt",
+                   "{wie2} krijgt 2 delen en {wie} 1 deel: samen 3 gelijke delen. Deel door 3.", "{T} : 3.")
+            b.stap("×", ["x", 2], "y", "wat {wie2} krijgt", "{wie2} krijgt dubbel zoveel.", "{x} × 2.")
+            b.extra.append(("vs_ongelijk_helft", F(3 * x) / 2, "Je verdeelde in 2 gelijke delen, maar {wie2} krijgt "
+                            "dubbel zoveel: dat zijn 3 delen."))
+            b.kan(3 * x / 2, 3 * x, "{wie2} krijgt meer dan de helft.")
+            return
+        v = b.getal(2, max(2, x // 2))
+        b.geg("T", 2 * x + v, "het aantal {ding.mv} samen")
+        b.geg("v", v, "hoeveel {wie2} er meer krijgt")
+        b.stap("−", ["T", "v"], "r", "wat overblijft zonder het verschil",
+               "Haal eerst weg wat {wie2} meer krijgt: dan blijft er iets over om eerlijk te verdelen.", "{T} − {v}.")
+        b.stap(":", ["r", 2], "x", "wat {wie} krijgt", "Verdeel wat overblijft in 2 gelijke delen.", "{r} : 2.")
+        if mooi(F(2 * x + v) / 2) is not None:
+            b.extra.append(("vs_ongelijk_helft", F(2 * x + v) / 2, "Je verdeelde eerlijk, maar {wie2} krijgt er meer: "
+                            "haal eerst het verschil weg."))
+        b.extra.append(("vs_ongelijk_ander", F(x + v), "Dat krijgt {wie2}. De vraag is wat {wie} krijgt."))
+        b.kan(0, x + v / 2, "{wie} krijgt minder dan de helft.")
+
+
+class Mengsel(Structuur):
+    """Een mengsel: zoveel van het ene met zoveel van het andere; hoeveel voor een grotere hoeveelheid?"""
+    id, naam, soort = "mengsel", "mengsel (verhouding)", "meng"
+
+    def bouw(self, b, variant, item):
+        e = item["eenheid"]
+        b.ctx["a"], b.ctx["b"], b.ctx["geheel"] = item["a"], item["b"], item["geheel"]
+        pa = b.getal(*item["deel_a"], stap=item.get("stap", 1))
+        pb = b.getal(*item["deel_b"], stap=item.get("stap", 1))
+        k = b.getal(2, min(10, b.p["factor"]))
+        b.geg("pa", pa, "hoeveel {a} in één keer mengen", e)
+        b.geg("pb", pb, "hoeveel {b} in één keer mengen", e)
+        b.geg("T", (pa + pb) * k, "hoeveel {geheel} {wie} wil maken", e)
+        b.stap("+", ["pa", "pb"], "m", "wat één keer mengen geeft",
+               "Tel eerst op hoeveel {geheel} je krijgt als je één keer mengt.", "{pa} {a} en {pb} {b}: {pa} + {pb}.", e)
+        b.stap(":", ["T", "m"], "k", "hoeveel keer {wie} moet mengen",
+               "Hoeveel keer past dat in wat {wie} wil maken? Deel.", "{T} : {m}.")
+        b.stap("×", ["k", "pa"], "s", "hoeveel {a} {wie} nodig heeft",
+               "Elke keer gaat er {pa} {a} in: vermenigvuldig.", "{k} keer {pa}: {k} × {pa}.", e)
+        if mooi(F((pa + pb) * k * pa) / F(pb)) is not None:
+            b.extra.append(("vs_mengsel_deel", F((pa + pb) * k * pa) / F(pb),
+                            "{T} is alles samen, niet alleen {b}: tel eerst {pa} en {pb} op."))
+        b.kan(0, (pa + pb) * k, "Je hebt minder {a} nodig dan {T}: er gaat ook {b} in.")
+
+
+class Intrest(Structuur):
+    """Intrest op een spaarrekening (1 jaar)."""
+    id, naam, soort = "intrest", "intrest", "duur"
+
+    def bouw(self, b, variant, item):
+        pct = b.rng.choice([1, 2, 3, 4, 5])
+        k = b.getal(200, 2000, stap=100)
+        b.geg("K", k, "het geld op de spaarrekening", "€")
+        b.geg("k", pct, "de intrest per jaar", "%", tekst=f"{pct} %")
+        b.stap("pct", ["k", "K"], "I", "de intrest in euro", "Reken eerst uit hoeveel euro {k} van {K} is.",
+               "{k} van {K}: {K} : 100 × " + str(pct) + ".", "€")
+        if variant == "gewoon":
+            b.stap("+", ["K", "I"], "n", "het geld na 1 jaar", "De intrest komt erbij.", "{K} + {I}.", "€")
+            b.extra.append(("vs_procent_euro", F(k + pct), b.t("{k} intrest is niet € " + str(pct) + ": reken eerst "
+                                                              "uit hoeveel euro {k} van {K} is.")))
+            b.kan(k, None, "Na een jaar staat er meer dan {K} op de rekening.")
+        else:
+            b.kan(0, k, "De intrest is veel kleiner dan het geld op de rekening.")
+
+
+class Groei(Structuur):
+    """Een groeipercentage: de prijs stijgt met zoveel procent."""
+    id, naam, soort = "groei", "groeipercentage", "duur"
+
+    def bouw(self, b, variant, item):
+        pct = b.rng.choice([x for x in b.p["procenten"] if x <= 25] or [10, 20])  # een prijs stijgt niet met 75 %
+        prijs = b.getal(*item["prijs"], stap=5 if pct in (10, 20, 50) else 4)
+        if mooi(F(prijs * pct) / 100) is None:
+            raise Opnieuw("niet mooi")
+        b.geg("P", prijs, "de prijs nu", "€")
+        b.geg("k", pct, "hoeveel procent duurder", "%", tekst=f"{pct} %")
+        b.stap("pct", ["k", "P"], "V", "hoeveel euro duurder", "Reken eerst uit hoeveel euro {k} van {P} is.",
+               "{k} van {P}: " + ("{P} : 10" if pct == 10 else "{P} : 100 × " + str(pct)) + ".", "€")
+        b.stap("+", ["P", "V"], "n", "de nieuwe prijs", "Het wordt duurder: tel erbij.", "{P} + {V}.", "€")
+        b.extra.append(("vs_procent_euro", F(prijs + pct), b.t("{k} duurder is niet € " + str(pct) + " duurder: "
+                                                              "reken eerst uit hoeveel euro {k} van {P} is.")))
+        b.kan(prijs, None, "Duurder: de nieuwe prijs is meer dan {P}.")
+
+
 STRUCTUREN = {s.id: s for s in [Samen(), Verschil(), Groepen(), Rest(), SamenDelen(), Wisselgeld(), TweeSoorten(),
                                 PerKg(), Korting(), Sparen(), Recept(), BreukVan(), Omtrek(), Gemiddelde(),
-                                Snelheid(), Tegels(), Schaal(), Lint(), PerStuk(), Tijdsduur()]}
+                                Snelheid(), Tegels(), Schaal(), Lint(), PerStuk(), Tijdsduur(), Ongelijk(), Mengsel(),
+                                Intrest(), Groei()]}
 
 # ---- foute paden ------------------------------------------------------------------------------------------
 
@@ -815,6 +940,10 @@ DENKFOUTEN = {
     "vs_herkomst": "een getal in de bewerking dat nergens vandaan komt",
     "vs_kan_niet": "een antwoord dat niet kan kloppen",
     "vs_gemiddelde_aantal": "gedeeld door het verkeerde aantal",
+    "vs_gemiddelde_terug": "het gemiddelde genomen als het aantal van één dag",
+    "vs_ongelijk_helft": "eerlijk in 2 verdeeld terwijl de een meer krijgt",
+    "vs_ongelijk_ander": "het deel van de ander gegeven",
+    "vs_mengsel_deel": "het totaal gelezen als één deel van het mengsel",
     "vs_omtrek": "de omtrek berekend in plaats van de oppervlakte",
     "vs_uur_vergeten": "60 minuten niet omgezet in een uur",
     **{f"vs_{NAAM_OP[a]}_ipv_{NAAM_OP[b]}": f"{VOLTOOID[a]} in plaats van {VOLTOOID[b]}"
@@ -1006,6 +1135,8 @@ def analyseer_klad(model, regels):
     # waar een bewerking van mag vertrekken: de gegevens, de vaste getallen en uitkomsten van de stappen, omrekenen
     bekend = {F(g.waarde) for g in model.gegevens.values()} | {F(st.uitkomst) for st in model.stappen}
     bekend |= {F(o) for st in model.stappen for o in st.operanden if not isinstance(o, str)} | OMREKENEN
+    # procent als factor (0.51): 20 % erbij = × 1,2; 20 % korting = × 0,8
+    bekend |= {F(100 + s * g.waarde) / 100 for g in model.gegevens.values() if g.eenheid == "%" for s in (1, -1)}
     return analyseer(model.stappen, model.paden, regels, overbodig, rekenfout="vs_rekenfout", bekend=bekend)
 
 

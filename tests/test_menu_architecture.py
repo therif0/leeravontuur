@@ -42,7 +42,8 @@ BEWAARD = {
     "wiskunde.meetkunde.rooster", "wiskunde.meetkunde.formules", "wiskunde.meetkunde.hoeken",
     "wiskunde.meetkunde.coordinaten", "wiskunde.meetkunde.schaal",
     "wiskunde.vraagstukken.oplossen", "wiskunde.vraagstukken.speurneus", "wiskunde.vraagstukken.schatten",
-    "wiskunde.vraagstukken.verhoudingen", "wiskunde.meten.echt",
+    "wiskunde.vraagstukken.verhoudingen", "wiskunde.meten.echt", "wiskunde.meetkunde.spiegelen",
+    "wiskunde.meetkunde.figuren", "wiskunde.data.grafieken", "wiskunde.data.kans", "wiskunde.data.logica",
     "snelrekenen.tafels", "snelrekenen.plusmin", "snelrekenen.gemengd", "snelrekenen.paraat",
 }
 
@@ -203,7 +204,7 @@ class TestNavigatie(TestModiStarten):
             for di, d in enumerate(vak.domeinen):
                 for oi, o in enumerate(d.onderwerpen):
                     with self.subTest(o.id):
-                        keuzes = [str(HOOFDMENU.index(vak.label) + 1), str(di + 1), str((oi + 1) % 10)]
+                        keuzes = [str(HOOFDMENU.index(vak.label) + 1), str((di + 1) % 10), str((oi + 1) % 10)]
                         beeld = self.speel([OK, OK, *keuzes])[-1]
                         self.assertIn(o.label, self.app.s.kruimel)  # de volledige broodkruimel
                         self.assertTrue(any(t in beeld for t in ("Hoe moeilijk?", "Duid minstens", "Som 1 van",
@@ -214,7 +215,7 @@ class TestNavigatie(TestModiStarten):
         import curses
         hr = next(d for d in CU.domeinen() if d.id == "wiskunde.hoofdrekenen")
         i = next(i for i, o in enumerate(hr.onderwerpen) if "60s" not in o.modi)  # een onderwerp zonder T
-        beelden = self.speel([OK, OK, str(HOOFDMENU.index("Wiskunde") + 1), str(CU.VAKKEN[0].domeinen.index(hr) + 1),
+        beelden = self.speel([OK, OK, str(HOOFDMENU.index("Wiskunde") + 1), str((CU.VAKKEN[0].domeinen.index(hr) + 1) % 10),
                               *[curses.KEY_DOWN] * i, "s", "\x1b"])
         self.assertNotIn("[T]", beelden[-1].splitlines()[-1])
         self.assertIn("wat wil je oefenen?", beelden[-1])
@@ -289,7 +290,7 @@ class TestNavigatie(TestModiStarten):
             o = CU.zoek(oid)
             d = CU.domein_van(o)
             i = d.onderwerpen.index(o)
-            naar = [OK, OK, str(HOOFDMENU.index("Wiskunde") + 1), str(CU.VAKKEN[0].domeinen.index(d) + 1),
+            naar = [OK, OK, str(HOOFDMENU.index("Wiskunde") + 1), str((CU.VAKKEN[0].domeinen.index(d) + 1) % 10),
                     *[curses.KEY_DOWN] * i, toets, *([OK] if "reeks" in o.modi else [])]
             for i, (woord, verwacht) in enumerate([("Leeravontuur", "Wat wil je doen?"), ("Wiskunde", "Welk onderwerp?"),
                                                     (d.label, "wat wil je oefenen?")]):

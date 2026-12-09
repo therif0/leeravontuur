@@ -20,6 +20,7 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
          "meerkeuze": "Typ de letter (of ↑↓ en Enter, of klik) = kies",
          "orden": "←→ = naar een getal · spatie of klik = oppakken en neerleggen · Enter = klaar",
          "invultabel": "Typ het getal in het lege vakje · pijltjes, Tab of klik = ander vakje · Enter = klaar",
+         "raster": "Pijltjes + spatie (of klik) = een vakje kleuren of weer wit maken · Enter = klaar",
          "rest": "Typ het getal en de rest, bv. 7 r 1 (of 7 rest 1), en druk Enter.",
          "breuk_gestapeld": "Typ de teller, dan / (of ↓) en de noemer. Gemengd getal: eerst het gehele getal en een "
                             "spatie."}

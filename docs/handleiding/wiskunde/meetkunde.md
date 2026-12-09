@@ -125,10 +125,10 @@ Typ bv. `(3, -2)` of `3 -2`.
 <!-- auto:leerlijn wiskunde.meetkunde.coordinaten -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | — | aflezen, aanduiden | idem | idem | + assenstelsel: aflezen, assenstelsel: aanduiden |
+| **soorten vragen** | — | aflezen, aanduiden | + assenstelsel: aflezen, assenstelsel: aanduiden | idem | idem |
 | **schatkaart: kolommen** | — | 6 | 8 | 10 | idem |
 | **schatkaart: rijen** | — | 6 | 8 | 10 | idem |
-| **assenstelsel van −n tot n** | — | nee (schatkaart) | idem | idem | −5 … 5 |
+| **assenstelsel van −n tot n** | — | nee (schatkaart) | −3 … 3 | −4 … 4 | −5 … 5 |
 
 — = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
 <!-- /auto -->

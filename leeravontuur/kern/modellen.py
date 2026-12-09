@@ -639,6 +639,84 @@ class Meetschaal:
         return w % self.label_elke == 0
 
 
+@dataclass
+class Rasterveld:
+    """Een rooster van vakjes om te kleuren (bouwsteen B5, 0.51), zoals het honderdveld: `vast` = de gegeven figuur
+    (niet aan te klikken), `gekleurd` = wat het kind kleurt. Een spiegelas staat tussen twee kolommen (`as_kolom` =
+    de eerste kolom rechts van de as) of tussen twee rijen (`as_rij`). Met invoer "raster" kleurt het kind; het
+    antwoord is raster_tekst() van de juiste vakjes. Zonder die invoer is het alleen een beeld."""
+    rijen: int
+    kolommen: int
+    vast: set = field(default_factory=set)
+    as_kolom: object = None
+    as_rij: object = None
+    gekleurd: set = field(default_factory=set)
+
+
+@dataclass
+class Grondplan:
+    """Een grondplan (0.51): per vakje hoeveel blokjes er op elkaar staan (rij per rij, 0 = leeg)."""
+    getallen: list
+
+    def blokjes(self):
+        return sum(sum(rij) for rij in self.getallen)
+
+
+@dataclass
+class Diagram:
+    """Een staafdiagram of een lijndiagram (0.51, Data, kans en logica): een waarde per label (bv. per dag), een
+    streepje per `stap` op de as, een getal bij elk `label_elke`-de streepje. soort "staaf" of "lijn"."""
+    soort: str
+    labels: list
+    waarden: list
+    stap: int
+    label_elke: int = 1
+    titel: str = ""
+
+    def top(self):
+        """De hoogste waarde op de as (een veelvoud van stap × label_elke)."""
+        blok = self.stap * self.label_elke
+        return -(-max(self.waarden) // blok) * blok
+
+    def regels(self, met_titel=True):
+        """Het diagram als tekst, regel per regel (de terminal kleurt de staven en de punten): de as links met een
+        getal bij elk label_elke-de streepje en daar een stippellijn, de labels onderaan."""
+        top = self.top()
+        breed = len(str(top))
+        kolom = max(4, max(len(lab) for lab in self.labels) + 1)
+        uit = [self.titel] if met_titel and self.titel else []
+        for w in range(top, 0, -self.stap):
+            getal = w % (self.stap * self.label_elke) == 0
+            regel = f"{w:>{breed}} ┤" if getal else " " * breed + " │"
+            for waarde in self.waarden:
+                vak = list(("┈" if getal else " ") * kolom)
+                if (self.soort == "staaf" and waarde >= w) or (self.soort == "lijn" and waarde == w):
+                    vak[kolom // 2 - 1:kolom // 2 + 1] = "██" if self.soort == "staaf" else " ●"
+                regel += "".join(vak)
+            uit.append(regel)
+        uit.append(f"{'0':>{breed}} └" + "─" * (kolom * len(self.labels)))
+        uit.append(" " * (breed + 2) + "".join(lab.center(kolom) for lab in self.labels).rstrip())
+        return uit
+
+
+@dataclass
+class Tabel:
+    """Een tabel om af te lezen (0.51): koppen bovenaan, dan de rijen (tekst of getallen)."""
+    koppen: list
+    rijen: list
+
+
+def raster_tekst(vakjes):
+    """De vakjes {(rij, kolom)} als antwoord: "0,3 1,3 1,4" (gesorteerd)."""
+    return " ".join(f"{r},{k}" for r, k in sorted(vakjes))
+
+
+def lees_raster(tekst):
+    """Leest de vakjes ("0,3 1,3", ook midden in een zin) terug als raster_tekst, of None."""
+    vakjes = {(int(r), int(k)) for r, k in re.findall(r"(\d+),(\d+)", tekst or "")}
+    return raster_tekst(vakjes) if vakjes else None
+
+
 def invul_tekst(waarden):
     """De waarden van de lege cellen als antwoord en om te tonen: "6 en 9" (of "6, 9 en 12")."""
     waarden = list(waarden)

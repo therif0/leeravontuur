@@ -249,6 +249,9 @@ class Onderwerp:
             return lees_rest(tekst)
         if v.invoer == "orden":  # "1 025 < 1 205 < 1 250": zoals de ordenlijst het geeft
             return " ".join(tekst.split()) or None
+        if v.invoer == "raster":  # "0,3 1,3": de gekleurde vakjes van het rasterveld (B5)
+            from .modellen import lees_raster
+            return lees_raster(tekst)
         if v.invoer == "invultabel":  # "6 en 9": de lege cellen van de tabel, rij per rij
             from .modellen import lees_invul
             return lees_invul(tekst, len(v.model.lege()) if hasattr(v.model, "lege") else None)

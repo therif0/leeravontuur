@@ -3,6 +3,7 @@
 from ...kern import snelrekenen as SR
 from ...kern.wiskunde import breuken as BR
 from ...kern.wiskunde import cijferen as C
+from ...kern.wiskunde import data as DT
 from ...kern.wiskunde import eenheden as E
 from ...kern.wiskunde.echt import ECHT
 from ...kern.wiskunde import getallen as G
@@ -11,6 +12,8 @@ from ...kern.wiskunde import hoofdrekenen as H
 from ...kern.wiskunde import klok as KL
 from ...kern.wiskunde import meetkunde as MK
 from ...kern.wiskunde import procenten as PR
+from ...kern.wiskunde import figuren as FG
+from ...kern.wiskunde import spiegelen as SP
 from ...kern.wiskunde import verhoudingen as VH
 from ...kern.wiskunde import vraagstukken as VS
 from . import Domein, Onderwerp, Spiekbrief, Vak
@@ -51,6 +54,7 @@ PROCENTEN = "Procenten"
 METEN = "Meten"
 TIJD_GELD_SNELHEID = "Tijd, geld en snelheid"
 MEETKUNDE = "Meetkunde"
+DATA = "Data, kans en logica"
 VRAAGSTUKKEN = "Vraagstukken"
 
 WISKUNDE = Vak("wiskunde", "Wiskunde", (
@@ -117,7 +121,14 @@ WISKUNDE = Vak("wiskunde", "Wiskunde", (
         oefenaar("meetkunde.schatkaart", "Schatkaart", MK.COORDINATEN, MEETKUNDE, "Meetkunde"),
         oefenaar("meetkunde.hoeken", "Hoeken", MK.HOEKEN, MEETKUNDE, "Meetkunde"),
         oefenaar("meetkunde.schaal", "Schaal", MK.SCHAAL, MEETKUNDE, "Meetkunde"),
-    ), "schatkaart, hoeken, schaal"),
+        oefenaar("meetkunde.spiegelen", "Spiegelen", SP.SPIEGELEN, MEETKUNDE, "Spiegelen"),
+        oefenaar("meetkunde.figuren", "Figuren", FG.FIGUREN, MEETKUNDE, "Figuren"),
+    ), "schatkaart, hoeken, schaal, spiegelen, figuren"),
+    Domein("wiskunde.data", DATA, (
+        oefenaar("data.grafieken", "Tabellen en grafieken", DT.GRAFIEKEN, DATA, "Tabellen en grafieken"),
+        oefenaar("data.kans", "Kans", DT.KANS, DATA, "Kans"),
+        oefenaar("data.logica", "Sorteren en logica", DT.LOGICA, DATA, "Sorteren en logica"),
+    ), "grafieken en tabellen, kans, sorteren en redeneren"),
     Domein("wiskunde.vraagstukken", VRAAGSTUKKEN, (
         oefenaar("vraagstukken.oplossen", "Oplossen", VS.VRAAGSTUKKEN, VRAAGSTUKKEN, "Vraagstukken"),
         oefenaar("vraagstukken.speurneus", "Speurneus", VS.SPEURNEUS, VRAAGSTUKKEN, "Vraagstukken"),
