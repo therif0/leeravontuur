@@ -8,7 +8,7 @@ from decimal import Decimal
 
 from ..getal import fmt, lees_getal
 from ..klad import oplossing_van
-from ..modellen import KOLOMLETTERS, Figuur, Hoek, Kaart, fmt_geheel, meerkeuze
+from ..modellen import KOLOMLETTERS, Figuur, Hoek, Kaart, Ordenlijst, fmt_geheel, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag
 
 D = Decimal
@@ -396,14 +396,19 @@ class Hoeken(_Meetkunde):
     id = "wiskunde.meetkunde.hoeken"
     naam = "Hoeken"
     spiek_kop = "HOEKEN"
-    omschrijving = "scherp, recht, stomp; de hoeken van een driehoek"
+    omschrijving = "scherp, recht, stomp; vergelijken, ordenen, samenstellen; de hoeken van een driehoek"
     denkfouten = {"stomp_scherp": "scherp en stomp verwisseld",
                   "hoekensom": "de som van de hoeken in een driehoek is 180°",
-                  "nevenhoek": "nevenhoeken zijn samen 180°"}
+                  "nevenhoek": "nevenhoeken zijn samen 180°",
+                  "hoek_vergelijk_omgekeerd": "kleiner en groter dan een rechte hoek verwisseld",
+                  "omgekeerd_geordend": "de hoeken in de omgekeerde volgorde gezet",
+                  "samenstellen_afgetrokken": "bij hoeken samenstellen afgetrokken in plaats van opgeteld"}
 
     def maak_met(self, p, rng, data=None):
         soort = self.soort(p, rng, data)
         d = {"soort": soort, "onderwerp": soort}
+        if soort in ("vergelijk", "ordenen", "samenstellen"):
+            return getattr(self, "_" + soort)(p, rng, d)
         if soort in ("tekening", "graden"):
             soorten = p["hoeken"]
             welke = rng.choice(soorten if soort == "graden" else [h for h in soorten if h != "vol"])
@@ -430,15 +435,73 @@ class Hoeken(_Meetkunde):
                      f"Twee nevenhoeken (samen een gestrekte hoek): de ene is {a}°. Hoe groot is de andere?",
                      D(180 - a), eenheid="°", data=d)
 
+    # ---- W7 (0.52): vergelijken met een rechte hoek, ordenen en samenstellen --------------------------------------
+    def _vergelijk(self, p, rng, d):
+        """Een getekende hoek: kleiner dan, even groot als of groter dan een rechte hoek? (L3: zonder graden)"""
+        welke = rng.choice([h for h in p["hoeken"] if h in ("scherp", "recht", "stomp")])
+        graden = {"scherp": rng.choice([20, 30, 40, 45, 50, 60]), "recht": 90,
+                  "stomp": rng.choice([120, 130, 135, 145, 150])}[welke]
+        d.update(graden=graden, met_graden="graden" in p["soorten"])
+        return Vraag(self.id, f"{self.id}:vergelijk:{graden}", "Deze hoek  …  een rechte hoek",
+                     {"scherp": "<", "recht": "=", "stomp": ">"}[welke], data=d, invoer="vergelijk", model=Hoek(graden))
+
+    def _ordenen(self, p, rng, d):
+        """4 hoeken in graden van klein naar groot (de ordenlijst, B2); vanaf L5 ook gestrekt en vol."""
+        kan = list(range(10, 180, 5))
+        graden = set()
+        if "gestrekt" in p["hoeken"] and rng.random() < 0.5:
+            graden.add(rng.choice([h for h in (180, 360) if h != 360 or "vol" in p["hoeken"]]))
+        while len(graden) < 4:
+            g = rng.choice(kan)
+            if all(abs(g - h) >= 10 for h in graden):
+                graden.add(g)
+        teksten = [f"{g}°" for g in graden]
+        rng.shuffle(teksten)
+        d.update(graden=sorted(graden), teken="<")
+        return Vraag(self.id, f"{self.id}:ordenen:{'/'.join(teksten)}", "Zet de hoeken van klein naar groot.",
+                     orden_tekst([f"{g}°" for g in sorted(graden)], "<"), data=d, invoer="orden",
+                     model=Ordenlijst(teksten, "<"))
+
+    def _samenstellen(self, p, rng, d):
+        """Twee hoeken tegen elkaar: in L3 wat voor hoek (zonder graden), vanaf L4 hoe groot samen."""
+        if "graden" not in p["soorten"]:
+            kan = [(tekst, juist) for tekst, juist in SAMEN_ZONDER_GRADEN if juist in p["hoeken"]]
+            i = rng.randrange(len(kan))
+            d.update(nr=SAMEN_ZONDER_GRADEN.index(kan[i]))
+            return Vraag(self.id, f"{self.id}:samenstellen:w{d['nr']}",
+                         f"Je legt {kan[i][0]} tegen elkaar. Wat voor hoek krijg je samen?", kan[i][1], data=d,
+                         invoer="woord")
+        groot = 360 if "vol" in p["hoeken"] else 180
+        a = rng.choice([90, 90, 45, 30, 60, 120, 135, 150, 15, 75])
+        b = rng.choice([g for g in (90, 45, 30, 60, 15, 20, 40, 50, 120) if a + g <= groot and g != a or g == 90 == a])
+        d.update(a=a, b=b)
+        return Vraag(self.id, f"{self.id}:samenstellen:{a}:{b}",
+                     f"Je legt een hoek van {a}° en een hoek van {b}° tegen elkaar. Hoe groot is de hoek samen?",
+                     D(a + b), eenheid="°", data=d)
+
     def lees_vraag(self, v, tekst):
         if v.invoer == "woord":
             t = re.sub(r"\s*hoek$", "", (tekst or "").strip().lower())
             t = {b: h for h, b in BIJVOEGLIJK.items()}.get(t, t)  # 'scherpe' → 'scherp'
             return t if t in SOORTEN_HOEK else None
+        if v.invoer in ("vergelijk", "orden"):
+            return super().lees_vraag(v, tekst)
         return lees_getal((tekst or "").replace("°", ""))
 
     def uitleg(self, v):
         d, s = v.data, v.data["soort"]
+        if s == "vergelijk":
+            g = d["graden"]
+            hoe = {"<": "kleiner dan", "=": "even groot als", ">": "groter dan"}[v.antwoord]
+            naam = {"<": "scherpe", "=": "rechte", ">": "stompe"}[v.antwoord]
+            maat = f" Ze is {g}°, een rechte hoek 90°." if d.get("met_graden") else ""
+            return [f"Deze hoek is {hoe} een rechte hoek (de hoek van een blad): een {naam} hoek.{maat}"]
+        if s == "ordenen":
+            return ["Vergelijk de graden: hoe meer graden, hoe groter de hoek (90° = recht, 180° = gestrekt)."]
+        if s == "samenstellen":
+            if "a" in d:
+                return [f"Hoeken samenstellen = de graden optellen: {d['a']}° + {d['b']}° = {fmt(v.antwoord)}°."]
+            return [SAMEN_UITLEG[d["nr"]]]
         if s in ("tekening", "graden"):
             g = d["graden"]
             waarom = {"scherp": "kleiner dan 90° (kleiner dan een rechte hoek)", "recht": "precies 90° (zoals de hoek van een blad)",
@@ -452,6 +515,13 @@ class Hoeken(_Meetkunde):
 
     def tip(self, v):
         s = v.data["soort"]
+        if s == "vergelijk":
+            return "Leg in gedachten de hoek van een blad erop. Past de hoek erin (kleiner) of steekt ze uit (groter)?"
+        if s == "ordenen":
+            return "Zoek eerst de kleinste hoek: die heeft de minste graden."
+        if s == "samenstellen":
+            return ("Hoeken tegen elkaar leggen = de graden optellen." if "a" in v.data else
+                    "Een rechte hoek is de hoek van een blad. Twee rechte hoeken samen vormen een rechte lijn.")
         if s in ("tekening", "graden"):
             return "Vergelijk met een rechte hoek (90°, de hoek van een blad): kleiner = scherp, groter = stomp."
         if s == "driehoek":
@@ -462,6 +532,15 @@ class Hoeken(_Meetkunde):
         if getal is None or getal == v.antwoord:
             return None
         d, s = v.data, v.data["soort"]
+        if s == "vergelijk" and {getal, v.antwoord} == {"<", ">"}:
+            return "hoek_vergelijk_omgekeerd", ("Omgekeerd: < betekent kleiner dan. Past de hoek in de hoek van een "
+                                                "blad, dan is ze kleiner.")
+        if s == "ordenen":
+            if getal == orden_tekst(list(reversed(v.antwoord.split(" < "))), "<"):
+                return "omgekeerd_geordend", "Je zette ze van groot naar klein. Begin met de kleinste hoek."
+            return None
+        if s == "samenstellen" and "a" in d and getal == D(abs(d["a"] - d["b"])):
+            return "samenstellen_afgetrokken", "Je trok af. Hoeken tegen elkaar leggen = de graden optellen."
         if s in ("tekening", "graden") and {getal, v.antwoord} == {"scherp", "stomp"}:
             return "stomp_scherp", "Scherp en stomp verwisseld: scherp is kleiner dan 90°, stomp groter."
         if s == "driehoek" and getal in (D(360 - d["a"] - d["b"]), D(d["a"] + d["b"])):
@@ -469,6 +548,15 @@ class Hoeken(_Meetkunde):
         if s == "nevenhoek" and getal in (D(360 - d["a"]), D(90 - d["a"])):
             return "nevenhoek", "Nevenhoeken zijn samen 180° (een gestrekte hoek)."
         return None
+
+
+# L3: hoeken samenstellen zonder graden (W7, 0.52): (wat je tegen elkaar legt, wat voor hoek het samen is)
+SAMEN_ZONDER_GRADEN = [("twee halve rechte hoeken", "recht"), ("een rechte hoek en een scherpe hoek", "stomp"),
+                       ("twee rechte hoeken", "gestrekt"), ("vier rechte hoeken", "vol")]
+SAMEN_UITLEG = ["Twee halve rechte hoeken samen vormen precies één rechte hoek.",
+                "Een rechte hoek met nog een stukje erbij is groter dan recht (maar kleiner dan een rechte lijn): stomp.",
+                "Twee rechte hoeken samen vormen een rechte lijn: een gestrekte hoek (180°).",
+                "Vier rechte hoeken samen gaan helemaal rond: een volle hoek (360°)."]
 
 
 # ---- coördinaten: de schatkaart ------------------------------------------------------------------------------
@@ -495,7 +583,9 @@ class Coordinaten(_Meetkunde):
     spiek_kop = "COÖRDINATEN"
     omschrijving = "coördinaten: waar ligt de schat?"
     denkfouten = {"coord_omgewisseld": "kolom en rij (x en y) omgewisseld",
-                  "rij_van_boven": "de rijen van boven geteld in plaats van van onder"}
+                  "rij_van_boven": "de rijen van boven geteld in plaats van van onder",
+                  "route_verwisseld": "bij een route de stappen naar rechts en omhoog verwisseld",
+                  "route_richting": "bij een route de verkeerde richting gegaan (links in plaats van rechts …)"}
 
     def maak_kaart(self, soort, p):
         if soort.startswith("assen"):
@@ -508,6 +598,8 @@ class Coordinaten(_Meetkunde):
         x, y = rng.choice(kaart.xs()), rng.choice(kaart.ys())
         naam = kaart.naam(x, y)
         d = {"soort": soort, "onderwerp": soort, "x": x, "y": y}
+        if soort.endswith("route"):
+            return self._route(kaart, soort, rng, d)
         if soort.endswith("aflezen"):
             kaart.punten = {(x, y): "✦"}
             vraag = ("Welke coördinaat heeft de schat ✦? Typ bv. (2, −3)" if kaart.assen else
@@ -516,12 +608,36 @@ class Coordinaten(_Meetkunde):
         vraag = f"Zet een kruisje op {naam}." if not kaart.assen else f"Zet een kruisje op het punt {naam}."
         return Vraag(self.id, f"{self.id}:{soort}:{naam}", vraag, naam, data=d, model=kaart, invoer="coord")
 
+    def _route(self, kaart, soort, rng, d):
+        """W7 (0.52): een route volgen. Start op een plek, ga zoveel naar rechts (links) en omhoog (omlaag): zet een
+        kruisje waar je uitkomt. De start staat op de kaart (S)."""
+        xs, ys = kaart.xs(), kaart.ys()
+        while True:
+            sx, sy = rng.choice(xs), rng.choice(ys)
+            dx, dy = rng.choice([-4, -3, -2, -1, 1, 2, 3, 4]), rng.choice([-4, -3, -2, -1, 1, 2, 3, 4])
+            if not kaart.assen and dx < 0 and dy < 0 and rng.random() < 0.5:
+                continue  # meer vragen naar rechts en omhoog
+            if sx + dx in xs and sy + dy in ys and (sx + dy, sy + dx) != (sx + dx, sy + dy):
+                break
+        kaart.punten = {(sx, sy): ("S", "accent")}
+        d.update(x=sx + dx, y=sy + dy, sx=sx, sy=sy, dx=dx, dy=dy)
+        stappen = (f"{abs(dx)} naar {'rechts' if dx > 0 else 'links'} en "
+                   f"{abs(dy)} {'omhoog' if dy > 0 else 'omlaag'}")
+        naam, start = kaart.naam(sx + dx, sy + dy), kaart.naam(sx, sy)
+        tekst = f"Start bij S {'in' if kaart.assen else 'op'} {start}. Ga {stappen}. Zet een kruisje waar je uitkomt."
+        return Vraag(self.id, f"{self.id}:{soort}:{start}:{dx}:{dy}", tekst, naam, data=d, model=kaart, invoer="coord")
+
     def lees_vraag(self, v, tekst):
         punt = lees_coord(v.model, tekst)
         return v.model.naam(*punt) if punt else None
 
     def uitleg(self, v):
         d, kaart = v.data, v.model
+        if "dx" in d:
+            dx, dy = d["dx"], d["dy"]
+            return [f"Vanuit {kaart.naam(d['sx'], d['sy'])}: eerst {abs(dx)} vakje{'s' if abs(dx) > 1 else ''} naar "
+                    f"{'rechts' if dx > 0 else 'links'}, dan {abs(dy)} {'omhoog' if dy > 0 else 'omlaag'}.",
+                    f"Je komt uit op {v.antwoord}."]
         if kaart.assen:
             return [f"Eerst x (naar rechts of links): {fmt_geheel(d['x'])}, dan y (naar boven of onder): "
                     f"{fmt_geheel(d['y'])}.", f"Het punt is {v.antwoord}. Eerst door de gang, dan de trap op!"]
@@ -529,6 +645,8 @@ class Coordinaten(_Meetkunde):
                 f"De schat ligt op {v.antwoord}. Rij 1 staat onderaan."]
 
     def tip(self, v):
+        if "dx" in v.data:
+            return "Zet je vinger op S en tel de vakjes: eerst naar rechts of links, dan omhoog of omlaag."
         if v.model.assen:
             return "Eerst x (horizontaal, naar rechts +), dan y (verticaal, naar boven +)."
         return "Eerst de letter (kolom, onderaan), dan het getal (rij, links). Rij 1 staat onderaan."
@@ -539,6 +657,12 @@ class Coordinaten(_Meetkunde):
         kaart, d = v.model, v.data
         punt = lees_coord(kaart, getal)
         if punt is None:
+            return None
+        if "dx" in d:  # de route
+            if punt == (d["sx"] + d["dy"], d["sy"] + d["dx"]):
+                return "route_verwisseld", "Je wisselde de stappen om: eerst naar rechts of links, dan omhoog of omlaag."
+            if punt == (d["sx"] - d["dx"], d["sy"] + d["dy"]) or punt == (d["sx"] + d["dx"], d["sy"] - d["dy"]):
+                return "route_richting", "Eén richting klopt niet: rechts is →, links is ←, omhoog is ↑, omlaag is ↓."
             return None
         if punt == (d["y"], d["x"]):
             return "coord_omgewisseld", ("Je wisselde x en y om. Eerst x (horizontaal), dan y (verticaal)."
@@ -661,11 +785,13 @@ SPIEKBRIEF_MEETKUNDE = [
     ("  scherp: kleiner dan 90°    recht = 90°    stomp: tussen 90° en 180°", ""),
     ("  gestrekt = 180° (een rechte lijn)    vol = 360° (helemaal rond)", ""),
     ("  De 3 hoeken van een driehoek zijn samen 180°. Nevenhoeken samen: 180°.", ""),
+    ("  Hoeken samenstellen = de graden optellen: 2 rechte hoeken = 180°.", ""),
     ("", ""),
     ("COÖRDINATEN", "accent"),
     ("  Schatkaart: eerst de letter (kolom), dan het getal (rij): C4.", ""),
     ("  Rij 1 staat onderaan.", ""),
     ("  Assenstelsel: eerst x (horizontaal), dan y (verticaal): (3, −2).", ""),
+    ("  Een route: zet je vinger op de start en tel de vakjes (→ ← ↑ ↓).", ""),
     ("", ""),
     ("SCHAAL", "accent"),
     ("  1 : 1000 = 1 cm op de kaart is 1000 cm (10 m) in het echt.", ""),

@@ -100,7 +100,14 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   beeld, keuzevraag). (4) C9: de nieuwe structuren bij Vraagstukken › Oplossen (gemiddelde, ongelijke verdeling,
   mengsel, intrest, groeipercentage).
   **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen.
-- [ ] ▶ **Bevroren · 0.52.x (1–10 feb):** alleen fouten; demo-gegevens (voorbeeldkinderen); volledige test; generale
+- [ ] ▶ **W7 · 0.52.0 · `w7-aanvullingen`** (de vader, 9/12: "actie"): wat in W6 vergeten werd (C7, C9).
+  **Deelplan:** (1) Hoeken vanaf L3: `vergelijk` (met een rechte hoek, <, = of >), `ordenen` (L4+, de ordenlijst),
+  `samenstellen` (L3 zonder graden, L4+ in graden). (2) Schatkaart: `route` (L4+) en `assen_route` (L5+): start bij S,
+  ga zoveel naar rechts en omhoog. (3) Figuren: `aanzicht` (L5+): het grondplan als invultabel (B4, nu met meer
+  rijen), vul de hoogte van voren in. (4) Vraagstukken: de structuur `dichtheid` (L6, m1). (5) De bronbestanden die
+  af zijn naar `werk/afgewerkt/` (de vader vroeg het, 9/12); wat nog een open stuk heeft, blijft hier.
+  **Stand:** (1) en (2) gebouwd (nog niet getest); (3), (4), (5), tests, bewijs en PR nog te doen.
+- [ ] **Bevroren · 0.53.x (1–10 feb):** alleen fouten; demo-gegevens (voorbeeldkinderen); volledige test; generale
   repetitie.
 
 ## Afwijkingen en kleine keuzes (bijhouden per versie)
