@@ -5,6 +5,7 @@ Een getallenlijn kan inzoomen: het stuk tussen twee streepjes wordt de nieuwe li
 """
 
 import math
+import re
 from dataclasses import dataclass, field, replace
 from decimal import Decimal
 
@@ -598,6 +599,39 @@ class Ordenlijst:
 def orden_tekst(items, teken="<"):
     """Een volgorde als antwoord en om te tonen: "1 025 < 1 205 < 1 250"."""
     return f" {teken} ".join(items)
+
+
+@dataclass
+class Invultabel:
+    """Een tabel om aan te vullen (bouwsteen B4, 0.49), bv. een verhoudingstabel: 2 rijen met elk een kop; een cel
+    met None vult het kind in. De vraag heeft invoer "invultabel"; het antwoord is invul_tekst() van de lege cellen
+    (rij per rij, van links naar rechts)."""
+    koppen: list
+    rijen: list
+
+    def lege(self):
+        """De lege cellen als [(rij, kolom)], in de volgorde van het antwoord."""
+        return [(r, k) for r, rij in enumerate(self.rijen) for k, cel in enumerate(rij) if cel is None]
+
+
+def invul_tekst(waarden):
+    """De waarden van de lege cellen als antwoord en om te tonen: "6 en 9" (of "6, 9 en 12")."""
+    waarden = list(waarden)
+    return waarden[0] if len(waarden) == 1 else " en ".join([", ".join(waarden[:-1]), waarden[-1]])
+
+
+def invul_waarden(tekst):
+    """De stukken van "6, 9 en 12" of "6; 9; 12": ["6", "9", "12"]."""
+    return [t.strip() for t in re.split(r";| en |, (?=\d)", tekst or "") if t.strip()]
+
+
+def lees_invul(tekst, aantal=None):
+    """Leest "6 en 9" of "6; 9" (zoals de invultabel het geeft): de getallen als invul_tekst, of None."""
+    from .getal import fmt, lees_getal
+    getallen = [lees_getal(t) for t in invul_waarden(tekst)]
+    if not getallen or None in getallen or (aantal is not None and len(getallen) != aantal):
+        return None
+    return invul_tekst(fmt(g) for g in getallen)
 
 
 @dataclass

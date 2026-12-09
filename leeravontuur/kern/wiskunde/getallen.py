@@ -118,6 +118,8 @@ class Plaatswaarde(_Getallen):
         delen = [(kk, _cijfer_op(g, kk)) for kk in range(cijfers - 1, -dec - 1, -1) if _cijfer_op(g, kk)]
         rng.shuffle(delen)
         tekst = " + ".join(f"{c_} {AFK[kk]}" for kk, c_ in delen)
+        if len(tekst) > 86:  # zo past de vraag op 2 regels (heel lange getallen met kommagetal: een ander getal)
+            return self.maak_met(p, rng, {"soort": soort})
         d["delen"] = delen
         return Vraag(self.id, f"{self.id}:samenstellen:{fmt(g)}", f"Schrijf als getal: {tekst} =", g, data=d)
 

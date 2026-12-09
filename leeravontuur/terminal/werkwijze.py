@@ -3,6 +3,7 @@ klad. De teksten voor het kind staan in kern/werkwijze.py. Eén plaats voor de O
 vraagstukvakken)."""
 
 from . import balk as B
+from . import invultabel as IT
 from . import keuzes as K
 from . import rooster as R
 from . import schatten as SC
@@ -16,7 +17,7 @@ REEKS = 10
 VAK = {"klokwoord": 22}  # breedte van het antwoordvak (anders VAK_STANDAARD)
 VAK_STANDAARD = 12
 # invoersoorten met een eigen invoer-object
-INVOER = {**R.INVOER, **B.INVOER, **K.INVOER, **VI.INVOER, **SP.INVOER, **SC.INVOER, **T.INVOER,
+INVOER = {**R.INVOER, **B.INVOER, **K.INVOER, **IT.INVOER, **VI.INVOER, **SP.INVOER, **SC.INVOER, **T.INVOER,
           "zinsdelen": ZD.ZinsdelenInvoer, "werkwoord": WW.WerkwoordInvoer}
 # de vaste werkwijze: geen tweede kans waar raden te makkelijk is, of waar het object zelf stap voor stap nakijkt
 # (een invoer-object zegt dat zelf met `geen_tweede_kans = True`)

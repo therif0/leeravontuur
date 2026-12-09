@@ -49,7 +49,8 @@ class Vraag:
     #                        "veld" (kleuren in het honderdveld), "duur" (typ 2 u 15 min), "klok" (typ 11.15),
     #                        "woord" (een hoek benoemen), "plek" (typ C4) of "coord" (kruisje op de schatkaart),
     #                        "meerkeuze" (a, b, c of d kiezen: modellen.meerkeuze) en "orden" (getallen in
-    #                        volgorde zetten: modellen.Ordenlijst), "rest" (typ 7 r 1); bij "vergelijk" mogen ≤ en ≥
+    #                        volgorde zetten: modellen.Ordenlijst), "invultabel" (de lege cellen van
+    #                        een tabel invullen: modellen.Invultabel), "rest" (typ 7 r 1); bij "vergelijk" mogen ≤ en ≥
     #                        met data["met_gelijk"]
     model: object = None   # een visueel model (bv. kern.modellen.Getallenlijn)
     verwacht_tekst: str = ""  # zo tonen we het juiste antwoord, als het anders is dan het getal (bv. "64 rest 4")
@@ -248,6 +249,9 @@ class Onderwerp:
             return lees_rest(tekst)
         if v.invoer == "orden":  # "1 025 < 1 205 < 1 250": zoals de ordenlijst het geeft
             return " ".join(tekst.split()) or None
+        if v.invoer == "invultabel":  # "6 en 9": de lege cellen van de tabel, rij per rij
+            from .modellen import lees_invul
+            return lees_invul(tekst, len(v.model.lege()) if hasattr(v.model, "lege") else None)
         return self.lees(tekst)
 
     def onderwerp_van_sleutel(self, sleutel):
