@@ -5,7 +5,7 @@ en de ontvouwing van een kubus (op het rasterveld, B5).
 
 from decimal import Decimal
 
-from ..modellen import Grondplan, Rasterveld, meerkeuze
+from ..modellen import Grondplan, Invultabel, Rasterveld, invul_tekst, invul_waarden, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 
 D = Decimal
@@ -154,6 +154,7 @@ SPIEKBRIEF = [
     ("  ribben = de randen · zijvlakken = de vlakken · hoekpunten = de hoeken", ""),
     ("  kubus en balk: 12 ribben, 6 zijvlakken, 8 hoekpunten", ""),
     ("  Een grondplan: het getal = zoveel blokjes op elkaar.", ""),
+    ("  Van voren gezien: per kolom het grootste getal (de hoogste toren).", ""),
 ]
 
 
@@ -177,7 +178,9 @@ class Figuren(Onderwerp):
     spiek_kop = "VLAKKE FIGUREN"
     omschrijving = "vlakke figuren, evenwijdig en loodrecht, ruimtefiguren"
     denkfouten = {"fig_tellen_verwisseld": "ribben, zijvlakken en hoekpunten verwisseld",
-                  "grondplan_vakjes": "de vakjes van het grondplan geteld in plaats van de blokjes"}
+                  "grondplan_vakjes": "de vakjes van het grondplan geteld in plaats van de blokjes",
+                  "aanzicht_opgeteld": "bij een aanzicht de blokjes van een kolom opgeteld in plaats van de hoogste",
+                  "aanzicht_voorste_rij": "bij een aanzicht alleen de voorste rij overgenomen"}
     vast = ("soort",)
 
     def onderwerp_van_sleutel(self, sleutel):
@@ -235,6 +238,24 @@ class Figuren(Onderwerp):
                      "Een grondplan: het getal zegt hoeveel blokjes er op elkaar staan. Hoeveel blokjes zijn er samen?",
                      D(plan.blokjes()), data=d, model=plan)
 
+    def _aanzicht(self, p, rng):
+        """W7 (0.52): een grondplan met getallen; hoe hoog is elke kolom als je van voren kijkt? Het grondplan staat in
+        een invultabel (B4): achteraan bovenaan, vooraan onderaan, en daaronder de rij die het kind invult."""
+        rijen, kolommen = rng.choice([(2, 3), (3, 3), (3, 2), (2, 4)])
+        while True:
+            getallen = [[rng.randint(0, p["hoogste"]) for _ in range(kolommen)] for _ in range(rijen)]
+            hoog = [max(rij[k] for rij in getallen) for k in range(kolommen)]
+            som = [sum(rij[k] for rij in getallen) for k in range(kolommen)]
+            if min(hoog) > 0 and som != hoog and getallen[-1] != hoog:  # elke kolom heeft blokjes; geen weggever
+                break
+        koppen = (["achteraan", "vooraan"] if rijen == 2 else ["achteraan", "midden", "vooraan"]) + ["van voren"]
+        tabel = Invultabel(koppen, [[str(g) if g else "" for g in rij] for rij in getallen] + [[None] * kolommen])
+        d = {"soort": "aanzicht", "onderwerp": "aanzicht", "klad": "nee", "getallen": getallen}
+        sleutel = "_".join("".join(str(g) for g in rij) for rij in getallen)
+        return Vraag(self.id, f"{self.id}:aanzicht:{sleutel}",
+                     "Een grondplan: het getal = zoveel blokjes op elkaar. Hoeveel blokjes hoog is elke kolom, van "
+                     "voren gezien?", invul_tekst(str(h) for h in hoog), invoer="invultabel", model=tabel, data=d)
+
     def _ontvouwing(self, p, rng):
         geldig = rng.random() < 0.5
         vakjes = draai(set(rng.choice(NETTEN if geldig else GEEN_NETTEN)), rng)
@@ -253,6 +274,15 @@ class Figuren(Onderwerp):
         if s == "ruimte" and gegeven in [D(a) for a in RUIMTE[d["figuur"]]]:
             wat = TELLEN[[D(a) for a in RUIMTE[d["figuur"]]].index(gegeven)]
             return "fig_tellen_verwisseld", f"Dat zijn de {wat}. De {d['wat']} zijn iets anders (zie de spiekbrief)."
+        if s == "aanzicht":
+            kolommen = list(zip(*d["getallen"]))
+            if invul_waarden(gegeven) == [str(sum(k)) for k in kolommen]:
+                return "aanzicht_opgeteld", ("Je telde de blokjes van een kolom op. Van voren zie je alleen de hoogste "
+                                             "toren in elke kolom.")
+            if invul_waarden(gegeven) == [str(g) for g in d["getallen"][-1]]:
+                return "aanzicht_voorste_rij", ("Je nam de voorste rij over. Een hogere toren achteraan zie je ook: hij "
+                                                "steekt erboven uit.")
+            return None
         if s == "grondplan" and gegeven == sum(1 for rij in d["getallen"] for g in rij if g):
             return "grondplan_vakjes", "Je telde de vakjes. Het getal in een vakje zegt hoeveel blokjes op elkaar staan."
         return None
@@ -268,6 +298,11 @@ class Figuren(Onderwerp):
         if s == "ruimte":
             r, z, h = RUIMTE[d["figuur"]]
             return [f"Een {d['figuur']} heeft {r} ribben, {z} zijvlakken en {h} hoekpunten."]
+        if s == "aanzicht":
+            kolommen = list(zip(*d["getallen"]))
+            return ["Van voren zie je in elke kolom alleen de hoogste toren: het grootste getal van die kolom.",
+                    "  " + " · ".join(f"kolom {i + 1}: {' en '.join(str(g) for g in k)} → {max(k)}"
+                                      for i, k in enumerate(kolommen))]
         if s == "grondplan":
             som = " + ".join(str(g) for rij in d["getallen"] for g in rij if g)
             return [f"Tel alle getallen op: {som} = {v.antwoord}."]
@@ -285,6 +320,8 @@ class Figuren(Onderwerp):
             return "Ribben zijn de randen, zijvlakken de vlakken, hoekpunten de punten waar ribben samenkomen."
         if s == "grondplan":
             return "Het getal in een vakje = zoveel blokjes op elkaar. Tel alle getallen op."
+        if s == "aanzicht":
+            return "Kijk kolom per kolom van voren: een hoge toren achteraan steekt boven een lage vooraan uit."
         return "Stel je voor dat je de vakjes omhoog plooit. Komt elk vlak van de kubus één keer?"
 
     def spiekbrief(self):
@@ -292,7 +329,7 @@ class Figuren(Onderwerp):
 
     def kop_op_spiekbrief(self, v):
         s = v.data.get("soort", "")
-        return "LIJNEN" if s == "lijnen" else "RUIMTEFIGUREN" if s in ("ruimte", "grondplan", "ontvouwing") \
+        return "LIJNEN" if s == "lijnen" else "RUIMTEFIGUREN" if s in ("ruimte", "grondplan", "aanzicht", "ontvouwing") \
             else self.spiek_kop
 
 

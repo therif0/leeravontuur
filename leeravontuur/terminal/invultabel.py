@@ -1,6 +1,7 @@
 """Bouwsteen B4 (werk/wiskunde/README.md, 0.49): de invultabel, bv. een verhoudingstabel. Een invoer-object in het vak
-Vraag (vraag_object.py), zoals de meerkeuzevraag: 2 rijen met een kop, het kind vult de lege vakjes in. De tabel en
-het antwoord komen uit de kern (kern/modellen.py: Invultabel, invul_tekst, lees_invul)."""
+Vraag (vraag_object.py), zoals de meerkeuzevraag: rijen met een kop (meestal 2; een grondplan meer, 0.52), het kind
+vult de lege vakjes in. De tabel en het antwoord komen uit de kern (kern/modellen.py: Invultabel, invul_tekst,
+lees_invul)."""
 
 import curses
 
@@ -39,7 +40,7 @@ class InvultabelInvoer(_Object):
         return [x + 1 + k * (cw + 1) for k in range(len(self.m.rijen[0]))]
 
     def hoogte(self, nagekeken=False):
-        return 6  # rand, rij, rand, rij, rand en de rij met ✔ ✘
+        return 2 * len(self.m.rijen) + 2  # rand en rij per rij, de onderrand en de rij met ✔ ✘ (2 rijen: 6)
 
     def knoppen(self):
         return [("Tab", "volgend vakje", TAB), ("Enter", "klaar", ENTER_TOETS), ("F1", "tip", HULP),
@@ -58,9 +59,11 @@ class InvultabelInvoer(_Object):
         n = len(xs)
         x = xs[0] - 1
         lijn = lambda l, m, r: l + m.join(["─" * cw] * n) + r  # noqa: E731
+        n_r = len(self.m.rijen)
         s.put(y, x, lijn("┌", "┬", "┐"), "dim")
-        s.put(y + 2, x, lijn("├", "┼", "┤"), "dim")
-        s.put(y + 4, x, lijn("└", "┴", "┘"), "dim")
+        for r in range(1, n_r):
+            s.put(y + 2 * r, x, lijn("├", "┼", "┤"), "dim")
+        s.put(y + 2 * n_r, x, lijn("└", "┴", "┘"), "dim")
         oordeel = None if bezig else self.oordeel()
         self.cursor_pos = None
         for r, rij in enumerate(self.m.rijen):
@@ -83,7 +86,7 @@ class InvultabelInvoer(_Object):
                     else:
                         goed = oordeel[i]
                         s.put(ry, cx, tekst.rjust(cw - 1) + " ", "goedvak" if goed else "foutvak")
-                        s.put(y + 5, cx + cw // 2, "✔" if goed else "✘", "goed" if goed else "fout")
+                        s.put(y + 2 * n_r + 1, cx + cw // 2, "✔" if goed else "✘", "goed" if goed else "fout")
                 s.put(ry, cx + cw, "│", "dim")
 
     # ---- toetsen -----------------------------------------------------------------------------------------------
