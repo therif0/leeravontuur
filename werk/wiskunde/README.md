@@ -79,7 +79,15 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
 - [x] **W4 · 0.49.0 · `w4-breuken`:** B4 Invultabel, B8 het geheel zoeken; C4; C9 Verhoudingen.
   **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen.
 - [ ] ▶ **W5 · 0.50.0 · `w5-meten`:** C5 (met B6 verticale schaal: Aflezen) + C6.
-  **Nu:** nog niet begonnen (branch vanaf `w4-breuken`).
+  **Deelplan:** (1) C6 kern: Klok tot op 1 minuut in L3, dagdelen, ankerstap (soort + tip); Tijd + `kalender`
+  (dagen tellen, welke dag) en `eeuw` (jaartal → eeuw); Geld + `stukken` (zo weinig mogelijk munten en biljetten,
+  met de invultabel B4) en `winst` (winst en verlies); Snelheid vanaf L5 met ronde tijden. (2) C5 leerlijnen:
+  oppervlakte (m², dm², cm²) vanaf L4 in de eenhedentabel; Formules + ruit, regelmatige veelhoek, oppervlakte van
+  balk en kubus, cilinder, de formule in woorden (meerkeuze); Schaal vanaf L5 (de schaal zoeken in L6). (3) B6 de
+  verticale schaal (thermometer, maatbeker, weegschaal) + een verborgen kern-onderwerp `wiskunde.meten.echt`
+  ("Meten in het echt": aflezen, referentiematen, de eenheid kiezen, bruto/netto/tarra) dat tussen de vragen van
+  Meten › Maten gemengd komt (geen nieuw menu-item).
+  **Nu:** (1) C6 kern.
 - [ ] **W6 · 0.51.0 · `w6-meetkunde-data`:** B5 Rasterveld + B6 weergaven; C7 + C8 (het domein Data, kans en
   logica); C9 de nieuwe vraagstukstructuren.
 - [ ] **Bevroren · 0.52.x (1–10 feb):** alleen fouten; demo-gegevens (voorbeeldkinderen); volledige test; generale
