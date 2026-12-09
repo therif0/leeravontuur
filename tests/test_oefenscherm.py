@@ -124,6 +124,23 @@ class TestScherm(Basis):
         self.assertFalse(self.ergens(scherm, "[Tab] klad"))
         self.assertTrue(self.ergens(scherm, "Tab = volgende rij"))
 
+    def test_leerstof_over_de_hele_breedte_klad_stopt_erboven(self):
+        """#127: met een klad-kolom staat de Leerstof onder de vraag én het klad; het klad eindigt bij de Tip."""
+        o = ONDERWERPEN["wiskunde.meetkunde.formules"]
+        v = o.maak("5", rng=random.Random(0), data={"soort": "rechthoek_omtrek"})
+        for h, w in ((24, 80), (40, 120)):
+            with mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, jaar: [(o, v)]):
+                scherm, _ = self.speel([*naar(o, "Enter")], hoogte=h, breedte=w)
+            rijen = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├").splitlines()
+            with self.subTest(maat=(h, w)):
+                k = next(i for i, r in enumerate(rijen) if "┤ Klad ├" in r)
+                rechts = rijen[k].index("╮", rijen[k].index("┤ Klad ├"))  # de rechterrand van het klad
+                ls = next(i for i, r in enumerate(rijen) if "┤ Leerstof ├" in r)
+                self.assertEqual(rijen[ls][rechts], "╮")  # de Leerstof tot onder de rand van het klad
+                self.assertTrue(rijen[ls].startswith("╭─┤ Leerstof ├"))
+                self.assertIn("┤ Tab ├─╯", rijen[ls - 1])  # het klad eindigt net boven de Leerstof
+                self.assertIn("┤ F1 ├─╯", rijen[ls - 1])  # samen met de Tip
+
     def test_spiekbrief_onderaan_op_een_groot_scherm_niet_in_een_examen(self):
         from leeravontuur.kern.reeks import Hulp
         o = ONDERWERPEN["wiskunde.cijferen.optellen"]
@@ -191,6 +208,10 @@ class TestEenAfbreking(unittest.TestCase):
         self.assertEqual(tekst.regels("de honderdtallen in 9 971 683 113,6?", 30),
                          ["de honderdtallen in", "9 971 683 113,6?"])
         self.assertEqual(tekst.regels("van 12 345 tot 999", 10), ["van 12 345", "tot 999"])
+        # een rekenteken blijft bij zijn getal: "× 9" breekt niet (#123)
+        self.assertEqual(tekst.regels("Het juiste antwoord is c) 50 × 9 − 1 × 9.", 38),
+                         ["Het juiste antwoord is c) 50 × 9 − 1", "× 9."])
+        self.assertEqual(tekst.regels("dus 12 : 4 = 3", 9), ["dus 12", ": 4 = 3"])
 
 
 class TestHeleHint(Basis):
@@ -872,6 +893,39 @@ class TestGestapeld(unittest.TestCase):
         self.assertEqual(BR.breuk_toets("", curses.KEY_DOWN), "")
         self.assertEqual(BR.breuk_toets("3/", curses.KEY_UP), "3")
         self.assertIsNone(BR.breuk_toets("3", ord("4")))
+
+
+class _Vlak:
+    """Een vlak dat alleen put kent (genoeg voor vak.teken en vak.lijst)."""
+
+    def __init__(self, h, w):
+        self.raster, self.zones = [[" "] * w for _ in range(h)], None
+
+    def put(self, y, x, tekst, rol=None):
+        for i, c in enumerate(tekst):
+            if 0 <= y < len(self.raster) and 0 <= x + i < len(self.raster[0]):
+                self.raster[y][x + i] = c
+
+    def rijen(self):
+        return ["".join(r).rstrip() for r in self.raster]
+
+
+class TestUitlegGestapeld(unittest.TestCase):
+    def test_stapelen_zoveel_als_past_van_onderaan(self):
+        """#124: past de hele gestapelde uitleg niet, dan staat de laatste regel (de som) toch gestapeld."""
+        from types import SimpleNamespace
+        from leeravontuur.terminal.indeling import Rechthoek
+        uitleg = [("1/3 = 3/9", "accent"), ("1/9 = 1/9", "accent"), ("3/9 + 1/9 = 4/9", "accent")]
+        for h, gestapeld in ((11, 3), (9, 2), (7, 1), (5, 0)):
+            s = _Vlak(h, 40)
+            OS.OefenScherm.teken_uitleg(SimpleNamespace(s=s), Rechthoek(0, 0, h, 40), "fout", uitleg, True)
+            binnen = "\n".join(s.rijen()[1:-1])
+            with self.subTest(h=h):
+                self.assertEqual(sum("───" in r for r in s.rijen()[1:-1]), gestapeld)
+                self.assertNotIn("…", binnen)
+                if gestapeld:
+                    self.assertNotIn("4/9", binnen)  # de som gestapeld
+                    self.assertTrue(s.rijen()[-2].strip().startswith("│"))
 
 
 class TestGestapeldScherm(Basis):

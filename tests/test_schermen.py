@@ -968,7 +968,7 @@ class TestWerkwijze(Basis):
         """0.21.7: het kind schrijft ? in zijn klad als vraag aan zichzelf: geen tip, geen ✘ of !."""
         scherm, _ = self.speel([*self.plusmin(), TAB, *"47 + 99 = ?", OK, ESC, ESC, ESC, ESC, ESC])
         self.assertFalse(self.ergens(scherm, "Tip 1 van 3"))
-        laatste = next(b for b in reversed(scherm.beelden) if "47 + 99 = ?" in b)
+        laatste = next(b for b in reversed(scherm.beelden) if "47 + 99 = ?" in b and "Wil je stoppen" not in b)
         self.assertTrue(staat_in(laatste, "Een vraag voor jezelf. Reken ze uit op een volgende regel."), laatste)
         self.assertFalse(staat_in(laatste, "Dit kan ik niet lezen"))
         scherm, _ = self.speel([*self.plusmin(), *"14?", ESC, ESC, ESC])  # in het antwoordvak: niets

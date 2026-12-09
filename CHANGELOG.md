@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.51.1 — Herstel: de Leerstof breder, en netter afbreken
+- Met een klad-kolom staat de **Leerstof** nu over de hele breedte (onder de vraag én het klad); het klad stopt
+  ter hoogte van de Tip. Zo past een formule op één regel.
+- Een berekening breekt niet meer af tussen een rekenteken en het getal erna ("× 9" blijft samen).
+- Past de uitleg met breuken niet helemaal gestapeld, dan staat de som zelf toch gestapeld (teller boven de streep)
+  en de rest op één regel.
+- Cijferen: de tip zegt nu "Druk F1" in plaats van "Druk ?".
+
 ## 0.51.0 — Spiegelen, figuren en het domein Data, kans en logica
 - **Meetkunde › Spiegelen** (nieuw): kleur het spiegelbeeld van een figuur op een rooster van vakjes (met de
   pijltjes en de spatie, of met de muis). Ook: is de figuur symmetrisch, hoeveel symmetrieassen heeft een vierkant,

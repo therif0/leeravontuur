@@ -443,6 +443,12 @@ class GewoneVraag:
                 vraag_r, tip_r, spiek_r = self.verdeel_uitleg(links, vraag_h, spiek and not rustig, uitleg)
             else:  # een examen, Rustig zonder tip, of niets uit te leggen: de vraag krijgt de vrije plaats
                 vraag_r = links
+            if spiek_r and ind.klad:  # de Leerstof over de hele breedte; het klad stopt erboven (#127)
+                smal = dataclasses.replace(ind, klad=I.Rechthoek(ind.klad.y, ind.klad.x, spiek_r.y - ind.klad.y,
+                                                                 ind.klad.w))
+                if self.zo_in_kolom(smal, t) == self.zo_in_kolom(ind, t):  # "Zo kan het" verhuist niet
+                    spiek_r = I.Rechthoek(spiek_r.y, links.x, spiek_r.h, ind.klad.rechts - links.x)
+                    ind = smal
         titel, niveau = self.vraag_titel(links, soort, nr, vrij, t.goed)
         vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau,
                   "F3 alles" if rustig else "F3 rustig", RUSTIG)
