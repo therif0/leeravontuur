@@ -248,8 +248,9 @@ KALENDER
 GELD
   1 euro = 100 cent      € 3,45 = 345 cent      275 cent = € 2,75
   Wisselgeld = wat je betaalt − de prijs.  € 20 − € 12,35 = € 7,65
-  Zo weinig mogelijk stukken: eerst het grootste briefje. € 37 = 20 + 10 + 5 + 2
-  Winst = verkopen − kopen (per stuk, dan × het aantal). Verlies: je verkoopt goedkoper.
+  Zo weinig mogelijk stukken: begin met het grootste. € 37 = 20 + 10 + 5 + 2
+  Winst = verkoopprijs − inkoopprijs (per stuk, dan × het aantal).
+  Verlies: je verkoopt goedkoper dan je kocht.
 
 SNELHEID
   afstand = snelheid × tijd      tijd = afstand : snelheid

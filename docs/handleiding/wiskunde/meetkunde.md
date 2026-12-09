@@ -54,7 +54,7 @@ rekent ze eerst de straal uit.
 <!-- auto:leerlijn wiskunde.meetkunde.formules -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | — | omtrek rechthoek, omtrek vierkant, opp. rechthoek, opp. vierkant | + opp. driehoek | + opp. parallellogram, opp. trapezium, omtrek cirkel, opp. cirkel, volume balk, volume kubus | idem |
+| **soorten vragen** | — | omtrek rechthoek, omtrek vierkant, opp. rechthoek, opp. vierkant | + opp. driehoek, ruit_opp, veelhoek_omtrek, formule_woorden | + opp. parallellogram, opp. trapezium, omtrek cirkel, opp. cirkel, volume balk, volume kubus, balk_opp, kubus_opp, cilinder_volume | idem |
 | **afmetingen tot (cm)** | — | 10 | 12 | 15 | 20 |
 | **ook afmetingen met ,5** | — | nee | idem | idem | ja |
 
@@ -69,6 +69,8 @@ rekent ze eerst de straal uit.
 - de oppervlakte berekend in plaats van de omtrek
 - maar 2 zijden opgeteld voor de omtrek
 - straal en diameter verwisseld
+- het volume berekend in plaats van de oppervlakte
+- maar één zijvlak berekend (een kubus heeft er 6)
 <!-- /auto -->
 
 ## Hoeken
@@ -150,10 +152,10 @@ Vanaf het 6de leerjaar: van de kaart naar het echt ("1 : 1000, 3 cm op de kaart 
 <!-- auto:leerlijn wiskunde.meetkunde.schaal -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | — | — | — | kaart → echt, echt → kaart | + de schaal zoeken |
-| **schalen** | — | — | — | 1 : 100, 1 : 200, 1 : 500, 1 : 1000, 1 : 2000, 1 : 5000 | 1 : 500, 1 : 1000, 1 : 5000, 1 : 10 000, 1 : 25 000, 1 : 50 000, 1 : 100 000 |
+| **soorten vragen** | — | — | kaart → echt, echt → kaart | + de schaal zoeken | idem |
+| **schalen** | — | — | 1 : 100, 1 : 200, 1 : 500, 1 : 1000 | + 1 : 2000, 1 : 5000 | 1 : 500, 1 : 1000, 1 : 5000, 1 : 10 000, 1 : 25 000, 1 : 50 000, 1 : 100 000 |
 
-— = komt nog niet aan bod in het 3de leerjaar, 4de leerjaar en 5de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+— = komt nog niet aan bod in het 3de leerjaar en 4de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -181,6 +183,10 @@ FORMULES
   cirkel       omtrek = 2 × π × r      opp = π × r × r
                (π ≈ 3,14; straal r = de helft van de diameter d)
   balk         volume = l × b × h      kubus  volume = z × z × z
+  ruit         opp = D × d : 2 (de diagonalen)
+  regelmatige veelhoek   omtrek = aantal zijden × zijde
+  balk         opp = 2 × (l × b + l × h + b × h)   kubus  opp = 6 × z × z
+  cilinder     volume = π × r × r × h
 ```
 <!-- /auto -->
 

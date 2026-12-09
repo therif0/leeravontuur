@@ -291,9 +291,11 @@ def maak_herhaling(data, leerjaar, vermijd=()):
 
 
 def eenheden_voor(leerjaar):
-    """Alle eenheden van de soorten die in dit leerjaar aan bod komen."""
+    """Alle eenheden van de soorten die in dit leerjaar aan bod komen (oppervlakte in het 4de alleen m², dm², cm²:
+    opp_eenheden in de leerlijn)."""
     p = leerlijnen.parameters(OMZETTEN.id, leerjaar)
-    return [u for cat in p["soorten"] for u in EENHEDEN[cat]]
+    opp = p.get("opp_eenheden")
+    return [u for cat in p["soorten"] for u in EENHEDEN[cat] if cat != OPPERVLAKTE or not opp or u in opp]
 
 
 def _paren(eenheden, cat=None):

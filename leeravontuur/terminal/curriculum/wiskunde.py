@@ -29,7 +29,7 @@ def oefenaar(id_, label, kern, domein, spiek, snel=None):
 
 EENHEDEN_SPIEK = Spiekbrief("Eenheden omzetten", M.spiek_eenheden)
 GROEPEN = {E.OMZETTEN.id: "Maten"}  # de zeven maten zijn in de databank één vaardigheid
-VANAF = {E.OPPERVLAKTE: "  (5de lj)", E.VOLUME: "  (6de lj)"}
+VANAF = {E.OPPERVLAKTE: "  (4de lj)", E.VOLUME: "  (6de lj)"}
 
 
 def maat(id_, label, maat_, uitleg):
