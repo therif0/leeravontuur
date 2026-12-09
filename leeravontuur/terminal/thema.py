@@ -11,12 +11,28 @@ import curses
 # (de vader, 8/11: de kleuren van de stiften thuis): zwarte tekst op een lichte achtergrond. pv geel, o blauw,
 # lv groen, mv roze, het gezegde (wwg of nwg, nooit samen in een zin) oranje, de bwb paars.
 ZINSDEEL_ROLLEN = ("z_pv", "z_o", "z_wwg", "z_nwg", "z_lv", "z_mv", "z_bwb")
+# de woordsoorten (Taal T1, docs/taal.md): ook als een markeerstift. zn blauw, lidw grijs, bn groen, ww rood (zoals de
+# pv: de pv is altijd een ww), telw geel, vz cyaan, bijw oranje, vw paars, vnw roze. Met 8 kleuren vallen er samen;
+# de afkorting staat er altijd onder.
+WOORDSOORT_ROLLEN = ("w_zn", "w_lidw", "w_bn", "w_ww", "w_telw", "w_vz", "w_bijw", "w_vw", "w_vnw")
+_WOORDSOORTEN = {
+    "w_zn": ("zwart", (111, "cyaan"), False), "w_lidw": ("zwart", (250, "wit"), False),
+    "w_bn": ("zwart", (120, "groen"), False), "w_ww": ("zwart", (210, "rood"), False),
+    "w_telw": ("zwart", (227, "geel"), False), "w_vz": ("zwart", (159, "cyaan"), False),
+    "w_bijw": ("zwart", (215, "geel"), False), "w_vw": ("zwart", (183, "magenta"), False),
+    "w_vnw": ("zwart", (218, "magenta"), False),
+}
+# kleurenblind (Okabe-Ito, zoals de zinsdelen): bn blauwgroen, ww oranje, vnw roodpaars, vw blauw
+_WOORDSOORTEN_KLEURENBLIND = {
+    **_WOORDSOORTEN, "w_bn": ("zwart", (79, "groen"), False), "w_ww": ("zwart", (214, "rood"), False),
+    "w_vw": ("zwart", (147, "blauw"), False), "w_vnw": ("zwart", (175, "magenta"), False),
+}
 # de schermen met vakken (werk/afgewerkt/schermen.md, de vader 22/11): de vraag in oranje op een donkergrijze band, de cursor waar
 # je invult donkergeel, de rand van een vak gedimd (het vak waar je typt: in een kleur). Een vraagstuk: de vraagzin in
 # het oranje van de vraag, zonder band (de vader, 4/12; werk/afgewerkt/vraagstukken-scherm.md).
 VAK_ROLLEN = ("vraag", "band", "invulcursor", "rand", "rand_focus", "vraagzin")
 ROLLEN = ("titel", "voet", "knop", "bold", "dim", "goed", "fout", "accent", "accent2",
-          "cursor", "goedvak", "foutvak", "veld", "info", *ZINSDEEL_ROLLEN, *VAK_ROLLEN)
+          "cursor", "goedvak", "foutvak", "veld", "info", *ZINSDEEL_ROLLEN, *WOORDSOORT_ROLLEN, *VAK_ROLLEN)
 
 # kleur = naam (8 kleuren) of (nummer bij 256 kleuren, naam bij 8 kleuren); -1 = achtergrond van de terminal
 _ZWART, _WIT = "zwart", "wit"
@@ -32,7 +48,7 @@ PALETTEN = {
         "z_pv": ("zwart", (227, "geel"), False), "z_o": ("zwart", (117, "cyaan"), False),
         "z_lv": ("zwart", (120, "groen"), False), "z_mv": ("zwart", (213, "magenta"), False),
         "z_wwg": ("zwart", (215, "rood"), False), "z_nwg": ("zwart", (215, "rood"), False),
-        "z_bwb": ("zwart", (183, "wit"), False),
+        "z_bwb": ("zwart", (183, "wit"), False), **_WOORDSOORTEN,
         "vraag": ((208, "geel"), (236, "zwart"), True), "band": (_WIT, (236, "zwart"), False),
         "invulcursor": ("zwart", (178, "geel"), False), "rand_focus": ("cyaan", -1, True),
         "vraagzin": ((208, "geel"), -1, True),
@@ -48,7 +64,7 @@ PALETTEN = {
         "z_pv": ("zwart", (227, "geel"), False), "z_o": ("zwart", (117, "cyaan"), False),
         "z_lv": (_WIT, (36, "groen"), True), "z_mv": ("zwart", (175, "magenta"), False),
         "z_wwg": ("zwart", (214, "rood"), False), "z_nwg": ("zwart", (214, "rood"), False),
-        "z_bwb": (_WIT, (25, "blauw"), True),
+        "z_bwb": (_WIT, (25, "blauw"), True), **_WOORDSOORTEN_KLEURENBLIND,
         "vraag": (_WIT, (236, "zwart"), True), "band": (_WIT, (236, "zwart"), False),  # oranje = fout hier
         "invulcursor": ("zwart", (255, "wit"), False), "rand_focus": (_WIT, -1, True),
         "vraagzin": (_WIT, -1, True),  # oranje = fout hier
@@ -64,7 +80,7 @@ PALETTEN = {
         "z_pv": ("zwart", (227, "geel"), False), "z_o": ("zwart", (117, "cyaan"), False),
         "z_lv": (_WIT, (36, "groen"), True), "z_mv": ("zwart", (175, "magenta"), False),
         "z_wwg": ("zwart", (214, "rood"), False), "z_nwg": ("zwart", (214, "rood"), False),
-        "z_bwb": (_WIT, (25, "blauw"), True),
+        "z_bwb": (_WIT, (25, "blauw"), True), **_WOORDSOORTEN_KLEURENBLIND,
         "vraag": (_WIT, (236, "zwart"), True), "band": (_WIT, (236, "zwart"), False),  # oranje = fout hier
         "invulcursor": ("zwart", (255, "wit"), False), "rand_focus": (_WIT, -1, True),
         "vraagzin": (_WIT, -1, True),  # oranje = fout hier
@@ -76,7 +92,7 @@ PALETTEN = {
         "accent": ("wit", -1, True), "accent2": ("wit", -1, True),
         "cursor": ("zwart", "wit", False), "goedvak": ("zwart", "wit", False),
         "foutvak": ("zwart", "wit", False), "info": ("wit", -1, False),
-        **{rol: ("zwart", "wit", False) for rol in ZINSDEEL_ROLLEN},  # hoog contrast: het verschil zit in de afkorting
+        **{rol: ("zwart", "wit", False) for rol in (*ZINSDEEL_ROLLEN, *WOORDSOORT_ROLLEN)},  # hoog contrast: het verschil zit in de afkorting
         "vraag": ("zwart", "wit", True), "band": ("zwart", "wit", False), "invulcursor": ("zwart", "wit", False),
         "rand_focus": ("wit", -1, True), "vraagzin": ("wit", -1, True),
     },
@@ -92,6 +108,7 @@ def _mono():
         "goedvak": A.A_REVERSE, "foutvak": A.A_REVERSE | A.A_UNDERLINE,
         "veld": A.A_UNDERLINE, "info": 0, "": 0,
         **{rol: A.A_REVERSE | (A.A_UNDERLINE if rol == "z_pv" else 0) for rol in ZINSDEEL_ROLLEN},
+        **{rol: A.A_REVERSE for rol in WOORDSOORT_ROLLEN},
         "vraag": A.A_REVERSE | A.A_BOLD, "band": A.A_REVERSE, "invulcursor": A.A_REVERSE,
         "rand": A.A_DIM, "rand_focus": A.A_BOLD, "vraagzin": A.A_BOLD,
     }
@@ -137,7 +154,7 @@ def maak(naam, kleuren=True):
 # ---- pixels (avatar) ------------------------------------------------------------
 # Kleurparen voor pixels worden pas gemaakt als ze nodig zijn, vanaf paarnummer _EERSTE.
 
-_EERSTE = 32
+_EERSTE = 40  # na de kleurparen van het palet (0.55: 32 rollen met de woordsoorten erbij; een test bewaakt het)
 _paren = {}
 _ACHT_RGB = {"COLOR_BLACK": (0, 0, 0), "COLOR_RED": (205, 49, 49), "COLOR_GREEN": (13, 188, 121),
              "COLOR_YELLOW": (229, 229, 16), "COLOR_BLUE": (36, 114, 200), "COLOR_MAGENTA": (188, 63, 188),

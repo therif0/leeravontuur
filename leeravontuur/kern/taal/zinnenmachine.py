@@ -97,6 +97,9 @@ def woordsoorten():
         zet(w, "vz")
     for w in ("en", "dat", "terwijl", "maar", "want", "omdat", "als", "wanneer", "toen", "of"):
         zet(w, "vw")
+    for soort, woorden in L.get("losse_woorden", {}).items():  # de woorden van de nagekeken zinnen
+        for w in woorden:
+            zet(w, soort)
     return uit
 
 
