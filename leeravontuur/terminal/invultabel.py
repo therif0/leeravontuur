@@ -39,6 +39,10 @@ class InvultabelInvoer(_Object):
         x, cw = self.x0 + self.kop_b() + 1, self.cel_b()
         return [x + 1 + k * (cw + 1) for k in range(len(self.m.rijen[0]))]
 
+    def naast(self):
+        """Het ✔ of ✘ naast het vakje (in plaats van eronder) als er meer lege vakjes in één kolom staan."""
+        return len({k for _, k in self.lege}) < len(self.lege)
+
     def hoogte(self, nagekeken=False):
         return 2 * len(self.m.rijen) + 2  # rand en rij per rij, de onderrand en de rij met ✔ ✘ (2 rijen: 6)
 
@@ -86,7 +90,11 @@ class InvultabelInvoer(_Object):
                     else:
                         goed = oordeel[i]
                         s.put(ry, cx, tekst.rjust(cw - 1) + " ", "goedvak" if goed else "foutvak")
-                        s.put(y + 2 * n_r + 1, cx + cw // 2, "✔" if goed else "✘", "goed" if goed else "fout")
+                        teken, rol = ("✔", "goed") if goed else ("✘", "fout")
+                        if self.naast():  # meer lege vakjes in één kolom (aanzicht van rechts, 0.53): ernaast
+                            s.put(ry, cx + cw + 2, teken, rol)
+                        else:
+                            s.put(y + 2 * n_r + 1, cx + cw // 2, teken, rol)
                 s.put(ry, cx + cw, "│", "dim")
 
     # ---- toetsen -----------------------------------------------------------------------------------------------

@@ -9,8 +9,9 @@ from leeravontuur.kern import catalogus  # noqa: F401  (registreert alle onderwe
 from leeravontuur.kern import klok
 from leeravontuur.kern.getalwoorden import in_woorden
 from leeravontuur.kern.instellingen import Instellingen
-from leeravontuur.kern.modellen import invul_tekst
+from leeravontuur.kern.modellen import invul_tekst, invul_waarden as invul_tekst_waarden
 from leeravontuur.kern.wiskunde import cijferen as C
+from leeravontuur.kern.wiskunde import figuren as F
 from leeravontuur.kern.wiskunde import getallen as G
 from leeravontuur.kern.wiskunde import vraagstukken as VS
 from leeravontuur.terminal.invultabel import InvultabelInvoer
@@ -266,6 +267,41 @@ class TestTekeningTip(unittest.TestCase):
                 self.assertNotIn("(in duur)", tip)
         self.assertGreaterEqual(len(gezien), 6)
         self.assertLessEqual(set(VS.ZINNEN["tekening"]), set(VS.STRUCTUREN))
+
+
+class TestAanzichtVanRechts(unittest.TestCase):
+    def test_vanaf_het_vijfde_leerjaar(self):
+        self.assertNotIn("aanzicht_rechts", F.FIGUREN.parameters("4")["soorten"])
+        self.assertIn("aanzicht_rechts", F.FIGUREN.parameters("5")["soorten"])
+
+    def test_de_hoogste_per_rij(self):
+        for jaar, v in vragen(F.FIGUREN, "aanzicht_rechts", jaren=("5", "6", "m1")):
+            g = v.data["getallen"]
+            self.assertEqual(v.model.lege(), [(r, len(g[0])) for r in range(len(g))])  # de kolom rechts
+            self.assertEqual(v.antwoord, invul_tekst(str(max(rij)) for rij in g))
+            self.assertTrue(F.FIGUREN.nakijken(v, F.FIGUREN.lees_vraag(v, v.antwoord)))
+            opgeteld = F.FIGUREN.lees_vraag(v, invul_tekst(str(sum(rij)) for rij in g))
+            self.assertEqual(F.FIGUREN.diagnose(v, opgeteld)[0], "aanzicht_opgeteld")
+            rechts = F.FIGUREN.lees_vraag(v, invul_tekst(str(rij[-1]) for rij in g))
+            self.assertEqual(F.FIGUREN.diagnose(v, rechts)[0], "aanzicht_voorste_rij")
+            self.assertEqual(len(F.FIGUREN.uitleg(v)), 1)
+
+    def test_vinkjes_naast_elk_vakje(self):
+        jaar, v = next(vragen(F.FIGUREN, "aanzicht_rechts", jaren=("5",)))
+        obj = InvultabelInvoer(v, F.FIGUREN)
+        self.assertTrue(obj.naast())
+        for i, a in enumerate(invul_tekst_waarden(v.antwoord)):
+            obj.toets(("cel", i))
+            for ch in a:
+                obj.toets(ord(ch))
+        s = Scherm(NepScherm(), Instellingen(), False)
+        obj.x0 = 4
+        obj.teken(s, 2, uitslag=True)
+        rijen = s.win.tekst().splitlines()
+        n = len(v.data["getallen"])
+        for r in range(n):
+            self.assertIn("✔", rijen[3 + 2 * r])
+        self.assertNotIn("✔", rijen[3 + 2 * n])
 
 
 if __name__ == "__main__":
