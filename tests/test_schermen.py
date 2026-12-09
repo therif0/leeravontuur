@@ -283,10 +283,11 @@ class TestReeks(Basis):
         self.assertEqual((len(rijen), rijen[0]["hulp"], rijen[0]["modus"]), (1, 1, "vrij"))
 
     def test_niveau_dat_nog_niet_bestaat(self):
-        """#27: Snelheid bestaat pas vanaf het 6de. Voor een kind van het 5de staat "Hoe moeilijk?" op Moeilijk
-        (Enter werkt meteen); Makkelijk kiezen zegt waarom het niet gaat en zet de keuze op Moeilijk."""
+        """#27: Korting en btw bestaat pas vanaf het 6de (Snelheid sinds 0.50 al in het 5de). Voor een kind van het 5de
+        staat "Hoe moeilijk?" op Moeilijk (Enter werkt meteen); Makkelijk kiezen zegt waarom het niet gaat en zet de
+        keuze op Moeilijk."""
         from leeravontuur.kern.onderwerp import ONDERWERPEN
-        snel = ONDERWERPEN["wiskunde.eenheden.snelheid"]
+        snel = ONDERWERPEN["wiskunde.procenten.korting"]
         o = self.opslag(("Test", "5"))
         scherm, app = self.speel([*naar(snel, toets="Enter", niveau=None), OK,
                                   ESC, ESC, ESC, ESC, ESC, ESC], opslag=o)

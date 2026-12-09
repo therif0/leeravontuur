@@ -7,12 +7,12 @@ import json
 
 
 try:
-    from .test_oefenscherm import zoals_vroeger
+    from .test_oefenscherm import zoals_vroeger, zonder_nieuwe_soorten
     from .test_ouder import WW, OuderBasis
     from .test_schermen import ESC, OK, naar
     from .test_taal_scherm import OMA, OMA_JUIST, ONDERWERP, vaste_zin
 except ImportError:  # ook zo te starten: python -m unittest discover -s tests
-    from test_oefenscherm import zoals_vroeger
+    from test_oefenscherm import zoals_vroeger, zonder_nieuwe_soorten
     from test_ouder import WW, OuderBasis
     from test_schermen import ESC, OK, naar
     from test_taal_scherm import OMA, OMA_JUIST, ONDERWERP, vaste_zin
@@ -179,7 +179,8 @@ class TestGemengdNazicht(OuderBasis):
         self.assertFalse(self.ergens(scherm, "│  …"))  # vroeger: één rij "…" onder de schatkaart
 
     def test_klok_de_uitleg_naast_de_klok(self):
-        scherm = self.gemengd(["wiskunde.eenheden.klok"] * 2, lambda a: ["1", OK, "1", OK])
+        with zonder_nieuwe_soorten():  # de vragen van vroeger (zonder dagdeel en ankerstap van 0.50)
+            scherm = self.gemengd(["wiskunde.eenheden.klok"] * 2, lambda a: ["1", OK, "1", OK])
         self.assertTrue(self.ergens(scherm, "Zo kan het:"))
         self.assertTrue(self.ergens(scherm, "Is het 's avonds? Dan"))
         self.assertFalse(self.ergens(scherm, "│  …"))

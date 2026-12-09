@@ -87,7 +87,7 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   verticale schaal (thermometer, maatbeker, weegschaal) + een verborgen kern-onderwerp `wiskunde.meten.echt`
   ("Meten in het echt": aflezen, referentiematen, de eenheid kiezen, bruto/netto/tarra) dat tussen de vragen van
   Meten › Maten gemengd komt (geen nieuw menu-item).
-  **Nu:** (1) C6 kern.
+  **Nu:** (1) af (commit), (2) C5 leerlijnen + Formules+ + Schaal L5.
 - [ ] **W6 · 0.51.0 · `w6-meetkunde-data`:** B5 Rasterveld + B6 weergaven; C7 + C8 (het domein Data, kans en
   logica); C9 de nieuwe vraagstukstructuren.
 - [ ] **Bevroren · 0.52.x (1–10 feb):** alleen fouten; demo-gegevens (voorbeeldkinderen); volledige test; generale

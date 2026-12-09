@@ -41,14 +41,16 @@ def zoals_vroeger(test, sleutel, bewaard):
 
 def zonder_nieuwe_soorten():
     """De onderwerpen zoals vóór 0.48 (zonder de vragen van rekenen met inzicht en schatten zonder verhaal, en zonder
-    de nieuwe soorten van breuken en procenten van 0.49): voor de
+    de nieuwe soorten van breuken en procenten van 0.49 en van de klok, tijd en geld van 0.50): voor de
     tests die met een vast zaad precies de vragen van vroeger verwachten."""
     from contextlib import ExitStack
     from leeravontuur.kern.wiskunde import hoofdrekenen as H, vraagstukken as VS
     stapel = ExitStack()
     from leeravontuur.kern.wiskunde import cijferen as C, inzicht as I
     from leeravontuur.kern.wiskunde import breuken as B, getallen as G, procenten as P
+    from leeravontuur.kern.wiskunde import grootheden as TG, klok as KL
     nieuw = set(I.SPLITS_SOORTEN)
+    nieuw_50 = {"dagdeel", "anker", "weekdag", "kalender", "eeuw", "stukken", "winst"}
     nieuw_49 = {*B.HERKEN_NIEUW, "nat_deel"}
     for o, uit in ((VS.SCHATTEN, lambda p: {"zonder_verhaal": 0}), (H.PLUSMIN, lambda p: {"handig": []}),
                    (H.TAFELS, lambda p: {"soorten": ["tafel"]}), (C.OPTELLEN, lambda p: {"foutenjager": 0}),
@@ -57,7 +59,11 @@ def zonder_nieuwe_soorten():
                    # 0.49: breuken en procenten
                    (G.GETALLENLIJN, lambda p: {"door_elkaar": 0}),
                    *((o, lambda p: {"soorten": [s for s in p["soorten"] if s not in nieuw_49]})
-                     for o in (B.HERKENNEN, B.BREUK_VAN, P.PROCENT_VAN))):
+                     for o in (B.HERKENNEN, B.BREUK_VAN, P.PROCENT_VAN)),
+                   # 0.50: de klok (en in het 3de leerjaar weer per 5 minuten), tijd en geld
+                   *((o, lambda p: {"soorten": [s for s in p["soorten"] if s not in nieuw_50],
+                                    **({"stap": 5} if p.get("stap") == 1 and p.get("max_duur") == 60 else {})})
+                     for o in (KL.KLOK, TG.TIJD, TG.GELD))):
         stapel.enter_context(mock.patch.object(o, "parameters", lambda j, uit=uit, orig=o.parameters:
                                                None if orig(j) is None else {**orig(j), **uit(orig(j))}))
     return stapel
@@ -420,7 +426,7 @@ class TestModellen(Basis):
         self.assertIn("juist", na.split("✘ Niet juist")[0])  # ▼ juist boven het goede streepje
 
     def test_digitaal_klokje_in_het_vak_vraag(self):
-        v = klokvraag("digitaal")
+        v = klokvraag("woorden_naar", 605)
         self.assertIsNone(v.model)
         scherm, app = self.speel_vast("wiskunde.eenheden.klok", [v], [*"10x0", "5", OK])
         beeld = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├")
