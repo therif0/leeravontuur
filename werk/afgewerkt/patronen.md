@@ -1,6 +1,6 @@
 # Patronen en rijen: getallen en figuren
 
-**Status:** idee (3/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd tot en met 0.54.0 (W9), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
 **Vak › domein:** Wiskunde › Getallen (nieuw onderwerp) · **Leerjaren:** L1–L6 · **Op.stap:** Getallenkennis ›
 Natuurlijke getallen › Patronen (L2+–L4+) en "orde, regelmaat, verbanden en patronen tussen getallen" (L5, L6);
 Meetkunde › Vormleer › Patronen · **Minimumdoel:** 6-2.1.x (patronen herkennen, beschrijven, verderzetten)

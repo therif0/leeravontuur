@@ -122,11 +122,12 @@ Na het nakijken staat het juiste streepje er groen bij ("juist ▼").
 <!-- auto:leerlijn wiskunde.getallen.getallenlijn -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | aflezen, aanduiden, sprongen, vergelijk, grootste, orden, rij, voor_na | + klopt, patroon | + thermometer, afstand | idem | idem |
+| **soorten vragen** | aflezen, aanduiden, sprongen, vergelijk, grootste, orden, rij, voor_na | + klopt, patroon, figuurpatroon (figuur 4 kleuren) | + thermometer, afstand | idem | idem |
 | **getallen tot** | 1000 | 10 000 | idem | 100 000 | idem |
 | **hoogstens cijfers na de komma** | 0 | 1 | 2 | 3 | idem |
 | **ook negatieve getallen** | nee | idem | ja | idem | idem |
 | **door_elkaar** | 0 | idem | 0,3 | 0,4 | idem |
+| **figuurpatronen** |  | toren, hoek | + trap, vierkant | idem | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -138,6 +139,8 @@ Na het nakijken staat het juiste streepje er groen bij ("juist ▼").
 - bij de afstand over nul de stukken afgetrokken in plaats van opgeteld
 - een getallenrij de verkeerde kant op verdergezet
 - een patroon (× 2, een groeiende sprong) verdergezet met een vaste sprong
+- bij een figuurpatroon de laatste figuur opnieuw getekend
+- een groeiende figuur verdergezet alsof er telkens evenveel bij komt
 - een kommagetal met meer cijfers na de komma groter gevonden
 - bij negatieve getallen groter en kleiner omgewisseld
 - van groot naar klein gezet in plaats van klein naar groot (of omgekeerd)

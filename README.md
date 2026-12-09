@@ -48,7 +48,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - vergelijken en ordenen (0.46): <, >, =, vanaf het 4de ook ≤ en ≥; het grootste of kleinste kiezen met a, b, c
     of d; getallen in volgorde zetten met de pijltjes of de muis
   - tellen (0.47): getallenrijen en patronen (× 2, een sprong die groeit), net vóór en net na, de afstand tussen
-    twee getallen (ook over 0)
+    twee getallen (ook over 0); sinds 0.54 (vanaf het 4de) figuurpatronen: kleur figuur 4 op het rooster
   - vanaf het 5de breuken, kommagetallen en procenten door elkaar vergelijken en ordenen (0.49)
   - **aanduiden**: zet de pijl met `←` `→` of een muisklik op het juiste streepje; ligt het getal tussen twee
     streepjes, dan **zoom je in** met `+` of het scrollwiel (en terug met `−`)
@@ -80,7 +80,8 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - na een fout tonen balken onder elkaar waarom (bv. 1/2 = 3/6 en 1/3 = 2/6)
   - sinds 0.49 **zoals op papier** (de teller boven de streep, het antwoord in twee vakjes), en ook: het geheel
     zoeken, een breuk op de getallenlijn, onechte breuken en gemengde getallen, een breuk als deling, ongelijknamig
-    optellen, een breuk maal of gedeeld door een breuk
+    optellen, een breuk maal of gedeeld door een breuk; sinds 0.54 (5de en 6de) breuk × breuk op het rooster:
+    kleur 2/3 van de 3/4 en zie dat het 6 van de 12 vakjes zijn
 - **Procenten** (vanaf het 5de leerjaar):
   - het **honderdveld**: aflezen en zelf kleuren (spatie, `r` voor een hele rij, of met de muis)
   - procent ↔ breuk ↔ kommagetal, procent van een getal met de **procentstrook** en een slimme strategie
@@ -110,14 +111,17 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
     en 2 omhoog)
   - **schaal** (vanaf het 5de): 1 : 1000, van de kaart naar het echt en terug; de schaal zoeken in het 6de
   - **spiegelen** (0.51): kleur het spiegelbeeld op een rooster van vakjes (pijltjes en spatie, of klikken), is de
-    figuur symmetrisch, hoeveel symmetrieassen, en vanaf het 5de draaien (een kwartslag, een halve draai)
+    figuur symmetrisch, hoeveel symmetrieassen, en vanaf het 5de draaien (een kwartslag, een halve draai); sinds
+    0.54 (vanaf het 4de) verschuiven: zoveel vakjes naar rechts of naar onder (vanaf het 5de ook beide)
   - **figuren** (0.51): vlakke figuren benoemen bij een tekening, wie ben ik?, evenwijdig en loodrecht, ribben,
     zijvlakken en hoekpunten van ruimtefiguren, een grondplan met getallen en vanaf het 5de de ontvouwing van een
     kubus; sinds 0.52 (vanaf het 5de) hoe hoog elke kolom is, van voren gezien, en sinds 0.53 ook van rechts
 - **Data, kans en logica** (0.51):
   - **tabellen en grafieken**: een staafdiagram, een lijndiagram en een tabel aflezen (hoeveel, waar het meest,
-    hoeveel meer, samen) en in het 6de de mediaan
-  - **kans**: zeker, mogelijk of onmogelijk; wat heeft de grootste kans; vanaf het 5de de kans als breuk (3/5)
+    hoeveel meer, samen) en in het 6de de mediaan; sinds 0.54 (4de tot 6de) zelf een staafdiagram kleuren op het
+    rooster
+  - **kans**: zeker, mogelijk of onmogelijk; wat heeft de grootste kans; vanaf het 5de de kans als breuk (3/5) en
+    sinds 0.54 een kans-experiment: de computer trok 20 keer een knikker (turven), welke zak was het?
   - **sorteren en logica**: waar hoort een getal in een Venndiagram, welk getal hoort er niet bij, wie is de
     grootste?
 - **Vraagstukken:**

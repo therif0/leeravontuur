@@ -25,7 +25,8 @@ class RasterInvoer(_Object):
         self.hint = HINTS["raster"]
 
     def hoogte(self, nagekeken=False):
-        return self.m.rijen + (1 if self.m.as_rij is not None else 0) + 1
+        # minstens 5: naast een klein rooster (breuk × breuk, 0.54) past dan de melding van 3 regels
+        return max(5, self.m.rijen + (1 if self.m.as_rij is not None else 0) + (1 if self.m.onder else 0) + 1)
 
     def knoppen(self):
         return [("spatie", "kleur", ord(" ")), ("Enter", "klaar", ENTER_TOETS), ("F1", "tip", HULP),

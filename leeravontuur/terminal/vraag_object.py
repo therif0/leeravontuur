@@ -148,7 +148,8 @@ class ObjectVraag:
         ob = obj.breedte(s)
         naast = bool(getattr(obj, "naast", None)) and b.w - ob - 3 >= DG.COMPACT_B  # een hoog object: de tekst ernaast
         if naast:
-            mx, mw, my = b.x + ob + 3, b.w - ob - 3, oy + 3
+            # een laag object (breuk × breuk op het rasterveld, 0.54): de tekst begint bovenaan, anders 3 rijen lager
+            mx, mw, my = b.x + ob + 3, b.w - ob - 3, oy + (3 if onder - oy >= 8 else 0)
         else:
             mx, mw, my = b.x, b.w, onder + 1
         mel = regels(melding, mw)[:I.MELDING_NAAST_MAX if naast else I.MELDING_ONDER_MAX] if bezig and melding else []

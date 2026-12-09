@@ -11,7 +11,7 @@ from fractions import Fraction
 
 from ..getal import GetypteBreuk, fmt, fmt_breuk
 from ..klad import oplossing_van
-from ..modellen import Breukbalk, Breukbalken, Getallenlijn, Groepjes
+from ..modellen import Breukbalk, Breukbalken, Getallenlijn, Groepjes, Rasterveld, raster_tekst
 from ..onderwerp import Onderwerp, Vraag
 
 F = Fraction
@@ -102,6 +102,7 @@ SPIEKBRIEF = [
 ]
 
 
+RASTER_RIJEN, RASTER_KOLOMMEN = 6, 8  # breuk × breuk op het rasterveld (W9): de noemers, past in 80 × 24
 HERKEN_NIEUW = ("geheel", "getallenas", "onecht", "deling")
 GEHEEL_ZINNEN = ["{b} van de klas zijn {deel} kinderen. Hoeveel kinderen zitten er in de klas?",
                  "{b} van een strook is {deel} cm. Hoe lang is de hele strook (in cm)?",
@@ -595,7 +596,9 @@ class BreukVan(_Breuken):
     denkfouten = {"alleen_gedeeld": "alleen door de noemer gedeeld (de teller vergeten)",
                   "omgekeerd_breuk": "door de teller gedeeld en met de noemer vermenigvuldigd",
                   "noemer_ook_maal": "bij een breuk × getal ook de noemer vermenigvuldigd",
-                  "niet_omgekeerd": "bij delen door een breuk niet met het omgekeerde vermenigvuldigd"}
+                  "niet_omgekeerd": "bij delen door een breuk niet met het omgekeerde vermenigvuldigd",
+                  "raster_hele_rij": "breuk × breuk op het rooster: hele rijen gekleurd (ook rechts van de lijn)",
+                  "raster_rest": "breuk × breuk op het rooster: het andere deel van de rijen gekleurd"}
 
     def maak_met(self, p, rng, data=None):
         soort = self.soort(p, rng, data)
@@ -611,6 +614,8 @@ class BreukVan(_Breuken):
             d.update(t=t, n=n, g=g)
             return Vraag(self.id, f"{self.id}:van:{t}/{n}:{g}", f"{t}/{n} van {g} =", D(t * m), data=d,
                          model=Groepjes(g, n), model_na=Groepjes(g, n, t))
+        if soort == "maal_raster":
+            return self._maal_raster(rng, d)
         if soort == "maal_nat":
             t, n = _breuk(rng, nm)
             k = rng.randint(2, 9)
@@ -635,9 +640,33 @@ class BreukVan(_Breuken):
         return Vraag(self.id, f"{self.id}:{soort}:{tekst}", tekst, uit, data=d, invoer="breuk",
                      verwacht_tekst=_b(uit, abs(uit) > 1))
 
+    def _maal_raster(self, rng, d):
+        """W9 (0.54): breuk × breuk op het rasterveld. De kolommen links van de stippellijn zijn de tweede breuk
+        (c/n2); het kind kleurt daarvan de bovenste a van de n1 rijen (de eerste breuk). Het gekleurde stuk is het
+        product: a·c van de n1·n2 vakjes."""
+        a, n1 = _breuk(rng, RASTER_RIJEN)
+        c, n2 = _breuk(rng, RASTER_KOLOMMEN, noemer_min=3)
+        juist = {(r, k) for r in range(a) for k in range(c)}
+        d.update(soort="maal_raster", onderwerp="maal_raster", x=str(F(a, n1)), y=str(F(c, n2)), start=[0, 0],
+                 klad="nee")
+        tekst = (f"{a}/{n1} × {c}/{n2}: links van de stippellijn is {c}/{n2}. Kleur daarvan {a}/{n1}: de bovenste "
+                 f"{'rij' if a == 1 else 'rijen'}.")
+        return Vraag(self.id, f"{self.id}:maal_raster:{a}/{n1}x{c}/{n2}", tekst, raster_tekst(juist), data=d,
+                     invoer="raster", model=Rasterveld(n1, n2, set(), c, None),
+                     verwacht_tekst=f"de groene vakjes (rij,kolom: {raster_tekst(juist)})")
+
+    def _raster_uitleg(self, v):
+        x, y = F(v.data["x"]), F(v.data["y"])
+        a, n1, c, n2 = x.numerator, x.denominator, y.numerator, y.denominator
+        uit = F(a * c, n1 * n2)
+        return [f"Groen: {a} van de {n1} rijen, links van de lijn. Dat zijn {a * c} van de {n1 * n2} vakjes.",
+                f"{_b(x)} × {_b(y)} = {a * c}/{n1 * n2}" + (f" = {_b(uit)}." if uit.denominator != n1 * n2 else ".")]
+
     def uitleg(self, v):
         d = v.data
         s = d["soort"]
+        if s == "maal_raster":
+            return self._raster_uitleg(v)
         if s == "van":
             t, n, g = d["t"], d["n"], d["g"]
             regels = [f"Verdeel {g} in {n} gelijke groepjes: {g} : {n} = {g // n}."]
@@ -668,6 +697,8 @@ class BreukVan(_Breuken):
 
     def oplossing(self, v):
         d, s = v.data, v.data["soort"]
+        if s == "maal_raster":
+            return None
         if s == "van":
             t, n, g = d["t"], d["n"], d["g"]
             return oplossing_van(f"{g} : {n} = {g // n}", f"{t} × {g // n} = {t * g // n}" if t > 1 else "")
@@ -688,12 +719,16 @@ class BreukVan(_Breuken):
         return {"van": "Eerst delen door de noemer, dan vermenigvuldigen met de teller.",
                 "maal_nat": "Getal × breuk: vermenigvuldig de teller, de noemer blijft.",
                 "maal_breuk": "Teller × teller, noemer × noemer. Vereenvoudig op het einde.",
+                "maal_raster": "Elke rij is één deel van de noemer: kleur zoveel rijen als de teller, alleen links "
+                               "van de stippellijn.",
                 "deel_nat": "Een breuk delen door een getal: vermenigvuldig de noemer met dat getal.",
                 "deel_breuk": "Delen door een breuk = vermenigvuldigen met het omgekeerde.",
                 "nat_deel": "Hoeveel keer past de breuk in het getal? Of: vermenigvuldig met het omgekeerde."}[
             v.data["soort"]]
 
     def diagnose(self, v, getal):
+        if v.data["soort"] == "maal_raster":
+            return self._raster_diagnose(v, getal)
         d = self.niet_vereenvoudigd(v, getal)
         if d:
             return d
@@ -717,6 +752,18 @@ class BreukVan(_Breuken):
                     "met het omgekeerde.")
         if s == "deel_breuk" and w == x * y:
             return "niet_omgekeerd", "Je vermenigvuldigde gewoon. Bij delen door een breuk keer je ze eerst om."
+        return None
+
+    def _raster_diagnose(self, v, getal):
+        if not isinstance(getal, str) or getal == v.antwoord:
+            return None
+        x, y = F(v.data["x"]), F(v.data["y"])
+        a, n1, c, n2 = x.numerator, x.denominator, y.numerator, y.denominator
+        if getal == raster_tekst({(r, k) for r in range(a) for k in range(n2)}):
+            return "raster_hele_rij", f"Kleur alleen links van de stippellijn: daar is {_b(y)}, en je zoekt {_b(x)} daarvan."
+        if getal == raster_tekst({(r, k) for r in range(n1 - a, n1) for k in range(c)}) or \
+                getal == raster_tekst({(r, k) for r in range(n1 - a) for k in range(c)}):
+            return "raster_rest", f"Kleur de bovenste {a} {'rij' if a == 1 else 'rijen'}: elke rij is 1/{n1}."
         return None
 
 

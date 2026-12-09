@@ -8,7 +8,7 @@
 from decimal import Decimal
 from fractions import Fraction
 
-from ..modellen import Diagram, Tabel, meerkeuze
+from ..modellen import Diagram, Rasterveld, Tabel, meerkeuze, raster_tekst
 from ..onderwerp import Onderwerp, Vraag
 
 D = Decimal
@@ -37,6 +37,7 @@ LIJNEN = [
     ("Bezoekers van het zwembad", DAGEN, "bezoekers", "Hoeveel bezoekers kwamen er op {a}?",
      "Op welke dag kwamen de meeste bezoekers?", "Hoeveel bezoekers meer kwamen er op {a} dan op {b}?"),
 ]
+MAKEN_RIJEN = 8  # zelf een staafdiagram (0.54): hoogstens 8 vakjes hoog, past in het vak Vraag bij 80 × 24
 KLASSEN = ["5A", "5B", "5C"]
 SPORTEN = ["lopen", "springen", "werpen"]
 VOLUIT = {"ma": "maandag", "di": "dinsdag", "wo": "woensdag", "do": "donderdag", "vr": "vrijdag"}
@@ -85,7 +86,9 @@ class Grafieken(Onderwerp):
     omschrijving = "staafdiagram, lijndiagram en tabel aflezen; de mediaan"
     denkfouten = {"data_buur": "de waarde van de staaf of het punt ernaast afgelezen",
                   "data_streepje": "een streepje op de as verkeerd geteld",
-                  "mediaan_niet_geordend": "het middelste getal genomen zonder eerst te ordenen"}
+                  "mediaan_niet_geordend": "het middelste getal genomen zonder eerst te ordenen",
+                  "maken_stap": "zelf een staafdiagram: elk vakje als 1 geteld (niet als één streepje van de as)",
+                  "maken_boven": "zelf een staafdiagram: de staven van boven naar onder gekleurd"}
     vast = ("soort",)
 
     def onderwerp_van_sleutel(self, sleutel):
@@ -144,6 +147,32 @@ class Grafieken(Onderwerp):
     def _staaf(self, p, rng):
         return self._diagram(p, rng, "staaf")
 
+    def _maken(self, p, rng):
+        """W9 (0.54): zelf een staafdiagram maken op het rasterveld. De gegevens staan in de vraag; elk vakje is één
+        streepje van de as (stap); het kind kleurt elke staaf van onder naar boven. Alleen labels van 2 tekens (de
+        dagen, de teams): die passen onder een kolom."""
+        titel, labels, eenheid = rng.choice([(t, lab, e) for t, lab, e, *_ in STAVEN if all(len(x) <= 2 for x in lab)])
+        stap = rng.choice(p["stappen"])
+        while True:
+            hoogtes = [rng.randint(1, MAKEN_RIJEN) for _ in labels]
+            if len(set(hoogtes)) > 2:
+                break
+        waarden = [stap * h for h in hoogtes]
+        juist = _staven(hoogtes)
+        vakje = f"{stap} {eenheid}" if stap > 1 else f"1 {eenheid[:-1] if eenheid.endswith('en') else eenheid}"
+        if stap == 1 and eenheid == "kinderen":
+            vakje = "1 kind"
+        if stap == 1 and eenheid == "boeken":
+            vakje = "1 boek"
+        d = {"soort": "maken", "onderwerp": "maken", "waarden": waarden, "labels": labels, "stap": stap, "klad": "nee",
+             "start": [MAKEN_RIJEN - 1, 0], "titel": titel}
+        gegevens = ", ".join(f"{a} {w}" for a, w in zip(labels, waarden))
+        return Vraag(self.id, f"{self.id}:maken:{'_'.join(map(str, waarden))}",
+                     f"{titel}: {gegevens}. Kleur de staven. Eén vakje = {vakje}.",
+                     raster_tekst(juist), data=d, invoer="raster",
+                     model=Rasterveld(MAKEN_RIJEN, len(labels), onder=list(labels)),
+                     verwacht_tekst=f"de groene vakjes (rij,kolom: {raster_tekst(juist)})")
+
     def _lijn(self, p, rng):
         return self._diagram(p, rng, "lijn")
 
@@ -190,6 +219,13 @@ class Grafieken(Onderwerp):
         if gegeven is None or gegeven == v.antwoord:
             return None
         d, s = v.data, v.data["soort"]
+        if s == "maken":
+            hoogtes = [w // d["stap"] for w in d["waarden"]]
+            if d["stap"] > 1 and gegeven == raster_tekst(_staven([min(w, MAKEN_RIJEN) for w in d["waarden"]])):
+                return "maken_stap", f"Eén vakje is {d['stap']}: deel elk getal door {d['stap']} om te weten hoe hoog."
+            if gegeven == raster_tekst({(MAKEN_RIJEN - 1 - r, k) for r, k in _staven(hoogtes)}):
+                return "maken_boven", "Een staaf begint onderaan (bij 0) en gaat naar boven."
+            return None
         if s == "mediaan":
             g = d["getallen"]
             if len(g) % 2 and gegeven == D(g[len(g) // 2]):
@@ -205,6 +241,12 @@ class Grafieken(Onderwerp):
 
     def uitleg(self, v):
         d, s = v.data, v.data["soort"]
+        if s == "maken":
+            st = d["stap"]
+            if st == 1:
+                return ["Groen = de staven: elke staaf is zo hoog als het getal, van onder naar boven."]
+            voorbeeld = f"{d['labels'][0]} {d['waarden'][0]} : {st} = {d['waarden'][0] // st} vakjes hoog"
+            return [f"Eén vakje = {st}: deel elk getal door {st}. Bijvoorbeeld {voorbeeld}."]
         if s == "mediaan":
             g = sorted(d["getallen"])
             if len(g) % 2:
@@ -233,6 +275,9 @@ class Grafieken(Onderwerp):
             return "De mediaan: zet de getallen in volgorde van klein naar groot en neem het middelste."
         if s == "tabel":
             return "Zoek eerst de juiste rij, dan de juiste kolom. Waar ze kruisen, staat het getal."
+        if s == "maken":
+            return (f"Hoeveel vakjes hoog? Deel elk getal door {v.data['stap']}. Kleur dan van onderaan naar boven."
+                    if v.data["stap"] > 1 else "Elke staaf is zo hoog als het getal: kleur van onderaan naar boven.")
         return f"Kijk eerst hoeveel één streepje op de as waard is (hier {v.data['stap']})."
 
     def spiekbrief(self):
@@ -241,6 +286,7 @@ class Grafieken(Onderwerp):
                 ("  Staafdiagram: hoe hoger de staaf, hoe meer.", ""),
                 ("  Lijndiagram: elk punt is een waarde; zo zie je hoe iets verandert.", ""),
                 ("  Tabel: zoek de rij en de kolom; waar ze kruisen, staat het getal.", ""),
+                ("  Zelf een staafdiagram: getal : één vakje = zoveel vakjes hoog vanaf de as.", ""),
                 ("", ""),
                 ("MEDIAAN", "accent"),
                 ("  Zet de getallen in volgorde; de mediaan is het middelste getal.", ""),
@@ -249,6 +295,11 @@ class Grafieken(Onderwerp):
 
     def kop_op_spiekbrief(self, v):
         return "MEDIAAN" if v.data.get("soort") == "mediaan" else self.spiek_kop
+
+
+def _staven(hoogtes):
+    """De vakjes van een staafdiagram op het rasterveld: elke staaf van onderaan zo hoog als zijn getal."""
+    return {(MAKEN_RIJEN - 1 - r, k) for k, h in enumerate(hoogtes) for r in range(h)}
 
 
 def _zak(aantallen):

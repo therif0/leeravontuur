@@ -66,7 +66,7 @@ def spiegel(vakjes, as_kolom=None, as_rij=None):
 def vorm(vakjes):
     """De vorm zonder plaats (om een verschuiving te herkennen)."""
     r0, k0 = min(r for r, _ in vakjes), min(k for _, k in vakjes)
-    return {(r - r0, k - k0) for r, k in vakjes}
+    return frozenset((r - r0, k - k0) for r, k in vakjes)  # frozenset: ook als element van een verzameling
 
 
 class Spiegelen(Onderwerp):
