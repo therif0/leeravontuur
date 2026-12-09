@@ -50,7 +50,7 @@ def naar(o, toets="v", niveau=OK, start=(OK, OK)):
     v = CU.vak_van(d)
     i = d.onderwerpen.index(m)
     keuze = [str((i + 1) % 10)] if toets == "Enter" else [*[curses.KEY_DOWN] * i, toets]
-    return [*start, hm(v.label), str(v.domeinen.index(d) + 1), *keuze, *([niveau] if niveau else [])]
+    return [*start, hm(v.label), str((v.domeinen.index(d) + 1) % 10), *keuze, *([niveau] if niveau else [])]
 
 
 def na_het_kader(scherm):

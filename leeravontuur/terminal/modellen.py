@@ -11,8 +11,8 @@ from decimal import Decimal
 from fractions import Fraction
 
 from ..kern.getal import fmt
-from ..kern.modellen import (Breukbalk, Breukbalken, Figuur, Getallenlijn, Grondplan, Groepjes, Hoek, Honderdveld,
-                             Kaart, Meetschaal, Procentstrook, Rasterveld, Wijzerklok)
+from ..kern.modellen import (Breukbalk, Breukbalken, Diagram, Figuur, Getallenlijn, Grondplan, Groepjes, Hoek, Honderdveld,
+                             Kaart, Meetschaal, Procentstrook, Rasterveld, Tabel, Wijzerklok)
 from . import thema
 
 HOOGTE = 4
@@ -189,7 +189,49 @@ def teken_model(s, y, model, x0=8, uitslag=None, tekst="", breedte=None, goed_bi
         return teken_raster(s, y, model, x0)
     if isinstance(model, Grondplan):
         return teken_grondplan(s, y, model, x0)
+    if isinstance(model, Diagram):
+        return teken_diagram(s, y, model, x0)
+    if isinstance(model, Tabel):
+        return teken_tabel(s, y, model, x0)
     return 0, 0
+
+
+def teken_diagram(s, y, m, x0=8):
+    """Een staafdiagram (██) of een lijndiagram (●) uit Diagram.regels(): de titel vet, de as en de stippellijnen
+    zwak, de staven en de punten in de accentkleur."""
+    regels = m.regels()
+    for i, regel in enumerate(regels):
+        if i == 0 and m.titel:
+            s.put(y, x0 + 2, regel, "bold")
+            continue
+        s.put(y + i, x0 + 2, regel, "dim" if "┤" in regel or "│" in regel or "└" in regel else "")
+        for j, teken in enumerate(regel):
+            if teken in "█●":
+                s.put(y + i, x0 + 2 + j, teken, "accent")
+    return len(regels), 2 + max(len(r) for r in regels)
+
+
+def teken_tabel(s, y, m, x0=8):
+    """Een tabel met koppen (vet) en rijen, in een kader."""
+    kolommen = list(zip(m.koppen, *m.rijen))
+    breed = [max(len(str(c)) for c in kol) + 2 for kol in kolommen]
+    lijn = lambda l, mid, r: l + mid.join("─" * b for b in breed) + r  # noqa: E731
+
+    def rij(yy, cellen, rol):
+        xx = x0 + 2
+        s.put(yy, xx, "│", "dim")
+        for c, b in zip(cellen, breed):
+            s.put(yy, xx + 1, f" {c}".ljust(b), rol)
+            xx += b + 1
+            s.put(yy, xx, "│", "dim")
+
+    s.put(y, x0 + 2, lijn("┌", "┬", "┐"), "dim")
+    rij(y + 1, m.koppen, "bold")
+    s.put(y + 2, x0 + 2, lijn("├", "┼", "┤"), "dim")
+    for i, cellen in enumerate(m.rijen):
+        rij(y + 3 + i, cellen, "")
+    s.put(y + 3 + len(m.rijen), x0 + 2, lijn("└", "┴", "┘"), "dim")
+    return len(m.rijen) + 4, 3 + sum(breed) + len(breed)
 
 
 def teken_grondplan(s, y, plan, x0=8):

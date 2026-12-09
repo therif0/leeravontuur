@@ -662,6 +662,50 @@ class Grondplan:
         return sum(sum(rij) for rij in self.getallen)
 
 
+@dataclass
+class Diagram:
+    """Een staafdiagram of een lijndiagram (0.51, Data, kans en logica): een waarde per label (bv. per dag), een
+    streepje per `stap` op de as, een getal bij elk `label_elke`-de streepje. soort "staaf" of "lijn"."""
+    soort: str
+    labels: list
+    waarden: list
+    stap: int
+    label_elke: int = 1
+    titel: str = ""
+
+    def top(self):
+        """De hoogste waarde op de as (een veelvoud van stap × label_elke)."""
+        blok = self.stap * self.label_elke
+        return -(-max(self.waarden) // blok) * blok
+
+    def regels(self, met_titel=True):
+        """Het diagram als tekst, regel per regel (de terminal kleurt de staven en de punten): de as links met een
+        getal bij elk label_elke-de streepje en daar een stippellijn, de labels onderaan."""
+        top = self.top()
+        breed = len(str(top))
+        kolom = max(4, max(len(lab) for lab in self.labels) + 1)
+        uit = [self.titel] if met_titel and self.titel else []
+        for w in range(top, 0, -self.stap):
+            getal = w % (self.stap * self.label_elke) == 0
+            regel = f"{w:>{breed}} ┤" if getal else " " * breed + " │"
+            for waarde in self.waarden:
+                vak = list(("┈" if getal else " ") * kolom)
+                if (self.soort == "staaf" and waarde >= w) or (self.soort == "lijn" and waarde == w):
+                    vak[kolom // 2 - 1:kolom // 2 + 1] = "██" if self.soort == "staaf" else " ●"
+                regel += "".join(vak)
+            uit.append(regel)
+        uit.append(f"{'0':>{breed}} └" + "─" * (kolom * len(self.labels)))
+        uit.append(" " * (breed + 2) + "".join(lab.center(kolom) for lab in self.labels).rstrip())
+        return uit
+
+
+@dataclass
+class Tabel:
+    """Een tabel om af te lezen (0.51): koppen bovenaan, dan de rijen (tekst of getallen)."""
+    koppen: list
+    rijen: list
+
+
 def raster_tekst(vakjes):
     """De vakjes {(rij, kolom)} als antwoord: "0,3 1,3 1,4" (gesorteerd)."""
     return " ".join(f"{r},{k}" for r, k in sorted(vakjes))

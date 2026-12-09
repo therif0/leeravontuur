@@ -3,6 +3,7 @@
 from ...kern import snelrekenen as SR
 from ...kern.wiskunde import breuken as BR
 from ...kern.wiskunde import cijferen as C
+from ...kern.wiskunde import data as DT
 from ...kern.wiskunde import eenheden as E
 from ...kern.wiskunde.echt import ECHT
 from ...kern.wiskunde import getallen as G
@@ -53,6 +54,7 @@ PROCENTEN = "Procenten"
 METEN = "Meten"
 TIJD_GELD_SNELHEID = "Tijd, geld en snelheid"
 MEETKUNDE = "Meetkunde"
+DATA = "Data, kans en logica"
 VRAAGSTUKKEN = "Vraagstukken"
 
 WISKUNDE = Vak("wiskunde", "Wiskunde", (
@@ -122,6 +124,11 @@ WISKUNDE = Vak("wiskunde", "Wiskunde", (
         oefenaar("meetkunde.spiegelen", "Spiegelen", SP.SPIEGELEN, MEETKUNDE, "Spiegelen"),
         oefenaar("meetkunde.figuren", "Figuren", FG.FIGUREN, MEETKUNDE, "Figuren"),
     ), "schatkaart, hoeken, schaal, spiegelen, figuren"),
+    Domein("wiskunde.data", DATA, (
+        oefenaar("data.grafieken", "Tabellen en grafieken", DT.GRAFIEKEN, DATA, "Tabellen en grafieken"),
+        oefenaar("data.kans", "Kans", DT.KANS, DATA, "Kans"),
+        oefenaar("data.logica", "Sorteren en logica", DT.LOGICA, DATA, "Sorteren en logica"),
+    ), "grafieken en tabellen, kans, sorteren en redeneren"),
     Domein("wiskunde.vraagstukken", VRAAGSTUKKEN, (
         oefenaar("vraagstukken.oplossen", "Oplossen", VS.VRAAGSTUKKEN, VRAAGSTUKKEN, "Vraagstukken"),
         oefenaar("vraagstukken.speurneus", "Speurneus", VS.SPEURNEUS, VRAAGSTUKKEN, "Vraagstukken"),
