@@ -42,7 +42,7 @@ def zoals_vroeger(test, sleutel, bewaard):
 def zonder_nieuwe_soorten():
     """De onderwerpen zoals vóór 0.48 (zonder de vragen van rekenen met inzicht en schatten zonder verhaal, en zonder
     de nieuwe soorten van breuken en procenten van 0.49, van de klok, tijd en geld van 0.50, het assenstelsel in
-    het 5de en 6de leerjaar van 0.51 en de route van 0.52): voor de
+    het 5de en 6de leerjaar van 0.51, de route van 0.52 en de getallenrelaties van 0.53): voor de
     tests die met een vast zaad precies de vragen van vroeger verwachten."""
     from contextlib import ExitStack
     from leeravontuur.kern.wiskunde import hoofdrekenen as H, vraagstukken as VS
@@ -68,7 +68,9 @@ def zonder_nieuwe_soorten():
                    # 0.51: het assenstelsel al vanaf het 5de leerjaar (vroeger alleen in het 1ste middelbaar);
                    # 0.52: de route
                    (MK.COORDINATEN, lambda p: {"soorten": [s for s in p["soorten"] if not s.endswith("route") and
-                                                           (p["assen"] == 5 or not s.startswith("assen"))]})):
+                                                           (p["assen"] == 5 or not s.startswith("assen"))]}),
+                   # 0.53: de getallenrelaties
+                   (G.PLAATSWAARDE, lambda p: {"soorten": [s for s in p["soorten"] if s not in G.RELATIE_SOORTEN]})):
         stapel.enter_context(mock.patch.object(o, "parameters", lambda j, uit=uit, orig=o.parameters:
                                                None if orig(j) is None else {**orig(j), **uit(orig(j))}))
     return stapel
