@@ -1,13 +1,17 @@
 # Taal: de kaart (L3–L6, tot de demo)
 
-**Status:** in aanbouw (T1 gebouwd 9/12/2026, PR open; daarna T2). De vader koos op 9/12 alle aanbevelingen hieronder en schoof de demo
+**Status:** in aanbouw (T1 in `main` 9/12/2026; T2 in aanbouw op `t2-spelling`). De vader koos op 9/12 alle aanbevelingen hieronder en schoof de demo
 6 maanden op: Taal wordt nu helemaal gebouwd vóór de demo, op ons eigen tempo. Deze kaart legt de 24 bronbestanden in
 deze map en het plan [docs/taal.md](../../docs/taal.md) samen, zoals [werk/wiskunde/README.md](../wiskunde/README.md)
 dat deed voor Wiskunde. **Er wordt gebouwd zodra de vader "actie" zegt**, versie per versie (zie Fasen).
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** zie de regel met ▶ in **Fasen** hieronder (versie, branch, wat af is, wat nog moet).
-- **Wacht op de vader:** de lijsten van T1 nakijken in de PR (woordsoorten, losse woorden, hebben/zijn); "actie" voor T2.
+- **Wacht op de vader:** niets (T2 kreeg "actie" op 9/12); daarna de lijsten van T2 nakijken in de PR.
+- **T2 in 3 commits:** (1) de woordenlijsten `leeravontuur/inhoud/taal/spelling/*.json` + `kern/taal/spelling.py` (de
+  foutmakers per regel, 3 onderwerpen, groepje `mv/woord`) + 3 leerlijnen + kern-tests; (2) invoer `spelling` (gewoon
+  vak, met apostrof) en `SpellingInvoer` (`terminal/spellingstappen.py`: foutenjager en splitsen, Tab = meteen
+  typen) + het menu + schermtests; (3) het bewijs, de documenten en de PR.
 - **Bewijs per versie:** de suite, de lange aapjestest, Gemengd, tmux 80×24 en 120×40 (toetsen en muis); VERSIE,
   CHANGELOG, README, `python3 docs/tools/handleiding.py`; een nieuw onderwerp in `NOG_TE_BESCHRIJVEN`.
 - **Valkuilen:** een woordenlijst of tekst voor het kind wordt altijd door de vader nagekeken vóór ze in `main` komt;
@@ -72,7 +76,7 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
   (`taal.werkwoordspelling.alle_tijden`, het 6de onderwerp, vraag 9): welke tijd is het (ott, ovt, vtt, vvt; keuze),
   zet in de tijd, hebben of zijn (denkfout `ww_hulpww`), de gebiedende wijs; de werkwoordenlijst (144) krijgt per
   werkwoord het hulpwerkwoord (Claude vult in, de vader kijkt na in de PR).
-- [ ] ▶ **T2 · 0.56.0** (wacht op "actie"): TC2 Spelling (1): de woordenlijst met een regel per woord (TB4, `inhoud/taal/spelling/…`, met
+- [ ] ▶ **T2 · 0.56.0 · `t2-spelling`** (actie 9/12, in aanbouw): TC2 Spelling (1): de woordenlijst met een regel per woord (TB4, `inhoud/taal/spelling/…`, met
   het leerjaar) en de herhaalbak per woord (vraag 5); het gatenwoord (TB2), de foutenjager in een zin (TB1) en "welke
   schrijfwijze is juist?" (vraag 4). Onderwerpen: Meervoud, Verkleinwoord, Open en gesloten lettergreep (splitsen als
   stap op Makkelijk en Normaal, vraag 6).
