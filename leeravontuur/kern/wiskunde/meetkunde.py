@@ -635,8 +635,8 @@ class Coordinaten(_Meetkunde):
         d, kaart = v.data, v.model
         if "dx" in d:
             dx, dy = d["dx"], d["dy"]
-            return [f"Vanuit {kaart.naam(d['sx'], d['sy'])}: eerst {abs(dx)} vakje{'s' if abs(dx) > 1 else ''} naar "
-                    f"{'rechts' if dx > 0 else 'links'}, dan {abs(dy)} {'omhoog' if dy > 0 else 'omlaag'}.",
+            return [f"Vanuit {kaart.naam(d['sx'], d['sy'])}: eerst {abs(dx)} naar {'rechts' if dx > 0 else 'links'}, "
+                    f"dan {abs(dy)} {'omhoog' if dy > 0 else 'omlaag'}.",
                     f"Je komt uit op {v.antwoord}."]
         if kaart.assen:
             return [f"Eerst x (naar rechts of links): {fmt_geheel(d['x'])}, dan y (naar boven of onder): "

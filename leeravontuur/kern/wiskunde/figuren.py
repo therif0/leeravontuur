@@ -277,11 +277,9 @@ class Figuren(Onderwerp):
         if s == "aanzicht":
             kolommen = list(zip(*d["getallen"]))
             if invul_waarden(gegeven) == [str(sum(k)) for k in kolommen]:
-                return "aanzicht_opgeteld", ("Je telde de blokjes van een kolom op. Van voren zie je alleen de hoogste "
-                                             "toren in elke kolom.")
+                return "aanzicht_opgeteld", "Je telde op. Van voren zie je alleen de hoogste toren per kolom."
             if invul_waarden(gegeven) == [str(g) for g in d["getallen"][-1]]:
-                return "aanzicht_voorste_rij", ("Je nam de voorste rij over. Een hogere toren achteraan zie je ook: hij "
-                                                "steekt erboven uit.")
+                return "aanzicht_voorste_rij", "Een hogere toren achteraan steekt boven de voorste rij uit."
             return None
         if s == "grondplan" and gegeven == sum(1 for rij in d["getallen"] for g in rij if g):
             return "grondplan_vakjes", "Je telde de vakjes. Het getal in een vakje zegt hoeveel blokjes op elkaar staan."
