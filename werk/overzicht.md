@@ -86,10 +86,10 @@ De Excel-bestanden en de PDF staan nu in de root van de repo. Ze zijn van Kathol
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
 | [getallen-tot-100](wiskunde/getallen-tot-100.md) | Getallen tot 100: tellen, splitsen, tientallen en eenheden (L1–L2) | L1, L2 | ✘ nieuw | idee |
-| [getallen-lezen-schrijven](wiskunde/getallen-lezen-schrijven.md) | Getallen lezen en schrijven: cijfers ↔ woorden, miljoen en miljard | L1–L6 | ✘ nieuw | idee |
+| [getallen-lezen-schrijven](afgewerkt/getallen-lezen-schrijven.md) | Getallen lezen en schrijven: cijfers ↔ woorden, miljoen en miljard | L1–L6 | ✘ nieuw | gebouwd (afgewerkt) |
 | [plaatswaarde](afgewerkt/plaatswaarde.md) | Plaatswaarde: splitsen, samenstellen en herstructureren | L1–L6 | ◐ deels | gebouwd (afgewerkt) |
 | [getallenas-ordenen](afgewerkt/getallenas-ordenen.md) | Getallenas, vergelijken, ordenen en tellen met sprongen | L1–L6 | ◐ deels | gebouwd (afgewerkt) |
-| [afronden-schatten](wiskunde/afronden-schatten.md) | Afronden, schatten en grootteorde | L3–L6 | ◐ deels | idee |
+| [afronden-schatten](afgewerkt/afronden-schatten.md) | Afronden, schatten en grootteorde | L3–L6 | ◐ deels | gebouwd (afgewerkt) |
 | [deelbaarheid](afgewerkt/deelbaarheid.md) | Deelbaarheid, delers, veelvouden, ggd en kgv | L2–L6 | ◐ deels | gebouwd (afgewerkt) |
 | [patronen](wiskunde/patronen.md) | Patronen en rijen: getallen en figuren | L1–L6 | ✘ nieuw | idee |
 | [negatieve-getallen](afgewerkt/negatieve-getallen.md) | Negatieve getallen | L4–L6 | ✘ nieuw | gebouwd (afgewerkt) |
@@ -106,7 +106,7 @@ De Excel-bestanden en de PDF staan nu in de root van de repo. Ze zijn van Kathol
 | [bewerkingen-begrip](afgewerkt/bewerkingen-begrip.md) | Bewerkingen begrijpen: betekenis, eigenschappen, rekenvolgorde en haakjes | L1–L6 | ✘ nieuw | gebouwd (afgewerkt) |
 | [handig-rekenen](afgewerkt/handig-rekenen.md) | Handig rekenen: compenseren, schakelen, × en : met 10 en andere handige getallen | L1–L6 | ◐ deels | gebouwd (afgewerkt) |
 | [vermenigvuldigen-delen-uit-het-hoofd](afgewerkt/vermenigvuldigen-delen-uit-het-hoofd.md) | Vermenigvuldigen en delen uit het hoofd (splitsen, verdelen) | L3–L6 | ◐ deels | gebouwd (afgewerkt) |
-| [cijferen](wiskunde/cijferen.md) | Cijferen: onder elkaar optellen, aftrekken, vermenigvuldigen, delen | L3–L6 | ◐ deels | idee |
+| [cijferen](afgewerkt/cijferen.md) | Cijferen: onder elkaar optellen, aftrekken, vermenigvuldigen, delen | L3–L6 | ◐ deels | gebouwd (afgewerkt) |
 | [schattend-rekenen](afgewerkt/schattend-rekenen.md) | Schattend rekenen, controleren en de rekenmachine | L3–L6 | ◐ deels | gebouwd (afgewerkt) |
 | [bewerkingen-breuken](wiskunde/bewerkingen-breuken.md) | Bewerkingen met breuken: optellen, aftrekken, vermenigvuldigen, delen | L4–L6 | ◐ deels | idee |
 | [procent-van-een-getal](afgewerkt/procent-van-een-getal.md) | Procent van een getal, korting, btw en groeipercentage | L5–L6 | ◐ deels | gebouwd (afgewerkt) |
@@ -145,7 +145,7 @@ De Excel-bestanden en de PDF staan nu in de root van de repo. Ze zijn van Kathol
 ### Wiskunde › Probleemoplossend denken
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
-| [vraagstukken](wiskunde/vraagstukken.md) | Vraagstukken en probleemoplossend denken | L1–L6 | ◐ deels | idee |
+| [vraagstukken](afgewerkt/vraagstukken.md) | Vraagstukken en probleemoplossend denken | L1–L6 | ◐ deels | gebouwd (afgewerkt) |
 | [verhoudingen](afgewerkt/verhoudingen.md) | Verhoudingen, verhoudingstabel en de regel van drie | L3–L6 | ✘ nieuw | gebouwd (afgewerkt) |
 
 ### Taal › Lezen

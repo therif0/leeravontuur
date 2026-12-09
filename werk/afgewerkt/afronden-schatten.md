@@ -1,6 +1,6 @@
 # Afronden, schatten en grootteorde
 
-**Status:** idee (3/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd tot en met 0.53.0 (W8), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
 **Vak › domein:** Wiskunde › Getallen › Afronden (bestaat) · **Leerjaren:** L3–L6 · **Op.stap:** Getallenkennis ›
 Natuurlijke getallen › "afronden en schatten" (≤ 1 000 tot ≤ 10 miljard); Positieve rationale getallen (decimale
 getallen en procenten afronden) · **Minimumdoelen:** 4-2.1.x, 6-2.1.x · **Zie ook:**

@@ -21,7 +21,9 @@ met inzoomen, sprongen en een thermometer).
 |---|---|---|---|---|---|
 | **hoogstens cijfers** | 4 | 5 | 7 | 11 | idem |
 | **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
-| **soorten vragen** | cijfer, waarde, samenstellen, schrijven, de wijzerklok lezen, herstructureren | idem | + miljoen | + romeins | idem |
+| **soorten vragen** | cijfer, waarde, samenstellen, schrijven, de wijzerklok lezen, herstructureren, getallenrelatie (7 500 is … keer 2 500), de spin (één getal, 4 omschrijvingen) | idem | + miljoen | + romeins | idem |
+| **getallenrelaties met (stuk, stuk, tot)** | (250, 200, 1000) | (2500, 2000, 10 000) | (25 000, 20 000, 100 000), (250 000, 200 000, 1 000 000) | + (0,25, 0,2, 1) | (250 000, 200 000, 1 000 000), (2 500 000, 2 000 000, 10 000 000), (0,25, 0,2, 1) |
+| **een getal in woorden typen** | nee | idem | idem | ja | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -31,6 +33,11 @@ met inzoomen, sprongen en een thermometer).
 - een plaats ernaast gekeken
 - een 0 vergeten op een lege plaats
 - bij herstructureren de 10 niet doorgeschoven
+- een getal in woorden gevraagd, in cijfers geschreven
+- meer en minder omgedraaid (bij een getallenrelatie)
+- bij een getallenrelatie H, D of T verward (10 keer te veel of te weinig)
+- bij een getallenrelatie keer en min (of plus) verward
+- bij een getallenrelatie het aantal keer gegeven in plaats van de breuk
 <!-- /auto -->
 
 ## Afronden
@@ -153,6 +160,8 @@ PLAATSWAARDE
   Herstructureren: 13 T = 1 H + 3 T, dus 4 H + 13 T + 5 E = 535.
   1 miljoen = 1 000 000 · 1 miljard = 1 000 000 000 · 2,5 miljoen = 2 500 000
   Romeins: I 1 · V 5 · X 10 · L 50 · C 100 · D 500 · M 1000; IV = 4, XC = 90.
+  Getallenrelaties: 7 500 = 3 keer 2 500 = 2 500 minder dan 10 000 = 5 H minder dan 8 000.
+  H = 100, D = 1 000: 25 H = 2 500. "… minder dan": het getal dat je zoekt is groter.
 
 AFRONDEN
   Kijk naar het cijfer rechts: 0-4 naar beneden, 5-9 naar boven.

@@ -263,8 +263,10 @@ Kies met a, b of c (of ↑↓ en Enter, of klik). Met `?` komt er een tip.
 | **noemers** | — | 2, 3, 4, 5, 10 | + 8 | + 6 | 3, 4, 5, 6, 8, 10, 12 |
 | **kans op een overbodig gegeven** | 15 % | 25 % | 35 % | 45 % | 50 % |
 | **kans op een inleidende zin** | 30 % | idem | 25 % | 20 % | idem |
-| **kaal** | bewerking | + genoeg | idem | idem | idem |
-| **zonder_verhaal** | 0,3 | idem | idem | idem | idem |
+| **zonder verhaal** | een bewerking schatten, grootteorde, aantal stippen schatten | + genoeg geld? | idem | idem | een bewerking schatten, genoeg geld?, grootteorde |
+| **deel vragen zonder verhaal** | 0,3 | idem | idem | idem | idem |
+| **grootteorde: vragen tot het leerjaar** | 3 | 4 | 5 | 6 | idem |
+| **aantal schatten: stippen (van, tot)** | 12, 40 | 20, 80 | 40, 120 | idem |  |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -274,6 +276,8 @@ Kies met a, b of c (of ↑↓ en Enter, of klik). Met `?` komt er een tip.
 - een antwoord dat niet kan kloppen, niet opgemerkt
 - een antwoord dat kan kloppen, afgewezen
 - verkeerd geschat of het geld genoeg is
+- een maat verkeerd geschat (vergelijk met iets dat je kent)
+- een aantal stippen verkeerd geschat
 <!-- /auto -->
 
 ## Punten

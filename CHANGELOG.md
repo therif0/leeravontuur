@@ -2,6 +2,23 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.53.0 — Getallenrelaties, schatten zonder te tellen en de Foutenjager bij × en :
+- **Getallen › Plaatswaarde**: getallen uitdrukken in andere getallen, zoals op het werkblad "Structuur van 2 500,
+  5 000, 7 500 en 10 000": "7 500 is … keer 2 500", "8 000 is het dubbel van …", "2 000 is … van 10 000" (een
+  breuk), "25 H minder dan 10 000 is …", "6 000 is … H meer dan 2 500". En de **spin**: één getal in het midden en 4
+  omschrijvingen met een leeg vakje. Het programma ziet het als je meer en minder omdraait ("7 500 is 5 H minder dan
+  7 000" moet 8 000 zijn), H en D verwart of keer en min verwart. Per leerjaar andere getallen: tot 1 000 in het 3de,
+  tot 10 000 in het 4de, tot een miljoen in het 5de, en in het 6de ook 0,25 en 0,5.
+- **Getallen lezen en schrijven** op Moeilijk: het getal in woorden zelf typen ("vierduizend zeventig"). Spaties en
+  koppeltekens tellen niet; wie cijfers typt, krijgt een hulpje.
+- **Cijferen › Vermenigvuldigen en Delen** (vanaf het 4de): de **Foutenjager**. Een ander kind rekende de som regel
+  per regel uit; in welke regel ging het mis? De tip leert de **negenproef**.
+- **Vraagstukken › Schatten**: de **grootteorde** ("Hoeveel weegt een olifant: 50 kg, 500 kg of 5 000 kg?") en een
+  **aantal schatten**: een veld met stippen dat na 3 seconden verdwijnt; kies dan de beste schatting.
+- **Vraagstukken › Oplossen**: tip 2 zegt nu ook wat je kunt tekenen ("Een tekening helpt hier: teken twee strookjes
+  onder elkaar …") bij de verhalen waar dat helpt.
+- **Meetkunde › Figuren** (vanaf het 5de): het grondplan **van rechts** gezien: hoe hoog is elke rij?
+
 ## 0.52.0 — Hoeken vanaf het 3de, een route, van voren gezien en dichtheid
 - **Meetkunde › Hoeken** begint nu al in het 3de leerjaar: is deze hoek kleiner, even groot of groter dan een rechte
   hoek (<, = of >)? En hoeken samenstellen: 2 rechte hoeken samen zijn een gestrekte hoek. Vanaf het 4de in graden
