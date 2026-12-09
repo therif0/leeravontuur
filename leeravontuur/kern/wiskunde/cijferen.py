@@ -72,7 +72,7 @@ class _Cijferen(Onderwerp):
         return SPIEKBRIEF
 
     def tip(self, v):
-        return "Begin rechts. Druk ? terwijl je in een vakje staat voor hulp bij die kolom."
+        return "Begin rechts. Druk F1 terwijl je in een vakje staat voor hulp bij die kolom."
 
 
 # ---- Foutenjager (0.48): een uitgewerkte som met één fout; in welke kolom ging het mis? ---------------------

@@ -54,6 +54,15 @@ class TestWerkwijze(unittest.TestCase):
                                      als_getal(v.antwoord) % (1440 if v.invoer == "klok" else 10 ** 9),
                                      opl.stappen[-1].reken)
 
+    def test_geen_vraagteken_als_hulptoets(self):
+        """#122: de hulptoets is F1; geen tip zegt nog "Druk ?"."""
+        for oid, o in ONDERWERPEN.items():
+            for jaar, zaad, v in vragen(o):
+                with self.subTest(oid=oid, jaar=jaar, zaad=zaad):
+                    for tip in [o.tip(v), *o.tips(v)]:
+                        self.assertNotIn("Druk ?", tip or "")
+                break  # één leerjaar en één zaad per onderwerp volstaat
+
     def test_tips_verklappen_het_antwoord_niet(self):
         for oid, o in ONDERWERPEN.items():
             for jaar, zaad, v in vragen(o):

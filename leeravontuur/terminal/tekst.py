@@ -6,7 +6,9 @@ import textwrap
 # de spatie in 9 971 683 (daar breekt een getal nooit), in € 6 (het bedrag blijft bij het euroteken) en in 50 g
 # (een maat blijft bij haar eenheid, 0.50)
 _EENHEDEN = "km|hm|dam|m|dm|cm|mm|kg|hg|dag|g|dg|cg|mg|hl|dal|l|dl|cl|ml|°C|ha|u|min|s"
-_DUIZENDTAL = re.compile(rf"(?<=\d) (?=\d{{3}}(?!\d))|(?<=€) (?=\d)|(?<=\d) (?=(?:{_EENHEDEN})(?![\w]))")
+# en na een rekenteken: "× 9" blijft samen (#123)
+_DUIZENDTAL = re.compile(rf"(?<=\d) (?=\d{{3}}(?!\d))|(?<=€) (?=\d)|(?<=\d) (?=(?:{_EENHEDEN})(?![\w]))"
+                         r"|(?<=[×:+−-]) (?=\(?\d)")
 _VAST = "\u00a0"  # textwrap breekt niet op een harde spatie
 
 

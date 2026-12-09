@@ -160,13 +160,16 @@ class OefenScherm(GewoneVraag, ObjectVraag):
 
     def teken_uitleg(self, r, rol, uitleg, gestapeld=False):
         """Na het nakijken: "Wat ging er mis?" (of "Goed!") met de uitleg; past ze niet, dan eindigt ze op …
-        gestapeld: breuken zoals op papier (terminal/breuk.py), als de uitleg zo nog helemaal past."""
+        gestapeld: breuken zoals op papier (terminal/breuk.py), zoveel regels als er passen (van onderaan)."""
         s, b = self.s, r.binnen
         vak.teken(s, r.y, r.x, r.h, r.w, {"goed": "Goed!", "fout": "Wat ging er mis?"}.get(rol, "Uitleg"))
         uit = uitleg_regels(uitleg, b.w)
-        hoog = [(rij, ro) for stuk, ro in uit for rij in BR.stapel(stuk)] if gestapeld else uit
-        if len(hoog) <= r.h - 2:
-            uit = hoog
+        if gestapeld:  # stapelen zoveel als past, van onderaan (meestal de som zelf); de rest plat (#124)
+            hoog, i = [], len(uit)
+            while i and len(uit[:i - 1]) + len(hoog) + len(BR.stapel(uit[i - 1][0])) <= r.h - 2:
+                i -= 1
+                hoog = [(rij, uit[i][1]) for rij in BR.stapel(uit[i][0])] + hoog
+            uit = uit[:i] + hoog
         if len(uit) > r.h - 2:
             uit = uit[:r.h - 3] + [("…", "dim")]
         vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, uit)
