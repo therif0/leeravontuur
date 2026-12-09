@@ -3,7 +3,8 @@
 import re
 import textwrap
 
-_DUIZENDTAL = re.compile(r"(?<=\d) (?=\d{3}(?!\d))")  # de spatie in 9 971 683: daar breekt een getal nooit
+# de spatie in 9 971 683 (daar breekt een getal nooit) en in € 6 (het bedrag blijft bij het euroteken)
+_DUIZENDTAL = re.compile(r"(?<=\d) (?=\d{3}(?!\d))|(?<=€) (?=\d)")
 _VAST = "\u00a0"  # textwrap breekt niet op een harde spatie
 
 

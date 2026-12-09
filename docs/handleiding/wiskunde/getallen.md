@@ -119,6 +119,7 @@ Na het nakijken staat het juiste streepje er groen bij ("juist ▼").
 | **getallen tot** | 1000 | 10 000 | idem | 100 000 | idem |
 | **hoogstens cijfers na de komma** | 0 | 1 | 2 | 3 | idem |
 | **ook negatieve getallen** | nee | idem | ja | idem | idem |
+| **door_elkaar** | 0 | idem | 0,3 | 0,4 | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -133,6 +134,7 @@ Na het nakijken staat het juiste streepje er groen bij ("juist ▼").
 - een kommagetal met meer cijfers na de komma groter gevonden
 - bij negatieve getallen groter en kleiner omgewisseld
 - van groot naar klein gezet in plaats van klein naar groot (of omgekeerd)
+- breuk, procent en kommagetal gelijk gevonden terwijl ze verschillen
 <!-- /auto -->
 
 ## Spiekbrief

@@ -8,6 +8,7 @@ De getallenlijn neemt 4 rijen in:  y   tekstjes bij markeringen ("start", "nu")
 
 import math
 from decimal import Decimal
+from fractions import Fraction
 
 from ..kern.getal import fmt
 from ..kern.modellen import (Breukbalk, Breukbalken, Figuur, Getallenlijn, Groepjes, Hoek, Honderdveld, Kaart,
@@ -120,19 +121,28 @@ def teken_groepjes(s, y, g, x0=8, breedte=68):
     return yy - y + 1, rechts - x0
 
 
+def _labelbaar(model):
+    """De streepjes waarvan de breedte van het label telt. Een lijn in breuken (stap 1/3) toont alleen bij de gehele
+    getallen een label: alleen die tellen (0,333… zou anders de lijn veel te breed maken)."""
+    xs = model.streepjes()
+    if isinstance(model.stap, Fraction):
+        return [w for i, w in enumerate(xs) if i % max(1, model.label_elke) == 0 or i == len(xs) - 1]
+    return xs
+
+
 def lijn_marges(model):
     """Hoeveel plaats een getallenlijn in een vak links en rechts nodig heeft (de labels staan in het midden onder hun
     streepje, de eenheid en ▶ rechts)."""
-    half = max(len(fmt(w)) for w in model.streepjes()) // 2 + 1
+    half = max(len(fmt(w)) for w in _labelbaar(model)) // 2 + 1
     links = max(2, half, max((len(t) // 2 for t in model.markeringen.values()), default=0), 3)
-    rechts = max(3 + (len(model.eenheid) + 1 if model.eenheid else 0), half)
+    rechts = max(4 + (len(model.eenheid) + 1 if model.eenheid else 0), half)  # de lijn loopt 2 verder, dan ▶
     return links, rechts
 
 
 def lijn_nodig(model):
     """Zo breed moet een vak minstens zijn voor deze getallenlijn: de labels mogen elkaar niet raken."""
     n = max(1, len(model.streepjes()) - 1)
-    label = max(len(fmt(w)) for w in model.streepjes()) + 1
+    label = max(len(fmt(w)) for w in _labelbaar(model)) + 1
     sp = max(2, -(-label // max(1, model.label_elke)))
     links, rechts = lijn_marges(model)
     return n * sp + links + rechts

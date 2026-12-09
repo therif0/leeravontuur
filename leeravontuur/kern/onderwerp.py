@@ -49,12 +49,14 @@ class Vraag:
     #                        "veld" (kleuren in het honderdveld), "duur" (typ 2 u 15 min), "klok" (typ 11.15),
     #                        "woord" (een hoek benoemen), "plek" (typ C4) of "coord" (kruisje op de schatkaart),
     #                        "meerkeuze" (a, b, c of d kiezen: modellen.meerkeuze) en "orden" (getallen in
-    #                        volgorde zetten: modellen.Ordenlijst), "rest" (typ 7 r 1); bij "vergelijk" mogen ≤ en ≥
+    #                        volgorde zetten: modellen.Ordenlijst), "invultabel" (de lege cellen van
+    #                        een tabel invullen: modellen.Invultabel), "rest" (typ 7 r 1); bij "vergelijk" mogen ≤ en ≥
     #                        met data["met_gelijk"]
     model: object = None   # een visueel model (bv. kern.modellen.Getallenlijn)
     verwacht_tekst: str = ""  # zo tonen we het juiste antwoord, als het anders is dan het getal (bv. "64 rest 4")
     model_na: object = None   # een model dat pas na het nakijken getoond wordt (uitleg die het antwoord verklapt)
     nadruk: tuple = ()        # plaatsen (indexen in tekst) van tekens die opvallen, bv. welke 2 bedoeld is (#75)
+    gestapeld: bool = False   # breuken zoals op papier (teller boven de streep): Onderwerp.gestapeld, gezet in maak()
 
     @property
     def verwacht(self):
@@ -71,6 +73,8 @@ class Vraag:
 
 class Onderwerp:
     """Basis: een subklasse vult id, naam, omschrijving en maak_met() in (en liefst uitleg en diagnose)."""
+
+    gestapeld = False   # True: breuken in de vraag, het antwoord en de uitleg zoals op papier (Breuken, Procenten)
 
     id = ""
     naam = ""
@@ -198,6 +202,7 @@ class Onderwerp:
         for poging in range(400):
             v = self.maak_met(p, rng, data or (self.kies_onderwerp(gewichten, p, rng) if gewichten else None))
             v.leerjaar = leerjaar
+            v.gestapeld = self.gestapeld
             laatste = v
             if v.sleutel not in vermijd:
                 return v
@@ -244,6 +249,9 @@ class Onderwerp:
             return lees_rest(tekst)
         if v.invoer == "orden":  # "1 025 < 1 205 < 1 250": zoals de ordenlijst het geeft
             return " ".join(tekst.split()) or None
+        if v.invoer == "invultabel":  # "6 en 9": de lege cellen van de tabel, rij per rij
+            from .modellen import lees_invul
+            return lees_invul(tekst, len(v.model.lege()) if hasattr(v.model, "lege") else None)
         return self.lees(tekst)
 
     def onderwerp_van_sleutel(self, sleutel):

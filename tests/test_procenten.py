@@ -55,7 +55,7 @@ class TestGeneratoren(unittest.TestCase):
         elif o is P.PROCENT_VAN:
             deel = D(d["totaal"]) * d["pct"] / 100
             self.assertEqual(deel, deel.to_integral_value())  # mooie getallen
-            self.assertEqual(v.antwoord, d["pct"] if s == "welk_procent" else deel)
+            self.assertEqual(v.antwoord, d["pct"] if s == "welk_procent" else d["totaal"] if s == "geheel" else deel)
         elif o is P.KORTING:
             if s == "korting":
                 self.assertEqual(v.antwoord, D(d["prijs"]) * (100 - d["pct"]) / 100)
@@ -122,6 +122,18 @@ STOP = [ESC] * 7
 
 
 class TestSchermen(Basis):
+    def test_paraat_snelrekenen(self):
+        """0.49: Procent, breuk en kommagetal heeft snelrekenen (paraat): een breuk typ je met /."""
+        from leeravontuur.kern import snelrekenen as SR
+        o = self.opslag(("Test", "5"))
+        vast = P.OMZETTEN.maak("5", rng=random.Random(1), data={"paraat": True, "soort": "procent_naar_breuk",
+                                                                  "t": 1, "n": 4})
+        with mock.patch.object(SR, "vraag", return_value=(P.OMZETTEN, vast)):
+            scherm, app = self.speel([*naar_onderwerp(P.OMZETTEN, "z", niveau=None), *(["1", "/", "4", OK] * 19),
+                                      "2", "/", "8", OK, OK, ESC, ESC, ESC], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Juist: 19 van 20"))
+        self.assertEqual(SR.record(o, app.kind.id, "snel20", "paraat")["juist"], 19)
+
     def test_honderdveld_kleuren(self):
         o = self.opslag(("Test", "5"))
         # 3 volle rijen (r), dan 3 vakjes met spatie en 2 met een klik → 35
@@ -159,3 +171,35 @@ class TestSchermen(Basis):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestW4(unittest.TestCase):
+    """0.49: het geheel zoeken, de cijfers overnemen, paraat (snelrekenen)."""
+
+    def test_geheel(self):
+        for i in range(60):
+            v = P.PROCENT_VAN.maak("6", rng=random.Random(i), data={"soort": "geheel"})
+            pct, totaal = v.data["pct"], v.data["totaal"]
+            deel = Decimal(totaal) * pct / 100
+            self.assertEqual(v.antwoord, totaal)
+            self.assertIn(f"{pct} %", v.tekst)
+            stappen = [st.reken for st in P.PROCENT_VAN.oplossing(v).stappen]
+            self.assertTrue(stappen[-1].endswith(f"= {totaal}"), stappen)
+            if deel * pct / 100 != totaal:
+                self.assertEqual(P.PROCENT_VAN.diagnose(v, deel * pct / 100)[0], "geheel_deel")
+
+    def test_cijfers_overnemen(self):
+        v = P.OMZETTEN.maak("5", rng=random.Random(1), data={"soort": "breuk_naar_procent"})
+        t, n = v.data["t"], v.data["n"]
+        self.assertEqual(P.OMZETTEN.diagnose(v, Decimal(f"{t}{n}"))[0], "cijfers_overnemen")
+
+    def test_paraat(self):
+        gezien = set()
+        for i in range(300):
+            v = P.OMZETTEN.maak("4", rng=random.Random(i), data={"paraat": True})
+            gezien.add(v.data["soort"])
+            self.assertIn((v.data["t"], v.data["n"]), P.PARAAT)
+            self.assertTrue(P.OMZETTEN.nakijken(v, P.OMZETTEN.lees_vraag(v, v.verwacht.replace(" %", ""))))
+            self.assertTrue(P.OMZETTEN.uitleg(v))
+            self.assertIn("?", v.tekst)
+        self.assertEqual(gezien, set(P.PARAAT_SOORTEN))

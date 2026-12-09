@@ -82,6 +82,7 @@ def deel_uitleg(p, totaal):
 
 
 class _Procenten(Onderwerp):
+    gestapeld = True
     vast = ("soort",)
 
     def spiekbrief(self):
@@ -157,15 +158,25 @@ NETTE_BREUKEN = [(1, 2), (1, 4), (3, 4), (1, 5), (2, 5), (3, 5), (4, 5), (1, 10)
                  (1, 20), (3, 20), (1, 25), (1, 50), (1, 100)]
 
 
+PARAAT = [(1, 2), (1, 4), (3, 4), (1, 5), (1, 10), (1, 100)]   # paraat vanaf het 4de (Op.stap)
+PARAAT_SOORTEN = ("breuk_naar_procent", "procent_naar_breuk", "komma_naar_procent", "procent_naar_komma",
+                  "breuk_naar_komma", "komma_naar_breuk")
+
+
 class Omzetten(_Procenten):
     id = "wiskunde.procenten.omzetten"
     naam = "Procent, breuk en kommagetal"
     spiek_kop = "HANDIG OM TE KENNEN"
     omschrijving = "25 % = 1/4 = 0,25"
     denkfouten = {"komma_procent": "kommagetal en procent: de komma 2 plaatsen verkeerd",
-                  "niet_vereenvoudigd": "niet volledig vereenvoudigd"}
+                  "niet_vereenvoudigd": "niet volledig vereenvoudigd",
+                  "cijfers_overnemen": "de cijfers van de breuk overgenomen (1/4 = 14 %)"}
+
+    vast = ("soort", "paraat")
 
     def maak_met(self, p, rng, data=None):
+        if data and data.get("paraat"):
+            return self._paraat(rng, data)
         soort = self.soort(p, rng, data)
         t, n = rng.choice(NETTE_BREUKEN)
         pct = D(100 * t) / n
@@ -180,11 +191,33 @@ class Omzetten(_Procenten):
             return Vraag(self.id, f"{self.id}:{soort}:{fmt(komma)}", f"{fmt(komma)} = ?", pct, eenheid="%", data=d)
         return Vraag(self.id, f"{self.id}:{soort}:{fmt(pct)}", f"{fmt(pct)} % = ?  (als kommagetal)", komma, data=d)
 
+    def _paraat(self, rng, data):
+        """Paraat (Snelrekenen, 60 s of 20 sommen): de zes breuken die je vanbuiten kent, in alle richtingen. De
+        vraag zegt zelf wat je typt (het snelrekenscherm toont geen eenheid)."""
+        t, n = (data["t"], data["n"]) if "t" in data and "n" in data else rng.choice(PARAAT)
+        soort = data.get("soort") if data.get("soort") in PARAAT_SOORTEN else rng.choice(PARAAT_SOORTEN)
+        pct = D(100 * t) / n
+        komma = pct / 100
+        d = {"soort": soort, "t": t, "n": n, "pct": str(pct), "onderwerp": soort, "paraat": True}
+        breuk = {"invoer": "breuk", "data": {**d, "vereenvoudigd": True}}
+        tekst, antwoord, extra = {
+            "breuk_naar_procent": (f"{t}/{n} = ? %", pct, {"eenheid": "%", "data": d}),
+            "procent_naar_breuk": (f"{fmt(pct)} % = ? (breuk)", F(t, n), breuk),
+            "komma_naar_procent": (f"{fmt(komma)} = ? %", pct, {"eenheid": "%", "data": d}),
+            "procent_naar_komma": (f"{fmt(pct)} % = ? (kommagetal)", komma, {"data": d}),
+            "breuk_naar_komma": (f"{t}/{n} = ? (kommagetal)", komma, {"data": d}),
+            "komma_naar_breuk": (f"{fmt(komma)} = ? (breuk)", F(t, n), breuk)}[soort]
+        return Vraag(self.id, f"{self.id}:paraat:{soort}:{t}/{n}", tekst, antwoord, **extra)
+
     def uitleg(self, v):
         d = v.data
         t, n, pct = d["t"], d["n"], D(d["pct"])
         honderdsten = f"{fmt(pct)}/100"
         s = d["soort"]
+        if s == "breuk_naar_komma":
+            return [f"Maak de noemer 100: {t}/{n} = {honderdsten} = {fmt(pct / 100)}."]
+        if s == "komma_naar_breuk":
+            return [f"{fmt(pct / 100)} = {honderdsten}.", f"Vereenvoudig: {honderdsten} = {t}/{n}."]
         if s == "procent_naar_breuk":
             return [f"{fmt(pct)} % = {honderdsten}.", f"Vereenvoudig: {honderdsten} = {t}/{n}."]
         if s == "breuk_naar_procent" and n == 100:
@@ -205,12 +238,21 @@ class Omzetten(_Procenten):
             return None
         if getal is None or getal == v.antwoord:
             return None
+        t, n = v.data["t"], v.data["n"]
+        if v.data["soort"] in ("breuk_naar_procent", "breuk_naar_komma") and \
+                getal in (D(f"{t}{n}"), D(f"0.{t}{n}"), D(f"{t}.{n}")):
+            return "cijfers_overnemen", f"{t}/{n} betekent {t} : {n}. Maak de noemer 100: {t}/{n} = {fmt(D(v.data['pct']))}/100."
         if getal in (v.antwoord * 100, v.antwoord / 100, v.antwoord * 10, v.antwoord / 10):
             return "komma_procent", "Let op de komma: 0,4 = 40 honderdsten = 40 %. Procent is altijd per 100."
         return None
 
 
 # ---- procent van een getal ----------------------------------------------------------------------------------
+
+GEHEEL_ZINNEN = ["{pct} % is {deel}. Hoeveel is 100 %?",
+                 "{pct} % van de kinderen komt met de fiets: dat zijn er {deel}. Hoeveel kinderen zijn er?",
+                 "Je spaarde al {pct} % van het geld voor een fiets: € {deel}. Hoeveel kost de fiets (in euro)?"]
+
 
 class ProcentVan(_Procenten):
     id = "wiskunde.procenten.van"
@@ -219,7 +261,8 @@ class ProcentVan(_Procenten):
     omschrijving = "20 % van 80, en hoeveel % is 12 van 48?"
     denkfouten = {"procent_als_antwoord": "het percentage zelf als antwoord gegeven",
                   "gedeeld_door_procent": "door het percentage gedeeld",
-                  "rest_berekend": "het andere deel berekend (100 % − …)"}
+                  "rest_berekend": "het andere deel berekend (100 % − …)",
+                  "geheel_deel": "bij het geheel zoeken het procent van het deel genomen"}
 
     def maak_met(self, p, rng, data=None):
         soort = self.soort(p, rng, data)
@@ -231,6 +274,12 @@ class ProcentVan(_Procenten):
             totaal += stap
         deel = D(totaal) * pct / 100
         d = {"soort": soort, "pct": pct, "totaal": totaal, "onderwerp": soort}
+        if soort == "geheel":  # het geheel zoeken (B8): 20 % is 12, hoeveel is 100 %?
+            zin = (data or {}).get("zin", rng.randrange(len(GEHEEL_ZINNEN)))
+            d["zin"] = zin
+            return Vraag(self.id, f"{self.id}:geheel:{pct}:{fmt(deel)}",
+                         GEHEEL_ZINNEN[zin].format(pct=pct, deel=fmt(deel)), D(totaal), data=d,
+                         model_na=Procentstrook(D(totaal), D(pct), toon_deel=True))
         if soort == "welk_procent":
             return Vraag(self.id, f"{self.id}:welk_procent:{fmt(deel)}/{totaal}",
                          f"Hoeveel procent is {fmt(deel)} van {totaal}?", D(pct), eenheid="%", data=d,
@@ -240,6 +289,12 @@ class ProcentVan(_Procenten):
 
     def uitleg(self, v):
         pct, totaal = v.data["pct"], v.data["totaal"]
+        if v.data["soort"] == "geheel":
+            g, deel = math.gcd(pct, 100), D(totaal) * pct / 100
+            stuk = deel / (pct // g)
+            return [f"{pct} % is {fmt(deel)}." + (f" Dan is {g} % = {fmt(deel)} : {pct // g} = {fmt(stuk)}."
+                                                 if g != pct else ""),
+                    f"100 % = {100 // g} × {fmt(stuk)} = {totaal}."]
         if v.data["soort"] == "welk_procent":
             deel = D(totaal) * pct / 100
             f = F(deel) / totaal
@@ -251,12 +306,19 @@ class ProcentVan(_Procenten):
 
     def oplossing(self, v):
         pct, totaal = v.data["pct"], v.data["totaal"]
+        if v.data["soort"] == "geheel":
+            g, deel = math.gcd(pct, 100), D(totaal) * pct / 100
+            stuk = deel / (pct // g)
+            return oplossing_van(f"{fmt(deel)} : {pct // g} = {fmt(stuk)}" if g != pct else "",
+                                 f"{100 // g} × {fmt(stuk)} = {totaal}")
         if v.data["soort"] == "welk_procent":
             deel = D(totaal) * pct / 100
             return oplossing_van(f"{fmt(deel)} : {totaal} = {fmt(D(pct) / 100)}", f"{fmt(D(pct) / 100)} × 100 = {pct}")
         return oplossing_van(*deel_regels(pct, totaal))
 
     def tip(self, v):
+        if v.data["soort"] == "geheel":
+            return "Zoek eerst 10 % (of 5 %, of 25 %). Hoeveel keer past dat in 100 %?"
         if v.data["soort"] == "welk_procent":
             return "Schrijf het als breuk (deel/geheel) en maak de noemer 100."
         return "Begin bij 10 % (: 10) of 1 % (: 100), of gebruik 50 % = de helft en 25 % = een vierde."
@@ -266,6 +328,11 @@ class ProcentVan(_Procenten):
             return None
         pct, totaal = v.data["pct"], v.data["totaal"]
         if v.data["soort"] == "welk_procent":
+            return None
+        if v.data["soort"] == "geheel":
+            deel = D(totaal) * pct / 100
+            if getal == deel * pct / 100:
+                return "geheel_deel", f"{fmt(deel)} is al het deel ({pct} %). Zoek 100 %: het hele getal."
             return None
         if getal == pct:
             return "procent_als_antwoord", f"{pct} is het percentage. Gevraagd is hoeveel {pct} % van {totaal} is."

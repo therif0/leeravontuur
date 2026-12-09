@@ -19,7 +19,7 @@ MAP = WORTEL / "docs" / "handleiding"
 
 NOG_TE_BESCHRIJVEN = {"taal.zinsontleding", "taal.werkwoordspelling.tt", "taal.werkwoordspelling.vt_zwak",
                       "taal.werkwoordspelling.vt_sterk", "taal.werkwoordspelling.vd",
-                      "taal.werkwoordspelling.naar_vt"}  # onderwerp-ids (bv. "taal.werkwoorden.tt"), leeg na het handleidingproject
+                      "taal.werkwoordspelling.naar_vt", "wiskunde.vraagstukken.verhoudingen"}  # onderwerp-ids (bv. "taal.werkwoorden.tt"), leeg na het handleidingproject
 
 
 def laad_script():

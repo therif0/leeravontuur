@@ -42,7 +42,8 @@ BEWAARD = {
     "wiskunde.meetkunde.rooster", "wiskunde.meetkunde.formules", "wiskunde.meetkunde.hoeken",
     "wiskunde.meetkunde.coordinaten", "wiskunde.meetkunde.schaal",
     "wiskunde.vraagstukken.oplossen", "wiskunde.vraagstukken.speurneus", "wiskunde.vraagstukken.schatten",
-    "snelrekenen.tafels", "snelrekenen.plusmin", "snelrekenen.gemengd",
+    "wiskunde.vraagstukken.verhoudingen",
+    "snelrekenen.tafels", "snelrekenen.plusmin", "snelrekenen.gemengd", "snelrekenen.paraat",
 }
 
 

@@ -96,3 +96,21 @@ class TestLeerlijnenC2(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestDoorElkaar(unittest.TestCase):
+    """0.49: breuk, procent en kommagetal door elkaar vergelijken en ordenen (Getallenlijn, vanaf het 5de)."""
+
+    def test_door_elkaar(self):
+        from leeravontuur.kern.wiskunde import getallen as G
+        o = G.GETALLENLIJN
+        p = {**o.parameters("5"), "door_elkaar": 1}
+        for soort in ("vergelijk", "grootste", "orden"):
+            for i in range(80):
+                v = o.maak_met(p, random.Random(i), {"soort": soort})
+                self.assertIn("vormen", v.data)
+                self.assertTrue(o.nakijken(v, o.lees_vraag(v, v.verwacht.split(") ", 1)[-1])), v.tekst)
+                self.assertTrue(o.uitleg(v))
+                if soort == "vergelijk" and v.data["a"] != v.data["b"]:
+                    self.assertEqual(o.diagnose(v, "=")[0], "vormen_gelijk")
+        self.assertFalse(o.parameters("4")["door_elkaar"])

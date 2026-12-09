@@ -45,6 +45,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
     of d; getallen in volgorde zetten met de pijltjes of de muis
   - tellen (0.47): getallenrijen en patronen (× 2, een sprong die groeit), net vóór en net na, de afstand tussen
     twee getallen (ook over 0)
+  - vanaf het 5de breuken, kommagetallen en procenten door elkaar vergelijken en ordenen (0.49)
   - **aanduiden**: zet de pijl met `←` `→` of een muisklik op het juiste streepje; ligt het getal tussen twee
     streepjes, dan **zoom je in** met `+` of het scrollwiel (en terug met `−`)
 - **Cijferen** onder elkaar in een rooster: optellen, aftrekken en vermenigvuldigen (ook met 2 cijfers en
@@ -72,10 +73,14 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - herkent denkfouten: tellers én noemers opgeteld (1/2 + 1/3 = 2/5), niet volledig vereenvoudigd,
     "grotere noemer = grotere breuk", teller en noemer omgewisseld …
   - na een fout tonen balken onder elkaar waarom (bv. 1/2 = 3/6 en 1/3 = 2/6)
+  - sinds 0.49 **zoals op papier** (de teller boven de streep, het antwoord in twee vakjes), en ook: het geheel
+    zoeken, een breuk op de getallenlijn, onechte breuken en gemengde getallen, een breuk als deling, ongelijknamig
+    optellen, een breuk maal of gedeeld door een breuk
 - **Procenten** (vanaf het 5de leerjaar):
   - het **honderdveld**: aflezen en zelf kleuren (spatie, `r` voor een hele rij, of met de muis)
   - procent ↔ breuk ↔ kommagetal, procent van een getal met de **procentstrook** en een slimme strategie
-    (*"10 % = 8, dus 20 % = 16"*), en vanaf het 6de **korting en btw** (in het 1ste middelbaar ook stijging en daling)
+    (*"10 % = 8, dus 20 % = 16"*), het geheel zoeken (25 % is 12), en vanaf het 6de **korting en btw**, stijging
+    en daling; de getallen die je paraat moet kennen (1/4 = 25 % = 0,25) ook als snelrekenen
   - herkent denkfouten: het percentage als antwoord, alleen de korting berekend, de korting opgeteld …
 - **Tijd, geld en snelheid:**
   - **de klok**: een echte wijzerklok in een eigen venster (of in de terminal) lezen en de wijzers zetten, tijden in woorden ("vijf voor half vier"), 24 uur (antwoorden op een digitaal klokje),
@@ -106,6 +111,8 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - **schatten en controleren**: ongeveer hoeveel? Kan dat antwoord kloppen? Sinds 0.48 ook zonder verhaal: een kale
     bewerking schatten (298 × 7 is ongeveer 2 100) en "heb je genoeg geld?"
   - ook met tijd: hoe lang duurt de film, hoe laat komt de trein aan? Het klad kent kloktijden (`9.45 u + 35 min`)
+  - **verhoudingen** (0.49, vanaf het 4de): een verhoudingstabel aanvullen, de regel van drie, recht of omgekeerd
+    evenredig, gelijke verhoudingen (2 : 5 = 6 : ?) en verhoudingsgewijs vergelijken
 - **Snelrekenen** (Hoofdrekenen › Tafels, Optellen en aftrekken of Gemengd, met T of Z): 60 seconden zoveel mogelijk, of 20 sommen om het snelst, met een klok die
   meeloopt, records (+25 punten) en een overzicht van je laatste rondes. Zet de ouder de timer uit, dan is
   er alleen "20 sommen" zonder klok.

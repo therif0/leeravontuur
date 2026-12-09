@@ -5,7 +5,9 @@ getallenlijn (aflezen, aanduiden met inzoomen, sprongen, thermometer met negatie
 import math
 from decimal import ROUND_HALF_UP, Decimal
 
-from ..getal import fmt, fmt_groot
+from fractions import Fraction
+
+from ..getal import fmt, fmt_breuk, fmt_groot
 from ..getalwoorden import ROMEINS, in_woorden, romeins
 from ..modellen import Getallenlijn, Ordenlijst, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag, teken_klopt
@@ -116,6 +118,8 @@ class Plaatswaarde(_Getallen):
         delen = [(kk, _cijfer_op(g, kk)) for kk in range(cijfers - 1, -dec - 1, -1) if _cijfer_op(g, kk)]
         rng.shuffle(delen)
         tekst = " + ".join(f"{c_} {AFK[kk]}" for kk, c_ in delen)
+        if len(tekst) > 86:  # zo past de vraag op 2 regels (heel lange getallen met kommagetal: een ander getal)
+            return self.maak_met(p, rng, {"soort": soort})
         d["delen"] = delen
         return Vraag(self.id, f"{self.id}:samenstellen:{fmt(g)}", f"Schrijf als getal: {tekst} =", g, data=d)
 
@@ -519,6 +523,29 @@ def _teken(a, b):
     return "<" if a < b else (">" if a > b else "=")
 
 
+# breuk, procent en kommagetal door elkaar (0.49, vanaf het 5de): nette breuken met een kort kommagetal
+DOOR_ELKAAR = sorted({Fraction(t, n) for n in (2, 4, 5, 8, 10, 20, 25) for t in range(1, 2 * n)
+                      if Fraction(t, n) < Fraction(3, 2)})
+VORMEN = ("breuk", "procent", "komma")
+
+
+def in_vorm(f, vorm):
+    """Een nette breuk als breuk (3/8), procent (37,5 %) of kommagetal (0,375)."""
+    w = D(f.numerator) / D(f.denominator)
+    return fmt_breuk(f) if vorm == "breuk" else f"{fmt(w * 100)} %" if vorm == "procent" else fmt(w)
+
+
+def _door_elkaar(rng, k, gelijk=False):
+    """k verschillende waarden (of 2 gelijke, in een andere vorm), elk in een vorm; minstens twee vormen."""
+    for _ in range(100):
+        waarden = rng.sample(DOOR_ELKAAR, k) if not gelijk else [rng.choice(DOOR_ELKAAR)] * 2
+        vormen = [rng.choice(VORMEN if f < 1 and f.denominator in (2, 4, 5, 8, 10) else VORMEN[1:]) for f in waarden]
+        teksten = [in_vorm(f, vm) for f, vm in zip(waarden, vormen)]
+        if len(set(vormen)) >= 2 and len(set(teksten)) == k and all(len(t) <= 7 for t in teksten):
+            return [D(f.numerator) / D(f.denominator) for f in waarden], teksten
+    return [D(1) / 2, D(3) / 4][:k], ["1/2", "0,75"][:k]
+
+
 TEL_SOORTEN = ("rij", "voor_na", "afstand", "patroon")  # tellen met sprongen, net voor of na, afstand, patronen
 PATRONEN = ("maal", "groei", "afwissel")  # × 2 (of 3), een sprong die telkens groter wordt, om beurten + en −
 
@@ -656,12 +683,15 @@ class _VergelijkSoorten:
 
     denkfouten = {"langer_is_groter": "een kommagetal met meer cijfers na de komma groter gevonden",
                   "negatief_omgekeerd": "bij negatieve getallen groter en kleiner omgewisseld",
-                  "omgekeerd_geordend": "van groot naar klein gezet in plaats van klein naar groot (of omgekeerd)"}
+                  "omgekeerd_geordend": "van groot naar klein gezet in plaats van klein naar groot (of omgekeerd)",
+                  "vormen_gelijk": "breuk, procent en kommagetal gelijk gevonden terwijl ze verschillen"}
 
     def maak_vergelijk(self, soort, p, rng):
         """Een vraag van een vergelijk-soort (VERGELIJK_SOORTEN). ≤ en ≥ mogen waar "klopt" in de leerlijn staat; vanaf
         de negatieve getallen (5de) ook 5 getallen ordenen en van groot naar klein."""
         met_gelijk = "klopt" in p["soorten"]
+        if soort in ("vergelijk", "grootste", "orden") and p.get("door_elkaar") and rng.random() < p["door_elkaar"]:
+            return self._vergelijk_door_elkaar(soort, met_gelijk, rng)
         if soort == "vergelijk":
             a, b = _reeks(rng, p, 2) if rng.random() < 0.85 else [_reeks(rng, p, 1)[0]] * 2
             d = {"soort": soort, "a": str(a), "b": str(b), "met_gelijk": met_gelijk, "onderwerp": soort}
@@ -691,6 +721,36 @@ class _VergelijkSoorten:
         return Vraag(self.id, f"{self.id}:orden:{'/'.join(teksten)}", f"Zet {richting}.", orden_tekst(juist, teken),
                      data=d, invoer="orden", model=Ordenlijst(teksten, teken))
 
+    def _vergelijk_door_elkaar(self, soort, met_gelijk, rng):
+        """Breuk, procent en kommagetal door elkaar: welk teken, het grootste (kleinste), of ordenen."""
+        if soort == "vergelijk":
+            (a, b), (ta, tb) = _door_elkaar(rng, 2, gelijk=rng.random() < 0.25)
+            d = {"soort": soort, "a": str(a), "b": str(b), "met_gelijk": met_gelijk, "onderwerp": "door_elkaar",
+                 "vormen": [ta, tb]}
+            return Vraag(self.id, f"{self.id}:{soort}:{ta}:{tb}", f"{ta}  …  {tb}", _teken(a, b), data=d,
+                         invoer="vergelijk")
+        waarden, teksten = _door_elkaar(rng, 4)
+        paren = sorted(zip(waarden, teksten))
+        d = {"soort": soort, "getallen": [str(w) for w in waarden], "vormen": teksten, "onderwerp": "door_elkaar"}
+        if soort == "grootste":
+            groot = rng.random() < 0.5
+            d["groot"] = groot
+            return Vraag(self.id, f"{self.id}:{soort}:{'/'.join(teksten)}",
+                         f"Welk getal is het {'grootst' if groot else 'kleinst'}?", data=d, invoer="meerkeuze",
+                         **meerkeuze(teksten, paren[-1 if groot else 0][1]))
+        d["teken"] = "<"
+        return Vraag(self.id, f"{self.id}:orden:{'/'.join(teksten)}", "Zet van klein naar groot.",
+                     orden_tekst([t for _, t in paren], "<"), data=d, invoer="orden", model=Ordenlijst(teksten, "<"))
+
+    def _uitleg_door_elkaar(self, v):
+        waarden, teksten = [D(g) for g in (v.data.get("getallen") or [v.data["a"], v.data["b"]])], v.data["vormen"]
+        omzet = [f"{t} = {fmt(w)}" for w, t in zip(waarden, teksten) if t != fmt(w)]
+        regels = ["Maak er overal kommagetallen van: " + ", ".join(omzet) + "."]
+        if v.data["soort"] == "vergelijk":
+            a, b = waarden
+            regels.append(f"{fmt(a)} {_teken(a, b)} {fmt(b)}, dus {teksten[0]} {_teken(a, b)} {teksten[1]}.")
+        return regels
+
     def nakijken(self, v, getal):
         if v.data.get("soort") == "vergelijk" and v.data.get("met_gelijk") and getal in ("≤", "≥"):
             return teken_klopt(D(v.data["a"]), D(v.data["b"]), getal)  # 3 ≤ 5 klopt ook
@@ -698,6 +758,8 @@ class _VergelijkSoorten:
 
     def tip_vergelijk(self, v):
         soort = v.data.get("soort")
+        if "vormen" in v.data:
+            return "Maak er eerst allemaal kommagetallen van: 1/4 = 0,25 en 40 % = 0,4."
         if soort == "orden":
             return "Zoek eerst het kleinste getal (of het grootste). Kijk naar het aantal cijfers voor de komma."
         if soort == "klopt":
@@ -706,6 +768,8 @@ class _VergelijkSoorten:
 
     def uitleg_vergelijk(self, v):
         soort = v.data.get("soort")
+        if "vormen" in v.data:
+            return self._uitleg_door_elkaar(v)
         if soort == "vergelijk":
             a, b = D(v.data["a"]), D(v.data["b"])
             return [f"{fmt_groot(a)} {_teken(a, b)} {fmt_groot(b)}", self._waarom(a, b)]
@@ -727,6 +791,10 @@ class _VergelijkSoorten:
     def diagnose_vergelijk(self, v, getal):
         soort = v.data.get("soort")
         if getal is None or self.nakijken(v, getal):
+            return None
+        if "vormen" in v.data:
+            if soort == "vergelijk" and v.data["a"] != v.data["b"] and getal == "=":
+                return "vormen_gelijk", "Ze zijn niet gelijk. Maak er allebei een kommagetal van."
             return None
         if soort == "vergelijk" and getal in ("<", ">"):
             a, b = D(v.data["a"]), D(v.data["b"])

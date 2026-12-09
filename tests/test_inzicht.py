@@ -153,6 +153,10 @@ class TestSnelrekenen(unittest.TestCase):
             for jaar in ("3", "4", "5", "6"):
                 for i in range(150):
                     o, v = SR.vraag(soort, jaar, rng=random.Random(i))
+                    if soort == "paraat":  # breuken typ je met /
+                        self.assertIn(v.invoer, ("getal", "breuk"), v.tekst)
+                        self.assertTrue(o.nakijken(v, o.lees_vraag(v, v.verwacht.replace(" %", ""))), v.tekst)
+                        continue
                     self.assertEqual(v.invoer, "getal", v.tekst)
                     self.assertIsInstance(v.antwoord, D, v.tekst)
                     self.assertLessEqual(len(v.tekst), 30, v.tekst)

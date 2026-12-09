@@ -13,6 +13,8 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   Claude maakt geen tags of releases (403) en verwijdert geen branches.
 - **Na elke versie:** dit bestand bijwerken (vinkje, ▶ naar de volgende, afwijkingen) in dezelfde branch, en de
   vader een kort bericht: wat er nieuw is, de testoutput (laatste regels), de PR-link.
+- **Fouten onderweg (de vader, 9/12):** blokkeert ze (crash, verkeerd nakijken, onbruikbaar scherm): meteen
+  oplossen in de lopende branch; anders meteen een GitHub-issue, kort en makkelijk op te lossen beschreven.
 - **Wacht op de vader:** niets (alles gekozen op 8/12). Hij voegt de PR's samen als de CI groen is.
 - **Bewijs per versie:** `python3 -m unittest discover -s tests` (alles groen); de lange aapjestest
   `LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=20 LEERAVONTUUR_AAP_RONDES=3 python3 -m unittest discover -s tests -p test_stabiliteit.py`;
@@ -74,8 +76,10 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
 - [x] **W3 · 0.48.0 · `w3-rekenen`:** C2 Handig rekenen, Bewerkingen begrijpen; C3 (schatten, Foutenjager, rest met
   een kenmerk).
   **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen.
-- [ ] ▶ **W4 · 0.49.0 · `w4-breuken`:** B4 Invultabel, B8 het geheel zoeken; C4; C9 Verhoudingen.
-- [ ] **W5 · 0.50.0 · `w5-meten`:** C5 (met B6 verticale schaal: Aflezen) + C6.
+- [x] **W4 · 0.49.0 · `w4-breuken`:** B4 Invultabel, B8 het geheel zoeken; C4; C9 Verhoudingen.
+  **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen.
+- [ ] ▶ **W5 · 0.50.0 · `w5-meten`:** C5 (met B6 verticale schaal: Aflezen) + C6.
+  **Nu:** nog niet begonnen (branch vanaf `w4-breuken`).
 - [ ] **W6 · 0.51.0 · `w6-meetkunde-data`:** B5 Rasterveld + B6 weergaven; C7 + C8 (het domein Data, kans en
   logica); C9 de nieuwe vraagstukstructuren.
 - [ ] **Bevroren · 0.52.x (1–10 feb):** alleen fouten; demo-gegevens (voorbeeldkinderen); volledige test; generale
@@ -130,6 +134,29 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   + − × : niet meer uit elkaar gezet.
 - **W3, gezien (niet opgelost, melden):** de tip van Cijferen zegt nog "Druk ? terwijl je in een vakje staat" (de
   hulptoets is F1).
+- **W4:** ingepast waar het kon. **Herkennen** kreeg `geheel` (L3+, met klad), `getallenas` (L4+), `onecht` (L5+)
+  en `deling` (L6); **Optellen en aftrekken** ongelijknamig vanaf L4 en de denkfouten "plus en min verwisseld" en
+  "omgedraaid"; **Breuk van een getal** `maal_breuk` (L5), `deel_breuk` en `nat_deel` (getal : breuk, L6);
+  **Procent van een getal** `geheel` (L5+); **Korting en btw** stijging en daling vanaf L6; **Omzetten** de soort
+  `paraat`, ook als snelrekenen (`snelrekenen.paraat`, een nieuw bewaard id); **Getallenlijn** breuk, kommagetal en
+  procent door elkaar bij vergelijken en ordenen (vanaf L5, 30–40 % van die vragen). Eén nieuw onderwerp:
+  **Vraagstukken › Verhoudingen** (`wiskunde.vraagstukken.verhoudingen`, 4de item), met `tabel` (L4+, de invultabel),
+  `regel_van_drie` en `soort_evenredig` (L5+), `gelijke_verhouding` en `relatief` (L6).
+- **W4, gestapeld:** breuken staan zoals op papier in Breuken en Procenten (`Onderwerp.gestapeld`,
+  `terminal/breuk.py`). De uitleg wordt alleen gestapeld als ze zo in het vak past, anders blijft ze op één regel
+  (issue #124). Het antwoord: twee vakjes (teller, noemer), `/` of `↓` gaat naar de noemer, een gemengd getal krijgt
+  een vakje voor het gehele getal.
+- **W4, uitgesteld:** breuk × breuk op het rasterveld → W6 (B5, nu met de breukbalk en de uitleg); procent als
+  factor (× 1,21) → W6, samen met de structuur groeipercentage (C9). De bronbestanden blijven in deze map (zoals
+  W1–W3).
+- **W4, kleine keuzes:** de invultabel heeft een tweede kans (zoals de ordenlijst; meerkeuze niet); Enter kijkt pas
+  na als alle vakjes ingevuld zijn; geen negatieve getallen in een verhoudingstabel. De opties van "recht of omgekeerd
+  evenredig?" staan altijd in dezelfde volgorde. Een bedrag (€ 6) breekt niet meer over twee regels. Plaatswaarde:
+  "schrijf als getal" met heel veel stukken (m1) maakt een ander getal, zodat de vraag op 2 regels past.
+- **W4, fouten onderweg (issues, de nieuwe regel):** #122 "Druk ?" in de tip van Cijferen, #123 een uitdrukking breekt
+  midden in "1 × 9", #124 de uitleg van breuken blijft plat als ze gestapeld niet past.
+- **W4, nakijken door de vader:** de situaties bij "recht of omgekeerd evenredig?" en de verhalen bij de regel van drie
+  en verhoudingsgewijs vergelijken (`kern/wiskunde/verhoudingen.py`: `SITUATIES`, `DRIE`, `RELATIEF`).
 
 ## Waarom
 De 42 werkbestanden (van 4/12, uit het leerplan Op.stap; de vader stak er veel werk in) vragen elk om oefeningen die

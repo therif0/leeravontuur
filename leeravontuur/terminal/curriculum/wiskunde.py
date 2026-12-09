@@ -10,6 +10,7 @@ from ...kern.wiskunde import hoofdrekenen as H
 from ...kern.wiskunde import klok as KL
 from ...kern.wiskunde import meetkunde as MK
 from ...kern.wiskunde import procenten as PR
+from ...kern.wiskunde import verhoudingen as VH
 from ...kern.wiskunde import vraagstukken as VS
 from . import Domein, Onderwerp, Spiekbrief, Vak
 from . import modi as M
@@ -88,7 +89,7 @@ WISKUNDE = Vak("wiskunde", "Wiskunde", (
     Domein("wiskunde.procenten", PROCENTEN, (
         oefenaar("procenten.honderdveld", "Honderdveld", PR.VELD, PROCENTEN, "Procenten"),
         oefenaar("procenten.procent_breuk_kommagetal", "Procent, breuk en kommagetal", PR.OMZETTEN, PROCENTEN,
-                 "Procenten"),
+                 "Procenten", snel="paraat"),
         oefenaar("procenten.procent_van_getal", "Procent van een getal", PR.PROCENT_VAN, PROCENTEN, "Procenten"),
         oefenaar("procenten.korting_btw", "Korting en btw", PR.KORTING, PROCENTEN, "Procenten"),
     ), "honderdveld, procent van, korting en btw"),
@@ -120,5 +121,6 @@ WISKUNDE = Vak("wiskunde", "Wiskunde", (
         oefenaar("vraagstukken.speurneus", "Speurneus", VS.SPEURNEUS, VRAAGSTUKKEN, "Vraagstukken"),
         oefenaar("vraagstukken.schatten_controleren", "Schatten en controleren", VS.SCHATTEN, VRAAGSTUKKEN,
                  "Vraagstukken"),
-    ), "oplossen in 4 stappen, Speurneus, schatten"),
+        oefenaar("vraagstukken.verhoudingen", "Verhoudingen", VH.VERHOUDINGEN, VRAAGSTUKKEN, "Verhoudingen"),
+    ), "oplossen in 4 stappen, Speurneus, schatten, verhoudingen"),
 ), "rekenen, meten en meetkunde")

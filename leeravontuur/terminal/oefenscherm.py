@@ -13,6 +13,7 @@ oefenaar.py.
 import textwrap
 
 from . import avatar as AV
+from . import breuk as BR
 from . import indeling as I
 from . import vak
 from ..kern import avatar as A
@@ -157,11 +158,15 @@ class OefenScherm(GewoneVraag, ObjectVraag):
             return I.verdeel(links, vraag_h, False, False)
         return vraag_r, tip_r, spiek_r
 
-    def teken_uitleg(self, r, rol, uitleg):
-        """Na het nakijken: "Wat ging er mis?" (of "Goed!") met de uitleg; past ze niet, dan eindigt ze op …"""
+    def teken_uitleg(self, r, rol, uitleg, gestapeld=False):
+        """Na het nakijken: "Wat ging er mis?" (of "Goed!") met de uitleg; past ze niet, dan eindigt ze op …
+        gestapeld: breuken zoals op papier (terminal/breuk.py), als de uitleg zo nog helemaal past."""
         s, b = self.s, r.binnen
         vak.teken(s, r.y, r.x, r.h, r.w, {"goed": "Goed!", "fout": "Wat ging er mis?"}.get(rol, "Uitleg"))
         uit = uitleg_regels(uitleg, b.w)
+        hoog = [(rij, ro) for stuk, ro in uit for rij in BR.stapel(stuk)] if gestapeld else uit
+        if len(hoog) <= r.h - 2:
+            uit = hoog
         if len(uit) > r.h - 2:
             uit = uit[:r.h - 3] + [("…", "dim")]
         vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, uit)

@@ -8,6 +8,7 @@ import random
 import re
 from types import SimpleNamespace
 
+from . import breuk as BR
 from . import digitaal as DG
 from . import indeling as I
 from . import modellen as M
@@ -138,6 +139,10 @@ class GewoneVraag:
                 if not klaar:
                     return
                 t.buf = fmt(lijnen[-1].streepjes()[t.cursor])
+            elif v.invoer == "breuk" and getattr(v, "gestapeld", False) and \
+                    (nieuw := BR.breuk_toets(t.buf, k)) is not None:  # ↓ naar de noemer, ↑ terug naar de teller
+                t.buf, t.melding = nieuw, ""
+                return
             elif k not in ENTER:
                 if digi and (ch := teken_van(k)) is not None and klok_cijfers(t.buf + ch) is None:
                     return  # het klokje neemt alleen wat een tijdstip kan worden
@@ -247,29 +252,41 @@ class GewoneVraag:
         digi = v.invoer == "klok"
         vakje = lijn is None and not digi  # een gewoon antwoordvak
         vak_b = VAK.get(v.invoer, VAK_STANDAARD)
+        stapelen = getattr(v, "gestapeld", False)  # breuken zoals op papier (terminal/breuk.py)
+        breukvak = vakje and stapelen and v.invoer == "breuk"
+        geheel = breukvak and BR.met_geheel(t.buf, v.tekst)
+        vak_w = BR.breukvak_breedte(geheel) if breukvak else vak_b + 2
         ruimte = links.w - 7  # van links.x + 4 tot drie kolommen voor de rechterrand
-        achter = (2 + vak_b + 2 + (1 + len(v.eenheid) if v.eenheid else 0)) if vakje else 0
+        achter = (2 + vak_w + (1 + len(v.eenheid) if v.eenheid else 0)) if vakje else 0
         tekst = vraag_ruim(tekens.markeer(v.tekst, v.nadruk))
         if len(tekst) + achter > ruimte:  # met lucht past het vak er niet achter: dan zonder lucht
             tekst = tekens.markeer(v.tekst, v.nadruk)
         op_band = len(tekst) + achter <= ruimte
         lijnen = [tekst] if op_band else regels(tekst, ruimte)
+        if stapelen:  # een regel met een breuk wordt 3 rijen (nooit breder)
+            lijnen = BR.stapel_regels(lijnen)
         top = links.y + 1
-        band_h = len(lijnen) + 2 * groot
+        hoog = 3 if breukvak and op_band else len(lijnen)  # het breukvak naast de vraag is 3 rijen hoog
+        boven = (hoog - len(lijnen)) // 2 if op_band else 0
+        band_h = max(hoog, len(lijnen)) + 2 * groot
         for r in range(top, top + band_h):
             s.put(r, links.x + 2, " " * (links.w - 4), "band")
         for i, regel in enumerate(lijnen):
-            s.put(top + groot + i, links.x + 4, regel, "vraag")
+            s.put(top + groot + boven + i, links.x + 4, regel, "vraag")
         y = top + band_h + (0 if krap or lijn is not None else 1)  # aanduiden: de rij "Ingezoomd" is de lege rij
         rol = ("veld" if t.focus == ANTWOORD else "dim") if bezig else ("goedvak" if t.goed else "foutvak")
         actie = ("focus", ANTWOORD) if t.kb and bezig else None
         cursor = None
         if vakje and op_band:
-            ay, ax = top + groot, links.x + 4 + len(tekst) + 2
-            s.tekstvak(ay, ax, t.buf, vak_b, rol, actie)
-            if v.eenheid:
-                s.put(ay, ax + vak_b + 3, v.eenheid, "vraag")
-            cursor = (ay, ax + 1 + len(t.buf))
+            ax = links.x + 4 + max(len(r) for r in lijnen) + 2
+            if breukvak:
+                cursor = BR.teken_breukvak(s, top + groot, ax, t.buf, rol, actie, geheel)
+            else:
+                ay = top + groot + (len(lijnen) - 1) // 2  # naast een gestapelde vraag: op de rij van de strepen
+                s.tekstvak(ay, ax, t.buf, vak_b, rol, actie)
+                if v.eenheid:
+                    s.put(ay, ax + vak_b + 3, v.eenheid, "vraag")
+                cursor = (ay, ax + 1 + len(t.buf))
         mh = mw = nodig = 0
         model = self.huidig_model(v, t)
         if lijn is not None:  # aanduiden: een rij voor "Ingezoomd", dan de lijn met de pijl van het kind
@@ -304,7 +321,10 @@ class GewoneVraag:
             fy, fx, fw = y, b.x + mw + 3, b.w - mw - 3
         else:
             fy, fx, fw = y + mh + (1 if mh else 0), b.x, b.w
-        if vakje and not op_band:
+        if vakje and not op_band and breukvak:
+            cursor = BR.teken_breukvak(s, fy, fx, t.buf, rol, actie, geheel)
+            fy += 4
+        elif vakje and not op_band:
             s.tekstvak(fy, fx, t.buf, vak_b, rol, actie)
             if v.eenheid:
                 s.put(fy, fx + vak_b + 3, v.eenheid, "bold")
@@ -429,7 +449,7 @@ class GewoneVraag:
         if tip_r and bezig:
             self.teken_tip_gewoon(t, tip_r, spiek, aantal, periode)
         elif tip_r:
-            self.teken_uitleg(tip_r, t.rol, uitleg)
+            self.teken_uitleg(tip_r, t.rol, uitleg, getattr(v, "gestapeld", False))
         self.spiek_zicht = None
         if spiek_r:  # de spiekbrief, open waar er plaats is (in een examen en in Rustig niet)
             self.teken_spiek(o, v, spiek_r)

@@ -2,6 +2,28 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.49.0 — Breuken zoals op papier, procenten en verhoudingen
+- **Breuken staan nu zoals op papier**: de teller boven de streep, de noemer eronder, in de vraag, in het antwoord en
+  in de uitleg (past de uitleg zo niet, dan blijft ze op één regel). Je antwoord typ je in twee vakjes: eerst de
+  teller, dan `/` of `↓` en de noemer; een gemengd getal begint met het gehele getal en een spatie.
+- **Breuken › Herkennen**: vanaf het 3de **het geheel zoeken** (3/4 van een strook is 24 cm: hoe lang is de hele
+  strook?), vanaf het 4de **een breuk op de getallenlijn**, vanaf het 5de **onechte breuken en gemengde getallen**
+  (7/4 = 1 3/4 en terug), in het 6de **een breuk als deling** (5 pizza's voor 3 kinderen: 5/3 pizza per kind).
+- **Breuken › Optellen en aftrekken**: vanaf het 4de ook ongelijknamig (1/2 + 1/4).
+- **Breuken › Breuk van een getal**: vanaf het 5de **een breuk maal een breuk** (2/3 × 1/4), in het 6de **delen door
+  een breuk** (5/9 : 4/5 en 3 : 5/6). Het programma ziet het als je niet met het omgekeerde vermenigvuldigt.
+- **Procenten › Procent van een getal**: vanaf het 5de **het geheel zoeken** (25 % is 12: hoeveel is 100 %?).
+- **Procenten › Korting en btw**: in het 6de ook **stijging en daling** (hoeveel procent duurder?).
+- **Procenten › Omzetten**: de getallen die je **paraat** moet kennen (1/4 = 25 % = 0,25), ook als
+  **snelrekenen** (60 seconden of 20 sommen).
+- **Getallen › Getallenlijn**: vanaf het 5de **breuken, kommagetallen en procenten door elkaar** vergelijken en
+  ordenen (welk is het grootst: 3/4, 0,7 of 72 %?).
+- **Nieuw: Vraagstukken › Verhoudingen** (vanaf het 4de): een **verhoudingstabel aanvullen** (typ in de lege vakjes,
+  Tab of een klik = een ander vakje), vanaf het 5de de **regel van drie** (eerst naar 1) en **recht of omgekeerd
+  evenredig?**, in het 6de **gelijke verhoudingen** (2 : 5 = 6 : ?) en **verhoudingsgewijs vergelijken** (12 van 24
+  of 10 van 16?). Het programma ziet het als je optelt in plaats van vermenigvuldigt.
+- Een bedrag (€ 6) wordt niet meer over twee regels gebroken.
+
 ## 0.48.0 — Rekenen met inzicht, schatten en de Foutenjager
 Alles staat bij een onderwerp dat er al was, door elkaar met de andere vragen (geen nieuwe menu's).
 - **Hoofdrekenen › Maal- en deeltafels**: **delen met rest** (typ `7 r 1` of `7 rest 1`; het programma ziet het als

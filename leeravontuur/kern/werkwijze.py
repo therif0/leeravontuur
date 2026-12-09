@@ -19,7 +19,10 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
          "vergelijk_gelijk": "Typ <, >, =, ≤ (typ <=) of ≥ (typ >=) en druk Enter.",
          "meerkeuze": "Typ de letter (of ↑↓ en Enter, of klik) = kies",
          "orden": "←→ = naar een getal · spatie of klik = oppakken en neerleggen · Enter = klaar",
-         "rest": "Typ het getal en de rest, bv. 7 r 1 (of 7 rest 1), en druk Enter."}
+         "invultabel": "Typ het getal in het lege vakje · pijltjes, Tab of klik = ander vakje · Enter = klaar",
+         "rest": "Typ het getal en de rest, bv. 7 r 1 (of 7 rest 1), en druk Enter.",
+         "breuk_gestapeld": "Typ de teller, dan / (of ↓) en de noemer. Gemengd getal: eerst het gehele getal en een "
+                            "spatie."}
 ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 3/4).",
               "vergelijk": "Typ <, > of =.",
               "vergelijk_gelijk": "Typ <, >, =, <= (voor ≤) of >= (voor ≥).",
@@ -28,13 +31,16 @@ ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 
               "woord": "Typ scherp, recht, stomp, gestrekt of vol.",
               "plek": "Typ bv. C4 (of (3, −2) in een assenstelsel).",
               "klokwoord": "Typ bv. kwart over drie, half vier of vijf voor half vier.",
-              "rest": "Typ bv. 7 r 1: het getal, een r en de rest."}
+              "rest": "Typ bv. 7 r 1: het getal, een r en de rest.",
+              "breuk_gestapeld": "Typ de teller, dan / (of ↓) en de noemer, bv. 3/4."}
 
 
 def soort_hint(v):
     """De sleutel in HINTS en ONLEESBAAR voor deze vraag: de soort invoer, of "vergelijk_gelijk" als ≤ en ≥ mogen."""
     if v.invoer == "vergelijk" and isinstance(v.data, dict) and v.data.get("met_gelijk"):
         return "vergelijk_gelijk"
+    if v.invoer == "breuk" and getattr(v, "gestapeld", False):
+        return "breuk_gestapeld"
     return v.invoer
 
 
