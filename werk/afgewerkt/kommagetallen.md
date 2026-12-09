@@ -1,6 +1,7 @@
 # Kommagetallen: tienden, honderdsten, duizendsten
 
-**Status:** idee (3/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.46.0–0.47.0 (W1–W2), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Getallen (of Breuken en procenten) · **Leerjaren:** L4–L6 · **Op.stap:** Getallenkennis
 › Positieve rationale getallen › "decimaal getal als rationaal getal (tot op 1 h)" (L4) en
 "breuk/procent/decimaal getal" (L5–L6) · **Minimumdoelen:** 4-2.1.x (tot 1/100), 6-2.1.x (tot 1/1 000)

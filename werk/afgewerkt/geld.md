@@ -1,6 +1,7 @@
 # Geld: betalen, teruggeven, prijzen, winst en verlies
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.50.0 (W5), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Tijd, geld en snelheid › Geld (bestaat) · **Leerjaren:** L1–L6 · **Op.stap:** Meten en
 metend rekenen › Geld (begripsvorming, maateenheden, berekeningen met geld) · **Minimumdoelen:** 4-2.3.x (alle munten
 en biljetten; 1 € = 100 cent; tot op 1 cent betalen en teruggeven; totaalprijs), 6-2.3.x (inkoop, verkoop, winst,

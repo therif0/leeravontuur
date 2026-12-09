@@ -1,6 +1,7 @@
 # Schattend rekenen, controleren en de rekenmachine
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.47.0–0.48.0 (W2–W3), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Vraagstukken › Schatten en controleren (bestaat) en Hoofdrekenen · **Leerjaren:** L3–L6
 · **Op.stap:** Bewerkingen › Andere rekenwijzen (schattend rekenen, controlestrategieën, digitale rekentool, ≈);
 Flexibel rekenen · **Minimumdoelen:** 4-2.2.x (schatten met afrondingsregels, controle met de omgekeerde bewerking),

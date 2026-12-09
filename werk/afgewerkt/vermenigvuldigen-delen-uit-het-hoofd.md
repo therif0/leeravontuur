@@ -1,6 +1,7 @@
 # Vermenigvuldigen en delen uit het hoofd (splitsen, verdelen)
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.47.0–0.48.0 (W2–W3), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Hoofdrekenen › Slim × en : (splitsen) (bestaat) · **Leerjaren:** L3–L6 · **Op.stap:**
 Bewerkingen › Hoofdrekenen: standaardprocedures (distributiviteit; delen door het deeltal te splitsen; kommagetallen
 × en : een natuurlijk getal) · **Minimumdoelen:** 4-2.2.x (E × HTE, TE × TE; kommagetallen tot 1 h), 6-2.2.x

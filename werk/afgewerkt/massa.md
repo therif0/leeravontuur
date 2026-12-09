@@ -1,6 +1,7 @@
 # Massa: wegen, herleiden, ton, bruto, netto, tarra
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.50.0 (W5), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Meten › Massa (bestaat) · **Leerjaren:** L1–L6 · **Op.stap:** Meten en metend rekenen ›
 Massa (begrippen, maateenheden, meten met standaardmaten, herleidingen, samengestelde grootheden) ·
 **Minimumdoelen:** 4-2.3.x (kg tot g; wegen tot op 0,01 kg), 6-2.3.x (ton, dg, cg, mg; 1 l water = 1 dm³ = 1 kg;

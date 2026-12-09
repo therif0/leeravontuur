@@ -1,6 +1,7 @@
 # Schaal: kaart en werkelijkheid
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.50.0 (W5), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Meetkunde › Schaal (bestaat) · **Leerjaren:** L5–L6 · **Op.stap:** Meten en metend rekenen
 › Lengte – oppervlakte – inhoud/volume › Samengestelde grootheden (schaal); Meetkunde › Meetkundige transformaties ›
 Schaal · **Minimumdoel:** 6-2.4.x (vergroten en verkleinen; schaal)

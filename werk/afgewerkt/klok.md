@@ -1,9 +1,10 @@
 # De klok: tijdstip lezen, zetten, in woorden, 24 uur
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.50.0 (W5), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Tijd, geld en snelheid › De klok (bestaat) · **Leerjaren:** L1–L6 · **Op.stap:** Meten
 en metend rekenen › Tijdstip en tijdsduur › Tijdstip; begrippen · **Minimumdoel:** 4-2.3.x (analoge en digitale
-klok tot op 1 minuut) · **Zie ook:** [rekentaal.md](rekentaal.md) (half, voor en over met de anker-stap; na de middag)
+klok tot op 1 minuut) · **Zie ook:** [rekentaal.md](../wiskunde/rekentaal.md) (half, voor en over met de anker-stap; na de middag)
 
 ## Waarom
 ✔ `wiskunde.eenheden.klok` (lezen, zetten, woorden, 24 uur, later, vroeger) en het klokvenster. Op.stap legt een

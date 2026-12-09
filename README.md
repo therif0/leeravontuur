@@ -100,15 +100,18 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - **formules** voor rechthoek, vierkant, driehoek, parallellogram, trapezium, cirkel en het volume van balk en
     kubus, met de formule ingevuld in de uitleg; sinds 0.50 ook de ruit, de regelmatige veelhoek, de oppervlakte van
     balk en kubus, het volume van een cilinder en "hoe bereken je …?" (de formule in woorden kiezen)
-  - **hoeken** benoemen bij een tekening of een aantal graden, de derde hoek van een driehoek (6de)
+  - **hoeken** benoemen bij een tekening of een aantal graden, de derde hoek van een driehoek (6de); sinds 0.52 al
+    vanaf het 3de: kleiner, even groot of groter dan een rechte hoek, hoeken samenstellen, en vanaf het 4de hoeken
+    ordenen en samenstellen in graden
   - **schatkaart**: lees de coördinaat af (`C4`) of zet een kruisje met de pijltjes of de muis; sinds 0.51 vanaf het
-    5de ook een assenstelsel met negatieve getallen
+    5de ook een assenstelsel met negatieve getallen; sinds 0.52 ook een route volgen (start bij S, ga 3 naar rechts
+    en 2 omhoog)
   - **schaal** (vanaf het 5de): 1 : 1000, van de kaart naar het echt en terug; de schaal zoeken in het 6de
   - **spiegelen** (0.51): kleur het spiegelbeeld op een rooster van vakjes (pijltjes en spatie, of klikken), is de
     figuur symmetrisch, hoeveel symmetrieassen, en vanaf het 5de draaien (een kwartslag, een halve draai)
   - **figuren** (0.51): vlakke figuren benoemen bij een tekening, wie ben ik?, evenwijdig en loodrecht, ribben,
     zijvlakken en hoekpunten van ruimtefiguren, een grondplan met getallen en vanaf het 5de de ontvouwing van een
-    kubus
+    kubus; sinds 0.52 (vanaf het 5de) hoe hoog elke kolom is, van voren gezien
 - **Data, kans en logica** (0.51):
   - **tabellen en grafieken**: een staafdiagram, een lijndiagram en een tabel aflezen (hoeveel, waar het meest,
     hoeveel meer, samen) en in het 6de de mediaan
@@ -132,7 +135,8 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - **verhoudingen** (0.49, vanaf het 4de): een verhoudingstabel aanvullen, de regel van drie, recht of omgekeerd
     evenredig, gelijke verhoudingen (2 : 5 = 6 : ?) en verhoudingsgewijs vergelijken
   - sinds 0.51 ook ongelijk verdelen (vanaf het 5de), en in het 6de een mengsel, intrest, een prijs die met zoveel
-    procent stijgt (`× 1,2` in één keer mag ook) en de ontbrekende dag bij een gemiddelde
+    procent stijgt (`× 1,2` in één keer mag ook) en de ontbrekende dag bij een gemiddelde; sinds 0.52 in het 6de
+    ook dichtheid (1 cm³ ijzer weegt 7,9 g: hoeveel weegt het blok?)
 - **Snelrekenen** (Hoofdrekenen › Tafels, Optellen en aftrekken of Gemengd, met T of Z): 60 seconden zoveel mogelijk, of 20 sommen om het snelst, met een klok die
   meeloopt, records (+25 punten) en een overzicht van je laatste rondes. Zet de ouder de timer uit, dan is
   er alleen "20 sommen" zonder klok.

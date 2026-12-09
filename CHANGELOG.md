@@ -2,6 +2,18 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.52.0 — Hoeken vanaf het 3de, een route, van voren gezien en dichtheid
+- **Meetkunde › Hoeken** begint nu al in het 3de leerjaar: is deze hoek kleiner, even groot of groter dan een rechte
+  hoek (<, = of >)? En hoeken samenstellen: 2 rechte hoeken samen zijn een gestrekte hoek. Vanaf het 4de in graden
+  (een rechte hoek en 45° samen = 135°) en hoeken van klein naar groot ordenen (vanaf het 5de ook 180° en 360°).
+- **Meetkunde › Schatkaart**: een route volgen. "Start bij S op B2. Ga 3 naar rechts en 2 omhoog." Zet een kruisje
+  waar je uitkomt (vanaf het 4de; vanaf het 5de op het assenstelsel). Het programma ziet het als je rechts en omhoog
+  verwisselt of de verkeerde kant op gaat.
+- **Meetkunde › Figuren** (vanaf het 5de): een grondplan met getallen; vul in hoe hoog elke kolom is, van voren
+  gezien. Wie optelt in plaats van de hoogste toren te nemen, krijgt uitleg.
+- **Vraagstukken › Oplossen** (6de): dichtheid. "1 cm³ ijzer weegt 7,9 g. Hoeveel weegt een blok van 20 cm³?" Ook
+  terug (hoe groot is het blok?) en, na het 6de, eerst het volume van een balk uitrekenen.
+
 ## 0.51.1 — Herstel: de Leerstof breder, en netter afbreken
 - Met een klad-kolom staat de **Leerstof** nu over de hele breedte (onder de vraag én het klad); het klad stopt
   ter hoogte van de Tip. Zo past een formule op één regel.
