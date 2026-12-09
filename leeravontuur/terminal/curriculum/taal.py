@@ -3,6 +3,7 @@
 Wat nog niet gebouwd is, staat er al als een domein zonder onderwerpen: in het menu in het grijs ("komt binnenkort").
 """
 
+from ...kern.taal import alle_tijden as AT
 from ...kern.taal import werkwoorden as WW
 from ...kern.taal import woordsoorten as WS
 from ...kern.taal import zinsontleding as ZO
@@ -36,6 +37,7 @@ TAAL = Vak("taal", "Taal", (
                  "Voltooid deelwoord"),
         oefenaar("werkwoordspelling.naar_vt", "Zet in de verleden tijd", WW.ZET_IN_DE_VERLEDEN_TIJD,
                  WERKWOORDSPELLING, "Van tegenwoordige naar verleden tijd"),
+        oefenaar("werkwoordspelling.alle_tijden", "Alle tijden", AT.ALLE_TIJDEN, WERKWOORDSPELLING, "Alle tijden"),
     ), "d, t of dt, verleden tijd, voltooid deelwoord"),
     Domein("taal.woordsoorten", WOORDSOORTEN, (
         oefenaar("woordsoorten.aanduiden", "Woordsoorten aanduiden", WS.WOORDSOORTEN_AANDUIDEN, WOORDSOORTEN,
