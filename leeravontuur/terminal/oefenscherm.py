@@ -31,7 +31,7 @@ class OefenScherm(GewoneVraag, ObjectVraag):
     de uitleg na het nakijken). Een gewone vraag: vraag_gewoon.py; een invoer-object: vraag_object.py."""
 
     def _stel_vraag(self, kr, o, v, soort, ses, nr, resultaten, vrij):
-        if v.invoer in ("vraagstuk", "speur", "keuze", "zinsdelen", "werkwoord"):  # vraagstukken (5), Taal (6)
+        if v.invoer in ("vraagstuk", "speur", "keuze", "zinsdelen", "woordsoorten", "werkwoord"):  # vraagstukken (5), Taal (6)
             return self._stel_vraagstuk(kr, o, v, soort, ses, nr, resultaten, vrij)
         if v.invoer in INVOER_VAK:
             return self._stel_rooster(kr, o, v, soort, ses, nr, resultaten, vrij)

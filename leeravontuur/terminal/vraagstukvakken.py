@@ -19,6 +19,7 @@ from types import SimpleNamespace
 from . import indeling as I
 from . import vak
 from . import werkwoord as WW
+from . import woordsoorten as WS
 from . import zinsdelen as ZD
 from ..kern import verhaal as V
 from ..kern.werkwijze import GEEN_TIPS, KORT_HULP, LOF, kop_fout, kop_goed, tip_titel, tip_zonder_nummer
@@ -52,7 +53,7 @@ def teken_verhaal(s, y, x, lijnen, vanaf):
             nr += 1
 
 
-TAAL = {"zinsdelen": ZD.ZinsdelenInvoer, "werkwoord": WW.WerkwoordInvoer}  # de invoer-objecten van Taal
+TAAL = {"zinsdelen": ZD.ZinsdelenInvoer, "woordsoorten": WS.WoordsoortenInvoer, "werkwoord": WW.WerkwoordInvoer}  # de invoer-objecten van Taal
 
 
 class VraagstukVakken:

@@ -241,8 +241,9 @@ def lees_haakjes(tekst, soorten=None):
     if not gezegde and len(pv) == 1:  # geen gezegde geschreven: het werkwoordelijk gezegde is de pv alleen
         delen.append(Deel("wwg", pv[0].posities))
     werkwoorden = {p for d in delen if d.label in ("pv", "wwg") for p in d.posities}
-    for p in werkwoorden:  # de pv en het werkwoordelijk gezegde zijn altijd werkwoorden
-        if woorden[p].soort is None:
+    persoonsvormen = {p for d in pv for p in d.posities}
+    for p in werkwoorden:  # de pv en het werkwoordelijk gezegde zijn altijd werkwoorden (de pv ook als hetzelfde
+        if woorden[p].soort is None or p in persoonsvormen:  # woord elders een zn is: ‘fietsen’)
             woorden[p] = Woord(woorden[p].tekst, "ww")
     zin = Zin(woorden, sorted(delen, key=lambda d: (list(ZINSDELEN).index(d.label), d.posities)))
     if grenzen:

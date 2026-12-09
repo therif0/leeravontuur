@@ -420,9 +420,9 @@ class TestMuis(Basis):
             self.assertEqual(menu[rij][:40].strip(), kop)  # (rechts staan de avatar en de punten)
         self.assertEqual(len(menu), 24)
         self.assertTrue(menu[20].strip().startswith("9. Stoppen"))
-        scherm, _ = self.speel([OK, OK, hm("Taal"), "3"])
+        scherm, _ = self.speel([OK, OK, hm("Taal"), "4"])
         self.assertTrue(self.ergens(scherm, "Leeravontuur › Taal"))
-        self.assertTrue(self.ergens(scherm, "Woordsoorten komt binnenkort."))  # nog niet gebouwd: grijs
+        self.assertTrue(self.ergens(scherm, "Spelling komt binnenkort."))  # nog niet gebouwd: grijs
         scherm, app = self.speel([OK, OK, *[curses.KEY_DOWN] * 4, OK])  # Verder, Herhalen, Wiskunde, Taal, Leerstof
         self.assertTrue(self.ergens(scherm, "Leeravontuur › Leerstof"))
         scherm, _ = self.speel([OK, OK, hm("Winkel")])

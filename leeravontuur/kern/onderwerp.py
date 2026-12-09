@@ -50,7 +50,8 @@ class Vraag:
     #                        "woord" (een hoek benoemen), "plek" (typ C4) of "coord" (kruisje op de schatkaart),
     #                        "meerkeuze" (a, b, c of d kiezen: modellen.meerkeuze) en "orden" (getallen in
     #                        volgorde zetten: modellen.Ordenlijst), "invultabel" (de lege cellen van
-    #                        een tabel invullen: modellen.Invultabel), "rest" (typ 7 r 1); bij "vergelijk" mogen ≤ en ≥
+    #                        een tabel invullen: modellen.Invultabel), "rest" (typ 7 r 1), "tekst" (typ een of meer
+    #                        woorden, bv. "heeft gefietst": Taal); bij "vergelijk" mogen ≤ en ≥
     #                        met data["met_gelijk"]
     model: object = None   # een visueel model (bv. kern.modellen.Getallenlijn)
     verwacht_tekst: str = ""  # zo tonen we het juiste antwoord, als het anders is dan het getal (bv. "64 rest 4")

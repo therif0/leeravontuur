@@ -1,13 +1,13 @@
 # Taal: de kaart (L3–L6, tot de demo)
 
-**Status:** klaar voor actie (9/12/2026). De vader koos op 9/12 alle aanbevelingen hieronder en schoof de demo
+**Status:** in aanbouw (T1 gebouwd 9/12/2026, PR open; daarna T2). De vader koos op 9/12 alle aanbevelingen hieronder en schoof de demo
 6 maanden op: Taal wordt nu helemaal gebouwd vóór de demo, op ons eigen tempo. Deze kaart legt de 24 bronbestanden in
 deze map en het plan [docs/taal.md](../../docs/taal.md) samen, zoals [werk/wiskunde/README.md](../wiskunde/README.md)
 dat deed voor Wiskunde. **Er wordt gebouwd zodra de vader "actie" zegt**, versie per versie (zie Fasen).
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** zie de regel met ▶ in **Fasen** hieronder (versie, branch, wat af is, wat nog moet).
-- **Wacht op de vader:** "actie" voor T1; daarna per versie de lijsten om na te kijken (in de PR).
+- **Wacht op de vader:** de lijsten van T1 nakijken in de PR (woordsoorten, losse woorden, hebben/zijn); "actie" voor T2.
 - **Bewijs per versie:** de suite, de lange aapjestest, Gemengd, tmux 80×24 en 120×40 (toetsen en muis); VERSIE,
   CHANGELOG, README, `python3 docs/tools/handleiding.py`; een nieuw onderwerp in `NOG_TE_BESCHRIJVEN`.
 - **Valkuilen:** een woordenlijst of tekst voor het kind wordt altijd door de vader nagekeken vóór ze in `main` komt;
@@ -61,7 +61,7 @@ De 6 domeinen van taal.md blijven (geen nieuw domein vóór de demo):
 ## Fasen (▶ = nu; elke versie een eigen branch en PR, gestapeld zoals W8–W9)
 De demo schoof 6 maanden op (de vader, 9/12): alle clusters komen vóór de demo, in deze volgorde. Elke versie stopt
 pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tegelijk") zodra de vader dat zegt.
-- [ ] ▶ **T1 · 0.55.0 · `t1-woordsoorten`**: TC1 Woordsoorten + TC5 Alle tijden.
+- [x] **T1 · 0.55.0 · `t1-woordsoorten`** (gebouwd 9/12, PR open, gestapeld op `taal-plan`): TC1 Woordsoorten + TC5 Alle tijden.
   **Deelplan:** (1) De zinnen: elk woord van de nagekeken zinnen en van de zinnenmachine krijgt zijn woordsoort
   (vandaag deels; een test bewaakt dat er geen woord zonder soort meer is). (2) **Woordsoorten aanduiden**
   (`taal.woordsoorten.aanduiden`, het grijze domein wordt echt): het invoer-object van Zinsdelen (TB1), stap voor stap
@@ -72,7 +72,7 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
   (`taal.werkwoordspelling.alle_tijden`, het 6de onderwerp, vraag 9): welke tijd is het (ott, ovt, vtt, vvt; keuze),
   zet in de tijd, hebben of zijn (denkfout `ww_hulpww`), de gebiedende wijs; de werkwoordenlijst (144) krijgt per
   werkwoord het hulpwerkwoord (Claude vult in, de vader kijkt na in de PR).
-- [ ] **T2 · 0.56.0**: TC2 Spelling (1): de woordenlijst met een regel per woord (TB4, `inhoud/taal/spelling/…`, met
+- [ ] ▶ **T2 · 0.56.0** (wacht op "actie"): TC2 Spelling (1): de woordenlijst met een regel per woord (TB4, `inhoud/taal/spelling/…`, met
   het leerjaar) en de herhaalbak per woord (vraag 5); het gatenwoord (TB2), de foutenjager in een zin (TB1) en "welke
   schrijfwijze is juist?" (vraag 4). Onderwerpen: Meervoud, Verkleinwoord, Open en gesloten lettergreep (splitsen als
   stap op Makkelijk en Normaal, vraag 6).
@@ -111,4 +111,19 @@ vader kijkt ze na in de PR (vraag 3). Wat er al is, blijft werken; geen migratie
 | | De menu's | het voorstel hierboven (geen nieuw domein, het hoofdmenu blijft) |
 
 ## Afwijkingen en kleine keuzes (bijhouden per versie)
-- (nog niets)
+**T1 · 0.55.0**
+- Woordsoorten volgens de schoolgrammatica: *op*, *open*, *rond* bij een werkwoord (opstaan, opengaan) = bijw; een bn
+  dat bij het werkwoord hoort (hij loopt *snel*) = bijw; *alle* = telw; *elk(e)*, *die*, *dat* (aanwijzend), *het*
+  (als onderwerp) = vnw; *waar* = bijw; *dus* = vw. De persoonsvorm is altijd een ww.
+- Losse woorden zonder soort in de zinnenlijsten kregen een eigen lijst `losse_woorden` in `woorden.json`.
+- De denkfout van hebben of zijn heet `ws_hulpww` (niet `ww_hulpww`): alle nieuwe denkfouten van T1 beginnen met `ws_`.
+- `min_woorden` in de leerlijn: een zin van 3 woorden ("Papa lacht.") is te kort om woordsoorten te zoeken.
+- Het vak Stappen past niet voor 9 woordsoorten onder elkaar bij 80×24: de legende staat dan per twee, zonder
+  klikzones; met de muis klik je dan nog eens op het woord en de woordsoort wisselt (zn → lidw → …).
+- De melding na een fout heeft hoogstens 2 regels: daarvoor een korte vorm van elk proefje (`KORT`); het volledige
+  proefje staat in de tip en de Leerstof. Een test bewaakt het.
+- Alle tijden: het veld `hulp` bestond al voor de 144 werkwoorden (129 hebben, 15 zijn); nieuw zijn `hulp_beide`
+  (vergeten, klimmen, kruipen, glijden, reizen: kan allebei, die komen niet in "hebben of zijn") en `geen_bevel`
+  (25 werkwoorden waar een bevel vreemd is: zijn, weten, verliezen, vallen …). Hebben of zijn: de helft van de
+  vragen met een zijn-werkwoord. Heel moeilijk heeft geen gebiedende wijs (te makkelijk); Makkelijk heeft geen vvt.
+- Het antwoordvak van Alle tijden is 24 tekens breed (nieuwe invoer `tekst`; "hadden gesprongen").

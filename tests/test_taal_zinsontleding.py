@@ -340,7 +340,8 @@ class TestTweePersoonsvormen(unittest.TestCase):
         self.assertEqual(Z.diagnose(z, "pv", (1,))[0], "zo_pv_een_vergeten")
         self.assertIn("twee persoonsvormen", Z.diagnose(z, "pv", (8,))[1])
         self.assertEqual(Z.diagnose(z, "pv", (1, 5, 8))[0], "zo_pv_geen_ww")  # onder
-        self.assertEqual(Z.diagnose(z, "pv", (1, 4, 8))[0], "zo_pv_te_veel")  # kist (staat niet in de woordenlijst)
+        self.assertEqual(Z.diagnose(z, "pv", (1, 4, 8))[0], "zo_pv_geen_ww")  # kist (een zn, sinds 0.55 in de lijst)
+        self.assertEqual(Z.diagnose(z, "pv", (0, 1, 8))[0], "zo_pv_te_veel")  # Grootvader (niet in de woordenlijst)
         self.assertEqual(Z.diagnose(z, "o2", (0,))[0], "zo_o_andere_pv")
         self.assertIn("wie of wat ligt?", Z.diagnose(z, "o2", (0,))[1])
         self.assertEqual(Z.diagnose(z, "o2", (4,))[0], "zo_groep_te_klein")
