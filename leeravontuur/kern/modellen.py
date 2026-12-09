@@ -614,6 +614,31 @@ class Invultabel:
         return [(r, k) for r, rij in enumerate(self.rijen) for k, cel in enumerate(rij) if cel is None]
 
 
+@dataclass
+class Meetschaal:
+    """Een verticale schaal om af te lezen (bouwsteen B6, 0.50): een thermometer, een maatbeker of een weegschaal.
+    Streepjes van `van` tot `tot` per `stap`, een getal bij elke `label_elke`; `waarde` = wat het toestel aanwijst
+    (op een streepje). De terminal tekent ze rechtop: de grootste waarde bovenaan."""
+    toestel: str          # "thermometer", "maatbeker" of "weegschaal"
+    van: object
+    tot: object
+    stap: object
+    label_elke: object
+    waarde: object
+    eenheid: str
+
+    def streepjes(self):
+        """De waarden van de streepjes, van klein naar groot."""
+        uit, w = [], self.van
+        while w <= self.tot:
+            uit.append(w)
+            w += self.stap
+        return uit
+
+    def heeft_label(self, w):
+        return w % self.label_elke == 0
+
+
 def invul_tekst(waarden):
     """De waarden van de lege cellen als antwoord en om te tonen: "6 en 9" (of "6, 9 en 12")."""
     waarden = list(waarden)

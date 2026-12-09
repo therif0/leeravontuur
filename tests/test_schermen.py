@@ -888,7 +888,9 @@ class TestWerkwijze(Basis):
                     continue
                 with self.subTest(oid=oid, jaar=jaar, vraag=v.tekst):
                     from unittest import mock
-                    with mock.patch.object(o, "maak", return_value=v):
+                    from leeravontuur.kern.wiskunde.echt import MatenMetEcht
+                    # Meten in het echt staat in Maten gemengd: daar is dan elke vraag een vraag in het echt
+                    with mock.patch.object(o, "maak", return_value=v), mock.patch.object(MatenMetEcht, "KANS", 1):
                         regels = [k for _ in range(6) for k in [*"12 + 3 = 15", OK]]
                         fout = "1" if v.invoer != "breuk" else "1/7"
                         toetsen = [*naar(o)] + ([] if o.klad_voor(v) == "verplicht" else [TAB])
@@ -1028,7 +1030,9 @@ class TestWerkwijze(Basis):
                     continue
                 with self.subTest(oid=oid, jaar=jaar, vraag=v.tekst):
                     from unittest import mock
-                    with mock.patch.object(o, "maak", return_value=v):
+                    from leeravontuur.kern.wiskunde.echt import MatenMetEcht
+                    # Meten in het echt staat in Maten gemengd: daar is dan elke vraag een vraag in het echt
+                    with mock.patch.object(o, "maak", return_value=v), mock.patch.object(MatenMetEcht, "KANS", 1):
                         regels = [k for _ in range(6) for k in [*"12 + 3 = 15", OK]]
                         toetsen = [*naar(o)] + ([] if o.klad_voor(v) == "verplicht" else [TAB])
                         scherm, _ = self.speel([*toetsen, *regels, F1, F1, F1])

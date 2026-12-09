@@ -131,7 +131,8 @@ class TestMeerEenheden(unittest.TestCase):
         self.assertNotEqual((E.diagnose(w, Decimal(3)) or ("",))[0], "een_vakje_per_eenheid")
 
     def test_soorten_per_leerjaar(self):
-        self.assertNotIn("m²", E.eenheden_voor("4"))
+        self.assertNotIn("km²", E.eenheden_voor("4"))  # 0.50: in het 4de alleen m², dm², cm²
+        self.assertIn("m²", E.eenheden_voor("4"))
         self.assertIn("ha", E.eenheden_voor("5"))
         self.assertNotIn("m³", E.eenheden_voor("5"))
         self.assertIn("m³", E.eenheden_voor("6"))

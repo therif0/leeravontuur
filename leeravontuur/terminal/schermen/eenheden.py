@@ -11,6 +11,7 @@ import curses
 from ...kern import leerjaren
 from ...kern.getal import fmt, lees_getal
 from ...kern.wiskunde import eenheden as E
+from ...kern.wiskunde.echt import MatenMetEcht
 from ..oefenaar import Oefenaar
 from ..scherm import ENTER, ENTER_TOETS, ESC
 
@@ -41,20 +42,24 @@ class MatenOefenaar(Oefenaar):
             return False
         self.app.onthoud_oefening({"onderwerp": "eenheden", "vorm": vorm, "eenheden": gekozen,
                                    "niveau": niveau, "soort": soort})
+        self.echt = maat == "alles"
         self.speel_vorm(vorm, *self.keuze(gekozen, niveau, soort))
         return True
 
     def hervat(self, data):
         """'Verder waar je was': dezelfde oefening als de vorige keer."""
+        self.echt = data["eenheden"] == "alles"
         self.speel_vorm(data["vorm"], *self.keuze(data["eenheden"], data["niveau"], data["soort"]))
 
     def speel_vorm(self, vorm, gekozen, jaar, soort):
+        """Maten gemengd (niet in de tabel): af en toe een vraag van Meten in het echt ertussen (0.50)."""
+        maten = MatenMetEcht(gekozen) if getattr(self, "echt", False) else E.Maten(gekozen)
         if vorm == "vrij":
-            self.vrij_oefenen(E.Maten(gekozen), jaar, soort)
+            self.vrij_oefenen(maten, jaar, soort)
         elif vorm == "tabel":
             self.reeks(E.Maten(gekozen, tabel=True), jaar, soort, modus="tabel", naam="Tabel-oefening")
         else:
-            self.reeks(E.Maten(gekozen), jaar, soort)
+            self.reeks(maten, jaar, soort)
 
     def keuze(self, gekozen, niveau, soort):
         jaar = leerjaren.leerjaar_voor_niveau(self.app.inst.leerjaar, niveau)

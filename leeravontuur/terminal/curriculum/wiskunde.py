@@ -4,6 +4,7 @@ from ...kern import snelrekenen as SR
 from ...kern.wiskunde import breuken as BR
 from ...kern.wiskunde import cijferen as C
 from ...kern.wiskunde import eenheden as E
+from ...kern.wiskunde.echt import ECHT
 from ...kern.wiskunde import getallen as G
 from ...kern.wiskunde import grootheden as TG
 from ...kern.wiskunde import hoofdrekenen as H
@@ -34,7 +35,8 @@ VANAF = {E.OPPERVLAKTE: "  (4de lj)", E.VOLUME: "  (6de lj)"}
 
 def maat(id_, label, maat_, uitleg):
     modi = {vorm: M.eenheden(maat_, vorm) for vorm in ("reeks", "vrij", "tabel")}
-    return Onderwerp(f"wiskunde.meten.{id_}", label, modi, EENHEDEN_SPIEK, (E.OMZETTEN.id,), uitleg)
+    opslag = (E.OMZETTEN.id, ECHT.id) if maat_ == "alles" else (E.OMZETTEN.id,)  # gemengd: ook Meten in het echt
+    return Onderwerp(f"wiskunde.meten.{id_}", label, modi, EENHEDEN_SPIEK, opslag, uitleg)
 
 
 def eenheid(soort, id_, label):

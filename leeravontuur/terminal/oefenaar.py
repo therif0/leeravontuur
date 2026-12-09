@@ -153,7 +153,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         Geeft (de tijd, de punten) als tekst voor de kop."""
         self.laatste_d = d
         ses.antwoord(v.sleutel, vraagtekst(v), buf.strip(), goed, d[0] if d else None, hulp=hulp,
-                     extra=extra, verwacht=v.verwacht, vaardigheid=o.id, leerjaar=v.leerjaar)
+                     extra=extra, verwacht=v.verwacht, vaardigheid=reeks.vaardigheid_van(o, v), leerjaar=v.leerjaar)
         t.gezicht, t.ballon = A.reactie(goed, ses.op_rij, d[0] if d else None)
         t.spring = goed and springt and self.app.inst.animaties and self.app.inst.avatar
         return self.tijd_tekst(ses), (f"  +{ses.laatste_punten} punten" if ses.laatste_punten else "")
@@ -277,7 +277,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             else:
                 herhaling.fout(opslag, kind.id, item["vaardigheid"], item["onderwerp"], item["data"])
         elif not goed:
-            herhaling.fout(opslag, kind.id, o.id, o.onderwerp(v), o.herhaal_data(v))
+            herhaling.fout(opslag, kind.id, reeks.vaardigheid_van(o, v), o.onderwerp(v), o.herhaal_data(v))
 
     def gewichten(self, o):
         recent = self.app.opslag.recente_antwoorden(self.app.kind.id, o.id, 100)
