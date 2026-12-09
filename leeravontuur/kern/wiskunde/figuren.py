@@ -272,8 +272,8 @@ class Figuren(Onderwerp):
         d = {"soort": "aanzicht_rechts", "onderwerp": "aanzicht", "klad": "nee", "getallen": getallen}
         sleutel = "_".join("".join(str(g) for g in rij) for rij in getallen)
         return Vraag(self.id, f"{self.id}:aanzicht_rechts:{sleutel}",
-                     "Een grondplan: het getal = zoveel blokjes op elkaar. Je kijkt van rechts. Hoeveel blokjes hoog "
-                     "is elke rij? Vul de lege kolom rechts in.", invul_tekst(str(h) for h in hoog),
+                     "Een grondplan, nu van rechts gezien: hoeveel blokjes"
+                     " hoog is elke rij? Vul de lege kolom rechts in.", invul_tekst(str(h) for h in hoog),
                      invoer="invultabel", model=tabel, data=d)
 
     def _ontvouwing(self, p, rng):

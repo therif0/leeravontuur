@@ -75,6 +75,8 @@ class TestGeneratoren(unittest.TestCase):
         d = v.data
         if o is G.PLAATSWAARDE and d["soort"] in G.LEES_SOORTEN:
             pass  # lezen en schrijven, miljoen, romeins: tests/test_getallen_c1.py
+        elif o is G.PLAATSWAARDE and d["soort"] in G.RELATIE_SOORTEN:
+            pass  # de getallenrelaties (0.53): tests/test_w8_aanvullingen.py
         elif o is G.PLAATSWAARDE:
             g = D(d["getal"])
             cijfer = int(abs(g).scaleb(-d["k"])) % 10
