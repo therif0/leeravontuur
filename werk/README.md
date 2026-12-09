@@ -40,7 +40,7 @@ bouwen, op hun gewone plaats.
 | Bestand | Status |
 |---|---|
 | [wiskunde/](wiskunde/README.md) | **in aanbouw (8/12, "actie"): de kaart** van alle wiskunde-hiaten L3–L6 tegen de schooldemo (15/2/2027): 8 bouwstenen, 9 clusters, de vragen per cluster; met de bronbestanden die nog een open stuk hebben (de andere staan in `afgewerkt/`) |
-| [taal/](taal/) | idee (4/12): 27 bestanden uit Op.stap; na Wiskunde L1–L2 krijgt Taal dezelfde kaart |
+| [taal/](taal/README.md) | **in overleg (10/12): de kaart** van Taal L3–L6 (7 clusters, 5 bouwstenen, 12 vragen); de vader kiest, dan T1, T2 … tot 31/1 |
 | [frans/](frans/) | idee (4/12): 6 bestanden uit Op.stap; na Taal |
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
 | [issues.md](issues.md) | in aanbouw (7/12): de open GitHub-issues oplossen; alleen #95 blijft (wacht op de schets) |
