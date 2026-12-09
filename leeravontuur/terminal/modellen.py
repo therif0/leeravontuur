@@ -12,7 +12,7 @@ from fractions import Fraction
 
 from ..kern.getal import fmt
 from ..kern.modellen import (Breukbalk, Breukbalken, Figuur, Getallenlijn, Groepjes, Hoek, Honderdveld, Kaart,
-                             Meetschaal, Procentstrook, Wijzerklok)
+                             Meetschaal, Procentstrook, Rasterveld, Wijzerklok)
 from . import thema
 
 HOOGTE = 4
@@ -185,7 +185,52 @@ def teken_model(s, y, model, x0=8, uitslag=None, tekst="", breedte=None, goed_bi
         return teken_klok(s, y, model, x0, uitslag=uitslag, tekst=tekst)
     if isinstance(model, Meetschaal):
         return teken_meetschaal(s, y, model, x0)
+    if isinstance(model, Rasterveld):
+        return teken_raster(s, y, model, x0)
     return 0, 0
+
+
+# ---- het rasterveld (B5) ---------------------------------------------------------------------------------------
+
+def raster_x(m, k, x0):
+    """De x van kolom k: 2 tekens per vakje, de as neemt zelf 2 tekens."""
+    return x0 + 2 * k + (2 if m.as_kolom is not None and k >= m.as_kolom else 0)
+
+
+def raster_y(m, r, y):
+    return y + r + (1 if m.as_rij is not None and r >= m.as_rij else 0)
+
+
+def teken_raster(s, y, m, x0=8, cursor=None, actie=None, juist=None):
+    """Het rasterveld: ■ = gekleurd (de gegeven figuur in accent2, wat het kind kleurde in accent), □ = wit, de as
+    als stippellijn. cursor = (rij, kolom); actie(vakje) = klikactie; juist = na het nakijken de juiste vakjes (een
+    goed gekleurd vakje ✔ groen, een fout gekleurd rood, een vergeten vakje groen □). Geeft (hoogte, breedte)."""
+    breed = 2 * m.kolommen - 1 + (2 if m.as_kolom is not None else 0)
+    hoog = m.rijen + (1 if m.as_rij is not None else 0)
+    if m.as_kolom is not None:
+        for yy in range(y, y + hoog):
+            s.put(yy, x0 + 2 * m.as_kolom, "┆", "accent")
+    if m.as_rij is not None:
+        s.put(y + m.as_rij, x0, "┄" * breed, "accent")
+    for r in range(m.rijen):
+        for k in range(m.kolommen):
+            vak, yy, xx = (r, k), raster_y(m, r, y), raster_x(m, k, x0)
+            if vak in m.vast:
+                teken, rol = "■", "accent2"
+            elif juist is not None and vak in m.gekleurd:
+                teken, rol = "■", "goed" if vak in juist else "fout"
+            elif juist is not None and vak in juist:
+                teken, rol = "□", "goed"
+            elif vak in m.gekleurd:
+                teken, rol = "■", "accent"
+            else:
+                teken, rol = "□", "dim"
+            if cursor == vak:
+                rol = "cursor"
+            s.put(yy, xx, teken, rol)
+            if actie is not None and vak not in m.vast:
+                s.zones.voeg(yy, xx, 1, 2, actie(vak))
+    return hoog, breed
 
 
 # ---- meten: de verticale schaal (B6) ---------------------------------------------------------------------------

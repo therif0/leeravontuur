@@ -11,6 +11,7 @@ from ...kern.wiskunde import hoofdrekenen as H
 from ...kern.wiskunde import klok as KL
 from ...kern.wiskunde import meetkunde as MK
 from ...kern.wiskunde import procenten as PR
+from ...kern.wiskunde import spiegelen as SP
 from ...kern.wiskunde import verhoudingen as VH
 from ...kern.wiskunde import vraagstukken as VS
 from . import Domein, Onderwerp, Spiekbrief, Vak
@@ -117,7 +118,8 @@ WISKUNDE = Vak("wiskunde", "Wiskunde", (
         oefenaar("meetkunde.schatkaart", "Schatkaart", MK.COORDINATEN, MEETKUNDE, "Meetkunde"),
         oefenaar("meetkunde.hoeken", "Hoeken", MK.HOEKEN, MEETKUNDE, "Meetkunde"),
         oefenaar("meetkunde.schaal", "Schaal", MK.SCHAAL, MEETKUNDE, "Meetkunde"),
-    ), "schatkaart, hoeken, schaal"),
+        oefenaar("meetkunde.spiegelen", "Spiegelen", SP.SPIEGELEN, MEETKUNDE, "Spiegelen"),
+    ), "schatkaart, hoeken, schaal, spiegelen"),
     Domein("wiskunde.vraagstukken", VRAAGSTUKKEN, (
         oefenaar("vraagstukken.oplossen", "Oplossen", VS.VRAAGSTUKKEN, VRAAGSTUKKEN, "Vraagstukken"),
         oefenaar("vraagstukken.speurneus", "Speurneus", VS.SPEURNEUS, VRAAGSTUKKEN, "Vraagstukken"),

@@ -639,6 +639,31 @@ class Meetschaal:
         return w % self.label_elke == 0
 
 
+@dataclass
+class Rasterveld:
+    """Een rooster van vakjes om te kleuren (bouwsteen B5, 0.51), zoals het honderdveld: `vast` = de gegeven figuur
+    (niet aan te klikken), `gekleurd` = wat het kind kleurt. Een spiegelas staat tussen twee kolommen (`as_kolom` =
+    de eerste kolom rechts van de as) of tussen twee rijen (`as_rij`). Met invoer "raster" kleurt het kind; het
+    antwoord is raster_tekst() van de juiste vakjes. Zonder die invoer is het alleen een beeld."""
+    rijen: int
+    kolommen: int
+    vast: set = field(default_factory=set)
+    as_kolom: object = None
+    as_rij: object = None
+    gekleurd: set = field(default_factory=set)
+
+
+def raster_tekst(vakjes):
+    """De vakjes {(rij, kolom)} als antwoord: "0,3 1,3 1,4" (gesorteerd)."""
+    return " ".join(f"{r},{k}" for r, k in sorted(vakjes))
+
+
+def lees_raster(tekst):
+    """Leest de vakjes ("0,3 1,3", ook midden in een zin) terug als raster_tekst, of None."""
+    vakjes = {(int(r), int(k)) for r, k in re.findall(r"(\d+),(\d+)", tekst or "")}
+    return raster_tekst(vakjes) if vakjes else None
+
+
 def invul_tekst(waarden):
     """De waarden van de lege cellen als antwoord en om te tonen: "6 en 9" (of "6, 9 en 12")."""
     waarden = list(waarden)
