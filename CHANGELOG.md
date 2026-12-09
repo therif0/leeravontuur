@@ -2,6 +2,23 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.51.0 — Spiegelen, figuren en het domein Data, kans en logica
+- **Meetkunde › Spiegelen** (nieuw): kleur het spiegelbeeld van een figuur op een rooster van vakjes (met de
+  pijltjes en de spatie, of met de muis). Ook: is de figuur symmetrisch, hoeveel symmetrieassen heeft een vierkant,
+  en vanaf het 5de draaien (waar wijst de pijl na een kwartslag?). Het programma ziet het als je de figuur verschuift
+  in plaats van spiegelt, of maar een deel spiegelt.
+- **Meetkunde › Figuren** (nieuw): welke figuur is dit (bij een tekening), wie ben ik?, evenwijdig of loodrecht,
+  hoeveel ribben, zijvlakken of hoekpunten heeft een kubus of een piramide, hoeveel blokjes staan er op een
+  grondplan, en vanaf het 5de: kun je van deze ontvouwing een kubus vouwen?
+- **Meetkunde › Schatkaart**: het assenstelsel (ook met negatieve getallen) al vanaf het 5de.
+- **Data, kans en logica** (een nieuw domein bij Wiskunde, vóór Vraagstukken):
+  - **Tabellen en grafieken**: een staafdiagram, een lijndiagram en een tabel aflezen; in het 6de de mediaan.
+  - **Kans**: zeker, mogelijk of onmogelijk; wat heeft de grootste kans; vanaf het 5de de kans als breuk.
+  - **Sorteren en logica**: een Venndiagram, welk getal hoort er niet bij, en redeneren (wie is de grootste?).
+- **Vraagstukken › Oplossen**: nieuwe soorten verhalen: ongelijk verdelen (vanaf het 5de), en in het 6de een
+  mengsel (siroop en water), intrest, een prijs die met zoveel procent stijgt en de ontbrekende dag bij een
+  gemiddelde. Een procent als factor (`320 × 1,2`) telt in het klad als een juiste weg.
+
 ## 0.50.0 — Meten in het echt, de kalender en geld
 Alles staat bij een onderwerp dat er al was (geen nieuwe menu's).
 - **Meten › Maten gemengd**: af en toe een vraag uit het echte leven tussen de omzettingen: een **thermometer,
