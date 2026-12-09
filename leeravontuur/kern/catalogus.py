@@ -2,8 +2,8 @@
 
 from . import vaardigheden
 from .onderwerp import ONDERWERPEN  # noqa: F401
-from .wiskunde import (breuken, cijferen, echt, eenheden, getallen, grootheden, hoofdrekenen, klok, meetkunde,  # noqa: F401
-                       procenten, spiegelen, verhoudingen, vraagstukken)  # (registreren zich bij het importeren)
+from .wiskunde import (breuken, cijferen, echt, eenheden, figuren, getallen, grootheden, hoofdrekenen, klok,  # noqa: F401
+                       meetkunde, procenten, spiegelen, verhoudingen, vraagstukken)  # (registreren zich bij het importeren)
 from .taal import werkwoorden, zinsontleding  # noqa: F401
 
 

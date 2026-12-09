@@ -173,7 +173,8 @@ class TestGemengdNazicht(OuderBasis):
         self.assertTrue(self.ergens(scherm, "┤ 1/2 · Slim × en : (splitsen) ├"))  # naast het klad: links in de rand
 
     def test_schatkaart_het_oordeel_en_de_uitleg(self):
-        scherm = self.gemengd(["wiskunde.meetkunde.coordinaten"] * 2, lambda a: ["1", OK, "1", OK])
+        with zonder_nieuwe_soorten():  # de schatkaart van vroeger (het assenstelsel komt vanaf 0.51 al in L5)
+            scherm = self.gemengd(["wiskunde.meetkunde.coordinaten"] * 2, lambda a: ["1", OK, "1", OK])
         self.assertTrue(self.ergens(scherm, "✘ Niet juist. Het juiste antwoord is"))
         self.assertTrue(self.ergens(scherm, "Eerst de kolom (de letter onderaan)"))
         self.assertFalse(self.ergens(scherm, "│  …"))  # vroeger: één rij "…" onder de schatkaart

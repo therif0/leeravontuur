@@ -99,7 +99,7 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   aflezen; de mediaan), **Kans** (zeker, mogelijk, onmogelijk; de kans als breuk) en **Sorteren en logica** (Venn als
   beeld, keuzevraag). (4) C9: de nieuwe structuren bij Vraagstukken › Oplossen (gemiddelde, ongelijke verdeling,
   mengsel, intrest, groeipercentage).
-  **Nu:** (1) af (commit), (2) Figuren + assenstelsel vanaf L5.
+  **Nu:** (1) en (2) af (commits); (3) het domein Data, kans en logica.
 - [ ] **Bevroren · 0.52.x (1–10 feb):** alleen fouten; demo-gegevens (voorbeeldkinderen); volledige test; generale
   repetitie.
 

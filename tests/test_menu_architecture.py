@@ -43,6 +43,7 @@ BEWAARD = {
     "wiskunde.meetkunde.coordinaten", "wiskunde.meetkunde.schaal",
     "wiskunde.vraagstukken.oplossen", "wiskunde.vraagstukken.speurneus", "wiskunde.vraagstukken.schatten",
     "wiskunde.vraagstukken.verhoudingen", "wiskunde.meten.echt", "wiskunde.meetkunde.spiegelen",
+    "wiskunde.meetkunde.figuren",
     "snelrekenen.tafels", "snelrekenen.plusmin", "snelrekenen.gemengd", "snelrekenen.paraat",
 }
 

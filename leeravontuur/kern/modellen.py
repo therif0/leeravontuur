@@ -653,6 +653,15 @@ class Rasterveld:
     gekleurd: set = field(default_factory=set)
 
 
+@dataclass
+class Grondplan:
+    """Een grondplan (0.51): per vakje hoeveel blokjes er op elkaar staan (rij per rij, 0 = leeg)."""
+    getallen: list
+
+    def blokjes(self):
+        return sum(sum(rij) for rij in self.getallen)
+
+
 def raster_tekst(vakjes):
     """De vakjes {(rij, kolom)} als antwoord: "0,3 1,3 1,4" (gesorteerd)."""
     return " ".join(f"{r},{k}" for r, k in sorted(vakjes))

@@ -11,8 +11,8 @@ from decimal import Decimal
 from fractions import Fraction
 
 from ..kern.getal import fmt
-from ..kern.modellen import (Breukbalk, Breukbalken, Figuur, Getallenlijn, Groepjes, Hoek, Honderdveld, Kaart,
-                             Meetschaal, Procentstrook, Rasterveld, Wijzerklok)
+from ..kern.modellen import (Breukbalk, Breukbalken, Figuur, Getallenlijn, Grondplan, Groepjes, Hoek, Honderdveld,
+                             Kaart, Meetschaal, Procentstrook, Rasterveld, Wijzerklok)
 from . import thema
 
 HOOGTE = 4
@@ -187,7 +187,24 @@ def teken_model(s, y, model, x0=8, uitslag=None, tekst="", breedte=None, goed_bi
         return teken_meetschaal(s, y, model, x0)
     if isinstance(model, Rasterveld):
         return teken_raster(s, y, model, x0)
+    if isinstance(model, Grondplan):
+        return teken_grondplan(s, y, model, x0)
     return 0, 0
+
+
+def teken_grondplan(s, y, plan, x0=8):
+    """Het grondplan als tabel: in elk vakje het aantal blokjes (een leeg vakje blijft leeg)."""
+    n = len(plan.getallen[0])
+    lijn = lambda l, m, r: l + m.join(["───"] * n) + r  # noqa: E731
+    s.put(y, x0 + 2, lijn("┌", "┬", "┐"), "dim")
+    for i, rij in enumerate(plan.getallen):
+        s.put(y + 1 + 2 * i, x0 + 2, "│", "dim")
+        for k, g in enumerate(rij):
+            s.put(y + 1 + 2 * i, x0 + 3 + 4 * k, f" {g} " if g else "   ", "bold")
+            s.put(y + 1 + 2 * i, x0 + 6 + 4 * k, "│", "dim")
+        s.put(y + 2 + 2 * i, x0 + 2, lijn("├", "┼", "┤") if i < len(plan.getallen) - 1 else lijn("└", "┴", "┘"),
+              "dim")
+    return 2 * len(plan.getallen) + 1, 3 + 4 * n
 
 
 # ---- het rasterveld (B5) ---------------------------------------------------------------------------------------

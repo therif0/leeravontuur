@@ -41,14 +41,15 @@ def zoals_vroeger(test, sleutel, bewaard):
 
 def zonder_nieuwe_soorten():
     """De onderwerpen zoals vóór 0.48 (zonder de vragen van rekenen met inzicht en schatten zonder verhaal, en zonder
-    de nieuwe soorten van breuken en procenten van 0.49 en van de klok, tijd en geld van 0.50): voor de
+    de nieuwe soorten van breuken en procenten van 0.49, van de klok, tijd en geld van 0.50 en het assenstelsel in
+    het 5de en 6de leerjaar van 0.51): voor de
     tests die met een vast zaad precies de vragen van vroeger verwachten."""
     from contextlib import ExitStack
     from leeravontuur.kern.wiskunde import hoofdrekenen as H, vraagstukken as VS
     stapel = ExitStack()
     from leeravontuur.kern.wiskunde import cijferen as C, inzicht as I
     from leeravontuur.kern.wiskunde import breuken as B, getallen as G, procenten as P
-    from leeravontuur.kern.wiskunde import grootheden as TG, klok as KL
+    from leeravontuur.kern.wiskunde import grootheden as TG, klok as KL, meetkunde as MK
     nieuw = set(I.SPLITS_SOORTEN)
     nieuw_50 = {"dagdeel", "anker", "weekdag", "kalender", "eeuw", "stukken", "winst"}
     nieuw_49 = {*B.HERKEN_NIEUW, "nat_deel"}
@@ -63,7 +64,10 @@ def zonder_nieuwe_soorten():
                    # 0.50: de klok (en in het 3de leerjaar weer per 5 minuten), tijd en geld
                    *((o, lambda p: {"soorten": [s for s in p["soorten"] if s not in nieuw_50],
                                     **({"stap": 5} if p.get("stap") == 1 and p.get("max_duur") == 60 else {})})
-                     for o in (KL.KLOK, TG.TIJD, TG.GELD))):
+                     for o in (KL.KLOK, TG.TIJD, TG.GELD)),
+                   # 0.51: het assenstelsel al vanaf het 5de leerjaar (vroeger alleen in het 1ste middelbaar)
+                   (MK.COORDINATEN, lambda p: {"soorten": [s for s in p["soorten"]
+                                                           if p["assen"] == 5 or not s.startswith("assen")]})):
         stapel.enter_context(mock.patch.object(o, "parameters", lambda j, uit=uit, orig=o.parameters:
                                                None if orig(j) is None else {**orig(j), **uit(orig(j))}))
     return stapel
