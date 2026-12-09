@@ -13,6 +13,8 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   Claude maakt geen tags of releases (403) en verwijdert geen branches.
 - **Na elke versie:** dit bestand bijwerken (vinkje, ▶ naar de volgende, afwijkingen) in dezelfde branch, en de
   vader een kort bericht: wat er nieuw is, de testoutput (laatste regels), de PR-link.
+- **Fouten onderweg (de vader, 9/12):** blokkeert ze (crash, verkeerd nakijken, onbruikbaar scherm): meteen
+  oplossen in de lopende branch; anders meteen een GitHub-issue, kort en makkelijk op te lossen beschreven.
 - **Wacht op de vader:** niets (alles gekozen op 8/12). Hij voegt de PR's samen als de CI groen is.
 - **Bewijs per versie:** `python3 -m unittest discover -s tests` (alles groen); de lange aapjestest
   `LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=20 LEERAVONTUUR_AAP_RONDES=3 python3 -m unittest discover -s tests -p test_stabiliteit.py`;
@@ -80,7 +82,7 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   Procent van een getal + `geheel`; Korting: stijging/daling in L6; Omzetten: paraat in Snelrekenen (60 s, 20
   sommen); Getallenlijn: breuk/%/komma door elkaar (vergelijk, orden). (2) breuken gestapeld (vraag, antwoord in
   twee vakjes, uitleg waar het past). (3) B4 invultabel + Vraagstukken › Verhoudingen (nieuw kern-id).
-  **Nu:** (1).
+  **Nu:** (1) en (2) af (commits), (3) invultabel + Verhoudingen.
 - [ ] **W5 · 0.50.0 · `w5-meten`:** C5 (met B6 verticale schaal: Aflezen) + C6.
 - [ ] **W6 · 0.51.0 · `w6-meetkunde-data`:** B5 Rasterveld + B6 weergaven; C7 + C8 (het domein Data, kans en
   logica); C9 de nieuwe vraagstukstructuren.

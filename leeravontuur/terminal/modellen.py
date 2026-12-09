@@ -135,7 +135,7 @@ def lijn_marges(model):
     streepje, de eenheid en ▶ rechts)."""
     half = max(len(fmt(w)) for w in _labelbaar(model)) // 2 + 1
     links = max(2, half, max((len(t) // 2 for t in model.markeringen.values()), default=0), 3)
-    rechts = max(3 + (len(model.eenheid) + 1 if model.eenheid else 0), half)
+    rechts = max(4 + (len(model.eenheid) + 1 if model.eenheid else 0), half)  # de lijn loopt 2 verder, dan ▶
     return links, rechts
 
 

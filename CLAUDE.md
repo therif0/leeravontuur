@@ -85,9 +85,10 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
   **Hervatten** en de regel **Nu**) en daar verdergaan.
 - **Zuinig met tokens:** korte plannen en verslagen, testoutput alleen de laatste regels. CLAUDE.md blijft kort;
   details horen in `docs/architectuur.md`.
-- **Buiten de opdracht:** een fout of iets vreemds melden en voorstellen, de opdracht niet zelf uitbreiden. Een kleine
-  fout die het kind zou merken: na akkoord meteen in dezelfde branch oplossen. Wat niet meteen moet, wordt een
-  GitHub-issue (via `gh api repos/…/issues`).
+- **Buiten de opdracht:** de opdracht niet zelf uitbreiden. Een fout die **blokkeert** (een crash, verkeerd
+  nakijken, een onbruikbaar scherm): meteen oplossen in de lopende branch en melden. Een fout die **niet blokkeert**:
+  meteen een GitHub-issue (via `gh api repos/…/issues`), kort beschreven zodat ze makkelijk op te lossen is (de
+  vader, 9/12).
 - De vader test op een kopie van de gegevens (`LEERAVONTUUR_DATA`), met een testlijst.
 - **Taal:** het programma en de documenten in de repo zijn in het Vlaams-Nederlands. Claude antwoordt de vader altijd
   in het Engels, ook als hij Nederlands schrijft.

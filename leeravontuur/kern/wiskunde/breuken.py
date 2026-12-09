@@ -112,6 +112,7 @@ DELING_ZINNEN = ["{a} pizza's worden eerlijk verdeeld onder {b} kinderen. Hoevee
 
 
 class _Breuken(Onderwerp):
+    gestapeld = True
     vast = ("soort",)
 
     def spiekbrief(self):

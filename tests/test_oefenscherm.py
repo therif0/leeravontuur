@@ -835,3 +835,53 @@ class TestMaatjeBallon(unittest.TestCase):
         self.assertEqual(self.ballon(I.MAATJE_H, "Niet erg, volgende lukt!"), [])  # 2 regels, plaats voor 1
         self.assertEqual(self.ballon(I.MAATJE_H, "Goed zo!"), ["Goed zo!"])
         self.assertEqual(self.ballon(22, "Niet erg, volgende lukt!"), ["Niet erg,", "volgende lukt!"])
+
+
+class TestGestapeld(unittest.TestCase):
+    """0.49: breuken zoals op papier (terminal/breuk.py, werk/wiskunde/breuken.md)."""
+
+    def test_stapel(self):
+        from leeravontuur.terminal import breuk as BR
+        self.assertEqual(BR.stapel("7 × 8 ="), ["7 × 8 ="])
+        boven, midden, onder = BR.stapel("1/3 + 11/12 =")
+        self.assertEqual(midden, "─── + ──── =")
+        self.assertEqual((boven, onder), (" 1     11", " 3     12"))
+        self.assertEqual(BR.stapel("2/3 = ?/12")[0], " 2     ?")
+        self.assertEqual(BR.stapel("0,5 en 3,4"), ["0,5 en 3,4"])  # geen breuk
+        for tekst in ("Maak eerst gelijknamig (noemer 9): 1/3 = 3/9.", "125/1000 = 1/8"):
+            self.assertTrue(all(len(r) <= len(tekst) for r in BR.stapel(tekst)))
+
+    def test_ontleed_en_pijltjes(self):
+        import curses
+        from leeravontuur.terminal import breuk as BR
+        self.assertEqual(BR.ontleed("1 3/4"), ("1", "3", "4"))
+        self.assertEqual(BR.ontleed("3/"), ("", "3", ""))
+        self.assertEqual(BR.ontleed("2 "), ("2", "", None))
+        self.assertEqual(BR.ontleed("-5/9"), ("", "-5", "9"))
+        self.assertEqual(BR.breuk_toets("3", curses.KEY_DOWN), "3/")
+        self.assertEqual(BR.breuk_toets("", curses.KEY_DOWN), "")
+        self.assertEqual(BR.breuk_toets("3/", curses.KEY_UP), "3")
+        self.assertIsNone(BR.breuk_toets("3", ord("4")))
+
+
+class TestGestapeldScherm(Basis):
+    def test_vraag_en_antwoord_gestapeld(self):
+        """Een breuk staat gestapeld in de vraag; het antwoord in twee vakjes (↓ = naar de noemer); bewaard als 5/4."""
+        from leeravontuur.kern.wiskunde import breuken as B
+        v = B.OPTELLEN.maak("5", rng=random.Random(3), data={"soort": "ongelijknamig"})
+        self.assertTrue(v.gestapeld)
+        x, y = v.data["x"], v.data["y"]
+        juist = f"{v.antwoord.numerator}/{v.antwoord.denominator}"
+        t, n = juist.split("/")
+        o = ONDERWERPEN[B.OPTELLEN.id]
+        with mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, jaar: [(o, v)]):
+            scherm, app = self.speel([*naar(o, "Enter"), *t, curses.KEY_DOWN, *n, OK, OK])
+        beeld = vraagbeeld(scherm, "┤ Vraag 1 van 1 ├")
+        rijen = beeld.splitlines()
+        streep = next(i for i, r in enumerate(rijen) if r.startswith("│") and "───" in r and "=" in r)
+        self.assertIn(x.split("/")[1], rijen[streep + 1])  # de noemer onder de streep
+        self.assertNotIn(x, beeld.split("╭─┤ Tip")[0])  # niet op één regel in het vak Vraag
+        self.assertIn("Typ de teller, dan / (of ↓)", beeld)
+        rij = app.opslag.antwoorden(app.kind.id)[0]
+        self.assertEqual(rij["gegeven"], juist)
+        self.assertTrue(rij["juist"])

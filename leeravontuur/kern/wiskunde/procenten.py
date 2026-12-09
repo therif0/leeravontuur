@@ -82,6 +82,7 @@ def deel_uitleg(p, totaal):
 
 
 class _Procenten(Onderwerp):
+    gestapeld = True
     vast = ("soort",)
 
     def spiekbrief(self):

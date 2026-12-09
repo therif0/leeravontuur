@@ -55,6 +55,7 @@ class Vraag:
     verwacht_tekst: str = ""  # zo tonen we het juiste antwoord, als het anders is dan het getal (bv. "64 rest 4")
     model_na: object = None   # een model dat pas na het nakijken getoond wordt (uitleg die het antwoord verklapt)
     nadruk: tuple = ()        # plaatsen (indexen in tekst) van tekens die opvallen, bv. welke 2 bedoeld is (#75)
+    gestapeld: bool = False   # breuken zoals op papier (teller boven de streep): Onderwerp.gestapeld, gezet in maak()
 
     @property
     def verwacht(self):
@@ -71,6 +72,8 @@ class Vraag:
 
 class Onderwerp:
     """Basis: een subklasse vult id, naam, omschrijving en maak_met() in (en liefst uitleg en diagnose)."""
+
+    gestapeld = False   # True: breuken in de vraag, het antwoord en de uitleg zoals op papier (Breuken, Procenten)
 
     id = ""
     naam = ""
@@ -198,6 +201,7 @@ class Onderwerp:
         for poging in range(400):
             v = self.maak_met(p, rng, data or (self.kies_onderwerp(gewichten, p, rng) if gewichten else None))
             v.leerjaar = leerjaar
+            v.gestapeld = self.gestapeld
             laatste = v
             if v.sleutel not in vermijd:
                 return v

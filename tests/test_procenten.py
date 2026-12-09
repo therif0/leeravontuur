@@ -55,7 +55,7 @@ class TestGeneratoren(unittest.TestCase):
         elif o is P.PROCENT_VAN:
             deel = D(d["totaal"]) * d["pct"] / 100
             self.assertEqual(deel, deel.to_integral_value())  # mooie getallen
-            self.assertEqual(v.antwoord, d["pct"] if s == "welk_procent" else deel)
+            self.assertEqual(v.antwoord, d["pct"] if s == "welk_procent" else d["totaal"] if s == "geheel" else deel)
         elif o is P.KORTING:
             if s == "korting":
                 self.assertEqual(v.antwoord, D(d["prijs"]) * (100 - d["pct"]) / 100)
