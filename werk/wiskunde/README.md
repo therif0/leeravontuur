@@ -15,8 +15,8 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   vader een kort bericht: wat er nieuw is, de testoutput (laatste regels), de PR-link.
 - **Fouten onderweg (de vader, 9/12):** blokkeert ze (crash, verkeerd nakijken, onbruikbaar scherm): meteen
   oplossen in de lopende branch; anders meteen een GitHub-issue, kort en makkelijk op te lossen beschreven.
-- **Wacht op de vader:** de PR van W7 samenvoegen (als de CI groen is); de bevroren fase 0.53.x begint pas na zijn
-  "actie", met eerst een werkbestand.
+- **Wacht op de vader:** de antwoorden op de Taal-kaart (`werk/taal/README.md`); de PR's samenvoegen als de CI
+  groen is.
 - **Bewijs per versie:** `python3 -m unittest discover -s tests` (alles groen); de lange aapjestest
   `LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=20 LEERAVONTUUR_AAP_RONDES=3 python3 -m unittest discover -s tests -p test_stabiliteit.py`;
   `-p test_gemengd.py -k aapjes`; elk nieuw scherm echt bekeken in tmux 80×24 (`TERM=xterm-256color`, op een kopie
@@ -108,8 +108,22 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   rijen), vul de hoogte van voren in. (4) Vraagstukken: de structuur `dichtheid` (L6, m1). (5) De bronbestanden die
   af zijn naar `werk/afgewerkt/` (de vader vroeg het, 9/12); wat nog een open stuk heeft, blijft hier.
   **Af:** suite, aapjestests, tmux 80×24 en 120×40 (toetsen en muis, ook Hoeken in L3); PR geopend. Zie Afwijkingen.
-- [ ] ▶ **Bevroren · 0.53.x (1–10 feb):** alleen fouten; demo-gegevens (voorbeeldkinderen); volledige test; generale
-  repetitie.
+- [ ] ▶ **W8 · 0.53.0 · `w8-getallenrelaties`** (de vader, 10/12: de weken over gaan naar "de rest van Wiskunde"
+  en Taal; plan goedgekeurd). **Deelplan:** (1) **Getallenrelaties** (het werkblad "Structuur van 2500, 5000, 7500 en
+  10 000", Kompas 4): bij Plaatswaarde de soorten `relatie` ("7500 is _ keer 2500", het dubbel, de helft, een breuk
+  van, n H meer of minder, samen) en `spin` (één getal, omschrijvingen met een leeg vakje, in de invultabel); L3 tot
+  1 000, L4 tot 10 000, L5 tot 1 000 000, L6/m1 ook kommagetallen; denkfout meer/minder omgedraaid (de fout op het
+  blad), E/T/H/D verward, keer/plus verward. (2) Een getal in woorden **typen** op Moeilijk (B7). (3) De
+  **Foutenjager bij × en :** en de **negenproef** als tip. (4) **Grootteorde** (nagekeken lijst) en een **aantal
+  schatten** met een stippenveld dat verdwijnt. (5) De heuristiek als tip bij Vraagstukken ("Een tekening helpt
+  hier"). (6) Het aanzicht **van rechts** (Figuren).
+- [ ] **W9 · 0.54.0 · `w9-rasterveld-extra`** (#128; de vader koos 10/12 om het toch vóór de demo te doen): breuk ×
+  breuk op het rasterveld, zelf een staafdiagram maken, figuurpatronen, verschuiven bij Spiegelen, de kans-simulatie
+  als beeld zonder punten. Wat niet netjes in 80×24 past, valt af (melden).
+- [ ] **Taal (naast W8–W9):** eerst de kaart `werk/taal/README.md` (een documenten-PR); na de antwoorden van de vader
+  T1 · 0.55.0, T2 · 0.56.0 … tot 31/1; wat niet af is, gaat na de demo.
+- [ ] **Bevroren · 0.5x.y (1–10 feb):** alleen fouten; volledige test (elk onderwerp × niveau, tmux); generale
+  repetitie op de laptop van de vader. Geen demo-gegevens: de demo begint leeg (de vader, 10/12).
 
 ## Afwijkingen en kleine keuzes (bijhouden per versie)
 - **W1:** "Vergelijken en ordenen" (C1) kwam al in W1, om de bouwstenen te tonen, en werd na de regel "inpassen" van

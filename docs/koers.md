@@ -26,7 +26,7 @@ De datums van de zoon (examens vóór juni, dagtaak, schooljaarwissel op 1/9/202
 |---|---|---|
 | tot november 2026 | 🧒 | ✔ 0.23.2 het slot op Stoppen → ✔ 0.24.0 Gemengd oefenen → wiskunde bevroren (tot 7/12/2026) |
 | 7/11 → 8/12/2026 | 🧒 🌍 | ✔ Taal: zinsontleding (0.25), werkwoordspelling (0.26) · ✔ schermen 1.0 (0.27–0.40) · ✔ de audit (0.43) · ✔ het scherm Venster, de datum met kalender (0.44–0.45) |
-| **9/12/2026 → 10/2/2027** | 🌍 | **Wiskunde L3–L6 af** volgens de kaart [werk/wiskunde/README.md](../werk/wiskunde/README.md): 8 bouwstenen, 9 clusters, 0.46–0.51 · **1–10 februari bevroren**: testen, demo-gegevens, generale repetitie |
+| **9/12/2026 → 10/2/2027** | 🌍 | ✔ **Wiskunde L3–L6** volgens de kaart [werk/wiskunde/README.md](../werk/wiskunde/README.md) (0.46–0.52, af op 9/12) · de weken over (de vader, 10/12): **de rest van Wiskunde** (W8 getallenrelaties en kleine open stukken, W9 de extra's op het rasterveld) en **Taal starten** (eerst de kaart `werk/taal/README.md`, dan T1, T2 … tot 31/1) · **1–10 februari bevroren**: testen, generale repetitie (geen demo-gegevens) |
 | 15/2/2027 | 🌍 | **de demo** |
 | maart 2027 → | 🌍 | **Wiskunde L1–L2** (1ste graad; de 2de graad L3–L4 is er al): `L1` en `L2` in `kern/leerjaren.py`, elke leerlijn L1–L2 of "pas vanaf" |
 | daarna | 🌍 | **Taal L1–L6** (27 bestanden in `werk/taal/`, eerst een kaart zoals bij Wiskunde) → **Frans L5–L6** (`werk/frans/`) |

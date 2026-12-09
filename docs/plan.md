@@ -659,7 +659,10 @@ onderweg (wat hij op school nodig had, ging voor). Status: **✔** klaar (met ve
 
 ### Nieuwe volgorde (de vader, 8/12/2026)
 Tot de schooldemo van **maandag 15 februari 2027**: **Wiskunde L3–L6 af** volgens de kaart
-[werk/wiskunde/README.md](../werk/wiskunde/README.md) (0.46–0.51), daarna 1–10 februari bevroren (testen, demo).
+[werk/wiskunde/README.md](../werk/wiskunde/README.md) (0.46–0.52, af op 9/12), daarna 1–10 februari bevroren
+(testen, generale repetitie). **Bijgestuurd (de vader, 10/12):** de weken die over zijn, gaan naar de rest van
+Wiskunde (W8 · 0.53.0 getallenrelaties en de kleine open stukken; W9 · 0.54.0 de extra's op het rasterveld, #128) en
+naar Taal (eerst de kaart `werk/taal/README.md`, dan T1, T2 … tot 31/1; wat niet af is, na de demo).
 Na de demo, in deze volgorde: Wiskunde L1–L2 (vanaf maart) → Taal L1–L6 → Frans → de leerlingen (vaardigheidspunten,
 rapporten, niveau en wachtwoord per leerling) → servermodus → beveiliging voor scholen. De richting staat in
 [koers.md](koers.md). De tabel hieronder is de oude rij: examens, rekenpuzzels, dagtaak, de schooljaarwissel, coach,
