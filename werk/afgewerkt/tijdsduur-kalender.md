@@ -1,11 +1,12 @@
 # Tijdsduur, kalender en jaartallen
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.50.0 (W5), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Tijd, geld en snelheid › Tijd (bestaat) · **Leerjaren:** L1–L6 · **Op.stap:** Meten en
 metend rekenen › Tijdstip en tijdsduur (tijdsduur, tijdstip: kalender, begrippen) · **Minimumdoelen:** 4-2.3.x (uur,
 minuut, seconde; maanden, datums, schrikkeljaar; tijdsduur in dagen, maanden, jaren, uren en minuten), 6-2.3.x
 (trimester, semester, decennium, eeuw, millennium; jaartal in een eeuw; tijdsduur in u, min, s) · **Zie ook:**
-[rekentaal.md](rekentaal.md) (het sprongenschema, "ongeveer": een maand ≈ 30 dagen)
+[rekentaal.md](../wiskunde/rekentaal.md) (het sprongenschema, "ongeveer": een maand ≈ 30 dagen)
 
 ## Waarom
 ✔ `wiskunde.eenheden.tijd`: omrekenen, tijdsduur, eindtijd. Nog niet:

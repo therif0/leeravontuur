@@ -39,7 +39,7 @@ bouwen, op hun gewone plaats.
 ## Overzicht
 | Bestand | Status |
 |---|---|
-| [wiskunde/](wiskunde/README.md) | **in aanbouw (8/12, "actie"): de kaart** van alle wiskunde-hiaten L3–L6 tegen de schooldemo (15/2/2027): 8 bouwstenen, 9 clusters, de vragen per cluster; met de 42 bronbestanden, breuken.md en rekentaal.md |
+| [wiskunde/](wiskunde/README.md) | **in aanbouw (8/12, "actie"): de kaart** van alle wiskunde-hiaten L3–L6 tegen de schooldemo (15/2/2027): 8 bouwstenen, 9 clusters, de vragen per cluster; met de bronbestanden die nog een open stuk hebben (de andere staan in `afgewerkt/`) |
 | [taal/](taal/) | idee (4/12): 27 bestanden uit Op.stap; na Wiskunde L1–L2 krijgt Taal dezelfde kaart |
 | [frans/](frans/) | idee (4/12): 6 bestanden uit Op.stap; na Taal |
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
@@ -58,6 +58,7 @@ bouwen, op hun gewone plaats.
 | [vraagstukken-scherm.md](afgewerkt/vraagstukken-scherm.md) | 0.33.0–0.34.0: Vraagstukken in vakken (fase 5 van schermen 1.0) |
 | [werkwoord-scherm.md](afgewerkt/werkwoord-scherm.md) | 0.36.0: Werkwoordspelling in vakken (fase 6b van schermen 1.0) |
 | [oude-schermen-weg.md](afgewerkt/oude-schermen-weg.md) | 0.38.0–0.40.0: de oude schermen weg, één Oefenaar |
+| 30 bronbestanden van Wiskunde (bv. [hoeken.md](afgewerkt/hoeken.md)) | 0.46.0–0.52.0: gebouwd volgens de kaart [wiskunde/README.md](wiskunde/README.md); de 14 met een open stuk blijven in `wiskunde/` |
 | [staartdeling.md](afgewerkt/staartdeling.md) | 0.42.0–0.43.0: de staartdeling per niveau (#17): Normaal in de deling, Moeilijk op papier |
 | [consistentie.md](afgewerkt/consistentie.md) | 0.43.1–0.43.3: één codepad, één stijl (de audit, E1–E3) |
 | [schermgrootte.md](afgewerkt/schermgrootte.md) | 0.44.0–0.44.1: het scherm Venster bij het opstarten; de meldingen van Oplossen in het vak Klad (#102) |

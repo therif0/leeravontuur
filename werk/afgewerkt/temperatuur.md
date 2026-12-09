@@ -1,6 +1,7 @@
 # Temperatuur
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.50.0 (W5), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Meten (of Tijd, geld en snelheid) · **Leerjaren:** L3–L6 · **Op.stap:** Meten en metend
 rekenen › Temperatuur (vriespunt, smeltpunt, kookpunt; aflezen en noteren; temperatuurintervallen) ·
 **Minimumdoelen:** 4-2.3.x (0 °C, 100 °C; tot op 1 °C), 6-2.3.x (temperatuurintervallen) · **Zie ook:**

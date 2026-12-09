@@ -1,6 +1,7 @@
 # Vlakke figuren: driehoeken, vierhoeken, veelhoeken, cirkel
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.51.0 (W6), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Meetkunde (nieuw onderwerp) · **Leerjaren:** L1–L6 · **Op.stap:** Meetkunde › Vormleer
 (vlakke figuren, begrippen en notaties) · **Minimumdoelen:** 4-2.4.x (soorten driehoeken, vierhoeken, veelhoeken;
 eigenschappen), 6-2.4.x (definities, classificeren, tekenen vanuit eigenschappen; notaties)

@@ -1,6 +1,7 @@
 # Hoeken: soorten, meten en tekenen
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.51.0–0.52.0 (W6–W7), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Meetkunde › Hoeken (bestaat) · **Leerjaren:** L3–L6 · **Op.stap:** Meten en metend
 rekenen › Hoekgrootte (begripsvorming, begrippen, maateenheden, lezen en noteren, tekenen) · **Minimumdoelen:** 4-2.3.x
 (scherp, recht, stomp; vergelijken), 6-2.3.x (de graad; meten en tekenen tot op 1° met de geodriehoek)

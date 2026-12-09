@@ -917,10 +917,53 @@ class Groei(Structuur):
         b.kan(prijs, None, "Duurder: de nieuwe prijs is meer dan {P}.")
 
 
+# W7 (0.52): dichtheid. Hoeveel 1 cm³ van een stof weegt, in gram (nagekeken waarden, afgerond).
+STOFFEN = [("ijzer", "7.9"), ("aluminium", "2.7"), ("koper", "8.9"), ("goud", "19.3"), ("zilver", "10.5"),
+           ("glas", "2.5"), ("eikenhout", "0.7"), ("ijs", "0.9"), ("marmer", "2.7"), ("lood", "11.3")]
+
+
+class Dichtheid(Structuur):
+    """Dichtheid: 1 cm³ van een stof weegt zoveel gram; hoeveel weegt een blokje (massa), hoe groot is het (volume),
+    of eerst het volume van een balk en dan de massa (balk)."""
+    id, naam, soort = "dichtheid", "dichtheid (massa en volume)", "duur"
+
+    def bouw(self, b, variant, item):
+        stof, per = b.rng.choice(STOFFEN)
+        per = D(per)
+        b.ctx["stof"] = stof
+        if variant == "balk":
+            l, br, h = b.getal(2, 8), b.getal(2, 6), b.getal(1, 5)
+            b.geg("l", l, "de lengte van het blok", "cm")
+            b.geg("b", br, "de breedte van het blok", "cm")
+            b.geg("h", h, "de hoogte van het blok", "cm")
+            b.geg("d", per, "hoeveel 1 cm³ {stof} weegt", "g")
+            b.stap("×", ["l", "b", "h"], "V", "het volume van het blok",
+                   "Reken eerst uit hoeveel cm³ het blok is: lengte × breedte × hoogte.", "{l} × {b} × {h}.", "cm³")
+            b.stap("×", ["V", "d"], "m", "hoeveel het blok weegt",
+                   "Elke cm³ weegt {d}: vermenigvuldig.", "{V} cm³ van elk {d}: {V} × {d}.", "g")
+            b.kan(0, None, "Het blok weegt meer dan één cm³.")
+            return
+        v = b.getal(5, 60)
+        b.geg("d", per, "hoeveel 1 cm³ {stof} weegt", "g")
+        if variant == "massa":
+            b.geg("V", v, "hoe groot het blokje is", "cm³")
+            b.stap("×", ["V", "d"], "m", "hoeveel het blokje weegt",
+                   "1 cm³ weegt {d}, het blokje is {V} cm³: vermenigvuldig.", "{V} keer {d}: {V} × {d}.", "g")
+            b.kan(per, None, "Het blokje weegt meer dan 1 cm³.")
+        else:
+            b.geg("m", v * per, "hoeveel het blokje weegt", "g")
+            b.stap(":", ["m", "d"], "V", "hoe groot het blokje is",
+                   "Hoeveel keer past {d} in {m}? Deel.", "{m} : {d}.", "cm³")
+            if per > 1:
+                b.kan(0, v * per, "Het blokje is minder cm³ dan het gram weegt: 1 cm³ weegt meer dan 1 g.")
+            else:
+                b.kan(v * per, None, "Het blokje is meer cm³ dan het gram weegt: 1 cm³ weegt minder dan 1 g.")
+
+
 STRUCTUREN = {s.id: s for s in [Samen(), Verschil(), Groepen(), Rest(), SamenDelen(), Wisselgeld(), TweeSoorten(),
                                 PerKg(), Korting(), Sparen(), Recept(), BreukVan(), Omtrek(), Gemiddelde(),
                                 Snelheid(), Tegels(), Schaal(), Lint(), PerStuk(), Tijdsduur(), Ongelijk(), Mengsel(),
-                                Intrest(), Groei()]}
+                                Intrest(), Groei(), Dichtheid()]}
 
 # ---- foute paden ------------------------------------------------------------------------------------------
 

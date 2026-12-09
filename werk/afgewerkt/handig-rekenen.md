@@ -1,11 +1,12 @@
 # Handig rekenen: compenseren, schakelen, × en : met 10 en andere handige getallen
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.47.0–0.48.0 (W2–W3), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Hoofdrekenen (× en : met 10, 100, 1000; Verdubbelen en halveren; Slim × en : bestaan) ·
 **Leerjaren:** L1–L6 · **Op.stap:** Bewerkingen › Hoofdrekenen: handig rekenen (eigenschappen en relaties,
 analogieën met parate kennis) · **Minimumdoelen:** 4-2.2.x (van plaats wisselen, schakelen, compenseren, × en : 10,
 100, 1 000), 6-2.2.x (factoren ontbinden; × en : 0,1 · 0,01 · 0,001 · 0,2 · 0,5 · 2 · 5 · 25 · 50 · 10 000 · 4 · 8)
-· **Zie ook:** [rekentaal.md](rekentaal.md) (helft, dubbel, drievoud)
+· **Zie ook:** [rekentaal.md](../wiskunde/rekentaal.md) (helft, dubbel, drievoud)
 
 ## Waarom
 ◐ Het programma heeft × en : met 10/100/1 000 (vanaf L4, met 0,1 en 0,01 in m1), Verdubbelen en halveren, en Slim × en :

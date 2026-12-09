@@ -1,6 +1,7 @@
 # Procent van een getal, korting, btw en groeipercentage
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.49.0–0.51.0 (W4, W6), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Breuken en procenten (Procent van een getal, Korting en btw bestaan) · **Leerjaren:**
 L5–L6 · **Op.stap:** Bewerkingen › Breuk/procent van een getal; Getallenkennis › Breuk/procent als verhouding
 (groeipercentage); Meten › Geld (winst, verlies, korting) · **Minimumdoelen:** 6-2.2.x (procent van een getal),

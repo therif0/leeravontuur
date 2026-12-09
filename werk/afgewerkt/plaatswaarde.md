@@ -1,6 +1,7 @@
 # Plaatswaarde: splitsen, samenstellen en herstructureren
 
-**Status:** idee (3/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.46.0–0.47.0 (W1–W2), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Getallen › Plaatswaarde (bestaat) · **Leerjaren:** L1–L6 · **Op.stap:**
 Getallenkennis › Natuurlijke getallen › "(her)structureren" en "begrippen" (elk bereik), Positieve rationale getallen
 › decimaal getal · **Minimumdoelen:** 4-2.1.x, 6-2.1.1 (tot 10 miljard)

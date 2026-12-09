@@ -88,10 +88,8 @@ Wat voor hoek is dit? Bij een **tekening** of een **aantal graden**. Typ `scherp
 <!-- auto:leerlijn wiskunde.meetkunde.hoeken -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | — | bij een tekening, bij een aantal graden | idem | + de derde hoek van een driehoek | bij een aantal graden, de derde hoek van een driehoek, nevenhoeken |
-| **soorten hoeken** | — | scherp, recht, stomp | + gestrekt | + vol | idem |
-
-— = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+| **soorten vragen** | bij een tekening, vergelijk, samenstellen | + bij een aantal graden, ordenen | bij een tekening, bij een aantal graden, ordenen, samenstellen | + de derde hoek van een driehoek | bij een aantal graden, de derde hoek van een driehoek, nevenhoeken |
+| **soorten hoeken** | scherp, recht, stomp | idem | + gestrekt | + vol | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -100,6 +98,9 @@ Wat voor hoek is dit? Bij een **tekening** of een **aantal graden**. Typ `scherp
 - scherp en stomp verwisseld
 - de som van de hoeken in een driehoek is 180°
 - nevenhoeken zijn samen 180°
+- kleiner en groter dan een rechte hoek verwisseld
+- de hoeken in de omgekeerde volgorde gezet
+- bij hoeken samenstellen afgetrokken in plaats van opgeteld
 <!-- /auto -->
 
 ## Schatkaart (coördinaten)
@@ -125,7 +126,7 @@ Typ bv. `(3, -2)` of `3 -2`.
 <!-- auto:leerlijn wiskunde.meetkunde.coordinaten -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | — | aflezen, aanduiden | + assenstelsel: aflezen, assenstelsel: aanduiden | idem | idem |
+| **soorten vragen** | — | aflezen, aanduiden, route | + assenstelsel: aflezen, assenstelsel: aanduiden, assen_route | idem | idem |
 | **schatkaart: kolommen** | — | 6 | 8 | 10 | idem |
 | **schatkaart: rijen** | — | 6 | 8 | 10 | idem |
 | **assenstelsel van −n tot n** | — | nee (schatkaart) | −3 … 3 | −4 … 4 | −5 … 5 |
@@ -138,6 +139,8 @@ Typ bv. `(3, -2)` of `3 -2`.
 <!-- auto:denkfouten wiskunde.meetkunde.coordinaten -->
 - kolom en rij (x en y) omgewisseld
 - de rijen van boven geteld in plaats van van onder
+- bij een route de stappen naar rechts en omhoog verwisseld
+- bij een route de verkeerde richting gegaan (links in plaats van rechts …)
 <!-- /auto -->
 
 ## Schaal
@@ -196,11 +199,13 @@ HOEKEN
   scherp: kleiner dan 90°    recht = 90°    stomp: tussen 90° en 180°
   gestrekt = 180° (een rechte lijn)    vol = 360° (helemaal rond)
   De 3 hoeken van een driehoek zijn samen 180°. Nevenhoeken samen: 180°.
+  Hoeken samenstellen = de graden optellen: 2 rechte hoeken = 180°.
 
 COÖRDINATEN
   Schatkaart: eerst de letter (kolom), dan het getal (rij): C4.
   Rij 1 staat onderaan.
   Assenstelsel: eerst x (horizontaal), dan y (verticaal): (3, −2).
+  Een route: zet je vinger op de start en tel de vakjes (→ ← ↑ ↓).
 
 SCHAAL
   1 : 1000 = 1 cm op de kaart is 1000 cm (10 m) in het echt.

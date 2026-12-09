@@ -1,6 +1,7 @@
 # Breuk, procent en kommagetal: hetzelfde getal anders geschreven
 
-**Status:** idee (3/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in 0.49.0 (W4), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
+Hieronder het oorspronkelijke voorstel (idee, uit het leerplan Op.stap).
 **Vak › domein:** Wiskunde › Breuken en procenten (Breuk en kommagetal, Honderdveld, Procent breuk en kommagetal
 bestaan) · **Leerjaren:** L4–L6 · **Op.stap:** Getallenkennis › Positieve rationale getallen › Verbanden;
 breuk/procent als operator en deel van een geheel (N ≤ 100) · **Minimumdoelen:** 4-2.1.x, 6-2.1.x (procent = breuk
