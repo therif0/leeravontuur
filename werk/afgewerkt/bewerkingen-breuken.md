@@ -1,11 +1,11 @@
 # Bewerkingen met breuken: optellen, aftrekken, vermenigvuldigen, delen
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd tot en met 0.54.0 (W9), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
 **Vak › domein:** Wiskunde › Breuken en procenten (Optellen en aftrekken, Breuk van een getal bestaan) ·
 **Leerjaren:** L4–L6 · **Op.stap:** Bewerkingen › Bewerkingen met breuken en procenten (basisregels, schematische
 voorstellingen, breuk van een getal, bewerkingen met omzetten) · **Minimumdoelen:** 4-2.2.x (gelijknamig ±; breuk van
 een getal, noemer tot 20), 6-2.2.x (ongelijknamig ±; × en : breuken, noemer tot 100) · **Zie ook:**
-[breuken.md](breuken.md) (gestapelde breuken, denkfouten bij aftrekken)
+[breuken.md](../wiskunde/breuken.md) (gestapelde breuken, denkfouten bij aftrekken)
 
 ## Waarom
 ✔ Optellen en aftrekken (gelijknamig vanaf L4, ongelijknamig L5, gemengd L6) en Breuk van een getal (× natuurlijk

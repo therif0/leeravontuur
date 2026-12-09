@@ -42,7 +42,8 @@ def zoals_vroeger(test, sleutel, bewaard):
 def zonder_nieuwe_soorten():
     """De onderwerpen zoals vóór 0.48 (zonder de vragen van rekenen met inzicht en schatten zonder verhaal, en zonder
     de nieuwe soorten van breuken en procenten van 0.49, van de klok, tijd en geld van 0.50, het assenstelsel in
-    het 5de en 6de leerjaar van 0.51, de route van 0.52, de getallenrelaties en de foutenjager bij × en : van 0.53): voor de
+    het 5de en 6de leerjaar van 0.51, de route van 0.52, de getallenrelaties en de foutenjager bij × en : van 0.53,
+    de rasterveld-soorten van 0.54): voor de
     tests die met een vast zaad precies de vragen van vroeger verwachten."""
     from contextlib import ExitStack
     from leeravontuur.kern.wiskunde import hoofdrekenen as H, vraagstukken as VS
@@ -58,9 +59,10 @@ def zonder_nieuwe_soorten():
                    (C.AFTREKKEN, lambda p: {"foutenjager": 0}),
                    (H.SPLITSEN, lambda p: {"soorten": [s for s in p["soorten"] if s not in nieuw]}),
                    # 0.49: breuken en procenten
-                   (G.GETALLENLIJN, lambda p: {"door_elkaar": 0}),
-                   *((o, lambda p: {"soorten": [s for s in p["soorten"] if s not in nieuw_49]})
-                     for o in (B.HERKENNEN, B.BREUK_VAN, P.PROCENT_VAN)),
+                   (G.GETALLENLIJN, lambda p: {"door_elkaar": 0,  # 0.54: de figuurpatronen
+                                               "soorten": [s for s in p["soorten"] if s != "figuur"]}),
+                   *((o, lambda p: {"soorten": [s for s in p["soorten"] if s not in nieuw_49 | {"maal_raster"}]})
+                     for o in (B.HERKENNEN, B.BREUK_VAN, P.PROCENT_VAN)),  # 0.54: breuk × breuk op het rooster
                    # 0.50: de klok (en in het 3de leerjaar weer per 5 minuten), tijd en geld
                    *((o, lambda p: {"soorten": [s for s in p["soorten"] if s not in nieuw_50],
                                     **({"stap": 5} if p.get("stap") == 1 and p.get("max_duur") == 60 else {})})

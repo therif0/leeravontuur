@@ -113,6 +113,8 @@ class TestGeneratoren(unittest.TestCase):
     def test_negatief_pas_vanaf_5(self):
         rng = random.Random(2)
         def kleinste(v):
+            if v.data["soort"] == "figuur":  # een figuurpatroon (0.54): geen getallen
+                return 0
             if v.data["soort"] in G.TEL_SOORTEN:
                 return min([D(x) for x in v.data.get("rij", [])] + [D(v.data.get("a", 0)), D(v.data.get("g", 0)),
                                                                     v.antwoord])

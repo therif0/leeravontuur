@@ -2,6 +2,20 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.54.0 — Kleuren op het rooster: breuk × breuk, een staafdiagram, figuurpatronen en verschuiven
+- **Breuken › Breuk van een getal** (5de en 6de): breuk × breuk op het rooster. Links van de stippellijn is 3/4;
+  kleur daarvan 2/3 (de bovenste rijen). Na het nakijken: "6 van de 12 vakjes: 2/3 × 3/4 = 6/12 = 1/2". Wie hele
+  rijen kleurt (ook rechts van de lijn), krijgt uitleg.
+- **Data › Tabellen en grafieken** (4de tot 6de): zelf een staafdiagram maken. De getallen staan in de vraag, één
+  vakje is bv. 2 boeken; kleur elke staaf van onder naar boven. Het programma ziet het als je elk vakje als 1 telt of
+  van boven begint.
+- **Getallen › Getallenlijn** (vanaf het 4de): figuurpatronen. Figuur 1, 2 en 3 staan op het rooster (een toren, een
+  hoek, vanaf het 5de ook een trap en een vierkant); kleur figuur 4. De uitleg telt de vakjes: 1, 4, 9, 16.
+- **Meetkunde › Spiegelen** (vanaf het 4de): verschuiven. Schuif de figuur 5 vakjes naar rechts (of naar onder,
+  vanaf het 5de soms beide) en kleur waar ze terechtkomt.
+- **Data › Kans** (vanaf het 5de): een kans-experiment. De computer trok 20 keer een knikker uit een zak (en legde
+  ze terug); de uitkomsten staan als turven. Welke zak was het het waarschijnlijkst?
+
 ## 0.53.0 — Getallenrelaties, schatten zonder te tellen en de Foutenjager bij × en :
 - **Getallen › Plaatswaarde**: getallen uitdrukken in andere getallen, zoals op het werkblad "Structuur van 2 500,
   5 000, 7 500 en 10 000": "7 500 is … keer 2 500", "8 000 is het dubbel van …", "2 000 is … van 10 000" (een

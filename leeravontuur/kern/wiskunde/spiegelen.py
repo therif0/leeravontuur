@@ -28,6 +28,10 @@ SPIEKBRIEF = [
     ("  ■ ■ ┆ □ □        ■ □ ┆ □ ■", ""),
     ("  Links wordt rechts: de figuur draait om, ze schuift niet op.", ""),
     ("", ""),
+    ("VERSCHUIVEN", "accent"),
+    ("  De figuur schuift op: ze draait niet om. Elk vakje gaat even ver.", ""),
+    ("  3 naar rechts en 2 naar onder: tel per vakje 3 vakjes opzij en 2 omlaag.", ""),
+    ("", ""),
     ("SYMMETRIE", "accent"),
     ("  Een figuur is symmetrisch als je ze kan dichtvouwen op een as", ""),
     ("  en beide helften precies op elkaar passen.", ""),
@@ -62,17 +66,19 @@ def spiegel(vakjes, as_kolom=None, as_rij=None):
 def vorm(vakjes):
     """De vorm zonder plaats (om een verschuiving te herkennen)."""
     r0, k0 = min(r for r, _ in vakjes), min(k for _, k in vakjes)
-    return {(r - r0, k - k0) for r, k in vakjes}
+    return frozenset((r - r0, k - k0) for r, k in vakjes)  # frozenset: ook als element van een verzameling
 
 
 class Spiegelen(Onderwerp):
     id = "wiskunde.meetkunde.spiegelen"
     naam = "Spiegelen"
     spiek_kop = "SPIEGELEN"
-    omschrijving = "spiegelen over een as, symmetrie en draaien"
+    omschrijving = "spiegelen over een as, symmetrie, verschuiven en draaien"
     denkfouten = {"spiegel_geschoven": "de figuur verschoven in plaats van gespiegeld",
                   "spiegel_half": "maar een deel van de figuur gespiegeld",
-                  "draai_verkeerd": "naar de verkeerde kant gedraaid"}
+                  "draai_verkeerd": "naar de verkeerde kant gedraaid",
+                  "schuif_gespiegeld": "gespiegeld in plaats van verschoven",
+                  "schuif_afstand": "verschoven, maar niet zo ver als gevraagd"}
     vast = ("soort",)
 
     def onderwerp_van_sleutel(self, sleutel):
@@ -109,6 +115,36 @@ class Spiegelen(Onderwerp):
 
     def _spiegel_h(self, p, rng):
         return self._spiegel(p, rng, False)
+
+    def _verschuiven(self, p, rng):
+        """W9 (0.54): schuif de figuur zoveel vakjes naar rechts (of naar onder; vanaf het 5de soms beide). De
+        figuur blijft staan, het kind kleurt waar ze terechtkomt; de twee raken elkaar niet."""
+        n = rng.randint(p["min_vakjes"], p["max_vakjes"])
+        twee = p.get("schuif_twee") and rng.random() < 0.5
+        richting = "beide" if twee else rng.choice(["rechts", "onder"])
+        for _ in range(200):
+            vakjes = figuur(rng, RIJEN // 2 if richting != "rechts" else RIJEN,
+                            KOLOMMEN // 2 - 1 if richting != "onder" else KOLOMMEN, n)
+            hoog = max(r for r, _ in vakjes) - min(r for r, _ in vakjes) + 1
+            breed = max(k for _, k in vakjes) - min(k for _, k in vakjes) + 1
+            ruimte_k = KOLOMMEN - 1 - max(k for _, k in vakjes)
+            ruimte_r = RIJEN - 1 - max(r for r, _ in vakjes)
+            dk = rng.randint(breed, ruimte_k) if richting != "onder" and ruimte_k >= breed else 0
+            dr = rng.randint(hoog, ruimte_r) if richting != "rechts" and ruimte_r >= hoog else 0
+            if twee:  # schuin: de twee figuren raken elkaar niet, ook als één afstand kleiner is
+                dr = rng.randint(1, ruimte_r) if ruimte_r >= 1 else 0
+            if (richting == "rechts" and dk) or (richting == "onder" and dr) or (twee and dk and dr):
+                break
+        juist = {(r + dr, k + dk) for r, k in vakjes}
+        m = Rasterveld(RIJEN, KOLOMMEN, vakjes)
+        delen = ([f"{dk} {'vakje' if dk == 1 else 'vakjes'} naar rechts"] if dk else []) + \
+                ([f"{dr} {'vakje' if dr == 1 else 'vakjes'} naar onder"] if dr else [])
+        d = {"soort": "verschuiven", "onderwerp": "verschuiven", "vast": raster_tekst(vakjes), "dr": dr, "dk": dk,
+             "start": list(min(vakjes))}  # de cursor begint op de figuur (niet op het antwoord)
+        return Vraag(self.id, f"{self.id}:verschuiven:{raster_tekst(vakjes).replace(' ', '_')}:{dr}_{dk}",
+                     f"Schuif de figuur {' en '.join(delen)}: kleur waar ze terechtkomt.", raster_tekst(juist),
+                     data=d, invoer="raster", model=m,
+                     verwacht_tekst=f"de groene vakjes (rij,kolom: {raster_tekst(juist)})")
 
     def _symmetrisch(self, p, rng):
         as_kolom = KOLOMMEN // 2
@@ -166,6 +202,14 @@ class Spiegelen(Onderwerp):
                 return "spiegel_geschoven", ("Je schoof de figuur op. Bij spiegelen draait ze om: wat dicht bij de as "
                                              "is, blijft dicht bij de as.")
             return None
+        if s == "verschuiven":
+            vast, juist, kind = lees(d["vast"]), lees(v.antwoord), lees(gegeven)
+            gespiegeld = {vorm(spiegel(vast, as_kolom=0)), vorm(spiegel(vast, as_rij=0))}
+            if kind and vorm(kind) != vorm(vast) and vorm(kind) in gespiegeld:
+                return "schuif_gespiegeld", "Je spiegelde de figuur. Bij verschuiven blijft ze precies hetzelfde."
+            if kind and vorm(kind) == vorm(vast) and kind != juist:
+                return "schuif_afstand", "De figuur klopt, maar ze staat niet op de juiste plaats: tel de vakjes."
+            return None
         if s == "draaien" and "stap" in d and d["stap"] != 2 and gegeven == RICHTINGEN[(d["begin"] - d["stap"]) % 4]:
             return "draai_verkeerd", "Je draaide naar de andere kant. Met de klok mee = naar rechts."
         return None
@@ -174,6 +218,10 @@ class Spiegelen(Onderwerp):
         d, s = v.data, v.data["soort"]
         if s.startswith("spiegel"):
             return ["Groen = het spiegelbeeld: elk vakje even ver van de as, aan de andere kant."]
+        if s == "verschuiven":
+            stap = " en ".join(t for t in (f"{d['dk']} naar rechts" if d["dk"] else "",
+                                           f"{d['dr']} naar onder" if d["dr"] else "") if t)
+            return [f"Groen = de verschoven figuur: elk vakje gaat {stap}. De figuur draait niet om."]
         if s == "symmetrisch":
             if v.antwoord == "ja":
                 return ["Vouw je de figuur dicht op de stippellijn, dan passen beide helften precies op elkaar."]
@@ -192,6 +240,8 @@ class Spiegelen(Onderwerp):
         s = v.data["soort"]
         if s.startswith("spiegel"):
             return "Tel voor elk vakje hoe ver het van de as staat. Zet het spiegelbeeld even ver aan de andere kant."
+        if s == "verschuiven":
+            return "Kies één vakje van de figuur en tel de stappen. Teken de rest van de figuur daar precies na."
         if s == "symmetrisch":
             return "Vergelijk vakje per vakje: staat er aan de andere kant van de as, even ver, ook een vakje?"
         if s == "assen":
@@ -203,6 +253,8 @@ class Spiegelen(Onderwerp):
 
     def kop_op_spiekbrief(self, v):
         s = v.data.get("soort", "")
+        if s == "verschuiven":
+            return "VERSCHUIVEN"
         return "DRAAIEN" if s == "draaien" else "SYMMETRIE" if s in ("symmetrisch", "assen") else self.spiek_kop
 
 

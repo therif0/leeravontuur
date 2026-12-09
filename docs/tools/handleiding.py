@@ -37,6 +37,8 @@ PARAMETERS = {  # parameter → wat het betekent (vaardigheid.parameter gaat voo
     "zonder_verhaal": "deel vragen zonder verhaal",
     "grootte_jaar": "grootteorde: vragen tot het leerjaar",
     "stippen": "aantal schatten: stippen (van, tot)",
+    "figuren": "figuurpatronen",
+    "schuif_twee": "verschuiven: ook schuin (naar rechts én naar onder)",
     "tafels": "tafels",
     "max_factor": "tafel tot",
     "delen": "ook deeltafels",
@@ -112,6 +114,10 @@ PARAMETERS = {  # parameter → wat het betekent (vaardigheid.parameter gaat voo
 }
 
 SOORTEN = {  # de interne namen van soorten vragen → leesbaar
+    # 0.54
+    "maal_raster": "breuk × breuk op het rooster", "maken": "zelf een staafdiagram maken",
+    "figuur": "figuurpatroon (figuur 4 kleuren)", "verschuiven": "verschuiven", "experiment": "kans-simulatie (turven)",
+    "toren": "toren", "hoek": "hoek", "trap": "trap", "vierkant": "vierkant",
     # 0.53
     "relatie": "getallenrelatie (7 500 is … keer 2 500)", "spin": "de spin (één getal, 4 omschrijvingen)",
     "aanzicht_rechts": "aanzicht van rechts",

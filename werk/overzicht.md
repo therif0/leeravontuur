@@ -91,7 +91,7 @@ De Excel-bestanden en de PDF staan nu in de root van de repo. Ze zijn van Kathol
 | [getallenas-ordenen](afgewerkt/getallenas-ordenen.md) | Getallenas, vergelijken, ordenen en tellen met sprongen | L1–L6 | ◐ deels | gebouwd (afgewerkt) |
 | [afronden-schatten](afgewerkt/afronden-schatten.md) | Afronden, schatten en grootteorde | L3–L6 | ◐ deels | gebouwd (afgewerkt) |
 | [deelbaarheid](afgewerkt/deelbaarheid.md) | Deelbaarheid, delers, veelvouden, ggd en kgv | L2–L6 | ◐ deels | gebouwd (afgewerkt) |
-| [patronen](wiskunde/patronen.md) | Patronen en rijen: getallen en figuren | L1–L6 | ✘ nieuw | idee |
+| [patronen](afgewerkt/patronen.md) | Patronen en rijen: getallen en figuren | L1–L6 | ✘ nieuw | gebouwd (afgewerkt) |
 | [negatieve-getallen](afgewerkt/negatieve-getallen.md) | Negatieve getallen | L4–L6 | ✘ nieuw | gebouwd (afgewerkt) |
 | [kommagetallen](afgewerkt/kommagetallen.md) | Kommagetallen: tienden, honderdsten, duizendsten | L4–L6 | ✘ nieuw | gebouwd (afgewerkt) |
 | [breuken-begrip](afgewerkt/breuken-begrip.md) | Breuken: begrip, gelijkwaardig, vergelijken, vereenvoudigen | L2–L6 | ◐ deels | gebouwd (afgewerkt) |
@@ -108,7 +108,7 @@ De Excel-bestanden en de PDF staan nu in de root van de repo. Ze zijn van Kathol
 | [vermenigvuldigen-delen-uit-het-hoofd](afgewerkt/vermenigvuldigen-delen-uit-het-hoofd.md) | Vermenigvuldigen en delen uit het hoofd (splitsen, verdelen) | L3–L6 | ◐ deels | gebouwd (afgewerkt) |
 | [cijferen](afgewerkt/cijferen.md) | Cijferen: onder elkaar optellen, aftrekken, vermenigvuldigen, delen | L3–L6 | ◐ deels | gebouwd (afgewerkt) |
 | [schattend-rekenen](afgewerkt/schattend-rekenen.md) | Schattend rekenen, controleren en de rekenmachine | L3–L6 | ◐ deels | gebouwd (afgewerkt) |
-| [bewerkingen-breuken](wiskunde/bewerkingen-breuken.md) | Bewerkingen met breuken: optellen, aftrekken, vermenigvuldigen, delen | L4–L6 | ◐ deels | idee |
+| [bewerkingen-breuken](afgewerkt/bewerkingen-breuken.md) | Bewerkingen met breuken: optellen, aftrekken, vermenigvuldigen, delen | L4–L6 | ◐ deels | gebouwd (afgewerkt) |
 | [procent-van-een-getal](afgewerkt/procent-van-een-getal.md) | Procent van een getal, korting, btw en groeipercentage | L5–L6 | ◐ deels | gebouwd (afgewerkt) |
 
 ### Wiskunde › Meten en metend rekenen
@@ -131,16 +131,16 @@ De Excel-bestanden en de PDF staan nu in de root van de repo. Ze zijn van Kathol
 | [vlakke-figuren](afgewerkt/vlakke-figuren.md) | Vlakke figuren: driehoeken, vierhoeken, veelhoeken, cirkel | L1–L6 | ✘ nieuw | gebouwd (afgewerkt) |
 | [ruimtefiguren](afgewerkt/ruimtefiguren.md) | Ruimtefiguren, ontvouwingen en aanzichten | L1–L6 | ✘ nieuw | gebouwd (afgewerkt) |
 | [lijnen-evenwijdig-loodrecht](afgewerkt/lijnen-evenwijdig-loodrecht.md) | Lijnen: punt, rechte, lijnstuk; evenwijdig, loodrecht, snijdend | L3–L6 | ✘ nieuw | gebouwd (afgewerkt) |
-| [spiegelen-symmetrie](wiskunde/spiegelen-symmetrie.md) | Spiegelen, symmetrie, verschuiven, draaien, congruent en gelijkvormig | L1–L6 | ✘ nieuw | idee |
+| [spiegelen-symmetrie](afgewerkt/spiegelen-symmetrie.md) | Spiegelen, symmetrie, verschuiven, draaien, congruent en gelijkvormig | L1–L6 | ✘ nieuw | gebouwd (afgewerkt) |
 | [plaatsbepaling](afgewerkt/plaatsbepaling.md) | Plaatsbepaling: coördinaten, plattegrond, kijklijnen | L1–L6 | ◐ deels | gebouwd (afgewerkt) |
 | [logica-verzamelingen](afgewerkt/logica-verzamelingen.md) | Logica en verzamelingen: sorteren, Venndiagram, waar of niet waar | L1–L6 | ✘ nieuw | gebouwd (afgewerkt) |
 
 ### Wiskunde › Kansrekenen en statistiek
 | Bestand | Wat | Leerjaren | In het programma | Status |
 |---|---|---|---|---|
-| [tabellen-grafieken](wiskunde/tabellen-grafieken.md) | Tabellen, diagrammen en grafieken | L1–L6 | ✘ nieuw | idee |
+| [tabellen-grafieken](afgewerkt/tabellen-grafieken.md) | Tabellen, diagrammen en grafieken | L1–L6 | ✘ nieuw | gebouwd (afgewerkt) |
 | [gemiddelde-mediaan](afgewerkt/gemiddelde-mediaan.md) | Gemiddelde en mediaan | L5–L6 | ✘ nieuw | gebouwd (afgewerkt) |
-| [kans](wiskunde/kans.md) | Kans | L5–L6 | ✘ nieuw | idee |
+| [kans](afgewerkt/kans.md) | Kans | L5–L6 | ✘ nieuw | gebouwd (afgewerkt) |
 
 ### Wiskunde › Probleemoplossend denken
 | Bestand | Wat | Leerjaren | In het programma | Status |

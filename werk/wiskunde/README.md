@@ -118,10 +118,11 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   schatten** met een stippenveld dat verdwijnt. (5) De heuristiek als tip bij Vraagstukken ("Een tekening helpt
   hier"). (6) Het aanzicht **van rechts** (Figuren).
   **Af:** suite, aapjestests, tmux 80×24 en 120×40; PR geopend. Zie Afwijkingen.
-- [ ] ▶ **W9 · 0.54.0 · `w9-rasterveld-extra`** (#128; de vader koos 10/12 om het toch vóór de demo te doen): breuk ×
+- [x] **W9 · 0.54.0 · `w9-rasterveld-extra`** (#128; de vader koos 10/12 om het toch vóór de demo te doen): breuk ×
   breuk op het rasterveld, zelf een staafdiagram maken, figuurpatronen, verschuiven bij Spiegelen, de kans-simulatie
   als beeld zonder punten. Wat niet netjes in 80×24 past, valt af (melden).
-- [ ] **Taal (naast W8–W9):** eerst de kaart `werk/taal/README.md` (een documenten-PR); na de antwoorden van de vader
+  **Af:** alle vijf gebouwd (niets viel af); suite, aapjestests, tmux 80×24 en 120×40; PR geopend. Zie Afwijkingen.
+- [ ] ▶ **Taal (naast W8–W9):** eerst de kaart `werk/taal/README.md` (een documenten-PR); na de antwoorden van de vader
   T1 · 0.55.0, T2 · 0.56.0 … tot 31/1; wat niet af is, gaat na de demo.
 - [ ] **Bevroren · 0.5x.y (1–10 feb):** alleen fouten; volledige test (elk onderwerp × niveau, tmux); generale
   repetitie op de laptop van de vader. Geen demo-gegevens: de demo begint leeg (de vader, 10/12).
@@ -251,7 +252,7 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   (l × b × h, dan × d).
 - **W7, bronbestanden:** de 30 bestanden die helemaal gebouwd zijn, staan nu in `werk/afgewerkt/` (de vader, 9/12).
   Hier blijven de bestanden met een open stuk: tabellen-grafieken, kans, spiegelen-symmetrie, patronen en
-  bewerkingen-breuken (#128); getallen-lezen-schrijven, cijferen, afronden-schatten en vraagstukken (af in W8);
+  bewerkingen-breuken (#128, af in W9); getallen-lezen-schrijven, cijferen, afronden-schatten en vraagstukken (af in W8);
   tafels (de tafelkaart in het rapport, na de demo);
   getallen-tot-100 en optellen-aftrekken-tot-100 (L1–L2, na de demo); breuken.md (breuken leren zien, geparkeerd) en
   rekentaal.md (een idee, ruimer dan wat gebouwd is). De L1–L2-stukken van de afgewerkte bestanden komen na de demo.
@@ -277,6 +278,21 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
 - **W8, nakijken door de vader:** de grootteorde (`inhoud/vraagstukken/grootteorde.json`), de structuren van de
   getallenrelaties per leerjaar (`inhoud/leerlijnen/wiskunde.getallen.plaatswaarde.json`, `relaties`) en de teksten
   "Een tekening helpt hier" (`inhoud/vraagstukken/zinnen.json`, `tekening`).
+- **W9, kleine keuzes:** alles als soorten in bestaande onderwerpen (geen nieuw kern-id, geen menu-item, geen
+  migratie). Breuk × breuk (`maal_raster`, L5–L6, bij Breuk van een getal): het rooster heeft zoveel rijen als de
+  eerste noemer (≤ 6) en kolommen als de tweede (≤ 8); links van de stippellijn is de tweede breuk, het kind kleurt
+  de **bovenste** rijen (zo is er één juist antwoord); geen klad. Zelf een staafdiagram (`maken`, L4–L6, bij Tabellen
+  en grafieken): alleen de diagrammen met labels van 2 tekens (de dagen, de teams), 8 vakjes hoog, één vakje = één
+  streepje van de as; het rooster tekent dan 3 tekens per vakje met de labels eronder. Figuurpatronen (`figuur`, bij
+  de Getallenlijn naast de getallenpatronen, vanaf L4): figuur 1–3 op het rooster, figuur 4 kleuren rechts van de
+  stippellijn, onderaan tegen de lijn; L4 toren en hoek, L5+ ook trap en vierkant (nieuw bestand
+  `kern/wiskunde/figuurpatronen.py`, parameter `figuren`). Verschuiven (L4+, L5+ ook schuin): de twee figuren raken
+  elkaar nooit, de cursor begint op de figuur. Kans-experiment (`experiment`, L5+): 3 zakken van 5 knikkers, 20 keer
+  trekken met terugleggen, de turven boven de keuzes; alleen vragen waar de echte zak ook duidelijk de
+  waarschijnlijkste is (meer dan 3 keer zo waarschijnlijk). Een klein rooster (≤ 7 rijen) zet de melding bovenaan
+  naast het rooster, zodat ze niet afgeknipt wordt.
+- **W9, bronbestanden:** tabellen-grafieken, kans, spiegelen-symmetrie, patronen en bewerkingen-breuken zijn af en
+  staan nu in `werk/afgewerkt/`.
 
 ## Waarom
 De 42 werkbestanden (van 4/12, uit het leerplan Op.stap; de vader stak er veel werk in) vragen elk om oefeningen die
@@ -349,7 +365,7 @@ Afronden+.
 | L6 tot 10 miljard (11 cijfers)? | ja, met spaties per drie cijfers |
 | Aantal schatten met een beeld dat verdwijnt ([afronden-schatten](../afgewerkt/afronden-schatten.md)) | ja, een stippenveld dat na enkele seconden verdwijnt, antwoord met keuze |
 | Grootteorde: kennis van de wereld | een nagekeken lijst in `inhoud/` (Claude schrijft, de vader kijkt na) |
-| Patronen: waar in het menu? ([patronen](patronen.md)) | in Getallen |
+| Patronen: waar in het menu? ([patronen](../afgewerkt/patronen.md)) | in Getallen |
 | Figuurpatronen met kleur | alleen vormen (■ □ ▲ ●), nooit alleen kleur |
 
 ### C2 Rekenen met inzicht
@@ -388,7 +404,7 @@ groeipercentage in L6, procent als factor, breuk × breuk met het rasterveld (B5
 |---|---|
 | Eerst de keuzes van breuken.md? ([breuken-begrip](../afgewerkt/breuken-begrip.md)) | ja, gestapeld komt mee in deze versie |
 | Het geheel zoeken: nieuw onderwerp? | een soort in Herkennen, en in Procent van een getal |
-| Leerlijn naar Op.stap? ([bewerkingen-breuken](bewerkingen-breuken.md)) | ja (ongelijknamig L4, × L5, : L6) |
+| Leerlijn naar Op.stap? ([bewerkingen-breuken](../afgewerkt/bewerkingen-breuken.md)) | ja (ongelijknamig L4, × L5, : L6) |
 | Rooster en strook | eerst de strook (breukbalk); breuk × breuk op het rasterveld |
 | Paraat als snelrekenen? ([breuk-procent-kommagetal](../afgewerkt/breuk-procent-kommagetal.md)) | ja, 60 s en 20 sommen |
 | Ordenen door elkaar | in Vergelijken en ordenen (C1) |
@@ -434,7 +450,7 @@ van een kubus) · Schatkaart+ (assenstelsel vanaf L5, een route).
 | Schuine lijnen ([lijnen-evenwijdig-loodrecht](../afgewerkt/lijnen-evenwijdig-loodrecht.md)) | alleen horizontaal, verticaal, 45° |
 | Lijnen: eigen onderwerp? | samen met figuren: Lijnen en figuren |
 | De geodriehoek ([hoeken](../afgewerkt/hoeken.md)) | **anders:** niet (niet op de computer); hoeken vergelijken, ordenen en samenstellen wel |
-| Rooster voor spiegelen ([spiegelen-symmetrie](spiegelen-symmetrie.md)) | **anders:** het rasterveld (B5, op het honderdveld), niet `rooster.py` |
+| Rooster voor spiegelen ([spiegelen-symmetrie](../afgewerkt/spiegelen-symmetrie.md)) | **anders:** het rasterveld (B5, op het honderdveld), niet `rooster.py` |
 | Draaien | alleen herkennen, niet tekenen |
 | 3D tonen ([ruimtefiguren](../afgewerkt/ruimtefiguren.md)) | grondplannen met getallen en aanzichten op het rooster |
 | Ontvouwingen | rasters van vierkantjes (kubus, balk) |
@@ -446,10 +462,10 @@ Komt: nieuw **Tabellen en grafieken** (aflezen; een staafdiagram maken met B5) �
 nieuw **Kans** · nieuw **Sorteren en logica** (Venn als beeld, antwoord met keuze).
 | Vraag (bron) | Aanbeveling |
 |---|---|
-| Een nieuw domein? ([tabellen-grafieken](tabellen-grafieken.md)) | ja: **Data, kans en logica** (10de domein) |
+| Een nieuw domein? ([tabellen-grafieken](../afgewerkt/tabellen-grafieken.md)) | ja: **Data, kans en logica** (10de domein) |
 | De gegevens | de machine maakt de getallen, een nagekeken lijst de onderwerpen (vervoer, weer, sport) |
 | Eerlijk verdelen met blokjes ([gemiddelde-mediaan](../afgewerkt/gemiddelde-mediaan.md)) | als tip (een beeld), de oefening is het getal |
-| Een gesimuleerd experiment ([kans](kans.md)) | ja, als beeld zonder punten |
+| Een gesimuleerd experiment ([kans](../afgewerkt/kans.md)) | ja, als beeld zonder punten |
 | Logica: Meetkunde of Getallen? ([logica-verzamelingen](../afgewerkt/logica-verzamelingen.md)) | **anders:** in Data, kans en logica (sorteren = gegevens ordenen) |
 
 ### C9 Vraagstukken+

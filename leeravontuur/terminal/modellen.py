@@ -251,9 +251,15 @@ def teken_grondplan(s, y, plan, x0=8):
 
 # ---- het rasterveld (B5) ---------------------------------------------------------------------------------------
 
+def _breed(m):
+    """Labels van 2 tekens onder de kolommen (een staafdiagram): dan 3 tekens per vakje."""
+    return any(len(label) > 1 for label in m.onder)
+
+
 def raster_x(m, k, x0):
-    """De x van kolom k: 2 tekens per vakje, de as neemt zelf 2 tekens."""
-    return x0 + 2 * k + (2 if m.as_kolom is not None and k >= m.as_kolom else 0)
+    """De x van kolom k: 2 tekens per vakje (3 bij een staafdiagram, zodat het label eronder past), de as neemt zelf
+    2 tekens."""
+    return x0 + (3 if _breed(m) else 2) * k + (2 if m.as_kolom is not None and k >= m.as_kolom else 0)
 
 
 def raster_y(m, r, y):
@@ -264,7 +270,7 @@ def teken_raster(s, y, m, x0=8, cursor=None, actie=None, juist=None):
     """Het rasterveld: ■ = gekleurd (de gegeven figuur in accent2, wat het kind kleurde in accent), □ = wit, de as
     als stippellijn. cursor = (rij, kolom); actie(vakje) = klikactie; juist = na het nakijken de juiste vakjes (een
     goed gekleurd vakje ✔ groen, een fout gekleurd rood, een vergeten vakje groen □). Geeft (hoogte, breedte)."""
-    breed = 2 * m.kolommen - 1 + (2 if m.as_kolom is not None else 0)
+    breed = (3 if _breed(m) else 2) * m.kolommen - (2 if _breed(m) else 1) + (2 if m.as_kolom is not None else 0)
     hoog = m.rijen + (1 if m.as_rij is not None else 0)
     if m.as_kolom is not None:
         for yy in range(y, y + hoog):
@@ -289,7 +295,9 @@ def teken_raster(s, y, m, x0=8, cursor=None, actie=None, juist=None):
             s.put(yy, xx, teken, rol)
             if actie is not None and vak not in m.vast:
                 s.zones.voeg(yy, xx, 1, 2, actie(vak))
-    return hoog, breed
+    for k, label in enumerate(m.onder):  # een staafdiagram (0.54): het label onder elke kolom
+        s.put(y + hoog, raster_x(m, k, x0), label[:2], "bold")
+    return hoog + (1 if m.onder else 0), breed
 
 
 # ---- meten: de verticale schaal (B6) ---------------------------------------------------------------------------

@@ -157,7 +157,7 @@ breuk : breuk.
 <!-- auto:leerlijn wiskunde.breuken.van -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | — | breuk van een getal | + breuk × getal, breuk × breuk | + breuk : getal, breuk : breuk, nat_deel | breuk × breuk, breuk : getal, breuk : breuk, nat_deel |
+| **soorten vragen** | — | breuk van een getal | + breuk × getal, breuk × breuk, breuk × breuk op het rooster | + breuk : getal, breuk : breuk, nat_deel | breuk × breuk, breuk : getal, breuk : breuk, nat_deel |
 | **noemers tot** | — | 10 | idem | 12 | idem |
 | **alleen stambreuken (1/n)** | — | ja | nee | idem | idem |
 | **getallen tot** | — | 50 | 100 | 200 | idem |
@@ -172,6 +172,8 @@ breuk : breuk.
 - door de teller gedeeld en met de noemer vermenigvuldigd
 - bij een breuk × getal ook de noemer vermenigvuldigd
 - bij delen door een breuk niet met het omgekeerde vermenigvuldigd
+- breuk × breuk op het rooster: hele rijen gekleurd (ook rechts van de lijn)
+- breuk × breuk op het rooster: het andere deel van de rijen gekleurd
 <!-- /auto -->
 
 ## Breuk en kommagetal

@@ -647,7 +647,7 @@ class Meetschaal:
 class Rasterveld:
     """Een rooster van vakjes om te kleuren (bouwsteen B5, 0.51), zoals het honderdveld: `vast` = de gegeven figuur
     (niet aan te klikken), `gekleurd` = wat het kind kleurt. Een spiegelas staat tussen twee kolommen (`as_kolom` =
-    de eerste kolom rechts van de as) of tussen twee rijen (`as_rij`). Met invoer "raster" kleurt het kind; het
+    de eerste kolom rechts van de as) of tussen twee rijen (`as_rij`); `onder` = een label onder elke kolom. Met invoer "raster" kleurt het kind; het
     antwoord is raster_tekst() van de juiste vakjes. Zonder die invoer is het alleen een beeld."""
     rijen: int
     kolommen: int
@@ -655,6 +655,7 @@ class Rasterveld:
     as_kolom: object = None
     as_rij: object = None
     gekleurd: set = field(default_factory=set)
+    onder: list = field(default_factory=list)  # een label (2 tekens) onder elke kolom: een staafdiagram (0.54)
 
 
 @dataclass

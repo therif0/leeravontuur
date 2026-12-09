@@ -91,6 +91,9 @@ class TestGeneratoren(unittest.TestCase):
         elif o is B.BREUK_VAN:
             if s == "van":
                 self.assertEqual(v.antwoord, F(d["t"], d["n"]) * d["g"])
+            elif s == "maal_raster":  # breuk × breuk op het rooster (0.54): het product in vakjes
+                x, y = F(d["x"]), F(d["y"])
+                self.assertEqual(F(len(v.antwoord.split()), x.denominator * y.denominator), x * y)
             else:
                 x, y = F(d["x"]), F(d["y"])
                 self.assertEqual(v.antwoord, x * y if s.startswith("maal") else x / y)
@@ -102,7 +105,7 @@ class TestGeneratoren(unittest.TestCase):
         self.assertTrue(B.HERKENNEN.aangeboden("3"))
         rng = random.Random(2)
         soorten = {B.BREUK_VAN.maak("5", rng=rng).data["soort"] for _ in range(100)}
-        self.assertEqual(soorten, {"van", "maal_nat", "maal_breuk"})
+        self.assertEqual(soorten, {"van", "maal_nat", "maal_breuk", "maal_raster"})
 
 
 class TestDiagnose(unittest.TestCase):

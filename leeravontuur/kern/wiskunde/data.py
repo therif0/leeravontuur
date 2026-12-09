@@ -8,7 +8,7 @@
 from decimal import Decimal
 from fractions import Fraction
 
-from ..modellen import Diagram, Tabel, meerkeuze
+from ..modellen import Diagram, Rasterveld, Tabel, meerkeuze, raster_tekst
 from ..onderwerp import Onderwerp, Vraag
 
 D = Decimal
@@ -37,6 +37,7 @@ LIJNEN = [
     ("Bezoekers van het zwembad", DAGEN, "bezoekers", "Hoeveel bezoekers kwamen er op {a}?",
      "Op welke dag kwamen de meeste bezoekers?", "Hoeveel bezoekers meer kwamen er op {a} dan op {b}?"),
 ]
+MAKEN_RIJEN = 8  # zelf een staafdiagram (0.54): hoogstens 8 vakjes hoog, past in het vak Vraag bij 80 × 24
 KLASSEN = ["5A", "5B", "5C"]
 SPORTEN = ["lopen", "springen", "werpen"]
 VOLUIT = {"ma": "maandag", "di": "dinsdag", "wo": "woensdag", "do": "donderdag", "vr": "vrijdag"}
@@ -85,7 +86,9 @@ class Grafieken(Onderwerp):
     omschrijving = "staafdiagram, lijndiagram en tabel aflezen; de mediaan"
     denkfouten = {"data_buur": "de waarde van de staaf of het punt ernaast afgelezen",
                   "data_streepje": "een streepje op de as verkeerd geteld",
-                  "mediaan_niet_geordend": "het middelste getal genomen zonder eerst te ordenen"}
+                  "mediaan_niet_geordend": "het middelste getal genomen zonder eerst te ordenen",
+                  "maken_stap": "zelf een staafdiagram: elk vakje als 1 geteld (niet als één streepje van de as)",
+                  "maken_boven": "zelf een staafdiagram: de staven van boven naar onder gekleurd"}
     vast = ("soort",)
 
     def onderwerp_van_sleutel(self, sleutel):
@@ -144,6 +147,32 @@ class Grafieken(Onderwerp):
     def _staaf(self, p, rng):
         return self._diagram(p, rng, "staaf")
 
+    def _maken(self, p, rng):
+        """W9 (0.54): zelf een staafdiagram maken op het rasterveld. De gegevens staan in de vraag; elk vakje is één
+        streepje van de as (stap); het kind kleurt elke staaf van onder naar boven. Alleen labels van 2 tekens (de
+        dagen, de teams): die passen onder een kolom."""
+        titel, labels, eenheid = rng.choice([(t, lab, e) for t, lab, e, *_ in STAVEN if all(len(x) <= 2 for x in lab)])
+        stap = rng.choice(p["stappen"])
+        while True:
+            hoogtes = [rng.randint(1, MAKEN_RIJEN) for _ in labels]
+            if len(set(hoogtes)) > 2:
+                break
+        waarden = [stap * h for h in hoogtes]
+        juist = _staven(hoogtes)
+        vakje = f"{stap} {eenheid}" if stap > 1 else f"1 {eenheid[:-1] if eenheid.endswith('en') else eenheid}"
+        if stap == 1 and eenheid == "kinderen":
+            vakje = "1 kind"
+        if stap == 1 and eenheid == "boeken":
+            vakje = "1 boek"
+        d = {"soort": "maken", "onderwerp": "maken", "waarden": waarden, "labels": labels, "stap": stap, "klad": "nee",
+             "start": [MAKEN_RIJEN - 1, 0], "titel": titel}
+        gegevens = ", ".join(f"{a} {w}" for a, w in zip(labels, waarden))
+        return Vraag(self.id, f"{self.id}:maken:{'_'.join(map(str, waarden))}",
+                     f"{titel}: {gegevens}. Kleur de staven. Eén vakje = {vakje}.",
+                     raster_tekst(juist), data=d, invoer="raster",
+                     model=Rasterveld(MAKEN_RIJEN, len(labels), onder=list(labels)),
+                     verwacht_tekst=f"de groene vakjes (rij,kolom: {raster_tekst(juist)})")
+
     def _lijn(self, p, rng):
         return self._diagram(p, rng, "lijn")
 
@@ -190,6 +219,13 @@ class Grafieken(Onderwerp):
         if gegeven is None or gegeven == v.antwoord:
             return None
         d, s = v.data, v.data["soort"]
+        if s == "maken":
+            hoogtes = [w // d["stap"] for w in d["waarden"]]
+            if d["stap"] > 1 and gegeven == raster_tekst(_staven([min(w, MAKEN_RIJEN) for w in d["waarden"]])):
+                return "maken_stap", f"Eén vakje is {d['stap']}: deel elk getal door {d['stap']} om te weten hoe hoog."
+            if gegeven == raster_tekst({(MAKEN_RIJEN - 1 - r, k) for r, k in _staven(hoogtes)}):
+                return "maken_boven", "Een staaf begint onderaan (bij 0) en gaat naar boven."
+            return None
         if s == "mediaan":
             g = d["getallen"]
             if len(g) % 2 and gegeven == D(g[len(g) // 2]):
@@ -205,6 +241,12 @@ class Grafieken(Onderwerp):
 
     def uitleg(self, v):
         d, s = v.data, v.data["soort"]
+        if s == "maken":
+            st = d["stap"]
+            if st == 1:
+                return ["Groen = de staven: elke staaf is zo hoog als het getal, van onder naar boven."]
+            voorbeeld = f"{d['labels'][0]} {d['waarden'][0]} : {st} = {d['waarden'][0] // st} vakjes hoog"
+            return [f"Eén vakje = {st}: deel elk getal door {st}. Bijvoorbeeld {voorbeeld}."]
         if s == "mediaan":
             g = sorted(d["getallen"])
             if len(g) % 2:
@@ -233,6 +275,9 @@ class Grafieken(Onderwerp):
             return "De mediaan: zet de getallen in volgorde van klein naar groot en neem het middelste."
         if s == "tabel":
             return "Zoek eerst de juiste rij, dan de juiste kolom. Waar ze kruisen, staat het getal."
+        if s == "maken":
+            return (f"Hoeveel vakjes hoog? Deel elk getal door {v.data['stap']}. Kleur dan van onderaan naar boven."
+                    if v.data["stap"] > 1 else "Elke staaf is zo hoog als het getal: kleur van onderaan naar boven.")
         return f"Kijk eerst hoeveel één streepje op de as waard is (hier {v.data['stap']})."
 
     def spiekbrief(self):
@@ -241,6 +286,7 @@ class Grafieken(Onderwerp):
                 ("  Staafdiagram: hoe hoger de staaf, hoe meer.", ""),
                 ("  Lijndiagram: elk punt is een waarde; zo zie je hoe iets verandert.", ""),
                 ("  Tabel: zoek de rij en de kolom; waar ze kruisen, staat het getal.", ""),
+                ("  Zelf een staafdiagram: getal : één vakje = zoveel vakjes hoog vanaf de as.", ""),
                 ("", ""),
                 ("MEDIAAN", "accent"),
                 ("  Zet de getallen in volgorde; de mediaan is het middelste getal.", ""),
@@ -251,6 +297,11 @@ class Grafieken(Onderwerp):
         return "MEDIAAN" if v.data.get("soort") == "mediaan" else self.spiek_kop
 
 
+def _staven(hoogtes):
+    """De vakjes van een staafdiagram op het rasterveld: elke staaf van onderaan zo hoog als zijn getal."""
+    return {(MAKEN_RIJEN - 1 - r, k) for k, h in enumerate(hoogtes) for r in range(h)}
+
+
 def _zak(aantallen):
     """{"rode": 3, "blauwe": 2} → "3 rode, 2 blauwe knikkers"."""
     delen = [f"{n} {k}" for k, n in aantallen.items() if n]
@@ -259,13 +310,27 @@ def _zak(aantallen):
     return tekst + (" knikker" if laatste == 1 else " knikkers")
 
 
+TREKKEN = 20  # de kans-simulatie (W9, 0.54): zo vaak trekt de computer een knikker (en legt ze terug)
+
+
+def turven(n):
+    """n als turven: groepjes van vijf (vier streepjes en een schuine), bv. 12 → "||||╱ ||||╱ ||"."""
+    return " ".join(["||||╱"] * (n // 5) + (["|" * (n % 5)] if n % 5 else [])) or "-"
+
+
+def _vijf(r):
+    """Een zak met r rode en 5 − r blauwe knikkers, als tekst."""
+    return f"{r} rode en {5 - r} blauwe"
+
+
 class Kans(Onderwerp):
     id = "wiskunde.data.kans"
     naam = "Kans"
     spiek_kop = "KANS"
     omschrijving = "zeker, mogelijk of onmogelijk; de kans als breuk"
     denkfouten = {"kans_deel_deel": "de gunstige gedeeld door de andere in plaats van door alle",
-                  "kans_omgekeerd": "de kans op het andere genomen"}
+                  "kans_omgekeerd": "de kans op het andere genomen",
+                  "kans_experiment_omgekeerd": "bij een experiment de kleuren omgedraaid"}
     vast = ("soort",)
 
     def onderwerp_van_sleutel(self, sleutel):
@@ -317,7 +382,34 @@ class Kans(Onderwerp):
                      f"In een zak zitten {_zak(zak)}. Hoe groot is de kans op een {kleur} knikker?",
                      Fraction(zak[kleur], alle), data=d, invoer="breuk", verwacht_tekst=f"{zak[kleur]}/{alle}")
 
+    def _experiment(self, p, rng):
+        """W9 (0.54): de kans-simulatie als beeld. De computer trekt 20 keer een knikker uit een zak van 5 (en legt
+        ze terug); de uitkomsten staan als turven boven de vraag. Welke zak was het het waarschijnlijkst?"""
+        for _ in range(500):
+            kandidaten = sorted(rng.sample([1, 2, 3, 4], 3))
+            r = rng.choice(kandidaten)
+            rood = sum(rng.random() < r / 5 for _ in range(TREKKEN))
+            kans = {c: (c / 5) ** rood * (1 - c / 5) ** (TREKKEN - rood) for c in kandidaten}
+            beste = max(kans, key=kans.get)
+            tweede = max(w for c, w in kans.items() if c != beste)
+            if beste == r and kans[r] > 3 * tweede:  # duidelijk genoeg: de echte zak is ook de waarschijnlijkste
+                break
+        r = beste  # (nooit nodig in de praktijk) het antwoord is altijd de waarschijnlijkste zak
+        opties = [_vijf(c) for c in kandidaten]
+        boven = [f"De computer trok {TREKKEN} keer (telkens terugleggen):",
+                 f"  rode    {turven(rood)}", f"  blauwe  {turven(TREKKEN - rood)}", ""]
+        d = {"soort": "experiment", "onderwerp": "experiment", "klad": "nee", "rood": rood, "r": r,
+             "kandidaten": kandidaten}
+        return Vraag(self.id, f"{self.id}:experiment:{'_'.join(map(str, kandidaten))}_{rood}",
+                     "In een zak zitten 5 knikkers. Welke zak was het het waarschijnlijkst? Tel de turven.",
+                     invoer="meerkeuze", data=d, **meerkeuze(opties, _vijf(r), boven=boven))
+
     def diagnose(self, v, gegeven):
+        if v.data["soort"] == "experiment" and gegeven is not None and gegeven != v.antwoord:
+            r = v.data["r"]
+            if 5 - r != r and 5 - r in v.data["kandidaten"] and gegeven == _vijf(5 - r):
+                return "kans_experiment_omgekeerd", "Kijk welke kleur het vaakst kwam: daar zitten er de meeste van."
+            return None
         if gegeven is None or gegeven == v.antwoord or v.data["soort"] != "breuk":
             return None
         g, a = v.data["gunstig"], v.data["alle"]
@@ -339,6 +431,9 @@ class Kans(Onderwerp):
             if v.antwoord == EVEN_VEEL:
                 return ["Van de meeste kleuren zitten er evenveel in de zak: evenveel kans."]
             return [f"Van die kleur zitten er de meeste in de zak: {v.antwoord} knikker heeft de grootste kans."]
+        if s == "experiment":
+            return [f"Rood kwam {d['rood']} van de {TREKKEN} keer. Met {d['r']} rode van de 5 verwacht je ongeveer "
+                    f"{TREKKEN * d['r'] // 5} keer rood: dat ligt het dichtst bij."]
         return [f"{d['gunstig']} van de {d['alle']} mogelijkheden zijn goed: de kans is {d['gunstig']}/{d['alle']}."]
 
     def tip(self, v):
@@ -347,6 +442,8 @@ class Kans(Onderwerp):
             return "Zeker = het gebeurt altijd. Onmogelijk = het kan niet. Mogelijk = het kan, maar niet altijd."
         if s == "vergelijk":
             return "Van welke kleur zitten er de meeste in de zak?"
+        if s == "experiment":
+            return "Tel de turven (||||╱ = 5). Kwam rood ongeveer 1, 2, 3 of 4 keer op 5? Zo is de zak ongeveer."
         return "Tel hoeveel mogelijkheden je wil (boven de streep) en hoeveel er in totaal zijn (onder de streep)."
 
     def spiekbrief(self):
@@ -356,7 +453,10 @@ class Kans(Onderwerp):
                 ("", ""),
                 ("  De kans als breuk = wat je wil / alle mogelijkheden", ""),
                 ("  3 rode en 2 blauwe knikkers: de kans op rood = 3/5", ""),
-                ("  Een dobbelsteen: de kans op een 6 = 1/6", "")]
+                ("  Een dobbelsteen: de kans op een 6 = 1/6", ""),
+                ("", ""),
+                ("  Een experiment: hoe vaker je trekt, hoe dichter je bij de kans komt.", ""),
+                ("  3 rode van 5 → bij 20 keer trekken ongeveer 12 keer rood.", "")]
 
 
 def _venn_vak(n, a, b):

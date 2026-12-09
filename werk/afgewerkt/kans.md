@@ -1,6 +1,6 @@
 # Kans
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd tot en met 0.54.0 (W9), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
 **Vak › domein:** Wiskunde › Statistiek en kans (nieuw) · **Leerjaren:** L5–L6 (begrippen vanaf de kleuterschool) ·
 **Op.stap:** Kansrekenen en statistiek › Kansrekenen (begripsvorming, begrippen) · **Minimumdoelen:** 4-2.5.x, 6-2.5.x
 (kans als verhouding gunstige : mogelijke uitkomsten, als breuk en procent)

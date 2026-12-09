@@ -11,7 +11,7 @@ from ..getal import fmt, fmt_breuk, fmt_groot
 from ..getalwoorden import ROMEINS, in_woorden, romeins
 from ..modellen import Getallenlijn, Ordenlijst, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag, teken_klopt
-from . import relaties
+from . import figuurpatronen, relaties
 
 D = Decimal
 
@@ -599,7 +599,8 @@ def _door_elkaar(rng, k, gelijk=False):
     return [D(1) / 2, D(3) / 4][:k], ["1/2", "0,75"][:k]
 
 
-TEL_SOORTEN = ("rij", "voor_na", "afstand", "patroon")  # tellen met sprongen, net voor of na, afstand, patronen
+TEL_SOORTEN = ("rij", "voor_na", "afstand", "patroon", "figuur")  # tellen met sprongen, net voor of na, afstand,
+# patronen; figuurpatronen op het rasterveld (0.54, figuurpatronen.py)
 PATRONEN = ("maal", "groei", "afwissel")  # × 2 (of 3), een sprong die telkens groter wordt, om beurten + en −
 
 
@@ -609,6 +610,8 @@ class _TelSoorten:
 
     def maak_tellen(self, soort, p, rng):
         d = {"soort": soort, "onderwerp": soort}
+        if soort == "figuur":
+            return figuurpatronen.maak(self.id, p, rng, d)
         if soort == "rij":
             stappen = [2, 5, 10, 25, 50, 100] + ([D("0.1"), 250, 500] if p["decimalen"] else []) + \
                 ([D("0.25"), D("0.01"), 1000] if p["decimalen"] >= 2 else [])
@@ -681,6 +684,8 @@ class _TelSoorten:
 
     def uitleg_tellen(self, v):
         d = v.data
+        if d["soort"] == "figuur":
+            return figuurpatronen.uitleg(v)
         if d["soort"] == "patroon":
             rij = " · ".join(fmt_groot(D(x)) for x in d["rij"])
             if d["vorm"] == "maal":
@@ -704,6 +709,8 @@ class _TelSoorten:
 
     def tip_tellen(self, v):
         s = v.data["soort"]
+        if s == "figuur":
+            return figuurpatronen.tip(v)
         if s == "rij":
             return "Hoeveel komt er telkens bij (of gaat er af)? Kijk naar twee getallen naast elkaar."
         if s == "patroon":
@@ -715,6 +722,8 @@ class _TelSoorten:
 
     def diagnose_tellen(self, v, getal):
         d = v.data
+        if d["soort"] == "figuur":
+            return figuurpatronen.diagnose(v, getal)
         if getal is None or getal == v.antwoord:
             return None
         if d["soort"] == "afstand" and d["a"] < 0 < d["b"] and getal == d["b"] + d["a"]:
@@ -880,7 +889,8 @@ class GetallenlijnOnderwerp(_TelSoorten, _VergelijkSoorten, _Getallen):
                   "sprong_verkeerde_kant": "de verkeerde kant op gesprongen",
                   "afstand_over_nul": "bij de afstand over nul de stukken afgetrokken in plaats van opgeteld",
                   "rij_verkeerde_kant": "een getallenrij de verkeerde kant op verdergezet",
-                  "patroon_vaste_sprong": "een patroon (× 2, een groeiende sprong) verdergezet met een vaste sprong", **_VergelijkSoorten.denkfouten}
+                  "patroon_vaste_sprong": "een patroon (× 2, een groeiende sprong) verdergezet met een vaste sprong",
+                  **figuurpatronen.DENKFOUTEN, **_VergelijkSoorten.denkfouten}
     vast = ("soort",)
 
     def maak_met(self, p, rng, data=None):

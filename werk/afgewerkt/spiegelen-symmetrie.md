@@ -1,6 +1,6 @@
 # Spiegelen, symmetrie, verschuiven, draaien, congruent en gelijkvormig
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd tot en met 0.54.0 (W9), volgens de kaart [wiskunde/README.md](../wiskunde/README.md) (de keuzes en afwijkingen staan daar). Wat niet op de computer kan, is geschrapt; de L1–L2-stukken komen na de demo.
 **Vak › domein:** Wiskunde › Meetkunde (nieuw onderwerp) · **Leerjaren:** L1–L6 · **Op.stap:** Meetkunde ›
 Meetkundige transformaties (verschuiven en draaien, spiegelingen, schaalbegrip); Meetkundige relaties (gelijke vorm
 en/of grootte, symmetrie) · **Minimumdoelen:** 4-2.4.x (verschuiving, draaiing, spiegeling; spiegelen op geruit
