@@ -2,7 +2,7 @@
 
 De woorden komen uit een lijst per onderwerp (inhoud/taal/spelling/*.json), elk met zijn regel en het leerjaar
 (de vader 9/12, vraag 3: Claude schrijft de lijsten, de vader kijkt ze na). Vier vormen (vraag 4):
-- typ:          "het boek → de ▢": het hele woord typen (het gewone antwoordvak, invoer "spelling");
+- typ:          "het boek → de …": het hele woord typen (het gewone antwoordvak, invoer "spelling");
 - gat:          "b_men (o of oo?)": de letters typen die ontbreken (alleen bij de lettergreep);
 - kies:         welke schrijfwijze is juist? (meerkeuze; een woord met een trema komt alleen hier, vraag 8);
 - foutenjager:  een zin met één fout geschreven woord: aanwijzen, dan juist typen (invoer "spellingstappen").
@@ -229,7 +229,7 @@ def diagnose(soort, w, getypt, gat=False):
     t = normaal(getypt)
     if gat:
         _, goed, _ = gatwoord(w)
-        if t == goed:
+        if t in (goed, normaal(w["antwoord"])):   # de letters, of het hele woord
             return None
         code = _gat_van(w)[4]
         return code, DENKFOUT_TEKST[code]
@@ -289,37 +289,38 @@ SPIEKBRIEF = {
     "mv": [
         ("Meervoud: zo schrijf je het", "accent"), ("", ""),
         ("MEERVOUD", "accent"),
-        ("  Meestal -en                      boek → boeken, hond → honden", ""),
-        ("  -s na -el, -em, -en, -er, -je, -e  tafel → tafels, tante → tantes", ""),
-        ("  -eren                            kind → kinderen, ei → eieren", ""),
-        ("  Korte klank: verdubbel           bal → ballen, kat → katten", ""),
-        ("  Lange klank, open: één letter    boom → bomen, maan → manen", ""),
-        ("  f wordt v, s wordt z             brief → brieven, huis → huizen", ""),
-        ("  's na a, o, u, i, y              auto → auto's, baby → baby's", ""),
-        ("  -ie, -ee + ën (trema)            knie → knieën, zee → zeeën", ""),
-        ("  Uitzonderingen                   stad → steden, schip → schepen", ""),
+        ("  Meestal komt er -en.", ""), ("      boek → boeken, hond → honden", "dim"),
+        ("  -s na -el, -em, -en, -er, -je en -e.", ""), ("      tafel → tafels, meisje → meisjes", "dim"),
+        ("  Soms -eren.", ""), ("      kind → kinderen, ei → eieren", "dim"),
+        ("  Een korte klank: verdubbel de medeklinker.", ""), ("      bal → ballen, kat → katten", "dim"),
+        ("  Een lange klank, open: één letter.", ""), ("      boom → bomen, maan → manen", "dim"),
+        ("  Vóór -en wordt f een v en s een z.", ""), ("      brief → brieven, huis → huizen", "dim"),
+        ("  Op a, o, u, i of y: 's.", ""), ("      auto → auto's, baby → baby's", "dim"),
+        ("  Op -ie of -ee (met klemtoon): -ën, met een trema.", ""), ("      knie → knieën, zee → zeeën", "dim"),
+        ("  Uitzonderingen: leer ze uit het hoofd.", ""), ("      stad → steden, schip → schepen", "dim"),
     ],
     "vk": [
         ("Verkleinwoord: zo schrijf je het", "accent"), ("", ""),
         ("VERKLEINWOORD", "accent"),
-        ("  p, t, k, f, s, ch, g, d → -je      boek → boekje, hoed → hoedje", ""),
-        ("  klank, l, n, r, w → -tje           stoel → stoeltje, ei → eitje", ""),
-        ("  m → -pje                           boom → boompje, film → filmpje", ""),
-        ("  korte klank + l, m, n, r, ng → -etje  bal → balletje, ring → ringetje", ""),
-        ("  -ing zonder klemtoon → -inkje      koning → koninkje", ""),
-        ("  a, o, u → -aatje, -ootje, -uutje   oma → omaatje, auto → autootje", ""),
-        ("  Uitzonderingen                     schip → scheepje, glas → glaasje", ""),
+        ("  Op p, t, k, f, s, ch, g of d: -je.", ""), ("      boek → boekje, hoed → hoedje", "dim"),
+        ("  Na een klank of l, n, r, w: -tje.", ""), ("      stoel → stoeltje, ei → eitje", "dim"),
+        ("  Na m: -pje.", ""), ("      boom → boompje, film → filmpje", "dim"),
+        ("  Korte klank + l, m, n, r, ng: verdubbel, -etje.", ""), ("      bal → balletje, ring → ringetje", "dim"),
+        ("  Op -ing zonder klemtoon: -inkje.", ""), ("      koning → koninkje", "dim"),
+        ("  Op a, o of u: de klinker twee keer + -tje.", ""), ("      oma → omaatje, auto → autootje", "dim"),
+        ("  Uitzonderingen: de klank wordt lang.", ""), ("      schip → scheepje, glas → glaasje", "dim"),
     ],
     "lg": [
         ("Open en gesloten lettergreep", "accent"), ("", ""),
         ("OPEN EN GESLOTEN LETTERGREEP", "accent"),
-        ("  Splits het woord in lettergrepen (klap het): bo-men, bal-len.", ""),
-        ("  Open = de lettergreep eindigt op een klank: een lange klank, één letter.", ""),
-        ("      boom → bo-men, maan → ma-nen, ik maak → wij ma-ken", "dim"),
-        ("  Gesloten = de lettergreep eindigt op een medeklinker: een korte klank.", ""),
-        ("      Verdubbel de medeklinker: bal → bal-len, ik zet → wij zet-ten", "dim"),
-        ("  Op het eind van een woord: één letter (piano, menu, ski).", ""),
-        ("  Ezelsbruggetje: een lange klank alleen aan het eind van de lettergreep.", "dim"),
+        ("  Splits het woord in lettergrepen (klap het).", ""), ("      bo-men, bal-len", "dim"),
+        ("  Open: de lettergreep eindigt op een klank.", ""),
+        ("  Een lange klank schrijf je dan met één letter.", ""),
+        ("      boom → bo-men, ik maak → wij ma-ken", "dim"),
+        ("  Gesloten: de lettergreep eindigt op een medeklinker.", ""),
+        ("  Een korte klank: verdubbel de medeklinker.", ""),
+        ("      bal → bal-len, ik zet → wij zet-ten", "dim"),
+        ("  Op het eind van een woord: één letter.", ""), ("      piano, menu, ski", "dim"),
     ],
 }
 
@@ -392,7 +393,7 @@ def stappen(v, direct=False):
     # de lettergreep: eerst splitsen (lange of korte klank), dan het gat
     gat_, letters, keuzes = gatwoord(w)
     typ = Stap("vorm", "typ", f"Typ wat er op de plaats van {GAT} komt: {' of '.join(keuzes)}?",
-               juist=(letters,), uitleg=uitleg(soort, w)[0], tips=tips, kop=KOP[soort], voor=gat_)
+               juist=(letters, normaal(w["antwoord"])), uitleg=uitleg(soort, w)[0], tips=tips, kop=KOP[soort], voor=gat_)
     if direct:
         return [typ]
     opties, j = splits_opties(w)
@@ -495,10 +496,9 @@ class Spelling(Onderwerp):
             voor = f"{w['basis']} → {w['doel']} " if w.get("basis") else ""   # bomen of bommen: allebei een woord
             tekst = f"{voor}{gat_}  ({' of '.join(keuzes)}?)"
             if p.get("stap_voor_stap") and w["regel"] != "vrije_klinker":
-                return Vraag(self.id, sleutel, tekst, letters, "", d, invoer="spellingstappen",
-                             verwacht_tekst=f"{letters}: {goed}")
-            return Vraag(self.id, sleutel, tekst, letters, "", d, invoer="spelling",
-                         verwacht_tekst=f"{letters}: {goed}", nadruk=(tekst.index(GAT),))
+                return Vraag(self.id, sleutel, tekst, letters, "", d, invoer="spellingstappen", verwacht_tekst=goed)
+            return Vraag(self.id, sleutel, tekst, letters, "", d, invoer="spelling", verwacht_tekst=goed,
+                         nadruk=(tekst.index(GAT),))
         return Vraag(self.id, sleutel, self.typ_tekst(w), goed, "", d, invoer="spelling")
 
     def onderwerp_van_sleutel(self, sleutel):
@@ -516,8 +516,8 @@ class Spelling(Onderwerp):
     def nakijken(self, v, getal):
         if v.invoer == "meerkeuze":
             return getal == v.antwoord
-        if v.data["vorm"] == "gat":
-            return normaal(getal) == normaal(v.antwoord)
+        if v.data["vorm"] == "gat":  # de letters op de plaats van _, of het hele woord
+            return normaal(getal) in (normaal(v.antwoord), normaal(self.w(v)["antwoord"]))
         return normaal(getal) in {normaal(a) for a in antwoorden(self.w(v))}
 
     def diagnose(self, v, getal):

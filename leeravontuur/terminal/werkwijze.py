@@ -8,6 +8,7 @@ from . import keuzes as K
 from . import rasterveld as RV
 from . import rooster as R
 from . import schatten as SC
+from . import spellingstappen as ST
 from . import speurneus as SP
 from . import tabel as T
 from . import vraagstuk as VI
@@ -16,12 +17,14 @@ from . import woordsoorten as WS
 from . import zinsdelen as ZD
 
 REEKS = 10
-VAK = {"klokwoord": 22, "getalwoord": 44, "tekst": 24}  # breedte van het antwoordvak (anders VAK_STANDAARD)
+VAK = {"klokwoord": 22, "getalwoord": 44, "tekst": 24, "spelling": 20}  # breedte van het antwoordvak (anders VAK_STANDAARD)
+EXTRA_TEKENS = {"spelling": "'’"}  # wat een gewoon antwoordvak hier ook neemt (Scherm.bewerk): auto's
 VAK_STANDAARD = 12
 # invoersoorten met een eigen invoer-object
 INVOER = {**R.INVOER, **B.INVOER, **K.INVOER, **IT.INVOER, **RV.INVOER, **VI.INVOER, **SP.INVOER, **SC.INVOER,
           **T.INVOER, "zinsdelen": ZD.ZinsdelenInvoer,
-          "woordsoorten": WS.WoordsoortenInvoer, "werkwoord": WW.WerkwoordInvoer}
+          "woordsoorten": WS.WoordsoortenInvoer, "werkwoord": WW.WerkwoordInvoer,
+          "spellingstappen": ST.SpellingInvoer}
 # de vaste werkwijze: geen tweede kans waar raden te makkelijk is, of waar het object zelf stap voor stap nakijkt
 # (een invoer-object zegt dat zelf met `geen_tweede_kans = True`)
 GEEN_TWEEDE_KANS = {"janee", "vergelijk"} | {k for k, c in INVOER.items() if getattr(c, "geen_tweede_kans", False)}

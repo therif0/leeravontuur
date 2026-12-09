@@ -378,12 +378,13 @@ class Scherm:
         return None
 
     @staticmethod
-    def bewerk(buf, k, max_lengte=14):
-        """Typen in een antwoordvak. Geeft de nieuwe tekst terug."""
+    def bewerk(buf, k, max_lengte=14, extra=""):
+        """Typen in een antwoordvak. Geeft de nieuwe tekst terug. extra = tekens die dit vak ook neemt (een
+        apostrof bij Spelling: auto's)."""
         if k in BACKSPACE:
             return buf[:-1]
         ch = teken_van(k)
-        if ch is not None and len(buf) < max_lengte and (ch.isalnum() or ch in ",. -−/<>=%€:"):
+        if ch is not None and len(buf) < max_lengte and (ch.isalnum() or ch in ",. -−/<>=%€:" + extra):
             return buf + ch
         return buf
 

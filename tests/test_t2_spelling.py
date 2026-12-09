@@ -1,15 +1,21 @@
 """Taal T2 (0.56.0): Spelling (1): Meervoud, Verkleinwoord, Open en gesloten lettergreep. De woordenlijsten, de
 foutmakers en de denkfouten, de vragen per leerjaar, de herhaalbak per woord en de stappen (foutenjager, splitsen)."""
 
+import curses
 import json
 import random
 import textwrap
 import unittest
+from unittest import mock
 
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import leerlijnen
 from leeravontuur.kern.onderwerp import ONDERWERPEN
 from leeravontuur.kern.taal import spelling as S
+try:
+    from .test_schermen import ESC, OK, Basis, naar
+except ImportError:
+    from test_schermen import ESC, OK, Basis, naar
 
 SOORTEN = ("mv", "vk", "lg")
 ONDERWERP = {"mv": S.MEERVOUD, "vk": S.VERKLEINWOORD, "lg": S.LETTERGREEP}
@@ -204,8 +210,8 @@ class TestDenkfouten(unittest.TestCase):
             self.assertIn(S.juist(o.w(v)), o.uitleg(v)[0])
             self.assertTrue(o.tips(v))
             self.assertTrue(o.spiekbrief())
-            for regel, _ in o.spiekbrief():
-                self.assertLessEqual(len(regel), 76, regel)
+            for regel, _ in o.spiekbrief():  # past in het vak Leerstof bij 80×24 (56 breed)
+                self.assertLessEqual(len(regel), 56, regel)
 
 
 class TestStappen(unittest.TestCase):
@@ -237,6 +243,95 @@ class TestStappen(unittest.TestCase):
         self.assertNotIn("bomen", splits.sub)   # de vraag verklapt het woord niet
         v = self._vraag(o, "bomen", "gat", "6")
         self.assertEqual(v.invoer, "spelling")
+
+
+def vaste_vraag(o, woord, vorm, jaar="5"):
+    """Elke vraag van de reeks is dit woord in deze vorm (de parameters van het gekozen niveau)."""
+    w = S.woord_van(o.soort, woord)
+    return mock.patch.object(type(o), "maak_met", side_effect=lambda p, rng, data=None: o.vraag(w, vorm, p, rng))
+
+
+BS = curses.KEY_BACKSPACE
+TAB = "\t"
+
+
+class TestScherm(Basis):
+    def speel_vraag(self, o, woord, vorm, toetsen, niveau=OK):
+        with vaste_vraag(o, woord, vorm):
+            scherm, app = self.speel([*naar(o.id, "Enter", niveau=niveau), *toetsen, ESC, ESC])
+        for b in scherm.beelden:
+            for regel in b.splitlines():
+                self.assertLessEqual(len(regel), 80, regel)
+        return scherm, app.opslag.recente_antwoorden(app.kind.id, o.id, 5)
+
+    def test_typen_met_een_apostrof(self):
+        scherm, a = self.speel_vraag(S.MEERVOUD, "auto", "typ", [*"auto's", OK])
+        self.assertTrue(self.ergens(scherm, "de auto → de"))
+        self.assertTrue(self.ergens(scherm, "auto's"))
+        self.assertTrue(a and a[0]["juist"], a)
+
+    def test_fout_dan_tweede_kans(self):
+        scherm, a = self.speel_vraag(S.MEERVOUD, "auto", "typ", [*"autos", OK, *[BS] * 5, *"auto's", OK])
+        self.assertTrue(self.ergens(scherm, "Dan komt er een apostrof"))
+        self.assertEqual(len(a), 1)
+        self.assertTrue(a[0]["juist"])
+
+    def test_foutenjager_met_de_toetsen(self):
+        scherm, a = self.speel_vraag(S.MEERVOUD, "auto", "foutenjager",
+                                     [curses.KEY_RIGHT, OK, *"auto's", OK])
+        self.assertTrue(self.ergens(scherm, "Stap 1 van 2: Welk woord is fout geschreven?"))
+        self.assertTrue(self.ergens(scherm, "Stap 2 van 2: Typ het woord juist."))
+        self.assertTrue(self.ergens(scherm, "Meteen juist!"))
+        self.assertTrue(a and a[0]["juist"], a)
+
+    def test_foutenjager_met_de_muis(self):
+        scherm, a = self.speel_vraag(S.MEERVOUD, "auto", "foutenjager",
+                                     [("klik_op", ("woord", 1)), *"auto's", OK])
+        self.assertTrue(self.ergens(scherm, "Meteen juist!"))
+
+    def test_foutenjager_fout_woord_dan_tweede_kans(self):
+        scherm, a = self.speel_vraag(S.MEERVOUD, "auto", "foutenjager", [OK, curses.KEY_RIGHT, OK, *"auto's", OK])
+        self.assertTrue(self.ergens(scherm, "Dat woord is goed geschreven."))
+        self.assertTrue(self.ergens(scherm, "Juist, met een tweede kans bij: het foute woord."))
+        self.assertIn('"eerste_fout": "woord"', a[0]["extra"])  # zoals de werkwoordmachine: met een tweede kans
+
+    def test_splitsen_dan_het_gat(self):
+        scherm, a = self.speel_vraag(S.LETTERGREEP, "bomen", "gat", ["1", "o", OK])
+        self.assertTrue(self.ergens(scherm, "Stap 1 van 2: Hoe splits je het woord?"))
+        self.assertTrue(self.ergens(scherm, "bo-men: een lange o"))
+        self.assertTrue(self.ergens(scherm, "Meteen juist!"))
+        self.assertTrue(a and a[0]["juist"], a)
+
+    def test_splitsen_met_de_muis_en_fout(self):
+        scherm, a = self.speel_vraag(S.LETTERGREEP, "bomen", "gat",
+                                     [("klik_op", ("optie", 1)), ("klik_op", ("optie", 0)), *"oo", OK, BS, OK])
+        self.assertTrue(self.ergens(scherm, "Klap het woord nog eens"))
+        self.assertTrue(self.ergens(scherm, "Staat de lange klank op het eind"))
+
+    def test_tab_meteen_typen(self):
+        scherm, a = self.speel_vraag(S.LETTERGREEP, "bomen", "gat", [TAB, "o", OK])
+        tab = next(i for i, b in enumerate(scherm.beelden) if "Tab stappen" in b)
+        self.assertNotIn("Stap 1 van", scherm.beelden[tab])
+        self.assertTrue(a and a[0]["juist"], a)
+
+    def test_moeilijk_typt_meteen(self):
+        scherm, a = self.speel_vraag(S.LETTERGREEP, "bomen", "gat", ["o", OK], niveau="3")
+        self.assertFalse(self.ergens(scherm, "Stap 1 van"))
+        self.assertTrue(self.ergens(scherm, "één boom → twee b_men"))
+        self.assertTrue(a and a[0]["juist"], a)
+
+    def test_kiezen(self):
+        o = S.MEERVOUD
+        v = o.vraag(S.woord_van("mv", "knie"), "kies", o.parameters("6"), random.Random(1))
+        letter = "abcd"[v.model.opties.index("knieën")]
+        scherm, a = self.speel_vraag(o, "knie", "kies", [letter], niveau="3")
+        self.assertTrue(self.ergens(scherm, "Het meervoud van ‘knie’"))
+        self.assertTrue(self.ergens(scherm, "knieën"))
+
+    def test_in_het_menu(self):
+        scherm, _ = self.speel([*naar(S.LETTERGREEP.id, "Enter", niveau=None), ESC, ESC, ESC])
+        self.assertTrue(self.ergens(scherm, "Open en gesloten lettergreep"))
+        self.assertTrue(self.ergens(scherm, "Verkleinwoord"))
 
 
 if __name__ == "__main__":
