@@ -18,7 +18,7 @@ from ..kern.klad import analyseer
 from ..kern.werkwijze import BEWAARD, LOF, MEER_HULP, tip_titel
 from . import vak
 from .oefenscherm import OefenScherm
-from .scherm import ENTER, ENTER_TOETS, ESC, HULP
+from .scherm import ENTER, ENTER_TOETS, ESC, HULP, NIETS
 from .taalvakken import TaalVakken
 from .vraagstukvakken import VraagstukVakken
 from .werkwijze import INVOER, REEKS, vraagtekst
@@ -103,11 +103,12 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
     # hetzelfde bewaren; per soort verschillen alleen de knoppen, het tekenen en wat een toets doet.
 
     def vraag_lus(self, kr, nr, vrij, t, knoppen, teken, toets, volgende="volgende vraag", eerst=None,
-                  scroll=lambda k: True):
+                  scroll=lambda k: True, wacht=lambda: None):
         """Tot de vraag nagekeken is en het kind verder wil. t = de staat (goed, buf, spring); knoppen() = de knoppen
         tijdens de vraag; teken() tekent alles; toets(k) = een toets tijdens de vraag (nakijken zet t.goed).
         eerst(k) = True als de toets al afgehandeld is (vóór de spiekbrief: F3); scroll(k) = mag de spiekbrief deze
-        toets nemen (de getallenlijn houdt het wiel voor zichzelf). Geeft (antwoord, goed?, stoppen?) of None bij
+        toets nemen (de getallenlijn houdt het wiel voor zichzelf); wacht() = hoogstens zoveel ms op een toets wachten
+        en dan opnieuw tekenen (een stippenveld dat verdwijnt, 0.53), of None. Geeft (antwoord, goed?, stoppen?) of None bij
         Esc (al bevestigd in het kader: Scherm.bewaak, #33)."""
         s = self.s
         while True:
@@ -125,8 +126,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                 t.spring = False
                 continue
             self.open = t.goed is None  # voor de bewaker: nog niet nagekeken
-            k = s.toets()
-            if k == curses.KEY_RESIZE:  # opnieuw tekenen (ook na "Nee, verder" in het kader)
+            k = s.toets(wacht() if t.goed is None else None)
+            if k in (curses.KEY_RESIZE, NIETS):  # opnieuw tekenen (ook na "Nee, verder" in het kader)
                 continue
             if eerst and eerst(k):
                 continue

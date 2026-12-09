@@ -113,7 +113,7 @@ class ObjectVraag:
         return self.vraag_lus(kr, nr, vrij, t, lambda: self.zonder_f1(obj.knoppen()),
                               lambda: self.teken(o, v, obj, soort, ses, nr, resultaten, vrij, t.goed, t.tip, spiek,
                                                  t.kop, t.rol, t.uitleg, t.gezicht, t.ballon, t.spring),
-                              toets)
+                              toets, wacht=getattr(obj, "wacht_ms", lambda: None))
 
     def indeling(self, obj):
         """De vakken voor deze vraag; het object krijgt zijn plaats links in het vak Vraag. Is het breder dan dat vak,

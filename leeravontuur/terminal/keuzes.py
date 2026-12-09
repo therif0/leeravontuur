@@ -5,6 +5,7 @@ honderdveld; de opties en de getallen komen uit de kern (kern/modellen.py: Meerk
 import curses
 import textwrap
 
+from ..kern import klok
 from ..kern.modellen import LETTERS, orden_tekst
 from ..kern.werkwijze import HINTS
 from .invoer import Plaats
@@ -39,6 +40,7 @@ class MeerkeuzeInvoer(_Object):
         super().__init__(v, o)
         self.sel, self.gekozen = 0, None
         self.hint = HINTS["meerkeuze"]
+        self.begin = None  # wanneer het stippenveld voor het eerst getoond werd (aantal schatten, 0.53)
 
     def letters(self):
         return LETTERS[:len(self.m.opties)]
@@ -47,6 +49,7 @@ class MeerkeuzeInvoer(_Object):
         """[(tekst, rol, actie)] per rij: elke optie met haar letter, lange opties afgebroken."""
         bezig = uitslag is None
         uit = [(r, "", None) for r in getattr(self.m, "boven", []) or []]
+        uit += self.stippenveld(bezig)
         for j, optie in enumerate(self.m.opties):
             teken, rol = ("▸", "bold") if bezig and self.sel == j else (" ", "")
             if not bezig:  # nagekeken: alleen de juiste en de gekozen optie (zo is er plaats voor de uitleg, 0.48)
@@ -61,6 +64,28 @@ class MeerkeuzeInvoer(_Object):
                 uit.append(((f"{teken} " if k == 0 else "  ") + stuk, rol, ("optie", j) if bezig else None))
         return uit
 
+    def stippenveld(self, bezig):
+        """De rijen van het stippenveld (aantal schatten, 0.53): na verdwijn_na seconden leeg (dan kiezen); na het
+        nakijken weer te zien. Altijd even hoog, zodat de opties niet verspringen."""
+        stippen = getattr(self.m, "stippen", None) or []
+        if not stippen:
+            return []
+        hoog, breed = max(r for r, _ in stippen) + 1, max(k for _, k in stippen) + 1
+        if bezig and self.verborgen():
+            return [("(de stippen zijn weg: kies nu je schatting)", "dim", None)] + [("", "", None)] * (hoog - 1)
+        rijen = [[" "] * breed for _ in range(hoog)]
+        for r, k in stippen:
+            rijen[r][k] = "•"
+        return [("".join(rij), "accent", None) for rij in rijen]
+
+    def verborgen(self):
+        na = getattr(self.m, "verdwijn_na", 0)
+        return bool(na) and self.begin is not None and (klok.nu() - self.begin).total_seconds() >= na
+
+    def wacht_ms(self):
+        """Zolang de stippen nog te zien zijn: zo lang hoogstens op een toets wachten, dan opnieuw tekenen."""
+        return 250 if getattr(self.m, "verdwijn_na", 0) and not self.verborgen() else None
+
     def hoogte(self, nagekeken=False):
         return len(self.regels(nagekeken or None))  # meteen onder de lege rij na de vraag (0.48: plaats voor de uitleg)
 
@@ -68,6 +93,8 @@ class MeerkeuzeInvoer(_Object):
         return [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
 
     def teken(self, s, y, uitslag=None, hulp=False):
+        if self.begin is None:
+            self.begin = klok.nu()
         for i, (tekst, rol, actie) in enumerate(self.regels(uitslag)):
             s.put(y + i, self.x0, tekst, rol)
             if actie:

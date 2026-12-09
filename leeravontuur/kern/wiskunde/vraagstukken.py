@@ -1508,7 +1508,10 @@ def schat(x):
     return mooi(round(x / stap) * stap, 6).normalize()
 
 
-KAAL = ("bewerking", "genoeg")  # soorten zonder verhaal (0.48)
+KAAL = ("bewerking", "genoeg", "grootte", "aantal")  # soorten zonder verhaal (0.48; grootte en aantal: 0.53)
+GROOTTEORDE = json.loads((MAP / "grootteorde.json").read_text(encoding="utf-8"))["vragen"]
+STIP_RIJEN, STIP_BREED = 6, 44  # het stippenveld bij aantal schatten
+STIP_ZICHTBAAR = 3  # seconden
 DINGEN = ["schriften", "boeken", "potten verf", "zakjes snoep", "tickets", "balpennen", "puzzels", "kaarten"]
 
 
@@ -1520,7 +1523,9 @@ class Schatten(Onderwerp):
     denkfouten = {"vs_schat_10": "10 keer te groot of te klein geschat",
                   "vs_kan_ja": "een antwoord dat niet kan kloppen, niet opgemerkt",
                   "vs_kan_nee": "een antwoord dat kan kloppen, afgewezen",
-                  "vs_genoeg": "verkeerd geschat of het geld genoeg is"}
+                  "vs_genoeg": "verkeerd geschat of het geld genoeg is",
+                  "vs_grootte": "een maat verkeerd geschat (vergelijk met iets dat je kent)",
+                  "vs_aantal": "een aantal stippen verkeerd geschat"}
     vast = ("structuur", "variant", "soort")
 
     def kies_onderwerp(self, gewichten, p, rng):
@@ -1541,7 +1546,8 @@ class Schatten(Onderwerp):
         return v
 
     def _kaal(self, soort, p, rng):
-        return (self._bewerking if soort == "bewerking" else self._genoeg)(p, rng)
+        return {"bewerking": self._bewerking, "genoeg": self._genoeg, "grootte": self._grootte,
+                "aantal": self._aantal}[soort](p, rng)
 
     def _met_verhaal(self, p, rng, data=None):
         for poging in range(200):
@@ -1642,6 +1648,35 @@ class Schatten(Onderwerp):
         return Vraag(self.id, f"{self.id}:genoeg:{n}x{prijs}:{budget}", tekst, invoer="meerkeuze", data=d,
                      **meerkeuze(opties, opties[0 if genoeg else 1]))
 
+    def _grootte(self, p, rng):
+        """Grootteorde (0.53): hoeveel weegt een olifant ongeveer? Uit een nagekeken lijst
+        (inhoud/vraagstukken/grootteorde.json), de opties van klein naar groot."""
+        jaar = p.get("grootte_jaar", 6)
+        g = rng.choice([g for g in GROOTTEORDE if g["vanaf"] <= jaar] or GROOTTEORDE)
+        juist = g["opties"][g["juist"]]
+        d = {"soort": "grootte", "uitleg": [g["uitleg"]], "onderwerp": "grootte", "klad": "nee"}
+        return Vraag(self.id, f"{self.id}:grootte:{GROOTTEORDE.index(g)}", g["vraag"], invoer="meerkeuze", data=d,
+                     **meerkeuze(g["opties"], juist))
+
+    def _aantal(self, p, rng):
+        """Aantal schatten (0.53): een stippenveld, dat na enkele seconden verdwijnt; dan kies je de beste schatting."""
+        lo, hi = p.get("stippen") or (40, 120)
+        n = rng.randint(lo, hi)
+        stap = 5 if n < 20 else 10
+        r = max(stap, round(n / stap) * stap)
+        waarden = [max(stap // 2 if stap == 5 else 5, round(r / 2 / stap) * stap), r, r * 2]
+        if len(set(waarden)) < 3:
+            waarden = [max(1, r // 2), r, r * 2]
+        cellen = [(i, k) for i in range(STIP_RIJEN) for k in range(STIP_BREED)]
+        stippen = sorted(rng.sample(cellen, n))
+        opties = [f"ongeveer {w}" for w in waarden]
+        uitleg = [f"Het waren er {n}: dat is ongeveer {r}."]
+        d = {"soort": "aantal", "n": n, "uitleg": uitleg, "onderwerp": "aantal", "klad": "nee"}
+        tekst = (f"Hoeveel stippen zijn er ongeveer? Kijk goed: na {STIP_ZICHTBAAR} seconden zijn ze weg. "
+                 "Tellen hoeft niet, schat!")
+        return Vraag(self.id, f"{self.id}:aantal:{n}", tekst, invoer="meerkeuze", data=d,
+                     **meerkeuze(opties, opties[1], stippen=stippen, verdwijn_na=STIP_ZICHTBAAR))
+
     def lees(self, tekst):
         t = (tekst or "").strip().lower()[:1]
         return t if t in ("a", "b", "c") else None
@@ -1654,6 +1689,10 @@ class Schatten(Onderwerp):
     def diagnose(self, v, getal):
         if not isinstance(getal, str) or getal == v.antwoord:
             return None
+        if v.data.get("soort") == "grootte":
+            return "vs_grootte", "Vergelijk met iets dat je kent: 1 liter water weegt 1 kg, een deur is 2 m hoog."
+        if v.data.get("soort") == "aantal":
+            return "vs_aantal", "Schat een kwart van het veld en neem dat 4 keer."
         if v.data.get("soort") == "genoeg":
             return "vs_genoeg", "Rond de prijs naar boven af en reken ruw: is het meer of minder dan je geld?"
         if v.data.get("soort") in ("ongeveer", "bewerking"):
@@ -1670,6 +1709,10 @@ class Schatten(Onderwerp):
     def tip(self, v):
         if v.data.get("soort") == "bewerking":
             return "Rond elk getal af op 1 cijfer (298 is bijna 300) en reken dan."
+        if v.data.get("soort") == "grootte":
+            return "Vergelijk met iets dat je kent: een pak suiker weegt 1 kg, een deur is 2 m hoog."
+        if v.data.get("soort") == "aantal":
+            return "Kijk naar een kwart van het veld: hoeveel stippen ongeveer? Neem dat 4 keer."
         return "Rond de getallen af en reken ruw: 4 × € 2,95 is ongeveer 4 × € 3."
 
     def spiekbrief(self):
