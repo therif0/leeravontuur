@@ -1162,7 +1162,7 @@ def stel_samen(structuur, variant, wereld, item, p, rng, zin_keuze=None):
     eenheid = laatste.eenheid
     paden = foute_paden(b, gevraagd)
     model = Verhaal(zinnen, b.g, b.stappen, gevraagd, opties, (voor, na), eenheid, b.controle, paden,
-                    eenheid if eenheid in ("klok", "duur") else "getal")
+                    eenheid if eenheid in ("klok", "duur") else "getal", ZINNEN.get("tekening", {}).get(structuur, ""))
     waarden = "/".join(geld(g.waarde) if g.eenheid == "€" else fmt(g.waarde) for g in b.g.values())
     return model, " ".join(V.tekst(z) for z in zinnen), f"{wereld['id']}:{waarden}"
 
@@ -1738,7 +1738,10 @@ def tip(model, nr, klad, aangeduid):
     if nr == 1:
         return "de belangrijke woorden en de getallen die je nodig hebt, zijn nu aangeduid in het verhaal."
     if nr == 2:
-        return f"gevraagd is {m.gevraagd}" + (f" (in {m.eenheid})." if m.eenheid else ".")
+        eenheid = m.eenheid if m.eenheid not in ("klok", "duur") else ""  # niet "(in klok)"
+        uit = f"gevraagd is {m.gevraagd}" + (f" (in {eenheid})." if eenheid else ".")
+        tekening = getattr(m, "tekening", "")
+        return uit + (f" Een tekening helpt hier: {tekening}" if tekening else "")
     if nr == 3:
         rest = [OPWOORD.get(st.op, st.op) for st in m.stappen[1:]]
         return m.stappen[0].hint + (f" Daarna: {', dan '.join(rest)}." if rest else "")

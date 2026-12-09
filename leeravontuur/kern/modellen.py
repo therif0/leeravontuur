@@ -540,6 +540,7 @@ class Verhaal:
     controle: tuple | None = None  # (laagste, hoogste, uitleg): een antwoord daarbuiten kan niet kloppen
     paden: list = field(default_factory=list)  # foute paden: [(code, tekst, waarde, {stap-id: waarde})]
     soort: str = "getal"         # het antwoord: een getal, een tijdstip ('klok', in minuten) of een tijdsduur ('duur')
+    tekening: str = ""           # wat je kunt tekenen (de heuristiek als tip, 0.53; uit zinnen.json "tekening")
 
 
 @dataclass

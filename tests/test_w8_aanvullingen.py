@@ -247,5 +247,26 @@ class TestAantalSchatten(unittest.TestCase):
         self.assertTrue(any("de stippen zijn weg" in b for b in vraag))
 
 
+class TestTekeningTip(unittest.TestCase):
+    """De heuristiek als tip bij Vraagstukken (0.53): "Een tekening helpt hier" bij de structuren waar dat klopt."""
+
+    def test_bij_de_juiste_structuren(self):
+        o = VS.VRAAGSTUKKEN
+        gezien = set()
+        for jaar in JAREN:
+            for zaad in range(60):
+                v = o.maak(jaar, rng=random.Random(zaad))
+                s, tip = v.data["structuur"], VS.tip(v.model, 2, [], set())
+                if s in VS.ZINNEN["tekening"]:
+                    gezien.add(s)
+                    self.assertIn("Een tekening helpt hier: teken", tip)
+                else:
+                    self.assertNotIn("tekening", tip)
+                self.assertNotIn("(in klok)", tip)
+                self.assertNotIn("(in duur)", tip)
+        self.assertGreaterEqual(len(gezien), 6)
+        self.assertLessEqual(set(VS.ZINNEN["tekening"]), set(VS.STRUCTUREN))
+
+
 if __name__ == "__main__":
     unittest.main()
