@@ -1,14 +1,13 @@
 # Taal: de kaart (L3–L6, tot de demo)
 
-**Status:** in aanbouw (T1 en T2 in `main`, 9 en 10/12/2026; T3 in aanbouw op `t3-spelling`). De vader koos op 9/12 alle aanbevelingen hieronder en schoof de demo
+**Status:** in aanbouw (T1 en T2 in `main`, 9 en 10/12/2026; T3 gebouwd op `t3-spelling`, PR open). De vader koos op 9/12 alle aanbevelingen hieronder en schoof de demo
 6 maanden op: Taal wordt nu helemaal gebouwd vóór de demo, op ons eigen tempo. Deze kaart legt de 24 bronbestanden in
 deze map en het plan [docs/taal.md](../../docs/taal.md) samen, zoals [werk/wiskunde/README.md](../wiskunde/README.md)
 dat deed voor Wiskunde. **Er wordt gebouwd zodra de vader "actie" zegt**, versie per versie (zie Fasen).
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** zie de regel met ▶ in **Fasen** hieronder (versie, branch, wat af is, wat nog moet).
-- **Wacht op de vader:** niets (T3 kreeg "actie" op 10/12, het plan goedgekeurd); daarna de lijsten van T3 nakijken
-  in de PR.
+- **Wacht op de vader:** de PR van T3 (de lijsten nakijken, dan samenvoegen). Daarna T4 voorstellen.
 - **T3 in 3 commits:** (1) de lijsten `inhoud/taal/spelling/{eindletters,ei_au,doffe_klank}.json` (een gat als
   `"hon[d|t]"`, de eerste keuze is juist; `gat_uit` in `kern/taal/spelling.py`) + 3 onderwerpen (`taal.spelling.
   eindletters` prefix `el`, `taal.spelling.ei_au` prefix `ei`, `taal.spelling.doffe_klank` prefix `dk`) + leerlijnen +
@@ -82,7 +81,7 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
   het leerjaar) en de herhaalbak per woord (vraag 5); het gatenwoord (TB2), de foutenjager in een zin (TB1) en "welke
   schrijfwijze is juist?" (vraag 4). Onderwerpen: Meervoud, Verkleinwoord, Open en gesloten lettergreep (splitsen als
   stap op Makkelijk en Normaal, vraag 6).
-- [ ] ▶ **T3 · 0.57.0 · `t3-spelling`** (actie 10/12, in aanbouw): TC2 Spelling (2): d/t, b/p, ch/g aan het eind (verlengen als stap op Makkelijk en Normaal,
+- [ ] ▶ **T3 · 0.57.0 · `t3-spelling`** (actie 10/12, gebouwd, PR wacht op de vader): TC2 Spelling (2): d/t, b/p, ch/g aan het eind (verlengen als stap op Makkelijk en Normaal,
   vraag 7), ei/ij en au/ou, de doffe klank (-ig, -lijk), Gemengd (spelling).
 - [ ] **T4 · 0.58.0**: TC3 Tekens en leenwoorden: Hoofdletters en leestekens (TB1), Trema, apostrof, koppelteken
   (kiezen, vraag 8), Leenwoorden.
@@ -150,3 +149,23 @@ vader kijkt ze na in de PR (vraag 3). Wat er al is, blijft werken; geen migratie
   5de mag de uitzonderingen al zien.
 - Het groepje van de herhaalbak heeft het onderwerp ervoor (`mv/stad`, `vk/stad`): zo tellen ze apart. Geen migratie.
 - Het gewone antwoordvak neemt een apostrof alleen bij Spelling (`EXTRA_TEKENS`); de andere vakken veranderen niet.
+
+**T3 · 0.57.0**
+- De lijsten: eindletters 68, ei/ij-au/ou 69, doffe klank 52 woorden (wat minder dan de ±80/90/70 van het plan: geen
+  woorden die je met de andere letters ook kan schrijven, zoals reis/rijs, eis/ijs, wei/wij).
+- De keuzes in het gat staan op alfabet ("d of t", "ei of ij"): de volgorde verklapt niets.
+- Het gat toont het lidwoord ("de kra_ (b of p?)"): *krab* en *krap* zijn allebei een woord. Kiezen toont de zin
+  met ___ op de plaats van het woord.
+- De verlengstap alleen bij d, t, b, p, g en ch met een langer woord (dag, lach); bij -cht (nacht), -ds (steeds) en
+  woorden die je niet langer kan maken (toch, pech) meteen het gat. Een bijvoeglijk naamwoord verlengt met "een"
+  (rond → een ronde), een werkwoord met "wij" (lach → wij lachen).
+- Typen alleen bij de eindletters ("twee honden → één …", "wij lachen → ik …"); bij ei/ij en de doffe klank geen
+  typvraag (het woord staat er niet zonder gat).
+- De familie (ei/ij, au/ou) staat in de uitleg na het antwoord, niet in de tip: "treinen" zou het antwoord verklappen.
+- *belangrijk* staat bij -lijk (het klinkt ook als -uk); de uitleg zegt "met ij".
+- Doffe klank in het 3de: Makkelijk gebruikt de woorden van het 4de (er zijn geen woorden van het 3de of lager).
+- Denkfouten: `el_d_t`, `el_dt` (hondt), `el_b_p`, `el_g_ch`, `el_cht`, `el_ds`, `el_woordbeeld`, `ei_woordbeeld`,
+  `dk_ig_lijk`, `dk_uk`, `dk_ich`, `dk_heid`, `dk_voorvoegsel`, `sp_verleng`.
+- Spelling › Gemengd: een reeks van **10** (`DOMEIN_AANTAL`, zoals een gewone reeks; Gemengd oefenen blijft 20), met
+  de bestaande reeks van Gemengd oefenen (alleen wat al geoefend werd). Met één thema geldt "hoogstens 2 na elkaar"
+  per onderwerp. Geen nieuwe opslag-id; Verder op het beginscherm kent de reeks ("spelling gemengd · 10 vragen").

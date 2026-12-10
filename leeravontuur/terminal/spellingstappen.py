@@ -257,7 +257,7 @@ class SpellingInvoer(StappenHulp):
         # typen
         if k in ENTER:
             if not self.buf.strip():
-                self.melding, self.melding_rol = "Typ eerst het woord." if self.foutenjager else \
+                self.melding, self.melding_rol = "Typ eerst het woord." if self.foutenjager or self.nu.naam == "verleng" else \
                     "Typ eerst de letters.", "accent"
                 return None
             return self.kies(self.buf.strip())

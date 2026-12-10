@@ -2,6 +2,21 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.57.0 — Spelling: d/t aan het eind, ei/ij en au/ou, de doffe klank, Gemengd
+- **Taal › Spelling** heeft nu 7 onderwerpen. Nieuw: **d/t, b/p, ch/g aan het eind** (hond, web, dag, lach, nacht,
+  's avonds), **ei/ij, au/ou** (trein, tijd, auto, oud) en **De doffe klank (-ig, -lijk)** (gezellig, vriendelijk,
+  waarheid, verhaal, begin, geluk). Weer uit een woordenlijst met de regel en het leerjaar (189 woorden).
+- d/t, b/p, ch/g aan het eind: op Makkelijk en Normaal eerst een stap: **maak het woord langer** (één hond → twee …,
+  rond → een …, lach → wij …). Dan hoor je welke letter je schrijft. Met Tab (en altijd op Moeilijk) vul je meteen
+  het gat in.
+- De vragen: de letters in het gat ("de tr_n (ei of ij?)"), kiezen welke schrijfwijze past in een zin ("De ___
+  blaft naar de postbode."), de foutenjager en bij de eindletters ook typen ("twee honden → één …").
+- Het programma ziet de klassieke fouten (hont, hondt, nagt, trijn, gezellijk, prettug, waarhijd, vurhaal) en zegt
+  wat je kan doen, zonder het woord te verklappen. Na het antwoord zie je bij ei/ij en au/ou de familie van het woord
+  (tijd, tijdens, tijdschrift).
+- **Spelling › Gemengd**: een reeks van 10 vragen uit de onderwerpen van Spelling door elkaar (alleen wat je al
+  oefende, nooit meer dan 2 na elkaar uit hetzelfde onderwerp). Verder op het beginscherm start ze opnieuw.
+
 ## 0.56.0 — Spelling: meervoud, verkleinwoord, open en gesloten lettergreep
 - **Taal › Spelling** is geen grijs menu meer. Drie onderwerpen: **Meervoud** (-en, -s, 's, -eren, f wordt v, s
   wordt z, -ën met een trema, uitzonderingen zoals stad → steden), **Verkleinwoord** (-je, -tje, -pje, -etje, -kje,

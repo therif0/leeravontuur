@@ -315,7 +315,9 @@ class TestScherm(Basis):
         self.assertTrue(a and a[0]["juist"], a)
 
     def test_verlengen_fout_dan_tweede_kans(self):
-        scherm, a = self.speel_vraag(S.EINDLETTERS, "hond", "gat", [*"hond", OK, *[BS] * 4, *"honden", OK, "d", OK])
+        scherm, a = self.speel_vraag(S.EINDLETTERS, "hond", "gat",
+                                     [OK, *"hond", OK, *[BS] * 4, *"honden", OK, "d", OK])
+        self.assertTrue(self.ergens(scherm, "Typ eerst het woord."))
         self.assertTrue(self.ergens(scherm, "Maak het woord langer: twee …"))
         self.assertTrue(self.ergens(scherm, "Juist, met een tweede kans bij: het verlengen."))
         self.assertIn('"eerste_fout": "verleng"', a[0]["extra"])
