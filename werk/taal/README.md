@@ -1,18 +1,19 @@
 # Taal: de kaart (L3–L6, tot de demo)
 
-**Status:** in aanbouw (T1 in `main` 9/12/2026; T2 klaar op `t2-spelling`, wacht op de vader). De vader koos op 9/12 alle aanbevelingen hieronder en schoof de demo
+**Status:** in aanbouw (T1 en T2 in `main`, 9 en 10/12/2026; T3 in aanbouw op `t3-spelling`). De vader koos op 9/12 alle aanbevelingen hieronder en schoof de demo
 6 maanden op: Taal wordt nu helemaal gebouwd vóór de demo, op ons eigen tempo. Deze kaart legt de 24 bronbestanden in
 deze map en het plan [docs/taal.md](../../docs/taal.md) samen, zoals [werk/wiskunde/README.md](../wiskunde/README.md)
 dat deed voor Wiskunde. **Er wordt gebouwd zodra de vader "actie" zegt**, versie per versie (zie Fasen).
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** zie de regel met ▶ in **Fasen** hieronder (versie, branch, wat af is, wat nog moet).
-- **Wacht op de vader:** de lijsten van T2 nakijken in de PR (de woorden per regel en leerjaar, de zinnen, de
-  denkfoutteksten, de menuteksten), dan samenvoegen; T3 pas na "actie".
-- **T2 in 3 commits:** (1) de woordenlijsten `leeravontuur/inhoud/taal/spelling/*.json` + `kern/taal/spelling.py` (de
-  foutmakers per regel, 3 onderwerpen, groepje `mv/woord`) + 3 leerlijnen + kern-tests; (2) invoer `spelling` (gewoon
-  vak, met apostrof) en `SpellingInvoer` (`terminal/spellingstappen.py`: foutenjager en splitsen, Tab = meteen
-  typen) + het menu + schermtests; (3) het bewijs, de documenten en de PR.
+- **Wacht op de vader:** niets (T3 kreeg "actie" op 10/12, het plan goedgekeurd); daarna de lijsten van T3 nakijken
+  in de PR.
+- **T3 in 3 commits:** (1) de lijsten `inhoud/taal/spelling/{eindletters,ei_au,doffe_klank}.json` (een gat als
+  `"hon[d|t]"`, de eerste keuze is juist; `gat_uit` in `kern/taal/spelling.py`) + 3 onderwerpen (`taal.spelling.
+  eindletters` prefix `el`, `taal.spelling.ei_au` prefix `ei`, `taal.spelling.doffe_klank` prefix `dk`) + leerlijnen +
+  `tests/test_t3_spelling.py`; (2) de verlengstap (Makkelijk en Normaal: eerst het langere woord typen, dan het gat),
+  Gemengd (een reeks over de 6 onderwerpen van Spelling), het menu (7 items), schermtests; (3) bewijs, documenten, PR.
 - **Bewijs per versie:** de suite, de lange aapjestest, Gemengd, tmux 80×24 en 120×40 (toetsen en muis); VERSIE,
   CHANGELOG, README, `python3 docs/tools/handleiding.py`; een nieuw onderwerp in `NOG_TE_BESCHRIJVEN`.
 - **Valkuilen:** een woordenlijst of tekst voor het kind wordt altijd door de vader nagekeken vóór ze in `main` komt;
@@ -66,7 +67,7 @@ De 6 domeinen van taal.md blijven (geen nieuw domein vóór de demo):
 ## Fasen (▶ = nu; elke versie een eigen branch en PR, gestapeld zoals W8–W9)
 De demo schoof 6 maanden op (de vader, 9/12): alle clusters komen vóór de demo, in deze volgorde. Elke versie stopt
 pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tegelijk") zodra de vader dat zegt.
-- [x] **T1 · 0.55.0 · `t1-woordsoorten`** (gebouwd 9/12, PR open, gestapeld op `taal-plan`): TC1 Woordsoorten + TC5 Alle tijden.
+- [x] **T1 · 0.55.0 · `t1-woordsoorten`** (in `main` 9/12, therif0/leeravontuur#137): TC1 Woordsoorten + TC5 Alle tijden.
   **Deelplan:** (1) De zinnen: elk woord van de nagekeken zinnen en van de zinnenmachine krijgt zijn woordsoort
   (vandaag deels; een test bewaakt dat er geen woord zonder soort meer is). (2) **Woordsoorten aanduiden**
   (`taal.woordsoorten.aanduiden`, het grijze domein wordt echt): het invoer-object van Zinsdelen (TB1), stap voor stap
@@ -77,11 +78,11 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
   (`taal.werkwoordspelling.alle_tijden`, het 6de onderwerp, vraag 9): welke tijd is het (ott, ovt, vtt, vvt; keuze),
   zet in de tijd, hebben of zijn (denkfout `ww_hulpww`), de gebiedende wijs; de werkwoordenlijst (144) krijgt per
   werkwoord het hulpwerkwoord (Claude vult in, de vader kijkt na in de PR).
-- [ ] ▶ **T2 · 0.56.0 · `t2-spelling`** (actie 9/12; gebouwd in 3 commits, PR open, wacht op de vader): TC2 Spelling (1): de woordenlijst met een regel per woord (TB4, `inhoud/taal/spelling/…`, met
+- [x] **T2 · 0.56.0 · `t2-spelling`** (in `main` 10/12, therif0/leeravontuur#138): TC2 Spelling (1): de woordenlijst met een regel per woord (TB4, `inhoud/taal/spelling/…`, met
   het leerjaar) en de herhaalbak per woord (vraag 5); het gatenwoord (TB2), de foutenjager in een zin (TB1) en "welke
   schrijfwijze is juist?" (vraag 4). Onderwerpen: Meervoud, Verkleinwoord, Open en gesloten lettergreep (splitsen als
   stap op Makkelijk en Normaal, vraag 6).
-- [ ] **T3 · 0.57.0**: TC2 Spelling (2): d/t, b/p, ch/g aan het eind (verlengen als stap op Makkelijk en Normaal,
+- [ ] ▶ **T3 · 0.57.0 · `t3-spelling`** (actie 10/12, in aanbouw): TC2 Spelling (2): d/t, b/p, ch/g aan het eind (verlengen als stap op Makkelijk en Normaal,
   vraag 7), ei/ij en au/ou, de doffe klank (-ig, -lijk), Gemengd (spelling).
 - [ ] **T4 · 0.58.0**: TC3 Tekens en leenwoorden: Hoofdletters en leestekens (TB1), Trema, apostrof, koppelteken
   (kiezen, vraag 8), Leenwoorden.
