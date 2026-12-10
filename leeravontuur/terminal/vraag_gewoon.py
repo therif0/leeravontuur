@@ -24,7 +24,7 @@ from .invoer import _Meetvlak
 from .kladblad import LEEG_ENTER, Kladblad, kort
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .tekst import hint_regels, regels, uitleg_regels
-from .werkwijze import ANTWOORD, GEEN_TWEEDE_KANS, INVOER, KLAD, KLAD_BREED, VAK, VAK_STANDAARD
+from .werkwijze import ANTWOORD, EXTRA_TEKENS, GEEN_TWEEDE_KANS, INVOER, KLAD, KLAD_BREED, VAK, VAK_STANDAARD
 
 RUSTIG = curses.KEY_F3  # Rustig: alleen Vraag, Antwoord en Klad (de keuze van het kind wordt onthouden)
 
@@ -146,7 +146,7 @@ class GewoneVraag:
             elif k not in ENTER:
                 if digi and (ch := teken_van(k)) is not None and klok_cijfers(t.buf + ch) is None:
                     return  # het klokje neemt alleen wat een tijdstip kan worden
-                t.buf = s.bewerk(t.buf, k, VAK.get(v.invoer, VAK_STANDAARD))
+                t.buf = s.bewerk(t.buf, k, VAK.get(v.invoer, VAK_STANDAARD), EXTRA_TEKENS.get(v.invoer, ""))
                 t.melding = ""
                 return
             getal = o.lees_vraag(v, t.buf)

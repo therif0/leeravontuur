@@ -4,6 +4,7 @@ Wat nog niet gebouwd is, staat er al als een domein zonder onderwerpen: in het m
 """
 
 from ...kern.taal import alle_tijden as AT
+from ...kern.taal import spelling as SP
 from ...kern.taal import werkwoorden as WW
 from ...kern.taal import woordsoorten as WS
 from ...kern.taal import zinsontleding as ZO
@@ -13,6 +14,7 @@ from . import modi as M
 ZINSONTLEDING = "Zinsontleding"
 WERKWOORDSPELLING = "Werkwoordspelling"
 WOORDSOORTEN = "Woordsoorten"
+SPELLING = "Spelling"
 
 
 def oefenaar(id_, label, kern, domein, spiek):
@@ -43,7 +45,12 @@ TAAL = Vak("taal", "Taal", (
         oefenaar("woordsoorten.aanduiden", "Woordsoorten aanduiden", WS.WOORDSOORTEN_AANDUIDEN, WOORDSOORTEN,
                  "Woordsoorten"),
     ), "zn, lidw, bn, ww …"),
-    Domein("taal.spelling", "Spelling", (), "meervoud, verkleinwoord, ei/ij, au/ou …"),
+    Domein("taal.spelling", SPELLING, (
+        oefenaar("spelling.meervoud", "Meervoud", SP.MEERVOUD, SPELLING, "Meervoud"),
+        oefenaar("spelling.verkleinwoord", "Verkleinwoord", SP.VERKLEINWOORD, SPELLING, "Verkleinwoord"),
+        oefenaar("spelling.lettergreep", "Open en gesloten lettergreep", SP.LETTERGREEP, SPELLING,
+                 "Open en gesloten lettergreep"),
+    ), "meervoud, verkleinwoord, ei/ij, au/ou …"),
     Domein("taal.woordenschat", "Woordenschat", (), "synoniemen, uitdrukkingen, spreekwoorden"),
     Domein("taal.lezen", "Begrijpend lezen", (), "een tekst lezen en vragen beantwoorden"),
 ), "zinsontleding, woordsoorten, spelling …")

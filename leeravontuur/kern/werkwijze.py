@@ -24,6 +24,8 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
          "invultabel": "Typ het getal in het lege vakje · pijltjes, Tab of klik = ander vakje · Enter = klaar",
          "raster": "Pijltjes + spatie (of klik) = een vakje kleuren of weer wit maken · Enter = klaar",
          "rest": "Typ het getal en de rest, bv. 7 r 1 (of 7 rest 1), en druk Enter.",
+         "spelling": "Typ het woord en druk Enter (auto's: met ').",
+         "spelling_gat": "Typ de letters voor de _ en druk Enter.",
          "breuk_gestapeld": "Typ de teller, dan / (of ↓) en de noemer. Gemengd getal: eerst het gehele getal en een "
                             "spatie."}
 ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 3/4).",
@@ -37,6 +39,7 @@ ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 
               "klokwoord": "Typ bv. kwart over drie, half vier of vijf voor half vier.",
               "getalwoord": "Typ het getal in woorden, met letters (geen cijfers).",
               "rest": "Typ bv. 7 r 1: het getal, een r en de rest.",
+              "spelling": "Typ het woord in letters.", "spelling_gat": "Typ de letters die ontbreken.",
               "breuk_gestapeld": "Typ de teller, dan / (of ↓) en de noemer, bv. 3/4."}
 
 
@@ -46,6 +49,8 @@ def soort_hint(v):
         return "vergelijk_gelijk"
     if v.invoer == "breuk" and getattr(v, "gestapeld", False):
         return "breuk_gestapeld"
+    if v.invoer == "spelling" and isinstance(v.data, dict) and v.data.get("vorm") == "gat":
+        return "spelling_gat"
     return v.invoer
 
 

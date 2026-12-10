@@ -18,6 +18,7 @@ from types import SimpleNamespace
 
 from . import indeling as I
 from . import vak
+from . import spellingstappen as ST
 from . import werkwoord as WW
 from . import woordsoorten as WS
 from . import zinsdelen as ZD
@@ -53,7 +54,8 @@ def teken_verhaal(s, y, x, lijnen, vanaf):
             nr += 1
 
 
-TAAL = {"zinsdelen": ZD.ZinsdelenInvoer, "woordsoorten": WS.WoordsoortenInvoer, "werkwoord": WW.WerkwoordInvoer}  # de invoer-objecten van Taal
+TAAL = {"zinsdelen": ZD.ZinsdelenInvoer, "woordsoorten": WS.WoordsoortenInvoer, "werkwoord": WW.WerkwoordInvoer,
+        "spellingstappen": ST.SpellingInvoer}  # de invoer-objecten van Taal
 
 
 class VraagstukVakken:

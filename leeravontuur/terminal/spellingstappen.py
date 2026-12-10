@@ -1,0 +1,324 @@
+"""Spelling in stappen (Taal › Spelling, T2 0.56.0): de foutenjager en het splitsen in lettergrepen. Een
+invoer-object voor de schermen met vakken (terminal/taalvakken.py), zoals de werkwoordmachine (terminal/werkwoord.py).
+
+- De foutenjager (de vader 9/12, vraag 4): een zin met één fout geschreven woord. Stap 1: wijs het woord aan (←→ en
+  Enter, of een klik). Stap 2: typ het juist.
+- Open en gesloten lettergreep op Makkelijk en Normaal (vraag 6): stap 1 = hoe splits je, lange of korte klank (een
+  cijfer, ↑↓ en Enter, of een klik); stap 2 = de letters op de plaats van _ typen.
+- Tab = meteen typen (en terug). Per stap één tweede kans, daarna de uitleg en de volgende stap.
+De stappen, het nakijken en de denkfouten komen uit de kern (kern/taal/spelling.py).
+"""
+
+import curses
+import textwrap
+
+from ..kern.taal import spelling as S
+from ..kern.taal.zinnen import LT
+from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
+from .stappenhulp import StappenHulp
+
+MAX_WOORD = 20         # zoveel letters kan je typen (zoals het gewone vak, VAK["spelling"])
+
+# hoe een stap heet in het vak Stappen
+STAP_NAAM = {"woord": "fout woord", "splits": "splitsen", "vorm": "schrijven"}
+# hoe een stap heet in "Juist, met een tweede kans bij: …"
+NAAM = {"woord": "het foute woord", "splits": "het splitsen", "vorm": "het woord"}
+
+
+class SpellingInvoer(StappenHulp):
+
+    def __init__(self, v, o):
+        self.v, self.o, self.zin = v, o, v.model
+        self.foutenjager = v.data.get("vorm") == "foutenjager"
+        self.alle = S.stappen(v)
+        self.kan_wisselen = len(self.alle) > 1
+        self.direct = False
+        self.stappen = self.alle
+        self.stap, self.keuze, self.buf = 0, 0, ""
+        self.plekken = [i for i, w in enumerate(self.zin.woorden) if w.soort != LT] if self.foutenjager else []
+        if self.plekken:
+            self.keuze = self.plekken[0]
+        self.gedaan, self.pogingen, self.mislukt = {}, {}, []
+        self.begin_hulp()
+        self.eerste_fout, self.diagnose, self.fouten = None, None, 0
+        self.melding, self.melding_rol = "", "fout"
+        self.cursor_pos, self.extra, self.uitleg_na = None, None, []
+        self.hint = ""
+        self.getypt = ""
+
+    @property
+    def nu(self):
+        return self.stappen[min(self.stap, len(self.stappen) - 1)]
+
+    # ---- vorm ---------------------------------------------------------------------------------------
+    def knoppen(self):
+        if self.nu.soort == "keuze":
+            k = [("↑↓", "kies", None), ("Enter", "ok", ENTER_TOETS)]
+        elif self.nu.soort == "woord":
+            k = [("←→", "woord", None), ("Enter", "kies", ENTER_TOETS)]
+        else:
+            k = [("Enter", "controleren", ENTER_TOETS)]
+        k.append(("F1", "tip", HULP))
+        if self.kan_wisselen:
+            k.append(("Tab", "stappen" if self.direct else "meteen typen", TAB))
+        return k + [("Esc", "stoppen", ESC)]
+
+    stappen_breed = None  # gezet door het scherm (zoals bij de werkwoordmachine)
+    stappen_hoog = None
+
+    @property
+    def toon_stappen(self):
+        return len(self.stappen) > 1
+
+    def tab_tekst(self):
+        return ("Tab stappen" if self.direct else "Tab meteen typen") if self.kan_wisselen else ""
+
+    def opdracht_regels(self, breed):
+        stap = self.nu
+        kop = stap.vraag if len(self.stappen) == 1 else f"Stap {self.stap + 1} van {len(self.stappen)}: {stap.vraag}"
+        uit = [(r, "bold") for r in textwrap.wrap(kop, breed)]
+        if stap.sub and not self.foutenjager:
+            uit += [(r, "dim") for r in textwrap.wrap(stap.sub, breed)]
+        return uit
+
+    def hint_tekst(self):
+        return {"keuze": "↑↓ of het cijfer, Enter = kies", "woord": "←→ woord, Enter = dit woord is fout"
+                }.get(self.nu.soort, "Typ het woord, Enter = klaar" if self.foutenjager else
+                      "Typ de letters, Enter = klaar")
+
+    def tip_aantal(self):
+        return len(self.nu.tips) or 1
+
+    def spiek_kop(self):
+        return self.nu.kop
+
+    def juist_getypt(self):
+        return bool(self.getypt) and self.o.nakijken(self.v, self.getypt)
+
+    def na_regels(self, examen):
+        uit = [(f"Jij schreef: ‘{self.getypt}’", "")] if self.getypt and (examen or not self.juist_getypt()) else []
+        if not examen:
+            uit += [("", ""), ("Zo schrijf je het:", "bold")]
+        return uit
+
+    def vak_hoogte(self, breed, uitslag=None, examen=False):
+        return self.teken_vak(None, 0, 0, breed, uitslag, examen)
+
+    def teken_vak(self, s, y, x, breed, uitslag=None, examen=False):
+        """Het werk in Vraag: de zin (foutenjager) of de keuzes en het woord met het gat. Nagekeken: de zin of het
+        woord zoals het hoort. Geeft het aantal rijen; met s = None wordt er alleen gemeten."""
+        y0 = y
+        w = self.o.w(self.v)
+        if uitslag is not None:
+            if examen:
+                return 0
+            if self.foutenjager:
+                return self.leg_zin(s, y, x, breed, juist=True)
+            if s:
+                s.put(y, x, f"{S.juist(w)}  ({w['lettergrepen']})"[:breed], "goed")
+            return 1
+        stap = self.nu
+        if self.foutenjager:
+            y += self.leg_zin(s, y, x, breed)
+        if stap.soort == "keuze":
+            y += 1 if y > y0 else 0
+            for i, tekst in enumerate(stap.opties):
+                regel = f" {i + 1}  {tekst} "
+                if s:
+                    s.put(y, x, regel[:breed], "cursor" if i == self.keuze else "")
+                    s.zones.voeg(y, x, 1, min(len(regel), breed), ("optie", i))
+                y += 1
+        elif stap.soort == "typ":
+            y += 1 if y > y0 else 0
+            voor = f"{self.v.data.get('fout', '')} →" if self.foutenjager else stap.voor
+            if s:
+                s.put(y, x, voor[:breed], "bold")
+                tx = x + len(voor) + 1
+                s.tekstvak(y, tx, self.buf, min(MAX_WOORD, max(4, breed - len(voor) - 3)), "veld")
+                self.cursor_pos = (y, tx + 1 + len(self.buf))
+            y += 1
+        return y - y0
+
+    def leg_zin(self, s, y, x, breed, juist=False):
+        """De zin woord per woord (een lange zin breekt af). Bij het aanwijzen: elk woord klikbaar, het gekozen woord
+        met een streep eronder; daarna staat het foute woord in de kleur van fout. Geeft het aantal rijen."""
+        zoeken = not juist and self.nu.soort == "woord"
+        plek = self.v.data.get("plek")
+        goed = S.juist(self.o.w(self.v))
+        cx, rij, stap = x, 0, 2 if zoeken else 1
+        for i, wd in enumerate(self.zin.woorden):
+            t = wd.tekst
+            if juist and i == plek:
+                t = goed[:1].upper() + goed[1:] if t[:1].isupper() else goed
+            lt = wd.soort == LT
+            spatie = 0 if lt or cx == x else 1
+            if cx > x and cx + spatie + len(t) > x + breed:
+                cx, rij, spatie = x, rij + stap, 0
+            cx += spatie
+            if juist and i == plek:
+                rol = "goed"
+            elif not juist and i == plek and "woord" in self.gedaan:
+                rol = "fout"
+            elif zoeken and i == self.keuze:
+                rol = "bold"
+            else:
+                rol = ""
+            if s:
+                s.put(y + rij, cx, t[:breed], rol)
+                if zoeken and not lt:
+                    s.zones.voeg(y + rij, cx, 1, len(t), ("woord", i))
+                    if i == self.keuze:
+                        s.put(y + rij + 1, cx, "▀" * len(t), "accent")
+            cx += len(t)
+        return rij + stap
+
+    def stappen_regels(self, uitslag=None, examen=False):
+        """Het vak Stappen: ✔ gedaan (met het antwoord eronder), ✘ niet gevonden, ▸ nu."""
+        nagekeken = uitslag is not None
+        uit = []
+        breed = (self.stappen_breed or 99) - 5
+        for nr, st in enumerate(self.stappen, 1):
+            vorm = st.naam == "vorm"
+            klaar = st.naam in self.gedaan or (vorm and nagekeken)
+            if examen and klaar:
+                teken, r = "·", ""
+            elif st.naam in self.mislukt or (vorm and nagekeken and not self.juist_getypt()):
+                teken, r = "✘", "fout"
+            elif klaar:
+                teken, r = "✔", "goed"
+            elif not nagekeken and nr - 1 == self.stap:
+                teken, r = "▸", "bold"
+            else:
+                teken, r = " ", "dim"
+            uit.append((f"{teken} {nr}  {STAP_NAAM.get(st.naam, st.naam)}", r, None))
+            tekst = (S.juist(self.o.w(self.v)) if vorm else self.gedaan.get(st.naam, "")) \
+                if klaar and not examen else ""
+            if tekst:
+                uit.append((f"     {tekst if len(tekst) <= breed else tekst[:breed - 1] + '…'}", "", None))
+        return uit
+
+    # ---- toetsen ------------------------------------------------------------------------------------
+    def toets(self, k):
+        stap = self.nu
+        if isinstance(k, tuple) and k[0] != "teken":
+            if k[0] == "optie" and stap.soort == "keuze" and k[1] < len(stap.opties):
+                self.keuze = k[1]
+                return self.kies(k[1])
+            if k[0] == "woord" and stap.soort == "woord" and k[1] in self.plekken:
+                self.keuze = k[1]
+                return self.kies(k[1])
+            return None
+        if k == HULP:
+            self.geef_tip(self.nu.tips, self.nu.kop)
+            return None
+        if k == TAB:
+            if self.kan_wisselen:
+                self.wissel()
+            return None
+        if stap.soort == "woord":
+            i = self.plekken.index(self.keuze) if self.keuze in self.plekken else 0
+            if k == curses.KEY_LEFT:
+                self.keuze = self.plekken[max(0, i - 1)]
+            elif k == curses.KEY_RIGHT:
+                self.keuze = self.plekken[min(len(self.plekken) - 1, i + 1)]
+            elif k in ENTER:
+                return self.kies(self.keuze)
+            else:
+                return None
+            self.melding = ""
+            return None
+        if stap.soort == "keuze":
+            n = len(stap.opties)
+            if k in (curses.KEY_UP, curses.KEY_LEFT):
+                self.keuze = (self.keuze - 1) % n
+            elif k in (curses.KEY_DOWN, curses.KEY_RIGHT):
+                self.keuze = (self.keuze + 1) % n
+            elif k in ENTER:
+                return self.kies(self.keuze)
+            else:
+                ch = teken_van(k) or ""
+                if ch.isdigit() and 1 <= int(ch) <= n:
+                    self.keuze = int(ch) - 1
+                    return self.kies(self.keuze)
+                return None
+            self.melding = ""
+            return None
+        # typen
+        if k in ENTER:
+            if not self.buf.strip():
+                self.melding, self.melding_rol = "Typ eerst het woord." if self.foutenjager else \
+                    "Typ eerst de letters.", "accent"
+                return None
+            return self.kies(self.buf.strip())
+        if k in BACKSPACE or k == curses.KEY_DC:
+            self.buf = self.buf[:-1]
+        else:
+            ch = teken_van(k)
+            if ch is None or not (ch.isalpha() or ch in "'’-") or len(self.buf) >= MAX_WOORD:
+                return None
+            self.buf += ch
+        self.melding = ""
+        return None
+
+    def wissel(self):
+        """Tab: van de stappen naar meteen typen en terug. Wat al gevonden was, blijft staan."""
+        self.direct = not self.direct
+        if self.direct:
+            self.stappen, self.stap = S.stappen(self.v, direct=True), 0
+        else:
+            self.stappen = self.alle
+            self.stap = next((i for i, st in enumerate(self.alle) if st.naam not in self.gedaan), len(self.alle) - 1)
+        if self.nu.naam != "vorm":
+            self.buf = ""
+        self.keuze = self.plekken[0] if self.nu.soort == "woord" and self.plekken else 0
+        self.melding = ""
+        self.tip_nr, self.tiptekst, self.tip_getoond = 0, "", 0
+
+    # ---- een stap nakijken --------------------------------------------------------------------------
+    def kies(self, antwoord):
+        stap = self.nu
+        if S.nakijken_stap(stap, antwoord):
+            if stap.naam == "vorm":
+                return self.klaar(antwoord)
+            self.gedaan[stap.naam] = S.kort(stap, self.v)
+            self.melding, self.melding_rol = "✔ " + stap.uitleg, "goed"
+            return self.volgende()
+        d = S.diagnose_stap(self.v, stap, antwoord)
+        self.pogingen[stap.naam] = self.pogingen.get(stap.naam, 0) + 1
+        if self.eerste_fout is None:
+            self.eerste_fout = stap.naam
+        if self.diagnose is None and d:
+            self.diagnose = d
+        if self.pogingen[stap.naam] == 1 and self.tweede_kans:
+            self.melding = "✘ " + (d[1] if d else "Nog niet juist. Probeer nog eens (F1 = tip).")
+            self.melding_rol = "fout"
+            return None
+        if stap.naam == "vorm":
+            return self.klaar(antwoord)
+        self.mislukt.append(stap.naam)
+        self.gedaan[stap.naam] = S.kort(stap, self.v)
+        self.melding, self.melding_rol = "✘ " + stap.uitleg, "fout"
+        return self.volgende()
+
+    def volgende(self):
+        self.stap += 1
+        self.buf = ""
+        self.keuze = 0
+        self.tip_nr, self.tiptekst, self.tip_getoond = 0, "", 0
+        return None
+
+    # ---- klaar --------------------------------------------------------------------------------------
+    def klaar(self, getypt):
+        self.getypt = S.normaal(getypt)
+        juist = self.o.nakijken(self.v, self.getypt)
+        namen = ", ".join(dict.fromkeys(NAAM.get(n, n) for n in self.pogingen))
+        self.extra = {"spelling": 1, "tips": self.tips, "eerste_fout": self.eerste_fout,
+                      "mislukt": list(self.mislukt), "direct": self.direct}
+        if juist and self.eerste_fout is None:
+            kop = "Meteen juist!"
+        elif juist:
+            kop = f"Juist, met een tweede kans bij: {namen}."
+        else:
+            kop = "Zo schrijf je het:"
+        self.uitleg_na = [kop, *self.o.uitleg(self.v)]
+        return self.getypt, self.getypt
