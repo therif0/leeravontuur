@@ -29,6 +29,7 @@ BEWAARD = {
     "taal.werkwoordspelling.vt_sterk", "taal.werkwoordspelling.vd", "taal.werkwoordspelling.naar_vt",
     "taal.werkwoordspelling.alle_tijden", "taal.woordsoorten.aanduiden",
     "taal.spelling.meervoud", "taal.spelling.verkleinwoord", "taal.spelling.lettergreep",
+    "taal.spelling.eindletters", "taal.spelling.ei_au", "taal.spelling.doffe_klank",
     "wiskunde.eenheden.omzetten",
     "wiskunde.getallen.plaatswaarde", "wiskunde.getallen.afronden", "wiskunde.getallen.deelbaarheid",
     "wiskunde.getallen.getallenlijn",
@@ -169,6 +170,8 @@ class TestModiStarten(unittest.TestCase):
                         self.assertIn(CU.MODI[naam], beelden[0])
                     elif o.id.endswith("zelf_kiezen"):
                         self.assertIn("Duid minstens 2 eenheden", beelden[0])
+                    elif not o.opslag:  # Gemengd in een domein (Spelling): een nieuw kind oefende nog niets
+                        self.assertIn("nog niets geoefend", beelden[0])
                     else:
                         self.assertIn("Hoe moeilijk?", beelden[0])
 
@@ -210,7 +213,7 @@ class TestNavigatie(TestModiStarten):
                         beeld = self.speel([OK, OK, *keuzes])[-1]
                         self.assertIn(o.label, self.app.s.kruimel)  # de volledige broodkruimel
                         self.assertTrue(any(t in beeld for t in ("Hoe moeilijk?", "Duid minstens", "Som 1 van",
-                                                                   "Nog ")), beeld)
+                                                                   "Nog ", "nog niets geoefend")), beeld)
 
     def test_terug_op_hetzelfde_onderwerp(self):
         """Na een spiekbrief (of oefening) staat dezelfde keuze nog gemarkeerd: de voetregel is die van dat onderwerp."""

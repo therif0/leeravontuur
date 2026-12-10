@@ -2,15 +2,26 @@
 De lijsten met een gat ("hon[d|t]"), gat_uit, de foutmakers en de denkfouten, de vragen per leerjaar, de herhaalbak
 per woord en de verlengstap."""
 
+import curses
 import json
 import random
 import textwrap
 import unittest
+from collections import Counter
 
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
-from leeravontuur.kern import leerlijnen
+from leeravontuur.kern import leerlijnen, reeks
 from leeravontuur.kern.onderwerp import ONDERWERPEN
 from leeravontuur.kern.taal import spelling as S
+from leeravontuur.terminal import curriculum as CU
+try:
+    from .test_gemengd import geoefend
+    from .test_schermen import ESC, OK, Basis, naar
+    from .test_t2_spelling import vaste_vraag
+except ImportError:
+    from test_gemengd import geoefend
+    from test_schermen import ESC, OK, Basis, naar
+    from test_t2_spelling import vaste_vraag
 
 SOORTEN = ("el", "ei", "dk")
 ONDERWERP = {"el": S.EINDLETTERS, "ei": S.EI_AU, "dk": S.DOFFE_KLANK}
@@ -278,6 +289,98 @@ class TestDenkfouten(unittest.TestCase):
                 self.assertLessEqual(len(regel), 56, regel)
         self.assertIn("twee honden", S.uitleg("el", S.woord_van("el", "hond"))[0])
         self.assertIn("Familie: treinen", S.uitleg("ei", S.woord_van("ei", "trein"))[0])
+
+
+BS = curses.KEY_BACKSPACE
+TAB = "\t"
+SPELLING = ("taal.spelling.meervoud", "taal.spelling.verkleinwoord", "taal.spelling.lettergreep",
+            "taal.spelling.eindletters", "taal.spelling.ei_au", "taal.spelling.doffe_klank")
+
+
+class TestScherm(Basis):
+    def speel_vraag(self, o, woord, vorm, toetsen, niveau=OK):
+        with vaste_vraag(o, woord, vorm):
+            scherm, app = self.speel([*naar(o.id, "Enter", niveau=niveau), *toetsen, ESC, ESC])
+        for b in scherm.beelden:
+            for regel in b.splitlines():
+                self.assertLessEqual(len(regel), 80, regel)
+        return scherm, app.opslag.recente_antwoorden(app.kind.id, o.id, 5)
+
+    def test_verlengen_dan_het_gat(self):
+        scherm, a = self.speel_vraag(S.EINDLETTERS, "hond", "gat", [*"honden", OK, "d", OK])
+        self.assertTrue(self.ergens(scherm, "Stap 1 van 2: Maak het woord langer."))
+        self.assertTrue(self.ergens(scherm, "Stap 2 van 2: Typ wat er op de plaats van _ komt: d of t?"))
+        self.assertTrue(self.ergens(scherm, "Meteen juist!"))
+        self.assertTrue(self.ergens(scherm, "hond  (twee honden)"))
+        self.assertTrue(a and a[0]["juist"], a)
+
+    def test_verlengen_fout_dan_tweede_kans(self):
+        scherm, a = self.speel_vraag(S.EINDLETTERS, "hond", "gat", [*"hond", OK, *[BS] * 4, *"honden", OK, "d", OK])
+        self.assertTrue(self.ergens(scherm, "Maak het woord langer: twee …"))
+        self.assertTrue(self.ergens(scherm, "Juist, met een tweede kans bij: het verlengen."))
+        self.assertIn('"eerste_fout": "verleng"', a[0]["extra"])
+
+    def test_tab_en_moeilijk(self):
+        scherm, a = self.speel_vraag(S.EINDLETTERS, "hond", "gat", [TAB, "d", OK])
+        self.assertTrue(self.ergens(scherm, "Tab stappen"))
+        self.assertTrue(a and a[0]["juist"], a)
+        scherm, a = self.speel_vraag(S.EINDLETTERS, "hond", "gat", ["t", OK, BS, "d", OK], niveau="3")
+        self.assertFalse(self.ergens(scherm, "Stap 1 van"))
+        self.assertTrue(self.ergens(scherm, "de hon_  (d of t?)"))
+        self.assertTrue(self.ergens(scherm, "hoor je dan een d of een t?"))
+
+    def test_foutenjager_met_de_muis(self):
+        scherm, a = self.speel_vraag(S.EI_AU, "trein", "foutenjager", [("klik_op", ("woord", 1)), *"trein", OK])
+        self.assertTrue(self.ergens(scherm, "De trijn vertrekt"))
+        self.assertTrue(self.ergens(scherm, "Meteen juist!"))
+        self.assertTrue(a and a[0]["juist"], a)
+
+    def test_kiezen_met_de_zin(self):
+        o = S.DOFFE_KLANK
+        v = o.vraag(S.woord_van("dk", "gezellig"), "kies", o.parameters("5"), random.Random(1))
+        self.assertEqual(sorted(v.model.opties), ["gezellig", "gezellijk", "gezelluk"])
+        scherm, a = self.speel_vraag(o, "gezellig", "kies", [])
+        self.assertTrue(self.ergens(scherm, "Welke schrijfwijze past? Het was een ___ feest."))
+        self.assertFalse(self.ergens(scherm, "feest. ?"))   # een zin met een gat krijgt geen ? erachter
+
+    def test_in_het_menu(self):
+        scherm, _ = self.speel([*naar(S.DOFFE_KLANK.id, "Enter", niveau=None), ESC, ESC, ESC])
+        for label in ("d/t, b/p, ch/g aan het eind", "ei/ij, au/ou", "De doffe klank (-ig, -lijk)", "Gemengd"):
+            self.assertTrue(self.ergens(scherm, label), label)
+
+
+class TestGemengd(Basis):
+    def met_spelling(self):
+        o = self.opslag(("Test", "5"))
+        geoefend(o, o.kinderen()[0].id, *SPELLING)
+        return o
+
+    def test_de_reeks_komt_uit_de_zes_onderwerpen(self):
+        o = self.met_spelling()
+        d, ids = next((d, ids) for _, d, ids in CU.gemengd_themas() if d.id == "taal.spelling")
+        self.assertEqual(set(ids), set(SPELLING))
+        for seed in range(20):
+            keuze = reeks.kies_onderwerpen(o, o.kinderen()[0].id, {d.id: ids}, rng=random.Random(seed))
+            self.assertEqual(len(keuze), reeks.GEMENGD_AANTAL)
+            vids = [v for _, v in keuze]
+            self.assertLessEqual(set(vids), set(SPELLING))
+            self.assertGreaterEqual(len(Counter(vids)), 3)
+            for i in range(len(vids) - reeks.MAX_NA_ELKAAR):   # met één thema: hoogstens 2 na elkaar per onderwerp
+                self.assertGreater(len(set(vids[i:i + reeks.MAX_NA_ELKAAR + 1])), 1, vids)
+
+    def test_spelen_in_het_menu(self):
+        o = self.met_spelling()
+        scherm, app = self.speel([*naar("taal.spelling.gemengd", "Enter", niveau=None), ESC, OK], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Vraag 1 van 10"))
+        self.assertTrue(self.ergens(scherm, "Leeravontuur › Taal › Spelling › Gemengd"))
+        kop = next(r for b in scherm.beelden for r in b.splitlines() if "Vraag 1 van 10" in r)
+        labels = [CU.van_opslag(i)[0].label for i in SPELLING]   # het onderwerp staat boven de vraag
+        self.assertTrue(any(label in kop for label in labels), kop)
+        self.assertIn("spelling gemengd", app._vorige_voorstel()[0])
+
+    def test_nog_niets_geoefend(self):
+        scherm, _ = self.speel([*naar("taal.spelling.gemengd", "Enter", niveau=None), OK, ESC, ESC])
+        self.assertTrue(self.ergens(scherm, "In Spelling heb je nog niets geoefend."))
 
 
 if __name__ == "__main__":

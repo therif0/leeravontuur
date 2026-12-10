@@ -306,7 +306,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                     self.verwerk(o, v, uit[1] and not self.herkansing, items[nr] if items else None)
                     if uit[-1]:
                         return resultaten, True
-                volledig = (modus, len(vragen)) in (("reeks", REEKS), ("tabel", REEKS), ("gemengd", reeks.GEMENGD_AANTAL))
+                volledig = (modus, len(vragen)) in (("reeks", REEKS), ("tabel", REEKS), ("gemengd", reeks.GEMENGD_AANTAL),
+                                                    ("gemengd", reeks.DOMEIN_AANTAL))
                 if volledig and self.hulp.punten and all(r["goed"] for r in resultaten):
                     ses.bonus(P.BONUS_PERFECT, f"reeks van {len(vragen)} zonder fout")
             finally:
