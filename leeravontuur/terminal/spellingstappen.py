@@ -5,6 +5,8 @@ invoer-object voor de schermen met vakken (terminal/taalvakken.py), zoals de wer
   Enter, of een klik). Stap 2: typ het juist.
 - Open en gesloten lettergreep op Makkelijk en Normaal (vraag 6): stap 1 = hoe splits je, lange of korte klank (een
   cijfer, ↑↓ en Enter, of een klik); stap 2 = de letters op de plaats van _ typen.
+- d/t, b/p, ch/g aan het eind op Makkelijk en Normaal (T3, vraag 7): stap 1 = maak het woord langer (twee …, een …,
+  wij …: typen); stap 2 = de letters op de plaats van _ typen.
 - Tab = meteen typen (en terug). Per stap één tweede kans, daarna de uitleg en de volgende stap.
 De stappen, het nakijken en de denkfouten komen uit de kern (kern/taal/spelling.py).
 """
@@ -20,9 +22,9 @@ from .stappenhulp import StappenHulp
 MAX_WOORD = 20         # zoveel letters kan je typen (zoals het gewone vak, VAK["spelling"])
 
 # hoe een stap heet in het vak Stappen
-STAP_NAAM = {"woord": "fout woord", "splits": "splitsen", "vorm": "schrijven"}
+STAP_NAAM = {"woord": "fout woord", "splits": "splitsen", "verleng": "verlengen", "vorm": "schrijven"}
 # hoe een stap heet in "Juist, met een tweede kans bij: …"
-NAAM = {"woord": "het foute woord", "splits": "het splitsen", "vorm": "het woord"}
+NAAM = {"woord": "het foute woord", "splits": "het splitsen", "verleng": "het verlengen", "vorm": "het woord"}
 
 
 class SpellingInvoer(StappenHulp):
@@ -83,8 +85,8 @@ class SpellingInvoer(StappenHulp):
 
     def hint_tekst(self):
         return {"keuze": "↑↓ of het cijfer, Enter = kies", "woord": "←→ woord, Enter = dit woord is fout"
-                }.get(self.nu.soort, "Typ het woord, Enter = klaar" if self.foutenjager else
-                      "Typ de letters, Enter = klaar")
+                }.get(self.nu.soort, "Typ het woord, Enter = klaar" if self.foutenjager or self.nu.naam == "verleng"
+                      else "Typ de letters, Enter = klaar")
 
     def tip_aantal(self):
         return len(self.nu.tips) or 1
@@ -115,7 +117,7 @@ class SpellingInvoer(StappenHulp):
             if self.foutenjager:
                 return self.leg_zin(s, y, x, breed, juist=True)
             if s:
-                s.put(y, x, f"{S.juist(w)}  ({w['lettergrepen']})"[:breed], "goed")
+                s.put(y, x, self.juist_met_hulp(w)[:breed], "goed")
             return 1
         stap = self.nu
         if self.foutenjager:
@@ -138,6 +140,15 @@ class SpellingInvoer(StappenHulp):
                 self.cursor_pos = (y, tx + 1 + len(self.buf))
             y += 1
         return y - y0
+
+    @staticmethod
+    def juist_met_hulp(w):
+        """Na het nakijken: het woord, met de lettergrepen (bo-men) of het langere woord (twee honden)."""
+        if w.get("lettergrepen"):
+            return f"{S.juist(w)}  ({w['lettergrepen']})"
+        if w.get("verlengd"):
+            return f"{S.juist(w)}  ({w['lang']} {w['verlengd']})"
+        return S.juist(w)
 
     def leg_zin(self, s, y, x, breed, juist=False):
         """De zin woord per woord (een lange zin breekt af). Bij het aanwijzen: elk woord klikbaar, het gekozen woord
@@ -246,7 +257,7 @@ class SpellingInvoer(StappenHulp):
         # typen
         if k in ENTER:
             if not self.buf.strip():
-                self.melding, self.melding_rol = "Typ eerst het woord." if self.foutenjager else \
+                self.melding, self.melding_rol = "Typ eerst het woord." if self.foutenjager or self.nu.naam == "verleng" else \
                     "Typ eerst de letters.", "accent"
                 return None
             return self.kies(self.buf.strip())

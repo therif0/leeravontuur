@@ -433,7 +433,13 @@ class App:
                 return (f"{o.naam.lower()} · {vorm}",
                         lambda: Oefenaar(self, kr, [o], d.label).start(o, vorige["vorm"], vorige["niveau"]))
         if vorige.get("onderwerp") == "gemengd":
-            from ..kern.reeks import GEMENGD_AANTAL
+            from ..kern.reeks import DOMEIN_AANTAL, GEMENGD_AANTAL
+            d = next((d for d in CU.domeinen() if d.id == vorige.get("domein")), None)
+            if d:  # Gemengd in het menu van een domein (Taal › Spelling › Gemengd)
+                from .schermen.gemengd import Gemengd
+                o = CU.zoek(f"{d.id}.gemengd")
+                kr = [HOOFD, CU.vak_van(d).label, d.label] + ([o.label] if o else [])
+                return f"{d.label.lower()} gemengd · {DOMEIN_AANTAL} vragen", lambda: Gemengd(self, kr).domein(d.id)
             return f"gemengd oefenen · {GEMENGD_AANTAL} vragen", self.gemengd
         if vorige.get("onderwerp") == "eenheden":
             vorm = {"vrij": "vrij oefenen", "reeks": "reeks van 10", "tabel": "tabel-oefening"}[vorige["vorm"]]

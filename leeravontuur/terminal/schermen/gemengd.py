@@ -2,7 +2,10 @@
 
 De keuze en de vragen komen uit de kern (kern/reeks.py); de thema's zijn de domeinen van het leerplan
 (curriculum.gemengd_themas), dus Taal komt er later vanzelf bij. Het kind kiest de thema's, of de ouder legde ze vast
-(Ouders › Kinderen › kind › Gemengd oefenen: vast, of één keer)."""
+(Ouders › Kinderen › kind › Gemengd oefenen: vast, of één keer).
+
+Gemengd in het menu van een domein (T3, 0.57.0: Taal › Spelling › Gemengd): dezelfde reeks, met dat ene domein als
+thema (Gemengd.domein)."""
 
 
 from ...kern import reeks
@@ -83,21 +86,15 @@ class Gemengd:
                     return
             elif not self.ouder_koos(namen, gekozen):
                 return
-            plan = reeks.gemengd_plan(self.app.opslag, self.app.kind.id, {t: ids[t] for t in gekozen},
-                                      self.app.inst.leerjaar, TITEL)
-            if plan is None:
-                self.s.lezer(self.kruimel, [("In deze thema's heb je nog niets geoefend.", "bold"), ("", ""),
-                                            ("Oefen eerst in het menu van het vak; daarna komt het hier terug.", "")],
-                             [("Enter", "ok", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
+            uit = self.speel({t: ids[t] for t in gekozen}, namen, TITEL, {"onderwerp": "gemengd"},
+                             "In deze thema's heb je nog niets geoefend.", "Oefen eerst in het menu van het vak")
+            if uit is None:
                 if not mag_kiezen:
                     return
                 zelfde = None
                 continue
-            self.app.onthoud_oefening({"onderwerp": "gemengd"})
-            self.app.oefening_af(False)
-            af, nog = Oefenaar(self.app, self.kruimel, [], TITEL).speel_plan(self.kruimel, plan, namen, labels())
+            af, nog = uit
             if af:
-                self.app.oefening_af(True)
                 na = reeks.na_reeks(self.app.inst)  # "één keer" van de ouder vervalt
                 if na is not self.app.inst:
                     self.app.inst = self.app.s.inst = na
@@ -105,3 +102,29 @@ class Gemengd:
             if not nog:
                 return
             zelfde = gekozen
+
+    def speel(self, themas_, namen, titel, onthoud, leeg, eerst, aantal=reeks.GEMENGD_AANTAL):
+        """Eén reeks uit deze thema's. (af, nog een reeks?), of None als er nog niets geoefend werd (met een melding)."""
+        plan = reeks.gemengd_plan(self.app.opslag, self.app.kind.id, themas_, self.app.inst.leerjaar, titel, aantal)
+        if plan is None:
+            self.s.lezer(self.kruimel, [(leeg, "bold"), ("", ""), (f"{eerst}; daarna komt het hier terug.", "")],
+                         [("Enter", "ok", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
+            return None
+        self.app.onthoud_oefening(onthoud)
+        self.app.oefening_af(False)
+        af, nog = Oefenaar(self.app, self.kruimel, [], titel).speel_plan(self.kruimel, plan, namen, labels())
+        if af:
+            self.app.oefening_af(True)
+        return af, nog
+
+    def domein(self, domein_id):
+        """Gemengd in het menu van een domein (Taal › Spelling › Gemengd): de onderwerpen van dat domein door elkaar,
+        zonder thema's te kiezen. Alleen wat al geoefend werd, zoals bij Gemengd oefenen."""
+        d, ids = next((d, ids) for _, d, ids in CU.gemengd_themas() if d.id == domein_id)
+        titel = f"{d.label} gemengd"
+        while True:
+            uit = self.speel({d.id: ids}, {d.id: d.label}, titel, {"onderwerp": "gemengd", "domein": d.id},
+                             f"In {d.label} heb je nog niets geoefend.", "Oefen eerst een onderwerp hierboven",
+                             reeks.DOMEIN_AANTAL)
+            if uit is None or not uit[1]:
+                return

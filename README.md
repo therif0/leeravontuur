@@ -168,6 +168,9 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   schrijfwijze juist is (een trema kies je altijd), of de foutenjager (een fout woord in een zin aanwijzen en juist
   typen). Bij de lettergreep op Makkelijk en Normaal eerst splitsen: lange of korte klank? Een fout woord komt terug
   in Herhalen.
+  Sinds 0.57 ook **d/t, b/p, ch/g aan het eind** (op Makkelijk en Normaal eerst het woord langer maken: hond → twee
+  honden), **ei/ij, au/ou** (woordbeelden, met de familie van het woord) en **De doffe klank (-ig, -lijk)**, en
+  **Gemengd**: 10 vragen uit Spelling door elkaar.
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er

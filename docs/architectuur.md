@@ -213,6 +213,10 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     nog een eigen tweede kans: dat is werk voor de examens;
   - wie de thema's kiest: `Instellingen.gemengd_themas` (het kind) en `gemengd_ouder` (`reeks.ouder_keuze`: kind,
     vast, één keer; "één keer" vervalt met `reeks.na_reeks` als de reeks tot het resultaat kwam);
+  - **Gemengd in het menu van een domein** (0.57, Taal › Spelling › Gemengd): een `Onderwerp` zonder eigen opslag
+    met de modus `modi.gemengd(domein_id)` → `Gemengd.domein`: dezelfde reeks met dat ene domein als thema,
+    `DOMEIN_AANTAL` (10) vragen; met één thema geldt `MAX_NA_ELKAAR` per vaardigheid. Verder kent ze
+    (`{"onderwerp": "gemengd", "domein": …}`);
   - **een examen bouwen** = de ouder kiest thema's/onderwerpen en het aantal, een `Reeksplan` met `Hulp.EXAMEN`,
     dezelfde speler, en de `Uitslag` bewaren (dan pas een migratie). "Fris houden" (`herhaling.FRIS_HOUDEN`, na
     `FRIS_DAGEN`) staat ook in het rapport.

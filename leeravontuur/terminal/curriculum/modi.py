@@ -34,6 +34,11 @@ def _snel(soort, modus, app, kr):
     Snelrekenen(app).ronde(kr + [SR.MODI[modus]], soort, modus)
 
 
+def _gemengd(domein_id, app, kr):
+    from ..schermen.gemengd import Gemengd
+    Gemengd(app, kr).domein(domein_id)
+
+
 def _spiek_oefenaar(vid, app, kr):
     o = catalogus.ONDERWERPEN[vid]
     Oefenaar(app, kr, [o], "").spiekbrief(kr, o)
@@ -53,6 +58,11 @@ def eenheden(maat, vorm):
 
 def snel(soort, modus):
     return partial(_snel, soort, modus)
+
+
+def gemengd(domein_id):
+    """Gemengd in het menu van een domein: de onderwerpen van dat domein door elkaar (een reeks van 10)."""
+    return partial(_gemengd, domein_id)
 
 
 def spiek_oefenaar(vid):

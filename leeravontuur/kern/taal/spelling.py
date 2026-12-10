@@ -1,4 +1,5 @@
 """Taal › Spelling (T2, 0.56.0): Meervoud, Verkleinwoord, Open en gesloten lettergreep.
+T3 (0.57.0): d/t, b/p, ch/g aan het eind (met de verlengstap), ei/ij en au/ou, de doffe klank (-ig, -lijk).
 
 De woorden komen uit een lijst per onderwerp (inhoud/taal/spelling/*.json), elk met zijn regel en het leerjaar
 (de vader 9/12, vraag 3: Claude schrijft de lijsten, de vader kijkt ze na). Vier vormen (vraag 4):
@@ -11,6 +12,9 @@ Bij de lettergreep op Makkelijk en Normaal eerst een stap: lange of korte klank,
 De foutmakers: per regel de foute vormen die een kind schrijft (autos, briefen, boomen, baltje …), elk met een
 denkfout. Dezelfde lijst geeft de foute keuzes bij "kies" en de diagnose van een getypt antwoord.
 Het groepje van de herhaalbak is het woord zelf, met het onderwerp ervoor ("mv/stad", vraag 5).
+
+Vanaf T3 staat een woord met een gat zo in de lijst: "tr[ei|ij]n" (de eerste keuze is juist). Daaruit volgen het
+woord, het gat ("tr_n"), de keuzes en de foute vorm ("trijn"): zie gat_uit.
 """
 
 import json
@@ -23,16 +27,37 @@ from .werkwoorden import Stap
 from .zinnen import LT, Woord, Zin
 
 PAD = Path(__file__).resolve().parent.parent.parent / "inhoud" / "taal" / "spelling"
-BESTAND = {"mv": "meervoud.json", "vk": "verkleinwoord.json", "lg": "lettergreep.json"}
+BESTAND = {"mv": "meervoud.json", "vk": "verkleinwoord.json", "lg": "lettergreep.json",
+           "el": "eindletters.json", "ei": "ei_au.json", "dk": "doffe_klank.json"}
 KLINKERS = "aeiou"
 GAT = "_"
 VORMEN = ("typ", "gat", "kies", "foutenjager")
 
 
+def _gat_delen(markup):
+    """"tr[ei|ij]n" → ("tr", "ei", "ij", "n")."""
+    voor, _, rest = markup.partition("[")
+    keuzes, _, na = rest.partition("]")
+    goed, _, fout = keuzes.partition("|")
+    return voor, goed, fout, na
+
+
+def gat_uit(markup):
+    """"tr[ei|ij]n" → ("trein", "tr_n", ("ei", "ij"), "trijn"): het woord, het gat, de keuzes (op volgorde van het
+    alfabet, zodat de volgorde niets verklapt) en de foute vorm."""
+    voor, goed, fout, na = _gat_delen(markup)
+    return voor + goed + na, voor + GAT + na, tuple(sorted((goed, fout))), voor + fout + na
+
+
 @lru_cache(maxsize=None)
 def lijst(soort):
-    """De woorden van een onderwerp ("mv", "vk", "lg"), zoals in de lijst."""
-    return json.loads((PAD / BESTAND[soort]).read_text(encoding="utf-8"))["woorden"]
+    """De woorden van een onderwerp ("mv", "vk", "lg", "el", "ei", "dk"). Een woord met een gat ("hon[d|t]") krijgt
+    er het woord bij, als "woord" en als "antwoord"."""
+    woorden = json.loads((PAD / BESTAND[soort]).read_text(encoding="utf-8"))["woorden"]
+    for w in woorden:
+        if "gat" in w:
+            w["woord"] = w["antwoord"] = gat_uit(w["gat"])[0]
+    return woorden
 
 
 def normaal(tekst):
@@ -144,6 +169,10 @@ def _gat_van(w):
 
 def gatwoord(w):
     """("b_men", "o", ("o", "oo")): het woord met het gat, de juiste letters en de twee keuzes."""
+    if "gat" in w:
+        goed = _gat_delen(w["gat"])[1]
+        _, gat_, keuzes, _ = gat_uit(w["gat"])
+        return gat_, goed, keuzes
     begin, lengte, goed, fout, _ = _gat_van(w)
     woord = w["antwoord"]
     keuzes = tuple(sorted((goed, fout), key=len))
@@ -161,7 +190,43 @@ def _lettergreep_fouten(w):
     return uit
 
 
-FOUTMAKER = {"mv": _meervoud_fouten, "vk": _verkleinwoord_fouten, "lg": _lettergreep_fouten}
+EL_CODE = {"d": "el_d_t", "t": "el_d_t", "b": "el_b_p", "p": "el_b_p", "g": "el_g_ch", "ch": "el_g_ch",
+           "cht": "el_cht", "ds": "el_ds"}
+VERLENG = ("d", "t", "b", "p", "g", "ch")   # bij deze regels helpt het verlengen (bij -cht en -ds niet)
+
+
+def _eindletter_fouten(w):
+    code = EL_CODE[w["regel"]] if w.get("verlengd") or w["regel"] in ("cht", "ds") else "el_woordbeeld"
+    uit = [(gat_uit(w["gat"])[3], code)]
+    if w["regel"] == "d":
+        uit.append((w["woord"] + "t", "el_dt"))     # hondt: -dt hoort bij een werkwoord
+    return uit
+
+
+def _ei_au_fouten(w):
+    return [(gat_uit(w["gat"])[3], "ei_woordbeeld")]
+
+
+def _dk_code(w, vorm):
+    if w["regel"] in ("voorvoegsel", "heid"):
+        return "dk_" + w["regel"]
+    if vorm.endswith(("ich", "ichs")):
+        return "dk_ich"
+    if vorm.endswith(("uk", "ug", "uks", "ugs")):
+        return "dk_uk"
+    return "dk_ig_lijk"
+
+
+def _doffe_klank_fouten(w):
+    fout = gat_uit(w["gat"])[3]
+    uit = [(fout, _dk_code(w, fout))]
+    if w.get("extra"):
+        uit.append((w["extra"], _dk_code(w, w["extra"])))
+    return uit
+
+
+FOUTMAKER = {"mv": _meervoud_fouten, "vk": _verkleinwoord_fouten, "lg": _lettergreep_fouten,
+             "el": _eindletter_fouten, "ei": _ei_au_fouten, "dk": _doffe_klank_fouten}
 
 
 def foute_vormen(soort, w):
@@ -201,6 +266,19 @@ DENKFOUT_TEKST = {
     "lg_kort": "Je hoort een lange klank: dan verdubbel je de medeklinker niet.",
     "lg_verdubbel": "Je hoort een korte klank: verdubbel de medeklinker, dan is de lettergreep gesloten.",
     "lg_vrij": "Op het eind van een woord schrijf je de klank met één letter (zoals in auto).",
+    "el_d_t": "Maak het woord langer (twee …, een …): hoor je dan een d of een t?",
+    "el_dt": "-dt schrijf je alleen bij een werkwoord (hij vindt). Maak het woord langer.",
+    "el_b_p": "Maak het woord langer (twee …): hoor je dan een b of een p?",
+    "el_g_ch": "Maak het woord langer (twee …, wij …): hoor je dan een g of een ch?",
+    "el_cht": "Na een korte klank en vóór een t schrijf je ch, nooit g.",
+    "el_ds": "Denk aan het woord waar het van komt: hoor je daarin een d?",
+    "el_woordbeeld": "Dit woord kan je niet langer maken: denk aan hoe het eruitziet (F1 = tip).",
+    "ei_woordbeeld": "ei/ij en au/ou hoor je niet: het is een woordbeeld. Hoe ziet het woord eruit?",
+    "dk_ig_lijk": "Klinkt het als -ug? Dan schrijf je -ig. Klinkt het als -luk? Dan -lijk.",
+    "dk_uk": "De doffe klank schrijf je niet met een u: -ig, -lijk of -heid.",
+    "dk_ich": "Op het eind van -ig schrijf je een g, geen ch (meer: -ige).",
+    "dk_heid": "-heid schrijf je met ei en een d (meer dan één: -heden).",
+    "dk_voorvoegsel": "be-, ge- en ver- schrijf je met een e, ook al klinkt het dof.",
 }
 
 DENKFOUTEN = {
@@ -226,9 +304,23 @@ DENKFOUTEN = {
     "lg_kort": "verdubbeld na een lange klank (bommen voor bomen)",
     "lg_verdubbel": "niet verdubbeld na een korte klank (balen voor ballen)",
     "lg_vrij": "een vrije klinker verdubbeld (pianoo)",
+    "el_d_t": "d en t aan het eind verwisseld (hont, kad)",
+    "el_dt": "-dt aan het eind van een woord dat geen werkwoord is (hondt)",
+    "el_b_p": "b en p aan het eind verwisseld (wep)",
+    "el_g_ch": "g en ch aan het eind verwisseld (dach, lag voor lach)",
+    "el_cht": "g in plaats van ch vóór de t (nagt)",
+    "el_ds": "-ts in plaats van -ds (steets)",
+    "el_woordbeeld": "een woord met ch dat je niet kan verlengen fout (pegh, tog)",
+    "ei_woordbeeld": "ei/ij of au/ou verwisseld (trijn, auto als outo)",
+    "dk_ig_lijk": "-ig en -lijk verwisseld (gezellijk, vriendelig)",
+    "dk_uk": "de doffe klank met een u geschreven (prettug, moeiluk)",
+    "dk_ich": "-ich in plaats van -ig (prettich)",
+    "dk_heid": "-heid fout geschreven (waarhijd, waarheit)",
+    "dk_voorvoegsel": "be-, ge- of ver- met een u geschreven (vurhaal)",
     "sp_ander": "het woord anders fout geschreven",
     "sp_woord": "in de foutenjager een goed woord aangewezen",
     "sp_splits": "lang en kort door elkaar bij het splitsen",
+    "sp_verleng": "het woord niet juist langer gemaakt (de verlengstap)",
 }
 
 
@@ -239,7 +331,7 @@ def diagnose(soort, w, getypt, gat=False):
         _, goed, _ = gatwoord(w)
         if t in (goed, normaal(w["antwoord"])):   # de letters, of het hele woord
             return None
-        code = _gat_van(w)[4]
+        code = _gat_van(w)[4] if soort == "lg" else foute_vormen(soort, w)[0][1]
         return code, DENKFOUT_TEKST[code]
     if t in {normaal(a) for a in antwoorden(w)}:
         return None
@@ -280,6 +372,28 @@ REGEL_UITLEG = {
         "gesloten": "een korte klank: verdubbel de medeklinker, dan is de lettergreep gesloten.",
         "vrije_klinker": "op het eind van een woord schrijf je de klank met één letter.",
     },
+    "el": {
+        "d": "maak het woord langer: je hoort een d, dus schrijf je een d.",
+        "t": "maak het woord langer: je hoort een t, dus schrijf je een t.",
+        "b": "maak het woord langer: je hoort een b, dus schrijf je een b.",
+        "p": "maak het woord langer: je hoort een p, dus schrijf je een p.",
+        "g": "maak het woord langer: je hoort een g, dus schrijf je een g.",
+        "ch": "een woord met ch: onthoud hoe het eruitziet.",
+        "cht": "na een korte klank en vóór een t schrijf je ch, nooit g.",
+        "ds": "het komt van een woord met een d (avond, stede): -ds.",
+    },
+    "ei": {
+        "ei": "met ei (de korte ei): een woordbeeld, onthoud het.",
+        "ij": "met ij (de lange ij): een woordbeeld, onthoud het.",
+        "au": "met au: een woordbeeld, onthoud het.",
+        "ou": "met ou: een woordbeeld, onthoud het.",
+    },
+    "dk": {
+        "ig": "het klinkt als -ug, maar je schrijft -ig.",
+        "lijk": "het klinkt als -luk, maar je schrijft -lijk (met ij).",
+        "heid": "het klinkt als -hut, maar je schrijft -heid.",
+        "voorvoegsel": "be-, ge- en ver- schrijf je met een e, ook al klinkt het dof.",
+    },
 }
 
 TIPS = {
@@ -289,9 +403,16 @@ TIPS = {
            "Een korte klank + l, m, n, r of ng: verdubbel en -etje. Op a, o, u: -aatje, -ootje, -uutje."],
     "lg": ["Splits het woord in lettergrepen (klap het): bo-men, bal-len.",
            "Lange klank op het eind van de lettergreep: één letter. Korte klank: verdubbel de medeklinker."],
+    "el": ["Maak het woord langer: twee honden, een ronde bal, wij lachen. Wat hoor je nu op het eind?",
+           "Hoor je een d, dan schrijf je een d. Vóór een t (nacht, lucht) schrijf je altijd ch."],
+    "ei": ["ei/ij en au/ou klinken hetzelfde: het is een woordbeeld. Hoe ziet het woord eruit?",
+           "Ken je een woord uit dezelfde familie? Dat schrijf je met dezelfde letters (tijd, tijdens)."],
+    "dk": ["Klinkt het als -ug? Schrijf -ig. Klinkt het als -luk? Schrijf -lijk. Als -hut? -heid.",
+           "be-, ge- en ver- schrijf je altijd met een e: verhaal, begin, geluk."],
 }
 
-KOP = {"mv": "MEERVOUD", "vk": "VERKLEINWOORD", "lg": "OPEN EN GESLOTEN LETTERGREEP"}
+KOP = {"mv": "MEERVOUD", "vk": "VERKLEINWOORD", "lg": "OPEN EN GESLOTEN LETTERGREEP",
+       "el": "D/T, B/P, CH/G AAN HET EIND", "ei": "EI/IJ, AU/OU", "dk": "DE DOFFE KLANK"}
 
 SPIEKBRIEF = {
     "mv": [
@@ -330,6 +451,41 @@ SPIEKBRIEF = {
         ("      bal → bal-len, ik zet → wij zet-ten", "dim"),
         ("  Op het eind van een woord: één letter.", ""), ("      piano, menu, ski", "dim"),
     ],
+    "el": [
+        ("d/t, b/p, ch/g aan het eind", "accent"), ("", ""),
+        ("D/T, B/P, CH/G AAN HET EIND", "accent"),
+        ("  Op het eind hoor je altijd een t, p of ch.", ""),
+        ("  Maak het woord langer: dan hoor je wat je schrijft.", ""),
+        ("      hond → twee honden: een d", "dim"),
+        ("      web → twee webben: een b", "dim"),
+        ("      dag → twee dagen: een g", "dim"),
+        ("      rond → een ronde tafel, lach → wij lachen", "dim"),
+        ("  Vóór een t na een korte klank: altijd ch.", ""),
+        ("      nacht, lucht, echt", "dim"),
+        ("  -dt alleen bij een werkwoord (hij vindt).", ""),
+        ("  Van avond komt 's avonds: -ds.", ""),
+    ],
+    "ei": [
+        ("ei/ij en au/ou", "accent"), ("", ""),
+        ("EI/IJ, AU/OU", "accent"),
+        ("  Je hoort het verschil niet: het is een woordbeeld.", ""),
+        ("  Kijk goed hoe het woord eruitziet en onthoud het.", ""),
+        ("  ei (de korte ei):", ""), ("      trein, klein, meisje, geheim", "dim"),
+        ("  ij (de lange ij):", ""), ("      ijs, tijd, prijs, schrijven", "dim"),
+        ("  au:", ""), ("      auto, saus, blauw, pauze", "dim"),
+        ("  ou:", ""), ("      oud, goud, hout, vrouw", "dim"),
+        ("  Dezelfde familie, dezelfde letters:", ""),
+        ("      tijd, tijdens, tijdschrift", "dim"),
+    ],
+    "dk": [
+        ("De doffe klank", "accent"), ("", ""),
+        ("DE DOFFE KLANK", "accent"),
+        ("  Een doffe klank klinkt als u, maar je schrijft:", ""),
+        ("  -ig (het klinkt als -ug)", ""), ("      gezellig, prettig, handig", "dim"),
+        ("  -lijk (het klinkt als -luk)", ""), ("      vriendelijk, moeilijk, eerlijk", "dim"),
+        ("  -heid (het klinkt als -hut)", ""), ("      waarheid, gezondheid, vrijheid", "dim"),
+        ("  be-, ge- en ver-: met een e", ""), ("      begin, geluk, verhaal", "dim"),
+    ],
 }
 
 
@@ -340,6 +496,14 @@ def uitleg(soort, w, vorm=None):
         return [f"{w['lidw']} {w['woord']} → de {' of '.join(antwoorden(w))}: {regel}"]
     if soort == "vk":
         return [f"{w['lidw']} {w['woord']} → het {juist(w)}: {regel}"]
+    if soort == "el":
+        lang = f" ({w['lang']} {w['verlengd']})" if w.get("verlengd") else ""
+        return [f"{w['woord']}{lang}: {regel}"]
+    if soort == "ei":
+        familie = f" Familie: {w['familie']}." if w.get("familie") else ""
+        return [f"{w['woord']}: {regel}{familie}"]
+    if soort == "dk":
+        return [f"{w['woord']}: {regel}"]
     return [f"{w['antwoord']} ({w['lettergrepen']}): {regel}"]
 
 
@@ -399,12 +563,17 @@ def stappen(v, direct=False):
                      uitleg=f"‘{d['fout']}’ is fout geschreven.", kop=KOP[soort],
                      tips=("Lees de zin woord per woord. Klopt elk woord met de regel?", TIPS[soort][0]),
                      sub="←→ en Enter, of klik op het woord."), typ]
-    # de lettergreep: eerst splitsen (lange of korte klank), dan het gat
+    # het gat: eerst splitsen (de lettergreep) of verlengen (de eindletters), dan het gat
     gat_, letters, keuzes = gatwoord(w)
     typ = Stap("vorm", "typ", f"Typ wat er op de plaats van {GAT} komt: {' of '.join(keuzes)}?",
                juist=(letters, normaal(w["antwoord"])), uitleg=uitleg(soort, w)[0], tips=tips, kop=KOP[soort], voor=gat_)
     if direct:
         return [typ]
+    if soort == "el":
+        return [Stap("verleng", "typ", "Maak het woord langer. Wat hoor je dan op het eind?",
+                     juist=(normaal(w["verlengd"]),), uitleg=f"{w['lang']} {w['verlengd']}.",
+                     tips=(TIPS["el"][0], "Meer dan één (twee …), een … ervoor, of wij …"), kop=KOP[soort],
+                     voor=w["lang"], sub=f"{w['lidw']} {gat_}".strip()), typ]
     opties, j = splits_opties(w)
     return [Stap("splits", "keuze", "Hoe splits je het woord? Hoor je een lange of een korte klank?", opties, j,
                  f"{w['lettergrepen']}.", tips=(TIPS["lg"][0], "Klap het woord: waar valt de klap?"), kop=KOP[soort],
@@ -426,6 +595,8 @@ def diagnose_stap(v, stap, antwoord):
         return "sp_woord", "Dat woord is goed geschreven. Lees de zin nog eens, woord per woord."
     if stap.naam == "splits":
         return "sp_splits", "Klap het woord nog eens: hoor je de klank lang (aa, oo) of kort (a, o)?"
+    if stap.naam == "verleng":
+        return "sp_verleng", f"Nog niet juist. Maak het woord langer: {w['lang']} … (F1 = tip)."
     return diagnose(soort, w, antwoord, gat=d["vorm"] == "gat")
 
 
@@ -435,6 +606,8 @@ def kort(stap, v):
         return v.data["fout"]
     if stap.naam == "splits":
         return stap.opties[stap.juist].split(":")[0]
+    if stap.naam == "verleng":
+        return stap.uitleg.rstrip(".")
     return ""
 
 
@@ -453,8 +626,32 @@ def past(soort, w, p, vorm):
     if met_teken(juist(w)):
         return False
     if vorm == "gat":
-        return soort == "lg"
+        return soort == "lg" or "gat" in w
+    if soort == "el":   # typ: "twee honden → één …", "wij lachen → ik …"
+        return w.get("lang") in ("twee", "wij") and bool(w.get("verlengd"))
+    if soort in ("ei", "dk"):
+        return False
     return soort != "lg" or bool(w.get("basis"))  # typ
+
+
+def met_stap(soort, w):
+    """Krijgt het gat eerst een stap (splitsen bij de lettergreep, verlengen bij de eindletters)?"""
+    if soort == "lg":
+        return w["regel"] != "vrije_klinker"
+    return soort == "el" and bool(w.get("verlengd")) and w["regel"] in VERLENG
+
+
+def zin_met_puntjes(w):
+    """De zin met ___ op de plaats van het woord (de vraag bij kiezen), of None."""
+    if not w.get("zin"):
+        return None
+    uit, klaar = [], False
+    for stuk in w["zin"].split():
+        kern = stuk.rstrip(".,!?")
+        if not klaar and kern.lower() == juist(w).lower():
+            stuk, klaar = "___" + stuk[len(kern):], True
+        uit.append(stuk)
+    return " ".join(uit) if klaar else None
 
 
 class Spelling(Onderwerp):
@@ -502,9 +699,12 @@ class Spelling(Onderwerp):
                          verwacht_tekst=goed)
         if vorm == "gat":
             gat_, letters, keuzes = gatwoord(w)
-            voor = f"{w['basis']} → {w['doel']} " if w.get("basis") else ""   # bomen of bommen: allebei een woord
+            if w.get("basis"):        # bomen of bommen: allebei een woord
+                voor = f"{w['basis']} → {w['doel']} "
+            else:                     # "de kra_": het lidwoord zegt welk woord (krab, geen krap)
+                voor = f"{w['lidw']} " if w.get("lidw") else ""
             tekst = f"{voor}{gat_}  ({' of '.join(keuzes)}?)"
-            if p.get("stap_voor_stap") and w["regel"] != "vrije_klinker":
+            if p.get("stap_voor_stap") and met_stap(self.soort, w):
                 return Vraag(self.id, sleutel, tekst, letters, "", d, invoer="spellingstappen", verwacht_tekst=goed)
             return Vraag(self.id, sleutel, tekst, letters, "", d, invoer="spelling", verwacht_tekst=goed,
                          nadruk=(tekst.index(GAT),))
@@ -589,6 +789,41 @@ class Lettergreep(Spelling):
         return "Welke schrijfwijze is juist?"
 
 
+class _MetGat(Spelling):
+    """T3: een woord met een gat uit de lijst ("hon[d|t]"). Kiezen toont de zin met ___ waar het woord komt."""
+
+    def kies_tekst(self, w):
+        zin = zin_met_puntjes(w)
+        return f"Welke schrijfwijze past? {zin}" if zin else "Welke schrijfwijze is juist?"
+
+
+class Eindletters(_MetGat):
+    id = "taal.spelling.eindletters"
+    naam = "d/t, b/p, ch/g aan het eind"
+    omschrijving = "maak het woord langer: hond → honden, web → webben"
+    soort = "el"
+
+    def typ_tekst(self, w):
+        return f"twee {w['verlengd']} → één" if w["lang"] == "twee" else f"{w['lang']} {w['verlengd']} → ik"
+
+
+class EiAu(_MetGat):
+    id = "taal.spelling.ei_au"
+    naam = "ei/ij, au/ou"
+    omschrijving = "woordbeelden: trein of tijd, auto of oud"
+    soort = "ei"
+
+
+class DoffeKlank(_MetGat):
+    id = "taal.spelling.doffe_klank"
+    naam = "De doffe klank (-ig, -lijk)"
+    omschrijving = "-ig, -lijk, -heid en be-, ge-, ver-"
+    soort = "dk"
+
+
 MEERVOUD = Meervoud()
 VERKLEINWOORD = Verkleinwoord()
 LETTERGREEP = Lettergreep()
+EINDLETTERS = Eindletters()
+EI_AU = EiAu()
+DOFFE_KLANK = DoffeKlank()

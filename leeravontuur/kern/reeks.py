@@ -20,8 +20,9 @@ from .onderwerp import ONDERWERPEN
 from .wiskunde import eenheden as E
 
 GEMENGD_AANTAL = 20  # de vader, 7/11
+DOMEIN_AANTAL = 10   # Gemengd in het menu van een domein (Taal › Spelling › Gemengd): een reeks van 10
 MAX_LANG = 3  # hoogstens zoveel lange vragen (vraagstuk, staartdeling) in een reeks
-MAX_NA_ELKAAR = 2  # hoogstens zoveel vragen na elkaar uit hetzelfde thema
+MAX_NA_ELKAAR = 2  # hoogstens zoveel vragen na elkaar uit hetzelfde thema (met één thema: hetzelfde onderwerp)
 FRIS_DAGEN = herhaling.FRIS_DAGEN  # beheerst, maar zo lang niet meer geoefend: "fris houden"
 SNEL = ("snel60", "snel20")  # snelrekenen telt niet mee (dat staat apart)
 
@@ -118,7 +119,9 @@ def kies_onderwerpen(opslag, kind_id, themas, aantal=GEMENGD_AANTAL, rng=random,
     Leeg = in die thema's werd nog niets geoefend.
 
     Gewogen: fris houden > bezig > beheerst. Elke keer dat een vaardigheid gekozen is, telt ze daarna half zo zwaar
-    (zo komen er meer verschillende). Hoogstens MAX_NA_ELKAAR na elkaar uit hetzelfde thema en MAX_LANG lange."""
+    (zo komen er meer verschillende). Hoogstens MAX_NA_ELKAAR na elkaar uit hetzelfde thema en MAX_LANG lange.
+    Met één thema (Gemengd in het menu van een domein, bv. Spelling) geldt MAX_NA_ELKAAR per vaardigheid."""
+    groep = 0 if len(themas) > 1 else 1   # (thema, vaardigheid)[groep]: waarvan er niet te veel na elkaar komen
     kandidaten = {}  # (thema, vaardigheid) -> gewicht
     for thema, ids in themas.items():
         for vid in ids:
@@ -134,9 +137,9 @@ def kies_onderwerpen(opslag, kind_id, themas, aantal=GEMENGD_AANTAL, rng=random,
         mogelijk = dict(kandidaten)
         if lang >= MAX_LANG:
             mogelijk = {k: g for k, g in mogelijk.items() if not is_lang(k[1])} or mogelijk
-        laatste = [t for t, _ in keuze[-MAX_NA_ELKAAR:]]
+        laatste = [k[groep] for k in keuze[-MAX_NA_ELKAAR:]]
         if len(laatste) == MAX_NA_ELKAAR and len(set(laatste)) == 1:
-            mogelijk = {k: g for k, g in mogelijk.items() if k[0] != laatste[0]} or mogelijk
+            mogelijk = {k: g for k, g in mogelijk.items() if k[groep] != laatste[0]} or mogelijk
         items = list(mogelijk)
         k = rng.choices(items, weights=[mogelijk[i] for i in items], k=1)[0]
         keuze.append(k)
