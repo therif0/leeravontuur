@@ -1,0 +1,75 @@
+# Zelfstandig: heel Taal, dan heel Frans, dan een PDCA
+
+**Status:** in aanbouw (goedgekeurd door de vader op 12/12/2026). De vader is een tijd weg en kan niet testen. Claude
+werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, samenvoegen. De voortgang voor de vader
+staat in het issue therif0/leeravontuur#141.
+
+## Hervatten (na een compact: lees eerst dit)
+- **Nu:** T5 · 0.59.0 · `t5-woordenschat`, stap 1 (analyse in `werk/taal/betekenisrelaties.md` en
+  `samenstellingen-afleidingen.md`).
+- **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
+  lijsttabellen.
+- **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
+  (`LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=20 LEERAVONTUUR_AAP_RONDES=3 … -p test_stabiliteit.py`) · Gemengd
+  (`-p test_gemengd.py -k aapjes`) · tmux 80×24 en 120×40 (toetsen en muis, ASCII met `LANG=C`) ·
+  `python3 docs/tools/handleiding.py` · `/code-review` · CI groen.
+- **Valkuilen:**
+  - deze sessie mag geen tags pushen, geen branches verwijderen en geen releases maken (proxy 403): zet ze in het
+    issue #141 voor het script van de vader;
+  - niets aan de repo veranderen terwijl de suite loopt;
+  - op 120×40 valt het scherm Venster weg (één Enter minder in tmux);
+  - de meerkeuze kiest met letters (a, b, c) en heeft geen tweede kans;
+  - de Leerstof staat op 120×40 altijd naast de vraag: geen voorbeeldwoord dat het antwoord verklapt waar dat te
+    vermijden is.
+
+## Afspraken (de vader, 12/12/2026)
+- Claude voegt elke versie zelf samen (merge-commit) na het volledige bewijs en een groene CI.
+- Frans komt als derde vak in het hoofdmenu met de eerste Frans-versie (de enige verandering aan het hoofdmenu).
+- Elke lijst of tekst voor het kind: Claude schrijft, een **onafhankelijke reviewer-agent** kijkt na (juist,
+  eenduidig, de juiste regel, past bij het leerjaar, geen tweede juist antwoord, verklapt niets, Vlaams), Claude
+  verbetert. De tabellen blijven in de PR; wat de vader later vindt, wordt een issue en een herstel.
+- De Franse woordenlijst komt uit de woordvelden van [frans/woordenschat.md](frans/woordenschat.md); later
+  vergelijken met Bijlage 1 (een issue).
+- **Niet stoppen, parkeren:** een migratie, iets tegen een eerdere keuze, of een test die niet netjes lukt, wordt
+  een issue met een voorstel; de rest gaat door. Een fout die blokkeert: meteen oplossen. Een fout die niet
+  blokkeert: meteen een issue, opgelost in de volgende herstelversie (0.x.1, om de 2–3 versies).
+
+## Buiten dit plan (elk een geparkeerd issue)
+Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L2) · luisteren, spreken en dictee
+(geen geluid) · vrij schrijven (niet na te kijken) · de 3 vragen van W9.
+
+## Versies (▶ = nu)
+- [x] T4 · 0.58.0 Spelling (3) (therif0/leeravontuur#140)
+- [ ] ▶ T5 · 0.59.0 Woordenschat (1): Synoniemen en tegenstellingen (+ trappen van vergelijking, overkoepelende
+  woorden), Woorden maken (samenstellingen, afleidingen; tussenletters op Moeilijk)
+- [ ] T6 · 0.60.0 Woordenschat (2): Uitdrukkingen en spreekwoorden, Taal en mensen, Gemengd
+- [ ] T7 · 0.61.0 Zinsontleding+: Soorten zinnen, Zin bouwen
+- [ ] T8 · 0.62.0 Begrijpend lezen (1): de leestekst (TB5) + 10 teksten 5de
+- [ ] T9 · 0.63.0 Begrijpend lezen (2): 10 teksten 4de en 6de, tekstsoorten, literatuur
+- [ ] T10 · 0.64.0 Nakijkbaar schrijven: Zinnen verbinden (Zinsontleding), Tekst ordenen en verbeteren
+  (Begrijpend lezen)
+- [ ] T11 · 0.65.0 Taal: check + act
+- [ ] F1 · 0.66.0 Frans: basis (hoofdmenu, `kern/frans/`, accentbalk, "bijna", le/la-kleuren) + Woordenschat (1)
+- [ ] F2 · 0.67.0 Frans: Woordenschat (2) (getallen, woordveld, structuren) + Lidwoorden en naamwoorden
+- [ ] F3 · 0.68.0 Frans: Werkwoorden (1) (être, avoir, -er, aller, faire; de vervoegtabel)
+- [ ] F4 · 0.69.0 Frans: Werkwoorden (2) (futur proche, passé composé)
+- [ ] F5 · 0.70.0 Frans: Voornaamwoorden
+- [ ] F6 · 0.71.0 Frans: Zinnen, vragen, ontkenning
+- [ ] F7 · 0.72.0 Frans: Lezen en vertalen
+- [ ] F8 · 0.73.0 Frans: Cultuur, Van buiten leren, Gemengd
+- [ ] F9 · 0.74.0 Frans: check + act
+- [ ] PDCA · 0.75.0 het geheel (1.0.0 kiest de vader)
+
+## Werkwijze per versie
+1. **Analyse** in het bronbestand: "Gekozen (Claude, zelfstandig, datum; de vader kijkt na)": de oefenvormen, de
+   leerlijn per leerjaar, de denkfouten (≤ 2 regels, verklapt niets), tips → spiekbrief, de Leerstof, het scherm op
+   80×24. De vraag bij elke keuze: wat is de beste ervaring voor een kind van 9–12? Wat leert het uit een fout?
+2. **Inhoud:** de lijsten (regel + leerjaar per stuk) → de reviewer-agent → verbeteren.
+3. **Bouwen** met de bestaande stukken (`Onderwerp` + leerlijn + `kern/catalogus.py` + `terminal/curriculum/`).
+4. **Nakijken:** het bewijs hierboven, nieuwe tests, `/code-review`.
+5. **Uitbrengen:** VERSIE, CHANGELOG, README; PR (Keuzes, bewijs, lijsten); groene CI → samenvoegen; het issue #141
+   bijwerken (vinkje, tag en branch voor het script).
+
+## Beslissingen onderweg (kort, per versie; de details in de PR onder "Keuzes")
+- 12/12: de recurring "heartbeat" (een geplande taak om de 4 uur) werd door de sessie geweigerd; bij het wachten op
+  de CI gebruik ik een eenmalige herinnering.
