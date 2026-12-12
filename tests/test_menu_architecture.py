@@ -32,7 +32,7 @@ BEWAARD = {
     "taal.spelling.eindletters", "taal.spelling.ei_au", "taal.spelling.doffe_klank",
     "taal.spelling.hoofdletters", "taal.spelling.tekens", "taal.spelling.leenwoorden",
     "taal.woordenschat.synoniemen", "taal.woordenschat.woorden_maken", "taal.woordenschat.uitdrukkingen",
-    "taal.woordenschat.taal_en_mensen",
+    "taal.woordenschat.taal_en_mensen", "taal.zinsontleding.soorten", "taal.zinsontleding.bouwen",
     "wiskunde.eenheden.omzetten",
     "wiskunde.getallen.plaatswaarde", "wiskunde.getallen.afronden", "wiskunde.getallen.deelbaarheid",
     "wiskunde.getallen.getallenlijn",
@@ -249,9 +249,12 @@ class TestNavigatie(TestModiStarten):
         beeld = self.speel([OK, OK, spiek, "2"])[-1]
         self.assertIn("Welke leerstof?", beeld)
         self.assertIn("leerstof: Tegenwoordige tijd", beeld)
-        beeld = self.speel([OK, OK, spiek, "2", "1"])[-1]
+        beeld = self.speel([OK, OK, spiek, "2", "1"])[-1]   # sinds 0.61 drie: Zinsdelen, Soorten zinnen, Zin bouwen
+        self.assertIn("Welke leerstof?", beeld)
+        self.assertIn("3. Zin bouwen", beeld)
+        beeld = self.speel([OK, OK, spiek, "2", "1", "1"])[-1]
         self.assertIn("Zinsontleding: zo vind je de zinsdelen", beeld)
-        self.assertEqual(self.app.s.kruimel[-2:], ["Taal", "Zinsontleding"])
+        self.assertEqual(self.app.s.kruimel[-2:], ["Zinsontleding", "Zinsdelen"])
         beeld = self.speel([OK, OK, spiek, "2", "2", "2"])[-1]
         self.assertIn("Verleden tijd van zwakke werkwoorden: 't kofschip", beeld)
         spiek = [spiek, "1"]

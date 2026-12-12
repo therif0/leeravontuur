@@ -8,6 +8,7 @@ from ...kern.taal import spelling as SP
 from ...kern.taal import werkwoorden as WW
 from ...kern.taal import woordenschat as WD
 from ...kern.taal import woordsoorten as WS
+from ...kern.taal import zinnen_bouwen as ZB
 from ...kern.taal import zinsontleding as ZO
 from . import Domein, Onderwerp, Spiekbrief, Vak
 from . import modi as M
@@ -28,8 +29,12 @@ def oefenaar(id_, label, kern, domein, spiek):
 
 TAAL = Vak("taal", "Taal", (
     Domein("taal.zinsontleding", ZINSONTLEDING, (
-        oefenaar("zinsontleding.zinsdelen", "Zinsdelen", ZO.ZINSONTLEDING, ZINSONTLEDING, "Zinsontleding"),
-    ), "pv, onderwerp, lijdend en meewerkend voorwerp", demo=True),
+        oefenaar("zinsontleding.zinsdelen", "Zinsdelen", ZO.ZINSONTLEDING, ZINSONTLEDING, "Zinsdelen"),
+        oefenaar("zinsontleding.soorten", "Soorten zinnen", ZB.SOORTEN_ZINNEN, ZINSONTLEDING, "Soorten zinnen"),
+        oefenaar("zinsontleding.bouwen", "Zin bouwen", ZB.ZIN_BOUWEN, ZINSONTLEDING, "Zin bouwen"),
+        Onderwerp("taal.zinsontleding.gemengd", "Gemengd", {"reeks": M.gemengd("taal.zinsontleding")}, None, (),
+                  "alles van Zinsontleding door elkaar"),
+    ), "zinsdelen, soorten zinnen, zin bouwen", demo=True),
     Domein("taal.werkwoordspelling", WERKWOORDSPELLING, (
         oefenaar("werkwoordspelling.tt", "Tegenwoordige tijd", WW.TEGENWOORDIGE_TIJD, WERKWOORDSPELLING,
                  "Tegenwoordige tijd"),

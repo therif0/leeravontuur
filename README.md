@@ -176,7 +176,9 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   **Leenwoorden** (cadeau, chauffeur, logisch). Sinds 0.59 **Woordenschat:** Synoniemen en tegenstellingen (in een
   zin, de trappen van vergelijking, het overkoepelende woord) en Woorden maken (samenstellingen, afleidingen,
   tussenletters); sinds 0.60 ook Uitdrukkingen en spreekwoorden, Taal en mensen (formeel en informeel, communicatie,
-  soorten taal, taalfamilie) en Gemengd.
+  soorten taal, taalfamilie) en Gemengd. Sinds 0.61 in **Zinsontleding** ook Soorten zinnen (mededelend, vragend,
+  uitroepend, gebiedend; enkelvoudig of samengesteld; niet of geen; een bevel maken), Zin bouwen (de stukken van een
+  zin in volgorde zetten, één per rij, en de verplaatsproef) en Gemengd.
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er

@@ -2,6 +2,20 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.61.0 — Zinsontleding: soorten zinnen en zin bouwen
+- **Taal › Zinsontleding** heeft nu 4 onderwerpen: Zinsdelen, en nieuw:
+- **Soorten zinnen:** is *Wat een mooie tekening!* mededelend, vragend, uitroepend of gebiedend? Ook zinnen waar het
+  leesteken je op het verkeerde been zet. Vanaf het 5de ook enkelvoudig of samengesteld (tel de persoonsvormen),
+  *niet* of *geen* (*Ik heb ▢ honger.*) en een zin veranderen in een bevel (*Jij loopt naar de deur.* →
+  *Loop naar de deur!*; wie er een t achter zet, krijgt een tip over de ik-vorm).
+- **Zin bouwen:** de stukken van een zin staan door elkaar, één per rij. Pak een stuk op (spatie of klik) en schuif
+  het op zijn plaats (↑↓ of klik). De opdracht zegt met welk stuk de zin begint, zodat er altijd maar één juiste
+  volgorde is. Een fout krijgt een gerichte tip: de pv staat op plaats 2, een tweede werkwoord achteraan, aan wie
+  vóór wat. En de **verplaatsproef:** zet *na school* vooraan, welke zin is juist?
+- **Gemengd:** alles van Zinsontleding door elkaar.
+- De kaartjes en voorbeeldzinnen zijn nagekeken door een tweede, onafhankelijke lezer; ze staan in de pull request
+  voor de vader.
+
 ## 0.60.1 — Herstel: de Leerstof verklapt niets, de uitleg bij een aanzicht past
 - **Spelling:** de Leerstof en de tips (die altijd naast de vraag staan) gebruikten soms precies het woord dat
   gevraagd werd als voorbeeld (*boek → boeken* bij "het meervoud van boek"). Alle voorbeelden zijn nu woorden die

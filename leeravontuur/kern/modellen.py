@@ -595,9 +595,11 @@ def meerkeuze(opties, juist, rng=None, boven=(), stippen=(), verdwijn_na=0):
 class Ordenlijst:
     """Getallen (als tekst) om in volgorde te zetten (bouwsteen B2, 0.46): de terminal laat ze verschuiven met de
     pijltjes of de muis. items = de beginvolgorde; teken "<" = van klein naar groot, ">" = van groot naar klein.
-    De vraag heeft invoer "orden"; het antwoord is orden_tekst() van de juiste volgorde."""
+    De vraag heeft invoer "orden"; het antwoord is orden_tekst() van de juiste volgorde.
+    kolom = True: één item per rij (voor langere stukken, zoals de zinsdelen bij Zin bouwen, T7); ↑↓ in plaats van ←→."""
     items: list
     teken: str = "<"
+    kolom: bool = False
 
 
 def orden_tekst(items, teken="<"):
