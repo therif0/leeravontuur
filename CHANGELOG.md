@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.60.1 — Herstel: de Leerstof verklapt niets, de uitleg bij een aanzicht past
+- **Spelling:** de Leerstof en de tips (die altijd naast de vraag staan) gebruikten soms precies het woord dat
+  gevraagd werd als voorbeeld (*boek → boeken* bij "het meervoud van boek"). Alle voorbeelden zijn nu woorden die
+  niet in de oefeningen zitten (*vork → vorken*, *lip → lipje*, *keizer, dweil*, *Nora's jas*, *precies, cinema*).
+  Bij Hoofdletters staan er geen namen meer in de Leerstof die ook in de zinnen staan. Een test bewaakt dat (#146).
+- **Figuren › aanzicht:** bij een grondplan van 3 rijen stond onder "Wat ging er mis?" alleen `…`. De uitleg past
+  nu op één regel: "Van voren zie je per kolom de hoogste: 3, 1 en 3." (ook van rechts) (#133).
+
 ## 0.60.0 — Woordenschat: uitdrukkingen en spreekwoorden, taal en mensen, Gemengd
 - **Taal › Woordenschat** is af: 5 onderwerpen. Nieuw:
 - **Uitdrukkingen en spreekwoorden:** wat betekent *de kat uit de boom kijken* in de zin? Is *vlinders in je buik*
