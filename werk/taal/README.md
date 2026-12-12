@@ -92,7 +92,7 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
 - [x] **T6 · 0.60.0 · `t6-woordenschat`** (therif0/leeravontuur#148): TC4 Woordenschat (2): Uitdrukkingen en spreekwoorden, Taal en mensen (vraag 11; tussentaal
   alleen herkennen, nooit als juist antwoord), Gemengd.
 - [x] **T7 · 0.61.0** (in `main` 12/12, therif0/leeravontuur#151): TC6 Zinsontleding+: Soorten zinnen, Zin bouwen (de ordenlijst, B2), zinsdelen verplaatsen.
-- [ ] ▶ **T8 · 0.62.0**: TC7 Begrijpend lezen (1): het scherm Leestekst (TB5: de tekst, de vragen, "waar staat het?"
+- [ ] ▶ **T8 · 0.62.0** (branch `t8-lezen`, gebouwd en nagekeken; PR volgt): TC7 Begrijpend lezen (1): het scherm Leestekst (TB5: de tekst, de vragen, "waar staat het?"
   licht op) + de teksten van het 5de (10).
 - [ ] **T9 · 0.63.0**: TC7 Begrijpend lezen (2): de teksten van het 4de en het 6de (10 + 10), tekstsoorten en
   literatuur (vraag 12).

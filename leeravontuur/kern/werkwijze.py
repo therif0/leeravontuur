@@ -20,6 +20,8 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
          "getalwoord": "Typ het getal in woorden, bv. vierduizend zeventig, en druk Enter.",
          "vergelijk_gelijk": "Typ <, >, =, ≤ (typ <=) of ≥ (typ >=) en druk Enter.",
          "meerkeuze": "Typ de letter (of ↑↓ en Enter, of klik) = kies",
+         "leestekst": "Letter (of ↑↓ en Enter, of klik) = kies · PgUp PgDn of wieltje = tekst",
+         "leestekst_zin": "↑↓ = een andere zin · Enter of klik op een zin = kies · PgUp PgDn = tekst",
          "orden": "←→ = naar een getal · spatie of klik = oppakken en neerleggen · Enter = klaar",
          "orden_kolom": "↑↓ = naar een stuk · spatie of klik = oppakken en neerleggen · Enter = klaar",
          "invultabel": "Typ het getal in het lege vakje · pijltjes, Tab of klik = ander vakje · Enter = klaar",

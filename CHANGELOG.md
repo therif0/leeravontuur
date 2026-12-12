@@ -2,6 +2,29 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.62.0 — Begrijpend lezen: teksten lezen
+- **Taal › Begrijpend lezen** is er (het laatste domein van Taal dat nog grijs stond). Het eerste onderwerp:
+  **Teksten lezen.** Bovenaan staat een tekst in een vak (PgUp en PgDn, het wieltje of een klik om te scrollen),
+  daaronder een vraag met 4 keuzes. Een reeks is één tekst: 6 vragen en 1 of 2 keer *Waar staat het?*.
+- **10 teksten voor het 5de**, in de 4 leesdoelen: iets leren (de bever, de sportdag met een tabel, het Atomium),
+  iets doen (pannenkoeken bakken, een boon zien groeien), iemand overtuigen (een brief aan de burgemeester, reclame)
+  en genieten (drie verhalen). Je krijgt eerst een tekst die je nog niet las.
+- **Soorten vragen:** wat staat er letterlijk, wat kan je afleiden, wie is *hij* of wat is *erin*, wat betekent dit
+  woord, wat gebeurt eerst, waarom, wat is de hoofdgedachte, is dit een feit of een mening, kan je die tekst
+  vertrouwen, waarom schreef iemand dit? Over de gekleurde zin in de tekst gaat de vraag.
+- **Waar staat het?** Na een vraag over wat er letterlijk staat, kies je de zin waar het antwoord staat (↑↓ en Enter,
+  of klik op de zin). Daar mag je twee keer proberen; zo leer je terugzoeken in de tekst.
+- Elke foute keuze krijgt een eigen uitleg (je koos wat je zelf weet, niet wat er staat; je las te snel over *maar*;
+  je nam het naamwoord dat het dichtst staat …). **Tip 2** zegt in welke alinea (of in de tabel, het lijstje) het
+  antwoord staat, en de tekst scrolt mee. Daarna de **leerstof**: voor, tijdens en na het lezen, soorten vragen,
+  signaalwoorden, feit of mening, leesdoelen.
+- Teksten lezen zit niet in Gemengd (een tekst lezen voor één vraag is te veel tussen de andere vragen). Een foute
+  vraag komt wel terug bij **Herhalen**, met de hele tekst erbij.
+- Het 4de en het 6de leerjaar krijgen voorlopig dezelfde teksten; hun eigen teksten komen in 0.63.
+- **Kleine verbetering:** één zin bij Synoniemen was te lang voor twee regels (*luidruchtig*). Een test kijkt nu elk
+  kaartje van elke lijst na, niet alleen wat het toeval kiest.
+- De teksten en vragen zijn nagekeken door een tweede, onafhankelijke lezer; ze staan in de pull request voor de vader.
+
 ## 0.61.1 — Herstel: de zinnen van de zinnenmachine kloppen beter
 - **Zinsdelen, Woordsoorten en Zin bouwen** maken hun zinnen zelf (de zinnenmachine). Die zinnen waren altijd juist
   gebouwd, maar soms vreemd: *Noor koopt zijn vriend een boek*, *De bakker bakt een taart in het park*, *Na school

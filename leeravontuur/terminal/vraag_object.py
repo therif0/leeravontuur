@@ -16,7 +16,8 @@ from .werkwijze import GEEN_TWEEDE_KANS, INVOER
 
 # de invoer-objecten in het vak Vraag: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
 # schatkaart en de wijzers (fase 4b), de meerkeuzevraag en de ordenlijst (0.46), de invultabel (0.49)
-INVOER_VAK = {"rooster", "staart", "balk", "veld", "coord", "wijzers", "meerkeuze", "orden", "invultabel", "raster"}
+INVOER_VAK = {"rooster", "staart", "balk", "veld", "coord", "wijzers", "meerkeuze", "orden", "invultabel", "raster",
+              "leestekst", "leestekst_zin"}
 GEEN_TIP = {"rooster": "F1 = een tip voor dit vakje.", "staart": "F1 = een tip voor deze stap."}
 
 
@@ -110,8 +111,9 @@ class ObjectVraag:
                 self.zonder_uitslag(t)
                 t.uitleg = []
 
+        teken = self.teken_leestekst if getattr(obj, "leestekst", False) else self.teken  # TB5: een eigen scherm
         return self.vraag_lus(kr, nr, vrij, t, lambda: self.zonder_f1(obj.knoppen()),
-                              lambda: self.teken(o, v, obj, soort, ses, nr, resultaten, vrij, t.goed, t.tip, spiek,
+                              lambda: teken(o, v, obj, soort, ses, nr, resultaten, vrij, t.goed, t.tip, spiek,
                                                  t.kop, t.rol, t.uitleg, t.gezicht, t.ballon, t.spring),
                               toets, wacht=getattr(obj, "wacht_ms", lambda: None))
 

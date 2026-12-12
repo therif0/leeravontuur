@@ -16,7 +16,7 @@ from .scherm import ENTER, ENTER_TOETS, ESC, Scherm, TerugNaar, Vergrendeld
 from ..kern.wiskunde.eenheden import OMZETTEN
 from . import curriculum as CU
 from . import navigatie
-from .oefenaar import Oefenaar
+from .oefenaar import Oefenaar, vorm_naam
 from .schermen import eenheden as EH
 from .schermen.kinderen import kies_kind
 from .venster import Klokvenster
@@ -428,7 +428,7 @@ class App:
             from ..kern import catalogus
             o = catalogus.ONDERWERPEN.get(vorige["vaardigheid"])
             if o:
-                vorm = {"vrij": "vrij oefenen", "reeks": "reeks van 10"}[vorige["vorm"]]
+                vorm = vorm_naam(o, vorige["vorm"]).lower()
                 kr, d = self.kruimel_van(o.id)
                 return (f"{o.naam.lower()} · {vorm}",
                         lambda: Oefenaar(self, kr, [o], d.label).start(o, vorige["vorm"], vorige["niveau"]))

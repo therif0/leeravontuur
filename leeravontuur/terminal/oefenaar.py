@@ -24,6 +24,14 @@ from .vraagstukvakken import VraagstukVakken
 from .werkwijze import INVOER, REEKS, vraagtekst
 
 
+VORM_NAAM = {"vrij": "Vrij oefenen", "reeks": "Reeks van 10"}
+
+
+def vorm_naam(o, vorm):
+    """De naam van de oefenvorm in de broodkruimel: een leestekst is geen reeks van 10, maar één tekst (T8)."""
+    return "Een tekst" if vorm == "reeks" and getattr(o, "hele_tekst", False) else VORM_NAAM[vorm]
+
+
 class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
     toon_soort = False  # Gemengd oefenen: per vraag het thema en het onderwerp in de rand van Vraag (vraag_titel)
     uitleg_naast = False  # na het nakijken: de uitleg staat naast een hoog model (vraag_inhoud)
@@ -294,9 +302,11 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         resultaten = []
         self.totaal = len(vragen)
         self.verdiend = 0
+        gesteld = []  # de vragen die echt gesteld werden (Maten maakt ze pas als ze aan de beurt zijn)
         with self.app.sessie(modus, vaardigheid or vragen[0][0].id, jaar, punten=self.hulp.punten) as ses:
             try:
                 for nr, (o, v) in enumerate(vragen):
+                    gesteld.append((o, v))
                     uit = self.stel_vraag(kr, o, v, soorten[nr] if soorten else soort, ses, nr, resultaten)
                     if uit is None:
                         return resultaten, True
@@ -308,15 +318,21 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                         return resultaten, True
                 volledig = (modus, len(vragen)) in (("reeks", REEKS), ("tabel", REEKS), ("gemengd", reeks.GEMENGD_AANTAL),
                                                     ("gemengd", reeks.DOMEIN_AANTAL))
+                volledig = volledig or (modus == "reeks" and getattr(vragen[0][0], "hele_tekst", False))
                 if volledig and self.hulp.punten and all(r["goed"] for r in resultaten):
                     ses.bonus(P.BONUS_PERFECT, f"reeks van {len(vragen)} zonder fout")
             finally:
                 self.verdiend = ses.punten  # ook bij stoppen: de punten van wat al gedaan is
+                for o in {id(o): o for o, _ in gesteld}.values():  # niet elk onderwerp erft van Onderwerp (Maten)
+                    if klaar := getattr(o, "reeks_klaar", None):
+                        klaar([v for oo, v in gesteld if oo is o])
         return resultaten, False
 
     def nieuwe_vragen(self, o, jaar, aantal=REEKS):
         vermijd = selectie.recent_gezien(self.app.opslag, self.app.kind.id, o.id)
         gew = self.gewichten(o)
+        if getattr(o, "hele_tekst", False):  # Begrijpend lezen: een reeks = de vragen van één tekst (T8)
+            return [(o, v) for v in o.reeks_vragen(jaar, vermijd)]
         if getattr(o, "een_voor_een", False):  # Maten: elke vraag pas als ze aan de beurt is
             return EenVoorEen(o, jaar, vermijd, gew, aantal)
         uit = []
@@ -326,7 +342,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             uit.append((o, v))
         return uit
 
-    def reeks(self, o, jaar, soort, modus="reeks", naam="Reeks van 10"):
+    def reeks(self, o, jaar, soort, modus="reeks", naam=None):
+        naam = naam or vorm_naam(o, "reeks")
         kr = self.kruimel + ([o.naam] if len(self.onderwerpen) > 1 else []) + [naam]
         while True:
             self.app.oefening_af(False)

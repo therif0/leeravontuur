@@ -4,6 +4,7 @@ Wat nog niet gebouwd is, staat er al als een domein zonder onderwerpen: in het m
 """
 
 from ...kern.taal import alle_tijden as AT
+from ...kern.taal import lezen as LZ
 from ...kern.taal import spelling as SP
 from ...kern.taal import werkwoorden as WW
 from ...kern.taal import woordenschat as WD
@@ -78,5 +79,9 @@ TAAL = Vak("taal", "Taal", (
         Onderwerp("taal.woordenschat.gemengd", "Gemengd", {"reeks": M.gemengd("taal.woordenschat")}, None, (),
                   "alles van Woordenschat door elkaar"),
     ), "synoniemen, woorden maken, uitdrukkingen …"),
-    Domein("taal.lezen", "Begrijpend lezen", (), "een tekst lezen en vragen beantwoorden"),
+    Domein("taal.lezen", "Begrijpend lezen", (
+        Onderwerp("taal.lezen.teksten", "Teksten lezen",
+                  {"reeks": M.oefenaar(LZ.TEKSTEN_LEZEN.id, "reeks", "Begrijpend lezen")}, Spiekbrief("Begrijpend lezen", M.spiek_oefenaar(LZ.TEKSTEN_LEZEN.id)), (LZ.TEKSTEN_LEZEN.id,),
+                  "een tekst lezen, de vragen, waar staat het?", gemengd=False),
+    ), "een tekst lezen en vragen beantwoorden"),
 ), "zinsontleding, woordsoorten, spelling …")

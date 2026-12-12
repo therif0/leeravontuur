@@ -31,6 +31,7 @@ class Onderwerp:
     spiek: Spiekbrief | None
     opslag: tuple                 # ids in de databank
     uitleg: str = ""              # grijze tekst achter het label
+    gemengd: bool = True          # mee in Gemengd oefenen (een leestekst niet: één vraag uit een lange tekst, T8)
 
 
 @dataclass(frozen=True)
@@ -111,7 +112,8 @@ def gemengd_themas():
     uit = []
     for v in VAKKEN:
         for d in v.domeinen:
-            ids = tuple(dict.fromkeys(i for o in d.onderwerpen if "reeks" in o.modi for i in o.opslag))
+            ids = tuple(dict.fromkeys(i for o in d.onderwerpen if "reeks" in o.modi and o.gemengd
+                                     for i in o.opslag))
             if ids:
                 uit.append((v, d, ids))
     return uit

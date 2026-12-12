@@ -21,11 +21,12 @@ from ..kern import overzicht as OZ
 from .kladblad import kort
 from .scherm import HULP
 from .tekst import regels, uitleg_regels
+from .leestekst import LeestekstScherm
 from .vraag_gewoon import GewoneVraag
 from .vraag_object import INVOER_VAK, ObjectVraag
 
 
-class OefenScherm(GewoneVraag, ObjectVraag):
+class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
     """Het deel van de Oefenaar dat een vraag in vakken stelt en tekent (mengklasse: alleen samen met Oefenaar).
     Hier: welke soort vraag, en wat elke soort deelt (de titel, de reeks, de spiekbrief, het maatje, het vak Tip en
     de uitleg na het nakijken). Een gewone vraag: vraag_gewoon.py; een invoer-object: vraag_object.py."""

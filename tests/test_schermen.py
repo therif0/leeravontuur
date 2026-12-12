@@ -422,7 +422,8 @@ class TestMuis(Basis):
         self.assertTrue(menu[20].strip().startswith("9. Stoppen"))
         scherm, _ = self.speel([OK, OK, hm("Taal"), "6"])
         self.assertTrue(self.ergens(scherm, "Leeravontuur › Taal"))
-        self.assertTrue(self.ergens(scherm, "Begrijpend lezen komt binnenkort."))  # nog niet gebouwd: grijs
+        self.assertTrue(self.ergens(scherm, "Begrijpend lezen"))  # sinds 0.62 zijn alle domeinen van Taal gebouwd
+        self.assertFalse(self.ergens(scherm, "komt binnenkort"))
         scherm, app = self.speel([OK, OK, *[curses.KEY_DOWN] * 4, OK])  # Verder, Herhalen, Wiskunde, Taal, Leerstof
         self.assertTrue(self.ergens(scherm, "Leeravontuur › Leerstof"))
         scherm, _ = self.speel([OK, OK, hm("Winkel")])
