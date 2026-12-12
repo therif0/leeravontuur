@@ -5,7 +5,7 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** T5 · 0.59.0 · `t5-woordenschat`, stap 4 (gebouwd en gecommit; het bewijs: suite, aapjes, tmux, code-review),
+- **Nu:** T5 · 0.59.0 · `t5-woordenschat`, stap 5 (bewijs af, PR open; samenvoegen na groene CI), daarna T6.
   daarna de PR.
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
@@ -36,7 +36,10 @@ staat in het issue therif0/leeravontuur#141.
 
 ## Buiten dit plan (elk een geparkeerd issue)
 Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L2) · luisteren, spreken en dictee
-(geen geluid) · vrij schrijven (niet na te kijken) · de 3 vragen van W9.
+(geen geluid) · vrij schrijven (niet na te kijken) · de 3 vragen van W9. Issues: #142, #143, #144, #145.
+
+## Open issues voor een herstelversie
+- #146 Spelling: de Leerstof kan het gevraagde woord als voorbeeld tonen (na T6, in 0.60.1).
 
 ## Versies (▶ = nu)
 - [x] T4 · 0.58.0 Spelling (3) (therif0/leeravontuur#140)

@@ -14,7 +14,9 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
   -loos = hopeloos*, *zon + -ig = zonnig*), en in het 6de de tussenletters (*pannenkoek*, *stadhuis*, *dorpsplein*).
 - Synoniemen en tegenstellingen kies je altijd: er zijn bijna altijd meer juiste woorden. Wat fout ging, komt terug
   in de herhaalbak.
-- De vragen (258 kaartjes met het leerjaar) zijn nagekeken door een tweede, onafhankelijke lezer; ze staan in de
+- Bij plakken ziet het programma wat er misging: een letter weggelaten (*handoek*), een letter te veel (*zwemmbad*) of
+  los geschreven (*zwem bad*). De Leerstof naast de vraag geeft nooit het antwoord: de voorbeelden zijn andere woorden.
+- De vragen (259 kaartjes met het leerjaar) zijn nagekeken door een tweede, onafhankelijke lezer; ze staan in de
   pull request voor de vader.
 
 ## 0.58.0 — Spelling: hoofdletters en leestekens, trema en apostrof, leenwoorden
