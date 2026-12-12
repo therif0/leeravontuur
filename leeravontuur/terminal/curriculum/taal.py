@@ -67,6 +67,6 @@ TAAL = Vak("taal", "Taal", (
         oefenaar("woordenschat.synoniemen", "Synoniemen en tegenstellingen", WD.SYNONIEMEN, WOORDENSCHAT,
                  "Synoniemen en tegenstellingen"),
         oefenaar("woordenschat.woorden_maken", "Woorden maken", WD.WOORDEN_MAKEN, WOORDENSCHAT, "Woorden maken"),
-    ), "synoniemen, uitdrukkingen, spreekwoorden"),
+    ), "synoniemen, tegenstellingen, woorden maken"),
     Domein("taal.lezen", "Begrijpend lezen", (), "een tekst lezen en vragen beantwoorden"),
 ), "zinsontleding, woordsoorten, spelling …")

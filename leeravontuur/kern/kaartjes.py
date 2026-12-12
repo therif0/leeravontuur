@@ -3,7 +3,8 @@
 Een kaartje (een object in de JSON-lijst onder "kaartjes") is één vraag, met de hand geschreven en nagekeken:
 - `id` (vast: de herhaalbak onthoudt het kaartje, nooit hernoemen), `soort` (een deeloefening), `leerjaar` (3–6);
 - `juist`: het juiste antwoord (een tekst), of bij typen een lijst van alle juiste vormen (de eerste wordt getoond);
-- `fout`: {foute keuze of foute vorm: denkfout-code of ""}; bij kiezen zijn dat de andere keuzes (2 of 3);
+- `fout`: {foute keuze of foute vorm: denkfout-code of ""}; bij kiezen zijn dat de andere keuzes (1 tot 3;
+  1 alleen bij "welke schrijfwijze is juist?", waar er maar twee schrijfwijzen zijn);
 - `vorm`: "kies" (een meerkeuze) of "typ"; zonder `vorm`: typ als `juist` een lijst is, anders kies;
 - `uitleg` (niet verplicht): de uitleg na het nakijken;
 - de andere velden (`zin`, `woord`, `woorden`, `delen` …) gebruikt de subklasse om de vraag te maken (`tekst`).

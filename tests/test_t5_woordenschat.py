@@ -175,6 +175,23 @@ class TestDenkfouten(unittest.TestCase):
                     self.assertEqual(HINTS[soort_hint(v)], "Typ het woord en druk Enter.")
                     self.assertIn(soort_hint(v), ONLEESBAAR)
 
+    def test_een_getypte_keuze_zonder_hoofdletter_telt(self):
+        o = W.SYNONIEMEN
+        v = o.vraag(o.kaartje("pn08"), random.Random(0))  # Leuven, Gent, Brugge, Frankrijk
+        self.assertEqual(o.lees_vraag(v, "frankrijk"), "Frankrijk")
+
+    def test_tips_en_spiekbrief_verklappen_geen_kaartje(self):
+        """De Leerstof staat altijd naast de vraag: geen voorbeeld mag het antwoord (of het gevraagde woord) van een
+        kaartje zijn. Behalve bij "deel": de lijst van voor- en achtervoegsels is de leerstof zelf."""
+        import re
+        for o in ONDERWERPEN:
+            tekst = " ".join([t for t, _ in o.SPIEKBRIEF] + [t for ts in o.TIPS.values() for t in ts]).lower()
+            for k in o.alle():
+                if k["soort"] == "deel":
+                    continue
+                for w in filter(None, [KA.juiste(k)[0], k.get("woord")]):
+                    self.assertIsNone(re.search(r"(?<!\w)" + re.escape(w.lower()) + r"(?!\w)", tekst), (k["id"], w))
+
     def test_de_meldingen_zijn_kort_en_verklappen_niets(self):
         for o in ONDERWERPEN:
             for code, tekst in o.DENKFOUT_TEKST.items():
