@@ -283,8 +283,15 @@ class TekstenLezen(Onderwerp):
     def tips(self, v):
         soort = v.data["soort"]
         n = self.alinea(v)
-        tweede = (f"Het staat in alinea {n}. Lees die alinea nog eens goed." if n else
-                  TIP_ZONDER_BRON.get(soort, "Lees de vraag en de tekst nog eens rustig."))
+        blok = self.tq(v)[0]["alineas"][n - 1] if n else None
+        if isinstance(blok, dict):  # een lijstje of een tabel telt een kind niet als een alinea
+            lijstje = all(r.startswith("- ") for r in blok["lijst"][1:])
+            tweede = f"Het staat in {'het lijstje' if lijstje else 'de tabel'}. Kijk daar nog eens goed."
+        elif n:  # het hoeveelste stuk gewone tekst (een lijstje of een tabel telt niet mee)
+            nr = sum(not isinstance(a, dict) for a in self.tq(v)[0]["alineas"][:n])
+            tweede = f"Het staat in alinea {nr}. Lees die alinea nog eens goed."
+        else:
+            tweede = TIP_ZONDER_BRON.get(soort, "Lees de vraag en de tekst nog eens rustig.")
         return [TIPS.get(soort, TIPS["letterlijk"]), tweede]
 
     def tip(self, v):

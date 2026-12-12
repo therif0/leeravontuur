@@ -125,6 +125,15 @@ class TestReeks(unittest.TestCase):
         q = next(x for x in t["vragen"] if x["id"] == "hoofd")
         self.assertNotIn("Het staat in alinea", O.tips(O.vraag(t, q, random.Random(0)))[1])
 
+    def test_een_tabel_of_lijstje_is_geen_alinea(self):
+        for t_id, woord in (("l5_sportdag", "de tabel"), ("l5_pannenkoeken", "het lijstje")):
+            t = LZ.tekst(t_id)
+            tips = [O.tips(O.vraag(t, q, random.Random(0)))[1] for q in t["vragen"]]
+            self.assertTrue(any(woord in x for x in tips), (t_id, tips))
+        t = LZ.tekst("l5_sportdag")   # alinea 1, de tabel, dan alinea 2: de bus
+        q = next(x for x in t["vragen"] if x["id"] == "bus")
+        self.assertIn("alinea 2", O.tips(O.vraag(t, q, random.Random(0)))[1])
+
     def test_de_uitleg_verklapt_de_zin_niet_als_waar_staat_het_volgt(self):
         vs = O.reeks_vragen("5", set(), random.Random(2))
         for v in vs:
