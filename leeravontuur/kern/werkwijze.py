@@ -21,6 +21,7 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
          "vergelijk_gelijk": "Typ <, >, =, ≤ (typ <=) of ≥ (typ >=) en druk Enter.",
          "meerkeuze": "Typ de letter (of ↑↓ en Enter, of klik) = kies",
          "orden": "←→ = naar een getal · spatie of klik = oppakken en neerleggen · Enter = klaar",
+         "orden_kolom": "↑↓ = naar een stuk · spatie of klik = oppakken en neerleggen · Enter = klaar",
          "invultabel": "Typ het getal in het lege vakje · pijltjes, Tab of klik = ander vakje · Enter = klaar",
          "raster": "Pijltjes + spatie (of klik) = een vakje kleuren of weer wit maken · Enter = klaar",
          "rest": "Typ het getal en de rest, bv. 7 r 1 (of 7 rest 1), en druk Enter.",
@@ -102,9 +103,17 @@ def kop_goed(lof, extra):
     return "✔ " + lof + extra
 
 
+def met_punt(tekst):
+    """Een punt achter een zin, maar niet als er al een leesteken staat ("a) Kom hier!", geen "Kom hier!.")."""
+    tekst = str(tekst)
+    return tekst if tekst.endswith((".", "!", "?", "…")) else tekst + "."
+
+
 def kop_fout(verwacht, extra):
     """Na een fout antwoord; verwacht = None: het juiste antwoord staat eronder (Taal)."""
-    return f"✘ Niet juist.{extra}" if verwacht is None else f"✘ Niet juist. Het juiste antwoord is {verwacht}.{extra}"
+    if verwacht is None:
+        return f"✘ Niet juist.{extra}"
+    return f"✘ Niet juist. Het juiste antwoord is {met_punt(verwacht)}{extra}"
 
 
 def kop_onderweg(fouten, extra):

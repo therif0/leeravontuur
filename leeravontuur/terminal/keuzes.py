@@ -130,7 +130,8 @@ class OrdenInvoer(_Object):
         super().__init__(v, o)
         self.items = list(self.m.items)
         self.cursor, self.vast = 0, None  # vast = de plaats van het opgepakte getal
-        self.hint = HINTS["orden"]
+        self.kolom = getattr(self.m, "kolom", False)   # één stuk per rij (Zin bouwen, T7)
+        self.hint = HINTS["orden_kolom" if self.kolom else "orden"]
 
     def vakken(self):
         """De vakjes: [(x, tekst)] vanaf x0, allemaal even breed (zo verschuift er niets bij het wisselen). Past het niet
@@ -149,14 +150,36 @@ class OrdenInvoer(_Object):
         return uit, tussen
 
     def hoogte(self, nagekeken=False):
-        return 4
+        return len(self.items) + 2 if self.kolom else 4
 
     def knoppen(self):
-        return [("←→", "kiezen", None), ("spatie", "oppakken", ord(" ")), ("Enter", "klaar", ENTER_TOETS),
-                ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
+        return [("↑↓" if self.kolom else "←→", "kiezen", None), ("spatie", "oppakken", ord(" ")),
+                ("Enter", "klaar", ENTER_TOETS), ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
+
+    def teken_kolom(self, s, y, bezig):
+        """Eén stuk per rij: "1  [ de juf ]". Het opgepakte stuk schuift twee plaatsen naar rechts (accent).
+        Na het nakijken ✔ of ✘ per rij, tegen de juiste volgorde."""
+        juist = self.v.antwoord.split(f" {self.m.teken} ") if not bezig else []
+        lang = min(max(len(t) for t in self.items), self.breed_tekst() - 14)
+        for i, tekst in enumerate(self.items):
+            rij, x = y + 1 + i, self.x0 + 2
+            rol = "bold" if bezig and i == self.cursor else ""
+            if bezig and i == self.vast:
+                x, rol = x + 2, "accent"
+            elif not bezig:
+                rol = "goed" if i < len(juist) and tekst == juist[i] else "fout"
+            s.put(rij, self.x0, "▸" if bezig and i == self.cursor else " ", "accent")
+            kort = tekst if len(tekst) <= lang else tekst[:lang - 1] + "…"   # pas als het echt niet past
+            s.put(rij, x, f"{i + 1}  [ {kort.ljust(lang)} ]", rol)
+            if bezig:
+                s.zones.voeg(rij, self.x0, 1, lang + 11, ("item", i))
+            else:
+                s.put(rij, self.x0 + lang + 12, "✔" if rol == "goed" else "✘", rol)
 
     def teken(self, s, y, uitslag=None, hulp=False):
         bezig = uitslag is None
+        if self.kolom:
+            return self.teken_kolom(s, y, bezig)
         vakken, tussen = self.vakken()
         juist = self.v.antwoord.split(f" {self.m.teken} ") if not bezig else []
         for i, (x, tekst) in enumerate(vakken):
@@ -183,8 +206,9 @@ class OrdenInvoer(_Object):
                     self.schuif(k[1])
                     self.vast = None
             return None
-        if k in (curses.KEY_LEFT, curses.KEY_RIGHT):
-            naar = min(len(self.items) - 1, max(0, self.cursor + (1 if k == curses.KEY_RIGHT else -1)))
+        terug, verder = (curses.KEY_UP, curses.KEY_DOWN) if self.kolom else (curses.KEY_LEFT, curses.KEY_RIGHT)
+        if k in (terug, verder):
+            naar = min(len(self.items) - 1, max(0, self.cursor + (1 if k == verder else -1)))
             if self.vast is not None:
                 self.schuif(naar)
             self.cursor = naar
