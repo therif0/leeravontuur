@@ -11,7 +11,7 @@ class TestInvoerObjecten(unittest.TestCase):
     def test_geen_tweede_kans_zoals_voor_de_opkuis(self):
         self.assertEqual(OE.GEEN_TWEEDE_KANS, {"janee", "vergelijk", "keuze", "rooster", "staart", "vraagstuk",
                                                "speur", "zinsdelen", "woordsoorten", "werkwoord", "eenheid", "tabel", "meerkeuze",
-                                               "spellingstappen"})
+                                               "spellingstappen", "leestekst"})
 
     def test_vraagtekst(self):
         def v(tekst, invoer):

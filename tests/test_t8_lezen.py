@@ -209,6 +209,28 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "natuur rijker."))   # de laatste zin: gescrold
         self.assertTrue(self.ergens(scherm, "▼ PgUp PgDn"))
 
+    def test_elke_tekst_past_op_elke_grootte(self):
+        """De hele tekst juist en fout doorlopen (vraag, waar staat het, uitleg) op 80×24, 100×30 en 120×40: geen regel
+        te breed of te hoog (speel_tekst kijkt de breedte na)."""
+        for t in LZ.teksten():
+            toetsen, n = [], 0
+            for q in t["vragen"]:
+                v = O.vraag(t, q, random.Random(0))
+                toetsen += [LETTERS[(v.model.juist + 1) % len(v.model.opties)], OK]   # fout: de denkfout en de uitleg
+                n += 1
+                if q.get("waar"):
+                    w = O.vraag(t, q, random.Random(0), waar=True)
+                    toetsen += [*[curses.KEY_DOWN] * w.antwoord, OK, OK]   # juist, dan Enter = volgende vraag
+                    n += 1
+            for h, b in ((24, 80), (30, 100), (40, 120)):
+                with self.subTest(tekst=t["id"], grootte=(h, b)):
+                    scherm, a = self.speel_tekst(t["id"], toetsen, hoogte=h, breedte=b)
+                    for beeld in scherm.beelden:
+                        self.assertLessEqual(len(beeld.splitlines()), h)
+                    self.assertTrue(self.ergens(scherm, t["titel"]))
+                    self.assertTrue(self.ergens(scherm, f"Je score: {n - len(t['vragen'])} / {n}"),
+                                    "elke vraag beantwoord: de vragen fout, waar staat het juist")
+
     def test_in_het_menu_en_niet_in_gemengd(self):
         from leeravontuur.terminal import curriculum as C
         self.assertNotIn(O.id, [i for _, _, ids in C.gemengd_themas() for i in ids])
