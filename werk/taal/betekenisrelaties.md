@@ -1,6 +1,6 @@
 # Woordenschat: synoniemen, tegenstellingen, trappen van vergelijking, overkoepelende woorden
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** in aanbouw (T5 · 0.59.0, zelfstandig volgens [werk/autonoom.md](../autonoom.md)).
 **Vak › domein:** Taal › Woordenschat (grijs; het menu noemt "synoniemen") · **Leerjaren:** L1–L6 · **Op.stap:**
 Taalsysteem en taalgebruik › Woordenschat · **Minimumdoelen:** 4-1.4.2 (synoniemen, antoniemen, trappen van
 vergelijking), 4-1.4.4–1.4.6 (woorden gepast inzetten; school- en vaktaal; woordleerstrategieën), 6-1.4.1
@@ -44,8 +44,18 @@ splitsen, het vergelijken met een bekend woord, later een vreemde taal of een wo
 | `wd_betekenis_zin` | *licht* ↔ *donker* in "een lichte koffer" | "Wat betekent licht in deze zin: niet zwaar." |
 | `wd_trappen_onregelmatig` | *goed, goeder, goedst* | "Goed is onregelmatig: beter, best." |
 
-## Gekozen
-- (nog niets)
+## Gekozen (Claude, zelfstandig 12/12/2026; de vader kijkt na in de PR)
+- **Onderwerp** `taal.woordenschat.synoniemen` "Synoniemen en tegenstellingen" (prefix `wb`), een nagekeken lijst
+  `inhoud/taal/woordenschat/betekenis.json`: elk kaartje heeft een id, een soort, een leerjaar, (meestal) een zin, het
+  juiste antwoord en de foute keuzes met hun denkfout. De herhaalbak per kaartje.
+- **Soorten:** synoniem, tegenstelling (altijd in een zin) en overkoepelend woord (kiezen; L3) · trappen (typen: *groot,
+  groter, ___*) en welk woord hoort er niet bij (L4) · betekenis uit de zin en nuance (kiezen; L5–L6).
+- **Kiezen, niet typen** bij synoniemen en tegenstellingen: er zijn bijna altijd meer juiste woorden. Typen alleen
+  waar één antwoord juist is (de trappen; *grootst* en *grootste* zijn allebei goed).
+- **De foute keuzes zijn denkfouten:** het omgekeerde (`wd_omgekeerd`), hetzelfde bij een tegenstelling
+  (`wd_zelfde`), een andere betekenis van het woord (`wd_betekenis_zin`: *licht* ↔ *donker* bij een lichte koffer).
+  Nooit een tweede woord dat ook juist kan zijn.
+- **Generieke basis** `kern/kaartjes.py` (een onderwerp uit een nagekeken lijst van kaartjes), ook voor T6 en Frans.
 
 ## Open vragen
 1. **De woordenlijsten:** synoniemen en tegenstellingen moeten nagekeken worden (er zijn veel randgevallen).

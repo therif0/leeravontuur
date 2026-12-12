@@ -1,6 +1,6 @@
 # Woordvorming: samenstellingen, afleidingen, grondwoord, voor- en achtervoegsel
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** in aanbouw (T5 · 0.59.0, zelfstandig volgens [werk/autonoom.md](../autonoom.md)).
 **Vak › domein:** Taal › Woordenschat of Spelling (grijs) · **Leerjaren:** L2–L6 · **Op.stap:** Taalsysteem › Woorden –
 woordvorming; Woordenschat (samenstellingen, afleidingen); Schrijven › Correct schrijven (samenstellingen; woorden met
 voor- en achtervoegsels) · **Minimumdoelen:** 4-1.4.1 (samenstellingen en afleidingen), 4-1.4.9 (woordvorming),
@@ -41,8 +41,16 @@ voorvoegsel, achtervoegsel (L5). Niets hiervan zit in het programma.
 | `wv_letter_weg` | *boekast* | "Boek + kast: geen letter valt weg." |
 | `wv_kern` | *een fietsbel is een fiets* | "Het laatste woord zegt wat het is." |
 
-## Gekozen
-- (nog niets)
+## Gekozen (Claude, zelfstandig 12/12/2026; de vader kijkt na in de PR)
+- Vraag 1 en 2: de aanbevelingen (de vader 9/12, vraag 10): in **Woordenschat**, de tussenletters op Moeilijk.
+- **Onderwerp** `taal.woordenschat.woorden_maken` "Woorden maken" (prefix `wv`), lijst
+  `inhoud/taal/woordenschat/woorden_maken.json` (dezelfde kaartjes als Synoniemen en tegenstellingen).
+- **Soorten:** plakken (typen: *hand + doek*; L3) · wat is het? (*een fietsbel is een …*; kiezen; L3) · wat betekent
+  het? (*onbreekbaar*; kiezen; L4) · grondwoord, voor- en achtervoegsel aanwijzen (kiezen, alleen woorden met één
+  voor- of achtervoegsel, zodat het grondwoord eenduidig is; L5) · maak een woord (typen: *hoop + -loos*, de spelling
+  verandert soms; L5) · tussenletters -en- en -s- (kiezen tussen 2 vormen; L6).
+- Denkfouten: `wv_letter_weg` (*handoek*), `wv_kern`, `wv_spelling` (*hoopeloos, zonig*), `wv_grondwoord`,
+  `wv_tussen_n` (*pannekoek*), `wv_tussen_s` (*stadshuis*).
 
 ## Open vragen
 1. **Tussenletters** (*-s-*, *-en-*: *zonnebril, pannenkoek*) staan niet apart in Op.stap, maar zijn een bekende

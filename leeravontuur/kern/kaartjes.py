@@ -1,0 +1,152 @@
+"""Een onderwerp uit een nagekeken lijst van kaartjes (Taal T5: Woordenschat; ook voor Frans). Zonder curses.
+
+Een kaartje (een object in de JSON-lijst onder "kaartjes") is één vraag, met de hand geschreven en nagekeken:
+- `id` (vast: de herhaalbak onthoudt het kaartje, nooit hernoemen), `soort` (een deeloefening), `leerjaar` (3–6);
+- `juist`: het juiste antwoord (een tekst), of bij typen een lijst van alle juiste vormen (de eerste wordt getoond);
+- `fout`: {foute keuze of foute vorm: denkfout-code of ""}; bij kiezen zijn dat de andere keuzes (2 of 3);
+- `vorm`: "kies" (een meerkeuze) of "typ"; zonder `vorm`: typ als `juist` een lijst is, anders kies;
+- `uitleg` (niet verplicht): de uitleg na het nakijken;
+- de andere velden (`zin`, `woord`, `woorden`, `delen` …) gebruikt de subklasse om de vraag te maken (`tekst`).
+De leerlijn geeft `max_leerjaar` en `soorten`. Een kaartje van het hoogste leerjaar komt dubbel zo vaak (zo oefent
+het kind vooral wat nieuw is), een kaartje uit de herhaalbak volgens zijn gewicht.
+"""
+
+import json
+from functools import lru_cache
+from pathlib import Path
+
+from .modellen import meerkeuze
+from .onderwerp import Onderwerp, Vraag
+from .taal import spelling as SP
+
+PAD = Path(__file__).resolve().parent.parent / "inhoud"
+
+
+@lru_cache(maxsize=None)
+def laad(pad):
+    """De kaartjes van een lijst (pad tegenover inhoud/), als tuple."""
+    return tuple(json.loads((PAD / pad).read_text(encoding="utf-8"))["kaartjes"])
+
+
+def juiste(k):
+    """Alle juiste antwoorden van een kaartje (een lijst)."""
+    return list(k["juist"]) if isinstance(k["juist"], list) else [k["juist"]]
+
+
+def vorm(k):
+    return k.get("vorm") or ("typ" if isinstance(k["juist"], list) else "kies")
+
+
+def opties(k):
+    """De keuzes bij kiezen: het juiste antwoord en de foute keuzes."""
+    return [k["juist"]] + list(k.get("fout", {}))
+
+
+normaal = SP.normaal
+
+
+class Kaartjes(Onderwerp):
+    """De basis: een subklasse zet `lijst_pad` en `prefix`, en vult `tekst()` in (de vraag bij een kaartje)."""
+    lijst_pad = ""
+    prefix = ""
+    DENKFOUT_TEKST = {}   # code -> wat het kind ziet (hoogstens 2 regels, verklapt het antwoord niet)
+    TIPS = {}             # soort -> [tip, tip]: de aanpak, nooit het antwoord
+    KOP = {}              # soort -> het kopje op de spiekbrief
+    SPIEKBRIEF = []
+
+    # ---- de lijst ------------------------------------------------------------------
+    def alle(self):
+        return laad(self.lijst_pad)
+
+    def kaartje(self, id_):
+        return next((k for k in self.alle() if k["id"] == id_), None)
+
+    def kaartjes(self, p):
+        uit = [k for k in self.alle() if k["leerjaar"] <= p["max_leerjaar"] and k["soort"] in p["soorten"]]
+        if SP.ZONDER_TEKENS:  # ASCII-modus: geen kaartje met é of ë in een keuze (ze zouden er gelijk uitzien)
+            uit = [k for k in uit if not any(SP.met_teken(t) for t in opties(k) + juiste(k))] or uit
+        return uit
+
+    def gewicht(self, k, p):
+        return 2.0 if k["leerjaar"] >= p["max_leerjaar"] else 1.0
+
+    def kies_onderwerp(self, gewichten, p, rng):
+        ks = self.kaartjes(p)
+        groepen = [f"{self.prefix}/{k['id']}" for k in ks]
+        w = [gewichten.get(g, 1.0) * self.gewicht(k, p) for g, k in zip(groepen, ks)]
+        return {"onderwerp": rng.choices(groepen, weights=w, k=1)[0]}
+
+    # ---- de vraag ------------------------------------------------------------------
+    def tekst(self, k):
+        """De vraag bij dit kaartje (de subklasse)."""
+        return k.get("vraag", "")
+
+    def maak_met(self, p, rng, data=None):
+        groep = (data or {}).get("onderwerp") or ""
+        k = self.kaartje(groep.partition("/")[2]) if groep.startswith(self.prefix + "/") else None
+        if k is None:
+            ks = self.kaartjes(p)
+            k = rng.choices(ks, weights=[self.gewicht(x, p) for x in ks], k=1)[0]
+        return self.vraag(k, rng)
+
+    def vraag(self, k, rng):
+        d = {"onderwerp": f"{self.prefix}/{k['id']}", "id": k["id"], "soort": k["soort"]}
+        sleutel = f"{self.id}:{d['onderwerp']}"
+        if vorm(k) == "kies":
+            goed = k["juist"]
+            return Vraag(self.id, sleutel, self.tekst(k), goed, "", d, invoer="meerkeuze",
+                         **{x: y for x, y in meerkeuze(opties(k), goed, rng).items() if x != "antwoord"})
+        return Vraag(self.id, sleutel, self.tekst(k), juiste(k)[0], "", d, invoer="tekst")
+
+    def k(self, v):
+        return self.kaartje(v.data["id"])
+
+    def onderwerp_van_sleutel(self, sleutel):
+        delen = sleutel.split(":", 1)
+        return delen[1] if len(delen) == 2 and delen[0] == self.id and delen[1].startswith(self.prefix + "/") else None
+
+    # ---- nakijken ------------------------------------------------------------------
+    def lees_vraag(self, v, tekst):
+        if v.invoer == "meerkeuze":
+            return super().lees_vraag(v, tekst)
+        return normaal(tekst) or None
+
+    def nakijken(self, v, getal):
+        if v.invoer == "meerkeuze":
+            return getal == v.antwoord
+        return normaal(getal) in {normaal(a) for a in juiste(self.k(v))}
+
+    def diagnose(self, v, getal):
+        """(code, melding) bij een gekende foute keuze of vorm, anders None."""
+        k = self.k(v)
+        fout = {normaal(a): c for a, c in k.get("fout", {}).items()}
+        code = fout.get(normaal(getal or "")) or self.diagnose_extra(k, getal)
+        if code and code in self.DENKFOUT_TEKST:
+            return code, self.DENKFOUT_TEKST[code]
+        return None
+
+    def diagnose_extra(self, k, getal):
+        """Een denkfout die niet in de lijst staat (de subklasse), of None."""
+        return None
+
+    def uitleg(self, v):
+        k = self.k(v)
+        if k.get("uitleg"):
+            return [k["uitleg"]]
+        return self.uitleg_auto(k)
+
+    def uitleg_auto(self, k):
+        return [f"Het juiste antwoord is {juiste(k)[0]}."]
+
+    def tips(self, v):
+        return list(self.TIPS.get(v.data["soort"], []))
+
+    def tip(self, v):
+        t = self.tips(v)
+        return t[0] if t else ""
+
+    def spiekbrief(self):
+        return self.SPIEKBRIEF
+
+    def kop_op_spiekbrief(self, v):
+        return self.KOP.get(v.data.get("soort"))
