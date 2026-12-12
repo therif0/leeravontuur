@@ -5,7 +5,10 @@ Een kaartje (een object in de JSON-lijst onder "kaartjes") is één vraag, met d
 - `juist`: het juiste antwoord (een tekst), of bij typen een lijst van alle juiste vormen (de eerste wordt getoond);
 - `fout`: {foute keuze of foute vorm: denkfout-code of ""}; bij kiezen zijn dat de andere keuzes (1 tot 3;
   1 alleen bij "welke schrijfwijze is juist?", waar er maar twee schrijfwijzen zijn);
-- `vorm`: "kies" (een meerkeuze) of "typ"; zonder `vorm`: typ als `juist` een lijst is, anders kies;
+- `vorm`: "kies" (een meerkeuze), "typ" of "orden" (T10: `juist` = de stukken in de juiste volgorde, ze komen door
+  elkaar in een kolom; na het nakijken staat de kolom in de juiste volgorde); zonder `vorm`: typ als `juist` een
+  lijst is, anders kies;
+- `tekst` (niet verplicht, bij kiezen): de regels van een stukje dat boven de keuzes staat (T10), elk ≤ 60 tekens;
 - `uitleg` (niet verplicht): de uitleg na het nakijken;
 - de andere velden (`zin`, `woord`, `woorden`, `delen` …) gebruikt de subklasse om de vraag te maken (`tekst`).
 De leerlijn geeft `max_leerjaar` en `soorten`. Een kaartje van het hoogste leerjaar komt dubbel zo vaak (zo oefent
@@ -16,7 +19,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from .modellen import meerkeuze
+from .modellen import Ordenlijst, meerkeuze, orden_tekst
 from .onderwerp import Onderwerp, Vraag
 from .werkwijze import met_punt
 from .taal import spelling as SP
@@ -44,7 +47,17 @@ def opties(k):
     return [k["juist"]] + list(k.get("fout", {}))
 
 
+def teksten(k):
+    """Alle antwoorden en keuzes van een kaartje (om na te gaan of er een é of ë in staat)."""
+    return juiste(k) + list(k.get("fout", {}))
+
+
+def _letter_met_teken(tekst):
+    return any(not c.isascii() and c.isalpha() for c in tekst)
+
+
 normaal = SP.normaal
+TEKEN = "/"   # tussen de stukken van een volgorde (orden)
 
 
 class Kaartjes(Onderwerp):
@@ -65,8 +78,9 @@ class Kaartjes(Onderwerp):
 
     def kaartjes(self, p):
         uit = [k for k in self.alle() if k["leerjaar"] <= p["max_leerjaar"] and k["soort"] in p["soorten"]]
-        if SP.ZONDER_TEKENS:  # ASCII-modus: geen kaartje met é of ë in een keuze (ze zouden er gelijk uitzien)
-            uit = [k for k in uit if not any(SP.met_teken(t) for t in opties(k) + juiste(k))] or uit
+        if SP.ZONDER_TEKENS:  # ASCII-modus: geen kaartje met é of ë in een keuze (ze zouden er gelijk uitzien;
+            # een ‘aanhalingsteken’ of … wordt gewoon ' of ..., dat mag)
+            uit = [k for k in uit if not any(_letter_met_teken(t) for t in teksten(k))] or uit
         return uit
 
     def gewicht(self, k, p):
@@ -96,8 +110,16 @@ class Kaartjes(Onderwerp):
         sleutel = f"{self.id}:{d['onderwerp']}"
         if vorm(k) == "kies":
             goed = k["juist"]
+            boven = [*k["tekst"], ""] if k.get("tekst") else []
             return Vraag(self.id, sleutel, self.tekst(k), goed, "", d, invoer="meerkeuze",
-                         **{x: y for x, y in meerkeuze(opties(k), goed, rng).items() if x != "antwoord"})
+                         **{x: y for x, y in meerkeuze(opties(k), goed, rng, boven=boven).items() if x != "antwoord"})
+        if vorm(k) == "orden":
+            juist = juiste(k)
+            items = list(juist)
+            while items == juist:
+                rng.shuffle(items)
+            return Vraag(self.id, sleutel, self.tekst(k), orden_tekst(juist, TEKEN), "", d, invoer="orden",
+                         model=Ordenlijst(items, TEKEN, kolom=True, toon_juist=True), verwacht_tekst=" ".join(juist))
         d["vorm"] = "kaartje"  # het gewone antwoordvak voor één woord (werkwijze.soort_hint: "Typ het woord …")
         return Vraag(self.id, sleutel, self.tekst(k), juiste(k)[0], "", d, invoer="spelling")
 
@@ -112,10 +134,12 @@ class Kaartjes(Onderwerp):
     def lees_vraag(self, v, tekst):
         if v.invoer == "meerkeuze":
             return super().lees_vraag(v, tekst)
+        if v.invoer == "orden":
+            return " ".join(tekst.split()) or None
         return normaal(tekst) or None
 
     def nakijken(self, v, getal):
-        if v.invoer == "meerkeuze":
+        if v.invoer in ("meerkeuze", "orden"):
             return getal == v.antwoord
         return normaal(getal) in {normaal(a) for a in juiste(self.k(v))}
 

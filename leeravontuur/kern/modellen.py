@@ -612,10 +612,13 @@ class Ordenlijst:
     """Getallen (als tekst) om in volgorde te zetten (bouwsteen B2, 0.46): de terminal laat ze verschuiven met de
     pijltjes of de muis. items = de beginvolgorde; teken "<" = van klein naar groot, ">" = van groot naar klein.
     De vraag heeft invoer "orden"; het antwoord is orden_tekst() van de juiste volgorde.
-    kolom = True: één item per rij (voor langere stukken, zoals de zinsdelen bij Zin bouwen, T7); ↑↓ in plaats van ←→."""
+    kolom = True: één item per rij (voor langere stukken, zoals de zinsdelen bij Zin bouwen, T7); ↑↓ in plaats van ←→.
+    toon_juist = True: na het nakijken staat de kolom in de juiste volgorde (✔ waar het kind het goed had), en de kop
+    noemt het antwoord niet (een hele tekst, T10: Tekst ordenen)."""
     items: list
     teken: str = "<"
     kolom: bool = False
+    toon_juist: bool = False
 
 
 def orden_tekst(items, teken="<"):

@@ -158,16 +158,18 @@ class OrdenInvoer(_Object):
 
     def teken_kolom(self, s, y, bezig):
         """Eén stuk per rij: "1  [ de juf ]". Het opgepakte stuk schuift twee plaatsen naar rechts (accent).
-        Na het nakijken ✔ of ✘ per rij, tegen de juiste volgorde."""
+        Na het nakijken ✔ of ✘ per rij, tegen de juiste volgorde; met toon_juist (T10) staan de rijen dan in de
+        juiste volgorde (✔ = het kind had dat stuk op die plaats)."""
         juist = self.v.antwoord.split(f" {self.m.teken} ") if not bezig else []
         lang = min(max(len(t) for t in self.items), self.breed_tekst() - 14)
-        for i, tekst in enumerate(self.items):
+        toon = juist if juist and getattr(self.m, "toon_juist", False) else self.items   # T10: de juiste volgorde
+        for i, tekst in enumerate(toon):
             rij, x = y + 1 + i, self.x0 + 2
             rol = "bold" if bezig and i == self.cursor else ""
             if bezig and i == self.vast:
                 x, rol = x + 2, "accent"
             elif not bezig:
-                rol = "goed" if i < len(juist) and tekst == juist[i] else "fout"
+                rol = "goed" if i < len(juist) and self.items[i] == juist[i] else "fout"
             s.put(rij, self.x0, "▸" if bezig and i == self.cursor else " ", "accent")
             kort = tekst if len(tekst) <= lang else tekst[:lang - 1] + "…"   # pas als het echt niet past
             s.put(rij, x, f"{i + 1}  [ {kort.ljust(lang)} ]", rol)

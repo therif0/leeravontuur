@@ -5,6 +5,7 @@ Wat nog niet gebouwd is, staat er al als een domein zonder onderwerpen: in het m
 
 from ...kern.taal import alle_tijden as AT
 from ...kern.taal import lezen as LZ
+from ...kern.taal import schrijven as SC
 from ...kern.taal import spelling as SP
 from ...kern.taal import werkwoorden as WW
 from ...kern.taal import woordenschat as WD
@@ -33,9 +34,10 @@ TAAL = Vak("taal", "Taal", (
         oefenaar("zinsontleding.zinsdelen", "Zinsdelen", ZO.ZINSONTLEDING, ZINSONTLEDING, "Zinsdelen"),
         oefenaar("zinsontleding.soorten", "Soorten zinnen", ZB.SOORTEN_ZINNEN, ZINSONTLEDING, "Soorten zinnen"),
         oefenaar("zinsontleding.bouwen", "Zin bouwen", ZB.ZIN_BOUWEN, ZINSONTLEDING, "Zin bouwen"),
+        oefenaar("zinsontleding.verbinden", "Zinnen verbinden", SC.ZINNEN_VERBINDEN, ZINSONTLEDING, "Zinnen verbinden"),
         Onderwerp("taal.zinsontleding.gemengd", "Gemengd", {"reeks": M.gemengd("taal.zinsontleding")}, None, (),
                   "alles van Zinsontleding door elkaar"),
-    ), "zinsdelen, soorten zinnen, zin bouwen", demo=True),
+    ), "zinsdelen, soorten zinnen, zin bouwen, verbinden", demo=True),
     Domein("taal.werkwoordspelling", WERKWOORDSPELLING, (
         oefenaar("werkwoordspelling.tt", "Tegenwoordige tijd", WW.TEGENWOORDIGE_TIJD, WERKWOORDSPELLING,
                  "Tegenwoordige tijd"),
@@ -84,5 +86,7 @@ TAAL = Vak("taal", "Taal", (
                   {"reeks": M.oefenaar(LZ.TEKSTEN_LEZEN.id, "reeks", "Begrijpend lezen")}, Spiekbrief("Begrijpend lezen", M.spiek_oefenaar(LZ.TEKSTEN_LEZEN.id)), (LZ.TEKSTEN_LEZEN.id,),
                   "een tekst lezen, de vragen, waar staat het?", gemengd=False),
         oefenaar("lezen.tekstsoorten", "Tekstsoorten", LZ.TEKSTSOORTEN, "Begrijpend lezen", "Tekstsoorten"),
-    ), "teksten lezen, tekstsoorten"),
+        oefenaar("lezen.ordenen", "Tekst ordenen en verbeteren", SC.TEKST_ORDENEN, "Begrijpend lezen",
+                 "Tekst ordenen en verbeteren"),
+    ), "teksten lezen, tekstsoorten, ordenen"),
 ), "zinsontleding, woordsoorten, spelling …")
