@@ -1,5 +1,6 @@
 """Taal › Spelling (T2, 0.56.0): Meervoud, Verkleinwoord, Open en gesloten lettergreep.
 T3 (0.57.0): d/t, b/p, ch/g aan het eind (met de verlengstap), ei/ij en au/ou, de doffe klank (-ig, -lijk).
+T4 (0.58.0): Hoofdletters en leestekens, Trema, apostrof, koppelteken (met het accent en de afkortingen), Leenwoorden.
 
 De woorden komen uit een lijst per onderwerp (inhoud/taal/spelling/*.json), elk met zijn regel en het leerjaar
 (de vader 9/12, vraag 3: Claude schrijft de lijsten, de vader kijkt ze na). Vier vormen (vraag 4):
@@ -14,7 +15,9 @@ denkfout. Dezelfde lijst geeft de foute keuzes bij "kies" en de diagnose van een
 Het groepje van de herhaalbak is het woord zelf, met het onderwerp ervoor ("mv/stad", vraag 5).
 
 Vanaf T3 staat een woord met een gat zo in de lijst: "tr[ei|ij]n" (de eerste keuze is juist). Daaruit volgen het
-woord, het gat ("tr_n"), de keuzes en de foute vorm ("trijn"): zie gat_uit.
+woord, het gat ("tr_n"), de keuzes en de foute vorm ("trijn"): zie gat_uit. Vanaf T4 mogen er meer foute keuzes
+zijn: "ca[deau|do]", of een woord zonder gat met zijn fouten: {"woord": "zee-egel", "fouten": {"zeeëgel": code}}.
+Hoofdletters en leestekens (T4) heeft zinnen in plaats van woorden: zie het blok "Hoofdletters en leestekens".
 """
 
 import json
@@ -28,25 +31,35 @@ from .zinnen import LT, Woord, Zin
 
 PAD = Path(__file__).resolve().parent.parent.parent / "inhoud" / "taal" / "spelling"
 BESTAND = {"mv": "meervoud.json", "vk": "verkleinwoord.json", "lg": "lettergreep.json",
-           "el": "eindletters.json", "ei": "ei_au.json", "dk": "doffe_klank.json"}
+           "el": "eindletters.json", "ei": "ei_au.json", "dk": "doffe_klank.json",
+           "hl": "hoofdletters.json", "tk": "tekens.json", "lw": "leenwoorden.json"}
 KLINKERS = "aeiou"
 GAT = "_"
-VORMEN = ("typ", "gat", "kies", "foutenjager")
+VORMEN = ("typ", "gat", "kies", "foutenjager", "hoofdletters", "leesteken")
+# Zonder UTF-8 (ASCII-modus, terminal/tekens.py) wordt ë een e: dan zijn de keuzes bij een woord met een trema of een
+# accent gelijk. Het scherm zet dit aan; zulke woorden komen dan niet (T4). De kern kent de terminal niet.
+ZONDER_TEKENS = False
 
 
 def _gat_delen(markup):
-    """"tr[ei|ij]n" → ("tr", "ei", "ij", "n")."""
+    """"tr[ei|ij]n" → ("tr", "ei", ["ij"], "n"); "ca[deau|do|doo]" → ("ca", "deau", ["do", "doo"], "")."""
     voor, _, rest = markup.partition("[")
     keuzes, _, na = rest.partition("]")
-    goed, _, fout = keuzes.partition("|")
+    goed, *fout = keuzes.split("|")
     return voor, goed, fout, na
 
 
 def gat_uit(markup):
     """"tr[ei|ij]n" → ("trein", "tr_n", ("ei", "ij"), "trijn"): het woord, het gat, de keuzes (op volgorde van het
-    alfabet, zodat de volgorde niets verklapt) en de foute vorm."""
+    alfabet, zodat de volgorde niets verklapt) en de (eerste) foute vorm."""
     voor, goed, fout, na = _gat_delen(markup)
-    return voor + goed + na, voor + GAT + na, tuple(sorted((goed, fout))), voor + fout + na
+    return voor + goed + na, voor + GAT + na, tuple(sorted((goed, *fout))), voor + fout[0] + na
+
+
+def gat_fouten(markup):
+    """Alle foute vormen van een gat: "ca[deau|do|doo]" → ["cado", "cadoo"]."""
+    voor, _, fout, na = _gat_delen(markup)
+    return [voor + f + na for f in fout]
 
 
 @lru_cache(maxsize=None)
@@ -57,6 +70,8 @@ def lijst(soort):
     for w in woorden:
         if "gat" in w:
             w["woord"] = w["antwoord"] = gat_uit(w["gat"])[0]
+        elif "woord" in w and "antwoord" not in w:   # T4: een woord zonder gat, met zijn fouten (zee-egel)
+            w["antwoord"] = w["woord"]
     return woorden
 
 
@@ -75,7 +90,10 @@ def juist(w):
 
 
 def sleutelwoord(soort, w):
-    """Waarmee een woord in de herhaalbak staat: het enkelvoud of het woord (lettergreep: het woord zelf)."""
+    """Waarmee een woord in de herhaalbak staat: het enkelvoud of het woord (lettergreep: het woord zelf); een zin
+    (hoofdletters en leestekens) met zijn id."""
+    if "id" in w:
+        return w["id"]
     return w["antwoord"] if soort == "lg" else w["woord"]
 
 
@@ -225,8 +243,26 @@ def _doffe_klank_fouten(w):
     return uit
 
 
+# T4: de code van een foute vorm bij Trema, apostrof, koppelteken (per regel)
+TK_CODE = {"bezit_apostrof": "ap_vergeten", "bezit_s": "ap_overal", "bezit_sklank": "ap_s_klank",
+           "weglating": "ap_weglating", "accent": "ac_vergeten", "trema": "tr_vergeten", "koppelteken": "kt_vergeten",
+           "aardrijkskunde": "kt_naam", "afkorting": "af_punt", "initiaal": "af_initiaal", "letterwoord": "af_letterwoord"}
+
+
+def _tekens_fouten(w):
+    code = TK_CODE[w["regel"]]
+    uit = [(v, code) for v in gat_fouten(w["gat"])] if "gat" in w else []
+    return uit + list(w.get("fouten", {}).items())
+
+
+def _leenwoord_fouten(w):
+    """De foute vorm die kinderen het meest schrijven eerst (kado), dan die van het gat (cado)."""
+    return list(w.get("fouten", {}).items()) + [(v, "lw_klank") for v in gat_fouten(w["gat"])]
+
+
 FOUTMAKER = {"mv": _meervoud_fouten, "vk": _verkleinwoord_fouten, "lg": _lettergreep_fouten,
-             "el": _eindletter_fouten, "ei": _ei_au_fouten, "dk": _doffe_klank_fouten}
+             "el": _eindletter_fouten, "ei": _ei_au_fouten, "dk": _doffe_klank_fouten,
+             "tk": _tekens_fouten, "lw": _leenwoord_fouten}
 
 
 def foute_vormen(soort, w):
@@ -279,6 +315,30 @@ DENKFOUT_TEKST = {
     "dk_ich": "Op het eind van -ig schrijf je een g, geen ch (meer: -ige).",
     "dk_heid": "-heid schrijf je met ei en een d (meer dan één: -heden).",
     "dk_voorvoegsel": "be-, ge- en ver- schrijf je met een e, ook al klinkt het dof.",
+    "ap_vergeten": "Eindigt de naam op a, i, o, u of y? Dan komt er een apostrof vóór de s.",
+    "ap_overal": "Na een gewone medeklinker of een -e komt er alleen -s, zonder apostrof.",
+    "ap_s_klank": "Eindigt de naam op een s-klank (s, x, z)? Dan alleen een apostrof, geen s erbij.",
+    "ap_weglating": "Hier valt een stuk weg ('s = des, 'n = een): dat toont de apostrof.",
+    "ac_vergeten": "Hier hoort een accent: het toont de klemtoon of hoe je de klinker uitspreekt.",
+    "tr_vergeten": "Lees je de twee klinkers apart? Dan zet je een trema op de tweede.",
+    "tr_koppel": "Het is een samenstelling (twee woorden): dan een koppelteken, geen trema.",
+    "kt_vergeten": "Twee klinkers botsen in een samenstelling: zet er een koppelteken tussen.",
+    "kt_naam": "Een samengestelde naam van een streek of plaats krijgt een koppelteken.",
+    "af_punt": "Een afkorting die je voluit leest, krijgt een punt (of punten).",
+    "af_initiaal": "Spreek je elke letter uit (tee-vee)? Dan schrijf je het zonder punten.",
+    "af_letterwoord": "Lees je het als één woord? Dan schrijf je het zonder punten.",
+    "lw_klank": "Dit woord komt uit een andere taal: je schrijft het niet zoals je het hoort (F1 = tip).",
+    "hl_begin": "Het eerste woord van een zin krijgt altijd een hoofdletter.",
+    "hl_vergeten": "Er ontbreekt nog een hoofdletter: zoek de namen in de zin.",
+    "hl_afleiding": "Een woord dat van een land of een stad komt (Belgisch, Fransen), krijgt een hoofdletter.",
+    "hl_dag_maand": "Dagen, maanden en seizoenen schrijf je klein (maandag, mei, de zomer).",
+    "hl_richting": "Een windrichting (naar het noorden) schrijf je klein.",
+    "hl_klein": "Er staat een hoofdletter op een woord dat geen naam is.",
+    "lt_einde": "Lees de zin hardop: is het een vraag, een uitroep of een gewone zin?",
+    "lt_komma": "Een opsomming, of twee zinnen na elkaar? Daar hoort een komma.",
+    "lt_komma_en": "Vóór en staat in een opsomming geen komma.",
+    "lt_dubbele_punt": "Volgt er een opsomming of wat iemand zegt? Dan een dubbele punt.",
+    "lt_geen": "Lees de zin hardop: rust je hier echt? Dan pas een leesteken.",
 }
 
 DENKFOUTEN = {
@@ -317,6 +377,30 @@ DENKFOUTEN = {
     "dk_ich": "-ich in plaats van -ig (prettich)",
     "dk_heid": "-heid fout geschreven (waarhijd, waarheit)",
     "dk_voorvoegsel": "be-, ge- of ver- met een u geschreven (vurhaal)",
+    "ap_vergeten": "de apostrof vergeten bij bezit (Milas)",
+    "ap_overal": "een apostrof waar alleen -s komt (Bram's)",
+    "ap_s_klank": "'s na een s-klank (Kees's)",
+    "ap_weglating": "de apostrof vergeten bij weglating (s avonds, zon)",
+    "ac_vergeten": "het accent vergeten of verkeerd (een voor één, cafe)",
+    "tr_vergeten": "het trema vergeten (ruine, ideeen)",
+    "tr_koppel": "een trema in een samenstelling (zeeëgel)",
+    "kt_vergeten": "het koppelteken vergeten (zeeegel)",
+    "kt_naam": "het koppelteken vergeten in een naam (Oostvlaanderen)",
+    "af_punt": "de punt vergeten bij een afkorting (bv, enz)",
+    "af_initiaal": "punten in een initiaalwoord (t.v.)",
+    "af_letterwoord": "punten in een letterwoord (N.A.V.O.)",
+    "lw_klank": "een leenwoord geschreven zoals je het hoort (kado, sjoffeur)",
+    "hl_begin": "geen hoofdletter aan het begin van de zin",
+    "hl_vergeten": "een hoofdletter vergeten bij een naam (antwerpen)",
+    "hl_afleiding": "een hoofdletter vergeten bij een afleiding (belgische)",
+    "hl_dag_maand": "een hoofdletter bij een dag, maand of seizoen (Maandag)",
+    "hl_richting": "een hoofdletter bij een windrichting (naar het Noorden)",
+    "hl_klein": "een hoofdletter bij een woord dat geen naam is",
+    "lt_einde": "het verkeerde teken op het eind van de zin (. ? !)",
+    "lt_komma": "de komma vergeten (opsomming, twee zinnen)",
+    "lt_komma_en": "een komma vóór en in een opsomming",
+    "lt_dubbele_punt": "de dubbele punt vergeten (vóór een opsomming of wat iemand zegt)",
+    "lt_geen": "een leesteken waar geen hoort",
     "sp_ander": "het woord anders fout geschreven",
     "sp_woord": "in de foutenjager een goed woord aangewezen",
     "sp_splits": "lang en kort door elkaar bij het splitsen",
@@ -340,6 +424,8 @@ def diagnose(soort, w, getypt, gat=False):
             return code, DENKFOUT_TEKST[code]
     if soort == "mv" and w["regel"] == "apostrof" and t == normaal(juist(w)).replace("'", ""):
         return "mv_apostrof", DENKFOUT_TEKST["mv_apostrof"]
+    if soort == "lw":       # een leenwoord: elke fout is "zoals je het hoort"
+        return "lw_klank", DENKFOUT_TEKST["lw_klank"]
     return "sp_ander", "Nog niet juist. Zeg het woord hardop en denk aan de regel (F1 = tip)."
 
 
@@ -394,6 +480,49 @@ REGEL_UITLEG = {
         "heid": "het klinkt als -hut, maar je schrijft -heid.",
         "voorvoegsel": "be-, ge- en ver- schrijf je met een e, ook al klinkt het dof.",
     },
+    "tk": {
+        "bezit_apostrof": "de naam eindigt op a, i, o, u of y: een apostrof vóór de s.",
+        "bezit_s": "na een medeklinker of een -e: alleen -s, zonder apostrof.",
+        "bezit_sklank": "de naam eindigt op een s-klank: alleen een apostrof.",
+        "weglating": "er valt een stuk weg ('s = des, zo'n = zo een): een apostrof.",
+        "accent": "een accent toont de klemtoon of hoe je de klinker uitspreekt.",
+        "trema": "de twee klinkers lees je apart: een trema op de tweede.",
+        "koppelteken": "twee klinkers botsen in een samenstelling: een koppelteken.",
+        "aardrijkskunde": "een samengestelde naam van een streek of plaats: een koppelteken.",
+        "afkorting": "je leest het voluit: een afkorting met een punt.",
+        "initiaal": "je spreekt elke letter uit: zonder punten.",
+        "letterwoord": "je leest het als één woord: zonder punten.",
+    },
+    "lw": {
+        "a_open": "in een vreemd woord schrijf je de lange a in een open lettergreep met één a.",
+        "i": "de ie-klank schrijf je in dit vreemde woord met één i.",
+        "eum": "het eind -eum komt uit het Latijn.",
+        "ium": "het eind -ium komt uit het Latijn.",
+        "c_s": "de c klinkt als s vóór e, i en y.",
+        "c_k": "de c klinkt als k vóór a, o, u en een medeklinker.",
+        "cc_k": "cc klinkt hier als k.",
+        "cc_ks": "cc klinkt als ks vóór e en i.",
+        "x": "de ks-klank schrijf je met een x.",
+        "tie": "-tie klinkt als -sie of -tsie: je schrijft -tie.",
+        "ch_sj": "een Frans woord: de sj-klank schrijf je ch.",
+        "ge_zj": "een Frans woord: de zj-klank op het eind schrijf je -ge.",
+        "j_zj": "een Frans woord: de zj-klank vooraan schrijf je j.",
+        "th": "een woord uit het Grieks: met th.",
+        "q": "de kw-klank (of k) schrijf je met qu.",
+        "er": "een Frans woord: de ee-klank op het eind schrijf je -er.",
+        "e_accent": "een Frans woord: de ee-klank op het eind schrijf je é.",
+        "eau": "een Frans woord: de o-klank op het eind schrijf je eau.",
+        "ou_oe": "een Frans woord: de oe-klank schrijf je ou.",
+        "y": "een Engels woord: de ie-klank op het eind schrijf je y.",
+        "teit": "het eind klinkt als -tijt, maar je schrijft -teit.",
+        "isch": "het eind -isch klinkt als -ies.",
+        "air": "het eind -air klinkt als -èr.",
+        "iaal": "het eind -iaal (sociaal, speciaal).",
+        "eaal": "het eind -eaal (ideaal).",
+        "ueel": "het eind -ueel (actueel).",
+        "ieel": "het eind -ieel (officieel).",
+        "grieks": "een woord uit het Latijn of Grieks: je schrijft het zoals het daar komt.",
+    },
 }
 
 TIPS = {
@@ -409,10 +538,17 @@ TIPS = {
            "Ken je een woord uit dezelfde familie? Dat schrijf je met dezelfde letters (tijd, tijdens)."],
     "dk": ["Klinkt het als -ug? Schrijf -ig. Klinkt het als -luk? Schrijf -lijk. Als -hut? -heid.",
            "be-, ge- en ver- schrijf je altijd met een e: verhaal, begin, geluk."],
+    "tk": ["Bezit: op a, i, o, u, y 's (Mila's); anders -s (Brams); op een s-klank alleen ' (Kees').",
+           "Klinkers apart lezen: trema (ruïne). Samenstelling: koppelteken (zee-egel). Afkorting: punt (bv.)."],
+    "lw": ["Dit woord komt uit een andere taal: je schrijft het niet zoals je het hoort. Hoe ziet het eruit?",
+           "Frans: o = eau, oe = ou, sj = ch, zj = ge of j. Engels: ie = y. Grieks: th."],
+    "hl": ["Een hoofdletter krijgen: het eerste woord en namen (mensen, plaatsen, landen, feesten, talen …).",
+           "Klein blijven: dagen, maanden, seizoenen en windrichtingen. Lees de zin hardop voor . ? !"],
 }
 
 KOP = {"mv": "MEERVOUD", "vk": "VERKLEINWOORD", "lg": "OPEN EN GESLOTEN LETTERGREEP",
-       "el": "D/T, B/P, CH/G AAN HET EIND", "ei": "EI/IJ, AU/OU", "dk": "DE DOFFE KLANK"}
+       "el": "D/T, B/P, CH/G AAN HET EIND", "ei": "EI/IJ, AU/OU", "dk": "DE DOFFE KLANK",
+       "hl": "HOOFDLETTERS", "tk": "APOSTROF", "lw": "LEENWOORDEN"}  # het kopje waar de Leerstof opent
 
 SPIEKBRIEF = {
     "mv": [
@@ -486,6 +622,53 @@ SPIEKBRIEF = {
         ("  -heid (het klinkt als -hut)", ""), ("      waarheid, gezondheid, vrijheid", "dim"),
         ("  be-, ge- en ver-: met een e", ""), ("      begin, geluk, verhaal", "dim"),
     ],
+    "hl": [
+        ("Hoofdletters en leestekens", "accent"), ("", ""),
+        ("HOOFDLETTERS", "accent"),
+        ("  Het eerste woord van een zin.", ""),
+        ("  Namen: mensen, dieren, plaatsen, landen, rivieren.", ""), ("      Lisa, Gent, de Schelde", "dim"),
+        ("  Feestdagen, talen, titels.", ""), ("      Pasen, het Frans, De verdwenen fiets", "dim"),
+        ("  Afleidingen van landen en steden.", ""), ("      Belgische, de Fransen", "dim"),
+        ("  Klein: dagen, maanden, seizoenen, windrichtingen.", ""),
+        ("      maandag, mei, de zomer, naar het noorden", "dim"),
+        ("LEESTEKENS", "accent"),
+        ("  . een gewone zin   ? een vraag   ! een uitroep", ""),
+        ("  , in een opsomming (niet vóór en) en tussen 2 zinnen", ""),
+        ("  : vóór een opsomming of vóór wat iemand zegt", ""),
+    ],
+    "tk": [
+        ("Trema, apostrof, koppelteken", "accent"), ("", ""),
+        ("APOSTROF", "accent"),
+        ("  Bezit op a, i, o, u, y: 's.     Mila's jas", ""),
+        ("  Anders alleen -s.               Brams fiets", ""),
+        ("  Op een s-klank alleen '.        Kees' fiets", ""),
+        ("  Er valt iets weg.               's avonds, zo'n", ""),
+        ("ACCENT", "accent"), ("  één (het getal), café, crème", ""),
+        ("TREMA", "accent"), ("  De klinkers lees je apart.      ruïne, België", ""),
+        ("KOPPELTEKEN", "accent"),
+        ("  Klinkers botsen.                zee-egel, auto-ongeluk", ""),
+        ("  Samengestelde namen.            Oost-Vlaanderen", ""),
+        ("AFKORTINGEN", "accent"),
+        ("  Voluit lezen: punt.             bv., enz., blz.", ""),
+        ("  Letter per letter: geen punt.   tv, wc, cd", ""),
+    ],
+    "lw": [
+        ("Leenwoorden", "accent"), ("", ""),
+        ("LEENWOORDEN", "accent"),
+        ("  Uit een andere taal: schrijf niet wat je hoort.", ""),
+        ("  s als c (vóór e, i)       cent, cirkel, recept", ""),
+        ("  k als c                   cola, camping, club", ""),
+        ("  ks als x of cc            taxi, examen, accent", ""),
+        ("  sj als ch                 chauffeur, chocolade", ""),
+        ("  zj als ge of j            garage, journalist", ""),
+        ("  o als eau                 cadeau, bureau", ""),
+        ("  oe als ou                 douche, route", ""),
+        ("  ie als i of y             kilo, ski, hobby, baby", ""),
+        ("  t als th                  thee, theater", ""),
+        ("  kw als qu                 quiz, aquarium", ""),
+        ("  -tie, -teit, -eum, -ium   politie, kwaliteit, museum", ""),
+        ("  -isch, -air, -ieel …      logisch, populair, officieel", ""),
+    ],
 }
 
 
@@ -502,9 +685,180 @@ def uitleg(soort, w, vorm=None):
     if soort == "ei":
         familie = f" Familie: {w['familie']}." if w.get("familie") else ""
         return [f"{w['woord']}: {regel}{familie}"]
-    if soort == "dk":
-        return [f"{w['woord']}: {regel}"]
+    if soort in ("dk", "tk", "lw"):
+        return [f"{' of '.join(antwoorden(w))}: {regel}"]
     return [f"{w['antwoord']} ({w['lettergrepen']}): {regel}"]
+
+
+# ---- Hoofdletters en leestekens (T4) -------------------------------------------------------------------------------
+# Zinnen in plaats van woorden. Drie vormen (de vader 12/12):
+# - hoofdletters: de zin in kleine letters; duid de woorden aan die een hoofdletter krijgen (TB1, invoer
+#   "spellingstappen", stap "woorden"); het antwoord = de posities ("0 4 7");
+# - foutenjager:  één woord met een hoofdletter te veel of te weinig; wijs het aan (het antwoord = de positie);
+# - leesteken:    één ▢ in de zin; kies het leesteken (meerkeuze).
+
+GAT_ZIN = "▢"
+EINDE, MIDDEN = (".", "?", "!"), (",", ":", "")
+LEESTEKEN_NAAM = {".": ". (punt)", "?": "? (vraagteken)", "!": "! (uitroepteken)", ",": ", (komma)",
+                  ":": ": (dubbele punt)", "": "geen leesteken"}
+HL_SOORT = {"begin": "begin van de zin", "persoon": "naam", "plaats": "plaats of land", "aardrijkskunde": "naam",
+            "feest": "feestdag", "taal": "taal", "titel": "titel", "afleiding": "van een land of stad",
+            "gebied": "gebied", "geschiedenis": "geschiedenis", "merk": "merk of gebouw"}
+VALKUIL = {"dag_maand": ("hl_dag_maand", "dag, maand of seizoen"), "richting": ("hl_richting", "windrichting"),
+           "klein": ("hl_klein", "geen naam")}
+LT_UITLEG = {"vraag": "een vraag: een vraagteken.", "uitroep": "een uitroep: een uitroepteken.",
+             "punt": "een gewone zin: een punt.",
+             "komma_opsomming": "een opsomming: een komma tussen de dingen (niet vóór en).",
+             "komma_zinnen": "twee zinnen na elkaar: een komma ertussen.",
+             "dubbele_punt": "vóór een opsomming: een dubbele punt.",
+             "dubbele_punt_zeggen": "vóór wat iemand zegt: een dubbele punt.",
+             "geen_en": "vóór en staat in een opsomming geen komma."}
+
+
+def stukken(zin):
+    """[(tekst, leesteken?)]: de woorden en de leestekens van een zin apart, in volgorde."""
+    uit = []
+    for stuk in zin.split():
+        while stuk and stuk[0] in "“‘(":
+            uit.append((stuk[0], True))
+            stuk = stuk[1:]
+        kern = stuk.rstrip(".,!?:;”’)")
+        if kern:
+            uit.append((kern, False))
+        uit += [(c, True) for c in stuk[len(kern):]]
+    return uit
+
+
+def hl_namen(w):
+    """{positie: soort} van de woorden met een hoofdletter; het eerste woord heet "begin"."""
+    uit, eerste = {}, True
+    for i, (tekst, lt) in enumerate(stukken(w["zin"])):
+        if lt:
+            continue
+        if eerste:
+            uit[i], eerste = "begin", False
+        elif tekst[:1].isupper():
+            uit[i] = w.get("namen", {}).get(tekst, "?")
+    return uit
+
+
+def hl_valkuilen(w):
+    """{positie: soort} van de woorden die klein blijven, ook al denk je aan een hoofdletter (vrijdag, noorden)."""
+    valkuil = w.get("valkuil", {})
+    return {i: valkuil[t] for i, (t, lt) in enumerate(stukken(w["zin"])) if not lt and t in valkuil}
+
+
+def hl_antwoord(posities):
+    return " ".join(str(p) for p in sorted(posities))
+
+
+def hl_posities(tekst):
+    return {int(p) for p in str(tekst or "").split() if p.isdigit()}
+
+
+def hl_zin(w, fout=None):
+    """De Zin om aan te duiden: alles in kleine letters; met fout = (positie, tekst) één woord fout geschreven."""
+    woorden = []
+    for i, (tekst, lt) in enumerate(stukken(w["zin"])):
+        if lt:
+            woorden.append(Woord(tekst, LT))
+        elif fout is not None:
+            woorden.append(Woord(fout[1] if i == fout[0] else tekst))
+        else:
+            woorden.append(Woord(tekst.lower()))
+    return Zin(woorden, [])
+
+
+def hl_juiste_woorden(w):
+    """De woorden van de zin zoals hij hoort (om na het nakijken te tonen)."""
+    return [t for t, _ in stukken(w["zin"])]
+
+
+def hl_fouten(w):
+    """[(positie, foute tekst, code)]: de fouten die de foutenjager kan maken (niet in het eerste woord)."""
+    toks = stukken(w["zin"])
+    uit = [(i, toks[i][0][:1].upper() + toks[i][0][1:], VALKUIL[s][0]) for i, s in hl_valkuilen(w).items()]
+    uit += [(i, toks[i][0].lower(), "hl_afleiding" if s == "afleiding" else "hl_vergeten")
+            for i, s in hl_namen(w).items() if s != "begin"]
+    return uit
+
+
+def hl_diagnose(w, gekozen):
+    """(code, wat het programma zegt) als de aangeduide woorden niet kloppen, of None."""
+    namen, valkuil = hl_namen(w), hl_valkuilen(w)
+    te_veel, te_weinig = gekozen - set(namen), set(namen) - gekozen
+    if not te_veel and not te_weinig:
+        return None
+    for p in sorted(te_veel):
+        if p in valkuil:
+            code = VALKUIL[valkuil[p]][0]
+            return code, DENKFOUT_TEKST[code]
+    if te_veel:
+        return "hl_klein", DENKFOUT_TEKST["hl_klein"]
+    soort = namen[min(te_weinig)]
+    code = {"begin": "hl_begin", "afleiding": "hl_afleiding"}.get(soort, "hl_vergeten")
+    return code, DENKFOUT_TEKST[code]
+
+
+def hl_uitleg(w):
+    toks = stukken(w["zin"])
+    uit = ["Hoofdletter: " + ", ".join(f"{toks[p][0]} ({HL_SOORT.get(s, 'naam')})"
+                                       for p, s in sorted(hl_namen(w).items())) + "."]
+    valkuil = hl_valkuilen(w)
+    if valkuil:
+        uit.append("Klein: " + ", ".join(f"{toks[p][0]} ({VALKUIL[s][1]})" for p, s in sorted(valkuil.items())) + ".")
+    return uit
+
+
+def lt_delen(w):
+    """"Kom je ook{?}" → ("Kom je ook", "?", ""): vóór het gat, het juiste teken, erna."""
+    voor, _, rest = w["zin"].partition("{")
+    teken, _, na = rest.partition("}")
+    return voor, teken, na
+
+
+def lt_vraagzin(w):
+    voor, _, na = lt_delen(w)
+    return f"{voor} {GAT_ZIN}{na}"
+
+
+def lt_juiste_zin(w):
+    voor, teken, na = lt_delen(w)
+    return voor + teken + na
+
+
+def lt_opties(w):
+    teken = lt_delen(w)[1]
+    return [LEESTEKEN_NAAM[t] for t in (EINDE if teken in EINDE else MIDDEN)]
+
+
+def lt_diagnose(w, gekozen):
+    """gekozen = de tekst van de optie ("? (vraagteken)")."""
+    _, teken, na = lt_delen(w)
+    if gekozen == LEESTEKEN_NAAM[teken]:
+        return None
+    if teken in EINDE:
+        code = "lt_einde"
+    elif teken == "":
+        code = "lt_komma_en" if gekozen == LEESTEKEN_NAAM[","] and na.split()[:1] == ["en"] else "lt_geen"
+    else:
+        code = "lt_komma" if teken == "," else "lt_dubbele_punt"
+    return code, DENKFOUT_TEKST[code]
+
+
+def lt_uitleg(w):
+    return [f"{lt_juiste_zin(w)}  ({LT_UITLEG[w['regel']]})"]
+
+
+def _hl_stappen(v):
+    d = v.data
+    tips = tuple(TIPS["hl"])
+    if d["vorm"] == "foutenjager":
+        return [Stap("woord", "woord", "Welk woord is fout geschreven?", juist=d["plek"],
+                     uitleg=f"‘{d['fout']}’ is fout geschreven.", kop=KOP["hl"], tips=tips,
+                     sub="←→ en Enter, of klik op het woord.")]
+    return [Stap("hoofdletters", "woorden", "Welke woorden krijgen een hoofdletter?", juist=v.antwoord,
+                 uitleg="", kop=KOP["hl"], tips=tips, sub="←→ en Spatie (of klik), Enter = klaar.")]
 
 
 # ---- de stappen (de foutenjager en het splitsen) --------------------------------------------------------------------
@@ -551,6 +905,8 @@ def zin_met_fout(soort, w):
 def stappen(v, direct=False):
     """De stappen van een vraag met invoer "spellingstappen". direct = meteen typen (Tab, of Moeilijk)."""
     d, soort = v.data, v.data["soort"]
+    if soort == "hl":
+        return _hl_stappen(v)
     w = woord_van(soort, d["woord"])
     goed = tuple(normaal(a) for a in antwoorden(w))
     tips = tuple(TIPS[soort])
@@ -581,7 +937,7 @@ def stappen(v, direct=False):
 
 
 def nakijken_stap(stap, antwoord):
-    if stap.soort in ("keuze", "woord"):
+    if stap.soort in ("keuze", "woord", "woorden"):
         return antwoord == stap.juist
     return normaal(antwoord) in stap.juist
 
@@ -593,6 +949,8 @@ def diagnose_stap(v, stap, antwoord):
     w = woord_van(soort, d["woord"])
     if stap.naam == "woord":
         return "sp_woord", "Dat woord is goed geschreven. Lees de zin nog eens, woord per woord."
+    if stap.naam == "hoofdletters":
+        return hl_diagnose(w, hl_posities(antwoord))
     if stap.naam == "splits":
         return "sp_splits", "Klap het woord nog eens: hoor je de klank lang (aa, oo) of kort (a, o)?"
     if stap.naam == "verleng":
@@ -619,8 +977,10 @@ def woord_van(soort, sleutel):
 
 def past(soort, w, p, vorm):
     """Kan dit woord deze vorm krijgen op dit niveau?"""
+    if vorm in ("hoofdletters", "leesteken"):
+        return False          # alleen bij Hoofdletters en leestekens (die kiest zelf)
     if vorm == "kies":
-        return True
+        return bool(foute_vormen(soort, w))
     if vorm == "foutenjager":
         return bool(w.get("zin")) and not met_teken(juist(w)) and zin_met_fout(soort, w) is not None
     if met_teken(juist(w)):
@@ -629,7 +989,9 @@ def past(soort, w, p, vorm):
         return soort == "lg" or "gat" in w
     if soort == "el":   # typ: "twee honden → één …", "wij lachen → ik …"
         return w.get("lang") in ("twee", "wij") and bool(w.get("verlengd"))
-    if soort in ("ei", "dk"):
+    if soort == "tk":      # typ: "de jas van Mila = ___ jas", "zee + egel ="
+        return bool(w.get("typ"))
+    if soort in ("ei", "dk", "lw"):
         return False
     return soort != "lg" or bool(w.get("basis"))  # typ
 
@@ -660,7 +1022,10 @@ class Spelling(Onderwerp):
     denkfouten = DENKFOUTEN
 
     def woorden(self, p):
-        return [w for w in lijst(self.soort) if w["leerjaar"] <= p["max_leerjaar"]]
+        uit = [w for w in lijst(self.soort) if w["leerjaar"] <= p["max_leerjaar"]]
+        if ZONDER_TEKENS:      # ASCII-modus: geen woord met een trema of een accent (de keuzes zouden gelijk zijn)
+            uit = [w for w in uit if not met_teken(juist(w))] or uit
+        return uit
 
     def kies_onderwerp(self, gewichten, p, rng):
         ws = self.woorden(p)
@@ -790,11 +1155,14 @@ class Lettergreep(Spelling):
 
 
 class _MetGat(Spelling):
-    """T3: een woord met een gat uit de lijst ("hon[d|t]"). Kiezen toont de zin met ___ waar het woord komt."""
+    """T3: een woord met een gat uit de lijst ("hon[d|t]"). Kiezen toont de zin met ___ waar het woord komt (of de
+    vraag uit de lijst: "Hoe kort je ‘bladzijde’ af?")."""
 
     def kies_tekst(self, w):
         zin = zin_met_puntjes(w)
-        return f"Welke schrijfwijze past? {zin}" if zin else "Welke schrijfwijze is juist?"
+        if zin:
+            return f"Welke schrijfwijze past? {zin}"
+        return w.get("vraag") or "Welke schrijfwijze is juist?"
 
 
 class Eindletters(_MetGat):
@@ -826,4 +1194,114 @@ VERKLEINWOORD = Verkleinwoord()
 LETTERGREEP = Lettergreep()
 EINDLETTERS = Eindletters()
 EI_AU = EiAu()
+class Tekens(_MetGat):
+    id = "taal.spelling.tekens"
+    naam = "Trema, apostrof, koppelteken"
+    omschrijving = "Mila's, ruïne, zee-egel, één, bv. en tv"
+    soort = "tk"
+
+    def typ_tekst(self, w):
+        """"de jas van Mila = ___ jas. Wat komt op ___?" (het antwoordvak staat achteraan)."""
+        return f"{w['typ']}. Wat komt op ___?" if "___" in w["typ"] else w["typ"]
+
+
+class Leenwoorden(_MetGat):
+    id = "taal.spelling.leenwoorden"
+    naam = "Leenwoorden"
+    omschrijving = "cadeau, chauffeur, cirkel, logisch: niet schrijven wat je hoort"
+    soort = "lw"
+
+    def tips(self, v):
+        """De tweede tip noemt de klank van dit woord (de Leerstof heeft de hele tabel)."""
+        return [TIPS["lw"][0], "Weet je het nog? " + REGEL_UITLEG["lw"][self.w(v)["regel"]].capitalize()]
+
+
 DOFFE_KLANK = DoffeKlank()
+TEKENS = Tekens()
+LEENWOORDEN = Leenwoorden()
+
+
+class HoofdlettersLeestekens(Spelling):
+    """Zinnen: hoofdletters aanduiden, de foutenjager (één hoofdletter fout) en het juiste leesteken kiezen."""
+    id = "taal.spelling.hoofdletters"
+    naam = "Hoofdletters en leestekens"
+    omschrijving = "namen, dagen en maanden; . ? ! , :"
+    soort = "hl"
+
+    @staticmethod
+    def past(w, vorm):
+        if vorm == "leesteken":
+            return "{" in w["zin"]
+        if "{" in w["zin"]:
+            return False
+        if vorm == "hoofdletters":
+            return True
+        return vorm == "foutenjager" and bool(hl_fouten(w))
+
+    def maak_met(self, p, rng, data=None):
+        groep = (data or {}).get("onderwerp") or ""
+        w = woord_van(self.soort, groep.partition("/")[2]) if groep.startswith(self.soort + "/") else None
+        if w is None:
+            w = rng.choice(self.woorden(p))
+        vormen = [f for f in p["vormen"] if self.past(w, f)] or ["leesteken" if "{" in w["zin"] else "hoofdletters"]
+        if "foutenjager" in vormen and p.get("foutenjager_op_tien") and rng.random() < p["foutenjager_op_tien"] / 10:
+            vorm = "foutenjager"
+        else:
+            vorm = rng.choice([f for f in vormen if f != "foutenjager"] or vormen)
+        return self.vraag(w, vorm, p, rng)
+
+    def vraag(self, w, vorm, p, rng):
+        d = {"onderwerp": f"hl/{w['id']}", "soort": "hl", "woord": w["id"], "vorm": vorm,
+             "regel": w.get("regel", "hoofdletters"), "stap_voor_stap": bool(p.get("stap_voor_stap"))}
+        sleutel = f"{self.id}:{d['onderwerp']}:{vorm}"
+        if vorm == "leesteken":
+            tekst = f"{lt_vraagzin(w)}   Welk leesteken komt op {GAT_ZIN}?"   # eindigt op ? (het rapport)
+            return Vraag(self.id, sleutel, tekst, LEESTEKEN_NAAM[lt_delen(w)[1]], "", d, invoer="meerkeuze",
+                         **{k: v for k, v in meerkeuze(lt_opties(w), LEESTEKEN_NAAM[lt_delen(w)[1]]).items()
+                            if k != "antwoord"})
+        if vorm == "foutenjager":
+            plek, fout, code = rng.choice(hl_fouten(w))
+            d.update(plek=plek, fout=fout, code=code)
+            zin = hl_zin(w, (plek, fout))
+            return Vraag(self.id, sleutel, zin.tekst, str(plek), "", d, invoer="spellingstappen", model=zin,
+                         verwacht_tekst=stukken(w["zin"])[plek][0])
+        zin = hl_zin(w)
+        return Vraag(self.id, sleutel, zin.tekst, hl_antwoord(hl_namen(w)), "", d, invoer="spellingstappen",
+                     model=zin, verwacht_tekst=w["zin"])
+
+    def lees_vraag(self, v, tekst):
+        """De posities ("0 3 7"). Een hele zin mag ook (de verwachte tekst, het rapport): de woorden met een
+        hoofdletter; bij de foutenjager het juist geschreven woord."""
+        if v.invoer == "meerkeuze":
+            return super().lees_vraag(v, tekst)
+        t = (tekst or "").strip()
+        if t and not all(c.isdigit() or c.isspace() for c in t):
+            if v.data["vorm"] == "foutenjager":
+                return v.antwoord if t == v.verwacht_tekst else t
+            return hl_antwoord(i for i, (s, lt) in enumerate(stukken(t)) if not lt and s[:1].isupper())
+        return t or None
+
+    def kop_op_spiekbrief(self, v):
+        return "LEESTEKENS" if v.data["vorm"] == "leesteken" else KOP["hl"]
+
+    def nakijken(self, v, getal):
+        if v.invoer == "meerkeuze":
+            return getal == v.antwoord
+        return hl_posities(getal) == hl_posities(v.antwoord) and str(getal or "").strip() != ""
+
+    def diagnose(self, v, getal):
+        w = self.w(v)
+        if v.data["vorm"] == "leesteken":
+            return lt_diagnose(w, getal)
+        if self.nakijken(v, getal):
+            return None
+        if v.data["vorm"] == "foutenjager":
+            return "sp_woord", "Dat woord is goed geschreven. Lees de zin nog eens, woord per woord."
+        return hl_diagnose(w, hl_posities(getal))
+
+    def uitleg(self, v):
+        w = self.w(v)
+        return lt_uitleg(w) if v.data["vorm"] == "leesteken" else hl_uitleg(w)
+
+
+HOOFDLETTERS = HoofdlettersLeestekens()
