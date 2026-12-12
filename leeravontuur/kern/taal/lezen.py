@@ -191,7 +191,7 @@ SPIEKBRIEF = [
     ("  affiche: wat, wanneer, waar, kort en opvallend", ""),
     ("  artikel: een titel, tussentitels, feiten", ""),
     ("  inhoudstafel: vooraan, de hoofdstukken in volgorde", ""),
-    ("  register: achteraan, de woorden van a tot z", ""),
+    ("  register (index): achteraan, woorden van a tot z", ""),
     ("  kaart: de legende zegt wat elk teken betekent", ""),
 ]
 WAAR_VRAAG = "Waar staat het antwoord? Kies de zin. ({vraag})"
