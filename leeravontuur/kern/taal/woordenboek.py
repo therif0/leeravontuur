@@ -103,7 +103,8 @@ class Woordenboek(Kaartjes):
                       "Een naamwoord: het enkelvoud, zonder -je. Een werkwoord: het hele werkwoord. "
                       "Een vergelijking: de gewone vorm."],
     }
-    KOP = {"orden": "ALFABETISCH ORDENEN", "tussen": "HET WOORDENBOEK", "trefwoord": "HET TREFWOORD"}
+    KOP = {"orden": "ALFABETISCH ORDENEN", "tussen": "HET WOORDENBOEK",
+           "trefwoord": "HET TREFWOORD (zo staat een woord in het woordenboek)"}
     SPIEKBRIEF = [
         ("Alfabet en woordenboek", "accent"),
         ("", ""),

@@ -83,7 +83,7 @@ TAAL = Vak("taal", "Taal", (
                  "Alfabet en woordenboek"),
         Onderwerp("taal.woordenschat.gemengd", "Gemengd", {"reeks": M.gemengd("taal.woordenschat")}, None, (),
                   "alles van Woordenschat door elkaar"),
-    ), "synoniemen, woorden maken, uitdrukkingen, woordenboek …"),
+    ), "synoniemen, uitdrukkingen, woordenboek …"),
     Domein("taal.lezen", "Begrijpend lezen", (
         Onderwerp("taal.lezen.teksten", "Teksten lezen",
                   {"reeks": M.oefenaar(LZ.TEKSTEN_LEZEN.id, "reeks", "Begrijpend lezen")}, Spiekbrief("Begrijpend lezen", M.spiek_oefenaar(LZ.TEKSTEN_LEZEN.id)), (LZ.TEKSTEN_LEZEN.id,),
