@@ -5,8 +5,8 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** T7 · 0.61.0 · `t7-zinsontleding`, stap 5 (PR, samenvoegen); daarna 0.61.1 herstel (#150 zinnenmachine), dan
-  T8 · 0.62.0 Begrijpend lezen (1) (begin met `werk/taal/begrijpend-lezen.md` "Gekozen").
+- **Nu:** 0.61.1 herstel (#150 zinnenmachine) · `herstel-0.61.1`, stap 5 (PR, samenvoegen); dan T8 · 0.62.0
+  Begrijpend lezen (1) (begin met `werk/taal/begrijpend-lezen.md` "Gekozen").
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
@@ -47,8 +47,8 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
   woorden), Woorden maken (samenstellingen, afleidingen; tussenletters op Moeilijk)
 - [x] T6 · 0.60.0 Woordenschat (2) (therif0/leeravontuur#148): Uitdrukkingen en spreekwoorden, Taal en mensen, Gemengd
 - [x] 0.60.1 herstel: #146 (Leerstof van Spelling), #133 (aanzicht) (therif0/leeravontuur#149)
-- [ ] ▶ T7 · 0.61.0 Zinsontleding+: Soorten zinnen, Zin bouwen, Gemengd
-- [ ] 0.61.1 herstel: #150 (zinnenmachine)
+- [x] T7 · 0.61.0 Zinsontleding+: Soorten zinnen, Zin bouwen, Gemengd (therif0/leeravontuur#151)
+- [ ] ▶ 0.61.1 herstel: #150 (zinnenmachine)
 - [ ] T8 · 0.62.0 Begrijpend lezen (1): de leestekst (TB5) + 10 teksten 5de
 - [ ] T9 · 0.63.0 Begrijpend lezen (2): 10 teksten 4de en 6de, tekstsoorten, literatuur
 - [ ] T10 · 0.64.0 Nakijkbaar schrijven: Zinnen verbinden (Zinsontleding), Tekst ordenen en verbeteren
