@@ -184,7 +184,8 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   (personage, plaats en tijd, thema, verteller, rijm) en **Tekstsoorten** (21 korte stukjes: wat voor tekst, waarvoor,
   inhoudstafel, register, legende). Sinds 0.64 **Zinnen verbinden** (voegwoorden en signaalwoorden, één zin maken;
   in Zinsontleding) en **Tekst ordenen en verbeteren** (zinnen in volgorde, begin, midden of slot, het kernidee, wat
-  kan er beter; in Begrijpend lezen).
+  kan er beter; in Begrijpend lezen). Sinds 0.65 **Alfabet en woordenboek** (alfabetisch ordenen, tussen welke
+  trefwoorden, welk woord zoek je op; in Woordenschat) en de toekomende tijd (ottt) in Alle tijden.
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er

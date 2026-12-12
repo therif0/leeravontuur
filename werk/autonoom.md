@@ -5,8 +5,8 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** T10 · 0.64.0 (PR therif0/leeravontuur#156, wacht op de CI) en de herstelversie 0.64.1 (#155, branch
-  `herstel-0.64.1`, gestapeld op `t10-schrijven`); dan T11 · 0.65.0 Taal: check + act.
+- **Nu:** 0.64.1 (PR therif0/leeravontuur#159, wacht op de CI) en T11 · 0.65.0 (`t11-taal-check`, stap 4: bewijs;
+  het plan: [taal-check-en-act](taal/taal-check-en-act.md)); dan F1 · 0.66.0 Frans.
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
@@ -51,10 +51,10 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 - [x] 0.61.1 herstel: #150 (zinnenmachine) (therif0/leeravontuur#152)
 - [x] T8 · 0.62.0 Begrijpend lezen (1): de leestekst (TB5) + 10 teksten 5de (therif0/leeravontuur#153)
 - [x] T9 · 0.63.0 Begrijpend lezen (2): 10 teksten 4de en 6de, tekstsoorten, literatuur (therif0/leeravontuur#154)
-- [ ] ▶ T10 · 0.64.0 Nakijkbaar schrijven: Zinnen verbinden (Zinsontleding), Tekst ordenen en verbeteren
+- [x] T10 · 0.64.0 Nakijkbaar schrijven: Zinnen verbinden (Zinsontleding), Tekst ordenen en verbeteren
   (Begrijpend lezen) (therif0/leeravontuur#156)
-- [ ] ▶ 0.64.1 herstel: #155 (een gat … in de ASCII-modus)
-- [ ] T11 · 0.65.0 Taal: check + act
+- [ ] ▶ 0.64.1 herstel: #155 (een gat … in de ASCII-modus) (therif0/leeravontuur#159)
+- [ ] ▶ T11 · 0.65.0 Taal: check + act
 - [ ] F1 · 0.66.0 Frans: basis (hoofdmenu, `kern/frans/`, accentbalk, "bijna", le/la-kleuren) + Woordenschat (1)
 - [ ] F2 · 0.67.0 Frans: Woordenschat (2) (getallen, woordveld, structuren) + Lidwoorden en naamwoorden
 - [ ] F3 · 0.68.0 Frans: Werkwoorden (1) (être, avoir, -er, aller, faire; de vervoegtabel)
@@ -90,3 +90,8 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 - T10: twee onderwerpen uit kaartjes, geen nieuw domein; de nieuwe vorm "orden" in kern/kaartjes.py (Frans F6
   hergebruikt ze); na een fout staat de kolom in de juiste volgorde (de hele tekst in de kop paste niet op 80×24). De
   review vond een tweede juist antwoord (zv22: "maar") en een verkeerde denkfout (zv02): verbeterd.
+- T11: de check (elk Taal-onderwerp × leerjaar × 300 vragen) vond geen fout; het leerplan naast wat er is: de ottt
+  (L6) en het woordenboek/alfabet (L3, L5) ontbraken: gebouwd. *Alfabetisch ordenen* stond bij "niet nu" (samen met
+  L1–L2), maar het is L3 en het woordenboek is een doel van L5: dat telt als ontbrekend, niet als een andere keuze. Wat
+  docs/taal.md "later" noemt (scheidbare ww, bijvoeglijk vd, tekstoefening) bleef later: #157. Een herstel uit T1:
+  hulp_beide telde in "zet" maar één hulpwerkwoord goed (verkeerd nakijken = meteen).
