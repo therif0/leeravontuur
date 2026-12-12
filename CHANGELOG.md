@@ -2,6 +2,23 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.58.0 — Spelling: hoofdletters en leestekens, trema en apostrof, leenwoorden
+- **Taal › Spelling** is af: 10 onderwerpen. Nieuw: **Hoofdletters en leestekens**, **Trema, apostrof, koppelteken**
+  (ook het accent en de afkortingen) en **Leenwoorden**.
+- Hoofdletters: de zin staat in kleine letters. Duid de woorden aan die een hoofdletter krijgen (met de pijltjes en
+  de spatie, of klik erop); Enter kijkt na. Er zitten valkuilen in: *vrijdag*, *mei*, *de zomer*, *naar het noorden*
+  en *kerstboom* blijven klein. Van het 2de tot het 6de: namen, plaatsen, rivieren, feestdagen, talen, titels,
+  *Belgische*, *de Fransen*, *de Tweede Wereldoorlog*, *het Atomium*.
+- Leestekens: kies wat er op ▢ komt (. ? ! of , : of geen leesteken). Het programma ziet een komma vóór *en*.
+- Trema, apostrof, koppelteken: *Mila's jas*, *Brams fiets*, *Kees' fiets*, *'s avonds*, *één*, *café* (5de);
+  *ruïne*, *België*, *zee-egel*, *Oost-Vlaanderen*, *bv.*, *tv*, *NAVO* (6de). Een trema of een accent kies je altijd,
+  je typt het nooit.
+- Leenwoorden: woorden die je niet schrijft zoals je ze hoort (*cadeau*, *chauffeur*, *cirkel*, *taxi*, *hobby*,
+  *douche*, *logisch*, *populair*, *officieel*). Na een fout geeft de tip de klank: "o op het eind van een Frans
+  woord: eau".
+- De lijsten (zinnen en woorden met de regel en het leerjaar) staan in de pull request om na te kijken.
+- Spelling › Gemengd neemt de drie nieuwe onderwerpen mee.
+
 ## 0.57.0 — Spelling: d/t aan het eind, ei/ij en au/ou, de doffe klank, Gemengd
 - **Taal › Spelling** heeft nu 7 onderwerpen. Nieuw: **d/t, b/p, ch/g aan het eind** (hond, web, dag, lach, nacht,
   's avonds), **ei/ij, au/ou** (trein, tijd, auto, oud) en **De doffe klank (-ig, -lijk)** (gezellig, vriendelijk,

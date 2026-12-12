@@ -8,6 +8,7 @@ import textwrap
 import time
 from dataclasses import dataclass
 
+from ..kern.taal import spelling as SP
 from . import tekens, thema
 from .indeling import MIN_B, MIN_H
 from .klikzones import Klikzones
@@ -138,6 +139,7 @@ class Scherm:
         if getattr(self.win, "nep", False):
             self.muis = self.inst.muis
             return
+        SP.ZONDER_TEKENS = self.ascii   # ASCII: geen keuze tussen ruïne en ruine (zou er hetzelfde uitzien)
         try:
             if self.inst.muis:
                 curses.mousemask(curses.ALL_MOUSE_EVENTS)

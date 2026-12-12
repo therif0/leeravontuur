@@ -30,6 +30,7 @@ BEWAARD = {
     "taal.werkwoordspelling.alle_tijden", "taal.woordsoorten.aanduiden",
     "taal.spelling.meervoud", "taal.spelling.verkleinwoord", "taal.spelling.lettergreep",
     "taal.spelling.eindletters", "taal.spelling.ei_au", "taal.spelling.doffe_klank",
+    "taal.spelling.hoofdletters", "taal.spelling.tekens", "taal.spelling.leenwoorden",
     "wiskunde.eenheden.omzetten",
     "wiskunde.getallen.plaatswaarde", "wiskunde.getallen.afronden", "wiskunde.getallen.deelbaarheid",
     "wiskunde.getallen.getallenlijn",

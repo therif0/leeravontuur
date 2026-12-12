@@ -24,7 +24,8 @@ NOG_TE_BESCHRIJVEN = {"taal.zinsontleding", "taal.werkwoordspelling.tt", "taal.w
                       "wiskunde.data.grafieken", "wiskunde.data.kans", "wiskunde.data.logica",
                       "taal.woordsoorten.aanduiden", "taal.werkwoordspelling.alle_tijden",
                       "taal.spelling.meervoud", "taal.spelling.verkleinwoord", "taal.spelling.lettergreep",
-                      "taal.spelling.eindletters", "taal.spelling.ei_au", "taal.spelling.doffe_klank"}  # onderwerp-ids (bv. "taal.werkwoorden.tt"), leeg na het handleidingproject
+                      "taal.spelling.eindletters", "taal.spelling.ei_au", "taal.spelling.doffe_klank",
+                      "taal.spelling.hoofdletters", "taal.spelling.tekens", "taal.spelling.leenwoorden"}  # onderwerp-ids (bv. "taal.werkwoorden.tt"), leeg na het handleidingproject
 
 
 def laad_script():

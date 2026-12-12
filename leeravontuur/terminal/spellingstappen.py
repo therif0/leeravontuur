@@ -7,6 +7,9 @@ invoer-object voor de schermen met vakken (terminal/taalvakken.py), zoals de wer
   cijfer, ↑↓ en Enter, of een klik); stap 2 = de letters op de plaats van _ typen.
 - d/t, b/p, ch/g aan het eind op Makkelijk en Normaal (T3, vraag 7): stap 1 = maak het woord langer (twee …, een …,
   wij …: typen); stap 2 = de letters op de plaats van _ typen.
+- Hoofdletters en leestekens (T4, de vader 12/12): de zin staat in kleine letters; duid de woorden aan die een
+  hoofdletter krijgen (←→ en Spatie, of een klik = aan/uit; Enter = klaar). De foutenjager daar is één stap: wijs het
+  woord aan met een hoofdletter te veel of te weinig.
 - Tab = meteen typen (en terug). Per stap één tweede kans, daarna de uitleg en de volgende stap.
 De stappen, het nakijken en de denkfouten komen uit de kern (kern/taal/spelling.py).
 """
@@ -22,9 +25,12 @@ from .stappenhulp import StappenHulp
 MAX_WOORD = 20         # zoveel letters kan je typen (zoals het gewone vak, VAK["spelling"])
 
 # hoe een stap heet in het vak Stappen
-STAP_NAAM = {"woord": "fout woord", "splits": "splitsen", "verleng": "verlengen", "vorm": "schrijven"}
+STAP_NAAM = {"woord": "fout woord", "splits": "splitsen", "verleng": "verlengen", "vorm": "schrijven",
+             "hoofdletters": "hoofdletters"}
 # hoe een stap heet in "Juist, met een tweede kans bij: …"
-NAAM = {"woord": "het foute woord", "splits": "het splitsen", "verleng": "het verlengen", "vorm": "het woord"}
+NAAM = {"woord": "het foute woord", "splits": "het splitsen", "verleng": "het verlengen", "vorm": "het woord",
+        "hoofdletters": "de hoofdletters"}
+SPATIE = ord(" ")
 
 
 class SpellingInvoer(StappenHulp):
@@ -32,12 +38,15 @@ class SpellingInvoer(StappenHulp):
     def __init__(self, v, o):
         self.v, self.o, self.zin = v, o, v.model
         self.foutenjager = v.data.get("vorm") == "foutenjager"
+        self.hl = v.data.get("soort") == "hl"                     # Hoofdletters en leestekens: alleen de zin
+        self.met_zin = self.foutenjager or v.data.get("vorm") == "hoofdletters"
+        self.gemerkt = set()                                      # de woorden die een hoofdletter krijgen
         self.alle = S.stappen(v)
         self.kan_wisselen = len(self.alle) > 1
         self.direct = False
         self.stappen = self.alle
         self.stap, self.keuze, self.buf = 0, 0, ""
-        self.plekken = [i for i, w in enumerate(self.zin.woorden) if w.soort != LT] if self.foutenjager else []
+        self.plekken = [i for i, w in enumerate(self.zin.woorden) if w.soort != LT] if self.met_zin else []
         if self.plekken:
             self.keuze = self.plekken[0]
         self.gedaan, self.pogingen, self.mislukt = {}, {}, []
@@ -58,6 +67,8 @@ class SpellingInvoer(StappenHulp):
             k = [("↑↓", "kies", None), ("Enter", "ok", ENTER_TOETS)]
         elif self.nu.soort == "woord":
             k = [("←→", "woord", None), ("Enter", "kies", ENTER_TOETS)]
+        elif self.nu.soort == "woorden":
+            k = [("←→", "woord", None), ("Spatie", "aan/uit", SPATIE), ("Enter", "klaar", ENTER_TOETS)]
         else:
             k = [("Enter", "controleren", ENTER_TOETS)]
         k.append(("F1", "tip", HULP))
@@ -79,12 +90,13 @@ class SpellingInvoer(StappenHulp):
         stap = self.nu
         kop = stap.vraag if len(self.stappen) == 1 else f"Stap {self.stap + 1} van {len(self.stappen)}: {stap.vraag}"
         uit = [(r, "bold") for r in textwrap.wrap(kop, breed)]
-        if stap.sub and not self.foutenjager:
+        if stap.sub and not self.foutenjager and stap.soort != "woorden":
             uit += [(r, "dim") for r in textwrap.wrap(stap.sub, breed)]
         return uit
 
     def hint_tekst(self):
-        return {"keuze": "↑↓ of het cijfer, Enter = kies", "woord": "←→ woord, Enter = dit woord is fout"
+        return {"keuze": "↑↓ of het cijfer, Enter = kies", "woord": "←→ woord, Enter = dit woord is fout",
+                "woorden": "←→ woord, Spatie of klik = aan/uit, Enter = klaar"
                 }.get(self.nu.soort, "Typ het woord, Enter = klaar" if self.foutenjager or self.nu.naam == "verleng"
                       else "Typ de letters, Enter = klaar")
 
@@ -98,6 +110,8 @@ class SpellingInvoer(StappenHulp):
         return bool(self.getypt) and self.o.nakijken(self.v, self.getypt)
 
     def na_regels(self, examen):
+        if self.hl:
+            return [] if examen else [("", ""), ("Zo schrijf je het:", "bold")]
         uit = [(f"Jij schreef: ‘{self.getypt}’", "")] if self.getypt and (examen or not self.juist_getypt()) else []
         if not examen:
             uit += [("", ""), ("Zo schrijf je het:", "bold")]
@@ -114,13 +128,13 @@ class SpellingInvoer(StappenHulp):
         if uitslag is not None:
             if examen:
                 return 0
-            if self.foutenjager:
+            if self.met_zin:
                 return self.leg_zin(s, y, x, breed, juist=True)
             if s:
                 s.put(y, x, self.juist_met_hulp(w)[:breed], "goed")
             return 1
         stap = self.nu
-        if self.foutenjager:
+        if self.met_zin:
             y += self.leg_zin(s, y, x, breed)
         if stap.soort == "keuze":
             y += 1 if y > y0 else 0
@@ -153,23 +167,31 @@ class SpellingInvoer(StappenHulp):
     def leg_zin(self, s, y, x, breed, juist=False):
         """De zin woord per woord (een lange zin breekt af). Bij het aanwijzen: elk woord klikbaar, het gekozen woord
         met een streep eronder; daarna staat het foute woord in de kleur van fout. Geeft het aantal rijen."""
-        zoeken = not juist and self.nu.soort == "woord"
+        zoeken = not juist and self.nu.soort in ("woord", "woorden")
         plek = self.v.data.get("plek")
-        goed = S.juist(self.o.w(self.v))
+        hl_juist = S.hl_juiste_woorden(self.o.w(self.v)) if self.hl else None
+        goed = None if self.hl else S.juist(self.o.w(self.v))
         cx, rij, stap = x, 0, 2 if zoeken else 1
         for i, wd in enumerate(self.zin.woorden):
             t = wd.tekst
-            if juist and i == plek:
+            veranderd = False
+            if juist and hl_juist is not None:      # hoofdletters: de zin zoals hij hoort
+                t, veranderd = hl_juist[i], hl_juist[i] != wd.tekst
+            elif juist and i == plek:
                 t = goed[:1].upper() + goed[1:] if t[:1].isupper() else goed
+            elif i in self.gemerkt:
+                t = t[:1].upper() + t[1:]
             lt = wd.soort == LT
             spatie = 0 if lt or cx == x else 1
             if cx > x and cx + spatie + len(t) > x + breed:
                 cx, rij, spatie = x, rij + stap, 0
             cx += spatie
-            if juist and i == plek:
+            if juist and (veranderd or (hl_juist is None and i == plek)):
                 rol = "goed"
             elif not juist and i == plek and "woord" in self.gedaan:
                 rol = "fout"
+            elif i in self.gemerkt:
+                rol = "accent"
             elif zoeken and i == self.keuze:
                 rol = "bold"
             else:
@@ -218,6 +240,15 @@ class SpellingInvoer(StappenHulp):
             if k[0] == "woord" and stap.soort == "woord" and k[1] in self.plekken:
                 self.keuze = k[1]
                 return self.kies(k[1])
+            if k[0] == "woord" and stap.soort == "woorden" and k[1] in self.plekken:
+                self.keuze = k[1]
+                self.gemerkt ^= {k[1]}
+                self.melding = ""
+            return None
+        if k == SPATIE and stap.soort == "woorden":
+            if self.keuze in self.plekken:
+                self.gemerkt ^= {self.keuze}
+            self.melding = ""
             return None
         if k == HULP:
             self.geef_tip(self.nu.tips, self.nu.kop)
@@ -226,14 +257,14 @@ class SpellingInvoer(StappenHulp):
             if self.kan_wisselen:
                 self.wissel()
             return None
-        if stap.soort == "woord":
+        if stap.soort in ("woord", "woorden"):
             i = self.plekken.index(self.keuze) if self.keuze in self.plekken else 0
             if k == curses.KEY_LEFT:
                 self.keuze = self.plekken[max(0, i - 1)]
             elif k == curses.KEY_RIGHT:
                 self.keuze = self.plekken[min(len(self.plekken) - 1, i + 1)]
             elif k in ENTER:
-                return self.kies(self.keuze)
+                return self.kies(S.hl_antwoord(self.gemerkt) if stap.soort == "woorden" else self.keuze)
             else:
                 return None
             self.melding = ""
@@ -265,7 +296,7 @@ class SpellingInvoer(StappenHulp):
             self.buf = self.buf[:-1]
         else:
             ch = teken_van(k)
-            if ch is None or not (ch.isalpha() or ch in "'’-") or len(self.buf) >= MAX_WOORD:
+            if ch is None or not (ch.isalpha() or ch in "'’-.") or len(self.buf) >= MAX_WOORD:
                 return None
             self.buf += ch
         self.melding = ""
@@ -288,9 +319,10 @@ class SpellingInvoer(StappenHulp):
     # ---- een stap nakijken --------------------------------------------------------------------------
     def kies(self, antwoord):
         stap = self.nu
+        laatste = stap.naam == "vorm" or self.hl      # Hoofdletters en leestekens heeft één stap
         if S.nakijken_stap(stap, antwoord):
-            if stap.naam == "vorm":
-                return self.klaar(antwoord)
+            if laatste:
+                return self.klaar(str(antwoord))
             self.gedaan[stap.naam] = S.kort(stap, self.v)
             self.melding, self.melding_rol = "✔ " + stap.uitleg, "goed"
             return self.volgende()
@@ -304,8 +336,8 @@ class SpellingInvoer(StappenHulp):
             self.melding = "✘ " + (d[1] if d else "Nog niet juist. Probeer nog eens (F1 = tip).")
             self.melding_rol = "fout"
             return None
-        if stap.naam == "vorm":
-            return self.klaar(antwoord)
+        if laatste:
+            return self.klaar(str(antwoord))
         self.mislukt.append(stap.naam)
         self.gedaan[stap.naam] = S.kort(stap, self.v)
         self.melding, self.melding_rol = "✘ " + stap.uitleg, "fout"
