@@ -60,6 +60,10 @@ normaal = SP.normaal
 TEKEN = "/"   # tussen de stukken van een volgorde (orden)
 
 
+def _woorden(tekst):
+    return [w for w in (tekst or "").split() if w != TEKEN]
+
+
 class Kaartjes(Onderwerp):
     """De basis: een subklasse zet `lijst_pad` en `prefix`, en vult `tekst()` in (de vraag bij een kaartje)."""
     lijst_pad = ""
@@ -139,8 +143,10 @@ class Kaartjes(Onderwerp):
         return normaal(tekst) or None
 
     def nakijken(self, v, getal):
-        if v.invoer in ("meerkeuze", "orden"):
+        if v.invoer == "meerkeuze":
             return getal == v.antwoord
+        if v.invoer == "orden":   # de woorden in volgorde: "Ik kom. / Jij gaat." en "Ik kom. Jij gaat." zijn gelijk
+            return _woorden(getal) == _woorden(v.antwoord)
         return normaal(getal) in {normaal(a) for a in juiste(self.k(v))}
 
     def diagnose(self, v, getal):

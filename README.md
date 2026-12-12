@@ -182,7 +182,9 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   (10 teksten voor het 5de in de 4 leesdoelen, 6 vragen per tekst en *Waar staat het?*: de zin aanduiden). Sinds 0.63
   eigen teksten voor het 4de en het 6de (tussentitels, twee schrijvers), vragen over verhalen en gedichten
   (personage, plaats en tijd, thema, verteller, rijm) en **Tekstsoorten** (21 korte stukjes: wat voor tekst, waarvoor,
-  inhoudstafel, register, legende).
+  inhoudstafel, register, legende). Sinds 0.64 **Zinnen verbinden** (voegwoorden en signaalwoorden, één zin maken;
+  in Zinsontleding) en **Tekst ordenen en verbeteren** (zinnen in volgorde, begin, midden of slot, het kernidee, wat
+  kan er beter; in Begrijpend lezen).
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er

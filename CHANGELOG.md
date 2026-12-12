@@ -2,6 +2,22 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.64.0 — Zinnen verbinden en een tekst ordenen en verbeteren
+- **Nieuw in Zinsontleding: Zinnen verbinden.** Welk voegwoord past in het gat (*en, maar, want, omdat, toen, als,
+  terwijl, zodat, hoewel …*)? Er past er altijd maar één: ook de plaats van de pv telt (*want ik ben ziek*, maar
+  *omdat ik ziek ben*). Vanaf het 4de ook signaalwoorden (*toch, daarom, daarna, bovendien …*), vanaf het 5de één zin
+  maken met een voegwoord (waar komt de pv?) en de vraag wat een signaalwoord zegt (een reden, een gevolg, een
+  tegenstelling …). 56 kaartjes; ook in Gemengd.
+- **Nieuw in Begrijpend lezen: Tekst ordenen en verbeteren.** De zinnen van een kort verhaal, recept of uitleg in de
+  juiste volgorde zetten (met de pijltjes of de muis, zoals bij Zin bouwen); na het nakijken staan ze in de juiste
+  volgorde, met ✔ en ✘. Verder: hoort een zin in het begin, het midden of het slot? Welke zin of titel vat een
+  stukje het best samen? Wat kan er beter (een hoofdletter, een leesteken, een woord dat te vaak terugkomt, *en
+  toen*)? En welke versie is het best? 51 kaartjes.
+- Bij een fout zegt het programma wat er misliep (bv. "Na omdat, als, terwijl … schuift de pv naar het einde van de
+  zin."), zonder het antwoord te verklappen; de leerstof kreeg de stukken *Voegwoorden*, *Signaalwoorden*, *Een
+  tekst*, *Het kernidee* en *Herlezen*.
+- Alle kaartjes zijn nagekeken door een tweede, onafhankelijke lezer (wat die vond, is verbeterd; zie de pull request).
+
 ## 0.63.0 — Begrijpend lezen: teksten voor het 4de en 6de, verhalen en tekstsoorten
 - **Teksten lezen** heeft nu **10 eigen teksten per leerjaar**. Het **4de** leest kortere teksten (de ooievaar, de
   bib met openingsuren, de maan, een papieren vliegtuigje, een vetbol, een affiche, een brief om een hamster, twee
