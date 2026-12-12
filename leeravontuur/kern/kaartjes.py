@@ -83,7 +83,7 @@ class Kaartjes(Onderwerp):
     def kaartjes(self, p):
         uit = [k for k in self.alle() if k["leerjaar"] <= p["max_leerjaar"] and k["soort"] in p["soorten"]]
         if SP.ZONDER_TEKENS:  # ASCII-modus: geen kaartje met é of ë in een keuze (ze zouden er gelijk uitzien;
-            # een ‘aanhalingsteken’ of … wordt gewoon ' of ..., dat mag)
+            # een ‘aanhalingsteken’ of … wordt gewoon ' of _, dat mag)
             uit = [k for k in uit if not any(_letter_met_teken(t) for t in teksten(k))] or uit
         return uit
 

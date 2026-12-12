@@ -141,7 +141,7 @@ class VraagstukInvoer(Plaats):
             tekst = m.opties[self.optie]
             teller = f"▸ ({self.optie + 1}/{len(m.opties)})"
             if gevraagd_onder and gx + 3 + len(tekst) + len(teller) > rechts:
-                tekst = tekst[:max(1, rechts - gx - 4 - len(teller))] + "…"
+                tekst = tekst[:max(1, rechts - gx - 4 - len(teller))].rstrip(" ,") + "…"
             s.put(gy, gx, "◂", "accent" if kies else "dim")
             s.put(gy, gx + 2, tekst, self.cursor_rol if kies else "")
             s.put(gy, gx + 3 + len(tekst), teller, "accent" if kies else "dim")

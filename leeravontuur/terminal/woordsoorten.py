@@ -236,7 +236,7 @@ class WoordsoortenInvoer(StappenHulp):
             if klaar and not examen and label != W.REST:
                 posities = self.gevonden[label]
                 tekst = ", ".join(self.zin.woorden[p].tekst for p in posities) if posities else "(geen)"
-                tekst = tekst if len(tekst) <= breed else tekst[:breed - 1] + "…"
+                tekst = tekst if len(tekst) <= breed else tekst[:breed - 1].rstrip(" ,") + "…"
                 uit.append((f"     {tekst}", rol(label) if posities else "dim", None))
         if self.label == W.REST and uitslag is None:
             uit = [u for u in uit if not u[0].startswith("     ")]  # de rest: plaats voor de cijfers

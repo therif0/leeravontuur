@@ -37,7 +37,7 @@ def vraag_regels(tekst, breed):
     uit = regels(tekst, breed)
     if len(uit) > VRAAG_MAX:
         uit = uit[:VRAAG_MAX]
-        uit[-1] = uit[-1][:breed - 1] + "…"
+        uit[-1] = uit[-1][:breed - 1].rstrip(" ,") + "…"
     return uit
 
 

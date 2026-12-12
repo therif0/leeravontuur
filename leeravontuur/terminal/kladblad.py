@@ -17,7 +17,7 @@ LEEG_ENTER = "leeg"  # Enter op een lege regel: het scherm gaat verder (bv. naar
 
 def kort(tekst, breed):
     """Een regel die niet past, eindigt op … (het klad is in een smalle kolom soms smaller dan de regel)."""
-    return tekst if len(tekst) <= breed else tekst[:max(0, breed - 1)] + "…"
+    return tekst if len(tekst) <= breed else tekst[:max(0, breed - 1)].rstrip(" ,") + "…"
 
 
 class Kladblad:

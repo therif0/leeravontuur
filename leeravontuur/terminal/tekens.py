@@ -4,6 +4,7 @@ Elk speciaal teken wordt vervangen door precies één gewoon teken, zodat alles 
 """
 
 import locale
+import re
 import sys
 import unicodedata
 
@@ -13,7 +14,10 @@ _ASCII = {
     "✔": "v", "✘": "x", "●": "*", "○": "o", "◉": "@", "◷": "@", "•": "*", "·": "-", "›": ">",
     "▼": "v", "▲": "^", "▶": ">", "◀": "<", "→": ">", "←": "<", "↑": "^", "↓": "v", "×": "x",
     "█": "#", "━": "=", "╋": "#", "░": ".", "▀": '"', "▄": "_", "“": '"', "”": '"', "‘": "'", "’": "'",
-    "…": ".", "≈": "~", "²": "2", "³": "3", "★": "*", "☆": "*", "−": "-", "÷": ":",
+    # … na een spatie, vooraan of na een teken is een gat ("0,2 is … van 1", "wij …"): in ASCII een _ (een punt leek
+    # een leesteken, #155). Direct na een letter of cijfer is het afgekapte tekst ("uitdrukkingen…"): een punt
+    # (naar_ascii, _AFGEKAPT).
+    "…": "_", "≈": "~", "²": "2", "³": "3", "★": "*", "☆": "*", "−": "-", "÷": ":",
     "⋮": ":", "⌫": "<", "◂": "<", "▸": ">", "°": "o", "↔": "-", "■": "#", "□": ".", "▢": "_", "€": "E", "«": '"', "»": '"', "–": "-", "—": "-",
     "▒": "%", "▪": "o", "π": "p", "╱": "/", "╲": "\\", "✦": "*", "┃": "|", "┆": ":",
     "≤": "<", "≥": ">", "±": "~", "┄": "-", "┈": ".", "∥": "=", "⊥": "+",  # ASCII heeft ze niet: één teken blijft één teken
@@ -60,8 +64,11 @@ def _gewoon(ch):
     return basis[:1] if len(basis) >= 1 and unicodedata.category(ch).startswith("L") else "?"
 
 
+_AFGEKAPT = re.compile(r"(?<=[^\W_])…")   # … direct na een letter of cijfer: de tekst is afgekapt, geen gat
+
+
 def naar_ascii(s):
-    s = s.translate(TABEL)
+    s = _AFGEKAPT.sub(".", s).translate(TABEL)
     if s.isascii():
         return s
     return "".join(_gewoon(c) for c in s)

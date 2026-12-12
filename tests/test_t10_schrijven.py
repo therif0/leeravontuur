@@ -58,7 +58,7 @@ class TestLijsten(unittest.TestCase):
                         self.assertLessEqual(len(r), 60, r)
 
     def test_het_gat_is_ook_in_ascii_te_zien(self):
-        """Het gat is ___ (… wordt in de ASCII-modus één punt: dan is er geen gat meer te zien)."""
+        """Het gat is ___, zoals in Spelling en Werkwoordspelling ("Opa ___ gevallen"); ook in de ASCII-modus."""
         from leeravontuur.terminal.tekens import TABEL
         for k in ZV.alle():
             if k["soort"] in ("voegwoord", "signaal"):

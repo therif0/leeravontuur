@@ -416,7 +416,7 @@ def antwoord_tekst(a, breedte):
     hoofd = f"{a['naam']} · " + (vraag_kort(a["vraag"], a["gegeven"]) if ingevuld else a["vraag"])
     staart = juist if ingevuld else f" → {a['gegeven']}{juist}"
     ruimte = max(10, breedte - len(staart))
-    return (hoofd[:ruimte - 1] + "…" if len(hoofd) > ruimte else hoofd) + staart
+    return (hoofd[:ruimte - 1].rstrip(" ,") + "…" if len(hoofd) > ruimte else hoofd) + staart
 
 
 def _json_veilig(tekst):
@@ -435,7 +435,7 @@ def punten_regels(opslag, kind_id, aantal=30):
         if a:
             tekst += " · " + vraag_kort(a["vraag"], a["gegeven"])
         if len(tekst) > LEZER:
-            tekst = tekst[:LEZER - 1] + "…"
+            tekst = tekst[:LEZER - 1].rstrip(" ,") + "…"
         uit.append((tekst, "goed" if p["punten"] > 0 else "fout"))
     return uit
 
