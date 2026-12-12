@@ -46,7 +46,7 @@ def kort(tekst, breedte):
     """Inkorten op een woordgrens (met …) zodat de grijze uitleg niet midden in een woord stopt."""
     if len(tekst) <= breedte:
         return tekst
-    return tekst[:max(0, breedte - 1)].rsplit(" ", 1)[0].rstrip(",") + "…"
+    return tekst[:max(0, breedte - 1)].rsplit(" ", 1)[0].rstrip(" ,") + "…"
 
 
 def opties_met_uitleg(app, items):

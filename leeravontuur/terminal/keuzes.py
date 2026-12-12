@@ -171,7 +171,7 @@ class OrdenInvoer(_Object):
             elif not bezig:
                 rol = "goed" if i < len(juist) and self.items[i] == juist[i] else "fout"
             s.put(rij, self.x0, "▸" if bezig and i == self.cursor else " ", "accent")
-            kort = tekst if len(tekst) <= lang else tekst[:lang - 1] + "…"   # pas als het echt niet past
+            kort = tekst if len(tekst) <= lang else tekst[:lang - 1].rstrip(" ,") + "…"   # pas als het echt niet past
             s.put(rij, x, f"{i + 1}  [ {kort.ljust(lang)} ]", rol)
             if bezig:
                 s.zones.voeg(rij, self.x0, 1, lang + 11, ("item", i))
