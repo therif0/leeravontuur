@@ -244,7 +244,10 @@ class Onderwerp:
             letter = t[:1].lower()
             if letter and LETTERS.find(letter) in range(len(opties)) and (len(t) == 1 or t[1] == ")"):
                 return opties[LETTERS.index(letter)]
-            return t if t in opties else None
+            if t in opties:
+                return t
+            gelijk = [o for o in opties if o.lower() == t.lower()]  # "frankrijk" = de optie "Frankrijk"
+            return gelijk[0] if len(gelijk) == 1 else None
         if v.invoer == "rest":  # "7 r 1" of "7 rest 1" (delen met rest bij Hoofdrekenen)
             from .wiskunde.inzicht import lees_rest
             return lees_rest(tekst)

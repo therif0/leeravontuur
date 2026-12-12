@@ -28,10 +28,10 @@ De datums van de zoon (examens vóór juni, dagtaak, schooljaarwissel op 1/9/202
 | tot november 2026 | 🧒 | ✔ 0.23.2 het slot op Stoppen → ✔ 0.24.0 Gemengd oefenen → wiskunde bevroren (tot 7/12/2026) |
 | 7/11 → 8/12/2026 | 🧒 🌍 | ✔ Taal: zinsontleding (0.25), werkwoordspelling (0.26) · ✔ schermen 1.0 (0.27–0.40) · ✔ de audit (0.43) · ✔ het scherm Venster, de datum met kalender (0.44–0.45) |
 | 9/12/2026 | 🌍 | ✔ **Wiskunde L3–L6** volgens de kaart [werk/wiskunde/README.md](../werk/wiskunde/README.md) (0.46–0.52) · ✔ **de rest van Wiskunde** (W8 · 0.53.0 getallenrelaties en kleine open stukken, W9 · 0.54.0 de extra's op het rasterveld) |
-| **9/12/2026 → de demo** | 🌍 | **Taal L3–L6** volgens de kaart [werk/taal/README.md](../werk/taal/README.md): T1 Woordsoorten en Alle tijden → T2–T3 Spelling → T4 Tekens en leenwoorden → T5 Woordenschat → T6 Zinsontleding+ → T7–T8 Begrijpend lezen · **de laatste 2 weken bevroren**: testen, generale repetitie (geen demo-gegevens) |
+| **9/12/2026 → de demo** | 🌍 | **Taal L3–L6** volgens de kaart [werk/taal/README.md](../werk/taal/README.md): T1 Woordsoorten en Alle tijden → T2–T3 Spelling → T4 Tekens en leenwoorden → T5–T6 Woordenschat → T7 Zinsontleding+ → T8–T9 Begrijpend lezen → T10 nakijkbaar schrijven → T11 check; **daarna Frans L5–L6** (F1–F9, de vader 12/12: Claude werkt Taal en Frans zelfstandig af, [werk/autonoom.md](../werk/autonoom.md)) · **de laatste 2 weken bevroren**: testen, generale repetitie (geen demo-gegevens) |
 | ± augustus 2027 | 🌍 | **de demo** (6 maanden later dan gepland; de vader, 9/12) |
 | na de demo | 🌍 | **Wiskunde L1–L2** (1ste graad; de 2de graad L3–L4 is er al): `L1` en `L2` in `kern/leerjaren.py`, elke leerlijn L1–L2 of "pas vanaf" |
-| daarna | 🌍 | **Taal L1–L2** (technisch lezen, klanken; samen met Wiskunde L1–L2) → **Frans L5–L6** (`werk/frans/`) |
+| daarna | 🌍 | **Taal L1–L2** (technisch lezen, klanken; samen met Wiskunde L1–L2) |
 | daarna | 🌍 | **Leerlingen:** vaardigheidspunten, rapporten voor de leerkracht, het niveau per leerling, een wachtwoord per leerling |
 | daarna | 🌍 | **Servermodus** (een eigen werkbestand): het programma op één server, leerlingen loggen in via SSH (PuTTY) of een webterminal |
 | daarna | 🌍 | **Beveiliging voor scholen** (zodra hun eisen er zijn), met de licentie |

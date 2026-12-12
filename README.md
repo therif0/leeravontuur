@@ -173,7 +173,9 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   **Gemengd**: 10 vragen uit Spelling door elkaar.
   Sinds 0.58 ook **Hoofdletters en leestekens** (de woorden aanduiden die een hoofdletter krijgen, het leesteken
   kiezen), **Trema, apostrof, koppelteken** (met het accent en de afkortingen; een trema of accent kies je altijd) en
-  **Leenwoorden** (cadeau, chauffeur, logisch).
+  **Leenwoorden** (cadeau, chauffeur, logisch). Sinds 0.59 **Woordenschat:** Synoniemen en tegenstellingen (in een
+  zin, de trappen van vergelijking, het overkoepelende woord) en Woorden maken (samenstellingen, afleidingen,
+  tussenletters).
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er

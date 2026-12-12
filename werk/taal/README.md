@@ -1,13 +1,13 @@
 # Taal: de kaart (L3–L6, tot de demo)
 
-**Status:** in aanbouw (T1 en T2 in `main`, 9 en 10/12/2026; T3 gebouwd op `t3-spelling`, PR open). De vader koos op 9/12 alle aanbevelingen hieronder en schoof de demo
+**Status:** in aanbouw (T1–T4 in `main`, 9–12/12/2026; de rest zelfstandig volgens [werk/autonoom.md](../autonoom.md)). De vader koos op 9/12 alle aanbevelingen hieronder en schoof de demo
 6 maanden op: Taal wordt nu helemaal gebouwd vóór de demo, op ons eigen tempo. Deze kaart legt de 24 bronbestanden in
 deze map en het plan [docs/taal.md](../../docs/taal.md) samen, zoals [werk/wiskunde/README.md](../wiskunde/README.md)
 dat deed voor Wiskunde. **Er wordt gebouwd zodra de vader "actie" zegt**, versie per versie (zie Fasen).
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** zie de regel met ▶ in **Fasen** hieronder (versie, branch, wat af is, wat nog moet).
-- **Wacht op de vader:** de PR van T3 (de lijsten nakijken, dan samenvoegen). Daarna T4 voorstellen.
+- **Wacht op de vader:** niets; sinds 12/12 zelfstandig volgens [werk/autonoom.md](../autonoom.md) (de versies hieronder werden daar herverdeeld: T5–T11).
 - **T3 in 3 commits:** (1) de lijsten `inhoud/taal/spelling/{eindletters,ei_au,doffe_klank}.json` (een gat als
   `"hon[d|t]"`, de eerste keuze is juist; `gat_uit` in `kern/taal/spelling.py`) + 3 onderwerpen (`taal.spelling.
   eindletters` prefix `el`, `taal.spelling.ei_au` prefix `ei`, `taal.spelling.doffe_klank` prefix `dk`) + leerlijnen +
@@ -83,17 +83,22 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
   stap op Makkelijk en Normaal, vraag 6).
 - [x] **T3 · 0.57.0 · `t3-spelling`** (in `main` 10/12, therif0/leeravontuur#139): TC2 Spelling (2): d/t, b/p, ch/g aan het eind (verlengen als stap op Makkelijk en Normaal,
   vraag 7), ei/ij en au/ou, de doffe klank (-ig, -lijk), Gemengd (spelling).
-- [ ] ▶ **T4 · 0.58.0 · `t4-spelling`** (actie 12/12, gebouwd, PR wacht op de vader): TC3 Tekens en leenwoorden:
+- [x] **T4 · 0.58.0 · `t4-spelling`** (in `main` 12/12, therif0/leeravontuur#140): TC3 Tekens en leenwoorden:
   Hoofdletters en leestekens (TB1: de woorden aanduiden), Trema, apostrof, koppelteken (kiezen, vraag 8; met het
   accent en de afkortingen, de vader 12/12), Leenwoorden. Daarmee telt Spelling 10 items.
-- [ ] **T5 · 0.59.0**: TC4 Woordenschat: Synoniemen en tegenstellingen, Uitdrukkingen en spreekwoorden, Woorden maken
-  (samenstellingen en afleidingen, de tussenletters op Moeilijk; vraag 10), Taal en mensen (vraag 11; tussentaal alleen
-  herkennen, nooit als juist antwoord).
-- [ ] **T6 · 0.60.0**: TC6 Zinsontleding+: Soorten zinnen, Zin bouwen (de ordenlijst, B2), zinsdelen verplaatsen.
-- [ ] **T7 · 0.61.0**: TC7 Begrijpend lezen (1): het scherm Leestekst (TB5: de tekst, de vragen, "waar staat het?"
+- [ ] ▶ **T5 · 0.59.0 · `t5-woordenschat`**: TC4 Woordenschat (1): Synoniemen en tegenstellingen (+ trappen van
+  vergelijking, overkoepelende woorden), Woorden maken (samenstellingen en afleidingen, de tussenletters op Moeilijk;
+  vraag 10).
+- [ ] **T6 · 0.60.0**: TC4 Woordenschat (2): Uitdrukkingen en spreekwoorden, Taal en mensen (vraag 11; tussentaal
+  alleen herkennen, nooit als juist antwoord), Gemengd.
+- [ ] **T7 · 0.61.0**: TC6 Zinsontleding+: Soorten zinnen, Zin bouwen (de ordenlijst, B2), zinsdelen verplaatsen.
+- [ ] **T8 · 0.62.0**: TC7 Begrijpend lezen (1): het scherm Leestekst (TB5: de tekst, de vragen, "waar staat het?"
   licht op) + de teksten van het 5de (10).
-- [ ] **T8 · 0.62.0**: TC7 Begrijpend lezen (2): de teksten van het 4de en het 6de (10 + 10), tekstsoorten en
+- [ ] **T9 · 0.63.0**: TC7 Begrijpend lezen (2): de teksten van het 4de en het 6de (10 + 10), tekstsoorten en
   literatuur (vraag 12).
+- [ ] **T10 · 0.64.0**: nakijkbaar schrijven ([zinnen-en-teksten-schrijven](zinnen-en-teksten-schrijven.md)): Zinnen
+  verbinden (in Zinsontleding), Tekst ordenen en verbeteren (in Begrijpend lezen); geen nieuw domein.
+- [ ] **T11 · 0.65.0**: Taal: check + act (heel Taal nagekeken, de open issues opgelost).
 - [ ] **Bevroren (de laatste 2 weken vóór de demo):** alleen fouten; volledige test; generale repetitie.
 
 Elke lijst voor het kind (woorden, uitdrukkingen, teksten) schrijft Claude met per stuk de regel en het leerjaar; de

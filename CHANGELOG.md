@@ -2,6 +2,23 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.59.0 — Woordenschat: synoniemen en tegenstellingen, woorden maken
+- **Taal › Woordenschat** is er (het was grijs). Twee onderwerpen:
+- **Synoniemen en tegenstellingen:** een woord in een zin, kies wat ongeveer hetzelfde betekent of het omgekeerde
+  (*Mijn koffer is licht* ↔ *zwaar*, niet *donker*: kijk naar de zin!); het woord dat een groep samenvat (*roos, tulp,
+  madelief* → *bloemen*) en welk woord er niet bij hoort; de trappen van vergelijking typen (*goed, beter, best*,
+  *dik, dikker*); vanaf het 5de de betekenis uit de zin (*uitgeput*) en het woord dat het best past (*sluipen,
+  slenteren, huppelen*).
+- **Woorden maken:** twee woorden aan elkaar plakken (*hand + doek = handdoek*: er valt geen letter weg), wat is een
+  *fietsbel*?, wat betekent *onbreekbaar*?, het grondwoord en het voor- of achtervoegsel, een woord maken (*hoop +
+  -loos = hopeloos*, *zon + -ig = zonnig*), en in het 6de de tussenletters (*pannenkoek*, *stadhuis*, *dorpsplein*).
+- Synoniemen en tegenstellingen kies je altijd: er zijn bijna altijd meer juiste woorden. Wat fout ging, komt terug
+  in de herhaalbak.
+- Bij plakken ziet het programma wat er misging: een letter weggelaten (*handoek*), een letter te veel (*zwemmbad*) of
+  los geschreven (*zwem bad*). De Leerstof naast de vraag geeft nooit het antwoord: de voorbeelden zijn andere woorden.
+- De vragen (259 kaartjes met het leerjaar) zijn nagekeken door een tweede, onafhankelijke lezer; ze staan in de
+  pull request voor de vader.
+
 ## 0.58.0 — Spelling: hoofdletters en leestekens, trema en apostrof, leenwoorden
 - **Taal › Spelling** is af: 10 onderwerpen. Nieuw: **Hoofdletters en leestekens**, **Trema, apostrof, koppelteken**
   (ook het accent en de afkortingen) en **Leenwoorden**.

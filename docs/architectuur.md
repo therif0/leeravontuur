@@ -255,6 +255,13 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   woorden met een hoofdletter en hun soort), `hl_valkuilen`, `hl_diagnose`, `lt_delen` (één `{x}` per zin). Het
   scherm is `terminal/spellingstappen.SpellingInvoer` (stappen: keuze, typen, een woord aanwijzen, en sinds 0.58
   `woorden`: meerdere woorden aanduiden, het antwoord = de posities "0 3 7").
+- **Kaartjes** (T5, 0.59): `kern/kaartjes.py` is een onderwerp uit een nagekeken lijst van vragen
+  (`inhoud/…/*.json` onder `"kaartjes"`): per kaartje een vast `id` (de herhaalbak: `"wb/syn01"`), een `soort`, een
+  `leerjaar`, `juist` (een tekst bij kiezen, een lijst van alle juiste vormen bij typen) en `fout` (de foute keuzes of
+  vormen met hun denkfout). De leerlijn geeft `max_leerjaar` en `soorten`; kaartjes van het hoogste leerjaar komen
+  dubbel zo vaak. Een subklasse geeft alleen de vraag (`tekst`), de uitleg, de tips en de spiekbrief: **Woordenschat**
+  (`kern/taal/woordenschat.py`: Synoniemen en tegenstellingen, Woorden maken). Het scherm is de gewone meerkeuze of
+  het tekstvak (geen eigen scherm). Elke lijst voor het kind wordt nagekeken door een reviewer-agent (werk/autonoom.md).
 
 ## Werkwoordspelling
 - **Werkwoordspelling** (0.26, T3):

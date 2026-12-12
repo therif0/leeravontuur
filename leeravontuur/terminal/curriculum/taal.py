@@ -6,6 +6,7 @@ Wat nog niet gebouwd is, staat er al als een domein zonder onderwerpen: in het m
 from ...kern.taal import alle_tijden as AT
 from ...kern.taal import spelling as SP
 from ...kern.taal import werkwoorden as WW
+from ...kern.taal import woordenschat as WD
 from ...kern.taal import woordsoorten as WS
 from ...kern.taal import zinsontleding as ZO
 from . import Domein, Onderwerp, Spiekbrief, Vak
@@ -15,6 +16,7 @@ ZINSONTLEDING = "Zinsontleding"
 WERKWOORDSPELLING = "Werkwoordspelling"
 WOORDSOORTEN = "Woordsoorten"
 SPELLING = "Spelling"
+WOORDENSCHAT = "Woordenschat"
 
 
 def oefenaar(id_, label, kern, domein, spiek):
@@ -61,6 +63,10 @@ TAAL = Vak("taal", "Taal", (
         Onderwerp("taal.spelling.gemengd", "Gemengd", {"reeks": M.gemengd("taal.spelling")}, None, (),
                   "alles van Spelling door elkaar"),
     ), "meervoud, verkleinwoord, ei/ij, au/ou …"),
-    Domein("taal.woordenschat", "Woordenschat", (), "synoniemen, uitdrukkingen, spreekwoorden"),
+    Domein("taal.woordenschat", WOORDENSCHAT, (
+        oefenaar("woordenschat.synoniemen", "Synoniemen en tegenstellingen", WD.SYNONIEMEN, WOORDENSCHAT,
+                 "Synoniemen en tegenstellingen"),
+        oefenaar("woordenschat.woorden_maken", "Woorden maken", WD.WOORDEN_MAKEN, WOORDENSCHAT, "Woorden maken"),
+    ), "synoniemen, tegenstellingen, woorden maken"),
     Domein("taal.lezen", "Begrijpend lezen", (), "een tekst lezen en vragen beantwoorden"),
 ), "zinsontleding, woordsoorten, spelling …")
