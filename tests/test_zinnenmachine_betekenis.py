@@ -44,6 +44,22 @@ class TestBetekenis(unittest.TestCase):
             for vreemd in ("schoen", "geheimen", "de klas"):
                 self.assertNotIn(vreemd, t, z.tekst)
 
+    def test_een_dier_eet_geen_soep(self):
+        """'Eten de vogels een soep?': een dier als onderwerp krijgt geen lijdend voorwerp bij eten."""
+        dieren = {" ".join(w.tekst for w in M.groep(o["tekst"])).lower() for o in M.lijst()["onderwerpen"]["dier"]}
+        for z in zinnen():
+            if z.data["ww"] == "eten" and any(d.split()[-1] in z.tekst.lower().split() for d in dieren):
+                self.assertNotIn("lv", z.data["zinsbouw"].split("_"), z.tekst)
+        rng = random.Random(3)
+        for _ in range(300):  # ook de samengestelde zinnen (Soorten zinnen, Zinsdelen op Moeilijk)
+            for zb in M.SAMENGESTELD:
+                z = M.maak_samengesteld(zb, rng)
+                woorden = z.tekst.lower().replace(".", "").split()
+                for i, w in enumerate(woorden[:-1]):
+                    if w in ("eet", "eten", "at", "aten") and woorden[i + 1] not in ("en", "omdat", "want", "maar"):
+                        o_eerder = " ".join(woorden[:i])
+                        self.assertFalse(any(d in o_eerder for d in dieren), z.tekst)
+
 
 if __name__ == "__main__":
     unittest.main()

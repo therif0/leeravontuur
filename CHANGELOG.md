@@ -10,6 +10,7 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
   - *na school* alleen bij een kind; volwassenen doen iets *na het avondeten*;
   - een plaats die past: bakken *in de keuken*, kopen *in de winkel*, niet in het park;
   - geen *vijf geheimen* of *een schoen* meer (wel *een pet*).
+  - een dier eet, maar geen soep of boterham (*De koeien eten.*, niet *Eten de vogels een soep?*).
 - Een test kijkt elke keer honderden zinnen na op deze regels.
 
 ## 0.61.0 — Zinsontleding: soorten zinnen en zin bouwen

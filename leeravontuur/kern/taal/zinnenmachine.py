@@ -201,10 +201,16 @@ def kies_ww(rng, nodig_lv=False, nodig_mv=False, zonder_lv=False, lv_weglaten=Tr
     return rng.choice(kandidaten)
 
 
-def kies_o(ww, rng, met_kind=False):
+def soorten_o(ww, met_lv=False):
+    """Welke onderwerpen bij het werkwoord passen. Met een lijdend voorwerp soms minder: een dier eet, maar geen soep
+    (o_met_lv, #150)."""
+    return ww.get("o_met_lv", ww["o"]) if met_lv else ww["o"]
+
+
+def kies_o(ww, rng, met_kind=False, met_lv=False):
     """(woorden, getal) van een onderwerp dat bij het werkwoord past; met_kind: (woorden, getal, is het een kind?)."""
     L = lijst()
-    soort = rng.choice(ww["o"])
+    soort = rng.choice(soorten_o(ww, met_lv))
     item = rng.choice(L["onderwerpen"][soort])
     if met_kind:
         return groep(item["tekst"]), item["getal"], bool(item.get("kind"))
@@ -250,7 +256,7 @@ def _maak(zinsbouw, rng, tijd, lv_weglaten=True):
     if "nwg" in delen:
         return _maak_nwg(rng, tijd)
     ww = kies_ww(rng, nodig_lv=met_lv, nodig_mv=met_mv, zonder_lv=not met_lv, lv_weglaten=lv_weglaten)
-    o, getal, kind = kies_o(ww, rng, met_kind=True)
+    o, getal, kind = kies_o(ww, rng, met_kind=True, met_lv=met_lv)
     g = 0 if getal == "ev" else 1
     if vd:
         hulp = lijst()["hulpwerkwoorden"][ww["hulp"]]
@@ -317,9 +323,9 @@ def _deelzin(rng, tijd, soort=None, niet=()):
     onderwerp). soort = het onderwerp moet van die soort zijn (een gedeeld onderwerp); niet = deze werkwoorden niet."""
     met_lv = rng.random() < 0.6
     ww = kies_ww(rng, nodig_lv=met_lv, zonder_lv=not met_lv, lv_weglaten=False)
-    if ww["inf"] in niet or (soort and soort not in ww["o"]):
+    if ww["inf"] in niet or (soort and soort not in soorten_o(ww, met_lv)):
         raise Opnieuw()
-    soort = soort or rng.choice(ww["o"])
+    soort = soort or rng.choice(soorten_o(ww, met_lv))
     item = rng.choice(lijst()["onderwerpen"][soort])
     g = 0 if item["getal"] == "ev" else 1
     rest = lv_groep(ww, rng)[0] if met_lv else []
@@ -335,7 +341,7 @@ def _maak_samengesteld(zinsbouw, rng, tijd):
     een = _deelzin(rng, tijd)
     if zinsbouw == "twee_samen":  # o pv … en pv …: één onderwerp voor twee pv's
         ww2 = kies_ww(rng, nodig_lv=True)
-        if ww2["inf"] == een["ww"]["inf"] or een["soort"] not in ww2["o"] or not een["rest"]:
+        if ww2["inf"] == een["ww"]["inf"] or een["soort"] not in soorten_o(ww2, True) or not een["rest"]:
             raise Opnieuw()  # (zonder lijdend voorwerp klinkt het vreemd: "Opa slaapt en schrijft een brief.")
         b.voeg(een["o"], "o")
         b.voeg([een["pv"]], "pv")
