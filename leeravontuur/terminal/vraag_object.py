@@ -105,7 +105,8 @@ class ObjectVraag:
                 t.kop, t.rol = kop_onderweg(obj.fouten, extra), "accent"
                 t.uitleg = ([d[1]] if d else []) + o.uitleg(v)
             else:
-                t.kop, t.rol = kop_fout(v.verwacht, extra), "fout"
+                juist_staat_er = getattr(v.model, "toon_juist", False)   # T10: de kolom toont de juiste volgorde
+                t.kop, t.rol = kop_fout(None if juist_staat_er else v.verwacht, extra), "fout"
                 t.uitleg = ([d[1]] if d else []) + self.uitwerking(o, v)
             if not self.hulp.uitleg_na:
                 self.zonder_uitslag(t)

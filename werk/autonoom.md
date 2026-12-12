@@ -5,8 +5,8 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** T9 · 0.63.0 Begrijpend lezen (2) · `t9-lezen`, stap 4–5 (aapjes, tmux, code-review, PR, samenvoegen);
-  dan T10 · 0.64.0 (begin met `werk/taal/zinnen-en-teksten-schrijven.md` "Gekozen").
+- **Nu:** T10 · 0.64.0 Zinnen verbinden + Tekst ordenen en verbeteren · `t10-schrijven`, stap 4–5 (suite, aapjes,
+  tmux, code-review, PR, samenvoegen); dan een herstelversie 0.64.1 als er issues open staan, anders T11.
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
@@ -50,8 +50,8 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 - [x] T7 · 0.61.0 Zinsontleding+: Soorten zinnen, Zin bouwen, Gemengd (therif0/leeravontuur#151)
 - [x] 0.61.1 herstel: #150 (zinnenmachine) (therif0/leeravontuur#152)
 - [x] T8 · 0.62.0 Begrijpend lezen (1): de leestekst (TB5) + 10 teksten 5de (therif0/leeravontuur#153)
-- [ ] ▶ T9 · 0.63.0 Begrijpend lezen (2): 10 teksten 4de en 6de, tekstsoorten, literatuur
-- [ ] T10 · 0.64.0 Nakijkbaar schrijven: Zinnen verbinden (Zinsontleding), Tekst ordenen en verbeteren
+- [x] T9 · 0.63.0 Begrijpend lezen (2): 10 teksten 4de en 6de, tekstsoorten, literatuur (therif0/leeravontuur#154)
+- [ ] ▶ T10 · 0.64.0 Nakijkbaar schrijven: Zinnen verbinden (Zinsontleding), Tekst ordenen en verbeteren
   (Begrijpend lezen)
 - [ ] T11 · 0.65.0 Taal: check + act
 - [ ] F1 · 0.66.0 Frans: basis (hoofdmenu, `kern/frans/`, accentbalk, "bijna", le/la-kleuren) + Woordenschat (1)
@@ -86,3 +86,6 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
   geen tekst voor 6 vragen); literatuurvragen bij de verhalen (tot 8 vragen); de review vond geen fout antwoord, wel
   een spellingfout (plasticsoep) en feiten: het gsm-verbod geldt sinds 2025 in elke lagere school in Vlaanderen, dus
   de tekst van het 6de gaat over een gsm op zeeklassen; data kloppen met 2027.
+- T10: twee onderwerpen uit kaartjes, geen nieuw domein; de nieuwe vorm "orden" in kern/kaartjes.py (Frans F6
+  hergebruikt ze); na een fout staat de kolom in de juiste volgorde (de hele tekst in de kop paste niet op 80×24). De
+  review vond een tweede juist antwoord (zv22: "maar") en een verkeerde denkfout (zv02): verbeterd.

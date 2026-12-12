@@ -94,9 +94,9 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
 - [x] **T7 · 0.61.0** (in `main` 12/12, therif0/leeravontuur#151): TC6 Zinsontleding+: Soorten zinnen, Zin bouwen (de ordenlijst, B2), zinsdelen verplaatsen.
 - [x] **T8 · 0.62.0** (in `main` 12/12, therif0/leeravontuur#153): TC7 Begrijpend lezen (1): het scherm Leestekst (TB5: de tekst, de vragen, "waar staat het?"
   licht op) + de teksten van het 5de (10).
-- [ ] ▶ **T9 · 0.63.0** (branch `t9-lezen`, gebouwd en nagekeken; PR volgt): TC7 Begrijpend lezen (2): de teksten van het 4de en het 6de (10 + 10), tekstsoorten en
+- [x] **T9 · 0.63.0** (in `main` 12/12, therif0/leeravontuur#154): TC7 Begrijpend lezen (2): de teksten van het 4de en het 6de (10 + 10), tekstsoorten en
   literatuur (vraag 12).
-- [ ] **T10 · 0.64.0**: nakijkbaar schrijven ([zinnen-en-teksten-schrijven](zinnen-en-teksten-schrijven.md)): Zinnen
+- [ ] ▶ **T10 · 0.64.0** (branch `t10-schrijven`): nakijkbaar schrijven ([zinnen-en-teksten-schrijven](zinnen-en-teksten-schrijven.md)): Zinnen
   verbinden (in Zinsontleding), Tekst ordenen en verbeteren (in Begrijpend lezen); geen nieuw domein.
 - [ ] **T11 · 0.65.0**: Taal: check + act (heel Taal nagekeken, de open issues opgelost).
 - [ ] **Bevroren (de laatste 2 weken vóór de demo):** alleen fouten; volledige test; generale repetitie.
