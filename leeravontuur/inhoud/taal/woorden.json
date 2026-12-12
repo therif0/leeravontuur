@@ -1,5 +1,5 @@
 {
- "uitleg": "De woordenlijst van de zinnenmachine (kern/taal/zinnenmachine.py). 'losse_woorden' = woorden die de machine niet gebruikt, maar die in de nagekeken zinnen staan (per woordsoort; een woord dat in een andere zin een andere soort heeft, krijgt in die zin een /soort). Een woordgroep schrijf je met de woordsoort na een schuine streep: 'de/lidw juf/zn'. Werkwoorden: tt = [enkelvoud, meervoud], vt = [enkelvoud, meervoud], vd = voltooid deelwoord, hulp = hebben of zijn. o = welke onderwerpen passen (mens, dier, hond), lv = welke dingen het lijdend voorwerp kunnen zijn, mv = het voorzetsel bij de vraag naar het meewerkend voorwerp (aan, voor) als het werkwoord er een kan hebben, mv_nodig = alleen met een meewerkend voorwerp (geven), zonder_lv = het werkwoord kan ook zonder lijdend voorwerp.",
+ "uitleg": "Bepalingen: alleen = alleen bij deze werkwoorden. Onderwerpen: kind = een kind (alleen dan 'na school'). Bepalingen: kind = alleen bij een kind als onderwerp; niet = werkwoorden waar die plaats niet bij past (#150). De woordenlijst van de zinnenmachine (kern/taal/zinnenmachine.py). 'losse_woorden' = woorden die de machine niet gebruikt, maar die in de nagekeken zinnen staan (per woordsoort; een woord dat in een andere zin een andere soort heeft, krijgt in die zin een /soort). Een woordgroep schrijf je met de woordsoort na een schuine streep: 'de/lidw juf/zn'. Werkwoorden: tt = [enkelvoud, meervoud], vt = [enkelvoud, meervoud], vd = voltooid deelwoord, hulp = hebben of zijn. o = welke onderwerpen passen (mens, dier, hond), lv = welke dingen het lijdend voorwerp kunnen zijn, mv = het voorzetsel bij de vraag naar het meewerkend voorwerp (aan, voor) als het werkwoord er een kan hebben, mv_nodig = alleen met een meewerkend voorwerp (geven), zonder_lv = het werkwoord kan ook zonder lijdend voorwerp.",
  "onderwerpen": {
   "mens": [
    {"tekst": "de/lidw juf/zn", "getal": "ev"},
@@ -10,19 +10,19 @@
    {"tekst": "papa/zn", "getal": "ev"},
    {"tekst": "de/lidw bakker/zn", "getal": "ev"},
    {"tekst": "de/lidw dokter/zn", "getal": "ev"},
-   {"tekst": "Lotte/zn", "getal": "ev"},
-   {"tekst": "Sami/zn", "getal": "ev"},
-   {"tekst": "Noor/zn", "getal": "ev"},
-   {"tekst": "Tom/zn", "getal": "ev"},
-   {"tekst": "mijn/vnw broer/zn", "getal": "ev"},
-   {"tekst": "mijn/vnw zus/zn", "getal": "ev"},
-   {"tekst": "haar/vnw vriendin/zn", "getal": "ev"},
+   {"tekst": "Lotte/zn", "kind": true, "getal": "ev"},
+   {"tekst": "Sami/zn", "kind": true, "getal": "ev"},
+   {"tekst": "Noor/zn", "kind": true, "getal": "ev"},
+   {"tekst": "Tom/zn", "kind": true, "getal": "ev"},
+   {"tekst": "mijn/vnw broer/zn", "kind": true, "getal": "ev"},
+   {"tekst": "mijn/vnw zus/zn", "kind": true, "getal": "ev"},
+   {"tekst": "mijn/vnw tante/zn", "getal": "ev"},
    {"tekst": "onze/vnw buurman/zn", "getal": "ev"},
-   {"tekst": "de/lidw kinderen/zn", "getal": "mv"},
+   {"tekst": "de/lidw kinderen/zn", "kind": true, "getal": "mv"},
    {"tekst": "de/lidw buren/zn", "getal": "mv"},
    {"tekst": "mijn/vnw ouders/zn", "getal": "mv"},
-   {"tekst": "de/lidw leerlingen/zn", "getal": "mv"},
-   {"tekst": "Lotte/zn en/vw Noor/zn", "getal": "mv"}
+   {"tekst": "de/lidw leerlingen/zn", "kind": true, "getal": "mv"},
+   {"tekst": "Lotte/zn en/vw Noor/zn", "kind": true, "getal": "mv"}
   ],
   "dier": [
    {"tekst": "de/lidw kat/zn", "getal": "ev"},
@@ -36,20 +36,20 @@
   ]
  },
  "meewerkend": [
-  "haar/vnw kleinzoon/zn",
+  "onze/vnw opa/zn",
   "de/lidw kinderen/zn",
   "de/lidw juf/zn",
-  "zijn/vnw vriend/zn",
+  "de/lidw trainer/zn",
   "mijn/vnw zus/zn",
   "de/lidw buren/zn",
-  "de/lidw klas/zn",
+  "de/lidw meester/zn",
   "de/lidw dokter/zn",
   "onze/vnw buurvrouw/zn"
  ],
  "personen_lv": [
   "de/lidw juf/zn",
   "oma/zn",
-  "haar/vnw vriendin/zn",
+  "de/lidw meester/zn",
   "de/lidw buren/zn",
   "de/lidw kinderen/zn",
   "mijn/vnw broer/zn",
@@ -88,7 +88,7 @@
   "verhaal": [
    {"zn": "verhaal", "lidw": "het", "mv": "verhalen", "bn": ["spannend", "grappig"]},
    {"zn": "mop", "lidw": "de", "mv": "moppen", "bn": ["grappig"]},
-   {"zn": "geheim", "lidw": "het", "mv": "geheimen", "bn": ["groot"]}
+   {"zn": "geheim", "lidw": "het", "mv": null, "bn": ["groot"]}
   ],
   "eten": [
    {"zn": "appel", "lidw": "de", "mv": "appels", "bn": ["groen", "rood"]},
@@ -107,7 +107,7 @@
    {"zn": "bal", "lidw": "de", "mv": "ballen", "bn": ["rood"]},
    {"zn": "boek", "lidw": "het", "mv": "boeken", "bn": ["dik", "nieuw"]},
    {"zn": "brood", "lidw": "het", "mv": "broden", "bn": ["vers"]},
-   {"zn": "schoen", "lidw": "de", "mv": "schoenen", "bn": ["nieuw"]}
+   {"zn": "pet", "lidw": "de", "mv": "petten", "bn": ["nieuw"]}
   ],
   "leesbaar": [
    {"zn": "boek", "lidw": "het", "mv": "boeken", "bn": ["dik", "spannend"]},
@@ -118,7 +118,7 @@
   "zoekbaar": [
    {"zn": "sleutel", "lidw": "de", "mv": "sleutels", "bn": ["klein"]},
    {"zn": "bal", "lidw": "de", "mv": "ballen", "bn": ["rood"]},
-   {"zn": "schoen", "lidw": "de", "mv": "schoenen", "bn": ["blauw"]},
+   {"zn": "pet", "lidw": "de", "mv": "petten", "bn": ["blauw"]},
    {"zn": "pen", "lidw": "de", "mv": "pennen", "bn": ["blauw"]}
   ],
   "wasbaar": [
@@ -188,12 +188,12 @@
   "moe/bn", "blij/bn", "ziek/bn", "boos/bn", "heel/bijw moe/bn", "erg/bijw blij/bn", "stil/bn", "rustig/bn"
  ],
  "losse_woorden": {
-  "zn": ["man", "mand", "lied", "koffie", "piano", "meisje", "jas", "bos", "tante", "kind", "toetsen", "vader", "verjaardag", "briefje", "cadeau", "zomer", "plein", "ijsjes", "trainer", "spelers", "oefening", "antwoord", "burgemeester", "dag", "gebouw", "stad", "wedstrijd", "kleinkinderen", "pannenkoeken", "zaterdag", "markt", "huiswerk", "jaar", "speelplaats", "baard", "film", "kist", "jaren", "grond", "idee", "deur", "dier", "halsbandje", "eigenaar", "sneeuwman", "tafel", "beweging", "doelpunt", "bel", "kamer", "dagboek", "kaart", "voordeur", "Emma", "Milan", "Jonas", "Lars", "Louise"],
+  "zn": ["vriendin", "kleinzoon", "vriend", "klas", "geheimen", "schoen", "schoenen", "man", "mand", "lied", "koffie", "piano", "meisje", "jas", "bos", "tante", "kind", "toetsen", "vader", "verjaardag", "briefje", "cadeau", "zomer", "plein", "ijsjes", "trainer", "spelers", "oefening", "antwoord", "burgemeester", "dag", "gebouw", "stad", "wedstrijd", "kleinkinderen", "pannenkoeken", "zaterdag", "markt", "huiswerk", "jaar", "speelplaats", "baard", "film", "kist", "jaren", "grond", "idee", "deur", "dier", "halsbandje", "eigenaar", "sneeuwman", "tafel", "beweging", "doelpunt", "bel", "kamer", "dagboek", "kaart", "voordeur", "Emma", "Milan", "Jonas", "Lars", "Louise"],
   "bn": ["hele", "hoogste", "zieke", "vorig", "beter", "donker"],
   "telw": ["alle"],
   "bijw": ["buiten", "binnen", "thuis", "altijd", "al", "bijna", "niet", "waar", "luid", "aandachtig", "hard"],
   "vw": ["hoewel", "voordat", "dus"],
-  "vnw": ["we", "wij", "jij", "mij", "hij", "ze", "ons", "hun", "jullie", "jouw", "die", "niemand", "iemand", "iedereen", "elk", "elke"]
+  "vnw": ["haar", "zijn", "we", "wij", "jij", "mij", "hij", "ze", "ons", "hun", "jullie", "jouw", "die", "niemand", "iemand", "iedereen", "elk", "elke"]
  },
  "bepalingen": [
   {"tekst": "morgen/bijw", "tijd": "tt", "plek": "voor"},
@@ -201,10 +201,13 @@
   {"tekst": "straks/bijw", "tijd": "tt", "plek": "voor"},
   {"tekst": "gisteren/bijw", "tijd": "vt", "plek": "voor"},
   {"tekst": "vorige/bn week/zn", "tijd": "vt", "plek": "voor"},
-  {"tekst": "na/vz school/zn", "tijd": null, "plek": "beide"},
+  {"tekst": "na/vz school/zn", "tijd": null, "plek": "beide", "kind": true},
   {"tekst": "op/vz zondag/zn", "tijd": null, "plek": "voor"},
-  {"tekst": "in/vz de/lidw tuin/zn", "tijd": null, "plek": "beide"},
-  {"tekst": "in/vz het/lidw park/zn", "tijd": null, "plek": "beide"},
+  {"tekst": "in/vz de/lidw tuin/zn", "tijd": null, "plek": "beide", "niet": ["bakken", "kopen", "verkopen", "sturen", "vertrekken"]},
+  {"tekst": "in/vz het/lidw park/zn", "tijd": null, "plek": "beide", "niet": ["bakken", "kopen", "verkopen", "sturen", "vertrekken", "wassen"]},
+  {"tekst": "in/vz de/lidw keuken/zn", "tijd": null, "plek": "beide", "alleen": ["bakken", "eten", "lezen", "helpen"]},
+  {"tekst": "in/vz de/lidw winkel/zn", "tijd": null, "plek": "beide", "alleen": ["kopen", "verkopen", "zoeken", "vinden", "helpen"]},
+  {"tekst": "na/vz het/lidw avondeten/zn", "tijd": null, "plek": "beide", "niet": ["eten", "bakken"]},
   {"tekst": "om/vz acht/telw uur/zn", "tijd": null, "plek": "voor"}
  ]
 }

@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.61.1 — Herstel: de zinnen van de zinnenmachine kloppen beter
+- **Zinsdelen, Woordsoorten en Zin bouwen** maken hun zinnen zelf (de zinnenmachine). Die zinnen waren altijd juist
+  gebouwd, maar soms vreemd: *Noor koopt zijn vriend een boek*, *De bakker bakt een taart in het park*, *Na school
+  koopt oma …*. Nu (#150):
+  - geen *zijn* of *haar* meer zonder dat je weet wie bedoeld is (*onze opa*, *de trainer*);
+  - *na school* alleen bij een kind; volwassenen doen iets *na het avondeten*;
+  - een plaats die past: bakken *in de keuken*, kopen *in de winkel*, niet in het park;
+  - geen *vijf geheimen* of *een schoen* meer (wel *een pet*).
+- Een test kijkt elke keer honderden zinnen na op deze regels.
+
 ## 0.61.0 — Zinsontleding: soorten zinnen en zin bouwen
 - **Taal › Zinsontleding** heeft nu 4 onderwerpen: Zinsdelen, en nieuw:
 - **Soorten zinnen:** is *Wat een mooie tekening!* mededelend, vragend, uitroepend of gebiedend? Ook zinnen waar het

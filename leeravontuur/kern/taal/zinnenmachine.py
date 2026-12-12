@@ -8,7 +8,7 @@ onderwerp (enkelvoud of meervoud) en bij de tijd; het lijdend voorwerp past bij 
 Een zinsbouw (de code in de leerlijn):
     o_pv              De hond slaapt.
     o_pv_lv           De juf leest een boek.
-    o_pv_mv_lv        Oma geeft haar kleinzoon een fiets.
+    o_pv_mv_lv        Oma geeft onze opa een fiets.
     bwb_pv_o_lv       Morgen koopt opa een nieuwe fiets.         (inversie)
     bwb_pv_o_mv_lv    Gisteren stuurde Noor de juf een kaartje.
     vraag_pv_o_lv     Leest de juf een boek?
@@ -82,6 +82,8 @@ def woordsoorten():
     for basis, met_e in L["bn"].items():
         zet(basis, "bn")
         zet(met_e, "bn")
+    for w in L.get("losse_woorden", {}).get("vnw", ()):  # vóór de werkwoorden: zijn (vnw) gaat vóór zijn (ww)
+        zet(w, "vnw")
     for ww in [*L["werkwoorden"], *L["koppelwerkwoorden"], *L["zegwerkwoorden"]]:
         for vorm in [ww["inf"], *ww["tt"], *ww["vt"], ww.get("vd", ww["inf"])]:
             zet(vorm, "ww")
@@ -199,17 +201,24 @@ def kies_ww(rng, nodig_lv=False, nodig_mv=False, zonder_lv=False, lv_weglaten=Tr
     return rng.choice(kandidaten)
 
 
-def kies_o(ww, rng):
-    """(woorden, getal) van een onderwerp dat bij het werkwoord past."""
+def kies_o(ww, rng, met_kind=False):
+    """(woorden, getal) van een onderwerp dat bij het werkwoord past; met_kind: (woorden, getal, is het een kind?)."""
     L = lijst()
     soort = rng.choice(ww["o"])
     item = rng.choice(L["onderwerpen"][soort])
+    if met_kind:
+        return groep(item["tekst"]), item["getal"], bool(item.get("kind"))
     return groep(item["tekst"]), item["getal"]
 
 
-def kies_bwb(rng, tijd, plek="voor"):
-    """Een bijwoordelijke bepaling die bij de tijd past (gisteren + vt, morgen + tt …)."""
-    opties = [b for b in lijst()["bepalingen"] if b["tijd"] in (None, tijd) and b["plek"] in (plek, "beide")]
+def kies_bwb(rng, tijd, plek="voor", ww=None, kind=True):
+    """Een bijwoordelijke bepaling die bij de tijd past (gisteren + vt, morgen + tt …), bij het onderwerp ("na school"
+    alleen bij een kind) en bij het werkwoord (geen taart bakken in het park) (#150)."""
+    opties = [b for b in lijst()["bepalingen"] if b["tijd"] in (None, tijd) and b["plek"] in (plek, "beide")
+              and (kind or not b.get("kind")) and (ww is None or ww not in b.get("niet", ()))
+              and (not b.get("alleen") or ww in b["alleen"])]
+    if not opties:   # niets past bij dit werkwoord en dit onderwerp: een andere zin
+        raise Opnieuw()
     return groep(rng.choice(opties)["tekst"])
 
 
@@ -241,7 +250,7 @@ def _maak(zinsbouw, rng, tijd, lv_weglaten=True):
     if "nwg" in delen:
         return _maak_nwg(rng, tijd)
     ww = kies_ww(rng, nodig_lv=met_lv, nodig_mv=met_mv, zonder_lv=not met_lv, lv_weglaten=lv_weglaten)
-    o, getal = kies_o(ww, rng)
+    o, getal, kind = kies_o(ww, rng, met_kind=True)
     g = 0 if getal == "ev" else 1
     if vd:
         hulp = lijst()["hulpwerkwoorden"][ww["hulp"]]
@@ -261,7 +270,7 @@ def _maak(zinsbouw, rng, tijd, lv_weglaten=True):
         raise Opnieuw()
     b = Bouwer()
     if delen[0] == "bwb":  # inversie: bwb pv o …
-        b.voeg(kies_bwb(rng, tijd), "bwb")
+        b.voeg(kies_bwb(rng, tijd, ww=ww["inf"], kind=kind), "bwb")
         b.voeg([pv], "pv", "wwg")
         b.voeg(o, "o")
     elif delen[0] == "vraag":
@@ -281,7 +290,7 @@ def _maak(zinsbouw, rng, tijd, lv_weglaten=True):
         if met_lv:
             b.voeg(lv, "lv")
     if delen[-1] == "bwb":
-        b.voeg(kies_bwb(rng, tijd, plek="na"), "bwb")
+        b.voeg(kies_bwb(rng, tijd, plek="na", ww=ww["inf"], kind=kind), "bwb")
     if vd:
         b.voeg([Woord(ww["vd"], "ww")], "wwg")
     return b.zin("?" if delen[0] == "vraag" else ".", data)
