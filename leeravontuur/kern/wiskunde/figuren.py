@@ -325,10 +325,10 @@ class Figuren(Onderwerp):
         if s == "aanzicht":
             kolommen = list(zip(*d["getallen"]))
             hoogste = [str(max(k)) for k in kolommen]     # één regel: past ook onder een grondplan van 3 rijen (#133)
-            return ["Van voren zie je per kolom de hoogste toren: " + ", ".join(hoogste[:-1]) + " en " + hoogste[-1] + "."]
+            return ["Van voren zie je per kolom de hoogste: " + ", ".join(hoogste[:-1]) + " en " + hoogste[-1] + "."]
         if s == "aanzicht_rechts":
-            return ["Van rechts zie je per rij de hoogste toren: " +
-                    ", ".join(f"{k} {max(rij)}" for k, rij in zip(v.model.koppen, d["getallen"])) + "."]
+            hoogste = [str(max(rij)) for rij in d["getallen"]]     # van boven naar onder, zoals de rijen (#133)
+            return ["Van rechts zie je per rij de hoogste: " + ", ".join(hoogste[:-1]) + " en " + hoogste[-1] + "."]
         if s == "grondplan":
             som = " + ".join(str(g) for rij in d["getallen"] for g in rij if g)
             return [f"Tel alle getallen op: {som} = {v.antwoord}."]

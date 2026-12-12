@@ -285,6 +285,7 @@ class TestAanzichtVanRechts(unittest.TestCase):
             rechts = F.FIGUREN.lees_vraag(v, invul_tekst(str(rij[-1]) for rij in g))
             self.assertEqual(F.FIGUREN.diagnose(v, rechts)[0], "aanzicht_voorste_rij")
             self.assertEqual(len(F.FIGUREN.uitleg(v)), 1)
+            self.assertLessEqual(len(F.FIGUREN.uitleg(v)[0]), 52)   # #133: één regel in "Wat ging er mis?" (80×24)
 
     def test_vinkjes_naast_elk_vakje(self):
         jaar, v = next(vragen(F.FIGUREN, "aanzicht_rechts", jaren=("5",)))
