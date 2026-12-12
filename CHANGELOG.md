@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.64.1 — Een gat blijft een gat, ook zonder speciale tekens
+- In de ASCII-modus (`--ascii`, of een venster zonder speciale tekens) werd een gat (…) een punt: "0,2 is . van 1",
+  "ik bak > wij .", "Amir .". Het leek een leesteken. Nu staat er een liggend streepje: "0,2 is _ van 1". Dat geldt
+  voor heel Wiskunde en Taal (#155).
+
 ## 0.64.0 — Zinnen verbinden en een tekst ordenen en verbeteren
 - **Nieuw in Zinsontleding: Zinnen verbinden.** Welk voegwoord past in het gat (*en, maar, want, omdat, toen, als,
   terwijl, zodat, hoewel …*)? Er past er altijd maar één: ook de plaats van de pv telt (*want ik ben ziek*, maar

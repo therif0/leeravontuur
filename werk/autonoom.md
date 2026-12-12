@@ -5,8 +5,8 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** T10 · 0.64.0 Zinnen verbinden + Tekst ordenen en verbeteren · `t10-schrijven`, stap 4–5 (suite, aapjes,
-  tmux, code-review, PR, samenvoegen); dan een herstelversie 0.64.1 als er issues open staan, anders T11.
+- **Nu:** T10 · 0.64.0 (PR therif0/leeravontuur#156, wacht op de CI) en de herstelversie 0.64.1 (#155, branch
+  `herstel-0.64.1`, gestapeld op `t10-schrijven`); dan T11 · 0.65.0 Taal: check + act.
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
@@ -39,7 +39,7 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 (geen geluid) · vrij schrijven (niet na te kijken) · de 3 vragen van W9. Issues: #142, #143, #144, #145.
 
 ## Open issues voor een herstelversie
-- (geen; #150 zit in 0.61.1)
+- #155 zit in 0.64.1. #146 en #133 waren al opgelost in 0.60.1 en zijn nu gesloten.
 
 ## Versies (▶ = nu)
 - [x] T4 · 0.58.0 Spelling (3) (therif0/leeravontuur#140)
@@ -52,7 +52,8 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 - [x] T8 · 0.62.0 Begrijpend lezen (1): de leestekst (TB5) + 10 teksten 5de (therif0/leeravontuur#153)
 - [x] T9 · 0.63.0 Begrijpend lezen (2): 10 teksten 4de en 6de, tekstsoorten, literatuur (therif0/leeravontuur#154)
 - [ ] ▶ T10 · 0.64.0 Nakijkbaar schrijven: Zinnen verbinden (Zinsontleding), Tekst ordenen en verbeteren
-  (Begrijpend lezen)
+  (Begrijpend lezen) (therif0/leeravontuur#156)
+- [ ] ▶ 0.64.1 herstel: #155 (een gat … in de ASCII-modus)
 - [ ] T11 · 0.65.0 Taal: check + act
 - [ ] F1 · 0.66.0 Frans: basis (hoofdmenu, `kern/frans/`, accentbalk, "bijna", le/la-kleuren) + Woordenschat (1)
 - [ ] F2 · 0.67.0 Frans: Woordenschat (2) (getallen, woordveld, structuren) + Lidwoorden en naamwoorden
