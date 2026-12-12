@@ -10,7 +10,7 @@ Synoniemen en tegenstellingen worden gekozen, nooit getypt: er zijn bijna altijd
 zijn denkfouten (het omgekeerde, hetzelfde, een andere betekenis van het woord).
 """
 
-from ..kaartjes import Kaartjes, juiste
+from ..kaartjes import Kaartjes, juiste, normaal
 
 DENKFOUTEN_WB = {
     "wd_omgekeerd": "bij een synoniem het tegenovergestelde gekozen (blij = verdrietig)",
@@ -22,6 +22,8 @@ DENKFOUTEN_WB = {
 }
 DENKFOUTEN_WV = {
     "wv_letter_weg": "bij het plakken van een samenstelling een letter weggelaten (handoek)",
+    "wv_letter_erbij": "bij het plakken van een samenstelling een letter bijgevoegd (zwemmbad)",
+    "wv_los": "een samenstelling in twee woorden of met een streepje geschreven (zwem bad)",
     "wv_kern": "het eerste deel van een samenstelling als kern genomen (een fietsbel is een fiets)",
     "wv_spelling": "de spelling niet aangepast bij een afleiding (hoopeloos, zonig)",
     "wv_grondwoord": "grondwoord en voor- of achtervoegsel verward",
@@ -40,6 +42,8 @@ TEKST_WB = {
 }
 TEKST_WV = {
     "wv_letter_weg": "Bij het plakken valt geen letter weg: schrijf de twee woorden helemaal.",
+    "wv_letter_erbij": "Bij het plakken komt er geen letter bij: schrijf de twee woorden gewoon achter elkaar.",
+    "wv_los": "Een samenstelling is één woord: schrijf de delen aan elkaar, zonder spatie of streepje.",
     "wv_kern": "Het laatste deel van een samenstelling zegt wat het is.",
     "wv_spelling": "Bijna! Met een voor- of achtervoegsel erbij verandert de spelling soms (zoals bij het meervoud).",
     "wv_grondwoord": "Het grondwoord is een woord dat alleen kan staan. Een voor- of achtervoegsel kan dat niet.",
@@ -207,6 +211,19 @@ class WoordenMaken(Kaartjes):
         if s == "maak":
             return f"Maak een woord: {k['delen'][0]} + {k['delen'][1]} ="
         return "Welke schrijfwijze is juist?"
+
+    def diagnose_extra(self, k, getal):
+        """Bij plakken: een letter te veel of te weinig, of de delen los geschreven."""
+        if k["soort"] != "plak" or not getal:
+            return None
+        a, j = normaal(getal), normaal(juiste(k)[0])
+        if a.replace(" ", "").replace("-", "") == j and a != j:
+            return "wv_los"
+        if len(a) == len(j) + 1 and any(a[:i] + a[i + 1:] == j for i in range(len(a))):
+            return "wv_letter_erbij"
+        if len(a) + 1 == len(j) and any(j[:i] + j[i + 1:] == a for i in range(len(j))):
+            return "wv_letter_weg"
+        return None
 
     def uitleg_auto(self, k):
         s, j = k["soort"], juiste(k)[0]

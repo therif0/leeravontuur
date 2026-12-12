@@ -96,7 +96,8 @@ class Kaartjes(Onderwerp):
             goed = k["juist"]
             return Vraag(self.id, sleutel, self.tekst(k), goed, "", d, invoer="meerkeuze",
                          **{x: y for x, y in meerkeuze(opties(k), goed, rng).items() if x != "antwoord"})
-        return Vraag(self.id, sleutel, self.tekst(k), juiste(k)[0], "", d, invoer="tekst")
+        d["vorm"] = "kaartje"  # het gewone antwoordvak voor één woord (werkwijze.soort_hint: "Typ het woord …")
+        return Vraag(self.id, sleutel, self.tekst(k), juiste(k)[0], "", d, invoer="spelling")
 
     def k(self, v):
         return self.kaartje(v.data["id"])

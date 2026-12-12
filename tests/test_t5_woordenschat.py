@@ -157,6 +157,24 @@ class TestDenkfouten(unittest.TestCase):
         v = next(m.vraag(k, random.Random(0)) for k in m.alle() if k.get("delen") == ["hoop", "-loos"])
         self.assertEqual(m.diagnose(v, "hoopeloos")[0], "wv_spelling")
 
+    def test_plakken_herkent_een_letter_te_veel_te_weinig_of_los(self):
+        m = W.WOORDEN_MAKEN
+        v = next(m.vraag(k, random.Random(0)) for k in m.alle() if k.get("delen") == ["zwem", "bad"])
+        for fout, code in (("zwemmbad", "wv_letter_erbij"), ("zwebad", "wv_letter_weg"), ("zwem bad", "wv_los"),
+                           ("zwem-bad", "wv_los")):
+            self.assertEqual(m.diagnose(v, m.lees_vraag(v, fout))[0], code, fout)
+        self.assertIsNone(m.diagnose(v, "badzwem"))
+
+    def test_typen_krijgt_de_hint_voor_een_woord(self):
+        from leeravontuur.kern.werkwijze import HINTS, ONLEESBAAR, soort_hint
+        for o in ONDERWERPEN:
+            for k in o.alle():
+                v = o.vraag(k, random.Random(0))
+                if v.invoer != "meerkeuze":
+                    self.assertEqual(v.invoer, "spelling")
+                    self.assertEqual(HINTS[soort_hint(v)], "Typ het woord en druk Enter.")
+                    self.assertIn(soort_hint(v), ONLEESBAAR)
+
     def test_de_meldingen_zijn_kort_en_verklappen_niets(self):
         for o in ONDERWERPEN:
             for code, tekst in o.DENKFOUT_TEKST.items():
