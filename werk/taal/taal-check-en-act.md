@@ -42,8 +42,8 @@
   - *Tussen welke twee trefwoorden staat het woord?* (meerkeuze met 4 paren op alfabet; het woord heeft altijd een
     trefwoord vóór en na zich).
   - *Welk woord zoek je op?* (het trefwoord: *liep* → lopen, *katten* → kat, *huisjes* → huis, *mooiste* → mooi;
-    L4 meervoud en verkleinwoord, L5 + werkwoorden, L6 + trappen van vergelijking). Denkfouten `wb_vorm`
-    (de vorm uit de tekst opgezocht), `wb_meervoud`, `wb_verkleinwoord`, `wb_werkwoord`, `wb_trap`.
+    L4 meervoud en verkleinwoord, L5 + werkwoorden, L6 + trappen van vergelijking). Denkfouten `wb_meervoud`,
+    `wb_verkleinwoord`, `wb_werkwoord`, `wb_trap` (de vorm uit de zin gekozen), `wb_andere_vorm` (een andere vorm).
   - Een nieuwe lijst `inhoud/taal/woordenschat/woordenboek.json`: 23 groepen woorden met dezelfde eerste letters
     (alleen a–z, geen ij of y: sommige woordenboeken zetten ij bij de y) en 40 kaartjes "welk woord zoek je op?".
     Nagekeken door een reviewer-agent: 8 MUST (o.a. *koekje* en *kopje* zijn zelf een trefwoord, een voorbeeld op de

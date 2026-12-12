@@ -212,6 +212,10 @@ def diagnose(data, getypt):
             if ander != w["inf"]:
                 return "ws_ottt_inf", "Na zal, zult of zullen komt het hele werkwoord (zoals fietsen, gaan), zonder t."
             return "ws_ottt_zal", "Kijk naar het onderwerp: ik zal, jij zult, hij zal, wij zullen."
+        geschreven = _hulp_tijd(t[0]) if len(t) == 2 else \
+            {vorm_van(w, "tt", persoon): "ott", vorm_van(w, "vt", persoon): "ovt"}.get(t[0]) if len(t) == 1 else None
+        if geschreven:
+            return "ws_toekomend", f"Dat is de {geschreven}. De ottt is zal, zult of zullen + het hele werkwoord."
         return "ws_toekomend", "De ottt is zal, zult of zullen + het hele werkwoord: iets gebeurt later."
     if zal:
         return "ws_niet_toekomend", f"Dat is de toekomende tijd (zal …). Gevraagd is de {tijd}: {KORT[tijd]}."
@@ -241,6 +245,8 @@ def diagnose(data, getypt):
 
 
 def _hulp_uitleg(w):
+    if w.get("hulp_beide"):
+        return f"‘{w['inf']}’ kan hebben en zijn krijgen: allebei is juist (heeft {w['vd']}, is {w['vd']})."
     if w["hulp"] == "zijn":
         return (f"‘{w['inf']}’ krijgt zijn (is, was): het onderwerp verandert van plaats of toestand (is gevallen, "
                 "is gekomen, is geworden).")

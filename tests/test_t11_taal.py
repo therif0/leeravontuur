@@ -138,11 +138,14 @@ class TestWoordenboek(unittest.TestCase):
         self.assertEqual(WB.diagnose(v, "gelopen")[0], "wb_andere_vorm")
 
     def test_herhaling_en_vreemde_data(self):
-        v = WB.maak_met(p("5"), random.Random(1), {"onderwerp": "wb/tussen"})
-        w = WB.maak_met(p("5"), random.Random(9), WB.herhaal_data(v))
-        self.assertEqual(w.sleutel, v.sleutel)   # dezelfde vraag komt terug
-        self.assertEqual(WB.onderwerp_van_sleutel(v.sleutel), "wb/tussen")
-        for vreemd in ({"onderwerp": "wb/orden", "woorden": ["x", 3]}, {"onderwerp": "wb/tussen", "doel": "zz"},
+        """Een herhaling: dezelfde soort en moeilijkheid (gelijk), maar andere woorden (het kind zag het antwoord)."""
+        for soort in ("wb/orden", "wb/tussen"):
+            v = WB.maak_met(p("5"), random.Random(1), {"onderwerp": soort})
+            self.assertEqual(WB.onderwerp_van_sleutel(v.sleutel), soort)
+            w = WB.maak_herhaling(WB.herhaal_data(v), "5", vermijd={v.sleutel})
+            self.assertEqual((w.data["soort"], w.data["gelijk"]), (v.data["soort"], v.data["gelijk"]))
+            self.assertNotEqual(w.sleutel, v.sleutel)
+        for vreemd in ({"onderwerp": "wb/orden", "gelijk": "x"}, {"onderwerp": "wb/tussen", "gelijk": 9},
                        {"onderwerp": "wb/bestaat-niet"}, {"onderwerp": 7}):
             v = WB.maak_herhaling(vreemd, "4")
             self.assertTrue(v.tekst)
@@ -188,7 +191,10 @@ class TestToekomendeTijd(unittest.TestCase):
         self.assertFalse(A.nakijken_zet(self.d(persoon="mv", o="we"), "zal fietsen"))
         self.assertEqual(A.diagnose(self.d(), "zal fietst")[0], "ws_ottt_inf")
         self.assertEqual(A.diagnose(self.d(persoon="mv", o="we"), "zal fietsen")[0], "ws_ottt_zal")
-        self.assertEqual(A.diagnose(self.d(), "heeft gefietst")[0], "ws_toekomend")
+        self.assertEqual(A.diagnose(self.d(), "heeft gefietst"), ("ws_toekomend", "Dat is de vtt. De ottt is zal, "
+                                                                 "zult of zullen + het hele werkwoord."))
+        self.assertIn("Dat is de ovt.", A.diagnose(self.d(), "fietste")[1])
+        self.assertIn("Dat is de ott.", A.diagnose(self.d(), "fietst")[1])
         self.assertEqual(A.diagnose(self.d(tijd="vtt"), "zal fietsen")[0], "ws_niet_toekomend")
         self.assertEqual(A.uitleg(self.d()), ["In de ottt (onvoltooid tegenwoordige toekomende tijd): "
                                               "Noor zal in het park fietsen."])

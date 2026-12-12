@@ -3,6 +3,7 @@ Zonder curses. Drie soorten vragen:
 - orden:     4 woorden in de volgorde van het alfabet zetten (de ordenlijst in een kolom). `gelijk` = hoeveel eerste
              letters de woorden delen: 0 (een andere eerste letter, L3), 1 (L3), 2 (L4), 3 of meer (L5–L6, met een
              woord dat het begin is van een ander: bal, balk);
+             een herhaling houdt `gelijk` en kiest andere woorden;
 - tussen:    tussen welke twee trefwoorden staat het woord in het woordenboek? (een meerkeuze met 4 paren, op
              alfabet; het woord heeft altijd een trefwoord voor en na zich);
 - trefwoord: welk woord zoek je op voor ‘liep’, ‘katten’, ‘huisje’, ‘mooiste’? (kaartjes uit de lijst).
@@ -54,11 +55,6 @@ def _woorden(tekst):
     return [w for w in (tekst or "").replace(",", " ").replace(TEKEN, " ").lower().split()]
 
 
-def _geldig(woorden, aantal):
-    return (isinstance(woorden, list) and len(woorden) == aantal and len(set(woorden)) == aantal and
-            all(isinstance(w, str) and w.isascii() and w.isalpha() and w.islower() for w in woorden))
-
-
 DENKFOUTEN = {
     "wb_eerste_letter": "de eerste letter niet gevolgd bij alfabetisch ordenen",
     "wb_volgende_letter": "bij gelijke eerste letters niet naar de volgende letter gekeken",
@@ -93,7 +89,7 @@ class Woordenboek(Kaartjes):
     prefix = "wb"
     denkfouten = DENKFOUTEN
     DENKFOUT_TEKST = TEKST
-    vast = ("woorden", "doel")
+    vast = ("gelijk",)   # een herhaling: dezelfde moeilijkheid, andere woorden (de juiste volgorde zag het kind al)
     TIPS = {
         "orden": ["Zeg het alfabet op: a b c d e f g h i j k l m n o p q r s t u v w x y z.",
                   "Zijn de eerste letters gelijk? Kijk dan naar de tweede letter, dan de derde …"],
@@ -151,10 +147,13 @@ class Woordenboek(Kaartjes):
         soort = groep.partition("/")[2]
         if soort not in p["soorten"] and not (groep.startswith("wb/") and self.kaartje(soort)):
             soort = rng.choice(list(p["soorten"]))
+        gelijk = data.get("gelijk")
+        if not (isinstance(gelijk, int) and 0 <= gelijk <= 4):
+            gelijk = rng.choice(p["gelijk"])
         if soort == "orden":
-            return self.orden(p, rng, data.get("woorden"))
+            return self.orden(p, rng, gelijk)
         if soort == "tussen":
-            return self.tussen(p, rng, data.get("woorden"), data.get("doel"))
+            return self.tussen(p, rng, gelijk)
         if soort == "trefwoord":
             data = {}
         return super().maak_met(p, rng, data)
@@ -169,26 +168,23 @@ class Woordenboek(Kaartjes):
                   [g for g in gs if len(g["woorden"]) >= aantal]
         return rng.sample(rng.choice(passend)["woorden"], aantal)
 
-    def orden(self, p, rng, woorden=None):
-        if not _geldig(woorden, 4):
-            woorden = self._woorden_van(p, rng, rng.choice(p["gelijk"]), 4)
-        juist = sorted(woorden)
+    def orden(self, p, rng, gelijk):
+        juist = sorted(self._woorden_van(p, rng, gelijk, 4))
         items = list(juist)
         while items == juist:
             rng.shuffle(items)
-        d = {"onderwerp": "wb/orden", "soort": "orden", "woorden": juist}
+        d = {"onderwerp": "wb/orden", "soort": "orden", "woorden": juist, "gelijk": gelijk}
         tekst = "Zet de woorden in de volgorde van het alfabet, zoals in het woordenboek."
         return Vraag(self.id, f"{self.id}:wb/orden:{'/'.join(juist)}", tekst, orden_tekst(juist, TEKEN), "", d,
                      invoer="orden", model=Ordenlijst(items, TEKEN, kolom=True, toon_juist=True))
 
-    def tussen(self, p, rng, woorden=None, doel=None):
-        if not (_geldig(woorden, 6) and doel in woorden[1:5] and woorden == sorted(woorden)):
-            woorden = sorted(self._woorden_van(p, rng, rng.choice(p["gelijk"]), 6))
-            doel = woorden[rng.randrange(1, 5)]
+    def tussen(self, p, rng, gelijk):
+        woorden = sorted(self._woorden_van(p, rng, gelijk, 6))
+        doel = woorden[rng.randrange(1, 5)]   # altijd een trefwoord vóór en na het woord
         trefwoorden = [w for w in woorden if w != doel]
         bladzijden = [f"{a} – {b}" for a, b in zip(trefwoorden, trefwoorden[1:])]
         i = woorden.index(doel)
-        d = {"onderwerp": "wb/tussen", "soort": "tussen", "woorden": woorden, "doel": doel}
+        d = {"onderwerp": "wb/tussen", "soort": "tussen", "woorden": woorden, "doel": doel, "gelijk": gelijk}
         tekst = f"In het woordenboek: tussen welke twee trefwoorden staat ‘{doel}’?"
         return Vraag(self.id, f"{self.id}:wb/tussen:{doel}:{'/'.join(woorden)}", tekst, bladzijden[i - 1], "", d,
                      invoer="meerkeuze", **{k: v for k, v in meerkeuze(bladzijden, bladzijden[i - 1]).items()
