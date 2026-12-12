@@ -98,6 +98,10 @@ class Onderwerp:
     def uitleg(self, v):
         return [f"Het juiste antwoord is {met_punt(v.verwacht)}"]
 
+    def reeks_klaar(self, vragen):
+        """Na een reeks (ook een gestopte): opruimen wat alleen tijdens de reeks gold, vóór het resultaat en Fouten
+        opnieuw (Begrijpend lezen: 'Waar staat het?' volgt niet meer)."""
+
     def tip(self, v):
         uitleg = self.uitleg(v)
         return uitleg[0] if len(uitleg) > 1 else "Denk rustig na en reken stap voor stap."

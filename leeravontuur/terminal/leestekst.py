@@ -63,6 +63,7 @@ class LeestekstInvoer(MeerkeuzeInvoer):
     leestekst = True
     geen_tweede_kans = True
     kies_zin = False
+    vraag_is_zin = True  # in het resultaat de vraag zoals ze is (geen " ?" erachter)
 
     def __init__(self, v, o):
         super().__init__(v, o)
@@ -122,6 +123,7 @@ class WaarInvoer(LeestekstInvoer):
     def __init__(self, v, o):
         super().__init__(v, o)
         self.zin = 0
+        self.zichtbaar = set()  # de zinnen die nu in beeld staan (het scherm vult dit in)
         self.aantal = sum(len(z) for _, z in self.m.alineas)
         self.naar = 0
 
@@ -147,7 +149,11 @@ class WaarInvoer(LeestekstInvoer):
                 return self.klaar()
             return None
         if k in (curses.KEY_UP, curses.KEY_DOWN):
-            self.zin = max(0, min(self.aantal - 1, self.zin + (1 if k == curses.KEY_DOWN else -1)))
+            omlaag = k == curses.KEY_DOWN
+            if self.zichtbaar and self.zin not in self.zichtbaar:  # gescrold: verder vanaf wat in beeld staat
+                self.zin = min(self.zichtbaar) if omlaag else max(self.zichtbaar)
+            else:
+                self.zin = max(0, min(self.aantal - 1, self.zin + (1 if omlaag else -1)))
             self.naar = self.zin
         elif k in ENTER:
             return self.klaar()
@@ -182,7 +188,8 @@ class LeestekstScherm:
         obj.plaats(b.x, b.w)
         self.teken_reeks(ind, ses, nr, resultaten, vrij, goed)
         # het vak Vraag (onderaan) en het vak Tip of de uitleg: eerst meten, de tekst krijgt de rest
-        vraag = regels(v.tekst, links.w - 8)[:3]
+        from .vraag_object import vraag_regels  # hier pas: vraag_object kent dit scherm via werkwijze
+        vraag = vraag_regels(v.tekst, links.w - 8)
         keuzes = obj.regels(None if bezig else goed)
         melding = getattr(self, "kans_melding", "") or obj.melding
         mel = regels(melding, b.w)[:I.MELDING_ONDER_MAX] if bezig and melding else []
@@ -266,6 +273,7 @@ class LeestekstScherm:
         self.spiek_top = top
         self.spiek_zicht = (top, plaats) if len(lijnen) > plaats else None
         vak.teken(s, r.y, r.x, r.h, r.w, obj.m.titel)
+        obj.zichtbaar = {n for stukken, _ in lijnen[top:top + plaats] for _, n in stukken if n is not None}
         for i, (stukken, _) in enumerate(lijnen[top:top + plaats]):
             y, x = r.y + 1 + i, b.x
             kant = None

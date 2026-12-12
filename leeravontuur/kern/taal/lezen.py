@@ -178,6 +178,10 @@ class TekstenLezen(Onderwerp):
     def teksten_voor(self, p):
         return [t for t in teksten() if int(t["leerjaar"]) in p["leerjaren"]]
 
+    def reeks_klaar(self, vragen):
+        for v in vragen:  # in het resultaat en bij Fouten opnieuw volgt 'Waar staat het?' niet meer
+            v.data.pop("waar_volgt", None)
+
     def reeks_vragen(self, leerjaar, vermijd=(), rng=None):
         """Alle vragen van één tekst, in volgorde (met 'waar staat het?' na een vraag met waar). Eerst een tekst die
         het kind nog niet (of lang niet meer) las."""

@@ -321,6 +321,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                     ses.bonus(P.BONUS_PERFECT, f"reeks van {len(vragen)} zonder fout")
             finally:
                 self.verdiend = ses.punten  # ook bij stoppen: de punten van wat al gedaan is
+                for o in {id(o): o for o, _ in vragen}.values():
+                    o.reeks_klaar([v for oo, v in vragen if oo is o])
         return resultaten, False
 
     def nieuwe_vragen(self, o, jaar, aantal=REEKS):

@@ -254,6 +254,40 @@ class TestScherm(Basis):
                     self.assertTrue(self.ergens(scherm, f"Je score: {n - len(t['vragen'])} / {n}"),
                                     "elke vraag beantwoord: de vragen fout, waar staat het juist")
 
+    def test_na_de_reeks_de_echte_uitleg_en_de_zin(self):
+        """Na de reeks volgt 'Waar staat het?' niet meer: het resultaat geeft de echte uitleg (geen 'volgende vraag'),
+        en bij Fouten opnieuw licht de zin met het antwoord op."""
+        t = LZ.tekst("l5_bever")
+        v = O.vraag(t, t["vragen"][0], random.Random(0))
+        w = O.vraag(t, t["vragen"][0], random.Random(0), waar=True)
+        fout = LETTERS[(v.model.juist + 1) % 4]
+        scherm, _ = self.speel_tekst("l5_bever", [fout, OK, *[curses.KEY_DOWN] * w.antwoord, OK])   # dan stoppen
+        resultaat = next(b for b in scherm.beelden if "Je score" in b)
+        self.assertNotIn("volgende vraag", resultaat)
+        self.assertIn(O.uitleg(v)[0][:30], resultaat)
+        self.assertTrue(LT.LeestekstInvoer(v, O).toon_bron())   # zo stelt Fouten opnieuw de vraag opnieuw
+
+    def test_in_het_resultaat_geen_vraagteken_achter_de_vraag(self):
+        from leeravontuur.terminal.werkwijze import vraagtekst
+        _, w = self.eerste("l5_tent")
+        self.assertTrue(vraagtekst(w).endswith("?)"), vraagtekst(w))
+
+    def test_de_cursor_volgt_het_scrollen(self):
+        """Eerst scrollen (PgDn), dan ↓: de cursor begint bij de eerste zin die in beeld staat; de tekst springt niet
+        terug naar boven."""
+        _, w = self.eerste("l5_sleutel")
+        obj = LT.WaarInvoer(w, O)
+        obj.zichtbaar = {7, 8, 9}
+        obj.toets(curses.KEY_DOWN)
+        self.assertEqual(obj.zin, 7)
+        obj.zichtbaar, obj.zin = {7, 8, 9}, 0
+        obj.toets(curses.KEY_UP)
+        self.assertEqual(obj.zin, 9)
+        scherm, _ = self.speel_tekst("l5_sleutel", [LETTERS[0], OK, curses.KEY_NPAGE, curses.KEY_NPAGE,
+                                                     curses.KEY_DOWN])
+        na = [b for b in scherm.beelden if "Waar staat het antwoord" in b and "│▸" in b]
+        self.assertTrue(na and "▲" in na[-1], "de cursor staat in beeld en de tekst is nog gescrold")
+
     @mock.patch.dict(os.environ, {"LEERAVONTUUR_DEBUG": "1"})   # een echte fout faalt de test (geen "Oei")
     def test_herhalen_toont_de_hele_tekst(self):
         """Een foute vraag van gisteren komt terug bij Herhalen, met de hele tekst (ook de stap Waar staat het?)."""
