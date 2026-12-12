@@ -5,8 +5,8 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** T8 · 0.62.0 Begrijpend lezen (1) · `t8-lezen`, stap 4–5 (code-review, PR, samenvoegen); dan T9 · 0.63.0
-  Begrijpend lezen (1) (begin met `werk/taal/begrijpend-lezen.md` "Gekozen").
+- **Nu:** T9 · 0.63.0 Begrijpend lezen (2) · `t9-lezen`, stap 4–5 (aapjes, tmux, code-review, PR, samenvoegen);
+  dan T10 · 0.64.0 (begin met `werk/taal/zinnen-en-teksten-schrijven.md` "Gekozen").
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
@@ -49,8 +49,8 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 - [x] 0.60.1 herstel: #146 (Leerstof van Spelling), #133 (aanzicht) (therif0/leeravontuur#149)
 - [x] T7 · 0.61.0 Zinsontleding+: Soorten zinnen, Zin bouwen, Gemengd (therif0/leeravontuur#151)
 - [x] 0.61.1 herstel: #150 (zinnenmachine) (therif0/leeravontuur#152)
-- [ ] ▶ T8 · 0.62.0 Begrijpend lezen (1): de leestekst (TB5) + 10 teksten 5de
-- [ ] T9 · 0.63.0 Begrijpend lezen (2): 10 teksten 4de en 6de, tekstsoorten, literatuur
+- [x] T8 · 0.62.0 Begrijpend lezen (1): de leestekst (TB5) + 10 teksten 5de (therif0/leeravontuur#153)
+- [ ] ▶ T9 · 0.63.0 Begrijpend lezen (2): 10 teksten 4de en 6de, tekstsoorten, literatuur
 - [ ] T10 · 0.64.0 Nakijkbaar schrijven: Zinnen verbinden (Zinsontleding), Tekst ordenen en verbeteren
   (Begrijpend lezen)
 - [ ] T11 · 0.65.0 Taal: check + act
@@ -82,3 +82,7 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
   (wel in Herhalen, met de hele tekst); het 4de en 6de krijgen de teksten van het 5de tot T9; tip 2 noemt de alinea
   (alleen gewone tekst telt) of de tabel/het lijstje. De lange aapjestest vond een te lange vraag bij Synoniemen (T5):
   meteen hersteld, en een test kijkt nu elk kaartje na.
+- T9: Tekstsoorten is een eigen onderwerp met korte stukjes (niet dezelfde teksten: een inhoudstafel of een kaart is
+  geen tekst voor 6 vragen); literatuurvragen bij de verhalen (tot 8 vragen); de review vond geen fout antwoord, wel
+  een spellingfout (plasticsoep) en feiten: het gsm-verbod geldt sinds 2025 in elke lagere school in Vlaanderen, dus
+  de tekst van het 6de gaat over een gsm op zeeklassen; data kloppen met 2027.

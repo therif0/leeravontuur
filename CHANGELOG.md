@@ -2,6 +2,27 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.63.0 — Begrijpend lezen: teksten voor het 4de en 6de, verhalen en tekstsoorten
+- **Teksten lezen** heeft nu **10 eigen teksten per leerjaar**. Het **4de** leest kortere teksten (de ooievaar, de
+  bib met openingsuren, de maan, een papieren vliegtuigje, een vetbol, een affiche, een brief om een hamster, twee
+  verhalen en een gedicht). Het **6de** leest langere (plastic in de zee, Belgen in de ruimte, de praline, een lekke
+  band plakken, spelregels, een gsm mee op zeeklassen, een blog van een pretpark, een brief om een bos te redden, een
+  verhaal met een ik-verteller en een verhaal met een oude brief van Expo 58).
+- **Verhalen en gedichten:** nieuwe vragen over het hoofdpersonage, waar en wanneer het speelt, het thema (waar gaat
+  het eigenlijk over?), wie het vertelt (een ik-verteller of iemand erbuiten) en rijm. Ook de drie verhalen van het
+  5de kregen er zulke vragen bij.
+- **Tussentitels (6de):** onder welke tussentitel zoek je iets? Tip 2 zegt nu onder welke tussentitel het antwoord
+  staat; bij een gedicht in welke strofe.
+- **Twee schrijvers (6de):** waarin zijn ze het eens, wie zou dit zeggen? En een blog die het pretpark gratis kreeg:
+  kan je die vertrouwen?
+- **Nieuw onderwerp: Tekstsoorten.** Een kort stukje (een recept, een uitnodiging, een affiche, een inhoudstafel, een
+  register, een kaart met een legende, een dienstregeling, een e-mail, een dagboek, een krantenartikel, een
+  woordenboek, een interview, reclame …) en de vraag: wat voor tekst is dit, waaraan zie je dat, waarvoor dient hij,
+  en wat lees je eruit (op welke bladzijde, wat betekent dit teken)? 21 stukjes, 61 vragen; ook in Gemengd.
+- De leerstof kreeg er twee stukken bij: *Verhalen en gedichten* en *Soorten teksten*.
+- Alle nieuwe teksten en vragen zijn nagekeken door een tweede, onafhankelijke lezer (wat die vond, is verbeterd; zie
+  de pull request).
+
 ## 0.62.0 — Begrijpend lezen: teksten lezen
 - **Taal › Begrijpend lezen** is er (het laatste domein van Taal dat nog grijs stond). Het eerste onderwerp:
   **Teksten lezen.** Bovenaan staat een tekst in een vak (PgUp en PgDn, het wieltje of een klik om te scrollen),

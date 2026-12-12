@@ -179,7 +179,10 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   soorten taal, taalfamilie) en Gemengd. Sinds 0.61 in **Zinsontleding** ook Soorten zinnen (mededelend, vragend,
   uitroepend, gebiedend; enkelvoudig of samengesteld; niet of geen; een bevel maken), Zin bouwen (de stukken van een
   zin in volgorde zetten, één per rij, en de verplaatsproef) en Gemengd. Sinds 0.62 **Begrijpend lezen: Teksten lezen**
-  (10 teksten voor het 5de in de 4 leesdoelen, 6 vragen per tekst en *Waar staat het?*: de zin aanduiden).
+  (10 teksten voor het 5de in de 4 leesdoelen, 6 vragen per tekst en *Waar staat het?*: de zin aanduiden). Sinds 0.63
+  eigen teksten voor het 4de en het 6de (tussentitels, twee schrijvers), vragen over verhalen en gedichten
+  (personage, plaats en tijd, thema, verteller, rijm) en **Tekstsoorten** (21 korte stukjes: wat voor tekst, waarvoor,
+  inhoudstafel, register, legende).
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er
