@@ -274,7 +274,7 @@ TEKST_TM = {
     "tg_formeel_informeel": "Wie leest of hoort het? Ken je die persoon goed, of moet je beleefd zijn?",
     "tg_zender_ontvanger": "De zender geeft de boodschap, de ontvanger krijgt ze.",
     "tg_taalsoort": "Kijk naar de woorden: wie zegt zoiets, en waar?",
-    "tg_onvriendelijk": "Hoe zou de ander zich voelen als je dat zo zegt?",
+    "tg_onvriendelijk": "Hoe zou de ander zich voelen als je dat zo doet of zegt?",
 }
 
 
