@@ -175,7 +175,8 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   kiezen), **Trema, apostrof, koppelteken** (met het accent en de afkortingen; een trema of accent kies je altijd) en
   **Leenwoorden** (cadeau, chauffeur, logisch). Sinds 0.59 **Woordenschat:** Synoniemen en tegenstellingen (in een
   zin, de trappen van vergelijking, het overkoepelende woord) en Woorden maken (samenstellingen, afleidingen,
-  tussenletters).
+  tussenletters); sinds 0.60 ook Uitdrukkingen en spreekwoorden, Taal en mensen (formeel en informeel, communicatie,
+  soorten taal, taalfamilie) en Gemengd.
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er

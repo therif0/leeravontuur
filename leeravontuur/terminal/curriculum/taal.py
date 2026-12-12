@@ -67,6 +67,11 @@ TAAL = Vak("taal", "Taal", (
         oefenaar("woordenschat.synoniemen", "Synoniemen en tegenstellingen", WD.SYNONIEMEN, WOORDENSCHAT,
                  "Synoniemen en tegenstellingen"),
         oefenaar("woordenschat.woorden_maken", "Woorden maken", WD.WOORDEN_MAKEN, WOORDENSCHAT, "Woorden maken"),
-    ), "synoniemen, tegenstellingen, woorden maken"),
+        oefenaar("woordenschat.uitdrukkingen", "Uitdrukkingen en spreekwoorden", WD.UITDRUKKINGEN, WOORDENSCHAT,
+                 "Uitdrukkingen en spreekwoorden"),
+        oefenaar("woordenschat.taal_en_mensen", "Taal en mensen", WD.TAAL_EN_MENSEN, WOORDENSCHAT, "Taal en mensen"),
+        Onderwerp("taal.woordenschat.gemengd", "Gemengd", {"reeks": M.gemengd("taal.woordenschat")}, None, (),
+                  "alles van Woordenschat door elkaar"),
+    ), "synoniemen, woorden maken, uitdrukkingen …"),
     Domein("taal.lezen", "Begrijpend lezen", (), "een tekst lezen en vragen beantwoorden"),
 ), "zinsontleding, woordsoorten, spelling …")

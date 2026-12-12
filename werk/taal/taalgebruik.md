@@ -1,6 +1,6 @@
 # Taalgebruik: formeel en informeel, dialect, communicatie, taalfamilie
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** in aanbouw (T6, 0.60.0). Uit het leerplan Op.stap.
 **Vak › domein:** Taal (nieuw; misschien bij Woordenschat) · **Leerjaren:** L1–L6 · **Op.stap:** Taalsysteem en
 taalgebruik › Taalgebruik en taalwetenschap; Woordenschat (formeel en informeel) · **Minimumdoelen:** 4-1.4.12–1.4.17
 (dialect en Standaardnederlands, communicatiemodel, registers, non-verbale communicatie, jongerentaal en vaktaal,
@@ -42,8 +42,19 @@ jongerentaal en vaktaal (L4), tussentaal, taalfamilie, informatiebronnen door de
 |---|---|---|
 | `tg_beleefd_lang` | denkt dat een lange zin altijd formeel is | "Kijk naar u/jij en de begroeting." |
 
-## Gekozen
-- (nog niets)
+## Gekozen (Claude, zelfstandig, 12/12/2026; de vader kijkt na)
+- Een onderwerp **Taal en mensen** in Woordenschat (`taal.woordenschat.taal_en_mensen`; de aanbeveling van vraag 1),
+  altijd kiezen.
+- Soorten en leerlijn: L3 *formeel* (formeel of informeel, wat zeg je tegen wie), *communicatie* (zender, ontvanger,
+  boodschap, kanaal), *taalsoort* (Standaardnederlands en dialect); L4 + *beleefd* (vraag het beleefd) en
+  *lichaamstaal*, en in *taalsoort* jongerentaal en vaktaal; L5 + *taalfamilie* (Germaans en Romaans, schriften, van
+  vertellen tot smartphone), in *communicatie* doel en medium, in *taalsoort* tussentaal herkennen; L6 formeel gepast
+  gebruiken, taal verandert.
+- Vraag 2 (tussentaal): alleen herkennen. Een zin in tussentaal of dialect is nooit het juiste antwoord op "hoe zeg je
+  het"; een test bewaakt dat. De voorbeelden (*Ge moet da ni doen*, *Kunde gij mij efkes helpen?*) staan in de PR voor
+  de vader.
+- De lijst (`inhoud/taal/woordenschat/taal_en_mensen.json`): 81 kaartjes, nagekeken door een reviewer-agent.
+- L1–L2 vallen buiten het plan (#142).
 
 ## Open vragen
 1. **Plaats:** een eigen domein (Taal heeft er nu 6) of een onderwerp in Woordenschat? **Aanbeveling:** onderwerp in
