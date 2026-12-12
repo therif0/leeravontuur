@@ -273,7 +273,7 @@ class LeestekstScherm:
         self.spiek_top = top
         self.spiek_zicht = (top, plaats) if len(lijnen) > plaats else None
         vak.teken(s, r.y, r.x, r.h, r.w, obj.m.titel)
-        obj.zichtbaar = {n for stukken, _ in lijnen[top:top + plaats] for _, n in stukken if n is not None}
+        obj.zichtbaar = {n for n, i in eerste.items() if top <= i < top + plaats}  # de zinnen die in beeld beginnen
         for i, (stukken, _) in enumerate(lijnen[top:top + plaats]):
             y, x = r.y + 1 + i, b.x
             kant = None

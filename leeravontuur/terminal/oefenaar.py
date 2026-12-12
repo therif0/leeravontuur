@@ -302,9 +302,11 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         resultaten = []
         self.totaal = len(vragen)
         self.verdiend = 0
+        gesteld = []  # de vragen die echt gesteld werden (Maten maakt ze pas als ze aan de beurt zijn)
         with self.app.sessie(modus, vaardigheid or vragen[0][0].id, jaar, punten=self.hulp.punten) as ses:
             try:
                 for nr, (o, v) in enumerate(vragen):
+                    gesteld.append((o, v))
                     uit = self.stel_vraag(kr, o, v, soorten[nr] if soorten else soort, ses, nr, resultaten)
                     if uit is None:
                         return resultaten, True
@@ -321,8 +323,9 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                     ses.bonus(P.BONUS_PERFECT, f"reeks van {len(vragen)} zonder fout")
             finally:
                 self.verdiend = ses.punten  # ook bij stoppen: de punten van wat al gedaan is
-                for o in {id(o): o for o, _ in vragen}.values():
-                    o.reeks_klaar([v for oo, v in vragen if oo is o])
+                for o in {id(o): o for o, _ in gesteld}.values():  # niet elk onderwerp erft van Onderwerp (Maten)
+                    if klaar := getattr(o, "reeks_klaar", None):
+                        klaar([v for oo, v in gesteld if oo is o])
         return resultaten, False
 
     def nieuwe_vragen(self, o, jaar, aantal=REEKS):
