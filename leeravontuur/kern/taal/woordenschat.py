@@ -354,7 +354,7 @@ class UitdrukkingenSpreekwoorden(Kaartjes):
         if s == "vergelijking":
             return [f"{_zin(k['begin'] + ' ' + j)} Dat is een vaste vergelijking."]
         if s == "kies":
-            return [_zin(k["situatie"].replace("…", j))]
+            return [_zin(k["situatie"].replace("…", j)), f"{_q(j)}: {k['betekent']}."]
         if s == "spreekwoord":
             return [f"{_q(k['spreekwoord'])}: {j}."]
         if s == "aanvullen":

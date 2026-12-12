@@ -21,7 +21,7 @@ except ImportError:
 ONDERWERPEN = (W.UITDRUKKINGEN, W.TAAL_EN_MENSEN)
 JAREN = ("3", "4", "5", "6", "m1")
 VELDEN = {"betekenis": ("zin", "deel", "uitdrukking"), "letterlijk": ("zin", "uitleg"), "vergelijking": ("begin",),
-          "kies": ("situatie",), "spreekwoord": ("spreekwoord",), "aanvullen": ("begin",),
+          "kies": ("situatie", "betekent"), "spreekwoord": ("spreekwoord",), "aanvullen": ("begin",),
           "formeel": ("vraag", "uitleg"), "beleefd": ("vraag", "uitleg"), "communicatie": ("vraag", "uitleg"),
           "taalsoort": ("vraag", "uitleg"), "lichaamstaal": ("vraag", "uitleg"), "taalfamilie": ("vraag", "uitleg")}
 
@@ -105,6 +105,11 @@ class TestVragen(unittest.TestCase):
         v = o.vraag(k, random.Random(0))
         lt = next(f for f, c in k["fout"].items() if c == "fg_letterlijk")
         self.assertEqual(o.diagnose(v, lt)[0], "fg_letterlijk")
+
+    def test_kies_geeft_ook_de_betekenis(self):
+        o = W.UITDRUKKINGEN
+        k = next(k for k in o.alle() if k["soort"] == "kies" and k["juist"] == "klapt uit de school")
+        self.assertEqual(o.uitleg(o.vraag(k, random.Random(0)))[1], "‘klapt uit de school’: een geheim verklappen.")
 
     def test_aanvullen_geeft_ook_de_betekenis(self):
         o = W.UITDRUKKINGEN
