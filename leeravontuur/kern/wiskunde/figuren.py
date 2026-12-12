@@ -324,9 +324,8 @@ class Figuren(Onderwerp):
             return [f"Een {d['figuur']} heeft {r} ribben, {z} zijvlakken en {h} hoekpunten."]
         if s == "aanzicht":
             kolommen = list(zip(*d["getallen"]))
-            return ["Van voren zie je in elke kolom alleen de hoogste toren: het grootste getal van die kolom.",
-                    "  " + " · ".join(f"kolom {i + 1}: {' en '.join(str(g) for g in k)} → {max(k)}"
-                                      for i, k in enumerate(kolommen))]
+            hoogste = [str(max(k)) for k in kolommen]     # één regel: past ook onder een grondplan van 3 rijen (#133)
+            return ["Van voren zie je per kolom de hoogste toren: " + ", ".join(hoogste[:-1]) + " en " + hoogste[-1] + "."]
         if s == "aanzicht_rechts":
             return ["Van rechts zie je per rij de hoogste toren: " +
                     ", ".join(f"{k} {max(rij)}" for k, rij in zip(v.model.koppen, d["getallen"])) + "."]
