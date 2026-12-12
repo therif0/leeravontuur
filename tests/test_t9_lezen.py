@@ -96,6 +96,11 @@ class TestBlokken(unittest.TestCase):
         t = LZ.tekst("l5_sportdag")   # een tabel met uren blijft een tabel
         self.assertTrue(any("de tabel" in O.tips(O.vraag(t, x, random.Random(0)))[1] for x in t["vragen"]))
 
+    def test_regels_onder_elkaar_zijn_geen_tabel(self):
+        t = LZ.tekst("ts_email", LZ.PAD_SOORTEN)   # de kop van een e-mail: geen tabel en geen lijstje
+        q = next(x for x in t["vragen"] if x["id"] == "aan")
+        self.assertIn("de regels onder elkaar", TS.tips(TS.vraag(t, q, random.Random(0)))[1])
+
     def test_een_tussentitel_staat_direct_boven_zijn_alinea(self):
         t = LZ.tekst("l6_plastic")
         m = LZ.model_van(t)
@@ -220,6 +225,21 @@ class TestScherm(Basis):
                     if h == 40:   # groot genoeg: het hele stukje in beeld (op 80 × 24 scrolt een lang stukje)
                         for r in regels_van(t):
                             self.assertTrue(self.ergens(scherm, r.strip()[:20]), (t["id"], r))
+
+    def test_tip_2_toont_de_tussentitel_die_ze_noemt(self):
+        """Tip 2 noemt de tussentitel; de tekst scrolt zo dat die titel in beeld staat (80 × 24)."""
+        t = LZ.tekst("l6_plastic")
+        q = next(x for x in t["vragen"] if x["id"] == "kwal")
+
+        def reeks(self, leerjaar, vermijd=(), rng=None):
+            return [self.vraag(t, q, random.Random(0), leerjaar="6")]
+        with mock.patch.object(type(O), "reeks_vragen", reeks):
+            scherm, _ = self.speel([*naar(O.id, "Enter", niveau=OK), curses.KEY_F1, curses.KEY_F1, ESC, ESC, ESC])
+        beeld = next(b for b in scherm.beelden if "Tip 2 van 2" in b)
+        self.assertIn("onder de tussentitel ‘Gevaar voor dieren’", beeld.replace("\n", " ").replace("│", " ") or beeld)
+        tekstvak = beeld.split("Vraag 1")[0]
+        self.assertIn("Gevaar voor dieren", tekstvak)
+        self.assertIn("Zeeschildpadden", tekstvak)
 
     def test_tekstsoorten_in_gemengd_en_teksten_niet(self):
         from leeravontuur.terminal import curriculum as C

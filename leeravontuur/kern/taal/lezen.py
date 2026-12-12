@@ -378,14 +378,16 @@ class TekstenLezen(Onderwerp):
         blok = blokken[n - 1] if n else None
         kop = next((a["kop"] for a in reversed(blokken[:n - 1]) if isinstance(a, dict) and "kop" in a), None) \
             if n else None
-        if isinstance(blok, dict) and "lijst" in blok:  # een lijstje of een tabel telt een kind niet als een alinea
+        if isinstance(blok, dict) and blok.get("vorm") == "regels":  # een kop van een e-mail, een woordenboek …
+            tweede = "Het staat in de regels onder elkaar. Kijk daar nog eens goed."
+        elif isinstance(blok, dict) and "lijst" in blok:  # een lijstje of een tabel telt een kind niet als een alinea
             lijstje = all(r.startswith("- ") or re.match(r"\d+\. ", r) for r in blok["lijst"][1:])  # opsomming, stappen
             tweede = f"Het staat in {'het lijstje' if lijstje else 'de tabel'}. Kijk daar nog eens goed."
         elif isinstance(blok, dict) and "strofe" in blok:  # een gedicht: de hoeveelste strofe
             nr = sum(isinstance(a, dict) and "strofe" in a for a in blokken[:n])
             tweede = f"Het staat in strofe {nr}. Lees die strofe nog eens goed."
         elif isinstance(blok, dict):
-            tweede = "Het staat in een tussentitel. Lees de gekleurde titels in de tekst."
+            tweede = "Het staat in een tussentitel. Lees de vette titels in de tekst."
         elif kop:  # een tekst met tussentitels: de tussentitel wijst de weg (zo zoek je ook in een echte tekst)
             tweede = f"Het staat onder de tussentitel ‘{kop}’. Lees dat stuk nog eens goed."
         elif n:  # het hoeveelste stuk gewone tekst (een lijstje of een tabel telt niet mee)

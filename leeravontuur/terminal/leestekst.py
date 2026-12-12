@@ -262,8 +262,9 @@ class LeestekstScherm:
         elif obj.naar_alinea:
             doel = next((i for i, (_, a) in enumerate(lijnen) if a == obj.naar_alinea - 1), None)
             obj.naar_alinea = None
-            if doel is not None:
-                top = doel
+            if doel is not None:  # de alinea bovenaan, met haar tussentitel erboven (tip 2 noemt die titel)
+                kop = doel > 0 and any(n in obj.m.koppen for _, n in lijnen[doel - 1][0])
+                top = doel - 1 if kop else doel
                 doel = None
         elif obj.naar is not None:
             doel = eerste.get(obj.naar)
@@ -280,7 +281,7 @@ class LeestekstScherm:
             kant = None
             for j, (tekst, n) in enumerate(stukken):
                 stijl = obj.zin_rol(n, bezig, goed)
-                s.put(y, x, tekst, stijl[0] if stijl else ("accent" if n in obj.m.koppen else ""))
+                s.put(y, x, tekst, stijl[0] if stijl else ("bold" if n in obj.m.koppen else ""))  # een kop: vet, niet gekleurd
                 if bezig and (zone := obj.zin_zone(n)):  # het laatste stuk van een regel: klikbaar tot aan de rand
                     s.zones.voeg(y, x, 1, b.x + b.w - x if j == len(stukken) - 1 else len(tekst), zone)
                 if stijl and not kant:
