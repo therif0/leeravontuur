@@ -15,6 +15,7 @@ from .leerjaren import LEERJAREN
 from .modellen import LETTERS
 from .getal import GetypteBreuk, fmt, fmt_breuk, lees_breuk, lees_getal
 from .vaardigheden import DENKFOUTEN, Vaardigheid, registreer
+from .werkwijze import met_punt
 
 ONDERWERPEN = {}  # vaardigheid-id -> Onderwerp
 # vergelijken met ≤ en ≥ (bouwsteen B3, 0.46; een vraag met data["met_gelijk"]): zo typt het kind ze
@@ -95,7 +96,7 @@ class Onderwerp:
         raise NotImplementedError
 
     def uitleg(self, v):
-        return [f"Het juiste antwoord is {v.verwacht}."]
+        return [f"Het juiste antwoord is {met_punt(v.verwacht)}"]
 
     def tip(self, v):
         uitleg = self.uitleg(v)

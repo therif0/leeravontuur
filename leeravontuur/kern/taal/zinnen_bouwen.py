@@ -20,6 +20,8 @@ Zin bouwen (de zinnenmachine, kern/taal/zinnenmachine.py: elke zin is al ontleed
                zinsdeel uit elkaar halen, "De tuin koopt mama brood in.", geeft soms een echt werkwoord: inkopen.)
 """
 
+import re
+
 from ..kaartjes import Kaartjes
 from ..modellen import Ordenlijst, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag
@@ -164,6 +166,11 @@ def _groot(tekst):
     return tekst[:1].upper() + tekst[1:]
 
 
+def _woorden(tekst):
+    """De woorden van een antwoord, zonder schuine strepen, leestekens of hoofdletters."""
+    return re.sub(rf"[{TEKEN}.!?]", " ", tekst or "").lower().split()
+
+
 def _zin(delen, leesteken="."):
     return _groot(" ".join(delen)) + leesteken
 
@@ -237,8 +244,8 @@ class ZinBouwen(Onderwerp):
         return super().lees_vraag(v, tekst)
 
     def nakijken(self, v, getal):
-        if v.invoer == "orden":
-            return (getal or "").lower() == v.antwoord.lower()
+        if v.invoer == "orden":   # de woorden in volgorde: "Tom / bakt / een taart" en "Tom bakt een taart." zijn gelijk
+            return _woorden(getal) == _woorden(v.antwoord)
         return getal == v.antwoord
 
     def diagnose(self, v, getal):

@@ -13,6 +13,8 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
   volgorde is. Een fout krijgt een gerichte tip: de pv staat op plaats 2, een tweede werkwoord achteraan, aan wie
   vóór wat. En de **verplaatsproef:** zet *na school* vooraan, welke zin is juist?
 - **Gemengd:** alles van Zinsontleding door elkaar.
+- **Kleine verbetering:** na een fout stond er een dubbele punt achter een antwoord dat al op een leesteken eindigt
+  (*Het juiste antwoord is a) Kom hier!.*). Nu niet meer (ook bij Woordenschat).
 - De kaartjes en voorbeeldzinnen zijn nagekeken door een tweede, onafhankelijke lezer; ze staan in de pull request
   voor de vader.
 

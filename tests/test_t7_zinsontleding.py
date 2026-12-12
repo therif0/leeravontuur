@@ -165,6 +165,7 @@ class TestZinBouwen(unittest.TestCase):
         for volgorde, code in verwacht.items():
             self.assertEqual(ZBO.diagnose(v, orden_tekst(list(volgorde), "/"))[0], code, volgorde)
         self.assertTrue(ZBO.nakijken(v, orden_tekst([t.upper() for t in juist], "/")))   # hoofdletters tellen niet
+        self.assertTrue(ZBO.nakijken(v, v.verwacht_tekst))   # de zin zelf is ook juist
 
     def test_herhaalbak_brengt_dezelfde_soort(self):
         p = leerlijnen.parameters(ZBO.id, "5")
@@ -176,6 +177,14 @@ class TestZinBouwen(unittest.TestCase):
         for t, _ in ZBO.spiekbrief():
             self.assertLessEqual(len(t), 56, t)
         self.assertIn("ZIN BOUWEN", [t for t, _ in ZBO.spiekbrief()])
+
+
+class TestPunt(unittest.TestCase):
+    def test_geen_dubbele_punt_na_een_zin(self):
+        from leeravontuur.kern.werkwijze import kop_fout
+        self.assertEqual(kop_fout("a) Kom hier!", ""), "✘ Niet juist. Het juiste antwoord is a) Kom hier!")
+        self.assertEqual(kop_fout("b) Tom bakt een taart.", ""), "✘ Niet juist. Het juiste antwoord is b) Tom bakt een taart.")
+        self.assertEqual(kop_fout("12", " (3 s)"), "✘ Niet juist. Het juiste antwoord is 12. (3 s)")
 
 
 def vaste_vraag(o, v):

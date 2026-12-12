@@ -17,6 +17,7 @@ zijn denkfouten (het omgekeerde, hetzelfde, een andere betekenis van het woord).
 """
 
 from ..kaartjes import Kaartjes, juiste, normaal
+from ..werkwijze import met_punt
 
 DENKFOUTEN_WB = {
     "wd_omgekeerd": "bij een synoniem het tegenovergestelde gekozen (blij = verdrietig)",
@@ -149,7 +150,7 @@ class SynoniemenTegenstellingen(Kaartjes):
             return [f"{', '.join(k['woorden'])}: dat zijn allemaal {j}."]
         if s == "context":
             return [f"{_q(k['woord'])} betekent hier: {j}."]
-        return [f"Het juiste antwoord is {j}."]
+        return [f"Het juiste antwoord is {met_punt(j)}"]
 
 
 class WoordenMaken(Kaartjes):
@@ -245,7 +246,7 @@ class WoordenMaken(Kaartjes):
             return [f"In {_q(k['woord'])} is {_q(j)} het {k['deel']}."]
         if s == "maak":
             return [f"{k['delen'][0]} + {k['delen'][1]} = {j}."]
-        return [f"Het juiste antwoord is {j}."]
+        return [f"Het juiste antwoord is {met_punt(j)}"]
 
 
 SYNONIEMEN = SynoniemenTegenstellingen()
@@ -367,7 +368,7 @@ class UitdrukkingenSpreekwoorden(Kaartjes):
                 if x["soort"] == "spreekwoord" and normaal(x["spreekwoord"].rstrip(".")) == sleutel:
                     uitleg.append(f"Dat betekent: {x['juist']}.")
             return uitleg
-        return [f"Het juiste antwoord is {j}."]
+        return [f"Het juiste antwoord is {met_punt(j)}"]
 
 
 class TaalEnMensen(Kaartjes):
@@ -436,7 +437,7 @@ class TaalEnMensen(Kaartjes):
         return k["vraag"]
 
     def uitleg_auto(self, k):
-        return [f"Het juiste antwoord is {juiste(k)[0]}."]
+        return [f"Het juiste antwoord is {met_punt(juiste(k)[0])}"]
 
 
 UITDRUKKINGEN = UitdrukkingenSpreekwoorden()

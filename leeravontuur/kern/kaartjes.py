@@ -18,6 +18,7 @@ from pathlib import Path
 
 from .modellen import meerkeuze
 from .onderwerp import Onderwerp, Vraag
+from .werkwijze import met_punt
 from .taal import spelling as SP
 
 PAD = Path(__file__).resolve().parent.parent / "inhoud"
@@ -138,7 +139,7 @@ class Kaartjes(Onderwerp):
         return self.uitleg_auto(k)
 
     def uitleg_auto(self, k):
-        return [f"Het juiste antwoord is {juiste(k)[0]}."]
+        return [f"Het juiste antwoord is {met_punt(juiste(k)[0])}"]
 
     def tips(self, v):
         return list(self.TIPS.get(v.data["soort"], []))

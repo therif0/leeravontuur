@@ -103,9 +103,17 @@ def kop_goed(lof, extra):
     return "✔ " + lof + extra
 
 
+def met_punt(tekst):
+    """Een punt achter een zin, maar niet als er al een leesteken staat ("a) Kom hier!", geen "Kom hier!.")."""
+    tekst = str(tekst)
+    return tekst if tekst.endswith((".", "!", "?", "…")) else tekst + "."
+
+
 def kop_fout(verwacht, extra):
     """Na een fout antwoord; verwacht = None: het juiste antwoord staat eronder (Taal)."""
-    return f"✘ Niet juist.{extra}" if verwacht is None else f"✘ Niet juist. Het juiste antwoord is {verwacht}.{extra}"
+    if verwacht is None:
+        return f"✘ Niet juist.{extra}"
+    return f"✘ Niet juist. Het juiste antwoord is {met_punt(verwacht)}{extra}"
 
 
 def kop_onderweg(fouten, extra):
