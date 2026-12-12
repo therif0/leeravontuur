@@ -1,6 +1,1104 @@
 {
- "uitleg": "Begrijpend lezen (T8, 0.62): de leesteksten met hun vragen. Elke tekst: id (vast, nooit hernoemen), leerjaar, titel, doel (informeren, instructie, overtuigen, genieten), alineas (een lijst van zinnen, of {\"lijst\": [regels]} voor een tabel of een opsomming: elke regel telt als een zin). Elke vraag: id (vast), soort, vraag, juist, fout {optie: denkfout}, bron (een stukje tekst uit de zin waar het antwoord staat, of een lijst), licht (een stukje tekst uit de zin die oplicht bij de vraag), waar (true: daarna 'waar staat het?'), uitleg (na het nakijken). Claude schreef de teksten (12/12/2026); een reviewer-agent keek ze na; de vader leest ze later na.",
+ "uitleg": "Begrijpend lezen (T8, 0.62): de leesteksten met hun vragen. Elke tekst: id (vast, nooit hernoemen), leerjaar, titel, doel (informeren, instructie, overtuigen, genieten), alineas (een lijst van zinnen, of {\"lijst\": [regels]} voor een tabel, een opsomming of stappen, {\"strofe\": [versregels]} voor een gedicht, {\"kop\": tussentitel}: elke regel telt als een zin). Elke vraag: id (vast), soort, vraag, juist, fout {optie: denkfout}, bron (een stukje tekst uit de zin waar het antwoord staat, of een lijst), licht (een stukje tekst uit de zin die oplicht bij de vraag), waar (true: daarna 'waar staat het?'), uitleg (na het nakijken). Claude schreef de teksten (12/12/2026); een reviewer-agent keek ze na; de vader leest ze later na.",
  "teksten": [
+  {
+   "id": "l4_ooievaar",
+   "leerjaar": "4",
+   "titel": "De ooievaar",
+   "doel": "informeren",
+   "alineas": [
+    [
+     "De ooievaar is een grote vogel met lange rode poten en een lange rode snavel.",
+     "Zijn veren zijn wit en zwart."
+    ],
+    [
+     "In de winter is het hier te koud voor de ooievaar.",
+     "Hij vindt dan niet genoeg eten.",
+     "Daarom vliegen de meeste ooievaars in de herfst naar Afrika.",
+     "Pas in de lente komen ze terug."
+    ],
+    [
+     "Ooievaars bouwen een groot nest van takken.",
+     "Dat nest ligt hoog, op een paal, een dak of een schoorsteen.",
+     "Elk jaar komen ze terug naar hetzelfde nest."
+    ],
+    [
+     "Een ooievaar eet kikkers, muizen, vissen en grote insecten.",
+     "Hij zoekt zijn eten in natte weiden.",
+     "Daar stapt hij langzaam rond en pakt hij snel toe met zijn snavel."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "nest",
+     "soort": "letterlijk",
+     "vraag": "Waar ligt het nest van de ooievaar?",
+     "juist": "hoog, op een paal, een dak of een schoorsteen",
+     "fout": {
+      "in een holle boom": "bl_eigen_kennis",
+      "in het riet aan het water": "bl_eigen_kennis",
+      "in een natte weide": "bl_woorden_uit_tekst"
+     },
+     "bron": "op een paal, een dak of een schoorsteen",
+     "waar": true,
+     "uitleg": "Er staat: ‘Dat nest ligt hoog, op een paal, een dak of een schoorsteen.’"
+    },
+    {
+     "id": "afrika",
+     "soort": "oorzaak",
+     "vraag": "Waarom vliegen de meeste ooievaars in de herfst naar Afrika?",
+     "juist": "Ze vinden hier in de winter niet genoeg eten.",
+     "fout": {
+      "Ze bouwen daar een nieuw nest.": "bl_te_ver",
+      "Ze houden van lange reizen.": "bl_eigen_kennis",
+      "Hun veren zijn wit en zwart.": "bl_woorden_uit_tekst"
+     },
+     "bron": "Hij vindt dan niet genoeg eten.",
+     "waar": true,
+     "uitleg": "In de winter is het hier te koud en vindt de ooievaar niet genoeg eten. ‘Daarom’ vliegt hij weg."
+    },
+    {
+     "id": "pas",
+     "soort": "signaal",
+     "vraag": "In de gekleurde zin staat ‘Pas’. Wat betekent dat hier?",
+     "juist": "niet eerder dan in de lente",
+     "fout": {
+      "al in de herfst": "bl_signaal",
+      "alleen in de winter": "bl_signaal",
+      "nooit meer": "bl_te_ver"
+     },
+     "licht": "Pas in de lente komen ze terug.",
+     "uitleg": "‘Pas in de lente’ wil zeggen: niet eerder. De hele winter blijven ze weg."
+    },
+    {
+     "id": "daar",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘Daar’. Waar is dat?",
+     "juist": "in natte weiden",
+     "fout": {
+      "in Afrika": "bl_eigen_kennis",
+      "op een dak": "bl_woorden_uit_tekst",
+      "in het nest": "bl_verwijs_dichtstbij"
+     },
+     "bron": "Hij zoekt zijn eten in natte weiden.",
+     "licht": "Daar stapt hij langzaam rond",
+     "uitleg": "In de zin ervoor staat: ‘Hij zoekt zijn eten in natte weiden.’ Daar stapt hij rond."
+    },
+    {
+     "id": "toe",
+     "soort": "woord",
+     "vraag": "Wat betekent ‘pakt hij snel toe’ in de gekleurde zin?",
+     "juist": "grijpt hij snel zijn eten",
+     "fout": {
+      "loopt hij snel weg": "bl_woord",
+      "doet hij snel zijn snavel dicht om te slapen": "bl_woord",
+      "bouwt hij snel een nest": "bl_woorden_uit_tekst"
+     },
+     "licht": "pakt hij snel toe",
+     "uitleg": "Hij zoekt eten en stapt rond. Dan ‘pakt hij toe’: hij grijpt een kikker of een muis."
+    },
+    {
+     "id": "hoofd",
+     "soort": "hoofdgedachte",
+     "vraag": "Waarover gaat de hele tekst?",
+     "juist": "over hoe de ooievaar eruitziet en leeft",
+     "fout": {
+      "over kikkers en muizen": "bl_detail",
+      "over een reis naar Afrika": "bl_detail",
+      "over hoe je een nest bouwt": "bl_detail"
+     },
+     "uitleg": "De tekst vertelt over de ooievaar: hoe hij eruitziet, zijn reis, zijn nest en zijn eten."
+    }
+   ]
+  },
+  {
+   "id": "l4_bib",
+   "leerjaar": "4",
+   "titel": "Naar de bib",
+   "doel": "informeren",
+   "alineas": [
+    [
+     "In de bib kan je gratis boeken lenen.",
+     "Je hebt wel een lidkaart nodig.",
+     "Die krijg je aan de balie als je je naam en je adres geeft."
+    ],
+    {
+     "lijst": [
+      "Openingsuren",
+      "maandag      gesloten",
+      "woensdag     13.00–18.00",
+      "vrijdag      15.00–19.00",
+      "zaterdag     9.00–12.00"
+     ]
+    },
+    [
+     "Je mag een boek drie weken houden.",
+     "Ben je nog niet klaar?",
+     "Dan kan je het een keer verlengen.",
+     "Breng je het te laat terug, dan betaal je een kleine boete."
+    ],
+    [
+     "Behalve boeken vind je in de bib ook strips, tijdschriften en spelletjes.",
+     "Er is een leeshoek met zachte kussens.",
+     "Daar mag je rustig lezen, zolang je stil bent."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "kaart",
+     "soort": "letterlijk",
+     "vraag": "Wat heb je nodig om boeken te lenen?",
+     "juist": "een lidkaart",
+     "fout": {
+      "geld": "bl_eigen_kennis",
+      "een boete": "bl_woorden_uit_tekst",
+      "een zacht kussen": "bl_woorden_uit_tekst"
+     },
+     "bron": "Je hebt wel een lidkaart nodig.",
+     "waar": true,
+     "uitleg": "Er staat: ‘Je hebt wel een lidkaart nodig.’"
+    },
+    {
+     "id": "zaterdag",
+     "soort": "tabel",
+     "vraag": "Tot hoe laat is de bib open op zaterdag?",
+     "juist": "tot 12.00 uur",
+     "fout": {
+      "tot 18.00 uur": "bl_tabel",
+      "tot 19.00 uur": "bl_tabel",
+      "Op zaterdag is de bib gesloten.": "bl_tabel"
+     },
+     "bron": "zaterdag     9.00–12.00",
+     "uitleg": "Zoek de rij ‘zaterdag’: 9.00–12.00. De bib sluit om 12 uur."
+    },
+    {
+     "id": "weken",
+     "soort": "letterlijk",
+     "vraag": "Hoelang mag je een boek houden?",
+     "juist": "drie weken",
+     "fout": {
+      "een week": "bl_eigen_kennis",
+      "zolang je wil": "bl_te_ver",
+      "tot zaterdag": "bl_woorden_uit_tekst"
+     },
+     "bron": "Je mag een boek drie weken houden.",
+     "waar": true,
+     "uitleg": "Er staat: ‘Je mag een boek drie weken houden.’ Daarna kan je het nog een keer verlengen."
+    },
+    {
+     "id": "die",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘Die’. Wat is dat?",
+     "juist": "de lidkaart",
+     "fout": {
+      "de balie": "bl_verwijs_dichtstbij",
+      "het boek": "bl_eigen_kennis",
+      "je naam": "bl_woorden_uit_tekst"
+     },
+     "bron": "Je hebt wel een lidkaart nodig.",
+     "licht": "Die krijg je aan de balie",
+     "uitleg": "In de zin ervoor staat: ‘Je hebt wel een lidkaart nodig.’ Die lidkaart krijg je aan de balie."
+    },
+    {
+     "id": "stil",
+     "soort": "conclusie",
+     "vraag": "Mag je in de leeshoek luid met je vriend praten?",
+     "juist": "Nee, je moet er stil zijn.",
+     "fout": {
+      "Ja, het is er gezellig.": "bl_eigen_kennis",
+      "Ja, als je op een kussen zit.": "bl_woorden_uit_tekst",
+      "Alleen op woensdag.": "bl_te_ver"
+     },
+     "bron": "zolang je stil bent",
+     "uitleg": "Je mag er rustig lezen, ‘zolang je stil bent’. Luid praten mag dus niet."
+    },
+    {
+     "id": "doel",
+     "soort": "doel",
+     "vraag": "Waarom schreef iemand deze tekst?",
+     "juist": "om je te vertellen hoe de bib werkt",
+     "fout": {
+      "om je te laten lachen met een verhaal": "bl_doel",
+      "om je een boek te verkopen": "bl_doel",
+      "om te zeggen dat lezen saai is": "bl_te_ver"
+     },
+     "uitleg": "De tekst geeft informatie: hoe je leent, wanneer de bib open is en wat je er vindt."
+    }
+   ]
+  },
+  {
+   "id": "l4_maan",
+   "leerjaar": "4",
+   "titel": "De maan",
+   "doel": "informeren",
+   "alineas": [
+    [
+     "De maan draait rond de aarde.",
+     "Ze doet er ongeveer een maand over om één keer rond te gaan."
+    ],
+    [
+     "De maan geeft zelf geen licht.",
+     "Ze lijkt te schijnen omdat de zon erop schijnt.",
+     "Soms zien we de hele maan, soms maar een stukje.",
+     "Dat komt doordat we niet altijd het verlichte deel van de maan zien."
+    ],
+    [
+     "Op de maan is geen lucht.",
+     "Er groeien geen planten en er leven geen dieren.",
+     "Toch zijn er al mensen geweest.",
+     "In 1969 zette de Amerikaan Neil Armstrong als eerste mens een voet op de maan.",
+     "Zijn voetstappen staan er nog altijd, want er is geen wind die ze wegblaast."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "licht",
+     "soort": "oorzaak",
+     "vraag": "Waarom lijkt de maan te schijnen?",
+     "juist": "omdat de zon erop schijnt",
+     "fout": {
+      "omdat ze zelf licht geeft": "bl_niet_alles",
+      "omdat ze rond de aarde draait": "bl_woorden_uit_tekst",
+      "omdat er lampen op staan": "bl_eigen_kennis"
+     },
+     "bron": "omdat de zon erop schijnt",
+     "waar": true,
+     "uitleg": "Er staat: ‘Ze lijkt te schijnen omdat de zon erop schijnt.’ Zelf geeft ze geen licht."
+    },
+    {
+     "id": "maand",
+     "soort": "letterlijk",
+     "vraag": "Hoelang doet de maan erover om één keer rond de aarde te gaan?",
+     "juist": "ongeveer een maand",
+     "fout": {
+      "een dag": "bl_eigen_kennis",
+      "een jaar": "bl_eigen_kennis",
+      "een week": "bl_eigen_kennis"
+     },
+     "bron": "ongeveer een maand",
+     "waar": true,
+     "uitleg": "Er staat: ‘Ze doet er ongeveer een maand over om één keer rond te gaan.’"
+    },
+    {
+     "id": "toch",
+     "soort": "signaal",
+     "vraag": "De gekleurde zin begint met ‘Toch’. Wat zegt dat woord hier?",
+     "juist": "Het is vreemd, want er is geen lucht, maar er waren wel al mensen.",
+     "fout": {
+      "Er komt een reden waarom er geen planten zijn.": "bl_signaal",
+      "Het gebeurde daarna, in de volgende maand.": "bl_signaal",
+      "Er komt een voorbeeld van een dier op de maan.": "bl_signaal"
+     },
+     "licht": "Toch zijn er al mensen geweest.",
+     "uitleg": "‘Toch’ geeft een tegenstelling: er is geen lucht en geen leven, maar er waren wel mensen."
+    },
+    {
+     "id": "eerste",
+     "soort": "letterlijk",
+     "vraag": "Wie zette als eerste mens een voet op de maan?",
+     "juist": "Neil Armstrong",
+     "fout": {
+      "een Belg": "bl_eigen_kennis",
+      "een dier": "bl_te_ver",
+      "niemand": "bl_niet_alles"
+     },
+     "bron": "Neil Armstrong",
+     "uitleg": "Er staat: ‘In 1969 zette de Amerikaan Neil Armstrong als eerste mens een voet op de maan.’"
+    },
+    {
+     "id": "voetstap",
+     "soort": "oorzaak",
+     "vraag": "Waarom staan de voetstappen er nog altijd?",
+     "juist": "Er is geen wind die ze wegblaast.",
+     "fout": {
+      "Iemand maakt ze elke dag opnieuw.": "bl_eigen_kennis",
+      "De maan draait rond de aarde.": "bl_woorden_uit_tekst",
+      "Neil Armstrong ging terug.": "bl_te_ver"
+     },
+     "bron": "want er is geen wind",
+     "uitleg": "Er staat: ‘want er is geen wind die ze wegblaast’. Zonder wind blijven de voetstappen liggen."
+    },
+    {
+     "id": "stukje",
+     "soort": "conclusie",
+     "vraag": "Je ziet vanavond maar een stukje van de maan. Wat is er dan gebeurd?",
+     "juist": "Je ziet maar een deel van de verlichte kant.",
+     "fout": {
+      "Er is een stuk van de maan afgebroken.": "bl_eigen_kennis",
+      "De maan geeft minder licht.": "bl_niet_alles",
+      "De maan is verder weg.": "bl_te_ver"
+     },
+     "bron": "het verlichte deel",
+     "uitleg": "De maan blijft heel. We zien gewoon niet altijd het hele verlichte deel."
+    }
+   ]
+  },
+  {
+   "id": "l4_vliegtuig",
+   "leerjaar": "4",
+   "titel": "Een papieren vliegtuigje",
+   "doel": "instructie",
+   "alineas": [
+    [
+     "Met een blad papier maak je in een paar minuten een vliegtuigje dat ver kan vliegen.",
+     "Neem een gewoon blad papier en volg de stappen."
+    ],
+    {
+     "lijst": [
+      "- Vouw het blad in de lengte dubbel en weer open.",
+      "- Vouw de twee bovenste hoeken naar de middenlijn.",
+      "- Vouw de schuine randen nog eens naar de middenlijn.",
+      "- Vouw het blad dicht langs de middenlijn.",
+      "- Vouw aan elke kant een vleugel naar beneden."
+     ]
+    },
+    [
+     "Houd je vliegtuigje onderaan vast en gooi het rustig recht vooruit.",
+     "Gooi je te hard, dan duikt het meteen naar de grond.",
+     "Vliegt het niet goed?",
+     "Plooi dan de achterkant van de vleugels een klein beetje omhoog."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "eerst",
+     "soort": "volgorde",
+     "vraag": "Wat doe je als eerste?",
+     "juist": "Je vouwt het blad in de lengte dubbel.",
+     "fout": {
+      "Je vouwt de vleugels naar beneden.": "bl_volgorde",
+      "Je vouwt de hoeken naar de middenlijn.": "bl_volgorde",
+      "Je gooit het vliegtuigje vooruit.": "bl_volgorde"
+     },
+     "bron": "Vouw het blad in de lengte dubbel",
+     "uitleg": "De eerste stap in het lijstje: het blad in de lengte dubbel vouwen en weer openvouwen."
+    },
+    {
+     "id": "hard",
+     "soort": "oorzaak",
+     "vraag": "Wat gebeurt er als je te hard gooit?",
+     "juist": "Het vliegtuigje duikt meteen naar de grond.",
+     "fout": {
+      "Het vliegt extra ver.": "bl_eigen_kennis",
+      "De vleugels gaan omhoog.": "bl_woorden_uit_tekst",
+      "Het papier scheurt.": "bl_te_ver"
+     },
+     "bron": "Gooi je te hard",
+     "waar": true,
+     "uitleg": "Er staat: ‘Gooi je te hard, dan duikt het meteen naar de grond.’"
+    },
+    {
+     "id": "plooi",
+     "soort": "letterlijk",
+     "vraag": "Wat doe je als je vliegtuigje niet goed vliegt?",
+     "juist": "de achterkant van de vleugels een beetje omhoog plooien",
+     "fout": {
+      "een nieuw blad nemen": "bl_eigen_kennis",
+      "harder gooien": "bl_niet_alles",
+      "het blad weer openvouwen": "bl_woorden_uit_tekst"
+     },
+     "bron": "Plooi dan de achterkant",
+     "waar": true,
+     "uitleg": "Er staat: ‘Plooi dan de achterkant van de vleugels een klein beetje omhoog.’"
+    },
+    {
+     "id": "middenlijn",
+     "soort": "woord",
+     "vraag": "Wat is ‘de middenlijn’ in deze tekst?",
+     "juist": "de plooi in het midden van het blad",
+     "fout": {
+      "een lijn die je met een lat tekent": "bl_eigen_kennis",
+      "de rand van het blad": "bl_woord",
+      "de vleugel van het vliegtuigje": "bl_woorden_uit_tekst"
+     },
+     "licht": "Vouw de twee bovenste hoeken",
+     "uitleg": "Je vouwt het blad eerst dubbel en weer open. De plooi in het midden is de middenlijn."
+    },
+    {
+     "id": "dan",
+     "soort": "signaal",
+     "vraag": "In de gekleurde zin staat ‘dan’. Wat zegt dat woord hier?",
+     "juist": "Wat erna komt, is het gevolg van te hard gooien.",
+     "fout": {
+      "Het gebeurt een dag later.": "bl_signaal",
+      "Er komt een tegenstelling.": "bl_signaal",
+      "Er komt een voorbeeld van een vliegtuig.": "bl_signaal"
+     },
+     "licht": "Gooi je te hard",
+     "uitleg": "‘Als je te hard gooit, dan …’: ‘dan’ zegt wat er gebeurt door het harde gooien."
+    },
+    {
+     "id": "soort",
+     "soort": "doel",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "een tekst die zegt hoe je iets maakt",
+     "fout": {
+      "een verhaal over een vliegtuig": "bl_doel",
+      "een reclame voor papier": "bl_doel",
+      "een gedicht over vliegen": "bl_doel"
+     },
+     "uitleg": "Er staan stappen in die je na elkaar doet: het is een instructie."
+    }
+   ]
+  },
+  {
+   "id": "l4_vetbol",
+   "leerjaar": "4",
+   "titel": "Een vetbol voor de vogels",
+   "doel": "instructie",
+   "alineas": [
+    [
+     "In de winter vinden vogels moeilijk eten.",
+     "Met een vetbol help je ze de koude dagen door."
+    ],
+    {
+     "lijst": [
+      "Wat heb je nodig?",
+      "- een pak plantaardig vet",
+      "- zaadjes voor vogels",
+      "- een leeg bekertje van yoghurt",
+      "- een stuk touw"
+     ]
+    },
+    [
+     "Vraag een volwassene om het vet in een pan te smelten.",
+     "Meng daarna de zaadjes door het warme vet.",
+     "Maak een gaatje in de bodem van het bekertje en steek het touw erdoor, met een dikke knoop binnenin.",
+     "Giet dan het mengsel in het bekertje."
+    ],
+    [
+     "Zet het bekertje een nacht buiten of in de koelkast.",
+     "Zo wordt het vet hard.",
+     "Knip daarna het bekertje open en hang je vetbol in een boom.",
+     "Hang hem hoog genoeg, zodat de katten er niet bij kunnen."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "beker",
+     "soort": "letterlijk",
+     "vraag": "Welk bekertje heb je nodig?",
+     "juist": "een leeg bekertje van yoghurt",
+     "fout": {
+      "een glas met water": "bl_eigen_kennis",
+      "een pan": "bl_woorden_uit_tekst",
+      "een beker met warme melk": "bl_eigen_kennis"
+     },
+     "bron": "een leeg bekertje van yoghurt",
+     "uitleg": "In het lijstje staat: ‘een leeg bekertje van yoghurt’."
+    },
+    {
+     "id": "volwassene",
+     "soort": "letterlijk",
+     "vraag": "Wat moet een volwassene doen?",
+     "juist": "het vet smelten",
+     "fout": {
+      "de vetbol in de boom hangen": "bl_eigen_kennis",
+      "de zaadjes kopen": "bl_eigen_kennis",
+      "het touw door het bekertje steken": "bl_woorden_uit_tekst"
+     },
+     "bron": "Vraag een volwassene",
+     "waar": true,
+     "uitleg": "Er staat: ‘Vraag een volwassene om het vet in een pan te smelten.’ Heet vet is gevaarlijk."
+    },
+    {
+     "id": "na_gieten",
+     "soort": "volgorde",
+     "vraag": "Wat doe je nadat je het mengsel in het bekertje hebt gegoten?",
+     "juist": "het bekertje een nacht buiten of in de koelkast zetten",
+     "fout": {
+      "de zaadjes door het vet mengen": "bl_volgorde",
+      "het touw door het bekertje steken": "bl_volgorde",
+      "het vet laten smelten": "bl_volgorde"
+     },
+     "bron": "Zet het bekertje een nacht buiten",
+     "uitleg": "Eerst giet je het mengsel in het bekertje. Daarna laat je het een nacht hard worden."
+    },
+    {
+     "id": "hard",
+     "soort": "oorzaak",
+     "vraag": "Waarom zet je het bekertje een nacht buiten of in de koelkast?",
+     "juist": "Zo wordt het vet hard.",
+     "fout": {
+      "Zo krijgen de vogels het niet te warm.": "bl_eigen_kennis",
+      "Zo kunnen de katten er niet bij.": "bl_woorden_uit_tekst",
+      "Zo blijft het touw droog.": "bl_te_ver"
+     },
+     "bron": "Zo wordt het vet hard.",
+     "waar": true,
+     "uitleg": "Er staat: ‘Zo wordt het vet hard.’ Koud vet wordt hard."
+    },
+    {
+     "id": "hoog",
+     "soort": "oorzaak",
+     "vraag": "Waarom hang je de vetbol hoog genoeg?",
+     "juist": "zodat de katten er niet bij kunnen",
+     "fout": {
+      "zodat hij niet smelt": "bl_eigen_kennis",
+      "zodat je hem goed kan zien": "bl_eigen_kennis",
+      "zodat het vet hard wordt": "bl_woorden_uit_tekst"
+     },
+     "bron": "zodat de katten er niet bij kunnen",
+     "uitleg": "Er staat: ‘zodat de katten er niet bij kunnen’. Zo zijn de vogels veilig."
+    },
+    {
+     "id": "soort",
+     "soort": "doel",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "een instructie: je leest hoe je iets maakt",
+     "fout": {
+      "een verhaal over een vogel in de winter": "bl_doel",
+      "een gedicht over de sneeuw": "bl_doel",
+      "een nieuwsbericht over katten": "bl_doel"
+     },
+     "uitleg": "Er staat een lijstje in en stappen die je na elkaar doet: het is een instructie."
+    }
+   ]
+  },
+  {
+   "id": "l4_schoolfeest",
+   "leerjaar": "4",
+   "titel": "Kom naar ons schoolfeest!",
+   "doel": "overtuigen",
+   "alineas": [
+    [
+     "Heb jij zin in een dag vol plezier?",
+     "Kom dan zeker naar het schoolfeest van De Regenboog!"
+    ],
+    {
+     "lijst": [
+      "Wanneer?   zaterdag 20 juni, van 14 tot 18 uur",
+      "Waar?      op de speelplaats van De Regenboog",
+      "Prijs?     gratis, een drankje kost 1 euro"
+     ]
+    },
+    [
+     "Er is een springkasteel, een schminkstand en een grote tombola.",
+     "Om 16 uur zingen alle klassen samen op het podium.",
+     "Dat mag je echt niet missen!"
+    ],
+    [
+     "Met het geld van de drankjes kopen we nieuwe ballen en touwen voor de speelplaats.",
+     "Zo help je ook nog eens de school.",
+     "Breng je mama, papa, oma en opa mee.",
+     "Hoe meer zielen, hoe meer vreugd!"
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "wanneer",
+     "soort": "tabel",
+     "vraag": "Wanneer is het schoolfeest?",
+     "juist": "op zaterdag 20 juni",
+     "fout": {
+      "op zondag 20 juni": "bl_tabel",
+      "elke dag om 16 uur": "bl_woorden_uit_tekst",
+      "dat staat er niet": "bl_terugzoeken"
+     },
+     "bron": "zaterdag 20 juni",
+     "uitleg": "Kijk bij ‘Wanneer?’: zaterdag 20 juni, van 14 tot 18 uur."
+    },
+    {
+     "id": "zingen",
+     "soort": "letterlijk",
+     "vraag": "Wat gebeurt er om 16 uur?",
+     "juist": "Alle klassen zingen samen op het podium.",
+     "fout": {
+      "Het feest begint.": "bl_tabel",
+      "De tombola wordt getrokken.": "bl_eigen_kennis",
+      "Het springkasteel gaat open.": "bl_woorden_uit_tekst"
+     },
+     "bron": "Om 16 uur zingen",
+     "waar": true,
+     "uitleg": "Er staat: ‘Om 16 uur zingen alle klassen samen op het podium.’"
+    },
+    {
+     "id": "geld",
+     "soort": "letterlijk",
+     "vraag": "Wat doet de school met het geld van de drankjes?",
+     "juist": "nieuwe ballen en touwen kopen",
+     "fout": {
+      "een springkasteel kopen": "bl_woorden_uit_tekst",
+      "de tombola betalen": "bl_eigen_kennis",
+      "een nieuw podium bouwen": "bl_eigen_kennis"
+     },
+     "bron": "kopen we nieuwe ballen",
+     "waar": true,
+     "uitleg": "Er staat: ‘Met het geld van de drankjes kopen we nieuwe ballen en touwen voor de speelplaats.’"
+    },
+    {
+     "id": "doel",
+     "soort": "doel",
+     "vraag": "Wat wil de school met deze tekst?",
+     "juist": "dat je naar het schoolfeest komt",
+     "fout": {
+      "je leren hoe je een springkasteel bouwt": "bl_doel",
+      "een grappig verhaal vertellen": "bl_doel",
+      "dat je thuisblijft op zaterdag": "bl_te_ver"
+     },
+     "uitleg": "De tekst spreekt je aan (‘Kom dan zeker’) en zegt wat er allemaal leuk is: hij wil je overtuigen."
+    },
+    {
+     "id": "missen",
+     "soort": "mening",
+     "vraag": "Welke zin is een mening?",
+     "juist": "Dat mag je echt niet missen!",
+     "fout": {
+      "Om 16 uur zingen alle klassen samen op het podium.": "bl_feit_mening",
+      "Een drankje kost 1 euro.": "bl_feit_mening",
+      "Het feest is op de speelplaats.": "bl_feit_mening"
+     },
+     "uitleg": "Dat het feest op de speelplaats is, kan je nagaan. ‘Dat mag je niet missen’ is wat de school vindt."
+    },
+    {
+     "id": "zielen",
+     "soort": "woord",
+     "vraag": "Wat betekent ‘Hoe meer zielen, hoe meer vreugd’?",
+     "juist": "Hoe meer mensen er komen, hoe leuker.",
+     "fout": {
+      "Je mag maar met weinig mensen komen.": "bl_woord",
+      "Er is een spookhuis op het feest.": "bl_eigen_kennis",
+      "Hoe meer drankjes, hoe beter.": "bl_woord"
+     },
+     "licht": "Hoe meer zielen",
+     "uitleg": "Het is een uitdrukking: met veel mensen is het gezelliger. Breng dus je familie mee!"
+    }
+   ]
+  },
+  {
+   "id": "l4_hamster",
+   "leerjaar": "4",
+   "titel": "Mag ik een hamster?",
+   "doel": "overtuigen",
+   "alineas": [
+    [
+     "Lieve mama en papa,"
+    ],
+    [
+     "Ik zou heel graag een hamster willen.",
+     "Ik weet dat jullie bang zijn dat ik er niet voor zal zorgen.",
+     "Maar ik beloof dat ik elke dag zijn water ververs en hem eten geef.",
+     "Elke zaterdag maak ik zijn kooi zelf proper."
+    ],
+    [
+     "Een hamster is ook niet duur.",
+     "Ik betaal de helft van de kooi met het geld uit mijn spaarpot.",
+     "Bovendien leer ik zo om voor een dier te zorgen.",
+     "Dat is goed voor later, als ik dierenarts word."
+    ],
+    [
+     "Mijn vriendin Lotte heeft al twee jaar een hamster.",
+     "Zij kan me alles uitleggen.",
+     "Zeggen jullie ja?"
+    ],
+    [
+     "Veel liefs,",
+     "Lina"
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "wil",
+     "soort": "letterlijk",
+     "vraag": "Wat wil Lina?",
+     "juist": "een hamster",
+     "fout": {
+      "een nieuwe kooi": "bl_woorden_uit_tekst",
+      "een spaarpot": "bl_woorden_uit_tekst",
+      "dierenarts worden": "bl_detail"
+     },
+     "bron": "Ik zou heel graag een hamster willen.",
+     "waar": true,
+     "uitleg": "Er staat: ‘Ik zou heel graag een hamster willen.’"
+    },
+    {
+     "id": "bang",
+     "soort": "letterlijk",
+     "vraag": "Waarvoor zijn mama en papa bang?",
+     "juist": "dat Lina niet voor de hamster zal zorgen",
+     "fout": {
+      "dat de hamster bijt": "bl_eigen_kennis",
+      "dat een hamster duur is": "bl_woorden_uit_tekst",
+      "dat Lotte boos wordt": "bl_te_ver"
+     },
+     "bron": "bang zijn dat ik er niet voor zal zorgen",
+     "waar": true,
+     "uitleg": "Er staat: ‘Ik weet dat jullie bang zijn dat ik er niet voor zal zorgen.’"
+    },
+    {
+     "id": "maar",
+     "soort": "signaal",
+     "vraag": "De gekleurde zin begint met ‘Maar’. Wat doet Lina daar?",
+     "juist": "Ze zegt dat het anders zal zijn dan haar ouders vrezen.",
+     "fout": {
+      "Ze geeft haar ouders gelijk.": "bl_signaal",
+      "Ze geeft een voorbeeld van een hamster.": "bl_signaal",
+      "Ze vertelt wat er daarna gebeurt.": "bl_signaal"
+     },
+     "licht": "Maar ik beloof dat ik elke dag",
+     "uitleg": "Haar ouders zijn bang dat ze niet zal zorgen. ‘Maar’ zegt: ik beloof dat ik het wel doe."
+    },
+    {
+     "id": "zij",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘Zij’. Wie is dat?",
+     "juist": "Lotte",
+     "fout": {
+      "Lina": "bl_eigen_kennis",
+      "mama": "bl_eigen_kennis",
+      "de hamster": "bl_verwijs_dichtstbij"
+     },
+     "bron": "Mijn vriendin Lotte",
+     "licht": "Zij kan me alles uitleggen.",
+     "uitleg": "In de zin ervoor staat: ‘Mijn vriendin Lotte heeft al twee jaar een hamster.’ Zij is Lotte."
+    },
+    {
+     "id": "bovendien",
+     "soort": "signaal",
+     "vraag": "In de gekleurde zin staat ‘Bovendien’. Wat betekent dat hier?",
+     "juist": "Er komt nog een reden bij.",
+     "fout": {
+      "Er komt een tegenstelling.": "bl_signaal",
+      "Het gebeurt later.": "bl_signaal",
+      "Het is de laatste zin van de brief.": "bl_te_ver"
+     },
+     "licht": "Bovendien leer ik zo",
+     "uitleg": "Lina gaf al een reden (een hamster is niet duur). ‘Bovendien’ zegt: hier is er nog een."
+    },
+    {
+     "id": "doel",
+     "soort": "doel",
+     "vraag": "Waarom schrijft Lina deze brief?",
+     "juist": "Ze wil haar ouders overtuigen.",
+     "fout": {
+      "Ze wil uitleggen hoe je een kooi poetst.": "bl_doel",
+      "Ze vertelt een verhaal over Lotte.": "bl_doel",
+      "Ze wil haar spaarpot tonen.": "bl_detail"
+     },
+     "uitleg": "Lina geeft redenen en vraagt ‘Zeggen jullie ja?’. Ze wil haar ouders overtuigen."
+    }
+   ]
+  },
+  {
+   "id": "l4_knuffel",
+   "leerjaar": "4",
+   "titel": "Waar is Beer?",
+   "doel": "genieten",
+   "alineas": [
+    [
+     "Het was al laat, maar Noor kon niet slapen.",
+     "Beer was weg.",
+     "Beer was haar oude knuffel met één oor."
+    ],
+    [
+     "Ze zocht onder haar bed, in de kast en achter de zetel.",
+     "Geen Beer.",
+     "Haar grote broer Sem hielp mee zoeken.",
+     "‘Misschien ligt hij nog in de auto,’ zei hij.",
+     "Maar ook daar lag Beer niet."
+    ],
+    [
+     "Toen hoorde Noor de wasmachine draaien.",
+     "Ze keek door het ronde raampje.",
+     "Daar draaide iets bruins rond, tussen de handdoeken.",
+     "‘Beer!’ riep ze."
+    ],
+    [
+     "Papa lachte.",
+     "‘Hij was zo vuil dat ik hem even in bad stak,’ zei hij.",
+     "Die nacht sliep Noor met een natte, maar heel propere Beer."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "hoofd",
+     "soort": "personage",
+     "vraag": "Wie is het hoofdpersonage van dit verhaal?",
+     "juist": "Noor",
+     "fout": {
+      "Sem": "lt_bijpersonage",
+      "papa": "lt_bijpersonage",
+      "Beer": "lt_bijpersonage"
+     },
+     "uitleg": "Het verhaal gaat over Noor: zij zoekt haar knuffel. Sem en papa doen ook mee, maar minder."
+    },
+    {
+     "id": "beer",
+     "soort": "letterlijk",
+     "vraag": "Wie is Beer?",
+     "juist": "de oude knuffel van Noor",
+     "fout": {
+      "de hond van Noor": "bl_eigen_kennis",
+      "de broer van Noor": "bl_woorden_uit_tekst",
+      "een beer in het bos": "bl_eigen_kennis"
+     },
+     "bron": "haar oude knuffel met één oor",
+     "waar": true,
+     "uitleg": "Er staat: ‘Beer was haar oude knuffel met één oor.’"
+    },
+    {
+     "id": "auto",
+     "soort": "volgorde",
+     "vraag": "Waar zochten ze NA de kamer van Noor?",
+     "juist": "in de auto",
+     "fout": {
+      "in de wasmachine": "bl_volgorde",
+      "onder het bed": "bl_volgorde",
+      "in het bad": "bl_woorden_uit_tekst"
+     },
+     "bron": "Maar ook daar lag Beer niet.",
+     "uitleg": "Eerst zocht Noor onder haar bed, in de kast en achter de zetel. Daarna keken ze in de auto."
+    },
+    {
+     "id": "waar",
+     "soort": "plaats_tijd",
+     "vraag": "Wanneer speelt dit verhaal zich af?",
+     "juist": "op een avond, als Noor moet slapen",
+     "fout": {
+      "op een zonnige ochtend": "bl_eigen_kennis",
+      "tijdens de les op school": "bl_eigen_kennis",
+      "in de zomervakantie aan zee": "bl_eigen_kennis"
+     },
+     "bron": "Het was al laat",
+     "uitleg": "Het begint met: ‘Het was al laat, maar Noor kon niet slapen.’ Het is avond."
+    },
+    {
+     "id": "wasmachine",
+     "soort": "oorzaak",
+     "vraag": "Waarom zat Beer in de wasmachine?",
+     "juist": "Hij was vuil en papa waste hem.",
+     "fout": {
+      "Sem had hem verstopt.": "bl_eigen_kennis",
+      "Noor had hem erin gegooid.": "bl_te_ver",
+      "Hij was in de auto gevallen.": "bl_woorden_uit_tekst"
+     },
+     "bron": "Hij was zo vuil",
+     "uitleg": "Papa zegt: ‘Hij was zo vuil dat ik hem even in bad stak.’ Met ‘in bad’ bedoelt hij: in de was."
+    },
+    {
+     "id": "einde",
+     "soort": "conclusie",
+     "vraag": "Hoe voelt Noor zich op het einde?",
+     "juist": "blij en opgelucht",
+     "fout": {
+      "boos op papa": "bl_te_ver",
+      "nog altijd ongerust": "bl_niet_alles",
+      "verdrietig om haar natte knuffel": "bl_te_ver"
+     },
+     "bron": "Die nacht sliep Noor",
+     "uitleg": "Ze roept blij ‘Beer!’ en gaat slapen met haar knuffel. Hij is nat, maar ze heeft hem terug."
+    }
+   ]
+  },
+  {
+   "id": "l4_sneeuw",
+   "leerjaar": "4",
+   "titel": "De eerste sneeuw",
+   "doel": "genieten",
+   "alineas": [
+    [
+     "Toen Daan op maandagochtend de gordijnen opendeed, was alles wit.",
+     "Het had de hele nacht gesneeuwd!",
+     "Hij trok zijn jas aan over zijn pyjama en liep naar buiten."
+    ],
+    [
+     "Zijn buurmeisje Aya stond al in haar tuin.",
+     "Samen rolden ze een grote bal, en nog een, en nog een kleinere.",
+     "Ze maakten een sneeuwman zo groot als Daan zelf.",
+     "Aya gaf hem twee stenen als ogen en een wortel als neus."
+    ],
+    [
+     "Toen riep mama vanuit het raam.",
+     "‘Daan, het is maandag!",
+     "Je moet naar school!’",
+     "Daan keek naar zijn natte pyjama en begon te lachen.",
+     "In de klas vertelde hij later aan iedereen over de sneeuwman."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "wanneer",
+     "soort": "plaats_tijd",
+     "vraag": "Wanneer speelt dit verhaal zich af?",
+     "juist": "op een maandagochtend in de winter",
+     "fout": {
+      "op een zaterdag in de zomer": "bl_eigen_kennis",
+      "op een avond in de herfst": "bl_eigen_kennis",
+      "op een woensdagmiddag": "bl_eigen_kennis"
+     },
+     "bron": "op maandagochtend",
+     "uitleg": "Er staat ‘op maandagochtend’, en het had gesneeuwd: het is winter."
+    },
+    {
+     "id": "neus",
+     "soort": "letterlijk",
+     "vraag": "Wat kreeg de sneeuwman als neus?",
+     "juist": "een wortel",
+     "fout": {
+      "een steen": "bl_woorden_uit_tekst",
+      "een tak": "bl_eigen_kennis",
+      "een knoop": "bl_eigen_kennis"
+     },
+     "bron": "een wortel als neus",
+     "waar": true,
+     "uitleg": "Er staat: ‘twee stenen als ogen en een wortel als neus’."
+    },
+    {
+     "id": "groot",
+     "soort": "letterlijk",
+     "vraag": "Hoe groot was de sneeuwman?",
+     "juist": "zo groot als Daan",
+     "fout": {
+      "zo groot als het huis": "bl_eigen_kennis",
+      "heel klein": "bl_eigen_kennis",
+      "zo groot als mama": "bl_te_ver"
+     },
+     "bron": "zo groot als Daan zelf",
+     "uitleg": "Er staat: ‘een sneeuwman zo groot als Daan zelf’."
+    },
+    {
+     "id": "hem",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘hem’. Wie of wat is dat?",
+     "juist": "de sneeuwman",
+     "fout": {
+      "Daan": "bl_eigen_kennis",
+      "de grote bal": "bl_verwijs_dichtstbij",
+      "de buurman": "bl_eigen_kennis"
+     },
+     "bron": "Ze maakten een sneeuwman",
+     "licht": "Aya gaf hem twee stenen",
+     "uitleg": "In de zin ervoor maakten ze een sneeuwman. Aya gaf de sneeuwman ogen en een neus."
+    },
+    {
+     "id": "lachen",
+     "soort": "conclusie",
+     "vraag": "Waarom begint Daan te lachen?",
+     "juist": "Hij is vergeten dat hij nog naar school moet.",
+     "fout": {
+      "Hij vindt de sneeuwman lelijk.": "bl_te_ver",
+      "Mama vertelt een mop.": "bl_eigen_kennis",
+      "Aya gooit een sneeuwbal.": "bl_eigen_kennis"
+     },
+     "bron": "Daan keek naar zijn natte pyjama",
+     "uitleg": "Hij speelt in zijn pyjama en vergat dat het maandag is. Dat vindt hij zelf grappig."
+    },
+    {
+     "id": "thema",
+     "soort": "thema",
+     "vraag": "Waar gaat dit verhaal eigenlijk over?",
+     "juist": "het plezier van samen spelen in de sneeuw",
+     "fout": {
+      "een wortel": "lt_thema_onderwerp",
+      "een pyjama": "lt_thema_onderwerp",
+      "te laat komen op school": "bl_detail"
+     },
+     "uitleg": "Het thema is waar het eigenlijk om draait: Daan en Aya hebben plezier samen in de sneeuw."
+    }
+   ]
+  },
+  {
+   "id": "l4_regen",
+   "leerjaar": "4",
+   "titel": "Regen",
+   "doel": "genieten",
+   "alineas": [
+    {
+     "strofe": [
+      "Tik, tik, tik op het raam,",
+      "de regen klopt en wil erin.",
+      "Ik roep: ‘Hé regen, hoe heet je? Wat is je naam?’",
+      "Hij tikt alleen maar, zonder zin."
+     ]
+    },
+    {
+     "strofe": [
+      "De plassen worden groot en bruin,",
+      "de eenden zwemmen er zo blij.",
+      "Mijn laarzen staan al klaar in de tuin,",
+      "straks spring ik erin, net als zij."
+     ]
+    }
+   ],
+   "vragen": [
+    {
+     "id": "rijm",
+     "soort": "rijm",
+     "vraag": "Welk woord rijmt op ‘raam’?",
+     "juist": "naam",
+     "fout": {
+      "regen": "lt_rijm_letters",
+      "raar": "lt_rijm_letters",
+      "erin": "lt_rijm_letters"
+     },
+     "uitleg": "‘Raam’ en ‘naam’ klinken op het einde hetzelfde: -aam."
+    },
+    {
+     "id": "rijm2",
+     "soort": "rijm",
+     "vraag": "Welk woord rijmt op ‘bruin’?",
+     "juist": "tuin",
+     "fout": {
+      "bruisend": "lt_rijm_letters",
+      "blij": "lt_rijm_letters",
+      "groen": "lt_rijm_letters"
+     },
+     "uitleg": "‘Bruin’ en ‘tuin’ klinken op het einde hetzelfde: -uin."
+    },
+    {
+     "id": "tik",
+     "soort": "woord",
+     "vraag": "Waarom staat er ‘Tik, tik, tik’?",
+     "juist": "Zo klinkt de regen op het raam.",
+     "fout": {
+      "Iemand klopt op de deur.": "bl_eigen_kennis",
+      "Er tikt een klok.": "bl_eigen_kennis",
+      "De eenden maken dat geluid.": "bl_woorden_uit_tekst"
+     },
+     "licht": "Tik, tik, tik op het raam,",
+     "uitleg": "‘Tik, tik, tik’ is het geluid van de druppels die tegen het raam vallen."
+    },
+    {
+     "id": "zij",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde regel staat ‘zij’. Wie zijn dat?",
+     "juist": "de eenden",
+     "fout": {
+      "de laarzen": "bl_verwijs_dichtstbij",
+      "de plassen": "bl_woorden_uit_tekst",
+      "de kinderen": "bl_eigen_kennis"
+     },
+     "bron": "de eenden zwemmen er zo blij.",
+     "licht": "straks spring ik erin",
+     "uitleg": "De eenden zwemmen blij in de plassen. Het kind wil er straks ook in springen, net als de eenden."
+    },
+    {
+     "id": "gevoel",
+     "soort": "conclusie",
+     "vraag": "Hoe vindt het kind de regen?",
+     "juist": "leuk: het wil straks in de plassen springen",
+     "fout": {
+      "saai: het wil binnen blijven": "bl_te_ver",
+      "eng: het is bang van het tikken": "bl_te_ver",
+      "vies: de plassen zijn bruin": "bl_niet_alles"
+     },
+     "bron": "Mijn laarzen staan al klaar",
+     "uitleg": "De plassen zijn bruin, maar de laarzen staan al klaar. Het kind heeft er zin in."
+    },
+    {
+     "id": "soort",
+     "soort": "kenmerk",
+     "vraag": "Hoe zie je dat dit een gedicht is?",
+     "juist": "korte regels die op elkaar rijmen",
+     "fout": {
+      "Er staan stappen in.": "ts_kenmerk",
+      "Er staan tussentitels in.": "ts_kenmerk",
+      "Het geeft je informatie over regen.": "ts_onderwerp_doel"
+     },
+     "uitleg": "Een gedicht heeft vaak korte regels, rijm en een ritme. Dat zie je hier: raam en naam, bruin en tuin."
+    }
+   ]
+  },
   {
    "id": "l5_bever",
    "leerjaar": "5",
@@ -944,6 +2042,31 @@
      "bron": "Ze waste de sleutel twee keer met zeep",
      "waar": true,
      "uitleg": "Het zoeken, het nadenken en het deksel kwamen eerst. Op het einde waste Nora de sleutel."
+    },
+    {
+     "id": "wie",
+     "soort": "personage",
+     "vraag": "Wie is het hoofdpersonage van dit verhaal?",
+     "juist": "Nora",
+     "fout": {
+      "opa Jef": "lt_bijpersonage",
+      "de hond": "lt_bijpersonage",
+      "de verkoper op de markt": "bl_eigen_kennis"
+     },
+     "uitleg": "Het verhaal draait om Nora: zij denkt na en vindt de sleutel. Opa is een bijpersonage."
+    },
+    {
+     "id": "wanneer",
+     "soort": "plaats_tijd",
+     "vraag": "Wanneer speelt dit verhaal zich af?",
+     "juist": "op een zaterdagochtend, na het ontbijt",
+     "fout": {
+      "op een zondagavond": "lt_tijd_plaats",
+      "gisteravond": "lt_tijd_plaats",
+      "op een schooldag": "lt_tijd_plaats"
+     },
+     "bron": "Het was zaterdag",
+     "uitleg": "Er staat: ‘Het was zaterdag’, en ‘Na het ontbijt’. Gisteravond is wat opa de avond ervoor deed."
     }
    ]
   },
@@ -1066,6 +2189,30 @@
       "Wie zenuwachtig is, mag niet spelen.": "bl_te_ver"
      },
      "uitleg": "Yassin mist de penalty, maar door Mila speelt hij verder en geeft hij de beslissende pass. Dat is de boodschap van het verhaal."
+    },
+    {
+     "id": "wie",
+     "soort": "personage",
+     "vraag": "Wie is het hoofdpersonage van dit verhaal?",
+     "juist": "Yassin",
+     "fout": {
+      "Lucas": "lt_bijpersonage",
+      "Mila": "lt_bijpersonage",
+      "de trainer": "lt_bijpersonage"
+     },
+     "uitleg": "Het verhaal volgt Yassin: zijn zenuwen, zijn gemiste penalty en zijn pass. Lucas scoort, maar is een bijpersonage."
+    },
+    {
+     "id": "verteller",
+     "soort": "verteller",
+     "vraag": "Wie vertelt dit verhaal?",
+     "juist": "iemand die niet in het verhaal meespeelt",
+     "fout": {
+      "Yassin": "lt_verteller",
+      "Mila": "lt_verteller",
+      "de trainer": "lt_verteller"
+     },
+     "uitleg": "Er staat nergens ‘ik’ buiten de gesprekken. Iemand van buitenaf vertelt over Yassin."
     }
    ]
   },
@@ -1189,6 +2336,1314 @@
      },
      "licht": "Mama hoefde die nacht",
      "uitleg": "Mama zei: klop op het raam als er iets is. Ze hoefde niet uit bed: er was niets meer, de kinderen sliepen rustig."
+    },
+    {
+     "id": "waar",
+     "soort": "plaats_tijd",
+     "vraag": "Waar speelt dit verhaal zich af?",
+     "juist": "in de tuin van hun huis",
+     "fout": {
+      "op een camping": "lt_tijd_plaats",
+      "in een bos met beren": "lt_tijd_plaats",
+      "in hun slaapkamer": "lt_tijd_plaats"
+     },
+     "bron": "in de tuin slapen",
+     "uitleg": "Er staat: ze mochten ‘in de tuin slapen’, en de tent stond naast de appelboom."
+    },
+    {
+     "id": "thema",
+     "soort": "thema",
+     "vraag": "Waar gaat dit verhaal eigenlijk over?",
+     "juist": "dat iets in het donker eng lijkt, maar vaak meevalt",
+     "fout": {
+      "een egel": "lt_thema_onderwerp",
+      "een zak chips": "lt_thema_onderwerp",
+      "een tent opzetten": "lt_thema_onderwerp"
+     },
+     "uitleg": "Emma en Bram schrikken van een geluid in het donker. Het blijkt maar een egel te zijn."
+    }
+   ]
+  },
+  {
+   "id": "l6_plastic",
+   "leerjaar": "6",
+   "titel": "Plastic in de zee",
+   "doel": "informeren",
+   "alineas": [
+    [
+     "Elk jaar belanden er miljoenen kilo's plastic in de zee.",
+     "Een fles, een zakje of een rietje dat iemand achteloos weggooit, kan via een rivier tot in de oceaan drijven."
+    ],
+    {
+     "kop": "Hoe ontstaat plastic soep?"
+    },
+    [
+     "Plastic vergaat niet zoals een blad of een appelklokhuis.",
+     "Door de zon en de golven breekt het wel in steeds kleinere stukjes.",
+     "Die stukjes heten microplastics.",
+     "Ze zijn soms zo klein dat je ze met het blote oog niet meer ziet.",
+     "Op sommige plaatsen in de oceaan drijven zoveel stukjes samen dat men spreekt van plastic soep."
+    ],
+    {
+     "kop": "Gevaar voor dieren"
+    },
+    [
+     "Zeeschildpadden denken dat een drijvend plastic zakje een kwal is en eten het op.",
+     "Zeevogels voeren stukjes plastic aan hun jongen.",
+     "Omdat plastic niet verteert, blijft het in hun maag zitten.",
+     "Daardoor voelen de dieren zich vol, ook al krijgen ze geen echt voedsel binnen.",
+     "Ook vissen eten microplastics.",
+     "Zo kan het plastic uiteindelijk zelfs op ons bord belanden."
+    ],
+    {
+     "kop": "Wat kan jij doen?"
+    },
+    [
+     "Gelukkig kan iedereen helpen.",
+     "Neem een drinkbus mee in plaats van een plastic flesje.",
+     "Gooi afval altijd in de juiste vuilnisbak, ook op het strand.",
+     "Hoe minder plastic we gebruiken, hoe minder er in de zee terechtkomt."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "zoeken",
+     "soort": "leesaanpak",
+     "vraag": "Je wil weten hoe je zelf kan helpen. Onder welke tussentitel zoek je?",
+     "juist": "Wat kan jij doen?",
+     "fout": {
+      "Hoe ontstaat plastic soep?": "bl_leesaanpak",
+      "Gevaar voor dieren": "bl_leesaanpak",
+      "Plastic in de zee": "bl_leesaanpak"
+     },
+     "uitleg": "Een tussentitel zegt waarover dat stuk gaat. Onder ‘Wat kan jij doen?’ staan de tips om te helpen."
+    },
+    {
+     "id": "micro",
+     "soort": "letterlijk",
+     "vraag": "Wat zijn microplastics?",
+     "juist": "heel kleine stukjes plastic",
+     "fout": {
+      "kleine diertjes in de zee": "bl_eigen_kennis",
+      "plastic flessen en zakjes": "bl_niet_alles",
+      "stukjes van een kwal": "bl_woorden_uit_tekst"
+     },
+     "bron": "Die stukjes heten microplastics.",
+     "waar": true,
+     "uitleg": "Plastic breekt in steeds kleinere stukjes. ‘Die stukjes heten microplastics.’"
+    },
+    {
+     "id": "ze",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘Ze’. Wie of wat is dat?",
+     "juist": "de microplastics",
+     "fout": {
+      "de golven": "bl_verwijs_dichtstbij",
+      "de vissen": "bl_eigen_kennis",
+      "de bladeren": "bl_woorden_uit_tekst"
+     },
+     "bron": "Die stukjes heten microplastics.",
+     "licht": "Ze zijn soms zo klein",
+     "uitleg": "In de zin ervoor gaat het over de stukjes plastic: de microplastics. Die zijn soms heel klein."
+    },
+    {
+     "id": "kwal",
+     "soort": "oorzaak",
+     "vraag": "Waarom eten zeeschildpadden plastic zakjes?",
+     "juist": "Ze denken dat het een kwal is.",
+     "fout": {
+      "Ze hebben altijd honger.": "bl_eigen_kennis",
+      "Hun jongen vragen erom.": "bl_woorden_uit_tekst",
+      "Het plastic smaakt zoet.": "bl_eigen_kennis"
+     },
+     "bron": "denken dat een drijvend plastic zakje een kwal is",
+     "waar": true,
+     "uitleg": "Een drijvend zakje lijkt op een kwal, en kwallen eten ze wel."
+    },
+    {
+     "id": "maag",
+     "soort": "oorzaak",
+     "vraag": "Wat is het gevaar als plastic in de maag van een dier blijft zitten?",
+     "juist": "Het dier voelt zich vol, maar krijgt geen echt voedsel.",
+     "fout": {
+      "Het dier wordt te zwaar om te zwemmen.": "bl_eigen_kennis",
+      "Het dier geeft het plastic aan zijn jongen.": "bl_woorden_uit_tekst",
+      "Het plastic verteert heel traag.": "bl_niet_alles"
+     },
+     "bron": "Daardoor voelen de dieren zich vol",
+     "uitleg": "Plastic verteert niet. Daardoor voelt het dier zich vol, maar het krijgt geen echt voedsel binnen."
+    },
+    {
+     "id": "bord",
+     "soort": "conclusie",
+     "vraag": "Hoe kan plastic op ons bord belanden?",
+     "juist": "Wij eten vis die microplastics at.",
+     "fout": {
+      "Ons bord is van plastic gemaakt.": "bl_eigen_kennis",
+      "De golven spoelen het in onze keuken.": "bl_te_ver",
+      "Zeevogels brengen het mee.": "bl_woorden_uit_tekst"
+     },
+     "bron": "Ook vissen eten microplastics.",
+     "licht": "Zo kan het plastic uiteindelijk zelfs op ons bord belanden.",
+     "uitleg": "Vissen eten microplastics. Eten wij die vis, dan eten we het plastic mee."
+    },
+    {
+     "id": "doel",
+     "soort": "doel",
+     "vraag": "Wat wil de schrijver met het laatste stuk?",
+     "juist": "dat jij minder plastic gebruikt",
+     "fout": {
+      "dat jij leert hoe plastic gemaakt wordt": "bl_doel",
+      "dat jij niet meer naar het strand gaat": "bl_te_ver",
+      "dat jij een kwal herkent": "bl_detail"
+     },
+     "uitleg": "Het laatste stuk geeft tips: een drinkbus, afval in de vuilnisbak. De schrijver wil dat je meehelpt."
+    }
+   ]
+  },
+  {
+   "id": "l6_ruimte",
+   "leerjaar": "6",
+   "titel": "Belgen in de ruimte",
+   "doel": "informeren",
+   "alineas": [
+    [
+     "Op 24 maart 1992 vertrok de eerste Belg naar de ruimte.",
+     "Het was Dirk Frimout, een ingenieur uit Poperinge.",
+     "Hij vloog mee met de Amerikaanse spaceshuttle Atlantis en bleef ongeveer negen dagen in de ruimte.",
+     "Aan boord deed hij proeven om de lucht rond de aarde beter te leren kennen."
+    ],
+    [
+     "Tien jaar later, in 2002, was het de beurt aan Frank De Winne.",
+     "Hij was piloot bij de Belgische luchtmacht.",
+     "Met een Russische Sojoez-raket vloog hij naar het internationale ruimtestation ISS."
+    ],
+    [
+     "In 2009 ging De Winne opnieuw.",
+     "Deze keer bleef hij een half jaar in het ruimtestation.",
+     "Hij werd er zelfs commandant: als eerste Europeaan had hij de leiding over het ISS."
+    ],
+    [
+     "Het leven in een ruimtestation is niet eenvoudig.",
+     "Alles zweeft, ook water en kruimels.",
+     "Astronauten slapen in een slaapzak die vastzit aan de wand.",
+     "Elke dag sporten ze ongeveer twee uur, want anders worden hun spieren en botten zwak.",
+     "Toch zeggen bijna alle astronauten dat ze meteen opnieuw zouden gaan."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "eerste",
+     "soort": "letterlijk",
+     "vraag": "Wie was de eerste Belg in de ruimte?",
+     "juist": "Dirk Frimout",
+     "fout": {
+      "Frank De Winne": "bl_volgorde",
+      "een piloot van de luchtmacht": "bl_woorden_uit_tekst",
+      "een Amerikaanse astronaut": "bl_eigen_kennis"
+     },
+     "bron": "Het was Dirk Frimout",
+     "waar": true,
+     "uitleg": "Er staat: de eerste Belg vertrok in 1992. ‘Het was Dirk Frimout.’ De Winne volgde tien jaar later."
+    },
+    {
+     "id": "keer",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘Deze keer’. Welke keer is dat?",
+     "juist": "de tweede reis van De Winne, in 2009",
+     "fout": {
+      "de eerste reis van De Winne, in 2002": "bl_verwijs_dichtstbij",
+      "de reis van Frimout, in 1992": "bl_verwijs_dichtstbij",
+      "een reis die nog moet komen": "bl_te_ver"
+     },
+     "bron": "In 2009 ging De Winne opnieuw.",
+     "licht": "Deze keer bleef hij een half jaar",
+     "uitleg": "De zin ervoor zegt: ‘In 2009 ging De Winne opnieuw.’ Over die reis gaat het."
+    },
+    {
+     "id": "zelfs",
+     "soort": "signaal",
+     "vraag": "In de gekleurde zin staat ‘zelfs’. Wat zegt dat woord hier?",
+     "juist": "Dat is nog meer dan je zou verwachten.",
+     "fout": {
+      "Er komt een reden.": "bl_signaal",
+      "Er komt een tegenstelling.": "bl_signaal",
+      "Het gebeurde vóór de reis.": "bl_signaal"
+     },
+     "licht": "Hij werd er zelfs commandant",
+     "uitleg": "Een half jaar in het ISS is al veel. ‘Zelfs’ zegt: hij werd er ook nog de baas."
+    },
+    {
+     "id": "sport",
+     "soort": "oorzaak",
+     "vraag": "Waarom sporten astronauten elke dag?",
+     "juist": "Anders worden hun spieren en botten zwak.",
+     "fout": {
+      "Ze moeten de raket besturen.": "bl_eigen_kennis",
+      "Alles zweeft, ook water.": "bl_woorden_uit_tekst",
+      "Ze willen niet in hun slaapzak blijven.": "bl_te_ver"
+     },
+     "bron": "want anders worden hun spieren",
+     "waar": true,
+     "uitleg": "Er staat: ‘want anders worden hun spieren en botten zwak’. ‘Want’ geeft de reden."
+    },
+    {
+     "id": "jaren",
+     "soort": "conclusie",
+     "vraag": "Hoeveel jaar zit er tussen de reis van Frimout en de tweede reis van De Winne?",
+     "juist": "17 jaar",
+     "fout": {
+      "10 jaar": "bl_niet_alles",
+      "7 jaar": "bl_niet_alles",
+      "9 jaar": "bl_woorden_uit_tekst"
+     },
+     "uitleg": "Frimout vloog in 1992, De Winne voor de tweede keer in 2009. Van 1992 tot 2009 is 17 jaar."
+    },
+    {
+     "id": "toch",
+     "soort": "signaal",
+     "vraag": "De gekleurde zin begint met ‘Toch’. Wat zegt dat woord hier?",
+     "juist": "Het leven daar is lastig, maar ze willen wel terug.",
+     "fout": {
+      "Ze willen niet terug, omdat het lastig is.": "bl_signaal",
+      "Er komt nog een voorbeeld van iets lastigs.": "bl_signaal",
+      "Het gebeurde later.": "bl_signaal"
+     },
+     "licht": "Toch zeggen bijna alle astronauten",
+     "uitleg": "Alles zweeft en ze moeten veel sporten. ‘Toch’ zegt: ondanks dat willen ze meteen opnieuw gaan."
+    },
+    {
+     "id": "titel",
+     "soort": "hoofdgedachte",
+     "vraag": "Welke titel past ook bij de hele tekst?",
+     "juist": "Twee Belgische astronauten",
+     "fout": {
+      "Slapen in een slaapzak": "bl_detail",
+      "De Russische Sojoez-raket": "bl_detail",
+      "Hoe word je piloot?": "bl_eigen_kennis"
+     },
+     "uitleg": "De tekst gaat over Frimout en De Winne, en over hun leven in de ruimte."
+    }
+   ]
+  },
+  {
+   "id": "l6_praline",
+   "leerjaar": "6",
+   "titel": "Een Belgische uitvinding: de praline",
+   "doel": "informeren",
+   "alineas": [
+    [
+     "Wie aan België denkt, denkt vaak aan chocolade.",
+     "Toch groeit de cacaoboom helemaal niet in ons land.",
+     "Hij groeit alleen in warme landen dicht bij de evenaar, zoals Ivoorkust en Ghana."
+    ],
+    [
+     "De cacaobonen zitten in grote vruchten aan de stam van de boom.",
+     "Ze worden gedroogd, gebrand en gemalen.",
+     "Daarna mengen chocolatiers de cacao met suiker, en voor melkchocolade ook met melk."
+    ],
+    [
+     "In 1857 opende de familie Neuhaus een apotheek in een overdekte winkelgalerij in Brussel.",
+     "Om bittere medicijnen lekkerder te maken, verpakten ze die in een laagje chocolade.",
+     "In 1912 bedacht kleinzoon Jean Neuhaus iets nieuws: een schelpje van chocolade met een zachte vulling.",
+     "Dat noemde hij een praline."
+    ],
+    [
+     "Eerst gingen pralines mee in papieren zakjes, en daarin werden ze vaak geplet.",
+     "Daarom ontwierp zijn vrouw Louise Agostini in 1915 een stevig kartonnen doosje: de ballotin.",
+     "Zo'n doosje krijg je vandaag nog in bijna elke chocoladewinkel."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "boom",
+     "soort": "letterlijk",
+     "vraag": "Waar groeit de cacaoboom?",
+     "juist": "in warme landen dicht bij de evenaar",
+     "fout": {
+      "in België": "bl_niet_alles",
+      "in een winkelgalerij in Brussel": "bl_woorden_uit_tekst",
+      "in koude landen in het noorden": "bl_eigen_kennis"
+     },
+     "bron": "dicht bij de evenaar",
+     "waar": true,
+     "uitleg": "Er staat: ‘Hij groeit alleen in warme landen dicht bij de evenaar.’ Niet in België dus."
+    },
+    {
+     "id": "toch",
+     "soort": "signaal",
+     "vraag": "De gekleurde zin begint met ‘Toch’. Wat zegt dat woord hier?",
+     "juist": "Het is anders dan je zou verwachten.",
+     "fout": {
+      "Er komt een reden.": "bl_signaal",
+      "Er komt een voorbeeld.": "bl_signaal",
+      "Het gebeurt later.": "bl_signaal"
+     },
+     "licht": "Toch groeit de cacaoboom",
+     "uitleg": "België is bekend om zijn chocolade. ‘Toch’ zegt: je zou het niet denken, maar cacao groeit hier niet."
+    },
+    {
+     "id": "bonen",
+     "soort": "volgorde",
+     "vraag": "Wat gebeurt er met de cacaobonen voor ze gemalen worden?",
+     "juist": "Ze worden gedroogd en gebrand.",
+     "fout": {
+      "Ze worden gemengd met suiker.": "bl_volgorde",
+      "Ze gaan in een ballotin.": "bl_volgorde",
+      "Ze worden in chocolade verpakt.": "bl_woorden_uit_tekst"
+     },
+     "bron": "Ze worden gedroogd, gebrand en gemalen.",
+     "uitleg": "Er staat: ‘gedroogd, gebrand en gemalen’, in die volgorde. Pas daarna komt de suiker erbij."
+    },
+    {
+     "id": "apotheek",
+     "soort": "oorzaak",
+     "vraag": "Waarom verpakte de apotheek medicijnen in chocolade?",
+     "juist": "Zo smaakten de bittere medicijnen lekkerder.",
+     "fout": {
+      "Zo bleven ze langer goed.": "bl_eigen_kennis",
+      "Chocolade is gezond.": "bl_eigen_kennis",
+      "Zo werden ze niet geplet.": "bl_woorden_uit_tekst"
+     },
+     "bron": "Om bittere medicijnen lekkerder te maken",
+     "waar": true,
+     "uitleg": "Er staat: ‘Om bittere medicijnen lekkerder te maken’. Dat is het doel van de chocolade."
+    },
+    {
+     "id": "ballotin",
+     "soort": "woord",
+     "vraag": "Wat is een ballotin?",
+     "juist": "een stevig kartonnen doosje voor pralines",
+     "fout": {
+      "een papieren zakje": "bl_woorden_uit_tekst",
+      "een praline met een zachte vulling": "bl_woord",
+      "een chocoladewinkel": "bl_woord"
+     },
+     "bron": "een stevig kartonnen doosje",
+     "uitleg": "Er staat: ‘een stevig kartonnen doosje: de ballotin’. Na de dubbelpunt volgt de naam."
+    },
+    {
+     "id": "geplet",
+     "soort": "oorzaak",
+     "vraag": "Waarom ontwierp Louise Agostini de ballotin?",
+     "juist": "In papieren zakjes werden de pralines geplet.",
+     "fout": {
+      "Ze wilde meer pralines verkopen.": "bl_eigen_kennis",
+      "Karton is goedkoper dan papier.": "bl_eigen_kennis",
+      "Jean wilde een cadeau voor zijn vrouw.": "bl_te_ver"
+     },
+     "bron": "daarin werden ze vaak geplet",
+     "waar": true,
+     "uitleg": "De zin begint met ‘Daarom’: de reden staat in de zin ervoor. De pralines werden geplet."
+    },
+    {
+     "id": "hoofd",
+     "soort": "hoofdgedachte",
+     "vraag": "Waarover gaat de tekst vooral?",
+     "juist": "waar chocolade vandaan komt en hoe de praline ontstond",
+     "fout": {
+      "hoe je zelf pralines maakt": "bl_doel",
+      "waarom chocolade gezond is": "bl_eigen_kennis",
+      "de apotheek van de familie Neuhaus": "bl_detail"
+     },
+     "uitleg": "De tekst vertelt over de cacaoboom, over chocolade maken en over de uitvinding van de praline."
+    }
+   ]
+  },
+  {
+   "id": "l6_band",
+   "leerjaar": "6",
+   "titel": "Een lekke band plakken",
+   "doel": "instructie",
+   "alineas": [
+    [
+     "Met een lekke band hoef je niet meteen naar de fietsenmaker.",
+     "Met een plakdoos herstel je hem vaak zelf.",
+     "Vraag wel hulp aan een volwassene als het de eerste keer is."
+    ],
+    {
+     "lijst": [
+      "In een plakdoos zit:",
+      "- twee bandenlichters",
+      "- een schuurpapiertje",
+      "- een tube solutie (lijm)",
+      "- plakkers in verschillende maten"
+     ]
+    },
+    {
+     "lijst": [
+      "1. Haal de band met de bandenlichters van de velg.",
+      "2. Trek de binnenband eruit en pomp hem wat op.",
+      "3. Houd hem in water: waar bubbels komen, zit het gat.",
+      "4. Droog de plek en schuur ze ruw.",
+      "5. Smeer solutie rond het gat en laat ze even drogen.",
+      "6. Druk de plakker er stevig op.",
+      "7. Steek de binnenband terug en pomp de band op."
+     ]
+    },
+    [
+     "Kijk ook aan de binnenkant van de buitenband of er nog een glasscherf of een doorn in zit.",
+     "Anders heb je morgen opnieuw een lekke band."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "lichters",
+     "soort": "letterlijk",
+     "vraag": "Waarvoor dienen de bandenlichters?",
+     "juist": "om de band van de velg te halen",
+     "fout": {
+      "om de band op te pompen": "bl_woorden_uit_tekst",
+      "om het gat te zoeken": "bl_woorden_uit_tekst",
+      "om de band harder te maken": "bl_eigen_kennis"
+     },
+     "bron": "Haal de band met de bandenlichters",
+     "waar": true,
+     "uitleg": "Stap 1: ‘Haal de band met de bandenlichters van de velg.’"
+    },
+    {
+     "id": "gat",
+     "soort": "letterlijk",
+     "vraag": "Hoe vind je het gat?",
+     "juist": "Je houdt de binnenband in water en zoekt bubbels.",
+     "fout": {
+      "Je luistert of er lucht ontsnapt.": "bl_eigen_kennis",
+      "Je kijkt in de buitenband.": "bl_woorden_uit_tekst",
+      "Je schuurt de band ruw.": "bl_volgorde"
+     },
+     "bron": "waar bubbels komen",
+     "waar": true,
+     "uitleg": "Stap 3: ‘Houd hem in water: waar bubbels komen, zit het gat.’"
+    },
+    {
+     "id": "voor",
+     "soort": "volgorde",
+     "vraag": "Wat doe je vlak voor je de plakker aandrukt?",
+     "juist": "solutie rond het gat smeren en even laten drogen",
+     "fout": {
+      "de plek ruw schuren": "bl_volgorde",
+      "de binnenband terugsteken": "bl_volgorde",
+      "de band oppompen": "bl_volgorde"
+     },
+     "bron": "Smeer solutie rond het gat",
+     "uitleg": "Stap 5 komt vlak voor stap 6: eerst de solutie, dan de plakker."
+    },
+    {
+     "id": "solutie",
+     "soort": "woord",
+     "vraag": "Wat is ‘solutie’ in deze tekst?",
+     "juist": "lijm",
+     "fout": {
+      "water": "bl_woord",
+      "een soort plakker": "bl_woorden_uit_tekst",
+      "de oplossing van een raadsel": "bl_eigen_kennis"
+     },
+     "bron": "een tube solutie (lijm)",
+     "uitleg": "In het lijstje staat het tussen haakjes: ‘een tube solutie (lijm)’."
+    },
+    {
+     "id": "buiten",
+     "soort": "oorzaak",
+     "vraag": "Waarom kijk je ook in de buitenband?",
+     "juist": "Een scherf of doorn erin maakt de band opnieuw lek.",
+     "fout": {
+      "Daar zit het gat meestal.": "bl_te_ver",
+      "Zo kan je de band oppompen.": "bl_eigen_kennis",
+      "Zo vind je de bandenlichters.": "bl_woorden_uit_tekst"
+     },
+     "bron": "Anders heb je morgen opnieuw",
+     "uitleg": "Er staat: ‘Anders heb je morgen opnieuw een lekke band.’ De scherf zou een nieuw gat maken."
+    },
+    {
+     "id": "lijm",
+     "soort": "conclusie",
+     "vraag": "Je plakdoos heeft geen solutie meer. Wat is dan het probleem?",
+     "juist": "De plakker blijft niet goed plakken.",
+     "fout": {
+      "Je vindt het gat niet.": "bl_niet_alles",
+      "Je kan de band niet oppompen.": "bl_eigen_kennis",
+      "Je kan de band niet van de velg halen.": "bl_woorden_uit_tekst"
+     },
+     "uitleg": "Solutie is lijm. Zonder lijm blijft de plakker niet op het gat zitten."
+    },
+    {
+     "id": "soort",
+     "soort": "kenmerk",
+     "vraag": "Waaraan zie je dat dit een instructie is?",
+     "juist": "Er staan genummerde stappen in.",
+     "fout": {
+      "Er staan tussentitels in.": "ts_kenmerk",
+      "De regels rijmen.": "ts_kenmerk",
+      "Er staat een aanspreking en een groet in.": "ts_kenmerk"
+     },
+     "uitleg": "Een instructie zegt wat je nodig hebt en welke stappen je na elkaar doet."
+    }
+   ]
+  },
+  {
+   "id": "l6_vlaggenroof",
+   "leerjaar": "6",
+   "titel": "Spelregels: vlaggenroof",
+   "doel": "instructie",
+   "alineas": [
+    [
+     "Vlaggenroof is een spel voor buiten, met twee ploegen van minstens vijf spelers."
+    ],
+    {
+     "kop": "Wat heb je nodig?"
+    },
+    {
+     "lijst": [
+      "- een groot speelveld, bijvoorbeeld een grasveld",
+      "- twee vlaggen of twee sjaaltjes",
+      "- linten in twee kleuren"
+     ]
+    },
+    {
+     "kop": "Zo speel je"
+    },
+    [
+     "Trek een middenlijn over het veld.",
+     "Elke ploeg legt haar vlag achteraan op haar eigen helft.",
+     "Elke speler draagt een lint in de kleur van zijn ploeg.",
+     "Wie op de helft van de andere ploeg komt, mag getikt worden.",
+     "Ben je getikt, dan ga je naar de gevangenis: een cirkel naast de vlag van de tegenstander.",
+     "Een ploeggenoot kan je bevrijden door je een hand te geven."
+    ],
+    {
+     "kop": "Wie wint?"
+    },
+    [
+     "De ploeg die de vlag van de andere ploeg naar haar eigen helft brengt, wint.",
+     "Wie de vlag draagt en getikt wordt, moet ze terugleggen.",
+     "Speel eerlijk: wie getikt is, zegt het meteen."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "zoeken",
+     "soort": "leesaanpak",
+     "vraag": "Je wil weten hoe je het spel wint. Onder welke tussentitel kijk je?",
+     "juist": "Wie wint?",
+     "fout": {
+      "Wat heb je nodig?": "bl_leesaanpak",
+      "Zo speel je": "bl_leesaanpak",
+      "Spelregels: vlaggenroof": "bl_leesaanpak"
+     },
+     "uitleg": "Elke tussentitel zegt waarover dat stuk gaat. Hoe je wint, staat onder ‘Wie wint?’."
+    },
+    {
+     "id": "spelers",
+     "soort": "letterlijk",
+     "vraag": "Hoeveel spelers telt een ploeg minstens?",
+     "juist": "vijf",
+     "fout": {
+      "twee": "bl_woorden_uit_tekst",
+      "tien": "bl_te_ver",
+      "zeven": "bl_eigen_kennis"
+     },
+     "bron": "minstens vijf spelers",
+     "waar": true,
+     "uitleg": "Er staat: ‘twee ploegen van minstens vijf spelers’. Twee is het aantal ploegen."
+    },
+    {
+     "id": "haar",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat twee keer ‘haar’. Wie of wat is dat?",
+     "juist": "de ploeg",
+     "fout": {
+      "de vlag": "bl_verwijs_dichtstbij",
+      "de middenlijn": "bl_verwijs_dichtstbij",
+      "een meisje": "bl_eigen_kennis"
+     },
+     "licht": "Elke ploeg legt haar vlag",
+     "uitleg": "Elke ploeg legt de vlag van haar ploeg op haar eigen helft. ‘Haar’ wijst naar ‘elke ploeg’."
+    },
+    {
+     "id": "cirkel",
+     "soort": "letterlijk",
+     "vraag": "Waar is de gevangenis?",
+     "juist": "in een cirkel naast de vlag van de tegenstander",
+     "fout": {
+      "naast de vlag van je eigen ploeg": "bl_woorden_uit_tekst",
+      "op de middenlijn": "bl_eigen_kennis",
+      "buiten het speelveld": "bl_eigen_kennis"
+     },
+     "bron": "een cirkel naast de vlag van de tegenstander",
+     "waar": true,
+     "uitleg": "Er staat: ‘de gevangenis: een cirkel naast de vlag van de tegenstander’."
+    },
+    {
+     "id": "vrij",
+     "soort": "conclusie",
+     "vraag": "Sam zit in de gevangenis. Hoe kan hij vrijkomen?",
+     "juist": "Een ploeggenoot geeft hem een hand.",
+     "fout": {
+      "Hij zegt dat hij getikt is.": "bl_woorden_uit_tekst",
+      "Hij wacht tot het spel gedaan is.": "bl_eigen_kennis",
+      "Hij tikt iemand van de andere ploeg.": "bl_te_ver"
+     },
+     "bron": "Een ploeggenoot kan je bevrijden",
+     "uitleg": "Er staat: ‘Een ploeggenoot kan je bevrijden door je een hand te geven.’"
+    },
+    {
+     "id": "lies",
+     "soort": "conclusie",
+     "vraag": "Lies draagt de vlag en wordt getikt. Wat moet ze met de vlag doen?",
+     "juist": "ze terugleggen",
+     "fout": {
+      "ze snel naar haar eigen helft brengen": "bl_niet_alles",
+      "ze aan een ploeggenoot geven": "bl_eigen_kennis",
+      "ze meenemen naar de gevangenis": "bl_te_ver"
+     },
+     "bron": "moet ze terugleggen",
+     "uitleg": "Er staat: ‘Wie de vlag draagt en getikt wordt, moet ze terugleggen.’"
+    },
+    {
+     "id": "soort",
+     "soort": "kenmerk",
+     "vraag": "Waaraan zie je dat dit spelregels zijn?",
+     "juist": "Je leest wat je nodig hebt en hoe je speelt.",
+     "fout": {
+      "Er staat een aanspreking en een groet in.": "ts_kenmerk",
+      "De regels rijmen.": "ts_kenmerk",
+      "Iemand vertelt wat hij gisteren beleefde.": "ts_kenmerk"
+     },
+     "uitleg": "Spelregels zijn een soort instructie: wat je nodig hebt, hoe je speelt en wie wint."
+    }
+   ]
+  },
+  {
+   "id": "l6_gsm",
+   "leerjaar": "6",
+   "titel": "Een gsm-verbod op school?",
+   "doel": "overtuigen",
+   "alineas": [
+    [
+     "Onze school denkt na over een gsm-verbod.",
+     "In de schoolkrant schreven twee leerlingen van het zesde leerjaar wat ze ervan vinden."
+    ],
+    {
+     "kop": "Yasmine: ‘Ja, een verbod!’"
+    },
+    [
+     "Op de speelplaats zie ik steeds meer kinderen alleen naar een scherm staren.",
+     "Vroeger speelden we samen voetbal of tikkertje.",
+     "Bovendien worden er soms foto's doorgestuurd zonder dat iemand dat wil.",
+     "Op een school in de buurt kwam er vorig jaar een verbod.",
+     "Daar spelen de kinderen nu weer veel meer samen.",
+     "Een verbod lijkt me de beste oplossing: de gsm blijft thuis of in de boekentas."
+    ],
+    {
+     "kop": "Ruben: ‘Nee, maak afspraken!’"
+    },
+    [
+     "Ik vind ook dat we op de speelplaats moeten spelen.",
+     "Maar ik fiets alleen naar school, en mijn ouders willen me na school kunnen bellen.",
+     "Ook gebruiken we de gsm soms in de klas, om iets op te zoeken.",
+     "Een verbod zonder uitleg werkt volgens mij niet: dan nemen kinderen hun gsm stiekem toch mee.",
+     "Laat ons daarom afspraken maken: de gsm uit tijdens de les en op de speelplaats, en pas weer aan na de bel."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "eens",
+     "soort": "vergelijk",
+     "vraag": "Waarover zijn Yasmine en Ruben het eens?",
+     "juist": "Op de speelplaats moet je samen spelen.",
+     "fout": {
+      "De gsm moet thuisblijven.": "bl_vergelijk",
+      "De gsm is handig in de klas.": "bl_vergelijk",
+      "Er moet een gsm-verbod komen.": "bl_vergelijk"
+     },
+     "bron": "Ik vind ook dat we op de speelplaats",
+     "uitleg": "Yasmine mist het samen spelen. Ruben schrijft: ‘Ik vind ook dat we op de speelplaats moeten spelen.’"
+    },
+    {
+     "id": "foto",
+     "soort": "letterlijk",
+     "vraag": "Welke reden geeft Yasmine voor een verbod?",
+     "juist": "Er worden soms foto's doorgestuurd die iemand niet wil.",
+     "fout": {
+      "Ze fietst alleen naar school.": "bl_vergelijk",
+      "Een gsm is te duur.": "bl_eigen_kennis",
+      "Je kan er in de klas mee opzoeken.": "bl_vergelijk"
+     },
+     "bron": "foto's doorgestuurd",
+     "waar": true,
+     "uitleg": "Yasmine schrijft dat er soms foto's doorgestuurd worden zonder dat iemand dat wil."
+    },
+    {
+     "id": "maar",
+     "soort": "signaal",
+     "vraag": "De gekleurde zin begint met ‘Maar’. Wat doet Ruben daar?",
+     "juist": "Hij geeft een reden tegen een verbod.",
+     "fout": {
+      "Hij is het helemaal eens met Yasmine.": "bl_signaal",
+      "Hij geeft een voorbeeld van een spel.": "bl_signaal",
+      "Hij vertelt wat er later gebeurt.": "bl_signaal"
+     },
+     "licht": "Maar ik fiets alleen naar school",
+     "uitleg": "Eerst is Ruben het eens met Yasmine. Met ‘Maar’ komt het verschil: hij heeft de gsm nodig."
+    },
+    {
+     "id": "wil",
+     "soort": "vergelijk",
+     "vraag": "Wat wil Ruben in de plaats van een verbod?",
+     "juist": "afspraken over wanneer de gsm uit moet",
+     "fout": {
+      "dat de gsm thuisblijft": "bl_vergelijk",
+      "dat er geen foto's meer gemaakt worden": "bl_woorden_uit_tekst",
+      "dat elke leerling een gsm krijgt": "bl_te_ver"
+     },
+     "bron": "Laat ons daarom afspraken maken",
+     "waar": true,
+     "uitleg": "Ruben schrijft: ‘Laat ons daarom afspraken maken’: de gsm uit in de les en op de speelplaats."
+    },
+    {
+     "id": "feit",
+     "soort": "mening",
+     "vraag": "Welke zin is een feit?",
+     "juist": "Onze school denkt na over een gsm-verbod.",
+     "fout": {
+      "Een verbod lijkt me de beste oplossing.": "bl_feit_mening",
+      "Ik vind ook dat we op de speelplaats moeten spelen.": "bl_feit_mening",
+      "Laat ons afspraken maken.": "bl_feit_mening"
+     },
+     "uitleg": "Of de school erover nadenkt, kan je nagaan. ‘Lijkt me’, ‘vind’ en ‘laat ons’ zeggen wat iemand wil of vindt."
+    },
+    {
+     "id": "handig",
+     "soort": "vergelijk",
+     "vraag": "Wie zou zeggen: ‘Een gsm kan soms handig zijn’?",
+     "juist": "Ruben",
+     "fout": {
+      "Yasmine": "bl_vergelijk",
+      "Yasmine en Ruben allebei niet": "bl_vergelijk",
+      "de directeur": "bl_eigen_kennis"
+     },
+     "uitleg": "Ruben noemt twee keer dat de gsm handig is: om zijn ouders te bellen en om iets op te zoeken."
+    },
+    {
+     "id": "doel",
+     "soort": "doel",
+     "vraag": "Waarom staan er twee stukken in deze tekst?",
+     "juist": "Zo lees je twee meningen over hetzelfde.",
+     "fout": {
+      "Zo leer je hoe een gsm werkt.": "bl_doel",
+      "Zo lees je twee verhalen.": "ts_kenmerk",
+      "Yasmine en Ruben maken ruzie.": "bl_te_ver"
+     },
+     "uitleg": "Twee leerlingen geven elk hun mening over hetzelfde: een gsm-verbod. Zo kan jij ze vergelijken."
+    }
+   ]
+  },
+  {
+   "id": "l6_pretpark",
+   "leerjaar": "6",
+   "titel": "Mijn dag in Avonturia",
+   "doel": "overtuigen",
+   "alineas": [
+    [
+     "Hoi, ik ben Kato, en op mijn blog vertel ik over leuke uitstappen.",
+     "Vorige zaterdag mocht ik gratis een dag naar pretpark Avonturia, met mijn hele familie."
+    ],
+    [
+     "Wat een dag!",
+     "De nieuwe achtbaan, de Draak, is de snelste van het land.",
+     "Hij haalt 90 kilometer per uur.",
+     "Mijn broer vond hem eng, maar ik wou meteen nog eens.",
+     "Het eten in het park was het lekkerste dat ik ooit at."
+    ],
+    [
+     "Bij sommige attracties moesten we wel een uur aanschuiven.",
+     "Met de app van het park zie je gelukkig waar het het rustigst is.",
+     "Tussendoor keken we naar een show met papegaaien die konden praten."
+    ],
+    [
+     "Een ticket kost 39 euro per persoon.",
+     "Volgens mij is Avonturia het beste pretpark ter wereld.",
+     "Koop je ticket via de link onder dit bericht, dan krijg je 10 procent korting!"
+    ],
+    [
+     "Dit bericht is gemaakt in samenwerking met Avonturia."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "gratis",
+     "soort": "betrouwbaar",
+     "vraag": "Waarom moet je opletten met wat Kato schrijft?",
+     "juist": "Ze kreeg de dag gratis van het pretpark.",
+     "fout": {
+      "Ze is nog maar een kind.": "bl_betrouwbaar",
+      "Haar broer vond de achtbaan eng.": "bl_woorden_uit_tekst",
+      "Ze ging met haar hele familie.": "bl_woorden_uit_tekst"
+     },
+     "bron": "mocht ik gratis een dag",
+     "waar": true,
+     "uitleg": "Wie iets gratis krijgt, schrijft er sneller alleen goede dingen over."
+    },
+    {
+     "id": "snel",
+     "soort": "letterlijk",
+     "vraag": "Hoe snel gaat de Draak?",
+     "juist": "90 kilometer per uur",
+     "fout": {
+      "39 kilometer per uur": "bl_woorden_uit_tekst",
+      "10 kilometer per uur": "bl_woorden_uit_tekst",
+      "het snelst van de wereld": "bl_te_ver"
+     },
+     "bron": "Hij haalt 90 kilometer per uur.",
+     "waar": true,
+     "uitleg": "Er staat: ‘Hij haalt 90 kilometer per uur.’ 39 is de prijs, 10 de korting."
+    },
+    {
+     "id": "hij",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘Hij’. Wie of wat is dat?",
+     "juist": "de achtbaan de Draak",
+     "fout": {
+      "het pretpark": "bl_verwijs_dichtstbij",
+      "de broer van Kato": "bl_eigen_kennis",
+      "het land": "bl_verwijs_dichtstbij"
+     },
+     "bron": "De nieuwe achtbaan, de Draak",
+     "licht": "Hij haalt 90 kilometer per uur.",
+     "uitleg": "In de zin ervoor gaat het over de achtbaan, de Draak. Die haalt 90 kilometer per uur."
+    },
+    {
+     "id": "feit",
+     "soort": "mening",
+     "vraag": "Welke zin is een feit?",
+     "juist": "Een ticket kost 39 euro per persoon.",
+     "fout": {
+      "Volgens mij is Avonturia het beste pretpark.": "bl_feit_mening",
+      "Het eten was het lekkerste dat ik ooit at.": "bl_feit_mening",
+      "Wat een dag!": "bl_feit_mening"
+     },
+     "uitleg": "De prijs kan je nagaan. ‘Volgens mij’, ‘het lekkerste’ en ‘Wat een dag!’ zeggen wat Kato vindt."
+    },
+    {
+     "id": "samen",
+     "soort": "betrouwbaar",
+     "vraag": "Wat betekent de gekleurde zin?",
+     "juist": "Het pretpark werkte mee aan dit bericht.",
+     "fout": {
+      "Kato werkt in het pretpark.": "bl_te_ver",
+      "Kato schreef het samen met haar broer.": "bl_eigen_kennis",
+      "Het bericht is gratis te lezen.": "bl_woord"
+     },
+     "licht": "Dit bericht is gemaakt in samenwerking",
+     "uitleg": "‘In samenwerking met’ wil zeggen: het pretpark hielp mee en betaalde mee. Het is eigenlijk reclame."
+    },
+    {
+     "id": "doel",
+     "soort": "doel",
+     "vraag": "Wat wil het pretpark met dit bericht?",
+     "juist": "dat jij een ticket koopt",
+     "fout": {
+      "dat jij leert hoe een achtbaan werkt": "bl_doel",
+      "dat Kato een leuke dag heeft": "bl_detail",
+      "dat jij zelf een blog begint": "bl_te_ver"
+     },
+     "bron": "Koop je ticket via de link",
+     "uitleg": "Er staat een link met korting om een ticket te kopen. Het bericht wil je overtuigen om te gaan."
+    }
+   ]
+  },
+  {
+   "id": "l6_bos",
+   "leerjaar": "6",
+   "titel": "Red het Kastanjebos",
+   "doel": "overtuigen",
+   "alineas": [
+    [
+     "Beste burgemeester,"
+    ],
+    [
+     "Wij zijn de leerlingen van het zesde leerjaar van basisschool De Linde.",
+     "In de krant lazen we dat de gemeente het Kastanjebos wil kappen om er een parking te bouwen.",
+     "Daar zijn we het niet mee eens."
+    ],
+    [
+     "Het bos is de enige plek in onze buurt waar kinderen veilig in de natuur kunnen spelen.",
+     "Er leven eekhoorns, spechten en zelfs een familie vossen.",
+     "Bovendien maken de bomen de lucht schoner, en die is in onze straat al vuil genoeg door het verkeer."
+    ],
+    [
+     "We begrijpen dat er te weinig parkeerplaatsen zijn.",
+     "Toch kunnen die ook ergens anders komen, bijvoorbeeld onder het nieuwe sportcentrum."
+    ],
+    [
+     "Daarom vragen we u: laat het Kastanjebos staan.",
+     "Al 214 mensen uit de buurt zetten hun handtekening onder deze petitie."
+    ],
+    [
+     "Met vriendelijke groeten,",
+     "Klas 6B van De Linde"
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "kappen",
+     "soort": "letterlijk",
+     "vraag": "Wat wil de gemeente met het bos doen?",
+     "juist": "het kappen en er een parking bouwen",
+     "fout": {
+      "er een sportcentrum bouwen": "bl_woorden_uit_tekst",
+      "er meer bomen planten": "bl_eigen_kennis",
+      "er een speeltuin maken": "bl_eigen_kennis"
+     },
+     "bron": "wil kappen om er een parking te bouwen",
+     "waar": true,
+     "uitleg": "Er staat: de gemeente wil het Kastanjebos kappen om er een parking te bouwen."
+    },
+    {
+     "id": "daar",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘Daar’. Waarmee zijn de leerlingen het niet eens?",
+     "juist": "dat het bos gekapt wordt voor een parking",
+     "fout": {
+      "dat ze het in de krant lazen": "bl_verwijs_dichtstbij",
+      "dat ze in het zesde leerjaar zitten": "bl_verwijs_dichtstbij",
+      "dat de lucht vuil is": "bl_eigen_kennis"
+     },
+     "bron": "wil kappen om er een parking te bouwen",
+     "licht": "Daar zijn we het niet mee eens.",
+     "uitleg": "‘Daar’ wijst naar de zin ervoor: de gemeente wil het bos kappen voor een parking."
+    },
+    {
+     "id": "reden",
+     "soort": "letterlijk",
+     "vraag": "Welke reden geven de leerlingen om het bos te houden?",
+     "juist": "Er leven eekhoorns, spechten en vossen.",
+     "fout": {
+      "Er zijn te weinig parkeerplaatsen.": "bl_woorden_uit_tekst",
+      "Het sportcentrum is nieuw.": "bl_woorden_uit_tekst",
+      "Kastanjes zijn lekker.": "bl_eigen_kennis"
+     },
+     "bron": "Er leven eekhoorns",
+     "waar": true,
+     "uitleg": "De leerlingen schrijven: ‘Er leven eekhoorns, spechten en zelfs een familie vossen.’"
+    },
+    {
+     "id": "toch",
+     "soort": "signaal",
+     "vraag": "De gekleurde zin begint met ‘Toch’. Wat doen de leerlingen daar?",
+     "juist": "Ze stellen een andere plek voor de parking voor.",
+     "fout": {
+      "Ze geven een reden voor de parking.": "bl_signaal",
+      "Ze geven een voorbeeld van een dier.": "bl_signaal",
+      "Ze vertellen wat er later gebeurt.": "bl_signaal"
+     },
+     "licht": "Toch kunnen die ook ergens anders komen",
+     "uitleg": "Eerst geven ze toe: er zijn te weinig parkeerplaatsen. ‘Toch’: die kunnen ook ergens anders komen."
+    },
+    {
+     "id": "petitie",
+     "soort": "woord",
+     "vraag": "Wat is een petitie?",
+     "juist": "een brief met een vraag, die veel mensen ondertekenen",
+     "fout": {
+      "een artikel in de krant": "bl_woord",
+      "een plan voor een parking": "bl_woorden_uit_tekst",
+      "een soort boom": "bl_eigen_kennis"
+     },
+     "bron": "onder deze petitie",
+     "uitleg": "214 mensen zetten hun handtekening onder deze brief. Zo'n brief met een vraag heet een petitie."
+    },
+    {
+     "id": "handtekening",
+     "soort": "conclusie",
+     "vraag": "Waarom schrijven de leerlingen dat 214 mensen tekenden?",
+     "juist": "Zo ziet de burgemeester dat veel mensen het bos willen houden.",
+     "fout": {
+      "Zo weet je hoeveel leerlingen in de klas zitten.": "bl_te_ver",
+      "Zo weet de burgemeester wie er wil parkeren.": "bl_eigen_kennis",
+      "Zo tellen ze de bomen in het bos.": "bl_eigen_kennis"
+     },
+     "bron": "Al 214 mensen",
+     "uitleg": "Hoe meer mensen tekenen, hoe sterker de vraag. Dat helpt om de burgemeester te overtuigen."
+    },
+    {
+     "id": "soort",
+     "soort": "kenmerk",
+     "vraag": "Waaraan zie je dat dit een brief is?",
+     "juist": "Er staat een aanspreking, een groet en wie hem schreef.",
+     "fout": {
+      "Er staan genummerde stappen in.": "ts_kenmerk",
+      "Er staan tussentitels boven elk stuk.": "ts_kenmerk",
+      "De regels rijmen.": "ts_kenmerk"
+     },
+     "uitleg": "‘Beste burgemeester’ is de aanspreking, ‘Met vriendelijke groeten’ de groet, en dan wie hem schreef."
+    },
+    {
+     "id": "doel",
+     "soort": "doel",
+     "vraag": "Wat willen de leerlingen bereiken?",
+     "juist": "dat de burgemeester het bos laat staan",
+     "fout": {
+      "dat er meer parkeerplaatsen komen": "bl_woorden_uit_tekst",
+      "dat de burgemeester hun school bezoekt": "bl_te_ver",
+      "dat mensen meer leren over vossen": "bl_detail"
+     },
+     "bron": "laat het Kastanjebos staan",
+     "uitleg": "Ze vragen het letterlijk: ‘laat het Kastanjebos staan’. Ze willen de burgemeester overtuigen."
+    }
+   ]
+  },
+  {
+   "id": "l6_auditie",
+   "leerjaar": "6",
+   "titel": "De auditie",
+   "doel": "genieten",
+   "alineas": [
+    [
+     "Mijn handen waren nat van het zweet.",
+     "Achter het gordijn hoorde ik juf Ilse roepen: ‘Elif, jij bent aan de beurt!’",
+     "Ik wilde zo graag de hoofdrol in de musical van onze school."
+    ],
+    [
+     "Ik stapte het podium op.",
+     "In de zaal zaten de juffen, de meester van het vijfde en de helft van mijn klas.",
+     "Ik begon te zingen, maar na drie zinnen was ik de tekst kwijt.",
+     "Het werd doodstil.",
+     "Ik voelde mijn wangen rood worden en wilde het liefst wegrennen."
+    ],
+    [
+     "Toen zag ik Jonas op de eerste rij.",
+     "Hij stak zijn duim op en zong zacht de volgende zin mee.",
+     "Plots wist ik het weer.",
+     "Ik zong het lied helemaal uit, luider dan ooit."
+    ],
+    [
+     "Een week later hing de lijst aan het prikbord.",
+     "De hoofdrol ging naar Fien.",
+     "Ik werd de verteller, een rol met veel tekst.",
+     "Eerst was ik teleurgesteld.",
+     "Maar toen Jonas zei dat hij samen met mij mijn tekst zou oefenen, moest ik lachen.",
+     "Misschien is een rol niet het belangrijkste, maar wel wie er naast je staat."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "wie",
+     "soort": "verteller",
+     "vraag": "Wie vertelt dit verhaal?",
+     "juist": "Elif, het meisje van de auditie",
+     "fout": {
+      "juf Ilse": "lt_verteller",
+      "Jonas": "lt_verteller",
+      "iemand die niet in het verhaal meespeelt": "lt_verteller"
+     },
+     "uitleg": "Er staat ‘ik’ buiten de gesprekken, en juf Ilse roept ‘Elif’ naar die ik. Elif vertelt zelf."
+    },
+    {
+     "id": "waar",
+     "soort": "plaats_tijd",
+     "vraag": "Waar doet Elif de auditie?",
+     "juist": "op het podium van de school",
+     "fout": {
+      "in de klas van de meester": "lt_tijd_plaats",
+      "op de speelplaats": "lt_tijd_plaats",
+      "in een theater in de stad": "bl_eigen_kennis"
+     },
+     "bron": "Ik stapte het podium op.",
+     "uitleg": "Elif staat achter het gordijn en stapt dan het podium op. De musical is van haar school."
+    },
+    {
+     "id": "gevoel",
+     "soort": "conclusie",
+     "vraag": "Hoe voelt Elif zich als ze de tekst kwijt is?",
+     "juist": "beschaamd en bang",
+     "fout": {
+      "boos op Jonas": "bl_te_ver",
+      "blij en trots": "bl_niet_alles",
+      "verveeld": "bl_eigen_kennis"
+     },
+     "bron": "Ik voelde mijn wangen rood worden",
+     "uitleg": "Haar wangen worden rood en ze wil het liefst wegrennen. Zo voel je je als je je schaamt."
+    },
+    {
+     "id": "weer",
+     "soort": "oorzaak",
+     "vraag": "Waardoor weet Elif de tekst plots weer?",
+     "juist": "Jonas zingt zacht de volgende zin mee.",
+     "fout": {
+      "Juf Ilse roept haar naam.": "bl_woorden_uit_tekst",
+      "Ze leest de tekst op het prikbord.": "bl_woorden_uit_tekst",
+      "De zaal begint te klappen.": "bl_eigen_kennis"
+     },
+     "bron": "zong zacht de volgende zin mee",
+     "waar": true,
+     "uitleg": "Jonas steekt zijn duim op en zingt zacht de volgende zin. ‘Plots wist ik het weer.’"
+    },
+    {
+     "id": "jonas",
+     "soort": "personage",
+     "vraag": "Wat voor iemand is Jonas voor Elif?",
+     "juist": "een vriend die haar helpt",
+     "fout": {
+      "een jongen die haar uitlacht": "bl_te_ver",
+      "de meester van het vijfde": "bl_woorden_uit_tekst",
+      "de jongen met de hoofdrol": "bl_niet_alles"
+     },
+     "bron": "Hij stak zijn duim op",
+     "uitleg": "Jonas helpt Elif op het podium, en later wil hij met haar oefenen. Hij is een echte vriend."
+    },
+    {
+     "id": "rol",
+     "soort": "letterlijk",
+     "vraag": "Welke rol krijgt Elif?",
+     "juist": "de verteller",
+     "fout": {
+      "de hoofdrol": "bl_niet_alles",
+      "geen rol": "bl_eigen_kennis",
+      "de rol van juf Ilse": "bl_woorden_uit_tekst"
+     },
+     "bron": "Ik werd de verteller",
+     "waar": true,
+     "uitleg": "De hoofdrol ging naar Fien. Er staat: ‘Ik werd de verteller, een rol met veel tekst.’"
+    },
+    {
+     "id": "thema",
+     "soort": "thema",
+     "vraag": "Waar gaat dit verhaal eigenlijk over?",
+     "juist": "dat een goede vriend belangrijker is dan de hoofdrol",
+     "fout": {
+      "een musical": "lt_thema_onderwerp",
+      "een prikbord op school": "lt_thema_onderwerp",
+      "hoe je leert zingen": "lt_thema_onderwerp"
+     },
+     "uitleg": "De laatste zin zegt het: niet de rol is het belangrijkste, maar wie er naast je staat."
+    }
+   ]
+  },
+  {
+   "id": "l6_brief",
+   "leerjaar": "6",
+   "titel": "De brief in de muur",
+   "doel": "genieten",
+   "alineas": [
+    [
+     "Toen de werkmannen de oude keuken van oma afbraken, viel er iets uit de muur.",
+     "Het was een vergeelde envelop.",
+     "Milan raapte hem op en las de datum op de stempel: 12 juni 1958."
+    ],
+    [
+     "In de envelop zat een brief, geschreven met een vulpen.",
+     "‘Lieve Marcel,’ stond er.",
+     "‘Gisteren was ik op de wereldtentoonstelling in Brussel.",
+     "Ik stond in het Atomium, helemaal bovenaan, en ik zag de hele stad.",
+     "Er waren paviljoenen uit landen van over de hele wereld.",
+     "Kom jij ook nog, voor de zomer voorbij is?’",
+     "Onderaan stond: ‘Je zus, Jeanne.’"
+    ],
+    [
+     "Milan liep met de brief naar de zetel waar oma zat.",
+     "Ze zette haar bril op en las.",
+     "Toen begon ze te glimlachen.",
+     "Ze vertelde dat Jeanne haar moeder was, en Marcel haar oom.",
+     "Marcel woonde in Frankrijk en heeft de brief nooit gekregen.",
+     "Waarschijnlijk was hij achter de kast gevallen en zo in de muur beland."
+    ],
+    [
+     "Die zondag nam oma Milan mee naar het Atomium.",
+     "Helemaal bovenaan keken ze samen uit over Brussel, net zoals Jeanne meer dan zestig jaar eerder."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "jaar",
+     "soort": "plaats_tijd",
+     "vraag": "In welk jaar schreef Jeanne de brief?",
+     "juist": "in 1958",
+     "fout": {
+      "vandaag": "lt_tijd_plaats",
+      "in 1985": "lt_tijd_plaats",
+      "in 2008": "lt_tijd_plaats"
+     },
+     "bron": "12 juni 1958",
+     "waar": true,
+     "uitleg": "Op de stempel staat 12 juni 1958. Dat is meer dan zestig jaar voor Milan de brief vond."
+    },
+    {
+     "id": "gisteren",
+     "soort": "letterlijk",
+     "vraag": "Waar was Jeanne de dag voor ze de brief schreef?",
+     "juist": "op de wereldtentoonstelling in Brussel",
+     "fout": {
+      "bij Marcel in Frankrijk": "bl_woorden_uit_tekst",
+      "in de keuken van oma": "bl_eigen_kennis",
+      "in een paviljoen in Frankrijk": "bl_te_ver"
+     },
+     "bron": "Gisteren was ik op de wereldtentoonstelling",
+     "waar": true,
+     "uitleg": "Jeanne schrijft: ‘Gisteren was ik op de wereldtentoonstelling in Brussel.’"
+    },
+    {
+     "id": "paviljoen",
+     "soort": "woord",
+     "vraag": "Wat is een paviljoen in de gekleurde zin?",
+     "juist": "een gebouw van een land op de tentoonstelling",
+     "fout": {
+      "een vlag van een land": "bl_woord",
+      "een tent om in te slapen": "bl_eigen_kennis",
+      "een toren zoals het Atomium": "bl_woorden_uit_tekst"
+     },
+     "licht": "Er waren paviljoenen",
+     "uitleg": "Er waren paviljoenen ‘uit landen van over de hele wereld’: elk land had er een eigen gebouw."
+    },
+    {
+     "id": "jeanne",
+     "soort": "conclusie",
+     "vraag": "Wie was Jeanne voor Milan?",
+     "juist": "zijn overgrootmoeder",
+     "fout": {
+      "zijn oma": "bl_niet_alles",
+      "zijn tante": "bl_te_ver",
+      "een vriendin van oma": "bl_eigen_kennis"
+     },
+     "bron": "Jeanne haar moeder was",
+     "uitleg": "Jeanne was de moeder van oma. De moeder van je oma is je overgrootmoeder."
+    },
+    {
+     "id": "hij",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘hij’. Wie of wat is dat?",
+     "juist": "de brief",
+     "fout": {
+      "Marcel": "bl_verwijs_dichtstbij",
+      "de oom van oma": "bl_verwijs_dichtstbij",
+      "de vulpen": "bl_eigen_kennis"
+     },
+     "licht": "Waarschijnlijk was hij achter de kast gevallen",
+     "uitleg": "De brief is achter de kast gevallen. Marcel woonde in Frankrijk: hij kan niet in de muur beland zijn."
+    },
+    {
+     "id": "verteller",
+     "soort": "verteller",
+     "vraag": "Wie vertelt dit verhaal?",
+     "juist": "iemand die niet in het verhaal meespeelt",
+     "fout": {
+      "Milan": "lt_verteller",
+      "oma": "lt_verteller",
+      "Jeanne": "lt_verteller"
+     },
+     "uitleg": "Er staat ‘ik’ alleen in de brief van Jeanne. De rest vertelt iemand over Milan en oma: van buitenaf."
+    },
+    {
+     "id": "thema",
+     "soort": "thema",
+     "vraag": "Waar gaat dit verhaal eigenlijk over?",
+     "juist": "hoe een oude brief oma en Milan aan vroeger doet denken",
+     "fout": {
+      "een keuken": "lt_thema_onderwerp",
+      "het Atomium": "lt_thema_onderwerp",
+      "werkmannen die een muur afbreken": "lt_thema_onderwerp"
+     },
+     "uitleg": "Door de brief leert Milan over zijn familie van vroeger, en samen beleven ze wat Jeanne beleefde."
     }
    ]
   }

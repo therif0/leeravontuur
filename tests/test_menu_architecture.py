@@ -32,7 +32,7 @@ BEWAARD = {
     "taal.spelling.eindletters", "taal.spelling.ei_au", "taal.spelling.doffe_klank",
     "taal.spelling.hoofdletters", "taal.spelling.tekens", "taal.spelling.leenwoorden",
     "taal.woordenschat.synoniemen", "taal.woordenschat.woorden_maken", "taal.woordenschat.uitdrukkingen",
-    "taal.woordenschat.taal_en_mensen", "taal.zinsontleding.soorten", "taal.zinsontleding.bouwen", "taal.lezen.teksten",
+    "taal.woordenschat.taal_en_mensen", "taal.zinsontleding.soorten", "taal.zinsontleding.bouwen", "taal.lezen.teksten", "taal.lezen.tekstsoorten",
     "wiskunde.eenheden.omzetten",
     "wiskunde.getallen.plaatswaarde", "wiskunde.getallen.afronden", "wiskunde.getallen.deelbaarheid",
     "wiskunde.getallen.getallenlijn",

@@ -1,0 +1,1138 @@
+{
+ "uitleg": "Tekstsoorten (T9, 0.63): korte stukjes met vragen over de tekstsoort, het doel en de inhoud. Zelfde vorm als teksten.json (zonder doel en zonder 'waar staat het?'). De titel verklapt de soort niet. Claude schreef ze (12/12/2026); een reviewer-agent keek ze na; de vader leest ze later na.",
+ "teksten": [
+  {
+   "id": "ts_uitnodiging",
+   "leerjaar": "4",
+   "titel": "Hoera, ik word 9!",
+   "alineas": [
+    [
+     "Lieve klasgenoten,"
+    ],
+    {
+     "lijst": [
+      "Wanneer?  woensdag 14 mei, van 14 tot 17 uur",
+      "Waar?     Kerkstraat 12, bij mij thuis",
+      "Wat?      We gaan samen bowlen."
+     ]
+    },
+    [
+     "Kom je ook?",
+     "Zeg het maar aan mij op school."
+    ],
+    [
+     "Tot dan!",
+     "Jade"
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "een uitnodiging",
+     "fout": {
+      "een recept": "ts_kenmerk",
+      "een gedicht": "ts_kenmerk",
+      "een krantenartikel": "ts_kenmerk"
+     },
+     "uitleg": "Jade vraagt je om naar haar feest te komen, met wanneer, waar en wat. Dat is een uitnodiging."
+    },
+    {
+     "id": "doel",
+     "soort": "doel",
+     "vraag": "Waarom schreef Jade dit?",
+     "juist": "Ze wil haar klasgenoten op haar feest.",
+     "fout": {
+      "Ze wil uitleggen hoe je bowlt.": "ts_onderwerp_doel",
+      "Ze vertelt een verhaal over bowlen.": "bl_doel",
+      "Ze wil weten wie er jarig is.": "bl_te_ver"
+     },
+     "uitleg": "Bowlen is wat ze gaan doen. Maar Jade schrijft om haar klasgenoten uit te nodigen."
+    },
+    {
+     "id": "wat_doen",
+     "soort": "tabel",
+     "vraag": "Wat gaan ze op het feest doen?",
+     "juist": "bowlen",
+     "fout": {
+      "zwemmen": "bl_eigen_kennis",
+      "taart bakken": "bl_eigen_kennis",
+      "naar de Kerkstraat wandelen": "bl_tabel"
+     },
+     "uitleg": "Kijk bij ‘Wat?’: ‘We gaan samen bowlen.’ De Kerkstraat is waar het feest is."
+    }
+   ]
+  },
+  {
+   "id": "ts_recept",
+   "leerjaar": "4",
+   "titel": "Fruitspiesjes",
+   "alineas": [
+    {
+     "lijst": [
+      "Nodig voor 4 spiesjes:",
+      "- 8 aardbeien",
+      "- 1 banaan",
+      "- 8 druiven",
+      "- 4 houten prikkers"
+     ]
+    },
+    {
+     "lijst": [
+      "1. Was de aardbeien en de druiven.",
+      "2. Snijd de banaan in 8 schijfjes.",
+      "3. Prik om de beurt een stukje fruit op een prikker.",
+      "4. Smakelijk!"
+     ]
+    }
+   ],
+   "vragen": [
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "een recept",
+     "fout": {
+      "een uitnodiging": "ts_kenmerk",
+      "een gedicht": "ts_kenmerk",
+      "een dagboek": "ts_kenmerk"
+     },
+     "uitleg": "Er staat wat je nodig hebt en welke stappen je doet om iets te maken: een recept."
+    },
+    {
+     "id": "hoe",
+     "soort": "kenmerk",
+     "vraag": "Waaraan zie je dat dit een recept is?",
+     "juist": "Je leest wat je nodig hebt en welke stappen je doet.",
+     "fout": {
+      "De regels rijmen.": "ts_kenmerk",
+      "Er staat een datum en een uur.": "ts_kenmerk",
+      "Er staat een aanspreking en een groet.": "ts_kenmerk"
+     },
+     "uitleg": "Een recept heeft een lijstje met wat je nodig hebt en stappen na elkaar."
+    },
+    {
+     "id": "banaan",
+     "soort": "conclusie",
+     "vraag": "Hoeveel stukjes banaan komen er op één spiesje?",
+     "juist": "2",
+     "fout": {
+      "1": "bl_niet_alles",
+      "8": "bl_woorden_uit_tekst",
+      "4": "bl_woorden_uit_tekst"
+     },
+     "uitleg": "De banaan gaat in 8 schijfjes, voor 4 spiesjes. 8 verdeeld over 4 is 2 per spiesje."
+    }
+   ]
+  },
+  {
+   "id": "ts_kat",
+   "leerjaar": "4",
+   "titel": "Mijn kat",
+   "alineas": [
+    {
+     "strofe": [
+      "Mijn kat ligt in de zon,",
+      "zo rond als een ballon.",
+      "Ze rekt zich uit, ze gaapt,",
+      "en voor je 't weet: ze slaapt."
+     ]
+    }
+   ],
+   "vragen": [
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "een gedicht",
+     "fout": {
+      "een recept": "ts_kenmerk",
+      "een krantenartikel": "ts_kenmerk",
+      "spelregels": "ts_kenmerk"
+     },
+     "uitleg": "Korte regels die rijmen (zon, ballon; gaapt, slaapt): dat is een gedicht."
+    },
+    {
+     "id": "rijm",
+     "soort": "rijm",
+     "vraag": "Welk woord rijmt op ‘gaapt’?",
+     "juist": "slaapt",
+     "fout": {
+      "gaat": "lt_rijm_letters",
+      "ballon": "lt_rijm_letters",
+      "gapen": "lt_rijm_letters"
+     },
+     "uitleg": "‘Gaapt’ en ‘slaapt’ klinken op het einde hetzelfde: -aapt."
+    },
+    {
+     "id": "ballon",
+     "soort": "woord",
+     "vraag": "Waarom staat er ‘zo rond als een ballon’?",
+     "juist": "De kat ligt opgerold als een bal.",
+     "fout": {
+      "De kat kan vliegen.": "bl_woord",
+      "De kat speelt met een ballon.": "bl_eigen_kennis",
+      "De kat is ziek.": "bl_te_ver"
+     },
+     "licht": "zo rond als een ballon",
+     "uitleg": "Een kat die in de zon ligt te slapen, rolt zich op. Dan lijkt ze zo rond als een ballon."
+    }
+   ]
+  },
+  {
+   "id": "ts_affiche",
+   "leerjaar": "4",
+   "titel": "Rommelmarkt",
+   "alineas": [
+    {
+     "lijst": [
+      "ROMMELMARKT",
+      "zondag 3 mei · van 9 tot 13 uur",
+      "op de speelplaats van De Klimop",
+      "speelgoed · boeken · kleren",
+      "Iedereen welkom!"
+     ]
+    }
+   ],
+   "vragen": [
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "een affiche",
+     "fout": {
+      "een brief": "ts_kenmerk",
+      "een gedicht": "ts_kenmerk",
+      "een recept": "ts_kenmerk"
+     },
+     "uitleg": "Kort, opvallend, met wat, wanneer en waar: dat is een affiche. Die hangt aan een muur of een raam."
+    },
+    {
+     "id": "doel",
+     "soort": "doel",
+     "vraag": "Wat wil de school met deze affiche?",
+     "juist": "dat je naar de rommelmarkt komt",
+     "fout": {
+      "dat je leert wat een rommelmarkt is": "ts_onderwerp_doel",
+      "dat je je speelgoed weggooit": "bl_te_ver",
+      "dat je een boek leest": "bl_woorden_uit_tekst"
+     },
+     "uitleg": "De affiche gaat over een rommelmarkt. Ze wil dat jij komt: ‘Iedereen welkom!’"
+    },
+    {
+     "id": "uur",
+     "soort": "letterlijk",
+     "vraag": "Tot hoe laat duurt de rommelmarkt?",
+     "juist": "tot 13 uur",
+     "fout": {
+      "tot 9 uur": "bl_woorden_uit_tekst",
+      "tot 3 uur": "bl_woorden_uit_tekst",
+      "de hele dag": "bl_eigen_kennis"
+     },
+     "uitleg": "Er staat: ‘van 9 tot 13 uur’. 3 is de datum: zondag 3 mei."
+    }
+   ]
+  },
+  {
+   "id": "ts_paarden",
+   "leerjaar": "4",
+   "titel": "Alles over paarden",
+   "alineas": [
+    {
+     "lijst": [
+      "Inhoud",
+      "1. Soorten paarden ............ 4",
+      "2. Wat eet een paard? ......... 10",
+      "3. Een paard verzorgen ........ 16",
+      "4. Paardrijden ................ 22"
+     ]
+    }
+   ],
+   "vragen": [
+    {
+     "id": "blz",
+     "soort": "inhoud",
+     "vraag": "Op welke bladzijde begint het hoofdstuk over wat een paard eet?",
+     "juist": "bladzijde 10",
+     "fout": {
+      "bladzijde 2": "ts_bladzijde",
+      "bladzijde 16": "ts_bladzijde",
+      "bladzijde 4": "ts_bladzijde"
+     },
+     "uitleg": "Zoek de regel ‘Wat eet een paard?’. Het getal op het einde van die regel is de bladzijde: 10."
+    },
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat is dit?",
+     "juist": "een inhoudstafel",
+     "fout": {
+      "een register": "ts_index_inhoud",
+      "een recept": "ts_kenmerk",
+      "een affiche": "ts_kenmerk"
+     },
+     "uitleg": "Vooraan in een boek staan de hoofdstukken in volgorde, met hun bladzijde: de inhoudstafel."
+    },
+    {
+     "id": "borstel",
+     "soort": "leesaanpak",
+     "vraag": "Je wil weten hoe je een paard borstelt. In welk hoofdstuk zoek je?",
+     "juist": "3. Een paard verzorgen",
+     "fout": {
+      "4. Paardrijden": "bl_leesaanpak",
+      "1. Soorten paarden": "bl_leesaanpak",
+      "2. Wat eet een paard?": "bl_leesaanpak"
+     },
+     "uitleg": "Borstelen hoort bij het verzorgen van een paard."
+    }
+   ]
+  },
+  {
+   "id": "ts_weer",
+   "leerjaar": "4",
+   "titel": "Morgen",
+   "alineas": [
+    [
+     "Morgen begint de dag grijs en nat.",
+     "In de namiddag breekt de zon door.",
+     "Het wordt 18 graden aan zee en 21 graden in de Kempen.",
+     "Er staat maar een zwak windje."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "een weerbericht",
+     "fout": {
+      "een sprookje": "ts_kenmerk",
+      "een recept": "ts_kenmerk",
+      "een uitnodiging": "ts_kenmerk"
+     },
+     "uitleg": "Het vertelt hoe het weer morgen wordt: grijs, zon, graden, wind. Dat is een weerbericht."
+    },
+    {
+     "id": "warm",
+     "soort": "letterlijk",
+     "vraag": "Waar wordt het morgen het warmst?",
+     "juist": "in de Kempen",
+     "fout": {
+      "aan zee": "bl_niet_alles",
+      "in de namiddag": "bl_woorden_uit_tekst",
+      "in Spanje": "bl_eigen_kennis"
+     },
+     "bron": "21 graden in de Kempen",
+     "uitleg": "Aan zee wordt het 18 graden, in de Kempen 21. 21 is warmer."
+    },
+    {
+     "id": "paraplu",
+     "soort": "conclusie",
+     "vraag": "Wanneer neem je morgen best een paraplu mee?",
+     "juist": "in de ochtend",
+     "fout": {
+      "in de namiddag": "bl_niet_alles",
+      "nooit, het wordt zonnig": "bl_niet_alles",
+      "alleen aan zee": "bl_te_ver"
+     },
+     "bron": "Morgen begint de dag grijs en nat.",
+     "uitleg": "De dag begint grijs en nat. Pas in de namiddag komt de zon."
+    }
+   ]
+  },
+  {
+   "id": "ts_sprookje",
+   "leerjaar": "4",
+   "titel": "De drie wensen",
+   "alineas": [
+    [
+     "Er was eens een arme houthakker die in een klein huisje aan de rand van het bos woonde.",
+     "Op een dag vond hij een gouden vogel, verstrikt in een braamstruik.",
+     "‘Als je me bevrijdt,’ zei de vogel, ‘krijg je drie wensen.’"
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "een sprookje",
+     "fout": {
+      "een weerbericht": "ts_kenmerk",
+      "een krantenartikel": "ts_kenmerk",
+      "spelregels": "ts_kenmerk"
+     },
+     "uitleg": "Het begint met ‘Er was eens’ en een vogel kan praten. Dat is een sprookje."
+    },
+    {
+     "id": "hoe",
+     "soort": "kenmerk",
+     "vraag": "Waaraan herken je een sprookje?",
+     "juist": "Het begint met ‘Er was eens’ en er gebeuren wonderlijke dingen.",
+     "fout": {
+      "Er staan stappen in.": "ts_kenmerk",
+      "Er staat een datum boven.": "ts_kenmerk",
+      "Er staat een prijs in.": "ts_kenmerk"
+     },
+     "uitleg": "In een sprookje kan alles: dieren praten en je krijgt wensen. Het begint vaak met ‘Er was eens’."
+    }
+   ]
+  },
+  {
+   "id": "ts_register",
+   "leerjaar": "5",
+   "titel": "Dieren in de tuin",
+   "alineas": [
+    {
+     "lijst": [
+      "Register",
+      "bij ................ 8, 14",
+      "egel ............... 22",
+      "kikker ............. 30, 31",
+      "mol ................ 18",
+      "slak ............... 26",
+      "vos ................ 12, 20"
+     ]
+    }
+   ],
+   "vragen": [
+    {
+     "id": "vos",
+     "soort": "register",
+     "vraag": "Op welke bladzijden lees je over de vos?",
+     "juist": "12 en 20",
+     "fout": {
+      "22": "ts_bladzijde",
+      "30 en 31": "ts_bladzijde",
+      "8 en 14": "ts_bladzijde"
+     },
+     "uitleg": "Zoek ‘vos’ in het register. Op dezelfde regel staan de bladzijden: 12 en 20."
+    },
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat is dit?",
+     "juist": "een register",
+     "fout": {
+      "een inhoudstafel": "ts_index_inhoud",
+      "een dienstregeling": "ts_kenmerk",
+      "een gedicht": "ts_kenmerk"
+     },
+     "uitleg": "De woorden staan van a tot z, met de bladzijden waar je erover leest. Dat is een register."
+    },
+    {
+     "id": "waar",
+     "soort": "register",
+     "vraag": "Waar staat een register meestal in een boek?",
+     "juist": "achteraan",
+     "fout": {
+      "vooraan": "ts_index_inhoud",
+      "in het midden": "bl_eigen_kennis",
+      "op de kaft": "bl_eigen_kennis"
+     },
+     "uitleg": "Een register staat achteraan in een boek. De inhoudstafel staat vooraan."
+    },
+    {
+     "id": "abc",
+     "soort": "register",
+     "vraag": "Waarom staan de woorden van a tot z?",
+     "juist": "Zo vind je een woord snel terug.",
+     "fout": {
+      "Zo lees je het boek in de goede volgorde.": "ts_index_inhoud",
+      "Zo zie je welk dier het grootst is.": "bl_te_ver",
+      "Zo weet je hoeveel bladzijden het boek heeft.": "bl_eigen_kennis"
+     },
+     "uitleg": "Zoals in een woordenboek: je weet meteen waar je moet kijken."
+    }
+   ]
+  },
+  {
+   "id": "ts_kaart",
+   "leerjaar": "5",
+   "titel": "Het Groene Park",
+   "alineas": [
+    {
+     "lijst": [
+      "+------------------------+  Legende:",
+      "| ~~~~    ###     P  P   |  ~  vijver    #  bos",
+      "| ~~~~   #####           |  P  parking   *  picknick",
+      "|  *      ###      S     |  S  speeltuin WC toilet",
+      "|     *        WC        |",
+      "+------------------------+"
+     ]
+    }
+   ],
+   "vragen": [
+    {
+     "id": "bos",
+     "soort": "legende",
+     "vraag": "Wat betekent ‘#’ op de kaart?",
+     "juist": "bos",
+     "fout": {
+      "vijver": "ts_legende",
+      "parking": "ts_legende",
+      "een hek": "bl_eigen_kennis"
+     },
+     "uitleg": "In de legende naast de kaart staat: ‘#  bos’."
+    },
+    {
+     "id": "picknick",
+     "soort": "legende",
+     "vraag": "Hoeveel picknickplaatsen staan er op de kaart?",
+     "juist": "2",
+     "fout": {
+      "1": "bl_niet_alles",
+      "3": "ts_legende",
+      "5": "bl_eigen_kennis"
+     },
+     "uitleg": "Een picknickplaats is een *. Op de kaart zelf staan er 2. Die in de legende telt niet mee."
+    },
+    {
+     "id": "legende",
+     "soort": "legende",
+     "vraag": "Wat is de legende van een kaart?",
+     "juist": "de uitleg van de tekens op de kaart",
+     "fout": {
+      "een oud verhaal over helden": "bl_woord",
+      "de titel van de kaart": "ts_legende",
+      "de weg naar de parking": "bl_eigen_kennis"
+     },
+     "uitleg": "Een legende kan ook een oud verhaal zijn. Maar bij een kaart is het de uitleg van de tekens."
+    }
+   ]
+  },
+  {
+   "id": "ts_krant",
+   "leerjaar": "5",
+   "titel": "Klas ruimt 300 kilo zwerfvuil op",
+   "alineas": [
+    [
+     "BRUGGE – De leerlingen van het vijfde leerjaar van De Zonnewijzer hebben gisteren 300 kilo zwerfvuil opgeruimd.",
+     "Ze trokken met grijpers en vuilniszakken door het park en langs de vaart.",
+     "‘We vonden zelfs een oude fiets,’ vertelt Ilias (10)."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "een krantenartikel",
+     "fout": {
+      "een sprookje": "ts_kenmerk",
+      "een recept": "ts_kenmerk",
+      "een uitnodiging": "ts_kenmerk"
+     },
+     "uitleg": "Een titel, de plaats vooraan en wat er echt gebeurde, met wat iemand zegt: een krantenartikel."
+    },
+    {
+     "id": "hoe",
+     "soort": "kenmerk",
+     "vraag": "Waaraan zie je dat dit uit de krant komt?",
+     "juist": "Vooraan staat de plaats, en het vertelt wat er echt gebeurde.",
+     "fout": {
+      "Het begint met ‘Er was eens’.": "ts_kenmerk",
+      "Er staan genummerde stappen in.": "ts_kenmerk",
+      "De regels rijmen.": "ts_kenmerk"
+     },
+     "uitleg": "Een krantenartikel begint vaak met de plaats (BRUGGE) en vertelt nieuws: wat er echt gebeurde."
+    },
+    {
+     "id": "doel",
+     "soort": "doel",
+     "vraag": "Waarom staat dit in de krant?",
+     "juist": "om te vertellen wat er gebeurd is",
+     "fout": {
+      "om te vertellen hoe je een fiets herstelt": "bl_te_ver",
+      "om je te laten lachen": "bl_doel",
+      "om grijpers te verkopen": "bl_doel"
+     },
+     "uitleg": "Een krantenartikel brengt nieuws: het wil je informeren."
+    },
+    {
+     "id": "haakjes",
+     "soort": "woord",
+     "vraag": "Wat betekent ‘(10)’ achter Ilias?",
+     "juist": "Ilias is 10 jaar.",
+     "fout": {
+      "Ilias vond 10 kilo vuil.": "bl_woord",
+      "Ilias zit in het tiende leerjaar.": "bl_eigen_kennis",
+      "Het is de tiende zin.": "bl_woord"
+     },
+     "licht": "vertelt Ilias (10)",
+     "uitleg": "In de krant staat de leeftijd vaak tussen haakjes achter de naam."
+    }
+   ]
+  },
+  {
+   "id": "ts_bus",
+   "leerjaar": "5",
+   "titel": "Bus 7 naar het zwembad",
+   "alineas": [
+    {
+     "lijst": [
+      "halte       vertrek",
+      "Markt       8.05   9.05   10.05",
+      "Station     8.12   9.12   10.12",
+      "Zwembad     8.20   9.20   10.20"
+     ]
+    }
+   ],
+   "vragen": [
+    {
+     "id": "aan",
+     "soort": "tabel",
+     "vraag": "Je neemt de bus van 9.05 aan de Markt. Wanneer kom je aan het zwembad?",
+     "juist": "om 9.20",
+     "fout": {
+      "om 9.12": "bl_tabel",
+      "om 8.20": "bl_tabel",
+      "om 10.05": "bl_tabel"
+     },
+     "uitleg": "Volg de kolom van 9.05 naar beneden tot de rij ‘Zwembad’: 9.20."
+    },
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat is dit?",
+     "juist": "een dienstregeling",
+     "fout": {
+      "een register": "ts_kenmerk",
+      "een inhoudstafel": "ts_kenmerk",
+      "een weerbericht": "ts_kenmerk"
+     },
+     "uitleg": "Een tabel met haltes en uren: zo weet je wanneer de bus vertrekt. Dat is een dienstregeling."
+    },
+    {
+     "id": "rit",
+     "soort": "tabel",
+     "vraag": "Hoelang rijdt de bus van de Markt tot aan het zwembad?",
+     "juist": "15 minuten",
+     "fout": {
+      "8 minuten": "bl_tabel",
+      "20 minuten": "bl_tabel",
+      "1 uur": "bl_tabel"
+     },
+     "uitleg": "Van 9.05 tot 9.20 is 15 minuten. Bij elke rit is dat hetzelfde."
+    }
+   ]
+  },
+  {
+   "id": "ts_folder",
+   "leerjaar": "5",
+   "titel": "Zwemclub De Dolfijntjes",
+   "alineas": [
+    [
+     "Wil jij leren zwemmen als een vis?",
+     "Kom dan naar De Dolfijntjes!",
+     "Onze trainers zijn de beste van de streek.",
+     "De eerste les is gratis.",
+     "Schrijf je nu in via onze website."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "doel",
+     "soort": "doel",
+     "vraag": "Wat wil de zwemclub met deze folder?",
+     "juist": "dat je lid wordt van de club",
+     "fout": {
+      "dat je leert wat een dolfijn is": "ts_onderwerp_doel",
+      "dat je leest hoe je moet zwemmen": "ts_onderwerp_doel",
+      "dat je de trainers bedankt": "bl_te_ver"
+     },
+     "uitleg": "De folder gaat over zwemmen, maar de club wil dat jij je inschrijft. Ze wil je overtuigen."
+    },
+    {
+     "id": "mening",
+     "soort": "mening",
+     "vraag": "Welke zin is een mening?",
+     "juist": "Onze trainers zijn de beste van de streek.",
+     "fout": {
+      "De eerste les is gratis.": "bl_feit_mening",
+      "De club heet De Dolfijntjes.": "bl_feit_mening",
+      "Je kan je inschrijven via de website.": "bl_feit_mening"
+     },
+     "uitleg": "‘De beste’ kan je niet nagaan: dat vindt de club zelf. De andere zinnen zijn feiten."
+    }
+   ]
+  },
+  {
+   "id": "ts_email",
+   "leerjaar": "5",
+   "titel": "Zwemmen op dinsdag",
+   "alineas": [
+    {
+     "lijst": [
+      "Van:        juf Sara",
+      "Aan:        de ouders van 5B",
+      "Onderwerp:  zwemmen op dinsdag"
+     ]
+    },
+    [
+     "Beste ouders,"
+    ],
+    [
+     "Vanaf volgende week gaan we elke dinsdag zwemmen.",
+     "Wilt u uw kind een zwemgerief, een handdoek en een muntstuk van 1 euro voor het kluisje meegeven?"
+    ],
+    [
+     "Vriendelijke groeten,",
+     "juf Sara"
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "een e-mail",
+     "fout": {
+      "een affiche": "ts_kenmerk",
+      "een krantenartikel": "ts_kenmerk",
+      "een gedicht": "ts_kenmerk"
+     },
+     "uitleg": "Bovenaan staan Van, Aan en Onderwerp. Dan een aanspreking en een groet: een e-mail."
+    },
+    {
+     "id": "aan",
+     "soort": "letterlijk",
+     "vraag": "Aan wie schreef juf Sara deze e-mail?",
+     "juist": "aan de ouders van 5B",
+     "fout": {
+      "aan de kinderen van 5B": "bl_niet_alles",
+      "aan de zwemleraar": "bl_eigen_kennis",
+      "aan juf Sara": "bl_woorden_uit_tekst"
+     },
+     "bron": "Aan:        de ouders van 5B",
+     "uitleg": "Bij ‘Aan:’ staat: de ouders van 5B. Ook de aanspreking zegt het: ‘Beste ouders’."
+    },
+    {
+     "id": "euro",
+     "soort": "letterlijk",
+     "vraag": "Waarvoor dient de euro?",
+     "juist": "voor het kluisje",
+     "fout": {
+      "voor de bus": "bl_eigen_kennis",
+      "voor een drankje": "bl_eigen_kennis",
+      "voor de handdoek": "bl_woorden_uit_tekst"
+     },
+     "bron": "voor het kluisje",
+     "uitleg": "Er staat: ‘een muntstuk van 1 euro voor het kluisje’."
+    }
+   ]
+  },
+  {
+   "id": "ts_dagboek",
+   "leerjaar": "5",
+   "titel": "Dinsdag 4 maart",
+   "alineas": [
+    [
+     "Lief dagboek,"
+    ],
+    [
+     "Vandaag was een rare dag.",
+     "Mijn beste vriendin Noor zei op de speelplaats geen woord tegen me.",
+     "Ik weet niet wat ik fout gedaan heb.",
+     "Morgen ga ik het haar gewoon vragen."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "een dagboek",
+     "fout": {
+      "een krantenartikel": "ts_kenmerk",
+      "een weerbericht": "ts_kenmerk",
+      "een folder": "ts_kenmerk"
+     },
+     "uitleg": "Een datum, ‘Lief dagboek’ en iemand die schrijft over zijn eigen dag: een dagboek."
+    },
+    {
+     "id": "hoe",
+     "soort": "kenmerk",
+     "vraag": "Waaraan herken je een dagboek?",
+     "juist": "Er staat een datum, en iemand schrijft over zijn dag en zijn gevoel.",
+     "fout": {
+      "Er staan tussentitels en feiten in.": "ts_kenmerk",
+      "Er staat wat je nodig hebt.": "ts_kenmerk",
+      "Het wil je iets verkopen.": "ts_kenmerk"
+     },
+     "uitleg": "In een dagboek schrijf je voor jezelf: wat je beleefde en hoe je je voelt."
+    },
+    {
+     "id": "plan",
+     "soort": "letterlijk",
+     "vraag": "Wat wil de schrijver morgen doen?",
+     "juist": "aan Noor vragen wat er mis is",
+     "fout": {
+      "niet meer met Noor spelen": "bl_te_ver",
+      "een nieuwe vriendin zoeken": "bl_eigen_kennis",
+      "op de speelplaats blijven": "bl_woorden_uit_tekst"
+     },
+     "bron": "Morgen ga ik het haar gewoon vragen.",
+     "uitleg": "Er staat: ‘Morgen ga ik het haar gewoon vragen.’"
+    }
+   ]
+  },
+  {
+   "id": "ts_stoelendans",
+   "leerjaar": "5",
+   "titel": "Stoelendans",
+   "alineas": [
+    [
+     "Zet de stoelen in een kring: één stoel minder dan er spelers zijn.",
+     "Zolang de muziek speelt, loop je rond de stoelen.",
+     "Stopt de muziek, dan zoek je snel een stoel.",
+     "Wie geen stoel heeft, is af.",
+     "Neem dan een stoel weg en speel verder tot er één winnaar is."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "spelregels",
+     "fout": {
+      "een gedicht": "ts_kenmerk",
+      "een weerbericht": "ts_kenmerk",
+      "een dagboek": "ts_kenmerk"
+     },
+     "uitleg": "Het zegt hoe je een spel speelt en wie wint. Dat zijn spelregels."
+    },
+    {
+     "id": "stoelen",
+     "soort": "conclusie",
+     "vraag": "Er zijn 8 spelers. Hoeveel stoelen zet je klaar?",
+     "juist": "7",
+     "fout": {
+      "8": "bl_niet_alles",
+      "9": "bl_te_ver",
+      "4": "bl_eigen_kennis"
+     },
+     "bron": "één stoel minder dan er spelers zijn",
+     "uitleg": "Er staat: ‘één stoel minder dan er spelers zijn’. 8 spelers, dus 7 stoelen."
+    }
+   ]
+  },
+  {
+   "id": "ts_woordenboek",
+   "leerjaar": "6",
+   "titel": "Van konijn tot koningin",
+   "alineas": [
+    {
+     "lijst": [
+      "ko·nijn (het; konijnen)",
+      "   knaagdier met lange oren",
+      "ko·ning (de; koningen)",
+      "   man die aan het hoofd van een land staat",
+      "ko·nin·gin (de; koninginnen)",
+      "   vrouw die aan het hoofd van een land staat"
+     ]
+    }
+   ],
+   "vragen": [
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "een stukje uit een woordenboek",
+     "fout": {
+      "een register": "ts_kenmerk",
+      "een gedicht": "ts_kenmerk",
+      "een inhoudstafel": "ts_kenmerk"
+     },
+     "uitleg": "Bij elk woord staat wat het betekent, met het lidwoord en het meervoud: een woordenboek."
+    },
+    {
+     "id": "meervoud",
+     "soort": "letterlijk",
+     "vraag": "Wat is het meervoud van ‘koningin’?",
+     "juist": "koninginnen",
+     "fout": {
+      "koningins": "bl_eigen_kennis",
+      "koningen": "bl_woorden_uit_tekst",
+      "koninginen": "bl_eigen_kennis"
+     },
+     "bron": "ko·nin·gin (de; koninginnen)",
+     "uitleg": "Tussen haakjes staat: (de; koninginnen). Het tweede woord is het meervoud."
+    },
+    {
+     "id": "de",
+     "soort": "woord",
+     "vraag": "Wat betekent ‘de’ tussen de haakjes na ‘ko·ning’?",
+     "juist": "Het is een de-woord.",
+     "fout": {
+      "Het is een werkwoord.": "bl_woord",
+      "Het woord heeft twee lettergrepen.": "bl_woord",
+      "Het meervoud eindigt op -de.": "bl_eigen_kennis"
+     },
+     "uitleg": "Het woordenboek geeft het lidwoord: de koning, het konijn."
+    },
+    {
+     "id": "puntjes",
+     "soort": "woord",
+     "vraag": "Wat tonen de puntjes in ‘ko·nin·gin’?",
+     "juist": "de lettergrepen",
+     "fout": {
+      "de klinkers": "bl_woord",
+      "waar je moet ademen": "bl_eigen_kennis",
+      "de klemtoon": "bl_woord"
+     },
+     "uitleg": "ko·nin·gin: drie stukjes, drie lettergrepen. Zo weet je ook waar je het woord mag afbreken."
+    }
+   ]
+  },
+  {
+   "id": "ts_lamgods",
+   "leerjaar": "6",
+   "titel": "Het Lam Gods",
+   "alineas": [
+    [
+     "Dit altaarstuk werd in 1432 voltooid door de broers Hubert en Jan van Eyck.",
+     "Het hangt in de Sint-Baafskathedraal in Gent.",
+     "In 1934 werd één paneel gestolen: De Rechtvaardige Rechters.",
+     "Het is nooit teruggevonden.",
+     "Wat je vandaag ziet, is een kopie."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "waar",
+     "soort": "kenmerk",
+     "vraag": "Waar hangt een tekst als deze meestal?",
+     "juist": "naast een kunstwerk, in een museum of een kerk",
+     "fout": {
+      "op een verjaardagskaart": "ts_kenmerk",
+      "in een kookboek": "ts_kenmerk",
+      "op een affiche voor een rommelmarkt": "ts_kenmerk"
+     },
+     "uitleg": "De tekst begint met ‘Dit altaarstuk’: je staat er dus naast. Zo'n bordje geeft uitleg bij kunst."
+    },
+    {
+     "id": "doel",
+     "soort": "doel",
+     "vraag": "Waarom hangt deze tekst er?",
+     "juist": "om bezoekers uitleg te geven over het kunstwerk",
+     "fout": {
+      "om je uit te nodigen voor een feest": "bl_doel",
+      "om je te leren schilderen": "ts_onderwerp_doel",
+      "om te vertellen wie de dief was": "bl_te_ver"
+     },
+     "uitleg": "Het bordje vertelt wie het maakte, wanneer en wat ermee gebeurde: het informeert."
+    },
+    {
+     "id": "1934",
+     "soort": "letterlijk",
+     "vraag": "Wat gebeurde er in 1934?",
+     "juist": "Een paneel werd gestolen.",
+     "fout": {
+      "Het altaarstuk werd voltooid.": "bl_woorden_uit_tekst",
+      "Het paneel werd teruggevonden.": "bl_niet_alles",
+      "De kathedraal werd gebouwd.": "bl_eigen_kennis"
+     },
+     "bron": "In 1934 werd één paneel gestolen",
+     "uitleg": "Er staat: ‘In 1934 werd één paneel gestolen.’ Het is nooit teruggevonden."
+    }
+   ]
+  },
+  {
+   "id": "ts_stappenteller",
+   "leerjaar": "6",
+   "titel": "Je nieuwe stappenteller",
+   "alineas": [
+    {
+     "lijst": [
+      "1. Laad de teller 2 uur op met de kabel.",
+      "2. Druk 3 seconden op de knop om hem aan te zetten.",
+      "3. Draag hem aan je pols of in je broekzak."
+     ]
+    },
+    [
+     "Let op: de teller is niet waterdicht.",
+     "Neem hem dus niet mee in bad of in het zwembad."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "een gebruiksaanwijzing",
+     "fout": {
+      "een dagboek": "ts_kenmerk",
+      "een gedicht": "ts_kenmerk",
+      "een krantenartikel": "ts_kenmerk"
+     },
+     "uitleg": "Het zegt in stappen hoe je een toestel gebruikt, met een waarschuwing: een gebruiksaanwijzing."
+    },
+    {
+     "id": "zwem",
+     "soort": "conclusie",
+     "vraag": "Mag je de teller dragen tijdens het zwemmen?",
+     "juist": "Nee, hij is niet waterdicht.",
+     "fout": {
+      "Ja, aan je pols.": "bl_niet_alles",
+      "Ja, in je broekzak.": "bl_woorden_uit_tekst",
+      "Alleen als hij opgeladen is.": "bl_te_ver"
+     },
+     "bron": "de teller is niet waterdicht",
+     "uitleg": "Er staat: ‘de teller is niet waterdicht’. Neem hem dus niet mee in het zwembad."
+    }
+   ]
+  },
+  {
+   "id": "ts_interview",
+   "leerjaar": "6",
+   "titel": "Twee vragen aan een dierenverzorger",
+   "alineas": [
+    {
+     "lijst": [
+      "V: Wat doe je op een gewone dag?",
+      "A: Ik geef de dieren eten en maak hun hokken schoon.",
+      "V: Wat is je lievelingsdier?",
+      "A: De rode panda, omdat hij zo nieuwsgierig is."
+     ]
+    }
+   ],
+   "vragen": [
+    {
+     "id": "wat",
+     "soort": "kenmerk",
+     "vraag": "Wat voor tekst is dit?",
+     "juist": "een interview",
+     "fout": {
+      "een gedicht": "ts_kenmerk",
+      "een recept": "ts_kenmerk",
+      "een register": "ts_kenmerk"
+     },
+     "uitleg": "Iemand stelt vragen en een ander antwoordt: dat is een interview."
+    },
+    {
+     "id": "va",
+     "soort": "woord",
+     "vraag": "Wat betekenen V en A?",
+     "juist": "vraag en antwoord",
+     "fout": {
+      "voor en achter": "bl_eigen_kennis",
+      "verteller en auteur": "bl_woord",
+      "vader en zoon": "bl_eigen_kennis"
+     },
+     "uitleg": "Na V komt telkens een vraag, na A het antwoord van de dierenverzorger."
+    },
+    {
+     "id": "panda",
+     "soort": "letterlijk",
+     "vraag": "Waarom is de rode panda het lievelingsdier van de verzorger?",
+     "juist": "omdat hij zo nieuwsgierig is",
+     "fout": {
+      "omdat hij rood is": "bl_eigen_kennis",
+      "omdat hij zijn hok schoonmaakt": "bl_woorden_uit_tekst",
+      "omdat hij veel eet": "bl_eigen_kennis"
+     },
+     "bron": "omdat hij zo nieuwsgierig is",
+     "uitleg": "Er staat: ‘De rode panda, omdat hij zo nieuwsgierig is.’"
+    }
+   ]
+  },
+  {
+   "id": "ts_herfst",
+   "leerjaar": "6",
+   "titel": "Herfst",
+   "alineas": [
+    {
+     "strofe": [
+      "De bomen strooien goud in 't rond,",
+      "de wind speelt kiekeboe met mijn das.",
+      "Ik stamp door bladeren op de grond",
+      "en ruik de geur van nat gras."
+     ]
+    }
+   ],
+   "vragen": [
+    {
+     "id": "goud",
+     "soort": "woord",
+     "vraag": "Wat is het ‘goud’ in de eerste regel?",
+     "juist": "de gele en bruine bladeren",
+     "fout": {
+      "echt goud": "bl_woord",
+      "de zon": "bl_eigen_kennis",
+      "de das": "bl_woorden_uit_tekst"
+     },
+     "licht": "De bomen strooien goud",
+     "uitleg": "In de herfst vallen gele en bruine bladeren. De dichter noemt ze ‘goud’: dat is beeldspraak."
+    },
+    {
+     "id": "rijm",
+     "soort": "rijm",
+     "vraag": "Welk woord rijmt op ‘das’?",
+     "juist": "gras",
+     "fout": {
+      "dans": "lt_rijm_letters",
+      "rond": "lt_rijm_letters",
+      "dag": "lt_rijm_letters"
+     },
+     "uitleg": "‘Das’ en ‘gras’ klinken op het einde hetzelfde: -as."
+    },
+    {
+     "id": "kiekeboe",
+     "soort": "woord",
+     "vraag": "‘De wind speelt kiekeboe met mijn das.’ Wat bedoelt de dichter?",
+     "juist": "De wind blaast de das telkens weg en terug.",
+     "fout": {
+      "De wind verstopt zich achter een boom.": "bl_woord",
+      "Er speelt een kind met de das.": "bl_eigen_kennis",
+      "De das is verloren.": "bl_te_ver"
+     },
+     "licht": "de wind speelt kiekeboe",
+     "uitleg": "De wind doet alsof hij een kind is dat speelt. Zo zie je hoe de das heen en weer waait."
+    }
+   ]
+  },
+  {
+   "id": "ts_reclame",
+   "leerjaar": "6",
+   "titel": "Krokante Kruimels",
+   "alineas": [
+    [
+     "NIEUW!",
+     "Krokante Kruimels: het lekkerste ontbijt van België!",
+     "Met echte stukjes chocolade.",
+     "Nu met een gratis sticker in elke doos.",
+     "Prijs: 4,99 euro."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "vertrouw",
+     "soort": "betrouwbaar",
+     "vraag": "Is Krokante Kruimels zeker het lekkerste ontbijt van België?",
+     "juist": "Nee, dat zegt de maker, en die wil het verkopen.",
+     "fout": {
+      "Ja, het staat op de doos.": "bl_betrouwbaar",
+      "Ja, want er zit chocolade in.": "bl_betrouwbaar",
+      "Ja, want het is nieuw.": "bl_betrouwbaar"
+     },
+     "uitleg": "Een maker zegt altijd dat zijn product het beste is. Dat is reclame, geen feit."
+    },
+    {
+     "id": "doel",
+     "soort": "doel",
+     "vraag": "Wat wil de maker met deze tekst?",
+     "juist": "dat je de ontbijtgranen koopt",
+     "fout": {
+      "dat je leert hoe je een ontbijt maakt": "ts_onderwerp_doel",
+      "dat je stickers verzamelt": "bl_detail",
+      "dat je meer chocolade eet": "bl_woorden_uit_tekst"
+     },
+     "uitleg": "Het gaat over ontbijt, maar de maker wil vooral dat jij een doos koopt: het is reclame."
+    }
+   ]
+  }
+ ]
+}

@@ -596,13 +596,15 @@ class Leestekst:
     """Een leestekst met een vraag (bouwsteen TB5, T8; kern/taal/lezen.py). alineas = [(lijst?, [zin, ...])]: een
     gewone alinea (de zinnen lopen door) of een lijst (een tabel of opsomming: elke regel apart). De zinnen zijn
     genummerd vanaf 0 over de hele tekst. opties en juist = een meerkeuzevraag (leeg bij 'waar staat het?');
-    licht = de zinnen die oplichten bij de vraag; bron = de zinnen waar het antwoord staat."""
+    licht = de zinnen die oplichten bij de vraag; bron = de zinnen waar het antwoord staat; koppen = de zinnen die een
+    tussentitel zijn (T9: in de kleur van een kop, direct boven hun alinea)."""
     titel: str
     alineas: list
     opties: list = field(default_factory=list)
     juist: int = -1
     licht: tuple = ()
     bron: tuple = ()
+    koppen: tuple = ()
 
 
 @dataclass

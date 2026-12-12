@@ -33,7 +33,7 @@ class TestTeksten(unittest.TestCase):
     def test_elke_vraag_is_volledig_en_eenduidig(self):
         for t in LZ.teksten():
             zinnen = [z for _, z in LZ.eenheden(t)]
-            self.assertTrue(4 <= len(t["vragen"]) <= 6, t["id"])
+            self.assertTrue(4 <= len(t["vragen"]) <= 8, t["id"])   # T9: verhalen tot 8 (literatuurvragen)
             self.assertEqual(len({q["id"] for q in t["vragen"]}), len(t["vragen"]), t["id"])
             for q in t["vragen"]:
                 naam = f"{t['id']}/{q['id']}"
