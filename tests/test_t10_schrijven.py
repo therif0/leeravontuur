@@ -57,6 +57,14 @@ class TestLijsten(unittest.TestCase):
                     for r in k.get("tekst", []):
                         self.assertLessEqual(len(r), 60, r)
 
+    def test_het_gat_is_ook_in_ascii_te_zien(self):
+        """Het gat is ___ (… wordt in de ASCII-modus één punt: dan is er geen gat meer te zien)."""
+        from leeravontuur.terminal.tekens import TABEL
+        for k in ZV.alle():
+            if k["soort"] in ("voegwoord", "signaal"):
+                self.assertEqual(k["zin"].count("___"), 1, k["id"])
+                self.assertIn("___", ZV.tekst(k).translate(TABEL))
+
     def test_denkfouten_en_spiekbrief(self):
         for o in (ZV, TO):
             self.assertEqual(set(o.denkfouten), set(o.DENKFOUT_TEKST))
@@ -190,7 +198,7 @@ class TestScherm(Basis):
     def test_voegwoord_kiezen_met_een_letter(self):
         v = ZV.vraag(ZV.kaartje("zv03"), random.Random(0))
         scherm, a = self.speel_kaartje(ZV, "zv03", [LETTERS[v.model.opties.index("omdat")]])
-        self.assertTrue(self.ergens(scherm, "Ik neem mijn jas mee, … het is koud buiten."))
+        self.assertTrue(self.ergens(scherm, "Ik neem mijn jas mee, ___ het is koud buiten."))
         self.assertTrue(self.ergens(scherm, ZV.DENKFOUT_TEKST["zv_volgorde"][:40]))
         self.assertTrue(a and not a[0]["juist"], a)
 

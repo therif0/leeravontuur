@@ -12,7 +12,7 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
   juiste volgorde zetten (met de pijltjes of de muis, zoals bij Zin bouwen); na het nakijken staan ze in de juiste
   volgorde, met ✔ en ✘. Verder: hoort een zin in het begin, het midden of het slot? Welke zin of titel vat een
   stukje het best samen? Wat kan er beter (een hoofdletter, een leesteken, een woord dat te vaak terugkomt, *en
-  toen*)? En welke versie is het best? 51 kaartjes.
+  toen*)? En welke versie is het best? 57 kaartjes.
 - Bij een fout zegt het programma wat er misliep (bv. "Na omdat, als, terwijl … schuift de pv naar het einde van de
   zin."), zonder het antwoord te verklappen; de leerstof kreeg de stukken *Voegwoorden*, *Signaalwoorden*, *Een
   tekst*, *Het kernidee* en *Herlezen*.
