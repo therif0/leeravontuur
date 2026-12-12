@@ -5,8 +5,8 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 0.64.1 (PR therif0/leeravontuur#159, wacht op de CI) en T11 · 0.65.0 (`t11-taal-check`, stap 4: bewijs;
-  het plan: [taal-check-en-act](taal/taal-check-en-act.md)); dan F1 · 0.66.0 Frans.
+- **Nu:** T11 · 0.65.0 (`t11-taal-check`, stap 5: de pull request, samenvoegen bij een groene CI; het plan:
+  [taal-check-en-act](taal/taal-check-en-act.md)); dan F1 · 0.66.0 Frans (stap 1: analyse).
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
@@ -53,7 +53,7 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 - [x] T9 · 0.63.0 Begrijpend lezen (2): 10 teksten 4de en 6de, tekstsoorten, literatuur (therif0/leeravontuur#154)
 - [x] T10 · 0.64.0 Nakijkbaar schrijven: Zinnen verbinden (Zinsontleding), Tekst ordenen en verbeteren
   (Begrijpend lezen) (therif0/leeravontuur#156)
-- [ ] ▶ 0.64.1 herstel: #155 (een gat … in de ASCII-modus) (therif0/leeravontuur#159)
+- [x] 0.64.1 herstel: #155 (een gat … in de ASCII-modus) (therif0/leeravontuur#159)
 - [ ] ▶ T11 · 0.65.0 Taal: check + act
 - [ ] F1 · 0.66.0 Frans: basis (hoofdmenu, `kern/frans/`, accentbalk, "bijna", le/la-kleuren) + Woordenschat (1)
 - [ ] F2 · 0.67.0 Frans: Woordenschat (2) (getallen, woordveld, structuren) + Lidwoorden en naamwoorden

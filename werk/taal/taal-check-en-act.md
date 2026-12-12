@@ -53,7 +53,7 @@
 - `python3 docs/tools/handleiding.py`, de tabellen per leerjaar; `NOG_TE_BESCHRIJVEN` + het nieuwe onderwerp.
 
 ## Check na het bouwen
-Suite, lange aapjestest, Gemengd, tmux 80×24 en 120×40 (elk Taal-scherm: toetsen en muis, ASCII), een
+Gedaan (zie de pull request): suite, lange aapjestest, Gemengd, tmux 80×24 en 120×40 (toetsen en muis, ASCII), een
 vergelijking met oude gegevens (een kopie: Herhalen, rapport en punten van Taal blijven juist), een reviewer-agent op
 alle teksten voor het kind van G1 en G2 én een frisse blik op de woorden in de Leerstof van heel Taal (dezelfde
 woorden voor hetzelfde), `/code-review`.
