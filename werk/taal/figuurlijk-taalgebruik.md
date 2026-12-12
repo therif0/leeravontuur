@@ -1,6 +1,6 @@
 # Figuurlijk taalgebruik: uitdrukkingen, spreekwoorden, beeldspraak
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** in aanbouw (T6, 0.60.0). Uit het leerplan Op.stap.
 **Vak › domein:** Taal › Woordenschat (grijs; het menu noemt "uitdrukkingen, spreekwoorden") · **Leerjaren:** L3–L6 ·
 **Op.stap:** Woordenschat (figuurlijke betekenis; figuurlijk taalgebruik); Schrijven › figuurlijk taalgebruik in de
 formulering · **Minimumdoelen:** 4-1.4.3 (figuurlijk taalgebruik), 6-1.2.15 en 6-1.4.3 (figuurlijk taalgebruik
@@ -36,8 +36,20 @@ figuurlijke betekenis vinden (L3), figuurlijk taalgebruik herkennen in teksten (
 |---|---|---|
 | `fg_letterlijk` | kiest de letterlijke betekenis | "Gebeurt dat echt? Wat wil de zin eigenlijk zeggen?" |
 
-## Gekozen
-- (nog niets)
+## Gekozen (Claude, zelfstandig, 12/12/2026; de vader kijkt na)
+- Een onderwerp **Uitdrukkingen en spreekwoorden** in Woordenschat (`taal.woordenschat.uitdrukkingen`), altijd kiezen.
+- Soorten en leerlijn: L3 *betekenis* (de uitdrukking in een zin) en *letterlijk of figuurlijk*; L4 + *vergelijking*
+  (zo koppig als een …) en *kies* (welke uitdrukking past bij het verhaaltje); L5 + *spreekwoord* (wat betekent het);
+  L6 + *aanvullen* (maak het spreekwoord af). Het nieuwste leerjaar komt dubbel zo vaak.
+- De lijst (`inhoud/taal/woordenschat/uitdrukkingen.json`): 188 kaartjes (±80 uitdrukkingen, 28 spreekwoorden, 24
+  vergelijkingen), met Vlaamse uitdrukkingen (*zijn kat sturen*, *zijn plan trekken*, *een bok schieten*, *iemand een
+  loer draaien*, *op je twee oren slapen*, *de pijp aan Maarten geven*). Nagekeken door een reviewer-agent (27 punten,
+  alle aangepast). Minder dan ±150 + ±50: kwaliteit boven aantal; uitbreiden kan later in de lijst.
+- Denkfouten: `fg_letterlijk` ("Gebeurt dat echt? Wat wil de zin eigenlijk zeggen?"), `fg_figuurlijk` (een echte
+  gebeurtenis als beeld gezien), `fg_verkeerde_uitdrukking` (een bestaande uitdrukking met een andere betekenis).
+- De Leerstof en de tips gebruiken voorbeelden die op geen kaartje staan (*de kat in het donker knijpen*, *zo koud als
+  ijs*, *Wie zoet is, krijgt lekkers*); een test bewaakt dat.
+- Schrijven met figuurlijk taal (L5–L6) valt buiten het plan: vrij schrijven is niet na te kijken (#144).
 
 ## Open vragen
 1. **De lijst:** welke uitdrukkingen kent een Vlaams kind in L3–L6? Er zijn Vlaamse en Nederlandse varianten.

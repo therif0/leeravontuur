@@ -5,8 +5,7 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** T5 · 0.59.0 · `t5-woordenschat`, stap 5 (bewijs af, PR open; samenvoegen na groene CI), daarna T6.
-  daarna de PR.
+- **Nu:** T6 · 0.60.0 · `t6-woordenschat`, stap 5 (bewijs klaar; PR open, samenvoegen als de CI groen is).
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
@@ -43,9 +42,9 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 
 ## Versies (▶ = nu)
 - [x] T4 · 0.58.0 Spelling (3) (therif0/leeravontuur#140)
-- [ ] ▶ T5 · 0.59.0 Woordenschat (1): Synoniemen en tegenstellingen (+ trappen van vergelijking, overkoepelende
+- [x] T5 · 0.59.0 Woordenschat (1) (therif0/leeravontuur#147): Synoniemen en tegenstellingen (+ trappen van vergelijking, overkoepelende
   woorden), Woorden maken (samenstellingen, afleidingen; tussenletters op Moeilijk)
-- [ ] T6 · 0.60.0 Woordenschat (2): Uitdrukkingen en spreekwoorden, Taal en mensen, Gemengd
+- [ ] ▶ T6 · 0.60.0 Woordenschat (2): Uitdrukkingen en spreekwoorden, Taal en mensen, Gemengd
 - [ ] T7 · 0.61.0 Zinsontleding+: Soorten zinnen, Zin bouwen
 - [ ] T8 · 0.62.0 Begrijpend lezen (1): de leestekst (TB5) + 10 teksten 5de
 - [ ] T9 · 0.63.0 Begrijpend lezen (2): 10 teksten 4de en 6de, tekstsoorten, literatuur

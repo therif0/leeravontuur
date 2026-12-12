@@ -1,6 +1,7 @@
-"""Taal › Woordenschat (T5, werk/taal/betekenisrelaties.md en samenstellingen-afleidingen.md). Zonder curses.
+"""Taal › Woordenschat (T5–T6, werk/taal/betekenisrelaties.md, samenstellingen-afleidingen.md,
+figuurlijk-taalgebruik.md en taalgebruik.md). Zonder curses.
 
-Twee onderwerpen uit nagekeken lijsten van kaartjes (kern/kaartjes.py):
+Vier onderwerpen uit nagekeken lijsten van kaartjes (kern/kaartjes.py):
 - Synoniemen en tegenstellingen (`wb`, inhoud/taal/woordenschat/betekenis.json): synoniem en tegenstelling in een zin,
   de trappen van vergelijking (typen), het overkoepelende woord, welk woord hoort er niet bij, de betekenis uit de zin,
   de nuance;
@@ -8,6 +9,11 @@ Twee onderwerpen uit nagekeken lijsten van kaartjes (kern/kaartjes.py):
   grondwoord/voor-/achtervoegsel, een woord maken (typen), de tussenletters -en- en -s-.
 Synoniemen en tegenstellingen worden gekozen, nooit getypt: er zijn bijna altijd meer juiste woorden. De foute keuzes
 zijn denkfouten (het omgekeerde, hetzelfde, een andere betekenis van het woord).
+- Uitdrukkingen en spreekwoorden (`ud`, uitdrukkingen.json, T6): wat betekent de uitdrukking in de zin, letterlijk of
+  figuurlijk, vaste vergelijkingen, welke uitdrukking past, spreekwoorden (betekenis en afmaken); altijd kiezen, de
+  letterlijke betekenis is een denkfout;
+- Taal en mensen (`tm`, taal_en_mensen.json, T6): formeel en informeel, beleefd, communicatie, soorten taal,
+  lichaamstaal, taalfamilie, taal in de wereld. Tussentaal alleen herkennen: nooit het juiste antwoord op "hoe zeg je het".
 """
 
 from ..kaartjes import Kaartjes, juiste, normaal
@@ -244,3 +250,194 @@ class WoordenMaken(Kaartjes):
 
 SYNONIEMEN = SynoniemenTegenstellingen()
 WOORDEN_MAKEN = WoordenMaken()
+
+
+# ---- T6: Uitdrukkingen en spreekwoorden, Taal en mensen -------------------------------------------------------------
+
+DENKFOUTEN_UD = {
+    "fg_letterlijk": "een uitdrukking of spreekwoord letterlijk genomen (vlinders in je buik = echte vlinders)",
+    "fg_figuurlijk": "een zin die echt gebeurt als figuurlijk gezien",
+    "fg_verkeerde_uitdrukking": "een uitdrukking gekozen die iets anders betekent",
+}
+TEKST_UD = {
+    "fg_letterlijk": "Gebeurt dat echt? Wat wil de zin eigenlijk zeggen?",
+    "fg_figuurlijk": "Lees de zin nog eens: is dat een beeld, of kan het echt gebeuren?",
+    "fg_verkeerde_uitdrukking": "Die uitdrukking bestaat, maar ze betekent iets anders.",
+}
+DENKFOUTEN_TM = {
+    "tg_formeel_informeel": "formeel en informeel verward (hoi aan de burgemeester)",
+    "tg_zender_ontvanger": "zender en ontvanger verwisseld",
+    "tg_taalsoort": "de soort taal verkeerd herkend (dialect, tussentaal, jongerentaal, vaktaal, standaard)",
+    "tg_onvriendelijk": "een onvriendelijke zin of een bevel gekozen waar beleefd vragen past",
+}
+TEKST_TM = {
+    "tg_formeel_informeel": "Wie leest of hoort het? Ken je die persoon goed, of moet je beleefd zijn?",
+    "tg_zender_ontvanger": "De zender geeft de boodschap, de ontvanger krijgt ze.",
+    "tg_taalsoort": "Kijk naar de woorden: wie zegt zoiets, en waar?",
+    "tg_onvriendelijk": "Hoe zou de ander zich voelen als je dat zo doet of zegt?",
+}
+
+
+def _zin(tekst):
+    """Een hoofdletter vooraan en een punt achteraan (voor de uitleg)."""
+    t = tekst.strip()
+    return (t[:1].upper() + t[1:]).rstrip(".") + "."
+
+
+class UitdrukkingenSpreekwoorden(Kaartjes):
+    id = "taal.woordenschat.uitdrukkingen"
+    naam = "Uitdrukkingen en spreekwoorden"
+    omschrijving = "uitdrukkingen, letterlijk of figuurlijk, vergelijkingen, spreekwoorden"
+    lijst_pad = "taal/woordenschat/uitdrukkingen.json"
+    prefix = "ud"
+    denkfouten = DENKFOUTEN_UD
+    DENKFOUT_TEKST = TEKST_UD
+    TIPS = {
+        "betekenis": ["Gebeurt dat echt? Meestal niet: zoek wat de zin eigenlijk wil zeggen.",
+                      "Lees de hele zin: wat gebeurt er met de persoon? Welke betekenis past daarbij?"],
+        "letterlijk": ["Kan dat echt gebeuren, precies zoals het er staat?",
+                       "Ja? Dan is het letterlijk. Is het een beeld? Dan is het figuurlijk."],
+        "vergelijking": ["Denk aan het dier of het ding dat bekend is om die eigenschap.",
+                         "Zeg de vergelijking hardop: welke klinkt als een vaste uitdrukking?"],
+        "kies": ["Wat gebeurt er in het verhaaltje? Zoek de uitdrukking die dat zegt.",
+                 "Wat betekent elke uitdrukking? Past dat bij wat er gebeurt?"],
+        "spreekwoord": ["Een spreekwoord is een levensles. Wat wil het ons leren?",
+                        "Het gaat niet over de dingen in de zin zelf: zoek de les erachter."],
+        "aanvullen": ["Zeg het begin hardop: hoe klinkt het spreekwoord verder?",
+                      "Kies het einde dat er een levensles van maakt."],
+    }
+    KOP = {"betekenis": "UITDRUKKINGEN", "kies": "UITDRUKKINGEN", "letterlijk": "LETTERLIJK OF FIGUURLIJK",
+           "vergelijking": "VERGELIJKINGEN", "spreekwoord": "SPREEKWOORDEN (5de en 6de leerjaar)",
+           "aanvullen": "SPREEKWOORDEN (5de en 6de leerjaar)"}
+    SPIEKBRIEF = [
+        ("Uitdrukkingen en spreekwoorden", "accent"),
+        ("", ""),
+        ("LETTERLIJK OF FIGUURLIJK", "accent"),
+        ("  Letterlijk = het gebeurt echt, zoals het er staat.", ""),
+        ("  Figuurlijk = het is een beeld: de woorden", ""),
+        ("  betekenen samen iets anders.", ""),
+        ("    Ze kneep de kat in het donker.", "dim"),
+        ("    = ze deed stiekem iets wat niet mocht", "dim"),
+        ("", ""),
+        ("UITDRUKKINGEN", "accent"),
+        ("  Een vaste groep woorden met een figuurlijke", ""),
+        ("  betekenis. Vraag je af: gebeurt dat echt?", ""),
+        ("  Nee? Wat wil de zin dan zeggen?", ""),
+        ("  De rest van de zin geeft vaak een hint.", ""),
+        ("", ""),
+        ("VERGELIJKINGEN", "accent"),
+        ("  zo … als …: een vaste vergelijking.", ""),
+        ("    zo koud als ijs", "dim"),
+        ("", ""),
+        ("SPREEKWOORDEN (5de en 6de leerjaar)", "accent"),
+        ("  Een vaste zin met een levensles.", ""),
+        ("    Wie zoet is, krijgt lekkers.", "dim"),
+        ("    = wie braaf is, wordt beloond", "dim"),
+    ]
+
+    def tekst(self, k):
+        s = k["soort"]
+        if s == "betekenis":
+            return f"{k['zin']}   Wat betekent {_q(k['deel'])}?"
+        if s == "letterlijk":
+            return f"{k['zin']}   Is dat letterlijk of figuurlijk bedoeld?"
+        if s == "vergelijking":
+            return f"Maak de vergelijking af: {k['begin']} ___"
+        if s == "kies":
+            return k["situatie"]
+        if s == "spreekwoord":
+            return f"Wat betekent het spreekwoord {_q(k['spreekwoord'].rstrip('.'))}?"
+        return f"Maak het spreekwoord af: {k['begin']}"
+
+    def uitleg_auto(self, k):
+        s, j = k["soort"], juiste(k)[0]
+        if s == "betekenis":
+            return [f"{_q(k['uitdrukking'])}: {j}."]
+        if s == "vergelijking":
+            return [f"{_zin(k['begin'] + ' ' + j)} Dat is een vaste vergelijking."]
+        if s == "kies":
+            return [_zin(k["situatie"].replace("…", j)), f"{_q(j)}: {k['betekent']}."]
+        if s == "spreekwoord":
+            return [f"{_q(k['spreekwoord'])}: {j}."]
+        if s == "aanvullen":
+            heel = _zin(k["begin"].replace("___", j))
+            sleutel = normaal(heel.rstrip("."))
+            uitleg = [heel]
+            for x in self.alle():
+                if x["soort"] == "spreekwoord" and normaal(x["spreekwoord"].rstrip(".")) == sleutel:
+                    uitleg.append(f"Dat betekent: {x['juist']}.")
+            return uitleg
+        return [f"Het juiste antwoord is {j}."]
+
+
+class TaalEnMensen(Kaartjes):
+    id = "taal.woordenschat.taal_en_mensen"
+    naam = "Taal en mensen"
+    omschrijving = "formeel en informeel, beleefd, communicatie, dialect, vaktaal, taal in de wereld"
+    lijst_pad = "taal/woordenschat/taal_en_mensen.json"
+    prefix = "tm"
+    denkfouten = DENKFOUTEN_TM
+    DENKFOUT_TEKST = TEKST_TM
+    TIPS = {
+        "formeel": ["Wie leest of hoort het? Ken je die persoon goed?",
+                    "Formeel: u, beleefd en volledig. Informeel: je, jij en losser."],
+        "beleefd": ["Maak er een vraag van in plaats van een bevel.",
+                    "Woorden als alsjeblieft, sorry en 'zou je … kunnen' maken het beleefd."],
+        "communicatie": ["Wie geeft de boodschap (zender)? Wie krijgt ze (ontvanger)? Langs welke weg (kanaal)?",
+                         "Het doel: wil het informeren, overtuigen, uitleggen of ontspannen?"],
+        "lichaamstaal": ["Doe het gebaar zelf eens: wat bedoel jij ermee?",
+                         "Denk aan een moment waarop je dat gebaar ziet."],
+        "taalsoort": ["Wie zegt zoiets, en waar? Op tv, op straat, bij de dokter?",
+                      "Kijk naar de woorden: van een streek, van jongeren, van een beroep, of voor iedereen?"],
+        "taalfamilie": ["Lijken de woorden op het Nederlands? Dan is de taal familie.",
+                        "Frans, Spaans en Italiaans zijn zussen: ze komen uit dezelfde oude taal."],
+        "taalwereld": ["Denk aan wat je weet over andere landen, hun talen en hun schrift.",
+                       "Bij 'eerst' of 'laatst': wat kenden je grootouders al, en wat is nieuw?"],
+    }
+    KOP = {"formeel": "FORMEEL EN INFORMEEL", "beleefd": "FORMEEL EN INFORMEEL", "communicatie": "COMMUNICATIE",
+           "lichaamstaal": "COMMUNICATIE", "taalsoort": "SOORTEN TAAL",
+           "taalfamilie": "TAAL IN DE WERELD (5de en 6de leerjaar)",
+           "taalwereld": "TAAL IN DE WERELD (5de en 6de leerjaar)"}
+    SPIEKBRIEF = [
+        ("Taal en mensen", "accent"),
+        ("", ""),
+        ("FORMEEL EN INFORMEEL", "accent"),
+        ("  Formeel: u, beleefd, volledige zinnen.", ""),
+        ("    voor wie je niet goed kent", "dim"),
+        ("  Informeel: je, jij, losser.", ""),
+        ("    voor familie en vrienden", "dim"),
+        ("  Beleefd vragen: een vraag, geen bevel,", ""),
+        ("  met alsjeblieft of alstublieft.", ""),
+        ("", ""),
+        ("COMMUNICATIE", "accent"),
+        ("  zender → boodschap → kanaal → ontvanger", ""),
+        ("    de zender geeft, de ontvanger krijgt", "dim"),
+        ("  Het doel: informeren, overtuigen, uitleggen", ""),
+        ("  of ontspannen. Het medium: krant, radio, internet.", ""),
+        ("  Zonder woorden: lichaamstaal (gebaren, je gezicht).", ""),
+        ("", ""),
+        ("SOORTEN TAAL", "accent"),
+        ("  Standaardnederlands: iedereen begrijpt het", ""),
+        ("    (het nieuws, de school).", "dim"),
+        ("  Dialect: de taal van een streek.", ""),
+        ("  Tussentaal: tussen dialect en standaard (ge, gij).", ""),
+        ("  Jongerentaal: eigen woorden van jongeren.", ""),
+        ("  Vaktaal: woorden van een beroep.", ""),
+        ("", ""),
+        ("TAAL IN DE WERELD (5de en 6de leerjaar)", "accent"),
+        ("  Germaanse talen: Nederlands, Engels, Duits, Fries.", ""),
+        ("  Romaanse talen (uit het Latijn): Frans, Spaans …", ""),
+        ("  Andere schriften: Grieks, Arabisch (van rechts", ""),
+        ("  naar links), Chinees (tekens).", ""),
+        ("  Taal verandert: nieuwe woorden, nieuwe spelling.", ""),
+    ]
+
+    def tekst(self, k):
+        return k["vraag"]
+
+    def uitleg_auto(self, k):
+        return [f"Het juiste antwoord is {juiste(k)[0]}."]
+
+
+UITDRUKKINGEN = UitdrukkingenSpreekwoorden()
+TAAL_EN_MENSEN = TaalEnMensen()

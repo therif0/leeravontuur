@@ -86,10 +86,10 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
 - [x] **T4 · 0.58.0 · `t4-spelling`** (in `main` 12/12, therif0/leeravontuur#140): TC3 Tekens en leenwoorden:
   Hoofdletters en leestekens (TB1: de woorden aanduiden), Trema, apostrof, koppelteken (kiezen, vraag 8; met het
   accent en de afkortingen, de vader 12/12), Leenwoorden. Daarmee telt Spelling 10 items.
-- [ ] ▶ **T5 · 0.59.0 · `t5-woordenschat`**: TC4 Woordenschat (1): Synoniemen en tegenstellingen (+ trappen van
+- [x] **T5 · 0.59.0 · `t5-woordenschat`** (therif0/leeravontuur#147): TC4 Woordenschat (1): Synoniemen en tegenstellingen (+ trappen van
   vergelijking, overkoepelende woorden), Woorden maken (samenstellingen en afleidingen, de tussenletters op Moeilijk;
   vraag 10).
-- [ ] **T6 · 0.60.0**: TC4 Woordenschat (2): Uitdrukkingen en spreekwoorden, Taal en mensen (vraag 11; tussentaal
+- [ ] ▶ **T6 · 0.60.0 · `t6-woordenschat`**: TC4 Woordenschat (2): Uitdrukkingen en spreekwoorden, Taal en mensen (vraag 11; tussentaal
   alleen herkennen, nooit als juist antwoord), Gemengd.
 - [ ] **T7 · 0.61.0**: TC6 Zinsontleding+: Soorten zinnen, Zin bouwen (de ordenlijst, B2), zinsdelen verplaatsen.
 - [ ] **T8 · 0.62.0**: TC7 Begrijpend lezen (1): het scherm Leestekst (TB5: de tekst, de vragen, "waar staat het?"

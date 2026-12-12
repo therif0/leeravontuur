@@ -2,6 +2,21 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.60.0 — Woordenschat: uitdrukkingen en spreekwoorden, taal en mensen, Gemengd
+- **Taal › Woordenschat** is af: 5 onderwerpen. Nieuw:
+- **Uitdrukkingen en spreekwoorden:** wat betekent *de kat uit de boom kijken* in de zin? Is *vlinders in je buik*
+  letterlijk of figuurlijk bedoeld? *Zo koppig als een …*, welke uitdrukking past bij een verhaaltje, vanaf het 5de
+  de spreekwoorden (*Al doende leert men*: wat betekent het?) en in het 6de ook spreekwoorden afmaken. Met echt Vlaamse uitdrukkingen: *zijn kat
+  sturen*, *zijn plan trekken*, *een bok schieten*, *op je twee oren slapen*. Wie de letterlijke betekenis kiest,
+  krijgt: "Gebeurt dat echt? Wat wil de zin eigenlijk zeggen?"
+- **Taal en mensen:** formeel of informeel (wat schrijf je aan de burgemeester?), iets beleefd vragen, zender en
+  ontvanger, Standaardnederlands en dialect, jongerentaal en vaktaal, lichaamstaal, en vanaf het 5de tussentaal
+  herkennen, taalfamilie (Duits is familie, Fins niet), andere schriften en hoe taal verandert. Tussentaal leer je
+  alleen herkennen: het is nooit het juiste antwoord op "hoe zeg je het".
+- **Gemengd:** alles van Woordenschat door elkaar.
+- De 269 nieuwe kaartjes zijn nagekeken door een tweede, onafhankelijke lezer; ze staan in de pull request voor de
+  vader.
+
 ## 0.59.0 — Woordenschat: synoniemen en tegenstellingen, woorden maken
 - **Taal › Woordenschat** is er (het was grijs). Twee onderwerpen:
 - **Synoniemen en tegenstellingen:** een woord in een zin, kies wat ongeveer hetzelfde betekent of het omgekeerde
