@@ -5,7 +5,7 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 0.61.1 herstel (#150 zinnenmachine) · `herstel-0.61.1`, stap 5 (PR, samenvoegen); dan T8 · 0.62.0
+- **Nu:** T8 · 0.62.0 Begrijpend lezen (1) · `t8-lezen`, stap 4–5 (code-review, PR, samenvoegen); dan T9 · 0.63.0
   Begrijpend lezen (1) (begin met `werk/taal/begrijpend-lezen.md` "Gekozen").
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
@@ -39,7 +39,7 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 (geen geluid) · vrij schrijven (niet na te kijken) · de 3 vragen van W9. Issues: #142, #143, #144, #145.
 
 ## Open issues voor een herstelversie
-- #150 Zinnenmachine: zinnen met een vreemde betekenis (vnw, plaats, na school, telwoorden) (in 0.61.1).
+- (geen; #150 zit in 0.61.1)
 
 ## Versies (▶ = nu)
 - [x] T4 · 0.58.0 Spelling (3) (therif0/leeravontuur#140)
@@ -48,8 +48,8 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 - [x] T6 · 0.60.0 Woordenschat (2) (therif0/leeravontuur#148): Uitdrukkingen en spreekwoorden, Taal en mensen, Gemengd
 - [x] 0.60.1 herstel: #146 (Leerstof van Spelling), #133 (aanzicht) (therif0/leeravontuur#149)
 - [x] T7 · 0.61.0 Zinsontleding+: Soorten zinnen, Zin bouwen, Gemengd (therif0/leeravontuur#151)
-- [ ] ▶ 0.61.1 herstel: #150 (zinnenmachine)
-- [ ] T8 · 0.62.0 Begrijpend lezen (1): de leestekst (TB5) + 10 teksten 5de
+- [x] 0.61.1 herstel: #150 (zinnenmachine) (therif0/leeravontuur#152)
+- [ ] ▶ T8 · 0.62.0 Begrijpend lezen (1): de leestekst (TB5) + 10 teksten 5de
 - [ ] T9 · 0.63.0 Begrijpend lezen (2): 10 teksten 4de en 6de, tekstsoorten, literatuur
 - [ ] T10 · 0.64.0 Nakijkbaar schrijven: Zinnen verbinden (Zinsontleding), Tekst ordenen en verbeteren
   (Begrijpend lezen)
@@ -78,3 +78,7 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 ## Beslissingen onderweg (kort, per versie; de details in de PR onder "Keuzes")
 - 12/12: de recurring "heartbeat" (een geplande taak om de 4 uur) werd door de sessie geweigerd; bij het wachten op
   de CI gebruik ik een eenmalige herinnering.
+- T8: een reeks = één tekst (6 vragen + 1–2 keer *Waar staat het?*); eerst een ongelezen tekst; niet in Gemengd
+  (wel in Herhalen, met de hele tekst); het 4de en 6de krijgen de teksten van het 5de tot T9; tip 2 noemt de alinea
+  (alleen gewone tekst telt) of de tabel/het lijstje. De lange aapjestest vond een te lange vraag bij Synoniemen (T5):
+  meteen hersteld, en een test kijkt nu elk kaartje na.

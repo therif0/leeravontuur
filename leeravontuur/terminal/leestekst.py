@@ -218,6 +218,7 @@ class LeestekstScherm:
             obj.teken(s, y + 1, None if bezig else goed)
             y += 1 + len(keuzes)
         if bezig:
+            y += 1 if mel else 0  # een lege regel tussen de vraag (of de keuzes) en de melding, niet onderaan
             vak.melding_hint(s, y, b.x, mel, "fout" if getattr(self, "kans_melding", "") else obj.melding_rol, hint,
                              1 if not mel else None)
         # Tip of de uitleg

@@ -60,6 +60,15 @@ class TestGeneratoren(TempData):
                 with self.subTest(oid=oid, sleutel=sleutel):
                     o.onderwerp_van_sleutel(sleutel)
 
+    def test_elk_kaartje_past_op_twee_regels(self):
+        """Elk kaartje van elke lijst (niet alleen wat het toeval kiest): de vraag past op 2 regels (108 tekens)."""
+        for oid, o in catalogus.ONDERWERPEN.items():
+            if not (hasattr(o, "alle") and hasattr(o, "tekst")):
+                continue
+            for k in o.alle():
+                with self.subTest(oid=oid, kaartje=k.get("id")):
+                    self.assertLessEqual(len(o.tekst(k)), 108, o.tekst(k))
+
     def test_elk_onderwerp_elk_leerjaar(self):
         rng = random.Random(42)
         for oid, o in catalogus.ONDERWERPEN.items():

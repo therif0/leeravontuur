@@ -2,18 +2,21 @@
 terminal/leestekst.py)."""
 
 import curses
+import os
 import random
 import unittest
+from datetime import datetime, timedelta
 from unittest import mock
 
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
+from leeravontuur.kern import herhaling, klok
 from leeravontuur.kern.modellen import LETTERS
 from leeravontuur.kern.taal import lezen as LZ
 from leeravontuur.terminal import leestekst as LT
 try:
-    from .test_schermen import ESC, OK, Basis, naar
+    from .test_schermen import ESC, OK, Basis, hm, naar
 except ImportError:
-    from test_schermen import ESC, OK, Basis, naar
+    from test_schermen import ESC, OK, Basis, hm, naar
 
 O = LZ.TEKSTEN_LEZEN
 SOORTEN = set(LZ.TIPS) - {"waar"}
@@ -250,6 +253,31 @@ class TestScherm(Basis):
                     self.assertTrue(self.ergens(scherm, t["titel"]))
                     self.assertTrue(self.ergens(scherm, f"Je score: {n - len(t['vragen'])} / {n}"),
                                     "elke vraag beantwoord: de vragen fout, waar staat het juist")
+
+    @mock.patch.dict(os.environ, {"LEERAVONTUUR_DEBUG": "1"})   # een echte fout faalt de test (geen "Oei")
+    def test_herhalen_toont_de_hele_tekst(self):
+        """Een foute vraag van gisteren komt terug bij Herhalen, met de hele tekst (ook de stap Waar staat het?)."""
+        o = self.opslag(("Test", "5"))
+        kind = o.kinderen()[0]
+        klok.zet(datetime.now().astimezone() - timedelta(days=1))
+        herhaling.fout(o, kind.id, O.id, "lt/l5_tent/tent/waar", {"onderwerp": "lt/l5_tent/tent/waar"})
+        klok.zet(None)
+        scherm, _ = self.speel([OK, OK, hm("Herhalen"), "1", OK, OK, ESC, ESC, ESC], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Herhalen (1)"))
+        self.assertTrue(self.ergens(scherm, "Kamperen in de tuin"))
+        self.assertTrue(self.ergens(scherm, "Waar staat het antwoord?"))
+
+    @mock.patch.dict(os.environ, {"LEERAVONTUUR_DEBUG": "1"})
+    def test_na_de_tekst_fouten_opnieuw_en_gelijkaardig(self):
+        """Na een gestopte tekst: F (de foute vragen opnieuw) en G (gelijkaardig) tonen weer de hele tekst."""
+        t = LZ.tekst("l5_tent")
+        v = O.vraag(t, t["vragen"][0], random.Random(0))
+        fout = LETTERS[(v.model.juist + 1) % 4]
+        for toets in ("f", "g"):
+            with self.subTest(toets=toets), vaste_reeks("l5_tent"):
+                scherm, _ = self.speel([*naar(O.id, "Enter", niveau=OK), fout, OK, ESC, toets, OK, OK, ESC,
+                                        ESC, ESC, ESC])
+                self.assertGreaterEqual(len([x for x in scherm.beelden if "Kamperen in de tuin" in x]), 2, toets)
 
     def test_in_het_menu_en_niet_in_gemengd(self):
         from leeravontuur.terminal import curriculum as C
