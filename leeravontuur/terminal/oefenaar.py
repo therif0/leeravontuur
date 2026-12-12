@@ -24,6 +24,14 @@ from .vraagstukvakken import VraagstukVakken
 from .werkwijze import INVOER, REEKS, vraagtekst
 
 
+VORM_NAAM = {"vrij": "Vrij oefenen", "reeks": "Reeks van 10"}
+
+
+def vorm_naam(o, vorm):
+    """De naam van de oefenvorm in de broodkruimel: een leestekst is geen reeks van 10, maar één tekst (T8)."""
+    return "Een tekst" if vorm == "reeks" and getattr(o, "hele_tekst", False) else VORM_NAAM[vorm]
+
+
 class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
     toon_soort = False  # Gemengd oefenen: per vraag het thema en het onderwerp in de rand van Vraag (vraag_titel)
     uitleg_naast = False  # na het nakijken: de uitleg staat naast een hoog model (vraag_inhoud)
@@ -308,6 +316,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                         return resultaten, True
                 volledig = (modus, len(vragen)) in (("reeks", REEKS), ("tabel", REEKS), ("gemengd", reeks.GEMENGD_AANTAL),
                                                     ("gemengd", reeks.DOMEIN_AANTAL))
+                volledig = volledig or (modus == "reeks" and getattr(vragen[0][0], "hele_tekst", False))
                 if volledig and self.hulp.punten and all(r["goed"] for r in resultaten):
                     ses.bonus(P.BONUS_PERFECT, f"reeks van {len(vragen)} zonder fout")
             finally:
@@ -317,6 +326,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
     def nieuwe_vragen(self, o, jaar, aantal=REEKS):
         vermijd = selectie.recent_gezien(self.app.opslag, self.app.kind.id, o.id)
         gew = self.gewichten(o)
+        if getattr(o, "hele_tekst", False):  # Begrijpend lezen: een reeks = de vragen van één tekst (T8)
+            return [(o, v) for v in o.reeks_vragen(jaar, vermijd)]
         if getattr(o, "een_voor_een", False):  # Maten: elke vraag pas als ze aan de beurt is
             return EenVoorEen(o, jaar, vermijd, gew, aantal)
         uit = []
@@ -326,7 +337,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             uit.append((o, v))
         return uit
 
-    def reeks(self, o, jaar, soort, modus="reeks", naam="Reeks van 10"):
+    def reeks(self, o, jaar, soort, modus="reeks", naam=None):
+        naam = naam or vorm_naam(o, "reeks")
         kr = self.kruimel + ([o.naam] if len(self.onderwerpen) > 1 else []) + [naam]
         while True:
             self.app.oefening_af(False)

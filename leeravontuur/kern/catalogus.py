@@ -4,7 +4,8 @@ from . import vaardigheden
 from .onderwerp import ONDERWERPEN  # noqa: F401
 from .wiskunde import (breuken, cijferen, data, echt, eenheden, figuren, getallen, grootheden, hoofdrekenen, klok,  # noqa: F401
                        meetkunde, procenten, spiegelen, verhoudingen, vraagstukken)  # (registreren zich bij het importeren)
-from .taal import alle_tijden, spelling, werkwoorden, woordenschat, woordsoorten, zinnen_bouwen, zinsontleding  # noqa: F401,E501
+from .taal import (alle_tijden, lezen, spelling, werkwoorden, woordenschat, woordsoorten, zinnen_bouwen,  # noqa: F401
+                   zinsontleding)
 
 
 def naam(vaardigheid_id):

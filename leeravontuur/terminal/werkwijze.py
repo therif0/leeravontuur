@@ -5,6 +5,7 @@ vraagstukvakken)."""
 from . import balk as B
 from . import invultabel as IT
 from . import keuzes as K
+from . import leestekst as LT
 from . import rasterveld as RV
 from . import rooster as R
 from . import schatten as SC
@@ -22,7 +23,7 @@ EXTRA_TEKENS = {"spelling": "'’"}  # wat een gewoon antwoordvak hier ook neemt
 VAK_STANDAARD = 12
 # invoersoorten met een eigen invoer-object
 INVOER = {**R.INVOER, **B.INVOER, **K.INVOER, **IT.INVOER, **RV.INVOER, **VI.INVOER, **SP.INVOER, **SC.INVOER,
-          **T.INVOER, "zinsdelen": ZD.ZinsdelenInvoer,
+          **T.INVOER, **LT.INVOER, "zinsdelen": ZD.ZinsdelenInvoer,
           "woordsoorten": WS.WoordsoortenInvoer, "werkwoord": WW.WerkwoordInvoer,
           "spellingstappen": ST.SpellingInvoer}
 # de vaste werkwijze: geen tweede kans waar raden te makkelijk is, of waar het object zelf stap voor stap nakijkt

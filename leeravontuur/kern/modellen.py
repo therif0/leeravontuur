@@ -592,6 +592,20 @@ def meerkeuze(opties, juist, rng=None, boven=(), stippen=(), verdwijn_na=0):
 
 
 @dataclass
+class Leestekst:
+    """Een leestekst met een vraag (bouwsteen TB5, T8; kern/taal/lezen.py). alineas = [(lijst?, [zin, ...])]: een
+    gewone alinea (de zinnen lopen door) of een lijst (een tabel of opsomming: elke regel apart). De zinnen zijn
+    genummerd vanaf 0 over de hele tekst. opties en juist = een meerkeuzevraag (leeg bij 'waar staat het?');
+    licht = de zinnen die oplichten bij de vraag; bron = de zinnen waar het antwoord staat."""
+    titel: str
+    alineas: list
+    opties: list = field(default_factory=list)
+    juist: int = -1
+    licht: tuple = ()
+    bron: tuple = ()
+
+
+@dataclass
 class Ordenlijst:
     """Getallen (als tekst) om in volgorde te zetten (bouwsteen B2, 0.46): de terminal laat ze verschuiven met de
     pijltjes of de muis. items = de beginvolgorde; teken "<" = van klein naar groot, ">" = van groot naar klein.
