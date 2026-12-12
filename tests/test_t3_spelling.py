@@ -357,15 +357,15 @@ class TestGemengd(Basis):
         geoefend(o, o.kinderen()[0].id, *SPELLING)
         return o
 
-    def test_de_reeks_komt_uit_de_zes_onderwerpen(self):
+    def test_de_reeks_komt_uit_de_onderwerpen_van_spelling(self):
         o = self.met_spelling()
         d, ids = next((d, ids) for _, d, ids in CU.gemengd_themas() if d.id == "taal.spelling")
-        self.assertEqual(set(ids), set(SPELLING))
+        self.assertLessEqual(set(SPELLING), set(ids))     # T4 voegde er 3 bij (tests/test_t4_spelling.py)
         for seed in range(20):
             keuze = reeks.kies_onderwerpen(o, o.kinderen()[0].id, {d.id: ids}, rng=random.Random(seed))
             self.assertEqual(len(keuze), reeks.GEMENGD_AANTAL)
             vids = [v for _, v in keuze]
-            self.assertLessEqual(set(vids), set(SPELLING))
+            self.assertLessEqual(set(vids), set(ids))
             self.assertGreaterEqual(len(Counter(vids)), 3)
             for i in range(len(vids) - reeks.MAX_NA_ELKAAR):   # met één thema: hoogstens 2 na elkaar per onderwerp
                 self.assertGreater(len(set(vids[i:i + reeks.MAX_NA_ELKAAR + 1])), 1, vids)
