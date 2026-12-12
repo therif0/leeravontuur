@@ -1,7 +1,8 @@
 """Een nagemaakt curses-venster om schermen te testen zonder echte terminal (ook in CI op Windows/macOS).
 
 Toetsen geef je op als tekens ("a", "\\n"), curses-codes (curses.KEY_DOWN) of muisacties:
-("klik", y, x), ("klik_op", actie) en ("wiel", 1) of ("wiel", -1). ("wacht",) doet alsof er even niets getypt wordt.
+("klik", y, x), ("klik_op", actie), ("klik_rand", actie) en ("wiel", 1) of ("wiel", -1). ("wacht",) doet alsof er
+even niets getypt wordt.
 ("klik_op", actie) klikt op de zone met die actie (de laatst getekende), zoals het kind erop klikt: zo blijft een
 test juist als een vak verschuift. Is er geen zone met die actie, dan faalt de test (GeenZone).
 ("grootte", h, w) maakt het venster h × w (zoals een gebruiker die het venster versleept).
@@ -89,6 +90,9 @@ class NepScherm:
                 return curses.KEY_RESIZE
             if k[0] == "klik_op":
                 k = ("klik", *self.plek_van(k[1]))
+            elif k[0] == "klik_rand":
+                k = ("klik", *self.plek_van(k[1], rand=True))
+                self.laatste_klik = k[1:]
             if k[0] == "klik":
                 self._muis = (0, k[2], k[1], 0, curses.BUTTON1_PRESSED)
             elif k[0] == "wiel":
@@ -102,11 +106,15 @@ class NepScherm:
         return self._muis
 
     # --- hulp voor tests ---
-    def plek_van(self, actie):
-        """(y, x) van de laatst getekende zone met deze actie."""
-        for zy, zx, _, _, a in reversed(self.zones.zones if self.zones else []):
-            if a == actie:
-                return zy, zx
+    def plek_van(self, actie, rand=False):
+        """(y, x) van de laatst getekende zone met deze actie; met rand: het meest rechtse vakje van de zones met deze
+        actie (("klik_rand", actie): naast de tekst klikken)."""
+        zones = [z for z in (self.zones.zones if self.zones else []) if z[4] == actie]
+        if zones and rand:
+            zy, zx, _, zw, _ = max(zones, key=lambda z: z[1] + z[3])
+            return zy, zx + zw - 1
+        if zones:
+            return zones[-1][0], zones[-1][1]
         raise GeenZone(f"geen klikzone met de actie {actie!r} op het scherm")
 
     def tekst(self):

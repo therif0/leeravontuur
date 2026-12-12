@@ -200,8 +200,19 @@ class TestScherm(Basis):
                                                      ("klik_op", ("optie", v.model.opties.index(fout)))])
         self.assertTrue(self.ergens(scherm, "Tip 2 van 2"))
         self.assertTrue(self.ergens(scherm, "alinea 2"))
+        self.assertTrue(self.ergens(scherm, "Nog eens F1: de leerstof."))   # de hele tip past, ook op 80 × 24
         self.assertTrue(self.ergens(scherm, LZ.DENKFOUT_TEKST["bl_eigen_kennis"][:40]))
         self.assertFalse(a[0]["juist"], a)
+
+    def test_naast_het_einde_van_een_zin_klikken_kiest_die_zin(self):
+        """De klikzone van het laatste stuk van een regel loopt tot aan de rand van het vak (80 breed: kolom 76, de binnenkant van het vak)."""
+        v, w = self.eerste("l5_tent")
+        with vaste_reeks("l5_tent"):
+            scherm, app = self.speel([*naar(O.id, "Enter", niveau=OK), LETTERS[v.model.juist], OK,
+                                      ("klik_rand", ("zin", w.antwoord)), ESC, ESC])
+        self.assertEqual(scherm.laatste_klik[1], 76)
+        a = app.opslag.recente_antwoorden(app.kind.id, O.id, 2)
+        self.assertTrue(a[0]["juist"], a)
 
     def test_de_tekst_scrolt_en_de_gekleurde_zin_staat_in_beeld(self):
         scherm, _ = self.speel_tekst("l5_bever", [curses.KEY_NPAGE, curses.KEY_NPAGE, ("wiel", 1), ("wiel", -1)])

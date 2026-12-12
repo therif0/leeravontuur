@@ -188,20 +188,20 @@ class LeestekstScherm:
         mel = regels(melding, b.w)[:I.MELDING_ONDER_MAX] if bezig and melding else []
         hint = hint_regels(obj.hint, b.w)[:2] if bezig else []
         vraag_h = 2 + len(vraag) + (1 + len(keuzes) if keuzes else 0) + (1 + len(mel) + len(hint) if bezig else 0)
+        tiptekst = obj.tiptekst + (KORT_HULP if spiek and obj.tips_op else "") if obj.tiptekst else ""
         if bezig:
-            onder = [(obj.tiptekst, "accent")] if self.hulp.tips and obj.tiptekst else []
-            onder_h = 3 if not onder else 2 + min(3, len(regels(obj.tiptekst, b.w)))
+            onder_h = 2 + min(3, len(regels(tiptekst, b.w))) if self.hulp.tips and tiptekst else 3
         else:
             onder = [(kop, rol), ("", "")] + list(uitleg)
             onder_h = 2 + len(uitleg_regels(onder, b.w))
         tekst_h = links.h - vraag_h - onder_h
-        if tekst_h < TEKST_MIN_H + 2:  # te weinig plaats: eerst de uitleg of de tip korter, dan de hint
-            onder_h = max(3, onder_h - (TEKST_MIN_H + 2 - tekst_h))
-            tekst_h = links.h - vraag_h - onder_h
-        while tekst_h < TEKST_MIN_H + 2 and hint:
+        while tekst_h < TEKST_MIN_H + 2 and hint:  # te weinig plaats: eerst de hint weg (de tip vroeg het kind zelf)
             hint.pop()
             vraag_h -= 1
             tekst_h += 1
+        if tekst_h < TEKST_MIN_H + 2:  # dan de uitleg of de tip korter
+            onder_h = max(3, onder_h - (TEKST_MIN_H + 2 - tekst_h))
+            tekst_h = links.h - vraag_h - onder_h
         tekst_r = I.Rechthoek(links.y, links.x, max(3, tekst_h), links.w)
         vraag_r = I.Rechthoek(tekst_r.onder, links.x, vraag_h, links.w)
         onder_r = I.Rechthoek(vraag_r.onder, links.x, links.onder - vraag_r.onder, links.w)
@@ -227,8 +227,7 @@ class LeestekstScherm:
             elif not self.hulp.tips:
                 self.teken_tipvak(onder_r, "Tip", "", GEEN_TIPS, "dim")
             elif obj.tiptekst:
-                tekst = obj.tiptekst + (KORT_HULP if spiek and obj.tips_op else "")
-                self.teken_tipvak(onder_r, f"Tip {obj.tip_nr} van {len(obj.tips)}", "F1", tekst, "accent")
+                self.teken_tipvak(onder_r, f"Tip {obj.tip_nr} van {len(obj.tips)}", "F1", tiptekst, "accent")
             else:
                 self.teken_tipvak(onder_r, "Tip", "F1", f"F1 = tip 1 van {len(obj.tips)}" +
                                   (", daarna de leerstof." if spiek else "."), "dim")
@@ -269,11 +268,11 @@ class LeestekstScherm:
         for i, (stukken, _) in enumerate(lijnen[top:top + plaats]):
             y, x = r.y + 1 + i, b.x
             kant = None
-            for tekst, n in stukken:
+            for j, (tekst, n) in enumerate(stukken):
                 stijl = obj.zin_rol(n, bezig, goed)
                 s.put(y, x, tekst, stijl[0] if stijl else "")
-                if bezig and (zone := obj.zin_zone(n)):
-                    s.zones.voeg(y, x, 1, len(tekst), zone)
+                if bezig and (zone := obj.zin_zone(n)):  # het laatste stuk van een regel: klikbaar tot aan de rand
+                    s.zones.voeg(y, x, 1, b.x + b.w - x if j == len(stukken) - 1 else len(tekst), zone)
                 if stijl and not kant:
                     kant = stijl
                 x += len(tekst)
