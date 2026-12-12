@@ -245,6 +245,16 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     (als een markeerstift: zwart op de stiftkleur, pv geel, o blauw, lv groen, mv roze, gezegde oranje, bwb paars; de
     afkorting staat er altijd onder, nooit kleur alleen; de cursor is een streep onder de woorden);
   - `terminal/curriculum/taal.py`: een domein zonder onderwerpen = nog niet gebouwd, grijs in het menu.
+- **Spelling** (T2–T4, 0.56–0.58): `kern/taal/spelling.py`, één `Spelling`-subklasse per menu-item, de woorden uit
+  `inhoud/taal/spelling/*.json` (per woord de regel en het leerjaar; de leerlijn filtert op `max_leerjaar`). Een gat
+  staat in de lijst als `"tr[ei|ij]n"` of `"ca[deau|do]"` (de eerste keuze is juist; `gat_uit`, `gat_fouten`); een woord
+  zonder gat heeft `fouten` (`{"zee-egel": …}`). De foutmakers (`FOUTMAKER`) geven de foute vormen met hun denkfout:
+  dezelfde lijst voor kiezen, de foutenjager en de diagnose. De herhaalbak per woord (`"tk/Mila's"`) of per zin
+  (`"hl/hl07"`). Een trema of accent wordt nooit getypt (`met_teken`, `past`); in ASCII-modus zet het scherm
+  `ZONDER_TEKENS` en vallen die woorden weg. **Hoofdletters en leestekens** heeft zinnen: `stukken`, `hl_namen` (de
+  woorden met een hoofdletter en hun soort), `hl_valkuilen`, `hl_diagnose`, `lt_delen` (één `{x}` per zin). Het
+  scherm is `terminal/spellingstappen.SpellingInvoer` (stappen: keuze, typen, een woord aanwijzen, en sinds 0.58
+  `woorden`: meerdere woorden aanduiden, het antwoord = de posities "0 3 7").
 
 ## Werkwoordspelling
 - **Werkwoordspelling** (0.26, T3):

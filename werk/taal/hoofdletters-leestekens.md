@@ -1,6 +1,6 @@
 # Hoofdletters en leestekens
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in T4 · 0.58.0 (12/12/2026), zie [README](README.md). Uit het leerplan Op.stap.
 **Vak › domein:** Taal › Spelling (grijs) · **Leerjaren:** L1–L6 · **Op.stap:** Schrijven › Correct schrijven › woorden
 met een hoofdletter; zinnen en teksten schrijven (interpunctie); Taalsysteem › Spelling (leestekens) ·
 **Minimumdoelen:** 4-1.2.5 en 4-1.4.8 (hoofdletters; punt, vraagteken, uitroepteken, komma, dubbele punt), 6-1.2.4
@@ -44,7 +44,7 @@ een oefening op hoofdletters en leestekens ontbreekt.
 | `lt_komma_en` | *appels, peren, en bananen* | "Voor *en* staat in een opsomming geen komma." |
 
 ## Gekozen
-- (nog niets)
+- (de vader 12/12/2026) hoofdletters = de woorden aanduiden (←→ en Spatie, of een klik); het leesteken kiezen; de foutenjager.
 
 ## Open vragen
 1. **De voorbeelden in de L5-rij** moeten nagekeken worden tegen de Woordenlijst (windstreken: *het Noorden* als

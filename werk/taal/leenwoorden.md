@@ -1,6 +1,6 @@
 # Leenwoorden en woorden die anders klinken dan ze geschreven worden
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in T4 · 0.58.0 (12/12/2026), zie [README](README.md). Uit het leerplan Op.stap.
 **Vak › domein:** Taal › Spelling (grijs) · **Leerjaren:** L3–L6 · **Op.stap:** Schrijven › Correct schrijven › woorden
 die anders uitgesproken worden dan geschreven; leenwoorden; Lezen › inzicht in leenwoorden · **Minimumdoel:** 6-1.2.4
 (anders uitgesproken dan geschreven; -isch(e), -air(e), -iaal, -eaal, -ueel, -ieel; Latijnse of Griekse woorden)
@@ -36,7 +36,7 @@ Een tabel klank → schrijfwijze → 3 voorbeelden (de L5-rij hierboven), per le
 | `lw_klank` | schrijft wat hij hoort (*kado, sjoffeur*) | "Dit woord komt uit het Frans: daar schrijf je o als eau." |
 
 ## Gekozen
-- (nog niets)
+- (de vader 12/12/2026) een lijst per klank met het gat op de klank ("ca_ (deau of do?)"), kiezen en de foutenjager; Claude maakte de lijst, de vader kijkt na in de PR (vraag 3).
 
 ## Open vragen
 1. **De voorbeelden** in de tabel zijn een eerste lijst; een paar zijn nog fout of twijfelachtig (/ee/ als *ai*:

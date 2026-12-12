@@ -81,10 +81,11 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
   het leerjaar) en de herhaalbak per woord (vraag 5); het gatenwoord (TB2), de foutenjager in een zin (TB1) en "welke
   schrijfwijze is juist?" (vraag 4). Onderwerpen: Meervoud, Verkleinwoord, Open en gesloten lettergreep (splitsen als
   stap op Makkelijk en Normaal, vraag 6).
-- [ ] ▶ **T3 · 0.57.0 · `t3-spelling`** (actie 10/12, gebouwd, PR wacht op de vader): TC2 Spelling (2): d/t, b/p, ch/g aan het eind (verlengen als stap op Makkelijk en Normaal,
+- [x] **T3 · 0.57.0 · `t3-spelling`** (in `main` 10/12, therif0/leeravontuur#139): TC2 Spelling (2): d/t, b/p, ch/g aan het eind (verlengen als stap op Makkelijk en Normaal,
   vraag 7), ei/ij en au/ou, de doffe klank (-ig, -lijk), Gemengd (spelling).
-- [ ] **T4 · 0.58.0**: TC3 Tekens en leenwoorden: Hoofdletters en leestekens (TB1), Trema, apostrof, koppelteken
-  (kiezen, vraag 8), Leenwoorden.
+- [ ] ▶ **T4 · 0.58.0 · `t4-spelling`** (actie 12/12, gebouwd, PR wacht op de vader): TC3 Tekens en leenwoorden:
+  Hoofdletters en leestekens (TB1: de woorden aanduiden), Trema, apostrof, koppelteken (kiezen, vraag 8; met het
+  accent en de afkortingen, de vader 12/12), Leenwoorden. Daarmee telt Spelling 10 items.
 - [ ] **T5 · 0.59.0**: TC4 Woordenschat: Synoniemen en tegenstellingen, Uitdrukkingen en spreekwoorden, Woorden maken
   (samenstellingen en afleidingen, de tussenletters op Moeilijk; vraag 10), Taal en mensen (vraag 11; tussentaal alleen
   herkennen, nooit als juist antwoord).
@@ -169,3 +170,30 @@ vader kijkt ze na in de PR (vraag 3). Wat er al is, blijft werken; geen migratie
 - Spelling › Gemengd: een reeks van **10** (`DOMEIN_AANTAL`, zoals een gewone reeks; Gemengd oefenen blijft 20), met
   de bestaande reeks van Gemengd oefenen (alleen wat al geoefend werd). Met één thema geldt "hoogstens 2 na elkaar"
   per onderwerp. Geen nieuwe opslag-id; Verder op het beginscherm kent de reeks ("spelling gemengd · 10 vragen").
+
+**T4 · 0.58.0**
+- Gekozen (de vader 12/12): hoofdletters = de woorden aanduiden die een hoofdletter krijgen (←→ en Spatie, of een
+  klik); "Trema, apostrof, koppelteken" krijgt ook het accent (kiezen, 5de) en de afkortingen (typen, 6de); de
+  menunaam blijft.
+- De lijsten: hoofdletters 64 zinnen, leestekens 40 zinnen (in één lijst, `hoofdletters.json`), tekens 75
+  woorden, leenwoorden 118 woorden.
+- Hoofdletters en leestekens heeft drie vormen: aanduiden, de foutenjager (één woord met een hoofdletter te veel of te
+  weinig; alleen aanwijzen, geen typstap: de verbetering is dan duidelijk) en het leesteken kiezen. Het leesteken
+  is meerkeuze (. ? ! of , : geen); aanhalingstekens staan al in de zin (L5: de dubbele punt vóór wat iemand zegt).
+  Haakjes zitten er niet in. Een hele zin is ook een geldig antwoord (het rapport toont de zin).
+- Valkuilen in de zinnen: dagen, maanden, seizoenen, windrichtingen en *kerstboom* blijven klein; elk krijgt zijn eigen
+  denkfout. Titels: alleen het eerste woord met een hoofdletter (*De verdwenen fiets*; verzonnen titels).
+- Trema, apostrof, koppelteken: een woord zonder gat met zijn fouten (`{"woord": "zee-egel", "fouten": …}`) voor het
+  koppelteken, de namen (Oost-Vlaanderen) en de afkortingen. Typen met de vraag "de jas van Mila = ___ jas. Wat komt
+  op ___?". Bij *bv.* is *b.v.* ook juist. Hoofdletters tellen bij het typen niet mee (navo = NAVO), zoals overal in
+  Spelling. In het 3de en 4de gebruikt het de woorden van het 5de (Op.stap begint pas in het 5de).
+- Leenwoorden: het gat zit op de klank ("ca_ (deau of do?)"); een gat mag nu meer dan 2 keuzes hebben
+  (`gat_fouten`). De foute vorm die kinderen schrijven komt eerst (*kado*). Weggelaten: /ee/ als *ai* (twijfel) en
+  *hockey*. In het 4de de woorden van het 5de (anders maar 6 woorden).
+- ASCII-modus (geen UTF-8): woorden met een trema of accent komen niet (de keuzes zouden er hetzelfde uitzien); het
+  scherm zet `spelling.ZONDER_TEKENS`. Dat geldt ook voor *knieën* in Meervoud.
+- Kiezen heeft geen tweede kans (zoals bij T2 en T3).
+- Denkfouten: `ap_vergeten`, `ap_overal`, `ap_s_klank`, `ap_weglating`, `ac_vergeten`, `tr_vergeten`, `tr_koppel`,
+  `kt_vergeten`, `kt_naam`, `af_punt`, `af_initiaal`, `af_letterwoord`, `lw_klank`, `hl_begin`, `hl_vergeten`,
+  `hl_afleiding`, `hl_dag_maand`, `hl_richting`, `hl_klein`, `lt_einde`, `lt_komma`, `lt_komma_en`,
+  `lt_dubbele_punt`, `lt_geen`.
