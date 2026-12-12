@@ -5,8 +5,8 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** herstelversie 0.60.1 · `herstel-0.60.1` (#146, #133), stap 5 (PR); daarna T7 · 0.61.0 (analyse en eerste
-  lijst staan klaar in de scratchpad; begin met `werk/taal/zinsontleding.md` "Gekozen").
+- **Nu:** T7 · 0.61.0 · `t7-zinsontleding`, stap 5 (PR, samenvoegen); daarna 0.61.1 herstel (#150 zinnenmachine), dan
+  T8 · 0.62.0 Begrijpend lezen (1) (begin met `werk/taal/begrijpend-lezen.md` "Gekozen").
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
@@ -39,16 +39,16 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 (geen geluid) · vrij schrijven (niet na te kijken) · de 3 vragen van W9. Issues: #142, #143, #144, #145.
 
 ## Open issues voor een herstelversie
-- #146 Spelling: de Leerstof kan het gevraagde woord als voorbeeld tonen (in 0.60.1).
-- #133 Figuren › aanzicht: de uitleg valt weg bij 3 rijen (in 0.60.1).
+- #150 Zinnenmachine: zinnen met een vreemde betekenis (vnw, plaats, na school, telwoorden) (in 0.61.1).
 
 ## Versies (▶ = nu)
 - [x] T4 · 0.58.0 Spelling (3) (therif0/leeravontuur#140)
 - [x] T5 · 0.59.0 Woordenschat (1) (therif0/leeravontuur#147): Synoniemen en tegenstellingen (+ trappen van vergelijking, overkoepelende
   woorden), Woorden maken (samenstellingen, afleidingen; tussenletters op Moeilijk)
 - [x] T6 · 0.60.0 Woordenschat (2) (therif0/leeravontuur#148): Uitdrukkingen en spreekwoorden, Taal en mensen, Gemengd
-- [ ] ▶ 0.60.1 herstel: #146 (Leerstof van Spelling), #133 (aanzicht)
-- [ ] T7 · 0.61.0 Zinsontleding+: Soorten zinnen, Zin bouwen
+- [x] 0.60.1 herstel: #146 (Leerstof van Spelling), #133 (aanzicht) (therif0/leeravontuur#149)
+- [ ] ▶ T7 · 0.61.0 Zinsontleding+: Soorten zinnen, Zin bouwen, Gemengd
+- [ ] 0.61.1 herstel: #150 (zinnenmachine)
 - [ ] T8 · 0.62.0 Begrijpend lezen (1): de leestekst (TB5) + 10 teksten 5de
 - [ ] T9 · 0.63.0 Begrijpend lezen (2): 10 teksten 4de en 6de, tekstsoorten, literatuur
 - [ ] T10 · 0.64.0 Nakijkbaar schrijven: Zinnen verbinden (Zinsontleding), Tekst ordenen en verbeteren

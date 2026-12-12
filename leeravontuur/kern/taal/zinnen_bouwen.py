@@ -59,7 +59,7 @@ class SoortenZinnen(Kaartjes):
     DENKFOUT_TEKST = TEKST_SZ
     TIPS = {
         "soort": ["Wat wil de zin? Iets vertellen, iets vragen, iets uitroepen of iemand iets laten doen?",
-                  "Een bevel begint met het werkwoord en er staat geen onderwerp (geen jij of je).",
+                  "Een bevel begint met het werkwoord. Wie het moet doen, staat er niet in: er is geen onderwerp.",
                   "Het leesteken alleen zegt niet alles: lees de hele zin."],
         "enkel": ["Zoek de persoonsvormen: verander de tijd, welke werkwoorden veranderen mee?",
                   "Eén pv: enkelvoudig. Twee of meer pv's: samengesteld."],
@@ -207,6 +207,8 @@ class ZinBouwen(Onderwerp):
             lv = dict(st).get("lv", "")
             if "mv" not in dict(st) or lv.split()[0] in ("een", *M.TELWOORDEN):
                 break
+        else:   # geen onbepaald lv gevonden: liever een zin zonder mv dan twee juiste volgordes
+            return self.ordenen("o_pv_lv", p, rng)
         juist = [t for _, t in st]
         items = list(juist)
         while items == juist:
@@ -218,7 +220,7 @@ class ZinBouwen(Onderwerp):
 
     # ---- verplaatsen -----------------------------------------------------------------------------------------------
     def verplaatsen(self, zb, p, rng):
-        zin = M.maak(zb, rng, p["tijden"])
+        zin = M.maak(zb, rng, p["tijden"], p["max_woorden"] + 3)   # + de bepaling (na school, in de tuin)
         st = dict((lab, t) for lab, t in stukken(zin))
         o = _klein(st["o"], zin.data["eerste"])
         bwb, pv, lv = st["bwb"], st["pv"], st["lv"]
@@ -291,7 +293,7 @@ class ZinBouwen(Onderwerp):
         return SPIEKBRIEF_ZB
 
     def kop_op_spiekbrief(self, v):
-        return "ZIN BOUWEN"
+        return "DE VERPLAATSPROEF" if v.data["soort"] == "verplaatsen" else "ZIN BOUWEN"
 
 
 SPIEKBRIEF_ZB = [

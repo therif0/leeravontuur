@@ -93,6 +93,11 @@ class TestSoortenZinnen(unittest.TestCase):
         self.assertEqual(SZ.diagnose(v, "Lopen naar de deur!")[0], "zs_gebied_inf")
         self.assertEqual(SZ.diagnose(v, "Loopt naar de deur!")[0], "zs_gebied_t")
 
+    def test_de_tip_over_een_bevel_klopt_bij_elk_bevel(self):
+        """Een bevel mag je bevatten (Ruim je kamer op!): de tip mag dus niet zeggen dat er geen je staat."""
+        for t in SZ.TIPS["soort"]:
+            self.assertNotIn("geen jij of je", t)
+
     def test_spiekbrief_verklapt_geen_kaartje(self):
         tekst = " ".join([t for t, _ in SZ.SPIEKBRIEF] + [t for ts in SZ.TIPS.values() for t in ts]).lower()
         for k in SZ.alle():
@@ -137,6 +142,8 @@ class TestZinBouwen(unittest.TestCase):
                             self.assertFalse(ZBO.nakijken(v, opt))
                             self.assertIn(ZBO.diagnose(v, opt)[0], ZBO.DENKFOUT_TEKST)
                     self.assertEqual(len(v.model.opties), 3)
+                    self.assertLessEqual(len(v.data["zin"].rstrip(".").split()), p["max_woorden"] + 3, v.data["zin"])
+                    self.assertEqual(ZBO.kop_op_spiekbrief(v), "DE VERPLAATSPROEF")
                     # de pv meteen na het verplaatste zinsdeel
                     deel = v.data["deel"]
                     self.assertTrue(v.antwoord.lower().startswith(deel.lower() + " "), v.antwoord)
