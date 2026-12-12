@@ -382,3 +382,30 @@ class TestGemengd(Basis):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLeerstofVerklaptNiets(unittest.TestCase):
+    """#146: de Leerstof staat altijd naast de vraag. Geen voorbeeld in de Leerstof of de tips mag het gevraagde
+    woord (of het antwoord) van een woord uit de lijst zijn; bij Hoofdletters geen naam uit een zin."""
+
+    def test_geen_woord_van_de_lijst_als_voorbeeld(self):
+        import re
+        from leeravontuur.kern.taal import spelling as SP
+        for o in (SP.MEERVOUD, SP.VERKLEINWOORD, SP.LETTERGREEP, SP.EINDLETTERS, SP.EI_AU, SP.DOFFE_KLANK,
+                  SP.TEKENS, SP.LEENWOORDEN):
+            s = o.soort
+            regels = SP.REGEL_UITLEG[s].values() if s == "lw" else ()     # Leenwoorden toont de regel als tip
+            tekst = " ".join([t for t, _ in SP.SPIEKBRIEF[s]] + list(SP.TIPS[s]) + list(regels)).lower()
+            for w in SP.lijst(s):
+                for a in {SP.juist(w), SP.sleutelwoord(s, w)} - set(SP.REGEL_UITLEG[s]):   # ei is ook de regel
+                    self.assertIsNone(re.search(r"(?<!\w)" + re.escape(a.lower()) + r"(?!\w)", tekst), (s, a))
+
+    def test_hoofdletters_geen_naam_uit_een_zin(self):
+        import re
+        from leeravontuur.kern.taal import spelling as SP
+        voorbeelden = " ".join(t for t, rol in SP.SPIEKBRIEF["hl"] if rol == "dim")
+        woorden = {w for w in re.findall(r"\w+", voorbeelden) if w.lower() not in ("de", "het", "naar")}
+        for w in SP.lijst("hl"):
+            for woord in woorden:
+                self.assertIsNone(re.search(r"(?<!\w)" + re.escape(woord) + r"(?!\w)", w["zin"], re.I),
+                                  (w["id"], woord))

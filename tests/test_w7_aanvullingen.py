@@ -135,6 +135,10 @@ class TestAanzicht(unittest.TestCase):
             som = " en ".join(str(sum(k)) for k in zip(*getallen))
             self.assertEqual(F.FIGUREN.diagnose(v, F.FIGUREN.lees_vraag(v, som))[0], "aanzicht_opgeteld")
             self.assertLessEqual(len(v.tekst), 108)
+            uitleg = F.FIGUREN.uitleg(v)   # #133: één regel, past ook onder een grondplan van 3 rijen
+            self.assertEqual(len(uitleg), 1)
+            self.assertLessEqual(len(uitleg[0]), 52)   # één regel in het vak "Wat ging er mis?" (80×24)
+            self.assertIn(", ".join(str(h) for h in hoog[:-1]) + f" en {hoog[-1]}.", uitleg[0])
 
     def test_invultabel_met_meer_rijen(self):
         v = F.FIGUREN.maak("6", rng=random.Random(1), data={"soort": "aanzicht"})
