@@ -13,7 +13,7 @@ zijn denkfouten (het omgekeerde, hetzelfde, een andere betekenis van het woord).
   figuurlijk, vaste vergelijkingen, welke uitdrukking past, spreekwoorden (betekenis en afmaken); altijd kiezen, de
   letterlijke betekenis is een denkfout;
 - Taal en mensen (`tm`, taal_en_mensen.json, T6): formeel en informeel, beleefd, communicatie, soorten taal,
-  lichaamstaal, taalfamilie. Tussentaal alleen herkennen: nooit het juiste antwoord op "hoe zeg je het".
+  lichaamstaal, taalfamilie, taal in de wereld. Tussentaal alleen herkennen: nooit het juiste antwoord op "hoe zeg je het".
 """
 
 from ..kaartjes import Kaartjes, juiste, normaal
@@ -261,18 +261,20 @@ DENKFOUTEN_UD = {
 }
 TEKST_UD = {
     "fg_letterlijk": "Gebeurt dat echt? Wat wil de zin eigenlijk zeggen?",
-    "fg_figuurlijk": "Dat kan echt gebeuren, precies zoals het er staat.",
+    "fg_figuurlijk": "Lees de zin nog eens: is dat een beeld, of kan het echt gebeuren?",
     "fg_verkeerde_uitdrukking": "Die uitdrukking bestaat, maar ze betekent iets anders.",
 }
 DENKFOUTEN_TM = {
     "tg_formeel_informeel": "formeel en informeel verward (hoi aan de burgemeester)",
     "tg_zender_ontvanger": "zender en ontvanger verwisseld",
     "tg_taalsoort": "de soort taal verkeerd herkend (dialect, tussentaal, jongerentaal, vaktaal, standaard)",
+    "tg_onvriendelijk": "een onvriendelijke zin of een bevel gekozen waar beleefd vragen past",
 }
 TEKST_TM = {
     "tg_formeel_informeel": "Wie leest of hoort het? Ken je die persoon goed, of moet je beleefd zijn?",
     "tg_zender_ontvanger": "De zender geeft de boodschap, de ontvanger krijgt ze.",
     "tg_taalsoort": "Kijk naar de woorden: wie zegt zoiets, en waar?",
+    "tg_onvriendelijk": "Hoe zou de ander zich voelen als je dat zo zegt?",
 }
 
 
@@ -344,7 +346,7 @@ class UitdrukkingenSpreekwoorden(Kaartjes):
         if s == "kies":
             return k["situatie"]
         if s == "spreekwoord":
-            return f"Wat betekent het spreekwoord {_q(k['spreekwoord'])}?"
+            return f"Wat betekent het spreekwoord {_q(k['spreekwoord'].rstrip('.'))}?"
         return f"Maak het spreekwoord af: {k['begin']}"
 
     def uitleg_auto(self, k):
@@ -371,7 +373,7 @@ class UitdrukkingenSpreekwoorden(Kaartjes):
 class TaalEnMensen(Kaartjes):
     id = "taal.woordenschat.taal_en_mensen"
     naam = "Taal en mensen"
-    omschrijving = "formeel en informeel, beleefd, communicatie, dialect, vaktaal, taalfamilie"
+    omschrijving = "formeel en informeel, beleefd, communicatie, dialect, vaktaal, taal in de wereld"
     lijst_pad = "taal/woordenschat/taal_en_mensen.json"
     prefix = "tm"
     denkfouten = DENKFOUTEN_TM
@@ -388,11 +390,14 @@ class TaalEnMensen(Kaartjes):
         "taalsoort": ["Wie zegt zoiets, en waar? Op tv, op straat, bij de dokter?",
                       "Kijk naar de woorden: van een streek, van jongeren, van een beroep, of voor iedereen?"],
         "taalfamilie": ["Lijken de woorden op het Nederlands? Dan is de taal familie.",
-                        "Denk aan wat er eerst bestond en wat pas later kwam."],
+                        "Frans, Spaans en Italiaans zijn zussen: ze komen uit dezelfde oude taal."],
+        "taalwereld": ["Denk aan wat je weet over andere landen, hun talen en hun schrift.",
+                       "Bij 'eerst' of 'laatst': wat kenden je grootouders al, en wat is nieuw?"],
     }
     KOP = {"formeel": "FORMEEL EN INFORMEEL", "beleefd": "FORMEEL EN INFORMEEL", "communicatie": "COMMUNICATIE",
            "lichaamstaal": "COMMUNICATIE", "taalsoort": "SOORTEN TAAL",
-           "taalfamilie": "TAAL IN DE WERELD (5de en 6de leerjaar)"}
+           "taalfamilie": "TAAL IN DE WERELD (5de en 6de leerjaar)",
+           "taalwereld": "TAAL IN DE WERELD (5de en 6de leerjaar)"}
     SPIEKBRIEF = [
         ("Taal en mensen", "accent"),
         ("", ""),

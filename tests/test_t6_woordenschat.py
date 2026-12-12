@@ -23,7 +23,8 @@ JAREN = ("3", "4", "5", "6", "m1")
 VELDEN = {"betekenis": ("zin", "deel", "uitdrukking"), "letterlijk": ("zin", "uitleg"), "vergelijking": ("begin",),
           "kies": ("situatie", "betekent"), "spreekwoord": ("spreekwoord",), "aanvullen": ("begin",),
           "formeel": ("vraag", "uitleg"), "beleefd": ("vraag", "uitleg"), "communicatie": ("vraag", "uitleg"),
-          "taalsoort": ("vraag", "uitleg"), "lichaamstaal": ("vraag", "uitleg"), "taalfamilie": ("vraag", "uitleg")}
+          "taalsoort": ("vraag", "uitleg"), "lichaamstaal": ("vraag", "uitleg"), "taalfamilie": ("vraag", "uitleg"),
+          "taalwereld": ("vraag", "uitleg")}
 
 
 class TestKaartjes(unittest.TestCase):

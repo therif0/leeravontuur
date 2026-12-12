@@ -6,7 +6,6 @@ staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** T6 · 0.60.0 · `t6-woordenschat`, stap 4 (gebouwd; het bewijs: suite, aapjes, tmux, code-review), daarna de PR.
-  daarna de PR.
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest

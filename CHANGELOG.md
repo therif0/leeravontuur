@@ -5,8 +5,8 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 ## 0.60.0 — Woordenschat: uitdrukkingen en spreekwoorden, taal en mensen, Gemengd
 - **Taal › Woordenschat** is af: 5 onderwerpen. Nieuw:
 - **Uitdrukkingen en spreekwoorden:** wat betekent *de kat uit de boom kijken* in de zin? Is *vlinders in je buik*
-  letterlijk of figuurlijk bedoeld? *Zo koppig als een …*, welke uitdrukking past bij een verhaaltje, en vanaf het 5de
-  de spreekwoorden (*Al doende leert men*: wat betekent het, en maak het af). Met echt Vlaamse uitdrukkingen: *zijn kat
+  letterlijk of figuurlijk bedoeld? *Zo koppig als een …*, welke uitdrukking past bij een verhaaltje, vanaf het 5de
+  de spreekwoorden (*Al doende leert men*: wat betekent het?) en in het 6de ook spreekwoorden afmaken. Met echt Vlaamse uitdrukkingen: *zijn kat
   sturen*, *zijn plan trekken*, *een bok schieten*, *op je twee oren slapen*. Wie de letterlijke betekenis kiest,
   krijgt: "Gebeurt dat echt? Wat wil de zin eigenlijk zeggen?"
 - **Taal en mensen:** formeel of informeel (wat schrijf je aan de burgemeester?), iets beleefd vragen, zender en
