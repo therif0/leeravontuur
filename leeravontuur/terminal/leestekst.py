@@ -30,10 +30,11 @@ def regels_van(model, breed):
     """De tekst als regels om te tekenen: [(stukken, alinea)] met stukken = [(tekst, zin-nummer)]; tussen twee alinea's
     een lege regel (stukken = []). Een gewone alinea loopt door (afgebroken op breed), een lijst (tabel, opsomming)
     houdt een regel per zin (te lang: afgeknipt)."""
-    uit, n = [], 0
+    uit, n, na_kop = [], 0, False
     for a, (lijst, zinnen) in enumerate(model.alineas):
-        if uit:
+        if uit and not na_kop:  # een tussentitel staat direct boven zijn alinea
             uit.append(([], a))
+        na_kop = n in model.koppen
         if lijst:
             for z in zinnen:
                 uit.append(([(z[:breed], n)], a))
@@ -261,8 +262,9 @@ class LeestekstScherm:
         elif obj.naar_alinea:
             doel = next((i for i, (_, a) in enumerate(lijnen) if a == obj.naar_alinea - 1), None)
             obj.naar_alinea = None
-            if doel is not None:
-                top = doel
+            if doel is not None:  # de alinea bovenaan, met haar tussentitel erboven (tip 2 noemt die titel)
+                kop = doel > 0 and any(n in obj.m.koppen for _, n in lijnen[doel - 1][0])
+                top = doel - 1 if kop else doel
                 doel = None
         elif obj.naar is not None:
             doel = eerste.get(obj.naar)
@@ -279,7 +281,7 @@ class LeestekstScherm:
             kant = None
             for j, (tekst, n) in enumerate(stukken):
                 stijl = obj.zin_rol(n, bezig, goed)
-                s.put(y, x, tekst, stijl[0] if stijl else "")
+                s.put(y, x, tekst, stijl[0] if stijl else ("bold" if n in obj.m.koppen else ""))  # een kop: vet, niet gekleurd
                 if bezig and (zone := obj.zin_zone(n)):  # het laatste stuk van een regel: klikbaar tot aan de rand
                     s.zones.voeg(y, x, 1, b.x + b.w - x if j == len(stukken) - 1 else len(tekst), zone)
                 if stijl and not kant:

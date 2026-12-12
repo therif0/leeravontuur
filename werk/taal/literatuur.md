@@ -1,6 +1,7 @@
 # Literatuur: personage, plot, tijd, plaats, thema, ik-verteller
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** T9 gebouwd (0.63.0, 12/12/2026): literatuurvragen bij de verhalen en gedichten van Teksten lezen. Claude
+koos zelfstandig (de vader kijkt na).
 **Vak › domein:** Taal › Begrijpend lezen (grijs) · **Leerjaren:** L1–L6 · **Op.stap:** Literatuur › Interactie met
 literatuur (kiezen, lezen, reageren); Creatieve expressie in taal · **Minimumdoelen:** 4-1.5.1–1.5.9 (personage,
 hoofdpersonage, thema, plot, tijd en plaats; navertellen; een eigen talige creatie), 6-1.5.1–1.5.5 (de ik-verteller;
@@ -39,8 +40,19 @@ dagtaak.
 |---|---|---|
 | `lt_thema_onderwerp` | noemt het onderwerp (een hond) als thema | "Waar gaat het eigenlijk over? Vriendschap, verdriet …?" |
 
-## Gekozen
-- (nog niets)
+## Gekozen (Claude, zelfstandig, 12/12/2026; de vader kijkt na)
+- **Samen met Begrijpend lezen** (zoals aanbevolen): de verhalen en gedichten van Teksten lezen krijgen
+  literatuurvragen. Een verhaal heeft dan tot 8 vragen.
+- **Vragen:** wie is het hoofdpersonage? (`lt_bijpersonage`) · waar en wanneer speelt het? (`lt_tijd_plaats`) ·
+  waar gaat het eigenlijk over, het thema? (`lt_thema_onderwerp`) · wie vertelt het, een ik-verteller of iemand
+  erbuiten? (`lt_verteller`, 6de) · welk woord rijmt? (`lt_rijm_letters`, bij de gedichten) · wat voor iemand is een
+  personage?
+- **Per leerjaar:** 4de: 2 verhalen en een gedicht (hoofdpersonage, plaats en tijd, thema, rijm) · 5de: de 3
+  verhalen van T8 krijgen er 1 of 2 bij · 6de: een verhaal met een ik-verteller ("De auditie") en een verhaal met een
+  brief erin ("De brief in de muur": wie vertelt, de ik in de brief of iemand erbuiten?). Bij Tekstsoorten nog 2
+  gedichten (rijm, beeldspraak).
+- **Leerstof:** een stuk VERHALEN EN GEDICHTEN op de spiekbrief.
+- **Niet:** navertellen, een eigen creatie en een leeslijst (niet na te kijken; de leeslijst blijft een idee).
 
 ## Open vragen
 1. **Samen met Begrijpend lezen** (dezelfde verhalen)? **Aanbeveling:** ja, de verhaalteksten krijgen er

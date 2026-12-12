@@ -1,6 +1,7 @@
 # Tekstsoorten en tekstconventies: leesdoel, titels, alinea's, inhoudsopgave, legende
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** T9 gebouwd (0.63.0, 12/12/2026): het onderwerp Tekstsoorten en de tussentitels bij Teksten lezen. Claude
+koos zelfstandig (de vader kijkt na).
 **Vak › domein:** Taal › Begrijpend lezen (grijs) · **Leerjaren:** L1–L6 · **Op.stap:** Lezen › Tekstsoorten en
 tekstconventies (conventies en kenmerken; soorten teksten) · **Minimumdoelen:** 4-1.1.12 (interpunctie, hoofdletters,
 structuuraanduiders, titels, tussentitels, alinea's), 4-1.1.13 (doelen herkennen aan kenmerken), 6-1.1.8 (index,
@@ -46,8 +47,25 @@ en het beletselteken en de puntkomma.
 | `ts_onderwerp_doel` | verwart onderwerp en doel (een verhaal over dieren = informeren) | "Wil de tekst je iets leren of je laten genieten?" |
 | `ts_index_inhoud` | zoekt een woord in de inhoudsopgave | "Een los woord zoek je in de index, achteraan." |
 
-## Gekozen
-- (nog niets)
+## Gekozen (Claude, zelfstandig, 12/12/2026; de vader kijkt na)
+- **Een eigen onderwerp** `taal.lezen.tekstsoorten` "Tekstsoorten" in Begrijpend lezen (naast Teksten lezen), met
+  korte **stukjes** (een recept, een uitnodiging, een affiche, een inhoudstafel, een register, een kaart met legende,
+  een dienstregeling, een e-mail, een dagboek, een krantenartikel, een woordenboek, een interview, reclame …): 21
+  stukjes, 61 vragen (`inhoud/taal/lezen/tekstsoorten.json`). Zelfde scherm als Teksten lezen (TB5), maar elke vraag
+  apart (geen hele tekst, geen "waar staat het?"), en ook in Gemengd.
+- **Waarom apart** (de aanbeveling was: dezelfde teksten): een inhoudstafel, een register of een kaart is geen tekst
+  om 6 vragen bij te lezen; korte stukjes laten veel soorten zien in één reeks. Bij de lange teksten (Teksten lezen)
+  zit "welk doel?" of "waaraan zie je dat?" wel bij bijna elke tekst.
+- **Vragen:** wat voor tekst is dit? · waaraan zie je dat? · waarom schreef iemand dit (doel, niet het onderwerp)? ·
+  op welke bladzijde (inhoudstafel, register)? · wat betekent dit teken (legende)? · en een vraag over de inhoud.
+  De titel verklapt de soort nooit (een test bewaakt dat).
+- **Leerlijn:** 4de: 7 stukjes van het 4de · 5de: die van het 4de en het 5de · 6de en m1: 5de en 6de.
+- **Denkfouten:** `ts_onderwerp_doel`, `ts_kenmerk`, `ts_index_inhoud`, `ts_bladzijde`, `ts_legende`.
+- **Tussentitels en leesaanpak** zitten in de teksten van het 6de (Teksten lezen): "onder welke tussentitel zoek
+  je?" (`bl_leesaanpak`), en de tweede tip zegt onder welke tussentitel het antwoord staat.
+- **Leerstof:** een stuk SOORTEN TEKSTEN op de spiekbrief (instructie, brief, affiche, artikel, inhoudstafel,
+  register, kaart).
+- **Niet:** het beletselteken en de puntkomma (horen bij Leestekens); tekst en beeld (er zijn geen prenten).
 
 ## Open vragen
 1. **Samen met Begrijpend lezen** (dezelfde teksten, andere vragen) of apart? **Aanbeveling:** dezelfde teksten;

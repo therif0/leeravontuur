@@ -1,7 +1,7 @@
 # Begrijpend lezen
 
-**Status:** T8 gebouwd (0.62.0, 12/12/2026): Teksten lezen, 10 teksten 5de. T9: de teksten van het 4de en 6de,
-tekstsoorten, literatuur. Uit het leerplan Op.stap; Claude koos zelfstandig (de vader kijkt na).
+**Status:** T8 en T9 gebouwd (0.62.0 en 0.63.0, 12/12/2026): Teksten lezen met 10 teksten per leerjaar (4de, 5de,
+6de), literatuurvragen ([literatuur](literatuur.md)) en Tekstsoorten ([tekstsoorten](tekstsoorten-conventies.md)). Uit het leerplan Op.stap; Claude koos zelfstandig (de vader kijkt na).
 **Vak › domein:** Taal › Begrijpend lezen · **Leerjaren:** L1–L6 · **Op.stap:** Lezen › Zinnen en teksten
 lezen › Tekstbegrip (expliciete informatie, conclusies, interpretatie, evaluatie, informatie gebruiken, het leesproces
 reguleren) · **Minimumdoelen:** 4-1.1.5–1.1.11, 6-1.1.3–1.1.7 · **Zie ook:** `docs/todo.md` (geparkeerd: wie schrijft
@@ -101,5 +101,5 @@ Gebouwd in T8 · 0.62.0 (`kern/taal/lezen.py`, `terminal/leestekst.py`, `inhoud/
 
 ## Fasen
 - [x] T8 · 0.62.0: het scherm Leestekst (TB5), Teksten lezen, 10 teksten 5de, Waar staat het?
-- [ ] T9 · 0.63.0: 10 teksten 4de en 10 teksten 6de, tekstsoorten en kenmerken, literatuur bij de verhalen
+- [x] T9 · 0.63.0: 10 teksten 4de en 10 teksten 6de, tekstsoorten en kenmerken, literatuur bij de verhalen
 - [ ] T10 · 0.64.0: Tekst ordenen en verbeteren (in dit domein)

@@ -83,5 +83,6 @@ TAAL = Vak("taal", "Taal", (
         Onderwerp("taal.lezen.teksten", "Teksten lezen",
                   {"reeks": M.oefenaar(LZ.TEKSTEN_LEZEN.id, "reeks", "Begrijpend lezen")}, Spiekbrief("Begrijpend lezen", M.spiek_oefenaar(LZ.TEKSTEN_LEZEN.id)), (LZ.TEKSTEN_LEZEN.id,),
                   "een tekst lezen, de vragen, waar staat het?", gemengd=False),
-    ), "een tekst lezen en vragen beantwoorden"),
+        oefenaar("lezen.tekstsoorten", "Tekstsoorten", LZ.TEKSTSOORTEN, "Begrijpend lezen", "Tekstsoorten"),
+    ), "teksten lezen, tekstsoorten"),
 ), "zinsontleding, woordsoorten, spelling …")

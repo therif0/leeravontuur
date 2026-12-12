@@ -21,6 +21,7 @@ from ..werkwijze import met_punt
 
 PAD = Path(__file__).resolve().parent.parent.parent / "inhoud" / "taal" / "lezen" / "teksten.json"
 PREFIX = "lt"
+PAD_SOORTEN = PAD.with_name("tekstsoorten.json")  # Tekstsoorten (T9): korte stukjes, elk met een paar vragen
 
 # de denkfouten (hoogstens 2 regels, verklappen het antwoord niet)
 DENKFOUT_TEKST = {
@@ -40,6 +41,19 @@ DENKFOUT_TEKST = {
     "bl_tabel": "Zoek eerst de juiste rij en dan de juiste kolom. Lees het vakje waar ze elkaar kruisen.",
     "bl_zelfde_woord": "In die zin staat wel een woord uit de vraag, maar staat het antwoord er ook in? Lees verder.",
     "bl_terugzoeken": "Zoek een belangrijk woord uit de vraag in de tekst, en lees die zin en de zin erna goed.",
+    # T9: verhalen en gedichten (literatuur), tekstsoorten
+    "lt_bijpersonage": "Die persoon komt erin voor, maar draait het verhaal om hem of haar? Wie doet en voelt het meest?",
+    "lt_thema_onderwerp": "Dat komt in het verhaal voor, maar waar gaat het eigenlijk om? Denk aan wat de personen voelen.",
+    "lt_tijd_plaats": "Zoek woorden die zeggen waar of wanneer het gebeurt: een plek, een dag, een seizoen.",
+    "lt_verteller": "Staat er ‘ik’ buiten de gesprekken? Dan vertelt iemand uit het verhaal. Anders iemand erbuiten.",
+    "lt_rijm_letters": "Rijm hoor je op het einde van een woord, niet aan het begin. Zeg beide woorden zacht na.",
+    "bl_vergelijk": "Lees wat elke schrijver vindt, en waarom. Hou de twee meningen goed uit elkaar.",
+    "bl_leesaanpak": "Kijk eerst naar de titel en de tussentitels: daar zie je waar elk stuk over gaat.",
+    "ts_onderwerp_doel": "Dat is waarover het gaat. Maar wat wil de schrijver? Iets leren, laten doen, overtuigen?",
+    "ts_kenmerk": "Kijk hoe de tekst eruitziet: een lijstje, stappen, een aanspreking, rijm, tussentitels of een tabel?",
+    "ts_index_inhoud": "Een inhoudstafel staat vooraan en volgt de hoofdstukken. Een register staat achteraan, van a tot z.",
+    "ts_bladzijde": "Zoek eerst het juiste woord of hoofdstuk, en lees dan het getal op dezelfde regel.",
+    "ts_legende": "Zoek het teken eerst in de legende: daar staat wat het betekent. Kijk dan pas op de kaart.",
 }
 DENKFOUTEN = {
     "bl_eigen_kennis": "kiest wat hij zelf weet, niet wat in de tekst staat",
@@ -58,6 +72,18 @@ DENKFOUTEN = {
     "bl_tabel": "leest de verkeerde rij of kolom van de tabel",
     "bl_zelfde_woord": "duidt een zin aan met een woord uit de vraag, maar zonder het antwoord",
     "bl_terugzoeken": "vindt de zin met het antwoord niet terug",
+    "lt_bijpersonage": "kiest een bijpersonage als hoofdpersonage",
+    "lt_thema_onderwerp": "noemt een ding uit het verhaal in plaats van het thema",
+    "lt_tijd_plaats": "vindt niet waar of wanneer het verhaal speelt",
+    "lt_verteller": "herkent de verteller niet (ik-verteller of buitenstaander)",
+    "lt_rijm_letters": "zoekt rijm aan het begin van een woord",
+    "bl_vergelijk": "haalt de meningen van twee schrijvers door elkaar",
+    "bl_leesaanpak": "gebruikt de titel en de tussentitels niet om te zoeken",
+    "ts_onderwerp_doel": "haalt het onderwerp en het doel van een tekst door elkaar",
+    "ts_kenmerk": "herkent de tekstsoort niet aan haar kenmerken",
+    "ts_index_inhoud": "haalt de inhoudstafel en het register door elkaar",
+    "ts_bladzijde": "leest het verkeerde bladzijdenummer af",
+    "ts_legende": "kijkt niet in de legende van de kaart",
 }
 
 # soort -> de eerste tip (de aanpak); de tweede zegt waar het staat (of een tweede aanpak)
@@ -75,6 +101,18 @@ TIPS = {
     "mening": "Een feit kan je nagaan. Een mening is wat iemand vindt: mooi, prachtig, beter, moet …",
     "betrouwbaar": "Wie schreef het? Wil die iets verkopen, of weet die er echt veel van?",
     "waar": "Zoek een belangrijk woord uit de vraag in de tekst. Kies de zin waar het antwoord echt staat.",
+    # T9: verhalen, gedichten, twee teksten, tussentitels, tekstsoorten
+    "personage": "Over wie gaat het verhaal vooral? Wie doet, denkt en voelt het meest?",
+    "plaats_tijd": "Zoek woorden die zeggen waar en wanneer: een plek, een dag, een uur, een seizoen.",
+    "thema": "Het thema is geen ding uit het verhaal. Wat leert of voelt de hoofdpersoon?",
+    "verteller": "Staat er ‘ik’ buiten de gesprekken? Dan vertelt iemand uit het verhaal zelf.",
+    "rijm": "Rijm hoor je op het einde van een woord: raam en naam. Zeg de woorden zacht na.",
+    "vergelijk": "Zoek wat elke schrijver vindt, en waarom. Waarin zijn ze het eens, waarin niet?",
+    "leesaanpak": "Kijk naar de titel en de tussentitels. Onder welke titel zou het antwoord staan?",
+    "kenmerk": "Hoe ziet de tekst eruit? Een lijstje, stappen, een aanspreking, rijm of tussentitels?",
+    "inhoud": "Een inhoudstafel staat vooraan en volgt de hoofdstukken, met de bladzijde erbij.",
+    "register": "Een register staat achteraan: de woorden van a tot z, met de bladzijden erbij.",
+    "legende": "Zoek het teken in de legende. Daar staat wat het betekent.",
 }
 TIP_ZONDER_BRON = {
     "hoofdgedachte": "Lees de titel, de eerste en de laatste alinea nog eens. Waarover gaat het telkens?",
@@ -83,17 +121,32 @@ TIP_ZONDER_BRON = {
     "betrouwbaar": "Zou de maker van het product ooit zeggen dat het niet werkt?",
     "signaal": "Lees de zin ervoor en de gekleurde zin na elkaar. Hoe hangen ze samen?",
     "conclusie": "Lees het stuk rond de gekleurde zin nog eens. Wat volgt eruit?",
+    "personage": "Tel eens wie het vaakst genoemd wordt, en wiens gevoelens je leest.",
+    "thema": "Zeg in één zin wat de hoofdpersoon leert of voelt. Dat is het thema.",
+    "verteller": "Zoek een zin buiten de aanhalingstekens. Staat daar ik, mij of mijn?",
+    "rijm": "Rijmwoorden eindigen op dezelfde klank: bruin en tuin, maan en gaan.",
+    "vergelijk": "Lees de twee stukken na elkaar. Wat vindt de eerste, en wat de tweede?",
+    "leesaanpak": "Lees alleen de tussentitels. Welke past het best bij de vraag?",
+    "kenmerk": "Denk aan de soorten: instructie, brief, verhaal, gedicht, affiche, artikel.",
+    "inhoud": "Zoek eerst het juiste hoofdstuk. Het getal op die regel is de bladzijde.",
+    "register": "Zoek het woord op de plaats van zijn eerste letter in het alfabet.",
+    "legende": "Kijk eerst naar de legende onder de kaart, dan pas naar de kaart.",
 }
 KOP = {"letterlijk": "SOORTEN VRAGEN", "tabel": "SOORTEN VRAGEN", "conclusie": "SOORTEN VRAGEN",
        "volgorde": "SIGNAALWOORDEN", "oorzaak": "SIGNAALWOORDEN", "signaal": "SIGNAALWOORDEN",
        "verwijs": "TIJDENS HET LEZEN", "woord": "TIJDENS HET LEZEN", "hoofdgedachte": "NA HET LEZEN",
-       "doel": "LEESDOELEN", "mening": "FEIT OF MENING", "betrouwbaar": "FEIT OF MENING", "waar": "SOORTEN VRAGEN"}
+       "doel": "LEESDOELEN", "mening": "FEIT OF MENING", "betrouwbaar": "FEIT OF MENING", "waar": "SOORTEN VRAGEN",
+       "personage": "VERHALEN EN GEDICHTEN", "plaats_tijd": "VERHALEN EN GEDICHTEN", "thema": "VERHALEN EN GEDICHTEN",
+       "verteller": "VERHALEN EN GEDICHTEN", "rijm": "VERHALEN EN GEDICHTEN", "vergelijk": "FEIT OF MENING",
+       "leesaanpak": "VOOR HET LEZEN", "kenmerk": "SOORTEN TEKSTEN", "inhoud": "SOORTEN TEKSTEN",
+       "register": "SOORTEN TEKSTEN", "legende": "SOORTEN TEKSTEN"}
 SPIEKBRIEF = [
     ("Begrijpend lezen", "accent"),
     ("", ""),
     ("VOOR HET LEZEN", "accent"),
     ("  Lees de titel. Waarover zal het gaan?", ""),
     ("  Wat weet je er al over?", ""),
+    ("  Iets opzoeken? Kijk eerst naar de tussentitels.", ""),
     ("", ""),
     ("TIJDENS HET LEZEN", "accent"),
     ("  Een moeilijk woord? Lees de zin ervoor en erna.", ""),
@@ -117,12 +170,29 @@ SPIEKBRIEF = [
     ("  feit: kan je nagaan (102 meter, 3 eieren)", ""),
     ("  mening: iemand vindt iets (mooi, beter, moet)", ""),
     ("  Betrouwbaar? Wie schreef het, wil die iets verkopen?", ""),
+    ("  Twee schrijvers? Wat vindt elk, en waarom?", ""),
     ("", ""),
     ("LEESDOELEN", "accent"),
     ("  informeren: je leert iets", ""),
     ("  instructie: je leest hoe je iets doet", ""),
     ("  overtuigen: de schrijver wil je iets laten vinden", ""),
     ("  genieten: een verhaal of gedicht", ""),
+    ("", ""),
+    ("VERHALEN EN GEDICHTEN", "accent"),
+    ("  hoofdpersonage: over wie het vooral gaat", ""),
+    ("  plaats en tijd: waar en wanneer het gebeurt", ""),
+    ("  thema: waar het eigenlijk om draait (vriendschap …)", ""),
+    ("  ik-verteller: iemand uit het verhaal vertelt", ""),
+    ("  rijm: dezelfde klank op het einde (raam, naam)", ""),
+    ("", ""),
+    ("SOORTEN TEKSTEN", "accent"),
+    ("  instructie: stappen na elkaar, wat je nodig hebt", ""),
+    ("  brief: een aanspreking, een groet, een naam", ""),
+    ("  affiche: wat, wanneer, waar, kort en opvallend", ""),
+    ("  artikel: een titel, tussentitels, feiten", ""),
+    ("  inhoudstafel: vooraan, de hoofdstukken in volgorde", ""),
+    ("  register (index): achteraan, woorden van a tot z", ""),
+    ("  kaart: de legende zegt wat elk teken betekent", ""),
 ]
 WAAR_VRAAG = "Waar staat het antwoord? Kies de zin. ({vraag})"
 STOPWOORDEN = {"waarom", "wanneer", "hoeveel", "welke", "wordt", "werd", "deze", "die", "het", "een", "zich",
@@ -130,22 +200,32 @@ STOPWOORDEN = {"waarom", "wanneer", "hoeveel", "welke", "wordt", "werd", "deze",
 
 
 @lru_cache(maxsize=None)
+def laad(pad):
+    """De teksten van een JSON-bestand (teksten.json of tekstsoorten.json), als tuple."""
+    return tuple(json.loads(pad.read_text(encoding="utf-8"))["teksten"])
+
+
 def teksten():
-    """Alle teksten (uit de JSON), als tuple."""
-    return tuple(json.loads(PAD.read_text(encoding="utf-8"))["teksten"])
+    """Alle teksten van Teksten lezen."""
+    return laad(PAD)
 
 
-def tekst(id_):
-    return next((t for t in teksten() if t["id"] == id_), None)
+def tekst(id_, pad=PAD):
+    return next((t for t in laad(pad) if t["id"] == id_), None)
+
+
+def regels_van_blok(a):
+    """De zinnen van een blok: een alinea (lijst van zinnen), {"lijst": [regels]} (een tabel of opsomming),
+    {"strofe": [versregels]} (een gedicht) of {"kop": tussentitel}."""
+    if isinstance(a, dict):
+        return [a["kop"]] if "kop" in a else list(a.get("lijst") or a["strofe"])
+    return list(a)
 
 
 def eenheden(t):
-    """[(alinea, zin)]: alle zinnen van de tekst op een rij (een regel van een lijst telt als een zin)."""
-    uit = []
-    for i, a in enumerate(t["alineas"]):
-        for z in (a["lijst"] if isinstance(a, dict) else a):
-            uit.append((i, z))
-    return uit
+    """[(alinea, zin)]: alle zinnen van de tekst op een rij (een regel van een lijst en een tussentitel tellen als een
+    zin)."""
+    return [(i, z) for i, a in enumerate(t["alineas"]) for z in regels_van_blok(a)]
 
 
 def zoek(t, fragmenten):
@@ -157,10 +237,12 @@ def zoek(t, fragmenten):
 
 
 def model_van(t, q=None, waar=False):
-    alineas = [(isinstance(a, dict), list(a["lijst"] if isinstance(a, dict) else a)) for a in t["alineas"]]
+    alineas = [(isinstance(a, dict), regels_van_blok(a)) for a in t["alineas"]]
     licht = zoek(t, q["licht"]) if q and q.get("licht") and not waar else ()
     bron = zoek(t, q["bron"]) if q and q.get("bron") else ()
-    return Leestekst(t["titel"], alineas, licht=licht, bron=bron)
+    koppen = tuple(n for n, (i, _) in enumerate(eenheden(t)) if isinstance(t["alineas"][i], dict)
+                   and "kop" in t["alineas"][i])
+    return Leestekst(t["titel"], alineas, licht=licht, bron=bron, koppen=koppen)
 
 
 def woorden(tekst):
@@ -173,10 +255,15 @@ class TekstenLezen(Onderwerp):
     omschrijving = "een tekst lezen en vragen beantwoorden"
     denkfouten = DENKFOUTEN
     hele_tekst = True  # Oefenaar: een reeks = de vragen van één tekst (reeks_vragen)
+    prefix = PREFIX  # het begin van de groep (lt/tekst/vraag): nooit hernoemen (bewaarde sleutels)
+    pad = PAD
+
+    def zoek_tekst(self, id_):
+        return tekst(id_, self.pad)
 
     # ---- de teksten en de vragen --------------------------------------------------
     def teksten_voor(self, p):
-        return [t for t in teksten() if int(t["leerjaar"]) in p["leerjaren"]]
+        return [t for t in laad(self.pad) if int(t["leerjaar"]) in p["leerjaren"]]
 
     def reeks_klaar(self, vragen):
         for v in vragen:  # in het resultaat en bij Fouten opnieuw volgt 'Waar staat het?' niet meer
@@ -190,7 +277,7 @@ class TekstenLezen(Onderwerp):
         leerjaar = self.jaar_voor(leerjaar)
         p = self.parameters(leerjaar)
         alle = self.teksten_voor(p)
-        nieuw = [t for t in alle if not any(s.startswith(f"{self.id}:{PREFIX}/{t['id']}/") for s in vermijd)]
+        nieuw = [t for t in alle if not any(s.startswith(f"{self.id}:{self.prefix}/{t['id']}/") for s in vermijd)]
         t = rng.choice(nieuw or alle)
         uit = []
         for q in t["vragen"]:
@@ -203,7 +290,7 @@ class TekstenLezen(Onderwerp):
     def maak_met(self, p, rng, data=None):
         groep = (data or {}).get("onderwerp") or ""
         delen = groep.split("/")
-        t = tekst(delen[1]) if len(delen) >= 3 and delen[0] == PREFIX else None
+        t = self.zoek_tekst(delen[1]) if len(delen) >= 3 and delen[0] == self.prefix else None
         q = next((x for x in t["vragen"] if x["id"] == delen[2]), None) if t else None
         waar = len(delen) == 4 and delen[3] == "waar" and q is not None and bool(q.get("bron"))
         if q is None:  # een willekeurige vraag (Herhalen met oude data, of zonder data)
@@ -213,7 +300,7 @@ class TekstenLezen(Onderwerp):
         return self.vraag(t, q, rng, waar=waar)
 
     def vraag(self, t, q, rng, waar=False, leerjaar=None):
-        groep = f"{PREFIX}/{t['id']}/{q['id']}" + ("/waar" if waar else "")
+        groep = f"{self.prefix}/{t['id']}/{q['id']}" + ("/waar" if waar else "")
         d = {"onderwerp": groep, "tekst": t["id"], "vraag": q["id"], "soort": "waar" if waar else q["soort"],
              "waar": waar}
         sleutel = f"{self.id}:{groep}"
@@ -233,12 +320,12 @@ class TekstenLezen(Onderwerp):
         return v
 
     def tq(self, v):
-        t = tekst(v.data["tekst"])
+        t = self.zoek_tekst(v.data["tekst"])
         return t, next(q for q in t["vragen"] if q["id"] == v.data["vraag"])
 
     def onderwerp_van_sleutel(self, sleutel):
         delen = sleutel.split(":", 1)
-        return delen[1] if len(delen) == 2 and delen[0] == self.id and delen[1].startswith(PREFIX + "/") else None
+        return delen[1] if len(delen) == 2 and delen[0] == self.id and delen[1].startswith(self.prefix + "/") else None
 
     # ---- nakijken ------------------------------------------------------------------
     def lees_vraag(self, v, tekst_):
@@ -287,12 +374,24 @@ class TekstenLezen(Onderwerp):
     def tips(self, v):
         soort = v.data["soort"]
         n = self.alinea(v)
-        blok = self.tq(v)[0]["alineas"][n - 1] if n else None
-        if isinstance(blok, dict):  # een lijstje of een tabel telt een kind niet als een alinea
-            lijstje = all(r.startswith("- ") for r in blok["lijst"][1:])
+        blokken = self.tq(v)[0]["alineas"]
+        blok = blokken[n - 1] if n else None
+        kop = next((a["kop"] for a in reversed(blokken[:n - 1]) if isinstance(a, dict) and "kop" in a), None) \
+            if n else None
+        if isinstance(blok, dict) and blok.get("vorm") == "regels":  # een kop van een e-mail, een woordenboek …
+            tweede = "Het staat in de regels onder elkaar. Kijk daar nog eens goed."
+        elif isinstance(blok, dict) and "lijst" in blok:  # een lijstje of een tabel telt een kind niet als een alinea
+            lijstje = all(r.startswith("- ") or re.match(r"\d+\. ", r) for r in blok["lijst"][1:])  # opsomming, stappen
             tweede = f"Het staat in {'het lijstje' if lijstje else 'de tabel'}. Kijk daar nog eens goed."
+        elif isinstance(blok, dict) and "strofe" in blok:  # een gedicht: de hoeveelste strofe
+            nr = sum(isinstance(a, dict) and "strofe" in a for a in blokken[:n])
+            tweede = f"Het staat in strofe {nr}. Lees die strofe nog eens goed."
+        elif isinstance(blok, dict):
+            tweede = "Het staat in een tussentitel. Lees de vette titels in de tekst."
+        elif kop:  # een tekst met tussentitels: de tussentitel wijst de weg (zo zoek je ook in een echte tekst)
+            tweede = f"Het staat onder de tussentitel ‘{kop}’. Lees dat stuk nog eens goed."
         elif n:  # het hoeveelste stuk gewone tekst (een lijstje of een tabel telt niet mee)
-            nr = sum(not isinstance(a, dict) for a in self.tq(v)[0]["alineas"][:n])
+            nr = sum(not isinstance(a, dict) for a in blokken[:n])
             tweede = f"Het staat in alinea {nr}. Lees die alinea nog eens goed."
         else:
             tweede = TIP_ZONDER_BRON.get(soort, "Lees de vraag en de tekst nog eens rustig.")
@@ -309,3 +408,38 @@ class TekstenLezen(Onderwerp):
 
 
 TEKSTEN_LEZEN = TekstenLezen()
+
+
+def stuk_van_spiekbrief(kop):
+    """De regels van één stuk van de spiekbrief (de kop, de regels eronder en een lege regel)."""
+    i = SPIEKBRIEF.index((kop, "accent"))
+    j = next((k for k in range(i + 1, len(SPIEKBRIEF)) if SPIEKBRIEF[k][1] == "accent"), len(SPIEKBRIEF))
+    stuk = SPIEKBRIEF[i:j]
+    return stuk if stuk[-1] == ("", "") else stuk + [("", "")]
+
+
+SPIEKBRIEF_SOORTEN = [("Tekstsoorten", "accent"), ("", "")] + [
+    r for kop in ("SOORTEN TEKSTEN", "LEESDOELEN", "FEIT OF MENING", "SOORTEN VRAGEN", "TIJDENS HET LEZEN",
+                  "VERHALEN EN GEDICHTEN", "VOOR HET LEZEN") for r in stuk_van_spiekbrief(kop)][:-1]
+
+
+class Tekstsoorten(TekstenLezen):
+    """Taal › Begrijpend lezen › Tekstsoorten (T9, 0.63): een kort stukje (een recept, een inhoudstafel, een kaart met
+    een legende, een e-mail …) met een vraag: wat voor tekst is het, waarvoor dient het, wat lees je eruit? Elke vraag
+    apart (geen hele tekst, geen 'waar staat het?'); de titel verklapt de soort niet. Ook in Gemengd."""
+    id = "taal.lezen.tekstsoorten"
+    naam = "Tekstsoorten"
+    omschrijving = "herkennen wat voor tekst het is en waarvoor hij dient"
+    hele_tekst = False
+    prefix = "ts"
+    pad = PAD_SOORTEN
+
+    def spiekbrief(self):
+        return SPIEKBRIEF_SOORTEN
+
+    def kop_op_spiekbrief(self, v):
+        kop = KOP.get(v.data.get("soort"))
+        return kop if (kop, "accent") in SPIEKBRIEF_SOORTEN else None
+
+
+TEKSTSOORTEN = Tekstsoorten()
