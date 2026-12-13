@@ -25,7 +25,7 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
          "orden": "←→ = naar een getal · spatie of klik = oppakken en neerleggen · Enter = klaar",
          "orden_kolom": "↑↓ = naar een stuk · spatie of klik = oppakken en neerleggen · Enter = klaar",
          "invultabel": "Typ het getal in het lege vakje · pijltjes, Tab of klik = ander vakje · Enter = klaar",
-         "frans_woord": "Typ het woord (é = e', è = e`), Enter = klaar",
+         "frans_woord": "Typ (é = e', è = e`), Enter = klaar",
          "woord": "Typ het woord, Enter = klaar",
          "frans_tabel": "Typ de vorm in het lege vakje (é = e') · ↑↓, Tab of klik = ander vakje · Enter = klaar",
          "raster": "Pijltjes + spatie (of klik) = een vakje kleuren of weer wit maken · Enter = klaar",

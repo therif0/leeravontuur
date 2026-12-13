@@ -298,6 +298,13 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   `kort`, `uitleg`) en `FRANS = True`: `terminal/werkwoord.py` neemt `o.machine` als die er is (anders de Nederlandse)
   en zet dan de snelcodes, de letterbalk (`terminal/accentbalk.py`) en de spatie aan. Diagnose (`diagnose_vorm`) in
   een vaste volgorde: accent, je/j', infinitief, être/avoir, de vorm van een andere persoon, -er-fouten, onregelmatig.
+- **Tijden** (0.69, `kern/frans/tijden.py`): de nabije toekomst, de passé composé, Welke tijd? en Omzetten, uit
+  dezelfde lijst (per werkwoord `deelwoord` en `hulp`, per zin `tijden` als de zin niet in elke tijd klopt). `TijdZin`
+  is het model van een vraag (`eerste` = de vorm van aller/avoir/être, `tweede` = infinitief of deelwoord, `juiste()`
+  met het akkoord bij être); de module is een stappenmachine zoals `werkwoorden.py` (wie → [avoir/être] → eerste woord
+  → tweede woord → vorm). Een fout in het eerste woord gaat via `werkwoorden.diagnose_vorm` (dezelfde meldingen als
+  F3), het tweede woord eerst via het accent. `zin.boven` = regels boven de zin (Omzetten: *Zet om: …*); `leg_zin`
+  plakt een gat aan *j'* (geen spatie). `_gelijk` neemt ook de spelling van 1990 aan (*diner*, *î → i*, *û → u*).
 - **Invoer `frans_tabel`** (`FransTabelInvoer` in `terminal/invultabel.py`): de invultabel met tekstcellen (het model
   is een `Invultabel` met de 6 personen als koppen), ✔/✘ per cel via `o.cel_juist`, de letterbalk onder de tabel.
 - **Leerstof bij taalvakken:** `terminal/taalvakken.py` houdt de leerstof ook dicht als `leerstof_tijdens_vraag` uit

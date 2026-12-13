@@ -1,7 +1,7 @@
 # Frans: werkwoorden (présent, futur proche, passé composé)
 
-**Status:** F3 · 0.68.0 gebouwd (de tegenwoordige tijd); F4 · 0.69.0 (futur proche, passé composé) volgt. Claude koos
-zelfstandig (werk/autonoom.md); de vader kijkt na.
+**Status:** F3 · 0.68.0 en F4 · 0.69.0 gebouwd (de tegenwoordige tijd, de nabije toekomst, de passé composé).
+Claude koos zelfstandig (werk/autonoom.md); de vader kijkt na.
 **Vak › domein:** Frans (nieuw) · **Leerjaren:** L5–L6 · **Op.stap:** Frans › Inzicht in grammaticale structuren ›
 Werkwoorden; Spreken (zinnen omvormen qua tijden); Schrijven (uitgangen) · **Minimumdoelen:** 6-10.3.6, 6-10.5.1,
 6-10.7.4, 6-10.7.6
@@ -106,6 +106,82 @@ F3 · 0.68.0 is de **tegenwoordige tijd**; de nabije toekomst en de passé compo
 - Een tweede lezer (reviewer-agent) keek de lijst na: verwerkt (zie de pull request).
 
 
+### F4 · 0.69.0: de nabije toekomst en de passé composé (Claude, autonoom, 13/12/2026; de vader kijkt na)
+
+**Vooraf: wat is de beste ervaring voor een kind van 10–12?**
+- Een tijd is **twee woorden** (*je vais jouer*, *j'ai joué*). Het kind leert eerst het **eerste** woord (een vorm
+  van aller/avoir/être: dat kent het uit F3), dan het **tweede** (infinitief of deelwoord). De stappen volgen dat.
+- **Het Nederlands helpt**: *ik ga spelen* = *je vais jouer* (ook in het Nederlands de infinitief); *ik heb
+  gespeeld* = *j'ai joué*; *ik ben gegaan* = *je suis allé*. Een melding gebruikt die brug.
+- **Raden mag niet lonen** bij *Welke tijd?*: geen tijdwoord in de zin (*Demain* verklapt de tijd), en valkuilen
+  die echt voorkomen: *Je vais à l'école* (aller + een plaats = tegenwoordige tijd), *J'ai un chien* (avoir +
+  iets = tegenwoordige tijd). Zonder *chercher*: *je vais chercher* kan ook *ik ga halen* zijn.
+- **Een fout leert iets**: elke melding zegt welk woord niet klopt (het eerste of het tweede) en waarom, zonder het
+  antwoord.
+
+**De lijst** (`inhoud/frans/werkwoorden.json` uitgebreid; het script van F3):
+- per werkwoord `deelwoord` (*-er → -é*; *être → été, avoir → eu, faire → fait*) en `hulp` (*avoir*; *être* bij
+  *aller* en *arriver*).
+- per vrije zin `tijden`: in welke tijden de zin klopt (standaard alle drie; *habiter à Gand* alleen nu, …). De
+  tweede lezer kijkt dat na.
+- tijdwoorden: *Demain,* (nabije toekomst) en *Hier,* (passé composé) vooraan, met een hoofdletter erna weg
+  (*Demain, je vais …*). Bij *Welke tijd?* nooit een tijdwoord.
+
+**4 onderwerpen** (domein Werkwoorden: 5 + 4 = 9 items):
+| Onderwerp | id | Wat | Niveaus |
+|---|---|---|---|
+| De nabije toekomst | `frans.werkwoorden.futur_proche` | *Demain, nous ___ (jouer) au foot.* → allons jouer | 5de: kiezen (*Welke vorm past?*) en typen met de stappen · 6de: typen met de stappen · Moeilijk: meteen typen |
+| De passé composé | `frans.werkwoorden.passe_compose` | *Hier, j'___ (manger) une pomme.* → ai mangé · *Hier, Léa ___ (aller) à Namur.* → est allée | 5de: valt terug op het 6de · 6de: -er met avoir, aller en arriver met être; kiezen en typen · Moeilijk: + être, avoir, faire (été, eu, fait), meteen typen, het akkoord streng |
+| Welke tijd? | `frans.werkwoorden.welke_tijd` | *Nous allons jouer.* → de nabije toekomst | 5de: nu of nabije toekomst · 6de en Moeilijk: + passé composé, met de valkuilen |
+| Omzetten | `frans.werkwoorden.omzetten` | *Je mange une pomme.* → *Demain, je ___ une pomme.* (vais manger) | 5de: nu → nabije toekomst · 6de: → nabije toekomst of passé composé · Moeilijk: tussen de 3 tijden |
+
+**De stappen** (dezelfde stappenhulp, Tab = meteen typen):
+- Nabije toekomst: 1. *Wie doet het?* 2. *Welke vorm van aller?* (typ: vais) 3. *Welk tweede woord?* (kies:
+  *jouer · joue · joué*) 4. typ alles (*allons jouer*).
+- Passé composé: 1. *Wie doet het?* 2. *Avoir of être?* (kies; tip: *aller* en *arriver* krijgen être) 3. *De vorm
+  van avoir/être* (typ) 4. *Het deelwoord* (typ: *-er → -é*) 5. typ alles.
+- Omzetten: de bronzin staat erboven (*Zet om: Je mange une pomme.*); dan dezelfde stappen.
+- Bij *je*: de zin toont *j'* als het eerste woord met een klinker begint (*Hier, j'___*), anders *je* (*Demain, je
+  ___*). Het kind typt dus nooit *je* of *j'*: geen elisiestap in F4.
+
+**Akkoord bij être** (*elle est allée*): in het 6de juist met een opmerking ("Nog mooier: met être krijgt het
+deelwoord een -e bij elle: allée."); op Moeilijk "Bijna!" en een tweede kans. Bij *je, nous, vous, on* is elke vorm
+(*allé, allée, allés, allées*) juist: je weet niet of het een jongen of een meisje is.
+
+**Denkfouten** (de melding zegt het antwoord niet; een voorbeeld gebruikt een ander werkwoord):
+| Code | Het kind doet | Melding |
+|---|---|---|
+| `fr_futur_infinitief` | *vais mange*, *vais mangé* | Na aller komt het hele werkwoord, net als in het Nederlands: ik ga eten. |
+| `fr_futur_zonder_aller` | *mange*, *manger* | De nabije toekomst heeft twee woorden: een vorm van aller + het hele werkwoord. |
+| `fr_futur_aller` | *va manger* bij nous | (de F3-melding voor de vorm van aller: "‘va’ is de vorm bij il …") |
+| `fr_pc_hulpww` | *mangé* | De passé composé heeft twee woorden: avoir (of être) + het deelwoord (ik heb gespeeld). |
+| `fr_pc_avoir_etre` | *suis mangé*, *ai allé* | Aller en arriver krijgen être (je suis allé). De andere werkwoorden krijgen avoir. |
+| `fr_pc_deelwoord` | *ai manger*, *ai mange* | Na avoir komt het deelwoord: bij -er wordt het -é (parler → parlé). |
+| `fr_pc_onregelmatig` | *ai faisé*, *ai êté* | Dit werkwoord heeft een eigen deelwoord, niet op -é. Kijk in de tips. |
+| `fr_pc_akkoord` | *elle est allé* (Moeilijk) | Bijna! Met être past het deelwoord zich aan: bij elle komt er een -e bij. |
+| `fr_tijd_aller_plaats` | *Je vais à l'école* = toekomst | Na aller staat hier een plaats, geen werkwoord: dat is gewoon nu (ik ga naar school). |
+| `fr_tijd_geen_deelwoord` | *J'ai un chien*, *Je suis en retard* = passé composé | Na avoir (of être) staat hier geen deelwoord: dat is gewoon nu (ik heb een hond). |
+| `fr_tijd_kijk` | een andere verkeerde tijd, of de vorm in de verkeerde tijd (*va aller* bij de passé composé) | Kijk naar de werkwoorden: aller + infinitief = toekomst, avoir of être + deelwoord = passé composé. |
+- Ook F3: `fr_accent`, `fr_ww_persoon`/`fr_ww_stil` (voor het eerste woord), `fr_ww_onregelmatig`.
+
+**Spiekbrief:** DE NABIJE TOEKOMST (aller + infinitief, het rijtje van aller) · DE PASSÉ COMPOSÉ (avoir + deelwoord;
+être bij aller en arriver; -er → -é; été, eu, fait) · WELKE TIJD? (de twee valkuilen).
+**Leerstof:** dicht naast de vraag (het rijtje verklapt het), zoals in F3.
+
+**Keuzes:**
+- Alleen *aller* en *arriver* met être: de frequente uit de woordenlijst; *rester, partir, venir* zijn niet nodig.
+- Geen wederkerende werkwoorden (*je me suis levé*): niet in de minimumdoelen van het 6de.
+- *on* + être: *allé* en *allés* zijn beide juist.
+- *Welke tijd?* noemt de tijden in het Nederlands met het Frans erbij: *nu (présent)*, *de nabije toekomst (futur
+  proche)*, *de verleden tijd (passé composé)*.
+- **Spelling 1990:** *diner* en *diné* (zonder î) zijn ook juist, zoals op school mag.
+- **Een melding bij de verkeerde tijd:** typt het kind *va aller* bij de passé composé of *avons mangé* bij de nabije
+  toekomst, dan zegt de melding welke tijd er gevraagd is (en niet "fout").
+- **Het deelwoord zonder accent** (*cherche*) is "Bijna!" (`fr_accent`), niet de -er-regel.
+- Een tweede lezer (reviewer-agent) keek de lijst na: de grammatica klopt; verwerkt: minder tijden bij zinnen die
+  niet in elke tijd kloppen (*habiter*, *avoir un chat*, *porter des lunettes*), minder vreemde koppels (*Le prof va
+  chez grand-mère*), *diner/diné*, en *chercher* niet bij *Welke tijd?*.
+
 ## Open vragen
 1. **Dezelfde stappenhulp** als bij Werkwoordspelling (persoon → stam → uitgang)? **Aanbeveling:** ja; het kind kent
    die manier al.
@@ -114,4 +190,4 @@ F3 · 0.68.0 is de **tegenwoordige tijd**; de nabije toekomst en de passé compo
 
 ## Fasen
 - [x] F3 · 0.68.0: de tegenwoordige tijd (5 onderwerpen)
-- [ ] F4 · 0.69.0: futur proche, passé composé, welke tijd?, omzetten
+- [x] F4 · 0.69.0: futur proche, passé composé, welke tijd?, omzetten
