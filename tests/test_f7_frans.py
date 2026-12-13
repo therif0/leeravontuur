@@ -165,8 +165,31 @@ class TestNakijken(unittest.TestCase):
         self.assertNotIn("Hier j'ai mangé de la soupe.", " ".join(FL.NAAR_FR.uitleg(v)))   # geen andere vorm
 
     def test_in_het_resultaat_geen_vraagteken_achter_een_zin(self):
+        from leeravontuur.kern.frans import getallen as FG
         from leeravontuur.terminal.werkwijze import vraagtekst
         self.assertEqual(vraagtekst(kaartje(FL.NAAR_FR, "t_beau")), "Typ in het Frans:   Het is mooi weer.")
+        self.assertEqual(vraagtekst(kaartje(FL.NAAR_NL, "chat_noir")), "Wat betekent:   J'ai un chat noir.")
+        p = FG.GETALLEN.parameters(FG.GETALLEN.jaar_voor("5"))   # de andere onderwerpen bewaren hun vraag zoals vroeger
+        v = next(v for v in (FG.GETALLEN.maak_met(p, random.Random(i)) for i in range(50)) if v.tekst.endswith("."))
+        self.assertTrue(vraagtekst(v).endswith(". ?"))
+
+    def test_een_andere_juiste_volgorde_is_juist(self):
+        v = kaartje(FL.NAAR_FR, "t_parce")
+        self.assertTrue(check(FL.NAAR_FR, v, "Parce qu'il fait beau, je suis contente.")[0])
+        v = kaartje(FL.NAAR_FR, "t_vais")
+        self.assertTrue(check(FL.NAAR_FR, v, "J'irai à Bruxelles demain.")[0])
+        self.assertNotEqual(check(FL.NAAR_FR, v, "Bruxelles à je vais demain.")[1], "fl_volgorde")   # geen omwisseling
+
+    def test_de_hulp_verklapt_geen_kaartje(self):
+        """De spiekbrief, de tips en de uitleg in het menu gebruiken andere voorbeelden dan de kaartjes."""
+        from leeravontuur.terminal.curriculum import frans as CF
+        for o in KAARTJES:
+            hulp = " ".join([r for r, _ in o.spiekbrief()] + [t for ts in o.TIPS.values() for t in ts]
+                            + [CF.UITLEG[o.id]]).lower()
+            for k in o.alle():
+                for j in juiste(k):
+                    with self.subTest(o=o.id, k=k["id"]):
+                        self.assertNotIn(j.lower().rstrip(".!?"), hulp)
 
     def test_oe_mag_voor_œ(self):
         v = kaartje(FL.NAAR_FR, "t_soeur")

@@ -44,9 +44,9 @@ UITLEG = {"frans.woordenschat.getallen": "0 tot 100, septante en nonante",
           "frans.zinnen.vragen": "est-ce que …? où? quand? pourquoi?",
           "frans.zinnen.antwoorden": "oui, non, parce que …",
           "frans.zinnen.verbinden": "et, mais, ou, parce que, quand",
-          "frans.lezen.naar_nl": "J'ai dix ans. = Ik ben tien jaar.",
-          "frans.lezen.naar_fr": "een rode fiets = un vélo rouge",
-          "frans.lezen.raden": "la girafe, le pain (geen pijn!)"}
+          "frans.lezen.naar_nl": "J'ai douze ans. = Ik ben twaalf jaar.",
+          "frans.lezen.naar_fr": "een zwarte auto = une voiture noire",
+          "frans.lezen.raden": "le zèbre, le crayon (geen krijtje!)"}
 
 
 def oefenaar(kern, domein):

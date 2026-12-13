@@ -40,7 +40,7 @@ def vraagtekst(v):
     """De vraag zoals in het rapport ('7 × 8 = ?'; een vraagstuk eindigt zelf al op een vraagteken, een zin om te
     ontleden is de zin zelf, een zin met een gat ook)."""
     zin = getattr(INVOER.get(v.invoer), "vraag_is_zin", False)
-    if v.invoer == "frans" and v.tekst.endswith((".", "!")):   # F7: "Typ in het Frans:   Het is mooi weer." is al een zin
+    if v.data.get("zin_vraag"):   # de kern zegt het (F7): "Wat betekent:   J'ai un chat noir." is al een vraag
         return v.tekst
     return v.tekst if v.tekst.endswith("?") or zin else v.tekst + " ?"   # de bewaarde vraag van de andere onderwerpen blijft
 
@@ -48,6 +48,6 @@ def vraagtekst(v):
 def vak_lengte(v):
     """Zoveel tekens neemt het antwoordvak: per soort invoer (VAK), een Franse zin krijgt een breed vak (de kern zegt
     het met data["zin_typen"], want ook een andere juiste vorm moet passen: Où est-ce que tu habites?)."""
-    if v.invoer == "frans" and (v.data.get("zin_typen") or len(v.verwacht) > 18):
+    if v.invoer == "frans" and v.data.get("zin_typen"):
         return VAK_ZIN
     return VAK.get(v.invoer, VAK_STANDAARD)

@@ -106,7 +106,7 @@ LEES_SPIEKBRIEF = [
     ("  Je kent niet elk woord? Geen probleem.", ""),
     ("  Zoek de woorden die je wel kent.", ""),
     ("  Lijkt een woord op het Nederlands of het Engels?", ""),
-    ("  la girafe, le zoo, la musique", ""),
+    ("  le zèbre, la radio, la musique", ""),
     ("  ne … pas = niet, geen: het is juist níet zo", ""),
     ("", ""),
     ("SOORTEN TEKSTEN", "accent"),
@@ -136,7 +136,12 @@ class KorteTeksten(TekstenLezen):
 class _Lezen(FransKaartjes):
     denkfouten = DENKFOUTEN
     DENKFOUT_TEKST = TEKST
-    leerstof_tijdens_vraag = False   # de voorbeelden op de spiekbrief zijn soms net de vraag: pas na de tips (F1)
+    leerstof_tijdens_vraag = False   # de spiekbrief staat dicht bij de vraag: pas na de tips (F1)
+
+    def vraag(self, k, rng):
+        v = super().vraag(k, rng)
+        v.data["zin_vraag"] = True   # de vraag is al een zin: in het resultaat geen " ?" erachter
+        return v
 
 
 class NaarNederlands(_Lezen):
@@ -153,9 +158,9 @@ class NaarNederlands(_Lezen):
         ("Frans: vertalen", "accent"), ("", ""),
         ("VERTALEN", "accent"),
         ("  niet woord voor woord: wat betekent de hele zin?", ""),
-        ("  J'ai dix ans. = Ik ben tien jaar.", ""),
-        ("  Il fait beau. = Het is mooi weer.", ""),
-        ("  un vélo rouge = een rode fiets", ""),
+        ("  J'ai douze ans. = Ik ben twaalf jaar.", ""),
+        ("  Il fait chaud. = Het is warm.", ""),
+        ("  une voiture noire = een zwarte auto", ""),
         ("", ""),
         ("KLEINE WOORDJES", "accent"),
         ("  ne … pas = niet, geen   ne … plus = niet meer", ""),
@@ -178,19 +183,19 @@ class NaarFrans(_Lezen):
     lijst_pad = "frans/naar_fr.json"
     prefix = "vf"
     _TIPS = ["Vertaal niet woord voor woord. Wie doet het? Welk werkwoord? Dan de rest.",
-             "Denk aan: un vélo rouge (de kleur na het woord), j'ai dix ans, je n'ai pas de …"]
+             "Denk aan: une voiture noire (de kleur na het woord), j'ai douze ans, je n'ai pas de …"]
     TIPS = dict.fromkeys(("kies", "typ", "typ_lang"), _TIPS)
     KOP = dict.fromkeys(("kies", "typ", "typ_lang"), "IN HET FRANS")
     SPIEKBRIEF = [
         ("Frans: een zin in het Frans", "accent"), ("", ""),
         ("IN HET FRANS", "accent"),
         ("  wie → werkwoord → de rest", ""),
-        ("  Ik ben tien jaar. = J'ai dix ans.", ""),
-        ("  Ik heb honger. = J'ai faim.", ""),
-        ("  Het is mooi weer. = Il fait beau.", ""),
-        ("  een rode fiets = un vélo rouge", ""),
-        ("  Ik heb geen hond. = Je n'ai pas de chien.", ""),
-        ("  Ik hou van katten. = J'aime les chats.", ""),
+        ("  Ik ben twaalf jaar. = J'ai douze ans.", ""),
+        ("  Ik heb het koud. = J'ai froid.", ""),
+        ("  Het is warm. = Il fait chaud.", ""),
+        ("  een zwarte auto = une voiture noire", ""),
+        ("  Ik heb geen fiets. = Je n'ai pas de vélo.", ""),
+        ("  Ik hou van appels. = J'aime les pommes.", ""),
         ("", ""),
         ("TYPEN", "accent"),
         ("  e' → é, e` → è, c, → ç (of klik op de letter)", ""),
@@ -202,7 +207,7 @@ class NaarFrans(_Lezen):
                 else f"Hoe zeg je in het Frans:   {k['nl']}")
 
     def vraag(self, k, rng):
-        v = super().vraag(k, rng)
+        v = super().vraag(k, rng)   # _Lezen.vraag
         if v.invoer == "frans":
             v.data["zin_typen"] = True   # een zin: het scherm geeft een breed antwoordvak
         return v
@@ -215,10 +220,14 @@ class NaarFrans(_Lezen):
         return uit
 
     def diagnose_extra(self, k, getal):
-        """Dezelfde woorden in een andere volgorde (un rouge vélo, getypt)."""
-        w = sorted(x.lower().strip(".,!?") for x in _woorden(getal or ""))
+        """Twee woorden naast elkaar omgewisseld (un bleu vélo, getypt): de volgorde. Een andere volgorde van hele
+        stukken (Parce qu'il fait beau, je suis content.) kan ook juist zijn: die staat dan in de lijst."""
+        w = [x.lower().strip(".,!?") for x in _woorden(getal or "")]
         for j in juiste(k):
-            if w and w == sorted(x.lower().strip(".,!?") for x in _woorden(j)):
+            jw = [x.lower().strip(".,!?") for x in _woorden(j)]
+            verschil = [i for i in range(min(len(w), len(jw))) if w[i] != jw[i]]
+            if len(w) == len(jw) and len(verschil) == 2 and verschil[1] == verschil[0] + 1 \
+                    and w[verschil[0]] == jw[verschil[1]] and w[verschil[1]] == jw[verschil[0]]:
                 return "fl_volgorde"
         return None
 
@@ -245,15 +254,15 @@ class Raden(_Lezen):
         ("Frans: een woord raden", "accent"), ("", ""),
         ("WOORDEN RADEN", "accent"),
         ("  Lijkt het op Nederlands of Engels?", ""),
-        ("  la girafe, le crocodile, la musique", ""),
+        ("  le zèbre, la radio, le docteur", ""),
         ("  Lees de zin: wat past er?", ""),
-        ("  Il y a un feu! Les pompiers arrivent.", ""),
+        ("  Il pleut: je prends mon parapluie.", ""),
         ("", ""),
         ("VALSE VRIENDEN", "accent"),
         ("  Ze lijken op Nederlands, maar zijn het niet:", ""),
-        ("  le pain = het brood (geen pijn)", ""),
-        ("  le car = de autocar (geen kar)", ""),
-        ("  brave = dapper (niet braaf)", ""),
+        ("  le crayon = het potlood (geen krijtje)", ""),
+        ("  large = breed (niet lang)", ""),
+        ("  la journée = de dag (geen reis)", ""),
     ]
 
     def tekst(self, k):
