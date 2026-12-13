@@ -106,6 +106,10 @@ class Onderwerp:
         uitleg = self.uitleg(v)
         return uitleg[0] if len(uitleg) > 1 else "Denk rustig na en reken stap voor stap."
 
+    def bij_juist(self, v, getal):
+        """Een opmerking bij een juist antwoord (regels), bv. Frans: "Zo zeggen ze het in Frankrijk." Standaard niets."""
+        return []
+
     def diagnose(self, v, getal):
         return None
 

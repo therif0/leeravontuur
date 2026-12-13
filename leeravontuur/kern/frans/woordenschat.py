@@ -305,7 +305,8 @@ class Woorden(Onderwerp):
     # ---- uitleg en hulp ------------------------------------------------------------------------------------------
     def uitleg(self, v):
         w = self.w(v)
-        return [f"{met_geslacht(w)} = {w['nl'][0]}", f"{w['zin_fr']} = {w['zin_nl']}"]
+        noot = [w["noot"]] if w.get("noot") else []   # België en Frankrijk (le dîner, le souper)
+        return [f"{met_geslacht(w)} = {w['nl'][0]}", f"{w['zin_fr']} = {w['zin_nl']}"] + noot
 
     def tips(self, v):
         if v.data.get("soort") in LEES:

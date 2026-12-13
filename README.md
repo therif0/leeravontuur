@@ -191,7 +191,10 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   Elk woord staat in een zin: lezen (*Wat betekent ‘chien’?*) en schrijven (*Hoe zeg je ‘de hond’ in het Frans?*),
   kiezen of typen. Een zelfstandig naamwoord schrijf je met le, la, l' of les, in de kleur van het lidwoord. Accenten
   typ je met e' (é), e` (è), c, (ç) … of klik je onder het antwoordvak; een vergeten accent of lidwoord is "Bijna!" en
-  een tweede kans. De andere domeinen (lidwoorden, werkwoorden, zinnen …) komen in de volgende versies.
+  een tweede kans. Sinds 0.67 ook **De getallen tot 100** (zoals in België: septante, nonante) en **Wat hoort er
+  niet bij?**, en het domein **Lidwoorden en naamwoorden**: le/la/un/une, du/de la/des (pas de, aimer le), au/du,
+  petit/petite (en de plaats van het bijvoeglijk naamwoord) en vaste structuren (à vélo, au printemps, j'ai dix ans).
+  De andere domeinen (werkwoorden, zinnen …) komen in de volgende versies.
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er

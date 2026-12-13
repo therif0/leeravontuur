@@ -7,6 +7,7 @@ from .wiskunde import (breuken, cijferen, data, echt, eenheden, figuren, getalle
 from .taal import (alle_tijden, lezen, schrijven, spelling, werkwoorden, woordenboek, woordenschat,  # noqa: F401
                    woordsoorten, zinnen_bouwen, zinsontleding)
 from .frans import woordenschat as frans_woordenschat  # noqa: F401  (F1, 0.66)
+from .frans import getallen as frans_getallen, lidwoorden as frans_lidwoorden, woordveld as frans_woordveld  # noqa: F401  (F2)
 
 
 def naam(vaardigheid_id):

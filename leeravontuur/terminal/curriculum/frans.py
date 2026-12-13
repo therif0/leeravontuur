@@ -4,24 +4,37 @@ Wat nog niet gebouwd is, staat er al als een domein zonder onderwerpen: in het m
 Frans begint in het 5de leerjaar; de niveaus heten daarom "begin Frans", "5de leerjaar" … (kern/frans/woordenschat.py).
 """
 
-from ...kern.frans import woordenschat as FW
+from ...kern.frans import getallen as FG, lidwoorden as FL, woordenschat as FW, woordveld as FV
 from . import Domein, Onderwerp, Spiekbrief, Vak
 from . import modi as M
 
 WOORDENSCHAT = "Woordenschat"
+LIDWOORDEN = "Lidwoorden en naamwoorden"
+
+
+UITLEG = {"frans.woordenschat.getallen": "0 tot 100, septante en nonante",
+          "frans.woordenschat.woordveld": "drie horen samen, één niet",
+          "frans.lidwoorden.lidwoord": "le, la, l', les, un, une, des",
+          "frans.lidwoorden.deel": "du pain, pas de pain",
+          "frans.lidwoorden.samen": "au parc, le livre du professeur",
+          "frans.lidwoorden.bijvoeglijk": "mannelijk, vrouwelijk, meervoud",
+          "frans.lidwoorden.structuren": "à vélo, au printemps, j'ai dix ans"}
 
 
 def oefenaar(kern, domein):
     """Een onderwerp van de Oefenaar (reeks en vrij oefenen), met zijn spiekbrief (ook in Leerstof)."""
     modi = {"reeks": M.oefenaar(kern.id, "reeks", domein), "vrij": M.oefenaar(kern.id, "vrij", domein)}
     return Onderwerp(kern.id, kern.naam, modi, Spiekbrief(kern.naam, M.spiek_oefenaar(kern.id)), (kern.id,),
-                     "lezen en schrijven, in een zin")
+                     UITLEG.get(kern.id, "lezen en schrijven, in een zin"))
 
 
 FRANS = Vak("frans", "Frans", (
-    Domein("frans.woordenschat", WOORDENSCHAT, tuple(oefenaar(FW.WOORDEN[t], WOORDENSCHAT) for t in FW.THEMAS),
-           "woorden per thema, met le en la"),
-    Domein("frans.lidwoorden", "Lidwoorden en naamwoorden", (), "le, la, un, une, du; mannelijk en vrouwelijk"),
+    Domein("frans.woordenschat", WOORDENSCHAT,
+           tuple(oefenaar(FW.WOORDEN[t], WOORDENSCHAT) for t in FW.THEMAS)
+           + (oefenaar(FG.GETALLEN, WOORDENSCHAT), oefenaar(FV.WOORDVELD, WOORDENSCHAT)),
+           "woorden per thema, met le en la; de getallen"),
+    Domein("frans.lidwoorden", LIDWOORDEN, tuple(oefenaar(o, LIDWOORDEN) for o in FL.ONDERWERPEN),
+           "le, la, un, une, du; mannelijk en vrouwelijk"),
     Domein("frans.werkwoorden", "Werkwoorden", (), "être, avoir, -er, aller, faire; futur proche, passé composé"),
     Domein("frans.voornaamwoorden", "Voornaamwoorden", (), "je, moi, mon, ce, quel"),
     Domein("frans.zinnen", "Zinnen en vragen", (), "zinnen bouwen, vragen stellen, ne … pas"),
