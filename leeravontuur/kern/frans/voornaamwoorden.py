@@ -206,7 +206,8 @@ class Bezittelijk(_Voornaamwoorden):
         else:
             uit.append(f"{lw}: {'mannelijk' if j in ('mon', 'ton', 'son') else 'vrouwelijk'}, dus {j}.")
         if k["soort"] == "zijn_haar" and j in ("son", "sa"):
-            uit.append("Son of sa kijkt naar het woord, niet naar de bezitter.")
+            nl = k["nl"].split(" ", 1)[-1]   # "haar winterjas" → "winterjas"
+            uit.append(f"Zijn {nl} of haar {nl}: in het Frans allebei {j} {w}.")
         return uit
 
 

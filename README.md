@@ -197,8 +197,10 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   Sinds 0.68 **Werkwoorden** in de tegenwoordige tijd: être en avoir (ook *zijn of hebben?*), -er stap voor stap
   (wie, stam, uitgang, je of j'), aller en faire, wie doet het? en vervoegen in een tabel. Sinds 0.69 ook **de nabije
   toekomst** (*demain, je vais jouer*), **de passé composé** (*hier, j'ai joué*, met être bij aller en arriver),
-  **Welke tijd?** en **Omzetten** naar een andere tijd, stap voor stap (het eerste en het tweede woord). De andere
-  domeinen (voornaamwoorden, zinnen …) komen in de volgende versies.
+  **Welke tijd?** en **Omzetten** naar een andere tijd, stap voor stap (het eerste en het tweede woord). Sinds 0.70
+  **Voornaamwoorden**: il/elle (ook voor dingen), moi/toi/lui, mon/ma/mes (sa maison = zijn én haar huis),
+  ce/cet/cette/ces, quel/quelle en in het 6de le/la/les vóór het werkwoord. De andere domeinen (zinnen, lezen …)
+  komen in de volgende versies.
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er

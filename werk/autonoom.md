@@ -5,9 +5,9 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** F4 · 0.69.0 (`f4-tijden`, stap 4–5: het bewijs, /code-review, de pull request, samenvoegen bij een groene
-  CI; de JSON in inhoud/frans/werkwoorden.json is de bron); dan F5 · 0.70.0 (stap 1: voornaamwoorden in
-  frans/voornaamwoorden.md).
+- **Nu:** F5 · 0.70.0 (`f5-voornaamwoorden`, stap 4–5: het bewijs, /code-review, de pull request, samenvoegen bij
+  een groene CI; de JSON in inhoud/frans/ is de bron); dan
+  F6 · 0.71.0 (stap 1: zinnen, vragen, ontkenning in frans/zinnen-vragen-ontkenning.md).
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
@@ -59,8 +59,8 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 - [x] F1 · 0.66.0 Frans: basis (hoofdmenu, `kern/frans/`, accentbalk, "bijna", le/la-kleuren) + Woordenschat (1)
 - [x] F2 · 0.67.0 Frans: Woordenschat (2) (getallen, woordveld, structuren) + Lidwoorden en naamwoorden
 - [x] F3 · 0.68.0 Frans: Werkwoorden (1) (être, avoir, -er, aller, faire; de vervoegtabel) (therif0/leeravontuur#164)
-- [ ] ▶ F4 · 0.69.0 Frans: Werkwoorden (2) (futur proche, passé composé)
-- [ ] F5 · 0.70.0 Frans: Voornaamwoorden
+- [x] F4 · 0.69.0 Frans: Werkwoorden (2) (futur proche, passé composé) (therif0/leeravontuur#165)
+- [ ] ▶ F5 · 0.70.0 Frans: Voornaamwoorden
 - [ ] F6 · 0.71.0 Frans: Zinnen, vragen, ontkenning
 - [ ] F7 · 0.72.0 Frans: Lezen en vertalen
 - [ ] F8 · 0.73.0 Frans: Cultuur, Van buiten leren, Gemengd
