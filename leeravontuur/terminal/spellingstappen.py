@@ -19,6 +19,7 @@ import textwrap
 
 from ..kern.taal import spelling as S
 from ..kern.taal.zinnen import LT
+from ..kern.werkwijze import HINTS
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .stappenhulp import StappenHulp
 
@@ -97,7 +98,7 @@ class SpellingInvoer(StappenHulp):
     def hint_tekst(self):
         return {"keuze": "↑↓ of het cijfer, Enter = kies", "woord": "←→ woord, Enter = dit woord is fout",
                 "woorden": "←→ woord, Spatie of klik = aan/uit, Enter = klaar"
-                }.get(self.nu.soort, "Typ het woord, Enter = klaar" if self.foutenjager or self.nu.naam == "verleng"
+                }.get(self.nu.soort, HINTS["woord"] if self.foutenjager or self.nu.naam == "verleng"
                       else "Typ de letters, Enter = klaar")
 
     def tip_aantal(self):
