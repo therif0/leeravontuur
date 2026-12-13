@@ -13,7 +13,10 @@ woord typen, of (Zet in de verleden tijd, 0.26.2) een woord aanduiden in de zin 
 import curses
 import textwrap
 
+from ..kern.frans import accenten as FA
+from ..kern.taal import spelling as SP
 from ..kern.taal import werkwoorden as W
+from .accentbalk import accentbalk
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .stappenhulp import StappenHulp
 
@@ -24,10 +27,12 @@ class WerkwoordInvoer(StappenHulp):
 
     def __init__(self, v, o):
         self.v, self.o, self.zin = v, o, v.model
-        self.alle = W.stappen(self.zin, True)              # het hele denkschema
+        self.W = getattr(o, "machine", None) or W   # het denkschema: Werkwoordspelling, of Frans (F3)
+        self.frans = getattr(self.W, "FRANS", False)  # typen met de letterbalk en de snelcodes (F1)
+        self.alle = self.W.stappen(self.zin, True)              # het hele denkschema
         self.kan_wisselen = v.data.get("stap_voor_stap", True) and len(self.alle) > 1
         self.direct = not self.kan_wisselen                  # alleen de vorm typen (Tab, of Moeilijk)
-        self.stappen = self.alle if not self.direct else W.stappen(self.zin, False)
+        self.stappen = self.alle if not self.direct else self.W.stappen(self.zin, False)
         self.stap, self.keuze, self.buf = 0, 0, ""
         self.woorden = self.zin.bron.split() if self.zin.omzetten else []  # de zin in de tegenwoordige tijd
         self.gedaan = {}            # naam van de stap -> kort wat het juiste antwoord was
@@ -85,8 +90,9 @@ class WerkwoordInvoer(StappenHulp):
         return [(r, "bold") for r in textwrap.wrap(kop, breed)] + [(r, "dim") for r in textwrap.wrap(stap.sub, breed)]
 
     def hint_tekst(self):
+        typ = "Typ het woord (é = e', è = e`), Enter = klaar" if self.frans else "Typ het woord, Enter = klaar"
         return {"keuze": "↑↓ of het cijfer, Enter = kies", "woord": "←→ woord, Enter = dit is de persoonsvorm"
-                }.get(self.nu.soort, "Typ het woord, Enter = klaar")
+                }.get(self.nu.soort, typ)
 
     def tip_aantal(self):
         return len(self.nu.tips) or 1
@@ -95,7 +101,7 @@ class WerkwoordInvoer(StappenHulp):
         return self.nu.kop
 
     def juist_getypt(self):
-        return bool(self.getypt) and W.nakijken(self.zin, self.getypt)
+        return bool(self.getypt) and self.W.nakijken(self.zin, self.getypt)
 
     def na_regels(self, examen):
         """Na het nakijken, onder juist/fout: wat het kind schreef (als het fout was, of in een examen), dan het kopje
@@ -152,6 +158,11 @@ class WerkwoordInvoer(StappenHulp):
                 s.tekstvak(y, tx, self.buf, MAX_WOORD, "veld")
                 self.cursor_pos = (y, tx + 1 + len(self.buf))
             y += 1
+        if self.frans and stap.soort == "typ" and not SP.ZONDER_TEKENS:  # de letters met een accent (F1)
+            y += 1
+            if s:
+                accentbalk(s, y, x, breed)
+            y += 1
         if any(st.kofschip for st in self.alle) and not self.direct:
             y += 1
             if s:
@@ -173,8 +184,14 @@ class WerkwoordInvoer(StappenHulp):
         for i, w in enumerate(zin.na.split()):
             stukken.append(dict(t=w, spatie=0 if i == 0 and w[:1] in ".?!," else 1))
         if not zin.omzetten:
-            stukken.append(dict(t=f"({zin.inf})", rol="dim", spatie=2))
-        return self.leg(s, y, x, breed, stukken)
+            stukken.append(dict(t=f"({getattr(zin, 'haakjes', zin.inf)})", rol="dim", spatie=2))
+        rijen = self.leg(s, y, x, breed, stukken)
+        onder = getattr(zin, "onder", "")  # Frans: de Nederlandse zin (zijn of hebben?)
+        if onder and rol != "goed":
+            if s:
+                s.put(y + rijen, x, onder[:breed], "dim")
+            rijen += 1
+        return rijen
 
     def leg(self, s, y, x, breed, stukken, stap=1):
         """Stukken (t, rol, spatie ervoor, veld = breedte van een tekstvak, zone, streep = ▀ eronder) na elkaar
@@ -286,9 +303,10 @@ class WerkwoordInvoer(StappenHulp):
             self.buf = self.buf[:-1]
         else:
             ch = teken_van(k)
-            if ch is None or not (ch.isalpha() or ch in "'-") or len(self.buf) >= MAX_WOORD:
+            if ch is None or not (ch.isalpha() or ch in "'-" or (self.frans and ch in FA.SNEL_TEKENS + " ")) \
+                    or len(self.buf) >= MAX_WOORD:
                 return None
-            self.buf += ch
+            self.buf = FA.snelcode(self.buf + ch) if self.frans else self.buf + ch
         self.melding = ""
         return None
 
@@ -296,7 +314,7 @@ class WerkwoordInvoer(StappenHulp):
         """Tab: van de stappen naar meteen typen en terug. Wat al gevonden was, blijft staan."""
         self.direct = not self.direct
         if self.direct:
-            self.stappen, self.stap = W.stappen(self.zin, False), 0
+            self.stappen, self.stap = self.W.stappen(self.zin, False), 0
         else:
             self.stappen = self.alle
             self.stap = next((i for i, st in enumerate(self.alle) if st.naam not in self.gedaan), len(self.alle) - 1)
@@ -308,13 +326,13 @@ class WerkwoordInvoer(StappenHulp):
     # ---- een stap nakijken --------------------------------------------------------------------------
     def kies(self, antwoord):
         stap = self.nu
-        if W.nakijken_stap(stap, antwoord) or (stap.naam == "vorm" and W.nakijken(self.zin, antwoord)):
+        if self.W.nakijken_stap(stap, antwoord) or (stap.naam == "vorm" and self.W.nakijken(self.zin, antwoord)):
             if stap.naam == "vorm":
                 return self.klaar(antwoord)
-            self.gedaan[stap.naam] = W.kort(self.zin, stap)
+            self.gedaan[stap.naam] = self.W.kort(self.zin, stap)
             self.melding, self.melding_rol = "✔ " + stap.uitleg, "goed"
             return self.volgende()
-        d = W.diagnose_stap(self.zin, stap, antwoord)
+        d = self.W.diagnose_stap(self.zin, stap, antwoord)
         self.pogingen[stap.naam] = self.pogingen.get(stap.naam, 0) + 1
         if self.eerste_fout is None:
             self.eerste_fout = stap.naam
@@ -327,7 +345,7 @@ class WerkwoordInvoer(StappenHulp):
         if stap.naam == "vorm":
             return self.klaar(antwoord)
         self.mislukt.append(stap.naam)
-        self.gedaan[stap.naam] = W.kort(self.zin, stap)
+        self.gedaan[stap.naam] = self.W.kort(self.zin, stap)
         self.melding, self.melding_rol = "✘ " + stap.uitleg, "fout"
         return self.volgende()
 
@@ -344,7 +362,7 @@ class WerkwoordInvoer(StappenHulp):
     # ---- klaar --------------------------------------------------------------------------------------
     def klaar(self, getypt):
         self.getypt = getypt.strip().lower()
-        juist = W.nakijken(self.zin, self.getypt)
+        juist = self.W.nakijken(self.zin, self.getypt)
         namen = ", ".join(dict.fromkeys(NAAM.get(n, n) for n in self.pogingen))
         self.extra = {"werkwoord": 1, "tips": self.tips, "eerste_fout": self.eerste_fout,
                       "mislukt": list(self.mislukt), "direct": self.direct}
@@ -354,15 +372,17 @@ class WerkwoordInvoer(StappenHulp):
             kop = f"Juist, met een tweede kans bij: {namen}."
         else:
             kop = "Zo vind je de vorm:"
-        self.uitleg_na = [kop, *W.uitleg(self.zin)]
+        self.uitleg_na = [kop, *self.W.uitleg(self.zin)]
         return self.getypt, self.getypt
 
 
 # hoe een stap heet in het vak Stappen (de schermen met vakken)
 STAP_NAAM = {"wie": "wie", "getal": "één of meer", "stam": "stam", "regel": "regel", "kofschip": "'t kofschip",
-             "pv": "pv", "soort": "zwak/sterk", "vorm": "vorm"}
+             "pv": "pv", "soort": "zwak/sterk", "vorm": "vorm", "uitgang": "uitgang", "elisie": "je of j'",
+             "ww": "être of avoir"}
 
 # hoe een stap heet in "Juist, met een tweede kans bij: …"
 NAAM = {"wie": "wie het doet", "getal": "één of meer", "stam": "de stam", "regel": "de regel",
         "pv": "de persoonsvorm", "soort": "zwak of sterk",
-        "kofschip": W.KOFSCHIP, "vorm": "de vorm"}
+        "kofschip": W.KOFSCHIP, "vorm": "de vorm", "uitgang": "de uitgang", "elisie": "je of j'",
+        "ww": "être of avoir"}
