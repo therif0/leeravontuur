@@ -96,9 +96,10 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
   licht op) + de teksten van het 5de (10).
 - [x] **T9 · 0.63.0** (in `main` 12/12, therif0/leeravontuur#154): TC7 Begrijpend lezen (2): de teksten van het 4de en het 6de (10 + 10), tekstsoorten en
   literatuur (vraag 12).
-- [ ] ▶ **T10 · 0.64.0** (branch `t10-schrijven`): nakijkbaar schrijven ([zinnen-en-teksten-schrijven](zinnen-en-teksten-schrijven.md)): Zinnen
+- [x] **T10 · 0.64.0** (in `main` 12/12, therif0/leeravontuur#156): nakijkbaar schrijven ([zinnen-en-teksten-schrijven](zinnen-en-teksten-schrijven.md)): Zinnen
   verbinden (in Zinsontleding), Tekst ordenen en verbeteren (in Begrijpend lezen); geen nieuw domein.
-- [ ] **T11 · 0.65.0**: Taal: check + act (heel Taal nagekeken, de open issues opgelost).
+- [ ] ▶ **T11 · 0.65.0** (branch `t11-taal-check`, [taal-check-en-act](taal-check-en-act.md)): Taal: check + act (heel
+  Taal nagekeken; de toekomende tijd en Alfabet en woordenboek erbij; #157 en #158 geparkeerd).
 - [ ] **Bevroren (de laatste 2 weken vóór de demo):** alleen fouten; volledige test; generale repetitie.
 
 Elke lijst voor het kind (woorden, uitdrukkingen, teksten) schrijft Claude met per stuk de regel en het leerjaar; de

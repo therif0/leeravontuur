@@ -8,6 +8,7 @@ from ...kern.taal import lezen as LZ
 from ...kern.taal import schrijven as SC
 from ...kern.taal import spelling as SP
 from ...kern.taal import werkwoorden as WW
+from ...kern.taal import woordenboek as WB
 from ...kern.taal import woordenschat as WD
 from ...kern.taal import woordsoorten as WS
 from ...kern.taal import zinnen_bouwen as ZB
@@ -78,9 +79,11 @@ TAAL = Vak("taal", "Taal", (
         oefenaar("woordenschat.uitdrukkingen", "Uitdrukkingen en spreekwoorden", WD.UITDRUKKINGEN, WOORDENSCHAT,
                  "Uitdrukkingen en spreekwoorden"),
         oefenaar("woordenschat.taal_en_mensen", "Taal en mensen", WD.TAAL_EN_MENSEN, WOORDENSCHAT, "Taal en mensen"),
+        oefenaar("woordenschat.woordenboek", "Alfabet en woordenboek", WB.WOORDENBOEK, WOORDENSCHAT,
+                 "Alfabet en woordenboek"),
         Onderwerp("taal.woordenschat.gemengd", "Gemengd", {"reeks": M.gemengd("taal.woordenschat")}, None, (),
                   "alles van Woordenschat door elkaar"),
-    ), "synoniemen, woorden maken, uitdrukkingen …"),
+    ), "synoniemen, uitdrukkingen, woordenboek …"),
     Domein("taal.lezen", "Begrijpend lezen", (
         Onderwerp("taal.lezen.teksten", "Teksten lezen",
                   {"reeks": M.oefenaar(LZ.TEKSTEN_LEZEN.id, "reeks", "Begrijpend lezen")}, Spiekbrief("Begrijpend lezen", M.spiek_oefenaar(LZ.TEKSTEN_LEZEN.id)), (LZ.TEKSTEN_LEZEN.id,),

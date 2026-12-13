@@ -2,13 +2,16 @@
 hebben of zijn, en de gebiedende wijs. Zonder curses.
 
 De vader (9/12, vraag 9: "Alle tijden" als 6de onderwerp van Werkwoordspelling). Vier soorten vragen:
-- `welke_tijd`: een zin, welke tijd is het? (ott, ovt, vtt, vvt; een keuze, altijd in die volgorde);
+- `welke_tijd`: een zin, welke tijd is het? (ott, ovt, vtt, vvt, ottt; een keuze, altijd in die volgorde; hoogstens 4
+  keuzes: met de ottt erbij valt er een foute tijd weg);
 - `zet`: zet de zin in een andere tijd en typ alleen de werkwoorden ("heeft gefietst");
 - `hulp`: hebben of zijn? ("Opa ___ van de fiets gevallen." → is of heeft; een keuze; denkfout `ws_hulpww`);
 - `bevel`: de gebiedende wijs is de stam ("___ de deur! (sluiten)" → sluit).
 Elke vorm komt uit de werkwoordenlijst (inhoud/taal/werkwoorden.json: tt, vt, vd en `hulp` per werkwoord). Een
 werkwoord met `hulp_beide` (vergeten, klimmen …: allebei kan) komt niet in de vraag hebben of zijn; een werkwoord met
 `geen_bevel` (vallen, krijgen …) of eigen onderwerpen (`o`: de zon, het vliegtuig) niet in de gebiedende wijs.
+T11 (0.65): de onvoltooid tegenwoordige toekomende tijd (ottt: zal, zult of zullen + het hele werkwoord) vanaf het 6de
+(Op.stap L6: "alle tijden, ook de toekomende tijd"). Bij jij mag zal en zult (de zin toont zult).
 """
 
 import random
@@ -16,11 +19,14 @@ import random
 from . import werkwoorden as WW
 from .werkwoorden import GAT, MENSEN, WwZin, ww, vorm_van
 
-TIJDEN = ("ott", "ovt", "vtt", "vvt")
+TIJDEN = ("ott", "ovt", "vtt", "vvt", "ottt")
 NAAM = {"ott": "onvoltooid tegenwoordige tijd", "ovt": "onvoltooid verleden tijd",
-        "vtt": "voltooid tegenwoordige tijd", "vvt": "voltooid verleden tijd"}
+        "vtt": "voltooid tegenwoordige tijd", "vvt": "voltooid verleden tijd",
+        "ottt": "onvoltooid tegenwoordige toekomende tijd"}
 KORT = {"ott": "tegenwoordige tijd", "ovt": "verleden tijd", "vtt": "voltooid: nu klaar",
-        "vvt": "voltooid: vroeger klaar"}
+        "vvt": "voltooid: vroeger klaar", "ottt": "toekomende tijd"}
+ZAL = {"ik": "zal", "jij": "zult", "hij": "zal", "mv": "zullen"}   # de ottt: zal, zult of zullen + het hele werkwoord
+ZAL_VORMEN = ("zal", "zult", "zullen")
 OPTIES = tuple(f"{t} ({KORT[t]})" for t in TIJDEN)  # de keuzes bij "welke tijd?"
 SOORTEN = ("welke_tijd", "zet", "hulp", "bevel")
 PERSONEN = ("ik", "jij", "hij", "mv")
@@ -31,6 +37,11 @@ DENKFOUTEN = {
     "ws_tt_vt_hulp": "de tegenwoordige en de verleden tijd van het hulpwerkwoord verward (heeft ↔ had)",
     "ws_bevel_t": "een t achter de gebiedende wijs gezet (werkt!) of het hele werkwoord geschreven",
     "ws_vd_vorm": "het voltooid deelwoord niet juist geschreven (bij een voltooide tijd)",
+    "ws_tijd": "de ott en de ovt verward (fietst ↔ fietste)",
+    "ws_toekomend": "de toekomende tijd (zal + het hele werkwoord) niet herkend of niet gevraagd",
+    "ws_ottt_inf": "na zal geen heel werkwoord geschreven (zal fietst)",
+    "ws_ottt_zal": "zal, zult en zullen verward (wij zal)",
+    "ws_niet_toekomend": "de toekomende tijd (zal + werkwoord) geschreven terwijl een andere tijd gevraagd was",
 }
 
 
@@ -59,7 +70,18 @@ def delen(w, tijd, persoon):
         return (vorm_van(w, "tt", persoon),)
     if tijd == "ovt":
         return (vorm_van(w, "vt", persoon),)
+    if tijd == "ottt":
+        return ZAL[persoon], w["inf"]
     return hulp_vorm(w, tijd, persoon), w["vd"]
+
+
+def keuzes(tijd, tijden, rng):
+    """De keuzes bij "welke tijd?": de tijden van dit leerjaar in vaste volgorde, hoogstens 4 (er valt een foute weg)."""
+    uit = [t for t in TIJDEN if t in tijden]
+    if len(uit) > 4:
+        weg = rng.sample([t for t in uit if t != tijd], len(uit) - 4)
+        uit = [t for t in uit if t not in weg]
+    return [OPTIES[TIJDEN.index(t)] for t in uit]
 
 
 def zin_in(w, tijd, o, persoon, rest):
@@ -111,8 +133,7 @@ def maak(soort, p, rng=random, tijd=None):
         if soort == "welke_tijd":
             tekst = f"Welke tijd? {zin_in(w, tijd, o, persoon, rest)}"
             antwoord = OPTIES[TIJDEN.index(tijd)]
-            return tekst, antwoord, data, "meerkeuze", list(OPTIES[:len(TIJDEN)] if "vvt" in tijden else
-                                                            OPTIES[:3])
+            return tekst, antwoord, data, "meerkeuze", keuzes(tijd, tijden, rng)
         if soort == "hulp":
             if tijd not in ("vtt", "vvt"):
                 tijd = rng.choice([t for t in ("vtt", "vvt") if t in tijden] or ["vtt"])
@@ -147,9 +168,14 @@ def _hulp_tijd(vorm):
 def nakijken_zet(data, getypt):
     """De werkwoorden juist? De volgorde mag ook omgekeerd (gefietst heeft)."""
     w = ww(data["inf"])
-    juist = delen(w, data["tijd"], data["persoon"])
+    goed = {delen(w, data["tijd"], data["persoon"])}
+    if data["tijd"] == "ottt" and data["persoon"] == "jij":
+        goed.add(("zal", w["inf"]))   # jij zult en jij zal: allebei juist
+    if data["tijd"] in ("vtt", "vvt") and w.get("hulp_beide"):  # reizen, klimmen …: hebben en zijn mogen allebei
+        ander = "zijn" if w["hulp"] == "hebben" else "hebben"
+        goed.add((vorm_van(ww(ander), "tt" if data["tijd"] == "vtt" else "vt", data["persoon"]), w["vd"]))
     t = tuple(normaal(getypt).split())
-    return t == juist or t == juist[::-1]
+    return t in goed or t[::-1] in goed
 
 
 def diagnose(data, getypt):
@@ -165,6 +191,8 @@ def diagnose(data, getypt):
         gekozen = next((t for t, o in zip(TIJDEN, OPTIES) if o == getypt), None)
         if gekozen is None:
             return None
+        if "ottt" in (gekozen, tijd):
+            return "ws_toekomend", "Welke werkwoorden staan er in de zin? Kijk welke tijd daarbij hoort."
         if (gekozen in ("vtt", "vvt")) != (tijd in ("vtt", "vvt")):
             return "ws_voltooid", ("Kijk of er een hulpwerkwoord (heeft, is, had, was) en een voltooid deelwoord "
                                    "(ge…) staan: dan is het een voltooide tijd.")
@@ -177,6 +205,20 @@ def diagnose(data, getypt):
     # zet
     t = tuple(normaal(getypt).split())
     juist = delen(w, tijd, persoon)
+    zal = [x for x in t if x in ZAL_VORMEN]
+    if tijd == "ottt":
+        if len(t) == 2 and len(zal) == 1:
+            ander = next(x for x in t if x not in ZAL_VORMEN)
+            if ander != w["inf"]:
+                return "ws_ottt_inf", "Na zal, zult of zullen komt het hele werkwoord (zoals fietsen, gaan), zonder t."
+            return "ws_ottt_zal", "Kijk naar het onderwerp: ik zal, jij zult, hij zal, wij zullen."
+        geschreven = _hulp_tijd(t[0]) if len(t) == 2 else \
+            {vorm_van(w, "tt", persoon): "ott", vorm_van(w, "vt", persoon): "ovt"}.get(t[0]) if len(t) == 1 else None
+        if geschreven:
+            return "ws_toekomend", f"Dat is de {geschreven}. De ottt is zal, zult of zullen + het hele werkwoord."
+        return "ws_toekomend", "De ottt is zal, zult of zullen + het hele werkwoord: iets gebeurt later."
+    if zal:
+        return "ws_niet_toekomend", f"Dat is de toekomende tijd (zal …). Gevraagd is de {tijd}: {KORT[tijd]}."
     if len(juist) == 2 and len(t) == 2:
         hulp, vd = (t if t[1] == w["vd"] or t[0] in ww("hebben")["tt"] + ww("hebben")["vt"] + ww("zijn")["tt"] +
                     ww("zijn")["vt"] else t[::-1])
@@ -203,6 +245,8 @@ def diagnose(data, getypt):
 
 
 def _hulp_uitleg(w):
+    if w.get("hulp_beide"):
+        return f"‘{w['inf']}’ kan hebben en zijn krijgen: allebei is juist (heeft {w['vd']}, is {w['vd']})."
     if w["hulp"] == "zijn":
         return (f"‘{w['inf']}’ krijgt zijn (is, was): het onderwerp verandert van plaats of toestand (is gevallen, "
                 "is gekomen, is geworden).")
@@ -221,6 +265,8 @@ def uitleg(data):
         if len(d) == 1:
             return [f"‘{d[0]}’ staat alleen, zonder hulpwerkwoord: een onvoltooide tijd.",
                     f"‘{d[0]}’ is {'nu' if tijd == 'ott' else 'vroeger'}: de {tijd} ({NAAM[tijd]})."]
+        if tijd == "ottt":
+            return [f"‘{d[0]} {d[1]}’: {d[0]} + het hele werkwoord = de ottt ({NAAM[tijd]})."]
         return [f"‘{d[0]}’ + ‘{d[1]}’: een hulpwerkwoord en een voltooid deelwoord, een voltooide tijd.",
                 f"‘{d[0]}’ is {'nu' if tijd == 'vtt' else 'vroeger'}: de {tijd} ({NAAM[tijd]})."]
     if soort == "hulp":
@@ -232,7 +278,8 @@ def tips(data):
     soort = data["soort"]
     if soort == "welke_tijd":
         return ["Staat er een hulpwerkwoord (heeft, is, had, was) met een voltooid deelwoord (ge…)? Dan is het een "
-                "voltooide tijd.", "Is het werkwoord dat verandert (de pv) van nu of van vroeger?"]
+                "voltooide tijd.", "Is het werkwoord dat verandert (de pv) van nu of van vroeger? Of staat er zal, "
+                "zult of zullen bij?"]
     if soort == "hulp":
         return ["Doet het onderwerp iets? Dan meestal hebben. Verandert het van plaats of toestand? Dan zijn.",
                 "Zeg de zin hardop met heeft en met is: wat klinkt juist?"]
@@ -242,7 +289,8 @@ def tips(data):
     return [{"ott": "De ott: het werkwoord van nu, alleen (hij fietst).",
              "ovt": "De ovt: het werkwoord van vroeger, alleen (hij fietste).",
              "vtt": "De vtt: heeft of is + een voltooid deelwoord (hij heeft gefietst).",
-             "vvt": "De vvt: had of was + een voltooid deelwoord (hij had gefietst)."}[tijd],
+             "vvt": "De vvt: had of was + een voltooid deelwoord (hij had gefietst).",
+             "ottt": "De ottt: zal, zult of zullen + het hele werkwoord (hij zal fietsen)."}[tijd],
             "Hebben of zijn? Doet het onderwerp iets: hebben. Verandert het van plaats of toestand: zijn."]
 
 
@@ -250,13 +298,15 @@ SPIEKBRIEF = [
     ("Alle tijden: zo zie je de tijd van een zin", "accent"),
     ("Zoek de werkwoorden. Een hulpwerkwoord met ge… erbij? Dan is het voltooid.", "dim"),
     ("", ""),
-    ("DE VIER TIJDEN", "accent"),
-    ("  ott  onvoltooid tegenwoordige tijd   Noor fietst in het park.", ""),
-    ("  ovt  onvoltooid verleden tijd        Noor fietste in het park.", ""),
-    ("  vtt  voltooid tegenwoordige tijd     Noor heeft in het park gefietst.", ""),
-    ("  vvt  voltooid verleden tijd          Noor had in het park gefietst.", ""),
+    ("DE TIJDEN", "accent"),
+    ("  ott  onvoltooid tegenwoordige tijd   Lien puzzelt aan tafel.", ""),
+    ("  ovt  onvoltooid verleden tijd        Lien puzzelde aan tafel.", ""),
+    ("  vtt  voltooid tegenwoordige tijd     Lien heeft aan tafel gepuzzeld.", ""),
+    ("  vvt  voltooid verleden tijd          Lien had aan tafel gepuzzeld.", ""),
+    ("  ottt toekomende tijd (6de)           Lien zal aan tafel puzzelen.", ""),
     ("  Voltooid = een hulpwerkwoord + een voltooid deelwoord: het is klaar.", "dim"),
     ("  vtt: heeft of is (nu).   vvt: had of was (vroeger).", "dim"),
+    ("  ottt: zal, zult of zullen + het hele werkwoord: het gebeurt later.", "dim"),
     ("", ""),
     ("HEBBEN OF ZIJN?", "accent"),
     ("  Het onderwerp doet iets: hebben.   Noor heeft gewerkt, gelezen.", ""),
@@ -279,7 +329,7 @@ class AlleTijden(Onderwerp):
     """Taal › Werkwoordspelling › Alle tijden. Het groepje voor herhaling is "soort/tijd" (bv. "hulp/vtt")."""
     id = "taal.werkwoordspelling.alle_tijden"
     naam = "Alle tijden"
-    omschrijving = "ott, ovt, vtt, vvt, hebben of zijn, de gebiedende wijs"
+    omschrijving = "ott, ovt, vtt, vvt, ottt, hebben of zijn, de gebiedende wijs"
     denkfouten = DENKFOUTEN
 
     def kies_onderwerp(self, gewichten, p, rng):
@@ -332,7 +382,7 @@ class AlleTijden(Onderwerp):
 
     def kop_op_spiekbrief(self, v):
         return {"hulp": "HEBBEN OF ZIJN?", "bevel": "DE GEBIEDENDE WIJS (een bevel)"}.get(v.data.get("soort"),
-                                                                                          "DE VIER TIJDEN")
+                                                                                          "DE TIJDEN")
 
 
 ALLE_TIJDEN = AlleTijden()

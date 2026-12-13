@@ -52,7 +52,7 @@ class TestVragen(unittest.TestCase):
         self.assertEqual(len(v.model.opties), 3)  # het 4de leerjaar: nog geen vvt
         self.assertTrue(v.antwoord.startswith("vtt"))
         v = O.maak_met(leerlijnen.parameters(ONDERWERP, "5"), random.Random(1), {"onderwerp": "welke_tijd/vvt"})
-        self.assertEqual(v.model.opties, list(A.OPTIES))  # altijd in de volgorde ott, ovt, vtt, vvt
+        self.assertEqual(v.model.opties, list(A.OPTIES[:4]))  # altijd in de volgorde ott, ovt, vtt, vvt
         self.assertTrue(v.antwoord.startswith("vvt"))
         self.assertEqual(O.diagnose(v, A.OPTIES[1])[0], "ws_voltooid")
         self.assertEqual(O.diagnose(v, A.OPTIES[2])[0], "ws_tt_vt_hulp")

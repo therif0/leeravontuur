@@ -2,6 +2,23 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.65.0 — Heel Taal nagekeken: de toekomende tijd en het woordenboek
+- **Heel Taal is nagekeken.** Elk onderwerp in elk leerjaar maakte honderden vragen: geen vraag zonder juist
+  antwoord, geen vraag met twee juiste antwoorden, niets te lang. Ook is alles wat er gebouwd is naast het leerplan
+  gelegd; daarbij kwamen twee stukken boven die nog ontbraken.
+- **Nieuw in Alle tijden (vanaf het 6de): de toekomende tijd (ottt).** *Lien zal aan tafel puzzelen.* Welke tijd is
+  het, en zet een zin in de ottt (*zal*, *zult* of *zullen* + het hele werkwoord; bij *jij* mag *zal* en *zult*). Wie
+  *zal fietst* schrijft, hoort dat na *zal* het hele werkwoord komt.
+- **Nieuw in Woordenschat: Alfabet en woordenboek.** Woorden in de volgorde van het alfabet zetten (in het 3de met een
+  andere eerste letter, later met 2, 3 of 4 gelijke letters, en *bal* vóór *balk*); tussen welke twee trefwoorden een
+  woord in het woordenboek staat; en welk woord je opzoekt (*liep* → lopen, *katten* → kat, *huisje* → huis, *mooiste*
+  → mooi). Na een fout zegt het programma welke letter beslist (*de 3de letter beslist, l komt voor n*). Ook in
+  Gemengd.
+- **Verbeterd:** bij werkwoorden die *hebben* én *zijn* kunnen krijgen (*reizen*, *rijden*, *klimmen* …) telt bij
+  "zet in de vtt" nu allebei als juist.
+- Nog niet gebouwd (een keuze voor later): scheidbare werkwoorden en *de gebakken taart* (#157); enkele lijsten
+  krijgen in het 3de nog meer kaartjes (#158).
+
 ## 0.64.1 — Een gat blijft een gat, ook zonder speciale tekens
 - In de ASCII-modus (`--ascii`, of een venster zonder speciale tekens) werd een gat (…) een punt: "0,2 is . van 1",
   "ik bak > wij .", "Amir .". Het leek een leesteken. Nu staat er een liggend streepje: "0,2 is _ van 1". Dat geldt
