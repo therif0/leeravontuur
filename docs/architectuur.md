@@ -66,7 +66,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - Avatar: pixel-art als data in `inhoud/avatar/onderdelen.json`, samengesteld door `kern/avatar.py` (raster van
   '#rrggbb'/None), getekend door `terminal/avatar.py` (▀-halfblokken; kleurparen via `thema.pixel`).
   Het oefenmaatje (`terminal/maatje.py`) gebruikt de pixel-avatar waar plaats is, anders een tekstgezichtje.
-  Nieuwe onderdelen: test `test_avatar.py` controleert dat gezicht en ankers op het lijf staan.
+  De optionele lagen gezicht, kleding, handvoorwerp en aura staan ook in avatarconfiguratie en outfits; oude
+  configuraties krijgen voor nieuwe lagen automatisch `None`, zonder databankmigratie.
+  Nieuwe onderdelen: tests controleren het raster, het gezicht, de ankers en combinaties van de lagen.
 
 ## De vaste werkwijze
 - **Spiekbrief = Leerstof** (de vader, 3/12/2026; in het programma sinds 0.35.1): het kind en de ouder lezen overal

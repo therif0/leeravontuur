@@ -43,7 +43,7 @@ bouwen, op hun gewone plaats.
 | [taal/](taal/README.md) | **in overleg (10/12): de kaart** van Taal L3–L6 (7 clusters, 5 bouwstenen, 12 vragen); de vader kiest, dan T1, T2 … tot 31/1 |
 | [frans/](frans/) | idee (4/12): 6 bestanden uit Op.stap; na Taal |
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
-| [avatar-aanpassen.md](avatar-aanpassen.md) | **in aanbouw (Fase A gebouwd, 0.73.0)**: kapsels, ogen, oren en hoofddeksels; wacht op akkoord voor Fase B |
+| [avatar-aanpassen.md](avatar-aanpassen.md) | **in aanbouw (Fasen B+C gebouwd, 0.74.0, PR #172)**: combineerbare versieringen en zeldzame cosmetica; Fase D staat geparkeerd |
 | [issues.md](issues.md) | in aanbouw (7/12): de open GitHub-issues oplossen; alleen #95 blijft (wacht op de schets) |
 | [licentie.md](licentie.md) | in uitvoering (4/12: eigen licentie in 0.28.1; tijdslicenties en demo, uitgeschakeld) |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de vader) |

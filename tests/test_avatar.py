@@ -30,6 +30,11 @@ class TestAvatar(unittest.TestCase):
                        for haar, hoed in itertools.product([None, *d["haar"]], [None, *d["hoed"]]))
         configs.extend({**A.STANDAARD, "ogen": ogen, "oren": oren}
                        for ogen, oren in itertools.product(d["ogen"], d["oren"]))
+        configs.extend({**A.STANDAARD, "vorm": vorm, "gezicht": gezicht, "kleding": kleding, "hand": hand,
+                        "aura": aura}
+                       for vorm, gezicht, kleding, hand, aura in itertools.product(
+                           d["vormen"], [None, *d["gezicht"]], [None, *d["kleding"]], [None, *d["hand"]],
+                           [None, *d["aura"]]))
         for config in configs:
             raster = A.teken(config)
             self.assertEqual(len(raster), 16)
@@ -37,6 +42,21 @@ class TestAvatar(unittest.TestCase):
                 self.assertEqual(len(rij), 16)
                 for k in rij:
                     self.assertTrue(k is None or KLEUR.fullmatch(k), k)
+
+    def test_nieuwe_patronen_vallen_binnen_het_raster(self):
+        d = A.onderdelen()
+        for groep in ("gezicht", "kleding", "hand", "aura"):
+            for sleutel, item in d[groep].items():
+                self.assertLessEqual(len(item["pixels"]), A.GROOTTE, f"{groep}.{sleutel}")
+                for rij in item["pixels"]:
+                    self.assertLessEqual(len(rij), A.GROOTTE, f"{groep}.{sleutel}: {rij}")
+
+    def test_zeldzame_en_combineerbare_lagen_samen(self):
+        config = {**A.STANDAARD, "hoed": "komeetkroon", "accessoire": "bril", "gezicht": "sterrenbeeld",
+                  "kleding": "sjaal", "hand": "boek", "aura": "aurora"}
+        for uitdrukking in A.onderdelen()["uitdrukkingen"]:
+            raster = A.teken(config, uitdrukking)
+            self.assertEqual((len(raster), {len(rij) for rij in raster}), (16, {16}))
 
     def test_haar_en_hoeden_vullen_de_breedte(self):
         d = A.onderdelen()

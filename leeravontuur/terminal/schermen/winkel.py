@@ -113,13 +113,21 @@ class AvatarSchermen:
     def winkel(self, kr=None):
         """De winkel; ook rechtstreeks vanuit het hoofdmenu (dan met kr = [Leeravontuur, Winkel])."""
         kr = kr or [HOOFD, "Mijn avatar", "Winkel"]
-        lagen = list(W.LAGEN)
         while True:
+            categorieen = list(W.CATEGORIEEN.items())
             k = self.s.menu(kr, f"Wat wil je bekijken? (je hebt {self.saldo()} punten)",
-                            [(W.LAGEN[l], f"{len(W.catalogus(l))} items") for l in lagen])
+                            [(naam, f"{sum(len(W.catalogus(l)) for l in lagen)} items")
+                             for naam, lagen in categorieen])
             if k is None:
                 return
-            self.rek(kr + [W.LAGEN[lagen[k]]], lagen[k])
+            naam, lagen = categorieen[k]
+            if len(lagen) == 1:
+                self.rek(kr + [naam], lagen[0])
+                continue
+            sub = self.s.menu(kr + [naam], "Welke versiering wil je bekijken?",
+                              [(W.LAGEN[l], f"{len(W.catalogus(l))} items") for l in lagen])
+            if sub is not None:
+                self.rek(kr + [naam, W.LAGEN[lagen[sub]]], lagen[sub])
 
     def status(self, item, kast, bezit):
         if (item.laag, item.sleutel) in kast:
@@ -144,7 +152,8 @@ class AvatarSchermen:
             for i, item in enumerate(items):
                 y = 4 + i
                 status, rol = self.status(item, kast, bezit)
-                s.put(y, 4, f" {item.naam:<18} ", "cursor" if i == sel else "")
+                naam = item.naam if len(item.naam) <= 18 else item.naam[:17] + "…"
+                s.put(y, 4, f" {naam:<18} ", "cursor" if i == sel else "")
                 s.put(y, 26, status, rol)
                 s.zones.voeg(y, 2, 1, 40, ("kies", i))
             pas = dict(self.config(), **{laag: items[sel].sleutel})
@@ -278,12 +287,12 @@ class AvatarSchermen:
             s.nieuw(kr, knoppen)
             s.put(2, 4, "Kies wat je aantrekt. (← → om te wisselen)", "bold")
             for i, laag in enumerate(lagen):
-                y = 4 + 2 * i
+                y = 4 + i
                 naam = A.opties(laag).get(config[laag], "—") if config[laag] else "niets"
                 aantal = len(self.keuzes(laag, kast))
                 s.put(y, 4, f" {W.LAGEN[laag]:<12} ", "cursor" if i == sel else "")
                 s.put(y, 19, f"◀ {naam} ▶", "accent")
-                s.put(y, 38, f"({aantal})", "dim")
+                s.put(y, 39, f"({aantal})", "dim")
                 s.zones.voeg(y, 2, 1, 16, ("kies", i))
                 s.zones.voeg(y, 19, 1, 2, ("links", i))
                 s.zones.voeg(y, 21 + len(naam), 1, 2, ("rechts", i))
@@ -342,6 +351,7 @@ class AvatarSchermen:
                 self.o.verwijder_outfit(outfits[w]["id"])
             return
         kast = W.in_kast(self.o, self.kind.id)
-        for laag, sleutel in outfits[k]["config"].items():
+        config = A.geldig(outfits[k]["config"])
+        for laag, sleutel in config.items():
             if laag in W.LAGEN and (sleutel is None or (laag, sleutel) in kast):
                 W.draag(self.o, self.kind.id, laag, sleutel)

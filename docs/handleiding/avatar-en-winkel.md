@@ -24,6 +24,12 @@ vierkante of verschillende ogen, flap-, blad- en vleermuisoren en vijf nieuwe ho
 tovenaarshoed, cowboyhoed en ruimtehelm. De ruimtehelm kost 1.111 punten; ook de bloemenkrans (333), koptelefoon
 (555) en tovenaarshoed (777) hebben een bijzondere prijs. De prijs staat altijd in de winkel vóór je koopt.
 
+Onder **Versieringen** kies je gezichtstekens (zoals sproeten, blozende wangen, een pleister of kattenstrepen),
+kleding (sjaal, vlinderdas, hoodieboord of korte cape) en een handvoorwerp (boekje, bloem of kompas). Die kunnen
+samen met bijvoorbeeld een bril gedragen worden. Onder **Aura's** staat de aurora-aura. De zeldzame keuzes zijn
+sterrenbeeldschmink (2.000 punten), aurora-aura (3.000) en de komeetkroon (5.000). Een aura staat achter het
+gezichtje; een handvoorwerp en kleding hebben elk hun eigen plek. In de kast staan alle lagen onder elkaar.
+
 ![De hoeden in de winkel](beelden/avatar-hoeden.svg)
 
 ### Kopen: eerst even rekenen
