@@ -2,6 +2,22 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.69.0 — Frans: de nabije toekomst en de passé composé
+- **Vier nieuwe onderwerpen in Werkwoorden:**
+  - **De nabije toekomst:** *Demain, nous ___ au foot. (jouer)* → allons jouer. Stap voor stap: wie doet het? → de
+    vorm van aller → het tweede woord (het hele werkwoord, net als *ik ga spelen*) → typ de twee woorden.
+  - **De passé composé** (6de leerjaar): *Hier, j'___ une pomme. (manger)* → ai mangé. Eerst avoir of être (être bij
+    aller en arriver: *Léa est allée*), dan de vorm, dan het deelwoord (-er → -é; op Moeilijk ook *été, eu, fait*).
+    Het akkoord bij être (*elle est allée*) is in het 6de juist met een opmerking, op Moeilijk een tweede kans.
+  - **Welke tijd?** *Nous allons jouer.* → de nabije toekomst. Zonder *demain* of *hier* in de zin, en met de
+    valkuilen: *Je vais à l'école* en *J'ai un chien* zijn gewoon nu.
+  - **Omzetten:** *Zet om: Je mange une pomme.* → *Demain, je ___ une pomme.* (vais manger).
+- Een fout zegt welk woord niet klopt en waarom: *vais mangé* → na aller komt het hele werkwoord; *ai allé* → aller
+  krijgt être; *va aller* bij *hier* → kijk naar de tijd. Een deelwoord zonder accent (*cherche*) is "Bijna!".
+- *diner* zonder î is ook juist (de spelling van 1990, zoals op school).
+- Bij *je* in de passé composé typ je *je* of *j'* mee (*Hier, ___ le chat. (je + chercher)* → j'ai cherché): zo
+  verklapt *j'* in de zin niet dat het avoir is. Een stap vraagt *je of j'?*, zoals bij *j'aime*.
+
 ## 0.68.0 — Frans: werkwoorden in de tegenwoordige tijd
 - **Nieuw domein: Werkwoorden**, met vijf onderwerpen:
   - **Être en avoir:** *Nous ___ en cinquième.* → sommes. Eerst kiezen, dan typen. In het 6de ook **zijn of

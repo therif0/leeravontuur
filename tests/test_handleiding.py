@@ -33,7 +33,9 @@ NOG_TE_BESCHRIJVEN = {"taal.zinsontleding", "taal.werkwoordspelling.tt", "taal.w
                       "frans.woordenschat.getallen", "frans.woordenschat.woordveld", "frans.lidwoorden.lidwoord",
                       "frans.lidwoorden.deel", "frans.lidwoorden.samen", "frans.lidwoorden.bijvoeglijk",
                       "frans.lidwoorden.structuren", "frans.werkwoorden.etre_avoir", "frans.werkwoorden.er",
-                      "frans.werkwoorden.aller_faire", "frans.werkwoorden.wie", "frans.werkwoorden.tabel"}  # onderwerp-ids (bv. "taal.werkwoorden.tt"), leeg na het handleidingproject
+                      "frans.werkwoorden.aller_faire", "frans.werkwoorden.wie", "frans.werkwoorden.tabel",
+                      "frans.werkwoorden.futur_proche", "frans.werkwoorden.passe_compose",
+                      "frans.werkwoorden.welke_tijd", "frans.werkwoorden.omzetten"}  # onderwerp-ids (bv. "taal.werkwoorden.tt"), leeg na het handleidingproject
 
 
 def laad_script():

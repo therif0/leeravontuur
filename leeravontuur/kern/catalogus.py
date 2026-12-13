@@ -9,6 +9,7 @@ from .taal import (alle_tijden, lezen, schrijven, spelling, werkwoorden, woorden
 from .frans import woordenschat as frans_woordenschat  # noqa: F401  (F1, 0.66)
 from .frans import getallen as frans_getallen, lidwoorden as frans_lidwoorden, woordveld as frans_woordveld  # noqa: F401  (F2)
 from .frans import werkwoorden as frans_werkwoorden  # noqa: F401  (F3)
+from .frans import tijden as frans_tijden  # noqa: F401  (F4)
 
 
 def naam(vaardigheid_id):
