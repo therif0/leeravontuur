@@ -39,6 +39,8 @@ BEWAARD = {
     "frans.werkwoorden.etre_avoir", "frans.werkwoorden.er", "frans.werkwoorden.aller_faire", "frans.werkwoorden.wie",
     "frans.werkwoorden.tabel", "frans.werkwoorden.futur_proche", "frans.werkwoorden.passe_compose",
     "frans.werkwoorden.welke_tijd", "frans.werkwoorden.omzetten",
+    "frans.voornaamwoorden.onderwerp", "frans.voornaamwoorden.beklemtoond", "frans.voornaamwoorden.bezittelijk",
+    "frans.voornaamwoorden.aanwijzend", "frans.voornaamwoorden.vragend", "frans.voornaamwoorden.lijdend",
     "wiskunde.eenheden.omzetten",
     "wiskunde.getallen.plaatswaarde", "wiskunde.getallen.afronden", "wiskunde.getallen.deelbaarheid",
     "wiskunde.getallen.getallenlijn",
