@@ -43,6 +43,7 @@ BEWAARD = {
     "frans.voornaamwoorden.aanwijzend", "frans.voornaamwoorden.vragend", "frans.voornaamwoorden.lijdend",
     "frans.zinnen.bouwen", "frans.zinnen.ontkennen", "frans.zinnen.vragen", "frans.zinnen.antwoorden",
     "frans.zinnen.verbinden",
+    "frans.lezen.teksten", "frans.lezen.naar_nl", "frans.lezen.naar_fr", "frans.lezen.raden",
     "wiskunde.eenheden.omzetten",
     "wiskunde.getallen.plaatswaarde", "wiskunde.getallen.afronden", "wiskunde.getallen.deelbaarheid",
     "wiskunde.getallen.getallenlijn",

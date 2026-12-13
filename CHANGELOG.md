@@ -2,6 +2,22 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.72.0 — Frans: lezen en vertalen
+- **Nieuw domein: Lezen en vertalen**, met vier onderwerpen.
+  - **Korte teksten:** een Frans kaartje, menu, mailtje, affiche of verhaaltje (zes per leerjaar), met vragen in het
+    Nederlands. Daarna, zoals bij Begrijpend lezen: *Waar staat het?* Je klikt de Franse zin aan. Alles speelt in
+    België: een kaartje uit Oostende, een mail uit Luik, de frituur, de classes vertes.
+  - **Naar het Nederlands:** wat betekent *J'ai dix ans.*? → *Ik ben tien jaar.* (en niet *Ik heb tien jaren.*).
+    Korte zinnen bij het begin, tot zinnen van 6 à 8 woorden in het 6de.
+  - **Naar het Frans:** de juiste Franse zin kiezen (*un vélo rouge*, niet *un rouge vélo*). In het 6de typ je ook
+    zelf; op Heel moeilijk typ je alles. Elke juiste vorm telt (*Nous jouons au foot* of *On joue au foot*), *oe* mag
+    voor *œ*, en een vergeten accent is "Bijna!".
+  - **Raad het woord:** *la girafe* lijkt op het Nederlands, *les pompiers* raad je uit de zin. Op Heel moeilijk ook
+    **valse vrienden**: *le pain* is geen pijn, *le magasin* geen magazijn.
+- Een Franse zin typen krijgt een breed antwoordvak, en de Leerstof verklapt het antwoord niet meer naast de vraag
+  (wel na F1).
+- In het resultaat staat geen " ?" meer achter een Franse typvraag die al een zin is.
+
 ## 0.71.0 — Frans: zinnen en vragen
 - **Nieuw domein: Zinnen en vragen**, met vijf onderwerpen. Het Nederlands staat er altijd bij.
   - **Zinnen maken:** zet de stukken in de juiste volgorde (met de pijltjes of de muis): *mange · une · Je · pomme.* →

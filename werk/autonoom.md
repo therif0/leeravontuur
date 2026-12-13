@@ -5,9 +5,9 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** F5 · 0.70.0 = therif0/leeravontuur#166 (samenvoegen bij 8/8 groen, dan #141); F6 · 0.71.0
-  (`f6-zinnen`, gestapeld op F5; stap 4–5: suite, aapjes, /code-review, PR; de JSON in inhoud/frans/ is de bron, het
-  script staat in de scratchpad); dan F7 · 0.72.0 (stap 1: frans/lezen-vertalen-schrijven.md).
+- **Nu:** F6 · 0.71.0 = therif0/leeravontuur#167 (samenvoegen bij 8/8 groen, dan #141); F7 · 0.72.0
+  (`f7-lezen`, gestapeld op F6; stap 4–5: suite, aapjes, /code-review, PR; de JSON in inhoud/frans/ is de bron, de
+  scripts staan in de scratchpad); dan F8 · 0.73.0 (stap 1: frans/cultuur.md).
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
@@ -60,12 +60,13 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 - [x] F2 · 0.67.0 Frans: Woordenschat (2) (getallen, woordveld, structuren) + Lidwoorden en naamwoorden
 - [x] F3 · 0.68.0 Frans: Werkwoorden (1) (être, avoir, -er, aller, faire; de vervoegtabel) (therif0/leeravontuur#164)
 - [x] F4 · 0.69.0 Frans: Werkwoorden (2) (futur proche, passé composé) (therif0/leeravontuur#165)
-- [ ] F5 · 0.70.0 Frans: Voornaamwoorden — #166
-- [ ] ▶ F6 · 0.71.0 Frans: Zinnen, vragen, ontkenning
-- [ ] F7 · 0.72.0 Frans: Lezen en vertalen
+- [x] F5 · 0.70.0 Frans: Voornaamwoorden (therif0/leeravontuur#166)
+- [ ] F6 · 0.71.0 Frans: Zinnen, vragen, ontkenning — #167
+- [ ] ▶ F7 · 0.72.0 Frans: Lezen en vertalen
 - [ ] F8 · 0.73.0 Frans: Cultuur, Van buiten leren, Gemengd
 - [ ] F9 · 0.74.0 Frans: check + act
-- [ ] PDCA · 0.75.0 het geheel (1.0.0 kiest de vader)
+- [ ] 0.99.0 Frans compleet (open issues, samenvatting, mijlpaal #1 sluiten)
+- [ ] PDCA naar 1.0.0: module per module (handleidingproject; 1.0.0 kiest de vader)
 
 ## Werkwijze per versie
 1. **Analyse** in het bronbestand: "Gekozen (Claude, zelfstandig, datum; de vader kijkt na)": de oefenvormen, de

@@ -27,7 +27,7 @@ from .invoer import _Meetvlak
 from .kladblad import LEEG_ENTER, Kladblad, kort
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .tekst import hint_regels, melding_regels, regels, uitleg_regels
-from .werkwijze import ANTWOORD, EXTRA_TEKENS, GEEN_TWEEDE_KANS, INVOER, KLAD, KLAD_BREED, VAK, VAK_STANDAARD
+from .werkwijze import ANTWOORD, EXTRA_TEKENS, GEEN_TWEEDE_KANS, INVOER, KLAD, KLAD_BREED, vak_lengte
 
 RUSTIG = curses.KEY_F3  # Rustig: alleen Vraag, Antwoord en Klad (de keuze van het kind wordt onthouden)
 
@@ -150,7 +150,7 @@ class GewoneVraag:
             elif k not in ENTER:
                 if digi and (ch := teken_van(k)) is not None and klok_cijfers(t.buf + ch) is None:
                     return  # het klokje neemt alleen wat een tijdstip kan worden
-                lengte, extra = VAK.get(v.invoer, VAK_STANDAARD), EXTRA_TEKENS.get(v.invoer, "")
+                lengte, extra = vak_lengte(v), EXTRA_TEKENS.get(v.invoer, "")
                 if v.invoer == "frans":  # e' wordt é …, ook op de laatste plaats (de kern: kern/frans/accenten.py)
                     nieuw = FA.snelcode(s.bewerk(t.buf, k, lengte + 1, extra))
                     t.buf = nieuw if len(nieuw) <= lengte else t.buf
@@ -261,7 +261,7 @@ class GewoneVraag:
         lijn = t.lijnen[-1] if t.lijnen else None
         digi = v.invoer == "klok"
         vakje = lijn is None and not digi  # een gewoon antwoordvak
-        vak_b = VAK.get(v.invoer, VAK_STANDAARD)
+        vak_b = vak_lengte(v)
         stapelen = getattr(v, "gestapeld", False)  # breuken zoals op papier (terminal/breuk.py)
         breukvak = vakje and stapelen and v.invoer == "breuk"
         geheel = breukvak and BR.met_geheel(t.buf, v.tekst)

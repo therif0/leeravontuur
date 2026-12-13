@@ -33,7 +33,7 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
          "spelling": "Typ het woord en druk Enter (auto's: met ').",
          "spelling_gat": "Typ de letters voor de _ en druk Enter.",
          "spelling_kaartje": "Typ het woord en druk Enter.",
-         "frans": "Typ het Franse woord en druk Enter. é = e' · è = e` · ê = e^ · à = a` · ç = c,",
+         "frans": "Typ in het Frans en druk Enter. é = e' · è = e` · ê = e^ · à = a` · ç = c,",
          "frans_zn": "Typ le, la, l' of les + het woord. é = e' · è = e` · ê = e^ · à = a` · ç = c,",
          "breuk_gestapeld": "Typ de teller, dan / (of ↓) en de noemer. Gemengd getal: eerst het gehele getal en een "
                             "spatie."}
