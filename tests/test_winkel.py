@@ -20,6 +20,10 @@ class TestCatalogus(unittest.TestCase):
         for i in items:
             self.assertIn(i.sleutel, A.opties(i.laag), i)
         self.assertEqual(W.zoek("hoed", "kroon").prijs, 300)
+        self.assertEqual(W.zoek("hoed", "bloemenkrans").prijs, 333)
+        self.assertEqual(W.zoek("hoed", "koptelefoon").prijs, 555)
+        self.assertEqual(W.zoek("hoed", "tovenaar").prijs, 777)
+        self.assertEqual(W.zoek("hoed", "ruimtehelm").prijs, 1111)
         self.assertTrue(all(i.prijs == 0 for i in W.catalogus("vorm") if i.sleutel == "vierkant"))
 
 
@@ -43,6 +47,11 @@ class TestChallenge(unittest.TestCase):
                 self.assertTrue(any("%" in r for r in ch.lesje))
         self.assertTrue(gezien)
         self.assertTrue(gezien <= {108, 96, 90, 60})  # 10, 20, 25 of 50 % van 120
+
+    def test_onregelmatige_ruimtehelmprijs_blijft_hele_punten(self):
+        ch = W.challenge(2500, W.zoek("hoed", "ruimtehelm").prijs, "5", random.Random(1))
+        self.assertEqual((ch.betalen, ch.antwoord), (1111, 1389))
+        self.assertNotIn("korting", ch.vraag)
 
     def test_sparen(self):
         ch = W.spaar_vraag(50, 300)

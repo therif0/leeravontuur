@@ -1,15 +1,21 @@
 # Meer keuze voor de avatar
 
-**Status:** idee; voorstel voor de vader. Niet bouwen voor "actie".
+**Status:** in aanbouw (Fase A gebouwd in 0.73.0; wacht op akkoord voor Fase B).
+
+## Hervatten (na een compact: lees eerst dit)
+- **Nu:** Fase A is gebouwd op branch `avatar-aanpassen-fase-a`; Fase B en C wachten.
+- **Wacht op de vader:** de Fase A nakijken en beslissen of Fase B start.
+- **Bewijs:** gerichte tests 24 geslaagd; `python3 -m unittest discover -s tests` 1.438 tests geslaagd (1 overgeslagen); tmux 80×24, inclusief ruimtehelm-spaarvraag.
+- **Valkuilen:** bestaande avatar-ids en opgeslagen outfits behouden; patronen blijven 16×16, ankers en uitdrukkingen blijven werken; gewone prijzen geven afgeronde kortingsvragen.
 
 ## Wat er nu is
 
 De avatar is een raster van 16×16 pixels. De onderdelen en winkelprijzen staan in JSON; de kern tekent vaste lagen
-in een vaste volgorde. Er zijn 4 vormen, 9 lichaamskleuren, 6 ogen, 4 oren, 3 kapsels, 6 hoofddeksels en 11
-accessoires. Alle accessoires delen één plek. De duurste keuze is de kroon (300 punten).
+in een vaste volgorde. Bij de start waren er 4 vormen, 9 lichaamskleuren, 6 ogen, 4 oren, 3 kapsels, 6 hoofddeksels
+en 11 accessoires. Alle accessoires delen één plek. De duurste keuze was de kroon (300 punten).
 
-Het oefenmaatje gebruikt dezelfde avatar en wisselt van uitdrukking bij antwoorden. De prijsuitbreiding kan dus
-dezelfde punten en winkel gebruiken. De gerichte tests voor avatar en winkel zijn groen (22 tests).
+Het oefenmaatje gebruikt dezelfde avatar en wisselt van uitdrukking bij antwoorden. De nieuwe keuzes gebruiken
+dezelfde punten en winkel.
 
 ## Voorstel
 
@@ -64,19 +70,30 @@ Voor grappige, bewust onregelmatige prijzen kunnen een paar speciale items **77,
 maakt de winkelrekensom wat minder voorspelbaar. Niet elk item hoeft zo'n prijs te hebben. De bestaande korting toont
 alleen percentages die een geheel aantal punten opleveren; dat gedrag blijft behouden.
 
-## Open keuzes van de vader
+## Gekozen na "Actie"
 
-1. Welke concrete kandidaten mogen blijven, en welke moeten weg of vervangen worden?
-   **Aanbeveling:** start met alle rijen hierboven; de vader kiest de definitieve namen en voorbeelden.
-2. Mondkeuze in deze uitbreiding? **Aanbeveling:** nog niet; eerst oog/haar/gezichtstekens, zodat reacties van het
-   maatje hetzelfde blijven.
-3. Hoe ver mag de spaartop gaan? **Aanbeveling:** drie items tot 5.000; hou gewone items onder 500.
-4. Onregelmatige prijzen? **Aanbeveling:** ja: 77 voor een bloem of sproeten, 333 voor de bloemenkrans,
-   777 voor de tovenaarshoed en 1.111 voor de ruimtehelm.
+- Fase A: voer alle genoemde kapsel-, oog-, oor- en hoofddekselideeën in; geen bestaande items of ids vervangen.
+- Prijzen in Fase A: gewone uitbreidingen 120–350; bloemenkrans 333, koptelefoon 555, tovenaarshoed 777,
+  ruimtehelm 1.111 punten. Dit zijn cosmetische items; geen spelvoordeel.
+- Geen aparte mondkeuze in deze fase: de uitdrukkingen van het oefenmaatje blijven leidend.
+- Fase B (gezichtstekens, hals/kleding, handvoorwerpen) en C (spaardoelen 2.000–5.000) zijn niet in deze fase
+  gebouwd.
+
+## Resultaat Fase A
+
+Er zijn nu 4 vormen, 9 lichaamskleuren, 9 ogen, 7 oren, 8 kapsels, 11 hoofddeksels en 11 accessoires. De nieuwe
+hoeden kosten 333, 555, 777, 444 en 1.111 punten. De ruimtehelm is ook in de echte terminal bekeken op 80×24;
+het sparen voor 1.111 punten past en rekent juist.
+
+- **Gebouwd:** krullen, vlechten, paardenstaart, lang haar, zijscheiding; lachende, vierkante en verschillende ogen;
+  flap-, blad- en vleermuisoren; bloemenkrans, koptelefoon, tovenaarshoed, cowboyhoed en ruimtehelm.
+- **Afwijkingen:** geen. Bestaande ids, outfits, lagen en opslag bleven ongewijzigd; er is geen migratie.
+- **Bewijs:** 24 gerichte tests; volledige suite 1.438 geslaagd, 1 overgeslagen; `git diff --check`; terminaltest op
+  80×24.
 
 ## Mogelijke fasen (na akkoord)
 
-- **A:** extra kapsels, ogen, oren en hoofddeksels; bestaande ids en gedrag behouden.
+- **A (0.73.0):** extra kapsels, ogen, oren en hoofddeksels; bestaande ids en gedrag behouden. Gebouwd.
 - **B:** aparte gezicht-, hals/kleding- en handvoorwerplagen, volgorde/ankers en combinatietests; oude accessoires
   blijven bruikbaar.
 - **C:** de drie zeldzame items, met een controle of de spaartijd bij de werkelijke puntenverdeling redelijk voelt.
