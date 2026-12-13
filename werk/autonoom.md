@@ -5,9 +5,9 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** F2 · 0.67.0 (`f2-lidwoorden`, stap 4–5: het bewijs, de pull request, samenvoegen bij een groene CI; de kaart:
-  [frans/README](frans/README.md); de lijsten komen uit het script f2_kaartjes.py in de scratchpad, de JSON in
-  inhoud/frans/ is de bron); dan F3 · 0.68.0 (stap 1: analyse in frans/werkwoorden.md).
+- **Nu:** F3 · 0.68.0 (`f3-werkwoorden`, stap 4–5: het bewijs, de pull request, samenvoegen bij een groene CI; de
+  lijst komt uit het script f3_werkwoorden.py in de scratchpad, de JSON in inhoud/frans/werkwoorden.json is de bron);
+  dan F4 · 0.69.0 (stap 1: futur proche en passé composé in frans/werkwoorden.md).
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
@@ -57,8 +57,8 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 - [x] 0.64.1 herstel: #155 (een gat … in de ASCII-modus) (therif0/leeravontuur#159)
 - [x] T11 · 0.65.0 Taal: check + act (therif0/leeravontuur#160)
 - [x] F1 · 0.66.0 Frans: basis (hoofdmenu, `kern/frans/`, accentbalk, "bijna", le/la-kleuren) + Woordenschat (1)
-- [ ] ▶ F2 · 0.67.0 Frans: Woordenschat (2) (getallen, woordveld, structuren) + Lidwoorden en naamwoorden
-- [ ] F3 · 0.68.0 Frans: Werkwoorden (1) (être, avoir, -er, aller, faire; de vervoegtabel)
+- [x] F2 · 0.67.0 Frans: Woordenschat (2) (getallen, woordveld, structuren) + Lidwoorden en naamwoorden
+- [ ] ▶ F3 · 0.68.0 Frans: Werkwoorden (1) (être, avoir, -er, aller, faire; de vervoegtabel)
 - [ ] F4 · 0.69.0 Frans: Werkwoorden (2) (futur proche, passé composé)
 - [ ] F5 · 0.70.0 Frans: Voornaamwoorden
 - [ ] F6 · 0.71.0 Frans: Zinnen, vragen, ontkenning

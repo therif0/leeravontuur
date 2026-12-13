@@ -2,6 +2,24 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.68.0 — Frans: werkwoorden in de tegenwoordige tijd
+- **Nieuw domein: Werkwoorden**, met vijf onderwerpen:
+  - **Être en avoir:** *Nous ___ en cinquième.* → sommes. Eerst kiezen, dan typen. In het 6de ook **zijn of
+    hebben?**: *Ik ben elf jaar* = *J'ai onze ans*, want in het Frans héb je een leeftijd, honger of koud.
+  - **Werkwoorden op -er, stap voor stap**, zoals bij Werkwoordspelling: wie doet het? → de stam (*parl*) → de uitgang
+    (-e, -es, -ons, -ez, -ent) → typ de vorm. Bij *je* voor een klinker: *je of j'?* (*j'aime*). Met Tab typ je
+    meteen. Wie *ils parlont* schrijft, hoort dat alleen *ont, sont, vont, font* op -ont eindigen; wie *il parlet*
+    schrijft, dat er in het Frans geen t komt zoals in het Nederlands.
+  - **Aller en faire**, en in het 6de door elkaar met être en avoir.
+  - **Wie doet het?** *___ jouons au foot.* → Nous. Ook *on*, namen (*Léa* = elle) en groepjes (*Léa et Emma* =
+    elles).
+  - **Vervoegen in een tabel:** de zes vormen van één werkwoord, elk vakje met ✔ of ✘.
+- **Zoals in België:** *dîner* is 's middags eten (met een opmerking over Frankrijk), *Ma grand-mère a septante ans*,
+  *Je suis en cinquième primaire* (in Frankrijk: *en CM2*).
+- De letterbalk (é è ê …) en de snelcodes (e' → é) werken ook in de stappen en in de tabel.
+- De Leerstof staat niet naast een werkwoordvraag (het rijtje verklapt het antwoord): ze komt na de tips en na het
+  antwoord.
+
 ## 0.67.0 — Frans: lidwoorden, de getallen en wat hoort er niet bij
 - **Nieuw domein: Lidwoorden en naamwoorden**, met vijf onderwerpen. Je kiest met één klik, zoals in een schrift:
   - **Le, la, un, une:** *___ école (de school)* → l'. Bepaald of onbepaald (*de hond* = le chien, *een hond* = un

@@ -291,6 +291,17 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - **De getallen** (`kern/frans/getallen.py`): `belgisch(n)` en `frankrijk(n)`; nakijken met `sleutel` (spatie =
   streepje). Juist met een opmerking: `Onderwerp.bij_juist(v, antwoord)` (regels onder "Goed!", in vraag_gewoon).
 - **`noot`** in de woordenlijst: een opmerking na het nakijken (België en Frankrijk: le dîner, le souper).
+- **Werkwoorden** (0.68, `kern/frans/werkwoorden.py`, lijst `inhoud/frans/werkwoorden.json`): elke vorm uitgeschreven;
+  zinnen met een vrij onderwerp (`zinnen`) of een vaste persoon en een Nederlandse zin (`vast`, voor *zijn of
+  hebben?*). `FrZin` is het model van een vraag (zoals `Zin` bij Werkwoordspelling). De module is zelf een
+  stappenmachine met dezelfde functies als `kern/taal/werkwoorden.py` (`stappen`, `nakijken_stap`, `diagnose_stap`,
+  `kort`, `uitleg`) en `FRANS = True`: `terminal/werkwoord.py` neemt `o.machine` als die er is (anders de Nederlandse)
+  en zet dan de snelcodes, de letterbalk (`terminal/accentbalk.py`) en de spatie aan. Diagnose (`diagnose_vorm`) in
+  een vaste volgorde: accent, je/j', infinitief, être/avoir, de vorm van een andere persoon, -er-fouten, onregelmatig.
+- **Invoer `frans_tabel`** (`FransTabelInvoer` in `terminal/invultabel.py`): de invultabel met tekstcellen (het model
+  is een `Invultabel` met de 6 personen als koppen), ✔/✘ per cel via `o.cel_juist`, de letterbalk onder de tabel.
+- **Leerstof bij taalvakken:** `terminal/taalvakken.py` houdt de leerstof ook dicht als `leerstof_tijdens_vraag` uit
+  staat (het rijtje van être verklapt het antwoord).
 
 ## Werkwoordspelling
 - **Werkwoordspelling** (0.26, T3):
