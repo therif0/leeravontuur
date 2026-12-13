@@ -1,12 +1,12 @@
 # Meer keuze voor de avatar
 
-**Status:** in aanbouw (Fase A gebouwd in 0.73.0; wacht op akkoord voor Fase B).
+**Status:** in aanbouw (Fasen B+C samen, 0.74.0; branch `avatar-aanpassen-fasen-b-c`).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** Fase A is gebouwd op branch `avatar-aanpassen-fase-a`; Fase B en C wachten.
-- **Wacht op de vader:** de Fase A nakijken en beslissen of Fase B start.
-- **Bewijs:** gerichte tests 24 geslaagd; `python3 -m unittest discover -s tests` 1.438 tests geslaagd (1 overgeslagen); tmux 80×24, inclusief ruimtehelm-spaarvraag.
-- **Valkuilen:** bestaande avatar-ids en opgeslagen outfits behouden; patronen blijven 16×16, ankers en uitdrukkingen blijven werken; gewone prijzen geven afgeronde kortingsvragen.
+- **Nu:** Fasen B+C samen bouwen in 0.74.0; Fase D blijft voorstel.
+- **Wacht op de vader:** niets voor B+C; na deze versie beslissen of Fase D uitgewerkt wordt.
+- **Bewijs:** gerichte avatartests en winkel-/schermtests, volledige suite, `git diff --check`, visuele terminalcontrole op 80×24.
+- **Valkuilen:** bestaande avatar-ids en outfits behouden; nieuwe lagen zijn optioneel en geven oude configuraties een standaard; geen schemawijziging; patroon blijft 16×16.
 
 ## Wat er nu is
 
@@ -72,12 +72,15 @@ alleen percentages die een geheel aantal punten opleveren; dat gedrag blijft beh
 
 ## Gekozen na "Actie"
 
-- Fase A: voer alle genoemde kapsel-, oog-, oor- en hoofddekselideeën in; geen bestaande items of ids vervangen.
-- Prijzen in Fase A: gewone uitbreidingen 120–350; bloemenkrans 333, koptelefoon 555, tovenaarshoed 777,
-  ruimtehelm 1.111 punten. Dit zijn cosmetische items; geen spelvoordeel.
-- Geen aparte mondkeuze in deze fase: de uitdrukkingen van het oefenmaatje blijven leidend.
-- Fase B (gezichtstekens, hals/kleding, handvoorwerpen) en C (spaardoelen 2.000–5.000) zijn niet in deze fase
-  gebouwd.
+- Fase A is samengevoegd in 0.73.0.
+- Fasen B+C samen in 0.74.0: gezichtstekens, hals/kleding, handvoorwerpen, een aura-laag en de zeldzame
+  sterrenbeeldschmink, aurora-aura en komeetkroon. De drie zeldzame items kosten respectievelijk 2.000, 3.000 en
+  5.000 punten; dit zijn uiterlijkheden, geen spelvoordeel.
+- Oude items blijven bestaan. Nieuwe lagen worden onafhankelijk gecombineerd, zodat bijvoorbeeld een bril,
+  sproeten en sjaal samen kunnen.
+- Geen aparte mondkeuze; de uitdrukkingen van het oefenmaatje blijven leidend.
+- Fase D staat als geparkeerd idee in `docs/todo.md`: Achievements-unlocks (Achievement Mode staat nog op papier,
+  met voortgang op basis van punten en vaardigheidspunten) en eigen avatar-/cosmetica voor scholen.
 
 ## Resultaat Fase A
 
@@ -91,11 +94,26 @@ het sparen voor 1.111 punten past en rekent juist.
 - **Bewijs:** 24 gerichte tests; volledige suite 1.438 geslaagd, 1 overgeslagen; `git diff --check`; terminaltest op
   80×24.
 
-## Mogelijke fasen (na akkoord)
+## Resultaat Fasen B+C (PR volgt)
+
+- **Gebouwd:** onafhankelijke lagen voor gezichtstekens, kleding, handvoorwerpen en aura; sterrenbeeldschmink
+  (2.000), aurora-aura (3.000) en komeetkroon (5.000) als cosmetische spaardoelen.
+- **Bewaard:** bestaande ids, avatarconfiguraties en outfits blijven geldig; een oude outfit trekt de later toegevoegde
+  lagen weer uit. Geen databankmigratie.
+- **Bewijs:** 33 gerichte avatar-/winkeltests; volledige suite 1.447 geslaagd, 1 overgeslagen; 5
+  handleidingtests; JSON en `git diff --check`; echte terminalcontrole op 80×24 van de gecombineerde avatar,
+  garderobe, versieringen en lange winkelnaam.
+- **Afwijkingen:** de winkel bundelt accessoires, gezicht, kleding en handvoorwerpen onder **Versieringen** zodat het
+  hoofdmenu onder de limiet van tien keuzes blijft. De kast toont de elf lagen compact, één per regel.
+
+## Fasen
 
 - **A (0.73.0):** extra kapsels, ogen, oren en hoofddeksels; bestaande ids en gedrag behouden. Gebouwd.
-- **B:** aparte gezicht-, hals/kleding- en handvoorwerplagen, volgorde/ankers en combinatietests; oude accessoires
-  blijven bruikbaar.
-- **C:** de drie zeldzame items, met een controle of de spaartijd bij de werkelijke puntenverdeling redelijk voelt.
+- **B+C (0.74.0, samen):** sproeten, blozende wangen, stersticker, pleister, kattenstrepen, schminkstreep en
+  sterrenbeeldschmink; sjaal, vlinderdas, hoodieboord, korte cape; boekje, bloem, kompas; aurora-aura en
+  komeetkroon. Losse lagen laten items combineren met de oude accessoires. De zeldzame reeks kost 2.000, 3.000 en
+  5.000 punten. Gebouwd; PR volgt.
+- **D (geparkeerd in `docs/todo.md`):** Achievements-unlocks op basis van punten en vaardigheidspunten zodra
+  Achievement Mode gebouwd en afgesproken is; daarnaast maatwerkavatar(s) voor scholen.
 
 Per fase: gerichte tests en visuele controle van de avatar in de kast, de winkel en als klein oefenmaatje.

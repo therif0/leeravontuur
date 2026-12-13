@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.74.0 — Je avatar zelf samenstellen
+- Je kunt nu versieringen combineren: bv. een bril met sproeten en een sjaal, en ook een boekje, bloem of kompas
+  vasthouden.
+- Nieuw: gezichtstekens, kleding rond de hals, handvoorwerpen en een aurora-aura. In de kast kies je elk onderdeel
+  apart; oude combinaties blijven werken.
+- Spaar voor sterrenbeeldschmink (2.000 punten), de aurora-aura (3.000) of de komeetkroon (5.000). Het zijn
+  uiterlijkheden; ze geven geen voordeel bij het oefenen.
+
 ## 0.73.0 — Meer keuze voor je avatar
 - Nieuwe kapsels: krullen, vlechten, paardenstaart, lang haar en zijscheiding.
 - Nieuwe ogen: lachend, vierkant en verschillend; en nieuwe flap-, blad- en vleermuisoren.

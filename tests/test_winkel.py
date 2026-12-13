@@ -24,6 +24,9 @@ class TestCatalogus(unittest.TestCase):
         self.assertEqual(W.zoek("hoed", "koptelefoon").prijs, 555)
         self.assertEqual(W.zoek("hoed", "tovenaar").prijs, 777)
         self.assertEqual(W.zoek("hoed", "ruimtehelm").prijs, 1111)
+        self.assertEqual(W.zoek("gezicht", "sterrenbeeld").prijs, 2000)
+        self.assertEqual(W.zoek("aura", "aurora").prijs, 3000)
+        self.assertEqual(W.zoek("hoed", "komeetkroon").prijs, 5000)
         self.assertTrue(all(i.prijs == 0 for i in W.catalogus("vorm") if i.sleutel == "vierkant"))
 
 
@@ -52,6 +55,13 @@ class TestChallenge(unittest.TestCase):
         ch = W.challenge(2500, W.zoek("hoed", "ruimtehelm").prijs, "5", random.Random(1))
         self.assertEqual((ch.betalen, ch.antwoord), (1111, 1389))
         self.assertNotIn("korting", ch.vraag)
+
+    def test_zeldzame_prijzen_kunnen_korting_vragen(self):
+        for prijs in (2000, 3000, 5000):
+            ch = W.challenge(10000, prijs, "6", random.Random(1))
+            self.assertEqual(ch.antwoord, 10000 - ch.betalen)
+            self.assertLess(ch.betalen, prijs)
+            self.assertIn("%", ch.vraag)
 
     def test_sparen(self):
         ch = W.spaar_vraag(50, 300)
@@ -101,6 +111,25 @@ class TestKopen(unittest.TestCase):
         self.assertEqual(self.o.punten_saldo(self.kind.id), 500 - 300 - W.VERZENDKOSTEN)
         self.assertIn(("hoed", "kroon"), W.in_kast(self.o, self.kind.id))
 
+    def test_combineerbare_lagen_bewaren_in_avatar_en_outfit(self):
+        for laag, sleutel in (("gezicht", "sproeten"), ("kleding", "sjaal"), ("hand", "bloem"),
+                              ("aura", "aurora")):
+            item = W.zoek(laag, sleutel)
+            W.koop(self.o, self.kind.id, item, item.prijs, True)
+            self.assertTrue(W.draag(self.o, self.kind.id, laag, sleutel))
+        config = A.geldig(self.o.avatar(self.kind.id))
+        self.assertEqual((config["gezicht"], config["kleding"], config["hand"], config["aura"]),
+                         ("sproeten", "sjaal", "bloem", "aurora"))
+        self.o.bewaar_outfit(self.kind.id, "Samen", config)
+        opgeslagen = self.o.outfits(self.kind.id)[0]["config"]
+        self.assertEqual(A.geldig(opgeslagen), config)
+
+    def test_oude_avatarconfig_krijgt_standaard_voor_nieuwe_lagen(self):
+        oud = {"vorm": "vierkant", "kleur": "blauw", "ogen": "gewoon", "oren": "rond",
+               "haar": None, "hoed": None, "accessoire": None}
+        config = A.geldig(oud)
+        self.assertEqual((config["gezicht"], config["kleding"], config["hand"], config["aura"]),
+                         (None, None, None, None))
 
 class TestWinkelSchermen(Basis):
     def met_punten(self, punten, **opties):
@@ -111,6 +140,33 @@ class TestWinkelSchermen(Basis):
     def naar_kleuren(self):
         # hoofdmenu → Mijn avatar → [W] winkel → 2 Kleuren → ↓ naar Groen
         return [OK, OK, hm("Mijn avatar"), "w", "2", curses.KEY_DOWN, OK]
+
+    def test_versieringen_zijn_per_soort_te_bekijken(self):
+        scherm, _ = self.speel([OK, OK, hm("Mijn avatar"), "w", "7", curses.KEY_DOWN, curses.KEY_DOWN, OK])
+        self.assertTrue(self.ergens(scherm, "Sjaal"))
+
+    def test_aura_heeft_eigen_winkelcategorie(self):
+        scherm, _ = self.speel([OK, OK, hm("Mijn avatar"), "w", "8"])
+        self.assertTrue(self.ergens(scherm, "Aurora-aura"))
+        self.assertTrue(self.ergens(scherm, "3000"))
+
+    def test_kast_toont_alle_nieuwe_lagen(self):
+        scherm, _ = self.speel([OK, OK, hm("Mijn avatar"), "k", *([curses.KEY_DOWN] * 10), ESC, ESC, ESC])
+        self.assertTrue(self.ergens(scherm, "Gezicht"))
+        self.assertTrue(self.ergens(scherm, "Kleding"))
+        self.assertTrue(self.ergens(scherm, "Aura"))
+
+    def test_oude_outfit_trekt_nieuwe_lagen_uit(self):
+        o = self.met_punten(200)
+        kind = o.kinderen()[0]
+        oud = {laag: waarde for laag, waarde in A.STANDAARD.items()
+               if laag not in ("gezicht", "kleding", "hand", "aura")}
+        o.bewaar_outfit(kind.id, "Oud", oud)
+        item = W.zoek("gezicht", "sproeten")
+        W.koop(o, kind.id, item, item.prijs, True)
+        W.draag(o, kind.id, "gezicht", "sproeten")
+        self.speel([OK, OK, hm("Mijn avatar"), "k", "c", "1", ESC, ESC, ESC], opslag=o)
+        self.assertIsNone(A.geldig(o.avatar(kind.id))["gezicht"])
 
     def test_kopen_met_juiste_som(self):
         o = self.met_punten(200)
