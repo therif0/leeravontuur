@@ -154,6 +154,25 @@ class TestNakijken(unittest.TestCase):
         fout[5] = fout[5][:-1] + "x"
         self.assertFalse(F.TABEL.nakijken(v, "; ".join(fout)))
 
+    def test_tabel_je_en_onderwerp(self):
+        """code-review: je aime is fout (j'aime), elle aime en elles aiment zijn juist; een foute elle-vorm krijgt uitleg."""
+        v = F.TABEL.maak("6", rng=random.Random(0), data={"onderwerp": "fwt/aimer"})
+        self.assertEqual(v.data["gegeven"], [])
+        for nr, tekst, juist in [(0, "je aime", False), (0, "j'aime", True), (0, "aime", True), (2, "elle aime", True),
+                                 (2, "on aime", True), (5, "elles aiment", True), (2, "ils aime", False)]:
+            self.assertEqual(F.TABEL.cel_juist(v, nr, tekst), juist, tekst)
+        self.assertEqual(F.TABEL.diagnose(v, "je aime;aimes;aime;aimons;aimez;aiment")[0], "fr_je_elisie")
+        w = F.TABEL.maak("6", rng=random.Random(0), data={"onderwerp": "fwt/parler"})
+        self.assertFalse(F.TABEL.cel_juist(w, 0, "j'parle"))
+        self.assertEqual(F.TABEL.diagnose(w, "parle;parles;elle parlet;parlons;parlez;parlent")[0], "fr_ww_nl_t")
+
+    def test_zijn_of_hebben_alleen_met_zijn_of_hebben(self):
+        """code-review: "Wij zitten in het vijfde leerjaar" past niet bij de vraag zijn of hebben?"""
+        p = F.ETRE_AVOIR.parameters("6")
+        for i in range(300):
+            v = F.ETRE_AVOIR.maak_met({**p, "vormen": ["zijn_of_hebben"]}, random.Random(i))
+            self.assertTrue(set(v.model.nl.lower().strip("?.").split()) & F.ZIJN_HEBBEN, v.model.nl)
+
     def test_herhaling_houdt_werkwoord_en_persoon(self):
         v = F.ER.maak("5", rng=random.Random(2))
         groep = F.ER.onderwerp_van_sleutel(v.sleutel)
@@ -210,6 +229,15 @@ class TestScherm(Basis):
             toetsen += [*vorm, TAB]
         scherm, a = self.speel_vast(F.TABEL, maak, [*toetsen, OK])
         self.assertTrue(self.ergens(scherm, "Vervoeg ‘être’"))
+        self.assertTrue(a and a[0]["juist"], a)
+
+    def test_tabel_met_onderwerp_typen(self):
+        """code-review: het vakje is breed genoeg voor het onderwerp + de vorm (elles parlent, nous parlons)."""
+        v = F.TABEL.maak("6", rng=random.Random(0), data={"onderwerp": "fwt/parler"})
+        toetsen = []
+        for vorm in ("je parle", "tu parles", "elle parle", "nous parlons", "vous parlez", "elles parlent"):
+            toetsen += [*vorm, TAB]
+        scherm, a = self.speel_vast(F.TABEL, lambda: v, [*toetsen, OK])
         self.assertTrue(a and a[0]["juist"], a)
 
     def test_wie_kiezen(self):

@@ -163,7 +163,8 @@ class FransTabelInvoer(InvultabelInvoer):
 
     def cel_b(self):
         juist = [j.strip() for j in str(self.v.antwoord).split(";")]
-        return max([len(c) for rij in self.m.rijen for c in rij if c] + [len(j) for j in juist] + [6]) + 4
+        # + 6: het onderwerp mag erbij (elles parlent)
+        return max([len(c) for rij in self.m.rijen for c in rij if c] + [len(j) for j in juist] + [6]) + 4 + 6
 
     def naast(self):
         return True

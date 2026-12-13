@@ -31,6 +31,7 @@ UITGANGEN = ("-e", "-es", "-ons", "-ez", "-ent")
 UIT_NR = (0, 1, 0, 2, 3, 4)        # persoon → de uitgang in UITGANGEN
 STIL = {0, 1, 2, 5}                # parle, parles, parlent klinken hetzelfde
 ONREGELMATIG = ("être", "avoir", "aller", "faire")
+ZIJN_HEBBEN = {"ben", "bent", "is", "zijn", "heb", "hebt", "heeft", "hebben"}   # "Wij zitten in …": niet
 LEEFTIJD_NL = (" ben ", " is ", " zijn ", " bent ")   # "Ik ben elf jaar" = J'ai onze ans (de val van het Nederlands)
 
 DENKFOUTEN = {
@@ -96,6 +97,12 @@ def stam(inf):
 def klinker(woord):
     """Begint het woord met een klinker of een stomme h (j'aime, j'habite)?"""
     return A.zonder_accent(woord[:1].lower()) in "aeiouyh"
+
+
+def zijn_of_hebben(zin):
+    """Past de zin bij "zijn of hebben?": een Nederlandse zin met zijn of hebben erin (niet: Wij zitten in …)."""
+    woorden = {w.strip(".,?!").lower() for w in zin.nl.split()}
+    return zin.inf in ("être", "avoir") and bool(woorden & ZIJN_HEBBEN)
 
 
 def met_je(vorm):
@@ -508,7 +515,7 @@ class _Werkwoorden(Onderwerp):
         if vorm == "kies":   # kiezen: geen gat met je (j'ai): de keuzes zijn alleen vormen
             zin = self.kies_zin(p, rng, data, lambda z: not z.je_mee)
         elif vorm == "zijn_of_hebben":
-            zin = self.kies_zin(p, rng, data, lambda z: bool(z.nl), vast_alleen=True)
+            zin = self.kies_zin(p, rng, data, zijn_of_hebben, vast_alleen=True)
             zin = FrZin(**{**asdict(zin), "kies_ww": True})
         else:
             zin = self.kies_zin(p, rng, data)
@@ -649,8 +656,9 @@ class Tabel(_Werkwoorden):
     def cel_juist(self, v, nr, tekst):
         """Is het nr-de lege vakje juist (ook met j' of het onderwerp ervoor)?"""
         i = self.leeg(v)[nr]
-        z = self._zin(v, i)
-        return nakijken(z, tekst) or _gelijk(_kaal(z, A.normaal(tekst)), z.vorm)
+        vorm = ww(v.data["inf"])["vormen"][i]
+        juist = [vorm] + ([met_je(vorm)] if i == 0 else [f"{w} {vorm}" for w in PERSONEN[i].split(", ")])
+        return any(_gelijk(A.normaal(tekst), j) for j in juist)
 
     def _zin(self, v, i):
         vnw = ("je", "tu", "il", "nous", "vous", "ils")[i]
@@ -664,10 +672,16 @@ class Tabel(_Werkwoorden):
         for n, t in enumerate((getal or "").split(";")):
             if n < len(self.leeg(v)) and not self.cel_juist(v, n, t):
                 i = self.leeg(v)[n]
-                d = diagnose_vorm(self._zin(v, i), t)
+                g = A.normaal(t)
+                for w in PERSONEN[i].split(", ")[1:] if i else ():   # elle parlet → parlet (il staat in _zin)
+                    g = g[len(w) + 1:] if g.startswith(w + " ") else g
+                d = diagnose_vorm(self._zin(v, i), g)
                 if d:
                     tekst = d[1].replace(" Wie doet het hier?", "")
-                    return d[0], tekst if tekst.startswith("Bij ") else f"Bij {KORT[i]}: {tekst}"
+                    if tekst.startswith("Bij "):
+                        return d[0], tekst
+                    bijna, _, rest = tekst.rpartition("Bijna! ")   # "Bijna! Bij je: let op …"
+                    return d[0], f"{bijna}{_}Bij {KORT[i]}: {rest[:1].lower()}{rest[1:]}"
                 return None
         return None
 

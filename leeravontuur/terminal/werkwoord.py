@@ -16,6 +16,7 @@ import textwrap
 from ..kern.frans import accenten as FA
 from ..kern.taal import spelling as SP
 from ..kern.taal import werkwoorden as W
+from ..kern.werkwijze import HINTS
 from .accentbalk import accentbalk
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .stappenhulp import StappenHulp
@@ -90,8 +91,7 @@ class WerkwoordInvoer(StappenHulp):
         return [(r, "bold") for r in textwrap.wrap(kop, breed)] + [(r, "dim") for r in textwrap.wrap(stap.sub, breed)]
 
     def hint_tekst(self):
-        typ = ("Typ het woord (é = e', è = e`), Enter = klaar" if self.frans and not SP.ZONDER_TEKENS else
-               "Typ het woord, Enter = klaar")
+        typ = HINTS["frans_woord"] if self.frans and not SP.ZONDER_TEKENS else HINTS["woord"]
         return {"keuze": "↑↓ of het cijfer, Enter = kies", "woord": "←→ woord, Enter = dit is de persoonsvorm"
                 }.get(self.nu.soort, typ)
 
