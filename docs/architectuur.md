@@ -305,6 +305,11 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   → tweede woord → vorm). Een fout in het eerste woord gaat via `werkwoorden.diagnose_vorm` (dezelfde meldingen als
   F3), het tweede woord eerst via het accent. `zin.boven` = regels boven de zin (Omzetten: *Zet om: …*). Bij *je* in
   de passé composé neemt het gat je mee (`je_mee`, zoals F3: *j'ai joué*), anders verklapt *j'* avoir. `_gelijk` neemt ook de spelling van 1990 aan (*diner*, *î → i*, *û → u*).
+- **Voornaamwoorden** (0.70, `kern/frans/voornaamwoorden.py`): zes onderwerpen op het kaartjesraamwerk
+  (`FransKaartjes`), elk met een eigen lijst in `inhoud/frans/` (onderwerp, beklemtoond, bezittelijk, aanwijzend,
+  vragend, lijdend), gemaakt met een script uit de woordenlijst: het lidwoord tussen haakjes komt uit de lijst. Altijd
+  kiezen; elke foute keuze heeft een denkfout. `Kaartjes.voor_niveau(k, p)` (nieuw) laat een onderwerp een kaartje per
+  niveau aanpassen: Quel krijgt vanaf het 6de ook quels en quelles als keuze (met `diagnose_extra`).
 - **Invoer `frans_tabel`** (`FransTabelInvoer` in `terminal/invultabel.py`): de invultabel met tekstcellen (het model
   is een `Invultabel` met de 6 personen als koppen), ✔/✘ per cel via `o.cel_juist`, de letterbalk onder de tabel.
 - **Leerstof bij taalvakken:** `terminal/taalvakken.py` houdt de leerstof ook dicht als `leerstof_tijdens_vraag` uit

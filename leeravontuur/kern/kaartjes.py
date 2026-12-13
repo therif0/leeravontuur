@@ -107,7 +107,11 @@ class Kaartjes(Onderwerp):
         if k is None:
             ks = self.kaartjes(p)
             k = rng.choices(ks, weights=[self.gewicht(x, p) for x in ks], k=1)[0]
-        return self.vraag(k, rng)
+        return self.vraag(self.voor_niveau(k, p), rng)
+
+    def voor_niveau(self, k, p):
+        """Het kaartje zoals het op dit niveau gevraagd wordt (de subklasse: bv. meer keuzes in een hoger leerjaar)."""
+        return k
 
     def vraag(self, k, rng):
         d = {"onderwerp": f"{self.prefix}/{k['id']}", "id": k["id"], "soort": k["soort"]}

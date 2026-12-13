@@ -2,6 +2,22 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.70.0 — Frans: voornaamwoorden
+- **Nieuw domein: Voornaamwoorden**, met zes onderwerpen. Je kiest altijd met één klik; het lidwoord staat tussen
+  haakjes, zodat je nooit moet raden of een woord mannelijk of vrouwelijk is.
+  - **Il, elle, ils, elles:** *La voiture est rouge.* → ___ est rouge. (elle). Ook een ding is il of elle, en een
+    groepje met één jongen is ils. In het 6de ook *Ma sœur et moi* → nous.
+  - **Moi, toi, lui:** *Je joue avec ___. (met hem)* → lui. In het 6de ook eux en elles.
+  - **Mon, ma, mes:** *___ trousse (zijn pennenzak; la trousse)* → sa. De grote valkuil: sa maison is zijn én haar
+    huis, want het woord beslist, niet wie het heeft. Ook *mon école* (mon voor een klinker); in het 6de notre,
+    votre, leur.
+  - **Ce, cet, cette, ces:** *___ arbre (deze boom)* → cet, en *ce hamster* (de h telt hier als medeklinker).
+  - **Quel, quelle:** *___ heure est-il?* → Quelle. In het 6de ook quels en quelles.
+  - **Le, la, les** (6de leerjaar): *Tu manges la pomme? Oui, je ___ mange.* → la. Op Moeilijk ook: waar staat het?
+    (*je la mange*, niet *je mange la*).
+- Elke foute keuze heeft een eigen uitleg die het antwoord niet verklapt, bv. *il* bij *la voiture* → "Ook een ding
+  is il of elle: kijk naar het lidwoord."
+
 ## 0.69.0 — Frans: de nabije toekomst en de passé composé
 - **Vier nieuwe onderwerpen in Werkwoorden:**
   - **De nabije toekomst:** *Demain, nous ___ au foot. (jouer)* → allons jouer. Stap voor stap: wie doet het? → de
