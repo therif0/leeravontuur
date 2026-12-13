@@ -263,6 +263,26 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   (`kern/taal/woordenschat.py`: Synoniemen en tegenstellingen, Woorden maken). Het scherm is de gewone meerkeuze of
   het tekstvak (geen eigen scherm). Elke lijst voor het kind wordt nagekeken door een reviewer-agent (werk/autonoom.md).
 
+## Frans (0.66, werk/frans/README.md)
+- **Kern:** `kern/frans/`. `accenten.py` = typen en nakijken: snelcodes (e' → é, e` → è, e^ → ê, c, → ç …),
+  `normaal` (kleine letters, ’ → ', œ → oe, geen spatie na l'), het lidwoord (`lidwoord`, `kaal`) en `gelijk(a, b,
+  accenten)`. In de ASCII-modus (`SP.ZONDER_TEKENS`) tellen de accenten niet mee.
+- **Woordenschat** (`kern/frans/woordenschat.py`): één onderwerp per thema (`frans.woordenschat.<thema>`) uit één lijst
+  (`inhoud/frans/woorden.json`, gemaakt en nagekeken als tabel, zie werk/frans/woordenschat.md). Elk woord staat in een
+  Franse en een Nederlandse zin; `fz`/`nz` = het woord zoals het in de zin staat (ook juist: *mange* = eet), `ook` =
+  andere juiste Franse vormen, `apart` = nooit samen als keuze, `fout` = een valse vriend. Vormen: `lees_kies`,
+  `lees_typ`, `schrijf_kies`, `schrijf_typ` (de leerlijn kiest ze per niveau). Foute keuzes: hetzelfde thema, dezelfde
+  soort (zn of niet), geen gedeelde betekenis; te weinig in het thema (werkwoorden) → uit de andere thema's.
+  Herhaalbak per woord (`fr/<id>`). Niveaus: Frans begint in het 5de, dus leerjaar "4" heet "begin Frans (5de
+  leerjaar)" (`Onderwerp.jaar_naam`).
+- **Invoer `frans`:** het gewone antwoordvak; na elk teken `FA.snelcode` (terminal/vraag_gewoon.py) en, buiten de
+  ASCII-modus, een rij letters met een accent onder het vak (klikzone `("teken", "é")` = hetzelfde als typen). Een zn
+  vraagt het lidwoord (de hint `frans_zn`).
+- **Kleuren:** de rollen `fr_le` (blauw), `fr_la` (rood) en `fr_l` (l' en les, paars) in `terminal/thema.py`, in elk
+  palet; de tekst toont altijd ook het lidwoord en (m)/(v), dus kleur is nooit de enige aanwijzing.
+- **De Leerstof naast een vraag:** `Onderwerp.leerstof_tijdens_vraag = False` voor een woordenlijst (ze verklapt het
+  antwoord); ze komt dan na de tips (F1) en na het antwoord.
+
 ## Werkwoordspelling
 - **Werkwoordspelling** (0.26, T3):
   - `inhoud/taal/werkwoorden.json`: de werkwoorden met elke vorm uitgeschreven (stam, tt = [ik, jij, hij, meervoud],
@@ -375,7 +395,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 
 ## Menu's (Vak › Domein › Onderwerp)
 - Alle oefenmenu's komen uit één leerplan: `terminal/curriculum/` (`Vak` › `Domein` › `Onderwerp`, volgorde =
-  volgorde in het menu; `wiskunde.py`, `taal.py`, later `frans.py`). Een `Onderwerp` heeft `modi` (reeks, vrij,
+  volgorde in het menu; `wiskunde.py`, `taal.py`, `frans.py`). Een `Onderwerp` heeft `modi` (reeks, vrij,
   60s, 20sommen, tabel: starters uit `curriculum/modi.py`), een `spiek` (`Spiekbrief`, of `None`) en `opslag`: de
   vaardigheid-ids waaronder de antwoorden bewaard worden. **Bewaarde ids nooit hernoemen** (een test bewaakt
   de lijst); de zeven maten delen `wiskunde.eenheden.omzetten` (`GROEPEN`: "Maten" in het rapport).
@@ -388,10 +408,10 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   ook als kleine letter; een letter die niet geldt, doet niets. De voetregel toont alleen de toetsen van het
   gemarkeerde onderwerp en is klikbaar. Na een oefening of spiekbrief sta je terug op hetzelfde onderwerp.
 - Hoogstens **10 items per menu** (cijfertoetsen 1–9 en 0; test). Het hoofdmenu (0.23, de vader) staat in groepen
-  met kopjes (`Scherm.menu(koppen=, grijs=)`): ▶ Verder, Herhalen · VAKKEN (Wiskunde, Taal; grijs wat `CU.BINNENKORT`
-  is; Leerstof = de spiekbrieven, met eerst "Welk vak?" als meer vakken spiekbrieven hebben) · JIJ (Mijn avatar,
-  Winkel) · FEEDBACK (Zeg het ons) · Stoppen: 9 keuzes. Er is nog plaats voor één (Frans); vóór er meer bijkomt
-  (Examens, Avontuur) eerst met de vader een oplossing kiezen.
+  met kopjes (`Scherm.menu(koppen=, grijs=)`): ▶ Verder, Herhalen · VAKKEN (Wiskunde, Taal, Frans (0.66); grijs wat
+  `CU.BINNENKORT` is; Leerstof = de spiekbrieven, met eerst "Welk vak?" als meer vakken spiekbrieven hebben) · JIJ
+  (Mijn avatar, Winkel) · FEEDBACK (Zeg het ons) · Stoppen (toets 0): 10 keuzes, het menu is vol. Vóór er meer
+  bijkomt (Examens, Avontuur) eerst met de vader een oplossing kiezen.
   Verder: een reeks die tot het resultaat komt, is "af" (`App.oefening_af`); dan stelt Verder eerst herhalen voor.
   Herhalen is een menu (0.24): Mijn herhaalvragen (`App.herhaalvragen`) en Gemengd oefenen (`schermen/gemengd.py`).
 - Spiekbrieven met dezelfde titel binnen een domein worden één keer getoond, dus dezelfde titel = dezelfde

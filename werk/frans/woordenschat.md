@@ -1,6 +1,7 @@
 # Frans: woordenschat (de woordenlijst Frans)
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** deel 1 gebouwd in 0.66.0 (F1, Claude autonoom, 13/12/2026; de vader kijkt na). Woordveld, structuren
+en getallen volgen in F2.
 **Vak › domein:** Frans (nieuw vak) · **Leerjaren:** L5–L6 · **Op.stap:** Frans › Taalgebruik en taalsysteem › Kennis
 en toepassing van woorden en lexicale structuren; Bijlage 1 – Woordenlijst (23/2/2026) · **Minimumdoelen:** 6-10.6.1–
 10.6.3 (minimumdoelen Frans, verplicht vanaf 1/9/2027) · **Bron in de repo (niet in git):** `Frans_Bijlage_1-woordenlijst.pdf`
@@ -52,8 +53,27 @@ de leerstof.
 | `fr_lidwoord_vergeten` | *maison* zonder *la* | "Leer het woord met zijn lidwoord: la maison." |
 | `fr_valse_vriend` | *la tante* = de taart | "Une tante is een tante. Een taart is une tarte." |
 
-## Gekozen
-- (nog niets)
+## Gekozen (Claude, autonoom, 13/12/2026; de vader kijkt na)
+- **Frans als derde vak** in het hoofdmenu (de vader, 12/12): Wiskunde · Taal · Frans, met 8 domeinen; wat nog niet
+  gebouwd is, zegt "komt binnenkort". Stoppen kreeg toets 0.
+- **De lijst:** `inhoud/frans/woorden.json`, 377 woorden in 8 thema's uit de woordvelden (familie, thuis en dieren,
+  tijd, school, lichaam en kleren, eten, vrije tijd en verkeer, weer en natuur), elk met lidwoord, geslacht,
+  vertalingen, een Franse en een Nederlandse zin en het leerjaar (4 = begin 5de, 5, 6). Een reviewer-agent keek de
+  lijst na; de vergelijking met Bijlage 1 wacht op de vader (issue).
+- **Vier vormen per woord, altijd in een zin:** lezen (de Franse zin, "Wat betekent ‘chien’?") en schrijven (de
+  Nederlandse zin, "Hoe zeg je ‘de hond’ in het Frans?"), elk kiezen of typen. Makkelijk = vooral lezen en kiezen,
+  Normaal = alle vier, Moeilijk = meer typen.
+- **Juist is ook:** de vorm uit de zin (*mange* = eet, *les oreilles*), een vrouwelijke vorm (*verte*), Belgisch Frans
+  (*le bic*, *le prof*, *la toilette*), *oe* voor *œ*, *le lundi* voor *lundi*.
+- **Accenten:** snelcodes (e' → é, e` → è, e^ → ê, c, → ç …) en een rij letters om op te klikken onder het vak. Een
+  vergeten accent = "Bijna!" + de tweede kans (`fr_accent`). In de ASCII-modus tellen accenten niet.
+- **Het lidwoord:** een zn schrijf je met le, la, l' of les. Denkfouten: vergeten, verkeerd geslacht, le/la voor een
+  klinker, l zonder apostrof, un/une in plaats van le/la, meervoud zonder les.
+- **Kleuren:** le blauw, la rood, l' en les paars (en altijd ook het lidwoord en (m)/(v) zelf, dus ook zonder kleur
+  leesbaar); in kleurenblind en contrast eigen tinten.
+- **De Leerstof** (de woordenlijst per thema) staat niet open naast een vraag: ze verklapt het antwoord. Ze komt na de
+  tips (F1) en na het antwoord.
+- **Herhaalbak per woord** (`fr/<id>`): een fout woord komt terug, in een andere vorm.
 
 ## Open vragen
 1. **Frans als derde vak** in het hoofdmenu? Dat is een verandering aan het hoofdmenu (CLAUDE.md: Claude stopt en
@@ -67,4 +87,5 @@ de leerstof.
    letter zonder accent met een opmerking ("Bijna: *élève* heeft accenten"), en toont een rij knoppen é è ê à ç.
 
 ## Fasen
-Pas als alles gekozen is.
+- [x] F1 · 0.66.0: de lijst, lezen en schrijven per thema.
+- [ ] F2 · 0.67.0: woordveld (wat hoort er niet bij), structuren (*à vélo*), getallen.

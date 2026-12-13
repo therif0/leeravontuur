@@ -173,6 +173,9 @@ class Onderwerp:
         return {"onderwerp": self.onderwerp(v), **{k: w for k, w in v.data.items() if k in self.vast}}
 
     vast = ()  # welke data-velden een gelijkaardige vraag behoudt
+    # de Leerstof open naast een vraag die nog bezig is; False als ze het antwoord verklapt (een woordenlijst): dan
+    # komt ze pas na de tips (F1) en na het antwoord
+    leerstof_tijdens_vraag = True
 
     def spiekbrief(self):
         return []

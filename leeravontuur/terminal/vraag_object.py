@@ -170,7 +170,7 @@ class ObjectVraag:
             if not naast:
                 onder = onder_hint
         if bezig:
-            vraag_r, tip_r, spiek_r = I.verdeel(links, onder - links.y + 1, True, spiek)
+            vraag_r, tip_r, spiek_r = I.verdeel(links, onder - links.y + 1, True, spiek and o.leerstof_tijdens_vraag)
         else:
             vraag_r, tip_r, spiek_r = self.verdeel_uitleg(links, onder - links.y + 1, spiek,
                                                           [(kop, rol), ("", "")] + list(uitleg))

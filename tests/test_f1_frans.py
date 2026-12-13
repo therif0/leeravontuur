@@ -324,6 +324,24 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "Wat betekent ‘chien’?"))
         self.assertTrue(a and a[0]["juist"], a)
 
+    def test_woordenlijst_pas_na_de_tips(self):
+        """De Leerstof (de woordenlijst) verklapt het antwoord: niet open naast de vraag, wel na de tips (F1)."""
+        import curses
+        scherm, _ = self.speel_woord("ecole", "schrijf_typ", [])
+        vraagbeelden = [b for b in scherm.beelden if "Ik ga met de fiets naar school" in b]
+        self.assertTrue(vraagbeelden)
+        self.assertFalse(any("WOORDEN: OP SCHOOL" in b for b in vraagbeelden))
+        scherm, _ = self.speel_woord("ecole", "schrijf_kies", [])   # ook bij kiezen (het object Meerkeuze)
+        vraagbeelden = [b for b in scherm.beelden if "Ik ga met de fiets naar school" in b]
+        self.assertTrue(vraagbeelden)
+        self.assertFalse(any("WOORDEN: OP SCHOOL" in b for b in vraagbeelden))
+        scherm, _ = self.speel_woord("ecole", "schrijf_kies", [curses.KEY_F1] * 3)
+        self.assertTrue(self.ergens(scherm, "WOORDEN: OP SCHOOL"))
+        scherm, _ = self.speel_woord("ecole", "schrijf_typ", [curses.KEY_F1] * 3)
+        self.assertTrue(self.ergens(scherm, W.TIPS["schrijf"][0]))
+        self.assertTrue(self.ergens(scherm, "WOORDEN: OP SCHOOL"))
+        self.assertTrue(self.ergens(scherm, "l'école (v)"))
+
     def test_ascii_zonder_accentenrij(self):
         with mock.patch.object(SP, "ZONDER_TEKENS", True):
             scherm, a = self.speel_woord("ecole", "schrijf_typ", [*"l'ecole", OK], voorrang={"ascii": True})

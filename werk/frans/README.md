@@ -1,0 +1,29 @@
+# Frans: de kaart (F1–F9, L5–L6)
+
+**Status:** in aanbouw (Claude autonoom sinds 13/12/2026, plan: [werk/autonoom.md](../autonoom.md)). De vader kijkt
+later na: per versie de keuzes en de lijsttabellen in de pull request, de voortgang in therif0/leeravontuur#141.
+
+Frans is het derde vak (Wiskunde · Taal · Frans), voor L5–L6 (A1, Drempelniveau). Bron: de 7 werkbestanden hieronder
+(uit Op.stap en de minimumdoelen; de bronbestanden van KOV staan niet in git).
+
+## Domeinen en versies
+| Domein (menu) | Werkbestand | Versie | Wat |
+|---|---|---|---|
+| Woordenschat | [woordenschat](woordenschat.md) | F1 · 0.66.0 ✔ | 8 thema's, 377 woorden, lezen en schrijven in een zin, accenten, lidwoord |
+| | | F2 · 0.67.0 | getallen (septante, nonante), woordveld, structuren (*à vélo*) |
+| Lidwoorden en naamwoorden | [lidwoorden-naamwoorden](lidwoorden-naamwoorden.md) | F2 · 0.67.0 | le/la/un/une/les/des, vrouwelijk en meervoud |
+| Werkwoorden | [werkwoorden](werkwoorden.md) | F3 · 0.68.0, F4 · 0.69.0 | être, avoir, -er, aller, faire; futur proche, passé composé |
+| Voornaamwoorden | [voornaamwoorden](voornaamwoorden.md) | F5 · 0.70.0 | je/tu …, moi/toi, mon/ma/mes, ce/cette, quel |
+| Zinnen en vragen | [zinnen-vragen-ontkenning](zinnen-vragen-ontkenning.md) | F6 · 0.71.0 | zin bouwen, vragen, ne … pas |
+| Lezen en vertalen | [lezen-vertalen-schrijven](lezen-vertalen-schrijven.md) | F7 · 0.72.0 | korte teksten, vertalen |
+| Cultuur, Van buiten leren | [cultuur](cultuur.md) | F8 · 0.73.0 | weetjes, een tekstje stap voor stap; Gemengd Frans |
+| (alles) | | F9 · 0.74.0 | Frans: check + act |
+
+## Wat overal geldt (F1)
+- Typen: `kern/frans/accenten.py` (snelcodes, de rij letters met een accent, nakijken zonder hoofdletters; in ASCII
+  tellen accenten niet). Een vergeten accent of lidwoord = "Bijna!" + de tweede kans.
+- Een zelfstandig naamwoord altijd met zijn lidwoord, in de kleur van het lidwoord (le blauw, la rood, l'/les paars).
+- Elk woord in een zin; de woorden van later (werkwoorden, zinnen) komen uit dezelfde lijst `inhoud/frans/woorden.json`.
+
+## Buiten dit plan
+Luisteren, spreken en dictee (geen geluid) · vrij schrijven (niet na te kijken): geparkeerde issues.

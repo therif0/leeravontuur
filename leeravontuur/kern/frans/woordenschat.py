@@ -138,6 +138,7 @@ def accenten_tellen():
 class Woorden(Onderwerp):
     denkfouten = DENKFOUTEN
     vast = ()   # een herhaling: hetzelfde woord, in een vorm van het leerjaar (dus soms andersom)
+    leerstof_tijdens_vraag = False   # de woordenlijst verklapt het antwoord: pas na de tips (F1) en na het antwoord
 
     def __init__(self, thema):
         self.thema = thema
@@ -308,8 +309,9 @@ class Woorden(Onderwerp):
 
     def spiekbrief(self):
         uit = [(self.kop(), "accent"),
-               ("le = mannelijk · la = vrouwelijk · l' = voor een klinker", "dim"),
-               ("les = meervoud · leer een woord altijd met le of la", "dim"), ("", "")]
+               ("le = mannelijk · la = vrouwelijk", "dim"),
+               ("l' = voor een klinker of h · les = meervoud", "dim"),
+               ("Leer een woord altijd met zijn lidwoord.", "dim"), ("", "")]
         for lj, kop in ((4, "Begin"), (5, "5de leerjaar"), (6, "6de leerjaar")):
             ws = [w for w in woorden(self.thema) if w["leerjaar"] == lj]
             if not ws:

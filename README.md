@@ -186,6 +186,12 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   in Zinsontleding) en **Tekst ordenen en verbeteren** (zinnen in volgorde, begin, midden of slot, het kernidee, wat
   kan er beter; in Begrijpend lezen). Sinds 0.65 **Alfabet en woordenboek** (alfabetisch ordenen, tussen welke
   trefwoorden, welk woord zoek je op; in Woordenschat) en de toekomende tijd (ottt) in Alle tijden.
+- **Frans** (0.66, het derde vak in het hoofdmenu, voor het 5de en 6de): **Woordenschat** in 8 thema's (familie,
+  thuis en dieren, de dag en het jaar, school, lichaam en kleren, eten, vrije tijd, weer en natuur; 377 woorden).
+  Elk woord staat in een zin: lezen (*Wat betekent ‘chien’?*) en schrijven (*Hoe zeg je ‘de hond’ in het Frans?*),
+  kiezen of typen. Een zelfstandig naamwoord schrijf je met le, la, l' of les, in de kleur van het lidwoord. Accenten
+  typ je met e' (é), e` (è), c, (ç) … of klik je onder het antwoordvak; een vergeten accent of lidwoord is "Bijna!" en
+  een tweede kans. De andere domeinen (lidwoorden, werkwoorden, zinnen …) komen in de volgende versies.
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er

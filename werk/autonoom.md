@@ -5,8 +5,9 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** T11 · 0.65.0 (`t11-taal-check`, stap 5: de pull request, samenvoegen bij een groene CI; het plan:
-  [taal-check-en-act](taal/taal-check-en-act.md)); dan F1 · 0.66.0 Frans (stap 1: analyse).
+- **Nu:** F1 · 0.66.0 (`f1-frans`, stap 4–5: het bewijs, de pull request, samenvoegen bij een groene CI; de kaart:
+  [frans/README](frans/README.md)); dan F2 · 0.67.0 (stap 1: analyse in frans/lidwoorden-naamwoorden.md en
+  frans/woordenschat.md).
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
@@ -54,8 +55,8 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 - [x] T10 · 0.64.0 Nakijkbaar schrijven: Zinnen verbinden (Zinsontleding), Tekst ordenen en verbeteren
   (Begrijpend lezen) (therif0/leeravontuur#156)
 - [x] 0.64.1 herstel: #155 (een gat … in de ASCII-modus) (therif0/leeravontuur#159)
-- [ ] ▶ T11 · 0.65.0 Taal: check + act
-- [ ] F1 · 0.66.0 Frans: basis (hoofdmenu, `kern/frans/`, accentbalk, "bijna", le/la-kleuren) + Woordenschat (1)
+- [x] T11 · 0.65.0 Taal: check + act (therif0/leeravontuur#160)
+- [ ] ▶ F1 · 0.66.0 Frans: basis (hoofdmenu, `kern/frans/`, accentbalk, "bijna", le/la-kleuren) + Woordenschat (1)
 - [ ] F2 · 0.67.0 Frans: Woordenschat (2) (getallen, woordveld, structuren) + Lidwoorden en naamwoorden
 - [ ] F3 · 0.68.0 Frans: Werkwoorden (1) (être, avoir, -er, aller, faire; de vervoegtabel)
 - [ ] F4 · 0.69.0 Frans: Werkwoorden (2) (futur proche, passé composé)
@@ -95,3 +96,9 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
   L1–L2), maar het is L3 en het woordenboek is een doel van L5: dat telt als ontbrekend, niet als een andere keuze. Wat
   docs/taal.md "later" noemt (scheidbare ww, bijvoeglijk vd, tekstoefening) bleef later: #157. Een herstel uit T1:
   hulp_beide telde in "zet" maar één hulpwerkwoord goed (verkeerd nakijken = meteen).
+- F1: Frans = derde vak (Stoppen kreeg toets 0, het hoofdmenu is nu vol). 8 thema's i.p.v. ±450 woorden: 377, uit
+  de woordvelden (de vergelijking met Bijlage 1: #161). De review vond o.a. dat de vorm uit de zin (*mange*, *oreilles*)
+  fout gerekend werd en dat het gemarkeerde woord niet altijd het gevraagde was (*woensdagnamiddag*, *hoofdpijn*):
+  alles verbeterd; *de morgen* bleef weg bij *le matin* (*morgen* = demain). De tests vonden te weinig keuzes bij de
+  werkwoorden van een thema: aangevuld uit de andere thema's. De Leerstof (de woordenlijst) staat niet naast de vraag:
+  ze verklapt het antwoord (`Onderwerp.leerstof_tijdens_vraag`).

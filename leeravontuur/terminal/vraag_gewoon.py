@@ -461,7 +461,8 @@ class GewoneVraag:
         else:
             uitleg = [] if bezig or self.uitleg_naast else self.uitleg_gewoon(ind, t)
             if tip:
-                vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, True, spiek and not rustig)
+                vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, True,
+                                                    spiek and not rustig and o.leerstof_tijdens_vraag)
             elif uitleg:
                 vraag_r, tip_r, spiek_r = self.verdeel_uitleg(links, vraag_h, spiek and not rustig, uitleg)
             else:  # een examen, Rustig zonder tip, of niets uit te leggen: de vraag krijgt de vrije plaats
