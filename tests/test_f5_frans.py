@@ -73,6 +73,26 @@ class TestLijsten(unittest.TestCase):
                     self.assertEqual(lw in ("le", "un"), w["g"] == "m")
                     self.assertGreaterEqual(k["leerjaar"], w["leerjaar"])
 
+    def test_het_geslacht_staat_er_altijd(self):
+        """Code-review F5: waar de keuze van het geslacht afhangt en het lidwoord het niet toont (l', les), staat het
+        geslacht tussen haakjes."""
+        for k in V.VRAGEND.alle():
+            lw = k["lidwoord"]
+            with self.subTest(k=k["id"]):
+                self.assertFalse(lw.startswith("l'"), lw)
+                if lw.startswith("les "):
+                    self.assertTrue(lw.endswith((": mannelijk", ": vrouwelijk")), lw)
+        for k in V.ONDERWERP.alle():
+            if k["soort"] == "dingen" and k["deel"].startswith(("L'", "Les ")):
+                with self.subTest(k=k["id"]):
+                    self.assertIn(k["lidwoord"], V.ONDERWERP.tekst(k))
+
+    def test_elke_uitleg_zegt_waarom(self):
+        for o in V.ONDERWERPEN:
+            for k in o.alle():
+                with self.subTest(o=o.id, k=k["id"]):
+                    self.assertGreaterEqual(len(o.uitleg_auto(k)), 2)
+
     def test_de_regels(self):
         for k in V.BEZITTELIJK.alle():
             lw = k["lidwoord"].split()[0]

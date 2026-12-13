@@ -43,7 +43,7 @@ DENKFOUTEN = {
     "fr_lv_plaats": "le, la of les ná het werkwoord (je mange la)",
 }
 TEKST = {
-    "fr_vnw_ding": "Ook een dier of een ding is il of elle: kijk naar het lidwoord (le → il, la → elle).",
+    "fr_vnw_ding": "Ook een dier of een ding is il of elle: mannelijk (le, un) → il, vrouwelijk (la, une) → elle.",
     "fr_vnw_gemengd": "Is er één jongen (of één mannelijk woord) bij? Dan gebruik je de mannelijke vorm.",
     "fr_vnw_geslacht": "Gaat het over een jongen of een meisje (of over jongens of meisjes)?",
     "fr_vnw_getal": "Is het één, of zijn het er meer?",
@@ -95,10 +95,10 @@ class Onderwerpen(_Voornaamwoorden):
     SPIEKBRIEF = [
         ("Frans: il, elle, ils, elles", "accent"), ("", ""),
         ("IL, ELLE, ILS, ELLES", "accent"),
-        ("  il    = hij, of een mannelijk ding   le vélo → il", ""),
-        ("  elle  = zij, of een vrouwelijk ding  la table → elle", ""),
-        ("  ils   = zij (meer), mannelijk       les chiens → ils", ""),
-        ("  elles = zij (meer), alleen vrouwelijk  les filles", ""),
+        ("  il    = hij, een mannelijk ding   le vélo → il", ""),
+        ("  elle  = zij, een vrouwelijk ding  la table → elle", ""),
+        ("  ils   = zij (meer), mannelijk     les chiens → ils", ""),
+        ("  elles = zij (meer), vrouwelijk    les filles → elles", ""),
         ("", ""),
         ("  Een groep met één jongen of één mannelijk", "dim"),
         ("  woord erbij: ils (Léa et Lucas → ils).", "dim"),
@@ -109,7 +109,8 @@ class Onderwerpen(_Voornaamwoorden):
     ]
 
     def tekst(self, k):
-        return f"Welk woord past?   {k['zin']}  →  {k['gat']}"
+        haakjes = self._haakjes(k["lidwoord"]) if k.get("lidwoord") else ""   # bij l' en les: het geslacht
+        return f"Welk woord past?   {k['zin']}  →  {k['gat']}{haakjes}"
 
     def uitleg_auto(self, k):
         j, d = k["juist"].lower(), k["deel"]
@@ -121,6 +122,10 @@ class Onderwerpen(_Voornaamwoorden):
         elif k["soort"] == "dingen":
             uit.append(f"{d}: {'meervoud' if j.endswith('s') else 'één ding'}, "
                        f"{'mannelijk' if j.startswith('il') else 'vrouwelijk'}: {j}.")
+        else:   # mensen en groepen zonder et
+            uit.append(f"{d}: " + {"il": "één jongen of man", "elle": "één meisje of vrouw",
+                                   "ils": "meer dan één, met minstens één jongen of man",
+                                   "elles": "meer dan één, alleen meisjes of vrouwen"}[j] + f": {j}.")
         return uit
 
 
@@ -175,13 +180,13 @@ class Bezittelijk(_Voornaamwoorden):
     SPIEKBRIEF = [
         ("Frans: mon, ma, mes", "accent"), ("", ""),
         ("MON, MA, MES", "accent"),
-        ("           mannelijk  vrouwelijk  meervoud", "dim"),
-        ("  mijn     mon        ma          mes", ""),
-        ("  jouw     ton        ta          tes", ""),
-        ("  zijn/haar son       sa          ses", ""),
-        ("  ons      notre      notre       nos", ""),
-        ("  jullie   votre      votre       vos", ""),
-        ("  hun      leur       leur        leurs", ""),
+        ("             mannelijk  vrouwelijk  meervoud", "dim"),
+        ("  mijn       mon        ma          mes", ""),
+        ("  jouw       ton        ta          tes", ""),
+        ("  zijn/haar  son        sa          ses", ""),
+        ("  ons        notre      notre       nos", ""),
+        ("  jullie     votre      votre       vos", ""),
+        ("  hun        leur       leur        leurs", ""),
         ("", ""),
         ("  Voor een klinker of h: mon amie, ton école", ""),
         ("", ""),

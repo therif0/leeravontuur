@@ -117,6 +117,14 @@ werkwoord.
   meervoud; geen aanwijzend bij familie (*cette mère*); *ce mois* in een echte zin; *ce pays* → *ce dessin animé*;
 - Le, la, les: *ta robe*, *ton pull*, *tes lunettes*, *tes devoirs*; *aimer ton chien / ta grand-mère*.
 
+**Code-review (medium, 13/12)** en verbeterd:
+- Quel in het meervoud (*___ maisons?*) en Il/elle bij *l'* of *les* (*L'arbre*, *Les crayons*) toonden het geslacht
+  niet: nu staat het erbij (*les maisons: vrouwelijk*, *(mannelijk)*); een test bewaakt het.
+- De spiekbrieven van Mon, ma, mes (de rij zijn/haar) en Il, elle stonden scheef: nu in rechte kolommen.
+- Bij mensen en groepen zonder *et* zei de uitleg niet waarom: nu "Les filles: meer dan één, alleen meisjes of
+  vrouwen: elles."
+- De melding bij een ding: "mannelijk (le, un) → il, vrouwelijk (la, une) → elle" (ook bruikbaar bij *l'*).
+
 ## Open vragen
 1. **Samen met Lidwoorden** in één onderwerp "Woordjes bij het naamwoord"? **Gekozen:** nee, apart (een eigen
    domein met 6 onderwerpen): het onderwerp en de bezitter zijn een eigen denkstap.
