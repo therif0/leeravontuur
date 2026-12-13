@@ -88,4 +88,8 @@ de leerstof.
 
 ## Fasen
 - [x] F1 · 0.66.0: de lijst, lezen en schrijven per thema.
-- [ ] F2 · 0.67.0: woordveld (wat hoort er niet bij), structuren (*à vélo*), getallen.
+- [ ] F2 · 0.67.0 (Claude, 13/12): **De getallen tot 100** (begin 5de: 0–20; 5de: tot 69 en de tientallen; 6de: alles,
+  Belgisch: *septante, quatre-vingts, nonante*; *soixante-dix* is ook juist, met een opmerking; koppeltekens: *dix-sept*,
+  *vingt et un* of *vingt-et-un*); lezen (*quarante-sept* = ▢) en schrijven (47 = ▢), kiezen en typen. **Wat hoort er
+  niet bij?** 3 woorden uit één groepje (dieren, kleren, kleuren, dagen …) en 1 uit een ander. De structuren
+  (*à vélo, en été*) staan bij Lidwoorden en naamwoorden (zie daar). Woordenschat heeft dan 10 onderwerpen: vol.

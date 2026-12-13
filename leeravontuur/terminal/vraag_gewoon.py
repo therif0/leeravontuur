@@ -225,7 +225,8 @@ class GewoneVraag:
         t.zo, t.waarom = [], []
         if goed:
             t.kop, t.rol = kop_goed("", extra), "goed"
-            t.na = ["Je klad is helemaal juist. Netjes gewerkt!"] if klad_ok else []
+            t.na = list(o.bij_juist(v, o.lees_vraag(v, t.buf)) if t.buf else [])
+            t.na += ["Je klad is helemaal juist. Netjes gewerkt!"] if klad_ok else []
             if vrij:
                 t.zo, t.waarom = stappen, waarom
         else:
