@@ -11,7 +11,7 @@ Het eerste programma (`oefeningen.py`, ±900 regels, één bestand, curses) oefe
 - een ouderdeel achter een wachtwoord, met rapporten op datum en examens die de ouder samenstelt
 - **taal** (Nederlands) in dezelfde stijl, en **Frans** (woordenschat, vervoegen, korte zinnetjes, uit het hoofd leren)
 - dictees die **afgedrukt** worden en die de ouder voorleest (geen computerstem)
-- een **avatar** (blokje à la Geometry Dash) die hij met verdiende punten aankleedt in een **winkel**, waar elke
+- een **avatar** die hij met verdiende punten aankleedt in een **winkel**, waar elke
   aankoop een kleine rekenchallenge is; de avatar is ook zijn oefenmaatje
 - beveiliging die nu eenvoudig is, maar later kan meegroeien
 
@@ -429,7 +429,7 @@ en denkfouten, export. Nog niet: examens, eigen inhoud, het trendgrafiekje en op
 - De **ouder** kan in het ouderdeel bonuspunten geven ("goed rapport!") of de factoren aanpassen.
 - Alles staat in een **puntenlogboek** (waarom, wanneer), ook zichtbaar in het ouderrapport.
 
-### De avatar: een blokje à la Geometry Dash
+### De avatar: een blokje
 **Over het tekenen:** ik teken de avatar **niet** met losse ASCII-tekens (dat was inderdaad lelijk bij oudere AI's),
 maar als **pixel-art**:
 - Elke avatar is een raster van **16×16 pixels**. Elke terminalcel toont 2 pixels boven elkaar met het teken `▀`
