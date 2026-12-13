@@ -637,7 +637,7 @@ class Tabel(_Werkwoorden):
         juist = "; ".join(vormen[i] for i in range(6) if i not in gegeven)
         d = {"onderwerp": f"{self.prefix}/{inf}", "inf": inf, "soort": "tabel", "gegeven": sorted(gegeven)}
         return Vraag(self.id, f"{self.id}:{self.prefix}/{inf}:{sorted(gegeven)}",
-                     f"Vervoeg ‘{inf}’ ({ww(inf)['nl']}).", juist, "", d, invoer="frans_tabel", model=tabel)
+                     f"Vervoeg ‘{inf}’ = {ww(inf)['nl']}.", juist, "", d, invoer="frans_tabel", model=tabel)
 
     def leeg(self, v):
         return [i for i in range(6) if i not in v.data["gegeven"]]
@@ -666,7 +666,8 @@ class Tabel(_Werkwoorden):
                 i = self.leeg(v)[n]
                 d = diagnose_vorm(self._zin(v, i), t)
                 if d:
-                    return d[0], f"Bij {KORT[i]}: {d[1].replace(' Wie doet het hier?', '')}"
+                    tekst = d[1].replace(" Wie doet het hier?", "")
+                    return d[0], tekst if tekst.startswith("Bij ") else f"Bij {KORT[i]}: {tekst}"
                 return None
         return None
 

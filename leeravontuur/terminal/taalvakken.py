@@ -66,7 +66,8 @@ class TaalVakken:
                 return 1 + len(boven) + (1 + werk_h if werk_h else 0) + 1
         self.teken_reeks(ind, ses, nr, resultaten, vrij, goed)
         titel, niveau = self.vraag_titel(links, soort, nr, vrij, goed)
-        vraag_r, tip_r, spiek_r = I.verdeel(links, min(hoogte(), links.h), bezig, spiek)
+        open_ = spiek and (not bezig or getattr(o, "leerstof_tijdens_vraag", True))  # Frans: het rijtje verklapt het
+        vraag_r, tip_r, spiek_r = I.verdeel(links, min(hoogte(), links.h), bezig, open_)
         rand = obj.tab_tekst() if bezig else ""
         vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau, rand, TAB if rand else None)
         y = vraag_r.y + 1

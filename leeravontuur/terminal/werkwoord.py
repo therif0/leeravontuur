@@ -90,7 +90,8 @@ class WerkwoordInvoer(StappenHulp):
         return [(r, "bold") for r in textwrap.wrap(kop, breed)] + [(r, "dim") for r in textwrap.wrap(stap.sub, breed)]
 
     def hint_tekst(self):
-        typ = "Typ het woord (é = e', è = e`), Enter = klaar" if self.frans else "Typ het woord, Enter = klaar"
+        typ = ("Typ het woord (é = e', è = e`), Enter = klaar" if self.frans and not SP.ZONDER_TEKENS else
+               "Typ het woord, Enter = klaar")
         return {"keuze": "↑↓ of het cijfer, Enter = kies", "woord": "←→ woord, Enter = dit is de persoonsvorm"
                 }.get(self.nu.soort, typ)
 
@@ -184,7 +185,8 @@ class WerkwoordInvoer(StappenHulp):
         for i, w in enumerate(zin.na.split()):
             stukken.append(dict(t=w, spatie=0 if i == 0 and w[:1] in ".?!," else 1))
         if not zin.omzetten:
-            stukken.append(dict(t=f"({getattr(zin, 'haakjes', zin.inf)})", rol="dim", spatie=2))
+            haakjes = zin.inf if rol == "goed" else getattr(zin, "haakjes", zin.inf)  # nagekeken: het werkwoord
+            stukken.append(dict(t=f"({haakjes})", rol="dim", spatie=2))
         rijen = self.leg(s, y, x, breed, stukken)
         onder = getattr(zin, "onder", "")  # Frans: de Nederlandse zin (zijn of hebben?)
         if onder and rol != "goed":
@@ -379,10 +381,10 @@ class WerkwoordInvoer(StappenHulp):
 # hoe een stap heet in het vak Stappen (de schermen met vakken)
 STAP_NAAM = {"wie": "wie", "getal": "één of meer", "stam": "stam", "regel": "regel", "kofschip": "'t kofschip",
              "pv": "pv", "soort": "zwak/sterk", "vorm": "vorm", "uitgang": "uitgang", "elisie": "je of j'",
-             "ww": "être of avoir"}
+             "ww": "zijn/hebben"}
 
 # hoe een stap heet in "Juist, met een tweede kans bij: …"
 NAAM = {"wie": "wie het doet", "getal": "één of meer", "stam": "de stam", "regel": "de regel",
         "pv": "de persoonsvorm", "soort": "zwak of sterk",
         "kofschip": W.KOFSCHIP, "vorm": "de vorm", "uitgang": "de uitgang", "elisie": "je of j'",
-        "ww": "être of avoir"}
+        "ww": "zijn of hebben"}

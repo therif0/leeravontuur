@@ -156,7 +156,7 @@ class FransTabelInvoer(InvultabelInvoer):
 
     def __init__(self, v, o):
         super().__init__(v, o)
-        self.hint = HINTS["frans_tabel"]
+        self.hint = HINTS["frans_tabel"].replace(" (é = e')", "") if SP.ZONDER_TEKENS else HINTS["frans_tabel"]
 
     def kop_b(self):
         return max(len(k) for k in self.m.koppen) + 2

@@ -179,6 +179,15 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "Welke uitgang hoort bij nous?"))
         self.assertTrue(a and a[0]["juist"], a)
 
+    def test_geen_leerstof_tijdens_de_vraag(self):
+        z = zin("tu", 1, "tu", "être", "au parc.")
+        scherm, _ = self.speel_vast(F.ETRE_AVOIR, self.stel(F.ETRE_AVOIR, z), ["2"])
+        beelden = [b for b in scherm.beelden if "Stap " in b and "au parc." in b]
+        self.assertTrue(beelden)
+        for b in beelden:
+            self.assertNotIn("Leerstof", b)
+            self.assertNotIn("nous sommes", b)
+
     def test_j_met_snelcode(self):
         z = zin("je", 0, "je", "écouter", "la radio.")
         scherm, a = self.speel_vast(F.ER, self.stel(F.ER, z), [*"e'cout", OK, "1", "2", *"j'e'coute", OK])
