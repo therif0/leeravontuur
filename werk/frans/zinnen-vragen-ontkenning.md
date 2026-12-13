@@ -78,7 +78,8 @@ de passé composé en de futur proche blijven weg. Een tweede lezer (reviewer-ag
 na pas: de, de vraagwoorden en est-ce que, oui/non met een zin, de voegwoorden.
 
 ### Tweede lezer (reviewer-agent) — verwerkt
-1. *Je ne joue pas du piano* is juist Frans (bespelen = *jouer de*): het kaartje gaat weg.
+1. *Ta sœur joue du piano?*: een foute keuze met *pas du piano* is juist Frans (bespelen = *jouer de*, dat blijft na
+   pas): die keuze is vervangen door *elle ne joue pas.*
 2. De meldingen bij *pas de* en de plaats van *pas* noemen ook *plus* en *jamais* (Heel moeilijk).
 3. *père*: het Nederlands zei *papa*; *fatigué*: het Nederlands paste niet; *Quand est-ce que tu rentres?*: een
    natuurlijker volgorde; *quand j'étais petit* (imparfait) is te moeilijk en ging weg.
