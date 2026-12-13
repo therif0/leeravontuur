@@ -139,6 +139,13 @@ class TestNakijken(unittest.TestCase):
         self.assertEqual(je.zin, "Hier, je ___ en retard.")
         self.assertTrue(T.nakijken(je, "suis arrivé") and T.nakijken(je, "suis arrivée"))
 
+    def test_stap_deelwoord_accent(self):
+        """tmux: cherche bij de stap van het deelwoord is een vergeten accent ("Bijna!"), niet de regel van -er."""
+        z = tz("je", 0, "je", "chercher", "le chat.", "c")
+        stap = next(s for s in T.stappen(z) if s.naam == "tweede")
+        self.assertEqual(T.diagnose_stap(z, stap, "cherche")[0], "fr_accent")
+        self.assertEqual(T.diagnose_stap(z, stap, "chercher")[0], "fr_pc_deelwoord")
+
     def test_pc_onregelmatig(self):
         z = tz("tu", 1, "tu", "faire", "du vélo.", "c")
         self.assertTrue(T.nakijken(z, "as fait"))

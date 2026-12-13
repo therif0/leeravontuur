@@ -378,8 +378,8 @@ def diagnose_stap(zin, stap, antwoord):
         return _eerste_fout(zin, A.normaal(antwoord))
     if stap.naam == "tweede" and zin.tijd == "f":
         return "fr_futur_infinitief", TEKST["fr_futur_infinitief"]
-    if stap.naam == "tweede":
-        return _diagnose_pc(zin, [zin.eerste, A.normaal(antwoord)])
+    if stap.naam == "tweede":   # via de hele vorm: eerst het accent (cherche = cherché zonder accent: "Bijna!")
+        return diagnose_vorm(zin, f"{zin.eerste} {A.normaal(antwoord)}")
     if stap.naam == "hulp":
         return "fr_pc_avoir_etre", TEKST["fr_pc_avoir_etre"]
     return None
