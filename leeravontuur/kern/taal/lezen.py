@@ -51,7 +51,7 @@ DENKFOUT_TEKST = {
     "bl_leesaanpak": "Kijk eerst naar de titel en de tussentitels: daar zie je waar elk stuk over gaat.",
     "ts_onderwerp_doel": "Dat is waarover het gaat. Maar wat wil de schrijver? Iets leren, laten doen, overtuigen?",
     "ts_kenmerk": "Kijk hoe de tekst eruitziet: een lijstje, stappen, een aanspreking, rijm, tussentitels of een tabel?",
-    "ts_index_inhoud": "Een inhoudstafel staat vooraan en volgt de hoofdstukken. Een register staat achteraan, van a tot z.",
+    "ts_index_inhoud": "De inhoudstafel staat vooraan (de hoofdstukken), het register achteraan (van a tot z).",
     "ts_bladzijde": "Zoek eerst het juiste woord of hoofdstuk, en lees dan het getal op dezelfde regel.",
     "ts_legende": "Zoek het teken eerst in de legende: daar staat wat het betekent. Kijk dan pas op de kaart.",
 }
@@ -257,6 +257,10 @@ class TekstenLezen(Onderwerp):
     hele_tekst = True  # Oefenaar: een reeks = de vragen van één tekst (reeks_vragen)
     prefix = PREFIX  # het begin van de groep (lt/tekst/vraag): nooit hernoemen (bewaarde sleutels)
     pad = PAD
+    # de teksten voor het kind: een subklasse (Frans › Teksten lezen, F7) zet er eigen teksten in
+    DENKFOUT_TEKST, TIPS, TIP_ZONDER_BRON, KOP, SPIEKBRIEF = DENKFOUT_TEKST, TIPS, TIP_ZONDER_BRON, KOP, SPIEKBRIEF
+    WAAR_VRAAG = WAAR_VRAAG
+    ZIN_FOUT = ("bl_zelfde_woord", "bl_terugzoeken")  # Waar staat het?: een woord uit de vraag, of gewoon mis
 
     def zoek_tekst(self, id_):
         return tekst(id_, self.pad)
@@ -308,7 +312,7 @@ class TekstenLezen(Onderwerp):
         if waar:
             juist = m.bron[0]
             zin = eenheden(t)[juist][1]
-            v = Vraag(self.id, sleutel, WAAR_VRAAG.format(vraag=q["vraag"]), juist, "", d, invoer="leestekst_zin",
+            v = Vraag(self.id, sleutel, self.WAAR_VRAAG.format(vraag=q["vraag"]), juist, "", d, invoer="leestekst_zin",
                       model=m, verwacht_tekst=f"‘{zin}’")
         else:
             mk = meerkeuze([q["juist"], *q["fout"]], q["juist"], rng)
@@ -350,10 +354,10 @@ class TekstenLezen(Onderwerp):
                 return None
             zinnen = eenheden(t)
             gekozen = zinnen[getal][1] if 0 <= getal < len(zinnen) else ""
-            code = "bl_zelfde_woord" if woorden(gekozen) & woorden(q["vraag"]) else "bl_terugzoeken"
+            code = self.ZIN_FOUT[0] if woorden(gekozen) & woorden(q["vraag"]) else self.ZIN_FOUT[1]
         else:
             code = q["fout"].get(getal)
-        return (code, DENKFOUT_TEKST[code]) if code in DENKFOUT_TEKST else None
+        return (code, self.DENKFOUT_TEKST[code]) if code in self.DENKFOUT_TEKST else None
 
     def uitleg(self, v):
         t, q = self.tq(v)
@@ -394,17 +398,17 @@ class TekstenLezen(Onderwerp):
             nr = sum(not isinstance(a, dict) for a in blokken[:n])
             tweede = f"Het staat in alinea {nr}. Lees die alinea nog eens goed."
         else:
-            tweede = TIP_ZONDER_BRON.get(soort, "Lees de vraag en de tekst nog eens rustig.")
-        return [TIPS.get(soort, TIPS["letterlijk"]), tweede]
+            tweede = self.TIP_ZONDER_BRON.get(soort, "Lees de vraag en de tekst nog eens rustig.")
+        return [self.TIPS.get(soort, self.TIPS["letterlijk"]), tweede]
 
     def tip(self, v):
         return self.tips(v)[0]
 
     def spiekbrief(self):
-        return SPIEKBRIEF
+        return self.SPIEKBRIEF
 
     def kop_op_spiekbrief(self, v):
-        return KOP.get(v.data.get("soort"))
+        return self.KOP.get(v.data.get("soort"))
 
 
 TEKSTEN_LEZEN = TekstenLezen()

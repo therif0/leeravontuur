@@ -1,0 +1,264 @@
+"""Frans › Lezen en vertalen (F7, 0.72; werk/frans/lezen-vertalen-schrijven.md). Zonder curses.
+
+Vier onderwerpen:
+- Korte teksten (`fl`, inhoud/frans/teksten.json): een Franse tekst met vragen in het Nederlands, op het scherm van
+  Taal › Begrijpend lezen (TB5, kern/taal/lezen.py): een reeks = één tekst, na een letterlijke vraag "Waar staat het?";
+- Naar het Nederlands (`vn`, naar_nl.json): de juiste vertaling kiezen (Op.stap: 4–6 woorden in het 5de, 6–8 in het 6de);
+- Naar het Frans (`vf`, naar_fr.json): de juiste Franse zin kiezen; in het 6de ook zelf typen (3–5 woorden, met een
+  lijst van alle juiste vormen; een vergeten accent is "Bijna!");
+- Raad het woord (`rw`, raden.json): een doorzichtig woord (la girafe) of een woord dat je uit de zin raadt; op Heel
+  moeilijk valse vrienden (le pain is geen pijn).
+De denkfouten van Frans die al bestaan (de plaats van het bijvoeglijk naamwoord, pas de …) worden hergebruikt.
+"""
+
+from pathlib import Path
+
+from ..kaartjes import _woorden, juiste
+from ..taal.lezen import TekstenLezen
+from . import lidwoorden as L, tijden as T, voornaamwoorden as V, werkwoorden as W, zinnen as Z
+from .kaartjes import FransKaartjes
+from .woordenschat import JAAR_NAAM
+
+DENKFOUTEN = {
+    # lezen
+    "fl_woord_uit_tekst": "kiest iets dat in de tekst staat, maar de vraag niet beantwoordt",
+    "fl_eigen_kennis": "kiest iets dat niet in de tekst staat",
+    "fl_ontkenning": "ziet ne … pas (niet, geen) niet staan",
+    "fl_getal": "leest een getal verkeerd",
+    "fl_tijd": "haalt de dag, het uur of de volgorde door elkaar",
+    "fl_persoon": "haalt de personen door elkaar (wie is wie?)",
+    "fl_te_klein": "kiest een stukje in plaats van het geheel",
+    "fl_te_ver": "leest er meer in dan er staat",
+    "fl_zelfde_woord": "Waar staat het?: kiest een zin met een woord uit de vraag, zonder het antwoord",
+    "fl_terugzoeken": "Waar staat het?: kiest een andere zin",
+    # vertalen
+    "fl_woord_voor_woord": "vertaalt woord voor woord (ik heb tien jaren, il est beau)",
+    "fl_woord": "één woord verkeerd vertaald",
+    "fl_etre_avoir": "avoir (hebben) en être (zijn) verward",
+    "fl_vraagwoord": "het vraagwoord verkeerd vertaald (où = waar, quand = wanneer)",
+    "fl_voegwoord": "het voegwoord verkeerd vertaald (parce que = omdat, mais = maar)",
+    "fl_volgorde": "de juiste woorden, maar in een andere volgorde",
+    "fr_jouer_a": "jouer le foot in plaats van jouer au foot",
+    "fr_ans_weg": "bij de leeftijd ans vergeten (j'ai onze)",
+    # raden
+    "fl_klank": "kiest een woord dat er alleen een beetje op lijkt",
+    "fl_context": "kiest een woord dat niet in de zin past",
+    "fl_valse_vriend": "een valse vriend: het lijkt op een Nederlands woord, maar betekent iets anders",
+}
+TEKST = {
+    "fl_woord_uit_tekst": "Dat staat wel in de tekst, maar het antwoordt niet op de vraag. Lees de vraag nog eens.",
+    "fl_eigen_kennis": "Dat staat niet in de tekst. Zoek het antwoord in de Franse tekst zelf.",
+    "fl_ontkenning": "Kijk goed: staat er ne … pas (n' … pas)? Dan is het juist niet zo.",
+    "fl_getal": "Lees het getal nog eens goed. Twijfel je? Kijk bij de getallen in je woordenlijst.",
+    "fl_tijd": "Kijk nog eens naar de dag, het uur of het moment: lundi, le matin, d'abord, hier, demain …",
+    "fl_persoon": "Over wie gaat het? Kijk naar de naam of naar je, tu, il, elle, nous.",
+    "fl_te_klein": "Dat is maar een stukje. Kijk naar het geheel: alles samen, of de hele tekst.",
+    "fl_te_ver": "Dat staat er niet. Lees de zin nog eens: wat staat er echt?",
+    "fl_zelfde_woord": "In die zin staat wel een woord uit de vraag, maar staat het antwoord er ook in? Zoek verder.",
+    "fl_terugzoeken": "Zoek de Franse woorden die bij de vraag passen, en lees die zin nog eens goed.",
+    "fl_woord_voor_woord": "Woord voor woord werkt hier niet: in het Frans en het Nederlands zeg je dit anders.",
+    "fl_woord": "Eén woord klopt niet. Kijk elk woord nog eens na: wat betekent het?",
+    "fl_etre_avoir": "Kijk naar het werkwoord: j'ai, tu as, il a = hebben; je suis, tu es, il est = zijn.",
+    "fl_vraagwoord": "Kijk naar het vraagwoord: où = waar, quand = wanneer, qui = wie, comment = hoe.",
+    "fl_voegwoord": "Kijk naar het woordje tussen de twee delen: parce que = omdat, mais = maar, et = en.",
+    "fl_volgorde": "De woorden kloppen, de volgorde niet. Denk aan: un vélo rouge (de kleur na het woord).",
+    "fr_jouer_a": "Een sport spelen is jouer à. Denk eraan: à + le wordt au.",
+    "fr_ans_weg": "Bij je leeftijd zeg je ook het woord ans (jaar) erbij.",
+    "fl_klank": "Het lijkt er een beetje op, maar lees de hele zin: past dat woord daar?",
+    "fl_context": "Lees de hele zin nog eens. Welke betekenis past daar echt?",
+    "fl_valse_vriend": "Opgelet, een valse vriend: het lijkt op een Nederlands woord, maar betekent iets anders.",
+}
+# denkfouten die al bestaan in de andere onderwerpen van Frans (dezelfde code, dezelfde uitleg)
+GELEEND = ("fr_bn_plaats_na", "fr_lidwoord", "fr_lidwoord_l", "fr_avoir", "fr_ww_uitgang", "fr_pas_de",
+           "fr_ne_vergeten", "fr_ne_elisie", "fr_pas_plaats", "fr_bn_vrouwelijk", "fr_pc_avoir_etre",
+           "fr_pc_deelwoord", "fr_futur_infinitief", "fr_plus_jamais", "fr_que_elisie", "fr_je_elisie",
+           "fr_deel_bepaald", "fr_aimer", "fr_land_stad", "fr_bez_geslacht")
+for _code in GELEEND:
+    for _m in (Z, L, T, W, V):   # Zinnen eerst: de uitleg van pas de … gaat over zinnen
+        if _code in _m.TEKST:
+            TEKST[_code], DENKFOUTEN[_code] = _m.TEKST[_code], _m.DENKFOUTEN[_code]
+            break
+    else:   # pragma: no cover (een test bewaakt dat elke code een uitleg heeft)
+        raise KeyError(_code)
+# de uitleg van Voornaamwoorden spreekt over "het woord tussen haakjes", dat hier niet staat
+TEKST["fr_bez_geslacht"] = "Mon of ma? Kijk of het woord mannelijk (le frère) of vrouwelijk (la sœur) is."
+
+
+# ---- Korte teksten ---------------------------------------------------------------------------------------------------
+LEES_TIPS = {
+    "letterlijk": "Zoek in de tekst een Frans woord dat bij de vraag past (een dag, een naam, een plaats …).",
+    "getal": "Zoek het getal in de tekst. Lees het Franse getal rustig: septante = 70, nonante = 90.",
+    "woord": "Lees de hele zin met het woord. Lijkt het op een woord dat je kent? Wat past er?",
+    "onderwerp": "Waarover gaan bijna alle zinnen? Dat is het onderwerp.",
+    "soort_tekst": "Hoe ziet de tekst eruit: een lijstje, stappen, een aanspreking (Chère …), een groet?",
+    "waar": "Zoek het Franse woord dat bij de vraag past. Kies de zin waar het antwoord staat.",
+}
+LEES_ZONDER_BRON = {
+    "onderwerp": "Lees de titel en de eerste zin nog eens. Waarover gaat het telkens?",
+    "soort_tekst": "Een brief begint met Cher of Chère; een recept heeft stappen; een menu een lijstje.",
+}
+LEES_KOP = {s: "LEZEN IN HET FRANS" for s in ("letterlijk", "getal", "woord", "onderwerp", "waar")}
+LEES_KOP["soort_tekst"] = "SOORTEN TEKSTEN"
+LEES_SPIEKBRIEF = [
+    ("Frans: een tekst lezen", "accent"), ("", ""),
+    ("LEZEN IN HET FRANS", "accent"),
+    ("  Lees eerst de titel: waarover zal het gaan?", ""),
+    ("  Je kent niet elk woord? Geen probleem.", ""),
+    ("  Zoek de woorden die je wel kent.", ""),
+    ("  Lijkt een woord op het Nederlands of het Engels?", ""),
+    ("  la girafe, le zoo, la musique", ""),
+    ("  ne … pas = niet, geen: het is juist níet zo", ""),
+    ("", ""),
+    ("SOORTEN TEKSTEN", "accent"),
+    ("  een kaart of brief: Cher, Chère … Bisous", ""),
+    ("  een menu of lijstje: woorden onder elkaar", ""),
+    ("  een recept: il faut … en dan de stappen", ""),
+    ("  een affiche: ouvert, fermé, euros, heures", ""),
+]
+
+
+class KorteTeksten(TekstenLezen):
+    id = "frans.lezen.teksten"
+    naam = "Korte teksten"
+    omschrijving = "een Franse tekst lezen en vragen beantwoorden (in het Nederlands)"
+    hele_tekst = True
+    prefix = "fl"   # nooit hernoemen (bewaarde sleutels)
+    pad = Path(__file__).resolve().parent.parent.parent / "inhoud" / "frans" / "teksten.json"
+    denkfouten = DENKFOUTEN
+    DENKFOUT_TEKST, TIPS, TIP_ZONDER_BRON, KOP, SPIEKBRIEF = TEKST, LEES_TIPS, LEES_ZONDER_BRON, LEES_KOP, LEES_SPIEKBRIEF
+    ZIN_FOUT = ("fl_zelfde_woord", "fl_terugzoeken")
+
+    def jaar_naam(self, jaar):
+        return JAAR_NAAM.get(jaar) or super().jaar_naam(jaar)
+
+
+# ---- Vertalen en raden (kaartjes) ------------------------------------------------------------------------------------
+class _Lezen(FransKaartjes):
+    denkfouten = DENKFOUTEN
+    DENKFOUT_TEKST = TEKST
+
+
+class NaarNederlands(_Lezen):
+    id = "frans.lezen.naar_nl"
+    naam = "Naar het Nederlands"
+    omschrijving = "een Franse zin vertalen: kies wat hij betekent"
+    lijst_pad = "frans/naar_nl.json"
+    prefix = "vn"
+    _TIPS = ["Lees de hele zin eerst. Wie doet het? Wat gebeurt er? Wanneer?",
+             "Kijk naar de kleine woordjes: ne … pas (niet), j'ai (ik heb), je suis (ik ben)."]
+    TIPS = dict.fromkeys(("kort", "zin", "lang"), _TIPS)
+    KOP = dict.fromkeys(("kort", "zin", "lang"), "VERTALEN")
+    SPIEKBRIEF = [
+        ("Frans: vertalen", "accent"), ("", ""),
+        ("VERTALEN", "accent"),
+        ("  niet woord voor woord: wat betekent de hele zin?", ""),
+        ("  J'ai dix ans. = Ik ben tien jaar.", ""),
+        ("  Il fait beau. = Het is mooi weer.", ""),
+        ("  un vélo rouge = een rode fiets", ""),
+        ("", ""),
+        ("KLEINE WOORDJES", "accent"),
+        ("  ne … pas = niet, geen   ne … plus = niet meer", ""),
+        ("  ne … jamais = nooit", ""),
+        ("  hier = gisteren   demain = morgen", ""),
+        ("  où = waar   quand = wanneer   parce que = omdat", ""),
+    ]
+
+    def tekst(self, k):
+        return f"Wat betekent:   {k['zin']}"
+
+    def uitleg_auto(self, k):
+        return [f"{k['zin']}  =  {k['juist']}"]
+
+
+class NaarFrans(_Lezen):
+    id = "frans.lezen.naar_fr"
+    naam = "Naar het Frans"
+    omschrijving = "een Nederlandse zin in het Frans: kiezen, in het 6de ook typen"
+    lijst_pad = "frans/naar_fr.json"
+    prefix = "vf"
+    _TIPS = ["Vertaal niet woord voor woord. Wie doet het? Welk werkwoord? Dan de rest.",
+             "Denk aan: un vélo rouge (de kleur na het woord), j'ai dix ans, je n'ai pas de …"]
+    TIPS = dict.fromkeys(("kies", "typ", "typ_lang"), _TIPS)
+    KOP = dict.fromkeys(("kies", "typ", "typ_lang"), "IN HET FRANS")
+    SPIEKBRIEF = [
+        ("Frans: een zin in het Frans", "accent"), ("", ""),
+        ("IN HET FRANS", "accent"),
+        ("  wie → werkwoord → de rest", ""),
+        ("  Ik ben tien jaar. = J'ai dix ans.", ""),
+        ("  Ik heb honger. = J'ai faim.", ""),
+        ("  Het is mooi weer. = Il fait beau.", ""),
+        ("  een rode fiets = un vélo rouge", ""),
+        ("  Ik heb geen hond. = Je n'ai pas de chien.", ""),
+        ("  Ik hou van katten. = J'aime les chats.", ""),
+        ("", ""),
+        ("TYPEN", "accent"),
+        ("  e' → é, e` → è, c, → ç (of klik op de letter)", ""),
+        ("  hoofdletter en punt op het einde tellen niet", ""),
+    ]
+
+    def tekst(self, k):
+        return (f"Typ in het Frans:   {k['nl']}" if k["soort"] in ("typ", "typ_lang")
+                else f"Hoe zeg je in het Frans:   {k['nl']}")
+
+    def diagnose(self, v, getal):
+        uit = super().diagnose(v, getal)
+        if uit is None and v.invoer == "frans" and getal:   # getypt en niet in de lijst: de volgorde?
+            code = self.diagnose_extra(self.k(v), getal)
+            return (code, self.DENKFOUT_TEKST[code]) if code else None
+        return uit
+
+    def diagnose_extra(self, k, getal):
+        """Dezelfde woorden in een andere volgorde (un rouge vélo, getypt)."""
+        w = sorted(x.lower().strip(".,!?") for x in _woorden(getal or ""))
+        for j in juiste(k):
+            if w and w == sorted(x.lower().strip(".,!?") for x in _woorden(j)):
+                return "fl_volgorde"
+        return None
+
+    def uitleg_auto(self, k):
+        uit = [f"{k['nl']}  =  {juiste(k)[0]}"]
+        if len(juiste(k)) > 1:
+            uit.append("Ook goed: " + " · ".join(juiste(k)[1:]))
+        return uit
+
+
+class Raden(_Lezen):
+    id = "frans.lezen.raden"
+    naam = "Raad het woord"
+    omschrijving = "een woord raden: het lijkt op het Nederlands, of de zin helpt; valse vrienden"
+    lijst_pad = "frans/raden.json"
+    prefix = "rw"
+    TIPS = {"doorzichtig": ["Zeg het woord zacht. Lijkt het op een Nederlands of Engels woord?",
+                            "Past dat woord ook in de zin?"],
+            "context": ["Lees de hele zin: wat gebeurt er? Welk woord past op die plaats?",
+                        "Kijk naar de woorden die je wel kent in de zin."],
+            "valse_vriend": ["Opgelet: het lijkt op een Nederlands woord, maar is het dat ook?",
+                             "Lees de hele zin: welke betekenis past daar echt?"]}
+    KOP = {"doorzichtig": "WOORDEN RADEN", "context": "WOORDEN RADEN", "valse_vriend": "VALSE VRIENDEN"}
+    SPIEKBRIEF = [
+        ("Frans: een woord raden", "accent"), ("", ""),
+        ("WOORDEN RADEN", "accent"),
+        ("  Lijkt het op Nederlands of Engels?", ""),
+        ("  la girafe, le crocodile, la musique", ""),
+        ("  Lees de zin: wat past er?", ""),
+        ("  Il y a un feu! Les pompiers arrivent.", ""),
+        ("", ""),
+        ("VALSE VRIENDEN", "accent"),
+        ("  Ze lijken op Nederlands, maar zijn het niet:", ""),
+        ("  le pain = het brood (geen pijn)", ""),
+        ("  le car = de autocar (geen kar)", ""),
+        ("  brave = dapper (niet braaf)", ""),
+    ]
+
+    def tekst(self, k):
+        return f"{k['zin']}   Wat betekent ‘{k['woord']}’?"
+
+    def uitleg_auto(self, k):
+        uit = [f"{k['woord']}  =  {k['juist']}"]
+        if k["soort"] == "valse_vriend":
+            uit.append("Een valse vriend: het lijkt op een Nederlands woord, maar betekent iets anders.")
+        return uit
+
+
+KORTE_TEKSTEN, NAAR_NL, NAAR_FR, RADEN = KorteTeksten(), NaarNederlands(), NaarFrans(), Raden()
+ONDERWERPEN = (KORTE_TEKSTEN, NAAR_NL, NAAR_FR, RADEN)
