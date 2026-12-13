@@ -16,13 +16,32 @@ dezelfde punten en winkel gebruiken. De gerichte tests voor avatar en winkel zij
 Maak van de avatar iets dat kinderen echt naar hun smaak kunnen samenstellen, maar behoud de huidige 16×16-stijl,
 de bestaande bewaarde ids en de huidige puntenregels.
 
-1. **Eerst veel meer keuzes in de bestaande lagen:** extra vormen, kleuren, ogen, oren, kapsels, hoofddeksels en
-   accessoires. Denk aan krullen, vlechten, stekels, sproeten, wangetjes, maskers, linten, helmen en feesthoeden.
-2. **Daarna aparte, combineerbare versieringen:** splits accessoires op in minstens gezicht (bril/markeringen),
-   hals/kleding (sjaal, das, kraag) en extra voorwerpen. Zo kan een kind bijvoorbeeld een bril én een sjaal dragen.
-   Voeg eventueel een achtergrond of aura toe als die ook netjes zichtbaar blijft in de kleine weergave.
-3. **Een herkenbare zeldzame reeks:** enkele opvallende sets of speciale items om lang voor te sparen; gewone
-   personalisatie blijft betaalbaar. Geen betaalde voordelen: alles is uiterlijk.
+1. **Eerst nieuwe keuzes in bestaande lagen:** extra kapsels, ogen, oren en hoofddeksels. Zo komen er meteen meer
+   looks zonder de bestaande items te vervangen.
+2. **Dan aparte, combineerbare versieringen:** gezichtstekens, hals/kleding en handvoorwerpen krijgen elk een eigen
+   plek. Een bril, sproeten en een sjaal kunnen dan tegelijk gedragen worden. Een achtergrond of aura kan later als
+   die ook netjes zichtbaar blijft in de kleine weergave.
+3. **Een herkenbare zeldzame reeks:** enkele opvallende uiterlijke items om lang voor te sparen. Geen betaalde
+   voordelen: alles blijft uiterlijk.
+
+### Concrete kandidaten (voorstel, niet vastgelegd)
+
+De patronen worden pixel-art in de bestaande 16×16-stijl; namen en prijzen hieronder zijn voorbeelden om op te
+beslissen, geen toezegging dat elk item gebouwd wordt.
+
+| Nieuwe plek | Concrete keuzes | Voorbeeldprijzen |
+|---|---|---:|
+| Kapsel | Krullen, vlechten, paardenstaart, lang haar, zijscheiding | 200–350 |
+| Ogen | Lachende spleetoogjes, vierkante pixelogen, twee verschillende ogen | 120–250 |
+| Gezichtstekens (nieuw) | Sproeten, blozende wangen, stersticker, pleister, kattenstrepen, schminkstreep | 77–250 |
+| Hoofddeksel | Bloemenkrans, koptelefoon, tovenaarshoed, cowboyhoed, ruimtehelm | 333–1.111 |
+| Hals/kleding (nieuw) | Sjaal, vlinderdas, hoodieboord, korte cape | 150–900 |
+| Handvoorwerp (nieuw) | Boekje, bloem, kompas | 77–444 |
+| Zeldzame reeks | Sterrenbeeldschmink, aurora-aura, komeetkroon | 2.000 / 3.000 / 5.000 |
+
+De drie nieuwe plekken laten combinaties toe zonder dat de huidige bril, rekenbril, stropdas of andere bewaarde
+items verdwijnen. Een aparte mondkeuze kan later worden bekeken: de mond moet nog altijd kunnen veranderen wanneer
+het oefenmaatje reageert (blij, oeps, denken).
 
 De tweede stap vraagt nieuwe lagen en ankers in de renderer; alleen JSON toevoegen volstaat daar niet. De pixelruimte
 is klein, dus elke combinatie moet nagekeken worden op overlap en leesbaarheid. De huidige test bewaakt rastergrootte
@@ -37,7 +56,7 @@ een echte spaaropdracht zijn.
 | Soort | Voorstel | Richtwaarde |
 |---|---:|---|
 | Gewoon | 30–150 | meteen bereikbaar |
-| Bijzonder | 200–500 | enkele oefenreeksen |
+| Bijzonder | 150–500 | enkele oefenreeksen |
 | Zeldzaam | 700–1.500 | merkbaar sparen |
 | Legendarisch | 2.000–5.000 | lange spaardoel-items, alleen een paar |
 
@@ -47,17 +66,19 @@ alleen percentages die een geheel aantal punten opleveren; dat gedrag blijft beh
 
 ## Open keuzes van de vader
 
-1. Is het doel vooral **veel extra keuzes in de huidige lagen**, of mogen we ook aparte combineerbare lagen bouwen?
-   **Aanbeveling:** beide, na elkaar; eerst veel keuze, dan de nieuwe lagen.
-2. Welke nieuwe soorten passen bij het kind, en welke liever niet? **Aanbeveling:** eerst haar/kop, gezicht,
-   hals/kleding en enkele grappige voorwerpen; geen achtergrond tot het pixelbeeld getest is.
-3. Hoe ver mag de spaartop gaan? **Aanbeveling:** een paar items tot 5.000; hou gewone items onder 500.
-4. Onregelmatige prijzen? **Aanbeveling:** ja, maar slechts voor enkele grap-/verrassingsitems.
+1. Welke concrete kandidaten mogen blijven, en welke moeten weg of vervangen worden?
+   **Aanbeveling:** start met alle rijen hierboven; de vader kiest de definitieve namen en voorbeelden.
+2. Mondkeuze in deze uitbreiding? **Aanbeveling:** nog niet; eerst oog/haar/gezichtstekens, zodat reacties van het
+   maatje hetzelfde blijven.
+3. Hoe ver mag de spaartop gaan? **Aanbeveling:** drie items tot 5.000; hou gewone items onder 500.
+4. Onregelmatige prijzen? **Aanbeveling:** ja: 77 voor een bloem of sproeten, 333 voor de bloemenkrans,
+   777 voor de tovenaarshoed en 1.111 voor de ruimtehelm.
 
 ## Mogelijke fasen (na akkoord)
 
-- **A:** veel nieuwe items in bestaande lagen, met prijzen; bestaande ids en gedrag behouden.
-- **B:** aparte accessoirelagen, volgorde/ankers en tests voor combinaties; oude accessoires blijven bruikbaar.
-- **C:** enkele zeldzame spaardoel-items en prijsafstemming op basis van de werkelijke puntenverdeling.
+- **A:** extra kapsels, ogen, oren en hoofddeksels; bestaande ids en gedrag behouden.
+- **B:** aparte gezicht-, hals/kleding- en handvoorwerplagen, volgorde/ankers en combinatietests; oude accessoires
+  blijven bruikbaar.
+- **C:** de drie zeldzame items, met een controle of de spaartijd bij de werkelijke puntenverdeling redelijk voelt.
 
 Per fase: gerichte tests en visuele controle van de avatar in de kast, de winkel en als klein oefenmaatje.
