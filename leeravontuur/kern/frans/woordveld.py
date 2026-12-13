@@ -6,7 +6,6 @@ inhoud/frans/woordveld.json (gemaakt uit de woordenlijst en nagekeken).
 """
 
 from .kaartjes import FransKaartjes
-from .lidwoorden import DENKFOUTEN, TEKST
 
 
 class Woordveld(FransKaartjes):
@@ -15,8 +14,8 @@ class Woordveld(FransKaartjes):
     omschrijving = "vier woorden: welk woord hoort niet bij de andere drie?"
     lijst_pad = "frans/woordveld.json"
     prefix = "wv"
-    denkfouten = DENKFOUTEN
-    DENKFOUT_TEKST = TEKST
+    denkfouten = {}        # een foute keuze is hier geen denkfout: de uitleg zegt bij welke groep het woord hoort
+    DENKFOUT_TEKST = {}
     leerstof_tijdens_vraag = False
     TIPS = {"woordveld": ["Wat betekenen de woorden? Zeg ze in het Nederlands.",
                           "Welke drie woorden horen samen (dieren, kleren …)? Het vierde hoort er niet bij."]}

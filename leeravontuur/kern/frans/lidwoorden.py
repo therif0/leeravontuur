@@ -13,6 +13,7 @@ Altijd kiezen met één klik (behalve typen bij Petit, petite); elke foute keuze
 
 from ..kaartjes import juiste
 from .kaartjes import FransKaartjes, invullen, met_lidwoord
+from .woordenschat import DENKFOUTEN as DENKFOUTEN_WOORDEN
 
 DENKFOUTEN = {
     "fr_lidwoord": "het verkeerde lidwoord (le en la verward: mannelijk of vrouwelijk)",
@@ -50,6 +51,7 @@ DENKFOUTEN = {
     "fr_uur": "il fait bij het uur (il fait huit heures)",
     "fr_land_stad": "à en en verward bij een land en een stad (à Belgique)",
 }
+DENKFOUTEN.update({c: DENKFOUTEN_WOORDEN[c] for c in DENKFOUTEN if c in DENKFOUTEN_WOORDEN})   # één omschrijving
 TEKST = {
     "fr_lidwoord": "Bijna! Is het woord mannelijk of vrouwelijk? Dat bepaalt het lidwoord.",
     "fr_lidwoord_l": "Bijna! Kijk naar de eerste letter: begint het woord met een klinker of een h?",

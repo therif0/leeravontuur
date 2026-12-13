@@ -229,6 +229,18 @@ class TestGetallen(unittest.TestCase):
         self.assertEqual(G.GETALLEN.diagnose(v, G.GETALLEN.lees_vraag(v, "74"))[0], "fr_getal_omgedraaid")
         self.assertTrue(G.GETALLEN.nakijken(v, G.GETALLEN.lees_vraag(v, "47")))
 
+    def test_code_review(self):
+        """Een getal buiten 0–100 typen crasht niet; soixante-onze = et vergeten; een half streepje krijgt de opmerking."""
+        v = self.v(47, "lees_typ")
+        for typ in ("470", "99999999", "-5"):
+            self.assertIsNone(G.GETALLEN.diagnose(v, G.GETALLEN.lees_vraag(v, typ)), typ)
+        self.assertEqual(self.check(71, "soixante-onze")[1][0], "fr_getal_et")
+        goed, _, opm = self.check(82, "quatre-vingt deux")
+        self.assertTrue(goed)
+        self.assertIn("quatre-vingt-deux", opm[0])
+        self.assertEqual(WV.WOORDVELD.denkfouten, {})
+        self.assertEqual(L.DENKFOUTEN["fr_onbepaald"], W.DENKFOUTEN["fr_onbepaald"])
+
     def test_kiezen_heeft_drie_foute_keuzes(self):
         for jaar in ("4", "5", "6"):
             p = G.GETALLEN.parameters(jaar)

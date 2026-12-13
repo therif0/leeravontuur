@@ -197,8 +197,8 @@ class Getallen(Onderwerp):
         uit = []
         if frankrijk(n) and sleutel(getal) in {sleutel(frankrijk(n)), sleutel(frankrijk(n).replace(" ", "-"))}:
             uit.append(f"Zo zeggen ze het in Frankrijk. In België zeg je {belgisch(n)}.")
-        elif "-" in belgisch(n) and "-" not in A.normaal(getal):
-            uit.append(f"Schrijf het met een streepje: {belgisch(n)}.")
+        elif A.normaal(getal) not in (belgisch(n), belgisch(n).replace(" ", "-")):
+            uit.append(f"Let op de streepjes: {belgisch(n)}.")
         return uit
 
     def diagnose(self, v, getal):
@@ -211,6 +211,8 @@ class Getallen(Onderwerp):
                 return "fr_accent", TEKST["fr_accent"]
             if n in (21, 31, 41, 51, 61, 71) and k == sleutel(belgisch(n)).replace("-et-un", "-un"):
                 return "fr_getal_et", TEKST["fr_getal_et"]
+            if frankrijk(n) and "-et-" in sleutel(frankrijk(n)) and k == sleutel(frankrijk(n)).replace("-et-", "-"):
+                return "fr_getal_et", TEKST["fr_getal_et"]
             if "-et-" in k and lees_getal(k.replace("-et-", "-")) == n:
                 return "fr_getal_et", TEKST["fr_getal_et"]
             if n == 80 and k == "quatre-vingt":
@@ -222,7 +224,7 @@ class Getallen(Onderwerp):
             m = lees_getal(getal) if v.data["soort"] == "schrijf_kies" else int(getal) if str(getal).isdigit() else None
         else:
             m = int(getal) if getal == int(getal) else None
-        if m is None:
+        if m is None or not 0 <= m <= 100:
             return None
         if m == omgedraaid(n):
             return "fr_getal_omgedraaid", TEKST["fr_getal_omgedraaid"]

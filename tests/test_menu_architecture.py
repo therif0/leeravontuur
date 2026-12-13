@@ -34,6 +34,8 @@ BEWAARD = {
     "taal.woordenschat.synoniemen", "taal.woordenschat.woorden_maken", "taal.woordenschat.uitdrukkingen",
     "taal.woordenschat.taal_en_mensen", "taal.zinsontleding.soorten", "taal.zinsontleding.bouwen", "taal.lezen.teksten", "taal.lezen.tekstsoorten", "taal.zinsontleding.verbinden", "taal.lezen.ordenen", "taal.woordenschat.woordenboek",
     "frans.woordenschat.familie", "frans.woordenschat.thuis", "frans.woordenschat.tijd", "frans.woordenschat.school", "frans.woordenschat.lichaam", "frans.woordenschat.eten", "frans.woordenschat.vrije_tijd", "frans.woordenschat.weer",
+    "frans.woordenschat.getallen", "frans.woordenschat.woordveld", "frans.lidwoorden.lidwoord", "frans.lidwoorden.deel",
+    "frans.lidwoorden.samen", "frans.lidwoorden.bijvoeglijk", "frans.lidwoorden.structuren",
     "wiskunde.eenheden.omzetten",
     "wiskunde.getallen.plaatswaarde", "wiskunde.getallen.afronden", "wiskunde.getallen.deelbaarheid",
     "wiskunde.getallen.getallenlijn",
