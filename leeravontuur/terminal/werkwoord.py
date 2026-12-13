@@ -21,7 +21,7 @@ from .accentbalk import accentbalk
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .stappenhulp import StappenHulp
 
-MAX_WOORD = 16         # zoveel letters kan je typen
+MAX_WOORD = 26         # zoveel letters kan je typen (F4: twee woorden, soms met het onderwerp)
 
 
 class WerkwoordInvoer(StappenHulp):

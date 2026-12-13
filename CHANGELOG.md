@@ -15,7 +15,8 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 - Een fout zegt welk woord niet klopt en waarom: *vais mangé* → na aller komt het hele werkwoord; *ai allé* → aller
   krijgt être; *va aller* bij *hier* → kijk naar de tijd. Een deelwoord zonder accent (*cherche*) is "Bijna!".
 - *diner* zonder î is ook juist (de spelling van 1990, zoals op school).
-- Na een *j'* staat het gat meteen tegen de apostrof: *Hier, j'___ le chat.*
+- Bij *je* in de passé composé typ je *je* of *j'* mee (*Hier, ___ le chat. (je + chercher)* → j'ai cherché): zo
+  verklapt *j'* in de zin niet dat het avoir is. Een stap vraagt *je of j'?*, zoals bij *j'aime*.
 
 ## 0.68.0 — Frans: werkwoorden in de tegenwoordige tijd
 - **Nieuw domein: Werkwoorden**, met vijf onderwerpen:

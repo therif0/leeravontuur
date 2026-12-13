@@ -141,8 +141,9 @@ F3 · 0.68.0 is de **tegenwoordige tijd**; de nabije toekomst en de passé compo
 - Passé composé: 1. *Wie doet het?* 2. *Avoir of être?* (kies; tip: *aller* en *arriver* krijgen être) 3. *De vorm
   van avoir/être* (typ) 4. *Het deelwoord* (typ: *-er → -é*) 5. typ alles.
 - Omzetten: de bronzin staat erboven (*Zet om: Je mange une pomme.*); dan dezelfde stappen.
-- Bij *je*: de zin toont *j'* als het eerste woord met een klinker begint (*Hier, j'___*), anders *je* (*Demain, je
-  ___*). Het kind typt dus nooit *je* of *j'*: geen elisiestap in F4.
+- Bij *je* in de nabije toekomst staat *je* in de zin (*Demain, je ___*: altijd *je vais*). In de passé composé neemt
+  het gat *je* mee (*Hier, ___ le chat. (je + chercher)* → *j'ai cherché*), zoals *j'aime* in F3: anders verklapt
+  *j'* of *je* in de zin al avoir of être (de code-review). Bij *j'ai* komt er een stap *je of j'?*.
 
 **Akkoord bij être** (*elle est allée*): in het 6de juist met een opmerking ("Nog mooier: met être krijgt het
 deelwoord een -e bij elle: allée."); op Moeilijk "Bijna!" en een tweede kans. Bij *je, nous, vous, on* is elke vorm
@@ -178,6 +179,12 @@ deelwoord een -e bij elle: allée."); op Moeilijk "Bijna!" en een tweede kans. B
 - **Een melding bij de verkeerde tijd:** typt het kind *va aller* bij de passé composé of *avons mangé* bij de nabije
   toekomst, dan zegt de melding welke tijd er gevraagd is (en niet "fout").
 - **Het deelwoord zonder accent** (*cherche*) is "Bijna!" (`fr_accent`), niet de -er-regel.
+- **De code-review** vond 5 echte fouten, alle opgelost: het typvak was te kort voor *allons travailler*; bij *Wat
+  komt er na aller?* stond het juiste antwoord altijd op 1 (nu vast per zin geschud); *j'* in de zin verklapte avoir
+  (nu neemt het gat je mee); het onderwerp mee typen in de stap van het eerste woord was fout zonder uitleg (nu
+  juist); Welke tijd? herhaalde de foute tijd niet (de sleutel).
+- *Avoir of être?* is meestal avoir (alleen aller en arriver krijgen être), zoals in het echte Frans: raden lukt dus
+  vaak, maar de stap leert de regel en de melding zegt waarom.
 - Een tweede lezer (reviewer-agent) keek de lijst na: de grammatica klopt; verwerkt: minder tijden bij zinnen die
   niet in elke tijd kloppen (*habiter*, *avoir un chat*, *porter des lunettes*), minder vreemde koppels (*Le prof va
   chez grand-mère*), *diner/diné*, en *chercher* niet bij *Welke tijd?*.

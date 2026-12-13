@@ -11,6 +11,7 @@
   Bij je, tu, nous, vous en on is elke vorm juist: je weet niet of het een jongen of een meisje is.
 """
 
+import random
 import sys
 from dataclasses import asdict, dataclass
 
@@ -42,7 +43,7 @@ DENKFOUTEN = {
     "fr_tijd_kijk": "een andere tijd gekozen",
 }
 for _c in ("fr_accent", "fr_ww_persoon", "fr_ww_stil", "fr_on", "fr_ww_onregelmatig", "fr_ww_wie", "fr_ent_uitspraak",
-           "fr_ww_nl_t"):
+           "fr_ww_nl_t", "fr_je_elisie", "fr_je_vergeten"):
     DENKFOUTEN[_c] = F.DENKFOUTEN[_c]
 
 TEKST = {
@@ -53,6 +54,7 @@ TEKST = {
     "fr_pc_dw_mist": "Er ontbreekt nog een woord: na avoir of être komt het deelwoord (ik heb gespeeld).",
     "fr_pc_avoir_etre": "Aller en arriver krijgen être (je suis allé). De andere werkwoorden krijgen avoir.",
     "fr_pc_deelwoord": "Na avoir of être komt het deelwoord: bij -er wordt het -é (parler → parlé).",
+    "fr_je_geen_elisie": "Alleen voor een klinker of h wordt je: j'. Hier blijft het je.",
     "fr_pc_deelwoord_onr": "Na avoir of être komt het deelwoord, niet het hele werkwoord of een vorm van nu.",
     "fr_pc_futur": "Dat is de nabije toekomst (aller + …). Na ‘Hier’ hoort de passé composé: avoir of être + het "
                    "deelwoord.",
@@ -116,7 +118,12 @@ class TijdZin:
 
     omzetten = False    # (de stappenhulp van Werkwoordspelling: dat is iets anders, de bronzin staat in `boven`)
     kies_ww = False
-    je_mee = False      # het kind typt nooit je of j': het onderwerp staat in de zin
+
+    @property
+    def je_mee(self):
+        """Neemt het gat je mee? Bij je in de passé composé (j'ai joué, je suis allé): anders verklapt j' of je in de
+        zin al avoir of être. In de nabije toekomst staat je in de zin (je vais: nooit j')."""
+        return self.persoon == 0 and self.tijd == "c"
 
     # -- de twee woorden
     @property
@@ -138,7 +145,11 @@ class TijdZin:
 
     @property
     def antwoord(self):
-        return self.vorm
+        return F.met_je(self.vorm) if self.je_mee else self.vorm
+
+    def antwoorden(self):
+        """Wat het kind mag typen: de juiste vormen, met je of j' ervoor als het gat je meeneemt."""
+        return [F.met_je(j) for j in self.juiste()] if self.je_mee else self.juiste()
 
     def juiste(self):
         uit = [f"{self.eerste} {t}" for t in self.tweedes]
@@ -160,7 +171,7 @@ class TijdZin:
     @property
     def voor(self):
         tw = TIJDWOORD[self.tijd]
-        return f"{tw} {self._o_in_zin(tw)}"
+        return tw if self.je_mee else f"{tw} {self._o_in_zin(tw)}"
 
     @property
     def na(self):
@@ -168,7 +179,7 @@ class TijdZin:
 
     @property
     def haakjes(self):
-        return self.inf
+        return f"je + {self.inf}" if self.je_mee else self.inf
 
     @property
     def boven(self):
@@ -188,7 +199,7 @@ class TijdZin:
 
     @property
     def tekst(self):
-        return f"{self.zin} ({self.inf})"
+        return f"{self.zin} ({self.haakjes})"
 
     def vol(self, vorm=None):
         vorm = self.antwoord if vorm is None else vorm
@@ -229,8 +240,10 @@ def _kaal(zin, g):
 
 
 def nakijken(zin, getypt):
-    g = _kaal(zin, A.normaal(getypt))
-    return any(_gelijk(g, j) for j in zin.juiste())
+    g = A.normaal(getypt)
+    if zin.je_mee:   # je of j' hoort erbij
+        return any(_gelijk(g, j) for j in zin.antwoorden())
+    return any(_gelijk(_kaal(zin, g), j) for j in zin.juiste())
 
 
 def nakijken_stap(stap, antwoord):
@@ -250,7 +263,16 @@ def diagnose_vorm(zin, getypt):
     if not g or nakijken(zin, g):
         return None
     kaal = _kaal(zin, g)
-    if any(A.zonder_accent(kaal) == A.zonder_accent(j) for j in zin.juiste()):
+    if zin.je_mee:
+        if any(A.zonder_accent(g) == A.zonder_accent(A.normaal(j)) for j in zin.antwoorden()):
+            return "fr_accent", F.TEKST["fr_accent"]
+        if any(A.zonder_accent(kaal) == A.zonder_accent(j) for j in zin.juiste()):   # de vorm klopt, je niet
+            if kaal == g:
+                return "fr_je_vergeten", F.TEKST["fr_je_vergeten"]
+            if klinker(zin.eerste):
+                return "fr_je_elisie", F.TEKST["fr_je_elisie"]
+            return "fr_je_elisie", TEKST["fr_je_geen_elisie"]
+    elif any(A.zonder_accent(kaal) == A.zonder_accent(j) for j in zin.juiste()):
         return "fr_accent", F.TEKST["fr_accent"]
     woorden = kaal.split()
     if zin.tijd == "f":
@@ -326,10 +348,21 @@ def _vorm_stap(zin, direct):
         if h == "être":
             tips += ("Met être past het deelwoord zich aan: elle est allée, ils sont allés.",)
         kop = "DE PASSÉ COMPOSÉ"
-    vraag = (f"Typ de twee woorden van ‘{zin.inf}’ in {TIJD_KORT[zin.tijd]}." if direct
-             else "Typ nu de twee woorden in de zin.")
-    return Stap("vorm", "typ", vraag, juist=tuple(zin.juiste()), uitleg=f"In de zin komt ‘{zin.antwoord}’.",
+    met = ", met je of j' ervoor" if zin.je_mee else ""
+    if zin.je_mee:
+        tips += ("Het gat begint met je. Voor een klinker of h wordt je: j' (j'ai joué).",)
+    vraag = (f"Typ de twee woorden van ‘{zin.inf}’ in {TIJD_KORT[zin.tijd]}{met}." if direct
+             else f"Typ nu de twee woorden in de zin{met}.")
+    return Stap("vorm", "typ", vraag, juist=tuple(zin.antwoorden()), uitleg=f"In de zin komt ‘{zin.antwoord}’.",
                 tips=tips, kop=kop)
+
+
+def _met_onderwerp(zin, w):
+    """Het eerste woord, ook met het onderwerp ervoor (je vais, j'ai, nous allons, léa va): ook juist in een stap."""
+    uit = [w, f"{zin.vnw} {w}", f"{zin.o.lower()} {w}"]
+    if zin.persoon == 0:
+        uit.append(F.met_je(w))
+    return tuple(dict.fromkeys(uit))
 
 
 def stappen(zin, stap_voor_stap=True):
@@ -337,13 +370,14 @@ def stappen(zin, stap_voor_stap=True):
         return [_vorm_stap(zin, True)]
     uit = [_wie(zin)]
     if zin.tijd == "f":
-        uit.append(Stap("eerste", "typ", f"Typ de vorm van aller bij {zin.vnw}.", juist=(zin.eerste,),
+        uit.append(Stap("eerste", "typ", f"Typ de vorm van aller bij {zin.vnw}.", juist=_met_onderwerp(zin, zin.eerste),
                         uitleg=f"aller bij {zin.vnw}: {zin.eerste}.", voor="aller:",
                         tips=("Zeg het rijtje van aller hardop.",
                               "je vais, tu vas, il va, nous allons, vous allez, ils vont."),
                         kop="DE NABIJE TOEKOMST"))
         opties = list(dict.fromkeys([zin.inf, ww(zin.inf)["vormen"][zin.persoon], deelwoord(zin.inf)]))
-        uit.append(Stap("tweede", "keuze", "Wat komt er na aller?", tuple(opties), 0,
+        random.Random(f"{zin.inf}/{zin.persoon}/{zin.rest}").shuffle(opties)   # vast per zin, niet altijd de eerste
+        uit.append(Stap("tweede", "keuze", "Wat komt er na aller?", tuple(opties), opties.index(zin.inf),
                         f"Na aller komt het hele werkwoord: {zin.inf}.",
                         ("Denk aan het Nederlands: ik ga eten, niet ik ga eet.",
                          "Het hele werkwoord eindigt op -er, -ir of -re."), kop="DE NABIJE TOEKOMST"))
@@ -354,7 +388,7 @@ def stappen(zin, stap_voor_stap=True):
                         "Aller en arriver krijgen être." if h == "être" else "De meeste werkwoorden krijgen avoir.",
                         ("De meeste werkwoorden krijgen avoir: j'ai joué.",
                          "Aller en arriver krijgen être: je suis allé, je suis arrivé."), kop="DE PASSÉ COMPOSÉ"))
-        uit.append(Stap("eerste", "typ", f"Typ de vorm van {h} bij {zin.vnw}.", juist=(zin.eerste,),
+        uit.append(Stap("eerste", "typ", f"Typ de vorm van {h} bij {zin.vnw}.", juist=_met_onderwerp(zin, zin.eerste),
                         uitleg=f"{h} bij {zin.vnw}: {zin.eerste}.", voor=f"{h}:",
                         tips=(f"Zeg het rijtje van {h} hardop.", F.rijtje(h) + "."), kop=h.upper()))
         uit.append(Stap("tweede", "typ", f"Typ het deelwoord van ‘{zin.inf}’.", juist=tuple(
@@ -364,6 +398,11 @@ def stappen(zin, stap_voor_stap=True):
                   "Eigen deelwoorden: été (être), eu (avoir), fait (faire), allé (aller).",)
             + (("Met être past het deelwoord zich aan: elle → -e, ils → -s, elles → -es.",) if h == "être" else ()),
             kop="DE PASSÉ COMPOSÉ"))
+        if zin.je_mee and klinker(zin.eerste):
+            uit.append(Stap("elisie", "keuze", f"‘{zin.eerste}’ begint met een klinker. Wat schrijf je?",
+                            (f"je {zin.eerste}", f"j'{zin.eerste}"), 1, "Voor een klinker of h wordt je: j'.",
+                            ("Begint het woord met a, e, i, o, u of h?", "Dan valt de e van je weg: j'."),
+                            kop="JE OF J'?"))
     return uit + [_vorm_stap(zin, False)]
 
 
@@ -375,11 +414,14 @@ def diagnose_stap(zin, stap, antwoord):
     if stap.naam == "wie":
         return "fr_ww_wie", F.TEKST["fr_ww_wie"]
     if stap.naam == "eerste":
-        return _eerste_fout(zin, A.normaal(antwoord))
+        return _eerste_fout(zin, _kaal(zin, A.normaal(antwoord)))
+    if stap.naam == "elisie":
+        return "fr_je_elisie", F.TEKST["fr_je_elisie"]
     if stap.naam == "tweede" and zin.tijd == "f":
         return "fr_futur_infinitief", TEKST["fr_futur_infinitief"]
     if stap.naam == "tweede":   # via de hele vorm: eerst het accent (cherche = cherché zonder accent: "Bijna!")
-        return diagnose_vorm(zin, f"{zin.eerste} {A.normaal(antwoord)}")
+        vorm = f"{zin.eerste} {A.normaal(antwoord)}"
+        return diagnose_vorm(zin, F.met_je(vorm) if zin.je_mee else vorm)
     if stap.naam == "hulp":
         return "fr_pc_avoir_etre", TEKST["fr_pc_avoir_etre"]
     return None
@@ -394,6 +436,8 @@ def kort(zin, stap):
         return zin.eerste
     if stap.naam == "tweede":
         return zin.tweede
+    if stap.naam == "elisie":
+        return F.met_je(zin.eerste)
     return ""
 
 
@@ -410,6 +454,8 @@ def uitleg(zin):
         uit.append(f"De passé composé: {h} ({zin.eerste}) + het deelwoord ({zin.tweede}).")
         if h == "être" and zin.vnw in ("elle", "ils", "elles"):
             uit.append(f"Met être past het deelwoord zich aan: {zin.vnw} {zin.eerste} {zin.tweede}.")
+        if zin.je_mee and klinker(zin.eerste):
+            uit.append(f"Voor een klinker of h wordt je: {F.met_je(zin.eerste)}.")
     if zin.noot:
         uit.append(zin.noot)
     return uit
@@ -446,7 +492,8 @@ class _Tijden(F._Werkwoorden):
     tijd = "f"
 
     def tijd_van(self, p, rng):
-        return self.tijd
+        """(de tijd van het gat, de tijd van de bronzin of "")."""
+        return self.tijd, ""
 
     def vrije_zinnen(self, inf, p, tijd, van=""):
         """De vrije zinnen van dit werkwoord die in deze tijd (en in de brontijd) kloppen, met elk onderwerp."""
@@ -509,9 +556,12 @@ class _Tijden(F._Werkwoorden):
         s = f"{self.id}:{self.groep(zin)}:{zin.tekst}"
         if vorm == "kies":
             andere = self.foute_keuzes(zin)
+            if zin.je_mee:   # elke keuze met je of j' ervoor (j'ai mangé, je suis mangé): zo verklapt j' niets
+                juist = set(zin.antwoorden())
+                andere = [a for a in dict.fromkeys(F.met_je(a) for a in andere) if a not in juist]
             rng.shuffle(andere)
-            return Vraag(self.id, s, f"Welke vorm past?   {zin.tekst}", zin.vorm, "", d, invoer="meerkeuze",
-                         **{x: y for x, y in meerkeuze([zin.vorm] + andere[:3], zin.vorm, rng).items()
+            return Vraag(self.id, s, f"Welke vorm past?   {zin.tekst}", zin.antwoord, "", d, invoer="meerkeuze",
+                         **{x: y for x, y in meerkeuze([zin.antwoord] + andere[:3], zin.antwoord, rng).items()
                             if x != "antwoord"})
         return Vraag(self.id, s, zin.tekst, zin.antwoord, "", d, invoer="werkwoord", model=zin)
 
@@ -595,19 +645,25 @@ class WelkeTijd(_Tijden):
         infs = [i for i in self.werkwoorden(p) if i not in self.NIET_IN]
         if tijd == "p" and rng.random() < 0.35:   # de valkuilen: aller + een plaats, avoir/être + iets
             val = [i for i in infs if i in ("aller", "avoir", "être")]
-            infs = val if "c" in p["tijden"] else [i for i in val if i == "aller"] or infs
+            infs = (val if "c" in p["tijden"] else [i for i in val if i == "aller"]) or infs
+        kandidaten = []
         for _ in range(50):
             inf = rng.choice(infs)
-            kandidaten = self.vrije_zinnen(inf, p, tijd if tijd != "p" else "p")
+            kandidaten = self.vrije_zinnen(inf, p, tijd)
             if kandidaten:
                 break
+        else:   # geen zin gevonden: elk werkwoord van dit niveau
+            inf, kandidaten = next(((i, k) for i in self.werkwoorden(p) if (k := self.vrije_zinnen(i, p, tijd))),
+                                   (None, []))
+            if not kandidaten:
+                raise RuntimeError(f"geen zin voor {self.id} in de tijd {tijd}")
         zin = rng.choice(kandidaten)
         zin = TijdZin(zin.o, zin.persoon, zin.vnw, inf, zin.rest, "f" if tijd == "p" else tijd)
         tekst = zin_in_tijd(zin, tijd, met_tijdwoord=False)
         juist = TIJD_NAAM[tijd]
         d = {"onderwerp": f"{self.prefix}/{tijd}", "inf": inf, "soort": "welke_tijd", "tijd": tijd,
              "zin": asdict(zin), "tekst": tekst}
-        return Vraag(self.id, f"{self.id}:{tijd}:{tekst}", f"Welke tijd?   {tekst}", juist, "", d,
+        return Vraag(self.id, f"{self.id}:{self.prefix}/{tijd}:{tekst}", f"Welke tijd?   {tekst}", juist, "", d,
                      invoer="meerkeuze",
                      **{x: y for x, y in meerkeuze([TIJD_NAAM[t] for t in p["tijden"]], juist).items()
                         if x != "antwoord"})   # vaste volgorde: nu, toekomst, verleden

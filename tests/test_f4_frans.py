@@ -116,15 +116,53 @@ class TestNakijken(unittest.TestCase):
 
     def test_pc_avoir(self):
         z = tz("je", 0, "je", "jouer", "au foot.", "c")
-        self.assertEqual(z.tekst, "Hier, j'___ au foot. (jouer)")   # j' staat er al: het kind typt ai joué
-        self.assertTrue(T.nakijken(z, "ai joué"))
+        # code-review: j' of je in de zin verklapt avoir of être, dus het gat neemt je mee (zoals j'aime in F3)
+        self.assertEqual(z.tekst, "Hier, ___ au foot. (je + jouer)")
         self.assertTrue(T.nakijken(z, "j'ai joué"))
-        self.assertEqual(self.d(z, "ai joue"), "fr_accent")
-        self.assertEqual(self.d(z, "joué"), "fr_pc_hulpww")
-        self.assertEqual(self.d(z, "ai jouer"), "fr_pc_deelwoord")
-        self.assertEqual(self.d(z, "suis joué"), "fr_pc_avoir_etre")
-        self.assertEqual(self.d(z, "ai jouée"), "fr_pc_akkoord")
-        self.assertEqual(self.d(z, "vais jouer"), "fr_tijd_kijk")
+        self.assertFalse(T.nakijken(z, "ai joué"))
+        self.assertEqual(self.d(z, "ai joué"), "fr_je_vergeten")
+        self.assertEqual(self.d(z, "je ai joué"), "fr_je_elisie")
+        self.assertEqual(self.d(z, "j'ai joue"), "fr_accent")
+        self.assertEqual(self.d(z, "j'joué"), "fr_pc_hulpww")
+        self.assertEqual(self.d(z, "j'ai jouer"), "fr_pc_deelwoord")
+        self.assertEqual(self.d(z, "je suis joué"), "fr_pc_avoir_etre")
+        self.assertEqual(self.d(z, "j'ai jouée"), "fr_pc_akkoord")
+        self.assertEqual(self.d(z, "je vais jouer"), "fr_tijd_kijk")
+        self.assertIn("elisie", [s.naam for s in T.stappen(z)])
+        etre = tz("je", 0, "je", "aller", "à Namur.", "c")
+        self.assertEqual(etre.zin, "Hier, ___ à Namur.")
+        self.assertTrue(T.nakijken(etre, "je suis allée"))
+        self.assertEqual(T.diagnose_vorm(etre, "j'suis allé")[1], T.TEKST["fr_je_geen_elisie"])
+        self.assertNotIn("elisie", [s.naam for s in T.stappen(etre)])
+
+    def test_stap_met_onderwerp(self):
+        """code-review: het onderwerp mee typen in de stap van het eerste woord is ook juist (zoals in de laatste stap)."""
+        z = tz("je", 0, "je", "jouer", "au foot.", "f")
+        stap = next(s for s in T.stappen(z) if s.naam == "eerste")
+        for g in ("vais", "je vais"):
+            self.assertTrue(T.nakijken_stap(stap, g), g)
+        self.assertEqual(T.diagnose_stap(z, stap, "je va")[0], "fr_ww_persoon")
+        n = tz("Léa et Emma", 5, "elles", "aller", "à Bruxelles.", "f")
+        stap = next(s for s in T.stappen(n) if s.naam == "eerste")
+        self.assertTrue(T.nakijken_stap(stap, "elles vont") and T.nakijken_stap(stap, "léa et emma vont"))
+
+    def test_keuze_na_aller_niet_altijd_de_eerste(self):
+        """code-review: bij 'Wat komt er na aller?' staat de infinitief niet altijd op 1 (maar vast per zin)."""
+        plaatsen = set()
+        for inf in ("jouer", "manger", "parler", "regarder", "chercher", "aimer", "aider", "habiter", "travailler"):
+            for persoon, vnw in enumerate(("je", "tu", "il", "nous", "vous", "ils")):
+                z = tz(vnw, persoon, vnw, inf, "le chat.", "f")
+                stap = next(s for s in T.stappen(z) if s.naam == "tweede")
+                self.assertEqual(stap.opties[stap.juist], inf)
+                self.assertEqual(stap, next(s for s in T.stappen(z) if s.naam == "tweede"))   # vast
+                plaatsen.add(stap.juist)
+        self.assertEqual(plaatsen, {0, 1, 2})
+
+    def test_welke_tijd_herhaalt_de_tijd(self):
+        """code-review: de sleutel van Welke tijd? geeft de tijd terug (herhalen en de gewichten)."""
+        for jaar in ("5", "6"):
+            v = T.WELKE_TIJD.maak(jaar, rng=random.Random(3))
+            self.assertEqual(T.WELKE_TIJD.onderwerp_van_sleutel(v.sleutel), f"fwk/{v.data['tijd']}")
 
     def test_pc_etre_akkoord(self):
         streng = tz("Léa", 2, "elle", "aller", "à Namur.", "c", streng=True)
@@ -136,8 +174,8 @@ class TestNakijken(unittest.TestCase):
         self.assertTrue(T.nakijken(zacht, "est allé"))
         self.assertTrue(any("allée" in r for r in T.uitleg(zacht)))
         je = tz("je", 0, "je", "arriver", "en retard.", "c", streng=True)
-        self.assertEqual(je.zin, "Hier, je ___ en retard.")
-        self.assertTrue(T.nakijken(je, "suis arrivé") and T.nakijken(je, "suis arrivée"))
+        self.assertEqual(je.zin, "Hier, ___ en retard.")
+        self.assertTrue(T.nakijken(je, "je suis arrivé") and T.nakijken(je, "je suis arrivée"))
 
     def test_stap_deelwoord_accent(self):
         """tmux: cherche bij de stap van het deelwoord is een vergeten accent ("Bijna!"), niet de regel van -er."""
@@ -202,8 +240,10 @@ class TestScherm(Basis):
 
     def test_futur_stap_voor_stap(self):
         z = tz("nous", 3, "nous", "jouer", "au foot.", "f")
-        # wie: nous (4) · aller: allons · na aller: jouer (1) · alles
-        scherm, a = self.speel_vast(T.FUTUR, self.stel(T.FUTUR, z), ["4", *"allons", OK, "1", *"allons jouer", OK])
+        nr = next(s for s in T.stappen(z) if s.naam == "tweede").opties.index("jouer") + 1
+        # wie: nous (4) · aller: allons · na aller: jouer · alles
+        scherm, a = self.speel_vast(T.FUTUR, self.stel(T.FUTUR, z),
+                                    ["4", *"allons", OK, str(nr), *"allons jouer", OK])
         self.assertTrue(self.ergens(scherm, "Demain, nous ___ au foot."))
         self.assertTrue(self.ergens(scherm, "Wat komt er na aller?"))
         self.assertTrue(a and a[0]["juist"], a)
@@ -211,8 +251,9 @@ class TestScherm(Basis):
     def test_pc_met_j(self):
         z = tz("je", 0, "je", "manger", "une pomme.", "c")
         scherm, a = self.speel_vast(T.PASSE_COMPOSE, self.stel(T.PASSE_COMPOSE, z),
-                                    ["1", "1", *"ai", OK, *"mange'", OK, *"ai mange'", OK])
-        self.assertTrue(self.ergens(scherm, "Hier, j'___ une pomme."))
+                                    ["1", "1", *"ai", OK, *"mange'", OK, "2", *"j'ai mange'", OK])
+        self.assertTrue(self.ergens(scherm, "Hier, ___ une pomme.  (je + manger)"))
+        self.assertTrue(self.ergens(scherm, "JE OF J'?") or self.ergens(scherm, "begint met een klinker"))
         self.assertTrue(self.ergens(scherm, "Avoir of être"))
         self.assertTrue(a and a[0]["juist"], a)
 
