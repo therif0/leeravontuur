@@ -30,6 +30,8 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
          "spelling": "Typ het woord en druk Enter (auto's: met ').",
          "spelling_gat": "Typ de letters voor de _ en druk Enter.",
          "spelling_kaartje": "Typ het woord en druk Enter.",
+         "frans": "Typ het Franse woord en druk Enter. é = e' · è = e` · ê = e^ · à = a` · ç = c,",
+         "frans_zn": "Typ le, la, l' of les + het woord. é = e' · è = e` · ê = e^ · à = a` · ç = c,",
          "breuk_gestapeld": "Typ de teller, dan / (of ↓) en de noemer. Gemengd getal: eerst het gehele getal en een "
                             "spatie."}
 ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 3/4).",
@@ -45,6 +47,7 @@ ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 
               "rest": "Typ bv. 7 r 1: het getal, een r en de rest.",
               "spelling": "Typ het woord in letters.", "spelling_gat": "Typ de letters die ontbreken.",
               "spelling_kaartje": "Typ het woord in letters.",
+              "frans": "Typ het woord in letters.", "frans_zn": "Typ het woord in letters, met le, la, l' of les.",
               "breuk_gestapeld": "Typ de teller, dan / (of ↓) en de noemer, bv. 3/4."}
 
 
@@ -56,6 +59,8 @@ def soort_hint(v):
         return "breuk_gestapeld"
     if v.invoer == "spelling" and isinstance(v.data, dict) and v.data.get("vorm") in ("gat", "kaartje"):
         return "spelling_" + v.data["vorm"]
+    if v.invoer == "frans" and isinstance(v.data, dict) and v.data.get("zn"):
+        return "frans_zn"
     return v.invoer
 
 
@@ -78,6 +83,7 @@ VRAAGSTUK_ANDERE_STAP, VRAAGSTUK_NAAR_REKEN = " · ↑↓ = andere stap", " · �
 MEER_HULP = " Nog hulp nodig? Druk nog eens F1: de leerstof."  # na de laatste tip (#20)
 KORT_HULP = " Nog eens F1: de leerstof."  # na de hulp van een invoer-object
 SPIEK_TIP = "Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraag."
+ACCENT_KLIK = "Klik: "   # Frans: vóór de rij letters met een accent onder het antwoordvak (terminal/vraag_gewoon.py)
 GEEN_TIPS = "Geen tips in deze reeks."  # zonder hulp (een examen)
 BEWAARD = "Je antwoord is bewaard."  # zonder hulp (een examen): na het nakijken
 

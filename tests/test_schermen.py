@@ -413,18 +413,18 @@ class TestMuis(Basis):
 
     def test_hoofdmenu_in_groepen(self):
         """0.23: kopjes VAKKEN, JIJ, FEEDBACK; Winkel en Leerstof rechtstreeks. Taal is er sinds 0.25 (de
-        domeinen die nog niet gebouwd zijn, staan grijs in het menu van Taal)."""
+        domeinen die nog niet gebouwd zijn, staan grijs in het menu van Taal), Frans sinds 0.66 (Stoppen = 0)."""
         scherm, _ = self.speel([OK, OK])
         menu = next(b for b in scherm.beelden if "Wat wil je doen?" in b).split("\n")
-        for kop, rij in (("VAKKEN", 8), ("JIJ", 13), ("FEEDBACK", 17)):
+        for kop, rij in (("VAKKEN", 7), ("JIJ", 12), ("FEEDBACK", 15)):
             self.assertEqual(menu[rij][:40].strip(), kop)  # (rechts staan de avatar en de punten)
         self.assertEqual(len(menu), 24)
-        self.assertTrue(menu[20].strip().startswith("9. Stoppen"))
+        self.assertTrue(menu[17].strip().startswith("0. Stoppen"))
         scherm, _ = self.speel([OK, OK, hm("Taal"), "6"])
         self.assertTrue(self.ergens(scherm, "Leeravontuur › Taal"))
         self.assertTrue(self.ergens(scherm, "Begrijpend lezen"))  # sinds 0.62 zijn alle domeinen van Taal gebouwd
         self.assertFalse(self.ergens(scherm, "komt binnenkort"))
-        scherm, app = self.speel([OK, OK, *[curses.KEY_DOWN] * 4, OK])  # Verder, Herhalen, Wiskunde, Taal, Leerstof
+        scherm, app = self.speel([OK, OK, *[curses.KEY_DOWN] * 5, OK])  # Verder, Herhalen, Wiskunde, Taal, Frans, Leerstof
         self.assertTrue(self.ergens(scherm, "Leeravontuur › Leerstof"))
         scherm, _ = self.speel([OK, OK, hm("Winkel")])
         self.assertTrue(self.ergens(scherm, "Leeravontuur › Winkel"))

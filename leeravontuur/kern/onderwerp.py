@@ -11,7 +11,7 @@ from decimal import Decimal
 from fractions import Fraction
 
 from . import foutlog, leerlijnen
-from .leerjaren import LEERJAREN
+from .leerjaren import LEERJAREN, NAMEN
 from .modellen import LETTERS
 from .getal import GetypteBreuk, fmt, fmt_breuk, lees_breuk, lees_getal
 from .vaardigheden import DENKFOUTEN, Vaardigheid, registreer
@@ -173,6 +173,9 @@ class Onderwerp:
         return {"onderwerp": self.onderwerp(v), **{k: w for k, w in v.data.items() if k in self.vast}}
 
     vast = ()  # welke data-velden een gelijkaardige vraag behoudt
+    # de Leerstof open naast een vraag die nog bezig is; False als ze het antwoord verklapt (een woordenlijst): dan
+    # komt ze pas na de tips (F1) en na het antwoord
+    leerstof_tijdens_vraag = True
 
     def spiekbrief(self):
         return []
@@ -186,6 +189,10 @@ class Onderwerp:
     # ---- algemeen ----------------------------------------------------------------
     def parameters(self, leerjaar):
         return leerlijnen.parameters(self.id, leerjaar)
+
+    def jaar_naam(self, jaar):
+        """Hoe het leerjaar van een niveau heet in "Hoe moeilijk?" (Frans: "begin Frans (5de leerjaar)" voor 4)."""
+        return NAMEN.get(jaar, jaar)
 
     def aangeboden(self, leerjaar):
         return self.parameters(leerjaar) is not None

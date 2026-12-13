@@ -2,6 +2,23 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.66.0 — Frans: het derde vak, met Woordenschat
+- **Frans staat in het hoofdmenu**, naast Wiskunde en Taal (Stoppen kreeg toets 0). Het eerste domein is
+  **Woordenschat**: 377 woorden in 8 thema's, van *Ik en mijn familie* tot *Het weer, de kleuren en de natuur*. Op
+  Makkelijk de woorden van het begin van het 5de, op Normaal het 5de, op Moeilijk het 6de.
+- **Elk woord staat in een zin.** Lezen: *J'ai un chien noir. Wat betekent ‘chien’?* Schrijven: *Ik heb een zwarte
+  hond. Hoe zeg je ‘de hond’ in het Frans?* Je kiest uit 4, of je typt. Wat in de zin staat, is ook juist (*mange* =
+  eet, *les oreilles* = de oren), net als Belgisch Frans (*le bic*, *le prof*).
+- **Le, la, l' of les.** Een zelfstandig naamwoord schrijf je met zijn lidwoord. Het lidwoord heeft een kleur: le
+  blauw, la rood, l' en les paars. Wie het lidwoord vergeet, *la école* of *un chien* schrijft, krijgt "Bijna!", een
+  zin uitleg en een tweede kans.
+- **Accenten typen:** e' wordt é, e` wordt è, e^ wordt ê, c, wordt ç (of klik op de letter onder het antwoordvak).
+  Een vergeten accent is "Bijna!" en een tweede kans. Zonder speciale tekens (`--ascii`) tellen de accenten niet.
+- **De woordenlijst** (Leerstof) staat per thema klaar, maar niet naast de vraag: daar zou ze het antwoord verklappen.
+  Ze komt na de tips (F1) en na het antwoord. Een woord dat fout ging, komt terug in Herhalen.
+- De woordenlijst is gemaakt uit de woordvelden van het leerplan en nagekeken door een tweede lezer; een vergelijking
+  met de officiële woordenlijst volgt (#161).
+
 ## 0.65.0 — Heel Taal nagekeken: de toekomende tijd en het woordenboek
 - **Heel Taal is nagekeken.** Elk onderwerp in elk leerjaar maakte honderden vragen: geen vraag zonder juist
   antwoord, geen vraag met twee juiste antwoorden, niets te lang. Ook is alles wat er gebouwd is naast het leerplan
