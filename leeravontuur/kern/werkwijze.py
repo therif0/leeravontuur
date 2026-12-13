@@ -83,6 +83,7 @@ VRAAGSTUK_ANDERE_STAP, VRAAGSTUK_NAAR_REKEN = " · ↑↓ = andere stap", " · �
 MEER_HULP = " Nog hulp nodig? Druk nog eens F1: de leerstof."  # na de laatste tip (#20)
 KORT_HULP = " Nog eens F1: de leerstof."  # na de hulp van een invoer-object
 SPIEK_TIP = "Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraag."
+ACCENT_KLIK = "Klik: "   # Frans: vóór de rij letters met een accent onder het antwoordvak (terminal/vraag_gewoon.py)
 GEEN_TIPS = "Geen tips in deze reeks."  # zonder hulp (een examen)
 BEWAARD = "Je antwoord is bewaard."  # zonder hulp (een examen): na het nakijken
 

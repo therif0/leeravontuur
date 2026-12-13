@@ -18,8 +18,8 @@ from ..kern.getal import fmt
 from ..kern.taal import spelling as SP
 from ..kern.klad import analyseer
 from ..kern.modellen import Getallenlijn, Wijzerklok
-from ..kern.werkwijze import (GEEN_GETAL, HINTS, KLAD_HINT, KLAD_NAKIJKEN, LEEG, LOF, MAAK_KLAD, MEER_HULP, NOG_EENS,
-                              NOG_EENS_MAATJE, NOG_NIET, ONLEESBAAR, SPIEK_TIP, kop_fout, kop_goed, soort_hint,
+from ..kern.werkwijze import (ACCENT_KLIK, GEEN_GETAL, HINTS, KLAD_HINT, KLAD_NAKIJKEN, LEEG, LOF, MAAK_KLAD, MEER_HULP,
+                              NOG_EENS, NOG_EENS_MAATJE, NOG_NIET, ONLEESBAAR, SPIEK_TIP, kop_fout, kop_goed, soort_hint,
                               tip_titel, tip_zonder_nummer)
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .invoer import _Meetvlak
@@ -50,9 +50,9 @@ def vraag_ruim(tekst):
 def accentbalk(s, y, x, breed, meten=False):
     """Frans (F1): de letters met een accent, om op te klikken. Een klik is ("teken", "é"): hetzelfde als die letter
     typen (scherm.teken_van). Geeft de rij eronder."""
-    s.put(y, x, ACCENT_LABEL[:breed], "dim")
+    s.put(y, x, ACCENT_KLIK[:breed], "dim")
     for i, ch in enumerate(FA.ACCENTEN):
-        cx = x + len(ACCENT_LABEL) + 2 * i
+        cx = x + len(ACCENT_KLIK) + 2 * i
         if cx >= x + breed:
             break
         s.put(y, cx, ch, "accent2")
@@ -61,7 +61,6 @@ def accentbalk(s, y, x, breed, meten=False):
     return y + 1
 
 
-ACCENT_LABEL = "Klik: "
 
 class GewoneVraag:
     """Het deel van de Oefenaar dat een vraag met een gewoon antwoordvak stelt en tekent (mengklasse)."""
@@ -165,9 +164,12 @@ class GewoneVraag:
             elif k not in ENTER:
                 if digi and (ch := teken_van(k)) is not None and klok_cijfers(t.buf + ch) is None:
                     return  # het klokje neemt alleen wat een tijdstip kan worden
-                t.buf = s.bewerk(t.buf, k, VAK.get(v.invoer, VAK_STANDAARD), EXTRA_TEKENS.get(v.invoer, ""))
-                if v.invoer == "frans":  # e' wordt é … (de kern: kern/frans/accenten.py)
-                    t.buf = FA.snelcode(t.buf)
+                lengte, extra = VAK.get(v.invoer, VAK_STANDAARD), EXTRA_TEKENS.get(v.invoer, "")
+                if v.invoer == "frans":  # e' wordt é …, ook op de laatste plaats (de kern: kern/frans/accenten.py)
+                    nieuw = FA.snelcode(s.bewerk(t.buf, k, lengte + 1, extra))
+                    t.buf = nieuw if len(nieuw) <= lengte else t.buf
+                else:
+                    t.buf = s.bewerk(t.buf, k, lengte, extra)
                 t.melding = ""
                 return
             getal = o.lees_vraag(v, t.buf)
@@ -462,7 +464,7 @@ class GewoneVraag:
             uitleg = [] if bezig or self.uitleg_naast else self.uitleg_gewoon(ind, t)
             if tip:
                 vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, True,
-                                                    spiek and not rustig and o.leerstof_tijdens_vraag)
+                                                    spiek and not rustig and getattr(o, "leerstof_tijdens_vraag", True))
             elif uitleg:
                 vraag_r, tip_r, spiek_r = self.verdeel_uitleg(links, vraag_h, spiek and not rustig, uitleg)
             else:  # een examen, Rustig zonder tip, of niets uit te leggen: de vraag krijgt de vrije plaats

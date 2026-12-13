@@ -34,8 +34,9 @@ _WOORDSOORTEN_KLEURENBLIND = {
 # l' en les een eigen kleur (die zeggen het geslacht niet). Het lidwoord staat er altijd bij (de kleur is een extra).
 FRANS_ROLLEN = ("fr_le", "fr_la", "fr_l")
 _FRANS = {"fr_le": ((75, "blauw"), -1, True), "fr_la": ((203, "rood"), -1, True), "fr_l": ((177, "magenta"), -1, True)}
-_FRANS_KLEURENBLIND = {"fr_le": ((33, "cyaan"), -1, True), "fr_la": ((208, "geel"), -1, True),
-                       "fr_l": ((175, "magenta"), -1, True)}
+# kleurenblind: niet cyaan en oranje, dat zijn daar goed en fout
+_FRANS_KLEURENBLIND = {"fr_le": ((69, "blauw"), -1, True), "fr_la": ((213, "magenta"), -1, True),
+                       "fr_l": ((229, "geel"), -1, True)}
 VAK_ROLLEN = ("vraag", "band", "invulcursor", "rand", "rand_focus", "vraagzin")
 ROLLEN = ("titel", "voet", "knop", "bold", "dim", "goed", "fout", "accent", "accent2",
           "cursor", "goedvak", "foutvak", "veld", "info", *ZINSDEEL_ROLLEN, *WOORDSOORT_ROLLEN, *VAK_ROLLEN,

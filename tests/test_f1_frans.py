@@ -151,6 +151,34 @@ class TestVragen(unittest.TestCase):
                     self.assertEqual(o.onderwerp_van_sleutel(v.sleutel), f"fr/{w['id']}")
                     self.assertTrue(all(len(r) <= 112 for r in o.uitleg(v)))
 
+    def test_de_nadruk_staat_op_een_heel_woord(self):
+        """Het woord valt op als een heel woord: ‘uur’ in "De film duurt een uur.", niet het stuk van ‘duurt’."""
+        v = vraag("heure", "schrijf_typ")
+        zin = W.woord("heure")["zin_nl"]
+        self.assertEqual("".join(zin[i] for i in v.nadruk), "uur")
+        self.assertEqual(min(v.nadruk), zin.rindex("uur"))
+        for w in ALLE:
+            for vorm, zin in (("lees_typ", w["zin_fr"]), ("schrijf_typ", w["zin_nl"])):
+                v = W.WOORDEN[w["thema"]].vraag(w, vorm, random.Random(0))
+                a, b = min(v.nadruk), max(v.nadruk)
+                with self.subTest(w=w["id"], vorm=vorm):
+                    self.assertFalse(a > 0 and zin[a - 1].isalpha())
+                    self.assertFalse(b + 1 < len(zin) and zin[b + 1].isalpha())
+
+    def test_foute_keuzes_niet_boven_het_niveau(self):
+        """Op Makkelijk geen foute keuze van later (die zou je wegstrepen), tenzij het thema er te weinig heeft."""
+        for w in [x for x in ALLE if x["leerjaar"] == 4]:
+            kan = [x for x in W.woorden(w["thema"]) if x["leerjaar"] <= 4 and x["id"] != w["id"]
+                   and W.is_zn(x) == W.is_zn(w) and not W.juiste_nl(w) & W.juiste_nl(x)
+                   and x["id"] not in w.get("apart", []) and w["id"] not in x.get("apart", [])]
+            if len(kan) < 3:
+                continue
+            for vorm, veld in (("lees_kies", "nl"), ("schrijf_kies", "fr")):
+                v = W.WOORDEN[w["thema"]].vraag(w, vorm, random.Random(3), max_leerjaar=4)
+                for optie in v.model.opties:
+                    x = next(y for y in W.woorden(w["thema"]) if optie == (y["nl"][0] if veld == "nl" else y["fr"]))
+                    self.assertLessEqual(x["leerjaar"], 4, (w["id"], optie))
+
     def test_per_leerjaar(self):
         for t, o in W.WOORDEN.items():
             for lj in JAREN:
@@ -281,10 +309,20 @@ class TestHulp(unittest.TestCase):
         self.assertEqual(o.tips(vraag("ecole", "lees_kies")), W.TIPS["lees"])
         self.assertIn("le, la, l' of les", o.tips(vraag("ecole", "schrijf_typ"))[1])
         self.assertNotIn("le, la", o.tips(vraag("ecrire", "schrijf_typ"))[1])
+        for id_ in ("ecole", "ecrire"):   # kiezen: niets over typen of het lidwoord schrijven
+            for tip in o.tips(vraag(id_, "schrijf_kies")):
+                self.assertNotIn("typ", tip)
+                self.assertNotIn("le, la", tip)
 
     def test_kleuren_voor_het_lidwoord(self):
         for rol in thema.FRANS_ROLLEN:
             self.assertIn(rol, thema.ROLLEN)
+        for naam, palet in thema.PALETTEN.items():   # nooit de kleur van goed of fout (la ≠ een fout)
+            for rol in thema.FRANS_ROLLEN:
+                with self.subTest(palet=naam, rol=rol):
+                    self.assertIn(rol, palet)
+                    if naam != "contrast":
+                        self.assertNotIn(palet[rol][0], (palet["goed"][0], palet["fout"][0]))
         self.assertEqual({W.rol(W.woord(i)) for i in ("chien", "maison", "ecole", "yeux", "manger")},
                          {"fr_le", "fr_la", "fr_l", ""})
 
@@ -317,6 +355,12 @@ class TestScherm(Basis):
         scherm, a = self.speel_woord("ecole", "schrijf_typ", [*"l'ecole", OK, *[ "\x7f"] * 7, *"l'e'cole", OK])
         self.assertTrue(self.ergens(scherm, W.TEKST["fr_accent"][:40]))
         self.assertTrue(a and a[0]["juist"], a)
+
+    def test_snelcode_op_de_laatste_plaats(self):
+        from leeravontuur.terminal.werkwijze import VAK
+        tekst = "l" * (VAK["frans"] - 1) + "e"
+        scherm, _ = self.speel_woord("ecole", "schrijf_typ", [*tekst, "'", *"xyz"])
+        self.assertTrue(self.ergens(scherm, "l" * (VAK["frans"] - 1) + "é"))
 
     def test_kiezen(self):
         v = vraag("chien", "lees_kies")

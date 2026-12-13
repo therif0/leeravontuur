@@ -16,6 +16,7 @@ andere vormen uit de lijst ("ook": verte, le bic, la salle de bain). Woorden met
 
 import functools
 import json
+import re
 
 from ..kaartjes import PAD
 from ..modellen import meerkeuze
@@ -52,8 +53,12 @@ TEKST = {
 TIPS = {
     "lees": ["Lees de hele zin: waar gaat hij over?",
              "Lijkt het woord op een woord dat je kent? Kijk ook naar de woorden rond het woord."],
-    "schrijf": ["Denk aan de Franse zin: waar gaat hij over?",
-                "Een zelfstandig naamwoord schrijf je met le, la, l' of les. é typ je met e' (of klik)."],
+    "schrijf_kies": ["Lees de zin: waar gaat hij over? Welk Frans woord past daarbij?",
+                     "Welke woorden ken je al? Die kun je wegstrepen."],
+    "schrijf_zn": ["Lees de zin: waar gaat hij over? Welk Frans woord past daarbij?",
+                   "Een zelfstandig naamwoord schrijf je met le, la, l' of les. é typ je met e' (of klik)."],
+    "schrijf": ["Lees de zin: waar gaat hij over? Welk Frans woord past daarbij?",
+                "é typ je met e', è met e`, ç met c, (of klik op de letter onder het vak)."],
 }
 DAGEN = {"lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"}
 SNEL_UITLEG = "é = e'   è = e`   ê = e^   ë = e\"   à = a`   ç = c,"
@@ -125,9 +130,13 @@ def juiste_frans(w):
 
 
 def plaatsen(zin, stuk):
-    """De indexen van het eerste `stuk` in de zin (om het te laten opvallen)."""
-    i = zin.lower().find(stuk.lower())
-    return tuple(range(i, i + len(stuk))) if i >= 0 and stuk else ()
+    """De indexen van het eerste `stuk` in de zin als een heel woord (om het te laten opvallen): ‘uur’ in "De film
+    duurt een uur." is het laatste woord, niet het stuk van ‘duurt’."""
+    if not stuk:
+        return ()
+    m = re.search(r"(?<!\w)" + re.escape(stuk) + r"(?!\w)", zin, re.IGNORECASE)
+    i = m.start() if m else zin.lower().find(stuk.lower())
+    return tuple(range(i, i + len(stuk))) if i >= 0 else ()
 
 
 def accenten_tellen():
@@ -174,9 +183,9 @@ class Woorden(Onderwerp):
         if w is None or w["thema"] != self.thema:
             ws = self.woorden(p)
             w = rng.choices(ws, weights=[self.gewicht(x, p) for x in ws], k=1)[0]
-        return self.vraag(w, rng.choice(p["vormen"]), rng)
+        return self.vraag(w, rng.choice(p["vormen"]), rng, p["max_leerjaar"])
 
-    def andere(self, w, rng, aantal=3):
+    def andere(self, w, rng, aantal=3, max_leerjaar=6):
         """Foute keuzes uit hetzelfde thema: dezelfde soort (een zn bij een zn), een andere betekenis, niet apart."""
         eigen = juiste_nl(w)
 
@@ -185,6 +194,9 @@ class Woorden(Onderwerp):
                     and not any(A.gelijk(x["fr"], y, False) for y in juiste_frans(w))
                     and x["id"] not in w.get("apart", ()) and w["id"] not in x.get("apart", ()))
         pool = [x for x in woorden(self.thema) if kan(x)]
+        binnen = [x for x in pool if x["leerjaar"] <= max_leerjaar]   # niet boven het niveau (anders te makkelijk)
+        if len(binnen) >= aantal:
+            pool = binnen
         dichtbij = [x for x in pool if abs(x["leerjaar"] - w["leerjaar"]) <= 1]
         if len(dichtbij) < aantal:
             dichtbij = pool
@@ -192,11 +204,12 @@ class Woorden(Onderwerp):
         if len(uit) < aantal:   # weinig werkwoorden in het thema: dan ook uit de andere thema's (eten, lezen …)
             rest = [x for x in lijst()["woorden"] if x["thema"] != self.thema and kan(x)
                     and not any(juiste_nl(x) & juiste_nl(y) for y in uit)]
+            rest = [x for x in rest if x["leerjaar"] <= max_leerjaar] or rest
             uit += rng.sample(rest, aantal - len(uit))
         return uit
 
     # ---- de vraag --------------------------------------------------------------------------------------------------
-    def vraag(self, w, vorm, rng):
+    def vraag(self, w, vorm, rng, max_leerjaar=6):
         d = {"onderwerp": f"{PREFIX}/{w['id']}", "id": w["id"], "soort": vorm}
         sleutel = f"{self.id}:{d['onderwerp']}"
         if vorm in LEES:
@@ -205,7 +218,7 @@ class Woorden(Onderwerp):
             tekst = f"{w['zin_fr']} Wat betekent ‘{gevraagd}’?"
             nadruk = plaatsen(w["zin_fr"], w["fz"])
             if vorm == "lees_kies":
-                opties = [w["nl"][0]] + [x["nl"][0] for x in self.andere(w, rng)]
+                opties = [w["nl"][0]] + [x["nl"][0] for x in self.andere(w, rng, max_leerjaar=max_leerjaar)]
                 return Vraag(self.id, sleutel, tekst, w["nl"][0], "", d, invoer="meerkeuze", nadruk=nadruk,
                              **{k: x for k, x in meerkeuze(opties, w["nl"][0], rng).items() if k != "antwoord"})
             d["vorm"] = "kaartje"   # het gewone antwoordvak voor een woord (werkwijze.soort_hint)
@@ -213,7 +226,7 @@ class Woorden(Onderwerp):
         tekst = f"{w['zin_nl']} Hoe zeg je ‘{w['nl'][0]}’ in het Frans?"
         nadruk = plaatsen(w["zin_nl"], w["nz"])
         if vorm == "schrijf_kies":
-            opties = [w["fr"]] + [x["fr"] for x in self.andere(w, rng)]
+            opties = [w["fr"]] + [x["fr"] for x in self.andere(w, rng, max_leerjaar=max_leerjaar)]
             return Vraag(self.id, sleutel, tekst, w["fr"], "", d, invoer="meerkeuze", nadruk=nadruk,
                          **{k: x for k, x in meerkeuze(opties, w["fr"], rng).items() if k != "antwoord"})
         d["zn"] = is_zn(w)
@@ -295,11 +308,11 @@ class Woorden(Onderwerp):
         return [f"{met_geslacht(w)} = {w['nl'][0]}", f"{w['zin_fr']} = {w['zin_nl']}"]
 
     def tips(self, v):
-        soort = "lees" if v.data.get("soort") in LEES else "schrijf"
-        t = list(TIPS[soort])
-        if soort == "schrijf" and not v.data.get("zn") and v.invoer == "frans":
-            t[1] = "é typ je met e', è met e`, ç met c, (of klik op de letter onder het vak)."
-        return t
+        if v.data.get("soort") in LEES:
+            return list(TIPS["lees"])
+        if v.invoer == "meerkeuze":
+            return list(TIPS["schrijf_kies"])
+        return list(TIPS["schrijf_zn" if v.data.get("zn") else "schrijf"])
 
     def tip(self, v):
         return self.tips(v)[0]
