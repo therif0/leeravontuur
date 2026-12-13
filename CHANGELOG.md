@@ -16,7 +16,7 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
     **valse vrienden**: *le pain* is geen pijn, *le magasin* geen magazijn.
 - Een Franse zin typen krijgt een breed antwoordvak, en de Leerstof verklapt het antwoord niet meer naast de vraag
   (wel na F1).
-- In het resultaat staat geen " ?" meer achter een vraag die al een zin is.
+- In het resultaat staat geen " ?" meer achter een Franse typvraag die al een zin is.
 
 ## 0.71.0 — Frans: zinnen en vragen
 - **Nieuw domein: Zinnen en vragen**, met vijf onderwerpen. Het Nederlands staat er altijd bij.

@@ -40,7 +40,9 @@ def vraagtekst(v):
     """De vraag zoals in het rapport ('7 × 8 = ?'; een vraagstuk eindigt zelf al op een vraagteken, een zin om te
     ontleden is de zin zelf, een zin met een gat ook)."""
     zin = getattr(INVOER.get(v.invoer), "vraag_is_zin", False)
-    return v.tekst if v.tekst.endswith(("?", ".", "!")) or zin else v.tekst + " ?"   # een zin krijgt geen " ?"
+    if v.invoer == "frans" and v.tekst.endswith((".", "!")):   # F7: "Typ in het Frans:   Het is mooi weer." is al een zin
+        return v.tekst
+    return v.tekst if v.tekst.endswith("?") or zin else v.tekst + " ?"   # de bewaarde vraag van de andere onderwerpen blijft
 
 
 def vak_lengte(v):
