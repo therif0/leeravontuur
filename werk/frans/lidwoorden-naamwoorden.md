@@ -69,4 +69,4 @@ Moeilijk ook typen. Elke foute keuze heeft haar eigen denkfout.
    geslacht" bij onbekende woorden.
 
 ## Fasen
-- [ ] F2 · 0.67.0: de 6 onderwerpen hierboven, kaartjes gemaakt uit de woordenlijst en nagekeken.
+- [x] F2 · 0.67.0: de 5 onderwerpen hierboven (Le, la, un, une en Un, une, des werden één onderwerp), kaartjes uit de woordenlijst, nagekeken.

@@ -10,8 +10,8 @@ Frans is het derde vak (Wiskunde · Taal · Frans), voor L5–L6 (A1, Drempelniv
 | Domein (menu) | Werkbestand | Versie | Wat |
 |---|---|---|---|
 | Woordenschat | [woordenschat](woordenschat.md) | F1 · 0.66.0 ✔ | 8 thema's, 377 woorden, lezen en schrijven in een zin, accenten, lidwoord |
-| | | F2 · 0.67.0 | getallen (septante, nonante), woordveld, structuren (*à vélo*) |
-| Lidwoorden en naamwoorden | [lidwoorden-naamwoorden](lidwoorden-naamwoorden.md) | F2 · 0.67.0 | le/la/un/une/les/des, vrouwelijk en meervoud |
+| | | F2 · 0.67.0 ✔ | getallen (septante, nonante), wat hoort er niet bij; structuren staan bij Lidwoorden |
+| Lidwoorden en naamwoorden | [lidwoorden-naamwoorden](lidwoorden-naamwoorden.md) | F2 · 0.67.0 ✔ | le/la/un/une, du/de la, au/du, petit/petite, à vélo/en été |
 | Werkwoorden | [werkwoorden](werkwoorden.md) | F3 · 0.68.0, F4 · 0.69.0 | être, avoir, -er, aller, faire; futur proche, passé composé |
 | Voornaamwoorden | [voornaamwoorden](voornaamwoorden.md) | F5 · 0.70.0 | je/tu …, moi/toi, mon/ma/mes, ce/cette, quel |
 | Zinnen en vragen | [zinnen-vragen-ontkenning](zinnen-vragen-ontkenning.md) | F6 · 0.71.0 | zin bouwen, vragen, ne … pas |

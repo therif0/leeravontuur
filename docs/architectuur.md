@@ -282,6 +282,15 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   palet; de tekst toont altijd ook het lidwoord en (m)/(v), dus kleur is nooit de enige aanwijzing.
 - **De Leerstof naast een vraag:** `Onderwerp.leerstof_tijdens_vraag = False` voor een woordenlijst (ze verklapt het
   antwoord); ze komt dan na de tips (F1) en na het antwoord.
+- **Kaartjes voor Frans** (0.67, `kern/frans/kaartjes.py`, `FransKaartjes`): de Taal-kaartjes (`kern/kaartjes.py`)
+  met typen in de invoer `frans`, `fr_accent` als "Bijna!", en in ASCII alleen de kaartjes weg waarvan twee keuzes
+  zonder accent gelijk zijn. Lidwoorden en naamwoorden (`kern/frans/lidwoorden.py`: `lidwoord`, `deel`, `samen`,
+  `bijvoeglijk`, `structuren`) en Wat hoort er niet bij? (`kern/frans/woordveld.py`). De lijsten in `inhoud/frans/`
+  worden gemaakt met een script uit de woordenlijst (het geslacht komt altijd uit de lijst) en met de hand geschreven
+  lijsten, en dan nagekeken; ids nooit hernoemen.
+- **De getallen** (`kern/frans/getallen.py`): `belgisch(n)` en `frankrijk(n)`; nakijken met `sleutel` (spatie =
+  streepje). Juist met een opmerking: `Onderwerp.bij_juist(v, antwoord)` (regels onder "Goed!", in vraag_gewoon).
+- **`noot`** in de woordenlijst: een opmerking na het nakijken (België en Frankrijk: le dîner, le souper).
 
 ## Werkwoordspelling
 - **Werkwoordspelling** (0.26, T3):

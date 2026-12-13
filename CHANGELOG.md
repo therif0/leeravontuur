@@ -2,6 +2,26 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.67.0 — Frans: lidwoorden, de getallen en wat hoort er niet bij
+- **Nieuw domein: Lidwoorden en naamwoorden**, met vijf onderwerpen. Je kiest met één klik, zoals in een schrift:
+  - **Le, la, un, une:** *___ école (de school)* → l'. Bepaald of onbepaald (*de hond* = le chien, *een hond* = un
+    chien), enkelvoud of meervoud (*les chiens*, *des chiens*).
+  - **Du, de la, des:** *Je mange ___ pain.* → du. In het 6de ook *pas de* (*Je ne mange pas de pain*), *beaucoup
+    de* en *j'aime le chocolat*.
+  - **Au, à la, du, de la:** *Je vais ___ parc.* → au. Wie *à le* kiest, hoort dat à + le samen au wordt.
+  - **Petit, petite:** *une ___ maison (petit)* → petite: de -e en de -s. In het 6de ook *blanche, belle, vieille*,
+    vóór of ná het woord (*une petite maison, une voiture rouge*), en zelf typen.
+  - **À vélo, en été:** vaste uitdrukkingen die je niet woord voor woord vertaalt: *à vélo, en bus, au printemps,
+    j'ai dix ans, il fait beau, en Belgique*.
+- **Nieuw in Woordenschat: De getallen tot 100**, zoals in België: *septante, quatre-vingts, nonante*. Wie *soixante-dix*
+  schrijft, heeft het ook juist en leest erbij dat ze dat in Frankrijk zeggen. Lezen (*quarante-sept* = ?) en
+  schrijven (47 = ?), kiezen of typen. Wie 74 typt voor *quarante-sept*, hoort dat het Frans eerst het tiental zegt.
+- **Nieuw in Woordenschat: Wat hoort er niet bij?** Vier Franse woorden: drie horen samen (dieren, kleren, dagen …).
+- Alles gebruikt de woorden en het geslacht uit de woordenlijst: het kind moet nooit raden of een woord mannelijk of
+  vrouwelijk is. Elke foute keuze krijgt haar eigen uitleg.
+- **Belgisch Frans in de woordenlijst:** *le dîner* (het middagmaal) en *le souper* (het avondmaal), met een
+  opmerking over Frankrijk; *le déjeuner* is ook juist voor het ontbijt, *de hesp* ook voor *le jambon*.
+
 ## 0.66.0 — Frans: het derde vak, met Woordenschat
 - **Frans staat in het hoofdmenu**, naast Wiskunde en Taal (Stoppen kreeg toets 0). Het eerste domein is
   **Woordenschat**: 377 woorden in 8 thema's, van *Ik en mijn familie* tot *Het weer, de kleuren en de natuur*. Op
