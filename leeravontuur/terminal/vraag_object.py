@@ -11,7 +11,7 @@ from . import tekens, vak
 from ..kern.werkwijze import (GEEN_TIPS, KORT_HULP, LOF, NOG_EENS, NOG_EENS_MAATJE, NOG_NIET, kop_fout, kop_goed,
                               kop_onderweg)
 from .scherm import HULP
-from .tekst import hint_regels, regels
+from .tekst import hint_regels, melding_regels, regels
 from .werkwijze import GEEN_TWEEDE_KANS, INVOER
 
 # de invoer-objecten in het vak Vraag: het rooster en de staartdeling (fase 2), de breukbalk, het honderdveld, de
@@ -155,7 +155,7 @@ class ObjectVraag:
             mx, mw, my = b.x + ob + 3, b.w - ob - 3, oy + (3 if onder - oy >= 8 else 0)
         else:
             mx, mw, my = b.x, b.w, onder + 1
-        mel = regels(melding, mw)[:I.MELDING_NAAST_MAX if naast else I.MELDING_ONDER_MAX] if bezig and melding else []
+        mel = melding_regels(melding, mw, I.MELDING_NAAST_MAX if naast else I.MELDING_ONDER_MAX) if bezig and melding else []
         hint = hint_regels(obj.hint, mw) if bezig else []  # de hele hint (#86)
         grens = onder if naast else links.onder - 4  # de onderrand van Vraag, dan Tip: minstens 3 rijen
         tussen = max(1, len(mel))  # een rij voor de melding, ook als er (nog) geen is

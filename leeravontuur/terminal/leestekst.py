@@ -18,7 +18,7 @@ from . import vak
 from ..kern.werkwijze import GEEN_TIPS, HINTS, KORT_HULP, NOG_NIET, NOG_EENS
 from .keuzes import MeerkeuzeInvoer
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP
-from .tekst import hint_regels, regels, uitleg_regels
+from .tekst import hint_regels, melding_regels, regels, uitleg_regels
 
 TEKST_B = 74      # zo breed hoogstens een regel van de tekst (rustig lezen, ook op een breed scherm)
 TEKST_MIN = 56    # smaller dan dit: geen maatje, de tekst krijgt de hele breedte
@@ -193,7 +193,7 @@ class LeestekstScherm:
         vraag = vraag_regels(v.tekst, links.w - 8)
         keuzes = obj.regels(None if bezig else goed)
         melding = getattr(self, "kans_melding", "") or obj.melding
-        mel = regels(melding, b.w)[:I.MELDING_ONDER_MAX] if bezig and melding else []
+        mel = melding_regels(melding, b.w, I.MELDING_ONDER_MAX) if bezig and melding else []
         hint = hint_regels(obj.hint, b.w)[:2] if bezig else []
         vraag_h = 2 + len(vraag) + (1 + len(keuzes) if keuzes else 0) + (1 + len(mel) + len(hint) if bezig else 0)
         tiptekst = obj.tiptekst + (KORT_HULP if spiek and obj.tips_op else "") if obj.tiptekst else ""

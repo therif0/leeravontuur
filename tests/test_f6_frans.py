@@ -221,3 +221,24 @@ class TestScherm(Basis):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestMeldingPast(unittest.TestCase):
+    """Een melding onder een keuze of ordenlijst krijgt 2 regels (80×24, met het Maatje: 54 breed). Een lange
+    denkfout-uitleg mag nooit halverwege stoppen: dan valt " Probeer nog eens." weg (het Maatje zegt het ook)."""
+
+    def test_probeer_nog_eens_valt_weg_als_het_niet_past(self):
+        from leeravontuur.kern.werkwijze import NOG_EENS
+        from leeravontuur.terminal.tekst import melding_regels
+        lang = Z.TEKST["fr_zin_volgorde"] + NOG_EENS
+        uit = melding_regels(lang, 54, 2)
+        self.assertEqual(" ".join(uit), Z.TEKST["fr_zin_volgorde"])
+        self.assertEqual(melding_regels("Kort." + NOG_EENS, 54, 2), ["Kort." + NOG_EENS])
+
+    def test_elke_denkfout_past_in_twee_regels(self):
+        from leeravontuur.kern.onderwerp import ONDERWERPEN as REGISTRY
+        from leeravontuur.terminal.tekst import regels
+        for o in REGISTRY.values():
+            for code, tekst in (getattr(o, "DENKFOUT_TEKST", None) or {}).items():
+                with self.subTest(o=o.id, code=code):
+                    self.assertLessEqual(len(regels(tekst, 54)), 2)
