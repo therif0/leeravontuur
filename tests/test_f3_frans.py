@@ -165,6 +165,9 @@ class TestNakijken(unittest.TestCase):
         w = F.TABEL.maak("6", rng=random.Random(0), data={"onderwerp": "fwt/parler"})
         self.assertFalse(F.TABEL.cel_juist(w, 0, "j'parle"))
         self.assertEqual(F.TABEL.diagnose(w, "parle;parles;elle parlet;parlons;parlez;parlent")[0], "fr_ww_nl_t")
+        e = F.TABEL.maak("6", rng=random.Random(0), data={"onderwerp": "fwt/être"})
+        self.assertEqual(F.TABEL.diagnose(e, "je suis; es; elle est; nous sommes; vous etes; elles sont")[0],
+                         "fr_accent")
 
     def test_zijn_of_hebben_alleen_met_zijn_of_hebben(self):
         """code-review: "Wij zitten in het vijfde leerjaar" past niet bij de vraag zijn of hebben?"""

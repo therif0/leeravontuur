@@ -673,7 +673,7 @@ class Tabel(_Werkwoorden):
             if n < len(self.leeg(v)) and not self.cel_juist(v, n, t):
                 i = self.leeg(v)[n]
                 g = A.normaal(t)
-                for w in PERSONEN[i].split(", ")[1:] if i else ():   # elle parlet → parlet (il staat in _zin)
+                for w in PERSONEN[i].split(", ") if i else ():   # elle parlet → parlet
                     g = g[len(w) + 1:] if g.startswith(w + " ") else g
                 d = diagnose_vorm(self._zin(v, i), g)
                 if d:
