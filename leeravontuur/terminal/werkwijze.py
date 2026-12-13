@@ -22,6 +22,8 @@ REEKS = 10
 VAK = {"klokwoord": 22, "getalwoord": 44, "tekst": 24, "spelling": 20, "frans": 24}  # breedte van het antwoordvak (anders VAK_STANDAARD)
 EXTRA_TEKENS = {"spelling": "'’", "frans": FA.SNEL_TEKENS}  # wat een gewoon antwoordvak hier ook neemt (Scherm.bewerk): auto's
 VAK_STANDAARD = 12
+VAK_ZIN = 44   # een Franse zin typen (Naar het Frans, F7): het vak groeit mee met de verwachte zin
+
 # invoersoorten met een eigen invoer-object
 INVOER = {**R.INVOER, **B.INVOER, **K.INVOER, **IT.INVOER, **RV.INVOER, **VI.INVOER, **SP.INVOER, **SC.INVOER,
           **T.INVOER, **LT.INVOER, "zinsdelen": ZD.ZinsdelenInvoer,
@@ -38,4 +40,12 @@ def vraagtekst(v):
     """De vraag zoals in het rapport ('7 × 8 = ?'; een vraagstuk eindigt zelf al op een vraagteken, een zin om te
     ontleden is de zin zelf, een zin met een gat ook)."""
     zin = getattr(INVOER.get(v.invoer), "vraag_is_zin", False)
-    return v.tekst if v.tekst.endswith("?") or zin else v.tekst + " ?"
+    return v.tekst if v.tekst.endswith(("?", ".", "!")) or zin else v.tekst + " ?"   # een zin krijgt geen " ?"
+
+
+def vak_lengte(v):
+    """Zoveel tekens neemt het antwoordvak: per soort invoer (VAK), een Franse zin krijgt een breed vak (de kern zegt
+    het met data["zin_typen"], want ook een andere juiste vorm moet passen: Où est-ce que tu habites?)."""
+    if v.invoer == "frans" and (v.data.get("zin_typen") or len(v.verwacht) > 18):
+        return VAK_ZIN
+    return VAK.get(v.invoer, VAK_STANDAARD)

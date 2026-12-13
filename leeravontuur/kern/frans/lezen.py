@@ -136,6 +136,7 @@ class KorteTeksten(TekstenLezen):
 class _Lezen(FransKaartjes):
     denkfouten = DENKFOUTEN
     DENKFOUT_TEKST = TEKST
+    leerstof_tijdens_vraag = False   # de voorbeelden op de spiekbrief zijn soms net de vraag: pas na de tips (F1)
 
 
 class NaarNederlands(_Lezen):
@@ -200,6 +201,12 @@ class NaarFrans(_Lezen):
         return (f"Typ in het Frans:   {k['nl']}" if k["soort"] in ("typ", "typ_lang")
                 else f"Hoe zeg je in het Frans:   {k['nl']}")
 
+    def vraag(self, k, rng):
+        v = super().vraag(k, rng)
+        if v.invoer == "frans":
+            v.data["zin_typen"] = True   # een zin: het scherm geeft een breed antwoordvak
+        return v
+
     def diagnose(self, v, getal):
         uit = super().diagnose(v, getal)
         if uit is None and v.invoer == "frans" and getal:   # getypt en niet in de lijst: de volgorde?
@@ -216,10 +223,9 @@ class NaarFrans(_Lezen):
         return None
 
     def uitleg_auto(self, k):
-        uit = [f"{k['nl']}  =  {juiste(k)[0]}"]
-        if len(juiste(k)) > 1:
-            uit.append("Ook goed: " + " · ".join(juiste(k)[1:]))
-        return uit
+        eerste, *ook = juiste(k)
+        ook = [j for j in ook if j.replace(",", "") != eerste.replace(",", "")]   # zonder komma: geen andere vorm
+        return [f"{k['nl']}  =  {eerste}"] + (["Ook goed: " + " · ".join(ook)] if ook else [])
 
 
 class Raden(_Lezen):

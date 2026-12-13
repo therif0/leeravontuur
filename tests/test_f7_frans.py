@@ -159,6 +159,15 @@ class TestNakijken(unittest.TestCase):
         self.assertEqual(check(FL.NAAR_FR, v, "Hier, j'ai mange de la soupe."), (False, "fr_accent"))
         self.assertEqual(check(FL.NAAR_FR, v, "Hier, je suis mangé de la soupe."), (False, "fr_pc_avoir_etre"))
 
+    def test_de_komma_mag_weg_ook_bij_een_fout(self):
+        v = kaartje(FL.NAAR_FR, "t_mange")
+        self.assertEqual(check(FL.NAAR_FR, v, "hier je suis mangé de la soupe"), (False, "fr_pc_avoir_etre"))
+        self.assertNotIn("Hier j'ai mangé de la soupe.", " ".join(FL.NAAR_FR.uitleg(v)))   # geen andere vorm
+
+    def test_in_het_resultaat_geen_vraagteken_achter_een_zin(self):
+        from leeravontuur.terminal.werkwijze import vraagtekst
+        self.assertEqual(vraagtekst(kaartje(FL.NAAR_FR, "t_beau")), "Typ in het Frans:   Het is mooi weer.")
+
     def test_oe_mag_voor_œ(self):
         v = kaartje(FL.NAAR_FR, "t_soeur")
         self.assertTrue(check(FL.NAAR_FR, v, "Ma soeur s'appelle Nora.")[0])
@@ -264,6 +273,21 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "Typ in het Frans:   Een blauwe fiets."))
         self.assertTrue(self.ergens(scherm, "Un vélo bleu"))
         self.assertTrue(a and a[0]["juist"], a)
+
+    def test_een_lange_zin_past_in_het_vak(self):
+        zin = "Je suis contente parce qu'il fait beau."
+        scherm, a = self.speel_vast(FL.NAAR_FR, lambda: kaartje(FL.NAAR_FR, "t_parce"), [*zin, OK])
+        self.assertTrue(a and a[0]["juist"], a)
+        self.assertEqual(a[0]["gegeven"], zin)
+        zin = "Où est-ce que tu habites?"   # een andere juiste vorm, langer dan de eerste (Où habites-tu?)
+        scherm, a = self.speel_vast(FL.NAAR_FR, lambda: kaartje(FL.NAAR_FR, "t_ou"), [*zin, OK])
+        self.assertTrue(a and a[0]["juist"], a)
+
+    def test_de_leerstof_verklapt_niets_tijdens_de_vraag(self):
+        for o in KAARTJES:
+            self.assertFalse(o.leerstof_tijdens_vraag, o.id)
+        scherm, _ = self.speel_vast(FL.NAAR_FR, lambda: kaartje(FL.NAAR_FR, "t_beau"), [])
+        self.assertFalse(self.ergens(scherm, "Il fait beau."))
 
     def test_kiezen_met_de_muis(self):
         v = kaartje(FL.RADEN, "girafe")
