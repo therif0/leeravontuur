@@ -316,6 +316,13 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   est-ce que met een omgekeerde volgorde. De rest is kiezen; een gesprekje zet de laatste beurten in `tekst` (de
   regels boven de keuzes). De titels verschillen van Taal (*Zinnen maken*, *Et, mais, parce que*): één titel = één
   spiekbrief. `terminal/tekst.melding_regels` laat " Probeer nog eens." weg als een melding anders niet past.
+- **Lezen en vertalen** (0.72, `kern/frans/lezen.py`): Korte teksten is een subklasse van `TekstenLezen` (Taal, TB5):
+  dezelfde leestekst en "waar staat het?", met eigen denkfouten (`fl_…`), tips en spiekbrief als klasse-attributen
+  (`DENKFOUT_TEKST`, `TIPS`, `KOP`, `SPIEKBRIEF`, `ZIN_FOUT`); de teksten in `inhoud/frans/teksten.json`. Naar het
+  Nederlands, Naar het Frans en Raad het woord zijn kaartjes; typen heeft een lijst van juiste vormen (de komma mag
+  weg), `NaarFrans.diagnose_extra` herkent dezelfde woorden in een andere volgorde. De kern zet
+  `data["zin_typen"]`: het scherm geeft dan een breed antwoordvak (`terminal/werkwijze.vak_lengte`). De uitleg van
+  bestaande Frans-denkfouten wordt geleend, niet gekopieerd.
 - **Invoer `frans_tabel`** (`FransTabelInvoer` in `terminal/invultabel.py`): de invultabel met tekstcellen (het model
   is een `Invultabel` met de 6 personen als koppen), ✔/✘ per cel via `o.cel_juist`, de letterbalk onder de tabel.
 - **Leerstof bij taalvakken:** `terminal/taalvakken.py` houdt de leerstof ook dicht als `leerstof_tijdens_vraag` uit

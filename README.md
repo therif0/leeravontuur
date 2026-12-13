@@ -201,8 +201,9 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   **Voornaamwoorden**: il/elle (ook voor dingen), moi/toi/lui, mon/ma/mes (sa maison = zijn én haar huis),
   ce/cet/cette/ces, quel/quelle en in het 6de le/la/les vóór het werkwoord. Sinds 0.71 **Zinnen en vragen**: zinnen
   maken (de stukken ordenen), ne … pas (ook pas de, en ne … plus/jamais), vragen stellen (vraagwoorden, est-ce que),
-  antwoorden (ook een gesprekje in de frituur) en et/mais/parce que. De andere domeinen (lezen, cultuur …) komen in
-  de volgende versies.
+  antwoorden (ook een gesprekje in de frituur) en et/mais/parce que. Sinds 0.72 **Lezen en vertalen**: korte Franse
+  teksten met vragen en "waar staat het?", vertalen naar het Nederlands en naar het Frans (kiezen, in het 6de ook
+  typen) en woorden raden (ook valse vrienden). Cultuur en Van buiten leren komen in de volgende versies.
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er

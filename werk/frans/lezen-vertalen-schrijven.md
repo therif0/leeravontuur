@@ -1,6 +1,6 @@
 # Frans: lezen, vertalen en schrijven (en luisteren)
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** gebouwd in F7 · 0.72.0 (Claude, autonoom, 13/12/2026; de vader kijkt na). Uit het leerplan Op.stap.
 **Vak › domein:** Frans (nieuw) · **Leerjaren:** L5–L6 · **Op.stap:** Frans › Schriftelijke taalvaardigheid (lezen,
 schrijven); Mondelinge taalvaardigheid (luisteren, spreken); Strategieën · **Minimumdoelen:** 6-10.1.x (luisteren),
 6-10.2.x (lezen), 6-10.5.x (schrijven), 6-10.9.x (strategieën)
@@ -37,11 +37,31 @@ het **onderwerp, de gedachtegang en specifieke informatie** te herkennen. Luiste
 ## Denkfouten
 | Code | Het kind doet | Wat het programma zegt |
 |---|---|---|
-| `fr_volgorde_bn` | *un rouge vélo* | "In het Frans staat de kleur na het naamwoord: un vélo rouge." |
-| `fr_woord_voor_woord` | letterlijke vertaling die geen Nederlands is | "Zeg het zoals je het in het Nederlands zou zeggen." |
+| `fr_bn_plaats_na` | *un rouge vélo* | "De meeste bijvoeglijke naamwoorden (zoals de kleuren) staan in het Frans ná het woord." |
+| `fl_woord_voor_woord` | *Ik heb tien jaren.* | "Woord voor woord werkt hier niet: in het Frans en het Nederlands zeg je dit anders." |
 
-## Gekozen
-- (nog niets)
+## Gekozen (Claude, autonoom, 13/12/2026; de vader kijkt na)
+Een domein **Lezen en vertalen** met 4 onderwerpen (ids nooit hernoemen):
+| Onderwerp | id | Wat | Niveaus |
+|---|---|---|---|
+| Korte teksten | `frans.lezen.teksten` | een kaartje, menu, mail, affiche of verhaaltje in het Frans; 4 à 6 vragen in het Nederlands, daarna "Waar staat het?" (het scherm van Begrijpend lezen, TB5) | 6 teksten per leerjaar (begin Frans, 5de, 6de); Heel moeilijk: 5de en 6de |
+| Naar het Nederlands | `frans.lezen.naar_nl` | de juiste vertaling kiezen (33 zinnen) | 3–5 woorden, 4–6 (5de), 6–8 (6de) |
+| Naar het Frans | `frans.lezen.naar_fr` | de juiste Franse zin kiezen (20); in het 6de ook typen (15, met een lijst van juiste vormen) | Heel moeilijk: alles typen |
+| Raad het woord | `frans.lezen.raden` | een doorzichtig woord of een woord uit de zin raden (31) | Heel moeilijk: ook valse vrienden (le pain, le magasin, le cours, brave) |
+
+- **Belgisch:** Ostende, Gand, Liège, Wavre, De Panne; septante, nonante; pistolets, friterie, classes vertes, la boîte à
+  tartines niet (wel *les tartines*), souper en dîner (avondmaal en middagmaal).
+- **Typen nakijken:** hoofdletter, punt en de komma na *Hier, Demain* tellen niet; *oe* mag voor *œ*; een vergeten accent
+  is "Bijna!" met een tweede kans; dezelfde woorden in een andere volgorde krijgen `fl_volgorde`.
+- **Het antwoordvak** is breed (44 tekens) bij een Franse zin; de Leerstof staat niet naast de vraag (de voorbeelden
+  zouden het antwoord verklappen), wel na F1.
+- **Denkfouten:** eigen codes `fl_…` (lezen, vertalen, raden); de bestaande uitleg van Frans wordt hergebruikt
+  (`fr_bn_plaats_na`, `fr_pas_de`, `fr_avoir` …). Elke uitleg past in 2 regels.
+- **Reviewer:** een onafhankelijke reviewer las alle teksten en kaartjes (21 verplichte punten: een tweede juist
+  antwoord, een onnatuurlijke Franse zin, ontbrekende juiste vormen, een echt gsm-nummer, verkeerde denkfouten …):
+  alles verwerkt.
+- **Niet nu** (geparkeerd in therif0/leeravontuur#168): luisteren en spreken (geluid), "uit het geheugen" (een zin die verdwijnt) en een
+  tekst aanvullen.
 
 ## Open vragen
 1. **Luisteren en spreken** vragen geluid (afspelen) en een microfoon (opnemen). **Aanbeveling:** niet nu; zie de
@@ -51,4 +71,4 @@ het **onderwerp, de gedachtegang en specifieke informatie** te herkennen. Luiste
    typen alleen voor korte zinnen met een lijst van toegelaten antwoorden.
 
 ## Fasen
-Pas als alles gekozen is.
+- [x] F7 · 0.72.0: de 4 onderwerpen, leerlijnen, menu, tests (`tests/test_f7_frans.py`), tmux 80×24 en 120×40 ASCII.
