@@ -4,7 +4,7 @@ Wat nog niet gebouwd is, staat er al als een domein zonder onderwerpen: in het m
 Frans begint in het 5de leerjaar; de niveaus heten daarom "begin Frans", "5de leerjaar" … (kern/frans/woordenschat.py).
 """
 
-from ...kern.frans import getallen as FG, lidwoorden as FL, werkwoorden as FWW, woordenschat as FW, woordveld as FV
+from ...kern.frans import getallen as FG, lidwoorden as FL, tijden as FT, werkwoorden as FWW, woordenschat as FW, woordveld as FV
 from . import Domein, Onderwerp, Spiekbrief, Vak
 from . import modi as M
 
@@ -24,7 +24,11 @@ UITLEG = {"frans.woordenschat.getallen": "0 tot 100, septante en nonante",
           "frans.werkwoorden.er": "parler: de stam + de uitgang",
           "frans.werkwoorden.aller_faire": "je vais, je fais",
           "frans.werkwoorden.wie": "___ jouons → nous",
-          "frans.werkwoorden.tabel": "de zes vormen van één werkwoord"}
+          "frans.werkwoorden.tabel": "de zes vormen van één werkwoord",
+          "frans.werkwoorden.futur_proche": "demain, je vais jouer",
+          "frans.werkwoorden.passe_compose": "hier, j'ai joué",
+          "frans.werkwoorden.welke_tijd": "nu, toekomst of verleden?",
+          "frans.werkwoorden.omzetten": "je joue → je vais jouer"}
 
 
 def oefenaar(kern, domein):
@@ -41,7 +45,7 @@ FRANS = Vak("frans", "Frans", (
            "woorden per thema, met le en la; de getallen"),
     Domein("frans.lidwoorden", LIDWOORDEN, tuple(oefenaar(o, LIDWOORDEN) for o in FL.ONDERWERPEN),
            "le, la, un, une, du; mannelijk en vrouwelijk"),
-    Domein("frans.werkwoorden", WERKWOORDEN, tuple(oefenaar(o, WERKWOORDEN) for o in FWW.ONDERWERPEN),
+    Domein("frans.werkwoorden", WERKWOORDEN, tuple(oefenaar(o, WERKWOORDEN) for o in FWW.ONDERWERPEN + FT.ONDERWERPEN),
            "être, avoir, -er, aller, faire; futur proche, passé composé"),
     Domein("frans.voornaamwoorden", "Voornaamwoorden", (), "je, moi, mon, ce, quel"),
     Domein("frans.zinnen", "Zinnen en vragen", (), "zinnen bouwen, vragen stellen, ne … pas"),

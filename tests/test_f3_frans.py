@@ -98,7 +98,7 @@ class TestLijst(unittest.TestCase):
         for o in F.ONDERWERPEN:
             self.assertEqual(leerlijnen.valideer(leerlijnen.laad(o.id)), [])
         ids = [o.id for v in CU.VAKKEN for d in v.domeinen if d.id == "frans.werkwoorden" for o in d.onderwerpen]
-        self.assertEqual(ids, [o.id for o in F.ONDERWERPEN])
+        self.assertEqual(ids[:len(F.ONDERWERPEN)], [o.id for o in F.ONDERWERPEN])   # F4 komt erachter
 
 
 class TestNakijken(unittest.TestCase):

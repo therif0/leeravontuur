@@ -142,6 +142,12 @@ class WerkwoordInvoer(StappenHulp):
                     s.put(y, x, "Toen:", "dim")
                 y += self.leg_zin(s, y, x + 7, breed - 7, self.buf, "veld")
         else:
+            boven = getattr(self.zin, "boven", "")  # Frans, Omzetten: de zin die je omzet
+            if boven:
+                for regel in textwrap.wrap(boven, breed):
+                    if s:
+                        s.put(y, x, regel, "dim")
+                    y += 1
             y += self.leg_zin(s, y, x, breed, self.buf if stap.naam == "vorm" else None, "veld")
         if stap.soort == "keuze":
             y += 1
@@ -176,12 +182,13 @@ class WerkwoordInvoer(StappenHulp):
         rijen; met s = None wordt er alleen gemeten."""
         zin = self.zin
         stukken = [dict(t=w) for w in zin.voor.split()]
+        plak = 0 if zin.voor.endswith("'") else 1  # Frans: Hier, j'___ (geen spatie na j')
         if vak is None:
-            stukken.append(dict(t=W.GAT, rol="bold"))
+            stukken.append(dict(t=W.GAT, rol="bold", spatie=plak))
         elif rol == "veld":
-            stukken.append(dict(t=vak, rol="veld", veld=max(len(zin.antwoord), len(vak), 8) + 2))
+            stukken.append(dict(t=vak, rol="veld", veld=max(len(zin.antwoord), len(vak), 8) + 2, spatie=plak))
         else:  # nagekeken: de juiste vorm, met een hoofdletter als de zin ermee begint
-            stukken.append(dict(t=vak if zin.voor else vak[:1].upper() + vak[1:], rol=rol))
+            stukken.append(dict(t=vak if zin.voor else vak[:1].upper() + vak[1:], rol=rol, spatie=plak))
         for i, w in enumerate(zin.na.split()):
             stukken.append(dict(t=w, spatie=0 if i == 0 and w[:1] in ".?!," else 1))
         if not zin.omzetten:
@@ -381,10 +388,10 @@ class WerkwoordInvoer(StappenHulp):
 # hoe een stap heet in het vak Stappen (de schermen met vakken)
 STAP_NAAM = {"wie": "wie", "getal": "één of meer", "stam": "stam", "regel": "regel", "kofschip": "'t kofschip",
              "pv": "pv", "soort": "zwak/sterk", "vorm": "vorm", "uitgang": "uitgang", "elisie": "je of j'",
-             "ww": "zijn/hebben"}
+             "ww": "zijn/hebben", "hulp": "avoir/être", "eerste": "1ste woord", "tweede": "2de woord"}
 
 # hoe een stap heet in "Juist, met een tweede kans bij: …"
 NAAM = {"wie": "wie het doet", "getal": "één of meer", "stam": "de stam", "regel": "de regel",
         "pv": "de persoonsvorm", "soort": "zwak of sterk",
         "kofschip": W.KOFSCHIP, "vorm": "de vorm", "uitgang": "de uitgang", "elisie": "je of j'",
-        "ww": "zijn of hebben"}
+        "ww": "zijn of hebben", "hulp": "avoir of être", "eerste": "het eerste woord", "tweede": "het tweede woord"}
