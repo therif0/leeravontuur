@@ -219,8 +219,6 @@ class TestScherm(Basis):
                             self.assertLessEqual(len(regel), b, regel)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class TestMeldingPast(unittest.TestCase):
@@ -242,3 +240,7 @@ class TestMeldingPast(unittest.TestCase):
             for code, tekst in (getattr(o, "DENKFOUT_TEKST", None) or {}).items():
                 with self.subTest(o=o.id, code=code):
                     self.assertLessEqual(len(regels(tekst, 54)), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

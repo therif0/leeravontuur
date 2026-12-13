@@ -58,9 +58,9 @@ gesprek) kan een programma als **dialoog met keuzes** oefenen.
 **5 onderwerpen** (domein Zinnen en vragen, dat al in het menu stond; ids nieuw):
 | Onderwerp | id | Voorbeeld | Niveaus |
 |---|---|---|---|
-| Zinnen maken | `frans.zinnen.bouwen` | *mange · Paul · une pomme* → *Paul mange une pomme.* (orden) | begin: zinnen · 5de: + ontkennend, vragen · 6de: + lange zinnen (mais, parce que) |
+| Zinnen maken | `frans.zinnen.bouwen` | *mange · une · Je · pomme.* → *Je mange une pomme.* (orden) | begin: zinnen · 5de: + ontkennend, vragen · 6de: + lange zinnen (mais, parce que) |
 | Ne … pas | `frans.zinnen.ontkennen` | *J'aime le foot.* → *Je n'aime pas le foot.* | begin: ne … pas, n' · 5de: + het lidwoord na pas · Heel moeilijk: + ne … plus, ne … jamais |
-| Vragen stellen | `frans.zinnen.vragen` | *___ habites-tu? — À Gand.* → Où | begin: vraagwoorden · 5de: + est-ce que · 6de: + qu'est-ce que |
+| Vragen stellen | `frans.zinnen.vragen` | *___ habites-tu? — J'habite à Gand.* → Où | begin: vraagwoorden · 5de: + est-ce que · 6de: + qu'est-ce que |
 | Antwoorden | `frans.zinnen.antwoorden` | *Tu as faim? — Non, …* → *je n'ai pas faim.* | begin: oui/non · 5de: + het antwoord bij een vraagwoord · 6de: + een gesprekje |
 | Et, mais, parce que | `frans.zinnen.verbinden` | *Je reste à la maison ___ il pleut.* → parce qu' | 6de: et, mais, ou, parce que, alors · Heel moeilijk: + quand, si |
 
@@ -86,6 +86,17 @@ na pas: de, de vraagwoorden en est-ce que, oui/non met een zin, de voegwoorden.
 4. Kleinere punten: *Ce soir.* bij *Quand arrives-tu?*, *mon vélo est cassé*, geen komma voor *omdat*, het
    Nederlands bij tennis, *trois euros* in de frituur, een derde keuze bij *J'habite à Gand*, een kaartje *Léa est
    fatiguée*, de vertaling bij de gesprekjes.
+
+### /code-review (medium) — verwerkt
+1. *Tu habites à Gand? — Non, j'habite à Liège.* had geen ne … pas, maar de uitleg zei "Non: de zin ontkennend" → het
+   kaartje is nu *Non, je n'habite pas à Gand.*
+2. De melding bij de verkeerde persoon zei alleen "tu → je, vous → nous", ook bij *Tes parents …?* (daar is het
+   *ils*) → "Over wie gaat de vraag? Tu → je, vous (jullie) → nous; over je zus of je ouders: elle, ils …"; de tip en
+   de uitleg zeggen het ook.
+3. De tip bij een lange zin rekende op een woordje ertussen; *Je ne vais pas à l'école, je suis malade* heeft een
+   komma → de tip noemt beide; *Après l'école, je joue au foot* is een gewone zin.
+4. Kleiner: een testklasse stond na `unittest.main()`; de voorbeelden in de changelog komen nu uit de lijst.
+5. "De vader beslist over namen": valt onder het goedgekeurde zelfstandige plan (#141); de namen staan onder Keuzes.
 
 ## Open vragen
 1. Een zinnenmachine (zinnen uit de woordenlijst laten maken) blijft voor later; nu een nagekeken lijst.

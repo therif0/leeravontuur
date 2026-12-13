@@ -27,7 +27,7 @@ DENKFOUTEN = {
     "fr_que_elisie": "que en qu' (si en s') verward (est-ce que il, parce que elle)",
     "fr_quest_ce_que": "est-ce que (ja of nee) en qu'est-ce que (wat?) verward",
     "fr_oui_non": "een antwoord dat niet past bij oui of non (Non, j'aime le foot)",
-    "fr_antwoord_persoon": "op een vraag met tu antwoorden met tu (Tu as faim? Oui, tu as faim)",
+    "fr_antwoord_persoon": "antwoorden over de verkeerde persoon (Tu as faim? Oui, tu as faim; Ta sœur …? je …)",
     "fr_antwoord_past": "een antwoord dat niet past bij het vraagwoord (Où …? À huit heures.)",
     "fr_gesprek": "een zin die niet past in het gesprek",
     "fr_vw_et": "et (en) gekozen waar een ander voegwoord past",
@@ -52,7 +52,7 @@ TEKST = {
     "fr_que_elisie": "Voor een klinker wordt que: qu' (qu'il, qu'elle). Si wordt alleen voor il en ils: s'il.",
     "fr_quest_ce_que": "Est-ce que vraagt ja of nee. Qu'est-ce que vraagt wat (het antwoord is een ding).",
     "fr_oui_non": "Oui = ja: dan zeg je de zin gewoon. Non = nee: dan maak je de zin ontkennend (ne … pas).",
-    "fr_antwoord_persoon": "Wie wordt er gevraagd? Op tu antwoord je met je, op vous (jullie) met nous.",
+    "fr_antwoord_persoon": "Over wie gaat de vraag? Tu → je, vous (jullie) → nous; over je zus of je ouders: elle, ils …",
     "fr_antwoord_past": "Lees het vraagwoord nog eens: past dit antwoord erbij?",
     "fr_gesprek": "Lees wat er net gezegd is. Past jouw zin daarbij?",
     "fr_vw_et": "Et = en: het tweede deel voegt iets toe. Lees het Nederlands nog eens.",
@@ -87,8 +87,8 @@ class Bouwen(_Zinnen):
                            "Na pas: de in plaats van un, une, des (pas de viande)."],
             "vraag": ["Een vraagwoord of est-ce que staat vooraan.",
                       "Na est-ce que: de gewone volgorde (wie, dan het werkwoord)."],
-            "lang": ["Zoek eerst de twee kleine zinnen, dan het woordje ertussen (mais, alors, parce que).",
-                     "Elke kleine zin: wie, dan het werkwoord, dan de rest."]}
+            "lang": ["Een lange zin heeft twee delen, met een komma of een woordje ertussen (mais, alors, parce que).",
+                     "Elk deel: wie, dan het werkwoord, dan de rest."]}
     KOP = {"zin": "DE VOLGORDE", "ontkennend": "NE … PAS", "vraag": "EEN VRAAG", "lang": "DE VOLGORDE"}
     SPIEKBRIEF = [
         ("Frans: een zin bouwen", "accent"), ("", ""),
@@ -242,7 +242,7 @@ class Antwoorden(_Zinnen):
     lijst_pad = "frans/antwoorden.json"
     prefix = "za"
     TIPS = {"ja_nee": ["Oui: zeg de zin gewoon. Non: maak de zin ontkennend (ne … pas).",
-                       "De vraag is met tu? Dan antwoord jij met je."],
+                       "Over wie gaat de vraag? Tu → je, vous → nous, ton frère → il."],
             "vraag_antwoord": ["Kijk naar het vraagwoord: waar, wanneer, wie, hoe, hoeveel, waarom?",
                                "Kies het antwoord dat daarop past."],
             "gesprek": ["Lees de laatste zin van het gesprek goed.",
@@ -276,7 +276,8 @@ class Antwoorden(_Zinnen):
         j = k["juist"]
         if k["soort"] == "ja_nee":
             return [f"{k['zin']}  —  {k['begin']}, {j}",
-                    "Oui: de zin gewoon." if k["begin"] == "Oui" else "Non: de zin ontkennend (ne … pas)."]
+                    "Oui: de zin gewoon." if k["begin"] == "Oui" else "Non: de zin ontkennend (ne … pas).",
+                    "Over wie gaat de vraag? Tu → je, vous → nous, ta sœur → elle."]
         if k["soort"] == "gesprek":
             return [f"Jij: {j}", f"({k['nl']})"]
         reden = next((r for w, r in REDEN if k["zin"].startswith(w)), "Het antwoord past bij de vraag.")
