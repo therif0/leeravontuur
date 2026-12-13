@@ -18,10 +18,11 @@ from ..kern.getal import fmt
 from ..kern.taal import spelling as SP
 from ..kern.klad import analyseer
 from ..kern.modellen import Getallenlijn, Wijzerklok
-from ..kern.werkwijze import (ACCENT_KLIK, GEEN_GETAL, HINTS, KLAD_HINT, KLAD_NAKIJKEN, LEEG, LOF, MAAK_KLAD, MEER_HULP,
+from ..kern.werkwijze import (GEEN_GETAL, HINTS, KLAD_HINT, KLAD_NAKIJKEN, LEEG, LOF, MAAK_KLAD, MEER_HULP,
                               NOG_EENS, NOG_EENS_MAATJE, NOG_NIET, ONLEESBAAR, SPIEK_TIP, kop_fout, kop_goed, soort_hint,
                               tip_titel, tip_zonder_nummer)
 from ..kern.wiskunde.grootheden import klok_cijfers
+from .accentbalk import accentbalk
 from .invoer import _Meetvlak
 from .kladblad import LEEG_ENTER, Kladblad, kort
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
@@ -44,21 +45,6 @@ def vraag_ruim(tekst):
         return tekst
     return re.sub(r" ([+−×:=])(?= |$)", r"  \1 ", tekst).strip()
 
-
-
-
-def accentbalk(s, y, x, breed, meten=False):
-    """Frans (F1): de letters met een accent, om op te klikken. Een klik is ("teken", "é"): hetzelfde als die letter
-    typen (scherm.teken_van). Geeft de rij eronder."""
-    s.put(y, x, ACCENT_KLIK[:breed], "dim")
-    for i, ch in enumerate(FA.ACCENTEN):
-        cx = x + len(ACCENT_KLIK) + 2 * i
-        if cx >= x + breed:
-            break
-        s.put(y, cx, ch, "accent2")
-        if not meten:
-            s.zones.voeg(y, cx, 1, 2, ("teken", ch))
-    return y + 1
 
 
 

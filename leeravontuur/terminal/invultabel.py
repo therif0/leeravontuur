@@ -5,8 +5,11 @@ lees_invul)."""
 
 import curses
 
+from ..kern.frans import accenten as FA
 from ..kern.modellen import invul_tekst, invul_waarden, lees_invul
+from ..kern.taal import spelling as SP
 from ..kern.werkwijze import GEEN_GETAL, HINTS
+from .accentbalk import accentbalk
 from .keuzes import _Object
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 
@@ -143,3 +146,95 @@ class InvultabelInvoer(_Object):
 
 
 INVOER = {"invultabel": InvultabelInvoer}
+
+
+class FransTabelInvoer(InvultabelInvoer):
+    """Frans (F3, 0.68): vervoegen in een tabel. Eén kolom met de vormen van één werkwoord (je … ils, elles); typen
+    met letters, de snelcodes (e' wordt é) en de letterbalk. Het vakje is juist volgens de kern (o.cel_juist: een accent
+    telt niet in de ASCII-modus, j'aime mag ook in het vakje van j'). ✔ of ✘ staat naast elk vakje."""
+    TEKENS = "'’- " + FA.SNEL_TEKENS
+
+    def __init__(self, v, o):
+        super().__init__(v, o)
+        self.hint = HINTS["frans_tabel"].replace(" (é = e')", "") if SP.ZONDER_TEKENS else HINTS["frans_tabel"]
+
+    def kop_b(self):
+        return max(len(k) for k in self.m.koppen) + 2
+
+    def cel_b(self):
+        juist = [j.strip() for j in str(self.v.antwoord).split(";")]
+        # + 6: het onderwerp mag erbij (elles parlent)
+        return max([len(c) for rij in self.m.rijen for c in rij if c] + [len(j) for j in juist] + [6]) + 4 + 6
+
+    def naast(self):
+        return True
+
+    def hoogte(self, nagekeken=False):
+        return len(self.m.rijen) + 2 + (0 if nagekeken or SP.ZONDER_TEKENS else 2)
+
+    def oordeel(self):
+        return [bool(b.strip()) and self.o.cel_juist(self.v, i, b) for i, b in enumerate(self.bufs)]
+
+    def teken(self, s, y, uitslag=None, hulp=False):
+        bezig = uitslag is None
+        kb, cw, x = self.kop_b(), self.cel_b(), self.x0
+        n = len(self.m.rijen)
+        s.put(y, x, "┌" + "─" * kb + "┬" + "─" * cw + "┐", "dim")
+        s.put(y + 1 + n, x, "└" + "─" * kb + "┴" + "─" * cw + "┘", "dim")
+        oordeel = None if bezig else self.oordeel()
+        self.cursor_pos = None
+        for r, rij in enumerate(self.m.rijen):
+            ry, cx = y + 1 + r, x + 2 + kb
+            s.put(ry, x, "│", "dim")
+            s.put(ry, x + 1, (" " + self.m.koppen[r]).ljust(kb), "bold")
+            s.put(ry, x + 1 + kb, "│", "dim")
+            if rij[0] is not None:
+                s.put(ry, cx, (" " + rij[0]).ljust(cw), "")
+            else:
+                i = self.lege.index((r, 0))
+                tekst = self.bufs[i]
+                if bezig:
+                    rol = "cursor" if i == self.cursor else "accent"
+                    s.put(ry, cx, (" " + (tekst or "·" * (cw - 3))).ljust(cw), rol)
+                    s.zones.voeg(ry, cx, 1, cw, ("cel", i))
+                    if i == self.cursor:
+                        self.cursor_pos = (ry, cx + 1 + len(tekst))
+                else:
+                    goed = oordeel[i]
+                    s.put(ry, cx, (" " + tekst).ljust(cw), "goedvak" if goed else "foutvak")
+                    s.put(ry, cx + cw + 2, "✔" if goed else "✘", "goed" if goed else "fout")
+            s.put(ry, cx + cw, "│", "dim")
+        if bezig and not SP.ZONDER_TEKENS:
+            accentbalk(s, y + n + 3, x, max(10, (self.breed or 60)))
+
+    def toets(self, k):
+        if isinstance(k, tuple) and k[0] != "teken":
+            return super().toets(k)
+        n = len(self.lege)
+        if k in (TAB, curses.KEY_DOWN):
+            self.cursor = (self.cursor + 1) % n
+        elif k == curses.KEY_UP:
+            self.cursor = (self.cursor - 1) % n
+        elif k in BACKSPACE:
+            self.bufs[self.cursor] = self.bufs[self.cursor][:-1]
+        elif k in ENTER:
+            return self.klaar()
+        else:
+            ch = teken_van(k)
+            buf = self.bufs[self.cursor]
+            if ch and (ch.isalpha() or ch in self.TEKENS) and len(buf) < self.cel_b() - 2:
+                self.bufs[self.cursor] = FA.snelcode(buf + ch)
+                self.melding = ""
+        return None
+
+    def klaar(self):
+        leeg = [i for i, b in enumerate(self.bufs) if not b.strip()]
+        if leeg:
+            self.cursor, self.melding, self.melding_rol = leeg[0], VUL_ALLES, "fout"
+            return None
+        tekst = "; ".join(b.strip() for b in self.bufs)
+        self.melding = ""
+        return tekst, self.o.lees_vraag(self.v, tekst)
+
+
+INVOER["frans_tabel"] = FransTabelInvoer

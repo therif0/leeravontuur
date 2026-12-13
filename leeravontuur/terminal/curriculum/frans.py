@@ -4,12 +4,13 @@ Wat nog niet gebouwd is, staat er al als een domein zonder onderwerpen: in het m
 Frans begint in het 5de leerjaar; de niveaus heten daarom "begin Frans", "5de leerjaar" … (kern/frans/woordenschat.py).
 """
 
-from ...kern.frans import getallen as FG, lidwoorden as FL, woordenschat as FW, woordveld as FV
+from ...kern.frans import getallen as FG, lidwoorden as FL, werkwoorden as FWW, woordenschat as FW, woordveld as FV
 from . import Domein, Onderwerp, Spiekbrief, Vak
 from . import modi as M
 
 WOORDENSCHAT = "Woordenschat"
 LIDWOORDEN = "Lidwoorden en naamwoorden"
+WERKWOORDEN = "Werkwoorden"
 
 
 UITLEG = {"frans.woordenschat.getallen": "0 tot 100, septante en nonante",
@@ -18,7 +19,12 @@ UITLEG = {"frans.woordenschat.getallen": "0 tot 100, septante en nonante",
           "frans.lidwoorden.deel": "du pain, pas de pain",
           "frans.lidwoorden.samen": "au parc, le livre du professeur",
           "frans.lidwoorden.bijvoeglijk": "mannelijk, vrouwelijk, meervoud",
-          "frans.lidwoorden.structuren": "à vélo, au printemps, j'ai dix ans"}
+          "frans.lidwoorden.structuren": "à vélo, au printemps, j'ai dix ans",
+          "frans.werkwoorden.etre_avoir": "je suis, j'ai; zijn of hebben?",
+          "frans.werkwoorden.er": "parler: de stam + de uitgang",
+          "frans.werkwoorden.aller_faire": "je vais, je fais",
+          "frans.werkwoorden.wie": "___ jouons → nous",
+          "frans.werkwoorden.tabel": "de zes vormen van één werkwoord"}
 
 
 def oefenaar(kern, domein):
@@ -35,7 +41,8 @@ FRANS = Vak("frans", "Frans", (
            "woorden per thema, met le en la; de getallen"),
     Domein("frans.lidwoorden", LIDWOORDEN, tuple(oefenaar(o, LIDWOORDEN) for o in FL.ONDERWERPEN),
            "le, la, un, une, du; mannelijk en vrouwelijk"),
-    Domein("frans.werkwoorden", "Werkwoorden", (), "être, avoir, -er, aller, faire; futur proche, passé composé"),
+    Domein("frans.werkwoorden", WERKWOORDEN, tuple(oefenaar(o, WERKWOORDEN) for o in FWW.ONDERWERPEN),
+           "être, avoir, -er, aller, faire; futur proche, passé composé"),
     Domein("frans.voornaamwoorden", "Voornaamwoorden", (), "je, moi, mon, ce, quel"),
     Domein("frans.zinnen", "Zinnen en vragen", (), "zinnen bouwen, vragen stellen, ne … pas"),
     Domein("frans.lezen", "Lezen en vertalen", (), "korte teksten, vertalen"),
