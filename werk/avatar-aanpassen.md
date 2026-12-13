@@ -1,6 +1,6 @@
 # Meer keuze voor de avatar
 
-**Status:** in aanbouw (Fasen B+C samen, 0.74.0; branch `avatar-aanpassen-fasen-b-c`).
+**Status:** in aanbouw (Fasen B+C samen, 0.74.0; PR #172).
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** Fasen B+C samen bouwen in 0.74.0; Fase D blijft voorstel.
@@ -94,7 +94,7 @@ het sparen voor 1.111 punten past en rekent juist.
 - **Bewijs:** 24 gerichte tests; volledige suite 1.438 geslaagd, 1 overgeslagen; `git diff --check`; terminaltest op
   80×24.
 
-## Resultaat Fasen B+C (PR volgt)
+## Resultaat Fasen B+C (PR #172)
 
 - **Gebouwd:** onafhankelijke lagen voor gezichtstekens, kleding, handvoorwerpen en aura; sterrenbeeldschmink
   (2.000), aurora-aura (3.000) en komeetkroon (5.000) als cosmetische spaardoelen.
@@ -105,6 +105,7 @@ het sparen voor 1.111 punten past en rekent juist.
   garderobe, versieringen en lange winkelnaam.
 - **Afwijkingen:** de winkel bundelt accessoires, gezicht, kleding en handvoorwerpen onder **Versieringen** zodat het
   hoofdmenu onder de limiet van tien keuzes blijft. De kast toont de elf lagen compact, één per regel.
+- **PR:** [#172](https://github.com/therif0/leeravontuur/pull/172).
 
 ## Fasen
 
@@ -112,7 +113,7 @@ het sparen voor 1.111 punten past en rekent juist.
 - **B+C (0.74.0, samen):** sproeten, blozende wangen, stersticker, pleister, kattenstrepen, schminkstreep en
   sterrenbeeldschmink; sjaal, vlinderdas, hoodieboord, korte cape; boekje, bloem, kompas; aurora-aura en
   komeetkroon. Losse lagen laten items combineren met de oude accessoires. De zeldzame reeks kost 2.000, 3.000 en
-  5.000 punten. Gebouwd; PR volgt.
+  5.000 punten. Gebouwd in [PR #172](https://github.com/therif0/leeravontuur/pull/172).
 - **D (geparkeerd in `docs/todo.md`):** Achievements-unlocks op basis van punten en vaardigheidspunten zodra
   Achievement Mode gebouwd en afgesproken is; daarnaast maatwerkavatar(s) voor scholen.
 
