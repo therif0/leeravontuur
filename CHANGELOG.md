@@ -2,6 +2,22 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.71.0 — Frans: zinnen en vragen
+- **Nieuw domein: Zinnen en vragen**, met vijf onderwerpen. Het Nederlands staat er altijd bij.
+  - **Zinnen maken:** zet de stukken in de juiste volgorde (met de pijltjes of de muis): *mange · Paul · une pomme* →
+    *Paul mange une pomme.* Later ook met *ne … pas*, een vraag en (in het 6de) een lange zin met *mais* of
+    *parce que*.
+  - **Ne … pas:** *J'aime le foot.* → *Je n'aime pas le foot.* Met de valkuilen: *ne* vergeten, *pas* op de
+    verkeerde plaats, *pas un chien* (het wordt *pas de chien*) en *pas le chocolat* (dat blijft). Op Heel moeilijk
+    ook *ne … plus* (niet meer) en *ne … jamais* (nooit).
+  - **Vragen stellen:** het vraagwoord bij een antwoord (*___ habites-tu? — À Gand.* → Où), *est-ce que* en in het
+    6de *qu'est-ce que*.
+  - **Antwoorden:** *Tu as faim? — Non, …* → *je n'ai pas faim.* In het 6de ook een gesprekje (in de frituur, bij de
+    bakker): je leest wat er net gezegd is en kiest wat jij zegt.
+  - **Et, mais, parce que** (6de leerjaar): *Je reste à la maison ___ il pleut.* → parce qu'.
+- Een lange uitleg na een fout stopt nooit meer halverwege: past ze niet, dan valt "Probeer nog eens." weg (het
+  Maatje zegt het ook). Dat gold ook voor sommige meldingen in Lidwoorden en Voornaamwoorden.
+
 ## 0.70.0 — Frans: voornaamwoorden
 - **Nieuw domein: Voornaamwoorden**, met zes onderwerpen. Je kiest altijd met één klik; het lidwoord staat tussen
   haakjes, zodat je nooit moet raden of een woord mannelijk of vrouwelijk is.
