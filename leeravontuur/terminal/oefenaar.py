@@ -61,7 +61,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         jaren = [leerjaren.leerjaar_voor_niveau(eigen, i) for i in range(len(leerjaren.NIVEAUS))]
         kan = [o.aangeboden(j) for j in jaren]
         vanaf = next((j for j in leerjaren.LEERJAREN if o.aangeboden(j)), None)
-        opties = [(naam, leerjaren.NAMEN[j] + ("" if kan[i] else f"  (pas vanaf het {leerjaren.NAMEN[vanaf]})"))
+        opties = [(naam, o.jaar_naam(j) + ("" if kan[i] else f"  (pas vanaf het {leerjaren.NAMEN[vanaf]})"))
                   for i, ((naam, _), j) in enumerate(zip(leerjaren.NIVEAUS, jaren))]
         start = min((i for i in range(len(kan)) if kan[i]), key=lambda i: (abs(i - 1), -i), default=1)
         info = [f"Jouw leerjaar: {leerjaren.NAMEN[eigen]}"]
@@ -75,7 +75,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
     def start(self, o, vorm, niveau):
         jaar = leerjaren.leerjaar_voor_niveau(self.app.inst.leerjaar, niveau)
         self.niveau = niveau
-        soort = f"{o.naam} · {leerjaren.NIVEAUS[niveau][0]} ({leerjaren.NAMEN[jaar]})"
+        soort = f"{o.naam} · {leerjaren.NIVEAUS[niveau][0]} ({o.jaar_naam(jaar)})"
         if vorm == "vrij":
             self.vrij_oefenen(o, jaar, soort)
         else:

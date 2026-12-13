@@ -30,9 +30,16 @@ _WOORDSOORTEN_KLEURENBLIND = {
 # de schermen met vakken (werk/afgewerkt/schermen.md, de vader 22/11): de vraag in oranje op een donkergrijze band, de cursor waar
 # je invult donkergeel, de rand van een vak gedimd (het vak waar je typt: in een kleur). Een vraagstuk: de vraagzin in
 # het oranje van de vraag, zonder band (de vader, 4/12; werk/afgewerkt/vraagstukken-scherm.md).
+# Frans (F1, docs/plan.md D2): het lidwoord in een kleur, zodat het geslacht mee onthouden wordt: le blauw, la rood,
+# l' en les een eigen kleur (die zeggen het geslacht niet). Het lidwoord staat er altijd bij (de kleur is een extra).
+FRANS_ROLLEN = ("fr_le", "fr_la", "fr_l")
+_FRANS = {"fr_le": ((75, "blauw"), -1, True), "fr_la": ((203, "rood"), -1, True), "fr_l": ((177, "magenta"), -1, True)}
+_FRANS_KLEURENBLIND = {"fr_le": ((33, "cyaan"), -1, True), "fr_la": ((208, "geel"), -1, True),
+                       "fr_l": ((175, "magenta"), -1, True)}
 VAK_ROLLEN = ("vraag", "band", "invulcursor", "rand", "rand_focus", "vraagzin")
 ROLLEN = ("titel", "voet", "knop", "bold", "dim", "goed", "fout", "accent", "accent2",
-          "cursor", "goedvak", "foutvak", "veld", "info", *ZINSDEEL_ROLLEN, *WOORDSOORT_ROLLEN, *VAK_ROLLEN)
+          "cursor", "goedvak", "foutvak", "veld", "info", *ZINSDEEL_ROLLEN, *WOORDSOORT_ROLLEN, *VAK_ROLLEN,
+          *FRANS_ROLLEN)
 
 # kleur = naam (8 kleuren) of (nummer bij 256 kleuren, naam bij 8 kleuren); -1 = achtergrond van de terminal
 _ZWART, _WIT = "zwart", "wit"
@@ -48,7 +55,7 @@ PALETTEN = {
         "z_pv": ("zwart", (227, "geel"), False), "z_o": ("zwart", (117, "cyaan"), False),
         "z_lv": ("zwart", (120, "groen"), False), "z_mv": ("zwart", (213, "magenta"), False),
         "z_wwg": ("zwart", (215, "rood"), False), "z_nwg": ("zwart", (215, "rood"), False),
-        "z_bwb": ("zwart", (183, "wit"), False), **_WOORDSOORTEN,
+        "z_bwb": ("zwart", (183, "wit"), False), **_WOORDSOORTEN, **_FRANS,
         "vraag": ((208, "geel"), (236, "zwart"), True), "band": (_WIT, (236, "zwart"), False),
         "invulcursor": ("zwart", (178, "geel"), False), "rand_focus": ("cyaan", -1, True),
         "vraagzin": ((208, "geel"), -1, True),
@@ -64,7 +71,7 @@ PALETTEN = {
         "z_pv": ("zwart", (227, "geel"), False), "z_o": ("zwart", (117, "cyaan"), False),
         "z_lv": (_WIT, (36, "groen"), True), "z_mv": ("zwart", (175, "magenta"), False),
         "z_wwg": ("zwart", (214, "rood"), False), "z_nwg": ("zwart", (214, "rood"), False),
-        "z_bwb": (_WIT, (25, "blauw"), True), **_WOORDSOORTEN_KLEURENBLIND,
+        "z_bwb": (_WIT, (25, "blauw"), True), **_WOORDSOORTEN_KLEURENBLIND, **_FRANS_KLEURENBLIND,
         "vraag": (_WIT, (236, "zwart"), True), "band": (_WIT, (236, "zwart"), False),  # oranje = fout hier
         "invulcursor": ("zwart", (255, "wit"), False), "rand_focus": (_WIT, -1, True),
         "vraagzin": (_WIT, -1, True),  # oranje = fout hier
@@ -80,7 +87,7 @@ PALETTEN = {
         "z_pv": ("zwart", (227, "geel"), False), "z_o": ("zwart", (117, "cyaan"), False),
         "z_lv": (_WIT, (36, "groen"), True), "z_mv": ("zwart", (175, "magenta"), False),
         "z_wwg": ("zwart", (214, "rood"), False), "z_nwg": ("zwart", (214, "rood"), False),
-        "z_bwb": (_WIT, (25, "blauw"), True), **_WOORDSOORTEN_KLEURENBLIND,
+        "z_bwb": (_WIT, (25, "blauw"), True), **_WOORDSOORTEN_KLEURENBLIND, **_FRANS_KLEURENBLIND,
         "vraag": (_WIT, (236, "zwart"), True), "band": (_WIT, (236, "zwart"), False),  # oranje = fout hier
         "invulcursor": ("zwart", (255, "wit"), False), "rand_focus": (_WIT, -1, True),
         "vraagzin": (_WIT, -1, True),  # oranje = fout hier
@@ -92,6 +99,7 @@ PALETTEN = {
         "accent": ("wit", -1, True), "accent2": ("wit", -1, True),
         "cursor": ("zwart", "wit", False), "goedvak": ("zwart", "wit", False),
         "foutvak": ("zwart", "wit", False), "info": ("wit", -1, False),
+        **{rol: ("wit", -1, True) for rol in FRANS_ROLLEN},  # het lidwoord staat er altijd bij
         **{rol: ("zwart", "wit", False) for rol in (*ZINSDEEL_ROLLEN, *WOORDSOORT_ROLLEN)},  # hoog contrast: het verschil zit in de afkorting
         "vraag": ("zwart", "wit", True), "band": ("zwart", "wit", False), "invulcursor": ("zwart", "wit", False),
         "rand_focus": ("wit", -1, True), "vraagzin": ("wit", -1, True),
@@ -109,6 +117,7 @@ def _mono():
         "veld": A.A_UNDERLINE, "info": 0, "": 0,
         **{rol: A.A_REVERSE | (A.A_UNDERLINE if rol == "z_pv" else 0) for rol in ZINSDEEL_ROLLEN},
         **{rol: A.A_REVERSE for rol in WOORDSOORT_ROLLEN},
+        "fr_le": A.A_BOLD, "fr_la": A.A_BOLD | A.A_UNDERLINE, "fr_l": A.A_UNDERLINE,
         "vraag": A.A_REVERSE | A.A_BOLD, "band": A.A_REVERSE, "invulcursor": A.A_REVERSE,
         "rand": A.A_DIM, "rand_focus": A.A_BOLD, "vraagzin": A.A_BOLD,
     }

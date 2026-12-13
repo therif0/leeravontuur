@@ -2,6 +2,7 @@
 klad. De teksten voor het kind staan in kern/werkwijze.py. Eén plaats voor de Oefenaar en de vakken die hij tekent (oefenscherm, taalvakken,
 vraagstukvakken)."""
 
+from ..kern.frans import accenten as FA
 from . import balk as B
 from . import invultabel as IT
 from . import keuzes as K
@@ -18,8 +19,8 @@ from . import woordsoorten as WS
 from . import zinsdelen as ZD
 
 REEKS = 10
-VAK = {"klokwoord": 22, "getalwoord": 44, "tekst": 24, "spelling": 20}  # breedte van het antwoordvak (anders VAK_STANDAARD)
-EXTRA_TEKENS = {"spelling": "'’"}  # wat een gewoon antwoordvak hier ook neemt (Scherm.bewerk): auto's
+VAK = {"klokwoord": 22, "getalwoord": 44, "tekst": 24, "spelling": 20, "frans": 24}  # breedte van het antwoordvak (anders VAK_STANDAARD)
+EXTRA_TEKENS = {"spelling": "'’", "frans": FA.SNEL_TEKENS}  # wat een gewoon antwoordvak hier ook neemt (Scherm.bewerk): auto's
 VAK_STANDAARD = 12
 # invoersoorten met een eigen invoer-object
 INVOER = {**R.INVOER, **B.INVOER, **K.INVOER, **IT.INVOER, **RV.INVOER, **VI.INVOER, **SP.INVOER, **SC.INVOER,

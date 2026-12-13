@@ -52,9 +52,10 @@ class Vak:
 
 
 def _vakken():
+    from .frans import FRANS
     from .taal import TAAL
     from .wiskunde import GROEPEN, WISKUNDE
-    return (WISKUNDE, TAAL), dict(GROEPEN)
+    return (WISKUNDE, TAAL, FRANS), dict(GROEPEN)
 
 
 VAKKEN, GROEPEN = _vakken()  # VAKKEN: volgorde = volgorde in het hoofdmenu
