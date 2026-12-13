@@ -41,6 +41,8 @@ BEWAARD = {
     "frans.werkwoorden.welke_tijd", "frans.werkwoorden.omzetten",
     "frans.voornaamwoorden.onderwerp", "frans.voornaamwoorden.beklemtoond", "frans.voornaamwoorden.bezittelijk",
     "frans.voornaamwoorden.aanwijzend", "frans.voornaamwoorden.vragend", "frans.voornaamwoorden.lijdend",
+    "frans.zinnen.bouwen", "frans.zinnen.ontkennen", "frans.zinnen.vragen", "frans.zinnen.antwoorden",
+    "frans.zinnen.verbinden",
     "wiskunde.eenheden.omzetten",
     "wiskunde.getallen.plaatswaarde", "wiskunde.getallen.afronden", "wiskunde.getallen.deelbaarheid",
     "wiskunde.getallen.getallenlijn",

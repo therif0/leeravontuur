@@ -26,7 +26,7 @@ from .accentbalk import accentbalk
 from .invoer import _Meetvlak
 from .kladblad import LEEG_ENTER, Kladblad, kort
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
-from .tekst import hint_regels, regels, uitleg_regels
+from .tekst import hint_regels, melding_regels, regels, uitleg_regels
 from .werkwijze import ANTWOORD, EXTRA_TEKENS, GEEN_TWEEDE_KANS, INVOER, KLAD, KLAD_BREED, VAK, VAK_STANDAARD
 
 RUSTIG = curses.KEY_F3  # Rustig: alleen Vraag, Antwoord en Klad (de keuze van het kind wordt onthouden)
@@ -353,7 +353,7 @@ class GewoneVraag:
             if meten:
                 fy += 1
             else:
-                mel = regels(t.melding, fw)[:max(1, min(I.MELDING_MAX, max_y - fy))] if t.melding and not in_klad else []  # voor de hint
+                mel = melding_regels(t.melding, fw, max(1, min(I.MELDING_MAX, max_y - fy))) if t.melding and not in_klad else []  # voor de hint
                 hint = hint_regels(HINTS.get(soort_hint(v), HINTS["getal"]), fw)[:max(0, max_y - fy - max(1, len(mel)))]
                 fy = vak.melding_hint(s, fy, fx, mel, t.melding_rol, hint)  # de hint tot max_y (#86)
         else:

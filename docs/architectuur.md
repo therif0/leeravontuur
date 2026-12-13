@@ -310,6 +310,12 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   vragend, lijdend), gemaakt met een script uit de woordenlijst: het lidwoord tussen haakjes komt uit de lijst. Altijd
   kiezen; elke foute keuze heeft een denkfout. `Kaartjes.voor_niveau(k, p)` (nieuw) laat een onderwerp een kaartje per
   niveau aanpassen: Quel krijgt vanaf het 6de ook quels en quelles als keuze (met `diagnose_extra`).
+- **Zinnen en vragen** (0.71, `kern/frans/zinnen.py`): vijf onderwerpen op het kaartjesraamwerk, elk met een eigen
+  lijst in `inhoud/frans/` (bouwen, ontkennen, vragen, antwoorden, verbinden). Zinnen maken is de vorm `orden`
+  (de stukken in een kolom, zoals Zin bouwen in Taal); `Bouwen.diagnose_extra` herkent pas op de verkeerde plaats en
+  est-ce que met een omgekeerde volgorde. De rest is kiezen; een gesprekje zet de laatste beurten in `tekst` (de
+  regels boven de keuzes). De titels verschillen van Taal (*Zinnen maken*, *Et, mais, parce que*): één titel = één
+  spiekbrief. `terminal/tekst.melding_regels` laat " Probeer nog eens." weg als een melding anders niet past.
 - **Invoer `frans_tabel`** (`FransTabelInvoer` in `terminal/invultabel.py`): de invultabel met tekstcellen (het model
   is een `Invultabel` met de 6 personen als koppen), ✔/✘ per cel via `o.cel_juist`, de letterbalk onder de tabel.
 - **Leerstof bij taalvakken:** `terminal/taalvakken.py` houdt de leerstof ook dicht als `leerstof_tijdens_vraag` uit

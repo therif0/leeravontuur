@@ -3,6 +3,8 @@
 import re
 import textwrap
 
+from ..kern.werkwijze import NOG_EENS
+
 # de spatie in 9 971 683 (daar breekt een getal nooit), in € 6 (het bedrag blijft bij het euroteken) en in 50 g
 # (een maat blijft bij haar eenheid, 0.50)
 _EENHEDEN = "km|hm|dam|m|dm|cm|mm|kg|hg|dag|g|dg|cg|mg|hl|dal|l|dl|cl|ml|°C|ha|u|min|s"
@@ -16,6 +18,15 @@ def regels(tekst, breed, inspring=""):
     """De tekst gebroken op breed (minstens één regel, ook als de tekst leeg is); een groot getal blijft heel."""
     vast = _DUIZENDTAL.sub(_VAST, tekst)
     return [r.replace(_VAST, " ") for r in textwrap.wrap(vast, breed, subsequent_indent=inspring)] or [""]
+
+
+def melding_regels(tekst, breed, hoogstens):
+    """Een melding in hoogstens zoveel regels. Past ze niet, dan valt eerst " Probeer nog eens." weg (het Maatje zegt
+    het ook), zodat de uitleg zelf nooit halverwege stopt (F6: "Probeer nog" bleef staan)."""
+    uit = regels(tekst, breed)
+    if len(uit) > hoogstens and tekst.endswith(NOG_EENS):
+        uit = regels(tekst[:-len(NOG_EENS)], breed)
+    return uit[:hoogstens]
 
 
 def hint_regels(tekst, breed):

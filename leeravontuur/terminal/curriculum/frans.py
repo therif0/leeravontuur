@@ -5,7 +5,7 @@ Frans begint in het 5de leerjaar; de niveaus heten daarom "begin Frans", "5de le
 """
 
 from ...kern.frans import getallen as FG, lidwoorden as FL, tijden as FT, werkwoorden as FWW, woordenschat as FW, woordveld as FV
-from ...kern.frans import voornaamwoorden as FVN
+from ...kern.frans import voornaamwoorden as FVN, zinnen as FZ
 from . import Domein, Onderwerp, Spiekbrief, Vak
 from . import modi as M
 
@@ -13,6 +13,7 @@ WOORDENSCHAT = "Woordenschat"
 LIDWOORDEN = "Lidwoorden en naamwoorden"
 WERKWOORDEN = "Werkwoorden"
 VOORNAAMWOORDEN = "Voornaamwoorden"
+ZINNEN = "Zinnen en vragen"
 
 
 UITLEG = {"frans.woordenschat.getallen": "0 tot 100, septante en nonante",
@@ -36,7 +37,12 @@ UITLEG = {"frans.woordenschat.getallen": "0 tot 100, septante en nonante",
           "frans.voornaamwoorden.bezittelijk": "mon vélo, ma sœur, mes amis",
           "frans.voornaamwoorden.aanwijzend": "ce chien, cet arbre, cette fille",
           "frans.voornaamwoorden.vragend": "quel jour? quelle heure?",
-          "frans.voornaamwoorden.lijdend": "je le mange, je la vois"}
+          "frans.voornaamwoorden.lijdend": "je le mange, je la vois",
+          "frans.zinnen.bouwen": "de stukjes in de juiste volgorde",
+          "frans.zinnen.ontkennen": "je ne mange pas, pas de pain",
+          "frans.zinnen.vragen": "est-ce que …? où? quand? pourquoi?",
+          "frans.zinnen.antwoorden": "oui, non, parce que …",
+          "frans.zinnen.verbinden": "et, mais, ou, parce que, quand"}
 
 
 def oefenaar(kern, domein):
@@ -57,7 +63,8 @@ FRANS = Vak("frans", "Frans", (
            "être, avoir, -er, aller, faire; futur proche, passé composé"),
     Domein("frans.voornaamwoorden", VOORNAAMWOORDEN, tuple(oefenaar(o, VOORNAAMWOORDEN) for o in FVN.ONDERWERPEN),
            "je, moi, mon, ce, quel"),
-    Domein("frans.zinnen", "Zinnen en vragen", (), "zinnen bouwen, vragen stellen, ne … pas"),
+    Domein("frans.zinnen", ZINNEN, tuple(oefenaar(o, ZINNEN) for o in FZ.ONDERWERPEN),
+           "zinnen bouwen, vragen stellen, ne … pas"),
     Domein("frans.lezen", "Lezen en vertalen", (), "korte teksten, vertalen"),
     Domein("frans.cultuur", "Cultuur", (), "Frankrijk, België en de Franstalige wereld"),
     Domein("frans.uit_het_hoofd", "Van buiten leren", (), "een tekstje stap voor stap van buiten"),

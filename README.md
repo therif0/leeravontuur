@@ -199,8 +199,10 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   toekomst** (*demain, je vais jouer*), **de passé composé** (*hier, j'ai joué*, met être bij aller en arriver),
   **Welke tijd?** en **Omzetten** naar een andere tijd, stap voor stap (het eerste en het tweede woord). Sinds 0.70
   **Voornaamwoorden**: il/elle (ook voor dingen), moi/toi/lui, mon/ma/mes (sa maison = zijn én haar huis),
-  ce/cet/cette/ces, quel/quelle en in het 6de le/la/les vóór het werkwoord. De andere domeinen (zinnen, lezen …)
-  komen in de volgende versies.
+  ce/cet/cette/ces, quel/quelle en in het 6de le/la/les vóór het werkwoord. Sinds 0.71 **Zinnen en vragen**: zinnen
+  maken (de stukken ordenen), ne … pas (ook pas de, en ne … plus/jamais), vragen stellen (vraagwoorden, est-ce que),
+  antwoorden (ook een gesprekje in de frituur) en et/mais/parce que. De andere domeinen (lezen, cultuur …) komen in
+  de volgende versies.
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er
