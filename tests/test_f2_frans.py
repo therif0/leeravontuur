@@ -98,7 +98,7 @@ class TestLijsten(unittest.TestCase):
     def test_leerlijnen(self):
         for o in ALLE:
             self.assertEqual(leerlijnen.valideer(leerlijnen.laad(o.id)), [], o.id)
-        self.assertEqual(L.LIDWOORD.jaar_naam("4"), "begin Frans (5de leerjaar)")
+        self.assertEqual(L.LIDWOORD.jaar_naam("4"), "begin Frans, 5de leerjaar")
         # begin Frans: alleen le/la/un/une bij een woord met een medeklinker
         ks = L.LIDWOORD.kaartjes(L.LIDWOORD.parameters("4"))
         self.assertTrue(ks)

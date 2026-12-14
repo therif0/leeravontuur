@@ -231,10 +231,20 @@ class NaarFrans(_Lezen):
                 return "fl_volgorde"
         return None
 
+    OOK_GOED_MAX = 2   # F9: een muur van 8 varianten leest een kind niet; de rest telt wel als juist
+
     def uitleg_auto(self, k):
         eerste, *ook = juiste(k)
-        ook = [j for j in ook if j.replace(",", "") != eerste.replace(",", "")]   # zonder komma: geen andere vorm
-        return [f"{k['nl']}  =  {eerste}"] + (["Ook goed: " + " · ".join(ook)] if ook else [])
+        gezien, anders = {eerste.replace(",", "")}, []
+        for j in ook:   # zonder komma: geen andere vorm (Demain, j'irai = Demain j'irai)
+            if j.replace(",", "") not in gezien:
+                gezien.add(j.replace(",", ""))
+                anders.append(j)
+        if not anders:
+            return [f"{k['nl']}  =  {eerste}"]
+        rest = len(anders) - self.OOK_GOED_MAX
+        return [f"{k['nl']}  =  {eerste}",
+                "Ook goed: " + " · ".join(anders[:self.OOK_GOED_MAX]) + (f" (en nog {rest} andere)" if rest > 0 else "")]
 
 
 class Raden(_Lezen):

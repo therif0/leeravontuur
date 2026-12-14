@@ -14,6 +14,7 @@ from ..kern.getal import fmt
 from ..kern.modellen import (Breukbalk, Breukbalken, Diagram, Figuur, Getallenlijn, Grondplan, Groepjes, Hoek, Honderdveld,
                              Kaart, Meetschaal, Procentstrook, Rasterveld, Tabel, Tekstje, Wijzerklok)
 from . import thema
+from .tekst import leesbaar
 
 HOOGTE = 4
 
@@ -213,6 +214,7 @@ def teken_tekstje(s, y, m, x0=8):
     for i, stukken in enumerate(m.regels):
         x = x0 + 4
         for tekst, soort in stukken:
+            tekst = leesbaar(tekst)   # ASCII: sœur als soeur (#177)
             s.put(y + top + i, x, tekst, ROL_STUK.get(soort, ""))
             x += len(tekst)
         breed = max(breed, x - x0 - 2)

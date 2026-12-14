@@ -54,6 +54,16 @@ ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 
               "breuk_gestapeld": "Typ de teller, dan / (of ↓) en de noemer, bv. 3/4."}
 
 
+def hint_voor(v):
+    """De hint onder het antwoordvak (HINTS). In de ASCII-modus zonder de snelcodes van Frans: é ziet er daar uit als
+    e en accenten tellen er niet mee, dus "e = e'" zou onzin zijn (#177)."""
+    from .taal import spelling as SP   # hier, niet bovenaan: spelling gebruikt de kern al bij het laden
+    soort = soort_hint(v)
+    if soort in ("frans", "frans_zn") and SP.ZONDER_TEKENS:
+        return HINTS[soort].split(" é = ")[0]
+    return HINTS.get(soort, HINTS["getal"])
+
+
 def soort_hint(v):
     """De sleutel in HINTS en ONLEESBAAR voor deze vraag: de soort invoer, of "vergelijk_gelijk" als ≤ en ≥ mogen."""
     if v.invoer == "vergelijk" and isinstance(v.data, dict) and v.data.get("met_gelijk"):

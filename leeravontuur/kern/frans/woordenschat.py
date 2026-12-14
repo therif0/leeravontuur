@@ -28,7 +28,7 @@ LIJST = "frans/woorden.json"
 PREFIX = "fr"
 LEES, SCHRIJF = ("lees_kies", "lees_typ"), ("schrijf_kies", "schrijf_typ")
 # hoe een niveau heet bij Frans (Frans begint in het 5de: "4" is de eerste maanden)
-JAAR_NAAM = {"3": "begin Frans (5de leerjaar)", "4": "begin Frans (5de leerjaar)", "5": "5de leerjaar",
+JAAR_NAAM = {"3": "begin Frans, 5de leerjaar", "4": "begin Frans, 5de leerjaar", "5": "5de leerjaar",
              "6": "6de leerjaar", "m1": "1ste middelbaar", "m2": "2de middelbaar"}
 # de kleur van het lidwoord (terminal/thema.py): le blauw, la rood, l' en les een eigen kleur (de vader, docs/plan.md)
 ROL = {"le": "fr_le", "la": "fr_la", "l'": "fr_l", "les": "fr_l"}

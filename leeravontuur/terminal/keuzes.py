@@ -10,6 +10,7 @@ from ..kern.modellen import LETTERS, orden_tekst
 from ..kern.werkwijze import HINTS
 from .invoer import Plaats
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, teken_van
+from .tekst import leesbaar
 
 BREED = 60  # zo breed hoogstens zonder vak
 
@@ -59,7 +60,7 @@ class MeerkeuzeInvoer(_Object):
                     teken, rol = "✘", "fout"
                 else:
                     continue
-            stukken = textwrap.wrap(f"{LETTERS[j]}) {optie}", self.breed_tekst() - 2, subsequent_indent="   ") or [""]
+            stukken = textwrap.wrap(leesbaar(f"{LETTERS[j]}) {optie}"), self.breed_tekst() - 2, subsequent_indent="   ") or [""]
             for k, stuk in enumerate(stukken):
                 uit.append(((f"{teken} " if k == 0 else "  ") + stuk, rol, ("optie", j) if bezig else None))
         return uit
