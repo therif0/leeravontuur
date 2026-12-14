@@ -7,7 +7,7 @@ Leeravontuur is een leerprogramma in de terminal voor kinderen in Vlaanderen. He
 is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit tot rekenen, taal en Frans
 (zie [het plan](docs/plan.md)).
 
-**Wat er nu in zit (versie 0.76.0, bèta):**
+**Wat er nu in zit (versie 0.77.0, bèta):**
 - **Windows:** bij de release staat een zip met `Leeravontuur.exe`. Uitpakken en starten; Python hoef je niet te installeren.
 - **Mijn avatar:** combineer gezichtstekens, kleding en handvoorwerpen; spaar voor sterrenbeeldschmink,
   een aurora-aura of de komeetkroon.
@@ -208,7 +208,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   teksten met vragen en "waar staat het?", vertalen naar het Nederlands en naar het Frans (kiezen, in het 6de ook
   typen) en woorden raden (ook valse vrienden). Sinds 0.76 **Cultuur** (weetjes over België en de Franstalige wereld),
   **Van buiten leren** (een tekstje dat stap voor stap woorden verliest, ook een eigen tekst van de ouder) en
-  **Door elkaar** (heel Frans of alle woorden).
+  **Door elkaar** (heel Frans of alle woorden). Sinds 0.77 is heel Frans nagekeken en verbeterd.
 - **Schermen met vakken (schermen 1.0, 0.27–0.40; sinds 0.39 voor iedereen, ook Herhalen en Gemengd oefenen):** Cijferen en de gewone rekenvragen
   (Getallen, Hoofdrekenen, Breuken, Procenten, Meten, Tijd/geld/snelheid) schermen met vakken (zoals btop): de reeks
   bovenaan, de vraag op een band, het klad als kolom, het vak Tip ("Tip 1 van 3 ●○○") en de leerstof open waar er

@@ -324,7 +324,11 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   Nederlands, Naar het Frans en Raad het woord zijn kaartjes; typen heeft een lijst van juiste vormen (de komma mag
   weg), `NaarFrans.diagnose_extra` herkent dezelfde woorden in een andere volgorde. De kern zet
   `data["zin_typen"]`: het scherm geeft dan een breed antwoordvak (`terminal/werkwijze.vak_lengte`). De uitleg van
-  bestaande Frans-denkfouten wordt geleend, niet gekopieerd.
+  bestaande Frans-denkfouten wordt geleend, niet gekopieerd. De uitleg toont hoogstens `NaarFrans.OOK_GOED_MAX` (2)
+  andere juiste vormen (0.77); een vorm die alleen een komma verschilt, telt niet als andere vorm.
+- **ASCII en Frans** (0.77, #177): de hint onder het vak komt uit `kern/werkwijze.hint_voor` (in ASCII zonder de
+  snelcodes van Frans, want accenten tellen er niet); `terminal/tekst.leesbaar` maakt van œ oe vóór het afbreken
+  (`regels`, de keuzes, het tekstje van Van buiten leren), anders zou `tekens.py` er o van maken (*sour*).
 - **Cultuur** (0.76, `kern/frans/cultuur.py`, `inhoud/frans/cultuur.json`): kaartjes met een `weetje` per kaartje.
   De kern zet `data["bij_juist"]`: de meerkeuze (`terminal/vraag_object.py`) toont het weetje ook na een juist
   antwoord. `leerstof_tijdens_vraag = False` (de Leerstof zou de antwoorden verklappen).

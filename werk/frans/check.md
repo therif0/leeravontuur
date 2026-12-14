@@ -32,7 +32,8 @@
 - **Het geslacht over alle lijsten heen:** elk *le/la/un/une/du/au/ce/cette/mon/ma …* + een woord uit de woordenlijst
   (25 lijsten): 0 tegenstrijdigheden (1 vals alarm: *je le porte*).
 - **Reviewer-agent** (fris, over alle lijsten en teksten samen): Belgisch Frans, dezelfde woorden voor hetzelfde,
-  dezelfde vaktermen → zie "Act".
+  dezelfde vaktermen. 18 bevindingen (3 moet, 9 beter, 6 klein); elk nagekeken in de lijsten → A4, 4 niet
+  overgenomen (zie daar).
 - **Oude gegevens** (een kopie): Frans in Herhalen, het rapport en de punten blijven juist.
 
 ## Act (wat 0.77.0 verandert)
@@ -41,8 +42,17 @@
 - **A2 · Het niveau** heet "begin Frans, 5de leerjaar" (zonder haakjes; de kop zet het al tussen haakjes).
 - **A3 · ASCII (#177):** de hint zonder snelcodes (`kern/werkwijze.hint_voor`); œ wordt oe vóór het afbreken
   (`terminal/tekst.leesbaar`), ook in de keuzes en in het tekstje van Van buiten leren.
+- **A4 · Reviewer:** *huistaak/huistaken* en *speeltje(s)* tellen als juist; "Morgen ga ik naar Brussel" mag ook
+  met de nabije toekomst (*je vais aller*); *brave* → braaf is een denkfout van de context, geen valse vriend;
+  *à La Panne* (Frans) in de tekst over De Panne; *en cinquième primaire*; *mamie*; de Gilles gooien *appelsienen*;
+  *een rood kleed*; geen spatie meer vóór "?" (9 zinnen); aller/arriver met être "net als een paar andere", "de
+  meeste" met avoir; *la soupe = de soep* bij *je la mange*; na pas wordt ook *de la* → de; de denkfout
+  `fr_onbepaald` noemt ook des. **Niet overgenomen:** "de verleden tijd (passé composé)" blijft (een naam naar de
+  betekenis, zoals "nu" en "de nabije toekomst"; de tips zeggen al "ik heb gespeeld"); *c'est moi* (komt in geen
+  oefening voor); de elisie-tips (zeggen al "voor een klinker"); *t-shirt* (zo schrijft het Frans het, T-shirt in
+  het Nederlands).
 - **Issues:** #179 (markeerders aanduiden, nooit aangemaakt in F2).
 
 ## Fasen
-- [x] 1. Check (audit, schermen, geslacht) · [ ] 2. Reviewer verwerken · [ ] 3. Bewijs (suite, aapjes, tmux,
+- [x] 1. Check (audit, schermen, geslacht) · [x] 2. Reviewer verwerken · [ ] 3. Bewijs (suite, aapjes, tmux,
   oude gegevens, /code-review) · [ ] 4. Documenten, PR, samenvoegen, #141

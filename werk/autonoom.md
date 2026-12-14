@@ -5,7 +5,7 @@ werkt dit plan zelfstandig af: analyseren, bouwen, nakijken, pull requests, same
 staat in het issue therif0/leeravontuur#141.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** F8 · 0.76.0 (`f8-cultuur`; stap 5: PR, samenvoegen bij groen, dan #141); dan F9 · 0.77.0 (check + act).
+- **Nu:** F9 · 0.77.0 (`f9-frans-check`; stap 5: bewijs, PR, samenvoegen bij groen, dan #141); dan 0.99.0.
   De agent van de vader nam 0.73–0.75 (avatar, Windows; nagekeken in #141), daarom schoven F8/F9 op.
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
@@ -63,8 +63,8 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 - [x] F6 · 0.71.0 Frans: Zinnen, vragen, ontkenning (therif0/leeravontuur#167)
 - [x] F7 · 0.72.0 Frans: Lezen en vertalen (therif0/leeravontuur#169)
 - [x] (agent van de vader) 0.73.0–0.74.0 avatar aanpassen, 0.75.0 Windows-uitgave (#170–#174; nagekeken in #141)
-- [ ] ▶ F8 · 0.76.0 Frans: Cultuur, Van buiten leren, Door elkaar
-- [ ] F9 · 0.77.0 Frans: check + act
+- [x] F8 · 0.76.0 Frans: Cultuur, Van buiten leren, Door elkaar (therif0/leeravontuur#178)
+- [ ] ▶ F9 · 0.77.0 Frans: check + act ([check](frans/check.md))
 - [ ] 0.99.0 Frans compleet (open issues, samenvatting, mijlpaal #1 sluiten)
 - [ ] PDCA naar 1.0.0: module per module (handleidingproject; 1.0.0 kiest de vader)
 
