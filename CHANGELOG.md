@@ -12,8 +12,9 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
   met *je vais aller*; *à La Panne*, *mamie*, *en cinquième primaire*; de Gilles gooien *appelsienen*; *een rood
   kleed*. Geen spatie meer vóór een vraagteken.
 - **Uitleg:** aller en arriver krijgen être, "net als een paar andere"; na pas wordt ook *de la* gewoon *de*.
-- **Zonder speciale tekens** (`--ascii`): *sœur* staat er als *soeur* (niet meer *sour*), en de hint onder het vak
-  toont geen snelcodes meer (accenten tellen daar toch niet mee).
+- **Zonder speciale tekens** (`--ascii`): *sœur* staat er als *soeur* (niet meer *sour*), overal: in de vragen, de
+  leesteksten, de stukken van Zinnen maken, de werkwoordzinnen en de menu's. De hint onder het vak en de spiekbrief
+  tonen geen snelcodes meer (accenten tellen daar toch niet mee).
 - Het niveau heet "begin Frans, 5de leerjaar" (zonder haakjes in haakjes).
 
 ## 0.76.0 — Frans: cultuur, van buiten leren en door elkaar

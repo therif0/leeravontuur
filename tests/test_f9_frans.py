@@ -90,10 +90,6 @@ class TestSchermAscii(Basis):
         self.assertTrue(self.ergens(scherm, "Typ in het Frans en druk Enter."))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestReviewer(unittest.TestCase):
     """F9: bevindingen van de reviewer over de lijsten (werk/frans/check.md)."""
 
@@ -106,3 +102,55 @@ class TestReviewer(unittest.TestCase):
         k = next(k for k in NAAR_FR.alle() if k["id"] == "t_vais")
         self.assertIn("Demain, je vais aller à Bruxelles.", juiste(k))
         self.assertIn("Demain, j'irai à Bruxelles.", juiste(k))
+
+
+
+class TestAsciiOveral(Basis):
+    """#177 (code review): œ als oe ook in de leestekst, de stukken van Zinnen maken, de werkwoordzin, het menu en de
+    spiekbrief zonder snelcodes."""
+
+    def setUp(self):
+        super().setUp()
+        p = mock.patch.object(SP, "ZONDER_TEKENS", True)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_leestekst(self):
+        from leeravontuur.terminal.leestekst import regels_van
+        m = SimpleNamespace(alineas=[(False, ["J'ai une sœur."]), (True, ["six œufs"])], koppen=set())
+        tekst = " ".join(t for stukken, _ in regels_van(m, 40) for t, _ in stukken)
+        self.assertIn("une soeur.", tekst)
+        self.assertIn("six oeufs", tekst)
+
+    def test_werkwoordzin(self):
+        from leeravontuur.kern.instellingen import Instellingen
+        from leeravontuur.terminal.nepscherm import NepScherm
+        from leeravontuur.terminal.scherm import Scherm
+        from leeravontuur.terminal.werkwoord import WerkwoordInvoer
+        nep = NepScherm()
+        s = Scherm(nep, Instellingen(), False)
+        rijen = WerkwoordInvoer.leg(SimpleNamespace(), s, 0, 0, 40, [dict(t="Ma"), dict(t="sœur"), dict(t="mange.")])
+        self.assertEqual(rijen, 1)
+        self.assertIn("Ma soeur mange.", nep.tekst())
+
+    def test_zinnen_maken(self):
+        from leeravontuur.kern.frans.zinnen import BOUWEN
+        import random
+        v = BOUWEN.vraag(next(k for k in BOUWEN.alle() if k["id"] == "devoirs"), random.Random(1))
+        with mock.patch.object(type(BOUWEN), "maak_met", side_effect=lambda p, rng, data=None: copy.deepcopy(v)):
+            scherm, _ = self.speel([*naar(BOUWEN.id, "Enter", niveau=OK), ESC, ESC, ESC], voorrang={"ascii": True})
+        self.assertTrue(self.ergens(scherm, "soeur"))
+        self.assertFalse(self.ergens(scherm, " sour"))
+
+    def test_spiekbrief_zonder_snelcodes(self):
+        from leeravontuur.kern.frans.woordenschat import WOORDEN
+        for o in (NAAR_FR, next(iter(WOORDEN.values()))):
+            with self.subTest(o=o.id):
+                regels = " ".join(r[0] for r in o.spiekbrief())
+                self.assertNotIn("e'", regels)
+        with mock.patch.object(SP, "ZONDER_TEKENS", False):
+            self.assertIn("e' →", " ".join(r[0] for r in NAAR_FR.spiekbrief()))
+
+
+if __name__ == "__main__":
+    unittest.main()

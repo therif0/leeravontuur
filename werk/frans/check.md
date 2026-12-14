@@ -41,7 +41,9 @@
   telt niet als andere vorm. Alle vormen blijven juist.
 - **A2 · Het niveau** heet "begin Frans, 5de leerjaar" (zonder haakjes; de kop zet het al tussen haakjes).
 - **A3 · ASCII (#177):** de hint zonder snelcodes (`kern/werkwijze.hint_voor`); œ wordt oe vóór het afbreken
-  (`terminal/tekst.leesbaar`), ook in de keuzes en in het tekstje van Van buiten leren.
+  (`terminal/tekst.leesbaar`), ook in de keuzes en in het tekstje van Van buiten leren. Na /code-review ook in de
+  leestekst, de stukken van Zinnen maken, de werkwoordzin, de titel van een tekstje en de menu's; de spiekbrieven
+  zonder snelcodes; de hint uit twee stukken (`FRANS_HINT` + `SNELCODES`) in plaats van een split op tekst.
 - **A4 · Reviewer:** *huistaak/huistaken* en *speeltje(s)* tellen als juist; "Morgen ga ik naar Brussel" mag ook
   met de nabije toekomst (*je vais aller*); *brave* → braaf is een denkfout van de context, geen valse vriend;
   *à La Panne* (Frans) in de tekst over De Panne; *en cinquième primaire*; *mamie*; de Gilles gooien *appelsienen*;

@@ -326,9 +326,11 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   `data["zin_typen"]`: het scherm geeft dan een breed antwoordvak (`terminal/werkwijze.vak_lengte`). De uitleg van
   bestaande Frans-denkfouten wordt geleend, niet gekopieerd. De uitleg toont hoogstens `NaarFrans.OOK_GOED_MAX` (2)
   andere juiste vormen (0.77); een vorm die alleen een komma verschilt, telt niet als andere vorm.
-- **ASCII en Frans** (0.77, #177): de hint onder het vak komt uit `kern/werkwijze.hint_voor` (in ASCII zonder de
-  snelcodes van Frans, want accenten tellen er niet); `terminal/tekst.leesbaar` maakt van œ oe vóór het afbreken
-  (`regels`, de keuzes, het tekstje van Van buiten leren), anders zou `tekens.py` er o van maken (*sour*).
+- **ASCII en Frans** (0.77, #177): de hint onder het vak komt uit `kern/werkwijze.hint_voor` (in ASCII
+  `FRANS_HINT`, zonder `SNELCODES`, want accenten tellen er niet); de spiekbrieven laten de snelcodes dan ook weg.
+  `terminal/tekst.leesbaar` maakt van œ oe **vóór het meten** (`regels`, de keuzes, de stukken van ordenen, de
+  leestekst, de werkwoordzin, het tekstje van Van buiten leren, de uitleg in een menu); anders maakt `tekens.py` er
+  1-op-1 o van (*sour*). Nieuwe tekst met œ op een eigen tekenpad: ook door `leesbaar`.
 - **Cultuur** (0.76, `kern/frans/cultuur.py`, `inhoud/frans/cultuur.json`): kaartjes met een `weetje` per kaartje.
   De kern zet `data["bij_juist"]`: de meerkeuze (`terminal/vraag_object.py`) toont het weetje ook na een juist
   antwoord. `leerstof_tijdens_vraag = False` (de Leerstof zou de antwoorden verklappen).

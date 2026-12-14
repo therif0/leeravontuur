@@ -14,6 +14,7 @@ De denkfouten van Frans die al bestaan (de plaats van het bijvoeglijk naamwoord,
 from pathlib import Path
 
 from ..kaartjes import _woorden, juiste
+from ..taal import spelling as SP
 from ..taal.lezen import TekstenLezen
 from . import lidwoorden as L, tijden as T, voornaamwoorden as V, werkwoorden as W, zinnen as Z
 from .kaartjes import FransKaartjes
@@ -201,6 +202,11 @@ class NaarFrans(_Lezen):
         ("  e' → é, e` → è, c, → ç (of klik op de letter)", ""),
         ("  hoofdletter en punt op het einde tellen niet", ""),
     ]
+
+    def spiekbrief(self):
+        if SP.ZONDER_TEKENS:   # ASCII: accenten tellen niet, dus geen snelcodes (#177)
+            return [r for r in self.SPIEKBRIEF if "e' →" not in r[0]]
+        return self.SPIEKBRIEF
 
     def tekst(self, k):
         return (f"Typ in het Frans:   {k['nl']}" if k["soort"] in ("typ", "typ_lang")

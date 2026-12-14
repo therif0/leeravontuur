@@ -206,7 +206,7 @@ def teken_tekstje(s, y, m, x0=8):
     """Een tekstje om van buiten te leren: de titel vet, daaronder de regels; een gat zwak (____), het gat dat aan
     de beurt is ([?]) in de accentkleur. Op een klein scherm (< 30 rijen) zonder titel: die staat al in de kruimel,
     en zo past de hint (de accenten typen) er nog helemaal onder (#86)."""
-    titel = m.titel if s.maat()[0] >= 30 else ""
+    titel = leesbaar(m.titel) if s.maat()[0] >= 30 else ""
     top = 2 if titel else 0
     if titel:
         s.put(y, x0 + 2, titel, "bold")

@@ -334,8 +334,9 @@ class Woorden(Onderwerp):
             for w in ws:
                 uit.append((f"  {met_geslacht(w):<26}{w['nl'][0]}", rol(w)))
             uit.append(("", ""))
-        uit += [("ACCENTEN TYPEN", "accent"), (SNEL_UITLEG, ""),
-                ("of klik op de letter onder het antwoordvak", "dim")]
+        if not SP.ZONDER_TEKENS:   # ASCII: accenten tellen niet, dus geen snelcodes (#177)
+            uit += [("ACCENTEN TYPEN", "accent"), (SNEL_UITLEG, ""),
+                    ("of klik op de letter onder het antwoordvak", "dim")]
         return uit
 
     def kop_op_spiekbrief(self, v):

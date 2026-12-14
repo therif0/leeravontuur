@@ -12,6 +12,7 @@ from ..kern.taal import spelling as SP
 from . import tekens, thema
 from .indeling import MIN_B, MIN_H
 from .klikzones import Klikzones
+from .tekst import leesbaar
 
 ENTER = (10, 13, curses.KEY_ENTER)
 ENTER_TOETS = ENTER[0]  # de toets achter een knop [Enter] (een klik op de knop = Enter)
@@ -478,6 +479,7 @@ class Scherm:
                 tekst = f" {(i + 1) % 10}. {label.ljust(breed)} "  # de 10de keuze heeft toets 0
                 self.put(y, 6, tekst, "cursor" if i == sel else "dim" if i in grijs else "")
                 if uitleg:
+                    uitleg = leesbaar(uitleg)   # ASCII: ma sœur als ma soeur (#177)
                     ruimte = (uitleg_tot or w) - 8 - len(tekst)
                     if len(uitleg) > ruimte > 1:
                         uitleg = uitleg[:ruimte - 1].rstrip(" ,·") + "…"
