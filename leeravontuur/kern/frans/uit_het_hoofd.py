@@ -24,13 +24,14 @@ from . import accenten as A
 from .woordenschat import DENKFOUTEN as DENKFOUTEN_WOORDEN, JAAR_NAAM, accenten_tellen
 
 PAD = Path(__file__).resolve().parent.parent.parent / "inhoud" / "frans" / "van_buiten.json"
-MAX_REGELS = 8      # zoveel regels heeft een tekst hoogstens (de ouder kan er niet meer klaarzetten)
+MAX_REGELS = 7      # zoveel regels heeft een tekst hoogstens (de ouder kan er niet meer klaarzetten): dan past de
+#                     hele hint (é = e' …) nog onder de tekst op 80×24
 MAX_LENGTE = 40     # zoveel tekens heeft een regel hoogstens
 STAPPEN = {1: 5, 2: 3, 3: 2}   # stap -> om de hoeveel woorden een gat
 GAT = "____"
 VRAAG = "[?]"
 PREFIX = "uh"
-LEESTEKENS = "-–—.,;:!?¡¿\"'’‘«»()…"
+LEESTEKENS = "-–—.,;:!?\"'’‘«»()…"
 
 DENKFOUTEN = {
     "fr_accent": DENKFOUTEN_WOORDEN["fr_accent"],

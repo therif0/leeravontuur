@@ -323,7 +323,8 @@ class TestOuder(OuderBasis, Schoon):
         self.assertTrue(self.ergens(scherm, "✔ Bewaard. Lotte vindt de tekst in"))
         # het kind oefent ze
         scherm, app = self.speel([*naar(UH.EIGEN_TEKST.id, "Enter", niveau=OK), ESC], opslag=o)
-        self.assertTrue(self.ergens(scherm, "Mon école"))
+        self.assertTrue(self.ergens(scherm, "Van buiten leren › Mijn eigen tekst"))   # de titel: alleen vanaf 30 rijen
+        self.assertTrue(self.ergens(scherm, "[?]"))   # de tekst staat er, met het gat dat aan de beurt is
         self.assertTrue(self.ergens(scherm, "Typ het woord op de plaats van [?]."))
 
     def test_backspace_leegmaken_en_terug(self):

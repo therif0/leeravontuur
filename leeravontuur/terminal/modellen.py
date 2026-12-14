@@ -203,16 +203,20 @@ ROL_STUK = {"": "", "gat": "dim", "vraag": "accent"}
 
 def teken_tekstje(s, y, m, x0=8):
     """Een tekstje om van buiten te leren: de titel vet, daaronder de regels; een gat zwak (____), het gat dat aan
-    de beurt is ([?]) in de accentkleur."""
-    s.put(y, x0 + 2, m.titel, "bold")
-    breed = len(m.titel)
+    de beurt is ([?]) in de accentkleur. Op een klein scherm (< 30 rijen) zonder titel: die staat al in de kruimel,
+    en zo past de hint (de accenten typen) er nog helemaal onder (#86)."""
+    titel = m.titel if s.maat()[0] >= 30 else ""
+    top = 2 if titel else 0
+    if titel:
+        s.put(y, x0 + 2, titel, "bold")
+    breed = len(titel)
     for i, stukken in enumerate(m.regels):
         x = x0 + 4
         for tekst, soort in stukken:
-            s.put(y + 2 + i, x, tekst, ROL_STUK.get(soort, ""))
+            s.put(y + top + i, x, tekst, ROL_STUK.get(soort, ""))
             x += len(tekst)
         breed = max(breed, x - x0 - 2)
-    return len(m.regels) + 2, breed + 2
+    return len(m.regels) + top, breed + 2
 
 
 def teken_diagram(s, y, m, x0=8):

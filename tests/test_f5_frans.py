@@ -146,7 +146,7 @@ class TestLijsten(unittest.TestCase):
     def test_in_het_menu(self):
         frans = next(v for v in CU.VAKKEN if v.id == "frans")
         d = next(d for d in frans.domeinen if d.id == "frans.voornaamwoorden")
-        self.assertEqual([o.id for o in d.onderwerpen], [o.id for o in V.ONDERWERPEN])
+        self.assertEqual([o.id for o in d.onderwerpen], [o.id for o in V.ONDERWERPEN] + [f"{d.id}.gemengd"])  # F8
         self.assertLessEqual(len(d.onderwerpen), 10)
 
 

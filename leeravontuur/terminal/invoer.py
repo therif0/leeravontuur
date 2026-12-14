@@ -37,8 +37,8 @@ class _Meetvlak:
     def bewerk(self, buf, k, *a):
         return buf
 
-    def maat(self):
-        return (100, 1000)
+    def maat(self):  # de maat van het echte scherm (een tekstje laat zijn titel weg onder 30 rijen); anders groot
+        return self.s.maat() if self.s is not None else (100, 1000)
 
     def __getattr__(self, naam):  # wat een object nog vraagt (bv. of pixels kunnen): zoals het echte scherm
         if self.s is None:
