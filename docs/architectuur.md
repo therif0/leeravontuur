@@ -329,8 +329,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - **ASCII en Frans** (0.77, #177): de hint onder het vak komt uit `kern/werkwijze.hint_voor` (in ASCII
   `FRANS_HINT`, zonder `SNELCODES`, want accenten tellen er niet); de spiekbrieven laten de snelcodes dan ook weg.
   `terminal/tekst.leesbaar` maakt van œ oe **vóór het meten** (`regels`, de keuzes, de stukken van ordenen, de
-  leestekst, de werkwoordzin, het tekstje van Van buiten leren, de uitleg in een menu); anders maakt `tekens.py` er
-  1-op-1 o van (*sour*). Nieuwe tekst met œ op een eigen tekenpad: ook door `leesbaar`.
+  leestekst, de werkwoordzin, het tekstje van Van buiten leren, de uitleg in een menu). Als vangnet schrijft
+  `Scherm.put` in ASCII elke œ (ook een gemarkeerde) uit met `tekens.oe_uitschrijven`; de spaties achteraan vangen
+  de extra letter op. Nieuwe tekst met œ die afgebroken of gemeten wordt: ook door `leesbaar`.
 - **Cultuur** (0.76, `kern/frans/cultuur.py`, `inhoud/frans/cultuur.json`): kaartjes met een `weetje` per kaartje.
   De kern zet `data["bij_juist"]`: de meerkeuze (`terminal/vraag_object.py`) toont het weetje ook na een juist
   antwoord. `leerstof_tijdens_vraag = False` (de Leerstof zou de antwoorden verklappen).

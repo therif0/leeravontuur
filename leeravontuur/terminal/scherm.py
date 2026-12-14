@@ -161,6 +161,8 @@ class Scherm:
         h, w = self.win.getmaxyx()
         if y < 0 or y >= h or x < 0 or x >= w:
             return
+        if self.ascii and not s.isascii():
+            s = tekens.oe_uitschrijven(s)   # #177: soeur, niet sour (vóór het afknippen aan de rand)
         s = s[:max(0, w - x - (1 if y == h - 1 else 0))]
         for i, stuk, op in tekens.stukken(s):  # een gemarkeerd teken (tekens.markeer): omgekeerd
             try:

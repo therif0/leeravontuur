@@ -152,5 +152,23 @@ class TestAsciiOveral(Basis):
             self.assertIn("e' →", " ".join(r[0] for r in NAAR_FR.spiekbrief()))
 
 
+    def test_elk_tekenpad(self):
+        """Ook wat niet vooraf door leesbaar gaat (het overzicht na de reeks, een gesprek): oe bij het tekenen."""
+        from leeravontuur.terminal import tekens
+        self.assertEqual(tekens.oe_uitschrijven("ta sœur?"), "ta soeur?")
+        self.assertEqual(tekens.oe_uitschrijven("| sœur   "), "| soeur  ")   # de spaties achteraan vangen het op
+        self.assertEqual(tekens.oe_uitschrijven("Œuf"), "Oeuf")
+        gemarkeerd = tekens.oe_uitschrijven(tekens.markeer("un œuf", [3, 4, 5]))   # het gevraagde woord valt op
+        self.assertEqual([(i, t) for i, t, op in tekens.stukken(gemarkeerd) if op], [(3, "oeuf")])
+        from leeravontuur.kern.instellingen import Instellingen
+        from leeravontuur.terminal.nepscherm import NepScherm
+        from leeravontuur.terminal.scherm import Scherm
+        nep = NepScherm()
+        s = Scherm(nep, Instellingen(), False)
+        s.ascii = True
+        s.put(0, 0, "Emma: Tu as des frères ou des sœurs?")
+        self.assertIn("des soeurs?", nep.tekst())
+
+
 if __name__ == "__main__":
     unittest.main()
