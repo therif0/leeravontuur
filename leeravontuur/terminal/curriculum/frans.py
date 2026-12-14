@@ -108,7 +108,7 @@ FRANS = Vak("frans", "Frans", (
     Domein("frans.door_elkaar", DOOR_ELKAAR, (
         Onderwerp("frans.door_elkaar.alles", "Heel Frans", {"reeks": M.vak_gemengd("frans")}, None, (),
                   "vragen uit alles van Frans dat je al oefende"),
-        Onderwerp("frans.door_elkaar.woorden", "Alle woorden", {"reeks": M.gemengd("frans.woordenschat")}, None, (),
+        Onderwerp("frans.door_elkaar.woorden", "Alle woorden", {"reeks": M.gemengd("frans.woordenschat", "frans.door_elkaar.woorden")}, None, (),
                   "de woorden van alle thema's door elkaar"),
     ), "alles van Frans door elkaar, zodat je niets vergeet"),
 ), "woorden, werkwoorden, zinnen")

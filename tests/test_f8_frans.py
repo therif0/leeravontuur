@@ -5,6 +5,7 @@ tekst die stap voor stap woorden verliest, ook een eigen tekst van de ouder via 
 import copy
 import curses
 import random
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -173,6 +174,14 @@ class TestVanBuiten(Schoon):
         with mock.patch.object(SP, "ZONDER_TEKENS", True):
             self.assertEqual(check(FAMILLE, v, "tres"), (True, None))
 
+    def test_een_juist_antwoord_heeft_geen_denkfout(self):
+        """/code-review: elk juist antwoord werd bewaard met fr_accent (diagnose zonder nakijken)."""
+        for woord in ("matines", "dormez-vous", "Jacques"):
+            v = gat(JACQUES, woord)
+            self.assertIsNone(JACQUES.diagnose(v, JACQUES.lees_vraag(v, woord)))
+        v = gat(FAMILLE, "très")
+        self.assertIsNone(FAMILLE.diagnose(v, "très"))
+
     def test_meldingen_op_een_regel(self):
         """Onder een tekst van 8 regels is er één regel voor de melding."""
         for code, tekst in UH.TEKST.items():
@@ -264,6 +273,7 @@ class TestScherm(Basis, Schoon):
         self.assertTrue(self.ergens(scherm, "Sonnez les [?],"))
         self.assertTrue(self.ergens(scherm, "‘Sonnez les matines’"))
         self.assertTrue(a[0]["juist"])
+        self.assertIsNone(a[0]["diagnose"])   # het juiste antwoord (de tweede kans) zonder denkfout
 
     def test_van_buiten_past_op_elke_maat(self):
         maak = lambda: gat(FAMILLE, "chien", stap=4)  # noqa: E731
@@ -295,6 +305,28 @@ class TestScherm(Basis, Schoon):
         self.assertTrue(self.ergens(scherm, "Door elkaar › Heel Frans"))
         self.assertTrue(self.ergens(scherm, "Cultuur · Wist je dat?"))
         self.assertTrue(self.ergens(scherm, "Vraag 1 van 20"))
+
+    def test_heel_frans_in_de_demo(self):
+        """/code-review: in de demo alleen de domeinen die open zijn."""
+        from leeravontuur.terminal.schermen.gemengd import Gemengd
+        gevraagd = []
+        for demo in (False, True):
+            app = SimpleNamespace(demo=demo, s=None)
+            with mock.patch.object(Gemengd, "speel", lambda self, themas_, *a, **k: gevraagd.append(set(themas_))):
+                Gemengd(app, []).vak("frans")
+        frans = next(v for v in CU.VAKKEN if v.id == "frans")
+        self.assertEqual(gevraagd[1], {d.id for d in frans.domeinen if d.demo} & gevraagd[0])
+        self.assertLess(len(gevraagd[1]), len(gevraagd[0]))
+
+    def test_alle_woorden_komt_terug_via_verder(self):
+        """/code-review: Door elkaar › Alle woorden onthoudt zijn eigen menu-item (niet Woordenschat › Gemengd)."""
+        o = self.opslag(("Test", "5"))
+        from leeravontuur.kern.frans import woordenschat as W
+        geoefend(o, o.kinderen()[0].id, W.WOORDEN[W.THEMAS[0]].id)
+        scherm, _ = self.speel([OK, OK, hm("Frans"), "9", "2", ESC, ESC, ESC, ESC], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Door elkaar › Alle woorden"))
+        self.assertTrue(self.ergens(scherm, "alle woorden · 10 vragen"))
+        self.assertFalse(self.ergens(scherm, "woordenschat gemengd"))
 
     def test_gemengd_onderaan_de_domeinen(self):
         frans = next(v for v in CU.VAKKEN if v.id == "frans")
@@ -341,6 +373,19 @@ class TestOuder(OuderBasis, Schoon):
         scherm, _ = self.speel([OK, "3", *WW, OK, "7", "1", OK, curses.KEY_F3, curses.KEY_F2, OK, ESC, ESC], opslag=o)
         self.assertEqual(o.instellingen_van(kind.id).eigen_tekst, [])
         self.assertTrue(self.ergens(scherm, "Er staat geen eigen tekst meer klaar voor Lotte."))
+
+    def test_enter_tussen_twee_regels_en_te_veel_regels(self):
+        """/code-review: Enter tussen twee regels maakt een nieuwe regel; na de laatste regel valt de rest weg (nooit
+        aan een andere regel geplakt)."""
+        o = self.met_wachtwoord(("Lotte", "5", {"eigen_titel": "T", "eigen_tekst": ["Un.", "Trois."]}))
+        kind = o.kinderen()[0]
+        self.speel([OK, "3", *WW, OK, "7", "1", OK, curses.KEY_UP, OK, *"Deux.", curses.KEY_F2, OK, ESC, ESC], opslag=o)
+        self.assertEqual(o.instellingen_van(kind.id).eigen_tekst, ["Un.", "Deux.", "Trois."])
+        plak = [t for i in range(UH.MAX_REGELS + 2) for t in (*f"r{i}", OK)]
+        scherm, _ = self.speel([OK, "3", *WW, OK, "7", "1", OK, curses.KEY_F3, *plak, curses.KEY_F2, OK, ESC, ESC],
+                               opslag=o)
+        self.assertEqual(o.instellingen_van(kind.id).eigen_tekst, [f"r{i}" for i in range(UH.MAX_REGELS)])
+        self.assertTrue(self.ergens(scherm, f"Hoogstens {UH.MAX_REGELS} regels: de rest valt weg."))
 
     def test_klik_op_een_regel(self):
         o = self.met_wachtwoord(("Lotte", "5", {"eigen_titel": "T", "eigen_tekst": ["Un.", "Deux."]}))

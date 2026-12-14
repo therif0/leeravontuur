@@ -699,13 +699,16 @@ class Scherm:
             elif verborgen or vrij or ch.isalnum() or ch in " -'":
                 buf += ch
 
+    @deelscherm
     def regels_invoer(self, kruimel, vraag, regels=(), max_regels=8, max_lengte=40, uitleg=()):
         """Een tekst van een paar regels laten typen of plakken (bv. een versje om van buiten te leren). Enter = een
         nieuwe regel (zo werkt plakken ook), ↑↓ of een klik = een andere regel, Backspace in een lege regel = terug
-        naar de vorige. Een te lange regel loopt door op de volgende (op een spatie). F2 = bewaren, F3 = alles
-        leegmaken, Esc = terug zonder te bewaren. Geeft de regels (een lijst) of None bij Esc."""
+        naar de vorige. Een te lange regel loopt door op de volgende (op een spatie). Zijn alle regels vol, dan valt
+        de rest weg (nooit aan een andere regel geplakt). F2 = bewaren, F3 = alles leegmaken, Esc = terug zonder te
+        bewaren. Geeft de regels (een lijst) of None bij Esc."""
         rs = list(regels)[:max_regels] or [""]
         rij = len(rs) - 1
+        weg = False   # na Enter op de laatste regel die er nog bij kon: de rest van een plakbeurt valt weg
         knoppen = [("F2", "bewaren", curses.KEY_F2), ("F3", "leegmaken", curses.KEY_F3), ("Esc", "terug", ESC)]
         while True:
             if self.te_klein():
@@ -718,8 +721,14 @@ class Scherm:
                 self.tekstvak(4 + i, 7, tekst, max_lengte, "veld" if i == rij else "dim", ("regel", i))
             for j, regel in enumerate(uitleg):
                 self.put(5 + max_regels + j, 4, regel, "dim")
+            if weg:
+                self.put(6 + max_regels + len(uitleg), 4, f"! Hoogstens {max_regels} regels: de rest valt weg.", "fout")
             self.cursor(True, 4 + rij, 8 + len(rs[rij]))
             k = self.toets()
+            ch = None if k in ENTER else teken_van(k)   # ook ("teken", "œ")
+            if weg and ch is not None:
+                continue   # wat na de laatste regel geplakt werd
+            weg = False
             if isinstance(k, tuple) and k[0] == "regel":
                 rij = min(k[1], len(rs) - 1)
                 continue
@@ -731,10 +740,14 @@ class Scherm:
                 return [" ".join(r.split()) for r in rs if r.strip()]
             if k == curses.KEY_F3:
                 rs, rij = [""], 0
-            elif k in ENTER:
-                if rij == len(rs) - 1 and len(rs) < max_regels:
-                    rs.append("")
-                rij = min(rij + 1, len(rs) - 1)
+            elif k in ENTER:   # een nieuwe regel na deze (ook tussen twee regels), zolang er plaats is
+                if len(rs) < max_regels:
+                    rs.insert(rij + 1, "")
+                    rij += 1
+                elif rij < len(rs) - 1:
+                    rij += 1
+                else:
+                    weg = True
             elif k == curses.KEY_UP:
                 rij = max(0, rij - 1)
             elif k == curses.KEY_DOWN:
@@ -746,7 +759,6 @@ class Scherm:
                     del rs[rij]
                     rij -= 1
             else:
-                ch = teken_van(k)
                 if ch is None:
                     continue
                 if len(rs[rij]) < max_lengte:

@@ -33,9 +33,9 @@ def _snel(soort, modus, app, kr):
     Snelrekenen(app).ronde(kr + [SR.MODI[modus]], soort, modus)
 
 
-def _gemengd(domein_id, app, kr):
+def _gemengd(domein_id, menu, app, kr):
     from ..schermen.gemengd import Gemengd
-    Gemengd(app, kr).domein(domein_id)
+    Gemengd(app, kr).domein(domein_id, menu)
 
 
 def _vak_gemengd(vak_id, app, kr):
@@ -80,9 +80,10 @@ def snel(soort, modus):
     return partial(_snel, soort, modus)
 
 
-def gemengd(domein_id):
-    """Gemengd in het menu van een domein: de onderwerpen van dat domein door elkaar (een reeks van 10)."""
-    return partial(_gemengd, domein_id)
+def gemengd(domein_id, menu=None):
+    """Gemengd in het menu van een domein: de onderwerpen van dat domein door elkaar (een reeks van 10). menu = het
+    item als het elders staat (Frans › Door elkaar › Alle woorden), zodat "Verder" daar terugkomt."""
+    return partial(_gemengd, domein_id, menu)
 
 
 def vak_gemengd(vak_id):

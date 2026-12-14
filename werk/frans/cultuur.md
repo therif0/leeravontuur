@@ -1,6 +1,6 @@
 # Frans: cultuur, van buiten leren en door elkaar (F8)
 
-**Status:** in aanbouw (F8 · 0.73.0, branch `f8-cultuur`; Claude zelfstandig, 13/12/2026; de vader kijkt later na).
+**Status:** afgewerkt (F8 · 0.76.0, branch `f8-cultuur`; Claude zelfstandig, 13/12/2026; de vader kijkt later na).
 Uit het leerplan Op.stap (cultuur) en docs/plan.md D2.4 (uit het hoofd leren).
 **Vak › domein:** Frans (nieuw) · **Leerjaren:** L5–L6 · **Op.stap:** Frans › Cultuur (de Franse taal; de francofone
 cultuur) · **Minimumdoelen:** 6-10.8.1–10.8.3
@@ -40,7 +40,7 @@ De vraag bij elke keuze: wat is de beste ervaring voor een kind van 10–12 dat 
   | Waar spreekt men Frans? | Frankrijk, Wallonië en Brussel, Zwitserland, Luxemburg, Monaco, Québec, Afrikaanse landen (Congo, Senegal …) | 4 (begin) – 6 |
   | België | 3 landstalen, de gewesten en gemeenschappen, Brusselse en Waalse plaatsen, Belgisch Frans | 4 – 6 |
   | Wist je dat? | personen (Hergé, Peyo, Adolphe Sax, Louis Braille), plaatsen (Eiffeltoren, Atomium, Mont Blanc), eten (gaufre de Liège, croissant), tradities (Driekoningen, 14 juillet, poisson d'avril, carnaval van Binche) | 4 – 6 |
-- ± 36 kaartjes; elk kaartje: één juist antwoord, foute keuzes die niet *ook* een beetje juist zijn, het weetje
+- ± 36 kaartjes (gebouwd: 41); elk kaartje: één juist antwoord, foute keuzes die niet *ook* een beetje juist zijn, het weetje
   ≤ 110 tekens. Denkfouten alleen waar ze iets leren (Vlaanderen ↔ Wallonië, Frankrijk ↔ België, Nederlands in
   Brussel). Reviewer-agent: feiten nagekeken, Belgisch, niets eng.
 
@@ -57,9 +57,9 @@ De vraag bij elke keuze: wat is de beste ervaring voor een kind van 10–12 dat 
   één letter fout ("Bijna! Eén letter klopt niet"), het accent.
 - **6 eigen teksten** (Claude, nagekeken door de reviewer): *Je me présente* (een Vlaams kind: j'habite à Gand),
   *Les jours de la semaine*, *Frère Jacques* (traditioneel), *Au magasin* (een gesprek), *Ma famille*, *Mon week-end*
-  (passé composé, 6de). Elk ≤ 8 regels van ≤ 40 tekens.
-- **Mijn eigen tekst:** de ouder zet een tekst klaar in Ouders › Kinderen › (kind) › *Tekst om van buiten te leren*
-  (titel + hoogstens 8 regels; plakken mag: elke Enter is een nieuwe regel, F2 bewaart). Bewaard in de instellingen
+  (passé composé, 6de). Elk ≤ 7 regels van ≤ 40 tekens (gebouwd: 7, zodat de hint op 80×24 onder de tekst past).
+- **Mijn eigen tekst:** de ouder zet een tekst klaar in **Ouders › Eigen inhoud** (item 7, achteraan, zodat
+  de vertrouwde nummers blijven; titel + hoogstens 7 regels; plakken mag: elke Enter is een nieuwe regel, F2 bewaart). Bewaard in de instellingen
   van het kind (een JSON-veld; **geen migratie**). Zonder tekst: "Je mama of papa zet hier een tekst klaar."
   De herhaalbak onthoudt een gat met een vingerafdruk van de tekst: verandert de tekst, dan komt er een nieuw gat.
 - Niet in Gemengd (een gat uit een tekst die je niet aan het leren bent, helpt niet); wel in Herhalen.
@@ -72,11 +72,11 @@ De vraag bij elke keuze: wat is de beste ervaring voor een kind van 10–12 dat 
 
 ### Het scherm (80×24)
 Cultuur: de gewone meerkeuze. Van buiten leren: de vraag op de band ("Welk woord hoort bij [?]"), daaronder de tekst
-(titel vet, ≤ 8 regels, het gat `[?]` in de accentkleur), daaronder het antwoordvak en de accentbalk.
+(titel vet, maar niet onder 30 rijen; ≤ 7 regels, het gat `[?]` in de accentkleur), daaronder het antwoordvak en de accentbalk.
 
 ## Fasen
-- [ ] 1. Analyse (dit stuk) · [ ] 2. Lijsten en teksten + reviewer · [ ] 3. Bouwen (kern, model, ouderscherm,
-  menu) · [ ] 4. Bewijs (suite, aapjes, tmux, /code-review) · [ ] 5. PR, samenvoegen, #141
+- [x] 1. Analyse (dit stuk) · [x] 2. Lijsten en teksten + reviewer · [x] 3. Bouwen (kern, model, ouderscherm,
+  menu) · [x] 4. Bewijs (suite, aapjes, tmux, /code-review) · [ ] 5. PR, samenvoegen, #141
 
 ## Open vragen
 - Geen (zelfstandig gekozen; de vader kijkt de weetjes en teksten na in de PR).

@@ -53,7 +53,7 @@ ZO_LEER_JE = [
     ("  1. Lees de tekst een paar keer hardop.", ""),
     ("  2. Begin met Makkelijk: er vallen weinig woorden weg.", ""),
     ("  3. Gaat het goed? Kies dan een moeilijker niveau.", ""),
-    ("  4. Op Heel moeilijk zie je alleen de eerste letters.", ""),
+    ("  4. Op Heel moeilijk: de eerste letters, of niets meer.", ""),
     ("  5. Zeg de tekst op zonder te kijken.", ""),
 ]
 EIGEN = {"titel": "", "regels": []}   # de tekst die de ouder klaarzette, voor het kind dat nu oefent
@@ -211,7 +211,7 @@ class _VanBuiten(Onderwerp):
         return A.gelijk(getal, v.antwoord, accenten_tellen())
 
     def diagnose(self, v, getal):
-        if not getal:
+        if not getal or self.nakijken(v, getal):   # een juist antwoord heeft geen denkfout
             return None
         if A.gelijk(getal, v.antwoord, False):
             return "fr_accent", TEKST["fr_accent"]
