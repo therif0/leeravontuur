@@ -59,8 +59,8 @@ De vraag bij elke keuze: wat is de beste ervaring voor een kind van 10–12 dat 
   *Les jours de la semaine*, *Frère Jacques* (traditioneel), *Au magasin* (een gesprek), *Ma famille*, *Mon week-end*
   (passé composé, 6de). Elk ≤ 7 regels van ≤ 40 tekens (gebouwd: 7, zodat de hint op 80×24 onder de tekst past).
 - **Mijn eigen tekst:** de ouder zet een tekst klaar in **Ouders › Eigen inhoud** (item 7, achteraan, zodat
-  de vertrouwde nummers blijven; titel + hoogstens 7 regels; plakken mag: elke Enter is een nieuwe regel, F2 bewaart). Bewaard in de instellingen
-  van het kind (een JSON-veld; **geen migratie**). Zonder tekst: "Je mama of papa zet hier een tekst klaar."
+  de vertrouwde nummers blijven; titel + hoogstens 7 regels; plakken mag: elke Enter is een nieuwe regel, F2
+  bewaart). Bewaard in de instellingen van het kind (een JSON-veld; **geen migratie**). Zonder tekst: "Je mama of papa zet hier een tekst klaar."
   De herhaalbak onthoudt een gat met een vingerafdruk van de tekst: verandert de tekst, dan komt er een nieuw gat.
 - Niet in Gemengd (een gat uit een tekst die je niet aan het leren bent, helpt niet); wel in Herhalen.
 
