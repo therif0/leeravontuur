@@ -44,6 +44,8 @@ BEWAARD = {
     "frans.zinnen.bouwen", "frans.zinnen.ontkennen", "frans.zinnen.vragen", "frans.zinnen.antwoorden",
     "frans.zinnen.verbinden",
     "frans.lezen.teksten", "frans.lezen.naar_nl", "frans.lezen.naar_fr", "frans.lezen.raden",
+    "frans.cultuur.waar", "frans.cultuur.belgie", "frans.cultuur.weetjes",
+    "frans.uit_het_hoofd.presenter", "frans.uit_het_hoofd.semaine", "frans.uit_het_hoofd.jacques", "frans.uit_het_hoofd.magasin", "frans.uit_het_hoofd.famille", "frans.uit_het_hoofd.weekend", "frans.uit_het_hoofd.eigen",
     "wiskunde.eenheden.omzetten",
     "wiskunde.getallen.plaatswaarde", "wiskunde.getallen.afronden", "wiskunde.getallen.deelbaarheid",
     "wiskunde.getallen.getallenlijn",
@@ -100,7 +102,8 @@ class TestRegistry(unittest.TestCase):
         for o in CU.onderwerpen():
             if o.spiek is not None:
                 args = getattr(o.spiek.toon, "args", ())
-                tekst = repr(catalogus.ONDERWERPEN[args[0]].spiekbrief()) if args else repr(o.spiek.toon)
+                tekst = (repr(catalogus.ONDERWERPEN[args[0]].spiekbrief()) if args and isinstance(args[0], str)
+                         else repr(o.spiek.toon))
                 inhoud.setdefault(o.spiek.titel, set()).add(tekst)
         for titel, teksten in inhoud.items():
             with self.subTest(titel):
@@ -184,6 +187,8 @@ class TestModiStarten(unittest.TestCase):
                         self.assertIn(CU.MODI[naam], beelden[0])
                     elif o.id.endswith("zelf_kiezen"):
                         self.assertIn("Duid minstens 2 eenheden", beelden[0])
+                    elif o.id == "frans.uit_het_hoofd.eigen":  # de ouder zette nog geen tekst klaar
+                        self.assertIn("geen eigen tekst", beelden[0])
                     elif not o.opslag:  # Gemengd in een domein (Spelling): een nieuw kind oefende nog niets
                         self.assertIn("nog niets geoefend", beelden[0])
                     else:
@@ -227,7 +232,8 @@ class TestNavigatie(TestModiStarten):
                         beeld = self.speel([OK, OK, *keuzes])[-1]
                         self.assertIn(o.label, self.app.s.kruimel)  # de volledige broodkruimel
                         self.assertTrue(any(t in beeld for t in ("Hoe moeilijk?", "Duid minstens", "Som 1 van",
-                                                                   "Nog ", "nog niets geoefend")), beeld)
+                                                                   "Nog ", "nog niets geoefend", "geen eigen tekst")),
+                                        beeld)
 
     def test_terug_op_hetzelfde_onderwerp(self):
         """Na een spiekbrief (of oefening) staat dezelfde keuze nog gemarkeerd: de voetregel is die van dat onderwerp."""

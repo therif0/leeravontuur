@@ -11,6 +11,7 @@ from dataclasses import replace
 from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE
 from ..kern import feedback, foutlog, herhaling, klok, leerjaren, licentie, schermmaat, stopslot
 from ..kern.instellingen import Instellingen
+from ..kern.frans import uit_het_hoofd as UH
 from ..kern.sessie import Sessie
 from .scherm import ENTER, ENTER_TOETS, ESC, Scherm, TerugNaar, Vergrendeld
 from ..kern.wiskunde.eenheden import OMZETTEN
@@ -88,6 +89,7 @@ class App:
         self.s.inst = self.inst
         self.s.pas_toe()
         self.zet_klokvenster()
+        UH.zet_eigen(self.inst.eigen_titel, self.inst.eigen_tekst)   # Frans › Van buiten leren › Mijn eigen tekst
         self.opslag.zet_algemeen("laatste_kind", kind.id)
         self.ververs_status()
 
@@ -440,6 +442,14 @@ class App:
                 o = CU.zoek(f"{d.id}.gemengd")
                 kr = [HOOFD, CU.vak_van(d).label, d.label] + ([o.label] if o else [])
                 return f"{d.label.lower()} gemengd · {DOMEIN_AANTAL} vragen", lambda: Gemengd(self, kr).domein(d.id)
+            vak_ = next((v for v in CU.VAKKEN if v.id == vorige.get("vak")), None)
+            if vak_:  # Door elkaar › Heel Frans (F8)
+                from .schermen.gemengd import Gemengd
+                o = CU.zoek(f"{vak_.id}.door_elkaar.alles")
+                d = CU.domein_van(o) if o else None
+                kr = [HOOFD, vak_.label] + ([d.label, o.label] if o else [])
+                return f"heel {vak_.label.lower()} door elkaar · {GEMENGD_AANTAL} vragen", \
+                    lambda: Gemengd(self, kr).vak(vak_.id)
             return f"gemengd oefenen · {GEMENGD_AANTAL} vragen", self.gemengd
         if vorige.get("onderwerp") == "eenheden":
             vorm = {"vrij": "vrij oefenen", "reeks": "reeks van 10", "tabel": "tabel-oefening"}[vorige["vorm"]]

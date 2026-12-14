@@ -699,3 +699,62 @@ class Scherm:
             elif verborgen or vrij or ch.isalnum() or ch in " -'":
                 buf += ch
 
+    def regels_invoer(self, kruimel, vraag, regels=(), max_regels=8, max_lengte=40, uitleg=()):
+        """Een tekst van een paar regels laten typen of plakken (bv. een versje om van buiten te leren). Enter = een
+        nieuwe regel (zo werkt plakken ook), ↑↓ of een klik = een andere regel, Backspace in een lege regel = terug
+        naar de vorige. Een te lange regel loopt door op de volgende (op een spatie). F2 = bewaren, F3 = alles
+        leegmaken, Esc = terug zonder te bewaren. Geeft de regels (een lijst) of None bij Esc."""
+        rs = list(regels)[:max_regels] or [""]
+        rij = len(rs) - 1
+        knoppen = [("F2", "bewaren", curses.KEY_F2), ("F3", "leegmaken", curses.KEY_F3), ("Esc", "terug", ESC)]
+        while True:
+            if self.te_klein():
+                continue
+            self.nieuw(kruimel, knoppen)
+            self.put(2, 4, vraag, "bold")
+            for i in range(max_regels):
+                tekst = rs[i] if i < len(rs) else ""
+                self.put(4 + i, 4, f"{i + 1}.", "dim")
+                self.tekstvak(4 + i, 7, tekst, max_lengte, "veld" if i == rij else "dim", ("regel", i))
+            for j, regel in enumerate(uitleg):
+                self.put(5 + max_regels + j, 4, regel, "dim")
+            self.cursor(True, 4 + rij, 8 + len(rs[rij]))
+            k = self.toets()
+            if isinstance(k, tuple) and k[0] == "regel":
+                rij = min(k[1], len(rs) - 1)
+                continue
+            if k == ESC:
+                self.cursor(False)
+                return None
+            if k == curses.KEY_F2:
+                self.cursor(False)
+                return [" ".join(r.split()) for r in rs if r.strip()]
+            if k == curses.KEY_F3:
+                rs, rij = [""], 0
+            elif k in ENTER:
+                if rij == len(rs) - 1 and len(rs) < max_regels:
+                    rs.append("")
+                rij = min(rij + 1, len(rs) - 1)
+            elif k == curses.KEY_UP:
+                rij = max(0, rij - 1)
+            elif k == curses.KEY_DOWN:
+                rij = min(len(rs) - 1, rij + 1)
+            elif k in BACKSPACE:
+                if rs[rij]:
+                    rs[rij] = rs[rij][:-1]
+                elif rij > 0:
+                    del rs[rij]
+                    rij -= 1
+            else:
+                ch = teken_van(k)
+                if ch is None:
+                    continue
+                if len(rs[rij]) < max_lengte:
+                    rs[rij] += ch
+                elif len(rs) < max_regels:   # de regel is vol: verder op een nieuwe regel (het laatste woord gaat mee)
+                    voor, spatie, laatste = rs[rij].rpartition(" ")
+                    mee = laatste if spatie and voor else ""
+                    rs[rij] = voor if mee else rs[rij]
+                    rs.insert(rij + 1, (mee + ch).lstrip())
+                    rij += 1
+

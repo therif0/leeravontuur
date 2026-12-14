@@ -38,6 +38,27 @@ def _gemengd(domein_id, app, kr):
     Gemengd(app, kr).domein(domein_id)
 
 
+def _vak_gemengd(vak_id, app, kr):
+    from ..schermen.gemengd import Gemengd
+    Gemengd(app, kr).vak(vak_id)
+
+
+GEEN_EIGEN_TEKST = [("Er staat nog geen eigen tekst klaar.", "bold"), ("", ""),
+                    ("Je mama of papa kan hier een tekst zetten om van buiten te leren", ""),
+                    ("(een versje, een liedje, je les): Ouders › Eigen inhoud.", ""), ("", ""),
+                    ("Tot dan kun je de andere teksten hierboven leren.", "dim")]
+
+
+def _met_eigen_tekst(starter, app, kr):
+    """Mijn eigen tekst (Frans › Van buiten leren): alleen als de ouder er een klaarzette, anders zeggen hoe."""
+    from ...kern.frans import uit_het_hoofd as UH
+    if UH.heeft_woorden(UH.EIGEN["regels"]):
+        starter(app, kr)
+    else:
+        from ..scherm import ENTER, ESC
+        app.s.lezer(kr, GEEN_EIGEN_TEKST, [("Enter", "ok", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
+
+
 def _spiek_oefenaar(vid, app, kr):
     o = catalogus.ONDERWERPEN[vid]
     Oefenaar(app, kr, [o], "").spiekbrief(kr, o)
@@ -62,6 +83,16 @@ def snel(soort, modus):
 def gemengd(domein_id):
     """Gemengd in het menu van een domein: de onderwerpen van dat domein door elkaar (een reeks van 10)."""
     return partial(_gemengd, domein_id)
+
+
+def vak_gemengd(vak_id):
+    """Door elkaar › Heel <vak>: alle domeinen van een vak door elkaar (Frans, F8)."""
+    return partial(_vak_gemengd, vak_id)
+
+
+def met_eigen_tekst(starter):
+    """Een starter (een modus of de spiekbrief) die alleen start als er een eigen tekst klaarstaat."""
+    return partial(_met_eigen_tekst, starter)
 
 
 def spiek_oefenaar(vid):

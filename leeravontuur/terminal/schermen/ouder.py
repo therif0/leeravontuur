@@ -5,7 +5,8 @@ import textwrap
 from datetime import date
 
 from ...kern import feedback, foutlog, klok, leerjaren, licentie, rapporten, reeks, stopslot, wachtwoord
-from ...kern.instellingen import STRAFFEN
+from ...kern.frans import uit_het_hoofd as UH
+from ...kern.instellingen import MAX_TITEL, STRAFFEN
 from ...kern.paden import documenten_map
 from .. import curriculum
 from ..scherm import ENTER, ENTER_TOETS, ESC, TerugNaar, Vergrendeld
@@ -218,7 +219,9 @@ class Ouderdeel:
                 ("Punten", "logboek bekijken, bonuspunten geven", self.punten),
                 ("Wachtwoord en ouderpin", "ouderpin = Stoppen op slot openen", self.wachtwoord_en_pin),
                 (f"Opmerkingen ({len(feedback.lees())})", "wat er via 'Zeg het ons' geschreven werd",
-                 self.opmerkingen)]
+                 self.opmerkingen),
+                # achteraan (F8): de vertrouwde nummers 1–6 blijven dezelfde
+                ("Eigen inhoud", "Frans: een tekst om van buiten te leren", self.eigen_inhoud)]
             if licentie.actief():  # de licenties staan aan (kern/licentie.py)
                 keuzes.append(("Licentie", "Demo: een licentiesleutel invoeren" if self.app.demo else
                                f"tot {licentie._datum(lic.tot)}", self.licentie))
@@ -485,6 +488,39 @@ class Ouderdeel:
                 self.o.punten_bij(kind.id, int(aantal), "bonus van de ouders" + (f": {reden}" if reden else ""))
 
     # ---- kinderen --------------------------------------------------------------------
+
+    def eigen_inhoud(self):
+        """Eigen inhoud (F8): de ouder zet een tekst klaar om van buiten te leren (Frans › Van buiten leren › Mijn
+        eigen tekst). Bewaard in de instellingen van het kind (geen migratie). Later komt hier meer (plan.md G)."""
+        kr = KR + ["Eigen inhoud"]
+        kind = self.kies_kind(kr, "Voor welk kind zet je een tekst klaar?")
+        if kind is None:
+            return
+        kr = kr + [kind.naam]
+        inst = self.o.instellingen_van(kind.id)
+        titel = self.s.invoer(kr, "De titel van de tekst om van buiten te leren:", inst.eigen_titel,
+                              max_lengte=MAX_TITEL, vrij=True, uitleg=[
+                                  f"{kind.naam} vindt hem in Frans › Van buiten leren › Mijn eigen tekst.",
+                                  "Bv. ‘Mon école’ of de titel van het versje uit de les.",
+                                  "Enter = verder naar de tekst."])
+        if titel is None:
+            return
+        regels = self.s.regels_invoer(kr, f"De tekst (hoogstens {UH.MAX_REGELS} regels van {UH.MAX_LENGTE} tekens):",
+                                      inst.eigen_tekst, UH.MAX_REGELS, UH.MAX_LENGTE, uitleg=[
+                                          "Typ of plak de tekst; Enter = een nieuwe regel.",
+                                          "Accenten mogen: é, è, ç, ê …",
+                                          "Alles leegmaken en bewaren = de eigen tekst weghalen."])
+        if regels is None:
+            self.melding("Eigen inhoud", ["Er is niets veranderd."])
+            return
+        inst.eigen_titel, inst.eigen_tekst = titel, UH.schoon(regels)
+        self.o.bewaar_instellingen(kind.id, inst)
+        self.app.herlaad_kind()
+        if UH.heeft_woorden(inst.eigen_tekst):
+            self.melding("Eigen inhoud", [f"✔ Bewaard. {kind.naam} vindt de tekst in",
+                                          "Frans › Van buiten leren › Mijn eigen tekst."])
+        else:
+            self.melding("Eigen inhoud", [f"✔ Er staat geen eigen tekst meer klaar voor {kind.naam}."])
 
     def kinderen(self):
         kr = KR + ["Kinderen"]

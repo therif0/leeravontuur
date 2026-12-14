@@ -12,7 +12,7 @@ from fractions import Fraction
 
 from ..kern.getal import fmt
 from ..kern.modellen import (Breukbalk, Breukbalken, Diagram, Figuur, Getallenlijn, Grondplan, Groepjes, Hoek, Honderdveld,
-                             Kaart, Meetschaal, Procentstrook, Rasterveld, Tabel, Wijzerklok)
+                             Kaart, Meetschaal, Procentstrook, Rasterveld, Tabel, Tekstje, Wijzerklok)
 from . import thema
 
 HOOGTE = 4
@@ -193,7 +193,26 @@ def teken_model(s, y, model, x0=8, uitslag=None, tekst="", breedte=None, goed_bi
         return teken_diagram(s, y, model, x0)
     if isinstance(model, Tabel):
         return teken_tabel(s, y, model, x0)
+    if isinstance(model, Tekstje):
+        return teken_tekstje(s, y, model, x0)
     return 0, 0
+
+
+ROL_STUK = {"": "", "gat": "dim", "vraag": "accent"}
+
+
+def teken_tekstje(s, y, m, x0=8):
+    """Een tekstje om van buiten te leren: de titel vet, daaronder de regels; een gat zwak (____), het gat dat aan
+    de beurt is ([?]) in de accentkleur."""
+    s.put(y, x0 + 2, m.titel, "bold")
+    breed = len(m.titel)
+    for i, stukken in enumerate(m.regels):
+        x = x0 + 4
+        for tekst, soort in stukken:
+            s.put(y + 2 + i, x, tekst, ROL_STUK.get(soort, ""))
+            x += len(tekst)
+        breed = max(breed, x - x0 - 2)
+    return len(m.regels) + 2, breed + 2
 
 
 def teken_diagram(s, y, m, x0=8):

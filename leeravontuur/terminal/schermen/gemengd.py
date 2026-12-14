@@ -128,3 +128,16 @@ class Gemengd:
                              reeks.DOMEIN_AANTAL)
             if uit is None or not uit[1]:
                 return
+
+    def vak(self, vak_id):
+        """Door elkaar › Heel Frans (F8): alle domeinen van een vak door elkaar, zonder thema's te kiezen. Alleen
+        wat al geoefend werd, zoals bij Gemengd oefenen."""
+        lijst = [(d, ids) for v, d, ids in CU.gemengd_themas() if v.id == vak_id]
+        vak_ = next(v for v in CU.VAKKEN if v.id == vak_id)
+        titel = f"Heel {vak_.label} door elkaar"
+        while True:
+            uit = self.speel({d.id: ids for d, ids in lijst}, {d.id: d.label for d, _ in lijst}, titel,
+                             {"onderwerp": "gemengd", "vak": vak_id},
+                             f"In {vak_.label} heb je nog niets geoefend.", "Oefen eerst een onderwerp")
+            if uit is None or not uit[1]:
+                return
