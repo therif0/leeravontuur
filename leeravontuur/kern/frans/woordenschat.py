@@ -41,6 +41,7 @@ DENKFOUTEN = {
     "fr_onbepaald": "un, une of des gekozen of geschreven waar le, la, l' of les hoort",
     "fr_valse_vriend": "een valse vriend: het lijkt op een Nederlands woord, maar betekent iets anders",
     "fr_verwisseld": "een ander woord uit hetzelfde thema gekozen (de betekenis verwisseld)",
+    "fr_nl_los": "dank je of dank u aan elkaar geschreven (dankje)",
 }
 TEKST = {
     "fr_accent": "Bijna! Kijk naar de accenten (é è ê à ç). Typ e' voor é, of klik op de letter.",
@@ -49,6 +50,7 @@ TEKST = {
     "fr_lidwoord_l": "Bijna! Begint het woord met een klinker of een h? Dan wordt le of la: l'.",
     "fr_onbepaald": "Gevraagd is de of het: schrijf le, la, l' of les (niet un, une of des).",
     "fr_valse_vriend": "Dat lijkt op een Nederlands woord, maar het betekent iets anders. Lees de zin nog eens.",
+    "fr_nl_los": "Bijna! Dank je en dank u schrijf je los. Dankjewel mag wel aan elkaar.",
 }
 TIPS = {
     "lees": ["Lees de hele zin: waar gaat hij over?",
@@ -336,7 +338,8 @@ class Woorden(Onderwerp):
             uit.append(("", ""))
         if not SP.ZONDER_TEKENS:   # ASCII: accenten tellen niet, dus geen snelcodes (#177)
             uit += [("ACCENTEN TYPEN", "accent"), (SNEL_UITLEG, ""),
-                    ("of klik op de letter onder het antwoordvak", "dim")]
+                    ("of klik op de letter onder het antwoordvak", "dim"),
+                    ("œ: typ oe (soeur wordt vanzelf sœur)", "dim")]
         return uit
 
     def kop_op_spiekbrief(self, v):

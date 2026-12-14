@@ -55,6 +55,10 @@
   betekenis, zoals "nu" en "de nabije toekomst"; de tips zeggen al "ik heb gespeeld"); *c'est moi* (komt in geen
   oefening voor); de elisie-tips (zeggen al "voor een klinker"); *t-shirt* (zo schrijft het Frans het, T-shirt in
   het Nederlands).
+- **A5 · œ typen (de vader, 14/12):** typ oe, en in een woord met œ (sœur, cœur, œuf …) wordt het vanzelf œ
+  (`accenten.oe_woord`, na elke toets via `snelcode`); niet in ASCII.
+- **A6 · Merci (de zoon testte, 14/12):** *dank u* was al juist; nu ook *dankjewel/dankuwel*. *dankje* en *danku* aan
+  elkaar = denkfout `fr_nl_los` ("Bijna!", tweede kans). De vader kijkt in de antwoordenlijst wat er echt getypt werd.
 - **Issues:** #179 (markeerders aanduiden, nooit aangemaakt in F2).
 
 ## Fasen

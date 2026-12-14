@@ -200,12 +200,13 @@ class NaarFrans(_Lezen):
         ("", ""),
         ("TYPEN", "accent"),
         ("  e' → é, e` → è, c, → ç (of klik op de letter)", ""),
+        ("  œ: typ oe (soeur wordt vanzelf sœur)", ""),
         ("  hoofdletter en punt op het einde tellen niet", ""),
     ]
 
     def spiekbrief(self):
         if SP.ZONDER_TEKENS:   # ASCII: accenten tellen niet, dus geen snelcodes (#177)
-            return [r for r in self.SPIEKBRIEF if "e' →" not in r[0]]
+            return [r for r in self.SPIEKBRIEF if "e' →" not in r[0] and "œ" not in r[0]]
         return self.SPIEKBRIEF
 
     def tekst(self, k):

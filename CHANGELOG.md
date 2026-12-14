@@ -16,6 +16,9 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
   leesteksten, de stukken van Zinnen maken, de werkwoordzinnen en de menu's. De hint onder het vak en de spiekbrief
   tonen geen snelcodes meer (accenten tellen daar toch niet mee).
 - Het niveau heet "begin Frans, 5de leerjaar" (zonder haakjes in haakjes).
+- **œ typen:** geen toetsenbord heeft die letter. Typ gewoon oe: *soeur* wordt vanzelf *sœur* (ook *cœur*, *œuf*).
+- **Merci:** *dank je*, *dank u*, *bedankt* en ook *dankjewel* tellen als juist. Wie *dankje* aan elkaar schrijft,
+  krijgt "Bijna!" en een tweede kans.
 
 ## 0.76.0 — Frans: cultuur, van buiten leren en door elkaar
 - **Nieuw domein: Cultuur**, met drie onderwerpen en Gemengd. Na elk antwoord, ook een juist, krijg je een weetje.

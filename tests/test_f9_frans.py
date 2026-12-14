@@ -170,5 +170,75 @@ class TestAsciiOveral(Basis):
         self.assertIn("des soeurs?", nep.tekst())
 
 
+
+class TestOeTypen(Basis):
+    """Geen toetsenbord heeft œ: typ oe, en in een woord met œ wordt het vanzelf œ (de vader, 14/12)."""
+
+    @staticmethod
+    def typ(tekst):
+        from leeravontuur.kern.frans import accenten as A
+        buf = ""
+        for ch in tekst:
+            buf = A.snelcode(buf + ch)
+        return buf
+
+    def test_de_woorden_met_oe(self):
+        for getypt, wordt in (("soeur", "sœur"), ("Ma soeur", "Ma sœur"), ("Soeur", "Sœur"), ("soeurs", "sœurs"),
+                              ("coeur", "cœur"), ("oeuf", "œuf"), ("oeufs", "œufs"), ("Oeuf", "Œuf"),
+                              ("un oeil", "un œil"), ("e'te'", "été")):
+            with self.subTest(getypt=getypt):
+                self.assertEqual(self.typ(getypt), wordt)
+
+    def test_andere_woorden_met_oe_blijven(self):
+        for woord in ("poeme", "Noel", "coefficient", "moelle", "goeland"):
+            with self.subTest(woord=woord):
+                self.assertNotIn("œ", self.typ(woord))
+
+    def test_niet_in_ascii(self):
+        with mock.patch.object(SP, "ZONDER_TEKENS", True):
+            self.assertEqual(self.typ("soeur"), "soeur")
+
+    def test_in_het_antwoordvak(self):
+        v = gat(FAMILLE, "sœur")
+        with mock.patch.object(type(FAMILLE), "maak_met", side_effect=lambda p, rng, data=None: copy.deepcopy(v)):
+            scherm, _ = self.speel([*naar(FAMILLE.id, "Enter", niveau=OK), *"soeur", OK, ESC, ESC, ESC])
+        self.assertTrue(self.ergens(scherm, "│   sœur  "))   # het vak toont sœur terwijl je typt
+        self.assertTrue(self.ergens(scherm, "✔ "))   # juist (de lof zelf is willekeurig)
+
+
+
+class TestMerci(Basis):
+    """De zoon typte bij merci "dank u" of "dankje" (de vader, 14/12): alle vormen van dank je/dank u/bedankt zijn
+    juist; aan elkaar (dankje) is Bijna! met een tweede kans."""
+
+    def setUp(self):
+        super().setUp()
+        import random
+        from leeravontuur.kern.frans.woordenschat import woord
+        self.O = catalogus.ONDERWERPEN["frans.woordenschat.familie"]
+        self.v = self.O.vraag(woord("merci"), "lees_typ", random.Random(0))
+
+    def test_alle_vormen_juist(self):
+        for a in ("dank je", "dank u", "Dank u.", "bedankt", "dank je wel", "dankjewel", "dankuwel", "merci"):
+            with self.subTest(a=a):
+                self.assertTrue(self.O.nakijken(self.v, self.O.lees_vraag(self.v, a)))
+
+    def test_aan_elkaar_is_bijna(self):
+        for a in ("dankje", "danku"):
+            with self.subTest(a=a):
+                code, tekst = self.O.diagnose(self.v, self.O.lees_vraag(self.v, a))
+                self.assertEqual(code, "fr_nl_los")
+                self.assertTrue(tekst.startswith("Bijna!"))
+
+    def test_op_het_scherm(self):
+        v = self.v
+        with mock.patch.object(type(self.O), "maak_met", side_effect=lambda p, rng, data=None: copy.deepcopy(v)):
+            scherm, _ = self.speel([*naar(self.O.id, "Enter", niveau=OK), *"dankje", OK, ESC, ESC, ESC])
+        self.assertTrue(self.ergens(scherm, "Dank je en dank u schrijf je los"))
+        with mock.patch.object(type(self.O), "maak_met", side_effect=lambda p, rng, data=None: copy.deepcopy(v)):
+            scherm, _ = self.speel([*naar(self.O.id, "Enter", niveau=OK), *"dank u", OK, ESC, ESC, ESC])
+        self.assertTrue(self.ergens(scherm, "✔ "))
+
+
 if __name__ == "__main__":
     unittest.main()

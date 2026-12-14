@@ -268,7 +268,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 ## Frans (0.66, werk/frans/README.md)
 - **Kern:** `kern/frans/`. `accenten.py` = typen en nakijken: snelcodes (e' → é, e` → è, e^ → ê, c, → ç …),
   `normaal` (kleine letters, ’ → ', œ → oe, geen spatie na l'), het lidwoord (`lidwoord`, `kaal`) en `gelijk(a, b,
-  accenten)`. In de ASCII-modus (`SP.ZONDER_TEKENS`) tellen de accenten niet mee.
+  accenten)`. In de ASCII-modus (`SP.ZONDER_TEKENS`) tellen de accenten niet mee. Geen toetsenbord heeft œ:
+  `snelcode` roept `oe_woord` op, dat een heel woord uit `OE_WOORDEN` (soeur, coeur, oeuf …) meteen met œ schrijft
+  (0.77, de vader); poème of Noël blijven zoals ze zijn, in ASCII gebeurt het niet.
 - **Woordenschat** (`kern/frans/woordenschat.py`): één onderwerp per thema (`frans.woordenschat.<thema>`) uit één lijst
   (`inhoud/frans/woorden.json`, gemaakt en nagekeken als tabel, zie werk/frans/woordenschat.md). Elk woord staat in een
   Franse en een Nederlandse zin; `fz`/`nz` = het woord zoals het in de zin staat (ook juist: *mange* = eet), `ook` =
