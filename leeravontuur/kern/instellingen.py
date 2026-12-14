@@ -38,6 +38,9 @@ STRAFFEN = {
 }
 
 
+MAX_TITEL = 30   # de titel van de eigen tekst (Frans › Van buiten leren)
+
+
 @dataclass
 class Instellingen:
     naam: str = ""
@@ -58,6 +61,9 @@ class Instellingen:
     # Gemengd oefenen (kern/reeks.py): de thema's die het kind koos (None = alles), en wat de ouder koos
     gemengd_themas: list | None = None
     gemengd_ouder: dict = field(default_factory=lambda: {"stand": "kind", "themas": []})
+    # Frans › Van buiten leren › Mijn eigen tekst (F8): de tekst die de ouder klaarzette (titel, regels)
+    eigen_titel: str = ""
+    eigen_tekst: list = field(default_factory=list)
 
     def gecontroleerd(self):
         """Zet ongeldige waarden terug op de standaard."""
@@ -87,6 +93,13 @@ class Instellingen:
         elif isinstance(self.gemengd_ouder.get("themas"), list):
             self.gemengd_ouder = {**self.gemengd_ouder, "themas": nieuwe_themas(
                 [t for t in self.gemengd_ouder["themas"] if isinstance(t, str)])}
+        if not isinstance(self.eigen_titel, str):
+            self.eigen_titel = std.eigen_titel
+        self.eigen_titel = " ".join(self.eigen_titel.split())[:MAX_TITEL]
+        if not isinstance(self.eigen_tekst, list):
+            self.eigen_tekst = []
+        from .frans.uit_het_hoofd import schoon   # hier: de kern van Frans laadt pas als het nodig is
+        self.eigen_tekst = schoon([r for r in self.eigen_tekst if isinstance(r, str)])
         for veld in ("timer_zichtbaar", "avatar", "animaties", "klokvenster", "plaatswaarden", "rustig", "stoppen_slot",
                      "nieuwe_schermen"):
             if not isinstance(getattr(self, veld), bool):

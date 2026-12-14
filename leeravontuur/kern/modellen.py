@@ -726,6 +726,14 @@ class Diagram:
 
 
 @dataclass
+class Tekstje:
+    """Een tekstje om van buiten te leren (F8, kern/frans/uit_het_hoofd.py): de titel en per regel stukken
+    (tekst, soort), met soort "" (gewoon), "gat" (een woord dat weg is) of "vraag" (het gat dat aan de beurt is)."""
+    titel: str
+    regels: list
+
+
+@dataclass
 class Tabel:
     """Een tabel om af te lezen (0.51): koppen bovenaan, dan de rijen (tekst of getallen)."""
     koppen: list

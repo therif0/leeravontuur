@@ -1,6 +1,6 @@
 # Meer keuze voor de avatar
 
-**Status:** in aanbouw (Fasen B+C samen, 0.74.0; PR #172).
+**Status:** afgewerkt (Fasen A–C: 0.73.0 en 0.74.0, PR #171 en #172; Fase D staat geparkeerd).
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** Fasen B+C samen bouwen in 0.74.0; Fase D blijft voorstel.

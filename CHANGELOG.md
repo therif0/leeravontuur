@@ -2,6 +2,23 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.76.0 — Frans: cultuur, van buiten leren en door elkaar
+- **Nieuw domein: Cultuur**, met drie onderwerpen en Gemengd. Na elk antwoord, ook een juist, krijg je een weetje.
+  - **Waar spreekt men Frans?** Frankrijk, Wallonië en Brussel, Zwitserland, Québec, Monaco, Afrikaanse landen.
+  - **België:** de drie landstalen, Brussel, Wallonië, de Duitstalige Gemeenschap, *septante* en *nonante*,
+    *le dîner* = het middagmaal. Wat de Fransen anders zeggen (*soixante-dix*, *quatre-vingt-dix-neuf*) staat erbij als
+    weetje.
+  - **Wist je dat?** Kuifje en de Smurfen, het Atomium, de wafel van Luik, Adolphe Sax, Louis Braille, de Tour de
+    France, de carnaval van Binche …
+- **Nieuw domein: Van buiten leren.** Een tekstje verliest stap voor stap woorden: op Makkelijk een paar, op Heel
+  moeilijk zie je alleen de eerste letters (of niets meer). Je typt het woord op de plaats van [?]; daarna staat de
+  hele regel er. Zes teksten (*Je me présente*, de dagen van de week, *Frère Jacques*, in de winkel, mijn familie,
+  mijn weekend).
+- **Mijn eigen tekst:** de ouder zet een versje, een liedje of de les klaar in **Ouders › Eigen inhoud** (typen of
+  plakken, hoogstens 7 regels). Het kind vindt het in Frans › Van buiten leren › Mijn eigen tekst.
+- **Door elkaar:** *Heel Frans* (alles van Frans dat je al oefende) en *Alle woorden* (de woorden van alle thema's).
+  Onderaan Lidwoorden, Werkwoorden, Voornaamwoorden, Zinnen, Lezen en Cultuur staat nu ook **Gemengd**.
+
 ## 0.75.0 — Leeravontuur als Windows-programma
 - Bij een nieuwe release staat nu ook een Windows-download: een zip met `Leeravontuur.exe`.
 - Pak de zip uit en start het programma; Python en `windows-curses` hoeven niet apart geïnstalleerd te worden.

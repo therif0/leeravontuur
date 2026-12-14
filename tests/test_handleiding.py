@@ -40,7 +40,9 @@ NOG_TE_BESCHRIJVEN = {"taal.zinsontleding", "taal.werkwoordspelling.tt", "taal.w
                       "frans.voornaamwoorden.aanwijzend", "frans.voornaamwoorden.vragend", "frans.voornaamwoorden.lijdend",
                       "frans.zinnen.bouwen", "frans.zinnen.ontkennen", "frans.zinnen.vragen", "frans.zinnen.antwoorden",
                       "frans.zinnen.verbinden", "frans.lezen.teksten", "frans.lezen.naar_nl", "frans.lezen.naar_fr",
-                      "frans.lezen.raden"}  # onderwerp-ids (bv. "taal.werkwoorden.tt"), leeg na het handleidingproject
+                      "frans.lezen.raden",
+                      "frans.cultuur.waar", "frans.cultuur.belgie", "frans.cultuur.weetjes",
+                      "frans.uit_het_hoofd.presenter", "frans.uit_het_hoofd.semaine", "frans.uit_het_hoofd.jacques", "frans.uit_het_hoofd.magasin", "frans.uit_het_hoofd.famille", "frans.uit_het_hoofd.weekend", "frans.uit_het_hoofd.eigen"}  # onderwerp-ids (bv. "taal.werkwoorden.tt"), leeg na het handleidingproject
 
 
 def laad_script():

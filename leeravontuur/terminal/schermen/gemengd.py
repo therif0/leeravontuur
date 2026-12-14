@@ -117,14 +117,29 @@ class Gemengd:
             self.app.oefening_af(True)
         return af, nog
 
-    def domein(self, domein_id):
+    def domein(self, domein_id, menu=None):
         """Gemengd in het menu van een domein (Taal › Spelling › Gemengd): de onderwerpen van dat domein door elkaar,
         zonder thema's te kiezen. Alleen wat al geoefend werd, zoals bij Gemengd oefenen."""
         d, ids = next((d, ids) for _, d, ids in CU.gemengd_themas() if d.id == domein_id)
         titel = f"{d.label} gemengd"
         while True:
-            uit = self.speel({d.id: ids}, {d.id: d.label}, titel, {"onderwerp": "gemengd", "domein": d.id},
+            onthoud = {"onderwerp": "gemengd", "domein": d.id, **({"menu": menu} if menu else {})}
+            uit = self.speel({d.id: ids}, {d.id: d.label}, titel, onthoud,
                              f"In {d.label} heb je nog niets geoefend.", "Oefen eerst een onderwerp hierboven",
                              reeks.DOMEIN_AANTAL)
+            if uit is None or not uit[1]:
+                return
+
+    def vak(self, vak_id):
+        """Door elkaar › Heel Frans (F8): alle domeinen van een vak door elkaar, zonder thema's te kiezen. Alleen
+        wat al geoefend werd, zoals bij Gemengd oefenen."""
+        lijst = [(d, ids) for v, d, ids in CU.gemengd_themas()
+                 if v.id == vak_id and (d.demo or not self.app.demo)]   # in de demo: alleen de open domeinen
+        vak_ = next(v for v in CU.VAKKEN if v.id == vak_id)
+        titel = f"Heel {vak_.label} door elkaar"
+        while True:
+            uit = self.speel({d.id: ids for d, ids in lijst}, {d.id: d.label for d, _ in lijst}, titel,
+                             {"onderwerp": "gemengd", "vak": vak_id},
+                             f"In {vak_.label} heb je nog niets geoefend.", "Oefen eerst een onderwerp")
             if uit is None or not uit[1]:
                 return

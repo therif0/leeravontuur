@@ -334,7 +334,8 @@ class TestScherm(Basis):
         frans = next(v for v in CU.VAKKEN if v.id == "frans")
         dom = next(d for d in frans.domeinen if d.id == "frans.lezen")
         self.assertEqual([o.id for o in dom.onderwerpen],
-                         ["frans.lezen.teksten", "frans.lezen.naar_nl", "frans.lezen.naar_fr", "frans.lezen.raden"])
+                         ["frans.lezen.teksten", "frans.lezen.naar_nl", "frans.lezen.naar_fr", "frans.lezen.raden",
+                      "frans.lezen.gemengd"])
         self.assertNotIn(O.id, [i for _, _, ids in CU.gemengd_themas() for i in ids])
         scherm, _ = self.speel([*naar(O.id, "Enter", niveau=None), ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "Korte teksten"))

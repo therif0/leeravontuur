@@ -1,6 +1,6 @@
 # Windows-uitgave
 
-**Status: in aanbouw**
+**Status:** afgewerkt (0.75.0, PR #174).
 
 ## Hervatten (na een compact: lees eerst dit)
 

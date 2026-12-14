@@ -100,7 +100,9 @@ class ObjectVraag:
             tijd, punten = self.bewaar_antwoord(ses, o, v, t, t.buf, goed, d, tip_gebruikt, extra_data or None)
             extra = tijd + punten
             if goed:
-                t.kop, t.rol, t.uitleg = kop_goed(lof, extra), "goed", self.uitwerking(o, v) if vrij else []
+                # vrij: de uitwerking; anders wat het onderwerp bij een juist antwoord zegt (Cultuur: het weetje)
+                t.kop, t.rol, t.uitleg = kop_goed(lof, extra), "goed", (self.uitwerking(o, v) if vrij else
+                                                                         list(getattr(o, "bij_juist", lambda *_: [])(v, getal)))
             elif obj.fouten and getal == v.antwoord:
                 t.kop, t.rol = kop_onderweg(obj.fouten, extra), "accent"
                 t.uitleg = ([d[1]] if d else []) + o.uitleg(v)

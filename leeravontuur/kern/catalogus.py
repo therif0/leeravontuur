@@ -13,6 +13,7 @@ from .frans import tijden as frans_tijden  # noqa: F401  (F4)
 from .frans import voornaamwoorden as frans_voornaamwoorden  # noqa: F401  (F5)
 from .frans import zinnen as frans_zinnen  # noqa: F401  (F6)
 from .frans import lezen as frans_lezen  # noqa: F401  (F7)
+from .frans import cultuur as frans_cultuur, uit_het_hoofd as frans_uit_het_hoofd  # noqa: F401  (F8)
 
 
 def naam(vaardigheid_id):

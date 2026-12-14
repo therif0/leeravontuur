@@ -71,6 +71,9 @@ opent de ouder ook Stoppen op slot (Ouders › Kinderen › kind › Stoppen op 
 `--debug` zet het vangnet uit: bij een fout stopt het programma met de volledige foutmelding in plaats van "Oei, er
 ging iets mis". Alleen nodig om een fout te zoeken.
 
+`--_klokvenster` is **intern**: alleen de Windows-uitgave (`Leeravontuur.exe`) gebruikt het om het
+[klokvenster](wiskunde/tijd-geld-snelheid.md#het-klokvenster) als eigen proces te starten. Zelf heb je het nooit nodig.
+
 ## Omgevingsvariabelen (voor gevorderden)
 
 | Variabele | Wat het doet |
