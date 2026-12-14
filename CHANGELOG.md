@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.75.0 — Leeravontuur als Windows-programma
+- Bij een nieuwe release staat nu ook een Windows-download: een zip met `Leeravontuur.exe`.
+- Pak de zip uit en start het programma; Python en `windows-curses` hoeven niet apart geïnstalleerd te worden.
+- De klok blijft in een eigen venster werken; lukt dat niet, dan tekent Leeravontuur ze gewoon in de terminal.
+
 ## 0.74.0 — Je avatar zelf samenstellen
 - Je kunt nu versieringen combineren: bv. een bril met sproeten en een sjaal, en ook een boekje, bloem of kompas
   vasthouden.
