@@ -38,7 +38,7 @@ DENKFOUTEN = {
     "fr_lidwoord_vergeten": "een zelfstandig naamwoord zonder le, la, l' of les geschreven",
     "fr_lidwoord": "het verkeerde lidwoord (le en la verward: mannelijk of vrouwelijk)",
     "fr_lidwoord_l": "le of la voor een klinker of h (le école in plaats van l'école)",
-    "fr_onbepaald": "un of une geschreven waar le, la, l' of les gevraagd was",
+    "fr_onbepaald": "un, une of des gekozen of geschreven waar le, la, l' of les hoort",
     "fr_valse_vriend": "een valse vriend: het lijkt op een Nederlands woord, maar betekent iets anders",
     "fr_verwisseld": "een ander woord uit hetzelfde thema gekozen (de betekenis verwisseld)",
 }

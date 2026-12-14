@@ -52,7 +52,8 @@ TEKST = {
     "fr_futur_zonder_aller": "De nabije toekomst heeft twee woorden: een vorm van aller + het hele werkwoord.",
     "fr_pc_hulpww": "De passé composé heeft twee woorden: avoir (of être) + het deelwoord, zoals ik heb gespeeld.",
     "fr_pc_dw_mist": "Er ontbreekt nog een woord: na avoir of être komt het deelwoord (ik heb gespeeld).",
-    "fr_pc_avoir_etre": "Aller en arriver krijgen être (je suis allé). De andere werkwoorden krijgen avoir.",
+    "fr_pc_avoir_etre": "Aller en arriver krijgen être (je suis allé), net als een paar andere. De meeste werkwoorden krijgen "
+                        "avoir.",
     "fr_pc_deelwoord": "Na avoir of être komt het deelwoord: bij -er wordt het -é (parler → parlé).",
     "fr_je_geen_elisie": "Alleen voor een klinker of h wordt je: j'. Hier blijft het je.",
     "fr_pc_deelwoord_onr": "Na avoir of être komt het deelwoord, niet het hele werkwoord of een vorm van nu.",

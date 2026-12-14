@@ -92,3 +92,17 @@ class TestSchermAscii(Basis):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestReviewer(unittest.TestCase):
+    """F9: bevindingen van de reviewer over de lijsten (werk/frans/check.md)."""
+
+    def test_vlaamse_vertalingen_tellen_mee(self):
+        from leeravontuur.kern.frans.woordenschat import juiste_nl, woord
+        self.assertIn("huistaak", juiste_nl(woord("devoirs")))   # kaal: zonder de of het
+        self.assertIn("speeltje", juiste_nl(woord("jouet")))
+
+    def test_morgen_mag_ook_met_de_nabije_toekomst(self):
+        k = next(k for k in NAAR_FR.alle() if k["id"] == "t_vais")
+        self.assertIn("Demain, je vais aller à Bruxelles.", juiste(k))
+        self.assertIn("Demain, j'irai à Bruxelles.", juiste(k))
