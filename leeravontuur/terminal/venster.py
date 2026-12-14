@@ -35,6 +35,11 @@ class Klokvenster:
         self.uit = queue.Queue()
         self._klaar = threading.Event()
 
+    def _opdracht(self):
+        if getattr(sys, "frozen", False):
+            return [sys.executable, "--_klokvenster"]
+        return [sys.executable, *self.OPDRACHT]
+
     # ---- het proces ----------------------------------------------------------------------------
 
     def _start(self):
@@ -43,7 +48,7 @@ class Klokvenster:
                    LEERAVONTUUR_KLOKPLEK=json.dumps(self.plek))
         try:
             self.proc = subprocess.Popen(
-                [sys.executable, *self.OPDRACHT], stdin=subprocess.PIPE,
+                self._opdracht(), stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8", bufsize=1,
                 env=env, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         except (OSError, ValueError) as e:

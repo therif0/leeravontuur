@@ -143,6 +143,13 @@ class TestBeheerder(unittest.TestCase):
                 uit.append(b)
         return uit
 
+    def test_opdracht_in_gebouwde_uitgave(self):
+        kv = Klokvenster()
+        with mock.patch.object(sys, "frozen", True, create=True):
+            self.assertEqual(kv._opdracht(), [sys.executable, "--_klokvenster"])
+        with mock.patch.object(sys, "frozen", False, create=True):
+            self.assertEqual(kv._opdracht(), [sys.executable, *kv.OPDRACHT])
+
     def test_praten_met_het_proces(self):
         kv = Klokvenster()
         kv.OPDRACHT = ["-c", NEP]

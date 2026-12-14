@@ -19,18 +19,51 @@ KLEUR = re.compile(r"#[0-9a-f]{6}")
 
 
 class TestAvatar(unittest.TestCase):
-    def test_alle_combinaties(self):
+    def test_alle_onderdelen_en_laagcombinaties(self):
         d = A.onderdelen()
-        lagen = [list(d["vormen"]), list(d["ogen"]), list(d["oren"]), [None, *d["haar"]], [None, *d["hoed"]],
-                 [None, *d["accessoire"]]]
-        for vorm, ogen, oren, haar, hoed, acc in itertools.product(*lagen):
-            config = {"vorm": vorm, "ogen": ogen, "oren": oren, "haar": haar, "hoed": hoed, "accessoire": acc}
+        configs = []
+        lagen = {"vorm": "vormen", "kleur": "kleuren", "ogen": "ogen", "oren": "oren",
+                 "haar": "haar", "hoed": "hoed", "accessoire": "accessoire"}
+        for laag, groep in lagen.items():
+            configs.extend({**A.STANDAARD, laag: sleutel} for sleutel in d[groep])
+        configs.extend({**A.STANDAARD, "haar": haar, "hoed": hoed}
+                       for haar, hoed in itertools.product([None, *d["haar"]], [None, *d["hoed"]]))
+        configs.extend({**A.STANDAARD, "ogen": ogen, "oren": oren}
+                       for ogen, oren in itertools.product(d["ogen"], d["oren"]))
+        configs.extend({**A.STANDAARD, "vorm": vorm, "gezicht": gezicht, "kleding": kleding, "hand": hand,
+                        "aura": aura}
+                       for vorm, gezicht, kleding, hand, aura in itertools.product(
+                           d["vormen"], [None, *d["gezicht"]], [None, *d["kleding"]], [None, *d["hand"]],
+                           [None, *d["aura"]]))
+        for config in configs:
             raster = A.teken(config)
             self.assertEqual(len(raster), 16)
             for rij in raster:
                 self.assertEqual(len(rij), 16)
                 for k in rij:
                     self.assertTrue(k is None or KLEUR.fullmatch(k), k)
+
+    def test_nieuwe_patronen_vallen_binnen_het_raster(self):
+        d = A.onderdelen()
+        for groep in ("gezicht", "kleding", "hand", "aura"):
+            for sleutel, item in d[groep].items():
+                self.assertLessEqual(len(item["pixels"]), A.GROOTTE, f"{groep}.{sleutel}")
+                for rij in item["pixels"]:
+                    self.assertLessEqual(len(rij), A.GROOTTE, f"{groep}.{sleutel}: {rij}")
+
+    def test_zeldzame_en_combineerbare_lagen_samen(self):
+        config = {**A.STANDAARD, "hoed": "komeetkroon", "accessoire": "bril", "gezicht": "sterrenbeeld",
+                  "kleding": "sjaal", "hand": "boek", "aura": "aurora"}
+        for uitdrukking in A.onderdelen()["uitdrukkingen"]:
+            raster = A.teken(config, uitdrukking)
+            self.assertEqual((len(raster), {len(rij) for rij in raster}), (16, {16}))
+
+    def test_haar_en_hoeden_vullen_de_breedte(self):
+        d = A.onderdelen()
+        for groep in ("haar", "hoed"):
+            for sleutel, item in d[groep].items():
+                for rij in item["pixels"]:
+                    self.assertEqual(len(rij), A.GROOTTE, f"{groep}.{sleutel}: {rij}")
 
     def test_gezicht_op_het_lijf(self):
         """Ogen, neus en mond moeten bij elke vorm op het lijf staan (de ankers kloppen)."""

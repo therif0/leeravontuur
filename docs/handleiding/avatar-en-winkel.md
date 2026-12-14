@@ -19,6 +19,17 @@ nieuwe dingen in de winkel.
 Er zijn vormen, kleuren, ogen, oren, haar, hoeden en accessoires. Kies een soort, en dan een item: rechts zie je
 meteen hoe je eruitziet ("passen"). Bij elk item staat de prijs (★), of "✔ in je kast" of "pakje onderweg".
 
+Je kunt nu ook sparen voor nieuwe kapsels (krullen, vlechten, paardenstaart, lang haar en zijscheiding), lachende,
+vierkante of verschillende ogen, flap-, blad- en vleermuisoren en vijf nieuwe hoeden: bloemenkrans, koptelefoon,
+tovenaarshoed, cowboyhoed en ruimtehelm. De ruimtehelm kost 1.111 punten; ook de bloemenkrans (333), koptelefoon
+(555) en tovenaarshoed (777) hebben een bijzondere prijs. De prijs staat altijd in de winkel vóór je koopt.
+
+Onder **Versieringen** kies je gezichtstekens (zoals sproeten, blozende wangen, een pleister of kattenstrepen),
+kleding (sjaal, vlinderdas, hoodieboord of korte cape) en een handvoorwerp (boekje, bloem of kompas). Die kunnen
+samen met bijvoorbeeld een bril gedragen worden. Onder **Aura's** staat de aurora-aura. De zeldzame keuzes zijn
+sterrenbeeldschmink (2.000 punten), aurora-aura (3.000) en de komeetkroon (5.000). Een aura staat achter het
+gezichtje; een handvoorwerp en kleding hebben elk hun eigen plek. In de kast staan alle lagen onder elkaar.
+
 ![De hoeden in de winkel](beelden/avatar-hoeden.svg)
 
 ### Kopen: eerst even rekenen

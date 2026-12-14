@@ -7,7 +7,10 @@ Leeravontuur is een leerprogramma in de terminal voor kinderen in Vlaanderen. He
 is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit tot rekenen, taal en Frans
 (zie [het plan](docs/plan.md)).
 
-**Wat er nu in zit (versie 0.20, bèta):**
+**Wat er nu in zit (versie 0.75.0, bèta):**
+- **Windows:** bij de release staat een zip met `Leeravontuur.exe`. Uitpakken en starten; Python hoef je niet te installeren.
+- **Mijn avatar:** combineer gezichtstekens, kleding en handvoorwerpen; spaar voor sterrenbeeldschmink,
+  een aurora-aura of de komeetkroon.
 - **Zo vind je alles:** Wiskunde › een domein (Getallen, Hoofdrekenen, Cijferen, Breuken, Procenten, Meten,
   Tijd, geld en snelheid, Meetkunde, Vraagstukken) › een onderwerp. Bij elk onderwerp: **Enter** = een reeks van
   10, **V** = vrij oefenen, **S** = leerstof, en waar het kan **T** = 60 seconden, **Z** = 20 sommen en
@@ -232,7 +235,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
 - **Punten en een avatar:**
   - punten voor elk juist antwoord (meer op een moeilijker niveau), bonussen voor 5 op rij, een reeks zonder fout
     en een onderwerp dat beheerst is; een vraag die al eens juist was, levert niets meer op
-  - een **pixel-avatar** (een blokje à la Geometry Dash) staat in het hoofdmenu en naast de oefeningen, en reageert:
+  - een **pixel-avatar** staat in het hoofdmenu en naast de oefeningen, en reageert:
     blij, trots, denken, oeps … met een kort tekstje ("Psst… Tel de kolommen!")
   - zonder kleuren of in ASCII-modus wordt het een tekstgezichtje zoals `[^_^]`
   - ouders zien het puntenlogboek (met de vraag bij elk punt) en kunnen bonuspunten geven

@@ -2,6 +2,26 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.75.0 — Leeravontuur als Windows-programma
+- Bij een nieuwe release staat nu ook een Windows-download: een zip met `Leeravontuur.exe`.
+- Pak de zip uit en start het programma; Python en `windows-curses` hoeven niet apart geïnstalleerd te worden.
+- De klok blijft in een eigen venster werken; lukt dat niet, dan tekent Leeravontuur ze gewoon in de terminal.
+
+## 0.74.0 — Je avatar zelf samenstellen
+- Je kunt nu versieringen combineren: bv. een bril met sproeten en een sjaal, en ook een boekje, bloem of kompas
+  vasthouden.
+- Nieuw: gezichtstekens, kleding rond de hals, handvoorwerpen en een aurora-aura. In de kast kies je elk onderdeel
+  apart; oude combinaties blijven werken.
+- Spaar voor sterrenbeeldschmink (2.000 punten), de aurora-aura (3.000) of de komeetkroon (5.000). Het zijn
+  uiterlijkheden; ze geven geen voordeel bij het oefenen.
+
+## 0.73.0 — Meer keuze voor je avatar
+- Nieuwe kapsels: krullen, vlechten, paardenstaart, lang haar en zijscheiding.
+- Nieuwe ogen: lachend, vierkant en verschillend; en nieuwe flap-, blad- en vleermuisoren.
+- Vijf nieuwe hoeden: bloemenkrans, koptelefoon, tovenaarshoed, cowboyhoed en ruimtehelm.
+- Sommige spullen zijn echte spaardoelen: 333, 555, 777 of 1.111 punten. De winkel rekent zoals altijd eerst met
+  je mee bij het kopen.
+
 ## 0.72.0 — Frans: lezen en vertalen
 - **Nieuw domein: Lezen en vertalen**, met vier onderwerpen.
   - **Korte teksten:** een Frans kaartje, menu, mailtje, affiche of verhaaltje (zes per leerjaar), met vragen in het

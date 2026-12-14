@@ -12,6 +12,11 @@ if sys.version_info < (3, 10):
     print(f"Je hebt nu Python {sys.version.split()[0]}. Installeer een nieuwere versie via https://www.python.org")
     sys.exit(1)
 
+if getattr(sys, "frozen", False) and sys.argv[1:] == ["--_klokvenster"]:
+    from leeravontuur.venster.klokvenster import main
+
+    sys.exit(main())
+
 try:
     import curses  # noqa: F401
 except ImportError:

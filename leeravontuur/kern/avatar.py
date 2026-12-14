@@ -1,5 +1,5 @@
-"""De avatar: een blokje van 16x16 pixels, samengesteld uit lagen (vorm, oren, ogen, neus, mond, haar,
-hoed, accessoire). Geeft gewone kleurdata terug; de terminal (of later een GUI) tekent ze.
+"""De avatar: een blokje van 16x16 pixels, samengesteld uit lagen. Geeft gewone kleurdata terug;
+de terminal (of later een GUI) tekent ze.
 
 Een uitdrukking (blij, oeps …) bepaalt de mond en soms de ogen, zodat de avatar reageert.
 """
@@ -11,9 +11,10 @@ from pathlib import Path
 
 BESTAND = Path(__file__).resolve().parent.parent / "inhoud" / "avatar" / "onderdelen.json"
 GROOTTE = 16
-LAGEN = ("vorm", "kleur", "ogen", "oren", "haar", "hoed", "accessoire")
+LAGEN = ("vorm", "kleur", "ogen", "oren", "haar", "hoed", "accessoire", "gezicht", "kleding", "hand", "aura")
 STANDAARD = {"vorm": "vierkant", "kleur": "blauw", "ogen": "gewoon", "oren": "rond",
-             "haar": None, "hoed": None, "accessoire": None}
+             "haar": None, "hoed": None, "accessoire": None, "gezicht": None, "kleding": None, "hand": None,
+             "aura": None}
 
 
 @lru_cache(maxsize=1)
@@ -64,6 +65,15 @@ def _plaats(raster, patroon, y, x, kleuren, spiegel=False):
                 raster[yy][xx] = kleuren[ch]
 
 
+def _plaats_item(raster, item, ankers, kleuren):
+    if item["anker"] == "top":
+        y, x = ankers["top"], item.get("x", 0)
+    else:
+        y, x = ankers[item["anker"]][:2]
+    _plaats(raster, item["pixels"], y + item.get("dy", 0), x + item.get("dx", 0), kleuren,
+            spiegel=item.get("spiegel", False))
+
+
 def teken(config=None, uitdrukking="normaal"):
     """Het raster: GROOTTE rijen van GROOTTE kleuren ('#rrggbb' of None = doorzichtig)."""
     d = onderdelen()
@@ -75,6 +85,8 @@ def teken(config=None, uitdrukking="normaal"):
     uit = d["uitdrukkingen"].get(uitdrukking, d["uitdrukkingen"]["normaal"])
     raster = [[None] * GROOTTE for _ in range(GROOTTE)]
 
+    if c["aura"]:
+        _plaats(raster, d["aura"][c["aura"]]["pixels"], 0, 0, kleuren)
     _plaats(raster, vorm["pixels"], 0, 0, kleuren)
     oor = d["oren"][c["oren"]]["pixels"]
     oy, oxl, oxr = a["oren"]
@@ -93,6 +105,8 @@ def teken(config=None, uitdrukking="normaal"):
     my, mx = a["mond"]
     _plaats(raster, uit["mond"], my, mx, kleuren)
 
+    if c["gezicht"]:
+        _plaats_item(raster, d["gezicht"][c["gezicht"]], a, kleuren)
     top = a["top"]
     if c["haar"]:
         haar = d["haar"][c["haar"]]["pixels"]
@@ -100,13 +114,9 @@ def teken(config=None, uitdrukking="normaal"):
     if c["hoed"]:
         hoed = d["hoed"][c["hoed"]]["pixels"]
         _plaats(raster, hoed, max(0, top - len(hoed) + 1), 0, kleuren)  # nooit boven het raster uit
-    if c["accessoire"]:
-        acc = d["accessoire"][c["accessoire"]]
-        if acc["anker"] == "top":
-            y, x = top, acc.get("x", 0)
-        else:
-            y, x = a[acc["anker"]][:2]
-        _plaats(raster, acc["pixels"], y + acc.get("dy", 0), x + acc.get("dx", 0), kleuren)
+    for laag in ("accessoire", "kleding", "hand"):
+        if c[laag]:
+            _plaats_item(raster, d[laag][c[laag]], a, kleuren)
     return raster
 
 
