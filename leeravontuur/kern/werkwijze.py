@@ -10,6 +10,7 @@ FRANS_HINT = {"frans": "Typ in het Frans en druk Enter.", "frans_zn": "Typ le, l
 SNELCODES = "é = e' · è = e` · ê = e^ · à = a` · ç = c,"
 LOF = ["Goed zo!", "Super!", "Knap gedaan!", "Prima!", "Helemaal juist!", "Top!"]
 HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -5",
+         "getal_frans": "Typ het getal in cijfers, bv. 47, en druk Enter.",  # Frans › De getallen (PDCA 4)
          "janee": "Typ ja of nee en druk Enter.",
          "lijn": "Pijl ▼ op het juiste streepje en Enter. Ligt het ertussen? Zoom in met +",
          "breuk": "Typ een breuk met /: 3/4 · een gemengd getal met een spatie: 1 3/4",
@@ -40,6 +41,7 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
          "breuk_gestapeld": "Typ de teller, dan / (of ↓) en de noemer. Gemengd getal: eerst het gehele getal en een "
                             "spatie."}
 ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 3/4).",
+              "getal_frans": "Typ het getal in cijfers, bv. 47.",
               "vergelijk": "Typ <, > of =.",
               "vergelijk_gelijk": "Typ <, >, =, <= (voor ≤) of >= (voor ≥).",
               "duur": "Typ uren en minuten, bv. 2 u 15 min. Minuten: hoogstens 59.",
@@ -76,6 +78,8 @@ def soort_hint(v):
         return "spelling_" + v.data["vorm"]
     if v.invoer == "frans" and isinstance(v.data, dict) and v.data.get("zn"):
         return "frans_zn"
+    if v.invoer == "getal" and v.vaardigheid.startswith("frans."):  # een getal in cijfers: nooit komma of min
+        return "getal_frans"
     return v.invoer
 
 

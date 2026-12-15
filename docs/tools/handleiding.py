@@ -138,6 +138,21 @@ PARAMETERS = {  # parameter → wat het betekent (vaardigheid.parameter gaat voo
     "taal.werkwoordspelling.zonder_ge": "ook werkwoorden zonder ge- (verteld)",
     "taal.lezen.leerjaren": "teksten van leerjaar",
     "taal.woordenschat.woordenboek.gelijk": "zoveel gelijke beginletters",
+    # Frans (PDCA 4): de niveaus heten zoals in "Hoe moeilijk?" (begin Frans, 5de leerjaar …)
+    "frans.max_leerjaar": "woorden en zinnen tot",
+    "frans.vormen": "soorten vragen",
+    "frans.werkwoorden": "werkwoorden",
+    "frans.stap_voor_stap": "stap voor stap",
+    "frans.werkwoorden.omzetten.van": "omzetten van",
+    "frans.werkwoorden.omzetten.naar": "omzetten naar",
+    "frans.akkoord_streng": "het akkoord na être telt mee (elle est allée)",
+    "frans.werkwoorden.tabel.gegeven": "vormen al ingevuld in de tabel",
+    "frans.werkwoorden.welke_tijd.tijden": "tijden",
+    "frans.woordenschat.getallen.tot": "getallen tot",
+    "frans.woordenschat.getallen.ook": "en ook al",
+    "frans.woordenschat.getallen.nieuw_vanaf": "vaker gevraagd: boven",
+    "frans.uit_het_hoofd.stap": "wat er wegvalt",
+    "frans.lezen.teksten.leerjaren": "teksten van",
 }
 
 SOORTEN = {  # de interne namen van soorten vragen → leesbaar
@@ -285,7 +300,47 @@ SOORTEN = {  # de interne namen van soorten vragen → leesbaar
     "taal.lezen.ordenen.volgorde": "de zinnen in volgorde", "taal.lezen.ordenen.bms": "begin, midden of slot",
     "taal.lezen.ordenen.kernidee": "wat vat het samen?", "taal.lezen.ordenen.verbeteren": "wat kan er beter?",
     "taal.lezen.ordenen.beter": "welke versie is het best?",
+    # Frans (PDCA 4)
+    "frans.kies": "kiezen", "frans.typ": "typen",
+    "frans.woordenschat.lees_kies": "lezen en kiezen", "frans.woordenschat.lees_typ": "lezen en typen",
+    "frans.woordenschat.schrijf_kies": "schrijven en kiezen", "frans.woordenschat.schrijf_typ": "schrijven en typen",
+    "frans.woordenschat.woordveld.woordveld": "welk woord hoort er niet bij?",
+    "frans.werkwoorden.er": "-er", "frans.werkwoorden.zijn_of_hebben": "zijn of hebben? (être of avoir)",
+    "frans.lidwoorden.lidwoord.bepaald": "le, la, l', les", "frans.lidwoorden.lidwoord.onbepaald": "un, une, des",
+    "frans.lidwoorden.deel.deel": "du, de la, de l', des", "frans.lidwoorden.deel.pas_de": "na pas en een hoeveelheid: de",
+    "frans.lidwoorden.deel.aimer": "na aimer: le, la, les", "frans.lidwoorden.samen.a": "à + le … (au, aux)",
+    "frans.lidwoorden.samen.de": "de + le … (du, des)", "frans.lidwoorden.bijvoeglijk.plaats": "vóór of na het naamwoord",
+    "frans.lidwoorden.structuren.vervoer": "vervoer", "frans.lidwoorden.structuren.tijd": "tijd",
+    "frans.lidwoorden.structuren.avoir": "met avoir", "frans.lidwoorden.structuren.weer": "het weer en het uur",
+    "frans.lidwoorden.structuren.plaats": "plaats",
+    "frans.voornaamwoorden.onderwerp.mensen": "mensen (il, elle)", "frans.voornaamwoorden.onderwerp.groepen": "groepen (ils, elles)",
+    "frans.voornaamwoorden.onderwerp.dingen": "dingen", "frans.voornaamwoorden.onderwerp.nous_vous": "nous en vous",
+    "frans.voornaamwoorden.beklemtoond.moi_toi": "moi, toi", "frans.voornaamwoorden.beklemtoond.lui_elle": "lui, elle",
+    "frans.voornaamwoorden.beklemtoond.meervoud": "nous, vous, eux, elles",
+    "frans.voornaamwoorden.bezittelijk.mijn": "mon, ma, mes", "frans.voornaamwoorden.bezittelijk.jouw": "ton, ta, tes",
+    "frans.voornaamwoorden.bezittelijk.zijn_haar": "son, sa, ses (zijn of haar?)",
+    "frans.voornaamwoorden.bezittelijk.ons_hun": "notre, votre, leur",
+    "frans.voornaamwoorden.aanwijzend.enkelvoud": "ce, cette", "frans.voornaamwoorden.aanwijzend.cet": "cet (vóór een klinker)",
+    "frans.voornaamwoorden.aanwijzend.meervoud": "ces",
+    "frans.voornaamwoorden.vragend.enkelvoud": "quel, quelle", "frans.voornaamwoorden.vragend.meervoud": "quels, quelles",
+    "frans.voornaamwoorden.lijdend.vorm": "le, la of les?", "frans.voornaamwoorden.lijdend.plaats": "de plaats in de zin",
+    "frans.zinnen.bouwen.zin": "een gewone zin", "frans.zinnen.bouwen.ontkennend": "met ne … pas",
+    "frans.zinnen.bouwen.vraag": "een vraag", "frans.zinnen.bouwen.lang": "een langere zin",
+    "frans.zinnen.ontkennen.ne_pas": "ne … pas", "frans.zinnen.ontkennen.lidwoord": "na pas: de",
+    "frans.zinnen.ontkennen.plus_jamais": "ne … plus, ne … jamais",
+    "frans.zinnen.vragen.vraagwoord": "vraagwoorden (où, quand …)", "frans.zinnen.vragen.est_ce_que": "est-ce que",
+    "frans.zinnen.vragen.quest_ce_que": "qu'est-ce que",
+    "frans.zinnen.antwoorden.ja_nee": "oui of non", "frans.zinnen.antwoorden.vraag_antwoord": "het antwoord op een vraag",
+    "frans.zinnen.antwoorden.gesprek": "een gesprekje",
+    "frans.zinnen.verbinden.voegwoord": "et, mais, parce que", "frans.zinnen.verbinden.meer": "+ quand, si",
+    "frans.lezen.naar_nl.kort": "een woordgroep", "frans.lezen.naar_nl.zin": "een zin", "frans.lezen.naar_nl.lang": "een langere zin",
+    "frans.lezen.naar_fr.typ_lang": "een langere zin typen",
+    "frans.lezen.raden.doorzichtig": "woorden die op Nederlands of Engels lijken", "frans.lezen.raden.context": "raden uit de zin",
+    "frans.lezen.raden.valse_vriend": "valse vrienden",
 }
+FRANS_TIJD = {"p": "présent", "f": "futur proche", "c": "passé composé"}
+FRANS_STAP = {1: "om de 5 woorden een gat", 2: "om de 3 woorden", 3: "om de 2 woorden",
+              4: "van elk woord alleen de eerste letter", 5: "alles: de hele tekst uit het hoofd"}
 OMREKENEN = ["u ↔ min", "min ↔ s", "dag ↔ u", "week ↔ dagen", "jaar ↔ maanden"]  # kern/wiskunde/grootheden.OMREKENEN
 
 
@@ -302,6 +357,19 @@ def getal(x):
 def waarde(vaardigheid, naam, w):
     if w is None:
         return ""
+    if vaardigheid.startswith("frans."):
+        if naam == "max_leerjaar":
+            return ONDERWERPEN[vaardigheid].jaar_naam(str(w))
+        if naam == "leerjaren":
+            return ", ".join(ONDERWERPEN[vaardigheid].jaar_naam(str(j)) for j in w)
+        if naam == "stap":
+            return FRANS_STAP.get(w, str(w))
+        if naam in ("naar", "van", "tijden"):
+            return ", ".join(FRANS_TIJD[c] for c in w)
+        if w == []:
+            return "—"
+        if isinstance(w, list):
+            w = list(dict.fromkeys(w))  # een soort mag meer keer in de lijst (vaker gekozen): één keer tonen
     if isinstance(w, bool):
         return "ja" if w else "nee"
     if naam == "plaatsen":
@@ -349,9 +417,12 @@ def _set(lijst):
     return {tuple(x) if isinstance(x, list) else x for x in lijst}
 
 
-def verborgen(vaardigheid, naam):
+def verborgen(vaardigheid, naam, data=None):
     """Een parameter die bij dit onderwerp niets doet, staat niet in de tabel: bij Spelling werkt stap voor stap
-    alleen bij de lettergreep en de eindletters (kern/taal/spelling.met_stap)."""
+    alleen bij de lettergreep en de eindletters (kern/taal/spelling.met_stap). Bij Frans: een onderwerp met maar
+    één soort vragen (België, Wist je dat? …) krijgt geen rij "soorten vragen"."""
+    if naam == "soorten" and data and vaardigheid.startswith("frans."):
+        return len({x for p in data["leerlijn"].values() if p for x in p.get("soorten", [])}) <= 1
     return naam == "stap_voor_stap" and vaardigheid.startswith("taal.spelling.") \
         and vaardigheid not in ("taal.spelling.lettergreep", "taal.spelling.eindletters")
 
@@ -361,16 +432,21 @@ def leerlijn_tabel(vaardigheid):
     alleen wat erbij komt ("+ …"), of "idem" als er niets verandert."""
     data = leerlijnen.laad(vaardigheid)
     jaren = [j for j in leerjaren.LEERJAREN if j in data["leerlijn"]]
-    kop = ["", *(leerjaren.NAMEN[j] for j in jaren)]
+    naam_jaar = ONDERWERPEN[vaardigheid].jaar_naam if vaardigheid in ONDERWERPEN else leerjaren.NAMEN.get
+    kop = ["", *(naam_jaar(j) for j in jaren)]
     regels = ["| " + " | ".join(kop) + " |", "|" + "---|" * len(kop)]
     for naam in data["parameters"]:
-        if verborgen(vaardigheid, naam):
+        if verborgen(vaardigheid, naam, data):
             continue
         label = zoek(PARAMETERS, vaardigheid, naam)
         cellen, vorige = [], None
         for j in jaren:
             p = data["leerlijn"].get(j)
             w = None if p is None else p.get(naam)
+            if isinstance(w, list) and vaardigheid.startswith("frans."):  # een soort meer keer = vaker gevraagd
+                w = list(dict.fromkeys(w))
+                if isinstance(vorige, list) and _set(w) == _set(vorige):
+                    w = vorige
             if p is None:
                 cellen.append("—")
             elif w == vorige:
@@ -382,7 +458,7 @@ def leerlijn_tabel(vaardigheid):
                 cellen.append(waarde(vaardigheid, naam, w))
             vorige = w if p is not None else vorige
         regels.append(f"| **{label}** | " + " | ".join(cellen) + " |")
-    niet = [leerjaren.NAMEN[j] for j in jaren if data["leerlijn"].get(j) is None]
+    niet = [naam_jaar(j) for j in jaren if data["leerlijn"].get(j) is None]
     if niet:
         lijst = niet[0] if len(niet) == 1 else ", ".join(niet[:-1]) + " en " + niet[-1]
         regels += ["", f"— = komt nog niet aan bod in het {lijst}: dat niveau kun je dan niet kiezen "

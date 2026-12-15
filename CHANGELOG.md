@@ -2,6 +2,17 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.5 — De handleiding: Frans
+De vijfde stap van de grote controle: alle 49 onderwerpen van Frans zijn nagekeken (300 vragen per onderwerp en
+niveau, en elk menu-item in een klein venster), en voor het eerst beschreven in de handleiding, met schermafdrukken.
+- **De getallen tot 100:** bij "Welk getal is ‘septante’?" stond onder het antwoordvak de uitleg van Wiskunde
+  ("Kommagetal? … Negatief? …"). Nu staat er: "Typ het getal in cijfers, bv. 47, en druk Enter."
+- **Handleiding:** negen nieuwe pagina's voor Frans, één per domein van het menu. Ze zeggen wat het kind doet, hoe je
+  Frans typt (accenten, œ, het lidwoord, "Bijna!"), wat er per leerjaar gevraagd wordt (met de namen van de niveaus:
+  "begin Frans, 5de leerjaar" …), de herkende denkfouten en de leerstof. Er staat ook een tabel bij met Belgisch Frans
+  en wat de Franse buren anders zeggen (septante en soixante-dix, le dîner en le déjeuner …). Ook Mijn eigen tekst
+  (ouderdeel › Eigen inhoud) staat erin.
+
 ## 0.99.4 — De handleiding: Taal
 De vierde stap van de grote controle: alle 31 onderwerpen van Taal zijn nagekeken in een klein en een groot venster,
 en voor het eerst beschreven in de handleiding, met schermafdrukken.

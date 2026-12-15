@@ -17,20 +17,7 @@ from leeravontuur.kern.onderwerp import ONDERWERPEN
 WORTEL = Path(__file__).resolve().parent.parent
 MAP = WORTEL / "docs" / "handleiding"
 
-NOG_TE_BESCHRIJVEN = {"frans.woordenschat.familie", "frans.woordenschat.thuis", "frans.woordenschat.tijd", "frans.woordenschat.school", "frans.woordenschat.lichaam", "frans.woordenschat.eten", "frans.woordenschat.vrije_tijd", "frans.woordenschat.weer",
-                      "frans.woordenschat.getallen", "frans.woordenschat.woordveld", "frans.lidwoorden.lidwoord",
-                      "frans.lidwoorden.deel", "frans.lidwoorden.samen", "frans.lidwoorden.bijvoeglijk",
-                      "frans.lidwoorden.structuren", "frans.werkwoorden.etre_avoir", "frans.werkwoorden.er",
-                      "frans.werkwoorden.aller_faire", "frans.werkwoorden.wie", "frans.werkwoorden.tabel",
-                      "frans.werkwoorden.futur_proche", "frans.werkwoorden.passe_compose",
-                      "frans.werkwoorden.welke_tijd", "frans.werkwoorden.omzetten",
-                      "frans.voornaamwoorden.onderwerp", "frans.voornaamwoorden.beklemtoond", "frans.voornaamwoorden.bezittelijk",
-                      "frans.voornaamwoorden.aanwijzend", "frans.voornaamwoorden.vragend", "frans.voornaamwoorden.lijdend",
-                      "frans.zinnen.bouwen", "frans.zinnen.ontkennen", "frans.zinnen.vragen", "frans.zinnen.antwoorden",
-                      "frans.zinnen.verbinden", "frans.lezen.teksten", "frans.lezen.naar_nl", "frans.lezen.naar_fr",
-                      "frans.lezen.raden",
-                      "frans.cultuur.waar", "frans.cultuur.belgie", "frans.cultuur.weetjes",
-                      "frans.uit_het_hoofd.presenter", "frans.uit_het_hoofd.semaine", "frans.uit_het_hoofd.jacques", "frans.uit_het_hoofd.magasin", "frans.uit_het_hoofd.famille", "frans.uit_het_hoofd.weekend", "frans.uit_het_hoofd.eigen"}  # onderwerp-ids (bv. "taal.werkwoorden.tt"), leeg na het handleidingproject
+NOG_TE_BESCHRIJVEN = set()  # onderwerp-ids (bv. "taal.werkwoorden.tt"), leeg na het handleidingproject
 
 
 def laad_script():
