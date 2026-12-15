@@ -15,6 +15,7 @@ from ..kern import avatar as A
 from ..kern import herhaling, leerjaren, reeks, selectie
 from ..kern import punten as P
 from ..kern.klad import analyseer
+from ..kern.rapporten import seconden
 from ..kern.werkwijze import BEWAARD, LOF, MEER_HULP, tip_titel
 from . import vak
 from .oefenscherm import OefenScherm
@@ -396,8 +397,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             regels.append((f"★ Je verdiende {self.verdiend} punten. Je hebt er nu "
                            f"{self.app.opslag.punten_saldo(self.app.kind.id)}.", "accent"))
         if self.app.inst.timer_zichtbaar and totaal:
-            regels.append((f"Gemiddeld {round(sum(r['tijd'] for r in resultaten) / totaal / 1000)} seconden "
-                           "per vraag.", "info"))
+            gem = round(sum(r['tijd'] for r in resultaten) / totaal / 1000)
+            regels.append((f"Gemiddeld {seconden(gem)} per vraag.", "info"))
         regels += [("", ""), (f"Vandaag in totaal: {j} van {n} juist.", "info"), ("", "")]
         fouten = [(i, r) for i, r in enumerate(resultaten) if self.is_fout(r)]
         if not fouten:

@@ -98,7 +98,7 @@ class SpellingInvoer(StappenHulp):
     def hint_tekst(self):
         return {"keuze": "↑↓ of het cijfer, Enter = kies", "woord": "←→ woord, Enter = dit woord is fout",
                 "woorden": "←→ woord, Spatie of klik = aan/uit, Enter = klaar"
-                }.get(self.nu.soort, HINTS["woord"] if self.foutenjager or self.nu.naam == "verleng"
+                }.get(self.nu.soort, HINTS["typ_woord"] if self.foutenjager or self.nu.naam == "verleng"
                       else "Typ de letters, Enter = klaar")
 
     def tip_aantal(self):

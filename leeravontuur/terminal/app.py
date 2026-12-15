@@ -49,6 +49,15 @@ def zonder_onderbreken(aan=True):
                 pass
 
 
+def klein(naam):
+    """Een naam midden in een zin (naast ▶ Verder): de eerste letter klein, de rest zoals hij is ("waar spreekt men
+    Frans?"). Een titel waarvan het tweede woord met een hoofdletter begint (Frère Jacques), blijft zoals hij is."""
+    woorden = naam.split()
+    if not naam or (len(woorden) > 1 and woorden[1][:1].isupper()):
+        return naam
+    return naam[0].lower() + naam[1:]
+
+
 class App:
     def __init__(self, win, opslag, voorrang=None, kleuren=True):
         """voorrang = instellingen uit de argumenten bij het starten (bv. {"thema": "contrast"})."""
@@ -432,7 +441,7 @@ class App:
             if o:
                 vorm = vorm_naam(o, vorige["vorm"]).lower()
                 kr, d = self.kruimel_van(o.id)
-                return (f"{o.naam.lower()} · {vorm}",
+                return (f"{klein(o.naam)} · {vorm}",
                         lambda: Oefenaar(self, kr, [o], d.label).start(o, vorige["vorm"], vorige["niveau"]))
         if vorige.get("onderwerp") == "gemengd":
             from ..kern.reeks import DOMEIN_AANTAL, GEMENGD_AANTAL
@@ -443,7 +452,7 @@ class App:
                 o = CU.zoek(menu or f"{d.id}.gemengd")
                 waar = CU.domein_van(o) if o else d
                 kr = [HOOFD, CU.vak_van(waar).label, waar.label] + ([o.label] if o else [])
-                naam = o.label.lower() if menu and o else f"{d.label.lower()} gemengd"
+                naam = klein(o.label) if menu and o else f"{klein(d.label)} gemengd"
                 return f"{naam} · {DOMEIN_AANTAL} vragen", lambda: Gemengd(self, kr).domein(d.id, menu)
             vak_ = next((v for v in CU.VAKKEN if v.id == vorige.get("vak")), None)
             if vak_:  # Door elkaar › Heel Frans (F8)

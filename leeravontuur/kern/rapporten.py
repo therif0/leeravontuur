@@ -38,6 +38,11 @@ class Periode:
         return f"{datum(self.van)} – {datum(self.tot)} ({self.naam})"
 
 
+
+def seconden(n):
+    """1 seconde, 2 seconden (ook 0 seconden)."""
+    return f"{n} seconde" if n == 1 else f"{n} seconden"
+
 def datum(d):
     return d.strftime("%d/%m/%Y")
 
@@ -227,7 +232,7 @@ def regels(r, indeling=None):
     uit += [("SAMENVATTING", "accent"),
             (f"  Vragen: {r.aantal}    Juist: {r.juist} ({r.procent} %)", "bold"),
             (f"  Geoefend op {dagen} {'dag' if dagen == 1 else 'dagen'} · actieve tijd: {_duur(r.tijd_ms)}", ""),
-            (f"  Gemiddeld {round(r.tijd_ms / r.aantal / 1000)} seconden per vraag", ""),
+            (f"  Gemiddeld {seconden(round(r.tijd_ms / r.aantal / 1000))} per vraag", ""),
             ("", "")]
     uit.append(("PER DAG", "accent"))
     for dag in sorted(r.per_dag):
