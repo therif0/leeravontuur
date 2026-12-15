@@ -115,3 +115,12 @@ class TestGeenDubbeleEenheid(Basis):
                 self.assertRegex(v.verwacht, r"\d°$")
                 return
         self.fail("geen hoek met een eenheid")
+
+    def test_een_knikker_zit_in_de_zak(self):
+        """"In een zak zitten 1 groene knikker" werd "In een zak zit 1 groene knikker"."""
+        o = ONDERWERPEN["wiskunde.data.kans"]
+        for jaar in "3456":
+            for i in range(150):
+                tekst = o.maak(jaar, rng=random.Random(i)).tekst
+                self.assertNotRegex(tekst, r"zitten 1 \w+ knikker\.")
+                self.assertNotRegex(tekst, r"zit \d+ .*knikkers")

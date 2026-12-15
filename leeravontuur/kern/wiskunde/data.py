@@ -310,6 +310,11 @@ def _zak(aantallen):
     return tekst + (" knikker" if laatste == 1 else " knikkers")
 
 
+def _zit(aantallen):
+    """"In een zak zit 1 groene knikker", maar "zitten 2 rode knikkers"."""
+    return "zit" if sum(aantallen.values()) == 1 else "zitten"
+
+
 TREKKEN = 20  # de kans-simulatie (W9, 0.54): zo vaak trekt de computer een knikker (en legt ze terug)
 
 
@@ -351,7 +356,7 @@ class Kans(Onderwerp):
         juist = ONMOGELIJK if kleur not in zak else ZEKER if len(zak) == 1 else MOGELIJK
         d = {"soort": "zeker", "onderwerp": "zeker", "klad": "nee", "zak": zak, "kleur": kleur}
         return Vraag(self.id, f"{self.id}:zeker:{'_'.join(f'{k}{n}' for k, n in zak.items())}_{kleur}",
-                     f"In een zak zitten {_zak(zak)}. Je neemt er blind één. Een {kleur} knikker is …",
+                     f"In een zak {_zit(zak)} {_zak(zak)}. Je neemt er blind één. Een {kleur} knikker is …",
                      invoer="meerkeuze", data=d, **meerkeuze([ZEKER, MOGELIJK, ONMOGELIJK], juist))
 
     def _vergelijk(self, p, rng):
@@ -363,7 +368,7 @@ class Kans(Onderwerp):
         juist = f"een {juist}" if juist != EVEN_VEEL else juist
         d = {"soort": "vergelijk", "onderwerp": "vergelijk", "klad": "nee", "zak": zak}
         return Vraag(self.id, f"{self.id}:vergelijk:{'_'.join(f'{k}{n}' for k, n in zak.items())}",
-                     f"In een zak zitten {_zak(zak)}. Je neemt er blind één. Wat heeft de grootste kans?",
+                     f"In een zak {_zit(zak)} {_zak(zak)}. Je neemt er blind één. Wat heeft de grootste kans?",
                      invoer="meerkeuze", data=d, **meerkeuze(opties, juist))
 
     def _breuk(self, p, rng):
@@ -379,7 +384,7 @@ class Kans(Onderwerp):
         d = {"soort": "breuk", "onderwerp": "breuk_zak", "gunstig": zak[kleur], "alle": alle, "zak": zak,
              "kleur": kleur}
         return Vraag(self.id, f"{self.id}:breuk:{'_'.join(f'{k}{n}' for k, n in zak.items())}_{kleur}",
-                     f"In een zak zitten {_zak(zak)}. Hoe groot is de kans op een {kleur} knikker?",
+                     f"In een zak {_zit(zak)} {_zak(zak)}. Hoe groot is de kans op een {kleur} knikker?",
                      Fraction(zak[kleur], alle), data=d, invoer="breuk", verwacht_tekst=f"{zak[kleur]}/{alle}")
 
     def _experiment(self, p, rng):
