@@ -12,6 +12,9 @@ from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC
 HOOFD = "Leeravontuur"
 
 
+
+NAAM = 24   # de kolom met de naam in het rek: de langste naam (Vergrootglas (Speurneus)) past volledig (#175)
+
 class AvatarSchermen:
     def __init__(self, app):
         self.app = app
@@ -152,10 +155,10 @@ class AvatarSchermen:
             for i, item in enumerate(items):
                 y = 4 + i
                 status, rol = self.status(item, kast, bezit)
-                naam = item.naam if len(item.naam) <= 18 else item.naam[:17] + "…"
-                s.put(y, 4, f" {naam:<18} ", "cursor" if i == sel else "")
-                s.put(y, 26, status, rol)
-                s.zones.voeg(y, 2, 1, 40, ("kies", i))
+                naam = item.naam if len(item.naam) <= NAAM else item.naam[:NAAM - 1] + "…"
+                s.put(y, 4, f" {naam:<{NAAM}} ", "cursor" if i == sel else "")
+                s.put(y, 4 + NAAM + 4, status, rol)
+                s.zones.voeg(y, 2, 1, NAAM + 22, ("kies", i))
             pas = dict(self.config(), **{laag: items[sel].sleutel})
             AV.teken(s, 5, w - AV.BREEDTE - 6, pas, "blij")
             s.put(5 + AV.HOOGTE + 1, w - AV.BREEDTE - 8, "zo zie je eruit", "dim")

@@ -145,6 +145,15 @@ class TestWinkelSchermen(Basis):
         scherm, _ = self.speel([OK, OK, hm("Mijn avatar"), "w", "7", curses.KEY_DOWN, curses.KEY_DOWN, OK])
         self.assertTrue(self.ergens(scherm, "Sjaal"))
 
+    def test_lange_namen_volledig_zichtbaar(self):
+        """#175: geen naam in het rek wordt afgekapt (Vergrootglas (Speurneus) is de langste)."""
+        from leeravontuur.terminal.schermen import winkel as WS
+        namen = [it.naam for laag in W.LAGEN for it in W.catalogus(laag)]
+        self.assertLessEqual(max(len(n) for n in namen), WS.NAAM)
+        scherm, _ = self.speel([OK, OK, hm("Mijn avatar"), "w", "7", OK])   # Versieringen › Accessoires
+        self.assertTrue(self.ergens(scherm, "Vergrootglas (Speurneus)"))
+        self.assertTrue(self.ergens(scherm, "Potlood achter het oor"))
+
     def test_aura_heeft_eigen_winkelcategorie(self):
         scherm, _ = self.speel([OK, OK, hm("Mijn avatar"), "w", "8"])
         self.assertTrue(self.ergens(scherm, "Aurora-aura"))
