@@ -69,13 +69,14 @@ def _gelijknamig_tekst(fs):
 
 
 def balken_gelijknamig(fs):
-    """Balken voor de breuken fs, allemaal met de gemeenschappelijke noemer (als die op een balk past)."""
-    k = math.lcm(*(f.denominator for f in fs))
-    if k > BALK_MAX or any(f < 0 or f > 1 for f in fs):
+    """Balken voor de breuken fs, allemaal met de gemeenschappelijke noemer (als die op een balk past). Een breuk mag ook
+    een paar (teller, noemer) zijn: zo blijft 2/8 op de balk 2/8, zoals in de vraag (een Fraction wordt vanzelf 1/4)."""
+    paren = [(f.numerator, f.denominator, _b(f)) if isinstance(f, F) else (*f, f"{f[0]}/{f[1]}") for f in fs]
+    k = math.lcm(*(n for _, n, _ in paren))
+    if k > BALK_MAX or any(t < 0 or t > n for t, n, _ in paren):
         return None
-    return Breukbalken([Breukbalk.van(f.numerator * (k // f.denominator), k,
-                                      _b(f) + (f" = {f.numerator * (k // f.denominator)}/{k}" if f.denominator != k else ""))
-                        for f in fs])
+    return Breukbalken([Breukbalk.van(t * (k // n), k, naam + (f" = {t * (k // n)}/{k}" if n != k else ""))
+                        for t, n, naam in paren])
 
 
 SPIEKBRIEF = [
@@ -427,7 +428,7 @@ class Vergelijken(_Breuken):
         antw = "<" if x < y else ">" if x > y else "="
         d = {"soort": soort, "a": a, "b": b, "c": c, "d": d_, "onderwerp": soort}
         return Vraag(self.id, f"{self.id}:{soort}:{a}/{b}?{c}/{d_}", f"{a}/{b}  ?  {c}/{d_}     Typ <, > of =", antw,
-                     data=d, invoer="vergelijk", model_na=balken_gelijknamig([x, y]) or
+                     data=d, invoer="vergelijk", model_na=balken_gelijknamig([(a, b), (c, d_)]) or
                      (Breukbalken([Breukbalk.van(a, b, f"{a}/{b}"), Breukbalk.van(c, d_, f"{c}/{d_}")])
                       if max(b, d_) <= BALK_MAX else None))
 
@@ -441,7 +442,7 @@ class Vergelijken(_Breuken):
         k = _kgv(b, d)
         tekst = " en ".join(f"{t}/{n} = {t * k // n}/{k}" for t, n in ((a, b), (c, d)) if n != k)
         return [f"Maak gelijknamig (noemer {k}): {tekst}.",
-                f"{a * k // b} {v.antwoord} {c * k // d}, dus {a}/{b} {v.antwoord} {c}/{d}."]
+                f"Vergelijk de tellers: {a * k // b} {v.antwoord} {c * k // d}, dus {a}/{b} {v.antwoord} {c}/{d}."]
 
     def tip(self, v):
         return "Zelfde noemer? Kijk naar de tellers. Anders: maak eerst gelijknamig."
@@ -515,7 +516,8 @@ class Optellen(_Breuken):
         tekst = f"{tx} {op} {ty} ="
         return Vraag(self.id, f"{self.id}:{soort}:{tx}{op}{ty}", tekst, uit, data=d, invoer="breuk",
                      verwacht_tekst=_b(uit, gemengd or abs(uit) > 1) if uit.denominator != 1 else _b(uit),
-                     model_na=balken_gelijknamig([x, y, uit]) if 0 <= uit <= 1 and x >= 0 and y >= 0 else None)
+                     model_na=balken_gelijknamig([(a, n), (c, n), uit] if soort == "gelijknamig" else [x, y, uit])
+                     if 0 <= uit <= 1 and x >= 0 and y >= 0 else None)
 
     def xy(self, v):
         return F(v.data["x"]), F(v.data["y"])
@@ -801,8 +803,10 @@ class Kommagetal(_Breuken):
         if v.data["soort"] == "naar_komma":
             return [f"Maak een noemer 10, 100 of 1000: {t}/{n} = {t * macht // n}/{macht}.",
                     f"{t * macht // n} {noem} = {fmt(komma)}."]
-        return [f"{fmt(komma)} = {t * macht // n} {noem} = {t * macht // n}/{macht}.",
-                f"Vereenvoudig: {t * macht // n}/{macht} = {t}/{n}."]
+        regels = [f"{fmt(komma)} = {t * macht // n} {noem} = {t * macht // n}/{macht}."]
+        if n != macht:  # 97/100 is al zo eenvoudig mogelijk: geen "Vereenvoudig: 97/100 = 97/100"
+            regels.append(f"Vereenvoudig: {t * macht // n}/{macht} = {t}/{n}.")
+        return regels
 
     def tip(self, v):
         return "Denk aan tienden en honderdsten: 0,25 = 25/100. En 1/4 = 25/100."

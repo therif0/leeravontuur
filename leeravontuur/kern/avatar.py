@@ -141,6 +141,10 @@ TIPS = {
 }
 
 
+# Na een gewoon fout antwoord: geen "Bijna!" (dat zegt de Frans-uitleg bij een vergeten accent, en 1 voor 2 000 030 is niet bijna).
+AANMOEDIGING = ["Kop op!", "Volgende lukt!", "Niet erg, probeer!"]
+
+
 def reactie(juist, op_rij=0, diagnose=None, punten=0):
     """(uitdrukking, kort tekstje) na een antwoord."""
     if juist:
@@ -149,7 +153,7 @@ def reactie(juist, op_rij=0, diagnose=None, punten=0):
         return "blij", random.choice(LOF)
     if diagnose in TIPS:
         return "denken", "Psst… " + TIPS[diagnose]
-    return "aanmoedigend", random.choice(["Bijna!", "Volgende lukt!", "Niet erg, probeer!"])
+    return "aanmoedigend", random.choice(AANMOEDIGING)
 
 
 TEKSTGEZICHT = {
