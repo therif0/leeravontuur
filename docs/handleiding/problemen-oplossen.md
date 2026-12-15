@@ -50,8 +50,9 @@ Twee keer tegelijk openen kan antwoorden doen verloren gaan.
 Toch starten? Typ j en Enter (anders stopt het):
 ```
 
-Kijk of er nog een venster met Leeravontuur openstaat en sluit het. Is de computer gecrasht en staat het programma
-zeker niet meer open? Typ `j`: een oud slot van een programma dat niet meer draait, neemt het programma gewoon over.
+Kijk of er nog een venster met Leeravontuur openstaat en sluit het. Weet je zeker dat het nergens meer openstaat,
+typ dan `j`. Na een crash of een stroompanne verschijnt deze vraag niet: het slot van een programma dat niet meer
+draait, neemt Leeravontuur vanzelf over.
 
 ## "Oei, er ging iets mis"
 
@@ -77,9 +78,9 @@ weg in het ouderdeel → Kinderen → Pincode.
 |---|---|
 | "Het venster is te klein" | Maak het terminalvenster groter: minstens 80 × 24 tekens. |
 | Bij het opstarten het scherm "Venster" | Het venster is kleiner dan 120 × 40, de beste grootte. Sleep de rand groter of zet het op volledig scherm; Enter gaat altijd verder. |
-| Vreemde tekens in plaats van lijnen of symbolen | Opties → Eenvoudige tekens → aan, of start met `--ascii`. |
-| Kleuren zijn moeilijk te onderscheiden | Opties → Kleuren (kleurenblind, hoog contrast). |
-| Klikken doet rare dingen, of je wil tekst kopiëren | Opties → Muis → uit, of start met `--geen-muis`. |
+| Vreemde tekens in plaats van lijnen of symbolen | Ouderdeel → Kinderen → een kind → Weergave → Eenvoudige tekens → aan, of start met `--ascii`. |
+| Kleuren zijn moeilijk te onderscheiden | Mijn avatar → `L` schermkleuren (kleurenblind, hoog contrast), of start met `--kleurenblind` of `--contrast`. |
+| Klikken doet rare dingen, of je wil tekst kopiëren | Ouderdeel → Kinderen → een kind → Weergave → Muis → uit, of start met `--geen-muis`. |
 | Bij De klok verschijnt er geen klokvenster | Op Linux heeft Python soms het pakket voor vensters niet: `sudo apt install python3-tk` (Ubuntu, Debian) of `sudo dnf install python3-tkinter` (Fedora). Via ssh of zonder bureaublad kan het niet; dan tekent de terminal de klok zelf. |
 | Het klokvenster is niet te zien (terminal op volledig scherm) | Druk `F2`: de klok komt in de terminal. Of zet de terminal niet op volledig scherm maar gemaximaliseerd: dan blijft het klokvenster rechtsboven zichtbaar. |
 | Het klokvenster staat op een onhandige plek | Sleep het weg: de volgende keer komt het weer op die plek. |

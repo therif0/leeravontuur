@@ -20,11 +20,13 @@ gewist, de gegevens van de kinderen blijven bewaard. De volgende keer kies je ee
 | Keuze | Wat het doet |
 |---|---|
 | **1. Rapporten** | De vooruitgang per kind en per periode, een kalender en exporteren. |
-| **2. Kinderen** | Per kind: naam, leerjaar, timer, pincode, de winkelstraf, gegevens exporteren of wissen. |
-| **3. Punten** | Het puntenlogboek en bonuspunten geven. |
-| **4. Wachtwoord wijzigen** | Eerst het huidige, dan twee keer het nieuwe. |
-| **5. Opmerkingen (n)** | Wat er via [Zeg het ons](zeg-het-ons.md) geschreven werd. |
-| **6. Sluiten** | Terug naar "Wie ben jij?". |
+| **2. Antwoorden** | Elke vraag en wat het kind antwoordde, de nieuwste eerst; een vraag in de herhaalbak leggen. |
+| **3. Kinderen** | Per kind: naam, leerjaar, weergave, timer, pincode, Stoppen op slot, Gemengd oefenen, de winkelstraf, exporteren of wissen. |
+| **4. Punten** | Het puntenlogboek en bonuspunten geven. |
+| **5. Wachtwoord en ouderpin** | Het ouderwachtwoord wijzigen, of de ouderpin kiezen (die opent Stoppen op slot). |
+| **6. Opmerkingen (n)** | Wat er via [Zeg het ons](zeg-het-ons.md) geschreven werd. |
+| **7. Eigen inhoud** | Een eigen Frans tekstje om van buiten te leren, per kind. |
+| **8. Sluiten** | Terug naar "Wie ben jij?". |
 
 Stonden er fouten in het foutenlogboek, dan meldt het ouderdeel dat onderaan (zie
 [Problemen oplossen](problemen-oplossen.md#het-foutenlogboek)).
@@ -44,9 +46,9 @@ eronder (pijltjes, PgUp/PgDn of een klik). De dagen waarop geoefend werd, zijn g
 Het rapport (scrollen met `↑` `↓`):
 - **Samenvatting**: hoeveel vragen, hoeveel juist, op hoeveel dagen, de actieve tijd en de tijd per vraag.
 - **Per dag**: vragen en % juist, met een balkje.
-- **Per onderwerp**: hoeveel vragen, % juist en de status (nog niet gezien, bezig, beheerst: minstens 10 vragen en
-  80 % van de laatste 20 juist).
-- **Meest gemaakte denkfouten**: welke typische fouten het vaakst voorkwamen (zie bij elk onderwerp in deel 1 wat ze
+- **Per onderwerp** (per vak en domein): hoeveel vragen, % juist en de status (nog niet gezien, bezig, beheerst:
+  minstens 10 vragen en 80 % van de laatste 20 juist).
+- **Meest gemaakte denkfouten**: welke typische fouten het vaakst voorkwamen (zie bij de onderwerpen in deel 1 tot 3 wat ze
   betekenen).
 - **Laatste fouten**: de vraag, wat het kind schreef en het juiste antwoord.
 
@@ -62,6 +64,16 @@ Excel of LibreOffice Calc). Ze komen in de map **Documenten/Leeravontuur** (of `
 
 ![Een rapport exporteren](beelden/ouder-export.svg)
 
+## Antwoorden
+
+Kies een kind: de laatste 50 antwoorden, de nieuwste eerst, met de datum, ✔ of ✘, het onderwerp, de vraag, wat het
+kind typte en (bij een fout) het juiste antwoord. Scrollen met `↑` `↓`, `PgUp` `PgDn` of het scrollwiel.
+
+- `Enter` (of een klik): de **details** van dat antwoord: het niveau, de vorm (reeks, vrij …), het klad, de tijd, of
+  er een tip of de spiekbrief gebruikt werd en welke denkfout het programma herkende.
+- `H`: die vraag **in de herhaalbak** leggen: morgen komt bij [Herhalen](herhalen.md) een gelijkaardige vraag terug
+  (met nieuwe getallen of woorden). Handig als het kind een vraag juist had maar je twijfelt of het echt zit.
+
 ## Kinderen
 
 Kies een kind. Met `↑` `↓` en Enter wijzig je een instelling:
@@ -72,8 +84,11 @@ Kies een kind. Met `↑` `↓` en Enter wijzig je een instelling:
 |---|---|
 | **Naam** | De naam wijzigen (twee kinderen mogen niet dezelfde naam hebben). |
 | **Leerjaar** | Het leerjaar van het kind (3de leerjaar … 2de middelbaar). Alle [niveaus](README.md#niveaus-makkelijk-tot-heel-moeilijk) schuiven mee. Doe dit bij het begin van een nieuw schooljaar. |
+| **Weergave** | Eenvoudige tekens, muis, typrichting, avatar, animaties, klokvenster, plaatswaarden bij cijferen. Zie [Weergave](opties.md). |
 | **Timer zichtbaar voor het kind** | ja / nee. Nee: het kind ziet geen seconden en bij [Snelrekenen](snelrekenen.md) alleen "20 sommen" zonder klok. De tijd staat wel in het rapport. |
 | **Pincode bij het starten** | Een pincode van 4 cijfers die het kind moet typen als het zijn naam kiest (zodat een broer of zus niet in zijn account oefent). Ook: een nieuwe pincode of de pincode weghalen. |
+| **Stoppen op slot** | ja / nee. Ja: bij de volgende start opent Leeravontuur meteen bij dit kind, en **Stoppen** kan alleen met de **ouderpin**. Voor een klas of als het kind niet zomaar mag stoppen. De eerste keer kies je een ouderpin (4 cijfers). |
+| **Gemengd oefenen** | Wie de thema's van [Gemengd oefenen](herhalen.md#gemengd-oefenen) kiest: *het kind* (standaard), *vast* (altijd de thema's die jij aanvinkt) of *één keer* (alleen de volgende reeks). |
 | **Winkel: 2x een foute som** | Wat er gebeurt als het kind bij het kopen 2 keer een foute som maakt: pakje na 10 juiste antwoorden, pakje na 15 minuten oefenen, 5 punten verzendkosten of geen straf. Zie [de winkel](avatar-en-winkel.md#kopen-eerst-even-rekenen). |
 | **Gegevens exporteren** | Alle antwoorden ooit, als `.csv` en `.json` (in Documenten/Leeravontuur). |
 | **Alles van dit kind wissen** | Het account, de instellingen en alle antwoorden. Typ ter controle de naam van het kind. Dit kan niet ongedaan gemaakt worden: exporteer eerst. |
@@ -87,9 +102,28 @@ rij, record, gekocht …). Met `B` geef je **bonuspunten** (een aantal en een re
 
 ![Het puntenlogboek](beelden/ouder-punten.svg)
 
+## Wachtwoord en ouderpin
+
+- **Wachtwoord wijzigen**: eerst het huidige, dan twee keer het nieuwe.
+- **Ouderpin kiezen**: 4 cijfers (twee keer typen). Staat Stoppen op slot, dan typt de ouder of leerkracht deze pin
+  om het kind te laten stoppen. Ze is niet hetzelfde als het ouderwachtwoord, zodat je ze in de klas kan gebruiken
+  zonder het ouderdeel te openen.
+
 ## Opmerkingen
 
 Wat het kind of de ouder via [Zeg het ons](zeg-het-ons.md) schreef, de nieuwste eerst, met de naam en de datum.
 Bovenaan staat in welk bestand ze bewaard zijn (`feedback.txt`), zodat je ze kunt doorsturen.
 
 ![Opmerkingen](beelden/ouder-opmerkingen.svg)
+
+## Eigen inhoud
+
+Kies een kind en typ een **titel** en een **tekst** (een versje, een dialoog uit de les, "Je me présente" …):
+hoogstens 7 regels van 40 tekens. Typ of plak de tekst; accenten (é, è, ç, ê …) mogen. Alles leegmaken en bewaren
+haalt de eigen tekst weg. Het kind vindt de tekst in Frans → Van buiten leren → **Mijn eigen tekst** en leert hem
+stap voor stap van buiten. Zie [Van buiten leren](frans/van-buiten.md#mijn-eigen-tekst).
+
+## Licentie
+
+Het ouderdeel heeft ook een keuze **Licentie** als het programma met licenties werkt. In deze versie staan de
+licenties uit: alles is open en de keuze staat er niet.

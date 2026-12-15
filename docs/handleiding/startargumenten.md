@@ -37,10 +37,11 @@ python3 leeravontuur.py --help
 
 ## Weergave: voor één keer
 
-`--kleurenblind`, `--contrast`, `--geen-kleur`, `--ascii`, `--geen-muis` en `--zonder-klokvenster` gelden **alleen voor die keer** en worden
-niet bewaard. Wil je het altijd zo, kies het dan bij [Opties](opties.md) (per kind). Zo kan een ouder bv. even in
-hoog contrast kijken zonder de instellingen van het kind te veranderen. Hoe elk thema eruitziet:
-[Opties → De thema's naast elkaar](opties.md#de-themas-naast-elkaar).
+`--kleurenblind`, `--contrast`, `--geen-kleur`, `--ascii`, `--geen-muis` en `--zonder-klokvenster` gelden **alleen
+voor die keer** en worden niet bewaard. Wil je het altijd zo, laat de ouder het dan per kind instellen bij
+[Weergave](opties.md) (de kleuren kiest het kind bij Mijn avatar). Zo kan een ouder bv. even in hoog contrast kijken
+zonder de instellingen van het kind te veranderen. Hoe elk thema eruitziet: [Weergave → De thema's naast
+elkaar](opties.md#de-themas-naast-elkaar).
 
 - `--kleurenblind` zonder meer = rood-groen; `--kleurenblind blauw-geel` voor blauw-geel.
 - `--ascii` is voor oude terminals (bv. een oud Windows-venster) die lijnen of symbolen als vreemde tekens tonen.

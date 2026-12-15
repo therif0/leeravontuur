@@ -64,8 +64,8 @@ Het venster zit de oefening nooit in de weg:
   scherm" staat (F11): daar laat het systeem geen ander venster bovenop.
   Een gemaximaliseerde terminal (niet volledig scherm) werkt wel.
 - Sluit het kind het venster, dan tekent de terminal de klok tot de volgende vraag zelf.
-- Geen venster mogelijk (Linux zonder `python3-tk`, via ssh), of Opties → **Klok in een eigen venster** → uit, of
-  gestart met `--zonder-klokvenster`: dan tekent de terminal de klok. In ASCII-modus is de uurwijzer `#` en de
+- Geen venster mogelijk (Linux zonder `python3-tk`, via ssh), of [Weergave](../opties.md) → **Klok in een eigen
+  venster** → uit, of gestart met `--zonder-klokvenster`: dan tekent de terminal de klok. In ASCII-modus is de uurwijzer `#` en de
   minutenwijzer `*`:
 
 ![De wijzerklok in de terminal](../beelden/klok-lezen.svg)

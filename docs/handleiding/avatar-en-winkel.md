@@ -1,6 +1,6 @@
 # Mijn avatar en de winkel
 
-**Waar:** hoofdmenu → **5. Mijn avatar** · [← terug naar de inhoud](README.md)
+**Waar:** hoofdmenu → **7. Mijn avatar** (of meteen **8. Winkel**) · [← terug naar de inhoud](README.md)
 
 Elk kind heeft een eigen **avatar**: een gezichtje in pixel-art dat in het hoofdmenu staat en als **oefenmaatje**
 meekijkt tijdens het oefenen (blij bij een juist antwoord, met een kleine hint bij een fout). Met punten koop je
@@ -10,13 +10,14 @@ nieuwe dingen in de winkel.
 
 - `←` `→` (of een klik op de avatar): de gezichtjes bekijken (blij, trots, verrast, denken …).
 - Een **pakje onderweg** staat er met een balkje: hoeveel je nog moet oefenen tot het aankomt.
-- `W`: naar de **winkel**. `K`: naar je **kast**. `Esc`: terug.
+- `W`: naar de **winkel**. `K`: naar je **kast**. `L`: de **schermkleuren**. `Esc`: terug.
 
 ## De winkel
 
 ![De winkel](beelden/avatar-winkel.svg)
 
-Er zijn vormen, kleuren, ogen, oren, haar, hoeden en accessoires. Kies een soort, en dan een item: rechts zie je
+Er zijn acht soorten: vormen, kleuren, ogen, oren, haar, hoeden, versieringen en aura's (achter elke soort staat
+hoeveel items er zijn). Kies een soort, en dan een item: rechts zie je
 meteen hoe je eruitziet ("passen"). Bij elk item staat de prijs (★), of "✔ in je kast" of "pakje onderweg".
 
 Je kunt nu ook sparen voor nieuwe kapsels (krullen, vlechten, paardenstaart, lang haar en zijscheiding), lachende,
@@ -24,11 +25,12 @@ vierkante of verschillende ogen, flap-, blad- en vleermuisoren en vijf nieuwe ho
 tovenaarshoed, cowboyhoed en ruimtehelm. De ruimtehelm kost 1.111 punten; ook de bloemenkrans (333), koptelefoon
 (555) en tovenaarshoed (777) hebben een bijzondere prijs. De prijs staat altijd in de winkel vóór je koopt.
 
-Onder **Versieringen** kies je gezichtstekens (zoals sproeten, blozende wangen, een pleister of kattenstrepen),
-kleding (sjaal, vlinderdas, hoodieboord of korte cape) en een handvoorwerp (boekje, bloem of kompas). Die kunnen
-samen met bijvoorbeeld een bril gedragen worden. Onder **Aura's** staat de aurora-aura. De zeldzame keuzes zijn
-sterrenbeeldschmink (2.000 punten), aurora-aura (3.000) en de komeetkroon (5.000). Een aura staat achter het
-gezichtje; een handvoorwerp en kleding hebben elk hun eigen plek. In de kast staan alle lagen onder elkaar.
+Onder **Versieringen** kies je eerst een soort (accessoires, gezicht, kleding of hand): gezichtstekens (zoals
+sproeten, blozende wangen, een pleister of kattenstrepen), kleding (sjaal, vlinderdas, hoodieboord of korte cape) en
+een handvoorwerp (boekje, bloem of kompas). Die kunnen samen met bijvoorbeeld een bril gedragen worden. Onder
+**Aura's** staat de aurora-aura. De zeldzame keuzes zijn sterrenbeeldschmink (2.000 punten), aurora-aura (3.000) en
+de komeetkroon (5.000). Een aura staat achter het gezichtje; een handvoorwerp en kleding hebben elk hun eigen plek.
+In de kast staan alle lagen onder elkaar.
 
 ![De hoeden in de winkel](beelden/avatar-hoeden.svg)
 
@@ -67,7 +69,15 @@ De punten zijn altijd betaald, ook als het pakje later komt.
 
 ![Combinaties](beelden/avatar-combinaties.svg)
 
-Wil je geen avatar of geen bewegende avatar (springen bij een juist antwoord)? Zet hem uit bij [Opties](opties.md).
+## Schermkleuren
+
+Met `L` kiest het kind de kleuren van het hele scherm: standaard, kleurenblind (rood-groen), kleurenblind (blauw-
+geel), hoog contrast of geen kleur. Een keuze geldt meteen; onderaan staat een voorbeeld (juist, fout, een actieve
+regel). Juist en fout hebben altijd ook een teken (✔ ✘ !), in elk thema. Zie
+[Weergave](opties.md#de-themas-naast-elkaar) voor de thema's naast elkaar.
+
+Geen avatar of geen bewegende avatar (springen bij een juist antwoord)? Dat zet de ouder uit in het ouderdeel:
+Kinderen → een kind → [Weergave](opties.md).
 
 > **Voor het kind:** Spaar voor iets moois! Je verdient punten met juiste antwoorden, met 5 juist op rij en met
 > een reeks zonder fouten. Een vraag die je al eens juist had, levert niets meer op.

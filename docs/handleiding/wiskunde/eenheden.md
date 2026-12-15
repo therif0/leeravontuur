@@ -63,7 +63,7 @@ Het kind vult de eenhedentabel zelf in, zoals op papier. Boven de tabel staat wa
 | Klik op een vakje | Ga naar dat vakje. |
 | `,` (of `.`) | Zet de komma achter het cijfer dat je net typte, of achter het vakje waar je staat. Nog eens = weg. |
 | Klik op de rand tussen twee vakjes | Zet daar de komma. |
-| `r` | Typrichting omdraaien: → naar rechts of ← naar links (wordt onthouden, ook bij [Opties](../opties.md)). |
+| `r` | Typrichting omdraaien: → naar rechts of ← naar links (wordt onthouden, ook bij [Weergave](../opties.md)). |
 | Backspace, Delete of spatie | Een cijfer wissen. |
 | `↓` | Naar het antwoordvak (met `↑` terug naar de tabel). |
 | `Enter` | Nakijken (je moet ook het antwoord invullen). |
