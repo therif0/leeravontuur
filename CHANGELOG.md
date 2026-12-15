@@ -2,6 +2,30 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.0 — Frans compleet
+Taal en Frans zijn af voor het 3de tot het 6de leerjaar (Frans vanaf het 5de). Wat er sinds 0.55 bij kwam:
+- **Taal** (0.55–0.65): woordsoorten en alle tijden, spelling (meervoud, verkleinwoorden, d/t, ei/ij, au/ou,
+  hoofdletters, leestekens, leenwoorden), woordenschat (synoniemen, woorden maken, uitdrukkingen en spreekwoorden),
+  zinsontleding (soorten zinnen, zin bouwen, zinnen verbinden), begrijpend lezen (30 teksten, met "waar staat het?")
+  en een tekst ordenen en verbeteren. In 0.65 werd heel Taal nagekeken.
+- **Frans** (0.66–0.77): het derde vak in het hoofdmenu. Woordenschat (met de letters met een accent om op te klikken
+  en snelcodes zoals e' = é), lidwoorden en naamwoorden, getallen op zijn Belgisch (*septante*, *nonante*),
+  werkwoorden (tegenwoordige tijd, nabije toekomst, passé composé), voornaamwoorden, zinnen en vragen, lezen en
+  vertalen, cultuur en van buiten leren. In 0.77 werd heel Frans nagekeken.
+
+Nieuw in deze versie:
+- **Geen herhaling meer in een reeks Frans.** Op "begin Frans" hadden sommige onderwerpen maar 3 tot 9 kaartjes, zodat
+  dezelfde vraag snel terugkwam (de vader, 14/12: "te veel repetitie"). Er kwamen 86 nieuwe kaartjes bij, nagekeken
+  door twee nalezers. Elk onderwerp heeft nu minstens 12 kaartjes op elk niveau; een test bewaakt dat.
+  - **Cultuur:** 42 nieuwe weetjes, Belgisch eerst: Rijsel en Duinkerke, *Bruxelles* en *Anvers*, *des frites*,
+    *à tantôt*, *une praline* (in Frankrijk een amandel!), *le déjeuner* = het ontbijt, de rode haan van Wallonië,
+    Lucky Luke en Milou, la Chandeleur, Napoleon in Waterloo …
+  - **Begin Frans:** meer zinnen bij Antwoorden, Vragen stellen, Ontkennen, Zinnen maken, Naar het Frans, Naar het
+    Nederlands, Raad het woord, moi/toi en il/elle.
+- **Jij en u:** nieuw woord *s'il vous plaît* (alstublieft, tegen u). Bij *s'il te plaît* blijft *alstublieft* juist
+  (zo zeggen we het in Vlaanderen), met een korte opmerking: tegen jij zeg je alsjeblieft.
+- **Winkel:** lange namen (*Sterrenbeeldschmink*, *Vergrootglas (Speurneus)*) staan er nu volledig.
+
 ## 0.77.0 — Frans: nagekeken en verbeterd
 - **Heel Frans is nagekeken:** elk onderwerp op elk niveau duizend keer gemaakt (geen vraag met twee juiste
   antwoorden, geen juist antwoord dat fout telt), elk scherm op een klein en een groot venster, de woorden over alle

@@ -1,6 +1,6 @@
 # F9 · 0.77.0 Frans: check + act
 
-**Status:** in aanbouw (Claude, zelfstandig, 14/12/2026; de vader kijkt na in de PR) · **Branch:** `f9-frans-check`
+**Status:** gebouwd (0.77.0, therif0/leeravontuur#183; Claude, zelfstandig, 14/12/2026; de vader kijkt na in de PR) · **Branch:** `f9-frans-check`
 · **Hoort bij:** [autonoom.md](../autonoom.md), [README.md](README.md)
 
 ## Plan: wat de bronbestanden vragen, naast wat er is
