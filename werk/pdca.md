@@ -154,7 +154,7 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
   inhoud, Licentie), problemen-oplossen.md (slot na een crash, Weergave); de "Bezig"-melding in de README weg.
   33 schermafdrukken opnieuw (3 nieuw: herhalen-vraag, herhalen-gemengd, ouder-antwoorden); de thema-beelden
   gingen naar het verkeerde domein (5 → 4, Breuken).
-- [ ] Bewijs: volledige suite, lange aapjestest, Gemengd, `--controleer`; PR, samenvoegen als de CI groen is.
+- [x] Bewijs: volledige suite (1553 tests OK), lange aapjestest (17 OK), Gemengd-aapjes OK, `--controleer` OK; PR, samenvoegen als de CI groen is.
 
 ## Keuzes (Claude)
 - De structuurkaart (#176) wordt niet per module bijgewerkt maar één keer op het einde (module 6): elke module
