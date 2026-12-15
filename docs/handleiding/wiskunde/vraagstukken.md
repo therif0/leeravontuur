@@ -1,15 +1,20 @@
 # Vraagstukken
 
-**Waar:** Leren & oefenen → Wiskunde → **Vraagstukken** · [← terug naar de inhoud](../README.md)
+**Waar:** Hoofdmenu → Wiskunde → **Vraagstukken** · [← terug naar de inhoud](../README.md)
 
-Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees-klad-antwoord): lees, reken in het klad (`Tab`), antwoord; `?` voor een tip, en bij een fout een tweede kans.
+Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees-klad-antwoord): lees, reken in het klad (`Tab`), antwoord; `F1` voor een tip, en bij een fout een tweede kans.
 
 Bij een vraagstuk moet een kind eerst **lezen en denken**, dan pas rekenen: wat weet ik, wat wordt er gevraagd,
-welke bewerking hoort erbij, en kan mijn antwoord kloppen? Er zijn 3 onderwerpen:
+welke bewerking hoort erbij, en kan mijn antwoord kloppen? Er zijn 4 onderwerpen:
 
 - **Vraagstukken oplossen** in 4 stappen (hieronder);
 - de **[Speurneus](#speurneus-zoek-de-fout)**: zoek de fout in het klad van een ander kind;
 - **[Schatten en controleren](#schatten-en-controleren)**: ongeveer hoeveel? En kan dat antwoord kloppen?
+- **[Verhoudingen](#verhoudingen)**: de verhoudingstabel, de regel van drie en gelijke verhoudingen.
+
+Kies een onderwerp met `↑` `↓` en dan de manier van oefenen, zoals bij [elk onderwerp](../README.md#een-onderwerp-kiezen):
+`Enter` = een reeks van 10, `V` = vrij oefenen en `S` = de leerstof. Daarna kies je het
+[niveau](../README.md#niveaus-makkelijk-tot-heel-moeilijk).
 
 ## Vraagstukken oplossen
 
@@ -87,7 +92,7 @@ Een kind dat het in zijn hoofd kan, mag meteen antwoorden (`a`).
 
 ## Tips: telkens een beetje meer, nooit het antwoord
 
-Met **`?`** krijgt het kind de volgende tip (er zijn er 4):
+Met **`F1`** krijgt het kind de volgende tip (er zijn er 4); daarna toont `F1` de leerstof:
 
 1. De **sleutelwoorden** (*elke*, *samen*, *terug*, *per* …) en de getallen die je nodig hebt, lichten op in het
    verhaal. De overbodige getallen worden grijs.
@@ -97,7 +102,7 @@ Met **`?`** krijgt het kind de volgende tip (er zijn er 4):
 4. Hulp bij **de plek waar het misloopt**: de eerste foute regel in het klad, een getal dat nog niet is
    aangeduid, of de stap die nog ontbreekt.
 
-![Drie keer ?: de sleutelwoorden lichten op](../beelden/vraagstukken-tips.svg)
+![Drie keer F1: de sleutelwoorden lichten op](../beelden/vraagstukken-tips.svg)
 
 Elke tip kost een beetje punten; zonder tip zijn er extra punten (zie [Punten](#punten)). Het aantal tips staat in
 het rapport.
@@ -244,7 +249,7 @@ Twee soorten vragen bij een verhaal. Het kind hoeft niets uit te rekenen:
 - **Kan dat kloppen?** Een ander kind geeft een antwoord; kan dat? Bv. "2600 leden gaan niet mee op kamp" als de
   jeugdbeweging 52 leden heeft. De uitleg zegt waarom (een deel is nooit meer dan het geheel).
 
-Kies met a, b of c (of ↑↓ en Enter, of klik). Met `?` komt er een tip.
+Kies met a, b of c (of ↑↓ en Enter, of klik). Met `F1` komt er een tip.
 
 ![Kan dat kloppen?](../beelden/vraagstukken-kan.svg)
 
@@ -280,6 +285,38 @@ Kies met a, b of c (of ↑↓ en Enter, of klik). Met `?` komt er een tip.
 - een aantal stippen verkeerd geschat
 <!-- /auto -->
 
+## Verhoudingen
+
+- **De verhoudingstabel** (vanaf het 4de leerjaar): vul de lege vakjes aan. In elke kolom geldt dezelfde
+  verhouding; ga met de pijltjes of `Tab` naar een vakje en typ het getal, `Enter` = nakijken.
+- **De regel van drie** (vanaf het 5de): "Lisa fietst 32 km in 2 uur. Hoeveel km fietst ze in 3 uur?" Eerst naar 1,
+  dan naar het gevraagde. De uitleg toont beide stappen.
+- **Recht of omgekeerd evenredig?** (vanaf het 5de): meer kinderen die een zak snoep delen = minder per kind.
+- In het 6de ook **gelijke verhoudingen** (7 : 2 = ? : 8) en **wie doet het beter?** (4 keer raak op 16 of 5 op 25).
+
+![Verhoudingen: een verhoudingstabel](../beelden/vraagstukken-verhoudingen.svg)
+
+![Verhoudingen: nagekeken](../beelden/vraagstukken-verhoudingen-uitleg.svg)
+
+**Per leerjaar**
+
+<!-- auto:leerlijn wiskunde.vraagstukken.verhoudingen -->
+|  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
+|---|---|---|---|---|---|
+| **soorten vragen** | — | verhoudingstabel | + regel van drie, recht of omgekeerd evenredig | + gelijke verhoudingen, wie doet het beter? | idem |
+| **ook afmetingen met ,5** | — | 0 | 0,3 | 0,4 | idem |
+| **terug** | — | nee | ja | idem | idem |
+
+— = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten wiskunde.vraagstukken.verhoudingen -->
+- bij een verhouding opgeteld in plaats van vermenigvuldigd
+- recht en omgekeerd evenredig verwisseld (gedeeld waar het maal moest, of omgekeerd)
+<!-- /auto -->
+
 ## Punten
 
 | | Punten |
@@ -290,7 +327,7 @@ Kies met a, b of c (of ↑↓ en Enter, of klik). Met `?` komt er een tip.
 | het klad helemaal juist | +5 |
 | pas juist na de tweede kans | de helft |
 
-Bij de Speurneus en bij Schatten en controleren gelden de gewone punten.
+Bij de Speurneus, bij Schatten en controleren en bij Verhoudingen gelden de gewone punten.
 
 ## Wat de ouder ziet
 
@@ -298,9 +335,12 @@ In het [rapport](../ouderdeel.md) staat per periode, bij *Vraagstukken oplossen*
 er juist waren zonder tip, hoeveel meteen juist en hoeveel met klad (en hoeveel daarvan helemaal juist). De
 denkfouten uit het klad tellen mee bij *Meest gemaakte denkfouten*.
 
-## Spiekbrief
+## Leerstof
 
-![De spiekbrief van Vraagstukken](../beelden/vraagstukken-spiekbrief.svg)
+`S` in het menu toont de leerstof; tijdens het oefenen staat ze onderaan in het vak **Leerstof** (`PgUp` `PgDn`).
+Oplossen, de Speurneus en Schatten delen deze leerstof; die van Verhoudingen staat onderaan.
+
+![De leerstof van Vraagstukken oplossen](../beelden/vraagstukken-spiekbrief.svg)
 
 <!-- auto:spiekbrief wiskunde.vraagstukken.oplossen -->
 ```text
@@ -335,3 +375,29 @@ KAN DAT KLOPPEN?
 
 > **Voor het kind:** Lees de hele zin, niet alleen de getallen. "Minder dan" betekent niet altijd min! Schrijf elke
 > stap op een nieuwe regel, en kijk op het einde: kan dat kloppen?
+
+**Verhoudingen**
+
+<!-- auto:spiekbrief wiskunde.vraagstukken.verhoudingen -->
+```text
+VERHOUDINGSTABEL
+  In elke kolom hoort onder = boven × hetzelfde getal.
+  schriften   1   3   5        Hier: onder = boven × 2.
+  prijs (€)   2   6  10
+  Van kolom naar kolom: × of : (nooit + of −).
+
+REGEL VAN DRIE
+  Eerst naar 1, dan naar het gevraagde.
+  4 kg = € 6  →  1 kg = 6 : 4 = € 1,50  →  6 kg = 6 × 1,50 = € 9
+
+RECHT OF OMGEKEERD EVENREDIG
+  recht: 2 keer meer → 2 keer meer (schriften en prijs)
+  omgekeerd: 2 keer meer → 2 keer minder (schilders en tijd)
+
+GELIJKE VERHOUDINGEN
+  2 : 5 = 6 : 15   (links en rechts allebei × 3)
+
+VERHOUDINGSGEWIJS VERGELIJKEN
+  Maak er een procent van: 12 van de 24 = 50 %, 10 van de 16 = 62,5 %.
+```
+<!-- /auto -->

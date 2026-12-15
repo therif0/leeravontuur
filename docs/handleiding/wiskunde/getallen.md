@@ -83,7 +83,7 @@ Na het nakijken staat het juiste streepje er groen bij ("juist ▼").
 <!-- auto:leerlijn wiskunde.getallen.getallenlijn -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | aflezen, aanduiden, sprongen, vergelijk, grootste, orden, rij, voor_na | + klopt, patroon, figuurpatroon (figuur 4 kleuren) | + thermometer, afstand | idem | idem |
+| **soorten vragen** | aflezen, aanduiden, sprongen, vergelijk, grootste, orden, rij, net voor of na | + klopt, patroon, figuurpatroon (figuur 4 kleuren) | + thermometer, afstand | idem | idem |
 | **getallen tot** | 1000 | 10 000 | idem | 100 000 | idem |
 | **hoogstens cijfers na de komma** | 0 | 1 | 2 | 3 | idem |
 | **ook negatieve getallen** | nee | idem | ja | idem | idem |

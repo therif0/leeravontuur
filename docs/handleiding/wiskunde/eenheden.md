@@ -11,16 +11,18 @@ met de **eenhedentabel**: elke kolom naar rechts is 10 keer kleiner.
 
 ![Meten: wat wil je oefenen?](../beelden/eenheden-menu.svg)
 
-De eerste zeven onderwerpen van Meten zijn omzettingen; *Oppervlakte en omtrek* en *Formules* staan bij
-[Meetkunde](meetkunde.md#oppervlakte-en-omtrek).
+De eerste zeven onderwerpen van Meten zijn omzettingen; *Oppervlakte en omtrek* en *Formules* staan
+[verderop](#oppervlakte-en-omtrek).
 
 | Onderwerp | Wat het is |
 |---|---|
 | **Lengte, Massa, Inhoud** | Vanaf het 3de leerjaar. |
 | **Oppervlakte** (km² … mm², ha, a, ca) | Vanaf het 4de leerjaar (m², dm², cm²), alles vanaf het 5de. Elke eenheid heeft **2 vakjes** in de tabel. |
 | **Volume** (m³, dm³, cm³ en hl … ml) | Vanaf het 6de leerjaar. Elke eenheid heeft **3 vakjes**; 1 dm³ = 1 l en 1 cm³ = 1 ml. |
-| **Maten gemengd** | Alle soorten die bij het leerjaar horen, door elkaar. |
+| **Maten gemengd** | Alle soorten die bij het leerjaar horen, door elkaar, samen met *Meten in het echt* (zie onder). |
 | **Maten zelf kiezen** | Duid zelf de eenheden aan (zie onder). |
+| **Oppervlakte en omtrek** | Tellen op een rooster van cm². Zie [onder](#oppervlakte-en-omtrek). |
+| **Formules** | Oppervlakte, omtrek en volume met een formule. Vanaf het 4de leerjaar. Zie [onder](#formules). |
 
 Kies een onderwerp met `↑` `↓` en dan de manier van oefenen, zoals bij [elk onderwerp](../README.md#een-onderwerp-kiezen):
 `Enter` = een reeks van 10, `V` = vrij oefenen, **`H` = de tabel-oefening** (een reeks van 10 waarbij je de
@@ -111,6 +113,101 @@ de liters (hl, dal, l, dl, cl, ml) eronder: zo zie je dat 1 dm³ = 1 l.
 
 Bij "kolommen te ver of te weinig" zegt het programma ook hoeveel plaatsen en in welke richting.
 
+## Meten in het echt
+
+In **Maten gemengd** zitten ook vragen over meten in het dagelijkse leven:
+
+- **Aflezen:** de thermometer, de weegschaal en de maatbeker.
+- **Een eenheid kiezen:** welke eenheid gebruik je voor het gewicht van een brief?
+- **Weten hoe groot iets is** (referentiematen): hoe warm is een warm bad, hoeveel zit er in een blikje frisdrank?
+- Vanaf het 4de: **bruto, netto en tarra** (bruto weegt een fles 540 g, netto 500 g: hoeveel weegt de fles zelf?).
+
+**Per leerjaar**
+
+<!-- auto:leerlijn wiskunde.meten.echt -->
+|  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
+|---|---|---|---|---|---|
+| **soorten vragen** | aflezen, hoe groot is het?, de eenheid kiezen | + bruto, netto en tarra | idem | idem | idem |
+| **toestellen** | thermometer, maatbeker | + weegschaal | idem | idem | idem |
+| **ook negatieve getallen** | nee | idem | ja | idem | idem |
+| **ook afmetingen met ,5** | nee | idem | ja | idem | idem |
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten wiskunde.meten.echt -->
+- de streepjes geteld in plaats van te kijken hoeveel één streepje waard is
+- onder nul afgelezen alsof het boven nul is
+- bruto, netto en tarra verwisseld
+<!-- /auto -->
+
+## Oppervlakte en omtrek
+
+Een figuur op een rooster met **vierkante** vakjes van 1 cm². **Oppervlakte** = tel de vakjes (cm²); **omtrek** = tel de
+randjes rondom (cm). Na het nakijken van een omtrekvraag is de rand **aangeduid** (in de accentkleur van het thema).
+
+![De omtrek op het cm²-rooster](../beelden/meetkunde-omtrek.svg)
+
+![Na het nakijken: de omtrek aangeduid](../beelden/meetkunde-omtrek-uitleg.svg)
+
+Er zijn rechthoeken, L-vormen en trappen, en vanaf het 5de driehoeken met **halve vakjes** (een driehoekje: de helft
+van een vakje): twee halve vakjes = één heel. Bij een driehoek vraagt het programma alleen de oppervlakte.
+
+![Een driehoek met halve vakjes](../beelden/meetkunde-driehoek.svg)
+
+**Per leerjaar**
+
+<!-- auto:leerlijn wiskunde.meetkunde.rooster -->
+|  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
+|---|---|---|---|---|---|
+| **soorten vragen** | oppervlakte, omtrek | idem | idem | idem | idem |
+| **figuren** | rechthoek | + L-vorm | + trap, driehoek | L-vorm, trap, driehoek | idem |
+| **rooster: rijen** | 4 | 5 | idem | idem | idem |
+| **rooster: kolommen** | 6 | 8 | idem | idem | idem |
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten wiskunde.meetkunde.rooster -->
+- omtrek en oppervlakte verwisseld
+- ook de randjes binnenin de figuur geteld
+- halve vakjes als hele geteld
+- de halve vakjes vergeten
+<!-- /auto -->
+
+## Formules
+
+Oppervlakte en omtrek uitrekenen met een formule: rechthoek en vierkant (vanaf het 4de), driehoek (5de),
+parallellogram, trapezium, cirkel (π = 3,14) en het volume van een balk en een kubus (6de). In het 1ste middelbaar
+ook met afmetingen als 4,5 cm. De uitleg toont de formule met de getallen ingevuld; bij een cirkel met de diameter
+rekent ze eerst de straal uit.
+
+![Formules: de cirkel](../beelden/meetkunde-formules.svg)
+
+**Per leerjaar**
+
+<!-- auto:leerlijn wiskunde.meetkunde.formules -->
+|  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
+|---|---|---|---|---|---|
+| **soorten vragen** | — | omtrek rechthoek, omtrek vierkant, opp. rechthoek, opp. vierkant | + opp. driehoek, opp. ruit, omtrek regelmatige veelhoek, de formule in woorden | + opp. parallellogram, opp. trapezium, omtrek cirkel, opp. cirkel, volume balk, volume kubus, opp. balk, opp. kubus, volume cilinder | idem |
+| **afmetingen tot (cm)** | — | 10 | 12 | 15 | 20 |
+| **ook afmetingen met ,5** | — | nee | idem | idem | ja |
+
+— = komt nog niet aan bod in het 3de leerjaar: dat niveau kun je dan niet kiezen (er staat "nog niet in dit leerjaar").
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten wiskunde.meetkunde.formules -->
+- vergeten te delen door 2
+- de omtrek berekend in plaats van de oppervlakte
+- de oppervlakte berekend in plaats van de omtrek
+- maar 2 zijden opgeteld voor de omtrek
+- straal en diameter verwisseld
+- het volume berekend in plaats van de oppervlakte
+- maar één zijvlak berekend (een kubus heeft er 6)
+<!-- /auto -->
+
 ## Leerstof
 
 `S` in het menu toont de leerstof; tijdens het oefenen staat ze onderaan in het vak **Leerstof** (`PgUp` `PgDn`).
@@ -193,3 +290,47 @@ VOLUME  (6de leerjaar)
 > hebt, vul aan met nullen en lees af bij de eenheid die gevraagd wordt.
 
 Tijd, geld en snelheid staan apart: zie [Tijd, geld en snelheid](tijd-geld-snelheid.md).
+
+**Meten in het echt**
+
+<!-- auto:spiekbrief wiskunde.meten.echt -->
+```text
+METEN IN HET ECHT
+  Aflezen: kijk eerst hoeveel één streepje waard is.
+  Van 0 tot 100 in 4 stapjes: één streepje = 100 : 4 = 25.
+  Onder 0 °C: de getallen worden naar onder groter (−5 is kouder dan −2).
+
+WEETJES OM TE SCHATTEN
+  een appel ± 200 g      een pak suiker 1 kg
+  een deur ± 2 m         een emmer ± 10 l
+  een koffielepel 5 ml   een blikje 33 cl
+
+BRUTO, NETTO EN TARRA
+  bruto = alles samen    netto = de inhoud
+  tarra = de verpakking
+  bruto = netto + tarra       netto = bruto − tarra
+```
+<!-- /auto -->
+
+**Oppervlakte en omtrek, Formules**
+
+<!-- auto:spiekbrief wiskunde.meetkunde.rooster -->
+```text
+OPPERVLAKTE EN OMTREK
+  Oppervlakte = hoeveel vakjes van 1 cm² erin passen (cm²).
+  Omtrek = de lengte van de rand rondom (cm).
+
+FORMULES
+  rechthoek    opp = l × b             omtrek = 2 × (l + b)
+  vierkant     opp = z × z             omtrek = 4 × z
+  driehoek     opp = b × h : 2
+  parallellogram  opp = b × h          trapezium  opp = (B + b) × h : 2
+  cirkel       omtrek = 2 × π × r      opp = π × r × r
+               (π ≈ 3,14; straal r = de helft van de diameter d)
+  balk         volume = l × b × h      kubus  volume = z × z × z
+  ruit         opp = D × d : 2 (de diagonalen)
+  regelmatige veelhoek   omtrek = aantal zijden × zijde
+  balk         opp = 2 × (l × b + l × h + b × h)   kubus  opp = 6 × z × z
+  cilinder     volume = π × r × r × h
+```
+<!-- /auto -->

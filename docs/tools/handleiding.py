@@ -192,6 +192,23 @@ SOORTEN = {  # de interne namen van soorten vragen → leesbaar
     # waar dezelfde naam iets anders betekent (vaardigheid.soort gaat voor)
     "wiskunde.procenten.van.van": "procent van een getal",
     "wiskunde.meetkunde.hoeken.driehoek": "de derde hoek van een driehoek",
+    "wiskunde.meetkunde.hoeken.vergelijk": "hoeken vergelijken",
+    "wiskunde.data.grafieken.staaf": "staafdiagram", "wiskunde.data.grafieken.tabel": "tabel",
+    "wiskunde.data.grafieken.lijn": "lijndiagram", "wiskunde.data.kans.zeker": "zeker, mogelijk of onmogelijk",
+    "wiskunde.data.kans.vergelijk": "de grootste kans", "wiskunde.data.kans.breuk": "de kans als breuk",
+    "wiskunde.data.logica.venn": "Venndiagram", "wiskunde.data.logica.buitenbeentje": "welk getal hoort er niet bij?",
+    "wiskunde.meetkunde.spiegelen.spiegel_v": "spiegelen (verticale as)",
+    "wiskunde.meetkunde.spiegelen.spiegel_h": "spiegelen (horizontale as)",
+    "wiskunde.meetkunde.spiegelen.symmetrisch": "symmetrisch?", "wiskunde.meetkunde.spiegelen.assen": "symmetrieassen",
+    "wiskunde.meetkunde.figuren.benoemen": "welke figuur?", "wiskunde.meetkunde.figuren.ruimte": "ruimtefiguren",
+    "wiskunde.meetkunde.figuren.wie": "wie ben ik?", "wiskunde.meetkunde.figuren.lijnen": "evenwijdig of loodrecht",
+    "wiskunde.meten.echt.referentie": "hoe groot is het?", "wiskunde.meten.echt.eenheid_kiezen": "de eenheid kiezen",
+    "wiskunde.meten.echt.bruto_netto": "bruto, netto en tarra",
+    "wiskunde.vraagstukken.verhoudingen.tabel": "verhoudingstabel",
+    "wiskunde.vraagstukken.verhoudingen.regel_van_drie": "regel van drie",
+    "wiskunde.vraagstukken.verhoudingen.soort_evenredig": "recht of omgekeerd evenredig",
+    "wiskunde.vraagstukken.verhoudingen.gelijke_verhouding": "gelijke verhoudingen",
+    "wiskunde.vraagstukken.verhoudingen.relatief": "wie doet het beter?",
 }
 OMREKENEN = ["u ↔ min", "min ↔ s", "dag ↔ u", "week ↔ dagen", "jaar ↔ maanden"]  # kern/wiskunde/grootheden.OMREKENEN
 
