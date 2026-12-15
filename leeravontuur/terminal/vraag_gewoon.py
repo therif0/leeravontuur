@@ -362,6 +362,13 @@ class GewoneVraag:
                 fy += 1
             if naast and naast_uitleg and not meten:
                 extra = uitleg_regels(naast_uitleg, fw)
+                plaats = links.onder - 1 - (fy + 1)
+                if len(extra) > plaats > 1:  # past ze nergens helemaal: daar waar het meeste ervan te lezen is
+                    vraag_h = min(max(fy, y + mh) - links.y + 1, links.h - (links.onder - 1 - max_y))
+                    onder = links.h - vraag_h - 2  # de rijen van het vak "Wat ging er mis?" onder de vraag
+                    breed = len(uitleg_regels(naast_uitleg, I.Rechthoek(0, links.x, 3, links.w).binnen.w))
+                    if breed > onder and (plaats - 1) / len(extra) > max(0, onder - 1) / breed:
+                        extra = extra[:plaats - 1] + [("…", "dim")]
                 if fy + 1 + len(extra) <= links.onder - 1:
                     for i, (stuk, ro) in enumerate(extra):
                         s.put(fy + 1 + i, fx, stuk, ro)
@@ -380,7 +387,8 @@ class GewoneVraag:
         zonder; met een klad eerst een klad-kolom (het vak Vraag 36 breed, dan zo breed als kan), dan het klad onder
         de vraag (als een breed model geen kolom toelaat); als het moet zonder lege rij onder de band (krap).
         Past niets, dan de indeling die het minst tekortkomt. Geeft (indeling, klad onder?, krap?); de rijen onder Vraag
-        komen in self.reserve: bij een open tip zoveel als de hele tip nodig heeft, als de vraag dan nog past (PDCA 2)."""
+        komen in self.reserve: bij een open tip (of na het nakijken de uitleg) zoveel als die helemaal nodig heeft,
+        als de vraag dan nog past (PDCA 2)."""
         s = self.s
         h, w = s.maat()
         rustig = self.app.inst.rustig
@@ -415,8 +423,13 @@ class GewoneVraag:
                 te_weinig = tekort(ind, reserve, krap)
                 if te_weinig == 0:
                     self.past, self.reserve = True, reserve
-                    ruim = self.tip_rijen(ind.links, open_tip) if open_tip and not onder else reserve
-                    for krap_tip in dict.fromkeys((krap, True)):  # dezelfde indeling, met plaats voor de hele tip
+                    ruim = reserve
+                    if open_tip and not onder:
+                        ruim = self.tip_rijen(ind.links, open_tip)
+                    elif uitleg and not onder and reserve:  # na het nakijken: plaats voor de hele uitleg
+                        rijen = uitleg_regels(self.uitleg_gewoon(ind, t), I.Rechthoek(0, 0, 3, ind.links.w).binnen.w)
+                        ruim = 2 + len(rijen) if rijen else reserve
+                    for krap_tip in dict.fromkeys((krap, True)):  # dezelfde indeling, met plaats voor alles
                         if ruim > reserve and tekort(ind, ruim, krap_tip) == 0:
                             self.reserve = ruim
                             return ind, onder, krap_tip

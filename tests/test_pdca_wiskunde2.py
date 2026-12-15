@@ -71,3 +71,14 @@ class TestDeHeleUitleg(Basis):
         self.assertIn("De korte wijzer staat bij", beeld)
         self.assertIn("De lange wijzer staat op", beeld)
         self.assertNotIn("│ …", beeld)
+
+    def test_rekenen_met_de_klok_fout(self):
+        """Naast een hoge klok met een klad-kolom past de uitleg nergens helemaal: dan staat ze waar het meeste ervan te
+        lezen is (naast de klok), niet in een vak van één rij "…"."""
+        v = vraag("wiskunde.eenheden.klok", "6", "vroeger?")
+        o = self.opslag(("Test", "6"))
+        with mock.patch.object(ONDERWERPEN["wiskunde.eenheden.klok"], "maak", side_effect=[v] * 5):
+            scherm, _ = self.speel([*naar("wiskunde.tijd_geld_snelheid.klok"), "1", OK, "1", OK, *STOP], opslag=o)
+        beeld = [b for b in scherm.beelden if "✘" in b][-1]
+        self.assertIn("Zo kan het:", beeld)
+        self.assertNotIn("Wat ging er mis?", beeld)
