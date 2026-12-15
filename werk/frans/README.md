@@ -18,7 +18,7 @@ Frans is het derde vak (Wiskunde · Taal · Frans), voor L5–L6 (A1, Drempelniv
 | Zinnen en vragen | [zinnen-vragen-ontkenning](zinnen-vragen-ontkenning.md) | F6 · 0.71.0 ✔ | zinnen maken, ne … pas, vragen, antwoorden, et/mais/parce que |
 | Lezen en vertalen | [lezen-vertalen-schrijven](lezen-vertalen-schrijven.md) | F7 · 0.72.0 ✔ | korte teksten, vertalen naar het Nederlands en het Frans, woorden raden |
 | Cultuur, Van buiten leren | [cultuur](cultuur.md) | F8 · 0.76.0 ✔ | 41 weetjes, een tekstje stap voor stap (ook een eigen tekst); Gemengd, Door elkaar |
-| (alles) | | F9 · 0.77.0 | Frans: check + act |
+| (alles) | [check](check.md) | F9 · 0.77.0 ✔ | Frans: check + act |
 
 ## Wat overal geldt (F1)
 - Typen: `kern/frans/accenten.py` (snelcodes, de rij letters met een accent, nakijken zonder hoofdletters; in ASCII

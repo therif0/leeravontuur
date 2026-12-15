@@ -18,7 +18,7 @@ from . import vak
 from ..kern.werkwijze import GEEN_TIPS, HINTS, KORT_HULP, NOG_NIET, NOG_EENS
 from .keuzes import MeerkeuzeInvoer
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP
-from .tekst import hint_regels, melding_regels, regels, uitleg_regels
+from .tekst import hint_regels, leesbaar, melding_regels, regels, uitleg_regels
 
 TEKST_B = 74      # zo breed hoogstens een regel van de tekst (rustig lezen, ook op een breed scherm)
 TEKST_MIN = 56    # smaller dan dit: geen maatje, de tekst krijgt de hele breedte
@@ -37,12 +37,12 @@ def regels_van(model, breed):
         na_kop = n in model.koppen
         if lijst:
             for z in zinnen:
-                uit.append(([(z[:breed], n)], a))
+                uit.append(([(leesbaar(z)[:breed], n)], a))
                 n += 1
             continue
         regel, lang = [], 0
         for z in zinnen:
-            for woord in z.split():
+            for woord in leesbaar(z).split():   # ASCII: sœur als soeur, vóór het meten (#177)
                 extra = len(woord) + (1 if lang else 0)
                 if lang and lang + extra > breed:
                     uit.append((regel, a))

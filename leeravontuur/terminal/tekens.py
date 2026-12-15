@@ -67,6 +67,20 @@ def _gewoon(ch):
 _AFGEKAPT = re.compile(r"(?<=[^\W_])…")   # … direct na een letter of cijfer: de tekst is afgekapt, geen gat
 
 
+_OE = {"œ": "oe", "Œ": "Oe"}
+_OE.update({markeer(k, [0]): markeer(v, [0, 1]) for k, v in list(_OE.items())})   # ook een gemarkeerde œ
+
+
+def oe_uitschrijven(s):
+    """ASCII: œ wordt oe (sœur → soeur, niet sour: #177), op elk tekenpad, ook gemarkeerd. Wat zo een teken langer
+    wordt, eet de spaties achteraan op (een tekst die tot de rand van een vak is aangevuld, blijft even lang). Tekst
+    die afgebroken of gemeten wordt, gaat best vooraf al door `terminal/tekst.leesbaar`."""
+    t = s
+    for oud, nieuw in _OE.items():
+        t = t.replace(oud, nieuw)
+    return t[:max(len(t.rstrip(" ")), len(s))]
+
+
 def naar_ascii(s):
     s = _AFGEKAPT.sub(".", s).translate(TABEL)
     if s.isascii():

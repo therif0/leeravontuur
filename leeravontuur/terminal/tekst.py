@@ -3,6 +3,7 @@
 import re
 import textwrap
 
+from ..kern.taal import spelling as SP
 from ..kern.werkwijze import NOG_EENS
 
 # de spatie in 9 971 683 (daar breekt een getal nooit), in € 6 (het bedrag blijft bij het euroteken) en in 50 g
@@ -14,9 +15,15 @@ _DUIZENDTAL = re.compile(rf"(?<=\d) (?=\d{{3}}(?!\d))|(?<=€) (?=\d)|(?<=\d) (?
 _VAST = "\u00a0"  # textwrap breekt niet op een harde spatie
 
 
+def leesbaar(tekst):
+    """In de ASCII-modus œ als oe (sœur → soeur, niet sour: #177). Dat gebeurt vóór het afbreken en meten, zodat niets
+    verschuift; terminal/tekens.py vervangt daarna 1-op-1 wat er nog overblijft."""
+    return tekst.replace("œ", "oe").replace("Œ", "Oe") if SP.ZONDER_TEKENS else tekst
+
+
 def regels(tekst, breed, inspring=""):
     """De tekst gebroken op breed (minstens één regel, ook als de tekst leeg is); een groot getal blijft heel."""
-    vast = _DUIZENDTAL.sub(_VAST, tekst)
+    vast = _DUIZENDTAL.sub(_VAST, leesbaar(tekst))
     return [r.replace(_VAST, " ") for r in textwrap.wrap(vast, breed, subsequent_indent=inspring)] or [""]
 
 

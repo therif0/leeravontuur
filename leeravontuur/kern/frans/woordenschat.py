@@ -28,7 +28,7 @@ LIJST = "frans/woorden.json"
 PREFIX = "fr"
 LEES, SCHRIJF = ("lees_kies", "lees_typ"), ("schrijf_kies", "schrijf_typ")
 # hoe een niveau heet bij Frans (Frans begint in het 5de: "4" is de eerste maanden)
-JAAR_NAAM = {"3": "begin Frans (5de leerjaar)", "4": "begin Frans (5de leerjaar)", "5": "5de leerjaar",
+JAAR_NAAM = {"3": "begin Frans, 5de leerjaar", "4": "begin Frans, 5de leerjaar", "5": "5de leerjaar",
              "6": "6de leerjaar", "m1": "1ste middelbaar", "m2": "2de middelbaar"}
 # de kleur van het lidwoord (terminal/thema.py): le blauw, la rood, l' en les een eigen kleur (de vader, docs/plan.md)
 ROL = {"le": "fr_le", "la": "fr_la", "l'": "fr_l", "les": "fr_l"}
@@ -38,9 +38,10 @@ DENKFOUTEN = {
     "fr_lidwoord_vergeten": "een zelfstandig naamwoord zonder le, la, l' of les geschreven",
     "fr_lidwoord": "het verkeerde lidwoord (le en la verward: mannelijk of vrouwelijk)",
     "fr_lidwoord_l": "le of la voor een klinker of h (le école in plaats van l'école)",
-    "fr_onbepaald": "un of une geschreven waar le, la, l' of les gevraagd was",
+    "fr_onbepaald": "un, une of des gekozen of geschreven waar le, la, l' of les hoort",
     "fr_valse_vriend": "een valse vriend: het lijkt op een Nederlands woord, maar betekent iets anders",
     "fr_verwisseld": "een ander woord uit hetzelfde thema gekozen (de betekenis verwisseld)",
+    "fr_nl_los": "dank je of dank u aan elkaar geschreven (dankje)",
 }
 TEKST = {
     "fr_accent": "Bijna! Kijk naar de accenten (é è ê à ç). Typ e' voor é, of klik op de letter.",
@@ -49,6 +50,7 @@ TEKST = {
     "fr_lidwoord_l": "Bijna! Begint het woord met een klinker of een h? Dan wordt le of la: l'.",
     "fr_onbepaald": "Gevraagd is de of het: schrijf le, la, l' of les (niet un, une of des).",
     "fr_valse_vriend": "Dat lijkt op een Nederlands woord, maar het betekent iets anders. Lees de zin nog eens.",
+    "fr_nl_los": "Bijna! Dank je en dank u schrijf je los. Dankjewel mag wel aan elkaar.",
 }
 TIPS = {
     "lees": ["Lees de hele zin: waar gaat hij over?",
@@ -334,8 +336,10 @@ class Woorden(Onderwerp):
             for w in ws:
                 uit.append((f"  {met_geslacht(w):<26}{w['nl'][0]}", rol(w)))
             uit.append(("", ""))
-        uit += [("ACCENTEN TYPEN", "accent"), (SNEL_UITLEG, ""),
-                ("of klik op de letter onder het antwoordvak", "dim")]
+        if not SP.ZONDER_TEKENS:   # ASCII: accenten tellen niet, dus geen snelcodes (#177)
+            uit += [("ACCENTEN TYPEN", "accent"), (SNEL_UITLEG, ""),
+                    ("of klik op de letter onder het antwoordvak", "dim"),
+                    ("œ: typ oe (soeur wordt vanzelf sœur)", "dim")]
         return uit
 
     def kop_op_spiekbrief(self, v):

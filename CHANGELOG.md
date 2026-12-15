@@ -2,6 +2,24 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.77.0 — Frans: nagekeken en verbeterd
+- **Heel Frans is nagekeken:** elk onderwerp op elk niveau duizend keer gemaakt (geen vraag met twee juiste
+  antwoorden, geen juist antwoord dat fout telt), elk scherm op een klein en een groot venster, de woorden over alle
+  lijsten heen (le of la is overal hetzelfde) en alle lijsten nog eens door een frisse nalezer.
+- **Naar het Frans:** onder de uitleg staan hoogstens 2 andere juiste vormen, dan "(en nog … andere)". Alle vormen
+  blijven juist.
+- **Meer Vlaams en juister:** *de huistaak* en *het speeltje* tellen als juist; "Morgen ga ik naar Brussel" mag ook
+  met *je vais aller*; *à La Panne*, *mamie*, *en cinquième primaire*; de Gilles gooien *appelsienen*; *een rood
+  kleed*. Geen spatie meer vóór een vraagteken.
+- **Uitleg:** aller en arriver krijgen être, "net als een paar andere"; na pas wordt ook *de la* gewoon *de*.
+- **Zonder speciale tekens** (`--ascii`): *sœur* staat er als *soeur* (niet meer *sour*), overal: in de vragen, de
+  leesteksten, de stukken van Zinnen maken, de werkwoordzinnen en de menu's. De hint onder het vak en de spiekbrief
+  tonen geen snelcodes meer (accenten tellen daar toch niet mee).
+- Het niveau heet "begin Frans, 5de leerjaar" (zonder haakjes in haakjes).
+- **œ typen:** geen toetsenbord heeft die letter. Typ gewoon oe: *soeur* wordt vanzelf *sœur* (ook *cœur*, *œuf*).
+- **Merci:** *dank je*, *dank u*, *bedankt* en ook *dankjewel* tellen als juist. Wie *dankje* aan elkaar schrijft,
+  krijgt "Bijna!" en een tweede kans.
+
 ## 0.76.0 — Frans: cultuur, van buiten leren en door elkaar
 - **Nieuw domein: Cultuur**, met drie onderwerpen en Gemengd. Na elk antwoord, ook een juist, krijg je een weetje.
   - **Waar spreekt men Frans?** Frankrijk, Wallonië en Brussel, Zwitserland, Québec, Monaco, Afrikaanse landen.

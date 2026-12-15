@@ -268,15 +268,17 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 ## Frans (0.66, werk/frans/README.md)
 - **Kern:** `kern/frans/`. `accenten.py` = typen en nakijken: snelcodes (e' → é, e` → è, e^ → ê, c, → ç …),
   `normaal` (kleine letters, ’ → ', œ → oe, geen spatie na l'), het lidwoord (`lidwoord`, `kaal`) en `gelijk(a, b,
-  accenten)`. In de ASCII-modus (`SP.ZONDER_TEKENS`) tellen de accenten niet mee.
+  accenten)`. In de ASCII-modus (`SP.ZONDER_TEKENS`) tellen de accenten niet mee. Geen toetsenbord heeft œ:
+  `snelcode` roept `oe_woord` op, dat een heel woord uit `OE_WOORDEN` (soeur, coeur, oeuf …) meteen met œ schrijft
+  (0.77, de vader); poème of Noël blijven zoals ze zijn, in ASCII gebeurt het niet.
 - **Woordenschat** (`kern/frans/woordenschat.py`): één onderwerp per thema (`frans.woordenschat.<thema>`) uit één lijst
   (`inhoud/frans/woorden.json`, gemaakt en nagekeken als tabel, zie werk/frans/woordenschat.md). Elk woord staat in een
   Franse en een Nederlandse zin; `fz`/`nz` = het woord zoals het in de zin staat (ook juist: *mange* = eet), `ook` =
   andere juiste Franse vormen, `apart` = nooit samen als keuze, `fout` = een valse vriend. Vormen: `lees_kies`,
   `lees_typ`, `schrijf_kies`, `schrijf_typ` (de leerlijn kiest ze per niveau). Foute keuzes: hetzelfde thema, dezelfde
   soort (zn of niet), geen gedeelde betekenis; te weinig in het thema (werkwoorden) → uit de andere thema's.
-  Herhaalbak per woord (`fr/<id>`). Niveaus: Frans begint in het 5de, dus leerjaar "4" heet "begin Frans (5de
-  leerjaar)" (`Onderwerp.jaar_naam`).
+  Herhaalbak per woord (`fr/<id>`). Niveaus: Frans begint in het 5de, dus leerjaar "4" heet "begin Frans, 5de
+  leerjaar" (`Onderwerp.jaar_naam`; zonder haakjes, want de kop zet het niveau al tussen haakjes).
 - **Invoer `frans`:** het gewone antwoordvak; na elk teken `FA.snelcode` (terminal/vraag_gewoon.py) en, buiten de
   ASCII-modus, een rij letters met een accent onder het vak (klikzone `("teken", "é")` = hetzelfde als typen). Een zn
   vraagt het lidwoord (de hint `frans_zn`).
@@ -324,7 +326,14 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   Nederlands, Naar het Frans en Raad het woord zijn kaartjes; typen heeft een lijst van juiste vormen (de komma mag
   weg), `NaarFrans.diagnose_extra` herkent dezelfde woorden in een andere volgorde. De kern zet
   `data["zin_typen"]`: het scherm geeft dan een breed antwoordvak (`terminal/werkwijze.vak_lengte`). De uitleg van
-  bestaande Frans-denkfouten wordt geleend, niet gekopieerd.
+  bestaande Frans-denkfouten wordt geleend, niet gekopieerd. De uitleg toont hoogstens `NaarFrans.OOK_GOED_MAX` (2)
+  andere juiste vormen (0.77); een vorm die alleen een komma verschilt, telt niet als andere vorm.
+- **ASCII en Frans** (0.77, #177): de hint onder het vak komt uit `kern/werkwijze.hint_voor` (in ASCII
+  `FRANS_HINT`, zonder `SNELCODES`, want accenten tellen er niet); de spiekbrieven laten de snelcodes dan ook weg.
+  `terminal/tekst.leesbaar` maakt van œ oe **vóór het meten** (`regels`, de keuzes, de stukken van ordenen, de
+  leestekst, de werkwoordzin, het tekstje van Van buiten leren, de uitleg in een menu). Als vangnet schrijft
+  `Scherm.put` in ASCII elke œ (ook een gemarkeerde) uit met `tekens.oe_uitschrijven`; de spaties achteraan vangen
+  de extra letter op. Nieuwe tekst met œ die afgebroken of gemeten wordt: ook door `leesbaar`.
 - **Cultuur** (0.76, `kern/frans/cultuur.py`, `inhoud/frans/cultuur.json`): kaartjes met een `weetje` per kaartje.
   De kern zet `data["bij_juist"]`: de meerkeuze (`terminal/vraag_object.py`) toont het weetje ook na een juist
   antwoord. `leerstof_tijdens_vraag = False` (de Leerstof zou de antwoorden verklappen).

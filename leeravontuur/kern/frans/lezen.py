@@ -14,6 +14,7 @@ De denkfouten van Frans die al bestaan (de plaats van het bijvoeglijk naamwoord,
 from pathlib import Path
 
 from ..kaartjes import _woorden, juiste
+from ..taal import spelling as SP
 from ..taal.lezen import TekstenLezen
 from . import lidwoorden as L, tijden as T, voornaamwoorden as V, werkwoorden as W, zinnen as Z
 from .kaartjes import FransKaartjes
@@ -199,8 +200,14 @@ class NaarFrans(_Lezen):
         ("", ""),
         ("TYPEN", "accent"),
         ("  e' → é, e` → è, c, → ç (of klik op de letter)", ""),
+        ("  œ: typ oe (soeur wordt vanzelf sœur)", ""),
         ("  hoofdletter en punt op het einde tellen niet", ""),
     ]
+
+    def spiekbrief(self):
+        if SP.ZONDER_TEKENS:   # ASCII: accenten tellen niet, dus geen snelcodes (#177)
+            return [r for r in self.SPIEKBRIEF if "e' →" not in r[0] and "œ" not in r[0]]
+        return self.SPIEKBRIEF
 
     def tekst(self, k):
         return (f"Typ in het Frans:   {k['nl']}" if k["soort"] in ("typ", "typ_lang")
@@ -231,10 +238,20 @@ class NaarFrans(_Lezen):
                 return "fl_volgorde"
         return None
 
+    OOK_GOED_MAX = 2   # F9: een muur van 8 varianten leest een kind niet; de rest telt wel als juist
+
     def uitleg_auto(self, k):
         eerste, *ook = juiste(k)
-        ook = [j for j in ook if j.replace(",", "") != eerste.replace(",", "")]   # zonder komma: geen andere vorm
-        return [f"{k['nl']}  =  {eerste}"] + (["Ook goed: " + " · ".join(ook)] if ook else [])
+        gezien, anders = {eerste.replace(",", "")}, []
+        for j in ook:   # zonder komma: geen andere vorm (Demain, j'irai = Demain j'irai)
+            if j.replace(",", "") not in gezien:
+                gezien.add(j.replace(",", ""))
+                anders.append(j)
+        if not anders:
+            return [f"{k['nl']}  =  {eerste}"]
+        rest = len(anders) - self.OOK_GOED_MAX
+        return [f"{k['nl']}  =  {eerste}",
+                "Ook goed: " + " · ".join(anders[:self.OOK_GOED_MAX]) + (f" (en nog {rest} andere)" if rest > 0 else "")]
 
 
 class Raden(_Lezen):

@@ -307,7 +307,7 @@ class Lijdend(_Voornaamwoorden):
     TIPS = {"vorm": ["Welk woord vervang je? le (mannelijk), la (vrouwelijk), les (meervoud).",
                      "Voor een klinker of h: l' (je l'aime)."],
             "plaats": ["Le, la en les staan vóór het werkwoord.",
-                       "je le vois = ik zie hem; je la mange = ik eet ze (de appel)."]}
+                       "je le vois = ik zie hem; je la mange = ik eet ze (la soupe = de soep)."]}
     KOP = {"vorm": "LE, LA, LES", "plaats": "LE, LA, LES"}
     SPIEKBRIEF = [
         ("Frans: le, la, les (lijdend voorwerp)", "accent"), ("", ""),

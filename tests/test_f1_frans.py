@@ -197,7 +197,7 @@ class TestVragen(unittest.TestCase):
         self.assertNotIn("schrijf_typ", p4["vormen"])     # in het begin: vooral lezen en kiezen
         self.assertIn("schrijf_typ", leerlijnen.parameters(o.id, "5")["vormen"])
         self.assertEqual(leerlijnen.parameters(o.id, "6")["max_leerjaar"], 6)
-        self.assertEqual(o.jaar_naam("4"), "begin Frans (5de leerjaar)")
+        self.assertEqual(o.jaar_naam("4"), "begin Frans, 5de leerjaar")
         self.assertEqual(o.jaar_naam("6"), "6de leerjaar")
 
     def test_herhaling_houdt_het_woord(self):
@@ -338,7 +338,7 @@ class TestScherm(Basis):
         self.assertIn("Frans", [v.label for v in CU.VAKKEN])
         scherm, _ = self.speel([*naar(W.WOORDEN["familie"].id, "Enter", niveau=None), ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "Ik en mijn familie"))
-        self.assertTrue(self.ergens(scherm, "begin Frans (5de leerjaar)") or self.ergens(scherm, "5de leerjaar"))
+        self.assertTrue(self.ergens(scherm, "begin Frans, 5de leerjaar") or self.ergens(scherm, "5de leerjaar"))
 
     def test_typen_met_snelcode(self):
         scherm, a = self.speel_woord("ecole", "schrijf_typ", [*"l'e'cole", OK])

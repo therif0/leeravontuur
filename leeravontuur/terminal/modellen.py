@@ -14,6 +14,7 @@ from ..kern.getal import fmt
 from ..kern.modellen import (Breukbalk, Breukbalken, Diagram, Figuur, Getallenlijn, Grondplan, Groepjes, Hoek, Honderdveld,
                              Kaart, Meetschaal, Procentstrook, Rasterveld, Tabel, Tekstje, Wijzerklok)
 from . import thema
+from .tekst import leesbaar
 
 HOOGTE = 4
 
@@ -205,7 +206,7 @@ def teken_tekstje(s, y, m, x0=8):
     """Een tekstje om van buiten te leren: de titel vet, daaronder de regels; een gat zwak (____), het gat dat aan
     de beurt is ([?]) in de accentkleur. Op een klein scherm (< 30 rijen) zonder titel: die staat al in de kruimel,
     en zo past de hint (de accenten typen) er nog helemaal onder (#86)."""
-    titel = m.titel if s.maat()[0] >= 30 else ""
+    titel = leesbaar(m.titel) if s.maat()[0] >= 30 else ""
     top = 2 if titel else 0
     if titel:
         s.put(y, x0 + 2, titel, "bold")
@@ -213,6 +214,7 @@ def teken_tekstje(s, y, m, x0=8):
     for i, stukken in enumerate(m.regels):
         x = x0 + 4
         for tekst, soort in stukken:
+            tekst = leesbaar(tekst)   # ASCII: sœur als soeur (#177)
             s.put(y + top + i, x, tekst, ROL_STUK.get(soort, ""))
             x += len(tekst)
         breed = max(breed, x - x0 - 2)

@@ -195,7 +195,7 @@ class Onderwerp:
         return leerlijnen.parameters(self.id, leerjaar)
 
     def jaar_naam(self, jaar):
-        """Hoe het leerjaar van een niveau heet in "Hoe moeilijk?" (Frans: "begin Frans (5de leerjaar)" voor 4)."""
+        """Hoe het leerjaar van een niveau heet in "Hoe moeilijk?" (Frans: "begin Frans, 5de leerjaar" voor 4)."""
         return NAMEN.get(jaar, jaar)
 
     def aangeboden(self, leerjaar):

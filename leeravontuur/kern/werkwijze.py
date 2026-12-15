@@ -5,6 +5,9 @@ Hier en niet in een scherm (gouden regel 1 en 2): de terminal toont ze alleen (t
 
 import re
 
+# Frans: de hint zonder en met de snelcodes; in de ASCII-modus alleen zonder (hint_voor, #177)
+FRANS_HINT = {"frans": "Typ in het Frans en druk Enter.", "frans_zn": "Typ le, la, l' of les + het woord."}
+SNELCODES = "é = e' · è = e` · ê = e^ · à = a` · ç = c,"
 LOF = ["Goed zo!", "Super!", "Knap gedaan!", "Prima!", "Helemaal juist!", "Top!"]
 HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -5",
          "janee": "Typ ja of nee en druk Enter.",
@@ -33,8 +36,7 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
          "spelling": "Typ het woord en druk Enter (auto's: met ').",
          "spelling_gat": "Typ de letters voor de _ en druk Enter.",
          "spelling_kaartje": "Typ het woord en druk Enter.",
-         "frans": "Typ in het Frans en druk Enter. é = e' · è = e` · ê = e^ · à = a` · ç = c,",
-         "frans_zn": "Typ le, la, l' of les + het woord. é = e' · è = e` · ê = e^ · à = a` · ç = c,",
+         **{k: f"{h} {SNELCODES}" for k, h in FRANS_HINT.items()},
          "breuk_gestapeld": "Typ de teller, dan / (of ↓) en de noemer. Gemengd getal: eerst het gehele getal en een "
                             "spatie."}
 ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 3/4).",
@@ -52,6 +54,16 @@ ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 
               "spelling_kaartje": "Typ het woord in letters.",
               "frans": "Typ het woord in letters.", "frans_zn": "Typ het woord in letters, met le, la, l' of les.",
               "breuk_gestapeld": "Typ de teller, dan / (of ↓) en de noemer, bv. 3/4."}
+
+
+def hint_voor(v):
+    """De hint onder het antwoordvak (HINTS). In de ASCII-modus zonder de snelcodes van Frans: é ziet er daar uit als
+    e en accenten tellen er niet mee, dus "e = e'" zou onzin zijn (#177)."""
+    from .taal import spelling as SP   # hier, niet bovenaan: spelling gebruikt de kern al bij het laden
+    soort = soort_hint(v)
+    if soort in FRANS_HINT and SP.ZONDER_TEKENS:
+        return FRANS_HINT[soort]
+    return HINTS.get(soort, HINTS["getal"])
 
 
 def soort_hint(v):

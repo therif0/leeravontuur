@@ -10,6 +10,7 @@ from ..kern.modellen import LETTERS, orden_tekst
 from ..kern.werkwijze import HINTS
 from .invoer import Plaats
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, teken_van
+from .tekst import leesbaar
 
 BREED = 60  # zo breed hoogstens zonder vak
 
@@ -59,7 +60,7 @@ class MeerkeuzeInvoer(_Object):
                     teken, rol = "✘", "fout"
                 else:
                     continue
-            stukken = textwrap.wrap(f"{LETTERS[j]}) {optie}", self.breed_tekst() - 2, subsequent_indent="   ") or [""]
+            stukken = textwrap.wrap(leesbaar(f"{LETTERS[j]}) {optie}"), self.breed_tekst() - 2, subsequent_indent="   ") or [""]
             for k, stuk in enumerate(stukken):
                 uit.append(((f"{teken} " if k == 0 else "  ") + stuk, rol, ("optie", j) if bezig else None))
         return uit
@@ -136,15 +137,16 @@ class OrdenInvoer(_Object):
     def vakken(self):
         """De vakjes: [(x, tekst)] vanaf x0, allemaal even breed (zo verschuift er niets bij het wisselen). Past het niet
         met randjes ("[ 1 205 ] < "), dan zonder randjes, en pas als laatste zonder lucht rond het teken."""
-        lang = max(len(t) for t in self.items)
-        n = len(self.items)
+        toon = [leesbaar(t) for t in self.items]   # ASCII: sœur als soeur, vóór het meten (#177)
+        lang = max(len(t) for t in toon)
+        n = len(toon)
         for rand, tussen in ((True, f" {self.m.teken} "), (False, f" {self.m.teken} "), (False, self.m.teken)):
             b = lang + 2 if rand else lang
             breed = n * (b + 2 if rand else b) + (n - 1) * len(tussen)
             if breed <= self.breed_tekst():
                 break
         uit, x = [], self.x0
-        for t in self.items:
+        for t in toon:
             uit.append((x, f"[{t.center(b)}]" if rand else t.rjust(b)))
             x += len(uit[-1][1]) + len(tussen)
         return uit, tussen
@@ -161,9 +163,10 @@ class OrdenInvoer(_Object):
         Na het nakijken ✔ of ✘ per rij, tegen de juiste volgorde; met toon_juist (T10) staan de rijen dan in de
         juiste volgorde (✔ = het kind had dat stuk op die plaats)."""
         juist = self.v.antwoord.split(f" {self.m.teken} ") if not bezig else []
-        lang = min(max(len(t) for t in self.items), self.breed_tekst() - 14)
+        lang = min(max(len(leesbaar(t)) for t in self.items), self.breed_tekst() - 14)
         toon = juist if juist and getattr(self.m, "toon_juist", False) else self.items   # T10: de juiste volgorde
         for i, tekst in enumerate(toon):
+            tekst = leesbaar(tekst)
             rij, x = y + 1 + i, self.x0 + 2
             rol = "bold" if bezig and i == self.cursor else ""
             if bezig and i == self.vast:

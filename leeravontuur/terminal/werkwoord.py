@@ -20,6 +20,7 @@ from ..kern.werkwijze import HINTS
 from .accentbalk import accentbalk
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .stappenhulp import StappenHulp
+from .tekst import leesbaar
 
 MAX_WOORD = 26         # zoveel letters kan je typen (F4: twee woorden, soms met het onderwerp)
 
@@ -144,7 +145,7 @@ class WerkwoordInvoer(StappenHulp):
         else:
             boven = getattr(self.zin, "boven", "")  # Frans, Omzetten: de zin die je omzet
             if boven:
-                for regel in textwrap.wrap(boven, breed):
+                for regel in textwrap.wrap(leesbaar(boven), breed):
                     if s:
                         s.put(y, x, regel, "dim")
                     y += 1
@@ -207,6 +208,8 @@ class WerkwoordInvoer(StappenHulp):
         binnen breed; past een stuk niet meer, dan op een nieuwe rij (stap rijen lager). Geeft het aantal rijen."""
         cx, rij = x, 0
         for st in stukken:
+            if not st.get("veld"):   # ASCII: sœur als soeur, vóór het meten (#177); een tekstvak blijft wat getypt is
+                st = {**st, "t": leesbaar(st["t"])}
             w = min(st.get("veld") or len(st["t"]), breed)
             spatie = st.get("spatie", 1) if cx > x else 0
             if cx > x and cx + spatie + w > x + breed:

@@ -4,7 +4,7 @@ Wat anders is dan bij Taal:
 - typen gaat in het Franse antwoordvak (invoer "frans": de letters met een accent om op te klikken, e' wordt é);
 - een vergeten of verkeerd accent is "Bijna!" (fr_accent) en een tweede kans; in de ASCII-modus telt het niet;
 - in de ASCII-modus valt alleen een kaartje weg waarvan twee keuzes zonder accent gelijk zouden zijn (a en à);
-- de niveaus heten "begin Frans (5de leerjaar)", "5de leerjaar" … (Frans begint in het 5de).
+- de niveaus heten "begin Frans, 5de leerjaar", "5de leerjaar" … (Frans begint in het 5de).
 """
 
 from ..kaartjes import Kaartjes, juiste, opties, vorm

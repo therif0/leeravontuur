@@ -75,7 +75,7 @@ class TestTeksten(unittest.TestCase):
 
     def test_eigen_denkfouten_en_kop(self):
         self.assertEqual(O.ZIN_FOUT, ("fl_zelfde_woord", "fl_terugzoeken"))
-        self.assertEqual(O.jaar_naam("4"), "begin Frans (5de leerjaar)")
+        self.assertEqual(O.jaar_naam("4"), "begin Frans, 5de leerjaar")
         self.assertIn("LEZEN IN HET FRANS", [r for r, _ in O.SPIEKBRIEF])
         self.assertNotIn("bl_", "".join(O.DENKFOUT_TEKST))   # Taal blijft van Taal
         self.assertEqual(LZ.TEKSTEN_LEZEN.ZIN_FOUT, ("bl_zelfde_woord", "bl_terugzoeken"))

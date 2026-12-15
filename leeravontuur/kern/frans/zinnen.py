@@ -44,7 +44,7 @@ TEKST = {
     "fr_pas_plaats": "Ne en pas (of plus, jamais) staan rond het werkwoord: ne ervoor, pas er meteen na.",
     "fr_ne_elisie": "Voor een klinker of h wordt ne: n' (je n'aime). Voor een medeklinker blijft het ne.",
     "fr_pas_de": "Na pas (of plus, jamais) worden un, une, des, du en de la gewoon: de (d' voor een klinker).",
-    "fr_pas_le": "Le, la en les blijven na pas staan (je n'aime pas le …). Alleen un, une, des en du worden de.",
+    "fr_pas_le": "Le, la en les blijven na pas staan (je n'aime pas le …). Alleen un, une, des, du en de la worden de.",
     "fr_plus_jamais": "Lees het Nederlands: niet = ne … pas, niet meer = ne … plus, nooit = ne … jamais.",
     "fr_vraagwoord": "Lees het antwoord: gaat het over een plaats, een tijd, een persoon, hoe, hoeveel of waarom?",
     "fr_estceque_vorm": "Est-ce que zet je vóór de gewone zin. Daarna blijft de volgorde: wie, dan het werkwoord.",
