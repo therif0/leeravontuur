@@ -4,7 +4,8 @@
 module `pdca-<n>-<module>` · **Hoort bij:** [autonoom.md](autonoom.md), issue therif0/leeravontuur#141
 
 ## Hervatten
-- **Nu:** module 4 (Frans, 0.99.5) op `pdca-4-frans`: bewijs, PR, samenvoegen bij groene CI; daarna module 5 (de rest).
+- **Nu:** module 5 (de rest, 0.99.6) op `pdca-5-rest` (gestapeld op `pdca-4-frans`): bewijs, PR, samenvoegen bij
+  groene CI (na #196); daarna module 6 (eindverslag).
 - Per module één PR (0.99.x, herstelversie, geen tag); 1.0.0 is de keuze van de vader.
 
 ## Wat en waarom
@@ -132,6 +133,28 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
   niveaus in de kolommen, leesbare namen voor alle Frans-parameters en -soorten, toont een soort die meer keer in de
   lijst staat (vaker gevraagd) maar één keer, en laat de rij "soorten vragen" weg bij een onderwerp met één soort.
 - [x] Bewijs: volledige suite (1547 OK), lange aapjestest (17 OK), Gemengd (OK); PR, samenvoegen als de CI groen is.
+
+## Module 5 · De rest (0.99.6)
+- [x] Inventaris: Herhalen (Mijn herhaalvragen, Gemengd oefenen: kind kiest, vast, één keer), Snelrekenen (bij
+  Hoofdrekenen: Optellen en aftrekken, Tafels, Gemengd; T en Z), Leerstof (vak › domein › brief), Mijn avatar (W, K,
+  L, gezichtjes, pakje), Winkel (8 soorten, Versieringen met 4 lagen, kopen met een rekenvraag), Zeg het ons, het
+  ouderdeel (8 keuzes: Rapporten, Antwoorden, Kinderen met Weergave/slot/Gemengd, Punten, Wachtwoord en ouderpin,
+  Opmerkingen, Eigen inhoud, Sluiten; Licentie staat uit), startargumenten (`--help` = de tabel), problemen
+  oplossen (slot, reservekopieën, foutenlogboek).
+- [x] tmux 80×24 van al die schermen, steekproef op 120×40 en met `--ascii`.
+- [x] Opgelost (blokkerend): **Gemengd oefenen** op 80×24: de lijst met drie vakken was langer dan het scherm, de
+  thema's van Frans waren niet te zien of te kiezen en de lijst schreef over de voetregel. `Scherm.afvink` scrolt nu
+  mee met ▲/▼ meer (ook de lijst van de ouder). Tests: `tests/test_gemengd.py` (falen zonder de oplossing).
+- [x] Opgelost: Winkel "Aura's 1 items" → "1 item" (`tests/test_winkel.py`).
+- [x] #185: de hint onder een getal per onderwerp en leerjaar (`kern/werkwijze.getal_soorten`: een vaste steekproef
+  van 200 vragen, gelijk aan 3000; hoogstens 0,1 s bij de eerste vraag van een onderwerp). Tests:
+  `tests/test_pdca_frans.py`.
+- [x] Handleiding: herhalen.md (+ Gemengd oefenen), snelrekenen.md, avatar-en-winkel.md (+ Schermkleuren),
+  spiekbrieven.md, opties.md (= Weergave), ouderdeel.md (8 keuzes, Antwoorden, Stoppen op slot, ouderpin, Eigen
+  inhoud, Licentie), problemen-oplossen.md (slot na een crash, Weergave); de "Bezig"-melding in de README weg.
+  33 schermafdrukken opnieuw (3 nieuw: herhalen-vraag, herhalen-gemengd, ouder-antwoorden); de thema-beelden
+  gingen naar het verkeerde domein (5 → 4, Breuken).
+- [x] Bewijs: volledige suite (1553 tests OK), lange aapjestest (17 OK), Gemengd-aapjes OK, `--controleer` OK; PR, samenvoegen als de CI groen is.
 
 ## Keuzes (Claude)
 - De structuurkaart (#176) wordt niet per module bijgewerkt maar één keer op het einde (module 6): elke module

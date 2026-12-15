@@ -1,5 +1,6 @@
 import curses
 import random
+import re
 import unittest
 from unittest import mock
 
@@ -158,6 +159,8 @@ class TestWinkelSchermen(Basis):
         scherm, _ = self.speel([OK, OK, hm("Mijn avatar"), "w", "8"])
         self.assertTrue(self.ergens(scherm, "Aurora-aura"))
         self.assertTrue(self.ergens(scherm, "3000"))
+        self.assertTrue(self.ergens(scherm, "1 item"))       # PDCA 5: Aura's heeft één item
+        self.assertFalse(any(re.search(r"\b1 items", b) for b in scherm.beelden))
 
     def test_kast_toont_alle_nieuwe_lagen(self):
         scherm, _ = self.speel([OK, OK, hm("Mijn avatar"), "k", *([curses.KEY_DOWN] * 10), ESC, ESC, ESC])

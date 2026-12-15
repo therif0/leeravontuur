@@ -2,6 +2,19 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.6 — De handleiding: de rest
+De zesde stap van de grote controle: alles buiten de vakken is nagekeken (Herhalen, Gemengd oefenen, Snelrekenen,
+Leerstof, Mijn avatar en de winkel, Zeg het ons, het hele ouderdeel) en de handleiding is nu helemaal bij.
+- **Gemengd oefenen:** sinds Frans erbij is, was de lijst met thema's te lang voor een klein venster: de thema's van
+  Frans waren niet te zien en niet te kiezen. Nu schuift de lijst mee (▲ meer ▼), ook bij de ouder.
+- **De hint onder een getal** past bij het onderwerp: "Kommagetal? Gebruik een komma: 0,25." staat alleen nog waar
+  er kommagetallen kunnen zijn. Bij de tafels staat nu gewoon "Typ het getal en druk Enter."
+- **Winkel:** "Aura's: 1 item" (niet meer "1 items").
+- **Handleiding:** Herhalen heeft een nieuw stuk over Gemengd oefenen. Snelrekenen staat nu bij Hoofdrekenen (toets
+  T en Z). Opties heet Weergave (in het ouderdeel), de schermkleuren staan bij Mijn avatar. Het ouderdeel is
+  beschreven met alle 8 keuzes: Antwoorden, Stoppen op slot en de ouderpin, Gemengd oefenen en Eigen inhoud. Alle
+  schermafdrukken van deze pagina's zijn nieuw.
+
 ## 0.99.5 — De handleiding: Frans
 De vijfde stap van de grote controle: alle 49 onderwerpen van Frans zijn nagekeken (300 vragen per onderwerp en
 niveau, en elk menu-item in een klein venster), en voor het eerst beschreven in de handleiding, met schermafdrukken.

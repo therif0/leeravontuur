@@ -15,6 +15,12 @@ HOOFD = "Leeravontuur"
 
 NAAM = 24   # de kolom met de naam in het rek: de langste naam (Vergrootglas (Speurneus)) past volledig (#175)
 
+
+def _items(n):
+    """Het aantal in de winkel: "1 item", "9 items" (PDCA 5: niet "1 items")."""
+    return f"{n} item" if n == 1 else f"{n} items"
+
+
 class AvatarSchermen:
     def __init__(self, app):
         self.app = app
@@ -119,7 +125,7 @@ class AvatarSchermen:
         while True:
             categorieen = list(W.CATEGORIEEN.items())
             k = self.s.menu(kr, f"Wat wil je bekijken? (je hebt {self.saldo()} punten)",
-                            [(naam, f"{sum(len(W.catalogus(l)) for l in lagen)} items")
+                            [(naam, _items(sum(len(W.catalogus(l)) for l in lagen)))
                              for naam, lagen in categorieen])
             if k is None:
                 return
@@ -128,7 +134,7 @@ class AvatarSchermen:
                 self.rek(kr + [naam], lagen[0])
                 continue
             sub = self.s.menu(kr + [naam], "Welke versiering wil je bekijken?",
-                              [(W.LAGEN[l], f"{len(W.catalogus(l))} items") for l in lagen])
+                              [(W.LAGEN[l], _items(len(W.catalogus(l)))) for l in lagen])
             if sub is not None:
                 self.rek(kr + [naam, W.LAGEN[lagen[sub]]], lagen[sub])
 

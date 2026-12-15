@@ -8,9 +8,8 @@ het programma herkent. Het kind zelf heeft ze niet nodig: elk scherm zegt ondera
 De schermafdrukken zijn echte beelden van het programma (80 × 24 tekens), met het voorbeeldkind Imrane uit het
 5de leerjaar. Bij jou kunnen de vragen anders zijn: elke vraag wordt nieuw gemaakt.
 
-> **Bezig:** deze handleiding wordt in 0.99.x vak per vak nagekeken en herschreven (de basis hieronder is af). Tot
-> een pagina nagekeken is, kunnen de menu's erin nog die van een oudere versie zijn; wat er veranderde, staat in de
-> [CHANGELOG](../../CHANGELOG.md).
+Elke pagina is in 0.99.x nagekeken tegen het programma (versie 0.99.6). Wat er daarna veranderde, staat in de
+[CHANGELOG](../../CHANGELOG.md).
 
 ## Inhoud
 
@@ -70,10 +69,10 @@ Meetkunde, Data, kans en logica, Vraagstukken)
 
 **Deel 4: de rest van het programma**
 - [Snelrekenen](snelrekenen.md): 60 seconden of 20 sommen
-- [Herhalen (de herhaalbak)](herhalen.md)
+- [Herhalen en Gemengd oefenen](herhalen.md): de herhaalbak en alles door elkaar
 - [Mijn avatar en de winkel](avatar-en-winkel.md)
 - [Spiekbrieven](spiekbrieven.md): de Leerstof
-- [Opties](opties.md): wat de ouder per kind instelt (Weergave)
+- [Weergave](opties.md): hoe het programma eruitziet per kind (vroeger Opties)
 - [Zeg het ons](zeg-het-ons.md)
 - [Het ouderdeel](ouderdeel.md): rapporten, kinderen, punten, wachtwoord, opmerkingen
 - [Startargumenten](startargumenten.md): alle opties om het programma te starten
@@ -118,7 +117,7 @@ Druk op een toets (of `Enter`). Daarna kies je wie er oefent:
 
 Rechts staat je **avatar** met je **punten**. Bovenaan rechts staat **Vandaag: x/y juist** zodra je vandaag
 geoefend hebt. Wat vroeger bij Opties stond (kleuren, muis, typrichting …), zet de ouder nu per kind in het
-ouderdeel (Kinderen › Weergave, zie [Opties](opties.md)); de schermkleuren kiest het kind zelf bij Mijn avatar.
+ouderdeel (Kinderen › Weergave, zie [Weergave](opties.md)); de schermkleuren kiest het kind zelf bij Mijn avatar.
 
 ## Bedienen: toetsen en muis
 

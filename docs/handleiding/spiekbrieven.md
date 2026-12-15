@@ -1,10 +1,11 @@
-# Spiekbrieven
+# Spiekbrieven (Leerstof)
 
-**Waar:** hoofdmenu → **6. Spiekbrieven** (of bij elk domein: Hoe wil je oefenen? → **Spiekbrief**) ·
-[← terug naar de inhoud](README.md)
+**Waar:** hoofdmenu → **6. Leerstof** → een vak → een domein (of in een domein: het onderwerp kiezen en `S`, en
+tijdens het oefenen het vak **Leerstof** onderaan of twee keer `F1`) · [← terug naar de inhoud](README.md)
 
 Per domein een blad met de regels, trucjes en voorbeelden om terug te lezen, zoals een spiekbriefje van school.
-Scrollen met `↑` `↓` of het scrollwiel, terug met `Esc`.
+Heeft een domein meer spiekbrieven (bv. per thema bij Frans), dan kies je er eerst een. Scrollen met `↑` `↓` of het
+scrollwiel, terug met `Esc`.
 
 ![Spiekbrieven](beelden/spiekbrieven.svg)
 
