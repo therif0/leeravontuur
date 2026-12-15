@@ -1,16 +1,22 @@
 # Getallen
 
-**Waar:** Leren & oefenen → Wiskunde → **Getallen** · [← terug naar de inhoud](../README.md)
+**Waar:** Hoofdmenu → Wiskunde → **Getallen** · [← terug naar de inhoud](../README.md)
 
-Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees-klad-antwoord): lees, reken in het klad (`Tab`), antwoord; `?` voor een tip, en bij een fout een tweede kans.
+Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees-klad-antwoord): lees, reken in het
+klad (`Tab`), antwoord; `F1` voor een tip, en bij een fout een tweede kans. Een onderwerp kies je zoals bij
+[elk onderwerp](../README.md#een-onderwerp-kiezen): `Enter` = een reeks van 10, `V` = vrij oefenen, `S` = de leerstof.
 
-Inzicht in getallen: wat elk cijfer waard is, afronden, deelbaarheid en de **getallenlijn** (aflezen, aanduiden
-met inzoomen, sprongen en een thermometer).
+Inzicht in getallen: wat elk cijfer waard is, de **getallenlijn** (aflezen, aanduiden met inzoomen, vergelijken,
+ordenen, rijen en patronen, de thermometer), afronden en deelbaarheid. De vier onderwerpen staan hieronder in de
+volgorde van het menu.
 
 ## Plaatswaarde
 
 "Welk cijfer staat bij de honderdtallen?" en "Hoeveel is de 4 waard?", met grote getallen en kommagetallen
-(E, T, H, D … t, h, d). De uitleg zegt bij welke plaats het cijfer staat en wat het dus waard is.
+(E, T, H, D … t, h, d). Verder: een getal samenstellen ("4 t + 7 D + 5 E ="), herstructureren ("1 D + 5 H + 10 E"),
+een getal in woorden in cijfers schrijven, getallenrelaties ("100 000 is … meer dan 3 keer 25 000"), de spin (één
+getal, vier omschrijvingen in een invultabel), vanaf het 5de miljoenen en miljarden, en in het 6de Romeinse cijfers
+en een getal in woorden typen. De uitleg zegt bij welke plaats het cijfer staat en wat het dus waard is.
 
 ![Plaatswaarde](../beelden/getallen-plaatswaarde.svg)
 
@@ -40,61 +46,16 @@ met inzoomen, sprongen en een thermometer).
 - bij een getallenrelatie het aantal keer gegeven in plaats van de breuk
 <!-- /auto -->
 
-## Afronden
-
-Afronden op tientallen, honderdtallen … en vanaf het 5de op tienden. De uitleg kijkt naar het cijfer rechts:
-5 of meer → naar boven.
-
-![Afronden](../beelden/getallen-afronden.svg)
-
-**Per leerjaar**
-
-<!-- auto:leerlijn wiskunde.getallen.afronden -->
-|  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
-|---|---|---|---|---|---|
-| **afronden op** | tientallen, honderdtallen | tientallen, honderdtallen, duizendtallen, eenheden | tientallen, honderdtallen, duizendtallen, eenheden, tienden | miljarden, miljoenen, tienduizendtallen, duizendtallen, honderdtallen, tientallen, eenheden, tienden, honderdsten | miljarden, miljoenen, honderdduizendtallen, tienduizendtallen, duizendtallen, honderdtallen, eenheden, tienden, honderdsten |
-| **hoogstens cijfers** | 3 | 5 | 6 | 10 | idem |
-| **hoogstens cijfers na de komma** | 0 | 1 | 2 | 3 | idem |
-<!-- /auto -->
-
-**Herkende denkfouten**
-
-<!-- auto:denkfouten wiskunde.getallen.afronden -->
-- afgekapt in plaats van afgerond
-- op de verkeerde plaats afgerond
-<!-- /auto -->
-
-## Deelbaarheid
-
-Is een getal deelbaar door 2, 3, 4, 5, 9, 10 …? Het kind typt **ja** of **nee** (ook `j` of `n`). Verder: hoeveel
-delers heeft een getal, en vanaf het 6de priemgetallen, de grootste gemene deler (ggd) en het kleinste gemeen
-veelvoud (kgv). De uitleg geeft het kenmerk ("het laatste cijfer is 0").
-
-![Deelbaarheid](../beelden/getallen-deelbaarheid.svg)
-
-**Per leerjaar**
-
-<!-- auto:leerlijn wiskunde.getallen.deelbaarheid -->
-|  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
-|---|---|---|---|---|---|
-| **soorten vragen** | deelbaar door …? | + rest | + alle delers | + priemgetal?, ggd, kgv | deelbaar door …?, priemgetal?, ggd, kgv, rest |
-| **deelbaar door** | 2, 5, 10 | + 100 | + 3, 4, 9, 25 | + 6 | 3, 4, 6, 9, 25 |
-| **getallen tot** | 100 | 1000 | 10 000 | 100 000 | 1 000 000 |
-<!-- /auto -->
-
-**Herkende denkfouten**
-
-<!-- auto:denkfouten wiskunde.getallen.deelbaarheid -->
-- het kenmerk van deelbaarheid verkeerd toegepast
-<!-- /auto -->
-
 ## Getallenlijn
 
-Vier soorten vragen:
+De vragen:
 - **Aflezen**: welk getal staat bij de pijl ▼? (typ het getal)
 - **Aanduiden**: zet zelf de pijl op het juiste streepje.
 - **Sprongen**: plus = naar rechts, min = naar links.
-- **Thermometer**: temperaturen, ook onder 0 °C.
+- **Vergelijken en ordenen**: `<`, `>` of `=` tussen twee getallen, het grootste getal kiezen, een rij getallen van
+  klein naar groot zetten, "Klopt het? 6,45 ≥ 6,4" (ja of nee), het getal net voor of na.
+- **Rijen en patronen** (vanaf het 4de): wat komt erna, welk getal ontbreekt, en een figuurpatroon (kleur figuur 4).
+- **Thermometer en afstand** (vanaf het 5de): temperaturen onder 0 °C, en hoe ver twee getallen uit elkaar liggen.
 
 ![Aanduiden op de getallenlijn](../beelden/getallen-lijn-aanduiden.svg)
 
@@ -147,7 +108,57 @@ Na het nakijken staat het juiste streepje er groen bij ("juist ▼").
 - breuk, procent en kommagetal gelijk gevonden terwijl ze verschillen
 <!-- /auto -->
 
-## Spiekbrief
+## Afronden
+
+Afronden op tientallen, honderdtallen … en vanaf het 5de op tienden. De uitleg kijkt naar het cijfer rechts:
+5 of meer → naar boven.
+
+![Afronden](../beelden/getallen-afronden.svg)
+
+**Per leerjaar**
+
+<!-- auto:leerlijn wiskunde.getallen.afronden -->
+|  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
+|---|---|---|---|---|---|
+| **afronden op** | tientallen, honderdtallen | tientallen, honderdtallen, duizendtallen, eenheden | tientallen, honderdtallen, duizendtallen, eenheden, tienden | miljarden, miljoenen, tienduizendtallen, duizendtallen, honderdtallen, tientallen, eenheden, tienden, honderdsten | miljarden, miljoenen, honderdduizendtallen, tienduizendtallen, duizendtallen, honderdtallen, eenheden, tienden, honderdsten |
+| **hoogstens cijfers** | 3 | 5 | 6 | 10 | idem |
+| **hoogstens cijfers na de komma** | 0 | 1 | 2 | 3 | idem |
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten wiskunde.getallen.afronden -->
+- afgekapt in plaats van afgerond
+- op de verkeerde plaats afgerond
+<!-- /auto -->
+
+## Deelbaarheid
+
+Is een getal deelbaar door 2, 3, 4, 5, 9, 10 …? Het kind typt **ja** of **nee** (ook `j` of `n`). Verder: hoeveel
+delers heeft een getal, en vanaf het 6de priemgetallen, de grootste gemene deler (ggd) en het kleinste gemeen
+veelvoud (kgv). De uitleg geeft het kenmerk ("het laatste cijfer is 0").
+
+![Deelbaarheid](../beelden/getallen-deelbaarheid.svg)
+
+**Per leerjaar**
+
+<!-- auto:leerlijn wiskunde.getallen.deelbaarheid -->
+|  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
+|---|---|---|---|---|---|
+| **soorten vragen** | deelbaar door …? | + rest | + alle delers | + priemgetal?, ggd, kgv | deelbaar door …?, priemgetal?, ggd, kgv, rest |
+| **deelbaar door** | 2, 5, 10 | + 100 | + 3, 4, 9, 25 | + 6 | 3, 4, 6, 9, 25 |
+| **getallen tot** | 100 | 1000 | 10 000 | 100 000 | 1 000 000 |
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten wiskunde.getallen.deelbaarheid -->
+- het kenmerk van deelbaarheid verkeerd toegepast
+<!-- /auto -->
+
+## Leerstof
+
+`S` in het menu toont de leerstof; tijdens het oefenen staat ze onderaan in het vak **Leerstof** (`PgUp` `PgDn`).
 
 <!-- auto:spiekbrief wiskunde.getallen.plaatswaarde -->
 ```text

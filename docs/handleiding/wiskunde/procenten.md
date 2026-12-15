@@ -1,8 +1,10 @@
 # Procenten
 
-**Waar:** Leren & oefenen → Wiskunde → **Procenten** · [← terug naar de inhoud](../README.md) · vanaf het 5de leerjaar
+**Waar:** Hoofdmenu → Wiskunde → **Procenten** · [← terug naar de inhoud](../README.md) · vanaf het 5de leerjaar
 
-Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees-klad-antwoord): lees, reken in het klad (`Tab`), antwoord; `?` voor een tip, en bij een fout een tweede kans.
+Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees-klad-antwoord): lees, reken in het
+klad (`Tab`), antwoord; `F1` voor een tip, en bij een fout een tweede kans. Een onderwerp kies je zoals bij
+[elk onderwerp](../README.md#een-onderwerp-kiezen): `Enter` = een reeks van 10, `V` = vrij oefenen, `S` = de leerstof.
 
 Procent = per honderd. Het kind leert het met het **honderdveld** (10 × 10 vakjes), zet procenten om naar breuken
 en kommagetallen, rekent een procent van een getal uit met de **procentstrook** en (vanaf het 6de) korting en btw.
@@ -48,7 +50,8 @@ Rechts telt het mee: "15 van de 100 = 15 %".
 
 ## Procent, breuk en kommagetal
 
-`25 % = 1/4 = 0,25`: van procent naar breuk (zo eenvoudig mogelijk) of kommagetal, en terug.
+`25 % = 1/4 = 0,25`: van procent naar breuk (zo eenvoudig mogelijk) of kommagetal, en terug. Dit onderwerp kan ook
+tegen de klok: `T` = 60 seconden, `Z` = 20 sommen (zoals bij [Snelrekenen](../snelrekenen.md)).
 
 ![Procent, breuk en kommagetal](../beelden/procenten-omzetten.svg)
 
@@ -102,8 +105,8 @@ na het nakijken staat het deel onder de pijl. De uitleg kiest een handige strate
 
 ## Korting en btw
 
-Wat betaal je met korting? Wat kost iets met btw (6 % of 21 %)? In het 1ste middelbaar ook procentuele stijging en
-daling ("Hoeveel procent duurder?").
+Wat betaal je met korting? Wat kost iets met btw (6 % of 21 %)? Ook procentuele stijging en daling ("Hoeveel
+procent duurder?"). Dit onderwerp begint in het 6de leerjaar; een kind van het 5de kan het op *Moeilijk* oefenen.
 
 ![Korting en btw](../beelden/procenten-korting.svg)
 
@@ -126,7 +129,9 @@ daling ("Hoeveel procent duurder?").
 - het procent berekend van het verkeerde bedrag
 <!-- /auto -->
 
-## Spiekbrief
+## Leerstof
+
+`S` in het menu toont de leerstof; tijdens het oefenen staat ze onderaan in het vak **Leerstof** (`PgUp` `PgDn`).
 
 <!-- auto:spiekbrief wiskunde.procenten.honderdveld -->
 ```text

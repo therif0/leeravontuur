@@ -4,7 +4,7 @@
 module `pdca-<n>-<module>` · **Hoort bij:** [autonoom.md](autonoom.md), issue therif0/leeravontuur#141
 
 ## Hervatten
-- **Nu:** module 0 (de basis) gebouwd: PR open, samenvoegen bij groene CI; daarna module 1 (Wiskunde 1).
+- **Nu:** module 1 (Wiskunde 1, 0.99.2) op `pdca-1-wiskunde`: PR, samenvoegen bij groene CI; daarna module 2.
 - Per module één PR (0.99.x, herstelversie, geen tag); 1.0.0 is de keuze van de vader.
 
 ## Wat en waarom
@@ -53,6 +53,20 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
 - [x] Handleiding: het begin herschreven (hoofdmenu, toetsen per onderwerp, het oefenscherm, F1, F3, tweede kans);
   de "Let op"-melding vervangen door "Bezig". Schermafdrukken basis-* en werkwijze-* opnieuw;
   `docs/tools/scenarios.py` volgt de menu's van nu (wiskunde(), oefen(), OPNIEUW).
+
+## Module 1 · Wiskunde 1 (0.99.2)
+- [x] Inventaris: Getallen (4), Hoofdrekenen (6, waarvan Gemengd alleen T/Z), Cijferen (4), Breuken (6), Procenten
+  (4), Meten-omzetten (7, met H = tabel-oefening); per onderwerp de soorten vragen per leerjaar (steekproef uit de kern).
+- [x] Steekproef 300 vragen per onderwerp × leerjaar: geen crash, geen vraag met twee juiste antwoorden.
+- [x] Schermafdrukken van de 6 pagina's opnieuw en bekeken (tmux 80×24); staartdeling Makkelijk nagekeken in tmux.
+- [x] Opgelost:
+  - cijferen op 80×24: de tip (F1) toonde maar één rij ("… schrijf 3 en"); nu wijkt de Leerstof als een open tip
+    niet past, zoals bij de uitleg (ook bij een gewone vraag);
+  - breuken: de balken toonden 2/8 als 1/4 (vergelijken, gelijknamig optellen); "Vereenvoudig: 97/100 = 97/100"
+    weg; "Vergelijk de tellers: 2 = 2, dus …";
+  - het maatje zei "Bijna!" bij elk fout antwoord (ook 1 voor 2 000 030): nu "Kop op!".
+- [x] Handleiding: de 6 pagina's (Waar, F1, de toetsen, de volgorde van het menu, Leerstof, de vragen van nu,
+  Meten met H, staartdeling per niveau, snel rekenen met T/Z).
 
 ## Keuzes (Claude)
 - De structuurkaart (#176) wordt niet per module bijgewerkt maar één keer op het einde (module 6): elke module

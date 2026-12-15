@@ -10,12 +10,12 @@ Scrollen met `↑` `↓` of het scrollwiel, terug met `Esc`.
 
 | Spiekbrief | Wat erop staat | Bekijk |
 |---|---|---|
-| Eenheden | hoe omzetten werkt, alle tabellen (ook oppervlakte en volume), voorbeelden | [Eenheden](wiskunde/eenheden.md#spiekbrief) |
-| Hoofdrekenen | compenseren, splitsen, tafeltrucs, × en : met 10, verdubbelen | [Hoofdrekenen](wiskunde/hoofdrekenen.md#spiekbrief) |
-| Getallen | plaatswaarde, afronden, kenmerken van deelbaarheid, de getallenlijn | [Getallen](wiskunde/getallen.md#spiekbrief) |
-| Cijferen | onder elkaar optellen, aftrekken, vermenigvuldigen, de staartdeling | [Cijferen](wiskunde/cijferen.md#spiekbrief) |
-| Breuken | teller en noemer, gelijknamig maken, vereenvoudigen, breuk van | [Breuken](wiskunde/breuken.md#spiekbrief) |
-| Procenten | procent = per honderd, handige procenten, korting en btw | [Procenten](wiskunde/procenten.md#spiekbrief) |
+| Eenheden | hoe omzetten werkt, alle tabellen (ook oppervlakte en volume), voorbeelden | [Eenheden](wiskunde/eenheden.md#leerstof) |
+| Hoofdrekenen | compenseren, splitsen, tafeltrucs, × en : met 10, verdubbelen | [Hoofdrekenen](wiskunde/hoofdrekenen.md#leerstof) |
+| Getallen | plaatswaarde, afronden, kenmerken van deelbaarheid, de getallenlijn | [Getallen](wiskunde/getallen.md#leerstof) |
+| Cijferen | onder elkaar optellen, aftrekken, vermenigvuldigen, de staartdeling | [Cijferen](wiskunde/cijferen.md#leerstof) |
+| Breuken | teller en noemer, gelijknamig maken, vereenvoudigen, breuk van | [Breuken](wiskunde/breuken.md#leerstof) |
+| Procenten | procent = per honderd, handige procenten, korting en btw | [Procenten](wiskunde/procenten.md#leerstof) |
 | Tijd, geld en snelheid | 60 minuten in een uur, de wijzerklok, half vier = 3.30, wisselgeld, afstand = snelheid × tijd | [Tijd, geld en snelheid](wiskunde/tijd-geld-snelheid.md#spiekbrief) |
 | Meetkunde | formules, soorten hoeken, coördinaten, schaal | [Meetkunde](wiskunde/meetkunde.md#spiekbrief) |
 | Vraagstukken | de 4 stappen, sleutelwoorden, het klad, kan dat kloppen? | [Vraagstukken](wiskunde/vraagstukken.md#spiekbrief) |
