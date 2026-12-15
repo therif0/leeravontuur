@@ -1,0 +1,57 @@
+"""PDCA module 2 (Wiskunde 2, 0.99.3): wat het nakijken van tijd, geld en snelheid, meetkunde, data en vraagstukken
+vond en oploste."""
+
+import random
+from unittest import mock
+
+from leeravontuur.kern.catalogus import ONDERWERPEN
+
+try:
+    from .test_schermen import ESC, F1, OK, Basis, naar
+except ImportError:
+    from test_schermen import ESC, F1, OK, Basis, naar
+
+STOP = [ESC] * 7
+
+
+def vraag(oid, jaar, zoek):
+    """Een vaste vraag van dit onderwerp: de eerste (met zaad 0, 1, 2 …) met deze invoer of tekst."""
+    o = ONDERWERPEN[oid]
+    for i in range(400):
+        v = o.maak(jaar, rng=random.Random(i))
+        if zoek == v.invoer or zoek in v.tekst:
+            return v
+    raise AssertionError(f"geen vraag met {zoek!r}")
+
+
+class TestDeHeleTip(Basis):
+    """Een open tip (F1) staat altijd helemaal in het vak Tip, ook op 80×24 onder een hoog object of model. Eerst wijken
+    de lege rijen en de hint (die staat ook onderaan), nooit de vraag zelf. Vroeger was de tip daar één rij: "Eerst de
+    korte wijzer (het uur), dan de lange (tel per" (de klok), bij het Venndiagram, de grafieken en de schatkaart."""
+
+    def tip_op_scherm(self, oid, menu, jaar, zoek, toetsen, einde):
+        v = vraag(oid, jaar, zoek)
+        o = self.opslag(("Test", jaar))
+        with mock.patch.object(ONDERWERPEN[oid], "maak", side_effect=[v] * 5):
+            scherm, _ = self.speel([*naar(menu), *toetsen, *STOP], opslag=o)
+        begin = ONDERWERPEN[oid].tip(v)[:30]
+        met_tip = [b for b in scherm.beelden if begin in b]
+        self.assertTrue(met_tip, f"de tip {begin!r} staat nergens")
+        self.assertIn(einde, met_tip[-1])
+        rijen = met_tip[-1].splitlines()
+        self.assertTrue(any(v.tekst[:20] in r for r in rijen))  # de vraag staat er nog
+        return met_tip[-1]
+
+    def test_de_klok_zetten(self):
+        self.tip_op_scherm("wiskunde.eenheden.klok", "wiskunde.tijd_geld_snelheid.klok", "6", "wijzers", [F1],
+                           "5 minuten)")
+
+    def test_venndiagram(self):
+        beeld = self.tip_op_scherm("wiskunde.data.logica", "wiskunde.data.logica", "6", "Venn", [F1], "allebei")
+        self.assertIn("d) buiten A en B", beeld)  # alle keuzes blijven staan
+
+    def test_schatkaart_met_tweede_kans(self):
+        beeld = self.tip_op_scherm("wiskunde.meetkunde.coordinaten", "wiskunde.meetkunde.schatkaart", "6",
+                                   "Start bij S", [OK, F1], "omhoog of omlaag")
+        self.assertIn("Probeer nog eens", beeld)  # de melding van de tweede kans blijft
+        self.assertIn("A  B  C", beeld)  # de hele kaart, met de letters onderaan

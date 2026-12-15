@@ -152,6 +152,12 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
         vak.teken(s, r.y, r.x, r.h, r.w, titel, "", onder, HULP)
         vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, [(stuk, rol) for stuk in regels(tekst, b.w)])
 
+    @staticmethod
+    def tip_rijen(links, tekst):
+        """Zoveel rijen heeft het vak Tip nodig voor deze open tip (met de rand; minstens 3). Het vak Vraag geeft er
+        eerst zijn lege rijen en dan de hint voor op, nooit de vraag zelf (PDCA 2: de klok, Venndiagram, grafieken)."""
+        return max(3, 2 + len(regels(tekst, I.Rechthoek(0, links.x, 3, links.w).binnen.w))) if tekst else 3
+
     def verdeel_tip(self, links, vraag_h, spiek, tekst):
         """Tijdens de vraag: Vraag, Tip en Spiekbrief. Past een open tip niet in het vak, dan wijkt de Spiekbrief, net
         als bij de uitleg: de tip waar het kind om vroeg, gaat voor (PDCA 1: bij cijferen was ze op 80×24 één rij)."""

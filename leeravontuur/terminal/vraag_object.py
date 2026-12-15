@@ -134,6 +134,11 @@ class ObjectVraag:
             obj.plaats(ind.links.binnen.x, ind.links.binnen.w)
         return ind
 
+    def tekst_naast(self, obj, b, ob=None):
+        """Komen de melding en de hint naast het object (een hoog object, als er rechts genoeg plaats is)?"""
+        ob = obj.breedte(self.s) if ob is None else ob
+        return bool(getattr(obj, "naast", None)) and b.w - ob - 3 >= DG.COMPACT_B
+
     def teken(self, o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg,
               gezicht, ballon, spring):
         s = self.s
@@ -144,14 +149,22 @@ class ObjectVraag:
         vy = links.y + 1 + groot      # de vraag, op een band (op een groot scherm 3 rijen hoog)
         vraag = vraag_regels(ruim(tekens.markeer(v.tekst, v.nadruk)), links.w - 8)
         oy = vy + 1 + len(vraag) + groot  # het object, na een lege rij
+        melding = getattr(self, "kans_melding", "") or obj.melding
+        open_tip = obj.hulp(o) if bezig and tip and self.hulp.tips else ""
+        tip_h = self.tip_rijen(links, open_tip)
+        if open_tip and not groot:  # past de open tip zelfs zonder lege rijen en hint niet (de klok, de schatkaart
+            laagst = oy + max(obj.hoogte(False), obj.meet(s, staten=(goed,)).onder)  # met de tweede kans): dan
+            if melding and not self.tekst_naast(obj, b):  # gaat ook de lege rij onder de vraag weg
+                laagst += len(melding_regels(melding, b.w, I.MELDING_ONDER_MAX))
+            if laagst + 1 + tip_h > links.onder:
+                oy -= 1
         obj.teken(s, oy, goed, tip)   # eerst: de wijzers weten pas dan of de klok in het klokvenster staat
         # de eerste rij onder het object: daar komt de rand (of de melding); gemeten, want niet elk object telt zijn
         # hoogte vanaf dezelfde rij (de wijzers tekenen een rij lager)
         onder = oy + max(obj.hoogte(not bezig), obj.meet(s, staten=(goed,)).onder)
-        melding = getattr(self, "kans_melding", "") or obj.melding
         melding_rol = "fout" if getattr(self, "kans_melding", "") else obj.melding_rol
         ob = obj.breedte(s)
-        naast = bool(getattr(obj, "naast", None)) and b.w - ob - 3 >= DG.COMPACT_B  # een hoog object: de tekst ernaast
+        naast = self.tekst_naast(obj, b, ob)  # een hoog object: de tekst ernaast
         if naast:
             # een laag object (breuk × breuk op het rasterveld, 0.54): de tekst begint bovenaan, anders 3 rijen lager
             mx, mw, my = b.x + ob + 3, b.w - ob - 3, oy + (3 if onder - oy >= 8 else 0)
@@ -159,7 +172,7 @@ class ObjectVraag:
             mx, mw, my = b.x, b.w, onder + 1
         mel = melding_regels(melding, mw, I.MELDING_NAAST_MAX if naast else I.MELDING_ONDER_MAX) if bezig and melding else []
         hint = hint_regels(obj.hint, mw) if bezig else []  # de hele hint (#86)
-        grens = onder if naast else links.onder - 4  # de onderrand van Vraag, dan Tip: minstens 3 rijen
+        grens = onder if naast else links.onder - 1 - tip_h  # de onderrand van Vraag, dan Tip (minstens 3 rijen)
         tussen = max(1, len(mel))  # een rij voor de melding, ook als er (nog) geen is
         if not naast and my + tussen + len(hint) > grens and not mel:
             tussen = 0  # te weinig plaats: eerst de lege rij voor de melding weg
@@ -172,7 +185,6 @@ class ObjectVraag:
             if not naast:
                 onder = onder_hint
         if bezig:
-            open_tip = obj.hulp(o) if tip and self.hulp.tips else ""
             vraag_r, tip_r, spiek_r = self.verdeel_tip(links, onder - links.y + 1,
                                                        spiek and getattr(o, "leerstof_tijdens_vraag", True), open_tip)
         else:
