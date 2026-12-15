@@ -132,7 +132,7 @@ juiste antwoord met de uitleg.
 | Code | Het kind doet | Wat het programma zegt |
 |---|---|---|
 | `zo_pv_geen_ww` | duidt een woord aan dat geen werkwoord is als pv | "*morgen* is geen werkwoord. De pv is altijd een werkwoord." |
-| `zo_pv_eerste` | neemt het eerste woord van de zin | "De pv staat niet altijd vooraan. Maak er een vraag van." |
+| `zo_pv_eerste` | neemt het eerste woord van de zin | "De pv is een werkwoord en staat niet altijd vooraan. Maak er een vraag van." |
 | `zo_pv_ander_ww` | neemt het andere werkwoord (*gegeven* in *heeft … gegeven*) | "Er zijn twee werkwoorden. De pv is het werkwoord dat verandert als je de tijd verandert." |
 | `zo_groep_te_klein` | neemt maar een deel van de groep (*kleinzoon* zonder *haar*) | "Een zinsdeel kan meer woorden zijn: wat hoort er nog bij?" |
 | `zo_groep_te_groot` | neemt te veel woorden | "Er zitten woorden bij die niet bij dit zinsdeel horen." |

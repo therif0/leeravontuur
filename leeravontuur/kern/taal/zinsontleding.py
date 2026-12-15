@@ -95,7 +95,7 @@ def diagnose(zin, label, gekozen):
         if len(keuze) > 1:
             return "zo_groep_te_groot", "De persoonsvorm is maar één woord."
         if w.soort != "ww" and min(keuze) == 0:
-            return "zo_pv_eerste", (f"De pv staat niet altijd vooraan, en ‘{w.tekst}’ is geen werkwoord. "
+            return "zo_pv_eerste", ("De pv is een werkwoord en staat niet altijd vooraan. "  # 2 regels op 80×24
                                     "Maak er een vraag van: welk werkwoord komt vooraan?")
         if w.soort != "ww":
             return "zo_pv_geen_ww", f"‘{w.tekst}’ is geen werkwoord. De pv is altijd een werkwoord."
@@ -206,8 +206,7 @@ def vraag_naar(zin, label):
         vz = (zin.data.get("mv_vz") or "aan").capitalize()
         return f"{vz} wie {pv} {o}{' ' + lv if lv else ''}{' ' + rest_ww if rest_ww else ''}?"
     if label in GEZEGDE:
-        return "Welke werkwoorden horen samen (de pv en de andere werkwoorden), en zegt het gezegde wat het onderwerp doet " \
-               "of hoe het is?"
+        return "Welke werkwoorden horen bij de pv? Zegt het gezegde wat het onderwerp doet of hoe het is?"
     if label == "bwb":
         return "Waar, wanneer of hoe gebeurt het?"
     return ""
@@ -420,8 +419,9 @@ SPIEKBRIEF = [
     (SPIEK_KOP["wwg"], "accent"),
     ("  6de leerjaar. Werkwoordelijk gezegde (wwg) = de pv + de andere ww:", ""),
     ("    Oma heeft een fiets gekocht.  →  wwg: heeft gekocht", "dim"),
-    ("  Naamwoordelijk gezegde (nwg) = een koppelwerkwoord (zijn, worden,", ""),
-    ("  blijven) + wat het onderwerp is of wordt.", ""),
+    ("  Naamwoordelijk gezegde (nwg) = een koppelwerkwoord", ""),
+    ("  (zijn, worden, blijven) + wat het onderwerp is", ""),
+    ("  of wordt.", ""),
     ("    De kat is heel moe.  →  nwg: is heel moe", "dim"),
     ("", ""),
     (SPIEK_KOP["bwb"], "accent"),
@@ -429,12 +429,14 @@ SPIEKBRIEF = [
     ("    Morgen koopt opa een fiets.  →  bwb: morgen", "dim"),
     ("", ""),
     (SPIEK_KOP["twee"], "accent"),
-    ("  6de leerjaar. Een lange zin kan twee pv's hebben. Zoek ze allebei:", ""),
-    ("  zet de zin in een andere tijd, elk werkwoord dat verandert is een pv.", ""),
+    ("  6de leerjaar. Een lange zin kan twee pv's hebben.", ""),
+    ("  Zoek ze allebei: zet de zin in een andere tijd,", ""),
+    ("  elk werkwoord dat verandert is een pv.", ""),
     ("    Opa vertelt dat de kist onder de grond ligt.", "dim"),
     ("    →  Opa vertelde dat de kist onder de grond lag.", "dim"),
-    ("  Elke pv heeft een onderwerp: wie of wat vertelt? opa. Wie of wat", ""),
-    ("  ligt? de kist. Soms delen twee pv's één onderwerp:", ""),
+    ("  Elke pv heeft een onderwerp.", ""),
+    ("  Wie of wat vertelt? opa. Wie of wat ligt? de kist.", ""),
+    ("  Soms delen twee pv's één onderwerp:", ""),
     ("    Emma leest de brief en krijgt een idee.  →  Emma leest, Emma krijgt", "dim"),
     ("", ""),
     ("DE KLEUREN (zoals je markeerstiften)", "accent"),

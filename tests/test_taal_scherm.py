@@ -56,7 +56,8 @@ class TestStapVoorStap(Basis):
     def test_fout_tip_en_tweede_kans(self):
         # pv: eerst Morgen (fout), dan een tip, dan juist; de rest juist
         scherm, app = self.speel_zin(OMA, [OK, F1, F1, R, OK, *OMA_JUIST[2:], ESC, ESC])
-        self.assertTrue(self.ergens(scherm, "De pv staat niet altijd vooraan"))
+        self.assertTrue(self.ergens(scherm, "De pv is een werkwoord en staat niet altijd vooraan"))
+        self.assertTrue(self.ergens(scherm, "welk werkwoord komt vooraan?"))  # de hele melding staat er (PDCA 3)
         self.assertTrue(self.ergens(scherm, "Tip 1 van 2"))  # het nummer in de rand van het vak Tip
         self.assertTrue(self.ergens(scherm, "Maak er een vraag van"))
         self.assertTrue(self.ergens(scherm, "Tip 2 van 2"))
