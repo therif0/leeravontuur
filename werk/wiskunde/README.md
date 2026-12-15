@@ -338,6 +338,8 @@ WISKUNDE L3–L6
 - De digitale rekenmachine leren gebruiken; kijklijnen in 3D; schuine lijnen en cirkels tekenen.
 - **L1–L2** ([getallen-tot-100](getallen-tot-100.md), [optellen-aftrekken-tot-100](optellen-aftrekken-tot-100.md) en
   de L1–L2-stukken van de andere bestanden): na de demo, vanaf maart.
+- **Splitsbenen** ([splitsen](splitsen.md), geparkeerd 15/12): splitsen en aanvullen tot 10, 100, 1 000 en 1; komt
+  later, met L1–L2 (de uitbreiding naar een groter publiek).
 
 ## Menu's (voorstel; de vader beslist)
 Wiskunde krijgt **10 domeinen** (het maximum): Getallen · Hoofdrekenen · Cijferen · **Breuken** · **Procenten** ·
