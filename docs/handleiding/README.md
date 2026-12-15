@@ -42,7 +42,17 @@ Meetkunde, Data, kans en logica, Vraagstukken)
 10. [Vraagstukken](wiskunde/vraagstukken.md): verhaaltjes in 4 stappen (lezen, plannen, rekenen in het klad,
    controleren), met tips en een tweede kans; de speurneus, schatten en verhoudingen
 
-**Deel 2: Taal** (Zinsontleding, Werkwoordspelling, Woordsoorten, Spelling, Woordenschat, Begrijpend lezen): volgt.
+**Deel 2: Taal**
+
+1. [Zinsontleding](taal/zinsontleding.md): zinsdelen aanduiden (pv, onderwerp, lv, mv …), soorten zinnen, zin
+   bouwen, zinnen verbinden
+2. [Werkwoordspelling](taal/werkwoordspelling.md): de tegenwoordige tijd, de verleden tijd (zwak en sterk), het
+   voltooid deelwoord, naar de verleden tijd, alle tijden; stap voor stap
+3. [Woordsoorten](taal/woordsoorten.md): elk woord van een zin zijn woordsoort geven
+4. [Spelling](taal/spelling.md): meervoud, verkleinwoord, lettergreep, eindletters, ei/ij en au/ou, de doffe klank,
+   hoofdletters en leestekens, trema en apostrof, leenwoorden; de foutenjager
+5. [Woordenschat](taal/woordenschat.md): synoniemen, woorden maken, uitdrukkingen, taal en mensen, het woordenboek
+6. [Begrijpend lezen](taal/lezen.md): teksten lezen (waar staat het?), tekstsoorten, tekst ordenen en verbeteren
 
 **Deel 3: Frans** (Woordenschat, Lidwoorden en naamwoorden, Werkwoorden, Voornaamwoorden, Zinnen en vragen, Lezen en
 vertalen, Cultuur, Van buiten leren, Door elkaar): volgt.

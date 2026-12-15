@@ -1128,3 +1128,138 @@ def _(d):
     d.toets("Enter")
     d.wacht("Ouderwachtwoord")
     d.foto("start-ouder", "--ouder: meteen naar het ouderdeel")
+
+
+# ---- Taal (PDCA 3) -----------------------------------------------------------------------------------------
+
+def taal(d, domein, onderwerp, niveau=2, vorm="v"):
+    """Hoofdmenu → Taal → domein → onderwerp (plaats in het menu) → vrij oefenen ("v"; Teksten lezen heeft alleen
+    een reeks: "Enter") → niveau."""
+    d.toets("4")
+    d.wacht("Welk onderwerp")
+    d.toets(str(domein))
+    d.wacht("wat wil je oefenen")
+    d.toets(*["Down"] * (onderwerp - 1))
+    d.toets(vorm)
+    d.wacht("Hoe moeilijk")
+    d.toets(str(niveau))
+    time.sleep(0.3)
+
+
+@scenario("taal-zinsdelen")
+def _(d):
+    taal(d, 1, 1)
+    d.wacht("Zoek de persoonsvorm")
+    d.foto("taal-zinsdelen", "Zinsdelen: stap voor stap, eerst de pv")
+    for _ in range(40):  # een zin die niet met de pv begint: het eerste woord kiezen geeft de denkfout
+        d.toets("Enter")
+        time.sleep(0.3)
+        if "staat niet altijd vooraan" in scherm_tekst(d):
+            break
+        d.toets(*OPNIEUW)
+    d.foto("taal-zinsdelen-denkfout", "Zinsdelen: het eerste woord gekozen, de denkfout en een tweede kans")
+
+
+@scenario("taal-soorten-zinnen")
+def _(d):
+    taal(d, 1, 2)
+    d.wacht("Vrij oefenen")
+    d.foto("taal-soorten-zinnen", "Soorten zinnen")
+
+
+@scenario("taal-zin-bouwen")
+def _(d):
+    taal(d, 1, 3)
+    d.wacht("Vrij oefenen")
+    d.zoek("Bouw de zin", OPNIEUW)
+    d.foto("taal-zin-bouwen", "Zin bouwen: de stukken in de juiste volgorde")
+
+
+@scenario("taal-werkwoordspelling")
+def _(d):
+    taal(d, 2, 1)
+    d.wacht("Stap 1 van")
+    d.toets("F1")
+    d.foto("taal-werkwoordspelling", "Tegenwoordige tijd: stap voor stap, met een tip")
+
+
+@scenario("taal-alle-tijden")
+def _(d):
+    taal(d, 2, 6)
+    d.wacht("Vrij oefenen")
+    d.zoek("Welke tijd", OPNIEUW)
+    d.foto("taal-alle-tijden", "Alle tijden: welke tijd is het?")
+
+
+@scenario("taal-woordsoorten")
+def _(d):
+    taal(d, 3, 1)
+    d.wacht("Stap 1 van")
+    d.foto("taal-woordsoorten", "Woordsoorten aanduiden")
+
+
+@scenario("taal-spelling")
+def _(d):
+    taal(d, 4, 1)
+    d.wacht("Vrij oefenen")
+    d.zoek("Welk woord is fout geschreven", OPNIEUW)
+    d.foto("taal-spelling-foutenjager", "Spelling: de foutenjager")
+    d.toets("Escape", "Left", "Enter")
+    d.wacht("wat wil je oefenen")
+    d.toets("Escape")
+    d.wacht("Welk onderwerp")
+    d.toets("Escape")
+    d.wacht("Wat wil je doen")
+    taal(d, 4, 7)
+    d.wacht("Vrij oefenen")
+    d.zoek("hoofdletter", OPNIEUW)
+    d.foto("taal-hoofdletters", "Hoofdletters en leestekens: de woorden aanduiden")
+
+
+@scenario("taal-woordenschat")
+def _(d):
+    taal(d, 5, 1)
+    d.wacht("Vrij oefenen")
+    d.foto("taal-synoniemen", "Synoniemen en tegenstellingen")
+    d.toets("Escape", "Left", "Enter")
+    d.wacht("wat wil je oefenen")
+    d.toets("Enter")  # een reeks: daar blijft de uitleg staan tot Enter (vrij oefenen gaat vanzelf verder)
+    d.wacht("Hoe moeilijk")
+    d.toets("2")
+    d.wacht("vraag 1 van 10")
+    for _ in range(9):  # een keuzevraag fout (c), zodat de uitleg te zien is
+        if re.search(r"[▸>] a\)", scherm_tekst(d)):
+            d.toets("c")  # de letter typen = kiezen
+            try:
+                d.wacht("Wat ging er mis", max_s=2.5)
+                break
+            except RuntimeError:  # c was juist: de volgende vraag
+                continue
+        d.toets(("tekst", "x"), "Enter", ("tekst", "x"), "Enter")  # een typvraag: fout, dan verder
+        d.wacht("Wat ging er mis")
+        d.toets("Enter")
+        time.sleep(0.4)
+    d.foto("taal-synoniemen-uitleg", "Een keuzevraag fout: meteen het juiste antwoord en de uitleg")
+
+
+@scenario("taal-woordenboek")
+def _(d):
+    taal(d, 5, 5)
+    d.wacht("Vrij oefenen")
+    d.zoek("tussen welke", OPNIEUW)
+    d.foto("taal-woordenboek", "Alfabet en woordenboek")
+
+
+@scenario("taal-lezen")
+def _(d):
+    taal(d, 6, 1, vorm="Enter")
+    d.wacht("vraag 1 van")
+    d.foto("taal-lezen", "Teksten lezen: de tekst bovenaan, de vraag eronder")
+
+
+@scenario("taal-tekst-ordenen")
+def _(d):
+    taal(d, 6, 3)
+    d.wacht("Vrij oefenen")
+    d.zoek("volgorde", OPNIEUW)
+    d.foto("taal-tekst-ordenen", "Tekst ordenen: de zinnen in de juiste volgorde")

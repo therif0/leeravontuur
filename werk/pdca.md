@@ -112,8 +112,11 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
     vooraan. …"; de vraag naar het gezegde);
   - de leerstof van Werkwoordspelling, Zinsontleding en Woordsoorten: een zin over twee regels brak op 80×24 nog
     eens af ("Ze / staan voor een / zelfstandig naamwoord"); nu passen de regels.
-- [ ] Handleiding Deel 2: Taal: een pagina per domein (Waar, F1, de toetsen, Leerstof), de automatische tabellen,
-  schermafdrukken; de 28 Taal-ids uit `NOG_TE_BESCHRIJVEN`.
+- [x] Handleiding Deel 2: Taal: een pagina per domein (Waar, F1, de toetsen, Leerstof), de automatische tabellen,
+  15 schermafdrukken; de 28 Taal-ids uit `NOG_TE_BESCHRIJVEN`. De generator kent nu de Taal-parameters en -soorten,
+  filtert de gedeelde spellingdenkfouten per onderwerp, toont een lijst die al op de pagina staat maar één keer, en
+  laat "stap voor stap" weg waar het niets doet (Spelling, behalve lettergreep en eindletters).
+- [ ] Bewijs: volledige suite, lange aapjestest, Gemengd; PR; samenvoegen als de CI groen is.
 
 ## Keuzes (Claude)
 - De structuurkaart (#176) wordt niet per module bijgewerkt maar één keer op het einde (module 6): elke module
