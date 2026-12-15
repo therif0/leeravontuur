@@ -75,17 +75,19 @@ class TestCultuurBelgisch(unittest.TestCase):
 
     def test_nieuwe_kaartjes_er(self):
         ks = self.kaartjes()
-        for kid in ("rijsel", "duinkerke", "la_belgique", "nonante", "tantot", "praline", "dejeuner", "vlag"):
+        for kid in ("rijsel", "duinkerke", "la_belgique", "chicon", "tantot", "praline", "dejeuner", "vlag"):
             self.assertIn(kid, ks)
 
-    def test_nonante_belgisch_quatre_vingt_dix_frans(self):
-        k = self.kaartjes()["nonante"]
-        self.assertEqual(k["juist"], "nonante")
-        self.assertEqual(k["fout"]["quatre-vingt-dix"], "cu_frankrijk")
-        self.assertIn("quatre-vingt-dix", k["uitleg"])
+    def kaartjes_belgie(self):
+        return {k["id"]: k for k in dict(frans_kaartjes())["frans.cultuur.belgie"].alle()}
+
+    def test_chicon_belgisch_endive_frans(self):
+        k = self.kaartjes_belgie()["chicon"]
+        self.assertEqual(k["juist"], "le chicon")
+        self.assertEqual(k["fout"]["l'endive"], "cu_frankrijk")
 
     def test_dejeuner_is_in_belgie_het_ontbijt(self):
-        k = self.kaartjes()["dejeuner"]
+        k = self.kaartjes_belgie()["dejeuner"]
         self.assertEqual(k["juist"], "het ontbijt")
         self.assertEqual(k["fout"]["het middagmaal"], "cu_frankrijk")
 
@@ -136,6 +138,24 @@ class TestJijEnU(Basis):
         for wid in ("s_il_te_plait", "s_il_vous_plait"):
             for noot in [woord(wid)["noot"], *woord(wid)["juist_noot"].values()]:
                 self.assertLessEqual(len(noot), 108, noot)
+
+    def test_foute_keuzes_nooit_twee_met_dezelfde_betekenis(self):
+        """Code-review 0.99.0: alsjeblieft en alstublieft (of s'il te plaît en s'il vous plaît) nooit samen."""
+        from leeravontuur.kern.frans.woordenschat import juiste_nl, woorden
+        for w in woorden("familie"):
+            for seed in range(30):
+                fout = self.O.andere(w, random.Random(seed), max_leerjaar=4)
+                for i, x in enumerate(fout):
+                    for y in fout[i + 1:]:
+                        with self.subTest(woord=w["id"], seed=seed):
+                            self.assertFalse(juiste_nl(x) & juiste_nl(y), (x["id"], y["id"]))
+
+    def test_alstublieft_is_s_il_vous_plait_in_de_uitleg(self):
+        """Een fout antwoord alstublieft bij een ander woord: dat is s'il vous plaît (niet s'il te plaît)."""
+        v = self.vraag("merci", "lees_typ")
+        code, tekst = self.O.diagnose(v, self.O.lees_vraag(v, "alstublieft"))
+        self.assertEqual(code, "fr_verwisseld")
+        self.assertIn("s'il vous plaît", tekst)
 
     def test_op_het_scherm(self):
         v = self.vraag("s_il_te_plait", "lees_typ")

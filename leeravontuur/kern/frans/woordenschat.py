@@ -202,12 +202,20 @@ class Woorden(Onderwerp):
         dichtbij = [x for x in pool if abs(x["leerjaar"] - w["leerjaar"]) <= 1]
         if len(dichtbij) < aantal:
             dichtbij = pool
-        uit = rng.sample(dichtbij, min(aantal, len(dichtbij)))
+        uit = []
+
+        def kies_uit(kandidaten):
+            """Ook de foute keuzes onder elkaar met een andere betekenis (niet alsjeblieft én alstublieft, #181)."""
+            for x in rng.sample(kandidaten, len(kandidaten)):
+                if len(uit) == aantal:
+                    return
+                if not any(juiste_nl(x) & juiste_nl(y) for y in uit):
+                    uit.append(x)
+
+        kies_uit(dichtbij)
         if len(uit) < aantal:   # weinig werkwoorden in het thema: dan ook uit de andere thema's (eten, lezen …)
-            rest = [x for x in lijst()["woorden"] if x["thema"] != self.thema and kan(x)
-                    and not any(juiste_nl(x) & juiste_nl(y) for y in uit)]
-            rest = [x for x in rest if x["leerjaar"] <= max_leerjaar] or rest
-            uit += rng.sample(rest, aantal - len(uit))
+            rest = [x for x in lijst()["woorden"] if x["thema"] != self.thema and kan(x)]
+            kies_uit([x for x in rest if x["leerjaar"] <= max_leerjaar] or rest)
         return uit
 
     # ---- de vraag --------------------------------------------------------------------------------------------------
@@ -269,7 +277,8 @@ class Woorden(Onderwerp):
 
     def ander_woord(self, w, getal, lees):
         """Het kind koos (of typte) een ander woord uit het thema: zeg wat dat betekent."""
-        for x in woorden(self.thema):
+        eerst = sorted(woorden(self.thema), key=lambda x: nl_kaal(getal) not in (nl_kaal(x["nl"][0]), nl_kaal(x["nz"])))
+        for x in eerst:   # eerst het woord met precies die vertaling: alstublieft = s'il vous plaît (#181)
             if x["id"] == w["id"]:
                 continue
             if lees and nl_kaal(getal) in juiste_nl(x):

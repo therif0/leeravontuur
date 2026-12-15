@@ -1,10 +1,13 @@
 # 0.99.0 Frans compleet
 
-**Status:** in aanbouw (Claude, zelfstandig, 15/12/2026; de vader kijkt na in de PR) · **Branch:** `099-frans-compleet`
+**Status:** gebouwd (0.99.0; Claude, zelfstandig, 15/12/2026; de vader kijkt na in de PR) · **Branch:** `099-frans-compleet`
 · **Hoort bij:** [autonoom.md](../autonoom.md), [README.md](README.md), mijlpaal 1 "Frans F2–F9 compleet"
 
 ## Hervatten
-- **Nu:** stappen 1–3 en 5 gebouwd; #176 naar de PDCA. Dan: bewijs (suite, aapjes, Gemengd, tmux), /code-review, PR.
+- **Nu:** afgewerkt (stappen 1–3 en 5; #176 naar de PDCA). Volgende: de PDCA ([autonoom.md](../autonoom.md)).
+- **Code-review (medium):** 3 echte fouten opgelost: twee foute keuzes met dezelfde betekenis (alsjeblieft én
+  alstublieft), "alstublieft is s'il te plaît" in de uitleg van een fout, de tekst van cu_honderd (ook 90/900);
+  2 kleine: *nonante* (bijna gelijk aan *nonante-neuf*) werd *le chicon*, de uitleg van *Milou* herhaalt Hergé niet.
 
 ## Wat en waarom
 Geen nieuwe functies: wat het kind merkt of wat open staat in mijlpaal 1, afwerken. Daarna de PDCA naar 1.0.0.

@@ -18,7 +18,7 @@ DENKFOUTEN = {
     "cu_vlaanderen": "zoekt het Frans in Vlaanderen",
     "cu_frankrijk": "kiest de vorm van Frankrijk in plaats van die van België",
     "cu_belgie": "kiest de vorm van België als de vraag over Frankrijk gaat",
-    "cu_honderd": "verwart zeventig met zevenhonderd",
+    "cu_honderd": "verwart zeventig of negentig met zevenhonderd of negenhonderd",
     "cu_cijfers": "zegt een getal cijfer per cijfer",
 }
 TEKST = {
@@ -29,7 +29,7 @@ TEKST = {
     "cu_vlaanderen": "In Vlaanderen spreken de mensen Nederlands. Het Franstalige deel ligt in het zuiden.",
     "cu_frankrijk": "Zo zeggen ze het in Frankrijk. In België zeg je het anders.",
     "cu_belgie": "Zo zeg je het in België. Een Fransman zegt het anders.",
-    "cu_honderd": "Opgelet: cent = honderd. Sept cents is dus zevenhonderd.",
+    "cu_honderd": "Opgelet: cent = honderd. Sept cents = 700 en neuf cents = 900.",
     "cu_cijfers": "Een getal zeg je niet cijfer per cijfer: 99 is niet ‘negen-negen’.",
 }
 
