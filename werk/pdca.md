@@ -131,7 +131,7 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
   tekst; de 49 Frans-ids uit `NOG_TE_BESCHRIJVEN` (de lijst is nu leeg). De generator gebruikt de Frans-namen van de
   niveaus in de kolommen, leesbare namen voor alle Frans-parameters en -soorten, toont een soort die meer keer in de
   lijst staat (vaker gevraagd) maar één keer, en laat de rij "soorten vragen" weg bij een onderwerp met één soort.
-- [ ] Bewijs: volledige suite, lange aapjestest, Gemengd; PR; samenvoegen als de CI groen is.
+- [x] Bewijs: volledige suite (1547 OK), lange aapjestest (17 OK), Gemengd (OK); PR, samenvoegen als de CI groen is.
 
 ## Keuzes (Claude)
 - De structuurkaart (#176) wordt niet per module bijgewerkt maar één keer op het einde (module 6): elke module
