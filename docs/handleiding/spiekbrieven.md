@@ -20,6 +20,12 @@ Scrollen met `↑` `↓` of het scrollwiel, terug met `Esc`.
 | Meetkunde | soorten hoeken, coördinaten, schaal, spiegelen, vlakke figuren en ruimtefiguren | [Meetkunde](wiskunde/meetkunde.md#leerstof) |
 | Data, kans en logica | grafieken aflezen, de mediaan, kans, het Venndiagram | [Data, kans en logica](wiskunde/data.md#leerstof) |
 | Vraagstukken | de 4 stappen, sleutelwoorden, het klad, kan dat kloppen?, de verhoudingstabel | [Vraagstukken](wiskunde/vraagstukken.md#leerstof) |
+| Zinsontleding | de zinsdelen en hun kleuren, soorten zinnen, de zin bouwen, voegwoorden en signaalwoorden | [Zinsontleding](taal/zinsontleding.md#leerstof) |
+| Werkwoordspelling | de stam, het kofschip, sterke werkwoorden, het voltooid deelwoord, de tijden | [Werkwoordspelling](taal/werkwoordspelling.md#leerstof) |
+| Woordsoorten | de negen woordsoorten: hoe je ze herkent, met voorbeelden | [Woordsoorten](taal/woordsoorten.md#leerstof) |
+| Spelling | per onderwerp de regels en de woorden om te onthouden | [Spelling](taal/spelling.md#leerstof) |
+| Woordenschat | synoniemen, samenstellingen, uitdrukkingen, taal en mensen, het woordenboek | [Woordenschat](taal/woordenschat.md#leerstof) |
+| Begrijpend lezen | voor, tijdens en na het lezen, signaalwoorden, feit of mening, tekstsoorten | [Begrijpend lezen](taal/lezen.md#leerstof) |
 
 De volledige tekst van elke spiekbrief staat onderaan de pagina van het domein.
 

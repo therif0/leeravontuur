@@ -111,6 +111,33 @@ PARAMETERS = {  # parameter → wat het betekent (vaardigheid.parameter gaat voo
     "wiskunde.vraagstukken.speurneus.procenten": "procent korting",
     "wiskunde.vraagstukken.schatten.procenten": "procent korting",
     "intro": "kans op een inleidende zin",
+    # Taal (PDCA 3): "taal.x" geldt voor elk Taal-onderwerp, "taal.spelling.x" voor elk onderwerp van Spelling …
+    "taal.max_leerjaar": "woorden en zinnen tot leerjaar",
+    "taal.stap_voor_stap": "stap voor stap",
+    "taal.spelling.vormen": "soorten vragen",
+    "taal.spelling.foutenjager_op_tien": "foutenjagers op 10 vragen",
+    "taal.tijden": "tijden",
+    "taal.max_woorden": "hoogstens zoveel woorden",
+    "taal.min_woorden": "minstens zoveel woorden",
+    "taal.zinsbouw": "zinsbouw",
+    "taal.zonder_lv": "ook zinnen zonder lv",
+    "taal.nagekeken": "ook nagekeken zinnen van leerjaar",
+    "taal.nagekeken_op_tien": "nagekeken zinnen op 10",
+    "taal.twee_pv": "zinnen met twee pv's",
+    "taal.twee_op_tien": "zinnen met twee pv's op 10",
+    "taal.zinsontleding.delen": "zinsdelen",
+    "taal.zinsontleding.verdelen": "eerst de zin in zinsdelen verdelen",
+    "taal.zinsontleding.bouwen.ordenen": "zinnen om te ordenen",
+    "taal.werkwoordspelling.niveaus": "werkwoorden van niveau",
+    "taal.werkwoordspelling.stammen": "stammen",
+    "taal.werkwoordspelling.personen": "personen",
+    "taal.werkwoordspelling.patronen": "zinnen",
+    "taal.werkwoordspelling.onregelmatig": "ook zijn, hebben, kunnen …",
+    "taal.werkwoordspelling.homofoon": "ook pv en voltooid deelwoord die hetzelfde klinken",
+    "taal.werkwoordspelling.sterk": "sterke werkwoorden van niveau",
+    "taal.werkwoordspelling.zonder_ge": "ook werkwoorden zonder ge- (verteld)",
+    "taal.lezen.leerjaren": "teksten van leerjaar",
+    "taal.woordenschat.woordenboek.gelijk": "zoveel gelijke beginletters",
 }
 
 SOORTEN = {  # de interne namen van soorten vragen → leesbaar
@@ -209,6 +236,55 @@ SOORTEN = {  # de interne namen van soorten vragen → leesbaar
     "wiskunde.vraagstukken.verhoudingen.soort_evenredig": "recht of omgekeerd evenredig",
     "wiskunde.vraagstukken.verhoudingen.gelijke_verhouding": "gelijke verhoudingen",
     "wiskunde.vraagstukken.verhoudingen.relatief": "wie doet het beter?",
+    # Taal (PDCA 3)
+    "taal.spelling.typ": "het woord typen", "taal.spelling.gat": "de letters op het gat typen",
+    "taal.spelling.kies": "de juiste schrijfwijze kiezen", "taal.spelling.foutenjager": "foutenjager",
+    "taal.spelling.hoofdletters": "hoofdletters aanduiden", "taal.spelling.leesteken": "het leesteken kiezen",
+    "taal.tt": "tegenwoordige tijd", "taal.vt": "verleden tijd",
+    "taal.werkwoordspelling.gewoon": "gewoon", "taal.werkwoordspelling.d": "op d (ik word)",
+    "taal.werkwoordspelling.t": "op t (ik zet)", "taal.werkwoordspelling.vz": "v of z (leven, reizen)",
+    "taal.werkwoordspelling.ik": "ik", "taal.werkwoordspelling.jij": "jij", "taal.werkwoordspelling.hij": "hij/zij",
+    "taal.werkwoordspelling.mv": "meervoud", "taal.werkwoordspelling.jij_inv": "jij erachter (werk jij?)",
+    "taal.werkwoordspelling.inversie": "inversie (Morgen werkt hij.)", "taal.werkwoordspelling.vraag": "vraag",
+    "taal.werkwoordspelling.alle_tijden.welke_tijd": "welke tijd?",
+    "taal.werkwoordspelling.alle_tijden.hulp": "hebben of zijn?",
+    "taal.werkwoordspelling.alle_tijden.zet": "zet in een andere tijd",
+    "taal.werkwoordspelling.alle_tijden.bevel": "een bevel (gebiedende wijs)",
+    "taal.zinsontleding.soorten.soort": "mededelend, vragend, uitroepend of gebiedend",
+    "taal.zinsontleding.soorten.enkel": "enkelvoudig of samengesteld",
+    "taal.zinsontleding.soorten.ontkennend": "bevestigend of ontkennend",
+    "taal.zinsontleding.soorten.gebiedend": "een bevel maken",
+    "taal.zinsontleding.bouwen.ordenen": "de stukken ordenen", "taal.zinsontleding.bouwen.verplaatsen": "verplaatsen",
+    "taal.zinsontleding.verbinden.voegwoord": "het voegwoord", "taal.zinsontleding.verbinden.signaal": "het signaalwoord",
+    "taal.zinsontleding.verbinden.plakken": "twee zinnen tot één", "taal.zinsontleding.verbinden.functie": "wat zegt het signaalwoord?",
+    "taal.woordsoorten.aanduiden.zn": "zelfstandig naamwoord", "taal.woordsoorten.aanduiden.lidw": "lidwoord",
+    "taal.woordsoorten.aanduiden.bn": "bijvoeglijk naamwoord", "taal.woordsoorten.aanduiden.ww": "werkwoord",
+    "taal.woordsoorten.aanduiden.telw": "telwoord", "taal.woordsoorten.aanduiden.vz": "voorzetsel",
+    "taal.woordsoorten.aanduiden.vw": "voegwoord", "taal.woordsoorten.aanduiden.bijw": "bijwoord",
+    "taal.woordsoorten.aanduiden.vnw": "voornaamwoord",
+    "taal.twee_en": "… en …", "taal.twee_samen": "twee pv's met één onderwerp", "taal.twee_dat": "… dat …",
+    "taal.twee_terwijl": "… terwijl …", "taal.twee_terwijl_voor": "Terwijl … vooraan", "taal.twee_lijst": "nagekeken zinnen",
+    "taal.woordenschat.synoniemen.synoniem": "synoniem", "taal.woordenschat.synoniemen.tegenstelling": "tegenstelling",
+    "taal.woordenschat.synoniemen.overkoepelend": "het overkoepelende woord",
+    "taal.woordenschat.synoniemen.trappen": "trappen van vergelijking",
+    "taal.woordenschat.synoniemen.past_niet": "welk woord hoort er niet bij?",
+    "taal.woordenschat.synoniemen.context": "de betekenis uit de zin", "taal.woordenschat.synoniemen.nuance": "de nuance",
+    "taal.woordenschat.woorden_maken.plak": "samenstelling plakken", "taal.woordenschat.woorden_maken.kern": "wat is het? (het laatste deel)",
+    "taal.woordenschat.woorden_maken.betekenis": "betekenis van een afleiding",
+    "taal.woordenschat.woorden_maken.deel": "grondwoord, voor- en achtervoegsel",
+    "taal.woordenschat.woorden_maken.maak": "een woord maken", "taal.woordenschat.woorden_maken.tussen": "tussenletter (-s-, -e-, -en-)",
+    "taal.woordenschat.uitdrukkingen.betekenis": "betekenis", "taal.woordenschat.uitdrukkingen.letterlijk": "letterlijk of figuurlijk",
+    "taal.woordenschat.uitdrukkingen.vergelijking": "vaste vergelijking", "taal.woordenschat.uitdrukkingen.kies": "welke uitdrukking past?",
+    "taal.woordenschat.uitdrukkingen.spreekwoord": "spreekwoord", "taal.woordenschat.uitdrukkingen.aanvullen": "spreekwoord afmaken",
+    "taal.woordenschat.taal_en_mensen.formeel": "formeel of informeel", "taal.woordenschat.taal_en_mensen.communicatie": "zender en ontvanger",
+    "taal.woordenschat.taal_en_mensen.taalsoort": "soorten taal",
+    "taal.woordenschat.taal_en_mensen.beleefd": "beleefd vragen", "taal.woordenschat.taal_en_mensen.lichaamstaal": "lichaamstaal",
+    "taal.woordenschat.taal_en_mensen.taalfamilie": "taalfamilie", "taal.woordenschat.taal_en_mensen.taalwereld": "taal in de wereld",
+    "taal.woordenschat.woordenboek.orden": "alfabetisch ordenen", "taal.woordenschat.woordenboek.tussen": "tussen welke trefwoorden?",
+    "taal.woordenschat.woordenboek.trefwoord": "het trefwoord",
+    "taal.lezen.ordenen.volgorde": "de zinnen in volgorde", "taal.lezen.ordenen.bms": "begin, midden of slot",
+    "taal.lezen.ordenen.kernidee": "wat vat het samen?", "taal.lezen.ordenen.verbeteren": "wat kan er beter?",
+    "taal.lezen.ordenen.beter": "welke versie is het best?",
 }
 OMREKENEN = ["u ↔ min", "min ↔ s", "dag ↔ u", "week ↔ dagen", "jaar ↔ maanden"]  # kern/wiskunde/grootheden.OMREKENEN
 
@@ -240,20 +316,44 @@ def waarde(vaardigheid, naam, w):
         return f"−{w} … {w}" if w else "nee (schatkaart)"
     if w in ([], 0) and naam in ("procenten", "gram", "noemers", "compenseer"):
         return "—"  # (komt in dat leerjaar niet voor)
+    if w == [] and vaardigheid.startswith("taal."):
+        return "geen"  # (nog geen zinnen met twee pv's, geen sterke werkwoorden …)
     if naam in ("overbodig", "intro"):
         return f"{round(w * 100)} %"
     if naam == "schalen":
         return ", ".join(f"1 : {getal(s)}" for s in w)
     if isinstance(w, list):
-        return ", ".join(SOORTEN.get(f"{vaardigheid}.{x}", SOORTEN.get(x, x)) if isinstance(x, str) else
+        if naam in ("zinsbouw", "ordenen") and vaardigheid.startswith("taal."):  # o_pv_lv → o + pv + lv
+            return ", ".join(x.replace("vraag_", "vraag: ").replace("_aan_", " + aan + ").replace("_", " + ") for x in w)
+        if naam == "twee_pv":  # een soort mag meer keer in de lijst (vaker gekozen): één keer tonen
+            w = list(dict.fromkeys(w))
+        return ", ".join(zoek(SOORTEN, vaardigheid, x) if isinstance(x, str) else
                          "(" + ", ".join(getal(y) for y in x) + ")" if isinstance(x, list) else getal(x)
                          for x in w)
     return getal(w)
 
 
+def zoek(tabel, vaardigheid, naam, anders=None):
+    """tabel["taal.spelling.meervoud.x"], dan "taal.spelling.x", dan "taal.x", dan "x" (Taal, PDCA 3): zo hoeft een
+    naam die voor een heel domein of vak geldt maar één keer in de tabel."""
+    delen = vaardigheid.split(".")
+    for k in range(len(delen), 0, -1):
+        sleutel = ".".join(delen[:k]) + "." + naam
+        if sleutel in tabel:
+            return tabel[sleutel]
+    return tabel.get(naam, naam if anders is None else anders)
+
+
 def _set(lijst):
     """Een lijst als verzameling, ook met lijsten erin (bv. de structuren van de getallenrelaties)."""
     return {tuple(x) if isinstance(x, list) else x for x in lijst}
+
+
+def verborgen(vaardigheid, naam):
+    """Een parameter die bij dit onderwerp niets doet, staat niet in de tabel: bij Spelling werkt stap voor stap
+    alleen bij de lettergreep en de eindletters (kern/taal/spelling.met_stap)."""
+    return naam == "stap_voor_stap" and vaardigheid.startswith("taal.spelling.") \
+        and vaardigheid not in ("taal.spelling.lettergreep", "taal.spelling.eindletters")
 
 
 def leerlijn_tabel(vaardigheid):
@@ -264,7 +364,9 @@ def leerlijn_tabel(vaardigheid):
     kop = ["", *(leerjaren.NAMEN[j] for j in jaren)]
     regels = ["| " + " | ".join(kop) + " |", "|" + "---|" * len(kop)]
     for naam in data["parameters"]:
-        label = PARAMETERS.get(f"{vaardigheid}.{naam}", PARAMETERS.get(naam, naam))
+        if verborgen(vaardigheid, naam):
+            continue
+        label = zoek(PARAMETERS, vaardigheid, naam)
         cellen, vorige = [], None
         for j in jaren:
             p = data["leerlijn"].get(j)
@@ -288,10 +390,29 @@ def leerlijn_tabel(vaardigheid):
     return regels
 
 
-def denkfouten(vaardigheid):
+SPELLING_DENKFOUTEN = {  # Spelling deelt één lijst denkfouten: per onderwerp de codes die erbij horen (PDCA 3)
+    "taal.spelling.meervoud": ("mv",), "taal.spelling.verkleinwoord": ("vk",),
+    "taal.spelling.lettergreep": ("lg", "sp_splits"), "taal.spelling.eindletters": ("el", "sp_verleng"),
+    "taal.spelling.ei_au": ("ei",), "taal.spelling.doffe_klank": ("dk",),
+    "taal.spelling.tekens": ("ap", "ac", "tr", "kt", "af"), "taal.spelling.leenwoorden": ("lw",),
+    "taal.spelling.hoofdletters": ("hl", "lt"),
+}
+SPELLING_ALTIJD = ("sp_ander", "sp_woord")  # bij elk onderwerp van Spelling
+
+
+def denkfouten(vaardigheid, gezien=None):
+    """De herkende denkfouten. gezien (per pagina): een lijst die al op de pagina staat, komt er niet nog eens
+    (Werkwoordspelling en Begrijpend lezen delen één lijst): dan een verwijzing naar het eerste onderwerp."""
     lijst = E.DENKFOUTEN if vaardigheid == E.OMZETTEN.id else ONDERWERPEN[vaardigheid].denkfouten
+    if vaardigheid in SPELLING_DENKFOUTEN:
+        lijst = {k: v for k, v in lijst.items() if k.startswith(SPELLING_DENKFOUTEN[vaardigheid] + SPELLING_ALTIJD)}
     if not lijst:
         return ["*(geen speciale denkfouten: het kind krijgt altijd het juiste antwoord met uitleg)*"]
+    if gezien is not None:
+        sleutel = tuple(lijst)
+        if sleutel in gezien:
+            return [f"*(dezelfde als bij {gezien[sleutel]} hierboven)*"]
+        gezien[sleutel] = ONDERWERPEN[vaardigheid].naam if vaardigheid in ONDERWERPEN else vaardigheid
     return [f"- {tekst}" for tekst in lijst.values()]
 
 
@@ -318,11 +439,14 @@ BLOK = re.compile(r"(<!-- auto:(\w+)\s*([\w.]*) -->\n)(.*?)(<!-- /auto -->)", re
 
 
 def vul_in(tekst):
+    gezien = {}  # de lijsten denkfouten die al op deze pagina staan
+
     def maak(m):
         soort, arg = m.group(2), m.group(3)
         if soort not in MAKERS:
             raise ValueError(f"onbekend automatisch stuk: {soort}")
-        return m.group(1) + "\n".join(MAKERS[soort](arg)) + "\n" + m.group(5)
+        regels = denkfouten(arg, gezien) if soort == "denkfouten" else MAKERS[soort](arg)
+        return m.group(1) + "\n".join(regels) + "\n" + m.group(5)
     return BLOK.sub(maak, tekst)
 
 

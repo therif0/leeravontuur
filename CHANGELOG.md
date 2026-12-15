@@ -2,6 +2,19 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.4 — De handleiding: Taal
+De vierde stap van de grote controle: alle 31 onderwerpen van Taal zijn nagekeken in een klein en een groot venster,
+en voor het eerst beschreven in de handleiding, met schermafdrukken.
+- **Een denkfout is helemaal te lezen.** In Taal mag een melding nu 3 regels hebben. Bij Zinsdelen viel vroeger het
+  slot weg, zoals "Maak er een vraag van: welk werkwoord komt vooraan?" bij een foute persoonsvorm.
+- **Twee denkfouten zijn korter en duidelijker:** bij de persoonsvorm ("De pv is een werkwoord en staat niet altijd
+  vooraan") en bij het gezegde.
+- **De leerstof** van Zinsdelen, Werkwoordspelling en Woordsoorten breekt niet meer midden in een zin af op een klein
+  venster.
+- **Handleiding:** zes nieuwe pagina's voor Taal (Zinsontleding, Werkwoordspelling, Woordsoorten, Spelling,
+  Woordenschat, Begrijpend lezen): wat het kind doet, de toetsen, per leerjaar wat er gevraagd wordt, de herkende
+  denkfouten en de leerstof.
+
 ## 0.99.3 — De handleiding: Wiskunde (2)
 De derde stap van de grote controle: tijd, geld en snelheid, meetkunde, data en vraagstukken zijn nagekeken en
 opnieuw beschreven, met nieuwe schermafdrukken.

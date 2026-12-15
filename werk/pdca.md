@@ -4,7 +4,8 @@
 module `pdca-<n>-<module>` · **Hoort bij:** [autonoom.md](autonoom.md), issue therif0/leeravontuur#141
 
 ## Hervatten
-- **Nu:** module 2 (Wiskunde 2, 0.99.3) op `pdca-2-wiskunde`: bewijs, PR, samenvoegen bij groene CI; daarna module 3 (Taal).
+- **Nu:** module 3 (Taal, 0.99.4) op `pdca-3-taal`: de handleiding Deel 2: Taal (pagina's per domein, schermafdrukken),
+  bewijs, PR, samenvoegen bij groene CI; daarna module 4 (Frans).
 - Per module één PR (0.99.x, herstelversie, geen tag); 1.0.0 is de keuze van de vader.
 
 ## Wat en waarom
@@ -95,6 +96,27 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
   toetsen, Leerstof); nieuwe pagina Data, kans en logica; Oppervlakte en omtrek, Formules en Meten in het echt bij
   Meten; Snelheid en Schaal vanaf het 5de (stond 6de); macOS weg (niet meer ondersteund); 36 soorten vragen met
   een leesbare naam in de tabellen. Schermafdrukken met de menunummers van nu en voor de nieuwe onderwerpen.
+
+## Module 3 · Taal (0.99.4)
+- [x] Inventaris: Zinsontleding (5), Werkwoordspelling (6), Woordsoorten (1), Spelling (10), Woordenschat (6),
+  Begrijpend lezen (3): 31 onderwerpen.
+- [x] Steekproef 300 vragen per onderwerp × leerjaar: geen crash, geen vraag met twee juiste antwoorden; de kleinste
+  voorraad is 12 verschillende vragen, een reeks van 10 herhaalt dus nooit.
+- [x] tmux 80×24 van alle 31 onderwerpen (vraag, F1, fout antwoord, tweede kans, uitleg) + een sweep met
+  willekeurige toetsen (31 onderwerpen × 4 leerjaren): geen crash, geen afgeknipte melding meer.
+- [x] Opgelost:
+  - een melding in de Taal-vakken kreeg hoogstens 2 regels: "Stel de vraag nog eens: … Komt er geen antwoord, druk
+    dan N." verloor de laatste regel (1 op 10 van die meldingen); nu 3 regels (wordt het vak te hoog, dan gaat eerst
+    de hint weg);
+  - twee denkfouten van Zinsdelen korter, zodat ze altijd passen ("De pv is een werkwoord en staat niet altijd
+    vooraan. …"; de vraag naar het gezegde);
+  - de leerstof van Werkwoordspelling, Zinsontleding en Woordsoorten: een zin over twee regels brak op 80×24 nog
+    eens af ("Ze / staan voor een / zelfstandig naamwoord"); nu passen de regels.
+- [x] Handleiding Deel 2: Taal: een pagina per domein (Waar, F1, de toetsen, Leerstof), de automatische tabellen,
+  15 schermafdrukken; de 28 Taal-ids uit `NOG_TE_BESCHRIJVEN`. De generator kent nu de Taal-parameters en -soorten,
+  filtert de gedeelde spellingdenkfouten per onderwerp, toont een lijst die al op de pagina staat maar één keer, en
+  laat "stap voor stap" weg waar het niets doet (Spelling, behalve lettergreep en eindletters).
+- [ ] Bewijs: volledige suite, lange aapjestest, Gemengd; PR; samenvoegen als de CI groen is.
 
 ## Keuzes (Claude)
 - De structuurkaart (#176) wordt niet per module bijgewerkt maar één keer op het einde (module 6): elke module

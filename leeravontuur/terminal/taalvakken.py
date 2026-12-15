@@ -50,7 +50,7 @@ class TaalVakken:
         werk_h = obj.vak_hoogte(b.w, uitslag, examen)
         if bezig:
             boven = obj.opdracht_regels(b.w)
-            mel = regels(obj.melding, b.w)[:I.MELDING_KLEIN_MAX] if obj.melding else []
+            mel = regels(obj.melding, b.w)[:I.MELDING_TAAL_MAX] if obj.melding else []
             hint = hint_regels(obj.hint_tekst(), b.w)[:I.HINT_KLEIN_MAX]
             grens = links.h - 3  # het vak Tip krijgt minstens 3 rijen
 

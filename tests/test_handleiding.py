@@ -17,17 +17,7 @@ from leeravontuur.kern.onderwerp import ONDERWERPEN
 WORTEL = Path(__file__).resolve().parent.parent
 MAP = WORTEL / "docs" / "handleiding"
 
-NOG_TE_BESCHRIJVEN = {"taal.zinsontleding", "taal.werkwoordspelling.tt", "taal.werkwoordspelling.vt_zwak",
-                      "taal.werkwoordspelling.vt_sterk", "taal.werkwoordspelling.vd",
-                      "taal.werkwoordspelling.naar_vt",
-                      "taal.woordsoorten.aanduiden", "taal.werkwoordspelling.alle_tijden",
-                      "taal.spelling.meervoud", "taal.spelling.verkleinwoord", "taal.spelling.lettergreep",
-                      "taal.spelling.eindletters", "taal.spelling.ei_au", "taal.spelling.doffe_klank",
-                      "taal.spelling.hoofdletters", "taal.spelling.tekens", "taal.spelling.leenwoorden",
-                      "taal.woordenschat.synoniemen", "taal.woordenschat.woorden_maken",
-                      "taal.woordenschat.uitdrukkingen", "taal.woordenschat.taal_en_mensen",
-                      "taal.zinsontleding.soorten", "taal.zinsontleding.bouwen", "taal.lezen.teksten", "taal.lezen.tekstsoorten", "taal.zinsontleding.verbinden", "taal.lezen.ordenen", "taal.woordenschat.woordenboek",
-                      "frans.woordenschat.familie", "frans.woordenschat.thuis", "frans.woordenschat.tijd", "frans.woordenschat.school", "frans.woordenschat.lichaam", "frans.woordenschat.eten", "frans.woordenschat.vrije_tijd", "frans.woordenschat.weer",
+NOG_TE_BESCHRIJVEN = {"frans.woordenschat.familie", "frans.woordenschat.thuis", "frans.woordenschat.tijd", "frans.woordenschat.school", "frans.woordenschat.lichaam", "frans.woordenschat.eten", "frans.woordenschat.vrije_tijd", "frans.woordenschat.weer",
                       "frans.woordenschat.getallen", "frans.woordenschat.woordveld", "frans.lidwoorden.lidwoord",
                       "frans.lidwoorden.deel", "frans.lidwoorden.samen", "frans.lidwoorden.bijvoeglijk",
                       "frans.lidwoorden.structuren", "frans.werkwoorden.etre_avoir", "frans.werkwoorden.er",

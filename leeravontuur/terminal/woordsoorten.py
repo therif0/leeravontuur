@@ -395,7 +395,7 @@ class WoordsoortenInvoer(StappenHulp):
         for s in soorten:
             self.fout(s, d)
         if self.vrij_poging == 1 and self.tweede_kans:
-            # hoogstens 2 regels (MELDING_KLEIN_MAX): de denkfout alleen, anders het aantal
+            # hoogstens 3 regels (MELDING_TAAL_MAX): de denkfout alleen, anders het aantal
             self.melding = "✘ " + (d[1] if d else
                                    f"Nog niet alles juist ({len(fout)} {'woord' if len(fout) == 1 else 'woorden'}). F1 = tip.")
             self.melding_rol = "fout"

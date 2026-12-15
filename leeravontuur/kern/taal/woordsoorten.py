@@ -254,7 +254,7 @@ SPIEKBRIEF = [
     ("", ""),
 ]
 for _s in SOORTEN:
-    SPIEKBRIEF += [(SPIEK_KOP[_s], "accent"), *((f"  {r}", "") for r in textwrap.wrap(PROEF[_s], 74)),
+    SPIEKBRIEF += [(SPIEK_KOP[_s], "accent"), *((f"  {r}", "") for r in textwrap.wrap(PROEF[_s], 52)),
                    (f"    {VOORBEELD[_s]}", "dim"), ("", "")]
 SPIEKBRIEF += [
     ("LASTIGE WOORDEN", "accent"),
