@@ -26,6 +26,14 @@ Scrollen met `↑` `↓` of het scrollwiel, terug met `Esc`.
 | Spelling | per onderwerp de regels en de woorden om te onthouden | [Spelling](taal/spelling.md#leerstof) |
 | Woordenschat | synoniemen, samenstellingen, uitdrukkingen, taal en mensen, het woordenboek | [Woordenschat](taal/woordenschat.md#leerstof) |
 | Begrijpend lezen | voor, tijdens en na het lezen, signaalwoorden, feit of mening, tekstsoorten | [Begrijpend lezen](taal/lezen.md#leerstof) |
+| Frans: Woordenschat | per thema de woorden met hun lidwoord, de getallen tot 100 (Belgisch en Frans) | [Woordenschat](frans/woordenschat.md#leerstof) |
+| Frans: Lidwoorden en naamwoorden | le, la, l', les, un, une, des, du, au, petit/petite, vaste structuren | [Lidwoorden](frans/lidwoorden.md#leerstof) |
+| Frans: Werkwoorden | wie doet het?, de stam + de uitgang, de rijtjes, de nabije toekomst, de passé composé | [Werkwoorden](frans/werkwoorden.md#leerstof) |
+| Frans: Voornaamwoorden | il/elle, moi/toi, mon/ma/mes, ce/cet/cette/ces, quel/quelle, le/la/les | [Voornaamwoorden](frans/voornaamwoorden.md#leerstof) |
+| Frans: Zinnen en vragen | de volgorde, ne … pas, vraagwoorden, est-ce que, voegwoorden | [Zinnen en vragen](frans/zinnen.md#leerstof) |
+| Frans: Lezen en vertalen | lezen in het Frans, vertalen, doorzichtige woorden en valse vrienden | [Lezen en vertalen](frans/lezen.md#leerstof) |
+| Frans: Cultuur | waar spreekt men Frans?, België en zijn talen, Belgisch Frans | [Cultuur](frans/cultuur.md#leerstof) |
+| Frans: Van buiten leren | de hele tekst | [Van buiten leren](frans/van-buiten.md#leerstof) |
 
 De volledige tekst van elke spiekbrief staat onderaan de pagina van het domein.
 

@@ -4,8 +4,7 @@
 module `pdca-<n>-<module>` · **Hoort bij:** [autonoom.md](autonoom.md), issue therif0/leeravontuur#141
 
 ## Hervatten
-- **Nu:** module 3 (Taal, 0.99.4) op `pdca-3-taal`: de handleiding Deel 2: Taal (pagina's per domein, schermafdrukken),
-  bewijs, PR, samenvoegen bij groene CI; daarna module 4 (Frans).
+- **Nu:** module 4 (Frans, 0.99.5) op `pdca-4-frans`: bewijs, PR, samenvoegen bij groene CI; daarna module 5 (de rest).
 - Per module één PR (0.99.x, herstelversie, geen tag); 1.0.0 is de keuze van de vader.
 
 ## Wat en waarom
@@ -116,7 +115,23 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
   15 schermafdrukken; de 28 Taal-ids uit `NOG_TE_BESCHRIJVEN`. De generator kent nu de Taal-parameters en -soorten,
   filtert de gedeelde spellingdenkfouten per onderwerp, toont een lijst die al op de pagina staat maar één keer, en
   laat "stap voor stap" weg waar het niets doet (Spelling, behalve lettergreep en eindletters).
-- [ ] Bewijs: volledige suite, lange aapjestest, Gemengd; PR; samenvoegen als de CI groen is.
+- [x] Bewijs: volledige suite, lange aapjestest, Gemengd; PR #192, samengevoegd.
+
+## Module 4 · Frans (0.99.5)
+- [x] Inventaris: Woordenschat (10), Lidwoorden en naamwoorden (5 + Gemengd), Werkwoorden (9 + Gemengd),
+  Voornaamwoorden (6 + Gemengd), Zinnen en vragen (5 + Gemengd), Lezen en vertalen (4 + Gemengd), Cultuur (3 +
+  Gemengd), Van buiten leren (7), Door elkaar (2): 49 onderwerpen, 57 menu-items.
+- [x] Steekproef 300 vragen per onderwerp × leerjaar: geen crash, geen vraag met twee juiste antwoorden; de kleinste
+  voorraad is 12 verschillende vragen.
+- [x] tmux 80×24 van alle 57 menu-items (vraag, F1, fout antwoord, tweede kans, uitleg): geen crash, geen afgeknipte
+  tekst; 11 schermafdrukken nagekeken.
+- [x] Opgelost: De getallen tot 100 toonde onder "Welk getal is …?" de hint van Wiskunde ("Kommagetal? … Negatief?
+  …"); nu "Typ het getal in cijfers, bv. 47, en druk Enter." (test: `tests/test_pdca_frans.py`).
+- [x] Handleiding Deel 3: Frans: een pagina per domein, Frans typen, Belgisch Frans tegenover Frankrijk, Mijn eigen
+  tekst; de 49 Frans-ids uit `NOG_TE_BESCHRIJVEN` (de lijst is nu leeg). De generator gebruikt de Frans-namen van de
+  niveaus in de kolommen, leesbare namen voor alle Frans-parameters en -soorten, toont een soort die meer keer in de
+  lijst staat (vaker gevraagd) maar één keer, en laat de rij "soorten vragen" weg bij een onderwerp met één soort.
+- [x] Bewijs: volledige suite (1547 OK), lange aapjestest (17 OK), Gemengd (OK); PR, samenvoegen als de CI groen is.
 
 ## Keuzes (Claude)
 - De structuurkaart (#176) wordt niet per module bijgewerkt maar één keer op het einde (module 6): elke module

@@ -54,8 +54,19 @@ Meetkunde, Data, kans en logica, Vraagstukken)
 5. [Woordenschat](taal/woordenschat.md): synoniemen, woorden maken, uitdrukkingen, taal en mensen, het woordenboek
 6. [Begrijpend lezen](taal/lezen.md): teksten lezen (waar staat het?), tekstsoorten, tekst ordenen en verbeteren
 
-**Deel 3: Frans** (Woordenschat, Lidwoorden en naamwoorden, Werkwoorden, Voornaamwoorden, Zinnen en vragen, Lezen en
-vertalen, Cultuur, Van buiten leren, Door elkaar): volgt.
+**Deel 3: Frans** (Belgisch Frans, met wat de Franse buren anders zeggen)
+
+1. [Woordenschat](frans/woordenschat.md): acht thema's in zinnen, de getallen tot 100 (septante, nonante), wat hoort
+   er niet bij?; en [Frans typen](frans/woordenschat.md#frans-typen): accenten, œ, het lidwoord, "Bijna!"
+2. [Lidwoorden en naamwoorden](frans/lidwoorden.md): le, la, un, une, du, de la, au, à la, petit, petite, à vélo
+3. [Werkwoorden](frans/werkwoorden.md): être, avoir, -er, aller, faire, de tabel, de nabije toekomst, de passé
+   composé; stap voor stap
+4. [Voornaamwoorden](frans/voornaamwoorden.md): il, elle, moi, toi, mon, ma, ce, cet, quel, le, la, les
+5. [Zinnen en vragen](frans/zinnen.md): zinnen maken, ne … pas, vragen stellen, antwoorden, et, mais, parce que
+6. [Lezen en vertalen](frans/lezen.md): korte teksten, naar het Nederlands, naar het Frans, raad het woord
+7. [Cultuur](frans/cultuur.md): waar spreekt men Frans?, België, wist je dat?
+8. [Van buiten leren](frans/van-buiten.md): zes tekstjes en een eigen tekst van de ouder
+9. [Door elkaar](frans/door-elkaar.md): heel Frans of alle woorden door elkaar
 
 **Deel 4: de rest van het programma**
 - [Snelrekenen](snelrekenen.md): 60 seconden of 20 sommen

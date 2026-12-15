@@ -1263,3 +1263,120 @@ def _(d):
     d.wacht("Vrij oefenen")
     d.zoek("volgorde", OPNIEUW)
     d.foto("taal-tekst-ordenen", "Tekst ordenen: de zinnen in de juiste volgorde")
+
+
+# ---- Frans (PDCA 4) ----------------------------------------------------------------------------------------
+
+def frans(d, domein, onderwerp, niveau=2, vorm="v"):
+    """Hoofdmenu → Frans → domein → onderwerp (plaats in het menu) → vrij oefenen ("v") of een reeks ("Enter") →
+    niveau (2 = Normaal = 5de leerjaar voor het voorbeeldkind)."""
+    d.toets("5")
+    d.wacht("Welk onderwerp")
+    d.toets(str(domein))
+    d.wacht("wat wil je oefenen")
+    d.toets(*["Down"] * (onderwerp - 1))
+    d.toets(vorm)
+    d.wacht("Hoe moeilijk")
+    d.toets(str(niveau))
+    time.sleep(0.3)
+
+
+def terug_naar_hoofdmenu(d):
+    d.toets("Escape")
+    if "Wil je stoppen" in scherm_tekst(d):
+        d.toets("Left", "Enter")
+    d.wacht("wat wil je oefenen")
+    d.toets("Escape")
+    d.wacht("Welk onderwerp")
+    d.toets("Escape")
+    d.wacht("Wat wil je doen")
+
+
+def _met_accent():
+    """Nederlands woord (zoals in de vraag) → het Franse woord, alleen voor woorden met een accent."""
+    import json
+    from leeravontuur.kern.frans import accenten as A
+    from schermafdrukken import WORTEL
+    lijst = json.loads((WORTEL / "leeravontuur" / "inhoud" / "frans" / "woorden.json").read_text(encoding="utf-8"))
+    return {w["nl"][0]: w["fr"] for w in lijst["woorden"] if A.zonder_accent(w["fr"]) != w["fr"]}
+
+
+@scenario("frans-woordenschat")
+def _(d):
+    frans(d, 1, 1)
+    d.wacht("Vrij oefenen")
+    d.zoek("Typ le, la, l' of les", OPNIEUW)
+    d.foto("frans-woordenschat", "Schrijven en typen: hoe zeg je het in het Frans? Met de letters om op te klikken")
+    woorden = _met_accent()
+    from leeravontuur.kern.frans import accenten as A
+    for _ in range(60):  # een woord met een accent: zonder accent typen geeft "Bijna!"
+        m = re.search(r"Hoe zeg je ‘([^’]+)’", scherm_tekst(d).replace("\n", " "))
+        if m and "Typ le, la" in scherm_tekst(d) and m.group(1) in woorden:
+            d.toets(("tekst", A.zonder_accent(woorden[m.group(1)])), "Enter")
+            d.wacht("Bijna")
+            break
+        d.toets(*OPNIEUW)
+    d.foto("frans-bijna", "Een vergeten accent: Bijna!, en een tweede kans")
+
+
+@scenario("frans-getallen")
+def _(d):
+    frans(d, 1, 9)
+    d.wacht("Vrij oefenen")
+    d.zoek(r"Welk getal is ‘(septante|nonante)", OPNIEUW)
+    d.foto("frans-getallen", "De getallen: septante en nonante, zoals in België")
+
+
+@scenario("frans-lidwoord")
+def _(d):
+    frans(d, 2, 1)
+    d.wacht("Vrij oefenen")
+    d.foto("frans-lidwoord", "Le, la, un, une: het juiste lidwoord kiezen")
+
+
+@scenario("frans-werkwoorden")
+def _(d):
+    frans(d, 3, 2)
+    d.wacht("Wie doet het")
+    d.foto("frans-werkwoorden", "Werkwoorden op -er: stap voor stap, eerst wie doet het?")
+    terug_naar_hoofdmenu(d)
+    frans(d, 3, 5)
+    d.wacht("Vervoeg")
+    d.foto("frans-tabel", "Vervoegen in een tabel")
+
+
+@scenario("frans-voornaamwoorden")
+def _(d):
+    frans(d, 4, 3)
+    d.wacht("Vrij oefenen")
+    d.foto("frans-voornaamwoorden", "Mon, ma, mes: het bezittelijk voornaamwoord kiezen")
+
+
+@scenario("frans-zin-bouwen")
+def _(d):
+    frans(d, 5, 1)
+    d.wacht("Vrij oefenen")
+    d.foto("frans-zin-bouwen", "Zinnen maken: de stukken in de juiste volgorde")
+
+
+@scenario("frans-lezen")
+def _(d):
+    frans(d, 6, 1, vorm="Enter")
+    d.wacht("vraag 1 van")
+    d.foto("frans-lezen", "Korte teksten: de Franse tekst bovenaan, de vraag in het Nederlands")
+
+
+@scenario("frans-cultuur")
+def _(d):
+    frans(d, 7, 2, vorm="Enter")  # een reeks: daar blijft het weetje staan tot Enter
+    d.wacht("vraag 1 van 10")
+    d.toets("a")
+    time.sleep(1.0)
+    d.foto("frans-cultuur", "België: na het antwoord het weetje")
+
+
+@scenario("frans-van-buiten")
+def _(d):
+    frans(d, 8, 1, vorm="Enter")  # Van buiten leren heeft alleen een reeks
+    d.wacht("Typ het woord")
+    d.foto("frans-van-buiten", "Je me présente: de tekst met gaten, één gat is aan de beurt")
