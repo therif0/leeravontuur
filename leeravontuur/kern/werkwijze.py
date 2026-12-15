@@ -3,13 +3,19 @@ invoer, wat er staat als een antwoord niet te lezen is, de tweede kans, de tips 
 
 Hier en niet in een scherm (gouden regel 1 en 2): de terminal toont ze alleen (terminal/werkwijze.py)."""
 
+import functools
+import random
 import re
+from decimal import Decimal
 
 # Frans: de hint zonder en met de snelcodes; in de ASCII-modus alleen zonder (hint_voor, #177)
 FRANS_HINT = {"frans": "Typ in het Frans en druk Enter.", "frans_zn": "Typ le, la, l' of les + het woord."}
 SNELCODES = "é = e' · è = e` · ê = e^ · à = a` · ç = c,"
 LOF = ["Goed zo!", "Super!", "Knap gedaan!", "Prima!", "Helemaal juist!", "Top!"]
 HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -5",
+         "getal_komma": "Kommagetal? Gebruik een komma: 0,25.",      # #185: alleen wat bij het onderwerp kan
+         "getal_min": "Negatief? Typ een min: -5",
+         "getal_heel": "Typ het getal en druk Enter.",
          "getal_frans": "Typ het getal in cijfers, bv. 47, en druk Enter.",  # Frans › De getallen (PDCA 4)
          "janee": "Typ ja of nee en druk Enter.",
          "lijn": "Pijl ▼ op het juiste streepje en Enter. Ligt het ertussen? Zoom in met +",
@@ -42,6 +48,7 @@ HINTS = {"getal": "Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min: -
                             "spatie."}
 ONLEESBAAR = {"janee": "Typ ja of nee.", "breuk": "Typ een breuk, bv. 3/4 (of 1 3/4).",
               "getal_frans": "Typ het getal in cijfers, bv. 47.",
+              "getal_heel": "Dat is geen getal. Typ alleen cijfers, bv. 56.",   # #185: geen komma nodig
               "vergelijk": "Typ <, > of =.",
               "vergelijk_gelijk": "Typ <, >, =, <= (voor ≤) of >= (voor ≥).",
               "duur": "Typ uren en minuten, bv. 2 u 15 min. Minuten: hoogstens 59.",
@@ -80,7 +87,45 @@ def soort_hint(v):
         return "frans_zn"
     if v.invoer == "getal" and str(getattr(v, "vaardigheid", "")).startswith("frans."):  # in cijfers: nooit komma of min
         return "getal_frans"
+    if v.invoer == "getal" and hasattr(v, "vaardigheid"):
+        komma, min_ = getal_soorten(v.vaardigheid, getattr(v, "leerjaar", "5"))
+        if not (komma and min_):
+            return "getal_komma" if komma else "getal_min" if min_ else "getal_heel"
     return v.invoer
+
+
+STEEKPROEF = 200
+
+
+@functools.lru_cache(maxsize=None)
+def getal_soorten(vaardigheid, leerjaar):
+    """(kommagetallen?, negatieve getallen?) bij de antwoorden van dit onderwerp op dit leerjaar (#185): zo staat
+    "Kommagetal? …" alleen onder een vraag waar dat kan, bv. niet bij de tafels. Per onderwerp en niet per vraag,
+    anders verklapt de hint het antwoord. Een vaste steekproef van de vragen (altijd dezelfde uitkomst); een onbekend
+    onderwerp of een fout = (True, True), de volledige hint zoals vroeger."""
+    from .catalogus import ONDERWERPEN   # hier: de catalogus laadt de onderwerpen, die deze module gebruiken
+    o = ONDERWERPEN.get(vaardigheid)
+    if o is None:
+        return True, True
+    rng, komma, min_ = random.Random(185), False, False
+    try:
+        for _ in range(STEEKPROEF):
+            v = o.maak(leerjaar, rng=rng)
+            if v.invoer != "getal":
+                continue
+            a = v.antwoord
+            if isinstance(a, (Decimal, int)):
+                komma |= Decimal(a) != Decimal(a).to_integral_value()
+                min_ |= a < 0
+            else:
+                tekst = v.verwacht
+                komma |= "," in tekst
+                min_ |= tekst.lstrip().startswith(("-", "−"))
+            if komma and min_:
+                break
+    except Exception:
+        return True, True
+    return komma, min_
 
 
 GEEN_GETAL = "Dat is geen getal. Gebruik een komma voor kommagetallen, bv. 0,25."  # ONLEESBAAR voor de rest

@@ -30,8 +30,41 @@ class TestGetallenHint(unittest.TestCase):
                 self.assertNotIn("komma", ONLEESBAAR[soort_hint(v)])
         self.assertGreater(gezien, 0, "geen enkele vraag 'Welk getal is …?' gemaakt")
 
-    def test_wiskunde_houdt_de_gewone_hint(self):
+    def test_wiskunde_tafels_zonder_kommagetal(self):
+        """#185 (PDCA 5): bij de tafels kan geen kommagetal of negatief getal: dan ook geen hint daarover."""
         v = ONDERWERPEN["wiskunde.hoofdrekenen.tafels"].maak("5", rng=random.Random(1))
+        self.assertEqual(hint_voor(v), HINTS["getal_heel"])
+        self.assertNotIn("komma", ONLEESBAAR[soort_hint(v)])
+
+
+class TestGetalHintPerOnderwerp(unittest.TestCase):
+    """#185: de hint onder een getal hangt af van het onderwerp en het leerjaar, niet van de vraag."""
+
+    def test_kommagetal_waar_het_kan(self):
+        for vid, jaar in (("wiskunde.breuken.kommagetal", "5"), ("wiskunde.hoofdrekenen.plusmin", "5"),
+                          ("wiskunde.getallen.afronden", "6")):
+            v = ONDERWERPEN[vid].maak(jaar, rng=random.Random(2))
+            if v.invoer == "getal":
+                self.assertEqual(hint_voor(v), HINTS["getal_komma"], vid)
+
+    def test_zelfde_hint_voor_elke_vraag_van_een_onderwerp(self):
+        """Niet per vraag: anders verklapt de hint of het antwoord een kommagetal is."""
+        rng = random.Random(3)
+        hints = {hint_voor(v) for v in (ONDERWERPEN["wiskunde.hoofdrekenen.plusmin"].maak("5", rng=rng)
+                                         for _ in range(60)) if v.invoer == "getal"}
+        self.assertEqual(hints, {HINTS["getal_komma"]})
+
+    def test_hangt_af_van_het_leerjaar(self):
+        o, rng = ONDERWERPEN["wiskunde.hoofdrekenen.plusmin"], random.Random(4)
+
+        def getalvraag(jaar):
+            return next(v for v in (o.maak(jaar, rng=rng) for _ in range(100)) if v.invoer == "getal")
+        self.assertEqual(hint_voor(getalvraag("3")), HINTS["getal_heel"])
+        self.assertEqual(hint_voor(getalvraag("4")), HINTS["getal_komma"])
+
+    def test_onbekend_onderwerp_houdt_de_volledige_hint(self):
+        from types import SimpleNamespace
+        v = SimpleNamespace(invoer="getal", vaardigheid="bestaat.niet", data={}, leerjaar="5")
         self.assertEqual(hint_voor(v), HINTS["getal"])
 
 
