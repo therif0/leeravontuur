@@ -207,7 +207,7 @@ class GewoneVraag:
         een voorbeeld heeft, "Zo kan het" (de stappen; naast jouw klad als er een klad-kolom is)."""
         opl = o.oplossing_of_niets(v) if o.klad_voor(v) else None
         stappen = [st.reken for st in opl.stappen] if opl and opl.stappen else []
-        waarom = ([st.waarom for st in opl.stappen if st.waarom] or o.uitleg(v)[:2]) if stappen else o.uitleg(v)
+        waarom = o.waarom_na(v, opl) if stappen else o.uitleg(v)
         t.zo, t.waarom = [], []
         if goed:
             t.kop, t.rol = kop_goed("", extra), "goed"

@@ -469,10 +469,10 @@ REGEL_UITLEG = {
         "ds": "het komt van een woord met een d (avond, stede): -ds.",
     },
     "ei": {
-        "ei": "met ei (de korte ei): een woordbeeld, onthoud het.",
-        "ij": "met ij (de lange ij): een woordbeeld, onthoud het.",
-        "au": "met au: een woordbeeld, onthoud het.",
-        "ou": "met ou: een woordbeeld, onthoud het.",
+        "ei": "met ei (de korte ei). Kijk er goed naar en schrijf het een paar keer.",
+        "ij": "met ij (de lange ij). Kijk er goed naar en schrijf het een paar keer.",
+        "au": "met au. Kijk er goed naar en schrijf het een paar keer.",
+        "ou": "met ou. Kijk er goed naar en schrijf het een paar keer.",
     },
     "dk": {
         "ig": "het klinkt als -ug, maar je schrijft -ig.",

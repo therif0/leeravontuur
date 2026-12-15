@@ -241,8 +241,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         if not opl or not opl.stappen:
             return o.uitleg(v)
         regels = [("Zo kan het:", "bold")] + [("  " + st.reken, "") for st in opl.stappen]
-        waarom = [st.waarom for st in opl.stappen if st.waarom]
-        return regels + (waarom or o.uitleg(v)[:2])
+        return regels + o.waarom_na(v, opl)
 
     @staticmethod
     def lijn_toets(lijnen, cursor, k, v):

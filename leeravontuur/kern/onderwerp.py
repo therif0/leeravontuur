@@ -35,6 +35,11 @@ def begin_van(reken):
     return " = ".join(delen[:2 if len(delen) >= 3 else 1]) + " = …"
 
 
+def _zonder_punt(tekst):
+    """Een regel om te vergelijken: één spatie tussen de woorden, zonder punt op het einde."""
+    return " ".join(tekst.split()).rstrip(".").strip()
+
+
 @dataclass
 class Vraag:
     vaardigheid: str
@@ -129,6 +134,17 @@ class Onderwerp:
         except Exception as e:  # het kind mag hier nooit iets van merken
             foutlog.schrijf(f"oplossing van {self.id}: {v.sleutel}", e)
             return None
+
+    def waarom_na(self, v, opl):
+        """Het waarom onder "Zo kan het" (de stappen van opl): de waarom-regels van de stappen, anders de eerste twee
+        regels van de uitleg, zonder een berekening die al in de stappen staat (#187: "9/12 + 8/12 = 17/12" stond er
+        twee keer)."""
+        waarom = [st.waarom for st in opl.stappen if st.waarom]
+        if waarom:
+            return waarom
+        zo = " ".join(_zonder_punt(st.reken) for st in opl.stappen)
+        return [r for r in self.uitleg(v)[:2]
+                if isinstance(r, tuple) or "=" not in r or _zonder_punt(r) not in zo]
 
     def klad_voor(self, v):
         """Klad bij deze vraag: None, "ja" of "verplicht" (een vraag kan het overschrijven met data["klad"])."""
