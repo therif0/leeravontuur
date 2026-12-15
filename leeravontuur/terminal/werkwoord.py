@@ -92,7 +92,7 @@ class WerkwoordInvoer(StappenHulp):
         return [(r, "bold") for r in textwrap.wrap(kop, breed)] + [(r, "dim") for r in textwrap.wrap(stap.sub, breed)]
 
     def hint_tekst(self):
-        typ = HINTS["frans_woord"] if self.frans and not SP.ZONDER_TEKENS else HINTS["woord"]
+        typ = HINTS["frans_woord"] if self.frans and not SP.ZONDER_TEKENS else HINTS["typ_woord"]
         return {"keuze": "↑↓ of het cijfer, Enter = kies", "woord": "←→ woord, Enter = dit is de persoonsvorm"
                 }.get(self.nu.soort, typ)
 

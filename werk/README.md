@@ -40,8 +40,10 @@ bouwen, op hun gewone plaats.
 | Bestand | Status |
 |---|---|
 | [wiskunde/](wiskunde/README.md) | **in aanbouw (8/12, "actie"): de kaart** van alle wiskunde-hiaten L3–L6 tegen de schooldemo (15/2/2027): 8 bouwstenen, 9 clusters, de vragen per cluster; met de bronbestanden die nog een open stuk hebben (de andere staan in `afgewerkt/`) |
-| [taal/](taal/README.md) | **in overleg (10/12): de kaart** van Taal L3–L6 (7 clusters, 5 bouwstenen, 12 vragen); de vader kiest, dan T1, T2 … tot 31/1 |
-| [frans/](frans/) | idee (4/12): 6 bestanden uit Op.stap; na Taal |
+| [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): heel Taal L3–L6; de kaart en de bronbestanden per domein |
+| [frans/](frans/README.md) | afgewerkt (F1–F9 en 0.99.0, 0.66.0–0.99.0): heel Frans L5–L6; daarna #180 (Frans in het Frans, na de PDCA) |
+| [autonoom.md](autonoom.md) | in aanbouw (12/12): het zelfstandige plan (Taal, Frans, PDCA) terwijl de vader weg is |
+| [pdca.md](pdca.md) | **in aanbouw (15/12): de PDCA naar 1.0.0**, module per module nagekeken en beschreven (het handleidingproject) |
 | [windows-uitgave.md](windows-uitgave.md) | afgewerkt (0.75.0, PR #174): Windows-zip met PyInstaller vanaf 0.75.0; oudere tags zijn niet geschikt voor de klok in een gebouwde `.exe` |
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
 | [avatar-aanpassen.md](avatar-aanpassen.md) | afgewerkt (Fasen A–C, 0.73.0–0.74.0, PR #171 en #172): combineerbare versieringen en zeldzame cosmetica; Fase D staat geparkeerd |

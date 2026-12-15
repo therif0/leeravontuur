@@ -2,6 +2,18 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.1 — De handleiding: de basis
+De eerste stap van de grote controle naar 1.0.0: elk deel van het programma wordt nagekeken en in de handleiding
+opnieuw beschreven, te beginnen met de basis.
+- **Handleiding:** het begin is herschreven voor de menu's van nu: het hoofdmenu met Wiskunde, Taal en Frans, de
+  toetsen per onderwerp (Enter = reeks, V = vrij, S = leerstof), het oefenscherm met zijn vakken, F1 voor een tip, F3
+  voor Rustig en de tweede kans. Met nieuwe schermafdrukken.
+- **Hoeken:** onder het antwoord staat weer welke woorden je kunt typen (scherp, recht, stomp, gestrekt of vol). Sinds
+  0.68 stond daar per vergissing alleen "Typ het woord".
+- **▶ Verder** schrijft de naam van je vorige oefening nu met de juiste hoofdletters ("waar spreekt men Frans?",
+  niet "frans").
+- "Gemiddeld 1 seconde per vraag" (niet "1 seconden").
+
 ## 0.99.0 — Frans compleet
 Taal en Frans zijn af voor het 3de tot het 6de leerjaar (Frans vanaf het 5de). Wat er sinds 0.55 bij kwam:
 - **Taal** (0.55–0.65): woordsoorten en alle tijden, spelling (meervoud, verkleinwoorden, d/t, ei/ij, au/ou,

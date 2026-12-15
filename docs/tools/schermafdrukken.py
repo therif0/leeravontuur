@@ -258,6 +258,9 @@ class Draai:
 
     def toets(self, *toetsen):
         for t in toetsen:
+            if callable(t):  # een stap met een eigen logica (scenarios.OPNIEUW)
+                t(self)
+                continue
             if isinstance(t, tuple) and t[0] == "klik":  # (klik, rij, kolom), vanaf 0
                 tmux("send-keys", "-t", SESSIE, "-l", f"\x1b[<0;{t[2] + 1};{t[1] + 1}M")
             elif isinstance(t, tuple) and t[0] == "tekst":

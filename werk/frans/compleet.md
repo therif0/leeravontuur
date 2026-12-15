@@ -16,7 +16,7 @@ Geen nieuwe functies: wat het kind merkt of wat open staat in mijlpaal 1, afwerk
    van de zoon) hadden 12 onderwerpen minder dan 12 kaartjes; Cultuur › Waar spreekt men Frans? maar 3. Een reeks
    is 10 vragen, dus kwam hetzelfde kaartje snel terug.
    - 86 nieuwe kaartjes: Cultuur 42 (Belgisch eerst: Rijsel, Duinkerke, *à tantôt*, *une praline*, *le déjeuner*,
-     nonante; wat de Fransen anders zeggen in de uitleg), en 44 op "begin Frans" in Antwoorden, Vragen, Ontkennen,
+     *le chicon*; wat de Fransen anders zeggen in de uitleg), en 44 op "begin Frans" in Antwoorden, Vragen, Ontkennen,
      Zinnen maken, Naar het Frans, Naar het Nederlands, Raad het woord, Moi/toi, Il/elle.
    - Twee onafhankelijke reviewers; al hun opmerkingen verwerkt (o.a. dubbele ids, een denkfout die niet paste,
      *huitante* weg want bijna gelijk aan *quatre-vingts*).
