@@ -172,7 +172,7 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
   ei/ij (één keer woordbeeld, de tijd op de regel van de kop).
 - [x] Handleiding: `PgUp` `PgDn` en het muiswiel voor een lange uitleg (README, de toetsen en "Fout"); de testlijst
   van de ouder volgt de menu's van nu (Frans, Gemengd, de winkel, het ouderdeel met 8 keuzes).
-- [ ] Bewijs: volledige suite, lange aapjestest; PR, samenvoegen als de CI groen is.
+- [x] Bewijs: volledige suite (1561 tests OK), lange aapjestest (17 OK), `--controleer` OK, tmux 80×24 (Breuken optellen, ei/ij). PR, samenvoegen als de CI groen is: na #197.
 
 **Deel 2: het verslag**
 
