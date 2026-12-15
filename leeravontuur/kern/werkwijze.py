@@ -78,7 +78,7 @@ def soort_hint(v):
         return "spelling_" + v.data["vorm"]
     if v.invoer == "frans" and isinstance(v.data, dict) and v.data.get("zn"):
         return "frans_zn"
-    if v.invoer == "getal" and v.vaardigheid.startswith("frans."):  # een getal in cijfers: nooit komma of min
+    if v.invoer == "getal" and str(getattr(v, "vaardigheid", "")).startswith("frans."):  # in cijfers: nooit komma of min
         return "getal_frans"
     return v.invoer
 
