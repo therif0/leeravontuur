@@ -4,7 +4,7 @@
 · **Hoort bij:** [autonoom.md](../autonoom.md), [README.md](README.md), mijlpaal 1 "Frans F2–F9 compleet"
 
 ## Hervatten
-- **Nu:** stap 1 klaar (lijsten + bewakingstest); dan stap 2 (#181), 3 (#175), 4 (#176), 5 (samenvatting, PR).
+- **Nu:** stappen 1–3 en 5 gebouwd; #176 naar de PDCA. Dan: bewijs (suite, aapjes, Gemengd, tmux), /code-review, PR.
 
 ## Wat en waarom
 Geen nieuwe functies: wat het kind merkt of wat open staat in mijlpaal 1, afwerken. Daarna de PDCA naar 1.0.0.
@@ -22,7 +22,8 @@ Geen nieuwe functies: wat het kind merkt of wat open staat in mijlpaal 1, afwerk
 2. **Jij en u (#181):** een kaartje *s'il vous plaît* = alstublieft; bij *s'il te plaît* blijft "alstublieft" juist,
    met een korte opmerking (tegen jij: alsjeblieft; tegen u: alstublieft).
 3. **Winkel (#175):** de naamkolom breder, zodat geen naam meer wordt afgekapt.
-4. **Structuurkaart (#176):** Frans, avatar en de Windows-bestanden erbij.
+4. **Structuurkaart (#176):** verschoven naar de PDCA (de kaart is een momentopname; in de PDCA wordt elke module
+   nagekeken, dan meteen ook de kaart).
 5. **Samenvatting:** VERSIE 0.99.0, CHANGELOG (Taal en Frans in gewone taal), README; mijlpaal 1 sluiten.
 
 **Na 0.99.0 (geparkeerd, met akkoord van de vader):** #179 (markeerders aanduiden), #168 (uit het geheugen
