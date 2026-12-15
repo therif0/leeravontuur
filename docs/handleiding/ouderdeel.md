@@ -69,6 +69,8 @@ Excel of LibreOffice Calc). Ze komen in de map **Documenten/Leeravontuur** (of `
 Kies een kind: de laatste 50 antwoorden, de nieuwste eerst, met de datum, ✔ of ✘, het onderwerp, de vraag, wat het
 kind typte en (bij een fout) het juiste antwoord. Scrollen met `↑` `↓`, `PgUp` `PgDn` of het scrollwiel.
 
+![De laatste antwoorden](beelden/ouder-antwoorden.svg)
+
 - `Enter` (of een klik): de **details** van dat antwoord: het niveau, de vorm (reeks, vrij …), het klad, de tijd, of
   er een tip of de spiekbrief gebruikt werd en welke denkfout het programma herkende.
 - `H`: die vraag **in de herhaalbak** leggen: morgen komt bij [Herhalen](herhalen.md) een gelijkaardige vraag terug

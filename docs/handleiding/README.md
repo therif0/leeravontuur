@@ -8,9 +8,8 @@ het programma herkent. Het kind zelf heeft ze niet nodig: elk scherm zegt ondera
 De schermafdrukken zijn echte beelden van het programma (80 × 24 tekens), met het voorbeeldkind Imrane uit het
 5de leerjaar. Bij jou kunnen de vragen anders zijn: elke vraag wordt nieuw gemaakt.
 
-> **Bezig:** deze handleiding wordt in 0.99.x vak per vak nagekeken en herschreven (de basis hieronder is af). Tot
-> een pagina nagekeken is, kunnen de menu's erin nog die van een oudere versie zijn; wat er veranderde, staat in de
-> [CHANGELOG](../../CHANGELOG.md).
+Elke pagina is in 0.99.x nagekeken tegen het programma (versie 0.99.6). Wat er daarna veranderde, staat in de
+[CHANGELOG](../../CHANGELOG.md).
 
 ## Inhoud
 

@@ -929,32 +929,40 @@ def tafel_antwoord(d):
 
 @scenario("snelrekenen")
 def _(d):
-    d.toets("3")
-    d.wacht("Wat wil je snel rekenen")
-    d.foto("snelrekenen-menu", "Snelrekenen: wat wil je snel rekenen?")
-    d.toets("1")
-    d.wacht("Hoe\\?")
-    d.foto("snelrekenen-hoe", "60 seconden of 20 sommen")
-    d.toets("2")
+    wiskunde(d, 2, 3)   # Hoofdrekenen › Tafels (gemarkeerd): onderaan [T] 60 s en [Z] 20 sommen
+    d.foto("snelrekenen-menu", "Snelrekenen bij de onderwerpen van Hoofdrekenen")
+    d.toets("z")
     d.wacht("Som 1 van 20")
     for i in range(20):
         if i == 6:
             d.foto("snelrekenen-bezig", "20 sommen: de klok loopt mee")
-        antwoord(d, tafel_antwoord(d) if i != 4 else "1")
+        antwoord(d, tafel_antwoord(d) if i != 4 else "1", tweede_kans=False)
     time.sleep(0.5)
     d.foto("snelrekenen-klaar", "Het resultaat met je record")
 
 
 @scenario("herhalen")
 def _(d):
-    d.toets("4")
-    time.sleep(0.5)
-    d.foto("herhalen-start", "Herhalen")
+    d.toets("2")
+    d.wacht("Wat wil je herhalen")
+    d.foto("herhalen-start", "Herhalen: wat wil je herhalen?")
+    d.toets("1")
+    d.wacht("van 10")
+    d.foto("herhalen-vraag", "Een herhaalvraag")
+
+
+@scenario("herhalen-gemengd")
+def _(d):
+    d.toets("2")
+    d.wacht("Wat wil je herhalen")
+    d.toets("2")
+    d.wacht("Welke thema")
+    d.foto("herhalen-gemengd", "Gemengd oefenen: de thema's kiezen")
 
 
 @scenario("avatar")
 def _(d):
-    d.toets("5")
+    d.toets("7")
     d.wacht("winkel")
     d.foto("avatar-hub", "Mijn avatar")
     d.toets("w")
@@ -974,7 +982,7 @@ def _(d):
 
 @scenario("avatar-kast")
 def _(d):
-    d.toets("5")
+    d.toets("7")
     d.wacht("winkel")
     d.toets("k")
     d.wacht("Kies wat je aantrekt")
@@ -988,15 +996,10 @@ def _(d):
 @scenario("spiekbrieven")
 def _(d):
     d.toets("6")
-    d.wacht("Welke spiekbrief")
-    d.foto("spiekbrieven", "Spiekbrieven")
-
-
-@scenario("opties")
-def _(d):
-    d.toets("7")
-    d.wacht("Kies een optie")
-    d.foto("opties", "Opties")
+    d.wacht("Welk vak")
+    d.toets("3")
+    d.wacht("Welke leerstof")
+    d.foto("spiekbrieven", "Leerstof: de spiekbrieven van Frans")
 
 
 @scenario("zeg-het-ons")
@@ -1009,11 +1012,17 @@ def _(d):
     d.foto("zeg-het-ons-bedankt", "Je opmerking is bewaard")
 
 
-def ouderdeel(d):
+def ouderdeel(d, keuze=None):
+    """Titelscherm → Wie ben jij? → Ouders → het wachtwoord ('ouder') → het ouderdeel (→ keuze)."""
     d.toets("Enter")
     d.wacht("Wie ben jij?")
     d.toets("3")
     d.wacht("Ouderwachtwoord")
+    if keuze is None:
+        return
+    d.toets(("tekst", "ouder"), "Enter")
+    d.wacht("Rapporten")
+    d.toets(str(keuze))
 
 
 @scenario("ouder-menu", kind=False)
@@ -1027,10 +1036,7 @@ def _(d):
 
 @scenario("ouder-rapport", kind=False)
 def _(d):
-    ouderdeel(d)
-    d.toets(("tekst", "ouder"), "Enter")
-    d.wacht("Rapporten")
-    d.toets("1")
+    ouderdeel(d, 1)
     d.wacht("Van welk kind")
     d.toets("1")
     d.wacht("Welke periode")
@@ -1048,24 +1054,38 @@ def _(d):
     d.foto("ouder-export", "Een rapport exporteren")
 
 
+@scenario("ouder-antwoorden", kind=False)
+def _(d):
+    ouderdeel(d, 2)
+    d.wacht("Van welk kind")
+    d.toets("1")
+    d.wacht("Laatste antwoorden")
+    d.foto("ouder-antwoorden", "De laatste antwoorden")
+
+
 @scenario("ouder-kinderen", kind=False)
 def _(d):
-    ouderdeel(d)
-    d.toets(("tekst", "ouder"), "Enter")
-    d.wacht("Rapporten")
-    d.toets("2")
+    ouderdeel(d, 3)
     d.wacht("Welk kind")
     d.toets("1")
-    time.sleep(0.4)
+    d.wacht("Instellingen van")
     d.foto("ouder-kind", "De instellingen van een kind")
+
+
+@scenario("opties", kind=False)
+def _(d):
+    ouderdeel(d, 3)
+    d.wacht("Welk kind")
+    d.toets("1")
+    d.wacht("Instellingen van")
+    d.toets("Down", "Down", "Enter")
+    d.wacht("Weergave voor")
+    d.foto("opties", "Weergave")
 
 
 @scenario("ouder-punten", kind=False)
 def _(d):
-    ouderdeel(d)
-    d.toets(("tekst", "ouder"), "Enter")
-    d.wacht("Rapporten")
-    d.toets("3")
+    ouderdeel(d, 4)
     d.wacht("Van welk kind")
     d.toets("1")
     time.sleep(0.4)
@@ -1074,16 +1094,13 @@ def _(d):
 
 @scenario("ouder-opmerkingen", kind=False)
 def _(d):
-    ouderdeel(d)
-    d.toets(("tekst", "ouder"), "Enter")
-    d.wacht("Rapporten")
-    d.toets("5")
+    ouderdeel(d, 6)
     time.sleep(0.4)
     d.foto("ouder-opmerkingen", "Opmerkingen uit 'Zeg het ons'")
 
 
 def thema_beeld(d, naam, titel):
-    oefen(d, 5, 1)
+    oefen(d, 4, 1)   # Breuken › Herkennen: de breukbalk
     d.wacht("Vrij oefenen")
     d.zoek("Arceer", OPNIEUW)
     t = int(re.search(r"Arceer (\d+)/", scherm_tekst(d)).group(1))
