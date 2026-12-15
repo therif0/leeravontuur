@@ -105,3 +105,13 @@ class TestGeenDubbeleEenheid(Basis):
                     teksten += [str(st.waarom) for st in opl.stappen] if opl and opl.stappen else []
                     for tekst in teksten:
                         self.assertIsNone(dubbel.search(tekst), f"{oid} ({jaar}): {tekst}")
+
+    def test_een_hoek_zonder_spatie(self):
+        """"Het juiste antwoord is 180 °." werd "180°" (zoals 37 °C wél een spatie houdt)."""
+        o = ONDERWERPEN["wiskunde.meetkunde.hoeken"]
+        for i in range(200):
+            v = o.maak("5", rng=random.Random(i))
+            if v.eenheid == "°":
+                self.assertRegex(v.verwacht, r"\d°$")
+                return
+        self.fail("geen hoek met een eenheid")

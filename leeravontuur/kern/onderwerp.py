@@ -70,7 +70,9 @@ class Vraag:
             tekst = fmt_breuk(self.antwoord)
         else:
             tekst = fmt(self.antwoord)
-        return tekst + (f" {self.eenheid}" if self.eenheid else "")
+        if not self.eenheid:
+            return tekst
+        return tekst + (self.eenheid if self.eenheid == "°" else f" {self.eenheid}")  # een hoek: 180°, niet 180 °
 
 
 class Onderwerp:
