@@ -122,6 +122,32 @@ class TestDeReeks(Basis):
         self.assertTrue(self.ergens(scherm, "Kies minstens één thema."))
 
 
+    def test_lange_lijst_scrolt_op_80x24(self):
+        """PDCA 5: met drie vakken is de lijst langer dan 80×24; de laatste thema's (Frans) moeten te zien en te
+        kiezen zijn, en de lijst mag niet over de voetregel schrijven."""
+        items = G.themas()[0]
+        laatste = items[-1][1]
+        o = self.met_oefeningen()
+        # k = omhoog vanaf het eerste thema = naar het laatste; spatie = uit; dan Enter met de rest aan
+        scherm, _ = self.speel([*NAAR_GEMENGD, "k", " ", ESC, ESC, ESC, ESC], opslag=o)
+        lijsten = [b for b in scherm.beelden if "Welke thema's oefen je door elkaar?" in b]
+        eerste, onderaan = lijsten[0].split("\n"), next(b for b in lijsten if laatste in b).split("\n")
+        self.assertEqual(len(eerste), 24)
+        self.assertNotIn(laatste, lijsten[0])     # niet alles past: het einde staat er eerst niet
+        self.assertIn("▼ meer ▼", lijsten[0])
+        self.assertTrue(eerste[-1].lstrip().startswith("[Spatie]"))  # de voetregel blijft heel
+        self.assertTrue(onderaan[-1].lstrip().startswith("[Spatie]"))
+        self.assertIn("▲ meer ▲", "\n".join(onderaan))
+        self.assertTrue(any(f"[ ] {laatste}" in b for b in lijsten))  # spatie op het laatste thema: uit
+
+    def test_lange_lijst_klik_op_een_thema_onderaan(self):
+        items = G.themas()[0]
+        o = self.met_oefeningen()
+        scherm, _ = self.speel([*NAAR_GEMENGD, "k", ("klik_op", ("vink", len(items) - 1)), ESC, ESC, ESC, ESC],
+                               opslag=o)
+        self.assertTrue(any(f"[ ] {items[-1][1]}" in b for b in scherm.beelden))
+
+
 class TestDeOuderKiest(Basis):
     def test_vast_geen_afvinklijst(self):
         o = self.met_oefeningen(gemengd_ouder={"stand": reeks.VAST, "themas": [METEN]})

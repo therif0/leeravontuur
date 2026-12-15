@@ -526,13 +526,20 @@ class Scherm:
     def afvink(self, kruimel, vraag, items, aan, koppen=None, ok="starten", leeg="Kies minstens één."):
         """Een afvinklijst. items = [(id, label, uitleg)], aan = de ids die aan staan, koppen = {index: "WISKUNDE"}.
         Spatie, x of een klik = aan/uit, A = alles aan (of alles uit als alles al aan stond), Enter = ok.
-        Geeft de aangevinkte ids (in de volgorde van items), of None bij Esc. Leeg kan niet (dan de melding leeg)."""
+        Geeft de aangevinkte ids (in de volgorde van items), of None bij Esc. Leeg kan niet (dan de melding leeg).
+        Een lange lijst (Gemengd oefenen met drie vakken) scrolt mee met de gekozen regel, met ▲/▼ als er meer is."""
         koppen = koppen or {}
         aan = {i for i, _, _ in items if i in set(aan)}
-        sel, melding = 0, ""
+        sel, melding, top = 0, "", 0
         breed = max(len(label) for _, label, _ in items)
         knoppen = [("Spatie", "aan/uit", ord(" ")), ("A", "alles", ord("a")), ("Enter", ok, ENTER_TOETS),
                    ("Esc", "terug", ESC)]
+        rijen = []  # elke regel van de lijst: ("kop", tekst), ("leeg", None) of ("item", index)
+        for i in range(len(items)):
+            if i in koppen:
+                rijen += ([("leeg", None)] if i else []) + [("kop", koppen[i])]
+            rijen.append(("item", i))
+        rij_van = {i: r for r, (soort, i) in enumerate(rijen) if soort == "item"}
         while True:
             if self.te_klein():
                 continue
@@ -540,21 +547,30 @@ class Scherm:
             self.nieuw(kruimel, knoppen)
             h, w = self.win.getmaxyx()
             self.put(3, 4, vraag, "bold")
-            y = 5
-            for i, (id_, label, uitleg) in enumerate(items):
-                if i in koppen:
-                    y += 1 if i else 0
-                    self.put(y, 4, koppen[i], "accent")
-                    y += 1
-                vak = "[x]" if id_ in aan else "[ ]"
-                tekst = f" {vak} {label.ljust(breed)} "
-                self.put(y, 6, tekst, "cursor" if i == sel else "")
-                if uitleg:
-                    self.put(y, 8 + len(tekst), uitleg[:max(0, w - 10 - len(tekst))], "dim")
-                self.zones.voeg(y, 4, 1, w - 6, ("vink", i))
-                y += 1
+            zicht = max(1, h - 7)  # regels 5 … h-3; h-2 is voor de melding en ▼
+            r = rij_van[sel]
+            if r < top:
+                top = r - 1 if r and rijen[r - 1][0] == "kop" else r  # naar boven: het kopje mee in beeld
+            elif r >= top + zicht:
+                top = r - zicht + 1
+            top = max(0, min(top, len(rijen) - zicht))
+            for y, (soort, waarde) in enumerate(rijen[top:top + zicht], start=5):
+                if soort == "kop":
+                    self.put(y, 4, waarde, "accent")
+                elif soort == "item":
+                    id_, label, uitleg = items[waarde]
+                    vak = "[x]" if id_ in aan else "[ ]"
+                    tekst = f" {vak} {label.ljust(breed)} "
+                    self.put(y, 6, tekst, "cursor" if waarde == sel else "")
+                    if uitleg:
+                        self.put(y, 8 + len(tekst), uitleg[:max(0, w - 10 - len(tekst))], "dim")
+                    self.zones.voeg(y, 4, 1, w - 6, ("vink", waarde))
+            if top > 0:
+                self.put(4, w - 12, "▲ meer ▲", "accent")
+            if top + zicht < len(rijen):
+                self.put(h - 2, w - 12, "▼ meer ▼", "accent")
             if melding:
-                self.put(min(y + 1, h - 3), 4, melding, "fout")
+                self.put(h - 2, 4, melding, "fout")
             k = self.toets()
             melding = ""
             if isinstance(k, tuple):
