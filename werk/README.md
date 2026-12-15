@@ -44,6 +44,7 @@ bouwen, op hun gewone plaats.
 | [frans/](frans/README.md) | afgewerkt (F1–F9 en 0.99.0, 0.66.0–0.99.0): heel Frans L5–L6; daarna #180 (Frans in het Frans, na de PDCA) |
 | [autonoom.md](autonoom.md) | in aanbouw (12/12): het zelfstandige plan (Taal, Frans, PDCA) terwijl de vader weg is |
 | [pdca.md](pdca.md) | **in aanbouw (15/12): de PDCA naar 1.0.0**, module per module nagekeken en beschreven (het handleidingproject) |
+| [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de vader |
 | [windows-uitgave.md](windows-uitgave.md) | afgewerkt (0.75.0, PR #174): Windows-zip met PyInstaller vanaf 0.75.0; oudere tags zijn niet geschikt voor de klok in een gebouwde `.exe` |
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
 | [avatar-aanpassen.md](avatar-aanpassen.md) | afgewerkt (Fasen A–C, 0.73.0–0.74.0, PR #171 en #172): combineerbare versieringen en zeldzame cosmetica; Fase D staat geparkeerd |
