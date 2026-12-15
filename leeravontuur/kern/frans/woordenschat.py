@@ -304,6 +304,17 @@ class Woorden(Onderwerp):
         ander = self.ander_woord(w, getal, False)
         return ("fr_verwisseld", ander) if ander else None
 
+    def bij_juist(self, v, getal):
+        """Een juist antwoord met een opmerking ("juist_noot" in de lijst, #181): bv. alstublieft bij s'il te plaît is
+        juist (zo zeg je het in Vlaanderen), maar tegen jij is het alsjeblieft."""
+        w = self.w(v)
+        if w is None or not getal or v.invoer == "meerkeuze":
+            return []
+        for antwoord, noot in w.get("juist_noot", {}).items():
+            if (A.gelijk(getal, antwoord, False) if v.invoer == "frans" else nl_kaal(getal) == nl_kaal(antwoord)):
+                return [noot]
+        return []
+
     # ---- uitleg en hulp ------------------------------------------------------------------------------------------
     def uitleg(self, v):
         w = self.w(v)

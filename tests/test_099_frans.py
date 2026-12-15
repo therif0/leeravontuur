@@ -5,12 +5,20 @@ Frans begint op het niveau "begin Frans" (leerjaar 4). Daar hadden 12 onderwerpe
 Deze tests bewaken dat elk Frans onderwerp met kaartjes op elk niveau genoeg kaartjes heeft.
 """
 
+import copy
 import random
 import unittest
+from unittest import mock
 
 from leeravontuur.kern import catalogus as C, leerlijnen as L
+from leeravontuur.kern.frans.woordenschat import woord
 from leeravontuur.kern.kaartjes import Kaartjes
 from leeravontuur.kern.taal import spelling as SP
+
+try:
+    from .test_schermen import ESC, OK, Basis, naar
+except ImportError:
+    from test_schermen import ESC, OK, Basis, naar
 
 MIN_KAARTJES = 12   # een reeks is 10 vragen: met 12 kaartjes komt er geen enkele twee keer
 
@@ -80,6 +88,61 @@ class TestCultuurBelgisch(unittest.TestCase):
         k = self.kaartjes()["dejeuner"]
         self.assertEqual(k["juist"], "het ontbijt")
         self.assertEqual(k["fout"]["het middagmaal"], "cu_frankrijk")
+
+
+class TestJijEnU(Basis):
+    """#181: s'il te plaît (jij) en s'il vous plaît (u). Alstublieft bij s'il te plaît blijft juist (Vlaams), met een
+    korte opmerking; omgekeerd net zo."""
+
+    def setUp(self):
+        super().setUp()
+        self.O = C.ONDERWERPEN["frans.woordenschat.familie"]
+
+    def vraag(self, wid, vorm):
+        return self.O.vraag(woord(wid), vorm, random.Random(0))
+
+    def antwoord(self, v, tekst):
+        a = self.O.lees_vraag(v, tekst)
+        return self.O.nakijken(v, a), self.O.bij_juist(v, a)
+
+    def test_s_il_vous_plait_bestaat(self):
+        w = woord("s_il_vous_plait")
+        self.assertEqual(w["nl"][0], "alstublieft")
+        self.assertEqual(w["leerjaar"], 4)
+
+    def test_naar_het_nederlands(self):
+        te, vous = self.vraag("s_il_te_plait", "lees_typ"), self.vraag("s_il_vous_plait", "lees_typ")
+        self.assertEqual(self.antwoord(te, "alsjeblieft"), (True, []))
+        juist, noot = self.antwoord(te, "alstublieft")
+        self.assertTrue(juist)
+        self.assertIn("tegen jij zeg je alsjeblieft", noot[0])
+        self.assertEqual(self.antwoord(vous, "alstublieft"), (True, []))
+        juist, noot = self.antwoord(vous, "alsjeblieft")
+        self.assertTrue(juist)
+        self.assertIn("tegen u zeg je alstublieft", noot[0])
+
+    def test_naar_het_frans(self):
+        te = self.vraag("s_il_te_plait", "schrijf_typ")
+        self.assertEqual(self.antwoord(te, "s'il te plaît"), (True, []))
+        juist, noot = self.antwoord(te, "s'il vous plaît")
+        self.assertTrue(juist)
+        self.assertIn("tegen u", noot[0])
+
+    def test_meerkeuze_zonder_opmerking(self):
+        v = self.vraag("s_il_te_plait", "lees_kies")
+        self.assertEqual(self.O.bij_juist(v, v.antwoord), [])
+
+    def test_noten_passen_op_twee_regels(self):
+        for wid in ("s_il_te_plait", "s_il_vous_plait"):
+            for noot in [woord(wid)["noot"], *woord(wid)["juist_noot"].values()]:
+                self.assertLessEqual(len(noot), 108, noot)
+
+    def test_op_het_scherm(self):
+        v = self.vraag("s_il_te_plait", "lees_typ")
+        with mock.patch.object(type(self.O), "maak_met", side_effect=lambda p, rng, data=None: copy.deepcopy(v)):
+            scherm, _ = self.speel([*naar(self.O.id, "Enter", niveau=OK), *"alstublieft", OK, ESC, ESC, ESC])
+        self.assertTrue(self.ergens(scherm, "✔ "))
+        self.assertTrue(self.ergens(scherm, "tegen jij zeg je alsjeblieft"))
 
 
 if __name__ == "__main__":
