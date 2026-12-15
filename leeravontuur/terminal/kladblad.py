@@ -13,6 +13,7 @@ from .scherm import BACKSPACE, ENTER
 KLAD_TEKENS = set("0123456789,.+-−*xX×:/()=%€? ") | set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ²³")
 LEEG = "typ hier je rekenregels: 3 x 4 = 12"
 LEEG_ENTER = "leeg"  # Enter op een lege regel: het scherm gaat verder (bv. naar het antwoord)
+LANGSTE_REGEL = 48  # zoveel tekens mag een regel altijd hebben, ook in een smal klad (dan schuift ze: "…" + het einde)
 
 
 def kort(tekst, breed):
@@ -84,7 +85,7 @@ class Kladblad:
                 self.melding, self.melding_rol = (f"! {regel.melding or 'Schrijf een bewerking met = en de uitkomst.'}",
                                                   "accent")
             return None
-        if ch and ch in KLAD_TEKENS and len(self.buf) < breed - 6:
+        if ch and ch in KLAD_TEKENS and len(self.buf) < max(breed - 6, LANGSTE_REGEL):  # smal: 16.25 u - 1 u 25 min …
             self.buf += ch
         return None
 

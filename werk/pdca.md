@@ -84,7 +84,12 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
   - vraagstukken: "dus 800 000 cm = 8 km km", "0,5 kg kg", "12 m² m²" (de eenheid twee keer);
   - "Het juiste antwoord is 180 °" → "180°";
   - "In een zak zitten 1 groene knikker" → "zit";
-  - de tip bij Kan dat kloppen? noemde "4 × € 2,95" ook als dat niet in de vraag stond.
+  - de tip bij Kan dat kloppen? noemde "4 × € 2,95" ook als dat niet in de vraag stond;
+  - het klad van een vraagstuk op 80×24 hield na 27 tekens op met typen ("16.25 u - 1 u 25 min = 15." → "Dit kan ik
+    niet lezen"); nu mag een regel altijd 48 tekens hebben en schuift ze;
+  - de leerstof van Formules: "kubus opp = 6 × z × z" brak af op 80×24 (de laatste z op een eigen regel);
+  - het werktuig voor schermafdrukken: start met `--ascii`, kiest echt Moeilijk of Heel moeilijk, en leest het
+    verhaal van een vraagstuk zonder het Maatje ernaast.
 - [x] Issue: #189 (een lange uitleg onder een hoog model blijft op 80×24 soms 1 à 3 rijen te kort).
 - [x] Handleiding: Tijd, geld en snelheid, Meetkunde en Vraagstukken in de volgorde van de menu's (Waar, F1, de
   toetsen, Leerstof); nieuwe pagina Data, kans en logica; Oppervlakte en omtrek, Formules en Meten in het echt bij

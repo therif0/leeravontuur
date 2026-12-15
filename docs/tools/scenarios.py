@@ -749,8 +749,10 @@ def _(d):
 def verhaal(d):
     """De tekst in het kader 'Het verhaal' als één regel."""
     regels = scherm_tekst(d).split("\n")
-    binnen = [r.strip()[1:].split("│")[0] for r in regels if r.strip().startswith("│")]  # zonder het Maatje ernaast
-    return " ".join(r.strip() for r in binnen if r.strip())
+    binnen = [r.strip()[1:].split("│")[0].strip() for r in regels if r.strip().startswith("│")]  # zonder het Maatje
+    if any(r.startswith("Gegeven:") for r in binnen):  # alleen het verhaal, niet de stappen eronder
+        binnen = binnen[:next(i for i, r in enumerate(binnen) if r.startswith("Gegeven:"))]
+    return " ".join(r for r in binnen if r)
 
 
 def getal(t):

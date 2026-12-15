@@ -124,3 +124,33 @@ class TestGeenDubbeleEenheid(Basis):
                 tekst = o.maak(jaar, rng=random.Random(i)).tekst
                 self.assertNotRegex(tekst, r"zitten 1 \w+ knikker\.")
                 self.assertNotRegex(tekst, r"zit \d+ .*knikkers")
+
+
+class TestLeerstofFormules(Basis):
+    def test_elke_formule_op_een_regel(self):
+        """Op 80×24 brak "balk … kubus opp = 6 × z × z" af: de laatste z stond alleen op een nieuwe regel."""
+        from test_schermen import naar_spiekbrief
+        for nr in range(1, 6):
+            scherm, _ = self.speel([*naar_spiekbrief("Meten", nr), ESC, ESC, ESC, ESC])
+            beeld = next((b for b in scherm.beelden if "FORMULES" in b), None)
+            if beeld:
+                break
+        else:
+            self.fail("geen leerstof met formules bij Meten")
+        regels = beeld.split("\n")
+        for formule in ("opp = 2 × (l × b + l × h + b × h)", "opp = 6 × z × z", "volume = π × r × r × h"):
+            self.assertTrue(any(formule in r for r in regels), formule)  # op één regel, niet afgebroken
+
+
+class TestLangeRegelInEenSmalKlad(Basis):
+    def test_een_tijdregel_past(self):
+        """Op 80×24 is het klad van een vraagstuk smal: na 27 tekens kwam er niets meer bij, dus
+        "16.25 u - 1 u 25 min = 15.00 u" werd "… = 15." en dan "Dit kan ik niet lezen"."""
+        from leeravontuur.terminal.kladblad import Kladblad
+        from leeravontuur.terminal.scherm import ENTER
+        kb, regel = Kladblad(), "16.25 u - 1 u 25 min = 15.00 u"
+        for ch in regel:
+            kb.toets(ord(ch), ch, 33)
+        kb.toets(ENTER[0], None, 33)
+        self.assertEqual(kb.teksten, [regel])
+        self.assertTrue(kb.gelezen[0].juist, kb.melding)
