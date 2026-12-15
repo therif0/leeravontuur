@@ -2,6 +2,21 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.3 — De handleiding: Wiskunde (2)
+De derde stap van de grote controle: tijd, geld en snelheid, meetkunde, data en vraagstukken zijn nagekeken en
+opnieuw beschreven, met nieuwe schermafdrukken.
+- **Op een klein venster** is een tip (F1) nu altijd helemaal te lezen, ook onder de klok, het Venndiagram, een
+  grafiek of de schatkaart. Na een fout antwoord bij "Zet de klok" stond er onder de klok een vak met alleen "…": nu
+  staat de uitleg naast de klok.
+- **Het klad op een klein venster:** een lange regel zoals "16.25 u - 1 u 25 min = 15.00 u" past nu; het klad hield
+  na 27 tekens op met typen, en dan kon de regel niet nagekeken worden.
+- **Vraagstukken:** de stappen zeiden soms een eenheid twee keer ("8 km km", "0,5 kg kg"). De tip bij *Kan dat
+  kloppen?* noemt geen getallen meer die niet in de vraag staan.
+- **Kleine taalfoutjes:** "180°" (niet "180 °"), "In een zak zit 1 knikker". In de leerstof van Formules staat elke
+  formule op één regel (de kubus brak af op een klein venster).
+- **Handleiding:** de pagina's volgen de menu's van nu, met een nieuwe pagina voor Data, kans en logica. Oppervlakte
+  en omtrek, Formules en Meten in het echt staan nu bij Meten.
+
 ## 0.99.2 — De handleiding: Wiskunde (1)
 De tweede stap van de grote controle: getallen, hoofdrekenen, cijferen, breuken, procenten en meten (omzetten) zijn
 nagekeken en opnieuw beschreven, met nieuwe schermafdrukken.

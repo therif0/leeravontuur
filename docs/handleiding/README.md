@@ -28,7 +28,8 @@ De schermafdrukken zijn echte beelden van het programma (80 × 24 tekens), met h
 
 **Deel 1: Wiskunde** (Getallen, Hoofdrekenen, Cijferen, Breuken, Procenten, Meten, Tijd, geld en snelheid,
 Meetkunde, Data, kans en logica, Vraagstukken)
-1. [Eenheden](wiskunde/eenheden.md): lengte, massa, inhoud, oppervlakte en volume omzetten, met de eenhedentabel
+1. [Meten](wiskunde/eenheden.md): lengte, massa, inhoud, oppervlakte en volume omzetten met de eenhedentabel, meten
+   in het echt, oppervlakte en omtrek, formules
 2. [Hoofdrekenen](wiskunde/hoofdrekenen.md): plus en min, verdubbelen en halveren, tafels, × en : met 10/100/1000,
    slim × en : met splitsen
 3. [Getallen](wiskunde/getallen.md): plaatswaarde, afronden, deelbaarheid, de getallenlijn
@@ -36,9 +37,10 @@ Meetkunde, Data, kans en logica, Vraagstukken)
 5. [Breuken](wiskunde/breuken.md): de breukbalk, vereenvoudigen, vergelijken, optellen, breuk van een getal
 6. [Procenten](wiskunde/procenten.md): het honderdveld, procent van een getal, korting en btw
 7. [Tijd, geld en snelheid](wiskunde/tijd-geld-snelheid.md): de klok, uren en minuten, wisselgeld, km/u
-8. [Meetkunde](wiskunde/meetkunde.md): oppervlakte en omtrek, formules, hoeken, de schatkaart, schaal
-9. [Vraagstukken](wiskunde/vraagstukken.md): verhaaltjes in 4 stappen (lezen, plannen, rekenen in het klad,
-   controleren), met tips en een tweede kans
+8. [Meetkunde](wiskunde/meetkunde.md): de schatkaart, hoeken, schaal, spiegelen, figuren
+9. [Data, kans en logica](wiskunde/data.md): tabellen en grafieken, kans, sorteren en het Venndiagram
+10. [Vraagstukken](wiskunde/vraagstukken.md): verhaaltjes in 4 stappen (lezen, plannen, rekenen in het klad,
+   controleren), met tips en een tweede kans; de speurneus, schatten en verhoudingen
 
 **Deel 2: Taal** (Zinsontleding, Werkwoordspelling, Woordsoorten, Spelling, Woordenschat, Begrijpend lezen): volgt.
 

@@ -247,7 +247,7 @@ class Draai:
         opdracht = f"cd {WORTEL} && {omgeving} {sys.executable} leeravontuur.py {' '.join(argumenten)}"
         tmux("new-session", "-d", "-s", SESSIE, "-x", str(BREED), "-y", str(HOOG), opdracht)
         self.wacht("Leeravontuur")
-        if "› Venster" in scherm():  # onder 120×40 eerst het scherm Venster (0.44.0)
+        if re.search(r"[›>] Venster", scherm()):  # onder 120×40 eerst het scherm Venster (0.44.0; --ascii: >)
             self.toets("Enter")
             self.wacht("Druk op een toets")
         if kind:  # startscherm → Imrane

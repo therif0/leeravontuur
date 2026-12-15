@@ -52,7 +52,7 @@ def antwoord(d, tekst, tweede_kans=True):
             d.toets(("tekst", tekst), "Enter")
 
 
-def _opnieuw(d):
+def _opnieuw(d, niveau=2):
     """Stoppen (bevestigen als de vraag nog open is) en opnieuw vrij oefenen op Normaal: een nieuwe vraag."""
     d.toets("Escape")
     if "Wil je stoppen" in scherm_tekst(d):
@@ -60,7 +60,7 @@ def _opnieuw(d):
     d.wacht("wat wil je oefenen")
     d.toets("v")
     d.wacht("Hoe moeilijk")
-    d.toets("2")
+    d.toets(str(niveau))
     time.sleep(0.3)
 
 
@@ -376,7 +376,7 @@ def _(d):
 def _(d):
     oefen(d, 1, 2, niveau=3)
     d.wacht("Vrij oefenen")
-    d.zoek("Welk getal staat bij de pijl|°C", OPNIEUW[:2] + ["3"])
+    d.zoek("Welk getal staat bij de pijl|°C", [lambda d: _opnieuw(d, niveau=3)])
     antwoord(d, "1")
     d.foto("getallen-lijn-aflezen", "Aflezen op de getallenlijn of de thermometer")
 
@@ -555,9 +555,9 @@ def _(d):
 
 @scenario("tijd-gemengd")
 def _(d):
-    oefen(d, 7, 1)
+    oefen(d, 7, 2)
     d.wacht("Vrij oefenen")
-    d.zoek(r"min = \? u \? min", OPNIEUW)
+    d.zoek(r"\b1[0-5]\d min = \? u \? min", OPNIEUW, keer=250)  # 100 … 159 min: met 100 rekenen geeft een denkfout
     d.foto("tijd-gemengd", "Minuten omzetten in uren en minuten")
     minuten = int(re.search(r"(\d+) min = \? u", scherm_tekst(d)).group(1))
     u, m = divmod(minuten, 100)  # de klassieke fout: rekenen met 100
@@ -567,7 +567,7 @@ def _(d):
 
 @scenario("tijd-eindtijd")
 def _(d):
-    oefen(d, 7, 1)
+    oefen(d, 7, 2)
     d.wacht("Vrij oefenen")
     d.zoek("Je vertrekt om", OPNIEUW)
     d.foto("tijd-eindtijd", "Hoe laat kom je aan?")
@@ -577,7 +577,7 @@ def _(d):
 
 @scenario("klok-lezen")
 def _(d):
-    oefen(d, 7, 4)
+    oefen(d, 7, 1)
     d.wacht("Vrij oefenen")
     d.zoek("Hoe laat is het op de klok", OPNIEUW)
     d.foto("klok-lezen", "De wijzerklok lezen")
@@ -585,7 +585,7 @@ def _(d):
 
 @scenario("klok-zetten")
 def _(d):
-    oefen(d, 7, 4)
+    oefen(d, 7, 1)
     d.wacht("Vrij oefenen")
     d.zoek("Zet de klok op", OPNIEUW)
     d.toets("+", "Up", "Up", "Right")
@@ -596,7 +596,7 @@ def _(d):
 def _(d):
     from leeravontuur.kern.wiskunde.klok import lees_woorden
     from leeravontuur.kern.wiskunde.grootheden import klok_tekst
-    oefen(d, 7, 4)
+    oefen(d, 7, 1)
     d.wacht("Vrij oefenen")
     d.zoek(r"Hoe schrijf je '[a-z ]*half [a-z]+' in cijfers", OPNIEUW, keer=80)
     woorden = re.search(r"Hoe schrijf je '([a-z ]+)' in cijfers", scherm_tekst(d)).group(1)
@@ -623,7 +623,7 @@ def _(d):
 
 @scenario("klok-ascii", argumenten=["--ascii"])
 def _(d):
-    oefen(d, 7, 4)
+    oefen(d, 7, 1)
     d.wacht("Vrij oefenen")
     d.zoek("Hoe laat is het op de klok", OPNIEUW)
     d.foto("klok-ascii", "De wijzerklok in ASCII: # is de uurwijzer, * de minutenwijzer")
@@ -631,7 +631,7 @@ def _(d):
 
 @scenario("tijd-geld")
 def _(d):
-    oefen(d, 7, 2)
+    oefen(d, 7, 3)
     d.wacht("Vrij oefenen")
     d.zoek("terug", OPNIEUW)
     d.foto("tijd-geld", "Wisselgeld")
@@ -641,7 +641,7 @@ def _(d):
 
 @scenario("tijd-snelheid")
 def _(d):
-    oefen(d, 7, 3, niveau=3)
+    oefen(d, 7, 4, niveau=3)
     d.wacht("Vrij oefenen")
     antwoord(d, "1")
     d.foto("tijd-snelheid", "Snelheid")
@@ -651,7 +651,7 @@ def _(d):
 
 @scenario("meetkunde-rooster")
 def _(d):
-    oefen(d, 8, 1)
+    oefen(d, 6, 8)
     d.wacht("Vrij oefenen")
     d.zoek("omtrek", OPNIEUW)
     d.foto("meetkunde-omtrek", "De omtrek op het cm²-rooster")
@@ -661,7 +661,7 @@ def _(d):
 
 @scenario("meetkunde-driehoek")
 def _(d):
-    oefen(d, 8, 1)
+    oefen(d, 6, 8)
     d.wacht("Vrij oefenen")
     d.zoek("half vakje", OPNIEUW)
     d.foto("meetkunde-driehoek", "Een driehoek met halve vakjes")
@@ -669,16 +669,16 @@ def _(d):
 
 @scenario("meetkunde-formules")
 def _(d):
-    oefen(d, 8, 2, niveau=3)
+    oefen(d, 6, 9, niveau=3)
     d.wacht("Vrij oefenen")
-    d.zoek("cirkel", OPNIEUW[:2] + ["3"])
+    d.zoek("cirkel", [lambda d: _opnieuw(d, niveau=3)])
     antwoord(d, "1")
     d.foto("meetkunde-formules", "Formules: de cirkel")
 
 
 @scenario("meetkunde-hoek")
 def _(d):
-    oefen(d, 8, 3)
+    oefen(d, 8, 2)
     d.wacht("Vrij oefenen")
     d.zoek("Wat voor hoek is dit", OPNIEUW)
     d.foto("meetkunde-hoek", "Wat voor hoek is dit?")
@@ -688,7 +688,7 @@ def _(d):
 
 @scenario("meetkunde-schatkaart")
 def _(d):
-    oefen(d, 8, 4)
+    oefen(d, 8, 1)
     d.wacht("Vrij oefenen")
     d.zoek("Waar ligt de schat", OPNIEUW)
     d.foto("meetkunde-schatkaart", "Waar ligt de schat?")
@@ -696,7 +696,7 @@ def _(d):
 
 @scenario("meetkunde-kruisje")
 def _(d):
-    oefen(d, 8, 4)
+    oefen(d, 8, 1)
     d.wacht("Vrij oefenen")
     d.zoek("Zet een kruisje", OPNIEUW)
     d.toets("Left", "Left", "Up")
@@ -705,27 +705,43 @@ def _(d):
 
 @scenario("meetkunde-assen")
 def _(d):
-    oefen(d, 8, 4, niveau=4)
+    oefen(d, 8, 1, niveau=4)
     d.wacht("Vrij oefenen")
-    d.zoek(r"het punt \(", OPNIEUW[:2] + ["4"])
+    d.zoek(r"het punt \(", [lambda d: _opnieuw(d, niveau=4)])
     d.toets("Right", "Down", "Down")
     d.foto("meetkunde-assen", "Het assenstelsel (1ste middelbaar)")
 
 
 @scenario("meetkunde-schaal")
 def _(d):
-    oefen(d, 8, 5, niveau=3)
+    oefen(d, 8, 3, niveau=3)
     d.wacht("Vrij oefenen")
     antwoord(d, "1")
     d.foto("meetkunde-schaal", "Schaal")
 
 
+@scenario("meetkunde-spiegelen")
+def _(d):
+    oefen(d, 8, 4)
+    d.wacht("Vrij oefenen")
+    d.foto("meetkunde-spiegelen", "Spiegelen: kleur de vakjes aan de andere kant van de spiegelas")
+
+
+@scenario("meetkunde-figuren")
+def _(d):
+    oefen(d, 8, 5)
+    d.wacht("Vrij oefenen")
+    d.foto("meetkunde-figuren", "Figuren: vlakke figuren en ruimtefiguren herkennen")
+    antwoord(d, "1")
+    d.foto("meetkunde-figuren-uitleg", "Figuren: nagekeken")
+
+
 @scenario("meetkunde-spiekbrief")
 def _(d):
-    wiskunde(d, 8, 1)
-    d.toets("3")
-    d.wacht("FORMULES|OPPERVLAKTE")
-    d.foto("meetkunde-spiekbrief", "De spiekbrief van Meetkunde")
+    wiskunde(d, 6, 9)
+    d.toets("s")
+    d.wacht("Leerstof")
+    d.foto("meetkunde-spiekbrief", "De leerstof van Formules (S in het menu)")
 
 
 # ---- vraagstukken -----------------------------------------------------------------------------------------
@@ -733,8 +749,10 @@ def _(d):
 def verhaal(d):
     """De tekst in het kader 'Het verhaal' als één regel."""
     regels = scherm_tekst(d).split("\n")
-    binnen = [r for r in regels if r.strip().startswith("│")]
-    return " ".join(r.strip().strip("│").strip() for r in binnen)
+    binnen = [r.strip()[1:].split("│")[0].strip() for r in regels if r.strip().startswith("│")]  # zonder het Maatje
+    if any(r.startswith("Gegeven:") for r in binnen):  # alleen het verhaal, niet de stappen eronder
+        binnen = binnen[:next(i for i, r in enumerate(binnen) if r.startswith("Gegeven:"))]
+    return " ".join(r for r in binnen if r)
 
 
 def getal(t):
@@ -747,7 +765,7 @@ def bedrag(x):
 
 def wisselgeld_vraag(d):
     """Vrij oefenen op Normaal tot er een wisselgeld-vraagstuk zonder overbodig gegeven staat: (a, p, b)."""
-    oefen(d, 9, 1)
+    oefen(d, 0, 1)
     for _ in range(300):
         time.sleep(0.15)
         t = verhaal(d)
@@ -774,8 +792,8 @@ def _(d):
     d.toets(("tekst", f"{a} x {bedrag(p)} = {bedrag(k)}"), "Enter")
     d.toets(("tekst", f"{b} - {bedrag(k)} = {bedrag((b - k) * 10)}"), "Enter")
     d.foto("vraagstukken-klad", "Stap 2 en 3: het plan en het klad (elke regel wordt nagekeken)")
-    d.toets("?", "?", "?")
-    d.foto("vraagstukken-tips", "Drie keer ? : de sleutelwoorden licht op en de tip zegt welke bewerkingen")
+    d.toets("F1", "F1", "F1")
+    d.foto("vraagstukken-tips", "Drie keer F1: de sleutelwoorden licht op en de tip zegt welke bewerkingen")
     for _ in range(1 + len(f"{b} - {bedrag(k)} = {bedrag((b - k) * 10)}")):  # de foute regel terughalen en wissen
         d.toets("BSpace")
     d.toets(("tekst", f"{b} - {bedrag(k)} = {bedrag(b - k)}"), "Enter", "Enter")
@@ -793,7 +811,7 @@ def _(d):
 
 @scenario("vraagstukken-tegels")
 def _(d):
-    oefen(d, 9, 1)
+    oefen(d, 0, 1)
     for _ in range(300):
         time.sleep(0.15)
         t = verhaal(d)
@@ -812,7 +830,7 @@ def _(d):
 @scenario("vraagstukken-tijd")
 def _(d):
     from leeravontuur.kern.wiskunde.grootheden import duur_tekst, klok_tekst, lees_duur, lees_klok
-    oefen(d, 9, 1)
+    oefen(d, 0, 1)
     for _ in range(300):
         time.sleep(0.15)
         t = verhaal(d)
@@ -837,7 +855,7 @@ def _(d):
 
 @scenario("vraagstukken-speurneus")
 def _(d):
-    oefen(d, 9, 2)
+    oefen(d, 0, 2)
     for _ in range(80):
         time.sleep(0.15)
         if re.search(r"\d\. .* = ", scherm_tekst(d)) and "Alles is juist" in scherm_tekst(d):
@@ -849,7 +867,7 @@ def _(d):
 
 @scenario("vraagstukken-kan")
 def _(d):
-    oefen(d, 9, 3)
+    oefen(d, 0, 3)
     for _ in range(80):
         time.sleep(0.15)
         if "Kan dat kloppen" in scherm_tekst(d):
@@ -858,12 +876,47 @@ def _(d):
     d.foto("vraagstukken-kan", "Kan dat kloppen? Je hoeft het niet uit te rekenen")
 
 
+@scenario("vraagstukken-verhoudingen")
+def _(d):
+    oefen(d, 0, 4)
+    d.wacht("Vrij oefenen")
+    d.foto("vraagstukken-verhoudingen", "Verhoudingen: een verhoudingstabel")
+    antwoord(d, "1")
+    d.foto("vraagstukken-verhoudingen-uitleg", "Verhoudingen: nagekeken")
+
+
 @scenario("vraagstukken-spiekbrief")
 def _(d):
-    wiskunde(d, 9, 1)
-    d.toets("3")
-    d.wacht("4 STAPPEN")
-    d.foto("vraagstukken-spiekbrief", "De spiekbrief van Vraagstukken")
+    wiskunde(d, 0, 1)
+    d.toets("s")
+    d.wacht("Leerstof")
+    d.foto("vraagstukken-spiekbrief", "De leerstof van Vraagstukken oplossen (S in het menu)")
+
+
+# ---- data, kans en logica ------------------------------------------------------------------------------
+
+@scenario("data-grafieken")
+def _(d):
+    oefen(d, 9, 1)
+    d.wacht("Vrij oefenen")
+    d.foto("data-grafieken", "Tabellen en grafieken: aflezen")
+    antwoord(d, "1")
+    d.foto("data-grafieken-uitleg", "Tabellen en grafieken: nagekeken")
+
+
+@scenario("data-kans")
+def _(d):
+    oefen(d, 9, 2)
+    d.wacht("Vrij oefenen")
+    d.foto("data-kans", "Kans: zeker, mogelijk of onmogelijk, en hoe groot")
+
+
+@scenario("data-logica")
+def _(d):
+    oefen(d, 9, 3)
+    d.wacht("Vrij oefenen")
+    d.zoek("Venn", OPNIEUW, keer=60)
+    d.foto("data-logica", "Sorteren en logica: het Venndiagram")
 
 
 # ---- deel 2: de rest van het programma -------------------------------------------------------------------

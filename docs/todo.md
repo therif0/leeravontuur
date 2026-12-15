@@ -9,7 +9,7 @@ in de huidige periode = in de rij; al de rest = hier geparkeerd. De ideeën zelf
 - [ ] De oude branches verwijderen: `beta-inventaris`, `taal-spiekbrief`, `schermen-2-bouwstenen`, `werk-avatar-ouders`
       en `werk-vaardigheidspunten` (hun inhoud staat al op `main` of hieronder) en de branches die al samengevoegd zijn.
 - [ ] Beslissen (4/12): in een examen ook het ✔ van stap 1 en de ✔ ✘ in het klad weg? De tip bij Schatten die altijd
-      "4 × € 2,95" zegt; de inhoudsfout a → dam²; de 9 vragen in [werk/overzicht.md](../werk/overzicht.md);
+      "4 × € 2,95" zegt (0.99.3: nu "Bijvoorbeeld: € 2,95 is ongeveer € 3.", de vader kijkt na); de inhoudsfout a → dam²; de 9 vragen in [werk/overzicht.md](../werk/overzicht.md);
       [werk/structuur.md](../werk/structuur.md) nakijken.
 
 ## Volgende bouwstap (pas na akkoord)

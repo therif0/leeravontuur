@@ -34,7 +34,7 @@ rond is, anders **splitsen** in honderdtallen, tientallen en eenheden.
 | **getallen tot** | 1000 | idem | 10 000 | idem | idem |
 | **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
 | **ook negatieve getallen** | nee | idem | idem | idem | ja |
-| **handig** | schakelen, verhaal | + gelijk_verschil, namen | + welke_manier | idem | idem |
+| **handig** | schakelen, verhaal | + gelijk_verschil, namen | + welke manier? | idem | idem |
 <!-- /auto -->
 
 **Herkende denkfouten**
@@ -158,7 +158,7 @@ wordt het antwoord gewoon nagekeken (met een tweede kans).
 <!-- auto:leerlijn wiskunde.hoofdrekenen.splitsen -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | × met splitsen (14 × 7), : met splitsen (91 : 7) | + × met compenseren (99 × 6), maal_handig, schakelen | + welke_manier | idem | idem |
+| **soorten vragen** | × met splitsen (14 × 7), : met splitsen (91 : 7) | + × met compenseren (99 × 6), handig vermenigvuldigen, schakelen | + welke manier? | idem | idem |
 | **× met getallen tot** | 50 | 99 | 999 | idem | idem |
 | **delen door hoogstens** | 5 | 9 | idem | idem | idem |
 | **delen: getallen tot** | 100 | 200 | 1000 | idem | idem |

@@ -776,7 +776,8 @@ SPIEKBRIEF_OPPERVLAKTE = [
     ("  balk         volume = l × b × h      kubus  volume = z × z × z", ""),
     ("  ruit         opp = D × d : 2 (de diagonalen)", ""),
     ("  regelmatige veelhoek   omtrek = aantal zijden × zijde", ""),
-    ("  balk         opp = 2 × (l × b + l × h + b × h)   kubus  opp = 6 × z × z", ""),
+    ("  balk         opp = 2 × (l × b + l × h + b × h)", ""),
+    ("  kubus        opp = 6 × z × z", ""),
     ("  cilinder     volume = π × r × r × h", ""),
 ]
 

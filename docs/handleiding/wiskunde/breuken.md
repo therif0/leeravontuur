@@ -163,7 +163,7 @@ ene breuk, en daarvan kleur je de andere (`1/3 × 1/4`). Vanaf het 6de: delen me
 <!-- auto:leerlijn wiskunde.breuken.van -->
 |  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
 |---|---|---|---|---|---|
-| **soorten vragen** | — | breuk van een getal | + breuk × getal, breuk × breuk, breuk × breuk op het rooster | + breuk : getal, breuk : breuk, nat_deel | breuk × breuk, breuk : getal, breuk : breuk, nat_deel |
+| **soorten vragen** | — | breuk van een getal | + breuk × getal, breuk × breuk, breuk × breuk op het rooster | + breuk : getal, breuk : breuk, getal : breuk | breuk × breuk, breuk : getal, breuk : breuk, getal : breuk |
 | **noemers tot** | — | 10 | idem | 12 | idem |
 | **alleen stambreuken (1/n)** | — | ja | nee | idem | idem |
 | **getallen tot** | — | 50 | 100 | 200 | idem |

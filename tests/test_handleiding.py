@@ -19,9 +19,7 @@ MAP = WORTEL / "docs" / "handleiding"
 
 NOG_TE_BESCHRIJVEN = {"taal.zinsontleding", "taal.werkwoordspelling.tt", "taal.werkwoordspelling.vt_zwak",
                       "taal.werkwoordspelling.vt_sterk", "taal.werkwoordspelling.vd",
-                      "taal.werkwoordspelling.naar_vt", "wiskunde.vraagstukken.verhoudingen",
-                      "wiskunde.meten.echt", "wiskunde.meetkunde.spiegelen", "wiskunde.meetkunde.figuren",
-                      "wiskunde.data.grafieken", "wiskunde.data.kans", "wiskunde.data.logica",
+                      "taal.werkwoordspelling.naar_vt",
                       "taal.woordsoorten.aanduiden", "taal.werkwoordspelling.alle_tijden",
                       "taal.spelling.meervoud", "taal.spelling.verkleinwoord", "taal.spelling.lettergreep",
                       "taal.spelling.eindletters", "taal.spelling.ei_au", "taal.spelling.doffe_klank",

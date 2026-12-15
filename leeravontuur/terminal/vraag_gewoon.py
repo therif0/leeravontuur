@@ -362,6 +362,13 @@ class GewoneVraag:
                 fy += 1
             if naast and naast_uitleg and not meten:
                 extra = uitleg_regels(naast_uitleg, fw)
+                plaats = links.onder - 1 - (fy + 1)
+                if len(extra) > plaats > 1:  # past ze nergens helemaal: daar waar het meeste ervan te lezen is
+                    vraag_h = min(max(fy, y + mh) - links.y + 1, links.h - (links.onder - 1 - max_y))
+                    onder = links.h - vraag_h - 2  # de rijen van het vak "Wat ging er mis?" onder de vraag
+                    breed = len(uitleg_regels(naast_uitleg, I.Rechthoek(0, links.x, 3, links.w).binnen.w))
+                    if breed > onder and (plaats - 1) / len(extra) > max(0, onder - 1) / breed:
+                        extra = extra[:plaats - 1] + [("…", "dim")]
                 if fy + 1 + len(extra) <= links.onder - 1:
                     for i, (stuk, ro) in enumerate(extra):
                         s.put(fy + 1 + i, fx, stuk, ro)
@@ -369,11 +376,19 @@ class GewoneVraag:
                     self.uitleg_naast = True
         return (max(fy, y + mh) if naast else fy), cursor, nodig
 
+    @staticmethod
+    def open_tip(t):
+        """De tekst van de tip die openstaat (zonder nummer en zonder "meer hulp"), anders ""."""
+        return (tip_zonder_nummer(t.tiptekst.removesuffix(MEER_HULP))
+                if t.tip and t.tiptekst and t.tiptekst != SPIEK_TIP else "")
+
     def kies_indeling(self, v, t, bezig):
         """De indeling voor deze vraag: de eerste die past (gemeten op een _Meetvlak). Eerst met het maatje, dan
         zonder; met een klad eerst een klad-kolom (het vak Vraag 36 breed, dan zo breed als kan), dan het klad onder
         de vraag (als een breed model geen kolom toelaat); als het moet zonder lege rij onder de band (krap).
-        Past niets, dan de indeling die het minst tekortkomt. Geeft (indeling, klad onder?, krap?)."""
+        Past niets, dan de indeling die het minst tekortkomt. Geeft (indeling, klad onder?, krap?); de rijen onder Vraag
+        komen in self.reserve: bij een open tip (of na het nakijken de uitleg) zoveel als die helemaal nodig heeft,
+        als de vraag dan nog past (PDCA 2)."""
         s = self.s
         h, w = s.maat()
         rustig = self.app.inst.rustig
@@ -390,25 +405,39 @@ class GewoneVraag:
             kandidaten += [(I.oefenscherm(h, w, maatje=m, klokvenster=klok), True) for m in met_maatje]
         uitleg = not bezig and self.hulp.uitleg_na
         tip = bezig and self.hulp.tips and (not rustig or t.tip)
+        open_tip = self.open_tip(t) if tip else ""
+
+        def tekort(ind, reserve, krap):
+            meet = _Meetvlak(s)
+            meet.klokvenster = None  # meten opent geen klokvenster (vraag_inhoud kent het al)
+            eind, _, nodig = self.vraag_inhoud(meet, ind.links, ind.groot, v, t, bezig, 0, krap, meten=True)
+            b = ind.links.binnen
+            return (max(0, eind - (ind.links.onder - 1 - reserve)) +
+                    100 * max(0, nodig - b.w, meet.rechts - (b.x + b.w)))
         beste = None
         for ind, onder in kandidaten:
             if t.kb is not None and not onder and ind.klad is None:
                 continue  # geen plaats voor een klad-kolom
             reserve = I.KLAD_ONDER if onder else (3 if tip or uitleg else 0)
             for krap in (False, True):
-                meet = _Meetvlak(s)
-                meet.klokvenster = None  # meten opent geen klokvenster (vraag_inhoud kent het al)
-                eind, _, nodig = self.vraag_inhoud(meet, ind.links, ind.groot, v, t, bezig, 0, krap, meten=True)
-                b = ind.links.binnen
-                tekort = (max(0, eind - (ind.links.onder - 1 - reserve)) +
-                          100 * max(0, nodig - b.w, meet.rechts - (b.x + b.w)))
-                if tekort == 0:
-                    self.past = True
+                te_weinig = tekort(ind, reserve, krap)
+                if te_weinig == 0:
+                    self.past, self.reserve = True, reserve
+                    ruim = reserve
+                    if open_tip and not onder:
+                        ruim = self.tip_rijen(ind.links, open_tip)
+                    elif uitleg and not onder and reserve:  # na het nakijken: plaats voor de hele uitleg
+                        rijen = uitleg_regels(self.uitleg_gewoon(ind, t), I.Rechthoek(0, 0, 3, ind.links.w).binnen.w)
+                        ruim = 2 + len(rijen) if rijen else reserve
+                    for krap_tip in dict.fromkeys((krap, True)):  # dezelfde indeling, met plaats voor alles
+                        if ruim > reserve and tekort(ind, ruim, krap_tip) == 0:
+                            self.reserve = ruim
+                            return ind, onder, krap_tip
                     return ind, onder, krap
-                if beste is None or tekort < beste[0]:
-                    beste = (tekort, ind, onder, krap)
-        self.past = False  # voor de tests: niets paste (dan de indeling die het minst tekortkomt)
-        return beste[1:]
+                if beste is None or te_weinig < beste[0]:
+                    beste = (te_weinig, ind, onder, krap, reserve)
+        self.past, self.reserve = False, beste[4]  # voor de tests: niets paste (de indeling die het minst tekortkomt)
+        return beste[1:4]
 
     def teken_gewoon(self, o, v, t, soort, ses, nr, resultaten, vrij, spiek, aantal, periode):
         """Bovenaan de reeks; links Vraag (de band, het model, het antwoordvak, de melding en de hint), Tip (na het
@@ -425,7 +454,7 @@ class GewoneVraag:
         if not rustig:
             self.teken_reeks(ind, ses, nr, resultaten, vrij, t.goed)
         tip = bezig and self.hulp.tips and (not rustig or t.tip)
-        reserve = I.KLAD_ONDER if onder else (3 if tip or (not bezig and self.hulp.uitleg_na) else 0)
+        reserve = self.reserve  # de rijen onder Vraag: het klad, of Tip (de hele open tip als dat kan) of de uitleg
         self.uitleg_naast = False
         naast_uitleg = self.uitleg_gewoon(ind, t) if not bezig and not onder and self.hulp.uitleg_na else None
         y, cursor, _ = self.vraag_inhoud(s, links, groot, v, t, bezig, links.onder - 1 - reserve, krap,
@@ -450,10 +479,9 @@ class GewoneVraag:
         else:
             uitleg = [] if bezig or self.uitleg_naast else self.uitleg_gewoon(ind, t)
             if tip:
-                open_tip = (tip_zonder_nummer(t.tiptekst.removesuffix(MEER_HULP))
-                            if t.tip and t.tiptekst and t.tiptekst != SPIEK_TIP else "")
                 vraag_r, tip_r, spiek_r = self.verdeel_tip(
-                    links, vraag_h, spiek and not rustig and getattr(o, "leerstof_tijdens_vraag", True), open_tip)
+                    links, vraag_h, spiek and not rustig and getattr(o, "leerstof_tijdens_vraag", True),
+                    self.open_tip(t))
             elif uitleg:
                 vraag_r, tip_r, spiek_r = self.verdeel_uitleg(links, vraag_h, spiek and not rustig, uitleg)
             else:  # een examen, Rustig zonder tip, of niets uit te leggen: de vraag krijgt de vrije plaats
