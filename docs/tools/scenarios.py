@@ -159,12 +159,10 @@ def _(d):
 
 # ---- eenheden --------------------------------------------------------------------------------------------
 
-def eenheden(d, vorm, soort, niveau=2):
-    wiskunde(d, 1)
-    d.wacht("Hoe wil je oefenen")
-    d.toets(str(vorm))
-    d.wacht("Welke eenheden")
-    d.toets(str(soort))
+def eenheden(d, soort, tabel=False, niveau=2):
+    """Wiskunde → Meten → soort (1 lengte, 2 massa, 3 inhoud, 4 oppervlakte, 5 volume) → V of H (de tabel-oefening)."""
+    wiskunde(d, 6, soort)
+    d.toets("h" if tabel else "v")
     d.wacht("Hoe moeilijk")
     d.toets(str(niveau))
     time.sleep(0.3)
@@ -172,13 +170,9 @@ def eenheden(d, vorm, soort, niveau=2):
 
 @scenario("eenheden-menu")
 def _(d):
-    wiskunde(d, 1)
-    d.wacht("Hoe wil je oefenen")
-    d.foto("eenheden-vorm", "Eenheden: hoe wil je oefenen?")
-    d.toets("1")
-    d.wacht("Welke eenheden")
-    d.foto("eenheden-soort", "Welke eenheden?")
-    d.toets("7")
+    wiskunde(d, 6)
+    d.foto("eenheden-menu", "Meten: wat wil je oefenen?")
+    d.toets("Down", "Down", "Down", "Down", "Down", "Down", "v")
     d.wacht("Spatie")
     d.toets("Down", "Space", "Down", "Space")
     d.foto("eenheden-zelf", "Zelf eenheden kiezen")
@@ -186,7 +180,7 @@ def _(d):
 
 @scenario("eenheden-vrij")
 def _(d):
-    eenheden(d, 1, 2)
+    eenheden(d, 1)
     d.wacht(r"\d (\w+) +=")
     d.foto("eenheden-vraag", "Een omzetting")
     m = re.search(r"([\d,]+) (\w+) += +(\w+)", scherm_tekst(d))
@@ -221,8 +215,8 @@ def vul_tabel(d, soort):
 
 @scenario("eenheden-tabel")
 def _(d):
-    eenheden(d, 3, 2)
-    d.wacht("Typrichting")
+    eenheden(d, 1, tabel=True)
+    d.wacht("typrichting")
     d.foto("eenheden-tabel", "De tabel-oefening")
     vul_tabel(d, "lengte")
     d.foto("eenheden-tabel-bezig", "De tabel ingevuld, met de komma en het antwoord")
@@ -232,8 +226,8 @@ def _(d):
 
 @scenario("eenheden-oppervlakte")
 def _(d):
-    eenheden(d, 3, 4)
-    d.wacht("Typrichting")
+    eenheden(d, 4, tabel=True)
+    d.wacht("typrichting")
     vul_tabel(d, "oppervlakte")
     d.toets("Enter")
     d.foto("eenheden-oppervlakte", "De tabel voor oppervlakte: 2 vakjes per eenheid")
@@ -241,18 +235,17 @@ def _(d):
 
 @scenario("eenheden-volume")
 def _(d):
-    eenheden(d, 3, 5, niveau=3)
-    d.wacht("Typrichting")
+    eenheden(d, 5, tabel=True, niveau=3)
+    d.wacht("typrichting")
     d.foto("eenheden-volume", "De tabel voor volume")
 
 
-@scenario("eenheden-spiekbrief")
+@scenario("eenheden-leerstof")
 def _(d):
-    wiskunde(d, 1)
-    d.wacht("Hoe wil je oefenen")
-    d.toets("4")
-    d.wacht("Hoe werkt omzetten")
-    d.foto("eenheden-spiekbrief", "De spiekbrief van Eenheden")
+    wiskunde(d, 6, 1)
+    d.toets("s")
+    d.wacht("Leerstof")
+    d.foto("eenheden-leerstof", "De leerstof van Lengte (S in het menu)")
 
 
 # ---- hoofdrekenen ----------------------------------------------------------------------------------------
@@ -265,7 +258,7 @@ def volgende(d, fout="1"):
 
 @scenario("hoofdrekenen")
 def _(d):
-    oefen(d, 2, 2)
+    oefen(d, 2, 1)
     d.wacht("Vrij oefenen")
     d.foto("hoofdrekenen-plusmin", "Optellen en aftrekken")
     antwoord(d, "1")
@@ -276,7 +269,7 @@ def _(d):
 def _(d):
     oefen(d, 2, 5)
     d.wacht("Vrij oefenen")
-    vraag = r"(?m)^\s+(\d+) : (\d+) ="  # de vraag zelf, niet het voorbeeld in de hint (70 : 7 = 10)
+    vraag = r"\A(?:.*\n){3}│\s+(\d+)\s+:\s+(\d+)\s+="  # de vraagregel, niet het voorbeeld in de leerstof
     for _ in range(40):
         d.zoek(vraag, OPNIEUW)
         m = re.search(vraag, scherm_tekst(d))
@@ -288,7 +281,7 @@ def _(d):
     deel1, deel2 = f * (q // 10) * 10, f * (q % 10)
     d.toets(("tekst", f"{a} = {deel1} + {deel2}"), "Enter", ("tekst", f"{deel1} : {f} = {q // 10 * 10}"), "Enter",
             ("tekst", f"{deel2} : {f} = {q % 10}"), "Enter")
-    d.foto("hoofdrekenen-splitsen", "Splitsen in het klad: het klad staat meteen open")
+    d.foto("hoofdrekenen-splitsen", "Splitsen in het klad: bij delen staat het klad meteen open")
 
 
 @scenario("werkwijze")
@@ -311,7 +304,7 @@ def _(d):
 
 @scenario("hoofdrekenen-maal10")
 def _(d):
-    oefen(d, 2, 3)
+    oefen(d, 2, 4)
     d.wacht("Vrij oefenen")
     antwoord(d, "1")
     d.foto("hoofdrekenen-maal10", "× en : met 10, 100, 1000")
@@ -319,7 +312,7 @@ def _(d):
 
 @scenario("hoofdrekenen-dubbel")
 def _(d):
-    oefen(d, 2, 4)
+    oefen(d, 2, 2)
     d.wacht("Vrij oefenen")
     d.foto("hoofdrekenen-dubbel", "Verdubbelen en halveren")
 
@@ -328,7 +321,7 @@ def _(d):
 
 @scenario("getallen-plaatswaarde")
 def _(d):
-    oefen(d, 3, 1)
+    oefen(d, 1, 1)
     d.wacht("Vrij oefenen")
     antwoord(d, "1")
     d.foto("getallen-plaatswaarde", "Plaatswaarde")
@@ -336,14 +329,14 @@ def _(d):
 
 @scenario("getallen-afronden")
 def _(d):
-    oefen(d, 3, 2)
+    oefen(d, 1, 3)
     d.wacht("Rond")
     d.foto("getallen-afronden", "Afronden")
 
 
 @scenario("getallen-deelbaarheid")
 def _(d):
-    oefen(d, 3, 3)
+    oefen(d, 1, 4)
     d.wacht("Vrij oefenen")
     d.zoek("deelbaar door", OPNIEUW)
     antwoord(d, "nee")
@@ -352,7 +345,7 @@ def _(d):
 
 @scenario("getallen-lijn")
 def _(d):
-    oefen(d, 3, 4)
+    oefen(d, 1, 2)
     d.wacht("Vrij oefenen")
     d.zoek("Duid", OPNIEUW)
     d.foto("getallen-lijn-aanduiden", "Aanduiden op de getallenlijn")
@@ -361,7 +354,7 @@ def _(d):
 @scenario("getallen-lijn-zoom")
 def _(d):
     from decimal import Decimal
-    oefen(d, 3, 4)
+    oefen(d, 1, 2)
     d.wacht("Vrij oefenen")
     for _ in range(40):  # een getal dat tussen twee streepjes ligt
         d.zoek("Duid", OPNIEUW)
@@ -381,7 +374,7 @@ def _(d):
 
 @scenario("getallen-lijn-aflezen")
 def _(d):
-    oefen(d, 3, 4, niveau=3)
+    oefen(d, 1, 2, niveau=3)
     d.wacht("Vrij oefenen")
     d.zoek("Welk getal staat bij de pijl|°C", OPNIEUW[:2] + ["3"])
     antwoord(d, "1")
@@ -402,46 +395,34 @@ def rooster_getallen(d):
 
 @scenario("cijferen-optellen")
 def _(d):
-    oefen(d, 4, 1)
+    oefen(d, 3, 1)
     d.wacht("rechts naar links")
     d.foto("cijferen-optellen", "Cijferend optellen in het rooster")
     getallen = rooster_getallen(d)
     som = str(sum(int(g.replace(",", "")) for g in getallen[:2]))
     d.toets(("tekst", som[-1]))
-    d.toets("?")
-    d.foto("cijferen-optellen-hulp", "Hulp bij een vakje met ?")
+    d.toets("F1")
+    d.foto("cijferen-optellen-hulp", "Hulp bij een vakje met F1")
 
 
 @scenario("cijferen-vermenigvuldigen")
 def _(d):
-    oefen(d, 4, 3)
+    oefen(d, 3, 3)
     d.wacht("rechts naar links")
     d.foto("cijferen-vermenigvuldigen", "Cijferend vermenigvuldigen")
 
 
 @scenario("cijferen-staart")
 def _(d):
-    oefen(d, 4, 4)
+    oefen(d, 3, 4)
     d.wacht("Stap 1")
     d.foto("cijferen-staart", "De staartdeling: stap 1")
-    rest = 0
-    for _ in range(6):
-        t = scherm_tekst(d)
-        m = re.search(r"Stap \d+: (.*?)(?:  |$)", t, re.M)
-        if not m:
-            break
-        vraag = m.group(1)
-        if g := re.search(r"Hoeveel keer gaat (\d+) in (\d+)", vraag):
-            uit = int(g.group(2)) // int(g.group(1))
-        elif g := re.search(r"(\d+) × (\d+) =", vraag):
-            uit = int(g.group(1)) * int(g.group(2))
-        elif g := re.search(r"(\d+) − (\d+) =", vraag):
-            uit = rest = int(g.group(1)) - int(g.group(2))
-        elif g := re.search(r"Haal de (\d) neer", vraag):
-            uit = rest * 10 + int(g.group(1))
-        else:
-            break
-        antwoord(d, str(uit))
+    from decimal import Decimal
+    from leeravontuur.kern.wiskunde.cijferen import staart_stappen
+    m = re.search(r"\A(?:.*\n){3}│\s+([\d,]+)\s+:\s+(\d+)\s+=", scherm_tekst(d))
+    _, stappen, _, _ = staart_stappen(Decimal(m.group(1).replace(",", ".")), int(m.group(2)), 0)
+    for stap in stappen[:3]:  # deel, maal, min: op de plaats van de cursor, telkens met Enter
+        d.toets(("tekst", str(stap.antwoord)), "Enter")
     d.foto("cijferen-staart-bezig", "De staartdeling groeit mee")
 
 
@@ -449,7 +430,7 @@ def _(d):
 
 @scenario("breuken-arceren")
 def _(d):
-    oefen(d, 5, 1)
+    oefen(d, 4, 1)
     d.wacht("Vrij oefenen")
     d.zoek("Arceer", OPNIEUW)
     m = re.search(r"Arceer (\d+)/(\d+)", scherm_tekst(d))
@@ -462,13 +443,21 @@ def _(d):
     d.foto("breuken-arceren-juist", "Nagekeken")
 
 
+def breuken_vraag(d):
+    """De gestapelde breuken van de vraag (teller boven, noemer onder de breukstreep) en het teken ertussen."""
+    regels = scherm_tekst(d).split("\n")
+    boven, streep, onder = (r.split("│")[1] if r.count("│") >= 2 else "" for r in regels[3:6])
+    breuken = list(zip(map(int, re.findall(r"\d+", boven)), map(int, re.findall(r"\d+", onder))))
+    tekens = re.findall(r"[+−×:]", streep)
+    return breuken, tekens
+
+
 @scenario("breuken-vereenvoudigen")
 def _(d):
-    oefen(d, 5, 2)
+    oefen(d, 4, 3)
     d.wacht("Vrij oefenen")
-    d.zoek("Vereenvoudig", OPNIEUW)
-    m = re.search(r"Vereenvoudig (\d+)/(\d+)", scherm_tekst(d))
-    t, n = int(m.group(1)), int(m.group(2))
+    d.zoek(r"Vereenvoudig ─", OPNIEUW)
+    (t, n), = breuken_vraag(d)[0]
     import math
     g = 2 if (t % 2 == 0 and n % 2 == 0 and math.gcd(t, n) > 2) else math.gcd(t, n)
     antwoord(d, f"{t // g}/{n // g}")  # (soms) maar half vereenvoudigd
@@ -477,7 +466,7 @@ def _(d):
 
 @scenario("breuken-vergelijken")
 def _(d):
-    oefen(d, 5, 3)
+    oefen(d, 4, 2)
     d.wacht("Vrij oefenen")
     d.foto("breuken-vergelijken", "Breuken vergelijken")
     antwoord(d, ">")
@@ -486,11 +475,14 @@ def _(d):
 
 @scenario("breuken-optellen")
 def _(d):
-    oefen(d, 5, 4)
+    oefen(d, 4, 5)
     d.wacht("Vrij oefenen")
-    d.zoek(r"\d+/\d+ \+ \d+/\d+", OPNIEUW)
-    m = re.search(r"(\d+)/(\d+) \+ (\d+)/(\d+)", scherm_tekst(d))
-    a, b, c, e = map(int, m.groups())
+    for _ in range(40):
+        breuken, tekens = breuken_vraag(d)
+        if tekens == ["+"] and len(breuken) == 2 and breuken[0][1] != breuken[1][1]:  # verschillende noemers
+            break
+        d.toets(*OPNIEUW)
+    (a, b), (c, e) = breuken
     d.foto("breuken-optellen", "Breuken optellen")
     antwoord(d, f"{a + c}/{b + e}")  # de klassieke fout: tellers en noemers opgeteld
     d.foto("breuken-optellen-fout", "Tellers én noemers opgeteld: de balken tonen waarom")
@@ -498,7 +490,7 @@ def _(d):
 
 @scenario("breuken-van")
 def _(d):
-    oefen(d, 5, 5)
+    oefen(d, 4, 4)
     d.wacht("Vrij oefenen")
     d.zoek(r"\d+/\d+ van \d+", OPNIEUW)
     d.foto("breuken-van", "Een breuk van een getal")
@@ -508,7 +500,7 @@ def _(d):
 
 @scenario("breuken-kommagetal")
 def _(d):
-    oefen(d, 5, 6)
+    oefen(d, 4, 6)
     d.wacht("Vrij oefenen")
     antwoord(d, "1")
     d.foto("breuken-kommagetal", "Breuk en kommagetal")
@@ -518,7 +510,7 @@ def _(d):
 
 @scenario("procenten-veld")
 def _(d):
-    oefen(d, 6, 1)
+    oefen(d, 5, 1)
     d.wacht("Vrij oefenen")
     d.zoek(r"Kleur \d+ %", OPNIEUW)
     pct = int(re.search(r"Kleur (\d+) %", scherm_tekst(d)).group(1))
@@ -534,7 +526,7 @@ def _(d):
 
 @scenario("procenten-omzetten")
 def _(d):
-    oefen(d, 6, 2)
+    oefen(d, 5, 2)
     d.wacht("Vrij oefenen")
     antwoord(d, "1")
     d.foto("procenten-omzetten", "Procent, breuk en kommagetal")
@@ -542,9 +534,9 @@ def _(d):
 
 @scenario("procenten-van")
 def _(d):
-    oefen(d, 6, 3)
+    oefen(d, 5, 3)
     d.wacht("Vrij oefenen")
-    d.zoek(r"\d+ % van \d+ =", OPNIEUW)
+    d.zoek(r"\d+ % van \d+\s+=", OPNIEUW)
     pct = re.search(r"(\d+) % van", scherm_tekst(d)).group(1)
     d.foto("procenten-van", "Procent van een getal, met de procentstrook")
     antwoord(d, pct)  # het percentage als antwoord
@@ -553,7 +545,7 @@ def _(d):
 
 @scenario("procenten-korting")
 def _(d):
-    oefen(d, 6, 4, niveau=3)
+    oefen(d, 5, 4, niveau=3)
     d.wacht("Vrij oefenen")
     antwoord(d, "1")
     d.foto("procenten-korting", "Korting en btw")

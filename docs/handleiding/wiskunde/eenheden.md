@@ -1,40 +1,37 @@
-# Eenheden
+# Meten: eenheden omzetten
 
-**Waar:** Leren & oefenen → Wiskunde → **Eenheden** · [← terug naar de inhoud](../README.md)
+**Waar:** Hoofdmenu → Wiskunde → **Meten** · [← terug naar de inhoud](../README.md)
 
-Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees-klad-antwoord): lees, reken in het klad (`Tab`), antwoord; `?` voor een tip, en bij een fout een tweede kans.
+Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees-klad-antwoord): lees, reken in het
+klad (`Tab`), antwoord; `F1` voor een tip, en bij een fout een tweede kans.
 
 Het kind zet maten om van de ene eenheid naar de andere: lengte (km … mm), massa (t … mg), inhoud (hl … ml),
 oppervlakte (km² … mm², met ha, a en ca) en volume (m³, dm³, cm³, samen met de liters). Het werkt zoals op school
 met de **eenhedentabel**: elke kolom naar rechts is 10 keer kleiner.
 
-Eenheden heeft een eigen menu met vier vormen:
+![Meten: wat wil je oefenen?](../beelden/eenheden-menu.svg)
 
-![Eenheden: hoe wil je oefenen?](../beelden/eenheden-vorm.svg)
+De eerste zeven onderwerpen van Meten zijn omzettingen; *Oppervlakte en omtrek* en *Formules* staan bij
+[Meetkunde](meetkunde.md#oppervlakte-en-omtrek).
 
-| Vorm | Wat het is |
+| Onderwerp | Wat het is |
 |---|---|
-| **Vrij oefenen** | Zoveel omzettingen als je wil, met uitleg na elk antwoord. |
-| **Reeks van 10** | 10 omzettingen, daarna je score en uitleg bij je fouten (met `F` en `G`, zoals bij [een reeks](../README.md#een-reeks-van-10-en-fouten-opnieuw)). |
-| **Tabel-oefening** | 10 omzettingen waarbij je de eenhedentabel zelf invult: cijfer per vakje, de komma, en dan het antwoord. |
-| **Spiekbrief** | Hoe omzetten werkt, alle tabellen en voorbeelden. |
+| **Lengte, Massa, Inhoud** | Vanaf het 3de leerjaar. |
+| **Oppervlakte** (km² … mm², ha, a, ca) | Vanaf het 4de leerjaar (m², dm², cm²), alles vanaf het 5de. Elke eenheid heeft **2 vakjes** in de tabel. |
+| **Volume** (m³, dm³, cm³ en hl … ml) | Vanaf het 6de leerjaar. Elke eenheid heeft **3 vakjes**; 1 dm³ = 1 l en 1 cm³ = 1 ml. |
+| **Maten gemengd** | Alle soorten die bij het leerjaar horen, door elkaar. |
+| **Maten zelf kiezen** | Duid zelf de eenheden aan (zie onder). |
 
-## Welke eenheden?
+Kies een onderwerp met `↑` `↓` en dan de manier van oefenen, zoals bij [elk onderwerp](../README.md#een-onderwerp-kiezen):
+`Enter` = een reeks van 10, `V` = vrij oefenen, **`H` = de tabel-oefening** (een reeks van 10 waarbij je de
+eenhedentabel zelf invult) en `S` = de leerstof. Daarna kies je het
+[niveau](../README.md#niveaus-makkelijk-tot-heel-moeilijk).
 
-Na de vorm kies je de soort eenheden, daarna het [niveau](../README.md#niveaus-makkelijk-tot-heel-moeilijk).
+**Maten zelf kiezen:** met `↑` `↓` ga je naar een eenheid, met `←` `→` (of Tab) naar een andere soort, met
+**spatie** (of een klik) zet je ze aan of uit, met `Enter` begin je. Je hebt minstens 2 eenheden van dezelfde soort
+nodig.
 
-![Welke eenheden?](../beelden/eenheden-soort.svg)
-
-- **Massa, Lengte, Inhoud**: vanaf het 3de leerjaar.
-- **Oppervlakte** (km² … mm², ha, a, ca): vanaf het 5de leerjaar. Elke eenheid heeft **2 vakjes** in de tabel.
-- **Volume** (m³, dm³, cm³ en hl … ml): vanaf het 6de leerjaar. Elke eenheid heeft **3 vakjes**; 1 dm³ = 1 l en
-  1 cm³ = 1 ml.
-- **Door elkaar**: alle soorten die bij het gekozen leerjaar horen.
-- **Zelf kiezen**: duid zelf de eenheden aan. Met `↑` `↓` ga je naar een eenheid, met `←` `→` (of Tab) naar een
-  andere soort, met **spatie** (of een klik) zet je ze aan of uit, met `Enter` begin je. Je hebt minstens
-  2 eenheden van dezelfde soort nodig.
-
-  ![Zelf eenheden kiezen](../beelden/eenheden-zelf.svg)
+![Zelf eenheden kiezen](../beelden/eenheden-zelf.svg)
 
 ## Vrij oefenen en reeks
 
@@ -47,7 +44,7 @@ Hier schoof de komma één plaats te ver:
 
 ![Een denkfout: een kolom te ver](../beelden/eenheden-fout.svg)
 
-## De tabel-oefening
+## De tabel-oefening (`H`)
 
 Het kind vult de eenhedentabel zelf in, zoals op papier. Boven de tabel staat wat er moet gebeuren
 ("Komma achter dam · nullen aanvullen tot cm · zet met , de komma achter cm") en in welke richting je typt.
@@ -114,9 +111,11 @@ de liters (hl, dal, l, dl, cl, ml) eronder: zo zie je dat 1 dm³ = 1 l.
 
 Bij "kolommen te ver of te weinig" zegt het programma ook hoeveel plaatsen en in welke richting.
 
-## Spiekbrief
+## Leerstof
 
-![De spiekbrief van Eenheden](../beelden/eenheden-spiekbrief.svg)
+`S` in het menu toont de leerstof; tijdens het oefenen staat ze onderaan in het vak **Leerstof** (`PgUp` `PgDn`).
+
+![De leerstof van Lengte](../beelden/eenheden-leerstof.svg)
 
 <!-- auto:spiekbrief wiskunde.eenheden.omzetten -->
 ```text

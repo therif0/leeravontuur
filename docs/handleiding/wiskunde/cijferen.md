@@ -1,8 +1,10 @@
 # Cijferen
 
-**Waar:** Leren & oefenen → Wiskunde → **Cijferen** · [← terug naar de inhoud](../README.md)
+**Waar:** Hoofdmenu → Wiskunde → **Cijferen** · [← terug naar de inhoud](../README.md)
 
-Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees-klad-antwoord): lees, reken in het klad (`Tab`), antwoord; `?` voor een tip, en bij een fout een tweede kans.
+Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees-klad-antwoord): lees, reken in het
+klad (`Tab`), antwoord; `F1` voor een tip, en bij een fout een tweede kans. Een onderwerp kies je zoals bij
+[elk onderwerp](../README.md#een-onderwerp-kiezen): `Enter` = een reeks van 10, `V` = vrij oefenen, `S` = de leerstof.
 
 Rekenen **onder elkaar**, zoals op papier: in een rooster met één cijfer per vakje. Optellen (met onthouden),
 aftrekken (met lenen), vermenigvuldigen (ook met 2 cijfers en kommagetallen) en de **staartdeling** stap voor stap.
@@ -24,15 +26,22 @@ rechts en typt van rechts naar links.
 | `r` | Typrichting omdraaien (← van rechts naar links of → van links naar rechts). |
 | `,` | Bij vermenigvuldigen met kommagetallen: de komma in de uitkomst zetten. Bij + en − staat de komma al vast. |
 | Backspace, spatie, Delete | Een cijfer wissen. |
-| `?` | **Hulp bij het vakje** waar je staat, bv. "Kolom T: 2 + 1 + 1 (onthouden) = 4: schrijf 4". De cijfers van die kolom lichten op. |
+| `p` | De plaatswaarden (E, T, H …) boven de kolommen tonen of verbergen. |
+| `F1` | **Hulp bij het vakje** waar je staat, bv. "Kolom T: 8 + 1 + 3 + 1 (onthouden) = 13: schrijf 3 en onthoud 1". De cijfers van die kolom lichten op. Nog eens `F1`: de leerstof. |
 | `Enter` | Klaar: nakijken. |
 
-![Hulp bij een vakje met ?](../beelden/cijferen-optellen-hulp.svg)
+![Hulp bij een vakje met F1](../beelden/cijferen-optellen-hulp.svg)
 
 Bij vermenigvuldigen met 2 cijfers zijn er tussenrijen (eerst × de eenheden, dan × de tientallen, een plaats
 opgeschoven) en dan de som:
 
 ![Cijferend vermenigvuldigen](../beelden/cijferen-vermenigvuldigen.svg)
+
+Bij × op *Makkelijk* schuift de tweede rij vanzelf een plaats op en staat de aanpak in de hint; op *Makkelijk* en
+*Normaal* zegt `F1` ook of er een redeneringsfout in een vorige rij zit.
+
+**De Foutenjager:** soms staat de berekening er al, met een fout in. Het kind zoekt de eerste kolom (of bij de
+staartdeling de eerste regel) die niet klopt.
 
 Na het nakijken kijkt het programma naar **alle rijen** (ook de onthouden-rij en de tussenrijen) om de denkfout te
 vinden, bv. "onthouden vergeten" of "de tweede rij niet opgeschoven".
@@ -94,7 +103,7 @@ vinden, bv. "onthouden vergeten" of "de tweede rij niet opgeschoven".
 
 ## Staartdeling
 
-De staartdeling groeit **stap voor stap** mee. Onderaan staat telkens één vraag:
+De staartdeling groeit **stap voor stap** mee, in vier stappen die telkens terugkomen:
 
 1. **Deel**: hoeveel keer gaat de deler in het getal?
 2. **Maal**: dat getal × de deler.
@@ -103,9 +112,17 @@ De staartdeling groeit **stap voor stap** mee. Onderaan staat telkens één vraa
 
 ![De staartdeling: stap 1](../beelden/cijferen-staart.svg)
 
-Typ het antwoord op de stap en druk Enter. Juist → de staartdeling groeit verder. Fout → een uitleg en nog een
-kans; na 2 keer fout geeft het programma het antwoord (met uitleg) en ga je verder. Met `?` krijg je een tip voor
-de stap. Vanaf het 5de komt er soms een komma in het quotiënt, en een deling met een rest.
+Hoe zelfstandig het kind werkt, hangt van het niveau af:
+
+| Niveau | Zo werkt het |
+|---|---|
+| **Makkelijk** | Onderaan staat de vraag van de stap ("Hoeveel keer gaat 58 in 196?"); typ het antwoord en druk Enter. |
+| **Normaal** | De rand toont waar je bent (deel → maal → min → neer). Typ op de plaats van de cursor en druk Enter; bij *neer* haalt spatie het cijfer naar beneden. |
+| **Moeilijk, Heel moeilijk** | Op papier: je schrijft de hele staartdeling zelf in het rooster (pijltjes = verplaatsen, Tab = volgende regel, `,` = komma, Enter = klaar). `F1` zegt alleen in welk blok een fout zit. |
+
+Juist → de staartdeling groeit verder. Fout → een uitleg en nog een kans; na 2 keer fout geeft het programma het
+antwoord (met uitleg) en ga je verder. Met `F1` krijg je een tip voor de stap. Vanaf het 5de komt er soms een komma
+in het quotiënt, en een deling met een rest.
 
 ![De staartdeling groeit mee](../beelden/cijferen-staart-bezig.svg)
 
@@ -134,7 +151,9 @@ de stap. Vanaf het 5de komt er soms een komma in het quotiënt, en een deling me
 - bij de Foutenjager niet de eerste regel gekozen die niet klopt
 <!-- /auto -->
 
-## Spiekbrief
+## Leerstof
+
+`S` in het menu toont de leerstof; tijdens het oefenen staat ze onderaan in het vak **Leerstof** (`PgUp` `PgDn`).
 
 <!-- auto:spiekbrief wiskunde.cijferen.optellen -->
 ```text

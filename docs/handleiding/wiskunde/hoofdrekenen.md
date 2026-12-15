@@ -1,13 +1,75 @@
 # Hoofdrekenen
 
-**Waar:** Leren & oefenen → Wiskunde → **Hoofdrekenen** · [← terug naar de inhoud](../README.md)
+**Waar:** Hoofdmenu → Wiskunde → **Hoofdrekenen** · [← terug naar de inhoud](../README.md)
 
-Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees-klad-antwoord): lees, reken in het klad (`Tab`), antwoord; `?` voor een tip, en bij een fout een tweede kans.
+Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees-klad-antwoord): lees, reken in het
+klad (`Tab`), antwoord; `F1` voor een tip, en bij een fout een tweede kans. Een onderwerp kies je zoals bij
+[elk onderwerp](../README.md#een-onderwerp-kiezen): `Enter` = een reeks van 10, `V` = vrij oefenen, `S` = de leerstof.
 
 Rekenen uit het hoofd, met een **slimme strategie** in elke uitleg: compenseren, splitsen, × 9 = × 10 − 1,
 verdubbelen … Zo leert het kind niet alleen het antwoord, maar ook een manier om het snel te vinden.
 De vragen typ je gewoon in het antwoordvak; zie [Vrij oefenen](../README.md#vrij-oefenen) voor tip, uitleg en
-punten. Tafels en plus en min kun je ook tegen de klok oefenen bij [Snelrekenen](../snelrekenen.md).
+punten.
+
+**Tegen de klok:** bij *Optellen en aftrekken*, *Tafels* en *Gemengd* (tafels, plus en min, verdubbelen en
+halveren door elkaar) geeft `T` 60 seconden en `Z` 20 sommen; *Gemengd* bestaat alleen tegen de klok. Zie
+[Snelrekenen](../snelrekenen.md) voor hoe een ronde werkt.
+
+## Optellen en aftrekken
+
+Uit het hoofd optellen en aftrekken met grotere getallen, later met kommagetallen en negatieve getallen.
+
+![Optellen en aftrekken](../beelden/hoofdrekenen-plusmin.svg)
+
+De uitleg kiest de handigste strategie: **compenseren** (`47 + 99 = 47 + 100 − 1`) bij een getal dat bijna
+rond is, anders **splitsen** in honderdtallen, tientallen en eenheden.
+
+![De uitleg met een strategie](../beelden/hoofdrekenen-plusmin-uitleg.svg)
+
+**Per leerjaar**
+
+<!-- auto:leerlijn wiskunde.hoofdrekenen.plusmin -->
+|  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
+|---|---|---|---|---|---|
+| **getallen tot** | 1000 | idem | 10 000 | idem | idem |
+| **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
+| **ook negatieve getallen** | nee | idem | idem | idem | ja |
+| **handig** | schakelen, verhaal | + gelijk_verschil, namen | + welke_manier | idem | idem |
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten wiskunde.hoofdrekenen.plusmin -->
+- bij compenseren de verkeerde kant op verbeterd
+- een tiental of honderdtal vergeten (onthouden)
+- opgeteld en afgetrokken door elkaar
+- bij 'het verschil blijft gelijk' de getallen niet evenveel veranderd
+- som, verschil, product of quotiënt verward
+- de verkeerde bewerking gekozen bij een verhaal
+- een berekening gekozen die niet hetzelfde geeft
+<!-- /auto -->
+
+## Verdubbelen en halveren
+
+Het dubbel en de helft uit het hoofd, door te splitsen: het dubbel van 37 = het dubbel van 30 + het dubbel van 7.
+
+![Verdubbelen en halveren](../beelden/hoofdrekenen-dubbel.svg)
+
+**Per leerjaar**
+
+<!-- auto:leerlijn wiskunde.hoofdrekenen.dubbelhelft -->
+|  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
+|---|---|---|---|---|---|
+| **getallen tot** | 50 | 200 | 1000 | idem | 10 000 |
+| **hoogstens cijfers na de komma** | 0 | idem | idem | 1 | 2 |
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten wiskunde.hoofdrekenen.dubbelhelft -->
+- het dubbel en de helft verwisseld
+- een tiental vergeten
+<!-- /auto -->
 
 ## Maal- en deeltafels
 
@@ -49,40 +111,6 @@ De uitleg toont een strategie die past bij de tafel: × 9 = × 10 min één keer
 - de verkeerde bewerking gekozen bij een verhaal
 <!-- /auto -->
 
-## Optellen en aftrekken
-
-Uit het hoofd optellen en aftrekken met grotere getallen, later met kommagetallen en negatieve getallen.
-
-![Optellen en aftrekken](../beelden/hoofdrekenen-plusmin.svg)
-
-De uitleg kiest de handigste strategie: **compenseren** (`47 + 99 = 47 + 100 − 1`) bij een getal dat bijna
-rond is, anders **splitsen** in honderdtallen, tientallen en eenheden.
-
-![De uitleg met een strategie](../beelden/hoofdrekenen-plusmin-uitleg.svg)
-
-**Per leerjaar**
-
-<!-- auto:leerlijn wiskunde.hoofdrekenen.plusmin -->
-|  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
-|---|---|---|---|---|---|
-| **getallen tot** | 1000 | idem | 10 000 | idem | idem |
-| **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
-| **ook negatieve getallen** | nee | idem | idem | idem | ja |
-| **handig** | schakelen, verhaal | + gelijk_verschil, namen | + welke_manier | idem | idem |
-<!-- /auto -->
-
-**Herkende denkfouten**
-
-<!-- auto:denkfouten wiskunde.hoofdrekenen.plusmin -->
-- bij compenseren de verkeerde kant op verbeterd
-- een tiental of honderdtal vergeten (onthouden)
-- opgeteld en afgetrokken door elkaar
-- bij 'het verschil blijft gelijk' de getallen niet evenveel veranderd
-- som, verschil, product of quotiënt verward
-- de verkeerde bewerking gekozen bij een verhaal
-- een berekening gekozen die niet hetzelfde geeft
-<!-- /auto -->
-
 ## × en : met 10, 100, 1000
 
 Vermenigvuldigen en delen met 10, 100, 1000 (en in het 1ste middelbaar ook met 0,1 en 0,01): de komma
@@ -107,32 +135,12 @@ verschuift.
 - de komma te ver of te weinig geschoven
 <!-- /auto -->
 
-## Verdubbelen en halveren
-
-Het dubbel en de helft uit het hoofd, door te splitsen: het dubbel van 37 = het dubbel van 30 + het dubbel van 7.
-
-![Verdubbelen en halveren](../beelden/hoofdrekenen-dubbel.svg)
-
-**Per leerjaar**
-
-<!-- auto:leerlijn wiskunde.hoofdrekenen.dubbelhelft -->
-|  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
-|---|---|---|---|---|---|
-| **getallen tot** | 50 | 200 | 1000 | idem | 10 000 |
-| **hoogstens cijfers na de komma** | 0 | idem | idem | 1 | 2 |
-<!-- /auto -->
-
-**Herkende denkfouten**
-
-<!-- auto:denkfouten wiskunde.hoofdrekenen.dubbelhelft -->
-- het dubbel en de helft verwisseld
-- een tiental vergeten
-<!-- /auto -->
-
 ## Slim × en : (splitsen)
 
-Vermenigvuldigen en delen door het getal in handige stukken te splitsen. Hier is het **klad verplicht**: het gaat om
-de aanpak. Typ je meteen een antwoord, dan vraagt het programma eerst: "Laat in je klad zien hoe je splitst".
+Vermenigvuldigen en delen door het getal in handige stukken te splitsen. Bij splitsen en compenseren is het **klad
+verplicht** en staat het meteen open: het gaat om de aanpak. Typ je meteen een antwoord, dan vraagt het programma
+eerst: "Laat in je klad zien hoe je splitst". Verder in dit onderwerp: handig schakelen (`5 × 47 × 2`), handig
+rekenen (`190 × 0,5`) en "Welke berekening geeft hetzelfde als 18 × 5?" (kies uit drie).
 
 | Soort | In het klad |
 |---|---|
@@ -172,7 +180,9 @@ wordt het antwoord gewoon nagekeken (met een tweede kans).
 - een berekening gekozen die niet hetzelfde geeft
 <!-- /auto -->
 
-## Spiekbrief
+## Leerstof
+
+`S` in het menu toont de leerstof; tijdens het oefenen staat ze onderaan in het vak **Leerstof** (`PgUp` `PgDn`).
 
 <!-- auto:spiekbrief wiskunde.hoofdrekenen.tafels -->
 ```text
@@ -221,4 +231,4 @@ NEGATIEVE GETALLEN
 <!-- /auto -->
 
 > **Voor het kind:** Lees na een fout de uitleg goed: daar staat een trucje dat je de volgende keer helpt.
-> Met `?` krijg je een tip zonder dat het antwoord verklapt wordt.
+> Met `F1` krijg je een tip zonder dat het antwoord verklapt wordt.

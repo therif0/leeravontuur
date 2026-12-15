@@ -1,8 +1,10 @@
 # Breuken
 
-**Waar:** Leren & oefenen → Wiskunde → **Breuken** · [← terug naar de inhoud](../README.md)
+**Waar:** Hoofdmenu → Wiskunde → **Breuken** · [← terug naar de inhoud](../README.md)
 
-Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees-klad-antwoord): lees, reken in het klad (`Tab`), antwoord; `?` voor een tip, en bij een fout een tweede kans.
+Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees-klad-antwoord): lees, reken in het
+klad (`Tab`), antwoord; `F1` voor een tip, en bij een fout een tweede kans. Een onderwerp kies je zoals bij
+[elk onderwerp](../README.md#een-onderwerp-kiezen): `Enter` = een reeks van 10, `V` = vrij oefenen, `S` = de leerstof.
 
 Breuken met de **breukbalk**: een balk in gelijke stukken (de noemer), waarvan je er een aantal arceert (de
 teller). Verder: gelijkwaardige breuken en vereenvoudigen, vergelijken, optellen en aftrekken, een breuk van een
@@ -31,7 +33,10 @@ Bij "Arceer …" en "Toon … met … stukken" werk je op de breukbalk:
 
 ## Breuken herkennen
 
-Welke breuk is gearceerd (typ de breuk), en zelf een breuk arceren op de balk.
+Welke breuk is gearceerd (typ de breuk), zelf een breuk arceren op de balk, en welke breuk bij de pijl op de
+getallenas staat. Vanaf het 5de ook een onechte breuk als gemengd getal schrijven (`27/7 = 3 6/7`) en het geheel
+zoeken ("5/6 van een strook is 60 cm. Hoe lang is de hele strook?"); in het 6de een breuk als uitkomst van een
+deling ("5 liter over 7 flessen").
 
 **Per leerjaar**
 
@@ -145,8 +150,9 @@ De klassieke fout "tellers én noemers opgeteld" wordt herkend en uitgelegd:
 ## Breuk van een getal
 
 `2/3 van 12`: de bolletjes worden in groepjes verdeeld (de noemer), en de juiste groepjes kleuren mee in de uitleg.
-Vanaf het 5de ook breuk × getal, vanaf het 6de breuk × breuk en breuk : getal, en in het 1ste middelbaar
-breuk : breuk.
+Vanaf het 5de ook getal × breuk (`4 × 2/5`) en breuk × breuk, ook op het rooster: links van de stippellijn staat de
+ene breuk, en daarvan kleur je de andere (`1/3 × 1/4`). Vanaf het 6de: delen met breuken (`4/9 : 5`, `2 : 1/2`,
+`1/7 : 2/3`).
 
 ![Een breuk van een getal](../beelden/breuken-van.svg)
 
@@ -200,7 +206,9 @@ breuk : breuk.
 - tienden en honderdsten verwisseld
 <!-- /auto -->
 
-## Spiekbrief
+## Leerstof
+
+`S` in het menu toont de leerstof; tijdens het oefenen staat ze onderaan in het vak **Leerstof** (`PgUp` `PgDn`).
 
 <!-- auto:spiekbrief wiskunde.breuken.herkennen -->
 ```text

@@ -2,6 +2,17 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.2 — De handleiding: Wiskunde (1)
+De tweede stap van de grote controle: getallen, hoofdrekenen, cijferen, breuken, procenten en meten (omzetten) zijn
+nagekeken en opnieuw beschreven, met nieuwe schermafdrukken.
+- **Cijferen:** een tip (F1) is nu altijd helemaal te lezen. Op een klein venster stond er vroeger maar één regel
+  ("… schrijf 3 en"); nu maakt de Leerstof plaats als de tip niet past.
+- **Breuken:** de balken tonen de breuken zoals in de vraag (2/8 bleef vroeger 1/4). De uitleg zegt niet meer
+  "Vereenvoudig: 97/100 = 97/100" als er niets te vereenvoudigen valt.
+- **Het maatje** zegt bij een fout antwoord niet meer "Bijna!" (dat klopte niet altijd), maar "Kop op!".
+- **Handleiding:** de pagina's van deze zes onderwerpen volgen de menu's van nu (F1 voor een tip, de toetsen V, S, T,
+  Z en H, de leerstof), met de soorten vragen per leerjaar.
+
 ## 0.99.1 — De handleiding: de basis
 De eerste stap van de grote controle naar 1.0.0: elk deel van het programma wordt nagekeken en in de handleiding
 opnieuw beschreven, te beginnen met de basis.
