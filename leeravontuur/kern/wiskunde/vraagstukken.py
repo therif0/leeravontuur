@@ -1713,7 +1713,7 @@ class Schatten(Onderwerp):
             return "Vergelijk met iets dat je kent: een pak suiker weegt 1 kg, een deur is 2 m hoog."
         if v.data.get("soort") == "aantal":
             return "Kijk naar een kwart van het veld: hoeveel stippen ongeveer? Neem dat 4 keer."
-        return "Rond de getallen af en reken ruw: 4 × € 2,95 is ongeveer 4 × € 3."
+        return "Rond de getallen af en reken ruw. Bijvoorbeeld: € 2,95 is ongeveer € 3."
 
     def spiekbrief(self):
         return SPIEKBRIEF
