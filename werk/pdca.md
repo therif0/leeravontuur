@@ -4,7 +4,7 @@
 module `pdca-<n>-<module>` · **Hoort bij:** [autonoom.md](autonoom.md), issue therif0/leeravontuur#141
 
 ## Hervatten
-- **Nu:** module 1 (Wiskunde 1, 0.99.2) op `pdca-1-wiskunde`: PR, samenvoegen bij groene CI; daarna module 2.
+- **Nu:** module 2 (Wiskunde 2, 0.99.3) op `pdca-2-wiskunde`: bewijs, PR, samenvoegen bij groene CI; daarna module 3 (Taal).
 - Per module één PR (0.99.x, herstelversie, geen tag); 1.0.0 is de keuze van de vader.
 
 ## Wat en waarom
@@ -67,6 +67,29 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
   - het maatje zei "Bijna!" bij elk fout antwoord (ook 1 voor 2 000 030): nu "Kop op!".
 - [x] Handleiding: de 6 pagina's (Waar, F1, de toetsen, de volgorde van het menu, Leerstof, de vragen van nu,
   Meten met H, staartdeling per niveau, snel rekenen met T/Z).
+
+## Module 2 · Wiskunde 2 (0.99.3)
+- [x] Inventaris: Tijd, geld en snelheid (4: De klok, Tijd, Geld, Snelheid), Meetkunde (5: Schatkaart, Hoeken,
+  Schaal, Spiegelen, Figuren), Data (3), Vraagstukken (4, met Verhoudingen), en in Meten: Oppervlakte en omtrek,
+  Formules en Meten in het echt (in Maten gemengd).
+- [x] Steekproef 300 vragen per onderwerp × leerjaar: geen crash, geen vraag met twee juiste antwoorden, geen juist
+  antwoord dat fout telt.
+- [x] Een sweep van alle Wiskunde-onderwerpen op 80×24 (F1 drie keer, dan een fout antwoord) + tmux 80×24 van de 19
+  schermen van deze module (vraag, tip, tweede kans, uitleg).
+- [x] Opgelost:
+  - de open tip paste niet op 80×24 onder een hoog model (de klok, het Venndiagram, grafieken, de schatkaart): nu
+    geven de lege rijen en de hint plaats, nooit de vraag;
+  - na het nakijken: bij "Zet de klok" stond onder de klok een vak met alleen "…"; nu staat de uitleg naast de klok,
+    of krijgt ze de rijen die ze nodig heeft; past ze nergens helemaal, dan waar het meeste te lezen is;
+  - vraagstukken: "dus 800 000 cm = 8 km km", "0,5 kg kg", "12 m² m²" (de eenheid twee keer);
+  - "Het juiste antwoord is 180 °" → "180°";
+  - "In een zak zitten 1 groene knikker" → "zit";
+  - de tip bij Kan dat kloppen? noemde "4 × € 2,95" ook als dat niet in de vraag stond.
+- [x] Issue: #189 (een lange uitleg onder een hoog model blijft op 80×24 soms 1 à 3 rijen te kort).
+- [x] Handleiding: Tijd, geld en snelheid, Meetkunde en Vraagstukken in de volgorde van de menu's (Waar, F1, de
+  toetsen, Leerstof); nieuwe pagina Data, kans en logica; Oppervlakte en omtrek, Formules en Meten in het echt bij
+  Meten; Snelheid en Schaal vanaf het 5de (stond 6de); macOS weg (niet meer ondersteund); 36 soorten vragen met
+  een leesbare naam in de tabellen. Schermafdrukken met de menunummers van nu en voor de nieuwe onderwerpen.
 
 ## Keuzes (Claude)
 - De structuurkaart (#176) wordt niet per module bijgewerkt maar één keer op het einde (module 6): elke module

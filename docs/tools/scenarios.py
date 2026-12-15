@@ -52,7 +52,7 @@ def antwoord(d, tekst, tweede_kans=True):
             d.toets(("tekst", tekst), "Enter")
 
 
-def _opnieuw(d):
+def _opnieuw(d, niveau=2):
     """Stoppen (bevestigen als de vraag nog open is) en opnieuw vrij oefenen op Normaal: een nieuwe vraag."""
     d.toets("Escape")
     if "Wil je stoppen" in scherm_tekst(d):
@@ -60,7 +60,7 @@ def _opnieuw(d):
     d.wacht("wat wil je oefenen")
     d.toets("v")
     d.wacht("Hoe moeilijk")
-    d.toets("2")
+    d.toets(str(niveau))
     time.sleep(0.3)
 
 
@@ -376,7 +376,7 @@ def _(d):
 def _(d):
     oefen(d, 1, 2, niveau=3)
     d.wacht("Vrij oefenen")
-    d.zoek("Welk getal staat bij de pijl|°C", OPNIEUW[:2] + ["3"])
+    d.zoek("Welk getal staat bij de pijl|°C", [lambda d: _opnieuw(d, niveau=3)])
     antwoord(d, "1")
     d.foto("getallen-lijn-aflezen", "Aflezen op de getallenlijn of de thermometer")
 
@@ -557,7 +557,7 @@ def _(d):
 def _(d):
     oefen(d, 7, 2)
     d.wacht("Vrij oefenen")
-    d.zoek(r"min = \? u \? min", OPNIEUW)
+    d.zoek(r"\b1[0-5]\d min = \? u \? min", OPNIEUW, keer=250)  # 100 … 159 min: met 100 rekenen geeft een denkfout
     d.foto("tijd-gemengd", "Minuten omzetten in uren en minuten")
     minuten = int(re.search(r"(\d+) min = \? u", scherm_tekst(d)).group(1))
     u, m = divmod(minuten, 100)  # de klassieke fout: rekenen met 100
@@ -671,7 +671,7 @@ def _(d):
 def _(d):
     oefen(d, 6, 9, niveau=3)
     d.wacht("Vrij oefenen")
-    d.zoek("cirkel", OPNIEUW[:2] + ["3"])
+    d.zoek("cirkel", [lambda d: _opnieuw(d, niveau=3)])
     antwoord(d, "1")
     d.foto("meetkunde-formules", "Formules: de cirkel")
 
@@ -707,7 +707,7 @@ def _(d):
 def _(d):
     oefen(d, 8, 1, niveau=4)
     d.wacht("Vrij oefenen")
-    d.zoek(r"het punt \(", OPNIEUW[:2] + ["4"])
+    d.zoek(r"het punt \(", [lambda d: _opnieuw(d, niveau=4)])
     d.toets("Right", "Down", "Down")
     d.foto("meetkunde-assen", "Het assenstelsel (1ste middelbaar)")
 
@@ -749,8 +749,8 @@ def _(d):
 def verhaal(d):
     """De tekst in het kader 'Het verhaal' als één regel."""
     regels = scherm_tekst(d).split("\n")
-    binnen = [r for r in regels if r.strip().startswith("│")]
-    return " ".join(r.strip().strip("│").strip() for r in binnen)
+    binnen = [r.strip()[1:].split("│")[0] for r in regels if r.strip().startswith("│")]  # zonder het Maatje ernaast
+    return " ".join(r.strip() for r in binnen if r.strip())
 
 
 def getal(t):
