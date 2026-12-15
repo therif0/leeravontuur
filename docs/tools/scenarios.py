@@ -19,22 +19,19 @@ def scenario(naam, **opties):
 
 
 def wiskunde(d, domein, onderwerp=None):
-    """Hoofdmenu → Leren & oefenen → Wiskunde → domein (→ onderwerp)."""
-    d.toets("2")
-    d.wacht("Welk vak")
-    d.toets("1")
+    """Hoofdmenu → Wiskunde → domein (→ het onderwerp op plaats `onderwerp`, gemarkeerd met ↓)."""
+    d.toets("3")
     d.wacht("Welk onderwerp")
     d.toets(str(domein))
+    d.wacht("wat wil je oefenen")
     if onderwerp is not None:
-        d.wacht("wat wil je oefenen")
-        d.toets(str(onderwerp))
-        d.wacht("Hoe wil je oefenen")
+        d.toets(*["Down"] * (onderwerp - 1))
 
 
 def oefen(d, domein, onderwerp, vorm=1, niveau=2):
-    """… → onderwerp → vorm (1 vrij, 2 reeks) → niveau (1 makkelijk … 4 heel moeilijk)."""
+    """… → onderwerp → vorm (1 vrij met V, 2 reeks met Enter) → niveau (1 makkelijk … 4 heel moeilijk)."""
     wiskunde(d, domein, onderwerp)
-    d.toets(str(vorm))
+    d.toets("v" if vorm == 1 else "Enter")
     d.wacht("Hoe moeilijk")
     d.toets(str(niveau))
     time.sleep(0.3)
@@ -51,11 +48,23 @@ def antwoord(d, tekst, tweede_kans=True):
     d.toets(("tekst", tekst), "Enter")
     if tweede_kans:
         time.sleep(0.4)
-        if "Probeer nog eens!" in scherm_tekst(d):
+        if re.search(r"Nog niet juist|Probeer nog|tweede kans", scherm_tekst(d)):
             d.toets(("tekst", tekst), "Enter")
 
 
-OPNIEUW = ["Escape", "1", "2"]  # stoppen en opnieuw vrij oefenen op Normaal: een nieuwe vraag
+def _opnieuw(d):
+    """Stoppen (bevestigen als de vraag nog open is) en opnieuw vrij oefenen op Normaal: een nieuwe vraag."""
+    d.toets("Escape")
+    if "Wil je stoppen" in scherm_tekst(d):
+        d.toets("Left", "Enter")
+    d.wacht("wat wil je oefenen")
+    d.toets("v")
+    d.wacht("Hoe moeilijk")
+    d.toets("2")
+    time.sleep(0.3)
+
+
+OPNIEUW = [_opnieuw]  # een stap voor d.toets en d.zoek
 
 
 # ---- basis -----------------------------------------------------------------------------------------------
@@ -75,55 +84,75 @@ def _(d):
 
 @scenario("basis-menus")
 def _(d):
-    d.toets("2")
-    d.wacht("Welk vak")
-    d.foto("basis-vak", "Welk vak?")
-    d.toets("1")
+    d.toets("3")
     d.wacht("Welk onderwerp")
-    d.foto("basis-domeinen", "De domeinen van Wiskunde")
+    d.foto("basis-domeinen", "Wiskunde: de domeinen")
     d.toets("2")
     d.wacht("wat wil je oefenen")
-    d.foto("basis-onderwerpen", "De onderwerpen van Hoofdrekenen")
-    d.toets("1")
-    d.wacht("Hoe wil je oefenen")
-    d.foto("basis-vorm", "Hoe wil je oefenen?")
-    d.toets("1")
+    d.toets("Down", "Down")
+    d.foto("basis-onderwerpen", "Hoofdrekenen: de onderwerpen, onderaan de toetsen van het gemarkeerde onderwerp")
+    d.toets("v")
     d.wacht("Hoe moeilijk")
     d.foto("basis-niveau", "Hoe moeilijk?")
 
 
+TAFEL = r"\A(?:.*\n){3}│\s+\d+\s+[×:]\s+\d+\s+=\s"  # de vraag (4de regel) is een gewone tafel, zonder rest
+
+
+def vraagregel(d):
+    """De eerste regel van het vak Vraag (de 4de regel van het scherm), zonder de randen."""
+    return scherm_tekst(d).split("\n")[3].split("│")[1]
+
+
+def tafel(d):
+    """Het antwoord op de rekenvraag die nu op het scherm staat (een tafel, met haakjes of rekenvolgorde), of "1"
+    als het geen gewone rekenvraag is (bv. delen met rest): dan is het fout, wat de reeks toch nodig heeft."""
+    from fractions import Fraction
+    m = re.fullmatch(r"\s*([\d ()+−×:]+?)\s*=\s*", vraagregel(d))
+    if not m:
+        return "1"
+    som = m.group(1).replace("×", "*").replace(":", "/").replace("−", "-")
+    uit = eval(re.sub(r"(\d+)", r"Fraction(\1)", som), {"Fraction": Fraction})  # noqa: S307 (ons eigen scherm)
+    return str(uit) if uit.denominator == 1 else "1"
+
+
 @scenario("basis-oefenen")
 def _(d):
-    oefen(d, 2, 1)
+    oefen(d, 2, 3)  # Tafels, vrij oefenen, Normaal
     d.wacht("Vrij oefenen")
-    d.foto("basis-vraag", "Een vraag")
-    d.toets("?")
-    d.foto("basis-tip", "Een tip met ?")
-    vraag = re.search(r"(\d+) ([×:]) (\d+) =", scherm_tekst(d))
-    a, op, b = int(vraag.group(1)), vraag.group(2), int(vraag.group(3))
-    antwoord(d, str(a * b if op == "×" else a // b))
+    d.zoek(TAFEL, OPNIEUW)
+    d.foto("basis-vraag", "Een vraag: links de vraag, het klad en de tip, onderaan de Leerstof, rechts het maatje")
+    d.toets("F1")
+    d.foto("basis-tip", "Een tip met F1")
+    antwoord(d, tafel(d))
     d.foto("basis-juist", "Een juist antwoord")
     d.toets("Enter")
-    antwoord(d, "1")
-    d.foto("basis-fout", "Een fout antwoord, met uitleg")
+    d.zoek(TAFEL, OPNIEUW)
+    antwoord(d, "1", tweede_kans=False)
+    d.foto("basis-tweede-kans", "Fout: een tweede kans")
+    antwoord(d, "1", tweede_kans=False)
+    d.foto("basis-fout", "Weer fout: het juiste antwoord en de uitleg")
+
+
+@scenario("basis-rustig")
+def _(d):
+    oefen(d, 2, 1)  # optellen en aftrekken: met een klad
+    d.wacht("Vrij oefenen")
+    d.zoek(r"\A(?:.*\n){3}│\s+\d+ \+ \d+ \+ \d+ =\s", OPNIEUW)
+    d.toets("F3")
+    d.foto("basis-rustig", "Rustig (F3): alleen de vraag en het klad")
 
 
 @scenario("basis-reeks")
 def _(d):
-    oefen(d, 2, 1, vorm=2)
-    d.wacht("Vraag 1 van 10")
+    oefen(d, 2, 3, vorm=2)
+    d.wacht("van 10")
     d.foto("basis-reeks-vraag", "Een reeks van 10")
     for i in range(10):
-        vraag = re.search(r"(\d+) ([×:]) (\d+) =", scherm_tekst(d))
-        juist = i not in (3, 7) and vraag
-        if juist:
-            a, op, b = int(vraag.group(1)), vraag.group(2), int(vraag.group(3))
-            antwoord(d, str(a * b if op == "×" else a // b))
-        else:
-            antwoord(d, "1")
+        antwoord(d, "1" if i in (3, 7) else tafel(d))
         d.toets("Enter")
-    d.wacht("Je score")
-    d.foto("basis-reeks-rapport", "Het rapport na een reeks")
+    d.wacht("F.*fouten opnieuw")
+    d.foto("basis-reeks-rapport", "Het resultaat na een reeks")
     d.toets("f")
     d.foto("basis-fouten-opnieuw", "Fouten opnieuw")
 
@@ -264,21 +293,19 @@ def _(d):
 
 @scenario("werkwijze")
 def _(d):
-    oefen(d, 2, 2)  # optellen en aftrekken
+    """Schakelen in het klad: a + b + c, eerst de twee getallen die samen rond zijn (74 + 26 = 100, 100 + 59)."""
+    from itertools import permutations
+    oefen(d, 2, 1)  # optellen en aftrekken
     d.wacht("Vrij oefenen")
-    d.zoek(r"\d+ \+ \d+ =", OPNIEUW)
-    m = re.search(r"(\d+) \+ (\d+) =", scherm_tekst(d))
-    a, b = int(m.group(1)), int(m.group(2))
-    d.toets("Tab")
-    rond = -(-b // 10) * 10  # naar boven afgerond op een tiental
-    d.toets(("tekst", f"{a} + {rond} = {a + rond}"), "Enter")
-    if rond != b:
-        d.toets(("tekst", f"{a + rond} - {rond - b} = {a + b}"), "Enter")
+    vraag = r"\A(?:.*\n){3}│\s+(\d+) \+ (\d+) \+ (\d+) =\s"
+    d.zoek(vraag, OPNIEUW)
+    getallen = [int(x) for x in re.search(vraag, scherm_tekst(d)).groups()]
+    x, y, z = next((p for p in permutations(getallen) if (p[0] + p[1]) % 10 == 0), getallen)
+    d.toets("Tab", ("tekst", f"{x} + {y} = {x + y}"), "Enter", ("tekst", f"{x + y} + {z} = {x + y + z}"), "Enter")
     d.foto("werkwijze-klad", "Rekenen in het klad: Tab, een rekenregel, Enter (✔ of ✘)")
     d.toets("Tab")
-    antwoord(d, str(a + b + 10), tweede_kans=False)
-    d.foto("werkwijze-tweede-kans", "Fout: een hulpje en een tweede kans")
-    antwoord(d, str(a + b + 10), tweede_kans=False)
+    antwoord(d, str(x + y + z + 10), tweede_kans=False)
+    antwoord(d, str(x + y + z + 10), tweede_kans=False)
     d.foto("werkwijze-zo-kan-het", "Weer fout: het antwoord en 'Zo kan het:' in klad-regels")
 
 
@@ -318,7 +345,7 @@ def _(d):
 def _(d):
     oefen(d, 3, 3)
     d.wacht("Vrij oefenen")
-    d.zoek("deelbaar door", ["Escape", "1", "2"])
+    d.zoek("deelbaar door", OPNIEUW)
     antwoord(d, "nee")
     d.foto("getallen-deelbaarheid", "Deelbaarheid")
 

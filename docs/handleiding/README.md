@@ -1,15 +1,16 @@
 # Handleiding Leeravontuur
 
-> **Let op:** sinds versie 0.20.0 zijn de menu's anders (Wiskunde › domein › onderwerp, met toetsen per
-> onderwerp; Opties is verhuisd). Deze handleiding en de schermafdrukken tonen nog de menu's van 0.19. Ze worden
-> later in één keer herschreven. Wat er veranderde, staat in de [CHANGELOG](../../CHANGELOG.md).
-
-Leeravontuur ("Jij en de leerstof.") is een leerprogramma van **Solve It Now** voor kinderen in
-Vlaanderen. Deze handleiding is voor de ouder en de leerkracht: wat elk onderdeel leert, welke keuzes er zijn,
-hoe je iets doet en wat het programma herkent als het kind een denkfout maakt.
+Leeravontuur ("Jij en de leerstof.") is een leerprogramma van **Solve It Now** voor kinderen in Vlaanderen, met
+drie vakken: **Wiskunde**, **Taal** en **Frans**. Deze handleiding is voor wie het kind begeleidt: de ouder, de
+leerkracht of de coach. Ze zegt wat elk onderdeel leert, welke keuzes er zijn, hoe je iets doet en welke denkfouten
+het programma herkent. Het kind zelf heeft ze niet nodig: elk scherm zegt onderaan welke toetsen werken.
 
 De schermafdrukken zijn echte beelden van het programma (80 × 24 tekens), met het voorbeeldkind Imrane uit het
-5de leerjaar. Bij jou kunnen de getallen in de vragen anders zijn: elke vraag wordt nieuw gemaakt.
+5de leerjaar. Bij jou kunnen de vragen anders zijn: elke vraag wordt nieuw gemaakt.
+
+> **Bezig:** deze handleiding wordt in 0.99.x vak per vak nagekeken en herschreven (de basis hieronder is af). Tot
+> een pagina nagekeken is, kunnen de menu's erin nog die van een oudere versie zijn; wat er veranderde, staat in de
+> [CHANGELOG](../../CHANGELOG.md).
 
 ## Inhoud
 
@@ -19,14 +20,16 @@ De schermafdrukken zijn echte beelden van het programma (80 × 24 tekens), met h
 - [Bedienen: toetsen en muis](#bedienen-toetsen-en-muis)
 - [Een onderwerp kiezen](#een-onderwerp-kiezen)
 - [Niveaus: Makkelijk tot Heel moeilijk](#niveaus-makkelijk-tot-heel-moeilijk)
+- [Het oefenscherm](#het-oefenscherm)
 - [De vaste werkwijze: lees, klad, antwoord](#de-vaste-werkwijze-lees-klad-antwoord)
 - [Vrij oefenen](#vrij-oefenen)
 - [Een reeks van 10 en fouten opnieuw](#een-reeks-van-10-en-fouten-opnieuw)
 - [Punten](#punten)
 
-**Deel 1: Wiskunde**
+**Deel 1: Wiskunde** (Getallen, Hoofdrekenen, Cijferen, Breuken, Procenten, Meten, Tijd, geld en snelheid,
+Meetkunde, Data, kans en logica, Vraagstukken)
 1. [Eenheden](wiskunde/eenheden.md): lengte, massa, inhoud, oppervlakte en volume omzetten, met de eenhedentabel
-2. [Hoofdrekenen](wiskunde/hoofdrekenen.md): tafels, plus en min, × en : met 10/100/1000, verdubbelen en halveren,
+2. [Hoofdrekenen](wiskunde/hoofdrekenen.md): plus en min, verdubbelen en halveren, tafels, × en : met 10/100/1000,
    slim × en : met splitsen
 3. [Getallen](wiskunde/getallen.md): plaatswaarde, afronden, deelbaarheid, de getallenlijn
 4. [Cijferen](wiskunde/cijferen.md): optellen, aftrekken en vermenigvuldigen onder elkaar, de staartdeling
@@ -37,12 +40,17 @@ De schermafdrukken zijn echte beelden van het programma (80 × 24 tekens), met h
 9. [Vraagstukken](wiskunde/vraagstukken.md): verhaaltjes in 4 stappen (lezen, plannen, rekenen in het klad,
    controleren), met tips en een tweede kans
 
-**Deel 2: de rest van het programma**
-- [Snelrekenen](snelrekenen.md)
+**Deel 2: Taal** (Zinsontleding, Werkwoordspelling, Woordsoorten, Spelling, Woordenschat, Begrijpend lezen): volgt.
+
+**Deel 3: Frans** (Woordenschat, Lidwoorden en naamwoorden, Werkwoorden, Voornaamwoorden, Zinnen en vragen, Lezen en
+vertalen, Cultuur, Van buiten leren, Door elkaar): volgt.
+
+**Deel 4: de rest van het programma**
+- [Snelrekenen](snelrekenen.md): 60 seconden of 20 sommen
 - [Herhalen (de herhaalbak)](herhalen.md)
 - [Mijn avatar en de winkel](avatar-en-winkel.md)
-- [Spiekbrieven](spiekbrieven.md)
-- [Opties](opties.md)
+- [Spiekbrieven](spiekbrieven.md): de Leerstof
+- [Opties](opties.md): wat de ouder per kind instelt (Weergave)
 - [Zeg het ons](zeg-het-ons.md)
 - [Het ouderdeel](ouderdeel.md): rapporten, kinderen, punten, wachtwoord, opmerkingen
 - [Startargumenten](startargumenten.md): alle opties om het programma te starten
@@ -52,12 +60,16 @@ De schermafdrukken zijn echte beelden van het programma (80 × 24 tekens), met h
 
 ## Starten en een kind kiezen
 
-Start het programma met `python3 leeravontuur.py` in de map van het programma (op Windows: `python leeravontuur.py`,
-of dubbelklik op de snelkoppeling). Hoe je het installeert, staat in de [README](../../README.md).
+Start het programma met `python3 leeravontuur.py` in de map van het programma (op Windows: dubbelklik op
+`leeravontuur-win.bat`, of `python leeravontuur.py`). Hoe je het installeert, staat in de [README](../../README.md).
+
+Is het venster kleiner dan 120 × 40, dan zegt het eerste scherm (**Venster**) hoe groot het nu is en wat je wint met
+een groter venster. Sleep de rand groter of zet het venster op volledig scherm; met `Enter` ga je toch verder.
+Alles werkt vanaf 80 × 24; groter is rustiger (het klad staat dan altijd naast de vraag).
 
 ![Het startscherm](beelden/basis-start.svg)
 
-Druk op een toets (of Enter). Daarna kies je wie er oefent:
+Druk op een toets (of `Enter`). Daarna kies je wie er oefent:
 
 ![Wie ben jij?](beelden/basis-kind-kiezen.svg)
 
@@ -72,59 +84,63 @@ Druk op een toets (of Enter). Daarna kies je wie er oefent:
 
 | Keuze | Wat het doet |
 |---|---|
-| **1. ▶ Verder** | Gaat verder waar je gebleven was. Staan er herhaalvragen klaar, dan eerst die. Ernaast staat wat er komt. |
-| **2. Leren & oefenen** | Een vak, een domein en een onderwerp kiezen (zie hieronder). |
-| **3. Snelrekenen** | Tegen de klok rekenen, met records. Zie [Snelrekenen](snelrekenen.md). |
-| **4. Herhalen (n)** | De vragen die je moeilijk vond, met nieuwe getallen. Het getal = hoeveel er vandaag klaarstaan. Zie [Herhalen](herhalen.md). |
-| **5. Mijn avatar** | Je avatar, de winkel, je kast en je punten. Zie [Mijn avatar en de winkel](avatar-en-winkel.md). |
-| **6. Spiekbrieven** | De uitleg van elk domein om terug te lezen. Zie [Spiekbrieven](spiekbrieven.md). |
-| **7. Opties** | Kleuren, muis, avatar, typrichting … Zie [Opties](opties.md). |
-| **8. Wissel van kind** | Terug naar "Wie ben jij?". |
+| **1. ▶ Verder** | Gaat verder met de vorige oefening (ernaast staat welke). Was die af en staan er herhaalvragen klaar, dan vraagt het programma eerst: *Eerst herhalen* of *Verder*. |
+| **2. Herhalen (n)** | De vragen die je moeilijk vond, met nieuwe getallen, en gemengd oefenen. Het getal = hoeveel er vandaag klaarstaan. Zie [Herhalen](herhalen.md). |
+| **3. Wiskunde**, **4. Taal**, **5. Frans** | Een vak: daarna kies je een domein en een onderwerp (zie hieronder). |
+| **6. Leerstof** | De uitleg (spiekbrief) van elk domein, om terug te lezen. Zie [Spiekbrieven](spiekbrieven.md). |
+| **7. Mijn avatar** | Je avatar, je kast en de schermkleuren. Zie [Mijn avatar en de winkel](avatar-en-winkel.md). |
+| **8. Winkel** | Iets kopen met je punten. |
 | **9. Zeg het ons** | Schrijf wat je leuk, moeilijk of kapot vindt. Zie [Zeg het ons](zeg-het-ons.md). |
-| **0. Stoppen** | Het programma sluiten. Alles is al bewaard. |
+| **0. Stoppen** | Terug naar het beginscherm (een ander kind kan dan kiezen). Alles is al bewaard. Heeft de ouder Stoppen op slot gezet, dan vraagt het programma eerst de ouderpin. |
 
-Rechts staat je **avatar** met je **punten**. Bovenaan rechts staat na een tijdje **Vandaag: x/y juist**.
+Rechts staat je **avatar** met je **punten**. Bovenaan rechts staat **Vandaag: x/y juist** zodra je vandaag
+geoefend hebt. Wat vroeger bij Opties stond (kleuren, muis, typrichting …), zet de ouder nu per kind in het
+ouderdeel (Kinderen › Weergave, zie [Opties](opties.md)); de schermkleuren kiest het kind zelf bij Mijn avatar.
 
 ## Bedienen: toetsen en muis
 
-Bovenaan staat de **kruimel**: waar je bent (bv. `Leeravontuur › Leren › Wiskunde › Breuken`). Onderaan staat de
-**knoppenbalk** met de toetsen die nu werken. Elke knop kun je ook **aanklikken**.
+Bovenaan staat de **kruimel**: waar je bent (bv. `Leeravontuur › Wiskunde › Hoofdrekenen › Tafels › Vrij
+oefenen`). Klik op een stuk van de kruimel om daarheen terug te gaan. Onderaan staat de **knoppenbalk** met de
+toetsen die nu werken. Elke knop kun je ook **aanklikken**.
 
 | Toets | Wat het doet |
 |---|---|
 | `↑` `↓` of het scrollwiel | Een keuze kiezen in een menu; scrollen in een lange tekst. |
 | `Enter` | Kiezen, een antwoord nakijken, naar de volgende vraag. |
 | Een cijfer (`1` … `9`, `0`) | Meteen die keuze in een menu. |
-| `Esc` | Terug (een menu hoger), of stoppen met oefenen. |
-| `?` | Een tip bij de vraag (bij cijferen: hulp bij het vakje waar je staat). |
+| `Esc` | Terug (een menu hoger), of stoppen met oefenen. Is de vraag nog niet nagekeken, dan vraagt het programma eerst of je wil stoppen. |
+| `Tab` | Naar het klad en terug naar het antwoord. |
+| `F1` | Een tip bij de vraag; na de laatste tip de Leerstof. |
+| `F3` | **Rustig**: alleen de vraag en het klad (nog eens `F3` = alles terug). Het programma onthoudt dat per kind. |
+| `PgUp` `PgDn` | De Leerstof onderaan het scherm doorbladeren. |
 | Muisklik | Een keuze, een knop, een vakje, een stuk van de breukbalk, een streepje op de getallenlijn … |
 
 Kommagetallen typ je met een **komma**: `0,25` (een punt mag ook). Een negatief getal met een min: `-5`.
 Een eenheid achter je antwoord mag (`3,5 km`), het programma kijkt alleen naar het getal.
 
-> Werkt de muis niet goed, of wil je tekst selecteren om te kopiëren? Zet de muis uit bij [Opties](opties.md) of
-> start met `--geen-muis` (zie [Startargumenten](startargumenten.md)).
+> Werkt de muis niet goed, of wil je tekst selecteren om te kopiëren? Zet de muis uit in het ouderdeel (Kinderen ›
+> Weergave) of start met `--geen-muis` (zie [Startargumenten](startargumenten.md)).
 
 ## Een onderwerp kiezen
 
-**Leren & oefenen → Wiskunde** toont de domeinen:
+Een vak (bv. **Wiskunde**) toont zijn domeinen:
 
-![De domeinen van Wiskunde](beelden/basis-vak.svg)
-![De domeinen van Wiskunde](beelden/basis-domeinen.svg)
+![Wiskunde: de domeinen](beelden/basis-domeinen.svg)
 
-Elk domein heeft zijn onderwerpen, bv. bij Hoofdrekenen:
+Een domein toont zijn onderwerpen. Je kiest er een met `↑` `↓` (of een klik) en dan met een **toets** hoe je
+oefent. Onderaan staan alleen de toetsen die bij het gemarkeerde onderwerp horen:
 
-![De onderwerpen van Hoofdrekenen](beelden/basis-onderwerpen.svg)
+![Hoofdrekenen: de onderwerpen](beelden/basis-onderwerpen.svg)
 
-Dan kies je **hoe** je oefent:
+| Toets | Wat het doet |
+|---|---|
+| `Enter` | **Reeks van 10**: 10 vragen na elkaar, op het einde je score en uitleg bij elke fout. (Bij een leestekst: één tekst met zijn vragen.) |
+| `V` | **Vrij oefenen**: zoveel vragen als je wil, na elk antwoord meteen uitleg. |
+| `S` | De **Leerstof** van dit onderwerp (de spiekbrief). |
+| `T`, `Z` | **60 seconden** en **20 sommen**: [snelrekenen](snelrekenen.md), bij de onderwerpen van Hoofdrekenen. |
+| `H` | De **tabel-oefening** van Eenheden (zie [Eenheden](wiskunde/eenheden.md)). |
 
-![Hoe wil je oefenen?](beelden/basis-vorm.svg)
-
-- **Vrij oefenen**: zoveel vragen als je wil. Na elk antwoord krijg je meteen uitleg.
-- **Reeks van 10**: 10 vragen na elkaar; op het einde je score en uitleg bij elke fout.
-- **Spiekbrief**: de uitleg van het domein (hetzelfde als bij [Spiekbrieven](spiekbrieven.md)).
-
-Eenheden heeft een eigen scherm met ook een **tabel-oefening**; zie [Eenheden](wiskunde/eenheden.md).
+Veel domeinen hebben onderaan ook **Gemengd**: vragen van alle onderwerpen van dat domein door elkaar.
 
 ## Niveaus: Makkelijk tot Heel moeilijk
 
@@ -139,55 +155,69 @@ De niveaus zijn **relatief tegenover het leerjaar van het kind**:
 | Moeilijk | een leerjaar hoger | 15 |
 | Heel moeilijk | twee leerjaren hoger | 20 |
 
-Het leerjaar van het kind stelt de ouder in (ouderdeel → Kinderen). Bestaat een onderwerp nog niet in een
-leerjaar, dan staat er "(nog niet in dit leerjaar)" en kun je dat niveau niet kiezen. Wat er per leerjaar aan bod
-komt, staat bij elk onderwerp in een tabel **Per leerjaar**.
+Het leerjaar van het kind stelt de ouder in (ouderdeel › Kinderen). Bestaat een onderwerp nog niet in een
+leerjaar, dan staat er "(pas vanaf het …)" en kies je een ander niveau. Wat er per leerjaar aan bod komt, staat bij
+elk onderwerp in een tabel **Per leerjaar**. Frans begint op school in het 5de leerjaar: voor een kind uit
+het 5de heet Makkelijk daarom "begin Frans, 5de leerjaar" (de eerste woorden en zinnen).
+
+## Het oefenscherm
+
+Elke oefening staat in **vakken**, overal op dezelfde plaats:
+
+![Een vraag](beelden/basis-vraag.svg)
+
+- **Vraag** (links boven): de vraag en je antwoord. Bovenaan zie je hoeveel je al juist had en je punten.
+- **Klad** (ernaast, of eronder op een klein scherm): je rekenregels.
+- **Tip**: wat `F1` je zegt.
+- **Leerstof** (onderaan): de uitleg die bij deze vraag hoort.
+- **Maatje** (rechts): je avatar, die meekijkt en een woordje zegt.
+
+Met `F3` (**Rustig**) blijven alleen de vraag en het klad over, voor wie liever niets anders ziet:
+
+![Rustig](beelden/basis-rustig.svg)
 
 ## De vaste werkwijze: lees, klad, antwoord
 
 Elke oefening werkt op dezelfde manier. Zo moet een kind het maar één keer leren.
 
-1. **Lees** de vraag bovenaan.
+1. **Lees** de vraag.
 2. **Reken in het klad**, zoals op papier. `Tab` gaat naar het klad (of klik op "Klad"). Typ een rekenregel, bv.
    `70 : 7 = 10` of `47 + 100 = 147`, en druk Enter: elke regel krijgt meteen ✔ (klopt) of ✘ (rekenfout), met een
    hint die het antwoord niet verklapt. Je typt `x` voor maal en `:` voor delen. Een lege regel + Enter (of `Tab`)
    = terug naar het antwoord. Backspace op een lege regel of een klik op een regel haalt ze terug.
-3. **Antwoord** in het antwoordvak, en Enter.
+3. **Antwoord** in het vak Vraag, en Enter.
 
 Verder overal hetzelfde:
 
-- **`?` = de volgende tip**, telkens een beetje meer, maar nooit het antwoord:
-  1. de aanpak ("Maak er eerst een rond getal van");
-  2. het begin van het klad ("Begin je klad zo: 47 + 100 = …");
-  3. hulp bij de eerste regel in je klad die niet klopt.
+- **`F1` = de volgende tip**, telkens een beetje meer, maar nooit het antwoord (bv. eerst de aanpak, dan het begin
+  van het klad, dan hulp bij de eerste regel in je klad die niet klopt). Na de laatste tip opent `F1` de Leerstof.
 - **Fout? Een tweede kans.** Het programma zegt wat er misliep (als het de denkfout herkent) en vraagt om klad te
   maken. Is het ook de tweede keer fout, dan krijg je het antwoord en de uitwerking. Pas juist na een tweede kans =
   de helft van de punten, en de vraag komt in de [herhaalbak](herhalen.md).
-  Geen tweede kans bij ja/nee en bij <, >, = (dan zou raden te makkelijk zijn).
+  Geen tweede kans bij ja/nee, bij <, >, = en bij een keuze uit enkele antwoorden: dan zou raden te makkelijk zijn.
+  Oefeningen met een eigen scherm (cijferen, vraagstukken, zinsontleding …) hebben hun eigen hulp; die staat bij het
+  onderwerp.
 - **Na het nakijken: "Zo kan het:"**, de oplossing in klad-regels, zoals je ze zelf kunt typen, met het waarom
   eronder.
 
 ![Rekenen in het klad](beelden/werkwijze-klad.svg)
 
-![Een tweede kans](beelden/werkwijze-tweede-kans.svg)
+![Een tweede kans](beelden/basis-tweede-kans.svg)
 
 ![Zo kan het](beelden/werkwijze-zo-kan-het.svg)
 
 Klad is er bij elke oefening waarin gerekend wordt: hoofdrekenen (behalve een tafel uit het hoofd), procenten,
 breuk van een getal, breuken optellen, tijd, geld, snelheid, rekenen met de klok, formules en schaal. Bij **slim × en
 : (splitsen)** is het klad verplicht: daar gaat het om de aanpak. Waar niets te rekenen valt (de klok lezen, het
-honderdveld, de getallenlijn …) zijn er dezelfde toetsen, tips en tweede kans, maar geen klad. Cijferen heeft het
-rooster en de staartdeling: dat is daar het klad. [Snelrekenen](snelrekenen.md) heeft geen klad, tips of tweede
-kans: daar gaat het om snel.
+honderdveld, de getallenlijn, Taal en Frans …) zijn er dezelfde toetsen, tips en tweede kans, maar geen klad.
+Cijferen heeft het rooster en de staartdeling: dat is daar het klad. [Snelrekenen](snelrekenen.md) heeft geen klad,
+tips of tweede kans: daar gaat het om snel.
 
 ## Vrij oefenen
 
-Elke vraag staat links; rechts kijkt het **oefenmaatje** (je avatar) mee. Typ je antwoord en druk Enter (zie
-[de vaste werkwijze](#de-vaste-werkwijze-lees-klad-antwoord)).
+Typ je antwoord en druk Enter (zie [de vaste werkwijze](#de-vaste-werkwijze-lees-klad-antwoord)).
 
-![Een vraag](beelden/basis-vraag.svg)
-
-- Met `?` krijg je een **tip**, zonder het antwoord te verklappen:
+- Met `F1` krijg je een **tip**, zonder het antwoord te verklappen:
 
   ![Een tip](beelden/basis-tip.svg)
 
@@ -195,9 +225,9 @@ Elke vraag staat links; rechts kijkt het **oefenmaatje** (je avatar) mee. Typ je
 
   ![Een juist antwoord](beelden/basis-juist.svg)
 
-- Fout: eerst een tweede kans. Weer fout: ✘, het juiste antwoord en de uitwerking ("Zo kan het:"). Herkent het
-  programma een **denkfout**, dan staat die er eerst bij (bij elk onderwerp staat welke denkfouten het herkent).
-  Het maatje geeft een kleine hint.
+- Fout: eerst een tweede kans. Weer fout: ✘, het juiste antwoord en de uitleg. Herkent het programma een
+  **denkfout**, dan staat die er eerst bij (bij elk onderwerp staat welke denkfouten het herkent). Het maatje geeft
+  een kleine hint.
 
   ![Een fout antwoord](beelden/basis-fout.svg)
 
@@ -207,14 +237,14 @@ kleurenblind-thema. Met `Enter` ga je naar de volgende vraag, met `Esc` stop je.
 
 ## Een reeks van 10 en fouten opnieuw
 
-Bovenaan zie je hoeveel vragen je al had (● juist of fout, ◉ waar je nu bent).
+Bovenaan zie je hoe ver je bent: ✔ juist, ✘ fout, ◉ waar je nu bent.
 
 ![Een reeks van 10](beelden/basis-reeks-vraag.svg)
 
-Na de reeks: je score, je punten, je gemiddelde tijd en bij elke fout wat je schreef, het juiste antwoord en de
-uitleg (scrollen met `↑` `↓`).
+Na de reeks: je score, je punten en bij elke fout wat je schreef, het juiste antwoord en de uitleg (scrollen met
+`↑` `↓`). Liet de ouder de timer zichtbaar, dan staat er ook je gemiddelde tijd.
 
-![Het rapport na een reeks](beelden/basis-reeks-rapport.svg)
+![Het resultaat na een reeks](beelden/basis-reeks-rapport.svg)
 
 - `F` (**fouten opnieuw**): precies dezelfde vragen nog eens (voor de helft van de punten).
 - `G` (**gelijkaardig**): dezelfde soort vragen met nieuwe getallen.
