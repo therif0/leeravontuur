@@ -1,7 +1,8 @@
 # Splitsbenen: splitsen en aanvullen
 
-**Status:** voorstel (15/12/2026; de vader vroeg het, met een foto van twee splitskaartjes: 3 en 4 → ▢, 8 → 5 en ▢).
-Er wordt niets gebouwd voor de vader "actie" zegt. · **Hoort bij:** [getallen-tot-100](getallen-tot-100.md) (het
+**Status:** geparkeerd (de vader, 15/12/2026): komt later, met de uitbreiding naar een groter publiek (L1–L2).
+Voorstel van 15/12 (de vader vroeg het, met een foto van twee splitskaartjes: 3 en 4 → ▢, 8 → 5 en ▢). Er wordt
+niets gebouwd voor de vader "actie" zegt. · **Hoort bij:** [getallen-tot-100](getallen-tot-100.md) (het
 splitshuisje voor L1–L2)
 
 ## Waarom
@@ -71,6 +72,10 @@ Het splitsbeen zoals op het kaartje, in het vak **Vraag**:
   - de vriendjes van 10 (1 + 9, 2 + 8 …);
   - vriendjes van 100: de tientallen tot 9, de eenheden tot 10 (37 + 63);
   - hetzelfde bij 1 000 en bij 1 (0,35 + 0,65).
+
+## Gekozen
+- **15/12 (de vader):** dit hoort bij wat later komt, om Leeravontuur uit te breiden naar een groter publiek (Wiskunde
+  L1–L2). Nu niet bouwen. De open vragen hieronder blijven tot dan open.
 
 ## Open vragen (de vader beslist)
 1. **Voor wie?**
