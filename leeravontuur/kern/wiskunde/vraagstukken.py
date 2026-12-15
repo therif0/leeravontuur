@@ -445,7 +445,7 @@ class PerKg(Structuur):
                "kg")
         b.stap("×", ["kg", "k"], "t", "de prijs die {wie} betaalt",
                "1 kg kost de prijs per kg; voor een ander gewicht vermenigvuldig je met het aantal kg.",
-               "{kg} kg van {k} per kg: {kg} × {k}.", "€")
+               "{kg} van {k} per kg: {kg} × {k}.", "€")
         if variant == "wissel":
             b.geg("b", _briefje(b, b.w["t"]), "het bedrag waarmee {wie} betaalt", "€")
             b.stap("−", ["b", "t"], "w", "het wisselgeld", "Wisselgeld = wat je betaalt − wat het kost.",
@@ -656,7 +656,7 @@ class Snelheid(Structuur):
             b.geg("t", minuten, "hoe lang {wie} onderweg is", "min")
             b.stap("omzet", ["t", F(1, 60)], "u", "de tijd in uren",
                    "De snelheid is per uur: zet de minuten eerst om naar uren (60 min = 1 u).",
-                   "60 min = 1 u, dus {t} = {u} u.", "u")
+                   "60 min = 1 u, dus {t} = {u}.", "u")
             b.stap("×", ["u", "v"], "s", "de afstand", "Elk uur kom je even ver: vermenigvuldig met het aantal uren.",
                    "{u} uur aan {v}: {u} × {v}.", "km")
             if minuten < 60:
@@ -693,13 +693,13 @@ class Tegels(Structuur):
             q = b.bedrag(*item["prijs"])
             b.geg("q", q, "de prijs per m²", "€")
             b.stap("×", ["a", "q"], "k", "de prijs van de {bedek.mv}", "Elke m² kost evenveel: vermenigvuldig.",
-                   "{a} m² aan {q} per m²: {a} × {q}.", "€")
+                   "{a} aan {q} per m²: {a} × {q}.", "€")
             extra = 2 * (l + br) * q
         else:
             n = b.getal(*item["per"])
             b.geg("n", n, "het aantal {bedek.mv} per m²")
             b.stap("×", ["a", "n"], "t", "het aantal {bedek.mv}", "Voor elke m² evenveel: vermenigvuldig.",
-                   "{a} m² met elk {n} {bedek.mv}: {a} × {n}.")
+                   "{a} met elk {n} {bedek.mv}: {a} × {n}.")
             extra = 2 * (l + br) * n
         b.extra.append(("vs_omtrek", F(extra), "Je rekende met de omtrek (rondom). Tegels liggen óp de vloer: "
                                               "oppervlakte = lengte × breedte."))
@@ -719,7 +719,7 @@ class Schaal(Structuur):
                "1 cm op de kaart is in het echt zoveel cm als de schaal zegt: vermenigvuldig.",
                "{k} op de kaart, schaal {s}: {k} × " + fmt_groot(s) + ".", "cm")
         b.stap("omzet", ["c", F(1, 100000)], "km", "de echte lengte in km",
-               "Zet de cm om naar km (100 000 cm = 1 km).", "100 000 cm = 1 km, dus {c} = {km} km.", "km")
+               "Zet de cm om naar km (100 000 cm = 1 km).", "100 000 cm = 1 km, dus {c} = {km}.", "km")
         b.kan(F(k) / 10, None, "Met deze schaal is elke cm op de kaart minstens 100 m in het echt.")
 
 
@@ -735,10 +735,10 @@ class Lint(Structuur):
         b.geg("m", m, "de lengte van {de:ding}", "m")
         b.geg("c", c, "de lengte van één stuk", "cm")
         b.stap("omzet", ["m", 100], "cm", "de lengte in cm", "De stukken zijn in cm: zet eerst om (1 m = 100 cm).",
-               "1 m = 100 cm, dus {m} = {cm} cm.", "cm")
+               "1 m = 100 cm, dus {m} = {cm}.", "cm")
         if variant == "stukken":
             b.stap(":", ["cm", "c"], "n", "het aantal stukken", "Hoeveel keer past één stuk erin? Deel.",
-                   "{cm} cm in stukken van {c}: {cm} : {c}.")
+                   "{cm} in stukken van {c}: {cm} : {c}.")
             b.kan(1, m * 100, "Je kan niet meer stukken knippen dan er cm zijn.")
         else:
             b.stap("rest", ["cm", "c"], "r", "wat er overblijft", "Deel: wat overblijft, is de rest.",

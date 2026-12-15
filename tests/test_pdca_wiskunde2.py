@@ -82,3 +82,26 @@ class TestDeHeleUitleg(Basis):
         beeld = [b for b in scherm.beelden if "✘" in b][-1]
         self.assertIn("Zo kan het:", beeld)
         self.assertNotIn("Wat ging er mis?", beeld)
+
+
+class TestGeenDubbeleEenheid(Basis):
+    """De stappen van een vraagstuk zeiden "dus 800 000 cm = 8 km km." en "0,5 kg kg van € 33,90": het getal in de
+    tekst draagt zijn eenheid al. Geen tekst van Wiskunde (vraag, uitleg, stappen) zet een eenheid twee keer."""
+
+    def test_nergens_twee_keer(self):
+        import re
+        dubbel = re.compile(r"(?<![\w])(km|m|cm|mm|kg|g|l|cl|ml|dl|€|u|min|s|m²|cm²|m³|dm³)\s+\1(?![\w²³])")
+        for oid, o in ONDERWERPEN.items():
+            if not oid.startswith("wiskunde."):
+                continue
+            for jaar in "3456":
+                for i in range(60):
+                    try:
+                        v = o.maak(jaar, rng=random.Random(i))
+                    except Exception:  # dit leerjaar biedt het onderwerp niet aan
+                        break
+                    opl = o.oplossing_of_niets(v)
+                    teksten = [v.tekst, *map(str, o.uitleg(v))]
+                    teksten += [str(st.waarom) for st in opl.stappen] if opl and opl.stappen else []
+                    for tekst in teksten:
+                        self.assertIsNone(dubbel.search(tekst), f"{oid} ({jaar}): {tekst}")
