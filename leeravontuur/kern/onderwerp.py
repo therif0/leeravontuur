@@ -40,6 +40,13 @@ def _zonder_punt(tekst):
     return " ".join(tekst.split()).rstrip(".").strip()
 
 
+def _berekening_in(regel, zo):
+    """Staat de berekening van deze regel al in de stappen zo? Het begin "a = b" telt: "5/6 + 3/6 = 8/6 = 1 1/3" staat
+    in "5/6 + 1/2 = 5/6 + 3/6 = 8/6 = 4/3", ook al eindigt het anders (#187)."""
+    delen = [d.strip() for d in _zonder_punt(regel).split("=")]
+    return len(delen) >= 2 and " = ".join(delen[:2]) in zo
+
+
 @dataclass
 class Vraag:
     vaardigheid: str
@@ -143,8 +150,7 @@ class Onderwerp:
         if waarom:
             return waarom
         zo = " ".join(_zonder_punt(st.reken) for st in opl.stappen)
-        return [r for r in self.uitleg(v)[:2]
-                if isinstance(r, tuple) or "=" not in r or _zonder_punt(r) not in zo]
+        return [r for r in self.uitleg(v)[:2] if isinstance(r, tuple) or not _berekening_in(r, zo)]
 
     def klad_voor(self, v):
         """Klad bij deze vraag: None, "ja" of "verplicht" (een vraag kan het overschrijven met data["klad"])."""

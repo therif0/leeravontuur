@@ -363,11 +363,10 @@ class GewoneVraag:
             if naast and naast_uitleg and not meten:
                 extra = uitleg_regels(naast_uitleg, fw)
                 plaats = links.onder - 1 - (fy + 1)
-                if len(extra) > plaats > 1:  # past ze nergens helemaal: daar waar het meeste ervan te lezen is
+                if len(extra) > plaats > 1:  # past ze niet naast het model: het vak eronder scrolt (#189) ...
                     vraag_h = min(max(fy, y + mh) - links.y + 1, links.h - (links.onder - 1 - max_y))
                     onder = links.h - vraag_h - 2  # de rijen van het vak "Wat ging er mis?" onder de vraag
-                    breed = len(uitleg_regels(naast_uitleg, I.Rechthoek(0, links.x, 3, links.w).binnen.w))
-                    if breed > onder and (plaats - 1) / len(extra) > max(0, onder - 1) / breed:
+                    if onder < I.UITLEG_SCROLL_MIN:  # ... tenzij dat vak te klein is: dan zoveel als past, hier
                         extra = extra[:plaats - 1] + [("…", "dim")]
                 if fy + 1 + len(extra) <= links.onder - 1:
                     for i, (stuk, ro) in enumerate(extra):

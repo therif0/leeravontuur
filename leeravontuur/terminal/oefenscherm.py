@@ -31,6 +31,10 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
     Hier: welke soort vraag, en wat elke soort deelt (de titel, de reeks, de spiekbrief, het maatje, het vak Tip en
     de uitleg na het nakijken). Een gewone vraag: vraag_gewoon.py; een invoer-object: vraag_object.py."""
 
+    # de uitleg na het nakijken scrolt als ze niet past (#189): de bovenste regel en (top, plaats) zoals bij de
+    # spiekbrief; Oefenaar.vraag_lus zet ze terug per vraag en geeft er PgUp, PgDn en het wiel aan
+    uitleg_top, uitleg_zicht = 0, None
+
     def _stel_vraag(self, kr, o, v, soort, ses, nr, resultaten, vrij):
         if v.invoer in ("vraagstuk", "speur", "keuze", "zinsdelen", "woordsoorten", "werkwoord",
                        "spellingstappen"):  # vraagstukken (5), Taal (6)
@@ -175,7 +179,8 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
         return vraag_r, tip_r, spiek_r
 
     def teken_uitleg(self, r, rol, uitleg, gestapeld=False):
-        """Na het nakijken: "Wat ging er mis?" (of "Goed!") met de uitleg; past ze niet, dan eindigt ze op …
+        """Na het nakijken: "Wat ging er mis?" (of "Goed!") met de uitleg. Past ze niet, dan scrolt ze zoals de
+        Leerstof: PgUp, PgDn, het wiel of een klik op ▲▼ PgUp PgDn in de rand (#189; vroeger eindigde ze op …).
         gestapeld: breuken zoals op papier (terminal/breuk.py), zoveel regels als er passen (van onderaan)."""
         s, b = self.s, r.binnen
         vak.teken(s, r.y, r.x, r.h, r.w, {"goed": "Goed!", "fout": "Wat ging er mis?"}.get(rol, "Uitleg"))
@@ -186,6 +191,8 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
                 i -= 1
                 hoog = [(rij, uit[i][1]) for rij in BR.stapel(uit[i][0])] + hoog
             uit = uit[:i] + hoog
-        if len(uit) > r.h - 2:
-            uit = uit[:r.h - 3] + [("…", "dim")]
-        vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, uit)
+        top, boven, onder = vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, uit, getattr(self, "uitleg_top", 0))
+        self.uitleg_top = top
+        if boven or onder:
+            self.uitleg_zicht = (top, r.h - 2)
+            vak.scroll_rand(s, r.y, r.x, r.h, r.w, boven, onder)

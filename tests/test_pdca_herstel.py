@@ -1,8 +1,16 @@
 """PDCA module 6 (0.99.7): de kleine issues uit de PDCA (#187, #191, #189)."""
+import curses
 import random
 import unittest
+from unittest import mock
 
 from leeravontuur.kern.catalogus import ONDERWERPEN
+from leeravontuur.terminal.oefenaar import Oefenaar
+
+try:
+    from .test_schermen import ESC, OK, Basis, naar
+except ImportError:
+    from test_schermen import ESC, OK, Basis, naar
 
 
 def _vragen_met_stappen(oid, n=60):
@@ -32,8 +40,8 @@ class TestGeenDubbeleBerekening(unittest.TestCase):
                 zo = " ".join(" ".join(st.reken.split()) for st in opl.stappen)
                 for r in o.waarom_na(v, opl):
                     tekst = r[0] if isinstance(r, tuple) else r
-                    gewoon = " ".join(tekst.split()).rstrip(".")
-                    self.assertFalse("=" in gewoon and gewoon in zo, (oid, v.sleutel, zo, tekst))
+                    delen = [d.strip() for d in " ".join(tekst.split()).rstrip(".").split("=")]
+                    self.assertFalse(len(delen) >= 2 and " = ".join(delen[:2]) in zo, (oid, v.sleutel, zo, tekst))
                 gezien += 1
         self.assertGreater(gezien, 100)
 
@@ -83,6 +91,41 @@ class TestTijdEnWoordbeeld(unittest.TestCase):
                 self.assertNotIn("woordbeeld", " ".join(map(str, o.uitleg(v))), v.sleutel)
                 gezien += 1
         self.assertGreater(gezien, 10)
+
+
+class TestUitlegScrolt(Basis):
+    """#189: een lange uitleg na het nakijken eindigde op 80×24 op "…"; nu scrolt het vak "Wat ging er mis?" zoals de
+    Leerstof (PgUp, PgDn, het wiel, een klik op PgUp/PgDn in de rand)."""
+
+    LANG = [f"Regel {i} van de uitleg." for i in range(1, 15)]
+
+    def speel_fout(self, na):
+        o = ONDERWERPEN["wiskunde.breuken.optellen"]
+        v = o.maak("5", rng=random.Random(3), data={"soort": "ongelijknamig"})
+        with mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, jaar: [(o, v)]), \
+                mock.patch.object(type(o), "uitleg", lambda self, v_: list(TestUitlegScrolt.LANG)), \
+                mock.patch.object(type(o), "oplossing_of_niets", lambda self, v_: None):
+            scherm, _ = self.speel([*naar(o, "Enter"), "1", curses.KEY_DOWN, "2", OK, "1", curses.KEY_DOWN, "2", OK,
+                                    *na, ESC, ESC, ESC, ESC, ESC, ESC])
+        return [b for b in scherm.beelden if "Wat ging er mis?" in b and "✘ Niet juist" in b]
+
+    def test_eerst_het_begin_met_pijl_omlaag(self):
+        beeld = self.speel_fout([])[-1]
+        self.assertIn("Regel 1 van de uitleg.", beeld)
+        self.assertNotIn("Regel 14 van de uitleg.", beeld)
+        self.assertIn("▼ PgUp PgDn", beeld)
+        self.assertNotIn("│ …", beeld)
+
+    def test_pgdn_toont_het_einde(self):
+        beeld = self.speel_fout([curses.KEY_NPAGE, curses.KEY_NPAGE, curses.KEY_NPAGE])[-1]
+        self.assertIn("Regel 14 van de uitleg.", beeld)
+        self.assertIn("▲  PgUp PgDn", beeld)
+
+    def test_wiel_en_klik(self):
+        beelden = self.speel_fout([("wiel", 1), ("wiel", 1), ("wiel", 1), ("wiel", 1),
+                                   ("klik_op", curses.KEY_PPAGE), ("klik_op", curses.KEY_PPAGE)])
+        self.assertTrue(any("Regel 14 van de uitleg." in b for b in beelden))
+        self.assertIn("Regel 1 van de uitleg.", beelden[-1])
 
 
 if __name__ == "__main__":
