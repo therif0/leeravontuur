@@ -55,3 +55,19 @@ class TestDeHeleTip(Basis):
                                    "Start bij S", [OK, F1], "omhoog of omlaag")
         self.assertIn("Probeer nog eens", beeld)  # de melding van de tweede kans blijft
         self.assertIn("A  B  C", beeld)  # de hele kaart, met de letters onderaan
+
+
+class TestDeHeleUitleg(Basis):
+    """Na het nakijken staat de hele uitleg op het scherm, ook op 80×24 onder een hoog object. Bij "Zet de klok" stond
+    er onder de klok een vak "Wat ging er mis?" met alleen "…"; nu staat de uitleg naast de klok (waar tijdens de vraag
+    de hint stond), of schuift het object een lege rij op."""
+
+    def test_de_klok_zetten_fout(self):
+        v = vraag("wiskunde.eenheden.klok", "6", "wijzers")
+        o = self.opslag(("Test", "6"))
+        with mock.patch.object(ONDERWERPEN["wiskunde.eenheden.klok"], "maak", side_effect=[v] * 5):
+            scherm, _ = self.speel([*naar("wiskunde.tijd_geld_snelheid.klok"), OK, OK, *STOP], opslag=o)
+        beeld = [b for b in scherm.beelden if "✘" in b][-1]
+        self.assertIn("De korte wijzer staat bij", beeld)
+        self.assertIn("De lange wijzer staat op", beeld)
+        self.assertNotIn("│ …", beeld)
