@@ -8,7 +8,7 @@ het programma herkent. Het kind zelf heeft ze niet nodig: elk scherm zegt ondera
 De schermafdrukken zijn echte beelden van het programma (80 × 24 tekens), met het voorbeeldkind Imrane uit het
 5de leerjaar. Bij jou kunnen de vragen anders zijn: elke vraag wordt nieuw gemaakt.
 
-Elke pagina is in 0.99.x nagekeken tegen het programma (versie 0.99.6). Wat er daarna veranderde, staat in de
+Elke pagina is in 0.99.x nagekeken tegen het programma (versie 0.99.7). Wat er daarna veranderde, staat in de
 [CHANGELOG](../../CHANGELOG.md).
 
 ## Inhoud
@@ -134,7 +134,7 @@ toetsen die nu werken. Elke knop kun je ook **aanklikken**.
 | `Tab` | Naar het klad en terug naar het antwoord. |
 | `F1` | Een tip bij de vraag; na de laatste tip de Leerstof. |
 | `F3` | **Rustig**: alleen de vraag en het klad (nog eens `F3` = alles terug). Het programma onthoudt dat per kind. |
-| `PgUp` `PgDn` | De Leerstof onderaan het scherm doorbladeren. |
+| `PgUp` `PgDn` | De Leerstof onderaan het scherm doorbladeren; na het nakijken een lange uitleg ("Wat ging er mis?"). Het muiswiel en een klik op `PgUp` `PgDn` in de rand doen hetzelfde. |
 | Muisklik | Een keuze, een knop, een vakje, een stuk van de breukbalk, een streepje op de getallenlijn … |
 
 Kommagetallen typ je met een **komma**: `0,25` (een punt mag ook). Een negatief getal met een min: `-5`.
@@ -249,7 +249,8 @@ Typ je antwoord en druk Enter (zie [de vaste werkwijze](#de-vaste-werkwijze-lees
 
 - Fout: eerst een tweede kans. Weer fout: ✘, het juiste antwoord en de uitleg. Herkent het programma een
   **denkfout**, dan staat die er eerst bij (bij elk onderwerp staat welke denkfouten het herkent). Het maatje geeft
-  een kleine hint.
+  een kleine hint. Past de uitleg niet in het vak, dan staat er ▼ `PgUp` `PgDn` in de rand: scrol verder met `PgDn`
+  of het muiswiel.
 
   ![Een fout antwoord](beelden/basis-fout.svg)
 
