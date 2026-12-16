@@ -410,6 +410,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   zodat F4 dezelfde keuzes in het Nederlands toont; `gat()` zet de Moeilijk-vorm: de zin met `GAT` en `(nz)` als
   aanwijzing (de vader, 16/12) en `T.opties_in` naar `gat_vorm(x)`. `diagnose` herkent een Franse gat-keuze
   (`ander_gat`); `tips` geeft op Moeilijk `TIPS["gat"]`. `TestWoordenschatGat` bewaakt het.
+- **Moeilijk = 100 % Frans, ook buiten de vraag** (0.99.14): `T.met_vertaling(v)` beslist of een Nederlandse zin
+  onder een Franse zin staat (Être en avoir: niet op Moeilijk tot F4). De schakelaar zet naast `VELDEN` ook de
+  lijstvelden van het model om (`MODEL_VELDEN`: `opties`, `boven`): zo wordt "Jij:" in een gesprekje "Toi:".
 ## Werkwoordspelling
 - **Werkwoordspelling** (0.26, T3):
   - `inhoud/taal/werkwoorden.json`: de werkwoorden met elke vorm uitgeschreven (stam, tt = [ik, jij, hij, meervoud],

@@ -1,15 +1,14 @@
 # Frans in het Frans: minder Nederlands naarmate het moeilijker wordt (#180)
 
-**Status:** in aanbouw (de vader: antwoorden en "actie" op 16/12).
+**Status:** gebouwd (0.99.9–0.99.14; de vader: antwoorden en "actie" op 16/12).
 
 ## Hervatten
 Lees "Gekozen (16/12)" en "Fasen" hieronder. Elke fase is een eigen versie, branch en pull request; samenvoegen als de
 CI groen is. De taken in de sessie: #87 (F0) tot #92 (F5).
 
-**Nu:** fase 5 (0.99.14, branch `frans-in-het-frans-5`, gestapeld op fase 4): Woordenschat op Moeilijk gebouwd (de zin
-met een gat, het Nederlandse woord als aanwijzing, 3 foute Franse keuzes uit hetzelfde thema die in de zin passen,
-dezelfde woorden na F4) en de documenten. Nog: de tour van alle Frans-onderwerpen in tmux nakijken, het bewijs,
-fase 4 (#208) samenvoegen, main erin, de pull request, #180 dicht, het verslag aan de vader.
+**Nu:** klaar. Fasen 0–5 samengevoegd (0.99.9–0.99.14). De controle (de tour van alle 57 Frans-onderwerpen op 3
+niveaus in tmux) vond 3 dingen, opgelost in 0.99.14: foute keuzes van een andere woordsoort in het gat, de
+Nederlandse zin onder Être en avoir op Moeilijk, "Jij:" in een gesprekje op Moeilijk.
 
 ## Waarom
 De vader (14/12, na een test van Cultuur met de zoon): "De module is goed in elkaar gestoken, maar nog te veel vanuit
