@@ -120,6 +120,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         en dan opnieuw tekenen (een stippenveld dat verdwijnt, 0.53), of None. Geeft (antwoord, goed?, stoppen?) of None bij
         Esc (al bevestigd in het kader: Scherm.bewaak, #33)."""
         s = self.s
+        self.uitleg_top = 0
         while True:
             if s.te_klein():
                 continue
@@ -129,6 +130,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             else:
                 kn = knoppen()
             s.nieuw(kr, kn)
+            self.uitleg_zicht = None  # teken_uitleg zet het als de uitleg scrolt
             teken()
             if t.spring:
                 s.pauze(170)
@@ -139,6 +141,9 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             if k in (curses.KEY_RESIZE, NIETS):  # opnieuw tekenen (ook na "Nee, verder" in het kader)
                 continue
             if eerst and eerst(k):
+                continue
+            if self.uitleg_zicht and (top := vak.scroll_stap(k, *self.uitleg_zicht)) is not None:
+                self.uitleg_top = max(0, top)  # de uitleg na het nakijken scrolt (#189), vóór de spiekbrief
                 continue
             if scroll(k) and self.spiek_zicht and (top := vak.scroll_stap(k, *self.spiek_zicht)) is not None:
                 self.spiek_top = max(0, top)  # de spiekbrief scrolt
@@ -241,8 +246,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         if not opl or not opl.stappen:
             return o.uitleg(v)
         regels = [("Zo kan het:", "bold")] + [("  " + st.reken, "") for st in opl.stappen]
-        waarom = [st.waarom for st in opl.stappen if st.waarom]
-        return regels + (waarom or o.uitleg(v)[:2])
+        return regels + o.waarom_na(v, opl)
 
     @staticmethod
     def lijn_toets(lijnen, cursor, k, v):

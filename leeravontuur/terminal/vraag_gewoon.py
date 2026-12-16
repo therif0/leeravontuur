@@ -207,7 +207,7 @@ class GewoneVraag:
         een voorbeeld heeft, "Zo kan het" (de stappen; naast jouw klad als er een klad-kolom is)."""
         opl = o.oplossing_of_niets(v) if o.klad_voor(v) else None
         stappen = [st.reken for st in opl.stappen] if opl and opl.stappen else []
-        waarom = ([st.waarom for st in opl.stappen if st.waarom] or o.uitleg(v)[:2]) if stappen else o.uitleg(v)
+        waarom = o.waarom_na(v, opl) if stappen else o.uitleg(v)
         t.zo, t.waarom = [], []
         if goed:
             t.kop, t.rol = kop_goed("", extra), "goed"
@@ -363,11 +363,10 @@ class GewoneVraag:
             if naast and naast_uitleg and not meten:
                 extra = uitleg_regels(naast_uitleg, fw)
                 plaats = links.onder - 1 - (fy + 1)
-                if len(extra) > plaats > 1:  # past ze nergens helemaal: daar waar het meeste ervan te lezen is
+                if len(extra) > plaats > 1:  # past ze niet naast het model: het vak eronder scrolt (#189) ...
                     vraag_h = min(max(fy, y + mh) - links.y + 1, links.h - (links.onder - 1 - max_y))
                     onder = links.h - vraag_h - 2  # de rijen van het vak "Wat ging er mis?" onder de vraag
-                    breed = len(uitleg_regels(naast_uitleg, I.Rechthoek(0, links.x, 3, links.w).binnen.w))
-                    if breed > onder and (plaats - 1) / len(extra) > max(0, onder - 1) / breed:
+                    if onder < I.UITLEG_SCROLL_MIN:  # ... tenzij dat vak te klein is: dan zoveel als past, hier
                         extra = extra[:plaats - 1] + [("…", "dim")]
                 if fy + 1 + len(extra) <= links.onder - 1:
                     for i, (stuk, ro) in enumerate(extra):

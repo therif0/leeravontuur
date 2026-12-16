@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.7 — De laatste kleine fouten uit de controle
+De zevende stap van de grote controle: de kleine dingen die in de vorige stappen opvielen, zijn opgelost.
+- **Een lange uitleg na een fout antwoord** stopte in een klein venster op "…". Nu staat er ▼ PgUp PgDn in de rand en
+  lees je verder met PgDn, het muiswiel of een klik, zoals bij de Leerstof.
+- **Geen berekening twee keer:** onder "Zo kan het" stond bij breuken, splitsen, optellen tot een tiental en de klok
+  dezelfde som nog eens in de uitleg ("9/12 + 8/12 = 17/12" twee keer). Nu staat ze er één keer.
+- **De tijd na een antwoord** ("(4 s)") staat nooit meer alleen op een regel.
+- **ei/ij en au/ou:** de uitleg zei twee keer "woordbeeld". Nu: "hout: met ou. Kijk er goed naar en schrijf het een
+  paar keer."
+
 ## 0.99.6 — De handleiding: de rest
 De zesde stap van de grote controle: alles buiten de vakken is nagekeken (Herhalen, Gemengd oefenen, Snelrekenen,
 Leerstof, Mijn avatar en de winkel, Zeg het ons, het hele ouderdeel) en de handleiding is nu helemaal bij.

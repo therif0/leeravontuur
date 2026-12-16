@@ -4,8 +4,9 @@
 module `pdca-<n>-<module>` · **Hoort bij:** [autonoom.md](autonoom.md), issue therif0/leeravontuur#141
 
 ## Hervatten
-- **Nu:** module 5 (de rest, 0.99.6) op `pdca-5-rest` (gestapeld op `pdca-4-frans`): bewijs, PR, samenvoegen bij
-  groene CI (na #196); daarna module 6 (eindverslag).
+- **Nu:** module 6, deel 1 (0.99.7, de kleine issues #187, #189, #191) op `pdca-6-herstel` (gestapeld op
+  `pdca-5-rest`, PR #197): bewijs, PR, samenvoegen bij groene CI (na #197). Daarna deel 2: het eindverslag en het
+  voorstel voor 1.0.0, dan de structuurkaart (#176).
 - Per module één PR (0.99.x, herstelversie, geen tag); 1.0.0 is de keuze van de vader.
 
 ## Wat en waarom
@@ -155,6 +156,82 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
   33 schermafdrukken opnieuw (3 nieuw: herhalen-vraag, herhalen-gemengd, ouder-antwoorden); de thema-beelden
   gingen naar het verkeerde domein (5 → 4, Breuken).
 - [x] Bewijs: volledige suite (1553 tests OK), lange aapjestest (17 OK), Gemengd-aapjes OK, `--controleer` OK; PR, samenvoegen als de CI groen is.
+
+## Module 6 · Eindverslag (0.99.7)
+**Deel 1: de kleine issues uit de PDCA**
+- [x] #187: onder "Zo kan het" stond dezelfde berekening nog eens in het waarom (breuken, splitsen, optellen tot een
+  tiental, de klok, breuk van). Eén regel in de kern (`Onderwerp.waarom_na`): een uitlegregel valt weg als haar
+  begin "a = b" al in de stappen staat, ook als ze anders eindigt ("= 4/3" tegenover "= 1 1/3").
+- [x] #191: de tijd "(4 s)" breekt niet meer alleen af (`terminal/tekst.py`, harde spaties); ei/ij en au/ou zeggen
+  niet meer twee keer "woordbeeld" ("hout: met ou. Kijk er goed naar en schrijf het een paar keer.").
+- [x] #189: de uitleg na het nakijken scrolt (PgUp, PgDn, het wiel, een klik op ▲▼ PgUp PgDn in de rand) in plaats
+  van te eindigen op "…". Naast een hoog model staat ze alleen nog als ze daar helemaal past (of als het vak eronder
+  minder dan 3 rijen heeft); anders in het vak eronder, dat scrolt. Na het nakijken gaat het scrollen van de uitleg
+  vóór dat van de Leerstof.
+- [x] Tests: `tests/test_pdca_herstel.py` (8, falen zonder de oplossingen); tmux 80×24: breuken (geen dubbele som),
+  ei/ij (één keer woordbeeld, de tijd op de regel van de kop).
+- [x] Handleiding: `PgUp` `PgDn` en het muiswiel voor een lange uitleg (README, de toetsen en "Fout"); de testlijst
+  van de ouder volgt de menu's van nu (Frans, Gemengd, de winkel, het ouderdeel met 8 keuzes).
+- [x] Bewijs: volledige suite (1561 tests OK), lange aapjestest (17 OK), `--controleer` OK, tmux 80×24 (Breuken optellen, ei/ij). PR, samenvoegen als de CI groen is: na #197.
+
+**Deel 2: het verslag**
+
+*Wat er is (0.99.7)*
+- **119 onderwerpen** voor het 3de tot het 6de leerjaar: Wiskunde 42 (10 domeinen), Taal 28 (6), Frans 49 (9). Elk
+  met een leerlijn per leerjaar, de vaste werkwijze (lees, klad, antwoord; F1-tips, dan de Leerstof; één tweede
+  kans), denkfouten, een reeks van 10 en vrij oefenen.
+- Rond de vakken: ▶ Verder, Herhalen (de herhaalbak en Gemengd oefenen), snelrekenen (T en Z), de Leerstof, Mijn
+  avatar en de winkel, Zeg het ons, het ouderdeel (8 keuzes) en Stoppen op slot.
+- **De handleiding is af:** 35 pagina's (deel 1 Wiskunde, deel 2 Taal, deel 3 Frans en de rest), 167
+  schermafdrukken, `NOG_TE_BESCHRIJVEN` is leeg. De testlijst van de ouder ([docs/testlijst.md](../docs/testlijst.md))
+  volgt de menu's van nu.
+- **Getest:** de volledige suite, de lange aapjestest, en de CI op Linux en Windows (Python 3.10 en 3.14) met de
+  Windows-uitgave.
+
+*Wat de PDCA deed (7 pull requests: #186, #188, #190, #192, #196, #197 en deze)*
+- Elk onderwerp × leerjaar: een steekproef van 300 vragen (geen crash, geen vraag met twee juiste antwoorden, geen
+  juist antwoord dat fout telt) en elk menu-item in tmux op 80×24 (vraag, F1, fout, tweede kans, uitleg).
+- **Wat het kind zou merken, meteen opgelost:** Gemengd oefenen was op 80×24 niet te gebruiken voor Frans; de tip bij
+  cijferen was één rij; de breukbalk toonde 2/8 als 1/4; "8 km km"; het klad van een vraagstuk stopte na 27 tekens;
+  de hint van Hoeken was weg; meldingen in Taal verloren hun laatste regel.
+- **Kleine dingen, nu ook opgelost:** #185 (de hint per onderwerp), #187, #189, #191, "1 items", "1 seconden".
+- Wat buiten de PDCA viel, staat als issue (hieronder).
+
+*Keuzes om na te kijken (de vader)*
+1. Teksten die Claude koos: "Kop op!" (het maatje na een fout), "Typ het getal en druk Enter." (#185), de tip bij
+   Schatten ("€ 2,95 is ongeveer € 3"), "Kijk er goed naar en schrijf het een paar keer." (ei/ij).
+2. Na het nakijken scrolt de uitleg vóór de Leerstof (#189): zo leest het kind eerst wat er misging.
+3. Een melding in Taal krijgt 3 regels, in Vraagstukken 2 (smallere vakken).
+4. De lijsten (zinnen, woorden, teksten van Taal en Frans): elk nagekeken door een tweede agent, maar nog niet door
+   een mens. De bronnen staan per PR; #161 vergelijkt de Franse woorden met Bijlage 1.
+5. De oude open vragen: #145 (W9), #158 (te weinig kaartjes in het 3de), de merci-lijst.
+
+*Top 5 om met de zoon te testen (± 10 minuten elk)*
+1. **Frans › Woordenschat** (een thema naar keuze, een reeks): typt hij de accenten vlot (toetsenbord, snelcode of
+   klik)? Is "Bijna!" bij een vergeten accent duidelijk?
+2. **Taal › Werkwoordspelling › Verleden tijd: zwakke werkwoorden:** de stappen (de stam, 't kofschip): helpen ze, of wil hij meteen typen
+   (Tab)?
+3. **Herhalen › Gemengd oefenen** met Wiskunde, Taal en Frans: is een reeks van 20 door elkaar te lang?
+4. **Taal › Begrijpend lezen › Teksten lezen** (5de): is de tekst te lang voor één scherm, zijn de vragen te doen?
+5. **Wiskunde › Breuken › Optellen en aftrekken** en **Cijferen › Staartdeling** in een klein venster: het klad, de
+   tweede kans en de uitleg (die nu scrolt).
+Wat hij zegt, komt in `feedback.txt` (Zeg het ons) of in een issue; een fout die hij merkt, gaat voor.
+
+*Wat nog open is (geen van alle nodig voor 1.0.0)*
+- Geparkeerd (nieuwe functies): #142 Taal L1–L2, #143 luisteren en dictee, #144 vrij schrijven, #157, #168, #128,
+  #179, #95 (kaders).
+- Na de PDCA: #180 (Frans in het Frans), eerst een werkbestand en een voorstel.
+- Documenten: #176 de structuurkaart (de volgende stap, alleen documenten).
+- Wacht op de vader: #193 splitsoefeningen, #194 hervatten (1.1.0), #195 Windows voor scholen, #145, #161.
+
+*Voorstel 1.0.0 (de vader beslist)*
+- **Aanbeveling:** 1.0.0 = 0.99.7, zonder nieuwe functies, nadat (1) de vader de testlijst doorliep, (2) de zoon de
+  top 5 probeerde en (3) de structuurkaart (#176) bij is. Een fout uit (1) of (2) wordt eerst een 0.99.x.
+- **Bij "actie":** VERSIE 1.0.0, in de CHANGELOG "1.0.0" met een korte samenvatting van 0.99.0–0.99.x, in de README
+  "bèta" weg, `docs/koers.md` bij (1.0.0 ✔, daarna 1.1.0 tot de demo); een PR, samenvoegen bij groene CI. Daarna de
+  tag `v1.0.0` en de release met `tags_en_releases.sh` (de vader) en de mijlpaal 1.0.0 dicht.
+- **Daarna (1.1.0, tot de demo):** #194 hervatten na een onverwacht einde, #180, wat de testlijst en de zoon vinden;
+  de laatste twee weken vóór de demo niets nieuws.
 
 ## Keuzes (Claude)
 - De structuurkaart (#176) wordt niet per module bijgewerkt maar één keer op het einde (module 6): elke module
