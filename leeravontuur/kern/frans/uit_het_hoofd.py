@@ -21,6 +21,8 @@ from pathlib import Path
 from ..modellen import Tekstje
 from ..onderwerp import Onderwerp, Vraag
 from . import accenten as A
+from . import consignes as C
+from . import taalniveau as T
 from .woordenschat import DENKFOUTEN as DENKFOUTEN_WOORDEN, JAAR_NAAM, accenten_tellen
 
 PAD = Path(__file__).resolve().parent.parent.parent / "inhoud" / "frans" / "van_buiten.json"
@@ -191,10 +193,11 @@ class _VanBuiten(Onderwerp):
             i = rng.randrange(len(ws))
         stap = int(p.get("stap", 1))
         d = {"onderwerp": self.groep(i), "tekst": self.tekst_id(), "woord": i, "stap": stap, "zin_vraag": True}
-        tekst = "Typ het woord op de plaats van [?]."
-        return Vraag(self.id, f"{self.id}:{d['onderwerp']}", tekst, ws[i][3], "", d, invoer="frans",
-                     model=Tekstje(self.titel(), met_gaten(regels, i, stap)),
-                     model_na=Tekstje(self.titel(), met_gaten(regels, i, stap, ingevuld=True)))
+        tekst = C.nl("gat")
+        v = Vraag(self.id, f"{self.id}:{d['onderwerp']}", tekst, ws[i][3], "", d, invoer="frans",
+                  model=Tekstje(self.titel(), met_gaten(regels, i, stap)),
+                  model_na=Tekstje(self.titel(), met_gaten(regels, i, stap, ingevuld=True)))
+        return T.zet_talen(v, C.fr("gat"))   # alleen de opdracht: de tekst is al Frans (de vader, 16/12)
 
     def woord(self, v):
         return woorden(tuple(self.regels()))[v.data["woord"]]

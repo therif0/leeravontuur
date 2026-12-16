@@ -14,6 +14,7 @@ import curses
 import textwrap
 
 from ..kern.frans import accenten as FA
+from ..kern.frans import taalniveau as FT
 from ..kern.taal import spelling as SP
 from ..kern.taal import werkwoorden as W
 from ..kern.werkwijze import HINTS
@@ -88,7 +89,10 @@ class WerkwoordInvoer(StappenHulp):
 
     def opdracht_regels(self, breed):
         stap = self.nu
-        kop = stap.vraag if len(self.stappen) == 1 else f"Stap {self.stap + 1} van {len(self.stappen)}: {stap.vraag}"
+        vraag = FT.in_taal(self.v, stap.vraag, stap.vraag_fr)
+        nr = FT.in_taal(self.v, f"Stap {self.stap + 1} van {len(self.stappen)}",
+                        f"Étape {self.stap + 1} sur {len(self.stappen)}" if stap.vraag_fr else "")
+        kop = vraag if len(self.stappen) == 1 else f"{nr}: {vraag}"
         return [(r, "bold") for r in textwrap.wrap(kop, breed)] + [(r, "dim") for r in textwrap.wrap(stap.sub, breed)]
 
     def hint_tekst(self):
@@ -143,7 +147,8 @@ class WerkwoordInvoer(StappenHulp):
                     s.put(y, x, "Toen:", "dim")
                 y += self.leg_zin(s, y, x + 7, breed - 7, self.buf, "veld")
         else:
-            boven = getattr(self.zin, "boven", "")  # Frans, Omzetten: de zin die je omzet
+            boven = FT.in_taal(self.v, getattr(self.zin, "boven", ""),  # Frans, Omzetten: de zin die je omzet
+                                getattr(self.zin, "boven_fr", ""))
             if boven:
                 for regel in textwrap.wrap(leesbaar(boven), breed):
                     if s:
@@ -161,8 +166,9 @@ class WerkwoordInvoer(StappenHulp):
         elif stap.soort == "typ" and stap.naam != "vorm":  # een woord typen (de stam)
             y += 1
             if s:
-                s.put(y, x, stap.voor, "bold")
-                tx = x + len(stap.voor) + 1
+                voor = FT.in_taal(self.v, stap.voor, stap.voor_fr)
+                s.put(y, x, voor, "bold")
+                tx = x + len(voor) + 1
                 s.tekstvak(y, tx, self.buf, MAX_WOORD, "veld")
                 self.cursor_pos = (y, tx + 1 + len(self.buf))
             y += 1
@@ -193,7 +199,8 @@ class WerkwoordInvoer(StappenHulp):
         for i, w in enumerate(zin.na.split()):
             stukken.append(dict(t=w, spatie=0 if i == 0 and w[:1] in ".?!," else 1))
         if not zin.omzetten:
-            haakjes = zin.inf if rol == "goed" else getattr(zin, "haakjes", zin.inf)  # nagekeken: het werkwoord
+            haakjes = zin.inf if rol == "goed" else FT.in_taal(self.v, getattr(zin, "haakjes", zin.inf),
+                                                               getattr(zin, "haakjes_fr", ""))  # nagekeken: het werkwoord
             stukken.append(dict(t=f"({haakjes})", rol="dim", spatie=2))
         rijen = self.leg(s, y, x, breed, stukken)
         onder = getattr(zin, "onder", "")  # Frans: de Nederlandse zin (zijn of hebben?)
@@ -248,7 +255,8 @@ class WerkwoordInvoer(StappenHulp):
                 teken, r = "▸", "bold"
             else:
                 teken, r = " ", "dim"
-            kop.append((f"{teken} {nr}  {STAP_NAAM.get(st.naam, st.naam)}", r, None))
+            naam = (STAP_NAAM_FR if FT.in_het_frans(self.v) else STAP_NAAM).get(st.naam, STAP_NAAM.get(st.naam, st.naam))
+            kop.append((f"{teken} {nr}  {naam}", r, None))
             tekst = (self.zin.antwoord if vorm else self.gedaan.get(st.naam, "")) if klaar and not examen else ""
             tekst = tekst.split(": ", 1)[-1]  # "stam: bak" staat al onder "stam"
             lang.append([(f"     {stuk}", "", None) for stuk in textwrap.wrap(tekst, breed)])
@@ -392,6 +400,10 @@ class WerkwoordInvoer(StappenHulp):
 STAP_NAAM = {"wie": "wie", "getal": "één of meer", "stam": "stam", "regel": "regel", "kofschip": "'t kofschip",
              "pv": "pv", "soort": "zwak/sterk", "vorm": "vorm", "uitgang": "uitgang", "elisie": "je of j'",
              "ww": "zijn/hebben", "hulp": "avoir/être", "eerste": "1ste woord", "tweede": "2de woord"}
+
+# Frans in het Frans (#180): de namen van de stappen als de vraag in het Frans staat
+STAP_NAAM_FR = {"wie": "qui", "stam": "radical", "uitgang": "terminaison", "vorm": "forme", "elisie": "je ou j'",
+                "ww": "être/avoir", "hulp": "avoir/être", "eerste": "1er mot", "tweede": "2e mot"}
 
 # hoe een stap heet in "Juist, met een tweede kans bij: …"
 NAAM = {"wie": "wie het doet", "getal": "één of meer", "stam": "de stam", "regel": "de regel",

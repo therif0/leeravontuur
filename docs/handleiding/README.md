@@ -134,6 +134,7 @@ toetsen die nu werken. Elke knop kun je ook **aanklikken**.
 | `Tab` | Naar het klad en terug naar het antwoord. |
 | `F1` | Een tip bij de vraag; na de laatste tip de Leerstof. |
 | `F3` | **Rustig**: alleen de vraag en het klad (nog eens `F3` = alles terug). Het programma onthoudt dat per kind. |
+| `F4` | **Frans:** de opdracht in het Nederlands (nog eens `F4` = terug in het Frans). Alleen op Normaal en Moeilijk; ook met de knop NL. |
 | `PgUp` `PgDn` | De Leerstof onderaan het scherm doorbladeren; na het nakijken een lange uitleg ("Wat ging er mis?"). Het muiswiel en een klik op `PgUp` `PgDn` in de rand doen hetzelfde. |
 | Muisklik | Een keuze, een knop, een vakje, een stuk van de breukbalk, een streepje op de getallenlijn … |
 

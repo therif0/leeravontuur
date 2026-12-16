@@ -18,6 +18,7 @@ from . import indeling as I
 from . import vak
 from ..kern import avatar as A
 from ..kern import overzicht as OZ
+from ..kern.frans import taalniveau as FT
 from .kladblad import kort
 from .scherm import HULP
 from .tekst import regels, uitleg_regels
@@ -118,7 +119,7 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
         s, b = self.s, r.binnen
         kop = o.kop_op_spiekbrief(v)
         brief, i_kop = [], None  # de regels, gebroken op de breedte van het vak (met dezelfde inspringing)
-        for tekst, ro in o.spiekbrief():
+        for tekst, ro in FT.leerstof(o, o.spiekbrief()):   # Frans: onderaan "Les consignes" (#180)
             if tekst == kop:
                 i_kop = len(brief)
             inspring = " " * (len(tekst) - len(tekst.lstrip()))

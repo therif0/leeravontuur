@@ -19,6 +19,8 @@ from ..modellen import Invultabel, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from ..taal.werkwoorden import GAT, Stap
 from . import accenten as A
+from . import consignes as C
+from . import taalniveau as T
 from .lidwoorden import DENKFOUTEN as DENKFOUTEN_LW
 from .woordenschat import DENKFOUTEN as DENKFOUTEN_WOORDEN, JAAR_NAAM, PAD, TEKST as TEKST_WOORDEN, accenten_tellen
 
@@ -159,6 +161,11 @@ class FrZin:
         return f"je + {wat}" if self.je_mee else wat
 
     @property
+    def haakjes_fr(self):
+        """De haakjes in het Frans (#180): (je + être ou avoir?)."""
+        return self.haakjes.replace("être of avoir?", "être ou avoir?")
+
+    @property
     def onder(self):
         """Een regel onder de zin: de Nederlandse zin (bij "zijn of hebben?")."""
         return f"‘{self.nl}’" if self.kies_ww and self.nl else ""
@@ -170,6 +177,11 @@ class FrZin:
     @property
     def tekst(self):
         return f"{self.zin} ({self.haakjes})"
+
+    @property
+    def tekst_fr(self):
+        """De zin met de haakjes in het Frans (#180)."""
+        return f"{self.zin} ({self.haakjes_fr})"
 
     def vol(self, vorm=None):
         vorm = self.antwoord if vorm is None else vorm
@@ -292,11 +304,15 @@ def _vorm_stap(zin, direct):
         tips = ("Lees de Nederlandse zin. Maar let op: een leeftijd, honger, dorst en koud hébben in het Frans.",) + tips
         kop = "ÊTRE OF AVOIR?"
     wat = "de vorm, met je of j' ervoor," if zin.je_mee else "de vorm"
+    met = ", avec je ou j' devant" if zin.je_mee else ""
     vraag = f"Typ {wat} van ‘{zin.inf}’." if direct and not zin.kies_ww else f"Typ nu {wat} in de zin."
+    vraag_fr = (f"Écris la forme du verbe ‘{zin.inf}’{met}." if direct and not zin.kies_ww
+                else f"Écris maintenant la forme dans la phrase{met}.")
     if zin.kies_ww and direct:
         vraag = f"Typ {wat} van être of avoir."
+        vraag_fr = f"Écris la forme d'être ou d'avoir{met}."
     return Stap("vorm", "typ", vraag, juist=(zin.antwoord,), uitleg=f"In de zin komt ‘{zin.antwoord}’.",
-                tips=tips, kop=kop)
+                tips=tips, kop=kop, vraag_fr=vraag_fr)
 
 
 def stappen(zin, stap_voor_stap=True):
@@ -309,7 +325,7 @@ def stappen(zin, stap_voor_stap=True):
             p for p in PERSONEN if zin.vnw in p.split(", "))), _wie_uitleg(zin),
             ("Zoek het onderwerp vlak voor het gat.",
              "Een naam: il of elle. Twee namen of meer: ils of elles. ‘Ma sœur et moi’ = nous."),
-            kop="WIE DOET HET?"))
+            kop="WIE DOET HET?", vraag_fr="Qui fait l'action?"))
     if zin.kies_ww:
         avoir = zin.inf == "avoir"
         waarom = ("In het Frans héb je een leeftijd, honger, dorst of koud: avoir." if zin.leeftijd_val else
@@ -318,25 +334,27 @@ def stappen(zin, stap_voor_stap=True):
                         ("être (zijn)", "avoir (hebben)"), 1 if avoir else 0, waarom,
                         ("Wat staat er in de Nederlandse zin: zijn of hebben?",
                          "Let op: een leeftijd, honger, dorst en koud hébben in het Frans (j'ai dix ans)."),
-                        kop="ÊTRE OF AVOIR?"))
+                        kop="ÊTRE OF AVOIR?", vraag_fr="Être ou avoir? Lis la phrase en néerlandais."))
     if regelmatig(zin.inf):
         s = stam(zin.inf)
         uit.append(Stap("stam", "typ", f"Typ de stam van ‘{zin.inf}’.", juist=(s,),
                         uitleg=f"De stam van ‘{zin.inf}’ is ‘{s}’: zonder -er.", voor="stam:",
                         tips=("De stam is het werkwoord zonder -er.", f"{zin.inf} → {s}…"),
-                        kop="-ER: DE STAM + DE UITGANG"))
+                        kop="-ER: DE STAM + DE UITGANG", vraag_fr=f"Écris le radical du verbe ‘{zin.inf}’.",
+                        voor_fr="radical:"))
         nr = UIT_NR[zin.persoon]
         extra = " (en een e voor -ons: de g blijft zacht)" if zin.persoon == 3 and s.endswith("g") else ""
         uit.append(Stap("uitgang", "keuze", f"Welke uitgang hoort bij {zin.vnw}?", UITGANGEN, nr,
                         f"Bij {zin.vnw}: {UITGANGEN[nr]}{extra}.",
                         ("Zeg het rijtje hardop: je parle, tu parles, il parle …",
                          "je -e, tu -es, il/elle/on -e, nous -ons, vous -ez, ils/elles -ent."),
-                        kop="-ER: DE STAM + DE UITGANG"))
+                        kop="-ER: DE STAM + DE UITGANG", vraag_fr=f"Quelle terminaison va avec {zin.vnw}?"))
     if zin.je_mee and not zin.kies_ww:
         uit.append(Stap("elisie", "keuze", f"‘{zin.vorm}’ begint met een klinker of h. Wat schrijf je?",
                         (f"je {zin.vorm}", f"j'{zin.vorm}"), 1, "Voor een klinker of h wordt je: j'.",
                         ("Begint het werkwoord met a, e, i, o, u of h?", "Dan valt de e van je weg: j'."),
-                        kop="JE OF J'?"))
+                        kop="JE OF J'?",
+                        vraag_fr=f"‘{zin.vorm}’ commence par une voyelle ou un h. Qu'écris-tu?"))
     return uit + [_vorm_stap(zin, False)]
 
 
@@ -510,10 +528,13 @@ class _Werkwoorden(Onderwerp):
         if vorm == "kies":
             andere = [f for f in dict.fromkeys(ww(zin.inf)["vormen"]) if f != zin.vorm]
             rng.shuffle(andere)
-            return Vraag(self.id, s, f"Welke vorm past?   {zin.tekst}", zin.vorm, "", d, invoer="meerkeuze",
-                         **{x: y for x, y in meerkeuze([zin.vorm] + andere[:3], zin.vorm, rng).items()
-                            if x != "antwoord"})
-        return Vraag(self.id, s, zin.tekst, zin.antwoord, "", d, invoer="werkwoord", model=zin)
+            return T.zet_talen(Vraag(self.id, s, f"Welke vorm past?   {zin.tekst}", zin.vorm, "", d,
+                                     invoer="meerkeuze",
+                                     **{x: y for x, y in meerkeuze([zin.vorm] + andere[:3], zin.vorm, rng).items()
+                                        if x != "antwoord"}), f"{C.fr('vorm')}   {zin.tekst_fr}")
+        # de zin is al Frans: de stappen (en de haakjes bij être of avoir) hebben een Franse vorm (#180)
+        return T.zet_talen(Vraag(self.id, s, zin.tekst, zin.antwoord, "", d, invoer="werkwoord", model=zin),
+                           {"tekst": zin.tekst_fr})
 
     def maak_met(self, p, rng, data=None):
         vorm = rng.choice(p["vormen"])
@@ -602,8 +623,9 @@ class WieDoetHet(_Werkwoorden):
                 break
         tekst = f"Welk onderwerp past?   {GAT} {vorm} {zin.rest}"
         d_ = {"onderwerp": self.groep(zin), "inf": zin.inf, "soort": "wie", "zin": asdict(zin)}
-        return Vraag(self.id, f"{self.id}:{self.groep(zin)}:{zin.tekst}", tekst, juist, "", d_, invoer="meerkeuze",
-                     **{x: y for x, y in meerkeuze([juist] + andere, juist, rng).items() if x != "antwoord"})
+        v = Vraag(self.id, f"{self.id}:{self.groep(zin)}:{zin.tekst}", tekst, juist, "", d_, invoer="meerkeuze",
+                  **{x: y for x, y in meerkeuze([juist] + andere, juist, rng).items() if x != "antwoord"})
+        return T.zet_talen(v, f"{C.fr('onderwerp')}   {GAT} {vorm} {zin.rest}")
 
     def diagnose(self, v, getal):
         zin = zin_van(v)
@@ -648,8 +670,10 @@ class Tabel(_Werkwoorden):
         tabel = Invultabel(self.koppen(inf), [[vormen[i] if i in gegeven else None] for i in range(6)])
         juist = "; ".join(vormen[i] for i in range(6) if i not in gegeven)
         d = {"onderwerp": f"{self.prefix}/{inf}", "inf": inf, "soort": "tabel", "gegeven": sorted(gegeven)}
-        return Vraag(self.id, f"{self.id}:{self.prefix}/{inf}:{sorted(gegeven)}",
-                     f"Vervoeg ‘{inf}’ = {ww(inf)['nl']}.", juist, "", d, invoer="frans_tabel", model=tabel)
+        v = Vraag(self.id, f"{self.id}:{self.prefix}/{inf}:{sorted(gegeven)}",
+                  f"Vervoeg ‘{inf}’ = {ww(inf)['nl']}.", juist, "", d, invoer="frans_tabel", model=tabel)
+        # Normaal: de betekenis blijft erbij; Moeilijk: alleen Frans (#180)
+        return T.zet_talen(v, f"{C.fr('vervoeg', inf)[:-1]} ({ww(inf)['nl']}).", C.fr("vervoeg", inf))
 
     def leeg(self, v):
         return [i for i in range(6) if i not in v.data["gegeven"]]

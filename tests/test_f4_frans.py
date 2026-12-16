@@ -245,7 +245,7 @@ class TestScherm(Basis):
         scherm, a = self.speel_vast(T.FUTUR, self.stel(T.FUTUR, z),
                                     ["4", *"allons", OK, str(nr), *"allons jouer", OK])
         self.assertTrue(self.ergens(scherm, "Demain, nous ___ au foot."))
-        self.assertTrue(self.ergens(scherm, "Wat komt er na aller?"))
+        self.assertTrue(self.ergens(scherm, "Qu'est-ce qui vient après aller?"))
         self.assertTrue(a and a[0]["juist"], a)
 
     def test_pc_met_j(self):
@@ -253,14 +253,14 @@ class TestScherm(Basis):
         scherm, a = self.speel_vast(T.PASSE_COMPOSE, self.stel(T.PASSE_COMPOSE, z),
                                     ["1", "1", *"ai", OK, *"mange'", OK, "2", *"j'ai mange'", OK])
         self.assertTrue(self.ergens(scherm, "Hier, ___ une pomme.  (je + manger)"))
-        self.assertTrue(self.ergens(scherm, "JE OF J'?") or self.ergens(scherm, "begint met een klinker"))
-        self.assertTrue(self.ergens(scherm, "Avoir of être"))
+        self.assertTrue(self.ergens(scherm, "JE OF J'?") or self.ergens(scherm, "commence par une voyelle"))
+        self.assertTrue(self.ergens(scherm, "Avoir ou être"))
         self.assertTrue(a and a[0]["juist"], a)
 
     def test_omzetten_toont_de_bronzin(self):
         z = tz("Léa", 2, "elle", "aller", "à la mer.", "c", van="p")
         scherm, a = self.speel_vast(T.OMZETTEN, self.stel(T.OMZETTEN, z), [TAB, *"est alle'e", OK])
-        self.assertTrue(self.ergens(scherm, "Zet om: Léa va à la mer."))
+        self.assertTrue(self.ergens(scherm, "Transforme: Léa va à la mer."))
         self.assertTrue(a and a[0]["juist"], a)
 
     def test_welke_tijd(self):

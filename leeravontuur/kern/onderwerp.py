@@ -71,6 +71,11 @@ class Vraag:
     model_na: object = None   # een model dat pas na het nakijken getoond wordt (uitleg die het antwoord verklapt)
     nadruk: tuple = ()        # plaatsen (indexen in tekst) van tekens die opvallen, bv. welke 2 bedoeld is (#75)
     gestapeld: bool = False   # breuken zoals op papier (teller boven de streep): Onderwerp.gestapeld, gezet in maak()
+    # Frans in het Frans (#180, kern/frans/taalniveau.py): de Franse vorm per niveau ({"normaal": {...}, "moeilijk":
+    # {...}}, elk met de velden die anders zijn), de taal die nu getoond wordt en de Franse taal van dit niveau
+    talen: dict = None
+    taal: str = ""
+    taal_fr: str = ""
 
     @property
     def verwacht(self):

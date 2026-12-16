@@ -11,6 +11,8 @@ Elke foute keuze is een denkfout met haar eigen uitleg (die het antwoord niet ze
 """
 
 from ..kaartjes import juiste, _woorden
+from . import consignes as C
+from . import taalniveau as T
 from .kaartjes import FransKaartjes, invullen
 
 DENKFOUTEN = {
@@ -109,6 +111,9 @@ class Bouwen(_Zinnen):
     def tekst(self, k):
         return f"Zet de stukken in de juiste volgorde:   ({k['nl']})"
 
+    def frans(self, k, v, taal):   # Moeilijk: zonder de Nederlandse zin (F4 toont ze)
+        return C.fr("volgorde") + ("" if taal == T.MOEILIJK else f"   ({k['nl']})")
+
     def diagnose_extra(self, k, getal):
         w, goed = _woorden(getal), _woorden(" ".join(juiste(k)))
         if "pas" in w and "pas" in goed:
@@ -163,6 +168,11 @@ class Ontkennen(_Zinnen):
             return f"Hoe zeg je in het Frans:   {k['nl']}"
         return f"Maak ontkennend:   {k['zin']}"
 
+    def frans(self, k, v, taal):   # plus_jamais: vertalen, de Nederlandse zin is de opdracht zelf
+        if k["soort"] == "plus_jamais":
+            return f"{C.fr('vertaal_fr')}   {k['nl']}"
+        return f"{C.fr('ontkennend')}   {k['zin']}"
+
     def uitleg_auto(self, k):
         j = k["juist"]
         if k["soort"] == "plus_jamais":
@@ -212,6 +222,12 @@ class Vragen(_Zinnen):
         if k["soort"] == "est_ce_que":
             return f"Maak er een vraag van met est-ce que:   {k['zin']}"
         vraag = "Welk vraagwoord past?" if k["soort"] == "vraagwoord" else "Wat past?"
+        return f"{vraag}   {k['zin']}  —  {k['antwoord']}"
+
+    def frans(self, k, v, taal):
+        if k["soort"] == "est_ce_que":
+            return f"{C.fr('est_ce_que')}   {k['zin']}"
+        vraag = C.fr("vraagwoord" if k["soort"] == "vraagwoord" else "woord")
         return f"{vraag}   {k['zin']}  —  {k['antwoord']}"
 
     def uitleg_auto(self, k):
@@ -272,6 +288,13 @@ class Antwoorden(_Zinnen):
             return f"{k['titel']}: wat zeg jij?"
         return f"Welk antwoord past?   {k['zin']}"
 
+    def frans(self, k, v, taal):
+        if k["soort"] == "ja_nee":
+            return f"{C.fr('antwoord')}   {k['zin']}  —  {k['begin']}, ___"
+        if k["soort"] == "gesprek":
+            return C.fr("wat_zeg_jij", C.SITUATIES.get(k["titel"], k["titel"]))
+        return f"{C.fr('antwoord')}   {k['zin']}"
+
     def uitleg_auto(self, k):
         j = k["juist"]
         if k["soort"] == "ja_nee":
@@ -309,6 +332,9 @@ class Verbinden(_Zinnen):
 
     def tekst(self, k):
         return f"Vul in:   {k['zin']}   ({k['nl']})"
+
+    def frans(self, k, v, taal):   # Moeilijk: zonder de Nederlandse zin (F4 toont ze)
+        return f"{C.fr('vul_aan')}   {k['zin']}" + ("" if taal == T.MOEILIJK else f"   ({k['nl']})")
 
     def uitleg_auto(self, k):
         j = k["juist"]

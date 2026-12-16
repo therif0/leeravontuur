@@ -342,7 +342,7 @@ class TestScherm(Basis):
 
     def test_typen_met_snelcode(self):
         scherm, a = self.speel_woord("ecole", "schrijf_typ", [*"l'e'cole", OK])
-        self.assertTrue(self.ergens(scherm, "Hoe zeg je ‘de school’ in het Frans?"))
+        self.assertTrue(self.ergens(scherm, "Comment dit-on ‘de school’ en français?"))
         self.assertTrue(self.ergens(scherm, "l'école"))
         self.assertTrue(a and a[0]["juist"], a)
 
@@ -365,7 +365,7 @@ class TestScherm(Basis):
     def test_kiezen(self):
         v = vraag("chien", "lees_kies")
         scherm, a = self.speel_woord("chien", "lees_kies", ["abcd"[v.model.juist]])
-        self.assertTrue(self.ergens(scherm, "Wat betekent ‘chien’?"))
+        self.assertTrue(self.ergens(scherm, "Que veut dire ‘chien’?"))
         self.assertTrue(a and a[0]["juist"], a)
 
     def test_woordenlijst_pas_na_de_tips(self):

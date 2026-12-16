@@ -12,6 +12,8 @@ Altijd kiezen met één klik; elke foute keuze is een denkfout met haar eigen ui
 """
 
 from ..kaartjes import opties
+from . import consignes as C
+from . import taalniveau as T
 from .kaartjes import FransKaartjes, invullen
 from .lidwoorden import TEKST as TEKST_LIDWOORDEN
 
@@ -77,7 +79,16 @@ class _Voornaamwoorden(FransKaartjes):
 
     @staticmethod
     def _haakjes(*delen):
+        if not any(delen):
+            return ""
         return "   (" + "; ".join(d for d in delen if d) + ")"
+
+
+def _fr(lidwoord):
+    """Een lidwoord met het geslacht erbij in het Frans (#180): "les voitures: vrouwelijk" → "les voitures: féminin"."""
+    if not lidwoord:
+        return lidwoord
+    return lidwoord.replace("vrouwelijk", "féminin").replace("mannelijk", "masculin")
 
 
 # ---- Il, elle, ils, elles --------------------------------------------------------------------------------------------
@@ -111,6 +122,10 @@ class Onderwerpen(_Voornaamwoorden):
     def tekst(self, k):
         haakjes = self._haakjes(k["lidwoord"]) if k.get("lidwoord") else ""   # bij l' en les: het geslacht
         return f"Welk woord past?   {k['zin']}  →  {k['gat']}{haakjes}"
+
+    def frans(self, k, v, taal):
+        haakjes = self._haakjes(_fr(k["lidwoord"])) if k.get("lidwoord") else ""
+        return f"{C.fr('woord')}   {k['zin']}  →  {k['gat']}{haakjes}"
 
     def uitleg_auto(self, k):
         j, d = k["juist"].lower(), k["deel"]
@@ -154,6 +169,13 @@ class Beklemtoond(_Voornaamwoorden):
 
     def tekst(self, k):
         return f"Vul aan: {k['zin']}{self._haakjes(k['zin_nl'])}"
+
+    # de Nederlandse hint (ik, met jou …) zegt wie: in het Frans het onderwerp dat erbij hoort (je → moi)
+    PERSOON = {"moi": "je", "toi": "tu", "lui": "il", "elle": "elle", "nous": "nous", "vous": "vous", "eux": "ils",
+               "elles": "elles"}
+
+    def frans(self, k, v, taal):
+        return f"{C.fr('vul_aan')} {k['zin']}{self._haakjes(self.PERSOON[k['juist'].lower()])}"
 
     def uitleg_auto(self, k):
         return [f"{invullen(k['zin'], k['juist'])}  ({k['zin_nl']})",
@@ -199,6 +221,14 @@ class Bezittelijk(_Voornaamwoorden):
     def tekst(self, k):
         return f"Welk woord past?   ___ {k['woord']}{self._haakjes(k['nl'], k['lidwoord'])}"
 
+    # van wie? mijn = à moi … (het Nederlandse eerste woord zegt het; zijn of haar: à lui of à elle)
+    VAN_WIE = {"mijn": "à moi", "jouw": "à toi", "je": "à toi", "zijn": "à lui", "haar": "à elle", "ons": "à nous",
+               "onze": "à nous", "jullie": "à vous", "hun": "à eux"}
+
+    def frans(self, k, v, taal):
+        wie = self.VAN_WIE.get(k["nl"].split()[0].lower())
+        return f"{C.fr('woord')}   ___ {k['woord']}{self._haakjes(wie, _fr(k['lidwoord']))}"
+
     def uitleg_auto(self, k):
         j, w, lw = k["juist"], k["woord"], k["lidwoord"]
         uit = [f"{j} {w} = {k['nl']}"]
@@ -243,6 +273,9 @@ class Aanwijzend(_Voornaamwoorden):
     def tekst(self, k):
         return f"Welk woord past?   ___ {k['woord']}{self._haakjes(k['nl'], k['lidwoord'])}"
 
+    def frans(self, k, v, taal):   # deze, dit … zegt niets meer: het lidwoord zegt het geslacht
+        return f"{C.fr('woord')}   ___ {k['woord']}{self._haakjes(_fr(k['lidwoord']))}"
+
     def uitleg_auto(self, k):
         j, w, lw = k["juist"], k["woord"], k["lidwoord"]
         reden = {"ces": "meervoud", "cette": "vrouwelijk", "cet": "mannelijk, en het begint met een klinker of h",
@@ -277,6 +310,10 @@ class Vragend(_Voornaamwoorden):
 
     def tekst(self, k):
         return f"Vul aan: {k['zin']}{self._haakjes(k['zin_nl'], k.get('lidwoord'))}"
+
+    def frans(self, k, v, taal):   # het lidwoord zegt het geslacht; de Nederlandse vraag alleen op Normaal
+        zin_nl = None if taal == T.MOEILIJK else k["zin_nl"]
+        return f"{C.fr('vul_aan')} {k['zin']}{self._haakjes(zin_nl, _fr(k.get('lidwoord')))}"
 
     def voor_niveau(self, k, p):
         """Vanaf het 6de staan quels en quelles ook bij de keuzes van een woord in het enkelvoud (5de: quel, quelle)."""
@@ -326,6 +363,11 @@ class Lijdend(_Voornaamwoorden):
         if k["soort"] == "plaats":
             return f"Kies het juiste antwoord:   {k['zin']}"
         return f"Vul aan: {k['zin']}"
+
+    def frans(self, k, v, taal):
+        if k["soort"] == "plaats":
+            return f"{C.fr('antwoord')}   {k['zin']}"
+        return f"{C.fr('vul_aan')} {k['zin']}"
 
     def uitleg_auto(self, k):
         if k["soort"] == "plaats":

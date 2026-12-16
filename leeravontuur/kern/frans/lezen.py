@@ -17,6 +17,7 @@ from ..kaartjes import _woorden, juiste
 from ..taal import spelling as SP
 from ..taal.lezen import TekstenLezen
 from . import lidwoorden as L, tijden as T, voornaamwoorden as V, werkwoorden as W, zinnen as Z
+from . import consignes as C
 from .kaartjes import FransKaartjes
 from .woordenschat import JAAR_NAAM
 
@@ -173,6 +174,9 @@ class NaarNederlands(_Lezen):
     def tekst(self, k):
         return f"Wat betekent:   {k['zin']}"
 
+    def frans(self, k, v, taal):   # de keuzes blijven Nederlands: vertalen naar het Nederlands is de oefening
+        return f"{C.fr('betekent')}   {k['zin']}"
+
     def uitleg_auto(self, k):
         return [f"{k['zin']}  =  {k['juist']}"]
 
@@ -212,6 +216,9 @@ class NaarFrans(_Lezen):
     def tekst(self, k):
         return (f"Typ in het Frans:   {k['nl']}" if k["soort"] in ("typ", "typ_lang")
                 else f"Hoe zeg je in het Frans:   {k['nl']}")
+
+    def frans(self, k, v, taal):   # de Nederlandse zin is de opdracht zelf
+        return f"{C.fr('vertaal_fr')}   {k['nl']}"
 
     def vraag(self, k, rng):
         v = super().vraag(k, rng)   # _Lezen.vraag
@@ -284,6 +291,9 @@ class Raden(_Lezen):
 
     def tekst(self, k):
         return f"{k['zin']}   Wat betekent ‘{k['woord']}’?"
+
+    def frans(self, k, v, taal):
+        return f"{k['zin']}   {C.fr('betekent_woord', k['woord'])}"
 
     def uitleg_auto(self, k):
         uit = [f"{k['woord']}  =  {k['juist']}"]

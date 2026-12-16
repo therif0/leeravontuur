@@ -267,7 +267,7 @@ class TestScherm(Basis):
         v = kaartje(L.LIDWOORD, "b_ecole")
         scherm, a = self.speel_vast(L.LIDWOORD, lambda: kaartje(L.LIDWOORD, "b_ecole"),
                                     ["abcd"[v.model.juist]])
-        self.assertTrue(self.ergens(scherm, "Welk lidwoord past?"))
+        self.assertTrue(self.ergens(scherm, "Choisis le bon article."))
         self.assertTrue(a and a[0]["juist"], a)
 
     def test_getal_frankrijk_juist_met_opmerking(self):
@@ -287,7 +287,7 @@ class TestScherm(Basis):
     def test_woordveld_geen_leerstof_naast_de_vraag(self):
         k = WV.WOORDVELD.alle()[0]
         scherm, _ = self.speel_vast(WV.WOORDVELD, lambda: WV.WOORDVELD.vraag(k, random.Random(0)), [])
-        beelden = [b for b in scherm.beelden if "Welk woord hoort er niet bij?" in b]
+        beelden = [b for b in scherm.beelden if "Quel mot ne va pas avec les autres?" in b]
         self.assertTrue(beelden)
         self.assertFalse(any("ZO PAK JE HET AAN" in b for b in beelden))
 

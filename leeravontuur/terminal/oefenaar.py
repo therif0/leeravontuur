@@ -14,12 +14,13 @@ from types import SimpleNamespace
 from ..kern import avatar as A
 from ..kern import herhaling, leerjaren, reeks, selectie
 from ..kern import punten as P
+from ..kern.frans import taalniveau as FT
 from ..kern.klad import analyseer
 from ..kern.rapporten import seconden
 from ..kern.werkwijze import BEWAARD, LOF, MEER_HULP, tip_titel
 from . import vak
 from .oefenscherm import OefenScherm
-from .scherm import ENTER, ENTER_TOETS, ESC, HULP, NIETS
+from .scherm import ENTER, ENTER_TOETS, ESC, HULP, NIETS, TAAL
 from .taalvakken import TaalVakken
 from .vraagstukvakken import VraagstukVakken
 from .werkwijze import INVOER, REEKS, vraagtekst
@@ -86,9 +87,11 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         """De spiekbrief. Met een vraag v (vanuit de oefening, #20): bij het kopje van die vraag, en Esc = terug naar
         de vraag."""
         regels = []
-        for x in (o if isinstance(o, (list, tuple)) else [o]):  # een domein kan meer spiekbrieven hebben
+        alle = o if isinstance(o, (list, tuple)) else [o]
+        for x in alle:  # een domein kan meer spiekbrieven hebben
             regels += ([("", "")] if regels else []) + (x.spiekbrief() or [(x.naam, "accent"), ("", ""),
                                                                             (x.omschrijving, "")])
+        regels = FT.leerstof(alle[0], regels) if alle else regels  # Frans: onderaan "Les consignes" (#180)
         self.s.lezer(kr, regels, [("Esc", "terug naar je vraag" if v else "terug", ("terug",))],
                      {k: None for k in (ESC, ord("q"), *ENTER, ("terug",))},
                      begin=o.kop_op_spiekbrief(v) if v is not None else None)
@@ -102,6 +105,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         Een invoer-object met een eigen scherm (Maten) tekent alles onder de voortgang zelf."""
         self.open = True
         self.uitslag_extra = {}
+        self.vraag_nu = FT.pas_toe(v, self.niveau)  # Frans: de taal van het gekozen niveau (#180), eerst weer Frans
         with self.s.bewaak(lambda: self.open, ses):
             if getattr(INVOER.get(v.invoer), "eigen_scherm", False):
                 return self._stel_vraag_scherm(kr, o, v, soort, ses, nr, resultaten, vrij)
@@ -129,7 +133,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                 kn = [("Enter", "naar je resultaat" if laatste else volgende, ENTER_TOETS), ("Esc", "stoppen", ESC)]
             else:
                 kn = knoppen()
-            s.nieuw(kr, kn)
+            s.nieuw(kr, self.met_taalknop(kn))
             self.uitleg_zicht = None  # teken_uitleg zet het als de uitleg scrolt
             teken()
             if t.spring:
@@ -139,6 +143,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             self.open = t.goed is None  # voor de bewaker: nog niet nagekeken
             k = s.toets(wacht() if t.goed is None else None)
             if k in (curses.KEY_RESIZE, NIETS):  # opnieuw tekenen (ook na "Nee, verder" in het kader)
+                continue
+            if k == TAAL and FT.wissel(self.vraag_nu):  # F4 of de knop: Frans ↔ Nederlands (#180)
                 continue
             if eerst and eerst(k):
                 continue
@@ -158,6 +164,17 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                 s.cursor(False)
                 return None
             toets(k)
+
+    vraag_nu = None  # de vraag die nu getoond wordt (voor de schakelaar F4)
+
+    def met_taalknop(self, knoppen):
+        """Frans op Normaal of Moeilijk (#180): de knop F4 vóór Esc, met de taal waar ze naartoe gaat (NL of FR)."""
+        v = self.vraag_nu
+        if v is None or not FT.kan_wisselen(v):
+            return knoppen
+        knop = ("F4", "NL" if FT.in_het_frans(v) else "FR", TAAL)
+        i = next((i for i, kn in enumerate(knoppen) if kn[2] == ESC), len(knoppen))
+        return list(knoppen[:i]) + [knop] + list(knoppen[i:])
 
     def zonder_f1(self, knoppen):
         """Zonder hulp (een examen): geen knop F1."""
