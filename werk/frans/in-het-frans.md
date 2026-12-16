@@ -6,9 +6,9 @@
 Lees "Gekozen (16/12)" en "Fasen" hieronder. Elke fase is een eigen versie, branch en pull request; samenvoegen als de
 CI groen is. De taken in de sessie: #87 (F0) tot #92 (F5).
 
-**Nu:** fase 2 (0.99.10, branch `frans-in-het-frans-2`): gebouwd (`kern/frans/hulp_fr.py`, `Tweetalig`, `toon`, de
-schermen via `OefenScherm.taal`; de reviewer verwerkt). Daarna fase 3: Cultuur in het Frans (`vraag_fr`, `keuzes_fr`,
-`uitleg_fr` in `inhoud/frans/cultuur.json`).
+**Nu:** fase 3 (0.99.11, branch `frans-in-het-frans-3`): Cultuur in het Frans gebouwd (`vraag_fr`, `keuzes_fr`,
+`uitleg_fr` voor de 83 kaartjes, `_Cultuur.frans`, `TestCultuur`). Daarna fase 4: Korte teksten en Raad het woord in
+het Frans (`kern/frans/lezen.py`).
 
 ## Waarom
 De vader (14/12, na een test van Cultuur met de zoon): "De module is goed in elkaar gestoken, maar nog te veel vanuit
