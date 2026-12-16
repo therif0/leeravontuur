@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.8 — Gemengd onderaan elk domein van Wiskunde
+Een vraag van het kind: "Waarom kan ik bij Cijferen niet gemengd kiezen?"
+- **Gemengd** staat nu onderaan elk domein van Wiskunde, zoals bij Taal en Frans: bij Cijferen krijg je bijvoorbeeld
+  optellen, aftrekken, vermenigvuldigen en staartdelen door elkaar (10 vragen, alleen wat je al eens oefende).
+- Bij Hoofdrekenen heet het snelrekenen door elkaar (60 seconden, 20 sommen) nu **Snel gemengd**; je punten en
+  records blijven gewoon staan. In het rapport heet die regel ook gewoon "Snel gemengd".
+
 ## 0.99.7 — De laatste kleine fouten uit de controle
 De zevende stap van de grote controle: de kleine dingen die in de vorige stappen opvielen, zijn opgelost.
 - **Een lange uitleg na een fout antwoord** stopte in een klein venster op "…". Nu staat er ▼ PgUp PgDn in de rand en

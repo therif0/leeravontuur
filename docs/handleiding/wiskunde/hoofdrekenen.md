@@ -11,9 +11,12 @@ verdubbelen … Zo leert het kind niet alleen het antwoord, maar ook een manier 
 De vragen typ je gewoon in het antwoordvak; zie [Vrij oefenen](../README.md#vrij-oefenen) voor tip, uitleg en
 punten.
 
-**Tegen de klok:** bij *Optellen en aftrekken*, *Tafels* en *Gemengd* (tafels, plus en min, verdubbelen en
-halveren door elkaar) geeft `T` 60 seconden en `Z` 20 sommen; *Gemengd* bestaat alleen tegen de klok. Zie
+**Tegen de klok:** bij *Optellen en aftrekken*, *Tafels* en *Snel gemengd* (tafels, plus en min, verdubbelen en
+halveren door elkaar) geeft `T` 60 seconden en `Z` 20 sommen; *Snel gemengd* bestaat alleen tegen de klok. Zie
 [Snelrekenen](../snelrekenen.md) voor hoe een ronde werkt.
+
+**Gemengd** (onderaan, zoals in elk domein van Wiskunde, 0.99.8): een reeks van 10 vragen uit de onderwerpen van
+Hoofdrekenen door elkaar, alleen wat het kind al eens oefende.
 
 ## Optellen en aftrekken
 

@@ -7,14 +7,15 @@ Leeravontuur is een leerprogramma in de terminal voor kinderen in Vlaanderen. He
 is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit tot rekenen, taal en Frans
 (zie [het plan](docs/plan.md)).
 
-**Wat er nu in zit (versie 0.99.7, bèta):**
+**Wat er nu in zit (versie 0.99.8, bèta):**
 - **Windows:** bij de release staat een zip met `Leeravontuur.exe`. Uitpakken en starten; Python hoef je niet te installeren.
 - **Mijn avatar:** combineer gezichtstekens, kleding en handvoorwerpen; spaar voor sterrenbeeldschmink,
   een aurora-aura of de komeetkroon.
 - **Zo vind je alles:** Wiskunde › een domein (Getallen, Hoofdrekenen, Cijferen, Breuken, Procenten, Meten,
   Tijd, geld en snelheid, Meetkunde, Vraagstukken) › een onderwerp. Bij elk onderwerp: **Enter** = een reeks van
   10, **V** = vrij oefenen, **S** = leerstof, en waar het kan **T** = 60 seconden, **Z** = 20 sommen en
-  **H** = tabel-oefening. Onderaan staat welke toetsen er zijn; je kunt er ook op klikken.
+  **H** = tabel-oefening. Onderaan staat welke toetsen er zijn; je kunt er ook op klikken. Onderaan elk domein
+  staat **Gemengd**: de onderwerpen van dat domein door elkaar.
 - **Eenheden omzetten:** lengte (km … mm), massa (t … mg), inhoud (hl … ml), oppervlakte (m², dm², cm² vanaf het
   4de leerjaar; km² … mm², ha, a, ca vanaf het 5de) en volume (m³, dm³, cm³ en de liter; vanaf het 6de), of alles
   **door elkaar**

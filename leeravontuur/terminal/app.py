@@ -452,7 +452,8 @@ class App:
                 o = CU.zoek(menu or f"{d.id}.gemengd")
                 waar = CU.domein_van(o) if o else d
                 kr = [HOOFD, CU.vak_van(waar).label, waar.label] + ([o.label] if o else [])
-                naam = klein(o.label) if menu and o else f"{klein(d.label)} gemengd"
+                eigen = menu and o and o.label != CU.GEMENGD  # Alle woorden; niet bij "Gemengd"
+                naam = klein(o.label) if eigen else f"{klein(d.label)} gemengd"
                 return f"{naam} · {DOMEIN_AANTAL} vragen", lambda: Gemengd(self, kr).domein(d.id, menu)
             vak_ = next((v for v in CU.VAKKEN if v.id == vorige.get("vak")), None)
             if vak_:  # Door elkaar › Heel Frans (F8)
