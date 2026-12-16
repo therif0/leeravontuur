@@ -4,7 +4,6 @@ import contextlib
 import curses
 import functools
 import sys
-import textwrap
 import time
 from dataclasses import dataclass
 
@@ -13,6 +12,7 @@ from . import tekens, thema
 from .indeling import MIN_B, MIN_H
 from .klikzones import Klikzones
 from .tekst import leesbaar
+from .tekst import regels as breek
 
 ENTER = (10, 13, curses.KEY_ENTER)
 ENTER_TOETS = ENTER[0]  # de toets achter een knop [Enter] (een klik op de knop = Enter)
@@ -610,7 +610,7 @@ class Scherm:
             lijnen = []
             for tekst, rol in regels:
                 inspring = " " * (len(tekst) - len(tekst.lstrip()))
-                stukken = textwrap.wrap(tekst, w - 8, subsequent_indent=inspring + "  ") or [""]
+                stukken = breek(tekst, w - 8, inspring + "  ")  # een getal als 10 000 blijft heel
                 lijnen += [(s, rol) for s in stukken]
             zicht = h - 4
             if begin is not None:

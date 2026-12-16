@@ -1027,6 +1027,8 @@ SPIEKBRIEF = [
     ("  Herstructureren: 13 T = 1 H + 3 T, dus 4 H + 13 T + 5 E = 535.", ""),
     ("  1 miljoen = 1 000 000 · 1 miljard = 1 000 000 000 · 2,5 miljoen = 2 500 000", ""),
     ("  Romeins: I 1 · V 5 · X 10 · L 50 · C 100 · D 500 · M 1000; IV = 4, XC = 90.", ""),
+    ("", ""),
+    ("GETALLENKENNIS", "accent"),
     *relaties.SPIEK,
     ("", ""),
     ("AFRONDEN", "accent"),
@@ -1056,8 +1058,19 @@ SPIEKBRIEF = [
     ("  Ordenen: zoek eerst het kleinste, dan het kleinste van wat overblijft …", ""),
 ]
 
+class Getallenkennis(Plaatswaarde):
+    """Alleen de getallenrelaties van Plaatswaarde (de vader, 16/12): "75 000 is … keer 25 000", "… minder dan
+    100 000", de spin. Dezelfde vragen, uitleg, tips en denkfouten (relaties.py); Plaatswaarde blijft zoals het is.
+    De leerlijn (wiskunde.getallen.getallenkennis) heeft alleen de soorten relatie en spin."""
+    id = "wiskunde.getallen.getallenkennis"
+    naam = "Getallenkennis"
+    spiek_kop = "GETALLENKENNIS"
+    omschrijving = "75 000 is … minder dan 100 000, de spin"
+
+
 PLAATSWAARDE = Plaatswaarde()
+GETALLENKENNIS = Getallenkennis()
 AFRONDEN = Afronden()
 DEELBAARHEID = Deelbaarheid()
 GETALLENLIJN = GetallenlijnOnderwerp()
-ALLE = [PLAATSWAARDE, AFRONDEN, DEELBAARHEID, GETALLENLIJN]
+ALLE = [PLAATSWAARDE, GETALLENKENNIS, AFRONDEN, DEELBAARHEID, GETALLENLIJN]

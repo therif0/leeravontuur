@@ -7,7 +7,7 @@ Leeravontuur is een leerprogramma in de terminal voor kinderen in Vlaanderen. He
 is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit tot rekenen, taal en Frans
 (zie [het plan](docs/plan.md)).
 
-**Wat er nu in zit (versie 0.99.12, bèta):**
+**Wat er nu in zit (versie 0.99.13, bèta):**
 - **Windows:** bij de release staat een zip met `Leeravontuur.exe`. Uitpakken en starten; Python hoef je niet te installeren.
 - **Mijn avatar:** combineer gezichtstekens, kleding en handvoorwerpen; spaar voor sterrenbeeldschmink,
   een aurora-aura of de komeetkroon.
@@ -46,7 +46,8 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
     `× 0,5 = : 2`, en "welke berekening geeft hetzelfde?"
 - **Getallen:** plaatswaarde (E, T, H … t, h, d; sinds 0.47 ook getallen lezen en schrijven in woorden, miljoenen
   en miljarden, herstructureren en Romeinse cijfers; sinds 0.53 getallenrelaties zoals "7 500 is … keer 2 500" en
-  "7 500 is 5 H minder dan …", de spin rond één getal, en op Moeilijk een getal in woorden typen), afronden, deelbaarheid (kenmerken, delers; vanaf het 6de
+  "7 500 is 5 H minder dan …", de spin rond één getal, en op Moeilijk een getal in woorden typen), **getallenkennis** (sinds 0.99.12 apart
+  te oefenen: alleen die getallenrelaties en de spin), afronden, deelbaarheid (kenmerken, delers; vanaf het 6de
   ook priemgetallen, ggd en kgv) en de **getallenlijn**:
   - aflezen bij een pijl, sprongen (plus = naar rechts, min = naar links), een thermometer met negatieve getallen
   - vergelijken en ordenen (0.46): <, >, =, vanaf het 4de ook ≤ en ≥; het grootste of kleinste kiezen met a, b, c
