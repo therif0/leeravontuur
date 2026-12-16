@@ -404,7 +404,8 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   betekenis is de oefening). `TestKorteTeksten` bewaakt de velden; `LATER` in de tests is nu leeg.
 - **Woordenschat op Moeilijk** (0.99.14, #180): `Woorden.vraag` vraagt voor `lees_kies` en `schrijf_kies` eerst
   `gat_plan(w)` (waar het woord in `zin_fr` staat, `vol` = met lidwoord in het gat, en `past(x)`: hetzelfde lidwoord
-  en geslacht, of één of meer, of dezelfde `soort_woord`), dan `gat_woorden` (3 foute woorden uit hetzelfde thema,
+  en geslacht, of één of meer, of dezelfde `soort_woord` = het veld `ws` in `woorden.json`: bn, ww, groet, dag,
+  maand, bw_tijd, weer, richting …), dan `gat_woorden` (3 foute woorden uit hetzelfde thema,
   niet boven het niveau, met een andere vorm). Dezelfde woorden gaan naar de gewone vraag (`_vraag(..., andere)`),
   zodat F4 dezelfde keuzes in het Nederlands toont; `gat()` zet de Moeilijk-vorm: de zin met `GAT` en `(nz)` als
   aanwijzing (de vader, 16/12) en `T.opties_in` naar `gat_vorm(x)`. `diagnose` herkent een Franse gat-keuze

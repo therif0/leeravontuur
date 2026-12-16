@@ -8,6 +8,7 @@ import unittest
 from unittest import mock
 
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
+from leeravontuur.kern.frans import accenten as A
 from leeravontuur.kern.frans import consignes as C
 from leeravontuur.kern.frans import taalniveau as T
 from leeravontuur.kern.frans import tijden as TI
@@ -425,6 +426,35 @@ class TestWoordenschatGat(unittest.TestCase):
             for keuze in m["opties"]:
                 xs = per_vorm.get(keuze) or per_vorm.get(keuze[:1].lower() + keuze[1:]) or []
                 self.assertTrue(any(W.lidw(x) == W.lidw(w) and x["g"] == w["g"] for x in xs), (m["tekst"], keuze))
+
+    def test_elk_woord_zonder_lidwoord_heeft_een_woordsoort(self):
+        """`ws` in de woordenlijst: zonder woordsoort zou 'madame' een keuze zijn bij 'Le garçon est ___'."""
+        soorten = {"bn", "ww", "groet", "aanspreking", "dag", "maand", "bw_tijd", "uur", "vz", "weer", "richting",
+                   "uitdrukking"}
+        for x in self.W.lijst()["woorden"]:
+            if self.W.is_zn(x):
+                self.assertNotIn("ws", x, x["id"])
+            else:
+                self.assertIn(x.get("ws"), soorten, x["id"])
+
+    def test_de_keuzes_zijn_van_dezelfde_soort(self):
+        """Een kleur bij een kleur, een maand bij een maand, een zn bij een zn: nooit een keuze die al door haar
+        soort wegvalt (Papa est ___ (boos): en colère, drôle, vieux, gentil)."""
+        W = self.W
+        for o, w, v, m in self.gaten(zaden=(0, 1)):
+            if W.GAT not in m.get("tekst", ""):
+                continue
+            ids = [x["id"] for x in W.lijst()["woorden"]
+                   if A.normaal(o.gat_vorm(x, o.gat_plan(w))) in {A.normaal(k) for k in m["opties"]}
+                   and x["thema"] == w["thema"]]
+            soorten = {(W.is_zn(x), W.soort_woord(x)) for x in W.lijst()["woorden"] if x["id"] in ids}
+            self.assertEqual(len(soorten), 1, (m["tekst"], m["opties"], soorten))
+
+    def test_een_werkwoord_heeft_de_grondvorm_als_aanwijzing(self):
+        o = ONDERWERPEN["frans.woordenschat.school"]
+        w = next(x for x in self.W.woorden(o.thema) if x["id"] == "lire")
+        v = o.vraag(w, "lees_kies", random.Random(0), 6)
+        self.assertTrue(v.talen[T.MOEILIJK]["tekst"].startswith("J'aime ___ (lezen)."))
 
     def test_een_woord_in_een_andere_vorm_houdt_zijn_vraag(self):
         for o, w, v, m in self.gaten(zaden=(0,)):

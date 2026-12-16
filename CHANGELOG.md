@@ -8,7 +8,9 @@ zin met een gat.
 - "Mon ___ (neef) a douze ans. Complète la phrase." met cousin, frère, garçon en grand-père. Het Nederlandse woord
   staat erbij: anders passen er vaak meer woorden ("Le ___ dort.").
 - De foute keuzes komen uit hetzelfde thema en passen in de zin: na "mon" of "le" alleen woorden met le, na "une"
-  alleen woorden met une, een meervoud bij een meervoud. Zo moet je echt weten welk woord het is.
+  alleen woorden met une, een meervoud bij een meervoud, een kleur bij een kleur, een maand bij een maand. Zo moet
+  je echt weten welk woord het is. Daarvoor kreeg elk woord zonder lidwoord in de woordenlijst zijn woordsoort.
+- Bij een werkwoord staat de grondvorm als aanwijzing: "J'aime ___ (lezen)."
 - Kies je fout, dan zegt de melding in het Frans dat dat woord niet past ("‘frère’ ne va pas ici. Relis la phrase.").
   De tip en de opdracht staan ook in het Frans.
 - **F4 (of de knop NL)** toont de gewone vraag in het Nederlands, met dezelfde woorden als keuze.

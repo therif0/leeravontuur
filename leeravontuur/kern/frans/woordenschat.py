@@ -113,12 +113,10 @@ def zonder_lidwoord(fr):
 
 
 def soort_woord(w):
-    """Ruwweg de soort van een woord zonder lidwoord: een uitdrukking (s'il te plaît), een werkwoord (aimer) of een
-    ander woord (bonjour, grand). Voor de foute keuzes in de zin met een gat."""
-    fr = w["fr"]
-    if " " in fr or "'" in fr:
-        return "uitdrukking"
-    return "werkwoord" if re.search(r"(er|ir|oir|dre|tre|ire)$", fr) else "woord"
+    """De soort van een woord zonder lidwoord, uit de lijst (`ws`: bn, ww, groet, dag, maand, bw_tijd, weer …). Voor
+    de foute keuzes in de zin met een gat: een kleur bij een kleur, een maand bij een maand, nooit 'madame' bij
+    'timide'."""
+    return w.get("ws", "")
 
 
 def met_geslacht(w):
@@ -266,11 +264,11 @@ class Woorden(Onderwerp):
         if not m or not (vol or A.normaal(fz) == A.normaal(A.kaal(w["fr"]))):
             return None
         if not is_zn(w):
-            past = lambda x: soort_woord(x) == soort_woord(w)  # noqa: E731  (een werkwoord bij een werkwoord …)
+            past = lambda x: not is_zn(x) and soort_woord(x) == soort_woord(w)  # noqa: E731  (een kleur bij een kleur)
         elif vol:
-            past = lambda x: (lidw(x) == "les") == (lidw(w) == "les")  # noqa: E731
+            past = lambda x: is_zn(x) and (lidw(x) == "les") == (lidw(w) == "les")  # noqa: E731
         else:
-            past = lambda x: lidw(x) == lidw(w) and x["g"] == w["g"]  # noqa: E731
+            past = lambda x: is_zn(x) and lidw(x) == lidw(w) and x["g"] == w["g"]  # noqa: E731
         return m, vol, past
 
     @staticmethod
@@ -286,14 +284,13 @@ class Woorden(Onderwerp):
         en geslacht als het lidwoord in de zin blijft, één of meer als het in het gat zit). Dezelfde woorden staan
         in de gewone vraag (F4 toont dus dezelfde keuzes in het Nederlands). None: te weinig die passen."""
         _, _, past = plan
-        for soort in ((past, None) if not is_zn(w) else (past,)):   # bij een ander woord: zo nodig elke soort
-            # nooit boven het niveau (test_foute_keuzes_niet_boven_het_niveau): dan liever de gewone keuzes
-            voorwaarde = (lambda x, s=soort: x["leerjaar"] <= max_leerjaar and (s is None or s(x)))
-            uit = self.andere(w, rng, aantal=aantal, max_leerjaar=max_leerjaar, past=voorwaarde)
-            vormen = [A.normaal(self.gat_vorm(x, plan)) for x in uit] + [A.normaal(w["fz"])]
-            if (len(uit) == aantal and len(set(vormen)) == len(vormen)
-                    and all(x["thema"] == w["thema"] for x in uit)):   # 3 woorden van hetzelfde thema (het plan)
-                return uit
+        # nooit boven het niveau (test_foute_keuzes_niet_boven_het_niveau): dan liever de gewone vraag
+        voorwaarde = (lambda x: x["leerjaar"] <= max_leerjaar and past(x))
+        uit = self.andere(w, rng, aantal=aantal, max_leerjaar=max_leerjaar, past=voorwaarde)
+        vormen = [A.normaal(self.gat_vorm(x, plan)) for x in uit] + [A.normaal(w["fz"])]
+        if (len(uit) == aantal and len(set(vormen)) == len(vormen)
+                and all(x["thema"] == w["thema"] for x in uit)):   # 3 woorden van hetzelfde thema (het plan)
+            return uit
         return None
 
     def gat(self, w, v, plan, andere):
@@ -304,7 +301,9 @@ class Woorden(Onderwerp):
         lees = v.data["soort"] in LEES
         vertaling = {(x["nl"][0] if lees else x["fr"]): self.gat_vorm(x, plan) for x in andere}
         vertaling[v.antwoord] = w["fz"]
-        nz = w["nz"][:1].lower() + w["nz"][1:]
+        # een werkwoord staat in het Frans als grondvorm in het gat (J'aime lire.): dan ook de grondvorm als
+        # aanwijzing (lezen), niet de vorm uit de Nederlandse zin (Ik lees graag.)
+        nz = w["nl"][0] if soort_woord(w) == "ww" else w["nz"][:1].lower() + w["nz"][1:]
         zin = w["zin_fr"]
         tekst = f"{zin[:m.start()]}{GAT} ({nz}){zin[m.end():]} {C.fr('vul_zin_aan')}"
         return {"tekst": tekst, "nadruk": plaatsen(tekst, GAT), **T.opties_in(v, vertaling)}
