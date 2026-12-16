@@ -1,0 +1,44 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/taal/woordenschat/woorden_maken.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 110,
+ "source_sha256": "a9a4a5aca83774329d4579bcf9d6ee8866dfab02c2a8b783b4b94b2504cab293",
+ "purpose": "Cards for compounds (glue and find the core), derivations, root words, prefixes and suffixes, the linking s/e/en.",
+ "details": "Read by kern/kaartjes.py (the shared card topic) through the topic class in kern/taal/woordenschat.py; checked by tests/test_t5_woordenschat.py.",
+ "keys": ["lijst", "kaartjes"],
+ "shape": {
+  "lijst": "string",
+  "kaartjes": {"$list": 105, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/taal/woordenschat.py"],
+ "field_notes": [
+  {
+   "key": "lijst",
+   "explanation": "Name of the list as shown in the handbook and the parent's 'Eigen inhoud' view."
+  },
+  {"key": "kaartjes", "explanation": "The cards; each card is one question."},
+  {
+   "key": "kaartjes[].id",
+   "explanation": "Stable id of the card; it is part of the stored question key, so it is never renamed."
+  },
+  {
+   "key": "kaartjes[].soort",
+   "explanation": "Kind of card; the learning line's `soorten` chooses which kinds may be asked. Here: plak, kern, betekenis, deel, maak, tussen."
+  },
+  {
+   "key": "kaartjes[].leerjaar",
+   "explanation": "First school year the card may be asked; the cards of the highest allowed year come twice as often."
+  },
+  {"key": "kaartjes[].juist", "explanation": "The right answer."},
+  {
+   "key": "kaartjes[].fout",
+   "explanation": "Wrong options for the multiple choice, each with the code of the misconception it shows ('' = no specific misconception)."
+  },
+  {"key": "kaartjes[].delen", "explanation": "The parts to glue."},
+  {"key": "kaartjes[].woord", "explanation": "The word asked about."},
+  {"key": "kaartjes[].deel", "explanation": "The part asked about."},
+  {"key": "kaartjes[].uitleg", "explanation": "Explanation."}
+ ]
+}

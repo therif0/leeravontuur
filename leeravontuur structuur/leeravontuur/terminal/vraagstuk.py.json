@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 564,
- "source_sha256": "222b53ad00703560c1dd613af9ec52ffdcbc9150951a6bc3538f1918072ddbb4",
+ "source_sha256": "363bc61a06a74755042d6d8a206622b73af16d38c7c23b8f37c3e1d432abd553",
  "purpose": "Input objects for word problems: the four-step solver (read, plan, calculate in the klad, check), the 'Speurneus' (find the wrong line) and the multiple-choice 'kan dat kloppen' question.",
  "details": "Three input-object classes plug into terminal/oefenaar.py through the INVOER table: VraagstukInvoer ('vraagstuk'), SpeurInvoer ('speur') and KeuzeInvoer ('keuze'). All draw their own question text (eigen_tekst), handle F1 themselves (eigen_tip) and have no generic second chance (geen_tweede_kans); VraagstukInvoer gives its own single second chance at the answer step. The story, the model and the checking logic live in kern (kern/verhaal.py, kern/wiskunde/vraagstukken.py); this file only draws the story in a frame with clickable numbers, runs the four steps (LEES, PLAN, REKEN, CONTROLE), and collects what the Oefenaar stores with the answer (`extra`: tips, klad lines, first wrong answer, which givens were marked). The Oefenaar reads these objects through duck typing (attributes such as melding, fouten, uitleg_na, extra, hint, cursor_pos), so those names must stay.",
  "module_docstring": "Een vraagstuk oplossen in 4 stappen (Oplossen): Lees (gegeven en gevraagd), Plan, Reken (klad) en Controle (antwoord).",
@@ -333,7 +333,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Het verhaal zelf (zonder kader), vanaf rij y en kolom x0: de gegevens om aan te duiden (klikbaar), na tip 1 de sleutelwoorden. vraagzin: de laatste zin (de vraag) in de rol `vraagzin` (de schermen met vakken).",
-     "explanation": "Draws the story from a position: clickable data to mark, after tip 1 the marked data highlighted.",
+     "explanation": "Draws the story (clickable data, keywords after tip 1, the question sentence in its role).",
      "calls": [],
      "unresolved_calls": [
       {
@@ -368,7 +368,7 @@
      "returns": null,
      "decorators": ["property"],
      "docstring": "De cursor op een getal of een keuze: in de schermen met vakken donkergeel (zoals in het rooster).",
-     "explanation": "The role of the cursor on a number or choice (dark yellow, as in the grid).",
+     "explanation": "The cursor role on a number or option (dark yellow in the box screens).",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": [],
@@ -391,7 +391,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Stap 1: de aangeduide gegevens (rij r) en wat er gevraagd wordt (rij r + 1, of met gevraagd_onder de keuze op de rij eronder, voor een smal vak). Geeft het aantal rijen.",
-     "explanation": "Step 1: the marked data and what is asked.",
+     "explanation": "Step 1: the marked data and what is asked; returns the rows.",
      "calls": [],
      "unresolved_calls": [
       {
@@ -426,7 +426,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "The plan chosen so far as text.",
+     "explanation": "The plan as text: 'eerst + dan :'.",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": ["enumerate"],
@@ -493,7 +493,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Stap 4: de antwoordzin met het vak. Past ze niet tot rechts, dan komt het einde op de rij eronder. Geeft het aantal rijen.",
-     "explanation": "Step 4: the answer sentence with the field, wrapping when it does not fit.",
+     "explanation": "Step 4: the answer sentence with the box, wrapping if needed.",
      "calls": [
       {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_cijfers", "lines": [188]}
      ],
@@ -533,7 +533,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Stap 1 en 2 in één regel (de schermen met vakken, als het klad onder de vraag staat): de aangeduide getallen en het plan; een klik = naar die stap.",
-     "explanation": "Steps 1 and 2 in one line when the scratch pad is under the question.",
+     "explanation": "Steps 1 and 2 in one clickable line when the scratch pad is under the question.",
      "calls": [
       {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.plan_tekst", "lines": [209]}
      ],
@@ -572,7 +572,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Het vak Stappen (de schermen met vakken): per stap (tekst, rol, klik), ✔ gedaan, ▸ nu, met eronder kort wat er al is (bv. \"3 van 3\", \"+ dan :\", \"2 regels ✔\").",
-     "explanation": "The Stappen panel rows: ✔ done, ▸ now, with a short summary under each.",
+     "explanation": "The Stappen box: ✔ done, ▸ now, with a short status per step.",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": ["all", "bool", "len", "sum"],
@@ -590,7 +590,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "De hint van de stap van nu (de teksten in kern/werkwijze.py, VRAAGSTUK_HINTS).",
-     "explanation": "The grey hint line for the current step: the text from kern/werkwijze.VRAAGSTUK_HINTS for the key from _hint(), plus '↑↓ = andere stap' or '↑ = Reken' where that applies.",
+     "explanation": "The grey hint line for the current step (what keys do what); the answer step's hint depends on the answer type (number, time, duration).",
      "calls": [
       {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer._hint", "lines": [247]}
      ],
@@ -610,7 +610,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Welke hint: de sleutel in VRAAGSTUK_HINTS.",
-     "explanation": "The key of the hint for the current step in VRAAGSTUK_HINTS (lees, lees_gevraagd, plan, reken, klok, duur, getal, getal_kort).",
+     "explanation": "Which key hint applies now.",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": ["getattr"],
@@ -700,7 +700,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "De schermen met vakken: Tab = naar het klad (stap 3) en terug naar waar je was; ↑↓ = de vorige/volgende stap (in stap 1 eerst naar Gevraagd); ←→ blijven binnen een stap. Geeft True als de toets hier gebruikt is.",
-     "explanation": "Keys in the panel screens: Tab to the scratch pad and back, ↑↓ to the previous or next step.",
+     "explanation": "Keys in the box screens: Tab to the scratch pad and back, ↑↓ between steps; True if used.",
      "calls": [
       {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga", "lines": [310, 314, 323, 328]}
      ],
@@ -856,7 +856,7 @@
       {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga", "lines": [440]}
      ],
      "unresolved_calls": [
-      {"expr": "self.kb.toets", "lines": [439], "candidates": [], "candidates_count": 17}
+      {"expr": "self.kb.toets", "lines": [439], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -907,20 +907,9 @@
       {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.maak_uitleg", "lines": [493]}
      ],
      "unresolved_calls": [
-      {"expr": "self.o.diagnose", "lines": [474, 486], "candidates": [], "candidates_count": 37},
-      {"expr": "self.o.lees_vraag", "lines": [463], "candidates": [], "candidates_count": 11},
-      {
-       "expr": "self.o.nakijken",
-       "lines": [469],
-       "candidates": [
-        "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
-        "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
-        "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.nakijken",
-        "leeravontuur/kern/wiskunde/eenheden.py::Maten.nakijken",
-        "leeravontuur/kern/wiskunde/klok.py::Klok.nakijken"
-       ],
-       "candidates_count": 5
-      }
+      {"expr": "self.o.diagnose", "lines": [474, 486], "candidates": [], "candidates_count": 62},
+      {"expr": "self.o.lees_vraag", "lines": [463], "candidates": [], "candidates_count": 25},
+      {"expr": "self.o.nakijken", "lines": [469], "candidates": [], "candidates_count": 22}
      ],
      "external_calls": ["bool", "getattr", "list"],
      "dynamic": [],
@@ -984,7 +973,7 @@
      "returns": null,
      "decorators": ["property"],
      "docstring": "Het nummer in de rand van het vak Tip (\"Tip 2 van 4\").",
-     "explanation": "The tip number shown in the Tip border (never above AANTAL_TIPS).",
+     "explanation": "The number in the Tip border ('Tip 2 van 4').",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": ["min"],

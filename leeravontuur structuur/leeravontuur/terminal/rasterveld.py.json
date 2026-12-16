@@ -1,0 +1,286 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/rasterveld.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 80,
+ "source_sha256": "92f4c0d214b8d554fdaa769fec063c3e60af83ca9b1e03d9321dfbb7fda20840",
+ "purpose": "Building block B5: the grid input (colour cells with the arrows and space, or a click; Enter checks).",
+ "details": "An input object in the Vraag box like the hundred square. The grid, the given figure and the answer come from the kern (kern/modellen.py: Rasterveld, raster_tekst); this file only draws it and handles keys. Fixed cells cannot be coloured. Used for reflections, figure patterns, fractions of a rectangle and similar questions.",
+ "module_docstring": "Bouwsteen B5 (werk/wiskunde/README.md, 0.51): het rasterveld, een invoer-object in het vak Vraag zoals het honderdveld. Het kind kleurt vakjes met de pijltjes en spatie of met een klik, Enter = nakijken. Het rooster, de gegeven figuur en h…",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["lees_raster", "raster_tekst"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["HINTS"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["modellen"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.keuzes",
+   "names": ["_Object"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/terminal/keuzes.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ENTER", "ENTER_TOETS", "ESC", "HULP"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "dataclasses",
+   "names": ["replace"],
+   "alias": null,
+   "line": 36,
+   "resolves_to": [],
+   "internal": false
+  }
+ ],
+ "imported_by": ["leeravontuur/terminal/werkwijze.py", "tests/test_w6_meetkunde.py", "tests/test_w9_rasterveld.py"],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "KLEUR_IETS",
+   "line": 13,
+   "value_type": "Constant",
+   "value_preview": "'Kleur eerst de vakjes (spatie of een klik).'",
+   "explanation": "Message when Enter is pressed with nothing coloured."
+  },
+  {
+   "name": "INVOER",
+   "line": 80,
+   "value_type": "Dict",
+   "value_preview": "{'raster': RasterInvoer}",
+   "explanation": "Input name → class, collected by the input registry."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "RasterInvoer",
+   "qualname": "RasterInvoer",
+   "lines": [16, 72],
+   "bases": ["_Object"],
+   "decorators": [],
+   "docstring": "B5: vakjes kleuren op een rooster. De cursor begint op het eerste vrije vakje aan de kant van de as waar het antwoord komt (data[\"start\"]).",
+   "explanation": "The grid input object (invoer 'raster').",
+   "attributes": [
+    {"name": "naast", "line": 19, "scope": "class", "value_preview": "True"},
+    {"name": "gekleurd", "line": 23, "scope": "instance", "value_preview": null},
+    {"name": "cursor", "line": 24, "scope": "instance", "value_preview": null},
+    {"name": "hint", "line": 25, "scope": "instance", "value_preview": null},
+    {"name": "cursor_pos", "line": 44, "scope": "instance", "value_preview": null},
+    {"name": "melding", "line": 56, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "tests/test_w6_meetkunde.py::TestRasterveld.test_kleuren_met_toetsen_en_klik", "lines": [31]},
+    {"caller": "tests/test_w9_rasterveld.py::kleur", "lines": [41]}
+   ],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "RasterInvoer.__init__",
+     "kind": "method",
+     "lines": [21, 25],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Copies the coloured cells of the model and puts the cursor on data['start'].",
+     "calls": [
+      {"target": "leeravontuur/terminal/keuzes.py::_Object.__init__", "lines": [22]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["set", "super", "tuple"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_w6_meetkunde.py::TestRasterveld.test_kleuren_met_toetsen_en_klik", "lines": [31]},
+      {"caller": "tests/test_w9_rasterveld.py::kleur", "lines": [41]}
+     ]
+    },
+    {
+     "name": "hoogte",
+     "qualname": "RasterInvoer.hoogte",
+     "kind": "method",
+     "lines": [27, 29],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nagekeken", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Rows needed: the grid, an axis row, the labels row, and at least 5 so a 3-line message fits beside a small grid.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["max"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "knoppen",
+     "qualname": "RasterInvoer.knoppen",
+     "kind": "method",
+     "lines": [31, 33],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The key buttons: space (colour), Enter (done), F1 (tip), Esc (stop).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "model",
+     "qualname": "RasterInvoer.model",
+     "kind": "method",
+     "lines": [35, 37],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The model with the child's coloured cells (for drawing).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["dataclasses.replace", "set"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/rasterveld.py::RasterInvoer.teken", "lines": [42]}
+     ]
+    },
+    {
+     "name": "teken",
+     "qualname": "RasterInvoer.teken",
+     "kind": "method",
+     "lines": [39, 44],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "s", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "hulp", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Draws the grid via terminal/modellen.teken_raster; while answering with the cursor and a click zone per cell, after checking with the right cells marked.",
+     "calls": [
+      {"target": "leeravontuur/terminal/modellen.py::teken_raster", "lines": [42]},
+      {"target": "leeravontuur/terminal/rasterveld.py::RasterInvoer.model", "lines": [42]},
+      {"target": "leeravontuur/terminal/rasterveld.py::lees_juist", "lines": [41]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "toets",
+     "qualname": "RasterInvoer.toets",
+     "kind": "method",
+     "lines": [46, 66],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Handles a key or a cell click: arrows move, space or a click colours, Enter returns (text, answer) or asks to colour something first.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::lees_raster", "lines": [58]},
+      {"target": "leeravontuur/kern/modellen.py::raster_tekst", "lines": [57]},
+      {"target": "leeravontuur/terminal/rasterveld.py::RasterInvoer.kleur", "lines": [50, 65]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["isinstance", "len", "max", "min", "ord", "tuple"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kleur",
+     "qualname": "RasterInvoer.kleur",
+     "kind": "method",
+     "lines": [68, 72],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Toggles the cell under the cursor (not a fixed cell).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/rasterveld.py::RasterInvoer.toets", "lines": [50, 65]}
+     ]
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "lees_juist",
+   "qualname": "lees_juist",
+   "kind": "function",
+   "lines": [75, 77],
+   "params": [
+    {"name": "antwoord", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De juiste vakjes uit het antwoord (raster_tekst).",
+   "explanation": "The right cells as a set of (row, column) from the answer text.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["int", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/rasterveld.py::RasterInvoer.teken", "lines": [41]},
+    {"caller": "tests/test_w9_rasterveld.py::TestBreukRaster.test_juist_en_uitleg", "lines": [60]},
+    {"caller": "tests/test_w9_rasterveld.py::TestBreukRaster.test_scherm_met_klik", "lines": [87]},
+    {"caller": "tests/test_w9_rasterveld.py::TestFiguurpatronen.test_denkfouten", "lines": [179]},
+    {"caller": "tests/test_w9_rasterveld.py::TestFiguurpatronen.test_elke_vorm", "lines": [160]},
+    {"caller": "tests/test_w9_rasterveld.py::TestStaafdiagramMaken.test_juist_en_labels", "lines": [112]},
+    {"caller": "tests/test_w9_rasterveld.py::TestVerschuiven.test_denkfouten", "lines": [216, 217]},
+    {"caller": "tests/test_w9_rasterveld.py::TestVerschuiven.test_juist_geen_overlap", "lines": [198, 199]}
+   ]
+  }
+ ]
+}

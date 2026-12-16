@@ -1,0 +1,45 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/taal/woordenschat/betekenis.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 159,
+ "source_sha256": "c90892dafedd8dfb8fe34042e0a30128a05d0221bb81380864dd02f790b4adbb",
+ "purpose": "Cards for synonyms, opposites, degrees of comparison, umbrella words, the odd one out, meaning in context and nuance.",
+ "details": "Read by kern/kaartjes.py (the shared card topic) through the topic class in kern/taal/woordenschat.py; checked by tests/test_t5_woordenschat.py.",
+ "keys": ["lijst", "kaartjes"],
+ "shape": {
+  "lijst": "string",
+  "kaartjes": {"$list": 154, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/taal/woordenschat.py"],
+ "field_notes": [
+  {
+   "key": "lijst",
+   "explanation": "Name of the list as shown in the handbook and the parent's 'Eigen inhoud' view."
+  },
+  {"key": "kaartjes", "explanation": "The cards; each card is one question."},
+  {
+   "key": "kaartjes[].id",
+   "explanation": "Stable id of the card; it is part of the stored question key, so it is never renamed."
+  },
+  {
+   "key": "kaartjes[].soort",
+   "explanation": "Kind of card; the learning line's `soorten` chooses which kinds may be asked. Here: synoniem, tegenstelling, trappen, overkoepelend, past_niet, context, nuance."
+  },
+  {
+   "key": "kaartjes[].leerjaar",
+   "explanation": "First school year the card may be asked; the cards of the highest allowed year come twice as often."
+  },
+  {"key": "kaartjes[].juist", "explanation": "The right answer."},
+  {
+   "key": "kaartjes[].fout",
+   "explanation": "Wrong options for the multiple choice, each with the code of the misconception it shows ('' = no specific misconception)."
+  },
+  {"key": "kaartjes[].zin", "explanation": "The sentence with the word."},
+  {"key": "kaartjes[].woord", "explanation": "The word asked about."},
+  {"key": "kaartjes[].reeks", "explanation": "The degrees of comparison (trappen)."},
+  {"key": "kaartjes[].woorden", "explanation": "The words of an umbrella or odd-one-out card."},
+  {"key": "kaartjes[].uitleg", "explanation": "Explanation after the answer."}
+ ]
+}

@@ -3,11 +3,11 @@
  "path": "leeravontuur/inhoud/vraagstukken/zinnen.json",
  "kind": "json",
  "layer": "inhoud",
- "lines": 819,
- "source_sha256": "90f4ee0210f5204fd5c30e8290f57f6e4863bb08f891cd78830b55ede5690af0",
+ "lines": 1009,
+ "source_sha256": "de2afb2358059167b0eb39eeb147f150d0c79eddfdaa4a4f46c290819ee05d9d",
  "purpose": "The wordings of the word-problem machine: the four-step plan and, per calculation structure and variant, the sentence templates, questions, answer sentence and what is asked.",
  "details": "Loaded by kern/verhaal.py / kern/wiskunde/vraagstukken.py. 'stappenplan' has the four steps (Lees, Plan, Reken, Controle) with their explanation. 'structuren' maps a structure (samen, verschil, groepen, rest, samen_delen, wisselgeld, twee_soorten, per_kg, korting, sparen, recept, breuk_van, omtrek, gemiddelde, snelheid, tegels, schaal, lint, per_stuk, tijdsduur) to its variants; each variant has 'zinnen' (groups of alternative sentences; 'schud' lets the order change), 'vraag' (alternatives), 'antwoord' (the answer sentence with {?}) and 'gevraagd' (what is sought). Placeholders: {a} a given (can be marked), {a ding}, {ding.enk}/{ding.mv}, {de:ding}, {elk:ding}, {een:ding} and *word* for a key word. Variant names are stored in answers (sleutel): never rename.",
- "keys": ["uitleg", "stappenplan", "structuren"],
+ "keys": ["uitleg", "stappenplan", "structuren", "tekening"],
  "shape": {
   "uitleg": "string",
   "stappenplan": {
@@ -301,6 +301,13 @@
      "vraag": {"$list": 2, "$items": "string"},
      "antwoord": "string",
      "gevraagd": "string"
+    },
+    "terug": {
+     "schud": "boolean",
+     "zinnen": {"$list": 2, "$items": "mixed"},
+     "vraag": {"$list": 1, "$items": "string"},
+     "antwoord": "string",
+     "gevraagd": "string"
     }
    },
    "snelheid": {
@@ -436,11 +443,103 @@
      "antwoord": "string",
      "gevraagd": "string"
     }
+   },
+   "ongelijk": {
+    "meer": {
+     "schud": "boolean",
+     "zinnen": {"$list": 2, "$items": "mixed"},
+     "vraag": {"$list": 1, "$items": "string"},
+     "antwoord": "string",
+     "gevraagd": "string"
+    },
+    "dubbel": {
+     "schud": "boolean",
+     "zinnen": {"$list": 2, "$items": "mixed"},
+     "vraag": {"$list": 1, "$items": "string"},
+     "antwoord": "string",
+     "gevraagd": "string"
+    }
+   },
+   "mengsel": {
+    "gewoon": {
+     "schud": "boolean",
+     "zinnen": {"$list": 2, "$items": "mixed"},
+     "vraag": {"$list": 1, "$items": "string"},
+     "antwoord": "string",
+     "gevraagd": "string"
+    }
+   },
+   "intrest": {
+    "gewoon": {
+     "schud": "boolean",
+     "zinnen": {
+      "$list": 2,
+      "$items": {"$items": "string", "$list": 1}
+     },
+     "vraag": {"$list": 1, "$items": "string"},
+     "antwoord": "string",
+     "gevraagd": "string"
+    },
+    "alleen": {
+     "schud": "boolean",
+     "zinnen": {
+      "$list": 2,
+      "$items": {"$items": "string", "$list": 1}
+     },
+     "vraag": {"$list": 1, "$items": "string"},
+     "antwoord": "string",
+     "gevraagd": "string"
+    }
+   },
+   "groei": {
+    "gewoon": {
+     "schud": "boolean",
+     "zinnen": {"$list": 2, "$items": "mixed"},
+     "vraag": {"$list": 1, "$items": "string"},
+     "antwoord": "string",
+     "gevraagd": "string"
+    }
+   },
+   "dichtheid": {
+    "massa": {
+     "schud": "boolean",
+     "zinnen": {"$list": 2, "$items": "mixed"},
+     "vraag": {"$list": 1, "$items": "string"},
+     "antwoord": "string",
+     "gevraagd": "string"
+    },
+    "volume": {
+     "schud": "boolean",
+     "zinnen": {
+      "$list": 2,
+      "$items": {"$items": "string", "$list": 1}
+     },
+     "vraag": {"$list": 2, "$items": "string"},
+     "antwoord": "string",
+     "gevraagd": "string"
+    },
+    "balk": {
+     "schud": "boolean",
+     "zinnen": {
+      "$list": 2,
+      "$items": {"$items": "string", "$list": 1}
+     },
+     "vraag": {"$list": 1, "$items": "string"},
+     "antwoord": "string",
+     "gevraagd": "string"
+    }
    }
+  },
+  "tekening": {
+   "$keys": ["verschil", "rest", "samen_delen", "breuk_van", "omtrek", "tegels", "schaal", "lint", "…"],
+   "$count": 11,
+   "$values": "string"
   }
  },
  "read_by": [
+  "leeravontuur/kern/modellen.py",
   "leeravontuur/kern/taal/nagekeken.py",
+  "leeravontuur/kern/taal/zinnen_bouwen.py",
   "leeravontuur/kern/taal/zinsontleding.py",
   "leeravontuur/kern/verhaal.py",
   "leeravontuur/kern/wiskunde/vraagstukken.py",

@@ -1,0 +1,996 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/woordsoorten.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 437,
+ "source_sha256": "a2efa99f10beada9120ac15ad263b1b8bebee3308d21e88567aab580042916cd",
+ "purpose": "Marking parts of speech: a sentence as word blocks, each word gets its part of speech (Taal T1), as an input object for the box screens.",
+ "details": "Step by step (Makkelijk, Normaal): mark all nouns (Space or a click toggles, Enter is done, also when there are none), then articles, adjectives, verbs, then 'the rest' gets a digit each. Free colouring (Tab; at once on Moeilijk): every word a digit (1 zn … 9 vnw); a click on a part of speech in the Stappen box does the same as the digit. Words of kinds the exercise does not ask are already coloured. A mistake gives a tip and a second chance, then the right answer with the explanation. Each word sits in a cell at least 4 wide so the abbreviation under it never touches the next one, and all words are equally spaced so the layout gives nothing away. All checking is in kern/taal/woordsoorten.py.",
+ "module_docstring": "Woordsoorten aanduiden: een zin als woordblokjes, elk woord zijn woordsoort (Taal T1, werk/taal/README.md). Een invoer-object voor de Oefenaar in vakken (terminal/taalvakken.py), zoals de zinsontleder (terminal/zinsdelen.py).",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 16, "resolves_to": [], "internal": false},
+  {"module": "textwrap", "names": [], "alias": null, "line": 17, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["woordsoorten"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/woordsoorten.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["BACKSPACE", "ENTER", "ENTER_TOETS", "ESC", "HULP", "TAB", "teken_van"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.stappenhulp",
+   "names": ["StappenHulp"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": ["leeravontuur/terminal/stappenhulp.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/terminal/vraagstukvakken.py", "leeravontuur/terminal/werkwijze.py"],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "CEL",
+   "line": 23,
+   "value_type": "Constant",
+   "value_preview": "4",
+   "explanation": "Narrowest word cell (the longest abbreviation is 4 letters)."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "WoordsoortenInvoer",
+   "qualname": "WoordsoortenInvoer",
+   "lines": [30, 437],
+   "bases": ["StappenHulp"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The parts-of-speech input (step by step or free colouring).",
+   "attributes": [
+    {"name": "toon_stappen", "line": 31, "scope": "class", "value_preview": "True"},
+    {"name": "stappen_breed", "line": 207, "scope": "class", "value_preview": "None"},
+    {"name": "stappen_hoog", "line": 208, "scope": "class", "value_preview": "None"},
+    {"name": "soorten", "line": 35, "scope": "instance", "value_preview": null},
+    {"name": "stappen", "line": 36, "scope": "instance", "value_preview": null},
+    {"name": "stap_voor_stap", "line": 37, "scope": "instance", "value_preview": null},
+    {"name": "vrij", "line": 38, "scope": "instance", "value_preview": null},
+    {"name": "gegeven", "line": 39, "scope": "instance", "value_preview": null},
+    {"name": "gekozen", "line": 41, "scope": "instance", "value_preview": null},
+    {"name": "gevonden", "line": 42, "scope": "instance", "value_preview": null},
+    {"name": "markering", "line": 43, "scope": "instance", "value_preview": null},
+    {"name": "vrij_poging", "line": 45, "scope": "instance", "value_preview": null},
+    {"name": "vrij_klaar", "line": 46, "scope": "instance", "value_preview": null},
+    {"name": "hint", "line": 51, "scope": "instance", "value_preview": null},
+    {"name": "melding", "line": 300, "scope": "instance", "value_preview": null},
+    {"name": "cur", "line": 281, "scope": "instance", "value_preview": null},
+    {"name": "stap", "line": 340, "scope": "instance", "value_preview": null},
+    {"name": "melding_rol", "line": 366, "scope": "instance", "value_preview": null},
+    {"name": "eerste_fout", "line": 376, "scope": "instance", "value_preview": null},
+    {"name": "diagnose", "line": 378, "scope": "instance", "value_preview": null},
+    {"name": "mislukt", "line": 403, "scope": "instance", "value_preview": null},
+    {"name": "extra", "line": 421, "scope": "instance", "value_preview": null},
+    {"name": "uitleg_na", "line": 435, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "WoordsoortenInvoer.__init__",
+     "kind": "method",
+     "lines": [33, 51],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Sets up the kinds asked, the steps (kern), the given words, and the state for marking, colouring, attempts and help.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::gegeven", "lines": [39]},
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::stappen", "lines": [36]},
+      {"target": "leeravontuur/terminal/stappenhulp.py::StappenHulp.begin_hulp", "lines": [47]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "label",
+     "qualname": "WoordsoortenInvoer.label",
+     "kind": "property",
+     "lines": [55, 59],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "De stap van nu: een woordsoort, W.REST, of None (klaar). Vrij kleuren: None.",
+     "explanation": "Property: the kind asked in this step, REST, or None (done or free colouring).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kleuren",
+     "qualname": "WoordsoortenInvoer.kleuren",
+     "kind": "property",
+     "lines": [62, 64],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "Kiest het kind nu met een cijfer (de rest, vrij kleuren) in plaats van aan/uit?",
+     "explanation": "Property: whether the child now chooses with digits (the rest, free colouring) instead of toggling.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "gevonden_kleuren",
+     "qualname": "WoordsoortenInvoer.gevonden_kleuren",
+     "kind": "method",
+     "lines": [66, 70],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Position → kind of all words found in completed steps.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["isinstance"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.kiesbaar", "lines": [78]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.kleuren_nu", "lines": [113]}
+     ]
+    },
+    {
+     "name": "kiesbaar",
+     "qualname": "WoordsoortenInvoer.kiesbaar",
+     "kind": "method",
+     "lines": [72, 79],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De woorden die het kind nu kan kiezen (posities in de zin).",
+     "explanation": "The positions the child can choose now.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::gevraagd", "lines": [75, 79]},
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::verwacht", "lines": [77]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.gevonden_kleuren", "lines": [78]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["sorted"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.kleur", "lines": [329]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.klik", "lines": [304, 306]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.positie", "lines": [87]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.teken_zin", "lines": [143]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.toets", "lines": [279]}
+     ]
+    },
+    {
+     "name": "keuzes",
+     "qualname": "WoordsoortenInvoer.keuzes",
+     "kind": "method",
+     "lines": [81, 83],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De woordsoorten die je nu met een cijfer kan kiezen.",
+     "explanation": "The kinds that can be chosen with a digit now.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::rest_soorten", "lines": [83]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.kleur", "lines": [320, 322]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.klik", "lines": [310]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.knoppen", "lines": [93]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.legende_regels", "lines": [257]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.opdracht_regels", "lines": [178]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.stappen_regels", "lines": [243]}
+     ]
+    },
+    {
+     "name": "positie",
+     "qualname": "WoordsoortenInvoer.positie",
+     "kind": "property",
+     "lines": [86, 88],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "Property: the position under the cursor.",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.kiesbaar", "lines": [87]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "min"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "knoppen",
+     "qualname": "WoordsoortenInvoer.knoppen",
+     "kind": "method",
+     "lines": [91, 100],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The key buttons (digit range or Space, Enter, F1, Tab when switching is possible, Esc).",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.keuzes", "lines": [93]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tab_tekst",
+     "qualname": "WoordsoortenInvoer.tab_tekst",
+     "kind": "method",
+     "lines": [102, 105],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The Tab label, empty when there is no step mode.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "juiste_kleuren",
+     "qualname": "WoordsoortenInvoer.juiste_kleuren",
+     "kind": "method",
+     "lines": [108, 109],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Position → right kind for every word (after checking).",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::woorden", "lines": [109]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.teken_vak", "lines": [163]}
+     ]
+    },
+    {
+     "name": "kleuren_nu",
+     "qualname": "WoordsoortenInvoer.kleuren_nu",
+     "kind": "method",
+     "lines": [111, 118],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The colours to show now: given, found, and the child's marks.",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.gevonden_kleuren", "lines": [113]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["dict"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.teken_vak", "lines": [161]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.wissel", "lines": [337]}
+     ]
+    },
+    {
+     "name": "plekken",
+     "qualname": "WoordsoortenInvoer.plekken",
+     "kind": "method",
+     "lines": [120, 136],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "x0", "kind": "positional", "default": null, "annotation": null},
+      {"name": "breed", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "[(rij, kolom)] per woord; de rij in stappen van 3 (woord, streep, afkorting). Een leesteken staat tegen het woord ervoor.",
+     "explanation": "(row, column) of every word, rows in steps of 3 (word, underline, abbreviation); punctuation sticks to the previous word; wraps at the width.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["enumerate", "len", "max", "sum"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.teken_zin", "lines": [142]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.zin_hoogte", "lines": [139]}
+     ]
+    },
+    {
+     "name": "zin_hoogte",
+     "qualname": "WoordsoortenInvoer.zin_hoogte",
+     "kind": "method",
+     "lines": [138, 139],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "breed", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Rows the sentence needs.",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.plekken", "lines": [139]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.vak_hoogte", "lines": [157]}
+     ]
+    },
+    {
+     "name": "teken_zin",
+     "qualname": "WoordsoortenInvoer.teken_zin",
+     "kind": "method",
+     "lines": [141, 154],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "s", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kleuren", "kind": "positional", "default": null, "annotation": null},
+      {"name": "bezig", "kind": "positional", "default": null, "annotation": null},
+      {"name": "x0", "kind": "positional", "default": null, "annotation": null},
+      {"name": "breed", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Draws the words in their colours with the abbreviation under coloured words, the cursor underline and click zones on choosable words.",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.kiesbaar", "lines": [143]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.plekken", "lines": [142]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::rol", "lines": [148, 150]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "s.put",
+       "lines": [148, 150, 152],
+       "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+       "candidates_count": 2
+      },
+      {
+       "expr": "s.zones.voeg",
+       "lines": [154],
+       "candidates": [
+        "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
+        "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
+        "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["enumerate", "len", "max", "set"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.teken_vak", "lines": [161, 163]}
+     ]
+    },
+    {
+     "name": "vak_hoogte",
+     "qualname": "WoordsoortenInvoer.vak_hoogte",
+     "kind": "method",
+     "lines": [156, 157],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "breed", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "examen", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Rows in the Vraag box (the sentence).",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.zin_hoogte", "lines": [157]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "teken_vak",
+     "qualname": "WoordsoortenInvoer.teken_vak",
+     "kind": "method",
+     "lines": [159, 163],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "s", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "x", "kind": "positional", "default": null, "annotation": null},
+      {"name": "breed", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "examen", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Draws the sentence: the current colours while answering, the right colours after checking (none in a test).",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.juiste_kleuren", "lines": [163]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.kleuren_nu", "lines": [161]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.teken_zin", "lines": [161, 163]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "na_regels",
+     "qualname": "WoordsoortenInvoer.na_regels",
+     "kind": "method",
+     "lines": [165, 166],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "examen", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "'Zo zijn de woordsoorten:' after checking (not in a test).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "legende",
+     "qualname": "WoordsoortenInvoer.legende",
+     "kind": "method",
+     "lines": [168, 169],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "soorten", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "'1 zn · 2 lidw · …' for the given kinds.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.kleur", "lines": [322]},
+      {
+       "caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.opdracht_regels",
+       "lines": [174, 178]
+      }
+     ]
+    },
+    {
+     "name": "opdracht_regels",
+     "qualname": "WoordsoortenInvoer.opdracht_regels",
+     "kind": "method",
+     "lines": [171, 182],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "breed", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The task: 'Stap n van m: Duid alle … aan.' with 'Zijn er geen? …', or the colouring task with the legend.",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.keuzes", "lines": [178]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.legende", "lines": [174, 178]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "textwrap.wrap"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "label_nu",
+     "qualname": "WoordsoortenInvoer.label_nu",
+     "kind": "method",
+     "lines": [184, 192],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Waar de tips en de spiekbrief nu over gaan: de stap, of bij vrij kleuren en de rest de soort van het eerste woord dat nog niet juist is (None: alles juist).",
+     "explanation": "What tips and cheat sheet are about now: the step, or the kind of the first word that is still wrong (None: all right).",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::fout_gekleurd", "lines": [191]},
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::gevraagd", "lines": [190]},
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::verwacht", "lines": [189]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.spiek_kop", "lines": [205]},
+      {
+       "caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.volgende_tip",
+       "lines": [409, 412]
+      }
+     ]
+    },
+    {
+     "name": "tip_aantal",
+     "qualname": "WoordsoortenInvoer.tip_aantal",
+     "kind": "method",
+     "lines": [194, 195],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "How many tips there are now.",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer._tips", "lines": [195]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_tips",
+     "qualname": "WoordsoortenInvoer._tips",
+     "kind": "method",
+     "lines": [197, 198],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The tips from the kern for the step or the colouring.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::tips", "lines": [198]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.tip_aantal", "lines": [195]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.volgende_tip", "lines": [408]}
+     ]
+    },
+    {
+     "name": "spiek_kop",
+     "qualname": "WoordsoortenInvoer.spiek_kop",
+     "kind": "method",
+     "lines": [200, 205],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het kopje van de leerstof bij de stap van nu. Vrij kleuren en de rest: pas na een tip bij de soort van het eerste foute woord (anders verraadt de open leerstof het antwoord).",
+     "explanation": "The cheat sheet heading for now; while colouring only after a tip (else the open sheet would give the answer).",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.label_nu", "lines": [205]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "stappen_regels",
+     "qualname": "WoordsoortenInvoer.stappen_regels",
+     "kind": "method",
+     "lines": [210, 251],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "examen", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het vak Stappen: per stap ✔ / ✘ / ▸ met de gevonden woorden; bij vrij kleuren en de rest de woordsoorten met hun cijfer (een klik = dat woord die soort geven).",
+     "explanation": "The Stappen box: ✔/✘/▸ per step with the words found; for colouring the kinds with their digit (clickable), compacted when the box is too low.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::gevraagd", "lines": [221]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.keuzes", "lines": [243]},
+      {
+       "target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.legende_regels",
+       "lines": [214, 248]
+      },
+      {"target": "leeravontuur/terminal/woordsoorten.py::rol", "lines": [240]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["any", "enumerate", "len", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "legende_regels",
+     "qualname": "WoordsoortenInvoer.legende_regels",
+     "kind": "method",
+     "lines": [253, 261],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "al", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De woordsoorten met hun cijfer, elk een regel (een klik = het woord van nu die soort geven). Past dat niet in het vak Stappen (al = de regels die er al staan), dan twee per regel (klikken kan dan op het woord zelf: een tweede klik op het w…",
+     "explanation": "The kinds with their digit one per row (clickable), or two per row when they do not fit.",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.keuzes", "lines": [257]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::rol", "lines": [259]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "range"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.stappen_regels",
+       "lines": [214, 248]
+      }
+     ]
+    },
+    {
+     "name": "hint_tekst",
+     "qualname": "WoordsoortenInvoer.hint_tekst",
+     "kind": "method",
+     "lines": [263, 266],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The key hint for toggling or colouring.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "toets",
+     "qualname": "WoordsoortenInvoer.toets",
+     "kind": "method",
+     "lines": [269, 301],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Keys: arrows move, Space toggles (or moves when colouring), Backspace clears, a digit colours, Enter checks, F1 tip, Tab switches.",
+     "calls": [
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [296]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.kiesbaar", "lines": [279]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.kleur", "lines": [298]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.klik", "lines": [271]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.nakijken", "lines": [294]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.volgende_tip", "lines": [273]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.wissel", "lines": [277]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["isinstance", "len", "max", "min", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "klik",
+     "qualname": "WoordsoortenInvoer.klik",
+     "kind": "method",
+     "lines": [303, 316],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A click on a word selects and toggles it (a second click cycles its kind when colouring); a click on a kind colours the current word.",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.keuzes", "lines": [310]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.kiesbaar", "lines": [304, 306]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.kleur", "lines": [315]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.toets", "lines": [271]}
+     ]
+    },
+    {
+     "name": "kleur",
+     "qualname": "WoordsoortenInvoer.kleur",
+     "kind": "method",
+     "lines": [318, 332],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "soort", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het woord van nu krijgt deze woordsoort; de cursor gaat naar het volgende woord zonder kleur.",
+     "explanation": "Gives the current word a kind (only kinds that can be chosen now) and moves to the next uncoloured word.",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.keuzes", "lines": [320, 322]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.kiesbaar", "lines": [329]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.legende", "lines": [322]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "range"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.klik", "lines": [315]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.toets", "lines": [298]}
+     ]
+    },
+    {
+     "name": "wissel",
+     "qualname": "WoordsoortenInvoer.wissel",
+     "kind": "method",
+     "lines": [334, 344],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Tab: van stap voor stap naar vrij kleuren en terug. Wat al juist gevonden was, blijft staan.",
+     "explanation": "Tab: switches between step by step and free colouring; what was found right stays.",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.kleuren_nu", "lines": [337]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["enumerate", "len", "next", "set"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.toets", "lines": [277]}
+     ]
+    },
+    {
+     "name": "nakijken",
+     "qualname": "WoordsoortenInvoer.nakijken",
+     "kind": "method",
+     "lines": [347, 371],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Checks the step (or the colouring): right → next step; wrong → second chance with the misconception, then the explanation and the next step.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::diagnose", "lines": [362]},
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::nakijken", "lines": [353]},
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::uitleg", "lines": [370]},
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::verwacht", "lines": [351, 354, 369]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.fout", "lines": [363]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.nakijken_vrij", "lines": [349]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.volgende", "lines": [361, 371]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["sorted", "tuple"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.toets", "lines": [294]}
+     ]
+    },
+    {
+     "name": "fout",
+     "qualname": "WoordsoortenInvoer.fout",
+     "kind": "method",
+     "lines": [373, 378],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "label", "kind": "positional", "default": null, "annotation": null},
+      {"name": "d", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Counts an attempt for a kind and remembers the first mistake and diagnosis.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.nakijken", "lines": [363]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.nakijken_vrij", "lines": [396]}
+     ]
+    },
+    {
+     "name": "volgende",
+     "qualname": "WoordsoortenInvoer.volgende",
+     "kind": "method",
+     "lines": [380, 387],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Next step with fresh tips; done after the last.",
+     "calls": [
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.klaar", "lines": [387]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "set"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.nakijken", "lines": [361, 371]}
+     ]
+    },
+    {
+     "name": "nakijken_vrij",
+     "qualname": "WoordsoortenInvoer.nakijken_vrij",
+     "kind": "method",
+     "lines": [389, 404],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Checks free colouring: all right → done; else a second chance (the misconception or the number of wrong words), then done.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::nakijken_vrij", "lines": [390]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.fout", "lines": [396]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.klaar", "lines": [392, 404]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "list"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.nakijken", "lines": [349]}
+     ]
+    },
+    {
+     "name": "volgende_tip",
+     "qualname": "WoordsoortenInvoer.volgende_tip",
+     "kind": "method",
+     "lines": [407, 412],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "F1: the next tip for the current kind (or the first tip when all is right).",
+     "calls": [
+      {"target": "leeravontuur/terminal/stappenhulp.py::StappenHulp.geef_tip", "lines": [412]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer._tips", "lines": [408]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.label_nu", "lines": [409, 412]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.toets", "lines": [273]}
+     ]
+    },
+    {
+     "name": "_namen",
+     "qualname": "WoordsoortenInvoer._namen",
+     "kind": "staticmethod",
+     "lines": [416, 417],
+     "params": [
+      {"name": "labels", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["staticmethod"],
+     "docstring": "",
+     "explanation": "The step labels as text ('de rest' for REST).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.klaar", "lines": [426, 428]}
+     ]
+    },
+    {
+     "name": "klaar",
+     "qualname": "WoordsoortenInvoer.klaar",
+     "kind": "method",
+     "lines": [419, 437],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Stores the extra log data, builds the heading and the ✔/✘ explanation per kind, returns 'juist' or 'fout'.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::uitleg", "lines": [433]},
+      {"target": "leeravontuur/kern/taal/woordsoorten.py::uitleg_vrij", "lines": [431]},
+      {"target": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer._namen", "lines": [426, 428]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["list"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.nakijken_vrij",
+       "lines": [392, 404]
+      },
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.volgende", "lines": [387]}
+     ]
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "rol",
+   "qualname": "rol",
+   "kind": "function",
+   "lines": [26, 27],
+   "params": [
+    {"name": "soort", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The colour role of a part of speech (w_<soort>).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.legende_regels", "lines": [259]},
+    {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.stappen_regels", "lines": [240]},
+    {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.teken_zin", "lines": [148, 150]}
+   ]
+  }
+ ]
+}

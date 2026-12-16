@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/wiskunde/eenheden.py",
  "kind": "python",
  "layer": "kern",
- "lines": 546,
- "source_sha256": "a26ecca796b3ca8fd8c944cc24748588864cb0ddb35e7cf30520744aeac3ec2f",
+ "lines": 548,
+ "source_sha256": "c1e0c59075493deeb3115fbefffa1c7da5552bcd8c017b9f43fe1036866ab6a8",
  "purpose": "Converting units with the units table (length, mass, capacity, area, volume): the table as data, questions, checking, explanations, thinking errors, the cheat sheet, and the 'Maten' adapter that lets the exercise run in the normal practice screen.",
  "details": "The table consists of cells (each holds one digit, with a power of ten); length, mass and capacity have one cell per unit, area two (x100 per unit) and volume three (x1000 per unit). Some units are another name for a cell (1 ha = 1 hm2, 1 l = 1 dm3, 1 ml = 1 cm3). The registered skill is OMZETTEN (wiskunde.eenheden.omzetten). It is pure logic: an Omzetting dataclass holds one conversion (kind, from, to, number) with its steps and answer; maak_vraag draws one within the leerlijn's limits (loosening them after 3000 tries), and the table functions compute which cells must be filled. Unlike the other topics it is not an Onderwerp subclass; the Maten class at the end wraps it with the same method names so the Oefenaar, repetition and mixed series treat it like one (since 0.27.0, an Omzetting becomes a Vraag with input kind 'eenheid' or 'tabel', drawn by terminal/tabel.py). Note: maak_vraag uses the global random module, not an injected generator, and the module also registers its thinking-error codes in the shared DENKFOUTEN at import time.",
  "module_docstring": "Eenheden omzetten met de eenhedentabel: lengte, massa, inhoud, oppervlakte en volume.",
@@ -47,7 +47,7 @@
    "module": "leeravontuur.kern.onderwerp",
    "names": ["Vraag"],
    "alias": null,
-   "line": 460,
+   "line": 462,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
    "internal": true
   },
@@ -55,7 +55,7 @@
    "module": "leeravontuur.kern.getal",
    "names": ["lees_getal"],
    "alias": null,
-   "line": 513,
+   "line": 515,
    "resolves_to": ["leeravontuur/kern/getal.py"],
    "internal": true
   }
@@ -67,6 +67,7 @@
   "leeravontuur/kern/klad.py",
   "leeravontuur/kern/rapporten.py",
   "leeravontuur/kern/reeks.py",
+  "leeravontuur/kern/wiskunde/echt.py",
   "leeravontuur/terminal/app.py",
   "leeravontuur/terminal/curriculum/wiskunde.py",
   "leeravontuur/terminal/schermen/eenheden.py",
@@ -78,7 +79,8 @@
   "tests/test_nieuwe_schermen.py",
   "tests/test_rapporten.py",
   "tests/test_reeks.py",
-  "tests/test_vakken.py"
+  "tests/test_vakken.py",
+  "tests/test_w5_meten.py"
  ],
  "module_calls": [
   {
@@ -249,10 +251,10 @@
     {"name": "getal", "line": 118, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "docs/tools/scenarios.py::vul_tabel", "lines": [180]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [346, 359]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::spiekbrief", "lines": [404]},
-    {"caller": "tests/test_avatar.py::TestSchermen.test_perfecte_reeks_met_punten", "lines": [97]},
+    {"caller": "docs/tools/scenarios.py::vul_tabel", "lines": [203]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [348, 361]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::spiekbrief", "lines": [406]},
+    {"caller": "tests/test_avatar.py::TestSchermen.test_perfecte_reeks_met_punten", "lines": [130]},
     {"caller": "tests/test_eenheden.py::omz", "lines": [10]},
     {"caller": "tests/test_eenheden.py::omz_in", "lines": [102]},
     {"caller": "tests/test_herhaling.py::TestSchermen.test_herhalen_en_verder", "lines": [115]},
@@ -341,24 +343,25 @@
   {
    "name": "Maten",
    "qualname": "Maten",
-   "lines": [470, 546],
+   "lines": [472, 548],
    "bases": [],
    "decorators": [],
    "docstring": "Maten (de eenheden omzetten) als onderwerp van de Oefenaar: dezelfde namen als een Onderwerp. eenheden = de gekozen eenheden (None = alle eenheden van het leerjaar), tabel = in de eenhedentabel. Een reeks maakt de vragen één voor één (een_…",
    "explanation": "Adapter that gives unit conversion the same methods as an Onderwerp (id, name, make, repeat, check, explain) so the practice screen, repetition and mixed series can use it.",
    "attributes": [
-    {"name": "id", "line": 474, "scope": "class", "value_preview": "OMZETTEN.id"},
-    {"name": "naam", "line": 475, "scope": "class", "value_preview": "'Maten'"},
-    {"name": "omschrijving", "line": 476, "scope": "class", "value_preview": "OMZETTEN.omschrijving"},
-    {"name": "lang", "line": 477, "scope": "class", "value_preview": "False"},
-    {"name": "een_voor_een", "line": 478, "scope": "class", "value_preview": "True"},
-    {"name": "vorige", "line": 486, "scope": "instance", "value_preview": null}
+    {"name": "id", "line": 476, "scope": "class", "value_preview": "OMZETTEN.id"},
+    {"name": "naam", "line": 477, "scope": "class", "value_preview": "'Maten'"},
+    {"name": "omschrijving", "line": 478, "scope": "class", "value_preview": "OMZETTEN.omschrijving"},
+    {"name": "lang", "line": 479, "scope": "class", "value_preview": "False"},
+    {"name": "een_voor_een", "line": 480, "scope": "class", "value_preview": "True"},
+    {"name": "vorige", "line": 488, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/reeks.py::<module>", "lines": [86]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.speel_vorm", "lines": [53, 55, 57]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [144]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [148]},
+    {"caller": "leeravontuur/kern/reeks.py::<module>", "lines": [87]},
+    {"caller": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.__init__", "lines": [232]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.speel_vorm", "lines": [56, 60]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [151]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [155]},
     {"caller": "tests/test_vakken.py::vragen", "lines": [27]}
    ],
    "methods": [
@@ -366,7 +369,7 @@
      "name": "__init__",
      "qualname": "Maten.__init__",
      "kind": "method",
-     "lines": [480, 481],
+     "lines": [482, 483],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "eenheden", "kind": "positional", "default": "None", "annotation": null},
@@ -381,13 +384,11 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/reeks.py::<module>", "lines": [86]},
-      {
-       "caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.speel_vorm",
-       "lines": [53, 55, 57]
-      },
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [144]},
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [148]},
+      {"caller": "leeravontuur/kern/reeks.py::<module>", "lines": [87]},
+      {"caller": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.__init__", "lines": [232]},
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.speel_vorm", "lines": [56, 60]},
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [151]},
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [155]},
       {"caller": "tests/test_vakken.py::vragen", "lines": [27]}
      ]
     },
@@ -395,7 +396,7 @@
      "name": "maak",
      "qualname": "Maten.maak",
      "kind": "method",
-     "lines": [483, 487],
+     "lines": [485, 489],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
@@ -407,20 +408,22 @@
      "docstring": "",
      "explanation": "Makes the next conversion question (remembering the previous one to avoid repeats) as a Vraag.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::als_vraag", "lines": [487]},
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::eenheden_voor", "lines": [484]},
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [484]}
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::als_vraag", "lines": [489]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::eenheden_voor", "lines": [486]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [486]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
-     "called_by": []
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak", "lines": [246]}
+     ]
     },
     {
      "name": "maak_herhaling",
      "qualname": "Maten.maak_herhaling",
      "kind": "method",
-     "lines": [489, 490],
+     "lines": [491, 492],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "data", "kind": "positional", "default": null, "annotation": null},
@@ -432,19 +435,21 @@
      "docstring": "",
      "explanation": "A similar question from repetition data.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::als_vraag", "lines": [490]},
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::maak_herhaling", "lines": [490]}
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::als_vraag", "lines": [492]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::maak_herhaling", "lines": [492]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
-     "called_by": []
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling", "lines": [251]}
+     ]
     },
     {
      "name": "alle_onderwerpen",
      "qualname": "Maten.alle_onderwerpen",
      "kind": "staticmethod",
-     "lines": [493, 495],
+     "lines": [495, 497],
      "params": [],
      "returns": null,
      "decorators": ["staticmethod"],
@@ -460,7 +465,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "Maten.onderwerp_van_sleutel",
      "kind": "staticmethod",
-     "lines": [498, 499],
+     "lines": [500, 501],
      "params": [
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -469,7 +474,7 @@
      "docstring": "",
      "explanation": "Delegates to the module function.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::onderwerp_van_sleutel", "lines": [499]}
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::onderwerp_van_sleutel", "lines": [501]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -480,7 +485,7 @@
      "name": "onderwerp",
      "qualname": "Maten.onderwerp",
      "kind": "method",
-     "lines": [501, 502],
+     "lines": [503, 504],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -490,19 +495,21 @@
      "docstring": "",
      "explanation": "The repetition group of a question.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [502]},
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::onderwerp", "lines": [502]}
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [504]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::onderwerp", "lines": [504]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
-     "called_by": []
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.onderwerp", "lines": [257]}
+     ]
     },
     {
      "name": "herhaal_data",
      "qualname": "Maten.herhaal_data",
      "kind": "method",
-     "lines": [504, 505],
+     "lines": [506, 507],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -512,19 +519,21 @@
      "docstring": "",
      "explanation": "The repeat-bin data of a question.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::herhaal_data", "lines": [505]},
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [505]}
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::herhaal_data", "lines": [507]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [507]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
-     "called_by": []
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data", "lines": [254]}
+     ]
     },
     {
      "name": "nakijken",
      "qualname": "Maten.nakijken",
      "kind": "staticmethod",
-     "lines": [508, 509],
+     "lines": [510, 511],
      "params": [
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
       {"name": "gegeven", "kind": "positional", "default": null, "annotation": null}
@@ -543,7 +552,7 @@
      "name": "lees_vraag",
      "qualname": "Maten.lees_vraag",
      "kind": "staticmethod",
-     "lines": [512, 514],
+     "lines": [514, 516],
      "params": [
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
       {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
@@ -553,7 +562,7 @@
      "docstring": "",
      "explanation": "Reads the typed number.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [514]}
+      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [516]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -564,7 +573,7 @@
      "name": "diagnose",
      "qualname": "Maten.diagnose",
      "kind": "staticmethod",
-     "lines": [517, 518],
+     "lines": [519, 520],
      "params": [
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
       {"name": "gegeven", "kind": "positional", "default": null, "annotation": null}
@@ -574,8 +583,8 @@
      "docstring": "",
      "explanation": "The thinking error of a typed number, or None.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::diagnose", "lines": [518]},
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [518]}
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::diagnose", "lines": [520]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [520]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -586,7 +595,7 @@
      "name": "diagnose_rijen",
      "qualname": "Maten.diagnose_rijen",
      "kind": "staticmethod",
-     "lines": [521, 522],
+     "lines": [523, 524],
      "params": [
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
       {"name": "rijen", "kind": "positional", "default": null, "annotation": null}
@@ -605,7 +614,7 @@
      "name": "uitleg",
      "qualname": "Maten.uitleg",
      "kind": "staticmethod",
-     "lines": [525, 526],
+     "lines": [527, 528],
      "params": [
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -614,8 +623,8 @@
      "docstring": "",
      "explanation": "The explanation lines of a conversion.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [526]},
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::regel_uitleg", "lines": [526]}
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [528]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::regel_uitleg", "lines": [528]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -626,7 +635,7 @@
      "name": "uitleg_tabel",
      "qualname": "Maten.uitleg_tabel",
      "kind": "staticmethod",
-     "lines": [529, 530],
+     "lines": [531, 532],
      "params": [
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -635,8 +644,8 @@
      "docstring": "",
      "explanation": "The in-the-table explanation lines.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [530]},
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::tabel_uitleg", "lines": [530]}
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [532]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::tabel_uitleg", "lines": [532]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -647,7 +656,7 @@
      "name": "verwacht_tekst",
      "qualname": "Maten.verwacht_tekst",
      "kind": "staticmethod",
-     "lines": [533, 534],
+     "lines": [535, 536],
      "params": [
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -665,14 +674,14 @@
      "name": "spiekbrief",
      "qualname": "Maten.spiekbrief",
      "kind": "staticmethod",
-     "lines": [537, 538],
+     "lines": [539, 540],
      "params": [],
      "returns": null,
      "decorators": ["staticmethod"],
      "docstring": "",
      "explanation": "The units cheat sheet.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::spiekbrief", "lines": [538]}
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::spiekbrief", "lines": [540]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -683,7 +692,7 @@
      "name": "kop_op_spiekbrief",
      "qualname": "Maten.kop_op_spiekbrief",
      "kind": "staticmethod",
-     "lines": [541, 542],
+     "lines": [543, 544],
      "params": [
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -701,7 +710,7 @@
      "name": "klad_voor",
      "qualname": "Maten.klad_voor",
      "kind": "staticmethod",
-     "lines": [545, 546],
+     "lines": [547, 548],
      "params": [
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -797,8 +806,8 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::kop_tekst", "lines": [377]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::tabel_tekst", "lines": [391]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::kop_tekst", "lines": [379]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::tabel_tekst", "lines": [393]},
     {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken", "lines": [190]},
     {"caller": "leeravontuur/terminal/tabel.py::teken_tabel", "lines": [330]}
    ]
@@ -821,7 +830,7 @@
    "external_calls": ["enumerate", "next"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::vul_tabel", "lines": [188]},
+    {"caller": "docs/tools/scenarios.py::vul_tabel", "lines": [211]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::alias_kop", "lines": [110]},
     {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.__init__", "lines": [161]},
     {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_tabel_met_meer_vakjes", "lines": [124]}
@@ -866,7 +875,7 @@
    "external_calls": ["enumerate"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::kop_tekst", "lines": [378]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::kop_tekst", "lines": [380]},
     {"caller": "leeravontuur/terminal/tabel.py::teken_tabel", "lines": [334]}
    ]
   },
@@ -889,7 +898,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::kop_tekst", "lines": [382]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::kop_tekst", "lines": [384]},
     {"caller": "leeravontuur/terminal/tabel.py::teken_tabel", "lines": [344]}
    ]
   },
@@ -933,9 +942,9 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [351]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [353]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::tabel_uitleg", "lines": [218]},
-    {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_soorten_per_leerjaar", "lines": [146]},
+    {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_soorten_per_leerjaar", "lines": [147]},
     {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_tabel_met_meer_vakjes", "lines": [118]},
     {"caller": "tests/test_eenheden.py::TestVragenMaken.test_per_leerjaar", "lines": [77]}
    ]
@@ -959,9 +968,9 @@
    "external_calls": [".scaleb", "int", "range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::vul_tabel", "lines": [182]},
+    {"caller": "docs/tools/scenarios.py::vul_tabel", "lines": [205]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::controleer_tabel", "lines": [163]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::spiekbrief", "lines": [428, 430]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::spiekbrief", "lines": [430, 432]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::tabel_uitleg", "lines": [224]},
     {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken", "lines": [212]},
     {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_tabel_met_meer_vakjes", "lines": [119]},
@@ -1057,11 +1066,11 @@
    "external_calls": ["abs"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.uitleg", "lines": [526]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [133]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.uitleg", "lines": [528]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [140]},
     {"caller": "leeravontuur/terminal/tabel.py::EenheidInvoer.teken", "lines": [108, 121, 125, 127]},
     {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken", "lines": [257]},
-    {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_soorten_per_leerjaar", "lines": [147]},
+    {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_soorten_per_leerjaar", "lines": [148]},
     {"caller": "tests/test_eenheden.py::TestVragenMaken.test_per_leerjaar", "lines": [78]}
    ]
   },
@@ -1112,10 +1121,10 @@
    "external_calls": ["sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.uitleg_tabel", "lines": [530]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [134]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.uitleg_tabel", "lines": [532]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [141]},
     {"caller": "leeravontuur/terminal/tabel.py::EenheidInvoer.teken", "lines": [121, 127]},
-    {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_soorten_per_leerjaar", "lines": [148]},
+    {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_soorten_per_leerjaar", "lines": [149]},
     {"caller": "tests/test_eenheden.py::TestVragenMaken.test_per_leerjaar", "lines": [79]}
    ]
   },
@@ -1140,8 +1149,8 @@
    "external_calls": [".scaleb", "abs", "range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.diagnose", "lines": [518]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [130]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.diagnose", "lines": [520]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [137]},
     {"caller": "leeravontuur/terminal/tabel.py::EenheidInvoer.teken", "lines": [124]},
     {"caller": "tests/test_eenheden.py::TestDiagnose.test_denkfouten", "lines": [55, 56, 57, 58, 59, 60, 61]},
     {
@@ -1168,7 +1177,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp", "lines": [502]}
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp", "lines": [504]}
    ]
   },
   {
@@ -1188,8 +1197,9 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::herhaal_onderwerp", "lines": [447]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp_van_sleutel", "lines": [499]},
+    {"caller": "leeravontuur/kern/rapporten.py::herhaal_onderwerp", "lines": [457]},
+    {"caller": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.onderwerp_van_sleutel", "lines": [261]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp_van_sleutel", "lines": [501]},
     {"caller": "tests/test_herhaling.py::TestSelectie.test_onderwerp_van_sleutel", "lines": [91, 92]}
    ]
   },
@@ -1211,7 +1221,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data", "lines": [505]}
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data", "lines": [507]}
    ]
   },
   {
@@ -1235,7 +1245,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling", "lines": [490]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling", "lines": [492]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_in_de_herhaalbak", "lines": [192]}
    ]
   },
@@ -1243,35 +1253,36 @@
    "name": "eenheden_voor",
    "qualname": "eenheden_voor",
    "kind": "function",
-   "lines": [293, 296],
+   "lines": [293, 298],
    "params": [
     {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "Alle eenheden van de soorten die in dit leerjaar aan bod komen.",
+   "docstring": "Alle eenheden van de soorten die in dit leerjaar aan bod komen (oppervlakte in het 4de alleen m², dm², cm²: opp_eenheden in de leerlijn).",
    "explanation": "All units of the kinds offered in a school year.",
    "calls": [
-    {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [295]}
+    {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [296]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [159]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak", "lines": [484]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.keuze", "lines": [62]},
+    {"caller": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [168]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak", "lines": [486]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.keuze", "lines": [67]},
     {
      "caller": "tests/test_eenheden.py::TestMeerEenheden.test_soorten_per_leerjaar",
-     "lines": [134, 135, 136, 137, 139]
-    }
+     "lines": [134, 135, 136, 137, 138, 140]
+    },
+    {"caller": "tests/test_w5_meten.py::TestSchaalEnEenheden.test_oppervlakte_in_l4", "lines": [93, 98]}
    ]
   },
   {
    "name": "_paren",
    "qualname": "_paren",
    "kind": "function",
-   "lines": [299, 311],
+   "lines": [301, 313],
    "params": [
     {"name": "eenheden", "kind": "positional", "default": null, "annotation": null},
     {"name": "cat", "kind": "positional", "default": "None", "annotation": null}
@@ -1285,14 +1296,14 @@
    "external_calls": ["len", "set", "sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [324]}
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [326]}
    ]
   },
   {
    "name": "maak_vraag",
    "qualname": "maak_vraag",
    "kind": "function",
-   "lines": [314, 359],
+   "lines": [316, 361],
    "params": [
     {"name": "eenheden", "kind": "positional", "default": null, "annotation": null},
     {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
@@ -1308,12 +1319,12 @@
    "docstring": "Maakt een willekeurige omzetting tussen twee gekozen eenheden van dezelfde soort.",
    "explanation": "Draws an Omzetting between two chosen units within the leerlijn limits (digits, decimals, maximums), preferring pairs with few steps, weighted by past mistakes, avoiding recent keys and fitting the table when asked; loosens limits after 3000 tries; falls back to 1 of a random pair.",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::decimalen", "lines": [347]},
-    {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [322, 323]},
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::Omzetting", "lines": [346, 359]},
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::_paren", "lines": [324]},
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag.eenheidstappen", "lines": [334]},
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::past_in_tabel", "lines": [351]}
+    {"target": "leeravontuur/kern/getal.py::decimalen", "lines": [349]},
+    {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [324, 325]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::Omzetting", "lines": [348, 361]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::_paren", "lines": [326]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag.eenheidstappen", "lines": [336]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::past_in_tabel", "lines": [353]}
    ],
    "unresolved_calls": [],
    "external_calls": [
@@ -1328,10 +1339,10 @@
    ],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [159]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak", "lines": [484]},
+    {"caller": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [168]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak", "lines": [486]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::maak_herhaling", "lines": [289]},
-    {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_soorten_per_leerjaar", "lines": [142]},
+    {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_soorten_per_leerjaar", "lines": [143]},
     {"caller": "tests/test_eenheden.py::TestVragenMaken.test_grenzen_4de_leerjaar", "lines": [83]},
     {"caller": "tests/test_eenheden.py::TestVragenMaken.test_niet_twee_keer_na_elkaar", "lines": [91]},
     {"caller": "tests/test_eenheden.py::TestVragenMaken.test_per_leerjaar", "lines": [71]},
@@ -1343,7 +1354,7 @@
    "name": "eenheidstappen",
    "qualname": "maak_vraag.eenheidstappen",
    "kind": "nested",
-   "lines": [330, 332],
+   "lines": [332, 334],
    "params": [
     {"name": "q", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1356,14 +1367,14 @@
    "external_calls": ["abs"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [334]}
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [336]}
    ]
   },
   {
    "name": "cel_tekst",
    "qualname": "cel_tekst",
    "kind": "function",
-   "lines": [364, 372],
+   "lines": [366, 374],
    "params": [
     {"name": "cijfer", "kind": "positional", "default": null, "annotation": null},
     {"name": "komma", "kind": "positional", "default": null, "annotation": null},
@@ -1379,7 +1390,7 @@
    "external_calls": ["str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::tabel_tekst", "lines": [397]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::tabel_tekst", "lines": [399]},
     {"caller": "leeravontuur/terminal/tabel.py::teken_tabel", "lines": [365]}
    ]
   },
@@ -1387,7 +1398,7 @@
    "name": "kop_tekst",
    "qualname": "kop_tekst",
    "kind": "function",
-   "lines": [375, 385],
+   "lines": [377, 387],
    "params": [
     {"name": "cat", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1396,22 +1407,22 @@
    "docstring": "De kopregel(s) van de tabel als tekst (de koppen lopen over al hun vakjes).",
    "explanation": "The header line(s) of a table as text.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::alias_kop", "lines": [382]},
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::cw", "lines": [377]},
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::koppen", "lines": [378]}
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::alias_kop", "lines": [384]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::cw", "lines": [379]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::koppen", "lines": [380]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len", "max"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::tabel_tekst", "lines": [394]}
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::tabel_tekst", "lines": [396]}
    ]
   },
   {
    "name": "tabel_tekst",
    "qualname": "tabel_tekst",
    "kind": "function",
-   "lines": [388, 399],
+   "lines": [390, 401],
    "params": [
     {"name": "cat", "kind": "positional", "default": null, "annotation": null},
     {"name": "cijfers", "kind": "positional", "default": "None", "annotation": null},
@@ -1422,19 +1433,19 @@
    "docstring": "De tabel als gewone tekstregels.",
    "explanation": "A whole table as text lines, optionally with a row of digits and a comma.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::cel_tekst", "lines": [397]},
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::cw", "lines": [391]},
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::kop_tekst", "lines": [394]}
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::cel_tekst", "lines": [399]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::cw", "lines": [393]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::kop_tekst", "lines": [396]}
    ],
    "unresolved_calls": [
-    {"expr": "lijn", "lines": [394, 396, 398], "candidates": [], "candidates_count": 0}
+    {"expr": "lijn", "lines": [396, 398, 400], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
     {
      "caller": "leeravontuur/kern/wiskunde/eenheden.py::spiekbrief",
-     "lines": [413, 420, 428, 430, 436, 442, 448]
+     "lines": [415, 422, 430, 432, 438, 444, 450]
     },
     {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_tabel_met_meer_vakjes", "lines": [120, 125]}
    ]
@@ -1443,27 +1454,28 @@
    "name": "spiekbrief",
    "qualname": "spiekbrief",
    "kind": "function",
-   "lines": [402, 452],
+   "lines": [404, 454],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "Regels (tekst, rol) met de uitleg over de eenhedentabel.",
    "explanation": "The cheat sheet lines (text, role) with the tables and a worked example.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::Omzetting", "lines": [404]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::Omzetting", "lines": [406]},
     {
      "target": "leeravontuur/kern/wiskunde/eenheden.py::tabel_tekst",
-     "lines": [413, 420, 428, 430, 436, 442, 448]
+     "lines": [415, 422, 430, 432, 438, 444, 450]
     },
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::verwachte_cijfers", "lines": [428, 430]}
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::verwachte_cijfers", "lines": [430, 432]}
    ],
    "unresolved_calls": [],
    "external_calls": ["decimal.Decimal"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/handleiding.py::spiekbrief", "lines": [252]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.spiekbrief", "lines": [538]},
-    {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_spiekbrief_past", "lines": [151, 153]},
+    {"caller": "docs/tools/handleiding.py::spiekbrief", "lines": [496]},
+    {"caller": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.spiekbrief", "lines": [264]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.spiekbrief", "lines": [540]},
+    {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_spiekbrief_past", "lines": [152, 154]},
     {"caller": "tests/test_eenheden.py::TestVragenMaken.test_spiekbrief", "lines": [97]}
    ]
   },
@@ -1471,7 +1483,7 @@
    "name": "als_vraag",
    "qualname": "als_vraag",
    "kind": "function",
-   "lines": [457, 462],
+   "lines": [459, 464],
    "params": [
     {"name": "om", "kind": "positional", "default": null, "annotation": null},
     {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
@@ -1482,23 +1494,23 @@
    "docstring": "Een omzetting als gewone Vraag (zo speelt de Oefenaar ze): invoer \"tabel\" (in de eenhedentabel) of \"eenheid\" (een getal typen). De omzetting zelf zit in data[\"omzetting\"].",
    "explanation": "Wraps an Omzetting in a normal Vraag with input kind 'tabel' or 'eenheid' and the correct answer text.",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [462]},
-    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [461]}
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [464]},
+    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [463]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [159]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak", "lines": [487]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling", "lines": [490]}
+    {"caller": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [168]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak", "lines": [489]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling", "lines": [492]}
    ]
   },
   {
    "name": "omzetting",
    "qualname": "omzetting",
    "kind": "function",
-   "lines": [465, 467],
+   "lines": [467, 469],
    "params": [
     {"name": "v", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1511,12 +1523,12 @@
    "external_calls": ["hasattr"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.diagnose", "lines": [518]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data", "lines": [505]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp", "lines": [502]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.uitleg", "lines": [526]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.uitleg_tabel", "lines": [530]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [124]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.diagnose", "lines": [520]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data", "lines": [507]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp", "lines": [504]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.uitleg", "lines": [528]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.uitleg_tabel", "lines": [532]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [131]},
     {"caller": "leeravontuur/terminal/tabel.py::_Maat.__init__", "lines": [36]},
     {"caller": "tests/test_gemengd.py::TestDeReeks.test_fouten_opnieuw_ook_met_maten", "lines": [113]}
    ]

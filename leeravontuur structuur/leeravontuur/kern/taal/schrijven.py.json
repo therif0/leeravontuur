@@ -1,0 +1,251 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/taal/schrijven.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 204,
+ "source_sha256": "21f1902e924c8b91bbc930c68e173152a392fab347f03506e4a521c9d89a00c7",
+ "purpose": "Taal › checkable writing: Zinnen verbinden and Tekst ordenen en verbeteren, from checked card lists (kern/kaartjes.py).",
+ "details": "The child doesn't write freely: it chooses or orders, and learns from the mistake. Zinnen verbinden (inhoud/taal/zinsontleding/zinnen_verbinden.json): voegwoord (which conjunction fits the gap; only one fits, word order counts too, L3+), signaal (which signal word starts the second sentence, L4+), plakken (which joined sentence is right: the verb at the end after omdat, inversion, L5+), functie (what the signal word says: a reason, a result, a contrast, L5+). Tekst ordenen en verbeteren (inhoud/taal/lezen/tekst_ordenen.json): volgorde (sentences in the right order in a vertical ordering list, L3+), bms (beginning, middle or end? L3–L4), kernidee (which sentence or title sums it up, L4+), verbeteren (what could be better, L4+), beter (which version is best, L5+).",
+ "module_docstring": "Nakijkbaar schrijven (Taal T10, 0.64; werk/taal/zinnen-en-teksten-schrijven.md): twee onderwerpen uit nagekeken lijsten van kaartjes (kern/kaartjes.py). Het kind schrijft niet vrij: het kiest of ordent, en leert uit de fout.",
+ "imports": [
+  {
+   "module": "leeravontuur.kern.kaartjes",
+   "names": ["TEKEN", "Kaartjes", "juiste"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/kern/kaartjes.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/kern/catalogus.py", "leeravontuur/terminal/curriculum/taal.py", "tests/test_t10_schrijven.py"],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [102, 204]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "DENKFOUTEN_ZV",
+   "line": 23,
+   "value_type": "Dict",
+   "value_preview": "{'zv_betekenis': 'een voegwoord gekozen dat een ander verband geeft (…",
+   "explanation": "Misconceptions of Zinnen verbinden."
+  },
+  {
+   "name": "TEKST_ZV",
+   "line": 33,
+   "value_type": "Dict",
+   "value_preview": "{'zv_betekenis': 'Lees de zin met jouw woord. Klopt het verband: een …",
+   "explanation": "Zinnen verbinden: code → what the child sees."
+  },
+  {
+   "name": "ZINNEN_VERBINDEN",
+   "line": 102,
+   "value_type": "Call",
+   "value_preview": "ZinnenVerbinden()",
+   "explanation": "The topic object."
+  },
+  {
+   "name": "DENKFOUTEN_TO",
+   "line": 107,
+   "value_type": "Dict",
+   "value_preview": "{'to_begin': 'de verkeerde zin vooraan gezet', 'to_slot': 'de verkeer…",
+   "explanation": "Misconceptions of Tekst ordenen."
+  },
+  {
+   "name": "TEKST_TO",
+   "line": 118,
+   "value_type": "Dict",
+   "value_preview": "{'to_begin': 'Hoe begint de tekst? Welke zin vertelt wie, waar of waa…",
+   "explanation": "Tekst ordenen: code → what the child sees."
+  },
+  {
+   "name": "TEKST_ORDENEN",
+   "line": 204,
+   "value_type": "Call",
+   "value_preview": "TekstOrdenen()",
+   "explanation": "The topic object."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "ZinnenVerbinden",
+   "qualname": "ZinnenVerbinden",
+   "lines": [45, 99],
+   "bases": ["Kaartjes"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Zinnen verbinden' (taal.zinsontleding.verbinden), prefix zv.",
+   "attributes": [
+    {"name": "id", "line": 46, "scope": "class", "value_preview": "'taal.zinsontleding.verbinden'"},
+    {"name": "naam", "line": 47, "scope": "class", "value_preview": "'Zinnen verbinden'"},
+    {"name": "omschrijving", "line": 48, "scope": "class", "value_preview": "'voegwoorden en signaalwoorden'"},
+    {
+     "name": "lijst_pad",
+     "line": 49,
+     "scope": "class",
+     "value_preview": "'taal/zinsontleding/zinnen_verbinden.json'"
+    },
+    {"name": "prefix", "line": 50, "scope": "class", "value_preview": "'zv'"},
+    {"name": "denkfouten", "line": 51, "scope": "class", "value_preview": "DENKFOUTEN_ZV"},
+    {"name": "DENKFOUT_TEKST", "line": 52, "scope": "class", "value_preview": "TEKST_ZV"},
+    {
+     "name": "TIPS",
+     "line": 53,
+     "scope": "class",
+     "value_preview": "{'voegwoord': ['Lees de zin met elk woord in het gat. Welke…"
+    },
+    {
+     "name": "KOP",
+     "line": 63,
+     "scope": "class",
+     "value_preview": "{'voegwoord': 'VOEGWOORDEN', 'plakken': 'VOEGWOORDEN', 'sig…"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 65,
+     "scope": "class",
+     "value_preview": "[('Zinnen verbinden', 'accent'), ('', ''), ('VOEGWOORDEN', …"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "ZinnenVerbinden.tekst",
+     "kind": "method",
+     "lines": [91, 99],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The question text per kind of card.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TekstOrdenen",
+   "qualname": "TekstOrdenen",
+   "lines": [131, 201],
+   "bases": ["Kaartjes"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Tekst ordenen en verbeteren' (taal.lezen.ordenen), prefix to.",
+   "attributes": [
+    {"name": "id", "line": 132, "scope": "class", "value_preview": "'taal.lezen.ordenen'"},
+    {"name": "naam", "line": 133, "scope": "class", "value_preview": "'Tekst ordenen en verbeteren'"},
+    {
+     "name": "omschrijving",
+     "line": 134,
+     "scope": "class",
+     "value_preview": "'zinnen in volgorde, het kernidee, een tekst verbeteren'"
+    },
+    {"name": "lijst_pad", "line": 135, "scope": "class", "value_preview": "'taal/lezen/tekst_ordenen.json'"},
+    {"name": "prefix", "line": 136, "scope": "class", "value_preview": "'to'"},
+    {"name": "denkfouten", "line": 137, "scope": "class", "value_preview": "DENKFOUTEN_TO"},
+    {"name": "DENKFOUT_TEKST", "line": 138, "scope": "class", "value_preview": "TEKST_TO"},
+    {
+     "name": "TIPS",
+     "line": 139,
+     "scope": "class",
+     "value_preview": "{'volgorde': ['Zoek eerst de zin waarmee het begint, dan de…"
+    },
+    {
+     "name": "KOP",
+     "line": 151,
+     "scope": "class",
+     "value_preview": "{'volgorde': 'EEN TEKST', 'bms': 'EEN TEKST', 'kernidee': '…"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 153,
+     "scope": "class",
+     "value_preview": "[('Tekst ordenen en verbeteren', 'accent'), ('', ''), ('EEN…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "TekstOrdenen.tekst",
+     "kind": "method",
+     "lines": [177, 183],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The question text per kind of card.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "diagnose_extra",
+     "qualname": "TekstOrdenen.diagnose_extra",
+     "kind": "method",
+     "lines": [185, 195],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "For a wrong order: the beginning wrong, the end wrong, or a signal word missed.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [188]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg",
+     "qualname": "TekstOrdenen.uitleg",
+     "kind": "method",
+     "lines": [197, 201],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "For an order: 'this is the right order' plus the card's explanation; else the card explanation.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.k", "lines": [198]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.uitleg", "lines": [201]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

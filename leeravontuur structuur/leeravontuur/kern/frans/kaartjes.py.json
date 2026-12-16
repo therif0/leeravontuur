@@ -1,0 +1,293 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/frans/kaartjes.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 71,
+ "source_sha256": "fdf235b418aa8b2ec0b5645ca89b59182db0479bb966a2ab0c4447c65cad0b7b",
+ "purpose": "The base for French card topics: Kaartjes with French checking (accents, the French answer box) and French school-year names.",
+ "details": "Typed answers use the 'frans' input (with the accent bar) and are checked with kern/frans/accenten.py; a right word with a wrong or missing accent gives the 'fr_accent' message ('Bijna!'). In ASCII mode cards whose options only differ in accents are skipped.",
+ "module_docstring": "Frans: een onderwerp uit een nagekeken lijst van kaartjes (F2, 0.67; de basis: kern/kaartjes.py). Zonder curses.",
+ "imports": [
+  {
+   "module": "leeravontuur.kern.kaartjes",
+   "names": ["Kaartjes", "juiste", "opties", "vorm"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/kaartjes.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["spelling"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["accenten"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/accenten.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans.woordenschat",
+   "names": ["JAAR_NAAM", "TEKST", "accenten_tellen"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/frans/woordenschat.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/frans/cultuur.py",
+  "leeravontuur/kern/frans/lezen.py",
+  "leeravontuur/kern/frans/lidwoorden.py",
+  "leeravontuur/kern/frans/voornaamwoorden.py",
+  "leeravontuur/kern/frans/woordveld.py",
+  "leeravontuur/kern/frans/zinnen.py"
+ ],
+ "module_calls": [],
+ "constants": [],
+ "registries": [],
+ "classes": [
+  {
+   "name": "FransKaartjes",
+   "qualname": "FransKaartjes",
+   "lines": [28, 71],
+   "bases": ["Kaartjes"],
+   "decorators": [],
+   "docstring": "De basis voor de kaartjes van Frans: een subklasse zet lijst_pad, prefix, DENKFOUT_TEKST … (kern/kaartjes.py).",
+   "explanation": "Base class of the French card topics.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "jaar_naam",
+     "qualname": "FransKaartjes.jaar_naam",
+     "kind": "method",
+     "lines": [31, 32],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "jaar", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The level name for a school year from the French JAAR_NAAM table, else the default name.",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.jaar_naam", "lines": [32]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["leeravontuur.kern.frans.woordenschat.JAAR_NAAM.get", "super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kaartjes",
+     "qualname": "FransKaartjes.kaartjes",
+     "kind": "method",
+     "lines": [34, 43],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The allowed cards; in ASCII mode without multiple-choice cards whose options become equal without accents.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes.botst", "lines": [42]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.alle", "lines": [35]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes", "lines": [63]}
+     ]
+    },
+    {
+     "name": "botst",
+     "qualname": "FransKaartjes.kaartjes.botst",
+     "kind": "nested",
+     "lines": [37, 41],
+     "params": [
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "True when two options of a card are the same without accents.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [40]},
+      {"target": "leeravontuur/kern/kaartjes.py::opties", "lines": [40]},
+      {"target": "leeravontuur/kern/kaartjes.py::vorm", "lines": [38]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "set"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes", "lines": [42]}
+     ]
+    },
+    {
+     "name": "vraag",
+     "qualname": "FransKaartjes.vraag",
+     "kind": "method",
+     "lines": [45, 50],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The base question, with the French answer box for typed cards.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.vraag", "lines": [46]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/lezen.py::_Lezen.vraag", "lines": [143]}
+     ]
+    },
+    {
+     "name": "lees_vraag",
+     "qualname": "FransKaartjes.lees_vraag",
+     "kind": "method",
+     "lines": [52, 55],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Reads a typed French answer in its normal form.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [54]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.lees_vraag", "lines": [55]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "nakijken",
+     "qualname": "FransKaartjes.nakijken",
+     "kind": "method",
+     "lines": [57, 60],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Checks a typed French answer (accents count unless the setting says otherwise).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [59]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::accenten_tellen", "lines": [59]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.k", "lines": [59]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.nakijken", "lines": [60]},
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [59]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["any", "super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "diagnose",
+     "qualname": "FransKaartjes.diagnose",
+     "kind": "method",
+     "lines": [62, 71],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "For a typed answer: 'fr_accent' when only accents differ, else the card's misconception code; otherwise the base diagnosis.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [65, 67]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.diagnose", "lines": [71]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.k", "lines": [63]},
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [65]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["any", "next", "super"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.diagnose", "lines": [223]}
+     ]
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "met_lidwoord",
+   "qualname": "met_lidwoord",
+   "kind": "function",
+   "lines": [16, 18],
+   "params": [
+    {"name": "lidwoord", "kind": "positional", "default": null, "annotation": null},
+    {"name": "woord", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "le + chien = le chien, l' + école = l'école.",
+   "explanation": "Joins article and word (l' without a space).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/lidwoorden.py::Lidwoord.uitleg_auto", "lines": [146]}
+   ]
+  },
+  {
+   "name": "invullen",
+   "qualname": "invullen",
+   "kind": "function",
+   "lines": [21, 25],
+   "params": [
+    {"name": "zin", "kind": "positional", "default": null, "annotation": null},
+    {"name": "stuk", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De zin met het stuk op de plaats van ___ (l' en d' zonder spatie: de l'eau).",
+   "explanation": "The sentence with the piece in the gap ___ (l' and d' without a space).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/lidwoorden.py::Bijvoeglijk.uitleg_auto", "lines": [310]},
+    {"caller": "leeravontuur/kern/frans/lidwoorden.py::Deelaanduidend.uitleg_auto", "lines": [211]},
+    {"caller": "leeravontuur/kern/frans/lidwoorden.py::Samentrekking.uitleg_auto", "lines": [254]},
+    {"caller": "leeravontuur/kern/frans/lidwoorden.py::Structuren.uitleg_auto", "lines": [368]},
+    {"caller": "leeravontuur/kern/frans/voornaamwoorden.py::Beklemtoond.uitleg_auto", "lines": [159]},
+    {"caller": "leeravontuur/kern/frans/voornaamwoorden.py::Lijdend.uitleg_auto", "lines": [336]},
+    {"caller": "leeravontuur/kern/frans/voornaamwoorden.py::Onderwerpen.uitleg_auto", "lines": [117]},
+    {"caller": "leeravontuur/kern/frans/voornaamwoorden.py::Vragend.uitleg_auto", "lines": [297]},
+    {"caller": "leeravontuur/kern/frans/zinnen.py::Verbinden.uitleg_auto", "lines": [315]},
+    {"caller": "leeravontuur/kern/frans/zinnen.py::Vragen.uitleg_auto", "lines": [221]}
+   ]
+  }
+ ]
+}

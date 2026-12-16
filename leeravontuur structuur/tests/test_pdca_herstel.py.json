@@ -1,0 +1,426 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_pdca_herstel.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 132,
+ "source_sha256": "db30d22b9ac16cc825a016c354eb263adb0735a67587927c432a000ca595ae24",
+ "purpose": "Tests PDCA module 6 (0.99.7): #187 no calculation twice, #191 the time never alone on a line and ei/ij, #189 the explanation scrolls.",
+ "details": "Kern tests for the why without a repeated calculation and the text fixes; nepscherm tests with a fixed long explanation that scrolls by arrow, PgDn, wheel and click.",
+ "module_docstring": "PDCA module 6 (0.99.7): de kleine issues uit de PDCA (#187, #191, #189).",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 2, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.catalogus",
+   "names": ["ONDERWERPEN"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/catalogus.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.oefenaar",
+   "names": ["Oefenaar"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.terminal.tekst",
+   "names": ["regels"],
+   "alias": null,
+   "line": 72,
+   "resolves_to": ["leeravontuur/terminal/tekst.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []},
+  {
+   "scope": "<class TestUitlegScrolt>",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["range"],
+   "dynamic": []
+  }
+ ],
+ "constants": [],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestGeenDubbeleBerekening",
+   "qualname": "TestGeenDubbeleBerekening",
+   "lines": [30, 65],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "#187: onder \"Zo kan het\" stond dezelfde berekening nog eens in het waarom.",
+   "explanation": "#187.",
+   "attributes": [
+    {
+     "name": "TOPICS",
+     "line": 33,
+     "scope": "class",
+     "value_preview": "['wiskunde.breuken.optellen', 'wiskunde.hoofdrekenen.splits…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_geen_berekening_twee_keer",
+     "qualname": "TestGeenDubbeleBerekening.test_geen_berekening_twee_keer",
+     "kind": "method",
+     "lines": [36, 46],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The calculation under 'Zo kan het' isn't repeated in the why.",
+     "calls": [
+      {"target": "tests/test_pdca_herstel.py::_vragen_met_stappen", "lines": [39]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.waarom_na",
+       "lines": [41],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.waarom_na"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertGreater", "isinstance", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_breuken_gelijknamig_maken_blijft",
+     "qualname": "TestGeenDubbeleBerekening.test_breuken_gelijknamig_maken_blijft",
+     "kind": "method",
+     "lines": [48, 55],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De uitleg die niet in de stappen staat (gelijknamig maken), blijft wel.",
+     "explanation": "An explanation not in the steps (making like denominators) stays.",
+     "calls": [
+      {"target": "tests/test_pdca_herstel.py::_vragen_met_stappen", "lines": [50]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.uitleg", "lines": [51], "candidates": [], "candidates_count": 63},
+      {
+       "expr": "o.waarom_na",
+       "lines": [53],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.waarom_na"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".fail"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_waarom_van_de_stappen_wint",
+     "qualname": "TestGeenDubbeleBerekening.test_waarom_van_de_stappen_wint",
+     "kind": "method",
+     "lines": [57, 65],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Hebben de stappen zelf een waarom, dan is dat het waarom (zoals voordien).",
+     "explanation": "When the steps have their own why, that is the why.",
+     "calls": [
+      {"target": "tests/test_pdca_herstel.py::_vragen_met_stappen", "lines": [60]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.waarom_na",
+       "lines": [63],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.waarom_na"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".skipTest", "leeravontuur.kern.catalogus.ONDERWERPEN.items"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestTijdEnWoordbeeld",
+   "qualname": "TestTijdEnWoordbeeld",
+   "lines": [68, 93],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "#191: de tijd na een antwoord stond soms alleen op een regel; ei/ij zei twee keer \"woordbeeld\".",
+   "explanation": "#191.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_tijd_staat_nooit_alleen",
+     "qualname": "TestTijdEnWoordbeeld.test_tijd_staat_nooit_alleen",
+     "kind": "method",
+     "lines": [71, 77],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "'(4 s)' never ends up alone on a line.",
+     "calls": [
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [76, 77]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", "len", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_ei_uitleg_herhaalt_de_denkfout_niet",
+     "qualname": "TestTijdEnWoordbeeld.test_ei_uitleg_herhaalt_de_denkfout_niet",
+     "kind": "method",
+     "lines": [79, 93],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The ei/ij explanation doesn't repeat 'woordbeeld'.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [86],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "o.uitleg", "lines": [91], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [".assertGreater", ".assertNotIn", "map", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestUitlegScrolt",
+   "qualname": "TestUitlegScrolt",
+   "lines": [96, 128],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "#189: een lange uitleg na het nakijken eindigde op 80×24 op \"…\"; nu scrolt het vak \"Wat ging er mis?\" zoals de Leerstof (PgUp, PgDn, het wiel, een klik op PgUp/PgDn in de rand).",
+   "explanation": "#189.",
+   "attributes": [
+    {
+     "name": "LANG",
+     "line": 100,
+     "scope": "class",
+     "value_preview": "[f'Regel {i} van de uitleg.' for i in range(1, 15)]"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel_fout",
+     "qualname": "TestUitlegScrolt.speel_fout",
+     "kind": "method",
+     "lines": [102, 110],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "na", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Answers a fixed question wrong twice with a long explanation and returns the frames.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [104],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "self.speel",
+       "lines": [108],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["list", "random.Random", "test_schermen.naar", "type", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_pdca_herstel.py::TestUitlegScrolt.test_eerst_het_begin_met_pijl_omlaag",
+       "lines": [113]
+      },
+      {"caller": "tests/test_pdca_herstel.py::TestUitlegScrolt.test_pgdn_toont_het_einde", "lines": [120]},
+      {"caller": "tests/test_pdca_herstel.py::TestUitlegScrolt.test_wiel_en_klik", "lines": [125]}
+     ]
+    },
+    {
+     "name": "test_eerst_het_begin_met_pijl_omlaag",
+     "qualname": "TestUitlegScrolt.test_eerst_het_begin_met_pijl_omlaag",
+     "kind": "method",
+     "lines": [112, 117],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "First the beginning, with ▼ in the border.",
+     "calls": [
+      {"target": "tests/test_pdca_herstel.py::TestUitlegScrolt.speel_fout", "lines": [113]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_pgdn_toont_het_einde",
+     "qualname": "TestUitlegScrolt.test_pgdn_toont_het_einde",
+     "kind": "method",
+     "lines": [119, 122],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "PgDn shows the end.",
+     "calls": [
+      {"target": "tests/test_pdca_herstel.py::TestUitlegScrolt.speel_fout", "lines": [120]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_wiel_en_klik",
+     "qualname": "TestUitlegScrolt.test_wiel_en_klik",
+     "kind": "method",
+     "lines": [124, 128],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The wheel and a click scroll too.",
+     "calls": [
+      {"target": "tests/test_pdca_herstel.py::TestUitlegScrolt.speel_fout", "lines": [125]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertTrue", "any"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "_vragen_met_stappen",
+   "qualname": "_vragen_met_stappen",
+   "kind": "function",
+   "lines": [16, 27],
+   "params": [
+    {"name": "oid", "kind": "positional", "default": null, "annotation": null},
+    {"name": "n", "kind": "positional", "default": "60", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Questions of a topic that have worked steps.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "o.klad_voor",
+     "lines": [25],
+     "candidates": [
+      "leeravontuur/kern/onderwerp.py::Onderwerp.klad_voor",
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.klad_voor",
+      "leeravontuur/kern/wiskunde/hoofdrekenen.py::Tafels.klad_voor",
+      "leeravontuur/kern/wiskunde/klok.py::Klok.klad_voor"
+     ],
+     "candidates_count": 4
+    },
+    {
+     "expr": "o.maak",
+     "lines": [22],
+     "candidates": [
+      "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+      "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+     ],
+     "candidates_count": 3
+    },
+    {
+     "expr": "o.oplossing_of_niets",
+     "lines": [25],
+     "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.oplossing_of_niets"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["random.Random", "range"],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_pdca_herstel.py::TestGeenDubbeleBerekening.test_breuken_gelijknamig_maken_blijft",
+     "lines": [50]
+    },
+    {
+     "caller": "tests/test_pdca_herstel.py::TestGeenDubbeleBerekening.test_geen_berekening_twee_keer",
+     "lines": [39]
+    },
+    {
+     "caller": "tests/test_pdca_herstel.py::TestGeenDubbeleBerekening.test_waarom_van_de_stappen_wint",
+     "lines": [60]
+    }
+   ]
+  }
+ ]
+}

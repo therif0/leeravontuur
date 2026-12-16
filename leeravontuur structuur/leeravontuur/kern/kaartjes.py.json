@@ -1,0 +1,893 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/kaartjes.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 189,
+ "source_sha256": "d8ab290b184c2229137a977aa8334ef0853ad3ce270e4edcf73330f9368455e7",
+ "purpose": "A topic built from a checked list of cards (inhoud JSON): the shared base of most Taal and Frans word topics.",
+ "details": "A subclass sets lijst_pad, prefix, the misconception texts, tips and cheat sheet, and fills in tekst() (the question of a card). Each card becomes a multiple-choice question ('kies'), an ordering list ('orden') or a typed word; the stored question key is '<topic id>:<prefix>/<card id>', so Herhalen can ask the same card again. Cards of the highest allowed school year weigh double. In ASCII mode cards whose options contain é or ë are skipped (they would look the same).",
+ "module_docstring": "Een onderwerp uit een nagekeken lijst van kaartjes (Taal T5: Woordenschat; ook voor Frans). Zonder curses.",
+ "imports": [
+  {"module": "json", "names": [], "alias": null, "line": 18, "resolves_to": [], "internal": false},
+  {
+   "module": "functools",
+   "names": ["lru_cache"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 20, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["Ordenlijst", "meerkeuze", "orden_tekst"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["Onderwerp", "Vraag"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["met_punt"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["spelling"],
+   "alias": null,
+   "line": 25,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/frans/kaartjes.py",
+  "leeravontuur/kern/frans/lezen.py",
+  "leeravontuur/kern/frans/lidwoorden.py",
+  "leeravontuur/kern/frans/voornaamwoorden.py",
+  "leeravontuur/kern/frans/woordenschat.py",
+  "leeravontuur/kern/frans/zinnen.py",
+  "leeravontuur/kern/taal/schrijven.py",
+  "leeravontuur/kern/taal/woordenboek.py",
+  "leeravontuur/kern/taal/woordenschat.py",
+  "leeravontuur/kern/taal/zinnen_bouwen.py",
+  "tests/test_099_frans.py",
+  "tests/test_f2_frans.py",
+  "tests/test_f5_frans.py",
+  "tests/test_f6_frans.py",
+  "tests/test_f7_frans.py",
+  "tests/test_f8_frans.py",
+  "tests/test_f9_frans.py",
+  "tests/test_t10_schrijven.py",
+  "tests/test_t5_woordenschat.py",
+  "tests/test_t6_woordenschat.py",
+  "tests/test_t7_zinsontleding.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".resolve", "functools.lru_cache", "pathlib.Path"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "PAD",
+   "line": 27,
+   "value_type": "BinOp",
+   "value_preview": "Path(__file__).resolve().parent.parent / 'inhoud'",
+   "explanation": "The inhoud folder."
+  },
+  {
+   "name": "normaal",
+   "line": 59,
+   "value_type": "Attribute",
+   "value_preview": "SP.normaal",
+   "explanation": "The normalising function of the spelling module (used to compare typed words)."
+  },
+  {
+   "name": "TEKEN",
+   "line": 60,
+   "value_type": "Constant",
+   "value_preview": "'/'",
+   "explanation": "The separator between the pieces of an ordering answer."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Kaartjes",
+   "qualname": "Kaartjes",
+   "lines": [67, 189],
+   "bases": ["Onderwerp"],
+   "decorators": [],
+   "docstring": "De basis: een subklasse zet `lijst_pad` en `prefix`, en vult `tekst()` in (de vraag bij een kaartje).",
+   "explanation": "Base Onderwerp for card lists; subclasses set the list, prefix and texts.",
+   "attributes": [
+    {"name": "lijst_pad", "line": 69, "scope": "class", "value_preview": "''"},
+    {"name": "prefix", "line": 70, "scope": "class", "value_preview": "''"},
+    {"name": "DENKFOUT_TEKST", "line": 71, "scope": "class", "value_preview": "{}"},
+    {"name": "TIPS", "line": 72, "scope": "class", "value_preview": "{}"},
+    {"name": "KOP", "line": 73, "scope": "class", "value_preview": "{}"},
+    {"name": "SPIEKBRIEF", "line": 74, "scope": "class", "value_preview": "[]"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "alle",
+     "qualname": "Kaartjes.alle",
+     "kind": "method",
+     "lines": [77, 78],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "All cards of the list.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::laad", "lines": [78]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes", "lines": [35]},
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.kaartje", "lines": [81]},
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.kaartjes", "lines": [84]},
+      {
+       "caller": "leeravontuur/kern/taal/woordenschat.py::UitdrukkingenSpreekwoorden.uitleg_auto",
+       "lines": [367]
+      }
+     ]
+    },
+    {
+     "name": "kaartje",
+     "qualname": "Kaartjes.kaartje",
+     "kind": "method",
+     "lines": [80, 81],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "id_", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The card with this id, or None (an id from an old stored question that no longer exists).",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.alle", "lines": [81]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["next"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.k", "lines": [135]},
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.maak_met", "lines": [106]},
+      {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.k", "lines": [246]},
+      {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.maak_met", "lines": [148]}
+     ]
+    },
+    {
+     "name": "kaartjes",
+     "qualname": "Kaartjes.kaartjes",
+     "kind": "method",
+     "lines": [83, 88],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cards allowed by the learning line (max_leerjaar, soorten); in ASCII mode without cards that need accents (unless none remain).",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.alle", "lines": [84]},
+      {"target": "leeravontuur/kern/kaartjes.py::_letter_met_teken", "lines": [87]},
+      {"target": "leeravontuur/kern/kaartjes.py::teksten", "lines": [87]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["any"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.kies_onderwerp", "lines": [94]},
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.maak_met", "lines": [108]},
+      {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.kies_onderwerp", "lines": [137]}
+     ]
+    },
+    {
+     "name": "gewicht",
+     "qualname": "Kaartjes.gewicht",
+     "kind": "method",
+     "lines": [90, 91],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Weight of a card: 2 for the highest allowed school year (new material), else 1.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.kies_onderwerp", "lines": [96]},
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.maak_met", "lines": [109]},
+      {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.kies_onderwerp", "lines": [138, 141]}
+     ]
+    },
+    {
+     "name": "kies_onderwerp",
+     "qualname": "Kaartjes.kies_onderwerp",
+     "kind": "method",
+     "lines": [93, 97],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "For Herhalen and mixed practice: picks one card group, weighted by the child's results per group and the card weight.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.gewicht", "lines": [96]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.kaartjes", "lines": [94]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choices", "zip"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tekst",
+     "qualname": "Kaartjes.tekst",
+     "kind": "method",
+     "lines": [100, 102],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De vraag bij dit kaartje (de subklasse).",
+     "explanation": "The question text of a card (default: its 'vraag'); subclasses build it from the sentence.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.vraag", "lines": [122, 129, 132]}
+     ]
+    },
+    {
+     "name": "maak_met",
+     "qualname": "Kaartjes.maak_met",
+     "kind": "method",
+     "lines": [104, 110],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes a question: the card named in data['onderwerp'] (a repeat) or a weighted random card, adapted to the level.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.gewicht", "lines": [109]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.kaartje", "lines": [106]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.kaartjes", "lines": [108]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.voor_niveau", "lines": [110]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.vraag", "lines": [110]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choices"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.maak_met", "lines": [159]}
+     ]
+    },
+    {
+     "name": "voor_niveau",
+     "qualname": "Kaartjes.voor_niveau",
+     "kind": "method",
+     "lines": [112, 114],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het kaartje zoals het op dit niveau gevraagd wordt (de subklasse: bv. meer keuzes in een hoger leerjaar).",
+     "explanation": "Hook: the card as asked on this level (default unchanged).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.maak_met", "lines": [110]}
+     ]
+    },
+    {
+     "name": "vraag",
+     "qualname": "Kaartjes.vraag",
+     "kind": "method",
+     "lines": [116, 132],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Turns a card into a Vraag: multiple choice with shuffled options, an ordering list (shuffled until it differs from the answer), or a typed word.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.tekst", "lines": [122, 129, 132]},
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [125, 132]},
+      {"target": "leeravontuur/kern/kaartjes.py::opties", "lines": [123]},
+      {"target": "leeravontuur/kern/kaartjes.py::vorm", "lines": [119, 124]},
+      {"target": "leeravontuur/kern/modellen.py::Ordenlijst", "lines": [130]},
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [123]},
+      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [129]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [122, 129, 132]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".shuffle", "list"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.vraag", "lines": [46]},
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.maak_met", "lines": [110]}
+     ]
+    },
+    {
+     "name": "k",
+     "qualname": "Kaartjes.k",
+     "kind": "method",
+     "lines": [134, 135],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The card of a question.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.kaartje", "lines": [135]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.diagnose", "lines": [63]},
+      {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.nakijken", "lines": [59]},
+      {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.diagnose", "lines": [225]},
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.diagnose", "lines": [158]},
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.nakijken", "lines": [154]},
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.uitleg", "lines": [170]},
+      {"caller": "leeravontuur/kern/taal/schrijven.py::TekstOrdenen.uitleg", "lines": [198]}
+     ]
+    },
+    {
+     "name": "onderwerp_van_sleutel",
+     "qualname": "Kaartjes.onderwerp_van_sleutel",
+     "kind": "method",
+     "lines": [137, 139],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The card group in a stored question key of this topic, or None.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.onderwerp_van_sleutel", "lines": [197]}
+     ]
+    },
+    {
+     "name": "lees_vraag",
+     "qualname": "Kaartjes.lees_vraag",
+     "kind": "method",
+     "lines": [142, 147],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Reads the answer: the chosen option, the ordered words, or the normalised typed word.",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [144]}
+     ],
+     "unresolved_calls": [
+      {"expr": "normaal", "lines": [147], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.lees_vraag", "lines": [55]}
+     ]
+    },
+    {
+     "name": "nakijken",
+     "qualname": "Kaartjes.nakijken",
+     "kind": "method",
+     "lines": [149, 154],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Checks the answer: the right option, the same words in the same order, or one of the right words after normalising.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.k", "lines": [154]},
+      {"target": "leeravontuur/kern/kaartjes.py::_woorden", "lines": [153]},
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [154]}
+     ],
+     "unresolved_calls": [
+      {"expr": "normaal", "lines": [154], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.nakijken", "lines": [60]},
+      {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.nakijken", "lines": [203]}
+     ]
+    },
+    {
+     "name": "diagnose",
+     "qualname": "Kaartjes.diagnose",
+     "kind": "method",
+     "lines": [156, 163],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "(code, melding) bij een gekende foute keuze of vorm, anders None.",
+     "explanation": "The misconception of a known wrong option or form (from the card's fout codes or diagnose_extra) with its text, or None.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.diagnose_extra", "lines": [160]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.k", "lines": [158]}
+     ],
+     "unresolved_calls": [
+      {"expr": "normaal", "lines": [159, 160], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.diagnose", "lines": [71]},
+      {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.diagnose", "lines": [212]}
+     ]
+    },
+    {
+     "name": "diagnose_extra",
+     "qualname": "Kaartjes.diagnose_extra",
+     "kind": "method",
+     "lines": [165, 167],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een denkfout die niet in de lijst staat (de subklasse), of None.",
+     "explanation": "Hook: a misconception not listed on the card (default None).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.diagnose", "lines": [160]}
+     ]
+    },
+    {
+     "name": "uitleg",
+     "qualname": "Kaartjes.uitleg",
+     "kind": "method",
+     "lines": [169, 173],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The explanation after checking: the card's own uitleg, else the automatic one.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.k", "lines": [170]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.uitleg_auto", "lines": [173]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/cultuur.py::_Cultuur.bij_juist", "lines": [70]},
+      {"caller": "leeravontuur/kern/taal/schrijven.py::TekstOrdenen.uitleg", "lines": [201]},
+      {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.uitleg", "lines": [237]}
+     ]
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "Kaartjes.uitleg_auto",
+     "kind": "method",
+     "lines": [175, 176],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "'Het juiste antwoord is …'.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [176]},
+      {"target": "leeravontuur/kern/werkwijze.py::met_punt", "lines": [176]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.uitleg", "lines": [173]}
+     ]
+    },
+    {
+     "name": "tips",
+     "qualname": "Kaartjes.tips",
+     "kind": "method",
+     "lines": [178, 179],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The tips for the kind of card (the approach, never the answer).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["list"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.tip", "lines": [182]}
+     ]
+    },
+    {
+     "name": "tip",
+     "qualname": "Kaartjes.tip",
+     "kind": "method",
+     "lines": [181, 183],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The first tip.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.tips", "lines": [182]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "spiekbrief",
+     "qualname": "Kaartjes.spiekbrief",
+     "kind": "method",
+     "lines": [185, 186],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet of the topic.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kop_op_spiekbrief",
+     "qualname": "Kaartjes.kop_op_spiekbrief",
+     "kind": "method",
+     "lines": [188, 189],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The heading of the cheat sheet that belongs to the kind of card.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "laad",
+   "qualname": "laad",
+   "kind": "function",
+   "lines": [31, 33],
+   "params": [
+    {"name": "pad", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["lru_cache(maxsize=None)"],
+   "docstring": "De kaartjes van een lijst (pad tegenover inhoud/), als tuple.",
+   "explanation": "Loads the cards of a list (path relative to inhoud/), cached, as a tuple.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".read_text", "json.loads", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.alle", "lines": [78]}
+   ]
+  },
+  {
+   "name": "juiste",
+   "qualname": "juiste",
+   "kind": "function",
+   "lines": [36, 38],
+   "params": [
+    {"name": "k", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Alle juiste antwoorden van een kaartje (een lijst).",
+   "explanation": "All right answers of a card as a list (juist may be a string or a list).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["isinstance", "list"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.diagnose", "lines": [65]},
+    {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.nakijken", "lines": [59]},
+    {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.diagnose_extra", "lines": [233]},
+    {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.uitleg_auto", "lines": [244]},
+    {"caller": "leeravontuur/kern/frans/lidwoorden.py::Bijvoeglijk.uitleg_auto", "lines": [309]},
+    {"caller": "leeravontuur/kern/frans/zinnen.py::Bouwen.diagnose_extra", "lines": [113]},
+    {"caller": "leeravontuur/kern/frans/zinnen.py::Bouwen.uitleg_auto", "lines": [123]},
+    {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.nakijken", "lines": [154]},
+    {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.uitleg_auto", "lines": [176]},
+    {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.vraag", "lines": [125, 132]},
+    {"caller": "leeravontuur/kern/kaartjes.py::teksten", "lines": [52]},
+    {"caller": "leeravontuur/kern/taal/schrijven.py::TekstOrdenen.diagnose_extra", "lines": [188]},
+    {
+     "caller": "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.uitleg_auto",
+     "lines": [142]
+    },
+    {"caller": "leeravontuur/kern/taal/woordenschat.py::TaalEnMensen.uitleg_auto", "lines": [440]},
+    {
+     "caller": "leeravontuur/kern/taal/woordenschat.py::UitdrukkingenSpreekwoorden.uitleg_auto",
+     "lines": [354]
+    },
+    {"caller": "leeravontuur/kern/taal/woordenschat.py::WoordenMaken.diagnose_extra", "lines": [226]},
+    {"caller": "leeravontuur/kern/taal/woordenschat.py::WoordenMaken.uitleg_auto", "lines": [236]},
+    {"caller": "tests/test_f2_frans.py::TestLijsten.test_elk_kaartje_is_volledig", "lines": [41]},
+    {"caller": "tests/test_f2_frans.py::TestNakijken.test_bijvoeglijk_typen", "lines": [164, 165, 167, 169]},
+    {"caller": "tests/test_f2_frans.py::TestScherm.test_bijvoeglijk_typen_met_accent", "lines": [282]},
+    {"caller": "tests/test_f7_frans.py::TestKaartjes.test_elk_kaartje_is_volledig", "lines": [102, 103]},
+    {"caller": "tests/test_f7_frans.py::TestNakijken.test_de_hulp_verklapt_geen_kaartje", "lines": [190]},
+    {"caller": "tests/test_f7_frans.py::TestScherm.test_past_op_elke_grootte", "lines": [324]},
+    {"caller": "tests/test_f9_frans.py::TestOokGoed.test_en_nog_telt_juist", "lines": [45, 47]},
+    {"caller": "tests/test_f9_frans.py::TestOokGoed.test_hoogstens_twee_andere_vormen", "lines": [34, 39]},
+    {
+     "caller": "tests/test_f9_frans.py::TestReviewer.test_morgen_mag_ook_met_de_nabije_toekomst",
+     "lines": [103, 104]
+    },
+    {
+     "caller": "tests/test_t5_woordenschat.py::TestDenkfouten.test_de_meldingen_zijn_kort_en_verklappen_niets",
+     "lines": [205]
+    },
+    {
+     "caller": "tests/test_t5_woordenschat.py::TestDenkfouten.test_tips_en_spiekbrief_verklappen_geen_kaartje",
+     "lines": [192]
+    },
+    {"caller": "tests/test_t5_woordenschat.py::TestKaartjes.test_elk_kaartje_is_volledig", "lines": [50]},
+    {"caller": "tests/test_t5_woordenschat.py::TestKaartjes.test_plakken_is_de_twee_delen", "lines": [65]},
+    {"caller": "tests/test_t5_woordenschat.py::TestVragen.test_ascii_modus", "lines": [128]},
+    {
+     "caller": "tests/test_t6_woordenschat.py::TestVragen.test_tips_en_spiekbrief_verklappen_geen_kaartje",
+     "lines": [129, 133]
+    }
+   ]
+  },
+  {
+   "name": "vorm",
+   "qualname": "vorm",
+   "kind": "function",
+   "lines": [41, 42],
+   "params": [
+    {"name": "k", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The input form of a card: its 'vorm', else 'kies' when it has wrong options, else typing.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["isinstance"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes.botst", "lines": [38]},
+    {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.vraag", "lines": [119, 124]},
+    {"caller": "tests/test_f2_frans.py::TestLijsten.test_elk_kaartje_is_volledig", "lines": [42]},
+    {
+     "caller": "tests/test_f2_frans.py::TestNakijken.test_ascii_geen_keuzes_die_gelijk_lijken",
+     "lines": [180]
+    },
+    {"caller": "tests/test_f6_frans.py::TestLijsten.test_elk_kaartje_is_volledig", "lines": [48]},
+    {"caller": "tests/test_f7_frans.py::TestKaartjes.test_elk_kaartje_is_volledig", "lines": [98]},
+    {"caller": "tests/test_t10_schrijven.py::TestLijsten.test_elk_kaartje_is_volledig", "lines": [44, 51]},
+    {
+     "caller": "tests/test_t5_woordenschat.py::TestDenkfouten.test_de_meldingen_zijn_kort_en_verklappen_niets",
+     "lines": [201]
+    },
+    {"caller": "tests/test_t5_woordenschat.py::TestKaartjes.test_elk_kaartje_is_volledig", "lines": [45]},
+    {
+     "caller": "tests/test_t5_woordenschat.py::TestKaartjes.test_synoniemen_en_tegenstellingen_worden_gekozen",
+     "lines": [56]
+    },
+    {
+     "caller": "tests/test_t6_woordenschat.py::TestKaartjes.test_elk_kaartje_is_volledig_en_wordt_gekozen",
+     "lines": [39]
+    },
+    {
+     "caller": "tests/test_t7_zinsontleding.py::TestSoortenZinnen.test_elk_kaartje_is_volledig_en_wordt_gekozen",
+     "lines": [33]
+    }
+   ]
+  },
+  {
+   "name": "opties",
+   "qualname": "opties",
+   "kind": "function",
+   "lines": [45, 47],
+   "params": [
+    {"name": "k", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De keuzes bij kiezen: het juiste antwoord en de foute keuzes.",
+   "explanation": "The options for a multiple choice: the right answer plus the wrong options.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["list"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes.botst", "lines": [40]},
+    {"caller": "leeravontuur/kern/frans/voornaamwoorden.py::Vragend.voor_niveau", "lines": [285]},
+    {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.vraag", "lines": [123]},
+    {"caller": "tests/test_f2_frans.py::TestLijsten.test_elk_kaartje_is_volledig", "lines": [43, 44]},
+    {"caller": "tests/test_f2_frans.py::TestLijsten.test_woordveld_drie_samen_een_apart", "lines": [80]},
+    {
+     "caller": "tests/test_f2_frans.py::TestNakijken.test_ascii_geen_keuzes_die_gelijk_lijken",
+     "lines": [182]
+    },
+    {"caller": "tests/test_f5_frans.py::TestLijsten.test_elk_kaartje_is_volledig", "lines": [39, 40]},
+    {"caller": "tests/test_f6_frans.py::TestLijsten.test_elk_kaartje_is_volledig", "lines": [54, 55, 56]},
+    {"caller": "tests/test_f7_frans.py::TestKaartjes.test_elk_kaartje_is_volledig", "lines": [99, 100]},
+    {"caller": "tests/test_f8_frans.py::TestCultuur.test_de_lijst", "lines": [74]},
+    {"caller": "tests/test_t5_woordenschat.py::TestKaartjes.test_elk_kaartje_is_volledig", "lines": [46]},
+    {"caller": "tests/test_t5_woordenschat.py::TestVragen.test_ascii_modus", "lines": [128]},
+    {
+     "caller": "tests/test_t6_woordenschat.py::TestKaartjes.test_elk_kaartje_is_volledig_en_wordt_gekozen",
+     "lines": [44]
+    },
+    {
+     "caller": "tests/test_t7_zinsontleding.py::TestSoortenZinnen.test_elk_kaartje_is_volledig_en_wordt_gekozen",
+     "lines": [37]
+    }
+   ]
+  },
+  {
+   "name": "teksten",
+   "qualname": "teksten",
+   "kind": "function",
+   "lines": [50, 52],
+   "params": [
+    {"name": "k", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Alle antwoorden en keuzes van een kaartje (om na te gaan of er een é of ë in staat).",
+   "explanation": "All answers and options of a card (used to find letters with accents).",
+   "calls": [
+    {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [52]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["list"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.kaartjes", "lines": [87]}
+   ]
+  },
+  {
+   "name": "_letter_met_teken",
+   "qualname": "_letter_met_teken",
+   "kind": "function",
+   "lines": [55, 56],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "True when the text has a non-ASCII letter (é, ë, ç …).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["any"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.kaartjes", "lines": [87]}
+   ]
+  },
+  {
+   "name": "_woorden",
+   "qualname": "_woorden",
+   "kind": "function",
+   "lines": [63, 64],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The words of an ordering answer without the separator '/'.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.diagnose_extra", "lines": [232, 234]},
+    {"caller": "leeravontuur/kern/frans/zinnen.py::Bouwen.diagnose_extra", "lines": [113]},
+    {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.nakijken", "lines": [153]}
+   ]
+  }
+ ]
+}

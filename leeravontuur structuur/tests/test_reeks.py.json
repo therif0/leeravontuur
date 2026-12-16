@@ -3,8 +3,8 @@
  "path": "tests/test_reeks.py",
  "kind": "test",
  "layer": "tests",
- "lines": 216,
- "source_sha256": "ff3b7c1d943d7246fe47c9d53ea1cd51ff444da6a1ff4e78e7e193e3cd439cc0",
+ "lines": 226,
+ "source_sha256": "2f6d50dce07d08480c806d4af0dda6537aaf45780601f3bdb8b388bbf7025718",
  "purpose": "Tests kern/reeks.py: the state of a skill, choosing topics for a mixed series, the plan, results per theme and who chooses the themes.",
  "details": "Basis creates storage with a child and a fixed clock and helps to create practice history N days ago. TestKiezen uses fixed seeds to check the selection weights (keep-fresh topics most often, not too many in a row, deterministic).",
  "module_docstring": "kern/reeks.py: de gemengde reeks (Gemengd oefenen nu, de examens later).",
@@ -81,10 +81,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.kern",
    "names": ["rapporten"],
    "alias": null,
-   "line": 61,
+   "line": 62,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/rapporten.py"],
    "internal": true
   },
@@ -92,7 +100,7 @@
    "module": "leeravontuur.kern.leerjaren",
    "names": ["LEERJAREN"],
    "alias": null,
-   "line": 146,
+   "line": 147,
    "resolves_to": ["leeravontuur/kern/leerjaren.py"],
    "internal": true
   },
@@ -100,7 +108,7 @@
    "module": "leeravontuur.terminal",
    "names": ["curriculum"],
    "alias": null,
-   "line": 147,
+   "line": 148,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
    "internal": true
   }
@@ -118,56 +126,56 @@
  "constants": [
   {
    "name": "CET",
-   "line": 15,
+   "line": 16,
    "value_type": "Call",
    "value_preview": "timezone(timedelta(hours=1))",
    "explanation": ""
   },
   {
    "name": "DAG",
-   "line": 16,
+   "line": 17,
    "value_type": "Call",
    "value_preview": "datetime(2026, 11, 7, 15, 0, tzinfo=CET)",
    "explanation": ""
   },
   {
    "name": "TAFELS",
-   "line": 18,
+   "line": 19,
    "value_type": "Constant",
    "value_preview": "'wiskunde.hoofdrekenen.tafels'",
    "explanation": ""
   },
   {
    "name": "PLUSMIN",
-   "line": 19,
+   "line": 20,
    "value_type": "Constant",
    "value_preview": "'wiskunde.hoofdrekenen.plusmin'",
    "explanation": ""
   },
   {
    "name": "BREUK_HERKENNEN",
-   "line": 20,
+   "line": 21,
    "value_type": "Constant",
    "value_preview": "'wiskunde.breuken.herkennen'",
    "explanation": ""
   },
   {
    "name": "VRAAGSTUK",
-   "line": 21,
+   "line": 22,
    "value_type": "Constant",
    "value_preview": "'wiskunde.vraagstukken.oplossen'",
    "explanation": ""
   },
   {
    "name": "STAART",
-   "line": 22,
+   "line": 23,
    "value_type": "Constant",
    "value_preview": "'wiskunde.cijferen.delen'",
    "explanation": ""
   },
   {
    "name": "MATEN",
-   "line": 23,
+   "line": 24,
    "value_type": "Attribute",
    "value_preview": "E.OMZETTEN.id",
    "explanation": ""
@@ -178,14 +186,14 @@
   {
    "name": "Basis",
    "qualname": "Basis",
-   "lines": [26, 41],
+   "lines": [27, 42],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
    "explanation": "Shared setup.",
    "attributes": [
-    {"name": "o", "line": 28, "scope": "instance", "value_preview": null},
-    {"name": "kind", "line": 29, "scope": "instance", "value_preview": null}
+    {"name": "o", "line": 29, "scope": "instance", "value_preview": null},
+    {"name": "kind", "line": 30, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -193,7 +201,7 @@
      "name": "setUp",
      "qualname": "Basis.setUp",
      "kind": "method",
-     "lines": [27, 30],
+     "lines": [28, 31],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -202,13 +210,13 @@
      "docstring": "",
      "explanation": "Storage, child and fixed clock.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::zet", "lines": [30]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [28]}
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [31]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [29]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.nieuw_kind",
-       "lines": [29],
+       "lines": [30],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       }
@@ -221,7 +229,7 @@
      "name": "tearDown",
      "qualname": "Basis.tearDown",
      "kind": "method",
-     "lines": [32, 33],
+     "lines": [33, 34],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -230,7 +238,7 @@
      "docstring": "",
      "explanation": "Resets the clock.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::zet", "lines": [33]}
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [34]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -241,7 +249,7 @@
      "name": "geoefend",
      "qualname": "Basis.geoefend",
      "kind": "method",
-     "lines": [35, 41],
+     "lines": [36, 42],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null},
@@ -255,32 +263,34 @@
      "docstring": "n antwoorden op deze vaardigheid, zoveel dagen geleden.",
      "explanation": "Stores n answers for a skill a number of days ago.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::zet", "lines": [37, 41]},
-      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [38]}
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [38, 42]},
+      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [39]}
      ],
      "unresolved_calls": [
       {
        "expr": "ses.antwoord",
-       "lines": [40],
+       "lines": [41],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
         "leeravontuur/kern/sessie.py::Sessie.antwoord",
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.antwoord"
        ],
-       "candidates_count": 2
+       "candidates_count": 4
       }
      ],
      "external_calls": ["datetime.timedelta", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_reeks.py::TestFrisInHetRapport.test_status_per_vaardigheid", "lines": [62, 63]},
-      {"caller": "tests/test_reeks.py::TestKiezen.test_alleen_wat_al_geoefend_werd", "lines": [80]},
-      {"caller": "tests/test_reeks.py::TestKiezen.test_deterministisch_met_een_vaste_seed", "lines": [107]},
-      {"caller": "tests/test_reeks.py::TestKiezen.test_fris_houden_komt_het_vaakst", "lines": [86, 87]},
-      {"caller": "tests/test_reeks.py::TestKiezen.test_niet_te_veel_na_elkaar_en_lang", "lines": [97]},
-      {"caller": "tests/test_reeks.py::TestKiezen.test_onbekende_vaardigheid_doet_niet_mee", "lines": [113]},
-      {"caller": "tests/test_reeks.py::TestPlan.test_vragen_ook_maten_en_een_vraagstuk", "lines": [122]},
-      {"caller": "tests/test_reeks.py::TestStand.test_snelrekenen_telt_niet", "lines": [55]},
-      {"caller": "tests/test_reeks.py::TestStand.test_standen", "lines": [47, 49, 51]}
+      {"caller": "tests/test_reeks.py::TestFrisInHetRapport.test_status_per_vaardigheid", "lines": [63, 64]},
+      {"caller": "tests/test_reeks.py::TestKiezen.test_alleen_wat_al_geoefend_werd", "lines": [81]},
+      {"caller": "tests/test_reeks.py::TestKiezen.test_deterministisch_met_een_vaste_seed", "lines": [108]},
+      {"caller": "tests/test_reeks.py::TestKiezen.test_fris_houden_komt_het_vaakst", "lines": [87, 88]},
+      {"caller": "tests/test_reeks.py::TestKiezen.test_niet_te_veel_na_elkaar_en_lang", "lines": [98]},
+      {"caller": "tests/test_reeks.py::TestKiezen.test_onbekende_vaardigheid_doet_niet_mee", "lines": [114]},
+      {"caller": "tests/test_reeks.py::TestPlan.test_vragen_ook_maten_en_een_vraagstuk", "lines": [123]},
+      {"caller": "tests/test_reeks.py::TestStand.test_snelrekenen_telt_niet", "lines": [56]},
+      {"caller": "tests/test_reeks.py::TestStand.test_standen", "lines": [48, 50, 52]}
      ]
     }
    ]
@@ -288,7 +298,7 @@
   {
    "name": "TestStand",
    "qualname": "TestStand",
-   "lines": [44, 56],
+   "lines": [45, 57],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -300,7 +310,7 @@
      "name": "test_standen",
      "qualname": "TestStand.test_standen",
      "kind": "method",
-     "lines": [45, 52],
+     "lines": [46, 53],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -309,8 +319,8 @@
      "docstring": "",
      "explanation": "The state of a skill: None when unpractised, (mastered, days) after practice.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::stand", "lines": [46, 48, 50, 52]},
-      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [47, 49, 51]}
+      {"target": "leeravontuur/kern/reeks.py::stand", "lines": [47, 49, 51, 53]},
+      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [48, 50, 52]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIsNone"],
@@ -321,7 +331,7 @@
      "name": "test_snelrekenen_telt_niet",
      "qualname": "TestStand.test_snelrekenen_telt_niet",
      "kind": "method",
-     "lines": [54, 56],
+     "lines": [55, 57],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -330,8 +340,8 @@
      "docstring": "",
      "explanation": "Speed-arithmetic sessions do not count towards the state.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::stand", "lines": [56]},
-      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [55]}
+      {"target": "leeravontuur/kern/reeks.py::stand", "lines": [57]},
+      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [56]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIsNone"],
@@ -343,7 +353,7 @@
   {
    "name": "TestFrisInHetRapport",
    "qualname": "TestFrisInHetRapport",
-   "lines": [59, 71],
+   "lines": [60, 72],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -355,7 +365,7 @@
      "name": "test_status_per_vaardigheid",
      "qualname": "TestFrisInHetRapport.test_status_per_vaardigheid",
      "kind": "method",
-     "lines": [60, 71],
+     "lines": [61, 72],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -364,10 +374,10 @@
      "docstring": "",
      "explanation": "The report marks a skill 'fresh' for FRIS_DAGEN days.",
      "calls": [
-      {"target": "leeravontuur/kern/rapporten.py::maak_rapport", "lines": [64]},
-      {"target": "leeravontuur/kern/rapporten.py::periodes", "lines": [64]},
-      {"target": "leeravontuur/kern/rapporten.py::regels", "lines": [68]},
-      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [62, 63]}
+      {"target": "leeravontuur/kern/rapporten.py::maak_rapport", "lines": [65]},
+      {"target": "leeravontuur/kern/rapporten.py::periodes", "lines": [65]},
+      {"target": "leeravontuur/kern/rapporten.py::regels", "lines": [69]},
+      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [63, 64]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", "len"],
@@ -379,7 +389,7 @@
   {
    "name": "TestKiezen",
    "qualname": "TestKiezen",
-   "lines": [74, 115],
+   "lines": [75, 116],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -387,7 +397,7 @@
    "attributes": [
     {
      "name": "THEMAS",
-     "line": 75,
+     "line": 76,
      "scope": "class",
      "value_preview": "{'wiskunde.hoofdrekenen': (PLUSMIN, TAFELS), 'wiskunde.breu…"
     }
@@ -398,7 +408,7 @@
      "name": "test_alleen_wat_al_geoefend_werd",
      "qualname": "TestKiezen.test_alleen_wat_al_geoefend_werd",
      "kind": "method",
-     "lines": [78, 83],
+     "lines": [79, 84],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -407,8 +417,8 @@
      "docstring": "",
      "explanation": "Only practised skills are chosen.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [79, 81]},
-      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [80]}
+      {"target": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [80, 82]},
+      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [81]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", "len", "random.Random"],
@@ -419,7 +429,7 @@
      "name": "test_fris_houden_komt_het_vaakst",
      "qualname": "TestKiezen.test_fris_houden_komt_het_vaakst",
      "kind": "method",
-     "lines": [85, 93],
+     "lines": [86, 94],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -428,8 +438,8 @@
      "docstring": "",
      "explanation": "Skills that need to be kept fresh come up most.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [90]},
-      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [86, 87]}
+      {"target": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [91]},
+      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [87, 88]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertGreater", "collections.Counter", "random.Random", "range"],
@@ -440,7 +450,7 @@
      "name": "test_niet_te_veel_na_elkaar_en_lang",
      "qualname": "TestKiezen.test_niet_te_veel_na_elkaar_en_lang",
      "kind": "method",
-     "lines": [95, 103],
+     "lines": [96, 104],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -449,9 +459,9 @@
      "docstring": "",
      "explanation": "No skill appears too often in a row.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::is_lang", "lines": [100]},
-      {"target": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [99]},
-      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [97]}
+      {"target": "leeravontuur/kern/reeks.py::is_lang", "lines": [101]},
+      {"target": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [100]},
+      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [98]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertGreater", ".assertLessEqual", "len", "random.Random", "range", "set", "sum"],
@@ -462,7 +472,7 @@
      "name": "test_deterministisch_met_een_vaste_seed",
      "qualname": "TestKiezen.test_deterministisch_met_een_vaste_seed",
      "kind": "method",
-     "lines": [105, 110],
+     "lines": [106, 111],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -471,8 +481,8 @@
      "docstring": "",
      "explanation": "The same seed gives the same selection.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [108, 109]},
-      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [107]}
+      {"target": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [109, 110]},
+      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [108]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", "random.Random"],
@@ -483,7 +493,7 @@
      "name": "test_onbekende_vaardigheid_doet_niet_mee",
      "qualname": "TestKiezen.test_onbekende_vaardigheid_doet_niet_mee",
      "kind": "method",
-     "lines": [112, 115],
+     "lines": [113, 116],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -492,8 +502,8 @@
      "docstring": "",
      "explanation": "Unknown skill ids are ignored.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [114]},
-      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [113]}
+      {"target": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [115]},
+      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [114]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -505,7 +515,7 @@
   {
    "name": "TestPlan",
    "qualname": "TestPlan",
-   "lines": [118, 140],
+   "lines": [119, 141],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -517,7 +527,7 @@
      "name": "test_vragen_ook_maten_en_een_vraagstuk",
      "qualname": "TestPlan.test_vragen_ook_maten_en_een_vraagstuk",
      "kind": "method",
-     "lines": [119, 132],
+     "lines": [120, 133],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -526,8 +536,8 @@
      "docstring": "",
      "explanation": "A plan includes questions of Maten and word problems.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::gemengd_plan", "lines": [123]},
-      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [122]}
+      {"target": "leeravontuur/kern/reeks.py::gemengd_plan", "lines": [124]},
+      {"target": "tests/test_reeks.py::Basis.geoefend", "lines": [123]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertGreater", ".assertIn", ".assertTrue", "len", "random.Random", "set"],
@@ -538,7 +548,7 @@
      "name": "test_niets_geoefend_geen_plan",
      "qualname": "TestPlan.test_niets_geoefend_geen_plan",
      "kind": "method",
-     "lines": [134, 135],
+     "lines": [135, 136],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -547,7 +557,7 @@
      "docstring": "",
      "explanation": "No practice means no plan (None).",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::gemengd_plan", "lines": [135]}
+      {"target": "leeravontuur/kern/reeks.py::gemengd_plan", "lines": [136]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIsNone"],
@@ -558,7 +568,7 @@
      "name": "test_hulp_voor_een_examen",
      "qualname": "TestPlan.test_hulp_voor_een_examen",
      "kind": "method",
-     "lines": [137, 140],
+     "lines": [138, 141],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -577,7 +587,7 @@
   {
    "name": "TestElkOnderwerp",
    "qualname": "TestElkOnderwerp",
-   "lines": [143, 158],
+   "lines": [144, 159],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -589,7 +599,7 @@
      "name": "test_elke_vaardigheid_van_het_leerplan_in_elk_leerjaar",
      "qualname": "TestElkOnderwerp.test_elke_vaardigheid_van_het_leerplan_in_elk_leerjaar",
      "kind": "method",
-     "lines": [144, 158],
+     "lines": [145, 159],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -598,8 +608,8 @@
      "docstring": "Elk onderwerp met een reeks in het leerplan geeft in een gemengde reeks een vraag, in elk leerjaar.",
      "explanation": "Every skill with a series in the curriculum gives a question in a mixed series in every year.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::bestaat", "lines": [153, 155]},
-      {"target": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [157]}
+      {"target": "leeravontuur/kern/reeks.py::bestaat", "lines": [154, 156]},
+      {"target": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [158]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertIn", ".assertTrue", "set", "sorted"],
@@ -611,7 +621,7 @@
   {
    "name": "TestUitslag",
    "qualname": "TestUitslag",
-   "lines": [161, 168],
+   "lines": [162, 169],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -623,7 +633,7 @@
      "name": "test_per_thema",
      "qualname": "TestUitslag.test_per_thema",
      "kind": "method",
-     "lines": [162, 168],
+     "lines": [163, 169],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -632,8 +642,8 @@
      "docstring": "",
      "explanation": "Uitslag sums correct, total and time and gives a per-theme tally.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::Reeksvraag", "lines": [163]},
-      {"target": "leeravontuur/kern/reeks.py::Uitslag.van", "lines": [164]}
+      {"target": "leeravontuur/kern/reeks.py::Reeksvraag", "lines": [164]},
+      {"target": "leeravontuur/kern/reeks.py::Uitslag.van", "lines": [165]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", "list"],
@@ -645,7 +655,7 @@
   {
    "name": "TestWieKiest",
    "qualname": "TestWieKiest",
-   "lines": [171, 212],
+   "lines": [172, 222],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -653,7 +663,7 @@
    "attributes": [
     {
      "name": "ALLE",
-     "line": 172,
+     "line": 173,
      "scope": "class",
      "value_preview": "['wiskunde.getallen', 'wiskunde.breuken', 'wiskunde.meten']"
     }
@@ -664,7 +674,7 @@
      "name": "test_het_kind_kiest",
      "qualname": "TestWieKiest.test_het_kind_kiest",
      "kind": "method",
-     "lines": [174, 180],
+     "lines": [175, 181],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -673,8 +683,8 @@
      "docstring": "",
      "explanation": "By default the child chooses; its chosen themes are used.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [175]},
-      {"target": "leeravontuur/kern/reeks.py::themas_voor_reeks", "lines": [176, 178, 180]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [176]},
+      {"target": "leeravontuur/kern/reeks.py::themas_voor_reeks", "lines": [177, 179, 181]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -685,7 +695,7 @@
      "name": "test_vast",
      "qualname": "TestWieKiest.test_vast",
      "kind": "method",
-     "lines": [182, 186],
+     "lines": [183, 187],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -694,9 +704,9 @@
      "docstring": "",
      "explanation": "A fixed parent choice cannot be changed by the child.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [183]},
-      {"target": "leeravontuur/kern/reeks.py::na_reeks", "lines": [186]},
-      {"target": "leeravontuur/kern/reeks.py::themas_voor_reeks", "lines": [185]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [184]},
+      {"target": "leeravontuur/kern/reeks.py::na_reeks", "lines": [187]},
+      {"target": "leeravontuur/kern/reeks.py::themas_voor_reeks", "lines": [186]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIs"],
@@ -707,7 +717,7 @@
      "name": "test_een_keer_vervalt_na_de_reeks",
      "qualname": "TestWieKiest.test_een_keer_vervalt_na_de_reeks",
      "kind": "method",
-     "lines": [188, 193],
+     "lines": [189, 194],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -716,9 +726,9 @@
      "docstring": "",
      "explanation": "A one-time choice expires after the series.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [189]},
-      {"target": "leeravontuur/kern/reeks.py::na_reeks", "lines": [191]},
-      {"target": "leeravontuur/kern/reeks.py::themas_voor_reeks", "lines": [190, 192]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [190]},
+      {"target": "leeravontuur/kern/reeks.py::na_reeks", "lines": [192]},
+      {"target": "leeravontuur/kern/reeks.py::themas_voor_reeks", "lines": [191, 193]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -729,7 +739,7 @@
      "name": "test_ongeldige_keuze_van_de_ouder",
      "qualname": "TestWieKiest.test_ongeldige_keuze_van_de_ouder",
      "kind": "method",
-     "lines": [195, 199],
+     "lines": [196, 200],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -738,8 +748,8 @@
      "docstring": "",
      "explanation": "Invalid stored parent choices fall back to the child's choice.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [198]},
-      {"target": "leeravontuur/kern/reeks.py::themas_voor_reeks", "lines": [199]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [199]},
+      {"target": "leeravontuur/kern/reeks.py::themas_voor_reeks", "lines": [200]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", "dataclasses.replace"],
@@ -750,7 +760,7 @@
      "name": "test_bewaard_en_gecontroleerd",
      "qualname": "TestWieKiest.test_bewaard_en_gecontroleerd",
      "kind": "method",
-     "lines": [201, 212],
+     "lines": [202, 213],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -759,36 +769,65 @@
      "docstring": "",
      "explanation": "The parent choice is stored and validated when loaded.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [210]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [202]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [211]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [203]}
      ],
      "unresolved_calls": [
       {
        "expr": "Instellingen(gemengd_themas='meten', gemengd_ouder=[1]).gec…",
-       "lines": [210],
+       "lines": [211],
        "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
        "candidates_count": 1
       },
       {
        "expr": "o.bewaar_instellingen",
-       "lines": [207],
+       "lines": [208],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
        "candidates_count": 1
       },
       {
        "expr": "o.instellingen_van",
-       "lines": [204, 208],
+       "lines": [205, 209],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.nieuw_kind",
-       "lines": [203],
+       "lines": [204],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       }
      ],
      "external_calls": [".assertEqual", ".assertIsNone"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_gesplitst_thema",
+     "qualname": "TestWieKiest.test_gesplitst_thema",
+     "kind": "method",
+     "lines": [215, 222],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "0.46: Breuken en procenten werd Breuken + Procenten; een bewaarde keuze houdt beide thema's.",
+     "explanation": "0.46: a saved choice keeps both split themes.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [217]},
+      {"target": "leeravontuur/kern/reeks.py::themas_voor_reeks", "lines": [222]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [221]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "Instellingen(gemengd_themas=['wiskunde.breuken_procenten', …",
+       "lines": [217],
+       "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
      "dynamic": [],
      "called_by": []
     }

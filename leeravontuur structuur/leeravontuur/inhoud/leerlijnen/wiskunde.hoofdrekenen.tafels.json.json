@@ -3,8 +3,8 @@
  "path": "leeravontuur/inhoud/leerlijnen/wiskunde.hoofdrekenen.tafels.json",
  "kind": "json",
  "layer": "inhoud",
- "lines": 94,
- "source_sha256": "55f54490785f41a8c59e9f9cf6ce66a5aee4c18bc3d3f76a5433a907f7925fa4",
+ "lines": 138,
+ "source_sha256": "7bdeceff2f6dca2dd7e1f8e1335b679c263986cf3b9108c93ff1416d0b362b00",
  "purpose": "Learning line for times and division tables (years 3-m1).",
  "details": "Tables 1-5 and 10 in year 3, all tables in year 4, harder ones later; multiples of ten and negatives later. Loaded by kern/leerlijnen.py (laad/parameters) which the topic's generator calls with the child's school year; checked by tests/test_leerlijnen.py and turned into the handbook tables by docs/tools/handleiding.py.",
  "keys": ["vaardigheid", "omschrijving", "doelen", "parameters", "leerlijn"],
@@ -12,42 +12,56 @@
   "vaardigheid": "string",
   "omschrijving": "string",
   "doelen": {"$list": 0},
-  "parameters": {"$keys": ["tafels", "max_factor", "delen", "veelvoud", "negatief"], "$count": 5, "$values": "string"},
+  "parameters": {
+   "$keys": ["tafels", "max_factor", "delen", "veelvoud", "negatief", "soorten", "haakjes"],
+   "$count": 7,
+   "$values": "string"
+  },
   "leerlijn": {
    "3": {
-    "tafels": {"$list": 6, "$items": "number"},
+    "tafels": {"$list": 10, "$items": "number"},
     "max_factor": "number",
     "delen": "boolean",
     "veelvoud": "boolean",
-    "negatief": "boolean"
+    "negatief": "boolean",
+    "soorten": {"$list": 3, "$items": "string"},
+    "haakjes": "boolean"
    },
    "4": {
     "tafels": {"$list": 10, "$items": "number"},
     "max_factor": "number",
     "delen": "boolean",
     "veelvoud": "boolean",
-    "negatief": "boolean"
+    "negatief": "boolean",
+    "soorten": {"$list": 5, "$items": "string"},
+    "haakjes": "boolean"
    },
    "5": {
     "tafels": {"$list": 8, "$items": "number"},
     "max_factor": "number",
     "delen": "boolean",
     "veelvoud": "boolean",
-    "negatief": "boolean"
+    "negatief": "boolean",
+    "soorten": {"$list": 5, "$items": "string"},
+    "haakjes": "boolean"
    },
    "6": {
     "tafels": {"$list": 8, "$items": "number"},
     "max_factor": "number",
     "delen": "boolean",
     "veelvoud": "boolean",
-    "negatief": "boolean"
+    "negatief": "boolean",
+    "soorten": {"$list": 5, "$items": "string"},
+    "haakjes": "boolean"
    },
    "m1": {
     "tafels": {"$list": 8, "$items": "number"},
     "max_factor": "number",
     "delen": "boolean",
     "veelvoud": "boolean",
-    "negatief": "boolean"
+    "negatief": "boolean",
+    "soorten": {"$list": 5, "$items": "string"},
+    "haakjes": "boolean"
    }
   }
  },

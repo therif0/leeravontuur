@@ -1,0 +1,239 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/curriculum/frans.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 108,
+ "source_sha256": "b8a2d5e43a3fa6e987e5728121e2b1eceb4ef2a1f936f36a3b1c4f4674b3aed6",
+ "purpose": "The French subject in the curriculum: its 9 domains and their topics in menu order.",
+ "details": "Each kern topic becomes a curriculum Onderwerp with the Oefenaar modes (reeks, vrij), its cheat sheet and a short line in the menu (UITLEG). Most domains end with 'Gemengd'. Van buiten leren has no free mode and is not mixed; 'Mijn eigen tekst' only appears when a parent prepared a text. Door elkaar mixes all of Frans or all the words. Frans starts in year 5, so the level names come from kern/frans/woordenschat.py.",
+ "module_docstring": "Frans (F1–F9, vanaf 0.66; de kaart: werk/frans/README.md): de domeinen en onderwerpen in de volgorde van het menu.",
+ "imports": [
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["getallen", "lidwoorden", "tijden", "werkwoorden", "woordenschat", "woordveld"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": [
+    "leeravontuur/kern/frans/__init__.py",
+    "leeravontuur/kern/frans/getallen.py",
+    "leeravontuur/kern/frans/lidwoorden.py",
+    "leeravontuur/kern/frans/tijden.py",
+    "leeravontuur/kern/frans/werkwoorden.py",
+    "leeravontuur/kern/frans/woordenschat.py",
+    "leeravontuur/kern/frans/woordveld.py"
+   ],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["cultuur", "lezen", "uit_het_hoofd", "voornaamwoorden", "zinnen"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": [
+    "leeravontuur/kern/frans/__init__.py",
+    "leeravontuur/kern/frans/cultuur.py",
+    "leeravontuur/kern/frans/lezen.py",
+    "leeravontuur/kern/frans/uit_het_hoofd.py",
+    "leeravontuur/kern/frans/voornaamwoorden.py",
+    "leeravontuur/kern/frans/zinnen.py"
+   ],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.curriculum",
+   "names": ["Domein", "Onderwerp", "Spiekbrief", "Vak"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.curriculum",
+   "names": ["gemengd_onderwerp"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.curriculum",
+   "names": ["modi"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/terminal/curriculum/__init__.py", "leeravontuur/terminal/curriculum/modi.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/terminal/curriculum/__init__.py", "tests/test_f7_frans.py"],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {
+     "target": "leeravontuur/terminal/curriculum/__init__.py::Domein",
+     "lines": [79, 83, 85, 87, 89, 91, 98, 100, 102]
+    },
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::Onderwerp", "lines": [92, 103, 105]},
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::Spiekbrief", "lines": [94]},
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::Vak", "lines": [78]},
+    {
+     "target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_onderwerp",
+     "lines": [84, 86, 88, 90, 96, 99]
+    },
+    {
+     "target": "leeravontuur/terminal/curriculum/frans.py::oefenaar",
+     "lines": [80, 81, 83, 85, 87, 89, 96, 98]
+    },
+    {"target": "leeravontuur/terminal/curriculum/frans.py::van_buiten", "lines": [100]},
+    {"target": "leeravontuur/terminal/curriculum/modi.py::gemengd", "lines": [105]},
+    {"target": "leeravontuur/terminal/curriculum/modi.py::oefenaar", "lines": [93]},
+    {"target": "leeravontuur/terminal/curriculum/modi.py::spiek_oefenaar", "lines": [94]},
+    {"target": "leeravontuur/terminal/curriculum/modi.py::vak_gemengd", "lines": [103]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["tuple"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "WOORDENSCHAT",
+   "line": 12,
+   "value_type": "Constant",
+   "value_preview": "'Woordenschat'",
+   "explanation": "Domain name."
+  },
+  {
+   "name": "LIDWOORDEN",
+   "line": 13,
+   "value_type": "Constant",
+   "value_preview": "'Lidwoorden en naamwoorden'",
+   "explanation": "Domain name."
+  },
+  {
+   "name": "WERKWOORDEN",
+   "line": 14,
+   "value_type": "Constant",
+   "value_preview": "'Werkwoorden'",
+   "explanation": "Domain name."
+  },
+  {
+   "name": "VOORNAAMWOORDEN",
+   "line": 15,
+   "value_type": "Constant",
+   "value_preview": "'Voornaamwoorden'",
+   "explanation": "Domain name."
+  },
+  {
+   "name": "ZINNEN",
+   "line": 16,
+   "value_type": "Constant",
+   "value_preview": "'Zinnen en vragen'",
+   "explanation": "Domain name."
+  },
+  {
+   "name": "LEZEN",
+   "line": 17,
+   "value_type": "Constant",
+   "value_preview": "'Lezen en vertalen'",
+   "explanation": "Domain name."
+  },
+  {
+   "name": "CULTUUR",
+   "line": 18,
+   "value_type": "Constant",
+   "value_preview": "'Cultuur'",
+   "explanation": "Domain name."
+  },
+  {
+   "name": "VAN_BUITEN",
+   "line": 19,
+   "value_type": "Constant",
+   "value_preview": "'Van buiten leren'",
+   "explanation": "Domain name."
+  },
+  {
+   "name": "DOOR_ELKAAR",
+   "line": 20,
+   "value_type": "Constant",
+   "value_preview": "'Door elkaar'",
+   "explanation": "Domain name."
+  },
+  {
+   "name": "UITLEG",
+   "line": 23,
+   "value_type": "Dict",
+   "value_preview": "{'frans.woordenschat.getallen': '0 tot 100, septante en nonante', 'fr…",
+   "explanation": "Topic id → the short example line in the menu."
+  },
+  {
+   "name": "FRANS",
+   "line": 78,
+   "value_type": "Call",
+   "value_preview": "Vak('frans', 'Frans', (Domein('frans.woordenschat', WOORDENSCHAT, tup…",
+   "explanation": "The Vak Frans with its domains (registered in curriculum/__init__.py)."
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "van_buiten",
+   "qualname": "van_buiten",
+   "kind": "function",
+   "lines": [58, 68],
+   "params": [
+    {"name": "kern", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een tekst om van buiten te leren: de spiekbrief (s) is de tekst zelf, om eerst te lezen. Niet in Gemengd.",
+   "explanation": "A by-heart topic: the cheat sheet is the text itself; the child's own text only when the parent set one.",
+   "calls": [
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::Onderwerp", "lines": [68]},
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::Spiekbrief", "lines": [61, 64]},
+    {"target": "leeravontuur/terminal/curriculum/modi.py::met_eigen_tekst", "lines": [63, 64]},
+    {"target": "leeravontuur/terminal/curriculum/modi.py::oefenaar", "lines": [60]},
+    {"target": "leeravontuur/terminal/curriculum/modi.py::spiek_oefenaar", "lines": [61]}
+   ],
+   "unresolved_calls": [
+    {"expr": "kern.regels", "lines": [67], "candidates": [], "candidates_count": 7}
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/curriculum/frans.py::<module>", "lines": [100]}
+   ]
+  },
+  {
+   "name": "oefenaar",
+   "qualname": "oefenaar",
+   "kind": "function",
+   "lines": [71, 75],
+   "params": [
+    {"name": "kern", "kind": "positional", "default": null, "annotation": null},
+    {"name": "domein", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een onderwerp van de Oefenaar (reeks en vrij oefenen), met zijn spiekbrief (ook in Leerstof).",
+   "explanation": "An Oefenaar topic (series and free practice) with its cheat sheet and menu line.",
+   "calls": [
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::Onderwerp", "lines": [74]},
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::Spiekbrief", "lines": [74]},
+    {"target": "leeravontuur/terminal/curriculum/modi.py::oefenaar", "lines": [73]},
+    {"target": "leeravontuur/terminal/curriculum/modi.py::spiek_oefenaar", "lines": [74]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "leeravontuur/terminal/curriculum/frans.py::<module>",
+     "lines": [80, 81, 83, 85, 87, 89, 96, 98]
+    }
+   ]
+  }
+ ]
+}

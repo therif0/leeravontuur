@@ -3,8 +3,8 @@
  "path": "leeravontuur/inhoud/taal/woorden.json",
  "kind": "json",
  "layer": "inhoud",
- "lines": 202,
- "source_sha256": "fe3d2fa29967a34fee855930657f5b70a8d03c9d27bcef3534716f2793020b19",
+ "lines": 213,
+ "source_sha256": "9e3b7da2cd932e149e258cdb216dfc82e3a4154277e6cc135beec73e5fce085f",
  "purpose": "The word list of the sentence machine: subjects, indirect objects, adjectives, things, verbs of each kind and adverbials.",
  "details": "Loaded by kern/taal/zinnenmachine.py (PAD). Word groups are written 'de/lidw juf/zn' (word kind after a slash). 'onderwerpen' are grouped by what verbs they fit (mens, dier, hond) with number (getal) and text; 'dingen' are groups of things (geschenk, post, eten, gebak, ...) with article, plural and fitting adjectives; verb lists give present (tt) and past (vt) forms, the participle (vd) and the auxiliary (hulp), and per verb which subjects (o) and objects (lv) fit, the preposition for an indirect object (mv, mv_nodig) and whether it can be used without a direct object (zonder_lv). A test checks the list against the rules.",
  "keys": [
@@ -19,15 +19,13 @@
   "koppelwerkwoorden",
   "zegwerkwoorden",
   "naamwoordelijk",
+  "losse_woorden",
   "bepalingen"
  ],
  "shape": {
   "uitleg": "string",
   "onderwerpen": {
-   "mens": {
-    "$list": 21,
-    "$items": {"getal": "string", "tekst": "string"}
-   },
+   "mens": {"$list": 21, "$items": "mixed"},
    "dier": {
     "$list": 4,
     "$items": {"getal": "string", "tekst": "string"}
@@ -127,9 +125,29 @@
    }
   },
   "naamwoordelijk": {"$list": 8, "$items": "string"},
-  "bepalingen": {"$list": 10, "$items": "mixed"}
+  "losse_woorden": {
+   "zn": {"$list": 65, "$items": "string"},
+   "bn": {"$list": 6, "$items": "string"},
+   "telw": {"$list": 1, "$items": "string"},
+   "bijw": {"$list": 11, "$items": "string"},
+   "vw": {"$list": 3, "$items": "string"},
+   "vnw": {"$list": 18, "$items": "string"}
+  },
+  "bepalingen": {"$list": 13, "$items": "mixed"}
  },
- "read_by": ["leeravontuur/kern/taal/werkwoorden.py", "leeravontuur/kern/taal/zinnenmachine.py"],
+ "read_by": [
+  "docs/tools/scenarios.py",
+  "leeravontuur/kern/frans/tijden.py",
+  "leeravontuur/kern/frans/werkwoorden.py",
+  "leeravontuur/kern/frans/woordenschat.py",
+  "leeravontuur/kern/frans/zinnen.py",
+  "leeravontuur/kern/taal/alle_tijden.py",
+  "leeravontuur/kern/taal/spelling.py",
+  "leeravontuur/kern/taal/werkwoorden.py",
+  "leeravontuur/kern/taal/zinnenmachine.py",
+  "tests/test_f1_frans.py",
+  "tests/test_f2_frans.py"
+ ],
  "field_notes": [
   {"key": "uitleg", "explanation": "The explanation of the format (Dutch)."},
   {"key": "onderwerpen", "explanation": "Subjects by kind: mens, dier, hond; each with number and text."},

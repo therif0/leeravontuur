@@ -1,0 +1,83 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/accentbalk.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 19,
+ "source_sha256": "ab6fff729cea9c5a0d658f56eba662d2c9b10fb65f92313f0b3d6c1ebbed3525",
+ "purpose": "The row of accented letters under a French answer box, to click.",
+ "details": "Shared by the ordinary answer box (vraag_gewoon.py), the step helper (werkwoord.py) and the French table (invultabel.py). A click is the action ('teken', 'é'), the same as typing that letter.",
+ "module_docstring": "Frans (F1, 0.66): de rij letters met een accent onder een antwoordvak, om op te klikken. Gedeeld door het gewone antwoordvak (vraag_gewoon.py), de stappenhulp (werkwoord.py, F3) en de Franse tabel (invultabel.py, F3).",
+ "imports": [
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["accenten"],
+   "alias": null,
+   "line": 4,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/accenten.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["ACCENT_KLIK"],
+   "alias": null,
+   "line": 5,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/terminal/invultabel.py",
+  "leeravontuur/terminal/vraag_gewoon.py",
+  "leeravontuur/terminal/werkwoord.py"
+ ],
+ "module_calls": [],
+ "constants": [],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "accentbalk",
+   "qualname": "accentbalk",
+   "kind": "function",
+   "lines": [8, 19],
+   "params": [
+    {"name": "s", "kind": "positional", "default": null, "annotation": null},
+    {"name": "y", "kind": "positional", "default": null, "annotation": null},
+    {"name": "x", "kind": "positional", "default": null, "annotation": null},
+    {"name": "breed", "kind": "positional", "default": null, "annotation": null},
+    {"name": "meten", "kind": "positional", "default": "False", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De letters met een accent, om op te klikken. Een klik is (\"teken\", \"é\"): hetzelfde als die letter typen (scherm.teken_van). Geeft de rij eronder.",
+   "explanation": "Draws the hint text and the letters of kern/frans/accenten.ACCENTEN with a click zone each (not when only measuring); returns the next row.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "s.put",
+     "lines": [11, 16],
+     "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+     "candidates_count": 2
+    },
+    {
+     "expr": "s.zones.voeg",
+     "lines": [18],
+     "candidates": [
+      "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
+      "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
+      "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
+     ],
+     "candidates_count": 3
+    }
+   ],
+   "external_calls": ["enumerate", "len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.teken", "lines": [208]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [351]},
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_vak", "lines": [172]}
+   ]
+  }
+ ]
+}

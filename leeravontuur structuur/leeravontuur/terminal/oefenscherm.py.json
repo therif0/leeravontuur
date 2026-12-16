@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/oefenscherm.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 167,
- "source_sha256": "2595f0ea7566372b942f51f2fd50bcd6738a03412d4198f9b30200ae7cda9ddd",
+ "lines": 198,
+ "source_sha256": "8151f0b0cd37c6fc14d3b7546ffb31e7e37e0da19449859db98071062ea16987",
  "purpose": "The panel screen (schermen 1.0): how the Oefenaar asks and draws a question, with the pieces shared by plain questions and input objects.",
  "details": "OefenScherm is a mixin of GewoneVraag (vraag_gewoon.py) and ObjectVraag (vraag_object.py); split in 0.43.3. It holds the question entry point, the progress row, the spiekbrief, buddy and Tip panels and the explanation after checking. Layout numbers come from terminal/indeling.py, texts from kern/werkwijze.py.",
  "module_docstring": "Het scherm met vakken (schermen 1.0, werk/afgewerkt/schermen.md), zoals btop: hoe de Oefenaar een vraag stelt en tekent.",
@@ -20,9 +20,17 @@
   },
   {
    "module": "leeravontuur.terminal",
-   "names": ["indeling"],
+   "names": ["breuk"],
    "alias": null,
    "line": 16,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/breuk.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["indeling"],
+   "alias": null,
+   "line": 17,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
    "internal": true
   },
@@ -30,7 +38,7 @@
    "module": "leeravontuur.terminal",
    "names": ["vak"],
    "alias": null,
-   "line": 17,
+   "line": 18,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/vak.py"],
    "internal": true
   },
@@ -38,7 +46,7 @@
    "module": "leeravontuur.kern",
    "names": ["avatar"],
    "alias": null,
-   "line": 18,
+   "line": 19,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/avatar.py"],
    "internal": true
   },
@@ -46,7 +54,7 @@
    "module": "leeravontuur.kern",
    "names": ["overzicht"],
    "alias": null,
-   "line": 19,
+   "line": 20,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/overzicht.py"],
    "internal": true
   },
@@ -54,7 +62,7 @@
    "module": "leeravontuur.terminal.kladblad",
    "names": ["kort"],
    "alias": null,
-   "line": 20,
+   "line": 21,
    "resolves_to": ["leeravontuur/terminal/kladblad.py"],
    "internal": true
   },
@@ -62,7 +70,7 @@
    "module": "leeravontuur.terminal.scherm",
    "names": ["HULP"],
    "alias": null,
-   "line": 21,
+   "line": 22,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   },
@@ -70,15 +78,23 @@
    "module": "leeravontuur.terminal.tekst",
    "names": ["regels", "uitleg_regels"],
    "alias": null,
-   "line": 22,
+   "line": 23,
    "resolves_to": ["leeravontuur/terminal/tekst.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.leestekst",
+   "names": ["LeestekstScherm"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": ["leeravontuur/terminal/leestekst.py"],
    "internal": true
   },
   {
    "module": "leeravontuur.terminal.vraag_gewoon",
    "names": ["GewoneVraag"],
    "alias": null,
-   "line": 23,
+   "line": 25,
    "resolves_to": ["leeravontuur/terminal/vraag_gewoon.py"],
    "internal": true
   },
@@ -86,12 +102,12 @@
    "module": "leeravontuur.terminal.vraag_object",
    "names": ["INVOER_VAK", "ObjectVraag"],
    "alias": null,
-   "line": 24,
+   "line": 26,
    "resolves_to": ["leeravontuur/terminal/vraag_object.py"],
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/oefenaar.py", "tests/test_oefenscherm.py"],
+ "imported_by": ["leeravontuur/terminal/oefenaar.py", "tests/test_oefenscherm.py", "tests/test_pdca_wiskunde.py"],
  "module_calls": [],
  "constants": [],
  "registries": [],
@@ -99,13 +115,15 @@
   {
    "name": "OefenScherm",
    "qualname": "OefenScherm",
-   "lines": [27, 167],
-   "bases": ["GewoneVraag", "ObjectVraag"],
+   "lines": [29, 198],
+   "bases": ["GewoneVraag", "ObjectVraag", "LeestekstScherm"],
    "decorators": [],
    "docstring": "Het deel van de Oefenaar dat een vraag in vakken stelt en tekent (mengklasse: alleen samen met Oefenaar). Hier: welke soort vraag, en wat elke soort deelt (de titel, de reeks, de spiekbrief, het maatje, het vak Tip en de uitleg na het naki…",
    "explanation": "Mixin for Oefenaar: asks a question in panels and draws the shared panels.",
    "attributes": [
-    {"name": "spiek_zicht", "line": 129, "scope": "instance", "value_preview": null}
+    {"name": "spiek_zicht", "line": 136, "scope": "instance", "value_preview": null},
+    {"name": "uitleg_top", "line": 195, "scope": "instance", "value_preview": null},
+    {"name": "uitleg_zicht", "line": 197, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -113,7 +131,7 @@
      "name": "_stel_vraag",
      "qualname": "OefenScherm._stel_vraag",
      "kind": "method",
-     "lines": [32, 39],
+     "lines": [38, 46],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -130,13 +148,13 @@
      "docstring": "",
      "explanation": "Entry point per question: picks the plain or object path (or an own screen) and returns the result.",
      "calls": [
-      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag._stel_gewoon", "lines": [39]},
-      {"target": "leeravontuur/terminal/vraag_object.py::ObjectVraag._stel_rooster", "lines": [36]}
+      {"target": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag._stel_gewoon", "lines": [46]},
+      {"target": "leeravontuur/terminal/vraag_object.py::ObjectVraag._stel_rooster", "lines": [43]}
      ],
      "unresolved_calls": [
       {
        "expr": "self._stel_vraagstuk",
-       "lines": [34],
+       "lines": [41],
        "candidates": ["leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken._stel_vraagstuk"],
        "candidates_count": 1
       }
@@ -144,14 +162,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.stel_vraag", "lines": [99]}
+      {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.stel_vraag", "lines": [108]}
      ]
     },
     {
      "name": "vraag_titel",
      "qualname": "OefenScherm.vraag_titel",
      "kind": "method",
-     "lines": [45, 62],
+     "lines": [52, 69],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "links", "kind": "positional", "default": null, "annotation": null},
@@ -165,20 +183,20 @@
      "docstring": "De titel van het vak Vraag (de hoeveelste vraag) en rechts in de rand het niveau.",
      "explanation": "Title of the Vraag panel (question number) with the level in the right border.",
      "calls": [
-      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [58]}
+      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [65]}
      ],
      "unresolved_calls": [],
      "external_calls": ["bool", "len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_scherm", "lines": [82]}
+      {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_scherm", "lines": [89]}
      ]
     },
     {
      "name": "teken_scherm",
      "qualname": "OefenScherm.teken_scherm",
      "kind": "method",
-     "lines": [64, 87],
+     "lines": [71, 94],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "obj", "kind": "positional", "default": null, "annotation": null},
@@ -197,22 +215,22 @@
      "docstring": "Een object met een eigen scherm (Eenheden omzetten: terminal/tabel.py, fase 4b) in vakken: de reeks, het vak Vraag met het object (dat zelf de vraag, de tip en de uitleg tekent) en het maatje. Past het object niet naast het maatje (breedte…",
      "explanation": "Draws an object with its own screen (Eenheden omzetten) in panels: progress, Vraag, buddy.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [71, 78]},
-      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje", "lines": [87]},
-      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_reeks", "lines": [81]},
-      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.vraag_titel", "lines": [82]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [83]}
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [78, 85]},
+      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje", "lines": [94]},
+      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_reeks", "lines": [88]},
+      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.vraag_titel", "lines": [89]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [90]}
      ],
      "unresolved_calls": [
       {
        "expr": "obj.meet",
-       "lines": [75],
+       "lines": [82],
        "candidates": ["leeravontuur/terminal/invoer.py::Plaats.meet"],
        "candidates_count": 1
       },
       {
        "expr": "obj.plaats",
-       "lines": [74],
+       "lines": [81],
        "candidates": [
         "leeravontuur/kern/modellen.py::Rooster.plaats",
         "leeravontuur/terminal/invoer.py::Plaats.plaats",
@@ -223,7 +241,7 @@
       },
       {
        "expr": "obj.randtekst",
-       "lines": [83, 84],
+       "lines": [90, 91],
        "candidates": [
         "leeravontuur/terminal/invoer.py::Plaats.randtekst",
         "leeravontuur/terminal/rooster.py::RoosterInvoer.randtekst",
@@ -232,16 +250,16 @@
        ],
        "candidates_count": 4
       },
-      {"expr": "obj.teken", "lines": [85], "candidates": [], "candidates_count": 11},
+      {"expr": "obj.teken", "lines": [92], "candidates": [], "candidates_count": 16},
       {
        "expr": "s.klokvenster.toont",
-       "lines": [70],
+       "lines": [77],
        "candidates": ["leeravontuur/terminal/venster.py::Klokvenster.toont"],
        "candidates_count": 1
       },
       {
        "expr": "s.maat",
-       "lines": [69],
+       "lines": [76],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -253,14 +271,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar._stel_vraag_scherm", "lines": [196]}
+      {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar._stel_vraag_scherm", "lines": [211]}
      ]
     },
     {
      "name": "teken_reeks",
      "qualname": "OefenScherm.teken_reeks",
      "kind": "method",
-     "lines": [89, 106],
+     "lines": [96, 113],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "ind", "kind": "positional", "default": null, "annotation": null},
@@ -275,13 +293,13 @@
      "docstring": "Bovenaan, onder de broodkruimel: hoe ver je bent (de regel komt uit kern/overzicht.py). Op een groot scherm in een vak, anders één regel.",
      "explanation": "The progress row under the breadcrumb (text from kern/overzicht.py).",
      "calls": [
-      {"target": "leeravontuur/kern/overzicht.py::reeks_regel", "lines": [101]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [96]}
+      {"target": "leeravontuur/kern/overzicht.py::reeks_regel", "lines": [108]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [103]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [99, 105],
+       "lines": [106, 112],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       }
@@ -289,14 +307,14 @@
      "external_calls": ["bool", "len", "max"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_scherm", "lines": [81]}
+      {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_scherm", "lines": [88]}
      ]
     },
     {
      "name": "teken_spiek",
      "qualname": "OefenScherm.teken_spiek",
      "kind": "method",
-     "lines": [108, 130],
+     "lines": [115, 137],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -308,24 +326,13 @@
      "docstring": "De spiekbrief in een vak, met het stuk van deze vraag in het licht (de rest gedimd). Past ze niet: PgUp, PgDn, het scrollwiel of een klik op PgUp/PgDn in de rand (vak.scroll_rand).",
      "explanation": "The spiekbrief panel with this question's part highlighted; PgUp/PgDn when it does not fit.",
      "calls": [
-      {"target": "leeravontuur/terminal/vak.py::lijst", "lines": [127]},
-      {"target": "leeravontuur/terminal/vak.py::scroll_rand", "lines": [130]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [125]}
+      {"target": "leeravontuur/terminal/vak.py::lijst", "lines": [134]},
+      {"target": "leeravontuur/terminal/vak.py::scroll_rand", "lines": [137]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [132]}
      ],
      "unresolved_calls": [
-      {
-       "expr": "o.kop_op_spiekbrief",
-       "lines": [112],
-       "candidates": [
-        "leeravontuur/kern/onderwerp.py::Onderwerp.kop_op_spiekbrief",
-        "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.kop_op_spiekbrief",
-        "leeravontuur/kern/taal/zinsontleding.py::Zinsontleding.kop_op_spiekbrief",
-        "leeravontuur/kern/wiskunde/eenheden.py::Maten.kop_op_spiekbrief",
-        "leeravontuur/kern/wiskunde/klok.py::Klok.kop_op_spiekbrief"
-       ],
-       "candidates_count": 5
-      },
-      {"expr": "o.spiekbrief", "lines": [114], "candidates": [], "candidates_count": 22}
+      {"expr": "o.kop_op_spiekbrief", "lines": [119], "candidates": [], "candidates_count": 26},
+      {"expr": "o.spiekbrief", "lines": [121], "candidates": [], "candidates_count": 43}
      ],
      "external_calls": ["enumerate", "len", "textwrap.wrap"],
      "dynamic": [],
@@ -335,7 +342,7 @@
      "name": "teken_maatje",
      "qualname": "OefenScherm.teken_maatje",
      "kind": "method",
-     "lines": [132, 144],
+     "lines": [139, 151],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "r", "kind": "positional", "default": null, "annotation": null},
@@ -350,21 +357,21 @@
      "docstring": "De rechterkolom: het maatje, van boven tot onder.",
      "explanation": "The right column with the buddy, full height.",
      "calls": [
-      {"target": "leeravontuur/terminal/avatar.py::kan_pixels", "lines": [137]},
-      {"target": "leeravontuur/terminal/avatar.py::teken", "lines": [138]},
-      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [141]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [135]}
+      {"target": "leeravontuur/terminal/avatar.py::kan_pixels", "lines": [144]},
+      {"target": "leeravontuur/terminal/avatar.py::teken", "lines": [145]},
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [148]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [142]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [140, 144],
+       "lines": [147, 151],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "self.app.avatar_config",
-       "lines": [138],
+       "lines": [145],
        "candidates": ["leeravontuur/terminal/app.py::App.avatar_config"],
        "candidates_count": 1
       }
@@ -372,15 +379,15 @@
      "external_calls": ["enumerate", "len", "min"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_scherm", "lines": [87]},
-      {"caller": "tests/test_oefenscherm.py::TestMaatjeBallon.ballon", "lines": [792]}
+      {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_scherm", "lines": [94]},
+      {"caller": "tests/test_oefenscherm.py::TestMaatjeBallon.ballon", "lines": [868]}
      ]
     },
     {
      "name": "teken_tipvak",
      "qualname": "OefenScherm.teken_tipvak",
      "kind": "method",
-     "lines": [146, 150],
+     "lines": [153, 157],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "r", "kind": "positional", "default": null, "annotation": null},
@@ -394,9 +401,9 @@
      "docstring": "Het vak Tip: de titel in de rand, onderaan F1 (klikbaar), de tekst gebroken op de breedte van het vak.",
      "explanation": "The Tip panel: title in the border, clickable F1 at the bottom, text wrapped to the panel.",
      "calls": [
-      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [150]},
-      {"target": "leeravontuur/terminal/vak.py::lijst", "lines": [150]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [149]}
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [157]},
+      {"target": "leeravontuur/terminal/vak.py::lijst", "lines": [157]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [156]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -404,10 +411,59 @@
      "called_by": []
     },
     {
+     "name": "tip_rijen",
+     "qualname": "OefenScherm.tip_rijen",
+     "kind": "staticmethod",
+     "lines": [160, 163],
+     "params": [
+      {"name": "links", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["staticmethod"],
+     "docstring": "Zoveel rijen heeft het vak Tip nodig voor deze open tip (met de rand; minstens 3). Het vak Vraag geeft er eerst zijn lege rijen en dan de hint voor op, nooit de vraag zelf (PDCA 2: de klok, Venndiagram, grafieken).",
+     "explanation": "How many rows the Tip box needs for this open tip (at least 3).",
+     "calls": [
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [163]},
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [163]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "max"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "verdeel_tip",
+     "qualname": "OefenScherm.verdeel_tip",
+     "kind": "method",
+     "lines": [165, 171],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "links", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vraag_h", "kind": "positional", "default": null, "annotation": null},
+      {"name": "spiek", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Tijdens de vraag: Vraag, Tip en Spiekbrief. Past een open tip niet in het vak, dan wijkt de Spiekbrief, net als bij de uitleg: de tip waar het kind om vroeg, gaat voor (PDCA 1: bij cijferen was ze op 80×24 één rij).",
+     "explanation": "Shares the space between Vraag, Tip and Spiekbrief; the asked tip goes first.",
+     "calls": [
+      {"target": "leeravontuur/terminal/indeling.py::verdeel", "lines": [168, 170]},
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [169]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_pdca_wiskunde.py::TestTipGaatVoor.test_verdeel_tip", "lines": [47, 49]}
+     ]
+    },
+    {
      "name": "verdeel_uitleg",
      "qualname": "OefenScherm.verdeel_uitleg",
      "kind": "method",
-     "lines": [152, 158],
+     "lines": [173, 179],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "links", "kind": "positional", "default": null, "annotation": null},
@@ -420,8 +476,8 @@
      "docstring": "Na het nakijken: Vraag, de uitleg en de Spiekbrief. Past de uitleg niet naast de Spiekbrief, dan wijkt de Spiekbrief: wat er misging, gaat voor (0.37.1; vroeger bleef er bij een hoog model één rij \"…\" over).",
      "explanation": "After checking: divides the height between Vraag, the explanation and the spiekbrief.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::verdeel", "lines": [155, 157]},
-      {"target": "leeravontuur/terminal/tekst.py::uitleg_regels", "lines": [156]}
+      {"target": "leeravontuur/terminal/indeling.py::verdeel", "lines": [176, 178]},
+      {"target": "leeravontuur/terminal/tekst.py::uitleg_regels", "lines": [177]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
@@ -432,26 +488,34 @@
      "name": "teken_uitleg",
      "qualname": "OefenScherm.teken_uitleg",
      "kind": "method",
-     "lines": [160, 167],
+     "lines": [181, 198],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "r", "kind": "positional", "default": null, "annotation": null},
       {"name": "rol", "kind": "positional", "default": null, "annotation": null},
-      {"name": "uitleg", "kind": "positional", "default": null, "annotation": null}
+      {"name": "uitleg", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gestapeld", "kind": "positional", "default": "False", "annotation": null}
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "Na het nakijken: \"Wat ging er mis?\" (of \"Goed!\") met de uitleg; past ze niet, dan eindigt ze op …",
+     "docstring": "Na het nakijken: \"Wat ging er mis?\" (of \"Goed!\") met de uitleg. Past ze niet, dan scrolt ze zoals de Leerstof: PgUp, PgDn, het wiel of een klik op ▲▼ PgUp PgDn in de rand (#189; vroeger eindigde ze op …). gestapeld: breuken zoals op papier…",
      "explanation": "After checking: 'Wat ging er mis?' or 'Goed!' with the explanation, ending in … when cut.",
      "calls": [
-      {"target": "leeravontuur/terminal/tekst.py::uitleg_regels", "lines": [164]},
-      {"target": "leeravontuur/terminal/vak.py::lijst", "lines": [167]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [163]}
+      {"target": "leeravontuur/terminal/breuk.py::stapel", "lines": [190, 192]},
+      {"target": "leeravontuur/terminal/tekst.py::uitleg_regels", "lines": [187]},
+      {"target": "leeravontuur/terminal/vak.py::lijst", "lines": [194]},
+      {"target": "leeravontuur/terminal/vak.py::scroll_rand", "lines": [198]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [186]}
      ],
      "unresolved_calls": [],
-     "external_calls": ["len"],
+     "external_calls": ["getattr", "len"],
      "dynamic": [],
-     "called_by": []
+     "called_by": [
+      {
+       "caller": "tests/test_oefenscherm.py::TestUitlegGestapeld.test_stapelen_zoveel_als_past_van_onderaan",
+       "lines": [928]
+      }
+     ]
     }
    ]
   }

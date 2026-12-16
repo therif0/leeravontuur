@@ -1,0 +1,261 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/frans/cultuur.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 104,
+ "source_sha256": "2d76b3950582f87cf1d305cd06f5f5849fa8974fcb63008098eba0802215abc3",
+ "purpose": "Frans › Cultuur: three multiple-choice topics from one card list (where French is spoken, Belgium, did you know?).",
+ "details": "All questions are in Dutch. After every answer, also a right one, the fact of the card ('weetje') is shown: that is the point of the topic. The Belgian forms (septante, nonante, le dîner) are the norm; the French forms appear as facts and as misconceptions ('cu_frankrijk'). The cheat sheet is not offered during a question because it would give the answer away.",
+ "module_docstring": "Frans › Cultuur (F8, 0.73; werk/frans/cultuur.md). Zonder curses.",
+ "imports": [
+  {
+   "module": "leeravontuur.kern.frans.kaartjes",
+   "names": ["FransKaartjes"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/frans/kaartjes.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/kern/catalogus.py", "leeravontuur/terminal/curriculum/frans.py", "tests/test_f8_frans.py"],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [103]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "DENKFOUTEN",
+   "line": 13,
+   "value_type": "Dict",
+   "value_preview": "{'cu_meer_talen': 'kiest een land met meer dan één officiële taal', '…",
+   "explanation": "Misconception code → description for the parent's report."
+  },
+  {
+   "name": "TEKST",
+   "line": 24,
+   "value_type": "Dict",
+   "value_preview": "{'cu_meer_talen': 'Daar spreken ze Frans, maar ook nog een andere off…",
+   "explanation": "Misconception code → what the child sees (never the answer)."
+  },
+  {
+   "name": "WAAR",
+   "line": 103,
+   "value_type": "Tuple",
+   "value_preview": "(WaarFrans(), Belgie(), WistJeDat())",
+   "explanation": "The topic instance."
+  },
+  {
+   "name": "BELGIE",
+   "line": 103,
+   "value_type": "Tuple",
+   "value_preview": "(WaarFrans(), Belgie(), WistJeDat())",
+   "explanation": "The topic instance."
+  },
+  {
+   "name": "WEETJES",
+   "line": 103,
+   "value_type": "Tuple",
+   "value_preview": "(WaarFrans(), Belgie(), WistJeDat())",
+   "explanation": "The topic instance."
+  },
+  {
+   "name": "ONDERWERPEN",
+   "line": 104,
+   "value_type": "Tuple",
+   "value_preview": "(WAAR, BELGIE, WEETJES)",
+   "explanation": "The three topics, for kern/catalogus.py."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "_Cultuur",
+   "qualname": "_Cultuur",
+   "lines": [37, 70],
+   "bases": ["FransKaartjes"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Shared base of the three culture topics: the list, misconceptions, cheat sheet.",
+   "attributes": [
+    {"name": "lijst_pad", "line": 38, "scope": "class", "value_preview": "'frans/cultuur.json'"},
+    {"name": "leerstof_tijdens_vraag", "line": 39, "scope": "class", "value_preview": "False"},
+    {"name": "denkfouten", "line": 40, "scope": "class", "value_preview": "DENKFOUTEN"},
+    {"name": "DENKFOUT_TEKST", "line": 41, "scope": "class", "value_preview": "TEKST"},
+    {"name": "soort", "line": 42, "scope": "class", "value_preview": "''"},
+    {
+     "name": "KOP",
+     "line": 43,
+     "scope": "class",
+     "value_preview": "{'waar': 'WAAR SPREEKT MEN FRANS?', 'belgie': 'BELGIË EN ZI…"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 44,
+     "scope": "class",
+     "value_preview": "[('Frans: de taal en de mensen', 'accent'), ('', ''), ('WAA…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "kaartjes",
+     "qualname": "_Cultuur.kaartjes",
+     "kind": "method",
+     "lines": [62, 63],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Only the cards of this topic's kind (waar, belgie or weetje).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes", "lines": [63]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tips",
+     "qualname": "_Cultuur.tips",
+     "kind": "method",
+     "lines": [65, 66],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The topic's two tips (the same for every card).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["list"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "bij_juist",
+     "qualname": "_Cultuur.bij_juist",
+     "kind": "method",
+     "lines": [68, 70],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het weetje, ook na een juist antwoord (bij een fout antwoord staat het in de uitleg).",
+     "explanation": "After a right answer: the fact of the card (after a wrong answer it is in the explanation).",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.uitleg", "lines": [70]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "WaarFrans",
+   "qualname": "WaarFrans",
+   "lines": [73, 80],
+   "bases": ["_Cultuur"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Waar spreekt men Frans?' (frans.cultuur.waar).",
+   "attributes": [
+    {"name": "id", "line": 74, "scope": "class", "value_preview": "'frans.cultuur.waar'"},
+    {"name": "naam", "line": 75, "scope": "class", "value_preview": "'Waar spreekt men Frans?'"},
+    {
+     "name": "omschrijving",
+     "line": 76,
+     "scope": "class",
+     "value_preview": "'de Franstalige wereld: Frankrijk, Zwitserland, Québec, Afr…"
+    },
+    {"name": "prefix", "line": 77, "scope": "class", "value_preview": "'cw'"},
+    {"name": "soort", "line": 78, "scope": "class", "value_preview": "'waar'"},
+    {
+     "name": "TIPS",
+     "line": 79,
+     "scope": "class",
+     "value_preview": "['Denk aan een kaart van Europa en van de wereld. Waar ligt…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": []
+  },
+  {
+   "name": "Belgie",
+   "qualname": "Belgie",
+   "lines": [83, 90],
+   "bases": ["_Cultuur"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'België' (frans.cultuur.belgie).",
+   "attributes": [
+    {"name": "id", "line": 84, "scope": "class", "value_preview": "'frans.cultuur.belgie'"},
+    {"name": "naam", "line": 85, "scope": "class", "value_preview": "'België'"},
+    {
+     "name": "omschrijving",
+     "line": 86,
+     "scope": "class",
+     "value_preview": "'de drie landstalen, Brussel en Wallonië, Belgisch Frans'"
+    },
+    {"name": "prefix", "line": 87, "scope": "class", "value_preview": "'cb'"},
+    {"name": "soort", "line": 88, "scope": "class", "value_preview": "'belgie'"},
+    {
+     "name": "TIPS",
+     "line": 89,
+     "scope": "class",
+     "value_preview": "['België heeft drie landstalen. Welke spreek je in het noor…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": []
+  },
+  {
+   "name": "WistJeDat",
+   "qualname": "WistJeDat",
+   "lines": [93, 100],
+   "bases": ["_Cultuur"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Wist je dat?' (frans.cultuur.weetjes).",
+   "attributes": [
+    {"name": "id", "line": 94, "scope": "class", "value_preview": "'frans.cultuur.weetjes'"},
+    {"name": "naam", "line": 95, "scope": "class", "value_preview": "'Wist je dat?'"},
+    {
+     "name": "omschrijving",
+     "line": 96,
+     "scope": "class",
+     "value_preview": "'personen, plaatsen, eten en feesten uit België, Frankrijk …"
+    },
+    {"name": "prefix", "line": 97, "scope": "class", "value_preview": "'cv'"},
+    {"name": "soort", "line": 98, "scope": "class", "value_preview": "'weetje'"},
+    {
+     "name": "TIPS",
+     "line": 99,
+     "scope": "class",
+     "value_preview": "['Lees de vraag rustig. Heb je dat al eens gezien of gehoor…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": []
+  }
+ ],
+ "functions": []
+}

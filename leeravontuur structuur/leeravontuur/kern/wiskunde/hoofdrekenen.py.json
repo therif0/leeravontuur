@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/wiskunde/hoofdrekenen.py",
  "kind": "python",
  "layer": "kern",
- "lines": 620,
- "source_sha256": "7fe8cfa243b142c9b70d276ef13050906c4fb80f472f33f601ca71d66ce38e42",
+ "lines": 734,
+ "source_sha256": "9cd1e838a99381034e6bd7e888baf0aa644fbeb21612d487483b84859061080b",
  "purpose": "The topics of mental arithmetic: times tables, plus and minus with strategies, x and : by 10/100/1000, doubling and halving, and clever x and : by splitting.",
  "details": "Five Onderwerp subclasses, one shared cheat sheet (SPIEKBRIEF, returned by each topic's spiekbrief method). Each question carries a strategy that the explanation shows step by step (compensate, split, double ...). Tafels (with extension 7 x 80, division and negatives), PlusMin (compensate near-round numbers or split the second number; the klad is on), MaalDeel10 (the comma shifts), DubbelHelft (double and half by splitting) and Splitsen (91 : 7 as 70 : 7 + 21 : 7, or 99 x 6 by compensating; the klad is required and klad_klaar checks that a split is visible). The topics give worked solutions (oplossing) as klad lines with known wrong paths. The kinds of this file (TAFELS, PLUSMIN, DUBBELHELFT) are also the sources of the speed-practice questions (kern/snelrekenen.py). Note: _plaats ignores its first parameter.",
  "module_docstring": "Hoofdrekenen: tafels, optellen en aftrekken, × en : met 10/100/1000, verdubbelen en halveren, slim × en : (splitsen).",
@@ -49,13 +49,24 @@
    "line": 12,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
    "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["inzicht"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/inzicht.py"],
+   "internal": true
   }
  ],
  "imported_by": [
   "leeravontuur/kern/catalogus.py",
   "leeravontuur/kern/snelrekenen.py",
   "leeravontuur/terminal/curriculum/wiskunde.py",
+  "tests/test_getallen_c1.py",
   "tests/test_hoofdrekenen.py",
+  "tests/test_inzicht.py",
+  "tests/test_oefenscherm.py",
   "tests/test_schermen.py",
   "tests/test_stabiliteit.py"
  ],
@@ -63,7 +74,34 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [615, 616, 617, 618, 619]}
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [729, 730, 731, 732, 733]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": []
+  },
+  {
+   "scope": "<class Tafels>",
+   "calls": [
+    {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_fouten", "lines": [40]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": []
+  },
+  {
+   "scope": "<class PlusMin>",
+   "calls": [
+    {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_fouten", "lines": [198]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": []
+  },
+  {
+   "scope": "<class Splitsen>",
+   "calls": [
+    {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_fouten", "lines": [534]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -73,56 +111,56 @@
  "constants": [
   {
    "name": "D",
-   "line": 14,
+   "line": 15,
    "value_type": "Name",
    "value_preview": "Decimal",
    "explanation": "Short alias for Decimal."
   },
   {
    "name": "SPIEKBRIEF",
-   "line": 581,
+   "line": 693,
    "value_type": "List",
-   "value_preview": "[('Slimme trucjes voor hoofdrekenen', 'accent'), ('', ''), ('COMPENSE…",
+   "value_preview": "[('Slimme trucjes voor hoofdrekenen', 'accent'), ('', ''), *I.SPIEKBR…",
    "explanation": "The shared cheat sheet."
   },
   {
    "name": "TAFELS",
-   "line": 615,
+   "line": 729,
    "value_type": "Call",
    "value_preview": "Tafels()",
    "explanation": "The one instance of the tables topic."
   },
   {
    "name": "PLUSMIN",
-   "line": 616,
+   "line": 730,
    "value_type": "Call",
    "value_preview": "PlusMin()",
    "explanation": "The one instance of the plus-minus topic."
   },
   {
    "name": "MAALDEEL10",
-   "line": 617,
+   "line": 731,
    "value_type": "Call",
    "value_preview": "MaalDeel10()",
    "explanation": "The one instance of the x and : by 10 topic."
   },
   {
    "name": "DUBBELHELFT",
-   "line": 618,
+   "line": 732,
    "value_type": "Call",
    "value_preview": "DubbelHelft()",
    "explanation": "The one instance of the double-and-half topic."
   },
   {
    "name": "SPLITSEN",
-   "line": 619,
+   "line": 733,
    "value_type": "Call",
    "value_preview": "Splitsen()",
    "explanation": "The one instance of the splitting topic."
   },
   {
    "name": "ALLE",
-   "line": 620,
+   "line": 734,
    "value_type": "List",
    "value_preview": "[TAFELS, PLUSMIN, MAALDEEL10, DUBBELHELFT, SPLITSEN]",
    "explanation": "List of the five topics."
@@ -139,29 +177,29 @@
   {
    "name": "Tafels",
    "qualname": "Tafels",
-   "lines": [27, 126],
+   "lines": [32, 185],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.hoofdrekenen.tafels: multiplication and division tables.",
    "attributes": [
-    {"name": "id", "line": 28, "scope": "class", "value_preview": "'wiskunde.hoofdrekenen.tafels'"},
-    {"name": "naam", "line": 29, "scope": "class", "value_preview": "'Maal- en deeltafels'"},
-    {"name": "spiek_kop", "line": 30, "scope": "class", "value_preview": "'TAFELS'"},
+    {"name": "id", "line": 33, "scope": "class", "value_preview": "'wiskunde.hoofdrekenen.tafels'"},
+    {"name": "naam", "line": 34, "scope": "class", "value_preview": "'Maal- en deeltafels'"},
+    {"name": "spiek_kop", "line": 35, "scope": "class", "value_preview": "'TAFELS'"},
     {
      "name": "omschrijving",
-     "line": 31,
+     "line": 36,
      "scope": "class",
-     "value_preview": "'de tafels van vermenigvuldiging en de deeltafels'"
+     "value_preview": "'de tafels, delen met rest, rekenvolgorde'"
     },
     {
      "name": "denkfouten",
-     "line": 32,
+     "line": 37,
      "scope": "class",
      "value_preview": "{'plus_ipv_maal': 'opgeteld in plaats van vermenigvuldigd',…"
     },
-    {"name": "vast", "line": 35, "scope": "class", "value_preview": "('tafel',)"},
-    {"name": "klad", "line": 36, "scope": "class", "value_preview": "'ja'"}
+    {"name": "vast", "line": 42, "scope": "class", "value_preview": "('tafel', 'soort')"},
+    {"name": "klad", "line": 43, "scope": "class", "value_preview": "'ja'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -169,7 +207,7 @@
      "name": "klad_voor",
      "qualname": "Tafels.klad_voor",
      "kind": "method",
-     "lines": [38, 40],
+     "lines": [45, 49],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -188,7 +226,7 @@
      "name": "oplossing",
      "qualname": "Tafels.oplossing",
      "kind": "method",
-     "lines": [42, 44],
+     "lines": [51, 55],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -198,7 +236,8 @@
      "docstring": "",
      "explanation": "The worked solution of an extended table: the table fact, then times 10.",
      "calls": [
-      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [44]}
+      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [55]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::oplossing_volgorde", "lines": [53]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -209,7 +248,7 @@
      "name": "maak_met",
      "qualname": "Tafels.maak_met",
      "kind": "method",
-     "lines": [46, 63],
+     "lines": [57, 90],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -221,13 +260,17 @@
      "docstring": "",
      "explanation": "Makes a table question: a table from the leerlijn, a factor, sometimes a multiple of ten, sometimes division, sometimes a negative number; the order of factors is random.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [60, 63]},
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_f", "lines": [60, 63]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [87, 90]},
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_f", "lines": [87, 90]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_namen", "lines": [68]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_rest", "lines": [66]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_verhaal", "lines": [72]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_volgorde", "lines": [70]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [60, 63], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [87, 90], "candidates": [], "candidates_count": 0}
      ],
-     "external_calls": [".choice", ".randint", ".random"],
+     "external_calls": [".choice", ".randint", ".random", "len"],
      "dynamic": [],
      "called_by": []
     },
@@ -235,7 +278,7 @@
      "name": "kies_onderwerp",
      "qualname": "Tafels.kies_onderwerp",
      "kind": "method",
-     "lines": [65, 68],
+     "lines": [92, 95],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
@@ -256,7 +299,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "Tafels.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [70, 72],
+     "lines": [97, 103],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -275,7 +318,7 @@
      "name": "uitleg",
      "qualname": "Tafels.uitleg",
      "kind": "method",
-     "lines": [74, 104],
+     "lines": [105, 144],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -285,7 +328,10 @@
      "docstring": "",
      "explanation": "A strategy per case: extended multiples, x 9 as x 10 minus one, x 5 as half of x 10, doubling for 2, 4, 8, the neighbour table, and the sign rule.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_f", "lines": [80, 81, 101]}
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_f", "lines": [120, 121, 141]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::uitleg_namen", "lines": [111]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::uitleg_rest", "lines": [109]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::uitleg_volgorde", "lines": [113]}
      ],
      "unresolved_calls": [],
      "external_calls": ["abs", "str"],
@@ -296,7 +342,7 @@
      "name": "tip",
      "qualname": "Tafels.tip",
      "kind": "method",
-     "lines": [106, 108],
+     "lines": [146, 158],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -315,7 +361,7 @@
      "name": "diagnose",
      "qualname": "Tafels.diagnose",
      "kind": "method",
-     "lines": [110, 123],
+     "lines": [160, 182],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -326,7 +372,11 @@
      "docstring": "",
      "explanation": "Recognises adding instead of multiplying, a neighbour in the table, and multiplying instead of dividing.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_f", "lines": [120]}
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_f", "lines": [179]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::diagnose_namen", "lines": [168]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::diagnose_rest", "lines": [166]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::diagnose_verhaal", "lines": [172]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::diagnose_volgorde", "lines": [170]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -337,7 +387,7 @@
      "name": "spiekbrief",
      "qualname": "Tafels.spiekbrief",
      "kind": "method",
-     "lines": [125, 126],
+     "lines": [184, 185],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -356,34 +406,34 @@
   {
    "name": "PlusMin",
    "qualname": "PlusMin",
-   "lines": [131, 252],
+   "lines": [190, 345],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.hoofdrekenen.plusmin: mental plus and minus with strategies.",
    "attributes": [
-    {"name": "id", "line": 132, "scope": "class", "value_preview": "'wiskunde.hoofdrekenen.plusmin'"},
-    {"name": "naam", "line": 133, "scope": "class", "value_preview": "'Optellen en aftrekken'"},
+    {"name": "id", "line": 191, "scope": "class", "value_preview": "'wiskunde.hoofdrekenen.plusmin'"},
+    {"name": "naam", "line": 192, "scope": "class", "value_preview": "'Optellen en aftrekken'"},
     {
      "name": "spiek_kop",
-     "line": 134,
+     "line": 193,
      "scope": "class",
      "value_preview": "'COMPENSEREN (een getal dat bijna rond is)'"
     },
     {
      "name": "omschrijving",
-     "line": 135,
+     "line": 194,
      "scope": "class",
      "value_preview": "'uit het hoofd optellen en aftrekken met strategieën'"
     },
     {
      "name": "denkfouten",
-     "line": 136,
+     "line": 195,
      "scope": "class",
      "value_preview": "{'compenseren_verkeerd': 'bij compenseren de verkeerde kant…"
     },
-    {"name": "vast", "line": 139, "scope": "class", "value_preview": "('op', 'strategie')"},
-    {"name": "klad", "line": 140, "scope": "class", "value_preview": "'ja'"}
+    {"name": "vast", "line": 199, "scope": "class", "value_preview": "('op', 'strategie')"},
+    {"name": "klad", "line": 200, "scope": "class", "value_preview": "'ja'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -391,7 +441,7 @@
      "name": "oplossing",
      "qualname": "PlusMin.oplossing",
      "kind": "method",
-     "lines": [142, 160],
+     "lines": [202, 222],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -401,13 +451,14 @@
      "docstring": "",
      "explanation": "The worked solution: for compensating, round and then correct (with the wrong-direction path); for splitting, one step per place part.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [151, 152, 153, 154, 158]},
-      {"target": "leeravontuur/kern/klad.py::fout_pad", "lines": [151]},
-      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [153, 160]},
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_splits", "lines": [156]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [213, 214, 215, 216, 220]},
+      {"target": "leeravontuur/kern/klad.py::fout_pad", "lines": [213]},
+      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [215, 222]},
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_splits", "lines": [218]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::oplossing_plusmin", "lines": [205]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [144, 146], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [206, 208], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -417,7 +468,7 @@
      "name": "maak_met",
      "qualname": "PlusMin.maak_met",
      "kind": "method",
-     "lines": [162, 191],
+     "lines": [224, 261],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -429,21 +480,52 @@
      "docstring": "",
      "explanation": "Makes a plus or minus question with the strategy compensate (a number just below a round one) or split, scaled for decimals, sometimes negative or ending below zero.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [190]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [190]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [260]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [260]},
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin._maak_handig", "lines": [236]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [187], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [257], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".randint", ".random", "len", "max", "str"],
      "dynamic": [],
      "called_by": []
     },
     {
+     "name": "_maak_handig",
+     "qualname": "PlusMin._maak_handig",
+     "kind": "method",
+     "lines": [263, 277],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "strategie", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "op", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A clever-calculation question by strategy (bridging, equal difference, …).",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_gelijk_verschil", "lines": [267]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_namen", "lines": [271]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_schakelen_plus", "lines": [265]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_verhaal", "lines": [273]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_welke_plusmin", "lines": [269]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin.maak_met", "lines": [236]}
+     ]
+    },
+    {
      "name": "kies_onderwerp",
      "qualname": "PlusMin.kies_onderwerp",
      "kind": "method",
-     "lines": [193, 197],
+     "lines": [279, 284],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
@@ -464,7 +546,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "PlusMin.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [199, 201],
+     "lines": [286, 288],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -483,7 +565,7 @@
      "name": "uitleg",
      "qualname": "PlusMin.uitleg",
      "kind": "method",
-     "lines": [203, 225],
+     "lines": [290, 314],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -493,11 +575,12 @@
      "docstring": "",
      "explanation": "Explains compensating (round then correct) or splitting (part by part), and the number line below zero.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [210, 211, 213, 214, 220, 221, 222]},
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_splits", "lines": [216]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [299, 300, 302, 303, 309, 310, 311]},
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_splits", "lines": [305]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::uitleg_plusmin", "lines": [293]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [205, 208], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [294, 297], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -507,7 +590,7 @@
      "name": "tip",
      "qualname": "PlusMin.tip",
      "kind": "method",
-     "lines": [227, 230],
+     "lines": [316, 321],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -516,7 +599,9 @@
      "decorators": [],
      "docstring": "",
      "explanation": "Make a round number first and correct afterwards, or split the second number into hundreds, tens and units.",
-     "calls": [],
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::tip_plusmin", "lines": [318]}
+     ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
@@ -526,7 +611,7 @@
      "name": "diagnose",
      "qualname": "PlusMin.diagnose",
      "kind": "method",
-     "lines": [232, 249],
+     "lines": [323, 342],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -537,11 +622,12 @@
      "docstring": "",
      "explanation": "Recognises compensating in the wrong direction, the wrong operation, and being exactly 10, 100 or 1000 off (forgot to carry).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [242]},
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_plaats", "lines": [248]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [335]},
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_plaats", "lines": [341]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::diagnose_plusmin", "lines": [328]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [236, 238], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [329, 331], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["abs"],
      "dynamic": [],
@@ -551,7 +637,7 @@
      "name": "spiekbrief",
      "qualname": "PlusMin.spiekbrief",
      "kind": "method",
-     "lines": [251, 252],
+     "lines": [344, 345],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -570,28 +656,28 @@
   {
    "name": "MaalDeel10",
    "qualname": "MaalDeel10",
-   "lines": [274, 349],
+   "lines": [367, 442],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.hoofdrekenen.maaldeel10: x and : by 10, 100, 1000.",
    "attributes": [
-    {"name": "id", "line": 275, "scope": "class", "value_preview": "'wiskunde.hoofdrekenen.maaldeel10'"},
-    {"name": "naam", "line": 276, "scope": "class", "value_preview": "'× en : met 10, 100, 1000'"},
-    {"name": "spiek_kop", "line": 277, "scope": "class", "value_preview": "'× EN : MET 10, 100, 1000'"},
+    {"name": "id", "line": 368, "scope": "class", "value_preview": "'wiskunde.hoofdrekenen.maaldeel10'"},
+    {"name": "naam", "line": 369, "scope": "class", "value_preview": "'× en : met 10, 100, 1000'"},
+    {"name": "spiek_kop", "line": 370, "scope": "class", "value_preview": "'× EN : MET 10, 100, 1000'"},
     {
      "name": "omschrijving",
-     "line": 278,
+     "line": 371,
      "scope": "class",
      "value_preview": "'vermenigvuldigen en delen met 10, 100, 1000 (de komma vers…"
     },
     {
      "name": "denkfouten",
-     "line": 279,
+     "line": 372,
      "scope": "class",
      "value_preview": "{'verkeerde_richting_10': 'de komma de verkeerde kant op ge…"
     },
-    {"name": "vast", "line": 281, "scope": "class", "value_preview": "('op', 'm')"}
+    {"name": "vast", "line": 374, "scope": "class", "value_preview": "('op', 'm')"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -599,7 +685,7 @@
      "name": "maak_met",
      "qualname": "MaalDeel10.maak_met",
      "kind": "method",
-     "lines": [283, 301],
+     "lines": [376, 394],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -611,12 +697,12 @@
      "docstring": "",
      "explanation": "Makes a multiplication or division by 10, 100, 1000 (or 0,1 ...) with a number whose result fits the leerlijn's decimals (up to 200 tries, then a fixed question).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::decimalen", "lines": [293]},
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [297, 298]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [298, 300]}
+      {"target": "leeravontuur/kern/getal.py::decimalen", "lines": [386]},
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [390, 391]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [391, 393]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [284, 286, 289, 300], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [377, 379, 382, 393], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".normalize", ".randint", ".scaleb", ".to_integral_value", "max", "range", "str"],
      "dynamic": [],
@@ -626,7 +712,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "MaalDeel10.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [303, 310],
+     "lines": [396, 403],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -645,7 +731,7 @@
      "name": "_stappen",
      "qualname": "MaalDeel10._stappen",
      "kind": "method",
-     "lines": [312, 316],
+     "lines": [405, 409],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "m", "kind": "positional", "default": null, "annotation": null}
@@ -656,19 +742,19 @@
      "explanation": "How many places the comma moves and whether the factor is large (power of ten above 1).",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "D", "lines": [313], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [406], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".as_tuple", ".normalize", "int", "len", "str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::MaalDeel10.uitleg", "lines": [321]}
+      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::MaalDeel10.uitleg", "lines": [414]}
      ]
     },
     {
      "name": "uitleg",
      "qualname": "MaalDeel10.uitleg",
      "kind": "method",
-     "lines": [318, 330],
+     "lines": [411, 423],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -678,11 +764,11 @@
      "docstring": "",
      "explanation": "The comma moves n places right or left, with a note that dividing by a small factor equals multiplying by a large one.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [326, 327, 329]},
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::MaalDeel10._stappen", "lines": [321]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [419, 420, 422]},
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::MaalDeel10._stappen", "lines": [414]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [320, 329], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [413, 422], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -692,7 +778,7 @@
      "name": "tip",
      "qualname": "MaalDeel10.tip",
      "kind": "method",
-     "lines": [332, 333],
+     "lines": [425, 426],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -711,7 +797,7 @@
      "name": "diagnose",
      "qualname": "MaalDeel10.diagnose",
      "kind": "method",
-     "lines": [335, 346],
+     "lines": [428, 439],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -723,7 +809,7 @@
      "explanation": "Recognises moving the comma in the wrong direction and being a few places off.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "D", "lines": [339], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [432], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".scaleb", "range"],
      "dynamic": [],
@@ -733,7 +819,7 @@
      "name": "spiekbrief",
      "qualname": "MaalDeel10.spiekbrief",
      "kind": "method",
-     "lines": [348, 349],
+     "lines": [441, 442],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -752,29 +838,29 @@
   {
    "name": "DubbelHelft",
    "qualname": "DubbelHelft",
-   "lines": [354, 426],
+   "lines": [447, 519],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.hoofdrekenen.dubbelhelft: doubling and halving.",
    "attributes": [
-    {"name": "id", "line": 355, "scope": "class", "value_preview": "'wiskunde.hoofdrekenen.dubbelhelft'"},
-    {"name": "naam", "line": 356, "scope": "class", "value_preview": "'Verdubbelen en halveren'"},
-    {"name": "spiek_kop", "line": 357, "scope": "class", "value_preview": "'VERDUBBELEN EN HALVEREN'"},
+    {"name": "id", "line": 448, "scope": "class", "value_preview": "'wiskunde.hoofdrekenen.dubbelhelft'"},
+    {"name": "naam", "line": 449, "scope": "class", "value_preview": "'Verdubbelen en halveren'"},
+    {"name": "spiek_kop", "line": 450, "scope": "class", "value_preview": "'VERDUBBELEN EN HALVEREN'"},
     {
      "name": "omschrijving",
-     "line": 358,
+     "line": 451,
      "scope": "class",
      "value_preview": "'het dubbel en de helft uit het hoofd'"
     },
     {
      "name": "denkfouten",
-     "line": 359,
+     "line": 452,
      "scope": "class",
      "value_preview": "{'helft_dubbel': 'het dubbel en de helft verwisseld', 'dubb…"
     },
-    {"name": "vast", "line": 360, "scope": "class", "value_preview": "('soort',)"},
-    {"name": "klad", "line": 361, "scope": "class", "value_preview": "'ja'"}
+    {"name": "vast", "line": 453, "scope": "class", "value_preview": "('soort',)"},
+    {"name": "klad", "line": 454, "scope": "class", "value_preview": "'ja'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -782,7 +868,7 @@
      "name": "oplossing",
      "qualname": "DubbelHelft.oplossing",
      "kind": "method",
-     "lines": [363, 379],
+     "lines": [456, 472],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -792,12 +878,12 @@
      "docstring": "",
      "explanation": "The worked solution: double each place part and add, or halve a tens part and a rest.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [368, 369, 370, 376, 378, 379]},
-      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [368, 369, 376, 378]},
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_splits", "lines": [366]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [461, 462, 463, 469, 471, 472]},
+      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [461, 462, 469, 471]},
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_splits", "lines": [459]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [364, 377], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [457, 470], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["int", "len"],
      "dynamic": [],
@@ -807,7 +893,7 @@
      "name": "maak_met",
      "qualname": "DubbelHelft.maak_met",
      "kind": "method",
-     "lines": [381, 391],
+     "lines": [474, 484],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -819,11 +905,11 @@
      "docstring": "",
      "explanation": "Makes 'the double of ...' or 'half of ...' (halves are made even when there are no decimals).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [390, 391]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [391]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [483, 484]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [484]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [385], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [478], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".normalize", ".randint", ".random", "max", "str"],
      "dynamic": [],
@@ -833,7 +919,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "DubbelHelft.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [393, 395],
+     "lines": [486, 488],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -852,7 +938,7 @@
      "name": "uitleg",
      "qualname": "DubbelHelft.uitleg",
      "kind": "method",
-     "lines": [397, 410],
+     "lines": [490, 503],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -862,11 +948,11 @@
      "docstring": "",
      "explanation": "Split and double each part, or split into easily halved parts.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [401, 402, 408, 409, 410]},
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_splits", "lines": [400]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [494, 495, 501, 502, 503]},
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_splits", "lines": [493]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [398, 408, 409], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [491, 501, 502], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["int"],
      "dynamic": [],
@@ -876,7 +962,7 @@
      "name": "tip",
      "qualname": "DubbelHelft.tip",
      "kind": "method",
-     "lines": [412, 413],
+     "lines": [505, 506],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -895,7 +981,7 @@
      "name": "diagnose",
      "qualname": "DubbelHelft.diagnose",
      "kind": "method",
-     "lines": [415, 423],
+     "lines": [508, 516],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -907,7 +993,7 @@
      "explanation": "Recognises swapping double and half, and being exactly 10 or 100 off.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "D", "lines": [418], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [511], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["abs"],
      "dynamic": [],
@@ -917,7 +1003,7 @@
      "name": "spiekbrief",
      "qualname": "DubbelHelft.spiekbrief",
      "kind": "method",
-     "lines": [425, 426],
+     "lines": [518, 519],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -936,29 +1022,29 @@
   {
    "name": "Splitsen",
    "qualname": "Splitsen",
-   "lines": [431, 578],
+   "lines": [524, 690],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "91 : 7 = 70 : 7 + 21 : 7 = 10 + 3 = 13. Het klad is verplicht: het gaat om de aanpak, niet alleen de uitkomst.",
    "explanation": "Topic wiskunde.hoofdrekenen.splitsen: clever x and : by splitting or compensating (klad required).",
    "attributes": [
-    {"name": "id", "line": 433, "scope": "class", "value_preview": "'wiskunde.hoofdrekenen.splitsen'"},
-    {"name": "naam", "line": 434, "scope": "class", "value_preview": "'Slim × en : (splitsen)'"},
-    {"name": "spiek_kop", "line": 435, "scope": "class", "value_preview": "'SPLITSEN'"},
+    {"name": "id", "line": 526, "scope": "class", "value_preview": "'wiskunde.hoofdrekenen.splitsen'"},
+    {"name": "naam", "line": 527, "scope": "class", "value_preview": "'Slim × en : (splitsen)'"},
+    {"name": "spiek_kop", "line": 528, "scope": "class", "value_preview": "'SPLITSEN'"},
     {
      "name": "omschrijving",
-     "line": 436,
+     "line": 529,
      "scope": "class",
      "value_preview": "'× en : met splitsen in handige stukken, en compenseren (99…"
     },
     {
      "name": "denkfouten",
-     "line": 437,
+     "line": 530,
      "scope": "class",
      "value_preview": "{'split_deel_vergeten': 'bij splitsen een stuk vergeten', '…"
     },
-    {"name": "klad", "line": 441, "scope": "class", "value_preview": "'verplicht'"},
-    {"name": "vast", "line": 442, "scope": "class", "value_preview": "('soort',)"}
+    {"name": "klad", "line": 535, "scope": "class", "value_preview": "'verplicht'"},
+    {"name": "vast", "line": 536, "scope": "class", "value_preview": "('soort',)"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -966,7 +1052,7 @@
      "name": "maak_met",
      "qualname": "Splitsen.maak_met",
      "kind": "method",
-     "lines": [444, 471],
+     "lines": [538, 575],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -978,14 +1064,17 @@
      "docstring": "",
      "explanation": "Makes one of three kinds: divide by splitting (a table with a zero plus the rest), multiply by compensating (99 x 6), multiply by splitting (also with a decimal comma).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [470]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [470]},
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_splits", "lines": [468]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [574]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [574]},
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_splits", "lines": [572]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_maal_handig", "lines": [541]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_schakelen_maal", "lines": [543]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_welke_maal", "lines": [545]}
      ],
      "unresolved_calls": [
       {
        "expr": "D",
-       "lines": [453, 454, 457, 458, 459, 462, 464, 466],
+       "lines": [554, 555, 558, 559, 560, 563, 565, 566, 568, 570],
        "candidates": [],
        "candidates_count": 0
       }
@@ -998,7 +1087,7 @@
      "name": "kies_onderwerp",
      "qualname": "Splitsen.kies_onderwerp",
      "kind": "method",
-     "lines": [473, 475],
+     "lines": [577, 579],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
@@ -1019,7 +1108,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "Splitsen.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [477, 479],
+     "lines": [581, 583],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -1038,7 +1127,7 @@
      "name": "_getallen",
      "qualname": "Splitsen._getallen",
      "kind": "staticmethod",
-     "lines": [482, 484],
+     "lines": [586, 588],
      "params": [
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1048,22 +1137,22 @@
      "explanation": "Unpacks the kind, number, factor and split parts from the question data.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "D", "lines": [484], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [588], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.diagnose", "lines": [554]},
-      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.klad_klaar", "lines": [530]},
-      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.oplossing", "lines": [487]},
-      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.tip", "lines": [513]}
+      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.diagnose", "lines": [666]},
+      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.klad_klaar", "lines": [640]},
+      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.oplossing", "lines": [593]},
+      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.tip", "lines": [621]}
      ]
     },
     {
      "name": "oplossing",
      "qualname": "Splitsen.oplossing",
      "kind": "method",
-     "lines": [486, 510],
+     "lines": [590, 616],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1075,26 +1164,27 @@
      "calls": [
       {
        "target": "leeravontuur/kern/getal.py::fmt",
-       "lines": [490, 491, 492, 493, 494, 495, 498, 499, 500, 502, 505, 506, 507, 508, 509]
+       "lines": [596, 597, 598, 599, 600, 601, 604, 605, 606, 608, 611, 612, 613, 614, 615]
       },
-      {"target": "leeravontuur/kern/klad.py::fout_pad", "lines": [494, 501, 508]},
-      {"target": "leeravontuur/kern/klad.py::stap", "lines": [510]},
-      {"target": "leeravontuur/kern/modellen.py::Oplossing", "lines": [510]},
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen._getallen", "lines": [487]},
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.tip", "lines": [510]}
+      {"target": "leeravontuur/kern/klad.py::fout_pad", "lines": [600, 607, 614]},
+      {"target": "leeravontuur/kern/klad.py::stap", "lines": [616]},
+      {"target": "leeravontuur/kern/modellen.py::Oplossing", "lines": [616]},
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen._getallen", "lines": [593]},
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.tip", "lines": [616]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::oplossing_splits", "lines": [592]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "sum"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.uitleg", "lines": [524]}
+      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.uitleg", "lines": [634]}
      ]
     },
     {
      "name": "tip",
      "qualname": "Splitsen.tip",
      "kind": "method",
-     "lines": [512, 521],
+     "lines": [618, 629],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1104,21 +1194,22 @@
      "docstring": "",
      "explanation": "A hint per kind about how to split or compensate.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [515, 517, 519, 520, 521]},
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen._getallen", "lines": [513]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [623, 625, 627, 628, 629]},
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen._getallen", "lines": [621]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::tip_splits", "lines": [620]}
      ],
      "unresolved_calls": [],
      "external_calls": [".to_integral_value"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.oplossing", "lines": [510]}
+      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.oplossing", "lines": [616]}
      ]
     },
     {
      "name": "uitleg",
      "qualname": "Splitsen.uitleg",
      "kind": "method",
-     "lines": [523, 525],
+     "lines": [631, 635],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1128,7 +1219,8 @@
      "docstring": "",
      "explanation": "The worked line and its reason.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.oplossing", "lines": [524]}
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.oplossing", "lines": [634]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::uitleg_splits", "lines": [633]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1139,7 +1231,7 @@
      "name": "klad_klaar",
      "qualname": "Splitsen.klad_klaar",
      "kind": "method",
-     "lines": [527, 549],
+     "lines": [637, 659],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -1150,8 +1242,8 @@
      "docstring": "Is er een splitsing (of compensatie) te zien? Elke splitsing telt (49 + 42 net zo goed als 70 + 21); een rekenfout erin mag: dan kijkt het nakijken (met een tweede kans) het antwoord gewoon na.",
      "explanation": "Checks the klad shows a split or compensation: a line with two operations of the kind involving the factor, or at least two piece lines (one for compensating); a calculation mistake inside is allowed.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [548, 549]},
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen._getallen", "lines": [530]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [658, 659]},
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen._getallen", "lines": [640]}
      ],
      "unresolved_calls": [],
      "external_calls": ["fractions.Fraction"],
@@ -1162,7 +1254,7 @@
      "name": "diagnose",
      "qualname": "Splitsen.diagnose",
      "kind": "method",
-     "lines": [551, 575],
+     "lines": [661, 687],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -1173,8 +1265,9 @@
      "docstring": "",
      "explanation": "Recognises a forgotten piece, a piece not divided or multiplied, and compensating in the wrong direction or with too little.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [558, 559, 561, 565, 567, 568, 574]},
-      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen._getallen", "lines": [554]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [670, 671, 673, 677, 679, 680, 686]},
+      {"target": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen._getallen", "lines": [666]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::diagnose_splits", "lines": [665]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "sum"],
@@ -1185,7 +1278,7 @@
      "name": "spiekbrief",
      "qualname": "Splitsen.spiekbrief",
      "kind": "method",
-     "lines": [577, 578],
+     "lines": [689, 690],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1207,7 +1300,7 @@
    "name": "_f",
    "qualname": "_f",
    "kind": "function",
-   "lines": [17, 18],
+   "lines": [18, 19],
    "params": [
     {"name": "x", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1216,24 +1309,46 @@
    "docstring": "",
    "explanation": "A number as Flemish text (via fmt).",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [18]}
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [19]}
    ],
    "unresolved_calls": [
-    {"expr": "D", "lines": [18], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [19], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Tafels.diagnose", "lines": [120]},
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Tafels.maak_met", "lines": [60, 63]},
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Tafels.uitleg", "lines": [80, 81, 101]}
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Tafels.diagnose", "lines": [179]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Tafels.maak_met", "lines": [87, 90]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Tafels.uitleg", "lines": [120, 121, 141]}
+   ]
+  },
+  {
+   "name": "_fouten",
+   "qualname": "_fouten",
+   "kind": "function",
+   "lines": [22, 23],
+   "params": [
+    {"name": "codes", "kind": "vararg", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The misconceptions of these codes.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::<class PlusMin>", "lines": [198]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::<class Splitsen>", "lines": [534]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::<class Tafels>", "lines": [40]}
    ]
   },
   {
    "name": "_plaats",
    "qualname": "_plaats",
    "kind": "function",
-   "lines": [21, 22],
+   "lines": [26, 27],
    "params": [
     {"name": "n", "kind": "positional", "default": null, "annotation": null},
     {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -1247,14 +1362,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin.diagnose", "lines": [248]}
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin.diagnose", "lines": [341]}
    ]
   },
   {
    "name": "_splits",
    "qualname": "_splits",
    "kind": "function",
-   "lines": [255, 269],
+   "lines": [348, 362],
    "params": [
     {"name": "b", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1264,16 +1379,16 @@
    "explanation": "Splits a number into its non-zero place parts: 345 into [300, 40, 5], 4,75 into [4, 0,7, 0,05]; keeps the sign; [0] for zero.",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "D", "lines": [257, 265, 268, 269], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [350, 358, 361, 362], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [".normalize", "abs", "enumerate", "format", "len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::DubbelHelft.oplossing", "lines": [366]},
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::DubbelHelft.uitleg", "lines": [400]},
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin.oplossing", "lines": [156]},
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin.uitleg", "lines": [216]},
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.maak_met", "lines": [468]}
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::DubbelHelft.oplossing", "lines": [459]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::DubbelHelft.uitleg", "lines": [493]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin.oplossing", "lines": [218]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin.uitleg", "lines": [305]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.maak_met", "lines": [572]}
    ]
   }
  ]

@@ -3,8 +3,8 @@
  "path": "tests/test_nieuwe_schermen.py",
  "kind": "test",
  "layer": "tests",
- "lines": 185,
- "source_sha256": "4194e300154039838ac467d3944b2e5189c00fb67c6edc875c6ae3773c49084b",
+ "lines": 192,
+ "source_sha256": "9509788e386685b985d05ea3d79be222a0c30c2c908caee5abe2154a5f5b003c",
  "purpose": "Tests that every child gets the panel screens: the per-child switch of 0.37 is gone since 0.39.0, and review and Gemengd use the same Oefenaar.",
  "details": "The stored setting Instellingen.nieuwe_schermen stays in old JSON and is ignored. Also compares the Gemengd review at 80×24 with what the old screen showed.",
  "module_docstring": "De nieuwe schermen voor iedereen. 0.37.0 had een schakelaar per kind (Instellingen.nieuwe_schermen, Ouders › Weergave); sinds 0.39.0 is die weg (werk/afgewerkt/oude-schermen-weg.md, fase B): altijd de nieuwe schermen. Het veld blijft in de…",
@@ -13,7 +13,7 @@
   {"module": "json", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
   {
    "module": "tests.test_oefenscherm",
-   "names": ["zoals_vroeger"],
+   "names": ["zoals_vroeger", "zonder_nieuwe_soorten"],
    "alias": null,
    "line": 10,
    "resolves_to": ["tests/test_oefenscherm.py"],
@@ -45,7 +45,7 @@
   },
   {
    "module": "test_oefenscherm",
-   "names": ["zoals_vroeger"],
+   "names": ["zoals_vroeger", "zonder_nieuwe_soorten"],
    "alias": null,
    "line": 15,
    "resolves_to": [],
@@ -111,12 +111,12 @@
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/reeks.py"],
    "internal": true
   },
-  {"module": "unittest", "names": ["mock"], "alias": null, "line": 144, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 149, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern",
    "names": ["reeks"],
    "alias": null,
-   "line": 145,
+   "line": 150,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/reeks.py"],
    "internal": true
   },
@@ -137,10 +137,18 @@
    "internal": true
   },
   {
+   "module": "tests.test_oefenscherm",
+   "names": ["zonder_nieuwe_soorten"],
+   "alias": null,
+   "line": 130,
+   "resolves_to": ["tests/test_oefenscherm.py"],
+   "internal": true
+  },
+  {
    "module": "tests",
    "names": ["test_gemengd"],
    "alias": null,
-   "line": 147,
+   "line": 152,
    "resolves_to": ["tests/__init__.py", "tests/test_gemengd.py"],
    "internal": true
   },
@@ -153,7 +161,15 @@
    "internal": false
   },
   {"module": "test_gemengd", "names": [], "alias": "TG", "line": 115, "resolves_to": [], "internal": false},
-  {"module": "test_gemengd", "names": [], "alias": "TG", "line": 149, "resolves_to": [], "internal": false}
+  {
+   "module": "test_oefenscherm",
+   "names": ["zonder_nieuwe_soorten"],
+   "alias": null,
+   "line": 132,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "test_gemengd", "names": [], "alias": "TG", "line": 154, "resolves_to": [], "internal": false}
  ],
  "imported_by": [],
  "module_calls": [],
@@ -199,9 +215,10 @@
        "lines": [29],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": ["test_schermen.naar", "test_taal_scherm.vaste_zin"],
@@ -241,10 +258,11 @@
        "expr": "app.opslag.antwoorden",
        "lines": [36],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertTrue", ".ergens", ".met_wachtwoord", "len"],
@@ -342,9 +360,10 @@
        "lines": [59],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertIn", ".assertNotIn", ".met_wachtwoord", "next"],
@@ -356,7 +375,7 @@
   {
    "name": "TestHerhalenEnGemengd",
    "qualname": "TestHerhalenEnGemengd",
-   "lines": [65, 134],
+   "lines": [65, 139],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "0.37.1: Herhalen en Gemengd oefenen gebruiken ook de nieuwe schermen (één Oefenaar), met dezelfde bewaarde antwoorden als vroeger op de oude schermen (tests/vast/bewaard_vroeger.json).",
@@ -390,10 +409,11 @@
        "expr": "o.antwoorden",
        "lines": [73],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "o.herhaalbak",
@@ -451,9 +471,10 @@
        "lines": [97],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [
@@ -514,9 +535,10 @@
        "lines": [123],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [
@@ -530,14 +552,14 @@
      ],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_nieuwe_schermen.py::TestHerhalenEnGemengd.test_gemengd_oefenen", "lines": [129]}
+      {"caller": "tests/test_nieuwe_schermen.py::TestHerhalenEnGemengd.test_gemengd_oefenen", "lines": [134]}
      ]
     },
     {
      "name": "test_gemengd_oefenen",
      "qualname": "TestHerhalenEnGemengd.test_gemengd_oefenen",
      "kind": "method",
-     "lines": [128, 134],
+     "lines": [128, 139],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -546,10 +568,17 @@
      "docstring": "",
      "explanation": "Gemengd on the panel screens stores as before.",
      "calls": [
-      {"target": "tests/test_nieuwe_schermen.py::TestHerhalenEnGemengd.gemengd", "lines": [129]}
+      {"target": "tests/test_nieuwe_schermen.py::TestHerhalenEnGemengd.gemengd", "lines": [134]}
      ],
      "unresolved_calls": [],
-     "external_calls": [".assertGreaterEqual", ".assertTrue", ".ergens", "len", "test_oefenscherm.zoals_vroeger"],
+     "external_calls": [
+      ".assertGreaterEqual",
+      ".assertTrue",
+      ".ergens",
+      "len",
+      "test_oefenscherm.zoals_vroeger",
+      "test_oefenscherm.zonder_nieuwe_soorten"
+     ],
      "dynamic": [],
      "called_by": []
     }
@@ -558,7 +587,7 @@
   {
    "name": "TestGemengdNazicht",
    "qualname": "TestGemengdNazicht",
-   "lines": [137, 185],
+   "lines": [142, 192],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "0.37.2: het nazicht van Gemengd oefenen op de nieuwe schermen (80×24), vergeleken met wat het oude scherm toonde: de punten blijven in de regel Reeks, het onderwerp valt nooit weg uit de rand van Vraag, en na het nakijken staan het oordeel…",
@@ -570,7 +599,7 @@
      "name": "gemengd",
      "qualname": "TestGemengdNazicht.gemengd",
      "kind": "method",
-     "lines": [142, 159],
+     "lines": [147, 164],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "vids", "kind": "positional", "default": null, "annotation": null},
@@ -585,14 +614,15 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [156],
+       "lines": [161],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
-      {"expr": "toetsen", "lines": [156], "candidates": [], "candidates_count": 0}
+      {"expr": "toetsen", "lines": [161], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [
       ".assertFalse",
@@ -607,23 +637,23 @@
      "called_by": [
       {
        "caller": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.test_de_punten_blijven_in_de_regel_reeks",
-       "lines": [162]
-      },
-      {
-       "caller": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.test_het_onderwerp_valt_nooit_weg",
        "lines": [167]
       },
       {
+       "caller": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.test_het_onderwerp_valt_nooit_weg",
+       "lines": [172]
+      },
+      {
        "caller": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.test_klok_de_uitleg_naast_de_klok",
-       "lines": [177]
+       "lines": [184]
       },
       {
        "caller": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.test_schatkaart_het_oordeel_en_de_uitleg",
-       "lines": [171]
+       "lines": [177]
       },
       {
        "caller": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.test_schatten_de_hele_uitleg",
-       "lines": [183]
+       "lines": [190]
       }
      ]
     },
@@ -631,7 +661,7 @@
      "name": "test_de_punten_blijven_in_de_regel_reeks",
      "qualname": "TestGemengdNazicht.test_de_punten_blijven_in_de_regel_reeks",
      "kind": "method",
-     "lines": [161, 164],
+     "lines": [166, 169],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -640,7 +670,7 @@
      "docstring": "",
      "explanation": "The points stay in the progress row.",
      "calls": [
-      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [162]}
+      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [167]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", "any", "range"],
@@ -651,7 +681,7 @@
      "name": "test_het_onderwerp_valt_nooit_weg",
      "qualname": "TestGemengdNazicht.test_het_onderwerp_valt_nooit_weg",
      "kind": "method",
-     "lines": [166, 168],
+     "lines": [171, 173],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -660,7 +690,7 @@
      "docstring": "",
      "explanation": "The topic name never falls off.",
      "calls": [
-      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [167]}
+      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [172]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens"],
@@ -671,7 +701,7 @@
      "name": "test_schatkaart_het_oordeel_en_de_uitleg",
      "qualname": "TestGemengdNazicht.test_schatkaart_het_oordeel_en_de_uitleg",
      "kind": "method",
-     "lines": [170, 174],
+     "lines": [175, 180],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -680,10 +710,10 @@
      "docstring": "",
      "explanation": "Treasure map: verdict and explanation shown.",
      "calls": [
-      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [171]}
+      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [177]}
      ],
      "unresolved_calls": [],
-     "external_calls": [".assertFalse", ".assertTrue", ".ergens"],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens", "test_oefenscherm.zonder_nieuwe_soorten"],
      "dynamic": [],
      "called_by": []
     },
@@ -691,7 +721,7 @@
      "name": "test_klok_de_uitleg_naast_de_klok",
      "qualname": "TestGemengdNazicht.test_klok_de_uitleg_naast_de_klok",
      "kind": "method",
-     "lines": [176, 180],
+     "lines": [182, 187],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -700,10 +730,10 @@
      "docstring": "",
      "explanation": "Clock: the explanation next to the clock.",
      "calls": [
-      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [177]}
+      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [184]}
      ],
      "unresolved_calls": [],
-     "external_calls": [".assertFalse", ".assertTrue", ".ergens"],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens", "test_oefenscherm.zonder_nieuwe_soorten"],
      "dynamic": [],
      "called_by": []
     },
@@ -711,7 +741,7 @@
      "name": "test_schatten_de_hele_uitleg",
      "qualname": "TestGemengdNazicht.test_schatten_de_hele_uitleg",
      "kind": "method",
-     "lines": [182, 185],
+     "lines": [189, 192],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -720,7 +750,7 @@
      "docstring": "",
      "explanation": "Schatten: the whole explanation shown.",
      "calls": [
-      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [183]}
+      {"target": "tests/test_nieuwe_schermen.py::TestGemengdNazicht.gemengd", "lines": [190]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertTrue", ".ergens"],

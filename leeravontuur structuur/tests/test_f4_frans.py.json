@@ -1,0 +1,955 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_f4_frans.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 284,
+ "source_sha256": "bb941df488e901ded7e15af76c8063c063921ae0efa1d4dcb0c4869933cb3957",
+ "purpose": "Tests Frans F4 (0.69): the near future and the passé composé: list, checking, misconceptions, Welke tijd? (the traps), Omzetten and the screens.",
+ "details": "Kern tests of participles, auxiliaries, tenses and agreement, of checking (steps with the subject, 1990 spelling, irregular participles, traps) and nepscherm tests of the step helper, Omzetten and Welke tijd?.",
+ "module_docstring": "F4 · 0.69: Frans › Werkwoorden (de nabije toekomst en de passé composé): de lijst (tijden, deelwoord, hulp), nakijken en de denkfouten, Welke tijd? (de valkuilen), Omzetten, de schermen (stap voor stap, j' aan het gat).",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["leerlijnen"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerlijnen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["tijden"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/tijden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["werkwoorden"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/werkwoorden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": [],
+   "internal": false
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [
+  {"name": "TAB", "line": 19, "value_type": "Constant", "value_preview": "9", "explanation": "The Tab key."}
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestLijst",
+   "qualname": "TestLijst",
+   "lines": [30, 97],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The list.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_deelwoord_en_hulp",
+     "qualname": "TestLijst.test_deelwoord_en_hulp",
+     "kind": "method",
+     "lines": [31, 36],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Participle and auxiliary of each verb.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::deelwoord", "lines": [36]},
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::lijst", "lines": [32]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_tijden",
+     "qualname": "TestLijst.test_tijden",
+     "kind": "method",
+     "lines": [38, 43],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The tenses of each free sentence.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::tijden", "lines": [40, 41, 43]},
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::lijst", "lines": [39, 42]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertTrue", "all", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_akkoord",
+     "qualname": "TestLijst.test_akkoord",
+     "kind": "method",
+     "lines": [45, 52],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Agreement with être.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::akkoord", "lines": [46, 47, 48, 49, 50, 51, 52]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "len", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_vraag_op_elk_niveau",
+     "qualname": "TestLijst.test_elke_vraag_op_elk_niveau",
+     "kind": "method",
+     "lines": [54, 73],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every question on every level works.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [69]},
+      {"target": "tests/test_f4_frans.py::niveaus", "lines": [56]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.diagnose", "lines": [67], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "o.maak",
+       "lines": [58],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "o.nakijken", "lines": [61, 66], "candidates": [], "candidates_count": 22}
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertFalse",
+      ".assertLessEqual",
+      ".assertNotIn",
+      ".assertTrue",
+      ".subTest",
+      "len",
+      "random.Random",
+      "range",
+      "set"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_welke_tijd_zonder_tijdwoord",
+     "qualname": "TestLijst.test_welke_tijd_zonder_tijdwoord",
+     "kind": "method",
+     "lines": [75, 83],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "'Welke tijd?' shows no time word.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "T.WELKE_TIJD.maak",
+       "lines": [77, 82],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertNotEqual", ".assertNotIn", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_spiekbrief_en_teksten",
+     "qualname": "TestLijst.test_spiekbrief_en_teksten",
+     "kind": "method",
+     "lines": [85, 90],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Cheat sheet and texts.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::_brief", "lines": [86]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertLessEqual", "len", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_leerlijnen_en_menu",
+     "qualname": "TestLijst.test_leerlijnen_en_menu",
+     "kind": "method",
+     "lines": [92, 97],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Learning lines and menu.",
+     "calls": [
+      {"target": "leeravontuur/kern/leerlijnen.py::laad", "lines": [94]},
+      {"target": "leeravontuur/kern/leerlijnen.py::valideer", "lines": [94]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertLessEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestNakijken",
+   "qualname": "TestNakijken",
+   "lines": [100, 229],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Checking.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "d",
+     "qualname": "TestNakijken.d",
+     "kind": "method",
+     "lines": [101, 103],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "z", "kind": "positional", "default": null, "annotation": null},
+      {"name": "g", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The diagnosis of a typed answer.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [102]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_f4_frans.py::TestNakijken.test_futur", "lines": [110, 111, 112, 113, 114, 115]},
+      {
+       "caller": "tests/test_f4_frans.py::TestNakijken.test_pc_avoir",
+       "lines": [123, 124, 125, 126, 127, 128, 129, 130]
+      },
+      {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_etre_akkoord", "lines": [171, 172]},
+      {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_onregelmatig", "lines": [190, 191]}
+     ]
+    },
+    {
+     "name": "test_futur",
+     "qualname": "TestNakijken.test_futur",
+     "kind": "method",
+     "lines": [105, 115],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Near-future errors.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [108, 109]},
+      {"target": "tests/test_f4_frans.py::TestNakijken.d", "lines": [110, 111, 112, 113, 114, 115]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [106]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_pc_avoir",
+     "qualname": "TestNakijken.test_pc_avoir",
+     "kind": "method",
+     "lines": [117, 136],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Passé composé with avoir.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [135]},
+      {"target": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [121, 122, 134]},
+      {"target": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [131, 136]},
+      {"target": "tests/test_f4_frans.py::TestNakijken.d", "lines": [123, 124, 125, 126, 127, 128, 129, 130]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [118, 132]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertIn", ".assertNotIn", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_stap_met_onderwerp",
+     "qualname": "TestNakijken.test_stap_met_onderwerp",
+     "kind": "method",
+     "lines": [138, 147],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "code-review: het onderwerp mee typen in de stap van het eerste woord is ook juist (zoals in de laatste stap).",
+     "explanation": "The subject typed with the first word in a step is also right.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::diagnose_stap", "lines": [144]},
+      {"target": "leeravontuur/kern/frans/tijden.py::nakijken_stap", "lines": [143, 147]},
+      {"target": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [141, 146]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [140, 145]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_keuze_na_aller_niet_altijd_de_eerste",
+     "qualname": "TestNakijken.test_keuze_na_aller_niet_altijd_de_eerste",
+     "kind": "method",
+     "lines": [149, 159],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "code-review: bij 'Wat komt er na aller?' staat de infinitief niet altijd op 1 (maar vast per zin).",
+     "explanation": "After aller the infinitive isn't always option 1 (but fixed per sentence).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [155, 157]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [154]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "enumerate", "next", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_welke_tijd_herhaalt_de_tijd",
+     "qualname": "TestNakijken.test_welke_tijd_herhaalt_de_tijd",
+     "kind": "method",
+     "lines": [161, 165],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "code-review: de sleutel van Welke tijd? geeft de tijd terug (herhalen en de gewichten).",
+     "explanation": "The key of 'Welke tijd?' gives back the tense.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "T.WELKE_TIJD.maak",
+       "lines": [164],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "T.WELKE_TIJD.onderwerp_van_sleutel", "lines": [165], "candidates": [], "candidates_count": 44}
+     ],
+     "external_calls": [".assertEqual", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_pc_etre_akkoord",
+     "qualname": "TestNakijken.test_pc_etre_akkoord",
+     "kind": "method",
+     "lines": [167, 178],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Agreement with être.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [170, 174, 178]},
+      {"target": "leeravontuur/kern/frans/tijden.py::uitleg", "lines": [175]},
+      {"target": "tests/test_f4_frans.py::TestNakijken.d", "lines": [171, 172]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [168, 173, 176]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", "any"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_stap_deelwoord_accent",
+     "qualname": "TestNakijken.test_stap_deelwoord_accent",
+     "kind": "method",
+     "lines": [180, 185],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "tmux: cherche bij de stap van het deelwoord is een vergeten accent (\"Bijna!\"), niet de regel van -er.",
+     "explanation": "'cherche' at the participle step is a forgotten accent ('Bijna!').",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::diagnose_stap", "lines": [184, 185]},
+      {"target": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [183]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [182]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_pc_onregelmatig",
+     "qualname": "TestNakijken.test_pc_onregelmatig",
+     "kind": "method",
+     "lines": [187, 192],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Irregular participles.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [192]},
+      {"target": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [189]},
+      {"target": "tests/test_f4_frans.py::TestNakijken.d", "lines": [190, 191]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [188]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertNotIn", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_spelling_1990",
+     "qualname": "TestNakijken.test_spelling_1990",
+     "kind": "method",
+     "lines": [194, 197],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The 1990 spelling is accepted.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [196]},
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::FrZin", "lines": [197]},
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::nakijken", "lines": [197]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [195]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_hoofdletter_na_het_tijdwoord",
+     "qualname": "TestNakijken.test_hoofdletter_na_het_tijdwoord",
+     "kind": "method",
+     "lines": [199, 202],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "No capital needed after the time word.",
+     "calls": [
+      {"target": "tests/test_f4_frans.py::tz", "lines": [200, 202]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_welke_tijd_valkuilen",
+     "qualname": "TestNakijken.test_welke_tijd_valkuilen",
+     "kind": "method",
+     "lines": [204, 210],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The traps (aller + a place, avoir + a thing).",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "T.WELKE_TIJD.diagnose", "lines": [208, 210], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "T.WELKE_TIJD.maak",
+       "lines": [206],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_omzetten",
+     "qualname": "TestNakijken.test_omzetten",
+     "kind": "method",
+     "lines": [212, 220],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Omzetten.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [214]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [218]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "T.OMZETTEN.maak",
+       "lines": [213],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertNotIn", ".assertTrue", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_herhaling",
+     "qualname": "TestNakijken.test_herhaling",
+     "kind": "method",
+     "lines": [222, 229],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Repeats.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [227]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "T.PASSE_COMPOSE.maak",
+       "lines": [223],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "T.PASSE_COMPOSE.maak_herhaling",
+       "lines": [226, 228],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "T.PASSE_COMPOSE.onderwerp_van_sleutel",
+       "lines": [224],
+       "candidates": [],
+       "candidates_count": 44
+      },
+      {
+       "expr": "T.WELKE_TIJD.maak_herhaling",
+       "lines": [229],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestScherm",
+   "qualname": "TestScherm",
+   "lines": [232, 280],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Screens.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel_vast",
+     "qualname": "TestScherm.speel_vast",
+     "kind": "method",
+     "lines": [233, 236],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null},
+      {"name": "maak", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "opties", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays one fixed question.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.recente_antwoorden",
+       "lines": [236],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
+       "candidates_count": 1
+      },
+      {"expr": "maak", "lines": [234], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "self.speel",
+       "lines": [235],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["test_schermen.naar", "type", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_f4_frans.py::TestScherm.test_futur_stap_voor_stap", "lines": [245]},
+      {"caller": "tests/test_f4_frans.py::TestScherm.test_omzetten_toont_de_bronzin", "lines": [262]},
+      {"caller": "tests/test_f4_frans.py::TestScherm.test_past_op_elke_grootte", "lines": [276]},
+      {"caller": "tests/test_f4_frans.py::TestScherm.test_pc_met_j", "lines": [253]},
+      {"caller": "tests/test_f4_frans.py::TestScherm.test_welke_tijd", "lines": [268]}
+     ]
+    },
+    {
+     "name": "stel",
+     "qualname": "TestScherm.stel",
+     "kind": "method",
+     "lines": [238, 239],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null},
+      {"name": "z", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vorm", "kind": "positional", "default": "'typ'", "annotation": null},
+      {"name": "jaar", "kind": "positional", "default": "'6'", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes a fixed question.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.parameters",
+       "lines": [239],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.stel",
+       "lines": [239],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::_Tijden.stel",
+        "leeravontuur/kern/frans/werkwoorden.py::_Werkwoorden.stel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["random.Random"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_f4_frans.py::TestScherm.test_futur_stap_voor_stap", "lines": [245]},
+      {"caller": "tests/test_f4_frans.py::TestScherm.test_omzetten_toont_de_bronzin", "lines": [262]},
+      {"caller": "tests/test_f4_frans.py::TestScherm.test_past_op_elke_grootte", "lines": [276]},
+      {"caller": "tests/test_f4_frans.py::TestScherm.test_pc_met_j", "lines": [253]}
+     ]
+    },
+    {
+     "name": "test_futur_stap_voor_stap",
+     "qualname": "TestScherm.test_futur_stap_voor_stap",
+     "kind": "method",
+     "lines": [241, 249],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The near future step by step.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [243]},
+      {"target": "tests/test_f4_frans.py::TestScherm.speel_vast", "lines": [245]},
+      {"target": "tests/test_f4_frans.py::TestScherm.stel", "lines": [245]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [242]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".ergens", "next", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_pc_met_j",
+     "qualname": "TestScherm.test_pc_met_j",
+     "kind": "method",
+     "lines": [251, 258],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Passé composé with j'.",
+     "calls": [
+      {"target": "tests/test_f4_frans.py::TestScherm.speel_vast", "lines": [253]},
+      {"target": "tests/test_f4_frans.py::TestScherm.stel", "lines": [253]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [252]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_omzetten_toont_de_bronzin",
+     "qualname": "TestScherm.test_omzetten_toont_de_bronzin",
+     "kind": "method",
+     "lines": [260, 264],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Omzetten shows the source sentence.",
+     "calls": [
+      {"target": "tests/test_f4_frans.py::TestScherm.speel_vast", "lines": [262]},
+      {"target": "tests/test_f4_frans.py::TestScherm.stel", "lines": [262]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [261]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_welke_tijd",
+     "qualname": "TestScherm.test_welke_tijd",
+     "kind": "method",
+     "lines": [266, 270],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "'Welke tijd?' on screen.",
+     "calls": [
+      {"target": "tests/test_f4_frans.py::TestScherm.speel_vast", "lines": [268]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "T.WELKE_TIJD.maak",
+       "lines": [267],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertTrue", ".ergens", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_past_op_elke_grootte",
+     "qualname": "TestScherm.test_past_op_elke_grootte",
+     "kind": "method",
+     "lines": [272, 280],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Fits every window size.",
+     "calls": [
+      {"target": "tests/test_f4_frans.py::TestScherm.speel_vast", "lines": [276]},
+      {"target": "tests/test_f4_frans.py::TestScherm.stel", "lines": [276]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [273]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertLessEqual", ".subTest", "len"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "tz",
+   "qualname": "tz",
+   "kind": "function",
+   "lines": [22, 23],
+   "params": [
+    {"name": "o", "kind": "positional", "default": null, "annotation": null},
+    {"name": "persoon", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vnw", "kind": "positional", "default": null, "annotation": null},
+    {"name": "inf", "kind": "positional", "default": null, "annotation": null},
+    {"name": "rest", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tijd", "kind": "positional", "default": null, "annotation": null},
+    {"name": "x", "kind": "kwarg", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A TijdZin for a verb, person and tense.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/tijden.py::TijdZin", "lines": [23]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_f4_frans.py::TestNakijken.test_futur", "lines": [106]},
+    {"caller": "tests/test_f4_frans.py::TestNakijken.test_hoofdletter_na_het_tijdwoord", "lines": [200, 202]},
+    {
+     "caller": "tests/test_f4_frans.py::TestNakijken.test_keuze_na_aller_niet_altijd_de_eerste",
+     "lines": [154]
+    },
+    {"caller": "tests/test_f4_frans.py::TestNakijken.test_omzetten", "lines": [218]},
+    {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_avoir", "lines": [118, 132]},
+    {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_etre_akkoord", "lines": [168, 173, 176]},
+    {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_onregelmatig", "lines": [188]},
+    {"caller": "tests/test_f4_frans.py::TestNakijken.test_spelling_1990", "lines": [195]},
+    {"caller": "tests/test_f4_frans.py::TestNakijken.test_stap_deelwoord_accent", "lines": [182]},
+    {"caller": "tests/test_f4_frans.py::TestNakijken.test_stap_met_onderwerp", "lines": [140, 145]},
+    {"caller": "tests/test_f4_frans.py::TestScherm.test_futur_stap_voor_stap", "lines": [242]},
+    {"caller": "tests/test_f4_frans.py::TestScherm.test_omzetten_toont_de_bronzin", "lines": [261]},
+    {"caller": "tests/test_f4_frans.py::TestScherm.test_past_op_elke_grootte", "lines": [273]},
+    {"caller": "tests/test_f4_frans.py::TestScherm.test_pc_met_j", "lines": [252]}
+   ]
+  },
+  {
+   "name": "niveaus",
+   "qualname": "niveaus",
+   "kind": "function",
+   "lines": [26, 27],
+   "params": [
+    {"name": "o", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The levels of a topic.",
+   "calls": [
+    {"target": "leeravontuur/kern/leerlijnen.py::laad", "lines": [27]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["list"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_f4_frans.py::TestLijst.test_elke_vraag_op_elk_niveau", "lines": [56]}
+   ]
+  }
+ ]
+}

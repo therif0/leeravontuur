@@ -1,0 +1,47 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/taal/woordenschat/woordenboek.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 970,
+ "source_sha256": "c1fb56bbbb2c3c3e166de2c32de5f64b5392da7e5892757cdcc729307be47f4e",
+ "purpose": "Word groups for alphabetical order and cards for finding the headword in a dictionary.",
+ "details": "Read by kern/taal/woordenboek.py: `groepen` feed ordering and 'between which two headwords', `kaartjes` the headword questions. Checked by tests/test_t11_taal.py.",
+ "keys": ["uitleg", "groepen", "kaartjes"],
+ "shape": {
+  "uitleg": "string",
+  "groepen": {"$list": 23, "$items": "mixed"},
+  "kaartjes": {"$list": 40, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/taal/woordenboek.py", "tests/test_t11_taal.py"],
+ "field_notes": [
+  {"key": "uitleg", "explanation": "A note for whoever edits the file."},
+  {"key": "groepen", "explanation": "Word groups."},
+  {"key": "groepen[].id", "explanation": "Stable id."},
+  {"key": "groepen[].leerjaar", "explanation": "First school year."},
+  {"key": "groepen[].letters", "explanation": "The shared first letters."},
+  {"key": "groepen[].woorden", "explanation": "The words, in alphabetical order."},
+  {"key": "kaartjes", "explanation": "The cards; each card is one question."},
+  {
+   "key": "kaartjes[].id",
+   "explanation": "Stable id of the card; it is part of the stored question key, so it is never renamed."
+  },
+  {
+   "key": "kaartjes[].soort",
+   "explanation": "Kind of card; the learning line's `soorten` chooses which kinds may be asked."
+  },
+  {
+   "key": "kaartjes[].leerjaar",
+   "explanation": "First school year the card may be asked; the cards of the highest allowed year come twice as often."
+  },
+  {"key": "kaartjes[].juist", "explanation": "The right answer."},
+  {
+   "key": "kaartjes[].fout",
+   "explanation": "Wrong options for the multiple choice, each with the code of the misconception it shows ('' = no specific misconception)."
+  },
+  {"key": "kaartjes[].regel", "explanation": "Why the headword differs (plural, verb form, comparative, …)."},
+  {"key": "kaartjes[].tekst", "explanation": "The sentence with the word."},
+  {"key": "kaartjes[].woord", "explanation": "The word as it stands in the text."},
+  {"key": "kaartjes[].uitleg", "explanation": "Explanation after the answer."}
+ ]
+}

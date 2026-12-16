@@ -1,0 +1,86 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/leerlijnen/taal.spelling.eindletters.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 71,
+ "source_sha256": "6b756c59fc1999bf62e6b015a6ce8496453fd469cf485c1d88c5fb99769ed3b3",
+ "purpose": "Learning line for spelling d/t, b/p, ch/g at the end of a word (make the word longer) (years 3–m1).",
+ "details": "Per school year the parameters of the taal skill taal.spelling.eindletters. Loaded by kern/leerlijnen.py (laad/parameters), which the topic's generator calls with the child's school year; checked by tests/test_leerlijnen.py and turned into the handbook tables by docs/tools/handleiding.py.",
+ "keys": ["vaardigheid", "omschrijving", "doelen", "parameters", "leerlijn"],
+ "shape": {
+  "vaardigheid": "string",
+  "omschrijving": "string",
+  "doelen": {"$list": 3, "$items": "string"},
+  "parameters": {
+   "$keys": ["max_leerjaar", "vormen", "stap_voor_stap", "foutenjager_op_tien"],
+   "$count": 4,
+   "$values": "string"
+  },
+  "leerlijn": {
+   "3": {
+    "max_leerjaar": "number",
+    "vormen": {"$list": 3, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "foutenjager_op_tien": "number"
+   },
+   "4": {
+    "max_leerjaar": "number",
+    "vormen": {"$list": 4, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "foutenjager_op_tien": "number"
+   },
+   "5": {
+    "max_leerjaar": "number",
+    "vormen": {"$list": 4, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "foutenjager_op_tien": "number"
+   },
+   "6": {
+    "max_leerjaar": "number",
+    "vormen": {"$list": 4, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "foutenjager_op_tien": "number"
+   },
+   "m1": {
+    "max_leerjaar": "number",
+    "vormen": {"$list": 4, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "foutenjager_op_tien": "number"
+   }
+  }
+ },
+ "read_by": [],
+ "field_notes": [
+  {
+   "key": "vaardigheid",
+   "explanation": "The stored skill id this learning line belongs to; the same as the file name. Stored ids are never renamed."
+  },
+  {
+   "key": "omschrijving",
+   "explanation": "A short Dutch description of the skill (shown in the handbook and reports)."
+  },
+  {"key": "doelen", "explanation": "Goals of the skill (a list; empty for most skills)."},
+  {
+   "key": "parameters",
+   "explanation": "The parameters of this skill and their type name (lijst, int, bool, tekst, getal); a value of the leerlijn must match."
+  },
+  {
+   "key": "leerlijn",
+   "explanation": "Per school year (3, 4, 5, 6, m1, m2) the parameter values; a missing or null year means the skill is not offered then (the level cannot be chosen)."
+  },
+  {
+   "key": "parameters.max_leerjaar",
+   "explanation": "The highest school year of the word list or cards that may be asked; items of that year come twice as often."
+  },
+  {"key": "parameters.vormen", "explanation": "The figures that occur on the grid."},
+  {
+   "key": "parameters.stap_voor_stap",
+   "explanation": "Whether the step-by-step scheme is the default (false = typing the form directly)."
+  },
+  {
+   "key": "parameters.foutenjager_op_tien",
+   "explanation": "How many questions out of ten are a 'foutenjager' (find the wrong word), when that form is in vormen."
+  }
+ ]
+}

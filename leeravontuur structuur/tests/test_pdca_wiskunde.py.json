@@ -1,0 +1,337 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_pdca_wiskunde.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 97,
+ "source_sha256": "e1071db539ca0fe3a7f262d1fbf9f29680c40aaf9da2fdb018973efca29273ac",
+ "purpose": "Tests PDCA module 1 (0.99.2): the tip goes before the Leerstof, fraction bars as asked, the Maatje doesn't say 'Bijna!'.",
+ "details": "An open tip that doesn't fit: the Leerstof makes way (cijferen with three numbers, the split tip); fraction bars show 2/8 as asked, not 1/4; no 'Bijna!' after an ordinary wrong answer.",
+ "module_docstring": "PDCA module 1 (Wiskunde 1, 0.99.2): wat het nakijken van getallen, hoofdrekenen, cijferen, breuken, procenten en meten vond en oploste.",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["avatar"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/avatar.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["Rooster"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["Vraag"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["breuken"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/breuken.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["cijferen"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/cijferen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["indeling"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.oefenscherm",
+   "names": ["OefenScherm"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/terminal/oefenscherm.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_cijferen",
+   "names": ["STOP", "naar"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["tests/test_cijferen.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["F1", "Basis"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "test_cijferen",
+   "names": ["STOP", "naar"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_schermen",
+   "names": ["F1", "Basis"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": [],
+   "internal": false
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestTipGaatVoor",
+   "qualname": "TestTipGaatVoor",
+   "lines": [33, 51],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "Een open tip die niet in het vak past: de Leerstof wijkt (zoals na het nakijken bij de uitleg). Vroeger toonde cijferen op 80×24 maar de eerste rij: \"Kolom T: 8 + 1 + 3 + 1 (onthouden) = 13: schrijf 3 en\" (en dan niets).",
+   "explanation": "The tip goes first.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_de_hele_tip_bij_cijferen",
+     "qualname": "TestTipGaatVoor.test_de_hele_tip_bij_cijferen",
+     "kind": "method",
+     "lines": [37, 43],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The whole tip at cijferen.",
+     "calls": [
+      {"target": "tests/test_pdca_wiskunde.py::drie_termen", "lines": [39]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [40],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIn", ".opslag", "next", "reversed", "test_cijferen.naar", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_verdeel_tip",
+     "qualname": "TestTipGaatVoor.test_verdeel_tip",
+     "kind": "method",
+     "lines": [45, 51],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The split tip.",
+     "calls": [
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [46]},
+      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_tip", "lines": [47, 49]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertGreater", ".assertIsNone", ".assertIsNotNone"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestBreuken",
+   "qualname": "TestBreuken",
+   "lines": [54, 82],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "De breukbalken tonen de breuken zoals in de vraag (2/8 bleef vroeger 1/4: een Fraction vereenvoudigt vanzelf), en de uitleg zegt geen \"Vereenvoudig: 97/100 = 97/100\".",
+   "explanation": "Fraction bars.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_balken_zoals_gevraagd",
+     "qualname": "TestBreuken.test_balken_zoals_gevraagd",
+     "kind": "method",
+     "lines": [58, 60],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Bars as in the question.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::balken_gelijknamig", "lines": [59]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vergelijken_op_het_scherm",
+     "qualname": "TestBreuken.test_vergelijken_op_het_scherm",
+     "kind": "method",
+     "lines": [62, 64],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Comparing on screen.",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [63]}
+     ],
+     "unresolved_calls": [
+      {"expr": "B.VERGELIJKEN.uitleg", "lines": [64], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_kommagetal_niets_te_vereenvoudigen",
+     "qualname": "TestBreuken.test_kommagetal_niets_te_vereenvoudigen",
+     "kind": "method",
+     "lines": [66, 70],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A decimal: nothing to simplify.",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [67, 69]}
+     ],
+     "unresolved_calls": [
+      {"expr": "B.KOMMAGETAL.uitleg", "lines": [68, 70], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_gelijknamig_optellen_niet_vereenvoudigd",
+     "qualname": "TestBreuken.test_gelijknamig_optellen_niet_vereenvoudigd",
+     "kind": "method",
+     "lines": [72, 82],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Adding like fractions isn't simplified.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "B.OPTELLEN.maak_met", "lines": [77], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "B.OPTELLEN.parameters",
+       "lines": [75],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertGreater", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestMaatje",
+   "qualname": "TestMaatje",
+   "lines": [85, 93],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "Na een gewoon fout antwoord zegt het maatje geen \"Bijna!\": 1 voor 2 000 030 is niet bijna, en in Frans betekent \"Bijna!\" iets precies (een vergeten accent of lidwoord).",
+   "explanation": "The Maatje.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_geen_bijna",
+     "qualname": "TestMaatje.test_geen_bijna",
+     "kind": "method",
+     "lines": [89, 93],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "No 'Bijna!' after an ordinary wrong answer.",
+     "calls": [
+      {"target": "leeravontuur/kern/avatar.py::reactie", "lines": [91]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertNotIn", "random.seed", "range", "set"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "drie_termen",
+   "qualname": "drie_termen",
+   "kind": "function",
+   "lines": [25, 30],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "272185 + 82713 + 27332: drie getallen, zodat het rooster op 80×24 hoog is en de Tip-rij krap.",
+   "explanation": "A sum of three numbers, so the grid is tall at 80×24 and the tip row tight.",
+   "calls": [
+    {"target": "leeravontuur/kern/modellen.py::Rooster", "lines": [29]},
+    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [28]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["decimal.Decimal"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_pdca_wiskunde.py::TestTipGaatVoor.test_de_hele_tip_bij_cijferen", "lines": [39]}
+   ]
+  }
+ ]
+}

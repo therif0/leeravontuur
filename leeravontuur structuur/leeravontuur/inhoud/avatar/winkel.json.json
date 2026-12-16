@@ -3,8 +3,8 @@
  "path": "leeravontuur/inhoud/avatar/winkel.json",
  "kind": "json",
  "layer": "inhoud",
- "lines": 72,
- "source_sha256": "c8aa26f26addb00c4489d07103867375109bd24629421fa5b0d5fa680e6abea0",
+ "lines": 112,
+ "source_sha256": "cfe84814f8074d6e21ea295808de8af83909cff86001907d1eb8a2f9d5a7b070",
  "purpose": "Shop data: which avatar parts are free and what the others cost in points.",
  "details": "Loaded by kern/winkel.py (BESTAND). 'gratis' lists the parts every child has from the start (square shape, blue, plain eyes, round ears and no ears); 'prijzen' maps layer -> part id -> price in points. The catalogue in kern/winkel.catalogus is built from this file plus the part names in onderdelen.json. Part ids must match onderdelen.json.",
  "keys": ["uitleg", "gratis", "prijzen"],
@@ -23,15 +23,35 @@
     "$count": 8,
     "$values": "number"
    },
-   "ogen": {"$keys": ["rond", "slaperig", "knipoog", "ster", "hart"], "$count": 5, "$values": "number"},
-   "oren": {"groot": "number", "punt": "number"},
-   "haar": {"kuif": "number", "piekjes": "number", "blond": "number"},
-   "hoed": {"$keys": ["pet", "muts", "feest", "katten", "kroon", "koksmuts"], "$count": 6, "$values": "number"},
+   "ogen": {
+    "$keys": ["rond", "slaperig", "knipoog", "ster", "hart", "lachend", "vierkant", "verschillend"],
+    "$count": 8,
+    "$values": "number"
+   },
+   "oren": {"$keys": ["groot", "punt", "hang", "blad", "vleermuis"], "$count": 5, "$values": "number"},
+   "haar": {
+    "$keys": ["kuif", "piekjes", "blond", "krullen", "vlechten", "paardenstaart", "lang", "zijscheiding"],
+    "$count": 8,
+    "$values": "number"
+   },
+   "hoed": {
+    "$keys": ["pet", "muts", "feest", "katten", "kroon", "koksmuts", "bloemenkrans", "koptelefoon", "…"],
+    "$count": 12,
+    "$values": "number"
+   },
    "accessoire": {
     "$keys": ["strik", "bril", "snor", "zonnebril", "rekenbril", "stropdas", "zakhorloge", "potlood", "…"],
     "$count": 11,
     "$values": "number"
-   }
+   },
+   "gezicht": {
+    "$keys": ["sproeten", "blozende_wangen", "sticker", "pleister", "kattenstrepen", "schminkstreep", "sterrenbeeld"],
+    "$count": 7,
+    "$values": "number"
+   },
+   "kleding": {"$keys": ["sjaal", "vlinderdas", "hoodie", "cape"], "$count": 4, "$values": "number"},
+   "hand": {"boek": "number", "bloem": "number", "kompas": "number"},
+   "aura": {"aurora": "number"}
   }
  },
  "read_by": ["leeravontuur/kern/winkel.py"],

@@ -1,0 +1,874 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/wiskunde/echt.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 281,
+ "source_sha256": "88f5b4b4d2d24dd4fce809a65fb590377dccc1a0503d7a14d2118cc8f6df3deb",
+ "purpose": "Meten in het echt (W5, 0.50): reading a vertical scale, reference measures, choosing the unit, gross/net/tare.",
+ "details": "Reading a vertical scale (building block B6: thermometer, measuring jug, scale), reference measures (how heavy is an apple?), choosing the right unit, and bruto, netto and tarra. No menu item of its own: the questions come between those of Meten › Maten gemengd (MatenMetEcht), and the answers are stored under their own skill wiskunde.meten.echt so repeating and Gemengd know them.",
+ "module_docstring": "Meten in het echt (W5, 0.50): een verticale schaal aflezen (bouwsteen B6: thermometer, maatbeker, weegschaal), referentiematen (hoe zwaar is een appel?), de juiste eenheid kiezen en bruto, netto en tarra.",
+ "imports": [
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.getal",
+   "names": ["fmt", "lees_getal"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/getal.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.klad",
+   "names": ["oplossing_van"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/klad.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["Meetschaal", "meerkeuze"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["Onderwerp", "Vraag"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["eenheden"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/eenheden.py"],
+   "internal": true
+  },
+  {"module": "random", "names": [], "alias": null, "line": 233, "resolves_to": [], "internal": false}
+ ],
+ "imported_by": [
+  "leeravontuur/kern/catalogus.py",
+  "leeravontuur/terminal/curriculum/wiskunde.py",
+  "leeravontuur/terminal/schermen/eenheden.py",
+  "tests/test_schermen.py",
+  "tests/test_w5_meten.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [223]},
+    {"target": "leeravontuur/kern/wiskunde/echt.py::_naar_vraag", "lines": [279, 281]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["setattr"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {"name": "D", "line": 16, "value_type": "Name", "value_preview": "Decimal", "explanation": "Decimal."},
+  {
+   "name": "SOORTEN",
+   "line": 18,
+   "value_type": "Tuple",
+   "value_preview": "('aflezen', 'referentie', 'eenheid_kiezen', 'bruto_netto')",
+   "explanation": "The four kinds."
+  },
+  {
+   "name": "KEUZE",
+   "line": 19,
+   "value_type": "Tuple",
+   "value_preview": "('referentie', 'eenheid_kiezen')",
+   "explanation": "The kinds answered by choosing."
+  },
+  {
+   "name": "SCHALEN",
+   "line": 23,
+   "value_type": "Dict",
+   "value_preview": "{'thermometer': [(0, 40, 5, 10, '°C', ''), (10, 26, 2, 10, '°C', ''),…",
+   "explanation": "Scale instrument → its ranges and steps."
+  },
+  {
+   "name": "AFLEZEN",
+   "line": 29,
+   "value_type": "Dict",
+   "value_preview": "{'thermometer': 'Hoeveel graden wijst de thermometer aan?', 'maatbeke…",
+   "explanation": "Instrument → the question."
+  },
+  {
+   "name": "REFERENTIES",
+   "line": 34,
+   "value_type": "List",
+   "value_preview": "[('Hoe zwaar is een appel ongeveer?', '200 g', ('2 g', '2 kg', '20 kg…",
+   "explanation": "Familiar things with their measure."
+  },
+  {
+   "name": "LENGTES",
+   "line": 52,
+   "value_type": "Tuple",
+   "value_preview": "(('km', 'm', 'cm', 'mm'), ('kg', 'g', 'km', 'l'), ('l', 'ml', 'm', 'k…",
+   "explanation": ""
+  },
+  {
+   "name": "MASSAS",
+   "line": 52,
+   "value_type": "Tuple",
+   "value_preview": "(('km', 'm', 'cm', 'mm'), ('kg', 'g', 'km', 'l'), ('l', 'ml', 'm', 'k…",
+   "explanation": ""
+  },
+  {
+   "name": "INHOUDEN",
+   "line": 52,
+   "value_type": "Tuple",
+   "value_preview": "(('km', 'm', 'cm', 'mm'), ('kg', 'g', 'km', 'l'), ('l', 'ml', 'm', 'k…",
+   "explanation": ""
+  },
+  {
+   "name": "EENHEID_KIEZEN",
+   "line": 53,
+   "value_type": "List",
+   "value_preview": "[('de afstand van Brussel naar Gent', 'km', LENGTES), ('de lengte van…",
+   "explanation": "Things with the right unit."
+  },
+  {
+   "name": "VERPAKT",
+   "line": 65,
+   "value_type": "List",
+   "value_preview": "[('een doos koekjes', 'g', [250, 300, 400, 500], [20, 25, 40, 50]), (…",
+   "explanation": "Packaged goods: unit, contents and packaging weights."
+  },
+  {
+   "name": "GEVRAAGD",
+   "line": 69,
+   "value_type": "Dict",
+   "value_preview": "{'netto': 'Hoeveel weegt de inhoud (netto)?', 'bruto': 'Hoeveel weegt…",
+   "explanation": "netto/bruto/tarra → the question."
+  },
+  {
+   "name": "SPIEKBRIEF",
+   "line": 72,
+   "value_type": "List",
+   "value_preview": "[('METEN IN HET ECHT', 'accent'), (' Aflezen: kijk eerst hoeveel één …",
+   "explanation": "The cheat sheet lines."
+  },
+  {
+   "name": "ECHT",
+   "line": 223,
+   "value_type": "Call",
+   "value_preview": "MetenEcht()",
+   "explanation": "The topic object."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "MetenEcht",
+   "qualname": "MetenEcht",
+   "lines": [94, 220],
+   "bases": ["Onderwerp"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Meten in het echt' (wiskunde.meten.echt).",
+   "attributes": [
+    {"name": "id", "line": 95, "scope": "class", "value_preview": "'wiskunde.meten.echt'"},
+    {"name": "naam", "line": 96, "scope": "class", "value_preview": "'Meten in het echt'"},
+    {"name": "spiek_kop", "line": 97, "scope": "class", "value_preview": "'METEN IN HET ECHT'"},
+    {
+     "name": "omschrijving",
+     "line": 98,
+     "scope": "class",
+     "value_preview": "'aflezen, schatten, de eenheid kiezen, bruto en netto'"
+    },
+    {
+     "name": "denkfouten",
+     "line": 99,
+     "scope": "class",
+     "value_preview": "{'echt_streepje': 'de streepjes geteld in plaats van te kij…"
+    },
+    {"name": "klad", "line": 102, "scope": "class", "value_preview": "'ja'"},
+    {"name": "vast", "line": 103, "scope": "class", "value_preview": "('soort',)"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "onderwerp_van_sleutel",
+     "qualname": "MetenEcht.onderwerp_van_sleutel",
+     "kind": "method",
+     "lines": [105, 107],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The kind in a stored key.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "maak_met",
+     "qualname": "MetenEcht.maak_met",
+     "kind": "method",
+     "lines": [109, 111],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes a question of one of the four kinds.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".choice", "getattr"],
+     "dynamic": [
+      {"kind": "getattr", "line": 111, "expr": "getattr(self, '_' + soort)"}
+     ],
+     "called_by": []
+    },
+    {
+     "name": "_aflezen",
+     "qualname": "MetenEcht._aflezen",
+     "kind": "method",
+     "lines": [114, 125],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Read a vertical scale (Schaal model).",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [124]},
+      {"target": "leeravontuur/kern/modellen.py::Meetschaal", "lines": [118]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [124]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [118], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "m.heeft_label",
+       "lines": [120],
+       "candidates": ["leeravontuur/kern/modellen.py::Meetschaal.heeft_label"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "m.streepjes",
+       "lines": [119],
+       "candidates": [
+        "leeravontuur/kern/modellen.py::Getallenlijn.streepjes",
+        "leeravontuur/kern/modellen.py::Meetschaal.streepjes"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".choice", ".random", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_referentie",
+     "qualname": "MetenEcht._referentie",
+     "kind": "method",
+     "lines": [127, 131],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "How heavy/long/much is a familiar thing (a choice).",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [131]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [130]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_eenheid_kiezen",
+     "qualname": "MetenEcht._eenheid_kiezen",
+     "kind": "method",
+     "lines": [133, 138],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Which unit fits (a choice).",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [138]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [136]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", "list"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_bruto_netto",
+     "qualname": "MetenEcht._bruto_netto",
+     "kind": "method",
+     "lines": [140, 155],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Gross, net or tare from the other two.",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [154]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [154]},
+      {"target": "leeravontuur/kern/wiskunde/echt.py::_hoeveelheid", "lines": [145, 146, 147, 148, 149, 150]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [142], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".choice", "list", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "diagnose",
+     "qualname": "MetenEcht.diagnose",
+     "kind": "method",
+     "lines": [158, 175],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The misconception (a scale step misread, gross and net swapped …).",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [168]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [171], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "m.heeft_label",
+       "lines": [166],
+       "candidates": ["leeravontuur/kern/modellen.py::Meetschaal.heeft_label"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "m.streepjes",
+       "lines": [166],
+       "candidates": [
+        "leeravontuur/kern/modellen.py::Getallenlijn.streepjes",
+        "leeravontuur/kern/modellen.py::Meetschaal.streepjes"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["max"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg",
+     "qualname": "MetenEcht.uitleg",
+     "kind": "method",
+     "lines": [177, 195],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The explanation.",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [182, 183]},
+      {"target": "leeravontuur/kern/wiskunde/echt.py::_hoeveelheid", "lines": [184, 192]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [192], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "oplossing",
+     "qualname": "MetenEcht.oplossing",
+     "kind": "method",
+     "lines": [197, 203],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The worked solution.",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [201]},
+      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [202]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [201], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tip",
+     "qualname": "MetenEcht.tip",
+     "kind": "method",
+     "lines": [205, 213],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The tip.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "spiekbrief",
+     "qualname": "MetenEcht.spiekbrief",
+     "kind": "method",
+     "lines": [215, 216],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kop_op_spiekbrief",
+     "qualname": "MetenEcht.kop_op_spiekbrief",
+     "kind": "method",
+     "lines": [218, 220],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet part.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "MatenMetEcht",
+   "qualname": "MatenMetEcht",
+   "lines": [226, 264],
+   "bases": ["E.Maten"],
+   "decorators": [],
+   "docstring": "Maten gemengd: de eenheden omzetten, en af en toe (1 op 4) een vraag van Meten in het echt. Elke methode met een vraag gaat naar het onderwerp van die vraag; de antwoorden komen onder hun eigen vaardigheid.",
+   "explanation": "Maten gemengd: unit conversions and now and then (1 in 4) a Meten in het echt question; each method goes to the question's topic.",
+   "attributes": [
+    {"name": "KANS", "line": 229, "scope": "class", "value_preview": "0.25"},
+    {"name": "rng", "line": 234, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.speel_vorm", "lines": [56]},
+    {
+     "caller": "tests/test_w5_meten.py::TestMatenGemengd.test_af_en_toe_een_vraag_in_het_echt",
+     "lines": [150]
+    },
+    {
+     "caller": "tests/test_w5_meten.py::TestMatenGemengd.test_gewone_maten_blijven_onder_omzetten",
+     "lines": [171]
+    },
+    {
+     "caller": "tests/test_w5_meten.py::TestMatenGemengd.test_resultaat_met_een_vraag_in_het_echt",
+     "lines": [182]
+    },
+    {"caller": "tests/test_w5_meten.py::TestMatenGemengd.test_spiekbrief_maten_en_echt", "lines": [190]}
+   ],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "MatenMetEcht.__init__",
+     "kind": "method",
+     "lines": [231, 234],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "eenheden", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "rng", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Maten (unit conversion) with a Meten in het echt topic alongside.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.__init__", "lines": [232]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.speel_vorm", "lines": [56]},
+      {
+       "caller": "tests/test_w5_meten.py::TestMatenGemengd.test_af_en_toe_een_vraag_in_het_echt",
+       "lines": [150]
+      },
+      {
+       "caller": "tests/test_w5_meten.py::TestMatenGemengd.test_gewone_maten_blijven_onder_omzetten",
+       "lines": [171]
+      },
+      {
+       "caller": "tests/test_w5_meten.py::TestMatenGemengd.test_resultaat_met_een_vraag_in_het_echt",
+       "lines": [182]
+      },
+      {"caller": "tests/test_w5_meten.py::TestMatenGemengd.test_spiekbrief_maten_en_echt", "lines": [190]}
+     ]
+    },
+    {
+     "name": "is_echt",
+     "qualname": "MatenMetEcht.is_echt",
+     "kind": "staticmethod",
+     "lines": [237, 238],
+     "params": [
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["staticmethod"],
+     "docstring": "",
+     "explanation": "Whether a question is from Meten in het echt.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["getattr"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data", "lines": [254]},
+      {"caller": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.onderwerp", "lines": [257]},
+      {"caller": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.vaardigheid_van", "lines": [241]}
+     ]
+    },
+    {
+     "name": "vaardigheid_van",
+     "qualname": "MatenMetEcht.vaardigheid_van",
+     "kind": "method",
+     "lines": [240, 241],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The skill a question is stored under.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.is_echt", "lines": [241]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "maak",
+     "qualname": "MatenMetEcht.maak",
+     "kind": "method",
+     "lines": [243, 246],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vermijd", "kind": "positional", "default": "()", "annotation": null},
+      {"name": "gewichten", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A conversion, or 1 in 4 times a real-life question.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak", "lines": [246]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ECHT.aangeboden",
+       "lines": [244],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "ECHT.maak",
+       "lines": [245],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".random", "super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "maak_herhaling",
+     "qualname": "MatenMetEcht.maak_herhaling",
+     "kind": "method",
+     "lines": [248, 251],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": null, "annotation": null},
+      {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vermijd", "kind": "positional", "default": "()", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A repeat of either kind.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling", "lines": [251]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ECHT.maak_herhaling",
+       "lines": [250],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "herhaal_data",
+     "qualname": "MatenMetEcht.herhaal_data",
+     "kind": "method",
+     "lines": [253, 254],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The repeat data of a question.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.is_echt", "lines": [254]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data", "lines": [254]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ECHT.herhaal_data",
+       "lines": [254],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "onderwerp",
+     "qualname": "MatenMetEcht.onderwerp",
+     "kind": "method",
+     "lines": [256, 257],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The topic a question belongs to.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.is_echt", "lines": [257]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp", "lines": [257]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ECHT.onderwerp",
+       "lines": [257],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.onderwerp",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "onderwerp_van_sleutel",
+     "qualname": "MatenMetEcht.onderwerp_van_sleutel",
+     "kind": "method",
+     "lines": [259, 261],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The topic of a stored key.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::onderwerp_van_sleutel", "lines": [261]}
+     ],
+     "unresolved_calls": [
+      {"expr": "ECHT.onderwerp_van_sleutel", "lines": [260], "candidates": [], "candidates_count": 44}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "spiekbrief",
+     "qualname": "MatenMetEcht.spiekbrief",
+     "kind": "method",
+     "lines": [263, 264],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The Maten cheat sheet.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::spiekbrief", "lines": [264]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "_hoeveelheid",
+   "qualname": "_hoeveelheid",
+   "kind": "function",
+   "lines": [90, 91],
+   "params": [
+    {"name": "x", "kind": "positional", "default": null, "annotation": null},
+    {"name": "eenheid", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A number with its unit as text.",
+   "calls": [
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [91]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "leeravontuur/kern/wiskunde/echt.py::MetenEcht._bruto_netto",
+     "lines": [145, 146, 147, 148, 149, 150]
+    },
+    {"caller": "leeravontuur/kern/wiskunde/echt.py::MetenEcht.uitleg", "lines": [184, 192]}
+   ]
+  },
+  {
+   "name": "_naar_vraag",
+   "qualname": "_naar_vraag",
+   "kind": "function",
+   "lines": [267, 275],
+   "params": [
+    {"name": "naam", "kind": "positional", "default": null, "annotation": null},
+    {"name": "alleen_echt", "kind": "positional", "default": "False", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een methode met een vraag als eerste argument: naar Meten in het echt of naar Maten (die zijn statisch). alleen_echt: Maten heeft de methode niet (een omzetting gaat langs het eigen invoer-object).",
+   "explanation": "Builds a method that forwards to the topic of the question (Meten in het echt or Maten).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/echt.py::<module>", "lines": [279, 281]}
+   ]
+  },
+  {
+   "name": "methode",
+   "qualname": "_naar_vraag.methode",
+   "kind": "nested",
+   "lines": [270, 273],
+   "params": [
+    {"name": "self", "kind": "positional", "default": null, "annotation": null},
+    {"name": "v", "kind": "positional", "default": null, "annotation": null},
+    {"name": "args", "kind": "vararg", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Sends the call to Meten in het echt or to Maten, depending on the question.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "self.is_echt",
+     "lines": [271],
+     "candidates": ["leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.is_echt"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["getattr"],
+   "dynamic": [
+    {"kind": "getattr", "line": 272, "expr": "getattr(ECHT, naam)"},
+    {"kind": "getattr", "line": 273, "expr": "getattr(E.Maten, naam)"}
+   ],
+   "called_by": []
+  }
+ ]
+}

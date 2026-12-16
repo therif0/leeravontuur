@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/venster.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 185,
- "source_sha256": "99ab9b64ef0a86298cae90f9faf663df2baa3438f3a8bf90e8d18c0c4fded0dd",
+ "lines": 190,
+ "source_sha256": "1af2d72a14db27e99ebfd7c3e4756666d9578b760b4f0b656c792cb1a761f735",
  "purpose": "The terminal's handle on the separate clock window: starts the tkinter process, sends it the clock state and receives clicks, keys and the window position.",
  "details": "Klokvenster runs `python -m leeravontuur.venster.klokvenster` as a subprocess and talks to it with one JSON object per line over its stdin/stdout. A reader thread (_lees) puts messages from the window in a queue that Scherm.toets drains through volgende(), so clicks and keys in the window act as if they happened in the terminal. If anything fails (no tkinter, no display, process dies) the object records `kapot` and toon() returns False, after which the terminal draws the clock itself: the child never sees an error. F2 (wissel) lets the child bring the clock into the terminal if the window is not visible. The window position is remembered through the bij_plek callback (stored in the settings by the app).",
  "module_docstring": "Het klokvenster vanuit de terminal: start het tkinter-proces (`venster/klokvenster.py`) en praat ermee.",
@@ -42,7 +42,7 @@
   {
    "name": "Klokvenster",
    "qualname": "Klokvenster",
-   "lines": [22, 185],
+   "lines": [22, 190],
    "bases": [],
    "decorators": [],
    "docstring": "",
@@ -63,20 +63,21 @@
     {"name": "laatste", "line": 34, "scope": "instance", "value_preview": null},
     {"name": "uit", "line": 35, "scope": "instance", "value_preview": null},
     {"name": "_klaar", "line": 36, "scope": "instance", "value_preview": null},
-    {"name": "plek", "line": 179, "scope": "instance", "value_preview": null}
+    {"name": "plek", "line": 184, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.zet_klokvenster", "lines": [106]},
-    {"caller": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [129]},
-    {"caller": "tests/test_klokvenster.py::TestBeheerder.test_geen_start", "lines": [171]},
+    {"caller": "leeravontuur/terminal/app.py::App.zet_klokvenster", "lines": [117]},
+    {"caller": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [137]},
+    {"caller": "tests/test_klokvenster.py::TestBeheerder.test_geen_start", "lines": [178]},
     {
      "caller": "tests/test_klokvenster.py::TestBeheerder.test_het_echte_venster_zonder_beeldscherm",
-     "lines": [181]
+     "lines": [188]
     },
-    {"caller": "tests/test_klokvenster.py::TestBeheerder.test_praten_met_het_proces", "lines": [147]},
+    {"caller": "tests/test_klokvenster.py::TestBeheerder.test_opdracht_in_gebouwde_uitgave", "lines": [147]},
+    {"caller": "tests/test_klokvenster.py::TestBeheerder.test_praten_met_het_proces", "lines": [154]},
     {
      "caller": "tests/test_klokvenster.py::TestBeheerder.test_proces_stopt_dan_klok_in_de_terminal",
-     "lines": [163]
+     "lines": [170]
     }
    ],
    "methods": [
@@ -99,25 +100,46 @@
      "external_calls": ["queue.Queue", "threading.Event"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.zet_klokvenster", "lines": [106]},
-      {"caller": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [129]},
-      {"caller": "tests/test_klokvenster.py::TestBeheerder.test_geen_start", "lines": [171]},
+      {"caller": "leeravontuur/terminal/app.py::App.zet_klokvenster", "lines": [117]},
+      {"caller": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.__init__", "lines": [137]},
+      {"caller": "tests/test_klokvenster.py::TestBeheerder.test_geen_start", "lines": [178]},
       {
        "caller": "tests/test_klokvenster.py::TestBeheerder.test_het_echte_venster_zonder_beeldscherm",
-       "lines": [181]
+       "lines": [188]
       },
-      {"caller": "tests/test_klokvenster.py::TestBeheerder.test_praten_met_het_proces", "lines": [147]},
+      {"caller": "tests/test_klokvenster.py::TestBeheerder.test_opdracht_in_gebouwde_uitgave", "lines": [147]},
+      {"caller": "tests/test_klokvenster.py::TestBeheerder.test_praten_met_het_proces", "lines": [154]},
       {
        "caller": "tests/test_klokvenster.py::TestBeheerder.test_proces_stopt_dan_klok_in_de_terminal",
-       "lines": [163]
+       "lines": [170]
       }
+     ]
+    },
+    {
+     "name": "_opdracht",
+     "qualname": "Klokvenster._opdracht",
+     "kind": "method",
+     "lines": [38, 41],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The command that starts the clock window (also in the frozen .exe).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["getattr"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/venster.py::Klokvenster._start", "lines": [51]}
      ]
     },
     {
      "name": "_start",
      "qualname": "Klokvenster._start",
      "kind": "method",
-     "lines": [40, 56],
+     "lines": [45, 61],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -126,13 +148,14 @@
      "docstring": "",
      "explanation": "Starts the subprocess with the project root on PYTHONPATH and the remembered position in the environment, starts the reader thread, registers stop at exit and waits up to START_S seconds for the 'klaar' message. Returns True when the window is up.",
      "calls": [
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster._mislukt", "lines": [50, 55]},
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster.stop", "lines": [54]}
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster._mislukt", "lines": [55, 60]},
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster._opdracht", "lines": [51]},
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster.stop", "lines": [59]}
      ],
      "unresolved_calls": [
       {
        "expr": "threading.Thread(target=self._lees, daemon=True).start",
-       "lines": [51],
+       "lines": [56],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       }
@@ -153,14 +176,14 @@
      ],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/venster.py::Klokvenster.toon", "lines": [132]}
+      {"caller": "leeravontuur/terminal/venster.py::Klokvenster.toon", "lines": [137]}
      ]
     },
     {
      "name": "_lees",
      "qualname": "Klokvenster._lees",
      "kind": "method",
-     "lines": [58, 82],
+     "lines": [63, 87],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -169,12 +192,12 @@
      "docstring": "",
      "explanation": "Reader thread: parses JSON lines from the window; 'klaar' sets the event, 'fout' marks the window as unavailable without logging, anything else goes to the queue. When the pipe ends unexpectedly it marks the window broken and queues a 'dicht' message so the screen redraws with the clock in the terminal.",
      "calls": [
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster._mislukt", "lines": [69, 80]}
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster._mislukt", "lines": [74, 85]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.uit.put",
-       "lines": [72, 81],
+       "lines": [77, 86],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       }
@@ -187,7 +210,7 @@
      "name": "_mislukt",
      "qualname": "Klokvenster._mislukt",
      "kind": "method",
-     "lines": [84, 89],
+     "lines": [89, 94],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "reden", "kind": "positional", "default": null, "annotation": null},
@@ -198,23 +221,23 @@
      "docstring": "",
      "explanation": "Records why the window does not work (once) and writes it to the error log unless told not to. Always returns False.",
      "calls": [
-      {"target": "leeravontuur/kern/foutlog.py::schrijf", "lines": [88]}
+      {"target": "leeravontuur/kern/foutlog.py::schrijf", "lines": [93]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/venster.py::Klokvenster._lees", "lines": [69, 80]},
-      {"caller": "leeravontuur/terminal/venster.py::Klokvenster._start", "lines": [50, 55]},
-      {"caller": "leeravontuur/terminal/venster.py::Klokvenster._stuur", "lines": [97]},
-      {"caller": "leeravontuur/terminal/venster.py::Klokvenster.stop", "lines": [103]}
+      {"caller": "leeravontuur/terminal/venster.py::Klokvenster._lees", "lines": [74, 85]},
+      {"caller": "leeravontuur/terminal/venster.py::Klokvenster._start", "lines": [55, 60]},
+      {"caller": "leeravontuur/terminal/venster.py::Klokvenster._stuur", "lines": [102]},
+      {"caller": "leeravontuur/terminal/venster.py::Klokvenster.stop", "lines": [108]}
      ]
     },
     {
      "name": "_stuur",
      "qualname": "Klokvenster._stuur",
      "kind": "method",
-     "lines": [91, 97],
+     "lines": [96, 102],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "bericht", "kind": "kwarg", "default": null, "annotation": null}
@@ -224,22 +247,22 @@
      "docstring": "",
      "explanation": "Sends one JSON message to the window; on a broken pipe records the failure and returns False.",
      "calls": [
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster._mislukt", "lines": [97]}
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster._mislukt", "lines": [102]}
      ],
      "unresolved_calls": [],
      "external_calls": [".flush", ".write", "json.dumps"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/venster.py::Klokvenster.beeld_klaar", "lines": [152]},
-      {"caller": "leeravontuur/terminal/venster.py::Klokvenster.toon", "lines": [139]},
-      {"caller": "leeravontuur/terminal/venster.py::Klokvenster.wissel", "lines": [167]}
+      {"caller": "leeravontuur/terminal/venster.py::Klokvenster.beeld_klaar", "lines": [157]},
+      {"caller": "leeravontuur/terminal/venster.py::Klokvenster.toon", "lines": [144]},
+      {"caller": "leeravontuur/terminal/venster.py::Klokvenster.wissel", "lines": [172]}
      ]
     },
     {
      "name": "stop",
      "qualname": "Klokvenster.stop",
      "kind": "method",
-     "lines": [99, 123],
+     "lines": [104, 128],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -248,20 +271,20 @@
      "docstring": "",
      "explanation": "Stops the window: marks it as closed, sends 'stop', closes stdin, waits up to 1.5 s and kills the process if needed; safe to call twice.",
      "calls": [
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster._mislukt", "lines": [103]}
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster._mislukt", "lines": [108]}
      ],
      "unresolved_calls": [],
      "external_calls": [".close", ".flush", ".kill", ".poll", ".wait", ".write", "json.dumps", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/venster.py::Klokvenster._start", "lines": [54]}
+      {"caller": "leeravontuur/terminal/venster.py::Klokvenster._start", "lines": [59]}
      ]
     },
     {
      "name": "toon",
      "qualname": "Klokvenster.toon",
      "kind": "method",
-     "lines": [127, 142],
+     "lines": [132, 147],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "minuten", "kind": "positional", "default": null, "annotation": null},
@@ -277,8 +300,8 @@
      "docstring": "Zet de klok in het venster. Geeft True als dat lukte (dan toont de terminal alleen een verwijzing).",
      "explanation": "Shows the clock in the window with the time, question, clickability, the correct hands, verdict and bottom text. Starts the process on first use; sends only when the state changed (and brings the window to the front when it was hidden or the question changed). Returns True when the window shows it, False when the terminal must draw it.",
      "calls": [
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster._start", "lines": [132]},
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster._stuur", "lines": [139]}
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster._start", "lines": [137]},
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster._stuur", "lines": [144]}
      ],
      "unresolved_calls": [],
      "external_calls": ["int"],
@@ -289,7 +312,7 @@
      "name": "nieuw_beeld",
      "qualname": "Klokvenster.nieuw_beeld",
      "kind": "method",
-     "lines": [144, 145],
+     "lines": [149, 150],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -307,7 +330,7 @@
      "name": "beeld_klaar",
      "qualname": "Klokvenster.beeld_klaar",
      "kind": "method",
-     "lines": [147, 153],
+     "lines": [152, 158],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -316,7 +339,7 @@
      "docstring": "Na het tekenen van een scherm: geen klok meer in beeld? Dan het venster verbergen.",
      "explanation": "Called after drawing a frame: if no clock was shown, hides the window and forgets the last state.",
      "calls": [
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster._stuur", "lines": [152]}
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster._stuur", "lines": [157]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -327,7 +350,7 @@
      "name": "toont",
      "qualname": "Klokvenster.toont",
      "kind": "method",
-     "lines": [155, 157],
+     "lines": [160, 162],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -345,7 +368,7 @@
      "name": "wissel",
      "qualname": "Klokvenster.wissel",
      "kind": "method",
-     "lines": [159, 168],
+     "lines": [164, 173],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -354,7 +377,7 @@
      "docstring": "F2 (of een klik op de verwijzing): ziet het kind het venster niet (bv. een terminal op het volle scherm), dan komt de klok in de terminal; nog eens F2 = terug in het venster.",
      "explanation": "F2: toggles between the clock in the terminal and in the window (hiding the window when moving to the terminal).",
      "calls": [
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster._stuur", "lines": [167]}
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster._stuur", "lines": [172]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -365,7 +388,7 @@
      "name": "volgende",
      "qualname": "Klokvenster.volgende",
      "kind": "method",
-     "lines": [170, 185],
+     "lines": [175, 190],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -374,13 +397,13 @@
      "docstring": "Het volgende bericht uit het venster, of None.",
      "explanation": "Returns the next message from the window or None; a 'dicht' message marks the window closed, a 'plek' message stores the new position and calls the save callback (an error there is logged, never raised).",
      "calls": [
-      {"target": "leeravontuur/kern/foutlog.py::schrijf", "lines": [184]}
+      {"target": "leeravontuur/kern/foutlog.py::schrijf", "lines": [189]}
      ],
      "unresolved_calls": [],
      "external_calls": [".bij_plek", ".get_nowait"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.volgende", "lines": [147]}
+      {"caller": "leeravontuur/terminal/nepscherm.py::NepKlokvenster.volgende", "lines": [155]}
      ]
     }
    ]

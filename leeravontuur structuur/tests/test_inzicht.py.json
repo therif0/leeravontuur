@@ -1,0 +1,698 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_inzicht.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 166,
+ "source_sha256": "8cfb76a8d2e868d06a0d0ff97874829b56363447dcf397b0ed1ab419e6544a78",
+ "purpose": "Tests W3 (0.48): calculating with insight fitted into existing topics (Hoofdrekenen kinds, division with remainder, the error hunter).",
+ "details": "Every new kind in every grade: the right answer is read and approved without a misconception, with an explanation; division with remainder; the misconceptions; the error hunter's first wrong column; snelrekenen only gets bare sums.",
+ "module_docstring": "W3 (0.48): rekenen met inzicht, ingepast in bestaande onderwerpen (werk/wiskunde/README.md, \"Inpassen\").",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["leerjaren"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerjaren.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["Meerkeuze"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["cijferen"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/cijferen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["getallen"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/getallen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["hoofdrekenen"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/hoofdrekenen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["inzicht"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/inzicht.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["vraagstukken"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/vraagstukken.py"],
+   "internal": true
+  },
+  {
+   "module": "fractions",
+   "names": ["Fraction"],
+   "alias": null,
+   "line": 102,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["snelrekenen"],
+   "alias": null,
+   "line": 151,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/snelrekenen.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestAlleSoorten",
+   "qualname": "TestAlleSoorten",
+   "lines": [23, 71],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "Elke nieuwe soort, in elk leerjaar: het juiste antwoord wordt gelezen en goedgekeurd, zonder denkfout; er is uitleg en een tip; de vraag past (108 tekens) en de sleutel geeft een onderwerp.",
+   "explanation": "Every new kind in every grade.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "overloop",
+     "qualname": "TestAlleSoorten.overloop",
+     "kind": "method",
+     "lines": [27, 49],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null},
+      {"name": "soorten", "kind": "positional", "default": null, "annotation": null},
+      {"name": "n", "kind": "positional", "default": "300", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Runs every kind on every grade and checks the right answer.",
+     "calls": [
+      {"target": "tests/test_inzicht.py::soort_van", "lines": [35]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.aangeboden",
+       "lines": [30],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
+       "candidates_count": 1
+      },
+      {"expr": "o.diagnose", "lines": [42], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "o.klad_voor",
+       "lines": [47],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.klad_voor",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.klad_voor",
+        "leeravontuur/kern/wiskunde/hoofdrekenen.py::Tafels.klad_voor",
+        "leeravontuur/kern/wiskunde/klok.py::Klok.klad_voor"
+       ],
+       "candidates_count": 4
+      },
+      {"expr": "o.lees_vraag", "lines": [40], "candidates": [], "candidates_count": 25},
+      {
+       "expr": "o.maak",
+       "lines": [34],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "o.nakijken", "lines": [41], "candidates": [], "candidates_count": 22},
+      {
+       "expr": "o.onderwerp",
+       "lines": [46],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.onderwerp",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "o.onderwerp_van_sleutel", "lines": [45], "candidates": [], "candidates_count": 44},
+      {
+       "expr": "o.oplossing_of_niets",
+       "lines": [48],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.oplossing_of_niets"],
+       "candidates_count": 1
+      },
+      {"expr": "o.tip", "lines": [44], "candidates": [], "candidates_count": 56},
+      {"expr": "o.uitleg", "lines": [44], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [
+      ".assertIn",
+      ".assertIsNone",
+      ".assertIsNotNone",
+      ".assertLessEqual",
+      ".assertTrue",
+      ".subTest",
+      "len",
+      "random.Random",
+      "range",
+      "set"
+     ],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_inzicht.py::TestAlleSoorten.test_foutenjager", "lines": [71]},
+      {"caller": "tests/test_inzicht.py::TestAlleSoorten.test_plusmin", "lines": [56]},
+      {"caller": "tests/test_inzicht.py::TestAlleSoorten.test_rest_kenmerk", "lines": [63]},
+      {"caller": "tests/test_inzicht.py::TestAlleSoorten.test_schatten", "lines": [67]},
+      {"caller": "tests/test_inzicht.py::TestAlleSoorten.test_splitsen", "lines": [59]},
+      {"caller": "tests/test_inzicht.py::TestAlleSoorten.test_tafels", "lines": [52]}
+     ]
+    },
+    {
+     "name": "test_tafels",
+     "qualname": "TestAlleSoorten.test_tafels",
+     "kind": "method",
+     "lines": [51, 53],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The Tafels kinds.",
+     "calls": [
+      {"target": "tests/test_inzicht.py::TestAlleSoorten.overloop", "lines": [52]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "H.TAFELS.parameters",
+       "lines": [53],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertNotIn", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_plusmin",
+     "qualname": "TestAlleSoorten.test_plusmin",
+     "kind": "method",
+     "lines": [55, 56],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The plus/minus kinds.",
+     "calls": [
+      {"target": "tests/test_inzicht.py::TestAlleSoorten.overloop", "lines": [56]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_splitsen",
+     "qualname": "TestAlleSoorten.test_splitsen",
+     "kind": "method",
+     "lines": [58, 60],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The splitting kinds.",
+     "calls": [
+      {"target": "tests/test_inzicht.py::TestAlleSoorten.overloop", "lines": [59]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "H.SPLITSEN.parameters",
+       "lines": [60],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_rest_kenmerk",
+     "qualname": "TestAlleSoorten.test_rest_kenmerk",
+     "kind": "method",
+     "lines": [62, 64],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Remainder and divisibility.",
+     "calls": [
+      {"target": "tests/test_inzicht.py::TestAlleSoorten.overloop", "lines": [63]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "G.DEELBAARHEID.parameters",
+       "lines": [64],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_schatten",
+     "qualname": "TestAlleSoorten.test_schatten",
+     "kind": "method",
+     "lines": [66, 67],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Estimating.",
+     "calls": [
+      {"target": "tests/test_inzicht.py::TestAlleSoorten.overloop", "lines": [67]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_foutenjager",
+     "qualname": "TestAlleSoorten.test_foutenjager",
+     "kind": "method",
+     "lines": [69, 71],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The error hunter.",
+     "calls": [
+      {"target": "tests/test_inzicht.py::TestAlleSoorten.overloop", "lines": [71]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestDelenMetRest",
+   "qualname": "TestDelenMetRest",
+   "lines": [74, 86],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Division with remainder.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_lezen",
+     "qualname": "TestDelenMetRest.test_lezen",
+     "kind": "method",
+     "lines": [75, 78],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Reading '7 r 1' and the like.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::lees_rest", "lines": [78]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_diagnose",
+     "qualname": "TestDelenMetRest.test_diagnose",
+     "kind": "method",
+     "lines": [80, 86],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A remainder too big, and other errors.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::lees_rest", "lines": [85]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_rest", "lines": [81]}
+     ],
+     "unresolved_calls": [
+      {"expr": "H.TAFELS.diagnose", "lines": [84, 85], "candidates": [], "candidates_count": 62},
+      {"expr": "H.TAFELS.lees_vraag", "lines": [86], "candidates": [], "candidates_count": 25}
+     ],
+     "external_calls": [".assertEqual", "random.Random", "str"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestDenkfouten",
+   "qualname": "TestDenkfouten",
+   "lines": [89, 127],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Misconceptions.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "maak",
+     "qualname": "TestDenkfouten.maak",
+     "kind": "method",
+     "lines": [90, 95],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null},
+      {"name": "jaar", "kind": "positional", "default": null, "annotation": null},
+      {"name": "soort", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sleutel", "kind": "positional", "default": "'soort'", "annotation": null},
+      {"name": "vorm", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "n", "kind": "positional", "default": "300", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes a question of a kind.",
+     "calls": [
+      {"target": "tests/test_inzicht.py::soort_van", "lines": [93]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [92],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["AssertionError", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_inzicht.py::TestDenkfouten.test_gelijk_verschil", "lines": [111]},
+      {"caller": "tests/test_inzicht.py::TestDenkfouten.test_rekenvolgorde", "lines": [98]}
+     ]
+    },
+    {
+     "name": "test_rekenvolgorde",
+     "qualname": "TestDenkfouten.test_rekenvolgorde",
+     "kind": "method",
+     "lines": [97, 104],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Order of operations.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_volgorde", "lines": [100]},
+      {"target": "tests/test_inzicht.py::TestDenkfouten.maak", "lines": [98]}
+     ],
+     "unresolved_calls": [
+      {"expr": "H.TAFELS.diagnose", "lines": [99, 104], "candidates": [], "candidates_count": 62}
+     ],
+     "external_calls": [".assertEqual", "decimal.Decimal", "fractions.Fraction", "next", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_namen",
+     "qualname": "TestDenkfouten.test_namen",
+     "kind": "method",
+     "lines": [106, 108],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The operation names.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_namen", "lines": [107]}
+     ],
+     "unresolved_calls": [
+      {"expr": "H.TAFELS.diagnose", "lines": [108], "candidates": [], "candidates_count": 62}
+     ],
+     "external_calls": [".assertEqual", "decimal.Decimal", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_gelijk_verschil",
+     "qualname": "TestDenkfouten.test_gelijk_verschil",
+     "kind": "method",
+     "lines": [110, 112],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The difference stays the same.",
+     "calls": [
+      {"target": "tests/test_inzicht.py::TestDenkfouten.maak", "lines": [111]}
+     ],
+     "unresolved_calls": [
+      {"expr": "H.PLUSMIN.diagnose", "lines": [112], "candidates": [], "candidates_count": 62}
+     ],
+     "external_calls": [".assertEqual", "decimal.Decimal"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_maal_handig",
+     "qualname": "TestDenkfouten.test_maal_handig",
+     "kind": "method",
+     "lines": [114, 118],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Smart multiplying.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_maal_handig", "lines": [115, 117]}
+     ],
+     "unresolved_calls": [
+      {"expr": "H.SPLITSEN.diagnose", "lines": [116, 118], "candidates": [], "candidates_count": 62}
+     ],
+     "external_calls": [".assertEqual", "decimal.Decimal", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_welke_manier_heeft_een_juiste",
+     "qualname": "TestDenkfouten.test_welke_manier_heeft_een_juiste",
+     "kind": "method",
+     "lines": [120, 127],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "'Which calculation gives the same?' always has a right option.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_welke_maal", "lines": [123]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::maak_welke_plusmin", "lines": [122]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::reken", "lines": [125]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::waarde", "lines": [126]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestFoutenjager",
+   "qualname": "TestFoutenjager",
+   "lines": [130, 144],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The error hunter.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_de_eerste_fout",
+     "qualname": "TestFoutenjager.test_de_eerste_fout",
+     "kind": "method",
+     "lines": [131, 144],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De juiste optie is de eerste kolom (van rechts) waar de som van het kind afwijkt.",
+     "explanation": "The right option is the first column (from the right) where the child's sum differs.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/cijferen.py::_cijfers", "lines": [138]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.klad_voor",
+       "lines": [144],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.klad_voor",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.klad_voor",
+        "leeravontuur/kern/wiskunde/hoofdrekenen.py::Tafels.klad_voor",
+        "leeravontuur/kern/wiskunde/klok.py::Klok.klad_voor"
+       ],
+       "candidates_count": 4
+      },
+      {
+       "expr": "o.maak",
+       "lines": [136],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIn",
+      ".assertIsInstance",
+      ".assertNotEqual",
+      ".assertTrue",
+      "all",
+      "decimal.Decimal",
+      "len",
+      "min",
+      "random.Random",
+      "range"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestSnelrekenen",
+   "qualname": "TestSnelrekenen",
+   "lines": [148, 162],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Snelrekenen.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_alleen_kale_sommen",
+     "qualname": "TestSnelrekenen.test_alleen_kale_sommen",
+     "kind": "method",
+     "lines": [149, 162],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Snelrekenen krijgt geen rest, meerkeuze of verhaal (het scherm kan alleen een getal lezen).",
+     "explanation": "Snelrekenen gets no remainder, choice or story (it only reads a number).",
+     "calls": [
+      {"target": "leeravontuur/kern/snelrekenen.py::vraag", "lines": [155]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.lees_vraag", "lines": [158], "candidates": [], "candidates_count": 25},
+      {"expr": "o.nakijken", "lines": [158], "candidates": [], "candidates_count": 22}
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIn",
+      ".assertIsInstance",
+      ".assertLessEqual",
+      ".assertTrue",
+      "len",
+      "random.Random",
+      "range"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "soort_van",
+   "qualname": "soort_van",
+   "kind": "function",
+   "lines": [19, 20],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The kind of a question.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_inzicht.py::TestAlleSoorten.overloop", "lines": [35]},
+    {"caller": "tests/test_inzicht.py::TestDenkfouten.maak", "lines": [93]}
+   ]
+  }
+ ]
+}

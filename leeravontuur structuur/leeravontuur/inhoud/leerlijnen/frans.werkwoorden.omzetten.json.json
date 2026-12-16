@@ -1,0 +1,89 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/leerlijnen/frans.werkwoorden.omzetten.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 69,
+ "source_sha256": "51667fb27acc9365ff39c2ccd49b1e7b88fe963cc0496e07cc31b2234f389937",
+ "purpose": "Learning line for putting a French sentence into the near future or the passé composé (years 5–m1).",
+ "details": "Per school year the parameters of the frans skill frans.werkwoorden.omzetten. Loaded by kern/leerlijnen.py (laad/parameters), which the topic's generator calls with the child's school year; checked by tests/test_leerlijnen.py and turned into the handbook tables by docs/tools/handleiding.py.",
+ "keys": ["vaardigheid", "omschrijving", "doelen", "parameters", "leerlijn"],
+ "shape": {
+  "vaardigheid": "string",
+  "omschrijving": "string",
+  "doelen": {"$list": 1, "$items": "string"},
+  "parameters": {
+   "$keys": ["max_leerjaar", "werkwoorden", "vormen", "stap_voor_stap", "naar", "van", "akkoord_streng"],
+   "$count": 7,
+   "$values": "string"
+  },
+  "leerlijn": {
+   "5": {
+    "max_leerjaar": "number",
+    "werkwoorden": {"$list": 5, "$items": "string"},
+    "vormen": {"$list": 1, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "naar": "string",
+    "van": "string",
+    "akkoord_streng": "boolean"
+   },
+   "6": {
+    "max_leerjaar": "number",
+    "werkwoorden": {"$list": 5, "$items": "string"},
+    "vormen": {"$list": 1, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "naar": "string",
+    "van": "string",
+    "akkoord_streng": "boolean"
+   },
+   "m1": {
+    "max_leerjaar": "number",
+    "werkwoorden": {"$list": 5, "$items": "string"},
+    "vormen": {"$list": 1, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "naar": "string",
+    "van": "string",
+    "akkoord_streng": "boolean"
+   }
+  }
+ },
+ "read_by": [],
+ "field_notes": [
+  {
+   "key": "vaardigheid",
+   "explanation": "The stored skill id this learning line belongs to; the same as the file name. Stored ids are never renamed."
+  },
+  {
+   "key": "omschrijving",
+   "explanation": "A short Dutch description of the skill (shown in the handbook and reports)."
+  },
+  {"key": "doelen", "explanation": "Goals of the skill (a list; empty for most skills)."},
+  {
+   "key": "parameters",
+   "explanation": "The parameters of this skill and their type name (lijst, int, bool, tekst, getal); a value of the leerlijn must match."
+  },
+  {
+   "key": "leerlijn",
+   "explanation": "Per school year (3, 4, 5, 6, m1, m2) the parameter values; a missing or null year means the skill is not offered then (the level cannot be chosen)."
+  },
+  {
+   "key": "parameters.max_leerjaar",
+   "explanation": "The highest school year of the word list or cards that may be asked; items of that year come twice as often."
+  },
+  {
+   "key": "parameters.werkwoorden",
+   "explanation": "The verbs that may be asked ('er' means the regular -er verbs of the list)."
+  },
+  {"key": "parameters.vormen", "explanation": "The figures that occur on the grid."},
+  {
+   "key": "parameters.stap_voor_stap",
+   "explanation": "Whether the step-by-step scheme is the default (false = typing the form directly)."
+  },
+  {"key": "parameters.naar", "explanation": "The tenses a sentence may be put into."},
+  {"key": "parameters.van", "explanation": "The tenses a sentence may start in."},
+  {
+   "key": "parameters.akkoord_streng",
+   "explanation": "When true, the agreement of the past participle with être counts (a missing -e or -s is wrong, not 'Bijna!')."
+  }
+ ]
+}

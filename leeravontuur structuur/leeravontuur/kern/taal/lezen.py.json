@@ -1,0 +1,973 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/taal/lezen.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 449,
+ "source_sha256": "1882d5ffca3df9d3e32cbf7ce1cd43ba68a8235f73cb89260d2b0dfe4cec7022",
+ "purpose": "Taal › Begrijpend lezen: a reading text with questions (Teksten lezen) and short text types (Tekstsoorten).",
+ "details": "The texts are in inhoud/taal/lezen/teksten.json (written by Claude, checked by a reviewer, read by the father). A series = one text: all its questions in a row (Oefenaar: reeks_vragen); after a question with \"waar\": true comes 'Waar staat het?', where the child marks the sentence that holds the answer. A question about the text is multiple choice (input 'leestekst', no second chance); 'Waar staat het?' has input 'leestekst_zin' (the answer is a sentence number from 0 over the whole text; a list line counts as a sentence) and does get a second chance. After checking the answer's sentence lights up (bron); during the question the sentence it is about (licht). The second tip names the paragraph, and the terminal scrolls to it. Tekstsoorten (T9) uses tekstsoorten.json: short pieces (a recipe, a table of contents, a map legend, an e-mail) with separate questions.",
+ "module_docstring": "Taal › Begrijpend lezen (T8, 0.62; werk/taal/begrijpend-lezen.md): een leestekst met vragen. Zonder curses.",
+ "imports": [
+  {"module": "json", "names": [], "alias": null, "line": 13, "resolves_to": [], "internal": false},
+  {"module": "re", "names": [], "alias": null, "line": 14, "resolves_to": [], "internal": false},
+  {
+   "module": "functools",
+   "names": ["lru_cache"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 16, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["Leestekst", "meerkeuze"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["Onderwerp", "Vraag"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["met_punt"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {"module": "random", "names": [], "alias": "_r", "line": 279, "resolves_to": [], "internal": false}
+ ],
+ "imported_by": [
+  "leeravontuur/kern/catalogus.py",
+  "leeravontuur/kern/frans/lezen.py",
+  "leeravontuur/terminal/curriculum/taal.py",
+  "tests/test_f7_frans.py",
+  "tests/test_t8_lezen.py",
+  "tests/test_t9_lezen.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [414, 449]},
+    {"target": "leeravontuur/kern/taal/lezen.py::stuk_van_spiekbrief", "lines": [427]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".resolve", ".with_name", "functools.lru_cache", "pathlib.Path"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "PAD",
+   "line": 22,
+   "value_type": "BinOp",
+   "value_preview": "Path(__file__).resolve().parent.parent.parent / 'inhoud' / 'taal' / '…",
+   "explanation": "Path of teksten.json."
+  },
+  {
+   "name": "PREFIX",
+   "line": 23,
+   "value_type": "Constant",
+   "value_preview": "'lt'",
+   "explanation": "The group prefix (lt/text/question)."
+  },
+  {
+   "name": "PAD_SOORTEN",
+   "line": 24,
+   "value_type": "Call",
+   "value_preview": "PAD.with_name('tekstsoorten.json')",
+   "explanation": "Path of tekstsoorten.json."
+  },
+  {
+   "name": "DENKFOUT_TEKST",
+   "line": 27,
+   "value_type": "Dict",
+   "value_preview": "{'bl_eigen_kennis': 'Dat kan kloppen, maar staat het ook in de tekst?…",
+   "explanation": "Misconception code → what the child sees."
+  },
+  {
+   "name": "DENKFOUTEN",
+   "line": 58,
+   "value_type": "Dict",
+   "value_preview": "{'bl_eigen_kennis': 'kiest wat hij zelf weet, niet wat in de tekst st…",
+   "explanation": "Misconception code → description."
+  },
+  {
+   "name": "TIPS",
+   "line": 90,
+   "value_type": "Dict",
+   "value_preview": "{'letterlijk': 'Het staat er letterlijk. Zoek een belangrijk woord ui…",
+   "explanation": "Kind of question → its tip."
+  },
+  {
+   "name": "TIP_ZONDER_BRON",
+   "line": 117,
+   "value_type": "Dict",
+   "value_preview": "{'hoofdgedachte': 'Lees de titel, de eerste en de laatste alinea nog …",
+   "explanation": "Kind of question → a second tip when there is no source sentence."
+  },
+  {
+   "name": "KOP",
+   "line": 135,
+   "value_type": "Dict",
+   "value_preview": "{'letterlijk': 'SOORTEN VRAGEN', 'tabel': 'SOORTEN VRAGEN', 'conclusi…",
+   "explanation": "Kind of question → its cheat sheet heading."
+  },
+  {
+   "name": "SPIEKBRIEF",
+   "line": 143,
+   "value_type": "List",
+   "value_preview": "[('Begrijpend lezen', 'accent'), ('', ''), ('VOOR HET LEZEN', 'accent…",
+   "explanation": "The cheat sheet lines."
+  },
+  {
+   "name": "WAAR_VRAAG",
+   "line": 197,
+   "value_type": "Constant",
+   "value_preview": "'Waar staat het antwoord? Kies de zin. ({vraag})'",
+   "explanation": "The text of the 'Waar staat het?' question."
+  },
+  {
+   "name": "STOPWOORDEN",
+   "line": 198,
+   "value_type": "Set",
+   "value_preview": "{'waarom', 'wanneer', 'hoeveel', 'welke', 'wordt', 'werd', 'deze', 'd…",
+   "explanation": "Words that don't count when comparing."
+  },
+  {
+   "name": "TEKSTEN_LEZEN",
+   "line": 414,
+   "value_type": "Call",
+   "value_preview": "TekstenLezen()",
+   "explanation": "The topic object."
+  },
+  {
+   "name": "SPIEKBRIEF_SOORTEN",
+   "line": 425,
+   "value_type": "BinOp",
+   "value_preview": "[('Tekstsoorten', 'accent'), ('', '')] + [r for kop in ('SOORTEN TEKS…",
+   "explanation": "The cheat sheet of Tekstsoorten."
+  },
+  {
+   "name": "TEKSTSOORTEN",
+   "line": 449,
+   "value_type": "Call",
+   "value_preview": "Tekstsoorten()",
+   "explanation": "The topic object."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TekstenLezen",
+   "qualname": "TekstenLezen",
+   "lines": [252, 411],
+   "bases": ["Onderwerp"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Teksten lezen' (taal.lezen.teksten); the group prefix 'lt' is stored, never rename it.",
+   "attributes": [
+    {"name": "id", "line": 253, "scope": "class", "value_preview": "'taal.lezen.teksten'"},
+    {"name": "naam", "line": 254, "scope": "class", "value_preview": "'Teksten lezen'"},
+    {
+     "name": "omschrijving",
+     "line": 255,
+     "scope": "class",
+     "value_preview": "'een tekst lezen en vragen beantwoorden'"
+    },
+    {"name": "denkfouten", "line": 256, "scope": "class", "value_preview": "DENKFOUTEN"},
+    {"name": "hele_tekst", "line": 257, "scope": "class", "value_preview": "True"},
+    {"name": "prefix", "line": 258, "scope": "class", "value_preview": "PREFIX"},
+    {"name": "pad", "line": 259, "scope": "class", "value_preview": "PAD"},
+    {"name": "WAAR_VRAAG", "line": 262, "scope": "class", "value_preview": "WAAR_VRAAG"},
+    {
+     "name": "ZIN_FOUT",
+     "line": 263,
+     "scope": "class",
+     "value_preview": "('bl_zelfde_woord', 'bl_terugzoeken')"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "zoek_tekst",
+     "qualname": "TekstenLezen.zoek_tekst",
+     "kind": "method",
+     "lines": [265, 266],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "id_", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A text of this topic by id.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [266]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.maak_met", "lines": [297]},
+      {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.tq", "lines": [327]}
+     ]
+    },
+    {
+     "name": "teksten_voor",
+     "qualname": "TekstenLezen.teksten_voor",
+     "kind": "method",
+     "lines": [269, 270],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The texts of the grade.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::laad", "lines": [270]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["int"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.maak_met", "lines": [301]},
+      {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.reeks_vragen", "lines": [283]}
+     ]
+    },
+    {
+     "name": "reeks_klaar",
+     "qualname": "TekstenLezen.reeks_klaar",
+     "kind": "method",
+     "lines": [272, 274],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vragen", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Whether a series of questions is done.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "reeks_vragen",
+     "qualname": "TekstenLezen.reeks_vragen",
+     "kind": "method",
+     "lines": [276, 292],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vermijd", "kind": "positional", "default": "()", "annotation": null},
+      {"name": "rng", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Alle vragen van één tekst, in volgorde (met 'waar staat het?' na een vraag met waar). Eerst een tekst die het kind nog niet (of lang niet meer) las.",
+     "explanation": "All questions of one text in order (with 'waar staat het?' after a question with waar); first a text the child hasn't read (lately).",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.jaar_voor", "lines": [281]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.parameters", "lines": [282]},
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.teksten_voor", "lines": [283]},
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.vraag", "lines": [288, 291]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", "any"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "maak_met",
+     "qualname": "TekstenLezen.maak_met",
+     "kind": "method",
+     "lines": [294, 304],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The stored question (lt/text/question[/waar]) or a random one.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.teksten_voor", "lines": [301]},
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.vraag", "lines": [304]},
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.zoek_tekst", "lines": [297]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", "bool", "len", "next"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_t9_lezen.py::vaste_stukjes.maak_met", "lines": [188]}
+     ]
+    },
+    {
+     "name": "vraag",
+     "qualname": "TekstenLezen.vraag",
+     "kind": "method",
+     "lines": [306, 324],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "t", "kind": "positional", "default": null, "annotation": null},
+      {"name": "q", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "waar", "kind": "positional", "default": "False", "annotation": null},
+      {"name": "leerjaar", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Builds a question: multiple choice about the text, or choose the sentence where the answer is.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [318]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [315, 320]},
+      {"target": "leeravontuur/kern/taal/lezen.py::eenheden", "lines": [314]},
+      {"target": "leeravontuur/kern/taal/lezen.py::model_van", "lines": [311]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.maak_met", "lines": [304]},
+      {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.reeks_vragen", "lines": [288, 291]}
+     ]
+    },
+    {
+     "name": "tq",
+     "qualname": "TekstenLezen.tq",
+     "kind": "method",
+     "lines": [326, 328],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "(text, question) of a question.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.zoek_tekst", "lines": [327]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["next"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.alinea", "lines": [375]},
+      {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.diagnose", "lines": [351]},
+      {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.tips", "lines": [381]},
+      {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.uitleg", "lines": [363]}
+     ]
+    },
+    {
+     "name": "onderwerp_van_sleutel",
+     "qualname": "TekstenLezen.onderwerp_van_sleutel",
+     "kind": "method",
+     "lines": [330, 332],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The group in a stored key.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "lees_vraag",
+     "qualname": "TekstenLezen.lees_vraag",
+     "kind": "method",
+     "lines": [335, 343],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst_", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Reads the chosen option or sentence number.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["int", "len", "list"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "nakijken",
+     "qualname": "TekstenLezen.nakijken",
+     "kind": "method",
+     "lines": [345, 348],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Checks the choice or the sentence.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "diagnose",
+     "qualname": "TekstenLezen.diagnose",
+     "kind": "method",
+     "lines": [350, 360],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The misconception per kind of question (e.g. a sentence near the answer, a word from the text but not the answer).",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.tq", "lines": [351]},
+      {"target": "leeravontuur/kern/taal/lezen.py::eenheden", "lines": [355]},
+      {"target": "leeravontuur/kern/taal/lezen.py::woorden", "lines": [357]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg",
+     "qualname": "TekstenLezen.uitleg",
+     "kind": "method",
+     "lines": [362, 368],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The explanation of the question, and where the answer stands.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.tq", "lines": [363]},
+      {"target": "leeravontuur/kern/werkwijze.py::met_punt", "lines": [365, 368]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "alinea",
+     "qualname": "TekstenLezen.alinea",
+     "kind": "method",
+     "lines": [371, 376],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De alinea (vanaf 1) waar het antwoord staat, of None.",
+     "explanation": "The paragraph (from 1) where the answer is, or None.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.tq", "lines": [375]},
+      {"target": "leeravontuur/kern/taal/lezen.py::eenheden", "lines": [376]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.tips", "lines": [380]}
+     ]
+    },
+    {
+     "name": "tips",
+     "qualname": "TekstenLezen.tips",
+     "kind": "method",
+     "lines": [378, 402],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Tip 1 per kind of question; tip 2 names the paragraph (or a tip without a source).",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.alinea", "lines": [380]},
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.tq", "lines": [381]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["all", "isinstance", "next", "re.match", "reversed", "sum"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.tip", "lines": [405]}
+     ]
+    },
+    {
+     "name": "tip",
+     "qualname": "TekstenLezen.tip",
+     "kind": "method",
+     "lines": [404, 405],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The first tip.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::TekstenLezen.tips", "lines": [405]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "spiekbrief",
+     "qualname": "TekstenLezen.spiekbrief",
+     "kind": "method",
+     "lines": [407, 408],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet (kinds of questions, how to look back).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kop_op_spiekbrief",
+     "qualname": "TekstenLezen.kop_op_spiekbrief",
+     "kind": "method",
+     "lines": [410, 411],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet part for this kind of question.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Tekstsoorten",
+   "qualname": "Tekstsoorten",
+   "lines": [430, 446],
+   "bases": ["TekstenLezen"],
+   "decorators": [],
+   "docstring": "Taal › Begrijpend lezen › Tekstsoorten (T9, 0.63): een kort stukje (een recept, een inhoudstafel, een kaart met een legende, een e-mail …) met een vraag: wat voor tekst is het, waarvoor dient het, wat lees je eruit? Elke vraag apart (geen …",
+   "explanation": "Topic 'Tekstsoorten' (taal.lezen.tekstsoorten): a short piece with one question (what kind of text, what it's for, what you read from it); also in Gemengd.",
+   "attributes": [
+    {"name": "id", "line": 434, "scope": "class", "value_preview": "'taal.lezen.tekstsoorten'"},
+    {"name": "naam", "line": 435, "scope": "class", "value_preview": "'Tekstsoorten'"},
+    {
+     "name": "omschrijving",
+     "line": 436,
+     "scope": "class",
+     "value_preview": "'herkennen wat voor tekst het is en waarvoor hij dient'"
+    },
+    {"name": "hele_tekst", "line": 437, "scope": "class", "value_preview": "False"},
+    {"name": "prefix", "line": 438, "scope": "class", "value_preview": "'ts'"},
+    {"name": "pad", "line": 439, "scope": "class", "value_preview": "PAD_SOORTEN"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "spiekbrief",
+     "qualname": "Tekstsoorten.spiekbrief",
+     "kind": "method",
+     "lines": [441, 442],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet of the text types.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kop_op_spiekbrief",
+     "qualname": "Tekstsoorten.kop_op_spiekbrief",
+     "kind": "method",
+     "lines": [444, 446],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The part about this text type.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "laad",
+   "qualname": "laad",
+   "kind": "function",
+   "lines": [203, 205],
+   "params": [
+    {"name": "pad", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["lru_cache(maxsize=None)"],
+   "docstring": "De teksten van een JSON-bestand (teksten.json of tekstsoorten.json), als tuple.",
+   "explanation": "The texts of a JSON file (teksten.json or tekstsoorten.json), as a tuple.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".read_text", "json.loads", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.teksten_voor", "lines": [270]},
+    {"caller": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [214]},
+    {"caller": "leeravontuur/kern/taal/lezen.py::teksten", "lines": [210]},
+    {"caller": "tests/test_f7_frans.py::teksten", "lines": [30]},
+    {"caller": "tests/test_t9_lezen.py::stukjes", "lines": [30]}
+   ]
+  },
+  {
+   "name": "teksten",
+   "qualname": "teksten",
+   "kind": "function",
+   "lines": [208, 210],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Alle teksten van Teksten lezen.",
+   "explanation": "All texts of Teksten lezen.",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/lezen.py::laad", "lines": [210]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_t8_lezen.py::TestReeks.test_elke_vraag_heeft_juist_een_juist_antwoord",
+     "lines": [91]
+    },
+    {"caller": "tests/test_t8_lezen.py::TestScherm.test_elke_tekst_past_op_elke_grootte", "lines": [238]},
+    {"caller": "tests/test_t8_lezen.py::TestTeksten.test_elke_vraag_is_volledig_en_eenduidig", "lines": [34]},
+    {
+     "caller": "tests/test_t8_lezen.py::TestTeksten.test_tien_teksten_van_het_5de_in_de_vier_leesdoelen",
+     "lines": [28, 31]
+    },
+    {"caller": "tests/test_t9_lezen.py::TestTeksten.test_de_verhalen_hebben_literatuurvragen", "lines": [50]},
+    {
+     "caller": "tests/test_t9_lezen.py::TestTeksten.test_een_regel_van_een_lijst_past_in_het_vak",
+     "lines": [63]
+    },
+    {"caller": "tests/test_t9_lezen.py::TestTeksten.test_elke_soort_heeft_een_tip_en_een_kop", "lines": [70]},
+    {
+     "caller": "tests/test_t9_lezen.py::TestTeksten.test_het_6de_heeft_tussentitels_en_twee_schrijvers",
+     "lines": [55]
+    },
+    {
+     "caller": "tests/test_t9_lezen.py::TestTeksten.test_tien_teksten_per_leerjaar_in_de_vier_leesdoelen",
+     "lines": [40]
+    },
+    {"caller": "tests/test_t9_lezen.py::TestTekstsoorten.test_stukjes_per_leerjaar_en_vragen", "lines": [125]}
+   ]
+  },
+  {
+   "name": "tekst",
+   "qualname": "tekst",
+   "kind": "function",
+   "lines": [213, 214],
+   "params": [
+    {"name": "id_", "kind": "positional", "default": null, "annotation": null},
+    {"name": "pad", "kind": "positional", "default": "PAD", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "One text by id.",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/lezen.py::laad", "lines": [214]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["next"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.zoek_tekst", "lines": [266]},
+    {
+     "caller": "tests/test_t8_lezen.py::TestReeks.test_een_reeks_is_een_tekst_met_waar_staat_het",
+     "lines": [72]
+    },
+    {
+     "caller": "tests/test_t8_lezen.py::TestReeks.test_een_tabel_of_lijstje_is_geen_alinea",
+     "lines": [133, 136]
+    },
+    {"caller": "tests/test_t8_lezen.py::TestReeks.test_tips_en_de_alinea", "lines": [123]},
+    {
+     "caller": "tests/test_t8_lezen.py::TestReeks.test_waar_staat_het_herkent_een_woord_uit_de_vraag",
+     "lines": [105]
+    },
+    {
+     "caller": "tests/test_t8_lezen.py::TestRegels.test_de_tekst_breekt_af_en_houdt_de_zinnen",
+     "lines": [149]
+    },
+    {"caller": "tests/test_t8_lezen.py::TestScherm.eerste", "lines": [186]},
+    {
+     "caller": "tests/test_t8_lezen.py::TestScherm.test_een_foute_keuze_geeft_de_denkfout_en_de_tip_scrolt",
+     "lines": [208]
+    },
+    {
+     "caller": "tests/test_t8_lezen.py::TestScherm.test_na_de_reeks_de_echte_uitleg_en_de_zin",
+     "lines": [260]
+    },
+    {
+     "caller": "tests/test_t8_lezen.py::TestScherm.test_na_de_tekst_fouten_opnieuw_en_gelijkaardig",
+     "lines": [307]
+    },
+    {"caller": "tests/test_t8_lezen.py::vaste_reeks", "lines": [163]},
+    {
+     "caller": "tests/test_t9_lezen.py::TestBlokken.test_een_gedicht_toont_elke_versregel_apart",
+     "lines": [115]
+    },
+    {
+     "caller": "tests/test_t9_lezen.py::TestBlokken.test_een_tussentitel_staat_direct_boven_zijn_alinea",
+     "lines": [105]
+    },
+    {"caller": "tests/test_t9_lezen.py::TestBlokken.test_regels_onder_elkaar_zijn_geen_tabel", "lines": [100]},
+    {
+     "caller": "tests/test_t9_lezen.py::TestBlokken.test_strofe_tussentitel_en_stappen_in_de_tweede_tip",
+     "lines": [87, 90, 93, 96]
+    },
+    {
+     "caller": "tests/test_t9_lezen.py::TestScherm.test_een_tekst_van_het_4de_met_een_gedicht",
+     "lines": [251]
+    },
+    {
+     "caller": "tests/test_t9_lezen.py::TestScherm.test_tekstsoorten_in_het_menu_met_toetsen_en_muis",
+     "lines": [197]
+    },
+    {
+     "caller": "tests/test_t9_lezen.py::TestScherm.test_tip_2_toont_de_tussentitel_die_ze_noemt",
+     "lines": [231]
+    },
+    {"caller": "tests/test_t9_lezen.py::vaste_stukjes", "lines": [184]}
+   ]
+  },
+  {
+   "name": "regels_van_blok",
+   "qualname": "regels_van_blok",
+   "kind": "function",
+   "lines": [217, 222],
+   "params": [
+    {"name": "a", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De zinnen van een blok: een alinea (lijst van zinnen), {\"lijst\": [regels]} (een tabel of opsomming), {\"strofe\": [versregels]} (een gedicht) of {\"kop\": tussentitel}.",
+   "explanation": "The sentences of a block: a paragraph, {'lijst': lines} (a table or list), {'strofe': verse lines} or {'kop': a heading}.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["isinstance", "list"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/lezen.py::eenheden", "lines": [228]},
+    {"caller": "leeravontuur/kern/taal/lezen.py::model_van", "lines": [240]},
+    {
+     "caller": "tests/test_t9_lezen.py::TestTeksten.test_een_regel_van_een_lijst_past_in_het_vak",
+     "lines": [66]
+    }
+   ]
+  },
+  {
+   "name": "eenheden",
+   "qualname": "eenheden",
+   "kind": "function",
+   "lines": [225, 228],
+   "params": [
+    {"name": "t", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "[(alinea, zin)]: alle zinnen van de tekst op een rij (een regel van een lijst en een tussentitel tellen als een zin).",
+   "explanation": "[(paragraph, sentence)]: all sentences of the text in a row (list lines and headings count as sentences).",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/lezen.py::regels_van_blok", "lines": [228]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["enumerate"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.alinea", "lines": [376]},
+    {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.diagnose", "lines": [355]},
+    {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.vraag", "lines": [314]},
+    {"caller": "leeravontuur/kern/taal/lezen.py::model_van", "lines": [243]},
+    {"caller": "leeravontuur/kern/taal/lezen.py::zoek", "lines": [235]},
+    {"caller": "tests/test_f7_frans.py::TestTeksten.test_elke_vraag_is_volledig_en_eenduidig", "lines": [51]},
+    {
+     "caller": "tests/test_t8_lezen.py::TestReeks.test_elke_vraag_heeft_juist_een_juist_antwoord",
+     "lines": [102]
+    },
+    {
+     "caller": "tests/test_t8_lezen.py::TestReeks.test_waar_staat_het_herkent_een_woord_uit_de_vraag",
+     "lines": [108]
+    },
+    {
+     "caller": "tests/test_t8_lezen.py::TestRegels.test_de_tekst_breekt_af_en_houdt_de_zinnen",
+     "lines": [155, 158]
+    },
+    {"caller": "tests/test_t8_lezen.py::TestTeksten.test_elke_vraag_is_volledig_en_eenduidig", "lines": [35]},
+    {"caller": "tests/test_t9_lezen.py::regels_van", "lines": [34]}
+   ]
+  },
+  {
+   "name": "zoek",
+   "qualname": "zoek",
+   "kind": "function",
+   "lines": [231, 236],
+   "params": [
+    {"name": "t", "kind": "positional", "default": null, "annotation": null},
+    {"name": "fragmenten", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De nummers van de zinnen waar deze stukjes tekst in staan.",
+   "explanation": "The numbers of the sentences that contain these text fragments.",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/lezen.py::eenheden", "lines": [235]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["enumerate", "isinstance", "sorted", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/lezen.py::model_van", "lines": [241, 242]}
+   ]
+  },
+  {
+   "name": "model_van",
+   "qualname": "model_van",
+   "kind": "function",
+   "lines": [239, 245],
+   "params": [
+    {"name": "t", "kind": "positional", "default": null, "annotation": null},
+    {"name": "q", "kind": "positional", "default": "None", "annotation": null},
+    {"name": "waar", "kind": "positional", "default": "False", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The Leestekst model of a text: paragraphs, the lit sentence, the source sentence, the headings.",
+   "calls": [
+    {"target": "leeravontuur/kern/modellen.py::Leestekst", "lines": [245]},
+    {"target": "leeravontuur/kern/taal/lezen.py::eenheden", "lines": [243]},
+    {"target": "leeravontuur/kern/taal/lezen.py::regels_van_blok", "lines": [240]},
+    {"target": "leeravontuur/kern/taal/lezen.py::zoek", "lines": [241, 242]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["enumerate", "isinstance", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.vraag", "lines": [311]},
+    {
+     "caller": "tests/test_t8_lezen.py::TestRegels.test_de_tekst_breekt_af_en_houdt_de_zinnen",
+     "lines": [150]
+    },
+    {
+     "caller": "tests/test_t9_lezen.py::TestBlokken.test_een_gedicht_toont_elke_versregel_apart",
+     "lines": [116]
+    },
+    {
+     "caller": "tests/test_t9_lezen.py::TestBlokken.test_een_tussentitel_staat_direct_boven_zijn_alinea",
+     "lines": [106]
+    }
+   ]
+  },
+  {
+   "name": "woorden",
+   "qualname": "woorden",
+   "kind": "function",
+   "lines": [248, 249],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The meaningful words of a text (4+ letters, no stop words), to compare an answer with the text.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["len", "re.findall"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.diagnose", "lines": [357]}
+   ]
+  },
+  {
+   "name": "stuk_van_spiekbrief",
+   "qualname": "stuk_van_spiekbrief",
+   "kind": "function",
+   "lines": [417, 422],
+   "params": [
+    {"name": "kop", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De regels van één stuk van de spiekbrief (de kop, de regels eronder en een lege regel).",
+   "explanation": "One part of the cheat sheet (heading, lines, an empty line).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["len", "next", "range"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/lezen.py::<module>", "lines": [427]}
+   ]
+  }
+ ]
+}

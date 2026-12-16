@@ -1,0 +1,575 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/frans/zinnen.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 319,
+ "source_sha256": "326a32556b8b10a4d7462275736699162ba6d0b552172f6541c7babe263920a8",
+ "purpose": "Frans › Zinnen en vragen: five card topics (building a sentence, ne … pas, asking questions, answering, joining sentences).",
+ "details": "Hand-written card lists in inhoud/frans/. Zin bouwen is an ordering list with the Dutch sentence as the task; the others are one-click choices. A wrong order is diagnosed as a wrong word order, pas in the wrong place or a wrong est-ce que form. The explanations give the full sentence, its meaning and the rule.",
+ "module_docstring": "Frans › Zinnen en vragen (F6, 0.71; werk/frans/zinnen-vragen-ontkenning.md). Zonder curses.",
+ "imports": [
+  {
+   "module": "leeravontuur.kern.kaartjes",
+   "names": ["juiste", "_woorden"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/kaartjes.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans.kaartjes",
+   "names": ["FransKaartjes", "invullen"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/frans/kaartjes.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/catalogus.py",
+  "leeravontuur/kern/frans/lezen.py",
+  "leeravontuur/terminal/curriculum/frans.py",
+  "tests/test_f6_frans.py",
+  "tests/test_f7_frans.py",
+  "tests/test_f9_frans.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [318]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "DENKFOUTEN",
+   "line": 16,
+   "value_type": "Dict",
+   "value_preview": "{'fr_zin_volgorde': 'de stukken van een Franse zin in een verkeerde v…",
+   "explanation": "Misconception code → description for the report."
+  },
+  {
+   "name": "TEKST",
+   "line": 41,
+   "value_type": "Dict",
+   "value_preview": "{'fr_zin_volgorde': 'Wie doet het? Dat komt eerst, dan het werkwoord,…",
+   "explanation": "Misconception code → what the child sees."
+  },
+  {
+   "name": "VRAAGWOORDEN",
+   "line": 66,
+   "value_type": "Dict",
+   "value_preview": "{'Où': 'waar', 'Quand': 'wanneer', 'Comment': 'hoe', 'Qui': 'wie', 'C…",
+   "explanation": "Question word → Dutch."
+  },
+  {
+   "name": "VOEGWOORDEN",
+   "line": 68,
+   "value_type": "Dict",
+   "value_preview": "{'et': 'en', 'mais': 'maar', 'ou': 'of', 'parce que': 'omdat', \"parce…",
+   "explanation": "Conjunction → Dutch."
+  },
+  {
+   "name": "REDEN",
+   "line": 230,
+   "value_type": "Tuple",
+   "value_preview": "(('Où', 'Où = waar: een plaats.'), ('Quand', 'Quand = wanneer: een ti…",
+   "explanation": "Question word → what it asks (for the explanation)."
+  },
+  {
+   "name": "BOUWEN",
+   "line": 318,
+   "value_type": "Tuple",
+   "value_preview": "(Bouwen(), Ontkennen(), Vragen(), Antwoorden(), Verbinden())",
+   "explanation": "Topic instance."
+  },
+  {
+   "name": "ONTKENNEN",
+   "line": 318,
+   "value_type": "Tuple",
+   "value_preview": "(Bouwen(), Ontkennen(), Vragen(), Antwoorden(), Verbinden())",
+   "explanation": "Topic instance."
+  },
+  {
+   "name": "VRAGEN",
+   "line": 318,
+   "value_type": "Tuple",
+   "value_preview": "(Bouwen(), Ontkennen(), Vragen(), Antwoorden(), Verbinden())",
+   "explanation": "Topic instance."
+  },
+  {
+   "name": "ANTWOORDEN",
+   "line": 318,
+   "value_type": "Tuple",
+   "value_preview": "(Bouwen(), Ontkennen(), Vragen(), Antwoorden(), Verbinden())",
+   "explanation": "Topic instance."
+  },
+  {
+   "name": "VERBINDEN",
+   "line": 318,
+   "value_type": "Tuple",
+   "value_preview": "(Bouwen(), Ontkennen(), Vragen(), Antwoorden(), Verbinden())",
+   "explanation": "Topic instance."
+  },
+  {
+   "name": "ONDERWERPEN",
+   "line": 319,
+   "value_type": "Tuple",
+   "value_preview": "(BOUWEN, ONTKENNEN, VRAGEN, ANTWOORDEN, VERBINDEN)",
+   "explanation": "The five topics in menu order."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "_Zinnen",
+   "qualname": "_Zinnen",
+   "lines": [72, 74],
+   "bases": ["FransKaartjes"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Shared base with the misconceptions.",
+   "attributes": [
+    {"name": "denkfouten", "line": 73, "scope": "class", "value_preview": "DENKFOUTEN"},
+    {"name": "DENKFOUT_TEKST", "line": 74, "scope": "class", "value_preview": "TEKST"}
+   ],
+   "instantiated_by": [],
+   "methods": []
+  },
+  {
+   "name": "Bouwen",
+   "qualname": "Bouwen",
+   "lines": [78, 128],
+   "bases": ["_Zinnen"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Zinnen maken' (ordering).",
+   "attributes": [
+    {"name": "id", "line": 79, "scope": "class", "value_preview": "'frans.zinnen.bouwen'"},
+    {"name": "naam", "line": 80, "scope": "class", "value_preview": "'Zinnen maken'"},
+    {
+     "name": "omschrijving",
+     "line": 81,
+     "scope": "class",
+     "value_preview": "'de stukken van een Franse zin in de juiste volgorde: Je ma…"
+    },
+    {"name": "lijst_pad", "line": 82, "scope": "class", "value_preview": "'frans/bouwen.json'"},
+    {"name": "prefix", "line": 83, "scope": "class", "value_preview": "'zb'"},
+    {
+     "name": "TIPS",
+     "line": 84,
+     "scope": "class",
+     "value_preview": "{'zin': ['Begin met wie het doet (het onderwerp), dan het w…"
+    },
+    {
+     "name": "KOP",
+     "line": 92,
+     "scope": "class",
+     "value_preview": "{'zin': 'DE VOLGORDE', 'ontkennend': 'NE … PAS', 'vraag': '…"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 93,
+     "scope": "class",
+     "value_preview": "[('Frans: een zin bouwen', 'accent'), ('', ''), ('DE VOLGOR…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "Bouwen.tekst",
+     "kind": "method",
+     "lines": [109, 110],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "'Zet de stukken in de juiste volgorde: (<Dutch>)'.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "diagnose_extra",
+     "qualname": "Bouwen.diagnose_extra",
+     "kind": "method",
+     "lines": [112, 120],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Classifies a wrong order: pas not right after the verb, a wrong est-ce que order, or a general word-order mistake.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::_woorden", "lines": [113]},
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [113]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "Bouwen.uitleg_auto",
+     "kind": "method",
+     "lines": [122, 128],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The right sentence and its meaning, with the rule for a negative sentence or a question.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [123]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Ontkennen",
+   "qualname": "Ontkennen",
+   "lines": [132, 180],
+   "bases": ["_Zinnen"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Ne … pas'.",
+   "attributes": [
+    {"name": "id", "line": 133, "scope": "class", "value_preview": "'frans.zinnen.ontkennen'"},
+    {"name": "naam", "line": 134, "scope": "class", "value_preview": "'Ne … pas'"},
+    {
+     "name": "omschrijving",
+     "line": 135,
+     "scope": "class",
+     "value_preview": "\"een zin ontkennend maken: Je ne mange pas. Je n'ai pas de …"
+    },
+    {"name": "lijst_pad", "line": 136, "scope": "class", "value_preview": "'frans/ontkennen.json'"},
+    {"name": "prefix", "line": 137, "scope": "class", "value_preview": "'zo'"},
+    {
+     "name": "TIPS",
+     "line": 138,
+     "scope": "class",
+     "value_preview": "{'ne_pas': ['Twee stukjes: ne vóór het werkwoord, pas er me…"
+    },
+    {
+     "name": "KOP",
+     "line": 144,
+     "scope": "class",
+     "value_preview": "{'ne_pas': 'NE … PAS', 'lidwoord': 'NA PAS: DE', 'plus_jama…"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 145,
+     "scope": "class",
+     "value_preview": "[('Frans: ne … pas', 'accent'), ('', ''), ('NE … PAS', 'acc…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "Ontkennen.tekst",
+     "kind": "method",
+     "lines": [161, 164],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "'Maak ontkennend: <sentence>', or the Dutch sentence for ne … plus / ne … jamais cards.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "Ontkennen.uitleg_auto",
+     "kind": "method",
+     "lines": [166, 180],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The negative sentence and the rule (ne before, pas after the verb; n' before a vowel; de after pas; plus and jamais).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["any"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Vragen",
+   "qualname": "Vragen",
+   "lines": [184, 226],
+   "bases": ["_Zinnen"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Vragen stellen'.",
+   "attributes": [
+    {"name": "id", "line": 185, "scope": "class", "value_preview": "'frans.zinnen.vragen'"},
+    {"name": "naam", "line": 186, "scope": "class", "value_preview": "'Vragen stellen'"},
+    {
+     "name": "omschrijving",
+     "line": 187,
+     "scope": "class",
+     "value_preview": "\"vraagwoorden (où, quand, qui …), est-ce que en qu'est-ce q…"
+    },
+    {"name": "lijst_pad", "line": 188, "scope": "class", "value_preview": "'frans/vragen.json'"},
+    {"name": "prefix", "line": 189, "scope": "class", "value_preview": "'zv'"},
+    {
+     "name": "TIPS",
+     "line": 190,
+     "scope": "class",
+     "value_preview": "{'vraagwoord': ['Lees eerst het antwoord: gaat het over een…"
+    },
+    {
+     "name": "KOP",
+     "line": 196,
+     "scope": "class",
+     "value_preview": "{'vraagwoord': 'VRAAGWOORDEN', 'est_ce_que': 'EST-CE QUE', …"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 197,
+     "scope": "class",
+     "value_preview": "[('Frans: vragen stellen', 'accent'), ('', ''), ('VRAAGWOOR…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "Vragen.tekst",
+     "kind": "method",
+     "lines": [211, 215],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The task: make a question with est-ce que, or pick the question word that fits the answer.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "Vragen.uitleg_auto",
+     "kind": "method",
+     "lines": [217, 226],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The question and its rule (est-ce que before the sentence, or what the question word asks).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/kaartjes.py::invullen", "lines": [221]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Antwoorden",
+   "qualname": "Antwoorden",
+   "lines": [238, 284],
+   "bases": ["_Zinnen"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Antwoorden'.",
+   "attributes": [
+    {"name": "id", "line": 239, "scope": "class", "value_preview": "'frans.zinnen.antwoorden'"},
+    {"name": "naam", "line": 240, "scope": "class", "value_preview": "'Antwoorden'"},
+    {
+     "name": "omschrijving",
+     "line": 241,
+     "scope": "class",
+     "value_preview": "'antwoorden met oui of non, op een vraagwoord en in een ges…"
+    },
+    {"name": "lijst_pad", "line": 242, "scope": "class", "value_preview": "'frans/antwoorden.json'"},
+    {"name": "prefix", "line": 243, "scope": "class", "value_preview": "'za'"},
+    {
+     "name": "TIPS",
+     "line": 244,
+     "scope": "class",
+     "value_preview": "{'ja_nee': ['Oui: zeg de zin gewoon. Non: maak de zin ontke…"
+    },
+    {
+     "name": "KOP",
+     "line": 250,
+     "scope": "class",
+     "value_preview": "{'ja_nee': 'OUI OF NON', 'vraag_antwoord': 'VRAAG EN ANTWOO…"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 251,
+     "scope": "class",
+     "value_preview": "[('Frans: antwoorden', 'accent'), ('', ''), ('OUI OF NON', …"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "Antwoorden.tekst",
+     "kind": "method",
+     "lines": [268, 273],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The task: complete a oui/non answer, pick an answer to a question, or say your line in a dialogue.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "Antwoorden.uitleg_auto",
+     "kind": "method",
+     "lines": [275, 284],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The answer and why it fits (the person changes: tu → je; oui or non; the question word).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["next"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Verbinden",
+   "qualname": "Verbinden",
+   "lines": [288, 315],
+   "bases": ["_Zinnen"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Et, mais, parce que' (year 6).",
+   "attributes": [
+    {"name": "id", "line": 289, "scope": "class", "value_preview": "'frans.zinnen.verbinden'"},
+    {"name": "naam", "line": 290, "scope": "class", "value_preview": "'Et, mais, parce que'"},
+    {
+     "name": "omschrijving",
+     "line": 291,
+     "scope": "class",
+     "value_preview": "'twee zinnen verbinden met et, mais, ou, parce que, alors (…"
+    },
+    {"name": "lijst_pad", "line": 292, "scope": "class", "value_preview": "'frans/verbinden.json'"},
+    {"name": "prefix", "line": 293, "scope": "class", "value_preview": "'zw'"},
+    {
+     "name": "TIPS",
+     "line": 294,
+     "scope": "class",
+     "value_preview": "{s: ['Lees het Nederlands: en, maar, of, omdat, dus?', \"Voo…"
+    },
+    {
+     "name": "KOP",
+     "line": 297,
+     "scope": "class",
+     "value_preview": "{'voegwoord': 'ZINNEN VERBINDEN', 'meer': 'ZINNEN VERBINDEN…"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 298,
+     "scope": "class",
+     "value_preview": "[('Frans: zinnen verbinden', 'accent'), ('', ''), ('ZINNEN …"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "Verbinden.tekst",
+     "kind": "method",
+     "lines": [310, 311],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "'Vul in: <sentence> (<Dutch>)'.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "Verbinden.uitleg_auto",
+     "kind": "method",
+     "lines": [313, 315],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The joined sentence, its meaning and the conjunction's meaning.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/kaartjes.py::invullen", "lines": [315]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

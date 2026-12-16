@@ -1,0 +1,852 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_w9_rasterveld.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 257,
+ "source_sha256": "922fe40877eb11b71e1d7245be100acb02339db8c84e0e0578c9ee8400a48aeb",
+ "purpose": "Tests W9 (0.54, #128): the grid-field extras: fraction × fraction, drawing a bar chart, figure patterns, translating under Spiegelen, a chance experiment.",
+ "details": "Fraction grids (5th and 6th only, right and explanation, misconceptions, the whole screen by clicks), bar charts (grades, labels, misconceptions, drawing labels), figure patterns, translation (no overlap, mirrored instead of moved without a crash, grades) and the chance experiment (tallying, the likeliest bag, grades).",
+ "module_docstring": "W9 (0.54, #128): de extra's op het rasterveld (breuk × breuk, zelf een staafdiagram, figuurpatronen, verschuiven bij Spiegelen) en de kans-simulatie als beeld (turven, zonder punten).",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.instellingen",
+   "names": ["Instellingen"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/instellingen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["Rasterveld", "raster_tekst"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["breuken"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/breuken.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["data"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/data.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["figuurpatronen"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/figuurpatronen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["getallen"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/getallen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["spiegelen"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/spiegelen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["modellen"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.nepscherm",
+   "names": ["NepScherm"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/terminal/nepscherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.rasterveld",
+   "names": ["RasterInvoer", "lees_juist"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["leeravontuur/terminal/rasterveld.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ENTER_TOETS", "Scherm"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "Basis"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["naar"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "Basis"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_schermen",
+   "names": ["naar"],
+   "alias": null,
+   "line": 25,
+   "resolves_to": [],
+   "internal": false
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["range"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "JAREN",
+   "line": 27,
+   "value_type": "Tuple",
+   "value_preview": "('3', '4', '5', '6', 'm1')",
+   "explanation": "The levels."
+  },
+  {
+   "name": "MAX_TEKST",
+   "line": 28,
+   "value_type": "Constant",
+   "value_preview": "108",
+   "explanation": "The longest text."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestBreukRaster",
+   "qualname": "TestBreukRaster",
+   "lines": [47, 97],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Fraction × fraction.",
+   "attributes": [
+    {"name": "O", "line": 48, "scope": "class", "value_preview": "B.BREUK_VAN"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_alleen_5de_en_6de",
+     "qualname": "TestBreukRaster.test_alleen_5de_en_6de",
+     "kind": "method",
+     "lines": [50, 52],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Only 5th and 6th.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.O.parameters",
+       "lines": [51],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_juist_en_uitleg",
+     "qualname": "TestBreukRaster.test_juist_en_uitleg",
+     "kind": "method",
+     "lines": [54, 68],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Right and explanation.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [66]},
+      {"target": "leeravontuur/terminal/rasterveld.py::lees_juist", "lines": [60]},
+      {"target": "tests/test_w9_rasterveld.py::kleur", "lines": [62]},
+      {"target": "tests/test_w9_rasterveld.py::vragen", "lines": [55]}
+     ],
+     "unresolved_calls": [
+      {"expr": "self.O.nakijken", "lines": [63], "candidates": [], "candidates_count": 22},
+      {"expr": "self.O.oplossing", "lines": [68], "candidates": [], "candidates_count": 18},
+      {"expr": "self.O.tip", "lines": [67], "candidates": [], "candidates_count": 56},
+      {"expr": "self.O.uitleg", "lines": [64], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIn",
+      ".assertIsNone",
+      ".assertLessEqual",
+      ".assertTrue",
+      "__import__",
+      "len",
+      "map"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_denkfouten",
+     "qualname": "TestBreukRaster.test_denkfouten",
+     "kind": "method",
+     "lines": [70, 82],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Misconceptions.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::raster_tekst", "lines": [74, 76]},
+      {"target": "tests/test_w9_rasterveld.py::vragen", "lines": [71]}
+     ],
+     "unresolved_calls": [
+      {"expr": "self.O.diagnose", "lines": [75, 78, 79], "candidates": [], "candidates_count": 62},
+      {"expr": "self.O.nakijken", "lines": [80], "candidates": [], "candidates_count": 22}
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertIn", ".assertIsNone", "__import__", "map", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_scherm_met_klik",
+     "qualname": "TestBreukRaster.test_scherm_met_klik",
+     "kind": "method",
+     "lines": [84, 97],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het hele scherm: de vakjes aanklikken (via de klikzone), Enter, juist bewaard.",
+     "explanation": "The whole screen: click the cells, Enter, saved as right.",
+     "calls": [
+      {"target": "leeravontuur/terminal/rasterveld.py::lees_juist", "lines": [87]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "b.speel",
+       "lines": [93],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "o.antwoorden",
+       "lines": [94],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "self.O.maak",
+       "lines": [86],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [
+      ".assertTrue",
+      ".opslag",
+      ".setUp",
+      ".tearDown",
+      "random.Random",
+      "sorted",
+      "test_schermen.Basis",
+      "test_schermen.naar",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestStaafdiagramMaken",
+   "qualname": "TestStaafdiagramMaken",
+   "lines": [100, 142],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Drawing a bar chart.",
+   "attributes": [
+    {"name": "O", "line": 101, "scope": "class", "value_preview": "DA.GRAFIEKEN"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_leerjaren",
+     "qualname": "TestStaafdiagramMaken.test_leerjaren",
+     "kind": "method",
+     "lines": [103, 104],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The grades.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.O.parameters",
+       "lines": [104],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_juist_en_labels",
+     "qualname": "TestStaafdiagramMaken.test_juist_en_labels",
+     "kind": "method",
+     "lines": [106, 119],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Right, and the labels.",
+     "calls": [
+      {"target": "leeravontuur/terminal/rasterveld.py::lees_juist", "lines": [112]},
+      {"target": "tests/test_w9_rasterveld.py::kleur", "lines": [117]},
+      {"target": "tests/test_w9_rasterveld.py::vragen", "lines": [107]}
+     ],
+     "unresolved_calls": [
+      {"expr": "self.O.nakijken", "lines": [118], "candidates": [], "candidates_count": 22},
+      {"expr": "self.O.tip", "lines": [119], "candidates": [], "candidates_count": 56},
+      {"expr": "self.O.uitleg", "lines": [119], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [".assertEqual", ".assertLessEqual", ".assertTrue", "all", "enumerate", "len", "range", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_denkfouten",
+     "qualname": "TestStaafdiagramMaken.test_denkfouten",
+     "kind": "method",
+     "lines": [121, 134],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Misconceptions.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::raster_tekst", "lines": [126, 130]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::_staven", "lines": [126, 130]},
+      {"target": "tests/test_w9_rasterveld.py::vragen", "lines": [123]}
+     ],
+     "unresolved_calls": [
+      {"expr": "self.O.diagnose", "lines": [127, 132], "candidates": [], "candidates_count": 62}
+     ],
+     "external_calls": [".assertEqual", "min", "range", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_tekenen_met_labels",
+     "qualname": "TestStaafdiagramMaken.test_tekenen_met_labels",
+     "kind": "method",
+     "lines": [136, 142],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Labels van 2 tekens: 3 tekens per vakje, de labels op een rij onder het rooster.",
+     "explanation": "Two-character labels: three characters per cell, labels in a row below.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [139]},
+      {"target": "leeravontuur/kern/modellen.py::Rasterveld", "lines": [138]},
+      {"target": "leeravontuur/terminal/modellen.py::teken_model", "lines": [140]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [139]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [139]}
+     ],
+     "unresolved_calls": [
+      {"expr": "s.win.tekst", "lines": [142], "candidates": [], "candidates_count": 38}
+     ],
+     "external_calls": [".assertEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestFiguurpatronen",
+   "qualname": "TestFiguurpatronen",
+   "lines": [145, 189],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Figure patterns.",
+   "attributes": [
+    {"name": "O", "line": 146, "scope": "class", "value_preview": "G.GETALLENLIJN"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_waar",
+     "qualname": "TestFiguurpatronen.test_waar",
+     "kind": "method",
+     "lines": [148, 151],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Where.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.O.parameters",
+       "lines": [150],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_vorm",
+     "qualname": "TestFiguurpatronen.test_elke_vorm",
+     "kind": "method",
+     "lines": [153, 168],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every shape.",
+     "calls": [
+      {"target": "leeravontuur/terminal/rasterveld.py::lees_juist", "lines": [160]},
+      {"target": "tests/test_w9_rasterveld.py::kleur", "lines": [164]},
+      {"target": "tests/test_w9_rasterveld.py::vragen", "lines": [155]}
+     ],
+     "unresolved_calls": [
+      {"expr": "self.O.nakijken", "lines": [165], "candidates": [], "candidates_count": 22},
+      {
+       "expr": "self.O.parameters",
+       "lines": [157],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {"expr": "self.O.tip", "lines": [167], "candidates": [], "candidates_count": 56},
+      {"expr": "self.O.uitleg", "lines": [166], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertIn", ".assertLessEqual", ".assertTrue", "all", "len", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_denkfouten",
+     "qualname": "TestFiguurpatronen.test_denkfouten",
+     "kind": "method",
+     "lines": [170, 181],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Misconceptions.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::raster_tekst", "lines": [177, 179]},
+      {"target": "leeravontuur/terminal/rasterveld.py::lees_juist", "lines": [179]}
+     ],
+     "unresolved_calls": [
+      {"expr": "self.O.diagnose", "lines": [178, 180, 181], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "self.O.maak",
+       "lines": [171, 173],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIsNone", "random.Random", "range", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_tekenen_cijfers_onder_de_figuren",
+     "qualname": "TestFiguurpatronen.test_tekenen_cijfers_onder_de_figuren",
+     "kind": "method",
+     "lines": [183, 189],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Drawing: numbers under the figures.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [185]},
+      {"target": "leeravontuur/terminal/modellen.py::teken_model", "lines": [186]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [185]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [185]}
+     ],
+     "unresolved_calls": [
+      {"expr": "s.win.tekst", "lines": [188], "candidates": [], "candidates_count": 38},
+      {
+       "expr": "self.O.maak",
+       "lines": [184],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestVerschuiven",
+   "qualname": "TestVerschuiven",
+   "lines": [192, 230],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Translating.",
+   "attributes": [
+    {"name": "O", "line": 193, "scope": "class", "value_preview": "SP.SPIEGELEN"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_juist_geen_overlap",
+     "qualname": "TestVerschuiven.test_juist_geen_overlap",
+     "kind": "method",
+     "lines": [195, 211],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Right, no overlap.",
+     "calls": [
+      {"target": "leeravontuur/terminal/rasterveld.py::lees_juist", "lines": [198, 199]},
+      {"target": "tests/test_w9_rasterveld.py::kleur", "lines": [208]},
+      {"target": "tests/test_w9_rasterveld.py::vragen", "lines": [197]}
+     ],
+     "unresolved_calls": [
+      {"expr": "self.O.nakijken", "lines": [209], "candidates": [], "candidates_count": 22},
+      {"expr": "self.O.tip", "lines": [210], "candidates": [], "candidates_count": 56},
+      {"expr": "self.O.uitleg", "lines": [210], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertFalse",
+      ".assertLessEqual",
+      ".assertNotIn",
+      ".assertTrue",
+      "all",
+      "bool",
+      "len",
+      "tuple"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_denkfouten",
+     "qualname": "TestVerschuiven.test_denkfouten",
+     "kind": "method",
+     "lines": [213, 226],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Gespiegeld in plaats van verschoven, of de juiste figuur op een verkeerde plaats (geen crash).",
+     "explanation": "Mirrored instead of moved, or the right figure in the wrong place (no crash).",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::raster_tekst", "lines": [219, 225]},
+      {"target": "leeravontuur/kern/wiskunde/spiegelen.py::spiegel", "lines": [218]},
+      {"target": "leeravontuur/kern/wiskunde/spiegelen.py::vorm", "lines": [220]},
+      {"target": "leeravontuur/terminal/rasterveld.py::lees_juist", "lines": [216, 217]},
+      {"target": "tests/test_w9_rasterveld.py::vragen", "lines": [215]}
+     ],
+     "unresolved_calls": [
+      {"expr": "self.O.diagnose", "lines": [219, 225, 226], "candidates": [], "candidates_count": 62}
+     ],
+     "external_calls": [".assertEqual", ".assertIsNone", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_leerjaren",
+     "qualname": "TestVerschuiven.test_leerjaren",
+     "kind": "method",
+     "lines": [228, 230],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The grades.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.O.parameters",
+       "lines": [229],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestKansExperiment",
+   "qualname": "TestKansExperiment",
+   "lines": [233, 257],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The chance experiment.",
+   "attributes": [
+    {"name": "O", "line": 234, "scope": "class", "value_preview": "DA.KANS"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_turven",
+     "qualname": "TestKansExperiment.test_turven",
+     "kind": "method",
+     "lines": [236, 238],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Tallying.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/data.py::turven", "lines": [237, 238]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_juist_is_de_waarschijnlijkste_zak",
+     "qualname": "TestKansExperiment.test_juist_is_de_waarschijnlijkste_zak",
+     "kind": "method",
+     "lines": [240, 253],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Right is the likeliest bag.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/data.py::_vijf", "lines": [248]},
+      {"target": "tests/test_w9_rasterveld.py::vragen", "lines": [241]}
+     ],
+     "unresolved_calls": [
+      {"expr": "self.O.nakijken", "lines": [250, 252], "candidates": [], "candidates_count": 22},
+      {"expr": "self.O.tip", "lines": [253], "candidates": [], "candidates_count": 56},
+      {"expr": "self.O.uitleg", "lines": [253], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertLessEqual", ".assertTrue", "len", "max", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_leerjaren",
+     "qualname": "TestKansExperiment.test_leerjaren",
+     "kind": "method",
+     "lines": [255, 257],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The grades.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.O.parameters",
+       "lines": [256],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "vragen",
+   "qualname": "vragen",
+   "kind": "function",
+   "lines": [31, 36],
+   "params": [
+    {"name": "o", "kind": "positional", "default": null, "annotation": null},
+    {"name": "soort", "kind": "positional", "default": null, "annotation": null},
+    {"name": "zaden", "kind": "positional", "default": "range(60)", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Questions of a kind.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "o.maak",
+     "lines": [36],
+     "candidates": [
+      "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+      "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+     ],
+     "candidates_count": 3
+    },
+    {
+     "expr": "o.parameters",
+     "lines": [33],
+     "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["random.Random"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_w9_rasterveld.py::TestBreukRaster.test_denkfouten", "lines": [71]},
+    {"caller": "tests/test_w9_rasterveld.py::TestBreukRaster.test_juist_en_uitleg", "lines": [55]},
+    {"caller": "tests/test_w9_rasterveld.py::TestFiguurpatronen.test_elke_vorm", "lines": [155]},
+    {
+     "caller": "tests/test_w9_rasterveld.py::TestKansExperiment.test_juist_is_de_waarschijnlijkste_zak",
+     "lines": [241]
+    },
+    {"caller": "tests/test_w9_rasterveld.py::TestStaafdiagramMaken.test_denkfouten", "lines": [123]},
+    {"caller": "tests/test_w9_rasterveld.py::TestStaafdiagramMaken.test_juist_en_labels", "lines": [107]},
+    {"caller": "tests/test_w9_rasterveld.py::TestVerschuiven.test_denkfouten", "lines": [215]},
+    {"caller": "tests/test_w9_rasterveld.py::TestVerschuiven.test_juist_geen_overlap", "lines": [197]}
+   ]
+  },
+  {
+   "name": "kleur",
+   "qualname": "kleur",
+   "kind": "function",
+   "lines": [39, 44],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null},
+    {"name": "o", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vakjes", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Kleurt de vakjes (met een klik op elk) en drukt Enter: (tekst, gelezen).",
+   "explanation": "Colours the cells by clicks and presses Enter.",
+   "calls": [
+    {"target": "leeravontuur/terminal/rasterveld.py::RasterInvoer.__init__", "lines": [41]}
+   ],
+   "unresolved_calls": [
+    {"expr": "obj.toets", "lines": [43, 44], "candidates": [], "candidates_count": 25}
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_w9_rasterveld.py::TestBreukRaster.test_juist_en_uitleg", "lines": [62]},
+    {"caller": "tests/test_w9_rasterveld.py::TestFiguurpatronen.test_elke_vorm", "lines": [164]},
+    {"caller": "tests/test_w9_rasterveld.py::TestStaafdiagramMaken.test_juist_en_labels", "lines": [117]},
+    {"caller": "tests/test_w9_rasterveld.py::TestVerschuiven.test_juist_geen_overlap", "lines": [208]}
+   ]
+  }
+ ]
+}

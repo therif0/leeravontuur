@@ -2,7 +2,14 @@
 
 This folder explains every file of the project, down to every function and who calls it. It exists so that the
 code can be inspected in full detail without reading it all. First made for version 0.28.0 (commit `6f33a3b`), brought
-up to date for version 0.43.3 (the consistency audit, `werk/afgewerkt/consistentie.md`) and again for version 0.45.1.
+up to date for version 0.43.3 (the consistency audit, `werk/afgewerkt/consistentie.md`), again for version 0.45.1, and
+again for version 0.99.8 (#176).
+
+**How the 0.99.8 update was done** (#176, 16/12): the facts again for every file (575 explained files, 4616
+functions and methods, 658 classes); explanations for every file and function added since 0.45.1 (Taal T1–T11, Frans
+F1–F9, the avatar, the Windows build, the PDCA modules 0–6, Gemengd in Wiskunde), including every test method;
+explanations of functions that no longer exist removed; the counterparts of work files that moved to `werk/afgewerkt/`
+removed. `check.py`: 0 errors. What was noticed while mapping, and not fixed: issue #199 (dead code and duplicates).
 
 **8/12, after 0.45.1:** the work files moved into `werk/wiskunde/`, `werk/taal/` and `werk/frans/` (the subject
 left out of the file name); their counterparts moved with them, and `werk/wiskunde/README.md` (the maths map) was

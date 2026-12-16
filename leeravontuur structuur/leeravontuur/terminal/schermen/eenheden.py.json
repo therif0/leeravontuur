@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/schermen/eenheden.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 148,
- "source_sha256": "8e0d72a48888e4de18deef8c913a9d66a7eb97d3c3dc70889cf51eaabfbe7f2f",
+ "lines": 155,
+ "source_sha256": "3740a8776d1a79311fd59fc0a7ed6774ef60ff6fd66e950ee312bc568ab74912",
  "purpose": "The Maten (unit conversion) screen: an Oefenaar subclass that adds choosing units yourself, level choice and a result that also counts table mistakes.",
  "details": "MatenOefenaar reuses everything of Oefenaar (series, free practice, result, repeat bin) and only adds what Maten does differently: oefen() picks the unit set ('zelf' lets the child tick units, 'alles' mixes everything for the school year, otherwise one category from kern/wiskunde/eenheden), asks the level, remembers the exercise for 'Verder waar je was' (app.onthoud_oefening) and plays the form 'vrij', 'reeks' or 'tabel'; hervat() replays the stored choice. The questions are made lazily one at a time (een_voor_een) by E.Maten. A result row counts as a mistake when the answer was wrong or the unit table was wrong (is_fout), and the mistake lines explain both. herhalen() and spiekbrief() are module-level entry points used by the curriculum registry.",
  "module_docstring": "Eenheden omzetten (Maten): de Oefenaar met de eenhedentabel (terminal/tabel.py).",
@@ -35,10 +35,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern.wiskunde.echt",
+   "names": ["MatenMetEcht"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/wiskunde/echt.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.terminal.oefenaar",
    "names": ["Oefenaar"],
    "alias": null,
-   "line": 14,
+   "line": 15,
    "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
    "internal": true
   },
@@ -46,12 +54,17 @@
    "module": "leeravontuur.terminal.scherm",
    "names": ["ENTER", "ENTER_TOETS", "ESC"],
    "alias": null,
-   "line": 15,
+   "line": 16,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/app.py", "leeravontuur/terminal/curriculum/modi.py", "tests/test_oefenscherm.py"],
+ "imported_by": [
+  "leeravontuur/terminal/app.py",
+  "leeravontuur/terminal/curriculum/modi.py",
+  "tests/test_oefenscherm.py",
+  "tests/test_w5_meten.py"
+ ],
  "module_calls": [
   {
    "scope": "<class MatenOefenaar>",
@@ -67,7 +80,7 @@
   {
    "name": "MatenOefenaar",
    "qualname": "MatenOefenaar",
-   "lines": [18, 135],
+   "lines": [19, 142],
    "bases": ["Oefenaar"],
    "decorators": [],
    "docstring": "",
@@ -75,28 +88,29 @@
    "attributes": [
     {
      "name": "FG_UITLEG",
-     "line": 19,
+     "line": 20,
      "scope": "class",
      "value_preview": "'Met F probeer je dezelfde vragen opnieuw, met G gelijkaard…"
     },
     {
      "name": "rapport_toetsen",
-     "line": 20,
+     "line": 21,
      "scope": "class",
      "value_preview": "{ord('m'): 'menu', ord('M'): 'menu'}"
-    }
+    },
+    {"name": "echt", "line": 45, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [144]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::maten_oefenaar", "lines": [139]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [148]}
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [151]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::maten_oefenaar", "lines": [146]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [155]}
    ],
    "methods": [
     {
      "name": "__init__",
      "qualname": "MatenOefenaar.__init__",
      "kind": "method",
-     "lines": [22, 23],
+     "lines": [23, 24],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "app", "kind": "positional", "default": null, "annotation": null},
@@ -107,22 +121,22 @@
      "docstring": "",
      "explanation": "Creates the Oefenaar with no topics and the domain label 'Meten'; the breadcrumb already includes the topic name.",
      "calls": [
-      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [23]}
+      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [24]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [144]},
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::maten_oefenaar", "lines": [139]},
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [148]}
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [151]},
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::maten_oefenaar", "lines": [146]},
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [155]}
      ]
     },
     {
      "name": "oefen",
      "qualname": "MatenOefenaar.oefen",
      "kind": "method",
-     "lines": [27, 45],
+     "lines": [28, 47],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
@@ -134,15 +148,15 @@
      "docstring": "Eén eenheden-oefening: vorm 'vrij', 'reeks' of 'tabel'; maat = een soort (E.SOORTEN), 'alles' of 'zelf'. Eerst (bij 'zelf') de eenheden aanduiden, dan het niveau. False als het kind onderweg terugging.",
      "explanation": "One conversion exercise of form 'vrij', 'reeks' or 'tabel' for a unit kind, 'alles' or 'zelf'. For 'zelf' first lets the child tick the units; then asks the level, stores the choice as the last exercise and plays it. Returns False when the child went back.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.keuze", "lines": [44]},
-      {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.kies_niveau", "lines": [39]},
-      {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.kies_zelf", "lines": [31]},
-      {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.speel_vorm", "lines": [44]}
+      {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.keuze", "lines": [46]},
+      {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.kies_niveau", "lines": [40]},
+      {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.kies_zelf", "lines": [32]},
+      {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.speel_vorm", "lines": [46]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.app.onthoud_oefening",
-       "lines": [42],
+       "lines": [43],
        "candidates": ["leeravontuur/terminal/app.py::App.onthoud_oefening"],
        "candidates_count": 1
       }
@@ -155,7 +169,7 @@
      "name": "hervat",
      "qualname": "MatenOefenaar.hervat",
      "kind": "method",
-     "lines": [47, 49],
+     "lines": [49, 52],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "data", "kind": "positional", "default": null, "annotation": null}
@@ -165,8 +179,8 @@
      "docstring": "'Verder waar je was': dezelfde oefening als de vorige keer.",
      "explanation": "'Verder waar je was': replays the stored exercise (same form, units, level and label).",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.keuze", "lines": [49]},
-      {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.speel_vorm", "lines": [49]}
+      {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.keuze", "lines": [52]},
+      {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.speel_vorm", "lines": [52]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -177,7 +191,7 @@
      "name": "speel_vorm",
      "qualname": "MatenOefenaar.speel_vorm",
      "kind": "method",
-     "lines": [51, 57],
+     "lines": [54, 62],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
@@ -187,26 +201,27 @@
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "",
+     "docstring": "Maten gemengd (niet in de tabel): af en toe een vraag van Meten in het echt ertussen (0.50).",
      "explanation": "Starts the right Oefenaar method for the form: free practice, a table series (mode 'tabel') or a normal series, with a Maten topic object for the chosen units.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.__init__", "lines": [53, 55, 57]},
-      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.reeks", "lines": [55, 57]},
-      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.vrij_oefenen", "lines": [53]}
+      {"target": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.__init__", "lines": [56]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.__init__", "lines": [56, 60]},
+      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.reeks", "lines": [60, 62]},
+      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.vrij_oefenen", "lines": [58]}
      ],
      "unresolved_calls": [],
-     "external_calls": [],
+     "external_calls": ["getattr"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.hervat", "lines": [49]},
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.oefen", "lines": [44]}
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.hervat", "lines": [52]},
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.oefen", "lines": [46]}
      ]
     },
     {
      "name": "keuze",
      "qualname": "MatenOefenaar.keuze",
      "kind": "method",
-     "lines": [59, 63],
+     "lines": [64, 68],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gekozen", "kind": "positional", "default": null, "annotation": null},
@@ -218,22 +233,22 @@
      "docstring": "",
      "explanation": "Turns the units and level into (units, school year, label); 'alles' becomes all units known in that year.",
      "calls": [
-      {"target": "leeravontuur/kern/leerjaren.py::leerjaar_voor_niveau", "lines": [60]},
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::eenheden_voor", "lines": [62]}
+      {"target": "leeravontuur/kern/leerjaren.py::leerjaar_voor_niveau", "lines": [65]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::eenheden_voor", "lines": [67]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.hervat", "lines": [49]},
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.oefen", "lines": [44]}
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.hervat", "lines": [52]},
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.oefen", "lines": [46]}
      ]
     },
     {
      "name": "kies_niveau",
      "qualname": "MatenOefenaar.kies_niveau",
      "kind": "method",
-     "lines": [65, 72],
+     "lines": [70, 77],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -244,12 +259,12 @@
      "docstring": "",
      "explanation": "Asks the level with the school year named for each level (overrides Oefenaar.kies_niveau: all levels are always possible).",
      "calls": [
-      {"target": "leeravontuur/kern/leerjaren.py::leerjaar_voor_niveau", "lines": [69]}
+      {"target": "leeravontuur/kern/leerjaren.py::leerjaar_voor_niveau", "lines": [74]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.s.menu",
-       "lines": [71],
+       "lines": [76],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -260,14 +275,14 @@
      "external_calls": ["enumerate"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.oefen", "lines": [39]}
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.oefen", "lines": [40]}
      ]
     },
     {
      "name": "kies_zelf",
      "qualname": "MatenOefenaar.kies_zelf",
      "kind": "method",
-     "lines": [74, 114],
+     "lines": [79, 119],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -280,7 +295,7 @@
      "unresolved_calls": [
       {
        "expr": "s.cursor",
-       "lines": [82],
+       "lines": [87],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -290,26 +305,26 @@
       },
       {
        "expr": "s.nieuw",
-       "lines": [83],
+       "lines": [88],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.nieuw"],
        "candidates_count": 1
       },
       {
        "expr": "s.put",
-       "lines": [84, 87, 90, 92],
+       "lines": [89, 92, 95, 97],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.te_klein",
-       "lines": [80],
+       "lines": [85],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.te_klein"],
        "candidates_count": 1
       },
-      {"expr": "s.toets", "lines": [93], "candidates": [], "candidates_count": 17},
+      {"expr": "s.toets", "lines": [98], "candidates": [], "candidates_count": 25},
       {
        "expr": "s.zones.voeg",
-       "lines": [91],
+       "lines": [96],
        "candidates": [
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
         "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
@@ -321,14 +336,14 @@
      "external_calls": ["any", "enumerate", "isinstance", "len", "list", "max", "min", "ord", "set", "sum", "zip"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.oefen", "lines": [31]}
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.oefen", "lines": [32]}
      ]
     },
     {
      "name": "is_fout",
      "qualname": "MatenOefenaar.is_fout",
      "kind": "staticmethod",
-     "lines": [119, 120],
+     "lines": [124, 125],
      "params": [
       {"name": "r", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -346,7 +361,7 @@
      "name": "fout_regels",
      "qualname": "MatenOefenaar.fout_regels",
      "kind": "staticmethod",
-     "lines": [123, 135],
+     "lines": [128, 142],
      "params": [
       {"name": "i", "kind": "positional", "default": null, "annotation": null},
       {"name": "r", "kind": "positional", "default": null, "annotation": null}
@@ -356,17 +371,23 @@
      "docstring": "",
      "explanation": "Result lines for one mistake: the conversion, what the child wrote and the right answer (or a note that the answer was right but the table had errors), the diagnosis, the rule and the table explanation.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [125, 129]},
-      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [130]},
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::diagnose", "lines": [130]},
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [124]},
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::regel_uitleg", "lines": [133]},
-      {"target": "leeravontuur/kern/wiskunde/eenheden.py::tabel_uitleg", "lines": [134]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [132, 136]},
+      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [137]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::diagnose", "lines": [137]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::omzetting", "lines": [131]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::regel_uitleg", "lines": [140]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::tabel_uitleg", "lines": [141]},
+      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.fout_regels", "lines": [130]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
-     "called_by": []
+     "called_by": [
+      {
+       "caller": "tests/test_w5_meten.py::TestMatenGemengd.test_resultaat_met_een_vraag_in_het_echt",
+       "lines": [185]
+      }
+     ]
     }
    ]
   }
@@ -376,7 +397,7 @@
    "name": "maten_oefenaar",
    "qualname": "maten_oefenaar",
    "kind": "function",
-   "lines": [138, 139],
+   "lines": [145, 146],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -384,23 +405,23 @@
    "returns": null,
    "decorators": [],
    "docstring": "",
-   "explanation": "Builds the Oefenaar for Eenheden omzetten with its own conversion-table object.",
+   "explanation": "Makes the Maten oefenaar.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [139]}
+    {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [146]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [441]},
-    {"caller": "leeravontuur/terminal/curriculum/modi.py::_eenheden", "lines": [30]}
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [470]},
+    {"caller": "leeravontuur/terminal/curriculum/modi.py::_eenheden", "lines": [29]}
    ]
   },
   {
    "name": "herhalen",
    "qualname": "herhalen",
    "kind": "function",
-   "lines": [142, 144],
+   "lines": [149, 151],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -411,13 +432,13 @@
    "docstring": "Vragen uit de herhaalbak (met nieuwe getallen), op het eigen leerjaar van het kind; altijd als gewone vraag.",
    "explanation": "Plays repeat-bin items for the conversion skill with new numbers at the child's own school year, as normal questions (not the table).",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.__init__", "lines": [144]},
-    {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [144]}
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.__init__", "lines": [151]},
+    {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [151]}
    ],
    "unresolved_calls": [
     {
      "expr": "MatenOefenaar(app, kr).herhalen",
-     "lines": [144],
+     "lines": [151],
      "candidates": ["leeravontuur/terminal/app.py::App.herhalen", "leeravontuur/terminal/oefenaar.py::Oefenaar.herhalen"],
      "candidates_count": 2
     }
@@ -425,14 +446,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [483]}
+    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [512]}
    ]
   },
   {
    "name": "spiekbrief",
    "qualname": "spiekbrief",
    "kind": "function",
-   "lines": [147, 148],
+   "lines": [154, 155],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -442,16 +463,16 @@
    "docstring": "",
    "explanation": "Shows the Maten cheat sheet.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.__init__", "lines": [148]},
-    {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [148]}
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.__init__", "lines": [155]},
+    {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [155]}
    ],
    "unresolved_calls": [
-    {"expr": "MatenOefenaar(app, kr).spiekbrief", "lines": [148], "candidates": [], "candidates_count": 22}
+    {"expr": "MatenOefenaar(app, kr).spiekbrief", "lines": [155], "candidates": [], "candidates_count": 43}
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/curriculum/modi.py::_spiek_eenheden", "lines": [43]}
+    {"caller": "leeravontuur/terminal/curriculum/modi.py::_spiek_eenheden", "lines": [68]}
    ]
   }
  ]

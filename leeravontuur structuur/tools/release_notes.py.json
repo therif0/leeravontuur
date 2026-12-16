@@ -1,0 +1,97 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tools/release_notes.py",
+ "kind": "python",
+ "layer": "root",
+ "lines": 38,
+ "source_sha256": "70aa2df0ecf02a7efec74a7d7bed3f12474e0ea1e09c2bc68b98975a82002824",
+ "purpose": "Makes the title and the text of a GitHub release from the version's section in CHANGELOG.md.",
+ "details": "Used by the Windows release workflow; writes titel.txt and notities.md to an output folder. Fails when the section is missing or empty, so a release never goes out without notes. Tested by tests/test_release_notes.py.",
+ "module_docstring": "Maak de titel en tekst voor een GitHub-release uit de sectie in CHANGELOG.md.",
+ "imports": [
+  {"module": "argparse", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "re", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 5, "resolves_to": [], "internal": false}
+ ],
+ "imported_by": ["tests/test_release_notes.py"],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "tools/release_notes.py::main", "lines": [38]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["SystemExit"],
+   "dynamic": []
+  }
+ ],
+ "constants": [],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "release_notities",
+   "qualname": "release_notities",
+   "kind": "function",
+   "lines": [8, 20],
+   "params": [
+    {"name": "changelog", "kind": "positional", "default": null, "annotation": null},
+    {"name": "versie", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Geef (titel, tekst) van exact één versie-sectie.",
+   "explanation": "Finds the '## <version>' heading in the changelog text and returns (title, body) up to the next '## '; raises ValueError when the section is missing or empty.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".fullmatch", "ValueError", "enumerate", "len", "next", "range", "re.compile", "re.escape"],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_release_notes.py::TestReleaseNotities.test_leeg_gedeelte_is_een_fout",
+     "lines": [24]
+    },
+    {
+     "caller": "tests/test_release_notes.py::TestReleaseNotities.test_ontbrekende_versie_is_een_fout",
+     "lines": [20]
+    },
+    {
+     "caller": "tests/test_release_notes.py::TestReleaseNotities.test_selecteert_exact_de_gevraagde_sectie",
+     "lines": [10]
+    },
+    {"caller": "tools/release_notes.py::main", "lines": [30]}
+   ]
+  },
+  {
+   "name": "main",
+   "qualname": "main",
+   "kind": "function",
+   "lines": [23, 34],
+   "params": [
+    {"name": "argv", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Command line: version and --uitvoermap; reads CHANGELOG.md next to the tools folder and writes titel.txt and notities.md.",
+   "calls": [
+    {"target": "tools/release_notes.py::release_notities", "lines": [30]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [
+    ".add_argument",
+    ".mkdir",
+    ".parse_args",
+    ".read_text",
+    ".resolve",
+    ".write_text",
+    "argparse.ArgumentParser",
+    "pathlib.Path"
+   ],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tools/release_notes.py::<module>", "lines": [38]}
+   ]
+  }
+ ]
+}

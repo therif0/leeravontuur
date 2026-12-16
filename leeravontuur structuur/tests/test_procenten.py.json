@@ -3,8 +3,8 @@
  "path": "tests/test_procenten.py",
  "kind": "test",
  "layer": "tests",
- "lines": 161,
- "source_sha256": "59459e8f1a7e09001ad918da52be77802dcaa8441e9cdba68350def221e1fb03",
+ "lines": 205,
+ "source_sha256": "7c7fe536c1614f0926cbd09cae4e7e5387579d77b466ebb9d2f2968c0747993a",
  "purpose": "Tests the Procenten topics: generators for every year, diagnosis and the screens (hundred-square, percent strip, cheat sheet).",
  "details": "Covers terminal/kern topics in kern/wiskunde/procenten (P.VELD, P.PROCENT_VAN, P.KORTING, ...), including patched questions for deterministic screen tests.",
  "module_docstring": "",
@@ -93,6 +93,14 @@
    "line": 19,
    "resolves_to": [],
    "internal": false
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["snelrekenen"],
+   "alias": null,
+   "line": 127,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/snelrekenen.py"],
+   "internal": true
   }
  ],
  "imported_by": [],
@@ -153,31 +161,21 @@
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
-      {"expr": "o.lees_vraag", "lines": [40], "candidates": [], "candidates_count": 11},
+      {"expr": "o.lees_vraag", "lines": [40], "candidates": [], "candidates_count": 25},
       {
        "expr": "o.maak",
        "lines": [34],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
-      {
-       "expr": "o.nakijken",
-       "lines": [40],
-       "candidates": [
-        "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
-        "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
-        "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.nakijken",
-        "leeravontuur/kern/wiskunde/eenheden.py::Maten.nakijken",
-        "leeravontuur/kern/wiskunde/klok.py::Klok.nakijken"
-       ],
-       "candidates_count": 5
-      },
-      {"expr": "o.onderwerp_van_sleutel", "lines": [36], "candidates": [], "candidates_count": 25},
-      {"expr": "o.tip", "lines": [38], "candidates": [], "candidates_count": 36},
-      {"expr": "o.uitleg", "lines": [37], "candidates": [], "candidates_count": 39}
+      {"expr": "o.nakijken", "lines": [40], "candidates": [], "candidates_count": 22},
+      {"expr": "o.onderwerp_van_sleutel", "lines": [36], "candidates": [], "candidates_count": 44},
+      {"expr": "o.tip", "lines": [38], "candidates": [], "candidates_count": 56},
+      {"expr": "o.uitleg", "lines": [37], "candidates": [], "candidates_count": 63}
      ],
      "external_calls": [".assertIsNotNone", ".assertTrue", "random.Random", "range"],
      "dynamic": [],
@@ -291,8 +289,8 @@
      ],
      "unresolved_calls": [
       {"expr": "D", "lines": [80, 81, 82, 83], "candidates": [], "candidates_count": 0},
-      {"expr": "P.PROCENT_VAN.diagnose", "lines": [81, 82, 83], "candidates": [], "candidates_count": 37},
-      {"expr": "P.PROCENT_VAN.uitleg", "lines": [84], "candidates": [], "candidates_count": 39}
+      {"expr": "P.PROCENT_VAN.diagnose", "lines": [81, 82, 83], "candidates": [], "candidates_count": 62},
+      {"expr": "P.PROCENT_VAN.uitleg", "lines": [84], "candidates": [], "candidates_count": 63}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -315,8 +313,8 @@
      ],
      "unresolved_calls": [
       {"expr": "D", "lines": [87, 88, 89, 90, 91, 93, 94], "candidates": [], "candidates_count": 0},
-      {"expr": "P.KORTING.diagnose", "lines": [88, 89, 91, 94], "candidates": [], "candidates_count": 37},
-      {"expr": "P.KORTING.uitleg", "lines": [92], "candidates": [], "candidates_count": 39}
+      {"expr": "P.KORTING.diagnose", "lines": [88, 89, 91, 94], "candidates": [], "candidates_count": 62},
+      {"expr": "P.KORTING.uitleg", "lines": [92], "candidates": [], "candidates_count": 63}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -341,22 +339,11 @@
      "unresolved_calls": [
       {"expr": "D", "lines": [97, 98, 99, 101, 102, 103], "candidates": [], "candidates_count": 0},
       {"expr": "F", "lines": [104], "candidates": [], "candidates_count": 0},
-      {"expr": "P.KORTING.lees", "lines": [101], "candidates": [], "candidates_count": 10},
-      {"expr": "P.OMZETTEN.diagnose", "lines": [103, 107], "candidates": [], "candidates_count": 37},
-      {
-       "expr": "P.OMZETTEN.nakijken",
-       "lines": [106],
-       "candidates": [
-        "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
-        "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
-        "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.nakijken",
-        "leeravontuur/kern/wiskunde/eenheden.py::Maten.nakijken",
-        "leeravontuur/kern/wiskunde/klok.py::Klok.nakijken"
-       ],
-       "candidates_count": 5
-      },
-      {"expr": "P.VELD.diagnose", "lines": [98, 99], "candidates": [], "candidates_count": 37},
-      {"expr": "P.VELD.lees", "lines": [100], "candidates": [], "candidates_count": 10}
+      {"expr": "P.KORTING.lees", "lines": [101], "candidates": [], "candidates_count": 11},
+      {"expr": "P.OMZETTEN.diagnose", "lines": [103, 107], "candidates": [], "candidates_count": 62},
+      {"expr": "P.OMZETTEN.nakijken", "lines": [106], "candidates": [], "candidates_count": 22},
+      {"expr": "P.VELD.diagnose", "lines": [98, 99], "candidates": [], "candidates_count": 62},
+      {"expr": "P.VELD.lees", "lines": [100], "candidates": [], "candidates_count": 11}
      ],
      "external_calls": [".assertEqual", ".assertFalse"],
      "dynamic": [],
@@ -367,7 +354,7 @@
   {
    "name": "TestSchermen",
    "qualname": "TestSchermen",
-   "lines": [124, 157],
+   "lines": [124, 169],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -376,10 +363,59 @@
    "instantiated_by": [],
    "methods": [
     {
+     "name": "test_paraat_snelrekenen",
+     "qualname": "TestSchermen.test_paraat_snelrekenen",
+     "kind": "method",
+     "lines": [125, 135],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "0.49: Procent, breuk en kommagetal heeft snelrekenen (paraat): een breuk typ je met /.",
+     "explanation": "0.49: speed practice of fraction, percent and decimal.",
+     "calls": [
+      {"target": "leeravontuur/kern/snelrekenen.py::record", "lines": [135]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "P.OMZETTEN.maak",
+       "lines": [129],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "self.speel",
+       "lines": [132],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertTrue",
+      ".ergens",
+      ".opslag",
+      "random.Random",
+      "test_schermen.naar",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_honderdveld_kleuren",
      "qualname": "TestSchermen.test_honderdveld_kleuren",
      "kind": "method",
-     "lines": [125, 134],
+     "lines": [137, 146],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -388,27 +424,29 @@
      "docstring": "",
      "explanation": "Colouring the hundred-square with r, arrows, Space and a click is checked.",
      "calls": [
-      {"target": "tests/test_procenten.py::kleur_vraag", "lines": [129]},
-      {"target": "tests/test_procenten.py::naar", "lines": [130]}
+      {"target": "tests/test_procenten.py::kleur_vraag", "lines": [141]},
+      {"target": "tests/test_procenten.py::naar", "lines": [142]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [131],
+       "lines": [143],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "self.speel",
-       "lines": [130],
+       "lines": [142],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertTrue", ".ergens", ".opslag", "unittest.mock.patch.object"],
@@ -419,7 +457,7 @@
      "name": "test_rij_met_klik_en_weer_leeg",
      "qualname": "TestSchermen.test_rij_met_klik_en_weer_leeg",
      "kind": "method",
-     "lines": [136, 141],
+     "lines": [148, 153],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -428,27 +466,29 @@
      "docstring": "",
      "explanation": "Clicking a row arrow colours the row; clicking again empties it.",
      "calls": [
-      {"target": "tests/test_procenten.py::kleur_vraag", "lines": [139]},
-      {"target": "tests/test_procenten.py::naar", "lines": [140]}
+      {"target": "tests/test_procenten.py::kleur_vraag", "lines": [151]},
+      {"target": "tests/test_procenten.py::naar", "lines": [152]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [141],
+       "lines": [153],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "self.speel",
-       "lines": [140],
+       "lines": [152],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".opslag", "unittest.mock.patch.object"],
@@ -459,7 +499,7 @@
      "name": "test_procent_van_met_strook",
      "qualname": "TestSchermen.test_procent_van_met_strook",
      "kind": "method",
-     "lines": [143, 153],
+     "lines": [155, 165],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -468,29 +508,31 @@
      "docstring": "",
      "explanation": "The percent-of question shows the percentage strip.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Procentstrook", "lines": [147]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [145]},
-      {"target": "tests/test_procenten.py::naar", "lines": [149]}
+      {"target": "leeravontuur/kern/modellen.py::Procentstrook", "lines": [159]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [157]},
+      {"target": "tests/test_procenten.py::naar", "lines": [161]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [145, 147], "candidates": [], "candidates_count": 0},
+      {"expr": "D", "lines": [157, 159], "candidates": [], "candidates_count": 0},
       {
        "expr": "o.antwoorden",
-       "lines": [150],
+       "lines": [162],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "self.speel",
-       "lines": [149],
+       "lines": [161],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertTrue", ".ergens", ".opslag", "unittest.mock.patch.object"],
@@ -501,7 +543,7 @@
      "name": "test_spiekbrief",
      "qualname": "TestSchermen.test_spiekbrief",
      "kind": "method",
-     "lines": [155, 157],
+     "lines": [167, 169],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -513,15 +555,122 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [156],
+       "lines": [168],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertTrue", ".ergens", "test_schermen.naar_spiekbrief"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestW4",
+   "qualname": "TestW4",
+   "lines": [176, 205],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "0.49: het geheel zoeken, de cijfers overnemen, paraat (snelrekenen).",
+   "explanation": "0.49: the whole, copying digits, by heart.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_geheel",
+     "qualname": "TestW4.test_geheel",
+     "kind": "method",
+     "lines": [179, 189],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Finding the whole.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "P.PROCENT_VAN.diagnose", "lines": [189], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "P.PROCENT_VAN.maak",
+       "lines": [181],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "P.PROCENT_VAN.oplossing", "lines": [186], "candidates": [], "candidates_count": 18}
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertTrue", "decimal.Decimal", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_cijfers_overnemen",
+     "qualname": "TestW4.test_cijfers_overnemen",
+     "kind": "method",
+     "lines": [191, 194],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Copying the digits is a misconception.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "P.OMZETTEN.diagnose", "lines": [194], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "P.OMZETTEN.maak",
+       "lines": [192],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", "decimal.Decimal", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_paraat",
+     "qualname": "TestW4.test_paraat",
+     "kind": "method",
+     "lines": [196, 205],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The by-heart set in all directions.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "P.OMZETTEN.lees_vraag", "lines": [202], "candidates": [], "candidates_count": 25},
+      {
+       "expr": "P.OMZETTEN.maak",
+       "lines": [199],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "P.OMZETTEN.nakijken", "lines": [202], "candidates": [], "candidates_count": 22},
+      {"expr": "P.OMZETTEN.uitleg", "lines": [203], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertTrue", "random.Random", "range", "set"],
      "dynamic": [],
      "called_by": []
     }
@@ -549,8 +698,8 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_procenten.py::TestSchermen.test_honderdveld_kleuren", "lines": [129]},
-    {"caller": "tests/test_procenten.py::TestSchermen.test_rij_met_klik_en_weer_leeg", "lines": [139]}
+    {"caller": "tests/test_procenten.py::TestSchermen.test_honderdveld_kleuren", "lines": [141]},
+    {"caller": "tests/test_procenten.py::TestSchermen.test_rij_met_klik_en_weer_leeg", "lines": [151]}
    ]
   },
   {
@@ -570,9 +719,9 @@
    "external_calls": ["test_schermen.naar"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_procenten.py::TestSchermen.test_honderdveld_kleuren", "lines": [130]},
-    {"caller": "tests/test_procenten.py::TestSchermen.test_procent_van_met_strook", "lines": [149]},
-    {"caller": "tests/test_procenten.py::TestSchermen.test_rij_met_klik_en_weer_leeg", "lines": [140]}
+    {"caller": "tests/test_procenten.py::TestSchermen.test_honderdveld_kleuren", "lines": [142]},
+    {"caller": "tests/test_procenten.py::TestSchermen.test_procent_van_met_strook", "lines": [161]},
+    {"caller": "tests/test_procenten.py::TestSchermen.test_rij_met_klik_en_weer_leeg", "lines": [152]}
    ]
   }
  ]

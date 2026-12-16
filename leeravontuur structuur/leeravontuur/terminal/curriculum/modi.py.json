@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/curriculum/modi.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 62,
- "source_sha256": "bcd94438edc1d5cdfb3d5be235360e912e922e859c278cc1728f1147d7436928",
+ "lines": 103,
+ "source_sha256": "2566b2b5816b349436d475d003596772db75dbec0c84256dc2d32dc8a3648191",
  "purpose": "The starters of the practice modes: each is a function f(app, breadcrumb) that opens an existing screen.",
  "details": "They do what the old menus did after a form was chosen: ask for the level where relevant, remember the exercise for 'Verder' (continue), and start it. Registered in the curriculum as functools.partial objects so the menu can call them. The practice-screen class comes from terminal/beta (the new panel layout for Cijferen when LEERAVONTUUR_BETA=1).",
  "module_docstring": "Starters voor de modi: elk een functie f(app, kruimel) die een bestaand oefenscherm opent.",
@@ -35,7 +35,7 @@
   },
   {
    "module": "leeravontuur.terminal.oefenaar",
-   "names": ["Oefenaar"],
+   "names": ["Oefenaar", "vorm_naam"],
    "alias": null,
    "line": 10,
    "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
@@ -56,28 +56,65 @@
    "line": 12,
    "resolves_to": ["leeravontuur/terminal/schermen/snelrekenen.py"],
    "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen.gemengd",
+   "names": ["Gemengd"],
+   "alias": null,
+   "line": 37,
+   "resolves_to": ["leeravontuur/terminal/schermen/gemengd.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen.gemengd",
+   "names": ["Gemengd"],
+   "alias": null,
+   "line": 42,
+   "resolves_to": ["leeravontuur/terminal/schermen/gemengd.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["uit_het_hoofd"],
+   "alias": null,
+   "line": 54,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/uit_het_hoofd.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ENTER", "ESC"],
+   "alias": null,
+   "line": 58,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/curriculum/taal.py", "leeravontuur/terminal/curriculum/wiskunde.py"],
+ "imported_by": [
+  "leeravontuur/terminal/curriculum/__init__.py",
+  "leeravontuur/terminal/curriculum/frans.py",
+  "leeravontuur/terminal/curriculum/taal.py",
+  "leeravontuur/terminal/curriculum/wiskunde.py"
+ ],
  "module_calls": [],
  "constants": [
   {
-   "name": "_VORM_NAAM",
-   "line": 14,
-   "value_type": "Dict",
-   "value_preview": "{'vrij': 'Vrij oefenen', 'reeks': 'Reeks van 10'}",
-   "explanation": "Display names of the forms of an ordinary exercise."
-  },
-  {
    "name": "_EENHEDEN_VORM",
-   "line": 15,
+   "line": 14,
    "value_type": "Dict",
    "value_preview": "{'vrij': 'Vrij oefenen', 'reeks': 'Reeks van 10', 'tabel': 'Tabel-oef…",
    "explanation": "Display names of the forms of unit conversion."
   },
   {
+   "name": "GEEN_EIGEN_TEKST",
+   "line": 46,
+   "value_type": "List",
+   "value_preview": "[('Er staat nog geen eigen tekst klaar.', 'bold'), ('', ''), ('Je mam…",
+   "explanation": ""
+  },
+  {
    "name": "spiek_eenheden",
-   "line": 62,
+   "line": 103,
    "value_type": "Name",
    "value_preview": "_spiek_eenheden",
    "explanation": "The units cheat-sheet starter (the function itself)."
@@ -90,7 +127,7 @@
    "name": "_oefenaar",
    "qualname": "_oefenaar",
    "kind": "function",
-   "lines": [18, 26],
+   "lines": [17, 25],
    "params": [
     {"name": "vid", "kind": "positional", "default": null, "annotation": null},
     {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
@@ -103,18 +140,19 @@
    "docstring": "",
    "explanation": "Opens the ordinary practice screen for a topic: asks the level, remembers the exercise for Verder and starts the series or free practice.",
    "calls": [
-    {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [20]}
+    {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [19]},
+    {"target": "leeravontuur/terminal/oefenaar.py::vorm_naam", "lines": [20]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.onthoud_oefening",
-     "lines": [24],
+     "lines": [23],
      "candidates": ["leeravontuur/terminal/app.py::App.onthoud_oefening"],
      "candidates_count": 1
     },
     {
      "expr": "scherm.kies_niveau",
-     "lines": [21],
+     "lines": [20],
      "candidates": [
       "leeravontuur/terminal/oefenaar.py::Oefenaar.kies_niveau",
       "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.kies_niveau"
@@ -123,7 +161,7 @@
     },
     {
      "expr": "scherm.start",
-     "lines": [26],
+     "lines": [25],
      "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
      "candidates_count": 2
     }
@@ -136,7 +174,7 @@
    "name": "_eenheden",
    "qualname": "_eenheden",
    "kind": "function",
-   "lines": [29, 30],
+   "lines": [28, 29],
    "params": [
     {"name": "maat", "kind": "positional", "default": null, "annotation": null},
     {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
@@ -148,12 +186,12 @@
    "docstring": "",
    "explanation": "Opens the unit-conversion practice (series, free or table) for the chosen unit kinds.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/eenheden.py::maten_oefenaar", "lines": [30]}
+    {"target": "leeravontuur/terminal/schermen/eenheden.py::maten_oefenaar", "lines": [29]}
    ],
    "unresolved_calls": [
     {
      "expr": "EH.maten_oefenaar(app, kr).oefen",
-     "lines": [30],
+     "lines": [29],
      "candidates": ["leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.oefen"],
      "candidates_count": 1
     }
@@ -166,7 +204,7 @@
    "name": "_snel",
    "qualname": "_snel",
    "kind": "function",
-   "lines": [33, 34],
+   "lines": [32, 33],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
     {"name": "modus", "kind": "positional", "default": null, "annotation": null},
@@ -178,12 +216,12 @@
    "docstring": "",
    "explanation": "Starts a speed-practice round of a kind and mode.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.__init__", "lines": [34]}
+    {"target": "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.__init__", "lines": [33]}
    ],
    "unresolved_calls": [
     {
      "expr": "Snelrekenen(app).ronde",
-     "lines": [34],
+     "lines": [33],
      "candidates": ["leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.ronde"],
      "candidates_count": 1
     }
@@ -193,10 +231,105 @@
    "called_by": []
   },
   {
+   "name": "_gemengd",
+   "qualname": "_gemengd",
+   "kind": "function",
+   "lines": [36, 38],
+   "params": [
+    {"name": "domein_id", "kind": "positional", "default": null, "annotation": null},
+    {"name": "menu", "kind": "positional", "default": null, "annotation": null},
+    {"name": "app", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kr", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Starts Gemengd for a domain.",
+   "calls": [
+    {"target": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.__init__", "lines": [38]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "Gemengd(app, kr).domein",
+     "lines": [38],
+     "candidates": [
+      "leeravontuur/kern/vaardigheden.py::Vaardigheid.domein",
+      "leeravontuur/terminal/schermen/gemengd.py::Gemengd.domein"
+     ],
+     "candidates_count": 2
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_vak_gemengd",
+   "qualname": "_vak_gemengd",
+   "kind": "function",
+   "lines": [41, 43],
+   "params": [
+    {"name": "vak_id", "kind": "positional", "default": null, "annotation": null},
+    {"name": "app", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kr", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Starts Gemengd for a whole subject.",
+   "calls": [
+    {"target": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.__init__", "lines": [43]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "Gemengd(app, kr).vak",
+     "lines": [43],
+     "candidates": [
+      "leeravontuur/kern/vaardigheden.py::Vaardigheid.vak",
+      "leeravontuur/terminal/schermen/gemengd.py::Gemengd.vak"
+     ],
+     "candidates_count": 2
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_met_eigen_tekst",
+   "qualname": "_met_eigen_tekst",
+   "kind": "function",
+   "lines": [52, 59],
+   "params": [
+    {"name": "starter", "kind": "positional", "default": null, "annotation": null},
+    {"name": "app", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kr", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Mijn eigen tekst (Frans › Van buiten leren): alleen als de ouder er een klaarzette, anders zeggen hoe.",
+   "explanation": "Starts 'Mijn eigen tekst' only if the parent set one, else says how.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/uit_het_hoofd.py::heeft_woorden", "lines": [55]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "app.s.lezer",
+     "lines": [59],
+     "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
+     "candidates_count": 1
+    },
+    {"expr": "starter", "lines": [56], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
    "name": "_spiek_oefenaar",
    "qualname": "_spiek_oefenaar",
    "kind": "function",
-   "lines": [37, 39],
+   "lines": [62, 64],
    "params": [
     {"name": "vid", "kind": "positional", "default": null, "annotation": null},
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
@@ -207,10 +340,10 @@
    "docstring": "",
    "explanation": "Opens a topic's cheat sheet from the menu.",
    "calls": [
-    {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [39]}
+    {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [64]}
    ],
    "unresolved_calls": [
-    {"expr": "Oefenaar(app, kr, [o], '').spiekbrief", "lines": [39], "candidates": [], "candidates_count": 22}
+    {"expr": "Oefenaar(app, kr, [o], '').spiekbrief", "lines": [64], "candidates": [], "candidates_count": 43}
    ],
    "external_calls": [],
    "dynamic": [],
@@ -220,7 +353,7 @@
    "name": "_spiek_eenheden",
    "qualname": "_spiek_eenheden",
    "kind": "function",
-   "lines": [42, 43],
+   "lines": [67, 68],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -230,7 +363,7 @@
    "docstring": "",
    "explanation": "Opens the units cheat sheet.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [43]}
+    {"target": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [68]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -241,7 +374,7 @@
    "name": "oefenaar",
    "qualname": "oefenaar",
    "kind": "function",
-   "lines": [46, 47],
+   "lines": [71, 72],
    "params": [
     {"name": "vid", "kind": "positional", "default": null, "annotation": null},
     {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
@@ -256,15 +389,19 @@
    "external_calls": ["functools.partial"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/curriculum/taal.py::oefenaar", "lines": [17]},
-    {"caller": "leeravontuur/terminal/curriculum/wiskunde.py::oefenaar", "lines": [20]}
+    {"caller": "leeravontuur/terminal/curriculum/frans.py::<module>", "lines": [93]},
+    {"caller": "leeravontuur/terminal/curriculum/frans.py::oefenaar", "lines": [73]},
+    {"caller": "leeravontuur/terminal/curriculum/frans.py::van_buiten", "lines": [60]},
+    {"caller": "leeravontuur/terminal/curriculum/taal.py::<module>", "lines": [86]},
+    {"caller": "leeravontuur/terminal/curriculum/taal.py::oefenaar", "lines": [28]},
+    {"caller": "leeravontuur/terminal/curriculum/wiskunde.py::oefenaar", "lines": [25]}
    ]
   },
   {
    "name": "eenheden",
    "qualname": "eenheden",
    "kind": "function",
-   "lines": [50, 51],
+   "lines": [75, 76],
    "params": [
     {"name": "maat", "kind": "positional", "default": null, "annotation": null},
     {"name": "vorm", "kind": "positional", "default": null, "annotation": null}
@@ -278,14 +415,14 @@
    "external_calls": ["functools.partial"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/curriculum/wiskunde.py::maat", "lines": [35]}
+    {"caller": "leeravontuur/terminal/curriculum/wiskunde.py::maat", "lines": [40]}
    ]
   },
   {
    "name": "snel",
    "qualname": "snel",
    "kind": "function",
-   "lines": [54, 55],
+   "lines": [79, 80],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null},
     {"name": "modus", "kind": "positional", "default": null, "annotation": null}
@@ -299,15 +436,77 @@
    "external_calls": ["functools.partial"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/curriculum/wiskunde.py::<module>", "lines": [69]},
-    {"caller": "leeravontuur/terminal/curriculum/wiskunde.py::oefenaar", "lines": [23]}
+    {"caller": "leeravontuur/terminal/curriculum/wiskunde.py::<module>", "lines": [78]},
+    {"caller": "leeravontuur/terminal/curriculum/wiskunde.py::oefenaar", "lines": [28]}
+   ]
+  },
+  {
+   "name": "gemengd",
+   "qualname": "gemengd",
+   "kind": "function",
+   "lines": [83, 86],
+   "params": [
+    {"name": "domein_id", "kind": "positional", "default": null, "annotation": null},
+    {"name": "menu", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Gemengd in het menu van een domein: de onderwerpen van dat domein door elkaar (een reeks van 10). menu = het item als het elders staat (Frans › Door elkaar › Alle woorden), zodat \"Verder\" daar terugkomt.",
+   "explanation": "The Gemengd mode of a domain (a series of 10); menu = the item when it lives elsewhere, so Verder returns there.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["functools.partial"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/curriculum/__init__.py::gemengd_onderwerp", "lines": [62]},
+    {"caller": "leeravontuur/terminal/curriculum/frans.py::<module>", "lines": [105]}
+   ]
+  },
+  {
+   "name": "vak_gemengd",
+   "qualname": "vak_gemengd",
+   "kind": "function",
+   "lines": [89, 91],
+   "params": [
+    {"name": "vak_id", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Door elkaar › Heel <vak>: alle domeinen van een vak door elkaar (Frans, F8).",
+   "explanation": "The mode for all domains of a subject mixed (Frans, F8).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["functools.partial"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/curriculum/frans.py::<module>", "lines": [103]}
+   ]
+  },
+  {
+   "name": "met_eigen_tekst",
+   "qualname": "met_eigen_tekst",
+   "kind": "function",
+   "lines": [94, 96],
+   "params": [
+    {"name": "starter", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een starter (een modus of de spiekbrief) die alleen start als er een eigen tekst klaarstaat.",
+   "explanation": "Wraps a starter so it only starts when an own text is ready.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["functools.partial"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/curriculum/frans.py::van_buiten", "lines": [63, 64]}
    ]
   },
   {
    "name": "spiek_oefenaar",
    "qualname": "spiek_oefenaar",
    "kind": "function",
-   "lines": [58, 59],
+   "lines": [99, 100],
    "params": [
     {"name": "vid", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -320,8 +519,12 @@
    "external_calls": ["functools.partial"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/curriculum/taal.py::oefenaar", "lines": [18]},
-    {"caller": "leeravontuur/terminal/curriculum/wiskunde.py::oefenaar", "lines": [25]}
+    {"caller": "leeravontuur/terminal/curriculum/frans.py::<module>", "lines": [94]},
+    {"caller": "leeravontuur/terminal/curriculum/frans.py::oefenaar", "lines": [74]},
+    {"caller": "leeravontuur/terminal/curriculum/frans.py::van_buiten", "lines": [61]},
+    {"caller": "leeravontuur/terminal/curriculum/taal.py::<module>", "lines": [86]},
+    {"caller": "leeravontuur/terminal/curriculum/taal.py::oefenaar", "lines": [29]},
+    {"caller": "leeravontuur/terminal/curriculum/wiskunde.py::oefenaar", "lines": [30]}
    ]
   }
  ]

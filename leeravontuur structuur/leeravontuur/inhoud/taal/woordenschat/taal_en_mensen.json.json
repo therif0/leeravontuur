@@ -1,0 +1,42 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/taal/woordenschat/taal_en_mensen.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 87,
+ "source_sha256": "5d49b612bdbd060fe5d9b04492c97394950b6c1cd724bcd3746141e27f6c982e",
+ "purpose": "Cards about language and people: formal and informal, polite requests, communication, varieties of Dutch, body language, language families.",
+ "details": "Read by kern/kaartjes.py (the shared card topic) through the topic class in kern/taal/woordenschat.py; checked by tests/test_t6_woordenschat.py.",
+ "keys": ["lijst", "kaartjes"],
+ "shape": {
+  "lijst": "string",
+  "kaartjes": {"$list": 82, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/taal/woordenschat.py"],
+ "field_notes": [
+  {
+   "key": "lijst",
+   "explanation": "Name of the list as shown in the handbook and the parent's 'Eigen inhoud' view."
+  },
+  {"key": "kaartjes", "explanation": "The cards; each card is one question."},
+  {
+   "key": "kaartjes[].id",
+   "explanation": "Stable id of the card; it is part of the stored question key, so it is never renamed."
+  },
+  {
+   "key": "kaartjes[].soort",
+   "explanation": "Kind of card; the learning line's `soorten` chooses which kinds may be asked. Here: formeel, beleefd, communicatie, taalsoort, lichaamstaal, taalfamilie, taalwereld."
+  },
+  {
+   "key": "kaartjes[].leerjaar",
+   "explanation": "First school year the card may be asked; the cards of the highest allowed year come twice as often."
+  },
+  {"key": "kaartjes[].juist", "explanation": "The right answer."},
+  {
+   "key": "kaartjes[].fout",
+   "explanation": "Wrong options for the multiple choice, each with the code of the misconception it shows ('' = no specific misconception)."
+  },
+  {"key": "kaartjes[].vraag", "explanation": "The question."},
+  {"key": "kaartjes[].uitleg", "explanation": "Explanation after the answer."}
+ ]
+}

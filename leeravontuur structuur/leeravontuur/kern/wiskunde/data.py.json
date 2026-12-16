@@ -1,0 +1,1199 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/wiskunde/data.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 571,
+ "source_sha256": "756c61e19ee3b6c577f2dd47a6c6104aa9bd9696a39b222e774fd277d9050e17",
+ "purpose": "Wiskunde › Data, kans en logica (W6, 0.51): the tenth domain of Wiskunde.",
+ "details": "Three topics. Tabellen en grafieken: read a bar chart, a line chart and a table; the median from L6; since W9 (0.54) also drawing a bar chart yourself on the grid field. Kans: certain, possible or impossible; which has the biggest chance; the chance as a fraction; since W9 a simulation (the computer draws a marble 20 times, shown as tally marks: which bag was it most likely?). Sorteren en logica: where a number goes in a Venn diagram, the odd one out, reasoning about who is the biggest/oldest.",
+ "module_docstring": "Data, kans en logica (W6, 0.51): het tiende domein van Wiskunde.",
+ "imports": [
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {
+   "module": "fractions",
+   "names": ["Fraction"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["Diagram", "Rasterveld", "Tabel", "meerkeuze", "raster_tekst"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["Onderwerp", "Vraag"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/catalogus.py",
+  "leeravontuur/terminal/curriculum/wiskunde.py",
+  "tests/test_w6_data.py",
+  "tests/test_w9_rasterveld.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [569, 570, 571]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["frozenset"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {"name": "D", "line": 14, "value_type": "Name", "value_preview": "Decimal", "explanation": "Decimal."},
+  {
+   "name": "DAGEN",
+   "line": 18,
+   "value_type": "List",
+   "value_preview": "['ma', 'di', 'wo', 'do', 'vr']",
+   "explanation": "The school days, short."
+  },
+  {
+   "name": "STAVEN",
+   "line": 20,
+   "value_type": "List",
+   "value_preview": "[('Gelezen boeken per dag', DAGEN, 'boeken', 'Hoeveel boeken las de k…",
+   "explanation": "Bar chart subjects (title, unit, step)."
+  },
+  {
+   "name": "LIJNEN",
+   "line": 32,
+   "value_type": "List",
+   "value_preview": "[('Temperatuur (°C)', ['8u', '10u', '12u', '14u', '16u'], '°C', 'Hoe …",
+   "explanation": "Line chart subjects."
+  },
+  {
+   "name": "MAKEN_RIJEN",
+   "line": 40,
+   "value_type": "Constant",
+   "value_preview": "8",
+   "explanation": "Maximum height of a self-drawn bar chart (fits the Vraag box at 80×24)."
+  },
+  {
+   "name": "KLASSEN",
+   "line": 41,
+   "value_type": "List",
+   "value_preview": "['5A', '5B', '5C']",
+   "explanation": "Class names for the table."
+  },
+  {
+   "name": "SPORTEN",
+   "line": 42,
+   "value_type": "List",
+   "value_preview": "['lopen', 'springen', 'werpen']",
+   "explanation": "Sports for the table."
+  },
+  {
+   "name": "VOLUIT",
+   "line": 43,
+   "value_type": "Dict",
+   "value_preview": "{'ma': 'maandag', 'di': 'dinsdag', 'wo': 'woensdag', 'do': 'donderdag…",
+   "explanation": "Short day → full name."
+  },
+  {
+   "name": "MEDIAAN",
+   "line": 44,
+   "value_type": "List",
+   "value_preview": "['De punten van {n} kinderen op een toets', 'Zoveel minuten lazen {n}…",
+   "explanation": "Median question texts."
+  },
+  {
+   "name": "KLEUREN",
+   "line": 49,
+   "value_type": "List",
+   "value_preview": "['rode', 'blauwe', 'groene', 'gele']",
+   "explanation": "Marble colours."
+  },
+  {
+   "name": "ZEKER",
+   "line": 50,
+   "value_type": "Tuple",
+   "value_preview": "('zeker', 'mogelijk', 'onmogelijk')",
+   "explanation": ""
+  },
+  {
+   "name": "MOGELIJK",
+   "line": 50,
+   "value_type": "Tuple",
+   "value_preview": "('zeker', 'mogelijk', 'onmogelijk')",
+   "explanation": ""
+  },
+  {
+   "name": "ONMOGELIJK",
+   "line": 50,
+   "value_type": "Tuple",
+   "value_preview": "('zeker', 'mogelijk', 'onmogelijk')",
+   "explanation": ""
+  },
+  {
+   "name": "EVEN_VEEL",
+   "line": 51,
+   "value_type": "Constant",
+   "value_preview": "'evenveel kans'",
+   "explanation": "The 'equal chance' option."
+  },
+  {
+   "name": "DOBBELSTEEN",
+   "line": 52,
+   "value_type": "List",
+   "value_preview": "[('een 6', 1), ('een even getal', 3), ('meer dan 4', 2), ('minder dan…",
+   "explanation": "Die events and how many faces give them."
+  },
+  {
+   "name": "KENMERKEN",
+   "line": 57,
+   "value_type": "Dict",
+   "value_preview": "{'even': lambda n: n % 2 == 0, 'oneven': lambda n: n % 2 == 1, 'deelb…",
+   "explanation": "Number property → its test."
+  },
+  {
+   "name": "NIET_SAMEN",
+   "line": 66,
+   "value_type": "Set",
+   "value_preview": "{frozenset({'even', 'oneven'}), frozenset({'even', 'een veelvoud van …",
+   "explanation": "Property pairs that can't overlap (no Venn with them)."
+  },
+  {
+   "name": "VAKKEN",
+   "line": 69,
+   "value_type": "List",
+   "value_preview": "['in A, niet in B', 'in B, niet in A', 'in A en in B (het midden)', '…",
+   "explanation": "The four parts of a Venn diagram."
+  },
+  {
+   "name": "VENN",
+   "line": 70,
+   "value_type": "List",
+   "value_preview": "[' ┌───────────────┐', ' │ A ┌───────┼───────┐', ' │ │ A en B│ B │', …",
+   "explanation": "The drawn Venn diagram."
+  },
+  {
+   "name": "GROEPEN",
+   "line": 76,
+   "value_type": "List",
+   "value_preview": "['even', 'oneven', 'deelbaar door 3', 'deelbaar door 5', 'een veelvou…",
+   "explanation": "The properties for the odd-one-out question."
+  },
+  {
+   "name": "NAMEN",
+   "line": 77,
+   "value_type": "List",
+   "value_preview": "['Lies', 'Tom', 'Ann', 'Sam', 'Noor', 'Daan', 'Emma', 'Wout']",
+   "explanation": "Names for reasoning questions."
+  },
+  {
+   "name": "VERGELIJK",
+   "line": 78,
+   "value_type": "List",
+   "value_preview": "[('groter', 'het grootst', 'het kleinst'), ('ouder', 'het oudst', 'he…",
+   "explanation": "Comparison words (groter, het grootst, het kleinst …)."
+  },
+  {
+   "name": "TREKKEN",
+   "line": 318,
+   "value_type": "Constant",
+   "value_preview": "20",
+   "explanation": "How many draws the simulation makes."
+  },
+  {
+   "name": "GRAFIEKEN",
+   "line": 569,
+   "value_type": "Call",
+   "value_preview": "Grafieken()",
+   "explanation": "The topic object."
+  },
+  {
+   "name": "KANS",
+   "line": 570,
+   "value_type": "Call",
+   "value_preview": "Kans()",
+   "explanation": "The topic object."
+  },
+  {
+   "name": "LOGICA",
+   "line": 571,
+   "value_type": "Call",
+   "value_preview": "Logica()",
+   "explanation": "The topic object."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Grafieken",
+   "qualname": "Grafieken",
+   "lines": [82, 297],
+   "bases": ["Onderwerp"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Tabellen en grafieken' (wiskunde.data.grafieken).",
+   "attributes": [
+    {"name": "id", "line": 83, "scope": "class", "value_preview": "'wiskunde.data.grafieken'"},
+    {"name": "naam", "line": 84, "scope": "class", "value_preview": "'Tabellen en grafieken'"},
+    {"name": "spiek_kop", "line": 85, "scope": "class", "value_preview": "'GRAFIEKEN'"},
+    {
+     "name": "omschrijving",
+     "line": 86,
+     "scope": "class",
+     "value_preview": "'staafdiagram, lijndiagram en tabel aflezen; de mediaan'"
+    },
+    {
+     "name": "denkfouten",
+     "line": 87,
+     "scope": "class",
+     "value_preview": "{'data_buur': 'de waarde van de staaf of het punt ernaast a…"
+    },
+    {"name": "vast", "line": 92, "scope": "class", "value_preview": "('soort',)"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "onderwerp_van_sleutel",
+     "qualname": "Grafieken.onderwerp_van_sleutel",
+     "kind": "method",
+     "lines": [94, 96],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The kind of question in a stored key.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "maak_met",
+     "qualname": "Grafieken.maak_met",
+     "kind": "method",
+     "lines": [98, 100],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes a question of a kind the level allows.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".choice", "getattr"],
+     "dynamic": [
+      {"kind": "getattr", "line": 100, "expr": "getattr(self, '_' + soort)"}
+     ],
+     "called_by": []
+    },
+    {
+     "name": "_diagram",
+     "qualname": "Grafieken._diagram",
+     "kind": "method",
+     "lines": [102, 145],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "soort", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A bar or line chart with a reading question (the value of a day, the difference, the highest).",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Diagram", "lines": [119]},
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [138]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [137, 140, 143, 145]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [140, 143, 145], "candidates": [], "candidates_count": 0},
+      {"expr": "m.regels", "lines": [138], "candidates": [], "candidates_count": 7}
+     ],
+     "external_calls": [".choice", ".randint", ".sample", "len", "map", "max", "min", "range", "set", "sum"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/data.py::Grafieken._lijn", "lines": [177]},
+      {"caller": "leeravontuur/kern/wiskunde/data.py::Grafieken._staaf", "lines": [148]}
+     ]
+    },
+    {
+     "name": "_staaf",
+     "qualname": "Grafieken._staaf",
+     "kind": "method",
+     "lines": [147, 148],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A bar chart question.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/data.py::Grafieken._diagram", "lines": [148]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_maken",
+     "qualname": "Grafieken._maken",
+     "kind": "method",
+     "lines": [150, 174],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "W9 (0.54): zelf een staafdiagram maken op het rasterveld. De gegevens staan in de vraag; elk vakje is één streepje van de as (stap); het kind kleurt elke staaf van onder naar boven. Alleen labels van 2 tekens (de dagen, de teams): die pass…",
+     "explanation": "W9: draw a bar chart on the grid field from the data in the question (each cell is one step of the axis; labels of 2 characters).",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Rasterveld", "lines": [173]},
+      {"target": "leeravontuur/kern/modellen.py::raster_tekst", "lines": [172, 174]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [170]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::_staven", "lines": [161]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".randint", "all", "len", "list", "map", "set", "zip"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_lijn",
+     "qualname": "Grafieken._lijn",
+     "kind": "method",
+     "lines": [176, 177],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A line chart question.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/data.py::Grafieken._diagram", "lines": [177]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_tabel",
+     "qualname": "Grafieken._tabel",
+     "kind": "method",
+     "lines": [179, 204],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A table of classes and sports with a reading question.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Tabel", "lines": [185]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [192, 199, 203]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [193, 201, 204], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".choice", ".randint", ".randrange", "all", "len", "range", "str", "sum"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_mediaan",
+     "qualname": "Grafieken._mediaan",
+     "kind": "method",
+     "lines": [206, 216],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The median of a short list of numbers.",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [215]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [212], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".choice", ".randint", ".shuffle", "map", "range", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "diagnose",
+     "qualname": "Grafieken.diagnose",
+     "kind": "method",
+     "lines": [218, 240],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gegeven", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The misconception (a neighbouring bar, the wrong axis step, the mean instead of the median).",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::raster_tekst", "lines": [224, 226]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::_staven", "lines": [224, 226]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [231, 236], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": ["any", "len", "min"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg",
+     "qualname": "Grafieken.uitleg",
+     "kind": "method",
+     "lines": [242, 270],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "How to read it off.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len", "map", "sorted", "zip"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tip",
+     "qualname": "Grafieken.tip",
+     "kind": "method",
+     "lines": [272, 281],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The tip per kind.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "spiekbrief",
+     "qualname": "Grafieken.spiekbrief",
+     "kind": "method",
+     "lines": [283, 294],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kop_op_spiekbrief",
+     "qualname": "Grafieken.kop_op_spiekbrief",
+     "kind": "method",
+     "lines": [296, 297],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet part.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Kans",
+   "qualname": "Kans",
+   "lines": [331, 464],
+   "bases": ["Onderwerp"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Kans' (wiskunde.data.kans).",
+   "attributes": [
+    {"name": "id", "line": 332, "scope": "class", "value_preview": "'wiskunde.data.kans'"},
+    {"name": "naam", "line": 333, "scope": "class", "value_preview": "'Kans'"},
+    {"name": "spiek_kop", "line": 334, "scope": "class", "value_preview": "'KANS'"},
+    {
+     "name": "omschrijving",
+     "line": 335,
+     "scope": "class",
+     "value_preview": "'zeker, mogelijk of onmogelijk; de kans als breuk'"
+    },
+    {
+     "name": "denkfouten",
+     "line": 336,
+     "scope": "class",
+     "value_preview": "{'kans_deel_deel': 'de gunstige gedeeld door de andere in p…"
+    },
+    {"name": "vast", "line": 339, "scope": "class", "value_preview": "('soort',)"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "onderwerp_van_sleutel",
+     "qualname": "Kans.onderwerp_van_sleutel",
+     "kind": "method",
+     "lines": [341, 343],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The kind in a stored key.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "maak_met",
+     "qualname": "Kans.maak_met",
+     "kind": "method",
+     "lines": [345, 347],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes a question of a kind the level allows.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".choice", "getattr"],
+     "dynamic": [
+      {"kind": "getattr", "line": 347, "expr": "getattr(self, '_' + soort)"}
+     ],
+     "called_by": []
+    },
+    {
+     "name": "_zakje",
+     "qualname": "Kans._zakje",
+     "kind": "method",
+     "lines": [349, 351],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kleuren", "kind": "positional", "default": null, "annotation": null},
+      {"name": "mx", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A random bag of marbles.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".randint", ".sample"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/data.py::Kans._breuk", "lines": [381]},
+      {"caller": "leeravontuur/kern/wiskunde/data.py::Kans._vergelijk", "lines": [363]},
+      {"caller": "leeravontuur/kern/wiskunde/data.py::Kans._zeker", "lines": [354]}
+     ]
+    },
+    {
+     "name": "_zeker",
+     "qualname": "Kans._zeker",
+     "kind": "method",
+     "lines": [353, 360],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Certain, possible or impossible?",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [360]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [358]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::Kans._zakje", "lines": [354]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::_zak", "lines": [359]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::_zit", "lines": [359]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_vergelijk",
+     "qualname": "Kans._vergelijk",
+     "kind": "method",
+     "lines": [362, 372],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Which has the biggest chance (or equal)?",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [372]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [370]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::Kans._zakje", "lines": [363]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::_zak", "lines": [371]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::_zit", "lines": [371]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", "len", "max"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_breuk",
+     "qualname": "Kans._breuk",
+     "kind": "method",
+     "lines": [374, 388],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The chance as a fraction (marbles or a die).",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [378, 386]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::Kans._zakje", "lines": [381]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::_zak", "lines": [387]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::_zit", "lines": [387]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".random", "fractions.Fraction", "list", "sum"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_experiment",
+     "qualname": "Kans._experiment",
+     "kind": "method",
+     "lines": [390, 410],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "W9 (0.54): de kans-simulatie als beeld. De computer trekt 20 keer een knikker uit een zak van 5 (en legt ze terug); de uitkomsten staan als turven boven de vraag. Welke zak was het het waarschijnlijkst?",
+     "explanation": "W9: 20 draws shown as tallies; which bag was it most likely?",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [410]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [408]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::_vijf", "lines": [403, 410]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::turven", "lines": [405]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".random", ".sample", "map", "max", "range", "sorted", "sum"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "diagnose",
+     "qualname": "Kans.diagnose",
+     "kind": "method",
+     "lines": [412, 425],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gegeven", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The misconception.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/data.py::_vijf", "lines": [415]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["fractions.Fraction"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg",
+     "qualname": "Kans.uitleg",
+     "kind": "method",
+     "lines": [427, 442],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The explanation.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tip",
+     "qualname": "Kans.tip",
+     "kind": "method",
+     "lines": [444, 452],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The tip.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "spiekbrief",
+     "qualname": "Kans.spiekbrief",
+     "kind": "method",
+     "lines": [454, 464],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Logica",
+   "qualname": "Logica",
+   "lines": [472, 566],
+   "bases": ["Onderwerp"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Sorteren en logica' (wiskunde.data.logica).",
+   "attributes": [
+    {"name": "id", "line": 473, "scope": "class", "value_preview": "'wiskunde.data.logica'"},
+    {"name": "naam", "line": 474, "scope": "class", "value_preview": "'Sorteren en logica'"},
+    {"name": "spiek_kop", "line": 475, "scope": "class", "value_preview": "'SORTEREN'"},
+    {
+     "name": "omschrijving",
+     "line": 476,
+     "scope": "class",
+     "value_preview": "'Venndiagram, welk getal hoort er niet bij, redeneren'"
+    },
+    {
+     "name": "denkfouten",
+     "line": 477,
+     "scope": "class",
+     "value_preview": "{'venn_een_kenmerk': 'maar naar één kenmerk gekeken'}"
+    },
+    {"name": "vast", "line": 478, "scope": "class", "value_preview": "('soort',)"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "onderwerp_van_sleutel",
+     "qualname": "Logica.onderwerp_van_sleutel",
+     "kind": "method",
+     "lines": [480, 482],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The kind in a stored key.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "maak_met",
+     "qualname": "Logica.maak_met",
+     "kind": "method",
+     "lines": [484, 486],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes a question.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".choice", "getattr"],
+     "dynamic": [
+      {"kind": "getattr", "line": 486, "expr": "getattr(self, '_' + soort)"}
+     ],
+     "called_by": []
+    },
+    {
+     "name": "_venn",
+     "qualname": "Logica._venn",
+     "kind": "method",
+     "lines": [488, 500],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Where does this number go in the Venn diagram of two properties?",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [500]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [498]},
+      {"target": "leeravontuur/kern/wiskunde/data.py::_venn_vak", "lines": [494, 500]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".randint", ".sample", "frozenset", "range", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_buitenbeentje",
+     "qualname": "Logica._buitenbeentje",
+     "kind": "method",
+     "lines": [502, 517],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Which number doesn't belong?",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [517]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [516]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".sample", "all", "map", "range", "sorted", "str", "sum"],
+     "dynamic": [
+      {"kind": "subscript-call", "line": 505, "expr": "KENMERKEN[groep]"},
+      {"kind": "subscript-call", "line": 506, "expr": "KENMERKEN[groep]"},
+      {"kind": "subscript-call", "line": 511, "expr": "KENMERKEN[k]"}
+     ],
+     "called_by": []
+    },
+    {
+     "name": "_redeneren",
+     "qualname": "Logica._redeneren",
+     "kind": "method",
+     "lines": [519, 533],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Reasoning from comparisons (Lies is bigger than Tom …): who is the biggest?",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [531]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [529]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".random", ".sample", ".shuffle", "int", "range", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "diagnose",
+     "qualname": "Logica.diagnose",
+     "kind": "method",
+     "lines": [535, 539],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gegeven", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The misconception.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg",
+     "qualname": "Logica.uitleg",
+     "kind": "method",
+     "lines": [541, 549],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The explanation.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [
+      {"kind": "subscript-call", "line": 544, "expr": "KENMERKEN[d['a']]"},
+      {"kind": "subscript-call", "line": 545, "expr": "KENMERKEN[d['b']]"}
+     ],
+     "called_by": []
+    },
+    {
+     "name": "tip",
+     "qualname": "Logica.tip",
+     "kind": "method",
+     "lines": [551, 557],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The tip.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "spiekbrief",
+     "qualname": "Logica.spiekbrief",
+     "kind": "method",
+     "lines": [559, 566],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "_staven",
+   "qualname": "_staven",
+   "kind": "function",
+   "lines": [300, 302],
+   "params": [
+    {"name": "hoogtes", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De vakjes van een staafdiagram op het rasterveld: elke staaf van onderaan zo hoog als zijn getal.",
+   "explanation": "The grid cells of a bar chart: each bar from the bottom as high as its number.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["enumerate", "range"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/data.py::Grafieken._maken", "lines": [161]},
+    {"caller": "leeravontuur/kern/wiskunde/data.py::Grafieken.diagnose", "lines": [224, 226]},
+    {"caller": "tests/test_w9_rasterveld.py::TestStaafdiagramMaken.test_denkfouten", "lines": [126, 130]}
+   ]
+  },
+  {
+   "name": "_zak",
+   "qualname": "_zak",
+   "kind": "function",
+   "lines": [305, 310],
+   "params": [
+    {"name": "aantallen", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "{\"rode\": 3, \"blauwe\": 2} → \"3 rode, 2 blauwe knikkers\".",
+   "explanation": "{'rode': 3, 'blauwe': 2} → '3 rode, 2 blauwe knikkers'.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/data.py::Kans._breuk", "lines": [387]},
+    {"caller": "leeravontuur/kern/wiskunde/data.py::Kans._vergelijk", "lines": [371]},
+    {"caller": "leeravontuur/kern/wiskunde/data.py::Kans._zeker", "lines": [359]}
+   ]
+  },
+  {
+   "name": "_zit",
+   "qualname": "_zit",
+   "kind": "function",
+   "lines": [313, 315],
+   "params": [
+    {"name": "aantallen", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "\"In een zak zit 1 groene knikker\", maar \"zitten 2 rode knikkers\".",
+   "explanation": "'In een zak zit 1 groene knikker' but 'zitten 2 rode knikkers'.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["sum"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/data.py::Kans._breuk", "lines": [387]},
+    {"caller": "leeravontuur/kern/wiskunde/data.py::Kans._vergelijk", "lines": [371]},
+    {"caller": "leeravontuur/kern/wiskunde/data.py::Kans._zeker", "lines": [359]}
+   ]
+  },
+  {
+   "name": "turven",
+   "qualname": "turven",
+   "kind": "function",
+   "lines": [321, 323],
+   "params": [
+    {"name": "n", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "n als turven: groepjes van vijf (vier streepjes en een schuine), bv. 12 → \"||||╱ ||||╱ ||\".",
+   "explanation": "n as tally marks: groups of five (12 → '||||╱ ||||╱ ||').",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/data.py::Kans._experiment", "lines": [405]},
+    {"caller": "tests/test_w9_rasterveld.py::TestKansExperiment.test_turven", "lines": [237, 238]}
+   ]
+  },
+  {
+   "name": "_vijf",
+   "qualname": "_vijf",
+   "kind": "function",
+   "lines": [326, 328],
+   "params": [
+    {"name": "r", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een zak met r rode en 5 − r blauwe knikkers, als tekst.",
+   "explanation": "A bag with r red and 5 − r blue marbles, as text.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/data.py::Kans._experiment", "lines": [403, 410]},
+    {"caller": "leeravontuur/kern/wiskunde/data.py::Kans.diagnose", "lines": [415]},
+    {
+     "caller": "tests/test_w9_rasterveld.py::TestKansExperiment.test_juist_is_de_waarschijnlijkste_zak",
+     "lines": [248]
+    }
+   ]
+  },
+  {
+   "name": "_venn_vak",
+   "qualname": "_venn_vak",
+   "kind": "function",
+   "lines": [467, 469],
+   "params": [
+    {"name": "n", "kind": "positional", "default": null, "annotation": null},
+    {"name": "a", "kind": "positional", "default": null, "annotation": null},
+    {"name": "b", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Which part of the Venn diagram a number belongs in.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [
+    {"kind": "subscript-call", "line": 468, "expr": "KENMERKEN[a]"},
+    {"kind": "subscript-call", "line": 468, "expr": "KENMERKEN[b]"}
+   ],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/data.py::Logica._venn", "lines": [494, 500]},
+    {"caller": "tests/test_w6_data.py::TestLogica.test_venn", "lines": [129]}
+   ]
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_pdca_basis.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 74,
+ "source_sha256": "a5f5742f7796f4260a808da9e26fcfd074097dd524d36af3cb68efbcd78b4c67",
+ "purpose": "Tests PDCA module 0 (0.99.1): what the check of the basics found and fixed.",
+ "details": "▶ Verder lower-cases only the first letter (Frans stays Frans), 'seconde/seconden', no duplicate keys in the method texts (Hoeken lost its hint that way in 0.68).",
+ "module_docstring": "PDCA module 0 (de basis, 0.99.1): wat het nakijken van de basis vond en oploste.",
+ "imports": [
+  {"module": "ast", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "re", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["werkwijze"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.rapporten",
+   "names": ["seconden"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/rapporten.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.app",
+   "names": ["klein"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/terminal/app.py"],
+   "internal": true
+  },
+  {
+   "module": "test_menu_architecture",
+   "names": [],
+   "alias": "TM",
+   "line": 14,
+   "resolves_to": [],
+   "internal": false
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".resolve", "pathlib.Path", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "KERN",
+   "line": 16,
+   "value_type": "BinOp",
+   "value_preview": "Path(__file__).resolve().parents[1] / 'leeravontuur' / 'kern'",
+   "explanation": "The kern folder."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestKleineLetter",
+   "qualname": "TestKleineLetter",
+   "lines": [19, 28],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "▶ Verder toont de vorige oefening midden in een zin: alleen de eerste letter wordt klein (Frans blijft Frans).",
+   "explanation": "Lower case in Verder.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_klein",
+     "qualname": "TestKleineLetter.test_klein",
+     "kind": "method",
+     "lines": [22, 28],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Only the first letter becomes lower case.",
+     "calls": [
+      {"target": "leeravontuur/terminal/app.py::klein", "lines": [23, 24, 25, 26, 27, 28]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestVerderFrans",
+   "qualname": "TestVerderFrans",
+   "lines": [31, 42],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "Het scherm: ▶ Verder na Cultuur › Waar spreekt men Frans? (de opstelling van test_menu_architecture).",
+   "explanation": "Verder after Frans on screen.",
+   "attributes": [
+    {"name": "setUp", "line": 33, "scope": "class", "value_preview": "TM.TestModiStarten.setUp"},
+    {"name": "tearDown", "line": 34, "scope": "class", "value_preview": "TM.TestModiStarten.tearDown"},
+    {"name": "speel", "line": 35, "scope": "class", "value_preview": "TM.TestNavigatie.speel"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_verder_houdt_de_hoofdletter_van_frans",
+     "qualname": "TestVerderFrans.test_verder_houdt_de_hoofdletter_van_frans",
+     "kind": "method",
+     "lines": [37, 42],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Verder after a French topic keeps 'Frans' capitalised.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.opslag.zet_algemeen",
+       "lines": [38],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [41],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertTrue", "any", "json.dumps", "re.search"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestSeconden",
+   "qualname": "TestSeconden",
+   "lines": [45, 49],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Singular and plural.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_enkelvoud_en_meervoud",
+     "qualname": "TestSeconden.test_enkelvoud_en_meervoud",
+     "kind": "method",
+     "lines": [46, 49],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "1 seconde, 2 seconden.",
+     "calls": [
+      {"target": "leeravontuur/kern/rapporten.py::seconden", "lines": [47, 48, 49]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestHints",
+   "qualname": "TestHints",
+   "lines": [52, 70],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The input hints.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_geen_dubbele_sleutels_in_de_teksten_van_de_werkwijze",
+     "qualname": "TestHints.test_geen_dubbele_sleutels_in_de_teksten_van_de_werkwijze",
+     "kind": "method",
+     "lines": [53, 61],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een dubbele sleutel in een dict overschrijft stil de eerste (zo verloor Hoeken zijn hint in 0.68).",
+     "explanation": "No duplicate dict keys in terminal/werkwijze.py (one silently overwrites the other).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".read_text", ".rglob", ".subTest", "ast.parse", "ast.walk", "isinstance"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_hoeken_noemt_de_woorden",
+     "qualname": "TestHints.test_hoeken_noemt_de_woorden",
+     "kind": "method",
+     "lines": [63, 70],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The Hoeken hint names the words.",
+     "calls": [
+      {"target": "leeravontuur/kern/werkwijze.py::hint_voor", "lines": [68]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [66],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIn", ".fail", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

@@ -1,0 +1,1419 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_t3_spelling.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 389,
+ "source_sha256": "926f6fc587b5bc19cc7f0d08ea1495cae37ebdd99eb7e474e38018bba4c44cc2",
+ "purpose": "Tests Taal T3 (0.57): Spelling (2): end letters (with the lengthening step), ei/ij and au/ou, the dull sound, and Spelling › Gemengd.",
+ "details": "The lists with a gap ('hon[d|t]'), gat_uit, the error makers and misconceptions, the questions per grade, the repeat box per word, the lengthening step and Gemengd.",
+ "module_docstring": "Taal T3 (0.57.0): Spelling (2): d/t, b/p, ch/g aan het eind (met de verlengstap), ei/ij en au/ou, de doffe klank. De lijsten met een gat (\"hon[d|t]\"), gat_uit, de foutmakers en de denkfouten, de vragen per leerjaar, de herhaalbak per woord…",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "textwrap", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {
+   "module": "collections",
+   "names": ["Counter"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["leerlijnen", "reeks"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerlijnen.py", "leeravontuur/kern/reeks.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["ONDERWERPEN"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["spelling"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_gemengd",
+   "names": ["geoefend"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["tests/test_gemengd.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_t2_spelling",
+   "names": ["vaste_vraag"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["tests/test_t2_spelling.py"],
+   "internal": true
+  },
+  {
+   "module": "test_gemengd",
+   "names": ["geoefend"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_t2_spelling",
+   "names": ["vaste_vraag"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["indeling"],
+   "alias": null,
+   "line": 266,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "SOORTEN",
+   "line": 26,
+   "value_type": "Tuple",
+   "value_preview": "('el', 'ei', 'dk')",
+   "explanation": "The topic codes."
+  },
+  {
+   "name": "ONDERWERP",
+   "line": 27,
+   "value_type": "Dict",
+   "value_preview": "{'el': S.EINDLETTERS, 'ei': S.EI_AU, 'dk': S.DOFFE_KLANK}",
+   "explanation": "Code → topic."
+  },
+  {
+   "name": "REGELS",
+   "line": 28,
+   "value_type": "Dict",
+   "value_preview": "{'el': {'d', 't', 'b', 'p', 'g', 'ch', 'cht', 'ds'}, 'ei': {'ei', 'ij…",
+   "explanation": "Code → its rules."
+  },
+  {
+   "name": "JAREN",
+   "line": 31,
+   "value_type": "Tuple",
+   "value_preview": "('3', '4', '5', '6', 'm1')",
+   "explanation": "The levels."
+  },
+  {
+   "name": "BS",
+   "line": 294,
+   "value_type": "Attribute",
+   "value_preview": "curses.KEY_BACKSPACE",
+   "explanation": "Backspace."
+  },
+  {"name": "TAB", "line": 295, "value_type": "Constant", "value_preview": "'\\t'", "explanation": "Tab."},
+  {
+   "name": "SPELLING",
+   "line": 296,
+   "value_type": "Tuple",
+   "value_preview": "('taal.spelling.meervoud', 'taal.spelling.verkleinwoord', 'taal.spell…",
+   "explanation": "The Spelling skill ids."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestGatUit",
+   "qualname": "TestGatUit",
+   "lines": [38, 46],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "gat_uit.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_voorbeelden",
+     "qualname": "TestGatUit.test_voorbeelden",
+     "kind": "method",
+     "lines": [39, 43],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Examples of gat_uit.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [40, 41, 42, 43]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_volgorde_van_de_keuzes_verklapt_niets",
+     "qualname": "TestGatUit.test_de_volgorde_van_de_keuzes_verklapt_niets",
+     "kind": "method",
+     "lines": [45, 46],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The order of the options gives nothing away.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [46]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestLijsten",
+   "qualname": "TestLijsten",
+   "lines": [49, 100],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The lists.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elk_woord_is_volledig",
+     "qualname": "TestLijsten.test_elk_woord_is_volledig",
+     "kind": "method",
+     "lines": [50, 67],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every word is complete.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [54]},
+      {"target": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [53]},
+      {"target": "leeravontuur/kern/taal/spelling.py::sleutelwoord", "lines": [56]},
+      {"target": "tests/test_t3_spelling.py::woorden_van_zin", "lines": [67]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".assertNotEqual", ".assertNotIn", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_regel_komt_voor",
+     "qualname": "TestLijsten.test_elke_regel_komt_voor",
+     "kind": "method",
+     "lines": [69, 71],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every rule occurs.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [71]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_verlengde_woord",
+     "qualname": "TestLijsten.test_het_verlengde_woord",
+     "kind": "method",
+     "lines": [73, 80],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Elk woord dat je kan verlengen, heeft het langere woord en het begin van de vraag (twee, een, wij).",
+     "explanation": "Every word you can lengthen has the longer word and the start of the question.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [75]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elk_woord_heeft_een_foute_vorm_die_niet_juist_is",
+     "qualname": "TestLijsten.test_elk_woord_heeft_een_foute_vorm_die_niet_juist_is",
+     "kind": "method",
+     "lines": [82, 91],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every word has a wrong form that isn't right.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [85]},
+      {"target": "leeravontuur/kern/taal/spelling.py::gat_uit", "lines": [87]},
+      {"target": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [84]},
+      {"target": "leeravontuur/kern/taal/spelling.py::normaal", "lines": [89]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".assertNotEqual", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_zin_voor_de_foutenjager",
+     "qualname": "TestLijsten.test_een_zin_voor_de_foutenjager",
+     "kind": "method",
+     "lines": [93, 100],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A sentence for the error hunter.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [95]},
+      {"target": "leeravontuur/kern/taal/spelling.py::zin_met_fout", "lines": [98]},
+      {"target": "leeravontuur/kern/taal/spelling.py::zin_met_puntjes", "lines": [100]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestLeerlijnen",
+   "qualname": "TestLeerlijnen",
+   "lines": [103, 118],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Learning lines.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_geldig",
+     "qualname": "TestLeerlijnen.test_geldig",
+     "kind": "method",
+     "lines": [104, 108],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The learning lines are valid.",
+     "calls": [
+      {"target": "leeravontuur/kern/leerlijnen.py::valideer", "lines": [107]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".read_text", "json.loads"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elk_leerjaar_heeft_woorden",
+     "qualname": "TestLeerlijnen.test_elk_leerjaar_heeft_woorden",
+     "kind": "method",
+     "lines": [110, 113],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every grade has words.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.jaar_voor",
+       "lines": [113],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.jaar_voor"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.parameters",
+       "lines": [113],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.woorden",
+       "lines": [113],
+       "candidates": [
+        "leeravontuur/kern/frans/woordenschat.py::Woorden.woorden",
+        "leeravontuur/kern/taal/spelling.py::Spelling.woorden"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_verlengen_tot_het_vijfde",
+     "qualname": "TestLeerlijnen.test_verlengen_tot_het_vijfde",
+     "kind": "method",
+     "lines": [115, 118],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Verlengen als stap op Makkelijk en Normaal (de vader 9/12, vraag 7); Moeilijk vult meteen het gat in.",
+     "explanation": "Lengthening as a step on Makkelijk and Normaal; Moeilijk fills the gap.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "S.EINDLETTERS.parameters",
+       "lines": [118],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestVragen",
+   "qualname": "TestVragen",
+   "lines": [121, 180],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The questions.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_25_vragen_per_leerjaar",
+     "qualname": "TestVragen.test_25_vragen_per_leerjaar",
+     "kind": "method",
+     "lines": [122, 148],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "25 questions per grade without errors.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::nakijken_stap", "lines": [148]},
+      {"target": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [144, 146]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.jaar_voor",
+       "lines": [126],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.jaar_voor"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.maak",
+       "lines": [128],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "o.nakijken", "lines": [137, 138, 142], "candidates": [], "candidates_count": 22},
+      {"expr": "o.onderwerp_van_sleutel", "lines": [133], "candidates": [], "candidates_count": 44},
+      {
+       "expr": "o.parameters",
+       "lines": [126],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.w",
+       "lines": [129],
+       "candidates": [
+        "leeravontuur/kern/frans/woordenschat.py::Woorden.w",
+        "leeravontuur/kern/taal/spelling.py::Spelling.w"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertGreaterEqual",
+      ".assertIn",
+      ".assertLessEqual",
+      ".assertTrue",
+      "len",
+      "random.Random",
+      "range",
+      "set"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_gat_toont_het_lidwoord",
+     "qualname": "TestVragen.test_het_gat_toont_het_lidwoord",
+     "kind": "method",
+     "lines": [150, 158],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "\"de kra_\" en niet \"kra_\": het lidwoord zegt welk woord (krab, geen krap).",
+     "explanation": "'de kra_', not 'kra_': the article says which word.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [153]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.nakijken", "lines": [157, 158], "candidates": [], "candidates_count": 22},
+      {
+       "expr": "o.parameters",
+       "lines": [153],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {"expr": "o.vraag", "lines": [153], "candidates": [], "candidates_count": 11}
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_typen_bij_de_eindletters",
+     "qualname": "TestVragen.test_typen_bij_de_eindletters",
+     "kind": "method",
+     "lines": [160, 167],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Typing for end letters.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [162, 166]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.diagnose", "lines": [165], "candidates": [], "candidates_count": 62},
+      {"expr": "o.nakijken", "lines": [164], "candidates": [], "candidates_count": 22},
+      {
+       "expr": "o.parameters",
+       "lines": [162, 166],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {"expr": "o.vraag", "lines": [162, 166], "candidates": [], "candidates_count": 11}
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_kiezen_toont_de_zin",
+     "qualname": "TestVragen.test_kiezen_toont_de_zin",
+     "kind": "method",
+     "lines": [169, 173],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Choosing shows the sentence.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [171]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.parameters",
+       "lines": [171],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {"expr": "o.vraag", "lines": [171], "candidates": [], "candidates_count": 11}
+     ],
+     "external_calls": [".assertEqual", "random.Random", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_ei_en_au_hebben_geen_typvraag",
+     "qualname": "TestVragen.test_ei_en_au_hebben_geen_typvraag",
+     "kind": "method",
+     "lines": [175, 180],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een woordbeeld zonder gat kan je niet vragen: ei/ij en de doffe klank hebben het gat, kiezen en de foutenjager.",
+     "explanation": "ei/ij and the dull sound have no type question.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [179]},
+      {"target": "leeravontuur/kern/taal/spelling.py::past", "lines": [180]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.parameters",
+       "lines": [180],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertFalse"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestVerlengstap",
+   "qualname": "TestVerlengstap",
+   "lines": [183, 214],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The lengthening step.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "vraag",
+     "qualname": "TestVerlengstap.vraag",
+     "kind": "method",
+     "lines": [184, 186],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "woord", "kind": "positional", "default": null, "annotation": null},
+      {"name": "jaar", "kind": "positional", "default": "'4'", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A question with the lengthening step.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [186]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.parameters",
+       "lines": [186],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {"expr": "o.vraag", "lines": [186], "candidates": [], "candidates_count": 11}
+     ],
+     "external_calls": ["random.Random"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_t3_spelling.py::TestVerlengstap.test_eerst_verlengen_dan_het_gat",
+       "lines": [189]
+      },
+      {
+       "caller": "tests/test_t3_spelling.py::TestVerlengstap.test_geen_verlengstap_bij_cht_en_ds_en_woordbeelden",
+       "lines": [208, 209]
+      },
+      {
+       "caller": "tests/test_t3_spelling.py::TestVerlengstap.test_tab_en_moeilijk_vullen_meteen_het_gat_in",
+       "lines": [202, 204]
+      }
+     ]
+    },
+    {
+     "name": "test_eerst_verlengen_dan_het_gat",
+     "qualname": "TestVerlengstap.test_eerst_verlengen_dan_het_gat",
+     "kind": "method",
+     "lines": [188, 199],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "First lengthen, then the gap.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [195, 199]},
+      {"target": "leeravontuur/kern/taal/spelling.py::kort", "lines": [196]},
+      {"target": "leeravontuur/kern/taal/spelling.py::nakijken_stap", "lines": [193, 194, 198]},
+      {"target": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [191]},
+      {"target": "tests/test_t3_spelling.py::TestVerlengstap.vraag", "lines": [189]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_tab_en_moeilijk_vullen_meteen_het_gat_in",
+     "qualname": "TestVerlengstap.test_tab_en_moeilijk_vullen_meteen_het_gat_in",
+     "kind": "method",
+     "lines": [201, 204],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Tab and Moeilijk fill the gap at once.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [203]},
+      {"target": "tests/test_t3_spelling.py::TestVerlengstap.vraag", "lines": [202, 204]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_geen_verlengstap_bij_cht_en_ds_en_woordbeelden",
+     "qualname": "TestVerlengstap.test_geen_verlengstap_bij_cht_en_ds_en_woordbeelden",
+     "kind": "method",
+     "lines": [206, 209],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "No lengthening for -cht, -ds and word images.",
+     "calls": [
+      {"target": "tests/test_t3_spelling.py::TestVerlengstap.vraag", "lines": [208, 209]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_ei_en_doffe_klank_zonder_stap",
+     "qualname": "TestVerlengstap.test_ei_en_doffe_klank_zonder_stap",
+     "kind": "method",
+     "lines": [211, 214],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "ei and the dull sound without a step.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [213]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.parameters",
+       "lines": [214],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {"expr": "o.vraag", "lines": [214], "candidates": [], "candidates_count": 11}
+     ],
+     "external_calls": [".assertEqual", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestHerhaalbak",
+   "qualname": "TestHerhaalbak",
+   "lines": [217, 235],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The repeat box.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_hetzelfde_woord_terug",
+     "qualname": "TestHerhaalbak.test_hetzelfde_woord_terug",
+     "kind": "method",
+     "lines": [218, 224],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A repeat ({'onderwerp': …}) gives the same word, in another form.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.herhaal_data",
+       "lines": [224],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "o.maak_herhaling",
+       "lines": [222],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "o.onderwerp",
+       "lines": [223],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.onderwerp",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_onbekend_woord_crasht_niet",
+     "qualname": "TestHerhaalbak.test_onbekend_woord_crasht_niet",
+     "kind": "method",
+     "lines": [226, 231],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "An unknown word doesn't crash.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak_herhaling",
+       "lines": [228, 230],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_sleutel_van_een_ander_onderwerp",
+     "qualname": "TestHerhaalbak.test_sleutel_van_een_ander_onderwerp",
+     "kind": "method",
+     "lines": [233, 235],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A key of another topic is ignored.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "S.EI_AU.onderwerp_van_sleutel", "lines": [234, 235], "candidates": [], "candidates_count": 44}
+     ],
+     "external_calls": [".assertEqual", ".assertIsNone"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestDenkfouten",
+   "qualname": "TestDenkfouten",
+   "lines": [238, 291],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Misconceptions.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_de_bekende_fouten",
+     "qualname": "TestDenkfouten.test_de_bekende_fouten",
+     "kind": "method",
+     "lines": [239, 251],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The known errors get their misconception.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [251]},
+      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [249]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIsNotNone"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_gat",
+     "qualname": "TestDenkfouten.test_het_gat",
+     "kind": "method",
+     "lines": [253, 258],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Errors in the gap.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [255, 256, 257, 258]},
+      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [254, 258]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIsNone"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_juist_geeft_geen_diagnose",
+     "qualname": "TestDenkfouten.test_juist_geeft_geen_diagnose",
+     "kind": "method",
+     "lines": [260, 263],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A right answer gets no diagnosis.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::diagnose", "lines": [263]},
+      {"target": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [262]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIsNone"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_melding_past_in_twee_regels_en_verklapt_niets",
+     "qualname": "TestDenkfouten.test_elke_melding_past_in_twee_regels_en_verklapt_niets",
+     "kind": "method",
+     "lines": [265, 278],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "After a first error at most 2 lines of 56 characters, never the right word.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [276]},
+      {"target": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [272]},
+      {"target": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [271]},
+      {"target": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [276]},
+      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [275]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "S.EINDLETTERS.parameters",
+       "lines": [275],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {"expr": "S.EINDLETTERS.vraag", "lines": [275], "candidates": [], "candidates_count": 11}
+     ],
+     "external_calls": [".assertLessEqual", ".assertNotIn", "len", "random.Random", "textwrap.wrap"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_uitleg_tips_en_spiekbrief",
+     "qualname": "TestDenkfouten.test_uitleg_tips_en_spiekbrief",
+     "kind": "method",
+     "lines": [280, 291],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Explanation, tips and cheat sheet.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::lijst", "lines": [282]},
+      {"target": "leeravontuur/kern/taal/spelling.py::uitleg", "lines": [283, 290, 291]},
+      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [290, 291]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.kop_op_spiekbrief", "lines": [287], "candidates": [], "candidates_count": 26},
+      {
+       "expr": "o.maak",
+       "lines": [285],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "o.spiekbrief", "lines": [288], "candidates": [], "candidates_count": 43},
+      {"expr": "o.tips", "lines": [286], "candidates": [], "candidates_count": 18}
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertLessEqual", ".assertTrue", "len", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestScherm",
+   "qualname": "TestScherm",
+   "lines": [300, 351],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Screens.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel_vraag",
+     "qualname": "TestScherm.speel_vraag",
+     "kind": "method",
+     "lines": [301, 307],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null},
+      {"name": "woord", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "niveau", "kind": "positional", "default": "OK", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays one fixed question.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.recente_antwoorden",
+       "lines": [307],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [303],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertLessEqual", "len", "test_schermen.naar", "test_t2_spelling.vaste_vraag"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_t3_spelling.py::TestScherm.test_foutenjager_met_de_muis", "lines": [335]},
+      {"caller": "tests/test_t3_spelling.py::TestScherm.test_kiezen_met_de_zin", "lines": [344]},
+      {"caller": "tests/test_t3_spelling.py::TestScherm.test_tab_en_moeilijk", "lines": [326, 329]},
+      {"caller": "tests/test_t3_spelling.py::TestScherm.test_verlengen_dan_het_gat", "lines": [310]},
+      {"caller": "tests/test_t3_spelling.py::TestScherm.test_verlengen_fout_dan_tweede_kans", "lines": [318]}
+     ]
+    },
+    {
+     "name": "test_verlengen_dan_het_gat",
+     "qualname": "TestScherm.test_verlengen_dan_het_gat",
+     "kind": "method",
+     "lines": [309, 315],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Lengthening, then the gap.",
+     "calls": [
+      {"target": "tests/test_t3_spelling.py::TestScherm.speel_vraag", "lines": [310]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_verlengen_fout_dan_tweede_kans",
+     "qualname": "TestScherm.test_verlengen_fout_dan_tweede_kans",
+     "kind": "method",
+     "lines": [317, 323],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Lengthening wrong, then a second chance.",
+     "calls": [
+      {"target": "tests/test_t3_spelling.py::TestScherm.speel_vraag", "lines": [318]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_tab_en_moeilijk",
+     "qualname": "TestScherm.test_tab_en_moeilijk",
+     "kind": "method",
+     "lines": [325, 332],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Tab and Moeilijk.",
+     "calls": [
+      {"target": "tests/test_t3_spelling.py::TestScherm.speel_vraag", "lines": [326, 329]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_foutenjager_met_de_muis",
+     "qualname": "TestScherm.test_foutenjager_met_de_muis",
+     "kind": "method",
+     "lines": [334, 338],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The error hunter by mouse.",
+     "calls": [
+      {"target": "tests/test_t3_spelling.py::TestScherm.speel_vraag", "lines": [335]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_kiezen_met_de_zin",
+     "qualname": "TestScherm.test_kiezen_met_de_zin",
+     "kind": "method",
+     "lines": [340, 346],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Choosing with the sentence.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::woord_van", "lines": [342]},
+      {"target": "tests/test_t3_spelling.py::TestScherm.speel_vraag", "lines": [344]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.parameters",
+       "lines": [342],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {"expr": "o.vraag", "lines": [342], "candidates": [], "candidates_count": 11}
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", ".ergens", "random.Random", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_in_het_menu",
+     "qualname": "TestScherm.test_in_het_menu",
+     "kind": "method",
+     "lines": [348, 351],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "In the menu.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [349],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertTrue", ".ergens", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestGemengd",
+   "qualname": "TestGemengd",
+   "lines": [354, 385],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Spelling › Gemengd.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "met_spelling",
+     "qualname": "TestGemengd.met_spelling",
+     "kind": "method",
+     "lines": [355, 358],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Storage with practice on all Spelling topics.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.kinderen",
+       "lines": [357],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".opslag", "test_gemengd.geoefend"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_t3_spelling.py::TestGemengd.test_de_reeks_komt_uit_de_onderwerpen_van_spelling",
+       "lines": [361]
+      },
+      {"caller": "tests/test_t3_spelling.py::TestGemengd.test_spelen_in_het_menu", "lines": [374]}
+     ]
+    },
+    {
+     "name": "test_de_reeks_komt_uit_de_onderwerpen_van_spelling",
+     "qualname": "TestGemengd.test_de_reeks_komt_uit_de_onderwerpen_van_spelling",
+     "kind": "method",
+     "lines": [360, 371],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The series comes from Spelling's topics, at most 2 in a row per topic.",
+     "calls": [
+      {"target": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [365]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [362]},
+      {"target": "tests/test_t3_spelling.py::TestGemengd.met_spelling", "lines": [361]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.kinderen",
+       "lines": [365],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertGreater",
+      ".assertGreaterEqual",
+      ".assertLessEqual",
+      "collections.Counter",
+      "len",
+      "next",
+      "random.Random",
+      "range",
+      "set"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_spelen_in_het_menu",
+     "qualname": "TestGemengd.test_spelen_in_het_menu",
+     "kind": "method",
+     "lines": [373, 381],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Spelling › Gemengd plays 10 questions with the topic above each.",
+     "calls": [
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [379]},
+      {"target": "tests/test_t3_spelling.py::TestGemengd.met_spelling", "lines": [374]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app._vorige_voorstel",
+       "lines": [381],
+       "candidates": ["leeravontuur/terminal/app.py::App._vorige_voorstel"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [375],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIn", ".assertTrue", ".ergens", "any", "next", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_nog_niets_geoefend",
+     "qualname": "TestGemengd.test_nog_niets_geoefend",
+     "kind": "method",
+     "lines": [383, 385],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Nothing practised yet: a message.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [384],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertTrue", ".ergens", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "woorden_van_zin",
+   "qualname": "woorden_van_zin",
+   "kind": "function",
+   "lines": [34, 35],
+   "params": [
+    {"name": "zin", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The lower-case words of a sentence.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_t3_spelling.py::TestLijsten.test_elk_woord_is_volledig", "lines": [67]}
+   ]
+  }
+ ]
+}

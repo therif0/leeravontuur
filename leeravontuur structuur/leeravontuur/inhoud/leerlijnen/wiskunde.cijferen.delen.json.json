@@ -3,8 +3,8 @@
  "path": "leeravontuur/inhoud/leerlijnen/wiskunde.cijferen.delen.json",
  "kind": "json",
  "layer": "inhoud",
- "lines": 38,
- "source_sha256": "1c2e723dfea2d922b1568c8ec5bb05b85a797c53ab9cb96891ebefb5cc32308e",
+ "lines": 43,
+ "source_sha256": "83c014633297b0f06b4bf18ee15a85ae048a718f22c6a0304378c552334595dd",
  "purpose": "Learning line for long division (years 4-m1).",
  "details": "Digits of dividend and divisor, decimals in the quotient and whether a remainder is allowed. Loaded by kern/leerlijnen.py (laad/parameters) which the topic's generator calls with the child's school year; checked by tests/test_leerlijnen.py and turned into the handbook tables by docs/tools/handleiding.py.",
  "keys": ["vaardigheid", "omschrijving", "doelen", "parameters", "leerlijn"],
@@ -12,13 +12,41 @@
   "vaardigheid": "string",
   "omschrijving": "string",
   "doelen": {"$list": 0},
-  "parameters": {"$keys": ["cijfers", "deler_cijfers", "decimalen", "rest"], "$count": 4, "$values": "string"},
+  "parameters": {
+   "$keys": ["cijfers", "deler_cijfers", "decimalen", "rest", "foutenjager"],
+   "$count": 5,
+   "$values": "string"
+  },
   "leerlijn": {
    "3": "null",
-   "4": {"cijfers": "number", "deler_cijfers": "number", "decimalen": "number", "rest": "boolean"},
-   "5": {"cijfers": "number", "deler_cijfers": "number", "decimalen": "number", "rest": "boolean"},
-   "6": {"cijfers": "number", "deler_cijfers": "number", "decimalen": "number", "rest": "boolean"},
-   "m1": {"cijfers": "number", "deler_cijfers": "number", "decimalen": "number", "rest": "boolean"}
+   "4": {
+    "cijfers": "number",
+    "deler_cijfers": "number",
+    "decimalen": "number",
+    "rest": "boolean",
+    "foutenjager": "number"
+   },
+   "5": {
+    "cijfers": "number",
+    "deler_cijfers": "number",
+    "decimalen": "number",
+    "rest": "boolean",
+    "foutenjager": "number"
+   },
+   "6": {
+    "cijfers": "number",
+    "deler_cijfers": "number",
+    "decimalen": "number",
+    "rest": "boolean",
+    "foutenjager": "number"
+   },
+   "m1": {
+    "cijfers": "number",
+    "deler_cijfers": "number",
+    "decimalen": "number",
+    "rest": "boolean",
+    "foutenjager": "number"
+   }
   }
  },
  "read_by": ["leeravontuur/kern/leerlijnen.py", "leeravontuur/kern/wiskunde/cijferen.py"],

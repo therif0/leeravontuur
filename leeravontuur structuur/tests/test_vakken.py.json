@@ -3,8 +3,8 @@
  "path": "tests/test_vakken.py",
  "kind": "test",
  "layer": "tests",
- "lines": 217,
- "source_sha256": "6e26189def58a74f56c5d283c079ba092035b31970a740241f5f055925c25c50",
+ "lines": 220,
+ "source_sha256": "8776cb981cdae687b9a65097cf9cd57710abb67db250f9c95ba8bdc92439e3ee",
  "purpose": "Tests the building blocks of the new screen layout: the layout rectangles, and that every input object and model fits its panel at every screen size.",
  "details": "TestIndeling tests terminal/indeling.py; TestPast draws every topic's question with an Opnemer (a recording fake screen) at 80×24, 120×40 and 240×67 and checks the drawing stays inside the panel; TestOverzicht tests kern/overzicht lines.",
  "module_docstring": "De bouwstenen van de schermen 1.0 (werk/afgewerkt/schermen.md, fase 2): de indeling, en elk invoer-object en elk model past in zijn vak, op elke grootte (80×24, 120×40 en 240×67: de tty van de zoon).",
@@ -106,8 +106,8 @@
     {"name": "zones", "line": 41, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "tests/test_vakken.py::TestPast.test_elk_invoer_object_past_in_zijn_vak", "lines": [148]},
-    {"caller": "tests/test_vakken.py::TestPast.test_elk_model_past_in_het_vak", "lines": [183]}
+    {"caller": "tests/test_vakken.py::TestPast.test_elk_invoer_object_past_in_zijn_vak", "lines": [150]},
+    {"caller": "tests/test_vakken.py::TestPast.test_elk_model_past_in_het_vak", "lines": [186]}
    ],
    "methods": [
     {
@@ -127,8 +127,8 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_vakken.py::TestPast.test_elk_invoer_object_past_in_zijn_vak", "lines": [148]},
-      {"caller": "tests/test_vakken.py::TestPast.test_elk_model_past_in_het_vak", "lines": [183]}
+      {"caller": "tests/test_vakken.py::TestPast.test_elk_invoer_object_past_in_zijn_vak", "lines": [150]},
+      {"caller": "tests/test_vakken.py::TestPast.test_elk_model_past_in_het_vak", "lines": [186]}
      ]
     },
     {
@@ -413,7 +413,7 @@
   {
    "name": "TestPast",
    "qualname": "TestPast",
-   "lines": [118, 189],
+   "lines": [118, 192],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -463,16 +463,16 @@
      "called_by": [
       {
        "caller": "tests/test_vakken.py::TestPast.test_cijferen_past_met_de_vraag_de_tip_en_de_rand",
-       "lines": [172]
+       "lines": [175]
       },
-      {"caller": "tests/test_vakken.py::TestPast.test_elk_invoer_object_past_in_zijn_vak", "lines": [144]}
+      {"caller": "tests/test_vakken.py::TestPast.test_elk_invoer_object_past_in_zijn_vak", "lines": [146]}
      ]
     },
     {
      "name": "test_elk_invoer_object_past_in_zijn_vak",
      "qualname": "TestPast.test_elk_invoer_object_past_in_zijn_vak",
      "kind": "method",
-     "lines": [130, 160],
+     "lines": [130, 163],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -481,20 +481,20 @@
      "docstring": "Wat het object echt tekent, blijft binnen de breedte van het vak, tijdens de vraag en na het nakijken; en het past in de hoogte van de kolom (de objecten met een eigen scherm, Maten: tijdens de vraag; de uitleg na het nakijken komt in fase…",
      "explanation": "Every input object draws within the panel width and height, before and after checking, at every size.",
      "calls": [
-      {"target": "tests/test_vakken.py::Opnemer.__init__", "lines": [148]},
-      {"target": "tests/test_vakken.py::TestPast.plaats", "lines": [144]}
+      {"target": "tests/test_vakken.py::Opnemer.__init__", "lines": [150]},
+      {"target": "tests/test_vakken.py::TestPast.plaats", "lines": [146]}
      ],
      "unresolved_calls": [
-      {"expr": "obj.hoogte", "lines": [158], "candidates": [], "candidates_count": 7},
+      {"expr": "obj.hoogte", "lines": [160], "candidates": [], "candidates_count": 12},
       {
        "expr": "obj.meet",
-       "lines": [150],
+       "lines": [152],
        "candidates": ["leeravontuur/terminal/invoer.py::Plaats.meet"],
        "candidates_count": 1
       },
       {
        "expr": "obj.teken_voor_maat",
-       "lines": [152],
+       "lines": [154],
        "candidates": [
         "leeravontuur/terminal/invoer.py::Plaats.teken_voor_maat",
         "leeravontuur/terminal/tabel.py::_Maat.teken_voor_maat",
@@ -516,7 +516,7 @@
       "set"
      ],
      "dynamic": [
-      {"kind": "subscript-call", "line": 140, "expr": "INVOER[v.invoer]"}
+      {"kind": "subscript-call", "line": 142, "expr": "INVOER[v.invoer]"}
      ],
      "called_by": []
     },
@@ -524,7 +524,7 @@
      "name": "test_cijferen_past_met_de_vraag_de_tip_en_de_rand",
      "qualname": "TestPast.test_cijferen_past_met_de_vraag_de_tip_en_de_rand",
      "kind": "method",
-     "lines": [162, 175],
+     "lines": [165, 178],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -533,14 +533,14 @@
      "docstring": "Het rooster en de staartdeling: de band, het object, de melding en het vak Tip passen ook in de hoogte.",
      "explanation": "The beta Cijferen layout (band, object, message, Tip panel) fits the height.",
      "calls": [
-      {"target": "tests/test_vakken.py::TestPast.plaats", "lines": [172]}
+      {"target": "tests/test_vakken.py::TestPast.plaats", "lines": [175]}
      ],
      "unresolved_calls": [
-      {"expr": "obj.hoogte", "lines": [173], "candidates": [], "candidates_count": 7}
+      {"expr": "obj.hoogte", "lines": [176], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertLessEqual", ".subTest", "hasattr"],
      "dynamic": [
-      {"kind": "subscript-call", "line": 168, "expr": "INVOER[v.invoer]"}
+      {"kind": "subscript-call", "line": 171, "expr": "INVOER[v.invoer]"}
      ],
      "called_by": []
     },
@@ -548,7 +548,7 @@
      "name": "test_elk_model_past_in_het_vak",
      "qualname": "TestPast.test_elk_model_past_in_het_vak",
      "kind": "method",
-     "lines": [177, 189],
+     "lines": [180, 192],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -557,9 +557,9 @@
      "docstring": "",
      "explanation": "Every visual model fits in the panel at every size.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [181]},
-      {"target": "leeravontuur/terminal/modellen.py::teken_model", "lines": [184]},
-      {"target": "tests/test_vakken.py::Opnemer.__init__", "lines": [183]}
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [184]},
+      {"target": "leeravontuur/terminal/modellen.py::teken_model", "lines": [187]},
+      {"target": "tests/test_vakken.py::Opnemer.__init__", "lines": [186]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertGreaterEqual", ".assertLessEqual", ".subTest", "getattr", "id", "max", "min", "type"],
@@ -571,7 +571,7 @@
   {
    "name": "TestOverzicht",
    "qualname": "TestOverzicht",
-   "lines": [192, 213],
+   "lines": [195, 216],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -583,7 +583,7 @@
      "name": "test_reeks_regel",
      "qualname": "TestOverzicht.test_reeks_regel",
      "kind": "method",
-     "lines": [193, 199],
+     "lines": [196, 202],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -592,8 +592,8 @@
      "docstring": "",
      "explanation": "The series line shows ✔✘◉○ symbols, the question number, the score and points.",
      "calls": [
-      {"target": "leeravontuur/kern/overzicht.py::reeks_regel", "lines": [194, 198, 199]},
-      {"target": "leeravontuur/kern/overzicht.py::tekst", "lines": [195, 198, 199]}
+      {"target": "leeravontuur/kern/overzicht.py::reeks_regel", "lines": [197, 201, 202]},
+      {"target": "leeravontuur/kern/overzicht.py::tekst", "lines": [198, 201, 202]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn"],
@@ -604,17 +604,17 @@
      "name": "test_reeks_regel_past_in_de_breedte",
      "qualname": "TestOverzicht.test_reeks_regel_past_in_de_breedte",
      "kind": "method",
-     "lines": [201, 209],
+     "lines": [204, 212],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "0.37.1: past het niet, dan valt eerst \"vraag\", dan \"juist\", dan \"op rij\" weg; de punten blijven.",
-     "explanation": "When the progress row does not fit, words drop in a fixed order and the points stay.",
+     "explanation": "0.37.1: words drop out in order; the points stay.",
      "calls": [
-      {"target": "leeravontuur/kern/overzicht.py::reeks_regel", "lines": [203, 207, 209]},
-      {"target": "leeravontuur/kern/overzicht.py::tekst", "lines": [204, 207, 209]}
+      {"target": "leeravontuur/kern/overzicht.py::reeks_regel", "lines": [206, 210, 212]},
+      {"target": "leeravontuur/kern/overzicht.py::tekst", "lines": [207, 210, 212]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -625,7 +625,7 @@
      "name": "test_elk_teken_met_een_symbool",
      "qualname": "TestOverzicht.test_elk_teken_met_een_symbool",
      "kind": "method",
-     "lines": [211, 213],
+     "lines": [214, 216],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -634,7 +634,7 @@
      "docstring": "Juist en fout hebben ook een symbool (er is een kleurenblind thema).",
      "explanation": "Right and wrong have symbols too (for the colour-blind theme).",
      "calls": [
-      {"target": "leeravontuur/kern/overzicht.py::bolletjes", "lines": [213]}
+      {"target": "leeravontuur/kern/overzicht.py::bolletjes", "lines": [216]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -662,8 +662,12 @@
     {
      "expr": "m.maak",
      "lines": [29],
-     "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.maak", "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"],
-     "candidates_count": 2
+     "candidates": [
+      "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+      "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+     ],
+     "candidates_count": 3
     },
     {
      "expr": "o.aangeboden",
@@ -674,8 +678,12 @@
     {
      "expr": "o.maak",
      "lines": [25],
-     "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.maak", "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"],
-     "candidates_count": 2
+     "candidates": [
+      "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+      "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+     ],
+     "candidates_count": 3
     }
    ],
    "external_calls": ["random.Random", "random.seed"],

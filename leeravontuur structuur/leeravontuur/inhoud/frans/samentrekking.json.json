@@ -1,0 +1,43 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/frans/samentrekking.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 565,
+ "source_sha256": "b19bd957531441239d1c83de893c03f69e41de8b36620d65dd00f430fba99270",
+ "purpose": "Cards for à and de with the article (au, à la, à l', aux, du, de la, de l', des).",
+ "details": "Read by kern/frans/kaartjes.py (the shared card topic) through the topic class in kern/frans/lidwoorden.py; checked by tests/test_f2_frans.py.",
+ "keys": ["lijst", "kaartjes"],
+ "shape": {
+  "lijst": "string",
+  "kaartjes": {"$list": 40, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/frans/lidwoorden.py"],
+ "field_notes": [
+  {
+   "key": "lijst",
+   "explanation": "Name of the list as shown in the handbook and the parent's 'Eigen inhoud' view."
+  },
+  {"key": "kaartjes", "explanation": "The cards; each card is one question."},
+  {
+   "key": "kaartjes[].id",
+   "explanation": "Stable id of the card; it is part of the stored question key, so it is never renamed."
+  },
+  {
+   "key": "kaartjes[].soort",
+   "explanation": "Kind of card; the learning line's `soorten` chooses which kinds may be asked. Here: a, de."
+  },
+  {
+   "key": "kaartjes[].leerjaar",
+   "explanation": "First school year the card may be asked; the cards of the highest allowed year come twice as often."
+  },
+  {"key": "kaartjes[].juist", "explanation": "The right answer."},
+  {
+   "key": "kaartjes[].fout",
+   "explanation": "Wrong options for the multiple choice, each with the code of the misconception it shows ('' = no specific misconception)."
+  },
+  {"key": "kaartjes[].zin", "explanation": "The French sentence with a gap."},
+  {"key": "kaartjes[].zin_nl", "explanation": "The Dutch meaning."},
+  {"key": "kaartjes[].woord", "explanation": "The noun after the gap."}
+ ]
+}

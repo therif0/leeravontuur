@@ -103,16 +103,16 @@
     {"name": "melding_rol", "line": 207, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "tests/test_cijferen.py::TestMaalHulp.rooster", "lines": [251]},
-    {"caller": "tests/test_cijferen.py::TestMaalHulp.test_optellen_krijgt_niets", "lines": [325]},
-    {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_aan_en_uit", "lines": [188]},
-    {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_klik_met_plaatswaarden", "lines": [205]},
-    {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_maal_met_komma", "lines": [215]},
-    {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_past_overal", "lines": [233]},
-    {"caller": "tests/test_cijferen.py::TestRooster.test_onthouden_blijft_in_de_kolom", "lines": [143]},
+    {"caller": "tests/test_cijferen.py::TestMaalHulp.rooster", "lines": [256]},
+    {"caller": "tests/test_cijferen.py::TestMaalHulp.test_optellen_krijgt_niets", "lines": [330]},
+    {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_aan_en_uit", "lines": [193]},
+    {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_klik_met_plaatswaarden", "lines": [210]},
+    {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_maal_met_komma", "lines": [220]},
+    {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_past_overal", "lines": [238]},
+    {"caller": "tests/test_cijferen.py::TestRooster.test_onthouden_blijft_in_de_kolom", "lines": [146]},
     {
      "caller": "tests/test_cijferen.py::TestRooster.test_onthouden_en_terug_naar_dezelfde_rij",
-     "lines": [151]
+     "lines": [154]
     }
    ],
    "methods": [
@@ -135,16 +135,16 @@
      "external_calls": ["set"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_cijferen.py::TestMaalHulp.rooster", "lines": [251]},
-      {"caller": "tests/test_cijferen.py::TestMaalHulp.test_optellen_krijgt_niets", "lines": [325]},
-      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_aan_en_uit", "lines": [188]},
-      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_klik_met_plaatswaarden", "lines": [205]},
-      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_maal_met_komma", "lines": [215]},
-      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_past_overal", "lines": [233]},
-      {"caller": "tests/test_cijferen.py::TestRooster.test_onthouden_blijft_in_de_kolom", "lines": [143]},
+      {"caller": "tests/test_cijferen.py::TestMaalHulp.rooster", "lines": [256]},
+      {"caller": "tests/test_cijferen.py::TestMaalHulp.test_optellen_krijgt_niets", "lines": [330]},
+      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_aan_en_uit", "lines": [193]},
+      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_klik_met_plaatswaarden", "lines": [210]},
+      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_maal_met_komma", "lines": [220]},
+      {"caller": "tests/test_cijferen.py::TestPlaatswaarden.test_past_overal", "lines": [238]},
+      {"caller": "tests/test_cijferen.py::TestRooster.test_onthouden_blijft_in_de_kolom", "lines": [146]},
       {
        "caller": "tests/test_cijferen.py::TestRooster.test_onthouden_en_terug_naar_dezelfde_rij",
-       "lines": [151]
+       "lines": [154]
       }
      ]
     },
@@ -160,7 +160,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "0 = Makkelijk, 1 = Normaal … (leerjaren.NIVEAUS). Makkelijk: de aanpak bij × in de hint (#19).",
-     "explanation": "Sets the level; on Makkelijk multiplication shows the approach hint (#19).",
+     "explanation": "Sets the level; Makkelijk shows the × approach in the hint (#19).",
      "calls": [
       {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.maal", "lines": [43]}
      ],
@@ -187,7 +187,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "× met meer rijen of niet: alleen daar is de hulp van #19.",
-     "explanation": "Whether this is a multi-row multiplication (the only place with the #19 help).",
+     "explanation": "Whether this is × with more rows (only there the #19 help applies).",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": ["hasattr"],
@@ -543,7 +543,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Na een rijwissel bij × (#19): de verlaten maalrij onthouden (F1 kijkt ze na); op Makkelijk schuift een lege rij 2 vanzelf op, en wie naar de uitkomst gaat, krijgt de onthouden-rij nagekeken.",
-     "explanation": "After switching rows in a multiplication: remembers the left row for F1 and, on Makkelijk, shifts an empty row.",
+     "explanation": "After a row change in ×: remembers the left row for F1; on Makkelijk an empty row 2 shifts, and going to the result checks the carry row.",
      "calls": [
       {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.kijk_onthouden", "lines": [200]},
       {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.maal", "lines": [185]}
@@ -573,7 +573,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Makkelijk (#19): de onthouden-rij nakijken; wat niet klopt, staat in het rood. True = er is een fout.",
-     "explanation": "Makkelijk: checks the carry row and marks wrong digits red; True when something is wrong.",
+     "explanation": "Makkelijk (#19): checks the carry row and marks errors red; True if there is an error.",
      "calls": [],
      "unresolved_calls": [
       {
@@ -602,7 +602,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Key handling of the grid (digits, arrows, Backspace, row switch).",
+     "explanation": "Handles a key or click in the grid (carry row or cell rows).",
      "calls": [
       {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [229]},
       {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.kijk_onthouden", "lines": [226]},
@@ -612,7 +612,7 @@
       {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.zet_komma", "lines": [217, 267]}
      ],
      "unresolved_calls": [
-      {"expr": "r.lees", "lines": [220], "candidates": [], "candidates_count": 10},
+      {"expr": "r.lees", "lines": [220], "candidates": [], "candidates_count": 11},
       {
        "expr": "r.plaatswaarden_kloppen",
        "lines": [258],
@@ -706,7 +706,7 @@
      "explanation": "The text of every answer row as read from the cells; used by the topic to diagnose errors from the shape of the work.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self.r.lees", "lines": [302], "candidates": [], "candidates_count": 10}
+      {"expr": "self.r.lees", "lines": [302], "candidates": [], "candidates_count": 11}
      ],
      "external_calls": ["enumerate", "len"],
      "dynamic": [],
@@ -746,15 +746,15 @@
    "instantiated_by": [
     {
      "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_moeilijk_klikken_en_komma",
-     "lines": [616]
+     "lines": [621]
     },
     {
      "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_normaal_neer_met_een_cijfer",
-     "lines": [560]
+     "lines": [565]
     },
     {
      "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_normaal_niet_buiten_de_deling",
-     "lines": [574]
+     "lines": [579]
     }
    ],
    "methods": [
@@ -779,15 +779,15 @@
      "called_by": [
       {
        "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_moeilijk_klikken_en_komma",
-       "lines": [616]
+       "lines": [621]
       },
       {
        "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_normaal_neer_met_een_cijfer",
-       "lines": [560]
+       "lines": [565]
       },
       {
        "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_normaal_niet_buiten_de_deling",
-       "lines": [574]
+       "lines": [579]
       }
      ]
     },
@@ -803,7 +803,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Makkelijk = het stappenplan (de vraag per stap); vanaf Normaal alleen de soort stap, en je typt in de staartdeling zelf; neer = spatie (#17).",
-     "explanation": "Makkelijk = step plan with a question per step; from Normaal only the step kind and typing in the division itself.",
+     "explanation": "Makkelijk = the step plan; from Normaal the child types in the long division itself; down = space (#17).",
      "calls": [
       {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.zelf", "lines": [333]}
      ],
@@ -823,7 +823,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Whether the child writes the division freely (Moeilijk and up).",
+     "explanation": "Whether the child writes the division itself (from Normaal).",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": [],
@@ -964,7 +964,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Draws one row of the guided long division.",
+     "explanation": "Maps a row to its screen row when rows are hidden.",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1025,7 +1025,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Hoeveel cijfers het kind mag typen. Normaal typt in de staartdeling zelf: een cijfer van het quotiënt, of een getal dat links niet buiten het deeltal komt.",
-     "explanation": "How many digits the child may type in the current cell or line.",
+     "explanation": "How many digits the child may type here.",
      "calls": [
       {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.zelf", "lines": [453]}
      ],
@@ -1077,7 +1077,7 @@
        "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Delen.papier_hulp"],
        "candidates_count": 1
       },
-      {"expr": "o.tip", "lines": [471], "candidates": [], "candidates_count": 36}
+      {"expr": "o.tip", "lines": [471], "candidates": [], "candidates_count": 56}
      ],
      "external_calls": ["len"],
      "dynamic": [],
@@ -1115,7 +1115,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Draws the free long division on paper with the dotted guide and the result marks.",
+     "explanation": "Draws the paper the child writes on, scrolled so the cursor row is visible.",
      "calls": [
       {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.q_x", "lines": [527, 535, 539]},
       {
@@ -1188,7 +1188,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Draws one paper line.",
+     "explanation": "Maps a drawing line to its screen row in the scroll window.",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1212,7 +1212,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "De kolom van plaats k van het quotiënt (na de komma een plaats verder).",
-     "explanation": "Screen column of quotient place k (one further after the comma).",
+     "explanation": "The column of quotient place k (one further after the comma).",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1233,7 +1233,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Key handling on paper: digits, comma, arrows, Enter to a new line.",
+     "explanation": "Handles a key or click while writing on the paper.",
      "calls": [
       {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.ga", "lines": [560, 590, 596, 633]},
       {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.stap", "lines": [636, 640, 643]}
@@ -1283,7 +1283,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Naar regel r; i = None: waar je daar begint (wat er al staat, of onder de regel erboven).",
-     "explanation": "Moves to line r and a start position (what is there already, or under the line above).",
+     "explanation": "Moves to row r, at a given place or where writing starts there.",
      "calls": [],
      "unresolved_calls": [
       {
@@ -1317,7 +1317,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Een vakje verder in de typrichting (richting = +1) of terug (−1), binnen de regel.",
-     "explanation": "One cell further or back in the typing direction within the line.",
+     "explanation": "One cell further in the typing direction, or back, within the row.",
      "calls": [],
      "unresolved_calls": [
       {
