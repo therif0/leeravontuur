@@ -51,6 +51,9 @@ de map van het programma. Nagekeken tegen versie 0.99.8.
   "Laat in je klad zien hoe je splitst". Met `70 : 7 = 10` en `21 : 7 = 3` in het klad mag je antwoorden.
 - [ ] **Meten → Lengte (m):** een vraag als "3 km = … m". Een fout antwoord geeft ✘ en uitleg ("je schoof de komma …").
 - [ ] **Hoofdrekenen → Tafels:** een juist antwoord geeft ✔, punten en een blije avatar.
+- [ ] **Getallen → Getallenkennis (0.99.12):** staat net onder Plaatswaarde. In het 5de leerjaar alleen vragen als
+  "75 000 is … minder dan 100 000" en de spin; een fout antwoord geeft ✘ en de uitleg. De spiekbrief toont het kopje
+  GETALLENKENNIS. Plaatswaarde mengt die vragen nog altijd tussen de andere.
 - [ ] **Getallen → Getallenlijn:** bij "Duid … aan" beweegt de pijl met ← →, `+` zoomt in, een klik zet de pijl.
 - [ ] **Cijferen → Optellen:** je typt van rechts naar links; F1 geeft hulp bij het vakje. Onthouden: typ het
   laatste cijfer, ↑, typ wat je onthoudt (de cursor blijft in die kolom), ↓: je staat er recht onder.

@@ -60,11 +60,12 @@ VRAAGSTUKKEN = "Vraagstukken"
 WISKUNDE = Vak("wiskunde", "Wiskunde", (
     Domein("wiskunde.getallen", GETALLEN, (
         oefenaar("getallen.plaatswaarde", "Plaatswaarde", G.PLAATSWAARDE, GETALLEN, "Getallen"),
+        oefenaar("getallen.getallenkennis", "Getallenkennis", G.GETALLENKENNIS, GETALLEN, "Getallen"),
         oefenaar("getallen.getallenlijn", "Getallenlijn", G.GETALLENLIJN, GETALLEN, "Getallen"),
         oefenaar("getallen.afronden", "Afronden", G.AFRONDEN, GETALLEN, "Getallen"),
         oefenaar("getallen.deelbaarheid", "Deelbaarheid", G.DEELBAARHEID, GETALLEN, "Getallen"),
         gemengd_onderwerp("wiskunde.getallen", GETALLEN),
-    ), "plaatswaarde, afronden, deelbaarheid", demo=True),
+    ), "plaatswaarde, getallenkennis, afronden, deelbaarheid", demo=True),
     Domein("wiskunde.hoofdrekenen", HOOFDREKENEN, (
         oefenaar("hoofdrekenen.optellen_aftrekken", "Optellen en aftrekken", H.PLUSMIN, HOOFDREKENEN, "Hoofdrekenen",
                  snel="plusmin"),

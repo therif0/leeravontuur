@@ -278,5 +278,43 @@ def diagnose(v, getal):
     return None
 
 
-SPIEK = [("  Getallenrelaties: 7 500 = 3 keer 2 500 = 2 500 minder dan 10 000 = 5 H minder dan 8 000.", ""),
-         ("  H = 100, D = 1 000: 25 H = 2 500. \"… minder dan\": het getal dat je zoekt is groter.", "")]
+# De leerstof van Getallenkennis (0.99.12): per soort vraag een voorbeeld, "bold" = een tussenkopje.
+# Geen lege regel: het vak Leerstof licht het stuk van de vraag op tot de eerste lege regel.
+SPIEK = [
+    ("  De plaatsen: T = 10 · H = 100 · D = 1 000 · TD = 10 000 · HD = 100 000", "bold"),
+    ("  Tel de nullen: H heeft er 2, D 3, TD 4, HD 5.", ""),
+    ("  25 H = 2 500 · 35 D = 35 000 · 4 TD = 40 000 · 5 HD = 500 000", ""),
+    ("  Meer dan en minder dan: zoek je het grote of het kleine getal?", "bold"),
+    ("  25 000 minder dan 100 000 is …    100 000 − 25 000 = 75 000 (kleiner)", ""),
+    ("  25 000 meer dan 60 000 is …       60 000 + 25 000 = 85 000 (groter)", ""),
+    ("  Pas op! Staat \"is\" vooraan? Dan is het net omgekeerd:", ""),
+    ("  75 000 is 25 000 minder dan …     75 000 + 25 000 = 100 000 (groter!)", ""),
+    ("  60 000 is 35 D meer dan …         60 000 − 35 000 = 25 000 (kleiner!)", ""),
+    ("  Twijfel je? Zet beide getallen op de getallenlijn.", ""),
+    ("  Controle: zet je antwoord terug in de zin.", ""),
+    ("  75 000 is 25 000 minder dan 100 000? Klopt!", ""),
+    ("  Hoeveel verschil?", "bold"),
+    ("  100 000 is … TD meer dan 60 000:  100 000 − 60 000 = 40 000 = 4 TD", ""),
+    ("  Keer, dubbel, helft, deel", "bold"),
+    ("  75 000 is … keer 25 000:  25 000, 50 000, 75 000 → 3 keer", ""),
+    ("  80 000 is het dubbel van …:  80 000 : 2 = 40 000", ""),
+    ("  40 000 is de helft van …:  2 × 40 000 = 80 000", ""),
+    ("  25 000 is … van 100 000:  het past 4 keer, dus 1/4", ""),
+    ("  (past 2 keer = 1/2 · 4 keer = 1/4 · 5 keer = 1/5)", ""),
+    ("  2 keer 25 000 en 1 keer 20 000 is samen …:  50 000 + 20 000 = 70 000", ""),
+    ("  100 000 is … meer dan 3 keer 25 000:  eerst 3 × 25 000 = 75 000,", ""),
+    ("    dan 100 000 − 75 000 = 25 000", ""),
+    ("  Handige getallen om te onthouden", "bold"),
+    ("  25 000 + 75 000 = 100 000 · 4 × 25 000 = 100 000", ""),
+    ("  20 000 + 80 000 = 100 000 · 5 × 20 000 = 100 000", ""),
+    ("  Kleiner: 250 + 750 = 1 000 · 2 500 + 7 500 = 10 000", ""),
+    ("  Groter: 250 000 + 750 000 = 1 000 000", ""),
+    ("  Met kommagetallen net zo: 0,25 + 0,75 = 1 · 4 × 0,25 = 1 · 5 × 0,2 = 1", ""),
+    ("  De spin: één getal in het midden, elke poot zegt het anders.", "bold"),
+    ("  Rond 50 000:  50 000 minder dan 100 000 · 2 keer 25 000", ""),
+    ("    de helft van 100 000 · 20 000 en 20 000 en 10 000", ""),
+    ("    5 D minder dan 55 000", ""),
+    ("  10 000 minder dan 3 keer 20 000:  3 × 20 000 = 60 000,", ""),
+    ("    60 000 − 10 000 = 50 000", ""),
+    ("  Elke poot moet weer het getal in het midden geven: reken elke poot na.", ""),
+]

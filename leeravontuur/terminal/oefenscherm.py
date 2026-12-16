@@ -10,7 +10,6 @@ Vraagstukken: vraagstukvakken.py; Taal: taalvakken.py. De loop (niveau, reeks, r
 oefenaar.py.
 """
 
-import textwrap
 
 from . import avatar as AV
 from . import breuk as BR
@@ -123,8 +122,7 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
             if tekst == kop:
                 i_kop = len(brief)
             inspring = " " * (len(tekst) - len(tekst.lstrip()))
-            brief += [(stuk, ro) for stuk in (textwrap.wrap(tekst, b.w, subsequent_indent=inspring + "  ")  # + "▸ " = r.w - 4
-                                              if tekst.strip() else [""])]
+            brief += [(stuk, ro) for stuk in regels(tekst, b.w, inspring + "  ")]  # + "▸ " = r.w - 4; 10 000 blijft heel
         stuk, getoond = False, []
         for i, (tekst, ro) in enumerate(brief):
             if i_kop is not None:  # het stuk van de vraag: van het kopje tot de volgende lege regel
