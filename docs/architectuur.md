@@ -723,8 +723,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   opdrachten staan één keer in `kern/frans/consignes.py` (`fr(id)`, `nl(id)`), met de spiekbrief "Les consignes" die
   `taalniveau.leerstof` onder de Leerstof van elk Frans onderwerp zet. De Oefenaar roept `pas_toe(v, niveau)` in
   `stel_vraag` (bewaart eerst het Nederlands); **F4** (`scherm.TAAL`) of de knop NL/FR roept `wissel` (alleen voor die
-  vraag, niet bewaard). Bewaard wordt altijd de Nederlandse tekst (`vaste_tekst`), zodat rapport en herhaalbak niet
-  veranderen. Stappen van stap voor stap hebben `Stap.vraag_fr`/`voor_fr`, getoond met `in_taal`.
+  vraag, niet bewaard). Bewaard wordt de tekst van het gekozen niveau (`vaste_tekst`, wat F4 ook toont: op Normaal
+  dus de Franse vraag in het rapport); de sleutel en `data` veranderen niet, dus herhaalbak en Fouten opnieuw maken
+  dezelfde vraag (opnieuw in de taal van het niveau, geen migratie). Stappen van stap voor stap hebben `Stap.vraag_fr`/`voor_fr`, getoond met `in_taal`.
   `tests/test_frans_in_het_frans.py` bewaakt dat elk onderwerp talen heeft en dat Normaal en Moeilijk geen
   Nederlandse opdrachtwoorden tonen.
 ## Werkwoordspelling
