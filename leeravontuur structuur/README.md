@@ -5,7 +5,7 @@ code can be inspected in full detail without reading it all. First made for vers
 up to date for version 0.43.3 (the consistency audit, `werk/afgewerkt/consistentie.md`), again for version 0.45.1, and
 again for version 0.99.8 (#176).
 
-**How the 0.99.8 update was done** (#176, 16/12): the facts again for every file (574 explained files, 4616
+**How the 0.99.8 update was done** (#176, 16/12): the facts again for every file (575 explained files, 4616
 functions and methods, 658 classes); explanations for every file and function added since 0.45.1 (Taal T1–T11, Frans
 F1–F9, the avatar, the Windows build, the PDCA modules 0–6, Gemengd in Wiskunde), including every test method;
 explanations of functions that no longer exist removed; the counterparts of work files that moved to `werk/afgewerkt/`
