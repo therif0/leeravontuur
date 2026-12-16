@@ -538,6 +538,21 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "radical"))         # de namen van de stappen ook in het Frans
         self.assertTrue(self.ergens(scherm, "Wie doet het?"))   # na F4
 
+    def test_etre_of_avoir_de_nederlandse_zin_niet_op_moeilijk(self):
+        """De vertaling onder 'Nous ___ en classe. (être ou avoir?)': op Normaal wel, op Moeilijk pas na F4 (ze verraadt
+        het antwoord: 'Wij zijn …' → être)."""
+        o = F.ETRE_AVOIR
+        v = next(v for z in range(50) for v in [o.maak("6", rng=random.Random(z))]
+                 if getattr(v.model, "kies_ww", False) and v.model.nl)
+        nl = v.model.onder[:20]
+        scherm, _ = self.speel_vast(o, lambda: v, [], niveau=(curses.KEY_DOWN, OK))
+        self.assertTrue(self.ergens(scherm, "être ou avoir?"))
+        self.assertFalse(self.ergens(scherm, nl))
+        scherm, _ = self.speel_vast(o, lambda: v, [TAAL], niveau=(curses.KEY_DOWN, OK))
+        self.assertTrue(self.ergens(scherm, nl))   # F4: de Nederlandse zin
+        scherm, _ = self.speel_vast(o, lambda: v, [])
+        self.assertTrue(self.ergens(scherm, nl))   # Normaal: de zin blijft
+
     def test_leerstof_met_les_consignes(self):
         o = ONDERWERPEN["frans.werkwoorden.wie"]
         scherm, _ = self.speel_vast(o, self.wie(), [curses.KEY_F1] * 3 + [curses.KEY_NPAGE] * 8)

@@ -17,6 +17,8 @@ zin met een gat.
 - Een woord dat in de zin een andere vorm heeft (mange, les oreilles) houdt zijn gewone vraag, en ook een woord
   waarvoor het thema te weinig passende woorden heeft (± 1 op 5).
 - De foute keuzes passen nu ook op Makkelijk en Normaal beter in de zin.
+- **Être en avoir** op Moeilijk: de Nederlandse zin staat niet meer onder de Franse ("Wij zijn in de klas." verraadde
+  être). F4 toont ze; op Makkelijk en Normaal blijft ze staan.
 - Daarmee is "Frans in het Frans" af: Makkelijk in het Nederlands, Normaal met Franse opdrachten, Moeilijk zo goed als
   helemaal in het Frans, en overal F4 om het Nederlands te zien.
 

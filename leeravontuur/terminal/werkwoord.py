@@ -203,8 +203,8 @@ class WerkwoordInvoer(StappenHulp):
                                                                getattr(zin, "haakjes_fr", ""))  # nagekeken: het werkwoord
             stukken.append(dict(t=f"({haakjes})", rol="dim", spatie=2))
         rijen = self.leg(s, y, x, breed, stukken)
-        onder = getattr(zin, "onder", "")  # Frans: de Nederlandse zin (zijn of hebben?)
-        if onder and rol != "goed":
+        onder = getattr(zin, "onder", "")  # Frans: de Nederlandse zin (zijn of hebben?); op Moeilijk pas na F4
+        if onder and rol != "goed" and FT.met_vertaling(self.v):
             if s:
                 s.put(y + rijen, x, onder[:breed], "dim")
             rijen += 1

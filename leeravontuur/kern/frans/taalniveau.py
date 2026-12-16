@@ -127,6 +127,12 @@ class Tweetalig(str):
 VERTALING = {**C.HULP, **HULP_FR}   # hulpteksten: Nederlands -> Frans (de vaste kaders, de denkfouten, de tips)
 
 
+def met_vertaling(v):
+    """Een Nederlandse zin onder een Franse zin (B, de vertaling): niet op Moeilijk zolang de vraag in het Frans
+    staat (de vader, 14/12: "Moeilijk: 100 % in het Frans"); F4 toont ze."""
+    return getattr(v, "taal", "") != MOEILIJK
+
+
 def tweetalig(nl, fr):
     """nl met een Franse vorm (zonder fr: gewoon nl)."""
     return Tweetalig(nl, fr) if fr else nl
