@@ -6,8 +6,14 @@ Drie onderwerpen uit één nagekeken lijst (inhoud/frans/cultuur.json), elk een 
   (septante, le dîner, un GSM); wat de Fransen anders zeggen, komt erbij als weetje;
 - Wist je dat? (`cv`): personen, plaatsen, eten en tradities uit België, Frankrijk en de Franstalige wereld.
 Na elk antwoord, ook een juist, staat het weetje (`uitleg` van het kaartje): dat is het leuke en het leerrijke.
+
+Frans in het Frans (#180, 0.99.11): elk kaartje heeft ook `vraag_fr`, `keuzes_fr` ({keuze: in het Frans}; een
+keuze die er niet in staat, blijft zoals ze is: Lyon, Genève, Anvers) en `uitleg_fr`. Normaal: de vraag en de keuzes in
+het Frans (`keuzes_fr_normaal: false` = daar de keuzes nog in het Nederlands), het weetje in het Nederlands. Moeilijk:
+alles in het Frans. F4 toont het Nederlands.
 """
 
+from . import taalniveau as T
 from .kaartjes import FransKaartjes
 
 DENKFOUTEN = {
@@ -32,6 +38,20 @@ TEKST = {
     "cu_honderd": "Opgelet: cent = honderd. Sept cents = 700 en neuf cents = 900.",
     "cu_cijfers": "Een getal zeg je niet cijfer per cijfer: 99 is niet ‘negen-negen’.",
 }
+TEKST_FR = {
+    "cu_meer_talen": "Là, on parle français, mais aussi une autre langue officielle. Où parle-t-on seulement "
+                     "français?",
+    "cu_vlaams": "Le flamand n'est pas une langue nationale à part: en Flandre, on parle néerlandais, avec des mots "
+                 "flamands.",
+    "cu_engels": "On entend souvent l'anglais, mais ce n'est pas une langue officielle en Belgique.",
+    "cu_brussel": "À Bruxelles, les plaques de rue sont en deux langues. Lesquelles?",
+    "cu_vlaanderen": "En Flandre, les gens parlent néerlandais. La partie francophone est au sud.",
+    "cu_frankrijk": "C'est comme ça qu'on dit en France. En Belgique, on dit autrement.",
+    "cu_belgie": "C'est comme ça qu'on dit en Belgique. Un Français dit autrement.",
+    "cu_honderd": "Attention: cent = 100. Sept cents = 700 et neuf cents = 900.",
+    "cu_cijfers": "On ne dit pas un nombre chiffre par chiffre: 99, ce n'est pas ‘neuf-neuf’.",
+}
+T.registreer(TEKST, TEKST_FR)
 
 
 class _Cultuur(FransKaartjes):
@@ -65,6 +85,24 @@ class _Cultuur(FransKaartjes):
     def tips(self, v):
         return list(self.TIPS)
 
+    def frans(self, k, v, taal):
+        """De vraag in het Frans, met de keuzes in het Frans (op Normaal niet als keuzes_fr_normaal false is)."""
+        if not k.get("vraag_fr"):
+            return None
+        if taal == T.NORMAAL and k.get("keuzes_fr_normaal") is False:
+            return k["vraag_fr"]
+        return {"tekst": k["vraag_fr"], **T.opties_in(v, k.get("keuzes_fr", {}))}
+
+    def diagnose(self, v, getal):
+        """Een Franse keuze is dezelfde denkfout als de Nederlandse (de lijst fout heeft de Nederlandse keuzes)."""
+        terug = {fr: nl for nl, fr in self.k(v).get("keuzes_fr", {}).items()}
+        return super().diagnose(v, terug.get(getal, getal))
+
+    def uitleg(self, v):
+        """Het weetje: op Moeilijk in het Frans (uitleg_fr), F4 toont het Nederlands."""
+        k = self.k(v)
+        return [T.tweetalig(k["uitleg"], k.get("uitleg_fr", ""))] if k.get("uitleg") else super().uitleg(v)
+
     def bij_juist(self, v, getal):
         """Het weetje, ook na een juist antwoord (bij een fout antwoord staat het in de uitleg)."""
         return self.uitleg(v)
@@ -78,6 +116,8 @@ class WaarFrans(_Cultuur):
     soort = "waar"
     TIPS = ["Denk aan een kaart van Europa en van de wereld. Waar ligt dat land?",
             "Twijfel je tussen twee? Welk land of welke stad ken je van Franse namen?"]
+    TIPS_FR = ["Pense à une carte de l'Europe et du monde. Où est ce pays?",
+               "Tu hésites entre deux? Quel pays ou quelle ville connais-tu avec un nom français?"]
 
 
 class Belgie(_Cultuur):
@@ -88,6 +128,8 @@ class Belgie(_Cultuur):
     soort = "belgie"
     TIPS = ["België heeft drie landstalen. Welke spreek je in het noorden, het zuiden en het oosten?",
             "Belgisch Frans is soms anders dan het Frans van Frankrijk (septante, le dîner)."]
+    TIPS_FR = ["La Belgique a trois langues nationales. Laquelle parle-t-on au nord, au sud et à l'est?",
+               "Le français de Belgique est parfois différent du français de France (septante, le dîner)."]
 
 
 class WistJeDat(_Cultuur):
@@ -98,7 +140,12 @@ class WistJeDat(_Cultuur):
     soort = "weetje"
     TIPS = ["Lees de vraag rustig. Heb je dat al eens gezien of gehoord (een strip, de tv, op reis)?",
             "Weet je het niet? Kies wat je het best lijkt: na je antwoord leer je het weetje."]
+    TIPS_FR = ["Lis la question calmement. Tu l'as déjà vu ou entendu (une BD, la télé, en voyage)?",
+               "Tu ne sais pas? Choisis ce qui te semble le mieux: après ta réponse, tu apprends quelque chose de "
+               "nouveau."]
 
 
 WAAR, BELGIE, WEETJES = WaarFrans(), Belgie(), WistJeDat()
 ONDERWERPEN = (WAAR, BELGIE, WEETJES)
+for _o in ONDERWERPEN:   # de tips in het Frans (op Moeilijk; taalniveau.toon)
+    T.registreer(dict(enumerate(_o.TIPS)), dict(enumerate(_o.TIPS_FR)))

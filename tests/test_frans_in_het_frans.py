@@ -21,8 +21,8 @@ except ImportError:
     from test_schermen import ESC, OK, Basis, naar
 
 FRANS = sorted(i for i in ONDERWERPEN if i.startswith("frans."))
-# nog zonder Franse vorm: Cultuur (fase 3) en Korte teksten (fase 4) — deze lijst wordt kleiner tot ze leeg is
-LATER = {"frans.cultuur.belgie", "frans.cultuur.waar", "frans.cultuur.weetjes", "frans.lezen.teksten"}
+# nog zonder Franse vorm: Korte teksten (fase 4) — deze lijst wordt kleiner tot ze leeg is
+LATER = {"frans.lezen.teksten"}
 # Nederlandse woorden die in een Franse opdracht niet meer mogen staan (buiten ‘…’ en buiten de leerstof zelf)
 NL = set("het een is van wat welk welke waar wie hoe typ kies zeg vul aan zet maak schrijf vervoeg betekent past "
          "hoort niet bij juiste zin woord stukken volgorde ontkennend vraag vraagwoord antwoord onderwerp lidwoord "
@@ -203,7 +203,7 @@ class TestHulp(unittest.TestCase):
     def test_vaste_tips_en_meldingen_hebben_frans(self):
         import importlib
         mis = []
-        for mod in ("getallen", "lezen", "lidwoorden", "tijden", "uit_het_hoofd", "voornaamwoorden", "werkwoorden",
+        for mod in ("cultuur", "getallen", "lezen", "lidwoorden", "tijden", "uit_het_hoofd", "voornaamwoorden", "werkwoorden",
                     "woordenschat", "zinnen"):
             m = importlib.import_module(f"leeravontuur.kern.frans.{mod}")
             for naam in ("TEKST", "TIPS"):
@@ -212,7 +212,8 @@ class TestHulp(unittest.TestCase):
                     mis += [t for t in (x if isinstance(x, (list, tuple)) else [x]) if not T.frans_van(t)]
         for oid in FRANS:
             if oid not in LATER:
-                for x in getattr(ONDERWERPEN[oid], "TIPS", {}).values():
+                tips = getattr(ONDERWERPEN[oid], "TIPS", {})
+                for x in (tips.values() if isinstance(tips, dict) else [tips]):
                     mis += [t for t in (x if isinstance(x, (list, tuple)) else [x]) if not T.frans_van(t)]
         self.assertEqual(mis, [])
 
@@ -255,6 +256,81 @@ class TestHulp(unittest.TestCase):
         fout = [t for t in HULP_FR.values() if re.search(r"\bde [‘']?[aeiouéèêâîôûh]", re.sub(r"\([^)]*\)", "", t))
                 and "de la" not in t]
         self.assertEqual(fout, [])
+
+
+class TestCultuur(unittest.TestCase):
+    """Fase 3 (0.99.11): de 83 kaartjes van Cultuur in het Frans; Normaal: vraag en keuzes, Moeilijk: ook het weetje."""
+    CULTUUR = ("frans.cultuur.waar", "frans.cultuur.belgie", "frans.cultuur.weetjes")
+
+    def alle(self):
+        for oid in self.CULTUUR:
+            o = ONDERWERPEN[oid]
+            for k in o.kaartjes({"max_leerjaar": 9, "soorten": [o.soort]}):
+                yield o, k
+
+    def test_elk_kaartje_heeft_de_franse_velden(self):
+        n = 0
+        for o, k in self.alle():
+            n += 1
+            with self.subTest(k["id"]):
+                self.assertTrue(k.get("vraag_fr") and k.get("uitleg_fr"))
+                opties = {k["juist"], *k["fout"]}
+                self.assertLessEqual(set(k.get("keuzes_fr", {})), opties)   # alleen bestaande keuzes vertalen
+                fr = [k.get("keuzes_fr", {}).get(x, x) for x in opties]
+                self.assertEqual(len(set(fr)), len(fr))   # twee keuzes worden nooit dezelfde
+        self.assertEqual(n, 83)
+
+    def test_franse_keuzes_zonder_nederlands(self):
+        """Een keuze in het Frans: zonder Nederlandse woorden (een stad die in de vraag in het Nederlands gevraagd
+        wordt, zoals Antwerpen bij ‘Anvers’, blijft)."""
+        nl = NL | set("of met alleen ongeveer op zee".split())   # niet: de, en (ook Frans)
+        for o, k in self.alle():
+            for x in [k["juist"], *k["fout"]]:
+                fr = k.get("keuzes_fr", {}).get(x, x)
+                self.assertFalse(set(re.findall(r"[a-zà-ÿœ']+", fr.lower())) & nl, (k["id"], fr))
+
+    def test_niveaus_en_f4(self):
+        o = ONDERWERPEN["frans.cultuur.waar"]
+        v = o.vraag(o.kaartje("parijs"), random.Random(0))
+        T.pas_toe(v, 0)
+        self.assertIn("Parijs", v.model.opties)
+        for niveau in (1, 2):
+            T.pas_toe(v, niveau)
+            self.assertEqual(v.tekst, "Quelle est la capitale de la France?")
+            self.assertEqual((v.antwoord, "Bruxelles" in v.model.opties), ("Paris", True))
+            self.assertTrue(o.nakijken(v, o.lees_vraag(v, "abcd"[v.model.opties.index("Paris")])))
+        T.wissel(v)
+        self.assertEqual((v.tekst, v.antwoord), ("Wat is de hoofdstad van Frankrijk?", "Parijs"))
+        self.assertTrue(o.nakijken(v, o.lees_vraag(v, "abcd"[v.model.opties.index("Parijs")])))
+
+    def test_normaal_soms_nederlandse_keuzes(self):
+        o = ONDERWERPEN["frans.cultuur.belgie"]
+        v = T.pas_toe(o.vraag(o.kaartje("praline"), random.Random(0)), 1)
+        self.assertEqual(v.tekst, "En Belgique, qu'est-ce qu'une praline?")
+        self.assertIn("een koekje", v.model.opties)
+        T.pas_toe(v, 2)
+        self.assertIn("un biscuit", v.model.opties)
+
+    def test_denkfout_met_franse_keuze(self):
+        o = ONDERWERPEN["frans.cultuur.belgie"]
+        v = T.pas_toe(o.vraag(o.kaartje("drie_talen"), random.Random(0)), 2)
+        code, tekst = o.diagnose(v, "néerlandais, français et flamand")
+        self.assertEqual(code, "cu_vlaams")
+        self.assertTrue(T.toon(tekst, v).startswith("Le flamand n'est pas"))
+        T.wissel(v)
+        self.assertEqual(o.diagnose(v, "Nederlands, Frans en Vlaams")[0], "cu_vlaams")
+
+    def test_weetje_frans_op_moeilijk_nederlands_op_normaal(self):
+        o = ONDERWERPEN["frans.cultuur.weetjes"]
+        v = o.vraag(o.kaartje("atomium"), random.Random(0))
+        k = o.kaartje("atomium")
+        T.pas_toe(v, 1)
+        self.assertEqual(T.toon(o.bij_juist(v, v.antwoord), v), [k["uitleg"]])
+        T.pas_toe(v, 2)
+        self.assertEqual(T.toon(o.bij_juist(v, v.antwoord), v), [k["uitleg_fr"]])
+        self.assertEqual(T.toon(o.tips(v), v)[0], o.TIPS_FR[0])
+        T.wissel(v)
+        self.assertEqual(T.toon(o.uitleg(v), v), [k["uitleg"]])
 
 
 class TestScherm(Basis):

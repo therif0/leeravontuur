@@ -741,6 +741,13 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   en laat een regel met alleen "(NL)" wegvallen (`WEG`). De spiekbrief blijft Nederlands. Nieuwe hulptekst bij Frans:
   de Franse vorm in `HULP_FR` (of een patroon, of `T.tweetalig`); `test_elke_hulpregel_met_nederlands_heeft_frans` en
   `test_vaste_tips_en_meldingen_hebben_frans` worden rood als ze ontbreekt.
+- **Cultuur in het Frans** (0.99.11, #180): elk kaartje van `inhoud/frans/cultuur.json` heeft `vraag_fr`, `uitleg_fr`
+  en (als een keuze anders is in het Frans) `keuzes_fr` ({keuze: in het Frans}; een stad die in de vraag in het
+  Nederlands gevraagd wordt, blijft). `_Cultuur.frans` geeft op Normaal en Moeilijk de Franse vraag met
+  `T.opties_in(v, keuzes_fr)`; `keuzes_fr_normaal: false` houdt de keuzes op Normaal in het Nederlands. Het weetje is
+  een `Tweetalig` (dus Frans op Moeilijk). `diagnose` zet een Franse keuze eerst terug naar de Nederlandse (de lijst
+  `fout` blijft Nederlands); de denkfoutteksten (`TEKST_FR`) en de tips (`TIPS_FR`) staan via `T.registreer` in
+  `VERTALING`. `TestCultuur` (tests/test_frans_in_het_frans.py) bewaakt de velden.
 ## Werkwoordspelling
 - **Werkwoordspelling** (0.26, T3):
   - `inhoud/taal/werkwoorden.json`: de werkwoorden met elke vorm uitgeschreven (stam, tt = [ik, jij, hij, meervoud],

@@ -149,6 +149,9 @@ de map van het programma. Nagekeken tegen versie 0.99.8.
   in het Nederlands. Op **Normaal** blijft de tip Nederlands.
 - [ ] **Werkwoorden op -er › Stap voor stap** op Moeilijk: een foute stap geeft een Franse melding (✘ …), F1 een
   Franse tip; het overzicht na de reeks toont de uitleg ook in het Frans.
+- [ ] **Cultuur in het Frans (0.99.11):** **Cultuur › België** op **Normaal**: de vraag en de keuzes in het Frans,
+  het weetje in het Nederlands. Op **Moeilijk**: ook het weetje en de melding in het Frans ("✘ Pas juste. La bonne
+  réponse: …"); F4 toont alles in het Nederlands. Op **Makkelijk**: alles in het Nederlands.
 
 ## 4. Reeks, herhalen en punten
 - [ ] **Reeks van 10** (Enter op eender welk onderwerp): na 10 vragen een score en uitleg bij je fouten.

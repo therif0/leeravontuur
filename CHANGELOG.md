@@ -2,6 +2,19 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.11 — Frans in het Frans: Cultuur
+De derde stap van "Frans in het Frans" (#180): de 83 vragen van **Cultuur** (Waar spreekt men Frans?, België, Wist
+je dat?) staan nu ook in het Frans.
+- Op **Normaal** staan de vraag en de keuzes in het Frans ("Quelle est la capitale de la France?" met Paris,
+  Bruxelles, Lyon …). Het weetje na je antwoord blijft in het Nederlands. Bij een paar moeilijke vragen (une praline,
+  la Joconde, le Petit Prince) blijven de keuzes op Normaal nog in het Nederlands.
+- Op **Moeilijk** staat alles in het Frans, ook het weetje ("Charleroi est en Wallonie. Bordeaux est en France et
+  Genève en Suisse."), de tip en de melding na een fout.
+- **F4 (of de knop NL)** toont de vraag, de keuzes en het weetje in het Nederlands; je antwoord telt in beide talen.
+- Belgisch Frans: septante, nonante, le dîner ('s middags), un GSM, à tantôt, il drache. Wat de Fransen anders
+  zeggen (soixante-dix, à tout à l'heure), staat in het weetje.
+- Op **Makkelijk** blijft Cultuur in het Nederlands.
+
 ## 0.99.10 — Frans in het Frans: de hulp
 De tweede stap van "Frans in het Frans" (#180): op **Moeilijk** krijg je ook de hulp in het Frans.
 - **De tip (F1)**, **de melding na een fout** en **de uitleg** ("Zo kan het") staan op Moeilijk in het Frans:
