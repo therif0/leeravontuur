@@ -21,8 +21,7 @@ except ImportError:
     from test_schermen import ESC, OK, Basis, naar
 
 FRANS = sorted(i for i in ONDERWERPEN if i.startswith("frans."))
-# nog zonder Franse vorm: Korte teksten (fase 4) — deze lijst wordt kleiner tot ze leeg is
-LATER = {"frans.lezen.teksten"}
+LATER = set()   # nog zonder Franse vorm (fase 3: Cultuur, fase 4: Korte teksten): nu leeg
 # Nederlandse woorden die in een Franse opdracht niet meer mogen staan (buiten ‘…’ en buiten de leerstof zelf)
 NL = set("het een is van wat welk welke waar wie hoe typ kies zeg vul aan zet maak schrijf vervoeg betekent past "
          "hoort niet bij juiste zin woord stukken volgorde ontkennend vraag vraagwoord antwoord onderwerp lidwoord "
@@ -331,6 +330,50 @@ class TestCultuur(unittest.TestCase):
         self.assertEqual(T.toon(o.tips(v), v)[0], o.TIPS_FR[0])
         T.wissel(v)
         self.assertEqual(T.toon(o.uitleg(v), v), [k["uitleg"]])
+
+
+class TestKorteTeksten(unittest.TestCase):
+    """Fase 4 (0.99.12): de 72 vragen van Korte teksten in het Frans; Normaal: de vraag, Moeilijk: ook de keuzes en
+    de uitleg; Waar staat het? in het Frans."""
+    o = ONDERWERPEN["frans.lezen.teksten"]
+
+    def test_elke_vraag_heeft_de_franse_velden(self):
+        from leeravontuur.kern.taal.lezen import laad
+        n = 0
+        for t in laad(self.o.pad):
+            for q in t["vragen"]:
+                n += 1
+                with self.subTest(f"{t['id']}/{q['id']}"):
+                    self.assertTrue(q.get("vraag_fr") and q.get("uitleg_fr"))
+                    self.assertEqual(set(q["keuzes_fr"]), {q["juist"], *q["fout"]})
+                    self.assertEqual(len(set(q["keuzes_fr"].values())), len(q["keuzes_fr"]))
+                    nl = NL | set("of met alleen op zijn haar".split())
+                    for fr in q["keuzes_fr"].values():
+                        self.assertFalse(set(re.findall(r"[a-zà-ÿœ']+", fr.lower())) & nl, fr)
+        self.assertEqual(n, 72)
+
+    def test_niveaus_waar_staat_het_en_f4(self):
+        vragen_ = self.o.reeks_vragen("5", rng=random.Random(3))
+        v, waar = vragen_[0], vragen_[1]
+        T.pas_toe(v, 1)
+        self.assertEqual(v.tekst, "Comment est-ce que l'enfant va à l'école?")
+        self.assertIn("met de fiets", v.model.opties)   # Normaal: de keuzes in het Nederlands
+        T.pas_toe(v, 2)
+        self.assertEqual(v.antwoord, "à vélo")
+        self.assertIn("en bus", v.model.opties)
+        self.assertTrue(self.o.nakijken(v, self.o.lees_vraag(v, "abcd"[v.model.opties.index("à vélo")])))
+        self.assertEqual(self.o.diagnose(v, "en bus")[0], "fl_eigen_kennis")
+        T.wissel(v)
+        self.assertEqual(v.antwoord, "met de fiets")
+        self.assertEqual(self.o.diagnose(v, "met de bus")[0], "fl_eigen_kennis")
+        T.pas_toe(waar, 2)
+        self.assertTrue(waar.tekst.startswith("Où est la réponse? Choisis la phrase."))
+        self.assertEqual(T.toon(self.o.uitleg(waar), waar), ["Le texte dit: ‘Je vais à l'école à vélo.’"])
+        self.assertEqual(T.toon(self.o.tips(waar), waar)[1], "C'est dans le paragraphe 1. Relis bien ce paragraphe.")
+
+    def test_normaal_hulp_nederlands(self):
+        v = T.pas_toe(self.o.reeks_vragen("5", rng=random.Random(3))[1], 1)
+        self.assertEqual(T.toon(self.o.tips(v), v), self.o.tips(v))
 
 
 class TestScherm(Basis):

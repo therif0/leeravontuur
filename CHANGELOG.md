@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.12 — Frans in het Frans: Korte teksten
+De vierde stap van "Frans in het Frans" (#180): de vragen bij de 18 **Korte teksten** staan nu ook in het Frans.
+- Op **Normaal** staat de vraag in het Frans ("Comment est-ce que l'enfant va à l'école?"). De keuzes blijven in het
+  Nederlands: zo toon je dat je de Franse tekst begrijpt.
+- Op **Moeilijk** zijn ook de keuzes ("à vélo", "en bus", "à pied" …), de uitleg ("Le texte dit: ‘Je vais à l'école à
+  vélo.’"), de tips en "Waar staat het antwoord?" ("Où est la réponse? Choisis la phrase.") in het Frans.
+- **F4 (of de knop NL)** toont alles in het Nederlands; je antwoord telt in beide talen.
+- **Raad het woord** heeft al een Franse vraag ("Que veut dire ‘la girafe’?"). De keuzes blijven in het Nederlands,
+  ook op Moeilijk: je raadt net wat het woord in het Nederlands betekent (zoals bij Naar het Nederlands).
+
 ## 0.99.11 — Frans in het Frans: Cultuur
 De derde stap van "Frans in het Frans" (#180): de 83 vragen van **Cultuur** (Waar spreekt men Frans?, België, Wist
 je dat?) staan nu ook in het Frans.

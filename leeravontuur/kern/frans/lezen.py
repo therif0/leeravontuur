@@ -3,6 +3,8 @@
 Vier onderwerpen:
 - Korte teksten (`fl`, inhoud/frans/teksten.json): een Franse tekst met vragen in het Nederlands, op het scherm van
   Taal › Begrijpend lezen (TB5, kern/taal/lezen.py): een reeks = één tekst, na een letterlijke vraag "Waar staat het?";
+  Frans in het Frans (#180, 0.99.12): elke vraag heeft ook `vraag_fr`, `keuzes_fr` en `uitleg_fr`; op Normaal de
+  vraag in het Frans (de keuzes Nederlands), op Moeilijk ook de keuzes en de uitleg; F4 toont het Nederlands;
 - Naar het Nederlands (`vn`, naar_nl.json): de juiste vertaling kiezen (Op.stap: 4–6 woorden in het 5de, 6–8 in het 6de);
 - Naar het Frans (`vf`, naar_fr.json): de juiste Franse zin kiezen; in het 6de ook zelf typen (3–5 woorden, met een
   lijst van alle juiste vormen; een vergeten accent is "Bijna!");
@@ -18,6 +20,7 @@ from ..taal import spelling as SP
 from ..taal.lezen import TekstenLezen
 from . import lidwoorden as L, tijden as T, voornaamwoorden as V, werkwoorden as W, zinnen as Z
 from . import consignes as C
+from . import taalniveau as FT
 from .kaartjes import FransKaartjes
 from .woordenschat import JAAR_NAAM
 
@@ -99,6 +102,21 @@ LEES_ZONDER_BRON = {
     "onderwerp": "Lees de titel en de eerste zin nog eens. Waarover gaat het telkens?",
     "soort_tekst": "Een brief begint met Cher of Chère; een recept heeft stappen; een menu een lijstje.",
 }
+LEES_TIPS_FR = {
+    "letterlijk": "Cherche dans le texte un mot français qui va avec la question (un jour, un nom, un lieu …).",
+    "getal": "Cherche le nombre dans le texte. Lis calmement le nombre en français: septante = 70, nonante = 90.",
+    "woord": "Lis toute la phrase avec le mot. Il ressemble à un mot que tu connais? Qu'est-ce qui va?",
+    "onderwerp": "De quoi parlent presque toutes les phrases? C'est le sujet du texte.",
+    "soort_tekst": "Comment est le texte: une liste, des étapes, un début comme ‘Chère …’, des bisous à la fin?",
+    "waar": "Cherche le mot français qui va avec la question. Choisis la phrase où est la réponse.",
+}
+LEES_ZONDER_BRON_FR = {
+    "onderwerp": "Relis le titre et la première phrase. De quoi parle-t-on chaque fois?",
+    "soort_tekst": "Une lettre commence par Cher ou Chère; une recette a des étapes; un menu, une liste.",
+}
+FT.registreer(LEES_TIPS, LEES_TIPS_FR)
+FT.registreer(LEES_ZONDER_BRON, LEES_ZONDER_BRON_FR)
+WAAR_VRAAG_FR = "Où est la réponse? Choisis la phrase. ({vraag})"
 LEES_KOP = {s: "LEZEN IN HET FRANS" for s in ("letterlijk", "getal", "woord", "onderwerp", "waar")}
 LEES_KOP["soort_tekst"] = "SOORTEN TEKSTEN"
 LEES_SPIEKBRIEF = [
@@ -132,6 +150,31 @@ class KorteTeksten(TekstenLezen):
 
     def jaar_naam(self, jaar):
         return JAAR_NAAM.get(jaar) or super().jaar_naam(jaar)
+
+    def vraag(self, t, q, rng, waar=False, leerjaar=None):
+        """Frans in het Frans: Normaal = de vraag in het Frans; Moeilijk = ook de keuzes (taalniveau.zet_talen)."""
+        v = super().vraag(t, q, rng, waar=waar, leerjaar=leerjaar)
+        if q.get("vraag_fr"):
+            if waar:   # Waar staat het antwoord? De keuzes zijn de zinnen van de tekst zelf
+                FT.zet_talen(v, WAAR_VRAAG_FR.format(vraag=q["vraag_fr"]))
+            else:
+                FT.zet_talen(v, q["vraag_fr"], {"tekst": q["vraag_fr"], **FT.opties_in(v, q.get("keuzes_fr", {}))})
+        return v
+
+    def diagnose(self, v, getal):
+        """Een Franse keuze is dezelfde denkfout als de Nederlandse (de lijst fout heeft de Nederlandse keuzes)."""
+        if v.invoer != "leestekst_zin":
+            terug = {fr: nl for nl, fr in self.tq(v)[1].get("keuzes_fr", {}).items()}
+            getal = terug.get(getal, getal)
+        return super().diagnose(v, getal)
+
+    def uitleg(self, v):
+        """De uitleg van de vraag: op Moeilijk in het Frans (uitleg_fr); F4 toont het Nederlands."""
+        _, q = self.tq(v)
+        uit = super().uitleg(v)
+        if q.get("uitleg_fr") and uit == [q.get("uitleg")]:
+            return [FT.tweetalig(uit[0], q["uitleg_fr"])]
+        return uit
 
 
 # ---- Vertalen en raden (kaartjes) ------------------------------------------------------------------------------------

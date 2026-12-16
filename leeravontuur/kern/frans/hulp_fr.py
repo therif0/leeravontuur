@@ -774,7 +774,24 @@ PATRONEN = [
      lambda m: _VOEGWOORD[m["w"].lower()]),
     (_p(r"Zijn (?P<nl>.+) of haar (?P=nl): in het Frans allebei (?P<fr>.+)\."),
      lambda m: f"À lui ou à elle: en français, c'est toujours {m['fr']}."),
+    # Korte teksten: waar het antwoord staat (de tweede tip, kern/taal/lezen.py)
+    (_p(r"Het staat in alinea (?P<n>\d+)\. Lees die alinea nog eens goed\."),
+     lambda m: f"C'est dans le paragraphe {m['n']}. Relis bien ce paragraphe."),
+    (_p(r"Het staat onder de tussentitel (?P<k>‘.*’)\. Lees dat stuk nog eens goed\."),
+     lambda m: f"C'est sous le titre {m['k']}. Relis bien ce passage."),
+    (_p(r"Het antwoord staat in de zin (?P<x>.+)"), lambda m: f"La réponse est dans la phrase {m['x']}"),
 ]
+HULP_FR.update({
+    "Het staat in het lijstje. Kijk daar nog eens goed.": "C'est dans la liste. Regarde-la encore bien.",
+    "Het staat in de tabel. Kijk daar nog eens goed.": "C'est dans le tableau. Regarde-le encore bien.",
+    "Het staat in de regels onder elkaar. Kijk daar nog eens goed.":
+        "C'est dans les lignes l'une sous l'autre. Regarde-les encore bien.",
+    "Het staat in een tussentitel. Lees de vette titels in de tekst.":
+        "C'est dans un titre. Lis les titres en gras dans le texte.",
+    "Lees de vraag en de tekst nog eens rustig.": "Relis calmement la question et le texte.",
+    "Waar staat dat in de tekst? Dat zoek je in de volgende vraag.":
+        "Où est-ce dans le texte? Tu le cherches à la question suivante.",
+})
 
 
 def volgens_patroon(tekst):
