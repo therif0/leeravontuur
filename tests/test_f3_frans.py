@@ -197,14 +197,14 @@ class TestScherm(Basis):
     def test_stap_voor_stap(self):
         z = zin("nous", 3, "nous", "jouer", "au foot.")
         scherm, a = self.speel_vast(F.ER, self.stel(F.ER, z), ["4", *"jou", OK, "3", *"jouons", OK])
-        self.assertTrue(self.ergens(scherm, "Wie doet het?"))
-        self.assertTrue(self.ergens(scherm, "Welke uitgang hoort bij nous?"))
+        self.assertTrue(self.ergens(scherm, "Qui fait l'action?"))
+        self.assertTrue(self.ergens(scherm, "Quelle terminaison va avec nous?"))
         self.assertTrue(a and a[0]["juist"], a)
 
     def test_geen_leerstof_tijdens_de_vraag(self):
         z = zin("tu", 1, "tu", "être", "au parc.")
         scherm, _ = self.speel_vast(F.ETRE_AVOIR, self.stel(F.ETRE_AVOIR, z), ["2"])
-        beelden = [b for b in scherm.beelden if "Stap " in b and "au parc." in b]
+        beelden = [b for b in scherm.beelden if "Étape " in b and "au parc." in b]
         self.assertTrue(beelden)
         for b in beelden:
             self.assertNotIn("Leerstof", b)
@@ -231,7 +231,7 @@ class TestScherm(Basis):
         for vorm in ("suis", "es", "est", "sommes", "e^tes", "sont"):
             toetsen += [*vorm, TAB]
         scherm, a = self.speel_vast(F.TABEL, maak, [*toetsen, OK])
-        self.assertTrue(self.ergens(scherm, "Vervoeg ‘être’"))
+        self.assertTrue(self.ergens(scherm, "Conjugue ‘être’"))
         self.assertTrue(a and a[0]["juist"], a)
 
     def test_tabel_met_onderwerp_typen(self):
@@ -247,7 +247,7 @@ class TestScherm(Basis):
         v = F.WIE.maak("5", rng=random.Random(4))
         maak = lambda: v  # noqa: E731
         scherm, a = self.speel_vast(F.WIE, maak, ["abcd"[v.model.juist]])
-        self.assertTrue(self.ergens(scherm, "Welk onderwerp past?"))
+        self.assertTrue(self.ergens(scherm, "Choisis le bon sujet."))
         self.assertTrue(a and a[0]["juist"], a)
 
     def test_past_op_elke_grootte(self):

@@ -5,6 +5,7 @@ familie (nooit eten naast drinken of kamers naast meubels: dan zou de keuze niet
 inhoud/frans/woordveld.json (gemaakt uit de woordenlijst en nagekeken).
 """
 
+from . import consignes as C
 from .kaartjes import FransKaartjes
 
 
@@ -33,6 +34,9 @@ class Woordveld(FransKaartjes):
 
     def tekst(self, k):
         return "Welk woord hoort er niet bij?"
+
+    def frans(self, k, v, taal):
+        return C.fr("intrus")
 
     def uitleg_auto(self, k):
         return [f"{', '.join(k['woorden'])}: {k['naam']}.", f"{k['juist']} hoort bij een andere groep: {k['andere_naam']}."]

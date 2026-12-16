@@ -357,7 +357,7 @@ class TestOuder(OuderBasis, Schoon):
         scherm, app = self.speel([*naar(UH.EIGEN_TEKST.id, "Enter", niveau=OK), ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Van buiten leren › Mijn eigen tekst"))   # de titel: alleen vanaf 30 rijen
         self.assertTrue(self.ergens(scherm, "[?]"))   # de tekst staat er, met het gat dat aan de beurt is
-        self.assertTrue(self.ergens(scherm, "Typ het woord op de plaats van [?]."))
+        self.assertTrue(self.ergens(scherm, "Écris le mot qui manque à la place de [?]."))
 
     def test_backspace_leegmaken_en_terug(self):
         o = self.met_wachtwoord(("Lotte", "5", {"eigen_titel": "Oud", "eigen_tekst": ["Une ligne."]}))

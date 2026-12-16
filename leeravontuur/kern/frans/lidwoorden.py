@@ -12,6 +12,8 @@ Altijd kiezen met één klik (behalve typen bij Petit, petite); elke foute keuze
 """
 
 from ..kaartjes import juiste
+from . import consignes as C
+from . import taalniveau as T
 from .kaartjes import FransKaartjes, invullen, met_lidwoord
 from .woordenschat import DENKFOUTEN as DENKFOUTEN_WOORDEN
 
@@ -103,6 +105,13 @@ class _Lidwoorden(FransKaartjes):
     def vul_aan(self, k):
         return f"Vul aan: {k['zin']}   ({k['zin_nl']})"
 
+    def frans(self, k, v, taal):
+        """Vul aan (#180): Normaal met de Nederlandse zin erbij (de zin zelf beslist het antwoord niet), Moeilijk
+        alleen Frans."""
+        if taal == T.MOEILIJK:
+            return f"{C.fr('vul_aan')} {k['zin']}"
+        return f"{C.fr('vul_aan')} {k['zin']}   ({k['zin_nl']})"
+
 
 # ---- Le, la, un, une -------------------------------------------------------------------------------------------------
 class Lidwoord(_Lidwoorden):
@@ -140,6 +149,12 @@ class Lidwoord(_Lidwoorden):
 
     def tekst(self, k):
         return f"Welk lidwoord past?   ___ {k['woord']}   ({k['nl']})"
+
+    # de Nederlandse betekenis zegt welk soort lidwoord (de vader, het huis / een huis): in het Frans dezelfde hint
+    HINT = {"bepaald": "le, la, l' ou les?", "onbepaald": "un, une ou des?"}
+
+    def frans(self, k, v, taal):
+        return f"{C.fr('lidwoord')}   ___ {k['woord']}   ({self.HINT[k['soort']]})"
 
     def uitleg_auto(self, k):
         j, w = k["juist"], k["woord"]
@@ -302,6 +317,12 @@ class Bijvoeglijk(_Lidwoorden):
         if k["soort"] == "typ":
             return f"Typ de juiste vorm van {k['bn']}:   {k['zin']}   ({k['zin_nl']})"
         return f"Vul aan met {k['bn']}:   {k['zin']}   ({k['zin_nl']})"
+
+    def frans(self, k, v, taal):
+        if k["soort"] == "plaats":   # Normaal: vertalen; Moeilijk: de keuzes hebben dezelfde woorden, alleen de plaats
+            return C.fr("plaats_bn") if taal == T.MOEILIJK else C.fr("hoe_zeg_je", k["zin_nl"])
+        opdracht = C.fr("juiste_vorm_van" if k["soort"] == "typ" else "vul_aan_met", k["bn"])
+        return f"{opdracht}   {k['zin']}" + ("" if taal == T.MOEILIJK else f"   ({k['zin_nl']})")
 
     def uitleg_auto(self, k):
         if k["soort"] == "plaats":

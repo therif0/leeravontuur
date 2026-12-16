@@ -2,6 +2,20 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.9 — Frans in het Frans: de opdrachten
+De eerste stap van "Frans in het Frans" (#180): wie Frans leert, leest de opdrachten in het Frans.
+- **Hoeveel Frans** hangt af van het niveau dat je kiest. **Makkelijk** blijft in het Nederlands. Op **Normaal**
+  staat de opdracht in het Frans ("Choisis le bon article.", "Complète:", "Que veut dire ‘chien’?"), soms met de
+  Nederlandse zin erbij. Op **Moeilijk** staat alles in het Frans, ook de stappen van "stap voor stap" ("Qui fait
+  l'action?", "Écris le radical de ‘parler’.") en de keuzes bij "Welke tijd?" (le présent, le futur proche, le passé
+  composé).
+- **F4 of de knop NL:** snap je de Franse opdracht niet, druk dan F4 (of klik op NL) en je leest ze in het Nederlands.
+  Nog eens F4 (FR) en ze staat terug in het Frans. Dat geldt alleen voor die vraag.
+- **Les consignes:** de Leerstof van elk Frans onderwerp heeft onderaan een lijstje met de Franse opdrachten en wat
+  ze betekenen (complète = vul aan, choisis = kies, traduis = vertaal …).
+- De woorden die je moet kennen (de Nederlandse betekenis bij Woordenschat, de zin bij Naar het Frans) blijven
+  natuurlijk Nederlands. Cultuur en Korte teksten volgen in de volgende versies, net als de tips in het Frans.
+
 ## 0.99.8 — Gemengd onderaan elk domein van Wiskunde
 Een vraag van het kind: "Waarom kan ik bij Cijferen niet gemengd kiezen?"
 - **Gemengd** staat nu onderaan elk domein van Wiskunde, zoals bij Taal en Frans: bij Cijferen krijg je bijvoorbeeld

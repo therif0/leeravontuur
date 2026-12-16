@@ -23,6 +23,8 @@ from ..modellen import meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from ..taal import spelling as SP
 from . import accenten as A
+from . import consignes as C
+from . import taalniveau as T
 
 LIJST = "frans/woorden.json"
 PREFIX = "fr"
@@ -220,12 +222,23 @@ class Woorden(Onderwerp):
 
     # ---- de vraag --------------------------------------------------------------------------------------------------
     def vraag(self, w, vorm, rng, max_leerjaar=6):
+        """De vraag, met de opdracht in het Frans op Normaal en Moeilijk (#180: het Nederlandse woord blijft, het
+        is de leerstof; de nadruk staat in de zin vooraan en blijft dus op zijn plaats)."""
+        v = self._vraag(w, vorm, rng, max_leerjaar)
+        if vorm in LEES:
+            return T.zet_talen(v, f"{w['zin_fr']} {C.fr('betekent_woord', self.gevraagd(w))}")
+        return T.zet_talen(v, f"{w['zin_nl']} {C.fr('hoe_zeg_je', w['nl'][0])}")
+
+    @staticmethod
+    def gevraagd(w):
+        """Het woord in de vraag: zoals in de zin, met de grondvorm erbij als die anders is (fz (fr))."""
+        return w["fz"] if A.normaal(w["fz"]) == A.normaal(A.kaal(w["fr"])) else f"{w['fz']} ({w['fr']})"
+
+    def _vraag(self, w, vorm, rng, max_leerjaar=6):
         d = {"onderwerp": f"{PREFIX}/{w['id']}", "id": w["id"], "soort": vorm}
         sleutel = f"{self.id}:{d['onderwerp']}"
         if vorm in LEES:
-            basis = A.kaal(w["fr"])
-            gevraagd = w["fz"] if A.normaal(w["fz"]) == A.normaal(basis) else f"{w['fz']} ({w['fr']})"
-            tekst = f"{w['zin_fr']} Wat betekent ‘{gevraagd}’?"
+            tekst = f"{w['zin_fr']} Wat betekent ‘{self.gevraagd(w)}’?"
             nadruk = plaatsen(w["zin_fr"], w["fz"])
             if vorm == "lees_kies":
                 opties = [w["nl"][0]] + [x["nl"][0] for x in self.andere(w, rng, max_leerjaar=max_leerjaar)]

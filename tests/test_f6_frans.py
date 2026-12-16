@@ -183,7 +183,7 @@ class TestScherm(Basis):
         v = kaartje(Z.ONTKENNEN, "ai_chien")
         fout = "abcd"[v.model.opties.index("Je n'ai pas un chien.")]
         scherm, a = self.speel_vast(Z.ONTKENNEN, lambda: kaartje(Z.ONTKENNEN, "ai_chien"), [fout])
-        self.assertTrue(self.ergens(scherm, "Maak ontkennend:"))
+        self.assertTrue(self.ergens(scherm, "Mets à la forme négative:"))
         self.assertTrue(self.ergens(scherm, "Na pas worden un, une, des"))
         self.assertTrue(a and not a[0]["juist"], a)
 

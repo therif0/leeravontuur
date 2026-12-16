@@ -139,6 +139,11 @@ de map van het programma. Nagekeken tegen versie 0.99.8.
 - [ ] **Ouders › Eigen inhoud:** zet een tekst klaar; het kind vindt hem bij **Van buiten leren › Mijn eigen tekst**.
 - [ ] **Door elkaar › Heel Frans:** vragen uit alle domeinen door elkaar.
 - [ ] Klopt het Frans (Belgisch Frans)? Schrijf op wat niet klopt.
+- [ ] **Frans in het Frans (0.99.9):** kies bij **Lidwoorden › Le, la, un, une** eens **Makkelijk** (de opdracht in
+  het Nederlands, geen knop NL), **Normaal** ("Choisis le bon article." met `[F4] NL` onderaan) en **Moeilijk** (alles
+  in het Frans). F4 of een klik op NL toont de opdracht in het Nederlands, nog eens F4 (FR) terug in het Frans.
+- [ ] **Werkwoorden › Wie doet het? › Stap voor stap** op Moeilijk: de stappen in het Frans ("Qui fait l'action?").
+- [ ] **F1 › Leerstof** bij een Frans onderwerp: onderaan staat "LES CONSIGNES" (de Franse opdrachten vertaald).
 
 ## 4. Reeks, herhalen en punten
 - [ ] **Reeks van 10** (Enter op eender welk onderwerp): na 10 vragen een score en uitleg bij je fouten.

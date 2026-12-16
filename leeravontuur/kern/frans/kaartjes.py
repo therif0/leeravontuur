@@ -10,6 +10,7 @@ Wat anders is dan bij Taal:
 from ..kaartjes import Kaartjes, juiste, opties, vorm
 from ..taal import spelling as SP
 from . import accenten as A
+from . import taalniveau as T
 from .woordenschat import JAAR_NAAM, TEKST as TEKST_WOORDEN, accenten_tellen
 
 
@@ -42,11 +43,20 @@ class FransKaartjes(Kaartjes):
             uit = [k for k in uit if not botst(k)] or uit
         return uit
 
+    def frans(self, k, v, taal):
+        """Frans in het Frans (#180): de vraag v (kaartje k) op Normaal of Moeilijk (taal = taalniveau.NORMAAL of
+        MOEILIJK): een tekst of een dict met de velden die anders zijn (taalniveau.zet_talen). None = zoals
+        Normaal (bij Moeilijk) of geen Franse vorm (bij Normaal)."""
+        return None
+
     def vraag(self, k, rng):
         v = super().vraag(k, rng)
         if v.invoer == "spelling":   # typen: het Franse antwoordvak
             v.invoer = "frans"
             v.data.pop("vorm", None)
+        normaal, moeilijk = self.frans(k, v, T.NORMAAL), self.frans(k, v, T.MOEILIJK)
+        if normaal is not None or moeilijk is not None:
+            T.zet_talen(v, normaal, moeilijk)
         return v
 
     def lees_vraag(self, v, tekst):

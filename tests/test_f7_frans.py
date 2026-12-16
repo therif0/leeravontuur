@@ -293,7 +293,7 @@ class TestScherm(Basis):
 
     def test_typen_met_accent(self):
         scherm, a = self.speel_vast(FL.NAAR_FR, lambda: kaartje(FL.NAAR_FR, "t_velo"), [*"Un ve'lo bleu", OK])
-        self.assertTrue(self.ergens(scherm, "Typ in het Frans:   Een blauwe fiets."))
+        self.assertTrue(self.ergens(scherm, "Traduis en français:   Een blauwe fiets."))
         self.assertTrue(self.ergens(scherm, "Un vélo bleu"))
         self.assertTrue(a and a[0]["juist"], a)
 
@@ -316,7 +316,7 @@ class TestScherm(Basis):
         v = kaartje(FL.RADEN, "girafe")
         scherm, a = self.speel_vast(FL.RADEN, lambda: kaartje(FL.RADEN, "girafe"),
                                     [("klik_op", ("optie", v.model.juist))])
-        self.assertTrue(self.ergens(scherm, "Wat betekent ‘la girafe’?"))
+        self.assertTrue(self.ergens(scherm, "Que veut dire ‘la girafe’?"))
         self.assertTrue(a and a[0]["juist"], a)
 
     def test_past_op_elke_grootte(self):

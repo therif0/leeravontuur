@@ -13,6 +13,8 @@ import re
 from ..modellen import meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from . import accenten as A
+from . import consignes as C
+from . import taalniveau as T
 from .woordenschat import JAAR_NAAM, TEKST as TEKST_WOORDEN, accenten_tellen, plaatsen
 
 PREFIX = "fg"
@@ -151,6 +153,14 @@ class Getallen(Onderwerp):
         return uit[:aantal]
 
     def vraag(self, n, vorm, rng, p):
+        v = self._vraag(n, vorm, rng, p)
+        woord = belgisch(n)
+        if vorm.startswith("lees"):   # de Franse opdracht; het woord krijgt opnieuw de nadruk (#180)
+            fr = C.fr("welk_getal", woord)
+            return T.zet_talen(v, {"tekst": fr, "nadruk": plaatsen(fr, woord)})
+        return T.zet_talen(v, C.fr("hoe_schrijf_je" if vorm == "schrijf_kies" else "in_letters", n))
+
+    def _vraag(self, n, vorm, rng, p):
         d = {"onderwerp": f"{PREFIX}/{n}", "getal": n, "soort": vorm}
         s = f"{self.id}:{PREFIX}/{n}"
         woord = belgisch(n)
