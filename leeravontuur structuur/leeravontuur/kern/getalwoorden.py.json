@@ -1,0 +1,136 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/getalwoorden.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 56,
+ "source_sha256": "10e565fc7b872a9a94c746776a96c065657050ae6d871af129075f4207348987",
+ "purpose": "Numbers in words (Taalunie rules) and Roman numerals.",
+ "details": "Used by Getallen (C1) to ask numbers in words and Roman numerals: written together up to a thousand, a space after duizend, miljoen and miljard separate (4 070 = vierduizend zeventig).",
+ "module_docstring": "Getallen in woorden (zoals de Taalunie: aaneen tot en met duizend, een spatie na duizend, miljoen en miljard los: 4 070 = vierduizend zeventig, 3 500 000 = drie miljoen vijfhonderdduizend) en Romeinse cijfers (C1, 0.47).",
+ "imports": [],
+ "imported_by": ["leeravontuur/kern/wiskunde/getallen.py", "tests/test_getallen_c1.py", "tests/test_w8_aanvullingen.py"],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "EENHEDEN",
+   "line": 4,
+   "value_type": "List",
+   "value_preview": "['nul', 'een', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht'…",
+   "explanation": "The words for 0–19."
+  },
+  {
+   "name": "TIENTALLEN",
+   "line": 6,
+   "value_type": "Dict",
+   "value_preview": "{2: 'twintig', 3: 'dertig', 4: 'veertig', 5: 'vijftig', 6: 'zestig', …",
+   "explanation": "The words for the tens."
+  },
+  {
+   "name": "ROMEINS",
+   "line": 46,
+   "value_type": "List",
+   "value_preview": "[(1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'), (100, 'C'), (90, …",
+   "explanation": "Value → Roman symbol, largest first (with the subtractive pairs)."
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "_tot_100",
+   "qualname": "_tot_100",
+   "kind": "function",
+   "lines": [10, 17],
+   "params": [
+    {"name": "n", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Words for 0–99 (eenentwintig, with the diaeresis in tweeëntwintig).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["divmod"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/getalwoorden.py::_tot_1000", "lines": [23]}
+   ]
+  },
+  {
+   "name": "_tot_1000",
+   "qualname": "_tot_1000",
+   "kind": "function",
+   "lines": [20, 23],
+   "params": [
+    {"name": "n", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Words for 0–999.",
+   "calls": [
+    {"target": "leeravontuur/kern/getalwoorden.py::_tot_100", "lines": [23]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["divmod"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/getalwoorden.py::in_woorden", "lines": [40, 42]}
+   ]
+  },
+  {
+   "name": "in_woorden",
+   "qualname": "in_woorden",
+   "kind": "function",
+   "lines": [26, 43],
+   "params": [
+    {"name": "n", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een natuurlijk getal (tot 999 999 999 999) in woorden.",
+   "explanation": "A whole number up to 999 999 999 999 in words.",
+   "calls": [
+    {"target": "leeravontuur/kern/getalwoorden.py::_tot_1000", "lines": [40, 42]},
+    {"target": "leeravontuur/kern/getalwoorden.py::in_woorden", "lines": [30, 37]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["divmod", "int"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/getalwoorden.py::in_woorden", "lines": [30, 37]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose_lezen", "lines": [285, 298]},
+    {
+     "caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_lezen",
+     "lines": [197, 200, 204, 207, 212, 213, 216, 218]
+    },
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg_lezen", "lines": [257]},
+    {"caller": "tests/test_getallen_c1.py::TestWoorden.test_in_woorden", "lines": [24]},
+    {"caller": "tests/test_w8_aanvullingen.py::TestGetalwoordTypen.test_vergevingsgezind", "lines": [136]}
+   ]
+  },
+  {
+   "name": "romeins",
+   "qualname": "romeins",
+   "kind": "function",
+   "lines": [50, 56],
+   "params": [
+    {"name": "n", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "1 tot 3 999 in Romeinse cijfers.",
+   "explanation": "1 to 3 999 in Roman numerals.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_lezen", "lines": [250]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg_lezen", "lines": [273]},
+    {"caller": "tests/test_getallen_c1.py::TestWoorden.test_romeins", "lines": [27]}
+   ]
+  }
+ ]
+}

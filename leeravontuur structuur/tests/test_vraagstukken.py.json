@@ -3,8 +3,8 @@
  "path": "tests/test_vraagstukken.py",
  "kind": "test",
  "layer": "tests",
- "lines": 602,
- "source_sha256": "5b6ffefa31b364afb69a28b67abb7253bc9a4378e8f3fb536adffbee62f7c936",
+ "lines": 605,
+ "source_sha256": "95731687b40c8526b1dcf56b10383831f2ab48b09683dddc5a992d3b255103ef",
  "purpose": "Tests word problems: the story machine, the wrong paths, the klad, the four-step object, the Speurneus and the estimating questions.",
  "details": "Covers kern/wiskunde/vraagstukken (O = the VRAAGSTUKKEN topic, VS module helpers), kern/verhaal and terminal/vraagstuk objects (VraagstukInvoer, SpeurInvoer, KeuzeInvoer) without a screen: keys in, state out. `maak` builds a problem for a year, structure, variant and seed; `r` formats a number with a comma.",
  "module_docstring": "Vraagstukken: de verhaalmachine, de foute paden, het klad en het scherm met de 4 stappen.",
@@ -157,20 +157,9 @@
       {"target": "tests/test_vraagstukken.py::maak", "lines": [37]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [54], "candidates": [], "candidates_count": 37},
-      {"expr": "O.lees_vraag", "lines": [55], "candidates": [], "candidates_count": 11},
-      {
-       "expr": "O.nakijken",
-       "lines": [55],
-       "candidates": [
-        "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
-        "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
-        "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.nakijken",
-        "leeravontuur/kern/wiskunde/eenheden.py::Maten.nakijken",
-        "leeravontuur/kern/wiskunde/klok.py::Klok.nakijken"
-       ],
-       "candidates_count": 5
-      },
+      {"expr": "O.diagnose", "lines": [54], "candidates": [], "candidates_count": 62},
+      {"expr": "O.lees_vraag", "lines": [55], "candidates": [], "candidates_count": 25},
+      {"expr": "O.nakijken", "lines": [55], "candidates": [], "candidates_count": 22},
       {
        "expr": "O.parameters",
        "lines": [33],
@@ -236,7 +225,7 @@
      "explanation": "Many different stories come out of 500 draws.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "O.maak_met", "lines": [71, 73], "candidates": [], "candidates_count": 39},
+      {"expr": "O.maak_met", "lines": [71, 73], "candidates": [], "candidates_count": 62},
       {
        "expr": "O.parameters",
        "lines": [69],
@@ -269,20 +258,22 @@
        "lines": [80],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "O.maak_herhaling",
        "lines": [80],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
-      {"expr": "O.onderwerp_van_sleutel", "lines": [84, 85], "candidates": [], "candidates_count": 25}
+      {"expr": "O.onderwerp_van_sleutel", "lines": [84, 85], "candidates": [], "candidates_count": 44}
      ],
      "external_calls": [".assertEqual", ".assertGreater", ".assertIsNone", "len", "range", "set"],
      "dynamic": [],
@@ -360,7 +351,7 @@
       {"target": "tests/test_vraagstukken.py::maak", "lines": [108]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [111, 112, 113, 114, 115], "candidates": [], "candidates_count": 37}
+      {"expr": "O.diagnose", "lines": [111, 112, 113, 114, 115], "candidates": [], "candidates_count": 62}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -382,7 +373,7 @@
       {"target": "tests/test_vraagstukken.py::maak", "lines": [118]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [120], "candidates": [], "candidates_count": 37}
+      {"expr": "O.diagnose", "lines": [120], "candidates": [], "candidates_count": 62}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -404,7 +395,7 @@
       {"target": "tests/test_vraagstukken.py::maak", "lines": [125]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [127], "candidates": [], "candidates_count": 37}
+      {"expr": "O.diagnose", "lines": [127], "candidates": [], "candidates_count": 62}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -426,7 +417,7 @@
       {"target": "tests/test_vraagstukken.py::maak", "lines": [130, 132]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [131, 133], "candidates": [], "candidates_count": 37}
+      {"expr": "O.diagnose", "lines": [131, 133], "candidates": [], "candidates_count": 62}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -448,7 +439,7 @@
       {"target": "tests/test_vraagstukken.py::maak", "lines": [137]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [140], "candidates": [], "candidates_count": 37}
+      {"expr": "O.diagnose", "lines": [140], "candidates": [], "candidates_count": 62}
      ],
      "external_calls": [".assertEqual", ".fail", "range"],
      "dynamic": [],
@@ -470,7 +461,7 @@
       {"target": "tests/test_vraagstukken.py::maak", "lines": [146]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [151], "candidates": [], "candidates_count": 37}
+      {"expr": "O.diagnose", "lines": [151], "candidates": [], "candidates_count": 62}
      ],
      "external_calls": [".assertEqual", ".fail", "range"],
      "dynamic": [],
@@ -496,7 +487,7 @@
        "expr": "O.diagnose",
        "lines": [158, 161, 163, 165, 168, 170],
        "candidates": [],
-       "candidates_count": 37
+       "candidates_count": 62
       }
      ],
      "external_calls": [".assertEqual"],
@@ -750,7 +741,7 @@
       {"target": "tests/test_vraagstukken.py::maak", "lines": [259]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [261, 262], "candidates": [], "candidates_count": 37}
+      {"expr": "O.diagnose", "lines": [261, 262], "candidates": [], "candidates_count": 62}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -925,7 +916,7 @@
      "explanation": "Types text into the object key by key.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [336], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [336], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": ["ord"],
      "dynamic": [],
@@ -962,7 +953,7 @@
       {"target": "tests/test_vraagstukken.py::r", "lines": [341]}
      ],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [340], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [340], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual", ".assertIsNone", "ord"],
      "dynamic": [],
@@ -985,7 +976,7 @@
       {"target": "tests/test_vraagstukken.py::r", "lines": [348, 356, 357, 358, 361]}
      ],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [347, 352, 353], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [347, 352, 353], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual", ".assertIn", ".assertIsNone", ".assertTrue", "ord"],
      "dynamic": [],
@@ -1007,7 +998,7 @@
       {"target": "tests/test_vraagstukken.py::TestInvoer.typ", "lines": [365, 369]}
      ],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [364, 366, 367, 368], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [364, 366, 367, 368], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual", "ord"],
      "dynamic": [],
@@ -1027,7 +1018,7 @@
      "explanation": "Presses F1 five times and checks that exactly four tips are counted and the fifth gives 'Meer tips zijn er niet'; then clicks every needed given (('gegeven', id)) and checks they are all marked; presses ↓ and → to the right 'what is asked' option and Space, and checks gevraagd_eerst is True.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [374, 379, 381, 384, 385], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [374, 379, 381, 384, 385], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual", ".assertIn", ".assertTrue", "ord", "range", "set"],
      "dynamic": [],
@@ -1049,7 +1040,7 @@
       {"target": "tests/test_vraagstukken.py::r", "lines": [391]}
      ],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [390], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [390], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertNotIn", "range"],
      "dynamic": [],
@@ -1069,7 +1060,7 @@
      "explanation": "Typing a digit goes to the klad.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [394], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [394], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual", "ord"],
      "dynamic": [],
@@ -1101,8 +1092,8 @@
        "candidates": ["leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.teken_controle"],
        "candidates_count": 1
       },
-      {"expr": "obj.toets", "lines": [401, 403, 411, 415], "candidates": [], "candidates_count": 17},
-      {"expr": "win.tekst", "lines": [410, 414], "candidates": [], "candidates_count": 7}
+      {"expr": "obj.toets", "lines": [401, 403, 411, 415], "candidates": [], "candidates_count": 25},
+      {"expr": "win.tekst", "lines": [410, 414], "candidates": [], "candidates_count": 38}
      ],
      "external_calls": [".assertEqual", ".assertIn", "ord"],
      "dynamic": [],
@@ -1124,7 +1115,7 @@
       {"target": "tests/test_vraagstukken.py::TestInvoer.typ", "lines": [420]}
      ],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [421], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [421], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -1139,7 +1130,7 @@
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "Fase 5a (de schermen met vakken, vakken = True): Tab = naar het klad en terug naar waar je was, Shift-Tab doet niets, ↑↓ = de vorige of volgende stap (in stap 1 eerst naar Gevraagd); de vraagzin in de rol vraagzin.",
-   "explanation": "Phase 5a keys: Tab to the scratch pad and back, Shift-Tab does nothing, arrows change step.",
+   "explanation": "Phase 5a: keys in the box screens.",
    "attributes": [
     {"name": "v", "line": 432, "scope": "instance", "value_preview": null},
     {"name": "obj", "line": 433, "scope": "instance", "value_preview": null}
@@ -1157,7 +1148,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Makes a word problem object in panel mode.",
+     "explanation": "A word problem in the box screens.",
      "calls": [
       {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.__init__", "lines": [433]},
       {"target": "tests/test_vraagstukken.py::maak", "lines": [432]}
@@ -1203,7 +1194,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Tab goes to the scratch pad and back.",
+     "explanation": "Tab to the scratch pad and back.",
      "calls": [
       {"target": "tests/test_vraagstukken.py::TestVakken.stap", "lines": [443, 445, 449]}
      ],
@@ -1212,7 +1203,7 @@
        "expr": "o.toets",
        "lines": [441, 442, 444, 446, 447, 448, 450, 452],
        "candidates": [],
-       "candidates_count": 17
+       "candidates_count": 25
       }
      ],
      "external_calls": [".assertEqual", "ord"],
@@ -1230,10 +1221,10 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Leaving the scratch pad keeps the line.",
+     "explanation": "Tab out of the scratch pad keeps the line.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "o.toets", "lines": [457, 459, 460], "candidates": [], "candidates_count": 17}
+      {"expr": "o.toets", "lines": [457, 459, 460], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual", "ord"],
      "dynamic": [],
@@ -1255,7 +1246,7 @@
       {"target": "tests/test_vraagstukken.py::TestVakken.stap", "lines": [465]}
      ],
      "unresolved_calls": [
-      {"expr": "self.obj.toets", "lines": [464], "candidates": [], "candidates_count": 17}
+      {"expr": "self.obj.toets", "lines": [464], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -1272,12 +1263,12 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Arrows move to another step.",
+     "explanation": "Arrows to another step.",
      "calls": [
       {"target": "tests/test_vraagstukken.py::TestVakken.stap", "lines": [472]}
      ],
      "unresolved_calls": [
-      {"expr": "o.toets", "lines": [471], "candidates": [], "candidates_count": 17}
+      {"expr": "o.toets", "lines": [471], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -1294,12 +1285,12 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Without panel mode the keys behave as before.",
+     "explanation": "Without boxes as before.",
      "calls": [
       {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.__init__", "lines": [477]}
      ],
      "unresolved_calls": [
-      {"expr": "o.toets", "lines": [478, 480], "candidates": [], "candidates_count": 17}
+      {"expr": "o.toets", "lines": [478, 480], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -1339,7 +1330,7 @@
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "Zonder hulp (een examen, Hulp.EXAMEN). Wat het scherm na het nakijken toont (niets verklappen): de tests test_examen_niets_verklappen in tests/test_oefenscherm.py (Oplossen, Speurneus, Schatten).",
-   "explanation": "Exam (no help): nothing revealed after checking.",
+   "explanation": "Without help (an exam).",
    "attributes": [],
    "instantiated_by": [],
    "methods": [
@@ -1354,13 +1345,13 @@
      "returns": null,
      "decorators": [],
      "docstring": "Een fout antwoord: met hulp eerst een hulpje (de eigen tweede kans), zonder hulp meteen nagekeken.",
-     "explanation": "With help a wrong answer gets a hint first; without help it is checked at once.",
+     "explanation": "Without help no own second chance.",
      "calls": [
       {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.__init__", "lines": [507]},
       {"target": "tests/test_vraagstukken.py::maak", "lines": [505]}
      ],
      "unresolved_calls": [
-      {"expr": "obj.toets", "lines": [509, 510, 511], "candidates": [], "candidates_count": 17}
+      {"expr": "obj.toets", "lines": [509, 510, 511], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual", "ord"],
      "dynamic": [],
@@ -1390,7 +1381,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Toch een andere regel (Backspace of een klik op stap 1): de hint van stap 1 staat er weer.",
-     "explanation": "Choosing another line brings back the step 1 hint.",
+     "explanation": "Backspace brings back step 1's hint.",
      "calls": [
       {"target": "leeravontuur/terminal/speurneus.py::SpeurInvoer.__init__", "lines": [520]}
      ],
@@ -1400,11 +1391,12 @@
        "lines": [517],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
-      {"expr": "obj.toets", "lines": [522, 524], "candidates": [], "candidates_count": 17}
+      {"expr": "obj.toets", "lines": [522, 524], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual", ".assertIn", ".assertIsNone", ".subTest", "next", "ord", "random.Random", "range"],
      "dynamic": [],
@@ -1424,15 +1416,16 @@
      "explanation": "All kinds of mistakes appear across years.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "VS.SPEURNEUS.diagnose", "lines": [546], "candidates": [], "candidates_count": 37},
+      {"expr": "VS.SPEURNEUS.diagnose", "lines": [546], "candidates": [], "candidates_count": 62},
       {
        "expr": "VS.SPEURNEUS.maak",
        "lines": [532],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertIsNone", ".assertTrue", ".subTest", "len", "random.Random", "range", "set"],
@@ -1460,9 +1453,10 @@
        "lines": [552],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertIs", ".assertTrue", "random.Random", "range"],
@@ -1483,15 +1477,16 @@
      "explanation": "Missing the mistake is diagnosed.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "VS.SPEURNEUS.diagnose", "lines": [562, 564, 566], "candidates": [], "candidates_count": 37},
+      {"expr": "VS.SPEURNEUS.diagnose", "lines": [562, 564, 566], "candidates": [], "candidates_count": 62},
       {
        "expr": "VS.SPEURNEUS.maak",
        "lines": [560],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", "next", "random.Random", "range"],
@@ -1519,11 +1514,12 @@
        "lines": [569],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
-      {"expr": "obj.toets", "lines": [571, 572], "candidates": [], "candidates_count": 17}
+      {"expr": "obj.toets", "lines": [571, 572], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual", ".assertIsNone", "next", "ord", "random.Random", "range", "str"],
      "dynamic": [],
@@ -1534,7 +1530,7 @@
   {
    "name": "TestSchatten",
    "qualname": "TestSchatten",
-   "lines": [576, 598],
+   "lines": [576, 601],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -1546,7 +1542,7 @@
      "name": "test_schatten",
      "qualname": "TestSchatten.test_schatten",
      "kind": "method",
-     "lines": [577, 589],
+     "lines": [577, 592],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1563,9 +1559,10 @@
        "lines": [583],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertIn", ".subTest", "decimal.Decimal", "len", "random.Random", "range", "set"],
@@ -1576,7 +1573,7 @@
      "name": "test_invoer",
      "qualname": "TestSchatten.test_invoer",
      "kind": "method",
-     "lines": [591, 598],
+     "lines": [594, 601],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1585,19 +1582,20 @@
      "docstring": "",
      "explanation": "KeuzeInvoer shows a tip and accepts a choice.",
      "calls": [
-      {"target": "leeravontuur/terminal/schatten.py::KeuzeInvoer.__init__", "lines": [593]}
+      {"target": "leeravontuur/terminal/schatten.py::KeuzeInvoer.__init__", "lines": [596]}
      ],
      "unresolved_calls": [
       {
        "expr": "VS.SCHATTEN.maak",
-       "lines": [592],
+       "lines": [595],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
-      {"expr": "obj.toets", "lines": [594, 596], "candidates": [], "candidates_count": 17}
+      {"expr": "obj.toets", "lines": [597, 599], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual", ".assertTrue", "ord", "random.Random"],
      "dynamic": [],
@@ -1624,7 +1622,7 @@
    "explanation": "Builds a word problem for a year, structure/variant and seed.",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "O.maak_met", "lines": [23], "candidates": [], "candidates_count": 39},
+    {"expr": "O.maak_met", "lines": [23], "candidates": [], "candidates_count": 62},
     {
      "expr": "O.parameters",
      "lines": [23],

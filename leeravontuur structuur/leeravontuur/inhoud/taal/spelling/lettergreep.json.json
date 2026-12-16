@@ -1,0 +1,31 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/taal/spelling/lettergreep.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 65,
+ "source_sha256": "136d7a345a2526e05a9b912a34da6e92d1db5ce55f9f97cacd631e1eb5d39f67",
+ "purpose": "Words for open and closed syllables (bomen, ballen) with the syllables split.",
+ "details": "Read by kern/taal/spelling.py (one Onderwerp per list); the forms are gap (type the missing part), choose and fault-finder. Checked by tests/test_t2_spelling.py, tests/test_t3_spelling.py or tests/test_t4_spelling.py.",
+ "keys": ["uitleg", "woorden"],
+ "shape": {
+  "uitleg": "string",
+  "woorden": {"$list": 60, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/taal/spelling.py"],
+ "field_notes": [
+  {"key": "uitleg", "explanation": "A note for whoever edits the file."},
+  {"key": "woorden", "explanation": "The words."},
+  {"key": "woorden[].leerjaar", "explanation": "First school year."},
+  {
+   "key": "woorden[].regel",
+   "explanation": "The spelling rule; it chooses the tip, the cheat sheet line and the misconception text."
+  },
+  {"key": "woorden[].zin", "explanation": "An example sentence (the word is a gap in it)."},
+  {"key": "woorden[].antwoord", "explanation": "The word to type."},
+  {"key": "woorden[].lettergrepen", "explanation": "The word split in syllables."},
+  {"key": "woorden[].basis", "explanation": "The start form (één boom)."},
+  {"key": "woorden[].doel", "explanation": "What to make (twee)."},
+  {"key": "woorden[].greep", "explanation": "Which syllable the question is about."}
+ ]
+}

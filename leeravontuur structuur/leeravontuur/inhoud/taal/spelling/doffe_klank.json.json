@@ -1,0 +1,32 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/taal/spelling/doffe_klank.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 57,
+ "source_sha256": "f4842de3dc257e538f8fdfed2eafefe6db14e026ec74b2dc42ba155a2c862eb9",
+ "purpose": "Words with the schwa spelled -ig, -lijk, -heid, be-, ge-, ver-.",
+ "details": "Read by kern/taal/spelling.py (one Onderwerp per list); the forms are gap (type the missing part), choose and fault-finder. Checked by tests/test_t2_spelling.py, tests/test_t3_spelling.py or tests/test_t4_spelling.py.",
+ "keys": ["uitleg", "woorden"],
+ "shape": {
+  "uitleg": "string",
+  "woorden": {"$list": 52, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/taal/spelling.py"],
+ "field_notes": [
+  {"key": "uitleg", "explanation": "A note for whoever edits the file."},
+  {"key": "woorden", "explanation": "The words."},
+  {"key": "woorden[].leerjaar", "explanation": "First school year."},
+  {
+   "key": "woorden[].regel",
+   "explanation": "The spelling rule; it chooses the tip, the cheat sheet line and the misconception text."
+  },
+  {"key": "woorden[].zin", "explanation": "An example sentence (the word is a gap in it)."},
+  {
+   "key": "woorden[].gat",
+   "explanation": "The word with the choice in brackets: the right part first, the wrong part after | (tr[ei|ij]n)."
+  },
+  {"key": "woorden[].lidw", "explanation": "The article ('' for words that are not nouns)."},
+  {"key": "woorden[].extra", "explanation": "A wrong spelling as heard (gezelluk), for the fault-finder."}
+ ]
+}

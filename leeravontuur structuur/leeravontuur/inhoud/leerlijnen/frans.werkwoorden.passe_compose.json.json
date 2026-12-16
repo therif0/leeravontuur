@@ -1,0 +1,74 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/leerlijnen/frans.werkwoorden.passe_compose.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 44,
+ "source_sha256": "1f8f01775385fd14ef11a37b32039034c118a524b2514df735058ea2bc50ea93",
+ "purpose": "Learning line for the passé composé (avoir or être + past participle) in a sentence (years 6–m1).",
+ "details": "Per school year the parameters of the frans skill frans.werkwoorden.passe_compose. Loaded by kern/leerlijnen.py (laad/parameters), which the topic's generator calls with the child's school year; checked by tests/test_leerlijnen.py and turned into the handbook tables by docs/tools/handleiding.py.",
+ "keys": ["vaardigheid", "omschrijving", "doelen", "parameters", "leerlijn"],
+ "shape": {
+  "vaardigheid": "string",
+  "omschrijving": "string",
+  "doelen": {"$list": 1, "$items": "string"},
+  "parameters": {
+   "$keys": ["max_leerjaar", "werkwoorden", "vormen", "stap_voor_stap", "akkoord_streng"],
+   "$count": 5,
+   "$values": "string"
+  },
+  "leerlijn": {
+   "6": {
+    "max_leerjaar": "number",
+    "werkwoorden": {"$list": 2, "$items": "string"},
+    "vormen": {"$list": 2, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "akkoord_streng": "boolean"
+   },
+   "m1": {
+    "max_leerjaar": "number",
+    "werkwoorden": {"$list": 5, "$items": "string"},
+    "vormen": {"$list": 1, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "akkoord_streng": "boolean"
+   }
+  }
+ },
+ "read_by": [],
+ "field_notes": [
+  {
+   "key": "vaardigheid",
+   "explanation": "The stored skill id this learning line belongs to; the same as the file name. Stored ids are never renamed."
+  },
+  {
+   "key": "omschrijving",
+   "explanation": "A short Dutch description of the skill (shown in the handbook and reports)."
+  },
+  {"key": "doelen", "explanation": "Goals of the skill (a list; empty for most skills)."},
+  {
+   "key": "parameters",
+   "explanation": "The parameters of this skill and their type name (lijst, int, bool, tekst, getal); a value of the leerlijn must match."
+  },
+  {
+   "key": "leerlijn",
+   "explanation": "Per school year (3, 4, 5, 6, m1, m2) the parameter values; a missing or null year means the skill is not offered then (the level cannot be chosen)."
+  },
+  {
+   "key": "parameters.max_leerjaar",
+   "explanation": "The highest school year of the word list or cards that may be asked; items of that year come twice as often."
+  },
+  {
+   "key": "parameters.werkwoorden",
+   "explanation": "The verbs that may be asked ('er' means the regular -er verbs of the list)."
+  },
+  {"key": "parameters.vormen", "explanation": "The figures that occur on the grid."},
+  {
+   "key": "parameters.stap_voor_stap",
+   "explanation": "Whether the step-by-step scheme is the default (false = typing the form directly)."
+  },
+  {
+   "key": "parameters.akkoord_streng",
+   "explanation": "When true, the agreement of the past participle with être counts (a missing -e or -s is wrong, not 'Bijna!')."
+  }
+ ]
+}

@@ -1,0 +1,1161 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/frans/woordenschat.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 370,
+ "source_sha256": "6422918691785561edf05c7098b8f59a7f140ef38b1330cd6d7f8fa80b98f0fb",
+ "purpose": "Frans › Woordenschat: one topic per theme of the French word list, every word in a sentence.",
+ "details": "Four forms per word: read and choose or type the Dutch meaning ('Wat betekent ‘chien’?'), write and choose or type the French ('Hoe zeg je ‘de hond’ in het Frans?', a noun with le, la, l' or les). A missing accent or article is 'Bijna!' and a second chance. The repeat box remembers the word ('fr/<id>'), not the form, so it comes back in another form. Accepted: the word, its other forms ('ook') and the form used in the sentence. Words with the same meaning or marked 'apart' are never options together. Also holds shared French helpers: level names, article colours, whether accents count.",
+ "module_docstring": "Frans › Woordenschat (F1, 0.66; werk/frans/woordenschat.md). Zonder curses.",
+ "imports": [
+  {"module": "functools", "names": [], "alias": null, "line": 17, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 18, "resolves_to": [], "internal": false},
+  {"module": "re", "names": [], "alias": null, "line": 19, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.kaartjes",
+   "names": ["PAD"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": ["leeravontuur/kern/kaartjes.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["meerkeuze"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["Onderwerp", "Vraag"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["spelling"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["accenten"],
+   "alias": null,
+   "line": 25,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/accenten.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/catalogus.py",
+  "leeravontuur/kern/frans/getallen.py",
+  "leeravontuur/kern/frans/kaartjes.py",
+  "leeravontuur/kern/frans/lezen.py",
+  "leeravontuur/kern/frans/lidwoorden.py",
+  "leeravontuur/kern/frans/uit_het_hoofd.py",
+  "leeravontuur/kern/frans/werkwoorden.py",
+  "leeravontuur/terminal/curriculum/frans.py",
+  "tests/test_099_frans.py",
+  "tests/test_f1_frans.py",
+  "tests/test_f2_frans.py",
+  "tests/test_f5_frans.py",
+  "tests/test_f8_frans.py",
+  "tests/test_f9_frans.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.__init__", "lines": [370]},
+    {"target": "leeravontuur/kern/frans/woordenschat.py::lijst", "lines": [369]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["functools.lru_cache", "tuple"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "LIJST",
+   "line": 27,
+   "value_type": "Constant",
+   "value_preview": "'frans/woorden.json'",
+   "explanation": "Path of the word list."
+  },
+  {
+   "name": "PREFIX",
+   "line": 28,
+   "value_type": "Constant",
+   "value_preview": "'fr'",
+   "explanation": "Prefix of the word groups ('fr/<id>')."
+  },
+  {
+   "name": "LEES",
+   "line": 29,
+   "value_type": "Tuple",
+   "value_preview": "(('lees_kies', 'lees_typ'), ('schrijf_kies', 'schrijf_typ'))",
+   "explanation": "The reading forms."
+  },
+  {
+   "name": "SCHRIJF",
+   "line": 29,
+   "value_type": "Tuple",
+   "value_preview": "(('lees_kies', 'lees_typ'), ('schrijf_kies', 'schrijf_typ'))",
+   "explanation": "The writing forms."
+  },
+  {
+   "name": "JAAR_NAAM",
+   "line": 31,
+   "value_type": "Dict",
+   "value_preview": "{'3': 'begin Frans, 5de leerjaar', '4': 'begin Frans, 5de leerjaar', …",
+   "explanation": "Level names for French (it starts in year 5)."
+  },
+  {
+   "name": "ROL",
+   "line": 34,
+   "value_type": "Dict",
+   "value_preview": "{'le': 'fr_le', 'la': 'fr_la', \"l'\": 'fr_l', 'les': 'fr_l'}",
+   "explanation": "Article → colour role."
+  },
+  {
+   "name": "DENKFOUTEN",
+   "line": 36,
+   "value_type": "Dict",
+   "value_preview": "{'fr_accent': 'een accent vergeten of verkeerd (ecole in plaats van é…",
+   "explanation": "Misconception code → description for the report."
+  },
+  {
+   "name": "TEKST",
+   "line": 46,
+   "value_type": "Dict",
+   "value_preview": "{'fr_accent': \"Bijna! Kijk naar de accenten (é è ê à ç). Typ e' voor …",
+   "explanation": "Misconception code → what the child sees."
+  },
+  {
+   "name": "TIPS",
+   "line": 55,
+   "value_type": "Dict",
+   "value_preview": "{'lees': ['Lees de hele zin: waar gaat hij over?', 'Lijkt het woord o…",
+   "explanation": "Tips per form."
+  },
+  {
+   "name": "DAGEN",
+   "line": 65,
+   "value_type": "Set",
+   "value_preview": "{'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanc…",
+   "explanation": "The weekdays (le lundi is also right)."
+  },
+  {
+   "name": "SNEL_UITLEG",
+   "line": 66,
+   "value_type": "Constant",
+   "value_preview": "'é = e\\' è = e` ê = e^ ë = e\" à = a` ç = c,'",
+   "explanation": "The quick codes for accents, for the cheat sheet."
+  },
+  {
+   "name": "THEMAS",
+   "line": 369,
+   "value_type": "Call",
+   "value_preview": "tuple(lijst()['themas'])",
+   "explanation": "The theme ids."
+  },
+  {
+   "name": "WOORDEN",
+   "line": 370,
+   "value_type": "DictComp",
+   "value_preview": "{t: Woorden(t) for t in THEMAS}",
+   "explanation": "Theme → topic instance."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Woorden",
+   "qualname": "Woorden",
+   "lines": [149, 366],
+   "bases": ["Onderwerp"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A vocabulary topic for one theme.",
+   "attributes": [
+    {"name": "denkfouten", "line": 150, "scope": "class", "value_preview": "DENKFOUTEN"},
+    {"name": "vast", "line": 151, "scope": "class", "value_preview": "()"},
+    {"name": "leerstof_tijdens_vraag", "line": 152, "scope": "class", "value_preview": "False"},
+    {"name": "thema", "line": 155, "scope": "instance", "value_preview": null},
+    {"name": "id", "line": 156, "scope": "instance", "value_preview": null},
+    {"name": "naam", "line": 157, "scope": "instance", "value_preview": null},
+    {"name": "omschrijving", "line": 158, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::<module>", "lines": [370]}
+   ],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "Woorden.__init__",
+     "kind": "method",
+     "lines": [154, 159],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "thema", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A topic for one theme: id frans.woordenschat.<thema>, the theme name from the list.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::lijst", "lines": [157]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [159]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::<module>", "lines": [370]}
+     ]
+    },
+    {
+     "name": "jaar_naam",
+     "qualname": "Woorden.jaar_naam",
+     "kind": "method",
+     "lines": [161, 162],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "jaar", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The French level name.",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.jaar_naam", "lines": [162]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "woorden",
+     "qualname": "Woorden.woorden",
+     "kind": "method",
+     "lines": [165, 166],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The words of the theme up to the allowed school year.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woorden", "lines": [166]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.kies_onderwerp", "lines": [173]},
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.maak_met", "lines": [186]}
+     ]
+    },
+    {
+     "name": "gewicht",
+     "qualname": "Woorden.gewicht",
+     "kind": "staticmethod",
+     "lines": [169, 170],
+     "params": [
+      {"name": "w", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["staticmethod"],
+     "docstring": "",
+     "explanation": "Weight 2 for words of the highest allowed year.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.kies_onderwerp", "lines": [175]},
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.maak_met", "lines": [187]}
+     ]
+    },
+    {
+     "name": "kies_onderwerp",
+     "qualname": "Woorden.kies_onderwerp",
+     "kind": "method",
+     "lines": [172, 176],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Picks a word group, weighted by results and newness.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.gewicht", "lines": [175]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.woorden", "lines": [173]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choices", "zip"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "onderwerp_van_sleutel",
+     "qualname": "Woorden.onderwerp_van_sleutel",
+     "kind": "method",
+     "lines": [178, 180],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The word group in a stored question key, or None.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "maak_met",
+     "qualname": "Woorden.maak_met",
+     "kind": "method",
+     "lines": [182, 188],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes a question for the stored word (if it belongs to this theme) or a weighted random word, in a random form.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.gewicht", "lines": [187]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.vraag", "lines": [188]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.woorden", "lines": [186]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [184]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".choices", "isinstance", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "andere",
+     "qualname": "Woorden.andere",
+     "kind": "method",
+     "lines": [190, 219],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "w", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "aantal", "kind": "positional", "default": "3", "annotation": null},
+      {"name": "max_leerjaar", "kind": "positional", "default": "6", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Foute keuzes uit hetzelfde thema: dezelfde soort (een zn bij een zn), een andere betekenis, niet apart.",
+     "explanation": "Wrong options: words of the same theme and kind, with another meaning, not 'apart', near the level, and not sharing a meaning among themselves; other themes when too few.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.andere.kan", "lines": [198, 217]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.andere.kies_uit", "lines": [215, 218]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::juiste_nl", "lines": [192]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::lijst", "lines": [217]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woorden", "lines": [198]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["abs", "len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.vraag", "lines": [231, 239]}
+     ]
+    },
+    {
+     "name": "kan",
+     "qualname": "Woorden.andere.kan",
+     "kind": "nested",
+     "lines": [194, 197],
+     "params": [
+      {"name": "x", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Whether a word may be a wrong option for this word.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [196]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::is_zn", "lines": [195]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::juiste_frans", "lines": [196]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::juiste_nl", "lines": [195]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["any"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.andere", "lines": [198, 217]}
+     ]
+    },
+    {
+     "name": "kies_uit",
+     "qualname": "Woorden.andere.kies_uit",
+     "kind": "nested",
+     "lines": [207, 213],
+     "params": [
+      {"name": "kandidaten", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Ook de foute keuzes onder elkaar met een andere betekenis (niet alsjeblieft én alstublieft, #181).",
+     "explanation": "Adds random candidates whose meanings differ from the options already chosen.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::juiste_nl", "lines": [212]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".sample", "any", "len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.andere", "lines": [215, 218]}
+     ]
+    },
+    {
+     "name": "vraag",
+     "qualname": "Woorden.vraag",
+     "kind": "method",
+     "lines": [222, 243],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "w", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "max_leerjaar", "kind": "positional", "default": "6", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Builds the question in one of the four forms, with the word highlighted in the sentence.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::kaal", "lines": [226]},
+      {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [227]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.andere", "lines": [231, 239]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::is_zn", "lines": [242]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::plaatsen", "lines": [229, 237]},
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [233, 241]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [232, 235, 240, 243]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.maak_met", "lines": [188]}
+     ]
+    },
+    {
+     "name": "w",
+     "qualname": "Woorden.w",
+     "kind": "method",
+     "lines": [245, 246],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The word of a question.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [246]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.bij_juist", "lines": [319]},
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.diagnose", "lines": [264]},
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.nakijken", "lines": [256]},
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.uitleg", "lines": [329]}
+     ]
+    },
+    {
+     "name": "lees_vraag",
+     "qualname": "Woorden.lees_vraag",
+     "kind": "method",
+     "lines": [249, 253],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Reads the answer (an option, normalised French, or Dutch without article).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [252]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::nl_kaal", "lines": [252]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [251]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "nakijken",
+     "qualname": "Woorden.nakijken",
+     "kind": "method",
+     "lines": [255, 261],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Checks the option, the French against the accepted forms (accents per setting), or the Dutch against the accepted meanings.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [260]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.w", "lines": [256]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::accenten_tellen", "lines": [260]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::juiste_frans", "lines": [260]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::juiste_nl", "lines": [261]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::nl_kaal", "lines": [261]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["any"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.diagnose", "lines": [265]}
+     ]
+    },
+    {
+     "name": "diagnose",
+     "qualname": "Woorden.diagnose",
+     "kind": "method",
+     "lines": [263, 276],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "For Dutch answers a listed misconception or another word of the theme; for French answers diagnose_frans.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.ander_woord", "lines": [272]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.diagnose_frans", "lines": [276]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.nakijken", "lines": [265]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.w", "lines": [264]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::nl_kaal", "lines": [269]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "ander_woord",
+     "qualname": "Woorden.ander_woord",
+     "kind": "method",
+     "lines": [278, 288],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "w", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null},
+      {"name": "lees", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het kind koos (of typte) een ander woord uit het thema: zeg wat dat betekent.",
+     "explanation": "When the child gave another word of the theme: says what that word means (exact translation first).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [286]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::juiste_frans", "lines": [286]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::juiste_nl", "lines": [284]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::nl_kaal", "lines": [280, 284, 285]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woorden", "lines": [280]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["any", "sorted"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.diagnose", "lines": [272]},
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.diagnose_frans", "lines": [313]}
+     ]
+    },
+    {
+     "name": "diagnose_frans",
+     "qualname": "Woorden.diagnose_frans",
+     "kind": "method",
+     "lines": [290, 314],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "w", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Accent only; a missing, indefinite, or wrong article (l' before a vowel, les for a plural); or another word.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [293, 298, 300]},
+      {"target": "leeravontuur/kern/frans/accenten.py::lidwoord", "lines": [295, 297]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.ander_woord", "lines": [313]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::accenten_tellen", "lines": [291]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::is_zn", "lines": [296]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::juiste_frans", "lines": [292]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["any"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.diagnose", "lines": [276]}
+     ]
+    },
+    {
+     "name": "bij_juist",
+     "qualname": "Woorden.bij_juist",
+     "kind": "method",
+     "lines": [316, 325],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een juist antwoord met een opmerking (\"juist_noot\" in de lijst, #181): bv. alstublieft bij s'il te plaît is juist (zo zeg je het in Vlaanderen), maar tegen jij is het alsjeblieft.",
+     "explanation": "A remark on a right answer from the list's juist_noot (e.g. alstublieft for s'il te plaît).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [323]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.w", "lines": [319]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::nl_kaal", "lines": [323]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg",
+     "qualname": "Woorden.uitleg",
+     "kind": "method",
+     "lines": [328, 331],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The word with its gender and meaning, the sentence with its translation, and a note (Belgium vs France).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.w", "lines": [329]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::met_geslacht", "lines": [331]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tips",
+     "qualname": "Woorden.tips",
+     "kind": "method",
+     "lines": [333, 338],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The tips for reading, choosing or writing (nouns with an article).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["list"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.tip", "lines": [341]}
+     ]
+    },
+    {
+     "name": "tip",
+     "qualname": "Woorden.tip",
+     "kind": "method",
+     "lines": [340, 341],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The first tip.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.tips", "lines": [341]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kop",
+     "qualname": "Woorden.kop",
+     "kind": "method",
+     "lines": [343, 344],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The heading 'WOORDEN: <THEMA>'.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.kop_op_spiekbrief", "lines": [366]},
+      {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.spiekbrief", "lines": [347]}
+     ]
+    },
+    {
+     "name": "spiekbrief",
+     "qualname": "Woorden.spiekbrief",
+     "kind": "method",
+     "lines": [346, 363],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet: article rules, the words per school year in their article colour, and how to type accents (not in ASCII mode).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.kop", "lines": [347]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::met_geslacht", "lines": [357]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::rol", "lines": [357]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woorden", "lines": [352]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kop_op_spiekbrief",
+     "qualname": "Woorden.kop_op_spiekbrief",
+     "kind": "method",
+     "lines": [365, 366],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The heading of this theme.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::Woorden.kop", "lines": [366]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "lijst",
+   "qualname": "lijst",
+   "kind": "function",
+   "lines": [70, 71],
+   "params": [],
+   "returns": null,
+   "decorators": ["functools.lru_cache(maxsize=None)"],
+   "docstring": "",
+   "explanation": "The word list (cached).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".read_text", "json.loads"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::<module>", "lines": [369]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.__init__", "lines": [157]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.andere", "lines": [217]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::_per_id", "lines": [76]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::woorden", "lines": [84]},
+    {"caller": "tests/test_f1_frans.py::<module>", "lines": [23]},
+    {"caller": "tests/test_f2_frans.py::TestLijsten.test_de_woorden_bestaan", "lines": [69]},
+    {
+     "caller": "tests/test_f2_frans.py::TestLijsten.test_het_geslacht_komt_uit_de_woordenlijst",
+     "lines": [58]
+    },
+    {
+     "caller": "tests/test_f5_frans.py::TestLijsten.test_het_geslacht_komt_uit_de_woordenlijst",
+     "lines": [62]
+    }
+   ]
+  },
+  {
+   "name": "_per_id",
+   "qualname": "_per_id",
+   "kind": "function",
+   "lines": [75, 76],
+   "params": [],
+   "returns": null,
+   "decorators": ["functools.lru_cache(maxsize=None)"],
+   "docstring": "",
+   "explanation": "Id → word (cached).",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/woordenschat.py::lijst", "lines": [76]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [80]}
+   ]
+  },
+  {
+   "name": "woord",
+   "qualname": "woord",
+   "kind": "function",
+   "lines": [79, 80],
+   "params": [
+    {"name": "id_", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The word with this id, or None.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/woordenschat.py::_per_id", "lines": [80]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.maak_met", "lines": [184]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.w", "lines": [246]},
+    {"caller": "tests/test_099_frans.py::TestJijEnU.test_noten_passen_op_twee_regels", "lines": [139]},
+    {"caller": "tests/test_099_frans.py::TestJijEnU.test_s_il_vous_plait_bestaat", "lines": [111]},
+    {"caller": "tests/test_099_frans.py::TestJijEnU.vraag", "lines": [104]},
+    {"caller": "tests/test_f1_frans.py::TestHulp.test_kleuren_voor_het_lidwoord", "lines": [326]},
+    {"caller": "tests/test_f1_frans.py::TestHulp.test_met_geslacht", "lines": [303, 304, 305]},
+    {"caller": "tests/test_f1_frans.py::TestLijst.test_samen_nooit_als_keuze", "lines": [125, 128, 129]},
+    {"caller": "tests/test_f1_frans.py::TestNakijken.check", "lines": [216]},
+    {"caller": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [332]},
+    {"caller": "tests/test_f1_frans.py::TestVragen.test_de_nadruk_staat_op_een_heel_woord", "lines": [157]},
+    {"caller": "tests/test_f1_frans.py::TestVragen.test_herhaling_houdt_het_woord", "lines": [211]},
+    {"caller": "tests/test_f1_frans.py::TestVragen.test_per_leerjaar", "lines": [189]},
+    {"caller": "tests/test_f1_frans.py::vast_woord", "lines": [33]},
+    {"caller": "tests/test_f1_frans.py::vraag", "lines": [27]},
+    {"caller": "tests/test_f9_frans.py::TestMerci.setUp", "lines": [219]},
+    {"caller": "tests/test_f9_frans.py::TestReviewer.test_vlaamse_vertalingen_tellen_mee", "lines": [98, 99]}
+   ]
+  },
+  {
+   "name": "woorden",
+   "qualname": "woorden",
+   "kind": "function",
+   "lines": [83, 84],
+   "params": [
+    {"name": "thema", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The words of a theme.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/woordenschat.py::lijst", "lines": [84]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.ander_woord", "lines": [280]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.andere", "lines": [198]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.spiekbrief", "lines": [352]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.woorden", "lines": [166]},
+    {
+     "caller": "tests/test_099_frans.py::TestJijEnU.test_foute_keuzes_nooit_twee_met_dezelfde_betekenis",
+     "lines": [145]
+    },
+    {"caller": "tests/test_f1_frans.py::TestHulp.test_spiekbrief", "lines": [299]},
+    {"caller": "tests/test_f1_frans.py::TestLijst.test_genoeg_woorden", "lines": [98]},
+    {
+     "caller": "tests/test_f1_frans.py::TestVragen.test_foute_keuzes_niet_boven_het_niveau",
+     "lines": [171, 179]
+    }
+   ]
+  },
+  {
+   "name": "is_zn",
+   "qualname": "is_zn",
+   "kind": "function",
+   "lines": [87, 88],
+   "params": [
+    {"name": "w", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Whether the word is a noun (it has a gender).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.andere.kan", "lines": [195]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.diagnose_frans", "lines": [296]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.vraag", "lines": [242]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::juiste_frans", "lines": [128]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::lidw", "lines": [92]},
+    {"caller": "tests/test_f1_frans.py::TestLijst.test_elk_woord_is_volledig", "lines": [83]},
+    {"caller": "tests/test_f1_frans.py::TestVragen.test_foute_keuzes_niet_boven_het_niveau", "lines": [172]}
+   ]
+  },
+  {
+   "name": "lidw",
+   "qualname": "lidw",
+   "kind": "function",
+   "lines": [91, 92],
+   "params": [
+    {"name": "w", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The article of a noun, or None.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/accenten.py::lidwoord", "lines": [92]},
+    {"target": "leeravontuur/kern/frans/woordenschat.py::is_zn", "lines": [92]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::met_geslacht", "lines": [102, 104]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::rol", "lines": [97]},
+    {"caller": "tests/test_f1_frans.py::TestLijst.test_elk_woord_is_volledig", "lines": [84, 85]}
+   ]
+  },
+  {
+   "name": "rol",
+   "qualname": "rol",
+   "kind": "function",
+   "lines": [95, 97],
+   "params": [
+    {"name": "w", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De kleur (een rol) van een zelfstandig naamwoord, volgens zijn lidwoord; \"\" voor de andere woorden.",
+   "explanation": "The colour role of a noun by its article (le blue, la red, l'/les their own).",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/woordenschat.py::lidw", "lines": [97]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.spiekbrief", "lines": [357]},
+    {"caller": "tests/test_f1_frans.py::TestHulp.test_kleuren_voor_het_lidwoord", "lines": [326]},
+    {"caller": "tests/test_f1_frans.py::TestLijst.test_elk_woord_is_volledig", "lines": [86]}
+   ]
+  },
+  {
+   "name": "met_geslacht",
+   "qualname": "met_geslacht",
+   "kind": "function",
+   "lines": [100, 106],
+   "params": [
+    {"name": "w", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het woord met zijn lidwoord, en (m) of (v) waar het lidwoord het niet zegt: l'école (v), les yeux (m mv).",
+   "explanation": "The word with its article, plus (m)/(v) where l' or les hides the gender.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/woordenschat.py::lidw", "lines": [102, 104]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.spiekbrief", "lines": [357]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.uitleg", "lines": [331]},
+    {"caller": "tests/test_f1_frans.py::TestHulp.test_met_geslacht", "lines": [303, 304, 305]},
+    {"caller": "tests/test_f1_frans.py::TestHulp.test_spiekbrief", "lines": [300]}
+   ]
+  },
+  {
+   "name": "nl_kaal",
+   "qualname": "nl_kaal",
+   "kind": "function",
+   "lines": [109, 114],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A Dutch answer in comparison form: lower case, no final punctuation, without de/het/een.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.ander_woord", "lines": [280, 284, 285]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.bij_juist", "lines": [323]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.diagnose", "lines": [269]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.lees_vraag", "lines": [252]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.nakijken", "lines": [261]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::juiste_nl", "lines": [119]}
+   ]
+  },
+  {
+   "name": "juiste_nl",
+   "qualname": "juiste_nl",
+   "kind": "function",
+   "lines": [117, 119],
+   "params": [
+    {"name": "w", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De juiste vertalingen (kaal): de lijst en de vorm uit de zin (\"eet\" bij mange, \"oren\" bij oreilles).",
+   "explanation": "The accepted Dutch meanings (the list and the form in the sentence).",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/woordenschat.py::nl_kaal", "lines": [119]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.ander_woord", "lines": [284]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.andere", "lines": [192]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.andere.kan", "lines": [195]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.andere.kies_uit", "lines": [212]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.nakijken", "lines": [261]},
+    {
+     "caller": "tests/test_099_frans.py::TestJijEnU.test_foute_keuzes_nooit_twee_met_dezelfde_betekenis",
+     "lines": [151]
+    },
+    {
+     "caller": "tests/test_f1_frans.py::TestLijst.test_elk_woord_heeft_drie_foute_keuzes_die_echt_fout_zijn",
+     "lines": [116]
+    },
+    {"caller": "tests/test_f1_frans.py::TestVragen.test_foute_keuzes_niet_boven_het_niveau", "lines": [172]},
+    {"caller": "tests/test_f9_frans.py::TestReviewer.test_vlaamse_vertalingen_tellen_mee", "lines": [98, 99]}
+   ]
+  },
+  {
+   "name": "juiste_frans",
+   "qualname": "juiste_frans",
+   "kind": "function",
+   "lines": [122, 131],
+   "params": [
+    {"name": "w", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De juiste Franse antwoorden: het woord, de andere vormen (\"ook\") en de vorm uit de zin. Een zn in het meervoud in de zin (oreilles) mag met les; een dag mag met le (le lundi = op maandag).",
+   "explanation": "The accepted French answers: the word, 'ook', the form in the sentence (with les for a plural noun) and le + a day.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/accenten.py::kaal", "lines": [127]},
+    {"target": "leeravontuur/kern/frans/accenten.py::lidwoord", "lines": [128]},
+    {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [127]},
+    {"target": "leeravontuur/kern/frans/woordenschat.py::is_zn", "lines": [128]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.ander_woord", "lines": [286]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.andere.kan", "lines": [196]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.diagnose_frans", "lines": [292]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.nakijken", "lines": [260]},
+    {
+     "caller": "tests/test_f1_frans.py::TestLijst.test_elk_woord_heeft_drie_foute_keuzes_die_echt_fout_zijn",
+     "lines": [119]
+    }
+   ]
+  },
+  {
+   "name": "plaatsen",
+   "qualname": "plaatsen",
+   "kind": "function",
+   "lines": [134, 141],
+   "params": [
+    {"name": "zin", "kind": "positional", "default": null, "annotation": null},
+    {"name": "stuk", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De indexen van het eerste `stuk` in de zin als een heel woord (om het te laten opvallen): ‘uur’ in \"De film duurt een uur.\" is het laatste woord, niet het stuk van ‘duurt’.",
+   "explanation": "The character positions of the first whole-word occurrence of a piece in a sentence (to highlight it).",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "m.start",
+     "lines": [140],
+     "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
+     "candidates_count": 2
+    }
+   ],
+   "external_calls": ["len", "range", "re.escape", "re.search", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.vraag", "lines": [159]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.vraag", "lines": [229, 237]}
+   ]
+  },
+  {
+   "name": "accenten_tellen",
+   "qualname": "accenten_tellen",
+   "kind": "function",
+   "lines": [144, 146],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "In de ASCII-modus tonen we geen accenten: dan tellen ze ook niet bij het nakijken.",
+   "explanation": "Whether accents count when checking (not in ASCII mode).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.nakijken", "lines": [188]},
+    {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.nakijken", "lines": [59]},
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.nakijken", "lines": [211]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::_gelijk", "lines": [193, 196]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.diagnose_frans", "lines": [291]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.nakijken", "lines": [260]}
+   ]
+  }
+ ]
+}

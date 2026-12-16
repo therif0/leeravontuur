@@ -1,0 +1,1180 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_f1_frans.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 412,
+ "source_sha256": "d93d538e686540a585f63e257bb3bb185b6a8e8e22bb7fea9efd21752244a4ac",
+ "purpose": "Tests Frans F1 (0.66): accents and shortcodes, the article, Woordenschat (1), the accent bar, the French main-menu entry.",
+ "details": "kern/frans/accenten.py (accents, shortcodes, the article) and Woordenschat (1) (inhoud/frans/woorden.json: 8 themes, reading and writing, in a sentence); also French in the main menu, the row of accented letters under the answer box and the colours of le, la and l'.",
+ "module_docstring": "Frans F1 (0.66): de basis (kern/frans/accenten.py: accenten, snelcodes, het lidwoord) en Woordenschat (1) (kern/frans/woordenschat.py, inhoud/frans/woorden.json: 8 thema's, lezen en schrijven, in een zin). Ook het vak Frans in het hoofdmen…",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["leerlijnen"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerlijnen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["accenten"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/accenten.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["woordenschat"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/woordenschat.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["spelling"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["thema"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/thema.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.terminal.werkwijze",
+   "names": ["VAK"],
+   "alias": null,
+   "line": 360,
+   "resolves_to": ["leeravontuur/terminal/werkwijze.py"],
+   "internal": true
+  },
+  {"module": "curses", "names": [], "alias": null, "line": 373, "resolves_to": [], "internal": false}
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/woordenschat.py::lijst", "lines": [23]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "JAREN",
+   "line": 21,
+   "value_type": "Tuple",
+   "value_preview": "('3', '4', '5', '6', 'm1')",
+   "explanation": "The levels."
+  },
+  {
+   "name": "VORMEN",
+   "line": 22,
+   "value_type": "BinOp",
+   "value_preview": "W.LEES + W.SCHRIJF",
+   "explanation": "The question forms."
+  },
+  {
+   "name": "ALLE",
+   "line": 23,
+   "value_type": "Subscript",
+   "value_preview": "W.lijst()['woorden']",
+   "explanation": "All words."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestAccenten",
+   "qualname": "TestAccenten",
+   "lines": [39, 69],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Accents.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_snelcodes",
+     "qualname": "TestAccenten.test_snelcodes",
+     "kind": "method",
+     "lines": [40, 52],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The shortcodes (e' → é …).",
+     "calls": [
+      {
+       "target": "leeravontuur/kern/frans/accenten.py::snelcode",
+       "lines": [41, 42, 43, 44, 45, 46, 47, 48, 49]
+      }
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_normaal_en_gelijk",
+     "qualname": "TestAccenten.test_normaal_en_gelijk",
+     "kind": "method",
+     "lines": [54, 60],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Normalising and comparing.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [57, 58, 59]},
+      {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [55, 56]},
+      {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [60]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_lidwoord",
+     "qualname": "TestAccenten.test_lidwoord",
+     "kind": "method",
+     "lines": [62, 69],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The article of a word.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::kaal", "lines": [69]},
+      {"target": "leeravontuur/kern/frans/accenten.py::lidwoord", "lines": [63, 64, 65, 66, 67, 68]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestLijst",
+   "qualname": "TestLijst",
+   "lines": [72, 129],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The word list.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elk_woord_is_volledig",
+     "qualname": "TestLijst.test_elk_woord_is_volledig",
+     "kind": "method",
+     "lines": [73, 93],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every word has all its fields.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::is_zn", "lines": [83]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::lidw", "lines": [84, 85]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::rol", "lines": [86]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".assertLessEqual", ".assertTrue", ".subTest", "all", "len", "max", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_genoeg_woorden",
+     "qualname": "TestLijst.test_genoeg_woorden",
+     "kind": "method",
+     "lines": [95, 99],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Enough words per theme and level.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woorden", "lines": [98]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertGreaterEqual", ".assertTrue", "all", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_geen_zin_twee_keer",
+     "qualname": "TestLijst.test_geen_zin_twee_keer",
+     "kind": "method",
+     "lines": [101, 104],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "No sentence appears twice.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elk_woord_heeft_drie_foute_keuzes_die_echt_fout_zijn",
+     "qualname": "TestLijst.test_elk_woord_heeft_drie_foute_keuzes_die_echt_fout_zijn",
+     "kind": "method",
+     "lines": [106, 119],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Nooit twee juiste keuzes: een foute keuze heeft een andere betekenis, staat niet in \"apart\" en is ook zonder accenten een ander woord.",
+     "explanation": "Three wrong options per word with another meaning, also different without accents.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [119]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::juiste_frans", "lines": [119]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::juiste_nl", "lines": [116]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.andere",
+       "lines": [113],
+       "candidates": [
+        "leeravontuur/kern/frans/getallen.py::Getallen.andere",
+        "leeravontuur/kern/frans/woordenschat.py::Woorden.andere"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertNotIn", ".subTest", "any", "len", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_samen_nooit_als_keuze",
+     "qualname": "TestLijst.test_samen_nooit_als_keuze",
+     "kind": "method",
+     "lines": [121, 129],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "la veste en le manteau zijn allebei \"de jas\"; le soleil en il y a du soleil … nooit samen.",
+     "explanation": "Words with the same meaning (la veste / le manteau) are never options together.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [125, 128, 129]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.andere",
+       "lines": [125, 128, 129],
+       "candidates": [
+        "leeravontuur/kern/frans/getallen.py::Getallen.andere",
+        "leeravontuur/kern/frans/woordenschat.py::Woorden.andere"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertNotIn", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestVragen",
+   "qualname": "TestVragen",
+   "lines": [132, 211],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The questions.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elke_vraag_van_elk_woord",
+     "qualname": "TestVragen.test_elke_vraag_van_elk_woord",
+     "kind": "method",
+     "lines": [133, 152],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Elk woord in elke vorm: de vraag past (≤ 108 tekens), het juiste antwoord is juist, de nadruk staat op het woord, een fout antwoord krijgt geen crash.",
+     "explanation": "Every word in every form: the question fits, the right answer is right, a wrong one doesn't crash.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "o.diagnose", "lines": [150], "candidates": [], "candidates_count": 62},
+      {"expr": "o.lees_vraag", "lines": [146, 148, 149], "candidates": [], "candidates_count": 25},
+      {"expr": "o.nakijken", "lines": [146, 148, 149], "candidates": [], "candidates_count": 22},
+      {"expr": "o.onderwerp_van_sleutel", "lines": [151], "candidates": [], "candidates_count": 44},
+      {"expr": "o.uitleg", "lines": [152], "candidates": [], "candidates_count": 63},
+      {"expr": "o.vraag", "lines": [140], "candidates": [], "candidates_count": 11}
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertFalse",
+      ".assertLessEqual",
+      ".assertTrue",
+      ".subTest",
+      "all",
+      "len",
+      "random.Random",
+      "set"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_nadruk_staat_op_een_heel_woord",
+     "qualname": "TestVragen.test_de_nadruk_staat_op_een_heel_woord",
+     "kind": "method",
+     "lines": [154, 166],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het woord valt op als een heel woord: ‘uur’ in \"De film duurt een uur.\", niet het stuk van ‘duurt’.",
+     "explanation": "The emphasis is on a whole word (‘uur’, not part of ‘duurt’).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [157]},
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [156]}
+     ],
+     "unresolved_calls": [
+      {"expr": "W.WOORDEN[w['thema']].vraag", "lines": [162], "candidates": [], "candidates_count": 11}
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".subTest", "len", "max", "min", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_foute_keuzes_niet_boven_het_niveau",
+     "qualname": "TestVragen.test_foute_keuzes_niet_boven_het_niveau",
+     "kind": "method",
+     "lines": [168, 180],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Op Makkelijk geen foute keuze van later (die zou je wegstrepen), tenzij het thema er te weinig heeft.",
+     "explanation": "On Makkelijk no wrong options from a later level (unless the theme has too few).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::is_zn", "lines": [172]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::juiste_nl", "lines": [172]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woorden", "lines": [171, 179]}
+     ],
+     "unresolved_calls": [
+      {"expr": "W.WOORDEN[w['thema']].vraag", "lines": [177], "candidates": [], "candidates_count": 11}
+     ],
+     "external_calls": [".assertLessEqual", "len", "next", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_per_leerjaar",
+     "qualname": "TestVragen.test_per_leerjaar",
+     "kind": "method",
+     "lines": [182, 191],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The words per grade.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [189]},
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [185]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.maak_met", "lines": [188], "candidates": [], "candidates_count": 62}
+     ],
+     "external_calls": [".assertIn", ".assertLessEqual", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_leerlijn",
+     "qualname": "TestVragen.test_leerlijn",
+     "kind": "method",
+     "lines": [193, 201],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The learning line.",
+     "calls": [
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [195, 198, 199]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.jaar_naam", "lines": [200, 201], "candidates": [], "candidates_count": 7}
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_herhaling_houdt_het_woord",
+     "qualname": "TestVragen.test_herhaling_houdt_het_woord",
+     "kind": "method",
+     "lines": [203, 211],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A repeat keeps the word.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [211]},
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [205]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.maak_met", "lines": [207, 210], "candidates": [], "candidates_count": 62}
+     ],
+     "external_calls": [".assertEqual", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestNakijken",
+   "qualname": "TestNakijken",
+   "lines": [214, 287],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Checking.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "check",
+     "qualname": "TestNakijken.check",
+     "kind": "method",
+     "lines": [215, 218],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Checks a typed answer.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [216]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.diagnose", "lines": [218], "candidates": [], "candidates_count": 62},
+      {"expr": "o.lees_vraag", "lines": [217], "candidates": [], "candidates_count": 25},
+      {"expr": "o.nakijken", "lines": [218], "candidates": [], "candidates_count": 22}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_f1_frans.py::TestNakijken.test_accent_is_bijna", "lines": [247, 248, 249]},
+      {
+       "caller": "tests/test_f1_frans.py::TestNakijken.test_ascii_modus_telt_de_accenten_niet",
+       "lines": [286, 287]
+      },
+      {
+       "caller": "tests/test_f1_frans.py::TestNakijken.test_de_vorm_uit_de_zin_is_ook_juist",
+       "lines": [232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243]
+      },
+      {
+       "caller": "tests/test_f1_frans.py::TestNakijken.test_het_lidwoord",
+       "lines": [255, 256, 257, 259, 260, 261, 265]
+      },
+      {"caller": "tests/test_f1_frans.py::TestNakijken.test_lezen_typen", "lines": [224, 225]},
+      {
+       "caller": "tests/test_f1_frans.py::TestNakijken.test_valse_vriend_en_verwisseld",
+       "lines": [268, 269, 270, 273]
+      }
+     ]
+    },
+    {
+     "name": "test_lezen_typen",
+     "qualname": "TestNakijken.test_lezen_typen",
+     "kind": "method",
+     "lines": [220, 228],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Typing the meaning.",
+     "calls": [
+      {"target": "tests/test_f1_frans.py::TestNakijken.check", "lines": [224, 225]},
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [221]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertIn", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_vorm_uit_de_zin_is_ook_juist",
+     "qualname": "TestNakijken.test_de_vorm_uit_de_zin_is_ook_juist",
+     "kind": "method",
+     "lines": [230, 243],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "mange = eet, oreilles = oren (en les oreilles), verte = groen: zo staat het in de zin.",
+     "explanation": "The form as in the sentence is also right (mange = eet).",
+     "calls": [
+      {
+       "target": "tests/test_f1_frans.py::TestNakijken.check",
+       "lines": [232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243]
+      },
+      {
+       "target": "tests/test_f1_frans.py::vraag",
+       "lines": [232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243]
+      }
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_accent_is_bijna",
+     "qualname": "TestNakijken.test_accent_is_bijna",
+     "kind": "method",
+     "lines": [245, 251],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A missing accent is 'Bijna!'.",
+     "calls": [
+      {"target": "tests/test_f1_frans.py::TestNakijken.check", "lines": [247, 248, 249]},
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [246]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_lidwoord",
+     "qualname": "TestNakijken.test_het_lidwoord",
+     "kind": "method",
+     "lines": [253, 265],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The article is checked.",
+     "calls": [
+      {"target": "tests/test_f1_frans.py::TestNakijken.check", "lines": [255, 256, 257, 259, 260, 261, 265]},
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [254, 258, 264]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_valse_vriend_en_verwisseld",
+     "qualname": "TestNakijken.test_valse_vriend_en_verwisseld",
+     "kind": "method",
+     "lines": [267, 274],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "False friends and swapped words get their misconception.",
+     "calls": [
+      {"target": "tests/test_f1_frans.py::TestNakijken.check", "lines": [268, 269, 270, 273]},
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [268, 269, 270, 273]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_schrijfvraag_verklapt_niets",
+     "qualname": "TestNakijken.test_de_schrijfvraag_verklapt_niets",
+     "kind": "method",
+     "lines": [276, 282],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De Franse zin staat niet bij een schrijfvraag; een denkfout is kort en noemt het juiste woord niet.",
+     "explanation": "A writing question doesn't show the French sentence or name the right word.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "W.WOORDEN[w['thema']].vraag", "lines": [281], "candidates": [], "candidates_count": 11}
+     ],
+     "external_calls": [".assertLessEqual", ".assertNotIn", "len", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_ascii_modus_telt_de_accenten_niet",
+     "qualname": "TestNakijken.test_ascii_modus_telt_de_accenten_niet",
+     "kind": "method",
+     "lines": [284, 287],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "In ASCII mode accents don't count.",
+     "calls": [
+      {"target": "tests/test_f1_frans.py::TestNakijken.check", "lines": [286, 287]},
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [286, 287]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestHulp",
+   "qualname": "TestHulp",
+   "lines": [290, 327],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Help.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_spiekbrief",
+     "qualname": "TestHulp.test_spiekbrief",
+     "kind": "method",
+     "lines": [291, 300],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::met_geslacht", "lines": [300]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woorden", "lines": [299]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.kop",
+       "lines": [295],
+       "candidates": [
+        "leeravontuur/kern/datumveld.py::DatumVeld.kop",
+        "leeravontuur/kern/frans/woordenschat.py::Woorden.kop"
+       ],
+       "candidates_count": 2
+      },
+      {"expr": "o.spiekbrief", "lines": [293], "candidates": [], "candidates_count": 43}
+     ],
+     "external_calls": [".assertIn", ".assertLessEqual", ".assertTrue", "any", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_met_geslacht",
+     "qualname": "TestHulp.test_met_geslacht",
+     "kind": "method",
+     "lines": [302, 305],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Nouns with their gender.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::met_geslacht", "lines": [303, 304, 305]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [303, 304, 305]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_tips",
+     "qualname": "TestHulp.test_tips",
+     "kind": "method",
+     "lines": [307, 315],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The tips.",
+     "calls": [
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [309, 310, 311, 313]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.tips", "lines": [309, 310, 311, 313], "candidates": [], "candidates_count": 18}
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_kleuren_voor_het_lidwoord",
+     "qualname": "TestHulp.test_kleuren_voor_het_lidwoord",
+     "kind": "method",
+     "lines": [317, 327],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The colour roles of le, la and l'.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::rol", "lines": [326]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [326]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".assertNotIn", ".subTest"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestScherm",
+   "qualname": "TestScherm",
+   "lines": [330, 408],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Screens.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel_woord",
+     "qualname": "TestScherm.speel_woord",
+     "kind": "method",
+     "lines": [331, 335],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "id_", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "seed", "kind": "positional", "default": "0", "annotation": null},
+      {"name": "opties", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays a series with one fixed word.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [332]},
+      {"target": "tests/test_f1_frans.py::vast_woord", "lines": [333]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.recente_antwoorden",
+       "lines": [335],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [334],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["test_schermen.naar"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_f1_frans.py::TestScherm.test_ascii_zonder_accentenrij", "lines": [391]},
+      {"caller": "tests/test_f1_frans.py::TestScherm.test_kiezen", "lines": [367]},
+      {"caller": "tests/test_f1_frans.py::TestScherm.test_klikken_op_een_accent", "lines": [350]},
+      {"caller": "tests/test_f1_frans.py::TestScherm.test_past_op_elke_grootte", "lines": [400]},
+      {"caller": "tests/test_f1_frans.py::TestScherm.test_snelcode_op_de_laatste_plaats", "lines": [362]},
+      {"caller": "tests/test_f1_frans.py::TestScherm.test_typen_met_snelcode", "lines": [344]},
+      {"caller": "tests/test_f1_frans.py::TestScherm.test_vergeten_accent_is_een_tweede_kans", "lines": [355]},
+      {
+       "caller": "tests/test_f1_frans.py::TestScherm.test_woordenlijst_pas_na_de_tips",
+       "lines": [374, 378, 382, 384]
+      }
+     ]
+    },
+    {
+     "name": "test_frans_in_het_hoofdmenu",
+     "qualname": "TestScherm.test_frans_in_het_hoofdmenu",
+     "kind": "method",
+     "lines": [337, 341],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Frans is in the main menu.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [339],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIn", ".assertTrue", ".ergens", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_typen_met_snelcode",
+     "qualname": "TestScherm.test_typen_met_snelcode",
+     "kind": "method",
+     "lines": [343, 347],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Typing with a shortcode.",
+     "calls": [
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [344]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_klikken_op_een_accent",
+     "qualname": "TestScherm.test_klikken_op_een_accent",
+     "kind": "method",
+     "lines": [349, 352],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Clicking an accented letter.",
+     "calls": [
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [350]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vergeten_accent_is_een_tweede_kans",
+     "qualname": "TestScherm.test_vergeten_accent_is_een_tweede_kans",
+     "kind": "method",
+     "lines": [354, 357],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A forgotten accent gives a second chance.",
+     "calls": [
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [355]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_snelcode_op_de_laatste_plaats",
+     "qualname": "TestScherm.test_snelcode_op_de_laatste_plaats",
+     "kind": "method",
+     "lines": [359, 363],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A shortcode at the last position.",
+     "calls": [
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [362]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_kiezen",
+     "qualname": "TestScherm.test_kiezen",
+     "kind": "method",
+     "lines": [365, 369],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Multiple choice.",
+     "calls": [
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [367]},
+      {"target": "tests/test_f1_frans.py::vraag", "lines": [366]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_woordenlijst_pas_na_de_tips",
+     "qualname": "TestScherm.test_woordenlijst_pas_na_de_tips",
+     "kind": "method",
+     "lines": [371, 387],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De Leerstof (de woordenlijst) verklapt het antwoord: niet open naast de vraag, wel na de tips (F1).",
+     "explanation": "The word list (Leerstof) only after the tips, since it gives the answer away.",
+     "calls": [
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [374, 378, 382, 384]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens", "any"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_ascii_zonder_accentenrij",
+     "qualname": "TestScherm.test_ascii_zonder_accentenrij",
+     "kind": "method",
+     "lines": [389, 393],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "ASCII mode has no accent bar.",
+     "calls": [
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [391]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_past_op_elke_grootte",
+     "qualname": "TestScherm.test_past_op_elke_grootte",
+     "kind": "method",
+     "lines": [395, 404],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Fits every window size.",
+     "calls": [
+      {"target": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [400]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertLessEqual", ".subTest", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_in_gemengd",
+     "qualname": "TestScherm.test_in_gemengd",
+     "kind": "method",
+     "lines": [406, 408],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Works in Gemengd oefenen.",
+     "calls": [
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [407]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "vraag",
+   "qualname": "vraag",
+   "kind": "function",
+   "lines": [26, 28],
+   "params": [
+    {"name": "id_", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
+    {"name": "seed", "kind": "positional", "default": "0", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A question of a topic.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [27]}
+   ],
+   "unresolved_calls": [
+    {"expr": "W.WOORDEN[w['thema']].vraag", "lines": [28], "candidates": [], "candidates_count": 11}
+   ],
+   "external_calls": ["random.Random"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_f1_frans.py::TestHulp.test_tips", "lines": [309, 310, 311, 313]},
+    {"caller": "tests/test_f1_frans.py::TestNakijken.test_accent_is_bijna", "lines": [246]},
+    {
+     "caller": "tests/test_f1_frans.py::TestNakijken.test_ascii_modus_telt_de_accenten_niet",
+     "lines": [286, 287]
+    },
+    {
+     "caller": "tests/test_f1_frans.py::TestNakijken.test_de_vorm_uit_de_zin_is_ook_juist",
+     "lines": [232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243]
+    },
+    {"caller": "tests/test_f1_frans.py::TestNakijken.test_het_lidwoord", "lines": [254, 258, 264]},
+    {"caller": "tests/test_f1_frans.py::TestNakijken.test_lezen_typen", "lines": [221]},
+    {
+     "caller": "tests/test_f1_frans.py::TestNakijken.test_valse_vriend_en_verwisseld",
+     "lines": [268, 269, 270, 273]
+    },
+    {"caller": "tests/test_f1_frans.py::TestScherm.test_kiezen", "lines": [366]},
+    {"caller": "tests/test_f1_frans.py::TestVragen.test_de_nadruk_staat_op_een_heel_woord", "lines": [156]}
+   ]
+  },
+  {
+   "name": "vast_woord",
+   "qualname": "vast_woord",
+   "kind": "function",
+   "lines": [31, 36],
+   "params": [
+    {"name": "id_", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
+    {"name": "seed", "kind": "positional", "default": "0", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Elke vraag van de reeks is dit woord in deze vorm.",
+   "explanation": "Every question of the series is this word in this form.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [33]}
+   ],
+   "unresolved_calls": [
+    {"expr": "o.vraag", "lines": [35], "candidates": [], "candidates_count": 11}
+   ],
+   "external_calls": ["random.Random", "type", "unittest.mock.patch.object"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_f1_frans.py::TestScherm.speel_woord", "lines": [333]}
+   ]
+  }
+ ]
+}

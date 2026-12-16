@@ -3,8 +3,8 @@
  "path": "leeravontuur/inhoud/leerlijnen/wiskunde.eenheden.snelheid.json",
  "kind": "json",
  "layer": "inhoud",
- "lines": 46,
- "source_sha256": "94ebee7544322d31aefccc75a7d536e6fa394c1154192b25860dc0b5b3b249b5",
+ "lines": 57,
+ "source_sha256": "dcef863b9f8214c8ad8dd8c90fb97b3dba5488887fd19636f3be51d1b7ee909e",
  "purpose": "Learning line for distance, time and speed (from year 6).",
  "details": "Only years 6 and m1 have content; earlier years are null (not offered). Loaded by kern/leerlijnen.py (laad/parameters) which the topic's generator calls with the child's school year; checked by tests/test_leerlijnen.py and turned into the handbook tables by docs/tools/handleiding.py.",
  "keys": ["vaardigheid", "omschrijving", "doelen", "parameters", "leerlijn"],
@@ -16,7 +16,10 @@
   "leerlijn": {
    "3": "null",
    "4": "null",
-   "5": "null",
+   "5": {
+    "soorten": {"$list": 3, "$items": "string"},
+    "tijden": {"$list": 3, "$items": "number"}
+   },
    "6": {
     "soorten": {"$list": 3, "$items": "string"},
     "tijden": {"$list": 5, "$items": "number"}

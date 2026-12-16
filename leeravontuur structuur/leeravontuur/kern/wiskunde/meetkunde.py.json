@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/wiskunde/meetkunde.py",
  "kind": "python",
  "layer": "kern",
- "lines": 585,
- "source_sha256": "f0e497242ffc1405889d401bdb3b55c84353967466624d316cc083209fabffc0",
+ "lines": 808,
+ "source_sha256": "27963baf71cf34996ab11248f1495851de760bd70feb17de3ab33baed00d7a75",
  "purpose": "The geometry topics: area and perimeter on the cm2 grid, formulas (also circle and volume), angles, coordinates (the treasure map and the axes system) and scale.",
  "details": "Five Onderwerp subclasses under a base _Meetkunde. Rooster (the grid topic; not the same as kern/modellen.Rooster, which is the column-arithmetic grid) makes a Figuur of full and half squares (rectangle, L-shape, staircase, triangle) and asks area or perimeter; Formules calculates areas, perimeters and volumes with PI = 3,14 and shows the formula; Hoeken (angle kinds, degrees, the third angle of a triangle, adjacent angles); Coordinaten (a lettered grid or an axes system; read the point or place a cross); Schaal (map scale 1 : n, to real life, to the map, find the scale). Models are the dataclasses of kern/modellen.py (Figuur, Hoek, Kaart). The cheat sheets are two lists, one for area/formulas (shown in the menu under Meten) and one for angles, coordinates and scale. SOORTEN_HOEK and BIJVOEGLIJK are used for the angle kinds.",
  "module_docstring": "Meetkunde: oppervlakte en omtrek op het cm²-rooster, formules (ook cirkel en volume), hoeken, coördinaten (de schatkaart en het assenstelsel) en schaal.",
@@ -30,7 +30,7 @@
   },
   {
    "module": "leeravontuur.kern.modellen",
-   "names": ["KOLOMLETTERS", "Figuur", "Hoek", "Kaart", "fmt_geheel"],
+   "names": ["KOLOMLETTERS", "Figuur", "Hoek", "Kaart", "Ordenlijst", "fmt_geheel", "meerkeuze", "orden_tekst"],
    "alias": null,
    "line": 11,
    "resolves_to": ["leeravontuur/kern/modellen.py"],
@@ -45,12 +45,20 @@
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/kern/catalogus.py", "leeravontuur/terminal/curriculum/wiskunde.py", "tests/test_meetkunde.py"],
+ "imported_by": [
+  "leeravontuur/kern/catalogus.py",
+  "leeravontuur/terminal/curriculum/wiskunde.py",
+  "tests/test_meetkunde.py",
+  "tests/test_oefenscherm.py",
+  "tests/test_w5_meten.py",
+  "tests/test_w6_meetkunde.py",
+  "tests/test_w7_aanvullingen.py"
+ ],
  "module_calls": [
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [580, 581, 582, 583, 584]}
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [803, 804, 805, 806, 807]}
    ],
    "unresolved_calls": [
     {"expr": "D", "lines": [15], "candidates": [], "candidates_count": 0}
@@ -82,71 +90,113 @@
    "explanation": "The formula kinds: kind to (shape name, what is asked, unit)."
   },
   {
+   "name": "MATEN",
+   "line": 145,
+   "value_type": "Tuple",
+   "value_preview": "('l', 'b', 'h', 'z', 'B', 'r', 'D', 'd', 'n')",
+   "explanation": ""
+  },
+  {
+   "name": "LIDWOORD",
+   "line": 146,
+   "value_type": "Dict",
+   "value_preview": "{'oppervlakte': 'de oppervlakte', 'omtrek': 'de omtrek', 'volume': 'h…",
+   "explanation": ""
+  },
+  {
+   "name": "VEELHOEKEN",
+   "line": 147,
+   "value_type": "Dict",
+   "value_preview": "{5: 'vijfhoek', 6: 'zeshoek', 8: 'achthoek', 10: 'tienhoek'}",
+   "explanation": ""
+  },
+  {
+   "name": "WOORDEN",
+   "line": 149,
+   "value_type": "Dict",
+   "value_preview": "{'rechthoek_opp': 'lengte × breedte', 'rechthoek_omtrek': '2 × (lengt…",
+   "explanation": ""
+  },
+  {
    "name": "SOORTEN_HOEK",
-   "line": 299,
+   "line": 391,
    "value_type": "List",
    "value_preview": "['scherp', 'recht', 'stomp', 'gestrekt', 'vol']",
    "explanation": "The angle kind words a child may type."
   },
   {
    "name": "BIJVOEGLIJK",
-   "line": 300,
+   "line": 392,
    "value_type": "Dict",
    "value_preview": "{'scherp': 'scherpe', 'recht': 'rechte', 'stomp': 'stompe', 'gestrekt…",
    "explanation": "Angle kind word to its adjective form."
   },
   {
+   "name": "SAMEN_ZONDER_GRADEN",
+   "line": 554,
+   "value_type": "List",
+   "value_preview": "[('twee halve rechte hoeken', 'recht'), ('een rechte hoek en een sche…",
+   "explanation": ""
+  },
+  {
+   "name": "SAMEN_UITLEG",
+   "line": 556,
+   "value_type": "List",
+   "value_preview": "['Twee halve rechte hoeken samen vormen precies één rechte hoek.', 'E…",
+   "explanation": ""
+  },
+  {
    "name": "SPIEKBRIEF_OPPERVLAKTE",
-   "line": 548,
+   "line": 764,
    "value_type": "List",
    "value_preview": "[('OPPERVLAKTE EN OMTREK', 'accent'), (' Oppervlakte = hoeveel vakjes…",
    "explanation": "The area and formulas cheat sheet."
   },
   {
    "name": "SPIEKBRIEF_MEETKUNDE",
-   "line": 563,
+   "line": 784,
    "value_type": "List",
    "value_preview": "[('HOEKEN', 'accent'), (' scherp: kleiner dan 90° recht = 90° stomp: …",
    "explanation": "The angles, coordinates and scale cheat sheet."
   },
   {
    "name": "ROOSTER",
-   "line": 580,
+   "line": 803,
    "value_type": "Call",
    "value_preview": "Rooster()",
    "explanation": "The one instance of the grid topic."
   },
   {
    "name": "FORMULES",
-   "line": 581,
+   "line": 804,
    "value_type": "Call",
    "value_preview": "Formules()",
    "explanation": "The one instance of the formulas topic."
   },
   {
    "name": "HOEKEN",
-   "line": 582,
+   "line": 805,
    "value_type": "Call",
    "value_preview": "Hoeken()",
    "explanation": "The one instance of the angles topic."
   },
   {
    "name": "COORDINATEN",
-   "line": 583,
+   "line": 806,
    "value_type": "Call",
    "value_preview": "Coordinaten()",
    "explanation": "The one instance of the coordinates topic."
   },
   {
    "name": "SCHAAL",
-   "line": 584,
+   "line": 807,
    "value_type": "Call",
    "value_preview": "Schaal()",
    "explanation": "The one instance of the scale topic."
   },
   {
    "name": "ALLE",
-   "line": 585,
+   "line": 808,
    "value_type": "List",
    "value_preview": "[ROOSTER, FORMULES, HOEKEN, COORDINATEN, SCHAAL]",
    "explanation": "List of the five topics."
@@ -217,11 +267,11 @@
      "external_calls": [".choice"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Coordinaten.maak_met", "lines": [414]},
-      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.maak_met", "lines": [159]},
-      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Hoeken.maak_met", "lines": [313]},
+      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Coordinaten.maak_met", "lines": [596]},
+      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.maak_met", "lines": [178]},
+      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Hoeken.maak_met", "lines": [408]},
       {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Rooster.maak_met", "lines": [78]},
-      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.maak_met", "lines": [474]}
+      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.maak_met", "lines": [690]}
      ]
     },
     {
@@ -410,29 +460,29 @@
   {
    "name": "Formules",
    "qualname": "Formules",
-   "lines": [143, 294],
+   "lines": [160, 386],
    "bases": ["_Meetkunde"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.meetkunde.formules: area, perimeter and volume by formula.",
    "attributes": [
-    {"name": "id", "line": 144, "scope": "class", "value_preview": "'wiskunde.meetkunde.formules'"},
-    {"name": "naam", "line": 145, "scope": "class", "value_preview": "'Formules'"},
-    {"name": "spiek_kop", "line": 146, "scope": "class", "value_preview": "'FORMULES'"},
+    {"name": "id", "line": 161, "scope": "class", "value_preview": "'wiskunde.meetkunde.formules'"},
+    {"name": "naam", "line": 162, "scope": "class", "value_preview": "'Formules'"},
+    {"name": "spiek_kop", "line": 163, "scope": "class", "value_preview": "'FORMULES'"},
     {
      "name": "omschrijving",
-     "line": 147,
+     "line": 164,
      "scope": "class",
      "value_preview": "'oppervlakte, omtrek en volume uitrekenen'"
     },
-    {"name": "vast", "line": 148, "scope": "class", "value_preview": "('soort',)"},
+    {"name": "vast", "line": 165, "scope": "class", "value_preview": "('soort',)"},
     {
      "name": "denkfouten",
-     "line": 149,
+     "line": 166,
      "scope": "class",
      "value_preview": "{'deel_door_2_vergeten': 'vergeten te delen door 2', 'omtre…"
     },
-    {"name": "klad", "line": 215, "scope": "class", "value_preview": "'ja'"}
+    {"name": "klad", "line": 265, "scope": "class", "value_preview": "'ja'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -440,7 +490,7 @@
      "name": "spiekbrief",
      "qualname": "Formules.spiekbrief",
      "kind": "method",
-     "lines": [155, 156],
+     "lines": [174, 175],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -458,7 +508,7 @@
      "name": "maak_met",
      "qualname": "Formules.maak_met",
      "kind": "method",
-     "lines": [158, 201],
+     "lines": [177, 235],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -470,19 +520,23 @@
      "docstring": "",
      "explanation": "Makes a formula question for one of 11 shapes and kinds (rectangle, square, triangle, parallelogram, trapezium, circle, box, cube) with numbers within the leerlijn's maximum (halves allowed when the leerlijn says so; a circle may give the diameter).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [173, 177, 181, 187, 192, 193, 197]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [200]},
-      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.bereken", "lines": [198]},
+      {
+       "target": "leeravontuur/kern/getal.py::fmt",
+       "lines": [194, 198, 202, 208, 213, 214, 219, 223, 227, 231]
+      },
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [234]},
+      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::Formules._woorden", "lines": [180]},
+      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.bereken", "lines": [232]},
       {
        "target": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.maak_met.maat",
-       "lines": [170, 171, 175, 179, 183, 184, 185, 195]
+       "lines": [191, 192, 196, 200, 204, 205, 206, 216, 217, 221, 229]
       },
-      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::_Meetkunde.soort", "lines": [159]}
+      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::_Meetkunde.soort", "lines": [178]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [189], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [210, 225], "candidates": [], "candidates_count": 0}
      ],
-     "external_calls": [".randint", ".random", "int", "max", "min", "str"],
+     "external_calls": [".choice", ".randint", ".random", "int", "list", "max", "min", "str"],
      "dynamic": [],
      "called_by": []
     },
@@ -490,7 +544,7 @@
      "name": "maat",
      "qualname": "Formules.maak_met.maat",
      "kind": "nested",
-     "lines": [163, 167],
+     "lines": [184, 188],
      "params": [
       {"name": "laag", "kind": "positional", "default": "2", "annotation": null},
       {"name": "hoog", "kind": "positional", "default": "None", "annotation": null}
@@ -501,22 +555,47 @@
      "explanation": "A random measure, sometimes with a half.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "D", "lines": [166, 167], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [187, 188], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".randint", ".random"],
      "dynamic": [],
      "called_by": [
       {
        "caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.maak_met",
-       "lines": [170, 171, 175, 179, 183, 184, 185, 195]
+       "lines": [191, 192, 196, 200, 204, 205, 206, 216, 217, 221, 229]
       }
+     ]
+    },
+    {
+     "name": "_woorden",
+     "qualname": "Formules._woorden",
+     "kind": "method",
+     "lines": [237, 248],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Hoe bereken je de oppervlakte van een driehoek? (de formule in woorden kiezen)",
+     "explanation": "Choose the formula in words.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [248]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [247]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".sample", "list"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.maak_met", "lines": [180]}
      ]
     },
     {
      "name": "bereken",
      "qualname": "Formules.bereken",
      "kind": "staticmethod",
-     "lines": [204, 213],
+     "lines": [251, 263],
      "params": [
       {"name": "soort", "kind": "positional", "default": null, "annotation": null},
       {"name": "d", "kind": "positional", "default": null, "annotation": null}
@@ -527,26 +606,26 @@
      "explanation": "The exact value of the formula for a kind from the stored measures (using PI = 3,14).",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "D", "lines": [205], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [252], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [
       {
        "kind": "subscript-call",
-       "line": 206,
+       "line": 253,
        "expr": "{'rechthoek_opp': lambda: g['l'] * g['b'], 'rechthoek_omtrek': lambda…"
       }
      ],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.diagnose", "lines": [283]},
-      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.maak_met", "lines": [198]}
+      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.diagnose", "lines": [367, 375]},
+      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.maak_met", "lines": [232]}
      ]
     },
     {
      "name": "oplossing",
      "qualname": "Formules.oplossing",
      "kind": "method",
-     "lines": [217, 234],
+     "lines": [267, 295],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -556,11 +635,11 @@
      "docstring": "",
      "explanation": "The worked solution as klad lines (with the radius step when the diameter was given).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [218, 219, 233]},
-      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [234]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [270, 271, 274, 275, 276, 294]},
+      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [274, 295]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [219, 233], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [271, 273, 294], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -570,7 +649,7 @@
      "name": "lees",
      "qualname": "Formules.lees",
      "kind": "method",
-     "lines": [236, 237],
+     "lines": [297, 298],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
@@ -580,7 +659,7 @@
      "docstring": "",
      "explanation": "Reads a typed number.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [237]}
+      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [298]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -591,7 +670,7 @@
      "name": "uitleg",
      "qualname": "Formules.uitleg",
      "kind": "method",
-     "lines": [239, 263],
+     "lines": [300, 339],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -601,10 +680,10 @@
      "docstring": "",
      "explanation": "The formula in words and with the numbers, with a note why a triangle or trapezium is divided by 2 and how to get the radius.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [240, 241, 258]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [305, 306, 330]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [241, 258], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [306, 330], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -614,7 +693,7 @@
      "name": "tip",
      "qualname": "Formules.tip",
      "kind": "method",
-     "lines": [265, 273],
+     "lines": [341, 359],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -633,7 +712,7 @@
      "name": "diagnose",
      "qualname": "Formules.diagnose",
      "kind": "method",
-     "lines": [275, 294],
+     "lines": [361, 386],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -644,9 +723,11 @@
      "docstring": "",
      "explanation": "Recognises forgetting to halve, area and perimeter swapped, using only two sides, and radius and diameter mixed up.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.bereken", "lines": [283]}
+      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.bereken", "lines": [367, 375]}
      ],
-     "unresolved_calls": [],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [369], "candidates": [], "candidates_count": 0}
+     ],
      "external_calls": [],
      "dynamic": [],
      "called_by": []
@@ -656,24 +737,24 @@
   {
    "name": "Hoeken",
    "qualname": "Hoeken",
-   "lines": [303, 379],
+   "lines": [395, 550],
    "bases": ["_Meetkunde"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.meetkunde.hoeken: angles.",
    "attributes": [
-    {"name": "id", "line": 304, "scope": "class", "value_preview": "'wiskunde.meetkunde.hoeken'"},
-    {"name": "naam", "line": 305, "scope": "class", "value_preview": "'Hoeken'"},
-    {"name": "spiek_kop", "line": 306, "scope": "class", "value_preview": "'HOEKEN'"},
+    {"name": "id", "line": 396, "scope": "class", "value_preview": "'wiskunde.meetkunde.hoeken'"},
+    {"name": "naam", "line": 397, "scope": "class", "value_preview": "'Hoeken'"},
+    {"name": "spiek_kop", "line": 398, "scope": "class", "value_preview": "'HOEKEN'"},
     {
      "name": "omschrijving",
-     "line": 307,
+     "line": 399,
      "scope": "class",
-     "value_preview": "'scherp, recht, stomp; de hoeken van een driehoek'"
+     "value_preview": "'scherp, recht, stomp; vergelijken, ordenen, samenstellen; …"
     },
     {
      "name": "denkfouten",
-     "line": 308,
+     "line": 400,
      "scope": "class",
      "value_preview": "{'stomp_scherp': 'scherp en stomp verwisseld', 'hoekensom':…"
     }
@@ -684,7 +765,7 @@
      "name": "maak_met",
      "qualname": "Hoeken.maak_met",
      "kind": "method",
-     "lines": [312, 339],
+     "lines": [407, 436],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -696,14 +777,90 @@
      "docstring": "",
      "explanation": "Makes one of four angle questions: name the angle from a drawing, name it from degrees, the third angle of a triangle, or the adjacent angle.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Hoek", "lines": [325]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [324, 326, 332, 337]},
-      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::_Meetkunde.soort", "lines": [313]}
+      {"target": "leeravontuur/kern/modellen.py::Hoek", "lines": [422]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [421, 423, 429, 434]},
+      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::_Meetkunde.soort", "lines": [408]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [334, 339], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [431, 436], "candidates": [], "candidates_count": 0}
      ],
-     "external_calls": [".choice", ".randrange", "range"],
+     "external_calls": [".choice", ".randrange", "getattr", "range"],
+     "dynamic": [
+      {"kind": "getattr", "line": 411, "expr": "getattr(self, '_' + soort)"}
+     ],
+     "called_by": []
+    },
+    {
+     "name": "_vergelijk",
+     "qualname": "Hoeken._vergelijk",
+     "kind": "method",
+     "lines": [439, 446],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "d", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een getekende hoek: kleiner dan, even groot als of groter dan een rechte hoek? (L3: zonder graden)",
+     "explanation": "A drawn angle compared with a right angle (L3: no degrees).",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Hoek", "lines": [446]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [445]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_ordenen",
+     "qualname": "Hoeken._ordenen",
+     "kind": "method",
+     "lines": [448, 463],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "d", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "4 hoeken in graden van klein naar groot (de ordenlijst, B2); vanaf L5 ook gestrekt en vol.",
+     "explanation": "4 angles in degrees small to large (from L5 also straight and full).",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Ordenlijst", "lines": [463]},
+      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [462]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [461]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".random", ".shuffle", "abs", "all", "len", "list", "range", "set", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_samenstellen",
+     "qualname": "Hoeken._samenstellen",
+     "kind": "method",
+     "lines": [465, 480],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "d", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Twee hoeken tegen elkaar: in L3 wat voor hoek (zonder graden), vanaf L4 hoe groot samen.",
+     "explanation": "Two angles together: what kind (L3) or how big (from L4).",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [471, 478]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [480], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".choice", ".randrange", "len"],
      "dynamic": [],
      "called_by": []
     },
@@ -711,7 +868,7 @@
      "name": "lees_vraag",
      "qualname": "Hoeken.lees_vraag",
      "kind": "method",
-     "lines": [341, 346],
+     "lines": [482, 489],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -722,10 +879,11 @@
      "docstring": "",
      "explanation": "Reads an angle word (also with 'hoek' or the adjective form) or a number of degrees.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [346]}
+      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [489]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [488]}
      ],
      "unresolved_calls": [],
-     "external_calls": ["re.sub"],
+     "external_calls": ["re.sub", "super"],
      "dynamic": [],
      "called_by": []
     },
@@ -733,7 +891,7 @@
      "name": "uitleg",
      "qualname": "Hoeken.uitleg",
      "kind": "method",
-     "lines": [348, 359],
+     "lines": [491, 514],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -743,7 +901,7 @@
      "docstring": "",
      "explanation": "Why an angle is acute, right, obtuse, straight or full; or the 180 degrees rules.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [358, 359]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [503, 513, 514]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -754,7 +912,7 @@
      "name": "tip",
      "qualname": "Hoeken.tip",
      "kind": "method",
-     "lines": [361, 367],
+     "lines": [516, 529],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -773,7 +931,7 @@
      "name": "diagnose",
      "qualname": "Hoeken.diagnose",
      "kind": "method",
-     "lines": [369, 379],
+     "lines": [531, 550],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -783,11 +941,13 @@
      "decorators": [],
      "docstring": "",
      "explanation": "Recognises acute and obtuse swapped and wrong angle sums in a triangle or for adjacent angles.",
-     "calls": [],
-     "unresolved_calls": [
-      {"expr": "D", "lines": [375, 377], "candidates": [], "candidates_count": 0}
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [539]}
      ],
-     "external_calls": [],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [542, 546, 548], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": ["abs", "list", "reversed"],
      "dynamic": [],
      "called_by": []
     }
@@ -796,24 +956,24 @@
   {
    "name": "Coordinaten",
    "qualname": "Coordinaten",
-   "lines": [400, 456],
+   "lines": [580, 672],
    "bases": ["_Meetkunde"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.meetkunde.coordinaten: treasure map and axes system.",
    "attributes": [
-    {"name": "id", "line": 401, "scope": "class", "value_preview": "'wiskunde.meetkunde.coordinaten'"},
-    {"name": "naam", "line": 402, "scope": "class", "value_preview": "'Schatkaart'"},
-    {"name": "spiek_kop", "line": 403, "scope": "class", "value_preview": "'COÖRDINATEN'"},
+    {"name": "id", "line": 581, "scope": "class", "value_preview": "'wiskunde.meetkunde.coordinaten'"},
+    {"name": "naam", "line": 582, "scope": "class", "value_preview": "'Schatkaart'"},
+    {"name": "spiek_kop", "line": 583, "scope": "class", "value_preview": "'COÖRDINATEN'"},
     {
      "name": "omschrijving",
-     "line": 404,
+     "line": 584,
      "scope": "class",
      "value_preview": "'coördinaten: waar ligt de schat?'"
     },
     {
      "name": "denkfouten",
-     "line": 405,
+     "line": 585,
      "scope": "class",
      "value_preview": "{'coord_omgewisseld': 'kolom en rij (x en y) omgewisseld', …"
     }
@@ -824,7 +984,7 @@
      "name": "maak_kaart",
      "qualname": "Coordinaten.maak_kaart",
      "kind": "method",
-     "lines": [408, 411],
+     "lines": [590, 593],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "soort", "kind": "positional", "default": null, "annotation": null},
@@ -835,20 +995,20 @@
      "docstring": "",
      "explanation": "Makes the map: an axes system (the leerlijn's size) or a lettered grid.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Kaart", "lines": [410, 411]}
+      {"target": "leeravontuur/kern/modellen.py::Kaart", "lines": [592, 593]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Coordinaten.maak_met", "lines": [415]}
+      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Coordinaten.maak_met", "lines": [597]}
      ]
     },
     {
      "name": "maak_met",
      "qualname": "Coordinaten.maak_met",
      "kind": "method",
-     "lines": [413, 425],
+     "lines": [595, 609],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -860,26 +1020,27 @@
      "docstring": "",
      "explanation": "Makes a question to read the coordinate of the treasure or to place a cross at a coordinate.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [423, 425]},
-      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::Coordinaten.maak_kaart", "lines": [415]},
-      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::_Meetkunde.soort", "lines": [414]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [607, 609]},
+      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::Coordinaten._route", "lines": [602]},
+      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::Coordinaten.maak_kaart", "lines": [597]},
+      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::_Meetkunde.soort", "lines": [596]}
      ],
      "unresolved_calls": [
       {
        "expr": "kaart.naam",
-       "lines": [417],
+       "lines": [599],
        "candidates": ["leeravontuur/kern/modellen.py::Kaart.naam"],
        "candidates_count": 1
       },
       {
        "expr": "kaart.xs",
-       "lines": [416],
+       "lines": [598],
        "candidates": ["leeravontuur/kern/modellen.py::Kaart.xs"],
        "candidates_count": 1
       },
       {
        "expr": "kaart.ys",
-       "lines": [416],
+       "lines": [598],
        "candidates": ["leeravontuur/kern/modellen.py::Kaart.ys"],
        "candidates_count": 1
       }
@@ -889,10 +1050,55 @@
      "called_by": []
     },
     {
+     "name": "_route",
+     "qualname": "Coordinaten._route",
+     "kind": "method",
+     "lines": [611, 628],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kaart", "kind": "positional", "default": null, "annotation": null},
+      {"name": "soort", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "d", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "W7 (0.52): een route volgen. Start op een plek, ga zoveel naar rechts (links) en omhoog (omlaag): zet een kruisje waar je uitkomt. De start staat op de kaart (S).",
+     "explanation": "W7 (0.52): follow a route from the start and mark where you end.",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [628]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "kaart.naam",
+       "lines": [626],
+       "candidates": ["leeravontuur/kern/modellen.py::Kaart.naam"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "kaart.xs",
+       "lines": [614],
+       "candidates": ["leeravontuur/kern/modellen.py::Kaart.xs"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "kaart.ys",
+       "lines": [614],
+       "candidates": ["leeravontuur/kern/modellen.py::Kaart.ys"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".choice", ".random", "abs"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Coordinaten.maak_met", "lines": [602]}
+     ]
+    },
+    {
      "name": "lees_vraag",
      "qualname": "Coordinaten.lees_vraag",
      "kind": "method",
-     "lines": [427, 429],
+     "lines": [630, 632],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -903,12 +1109,12 @@
      "docstring": "",
      "explanation": "Reads a typed point into its name, or None.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::lees_coord", "lines": [428]}
+      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::lees_coord", "lines": [631]}
      ],
      "unresolved_calls": [
       {
        "expr": "v.model.naam",
-       "lines": [429],
+       "lines": [632],
        "candidates": ["leeravontuur/kern/modellen.py::Kaart.naam"],
        "candidates_count": 1
       }
@@ -921,7 +1127,7 @@
      "name": "uitleg",
      "qualname": "Coordinaten.uitleg",
      "kind": "method",
-     "lines": [431, 437],
+     "lines": [634, 645],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -931,10 +1137,17 @@
      "docstring": "",
      "explanation": "First the column (letter) then the row, with row 1 at the bottom; or first x then y.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::fmt_geheel", "lines": [434, 435]}
+      {"target": "leeravontuur/kern/modellen.py::fmt_geheel", "lines": [642, 643]}
      ],
-     "unresolved_calls": [],
-     "external_calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "kaart.naam",
+       "lines": [638],
+       "candidates": ["leeravontuur/kern/modellen.py::Kaart.naam"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["abs"],
      "dynamic": [],
      "called_by": []
     },
@@ -942,7 +1155,7 @@
      "name": "tip",
      "qualname": "Coordinaten.tip",
      "kind": "method",
-     "lines": [439, 442],
+     "lines": [647, 652],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -961,7 +1174,7 @@
      "name": "diagnose",
      "qualname": "Coordinaten.diagnose",
      "kind": "method",
-     "lines": [444, 456],
+     "lines": [654, 672],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -972,7 +1185,7 @@
      "docstring": "",
      "explanation": "Recognises column and row (x and y) swapped and counting rows from the top.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::lees_coord", "lines": [448]}
+      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::lees_coord", "lines": [658]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -984,28 +1197,28 @@
   {
    "name": "Schaal",
    "qualname": "Schaal",
-   "lines": [465, 544],
+   "lines": [681, 760],
    "bases": ["_Meetkunde"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.meetkunde.schaal: map scale.",
    "attributes": [
-    {"name": "id", "line": 466, "scope": "class", "value_preview": "'wiskunde.meetkunde.schaal'"},
-    {"name": "naam", "line": 467, "scope": "class", "value_preview": "'Schaal'"},
-    {"name": "spiek_kop", "line": 468, "scope": "class", "value_preview": "'SCHAAL'"},
+    {"name": "id", "line": 682, "scope": "class", "value_preview": "'wiskunde.meetkunde.schaal'"},
+    {"name": "naam", "line": 683, "scope": "class", "value_preview": "'Schaal'"},
+    {"name": "spiek_kop", "line": 684, "scope": "class", "value_preview": "'SCHAAL'"},
     {
      "name": "omschrijving",
-     "line": 469,
+     "line": 685,
      "scope": "class",
      "value_preview": "'kaart en werkelijkheid: 1 : 1000'"
     },
     {
      "name": "denkfouten",
-     "line": 470,
+     "line": 686,
      "scope": "class",
      "value_preview": "{'schaal_niet_omgezet': 'cm niet omgezet naar m of km (of o…"
     },
-    {"name": "klad", "line": 492, "scope": "class", "value_preview": "'ja'"}
+    {"name": "klad", "line": 708, "scope": "class", "value_preview": "'ja'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -1013,7 +1226,7 @@
      "name": "maak_met",
      "qualname": "Schaal.maak_met",
      "kind": "method",
-     "lines": [473, 490],
+     "lines": [689, 706],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -1025,13 +1238,13 @@
      "docstring": "",
      "explanation": "Makes a scale question (1 : n): real length from the map, map length from real life, or the scale itself; units in metres or kilometres.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [486, 489]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [481, 485, 488]},
-      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::_Meetkunde.soort", "lines": [474]},
-      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::schaal_tekst", "lines": [482, 487, 490]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [702, 705]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [697, 701, 704]},
+      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::_Meetkunde.soort", "lines": [690]},
+      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::schaal_tekst", "lines": [698, 703, 706]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [478, 487, 490], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [694, 703, 706], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".randint"],
      "dynamic": [],
@@ -1041,7 +1254,7 @@
      "name": "oplossing",
      "qualname": "Schaal.oplossing",
      "kind": "method",
-     "lines": [494, 503],
+     "lines": [710, 719],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1051,11 +1264,11 @@
      "docstring": "",
      "explanation": "The worked solution as klad lines: convert to cm, multiply or divide by the scale.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [498]},
-      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [500, 502, 503]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [714]},
+      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [716, 718, 719]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [498], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [714], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -1065,7 +1278,7 @@
      "name": "lees",
      "qualname": "Schaal.lees",
      "kind": "method",
-     "lines": [505, 508],
+     "lines": [721, 724],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
@@ -1075,7 +1288,7 @@
      "docstring": "",
      "explanation": "Reads a scale such as '1:500' (or just the number).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [508]}
+      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [724]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1086,7 +1299,7 @@
      "name": "uitleg",
      "qualname": "Schaal.uitleg",
      "kind": "method",
-     "lines": [510, 522],
+     "lines": [726, 738],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1096,11 +1309,11 @@
      "docstring": "",
      "explanation": "What the scale means, the conversion to cm, and multiplying or dividing.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [514, 516, 517, 519, 520, 521, 522]},
-      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::schaal_tekst", "lines": [516, 522]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [730, 732, 733, 735, 736, 737, 738]},
+      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::schaal_tekst", "lines": [732, 738]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [514, 516, 517, 519, 520, 521, 522], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [730, 732, 733, 735, 736, 737, 738], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -1110,7 +1323,7 @@
      "name": "tip",
      "qualname": "Schaal.tip",
      "kind": "method",
-     "lines": [524, 525],
+     "lines": [740, 741],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1120,11 +1333,11 @@
      "docstring": "",
      "explanation": "1 : n means 1 cm on the map is n cm in real life.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [525]},
-      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::schaal_tekst", "lines": [525]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [741]},
+      {"target": "leeravontuur/kern/wiskunde/meetkunde.py::schaal_tekst", "lines": [741]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [525], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [741], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -1134,7 +1347,7 @@
      "name": "diagnose",
      "qualname": "Schaal.diagnose",
      "kind": "method",
-     "lines": [527, 544],
+     "lines": [743, 760],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -1146,7 +1359,7 @@
      "explanation": "Recognises not converting cm to m or km, and dividing instead of multiplying (or the other way round).",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "D", "lines": [531], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [747], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -1184,7 +1397,7 @@
    "name": "lees_coord",
    "qualname": "lees_coord",
    "kind": "function",
-   "lines": [384, 397],
+   "lines": [564, 577],
    "params": [
     {"name": "kaart", "kind": "positional", "default": null, "annotation": null},
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
@@ -1197,13 +1410,13 @@
    "unresolved_calls": [
     {
      "expr": "kaart.xs",
-     "lines": [397],
+     "lines": [577],
      "candidates": ["leeravontuur/kern/modellen.py::Kaart.xs"],
      "candidates_count": 1
     },
     {
      "expr": "kaart.ys",
-     "lines": [397],
+     "lines": [577],
      "candidates": ["leeravontuur/kern/modellen.py::Kaart.ys"],
      "candidates_count": 1
     }
@@ -1211,16 +1424,17 @@
    "external_calls": [".group", "int", "leeravontuur.kern.modellen.KOLOMLETTERS.find", "re.fullmatch"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Coordinaten.diagnose", "lines": [448]},
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Coordinaten.lees_vraag", "lines": [428]},
-    {"caller": "tests/test_meetkunde.py::TestModellen.test_kaart", "lines": [34, 35, 36, 39, 40, 41]}
+    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Coordinaten.diagnose", "lines": [658]},
+    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Coordinaten.lees_vraag", "lines": [631]},
+    {"caller": "tests/test_meetkunde.py::TestModellen.test_kaart", "lines": [34, 35, 36, 39, 40, 41]},
+    {"caller": "tests/test_w7_aanvullingen.py::TestRoute.test_met_een_klik", "lines": [122]}
    ]
   },
   {
    "name": "schaal_tekst",
    "qualname": "schaal_tekst",
    "kind": "function",
-   "lines": [461, 462],
+   "lines": [677, 678],
    "params": [
     {"name": "n", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1229,17 +1443,17 @@
    "docstring": "",
    "explanation": "A scale as '1 : 1000'.",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [462]}
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [678]}
    ],
    "unresolved_calls": [
-    {"expr": "D", "lines": [462], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [678], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.maak_met", "lines": [482, 487, 490]},
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.tip", "lines": [525]},
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.uitleg", "lines": [516, 522]}
+    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.maak_met", "lines": [698, 703, 706]},
+    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.tip", "lines": [741]},
+    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.uitleg", "lines": [732, 738]}
    ]
   }
  ]

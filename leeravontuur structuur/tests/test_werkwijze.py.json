@@ -3,8 +3,8 @@
  "path": "tests/test_werkwijze.py",
  "kind": "test",
  "layer": "tests",
- "lines": 119,
- "source_sha256": "97f6c403d21c22af2f6efc42a3e859392333e765a4d7a4e2b0402d2491b0cacf",
+ "lines": 132,
+ "source_sha256": "75c93eb15814262fd2b2c61ebd137f150a3e1951ad9e5a5cdc63f457a2605781",
  "purpose": "Guards the fixed work method: every calculation topic knows its solution in klad lines, and the tips never give away the answer.",
  "details": "Generates questions for every topic and school year with fixed seeds and checks the worked solution (Oplossing) against the answer and the tips against leaking it.",
  "module_docstring": "De vaste werkwijze bewaken: elk onderwerp met klad kent zijn oplossing in klad-regels, en de tips verklappen niets.",
@@ -61,19 +61,27 @@
    "internal": true
   },
   {
-   "module": "leeravontuur.kern",
-   "names": ["werkwijze"],
+   "module": "leeravontuur.kern.wiskunde.inzicht",
+   "names": ["SPLITS_SOORTEN"],
    "alias": null,
-   "line": 90,
-   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/werkwijze.py"],
+   "line": 84,
+   "resolves_to": ["leeravontuur/kern/wiskunde/inzicht.py"],
    "internal": true
   },
-  {"module": "pathlib", "names": [], "alias": null, "line": 101, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern",
    "names": ["werkwijze"],
    "alias": null,
-   "line": 102,
+   "line": 103,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {"module": "pathlib", "names": [], "alias": null, "line": 114, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["werkwijze"],
+   "alias": null,
+   "line": 115,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/werkwijze.py"],
    "internal": true
   },
@@ -81,7 +89,7 @@
    "module": "leeravontuur.kern.wiskunde",
    "names": ["vraagstukken"],
    "alias": null,
-   "line": 113,
+   "line": 126,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/vraagstukken.py"],
    "internal": true
   }
@@ -105,7 +113,7 @@
   {
    "name": "TestWerkwijze",
    "qualname": "TestWerkwijze",
-   "lines": [37, 79],
+   "lines": [37, 92],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -160,9 +168,32 @@
        ],
        "candidates_count": 4
       },
-      {"expr": "o.oplossing", "lines": [48], "candidates": [], "candidates_count": 15}
+      {"expr": "o.oplossing", "lines": [48], "candidates": [], "candidates_count": 18}
      ],
      "external_calls": [".assertEqual", ".assertTrue", ".subTest", "leeravontuur.kern.onderwerp.ONDERWERPEN.items"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_geen_vraagteken_als_hulptoets",
+     "qualname": "TestWerkwijze.test_geen_vraagteken_als_hulptoets",
+     "kind": "method",
+     "lines": [57, 64],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "#122: de hulptoets is F1; geen tip zegt nog \"Druk ?\".",
+     "explanation": "#122: the help key is F1, never '?'.",
+     "calls": [
+      {"target": "tests/test_werkwijze.py::vragen", "lines": [60]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.tip", "lines": [62], "candidates": [], "candidates_count": 56},
+      {"expr": "o.tips", "lines": [62], "candidates": [], "candidates_count": 18}
+     ],
+     "external_calls": [".assertNotIn", ".subTest", "leeravontuur.kern.onderwerp.ONDERWERPEN.items"],
      "dynamic": [],
      "called_by": []
     },
@@ -170,7 +201,7 @@
      "name": "test_tips_verklappen_het_antwoord_niet",
      "qualname": "TestWerkwijze.test_tips_verklappen_het_antwoord_niet",
      "kind": "method",
-     "lines": [57, 71],
+     "lines": [66, 80],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -179,13 +210,13 @@
      "docstring": "",
      "explanation": "No tip text contains the answer.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [62]},
-      {"target": "tests/test_werkwijze.py::vragen", "lines": [59]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [71]},
+      {"target": "tests/test_werkwijze.py::vragen", "lines": [68]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.klad_voor",
-       "lines": [60],
+       "lines": [69],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.klad_voor",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.klad_voor",
@@ -194,15 +225,7 @@
        ],
        "candidates_count": 4
       },
-      {
-       "expr": "o.tips",
-       "lines": [69],
-       "candidates": [
-        "leeravontuur/kern/onderwerp.py::Onderwerp.tips",
-        "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.tips"
-       ],
-       "candidates_count": 2
-      }
+      {"expr": "o.tips", "lines": [78], "candidates": [], "candidates_count": 18}
      ],
      "external_calls": [
       ".assertNotRegex",
@@ -219,7 +242,7 @@
      "name": "test_splitsen_vraagt_eerst_een_splitsing",
      "qualname": "TestWerkwijze.test_splitsen_vraagt_eerst_een_splitsing",
      "kind": "method",
-     "lines": [73, 79],
+     "lines": [82, 92],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -228,23 +251,34 @@
      "docstring": "",
      "explanation": "For the splitting topic the first solution step is the split.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [78]},
-      {"target": "leeravontuur/kern/klad.py::lees_regel", "lines": [78, 79]},
-      {"target": "tests/test_werkwijze.py::vragen", "lines": [75]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [91]},
+      {"target": "leeravontuur/kern/klad.py::lees_regel", "lines": [91, 92]},
+      {"target": "tests/test_werkwijze.py::vragen", "lines": [85]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.klad_klaar",
-       "lines": [77, 78, 79],
+       "lines": [90, 91, 92],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.klad_klaar",
         "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.klad_klaar"
        ],
        "candidates_count": 2
       },
-      {"expr": "o.oplossing", "lines": [79], "candidates": [], "candidates_count": 15}
+      {
+       "expr": "o.klad_voor",
+       "lines": [88],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.klad_voor",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.klad_voor",
+        "leeravontuur/kern/wiskunde/hoofdrekenen.py::Tafels.klad_voor",
+        "leeravontuur/kern/wiskunde/klok.py::Klok.klad_voor"
+       ],
+       "candidates_count": 4
+      },
+      {"expr": "o.oplossing", "lines": [92], "candidates": [], "candidates_count": 18}
      ],
-     "external_calls": [".assertFalse", ".assertTrue", ".subTest"],
+     "external_calls": [".assertFalse", ".assertNotEqual", ".assertTrue", ".subTest"],
      "dynamic": [],
      "called_by": []
     }
@@ -253,11 +287,11 @@
   {
    "name": "TestTekstenInDeKern",
    "qualname": "TestTekstenInDeKern",
-   "lines": [86, 119],
+   "lines": [99, 132],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "E2 (0.43.2): de teksten van de werkwijze staan in de kern (kern/werkwijze.py); de schermen tonen ze alleen.",
-   "explanation": "E2: the texts of the way of working live in kern/werkwijze.py; screens only show them.",
+   "explanation": "E2 (0.43.2): the method's texts live in the core.",
    "attributes": [],
    "instantiated_by": [],
    "methods": [
@@ -265,18 +299,18 @@
      "name": "test_tip_titel_en_nummer",
      "qualname": "TestTekstenInDeKern.test_tip_titel_en_nummer",
      "kind": "method",
-     "lines": [89, 97],
+     "lines": [102, 110],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "tip_titel and tip_zonder_nummer.",
+     "explanation": "The tip title and number.",
      "calls": [
-      {"target": "leeravontuur/kern/werkwijze.py::kop_fout", "lines": [96, 97]},
-      {"target": "leeravontuur/kern/werkwijze.py::tip_titel", "lines": [91, 92, 93]},
-      {"target": "leeravontuur/kern/werkwijze.py::tip_zonder_nummer", "lines": [95]}
+      {"target": "leeravontuur/kern/werkwijze.py::kop_fout", "lines": [109, 110]},
+      {"target": "leeravontuur/kern/werkwijze.py::tip_titel", "lines": [104, 105, 106]},
+      {"target": "leeravontuur/kern/werkwijze.py::tip_zonder_nummer", "lines": [108]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -287,14 +321,14 @@
      "name": "test_schermen_hebben_geen_eigen_kopie",
      "qualname": "TestTekstenInDeKern.test_schermen_hebben_geen_eigen_kopie",
      "kind": "method",
-     "lines": [99, 110],
+     "lines": [112, 123],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "Een tekst uit kern/werkwijze.py staat nergens nog letterlijk in de terminal.",
-     "explanation": "No text from kern/werkwijze.py is repeated literally in the terminal.",
+     "explanation": "No text of kern/werkwijze.py is copied in the terminal.",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".read_text", ".rglob", "pathlib.Path"],
@@ -305,26 +339,27 @@
      "name": "test_vraagstuk_tips_uit_de_kern",
      "qualname": "TestTekstenInDeKern.test_vraagstuk_tips_uit_de_kern",
      "kind": "method",
-     "lines": [112, 119],
+     "lines": [125, 132],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Word-problem tips come from the kern without the number prefix.",
+     "explanation": "Word-problem tips come from the core.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::tip", "lines": [118]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::tip", "lines": [131]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.maak",
-       "lines": [116],
+       "lines": [129],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [
@@ -365,22 +400,27 @@
     {
      "expr": "o.maak",
      "lines": [28],
-     "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.maak", "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"],
-     "candidates_count": 2
+     "candidates": [
+      "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+      "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+     ],
+     "candidates_count": 3
     }
    ],
    "external_calls": ["random.Random", "range"],
    "dynamic": [],
    "called_by": [
+    {"caller": "tests/test_werkwijze.py::TestWerkwijze.test_geen_vraagteken_als_hulptoets", "lines": [60]},
     {
      "caller": "tests/test_werkwijze.py::TestWerkwijze.test_oplossing_klopt_en_eindigt_op_het_antwoord",
      "lines": [44]
     },
     {
      "caller": "tests/test_werkwijze.py::TestWerkwijze.test_splitsen_vraagt_eerst_een_splitsing",
-     "lines": [75]
+     "lines": [85]
     },
-    {"caller": "tests/test_werkwijze.py::TestWerkwijze.test_tips_verklappen_het_antwoord_niet", "lines": [59]}
+    {"caller": "tests/test_werkwijze.py::TestWerkwijze.test_tips_verklappen_het_antwoord_niet", "lines": [68]}
    ]
   },
   {

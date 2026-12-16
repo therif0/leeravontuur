@@ -3,8 +3,8 @@
  "path": "tests/test_klokvenster.py",
  "kind": "test",
  "layer": "tests",
- "lines": 188,
- "source_sha256": "723c8eed9f8cf261c5b1eee217fd62f0f909ad0cc2548cd4b637dcc296eea58e",
+ "lines": 195,
+ "source_sha256": "178994bf854c5e2b11b376cc0f11a36b63da7eee0a62f3512f935a8695fb7aff",
  "purpose": "Tests the clock window: clock shapes, window placement, key translation and the talk with the subprocess including fallbacks.",
  "details": "TestKlokbeeld checks venster/klokbeeld shapes; TestPlek checks the pure placement functions of venster/klokvenster; TestToetsenUitHetVenster checks Scherm._van_venster; TestBeheerder starts terminal/venster.Klokvenster with fake child processes (`python -c` snippets) and with the real window without a display.",
  "module_docstring": "Het klokvenster: de vormen van de klok, het praten met het proces, en terugvallen als er geen venster kan.",
@@ -334,7 +334,7 @@
   {
    "name": "TestBeheerder",
    "qualname": "TestBeheerder",
-   "lines": [128, 184],
+   "lines": [128, 191],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -391,28 +391,57 @@
        "lines": [139],
        "candidates": [
         "leeravontuur/terminal/nepscherm.py::NepKlokvenster.volgende",
+        "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.volgende",
         "leeravontuur/terminal/venster.py::Klokvenster.volgende",
         "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.volgende",
+        "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.volgende",
         "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.volgende"
        ],
-       "candidates_count": 4
+       "candidates_count": 6
       }
      ],
      "external_calls": ["len", "time.sleep", "time.time"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_klokvenster.py::TestBeheerder.test_praten_met_het_proces", "lines": [152, 154]},
+      {"caller": "tests/test_klokvenster.py::TestBeheerder.test_praten_met_het_proces", "lines": [159, 161]},
       {
        "caller": "tests/test_klokvenster.py::TestBeheerder.test_proces_stopt_dan_klok_in_de_terminal",
-       "lines": [167]
+       "lines": [174]
       }
      ]
+    },
+    {
+     "name": "test_opdracht_in_gebouwde_uitgave",
+     "qualname": "TestBeheerder.test_opdracht_in_gebouwde_uitgave",
+     "kind": "method",
+     "lines": [146, 151],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "In the frozen .exe the clock window starts with the exe itself.",
+     "calls": [
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster.__init__", "lines": [147]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "kv._opdracht",
+       "lines": [149, 151],
+       "candidates": ["leeravontuur/terminal/venster.py::Klokvenster._opdracht"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
     },
     {
      "name": "test_praten_met_het_proces",
      "qualname": "TestBeheerder.test_praten_met_het_proces",
      "kind": "method",
-     "lines": [146, 160],
+     "lines": [153, 167],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -421,25 +450,25 @@
      "docstring": "",
      "explanation": "Talks JSON lines with a fake window process: show, key and click messages arrive.",
      "calls": [
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster.__init__", "lines": [147]},
-      {"target": "tests/test_klokvenster.py::TestBeheerder.wacht_op", "lines": [152, 154]}
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster.__init__", "lines": [154]},
+      {"target": "tests/test_klokvenster.py::TestBeheerder.wacht_op", "lines": [159, 161]}
      ],
      "unresolved_calls": [
       {
        "expr": "kv.beeld_klaar",
-       "lines": [156],
+       "lines": [163],
        "candidates": ["leeravontuur/terminal/venster.py::Klokvenster.beeld_klaar"],
        "candidates_count": 1
       },
       {
        "expr": "kv.nieuw_beeld",
-       "lines": [155],
+       "lines": [162],
        "candidates": ["leeravontuur/terminal/venster.py::Klokvenster.nieuw_beeld"],
        "candidates_count": 1
       },
       {
        "expr": "kv.stop",
-       "lines": [159],
+       "lines": [166],
        "candidates": [
         "docs/tools/schermafdrukken.py::Draai.stop",
         "leeravontuur/terminal/nepscherm.py::NepKlokvenster.stop",
@@ -449,7 +478,7 @@
       },
       {
        "expr": "kv.toon",
-       "lines": [150, 151],
+       "lines": [157, 158],
        "candidates": ["leeravontuur/terminal/venster.py::Klokvenster.toon"],
        "candidates_count": 1
       }
@@ -462,7 +491,7 @@
      "name": "test_proces_stopt_dan_klok_in_de_terminal",
      "qualname": "TestBeheerder.test_proces_stopt_dan_klok_in_de_terminal",
      "kind": "method",
-     "lines": [162, 168],
+     "lines": [169, 175],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -471,13 +500,13 @@
      "docstring": "",
      "explanation": "When the process stops the controller reports it broken and the terminal draws the clock itself.",
      "calls": [
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster.__init__", "lines": [163]},
-      {"target": "tests/test_klokvenster.py::TestBeheerder.wacht_op", "lines": [167]}
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster.__init__", "lines": [170]},
+      {"target": "tests/test_klokvenster.py::TestBeheerder.wacht_op", "lines": [174]}
      ],
      "unresolved_calls": [
       {
        "expr": "kv.toon",
-       "lines": [166, 168],
+       "lines": [173, 175],
        "candidates": ["leeravontuur/terminal/venster.py::Klokvenster.toon"],
        "candidates_count": 1
       }
@@ -490,7 +519,7 @@
      "name": "test_geen_start",
      "qualname": "TestBeheerder.test_geen_start",
      "kind": "method",
-     "lines": [170, 176],
+     "lines": [177, 183],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -499,12 +528,12 @@
      "docstring": "",
      "explanation": "A {fout} message at start means no window (no tkinter) and no error for the child.",
      "calls": [
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster.__init__", "lines": [171]}
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster.__init__", "lines": [178]}
      ],
      "unresolved_calls": [
       {
        "expr": "kv.toon",
-       "lines": [174],
+       "lines": [181],
        "candidates": ["leeravontuur/terminal/venster.py::Klokvenster.toon"],
        "candidates_count": 1
       }
@@ -517,7 +546,7 @@
      "name": "test_het_echte_venster_zonder_beeldscherm",
      "qualname": "TestBeheerder.test_het_echte_venster_zonder_beeldscherm",
      "kind": "method",
-     "lines": [179, 184],
+     "lines": [186, 191],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -526,12 +555,12 @@
      "docstring": "",
      "explanation": "The real window module without a display exits cleanly and the controller falls back.",
      "calls": [
-      {"target": "leeravontuur/terminal/venster.py::Klokvenster.__init__", "lines": [181]}
+      {"target": "leeravontuur/terminal/venster.py::Klokvenster.__init__", "lines": [188]}
      ],
      "unresolved_calls": [
       {
        "expr": "kv.toon",
-       "lines": [183],
+       "lines": [190],
        "candidates": ["leeravontuur/terminal/venster.py::Klokvenster.toon"],
        "candidates_count": 1
       }

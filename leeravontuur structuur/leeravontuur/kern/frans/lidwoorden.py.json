@@ -1,0 +1,636 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/frans/lidwoorden.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 376,
+ "source_sha256": "627bfd1a7a59c64d5bb16f48b7a9b8cbbf71481233ee976f7d3528b0e47c3f1f",
+ "purpose": "Frans › Lidwoorden en naamwoorden: five card topics (articles, partitive, à/de + article, adjective agreement, fixed structures).",
+ "details": "The cards are in inhoud/frans/ and were made from the word list, so the gender always comes from the list and the child never has to guess. Always one-click choice (typing only for Petit, petite in year 6); each wrong option is a misconception with its own explanation. The explanation after the answer shows the full sentence with its Dutch meaning and the rule.",
+ "module_docstring": "Frans › Lidwoorden en naamwoorden (F2, 0.67; werk/frans/lidwoorden-naamwoorden.md). Zonder curses.",
+ "imports": [
+  {
+   "module": "leeravontuur.kern.kaartjes",
+   "names": ["juiste"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/kaartjes.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans.kaartjes",
+   "names": ["FransKaartjes", "invullen", "met_lidwoord"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/frans/kaartjes.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans.woordenschat",
+   "names": ["DENKFOUTEN"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/kern/frans/woordenschat.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/catalogus.py",
+  "leeravontuur/kern/frans/lezen.py",
+  "leeravontuur/kern/frans/voornaamwoorden.py",
+  "leeravontuur/kern/frans/werkwoorden.py",
+  "leeravontuur/terminal/curriculum/frans.py",
+  "tests/test_f2_frans.py",
+  "tests/test_f7_frans.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [371, 372, 373, 374, 375]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "DENKFOUTEN",
+   "line": 18,
+   "value_type": "Dict",
+   "value_preview": "{'fr_lidwoord': 'het verkeerde lidwoord (le en la verward: mannelijk …",
+   "explanation": "Misconception code → description for the report (shared codes take the word list's description)."
+  },
+  {
+   "name": "TEKST",
+   "line": 55,
+   "value_type": "Dict",
+   "value_preview": "{'fr_lidwoord': 'Bijna! Is het woord mannelijk of vrouwelijk? Dat bep…",
+   "explanation": "Misconception code → what the child sees."
+  },
+  {
+   "name": "TIP_VUL_AAN",
+   "line": 91,
+   "value_type": "List",
+   "value_preview": "['Lees de Nederlandse zin: wat betekent de Franse zin?', 'Probeer elk…",
+   "explanation": "General tips for fill-in cards."
+  },
+  {
+   "name": "DEEL_REGEL",
+   "line": 161,
+   "value_type": "Dict",
+   "value_preview": "{'du': 'du: een deel van iets mannelijks (le pain → du pain).', 'de l…",
+   "explanation": "Partitive → its rule."
+  },
+  {
+   "name": "AIMER_REGEL",
+   "line": 169,
+   "value_type": "Constant",
+   "value_preview": "\"Na aimer, adorer en détester: le, la, l' of les (iets in het algemee…",
+   "explanation": "The rule after aimer."
+  },
+  {
+   "name": "SAMEN_REGEL",
+   "line": 215,
+   "value_type": "Dict",
+   "value_preview": "{'au': 'à + le = au', 'à la': 'à + la = à la', \"à l'\": \"à + l' = à l'…",
+   "explanation": "Contraction → its rule."
+  },
+  {
+   "name": "ONREGELMATIG",
+   "line": 258,
+   "value_type": "Dict",
+   "value_preview": "{'blanc': 'blanc, blanche', 'beau': 'beau, belle, beaux', 'vieux': 'v…",
+   "explanation": "Irregular adjectives → their forms."
+  },
+  {
+   "name": "STRUCTUUR_REGEL",
+   "line": 319,
+   "value_type": "Dict",
+   "value_preview": "{'vervoer': 'à: te voet en óp iets (à vélo, à cheval); en: ín iets (e…",
+   "explanation": "Kind of structure → its rule."
+  },
+  {
+   "name": "LIDWOORD",
+   "line": 371,
+   "value_type": "Call",
+   "value_preview": "Lidwoord()",
+   "explanation": "Topic instance."
+  },
+  {
+   "name": "DEEL",
+   "line": 372,
+   "value_type": "Call",
+   "value_preview": "Deelaanduidend()",
+   "explanation": "Topic instance."
+  },
+  {
+   "name": "SAMEN",
+   "line": 373,
+   "value_type": "Call",
+   "value_preview": "Samentrekking()",
+   "explanation": "Topic instance."
+  },
+  {
+   "name": "BIJVOEGLIJK",
+   "line": 374,
+   "value_type": "Call",
+   "value_preview": "Bijvoeglijk()",
+   "explanation": "Topic instance."
+  },
+  {
+   "name": "STRUCTUREN",
+   "line": 375,
+   "value_type": "Call",
+   "value_preview": "Structuren()",
+   "explanation": "Topic instance."
+  },
+  {
+   "name": "ONDERWERPEN",
+   "line": 376,
+   "value_type": "Tuple",
+   "value_preview": "(LIDWOORD, DEEL, SAMEN, BIJVOEGLIJK, STRUCTUREN)",
+   "explanation": "The five topics in menu order."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "_Lidwoorden",
+   "qualname": "_Lidwoorden",
+   "lines": [99, 104],
+   "bases": ["FransKaartjes"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Shared base: misconceptions and the fill-in question.",
+   "attributes": [
+    {"name": "denkfouten", "line": 100, "scope": "class", "value_preview": "DENKFOUTEN"},
+    {"name": "DENKFOUT_TEKST", "line": 101, "scope": "class", "value_preview": "TEKST"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "vul_aan",
+     "qualname": "_Lidwoorden.vul_aan",
+     "kind": "method",
+     "lines": [103, 104],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The question 'Vul aan: <sentence> (<Dutch>)'.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/lidwoorden.py::Deelaanduidend.tekst", "lines": [207]},
+      {"caller": "leeravontuur/kern/frans/lidwoorden.py::Samentrekking.tekst", "lines": [250]},
+      {"caller": "leeravontuur/kern/frans/lidwoorden.py::Structuren.tekst", "lines": [365]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Lidwoord",
+   "qualname": "Lidwoord",
+   "lines": [108, 157],
+   "bases": ["_Lidwoorden"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Le, la, un, une'.",
+   "attributes": [
+    {"name": "id", "line": 109, "scope": "class", "value_preview": "'frans.lidwoorden.lidwoord'"},
+    {"name": "naam", "line": 110, "scope": "class", "value_preview": "'Le, la, un, une'"},
+    {
+     "name": "omschrijving",
+     "line": 111,
+     "scope": "class",
+     "value_preview": "\"het bepaald en het onbepaald lidwoord: le, la, l', les, un…"
+    },
+    {"name": "lijst_pad", "line": 112, "scope": "class", "value_preview": "'frans/lidwoord.json'"},
+    {"name": "prefix", "line": 113, "scope": "class", "value_preview": "'lw'"},
+    {
+     "name": "TIPS",
+     "line": 114,
+     "scope": "class",
+     "value_preview": "{'bepaald': [\"Is het woord mannelijk (le) of vrouwelijk (la…"
+    },
+    {
+     "name": "KOP",
+     "line": 120,
+     "scope": "class",
+     "value_preview": "{'bepaald': \"LE, LA, L', LES\", 'onbepaald': 'UN, UNE, DES'}"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 121,
+     "scope": "class",
+     "value_preview": "[('Frans: de lidwoorden', 'accent'), ('', ''), (\"LE, LA, L'…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "Lidwoord.tekst",
+     "kind": "method",
+     "lines": [141, 142],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The question 'Welk lidwoord past? ___ <word> (<Dutch>)'.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "Lidwoord.uitleg_auto",
+     "kind": "method",
+     "lines": [144, 157],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The word with its article and meaning, and why (plural, l' before a vowel or h, masculine/feminine, the h of hamster).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/kaartjes.py::met_lidwoord", "lines": [146]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Deelaanduidend",
+   "qualname": "Deelaanduidend",
+   "lines": [172, 211],
+   "bases": ["_Lidwoorden"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Du, de la, des'.",
+   "attributes": [
+    {"name": "id", "line": 173, "scope": "class", "value_preview": "'frans.lidwoorden.deel'"},
+    {"name": "naam", "line": 174, "scope": "class", "value_preview": "'Du, de la, des'"},
+    {
+     "name": "omschrijving",
+     "line": 175,
+     "scope": "class",
+     "value_preview": "'het delend lidwoord (du pain), pas de, beaucoup de, aimer …"
+    },
+    {"name": "lijst_pad", "line": 176, "scope": "class", "value_preview": "'frans/deelaanduidend.json'"},
+    {"name": "prefix", "line": 177, "scope": "class", "value_preview": "'dl'"},
+    {
+     "name": "TIPS",
+     "line": 178,
+     "scope": "class",
+     "value_preview": "{'deel': [\"Gaat het over een deel of een hoeveelheid (wat b…"
+    },
+    {
+     "name": "KOP",
+     "line": 186,
+     "scope": "class",
+     "value_preview": "{'deel': \"DU, DE LA, DE L', DES\", 'pas_de': 'NA PAS EN NA E…"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 187,
+     "scope": "class",
+     "value_preview": "[('Frans: het delend lidwoord', 'accent'), ('', ''), (\"DU, …"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "Deelaanduidend.tekst",
+     "kind": "method",
+     "lines": [206, 207],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The fill-in question.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/lidwoorden.py::_Lidwoorden.vul_aan", "lines": [207]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "Deelaanduidend.uitleg_auto",
+     "kind": "method",
+     "lines": [209, 211],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The completed sentence and the rule for du, de la, de l', des, de or aimer.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/kaartjes.py::invullen", "lines": [211]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Samentrekking",
+   "qualname": "Samentrekking",
+   "lines": [219, 254],
+   "bases": ["_Lidwoorden"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Au, à la, du, de la'.",
+   "attributes": [
+    {"name": "id", "line": 220, "scope": "class", "value_preview": "'frans.lidwoorden.samen'"},
+    {"name": "naam", "line": 221, "scope": "class", "value_preview": "'Au, à la, du, de la'"},
+    {
+     "name": "omschrijving",
+     "line": 222,
+     "scope": "class",
+     "value_preview": "\"à en de met le, la, l', les: au, aux, du, des\""
+    },
+    {"name": "lijst_pad", "line": 223, "scope": "class", "value_preview": "'frans/samentrekking.json'"},
+    {"name": "prefix", "line": 224, "scope": "class", "value_preview": "'sa'"},
+    {
+     "name": "TIPS",
+     "line": 225,
+     "scope": "class",
+     "value_preview": "{'a': [\"Welk lidwoord hoort bij het woord: le, la, l' of le…"
+    },
+    {
+     "name": "KOP",
+     "line": 231,
+     "scope": "class",
+     "value_preview": "{'a': \"À + LE, LA, L', LES\", 'de': \"DE + LE, LA, L', LES\"}"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 232,
+     "scope": "class",
+     "value_preview": "[('Frans: à en de met het lidwoord', 'accent'), ('', ''), (…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "Samentrekking.tekst",
+     "kind": "method",
+     "lines": [249, 250],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The fill-in question.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/lidwoorden.py::_Lidwoorden.vul_aan", "lines": [250]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "Samentrekking.uitleg_auto",
+     "kind": "method",
+     "lines": [252, 254],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The completed sentence and the contraction (à + le = au …).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/kaartjes.py::invullen", "lines": [254]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Bijvoeglijk",
+   "qualname": "Bijvoeglijk",
+   "lines": [263, 315],
+   "bases": ["_Lidwoorden"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Petit, petite'.",
+   "attributes": [
+    {"name": "id", "line": 264, "scope": "class", "value_preview": "'frans.lidwoorden.bijvoeglijk'"},
+    {"name": "naam", "line": 265, "scope": "class", "value_preview": "'Petit, petite'"},
+    {
+     "name": "omschrijving",
+     "line": 266,
+     "scope": "class",
+     "value_preview": "'het bijvoeglijk naamwoord: mannelijk, vrouwelijk, meervoud…"
+    },
+    {"name": "lijst_pad", "line": 267, "scope": "class", "value_preview": "'frans/bijvoeglijk.json'"},
+    {"name": "prefix", "line": 268, "scope": "class", "value_preview": "'bn'"},
+    {
+     "name": "TIPS",
+     "line": 269,
+     "scope": "class",
+     "value_preview": "{'kies': ['Over welk woord gaat het? Is het mannelijk of vr…"
+    },
+    {
+     "name": "KOP",
+     "line": 277,
+     "scope": "class",
+     "value_preview": "{'kies': 'PETIT, PETITE, PETITS, PETITES', 'typ': 'PETIT, P…"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 279,
+     "scope": "class",
+     "value_preview": "[('Frans: het bijvoeglijk naamwoord', 'accent'), ('', ''), …"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "Bijvoeglijk.tekst",
+     "kind": "method",
+     "lines": [299, 304],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The question for choosing, typing the form, or the place of the adjective.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "Bijvoeglijk.uitleg_auto",
+     "kind": "method",
+     "lines": [306, 315],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The completed phrase and the agreement rule (or the irregular form); for place cards the place rule.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/kaartjes.py::invullen", "lines": [310]},
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [309]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["iter", "next"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Structuren",
+   "qualname": "Structuren",
+   "lines": [328, 368],
+   "bases": ["_Lidwoorden"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'À vélo, en été'.",
+   "attributes": [
+    {"name": "id", "line": 329, "scope": "class", "value_preview": "'frans.lidwoorden.structuren'"},
+    {"name": "naam", "line": 330, "scope": "class", "value_preview": "'À vélo, en été'"},
+    {
+     "name": "omschrijving",
+     "line": 331,
+     "scope": "class",
+     "value_preview": "'vaste structuren: vervoer, tijd, avoir, het weer, plaats'"
+    },
+    {"name": "lijst_pad", "line": 332, "scope": "class", "value_preview": "'frans/structuren.json'"},
+    {"name": "prefix", "line": 333, "scope": "class", "value_preview": "'st'"},
+    {
+     "name": "TIPS",
+     "line": 334,
+     "scope": "class",
+     "value_preview": "{s: ['Lees de Nederlandse zin. Vertaal niet woord voor woor…"
+    },
+    {
+     "name": "KOP",
+     "line": 337,
+     "scope": "class",
+     "value_preview": "{'vervoer': 'VERVOER', 'tijd': 'TIJD', 'avoir': 'AVOIR', 'w…"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 338,
+     "scope": "class",
+     "value_preview": "[('Frans: vaste structuren', 'accent'), ('Niet woord voor w…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "Structuren.tekst",
+     "kind": "method",
+     "lines": [364, 365],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The fill-in question.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/lidwoorden.py::_Lidwoorden.vul_aan", "lines": [365]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "Structuren.uitleg_auto",
+     "kind": "method",
+     "lines": [367, 368],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The completed sentence and the rule of its kind (transport, time, avoir, weather, place).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/kaartjes.py::invullen", "lines": [368]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "_rol",
+   "qualname": "_rol",
+   "kind": "function",
+   "lines": [95, 96],
+   "params": [
+    {"name": "lidwoord", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The colour role of an article (le/un blue, la/une red, the rest their own).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  }
+ ]
+}

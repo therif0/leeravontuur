@@ -1,0 +1,377 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/wiskunde/relaties.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 282,
+ "source_sha256": "995283e60016c8d951e2e76b115ac0d601094ad00502c6279c40cd482459b37c",
+ "purpose": "Getallenrelaties (W8, 0.53): express a number in other numbers ('7500 is _ keer 2500'), and the spider.",
+ "details": "Like the worksheet 'Structure of 2500, 5000, 7500 and 10 000': '7500 is _ keer 2500', '8000 is het dubbel van _', '6000 is _ H meer dan 2500', and the spider (one number in the middle, descriptions with an empty box, in the input table). A structure is (u25, u20, largest): the multiples of u25 and of u20 up to the largest number; the learning line gives the structures per grade (Plaatswaarde, parameter `relaties`). Data and logic only; Plaatswaarde calls it.",
+ "module_docstring": "Getallenrelaties (W8, 0.53): een getal uitdrukken in andere getallen, zoals het werkblad \"Structuur van 2500, 5000, 7500 en 10 000\" (Kompas 4): \"7500 is _ keer 2500\", \"8000 is het dubbel van _\", \"6000 is _ H meer dan 2500\", en de spin (één…",
+ "imports": [
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 10, "resolves_to": [], "internal": false},
+  {
+   "module": "fractions",
+   "names": ["Fraction"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern.getal",
+   "names": ["fmt", "fmt_breuk", "fmt_groot"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/getal.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["Invultabel", "invul_tekst", "invul_waarden"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/kern/wiskunde/getallen.py"],
+ "module_calls": [],
+ "constants": [
+  {"name": "D", "line": 16, "value_type": "Name", "value_preview": "Decimal", "explanation": "Decimal."},
+  {
+   "name": "PLAATS_AFK",
+   "line": 18,
+   "value_type": "List",
+   "value_preview": "[(6, 'M'), (5, 'HD'), (4, 'TD'), (3, 'D'), (2, 'H'), (1, 'T'), (0, 'E…",
+   "explanation": "Place exponent → its abbreviation (M, HD, TD, D, H, T, E)."
+  },
+  {
+   "name": "PLAATS_NAAM",
+   "line": 19,
+   "value_type": "Dict",
+   "value_preview": "{'M': 'miljoenen', 'HD': 'honderdduizendtallen', 'TD': 'tienduizendta…",
+   "explanation": "Abbreviation → full name."
+  },
+  {
+   "name": "VORMEN",
+   "line": 21,
+   "value_type": "Tuple",
+   "value_preview": "('keer', 'dubbel', 'helft', 'breuk', 'plaats_uit', 'plaats_terug', 'h…",
+   "explanation": "The relation forms."
+  },
+  {
+   "name": "SPIN_VORMEN",
+   "line": 124,
+   "value_type": "Tuple",
+   "value_preview": "('min_top', 'meer_dan', 'keer', 'plaats_minder', 'en_en', 'minder_dan…",
+   "explanation": "The spider forms."
+  },
+  {
+   "name": "DENKFOUTEN",
+   "line": 246,
+   "value_type": "Dict",
+   "value_preview": "{'relatie_omgedraaid': 'meer en minder omgedraaid (bij een getallenre…",
+   "explanation": "Misconception code → description."
+  },
+  {
+   "name": "SPIEK",
+   "line": 281,
+   "value_type": "List",
+   "value_preview": "[(' Getallenrelaties: 7 500 = 3 keer 2 500 = 2 500 minder dan 10 000 …",
+   "explanation": "The cheat sheet lines."
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "structuren",
+   "qualname": "structuren",
+   "kind": "function",
+   "lines": [24, 26],
+   "params": [
+    {"name": "p", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De structuren van dit leerjaar als [(u25, u20, grootste)] (Decimals).",
+   "explanation": "This grade's structures as [(u25, u20, largest)] (Decimals).",
+   "calls": [],
+   "unresolved_calls": [
+    {"expr": "D", "lines": [26], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": ["str", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::maak", "lines": [50]}
+   ]
+  },
+  {
+   "name": "_veelvouden",
+   "qualname": "_veelvouden",
+   "kind": "function",
+   "lines": [29, 31],
+   "params": [
+    {"name": "s", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The multiples of a structure.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["int", "range", "sorted"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::_relatie", "lines": [62]},
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::_spin", "lines": [130]},
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::_spin_rij", "lines": [156]}
+   ]
+  },
+  {
+   "name": "_in_plaats",
+   "qualname": "_in_plaats",
+   "kind": "function",
+   "lines": [34, 41],
+   "params": [
+    {"name": "verschil", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een verschil als \"25 H\" of \"8 D\": de grootste plaats waar het een geheel getal van 2 tot 99 is (zoals op het werkblad; 1 000 wordt 10 H, niet 1 D). None als dat niet lukt (een kommagetal, of te klein).",
+   "explanation": "A difference as '25 H' or '8 D': the largest place where it is a whole number from 2 to 99, or None.",
+   "calls": [],
+   "unresolved_calls": [
+    {"expr": "D", "lines": [38], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": [".to_integral_value", "int"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::_relatie", "lines": [88]},
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::_spin_rij", "lines": [168]}
+   ]
+  },
+  {
+   "name": "g",
+   "qualname": "g",
+   "kind": "function",
+   "lines": [44, 45],
+   "params": [
+    {"name": "x", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A number formatted the Flemish way.",
+   "calls": [
+    {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [45]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "leeravontuur/kern/wiskunde/relaties.py::_relatie",
+     "lines": [68, 72, 76, 84, 96, 99, 104, 111, 120]
+    },
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::_spin", "lines": [145]},
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::_spin_rij", "lines": [154, 160, 178, 184]},
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::diagnose", "lines": [262, 271, 273, 277]},
+    {
+     "caller": "leeravontuur/kern/wiskunde/relaties.py::uitleg",
+     "lines": [197, 198, 202, 203, 205, 206, 208, 209, 211, 212, 215, 218, 221, 222, 223, 224, 226, 229]
+    }
+   ]
+  },
+  {
+   "name": "maak",
+   "qualname": "maak",
+   "kind": "function",
+   "lines": [48, 57],
+   "params": [
+    {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+    {"name": "p", "kind": "positional", "default": null, "annotation": null},
+    {"name": "soort", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(tekst, antwoord, invoer, model, data) voor een vraag van de soort \"relatie\" of \"spin\".",
+   "explanation": "(text, answer, input, model, data) for a 'relatie' or 'spin' question.",
+   "calls": [
+    {"target": "leeravontuur/kern/wiskunde/relaties.py::_relatie", "lines": [54, 57]},
+    {"target": "leeravontuur/kern/wiskunde/relaties.py::_spin", "lines": [52]},
+    {"target": "leeravontuur/kern/wiskunde/relaties.py::structuren", "lines": [50]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".choice", "range"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [121]}
+   ]
+  },
+  {
+   "name": "_relatie",
+   "qualname": "_relatie",
+   "kind": "function",
+   "lines": [60, 121],
+   "params": [
+    {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+    {"name": "s", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vorm", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "One relation question of a form (times, double, half, fraction, place value, together …).",
+   "calls": [
+    {"target": "leeravontuur/kern/wiskunde/relaties.py::_in_plaats", "lines": [88]},
+    {"target": "leeravontuur/kern/wiskunde/relaties.py::_veelvouden", "lines": [62]},
+    {"target": "leeravontuur/kern/wiskunde/relaties.py::g", "lines": [68, 72, 76, 84, 96, 99, 104, 111, 120]}
+   ],
+   "unresolved_calls": [
+    {"expr": "D", "lines": [68, 103, 104], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": [".choice", ".randint", ".sample", "abs", "fractions.Fraction", "int", "str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::maak", "lines": [54, 57]}
+   ]
+  },
+  {
+   "name": "_spin",
+   "qualname": "_spin",
+   "kind": "function",
+   "lines": [127, 147],
+   "params": [
+    {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+    {"name": "s", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Eén getal in het midden; 4 omschrijvingen met een leeg vakje (… = het vakje).",
+   "explanation": "One number in the middle; 4 descriptions with an empty box.",
+   "calls": [
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [145]},
+    {"target": "leeravontuur/kern/modellen.py::Invultabel", "lines": [141]},
+    {"target": "leeravontuur/kern/modellen.py::invul_tekst", "lines": [145]},
+    {"target": "leeravontuur/kern/wiskunde/relaties.py::_spin_rij", "lines": [135]},
+    {"target": "leeravontuur/kern/wiskunde/relaties.py::_veelvouden", "lines": [130]},
+    {"target": "leeravontuur/kern/wiskunde/relaties.py::g", "lines": [145]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".choice", ".sample", "ValueError", "len", "range", "str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::maak", "lines": [52]}
+   ]
+  },
+  {
+   "name": "_spin_rij",
+   "qualname": "_spin_rij",
+   "kind": "function",
+   "lines": [150, 188],
+   "params": [
+    {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+    {"name": "s", "kind": "positional", "default": null, "annotation": null},
+    {"name": "x", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vorm", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(omschrijving, antwoord, het antwoord als meer en minder omgedraaid zijn, of None).",
+   "explanation": "(description, answer, the answer with more and less swapped, or None).",
+   "calls": [
+    {"target": "leeravontuur/kern/wiskunde/relaties.py::_in_plaats", "lines": [168]},
+    {"target": "leeravontuur/kern/wiskunde/relaties.py::_veelvouden", "lines": [156]},
+    {"target": "leeravontuur/kern/wiskunde/relaties.py::g", "lines": [154, 160, 178, 184]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".choice", "int", "range"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::_spin", "lines": [135]}
+   ]
+  },
+  {
+   "name": "uitleg",
+   "qualname": "uitleg",
+   "kind": "function",
+   "lines": [193, 230],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The explanation.",
+   "calls": [
+    {"target": "leeravontuur/kern/getal.py::fmt_breuk", "lines": [212]},
+    {
+     "target": "leeravontuur/kern/wiskunde/relaties.py::g",
+     "lines": [197, 198, 202, 203, 205, 206, 208, 209, 211, 212, 215, 218, 221, 222, 223, 224, 226, 229]
+    }
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "D",
+     "lines": [196, 198, 199, 201, 205, 206, 208, 209, 211, 212, 214, 215, 218, 222, 224, 228],
+     "candidates": [],
+     "candidates_count": 0
+    }
+   ],
+   "external_calls": ["int", "range", "zip"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg", "lines": [157]}
+   ]
+  },
+  {
+   "name": "tip",
+   "qualname": "tip",
+   "kind": "function",
+   "lines": [233, 243],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The tip.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.tip", "lines": [174]}
+   ]
+  },
+  {
+   "name": "diagnose",
+   "qualname": "diagnose",
+   "kind": "function",
+   "lines": [252, 278],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null},
+    {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The misconception (more and less swapped, the wrong place …).",
+   "calls": [
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [260]},
+    {"target": "leeravontuur/kern/modellen.py::invul_waarden", "lines": [257]},
+    {"target": "leeravontuur/kern/wiskunde/relaties.py::g", "lines": [262, 271, 273, 277]}
+   ],
+   "unresolved_calls": [
+    {"expr": "D", "lines": [258, 260, 264, 271, 273, 277], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": ["isinstance", "zip"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose", "lines": [184]}
+   ]
+  }
+ ]
+}

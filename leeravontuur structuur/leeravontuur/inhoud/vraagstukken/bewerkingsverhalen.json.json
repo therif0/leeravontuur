@@ -1,0 +1,26 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/vraagstukken/bewerkingsverhalen.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 27,
+ "source_sha256": "2e9771cd1ab3811eec9ad685d5a394a339f157fa718c2be0228ab260681d8e1d",
+ "purpose": "Short story templates per operation (+, −, ×, :) for 'which calculation fits the story?'.",
+ "details": "Read by kern/wiskunde/inzicht.py (Bewerkingen begrijpen); {wie}, {a}, {b} are filled in with a name and numbers. Checked by tests/test_inzicht.py.",
+ "keys": ["uitleg", "+", "−", "×", ":"],
+ "shape": {
+  "uitleg": "string",
+  "+": {"$list": 4, "$items": "string"},
+  "−": {"$list": 4, "$items": "string"},
+  "×": {"$list": 4, "$items": "string"},
+  ":": {"$list": 4, "$items": "string"}
+ },
+ "read_by": ["leeravontuur/kern/wiskunde/inzicht.py"],
+ "field_notes": [
+  {"key": "uitleg", "explanation": "A note for whoever edits the file."},
+  {"key": "+", "explanation": "Story templates for addition."},
+  {"key": "−", "explanation": "Story templates for subtraction."},
+  {"key": "×", "explanation": "Story templates for multiplication."},
+  {"key": ":", "explanation": "Story templates for division."}
+ ]
+}

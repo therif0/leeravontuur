@@ -3,8 +3,8 @@
  "path": "leeravontuur/inhoud/leerlijnen/wiskunde.hoofdrekenen.plusmin.json",
  "kind": "json",
  "layer": "inhoud",
- "lines": 37,
- "source_sha256": "b3dc579ef04eb175dd84cb2dcf05d508d241854edbe4e0696d6a874999982e87",
+ "lines": 69,
+ "source_sha256": "aa25bd8854e14037e693dada2349d464f8f27d4f80a0a15667b5a6606be9c59e",
  "purpose": "Learning line for mental addition and subtraction (years 3-m1).",
  "details": "Numbers grow from 100 to 10000; decimals and negatives later. Loaded by kern/leerlijnen.py (laad/parameters) which the topic's generator calls with the child's school year; checked by tests/test_leerlijnen.py and turned into the handbook tables by docs/tools/handleiding.py.",
  "keys": ["vaardigheid", "omschrijving", "doelen", "parameters", "leerlijn"],
@@ -12,11 +12,38 @@
   "vaardigheid": "string",
   "omschrijving": "string",
   "doelen": {"$list": 0},
-  "parameters": {"max": "string", "decimalen": "string", "negatief": "string"},
+  "parameters": {"$keys": ["max", "decimalen", "negatief", "handig"], "$count": 4, "$values": "string"},
   "leerlijn": {
-   "$keys": ["3", "4", "5", "6", "m1"],
-   "$count": 5,
-   "$values": {"max": "number", "decimalen": "number", "negatief": "boolean"}
+   "3": {
+    "max": "number",
+    "decimalen": "number",
+    "negatief": "boolean",
+    "handig": {"$list": 2, "$items": "string"}
+   },
+   "4": {
+    "max": "number",
+    "decimalen": "number",
+    "negatief": "boolean",
+    "handig": {"$list": 4, "$items": "string"}
+   },
+   "5": {
+    "max": "number",
+    "decimalen": "number",
+    "negatief": "boolean",
+    "handig": {"$list": 5, "$items": "string"}
+   },
+   "6": {
+    "max": "number",
+    "decimalen": "number",
+    "negatief": "boolean",
+    "handig": {"$list": 5, "$items": "string"}
+   },
+   "m1": {
+    "max": "number",
+    "decimalen": "number",
+    "negatief": "boolean",
+    "handig": {"$list": 5, "$items": "string"}
+   }
   }
  },
  "read_by": ["leeravontuur/kern/leerlijnen.py", "leeravontuur/kern/wiskunde/hoofdrekenen.py"],

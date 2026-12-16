@@ -1,0 +1,791 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/taal/alle_tijden.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 388,
+ "source_sha256": "9640a8bdabf2d3f07286c507fbd22548a20a19c240a9edc16864ec096d84a657",
+ "purpose": "Werkwoordspelling › Alle tijden: the tenses of the indicative, hebben or zijn, and the imperative.",
+ "details": "The 6th topic of Werkwoordspelling (the father, 9/12). Four kinds of question: welke_tijd (which tense is this sentence: ott, ovt, vtt, vvt, ottt, always in that order, at most 4 choices), zet (put the sentence in another tense and type only the verbs, 'heeft gefietst'), hulp (hebben or zijn? a choice, misconception ws_hulpww) and bevel (the imperative is the stem: 'sluit'). Every form comes from inhoud/taal/werkwoorden.json (tt, vt, vd and hulp per verb); a verb with hulp_beide never comes in 'hebben of zijn', one with geen_bevel or its own subjects never in the imperative. Since T11 (0.65) the ottt (zal/zult/zullen + the infinitive) from the 6th grade; with jij both zal and zult are right.",
+ "module_docstring": "Werkwoordspelling › Alle tijden (Taal T1, werk/taal/werkwoordspelling.md): de vier tijden van de aantonende wijs, hebben of zijn, en de gebiedende wijs. Zonder curses.",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 17, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["werkwoorden"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/werkwoorden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal.werkwoorden",
+   "names": ["GAT", "MENSEN", "WwZin", "ww", "vorm_van"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/kern/taal/werkwoorden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["Onderwerp", "Vraag"],
+   "alias": null,
+   "line": 324,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["meerkeuze"],
+   "alias": null,
+   "line": 325,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/catalogus.py",
+  "leeravontuur/terminal/curriculum/taal.py",
+  "tests/test_t11_taal.py",
+  "tests/test_t1_alle_tijden.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [388]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["tuple"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "TIJDEN",
+   "line": 22,
+   "value_type": "Tuple",
+   "value_preview": "('ott', 'ovt', 'vtt', 'vvt', 'ottt')",
+   "explanation": "The five tenses in order."
+  },
+  {
+   "name": "NAAM",
+   "line": 23,
+   "value_type": "Dict",
+   "value_preview": "{'ott': 'onvoltooid tegenwoordige tijd', 'ovt': 'onvoltooid verleden …",
+   "explanation": "Tense → its full name."
+  },
+  {
+   "name": "KORT",
+   "line": 26,
+   "value_type": "Dict",
+   "value_preview": "{'ott': 'tegenwoordige tijd', 'ovt': 'verleden tijd', 'vtt': 'voltooi…",
+   "explanation": "Tense → a short explanation."
+  },
+  {
+   "name": "ZAL",
+   "line": 28,
+   "value_type": "Dict",
+   "value_preview": "{'ik': 'zal', 'jij': 'zult', 'hij': 'zal', 'mv': 'zullen'}",
+   "explanation": "Person → the form of zullen for the ottt."
+  },
+  {
+   "name": "ZAL_VORMEN",
+   "line": 29,
+   "value_type": "Tuple",
+   "value_preview": "('zal', 'zult', 'zullen')",
+   "explanation": "The forms of zullen."
+  },
+  {
+   "name": "OPTIES",
+   "line": 30,
+   "value_type": "Call",
+   "value_preview": "tuple((f'{t} ({KORT[t]})' for t in TIJDEN))",
+   "explanation": "The choices for 'which tense?'."
+  },
+  {
+   "name": "SOORTEN",
+   "line": 31,
+   "value_type": "Tuple",
+   "value_preview": "('welke_tijd', 'zet', 'hulp', 'bevel')",
+   "explanation": "The four kinds of question."
+  },
+  {
+   "name": "PERSONEN",
+   "line": 32,
+   "value_type": "Tuple",
+   "value_preview": "('ik', 'jij', 'hij', 'mv')",
+   "explanation": "The persons (mv = plural)."
+  },
+  {
+   "name": "DENKFOUTEN",
+   "line": 34,
+   "value_type": "Dict",
+   "value_preview": "{'ws_hulpww': 'hebben en zijn verward bij een voltooide tijd (hij hee…",
+   "explanation": "Misconception code → description."
+  },
+  {
+   "name": "SPIEKBRIEF",
+   "line": 297,
+   "value_type": "List",
+   "value_preview": "[('Alle tijden: zo zie je de tijd van een zin', 'accent'), ('Zoek de …",
+   "explanation": "The cheat sheet lines."
+  },
+  {
+   "name": "ALLE_TIJDEN",
+   "line": 388,
+   "value_type": "Call",
+   "value_preview": "AlleTijden()",
+   "explanation": "The topic object."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "AlleTijden",
+   "qualname": "AlleTijden",
+   "lines": [328, 385],
+   "bases": ["Onderwerp"],
+   "decorators": [],
+   "docstring": "Taal › Werkwoordspelling › Alle tijden. Het groepje voor herhaling is \"soort/tijd\" (bv. \"hulp/vtt\").",
+   "explanation": "Topic 'Alle tijden' (taal.werkwoordspelling.alle_tijden); the repeat group is 'kind/tense' (e.g. 'hulp/vtt').",
+   "attributes": [
+    {"name": "id", "line": 330, "scope": "class", "value_preview": "'taal.werkwoordspelling.alle_tijden'"},
+    {"name": "naam", "line": 331, "scope": "class", "value_preview": "'Alle tijden'"},
+    {
+     "name": "omschrijving",
+     "line": 332,
+     "scope": "class",
+     "value_preview": "'ott, ovt, vtt, vvt, ottt, hebben of zijn, de gebiedende wi…"
+    },
+    {"name": "denkfouten", "line": 333, "scope": "class", "value_preview": "DENKFOUTEN"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "kies_onderwerp",
+     "qualname": "AlleTijden.kies_onderwerp",
+     "kind": "method",
+     "lines": [335, 337],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Picks a 'kind/tense' group weighted by the results.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".choices"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "maak_met",
+     "qualname": "AlleTijden.maak_met",
+     "kind": "method",
+     "lines": [339, 350],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes the question (a stored tense for a repeat).",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [349]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [348, 350]},
+      {"target": "leeravontuur/kern/taal/alle_tijden.py::maak", "lines": [344]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", "list"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "onderwerp_van_sleutel",
+     "qualname": "AlleTijden.onderwerp_van_sleutel",
+     "kind": "method",
+     "lines": [352, 354],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The group in a stored key.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "lees_vraag",
+     "qualname": "AlleTijden.lees_vraag",
+     "kind": "method",
+     "lines": [356, 359],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Reads the typed or chosen answer.",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [358]},
+      {"target": "leeravontuur/kern/taal/alle_tijden.py::normaal", "lines": [359]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "nakijken",
+     "qualname": "AlleTijden.nakijken",
+     "kind": "method",
+     "lines": [361, 366],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Checks a choice or the typed verbs.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/alle_tijden.py::nakijken_zet", "lines": [363]},
+      {"target": "leeravontuur/kern/taal/alle_tijden.py::normaal", "lines": [365]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "diagnose",
+     "qualname": "AlleTijden.diagnose",
+     "kind": "method",
+     "lines": [368, 369],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The misconception.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/alle_tijden.py::diagnose", "lines": [369]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg",
+     "qualname": "AlleTijden.uitleg",
+     "kind": "method",
+     "lines": [371, 372],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The explanation.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/alle_tijden.py::uitleg", "lines": [372]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tip",
+     "qualname": "AlleTijden.tip",
+     "kind": "method",
+     "lines": [374, 375],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The first tip.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/alle_tijden.py::tips", "lines": [375]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tips",
+     "qualname": "AlleTijden.tips",
+     "kind": "method",
+     "lines": [377, 378],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The tips.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/alle_tijden.py::tips", "lines": [378]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "spiekbrief",
+     "qualname": "AlleTijden.spiekbrief",
+     "kind": "method",
+     "lines": [380, 381],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kop_op_spiekbrief",
+     "qualname": "AlleTijden.kop_op_spiekbrief",
+     "kind": "method",
+     "lines": [383, 385],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet part for this kind of question.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "werkwoorden",
+   "qualname": "werkwoorden",
+   "kind": "function",
+   "lines": [48, 59],
+   "params": [
+    {"name": "p", "kind": "positional", "default": null, "annotation": null},
+    {"name": "soort", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De werkwoorden van dit leerjaar die bij deze soort vraag passen.",
+   "explanation": "The verbs of this grade that fit this kind of question.",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [51]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::maak", "lines": [119]}
+   ]
+  },
+  {
+   "name": "hulp_vorm",
+   "qualname": "hulp_vorm",
+   "kind": "function",
+   "lines": [62, 64],
+   "params": [
+    {"name": "w", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tijd", "kind": "positional", "default": null, "annotation": null},
+    {"name": "persoon", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "heeft, is, had, was … (het hulpwerkwoord van w in de tt of de vt).",
+   "explanation": "The auxiliary of a verb in the present or past (heeft, is, had, was).",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::vorm_van", "lines": [64]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [64]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::delen", "lines": [75]},
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::diagnose", "lines": [202]},
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::maak", "lines": [145]}
+   ]
+  },
+  {
+   "name": "delen",
+   "qualname": "delen",
+   "kind": "function",
+   "lines": [67, 75],
+   "params": [
+    {"name": "w", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tijd", "kind": "positional", "default": null, "annotation": null},
+    {"name": "persoon", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De werkwoorden van de zin in deze tijd, in de volgorde van een gewone zin: (\"fietst\",), (\"heeft\", \"gefietst\").",
+   "explanation": "The verbs of the sentence in this tense, in normal sentence order (('fietst',), ('heeft', 'gefietst')).",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::hulp_vorm", "lines": [75]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::vorm_van", "lines": [70, 72]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::diagnose", "lines": [207]},
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::maak", "lines": [151]},
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::nakijken_zet", "lines": [171]},
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::uitleg", "lines": [264]},
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::zin_in", "lines": [89]}
+   ]
+  },
+  {
+   "name": "keuzes",
+   "qualname": "keuzes",
+   "kind": "function",
+   "lines": [78, 84],
+   "params": [
+    {"name": "tijd", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tijden", "kind": "positional", "default": null, "annotation": null},
+    {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De keuzes bij \"welke tijd?\": de tijden van dit leerjaar in vaste volgorde, hoogstens 4 (er valt een foute weg).",
+   "explanation": "The choices for 'which tense?': this grade's tenses in a fixed order, at most 4 (a wrong one drops out).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".sample", "len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::maak", "lines": [136]}
+   ]
+  },
+  {
+   "name": "zin_in",
+   "qualname": "zin_in",
+   "kind": "function",
+   "lines": [87, 93],
+   "params": [
+    {"name": "w", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tijd", "kind": "positional", "default": null, "annotation": null},
+    {"name": "o", "kind": "positional", "default": null, "annotation": null},
+    {"name": "persoon", "kind": "positional", "default": null, "annotation": null},
+    {"name": "rest", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De volledige zin: \"Noor heeft in het park gefietst.\"",
+   "explanation": "The full sentence in a tense ('Noor heeft in het park gefietst.').",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::delen", "lines": [89]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::maak", "lines": [134, 149]},
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::uitleg", "lines": [262]}
+   ]
+  },
+  {
+   "name": "_onderwerp",
+   "qualname": "_onderwerp",
+   "kind": "function",
+   "lines": [96, 100],
+   "params": [
+    {"name": "w", "kind": "positional", "default": null, "annotation": null},
+    {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+    {"name": "personen", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(onderwerp, persoon) uit de mensen van Werkwoordspelling (of de eigen onderwerpen van het werkwoord).",
+   "explanation": "(subject, person) from Werkwoordspelling's people or the verb's own subjects.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".choice", "sorted", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::maak", "lines": [130]}
+   ]
+  },
+  {
+   "name": "_rest",
+   "qualname": "_rest",
+   "kind": "function",
+   "lines": [103, 104],
+   "params": [
+    {"name": "w", "kind": "positional", "default": null, "annotation": null},
+    {"name": "o", "kind": "positional", "default": null, "annotation": null},
+    {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The rest of the sentence for a verb and subject.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".choice"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::maak", "lines": [131]}
+   ]
+  },
+  {
+   "name": "normaal",
+   "qualname": "normaal",
+   "kind": "function",
+   "lines": [107, 109],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Hoofdletters, spaties en een punt of uitroepteken op het einde tellen niet.",
+   "explanation": "Normalises typed text: capitals, spaces and a closing . or ! don't count.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::AlleTijden.lees_vraag", "lines": [359]},
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::AlleTijden.nakijken", "lines": [365]},
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::diagnose", "lines": [185, 206]},
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::nakijken_zet", "lines": [177]}
+   ]
+  },
+  {
+   "name": "maak",
+   "qualname": "maak",
+   "kind": "function",
+   "lines": [114, 152],
+   "params": [
+    {"name": "soort", "kind": "positional", "default": null, "annotation": null},
+    {"name": "p", "kind": "positional", "default": null, "annotation": null},
+    {"name": "rng", "kind": "positional", "default": "random", "annotation": null},
+    {"name": "tijd", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(tekst, antwoord, data, invoer, opties) voor deze soort vraag. tijd: de tijd die gevraagd wordt (herhaling).",
+   "explanation": "(text, answer, data, input, options) for a kind of question; tijd is the asked tense (a repeat).",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::_onderwerp", "lines": [130]},
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::_rest", "lines": [131]},
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::delen", "lines": [151]},
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::hulp_vorm", "lines": [145]},
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::keuzes", "lines": [136]},
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::werkwoorden", "lines": [119]},
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::zin_in", "lines": [134, 149]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::vorm_van", "lines": [144]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [144]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".choice", "RuntimeError", "len", "range", "sorted"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::AlleTijden.maak_met", "lines": [344]}
+   ]
+  },
+  {
+   "name": "_hulp_tijd",
+   "qualname": "_hulp_tijd",
+   "kind": "function",
+   "lines": [157, 165],
+   "params": [
+    {"name": "vorm", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De tijd van een hulpwerkwoord: \"vtt\" (heeft, is …), \"vvt\" (had, was …) of None.",
+   "explanation": "The tense of an auxiliary: 'vtt' (heeft, is …), 'vvt' (had, was …) or None.",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [160]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::diagnose", "lines": [215, 226, 228]}
+   ]
+  },
+  {
+   "name": "nakijken_zet",
+   "qualname": "nakijken_zet",
+   "kind": "function",
+   "lines": [168, 178],
+   "params": [
+    {"name": "data", "kind": "positional", "default": null, "annotation": null},
+    {"name": "getypt", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De werkwoorden juist? De volgorde mag ook omgekeerd (gefietst heeft).",
+   "explanation": "Whether the typed verbs are right; the reverse order also counts (gefietst heeft).",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::delen", "lines": [171]},
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::normaal", "lines": [177]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::vorm_van", "lines": [176]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [170, 176]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::AlleTijden.nakijken", "lines": [363]},
+    {
+     "caller": "tests/test_t11_taal.py::TestToekomendeTijd.test_hebben_en_zijn_mogen_allebei",
+     "lines": [213, 214, 215, 216]
+    },
+    {"caller": "tests/test_t11_taal.py::TestToekomendeTijd.test_zet", "lines": [186, 187, 188, 189, 190, 191]},
+    {"caller": "tests/test_t1_alle_tijden.py::TestVragen.test_zet_nakijken", "lines": [87, 88, 89, 90]}
+   ]
+  },
+  {
+   "name": "diagnose",
+   "qualname": "diagnose",
+   "kind": "function",
+   "lines": [181, 244],
+   "params": [
+    {"name": "data", "kind": "positional", "default": null, "annotation": null},
+    {"name": "getypt", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(code, uitleg) bij een fout antwoord, of None.",
+   "explanation": "(code, explanation) for a wrong answer, or None.",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::_hulp_tijd", "lines": [215, 226, 228]},
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::_hulp_uitleg", "lines": [203, 227]},
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::delen", "lines": [207]},
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::hulp_vorm", "lines": [202]},
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::normaal", "lines": [185, 206]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::WwZin", "lines": [232]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::diagnose_vorm", "lines": [233]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::vorm_van", "lines": [216, 241]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [183, 223, 224]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len", "next", "tuple", "zip"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::AlleTijden.diagnose", "lines": [369]},
+    {"caller": "tests/test_t11_taal.py::TestToekomendeTijd.test_zet", "lines": [192, 193, 194, 196, 197, 198]},
+    {"caller": "tests/test_t1_alle_tijden.py::TestVragen.test_gebiedende_wijs", "lines": [82, 83]},
+    {
+     "caller": "tests/test_t1_alle_tijden.py::TestVragen.test_zet_denkfouten",
+     "lines": [93, 94, 95, 96, 98, 99, 100]
+    }
+   ]
+  },
+  {
+   "name": "_hulp_uitleg",
+   "qualname": "_hulp_uitleg",
+   "kind": "function",
+   "lines": [247, 253],
+   "params": [
+    {"name": "w", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Why this verb takes hebben or zijn.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::diagnose", "lines": [203, 227]},
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::uitleg", "lines": [273]}
+   ]
+  },
+  {
+   "name": "uitleg",
+   "qualname": "uitleg",
+   "kind": "function",
+   "lines": [256, 274],
+   "params": [
+    {"name": "data", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Na het nakijken: het juiste antwoord, met de reden.",
+   "explanation": "After checking: the right answer and the reason.",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::_hulp_uitleg", "lines": [273]},
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::delen", "lines": [264]},
+    {"target": "leeravontuur/kern/taal/alle_tijden.py::zin_in", "lines": [262]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [258]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::AlleTijden.uitleg", "lines": [372]},
+    {"caller": "tests/test_t11_taal.py::TestToekomendeTijd.test_zet", "lines": [199]},
+    {"caller": "tests/test_t1_alle_tijden.py::TestVragen.test_uitleg_en_spiekbrief", "lines": [103, 104]}
+   ]
+  },
+  {
+   "name": "tips",
+   "qualname": "tips",
+   "kind": "function",
+   "lines": [277, 294],
+   "params": [
+    {"name": "data", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The tips for the kind of question.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::AlleTijden.tip", "lines": [375]},
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::AlleTijden.tips", "lines": [378]}
+   ]
+  }
+ ]
+}

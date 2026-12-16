@@ -3,8 +3,8 @@
  "path": "tests/test_invoer_objecten.py",
  "kind": "test",
  "layer": "tests",
- "lines": 41,
- "source_sha256": "ccd38bebec3e5630e09981cd899ea480523906b688d1e9f5ac80f7b05de32203",
+ "lines": 42,
+ "source_sha256": "1981b62feb802e8f5f4eb17639c0f7e341384990412c1a8f07c82497cd353ca2",
  "purpose": "Guards the rule that an input object declares how the Oefenaar treats it (no per-kind lists in the Oefenaar).",
  "details": "Checks the derived GEEN_TWEEDE_KANS set, vraagtekst, and the shared StappenHulp help logic. Written with the cleanup (werk/opruimen.md) so that adding a new input object cannot silently change behaviour.",
  "module_docstring": "Een invoer-object zegt zelf hoe de Oefenaar het behandelt (geen lijsten per soort in de Oefenaar).",
@@ -45,7 +45,7 @@
   {
    "name": "TestInvoerObjecten",
    "qualname": "TestInvoerObjecten",
-   "lines": [10, 37],
+   "lines": [10, 38],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -57,7 +57,7 @@
      "name": "test_geen_tweede_kans_zoals_voor_de_opkuis",
      "qualname": "TestInvoerObjecten.test_geen_tweede_kans_zoals_voor_de_opkuis",
      "kind": "method",
-     "lines": [11, 13],
+     "lines": [11, 14],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -75,7 +75,7 @@
      "name": "test_vraagtekst",
      "qualname": "TestInvoerObjecten.test_vraagtekst",
      "kind": "method",
-     "lines": [15, 21],
+     "lines": [16, 22],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -84,10 +84,10 @@
      "docstring": "",
      "explanation": "vraagtekst adds ' ?' to a normal question, keeps a question that ends in '?', and leaves a sentence-type question (vraag_is_zin) untouched.",
      "calls": [
-      {"target": "leeravontuur/terminal/werkwijze.py::vraagtekst", "lines": [18, 19, 20, 21]},
+      {"target": "leeravontuur/terminal/werkwijze.py::vraagtekst", "lines": [19, 20, 21, 22]},
       {
        "target": "tests/test_invoer_objecten.py::TestInvoerObjecten.test_vraagtekst.v",
-       "lines": [18, 19, 20, 21]
+       "lines": [19, 20, 21, 22]
       }
      ],
      "unresolved_calls": [],
@@ -99,7 +99,7 @@
      "name": "v",
      "qualname": "TestInvoerObjecten.test_vraagtekst.v",
      "kind": "nested",
-     "lines": [16, 17],
+     "lines": [17, 18],
      "params": [
       {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
       {"name": "invoer", "kind": "positional", "default": null, "annotation": null}
@@ -115,7 +115,7 @@
      "called_by": [
       {
        "caller": "tests/test_invoer_objecten.py::TestInvoerObjecten.test_vraagtekst",
-       "lines": [18, 19, 20, 21]
+       "lines": [19, 20, 21, 22]
       }
      ]
     },
@@ -123,7 +123,7 @@
      "name": "test_stappenhulp_tips_en_spiekbrief",
      "qualname": "TestInvoerObjecten.test_stappenhulp_tips_en_spiekbrief",
      "kind": "method",
-     "lines": [23, 37],
+     "lines": [24, 38],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -132,24 +132,24 @@
      "docstring": "",
      "explanation": "Walks a StappenHulp through its tips and the cheat-sheet step: tip counting, tips_op after the last tip, and the restart at tip 1 after the cheat sheet.",
      "calls": [
-      {"target": "leeravontuur/terminal/stappenhulp.py::StappenHulp", "lines": [24]}
+      {"target": "leeravontuur/terminal/stappenhulp.py::StappenHulp", "lines": [25]}
      ],
      "unresolved_calls": [
       {
        "expr": "h.begin_hulp",
-       "lines": [26],
+       "lines": [27],
        "candidates": ["leeravontuur/terminal/stappenhulp.py::StappenHulp.begin_hulp"],
        "candidates_count": 1
       },
       {
        "expr": "h.geef_tip",
-       "lines": [27, 29, 34, 36],
+       "lines": [28, 30, 35, 37],
        "candidates": ["leeravontuur/terminal/stappenhulp.py::StappenHulp.geef_tip"],
        "candidates_count": 1
       },
       {
        "expr": "h.spiekbrief_bekeken",
-       "lines": [31],
+       "lines": [32],
        "candidates": [
         "leeravontuur/terminal/stappenhulp.py::StappenHulp.spiekbrief_bekeken",
         "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.spiekbrief_bekeken",

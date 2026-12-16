@@ -1,0 +1,578 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_bouwstenen.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 146,
+ "source_sha256": "a78b4d8afc1575d5005420b6b7342489978a9075d5bb85b122387145c2a7ed78",
+ "purpose": "Tests the 0.46 building blocks: B1 multiple choice, B2 the ordering list, B3 comparing with ≤ and ≥ (as kinds of question in Getallenlijn).",
+ "details": "Kern tests of the three building blocks and screen tests with the nepscherm: click, keys, a letter, no second chance for multiple choice, ordering by keys and mouse with a second chance, and comparing with equals.",
+ "module_docstring": "De bouwstenen van 0.46 (werk/wiskunde/README.md): B1 de gewone meerkeuzevraag, B2 de ordenlijst, B3 vergelijken met ≤ en ≥, en waar ze nu staan: soorten vragen bij Getallen › Getallenlijn (de vader: wat bij een bestaand onderwerp past, kom…",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["leerjaren"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerjaren.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["Ordenlijst", "meerkeuze", "orden_tekst"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["Vraag", "teken_klopt"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["HINTS", "soort_hint"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["getallen"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/getallen.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "Basis"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["naar"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "Basis"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_schermen",
+   "names": ["naar"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": [],
+   "internal": false
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [
+  {"name": "D", "line": 24, "value_type": "Name", "value_preview": "Decimal", "explanation": "Decimal."},
+  {
+   "name": "O",
+   "line": 25,
+   "value_type": "Attribute",
+   "value_preview": "G.GETALLENLIJN",
+   "explanation": "The topic under test."
+  },
+  {
+   "name": "LINKS",
+   "line": 26,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_LEFT, curses.KEY_RIGHT, curses.KEY_DOWN)",
+   "explanation": ""
+  },
+  {
+   "name": "RECHTS",
+   "line": 26,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_LEFT, curses.KEY_RIGHT, curses.KEY_DOWN)",
+   "explanation": ""
+  },
+  {
+   "name": "NEER",
+   "line": 26,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_LEFT, curses.KEY_RIGHT, curses.KEY_DOWN)",
+   "explanation": ""
+  },
+  {
+   "name": "STOP",
+   "line": 27,
+   "value_type": "BinOp",
+   "value_preview": "[ESC] * 7",
+   "explanation": "Keys that stop a series."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestKern",
+   "qualname": "TestKern",
+   "lines": [48, 98],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Kern tests.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_meerkeuze",
+     "qualname": "TestKern.test_meerkeuze",
+     "kind": "method",
+     "lines": [49, 53],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The multiple-choice model and checking.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [50, 52]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vergelijken_met_gelijk",
+     "qualname": "TestKern.test_vergelijken_met_gelijk",
+     "kind": "method",
+     "lines": [55, 64],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Comparing with = as well as < and >.",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::teken_klopt", "lines": [64]},
+      {"target": "leeravontuur/kern/werkwijze.py::soort_hint", "lines": [62, 63]},
+      {"target": "tests/test_bouwstenen.py::vergelijk_vraag", "lines": [56, 60]}
+     ],
+     "unresolved_calls": [
+      {"expr": "O.lees_vraag", "lines": [57, 61], "candidates": [], "candidates_count": 25},
+      {"expr": "O.nakijken", "lines": [58, 59], "candidates": [], "candidates_count": 22}
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertIn", ".assertIsNone", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_alle_leerjaren",
+     "qualname": "TestKern.test_alle_leerjaren",
+     "kind": "method",
+     "lines": [66, 85],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every grade makes the new kinds without errors.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "O.diagnose", "lines": [78], "candidates": [], "candidates_count": 62},
+      {"expr": "O.lees_vraag", "lines": [76], "candidates": [], "candidates_count": 25},
+      {
+       "expr": "O.maak",
+       "lines": [70],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "O.nakijken", "lines": [77], "candidates": [], "candidates_count": 22},
+      {"expr": "O.onderwerp_van_sleutel", "lines": [74], "candidates": [], "candidates_count": 44},
+      {
+       "expr": "O.parameters",
+       "lines": [84, 85],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {"expr": "O.tip", "lines": [75], "candidates": [], "candidates_count": 56},
+      {"expr": "O.uitleg", "lines": [75], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIn",
+      ".assertIsNone",
+      ".assertIsNotNone",
+      ".assertLessEqual",
+      ".assertNotIn",
+      ".assertTrue",
+      "len",
+      "random.Random",
+      "range",
+      "set"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_meerkeuze_lezen",
+     "qualname": "TestKern.test_meerkeuze_lezen",
+     "kind": "method",
+     "lines": [87, 90],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Reading a chosen option.",
+     "calls": [
+      {"target": "tests/test_bouwstenen.py::keuze_vraag", "lines": [88]}
+     ],
+     "unresolved_calls": [
+      {"expr": "O.lees_vraag", "lines": [89], "candidates": [], "candidates_count": 25}
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_denkfouten",
+     "qualname": "TestKern.test_denkfouten",
+     "kind": "method",
+     "lines": [92, 98],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The misconceptions of wrong choices.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [97, 98]},
+      {"target": "tests/test_bouwstenen.py::keuze_vraag", "lines": [95]},
+      {"target": "tests/test_bouwstenen.py::orden_vraag", "lines": [96]},
+      {"target": "tests/test_bouwstenen.py::vergelijk_vraag", "lines": [93, 94]}
+     ],
+     "unresolved_calls": [
+      {"expr": "O.diagnose", "lines": [93, 94, 95, 97, 98], "candidates": [], "candidates_count": 62}
+     ],
+     "external_calls": [".assertEqual", ".assertIsNone"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestSchermen",
+   "qualname": "TestSchermen",
+   "lines": [101, 142],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Screen tests.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel_vraag",
+     "qualname": "TestSchermen.speel_vraag",
+     "kind": "method",
+     "lines": [102, 106],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays one fixed question on the nepscherm.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.antwoorden",
+       "lines": [106],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "self.speel",
+       "lines": [105],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".opslag", "test_schermen.naar", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_bouwstenen.py::TestSchermen.test_meerkeuze_klik", "lines": [109]},
+      {"caller": "tests/test_bouwstenen.py::TestSchermen.test_meerkeuze_letter", "lines": [122]},
+      {
+       "caller": "tests/test_bouwstenen.py::TestSchermen.test_meerkeuze_toetsen_en_geen_tweede_kans",
+       "lines": [115]
+      },
+      {
+       "caller": "tests/test_bouwstenen.py::TestSchermen.test_ordenen_met_de_muis_en_tweede_kans",
+       "lines": [134]
+      },
+      {"caller": "tests/test_bouwstenen.py::TestSchermen.test_ordenen_met_toetsen", "lines": [128]},
+      {
+       "caller": "tests/test_bouwstenen.py::TestSchermen.test_vergelijken_met_gelijk_in_het_scherm",
+       "lines": [140]
+      }
+     ]
+    },
+    {
+     "name": "test_meerkeuze_klik",
+     "qualname": "TestSchermen.test_meerkeuze_klik",
+     "kind": "method",
+     "lines": [108, 112],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Choosing by mouse click.",
+     "calls": [
+      {"target": "tests/test_bouwstenen.py::TestSchermen.speel_vraag", "lines": [109]},
+      {"target": "tests/test_bouwstenen.py::keuze_vraag", "lines": [109]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_meerkeuze_toetsen_en_geen_tweede_kans",
+     "qualname": "TestSchermen.test_meerkeuze_toetsen_en_geen_tweede_kans",
+     "kind": "method",
+     "lines": [114, 119],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Choosing by keys; multiple choice gets no second chance.",
+     "calls": [
+      {"target": "tests/test_bouwstenen.py::TestSchermen.speel_vraag", "lines": [115]},
+      {"target": "tests/test_bouwstenen.py::keuze_vraag", "lines": [115]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_meerkeuze_letter",
+     "qualname": "TestSchermen.test_meerkeuze_letter",
+     "kind": "method",
+     "lines": [121, 123],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Choosing by letter.",
+     "calls": [
+      {"target": "tests/test_bouwstenen.py::TestSchermen.speel_vraag", "lines": [122]},
+      {"target": "tests/test_bouwstenen.py::keuze_vraag", "lines": [122]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_ordenen_met_toetsen",
+     "qualname": "TestSchermen.test_ordenen_met_toetsen",
+     "kind": "method",
+     "lines": [125, 130],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Ordering with keys.",
+     "calls": [
+      {"target": "tests/test_bouwstenen.py::TestSchermen.speel_vraag", "lines": [128]},
+      {"target": "tests/test_bouwstenen.py::orden_vraag", "lines": [128]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_ordenen_met_de_muis_en_tweede_kans",
+     "qualname": "TestSchermen.test_ordenen_met_de_muis_en_tweede_kans",
+     "kind": "method",
+     "lines": [132, 137],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Ordering with the mouse, with a second chance.",
+     "calls": [
+      {"target": "tests/test_bouwstenen.py::TestSchermen.speel_vraag", "lines": [134]},
+      {"target": "tests/test_bouwstenen.py::orden_vraag", "lines": [134]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vergelijken_met_gelijk_in_het_scherm",
+     "qualname": "TestSchermen.test_vergelijken_met_gelijk_in_het_scherm",
+     "kind": "method",
+     "lines": [139, 142],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Comparing with = on the screen.",
+     "calls": [
+      {"target": "tests/test_bouwstenen.py::TestSchermen.speel_vraag", "lines": [140]},
+      {"target": "tests/test_bouwstenen.py::vergelijk_vraag", "lines": [140]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "keuze_vraag",
+   "qualname": "keuze_vraag",
+   "kind": "function",
+   "lines": [30, 33],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A fixed multiple-choice question.",
+   "calls": [
+    {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [33]},
+    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [31]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_bouwstenen.py::TestKern.test_denkfouten", "lines": [95]},
+    {"caller": "tests/test_bouwstenen.py::TestKern.test_meerkeuze_lezen", "lines": [88]},
+    {"caller": "tests/test_bouwstenen.py::TestSchermen.test_meerkeuze_klik", "lines": [109]},
+    {"caller": "tests/test_bouwstenen.py::TestSchermen.test_meerkeuze_letter", "lines": [122]},
+    {
+     "caller": "tests/test_bouwstenen.py::TestSchermen.test_meerkeuze_toetsen_en_geen_tweede_kans",
+     "lines": [115]
+    }
+   ]
+  },
+  {
+   "name": "orden_vraag",
+   "qualname": "orden_vraag",
+   "kind": "function",
+   "lines": [36, 40],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A fixed ordering question.",
+   "calls": [
+    {"target": "leeravontuur/kern/modellen.py::Ordenlijst", "lines": [39]},
+    {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [39]},
+    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [38]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_bouwstenen.py::TestKern.test_denkfouten", "lines": [96]},
+    {
+     "caller": "tests/test_bouwstenen.py::TestSchermen.test_ordenen_met_de_muis_en_tweede_kans",
+     "lines": [134]
+    },
+    {"caller": "tests/test_bouwstenen.py::TestSchermen.test_ordenen_met_toetsen", "lines": [128]}
+   ]
+  },
+  {
+   "name": "vergelijk_vraag",
+   "qualname": "vergelijk_vraag",
+   "kind": "function",
+   "lines": [43, 45],
+   "params": [
+    {"name": "a", "kind": "positional", "default": null, "annotation": null},
+    {"name": "b", "kind": "positional", "default": null, "annotation": null},
+    {"name": "met_gelijk", "kind": "positional", "default": "True", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A fixed comparison question.",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [44]},
+    {"target": "leeravontuur/kern/wiskunde/getallen.py::_teken", "lines": [44]}
+   ],
+   "unresolved_calls": [
+    {"expr": "D", "lines": [44], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_bouwstenen.py::TestKern.test_denkfouten", "lines": [93, 94]},
+    {"caller": "tests/test_bouwstenen.py::TestKern.test_vergelijken_met_gelijk", "lines": [56, 60]},
+    {
+     "caller": "tests/test_bouwstenen.py::TestSchermen.test_vergelijken_met_gelijk_in_het_scherm",
+     "lines": [140]
+    }
+   ]
+  }
+ ]
+}

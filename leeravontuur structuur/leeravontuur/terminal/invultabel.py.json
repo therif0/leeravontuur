@@ -1,0 +1,670 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/invultabel.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 240,
+ "source_sha256": "de6b2ef1beb01fa967cb3c5a56f408b244252e9f2c1de13f195a6fb182b15b38",
+ "purpose": "Building block B4: the fill-in table (a ratio table, a building plan) and the French conjugation table, as input objects.",
+ "details": "The child fills in the empty cells; the table and the answer come from the kern (kern/modellen.py: Invultabel, invul_tekst, lees_invul). Enter checks only when every cell is filled. After checking each empty cell turns green or red with ✔/✘ (beside the cell when a column has more empty cells). FransTabelInvoer is one column of six verb forms typed with letters, quick codes and the accent bar; each cell is judged by the kern topic (cel_juist).",
+ "module_docstring": "Bouwsteen B4 (werk/wiskunde/README.md, 0.49): de invultabel, bv. een verhoudingstabel. Een invoer-object in het vak Vraag (vraag_object.py), zoals de meerkeuzevraag: rijen met een kop (meestal 2; een grondplan meer, 0.52), het kind vult de…",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["accenten"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/accenten.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["invul_tekst", "invul_waarden", "lees_invul"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["spelling"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["GEEN_GETAL", "HINTS"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.accentbalk",
+   "names": ["accentbalk"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/terminal/accentbalk.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.keuzes",
+   "names": ["_Object"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/terminal/keuzes.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["BACKSPACE", "ENTER", "ENTER_TOETS", "ESC", "HULP", "TAB", "teken_van"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/terminal/werkwijze.py",
+  "tests/test_verhoudingen.py",
+  "tests/test_w7_aanvullingen.py",
+  "tests/test_w8_aanvullingen.py"
+ ],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "TOEGELATEN",
+   "line": 16,
+   "value_type": "Constant",
+   "value_preview": "'0123456789,.'",
+   "explanation": "The characters a cell accepts (digits and a comma; no minus)."
+  },
+  {
+   "name": "VUL_ALLES",
+   "line": 17,
+   "value_type": "Constant",
+   "value_preview": "'Vul eerst alle lege vakjes in.'",
+   "explanation": "Message when not every cell is filled."
+  },
+  {
+   "name": "INVOER",
+   "line": 148,
+   "value_type": "Dict",
+   "value_preview": "{'invultabel': InvultabelInvoer}",
+   "explanation": "Input name → class (invultabel, frans_tabel), collected by the input registry."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "InvultabelInvoer",
+   "qualname": "InvultabelInvoer",
+   "lines": [20, 145],
+   "bases": ["_Object"],
+   "decorators": [],
+   "docstring": "B4: de lege vakjes van een tabel invullen. Typ een getal; ←→, Tab of een klik = een ander vakje, ↑↓ = het lege vakje in de andere rij; Enter = nakijken (pas als alles ingevuld is).",
+   "explanation": "B4: the fill-in table input ('invultabel').",
+   "attributes": [
+    {"name": "lege", "line": 26, "scope": "instance", "value_preview": null},
+    {"name": "bufs", "line": 27, "scope": "instance", "value_preview": null},
+    {"name": "cursor", "line": 28, "scope": "instance", "value_preview": null},
+    {"name": "hint", "line": 29, "scope": "instance", "value_preview": null},
+    {"name": "cursor_pos", "line": 75, "scope": "instance", "value_preview": null},
+    {"name": "melding", "line": 108, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.__init__", "lines": [158]},
+    {"caller": "tests/test_w7_aanvullingen.py::TestAanzicht.test_invultabel_met_meer_rijen", "lines": [145]},
+    {
+     "caller": "tests/test_w8_aanvullingen.py::TestAanzichtVanRechts.test_vinkjes_naast_elk_vakje",
+     "lines": [292]
+    },
+    {"caller": "tests/test_w8_aanvullingen.py::TestSpin.scherm", "lines": [83]}
+   ],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "InvultabelInvoer.__init__",
+     "kind": "method",
+     "lines": [24, 29],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The empty cells of the model, an empty buffer for each, cursor on the first.",
+     "calls": [
+      {"target": "leeravontuur/terminal/keuzes.py::_Object.__init__", "lines": [25]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.m.lege",
+       "lines": [26],
+       "candidates": ["leeravontuur/kern/modellen.py::Invultabel.lege"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.__init__", "lines": [158]},
+      {"caller": "tests/test_w7_aanvullingen.py::TestAanzicht.test_invultabel_met_meer_rijen", "lines": [145]},
+      {
+       "caller": "tests/test_w8_aanvullingen.py::TestAanzichtVanRechts.test_vinkjes_naast_elk_vakje",
+       "lines": [292]
+      },
+      {"caller": "tests/test_w8_aanvullingen.py::TestSpin.scherm", "lines": [83]}
+     ]
+    },
+    {
+     "name": "kop_b",
+     "qualname": "InvultabelInvoer.kop_b",
+     "kind": "method",
+     "lines": [32, 33],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Width of the row headings.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len", "max"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.kolommen", "lines": [42]},
+      {"caller": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.teken", "lines": [78]}
+     ]
+    },
+    {
+     "name": "cel_b",
+     "qualname": "InvultabelInvoer.cel_b",
+     "kind": "method",
+     "lines": [35, 38],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Width of a cell: the longest value or answer plus room to type.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::invul_waarden", "lines": [36]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["isinstance", "len", "max"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.kolommen", "lines": [42]},
+      {"caller": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.teken", "lines": [65]},
+      {"caller": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.toets", "lines": [123]}
+     ]
+    },
+    {
+     "name": "kolommen",
+     "qualname": "InvultabelInvoer.kolommen",
+     "kind": "method",
+     "lines": [40, 43],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De x van elke cel (de binnenkant, na de │).",
+     "explanation": "The x of each cell (inside the │).",
+     "calls": [
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.cel_b", "lines": [42]},
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.kop_b", "lines": [42]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "range"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.teken", "lines": [65]}
+     ]
+    },
+    {
+     "name": "naast",
+     "qualname": "InvultabelInvoer.naast",
+     "kind": "method",
+     "lines": [45, 47],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het ✔ of ✘ naast het vakje (in plaats van eronder) als er meer lege vakjes in één kolom staan.",
+     "explanation": "Whether ✔/✘ go beside the cells (more than one empty cell in a column).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.teken", "lines": [97]}
+     ]
+    },
+    {
+     "name": "hoogte",
+     "qualname": "InvultabelInvoer.hoogte",
+     "kind": "method",
+     "lines": [49, 50],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nagekeken", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Rows needed: two per table row plus the bottom line and the ✔/✘ row.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "knoppen",
+     "qualname": "InvultabelInvoer.knoppen",
+     "kind": "method",
+     "lines": [52, 54],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The key buttons Tab, Enter, F1, Esc.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "oordeel",
+     "qualname": "InvultabelInvoer.oordeel",
+     "kind": "method",
+     "lines": [57, 61],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Na het nakijken: per leeg vakje juist (True) of fout (False).",
+     "explanation": "After checking: per empty cell whether the child's value equals the right one.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::invul_tekst", "lines": [60]},
+      {"target": "leeravontuur/kern/modellen.py::invul_waarden", "lines": [59, 60]},
+      {"target": "leeravontuur/kern/modellen.py::lees_invul", "lines": [60]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["all", "len", "range"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.teken", "lines": [74]}
+     ]
+    },
+    {
+     "name": "teken",
+     "qualname": "InvultabelInvoer.teken",
+     "kind": "method",
+     "lines": [63, 101],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "s", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "hulp", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Draws the table with box lines, the headings, the given values and the empty cells (dots, cursor, click zones); after checking green/red with ✔/✘.",
+     "calls": [
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.cel_b", "lines": [65]},
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.kolommen", "lines": [65]},
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.kop_b", "lines": [78]},
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.naast", "lines": [97]},
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.oordeel", "lines": [74]}
+     ],
+     "unresolved_calls": [
+      {"expr": "lijn", "lines": [70, 72, 73], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "s.put",
+       "lines": [70, 72, 73, 78, 79, 83, 89, 95, 98, 100, 101],
+       "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+       "candidates_count": 2
+      },
+      {
+       "expr": "s.zones.voeg",
+       "lines": [90],
+       "candidates": [
+        "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
+        "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
+        "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["enumerate", "len", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "toets",
+     "qualname": "InvultabelInvoer.toets",
+     "kind": "method",
+     "lines": [104, 126],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Click or Tab/arrows choose a cell, ↑↓ go to the other row, Backspace deletes, digits and a comma (a dot becomes a comma) are typed, Enter checks.",
+     "calls": [
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.andere_rij", "lines": [116]},
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.cel_b", "lines": [123]},
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.klaar", "lines": [120]},
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [122]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["isinstance", "len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.toets", "lines": [212]}
+     ]
+    },
+    {
+     "name": "andere_rij",
+     "qualname": "InvultabelInvoer.andere_rij",
+     "kind": "method",
+     "lines": [128, 133],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Naar het lege vakje in de andere rij dat het dichtst bij deze kolom staat (als er een is).",
+     "explanation": "Moves to the empty cell in another row nearest to this column.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["abs", "enumerate", "min"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.toets", "lines": [116]}
+     ]
+    },
+    {
+     "name": "klaar",
+     "qualname": "InvultabelInvoer.klaar",
+     "kind": "method",
+     "lines": [135, 145],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Asks to fill every cell first, or to type a number; else returns (text, the values read).",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::invul_tekst", "lines": [140, 145]},
+      {"target": "leeravontuur/kern/modellen.py::lees_invul", "lines": [140]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["enumerate", "len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.toets", "lines": [120]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FransTabelInvoer",
+   "qualname": "FransTabelInvoer",
+   "lines": [151, 237],
+   "bases": ["InvultabelInvoer"],
+   "decorators": [],
+   "docstring": "Frans (F3, 0.68): vervoegen in een tabel. Eén kolom met de vormen van één werkwoord (je … ils, elles); typen met letters, de snelcodes (e' wordt é) en de letterbalk. Het vakje is juist volgens de kern (o.cel_juist: een accent telt niet in …",
+   "explanation": "The French conjugation table input ('frans_tabel').",
+   "attributes": [
+    {"name": "TEKENS", "line": 155, "scope": "class", "value_preview": "\"'’- \" + FA.SNEL_TEKENS"},
+    {"name": "hint", "line": 159, "scope": "instance", "value_preview": null},
+    {"name": "cursor_pos", "line": 185, "scope": "instance", "value_preview": null},
+    {"name": "cursor", "line": 215, "scope": "instance", "value_preview": null},
+    {"name": "melding", "line": 227, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "FransTabelInvoer.__init__",
+     "kind": "method",
+     "lines": [157, 159],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The base set-up with the French table hint (without the é = e' part in ASCII mode).",
+     "calls": [
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.__init__", "lines": [158]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kop_b",
+     "qualname": "FransTabelInvoer.kop_b",
+     "kind": "method",
+     "lines": [161, 162],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Width of the pronoun column.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len", "max"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.teken", "lines": [180]}
+     ]
+    },
+    {
+     "name": "cel_b",
+     "qualname": "FransTabelInvoer.cel_b",
+     "kind": "method",
+     "lines": [164, 167],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Width of the form column (room for a subject typed along: elles parlent).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len", "max", "str"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.teken", "lines": [180]},
+      {"caller": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.toets", "lines": [225]}
+     ]
+    },
+    {
+     "name": "naast",
+     "qualname": "FransTabelInvoer.naast",
+     "kind": "method",
+     "lines": [169, 170],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Always beside the cell.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "hoogte",
+     "qualname": "FransTabelInvoer.hoogte",
+     "kind": "method",
+     "lines": [172, 173],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nagekeken", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Rows needed: the table plus the accent bar while answering (not in ASCII mode).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "oordeel",
+     "qualname": "FransTabelInvoer.oordeel",
+     "kind": "method",
+     "lines": [175, 176],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Per cell the judgement of the kern topic (cel_juist).",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.cel_juist",
+       "lines": [176],
+       "candidates": ["leeravontuur/kern/frans/werkwoorden.py::Tabel.cel_juist"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["bool", "enumerate"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.teken", "lines": [184]}
+     ]
+    },
+    {
+     "name": "teken",
+     "qualname": "FransTabelInvoer.teken",
+     "kind": "method",
+     "lines": [178, 208],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "s", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "hulp", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Draws the two-column table (pronoun, form) with the cursor and click zones, after checking ✔/✘ per cell; the accent bar under it.",
+     "calls": [
+      {"target": "leeravontuur/terminal/accentbalk.py::accentbalk", "lines": [208]},
+      {"target": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.cel_b", "lines": [180]},
+      {"target": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.kop_b", "lines": [180]},
+      {"target": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.oordeel", "lines": [184]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "s.put",
+       "lines": [182, 183, 188, 189, 190, 192, 198, 204, 205, 206],
+       "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+       "candidates_count": 2
+      },
+      {
+       "expr": "s.zones.voeg",
+       "lines": [199],
+       "candidates": [
+        "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
+        "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
+        "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["enumerate", "len", "max"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "toets",
+     "qualname": "FransTabelInvoer.toets",
+     "kind": "method",
+     "lines": [210, 228],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Tab/↓ and ↑ move between cells, letters and apostrophes are typed (quick codes applied), clicks on the accent bar type the letter, Enter checks.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/accenten.py::snelcode", "lines": [226]},
+      {"target": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.cel_b", "lines": [225]},
+      {"target": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.klaar", "lines": [221]},
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.toets", "lines": [212]},
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [223]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["isinstance", "len", "super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "klaar",
+     "qualname": "FransTabelInvoer.klaar",
+     "kind": "method",
+     "lines": [230, 237],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Asks to fill every cell first; else returns the forms joined with '; ' and the topic's reading of them.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "self.o.lees_vraag", "lines": [237], "candidates": [], "candidates_count": 25}
+     ],
+     "external_calls": ["enumerate"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.toets", "lines": [221]}
+     ]
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

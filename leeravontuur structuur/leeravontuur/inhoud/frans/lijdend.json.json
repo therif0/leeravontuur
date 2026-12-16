@@ -1,0 +1,42 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/frans/lijdend.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 581,
+ "source_sha256": "44f5197c2ef18f720b545769a15647a260f566a8f9e1ccf497ae8a3e2d9ca975",
+ "purpose": "Cards for the direct object pronouns le, la, les and their place before the verb.",
+ "details": "Read by kern/frans/kaartjes.py (the shared card topic) through the topic class in kern/frans/voornaamwoorden.py; checked by tests/test_f5_frans.py.",
+ "keys": ["lijst", "kaartjes"],
+ "shape": {
+  "lijst": "string",
+  "kaartjes": {"$list": 48, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/frans/voornaamwoorden.py"],
+ "field_notes": [
+  {
+   "key": "lijst",
+   "explanation": "Name of the list as shown in the handbook and the parent's 'Eigen inhoud' view."
+  },
+  {"key": "kaartjes", "explanation": "The cards; each card is one question."},
+  {
+   "key": "kaartjes[].id",
+   "explanation": "Stable id of the card; it is part of the stored question key, so it is never renamed."
+  },
+  {
+   "key": "kaartjes[].soort",
+   "explanation": "Kind of card; the learning line's `soorten` chooses which kinds may be asked. Here: vorm (which pronoun), plaats (where it goes)."
+  },
+  {
+   "key": "kaartjes[].leerjaar",
+   "explanation": "First school year the card may be asked; the cards of the highest allowed year come twice as often."
+  },
+  {"key": "kaartjes[].juist", "explanation": "The right answer."},
+  {
+   "key": "kaartjes[].fout",
+   "explanation": "Wrong options for the multiple choice, each with the code of the misconception it shows ('' = no specific misconception)."
+  },
+  {"key": "kaartjes[].zin", "explanation": "The question and the answer with a gap."},
+  {"key": "kaartjes[].lv", "explanation": "For plaats cards: the pronoun to place."}
+ ]
+}

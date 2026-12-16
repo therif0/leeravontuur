@@ -3,8 +3,8 @@
  "path": "leeravontuur.py",
  "kind": "python",
  "layer": "root",
- "lines": 27,
- "source_sha256": "e581dc0dc39b5ad24a2a11fe45323aaa42db0c651e1b4a571a837b6e3841cbbd",
+ "lines": 32,
+ "source_sha256": "fea4b608915fe48be7174f53924c4130ff799cc1350dfd32fa7a5b776f877ed5",
  "purpose": "The start file: checks the Python version and curses, then calls leeravontuur/__main__.main().",
  "details": "Runs at import/exec time (no functions): exits with a friendly Dutch message if Python is older than 3.10 or curses is missing (with the pip command for Windows or others), otherwise imports main from leeravontuur.__main__ and exits with its return code. The double-click files (leeravontuur-win.bat, -mac.command, -linux.sh) start this file; oefeningen.py (the old name) runs it.",
  "module_docstring": "Leeravontuur starten: python3 leeravontuur.py (hulp: python3 leeravontuur.py --help)",
@@ -14,21 +14,29 @@
    "module": "leeravontuur.__main__",
    "names": ["main"],
    "alias": null,
-   "line": 25,
+   "line": 30,
    "resolves_to": ["leeravontuur/__main__.py"],
    "internal": true
   },
-  {"module": "curses", "names": [], "alias": null, "line": 16, "resolves_to": [], "internal": false}
+  {
+   "module": "leeravontuur.venster.klokvenster",
+   "names": ["main"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/venster/klokvenster.py"],
+   "internal": true
+  },
+  {"module": "curses", "names": [], "alias": null, "line": 21, "resolves_to": [], "internal": false}
  ],
  "imported_by": [],
  "module_calls": [
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/__main__.py::main", "lines": [27]}
+    {"target": "leeravontuur/venster/klokvenster.py::main", "lines": [18, 32]}
    ],
    "unresolved_calls": [],
-   "external_calls": ["print", "sys.exit", "sys.version.split"],
+   "external_calls": ["getattr", "print", "sys.exit", "sys.version.split"],
    "dynamic": []
   }
  ],

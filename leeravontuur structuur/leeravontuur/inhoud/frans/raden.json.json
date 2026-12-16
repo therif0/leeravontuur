@@ -1,0 +1,42 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/frans/raden.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 473,
+ "source_sha256": "d2bed3e7391bae1a0c16efb1d6be659a95543086ddb08b8f39786b83636bde13",
+ "purpose": "Cards for guessing a word: transparent words, a word from the context, and false friends.",
+ "details": "Read by kern/frans/kaartjes.py (the shared card topic) through the topic class in kern/frans/lezen.py; checked by tests/test_f7_frans.py.",
+ "keys": ["lijst", "kaartjes"],
+ "shape": {
+  "lijst": "string",
+  "kaartjes": {"$list": 36, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/frans/lezen.py"],
+ "field_notes": [
+  {
+   "key": "lijst",
+   "explanation": "Name of the list as shown in the handbook and the parent's 'Eigen inhoud' view."
+  },
+  {"key": "kaartjes", "explanation": "The cards; each card is one question."},
+  {
+   "key": "kaartjes[].id",
+   "explanation": "Stable id of the card; it is part of the stored question key, so it is never renamed."
+  },
+  {
+   "key": "kaartjes[].soort",
+   "explanation": "Kind of card; the learning line's `soorten` chooses which kinds may be asked. Here: doorzichtig, context, valse_vriend."
+  },
+  {
+   "key": "kaartjes[].leerjaar",
+   "explanation": "First school year the card may be asked; the cards of the highest allowed year come twice as often."
+  },
+  {"key": "kaartjes[].juist", "explanation": "The right answer."},
+  {
+   "key": "kaartjes[].fout",
+   "explanation": "Wrong options for the multiple choice, each with the code of the misconception it shows ('' = no specific misconception)."
+  },
+  {"key": "kaartjes[].zin", "explanation": "The French sentence with the word."},
+  {"key": "kaartjes[].woord", "explanation": "The French word to guess."}
+ ]
+}

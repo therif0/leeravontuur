@@ -1,0 +1,664 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/spellingstappen.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 368,
+ "source_sha256": "a415a95c80f84cb1032f84cc38d3fe822db5c43cbfbcf0e64b129dab80a3898b",
+ "purpose": "Spelling in steps: the fault-finder, splitting syllables, making the word longer and marking capitals, as an input object for the box screens.",
+ "details": "Used by terminal/taalvakken.py like the verb machine (werkwoord.py). Fault-finder: point at the misspelled word in a sentence, then type it right. Open/closed syllable and d/t at the end (Makkelijk, Normaal): first how to split or the longer form, then the letters in the gap. Capitals: mark the words that get a capital (Space or a click toggles). Tab switches to typing at once and back; one second chance per step, then the explanation and the next step. Steps, checking and misconceptions come from kern/taal/spelling.py.",
+ "module_docstring": "Spelling in stappen (Taal › Spelling, T2 0.56.0): de foutenjager en het splitsen in lettergrepen. Een invoer-object voor de schermen met vakken (terminal/taalvakken.py), zoals de werkwoordmachine (terminal/werkwoord.py).",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 17, "resolves_to": [], "internal": false},
+  {"module": "textwrap", "names": [], "alias": null, "line": 18, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["spelling"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal.zinnen",
+   "names": ["LT"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": ["leeravontuur/kern/taal/zinnen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["HINTS"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["BACKSPACE", "ENTER", "ENTER_TOETS", "ESC", "HULP", "TAB", "teken_van"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.stappenhulp",
+   "names": ["StappenHulp"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": ["leeravontuur/terminal/stappenhulp.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/terminal/vraagstukvakken.py", "leeravontuur/terminal/werkwijze.py"],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["ord"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "MAX_WOORD",
+   "line": 26,
+   "value_type": "Constant",
+   "value_preview": "20",
+   "explanation": "Longest word that can be typed."
+  },
+  {
+   "name": "STAP_NAAM",
+   "line": 29,
+   "value_type": "Dict",
+   "value_preview": "{'woord': 'fout woord', 'splits': 'splitsen', 'verleng': 'verlengen',…",
+   "explanation": "Step name → its label in the Stappen box."
+  },
+  {
+   "name": "NAAM",
+   "line": 32,
+   "value_type": "Dict",
+   "value_preview": "{'woord': 'het foute woord', 'splits': 'het splitsen', 'verleng': 'he…",
+   "explanation": "Step name → its name in 'Juist, met een tweede kans bij: …'."
+  },
+  {
+   "name": "SPATIE",
+   "line": 34,
+   "value_type": "Call",
+   "value_preview": "ord(' ')",
+   "explanation": "The key code of Space."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "SpellingInvoer",
+   "qualname": "SpellingInvoer",
+   "lines": [37, 368],
+   "bases": ["StappenHulp"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The step input for spelling (fault-finder, syllables, longer form, capitals).",
+   "attributes": [
+    {"name": "stappen_breed", "line": 80, "scope": "class", "value_preview": "None"},
+    {"name": "stappen_hoog", "line": 81, "scope": "class", "value_preview": "None"},
+    {"name": "foutenjager", "line": 41, "scope": "instance", "value_preview": null},
+    {"name": "hl", "line": 42, "scope": "instance", "value_preview": null},
+    {"name": "met_zin", "line": 43, "scope": "instance", "value_preview": null},
+    {"name": "gemerkt", "line": 44, "scope": "instance", "value_preview": null},
+    {"name": "alle", "line": 45, "scope": "instance", "value_preview": null},
+    {"name": "kan_wisselen", "line": 46, "scope": "instance", "value_preview": null},
+    {"name": "direct", "line": 47, "scope": "instance", "value_preview": null},
+    {"name": "stappen", "line": 48, "scope": "instance", "value_preview": null},
+    {"name": "plekken", "line": 50, "scope": "instance", "value_preview": null},
+    {"name": "hint", "line": 58, "scope": "instance", "value_preview": null},
+    {"name": "getypt", "line": 59, "scope": "instance", "value_preview": null},
+    {"name": "keuze", "line": 52, "scope": "instance", "value_preview": null},
+    {"name": "cursor_pos", "line": 155, "scope": "instance", "value_preview": null},
+    {"name": "melding", "line": 303, "scope": "instance", "value_preview": null},
+    {"name": "buf", "line": 297, "scope": "instance", "value_preview": null},
+    {"name": "stap", "line": 313, "scope": "instance", "value_preview": null},
+    {"name": "eerste_fout", "line": 333, "scope": "instance", "value_preview": null},
+    {"name": "diagnose", "line": 335, "scope": "instance", "value_preview": null},
+    {"name": "melding_rol", "line": 338, "scope": "instance", "value_preview": null},
+    {"name": "extra", "line": 359, "scope": "instance", "value_preview": null},
+    {"name": "uitleg_na", "line": 367, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "SpellingInvoer.__init__",
+     "kind": "method",
+     "lines": [39, 59],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Sets up the steps of the question (kern), the clickable word places in the sentence, the step state and the help state.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [45]},
+      {"target": "leeravontuur/terminal/stappenhulp.py::StappenHulp.begin_hulp", "lines": [54]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["enumerate", "len", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "nu",
+     "qualname": "SpellingInvoer.nu",
+     "kind": "property",
+     "lines": [62, 63],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "Property: the current step.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len", "min"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "knoppen",
+     "qualname": "SpellingInvoer.knoppen",
+     "kind": "method",
+     "lines": [66, 78],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The key buttons for the kind of step (↑↓ choose, ←→ word, Space toggle, Enter) plus F1, Tab when switching is possible, Esc.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "toon_stappen",
+     "qualname": "SpellingInvoer.toon_stappen",
+     "kind": "property",
+     "lines": [84, 85],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "Property: whether the Stappen box is shown (more than one step).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tab_tekst",
+     "qualname": "SpellingInvoer.tab_tekst",
+     "kind": "method",
+     "lines": [87, 88],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The Tab label ('Tab stappen' or 'Tab meteen typen'), empty when Tab does nothing.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "opdracht_regels",
+     "qualname": "SpellingInvoer.opdracht_regels",
+     "kind": "method",
+     "lines": [90, 96],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "breed", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The task lines: 'Stap n van m: …' in bold and the sub line (not for the fault-finder or capitals).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len", "textwrap.wrap"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "hint_tekst",
+     "qualname": "SpellingInvoer.hint_tekst",
+     "kind": "method",
+     "lines": [98, 102],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The key hint for the kind of step.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tip_aantal",
+     "qualname": "SpellingInvoer.tip_aantal",
+     "kind": "method",
+     "lines": [104, 105],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "How many tips the current step has.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "spiek_kop",
+     "qualname": "SpellingInvoer.spiek_kop",
+     "kind": "method",
+     "lines": [107, 108],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet heading of the current step.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "juist_getypt",
+     "qualname": "SpellingInvoer.juist_getypt",
+     "kind": "method",
+     "lines": [110, 111],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Whether the typed final word is right.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "self.o.nakijken", "lines": [111], "candidates": [], "candidates_count": 22}
+     ],
+     "external_calls": ["bool"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.na_regels", "lines": [116]},
+      {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.stappen_regels", "lines": [219]}
+     ]
+    },
+    {
+     "name": "na_regels",
+     "qualname": "SpellingInvoer.na_regels",
+     "kind": "method",
+     "lines": [113, 119],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "examen", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Lines after checking: what the child wrote (when wrong or in a test) and 'Zo schrijf je het:'.",
+     "calls": [
+      {"target": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.juist_getypt", "lines": [116]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "vak_hoogte",
+     "qualname": "SpellingInvoer.vak_hoogte",
+     "kind": "method",
+     "lines": [121, 122],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "breed", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "examen", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Rows the work needs in the Vraag box (teken_vak without drawing).",
+     "calls": [
+      {"target": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.teken_vak", "lines": [122]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "teken_vak",
+     "qualname": "SpellingInvoer.teken_vak",
+     "kind": "method",
+     "lines": [124, 157],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "s", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "x", "kind": "positional", "default": null, "annotation": null},
+      {"name": "breed", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "examen", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het werk in Vraag: de zin (foutenjager) of de keuzes en het woord met het gat. Nagekeken: de zin of het woord zoals het hoort. Geeft het aantal rijen; met s = None wordt er alleen gemeten.",
+     "explanation": "Draws (or measures) the work: the sentence, the numbered options or the typing box with what goes before it; after checking the right word or sentence.",
+     "calls": [
+      {"target": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.juist_met_hulp", "lines": [135]},
+      {"target": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.leg_zin", "lines": [133, 139]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "s.put",
+       "lines": [135, 145, 152],
+       "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+       "candidates_count": 2
+      },
+      {
+       "expr": "s.tekstvak",
+       "lines": [154],
+       "candidates": [
+        "leeravontuur/terminal/invoer.py::_Meetvlak.tekstvak",
+        "leeravontuur/terminal/scherm.py::Scherm.tekstvak"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "s.zones.voeg",
+       "lines": [146],
+       "candidates": [
+        "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
+        "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
+        "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "self.o.w",
+       "lines": [128],
+       "candidates": [
+        "leeravontuur/kern/frans/woordenschat.py::Woorden.w",
+        "leeravontuur/kern/taal/spelling.py::Spelling.w"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["enumerate", "len", "max", "min"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.vak_hoogte", "lines": [122]}
+     ]
+    },
+    {
+     "name": "juist_met_hulp",
+     "qualname": "SpellingInvoer.juist_met_hulp",
+     "kind": "staticmethod",
+     "lines": [160, 166],
+     "params": [
+      {"name": "w", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["staticmethod"],
+     "docstring": "Na het nakijken: het woord, met de lettergrepen (bo-men) of het langere woord (twee honden).",
+     "explanation": "The right word with its syllables (bo-men) or its longer form (twee honden).",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [163, 165, 166]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.teken_vak", "lines": [135]}
+     ]
+    },
+    {
+     "name": "leg_zin",
+     "qualname": "SpellingInvoer.leg_zin",
+     "kind": "method",
+     "lines": [168, 207],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "s", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "x", "kind": "positional", "default": null, "annotation": null},
+      {"name": "breed", "kind": "positional", "default": null, "annotation": null},
+      {"name": "juist", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De zin woord per woord (een lange zin breekt af). Bij het aanwijzen: elk woord klikbaar, het gekozen woord met een streep eronder; daarna staat het foute woord in de kleur van fout. Geeft het aantal rijen.",
+     "explanation": "Lays out the sentence word by word (wrapping): clickable words with an underline under the chosen one, marked words with a capital; after checking the corrected words in the right colour.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_juiste_woorden", "lines": [173]},
+      {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [174]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "s.put",
+       "lines": [201, 205],
+       "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+       "candidates_count": 2
+      },
+      {
+       "expr": "s.zones.voeg",
+       "lines": [203],
+       "candidates": [
+        "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
+        "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
+        "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "self.o.w",
+       "lines": [173, 174],
+       "candidates": [
+        "leeravontuur/kern/frans/woordenschat.py::Woorden.w",
+        "leeravontuur/kern/taal/spelling.py::Spelling.w"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["enumerate", "len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.teken_vak", "lines": [133, 139]}
+     ]
+    },
+    {
+     "name": "stappen_regels",
+     "qualname": "SpellingInvoer.stappen_regels",
+     "kind": "method",
+     "lines": [209, 232],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "examen", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het vak Stappen: ✔ gedaan (met het antwoord eronder), ✘ niet gevonden, ▸ nu.",
+     "explanation": "The Stappen box: ✔ done (with the answer under it), ✘ not found, ▸ now (dots in a test).",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::juist", "lines": [228]},
+      {"target": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.juist_getypt", "lines": [219]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.w",
+       "lines": [228],
+       "candidates": [
+        "leeravontuur/kern/frans/woordenschat.py::Woorden.w",
+        "leeravontuur/kern/taal/spelling.py::Spelling.w"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["enumerate", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "toets",
+     "qualname": "SpellingInvoer.toets",
+     "kind": "method",
+     "lines": [235, 304],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Handles clicks on options or words and the keys per kind of step (choose, point, toggle, type), F1 for a tip and Tab to switch.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_antwoord", "lines": [268]},
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [282, 299]},
+      {
+       "target": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.kies",
+       "lines": [240, 243, 268, 280, 285, 295]
+      },
+      {"target": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.wissel", "lines": [259]},
+      {"target": "leeravontuur/terminal/stappenhulp.py::StappenHulp.geef_tip", "lines": [255]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["int", "isinstance", "len", "max", "min"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "wissel",
+     "qualname": "SpellingInvoer.wissel",
+     "kind": "method",
+     "lines": [306, 318],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Tab: van de stappen naar meteen typen en terug. Wat al gevonden was, blijft staan.",
+     "explanation": "Tab: switches between the steps and typing at once; what was found stays.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [310]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["enumerate", "len", "next"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.toets", "lines": [259]}
+     ]
+    },
+    {
+     "name": "kies",
+     "qualname": "SpellingInvoer.kies",
+     "kind": "method",
+     "lines": [321, 345],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "antwoord", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Checks one step: right → next step (or done); wrong → a second chance with the misconception text, then the step's explanation and the next step.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [330]},
+      {"target": "leeravontuur/kern/taal/spelling.py::kort", "lines": [327, 343]},
+      {"target": "leeravontuur/kern/taal/spelling.py::nakijken_stap", "lines": [324]},
+      {"target": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.klaar", "lines": [326, 341]},
+      {"target": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.volgende", "lines": [329, 345]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["str"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.toets",
+       "lines": [240, 243, 268, 280, 285, 295]
+      }
+     ]
+    },
+    {
+     "name": "volgende",
+     "qualname": "SpellingInvoer.volgende",
+     "kind": "method",
+     "lines": [347, 352],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Goes to the next step with an empty answer and fresh tips.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.kies", "lines": [329, 345]}
+     ]
+    },
+    {
+     "name": "klaar",
+     "qualname": "SpellingInvoer.klaar",
+     "kind": "method",
+     "lines": [355, 368],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getypt", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Checks the final word, stores the extra data for the log (first wrong step, failed steps, typed at once) and sets the heading of the explanation.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::normaal", "lines": [356]}
+     ],
+     "unresolved_calls": [
+      {"expr": "self.o.nakijken", "lines": [357], "candidates": [], "candidates_count": 22},
+      {"expr": "self.o.uitleg", "lines": [367], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": ["list"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.kies", "lines": [326, 341]}
+     ]
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

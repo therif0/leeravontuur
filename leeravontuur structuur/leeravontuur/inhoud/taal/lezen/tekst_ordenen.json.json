@@ -1,0 +1,46 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/taal/lezen/tekst_ordenen.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 860,
+ "source_sha256": "478f4c72a26126f2de9ff9a9aee3395a060950f574fe75f08f8009fcfdd0021e",
+ "purpose": "Cards for putting sentences of a short text in order, beginning-middle-end, the key idea and improving a text.",
+ "details": "Read by kern/kaartjes.py (the shared card topic) through the topic class in kern/taal/schrijven.py; checked by tests/test_t10_schrijven.py.",
+ "keys": ["lijst", "kaartjes"],
+ "shape": {
+  "lijst": "string",
+  "kaartjes": {"$list": 57, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/taal/schrijven.py", "tests/test_t10_schrijven.py"],
+ "field_notes": [
+  {
+   "key": "lijst",
+   "explanation": "Name of the list as shown in the handbook and the parent's 'Eigen inhoud' view."
+  },
+  {"key": "kaartjes", "explanation": "The cards; each card is one question."},
+  {
+   "key": "kaartjes[].id",
+   "explanation": "Stable id of the card; it is part of the stored question key, so it is never renamed."
+  },
+  {
+   "key": "kaartjes[].soort",
+   "explanation": "Kind of card; the learning line's `soorten` chooses which kinds may be asked. Here: volgorde, bms, kernidee, verbeteren, beter."
+  },
+  {
+   "key": "kaartjes[].leerjaar",
+   "explanation": "First school year the card may be asked; the cards of the highest allowed year come twice as often."
+  },
+  {"key": "kaartjes[].juist", "explanation": "The sentences in order, or the right answer."},
+  {
+   "key": "kaartjes[].fout",
+   "explanation": "Wrong options for the multiple choice, each with the code of the misconception it shows ('' = no specific misconception)."
+  },
+  {"key": "kaartjes[].vorm", "explanation": "For volgorde cards: 'orden' (the ordering list)."},
+  {"key": "kaartjes[].titel", "explanation": "Title of the text."},
+  {"key": "kaartjes[].uitleg", "explanation": "Explanation after the answer."},
+  {"key": "kaartjes[].zin", "explanation": "The sentence asked about."},
+  {"key": "kaartjes[].tekst", "explanation": "The text the question is about."},
+  {"key": "kaartjes[].vraag", "explanation": "The question."}
+ ]
+}

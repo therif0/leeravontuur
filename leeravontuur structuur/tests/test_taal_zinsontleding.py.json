@@ -3,8 +3,8 @@
  "path": "tests/test_taal_zinsontleding.py",
  "kind": "test",
  "layer": "tests",
- "lines": 394,
- "source_sha256": "7f714f707c4381d1daa9fd0c0cfd0999106bbbb6da00dff6781b3d8175839979",
+ "lines": 395,
+ "source_sha256": "147a0cc0f0b4cc9894fd6416ab043a3561ea26f0351f811b0d8aaf56e1c3760c",
  "purpose": "Tests the sentence-parsing core (Taal T1.1): the bracket notation, the word list, the sentence machine, steps and checking, hand-written sentences and sentences with two finite verbs (no screens).",
  "details": "Sentences are written with brackets like '[o Oma] [pv heeft] [lv een fiets]' and read by lees_haakjes. Covers kern/taal (zinsontleding as Z/ZN, the machine M, inhoud word list, nagekeken sentences N). The helpers zin, breedte and posities build sentences, compute the on-screen width and find word positions.",
  "module_docstring": "Taal T1.1: de zin, de haakjes, de woordenlijst, de zinnenmachine en de zinsontleding (kern, zonder schermen).",
@@ -132,7 +132,7 @@
        "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.deel"],
        "candidates_count": 1
       },
-      {"expr": "z.deel('mv').tekst", "lines": [38], "candidates": [], "candidates_count": 7}
+      {"expr": "z.deel('mv').tekst", "lines": [38], "candidates": [], "candidates_count": 38}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -160,12 +160,16 @@
        "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.deel"],
        "candidates_count": 1
       },
-      {"expr": "z.deel('wwg').tekst", "lines": [44], "candidates": [], "candidates_count": 7},
+      {"expr": "z.deel('wwg').tekst", "lines": [44], "candidates": [], "candidates_count": 38},
       {
        "expr": "z.haakjes",
        "lines": [45],
-       "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.haakjes"],
-       "candidates_count": 1
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.haakjes",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.haakjes",
+        "leeravontuur/kern/taal/zinnen.py::Zin.haakjes"
+       ],
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual"],
@@ -303,14 +307,22 @@
       {
        "expr": "z.haakjes",
        "lines": [105, 107, 108],
-       "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.haakjes"],
-       "candidates_count": 1
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.haakjes",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.haakjes",
+        "leeravontuur/kern/taal/zinnen.py::Zin.haakjes"
+       ],
+       "candidates_count": 3
       },
       {
        "expr": "zin(z.haakjes()).haakjes",
        "lines": [108],
-       "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.haakjes"],
-       "candidates_count": 1
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.haakjes",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.haakjes",
+        "leeravontuur/kern/taal/zinnen.py::Zin.haakjes"
+       ],
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertLessEqual", ".assertTrue", "all", "random.Random", "range", "sum"],
@@ -340,7 +352,7 @@
        "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.deel"],
        "candidates_count": 1
       },
-      {"expr": "z.deel('pv').tekst", "lines": [119, 122], "candidates": [], "candidates_count": 7}
+      {"expr": "z.deel('pv').tekst", "lines": [119, 122], "candidates": [], "candidates_count": 38}
      ],
      "external_calls": [".assertEqual", "random.Random", "range"],
      "dynamic": [],
@@ -627,8 +639,12 @@
       {
        "expr": "z.haakjes",
        "lines": [251],
-       "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.haakjes"],
-       "candidates_count": 1
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.haakjes",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.haakjes",
+        "leeravontuur/kern/taal/zinnen.py::Zin.haakjes"
+       ],
+       "candidates_count": 3
       }
      ],
      "external_calls": [
@@ -665,8 +681,8 @@
       {
        "expr": "z.alle",
        "lines": [266],
-       "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.alle"],
-       "candidates_count": 1
+       "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.alle", "leeravontuur/kern/taal/zinnen.py::Zin.alle"],
+       "candidates_count": 2
       },
       {
        "expr": "z.deel",
@@ -702,14 +718,22 @@
       {
        "expr": "z.haakjes",
        "lines": [278, 283],
-       "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.haakjes"],
-       "candidates_count": 1
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.haakjes",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.haakjes",
+        "leeravontuur/kern/taal/zinnen.py::Zin.haakjes"
+       ],
+       "candidates_count": 3
       },
       {
        "expr": "zin(z.haakjes()).haakjes",
        "lines": [283],
-       "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.haakjes"],
-       "candidates_count": 1
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.haakjes",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.haakjes",
+        "leeravontuur/kern/taal/zinnen.py::Zin.haakjes"
+       ],
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertGreaterEqual", ".assertLessEqual", ".assertTrue", "all", "len"],
@@ -735,11 +759,12 @@
        "lines": [291],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
-      {"expr": "o.onderwerp_van_sleutel", "lines": [294], "candidates": [], "candidates_count": 25}
+      {"expr": "o.onderwerp_van_sleutel", "lines": [294], "candidates": [], "candidates_count": 44}
      ],
      "external_calls": [".assertEqual", "random.Random", "range", "set"],
      "dynamic": [],
@@ -764,27 +789,30 @@
        "lines": [305],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "o.maak",
        "lines": [303, 308],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "o.maak_herhaling",
        "lines": [305],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak_herhaling"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertFalse", ".assertNotEqual", "random.Random"],
@@ -796,7 +824,7 @@
   {
    "name": "TestTweePersoonsvormen",
    "qualname": "TestTweePersoonsvormen",
-   "lines": [312, 390],
+   "lines": [312, 391],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "0.25.1: een zin met meer dan één pv (alleen pv en o), de stappen en de denkfouten.",
@@ -837,14 +865,22 @@
       {
        "expr": "e.haakjes",
        "lines": [324],
-       "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.haakjes"],
-       "candidates_count": 1
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.haakjes",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.haakjes",
+        "leeravontuur/kern/taal/zinnen.py::Zin.haakjes"
+       ],
+       "candidates_count": 3
       },
       {
        "expr": "z.haakjes",
        "lines": [321],
-       "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.haakjes"],
-       "candidates_count": 1
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.haakjes",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.haakjes",
+        "leeravontuur/kern/taal/zinnen.py::Zin.haakjes"
+       ],
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertTrue"],
@@ -881,7 +917,7 @@
      "name": "test_de_denkfouten",
      "qualname": "TestTweePersoonsvormen.test_de_denkfouten",
      "kind": "method",
-     "lines": [338, 351],
+     "lines": [338, 352],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -892,9 +928,9 @@
      "calls": [
       {
        "target": "leeravontuur/kern/taal/zinsontleding.py::diagnose",
-       "lines": [340, 341, 342, 343, 344, 345, 346, 347, 348, 350, 351]
+       "lines": [340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 351, 352]
       },
-      {"target": "tests/test_taal_zinsontleding.py::zin", "lines": [339, 349, 351]}
+      {"target": "tests/test_taal_zinsontleding.py::zin", "lines": [339, 350, 352]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertIsNone"],
@@ -905,7 +941,7 @@
      "name": "test_tips_en_uitleg",
      "qualname": "TestTweePersoonsvormen.test_tips_en_uitleg",
      "kind": "method",
-     "lines": [353, 361],
+     "lines": [354, 362],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -914,10 +950,10 @@
      "docstring": "",
      "explanation": "Tips and explanations exist per step.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::stappen", "lines": [355]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::tips", "lines": [356]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::uitleg", "lines": [360, 361]},
-      {"target": "tests/test_taal_zinsontleding.py::zin", "lines": [354]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::stappen", "lines": [356]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::tips", "lines": [357]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::uitleg", "lines": [361, 362]},
+      {"target": "tests/test_taal_zinsontleding.py::zin", "lines": [355]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertNotIn", "len"],
@@ -928,7 +964,7 @@
      "name": "test_vrij_kleuren",
      "qualname": "TestTweePersoonsvormen.test_vrij_kleuren",
      "kind": "method",
-     "lines": [363, 370],
+     "lines": [364, 371],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -937,8 +973,8 @@
      "docstring": "",
      "explanation": "Free colouring works for compound sentences.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::nakijken_vrij", "lines": [366, 367, 369]},
-      {"target": "tests/test_taal_zinsontleding.py::zin", "lines": [364]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::nakijken_vrij", "lines": [367, 368, 370]},
+      {"target": "tests/test_taal_zinsontleding.py::zin", "lines": [365]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertTrue", "all"],
@@ -949,7 +985,7 @@
      "name": "test_de_machine",
      "qualname": "TestTweePersoonsvormen.test_de_machine",
      "kind": "method",
-     "lines": [372, 384],
+     "lines": [373, 385],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -958,24 +994,32 @@
      "docstring": "",
      "explanation": "The machine builds valid compound sentences.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinnen.py::breedte", "lines": [377]},
-      {"target": "leeravontuur/kern/taal/zinnen.py::controleer", "lines": [376]},
-      {"target": "leeravontuur/kern/taal/zinnen.py::deelzinnen", "lines": [378]},
-      {"target": "leeravontuur/kern/taal/zinnenmachine.py::maak_samengesteld", "lines": [375]},
-      {"target": "tests/test_taal_zinsontleding.py::zin", "lines": [382]}
+      {"target": "leeravontuur/kern/taal/zinnen.py::breedte", "lines": [378]},
+      {"target": "leeravontuur/kern/taal/zinnen.py::controleer", "lines": [377]},
+      {"target": "leeravontuur/kern/taal/zinnen.py::deelzinnen", "lines": [379]},
+      {"target": "leeravontuur/kern/taal/zinnenmachine.py::maak_samengesteld", "lines": [376]},
+      {"target": "tests/test_taal_zinsontleding.py::zin", "lines": [383]}
      ],
      "unresolved_calls": [
       {
        "expr": "z.haakjes",
-       "lines": [376, 380, 381, 382],
-       "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.haakjes"],
-       "candidates_count": 1
+       "lines": [377, 381, 382, 383],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.haakjes",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.haakjes",
+        "leeravontuur/kern/taal/zinnen.py::Zin.haakjes"
+       ],
+       "candidates_count": 3
       },
       {
        "expr": "zin(z.haakjes()).haakjes",
-       "lines": [382],
-       "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.haakjes"],
-       "candidates_count": 1
+       "lines": [383],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.haakjes",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.haakjes",
+        "leeravontuur/kern/taal/zinnen.py::Zin.haakjes"
+       ],
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertLessEqual", ".assertTrue", "all", "len", "random.Random", "range"],
@@ -986,7 +1030,7 @@
      "name": "test_een_gewone_zin_verandert_niet",
      "qualname": "TestTweePersoonsvormen.test_een_gewone_zin_verandert_niet",
      "kind": "method",
-     "lines": [386, 390],
+     "lines": [387, 391],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -995,9 +1039,9 @@
      "docstring": "",
      "explanation": "A normal sentence is not compound and keeps its steps.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinnen.py::breedte", "lines": [390]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::stappen", "lines": [389]},
-      {"target": "tests/test_taal_zinsontleding.py::zin", "lines": [387]}
+      {"target": "leeravontuur/kern/taal/zinnen.py::breedte", "lines": [391]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::stappen", "lines": [390]},
+      {"target": "tests/test_taal_zinsontleding.py::zin", "lines": [388]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertFalse", "len"],
@@ -1054,23 +1098,23 @@
     {"caller": "tests/test_taal_zinsontleding.py::TestStappenEnNakijken.test_vrij_kleuren", "lines": [223]},
     {
      "caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_de_denkfouten",
-     "lines": [339, 349, 351]
+     "lines": [339, 350, 352]
     },
     {
      "caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_de_haakjes",
      "lines": [318, 322]
     },
-    {"caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_de_machine", "lines": [382]},
+    {"caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_de_machine", "lines": [383]},
     {
      "caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_de_stappen_en_het_nakijken",
      "lines": [327]
     },
     {
      "caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_een_gewone_zin_verandert_niet",
-     "lines": [387]
+     "lines": [388]
     },
-    {"caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_tips_en_uitleg", "lines": [354]},
-    {"caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_vrij_kleuren", "lines": [364]},
+    {"caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_tips_en_uitleg", "lines": [355]},
+    {"caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_vrij_kleuren", "lines": [365]},
     {
      "caller": "tests/test_taal_zinsontleding.py::TestZinnenmachine.test_elke_zinsbouw_in_elk_leerjaar",
      "lines": [108]

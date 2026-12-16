@@ -1,0 +1,34 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/vraagstukken/grootteorde.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 324,
+ "source_sha256": "28916ddf83e639c5fb5ee4d22bc1fb88ae5f0391321a972fb659468a795ecfcb",
+ "purpose": "Questions about orders of magnitude (how heavy is an elephant?) with three options.",
+ "details": "Read by kern/wiskunde/vraagstukken.py (Schatten › Grootteorde); checked by tests/test_w8_aanvullingen.py.",
+ "keys": ["uitleg", "vragen"],
+ "shape": {
+  "uitleg": "string",
+  "vragen": {
+   "$list": 29,
+   "$items": {
+    "juist": "number",
+    "opties": {"$items": "string", "$list": 3},
+    "uitleg": "string",
+    "vanaf": "number",
+    "vraag": "string"
+   }
+  }
+ },
+ "read_by": ["leeravontuur/kern/wiskunde/vraagstukken.py"],
+ "field_notes": [
+  {"key": "uitleg", "explanation": "A note for whoever edits the file."},
+  {"key": "vragen", "explanation": "The questions."},
+  {"key": "vragen[].vanaf", "explanation": "First school year."},
+  {"key": "vragen[].vraag", "explanation": "The question."},
+  {"key": "vragen[].opties", "explanation": "Three options of different orders of magnitude."},
+  {"key": "vragen[].juist", "explanation": "Index of the right option."},
+  {"key": "vragen[].uitleg", "explanation": "Explanation after the answer."}
+ ]
+}

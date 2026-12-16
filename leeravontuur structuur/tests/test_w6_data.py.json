@@ -1,0 +1,516 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_w6_data.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 160,
+ "source_sha256": "e7fca470632526e1f4cee52820e9a65b6ca7a8db35bdb5150a25b3a827bd25ab",
+ "purpose": "Tests W6 (0.51): the domain Data, kans en logica (tables and graphs, chance, sorting and logic).",
+ "details": "Every kind in every grade and the domain for word problems; graphs (a diagram as text, drawing, right answers, the median of an even count, misconceptions); chance (certain/possible/impossible, fraction and misconceptions); logic (Venn, the odd one out has one right answer, reasoning).",
+ "module_docstring": "W6 (0.51): het domein Data, kans en logica (Tabellen en grafieken, Kans, Sorteren en logica).",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 2, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {
+   "module": "fractions",
+   "names": ["Fraction"],
+   "alias": null,
+   "line": 5,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern.instellingen",
+   "names": ["Instellingen"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/instellingen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["Diagram", "Tabel"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["data"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/data.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["modellen"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.curriculum.wiskunde",
+   "names": ["WISKUNDE"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/terminal/curriculum/wiskunde.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.nepscherm",
+   "names": ["NepScherm"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/terminal/nepscherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["Scherm"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "ONDERWERPEN",
+   "line": 15,
+   "value_type": "Tuple",
+   "value_preview": "(DT.GRAFIEKEN, DT.KANS, DT.LOGICA)",
+   "explanation": "The topics."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestAlgemeen",
+   "qualname": "TestAlgemeen",
+   "lines": [18, 38],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "General.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elke_soort_in_elk_leerjaar",
+     "qualname": "TestAlgemeen.test_elke_soort_in_elk_leerjaar",
+     "kind": "method",
+     "lines": [19, 33],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every kind in every grade.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "o.lees_vraag", "lines": [30], "candidates": [], "candidates_count": 25},
+      {
+       "expr": "o.maak",
+       "lines": [25],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "o.nakijken", "lines": [30], "candidates": [], "candidates_count": 22},
+      {
+       "expr": "o.parameters",
+       "lines": [23],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {"expr": "o.spiekbrief", "lines": [33], "candidates": [], "candidates_count": 43},
+      {"expr": "o.tip", "lines": [28], "candidates": [], "candidates_count": 56},
+      {"expr": "o.uitleg", "lines": [27], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [".assertLessEqual", ".assertTrue", "all", "len", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_domein_voor_vraagstukken",
+     "qualname": "TestAlgemeen.test_het_domein_voor_vraagstukken",
+     "kind": "method",
+     "lines": [35, 38],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The domain for word problems.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertLessEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestGrafieken",
+   "qualname": "TestGrafieken",
+   "lines": [41, 97],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Graphs.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_diagram_als_tekst",
+     "qualname": "TestGrafieken.test_diagram_als_tekst",
+     "kind": "method",
+     "lines": [42, 51],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A diagram as text.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Diagram", "lines": [43, 49]}
+     ],
+     "unresolved_calls": [
+      {"expr": "m.regels", "lines": [44, 51], "candidates": [], "candidates_count": 7},
+      {
+       "expr": "m.top",
+       "lines": [50],
+       "candidates": ["leeravontuur/kern/modellen.py::Diagram.top"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", "len", "sum"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_tekenen",
+     "qualname": "TestGrafieken.test_tekenen",
+     "kind": "method",
+     "lines": [53, 59],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Drawing.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [54]},
+      {"target": "leeravontuur/kern/modellen.py::Diagram", "lines": [55]},
+      {"target": "leeravontuur/kern/modellen.py::Tabel", "lines": [57]},
+      {"target": "leeravontuur/terminal/modellen.py::teken_model", "lines": [55, 57]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [54]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [54]}
+     ],
+     "unresolved_calls": [
+      {"expr": "s.win.tekst", "lines": [59], "candidates": [], "candidates_count": 38}
+     ],
+     "external_calls": [".assertEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_antwoorden_kloppen",
+     "qualname": "TestGrafieken.test_antwoorden_kloppen",
+     "kind": "method",
+     "lines": [61, 78],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The answers are right.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "DT.GRAFIEKEN.maak",
+       "lines": [64, 77],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertFalse",
+      ".assertGreater",
+      "decimal.Decimal",
+      "len",
+      "max",
+      "random.Random",
+      "range",
+      "sorted",
+      "sum"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_mediaan_even_aantal",
+     "qualname": "TestGrafieken.test_mediaan_even_aantal",
+     "kind": "method",
+     "lines": [80, 87],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The median of an even count.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "DT.GRAFIEKEN.maak",
+       "lines": [83],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", "decimal.Decimal", "len", "random.Random", "range", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_denkfouten",
+     "qualname": "TestGrafieken.test_denkfouten",
+     "kind": "method",
+     "lines": [89, 97],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Misconceptions.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "DT.GRAFIEKEN.diagnose", "lines": [95], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "DT.GRAFIEKEN.maak",
+       "lines": [91, 93],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", "decimal.Decimal", "len", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestKans",
+   "qualname": "TestKans",
+   "lines": [100, 119],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Chance.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_zeker_mogelijk_onmogelijk",
+     "qualname": "TestKans.test_zeker_mogelijk_onmogelijk",
+     "kind": "method",
+     "lines": [101, 107],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Certain, possible, impossible.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "DT.KANS.maak",
+       "lines": [104],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", "len", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_breuk_en_denkfouten",
+     "qualname": "TestKans.test_breuk_en_denkfouten",
+     "kind": "method",
+     "lines": [109, 119],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A fraction and misconceptions.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "DT.KANS.diagnose", "lines": [116, 118], "candidates": [], "candidates_count": 62},
+      {"expr": "DT.KANS.lees_vraag", "lines": [119], "candidates": [], "candidates_count": 25},
+      {
+       "expr": "DT.KANS.maak",
+       "lines": [112],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "DT.KANS.nakijken", "lines": [119], "candidates": [], "candidates_count": 22}
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", "fractions.Fraction", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestLogica",
+   "qualname": "TestLogica",
+   "lines": [122, 156],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Logic.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_venn",
+     "qualname": "TestLogica.test_venn",
+     "kind": "method",
+     "lines": [123, 133],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Venn diagrams.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/data.py::_venn_vak", "lines": [129]}
+     ],
+     "unresolved_calls": [
+      {"expr": "DT.LOGICA.diagnose", "lines": [133], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "DT.LOGICA.maak",
+       "lines": [126, 130, 132],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertNotIn", "frozenset", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_buitenbeentje_heeft_een_juist_antwoord",
+     "qualname": "TestLogica.test_buitenbeentje_heeft_een_juist_antwoord",
+     "kind": "method",
+     "lines": [135, 147],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Geen ander kenmerk zet een ander getal apart (anders zijn er twee juiste antwoorden).",
+     "explanation": "No other feature sets another number apart.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "DT.LOGICA.maak",
+       "lines": [139],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", "int", "len", "random.Random", "range"],
+     "dynamic": [
+      {"kind": "subscript-call", "line": 141, "expr": "DT.KENMERKEN[v.data['groep']]"},
+      {"kind": "subscript-call", "line": 143, "expr": "DT.KENMERKEN[k]"},
+      {"kind": "subscript-call", "line": 144, "expr": "DT.KENMERKEN[k]"}
+     ],
+     "called_by": []
+    },
+    {
+     "name": "test_redeneren",
+     "qualname": "TestLogica.test_redeneren",
+     "kind": "method",
+     "lines": [149, 156],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Reasoning.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "DT.LOGICA.maak",
+       "lines": [153],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", "len", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

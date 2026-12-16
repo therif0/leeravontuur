@@ -1,0 +1,28 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/frans/van_buiten.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 88,
+ "source_sha256": "24af354193bceb2fb093c87c264a36f618e490a94403d67c34b1a4c22c0561ed",
+ "purpose": "The French texts to learn by heart (Je me présente, Frère Jacques, Ma famille, …).",
+ "details": "Read by kern/frans/uit_het_hoofd.py: step by step more words disappear (every 5th, 3rd, 2nd word, then all). The child's own text is stored separately (Eigen inhoud).",
+ "keys": ["lijst", "teksten"],
+ "shape": {
+  "lijst": "string",
+  "teksten": {"$list": 6, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/frans/uit_het_hoofd.py"],
+ "field_notes": [
+  {"key": "lijst", "explanation": "Name of the list."},
+  {"key": "teksten", "explanation": "The texts."},
+  {
+   "key": "teksten[].id",
+   "explanation": "Stable id; also the last part of the skill id frans.uit_het_hoofd.<id>."
+  },
+  {"key": "teksten[].titel", "explanation": "Title."},
+  {"key": "teksten[].leerjaar", "explanation": "School year."},
+  {"key": "teksten[].regels", "explanation": "The lines of the text."},
+  {"key": "teksten[].bron", "explanation": "Source, for a traditional song."}
+ ]
+}

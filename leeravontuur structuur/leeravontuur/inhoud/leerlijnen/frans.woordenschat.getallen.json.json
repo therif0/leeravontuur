@@ -1,0 +1,73 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/leerlijnen/frans.woordenschat.getallen.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 65,
+ "source_sha256": "91ab7f4122c3e8e0487849bcdd68bd0c81faa03f47ec2fc5f44399e60d5fe660",
+ "purpose": "Learning line for French numbers up to 100: reading and writing them (Belgian septante and nonante, with the French forms explained) (years 4–m1).",
+ "details": "Per school year the parameters of the frans skill frans.woordenschat.getallen. Loaded by kern/leerlijnen.py (laad/parameters), which the topic's generator calls with the child's school year; checked by tests/test_leerlijnen.py and turned into the handbook tables by docs/tools/handleiding.py.",
+ "keys": ["vaardigheid", "omschrijving", "doelen", "parameters", "leerlijn"],
+ "shape": {
+  "vaardigheid": "string",
+  "omschrijving": "string",
+  "doelen": {"$list": 1, "$items": "string"},
+  "parameters": {"$keys": ["tot", "ook", "nieuw_vanaf", "vormen"], "$count": 4, "$values": "string"},
+  "leerlijn": {
+   "4": {
+    "tot": "number",
+    "ook": {"$list": 0},
+    "nieuw_vanaf": "number",
+    "vormen": {"$list": 4, "$items": "string"}
+   },
+   "5": {
+    "tot": "number",
+    "ook": {"$list": 4, "$items": "number"},
+    "nieuw_vanaf": "number",
+    "vormen": {"$list": 4, "$items": "string"}
+   },
+   "6": {
+    "tot": "number",
+    "ook": {"$list": 0},
+    "nieuw_vanaf": "number",
+    "vormen": {"$list": 5, "$items": "string"}
+   },
+   "m1": {
+    "tot": "number",
+    "ook": {"$list": 0},
+    "nieuw_vanaf": "number",
+    "vormen": {"$list": 4, "$items": "string"}
+   }
+  }
+ },
+ "read_by": [],
+ "field_notes": [
+  {
+   "key": "vaardigheid",
+   "explanation": "The stored skill id this learning line belongs to; the same as the file name. Stored ids are never renamed."
+  },
+  {
+   "key": "omschrijving",
+   "explanation": "A short Dutch description of the skill (shown in the handbook and reports)."
+  },
+  {"key": "doelen", "explanation": "Goals of the skill (a list; empty for most skills)."},
+  {
+   "key": "parameters",
+   "explanation": "The parameters of this skill and their type name (lijst, int, bool, tekst, getal); a value of the leerlijn must match."
+  },
+  {
+   "key": "leerlijn",
+   "explanation": "Per school year (3, 4, 5, 6, m1, m2) the parameter values; a missing or null year means the skill is not offered then (the level cannot be chosen)."
+  },
+  {"key": "parameters.tot", "explanation": "The highest number of the counting range."},
+  {
+   "key": "parameters.ook",
+   "explanation": "Extra numbers above `tot` that may be asked (for example the tens 70, 80, 90 and 100)."
+  },
+  {
+   "key": "parameters.nieuw_vanaf",
+   "explanation": "Numbers above this value are new in this year and are asked twice as often."
+  },
+  {"key": "parameters.vormen", "explanation": "The figures that occur on the grid."}
+ ]
+}

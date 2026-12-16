@@ -4,7 +4,7 @@
  "kind": "test",
  "layer": "tests",
  "lines": 162,
- "source_sha256": "cb45d37eb676ea10177da7f02db9cca85387dbc33552457bf424bd8af78e6c7b",
+ "source_sha256": "ac75fe8d6c84623ec265fba9609fe4f18e245e6bc54a5711acc78a5c4171cb03",
  "purpose": "Tests time, money and speed (grootheden): reading durations and clock times, generators, diagnosis and screens.",
  "details": "Covers kern/wiskunde/grootheden (T.lees_duur, T.lees_klok, T.klok_cijfers, T.duur_tekst, T.ALLE topics) and the typing screens including the digital clock (#21).",
  "module_docstring": "",
@@ -171,7 +171,7 @@
      ],
      "unresolved_calls": [
       {"expr": "D", "lines": [54], "candidates": [], "candidates_count": 0},
-      {"expr": "T.GELD.lees", "lines": [54], "candidates": [], "candidates_count": 10}
+      {"expr": "T.GELD.lees", "lines": [54], "candidates": [], "candidates_count": 11}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -210,32 +210,22 @@
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
-      {"expr": "o.diagnose", "lines": [71], "candidates": [], "candidates_count": 37},
-      {"expr": "o.lees_vraag", "lines": [70], "candidates": [], "candidates_count": 11},
+      {"expr": "o.diagnose", "lines": [71], "candidates": [], "candidates_count": 62},
+      {"expr": "o.lees_vraag", "lines": [70], "candidates": [], "candidates_count": 25},
       {
        "expr": "o.maak",
        "lines": [65],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
-      {
-       "expr": "o.nakijken",
-       "lines": [70],
-       "candidates": [
-        "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
-        "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
-        "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.nakijken",
-        "leeravontuur/kern/wiskunde/eenheden.py::Maten.nakijken",
-        "leeravontuur/kern/wiskunde/klok.py::Klok.nakijken"
-       ],
-       "candidates_count": 5
-      },
-      {"expr": "o.onderwerp_van_sleutel", "lines": [67], "candidates": [], "candidates_count": 25},
-      {"expr": "o.tip", "lines": [69], "candidates": [], "candidates_count": 36},
-      {"expr": "o.uitleg", "lines": [68], "candidates": [], "candidates_count": 39}
+      {"expr": "o.nakijken", "lines": [70], "candidates": [], "candidates_count": 22},
+      {"expr": "o.onderwerp_van_sleutel", "lines": [67], "candidates": [], "candidates_count": 44},
+      {"expr": "o.tip", "lines": [69], "candidates": [], "candidates_count": 56},
+      {"expr": "o.uitleg", "lines": [68], "candidates": [], "candidates_count": 63}
      ],
      "external_calls": [".assertIsNone", ".assertIsNotNone", ".assertTrue", "random.Random", "range"],
      "dynamic": [],
@@ -266,9 +256,10 @@
        "lines": [78],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "T.TIJD.aangeboden",
@@ -335,9 +326,9 @@
        "expr": "T.TIJD.diagnose",
        "lines": [88, 90, 92, 93, 96, 100],
        "candidates": [],
-       "candidates_count": 37
+       "candidates_count": 62
       },
-      {"expr": "T.TIJD.uitleg", "lines": [97], "candidates": [], "candidates_count": 39}
+      {"expr": "T.TIJD.uitleg", "lines": [97], "candidates": [], "candidates_count": 63}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -365,9 +356,9 @@
        "candidates": [],
        "candidates_count": 0
       },
-      {"expr": "T.GELD.diagnose", "lines": [104, 106], "candidates": [], "candidates_count": 37},
-      {"expr": "T.SNELHEID.diagnose", "lines": [108, 109, 112], "candidates": [], "candidates_count": 37},
-      {"expr": "T.SNELHEID.uitleg", "lines": [110], "candidates": [], "candidates_count": 39}
+      {"expr": "T.GELD.diagnose", "lines": [104, 106], "candidates": [], "candidates_count": 62},
+      {"expr": "T.SNELHEID.diagnose", "lines": [108, 109, 112], "candidates": [], "candidates_count": 62},
+      {"expr": "T.SNELHEID.uitleg", "lines": [110], "candidates": [], "candidates_count": 63}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -407,19 +398,21 @@
        "expr": "o.antwoorden",
        "lines": [135],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "self.speel",
        "lines": [133],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertTrue", ".ergens", ".opslag", "unittest.mock.patch.object"],
@@ -442,7 +435,7 @@
       {"target": "tests/test_grootheden.py::naar", "lines": [146, 153]}
      ],
      "unresolved_calls": [
-      {"expr": "T.TIJD.maak_met", "lines": [143], "candidates": [], "candidates_count": 39},
+      {"expr": "T.TIJD.maak_met", "lines": [143], "candidates": [], "candidates_count": 62},
       {
        "expr": "T.TIJD.parameters",
        "lines": [143],
@@ -453,19 +446,21 @@
        "expr": "o.antwoorden",
        "lines": [154],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "self.speel",
        "lines": [146, 153],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [
@@ -502,9 +497,10 @@
        "lines": [157],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertTrue", ".ergens", "test_schermen.naar_spiekbrief"],

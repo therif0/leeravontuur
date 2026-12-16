@@ -3,157 +3,226 @@
  "path": "leeravontuur/kern/werkwijze.py",
  "kind": "python",
  "layer": "kern",
- "lines": 79,
- "source_sha256": "3d1188740eb9e7767b0cc483d8fef51f372d356428e13a56926b9244c0e9012e",
+ "lines": 193,
+ "source_sha256": "1d91d64873dc09b045bfc97534d4831bc8e2288a756c9f62bbea9cfa736dc948",
  "purpose": "The child-facing texts of the fixed way of working, the same for every exercise: praise, the hint per input kind, the messages for unreadable or empty answers, tips and the result headings.",
  "details": "Moved word for word from the terminal in 0.43.2 so that the kern owns every sentence the child reads and the screens only draw them. Used by terminal/oefenaar.py, oefenscherm, vraag_gewoon, vraag_object, taalvakken, vraagstukvakken and tabel. tests/test_werkwijze.py checks that no copy of these texts remains in the terminal.",
  "module_docstring": "De teksten van de vaste werkwijze (docs/architectuur.md), voor elke oefening dezelfde: lof, de hint per soort invoer, wat er staat als een antwoord niet te lezen is, de tweede kans, de tips en de kop na het nakijken.",
  "imports": [
-  {"module": "re", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false}
+  {"module": "functools", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "re", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["spelling"],
+   "alias": null,
+   "line": 71,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.catalogus",
+   "names": ["ONDERWERPEN"],
+   "alias": null,
+   "line": 106,
+   "resolves_to": ["leeravontuur/kern/catalogus.py"],
+   "internal": true
+  }
  ],
  "imported_by": [
+  "leeravontuur/kern/kaartjes.py",
+  "leeravontuur/kern/onderwerp.py",
+  "leeravontuur/kern/taal/lezen.py",
+  "leeravontuur/kern/taal/woordenschat.py",
+  "leeravontuur/terminal/accentbalk.py",
+  "leeravontuur/terminal/invultabel.py",
+  "leeravontuur/terminal/keuzes.py",
+  "leeravontuur/terminal/leestekst.py",
   "leeravontuur/terminal/oefenaar.py",
+  "leeravontuur/terminal/rasterveld.py",
   "leeravontuur/terminal/rooster.py",
+  "leeravontuur/terminal/spellingstappen.py",
   "leeravontuur/terminal/taalvakken.py",
   "leeravontuur/terminal/tabel.py",
+  "leeravontuur/terminal/tekst.py",
   "leeravontuur/terminal/vraag_gewoon.py",
   "leeravontuur/terminal/vraag_object.py",
   "leeravontuur/terminal/vraagstuk.py",
   "leeravontuur/terminal/vraagstukvakken.py",
+  "leeravontuur/terminal/werkwoord.py",
+  "tests/test_bouwstenen.py",
+  "tests/test_f6_frans.py",
+  "tests/test_f9_frans.py",
   "tests/test_oefenscherm.py",
+  "tests/test_pdca_basis.py",
+  "tests/test_pdca_frans.py",
+  "tests/test_t5_woordenschat.py",
+  "tests/test_t7_zinsontleding.py",
+  "tests/test_verhoudingen.py",
   "tests/test_werkwijze.py"
  ],
- "module_calls": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["functools.lru_cache"],
+   "dynamic": []
+  }
+ ],
  "constants": [
   {
+   "name": "FRANS_HINT",
+   "line": 12,
+   "value_type": "Dict",
+   "value_preview": "{'frans': 'Typ in het Frans en druk Enter.', 'frans_zn': \"Typ le, la,…",
+   "explanation": ""
+  },
+  {
+   "name": "SNELCODES",
+   "line": 13,
+   "value_type": "Constant",
+   "value_preview": "\"é = e' · è = e` · ê = e^ · à = a` · ç = c,\"",
+   "explanation": ""
+  },
+  {
    "name": "LOF",
-   "line": 8,
+   "line": 14,
    "value_type": "List",
    "value_preview": "['Goed zo!', 'Super!', 'Knap gedaan!', 'Prima!', 'Helemaal juist!', '…",
    "explanation": "Praise phrases; one is picked per question."
   },
   {
    "name": "HINTS",
-   "line": 9,
+   "line": 15,
    "value_type": "Dict",
    "value_preview": "{'getal': 'Kommagetal? Gebruik een komma: 0,25. Negatief? Typ een min…",
    "explanation": "Per answer type the grey hint line under the answer ('Typ een breuk met /' ...); 'getal' is the default."
   },
   {
    "name": "ONLEESBAAR",
-   "line": 19,
+   "line": 49,
    "value_type": "Dict",
    "value_preview": "{'janee': 'Typ ja of nee.', 'breuk': 'Typ een breuk, bv. 3/4 (of 1 3/…",
    "explanation": "Per answer type the message when the typed text cannot be read as an answer."
   },
+  {"name": "STEEKPROEF", "line": 97, "value_type": "Constant", "value_preview": "200", "explanation": ""},
   {
    "name": "GEEN_GETAL",
-   "line": 26,
+   "line": 131,
    "value_type": "Constant",
    "value_preview": "'Dat is geen getal. Gebruik een komma voor kommagetallen, bv. 0,25.'",
    "explanation": ""
   },
   {
    "name": "LEEG",
-   "line": 27,
+   "line": 132,
    "value_type": "Constant",
    "value_preview": "'Typ eerst je antwoord.'",
    "explanation": ""
   },
   {
    "name": "KLAD_HINT",
-   "line": 28,
+   "line": 133,
    "value_type": "Constant",
    "value_preview": "'Rekenregel + Enter (bv. 70 : 7 = 10) · lege regel of Tab = antwoord'",
    "explanation": "Hint line shown when the klad has focus."
   },
   {
    "name": "VRAAGSTUK_HINTS",
-   "line": 31,
+   "line": 136,
    "value_type": "Dict",
    "value_preview": "{'lees': '←→ = naar een getal · spatie = aanduiden · ↓ = gevraagd · a…",
    "explanation": "The key hints of Oplossen per step and answer type (lees, lees_gevraagd, plan, reken, klok, duur, getal, getal_kort), moved here from terminal/vraagstuk.py in 0.45.1."
   },
   {
    "name": "VRAAGSTUK_ANDERE_STAP",
-   "line": 41,
+   "line": 146,
    "value_type": "Tuple",
    "value_preview": "(' · ↑↓ = andere stap', ' · ↑ = Reken')",
    "explanation": "Added to a hint when ↑↓ go to another step."
   },
   {
    "name": "VRAAGSTUK_NAAR_REKEN",
-   "line": 41,
+   "line": 146,
    "value_type": "Tuple",
    "value_preview": "(' · ↑↓ = andere stap', ' · ↑ = Reken')",
    "explanation": "Added to a hint when ↑ goes back to Reken."
   },
   {
    "name": "MEER_HULP",
-   "line": 42,
+   "line": 147,
    "value_type": "Constant",
    "value_preview": "' Nog hulp nodig? Druk nog eens F1: de leerstof.'",
    "explanation": "Suffix appended to the last tip: another F1 gives the cheat sheet."
   },
   {
    "name": "KORT_HULP",
-   "line": 43,
+   "line": 148,
    "value_type": "Constant",
    "value_preview": "' Nog eens F1: de leerstof.'",
    "explanation": "Short version of MEER_HULP for input objects."
   },
   {
    "name": "SPIEK_TIP",
-   "line": 44,
+   "line": 149,
    "value_type": "Constant",
    "value_preview": "'Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraag.'",
    "explanation": ""
   },
   {
+   "name": "ACCENT_KLIK",
+   "line": 150,
+   "value_type": "Constant",
+   "value_preview": "'Klik: '",
+   "explanation": ""
+  },
+  {
    "name": "GEEN_TIPS",
-   "line": 45,
+   "line": 151,
    "value_type": "Constant",
    "value_preview": "'Geen tips in deze reeks.'",
    "explanation": ""
   },
   {
    "name": "BEWAARD",
-   "line": 46,
+   "line": 152,
    "value_type": "Constant",
    "value_preview": "'Je antwoord is bewaard.'",
    "explanation": ""
   },
   {
    "name": "NOG_NIET",
-   "line": 49,
+   "line": 155,
    "value_type": "Constant",
    "value_preview": "'Nog niet juist.'",
    "explanation": ""
   },
   {
    "name": "NOG_EENS",
-   "line": 50,
+   "line": 156,
    "value_type": "Constant",
    "value_preview": "' Probeer nog eens.'",
    "explanation": ""
   },
   {
    "name": "NOG_EENS_MAATJE",
-   "line": 51,
+   "line": 157,
    "value_type": "Constant",
    "value_preview": "'Probeer nog eens!'",
    "explanation": ""
   },
   {
    "name": "MAAK_KLAD",
-   "line": 52,
+   "line": 158,
    "value_type": "Constant",
    "value_preview": "' Maak eens klad (Tab): reken stap voor stap.'",
    "explanation": ""
   },
   {
    "name": "KLAD_NAKIJKEN",
-   "line": 53,
+   "line": 159,
    "value_type": "Constant",
    "value_preview": "' Kijk je klad nog eens na.'",
    "explanation": ""
@@ -163,10 +232,134 @@
  "classes": [],
  "functions": [
   {
+   "name": "hint_voor",
+   "qualname": "hint_voor",
+   "kind": "function",
+   "lines": [68, 75],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De hint onder het antwoordvak (HINTS). In de ASCII-modus zonder de snelcodes van Frans: é ziet er daar uit als e en accenten tellen er niet mee, dus \"e = e'\" zou onzin zijn (#177).",
+   "explanation": "The hint under the answer box; in ASCII mode without the Frans shortcuts (#177).",
+   "calls": [
+    {"target": "leeravontuur/kern/werkwijze.py::soort_hint", "lines": [72]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [357]},
+    {"caller": "tests/test_f9_frans.py::TestAscii.test_andere_hints_blijven", "lines": [71]},
+    {"caller": "tests/test_f9_frans.py::TestAscii.test_hint_zonder_snelcodes", "lines": [62, 64, 65, 66]},
+    {"caller": "tests/test_pdca_basis.py::TestHints.test_hoeken_noemt_de_woorden", "lines": [68]},
+    {
+     "caller": "tests/test_pdca_frans.py::TestGetalHintPerOnderwerp.test_hangt_af_van_het_leerjaar",
+     "lines": [62, 63]
+    },
+    {
+     "caller": "tests/test_pdca_frans.py::TestGetalHintPerOnderwerp.test_kommagetal_waar_het_kan",
+     "lines": [48]
+    },
+    {
+     "caller": "tests/test_pdca_frans.py::TestGetalHintPerOnderwerp.test_onbekend_onderwerp_houdt_de_volledige_hint",
+     "lines": [68]
+    },
+    {
+     "caller": "tests/test_pdca_frans.py::TestGetalHintPerOnderwerp.test_zelfde_hint_voor_elke_vraag_van_een_onderwerp",
+     "lines": [53]
+    },
+    {
+     "caller": "tests/test_pdca_frans.py::TestGetallenHint.test_een_getal_typen_zonder_komma_of_min",
+     "lines": [29]
+    },
+    {
+     "caller": "tests/test_pdca_frans.py::TestGetallenHint.test_wiskunde_tafels_zonder_kommagetal",
+     "lines": [36]
+    }
+   ]
+  },
+  {
+   "name": "soort_hint",
+   "qualname": "soort_hint",
+   "kind": "function",
+   "lines": [78, 94],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De sleutel in HINTS en ONLEESBAAR voor deze vraag: de soort invoer, of \"vergelijk_gelijk\" als ≤ en ≥ mogen.",
+   "explanation": "The key in HINTS and ONLEESBAAR for this question.",
+   "calls": [
+    {"target": "leeravontuur/kern/werkwijze.py::getal_soorten", "lines": [91]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["getattr", "hasattr", "isinstance", "str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/werkwijze.py::hint_voor", "lines": [72]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag._stel_gewoon.toets", "lines": [168]},
+    {"caller": "tests/test_bouwstenen.py::TestKern.test_vergelijken_met_gelijk", "lines": [62, 63]},
+    {
+     "caller": "tests/test_pdca_frans.py::TestGetallenHint.test_een_getal_typen_zonder_komma_of_min",
+     "lines": [28, 30]
+    },
+    {
+     "caller": "tests/test_pdca_frans.py::TestGetallenHint.test_wiskunde_tafels_zonder_kommagetal",
+     "lines": [37]
+    },
+    {
+     "caller": "tests/test_t5_woordenschat.py::TestDenkfouten.test_typen_krijgt_de_hint_voor_een_woord",
+     "lines": [175, 176]
+    }
+   ]
+  },
+  {
+   "name": "getal_soorten",
+   "qualname": "getal_soorten",
+   "kind": "function",
+   "lines": [101, 128],
+   "params": [
+    {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["functools.lru_cache(maxsize=None)"],
+   "docstring": "(kommagetallen?, negatieve getallen?) bij de antwoorden van dit onderwerp op dit leerjaar (#185): zo staat \"Kommagetal? …\" alleen onder een vraag waar dat kan, bv. niet bij de tafels. Per onderwerp en niet per vraag, anders verklapt de hin…",
+   "explanation": "Whether decimals and negatives can occur in this topic at this grade (#185).",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "o.maak",
+     "lines": [113],
+     "candidates": [
+      "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+      "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+     ],
+     "candidates_count": 3
+    }
+   ],
+   "external_calls": [
+    ".to_integral_value",
+    "decimal.Decimal",
+    "isinstance",
+    "leeravontuur.kern.catalogus.ONDERWERPEN.get",
+    "random.Random",
+    "range"
+   ],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/werkwijze.py::soort_hint", "lines": [91]}
+   ]
+  },
+  {
    "name": "tip_titel",
    "qualname": "tip_titel",
    "kind": "function",
-   "lines": [56, 60],
+   "lines": [162, 166],
    "params": [
     {"name": "nr", "kind": "positional", "default": null, "annotation": null},
     {"name": "aantal", "kind": "positional", "default": null, "annotation": null},
@@ -181,18 +374,21 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar._tip", "lines": [216]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar._tip", "lines": [231]},
     {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_tip", "lines": [36]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_tip_gewoon", "lines": [457]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_tip", "lines": [295]},
-    {"caller": "tests/test_werkwijze.py::TestTekstenInDeKern.test_tip_titel_en_nummer", "lines": [91, 92, 93]}
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_tip_gewoon", "lines": [525]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_tip", "lines": [298]},
+    {
+     "caller": "tests/test_werkwijze.py::TestTekstenInDeKern.test_tip_titel_en_nummer",
+     "lines": [104, 105, 106]
+    }
    ]
   },
   {
    "name": "tip_zonder_nummer",
    "qualname": "tip_zonder_nummer",
    "kind": "function",
-   "lines": [63, 65],
+   "lines": [169, 171],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -206,16 +402,17 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_tip", "lines": [31]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_tip_gewoon", "lines": [458]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_tip", "lines": [288]},
-    {"caller": "tests/test_werkwijze.py::TestTekstenInDeKern.test_tip_titel_en_nummer", "lines": [95]}
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.open_tip", "lines": [381]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_tip_gewoon", "lines": [526]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_tip", "lines": [291]},
+    {"caller": "tests/test_werkwijze.py::TestTekstenInDeKern.test_tip_titel_en_nummer", "lines": [108]}
    ]
   },
   {
    "name": "kop_goed",
    "qualname": "kop_goed",
    "kind": "function",
-   "lines": [68, 69],
+   "lines": [174, 175],
    "params": [
     {"name": "lof", "kind": "positional", "default": null, "annotation": null},
     {"name": "extra", "kind": "positional", "default": null, "annotation": null}
@@ -229,19 +426,52 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.nagekeken", "lines": [199]},
-    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag._stel_rooster.toets", "lines": [87]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.nagekeken", "lines": [213]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag._stel_rooster.toets", "lines": [104]},
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken._stel_vraagstuk.toets",
-     "lines": [110]
+     "lines": [113]
     }
+   ]
+  },
+  {
+   "name": "met_punt",
+   "qualname": "met_punt",
+   "kind": "function",
+   "lines": [178, 181],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een punt achter een zin, maar niet als er al een leesteken staat (\"a) Kom hier!\", geen \"Kom hier!.\").",
+   "explanation": "A full stop after a sentence, unless it already ends in punctuation.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.uitleg_auto", "lines": [176]},
+    {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.uitleg", "lines": [113]},
+    {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.uitleg", "lines": [365, 368]},
+    {
+     "caller": "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.uitleg_auto",
+     "lines": [153]
+    },
+    {"caller": "leeravontuur/kern/taal/woordenschat.py::TaalEnMensen.uitleg_auto", "lines": [440]},
+    {
+     "caller": "leeravontuur/kern/taal/woordenschat.py::UitdrukkingenSpreekwoorden.uitleg_auto",
+     "lines": [371]
+    },
+    {"caller": "leeravontuur/kern/taal/woordenschat.py::WoordenMaken.uitleg_auto", "lines": [249]},
+    {"caller": "leeravontuur/kern/werkwijze.py::kop_fout", "lines": [188]}
    ]
   },
   {
    "name": "kop_fout",
    "qualname": "kop_fout",
    "kind": "function",
-   "lines": [72, 74],
+   "lines": [184, 188],
    "params": [
     {"name": "verwacht", "kind": "positional", "default": null, "annotation": null},
     {"name": "extra", "kind": "positional", "default": null, "annotation": null}
@@ -250,25 +480,31 @@
    "decorators": [],
    "docstring": "Na een fout antwoord; verwacht = None: het juiste antwoord staat eronder (Taal).",
    "explanation": "Heading after a wrong answer, with the expected answer or, for Taal, without it.",
-   "calls": [],
+   "calls": [
+    {"target": "leeravontuur/kern/werkwijze.py::met_punt", "lines": [188]}
+   ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.nagekeken", "lines": [204]},
-    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag._stel_rooster.toets", "lines": [92]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.nagekeken", "lines": [219]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag._stel_rooster.toets", "lines": [111]},
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken._stel_vraagstuk.toets",
-     "lines": [111]
+     "lines": [114]
     },
-    {"caller": "tests/test_werkwijze.py::TestTekstenInDeKern.test_tip_titel_en_nummer", "lines": [96, 97]}
+    {
+     "caller": "tests/test_t7_zinsontleding.py::TestPunt.test_geen_dubbele_punt_na_een_zin",
+     "lines": [192, 193, 194]
+    },
+    {"caller": "tests/test_werkwijze.py::TestTekstenInDeKern.test_tip_titel_en_nummer", "lines": [109, 110]}
    ]
   },
   {
    "name": "kop_onderweg",
    "qualname": "kop_onderweg",
    "kind": "function",
-   "lines": [77, 79],
+   "lines": [191, 193],
    "params": [
     {"name": "fouten", "kind": "positional", "default": null, "annotation": null},
     {"name": "extra", "kind": "positional", "default": null, "annotation": null}
@@ -282,7 +518,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag._stel_rooster.toets", "lines": [89]}
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag._stel_rooster.toets", "lines": [107]}
    ]
   }
  ]

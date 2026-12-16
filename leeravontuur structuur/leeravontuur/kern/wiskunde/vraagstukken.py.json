@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/wiskunde/vraagstukken.py",
  "kind": "python",
  "layer": "kern",
- "lines": 1472,
- "source_sha256": "f001b309247f5671d18bfe87f6292f66c0983a709607c02f41e281e8bbbb93c7",
+ "lines": 1763,
+ "source_sha256": "b5b662831d46c88d01e89ca0fc46e9acb2c662fb781c2815e14e11a9a1f31c71",
  "purpose": "The word-problem machine: a calculation structure times a world times a wording times numbers, the automatic wrong paths, the klad check, and the topics Vraagstukken, Speurneus and Schatten.",
  "details": "A structure (Samen, Verschil, Groepen, ... 20 classes, as Python) chooses nice numbers and describes the solution as steps (operation, operands, what it finds, a hint without numbers, an explanation with numbers). A world (inhoud/vraagstukken/werelden.json) supplies words and realistic ranges (a baker with trays of rolls, a mason with rows of bricks); the wordings (zinnen.json, templates of kern/verhaal.py) make sentences, sometimes in another order or with a superfluous fact. The wrong paths (thinking errors) follow automatically from the steps (foute_paden). The topic is the structure, so repetition gives another world. Vraagstukken makes the questions (input kind 'vraagstuk', terminal/vraagstuk.py); Speurneus (another child's klad with one fault or none; method chosen at run time with getattr('_' + kind) at line 1213) and Schatten (estimate, can this be right) build on it. The klad is checked by analyseer_klad using kern/klad.analyseer, including the 'where does this number come from' rule. Names such as Snelheid, Schaal, Korting, BreukVan and Rest also exist as topic classes in other modules; here they are structures.",
  "module_docstring": "Vraagstukken: een verhaalmachine (rekenstructuur × wereld × verwoording × getallen) en het nakijken van het klad.",
@@ -48,7 +48,7 @@
   },
   {
    "module": "leeravontuur.kern.modellen",
-   "names": ["Gegeven", "Keuze", "Rekenstap", "Speur", "Verhaal"],
+   "names": ["Gegeven", "Keuze", "Rekenstap", "Speur", "Verhaal", "meerkeuze"],
    "alias": null,
    "line": 24,
    "resolves_to": ["leeravontuur/kern/modellen.py"],
@@ -81,49 +81,60 @@
  ],
  "imported_by": [
   "leeravontuur/kern/catalogus.py",
+  "leeravontuur/kern/wiskunde/cijferen.py",
+  "leeravontuur/kern/wiskunde/verhoudingen.py",
   "leeravontuur/terminal/curriculum/wiskunde.py",
   "leeravontuur/terminal/schatten.py",
   "leeravontuur/terminal/speurneus.py",
   "leeravontuur/terminal/vraagstuk.py",
   "leeravontuur/terminal/vraagstukvakken.py",
+  "tests/test_inzicht.py",
   "tests/test_klok.py",
   "tests/test_oefenscherm.py",
   "tests/test_schermen.py",
   "tests/test_stabiliteit.py",
   "tests/test_vraagstukken.py",
+  "tests/test_w6_structuren.py",
+  "tests/test_w7_aanvullingen.py",
+  "tests/test_w8_aanvullingen.py",
   "tests/test_werkwijze.py"
  ],
  "module_calls": [
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [1145, 1322, 1434]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::BreukVan", "lines": [797]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Gemiddelde", "lines": [797]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Groepen", "lines": [796]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Korting", "lines": [797]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Lint", "lines": [798]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Omtrek", "lines": [797]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::PerKg", "lines": [797]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::PerStuk", "lines": [798]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Recept", "lines": [797]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Rest", "lines": [796]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Samen", "lines": [796]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::SamenDelen", "lines": [796]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Schaal", "lines": [798]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Snelheid", "lines": [798]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Sparen", "lines": [797]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Tegels", "lines": [798]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Tijdsduur", "lines": [798]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::TweeSoorten", "lines": [796]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Verschil", "lines": [796]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Wisselgeld", "lines": [796]},
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [1319, 1496, 1722]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::BreukVan", "lines": [964]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Dichtheid", "lines": [966]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Gemiddelde", "lines": [964]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Groei", "lines": [966]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Groepen", "lines": [963]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Intrest", "lines": [966]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Korting", "lines": [964]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Lint", "lines": [965]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Mengsel", "lines": [965]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Omtrek", "lines": [964]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Ongelijk", "lines": [965]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::PerKg", "lines": [964]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::PerStuk", "lines": [965]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Recept", "lines": [964]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Rest", "lines": [963]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Samen", "lines": [963]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::SamenDelen", "lines": [963]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Schaal", "lines": [965]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Snelheid", "lines": [965]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Sparen", "lines": [964]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Tegels", "lines": [965]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Tijdsduur", "lines": [965]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::TweeSoorten", "lines": [963]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Verschil", "lines": [963]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Wisselgeld", "lines": [963]},
     {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_laad", "lines": [43, 44]}
    ],
    "unresolved_calls": [
-    {"expr": "F", "lines": [1000], "candidates": [], "candidates_count": 0}
+    {"expr": "F", "lines": [1172], "candidates": [], "candidates_count": 0}
    ],
-   "external_calls": [".resolve", "pathlib.Path"],
+   "external_calls": [".read_text", ".resolve", "json.loads", "pathlib.Path"],
    "dynamic": []
   }
  ],
@@ -220,93 +231,124 @@
    "explanation": "Weekdays for the average structure."
   },
   {
+   "name": "STOFFEN",
+   "line": 921,
+   "value_type": "List",
+   "value_preview": "[('ijzer', '7.9'), ('aluminium', '2.7'), ('koper', '8.9'), ('goud', '…",
+   "explanation": ""
+  },
+  {
    "name": "STRUCTUREN",
-   "line": 796,
+   "line": 963,
    "value_type": "DictComp",
    "value_preview": "{s.id: s for s in [Samen(), Verschil(), Groepen(), Rest(), SamenDelen…",
    "explanation": "Structure id to structure instance."
   },
   {
    "name": "DENKFOUTEN",
-   "line": 802,
+   "line": 970,
    "value_type": "Dict",
    "value_preview": "{'vs_omzetten': 'niet (goed) omgezet naar de juiste eenheid', 'vs_ove…",
    "explanation": "All thinking-error codes of word problems with descriptions (including the generated 'wrong operation' codes)."
   },
   {
    "name": "OMREKENEN",
-   "line": 1000,
+   "line": 1172,
    "value_type": "Set",
    "value_preview": "{F(10), F(100), F(1000), F(60)}",
    "explanation": "Numbers a klad line may always use (10, 100, 1000, 60)."
   },
   {
    "name": "SPIEKBRIEF",
-   "line": 1033,
+   "line": 1207,
    "value_type": "List",
    "value_preview": "[('EEN VRAAGSTUK IN 4 STAPPEN', 'accent'), *[(f\" {s['nr']} {s['naam']…",
    "explanation": "The word-problem cheat sheet."
   },
   {
    "name": "VRAAGSTUKKEN",
-   "line": 1145,
+   "line": 1319,
    "value_type": "Call",
    "value_preview": "Vraagstukken()",
    "explanation": "The one instance of the main topic."
   },
   {
    "name": "REKENFOUT",
-   "line": 1150,
+   "line": 1324,
    "value_type": "Constant",
    "value_preview": "'een rekenfout: de uitkomst van die regel klopt niet'",
    "explanation": "Reason text for a calculation error."
   },
   {
    "name": "SPEUR_CODES",
-   "line": 1151,
+   "line": 1325,
    "value_type": "Set",
    "value_preview": "{'vs_tussenstap', 'vs_stap_vergeten', 'vs_omzetten', 'vs_overbodig', …",
    "explanation": "Thinking-error codes the Speurneus can show."
   },
   {
    "name": "REDENEN",
-   "line": 1153,
+   "line": 1327,
    "value_type": "List",
    "value_preview": "[REKENFOUT, DENKFOUTEN['vs_tussenstap'], DENKFOUTEN['vs_overbodig'], …",
    "explanation": "Reasons offered in the Speurneus."
   },
   {
    "name": "SPEURNEUS",
-   "line": 1322,
+   "line": 1496,
    "value_type": "Call",
    "value_preview": "Speurneus()",
    "explanation": "The one instance of the Speurneus topic."
   },
   {
+   "name": "KAAL",
+   "line": 1511,
+   "value_type": "Tuple",
+   "value_preview": "('bewerking', 'genoeg', 'grootte', 'aantal')",
+   "explanation": ""
+  },
+  {
+   "name": "GROOTTEORDE",
+   "line": 1512,
+   "value_type": "Subscript",
+   "value_preview": "json.loads((MAP / 'grootteorde.json').read_text(encoding='utf-8'))['v…",
+   "explanation": ""
+  },
+  {"name": "STIP_RIJEN", "line": 1513, "value_type": "Tuple", "value_preview": "(6, 44)", "explanation": ""},
+  {"name": "STIP_BREED", "line": 1513, "value_type": "Tuple", "value_preview": "(6, 44)", "explanation": ""},
+  {"name": "STIP_ZICHTBAAR", "line": 1514, "value_type": "Constant", "value_preview": "3", "explanation": ""},
+  {
+   "name": "DINGEN",
+   "line": 1515,
+   "value_type": "List",
+   "value_preview": "['schriften', 'boeken', 'potten verf', 'zakjes snoep', 'tickets', 'ba…",
+   "explanation": ""
+  },
+  {
    "name": "SCHATTEN",
-   "line": 1434,
+   "line": 1722,
    "value_type": "Call",
    "value_preview": "Schatten()",
    "explanation": "The one instance of the estimating topic."
   },
   {
    "name": "ALLE",
-   "line": 1435,
+   "line": 1723,
    "value_type": "List",
    "value_preview": "[VRAAGSTUKKEN, SPEURNEUS, SCHATTEN]",
    "explanation": "List of the three topics."
   },
-  {"name": "AANTAL_TIPS", "line": 1440, "value_type": "Constant", "value_preview": "4", "explanation": ""},
+  {"name": "AANTAL_TIPS", "line": 1728, "value_type": "Constant", "value_preview": "4", "explanation": ""},
   {
    "name": "OPWOORD",
-   "line": 1441,
+   "line": 1729,
    "value_type": "Dict",
    "value_preview": "{'+': 'optellen', '−': 'aftrekken', '×': 'vermenigvuldigen', ':': 'de…",
-   "explanation": "Operation symbol to a word, used in tip 3 ('Daarna: delen, ...')."
+   "explanation": ""
   },
   {
    "name": "GEEN_TIPS_MEER",
-   "line": 1443,
+   "line": 1731,
    "value_type": "Constant",
    "value_preview": "'Meer tips zijn er niet. Probeer iets en kijk na het nakijken naar de…",
    "explanation": ""
@@ -348,22 +390,24 @@
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal", "lines": [128]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap", "lines": [147, 150]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::BreukVan.bouw", "lines": [542]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Gemiddelde.bouw", "lines": [606]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Gemiddelde.bouw", "lines": [608]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Gemiddelde.terug", "lines": [632]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Groei.bouw", "lines": [909]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Groepen.bouw", "lines": [294]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Korting.bouw", "lines": [467]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Lint.bouw", "lines": [708]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Lint.bouw", "lines": [734]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Omtrek.bouw", "lines": [569]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::PerKg.bouw", "lines": [439]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::PerStuk.bouw", "lines": [730, 738]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::PerStuk.bouw", "lines": [756, 764]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Rest.bouw", "lines": [327]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Samen.bouw", "lines": [232, 236]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::SamenDelen.bouw", "lines": [358]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Sparen.bouw", "lines": [493]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Tegels.bouw", "lines": [661]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Tijdsduur.bouw", "lines": [761, 788]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Tegels.bouw", "lines": [687]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Tijdsduur.bouw", "lines": [787, 814]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::TweeSoorten.bouw", "lines": [410]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::_briefje", "lines": [375]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [969, 972]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [1141, 1144]}
    ],
    "methods": []
   },
@@ -384,7 +428,7 @@
     {"name": "controle", "line": 118, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [931]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [1103]}
    ],
    "methods": [
     {
@@ -407,7 +451,7 @@
      "external_calls": ["set"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [931]}
+      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [1103]}
      ]
     },
     {
@@ -710,7 +754,7 @@
    "explanation": "Structure 'samen tellen': together (a + b), the missing part (total minus a part) or the rest of a total after two parts (the child's 'apple' case), with the thinking error that subtracting the two parts from each other is caught.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [796]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [963]}
    ],
    "methods": [
     {
@@ -779,7 +823,7 @@
    "explanation": "Structure 'verschil en vergelijken': how many more, or more/less than (watching the signal word 'minder').",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [796]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [963]}
    ],
    "methods": [
     {
@@ -852,7 +896,7 @@
    "explanation": "Structure 'groepjes': groups times per group (total), total divided by groups, or total divided by per group.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [796]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [963]}
    ],
    "methods": [
     {
@@ -920,7 +964,7 @@
    "explanation": "Structure 'delen met rest': the remainder, the number of full groups, or the number of containers needed.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [796]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [963]}
    ],
    "methods": [
     {
@@ -995,7 +1039,7 @@
    "explanation": "Structure 'samen en dan eerlijk verdelen': add first, then share equally.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [796]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [963]}
    ],
    "methods": [
     {
@@ -1063,7 +1107,7 @@
    "explanation": "Structure 'wisselgeld': change from a note, for one thing or several.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [796]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [963]}
    ],
    "methods": [
     {
@@ -1137,7 +1181,7 @@
    "explanation": "Structure 'twee soorten kopen': two products with counts and prices, total or change.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [796]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [963]}
    ],
    "methods": [
     {
@@ -1213,7 +1257,7 @@
    "explanation": "Structure 'prijs per kg': convert grams to kg, multiply by the price, optionally change.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [797]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [964]}
    ],
    "methods": [
     {
@@ -1289,7 +1333,7 @@
    "explanation": "Structure 'korting': percent discount of a price (a percentage step then subtract), with the 'percent read as euro' error.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [797]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [964]}
    ],
    "methods": [
     {
@@ -1365,7 +1409,7 @@
    "explanation": "Structure 'sparen': how many weeks to save for a price (rounding up).",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [797]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [964]}
    ],
    "methods": [
     {
@@ -1433,7 +1477,7 @@
    "explanation": "Structure 'recept': scale a recipe from n1 persons to n2 persons (divide then multiply).",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [797]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [964]}
    ],
    "methods": [
     {
@@ -1499,7 +1543,7 @@
    "explanation": "Structure 'een breuk van een aantal': divide by the denominator, multiply by the numerator, optionally the other part.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [797]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [964]}
    ],
    "methods": [
     {
@@ -1569,7 +1613,7 @@
    "explanation": "Structure 'omtrek': perimeter of a rectangle (and its price per metre), with the 'area instead of perimeter' error.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [797]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [964]}
    ],
    "methods": [
     {
@@ -1643,21 +1687,21 @@
   {
    "name": "Gemiddelde",
    "qualname": "Gemiddelde",
-   "lines": [593, 618],
+   "lines": [593, 644],
    "bases": ["Structuur"],
    "decorators": [],
    "docstring": "",
    "explanation": "Structure 'gemiddelde': average of 3 or 4 days (sum then divide), with the 'wrong divisor' error.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [797]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [964]}
    ],
    "methods": [
     {
      "name": "bouw",
      "qualname": "Gemiddelde.bouw",
      "kind": "method",
-     "lines": [596, 618],
+     "lines": [596, 620],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "b", "kind": "positional", "default": null, "annotation": null},
@@ -1669,32 +1713,33 @@
      "docstring": "",
      "explanation": "Puts the data and steps of the structure's variants into the builder for a world item.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Opnieuw", "lines": [606]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [615]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Gemiddelde.terug", "lines": [598]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Opnieuw", "lines": [608]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [617]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [615, 616], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [617, 618], "candidates": [], "candidates_count": 0},
       {
        "expr": "b.geg",
-       "lines": [609],
+       "lines": [611],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg"],
        "candidates_count": 1
       },
       {
        "expr": "b.getal",
-       "lines": [601],
+       "lines": [603],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal"],
        "candidates_count": 1
       },
       {
        "expr": "b.kan",
-       "lines": [618],
+       "lines": [620],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.kan"],
        "candidates_count": 1
       },
       {
        "expr": "b.stap",
-       "lines": [610, 612],
+       "lines": [612, 614],
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
@@ -1707,27 +1752,82 @@
      "external_calls": [".randint", "enumerate", "len", "list", "max", "min", "range", "set", "str", "sum", "zip"],
      "dynamic": [],
      "called_by": []
+    },
+    {
+     "name": "terug",
+     "qualname": "Gemiddelde.terug",
+     "kind": "method",
+     "lines": [622, 644],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "b", "kind": "positional", "default": null, "annotation": null},
+      {"name": "item", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "W6 (0.51): het gemiddelde is gegeven, één dag ontbreekt.",
+     "explanation": "W6 (0.51): the average is given and one day is missing.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Opnieuw", "lines": [632]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [642], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "b.geg",
+       "lines": [634, 635],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.getal",
+       "lines": [627],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.kan",
+       "lines": [644],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.kan"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.stap",
+       "lines": [636, 638, 640],
+       "candidates": [
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
+        "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
+       ],
+       "candidates_count": 4
+      }
+     ],
+     "external_calls": [".randint", "enumerate", "len", "max", "min", "range", "set", "str", "sum", "zip"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Gemiddelde.bouw", "lines": [598]}
+     ]
     }
    ]
   },
   {
    "name": "Snelheid",
    "qualname": "Snelheid",
-   "lines": [621, 652],
+   "lines": [647, 678],
    "bases": ["Structuur"],
    "decorators": [],
    "docstring": "",
    "explanation": "Structure 'snelheid, afstand en tijd': distance from speed and time (also minutes), or time from distance.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [798]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [965]}
    ],
    "methods": [
     {
      "name": "bouw",
      "qualname": "Snelheid.bouw",
      "kind": "method",
-     "lines": [624, 652],
+     "lines": [650, 678],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "b", "kind": "positional", "default": null, "annotation": null},
@@ -1739,31 +1839,31 @@
      "docstring": "",
      "explanation": "Puts the data and steps of the structure's variants into the builder for a world item.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [627]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [653]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [631], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [657], "candidates": [], "candidates_count": 0},
       {
        "expr": "b.geg",
-       "lines": [627, 630, 643, 648],
+       "lines": [653, 656, 669, 674],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg"],
        "candidates_count": 1
       },
       {
        "expr": "b.getal",
-       "lines": [626, 641],
+       "lines": [652, 667],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal"],
        "candidates_count": 1
       },
       {
        "expr": "b.kan",
-       "lines": [637, 639, 646, 652],
+       "lines": [663, 665, 672, 678],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.kan"],
        "candidates_count": 1
       },
       {
        "expr": "b.stap",
-       "lines": [631, 634, 644, 649],
+       "lines": [657, 660, 670, 675],
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
@@ -1782,21 +1882,21 @@
   {
    "name": "Tegels",
    "qualname": "Tegels",
-   "lines": [655, 680],
+   "lines": [681, 706],
    "bases": ["Structuur"],
    "decorators": [],
    "docstring": "",
    "explanation": "Structure 'oppervlakte (tegels)': area of a floor, then price or number of tiles, with the 'perimeter instead of area' error.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [798]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [965]}
    ],
    "methods": [
     {
      "name": "bouw",
      "qualname": "Tegels.bouw",
      "kind": "method",
-     "lines": [658, 680],
+     "lines": [684, 706],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "b", "kind": "positional", "default": null, "annotation": null},
@@ -1808,37 +1908,37 @@
      "docstring": "",
      "explanation": "Puts the data and steps of the structure's variants into the builder for a world item.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Opnieuw", "lines": [661]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Opnieuw", "lines": [687]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [678], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [704], "candidates": [], "candidates_count": 0},
       {
        "expr": "b.bedrag",
-       "lines": [667],
+       "lines": [693],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.bedrag"],
        "candidates_count": 1
       },
       {
        "expr": "b.geg",
-       "lines": [662, 663, 668, 674],
+       "lines": [688, 689, 694, 700],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg"],
        "candidates_count": 1
       },
       {
        "expr": "b.getal",
-       "lines": [659, 673],
+       "lines": [685, 699],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal"],
        "candidates_count": 1
       },
       {
        "expr": "b.kan",
-       "lines": [680],
+       "lines": [706],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.kan"],
        "candidates_count": 1
       },
       {
        "expr": "b.stap",
-       "lines": [664, 669, 675],
+       "lines": [690, 695, 701],
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
@@ -1857,21 +1957,21 @@
   {
    "name": "Schaal",
    "qualname": "Schaal",
-   "lines": [683, 697],
+   "lines": [709, 723],
    "bases": ["Structuur"],
    "decorators": [],
    "docstring": "",
    "explanation": "Structure 'schaal': real length in km from map centimetres and a scale.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [798]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [965]}
    ],
    "methods": [
     {
      "name": "bouw",
      "qualname": "Schaal.bouw",
      "kind": "method",
-     "lines": [686, 697],
+     "lines": [712, 723],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "b", "kind": "positional", "default": null, "annotation": null},
@@ -1883,31 +1983,31 @@
      "docstring": "",
      "explanation": "Puts the data and steps of the structure's variants into the builder for a world item.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [691, 694]}
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [717, 720]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [695, 697], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [721, 723], "candidates": [], "candidates_count": 0},
       {
        "expr": "b.geg",
-       "lines": [690, 691],
+       "lines": [716, 717],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg"],
        "candidates_count": 1
       },
       {
        "expr": "b.getal",
-       "lines": [688],
+       "lines": [714],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal"],
        "candidates_count": 1
       },
       {
        "expr": "b.kan",
-       "lines": [697],
+       "lines": [723],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.kan"],
        "candidates_count": 1
       },
       {
        "expr": "b.stap",
-       "lines": [692, 695],
+       "lines": [718, 721],
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
@@ -1926,21 +2026,21 @@
   {
    "name": "Lint",
    "qualname": "Lint",
-   "lines": [700, 720],
+   "lines": [726, 746],
    "bases": ["Structuur"],
    "decorators": [],
    "docstring": "",
    "explanation": "Structure 'in stukken knippen': convert metres to cm, then the number of pieces or the leftover.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [798]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [965]}
    ],
    "methods": [
     {
      "name": "bouw",
      "qualname": "Lint.bouw",
      "kind": "method",
-     "lines": [703, 720],
+     "lines": [729, 746],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "b", "kind": "positional", "default": null, "annotation": null},
@@ -1952,30 +2052,30 @@
      "docstring": "",
      "explanation": "Puts the data and steps of the structure's variants into the builder for a world item.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Opnieuw", "lines": [708]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Opnieuw", "lines": [734]}
      ],
      "unresolved_calls": [
       {
        "expr": "b.geg",
-       "lines": [709, 710],
+       "lines": [735, 736],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg"],
        "candidates_count": 1
       },
       {
        "expr": "b.getal",
-       "lines": [705],
+       "lines": [731],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal"],
        "candidates_count": 1
       },
       {
        "expr": "b.kan",
-       "lines": [716, 720],
+       "lines": [742, 746],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.kan"],
        "candidates_count": 1
       },
       {
        "expr": "b.stap",
-       "lines": [711, 714, 718],
+       "lines": [737, 740, 744],
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
@@ -1994,21 +2094,21 @@
   {
    "name": "PerStuk",
    "qualname": "PerStuk",
-   "lines": [723, 747],
+   "lines": [749, 773],
    "bases": ["Structuur"],
    "decorators": [],
    "docstring": "",
    "explanation": "Structure 'de prijs van één (regel van drie)': price of one from a multi-pack, optionally for another number.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [798]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [965]}
    ],
    "methods": [
     {
      "name": "bouw",
      "qualname": "PerStuk.bouw",
      "kind": "method",
-     "lines": [726, 747],
+     "lines": [752, 773],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "b", "kind": "positional", "default": null, "annotation": null},
@@ -2020,36 +2120,36 @@
      "docstring": "",
      "explanation": "Puts the data and steps of the structure's variants into the builder for a world item.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Opnieuw", "lines": [730, 738]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Opnieuw", "lines": [756, 764]}
      ],
      "unresolved_calls": [
       {
        "expr": "b.bedrag",
-       "lines": [727],
+       "lines": [753],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.bedrag"],
        "candidates_count": 1
       },
       {
        "expr": "b.geg",
-       "lines": [731, 732, 739],
+       "lines": [757, 758, 765],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg"],
        "candidates_count": 1
       },
       {
        "expr": "b.getal",
-       "lines": [728, 736],
+       "lines": [754, 762],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal"],
        "candidates_count": 1
       },
       {
        "expr": "b.kan",
-       "lines": [743, 745, 747],
+       "lines": [769, 771, 773],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.kan"],
        "candidates_count": 1
       },
       {
        "expr": "b.stap",
-       "lines": [733, 740],
+       "lines": [759, 766],
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
@@ -2068,21 +2168,21 @@
   {
    "name": "Tijdsduur",
    "qualname": "Tijdsduur",
-   "lines": [750, 793],
+   "lines": [776, 819],
    "bases": ["Structuur"],
    "decorators": [],
    "docstring": "Tijdstippen en tijdsduur (alles in minuten na middernacht).",
    "explanation": "Structure 'tijdsduur en aankomstuur': duration, start time, arrival time or a two-part trip, all in minutes after midnight.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [798]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [965]}
    ],
    "methods": [
     {
      "name": "bouw",
      "qualname": "Tijdsduur.bouw",
      "kind": "method",
-     "lines": [754, 793],
+     "lines": [780, 819],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "b", "kind": "positional", "default": null, "annotation": null},
@@ -2094,31 +2194,31 @@
      "docstring": "",
      "explanation": "Puts the data and steps of the structure's variants into the builder for a world item.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Opnieuw", "lines": [761, 788]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Opnieuw", "lines": [787, 814]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [775, 784], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [801, 810], "candidates": [], "candidates_count": 0},
       {
        "expr": "b.geg",
-       "lines": [763, 764, 770, 771, 778, 779, 789],
+       "lines": [789, 790, 796, 797, 804, 805, 815],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg"],
        "candidates_count": 1
       },
       {
        "expr": "b.getal",
-       "lines": [758, 759, 786],
+       "lines": [784, 785, 812],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal"],
        "candidates_count": 1
       },
       {
        "expr": "b.kan",
-       "lines": [768, 776, 793],
+       "lines": [794, 802, 819],
        "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.kan"],
        "candidates_count": 1
       },
       {
        "expr": "b.stap",
-       "lines": [765, 772, 780, 790],
+       "lines": [791, 798, 806, 816],
        "candidates": [
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
         "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
@@ -2135,26 +2235,381 @@
    ]
   },
   {
+   "name": "Ongelijk",
+   "qualname": "Ongelijk",
+   "lines": [824, 853],
+   "bases": ["Structuur"],
+   "decorators": [],
+   "docstring": "Ongelijk verdelen: de een krijgt er een aantal meer, of dubbel zoveel.",
+   "explanation": "Unequal sharing: one gets a number more, or twice as much.",
+   "attributes": [],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [965]}
+   ],
+   "methods": [
+    {
+     "name": "bouw",
+     "qualname": "Ongelijk.bouw",
+     "kind": "method",
+     "lines": [828, 853],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "b", "kind": "positional", "default": null, "annotation": null},
+      {"name": "variant", "kind": "positional", "default": null, "annotation": null},
+      {"name": "item", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Builds an unequal-sharing problem (one gets more, or twice as much).",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_naam", "lines": [830]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [849]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [839, 849, 850, 852], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "b.geg",
+       "lines": [835, 844, 845],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.getal",
+       "lines": [833, 843],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.kan",
+       "lines": [841, 853],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.kan"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.stap",
+       "lines": [836, 838, 846, 848],
+       "candidates": [
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
+        "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
+       ],
+       "candidates_count": 4
+      }
+     ],
+     "external_calls": ["max", "min"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Mengsel",
+   "qualname": "Mengsel",
+   "lines": [856, 878],
+   "bases": ["Structuur"],
+   "decorators": [],
+   "docstring": "Een mengsel: zoveel van het ene met zoveel van het andere; hoeveel voor een grotere hoeveelheid?",
+   "explanation": "A mixture: so much of one with so much of the other.",
+   "attributes": [],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [965]}
+   ],
+   "methods": [
+    {
+     "name": "bouw",
+     "qualname": "Mengsel.bouw",
+     "kind": "method",
+     "lines": [860, 878],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "b", "kind": "positional", "default": null, "annotation": null},
+      {"name": "variant", "kind": "positional", "default": null, "annotation": null},
+      {"name": "item", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Builds a mixture problem: scale up the parts to a larger whole.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [875]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [875, 876], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "b.geg",
+       "lines": [866, 867, 868],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.getal",
+       "lines": [863, 864, 865],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.kan",
+       "lines": [878],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.kan"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.stap",
+       "lines": [869, 871, 873],
+       "candidates": [
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
+        "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
+       ],
+       "candidates_count": 4
+      }
+     ],
+     "external_calls": ["min"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Intrest",
+   "qualname": "Intrest",
+   "lines": [881, 898],
+   "bases": ["Structuur"],
+   "decorators": [],
+   "docstring": "Intrest op een spaarrekening (1 jaar).",
+   "explanation": "Interest on a savings account (1 year).",
+   "attributes": [],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [966]}
+   ],
+   "methods": [
+    {
+     "name": "bouw",
+     "qualname": "Intrest.bouw",
+     "kind": "method",
+     "lines": [885, 898],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "b", "kind": "positional", "default": null, "annotation": null},
+      {"name": "variant", "kind": "positional", "default": null, "annotation": null},
+      {"name": "item", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Builds a one-year interest problem.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [894], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "b.geg",
+       "lines": [888, 889],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.getal",
+       "lines": [887],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.kan",
+       "lines": [896, 898],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.kan"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.stap",
+       "lines": [890, 893],
+       "candidates": [
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
+        "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
+       ],
+       "candidates_count": 4
+      },
+      {
+       "expr": "b.t",
+       "lines": [894],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.t"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".choice", "str"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Groei",
+   "qualname": "Groei",
+   "lines": [901, 917],
+   "bases": ["Structuur"],
+   "decorators": [],
+   "docstring": "Een groeipercentage: de prijs stijgt met zoveel procent.",
+   "explanation": "A growth percentage: the price goes up by a percentage.",
+   "attributes": [],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [966]}
+   ],
+   "methods": [
+    {
+     "name": "bouw",
+     "qualname": "Groei.bouw",
+     "kind": "method",
+     "lines": [905, 917],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "b", "kind": "positional", "default": null, "annotation": null},
+      {"name": "variant", "kind": "positional", "default": null, "annotation": null},
+      {"name": "item", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Builds a growth-percentage problem (at most 25 %, neat amounts).",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Opnieuw", "lines": [909]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [908]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [908, 915], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "b.geg",
+       "lines": [910, 911],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.getal",
+       "lines": [907],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.kan",
+       "lines": [917],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.kan"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.stap",
+       "lines": [912, 914],
+       "candidates": [
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
+        "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
+       ],
+       "candidates_count": 4
+      },
+      {
+       "expr": "b.t",
+       "lines": [915],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.t"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".choice", "str"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Dichtheid",
+   "qualname": "Dichtheid",
+   "lines": [925, 960],
+   "bases": ["Structuur"],
+   "decorators": [],
+   "docstring": "Dichtheid: 1 cm³ van een stof weegt zoveel gram; hoeveel weegt een blokje (massa), hoe groot is het (volume), of eerst het volume van een balk en dan de massa (balk).",
+   "explanation": "Density: 1 cm³ of a substance weighs so many grams.",
+   "attributes": [],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::<module>", "lines": [966]}
+   ],
+   "methods": [
+    {
+     "name": "bouw",
+     "qualname": "Dichtheid.bouw",
+     "kind": "method",
+     "lines": [930, 960],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "b", "kind": "positional", "default": null, "annotation": null},
+      {"name": "variant", "kind": "positional", "default": null, "annotation": null},
+      {"name": "item", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Builds a density problem: mass, volume, or first a cuboid's volume and then its mass.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [932], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "b.geg",
+       "lines": [936, 937, 938, 939, 947, 949, 954],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.getal",
+       "lines": [935, 946],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.kan",
+       "lines": [944, 952, 958, 960],
+       "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.kan"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.stap",
+       "lines": [940, 942, 950, 955],
+       "candidates": [
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
+        "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap",
+        "leeravontuur/terminal/rooster.py::RoosterInvoer.stap",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.stap"
+       ],
+       "candidates_count": 4
+      }
+     ],
+     "external_calls": [".choice"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
    "name": "Vraagstukken",
    "qualname": "Vraagstukken",
-   "lines": [1060, 1142],
+   "lines": [1234, 1316],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.vraagstukken.oplossen: word problems from structure x world x wording (a long question, input kind 'vraagstuk').",
    "attributes": [
-    {"name": "id", "line": 1061, "scope": "class", "value_preview": "'wiskunde.vraagstukken.oplossen'"},
-    {"name": "lang", "line": 1062, "scope": "class", "value_preview": "True"},
-    {"name": "naam", "line": 1063, "scope": "class", "value_preview": "'Vraagstukken oplossen'"},
-    {"name": "spiek_kop", "line": 1064, "scope": "class", "value_preview": "'EEN VRAAGSTUK IN 4 STAPPEN'"},
+    {"name": "id", "line": 1235, "scope": "class", "value_preview": "'wiskunde.vraagstukken.oplossen'"},
+    {"name": "lang", "line": 1236, "scope": "class", "value_preview": "True"},
+    {"name": "naam", "line": 1237, "scope": "class", "value_preview": "'Vraagstukken oplossen'"},
+    {"name": "spiek_kop", "line": 1238, "scope": "class", "value_preview": "'EEN VRAAGSTUK IN 4 STAPPEN'"},
     {
      "name": "omschrijving",
-     "line": 1065,
+     "line": 1239,
      "scope": "class",
      "value_preview": "'verhaaltjes lezen, plannen, rekenen in je klad en controle…"
     },
-    {"name": "denkfouten", "line": 1066, "scope": "class", "value_preview": "DENKFOUTEN"},
-    {"name": "vast", "line": 1067, "scope": "class", "value_preview": "('structuur', 'variant')"}
+    {"name": "denkfouten", "line": 1240, "scope": "class", "value_preview": "DENKFOUTEN"},
+    {"name": "vast", "line": 1241, "scope": "class", "value_preview": "('structuur', 'variant')"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -2162,7 +2617,7 @@
      "name": "keuzes",
      "qualname": "Vraagstukken.keuzes",
      "kind": "method",
-     "lines": [1069, 1070],
+     "lines": [1243, 1244],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null}
@@ -2176,15 +2631,15 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.kies_onderwerp", "lines": [1073]},
-      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.maak_met", "lines": [1078]}
+      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.kies_onderwerp", "lines": [1247]},
+      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.maak_met", "lines": [1252]}
      ]
     },
     {
      "name": "kies_onderwerp",
      "qualname": "Vraagstukken.kies_onderwerp",
      "kind": "method",
-     "lines": [1072, 1075],
+     "lines": [1246, 1249],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
@@ -2196,7 +2651,7 @@
      "docstring": "",
      "explanation": "Chooses a structure, weighted by past mistakes.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.keuzes", "lines": [1073]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.keuzes", "lines": [1247]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choices", "sorted"],
@@ -2207,7 +2662,7 @@
      "name": "maak_met",
      "qualname": "Vraagstukken.maak_met",
      "kind": "method",
-     "lines": [1077, 1099],
+     "lines": [1251, 1273],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -2219,11 +2674,11 @@
      "docstring": "",
      "explanation": "Up to 300 tries: chooses a structure and variant (from repetition data or random), a world and item, builds the story with stel_samen and returns the Vraag with input kind 'vraagstuk', the Verhaal as model and the right answer text.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1096]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.keuzes", "lines": [1078]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_items", "lines": [1087]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [1090]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::tekst_getal", "lines": [1094]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1270]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.keuzes", "lines": [1252]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_items", "lines": [1261]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [1264]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::tekst_getal", "lines": [1268]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice", "RuntimeError", "range", "sorted"],
@@ -2234,7 +2689,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "Vraagstukken.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [1101, 1103],
+     "lines": [1275, 1277],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -2253,7 +2708,7 @@
      "name": "lees",
      "qualname": "Vraagstukken.lees",
      "kind": "method",
-     "lines": [1105, 1106],
+     "lines": [1279, 1280],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
@@ -2263,7 +2718,7 @@
      "docstring": "",
      "explanation": "Reads a typed answer with lees_antwoord.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::lees_antwoord", "lines": [1106]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::lees_antwoord", "lines": [1280]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -2274,7 +2729,7 @@
      "name": "lees_vraag",
      "qualname": "Vraagstukken.lees_vraag",
      "kind": "method",
-     "lines": [1108, 1114],
+     "lines": [1282, 1288],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -2285,9 +2740,9 @@
      "docstring": "",
      "explanation": "Reads the answer as a clock time, a duration (or minutes) or a number depending on the story's answer kind.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/grootheden.py::lees_duur", "lines": [1113]},
-      {"target": "leeravontuur/kern/wiskunde/grootheden.py::lees_klok", "lines": [1111]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::lees_antwoord", "lines": [1113, 1114]}
+      {"target": "leeravontuur/kern/wiskunde/grootheden.py::lees_duur", "lines": [1287]},
+      {"target": "leeravontuur/kern/wiskunde/grootheden.py::lees_klok", "lines": [1285]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::lees_antwoord", "lines": [1287, 1288]}
      ],
      "unresolved_calls": [],
      "external_calls": ["getattr"],
@@ -2298,7 +2753,7 @@
      "name": "diagnose",
      "qualname": "Vraagstukken.diagnose",
      "kind": "method",
-     "lines": [1116, 1128],
+     "lines": [1290, 1302],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -2310,7 +2765,7 @@
      "explanation": "The wrong path whose final value equals the answer, or 'vs_kan_niet' when the answer is outside the plausibility range.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "F", "lines": [1120], "candidates": [], "candidates_count": 0}
+      {"expr": "F", "lines": [1294], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["next"],
      "dynamic": [],
@@ -2320,7 +2775,7 @@
      "name": "uitleg",
      "qualname": "Vraagstukken.uitleg",
      "kind": "method",
-     "lines": [1130, 1136],
+     "lines": [1304, 1310],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -2330,7 +2785,7 @@
      "docstring": "",
      "explanation": "What was asked, each step with its line and reason, and the answer sentence.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::antwoordzin", "lines": [1135]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::antwoordzin", "lines": [1309]}
      ],
      "unresolved_calls": [],
      "external_calls": ["enumerate"],
@@ -2341,7 +2796,7 @@
      "name": "tip",
      "qualname": "Vraagstukken.tip",
      "kind": "method",
-     "lines": [1138, 1139],
+     "lines": [1312, 1313],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -2360,7 +2815,7 @@
      "name": "spiekbrief",
      "qualname": "Vraagstukken.spiekbrief",
      "kind": "method",
-     "lines": [1141, 1142],
+     "lines": [1315, 1316],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2379,29 +2834,29 @@
   {
    "name": "Speurneus",
    "qualname": "Speurneus",
-   "lines": [1187, 1319],
+   "lines": [1361, 1493],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.vraagstukken.speurneus: find the error in another child's klad (a long question).",
    "attributes": [
-    {"name": "id", "line": 1188, "scope": "class", "value_preview": "'wiskunde.vraagstukken.speurneus'"},
-    {"name": "lang", "line": 1189, "scope": "class", "value_preview": "True"},
-    {"name": "naam", "line": 1190, "scope": "class", "value_preview": "'Speurneus: zoek de fout'"},
-    {"name": "spiek_kop", "line": 1191, "scope": "class", "value_preview": "'IN HET KLAD'"},
+    {"name": "id", "line": 1362, "scope": "class", "value_preview": "'wiskunde.vraagstukken.speurneus'"},
+    {"name": "lang", "line": 1363, "scope": "class", "value_preview": "True"},
+    {"name": "naam", "line": 1364, "scope": "class", "value_preview": "'Speurneus: zoek de fout'"},
+    {"name": "spiek_kop", "line": 1365, "scope": "class", "value_preview": "'IN HET KLAD'"},
     {
      "name": "omschrijving",
-     "line": 1192,
+     "line": 1366,
      "scope": "class",
      "value_preview": "'een ander kind loste het op: zit er een fout in, en waarom…"
     },
     {
      "name": "denkfouten",
-     "line": 1193,
+     "line": 1367,
      "scope": "class",
      "value_preview": "{'vs_speur_regel': 'de foute regel niet gevonden', 'vs_speu…"
     },
-    {"name": "vast", "line": 1195, "scope": "class", "value_preview": "('structuur', 'variant')"}
+    {"name": "vast", "line": 1369, "scope": "class", "value_preview": "('structuur', 'variant')"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -2409,7 +2864,7 @@
      "name": "kies_onderwerp",
      "qualname": "Speurneus.kies_onderwerp",
      "kind": "method",
-     "lines": [1197, 1198],
+     "lines": [1371, 1372],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
@@ -2422,7 +2877,7 @@
      "explanation": "Delegates to Vraagstukken.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "VRAAGSTUKKEN.kies_onderwerp", "lines": [1198], "candidates": [], "candidates_count": 9}
+      {"expr": "VRAAGSTUKKEN.kies_onderwerp", "lines": [1372], "candidates": [], "candidates_count": 21}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -2432,7 +2887,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "Speurneus.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [1200, 1202],
+     "lines": [1374, 1376],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -2451,7 +2906,7 @@
      "name": "maak_met",
      "qualname": "Speurneus.maak_met",
      "kind": "method",
-     "lines": [1204, 1231],
+     "lines": [1378, 1405],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -2463,16 +2918,16 @@
      "docstring": "",
      "explanation": "Makes a story of up to 4 steps, picks a kind of fault ('alles_juist', 'rekenfout' or 'denkfout', with weights) and builds another child's klad through the method named '_' + kind (chosen at run time with getattr, line 1213); makes three possible reasons and the right answer ('2b' = line 2, reason b, or '0' = all correct).",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Speur", "lines": [1228]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1229]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_naam", "lines": [1227]}
+      {"target": "leeravontuur/kern/modellen.py::Speur", "lines": [1402]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1403]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_naam", "lines": [1401]}
      ],
      "unresolved_calls": [
-      {"expr": "VRAAGSTUKKEN.maak_met", "lines": [1206], "candidates": [], "candidates_count": 39}
+      {"expr": "VRAAGSTUKKEN.maak_met", "lines": [1380], "candidates": [], "candidates_count": 62}
      ],
      "external_calls": [".choices", ".sample", ".shuffle", "RuntimeError", "getattr", "len", "range", "tuple"],
      "dynamic": [
-      {"kind": "getattr", "line": 1213, "expr": "getattr(self, '_' + soort)"}
+      {"kind": "getattr", "line": 1387, "expr": "getattr(self, '_' + soort)"}
      ],
      "called_by": []
     },
@@ -2480,7 +2935,7 @@
      "name": "_juiste_regels",
      "qualname": "Speurneus._juiste_regels",
      "kind": "staticmethod",
-     "lines": [1234, 1235],
+     "lines": [1408, 1409],
      "params": [
       {"name": "m", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2493,15 +2948,15 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._alles_juist", "lines": [1238]},
-      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._denkfout", "lines": [1270]}
+      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._alles_juist", "lines": [1412]},
+      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._denkfout", "lines": [1444]}
      ]
     },
     {
      "name": "_alles_juist",
      "qualname": "Speurneus._alles_juist",
      "kind": "method",
-     "lines": [1237, 1239],
+     "lines": [1411, 1413],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "m", "kind": "positional", "default": null, "annotation": null},
@@ -2513,8 +2968,8 @@
      "docstring": "",
      "explanation": "A klad without a fault.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._juiste_regels", "lines": [1238]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::antwoordzin", "lines": [1238]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._juiste_regels", "lines": [1412]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::antwoordzin", "lines": [1412]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -2525,7 +2980,7 @@
      "name": "_rekenfout",
      "qualname": "Speurneus._rekenfout",
      "kind": "method",
-     "lines": [1241, 1265],
+     "lines": [1415, 1439],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "m", "kind": "positional", "default": null, "annotation": null},
@@ -2537,15 +2992,15 @@
      "docstring": "",
      "explanation": "A klad with a calculation error in one line (the result off by 10, 60, a factor 10 and so on) and the later lines following from it.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_getal", "lines": [1264]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_reken_alles", "lines": [1253]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::antwoordzin", "lines": [1263]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [1250, 1263]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::regel_tekst", "lines": [1258, 1259]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_getal", "lines": [1438]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_reken_alles", "lines": [1427]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::antwoordzin", "lines": [1437]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [1424, 1437]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::regel_tekst", "lines": [1432, 1433]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [1263], "candidates": [], "candidates_count": 0},
-      {"expr": "F", "lines": [1247, 1252, 1256], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [1437], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [1421, 1426, 1430], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", "enumerate", "float", "isinstance", "len", "round"],
      "dynamic": [],
@@ -2555,7 +3010,7 @@
      "name": "_denkfout",
      "qualname": "Speurneus._denkfout",
      "kind": "method",
-     "lines": [1267, 1286],
+     "lines": [1441, 1460],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "m", "kind": "positional", "default": null, "annotation": null},
@@ -2567,13 +3022,13 @@
      "docstring": "",
      "explanation": "A klad that follows one of the story's known wrong paths (stopping early, a forgotten conversion, a wrong operation ...).",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._juiste_regels", "lines": [1270]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::antwoordzin", "lines": [1276, 1284]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [1268, 1276, 1284]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::regel_tekst", "lines": [1280]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._juiste_regels", "lines": [1444]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::antwoordzin", "lines": [1450, 1458]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [1442, 1450, 1458]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::regel_tekst", "lines": [1454]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [1273], "candidates": [], "candidates_count": 0}
+      {"expr": "F", "lines": [1447], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".shuffle", "enumerate", "len", "next"],
      "dynamic": [],
@@ -2583,7 +3038,7 @@
      "name": "lees",
      "qualname": "Speurneus.lees",
      "kind": "method",
-     "lines": [1288, 1294],
+     "lines": [1462, 1468],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
@@ -2597,14 +3052,14 @@
      "external_calls": [".group", "re.fullmatch"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus.lees_vraag", "lines": [1297]}
+      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus.lees_vraag", "lines": [1471]}
      ]
     },
     {
      "name": "lees_vraag",
      "qualname": "Speurneus.lees_vraag",
      "kind": "method",
-     "lines": [1296, 1297],
+     "lines": [1470, 1471],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -2615,7 +3070,7 @@
      "docstring": "",
      "explanation": "Same as lees.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus.lees", "lines": [1297]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus.lees", "lines": [1471]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -2626,7 +3081,7 @@
      "name": "diagnose",
      "qualname": "Speurneus.diagnose",
      "kind": "method",
-     "lines": [1299, 1309],
+     "lines": [1473, 1483],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -2646,7 +3101,7 @@
      "name": "uitleg",
      "qualname": "Speurneus.uitleg",
      "kind": "method",
-     "lines": [1311, 1313],
+     "lines": [1485, 1487],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -2656,11 +3111,11 @@
      "docstring": "",
      "explanation": "The explanation of the fault plus the steps of the right solution.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1313]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1487]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [1313], "candidates": [], "candidates_count": 0},
-      {"expr": "VRAAGSTUKKEN.uitleg", "lines": [1313], "candidates": [], "candidates_count": 39}
+      {"expr": "D", "lines": [1487], "candidates": [], "candidates_count": 0},
+      {"expr": "VRAAGSTUKKEN.uitleg", "lines": [1487], "candidates": [], "candidates_count": 63}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -2670,7 +3125,7 @@
      "name": "tip",
      "qualname": "Speurneus.tip",
      "kind": "method",
-     "lines": [1315, 1316],
+     "lines": [1489, 1490],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -2689,7 +3144,7 @@
      "name": "spiekbrief",
      "qualname": "Speurneus.spiekbrief",
      "kind": "method",
-     "lines": [1318, 1319],
+     "lines": [1492, 1493],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -2708,28 +3163,28 @@
   {
    "name": "Schatten",
    "qualname": "Schatten",
-   "lines": [1337, 1431],
+   "lines": [1518, 1719],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.vraagstukken.schatten: estimating and 'can this be right'.",
    "attributes": [
-    {"name": "id", "line": 1338, "scope": "class", "value_preview": "'wiskunde.vraagstukken.schatten'"},
-    {"name": "naam", "line": 1339, "scope": "class", "value_preview": "'Schatten en controleren'"},
-    {"name": "spiek_kop", "line": 1340, "scope": "class", "value_preview": "'KAN DAT KLOPPEN?'"},
+    {"name": "id", "line": 1519, "scope": "class", "value_preview": "'wiskunde.vraagstukken.schatten'"},
+    {"name": "naam", "line": 1520, "scope": "class", "value_preview": "'Schatten en controleren'"},
+    {"name": "spiek_kop", "line": 1521, "scope": "class", "value_preview": "'KAN DAT KLOPPEN?'"},
     {
      "name": "omschrijving",
-     "line": 1341,
+     "line": 1522,
      "scope": "class",
      "value_preview": "'ongeveer hoeveel? en: kan dat antwoord kloppen?'"
     },
     {
      "name": "denkfouten",
-     "line": 1342,
+     "line": 1523,
      "scope": "class",
      "value_preview": "{'vs_schat_10': '10 keer te groot of te klein geschat', 'vs…"
     },
-    {"name": "vast", "line": 1345, "scope": "class", "value_preview": "('structuur', 'variant', 'soort')"}
+    {"name": "vast", "line": 1529, "scope": "class", "value_preview": "('structuur', 'variant', 'soort')"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -2737,7 +3192,7 @@
      "name": "kies_onderwerp",
      "qualname": "Schatten.kies_onderwerp",
      "kind": "method",
-     "lines": [1347, 1348],
+     "lines": [1531, 1532],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
@@ -2750,7 +3205,7 @@
      "explanation": "Delegates to Vraagstukken.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "VRAAGSTUKKEN.kies_onderwerp", "lines": [1348], "candidates": [], "candidates_count": 9}
+      {"expr": "VRAAGSTUKKEN.kies_onderwerp", "lines": [1532], "candidates": [], "candidates_count": 21}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -2760,7 +3215,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "Schatten.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [1350, 1352],
+     "lines": [1534, 1536],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -2779,7 +3234,7 @@
      "name": "maak_met",
      "qualname": "Schatten.maak_met",
      "kind": "method",
-     "lines": [1354, 1367],
+     "lines": [1538, 1546],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -2791,21 +3246,76 @@
      "docstring": "",
      "explanation": "Makes a story and turns it into a multiple-choice question: estimate roughly ('ongeveer') or 'can this answer be right' ('kan').",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Keuze", "lines": [1363]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1364]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._kaal", "lines": [1541, 1545]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._met_verhaal", "lines": [1542]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_kaal",
+     "qualname": "Schatten._kaal",
+     "kind": "method",
+     "lines": [1548, 1550],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "soort", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "An estimation question without a story, by kind.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [
+      {
+       "kind": "subscript-call",
+       "line": 1549,
+       "expr": "{'bewerking': self._bewerking, 'genoeg': self._genoeg, 'grootte': sel…"
+      }
+     ],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten.maak_met", "lines": [1541, 1545]}
+     ]
+    },
+    {
+     "name": "_met_verhaal",
+     "qualname": "Schatten._met_verhaal",
+     "kind": "method",
+     "lines": [1552, 1565],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "An estimation question with a story from the word-problem worlds.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Keuze", "lines": [1561]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1562]}
      ],
      "unresolved_calls": [
-      {"expr": "VRAAGSTUKKEN.maak_met", "lines": [1356], "candidates": [], "candidates_count": 39}
+      {"expr": "VRAAGSTUKKEN.maak_met", "lines": [1554], "candidates": [], "candidates_count": 62}
      ],
      "external_calls": [".choice", "RuntimeError", "range"],
      "dynamic": [],
-     "called_by": []
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten.maak_met", "lines": [1542]}
+     ]
     },
     {
      "name": "_ongeveer",
      "qualname": "Schatten._ongeveer",
      "kind": "method",
-     "lines": [1369, 1387],
+     "lines": [1567, 1585],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -2816,8 +3326,8 @@
      "docstring": "",
      "explanation": "Three options: the rounded answer and ten times larger and smaller; not for time answers.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::schat", "lines": [1373, 1377]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::tekst_getal", "lines": [1381, 1384]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::schat", "lines": [1571, 1575]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::tekst_getal", "lines": [1579, 1582]}
      ],
      "unresolved_calls": [],
      "external_calls": [".shuffle", "len", "set"],
@@ -2828,7 +3338,7 @@
      "name": "_kan",
      "qualname": "Schatten._kan",
      "kind": "method",
-     "lines": [1389, 1406],
+     "lines": [1587, 1604],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -2839,14 +3349,114 @@
      "docstring": "",
      "explanation": "Someone gives an answer (right, or a value outside the plausible range); the child says yes or no.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_naam", "lines": [1397]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::antwoordzin", "lines": [1402]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [1395, 1399]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_naam", "lines": [1595]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::antwoordzin", "lines": [1600]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [1593, 1597]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [1394], "candidates": [], "candidates_count": 0}
+      {"expr": "F", "lines": [1592], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_bewerking",
+     "qualname": "Schatten._bewerking",
+     "kind": "method",
+     "lines": [1606, 1630],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Reken niet uit, maar schat: 298 × 7 is ongeveer 2 100 (elk getal afgerond op 1 cijfer).",
+     "explanation": "Estimate, don't calculate: 298 × 7 is about 2 100.",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [1622, 1623, 1624, 1627]},
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [1629]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1628]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::schat", "lines": [1616]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [1622, 1623, 1624, 1627], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".choice", ".normalize", ".randint", "RuntimeError", "len", "max", "min", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_genoeg",
+     "qualname": "Schatten._genoeg",
+     "kind": "method",
+     "lines": [1632, 1649],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Genoeg geld? 3 × € 6,95 is bijna 3 × € 7 = € 21.",
+     "explanation": "Enough money? 3 × € 6,95 is almost 3 × € 7.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [1649]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1648]},
+      {"target": "leeravontuur/kern/wiskunde/procenten.py::geld", "lines": [1641, 1642, 1647]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_naam", "lines": [1646]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [1635], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".choice", ".randint", ".random", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_grootte",
+     "qualname": "Schatten._grootte",
+     "kind": "method",
+     "lines": [1651, 1659],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Grootteorde (0.53): hoeveel weegt een olifant ongeveer? Uit een nagekeken lijst (inhoud/vraagstukken/grootteorde.json), de opties van klein naar groot.",
+     "explanation": "Order of magnitude (0.53) from a checked list, options small to large.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [1659]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1658]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_aantal",
+     "qualname": "Schatten._aantal",
+     "kind": "method",
+     "lines": [1661, 1678],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Aantal schatten (0.53): een stippenveld, dat na enkele seconden verdwijnt; dan kies je de beste schatting.",
+     "explanation": "Estimating an amount (0.53): a dot field that disappears after a few seconds.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [1678]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [1677]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".randint", ".sample", "len", "max", "range", "round", "set", "sorted"],
      "dynamic": [],
      "called_by": []
     },
@@ -2854,7 +3464,7 @@
      "name": "lees",
      "qualname": "Schatten.lees",
      "kind": "method",
-     "lines": [1408, 1410],
+     "lines": [1680, 1682],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
@@ -2868,14 +3478,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten.lees_vraag", "lines": [1413]}
+      {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten.lees_vraag", "lines": [1687]}
      ]
     },
     {
      "name": "lees_vraag",
      "qualname": "Schatten.lees_vraag",
      "kind": "method",
-     "lines": [1412, 1413],
+     "lines": [1684, 1687],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -2886,10 +3496,11 @@
      "docstring": "",
      "explanation": "Same as lees.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten.lees", "lines": [1413]}
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [1686]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten.lees", "lines": [1687]}
      ],
      "unresolved_calls": [],
-     "external_calls": [],
+     "external_calls": ["super"],
      "dynamic": [],
      "called_by": []
     },
@@ -2897,7 +3508,7 @@
      "name": "diagnose",
      "qualname": "Schatten.diagnose",
      "kind": "method",
-     "lines": [1415, 1422],
+     "lines": [1689, 1702],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -2917,7 +3528,7 @@
      "name": "uitleg",
      "qualname": "Schatten.uitleg",
      "kind": "method",
-     "lines": [1424, 1425],
+     "lines": [1704, 1707],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -2936,7 +3547,7 @@
      "name": "tip",
      "qualname": "Schatten.tip",
      "kind": "method",
-     "lines": [1427, 1428],
+     "lines": [1709, 1716],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -2955,7 +3566,7 @@
      "name": "spiekbrief",
      "qualname": "Schatten.spiekbrief",
      "kind": "method",
-     "lines": [1430, 1431],
+     "lines": [1718, 1719],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -3015,7 +3626,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap", "lines": [145]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::_reken_alles", "lines": [839]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::_reken_alles", "lines": [1011]}
    ]
   },
   {
@@ -3041,14 +3652,17 @@
    "called_by": [
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.reken_tekst", "lines": [180]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap", "lines": [148]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Gemiddelde.bouw", "lines": [615]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Gemiddelde.bouw", "lines": [617]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Groei.bouw", "lines": [908]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Korting.bouw", "lines": [466]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._kan", "lines": [1395, 1399]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._denkfout", "lines": [1268, 1276, 1284]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._rekenfout", "lines": [1250, 1263]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::_getal", "lines": [1166]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::foute_paden", "lines": [873]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::schat", "lines": [1334]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Mengsel.bouw", "lines": [875]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Ongelijk.bouw", "lines": [849]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._kan", "lines": [1593, 1597]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._denkfout", "lines": [1442, 1450, 1458]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._rekenfout", "lines": [1424, 1437]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::_getal", "lines": [1340]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::foute_paden", "lines": [1045]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::schat", "lines": [1508]},
     {
      "caller": "tests/test_vraagstukken.py::TestVerhaalmachine.test_elke_structuur_in_elk_leerjaar",
      "lines": [53]
@@ -3082,9 +3696,9 @@
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg", "lines": [137]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.reken_tekst.getal", "lines": [163]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.stap", "lines": [154]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._ongeveer", "lines": [1381, 1384]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.maak_met", "lines": [1094]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::_getal", "lines": [1164]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._ongeveer", "lines": [1579, 1582]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.maak_met", "lines": [1268]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::_getal", "lines": [1338]},
     {"caller": "tests/test_klok.py::TestTijdInVraagstukken.test_klad_en_antwoord", "lines": [145]}
    ]
   },
@@ -3129,7 +3743,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [932]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [1104]}
    ]
   },
   {
@@ -3161,7 +3775,7 @@
    "name": "_reken_alles",
    "qualname": "_reken_alles",
    "kind": "function",
-   "lines": [825, 845],
+   "lines": [997, 1017],
    "params": [
     {"name": "stappen", "kind": "positional", "default": null, "annotation": null},
     {"name": "waarden", "kind": "positional", "default": null, "annotation": null},
@@ -3175,18 +3789,18 @@
    "docstring": "Alle stappen opnieuw met één wijziging. Geeft {id: waarde} of None als het niet kan. Onder '_sig' staat per stap (bewerking, operanden, uitkomst): zo herkent het klad een fout pad.",
    "explanation": "Recomputes all steps with one change (another operation, other operands, or a forced result) and returns {id: value} plus the signature of each step and the lines (for the Speurneus), or None when impossible.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::bereken", "lines": [839]}
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::bereken", "lines": [1011]}
    ],
    "unresolved_calls": [
-    {"expr": "F", "lines": [831], "candidates": [], "candidates_count": 0}
+    {"expr": "F", "lines": [1003], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": ["dict", "enumerate", "isinstance", "sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._rekenfout", "lines": [1253]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._rekenfout", "lines": [1427]},
     {
      "caller": "leeravontuur/kern/wiskunde/vraagstukken.py::foute_paden",
-     "lines": [856, 872, 880, 881, 884, 887, 895, 901]
+     "lines": [1028, 1044, 1052, 1053, 1056, 1059, 1067, 1073]
     }
    ]
   },
@@ -3194,7 +3808,7 @@
    "name": "foute_paden",
    "qualname": "foute_paden",
    "kind": "function",
-   "lines": [848, 909],
+   "lines": [1020, 1081],
    "params": [
     {"name": "b", "kind": "positional", "default": null, "annotation": null},
     {"name": "gevraagd", "kind": "positional", "default": null, "annotation": null}
@@ -3206,28 +3820,28 @@
    "calls": [
     {
      "target": "leeravontuur/kern/wiskunde/vraagstukken.py::_reken_alles",
-     "lines": [856, 872, 880, 881, 884, 887, 895, 901]
+     "lines": [1028, 1044, 1052, 1053, 1056, 1059, 1067, 1073]
     },
     {
      "target": "leeravontuur/kern/wiskunde/vraagstukken.py::foute_paden.voeg",
-     "lines": [865, 876, 880, 881, 883, 886, 895, 900, 903, 907]
+     "lines": [1037, 1048, 1052, 1053, 1055, 1058, 1067, 1072, 1075, 1079]
     },
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [873]}
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [1045]}
    ],
    "unresolved_calls": [
-    {"expr": "F", "lines": [867, 893], "candidates": [], "candidates_count": 0}
+    {"expr": "F", "lines": [1039, 1065], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": ["enumerate", "isinstance", "len", "list"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [991]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [1163]}
    ]
   },
   {
    "name": "voeg",
    "qualname": "foute_paden.voeg",
    "kind": "nested",
-   "lines": [858, 862],
+   "lines": [1030, 1034],
    "params": [
     {"name": "code", "kind": "positional", "default": null, "annotation": null},
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
@@ -3244,7 +3858,7 @@
    "called_by": [
     {
      "caller": "leeravontuur/kern/wiskunde/vraagstukken.py::foute_paden",
-     "lines": [865, 876, 880, 881, 883, 886, 895, 900, 903, 907]
+     "lines": [1037, 1048, 1052, 1053, 1055, 1058, 1067, 1072, 1075, 1079]
     }
    ]
   },
@@ -3252,7 +3866,7 @@
    "name": "_items",
    "qualname": "_items",
    "kind": "function",
-   "lines": [914, 915],
+   "lines": [1086, 1087],
    "params": [
     {"name": "soort", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3265,14 +3879,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.maak_met", "lines": [1087]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.maak_met", "lines": [1261]}
    ]
   },
   {
    "name": "_naam",
    "qualname": "_naam",
    "kind": "function",
-   "lines": [918, 919],
+   "lines": [1090, 1091],
    "params": [
     {"name": "rng", "kind": "positional", "default": null, "annotation": null},
     {"name": "behalve", "kind": "positional", "default": "()", "annotation": null}
@@ -3286,17 +3900,20 @@
    "external_calls": [".choice"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._kan", "lines": [1397]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus.maak_met", "lines": [1227]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::_wie", "lines": [924]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [934]}
+    {"caller": "leeravontuur/kern/wiskunde/verhoudingen.py::Verhoudingen._regel_van_drie", "lines": [145]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Ongelijk.bouw", "lines": [830]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._genoeg", "lines": [1646]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._kan", "lines": [1595]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus.maak_met", "lines": [1401]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::_wie", "lines": [1096]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [1106]}
    ]
   },
   {
    "name": "_wie",
    "qualname": "_wie",
    "kind": "function",
-   "lines": [922, 924],
+   "lines": [1094, 1096],
    "params": [
     {"name": "rng", "kind": "positional", "default": null, "annotation": null},
     {"name": "item", "kind": "positional", "default": null, "annotation": null}
@@ -3306,20 +3923,20 @@
    "docstring": "",
    "explanation": "Who is in the story: the item's fixed person or a random name.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_naam", "lines": [924]}
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_naam", "lines": [1096]}
    ],
    "unresolved_calls": [],
    "external_calls": [".choice"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [933]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [1105]}
    ]
   },
   {
    "name": "stel_samen",
    "qualname": "stel_samen",
    "kind": "function",
-   "lines": [927, 995],
+   "lines": [1099, 1167],
    "params": [
     {"name": "structuur", "kind": "positional", "default": null, "annotation": null},
     {"name": "variant", "kind": "positional", "default": null, "annotation": null},
@@ -3334,50 +3951,50 @@
    "docstring": "Bouwt één vraagstuk. Geeft (Verhaal, gewone tekst, sleuteldeel) of gooit Opnieuw.",
    "explanation": "Builds one word problem: context from a world item, runs the structure's bouw, chooses and fills the sentences (possibly shuffled, with a superfluous fact or an intro), checks the story fits 4 lines of 56 characters and shows every datum, builds three answer options, the answer sentence and the wrong paths; returns (Verhaal, plain text, key part) or raises Opnieuw. The parameter zin_keuze is not used.",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [994]},
-    {"target": "leeravontuur/kern/modellen.py::Verhaal", "lines": [992]},
-    {"target": "leeravontuur/kern/verhaal.py::regels", "lines": [965, 968]},
-    {"target": "leeravontuur/kern/verhaal.py::tekst", "lines": [987, 995]},
-    {"target": "leeravontuur/kern/verhaal.py::vul", "lines": [964, 987]},
-    {"target": "leeravontuur/kern/verhaal.py::vul_tekst", "lines": [973, 978]},
-    {"target": "leeravontuur/kern/wiskunde/procenten.py::geld", "lines": [994]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.__init__", "lines": [931]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Opnieuw", "lines": [969, 972]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_naam", "lines": [934]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_wie", "lines": [933]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_woorden", "lines": [932]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::foute_paden", "lines": [991]},
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [1166]},
+    {"target": "leeravontuur/kern/modellen.py::Verhaal", "lines": [1164]},
+    {"target": "leeravontuur/kern/verhaal.py::regels", "lines": [1137, 1140]},
+    {"target": "leeravontuur/kern/verhaal.py::tekst", "lines": [1159, 1167]},
+    {"target": "leeravontuur/kern/verhaal.py::vul", "lines": [1136, 1159]},
+    {"target": "leeravontuur/kern/verhaal.py::vul_tekst", "lines": [1145, 1150]},
+    {"target": "leeravontuur/kern/wiskunde/procenten.py::geld", "lines": [1166]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.__init__", "lines": [1103]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::Opnieuw", "lines": [1141, 1144]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_naam", "lines": [1106]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_wie", "lines": [1105]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_woorden", "lines": [1104]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::foute_paden", "lines": [1163]},
     {
      "target": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen.sjabloon",
-     "lines": [946, 961, 973, 978, 987]
+     "lines": [1118, 1133, 1145, 1150, 1159]
     }
    ],
    "unresolved_calls": [
     {
      "expr": "b.geg",
-     "lines": [958],
+     "lines": [1130],
      "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.geg"],
      "candidates_count": 1
     },
     {
      "expr": "b.getal",
-     "lines": [956],
+     "lines": [1128],
      "candidates": ["leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.getal"],
      "candidates_count": 1
     },
-    {"expr": "s.bouw", "lines": [939], "candidates": [], "candidates_count": 21}
+    {"expr": "s.bouw", "lines": [1111], "candidates": [], "candidates_count": 26}
    ],
    "external_calls": [".choice", ".random", ".shuffle", "any", "isinstance", "len", "set"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.maak_met", "lines": [1090]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.maak_met", "lines": [1264]}
    ]
   },
   {
    "name": "sjabloon",
    "qualname": "stel_samen.sjabloon",
    "kind": "nested",
-   "lines": [943, 944],
+   "lines": [1115, 1116],
    "params": [
     {"name": "t", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3390,14 +4007,17 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [946, 961, 973, 978, 987]}
+    {
+     "caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen",
+     "lines": [1118, 1133, 1145, 1150, 1159]
+    }
    ]
   },
   {
    "name": "analyseer_klad",
    "qualname": "analyseer_klad",
    "kind": "function",
-   "lines": [1003, 1009],
+   "lines": [1175, 1183],
    "params": [
     {"name": "model", "kind": "positional", "default": null, "annotation": null},
     {"name": "regels", "kind": "positional", "default": null, "annotation": null}
@@ -3407,17 +4027,17 @@
    "docstring": "Kijkt het klad na tegenover de stappen en de foute paden (kern/klad.analyseer).",
    "explanation": "Judges a klad against a story: the superfluous data, the known numbers a line may start from (data, fixed numbers, step results, conversion factors), then kern/klad.analyseer with the story's steps and wrong paths.",
    "calls": [
-    {"target": "leeravontuur/kern/klad.py::analyseer", "lines": [1009]}
+    {"target": "leeravontuur/kern/klad.py::analyseer", "lines": [1183]}
    ],
    "unresolved_calls": [
-    {"expr": "F", "lines": [1005, 1007, 1008], "candidates": [], "candidates_count": 0}
+    {"expr": "F", "lines": [1177, 1179, 1180, 1182], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": ["isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::tip", "lines": [1457]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::tip", "lines": [1748]},
     {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.controleer", "lines": [470]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_na", "lines": [334]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_na", "lines": [337]},
     {"caller": "tests/test_klok.py::TestTijdInVraagstukken.test_klad_en_antwoord", "lines": [146]},
     {
      "caller": "tests/test_vraagstukken.py::TestKlad.test_de_juiste_oplossing_is_nooit_een_verzonnen_getal",
@@ -3439,14 +4059,16 @@
     {
      "caller": "tests/test_vraagstukken.py::TestWatOverblijft.test_waar_komt_dit_getal_vandaan",
      "lines": [273, 276, 281]
-    }
+    },
+    {"caller": "tests/test_w6_structuren.py::TestNieuweStructuren.test_procent_als_factor_mag", "lines": [62]},
+    {"caller": "tests/test_w7_aanvullingen.py::TestDichtheid.test_het_klad_volgt_de_stappen", "lines": [192]}
    ]
   },
   {
    "name": "lees_antwoord",
    "qualname": "lees_antwoord",
    "kind": "function",
-   "lines": [1014, 1020],
+   "lines": [1188, 1194],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3455,21 +4077,21 @@
    "docstring": "Een antwoord: '7,60', '€ 7,60', '7,60 euro', '135 broodjes' → Decimal of None.",
    "explanation": "Reads an answer such as '7,60', 'EUR 7,60', '7,60 euro', '135 broodjes' by dropping trailing words until a number remains.",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [1018, 1020]}
+    {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [1192, 1194]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.lees", "lines": [1106]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.lees_vraag", "lines": [1113, 1114]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.lees", "lines": [1280]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.lees_vraag", "lines": [1287, 1288]}
    ]
   },
   {
    "name": "antwoordzin",
    "qualname": "antwoordzin",
    "kind": "function",
-   "lines": [1023, 1030],
+   "lines": [1197, 1204],
    "params": [
     {"name": "model", "kind": "positional", "default": null, "annotation": null},
     {"name": "waarde", "kind": "positional", "default": null, "annotation": null}
@@ -3479,28 +4101,28 @@
    "docstring": "",
    "explanation": "The answer sentence with the right form of the answer filled in (clock time, duration, money or number).",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [1030]},
-    {"target": "leeravontuur/kern/wiskunde/grootheden.py::duur_tekst", "lines": [1029]},
-    {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_tekst", "lines": [1027]},
-    {"target": "leeravontuur/kern/wiskunde/procenten.py::geld", "lines": [1030]}
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [1204]},
+    {"target": "leeravontuur/kern/wiskunde/grootheden.py::duur_tekst", "lines": [1203]},
+    {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_tekst", "lines": [1201]},
+    {"target": "leeravontuur/kern/wiskunde/procenten.py::geld", "lines": [1204]}
    ],
    "unresolved_calls": [],
    "external_calls": ["getattr"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._kan", "lines": [1402]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._alles_juist", "lines": [1238]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._denkfout", "lines": [1276, 1284]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._rekenfout", "lines": [1263]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.uitleg", "lines": [1135]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_na", "lines": [347]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._kan", "lines": [1600]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._alles_juist", "lines": [1412]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._denkfout", "lines": [1450, 1458]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._rekenfout", "lines": [1437]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Vraagstukken.uitleg", "lines": [1309]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_na", "lines": [350]}
    ]
   },
   {
    "name": "_eenheden",
    "qualname": "_eenheden",
    "kind": "function",
-   "lines": [1158, 1159],
+   "lines": [1332, 1333],
    "params": [
     {"name": "model", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3513,14 +4135,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::regel_tekst", "lines": [1172]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::regel_tekst", "lines": [1346]}
    ]
   },
   {
    "name": "_getal",
    "qualname": "_getal",
    "kind": "function",
-   "lines": [1162, 1167],
+   "lines": [1336, 1341],
    "params": [
     {"name": "x", "kind": "positional", "default": null, "annotation": null},
     {"name": "eenheid", "kind": "positional", "default": null, "annotation": null}
@@ -3530,28 +4152,28 @@
    "docstring": "",
    "explanation": "A number for a klad line of the Speurneus, with its unit, rounded sensibly.",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [1167]},
-    {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [1167]},
-    {"target": "leeravontuur/kern/wiskunde/procenten.py::geld", "lines": [1167]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [1166]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::tekst_getal", "lines": [1164]}
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [1341]},
+    {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [1341]},
+    {"target": "leeravontuur/kern/wiskunde/procenten.py::geld", "lines": [1341]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [1340]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::tekst_getal", "lines": [1338]}
    ],
    "unresolved_calls": [
-    {"expr": "D", "lines": [1166], "candidates": [], "candidates_count": 0},
-    {"expr": "F", "lines": [1165], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [1340], "candidates": [], "candidates_count": 0},
+    {"expr": "F", "lines": [1339], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [".normalize", "abs", "float", "int", "round"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._rekenfout", "lines": [1264]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::regel_tekst", "lines": [1173, 1174, 1177, 1183]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._rekenfout", "lines": [1438]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::regel_tekst", "lines": [1347, 1348, 1351, 1357]}
    ]
   },
   {
    "name": "regel_tekst",
    "qualname": "regel_tekst",
    "kind": "function",
-   "lines": [1170, 1184],
+   "lines": [1344, 1358],
    "params": [
     {"name": "model", "kind": "positional", "default": null, "annotation": null},
     {"name": "st", "kind": "positional", "default": null, "annotation": null},
@@ -3564,22 +4186,22 @@
    "docstring": "Eén stap zoals een kind ze in zijn klad schrijft.",
    "explanation": "One step as a child writes it in the klad (for the Speurneus): conversion, percent, division with remainder or an ordinary operation.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_eenheden", "lines": [1172]},
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_getal", "lines": [1173, 1174, 1177, 1183]}
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_eenheden", "lines": [1346]},
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::_getal", "lines": [1347, 1348, 1351, 1357]}
    ],
    "unresolved_calls": [],
    "external_calls": ["isinstance", "math.floor", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._denkfout", "lines": [1280]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._rekenfout", "lines": [1258, 1259]}
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._denkfout", "lines": [1454]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Speurneus._rekenfout", "lines": [1432, 1433]}
    ]
   },
   {
    "name": "schat",
    "qualname": "schat",
    "kind": "function",
-   "lines": [1327, 1334],
+   "lines": [1501, 1508],
    "params": [
     {"name": "x", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3588,16 +4210,17 @@
    "docstring": "Afronden op 1 beduidend cijfer: 336 → 300, 7,40 → 7, 0,73 → 0,7.",
    "explanation": "Rounds to one significant digit: 336 to 300, 7,40 to 7, 0,73 to 0,7.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [1334]}
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::mooi", "lines": [1508]}
    ],
    "unresolved_calls": [
-    {"expr": "D", "lines": [1331], "candidates": [], "candidates_count": 0},
-    {"expr": "F", "lines": [1329, 1333], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [1505], "candidates": [], "candidates_count": 0},
+    {"expr": "F", "lines": [1503, 1507], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [".normalize", "float", "math.floor", "math.log10", "round"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._ongeveer", "lines": [1373, 1377]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._bewerking", "lines": [1616]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._ongeveer", "lines": [1571, 1575]},
     {"caller": "tests/test_vraagstukken.py::TestSchatten.test_schatten", "lines": [578, 579, 580]}
    ]
   },
@@ -3605,7 +4228,7 @@
    "name": "tip",
    "qualname": "tip",
    "kind": "function",
-   "lines": [1446, 1467],
+   "lines": [1734, 1758],
    "params": [
     {"name": "model", "kind": "positional", "default": null, "annotation": null},
     {"name": "nr", "kind": "positional", "default": null, "annotation": null},
@@ -3615,23 +4238,24 @@
    "returns": null,
    "decorators": [],
    "docstring": "Tip nr (1 tot AANTAL_TIPS) bij Oplossen, zonder \"Tip n: \" (het nummer staat in de rand van het vak Tip). klad = de regels van het klad, aangeduid = de gegevens die het kind aanduidde. Nooit het antwoord.",
-   "explanation": "Tip nr for Oplossen without the 'Tip n: ' prefix; depends on the scratch pad and the marked data.",
+   "explanation": "Tip nr for Oplossen, using the scratch pad and the marked data; never the answer.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [1457]}
+    {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [1748]}
    ],
    "unresolved_calls": [],
-   "external_calls": ["all"],
+   "external_calls": ["all", "getattr"],
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.volgende_tip", "lines": [520]},
-    {"caller": "tests/test_werkwijze.py::TestTekstenInDeKern.test_vraagstuk_tips_uit_de_kern", "lines": [118]}
+    {"caller": "tests/test_w8_aanvullingen.py::TestTekeningTip.test_bij_de_juiste_structuren", "lines": [260]},
+    {"caller": "tests/test_werkwijze.py::TestTekstenInDeKern.test_vraagstuk_tips_uit_de_kern", "lines": [131]}
    ]
   },
   {
    "name": "speur_vraag",
    "qualname": "speur_vraag",
    "kind": "function",
-   "lines": [1470, 1472],
+   "lines": [1761, 1763],
    "params": [
     {"name": "model", "kind": "positional", "default": null, "annotation": null}
    ],

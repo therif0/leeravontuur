@@ -111,8 +111,8 @@
     {"name": "uitleg_na", "line": 502, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "tests/test_taal_scherm.py::TestDeTekstPast.test_hints_en_legende_passen", "lines": [253]},
-    {"caller": "tests/test_taal_scherm.py::TestZonderTweedeKans.test_meteen_de_uitleg", "lines": [273]}
+    {"caller": "tests/test_taal_scherm.py::TestDeTekstPast.test_hints_en_legende_passen", "lines": [254]},
+    {"caller": "tests/test_taal_scherm.py::TestZonderTweedeKans.test_meteen_de_uitleg", "lines": [274]}
    ],
    "methods": [
     {
@@ -137,8 +137,8 @@
      "external_calls": ["enumerate", "list", "set"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_taal_scherm.py::TestDeTekstPast.test_hints_en_legende_passen", "lines": [253]},
-      {"caller": "tests/test_taal_scherm.py::TestZonderTweedeKans.test_meteen_de_uitleg", "lines": [273]}
+      {"caller": "tests/test_taal_scherm.py::TestDeTekstPast.test_hints_en_legende_passen", "lines": [254]},
+      {"caller": "tests/test_taal_scherm.py::TestZonderTweedeKans.test_meteen_de_uitleg", "lines": [274]}
      ]
     },
     {
@@ -252,7 +252,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "positie -> label van de juiste ontleding (na het nakijken).",
-     "explanation": "Position to label of the correct analysis (after checking).",
+     "explanation": "Position → label of the right analysis (after marking).",
      "calls": [
       {"target": "leeravontuur/kern/taal/zinsontleding.py::verwacht", "lines": [105]}
      ],
@@ -297,7 +297,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Waar elk woord staat: [(rij, kolom)], de rij in stappen van 3 (woorden, streep, afkorting). Met breed breekt de zin af (de schermen met vakken); een leesteken blijft tegen het woord ervoor.",
-     "explanation": "Where each word goes (row, column), rows in steps of 3, wrapping at the width.",
+     "explanation": "Where each word stands (rows in steps of 3), wrapping within a width.",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": ["enumerate", "len", "sum"],
@@ -319,7 +319,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Height of the sentence block.",
+     "explanation": "The height of the sentence.",
      "calls": [
       {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.plekken", "lines": [139]}
      ],
@@ -389,7 +389,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "In de rand van Vraag (klikbaar = Tab), of niets als er niet gewisseld kan worden.",
-     "explanation": "The Tab label in the Vraag border, or nothing when switching is not possible.",
+     "explanation": "The clickable Tab label in the Vraag border, or nothing.",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": [],
@@ -408,7 +408,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Na het nakijken, onder juist/fout in Vraag (boven de zin).",
-     "explanation": "After checking: the lines above the sentence.",
+     "explanation": "After marking, the lines under right/wrong in Vraag.",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": [],
@@ -429,7 +429,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Height of the work area in Vraag.",
+     "explanation": "The height of the work in Vraag.",
      "calls": [
       {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.zin_hoogte", "lines": [197]}
      ],
@@ -455,7 +455,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "De zin in Vraag: tijdens de vraag wat er nu gekleurd is; nagekeken de juiste ontleding (een examen: zonder kleuren).",
-     "explanation": "Draws the sentence: the current colouring during, the correct analysis after checking.",
+     "explanation": "Draws the sentence: what is coloured now, or after marking the right analysis (no colours in an exam).",
      "calls": [
       {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.juiste_kleuren", "lines": [205]},
       {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kleuren_nu", "lines": [203]},
@@ -478,7 +478,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "De opdracht bovenaan het vak Vraag: [(tekst, rol)], gebroken op breed.",
-     "explanation": "The instruction at the top of Vraag, wrapped.",
+     "explanation": "The task at the top of Vraag, wrapped.",
      "calls": [
       {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.vraag", "lines": [213]}
      ],
@@ -498,7 +498,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Waar de tips en de spiekbrief nu over gaan: de stap van nu (vrij kleuren: het eerste zinsdeel dat nog niet juist is, of None als alles juist is).",
-     "explanation": "Which sentence part the tips and spiekbrief are about now.",
+     "explanation": "What the tips and cheat sheet are about now (the current step, or the first part still wrong).",
      "calls": [
       {"target": "leeravontuur/kern/taal/zinsontleding.py::nakijken_vrij", "lines": [224]}
      ],
@@ -542,7 +542,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Het kopje van de spiekbrief bij de stap van nu (zoals volgende_tip het na de laatste tip zet).",
-     "explanation": "The spiekbrief heading for the current step.",
+     "explanation": "The cheat-sheet heading for the current step.",
      "calls": [
       {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.label_nu", "lines": [236]}
      ],
@@ -564,7 +564,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "Het vak Stappen: per stap (tekst, rol, klik): ✔ gevonden (met wat het is), ✘ niet gevonden (de uitleg kwam), ▸ nu. Vrij kleuren: de letters in de kleur van hun zinsdeel; na het nakijken ✔ of ✘ per zinsdeel.",
-     "explanation": "The Stappen panel rows: ✔ found, ✘ not found, ▸ now.",
+     "explanation": "The Stappen box: ✔ found, ✘ not found, ▸ now; after marking ✔ or ✘ per part.",
      "calls": [
       {"target": "leeravontuur/kern/taal/zinsontleding.py::kort", "lines": [268]},
       {"target": "leeravontuur/kern/taal/zinsontleding.py::naam_van_stap", "lines": [265]},

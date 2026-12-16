@@ -3,8 +3,8 @@
  "path": "tests/test_meetkunde.py",
  "kind": "test",
  "layer": "tests",
- "lines": 221,
- "source_sha256": "a021792ff8d58069d0c9e5317f75730c8b59962f5d2c9983d45f2653979a5085",
+ "lines": 222,
+ "source_sha256": "e5745e055f2a652ab79758f0084cf547c9c7d745d13a16fb717bdcdb00d40a7f",
  "purpose": "Tests Meetkunde: models (figure, map), the grid pixel drawing, generators, thinking errors and screens.",
  "details": "Covers kern/modellen (Figuur, Kaart), terminal/modellen drawing helpers, kern/wiskunde/meetkunde (MK.ALLE topics) and the cross-placing screen.",
  "module_docstring": "",
@@ -85,7 +85,7 @@
    "resolves_to": [],
    "internal": false
   },
-  {"module": "curses", "names": [], "alias": null, "line": 189, "resolves_to": [], "internal": false}
+  {"module": "curses", "names": [], "alias": null, "line": 190, "resolves_to": [], "internal": false}
  ],
  "imported_by": [],
  "module_calls": [
@@ -93,7 +93,7 @@
  ],
  "constants": [
   {"name": "D", "line": 19, "value_type": "Name", "value_preview": "Decimal", "explanation": ""},
-  {"name": "STOP", "line": 174, "value_type": "BinOp", "value_preview": "[ESC] * 7", "explanation": ""}
+  {"name": "STOP", "line": 175, "value_type": "BinOp", "value_preview": "[ESC] * 7", "explanation": ""}
  ],
  "registries": [],
  "classes": [
@@ -322,7 +322,7 @@
   {
    "name": "TestGeneratoren",
    "qualname": "TestGeneratoren",
-   "lines": [80, 110],
+   "lines": [80, 111],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -350,32 +350,22 @@
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
-      {"expr": "o.diagnose", "lines": [94], "candidates": [], "candidates_count": 37},
-      {"expr": "o.lees_vraag", "lines": [93], "candidates": [], "candidates_count": 11},
+      {"expr": "o.diagnose", "lines": [94], "candidates": [], "candidates_count": 62},
+      {"expr": "o.lees_vraag", "lines": [93], "candidates": [], "candidates_count": 25},
       {
        "expr": "o.maak",
        "lines": [88],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
-      {
-       "expr": "o.nakijken",
-       "lines": [93],
-       "candidates": [
-        "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
-        "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
-        "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.nakijken",
-        "leeravontuur/kern/wiskunde/eenheden.py::Maten.nakijken",
-        "leeravontuur/kern/wiskunde/klok.py::Klok.nakijken"
-       ],
-       "candidates_count": 5
-      },
-      {"expr": "o.onderwerp_van_sleutel", "lines": [90], "candidates": [], "candidates_count": 25},
-      {"expr": "o.tip", "lines": [92], "candidates": [], "candidates_count": 36},
-      {"expr": "o.uitleg", "lines": [91], "candidates": [], "candidates_count": 39},
+      {"expr": "o.nakijken", "lines": [93], "candidates": [], "candidates_count": 22},
+      {"expr": "o.onderwerp_van_sleutel", "lines": [90], "candidates": [], "candidates_count": 44},
+      {"expr": "o.tip", "lines": [92], "candidates": [], "candidates_count": 56},
+      {"expr": "o.uitleg", "lines": [91], "candidates": [], "candidates_count": 63},
       {
        "expr": "v.model.omtrek",
        "lines": [99],
@@ -406,7 +396,7 @@
      "name": "test_niveaus",
      "qualname": "TestGeneratoren.test_niveaus",
      "kind": "method",
-     "lines": [101, 106],
+     "lines": [101, 107],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -418,12 +408,13 @@
      "unresolved_calls": [
       {
        "expr": "MK.FORMULES.maak",
-       "lines": [106],
+       "lines": [107],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "MK.ROOSTER.aangeboden",
@@ -433,7 +424,7 @@
       },
       {
        "expr": "MK.SCHAAL.aangeboden",
-       "lines": [103, 104],
+       "lines": [103, 104, 105],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       }
@@ -446,7 +437,7 @@
      "name": "test_spiekbrief_past",
      "qualname": "TestGeneratoren.test_spiekbrief_past",
      "kind": "method",
-     "lines": [108, 110],
+     "lines": [109, 111],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -465,7 +456,7 @@
   {
    "name": "TestDiagnose",
    "qualname": "TestDiagnose",
-   "lines": [113, 161],
+   "lines": [114, 162],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -477,7 +468,7 @@
      "name": "test_rooster",
      "qualname": "TestDiagnose.test_rooster",
      "kind": "method",
-     "lines": [114, 122],
+     "lines": [115, 123],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -486,12 +477,12 @@
      "docstring": "",
      "explanation": "Perimeter/area confusion on the grid is recognised.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Figuur", "lines": [115]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [116, 120]}
+      {"target": "leeravontuur/kern/modellen.py::Figuur", "lines": [116]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [117, 121]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [116, 118, 119, 120, 121, 122], "candidates": [], "candidates_count": 0},
-      {"expr": "MK.ROOSTER.diagnose", "lines": [118, 119, 121, 122], "candidates": [], "candidates_count": 37}
+      {"expr": "D", "lines": [117, 119, 120, 121, 122, 123], "candidates": [], "candidates_count": 0},
+      {"expr": "MK.ROOSTER.diagnose", "lines": [119, 120, 122, 123], "candidates": [], "candidates_count": 62}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -501,7 +492,7 @@
      "name": "test_formules",
      "qualname": "TestDiagnose.test_formules",
      "kind": "method",
-     "lines": [124, 135],
+     "lines": [125, 136],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -510,22 +501,22 @@
      "docstring": "",
      "explanation": "Forgetting to halve for a triangle is recognised; the explanation shows the sum.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [125, 128, 130, 133]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [126, 129, 131, 134]}
      ],
      "unresolved_calls": [
       {
        "expr": "D",
-       "lines": [125, 126, 128, 129, 130, 131, 132, 133, 134],
+       "lines": [126, 127, 129, 130, 131, 132, 133, 134, 135],
        "candidates": [],
        "candidates_count": 0
       },
       {
        "expr": "MK.FORMULES.diagnose",
-       "lines": [126, 129, 131, 132, 134],
+       "lines": [127, 130, 132, 133, 135],
        "candidates": [],
-       "candidates_count": 37
+       "candidates_count": 62
       },
-      {"expr": "MK.FORMULES.uitleg", "lines": [127, 135], "candidates": [], "candidates_count": 39}
+      {"expr": "MK.FORMULES.uitleg", "lines": [128, 136], "candidates": [], "candidates_count": 63}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -535,7 +526,7 @@
      "name": "test_hoeken",
      "qualname": "TestDiagnose.test_hoeken",
      "kind": "method",
-     "lines": [137, 145],
+     "lines": [138, 146],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -544,13 +535,13 @@
      "docstring": "",
      "explanation": "Angle kind words are read leniently ('Scherpe hoek' -> scherp).",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [138, 144]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [139, 145]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [144, 145], "candidates": [], "candidates_count": 0},
-      {"expr": "MK.HOEKEN.diagnose", "lines": [142, 145], "candidates": [], "candidates_count": 37},
-      {"expr": "MK.HOEKEN.lees_vraag", "lines": [139, 140, 141], "candidates": [], "candidates_count": 11},
-      {"expr": "MK.HOEKEN.uitleg", "lines": [143], "candidates": [], "candidates_count": 39}
+      {"expr": "D", "lines": [145, 146], "candidates": [], "candidates_count": 0},
+      {"expr": "MK.HOEKEN.diagnose", "lines": [143, 146], "candidates": [], "candidates_count": 62},
+      {"expr": "MK.HOEKEN.lees_vraag", "lines": [140, 141, 142], "candidates": [], "candidates_count": 25},
+      {"expr": "MK.HOEKEN.uitleg", "lines": [144], "candidates": [], "candidates_count": 63}
      ],
      "external_calls": [".assertEqual", ".assertIn", ".assertIsNone"],
      "dynamic": [],
@@ -560,7 +551,7 @@
      "name": "test_coordinaten_en_schaal",
      "qualname": "TestDiagnose.test_coordinaten_en_schaal",
      "kind": "method",
-     "lines": [147, 161],
+     "lines": [148, 162],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -569,15 +560,15 @@
      "docstring": "",
      "explanation": "Swapped coordinates and counting rows from the top are recognised.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Kaart", "lines": [148, 151]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [148, 151, 154, 158]}
+      {"target": "leeravontuur/kern/modellen.py::Kaart", "lines": [149, 152]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [149, 152, 155, 159]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [154, 156, 158, 161], "candidates": [], "candidates_count": 0},
-      {"expr": "MK.COORDINATEN.diagnose", "lines": [149, 150, 153], "candidates": [], "candidates_count": 37},
-      {"expr": "MK.SCHAAL.diagnose", "lines": [156, 161], "candidates": [], "candidates_count": 37},
-      {"expr": "MK.SCHAAL.lees", "lines": [160], "candidates": [], "candidates_count": 10},
-      {"expr": "MK.SCHAAL.uitleg", "lines": [157], "candidates": [], "candidates_count": 39}
+      {"expr": "D", "lines": [155, 157, 159, 162], "candidates": [], "candidates_count": 0},
+      {"expr": "MK.COORDINATEN.diagnose", "lines": [150, 151, 154], "candidates": [], "candidates_count": 62},
+      {"expr": "MK.SCHAAL.diagnose", "lines": [157, 162], "candidates": [], "candidates_count": 62},
+      {"expr": "MK.SCHAAL.lees", "lines": [161], "candidates": [], "candidates_count": 11},
+      {"expr": "MK.SCHAAL.uitleg", "lines": [158], "candidates": [], "candidates_count": 63}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -588,7 +579,7 @@
   {
    "name": "TestSchermen",
    "qualname": "TestSchermen",
-   "lines": [177, 217],
+   "lines": [178, 218],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -600,7 +591,7 @@
      "name": "test_kruisje_met_een_klik",
      "qualname": "TestSchermen.test_kruisje_met_een_klik",
      "kind": "method",
-     "lines": [178, 186],
+     "lines": [179, 187],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -609,27 +600,29 @@
      "docstring": "",
      "explanation": "A click on a point chooses it.",
      "calls": [
-      {"target": "tests/test_meetkunde.py::kruis_vraag", "lines": [180]},
-      {"target": "tests/test_meetkunde.py::naar", "lines": [181]}
+      {"target": "tests/test_meetkunde.py::kruis_vraag", "lines": [181]},
+      {"target": "tests/test_meetkunde.py::naar", "lines": [182]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [183],
+       "lines": [184],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "self.speel",
-       "lines": [181],
+       "lines": [182],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertFalse", ".opslag", "unittest.mock.patch.object"],
@@ -640,7 +633,7 @@
      "name": "test_kruisje_met_pijltjes",
      "qualname": "TestSchermen.test_kruisje_met_pijltjes",
      "kind": "method",
-     "lines": [188, 195],
+     "lines": [189, 196],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -649,27 +642,29 @@
      "docstring": "",
      "explanation": "Arrow keys move the cross, Enter chooses.",
      "calls": [
-      {"target": "tests/test_meetkunde.py::kruis_vraag", "lines": [193]},
-      {"target": "tests/test_meetkunde.py::naar", "lines": [194]}
+      {"target": "tests/test_meetkunde.py::kruis_vraag", "lines": [194]},
+      {"target": "tests/test_meetkunde.py::naar", "lines": [195]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [195],
+       "lines": [196],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "self.speel",
-       "lines": [194],
+       "lines": [195],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertTrue", ".opslag", "unittest.mock.patch.object"],
@@ -680,7 +675,7 @@
      "name": "test_figuur_op_het_scherm",
      "qualname": "TestSchermen.test_figuur_op_het_scherm",
      "kind": "method",
-     "lines": [197, 208],
+     "lines": [198, 209],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -689,29 +684,31 @@
      "docstring": "",
      "explanation": "A figure question draws the grid and the legend.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Figuur", "lines": [199, 201]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [200]},
-      {"target": "tests/test_meetkunde.py::naar", "lines": [205]}
+      {"target": "leeravontuur/kern/modellen.py::Figuur", "lines": [200, 202]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [201]},
+      {"target": "tests/test_meetkunde.py::naar", "lines": [206]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [200], "candidates": [], "candidates_count": 0},
+      {"expr": "D", "lines": [201], "candidates": [], "candidates_count": 0},
       {
        "expr": "o.antwoorden",
-       "lines": [206],
+       "lines": [207],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "self.speel",
-       "lines": [205],
+       "lines": [206],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertTrue", ".ergens", ".opslag", "unittest.mock.patch.object"],
@@ -722,7 +719,7 @@
      "name": "test_spiekbrief",
      "qualname": "TestSchermen.test_spiekbrief",
      "kind": "method",
-     "lines": [210, 217],
+     "lines": [211, 218],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -734,12 +731,13 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [212, 215],
+       "lines": [213, 216],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertFalse", ".assertTrue", ".ergens", "test_schermen.naar_spiekbrief"],
@@ -754,29 +752,29 @@
    "name": "kruis_vraag",
    "qualname": "kruis_vraag",
    "kind": "function",
-   "lines": [164, 166],
+   "lines": [165, 167],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "",
    "explanation": "A fixed 'put a cross on B3' question.",
    "calls": [
-    {"target": "leeravontuur/kern/modellen.py::Kaart", "lines": [166]},
-    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [165]}
+    {"target": "leeravontuur/kern/modellen.py::Kaart", "lines": [167]},
+    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [166]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_meetkunde.py::TestSchermen.test_kruisje_met_een_klik", "lines": [180]},
-    {"caller": "tests/test_meetkunde.py::TestSchermen.test_kruisje_met_pijltjes", "lines": [193]}
+    {"caller": "tests/test_meetkunde.py::TestSchermen.test_kruisje_met_een_klik", "lines": [181]},
+    {"caller": "tests/test_meetkunde.py::TestSchermen.test_kruisje_met_pijltjes", "lines": [194]}
    ]
   },
   {
    "name": "naar",
    "qualname": "naar",
    "kind": "function",
-   "lines": [169, 171],
+   "lines": [170, 172],
    "params": [
     {"name": "onderwerp", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -789,9 +787,9 @@
    "external_calls": ["test_schermen.naar"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_meetkunde.py::TestSchermen.test_figuur_op_het_scherm", "lines": [205]},
-    {"caller": "tests/test_meetkunde.py::TestSchermen.test_kruisje_met_een_klik", "lines": [181]},
-    {"caller": "tests/test_meetkunde.py::TestSchermen.test_kruisje_met_pijltjes", "lines": [194]}
+    {"caller": "tests/test_meetkunde.py::TestSchermen.test_figuur_op_het_scherm", "lines": [206]},
+    {"caller": "tests/test_meetkunde.py::TestSchermen.test_kruisje_met_een_klik", "lines": [182]},
+    {"caller": "tests/test_meetkunde.py::TestSchermen.test_kruisje_met_pijltjes", "lines": [195]}
    ]
   }
  ]

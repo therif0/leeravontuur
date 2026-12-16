@@ -3,8 +3,8 @@
  "path": "leeravontuur/inhoud/leerlijnen/wiskunde.getallen.plaatswaarde.json",
  "kind": "json",
  "layer": "inhoud",
- "lines": 31,
- "source_sha256": "dc4a3cc32df983819a7df6cd5b3f1d1e108c4ff09e2cea01cd7ce97d56865686",
+ "lines": 154,
+ "source_sha256": "e33d10cba2ca1fefe3b7f9bbf385c324ca5558221503210a98a6f7253524f4d3",
  "purpose": "Learning line for place value of whole and decimal numbers (years 3-m1).",
  "details": "Digits and decimals grow. Loaded by kern/leerlijnen.py (laad/parameters) which the topic's generator calls with the child's school year; checked by tests/test_leerlijnen.py and turned into the handbook tables by docs/tools/handleiding.py.",
  "keys": ["vaardigheid", "omschrijving", "doelen", "parameters", "leerlijn"],
@@ -12,11 +12,56 @@
   "vaardigheid": "string",
   "omschrijving": "string",
   "doelen": {"$list": 0},
-  "parameters": {"max_cijfers": "string", "decimalen": "string"},
-  "leerlijn": {
-   "$keys": ["3", "4", "5", "6", "m1"],
+  "parameters": {
+   "$keys": ["max_cijfers", "decimalen", "soorten", "relaties", "lezen_typen"],
    "$count": 5,
-   "$values": {"max_cijfers": "number", "decimalen": "number"}
+   "$values": "string"
+  },
+  "leerlijn": {
+   "3": {
+    "max_cijfers": "number",
+    "decimalen": "number",
+    "soorten": {"$list": 8, "$items": "string"},
+    "relaties": {
+     "$list": 1,
+     "$items": {"$items": "number", "$list": 3}
+    },
+    "lezen_typen": "boolean"
+   },
+   "4": {
+    "max_cijfers": "number",
+    "decimalen": "number",
+    "soorten": {"$list": 8, "$items": "string"},
+    "relaties": {
+     "$list": 1,
+     "$items": {"$items": "number", "$list": 3}
+    },
+    "lezen_typen": "boolean"
+   },
+   "5": {
+    "max_cijfers": "number",
+    "decimalen": "number",
+    "soorten": {"$list": 9, "$items": "string"},
+    "relaties": {
+     "$list": 2,
+     "$items": {"$items": "number", "$list": 3}
+    },
+    "lezen_typen": "boolean"
+   },
+   "6": {
+    "max_cijfers": "number",
+    "decimalen": "number",
+    "soorten": {"$list": 10, "$items": "string"},
+    "relaties": {"$list": 3, "$items": "mixed"},
+    "lezen_typen": "boolean"
+   },
+   "m1": {
+    "max_cijfers": "number",
+    "decimalen": "number",
+    "soorten": {"$list": 10, "$items": "string"},
+    "relaties": {"$list": 3, "$items": "mixed"},
+    "lezen_typen": "boolean"
+   }
   }
  },
  "read_by": ["leeravontuur/kern/leerlijnen.py", "leeravontuur/kern/wiskunde/getallen.py"],

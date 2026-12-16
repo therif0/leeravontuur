@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/wiskunde/breuken.py",
  "kind": "python",
  "layer": "kern",
- "lines": 626,
- "source_sha256": "5cd68fc1e07f986805c335c6fd4bc5fa47f24a90311a90a3b205378a98fdc5da",
+ "lines": 835,
+ "source_sha256": "f8c0d7826f980ca4ab93a1d663eb4faf03cc1c02b3db046a790c1c685b890912",
  "purpose": "The topics of fractions: recognising and shading on the fraction bar, equivalent and simplifying, comparing, adding and subtracting, a fraction of a number (and x and :), and fraction versus decimal.",
  "details": "Six Onderwerp subclasses sharing a base _Breuken (cheat sheet, repetition group from the key, choice of the question kind from the leerlijn, and the 'correct but not simplified' hint). Answers are exact Fractions; a typed fraction is read as GetypteBreuk so the form counts where the question demands the simplest form (data['vereenvoudigd']). Several topics attach a visual model that is shown only after checking (model_na, such as fraction bars with a common denominator from balken_gelijknamig). Optellen and BreukVan have a worked solution in klad lines (oplossing). Used by Wiskunde > Breuken en procenten. A related plan to show fractions stacked (teller above noemer) is parked in werk/breuken.md and is not in this code.",
  "module_docstring": "Breuken: herkennen en arceren op de breukbalk, gelijkwaardig en vereenvoudigen, vergelijken, optellen en aftrekken, een breuk van een getal (en vermenigvuldigen/delen), breuk en kommagetal.",
@@ -37,7 +37,7 @@
   },
   {
    "module": "leeravontuur.kern.modellen",
-   "names": ["Breukbalk", "Breukbalken", "Groepjes"],
+   "names": ["Breukbalk", "Breukbalken", "Getallenlijn", "Groepjes", "Rasterveld", "raster_tekst"],
    "alias": null,
    "line": 14,
    "resolves_to": ["leeravontuur/kern/modellen.py"],
@@ -52,12 +52,19 @@
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/kern/catalogus.py", "leeravontuur/terminal/curriculum/wiskunde.py", "tests/test_breuken.py"],
+ "imported_by": [
+  "leeravontuur/kern/catalogus.py",
+  "leeravontuur/terminal/curriculum/wiskunde.py",
+  "tests/test_breuken.py",
+  "tests/test_oefenscherm.py",
+  "tests/test_pdca_wiskunde.py",
+  "tests/test_w9_rasterveld.py"
+ ],
  "module_calls": [
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [620, 621, 622, 623, 624, 625]}
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [829, 830, 831, 832, 833, 834]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -88,56 +95,85 @@
   },
   {
    "name": "SPIEKBRIEF",
-   "line": 81,
+   "line": 82,
    "value_type": "List",
    "value_preview": "[('DE BREUKBALK', 'accent'), (' 3/4: de noemer (4) zegt in hoeveel ge…",
    "explanation": "The fractions cheat sheet."
   },
+  {"name": "RASTER_RIJEN", "line": 106, "value_type": "Tuple", "value_preview": "(6, 8)", "explanation": ""},
+  {
+   "name": "RASTER_KOLOMMEN",
+   "line": 106,
+   "value_type": "Tuple",
+   "value_preview": "(6, 8)",
+   "explanation": ""
+  },
+  {
+   "name": "HERKEN_NIEUW",
+   "line": 107,
+   "value_type": "Tuple",
+   "value_preview": "('geheel', 'getallenas', 'onecht', 'deling')",
+   "explanation": ""
+  },
+  {
+   "name": "GEHEEL_ZINNEN",
+   "line": 108,
+   "value_type": "List",
+   "value_preview": "['{b} van de klas zijn {deel} kinderen. Hoeveel kinderen zitten er in…",
+   "explanation": ""
+  },
+  {
+   "name": "DELING_ZINNEN",
+   "line": 112,
+   "value_type": "List",
+   "value_preview": "[\"{a} pizza's worden eerlijk verdeeld onder {b} kinderen. Hoeveel piz…",
+   "explanation": ""
+  },
   {
    "name": "HERKENNEN",
-   "line": 620,
+   "line": 829,
    "value_type": "Call",
    "value_preview": "Herkennen()",
    "explanation": "The one instance of the recognise topic."
   },
   {
    "name": "GELIJKWAARDIG",
-   "line": 621,
+   "line": 830,
    "value_type": "Call",
    "value_preview": "Gelijkwaardig()",
    "explanation": "The one instance of the equivalent topic."
   },
   {
    "name": "VERGELIJKEN",
-   "line": 622,
+   "line": 831,
    "value_type": "Call",
    "value_preview": "Vergelijken()",
    "explanation": "The one instance of the compare topic."
   },
   {
    "name": "OPTELLEN",
-   "line": 623,
+   "line": 832,
    "value_type": "Call",
    "value_preview": "Optellen()",
    "explanation": "The one instance of the add-and-subtract topic."
   },
   {
    "name": "BREUK_VAN",
-   "line": 624,
+   "line": 833,
    "value_type": "Call",
    "value_preview": "BreukVan()",
    "explanation": "The one instance of the fraction-of topic."
   },
   {
    "name": "KOMMAGETAL",
-   "line": 625,
+   "line": 834,
    "value_type": "Call",
    "value_preview": "Kommagetal()",
    "explanation": "The one instance of the fraction-decimal topic."
   },
   {
    "name": "ALLE",
-   "line": 626,
+   "line": 835,
    "value_type": "List",
    "value_preview": "[HERKENNEN, GELIJKWAARDIG, VERGELIJKEN, OPTELLEN, BREUK_VAN, KOMMAGET…",
    "explanation": "List of the six topics."
@@ -154,13 +190,14 @@
   {
    "name": "_Breuken",
    "qualname": "_Breuken",
-   "lines": [105, 123],
+   "lines": [116, 135],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "",
    "explanation": "Base class of the fraction topics: shared cheat sheet, question kind choice and the 'not simplified' check.",
    "attributes": [
-    {"name": "vast", "line": 106, "scope": "class", "value_preview": "('soort',)"}
+    {"name": "gestapeld", "line": 117, "scope": "class", "value_preview": "True"},
+    {"name": "vast", "line": 118, "scope": "class", "value_preview": "('soort',)"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -168,7 +205,7 @@
      "name": "spiekbrief",
      "qualname": "_Breuken.spiekbrief",
      "kind": "method",
-     "lines": [108, 109],
+     "lines": [120, 121],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -186,7 +223,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "_Breuken.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [111, 113],
+     "lines": [123, 125],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -205,7 +242,7 @@
      "name": "soort",
      "qualname": "_Breuken.soort",
      "kind": "method",
-     "lines": [115, 116],
+     "lines": [127, 128],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -221,19 +258,19 @@
      "external_calls": [".choice"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.maak_met", "lines": [455]},
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.maak_met", "lines": [184]},
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen.maak_met", "lines": [138]},
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Kommagetal.maak_met", "lines": [576]},
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.maak_met", "lines": [331]},
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Vergelijken.maak_met", "lines": [264]}
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.maak_met", "lines": [606]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.maak_met", "lines": [326]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen.maak_met", "lines": [155]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Kommagetal.maak_met", "lines": [783]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.maak_met", "lines": [475]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Vergelijken.maak_met", "lines": [406]}
      ]
     },
     {
      "name": "niet_vereenvoudigd",
      "qualname": "_Breuken.niet_vereenvoudigd",
      "kind": "method",
-     "lines": [118, 123],
+     "lines": [130, 135],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -248,10 +285,10 @@
      "external_calls": ["isinstance", "math.gcd"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.diagnose", "lines": [542]},
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.diagnose", "lines": [235]},
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Kommagetal.diagnose", "lines": [606]},
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.diagnose", "lines": [423]}
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.diagnose", "lines": [734]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.diagnose", "lines": [377]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Kommagetal.diagnose", "lines": [815]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.diagnose", "lines": [568]}
      ]
     }
    ]
@@ -259,24 +296,24 @@
   {
    "name": "Herkennen",
    "qualname": "Herkennen",
-   "lines": [128, 169],
+   "lines": [140, 311],
    "bases": ["_Breuken"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.breuken.herkennen: read and shade fractions on a bar.",
    "attributes": [
-    {"name": "id", "line": 129, "scope": "class", "value_preview": "'wiskunde.breuken.herkennen'"},
-    {"name": "naam", "line": 130, "scope": "class", "value_preview": "'Breuken herkennen'"},
-    {"name": "spiek_kop", "line": 131, "scope": "class", "value_preview": "'DE BREUKBALK'"},
+    {"name": "id", "line": 141, "scope": "class", "value_preview": "'wiskunde.breuken.herkennen'"},
+    {"name": "naam", "line": 142, "scope": "class", "value_preview": "'Breuken herkennen'"},
+    {"name": "spiek_kop", "line": 143, "scope": "class", "value_preview": "'DE BREUKBALK'"},
     {
      "name": "omschrijving",
-     "line": 132,
+     "line": 144,
      "scope": "class",
      "value_preview": "'welke breuk is gearceerd? zelf arceren'"
     },
     {
      "name": "denkfouten",
-     "line": 133,
+     "line": 145,
      "scope": "class",
      "value_preview": "{'teller_noemer_omgewisseld': 'teller en noemer omgewisseld…"
     }
@@ -287,7 +324,7 @@
      "name": "maak_met",
      "qualname": "Herkennen.maak_met",
      "kind": "method",
-     "lines": [137, 148],
+     "lines": [154, 167],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -299,14 +336,143 @@
      "docstring": "",
      "explanation": "Makes a read-off question (which fraction is shaded) or a shade-it question on a bar.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Breukbalk", "lines": [143, 148]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [144, 147]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.soort", "lines": [138]}
+      {"target": "leeravontuur/kern/modellen.py::Breukbalk", "lines": [162, 167]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [163, 166]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.soort", "lines": [155]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [144, 147], "candidates": [], "candidates_count": 0}
+      {"expr": "F", "lines": [163, 166], "candidates": [], "candidates_count": 0}
      ],
-     "external_calls": [".choice", ".randint", ".sample", "range", "set"],
+     "external_calls": [".choice", ".randint", ".sample", "getattr", "range", "set"],
+     "dynamic": [
+      {"kind": "getattr", "line": 157, "expr": "getattr(self, '_' + soort)"}
+     ],
+     "called_by": []
+    },
+    {
+     "name": "_geheel",
+     "qualname": "Herkennen._geheel",
+     "kind": "method",
+     "lines": [171, 183],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A fraction of a whole (how many parts coloured).",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Breukbalk.van", "lines": [182, 183]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [181]}
+     ],
+     "unresolved_calls": [
+      {"expr": "D", "lines": [181], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".choice", ".randint", ".randrange", "len", "math.gcd"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_getallenas",
+     "qualname": "Herkennen._getallenas",
+     "kind": "method",
+     "lines": [185, 193],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A fraction on the number line.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Getallenlijn", "lines": [190]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [192]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [193]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [190, 191], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".choice", "math.gcd", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_onecht",
+     "qualname": "Herkennen._onecht",
+     "kind": "method",
+     "lines": [195, 209],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "An improper fraction to a mixed number or back.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Breukbalk.van", "lines": [206]},
+      {"target": "leeravontuur/kern/modellen.py::Breukbalken", "lines": [206]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [204, 208]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [200], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".choice", ".randint", "math.gcd", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_deling",
+     "qualname": "Herkennen._deling",
+     "kind": "method",
+     "lines": [211, 224],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A division as a fraction (a : b = a/b).",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [223]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [218], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".randint", ".randrange", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "nakijken",
+     "qualname": "Herkennen.nakijken",
+     "kind": "method",
+     "lines": [226, 231],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Marks an improper-fraction question: the right value in the asked form.",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken", "lines": [231]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["isinstance", "super"],
      "dynamic": [],
      "called_by": []
     },
@@ -314,7 +480,7 @@
      "name": "uitleg",
      "qualname": "Herkennen.uitleg",
      "kind": "method",
-     "lines": [150, 153],
+     "lines": [233, 255],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -323,8 +489,12 @@
      "decorators": [],
      "docstring": "",
      "explanation": "The denominator is the number of equal pieces, the numerator the shaded ones.",
-     "calls": [],
-     "unresolved_calls": [],
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [242, 250]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [242, 249], "candidates": [], "candidates_count": 0}
+     ],
      "external_calls": [],
      "dynamic": [],
      "called_by": []
@@ -333,7 +503,7 @@
      "name": "tip",
      "qualname": "Herkennen.tip",
      "kind": "method",
-     "lines": [155, 156],
+     "lines": [257, 267],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -349,10 +519,31 @@
      "called_by": []
     },
     {
+     "name": "oplossing",
+     "qualname": "Herkennen.oplossing",
+     "kind": "method",
+     "lines": [269, 273],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The worked solution for 'fraction of a whole'.",
+     "calls": [
+      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [273]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "diagnose",
      "qualname": "Herkennen.diagnose",
      "kind": "method",
-     "lines": [158, 169],
+     "lines": [275, 311],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -363,12 +554,12 @@
      "docstring": "",
      "explanation": "Recognises counting the unshaded pieces, swapped numerator and denominator, and shaded against unshaded.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_waarde", "lines": [159]}
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_waarde", "lines": [292]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [163, 165, 167], "candidates": [], "candidates_count": 0}
+      {"expr": "F", "lines": [281, 296, 301, 305, 307, 309], "candidates": [], "candidates_count": 0}
      ],
-     "external_calls": [],
+     "external_calls": ["isinstance"],
      "dynamic": [],
      "called_by": []
     }
@@ -377,24 +568,24 @@
   {
    "name": "Gelijkwaardig",
    "qualname": "Gelijkwaardig",
-   "lines": [174, 250],
+   "lines": [316, 392],
    "bases": ["_Breuken"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.breuken.gelijkwaardig: equivalent fractions and simplifying.",
    "attributes": [
-    {"name": "id", "line": 175, "scope": "class", "value_preview": "'wiskunde.breuken.gelijkwaardig'"},
-    {"name": "naam", "line": 176, "scope": "class", "value_preview": "'Gelijkwaardig en vereenvoudigen'"},
-    {"name": "spiek_kop", "line": 177, "scope": "class", "value_preview": "'GELIJKWAARDIG EN VEREENVOUDIGEN'"},
+    {"name": "id", "line": 317, "scope": "class", "value_preview": "'wiskunde.breuken.gelijkwaardig'"},
+    {"name": "naam", "line": 318, "scope": "class", "value_preview": "'Gelijkwaardig en vereenvoudigen'"},
+    {"name": "spiek_kop", "line": 319, "scope": "class", "value_preview": "'GELIJKWAARDIG EN VEREENVOUDIGEN'"},
     {
      "name": "omschrijving",
-     "line": 178,
+     "line": 320,
      "scope": "class",
      "value_preview": "'2/3 = ?/12, vereenvoudigen, met de balk'"
     },
     {
      "name": "denkfouten",
-     "line": 179,
+     "line": 321,
      "scope": "class",
      "value_preview": "{'niet_vereenvoudigd': 'niet volledig vereenvoudigd', 'alle…"
     }
@@ -405,7 +596,7 @@
      "name": "maak_met",
      "qualname": "Gelijkwaardig.maak_met",
      "kind": "method",
-     "lines": [183, 207],
+     "lines": [325, 349],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -417,16 +608,16 @@
      "docstring": "",
      "explanation": "Makes a fill-in-the-missing-part question (numerator or denominator), a simplify question, or a 'show it with more pieces' bar question.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Breukbalk", "lines": [206]},
-      {"target": "leeravontuur/kern/modellen.py::Breukbalk.van", "lines": [188]},
-      {"target": "leeravontuur/kern/modellen.py::Breukbalken", "lines": [189]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [192, 194, 197, 204]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.soort", "lines": [184]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_breuk", "lines": [186]}
+      {"target": "leeravontuur/kern/modellen.py::Breukbalk", "lines": [348]},
+      {"target": "leeravontuur/kern/modellen.py::Breukbalk.van", "lines": [330]},
+      {"target": "leeravontuur/kern/modellen.py::Breukbalken", "lines": [331]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [334, 336, 339, 346]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.soort", "lines": [326]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_breuk", "lines": [328]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [193, 195], "candidates": [], "candidates_count": 0},
-      {"expr": "F", "lines": [198, 205], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [335, 337], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [340, 347], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".randint", ".random", "max"],
      "dynamic": [],
@@ -436,7 +627,7 @@
      "name": "nakijken",
      "qualname": "Gelijkwaardig.nakijken",
      "kind": "method",
-     "lines": [209, 212],
+     "lines": [351, 354],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -447,7 +638,7 @@
      "docstring": "",
      "explanation": "For the bar kind, the typed fraction must have the asked denominator and equal value; otherwise the normal check.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken", "lines": [212]}
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken", "lines": [354]}
      ],
      "unresolved_calls": [],
      "external_calls": ["isinstance", "super"],
@@ -458,7 +649,7 @@
      "name": "uitleg",
      "qualname": "Gelijkwaardig.uitleg",
      "kind": "method",
-     "lines": [214, 227],
+     "lines": [356, 369],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -477,7 +668,7 @@
      "name": "tip",
      "qualname": "Gelijkwaardig.tip",
      "kind": "method",
-     "lines": [229, 232],
+     "lines": [371, 374],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -496,7 +687,7 @@
      "name": "diagnose",
      "qualname": "Gelijkwaardig.diagnose",
      "kind": "method",
-     "lines": [234, 250],
+     "lines": [376, 392],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -507,10 +698,10 @@
      "docstring": "",
      "explanation": "Recognises not simplified fully, adding instead of multiplying, and changing only one part.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.niet_vereenvoudigd", "lines": [235]}
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.niet_vereenvoudigd", "lines": [377]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [246], "candidates": [], "candidates_count": 0}
+      {"expr": "F", "lines": [388], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["isinstance"],
      "dynamic": [],
@@ -521,24 +712,24 @@
   {
    "name": "Vergelijken",
    "qualname": "Vergelijken",
-   "lines": [255, 317],
+   "lines": [397, 459],
    "bases": ["_Breuken"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.breuken.vergelijken: compare fractions.",
    "attributes": [
-    {"name": "id", "line": 256, "scope": "class", "value_preview": "'wiskunde.breuken.vergelijken'"},
-    {"name": "naam", "line": 257, "scope": "class", "value_preview": "'Breuken vergelijken'"},
-    {"name": "spiek_kop", "line": 258, "scope": "class", "value_preview": "'VERGELIJKEN EN OPTELLEN'"},
+    {"name": "id", "line": 398, "scope": "class", "value_preview": "'wiskunde.breuken.vergelijken'"},
+    {"name": "naam", "line": 399, "scope": "class", "value_preview": "'Breuken vergelijken'"},
+    {"name": "spiek_kop", "line": 400, "scope": "class", "value_preview": "'VERGELIJKEN EN OPTELLEN'"},
     {
      "name": "omschrijving",
-     "line": 259,
+     "line": 401,
      "scope": "class",
      "value_preview": "'groter, kleiner of gelijk? (<, > of =)'"
     },
     {
      "name": "denkfouten",
-     "line": 260,
+     "line": 402,
      "scope": "class",
      "value_preview": "{'grotere_noemer_groter': 'gedacht dat een grotere noemer e…"
     }
@@ -549,7 +740,7 @@
      "name": "maak_met",
      "qualname": "Vergelijken.maak_met",
      "kind": "method",
-     "lines": [263, 291],
+     "lines": [405, 433],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -561,16 +752,16 @@
      "docstring": "",
      "explanation": "Makes a comparison of two fractions (same denominator, same numerator, or different) answered with <, > or =; bars are shown after checking.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Breukbalk.van", "lines": [290]},
-      {"target": "leeravontuur/kern/modellen.py::Breukbalken", "lines": [290]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [288]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.soort", "lines": [264]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_breuk", "lines": [275, 280]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_kgv", "lines": [281]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::balken_gelijknamig", "lines": [289]}
+      {"target": "leeravontuur/kern/modellen.py::Breukbalk.van", "lines": [432]},
+      {"target": "leeravontuur/kern/modellen.py::Breukbalken", "lines": [432]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [430]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.soort", "lines": [406]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_breuk", "lines": [417, 422]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_kgv", "lines": [423]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::balken_gelijknamig", "lines": [431]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [285], "candidates": [], "candidates_count": 0}
+      {"expr": "F", "lines": [427], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".randint", ".random", ".sample", "max", "range"],
      "dynamic": [],
@@ -580,7 +771,7 @@
      "name": "uitleg",
      "qualname": "Vergelijken.uitleg",
      "kind": "method",
-     "lines": [293, 303],
+     "lines": [435, 445],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -590,7 +781,7 @@
      "docstring": "",
      "explanation": "Compare numerators, or explain a larger denominator gives smaller pieces, or make the denominators equal.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_kgv", "lines": [300]}
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_kgv", "lines": [442]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -601,7 +792,7 @@
      "name": "tip",
      "qualname": "Vergelijken.tip",
      "kind": "method",
-     "lines": [305, 306],
+     "lines": [447, 448],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -620,7 +811,7 @@
      "name": "diagnose",
      "qualname": "Vergelijken.diagnose",
      "kind": "method",
-     "lines": [308, 317],
+     "lines": [450, 459],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -641,28 +832,28 @@
   {
    "name": "Optellen",
    "qualname": "Optellen",
-   "lines": [322, 439],
+   "lines": [464, 588],
    "bases": ["_Breuken"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.breuken.optellen: add and subtract fractions.",
    "attributes": [
-    {"name": "id", "line": 323, "scope": "class", "value_preview": "'wiskunde.breuken.optellen'"},
-    {"name": "naam", "line": 324, "scope": "class", "value_preview": "'Optellen en aftrekken'"},
-    {"name": "spiek_kop", "line": 325, "scope": "class", "value_preview": "'VERGELIJKEN EN OPTELLEN'"},
+    {"name": "id", "line": 465, "scope": "class", "value_preview": "'wiskunde.breuken.optellen'"},
+    {"name": "naam", "line": 466, "scope": "class", "value_preview": "'Optellen en aftrekken'"},
+    {"name": "spiek_kop", "line": 467, "scope": "class", "value_preview": "'VERGELIJKEN EN OPTELLEN'"},
     {
      "name": "omschrijving",
-     "line": 326,
+     "line": 468,
      "scope": "class",
      "value_preview": "'gelijknamig, ongelijknamig, gemengde getallen'"
     },
     {
      "name": "denkfouten",
-     "line": 327,
+     "line": 469,
      "scope": "class",
      "value_preview": "{'tellers_en_noemers': 'tellers én noemers opgeteld (1/2 + …"
     },
-    {"name": "klad", "line": 380, "scope": "class", "value_preview": "'ja'"}
+    {"name": "klad", "line": 525, "scope": "class", "value_preview": "'ja'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -670,7 +861,7 @@
      "name": "maak_met",
      "qualname": "Optellen.maak_met",
      "kind": "method",
-     "lines": [330, 375],
+     "lines": [474, 520],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -682,15 +873,15 @@
      "docstring": "",
      "explanation": "Makes an addition or subtraction of fractions: same denominator, different denominators (a multiple or an lcm), mixed numbers or negatives; the answer is simplified or not by the leerlijn.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [373]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.soort", "lines": [331]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [366, 374]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_breuk", "lines": [343, 345, 354, 355, 357, 358]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_kgv", "lines": [351]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::balken_gelijknamig", "lines": [375]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [517]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.soort", "lines": [475]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [510, 518]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_breuk", "lines": [487, 489, 498, 499, 501, 502]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_kgv", "lines": [495]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::balken_gelijknamig", "lines": [519]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [340, 350, 354, 355, 357, 358], "candidates": [], "candidates_count": 0}
+      {"expr": "F", "lines": [484, 494, 498, 499, 501, 502], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".randint", ".random", "abs", "max", "min", "range", "str"],
      "dynamic": [],
@@ -700,7 +891,7 @@
      "name": "xy",
      "qualname": "Optellen.xy",
      "kind": "method",
-     "lines": [377, 378],
+     "lines": [522, 523],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -711,22 +902,22 @@
      "explanation": "The two fractions of the question.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "F", "lines": [378], "candidates": [], "candidates_count": 0}
+      {"expr": "F", "lines": [523], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.diagnose", "lines": [428]},
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.oplossing", "lines": [383]},
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.tip", "lines": [414]},
-      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.uitleg", "lines": [395]}
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.diagnose", "lines": [573]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.oplossing", "lines": [528]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.tip", "lines": [559]},
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.uitleg", "lines": [540]}
      ]
     },
     {
      "name": "oplossing",
      "qualname": "Optellen.oplossing",
      "kind": "method",
-     "lines": [382, 392],
+     "lines": [527, 537],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -736,10 +927,10 @@
      "docstring": "",
      "explanation": "The worked solution as klad lines: rewrite on a common denominator, combine numerators, simplify.",
      "calls": [
-      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [390, 391]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::Optellen.xy", "lines": [383]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_kb", "lines": [390, 391, 392]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_ketting", "lines": [390, 391]}
+      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [535, 536]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::Optellen.xy", "lines": [528]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_kb", "lines": [535, 536, 537]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_ketting", "lines": [535, 536]}
      ],
      "unresolved_calls": [],
      "external_calls": ["int", "math.gcd"],
@@ -750,7 +941,7 @@
      "name": "uitleg",
      "qualname": "Optellen.uitleg",
      "kind": "method",
-     "lines": [394, 411],
+     "lines": [539, 556],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -760,8 +951,8 @@
      "docstring": "",
      "explanation": "Same denominator: add the numerators; else make equal first; then simplify.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::Optellen.xy", "lines": [395]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_gelijknamig_tekst", "lines": [403]}
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::Optellen.xy", "lines": [540]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_gelijknamig_tekst", "lines": [548]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -772,7 +963,7 @@
      "name": "tip",
      "qualname": "Optellen.tip",
      "kind": "method",
-     "lines": [413, 417],
+     "lines": [558, 562],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -782,7 +973,7 @@
      "docstring": "",
      "explanation": "Same denominator: only the numerators; else make them equal first.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::Optellen.xy", "lines": [414]}
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::Optellen.xy", "lines": [559]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -793,7 +984,7 @@
      "name": "diagnose",
      "qualname": "Optellen.diagnose",
      "kind": "method",
-     "lines": [419, 439],
+     "lines": [564, 588],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -804,12 +995,12 @@
      "docstring": "",
      "explanation": "Recognises adding numerators and denominators both (2/5 for 1/2 + 1/3) and adding numerators without a common denominator.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::Optellen.xy", "lines": [428]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.niet_vereenvoudigd", "lines": [423]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_waarde", "lines": [420]}
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::Optellen.xy", "lines": [573]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.niet_vereenvoudigd", "lines": [568]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_waarde", "lines": [565]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [437], "candidates": [], "candidates_count": 0}
+      {"expr": "F", "lines": [586], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["abs", "isinstance"],
      "dynamic": [],
@@ -820,28 +1011,28 @@
   {
    "name": "BreukVan",
    "qualname": "BreukVan",
-   "lines": [444, 562],
+   "lines": [593, 769],
    "bases": ["_Breuken"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.breuken.van: a fraction of a number, x and : with fractions.",
    "attributes": [
-    {"name": "id", "line": 445, "scope": "class", "value_preview": "'wiskunde.breuken.van'"},
-    {"name": "naam", "line": 446, "scope": "class", "value_preview": "'Breuk van een getal'"},
-    {"name": "spiek_kop", "line": 447, "scope": "class", "value_preview": "'BREUK VAN EEN GETAL'"},
+    {"name": "id", "line": 594, "scope": "class", "value_preview": "'wiskunde.breuken.van'"},
+    {"name": "naam", "line": 595, "scope": "class", "value_preview": "'Breuk van een getal'"},
+    {"name": "spiek_kop", "line": 596, "scope": "class", "value_preview": "'BREUK VAN EEN GETAL'"},
     {
      "name": "omschrijving",
-     "line": 448,
+     "line": 597,
      "scope": "class",
      "value_preview": "'2/3 van 12, × en : met breuken'"
     },
     {
      "name": "denkfouten",
-     "line": 449,
+     "line": 598,
      "scope": "class",
      "value_preview": "{'alleen_gedeeld': 'alleen door de noemer gedeeld (de telle…"
     },
-    {"name": "klad", "line": 514, "scope": "class", "value_preview": "'ja'"}
+    {"name": "klad", "line": 698, "scope": "class", "value_preview": "'ja'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -849,7 +1040,7 @@
      "name": "maak_met",
      "qualname": "BreukVan.maak_met",
      "kind": "method",
-     "lines": [454, 486],
+     "lines": [605, 643],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -861,25 +1052,80 @@
      "docstring": "",
      "explanation": "Makes a question of five kinds: a fraction of a number (with groups shown), number x fraction, fraction x fraction, fraction : number, fraction : fraction.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Groepjes", "lines": [467]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [466, 485]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.soort", "lines": [455]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [476, 480, 483, 486]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_breuk", "lines": [469, 475, 478, 482]}
+      {"target": "leeravontuur/kern/modellen.py::Groepjes", "lines": [618]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [617, 642]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::BreukVan._maal_raster", "lines": [620]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.soort", "lines": [606]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [629, 633, 637, 640, 643]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_breuk", "lines": [622, 628, 631, 635, 639]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [466], "candidates": [], "candidates_count": 0},
-      {"expr": "F", "lines": [471, 475, 478, 479, 482], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [617], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [624, 628, 631, 632, 635, 636, 639], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".randint", "abs", "math.gcd", "max", "min", "str"],
      "dynamic": [],
      "called_by": []
     },
     {
+     "name": "_maal_raster",
+     "qualname": "BreukVan._maal_raster",
+     "kind": "method",
+     "lines": [645, 658],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "d", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "W9 (0.54): breuk × breuk op het rasterveld. De kolommen links van de stippellijn zijn de tweede breuk (c/n2); het kind kleurt daarvan de bovenste a van de n1 rijen (de eerste breuk). Het gekleurde stuk is het product: a·c van de n1·n2 vakj…",
+     "explanation": "W9 (0.54): fraction × fraction on the grid field; the coloured part is the product.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Rasterveld", "lines": [657]},
+      {"target": "leeravontuur/kern/modellen.py::raster_tekst", "lines": [656, 658]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [656]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_breuk", "lines": [649, 650]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [652], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": ["range", "set", "str"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.maak_met", "lines": [620]}
+     ]
+    },
+    {
+     "name": "_raster_uitleg",
+     "qualname": "BreukVan._raster_uitleg",
+     "kind": "method",
+     "lines": [660, 665],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Explains the fraction grid: a/n1 of c/n2 is (a·c)/(n1·n2).",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [665]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [661, 663], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.uitleg", "lines": [671]}
+     ]
+    },
+    {
      "name": "uitleg",
      "qualname": "BreukVan.uitleg",
      "kind": "method",
-     "lines": [488, 512],
+     "lines": [667, 696],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -889,10 +1135,11 @@
      "docstring": "",
      "explanation": "Per kind: divide by the denominator then take the numerator; multiply only the numerator; numerator x numerator and denominator x denominator; multiply the denominator; multiply by the reciprocal.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [511, 512]}
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::BreukVan._raster_uitleg", "lines": [671]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [692, 693, 695]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [497, 505], "candidates": [], "candidates_count": 0}
+      {"expr": "F", "lines": [678, 686], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -902,7 +1149,7 @@
      "name": "oplossing",
      "qualname": "BreukVan.oplossing",
      "kind": "method",
-     "lines": [516, 532],
+     "lines": [700, 718],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -912,12 +1159,12 @@
      "docstring": "",
      "explanation": "The worked solution as klad lines for each kind.",
      "calls": [
-      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [520, 524, 526, 530, 531]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_kb", "lines": [524, 526, 527, 530, 531, 532]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_ketting", "lines": [524, 526, 530, 531]}
+      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [706, 710, 712, 716, 717]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_kb", "lines": [710, 712, 713, 716, 717, 718]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_ketting", "lines": [710, 712, 716, 717]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [521], "candidates": [], "candidates_count": 0}
+      {"expr": "F", "lines": [707], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -927,7 +1174,7 @@
      "name": "tip",
      "qualname": "BreukVan.tip",
      "kind": "method",
-     "lines": [534, 539],
+     "lines": [720, 729],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -946,7 +1193,7 @@
      "name": "diagnose",
      "qualname": "BreukVan.diagnose",
      "kind": "method",
-     "lines": [541, 562],
+     "lines": [731, 757],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -957,34 +1204,63 @@
      "docstring": "",
      "explanation": "Recognises forgetting to multiply by the numerator, dividing and multiplying the wrong way round, multiplying the denominator too, and not taking the reciprocal.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.niet_vereenvoudigd", "lines": [542]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_waarde", "lines": [545]}
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::BreukVan._raster_diagnose", "lines": [733]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.niet_vereenvoudigd", "lines": [734]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [753]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_waarde", "lines": [737]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [553, 556], "candidates": [], "candidates_count": 0}
+      {"expr": "F", "lines": [745, 748], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["isinstance"],
      "dynamic": [],
      "called_by": []
+    },
+    {
+     "name": "_raster_diagnose",
+     "qualname": "BreukVan._raster_diagnose",
+     "kind": "method",
+     "lines": [759, 769],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The misconception of a wrong fraction grid.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::raster_tekst", "lines": [764, 766, 767]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [765]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [762], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": ["isinstance", "range"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.diagnose", "lines": [733]}
+     ]
     }
    ]
   },
   {
    "name": "Kommagetal",
    "qualname": "Kommagetal",
-   "lines": [567, 617],
+   "lines": [774, 826],
    "bases": ["_Breuken"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.breuken.kommagetal: fraction and decimal.",
    "attributes": [
-    {"name": "id", "line": 568, "scope": "class", "value_preview": "'wiskunde.breuken.kommagetal'"},
-    {"name": "naam", "line": 569, "scope": "class", "value_preview": "'Breuk en kommagetal'"},
-    {"name": "spiek_kop", "line": 570, "scope": "class", "value_preview": "'BREUK EN KOMMAGETAL'"},
-    {"name": "omschrijving", "line": 571, "scope": "class", "value_preview": "'3/4 = 0,75 en 0,6 = 3/5'"},
+    {"name": "id", "line": 775, "scope": "class", "value_preview": "'wiskunde.breuken.kommagetal'"},
+    {"name": "naam", "line": 776, "scope": "class", "value_preview": "'Breuk en kommagetal'"},
+    {"name": "spiek_kop", "line": 777, "scope": "class", "value_preview": "'BREUK EN KOMMAGETAL'"},
+    {"name": "omschrijving", "line": 778, "scope": "class", "value_preview": "'3/4 = 0,75 en 0,6 = 3/5'"},
     {
      "name": "denkfouten",
-     "line": 572,
+     "line": 779,
      "scope": "class",
      "value_preview": "{'breuk_als_komma': 'de breuk gelezen als kommagetal (3/4 =…"
     }
@@ -995,7 +1271,7 @@
      "name": "maak_met",
      "qualname": "Kommagetal.maak_met",
      "kind": "method",
-     "lines": [575, 586],
+     "lines": [782, 793],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -1007,13 +1283,13 @@
      "docstring": "",
      "explanation": "Makes a question turning a fraction into a decimal, or a decimal into the simplest fraction.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [585, 586]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [584, 585]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.soort", "lines": [576]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [792, 793]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [791, 792]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.soort", "lines": [783]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [581], "candidates": [], "candidates_count": 0},
-      {"expr": "F", "lines": [586], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [788], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [793], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".randint", "math.gcd"],
      "dynamic": [],
@@ -1023,7 +1299,7 @@
      "name": "uitleg",
      "qualname": "Kommagetal.uitleg",
      "kind": "method",
-     "lines": [588, 600],
+     "lines": [795, 809],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1033,10 +1309,10 @@
      "docstring": "",
      "explanation": "Make the denominator 10, 100 or 1000, read it as tenths or hundredths; or the reverse and then simplify.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [598, 599]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [805, 806]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [590], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [797], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".as_tuple", ".normalize", "max"],
      "dynamic": [],
@@ -1046,7 +1322,7 @@
      "name": "tip",
      "qualname": "Kommagetal.tip",
      "kind": "method",
-     "lines": [602, 603],
+     "lines": [811, 812],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1065,7 +1341,7 @@
      "name": "diagnose",
      "qualname": "Kommagetal.diagnose",
      "kind": "method",
-     "lines": [605, 617],
+     "lines": [814, 826],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -1076,12 +1352,12 @@
      "docstring": "",
      "explanation": "Recognises reading the fraction line as a decimal comma (3/4 as 3,4) and mixing tenths and hundredths.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.niet_vereenvoudigd", "lines": [606]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::_waarde", "lines": [609]}
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_Breuken.niet_vereenvoudigd", "lines": [815]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_waarde", "lines": [818]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [613], "candidates": [], "candidates_count": 0},
-      {"expr": "F", "lines": [610, 615], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [822], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [819, 824], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -1109,9 +1385,9 @@
    "external_calls": ["math.gcd"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.maak_met", "lines": [351]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Vergelijken.maak_met", "lines": [281]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Vergelijken.uitleg", "lines": [300]}
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.maak_met", "lines": [495]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Vergelijken.maak_met", "lines": [423]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Vergelijken.uitleg", "lines": [442]}
    ]
   },
   {
@@ -1134,11 +1410,17 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.maak_met", "lines": [476, 480, 483, 486]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.uitleg", "lines": [511, 512]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.maak_met", "lines": [366, 374]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan._raster_diagnose", "lines": [765]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan._raster_uitleg", "lines": [665]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.diagnose", "lines": [753]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.maak_met", "lines": [629, 633, 637, 640, 643]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.uitleg", "lines": [692, 693, 695]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen._getallenas", "lines": [193]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen.uitleg", "lines": [242, 250]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.maak_met", "lines": [510, 518]},
     {"caller": "leeravontuur/kern/wiskunde/breuken.py::_gelijknamig_tekst", "lines": [67]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::balken_gelijknamig", "lines": [77]}
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::balken_gelijknamig", "lines": [74]},
+    {"caller": "tests/test_w9_rasterveld.py::TestBreukRaster.test_juist_en_uitleg", "lines": [66]}
    ]
   },
   {
@@ -1162,9 +1444,10 @@
    "called_by": [
     {
      "caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.oplossing",
-     "lines": [524, 526, 527, 530, 531, 532]
+     "lines": [710, 712, 713, 716, 717, 718]
     },
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.oplossing", "lines": [390, 391, 392]}
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.oplossing", "lines": [535, 536, 537]},
+    {"caller": "tests/test_breuken.py::TestW4.test_getal_gedeeld_door_breuk", "lines": [289]}
    ]
   },
   {
@@ -1184,8 +1467,8 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.oplossing", "lines": [524, 526, 530, 531]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.oplossing", "lines": [390, 391]}
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.oplossing", "lines": [710, 712, 716, 717]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.oplossing", "lines": [535, 536]}
    ]
   },
   {
@@ -1207,10 +1490,10 @@
    "external_calls": ["isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.diagnose", "lines": [545]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen.diagnose", "lines": [159]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Kommagetal.diagnose", "lines": [609]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.diagnose", "lines": [420]}
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.diagnose", "lines": [737]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Herkennen.diagnose", "lines": [292]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Kommagetal.diagnose", "lines": [818]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.diagnose", "lines": [565]}
    ]
   },
   {
@@ -1234,13 +1517,14 @@
    "external_calls": [".randint", "math.gcd", "range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.maak_met", "lines": [469, 475, 478, 482]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.maak_met", "lines": [186]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan._maal_raster", "lines": [649, 650]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::BreukVan.maak_met", "lines": [622, 628, 631, 635, 639]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.maak_met", "lines": [328]},
     {
      "caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.maak_met",
-     "lines": [343, 345, 354, 355, 357, 358]
+     "lines": [487, 489, 498, 499, 501, 502]
     },
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Vergelijken.maak_met", "lines": [275, 280]}
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Vergelijken.maak_met", "lines": [417, 422]}
    ]
   },
   {
@@ -1262,33 +1546,34 @@
    "external_calls": ["math.lcm"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.uitleg", "lines": [403]}
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.uitleg", "lines": [548]}
    ]
   },
   {
    "name": "balken_gelijknamig",
    "qualname": "balken_gelijknamig",
    "kind": "function",
-   "lines": [71, 78],
+   "lines": [71, 79],
    "params": [
     {"name": "fs", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "Balken voor de breuken fs, allemaal met de gemeenschappelijke noemer (als die op een balk past).",
+   "docstring": "Balken voor de breuken fs, allemaal met de gemeenschappelijke noemer (als die op een balk past). Een breuk mag ook een paar (teller, noemer) zijn: zo blijft 2/8 op de balk 2/8, zoals in de vraag (een Fraction wordt vanzelf 1/4).",
    "explanation": "Fraction bars for fractions on their common denominator, or None when the denominator is above BALK_MAX or a value is outside 0 to 1.",
    "calls": [
-    {"target": "leeravontuur/kern/modellen.py::Breukbalk.van", "lines": [76]},
-    {"target": "leeravontuur/kern/modellen.py::Breukbalken", "lines": [76]},
-    {"target": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [77]}
+    {"target": "leeravontuur/kern/modellen.py::Breukbalk.van", "lines": [78]},
+    {"target": "leeravontuur/kern/modellen.py::Breukbalken", "lines": [78]},
+    {"target": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [74]}
    ],
    "unresolved_calls": [],
-   "external_calls": ["any", "math.lcm"],
+   "external_calls": ["any", "isinstance", "math.lcm"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.maak_met", "lines": [375]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Vergelijken.maak_met", "lines": [289]},
-    {"caller": "tests/test_breuken.py::TestSchermen.test_vergelijken", "lines": [218]}
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Optellen.maak_met", "lines": [519]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Vergelijken.maak_met", "lines": [431]},
+    {"caller": "tests/test_breuken.py::TestSchermen.test_vergelijken", "lines": [227]},
+    {"caller": "tests/test_pdca_wiskunde.py::TestBreuken.test_balken_zoals_gevraagd", "lines": [59]}
    ]
   }
  ]

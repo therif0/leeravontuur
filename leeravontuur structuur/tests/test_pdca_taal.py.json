@@ -1,0 +1,159 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_pdca_taal.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 54,
+ "source_sha256": "25869662d40cabece10619964ece922bf2997890988b9eae71e1f65c1f48902a",
+ "purpose": "Tests PDCA module 3 (Taal): a Zinsdelen message fits its lines, and Leerstof sentences don't break at 80×24.",
+ "details": "Every Zinsdelen misconception fits within MELDING_TAAL_MAX lines; a Leerstof sentence continued on a second line fits each line at 80×24.",
+ "module_docstring": "PDCA module 3 (Taal): wat de tocht door alle Taal-schermen (80×24) vond, en de regels die het nu bewaken.",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["leerlijnen"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerlijnen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.leerjaren",
+   "names": ["LEERJAREN"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/leerjaren.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["zinnenmachine"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/zinnenmachine.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["zinsontleding"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/zinsontleding.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["indeling"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/indeling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.tekst",
+   "names": ["regels"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/terminal/tekst.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.catalogus",
+   "names": ["ONDERWERPEN"],
+   "alias": null,
+   "line": 46,
+   "resolves_to": ["leeravontuur/kern/catalogus.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "SMAL",
+   "line": 13,
+   "value_type": "Constant",
+   "value_preview": "56",
+   "explanation": "The narrow Leerstof width at 80×24."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestMeldingZinsdelenPast",
+   "qualname": "TestMeldingZinsdelenPast",
+   "lines": [16, 34],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "Een foute keuze in Zinsdelen geeft een melding van hoogstens MELDING_TAAL_MAX regels: meer wordt afgeknipt (de tocht vond 'De pv staat niet altijd vooraan, …' op drie regels, de laatste viel weg).",
+   "explanation": "The Zinsdelen message.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elke_denkfout_past",
+     "qualname": "TestMeldingZinsdelenPast.test_elke_denkfout_past",
+     "kind": "method",
+     "lines": [20, 34],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every misconception fits.",
+     "calls": [
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [22]},
+      {"target": "leeravontuur/kern/taal/zinnenmachine.py::maak", "lines": [25]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::diagnose", "lines": [29]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::stappen", "lines": [26]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::uitleg", "lines": [33]},
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [31, 33]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertLessEqual", "enumerate", "len", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestLeerstofZonderKnik",
+   "qualname": "TestLeerstofZonderKnik",
+   "lines": [41, 54],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "Een zin in de leerstof die over twee regels loopt, past op 80×24 op elke regel: anders breekt het vak Leerstof de eerste regel nog eens en staat er een stukje alleen ('Ze / staan voor een / zelfstandig naamwoord').",
+   "explanation": "Leerstof lines.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_geen_lange_regel_met_een_vervolg",
+     "qualname": "TestLeerstofZonderKnik.test_geen_lange_regel_met_een_vervolg",
+     "kind": "method",
+     "lines": [45, 54],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "No long line with a continuation.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "o.spiekbrief", "lines": [50], "candidates": [], "candidates_count": 43}
+     ],
+     "external_calls": [".assertFalse", "isinstance", "leeravontuur.kern.catalogus.ONDERWERPEN.items", "len", "zip"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

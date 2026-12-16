@@ -3,8 +3,8 @@
  "path": "leeravontuur/inhoud/leerlijnen/wiskunde.getallen.getallenlijn.json",
  "kind": "json",
  "layer": "inhoud",
- "lines": 66,
- "source_sha256": "f1cd58f2e7b9dbcfd523101c331f077169ca6430ca9d380bf02b75de8d560d1f",
+ "lines": 136,
+ "source_sha256": "9edd6710b2988eaee7e9b7637268d2bfabe126537a992fb237be77ffd6f8ee4f",
  "purpose": "Learning line for the number line: reading, pointing, jumps, negative numbers and thermometer (years 3-m1).",
  "details": "Numbers and decimals grow; negative numbers and temperatures from year 5. Loaded by kern/leerlijnen.py (laad/parameters) which the topic's generator calls with the child's school year; checked by tests/test_leerlijnen.py and turned into the handbook tables by docs/tools/handleiding.py.",
  "keys": ["vaardigheid", "omschrijving", "doelen", "parameters", "leerlijn"],
@@ -12,37 +12,51 @@
   "vaardigheid": "string",
   "omschrijving": "string",
   "doelen": {"$list": 0},
-  "parameters": {"$keys": ["soorten", "max", "decimalen", "negatief"], "$count": 4, "$values": "string"},
+  "parameters": {
+   "$keys": ["soorten", "max", "decimalen", "negatief", "door_elkaar", "figuren"],
+   "$count": 6,
+   "$values": "string"
+  },
   "leerlijn": {
    "3": {
-    "soorten": {"$list": 3, "$items": "string"},
+    "soorten": {"$list": 8, "$items": "string"},
     "max": "number",
     "decimalen": "number",
-    "negatief": "boolean"
+    "negatief": "boolean",
+    "door_elkaar": "number",
+    "figuren": {"$list": 0}
    },
    "4": {
-    "soorten": {"$list": 3, "$items": "string"},
+    "soorten": {"$list": 11, "$items": "string"},
     "max": "number",
     "decimalen": "number",
-    "negatief": "boolean"
+    "negatief": "boolean",
+    "door_elkaar": "number",
+    "figuren": {"$list": 2, "$items": "string"}
    },
    "5": {
-    "soorten": {"$list": 4, "$items": "string"},
+    "soorten": {"$list": 13, "$items": "string"},
     "max": "number",
     "decimalen": "number",
-    "negatief": "boolean"
+    "negatief": "boolean",
+    "door_elkaar": "number",
+    "figuren": {"$list": 4, "$items": "string"}
    },
    "6": {
-    "soorten": {"$list": 4, "$items": "string"},
+    "soorten": {"$list": 13, "$items": "string"},
     "max": "number",
     "decimalen": "number",
-    "negatief": "boolean"
+    "negatief": "boolean",
+    "door_elkaar": "number",
+    "figuren": {"$list": 4, "$items": "string"}
    },
    "m1": {
-    "soorten": {"$list": 4, "$items": "string"},
+    "soorten": {"$list": 13, "$items": "string"},
     "max": "number",
     "decimalen": "number",
-    "negatief": "boolean"
+    "negatief": "boolean",
+    "door_elkaar": "number",
+    "figuren": {"$list": 4, "$items": "string"}
    }
   }
  },

@@ -3,8 +3,8 @@
  "path": "leeravontuur/inhoud/leerlijnen/wiskunde.meetkunde.hoeken.json",
  "kind": "json",
  "layer": "inhoud",
- "lines": 63,
- "source_sha256": "63691a8944cf35d95411b329e2e5ff53a8c27dcd6db09345856b5188cc7f4269",
+ "lines": 81,
+ "source_sha256": "8397fd768734bae51c8a87b97a1a0d794dac1bceb25484408a27e3e8e4351085",
  "purpose": "Learning line for kinds of angle and angles in a triangle (years 4-m1).",
  "details": "From drawings and degrees to triangle angles and adjacent angles. Loaded by kern/leerlijnen.py (laad/parameters) which the topic's generator calls with the child's school year; checked by tests/test_leerlijnen.py and turned into the handbook tables by docs/tools/handleiding.py.",
  "keys": ["vaardigheid", "omschrijving", "doelen", "parameters", "leerlijn"],
@@ -14,17 +14,20 @@
   "doelen": {"$list": 0},
   "parameters": {"soorten": "string", "hoeken": "string"},
   "leerlijn": {
-   "3": "null",
+   "3": {
+    "soorten": {"$list": 3, "$items": "string"},
+    "hoeken": {"$list": 3, "$items": "string"}
+   },
    "4": {
-    "soorten": {"$list": 2, "$items": "string"},
+    "soorten": {"$list": 5, "$items": "string"},
     "hoeken": {"$list": 3, "$items": "string"}
    },
    "5": {
-    "soorten": {"$list": 2, "$items": "string"},
+    "soorten": {"$list": 4, "$items": "string"},
     "hoeken": {"$list": 4, "$items": "string"}
    },
    "6": {
-    "soorten": {"$list": 3, "$items": "string"},
+    "soorten": {"$list": 5, "$items": "string"},
     "hoeken": {"$list": 5, "$items": "string"}
    },
    "m1": {

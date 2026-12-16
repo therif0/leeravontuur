@@ -12,6 +12,7 @@
   {"module": "curses", "names": [], "alias": null, "line": 11, "resolves_to": [], "internal": false}
  ],
  "imported_by": [
+  "leeravontuur/terminal/leestekst.py",
   "leeravontuur/terminal/oefenaar.py",
   "leeravontuur/terminal/oefenscherm.py",
   "leeravontuur/terminal/taalvakken.py",
@@ -111,26 +112,28 @@
    "external_calls": ["len", "range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje", "lines": [135]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_reeks", "lines": [96]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_scherm", "lines": [83]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [125]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak", "lines": [149]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [163]},
-    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [71]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [427]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [477, 494, 505]},
-    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [159]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [388]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_stappenvak", "lines": [315]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [207]},
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [219]},
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_tekstvak", "lines": [277]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje", "lines": [142]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_reeks", "lines": [103]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_scherm", "lines": [90]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [132]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak", "lines": [156]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [186]},
+    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [72]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [495]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [545, 562, 573]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [204]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [391]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_stappenvak", "lines": [318]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [210]},
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_klad",
-     "lines": [263]
+     "lines": [266]
     },
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_na",
-     "lines": [331, 343]
+     "lines": [334, 346]
     }
    ]
   },
@@ -164,9 +167,9 @@
    "external_calls": ["enumerate", "len", "max", "min"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [127]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak", "lines": [150]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [167]}
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [134]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak", "lines": [157]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [194]}
    ]
   },
   {
@@ -186,7 +189,7 @@
    "returns": null,
    "decorators": [],
    "docstring": "De melding (in haar rol: fout, goed, accent) en daaronder de hint (dim), voor elk scherm hetzelfde. tussen = de rijen die de melding krijgt (standaard minstens één, ook zonder melding: de hint springt niet op en neer). Geeft de rij onder d…",
-   "explanation": "Draws the message in its role and the dimmed hint below it, the same on every screen; returns the row under the hint.",
+   "explanation": "The message in its role with the hint below it, the same on every screen.",
    "calls": [],
    "unresolved_calls": [
     {
@@ -199,10 +202,11 @@
    "external_calls": ["enumerate", "len", "max"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [80]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [326]},
-    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [149]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [228]}
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [230]},
+    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [81]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [358]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [187]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [231]}
    ]
   },
   {
@@ -242,7 +246,9 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [130]}
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_tekstvak", "lines": [293]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [137]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [198]}
    ]
   },
   {
@@ -264,7 +270,7 @@
    "external_calls": ["isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.vraag_lus", "lines": [133]}
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.vraag_lus", "lines": [145, 148]}
    ]
   }
  ]

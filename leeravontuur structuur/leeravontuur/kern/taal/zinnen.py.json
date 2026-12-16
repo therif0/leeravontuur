@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/taal/zinnen.py",
  "kind": "python",
  "layer": "kern",
- "lines": 316,
- "source_sha256": "b33491408c979f4841d0ca4338876821c73de356b2096aaf77fb15c286e725b5",
+ "lines": 317,
+ "source_sha256": "b9b9afbdb9a4e7ee7c3005e5d8cf82fc4478e381490c62e6412e725dd89854fc",
  "purpose": "The data model of a fully analysed Dutch sentence (words with their word class, and the sentence parts) plus the bracket notation to write and check one.",
  "details": "Every sentence is fully analysed: each word belongs to a sentence part (zinsdeel) except punctuation, and the finite verb (pv) also belongs to the predicate (gezegde, wwg or nwg), as at school. The school year decides which parts are asked; the rest stays grey in the exercise. A sentence is written with brackets: '[o De juf] [pv geeft] [lv een boek].' (word class optional with '/vnw'; the predicate may be in pieces). A sentence with more than one pv (compound, 0.25.1) marks only the pv's and their subject, with '|' between the clauses. lees_haakjes parses the notation and raises ZinFout with a plain-language message; controleer validates an analysis; Zin.haakjes writes it back. No curses.",
  "module_docstring": "Een zin met zijn ontleding: de woorden (met hun woordsoort) en de zinsdelen (alleen data, geen curses).",
@@ -21,8 +21,12 @@
  ],
  "imported_by": [
   "leeravontuur/kern/taal/nagekeken.py",
+  "leeravontuur/kern/taal/spelling.py",
+  "leeravontuur/kern/taal/woordsoorten.py",
   "leeravontuur/kern/taal/zinnenmachine.py",
   "leeravontuur/kern/taal/zinsontleding.py",
+  "leeravontuur/terminal/spellingstappen.py",
+  "tests/test_t1_woordsoorten.py",
   "tests/test_taal_scherm.py",
   "tests/test_taal_zinsontleding.py"
  ],
@@ -113,7 +117,7 @@
    "attributes": [],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/taal/zinnen.py::_woord", "lines": [186, 188]},
-    {"caller": "leeravontuur/kern/taal/zinnen.py::lees_haakjes", "lines": [205, 208, 213, 216, 229, 250, 254]}
+    {"caller": "leeravontuur/kern/taal/zinnen.py::lees_haakjes", "lines": [205, 208, 213, 216, 229, 251, 255]}
    ],
    "methods": []
   },
@@ -130,18 +134,20 @@
     {"name": "soort", "line": 59, "scope": "class", "value_preview": "None"}
    ],
    "instantiated_by": [
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_zin", "lines": [765, 767, 769]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::zin_met_fout", "lines": [898, 900]},
     {"caller": "leeravontuur/kern/taal/zinnen.py::_woord", "lines": [183, 189]},
-    {"caller": "leeravontuur/kern/taal/zinnen.py::lees_haakjes", "lines": [246]},
-    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.zin", "lines": [174]},
-    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::_deelzin", "lines": [317]},
-    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::_hoofdletter", "lines": [187]},
-    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::_maak", "lines": [245, 248, 274, 283]},
-    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::_maak_nwg", "lines": [396]},
+    {"caller": "leeravontuur/kern/taal/zinnen.py::lees_haakjes", "lines": [247]},
+    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.zin", "lines": [179]},
+    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::_deelzin", "lines": [335]},
+    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::_hoofdletter", "lines": [192]},
+    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::_maak", "lines": [263, 266, 292, 301]},
+    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::_maak_nwg", "lines": [414]},
     {
      "caller": "leeravontuur/kern/taal/zinnenmachine.py::_maak_samengesteld",
-     "lines": [331, 332, 342, 344, 359, 368, 373, 377]
+     "lines": [349, 350, 360, 362, 377, 386, 391, 395]
     },
-    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::ding_groep", "lines": [121, 123, 127, 129, 131, 132]},
+    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::ding_groep", "lines": [126, 128, 132, 134, 136, 137]},
     {"caller": "leeravontuur/kern/taal/zinnenmachine.py::groep", "lines": [58]}
    ],
    "methods": [
@@ -179,8 +185,8 @@
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/taal/zinnen.py::lees_haakjes", "lines": [226, 239, 242]},
-    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg", "lines": [162]},
-    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.zin", "lines": [179]}
+    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg", "lines": [167]},
+    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.zin", "lines": [184]}
    ],
    "methods": [
     {
@@ -218,8 +224,10 @@
     {"name": "data", "line": 79, "scope": "class", "value_preview": "field(default_factory=dict)"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/taal/zinnen.py::lees_haakjes", "lines": [247]},
-    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.zin", "lines": [177, 181]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_zin", "lines": [770]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::zin_met_fout", "lines": [903]},
+    {"caller": "leeravontuur/kern/taal/zinnen.py::lees_haakjes", "lines": [248]},
+    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.zin", "lines": [182, 186]}
    ],
    "methods": [
     {
@@ -378,8 +386,8 @@
    "external_calls": ["len", "max", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::maak", "lines": [228]},
-    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::maak_samengesteld", "lines": [298]},
+    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::maak", "lines": [246]},
+    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::maak_samengesteld", "lines": [316]},
     {
      "caller": "tests/test_taal_zinsontleding.py::TestNagekekenZinnen.test_elke_zin_is_volledig_ontleed_en_past",
      "lines": [252]
@@ -388,10 +396,10 @@
      "caller": "tests/test_taal_zinsontleding.py::TestNagekekenZinnen.test_zinnen_met_twee_persoonsvormen",
      "lines": [279]
     },
-    {"caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_de_machine", "lines": [377]},
+    {"caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_de_machine", "lines": [378]},
     {
      "caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_een_gewone_zin_verandert_niet",
-     "lines": [390]
+     "lines": [391]
     },
     {"caller": "tests/test_taal_zinsontleding.py::breedte", "lines": [22]}
    ]
@@ -413,18 +421,18 @@
     {
      "expr": "zin.alle",
      "lines": [152, 153],
-     "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.alle"],
-     "candidates_count": 1
+     "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.alle", "leeravontuur/kern/taal/zinnen.py::Zin.alle"],
+     "candidates_count": 2
     }
    ],
    "external_calls": ["len", "sorted", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zinnen.py::_controleer_samengesteld", "lines": [306]},
+    {"caller": "leeravontuur/kern/taal/zinnen.py::_controleer_samengesteld", "lines": [307]},
     {"caller": "leeravontuur/kern/taal/zinsontleding.py::_diagnose_samengesteld", "lines": [118, 134, 136]},
     {"caller": "leeravontuur/kern/taal/zinsontleding.py::_pv_van", "lines": [147]},
-    {"caller": "leeravontuur/kern/taal/zinsontleding.py::nakijken_vrij", "lines": [302]},
-    {"caller": "leeravontuur/kern/taal/zinsontleding.py::samenvatting", "lines": [367]},
+    {"caller": "leeravontuur/kern/taal/zinsontleding.py::nakijken_vrij", "lines": [301]},
+    {"caller": "leeravontuur/kern/taal/zinsontleding.py::samenvatting", "lines": [366]},
     {"caller": "leeravontuur/kern/taal/zinsontleding.py::stappen", "lines": [46]},
     {"caller": "leeravontuur/kern/taal/zinsontleding.py::verwacht", "lines": [64]},
     {
@@ -435,7 +443,7 @@
      "caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_de_haakjes",
      "lines": [320, 323]
     },
-    {"caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_de_machine", "lines": [378]}
+    {"caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_de_machine", "lines": [379]}
    ]
   },
   {
@@ -510,7 +518,7 @@
    "name": "lees_haakjes",
    "qualname": "lees_haakjes",
    "kind": "function",
-   "lines": [192, 255],
+   "lines": [192, 256],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
     {"name": "soorten", "kind": "positional", "default": "None", "annotation": null}
@@ -521,18 +529,19 @@
    "explanation": "Parses a bracket-notation sentence into a Zin: collects words and parts, merges the pieces of a predicate, adds the default 'wwg' when none is written, makes pv and wwg words verbs, records '|' borders, then validates it and raises ZinFout (with an explanation) on problems.",
    "calls": [
     {"target": "leeravontuur/kern/taal/zinnen.py::Deel", "lines": [226, 239, 242]},
-    {"target": "leeravontuur/kern/taal/zinnen.py::Woord", "lines": [246]},
-    {"target": "leeravontuur/kern/taal/zinnen.py::Zin", "lines": [247]},
-    {"target": "leeravontuur/kern/taal/zinnen.py::ZinFout", "lines": [205, 208, 213, 216, 229, 250, 254]},
+    {"target": "leeravontuur/kern/taal/zinnen.py::Woord", "lines": [247]},
+    {"target": "leeravontuur/kern/taal/zinnen.py::Zin", "lines": [248]},
+    {"target": "leeravontuur/kern/taal/zinnen.py::ZinFout", "lines": [205, 208, 213, 216, 229, 251, 255]},
     {"target": "leeravontuur/kern/taal/zinnen.py::_splits", "lines": [214, 235]},
     {"target": "leeravontuur/kern/taal/zinnen.py::_woord", "lines": [221, 236]},
-    {"target": "leeravontuur/kern/taal/zinnen.py::controleer", "lines": [252]}
+    {"target": "leeravontuur/kern/taal/zinnen.py::controleer", "lines": [253]}
    ],
    "unresolved_calls": [],
    "external_calls": [".end", ".group", ".match", "all", "len", "list", "sorted", "tuple"],
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/taal/nagekeken.py::_zin", "lines": [25]},
+    {"caller": "tests/test_t1_woordsoorten.py::zin", "lines": [35]},
     {"caller": "tests/test_taal_scherm.py::vaste_zin", "lines": [34]},
     {"caller": "tests/test_taal_zinsontleding.py::zin", "lines": [17]}
    ]
@@ -541,7 +550,7 @@
    "name": "controleer",
    "qualname": "controleer",
    "kind": "function",
-   "lines": [258, 292],
+   "lines": [259, 293],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null},
     {"name": "volledig", "kind": "positional", "default": "True", "annotation": null}
@@ -551,18 +560,18 @@
    "docstring": "De fouten in een ontleding (leeg = in orde), in gewone taal. volledig: elk woord hoort bij een zinsdeel.",
    "explanation": "Lists problems in an analysis in plain language (empty = fine): exactly one pv of one word, at most one subject, wwg or nwg not both, pv inside the predicate, no word in two parts (except the predicate), no punctuation in a part, and when 'volledig' every word in a part. Defers to _controleer_samengesteld when there are several pv's.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/zinnen.py::_controleer_samengesteld", "lines": [265]}
+    {"target": "leeravontuur/kern/taal/zinnen.py::_controleer_samengesteld", "lines": [266]}
    ],
    "unresolved_calls": [
     {
      "expr": "zin.alle",
-     "lines": [263, 270],
-     "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.alle"],
-     "candidates_count": 1
+     "lines": [264, 271],
+     "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.alle", "leeravontuur/kern/taal/zinnen.py::Zin.alle"],
+     "candidates_count": 2
     },
     {
      "expr": "zin.deel",
-     "lines": [272],
+     "lines": [273],
      "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.deel"],
      "candidates_count": 1
     }
@@ -570,9 +579,9 @@
    "external_calls": ["all", "enumerate", "len", "list"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zinnen.py::lees_haakjes", "lines": [252]},
-    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::maak", "lines": [228]},
-    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::maak_samengesteld", "lines": [298]},
+    {"caller": "leeravontuur/kern/taal/zinnen.py::lees_haakjes", "lines": [253]},
+    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::maak", "lines": [246]},
+    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::maak_samengesteld", "lines": [316]},
     {
      "caller": "tests/test_taal_zinsontleding.py::TestNagekekenZinnen.test_elke_zin_is_volledig_ontleed_en_past",
      "lines": [251]
@@ -581,7 +590,7 @@
      "caller": "tests/test_taal_zinsontleding.py::TestNagekekenZinnen.test_zinnen_met_twee_persoonsvormen",
      "lines": [278]
     },
-    {"caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_de_machine", "lines": [376]},
+    {"caller": "tests/test_taal_zinsontleding.py::TestTweePersoonsvormen.test_de_machine", "lines": [377]},
     {
      "caller": "tests/test_taal_zinsontleding.py::TestZinnenmachine.test_elke_zinsbouw_in_elk_leerjaar",
      "lines": [105]
@@ -592,7 +601,7 @@
    "name": "_controleer_samengesteld",
    "qualname": "_controleer_samengesteld",
    "kind": "function",
-   "lines": [295, 316],
+   "lines": [296, 317],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -601,20 +610,20 @@
    "docstring": "Een zin met meer dan één pv: alleen pv en o, elke pv één woord, en elke deelzin precies één onderwerp.",
    "explanation": "Validation for a compound sentence: at most MAX_PV pv's of one word each, only pv and o marked, each clause has exactly one subject, no word twice.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/zinnen.py::deelzinnen", "lines": [306]}
+    {"target": "leeravontuur/kern/taal/zinnen.py::deelzinnen", "lines": [307]}
    ],
    "unresolved_calls": [
     {
      "expr": "zin.alle",
-     "lines": [298],
-     "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.alle"],
-     "candidates_count": 1
+     "lines": [299],
+     "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.alle", "leeravontuur/kern/taal/zinnen.py::Zin.alle"],
+     "candidates_count": 2
     }
    ],
    "external_calls": ["any", "len", "list", "set", "sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zinnen.py::controleer", "lines": [265]}
+    {"caller": "leeravontuur/kern/taal/zinnen.py::controleer", "lines": [266]}
    ]
   }
  ]

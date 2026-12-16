@@ -1,0 +1,31 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/taal/lezen/tekstsoorten.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 1142,
+ "source_sha256": "15e8c3c29b7f7ce29a28534e73b120faa6003d01455b02fd73f024245d7dbb79",
+ "purpose": "Short functional texts (recipe, invitation, poster, contents page, index, map legend, timetable) with questions.",
+ "details": "Read by kern/taal/lezen.py for Taal › Begrijpend lezen › Tekstsoorten; checked by tests/test_t9_lezen.py.",
+ "keys": ["uitleg", "teksten"],
+ "shape": {
+  "uitleg": "string",
+  "teksten": {"$list": 21, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/taal/lezen.py", "tests/test_t9_lezen.py"],
+ "field_notes": [
+  {"key": "uitleg", "explanation": "A note for whoever edits the file."},
+  {"key": "teksten", "explanation": "The texts."},
+  {"key": "teksten[].id", "explanation": "Stable id of the text; part of the stored question key."},
+  {"key": "teksten[].leerjaar", "explanation": "School year of the text (a string)."},
+  {"key": "teksten[].titel", "explanation": "Title."},
+  {
+   "key": "teksten[].alineas",
+   "explanation": "The paragraphs, each a list of sentences (or a {lijst: …} block for a list)."
+  },
+  {
+   "key": "teksten[].vragen",
+   "explanation": "The questions: id, kind, question text, right answer, wrong options with misconception codes, and the paragraph that holds the answer."
+  }
+ ]
+}

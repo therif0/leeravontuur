@@ -1,0 +1,124 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/frans/woordveld.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 41,
+ "source_sha256": "273d712439c0612b7763284b42c9b635bc463da4f00c2fcff8391dd462667c2c",
+ "purpose": "Frans › Woordenschat › Wat hoort er niet bij?: four French words, one belongs to another group.",
+ "details": "The cards come from inhoud/frans/woordveld.json (three words of one word field, one of a different family, so the choice is clear). A wrong choice is not a misconception; the explanation names both groups.",
+ "module_docstring": "Frans › Woordenschat › Wat hoort er niet bij? (F2, 0.67; werk/frans/woordenschat.md). Zonder curses.",
+ "imports": [
+  {
+   "module": "leeravontuur.kern.frans.kaartjes",
+   "names": ["FransKaartjes"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/frans/kaartjes.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/kern/catalogus.py", "leeravontuur/terminal/curriculum/frans.py", "tests/test_f2_frans.py"],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [41]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "WOORDVELD",
+   "line": 41,
+   "value_type": "Call",
+   "value_preview": "Woordveld()",
+   "explanation": "The topic instance."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Woordveld",
+   "qualname": "Woordveld",
+   "lines": [11, 38],
+   "bases": ["FransKaartjes"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The topic frans.woordenschat.woordveld.",
+   "attributes": [
+    {"name": "id", "line": 12, "scope": "class", "value_preview": "'frans.woordenschat.woordveld'"},
+    {"name": "naam", "line": 13, "scope": "class", "value_preview": "'Wat hoort er niet bij?'"},
+    {
+     "name": "omschrijving",
+     "line": 14,
+     "scope": "class",
+     "value_preview": "'vier woorden: welk woord hoort niet bij de andere drie?'"
+    },
+    {"name": "lijst_pad", "line": 15, "scope": "class", "value_preview": "'frans/woordveld.json'"},
+    {"name": "prefix", "line": 16, "scope": "class", "value_preview": "'wv'"},
+    {"name": "denkfouten", "line": 17, "scope": "class", "value_preview": "{}"},
+    {"name": "DENKFOUT_TEKST", "line": 18, "scope": "class", "value_preview": "{}"},
+    {"name": "leerstof_tijdens_vraag", "line": 19, "scope": "class", "value_preview": "False"},
+    {
+     "name": "TIPS",
+     "line": 20,
+     "scope": "class",
+     "value_preview": "{'woordveld': ['Wat betekenen de woorden? Zeg ze in het Ned…"
+    },
+    {"name": "KOP", "line": 22, "scope": "class", "value_preview": "{}"},
+    {
+     "name": "SPIEKBRIEF",
+     "line": 23,
+     "scope": "class",
+     "value_preview": "[('Frans: wat hoort er niet bij?', 'accent'), ('', ''), ('Z…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "Woordveld.tekst",
+     "kind": "method",
+     "lines": [34, 35],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The question: 'Welk woord hoort er niet bij?'.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "Woordveld.uitleg_auto",
+     "kind": "method",
+     "lines": [37, 38],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Names the group of the three words and the other group of the intruder.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

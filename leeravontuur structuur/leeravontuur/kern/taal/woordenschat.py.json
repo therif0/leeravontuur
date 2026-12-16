@@ -1,0 +1,585 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/taal/woordenschat.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 444,
+ "source_sha256": "3787026c939819e1374a904d7b635f997608f732e010dd66e812ca90e5325aaa",
+ "purpose": "Taal › Woordenschat: four card topics (synonyms and opposites, making words, expressions and proverbs, language and people).",
+ "details": "Four topics from checked card lists (kern/kaartjes.py). Synoniemen en tegenstellingen (wb, inhoud/taal/woordenschat/betekenis.json): synonym and opposite in a sentence, degrees of comparison (typed), the umbrella word, the odd one out, meaning from the sentence, nuance; synonyms and opposites are always chosen, never typed (there are almost always more right words), and the wrong choices are misconceptions (the reverse, the same, another meaning). Woorden maken (wv, woorden_maken.json): glue (typed), what is it (the last part), what does it mean, root/prefix/suffix, make a word (typed), the linking letters -en- and -s-. Uitdrukkingen en spreekwoorden (ud, uitdrukkingen.json, T6): meaning in the sentence, literal or figurative, fixed comparisons, which expression fits, proverbs; always chosen, the literal meaning is a misconception. Taal en mensen (tm, taal_en_mensen.json, T6): formal and informal, polite, communication, kinds of language, body language, language families, language in the world; tussentaal is only recognised, never the right answer to 'how do you say it'.",
+ "module_docstring": "Taal › Woordenschat (T5–T6, werk/taal/betekenisrelaties.md, samenstellingen-afleidingen.md, figuurlijk-taalgebruik.md en taalgebruik.md). Zonder curses.",
+ "imports": [
+  {
+   "module": "leeravontuur.kern.kaartjes",
+   "names": ["Kaartjes", "juiste", "normaal"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/kern/kaartjes.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["met_punt"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/catalogus.py",
+  "leeravontuur/terminal/curriculum/taal.py",
+  "tests/test_t5_woordenschat.py",
+  "tests/test_t6_woordenschat.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [252, 253, 443, 444]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "DENKFOUTEN_WB",
+   "line": 22,
+   "value_type": "Dict",
+   "value_preview": "{'wd_omgekeerd': 'bij een synoniem het tegenovergestelde gekozen (bli…",
+   "explanation": "Misconceptions of synonyms/opposites."
+  },
+  {
+   "name": "DENKFOUTEN_WV",
+   "line": 30,
+   "value_type": "Dict",
+   "value_preview": "{'wv_letter_weg': 'bij het plakken van een samenstelling een letter w…",
+   "explanation": "Misconceptions of making words."
+  },
+  {
+   "name": "TEKST_WB",
+   "line": 42,
+   "value_type": "Dict",
+   "value_preview": "{'wd_omgekeerd': 'Dat betekent net het omgekeerde. Gevraagd is een wo…",
+   "explanation": "Code → what the child sees."
+  },
+  {
+   "name": "TEKST_WV",
+   "line": 50,
+   "value_type": "Dict",
+   "value_preview": "{'wv_letter_weg': 'Bij het plakken valt geen letter weg: schrijf de t…",
+   "explanation": "Code → what the child sees."
+  },
+  {
+   "name": "SYNONIEMEN",
+   "line": 252,
+   "value_type": "Call",
+   "value_preview": "SynoniemenTegenstellingen()",
+   "explanation": "The topic object."
+  },
+  {
+   "name": "WOORDEN_MAKEN",
+   "line": 253,
+   "value_type": "Call",
+   "value_preview": "WoordenMaken()",
+   "explanation": "The topic object."
+  },
+  {
+   "name": "DENKFOUTEN_UD",
+   "line": 258,
+   "value_type": "Dict",
+   "value_preview": "{'fg_letterlijk': 'een uitdrukking of spreekwoord letterlijk genomen …",
+   "explanation": "Misconceptions of expressions."
+  },
+  {
+   "name": "TEKST_UD",
+   "line": 263,
+   "value_type": "Dict",
+   "value_preview": "{'fg_letterlijk': 'Gebeurt dat echt? Wat wil de zin eigenlijk zeggen?…",
+   "explanation": "Code → what the child sees."
+  },
+  {
+   "name": "DENKFOUTEN_TM",
+   "line": 268,
+   "value_type": "Dict",
+   "value_preview": "{'tg_formeel_informeel': 'formeel en informeel verward (hoi aan de bu…",
+   "explanation": "Misconceptions of language and people."
+  },
+  {
+   "name": "TEKST_TM",
+   "line": 274,
+   "value_type": "Dict",
+   "value_preview": "{'tg_formeel_informeel': 'Wie leest of hoort het? Ken je die persoon …",
+   "explanation": "Code → what the child sees."
+  },
+  {
+   "name": "UITDRUKKINGEN",
+   "line": 443,
+   "value_type": "Call",
+   "value_preview": "UitdrukkingenSpreekwoorden()",
+   "explanation": "The topic object."
+  },
+  {
+   "name": "TAAL_EN_MENSEN",
+   "line": 444,
+   "value_type": "Call",
+   "value_preview": "TaalEnMensen()",
+   "explanation": "The topic object."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "SynoniemenTegenstellingen",
+   "qualname": "SynoniemenTegenstellingen",
+   "lines": [67, 153],
+   "bases": ["Kaartjes"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Synoniemen en tegenstellingen' (taal.woordenschat.synoniemen), prefix wb.",
+   "attributes": [
+    {"name": "id", "line": 68, "scope": "class", "value_preview": "'taal.woordenschat.synoniemen'"},
+    {"name": "naam", "line": 69, "scope": "class", "value_preview": "'Synoniemen en tegenstellingen'"},
+    {
+     "name": "omschrijving",
+     "line": 70,
+     "scope": "class",
+     "value_preview": "'synoniemen, tegenstellingen, trappen van vergelijking, ove…"
+    },
+    {"name": "lijst_pad", "line": 71, "scope": "class", "value_preview": "'taal/woordenschat/betekenis.json'"},
+    {"name": "prefix", "line": 72, "scope": "class", "value_preview": "'wb'"},
+    {"name": "denkfouten", "line": 73, "scope": "class", "value_preview": "DENKFOUTEN_WB"},
+    {"name": "DENKFOUT_TEKST", "line": 74, "scope": "class", "value_preview": "TEKST_WB"},
+    {
+     "name": "TIPS",
+     "line": 75,
+     "scope": "class",
+     "value_preview": "{'synoniem': ['Een synoniem betekent ongeveer hetzelfde. Ze…"
+    },
+    {
+     "name": "KOP",
+     "line": 91,
+     "scope": "class",
+     "value_preview": "{'synoniem': 'SYNONIEMEN EN TEGENSTELLINGEN', 'tegenstellin…"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 94,
+     "scope": "class",
+     "value_preview": "[('Woordenschat: woorden en hun betekenis', 'accent'), ('',…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "SynoniemenTegenstellingen.tekst",
+     "kind": "method",
+     "lines": [125, 139],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The question text per kind of card.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordenschat.py::_q", "lines": [128, 130, 138]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "SynoniemenTegenstellingen.uitleg_auto",
+     "kind": "method",
+     "lines": [141, 153],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The explanation per kind of card when the card has none.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [142]},
+      {"target": "leeravontuur/kern/taal/woordenschat.py::_q", "lines": [144, 146, 152]},
+      {"target": "leeravontuur/kern/werkwijze.py::met_punt", "lines": [153]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "WoordenMaken",
+   "qualname": "WoordenMaken",
+   "lines": [156, 249],
+   "bases": ["Kaartjes"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Woorden maken' (taal.woordenschat.woorden_maken), prefix wv.",
+   "attributes": [
+    {"name": "id", "line": 157, "scope": "class", "value_preview": "'taal.woordenschat.woorden_maken'"},
+    {"name": "naam", "line": 158, "scope": "class", "value_preview": "'Woorden maken'"},
+    {
+     "name": "omschrijving",
+     "line": 159,
+     "scope": "class",
+     "value_preview": "'samenstellingen, afleidingen, grondwoord, voor- en achterv…"
+    },
+    {
+     "name": "lijst_pad",
+     "line": 160,
+     "scope": "class",
+     "value_preview": "'taal/woordenschat/woorden_maken.json'"
+    },
+    {"name": "prefix", "line": 161, "scope": "class", "value_preview": "'wv'"},
+    {"name": "denkfouten", "line": 162, "scope": "class", "value_preview": "DENKFOUTEN_WV"},
+    {"name": "DENKFOUT_TEKST", "line": 163, "scope": "class", "value_preview": "TEKST_WV"},
+    {
+     "name": "TIPS",
+     "line": 164,
+     "scope": "class",
+     "value_preview": "{'plak': ['Schrijf het eerste woord en plak het tweede er h…"
+    },
+    {
+     "name": "KOP",
+     "line": 178,
+     "scope": "class",
+     "value_preview": "{'plak': 'SAMENSTELLINGEN', 'kern': 'SAMENSTELLINGEN', 'bet…"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 180,
+     "scope": "class",
+     "value_preview": "[('Woorden maken: samenstellingen en afleidingen', 'accent'…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "WoordenMaken.tekst",
+     "kind": "method",
+     "lines": [208, 220],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The question text per kind of card.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordenschat.py::_q", "lines": [215, 217]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "diagnose_extra",
+     "qualname": "WoordenMaken.diagnose_extra",
+     "kind": "method",
+     "lines": [222, 233],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Bij plakken: een letter te veel of te weinig, of de delen los geschreven.",
+     "explanation": "For glueing: a letter too many or too few, or the parts written apart.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [226]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["any", "leeravontuur.kern.kaartjes.normaal", "len", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "WoordenMaken.uitleg_auto",
+     "kind": "method",
+     "lines": [235, 249],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The explanation per kind of card.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [236]},
+      {"target": "leeravontuur/kern/taal/woordenschat.py::_q", "lines": [244, 246]},
+      {"target": "leeravontuur/kern/werkwijze.py::met_punt", "lines": [249]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "UitdrukkingenSpreekwoorden",
+   "qualname": "UitdrukkingenSpreekwoorden",
+   "lines": [288, 371],
+   "bases": ["Kaartjes"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Uitdrukkingen en spreekwoorden' (taal.woordenschat.uitdrukkingen), prefix ud.",
+   "attributes": [
+    {"name": "id", "line": 289, "scope": "class", "value_preview": "'taal.woordenschat.uitdrukkingen'"},
+    {"name": "naam", "line": 290, "scope": "class", "value_preview": "'Uitdrukkingen en spreekwoorden'"},
+    {
+     "name": "omschrijving",
+     "line": 291,
+     "scope": "class",
+     "value_preview": "'uitdrukkingen, letterlijk of figuurlijk, vergelijkingen, s…"
+    },
+    {
+     "name": "lijst_pad",
+     "line": 292,
+     "scope": "class",
+     "value_preview": "'taal/woordenschat/uitdrukkingen.json'"
+    },
+    {"name": "prefix", "line": 293, "scope": "class", "value_preview": "'ud'"},
+    {"name": "denkfouten", "line": 294, "scope": "class", "value_preview": "DENKFOUTEN_UD"},
+    {"name": "DENKFOUT_TEKST", "line": 295, "scope": "class", "value_preview": "TEKST_UD"},
+    {
+     "name": "TIPS",
+     "line": 296,
+     "scope": "class",
+     "value_preview": "{'betekenis': ['Gebeurt dat echt? Meestal niet: zoek wat de…"
+    },
+    {
+     "name": "KOP",
+     "line": 310,
+     "scope": "class",
+     "value_preview": "{'betekenis': 'UITDRUKKINGEN', 'kies': 'UITDRUKKINGEN', 'le…"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 313,
+     "scope": "class",
+     "value_preview": "[('Uitdrukkingen en spreekwoorden', 'accent'), ('', ''), ('…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "UitdrukkingenSpreekwoorden.tekst",
+     "kind": "method",
+     "lines": [339, 351],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The question text per kind of card.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordenschat.py::_q", "lines": [342, 350]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "UitdrukkingenSpreekwoorden.uitleg_auto",
+     "kind": "method",
+     "lines": [353, 371],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The explanation per kind of card.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.alle", "lines": [367]},
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [354]},
+      {"target": "leeravontuur/kern/taal/woordenschat.py::_q", "lines": [356, 360, 362]},
+      {"target": "leeravontuur/kern/taal/woordenschat.py::_zin", "lines": [358, 360, 364]},
+      {"target": "leeravontuur/kern/werkwijze.py::met_punt", "lines": [371]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["leeravontuur.kern.kaartjes.normaal"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TaalEnMensen",
+   "qualname": "TaalEnMensen",
+   "lines": [374, 440],
+   "bases": ["Kaartjes"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Taal en mensen' (taal.woordenschat.taal_en_mensen), prefix tm.",
+   "attributes": [
+    {"name": "id", "line": 375, "scope": "class", "value_preview": "'taal.woordenschat.taal_en_mensen'"},
+    {"name": "naam", "line": 376, "scope": "class", "value_preview": "'Taal en mensen'"},
+    {
+     "name": "omschrijving",
+     "line": 377,
+     "scope": "class",
+     "value_preview": "'formeel en informeel, beleefd, communicatie, dialect, vakt…"
+    },
+    {
+     "name": "lijst_pad",
+     "line": 378,
+     "scope": "class",
+     "value_preview": "'taal/woordenschat/taal_en_mensen.json'"
+    },
+    {"name": "prefix", "line": 379, "scope": "class", "value_preview": "'tm'"},
+    {"name": "denkfouten", "line": 380, "scope": "class", "value_preview": "DENKFOUTEN_TM"},
+    {"name": "DENKFOUT_TEKST", "line": 381, "scope": "class", "value_preview": "TEKST_TM"},
+    {
+     "name": "TIPS",
+     "line": 382,
+     "scope": "class",
+     "value_preview": "{'formeel': ['Wie leest of hoort het? Ken je die persoon go…"
+    },
+    {
+     "name": "KOP",
+     "line": 398,
+     "scope": "class",
+     "value_preview": "{'formeel': 'FORMEEL EN INFORMEEL', 'beleefd': 'FORMEEL EN …"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 402,
+     "scope": "class",
+     "value_preview": "[('Taal en mensen', 'accent'), ('', ''), ('FORMEEL EN INFOR…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "TaalEnMensen.tekst",
+     "kind": "method",
+     "lines": [436, 437],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The card's question.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "TaalEnMensen.uitleg_auto",
+     "kind": "method",
+     "lines": [439, 440],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The card's explanation.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [440]},
+      {"target": "leeravontuur/kern/werkwijze.py::met_punt", "lines": [440]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "_q",
+   "qualname": "_q",
+   "kind": "function",
+   "lines": [63, 64],
+   "params": [
+    {"name": "woord", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A word in quotes (‘…’).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.tekst",
+     "lines": [128, 130, 138]
+    },
+    {
+     "caller": "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.uitleg_auto",
+     "lines": [144, 146, 152]
+    },
+    {
+     "caller": "leeravontuur/kern/taal/woordenschat.py::UitdrukkingenSpreekwoorden.tekst",
+     "lines": [342, 350]
+    },
+    {
+     "caller": "leeravontuur/kern/taal/woordenschat.py::UitdrukkingenSpreekwoorden.uitleg_auto",
+     "lines": [356, 360, 362]
+    },
+    {"caller": "leeravontuur/kern/taal/woordenschat.py::WoordenMaken.tekst", "lines": [215, 217]},
+    {"caller": "leeravontuur/kern/taal/woordenschat.py::WoordenMaken.uitleg_auto", "lines": [244, 246]}
+   ]
+  },
+  {
+   "name": "_zin",
+   "qualname": "_zin",
+   "kind": "function",
+   "lines": [282, 285],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een hoofdletter vooraan en een punt achteraan (voor de uitleg).",
+   "explanation": "A capital in front and a full stop at the end (for the explanation).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "leeravontuur/kern/taal/woordenschat.py::UitdrukkingenSpreekwoorden.uitleg_auto",
+     "lines": [358, 360, 364]
+    }
+   ]
+  }
+ ]
+}

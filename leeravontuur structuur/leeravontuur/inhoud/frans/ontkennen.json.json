@@ -1,0 +1,42 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/frans/ontkennen.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 569,
+ "source_sha256": "439e64eaef37cb518dac95d18ba1432fe70a0f13ef701b8cfbb6ad4c63229a7b",
+ "purpose": "Cards for making a French sentence negative (ne … pas, de after pas, ne … plus, ne … jamais).",
+ "details": "Read by kern/frans/kaartjes.py (the shared card topic) through the topic class in kern/frans/zinnen.py; checked by tests/test_f6_frans.py.",
+ "keys": ["lijst", "kaartjes"],
+ "shape": {
+  "lijst": "string",
+  "kaartjes": {"$list": 47, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/frans/zinnen.py"],
+ "field_notes": [
+  {
+   "key": "lijst",
+   "explanation": "Name of the list as shown in the handbook and the parent's 'Eigen inhoud' view."
+  },
+  {"key": "kaartjes", "explanation": "The cards; each card is one question."},
+  {
+   "key": "kaartjes[].id",
+   "explanation": "Stable id of the card; it is part of the stored question key, so it is never renamed."
+  },
+  {
+   "key": "kaartjes[].soort",
+   "explanation": "Kind of card; the learning line's `soorten` chooses which kinds may be asked. Here: ne_pas, lidwoord, plus_jamais."
+  },
+  {
+   "key": "kaartjes[].leerjaar",
+   "explanation": "First school year the card may be asked; the cards of the highest allowed year come twice as often."
+  },
+  {"key": "kaartjes[].juist", "explanation": "The right answer."},
+  {
+   "key": "kaartjes[].fout",
+   "explanation": "Wrong options for the multiple choice, each with the code of the misconception it shows ('' = no specific misconception)."
+  },
+  {"key": "kaartjes[].zin", "explanation": "The positive sentence."},
+  {"key": "kaartjes[].nl", "explanation": "For plus_jamais cards: the Dutch meaning."}
+ ]
+}

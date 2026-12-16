@@ -1,0 +1,1005 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_w8_aanvullingen.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 309,
+ "source_sha256": "32f056604f10fb398714435fa6ecb47f4664a5e253c8553f06a336db38c7b705",
+ "purpose": "Tests W8 (0.53): number relations (relation, spider) under Plaatswaarde, typing a number in words on Moeilijk, the error hunter for × and :, orders of magnitude, estimating an amount, the drawing tip, the view from the right.",
+ "details": "Relations (every grade, explanation and tip, the worksheet's reversal, times and fraction), the spider (every row gives the number, keys and clicks, reversed named), number words typed only on Moeilijk and forgivingly, the error hunter (one line wrong, not in the 3rd), orders of magnitude, the dots that disappear (also without a key), 'a drawing helps' at the right structures, and the view from the right from the 5th.",
+ "module_docstring": "W8 (0.53): getallenrelaties (relatie, spin) bij Plaatswaarde, een getal in woorden typen op Moeilijk, de Foutenjager bij × en :, grootteorde en aantal schatten (een stippenveld dat verdwijnt) bij Schatten.",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {
+   "module": "datetime",
+   "names": ["timedelta"],
+   "alias": null,
+   "line": 5,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.getalwoorden",
+   "names": ["in_woorden"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/getalwoorden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.instellingen",
+   "names": ["Instellingen"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/instellingen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["invul_tekst", "invul_waarden"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["cijferen"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/cijferen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["figuren"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/figuren.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["getallen"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/getallen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["vraagstukken"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/vraagstukken.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.invultabel",
+   "names": ["InvultabelInvoer"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["leeravontuur/terminal/invultabel.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.keuzes",
+   "names": ["MeerkeuzeInvoer"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["leeravontuur/terminal/keuzes.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.nepscherm",
+   "names": ["NepScherm"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/terminal/nepscherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ENTER_TOETS", "Scherm", "TAB"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 227, "resolves_to": [], "internal": false},
+  {"module": "test_oefenscherm", "names": [], "alias": "T", "line": 228, "resolves_to": [], "internal": false},
+  {
+   "module": "test_schermen",
+   "names": ["naar"],
+   "alias": null,
+   "line": 229,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.terminal.oefenaar",
+   "names": ["Oefenaar"],
+   "alias": null,
+   "line": 230,
+   "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["range", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "JAREN",
+   "line": 22,
+   "value_type": "Tuple",
+   "value_preview": "('3', '4', '5', '6', 'm1')",
+   "explanation": "The levels."
+  },
+  {
+   "name": "PW",
+   "line": 23,
+   "value_type": "Attribute",
+   "value_preview": "G.PLAATSWAARDE",
+   "explanation": "The Plaatswaarde topic."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestRelatie",
+   "qualname": "TestRelatie",
+   "lines": [34, 71],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Relations.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_in_elk_leerjaar",
+     "qualname": "TestRelatie.test_in_elk_leerjaar",
+     "kind": "method",
+     "lines": [35, 37],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "In every grade.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "PW.parameters",
+       "lines": [37],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertTrue", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_juist_is_juist_met_uitleg_en_tip",
+     "qualname": "TestRelatie.test_juist_is_juist_met_uitleg_en_tip",
+     "kind": "method",
+     "lines": [39, 47],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Right is right, with explanation and tip.",
+     "calls": [
+      {"target": "tests/test_w8_aanvullingen.py::vragen", "lines": [41]}
+     ],
+     "unresolved_calls": [
+      {"expr": "PW.nakijken", "lines": [44], "candidates": [], "candidates_count": 22},
+      {"expr": "PW.tip", "lines": [46], "candidates": [], "candidates_count": 56},
+      {"expr": "PW.uitleg", "lines": [45], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertTrue", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_fout_van_het_werkblad",
+     "qualname": "TestRelatie.test_de_fout_van_het_werkblad",
+     "kind": "method",
+     "lines": [49, 62],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "\"7 500 is 5 H minder dan …\": 7 000 is meer en minder omgedraaid (juist is 8 000).",
+     "explanation": "'7 500 is 5 H less than …': more and less reversed.",
+     "calls": [
+      {"target": "tests/test_w8_aanvullingen.py::vragen", "lines": [52]}
+     ],
+     "unresolved_calls": [
+      {"expr": "PW.diagnose", "lines": [60, 61], "candidates": [], "candidates_count": 62}
+     ],
+     "external_calls": [".assertEqual", ".assertGreater", "decimal.Decimal", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_keer_en_breuk",
+     "qualname": "TestRelatie.test_keer_en_breuk",
+     "kind": "method",
+     "lines": [64, 71],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Times and fraction.",
+     "calls": [
+      {"target": "tests/test_w8_aanvullingen.py::vragen", "lines": [65]}
+     ],
+     "unresolved_calls": [
+      {"expr": "PW.diagnose", "lines": [68, 71], "candidates": [], "candidates_count": 62}
+     ],
+     "external_calls": [".assertEqual", "decimal.Decimal", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestSpin",
+   "qualname": "TestSpin",
+   "lines": [74, 123],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The spider.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elke_rij_geeft_het_getal",
+     "qualname": "TestSpin.test_elke_rij_geeft_het_getal",
+     "kind": "method",
+     "lines": [75, 80],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every row gives the number.",
+     "calls": [
+      {"target": "tests/test_w8_aanvullingen.py::vragen", "lines": [76]}
+     ],
+     "unresolved_calls": [
+      {"expr": "PW.lees_vraag", "lines": [80], "candidates": [], "candidates_count": 25},
+      {"expr": "PW.nakijken", "lines": [80], "candidates": [], "candidates_count": 22}
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "scherm",
+     "qualname": "TestSpin.scherm",
+     "kind": "method",
+     "lines": [82, 87],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Opens the spider screen.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [84]},
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.__init__", "lines": [83]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [84]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [84]}
+     ],
+     "unresolved_calls": [
+      {"expr": "obj.teken", "lines": [86], "candidates": [], "candidates_count": 16}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_w8_aanvullingen.py::TestSpin.test_met_toetsen_en_klikken", "lines": [93, 102]}
+     ]
+    },
+    {
+     "name": "test_met_toetsen_en_klikken",
+     "qualname": "TestSpin.test_met_toetsen_en_klikken",
+     "kind": "method",
+     "lines": [89, 108],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "By keys and clicks.",
+     "calls": [
+      {"target": "tests/test_w8_aanvullingen.py::TestSpin.scherm", "lines": [93, 102]},
+      {"target": "tests/test_w8_aanvullingen.py::vragen", "lines": [90]}
+     ],
+     "unresolved_calls": [
+      {"expr": "PW.nakijken", "lines": [100, 108], "candidates": [], "candidates_count": 22},
+      {"expr": "obj.toets", "lines": [97, 98, 104, 106, 107], "candidates": [], "candidates_count": 25}
+     ],
+     "external_calls": [
+      ".assertIsNotNone",
+      ".assertTrue",
+      "decimal.Decimal",
+      "enumerate",
+      "len",
+      "next",
+      "ord",
+      "range",
+      "reversed",
+      "str"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_omgedraaid_benoemd",
+     "qualname": "TestSpin.test_omgedraaid_benoemd",
+     "kind": "method",
+     "lines": [110, 123],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Reversed is named.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::invul_tekst", "lines": [118]},
+      {"target": "tests/test_w8_aanvullingen.py::vragen", "lines": [111]}
+     ],
+     "unresolved_calls": [
+      {"expr": "PW.diagnose", "lines": [121], "candidates": [], "candidates_count": 62},
+      {"expr": "PW.lees_vraag", "lines": [118], "candidates": [], "candidates_count": 25}
+     ],
+     "external_calls": [".assertEqual", ".fail", "decimal.Decimal", "enumerate", "range", "str"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestGetalwoordTypen",
+   "qualname": "TestGetalwoordTypen",
+   "lines": [126, 143],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Typing number words.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_alleen_op_moeilijk",
+     "qualname": "TestGetalwoordTypen.test_alleen_op_moeilijk",
+     "kind": "method",
+     "lines": [127, 129],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Only on Moeilijk.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "PW.parameters",
+       "lines": [128, 129],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vergevingsgezind",
+     "qualname": "TestGetalwoordTypen.test_vergevingsgezind",
+     "kind": "method",
+     "lines": [131, 143],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Forgiving about spacing and hyphens.",
+     "calls": [
+      {"target": "leeravontuur/kern/getalwoorden.py::in_woorden", "lines": [136]},
+      {"target": "tests/test_w8_aanvullingen.py::vragen", "lines": [132]}
+     ],
+     "unresolved_calls": [
+      {"expr": "PW.diagnose", "lines": [141], "candidates": [], "candidates_count": 62},
+      {"expr": "PW.lees_vraag", "lines": [138, 141], "candidates": [], "candidates_count": 25},
+      {"expr": "PW.nakijken", "lines": [138], "candidates": [], "candidates_count": 22}
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".fail", "str"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestFoutenjagerMaalDeel",
+   "qualname": "TestFoutenjagerMaalDeel",
+   "lines": [146, 167],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The error hunter for × and :.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_een_regel_is_fout",
+     "qualname": "TestFoutenjagerMaalDeel.test_een_regel_is_fout",
+     "kind": "method",
+     "lines": [147, 164],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Exactly one line is wrong.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "o.diagnose", "lines": [162], "candidates": [], "candidates_count": 62},
+      {"expr": "o.lees_vraag", "lines": [160], "candidates": [], "candidates_count": 25},
+      {"expr": "o.maak_met", "lines": [154], "candidates": [], "candidates_count": 62},
+      {"expr": "o.nakijken", "lines": [160], "candidates": [], "candidates_count": 22},
+      {
+       "expr": "o.parameters",
+       "lines": [150],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {"expr": "o.tip", "lines": [164], "candidates": [], "candidates_count": 56},
+      {"expr": "o.uitleg", "lines": [163], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIn",
+      ".assertLessEqual",
+      ".assertTrue",
+      ".subTest",
+      "len",
+      "random.Random",
+      "range"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_niet_in_het_derde_leerjaar",
+     "qualname": "TestFoutenjagerMaalDeel.test_niet_in_het_derde_leerjaar",
+     "kind": "method",
+     "lines": [166, 167],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Not in the 3rd grade.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "C.VERMENIGVULDIGEN.parameters",
+       "lines": [167],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertFalse"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestGrootteorde",
+   "qualname": "TestGrootteorde",
+   "lines": [170, 185],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Orders of magnitude.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_de_lijst",
+     "qualname": "TestGrootteorde.test_de_lijst",
+     "kind": "method",
+     "lines": [171, 176],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The list.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".assertTrue", "len", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_per_leerjaar",
+     "qualname": "TestGrootteorde.test_per_leerjaar",
+     "kind": "method",
+     "lines": [178, 185],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Per grade.",
+     "calls": [
+      {"target": "tests/test_w8_aanvullingen.py::vragen", "lines": [179]}
+     ],
+     "unresolved_calls": [
+      {"expr": "VS.SCHATTEN.diagnose", "lines": [184], "candidates": [], "candidates_count": 62},
+      {"expr": "VS.SCHATTEN.nakijken", "lines": [182], "candidates": [], "candidates_count": 22},
+      {
+       "expr": "VS.SCHATTEN.parameters",
+       "lines": [181],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {"expr": "VS.SCHATTEN.uitleg", "lines": [185], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [".assertEqual", ".assertLessEqual", ".assertTrue", "int", "next"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestAantalSchatten",
+   "qualname": "TestAantalSchatten",
+   "lines": [188, 248],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Estimating an amount.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tearDown",
+     "qualname": "TestAantalSchatten.tearDown",
+     "kind": "method",
+     "lines": [189, 190],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Restores the clock.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [190]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_opties",
+     "qualname": "TestAantalSchatten.test_de_opties",
+     "kind": "method",
+     "lines": [192, 203],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The options.",
+     "calls": [
+      {"target": "tests/test_w8_aanvullingen.py::vragen", "lines": [193]}
+     ],
+     "unresolved_calls": [
+      {"expr": "VS.SCHATTEN.diagnose", "lines": [202], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "VS.SCHATTEN.parameters",
+       "lines": [203],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertLessEqual", ".assertNotIn", "abs", "int", "len", "set", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_stippen_verdwijnen",
+     "qualname": "TestAantalSchatten.test_de_stippen_verdwijnen",
+     "kind": "method",
+     "lines": [205, 223],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The dots disappear.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [210, 216]},
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [207]},
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [208, 215]},
+      {"target": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.__init__", "lines": [209]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [210, 216]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [210, 216]},
+      {"target": "tests/test_w8_aanvullingen.py::vragen", "lines": [206]}
+     ],
+     "unresolved_calls": [
+      {"expr": "obj.hoogte", "lines": [214, 220], "candidates": [], "candidates_count": 12},
+      {"expr": "obj.regels", "lines": [223], "candidates": [], "candidates_count": 7},
+      {"expr": "obj.teken", "lines": [211, 217], "candidates": [], "candidates_count": 16},
+      {
+       "expr": "obj.wacht_ms",
+       "lines": [213, 221],
+       "candidates": ["leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.wacht_ms"],
+       "candidates_count": 1
+      },
+      {"expr": "s.win.tekst", "lines": [212, 218, 219], "candidates": [], "candidates_count": 38}
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIn",
+      ".assertIsNone",
+      ".assertNotIn",
+      ".assertTrue",
+      "any",
+      "datetime.timedelta",
+      "next"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_in_het_oefenscherm_verdwijnen_ze_zonder_toets",
+     "qualname": "TestAantalSchatten.test_in_het_oefenscherm_verdwijnen_ze_zonder_toets",
+     "kind": "method",
+     "lines": [225, 248],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De vraag-lus wacht kort en tekent opnieuw: zonder een toets verdwijnen de stippen.",
+     "explanation": "The question loop waits briefly and redraws: the dots go without a key.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [232]},
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [233]},
+      {"target": "tests/test_w8_aanvullingen.py::vragen", "lines": [231]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "t.speel",
+       "lines": [245],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [
+      ".addCleanup",
+      ".assertIn",
+      ".assertTrue",
+      ".setUp",
+      "T.TestScherm",
+      "any",
+      "next",
+      "test_schermen.naar",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "toets",
+     "qualname": "TestAantalSchatten.test_in_het_oefenscherm_verdwijnen_ze_zonder_toets.toets",
+     "kind": "nested",
+     "lines": [239, 242],
+     "params": [
+      {"name": "self_", "kind": "positional", "default": null, "annotation": null},
+      {"name": "wacht_ms", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A key that lets the clock run on.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [241]},
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [241]}
+     ],
+     "unresolved_calls": [
+      {"expr": "echt", "lines": [242], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": ["datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestTekeningTip",
+   "qualname": "TestTekeningTip",
+   "lines": [251, 269],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "De heuristiek als tip bij Vraagstukken (0.53): \"Een tekening helpt hier\" bij de structuren waar dat klopt.",
+   "explanation": "The drawing tip for word problems.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_bij_de_juiste_structuren",
+     "qualname": "TestTekeningTip.test_bij_de_juiste_structuren",
+     "kind": "method",
+     "lines": [254, 269],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "At the right structures.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::tip", "lines": [260]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [259],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [
+      ".assertGreaterEqual",
+      ".assertIn",
+      ".assertLessEqual",
+      ".assertNotIn",
+      "len",
+      "random.Random",
+      "range",
+      "set"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestAanzichtVanRechts",
+   "qualname": "TestAanzichtVanRechts",
+   "lines": [272, 305],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The view from the right.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_vanaf_het_vijfde_leerjaar",
+     "qualname": "TestAanzichtVanRechts.test_vanaf_het_vijfde_leerjaar",
+     "kind": "method",
+     "lines": [273, 275],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "From the 5th grade.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "F.FIGUREN.parameters",
+       "lines": [274, 275],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertIn", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_hoogste_per_rij",
+     "qualname": "TestAanzichtVanRechts.test_de_hoogste_per_rij",
+     "kind": "method",
+     "lines": [277, 288],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The highest per row.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::invul_tekst", "lines": [281, 283, 285]},
+      {"target": "tests/test_w8_aanvullingen.py::vragen", "lines": [278]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F.FIGUREN.diagnose", "lines": [284, 286], "candidates": [], "candidates_count": 62},
+      {"expr": "F.FIGUREN.lees_vraag", "lines": [282, 283, 285], "candidates": [], "candidates_count": 25},
+      {"expr": "F.FIGUREN.nakijken", "lines": [282], "candidates": [], "candidates_count": 22},
+      {"expr": "F.FIGUREN.uitleg", "lines": [287, 288], "candidates": [], "candidates_count": 63},
+      {
+       "expr": "v.model.lege",
+       "lines": [280],
+       "candidates": ["leeravontuur/kern/modellen.py::Invultabel.lege"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertLessEqual", ".assertTrue", "len", "max", "range", "str", "sum"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vinkjes_naast_elk_vakje",
+     "qualname": "TestAanzichtVanRechts.test_vinkjes_naast_elk_vakje",
+     "kind": "method",
+     "lines": [290, 305],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Ticks next to every cell.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [298]},
+      {"target": "leeravontuur/kern/modellen.py::invul_waarden", "lines": [294]},
+      {"target": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.__init__", "lines": [292]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [298]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [298]},
+      {"target": "tests/test_w8_aanvullingen.py::vragen", "lines": [291]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "obj.naast",
+       "lines": [293],
+       "candidates": [
+        "leeravontuur/terminal/invultabel.py::InvultabelInvoer.naast",
+        "leeravontuur/terminal/invultabel.py::FransTabelInvoer.naast"
+       ],
+       "candidates_count": 2
+      },
+      {"expr": "obj.teken", "lines": [300], "candidates": [], "candidates_count": 16},
+      {"expr": "obj.toets", "lines": [295, 297], "candidates": [], "candidates_count": 25},
+      {"expr": "s.win.tekst", "lines": [301], "candidates": [], "candidates_count": 38}
+     ],
+     "external_calls": [".assertIn", ".assertNotIn", ".assertTrue", "enumerate", "len", "next", "ord", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "vragen",
+   "qualname": "vragen",
+   "kind": "function",
+   "lines": [26, 31],
+   "params": [
+    {"name": "o", "kind": "positional", "default": null, "annotation": null},
+    {"name": "soort", "kind": "positional", "default": null, "annotation": null},
+    {"name": "jaren", "kind": "positional", "default": "JAREN", "annotation": null},
+    {"name": "zaden", "kind": "positional", "default": "range(40)", "annotation": null},
+    {"name": "kaal", "kind": "positional", "default": "False", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Questions of a kind.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "o.maak",
+     "lines": [31],
+     "candidates": [
+      "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+      "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+     ],
+     "candidates_count": 3
+    },
+    {
+     "expr": "o.parameters",
+     "lines": [28],
+     "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["random.Random"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_w8_aanvullingen.py::TestAantalSchatten.test_de_opties", "lines": [193]},
+    {"caller": "tests/test_w8_aanvullingen.py::TestAantalSchatten.test_de_stippen_verdwijnen", "lines": [206]},
+    {
+     "caller": "tests/test_w8_aanvullingen.py::TestAantalSchatten.test_in_het_oefenscherm_verdwijnen_ze_zonder_toets",
+     "lines": [231]
+    },
+    {"caller": "tests/test_w8_aanvullingen.py::TestAanzichtVanRechts.test_de_hoogste_per_rij", "lines": [278]},
+    {
+     "caller": "tests/test_w8_aanvullingen.py::TestAanzichtVanRechts.test_vinkjes_naast_elk_vakje",
+     "lines": [291]
+    },
+    {"caller": "tests/test_w8_aanvullingen.py::TestGetalwoordTypen.test_vergevingsgezind", "lines": [132]},
+    {"caller": "tests/test_w8_aanvullingen.py::TestGrootteorde.test_per_leerjaar", "lines": [179]},
+    {"caller": "tests/test_w8_aanvullingen.py::TestRelatie.test_de_fout_van_het_werkblad", "lines": [52]},
+    {
+     "caller": "tests/test_w8_aanvullingen.py::TestRelatie.test_juist_is_juist_met_uitleg_en_tip",
+     "lines": [41]
+    },
+    {"caller": "tests/test_w8_aanvullingen.py::TestRelatie.test_keer_en_breuk", "lines": [65]},
+    {"caller": "tests/test_w8_aanvullingen.py::TestSpin.test_elke_rij_geeft_het_getal", "lines": [76]},
+    {"caller": "tests/test_w8_aanvullingen.py::TestSpin.test_met_toetsen_en_klikken", "lines": [90]},
+    {"caller": "tests/test_w8_aanvullingen.py::TestSpin.test_omgedraaid_benoemd", "lines": [111]}
+   ]
+  }
+ ]
+}

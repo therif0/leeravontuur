@@ -1,0 +1,144 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/leerlijnen/taal.woordsoorten.aanduiden.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 208,
+ "source_sha256": "ef0e9a0951d41285d92f3fb08b41cf464404698f141e27b3f6fedd27c0444784",
+ "purpose": "Learning line for marking parts of speech in a sentence, step by step (years 3–m1).",
+ "details": "Per school year the parameters of the taal skill taal.woordsoorten.aanduiden. Loaded by kern/leerlijnen.py (laad/parameters), which the topic's generator calls with the child's school year; checked by tests/test_leerlijnen.py and turned into the handbook tables by docs/tools/handleiding.py.",
+ "keys": ["vaardigheid", "omschrijving", "doelen", "parameters", "leerlijn"],
+ "shape": {
+  "vaardigheid": "string",
+  "omschrijving": "string",
+  "doelen": {"$list": 2, "$items": "string"},
+  "parameters": {
+   "$keys": [
+    "soorten",
+    "stap_voor_stap",
+    "zinsbouw",
+    "tijden",
+    "max_woorden",
+    "zonder_lv",
+    "nagekeken",
+    "nagekeken_op_tien",
+    "…"
+   ],
+   "$count": 11,
+   "$values": "string"
+  },
+  "leerlijn": {
+   "3": {
+    "soorten": {"$list": 4, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "zinsbouw": {"$list": 2, "$items": "string"},
+    "tijden": {"$list": 1, "$items": "string"},
+    "max_woorden": "number",
+    "zonder_lv": "boolean",
+    "nagekeken": {"$list": 0},
+    "nagekeken_op_tien": "number",
+    "twee_pv": {"$list": 0},
+    "twee_op_tien": "number",
+    "min_woorden": "number"
+   },
+   "4": {
+    "soorten": {"$list": 7, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "zinsbouw": {"$list": 2, "$items": "string"},
+    "tijden": {"$list": 2, "$items": "string"},
+    "max_woorden": "number",
+    "zonder_lv": "boolean",
+    "nagekeken": {"$list": 1, "$items": "string"},
+    "nagekeken_op_tien": "number",
+    "twee_pv": {"$list": 0},
+    "twee_op_tien": "number",
+    "min_woorden": "number"
+   },
+   "5": {
+    "soorten": {"$list": 8, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "zinsbouw": {"$list": 7, "$items": "string"},
+    "tijden": {"$list": 2, "$items": "string"},
+    "max_woorden": "number",
+    "zonder_lv": "boolean",
+    "nagekeken": {"$list": 2, "$items": "string"},
+    "nagekeken_op_tien": "number",
+    "twee_pv": {"$list": 0},
+    "twee_op_tien": "number",
+    "min_woorden": "number"
+   },
+   "6": {
+    "soorten": {"$list": 9, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "zinsbouw": {"$list": 10, "$items": "string"},
+    "tijden": {"$list": 2, "$items": "string"},
+    "max_woorden": "number",
+    "zonder_lv": "boolean",
+    "nagekeken": {"$list": 2, "$items": "string"},
+    "nagekeken_op_tien": "number",
+    "twee_pv": {"$list": 8, "$items": "string"},
+    "twee_op_tien": "number",
+    "min_woorden": "number"
+   },
+   "m1": {
+    "soorten": {"$list": 9, "$items": "string"},
+    "stap_voor_stap": "boolean",
+    "zinsbouw": {"$list": 10, "$items": "string"},
+    "tijden": {"$list": 2, "$items": "string"},
+    "max_woorden": "number",
+    "zonder_lv": "boolean",
+    "nagekeken": {"$list": 1, "$items": "string"},
+    "nagekeken_op_tien": "number",
+    "twee_pv": {"$list": 8, "$items": "string"},
+    "twee_op_tien": "number",
+    "min_woorden": "number"
+   }
+  }
+ },
+ "read_by": [],
+ "field_notes": [
+  {
+   "key": "vaardigheid",
+   "explanation": "The stored skill id this learning line belongs to; the same as the file name. Stored ids are never renamed."
+  },
+  {
+   "key": "omschrijving",
+   "explanation": "A short Dutch description of the skill (shown in the handbook and reports)."
+  },
+  {"key": "doelen", "explanation": "Goals of the skill (a list; empty for most skills)."},
+  {
+   "key": "parameters",
+   "explanation": "The parameters of this skill and their type name (lijst, int, bool, tekst, getal); a value of the leerlijn must match."
+  },
+  {
+   "key": "leerlijn",
+   "explanation": "Per school year (3, 4, 5, 6, m1, m2) the parameter values; a missing or null year means the skill is not offered then (the level cannot be chosen)."
+  },
+  {
+   "key": "parameters.soorten",
+   "explanation": "The kinds of question that can occur in that school year (names are those of the topic's question generator; the handbook table translates them)."
+  },
+  {
+   "key": "parameters.stap_voor_stap",
+   "explanation": "Whether the step-by-step scheme is the default (false = typing the form directly)."
+  },
+  {"key": "parameters.zinsbouw", "explanation": "The sentence structures the sentence machine may build."},
+  {"key": "parameters.tijden", "explanation": "The travel times in minutes that may be used."},
+  {"key": "parameters.max_woorden", "explanation": "The longest sentence in words."},
+  {"key": "parameters.zonder_lv", "explanation": "Whether sentences without a direct object occur."},
+  {
+   "key": "parameters.nagekeken",
+   "explanation": "The school years of the hand-written, fully analysed sentences that are mixed in."
+  },
+  {
+   "key": "parameters.nagekeken_op_tien",
+   "explanation": "How many of ten questions come from the hand-written list."
+  },
+  {"key": "parameters.twee_pv", "explanation": "The structures of sentences with two finite verbs."},
+  {"key": "parameters.twee_op_tien", "explanation": "How many of ten questions have two finite verbs."},
+  {
+   "key": "parameters.min_woorden",
+   "explanation": "The smallest number of words a sentence needs (short sentences are skipped)."
+  }
+ ]
+}

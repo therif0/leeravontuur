@@ -1,0 +1,578 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/taal/woordenboek.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 250,
+ "source_sha256": "81fa235f2e9c10a8bc52778e729b57a7bc02d89f993819bfe852bdd5a8c39ebe",
+ "purpose": "Woordenschat › Alfabet en woordenboek: alphabetical order, between which guide words, which headword.",
+ "details": "Three kinds of question: orden (put 4 words in alphabetical order in a vertical ordering list; `gelijk` = how many first letters the words share: 0 and 1 on L3, 2 on L4, 3+ on L5–L6 with a word that starts another, bal/balk; a repeat keeps `gelijk` with other words), tussen (between which two guide words is the word? multiple choice with 4 pairs) and trefwoord (which word do you look up for 'liep', 'katten', 'huisje', 'mooiste'? cards from the list). The words (inhoud/taal/woordenschat/woordenboek.json) use only a–z without ij or y, so the order is always fixed.",
+ "module_docstring": "Woordenschat › Alfabet en woordenboek (Taal T11, 0.65; werk/taal/klanken-alfabet.md en betekenisrelaties.md). Zonder curses. Drie soorten vragen: - orden: 4 woorden in de volgorde van het alfabet zetten (de ordenlijst in een kolom). `gelij…",
+ "imports": [
+  {"module": "functools", "names": [], "alias": null, "line": 14, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 15, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 16, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.kaartjes",
+   "names": ["PAD", "TEKEN", "Kaartjes"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["leeravontuur/kern/kaartjes.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["Ordenlijst", "meerkeuze", "orden_tekst"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["Vraag"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/kern/catalogus.py", "leeravontuur/terminal/curriculum/taal.py", "tests/test_t11_taal.py"],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [249]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["functools.lru_cache"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "LIJST",
+   "line": 22,
+   "value_type": "Constant",
+   "value_preview": "'taal/woordenschat/woordenboek.json'",
+   "explanation": "Path of woordenboek.json."
+  },
+  {
+   "name": "GEMAAKT",
+   "line": 23,
+   "value_type": "Tuple",
+   "value_preview": "('orden', 'tussen')",
+   "explanation": "The kinds that aren't from a card."
+  },
+  {
+   "name": "DENKFOUTEN",
+   "line": 58,
+   "value_type": "Dict",
+   "value_preview": "{'wb_eerste_letter': 'de eerste letter niet gevolgd bij alfabetisch o…",
+   "explanation": "Code → description."
+  },
+  {
+   "name": "TEKST",
+   "line": 69,
+   "value_type": "Dict",
+   "value_preview": "{'wb_eerste_letter': 'Kijk naar de eerste letter van elk woord: welke…",
+   "explanation": "Code → what the child sees."
+  },
+  {
+   "name": "WOORDENBOEK",
+   "line": 249,
+   "value_type": "Call",
+   "value_preview": "Woordenboek()",
+   "explanation": "The topic object."
+  },
+  {
+   "name": "_",
+   "line": 250,
+   "value_type": "Name",
+   "value_preview": "random",
+   "explanation": "random (the rng always comes from outside)."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Woordenboek",
+   "qualname": "Woordenboek",
+   "lines": [82, 246],
+   "bases": ["Kaartjes"],
+   "decorators": [],
+   "docstring": "Taal › Woordenschat › Alfabet en woordenboek. Het groepje voor herhaling: \"wb/orden\", \"wb/tussen\" of \"wb/<id van een kaartje>\".",
+   "explanation": "Topic 'Alfabet en woordenboek' (taal.woordenschat.woordenboek); groups 'wb/orden', 'wb/tussen' or 'wb/<card id>'.",
+   "attributes": [
+    {"name": "id", "line": 85, "scope": "class", "value_preview": "'taal.woordenschat.woordenboek'"},
+    {"name": "naam", "line": 86, "scope": "class", "value_preview": "'Alfabet en woordenboek'"},
+    {
+     "name": "omschrijving",
+     "line": 87,
+     "scope": "class",
+     "value_preview": "'alfabetisch ordenen, tussen welke trefwoorden, het trefwoo…"
+    },
+    {"name": "lijst_pad", "line": 88, "scope": "class", "value_preview": "LIJST"},
+    {"name": "prefix", "line": 89, "scope": "class", "value_preview": "'wb'"},
+    {"name": "denkfouten", "line": 90, "scope": "class", "value_preview": "DENKFOUTEN"},
+    {"name": "DENKFOUT_TEKST", "line": 91, "scope": "class", "value_preview": "TEKST"},
+    {"name": "vast", "line": 92, "scope": "class", "value_preview": "('gelijk',)"},
+    {
+     "name": "TIPS",
+     "line": 93,
+     "scope": "class",
+     "value_preview": "{'orden': ['Zeg het alfabet op: a b c d e f g h i j k l m n…"
+    },
+    {
+     "name": "KOP",
+     "line": 102,
+     "scope": "class",
+     "value_preview": "{'orden': 'ALFABETISCH ORDENEN', 'tussen': 'HET WOORDENBOEK…"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 104,
+     "scope": "class",
+     "value_preview": "[('Alfabet en woordenboek', 'accent'), ('', ''), ('ALFABETI…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "Woordenboek.tekst",
+     "kind": "method",
+     "lines": [125, 127],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De vraag bij een kaartje (trefwoord); de zin uit de lijst staat erboven.",
+     "explanation": "The question for a headword card (the list's sentence stands above).",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kies_onderwerp",
+     "qualname": "Woordenboek.kies_onderwerp",
+     "kind": "method",
+     "lines": [130, 142],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Picks orden, tussen or a card weighted by the results.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.gewicht", "lines": [138, 141]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.kaartjes", "lines": [137]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choices", "sum"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "maak_met",
+     "qualname": "Woordenboek.maak_met",
+     "kind": "method",
+     "lines": [144, 159],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes the question.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.kaartje", "lines": [148]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.maak_met", "lines": [159]},
+      {"target": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.orden", "lines": [154]},
+      {"target": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.tussen", "lines": [156]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", "isinstance", "list", "super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_woorden_van",
+     "qualname": "Woordenboek._woorden_van",
+     "kind": "method",
+     "lines": [161, 169],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gelijk", "kind": "positional", "default": null, "annotation": null},
+      {"name": "aantal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "aantal woorden die precies `gelijk` eerste letters delen (0: een andere eerste letter), uit dit leerjaar.",
+     "explanation": "`aantal` words of this grade that share exactly `gelijk` first letters.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordenboek.py::groepen", "lines": [163]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".sample", "len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.orden", "lines": [172]},
+      {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.tussen", "lines": [182]}
+     ]
+    },
+    {
+     "name": "orden",
+     "qualname": "Woordenboek.orden",
+     "kind": "method",
+     "lines": [171, 179],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gelijk", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "An ordering question.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Ordenlijst", "lines": [179]},
+      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [178]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [178]},
+      {"target": "leeravontuur/kern/taal/woordenboek.py::Woordenboek._woorden_van", "lines": [172]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".shuffle", "list", "sorted"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.maak_met", "lines": [154]}
+     ]
+    },
+    {
+     "name": "tussen",
+     "qualname": "Woordenboek.tussen",
+     "kind": "method",
+     "lines": [181, 191],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gelijk", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A between-which-guide-words question.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [190]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [189]},
+      {"target": "leeravontuur/kern/taal/woordenboek.py::Woordenboek._woorden_van", "lines": [182]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".randrange", "sorted", "zip"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.maak_met", "lines": [156]}
+     ]
+    },
+    {
+     "name": "onderwerp_van_sleutel",
+     "qualname": "Woordenboek.onderwerp_van_sleutel",
+     "kind": "method",
+     "lines": [193, 197],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The group in a stored key.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.onderwerp_van_sleutel", "lines": [197]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "nakijken",
+     "qualname": "Woordenboek.nakijken",
+     "kind": "method",
+     "lines": [200, 203],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Checks the order or the choice.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.nakijken", "lines": [203]},
+      {"target": "leeravontuur/kern/taal/woordenboek.py::_woorden", "lines": [202]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "diagnose",
+     "qualname": "Woordenboek.diagnose",
+     "kind": "method",
+     "lines": [205, 212],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The misconception.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.diagnose", "lines": [212]},
+      {"target": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.orden_fout", "lines": [208]},
+      {"target": "leeravontuur/kern/taal/woordenboek.py::_woorden", "lines": [208]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "orden_fout",
+     "qualname": "Woordenboek.orden_fout",
+     "kind": "staticmethod",
+     "lines": [215, 223],
+     "params": [
+      {"name": "juist", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gekozen", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["staticmethod"],
+     "docstring": "De denkfout bij de eerste plaats waar de volgorde niet klopt.",
+     "explanation": "The misconception at the first place where the order is wrong.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/woordenboek.py::gedeeld", "lines": [223]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["enumerate", "next", "sorted", "zip"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.diagnose", "lines": [208]}
+     ]
+    },
+    {
+     "name": "uitleg",
+     "qualname": "Woordenboek.uitleg",
+     "kind": "method",
+     "lines": [225, 237],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The explanation (which letter decides).",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.uitleg", "lines": [237]},
+      {"target": "leeravontuur/kern/taal/woordenboek.py::gedeeld", "lines": [229]},
+      {"target": "leeravontuur/kern/taal/woordenboek.py::waarom", "lines": [230, 235, 236]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["max", "super", "zip"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tips",
+     "qualname": "Woordenboek.tips",
+     "kind": "method",
+     "lines": [239, 240],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The tips.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["list"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kop_op_spiekbrief",
+     "qualname": "Woordenboek.kop_op_spiekbrief",
+     "kind": "method",
+     "lines": [242, 243],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet part.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "k",
+     "qualname": "Woordenboek.k",
+     "kind": "method",
+     "lines": [245, 246],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The card of a question.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.kaartje", "lines": [246]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "groepen",
+   "qualname": "groepen",
+   "kind": "function",
+   "lines": [27, 29],
+   "params": [],
+   "returns": null,
+   "decorators": ["functools.lru_cache(maxsize=None)"],
+   "docstring": "De groepen woorden met dezelfde eerste letters (gesorteerd), als tuple.",
+   "explanation": "The groups of words with the same first letters (sorted).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".read_text", "json.loads", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek._woorden_van", "lines": [163]},
+    {"caller": "tests/test_t11_taal.py::TestLijst.test_groepen", "lines": [35]}
+   ]
+  },
+  {
+   "name": "rangtelwoord",
+   "qualname": "rangtelwoord",
+   "kind": "function",
+   "lines": [32, 34],
+   "params": [
+    {"name": "n", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "1ste, 2de, 3de, … 8ste, … (zoals in Vlaanderen).",
+   "explanation": "1ste, 2de, 3de … 8ste (as in Flanders).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/woordenboek.py::waarom", "lines": [42]},
+    {"caller": "tests/test_t11_taal.py::TestWoordenboek.test_waarom", "lines": [129, 130]}
+   ]
+  },
+  {
+   "name": "waarom",
+   "qualname": "waarom",
+   "kind": "function",
+   "lines": [37, 42],
+   "params": [
+    {"name": "a", "kind": "positional", "default": null, "annotation": null},
+    {"name": "b", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Waarom a vóór b komt in het alfabet (a < b).",
+   "explanation": "Why a comes before b in the alphabet.",
+   "calls": [
+    {"target": "leeravontuur/kern/taal/woordenboek.py::rangtelwoord", "lines": [42]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["enumerate", "next", "zip"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.uitleg", "lines": [230, 235, 236]},
+    {"caller": "tests/test_t11_taal.py::TestWoordenboek.test_waarom", "lines": [127, 128]}
+   ]
+  },
+  {
+   "name": "gedeeld",
+   "qualname": "gedeeld",
+   "kind": "function",
+   "lines": [45, 50],
+   "params": [
+    {"name": "a", "kind": "positional", "default": null, "annotation": null},
+    {"name": "b", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Hoeveel eerste letters a en b delen.",
+   "explanation": "How many first letters a and b share.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["len", "min"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.orden_fout", "lines": [223]},
+    {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.uitleg", "lines": [229]},
+    {"caller": "tests/test_t11_taal.py::TestWoordenboek.test_ordenen_per_leerjaar", "lines": [98]}
+   ]
+  },
+  {
+   "name": "_woorden",
+   "qualname": "_woorden",
+   "kind": "function",
+   "lines": [53, 55],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De woorden van een volgorde: \"bal / bank / beer\" en \"bal, bank, beer\" zijn gelijk.",
+   "explanation": "The words of an order: 'bal / bank / beer' and 'bal, bank, beer' are equal.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.diagnose", "lines": [208]},
+    {"caller": "leeravontuur/kern/taal/woordenboek.py::Woordenboek.nakijken", "lines": [202]}
+   ]
+  }
+ ]
+}

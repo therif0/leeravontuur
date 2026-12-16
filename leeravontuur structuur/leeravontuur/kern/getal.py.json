@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/getal.py",
  "kind": "python",
  "layer": "kern",
- "lines": 106,
- "source_sha256": "b8abd1c5ed05e3fc766907ec404d4886ab4b358df284942c3021237db072952d",
+ "lines": 107,
+ "source_sha256": "9279ee7a39a37a07caca7d2a12770993544346b57a04c2c69dd9c34ac66d6d45",
  "purpose": "Reads and shows numbers and fractions the Flemish way, with a comma as decimal sign.",
  "details": "Everything the child types as a number or fraction goes through lees_getal or lees_breuk, and everything shown goes through fmt, fmt_groot or fmt_breuk, so the decimal comma, the minus sign U+2212 and thousands handling are decided in one place. Exact arithmetic only: Decimal and Fraction, never float (CLAUDE.md). GetypteBreuk keeps the form the child typed (4/6 is not 2/3), which matters for 'simplify' questions.",
  "module_docstring": "Getallen lezen en tonen zoals in Vlaanderen: met een komma.",
@@ -32,15 +32,20 @@
  "imported_by": [
   "docs/tools/scenarios.py",
   "leeravontuur/kern/klad.py",
+  "leeravontuur/kern/modellen.py",
   "leeravontuur/kern/onderwerp.py",
   "leeravontuur/kern/wiskunde/breuken.py",
   "leeravontuur/kern/wiskunde/cijferen.py",
+  "leeravontuur/kern/wiskunde/echt.py",
   "leeravontuur/kern/wiskunde/eenheden.py",
   "leeravontuur/kern/wiskunde/getallen.py",
   "leeravontuur/kern/wiskunde/grootheden.py",
   "leeravontuur/kern/wiskunde/hoofdrekenen.py",
+  "leeravontuur/kern/wiskunde/inzicht.py",
   "leeravontuur/kern/wiskunde/meetkunde.py",
   "leeravontuur/kern/wiskunde/procenten.py",
+  "leeravontuur/kern/wiskunde/relaties.py",
+  "leeravontuur/kern/wiskunde/verhoudingen.py",
   "leeravontuur/kern/wiskunde/vraagstukken.py",
   "leeravontuur/terminal/balk.py",
   "leeravontuur/terminal/modellen.py",
@@ -54,6 +59,9 @@
   "tests/test_gemengd.py",
   "tests/test_hoofdrekenen.py",
   "tests/test_procenten.py",
+  "tests/test_w5_meten.py",
+  "tests/test_w6_structuren.py",
+  "tests/test_w7_aanvullingen.py",
   "tests/test_werkwijze.py"
  ],
  "module_calls": [
@@ -71,19 +79,19 @@
   {
    "name": "GetypteBreuk",
    "qualname": "GetypteBreuk",
-   "lines": [56, 77],
+   "lines": [57, 78],
    "bases": [],
    "decorators": ["dataclass(frozen=True)"],
    "docstring": "Een breuk zoals het kind ze typte: de vorm blijft bewaard (4/6 is niet 2/3 voor 'vereenvoudig').",
    "explanation": "Frozen dataclass for a typed fraction: whole part, numerator, denominator and sign, so the form is preserved.",
    "attributes": [
-    {"name": "geheel", "line": 58, "scope": "class", "value_preview": null},
-    {"name": "teller", "line": 59, "scope": "class", "value_preview": null},
-    {"name": "noemer", "line": 60, "scope": "class", "value_preview": null},
-    {"name": "negatief", "line": 61, "scope": "class", "value_preview": "False"}
+    {"name": "geheel", "line": 59, "scope": "class", "value_preview": null},
+    {"name": "teller", "line": 60, "scope": "class", "value_preview": null},
+    {"name": "noemer", "line": 61, "scope": "class", "value_preview": null},
+    {"name": "negatief", "line": 62, "scope": "class", "value_preview": "False"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/getal.py::lees_breuk", "lines": [89, 93]},
+    {"caller": "leeravontuur/kern/getal.py::lees_breuk", "lines": [90, 94]},
     {"caller": "leeravontuur/terminal/balk.py::BalkInvoer.toets", "lines": [70]},
     {"caller": "tests/test_breuken.py::TestLezen.test_lees_breuk", "lines": [29]}
    ],
@@ -92,7 +100,7 @@
      "name": "waarde",
      "qualname": "GetypteBreuk.waarde",
      "kind": "property",
-     "lines": [64, 66],
+     "lines": [65, 67],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -110,7 +118,7 @@
      "name": "eenvoudigst",
      "qualname": "GetypteBreuk.eenvoudigst",
      "kind": "property",
-     "lines": [69, 71],
+     "lines": [70, 72],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -128,7 +136,7 @@
      "name": "__str__",
      "qualname": "GetypteBreuk.__str__",
      "kind": "method",
-     "lines": [73, 77],
+     "lines": [74, 78],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -163,117 +171,160 @@
    "external_calls": [".as_tuple", ".normalize", "max"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [347]},
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::MaalDeel10.maak_met", "lines": [293]}
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [349]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::MaalDeel10.maak_met", "lines": [386]}
    ]
   },
   {
    "name": "fmt",
    "qualname": "fmt",
    "kind": "function",
-   "lines": [14, 18],
+   "lines": [14, 19],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "Decimal -> tekst met komma, zonder wetenschappelijke notatie (negatief met het minteken −).",
+   "docstring": "Decimal -> tekst met komma, zonder wetenschappelijke notatie (negatief met het minteken −). Een Fraction mag (een getallenlijn in breuken: alleen de gehele getallen krijgen een getal).",
    "explanation": "Decimal to text with a decimal comma, never scientific notation; negatives get the minus sign U+2212.",
    "calls": [],
    "unresolved_calls": [],
-   "external_calls": [".normalize", "abs", "decimal.Decimal", "format"],
+   "external_calls": [".normalize", "abs", "decimal.Decimal", "format", "isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::vul_tabel", "lines": [190]},
-    {"caller": "leeravontuur/kern/getal.py::fmt_groot", "lines": [43]},
+    {"caller": "docs/tools/scenarios.py::vul_tabel", "lines": [213]},
+    {"caller": "leeravontuur/kern/getal.py::fmt_groot", "lines": [44]},
     {"caller": "leeravontuur/kern/klad.py::_tekst", "lines": [530]},
-    {"caller": "leeravontuur/kern/onderwerp.py::Vraag.verwacht", "lines": [57]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Kommagetal.maak_met", "lines": [585, 586]},
-    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Kommagetal.uitleg", "lines": [598, 599]},
-    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Aftrekken.maak_met", "lines": [210, 211]},
-    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Aftrekken.uitleg", "lines": [226]},
-    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.maak_met", "lines": [516, 519]},
-    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.uitleg", "lines": [582, 583, 584]},
-    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Optellen.maak_met", "lines": [119, 120]},
-    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.maak_met", "lines": [297, 301, 304]},
+    {"caller": "leeravontuur/kern/modellen.py::lees_invul", "lines": [771]},
+    {"caller": "leeravontuur/kern/onderwerp.py::Vraag.verwacht", "lines": [84]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Kommagetal.maak_met", "lines": [792, 793]},
+    {"caller": "leeravontuur/kern/wiskunde/breuken.py::Kommagetal.uitleg", "lines": [805, 806]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Aftrekken.maak_met", "lines": [445, 446]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Aftrekken.uitleg", "lines": [497]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.maak_met", "lines": [802, 805]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.uitleg", "lines": [870, 871, 872]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Optellen.maak_met", "lines": [313, 314]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.maak_met", "lines": [573, 577, 580]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::maak_foutenjager", "lines": [109]},
+    {"caller": "leeravontuur/kern/wiskunde/echt.py::MetenEcht._aflezen", "lines": [124]},
+    {"caller": "leeravontuur/kern/wiskunde/echt.py::MetenEcht._bruto_netto", "lines": [154]},
+    {"caller": "leeravontuur/kern/wiskunde/echt.py::MetenEcht.diagnose", "lines": [168]},
+    {"caller": "leeravontuur/kern/wiskunde/echt.py::MetenEcht.oplossing", "lines": [201]},
+    {"caller": "leeravontuur/kern/wiskunde/echt.py::MetenEcht.uitleg", "lines": [182, 183]},
+    {"caller": "leeravontuur/kern/wiskunde/echt.py::_hoeveelheid", "lines": [91]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.sleutel", "lines": [132]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.tekst", "lines": [136]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::als_vraag", "lines": [462]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::als_vraag", "lines": [464]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::regel_uitleg_gewoon", "lines": [210, 214]},
     {"caller": "leeravontuur/kern/wiskunde/eenheden.py::tabel_uitleg", "lines": [223, 228]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Afronden.maak_met", "lines": [126]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.uitleg", "lines": [231]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Afronden.maak_met", "lines": [325]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.uitleg", "lines": [437]},
     {
      "caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.maak_met",
-     "lines": [302, 310, 324, 333]
+     "lines": [918, 926, 940, 949]
     },
     {
      "caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.uitleg",
-     "lines": [340, 341, 343, 346, 347, 348, 353, 354, 357]
+     "lines": [960, 961, 963, 966, 967, 968, 973, 974, 977]
     },
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [62, 68, 74]},
-    {"caller": "leeravontuur/kern/wiskunde/grootheden.py::Geld.oplossing", "lines": [299, 301, 303, 305, 306]},
-    {"caller": "leeravontuur/kern/wiskunde/grootheden.py::Snelheid.maak_met", "lines": [349, 363, 366]},
-    {"caller": "leeravontuur/kern/wiskunde/grootheden.py::Snelheid.oplossing", "lines": [388, 390]},
-    {"caller": "leeravontuur/kern/wiskunde/grootheden.py::Snelheid.uitleg", "lines": [374, 375, 376, 377]},
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::DubbelHelft.maak_met", "lines": [390, 391]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_lezen", "lines": [244, 246]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [136, 142, 150]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg_lezen", "lines": [265]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_TelSoorten.maak_tellen", "lines": [630, 671, 682]},
+    {
+     "caller": "leeravontuur/kern/wiskunde/getallen.py::_TelSoorten.uitleg_tellen",
+     "lines": [699, 703, 707, 708]
+    },
+    {
+     "caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten._uitleg_door_elkaar",
+     "lines": [809, 813]
+    },
+    {
+     "caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.maak_vergelijk",
+     "lines": [760, 767]
+    },
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::in_vorm", "lines": [588]},
+    {"caller": "leeravontuur/kern/wiskunde/grootheden.py::Geld.oplossing", "lines": [453, 455, 457, 459, 460]},
+    {"caller": "leeravontuur/kern/wiskunde/grootheden.py::Snelheid.maak_met", "lines": [531, 545, 548]},
+    {"caller": "leeravontuur/kern/wiskunde/grootheden.py::Snelheid.oplossing", "lines": [570, 572]},
+    {"caller": "leeravontuur/kern/wiskunde/grootheden.py::Snelheid.uitleg", "lines": [556, 557, 558, 559]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::DubbelHelft.maak_met", "lines": [483, 484]},
     {
      "caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::DubbelHelft.oplossing",
-     "lines": [368, 369, 370, 376, 378, 379]
+     "lines": [461, 462, 463, 469, 471, 472]
     },
     {
      "caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::DubbelHelft.uitleg",
-     "lines": [401, 402, 408, 409, 410]
+     "lines": [494, 495, 501, 502, 503]
     },
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::MaalDeel10.maak_met", "lines": [297, 298]},
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::MaalDeel10.uitleg", "lines": [326, 327, 329]},
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin.diagnose", "lines": [242]},
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin.maak_met", "lines": [190]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::MaalDeel10.maak_met", "lines": [390, 391]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::MaalDeel10.uitleg", "lines": [419, 420, 422]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin.diagnose", "lines": [335]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin.maak_met", "lines": [260]},
     {
      "caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin.oplossing",
-     "lines": [151, 152, 153, 154, 158]
+     "lines": [213, 214, 215, 216, 220]
     },
     {
      "caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin.uitleg",
-     "lines": [210, 211, 213, 214, 220, 221, 222]
+     "lines": [299, 300, 302, 303, 309, 310, 311]
     },
     {
      "caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.diagnose",
-     "lines": [558, 559, 561, 565, 567, 568, 574]
+     "lines": [670, 671, 673, 677, 679, 680, 686]
     },
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.klad_klaar", "lines": [548, 549]},
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.maak_met", "lines": [470]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.klad_klaar", "lines": [658, 659]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.maak_met", "lines": [574]},
     {
      "caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.oplossing",
-     "lines": [490, 491, 492, 493, 494, 495, 498, 499, 500, 502, 505, 506, 507, 508, 509]
+     "lines": [596, 597, 598, 599, 600, 601, 604, 605, 606, 608, 611, 612, 613, 614, 615]
     },
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.tip", "lines": [515, 517, 519, 520, 521]},
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_f", "lines": [18]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.tip", "lines": [623, 625, 627, 628, 629]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::_f", "lines": [19]},
+    {"caller": "leeravontuur/kern/wiskunde/inzicht.py::diagnose_maal_handig", "lines": [408]},
+    {"caller": "leeravontuur/kern/wiskunde/inzicht.py::maak_maal_handig", "lines": [386]},
+    {"caller": "leeravontuur/kern/wiskunde/inzicht.py::oplossing_maal_handig", "lines": [392, 393]},
+    {"caller": "leeravontuur/kern/wiskunde/inzicht.py::oplossing_plusmin", "lines": [315, 319]},
+    {"caller": "leeravontuur/kern/wiskunde/inzicht.py::oplossing_splits", "lines": [441]},
+    {"caller": "leeravontuur/kern/wiskunde/inzicht.py::oplossing_volgorde", "lines": [221]},
+    {"caller": "leeravontuur/kern/wiskunde/inzicht.py::uitleg_maal_handig", "lines": [399, 400]},
+    {"caller": "leeravontuur/kern/wiskunde/inzicht.py::uitleg_plusmin", "lines": [328]},
+    {"caller": "leeravontuur/kern/wiskunde/inzicht.py::uitleg_splits", "lines": [451]},
+    {"caller": "leeravontuur/kern/wiskunde/inzicht.py::uitleg_volgorde", "lines": [228]},
     {
      "caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.maak_met",
-     "lines": [173, 177, 181, 187, 192, 193, 197]
+     "lines": [194, 198, 202, 208, 213, 214, 219, 223, 227, 231]
     },
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.oplossing", "lines": [218, 219, 233]},
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.uitleg", "lines": [240, 241, 258]},
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Hoeken.uitleg", "lines": [358, 359]},
+    {
+     "caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.oplossing",
+     "lines": [270, 271, 274, 275, 276, 294]
+    },
+    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.uitleg", "lines": [305, 306, 330]},
+    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Hoeken.uitleg", "lines": [503, 513, 514]},
     {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Rooster.uitleg", "lines": [99]},
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.maak_met", "lines": [486, 489]},
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.oplossing", "lines": [498]},
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.tip", "lines": [525]},
+    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.maak_met", "lines": [702, 705]},
+    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.oplossing", "lines": [714]},
+    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.tip", "lines": [741]},
     {
      "caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.uitleg",
-     "lines": [514, 516, 517, 519, 520, 521, 522]
+     "lines": [730, 732, 733, 735, 736, 737, 738]
     },
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::schaal_tekst", "lines": [462]},
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.maak_met", "lines": [323]},
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.oplossing", "lines": [349, 352, 353, 354]},
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.uitleg", "lines": [332, 336]},
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Omzetten.maak_met", "lines": [174, 180, 181]},
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Omzetten.uitleg", "lines": [186, 189, 193, 195, 196]},
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::ProcentVan.maak_met", "lines": [235, 236]},
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::ProcentVan.oplossing", "lines": [256]},
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::ProcentVan.uitleg", "lines": [246]},
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Veld.diagnose", "lines": [150]},
+    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::schaal_tekst", "lines": [678]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.maak_met", "lines": [390]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.oplossing", "lines": [416, 419, 420, 421]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.uitleg", "lines": [399, 403]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Omzetten._paraat", "lines": [205, 206, 207, 209]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Omzetten.diagnose", "lines": [244]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Omzetten.maak_met", "lines": [185, 191, 192]},
+    {
+     "caller": "leeravontuur/kern/wiskunde/procenten.py::Omzetten.uitleg",
+     "lines": [215, 218, 220, 222, 226, 228, 229]
+    },
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::ProcentVan.diagnose", "lines": [335]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::ProcentVan.maak_met", "lines": [280, 281, 284, 285]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::ProcentVan.oplossing", "lines": [312, 313, 316]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::ProcentVan.uitleg", "lines": [295, 297, 301]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Veld.diagnose", "lines": [151]},
     {
      "caller": "leeravontuur/kern/wiskunde/procenten.py::deel_regels",
      "lines": [47, 49, 51, 53, 55, 57, 59, 60]
@@ -283,37 +334,59 @@
      "lines": [66, 68, 70, 72, 74, 76, 78, 80, 81]
     },
     {"caller": "leeravontuur/kern/wiskunde/procenten.py::geld", "lines": [21]},
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::_spin", "lines": [145]},
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::diagnose", "lines": [260]},
+    {"caller": "leeravontuur/kern/wiskunde/verhoudingen.py::Verhoudingen._diagnose_tabel", "lines": [250]},
+    {
+     "caller": "leeravontuur/kern/wiskunde/verhoudingen.py::Verhoudingen._regel_van_drie",
+     "lines": [146, 149]
+    },
+    {
+     "caller": "leeravontuur/kern/wiskunde/verhoudingen.py::Verhoudingen._tabel",
+     "lines": [121, 122, 124, 129]
+    },
+    {"caller": "leeravontuur/kern/wiskunde/verhoudingen.py::Verhoudingen.diagnose", "lines": [211]},
+    {"caller": "leeravontuur/kern/wiskunde/verhoudingen.py::Verhoudingen.oplossing", "lines": [284, 285]},
+    {"caller": "leeravontuur/kern/wiskunde/verhoudingen.py::Verhoudingen.uitleg", "lines": [257, 258, 261]},
+    {"caller": "leeravontuur/kern/wiskunde/verhoudingen.py::_getal", "lines": [86]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.reken_tekst", "lines": [175, 180]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.reken_tekst.getal", "lines": [164]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Snelheid.bouw", "lines": [627]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::_getal", "lines": [1167]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::antwoordzin", "lines": [1030]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [994]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Snelheid.bouw", "lines": [653]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::_getal", "lines": [1341]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::antwoordzin", "lines": [1204]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::stel_samen", "lines": [1166]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::tekst_getal", "lines": [96]},
-    {"caller": "leeravontuur/terminal/modellen.py::lijn_marges", "lines": [126]},
-    {"caller": "leeravontuur/terminal/modellen.py::lijn_nodig", "lines": [135]},
-    {"caller": "leeravontuur/terminal/modellen.py::teken_getallenlijn", "lines": [52]},
-    {"caller": "leeravontuur/terminal/modellen.py::teken_strook", "lines": [205, 213, 216]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [125, 129]},
+    {"caller": "leeravontuur/terminal/modellen.py::lijn_marges", "lines": [137]},
+    {"caller": "leeravontuur/terminal/modellen.py::lijn_nodig", "lines": [146]},
+    {"caller": "leeravontuur/terminal/modellen.py::teken_getallenlijn", "lines": [54]},
+    {"caller": "leeravontuur/terminal/modellen.py::teken_meetschaal", "lines": [339]},
+    {"caller": "leeravontuur/terminal/modellen.py::teken_strook", "lines": [385, 393, 396]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [132, 136]},
     {"caller": "leeravontuur/terminal/tabel.py::EenheidInvoer.teken", "lines": [100, 123]},
     {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.teken", "lines": [193, 247, 258]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag._stel_gewoon.toets", "lines": [140]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [277]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag._stel_gewoon.toets", "lines": [145]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [304]},
     {"caller": "tests/test_eenheden.py::TestMeerEenheden.test_omzettingen", "lines": [114]},
     {"caller": "tests/test_eenheden.py::TestRekenen.test_omzettingen", "lines": [20]},
     {"caller": "tests/test_gemengd.py::antwoord", "lines": [40]},
     {
-     "caller": "tests/test_werkwijze.py::TestWerkwijze.test_splitsen_vraagt_eerst_een_splitsing",
-     "lines": [78]
+     "caller": "tests/test_w5_meten.py::TestMatenGemengd.test_af_en_toe_een_vraag_in_het_echt",
+     "lines": [158]
     },
-    {"caller": "tests/test_werkwijze.py::TestWerkwijze.test_tips_verklappen_het_antwoord_niet", "lines": [62]}
+    {"caller": "tests/test_w6_structuren.py::TestNieuweStructuren.test_procent_als_factor_mag", "lines": [62]},
+    {"caller": "tests/test_w7_aanvullingen.py::TestDichtheid.test_de_stoffen", "lines": [199]},
+    {
+     "caller": "tests/test_werkwijze.py::TestWerkwijze.test_splitsen_vraagt_eerst_een_splitsing",
+     "lines": [91]
+    },
+    {"caller": "tests/test_werkwijze.py::TestWerkwijze.test_tips_verklappen_het_antwoord_niet", "lines": [71]}
    ]
   },
   {
    "name": "lees_getal",
    "qualname": "lees_getal",
    "kind": "function",
-   "lines": [21, 38],
+   "lines": [22, 39],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -327,32 +400,34 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/klad.py::_getal", "lines": [159]},
-    {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.lees", "lines": [209]},
-    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.lees", "lines": [577]},
-    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.papier_nakijken", "lines": [536]},
-    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.lees_vraag", "lines": [514]},
-    {"caller": "leeravontuur/kern/wiskunde/grootheden.py::_Grootheid.lees", "lines": [87]},
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.lees", "lines": [237]},
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Hoeken.lees_vraag", "lines": [346]},
-    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.lees", "lines": [508]},
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::_Procenten.lees", "lines": [98]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::lees_antwoord", "lines": [1018, 1020]},
+    {"caller": "leeravontuur/kern/modellen.py::lees_invul", "lines": [768]},
+    {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.lees", "lines": [266]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.lees", "lines": [863]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Delen.papier_nakijken", "lines": [822]},
+    {"caller": "leeravontuur/kern/wiskunde/eenheden.py::Maten.lees_vraag", "lines": [516]},
+    {"caller": "leeravontuur/kern/wiskunde/grootheden.py::_Grootheid.lees", "lines": [88]},
+    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Formules.lees", "lines": [298]},
+    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Hoeken.lees_vraag", "lines": [489]},
+    {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::Schaal.lees", "lines": [724]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::_Procenten.lees", "lines": [99]},
+    {"caller": "leeravontuur/kern/wiskunde/verhoudingen.py::Verhoudingen._diagnose_tabel", "lines": [238]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::lees_antwoord", "lines": [1192, 1194]},
     {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer._toets", "lines": [229]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [130]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.fout_regels", "lines": [137]},
     {"caller": "leeravontuur/terminal/tabel.py::EenheidInvoer.teken", "lines": [124]},
     {"caller": "leeravontuur/terminal/tabel.py::EenheidInvoer.toets", "lines": [137]},
     {"caller": "leeravontuur/terminal/tabel.py::TabelInvoer.toets", "lines": [285]},
-    {"caller": "tests/test_cijferen.py::TestGeneratoren.controleer_rooster", "lines": [50]},
-    {"caller": "tests/test_cijferen.py::TestGeneratoren.controleer_staart", "lines": [76]},
+    {"caller": "tests/test_cijferen.py::TestGeneratoren.controleer_rooster", "lines": [53]},
+    {"caller": "tests/test_cijferen.py::TestGeneratoren.controleer_staart", "lines": [79]},
     {"caller": "tests/test_eenheden.py::TestRekenen.test_lees_getal", "lines": [23, 24, 25, 26, 27, 29]},
-    {"caller": "tests/test_hoofdrekenen.py::TestDiagnose.test_negatief_lezen", "lines": [100, 101, 102]}
+    {"caller": "tests/test_hoofdrekenen.py::TestDiagnose.test_negatief_lezen", "lines": [112, 113, 114]}
    ]
   },
   {
    "name": "fmt_groot",
    "qualname": "fmt_groot",
    "kind": "function",
-   "lines": [41, 52],
+   "lines": [42, 53],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -361,21 +436,54 @@
    "docstring": "Zoals fmt, maar met spaties tussen de duizendtallen: 47352 -> '47 352'.",
    "explanation": "Like fmt but with spaces between thousands: 47352 becomes '47 352'.",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [43]}
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [44]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Afronden.maak_met", "lines": [126]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Afronden.uitleg", "lines": [135]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.maak_met", "lines": [202]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.uitleg", "lines": [231]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [63, 65]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg", "lines": [81, 85, 87]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Aftrekken._foutenjager", "lines": [476, 480]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Optellen._foutenjager", "lines": [331]},
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::foutenjager_deel", "lines": [251, 259, 260]},
+    {
+     "caller": "leeravontuur/kern/wiskunde/cijferen.py::foutenjager_maal",
+     "lines": [195, 196, 199, 200, 204, 205, 207]
+    },
+    {"caller": "leeravontuur/kern/wiskunde/cijferen.py::maak_foutenjager", "lines": [108]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Afronden.maak_met", "lines": [325]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Afronden.uitleg", "lines": [334]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.maak_met", "lines": [401, 408]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.uitleg", "lines": [437]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose_lezen", "lines": [287]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_lezen", "lines": [207, 217, 246]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [126, 137, 139]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg", "lines": [161, 165, 167]},
+    {
+     "caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg_lezen",
+     "lines": [257, 260, 261, 264, 265]
+    },
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_TelSoorten.maak_tellen", "lines": [628, 653, 670]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_TelSoorten.uitleg_tellen", "lines": [690, 700, 703]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.diagnose_vergelijk", "lines": [869]},
+    {
+     "caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.maak_vergelijk",
+     "lines": [760, 768, 771, 774, 780]
+    },
+    {
+     "caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.uitleg_vergelijk",
+     "lines": [837, 840, 841]
+    },
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_uitleg_rest", "lines": [498]},
+    {"caller": "leeravontuur/kern/wiskunde/inzicht.py::maak_namen", "lines": [162]},
+    {"caller": "leeravontuur/kern/wiskunde/inzicht.py::uitleg_namen", "lines": [169, 170, 171]},
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::g", "lines": [45]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.reken_tekst.getal", "lines": [164]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schaal.bouw", "lines": [691, 694]},
-    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::_getal", "lines": [1167]},
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schaal.bouw", "lines": [717, 720]},
+    {
+     "caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Schatten._bewerking",
+     "lines": [1622, 1623, 1624, 1627]
+    },
+    {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::_getal", "lines": [1341]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::tekst_getal", "lines": [96]}
    ]
   },
@@ -383,7 +491,7 @@
    "name": "lees_breuk",
    "qualname": "lees_breuk",
    "kind": "function",
-   "lines": [80, 93],
+   "lines": [81, 94],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -392,18 +500,23 @@
    "docstring": "'3/4', '7', '1 3/4' (gemengd), '-2/5' → GetypteBreuk, anders None.",
    "explanation": "Parses '3/4', '7', '1 3/4' (mixed) or '-2/5' (':' also accepted as slash) into a GetypteBreuk, or None (also when the denominator is 0).",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::GetypteBreuk", "lines": [89, 93]}
+    {"target": "leeravontuur/kern/getal.py::GetypteBreuk", "lines": [90, 94]}
    ],
    "unresolved_calls": [],
    "external_calls": [".group", "int", "re.fullmatch"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [220]},
-    {"caller": "tests/test_breuken.py::TestDiagnose.test_niet_vereenvoudigd", "lines": [113, 116]},
-    {"caller": "tests/test_breuken.py::TestDiagnose.test_tellers_en_noemers", "lines": [106, 107]},
-    {"caller": "tests/test_breuken.py::TestDiagnose.test_vergelijken_en_van", "lines": [132]},
-    {"caller": "tests/test_breuken.py::TestDiagnose.test_waarde_telt_bij_herkennen", "lines": [120, 121, 123]},
+    {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [280]},
+    {"caller": "tests/test_breuken.py::TestDiagnose.test_niet_vereenvoudigd", "lines": [122, 125]},
+    {"caller": "tests/test_breuken.py::TestDiagnose.test_tellers_en_noemers", "lines": [115, 116]},
+    {"caller": "tests/test_breuken.py::TestDiagnose.test_vergelijken_en_van", "lines": [141]},
+    {"caller": "tests/test_breuken.py::TestDiagnose.test_waarde_telt_bij_herkennen", "lines": [129, 130, 132]},
     {"caller": "tests/test_breuken.py::TestLezen.test_lees_breuk", "lines": [29, 30, 31, 32, 33, 35]},
+    {"caller": "tests/test_breuken.py::TestW4.test_aftrekken_plus_min_en_omgedraaid", "lines": [280, 281]},
+    {"caller": "tests/test_breuken.py::TestW4.test_deling", "lines": [275]},
+    {"caller": "tests/test_breuken.py::TestW4.test_getal_gedeeld_door_breuk", "lines": [289]},
+    {"caller": "tests/test_breuken.py::TestW4.test_getallenas", "lines": [257, 258]},
+    {"caller": "tests/test_breuken.py::TestW4.test_onecht", "lines": [264, 265, 266, 269, 270]},
     {"caller": "tests/test_procenten.py::TestDiagnose.test_veld_en_omzetten", "lines": [106, 107]}
    ]
   },
@@ -411,7 +524,7 @@
    "name": "fmt_breuk",
    "qualname": "fmt_breuk",
    "kind": "function",
-   "lines": [96, 106],
+   "lines": [97, 107],
    "params": [
     {"name": "f", "kind": "positional", "default": null, "annotation": null},
     {"name": "gemengd", "kind": "positional", "default": "False", "annotation": null}
@@ -425,8 +538,10 @@
    "external_calls": ["abs", "divmod", "fractions.Fraction", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/onderwerp.py::Vraag.verwacht", "lines": [55]},
+    {"caller": "leeravontuur/kern/onderwerp.py::Vraag.verwacht", "lines": [82]},
     {"caller": "leeravontuur/kern/wiskunde/breuken.py::_b", "lines": [27]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::in_vorm", "lines": [588]},
+    {"caller": "leeravontuur/kern/wiskunde/relaties.py::uitleg", "lines": [212]},
     {"caller": "tests/test_breuken.py::TestLezen.test_lees_breuk", "lines": [36, 37]}
    ]
   }

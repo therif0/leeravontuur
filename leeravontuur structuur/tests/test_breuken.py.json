@@ -3,8 +3,8 @@
  "path": "tests/test_breuken.py",
  "kind": "test",
  "layer": "tests",
- "lines": 230,
- "source_sha256": "ff96f46e008c978bc79498d88e681f35202492e684e7d1828ff9dbbf8d8f8a0d",
+ "lines": 289,
+ "source_sha256": "4d94834845c593890123e467b00d6591469307b8c681ec76d92ecbd48f843cd0",
  "purpose": "Tests the Breuken (fractions) topics: reading typed fractions, generators, thinking errors, the bar model and the screens.",
  "details": "Covers kern/getal.lees_breuk / GetypteBreuk, kern/wiskunde/breuken (B.ALLE, B.HERKENNEN, B.OPTELLEN, B.GELIJKWAARDIG, B.VERGELIJKEN, B.BREUK_VAN), the Breukbalk model and the bar screens (shading with keys and clicks, choosing the denominator, simplifying with v).",
  "module_docstring": "",
@@ -124,7 +124,7 @@
    "value_preview": "(curses.KEY_RIGHT, curses.KEY_UP)",
    "explanation": ""
   },
-  {"name": "STOP", "line": 167, "value_type": "BinOp", "value_preview": "[ESC] * 7", "explanation": ""}
+  {"name": "STOP", "line": 176, "value_type": "BinOp", "value_preview": "[ESC] * 7", "explanation": ""}
  ],
  "registries": [],
  "classes": [
@@ -168,7 +168,7 @@
   {
    "name": "TestGeneratoren",
    "qualname": "TestGeneratoren",
-   "lines": [40, 99],
+   "lines": [40, 108],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -199,31 +199,21 @@
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
-      {"expr": "o.lees_vraag", "lines": [55], "candidates": [], "candidates_count": 11},
+      {"expr": "o.lees_vraag", "lines": [55], "candidates": [], "candidates_count": 25},
       {
        "expr": "o.maak",
        "lines": [48],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
-      {
-       "expr": "o.nakijken",
-       "lines": [55],
-       "candidates": [
-        "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
-        "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
-        "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.nakijken",
-        "leeravontuur/kern/wiskunde/eenheden.py::Maten.nakijken",
-        "leeravontuur/kern/wiskunde/klok.py::Klok.nakijken"
-       ],
-       "candidates_count": 5
-      },
-      {"expr": "o.onderwerp_van_sleutel", "lines": [50], "candidates": [], "candidates_count": 25},
-      {"expr": "o.tip", "lines": [52], "candidates": [], "candidates_count": 36},
-      {"expr": "o.uitleg", "lines": [51], "candidates": [], "candidates_count": 39}
+      {"expr": "o.nakijken", "lines": [55], "candidates": [], "candidates_count": 22},
+      {"expr": "o.onderwerp_van_sleutel", "lines": [50], "candidates": [], "candidates_count": 44},
+      {"expr": "o.tip", "lines": [52], "candidates": [], "candidates_count": 56},
+      {"expr": "o.uitleg", "lines": [51], "candidates": [], "candidates_count": 63}
      ],
      "external_calls": [".assertIsNotNone", ".assertTrue", "random.Random", "range"],
      "dynamic": [],
@@ -254,7 +244,7 @@
      "name": "controleer",
      "qualname": "TestGeneratoren.controleer",
      "kind": "method",
-     "lines": [68, 92],
+     "lines": [68, 101],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -266,9 +256,14 @@
      "explanation": "Per topic and kind, checks that the question data matches the answer.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "F", "lines": [72, 76, 80, 83, 87, 89, 92], "candidates": [], "candidates_count": 0}
+      {
+       "expr": "F",
+       "lines": [74, 76, 78, 82, 86, 89, 93, 95, 96, 98, 101],
+       "candidates": [],
+       "candidates_count": 0
+      }
      ],
-     "external_calls": [".assertEqual"],
+     "external_calls": [".assertEqual", "len"],
      "dynamic": [],
      "called_by": [
       {"caller": "tests/test_breuken.py::TestGeneratoren.test_alle_leerjaren", "lines": [53]}
@@ -278,7 +273,7 @@
      "name": "test_niveaus",
      "qualname": "TestGeneratoren.test_niveaus",
      "kind": "method",
-     "lines": [94, 99],
+     "lines": [103, 108],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -290,22 +285,23 @@
      "unresolved_calls": [
       {
        "expr": "B.BREUK_VAN.maak",
-       "lines": [98],
+       "lines": [107],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "B.HERKENNEN.aangeboden",
-       "lines": [96],
+       "lines": [105],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       },
       {
        "expr": "B.OPTELLEN.aangeboden",
-       "lines": [95],
+       "lines": [104],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
        "candidates_count": 1
       }
@@ -319,7 +315,7 @@
   {
    "name": "TestDiagnose",
    "qualname": "TestDiagnose",
-   "lines": [102, 134],
+   "lines": [111, 143],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -331,7 +327,7 @@
      "name": "test_tellers_en_noemers",
      "qualname": "TestDiagnose.test_tellers_en_noemers",
      "kind": "method",
-     "lines": [103, 108],
+     "lines": [112, 117],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -340,13 +336,13 @@
      "docstring": "",
      "explanation": "Adding numerators and denominators is recognised.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [106, 107]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [104]}
+      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [115, 116]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [113]}
      ],
      "unresolved_calls": [
-      {"expr": "B.OPTELLEN.diagnose", "lines": [106, 107], "candidates": [], "candidates_count": 37},
-      {"expr": "B.OPTELLEN.uitleg", "lines": [108], "candidates": [], "candidates_count": 39},
-      {"expr": "F", "lines": [104], "candidates": [], "candidates_count": 0}
+      {"expr": "B.OPTELLEN.diagnose", "lines": [115, 116], "candidates": [], "candidates_count": 62},
+      {"expr": "B.OPTELLEN.uitleg", "lines": [117], "candidates": [], "candidates_count": 63},
+      {"expr": "F", "lines": [113], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -356,7 +352,7 @@
      "name": "test_niet_vereenvoudigd",
      "qualname": "TestDiagnose.test_niet_vereenvoudigd",
      "kind": "method",
-     "lines": [110, 116],
+     "lines": [119, 125],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -365,31 +361,21 @@
      "docstring": "",
      "explanation": "An unsimplified but equal fraction is diagnosed as not simplified.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [113, 116]}
+      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [122, 125]}
      ],
      "unresolved_calls": [
-      {"expr": "B.GELIJKWAARDIG.diagnose", "lines": [115], "candidates": [], "candidates_count": 37},
+      {"expr": "B.GELIJKWAARDIG.diagnose", "lines": [124], "candidates": [], "candidates_count": 62},
       {
        "expr": "B.GELIJKWAARDIG.maak",
-       "lines": [111],
+       "lines": [120],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
         "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
-      {
-       "expr": "B.GELIJKWAARDIG.nakijken",
-       "lines": [114, 116],
-       "candidates": [
-        "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
-        "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
-        "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.nakijken",
-        "leeravontuur/kern/wiskunde/eenheden.py::Maten.nakijken",
-        "leeravontuur/kern/wiskunde/klok.py::Klok.nakijken"
-       ],
-       "candidates_count": 5
-      }
+      {"expr": "B.GELIJKWAARDIG.nakijken", "lines": [123, 125], "candidates": [], "candidates_count": 22}
      ],
      "external_calls": [".assertEqual", ".assertFalse", ".assertTrue"],
      "dynamic": [],
@@ -399,7 +385,7 @@
      "name": "test_waarde_telt_bij_herkennen",
      "qualname": "TestDiagnose.test_waarde_telt_bij_herkennen",
      "kind": "method",
-     "lines": [118, 123],
+     "lines": [127, 132],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -408,24 +394,13 @@
      "docstring": "",
      "explanation": "When recognising, an equal-value fraction is accepted; swapped numerator/denominator is diagnosed.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [120, 121, 123]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [119, 122]}
+      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [129, 130, 132]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [128, 131]}
      ],
      "unresolved_calls": [
-      {"expr": "B.HERKENNEN.diagnose", "lines": [121, 123], "candidates": [], "candidates_count": 37},
-      {
-       "expr": "B.HERKENNEN.nakijken",
-       "lines": [120],
-       "candidates": [
-        "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken",
-        "leeravontuur/kern/taal/werkwoorden.py::Werkwoordspelling.nakijken",
-        "leeravontuur/kern/wiskunde/breuken.py::Gelijkwaardig.nakijken",
-        "leeravontuur/kern/wiskunde/eenheden.py::Maten.nakijken",
-        "leeravontuur/kern/wiskunde/klok.py::Klok.nakijken"
-       ],
-       "candidates_count": 5
-      },
-      {"expr": "F", "lines": [119, 122], "candidates": [], "candidates_count": 0}
+      {"expr": "B.HERKENNEN.diagnose", "lines": [130, 132], "candidates": [], "candidates_count": 62},
+      {"expr": "B.HERKENNEN.nakijken", "lines": [129], "candidates": [], "candidates_count": 22},
+      {"expr": "F", "lines": [128, 131], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".assertEqual", ".assertTrue"],
      "dynamic": [],
@@ -435,7 +410,7 @@
      "name": "test_vergelijken_en_van",
      "qualname": "TestDiagnose.test_vergelijken_en_van",
      "kind": "method",
-     "lines": [125, 134],
+     "lines": [134, 143],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -444,15 +419,15 @@
      "docstring": "",
      "explanation": "Comparing errors (bigger denominator thought bigger) and 'fraction of' errors.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [132]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [126, 128, 130, 133]}
+      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [141]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [135, 137, 139, 142]}
      ],
      "unresolved_calls": [
-      {"expr": "B.BREUK_VAN.diagnose", "lines": [129, 132], "candidates": [], "candidates_count": 37},
-      {"expr": "B.KOMMAGETAL.diagnose", "lines": [134], "candidates": [], "candidates_count": 37},
-      {"expr": "B.VERGELIJKEN.diagnose", "lines": [127], "candidates": [], "candidates_count": 37},
-      {"expr": "D", "lines": [128, 129, 133, 134], "candidates": [], "candidates_count": 0},
-      {"expr": "F", "lines": [130], "candidates": [], "candidates_count": 0}
+      {"expr": "B.BREUK_VAN.diagnose", "lines": [138, 141], "candidates": [], "candidates_count": 62},
+      {"expr": "B.KOMMAGETAL.diagnose", "lines": [143], "candidates": [], "candidates_count": 62},
+      {"expr": "B.VERGELIJKEN.diagnose", "lines": [136], "candidates": [], "candidates_count": 62},
+      {"expr": "D", "lines": [137, 138, 142, 143], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [139], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".assertEqual"],
      "dynamic": [],
@@ -463,7 +438,7 @@
   {
    "name": "TestModel",
    "qualname": "TestModel",
-   "lines": [137, 147],
+   "lines": [146, 156],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -475,7 +450,7 @@
      "name": "test_vereenvoudig",
      "qualname": "TestModel.test_vereenvoudig",
      "kind": "method",
-     "lines": [138, 141],
+     "lines": [147, 150],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -484,18 +459,18 @@
      "docstring": "",
      "explanation": "Breukbalk.vereenvoudig halves 4/8 to 2/4 and gives None when it cannot be simplified.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Breukbalk.van", "lines": [139, 141]}
+      {"target": "leeravontuur/kern/modellen.py::Breukbalk.van", "lines": [148, 150]}
      ],
      "unresolved_calls": [
       {
        "expr": "Breukbalk.van(3, 5).vereenvoudig",
-       "lines": [141],
+       "lines": [150],
        "candidates": ["leeravontuur/kern/modellen.py::Breukbalk.vereenvoudig"],
        "candidates_count": 1
       },
       {
        "expr": "b.vereenvoudig",
-       "lines": [140],
+       "lines": [149],
        "candidates": ["leeravontuur/kern/modellen.py::Breukbalk.vereenvoudig"],
        "candidates_count": 1
       }
@@ -508,7 +483,7 @@
      "name": "test_balk_past",
      "qualname": "TestModel.test_balk_past",
      "kind": "method",
-     "lines": [143, 147],
+     "lines": [152, 156],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -517,7 +492,7 @@
      "docstring": "",
      "explanation": "Bars of 1 to 20 pieces fit the bar width.",
      "calls": [
-      {"target": "leeravontuur/terminal/modellen.py::stuk_grenzen", "lines": [145]}
+      {"target": "leeravontuur/terminal/modellen.py::stuk_grenzen", "lines": [154]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertTrue", "all", "range"],
@@ -529,7 +504,7 @@
   {
    "name": "TestSchermen",
    "qualname": "TestSchermen",
-   "lines": [170, 226],
+   "lines": [179, 235],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -541,7 +516,7 @@
      "name": "test_arceren_met_toetsen_en_klik",
      "qualname": "TestSchermen.test_arceren_met_toetsen_en_klik",
      "kind": "method",
-     "lines": [171, 178],
+     "lines": [180, 187],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -550,27 +525,29 @@
      "docstring": "",
      "explanation": "Shading pieces with Space/arrows and a click, then checking.",
      "calls": [
-      {"target": "tests/test_breuken.py::arceer_vraag", "lines": [173]},
-      {"target": "tests/test_breuken.py::naar", "lines": [174]}
+      {"target": "tests/test_breuken.py::arceer_vraag", "lines": [182]},
+      {"target": "tests/test_breuken.py::naar", "lines": [183]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [175],
+       "lines": [184],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "self.speel",
-       "lines": [174],
+       "lines": [183],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertTrue", ".ergens", ".opslag", "unittest.mock.patch.object"],
@@ -581,7 +558,7 @@
      "name": "test_noemer_kiezen",
      "qualname": "TestSchermen.test_noemer_kiezen",
      "kind": "method",
-     "lines": [180, 187],
+     "lines": [189, 196],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -590,27 +567,29 @@
      "docstring": "",
      "explanation": "Choosing the denominator with ↑↓ and shading.",
      "calls": [
-      {"target": "tests/test_breuken.py::naar", "lines": [184]},
-      {"target": "tests/test_breuken.py::toon_vraag", "lines": [183]}
+      {"target": "tests/test_breuken.py::naar", "lines": [193]},
+      {"target": "tests/test_breuken.py::toon_vraag", "lines": [192]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [185],
+       "lines": [194],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "self.speel",
-       "lines": [184],
+       "lines": [193],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertTrue", ".opslag", "unittest.mock.patch.object"],
@@ -621,7 +600,7 @@
      "name": "test_vereenvoudigen_met_v",
      "qualname": "TestSchermen.test_vereenvoudigen_met_v",
      "kind": "method",
-     "lines": [189, 197],
+     "lines": [198, 206],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -630,27 +609,29 @@
      "docstring": "",
      "explanation": "Pressing v simplifies 4/8 to 2/4 to 1/2.",
      "calls": [
-      {"target": "tests/test_breuken.py::naar", "lines": [193]},
-      {"target": "tests/test_breuken.py::toon_vraag", "lines": [192]}
+      {"target": "tests/test_breuken.py::naar", "lines": [202]},
+      {"target": "tests/test_breuken.py::toon_vraag", "lines": [201]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.antwoorden",
-       "lines": [195],
+       "lines": [204],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "self.speel",
-       "lines": [193],
+       "lines": [202],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", ".ergens", ".opslag", "unittest.mock.patch.object"],
@@ -661,7 +642,7 @@
      "name": "test_getypte_breuk_niet_vereenvoudigd",
      "qualname": "TestSchermen.test_getypte_breuk_niet_vereenvoudigd",
      "kind": "method",
-     "lines": [199, 211],
+     "lines": [208, 220],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -670,28 +651,30 @@
      "docstring": "",
      "explanation": "A typed unsimplified fraction gets the right hint.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [201]},
-      {"target": "tests/test_breuken.py::naar", "lines": [205]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [210]},
+      {"target": "tests/test_breuken.py::naar", "lines": [214]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [201], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [210], "candidates": [], "candidates_count": 0},
       {
        "expr": "o.antwoorden",
-       "lines": [207],
+       "lines": [216],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "self.speel",
-       "lines": [205],
+       "lines": [214],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [
@@ -710,7 +693,7 @@
      "name": "test_vergelijken",
      "qualname": "TestSchermen.test_vergelijken",
      "kind": "method",
-     "lines": [213, 222],
+     "lines": [222, 231],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -719,29 +702,31 @@
      "docstring": "",
      "explanation": "A comparison question accepts < > = and explains.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [215]},
-      {"target": "leeravontuur/kern/wiskunde/breuken.py::balken_gelijknamig", "lines": [218]},
-      {"target": "tests/test_breuken.py::naar", "lines": [220]}
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [224]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::balken_gelijknamig", "lines": [227]},
+      {"target": "tests/test_breuken.py::naar", "lines": [229]}
      ],
      "unresolved_calls": [
-      {"expr": "F", "lines": [218], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [227], "candidates": [], "candidates_count": 0},
       {
        "expr": "o.antwoorden",
-       "lines": [221],
+       "lines": [230],
        "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "self.speel",
-       "lines": [220],
+       "lines": [229],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertFalse", ".assertTrue", ".ergens", ".opslag", "unittest.mock.patch.object"],
@@ -752,7 +737,7 @@
      "name": "test_spiekbrief",
      "qualname": "TestSchermen.test_spiekbrief",
      "kind": "method",
-     "lines": [224, 226],
+     "lines": [233, 235],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -764,15 +749,230 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [225],
+       "lines": [234],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertTrue", ".ergens", "test_schermen.naar_spiekbrief"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestW4",
+   "qualname": "TestW4",
+   "lines": [242, 289],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "0.49: het geheel zoeken, de getallenlijn, onechte breuken, een breuk als deling, delen door een breuk.",
+   "explanation": "0.49: the whole, the number line, improper fractions, a fraction as division, dividing by a fraction.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_geheel",
+     "qualname": "TestW4.test_geheel",
+     "kind": "method",
+     "lines": [245, 252],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Finding the whole from a part.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "B.HERKENNEN.diagnose", "lines": [249, 250], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "B.HERKENNEN.klad_voor",
+       "lines": [252],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.klad_voor",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.klad_voor",
+        "leeravontuur/kern/wiskunde/hoofdrekenen.py::Tafels.klad_voor",
+        "leeravontuur/kern/wiskunde/klok.py::Klok.klad_voor"
+       ],
+       "candidates_count": 4
+      },
+      {
+       "expr": "B.HERKENNEN.maak",
+       "lines": [246],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "B.HERKENNEN.oplossing", "lines": [251], "candidates": [], "candidates_count": 18},
+      {"expr": "D", "lines": [249, 250], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".assertEqual", ".assertIn", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_getallenas",
+     "qualname": "TestW4.test_getallenas",
+     "kind": "method",
+     "lines": [254, 258],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A fraction on the number line.",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [257, 258]}
+     ],
+     "unresolved_calls": [
+      {"expr": "B.HERKENNEN.diagnose", "lines": [258], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "B.HERKENNEN.maak",
+       "lines": [255],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "B.HERKENNEN.nakijken", "lines": [257], "candidates": [], "candidates_count": 22},
+      {"expr": "F", "lines": [256], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_onecht",
+     "qualname": "TestW4.test_onecht",
+     "kind": "method",
+     "lines": [260, 270],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Improper fraction to mixed number.",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [264, 265, 266, 269, 270]}
+     ],
+     "unresolved_calls": [
+      {"expr": "o.diagnose", "lines": [266], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "o.maak",
+       "lines": [262, 267],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "o.nakijken", "lines": [264, 265, 269, 270], "candidates": [], "candidates_count": 22}
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_deling",
+     "qualname": "TestW4.test_deling",
+     "kind": "method",
+     "lines": [272, 275],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A division as a fraction.",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [275]}
+     ],
+     "unresolved_calls": [
+      {"expr": "B.HERKENNEN.diagnose", "lines": [275], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "B.HERKENNEN.maak",
+       "lines": [273],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "F", "lines": [274], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".assertEqual", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_aftrekken_plus_min_en_omgedraaid",
+     "qualname": "TestW4.test_aftrekken_plus_min_en_omgedraaid",
+     "kind": "method",
+     "lines": [277, 281],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Subtracting unlike fractions, and reversed.",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [280, 281]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [278]}
+     ],
+     "unresolved_calls": [
+      {"expr": "B.OPTELLEN.diagnose", "lines": [280, 281], "candidates": [], "candidates_count": 62},
+      {"expr": "F", "lines": [278], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_getal_gedeeld_door_breuk",
+     "qualname": "TestW4.test_getal_gedeeld_door_breuk",
+     "kind": "method",
+     "lines": [283, 289],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A number divided by a fraction.",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [289]},
+      {"target": "leeravontuur/kern/wiskunde/breuken.py::_kb", "lines": [289]}
+     ],
+     "unresolved_calls": [
+      {"expr": "B.BREUK_VAN.diagnose", "lines": [289], "candidates": [], "candidates_count": 62},
+      {
+       "expr": "B.BREUK_VAN.maak",
+       "lines": [285],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "F", "lines": [286], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".assertEqual", "random.Random", "range"],
      "dynamic": [],
      "called_by": []
     }
@@ -784,54 +984,54 @@
    "name": "arceer_vraag",
    "qualname": "arceer_vraag",
    "kind": "function",
-   "lines": [150, 153],
+   "lines": [159, 162],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "",
    "explanation": "A fixed 'shade 3/5' question.",
    "calls": [
-    {"target": "leeravontuur/kern/modellen.py::Breukbalk", "lines": [152]},
-    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [151]}
+    {"target": "leeravontuur/kern/modellen.py::Breukbalk", "lines": [161]},
+    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [160]}
    ],
    "unresolved_calls": [
-    {"expr": "F", "lines": [151], "candidates": [], "candidates_count": 0}
+    {"expr": "F", "lines": [160], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_breuken.py::TestSchermen.test_arceren_met_toetsen_en_klik", "lines": [173]}
+    {"caller": "tests/test_breuken.py::TestSchermen.test_arceren_met_toetsen_en_klik", "lines": [182]}
    ]
   },
   {
    "name": "toon_vraag",
    "qualname": "toon_vraag",
    "kind": "function",
-   "lines": [156, 159],
+   "lines": [165, 168],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "",
    "explanation": "A fixed 'show 3/4 with 8 pieces' question.",
    "calls": [
-    {"target": "leeravontuur/kern/modellen.py::Breukbalk", "lines": [158]},
-    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [157]}
+    {"target": "leeravontuur/kern/modellen.py::Breukbalk", "lines": [167]},
+    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [166]}
    ],
    "unresolved_calls": [
-    {"expr": "F", "lines": [157], "candidates": [], "candidates_count": 0}
+    {"expr": "F", "lines": [166], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_breuken.py::TestSchermen.test_noemer_kiezen", "lines": [183]},
-    {"caller": "tests/test_breuken.py::TestSchermen.test_vereenvoudigen_met_v", "lines": [192]}
+    {"caller": "tests/test_breuken.py::TestSchermen.test_noemer_kiezen", "lines": [192]},
+    {"caller": "tests/test_breuken.py::TestSchermen.test_vereenvoudigen_met_v", "lines": [201]}
    ]
   },
   {
    "name": "naar",
    "qualname": "naar",
    "kind": "function",
-   "lines": [162, 164],
+   "lines": [171, 173],
    "params": [
     {"name": "onderwerp", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -844,11 +1044,11 @@
    "external_calls": ["test_schermen.naar"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_breuken.py::TestSchermen.test_arceren_met_toetsen_en_klik", "lines": [174]},
-    {"caller": "tests/test_breuken.py::TestSchermen.test_getypte_breuk_niet_vereenvoudigd", "lines": [205]},
-    {"caller": "tests/test_breuken.py::TestSchermen.test_noemer_kiezen", "lines": [184]},
-    {"caller": "tests/test_breuken.py::TestSchermen.test_vereenvoudigen_met_v", "lines": [193]},
-    {"caller": "tests/test_breuken.py::TestSchermen.test_vergelijken", "lines": [220]}
+    {"caller": "tests/test_breuken.py::TestSchermen.test_arceren_met_toetsen_en_klik", "lines": [183]},
+    {"caller": "tests/test_breuken.py::TestSchermen.test_getypte_breuk_niet_vereenvoudigd", "lines": [214]},
+    {"caller": "tests/test_breuken.py::TestSchermen.test_noemer_kiezen", "lines": [193]},
+    {"caller": "tests/test_breuken.py::TestSchermen.test_vereenvoudigen_met_v", "lines": [202]},
+    {"caller": "tests/test_breuken.py::TestSchermen.test_vergelijken", "lines": [229]}
    ]
   }
  ]

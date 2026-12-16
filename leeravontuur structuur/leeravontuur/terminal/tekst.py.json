@@ -3,32 +3,106 @@
  "path": "leeravontuur/terminal/tekst.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 27,
- "source_sha256": "6181f8b1f6b55177a023e683ade8ed4189ca35d09951f8cce47217080b678728",
+ "lines": 56,
+ "source_sha256": "1f58f85b57eb3911d14bd9c5d54f86a31cb5d05b7837e323779fab07f93bd639",
  "purpose": "Wrapping text for a panel in one place, so every screen breaks a message, hint or explanation the same way.",
  "details": "Added in 0.43.1 (consistency audit). Used by oefenscherm, vraag_gewoon, vraag_object, taalvakken, vraagstukvakken and vak.py. The line limits per kind of text are in terminal/indeling.py.",
  "module_docstring": "Tekst afbreken voor een vak: één plaats, zodat elk scherm een melding, hint of uitleg op dezelfde manier breekt.",
  "imports": [
-  {"module": "textwrap", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false}
+  {"module": "re", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "textwrap", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["spelling"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["NOG_EENS"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  }
  ],
  "imported_by": [
+  "leeravontuur/terminal/keuzes.py",
+  "leeravontuur/terminal/leestekst.py",
+  "leeravontuur/terminal/modellen.py",
   "leeravontuur/terminal/oefenscherm.py",
+  "leeravontuur/terminal/scherm.py",
   "leeravontuur/terminal/taalvakken.py",
   "leeravontuur/terminal/vraag_gewoon.py",
   "leeravontuur/terminal/vraag_object.py",
   "leeravontuur/terminal/vraagstukvakken.py",
-  "tests/test_oefenscherm.py"
+  "leeravontuur/terminal/werkwoord.py",
+  "tests/test_f6_frans.py",
+  "tests/test_f9_frans.py",
+  "tests/test_oefenscherm.py",
+  "tests/test_pdca_herstel.py",
+  "tests/test_pdca_taal.py",
+  "tests/test_verhoudingen.py",
+  "tests/test_w5_meten.py"
  ],
- "module_calls": [],
- "constants": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["re.compile"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "_EENHEDEN",
+   "line": 11,
+   "value_type": "Constant",
+   "value_preview": "'km|hm|dam|m|dm|cm|mm|kg|hg|dag|g|dg|cg|mg|hl|dal|l|dl|cl|ml|°C|ha|u|…",
+   "explanation": ""
+  },
+  {
+   "name": "_DUIZENDTAL",
+   "line": 14,
+   "value_type": "Call",
+   "value_preview": "re.compile(f'(?<=\\\\d) (?=\\\\d{{3}}(?!\\\\d))|(?<=€) (?=\\\\d)|(?<=\\\\d) (?=…",
+   "explanation": ""
+  },
+  {"name": "_VAST", "line": 16, "value_type": "Constant", "value_preview": "'\\xa0'", "explanation": ""}
+ ],
  "registries": [],
  "classes": [],
  "functions": [
   {
+   "name": "leesbaar",
+   "qualname": "leesbaar",
+   "kind": "function",
+   "lines": [19, 22],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "In de ASCII-modus œ als oe (sœur → soeur, niet sour: #177). Dat gebeurt vóór het afbreken en meten, zodat niets verschuift; terminal/tekens.py vervangt daarna 1-op-1 wat er nog overblijft.",
+   "explanation": "In ASCII mode œ as oe before wrapping and measuring (#177).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.regels", "lines": [63]},
+    {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.teken_kolom", "lines": [166, 169]},
+    {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.vakken", "lines": [140]},
+    {"caller": "leeravontuur/terminal/leestekst.py::regels_van", "lines": [40, 45]},
+    {"caller": "leeravontuur/terminal/modellen.py::teken_tekstje", "lines": [209, 217]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [484]},
+    {"caller": "leeravontuur/terminal/tekst.py::regels", "lines": [27]},
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.leg", "lines": [212]},
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_vak", "lines": [148]}
+   ]
+  },
+  {
    "name": "regels",
    "qualname": "regels",
    "kind": "function",
-   "lines": [6, 8],
+   "lines": [25, 28],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
     {"name": "breed", "kind": "positional", "default": null, "annotation": null},
@@ -36,40 +110,91 @@
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "De tekst gebroken op breed (minstens één regel, ook als de tekst leeg is).",
+   "docstring": "De tekst gebroken op breed (minstens één regel, ook als de tekst leeg is); een groot getal blijft heel.",
    "explanation": "Wraps text to a width with an optional indent; always at least one line.",
-   "calls": [],
+   "calls": [
+    {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [27]}
+   ],
    "unresolved_calls": [],
-   "external_calls": ["textwrap.wrap"],
+   "external_calls": [".sub", "textwrap.wrap"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje", "lines": [141]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak", "lines": [150]},
-    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_uitleg", "lines": [111]},
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [201]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje", "lines": [148]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak", "lines": [157]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.tip_rijen", "lines": [163]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_tip", "lines": [169]},
+    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_uitleg", "lines": [112]},
     {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [53, 62]},
-    {"caller": "leeravontuur/terminal/tekst.py::hint_regels", "lines": [18]},
-    {"caller": "leeravontuur/terminal/tekst.py::uitleg_regels", "lines": [26]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [482, 483]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [256, 324, 328]},
-    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [138]},
-    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken_tip", "lines": [185]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.groei_tip", "lines": [303]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.klad_melding", "lines": [280]},
+    {"caller": "leeravontuur/terminal/tekst.py::hint_regels", "lines": [47]},
+    {"caller": "leeravontuur/terminal/tekst.py::melding_regels", "lines": [34, 36]},
+    {"caller": "leeravontuur/terminal/tekst.py::uitleg_regels", "lines": [55]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [550, 551]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [275, 360]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken_tip", "lines": [234]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::vraag_regels", "lines": [37]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.groei_tip", "lines": [306]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.klad_melding", "lines": [283]},
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag",
-     "lines": [371, 374, 416]
+     "lines": [374, 377, 419]
     },
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [230]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_na", "lines": [350]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraag_rijen", "lines": [150, 162]},
-    {"caller": "tests/test_oefenscherm.py::TestEenAfbreking.test_een_plaats", "lines": [154]}
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [233]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_na", "lines": [353]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraag_rijen", "lines": [153, 165]},
+    {
+     "caller": "tests/test_f6_frans.py::TestMeldingPast.test_elke_denkfout_past_in_twee_regels",
+     "lines": [242]
+    },
+    {"caller": "tests/test_f9_frans.py::TestAscii.test_oe_voor_het_afbreken", "lines": [74, 76, 77]},
+    {
+     "caller": "tests/test_oefenscherm.py::TestEenAfbreking.test_een_plaats",
+     "lines": [212, 215, 217, 219, 221]
+    },
+    {
+     "caller": "tests/test_pdca_herstel.py::TestTijdEnWoordbeeld.test_tijd_staat_nooit_alleen",
+     "lines": [76, 77]
+    },
+    {"caller": "tests/test_pdca_taal.py::TestMeldingZinsdelenPast.test_elke_denkfout_past", "lines": [31, 33]},
+    {"caller": "tests/test_verhoudingen.py::TestKern.test_bedrag_breekt_niet", "lines": [80]},
+    {"caller": "tests/test_w5_meten.py::TestTekenen.test_maat_blijft_bij_eenheid", "lines": [208, 210]}
+   ]
+  },
+  {
+   "name": "melding_regels",
+   "qualname": "melding_regels",
+   "kind": "function",
+   "lines": [31, 37],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
+    {"name": "breed", "kind": "positional", "default": null, "annotation": null},
+    {"name": "hoogstens", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een melding in hoogstens zoveel regels. Past ze niet, dan valt eerst \" Probeer nog eens.\" weg (het Maatje zegt het ook), zodat de uitleg zelf nooit halverwege stopt (F6: \"Probeer nog\" bleef staan).",
+   "explanation": "A message in at most n lines; ' Probeer nog eens.' drops first.",
+   "calls": [
+    {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [34, 36]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [196]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [356]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [161, 176]},
+    {
+     "caller": "tests/test_f6_frans.py::TestMeldingPast.test_probeer_nog_eens_valt_weg_als_het_niet_past",
+     "lines": [232, 234]
+    }
    ]
   },
   {
    "name": "hint_regels",
    "qualname": "hint_regels",
    "kind": "function",
-   "lines": [11, 18],
+   "lines": [40, 47],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
     {"name": "breed", "kind": "positional", "default": null, "annotation": null}
@@ -79,26 +204,27 @@
    "docstring": "Een hint met \" · \" ertussen: een nieuwe regel tussen de stukken, niet midden in een stuk.",
    "explanation": "Wraps a hint made of ' · '-separated pieces, breaking between pieces rather than inside one.",
    "calls": [
-    {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [18]}
+    {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [47]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [197]},
     {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [54]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [325]},
-    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [139]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [370]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraag_rijen", "lines": [163]},
-    {"caller": "tests/test_oefenscherm.py::TestEenAfbreking.test_een_plaats", "lines": [155]},
-    {"caller": "tests/test_oefenscherm.py::TestVraagstuk.test_elke_hint_past_helemaal", "lines": [653]}
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [357]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [177]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [373]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraag_rijen", "lines": [166]},
+    {"caller": "tests/test_oefenscherm.py::TestEenAfbreking.test_een_plaats", "lines": [213]},
+    {"caller": "tests/test_oefenscherm.py::TestVraagstuk.test_elke_hint_past_helemaal", "lines": [727]}
    ]
   },
   {
    "name": "uitleg_regels",
    "qualname": "uitleg_regels",
    "kind": "function",
-   "lines": [21, 27],
+   "lines": [50, 56],
    "params": [
     {"name": "uitleg", "kind": "positional", "default": null, "annotation": null},
     {"name": "breed", "kind": "positional", "default": null, "annotation": null}
@@ -108,15 +234,18 @@
    "docstring": "De regels van het vak \"Wat ging er mis?\", gebroken op breed: (tekst, rol); een regel zonder rol springt in.",
    "explanation": "The (text, role) lines of the 'Wat ging er mis?' panel; lines without a role are indented.",
    "calls": [
-    {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [26]}
+    {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [55]}
    ],
    "unresolved_calls": [],
    "external_calls": ["isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [164]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_uitleg", "lines": [156]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [332]}
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [204]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [187]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_uitleg", "lines": [177]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [429]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [364]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [158, 196, 197]}
    ]
   }
  ]

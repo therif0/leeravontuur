@@ -1,0 +1,42 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/frans/beklemtoond.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 389,
+ "source_sha256": "8825b302f9b4419301900e1563005aab2d73d812801731e8a3baea1d83bd3408",
+ "purpose": "Cards for the stressed pronouns moi, toi, lui, elle, nous, vous, eux, elles.",
+ "details": "Read by kern/frans/kaartjes.py (the shared card topic) through the topic class in kern/frans/voornaamwoorden.py; checked by tests/test_f5_frans.py.",
+ "keys": ["lijst", "kaartjes"],
+ "shape": {
+  "lijst": "string",
+  "kaartjes": {"$list": 32, "$items": "mixed"}
+ },
+ "read_by": ["leeravontuur/kern/frans/voornaamwoorden.py"],
+ "field_notes": [
+  {
+   "key": "lijst",
+   "explanation": "Name of the list as shown in the handbook and the parent's 'Eigen inhoud' view."
+  },
+  {"key": "kaartjes", "explanation": "The cards; each card is one question."},
+  {
+   "key": "kaartjes[].id",
+   "explanation": "Stable id of the card; it is part of the stored question key, so it is never renamed."
+  },
+  {
+   "key": "kaartjes[].soort",
+   "explanation": "Kind of card; the learning line's `soorten` chooses which kinds may be asked. Here: moi_toi, lui_elle, meervoud."
+  },
+  {
+   "key": "kaartjes[].leerjaar",
+   "explanation": "First school year the card may be asked; the cards of the highest allowed year come twice as often."
+  },
+  {"key": "kaartjes[].juist", "explanation": "The right answer."},
+  {
+   "key": "kaartjes[].fout",
+   "explanation": "Wrong options for the multiple choice, each with the code of the misconception it shows ('' = no specific misconception)."
+  },
+  {"key": "kaartjes[].zin", "explanation": "The French sentence with a gap ___."},
+  {"key": "kaartjes[].zin_nl", "explanation": "The Dutch pronoun meant (a hint)."}
+ ]
+}

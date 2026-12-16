@@ -1,0 +1,498 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_pdca_wiskunde2.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 156,
+ "source_sha256": "e624894ce30f312b6bb15d4b4a32b289728c50903bc115393e1d46fd7b835e2b",
+ "purpose": "Tests PDCA module 2 (0.99.3): the whole tip and explanation fit, no unit twice, formulas on one line, a time line in a narrow scratch pad.",
+ "details": "The open tip and the explanation after checking always fit at 80×24 under a tall model (the clock, a Venn diagram, the treasure map); no '8 km km'; '180°' without a space; 'In een zak zit 1 knikker'; Leerstof formulas don't break; a time line fits the narrow scratch pad of a word problem.",
+ "module_docstring": "PDCA module 2 (Wiskunde 2, 0.99.3): wat het nakijken van tijd, geld en snelheid, meetkunde, data en vraagstukken vond en oploste.",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.catalogus",
+   "names": ["ONDERWERPEN"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/catalogus.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "F1", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "F1", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "re", "names": [], "alias": null, "line": 92, "resolves_to": [], "internal": false},
+  {
+   "module": "test_schermen",
+   "names": ["naar_spiekbrief"],
+   "alias": null,
+   "line": 132,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.terminal.kladblad",
+   "names": ["Kladblad"],
+   "alias": null,
+   "line": 149,
+   "resolves_to": ["leeravontuur/terminal/kladblad.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ENTER"],
+   "alias": null,
+   "line": 150,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "STOP",
+   "line": 14,
+   "value_type": "BinOp",
+   "value_preview": "[ESC] * 7",
+   "explanation": "Keys that stop a series."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestDeHeleTip",
+   "qualname": "TestDeHeleTip",
+   "lines": [27, 57],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "Een open tip (F1) staat altijd helemaal in het vak Tip, ook op 80×24 onder een hoog object of model. Eerst wijken de lege rijen en de hint (die staat ook onderaan), nooit de vraag zelf. Vroeger was de tip daar één rij: \"Eerst de korte wijz…",
+   "explanation": "The whole tip.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tip_op_scherm",
+     "qualname": "TestDeHeleTip.tip_op_scherm",
+     "kind": "method",
+     "lines": [32, 43],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "oid", "kind": "positional", "default": null, "annotation": null},
+      {"name": "menu", "kind": "positional", "default": null, "annotation": null},
+      {"name": "jaar", "kind": "positional", "default": null, "annotation": null},
+      {"name": "zoek", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "einde", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Opens the tip and returns the frame.",
+     "calls": [
+      {"target": "tests/test_pdca_wiskunde2.py::vraag", "lines": [33]}
+     ],
+     "unresolved_calls": [
+      {"expr": "ONDERWERPEN[oid].tip", "lines": [37], "candidates": [], "candidates_count": 56},
+      {
+       "expr": "self.speel",
+       "lines": [36],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIn", ".assertTrue", ".opslag", "any", "test_schermen.naar", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_pdca_wiskunde2.py::TestDeHeleTip.test_de_klok_zetten", "lines": [46]},
+      {"caller": "tests/test_pdca_wiskunde2.py::TestDeHeleTip.test_schatkaart_met_tweede_kans", "lines": [54]},
+      {"caller": "tests/test_pdca_wiskunde2.py::TestDeHeleTip.test_venndiagram", "lines": [50]}
+     ]
+    },
+    {
+     "name": "test_de_klok_zetten",
+     "qualname": "TestDeHeleTip.test_de_klok_zetten",
+     "kind": "method",
+     "lines": [45, 47],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Setting the clock.",
+     "calls": [
+      {"target": "tests/test_pdca_wiskunde2.py::TestDeHeleTip.tip_op_scherm", "lines": [46]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_venndiagram",
+     "qualname": "TestDeHeleTip.test_venndiagram",
+     "kind": "method",
+     "lines": [49, 51],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The Venn diagram.",
+     "calls": [
+      {"target": "tests/test_pdca_wiskunde2.py::TestDeHeleTip.tip_op_scherm", "lines": [50]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_schatkaart_met_tweede_kans",
+     "qualname": "TestDeHeleTip.test_schatkaart_met_tweede_kans",
+     "kind": "method",
+     "lines": [53, 57],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The treasure map with a second chance.",
+     "calls": [
+      {"target": "tests/test_pdca_wiskunde2.py::TestDeHeleTip.tip_op_scherm", "lines": [54]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestDeHeleUitleg",
+   "qualname": "TestDeHeleUitleg",
+   "lines": [60, 84],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "Na het nakijken staat de hele uitleg op het scherm, ook op 80×24 onder een hoog object. Bij \"Zet de klok\" stond er onder de klok een vak \"Wat ging er mis?\" met alleen \"…\"; nu staat de uitleg naast de klok (waar tijdens de vraag de hint sto…",
+   "explanation": "The whole explanation.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_de_klok_zetten_fout",
+     "qualname": "TestDeHeleUitleg.test_de_klok_zetten_fout",
+     "kind": "method",
+     "lines": [65, 73],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Setting the clock wrong.",
+     "calls": [
+      {"target": "tests/test_pdca_wiskunde2.py::vraag", "lines": [66]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [69],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIn", ".assertNotIn", ".opslag", "test_schermen.naar", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_rekenen_met_de_klok_fout",
+     "qualname": "TestDeHeleUitleg.test_rekenen_met_de_klok_fout",
+     "kind": "method",
+     "lines": [75, 84],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Naast een hoge klok met een klad-kolom past de uitleg nergens helemaal: dan staat ze waar het meeste ervan te lezen is (naast de klok), niet in een vak van één rij \"…\".",
+     "explanation": "Next to a tall clock the explanation stands where most of it fits.",
+     "calls": [
+      {"target": "tests/test_pdca_wiskunde2.py::vraag", "lines": [78]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [81],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIn", ".assertNotIn", ".opslag", "test_schermen.naar", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestGeenDubbeleEenheid",
+   "qualname": "TestGeenDubbeleEenheid",
+   "lines": [87, 126],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "De stappen van een vraagstuk zeiden \"dus 800 000 cm = 8 km km.\" en \"0,5 kg kg van € 33,90\": het getal in de tekst draagt zijn eenheid al. Geen tekst van Wiskunde (vraag, uitleg, stappen) zet een eenheid twee keer.",
+   "explanation": "No unit twice.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_nergens_twee_keer",
+     "qualname": "TestGeenDubbeleEenheid.test_nergens_twee_keer",
+     "kind": "method",
+     "lines": [91, 107],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "No unit twice in the steps.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [100],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "o.oplossing_of_niets",
+       "lines": [103],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.oplossing_of_niets"],
+       "candidates_count": 1
+      },
+      {"expr": "o.uitleg", "lines": [104], "candidates": [], "candidates_count": 63}
+     ],
+     "external_calls": [
+      ".assertIsNone",
+      ".search",
+      "leeravontuur.kern.catalogus.ONDERWERPEN.items",
+      "map",
+      "random.Random",
+      "range",
+      "re.compile",
+      "str"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_hoek_zonder_spatie",
+     "qualname": "TestGeenDubbeleEenheid.test_een_hoek_zonder_spatie",
+     "kind": "method",
+     "lines": [109, 117],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "\"Het juiste antwoord is 180 °.\" werd \"180°\" (zoals 37 °C wél een spatie houdt).",
+     "explanation": "180° without a space (37 °C keeps it).",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [113],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertRegex", ".fail", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_knikker_zit_in_de_zak",
+     "qualname": "TestGeenDubbeleEenheid.test_een_knikker_zit_in_de_zak",
+     "kind": "method",
+     "lines": [119, 126],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "\"In een zak zitten 1 groene knikker\" werd \"In een zak zit 1 groene knikker\".",
+     "explanation": "'zit 1 knikker', 'zitten 2 knikkers'.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [124],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertNotRegex", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestLeerstofFormules",
+   "qualname": "TestLeerstofFormules",
+   "lines": [129, 142],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Formulas.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elke_formule_op_een_regel",
+     "qualname": "TestLeerstofFormules.test_elke_formule_op_een_regel",
+     "kind": "method",
+     "lines": [130, 142],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Op 80×24 brak \"balk … kubus opp = 6 × z × z\" af: de laatste z stond alleen op een nieuwe regel.",
+     "explanation": "Every formula on one line.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [134],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertTrue", ".fail", "any", "next", "range", "test_schermen.naar_spiekbrief"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestLangeRegelInEenSmalKlad",
+   "qualname": "TestLangeRegelInEenSmalKlad",
+   "lines": [145, 156],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The narrow scratch pad.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_een_tijdregel_past",
+     "qualname": "TestLangeRegelInEenSmalKlad.test_een_tijdregel_past",
+     "kind": "method",
+     "lines": [146, 156],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Op 80×24 is het klad van een vraagstuk smal: na 27 tekens kwam er niets meer bij, dus \"16.25 u - 1 u 25 min = 15.00 u\" werd \"… = 15.\" en dan \"Dit kan ik niet lezen\".",
+     "explanation": "A time calculation fits the narrow scratch pad.",
+     "calls": [
+      {"target": "leeravontuur/terminal/kladblad.py::Kladblad.__init__", "lines": [151]}
+     ],
+     "unresolved_calls": [
+      {"expr": "kb.toets", "lines": [153, 154], "candidates": [], "candidates_count": 25}
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", "ord"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "vraag",
+   "qualname": "vraag",
+   "kind": "function",
+   "lines": [17, 24],
+   "params": [
+    {"name": "oid", "kind": "positional", "default": null, "annotation": null},
+    {"name": "jaar", "kind": "positional", "default": null, "annotation": null},
+    {"name": "zoek", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een vaste vraag van dit onderwerp: de eerste (met zaad 0, 1, 2 …) met deze invoer of tekst.",
+   "explanation": "A fixed question of a topic (the first with this input or text, seeds 0, 1, 2 …).",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "o.maak",
+     "lines": [21],
+     "candidates": [
+      "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+      "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+     ],
+     "candidates_count": 3
+    }
+   ],
+   "external_calls": ["AssertionError", "random.Random", "range"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_pdca_wiskunde2.py::TestDeHeleTip.tip_op_scherm", "lines": [33]},
+    {"caller": "tests/test_pdca_wiskunde2.py::TestDeHeleUitleg.test_de_klok_zetten_fout", "lines": [66]},
+    {"caller": "tests/test_pdca_wiskunde2.py::TestDeHeleUitleg.test_rekenen_met_de_klok_fout", "lines": [78]}
+   ]
+  }
+ ]
+}

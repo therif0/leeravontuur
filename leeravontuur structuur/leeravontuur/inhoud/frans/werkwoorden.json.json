@@ -1,0 +1,55 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/frans/werkwoorden.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 1359,
+ "source_sha256": "57d2ca1a951333d508880fe0887f58afca953f4d742c63cde167097d3846968c",
+ "purpose": "The French verbs (forms, past participle, auxiliary) and the sentences used for the verb topics.",
+ "details": "Read by kern/frans/werkwoorden.py and kern/frans/tijden.py (F3, F4). `vrij` sentences take any subject; `vast` sentences have a fixed subject (a name, a thing).",
+ "keys": ["_uitleg", "werkwoorden", "onderwerpen", "vrij", "vast"],
+ "shape": {
+  "_uitleg": "string",
+  "werkwoorden": {"$list": 23, "$items": "mixed"},
+  "onderwerpen": {
+   "$list": 21,
+   "$items": {"leerjaar": "number", "o": "string", "persoon": "number", "vnw": "string"}
+  },
+  "vrij": {"$list": 94, "$items": "mixed"},
+  "vast": {"$list": 32, "$items": "mixed"}
+ },
+ "read_by": [
+  "leeravontuur/kern/frans/tijden.py",
+  "leeravontuur/kern/frans/werkwoorden.py",
+  "leeravontuur/kern/taal/alle_tijden.py",
+  "leeravontuur/kern/taal/werkwoorden.py"
+ ],
+ "field_notes": [
+  {"key": "_uitleg", "explanation": "A note for whoever edits the file."},
+  {"key": "werkwoorden", "explanation": "The verbs."},
+  {"key": "werkwoorden[].inf", "explanation": "The infinitive."},
+  {"key": "werkwoorden[].nl", "explanation": "Dutch meaning."},
+  {"key": "werkwoorden[].groep", "explanation": "'er' for regular -er verbs, else the verb itself."},
+  {"key": "werkwoorden[].leerjaar", "explanation": "First school year."},
+  {
+   "key": "werkwoorden[].vormen",
+   "explanation": "The six present-tense forms (je, tu, il/elle, nous, vous, ils/elles)."
+  },
+  {"key": "werkwoorden[].deelwoord", "explanation": "The past participle."},
+  {"key": "werkwoorden[].hulp", "explanation": "avoir or être in the passé composé."},
+  {"key": "werkwoorden[].woordenlijst", "explanation": "Whether the verb is also in the word list."},
+  {"key": "werkwoorden[].noot", "explanation": "A note shown after the answer."},
+  {
+   "key": "onderwerpen",
+   "explanation": "The subjects: the text, the person index 0–5 and the pronoun it stands for."
+  },
+  {
+   "key": "vrij",
+   "explanation": "Sentences with a verb and the rest of the sentence, for any subject; optional allowed tenses and whether negation fits."
+  },
+  {
+   "key": "vast",
+   "explanation": "Sentences with a fixed subject, its person, the verb, the rest and the Dutch meaning."
+  }
+ ]
+}

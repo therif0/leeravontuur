@@ -1,0 +1,549 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/wiskunde/spiegelen.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 265,
+ "source_sha256": "e4b5eec91a1215e995a3615dcddf413e48fa821edcd767b31d2dc00cd466a3cc",
+ "purpose": "Meetkunde › Spiegelen (W6, 0.51): reflect over an axis on the grid field, symmetry, axes of symmetry, translating and rotating.",
+ "details": "Reflect a figure over an axis on the grid field (building block B5), say whether a figure is symmetric, count axes of symmetry, rotate (a quarter turn, a half turn) and since W9 (0.54) translate (shift so many cells right or down; from the 5th sometimes both; the figure stays and the child colours where it lands, the two never touch).",
+ "module_docstring": "Meetkunde › Spiegelen (W6, 0.51): een figuur spiegelen over een as op het rasterveld (bouwsteen B5), zeggen of een figuur symmetrisch is, symmetrieassen tellen en draaien (een kwartslag, een halve draai).",
+ "imports": [
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["Rasterveld", "meerkeuze", "raster_tekst"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["Onderwerp", "Vraag"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/catalogus.py",
+  "leeravontuur/terminal/curriculum/wiskunde.py",
+  "tests/test_w6_meetkunde.py",
+  "tests/test_w9_rasterveld.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [265]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {"name": "RIJEN", "line": 10, "value_type": "Tuple", "value_preview": "(8, 12)", "explanation": ""},
+  {"name": "KOLOMMEN", "line": 10, "value_type": "Tuple", "value_preview": "(8, 12)", "explanation": ""},
+  {
+   "name": "ASSEN",
+   "line": 13,
+   "value_type": "List",
+   "value_preview": "[('een vierkant', '4'), ('een rechthoek (geen vierkant)', '2'), ('een…",
+   "explanation": "Figures with their number of axes."
+  },
+  {
+   "name": "AANTALLEN",
+   "line": 17,
+   "value_type": "List",
+   "value_preview": "['0', '1', '2', '3', '4', '6', 'oneindig veel']",
+   "explanation": "The choices for the number of axes."
+  },
+  {
+   "name": "RICHTINGEN",
+   "line": 19,
+   "value_type": "List",
+   "value_preview": "['naar boven', 'naar rechts', 'naar onder', 'naar links']",
+   "explanation": "The four directions."
+  },
+  {
+   "name": "DRAAIEN",
+   "line": 20,
+   "value_type": "List",
+   "value_preview": "[('een kwartslag naar rechts (met de klok mee)', 1), ('een kwartslag …",
+   "explanation": "Rotations with their quarter-turn count."
+  },
+  {
+   "name": "GRADEN",
+   "line": 22,
+   "value_type": "List",
+   "value_preview": "[('een kwartslag', '90°'), ('een halve draai', '180°'), ('driekwart d…",
+   "explanation": "Turns with their degrees."
+  },
+  {
+   "name": "SPIEKBRIEF",
+   "line": 24,
+   "value_type": "List",
+   "value_preview": "[('SPIEGELEN', 'accent'), (' Elk vakje komt even ver aan de andere ka…",
+   "explanation": "The cheat sheet lines."
+  },
+  {
+   "name": "SPIEGELEN",
+   "line": 265,
+   "value_type": "Call",
+   "value_preview": "Spiegelen()",
+   "explanation": "The topic object."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Spiegelen",
+   "qualname": "Spiegelen",
+   "lines": [72, 258],
+   "bases": ["Onderwerp"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topic 'Spiegelen' (wiskunde.meetkunde.spiegelen).",
+   "attributes": [
+    {"name": "id", "line": 73, "scope": "class", "value_preview": "'wiskunde.meetkunde.spiegelen'"},
+    {"name": "naam", "line": 74, "scope": "class", "value_preview": "'Spiegelen'"},
+    {"name": "spiek_kop", "line": 75, "scope": "class", "value_preview": "'SPIEGELEN'"},
+    {
+     "name": "omschrijving",
+     "line": 76,
+     "scope": "class",
+     "value_preview": "'spiegelen over een as, symmetrie, verschuiven en draaien'"
+    },
+    {
+     "name": "denkfouten",
+     "line": 77,
+     "scope": "class",
+     "value_preview": "{'spiegel_geschoven': 'de figuur verschoven in plaats van g…"
+    },
+    {"name": "vast", "line": 82, "scope": "class", "value_preview": "('soort',)"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "onderwerp_van_sleutel",
+     "qualname": "Spiegelen.onderwerp_van_sleutel",
+     "kind": "method",
+     "lines": [84, 86],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The kind in a stored key.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "maak_met",
+     "qualname": "Spiegelen.maak_met",
+     "kind": "method",
+     "lines": [88, 90],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes a question of a kind the level allows.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".choice", "getattr"],
+     "dynamic": [
+      {"kind": "getattr", "line": 90, "expr": "getattr(self, '_' + soort)"}
+     ],
+     "called_by": []
+    },
+    {
+     "name": "_spiegel",
+     "qualname": "Spiegelen._spiegel",
+     "kind": "method",
+     "lines": [93, 111],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "verticaal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Reflect a figure over a vertical or horizontal axis on the grid field.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Rasterveld", "lines": [104]},
+      {"target": "leeravontuur/kern/modellen.py::raster_tekst", "lines": [106, 108, 109, 111]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [108]},
+      {"target": "leeravontuur/kern/wiskunde/spiegelen.py::figuur", "lines": [97, 101]},
+      {"target": "leeravontuur/kern/wiskunde/spiegelen.py::spiegel", "lines": [103]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".randint", "list", "min"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/spiegelen.py::Spiegelen._spiegel_h", "lines": [117]},
+      {"caller": "leeravontuur/kern/wiskunde/spiegelen.py::Spiegelen._spiegel_v", "lines": [114]}
+     ]
+    },
+    {
+     "name": "_spiegel_v",
+     "qualname": "Spiegelen._spiegel_v",
+     "kind": "method",
+     "lines": [113, 114],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Over a vertical axis.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/spiegelen.py::Spiegelen._spiegel", "lines": [114]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_spiegel_h",
+     "qualname": "Spiegelen._spiegel_h",
+     "kind": "method",
+     "lines": [116, 117],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Over a horizontal axis.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/spiegelen.py::Spiegelen._spiegel", "lines": [117]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_verschuiven",
+     "qualname": "Spiegelen._verschuiven",
+     "kind": "method",
+     "lines": [119, 147],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "W9 (0.54): schuif de figuur zoveel vakjes naar rechts (of naar onder; vanaf het 5de soms beide). De figuur blijft staan, het kind kleurt waar ze terechtkomt; de twee raken elkaar niet.",
+     "explanation": "W9: shift the figure so many cells.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Rasterveld", "lines": [139]},
+      {"target": "leeravontuur/kern/modellen.py::raster_tekst", "lines": [142, 144, 145, 147]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [144]},
+      {"target": "leeravontuur/kern/wiskunde/spiegelen.py::figuur", "lines": [126]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".randint", ".random", "list", "max", "min", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_symmetrisch",
+     "qualname": "Spiegelen._symmetrisch",
+     "kind": "method",
+     "lines": [149, 166],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Is this figure symmetric?",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Rasterveld", "lines": [162]},
+      {"target": "leeravontuur/kern/modellen.py::raster_tekst", "lines": [163, 164]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [164]},
+      {"target": "leeravontuur/kern/wiskunde/spiegelen.py::figuur", "lines": [151]},
+      {"target": "leeravontuur/kern/wiskunde/spiegelen.py::spiegel", "lines": [154, 161]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".randint", ".random", "any", "min", "range", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_assen",
+     "qualname": "Spiegelen._assen",
+     "kind": "method",
+     "lines": [168, 175],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "How many axes of symmetry?",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [175]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [173]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".sample", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_draaien",
+     "qualname": "Spiegelen._draaien",
+     "kind": "method",
+     "lines": [177, 189],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Rotating: where does it point, how many degrees?",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [182, 189]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [181, 187]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".random", ".randrange", "list"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "diagnose",
+     "qualname": "Spiegelen.diagnose",
+     "kind": "method",
+     "lines": [192, 215],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gegeven", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The misconception (shifted instead of reflected, the wrong axis …).",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/spiegelen.py::lees", "lines": [197, 198, 206]},
+      {"target": "leeravontuur/kern/wiskunde/spiegelen.py::spiegel", "lines": [207]},
+      {"target": "leeravontuur/kern/wiskunde/spiegelen.py::vorm", "lines": [201, 207, 208, 210]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "uitleg",
+     "qualname": "Spiegelen.uitleg",
+     "kind": "method",
+     "lines": [217, 237],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The explanation.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tip",
+     "qualname": "Spiegelen.tip",
+     "kind": "method",
+     "lines": [239, 249],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The tip.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "spiekbrief",
+     "qualname": "Spiegelen.spiekbrief",
+     "kind": "method",
+     "lines": [251, 252],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kop_op_spiekbrief",
+     "qualname": "Spiegelen.kop_op_spiekbrief",
+     "kind": "method",
+     "lines": [254, 258],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cheat sheet part.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "figuur",
+   "qualname": "figuur",
+   "kind": "function",
+   "lines": [47, 57],
+   "params": [
+    {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+    {"name": "rijen", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kolommen", "kind": "positional", "default": null, "annotation": null},
+    {"name": "n", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een samenhangende figuur van n vakjes binnen rijen × kolommen (begint ergens en groeit vakje per vakje).",
+   "explanation": "A connected figure of n cells inside rows × columns (grows cell by cell).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".choice", ".randrange", "len", "sorted"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/spiegelen.py::Spiegelen._spiegel", "lines": [97, 101]},
+    {"caller": "leeravontuur/kern/wiskunde/spiegelen.py::Spiegelen._symmetrisch", "lines": [151]},
+    {"caller": "leeravontuur/kern/wiskunde/spiegelen.py::Spiegelen._verschuiven", "lines": [126]}
+   ]
+  },
+  {
+   "name": "spiegel",
+   "qualname": "spiegel",
+   "kind": "function",
+   "lines": [60, 63],
+   "params": [
+    {"name": "vakjes", "kind": "positional", "default": null, "annotation": null},
+    {"name": "as_kolom", "kind": "positional", "default": "None", "annotation": null},
+    {"name": "as_rij", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The cells reflected over a column or row axis.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/spiegelen.py::Spiegelen._spiegel", "lines": [103]},
+    {"caller": "leeravontuur/kern/wiskunde/spiegelen.py::Spiegelen._symmetrisch", "lines": [154, 161]},
+    {"caller": "leeravontuur/kern/wiskunde/spiegelen.py::Spiegelen.diagnose", "lines": [207]},
+    {"caller": "tests/test_w6_meetkunde.py::TestSpiegelen.test_symmetrisch_klopt", "lines": [91]},
+    {"caller": "tests/test_w9_rasterveld.py::TestVerschuiven.test_denkfouten", "lines": [218]}
+   ]
+  },
+  {
+   "name": "vorm",
+   "qualname": "vorm",
+   "kind": "function",
+   "lines": [66, 69],
+   "params": [
+    {"name": "vakjes", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De vorm zonder plaats (om een verschuiving te herkennen).",
+   "explanation": "The shape without its place (to recognise a translation).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["frozenset", "min"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/spiegelen.py::Spiegelen.diagnose", "lines": [201, 207, 208, 210]},
+    {"caller": "tests/test_w9_rasterveld.py::TestVerschuiven.test_denkfouten", "lines": [220]}
+   ]
+  },
+  {
+   "name": "lees",
+   "qualname": "lees",
+   "kind": "function",
+   "lines": [261, 262],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Reads a typed answer.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["int", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/spiegelen.py::Spiegelen.diagnose", "lines": [197, 198, 206]},
+    {
+     "caller": "tests/test_w6_meetkunde.py::TestRasterveld.test_kleuren_met_toetsen_en_klik",
+     "lines": [34, 36]
+    },
+    {"caller": "tests/test_w6_meetkunde.py::TestSpiegelen.test_denkfouten", "lines": [95]},
+    {
+     "caller": "tests/test_w6_meetkunde.py::TestSpiegelen.test_spiegelbeeld_aan_de_andere_kant",
+     "lines": [76]
+    },
+    {"caller": "tests/test_w6_meetkunde.py::TestSpiegelen.test_symmetrisch_klopt", "lines": [90]}
+   ]
+  }
+ ]
+}

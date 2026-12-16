@@ -1,0 +1,144 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_ascii_gat.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 54,
+ "source_sha256": "87b43f0fe422a6e7fb6d49b22201070ee9dca7382ff0df8d047cd0de4541f207",
+ "purpose": "Tests #155 (0.64.1): in ASCII mode a gap (…) stays a gap (_), not a full stop.",
+ "details": "Formerly … became a dot ('0,2 is . van 1'), which looked like punctuation. Now one character stays one character; truncated text keeps its dot.",
+ "module_docstring": "#155 (0.64.1): in de ASCII-modus blijft een gat (…) een gat. Vroeger werd … een punt: \"0,2 is . van 1\", \"ik bak > wij .\", \"Amir .\" (het leek een leesteken). Nu een _: één teken blijft één teken, niets verschuift. Afgekapte tekst (\"uitdrukk…",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus", "leerjaren"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py", "leeravontuur/kern/leerjaren.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.tekens",
+   "names": ["TABEL", "naar_ascii"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/terminal/tekens.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["kladblad", "navigatie"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": [
+    "leeravontuur/terminal/__init__.py",
+    "leeravontuur/terminal/kladblad.py",
+    "leeravontuur/terminal/navigatie.py"
+   ],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestGatInAscii",
+   "qualname": "TestGatInAscii",
+   "lines": [12, 50],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The gap in ASCII mode.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_het_gat_wordt_een_liggend_streepje",
+     "qualname": "TestGatInAscii.test_het_gat_wordt_een_liggend_streepje",
+     "kind": "method",
+     "lines": [13, 17],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A gap becomes _.",
+     "calls": [
+      {"target": "leeravontuur/terminal/tekens.py::naar_ascii", "lines": [15, 16, 17]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_afgekapte_tekst_houdt_een_punt",
+     "qualname": "TestGatInAscii.test_afgekapte_tekst_houdt_een_punt",
+     "kind": "method",
+     "lines": [19, 32],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Truncated text keeps a dot.",
+     "calls": [
+      {"target": "leeravontuur/terminal/tekens.py::naar_ascii", "lines": [20, 21, 22]}
+     ],
+     "unresolved_calls": [
+      {"expr": "k", "lines": [30], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".assertEqual", ".assertNotIn", "getattr", "len", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_vraag_met_een_gat",
+     "qualname": "TestGatInAscii.test_elke_vraag_met_een_gat",
+     "kind": "method",
+     "lines": [34, 50],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Elke vraag met … (Wiskunde en Taal): in ASCII even lang, met een _ op de plaats van elk gat.",
+     "explanation": "Every question with a gap (Wiskunde and Taal) is equally long in ASCII, with _ at every gap.",
+     "calls": [
+      {"target": "leeravontuur/terminal/tekens.py::naar_ascii", "lines": [46]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.aangeboden",
+       "lines": [39],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.maak",
+       "lines": [42],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertGreater", "enumerate", "getattr", "isinstance", "len", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

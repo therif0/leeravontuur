@@ -1,0 +1,300 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_pdca_frans.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 72,
+ "source_sha256": "c5f4a1dae84168c3801d9a53d9c5b8ef71f19872bb50f3f29a804479adda1067",
+ "purpose": "Tests PDCA module 4 (Frans) and #185: the hint under a number answer depends on the topic and grade, not on the question.",
+ "details": "French numbers got the Wiskunde hint about decimals and negatives; the times tables can't have those either. The hint is the same for every question of a topic, so it never gives away whether the answer is a decimal.",
+ "module_docstring": "PDCA module 4 (Frans): wat de tocht door alle Frans-schermen vond, en de regels die het nu bewaken.",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.leerjaren",
+   "names": ["LEERJAREN"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/leerjaren.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["ONDERWERPEN"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["HINTS", "ONLEESBAAR", "hint_voor", "soort_hint"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {
+   "module": "types",
+   "names": ["SimpleNamespace"],
+   "alias": null,
+   "line": 66,
+   "resolves_to": [],
+   "internal": false
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestGetallenHint",
+   "qualname": "TestGetallenHint",
+   "lines": [12, 37],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "De getallen tot 100: \"Welk getal is ‘cinquante-trois’?\" kreeg de hint van Wiskunde (\"Kommagetal? … Negatief? …\"), terwijl het antwoord altijd een getal in cijfers is zonder komma of min.",
+   "explanation": "The hint for French numbers.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_een_getal_typen_zonder_komma_of_min",
+     "qualname": "TestGetallenHint.test_een_getal_typen_zonder_komma_of_min",
+     "kind": "method",
+     "lines": [16, 31],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A French number gets no decimal/negative hint.",
+     "calls": [
+      {"target": "leeravontuur/kern/werkwijze.py::hint_voor", "lines": [29]},
+      {"target": "leeravontuur/kern/werkwijze.py::soort_hint", "lines": [28, 30]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.aangeboden",
+       "lines": [20],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.maak",
+       "lines": [24],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertGreater", ".assertNotIn", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_wiskunde_tafels_zonder_kommagetal",
+     "qualname": "TestGetallenHint.test_wiskunde_tafels_zonder_kommagetal",
+     "kind": "method",
+     "lines": [33, 37],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "#185 (PDCA 5): bij de tafels kan geen kommagetal of negatief getal: dan ook geen hint daarover.",
+     "explanation": "Tafels: no decimal hint.",
+     "calls": [
+      {"target": "leeravontuur/kern/werkwijze.py::hint_voor", "lines": [36]},
+      {"target": "leeravontuur/kern/werkwijze.py::soort_hint", "lines": [37]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ONDERWERPEN['wiskunde.hoofdrekenen.tafels'].maak",
+       "lines": [35],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertNotIn", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestGetalHintPerOnderwerp",
+   "qualname": "TestGetalHintPerOnderwerp",
+   "lines": [40, 68],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "#185: de hint onder een getal hangt af van het onderwerp en het leerjaar, niet van de vraag.",
+   "explanation": "#185: the hint per topic.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_kommagetal_waar_het_kan",
+     "qualname": "TestGetalHintPerOnderwerp.test_kommagetal_waar_het_kan",
+     "kind": "method",
+     "lines": [43, 48],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The decimal hint where decimals can occur.",
+     "calls": [
+      {"target": "leeravontuur/kern/werkwijze.py::hint_voor", "lines": [48]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ONDERWERPEN[vid].maak",
+       "lines": [46],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_zelfde_hint_voor_elke_vraag_van_een_onderwerp",
+     "qualname": "TestGetalHintPerOnderwerp.test_zelfde_hint_voor_elke_vraag_van_een_onderwerp",
+     "kind": "method",
+     "lines": [50, 55],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Niet per vraag: anders verklapt de hint of het antwoord een kommagetal is.",
+     "explanation": "The same hint for every question of a topic.",
+     "calls": [
+      {"target": "leeravontuur/kern/werkwijze.py::hint_voor", "lines": [53]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ONDERWERPEN['wiskunde.hoofdrekenen.plusmin'].maak",
+       "lines": [53],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_hangt_af_van_het_leerjaar",
+     "qualname": "TestGetalHintPerOnderwerp.test_hangt_af_van_het_leerjaar",
+     "kind": "method",
+     "lines": [57, 63],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "It depends on the grade.",
+     "calls": [
+      {"target": "leeravontuur/kern/werkwijze.py::hint_voor", "lines": [62, 63]},
+      {
+       "target": "tests/test_pdca_frans.py::TestGetalHintPerOnderwerp.test_hangt_af_van_het_leerjaar.getalvraag",
+       "lines": [62, 63]
+      }
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "getalvraag",
+     "qualname": "TestGetalHintPerOnderwerp.test_hangt_af_van_het_leerjaar.getalvraag",
+     "kind": "nested",
+     "lines": [60, 61],
+     "params": [
+      {"name": "jaar", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The first number question of a grade.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [61],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["next", "range"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_pdca_frans.py::TestGetalHintPerOnderwerp.test_hangt_af_van_het_leerjaar",
+       "lines": [62, 63]
+      }
+     ]
+    },
+    {
+     "name": "test_onbekend_onderwerp_houdt_de_volledige_hint",
+     "qualname": "TestGetalHintPerOnderwerp.test_onbekend_onderwerp_houdt_de_volledige_hint",
+     "kind": "method",
+     "lines": [65, 68],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "An unknown topic keeps the full hint.",
+     "calls": [
+      {"target": "leeravontuur/kern/werkwijze.py::hint_voor", "lines": [68]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "types.SimpleNamespace"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

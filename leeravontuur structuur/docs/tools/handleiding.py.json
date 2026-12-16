@@ -3,8 +3,8 @@
  "path": "docs/tools/handleiding.py",
  "kind": "python",
  "layer": "docs",
- "lines": 302,
- "source_sha256": "83853d7f8d79b9625aded1a4e38a71e4850d8cb49131b95c223ab94c19269716",
+ "lines": 549,
+ "source_sha256": "f408e7c67c4fb3e74e1e57a9dec449d98c6f61dc6f528352cfd7dde9dfd037d1",
  "purpose": "Fills in the automatic parts of the handbook (docs/handleiding/**/*.md): learning-line tables, thinking errors, cheat sheets and start arguments, between <!-- auto:... --> markers.",
  "details": "Reads each handbook page, replaces the text between `<!-- auto:<soort> <arg> -->` and `<!-- /auto -->` with freshly generated lines and writes the file back (or, with --controleer, only reports and exits 1 when something is out of date; tests/test_handleiding.py uses this). The generators read the program itself: leerlijn_tabel loads the learning-line JSON (kern/leerlijnen) and shows one column per school year with readable parameter names (the PARAMETERS and SOORTEN tables) and 'idem' or '+ ...' for unchanged or added values; denkfouten and spiekbrief read the ONDERWERPEN registry (the unit conversion topic is special-cased); argumenten lists the argparse options of leeravontuur/__main__.maak_parser. Run it after any change to a learning line, a cheat sheet or a start argument.",
  "module_docstring": "Vult de automatische stukken van de handleiding in (docs/handleiding/**/*.md).",
@@ -63,8 +63,8 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "docs/tools/handleiding.py::argumenten", "lines": [269]},
-    {"target": "docs/tools/handleiding.py::main", "lines": [302]}
+    {"target": "docs/tools/handleiding.py::argumenten", "lines": [513]},
+    {"target": "docs/tools/handleiding.py::main", "lines": [549]}
    ],
    "unresolved_calls": [],
    "external_calls": [".resolve", "pathlib.Path", "re.compile", "str", "sys.exit", "sys.path.insert"],
@@ -90,33 +90,61 @@
    "name": "PARAMETERS",
    "line": 31,
    "value_type": "Dict",
-   "value_preview": "{'soorten': 'soorten vragen', 'tafels': 'tafels', 'max_factor': 'tafe…",
+   "value_preview": "{'soorten': 'soorten vragen', 'relaties': 'getallenrelaties met (stuk…",
    "explanation": "Learning-line parameter -> readable label (a 'skill.parameter' key wins over the plain name)."
   },
   {
    "name": "SOORTEN",
-   "line": 107,
+   "line": 158,
    "value_type": "Dict",
-   "value_preview": "{'maal_splitsen': '× met splitsen (14 × 7)', 'deel_splitsen': ': met …",
+   "value_preview": "{'maal_raster': 'breuk × breuk op het rooster', 'maken': 'zelf een st…",
    "explanation": "Internal kind-of-question names -> readable text."
   },
   {
+   "name": "FRANS_TIJD",
+   "line": 341,
+   "value_type": "Dict",
+   "value_preview": "{'p': 'présent', 'f': 'futur proche', 'c': 'passé composé'}",
+   "explanation": ""
+  },
+  {
+   "name": "FRANS_STAP",
+   "line": 342,
+   "value_type": "Dict",
+   "value_preview": "{1: 'om de 5 woorden een gat', 2: 'om de 3 woorden', 3: 'om de 2 woor…",
+   "explanation": ""
+  },
+  {
    "name": "OMREKENEN",
-   "line": 172,
+   "line": 344,
    "value_type": "List",
    "value_preview": "['u ↔ min', 'min ↔ s', 'dag ↔ u', 'week ↔ dagen', 'jaar ↔ maanden']",
    "explanation": "The pairs of time units used by 'omrekenen' levels."
   },
   {
+   "name": "SPELLING_DENKFOUTEN",
+   "line": 469,
+   "value_type": "Dict",
+   "value_preview": "{'taal.spelling.meervoud': ('mv',), 'taal.spelling.verkleinwoord': ('…",
+   "explanation": ""
+  },
+  {
+   "name": "SPELLING_ALTIJD",
+   "line": 476,
+   "value_type": "Tuple",
+   "value_preview": "('sp_ander', 'sp_woord')",
+   "explanation": ""
+  },
+  {
    "name": "MAKERS",
-   "line": 268,
+   "line": 512,
    "value_type": "Dict",
    "value_preview": "{'leerlijn': leerlijn_tabel, 'denkfouten': denkfouten, 'spiekbrief': …",
    "explanation": "Block kind -> generator function."
   },
   {
    "name": "BLOK",
-   "line": 270,
+   "line": 514,
    "value_type": "Call",
    "value_preview": "re.compile('(<!-- auto:(\\\\w+)\\\\s*([\\\\w.]*) -->\\\\n)(.*?)(<!-- /auto --…",
    "explanation": "Regex that finds an automatic block."
@@ -135,7 +163,7 @@
    "name": "getal",
    "qualname": "getal",
    "kind": "function",
-   "lines": [175, 182],
+   "lines": [347, 354],
    "params": [
     {"name": "x", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -148,14 +176,14 @@
    "external_calls": ["abs", "isinstance", "re.fullmatch", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/handleiding.py::waarde", "lines": [197, 205, 207, 209]}
+    {"caller": "docs/tools/handleiding.py::waarde", "lines": [382, 392, 399, 401]}
    ]
   },
   {
    "name": "waarde",
    "qualname": "waarde",
    "kind": "function",
-   "lines": [185, 209],
+   "lines": [357, 401],
    "params": [
     {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null},
     {"name": "naam", "kind": "positional", "default": null, "annotation": null},
@@ -166,20 +194,94 @@
    "docstring": "",
    "explanation": "Formats one parameter value of a learning line as readable text (place names, ranges, percentages, scales, lists of kinds of questions...).",
    "calls": [
-    {"target": "docs/tools/handleiding.py::getal", "lines": [197, 205, 207, 209]}
+    {"target": "docs/tools/handleiding.py::getal", "lines": [382, 392, 399, 401]},
+    {"target": "docs/tools/handleiding.py::zoek", "lines": [398]}
    ],
-   "unresolved_calls": [],
-   "external_calls": ["isinstance", "leeravontuur.kern.wiskunde.getallen.NAAM.get", "round", "str"],
+   "unresolved_calls": [
+    {
+     "expr": "ONDERWERPEN[vaardigheid].jaar_naam",
+     "lines": [362, 364],
+     "candidates": [],
+     "candidates_count": 7
+    }
+   ],
+   "external_calls": ["isinstance", "leeravontuur.kern.wiskunde.getallen.NAAM.get", "list", "round", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/handleiding.py::leerlijn_tabel", "lines": [231, 233]}
+    {"caller": "docs/tools/handleiding.py::leerlijn_tabel", "lines": [456, 458]}
+   ]
+  },
+  {
+   "name": "zoek",
+   "qualname": "zoek",
+   "kind": "function",
+   "lines": [404, 412],
+   "params": [
+    {"name": "tabel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null},
+    {"name": "naam", "kind": "positional", "default": null, "annotation": null},
+    {"name": "anders", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "tabel[\"taal.spelling.meervoud.x\"], dan \"taal.spelling.x\", dan \"taal.x\", dan \"x\" (Taal, PDCA 3): zo hoeft een naam die voor een heel domein of vak geldt maar één keer in de tabel.",
+   "explanation": "Looks a name up from the most specific id to the most general, so a name for a whole domain or subject appears once.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["len", "range"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "docs/tools/handleiding.py::leerlijn_tabel", "lines": [441]},
+    {"caller": "docs/tools/handleiding.py::waarde", "lines": [398]}
+   ]
+  },
+  {
+   "name": "_set",
+   "qualname": "_set",
+   "kind": "function",
+   "lines": [415, 417],
+   "params": [
+    {"name": "lijst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een lijst als verzameling, ook met lijsten erin (bv. de structuren van de getallenrelaties).",
+   "explanation": "A list as a set, also with lists inside.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["isinstance", "tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "docs/tools/handleiding.py::leerlijn_tabel", "lines": [448, 455]}
+   ]
+  },
+  {
+   "name": "verborgen",
+   "qualname": "verborgen",
+   "kind": "function",
+   "lines": [420, 427],
+   "params": [
+    {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null},
+    {"name": "naam", "kind": "positional", "default": null, "annotation": null},
+    {"name": "data", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een parameter die bij dit onderwerp niets doet, staat niet in de tabel: bij Spelling werkt stap voor stap alleen bij de lettergreep en de eindletters (kern/taal/spelling.met_stap). Bij Frans: een onderwerp met maar één soort vragen (België…",
+   "explanation": "Whether a parameter does nothing for this topic and is left out of the table.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "docs/tools/handleiding.py::leerlijn_tabel", "lines": [439]}
    ]
   },
   {
    "name": "leerlijn_tabel",
    "qualname": "leerlijn_tabel",
    "kind": "function",
-   "lines": [212, 241],
+   "lines": [430, 466],
    "params": [
     {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -188,11 +290,16 @@
    "docstring": "Een tabel: per leerjaar een kolom, per parameter een rij. Bij een lijst staat na het eerste leerjaar alleen wat erbij komt (\"+ …\"), of \"idem\" als er niets verandert.",
    "explanation": "Builds the markdown table of a skill's learning line (one row per parameter, one column per school year), with a note for years where the level does not exist yet.",
    "calls": [
-    {"target": "docs/tools/handleiding.py::waarde", "lines": [231, 233]},
-    {"target": "leeravontuur/kern/leerlijnen.py::laad", "lines": [215]}
+    {"target": "docs/tools/handleiding.py::_set", "lines": [448, 455]},
+    {"target": "docs/tools/handleiding.py::verborgen", "lines": [439]},
+    {"target": "docs/tools/handleiding.py::waarde", "lines": [456, 458]},
+    {"target": "docs/tools/handleiding.py::zoek", "lines": [441]},
+    {"target": "leeravontuur/kern/leerlijnen.py::laad", "lines": [433]}
    ],
-   "unresolved_calls": [],
-   "external_calls": ["isinstance", "len", "set"],
+   "unresolved_calls": [
+    {"expr": "naam_jaar", "lines": [436, 461], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": ["isinstance", "len", "list"],
    "dynamic": [],
    "called_by": []
   },
@@ -200,25 +307,28 @@
    "name": "denkfouten",
    "qualname": "denkfouten",
    "kind": "function",
-   "lines": [244, 248],
+   "lines": [479, 492],
    "params": [
-    {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null}
+    {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null},
+    {"name": "gezien", "kind": "positional", "default": "None", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "",
+   "docstring": "De herkende denkfouten. gezien (per pagina): een lijst die al op de pagina staat, komt er niet nog eens (Werkwoordspelling en Begrijpend lezen delen één lijst): dan een verwijzing naar het eerste onderwerp.",
    "explanation": "Lists the thinking errors a topic recognises, or a note when there are none.",
    "calls": [],
    "unresolved_calls": [],
-   "external_calls": [],
+   "external_calls": ["tuple"],
    "dynamic": [],
-   "called_by": []
+   "called_by": [
+    {"caller": "docs/tools/handleiding.py::vul_in.maak", "lines": [524]}
+   ]
   },
   {
    "name": "spiekbrief",
    "qualname": "spiekbrief",
    "kind": "function",
-   "lines": [251, 255],
+   "lines": [495, 499],
    "params": [
     {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -227,10 +337,10 @@
    "docstring": "",
    "explanation": "The cheat sheet of a topic as a text code block, or a note when there is none.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::spiekbrief", "lines": [252]}
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::spiekbrief", "lines": [496]}
    ],
    "unresolved_calls": [
-    {"expr": "ONDERWERPEN[vaardigheid].spiekbrief", "lines": [252], "candidates": [], "candidates_count": 22}
+    {"expr": "ONDERWERPEN[vaardigheid].spiekbrief", "lines": [496], "candidates": [], "candidates_count": 43}
    ],
    "external_calls": [],
    "dynamic": [],
@@ -240,27 +350,27 @@
    "name": "argumenten",
    "qualname": "argumenten",
    "kind": "function",
-   "lines": [258, 265],
+   "lines": [502, 509],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "",
    "explanation": "A markdown table of the start arguments taken from the argparse parser.",
    "calls": [
-    {"target": "leeravontuur/__main__.py::maak_parser", "lines": [260]}
+    {"target": "leeravontuur/__main__.py::maak_parser", "lines": [504]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/handleiding.py::<module>", "lines": [269]}
+    {"caller": "docs/tools/handleiding.py::<module>", "lines": [513]}
    ]
   },
   {
    "name": "vul_in",
    "qualname": "vul_in",
    "kind": "function",
-   "lines": [273, 279],
+   "lines": [517, 526],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -273,14 +383,14 @@
    "external_calls": [".sub"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/handleiding.py::main", "lines": [291]}
+    {"caller": "docs/tools/handleiding.py::main", "lines": [538]}
    ]
   },
   {
    "name": "maak",
    "qualname": "vul_in.maak",
    "kind": "nested",
-   "lines": [274, 278],
+   "lines": [520, 525],
    "params": [
     {"name": "m", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -288,11 +398,13 @@
    "decorators": [],
    "docstring": "",
    "explanation": "Regex callback for one block: calls the generator for its kind and argument.",
-   "calls": [],
+   "calls": [
+    {"target": "docs/tools/handleiding.py::denkfouten", "lines": [524]}
+   ],
    "unresolved_calls": [],
    "external_calls": [".group", "ValueError"],
    "dynamic": [
-    {"kind": "subscript-call", "line": 278, "expr": "MAKERS[soort]"}
+    {"kind": "subscript-call", "line": 524, "expr": "MAKERS[soort]"}
    ],
    "called_by": []
   },
@@ -300,7 +412,7 @@
    "name": "pagina_s",
    "qualname": "pagina_s",
    "kind": "function",
-   "lines": [282, 283],
+   "lines": [529, 530],
    "params": [],
    "returns": null,
    "decorators": [],
@@ -311,14 +423,14 @@
    "external_calls": [".rglob", "sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/handleiding.py::main", "lines": [289]}
+    {"caller": "docs/tools/handleiding.py::main", "lines": [536]}
    ]
   },
   {
    "name": "main",
    "qualname": "main",
    "kind": "function",
-   "lines": [286, 298],
+   "lines": [533, 545],
    "params": [
     {"name": "argv", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -327,14 +439,14 @@
    "docstring": "",
    "explanation": "Updates (or with --controleer only checks) every page; prints which ones changed; returns 1 in check mode when something was outdated.",
    "calls": [
-    {"target": "docs/tools/handleiding.py::pagina_s", "lines": [289]},
-    {"target": "docs/tools/handleiding.py::vul_in", "lines": [291]}
+    {"target": "docs/tools/handleiding.py::pagina_s", "lines": [536]},
+    {"target": "docs/tools/handleiding.py::vul_in", "lines": [538]}
    ],
    "unresolved_calls": [],
    "external_calls": [".read_text", ".relative_to", ".write_text", "print", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/handleiding.py::<module>", "lines": [302]}
+    {"caller": "docs/tools/handleiding.py::<module>", "lines": [549]}
    ]
   }
  ]

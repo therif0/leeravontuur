@@ -1,0 +1,734 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_099_frans.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 169,
+ "source_sha256": "1ea3041a6baf9b53a3c9407b867e453d7a945a16ef934b13c3f90aa8a9d6790f",
+ "purpose": "Tests 0.99.0 (#182, #181): every French card topic has enough cards per level, Belgian cultural cards, and s'il te plaît / s'il vous plaît.",
+ "details": "French starts at 'begin Frans' (grade 4); 12 topics had fewer than 12 cards there, so a series of 10 repeated itself. These tests guard the card counts per level (also in ASCII mode, where cards whose options are equal without accents drop out), a series of ten different questions, the Belgian cards (chicon vs endive, déjeuner = breakfast in Belgium) and the jij/u pair (#181).",
+ "module_docstring": "0.99.0 Frans compleet: geen herhaling meer in een reeks Frans (#182).",
+ "imports": [
+  {"module": "copy", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 10, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 11, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus", "leerlijnen"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py", "leeravontuur/kern/leerlijnen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans.woordenschat",
+   "names": ["woord"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/frans/woordenschat.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.kaartjes",
+   "names": ["Kaartjes"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/kaartjes.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["spelling"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern.frans.woordenschat",
+   "names": ["juiste_nl", "woorden"],
+   "alias": null,
+   "line": 144,
+   "resolves_to": ["leeravontuur/kern/frans/woordenschat.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "MIN_KAARTJES",
+   "line": 23,
+   "value_type": "Constant",
+   "value_preview": "12",
+   "explanation": "The minimum cards per level."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestGenoegKaartjes",
+   "qualname": "TestGenoegKaartjes",
+   "lines": [35, 55],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Card counts per level.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_er_zijn_frans_onderwerpen_met_kaartjes",
+     "qualname": "TestGenoegKaartjes.test_er_zijn_frans_onderwerpen_met_kaartjes",
+     "kind": "method",
+     "lines": [36, 37],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "There are French card topics at all.",
+     "calls": [
+      {"target": "tests/test_099_frans.py::frans_kaartjes", "lines": [37]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertGreaterEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elk_niveau_minstens_12_kaartjes",
+     "qualname": "TestGenoegKaartjes.test_elk_niveau_minstens_12_kaartjes",
+     "kind": "method",
+     "lines": [39, 43],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every level of every card topic has at least 12 cards.",
+     "calls": [
+      {"target": "tests/test_099_frans.py::aantal_per_niveau", "lines": [41]},
+      {"target": "tests/test_099_frans.py::frans_kaartjes", "lines": [40]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertGreaterEqual", ".subTest"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_ook_zonder_accenten_minstens_10",
+     "qualname": "TestGenoegKaartjes.test_ook_zonder_accenten_minstens_10",
+     "kind": "method",
+     "lines": [45, 55],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "In de ASCII-modus vallen kaartjes weg waarvan twee keuzes zonder accent gelijk zijn (a en à).",
+     "explanation": "In ASCII mode (cards with options equal without accents drop out) still at least 10.",
+     "calls": [
+      {"target": "tests/test_099_frans.py::aantal_per_niveau", "lines": [51]},
+      {"target": "tests/test_099_frans.py::frans_kaartjes", "lines": [50]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertGreaterEqual", ".subTest"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestReeksZonderHerhaling",
+   "qualname": "TestReeksZonderHerhaling",
+   "lines": [58, 67],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A series without repeats.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_tien_vragen_begin_frans_allemaal_anders",
+     "qualname": "TestReeksZonderHerhaling.test_tien_vragen_begin_frans_allemaal_anders",
+     "kind": "method",
+     "lines": [59, 67],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Zoals een reeks: elke vraag vermijdt de vorige (Onderwerp.maak met vermijd).",
+     "explanation": "Ten questions on 'begin Frans', each avoiding the previous ones, are all different.",
+     "calls": [
+      {"target": "tests/test_099_frans.py::frans_kaartjes", "lines": [61]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [66],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".subTest", "len", "random.Random", "range", "set"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestCultuurBelgisch",
+   "qualname": "TestCultuurBelgisch",
+   "lines": [70, 92],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "Een paar nieuwe kaartjes van #182: België eerst, met wat de Fransen anders zeggen.",
+   "explanation": "The new Belgian cards of #182.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "kaartjes",
+     "qualname": "TestCultuurBelgisch.kaartjes",
+     "kind": "method",
+     "lines": [73, 74],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The Cultuur cards.",
+     "calls": [
+      {"target": "tests/test_099_frans.py::frans_kaartjes", "lines": [74]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "dict(frans_kaartjes())['frans.cultuur.waar'].alle",
+       "lines": [74],
+       "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.alle", "leeravontuur/kern/taal/zinnen.py::Zin.alle"],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["dict"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_099_frans.py::TestCultuurBelgisch.test_nieuwe_kaartjes_er", "lines": [77]}
+     ]
+    },
+    {
+     "name": "test_nieuwe_kaartjes_er",
+     "qualname": "TestCultuurBelgisch.test_nieuwe_kaartjes_er",
+     "kind": "method",
+     "lines": [76, 79],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The new #182 cards are there.",
+     "calls": [
+      {"target": "tests/test_099_frans.py::TestCultuurBelgisch.kaartjes", "lines": [77]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "kaartjes_belgie",
+     "qualname": "TestCultuurBelgisch.kaartjes_belgie",
+     "kind": "method",
+     "lines": [81, 82],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The cards about Belgium.",
+     "calls": [
+      {"target": "tests/test_099_frans.py::frans_kaartjes", "lines": [82]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "dict(frans_kaartjes())['frans.cultuur.belgie'].alle",
+       "lines": [82],
+       "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.alle", "leeravontuur/kern/taal/zinnen.py::Zin.alle"],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["dict"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_099_frans.py::TestCultuurBelgisch.test_chicon_belgisch_endive_frans",
+       "lines": [85]
+      },
+      {
+       "caller": "tests/test_099_frans.py::TestCultuurBelgisch.test_dejeuner_is_in_belgie_het_ontbijt",
+       "lines": [90]
+      }
+     ]
+    },
+    {
+     "name": "test_chicon_belgisch_endive_frans",
+     "qualname": "TestCultuurBelgisch.test_chicon_belgisch_endive_frans",
+     "kind": "method",
+     "lines": [84, 87],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "chicon is Belgian, endive French.",
+     "calls": [
+      {"target": "tests/test_099_frans.py::TestCultuurBelgisch.kaartjes_belgie", "lines": [85]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_dejeuner_is_in_belgie_het_ontbijt",
+     "qualname": "TestCultuurBelgisch.test_dejeuner_is_in_belgie_het_ontbijt",
+     "kind": "method",
+     "lines": [89, 92],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "In Belgium déjeuner is breakfast.",
+     "calls": [
+      {"target": "tests/test_099_frans.py::TestCultuurBelgisch.kaartjes_belgie", "lines": [90]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestJijEnU",
+   "qualname": "TestJijEnU",
+   "lines": [95, 165],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "#181: s'il te plaît (jij) en s'il vous plaît (u). Alstublieft bij s'il te plaît blijft juist (Vlaams), met een korte opmerking; omgekeerd net zo.",
+   "explanation": "#181: s'il te plaît (jij) and s'il vous plaît (u).",
+   "attributes": [
+    {"name": "O", "line": 101, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "TestJijEnU.setUp",
+     "kind": "method",
+     "lines": [99, 101],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Prepares the word list.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".setUp", "super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "vraag",
+     "qualname": "TestJijEnU.vraag",
+     "kind": "method",
+     "lines": [103, 104],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "wid", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vorm", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A question for a word and form.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [104]}
+     ],
+     "unresolved_calls": [
+      {"expr": "self.O.vraag", "lines": [104], "candidates": [], "candidates_count": 11}
+     ],
+     "external_calls": ["random.Random"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_099_frans.py::TestJijEnU.test_alstublieft_is_s_il_vous_plait_in_de_uitleg",
+       "lines": [155]
+      },
+      {"caller": "tests/test_099_frans.py::TestJijEnU.test_meerkeuze_zonder_opmerking", "lines": [134]},
+      {"caller": "tests/test_099_frans.py::TestJijEnU.test_naar_het_frans", "lines": [127]},
+      {"caller": "tests/test_099_frans.py::TestJijEnU.test_naar_het_nederlands", "lines": [116]},
+      {"caller": "tests/test_099_frans.py::TestJijEnU.test_op_het_scherm", "lines": [161]}
+     ]
+    },
+    {
+     "name": "antwoord",
+     "qualname": "TestJijEnU.antwoord",
+     "kind": "method",
+     "lines": [106, 108],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Checks an answer.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.O.bij_juist",
+       "lines": [108],
+       "candidates": [
+        "leeravontuur/kern/frans/cultuur.py::_Cultuur.bij_juist",
+        "leeravontuur/kern/frans/getallen.py::Getallen.bij_juist",
+        "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.bij_juist",
+        "leeravontuur/kern/frans/woordenschat.py::Woorden.bij_juist",
+        "leeravontuur/kern/onderwerp.py::Onderwerp.bij_juist"
+       ],
+       "candidates_count": 5
+      },
+      {"expr": "self.O.lees_vraag", "lines": [107], "candidates": [], "candidates_count": 25},
+      {"expr": "self.O.nakijken", "lines": [108], "candidates": [], "candidates_count": 22}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_099_frans.py::TestJijEnU.test_naar_het_frans", "lines": [128, 129]},
+      {
+       "caller": "tests/test_099_frans.py::TestJijEnU.test_naar_het_nederlands",
+       "lines": [117, 118, 121, 122]
+      }
+     ]
+    },
+    {
+     "name": "test_s_il_vous_plait_bestaat",
+     "qualname": "TestJijEnU.test_s_il_vous_plait_bestaat",
+     "kind": "method",
+     "lines": [110, 113],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "s'il vous plaît is a word of its own.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [111]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_naar_het_nederlands",
+     "qualname": "TestJijEnU.test_naar_het_nederlands",
+     "kind": "method",
+     "lines": [115, 124],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Translating to Dutch: alstublieft is right for both, with a short note.",
+     "calls": [
+      {"target": "tests/test_099_frans.py::TestJijEnU.antwoord", "lines": [117, 118, 121, 122]},
+      {"target": "tests/test_099_frans.py::TestJijEnU.vraag", "lines": [116]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_naar_het_frans",
+     "qualname": "TestJijEnU.test_naar_het_frans",
+     "kind": "method",
+     "lines": [126, 131],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Translating to French: the right form for jij or u.",
+     "calls": [
+      {"target": "tests/test_099_frans.py::TestJijEnU.antwoord", "lines": [128, 129]},
+      {"target": "tests/test_099_frans.py::TestJijEnU.vraag", "lines": [127]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_meerkeuze_zonder_opmerking",
+     "qualname": "TestJijEnU.test_meerkeuze_zonder_opmerking",
+     "kind": "method",
+     "lines": [133, 135],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Multiple choice needs no note.",
+     "calls": [
+      {"target": "tests/test_099_frans.py::TestJijEnU.vraag", "lines": [134]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.O.bij_juist",
+       "lines": [135],
+       "candidates": [
+        "leeravontuur/kern/frans/cultuur.py::_Cultuur.bij_juist",
+        "leeravontuur/kern/frans/getallen.py::Getallen.bij_juist",
+        "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.bij_juist",
+        "leeravontuur/kern/frans/woordenschat.py::Woorden.bij_juist",
+        "leeravontuur/kern/onderwerp.py::Onderwerp.bij_juist"
+       ],
+       "candidates_count": 5
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_noten_passen_op_twee_regels",
+     "qualname": "TestJijEnU.test_noten_passen_op_twee_regels",
+     "kind": "method",
+     "lines": [137, 140],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The notes fit on two lines.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woord", "lines": [139]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertLessEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_foute_keuzes_nooit_twee_met_dezelfde_betekenis",
+     "qualname": "TestJijEnU.test_foute_keuzes_nooit_twee_met_dezelfde_betekenis",
+     "kind": "method",
+     "lines": [142, 151],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Code-review 0.99.0: alsjeblieft en alstublieft (of s'il te plaît en s'il vous plaît) nooit samen.",
+     "explanation": "alsjeblieft and alstublieft (or the two French forms) are never both options.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/woordenschat.py::juiste_nl", "lines": [151]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::woorden", "lines": [145]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.O.andere",
+       "lines": [147],
+       "candidates": [
+        "leeravontuur/kern/frans/getallen.py::Getallen.andere",
+        "leeravontuur/kern/frans/woordenschat.py::Woorden.andere"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertFalse", ".subTest", "enumerate", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_alstublieft_is_s_il_vous_plait_in_de_uitleg",
+     "qualname": "TestJijEnU.test_alstublieft_is_s_il_vous_plait_in_de_uitleg",
+     "kind": "method",
+     "lines": [153, 158],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een fout antwoord alstublieft bij een ander woord: dat is s'il vous plaît (niet s'il te plaît).",
+     "explanation": "The explanation of a wrong 'alstublieft' names s'il vous plaît.",
+     "calls": [
+      {"target": "tests/test_099_frans.py::TestJijEnU.vraag", "lines": [155]}
+     ],
+     "unresolved_calls": [
+      {"expr": "self.O.diagnose", "lines": [156], "candidates": [], "candidates_count": 62},
+      {"expr": "self.O.lees_vraag", "lines": [156], "candidates": [], "candidates_count": 25}
+     ],
+     "external_calls": [".assertEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_op_het_scherm",
+     "qualname": "TestJijEnU.test_op_het_scherm",
+     "kind": "method",
+     "lines": [160, 165],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The question and note on the screen.",
+     "calls": [
+      {"target": "tests/test_099_frans.py::TestJijEnU.vraag", "lines": [161]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [163],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertTrue", ".ergens", "copy.deepcopy", "test_schermen.naar", "type", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "frans_kaartjes",
+   "qualname": "frans_kaartjes",
+   "kind": "function",
+   "lines": [26, 28],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "All French topics built on cards.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["isinstance", "sorted"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_099_frans.py::TestCultuurBelgisch.kaartjes", "lines": [74]},
+    {"caller": "tests/test_099_frans.py::TestCultuurBelgisch.kaartjes_belgie", "lines": [82]},
+    {
+     "caller": "tests/test_099_frans.py::TestGenoegKaartjes.test_elk_niveau_minstens_12_kaartjes",
+     "lines": [40]
+    },
+    {
+     "caller": "tests/test_099_frans.py::TestGenoegKaartjes.test_er_zijn_frans_onderwerpen_met_kaartjes",
+     "lines": [37]
+    },
+    {
+     "caller": "tests/test_099_frans.py::TestGenoegKaartjes.test_ook_zonder_accenten_minstens_10",
+     "lines": [50]
+    },
+    {
+     "caller": "tests/test_099_frans.py::TestReeksZonderHerhaling.test_tien_vragen_begin_frans_allemaal_anders",
+     "lines": [61]
+    }
+   ]
+  },
+  {
+   "name": "aantal_per_niveau",
+   "qualname": "aantal_per_niveau",
+   "kind": "function",
+   "lines": [31, 32],
+   "params": [
+    {"name": "o", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The number of cards a topic has on each level.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "o.kaartjes",
+     "lines": [32],
+     "candidates": [
+      "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes",
+      "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes",
+      "leeravontuur/kern/kaartjes.py::Kaartjes.kaartjes"
+     ],
+     "candidates_count": 3
+    },
+    {
+     "expr": "o.parameters",
+     "lines": [32],
+     "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_099_frans.py::TestGenoegKaartjes.test_elk_niveau_minstens_12_kaartjes",
+     "lines": [41]
+    },
+    {
+     "caller": "tests/test_099_frans.py::TestGenoegKaartjes.test_ook_zonder_accenten_minstens_10",
+     "lines": [51]
+    }
+   ]
+  }
+ ]
+}

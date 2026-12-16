@@ -1,0 +1,328 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/frans/accenten.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 84,
+ "source_sha256": "e10c1268f77bc9b59655ed23e6250b3a478c9e99a37248d0251774f47657222f",
+ "purpose": "Typing and checking French: accents, quick codes (e' → é), œ words and the article.",
+ "details": "Used by the French answer box (terminal) and every French topic that checks typed text. A typed e' becomes é, soeur becomes sœur; checking ignores case, the kind of apostrophe, œ vs oe, a space after l' and the final punctuation. Without accents (ASCII mode) letters are compared without their accents.",
+ "module_docstring": "Frans typen en nakijken (F1, 0.66): accenten, snelcodes, het lidwoord. Zonder curses.",
+ "imports": [
+  {"module": "re", "names": [], "alias": null, "line": 13, "resolves_to": [], "internal": false},
+  {"module": "unicodedata", "names": [], "alias": null, "line": 14, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["spelling"],
+   "alias": null,
+   "line": 41,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "docs/tools/scenarios.py",
+  "leeravontuur/kern/frans/getallen.py",
+  "leeravontuur/kern/frans/kaartjes.py",
+  "leeravontuur/kern/frans/tijden.py",
+  "leeravontuur/kern/frans/uit_het_hoofd.py",
+  "leeravontuur/kern/frans/werkwoorden.py",
+  "leeravontuur/kern/frans/woordenschat.py",
+  "leeravontuur/terminal/accentbalk.py",
+  "leeravontuur/terminal/invultabel.py",
+  "leeravontuur/terminal/vraag_gewoon.py",
+  "leeravontuur/terminal/werkwijze.py",
+  "leeravontuur/terminal/werkwoord.py",
+  "tests/test_f1_frans.py",
+  "tests/test_f2_frans.py",
+  "tests/test_f9_frans.py"
+ ],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["re.compile"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "ACCENTEN",
+   "line": 16,
+   "value_type": "Constant",
+   "value_preview": "'éèêëàâçîïôùû'",
+   "explanation": "The letters with accents the accent bar offers."
+  },
+  {
+   "name": "SNELCODES",
+   "line": 17,
+   "value_type": "Dict",
+   "value_preview": "{\"e'\": 'é', 'e`': 'è', 'e^': 'ê', 'e\"': 'ë', 'a`': 'à', 'a^': 'â', 'c…",
+   "explanation": "Quick code → letter (e' → é …)."
+  },
+  {
+   "name": "SNEL_TEKENS",
+   "line": 19,
+   "value_type": "Constant",
+   "value_preview": "'\\'’`^\",'",
+   "explanation": "The characters that can end a quick code."
+  },
+  {
+   "name": "OE_WOORDEN",
+   "line": 20,
+   "value_type": "Tuple",
+   "value_preview": "('sœur', 'cœur', 'œuf', 'bœuf', 'œil', 'nœud', 'vœu', 'œuvre')",
+   "explanation": "The words written with œ."
+  },
+  {
+   "name": "_OE",
+   "line": 21,
+   "value_type": "DictComp",
+   "value_preview": "{w.replace('œ', 'oe'): w for w in OE_WOORDEN}",
+   "explanation": "The œ words written with oe → their œ spelling."
+  },
+  {
+   "name": "_LAATSTE_WOORD",
+   "line": 22,
+   "value_type": "Call",
+   "value_preview": "re.compile('[^\\\\W\\\\d_]+$')",
+   "explanation": "Regex for the last word of the text."
+  },
+  {
+   "name": "BEPAALD",
+   "line": 23,
+   "value_type": "Tuple",
+   "value_preview": "('le', 'la', \"l'\", 'les')",
+   "explanation": "The definite articles."
+  },
+  {
+   "name": "ONBEPAALD",
+   "line": 24,
+   "value_type": "Tuple",
+   "value_preview": "('un', 'une', 'des')",
+   "explanation": "The indefinite articles."
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "snelcode",
+   "qualname": "snelcode",
+   "kind": "function",
+   "lines": [27, 35],
+   "params": [
+    {"name": "buf", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Na elk getypt teken: e' wordt é (ook E' wordt É), e` è …; soeur wordt sœur (`oe_woord`). Wat geen snelcode is, blijft staan.",
+   "explanation": "After each typed character: replaces a quick code at the end (e' → é, e` → è, c, → ç …) and turns a whole œ word into its œ spelling.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/accenten.py::oe_woord", "lines": [35]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.toets", "lines": [226]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag._stel_gewoon.toets", "lines": [155]},
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.toets", "lines": [321]},
+    {
+     "caller": "tests/test_f1_frans.py::TestAccenten.test_snelcodes",
+     "lines": [41, 42, 43, 44, 45, 46, 47, 48, 49]
+    },
+    {"caller": "tests/test_f9_frans.py::TestOeTypen.typ", "lines": [182]}
+   ]
+  },
+  {
+   "name": "oe_woord",
+   "qualname": "oe_woord",
+   "kind": "function",
+   "lines": [38, 47],
+   "params": [
+    {"name": "buf", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Staat er op het einde een heel woord met oe dat met œ geschreven wordt (soeur, Coeur, oeuf), dan wordt het œ. Alleen die woorden: poème en Noël hebben geen œ. In de ASCII-modus niet (daar staat œ er toch als oe).",
+   "explanation": "Replaces oe by œ when the text ends in a known œ word (sœur, cœur, œuf); not in ASCII mode.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "m.start",
+     "lines": [47],
+     "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
+     "candidates_count": 2
+    }
+   ],
+   "external_calls": [".group", ".search"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/accenten.py::snelcode", "lines": [35]}
+   ]
+  },
+  {
+   "name": "zonder_accent",
+   "qualname": "zonder_accent",
+   "kind": "function",
+   "lines": [50, 53],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De letters zonder accent (é → e, ç → c, œ → oe).",
+   "explanation": "The text without accents (é → e, ç → c, œ → oe).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["unicodedata.category", "unicodedata.normalize"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "docs/tools/scenarios.py::_", "lines": [1332]},
+    {"caller": "docs/tools/scenarios.py::_met_accent", "lines": [1318]},
+    {"caller": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [84]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::<module>", "lines": [83]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.nakijken", "lines": [189]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::lees_getal", "lines": [89]},
+    {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes.botst", "lines": [40]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_diagnose_pc", "lines": [329]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [268, 270, 276]},
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.diagnose", "lines": [219, 220, 225]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::diagnose_vorm", "lines": [226]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::klinker", "lines": [99]},
+    {"caller": "tests/test_f1_frans.py::TestAccenten.test_normaal_en_gelijk", "lines": [60]},
+    {
+     "caller": "tests/test_f2_frans.py::TestNakijken.test_ascii_geen_keuzes_die_gelijk_lijken",
+     "lines": [182]
+    }
+   ]
+  },
+  {
+   "name": "normaal",
+   "qualname": "normaal",
+   "kind": "function",
+   "lines": [56, 60],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Zo kijken we na: kleine letters, ’ → ', œ → oe, geen spatie na l' (of j', d'), geen . ! ? op het einde.",
+   "explanation": "The form used for checking: lower case, one kind of apostrophe, œ → oe, no space after l', j', d', no final . ! ?.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["re.sub"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/accenten.py::gelijk", "lines": [83]},
+    {"caller": "leeravontuur/kern/frans/accenten.py::lidwoord", "lines": [65]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.bij_juist", "lines": [200]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.lees_vraag", "lines": [176]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::sleutel", "lines": [69]},
+    {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.lees_vraag", "lines": [54]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_stap", "lines": [418, 424]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [263, 268]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [244]},
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.diagnose", "lines": [219, 220, 225]},
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.lees_vraag", "lines": [208]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::Tabel.cel_juist", "lines": [666]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::Tabel.diagnose", "lines": [680]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::Tabel.lees_vraag", "lines": [658]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::_Werkwoorden.lees_vraag", "lines": [533]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::diagnose_stap", "lines": [354]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::diagnose_vorm", "lines": [223, 226]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::nakijken", "lines": [201]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.lees_vraag", "lines": [252]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.vraag", "lines": [227]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::juiste_frans", "lines": [127]},
+    {"caller": "tests/test_f1_frans.py::TestAccenten.test_normaal_en_gelijk", "lines": [55, 56]}
+   ]
+  },
+  {
+   "name": "lidwoord",
+   "qualname": "lidwoord",
+   "kind": "function",
+   "lines": [63, 73],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(lidwoord, de rest): \"le chien\" → (\"le\", \"chien\"), \"l'école\" → (\"l'\", \"école\"), \"chien\" → (None, \"chien\").",
+   "explanation": "Splits a French noun phrase into (article, rest); (None, text) without an article.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [65]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/accenten.py::kaal", "lines": [78]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.diagnose_frans", "lines": [295, 297]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::juiste_frans", "lines": [128]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::lidw", "lines": [92]},
+    {"caller": "tests/test_f1_frans.py::TestAccenten.test_lidwoord", "lines": [63, 64, 65, 66, 67, 68]},
+    {"caller": "tests/test_f2_frans.py::A_lidwoord", "lines": [123]}
+   ]
+  },
+  {
+   "name": "kaal",
+   "qualname": "kaal",
+   "kind": "function",
+   "lines": [76, 78],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het woord zonder lidwoord.",
+   "explanation": "The word without its article.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/accenten.py::lidwoord", "lines": [78]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.vraag", "lines": [226]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::juiste_frans", "lines": [127]},
+    {"caller": "tests/test_f1_frans.py::TestAccenten.test_lidwoord", "lines": [69]}
+   ]
+  },
+  {
+   "name": "gelijk",
+   "qualname": "gelijk",
+   "kind": "function",
+   "lines": [81, 84],
+   "params": [
+    {"name": "a", "kind": "positional", "default": null, "annotation": null},
+    {"name": "b", "kind": "positional", "default": null, "annotation": null},
+    {"name": "accenten", "kind": "positional", "default": "True", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Zijn a en b hetzelfde (na normaal)? accenten=False: zonder op de accenten te letten (de ASCII-modus).",
+   "explanation": "Whether two texts are the same after normalising; optionally without looking at accents.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [83]},
+    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [84]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.diagnose", "lines": [65, 67]},
+    {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.nakijken", "lines": [59]},
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.diagnose", "lines": [216]},
+    {"caller": "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.nakijken", "lines": [211]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::_gelijk", "lines": [193, 196]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.ander_woord", "lines": [286]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.andere.kan", "lines": [196]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.bij_juist", "lines": [323]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.diagnose_frans", "lines": [293, 298, 300]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.nakijken", "lines": [260]},
+    {"caller": "tests/test_f1_frans.py::TestAccenten.test_normaal_en_gelijk", "lines": [57, 58, 59]},
+    {
+     "caller": "tests/test_f1_frans.py::TestLijst.test_elk_woord_heeft_drie_foute_keuzes_die_echt_fout_zijn",
+     "lines": [119]
+    }
+   ]
+  }
+ ]
+}

@@ -3,8 +3,8 @@
  "path": "leeravontuur/inhoud/avatar/onderdelen.json",
  "kind": "json",
  "layer": "inhoud",
- "lines": 558,
- "source_sha256": "1a5bc3ad9dcdedc14791637b4409146314fc54e5bb9059fb687f412f49e72304",
+ "lines": 901,
+ "source_sha256": "7ace6eadc90c5a5d80a1952b33324bb88fc6e990aff4542c3d9557c9d558dabc",
  "purpose": "The avatar parts as pixel art: palette, body colours, body shapes with anchors, eyes, ears, nose, expressions, hair, hats and accessories.",
  "details": "Loaded by kern/avatar.py (BESTAND) and drawn by terminal/avatar.py. Every part is a small grid of letters; each letter is a colour of the 'palet' ('.' = transparent, K body colour, D darker, L lighter). Eyes, ears, mouth and glasses are placed on the anchors of the chosen body shape. Names inside are stored ids (kept in the child's saved avatar and purchases): never rename them. Prices live in winkel.json.",
  "keys": [
@@ -18,6 +18,10 @@
   "uitdrukkingen",
   "haar",
   "hoed",
+  "gezicht",
+  "kleding",
+  "hand",
+  "aura",
   "accessoire"
  ],
  "shape": {
@@ -68,6 +72,19 @@
     "naam": "string",
     "pixels": {"$list": 3, "$items": "string"},
     "rechts": {"$list": 3, "$items": "string"}
+   },
+   "lachend": {
+    "naam": "string",
+    "pixels": {"$list": 3, "$items": "string"}
+   },
+   "vierkant": {
+    "naam": "string",
+    "pixels": {"$list": 3, "$items": "string"}
+   },
+   "verschillend": {
+    "naam": "string",
+    "pixels": {"$list": 3, "$items": "string"},
+    "rechts": {"$list": 3, "$items": "string"}
    }
   },
   "oren": {
@@ -86,6 +103,18 @@
    "geen": {
     "naam": "string",
     "pixels": {"$list": 0}
+   },
+   "hang": {
+    "naam": "string",
+    "pixels": {"$list": 5, "$items": "string"}
+   },
+   "blad": {
+    "naam": "string",
+    "pixels": {"$list": 4, "$items": "string"}
+   },
+   "vleermuis": {
+    "naam": "string",
+    "pixels": {"$list": 4, "$items": "string"}
    }
   },
   "neus": {"$list": 1, "$items": "string"},
@@ -132,6 +161,31 @@
     "naam": "string",
     "kleur": "string",
     "pixels": {"$list": 3, "$items": "string"}
+   },
+   "krullen": {
+    "naam": "string",
+    "kleur": "string",
+    "pixels": {"$list": 4, "$items": "string"}
+   },
+   "vlechten": {
+    "naam": "string",
+    "kleur": "string",
+    "pixels": {"$list": 4, "$items": "string"}
+   },
+   "paardenstaart": {
+    "naam": "string",
+    "kleur": "string",
+    "pixels": {"$list": 4, "$items": "string"}
+   },
+   "lang": {
+    "naam": "string",
+    "kleur": "string",
+    "pixels": {"$list": 5, "$items": "string"}
+   },
+   "zijscheiding": {
+    "naam": "string",
+    "kleur": "string",
+    "pixels": {"$list": 4, "$items": "string"}
    }
   },
   "hoed": {
@@ -158,6 +212,140 @@
    "koksmuts": {
     "naam": "string",
     "pixels": {"$list": 4, "$items": "string"}
+   },
+   "bloemenkrans": {
+    "naam": "string",
+    "pixels": {"$list": 3, "$items": "string"}
+   },
+   "koptelefoon": {
+    "naam": "string",
+    "pixels": {"$list": 5, "$items": "string"}
+   },
+   "tovenaar": {
+    "naam": "string",
+    "pixels": {"$list": 5, "$items": "string"}
+   },
+   "cowboy": {
+    "naam": "string",
+    "pixels": {"$list": 4, "$items": "string"}
+   },
+   "ruimtehelm": {
+    "naam": "string",
+    "pixels": {"$list": 8, "$items": "string"}
+   },
+   "komeetkroon": {
+    "naam": "string",
+    "pixels": {"$list": 4, "$items": "string"}
+   }
+  },
+  "gezicht": {
+   "sproeten": {
+    "naam": "string",
+    "anker": "string",
+    "dy": "number",
+    "dx": "number",
+    "pixels": {"$list": 1, "$items": "string"}
+   },
+   "blozende_wangen": {
+    "naam": "string",
+    "anker": "string",
+    "dy": "number",
+    "dx": "number",
+    "pixels": {"$list": 1, "$items": "string"}
+   },
+   "sticker": {
+    "naam": "string",
+    "anker": "string",
+    "dy": "number",
+    "dx": "number",
+    "pixels": {"$list": 1, "$items": "string"}
+   },
+   "pleister": {
+    "naam": "string",
+    "anker": "string",
+    "dy": "number",
+    "dx": "number",
+    "pixels": {"$list": 2, "$items": "string"}
+   },
+   "kattenstrepen": {
+    "naam": "string",
+    "anker": "string",
+    "dy": "number",
+    "dx": "number",
+    "pixels": {"$list": 2, "$items": "string"}
+   },
+   "schminkstreep": {
+    "naam": "string",
+    "anker": "string",
+    "dy": "number",
+    "dx": "number",
+    "pixels": {"$list": 2, "$items": "string"}
+   },
+   "sterrenbeeld": {
+    "naam": "string",
+    "anker": "string",
+    "dy": "number",
+    "dx": "number",
+    "pixels": {"$list": 3, "$items": "string"}
+   }
+  },
+  "kleding": {
+   "sjaal": {
+    "naam": "string",
+    "anker": "string",
+    "dy": "number",
+    "dx": "number",
+    "pixels": {"$list": 2, "$items": "string"}
+   },
+   "vlinderdas": {
+    "naam": "string",
+    "anker": "string",
+    "dy": "number",
+    "dx": "number",
+    "pixels": {"$list": 3, "$items": "string"}
+   },
+   "hoodie": {
+    "naam": "string",
+    "anker": "string",
+    "dy": "number",
+    "dx": "number",
+    "pixels": {"$list": 2, "$items": "string"}
+   },
+   "cape": {
+    "naam": "string",
+    "anker": "string",
+    "dy": "number",
+    "dx": "number",
+    "pixels": {"$list": 3, "$items": "string"}
+   }
+  },
+  "hand": {
+   "boek": {
+    "naam": "string",
+    "anker": "string",
+    "dy": "number",
+    "dx": "number",
+    "pixels": {"$list": 4, "$items": "string"}
+   },
+   "bloem": {
+    "naam": "string",
+    "anker": "string",
+    "dy": "number",
+    "dx": "number",
+    "pixels": {"$list": 4, "$items": "string"}
+   },
+   "kompas": {
+    "naam": "string",
+    "anker": "string",
+    "dy": "number",
+    "dx": "number",
+    "pixels": {"$list": 5, "$items": "string"}
+   }
+  },
+  "aura": {
+   "aurora": {
+    "naam": "string",
+    "pixels": {"$list": 16, "$items": "string"}
    }
   },
   "accessoire": {
