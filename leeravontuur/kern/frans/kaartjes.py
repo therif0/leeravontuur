@@ -43,6 +43,15 @@ class FransKaartjes(Kaartjes):
             uit = [k for k in uit if not botst(k)] or uit
         return uit
 
+    def uitleg(self, v):
+        """Zo kan het: op Moeilijk zonder de Nederlandse betekenis (F4 toont ze; taalniveau.zonder_vertaling)."""
+        k = self.k(v)
+        nl = set()
+        for sleutel, x in k.items():
+            if "nl" in sleutel:
+                nl |= {str(y).strip() for y in (x if isinstance(x, list) else [x])}
+        return [T.zonder_vertaling(r, nl) for r in super().uitleg(v)]
+
     def frans(self, k, v, taal):
         """Frans in het Frans (#180): de vraag v (kaartje k) op Normaal of Moeilijk (taal = taalniveau.NORMAAL of
         MOEILIJK): een tekst of een dict met de velden die anders zijn (taalniveau.zet_talen). None = zoals

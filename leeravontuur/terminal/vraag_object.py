@@ -149,8 +149,9 @@ class ObjectVraag:
         vy = links.y + 1 + groot      # de vraag, op een band (op een groot scherm 3 rijen hoog)
         vraag = vraag_regels(ruim(tekens.markeer(v.tekst, v.nadruk)), links.w - 8)
         oy = vy + 1 + len(vraag) + groot  # het object, na een lege rij
-        melding = getattr(self, "kans_melding", "") or obj.melding
-        open_tip = obj.hulp(o) if bezig and tip and self.hulp.tips else ""
+        melding = self.taal(getattr(self, "kans_melding", "") or obj.melding)
+        open_tip = self.taal(obj.hulp(o)) if bezig and tip and self.hulp.tips else ""
+        kop, uitleg = self.taal(kop), self.taal(list(uitleg))   # Frans op Moeilijk: in het Frans (#180)
         tip_h = self.tip_rijen(links, open_tip)
         alles = [] if bezig else [(kop, rol), ("", "")] + list(uitleg)  # na het nakijken: de kop en de uitleg
         if (open_tip or alles) and not groot:  # past de open tip (of de uitleg) zelfs zonder lege rijen en hint niet
@@ -231,8 +232,9 @@ class ObjectVraag:
             tekst, trol = GEEN_TIPS, "dim"
         elif tip:
             tekst, trol = obj.hulp(o), "accent"
-            if spiek and len(regels(tekst + KORT_HULP, tw)) <= r.h - 2:
+            if spiek and len(regels(self.taal(tekst + KORT_HULP), tw)) <= r.h - 2:
                 tekst += KORT_HULP
+            tekst = self.taal(tekst)
         else:
             tekst, trol = GEEN_TIP.get(v.invoer, "F1 = een tip."), "dim"
         self.teken_tipvak(r, "Tip", "F1" if self.hulp.tips else "", tekst, trol)

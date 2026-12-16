@@ -399,7 +399,7 @@ def kort(zin, stap):
 def uitleg(zin):
     uit = []
     if zin.kies_ww and zin.nl:
-        uit.append(f"‘{zin.nl}’ = ‘{zin.vol()}’")
+        uit.append(T.tweetalig(f"‘{zin.nl}’ = ‘{zin.vol()}’", f"‘{zin.vol()}’"))
         if zin.leeftijd_val:
             uit.append("In het Frans héb je een leeftijd, honger, dorst of koud: avoir.")
     elif zin.o.lower() != zin.vnw:

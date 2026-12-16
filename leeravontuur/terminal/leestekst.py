@@ -183,6 +183,7 @@ class LeestekstScherm:
     def teken_leestekst(self, o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg,
                         gezicht, ballon, spring):
         s = self.s
+        uitleg = self.taal(list(uitleg))   # Frans op Moeilijk: de hulp in het Frans (#180)
         ind = self.indeling_leestekst()
         links, b = ind.links, ind.links.binnen
         bezig = goed is None
@@ -192,15 +193,15 @@ class LeestekstScherm:
         from .vraag_object import vraag_regels  # hier pas: vraag_object kent dit scherm via werkwijze
         vraag = vraag_regels(v.tekst, links.w - 8)
         keuzes = obj.regels(None if bezig else goed)
-        melding = getattr(self, "kans_melding", "") or obj.melding
+        melding = self.taal(getattr(self, "kans_melding", "") or obj.melding)
         mel = melding_regels(melding, b.w, I.MELDING_ONDER_MAX) if bezig and melding else []
         hint = hint_regels(obj.hint, b.w)[:2] if bezig else []
         vraag_h = 2 + len(vraag) + (1 + len(keuzes) if keuzes else 0) + (1 + len(mel) + len(hint) if bezig else 0)
-        tiptekst = obj.tiptekst + (KORT_HULP if spiek and obj.tips_op else "") if obj.tiptekst else ""
+        tiptekst = self.taal(obj.tiptekst + (KORT_HULP if spiek and obj.tips_op else "")) if obj.tiptekst else ""
         if bezig:
             onder_h = 2 + min(3, len(regels(tiptekst, b.w))) if self.hulp.tips and tiptekst else 3
         else:
-            onder = [(kop, rol), ("", "")] + list(uitleg)
+            onder = [(self.taal(kop), rol), ("", "")] + list(uitleg)
             onder_h = 2 + len(uitleg_regels(onder, b.w))
         tekst_h = links.h - vraag_h - onder_h
         while tekst_h < TEKST_MIN_H + 2 and hint:  # te weinig plaats: eerst de hint weg (de tip vroeg het kind zelf)
@@ -236,7 +237,8 @@ class LeestekstScherm:
             elif not self.hulp.tips:
                 self.teken_tipvak(onder_r, "Tip", "", GEEN_TIPS, "dim")
             elif obj.tiptekst:
-                self.teken_tipvak(onder_r, f"Tip {obj.tip_nr} van {len(obj.tips)}", "F1", tiptekst, "accent")
+                self.teken_tipvak(onder_r, self.taal(f"Tip {obj.tip_nr} van {len(obj.tips)}"), "F1", tiptekst,
+                                  "accent")
             else:
                 self.teken_tipvak(onder_r, "Tip", "F1", f"F1 = tip 1 van {len(obj.tips)}" +
                                   (", daarna de leerstof." if spiek else "."), "dim")
