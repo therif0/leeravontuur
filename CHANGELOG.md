@@ -2,6 +2,20 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.12 — Getallenkennis
+Een nieuw onderwerp in **Wiskunde › Getallen**, net onder Plaatswaarde: **Getallenkennis**. Daar oefen je alleen de
+getallenrelaties, zoals "75 000 is … keer 25 000", "75 000 is … minder dan 100 000" en "60 000 is 35 D meer dan …",
+en de spin (één getal in het midden, elke poot zegt het op een andere manier).
+- Dezelfde vragen, uitleg en tips als in Plaatswaarde, per leerjaar: tot 1 000 in het 3de, tot 10 000 in het 4de,
+  tot 100 000 en 1 000 000 in het 5de, en in het 6de ook met kommagetallen (0,25 is … minder dan 1).
+- **Plaatswaarde** blijft zoals het was: daar komen die vragen nog altijd tussen de andere.
+- Een uitgebreide **leerstof** (kopje GETALLENKENNIS op de spiekbrief van Getallen): de plaatsen (H, D, TD, HD) en
+  hoeveel nullen ze hebben, meer dan en minder dan (zoek je het grote of het kleine getal, en wanneer is het net
+  omgekeerd), het verschil, keer, dubbel, helft en deel, handige getallen om te onthouden (25 000 + 75 000 =
+  100 000) en de spin, telkens met een voorbeeld en een controle.
+- De leerstof breekt een getal nooit meer in twee: "10 000" blijft op één regel, ook in het smalle vak naast de vraag.
+- **Gemengd** van Getallen neemt Getallenkennis mee.
+
 ## 0.99.11 — Frans in het Frans: Cultuur
 De derde stap van "Frans in het Frans" (#180): de 83 vragen van **Cultuur** (Waar spreekt men Frans?, België, Wist
 je dat?) staan nu ook in het Frans.
