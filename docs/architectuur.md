@@ -218,7 +218,10 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   - **Gemengd in het menu van een domein** (0.57, Taal › Spelling › Gemengd): een `Onderwerp` zonder eigen opslag
     met de modus `modi.gemengd(domein_id)` → `Gemengd.domein`: dezelfde reeks met dat ene domein als thema,
     `DOMEIN_AANTAL` (10) vragen; met één thema geldt `MAX_NA_ELKAAR` per vaardigheid. Verder kent ze
-    (`{"onderwerp": "gemengd", "domein": …}`);
+    (`{"onderwerp": "gemengd", "domein": …}`). Eén helper maakt dat item voor elk vak:
+    `curriculum.gemengd_onderwerp(domein_id, label, id_=None)` (label `curriculum.GEMENGD`); sinds 0.99.8 ook onderaan
+    elk domein van Wiskunde. Is `<domein>.gemengd` al bezet (Hoofdrekenen: dat is Snel gemengd, snelrekenen), dan
+    krijgt het item een eigen id (`wiskunde.hoofdrekenen.door_elkaar`) en onthoudt Verder dat item via `menu`;
   - **een examen bouwen** = de ouder kiest thema's/onderwerpen en het aantal, een `Reeksplan` met `Hulp.EXAMEN`,
     dezelfde speler, en de `Uitslag` bewaren (dan pas een migratie). "Fris houden" (`herhaling.FRIS_HOUDEN`, na
     `FRIS_DAGEN`) staat ook in het rapport.

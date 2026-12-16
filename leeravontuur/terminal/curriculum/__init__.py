@@ -15,6 +15,7 @@ TOETS = {"vrij": "v", "60s": "t", "20sommen": "z", "tabel": "h"}
 SPIEK_TOETS = "s"
 ENTER = ("reeks", "60s", "20sommen")
 MAX_PER_MENU = 10  # de cijfertoetsen 1–9 en 0 kiezen hoogstens 10 keuzes
+GEMENGD = "Gemengd"  # het label van Gemengd onderaan een domein (gemengd_onderwerp)
 
 
 @dataclass(frozen=True)
@@ -49,6 +50,17 @@ class Vak:
     label: str
     domeinen: tuple = field(default_factory=tuple)
     uitleg: str = ""
+
+
+def gemengd_onderwerp(domein_id, label, id_=None):
+    """Gemengd onderaan een domein (Taal, Frans, Wiskunde): de onderwerpen van dat domein door elkaar (een reeks).
+    id_: een eigen menu-id als <domein>.gemengd al bezet is (Hoofdrekenen: dat is Snel gemengd); "Verder" komt dan
+    via `menu` op dit item terug."""
+    from . import modi as M
+    gewoon = f"{domein_id}.gemengd"
+    id_ = id_ or gewoon
+    return Onderwerp(id_, GEMENGD, {"reeks": M.gemengd(domein_id, None if id_ == gewoon else id_)}, None, (),
+                     f"alles van {label} door elkaar")
 
 
 def _vakken():

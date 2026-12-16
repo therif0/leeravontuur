@@ -13,7 +13,7 @@ from ...kern.taal import woordenschat as WD
 from ...kern.taal import woordsoorten as WS
 from ...kern.taal import zinnen_bouwen as ZB
 from ...kern.taal import zinsontleding as ZO
-from . import Domein, Onderwerp, Spiekbrief, Vak
+from . import Domein, Onderwerp, Spiekbrief, Vak, gemengd_onderwerp
 from . import modi as M
 
 ZINSONTLEDING = "Zinsontleding"
@@ -36,8 +36,7 @@ TAAL = Vak("taal", "Taal", (
         oefenaar("zinsontleding.soorten", "Soorten zinnen", ZB.SOORTEN_ZINNEN, ZINSONTLEDING, "Soorten zinnen"),
         oefenaar("zinsontleding.bouwen", "Zin bouwen", ZB.ZIN_BOUWEN, ZINSONTLEDING, "Zin bouwen"),
         oefenaar("zinsontleding.verbinden", "Zinnen verbinden", SC.ZINNEN_VERBINDEN, ZINSONTLEDING, "Zinnen verbinden"),
-        Onderwerp("taal.zinsontleding.gemengd", "Gemengd", {"reeks": M.gemengd("taal.zinsontleding")}, None, (),
-                  "alles van Zinsontleding door elkaar"),
+        gemengd_onderwerp("taal.zinsontleding", "Zinsontleding"),
     ), "zinsdelen, soorten zinnen, zin bouwen, verbinden", demo=True),
     Domein("taal.werkwoordspelling", WERKWOORDSPELLING, (
         oefenaar("werkwoordspelling.tt", "Tegenwoordige tijd", WW.TEGENWOORDIGE_TIJD, WERKWOORDSPELLING,
@@ -69,8 +68,7 @@ TAAL = Vak("taal", "Taal", (
                  "Hoofdletters en leestekens"),
         oefenaar("spelling.tekens", "Trema, apostrof, koppelteken", SP.TEKENS, SPELLING, "Trema, apostrof, koppelteken"),
         oefenaar("spelling.leenwoorden", "Leenwoorden", SP.LEENWOORDEN, SPELLING, "Leenwoorden"),
-        Onderwerp("taal.spelling.gemengd", "Gemengd", {"reeks": M.gemengd("taal.spelling")}, None, (),
-                  "alles van Spelling door elkaar"),
+        gemengd_onderwerp("taal.spelling", "Spelling"),
     ), "meervoud, verkleinwoord, ei/ij, au/ou …"),
     Domein("taal.woordenschat", WOORDENSCHAT, (
         oefenaar("woordenschat.synoniemen", "Synoniemen en tegenstellingen", WD.SYNONIEMEN, WOORDENSCHAT,
@@ -81,8 +79,7 @@ TAAL = Vak("taal", "Taal", (
         oefenaar("woordenschat.taal_en_mensen", "Taal en mensen", WD.TAAL_EN_MENSEN, WOORDENSCHAT, "Taal en mensen"),
         oefenaar("woordenschat.woordenboek", "Alfabet en woordenboek", WB.WOORDENBOEK, WOORDENSCHAT,
                  "Alfabet en woordenboek"),
-        Onderwerp("taal.woordenschat.gemengd", "Gemengd", {"reeks": M.gemengd("taal.woordenschat")}, None, (),
-                  "alles van Woordenschat door elkaar"),
+        gemengd_onderwerp("taal.woordenschat", "Woordenschat"),
     ), "synoniemen, uitdrukkingen, woordenboek …"),
     Domein("taal.lezen", "Begrijpend lezen", (
         Onderwerp("taal.lezen.teksten", "Teksten lezen",

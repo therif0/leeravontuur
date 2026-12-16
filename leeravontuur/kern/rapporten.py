@@ -248,7 +248,7 @@ def regels(r, indeling=None):
         def regel(label, item):
             bron, pv = item
             if bron.startswith("snelrekenen."):
-                return _onderwerp_regels(f"{label}, snelrekenen", pv, "    ", "sommen", kort=True)
+                return _onderwerp_regels(_snel(label), pv, "    ", "sommen", kort=True)
             return _onderwerp_regels(label, pv, "    ", kort=True)
         rang = _rang(indeling)
         uit += _per_domein(sorted(r.per_vaardigheid.items(), key=lambda x: rang(x[0])), indeling, regel)
@@ -267,6 +267,11 @@ def regels(r, indeling=None):
     return uit
 
 
+def _snel(label):
+    """Het label van snelrekenen onder zijn onderwerp: "Tafels, snelrekenen", maar "Snel gemengd" blijft zo."""
+    return label if "snel" in label.lower() else f"{label}, snelrekenen"
+
+
 def _status_regels(r, indeling=None):
     """Status per vaardigheid (los van de periode) en de herhaalbak; met een indeling per vak en domein.
     Snelrekenen heeft een eigen regel (onder zijn onderwerp); met een indeling past elke regel in de lezer."""
@@ -280,7 +285,7 @@ def _status_regels(r, indeling=None):
         bron, (_, st, n, laatst, pct) = item
         snel = bron.startswith("snelrekenen.")
         if snel and indeling is not None:
-            label = f"{label}, snelrekenen"
+            label = _snel(label)
         rol = {herhaling.BEHEERST: "goed", herhaling.NIET_GEZIEN: "dim", herhaling.FRIS_HOUDEN: "accent"}.get(st, "")
         if not n:
             return [(f"{inspring}{label}: {st}", rol)]

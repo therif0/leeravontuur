@@ -1,6 +1,6 @@
 # Snelrekenen
 
-**Waar:** hoofdmenu → **3. Wiskunde** → **Hoofdrekenen** → *Optellen en aftrekken*, *Tafels* of *Gemengd*, met de
+**Waar:** hoofdmenu → **3. Wiskunde** → **Hoofdrekenen** → *Optellen en aftrekken*, *Tafels* of *Snel gemengd*, met de
 toets `T` (60 seconden) of `Z` (20 sommen) · [← terug naar de inhoud](README.md)
 
 Tegen de klok rekenen, om de basis vlot te krijgen. De vragen komen uit [Hoofdrekenen](wiskunde/hoofdrekenen.md),
@@ -11,7 +11,7 @@ op het leerjaar van het kind, zonder klad, tips of tweede kans: hier gaat het om
 **Wat?** Bij drie onderwerpen van Hoofdrekenen staat onderaan de toetsen `[T] 60 s` en `[Z] 20 sommen`:
 - **Optellen en aftrekken**: plus en min uit het hoofd.
 - **Tafels**: maal- en deeltafels.
-- **Gemengd**: tafels, plus en min, verdubbelen en halveren door elkaar (hier is er alleen snelrekenen: Enter start
+- **Snel gemengd**: tafels, plus en min, verdubbelen en halveren door elkaar (hier is er alleen snelrekenen: Enter start
   de 60 seconden).
 
 **Hoe?**

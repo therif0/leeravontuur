@@ -3,7 +3,7 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of gebruik **Zeg het ons** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.7.
+de map van het programma. Nagekeken tegen versie 0.99.8.
 
 ## 1. Starten en kind
 - [ ] Dubbelklik op **leeravontuur-win.bat** (Windows) of **leeravontuur-linux.sh** (Linux): het programma start.
@@ -147,9 +147,12 @@ de map van het programma. Nagekeken tegen versie 0.99.7.
 - [ ] **Tijd, geld en snelheid → Snelheid, Enter** (kind van het 5de): "Hoe moeilijk?" staat op Moeilijk en Enter
   start meteen. Makkelijk kiezen zegt "Dit oefen je pas vanaf het 6de leerjaar. Kies Moeilijk."
 - [ ] **Hoofdrekenen → Tafels, toets T (60 seconden):** de klok loopt, op het einde een overzicht met je records.
-  **Z** = 20 sommen. **Hoofdrekenen → Gemengd** heeft alleen snelrekenen (Enter = 60 seconden).
+  **Z** = 20 sommen. **Hoofdrekenen → Snel gemengd** heeft alleen snelrekenen (Enter = 60 seconden).
 - [ ] Zet bij de ouder de timer uit (Ouders › Kinderen › Timer zichtbaar): nergens nog `[T]`, en Enter bij
-  Hoofdrekenen › Gemengd start 20 sommen. Zet hem daarna terug.
+  Hoofdrekenen › Snel gemengd start 20 sommen. Zet hem daarna terug.
+- [ ] **Wiskunde › Cijferen › Gemengd** (onderaan, ook in elk ander domein van Wiskunde): 10 vragen, + − × en de
+  staartdeling door elkaar (alleen wat het kind al eens oefende); boven elke vraag staat het onderwerp. Daarna staat
+  bij ▶ Verder "cijferen gemengd · 10 vragen".
 - [ ] **Herhalen** is een menu: "Mijn herhaalvragen (n)" en "Gemengd oefenen".
 - [ ] **Herhalen › Gemengd oefenen** (op een kopie, `LEERAVONTUUR_DATA`):
   - [ ] De thema's van de drie vakken staan in een afvinklijst; in een klein venster schuift de lijst mee

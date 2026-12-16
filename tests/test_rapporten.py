@@ -244,7 +244,7 @@ class TestIndeling(unittest.TestCase):
         self.assertEqual(tekst[i + 1], "      reeks van 10 3")
         self.assertEqual(tekst[i + 2], "    Tafels, snelrekenen: 4 sommen, 100 % juist, gemiddeld 2 s")
         self.assertEqual(tekst[i + 3], "      60 seconden 4")
-        self.assertIn("    Gemengd, snelrekenen: 3 sommen, 67 % juist, gemiddeld 2 s", tekst)
+        self.assertIn("    Snel gemengd: 3 sommen, 67 % juist, gemiddeld 2 s", tekst)
         self.assertIn("    Optellen en aftrekken: 2 vragen, 50 % juist, gemiddeld 2 s", tekst)
         self.assertFalse(any("Verdubbelen" in t for t in tekst))  # zijn som hoort bij Gemengd
         self.assertLess(tekst.index("  Wiskunde › Hoofdrekenen"), tekst.index("  Wiskunde › Meten"))
@@ -281,7 +281,7 @@ class TestIndeling(unittest.TestCase):
         self.assertEqual(tekst[i + 1:i + 4], ["      3 vragen · laatst 20/10/2026 · laatste 20: 67 % juist",
                                               "    Tafels, snelrekenen: bezig",
                                               "      4 sommen · laatst 20/10/2026 · laatste 20: 100 % juist"])
-        self.assertIn("    Gemengd, snelrekenen: bezig", tekst)
+        self.assertIn("    Snel gemengd: bezig", tekst)
         self.assertFalse(any("Plus en min, snelrekenen" in t or "Optellen en aftrekken, snelrekenen" in t
                              for t in tekst))  # nog geen snelronde plus en min: geen regel
         plat = self.deel(rapporten.regels(self.r), "STATUS PER VAARDIGHEID (alle tijd)")

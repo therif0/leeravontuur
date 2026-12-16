@@ -1,12 +1,12 @@
 """Frans (F1–F9, vanaf 0.66; de kaart: werk/frans/README.md): de domeinen en onderwerpen in de volgorde van het menu.
 
-Wat nog niet gebouwd is, staat er al als een domein zonder onderwerpen: in het menu in het grijs ("komt binnenkort").
 Frans begint in het 5de leerjaar; de niveaus heten daarom "begin Frans", "5de leerjaar" … (kern/frans/woordenschat.py).
 """
 
 from ...kern.frans import getallen as FG, lidwoorden as FL, tijden as FT, werkwoorden as FWW, woordenschat as FW, woordveld as FV
 from ...kern.frans import cultuur as FC, lezen as FLZ, uit_het_hoofd as UH, voornaamwoorden as FVN, zinnen as FZ
 from . import Domein, Onderwerp, Spiekbrief, Vak
+from . import gemengd_onderwerp as gemengd
 from . import modi as M
 
 WOORDENSCHAT = "Woordenschat"
@@ -53,12 +53,6 @@ UITLEG = {"frans.woordenschat.getallen": "0 tot 100, septante en nonante",
           "frans.cultuur.waar": "Frankrijk, Zwitserland, Québec, Afrika",
           "frans.cultuur.belgie": "drie landstalen, septante, le dîner",
           "frans.cultuur.weetjes": "Kuifje, de saxofoon, la galette des rois"}
-
-
-def gemengd(domein_id, label):
-    """Gemengd onderaan een domein (zoals bij Taal): de onderwerpen van dat domein door elkaar."""
-    return Onderwerp(f"{domein_id}.gemengd", "Gemengd", {"reeks": M.gemengd(domein_id)}, None, (),
-                     f"alles van {label} door elkaar")
 
 
 def van_buiten(kern):
