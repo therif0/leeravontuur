@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/wiskunde/getallen.py",
  "kind": "python",
  "layer": "kern",
- "lines": 1063,
- "source_sha256": "5406de7aed6f2a7e74b3168d6424d24d42d5e5067efc1606ce4748067530f95b",
+ "lines": 1076,
+ "source_sha256": "710b9681cd89b4085b64358453cf5bf2f175aa44910102627d9ee68e8b2b2e33",
  "purpose": "The topics of the domain 'Getallen': place value, rounding, divisibility (with divisors, multiples, primes, gcd and lcm) and the number line.",
  "details": "Four Onderwerp subclasses share a cheat sheet (SPIEKBRIEF) through the helper base class _Getallen: Plaatswaarde (digit at a place, value of a digit, compose a number from place values), Afronden (round to tens, hundreds ... tenths with ROUND_HALF_UP), Deelbaarheid (yes/no divisibility rules, primes, number of divisors, gcd, lcm) and GetallenlijnOnderwerp (read an arrow, point out a number with zoom, jumps, thermometer with negative numbers). Everything uses Decimal. Each topic gives thinking-error codes, explanations and hints, and a repetition group in onderwerp_van_sleutel. Note: PLAATSEN here (power, name, abbreviation, up to millions) overlaps in purpose with modellen.PLAATSEN (power -> (short, long), up to ten millions) which the grid uses.",
  "module_docstring": "Getallen: plaatswaarde, afronden, deelbaarheid (en delers, veelvouden, priemgetallen, ggd, kgv) en de getallenlijn (aflezen, aanduiden met inzoomen, sprongen, thermometer met negatieve getallen).",
@@ -79,6 +79,7 @@
   "tests/test_bouwstenen.py",
   "tests/test_getallen.py",
   "tests/test_getallen_c1.py",
+  "tests/test_getallenkennis.py",
   "tests/test_inzicht.py",
   "tests/test_oefenscherm.py",
   "tests/test_schermen.py",
@@ -89,7 +90,7 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [1059, 1060, 1061, 1062]}
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [1071, 1072, 1073, 1074, 1075]}
    ],
    "unresolved_calls": [],
    "external_calls": ["fractions.Fraction", "range", "sorted"],
@@ -204,37 +205,44 @@
   },
   {
    "name": "PLAATSWAARDE",
-   "line": 1059,
+   "line": 1071,
    "value_type": "Call",
    "value_preview": "Plaatswaarde()",
    "explanation": "The one instance of the place-value topic."
   },
   {
+   "name": "GETALLENKENNIS",
+   "line": 1072,
+   "value_type": "Call",
+   "value_preview": "Getallenkennis()",
+   "explanation": ""
+  },
+  {
    "name": "AFRONDEN",
-   "line": 1060,
+   "line": 1073,
    "value_type": "Call",
    "value_preview": "Afronden()",
    "explanation": "The one instance of the rounding topic."
   },
   {
    "name": "DEELBAARHEID",
-   "line": 1061,
+   "line": 1074,
    "value_type": "Call",
    "value_preview": "Deelbaarheid()",
    "explanation": "The one instance of the divisibility topic."
   },
   {
    "name": "GETALLENLIJN",
-   "line": 1062,
+   "line": 1075,
    "value_type": "Call",
    "value_preview": "GetallenlijnOnderwerp()",
    "explanation": "The one instance of the number-line topic."
   },
   {
    "name": "ALLE",
-   "line": 1063,
+   "line": 1076,
    "value_type": "List",
-   "value_preview": "[PLAATSWAARDE, AFRONDEN, DEELBAARHEID, GETALLENLIJN]",
+   "value_preview": "[PLAATSWAARDE, GETALLENKENNIS, AFRONDEN, DEELBAARHEID, GETALLENLIJN]",
    "explanation": "List of the four topics of this domain."
   }
  ],
@@ -1403,6 +1411,28 @@
      "called_by": []
     }
    ]
+  },
+  {
+   "name": "Getallenkennis",
+   "qualname": "Getallenkennis",
+   "lines": [1061, 1068],
+   "bases": ["Plaatswaarde"],
+   "decorators": [],
+   "docstring": "Alleen de getallenrelaties van Plaatswaarde (de vader, 16/12): \"75 000 is … keer 25 000\", \"… minder dan 100 000\", de spin. Dezelfde vragen, uitleg, tips en denkfouten (relaties.py); Plaatswaarde blijft zoals het is. De leerlijn (wiskunde.g…",
+   "explanation": "Only the number relations of Plaatswaarde (75 000 is … less than 100 000, the spider) with its own extended Leerstof.",
+   "attributes": [
+    {"name": "id", "line": 1065, "scope": "class", "value_preview": "'wiskunde.getallen.getallenkennis'"},
+    {"name": "naam", "line": 1066, "scope": "class", "value_preview": "'Getallenkennis'"},
+    {"name": "spiek_kop", "line": 1067, "scope": "class", "value_preview": "'GETALLENKENNIS'"},
+    {
+     "name": "omschrijving",
+     "line": 1068,
+     "scope": "class",
+     "value_preview": "'75 000 is … minder dan 100 000, de spin'"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": []
   }
  ],
  "functions": [

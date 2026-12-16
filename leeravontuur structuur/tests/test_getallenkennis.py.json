@@ -1,0 +1,386 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_getallenkennis.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 105,
+ "source_sha256": "113b77e7159053423274571135f3ad82daeb60c4014e11c6d63399135a371ea4",
+ "purpose": "Tests Getallenkennis: its own topic in Wiskunde › Getallen with only the number relations.",
+ "details": "Checks the id, that every year makes only relatie and spin questions, that Plaatswaarde is unchanged, the 5th-year question with 100 000, grading and the mistake, the own spiekbrief section with an example for every relation form, that a number like 10 000 never breaks over two lines in the Leerstof, the menu position right after Plaatswaarde and a reeks on the fake screen.",
+ "module_docstring": "Getallenkennis (0.99.12, de vader 16/12): een eigen onderwerp in Wiskunde › Getallen, net na Plaatswaarde, met alleen de getallenrelaties (\"75 000 is … keer 25 000\", \"… minder dan 100 000\") en de spin. Plaatswaarde blijft zoals het was.",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "re", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["ONDERWERPEN"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["getallen"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/getallen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["Basis", "naar"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["Basis", "naar"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["relaties"],
+   "alias": null,
+   "line": 64,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/relaties.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.tekst",
+   "names": ["regels"],
+   "alias": null,
+   "line": 81,
+   "resolves_to": ["leeravontuur/terminal/tekst.py"],
+   "internal": true
+  },
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 53, "resolves_to": [], "internal": false}
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "JAREN",
+   "line": 17,
+   "value_type": "Tuple",
+   "value_preview": "('3', '4', '5', '6', 'm1')",
+   "explanation": "The school years tested."
+  },
+  {
+   "name": "GK",
+   "line": 18,
+   "value_type": "Attribute",
+   "value_preview": "G.GETALLENKENNIS",
+   "explanation": "The Getallenkennis topic."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestKern",
+   "qualname": "TestKern",
+   "lines": [21, 87],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The topic in the core.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_geregistreerd_met_eigen_id",
+     "qualname": "TestKern.test_geregistreerd_met_eigen_id",
+     "kind": "method",
+     "lines": [22, 24],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Registered under its own id.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIs"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_alleen_relatie_en_spin_in_elk_leerjaar",
+     "qualname": "TestKern.test_alleen_relatie_en_spin_in_elk_leerjaar",
+     "kind": "method",
+     "lines": [26, 31],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Only relatie and spin in every year.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "G.PLAATSWAARDE.parameters",
+       "lines": [29],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "GK.maak",
+       "lines": [30],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "GK.parameters",
+       "lines": [28, 29],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_plaatswaarde_blijft_zoals_het_was",
+     "qualname": "TestKern.test_plaatswaarde_blijft_zoals_het_was",
+     "kind": "method",
+     "lines": [33, 35],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plaatswaarde keeps all its question kinds.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "G.PLAATSWAARDE.parameters",
+       "lines": [34, 35],
+       "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_5de_leerjaar_met_100_000",
+     "qualname": "TestKern.test_5de_leerjaar_met_100_000",
+     "kind": "method",
+     "lines": [37, 41],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De vraag van de vader: \"75 000 is … minder dan 100 000\" hoort bij het 5de leerjaar.",
+     "explanation": "The 5th year has '… less than 100 000'.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "GK.maak",
+       "lines": [39],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIn", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_nakijken_uitleg_tip_en_denkfout",
+     "qualname": "TestKern.test_nakijken_uitleg_tip_en_denkfout",
+     "kind": "method",
+     "lines": [43, 55],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Grading, explanation, tip and mistake.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "GK.diagnose", "lines": [50, 54], "candidates": [], "candidates_count": 64},
+      {
+       "expr": "GK.maak",
+       "lines": [47],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "GK.nakijken", "lines": [48], "candidates": [], "candidates_count": 22},
+      {"expr": "GK.tip", "lines": [49], "candidates": [], "candidates_count": 56},
+      {"expr": "GK.uitleg", "lines": [49], "candidates": [], "candidates_count": 66}
+     ],
+     "external_calls": [".assertGreater", ".assertIsNone", ".assertTrue", "decimal.Decimal", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_eigen_kopje_op_de_spiekbrief",
+     "qualname": "TestKern.test_eigen_kopje_op_de_spiekbrief",
+     "kind": "method",
+     "lines": [57, 60],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Its own GETALLENKENNIS section on the spiekbrief.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "GK.spiekbrief", "lines": [58], "candidates": [], "candidates_count": 43}
+     ],
+     "external_calls": [".assertIn", ".assertLess"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_leerstof_met_een_voorbeeld_per_soort_vraag",
+     "qualname": "TestKern.test_leerstof_met_een_voorbeeld_per_soort_vraag",
+     "kind": "method",
+     "lines": [62, 77],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De uitgebreide leerstof: voor elke vorm van relaties.py (en elke poot van de spin) een voorbeeld.",
+     "explanation": "The extended Leerstof has an example for every form.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "GK.spiekbrief", "lines": [65], "candidates": [], "candidates_count": 43}
+     ],
+     "external_calls": [".assertGreaterEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_leerstof_breekt_een_getal_nooit",
+     "qualname": "TestKern.test_leerstof_breekt_een_getal_nooit",
+     "kind": "method",
+     "lines": [79, 87],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "In het smalle vak Leerstof (80×24) blijft 10 000 heel: niet \"10\" op de ene regel en \"000\" op de volgende.",
+     "explanation": "10 000 stays whole when the Leerstof wraps.",
+     "calls": [
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [84]}
+     ],
+     "unresolved_calls": [
+      {"expr": "GK.spiekbrief", "lines": [82], "candidates": [], "candidates_count": 43}
+     ],
+     "external_calls": [".assertFalse", "re.match", "re.search", "zip"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestMenu",
+   "qualname": "TestMenu",
+   "lines": [90, 101],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The menu and the screen.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_net_na_plaatswaarde",
+     "qualname": "TestMenu.test_net_na_plaatswaarde",
+     "kind": "method",
+     "lines": [91, 95],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "In the Getallen menu right after Plaatswaarde.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertLessEqual", "len", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_reeks_start",
+     "qualname": "TestMenu.test_een_reeks_start",
+     "kind": "method",
+     "lines": [97, 101],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A reeks starts and grades on the fake screen.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [98],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIn", ".assertTrue", "next", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

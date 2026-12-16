@@ -41,6 +41,7 @@
   "leeravontuur/terminal/werkwoord.py",
   "tests/test_f6_frans.py",
   "tests/test_f9_frans.py",
+  "tests/test_getallenkennis.py",
   "tests/test_oefenscherm.py",
   "tests/test_pdca_herstel.py",
   "tests/test_pdca_taal.py",
@@ -92,10 +93,10 @@
     {"caller": "leeravontuur/terminal/keuzes.py::OrdenInvoer.vakken", "lines": [140]},
     {"caller": "leeravontuur/terminal/leestekst.py::regels_van", "lines": [40, 45]},
     {"caller": "leeravontuur/terminal/modellen.py::teken_tekstje", "lines": [209, 217]},
-    {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [484]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [485]},
     {"caller": "leeravontuur/terminal/tekst.py::regels", "lines": [27]},
-    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.leg", "lines": [212]},
-    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_vak", "lines": [148]}
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.leg", "lines": [219]},
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_vak", "lines": [153]}
    ]
   },
   {
@@ -119,19 +120,21 @@
    "external_calls": [".sub", "textwrap.wrap"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [201]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje", "lines": [148]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak", "lines": [157]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.tip_rijen", "lines": [163]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_tip", "lines": [169]},
-    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_uitleg", "lines": [112]},
-    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [53, 62]},
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [202]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje", "lines": [147]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [125]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak", "lines": [162]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.tip_rijen", "lines": [168]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_tip", "lines": [174]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [613]},
+    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_uitleg", "lines": [114]},
+    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [55, 64]},
     {"caller": "leeravontuur/terminal/tekst.py::hint_regels", "lines": [47]},
     {"caller": "leeravontuur/terminal/tekst.py::melding_regels", "lines": [34, 36]},
     {"caller": "leeravontuur/terminal/tekst.py::uitleg_regels", "lines": [55]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [550, 551]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [552, 553]},
     {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [275, 360]},
-    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken_tip", "lines": [234]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken_tip", "lines": [235]},
     {"caller": "leeravontuur/terminal/vraag_object.py::vraag_regels", "lines": [37]},
     {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.groei_tip", "lines": [306]},
     {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.klad_melding", "lines": [283]},
@@ -147,6 +150,7 @@
      "lines": [242]
     },
     {"caller": "tests/test_f9_frans.py::TestAscii.test_oe_voor_het_afbreken", "lines": [74, 76, 77]},
+    {"caller": "tests/test_getallenkennis.py::TestKern.test_leerstof_breekt_een_getal_nooit", "lines": [84]},
     {
      "caller": "tests/test_oefenscherm.py::TestEenAfbreking.test_een_plaats",
      "lines": [212, 215, 217, 219, 221]
@@ -181,9 +185,9 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [196]},
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [197]},
     {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [356]},
-    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [161, 176]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [162, 177]},
     {
      "caller": "tests/test_f6_frans.py::TestMeldingPast.test_probeer_nog_eens_valt_weg_als_het_niet_past",
      "lines": [232, 234]
@@ -210,10 +214,10 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [197]},
-    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [54]},
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [198]},
+    {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [56]},
     {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [357]},
-    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [177]},
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [178]},
     {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [373]},
     {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraag_rijen", "lines": [166]},
     {"caller": "tests/test_oefenscherm.py::TestEenAfbreking.test_een_plaats", "lines": [213]},
@@ -240,12 +244,12 @@
    "external_calls": ["isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [204]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [187]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_uitleg", "lines": [177]},
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [205]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [193]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_uitleg", "lines": [182]},
     {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [429]},
     {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [364]},
-    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [158, 196, 197]}
+    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [159, 197, 198]}
    ]
   }
  ]
