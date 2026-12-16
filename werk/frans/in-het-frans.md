@@ -6,9 +6,10 @@
 Lees "Gekozen (16/12)" en "Fasen" hieronder. Elke fase is een eigen versie, branch en pull request; samenvoegen als de
 CI groen is. De taken in de sessie: #87 (F0) tot #92 (F5).
 
-**Nu:** fase 4 (0.99.13, branch `frans-in-het-frans-4`): Korte teksten in het Frans gebouwd (`vraag_fr`, `keuzes_fr`,
-`uitleg_fr` voor de 72 vragen, `KorteTeksten.vraag`, de leestips). Raad het woord houdt Nederlandse keuzes. Daarna
-fase 5: Woordenschat op Moeilijk (een Franse zin met een gat, 3 Franse keuzes uit hetzelfde thema) en de PDCA.
+**Nu:** fase 5 (0.99.14, branch `frans-in-het-frans-5`, gestapeld op fase 4): Woordenschat op Moeilijk gebouwd (de zin
+met een gat, het Nederlandse woord als aanwijzing, 3 foute Franse keuzes uit hetzelfde thema die in de zin passen,
+dezelfde woorden na F4) en de documenten. Nog: de tour van alle Frans-onderwerpen in tmux nakijken, het bewijs,
+fase 4 (#208) samenvoegen, main erin, de pull request, #180 dicht, het verslag aan de vader.
 
 ## Waarom
 De vader (14/12, na een test van Cultuur met de zoon): "De module is goed in elkaar gestoken, maar nog te veel vanuit
@@ -73,9 +74,7 @@ aan, Choisis = kies, Traduis = vertaal …).
 4. **0.99.13 Korte teksten en Raad het woord in het Frans** (C).
 5. **0.99.14 Woordenschat op Moeilijk** (D) en **controle** (PDCA): de hele Frans-tour in tmux op 3 niveaus, de
    testlijst bijgewerkt, #180 dicht.
-
- het Frans** (C): de vragen bij de 18 teksten.
-4. **Woordenschat op Moeilijk** (D): de Franse zin met een gat.
-5. **Controle** (PDCA): de hele Frans-tour in tmux op 3 niveaus, de testlijst bijgewerkt.
+   Gekozen (de vader, 16/12): het Nederlandse woord als aanwijzing in het gat ("Mon ___ (neef) a douze ans."),
+   anders passen er vaak meer woorden.
 
 Hoort bij: issue #180.

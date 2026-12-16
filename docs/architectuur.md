@@ -402,6 +402,13 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   Franse keuze terug naar de Nederlandse, `uitleg` is een `Tweetalig`. De leestips (`LEES_TIPS_FR`) en de tweede tip
   (alinea, lijstje, tabel, tussentitel: `hulp_fr`) staan in `VERTALING`. Raad het woord houdt Nederlandse keuzes (de
   betekenis is de oefening). `TestKorteTeksten` bewaakt de velden; `LATER` in de tests is nu leeg.
+- **Woordenschat op Moeilijk** (0.99.14, #180): `Woorden.vraag` vraagt voor `lees_kies` en `schrijf_kies` eerst
+  `gat_plan(w)` (waar het woord in `zin_fr` staat, `vol` = met lidwoord in het gat, en `past(x)`: hetzelfde lidwoord
+  en geslacht, of één of meer, of dezelfde `soort_woord`), dan `gat_woorden` (3 foute woorden uit hetzelfde thema,
+  niet boven het niveau, met een andere vorm). Dezelfde woorden gaan naar de gewone vraag (`_vraag(..., andere)`),
+  zodat F4 dezelfde keuzes in het Nederlands toont; `gat()` zet de Moeilijk-vorm: de zin met `GAT` en `(nz)` als
+  aanwijzing (de vader, 16/12) en `T.opties_in` naar `gat_vorm(x)`. `diagnose` herkent een Franse gat-keuze
+  (`ander_gat`); `tips` geeft op Moeilijk `TIPS["gat"]`. `TestWoordenschatGat` bewaakt het.
 ## Werkwoordspelling
 - **Werkwoordspelling** (0.26, T3):
   - `inhoud/taal/werkwoorden.json`: de werkwoorden met elke vorm uitgeschreven (stam, tt = [ik, jij, hij, meervoud],

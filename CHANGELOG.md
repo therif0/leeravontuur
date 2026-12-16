@@ -2,6 +2,22 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.14 — Frans in het Frans: Woordenschat op Moeilijk
+De laatste stap van "Frans in het Frans" (#180): op **Moeilijk** wordt een keuzevraag van **Woordenschat** een Franse
+zin met een gat.
+- "Mon ___ (neef) a douze ans. Complète la phrase." met cousin, frère, garçon en grand-père. Het Nederlandse woord
+  staat erbij: anders passen er vaak meer woorden ("Le ___ dort.").
+- De foute keuzes komen uit hetzelfde thema en passen in de zin: na "mon" of "le" alleen woorden met le, na "une"
+  alleen woorden met une, een meervoud bij een meervoud. Zo moet je echt weten welk woord het is.
+- Kies je fout, dan zegt de melding in het Frans dat dat woord niet past ("‘frère’ ne va pas ici. Relis la phrase.").
+  De tip en de opdracht staan ook in het Frans.
+- **F4 (of de knop NL)** toont de gewone vraag in het Nederlands, met dezelfde woorden als keuze.
+- Een woord dat in de zin een andere vorm heeft (mange, les oreilles) houdt zijn gewone vraag, en ook een woord
+  waarvoor het thema te weinig passende woorden heeft (± 1 op 5).
+- De foute keuzes passen nu ook op Makkelijk en Normaal beter in de zin.
+- Daarmee is "Frans in het Frans" af: Makkelijk in het Nederlands, Normaal met Franse opdrachten, Moeilijk zo goed als
+  helemaal in het Frans, en overal F4 om het Nederlands te zien.
+
 ## 0.99.13 — Frans in het Frans: Korte teksten
 De vierde stap van "Frans in het Frans" (#180): de vragen bij de 18 **Korte teksten** staan nu ook in het Frans.
 - Op **Normaal** staat de vraag in het Frans ("Comment est-ce que l'enfant va à l'école?"), ook "Waar staat het
