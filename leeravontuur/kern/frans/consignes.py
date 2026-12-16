@@ -8,6 +8,7 @@ altijd; met deze teksten maakt het er de Franse vorm bij (taalniveau.zet_talen).
 # id: (Frans, Nederlands). {w} = een woord of zin die in de opdracht komt.
 OPDRACHTEN = {
     "vul_aan": ("Complète:", "Vul aan:"),
+    "vul_zin_aan": ("Complète la phrase.", "Vul de zin aan."),
     "vul_aan_met": ("Complète avec ‘{w}’:", "Vul aan met {w}:"),
     "juiste_vorm_van": ("Écris la bonne forme de l'adjectif ‘{w}’:", "Typ de juiste vorm van {w}:"),
     "lidwoord": ("Choisis le bon article.", "Welk lidwoord past?"),

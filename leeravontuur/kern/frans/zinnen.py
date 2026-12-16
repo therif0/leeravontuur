@@ -10,6 +10,8 @@ Vijf onderwerpen uit nagekeken lijsten van kaartjes (inhoud/frans/), met de hand
 Elke foute keuze is een denkfout met haar eigen uitleg (die het antwoord niet zegt).
 """
 
+import re
+
 from ..kaartjes import juiste, _woorden
 from . import consignes as C
 from . import taalniveau as T
@@ -292,7 +294,11 @@ class Antwoorden(_Zinnen):
         if k["soort"] == "ja_nee":
             return f"{C.fr('antwoord')}   {k['zin']}  —  {k['begin']}, ___"
         if k["soort"] == "gesprek":
-            return C.fr("wat_zeg_jij", C.SITUATIES.get(k["titel"], k["titel"]))
+            tekst = C.fr("wat_zeg_jij", C.SITUATIES.get(k["titel"], k["titel"]))
+            if taal != T.MOEILIJK:
+                return tekst
+            # Moeilijk: ook de naam van de spreker in het Frans (Jij: → Toi:), F4 toont het Nederlands
+            return {"tekst": tekst, "boven": [re.sub(r"^Jij:", "Toi:", r) for r in v.model.boven]}
         return f"{C.fr('antwoord')}   {k['zin']}"
 
     def uitleg_auto(self, k):

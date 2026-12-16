@@ -16,6 +16,7 @@ andere vormen uit de lijst ("ook": verte, le bic, la salle de bain). Woorden met
 
 import functools
 import json
+import random
 import re
 
 from ..kaartjes import PAD
@@ -29,6 +30,8 @@ from . import taalniveau as T
 LIJST = "frans/woorden.json"
 PREFIX = "fr"
 LEES, SCHRIJF = ("lees_kies", "lees_typ"), ("schrijf_kies", "schrijf_typ")
+KIES = ("lees_kies", "schrijf_kies")
+GAT = "___"   # het gat in de Franse zin (Moeilijk, #180)
 # hoe een niveau heet bij Frans (Frans begint in het 5de: "4" is de eerste maanden)
 JAAR_NAAM = {"3": "begin Frans, 5de leerjaar", "4": "begin Frans, 5de leerjaar", "5": "5de leerjaar",
              "6": "6de leerjaar", "m1": "1ste middelbaar", "m2": "2de middelbaar"}
@@ -61,6 +64,8 @@ TIPS = {
                      "Welke woorden ken je al? Die kun je wegstrepen."],
     "schrijf_zn": ["Lees de zin: waar gaat hij over? Welk Frans woord past daarbij?",
                    "Een zelfstandig naamwoord schrijf je met le, la, l' of les. é typ je met e' (of klik)."],
+    "gat": ["Lees de hele zin: waar gaat hij over? Welk woord past op de plaats van ___?",
+            "Kijk naar de woordjes voor het gat (le, la, un, une, mon …): die passen bij het woord."],
     "schrijf": ["Lees de zin: waar gaat hij over? Welk Frans woord past daarbij?",
                 "é typ je met e', è met e`, ç met c, (of klik op de letter onder het vak)."],
 }
@@ -97,6 +102,21 @@ def lidw(w):
 def rol(w):
     """De kleur (een rol) van een zelfstandig naamwoord, volgens zijn lidwoord; "" voor de andere woorden."""
     return ROL.get(lidw(w), "")
+
+
+def zonder_lidwoord(fr):
+    """Het woord zoals het geschreven staat, zonder lidwoord (le cœur → cœur; accenten.kaal maakt het ook gewoon)."""
+    if fr[:2].lower() == "l'":
+        return fr[2:]
+    eerste, _, rest = fr.partition(" ")
+    return rest if rest and eerste.lower() in A.BEPAALD + A.ONBEPAALD else fr
+
+
+def soort_woord(w):
+    """De soort van een woord zonder lidwoord, uit de lijst (`ws`: bn, ww, groet, dag, maand, bw_tijd, weer …). Voor
+    de foute keuzes in de zin met een gat: een kleur bij een kleur, een maand bij een maand, nooit 'madame' bij
+    'timide'."""
+    return w.get("ws", "")
 
 
 def met_geslacht(w):
@@ -189,14 +209,16 @@ class Woorden(Onderwerp):
             w = rng.choices(ws, weights=[self.gewicht(x, p) for x in ws], k=1)[0]
         return self.vraag(w, rng.choice(p["vormen"]), rng, p["max_leerjaar"])
 
-    def andere(self, w, rng, aantal=3, max_leerjaar=6):
-        """Foute keuzes uit hetzelfde thema: dezelfde soort (een zn bij een zn), een andere betekenis, niet apart."""
+    def andere(self, w, rng, aantal=3, max_leerjaar=6, past=None):
+        """Foute keuzes uit hetzelfde thema: dezelfde soort (een zn bij een zn), een andere betekenis, niet apart.
+        past(x): een extra voorwaarde (de zin met een gat: het woord moet in de zin passen)."""
         eigen = juiste_nl(w)
 
         def kan(x):
             return (x["id"] != w["id"] and is_zn(x) == is_zn(w) and not eigen & juiste_nl(x)
                     and not any(A.gelijk(x["fr"], y, False) for y in juiste_frans(w))
-                    and x["id"] not in w.get("apart", ()) and w["id"] not in x.get("apart", ()))
+                    and x["id"] not in w.get("apart", ()) and w["id"] not in x.get("apart", ())
+                    and (past is None or past(x)))
         pool = [x for x in woorden(self.thema) if kan(x)]
         binnen = [x for x in pool if x["leerjaar"] <= max_leerjaar]   # niet boven het niveau (anders te makkelijk)
         if len(binnen) >= aantal:
@@ -224,24 +246,82 @@ class Woorden(Onderwerp):
     def vraag(self, w, vorm, rng, max_leerjaar=6):
         """De vraag, met de opdracht in het Frans op Normaal en Moeilijk (#180: het Nederlandse woord blijft, het
         is de leerstof; de nadruk staat in de zin vooraan en blijft dus op zijn plaats)."""
-        v = self._vraag(w, vorm, rng, max_leerjaar)
+        plan = self.gat_plan(w) if vorm in KIES else None
+        andere = self.gat_woorden(w, plan, rng, max_leerjaar) if plan else None
+        v = self._vraag(w, vorm, rng, max_leerjaar, andere)
+        moeilijk = self.gat(w, v, plan, andere) if andere else None
         if vorm in LEES:
-            return T.zet_talen(v, f"{w['zin_fr']} {C.fr('betekent_woord', self.gevraagd(w))}")
-        return T.zet_talen(v, f"{w['zin_nl']} {C.fr('hoe_zeg_je', w['nl'][0])}")
+            return T.zet_talen(v, f"{w['zin_fr']} {C.fr('betekent_woord', self.gevraagd(w))}", moeilijk)
+        return T.zet_talen(v, f"{w['zin_nl']} {C.fr('hoe_zeg_je', w['nl'][0])}", moeilijk)
+
+    def gat_plan(self, w):
+        """Moeilijk (#180, fase 5): kan dit woord een gat in zijn Franse zin worden? (de plaats in de zin, of het
+        lidwoord in het gat zit, en wanneer een ander woord past), of None. Een woord dat in de zin anders staat
+        (mange, les oreilles) houdt zijn vraag: dan is er geen eerlijke keuze."""
+        zin, fz = w["zin_fr"], w["fz"]
+        m = re.search(r"(?<!\w)" + re.escape(fz) + r"(?!\w)", zin)
+        vol = A.normaal(fz) == A.normaal(w["fr"])
+        if not m or not (vol or A.normaal(fz) == A.normaal(A.kaal(w["fr"]))):
+            return None
+        if not is_zn(w):
+            past = lambda x: not is_zn(x) and soort_woord(x) == soort_woord(w)  # noqa: E731  (een kleur bij een kleur)
+        elif vol:
+            past = lambda x: is_zn(x) and (lidw(x) == "les") == (lidw(w) == "les")  # noqa: E731
+        else:
+            past = lambda x: is_zn(x) and lidw(x) == lidw(w) and x["g"] == w["g"]  # noqa: E731
+        return m, vol, past
+
+    @staticmethod
+    def gat_vorm(x, plan):
+        """Een woord zoals het in het gat staat: met lidwoord als het lidwoord in het gat zit, met een hoofdletter
+        vooraan in de zin."""
+        m, vol, _ = plan
+        s = x["fr"] if vol else zonder_lidwoord(x["fr"])
+        return s[:1].upper() + s[1:] if m.start() == 0 else s
+
+    def gat_woorden(self, w, plan, rng, max_leerjaar=6, aantal=3):
+        """De foute keuzes voor een woord met een gat: uit hetzelfde thema en ze passen in de zin (hetzelfde lidwoord
+        en geslacht als het lidwoord in de zin blijft, één of meer als het in het gat zit). Dezelfde woorden staan
+        in de gewone vraag (F4 toont dus dezelfde keuzes in het Nederlands). None: te weinig die passen."""
+        _, _, past = plan
+        # nooit boven het niveau (test_foute_keuzes_niet_boven_het_niveau): dan liever de gewone vraag
+        voorwaarde = (lambda x: x["leerjaar"] <= max_leerjaar and past(x))
+        uit = self.andere(w, rng, aantal=aantal, max_leerjaar=max_leerjaar, past=voorwaarde)
+        vormen = [A.normaal(self.gat_vorm(x, plan)) for x in uit] + [A.normaal(w["fz"])]
+        if (len(uit) == aantal and len(set(vormen)) == len(vormen)
+                and all(x["thema"] == w["thema"] for x in uit)):   # 3 woorden van hetzelfde thema (het plan)
+            return uit
+        return None
+
+    def gat(self, w, v, plan, andere):
+        """Moeilijk: de Franse zin met een gat, met het Nederlandse woord als aanwijzing (de vader, 16/12: anders
+        passen er vaak meer keuzes, "Le ___ dort."), en de keuzes in de vorm van de zin ("Mon ___ (neef) a douze
+        ans." met cousin, frère, garçon, grand-père)."""
+        m = plan[0]
+        lees = v.data["soort"] in LEES
+        vertaling = {(x["nl"][0] if lees else x["fr"]): self.gat_vorm(x, plan) for x in andere}
+        vertaling[v.antwoord] = w["fz"]
+        # een werkwoord staat in het Frans als grondvorm in het gat (J'aime lire.): dan ook de grondvorm als
+        # aanwijzing (lezen), niet de vorm uit de Nederlandse zin (Ik lees graag.)
+        nz = w["nl"][0] if soort_woord(w) == "ww" else w["nz"][:1].lower() + w["nz"][1:]
+        zin = w["zin_fr"]
+        tekst = f"{zin[:m.start()]}{GAT} ({nz}){zin[m.end():]} {C.fr('vul_zin_aan')}"
+        return {"tekst": tekst, "nadruk": plaatsen(tekst, GAT), **T.opties_in(v, vertaling)}
 
     @staticmethod
     def gevraagd(w):
         """Het woord in de vraag: zoals in de zin, met de grondvorm erbij als die anders is (fz (fr))."""
         return w["fz"] if A.normaal(w["fz"]) == A.normaal(A.kaal(w["fr"])) else f"{w['fz']} ({w['fr']})"
 
-    def _vraag(self, w, vorm, rng, max_leerjaar=6):
+    def _vraag(self, w, vorm, rng, max_leerjaar=6, andere=None):
         d = {"onderwerp": f"{PREFIX}/{w['id']}", "id": w["id"], "soort": vorm}
         sleutel = f"{self.id}:{d['onderwerp']}"
         if vorm in LEES:
             tekst = f"{w['zin_fr']} Wat betekent ‘{self.gevraagd(w)}’?"
             nadruk = plaatsen(w["zin_fr"], w["fz"])
             if vorm == "lees_kies":
-                opties = [w["nl"][0]] + [x["nl"][0] for x in self.andere(w, rng, max_leerjaar=max_leerjaar)]
+                andere = andere or self.andere(w, rng, max_leerjaar=max_leerjaar)
+                opties = [w["nl"][0]] + [x["nl"][0] for x in andere]
                 return Vraag(self.id, sleutel, tekst, w["nl"][0], "", d, invoer="meerkeuze", nadruk=nadruk,
                              **{k: x for k, x in meerkeuze(opties, w["nl"][0], rng).items() if k != "antwoord"})
             d["vorm"] = "kaartje"   # het gewone antwoordvak voor een woord (werkwijze.soort_hint)
@@ -249,7 +329,8 @@ class Woorden(Onderwerp):
         tekst = f"{w['zin_nl']} Hoe zeg je ‘{w['nl'][0]}’ in het Frans?"
         nadruk = plaatsen(w["zin_nl"], w["nz"])
         if vorm == "schrijf_kies":
-            opties = [w["fr"]] + [x["fr"] for x in self.andere(w, rng, max_leerjaar=max_leerjaar)]
+            andere = andere or self.andere(w, rng, max_leerjaar=max_leerjaar)
+            opties = [w["fr"]] + [x["fr"] for x in andere]
             return Vraag(self.id, sleutel, tekst, w["fr"], "", d, invoer="meerkeuze", nadruk=nadruk,
                          **{k: x for k, x in meerkeuze(opties, w["fr"], rng).items() if k != "antwoord"})
         d["zn"] = is_zn(w)
@@ -282,7 +363,11 @@ class Woorden(Onderwerp):
                 code = {nl_kaal(a): c for a, c in w.get("fout", {}).items()}.get(nl_kaal(getal))
                 if code:
                     return code, TEKST[code]
-            ander = self.ander_woord(w, getal, v.data["soort"] in LEES)
+            gat = (getattr(v, "talen", None) or {}).get(T.MOEILIJK, {})
+            if v.invoer == "meerkeuze" and getal in gat.get("opties", ()):
+                ander = self.ander_gat(w, getal)
+            else:
+                ander = self.ander_woord(w, getal, v.data["soort"] in LEES)
             if ander:
                 return "fr_verwisseld", ander
             return None
@@ -298,6 +383,14 @@ class Woorden(Onderwerp):
                 return f"‘{nl_kaal(getal)}’ is {x['fr']} in het Frans. Kijk nog eens naar de zin."
             if not lees and any(A.gelijk(getal, y, False) for y in juiste_frans(x)):
                 return f"{x['fr']} betekent ‘{x['nl'][0]}’. Kijk nog eens naar de zin."
+        return None
+
+    def ander_gat(self, w, getal):
+        """Een foute keuze in de zin met een gat (Moeilijk): zeg wat dat woord betekent (op Moeilijk zegt de melding
+        alleen dat het niet past: hulp_fr.PATRONEN)."""
+        for x in [*woorden(self.thema), *lijst()["woorden"]]:
+            if x["id"] != w["id"] and (A.gelijk(getal, x["fr"], False) or A.gelijk(getal, A.kaal(x["fr"]), False)):
+                return f"{getal} betekent ‘{x['nl'][0]}’. Kijk nog eens naar de zin."
         return None
 
     def diagnose_frans(self, w, getal):
@@ -344,6 +437,8 @@ class Woorden(Onderwerp):
         return [f"{met_geslacht(w)} = {w['nl'][0]}", f"{w['zin_fr']} = {w['zin_nl']}"] + noot
 
     def tips(self, v):
+        if getattr(v, "taal", "") == T.MOEILIJK and GAT in v.tekst:
+            return list(TIPS["gat"])
         if v.data.get("soort") in LEES:
             return list(TIPS["lees"])
         if v.invoer == "meerkeuze":

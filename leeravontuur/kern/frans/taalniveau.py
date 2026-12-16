@@ -48,10 +48,14 @@ def opties_in(v, vertaling):
     return {"opties": opties, "antwoord": juist, "verwacht_tekst": f"{LETTERS[v.model.opties.index(v.antwoord)]}) {juist}"}
 
 
+MODEL_VELDEN = ("opties", "boven")   # velden van het model (meerkeuze: de keuzes, de regels erboven: een gesprekje)
+
+
 def _foto(v):
     f = {x: getattr(v, x) for x in VELDEN}
-    if hasattr(v.model, "opties"):
-        f["opties"] = list(v.model.opties)
+    for x in MODEL_VELDEN:
+        if isinstance(getattr(v.model, x, None), list):   # niet: de eigenschap boven van een werkwoordzin
+            f[x] = list(getattr(v.model, x))
     return f
 
 
@@ -60,9 +64,9 @@ def _zet(v, taal):
     if taal != NL:
         vorm.update(v.talen.get(taal) or {})
     for x, w in vorm.items():
-        if x == "opties":
-            if hasattr(v.model, "opties"):
-                v.model.opties = list(w)
+        if x in MODEL_VELDEN:
+            if isinstance(getattr(v.model, x, None), list):
+                setattr(v.model, x, list(w))
         else:
             setattr(v, x, w)
     v.taal = taal
@@ -125,6 +129,12 @@ class Tweetalig(str):
 
 
 VERTALING = {**C.HULP, **HULP_FR}   # hulpteksten: Nederlands -> Frans (de vaste kaders, de denkfouten, de tips)
+
+
+def met_vertaling(v):
+    """Een Nederlandse zin onder een Franse zin (B, de vertaling): niet op Moeilijk zolang de vraag in het Frans
+    staat (de vader, 14/12: "Moeilijk: 100 % in het Frans"); F4 toont ze."""
+    return getattr(v, "taal", "") != MOEILIJK
 
 
 def tweetalig(nl, fr):

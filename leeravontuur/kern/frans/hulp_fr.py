@@ -439,6 +439,10 @@ HULP_FR = {
         "Presque! Le mot commence par une voyelle ou un h? Alors le ou la devient l'.",
     "Gevraagd is de of het: schrijf le, la, l' of les (niet un, une of des).":
         "On demande le, la, l' ou les (pas un, une ou des).",
+    "Lees de hele zin: waar gaat hij over? Welk woord past op de plaats van ___?":
+        "Lis toute la phrase: de quoi est-ce qu'elle parle? Quel mot va à la place de ___?",
+    "Kijk naar de woordjes voor het gat (le, la, un, une, mon …): die passen bij het woord.":
+        "Regarde les petits mots avant le trou (le, la, un, une, mon …): ils vont avec le mot.",
     "Dat lijkt op een Nederlands woord, maar het betekent iets anders. Lees de zin nog eens.":
         "Ça ressemble à un mot néerlandais, mais ça veut dire autre chose. Relis la phrase.",
     "Bijna! Dank je en dank u schrijf je los. Dankjewel mag wel aan elkaar.":

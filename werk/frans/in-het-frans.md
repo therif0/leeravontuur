@@ -1,14 +1,14 @@
 # Frans in het Frans: minder Nederlands naarmate het moeilijker wordt (#180)
 
-**Status:** in aanbouw (de vader: antwoorden en "actie" op 16/12).
+**Status:** gebouwd (0.99.9–0.99.14; de vader: antwoorden en "actie" op 16/12).
 
 ## Hervatten
 Lees "Gekozen (16/12)" en "Fasen" hieronder. Elke fase is een eigen versie, branch en pull request; samenvoegen als de
 CI groen is. De taken in de sessie: #87 (F0) tot #92 (F5).
 
-**Nu:** fase 4 (0.99.13, branch `frans-in-het-frans-4`): Korte teksten in het Frans gebouwd (`vraag_fr`, `keuzes_fr`,
-`uitleg_fr` voor de 72 vragen, `KorteTeksten.vraag`, de leestips). Raad het woord houdt Nederlandse keuzes. Daarna
-fase 5: Woordenschat op Moeilijk (een Franse zin met een gat, 3 Franse keuzes uit hetzelfde thema) en de PDCA.
+**Nu:** klaar. Fasen 0–5 samengevoegd (0.99.9–0.99.14). De controle (de tour van alle 57 Frans-onderwerpen op 3
+niveaus in tmux) vond 3 dingen, opgelost in 0.99.14: foute keuzes van een andere woordsoort in het gat, de
+Nederlandse zin onder Être en avoir op Moeilijk, "Jij:" in een gesprekje op Moeilijk.
 
 ## Waarom
 De vader (14/12, na een test van Cultuur met de zoon): "De module is goed in elkaar gestoken, maar nog te veel vanuit
@@ -73,9 +73,7 @@ aan, Choisis = kies, Traduis = vertaal …).
 4. **0.99.13 Korte teksten en Raad het woord in het Frans** (C).
 5. **0.99.14 Woordenschat op Moeilijk** (D) en **controle** (PDCA): de hele Frans-tour in tmux op 3 niveaus, de
    testlijst bijgewerkt, #180 dicht.
-
- het Frans** (C): de vragen bij de 18 teksten.
-4. **Woordenschat op Moeilijk** (D): de Franse zin met een gat.
-5. **Controle** (PDCA): de hele Frans-tour in tmux op 3 niveaus, de testlijst bijgewerkt.
+   Gekozen (de vader, 16/12): het Nederlandse woord als aanwijzing in het gat ("Mon ___ (neef) a douze ans."),
+   anders passen er vaak meer woorden.
 
 Hoort bij: issue #180.

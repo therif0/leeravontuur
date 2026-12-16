@@ -8,6 +8,7 @@ import unittest
 from unittest import mock
 
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
+from leeravontuur.kern.frans import accenten as A
 from leeravontuur.kern.frans import consignes as C
 from leeravontuur.kern.frans import taalniveau as T
 from leeravontuur.kern.frans import tijden as TI
@@ -37,13 +38,14 @@ def vragen(o, jaren=("4", "5", "6"), aantal=15):
 
 def zonder_leerstof(o, v):
     """De Franse vraag zonder wat Nederlands mag blijven: ‘…’ (een woord dat gevraagd wordt), de zin die vertaald
-    wordt (Traduis en français: …), de zin vóór Comment dit-on (Woordenschat), haakjes op Normaal."""
+    wordt (Traduis en français: …), de zin vóór Comment dit-on (Woordenschat), haakjes op Normaal, het woord bij het gat (___ (neef))."""
     t = re.sub(r"‘[^’]*’", "", v.tekst)
     t = t.split("Traduis en français:")[0]
     if "Comment dit-on" in t:
         t = t[t.index("Comment dit-on"):]
     if v.taal == T.NORMAAL:
         t = re.sub(r"\([^)]*\)", "", t)
+    t = re.sub(r"___ \([^)]*\)", "___", t)   # Woordenschat op Moeilijk: het woord dat gevraagd wordt (fase 5)
     return t
 
 
@@ -180,6 +182,25 @@ def hulpregels(o, v):
                     if d:
                         uit.append(("stap", d[1]))
     return [(k, t[0] if isinstance(t, tuple) else t) for k, t in uit]
+
+
+class TestGesprek(unittest.TestCase):
+    def test_de_spreker_in_het_frans_op_moeilijk(self):
+        """Een gesprekje (Antwoorden, 6de): 'Jij: Je voudrais un pain' wordt op Moeilijk 'Toi: …'; F4 toont 'Jij:'."""
+        o = ONDERWERPEN["frans.zinnen.antwoorden"]
+        gezien = 0
+        for k in o.kaartjes({"max_leerjaar": 9, "soorten": ["gesprek"]}):
+            if not any(r.startswith("Jij:") for r in k.get("tekst", [])):
+                continue
+            gezien += 1
+            v = T.pas_toe(o.vraag(k, random.Random(0)), 2)
+            self.assertFalse(any("Jij" in r for r in v.model.boven), v.model.boven)
+            self.assertTrue(any(r.startswith("Toi:") for r in v.model.boven))
+            T.wissel(v)
+            self.assertTrue(any(r.startswith("Jij:") for r in v.model.boven))
+            T.pas_toe(v, 1)   # Normaal: zoals het was
+            self.assertTrue(any(r.startswith("Jij:") for r in v.model.boven))
+        self.assertGreater(gezien, 0)
 
 
 class TestHulp(unittest.TestCase):
@@ -333,7 +354,7 @@ class TestCultuur(unittest.TestCase):
 
 
 class TestKorteTeksten(unittest.TestCase):
-    """Fase 4 (0.99.12): de 72 vragen van Korte teksten in het Frans; Normaal: de vraag, Moeilijk: ook de keuzes en
+    """Fase 4 (0.99.13): de 72 vragen van Korte teksten in het Frans; Normaal: de vraag, Moeilijk: ook de keuzes en
     de uitleg; Waar staat het? in het Frans."""
     o = ONDERWERPEN["frans.lezen.teksten"]
 
@@ -374,6 +395,119 @@ class TestKorteTeksten(unittest.TestCase):
     def test_normaal_hulp_nederlands(self):
         v = T.pas_toe(self.o.reeks_vragen("5", rng=random.Random(3))[1], 1)
         self.assertEqual(T.toon(self.o.tips(v), v), self.o.tips(v))
+
+
+class TestWoordenschatGat(unittest.TestCase):
+    """Fase 5 (0.99.14): Woordenschat op Moeilijk = de Franse zin met een gat, het Nederlandse woord als aanwijzing
+    (de vader, 16/12) en 4 Franse keuzes die in de zin passen."""
+
+    def setUp(self):
+        from leeravontuur.kern.frans import woordenschat as W
+        self.W = W
+        self.ons = [o for k, o in ONDERWERPEN.items() if k.startswith("frans.woordenschat.") and hasattr(o, "gat")]
+
+    def gaten(self, zaden=(0, 1)):
+        for o in self.ons:
+            for w in self.W.woorden(o.thema):
+                for vorm in self.W.KIES:
+                    for z in zaden:
+                        v = o.vraag(w, vorm, random.Random(z), 6)
+                        yield o, w, v, v.talen.get(T.MOEILIJK, {})
+
+    def test_de_meeste_woorden_een_gat_met_vier_franse_keuzes(self):
+        """± 4 op 5: niet bij een woord dat in de zin anders staat, of als het thema te weinig woorden heeft die
+        passen (dan de gewone vraag, zoals op Normaal)."""
+        met = zonder = 0
+        for o, w, v, m in self.gaten():
+            if self.W.GAT not in m.get("tekst", ""):
+                zonder += 1
+                continue
+            met += 1
+            self.assertIn(f"{self.W.GAT} (", m["tekst"])
+            self.assertTrue(m["tekst"].endswith(C.fr("vul_zin_aan")), m["tekst"])
+            self.assertEqual(m["antwoord"], w["fz"])
+            self.assertEqual(len(set(m["opties"])), 4, m)
+            self.assertIn(m["antwoord"], m["opties"])
+            self.assertEqual(m["verwacht_tekst"][3:], m["antwoord"])
+            for keuze in m["opties"]:   # geen lege keuze
+                self.assertTrue(keuze.strip())
+        self.assertGreater(met, 0.75 * (met + zonder))
+
+    def test_de_keuzes_passen_in_de_zin(self):
+        """Blijft het lidwoord in de zin (Mon ___), dan hebben alle keuzes hetzelfde lidwoord en geslacht."""
+        W = self.W
+        per_vorm = {}
+        for x in W.lijst()["woorden"]:
+            per_vorm.setdefault(W.zonder_lidwoord(x["fr"]), []).append(x)
+        for o, w, v, m in self.gaten(zaden=(0,)):
+            if W.GAT not in m.get("tekst", "") or not W.is_zn(w) or w["fz"] == w["fr"]:
+                continue
+            for keuze in m["opties"]:
+                xs = per_vorm.get(keuze) or per_vorm.get(keuze[:1].lower() + keuze[1:]) or []
+                self.assertTrue(any(W.lidw(x) == W.lidw(w) and x["g"] == w["g"] for x in xs), (m["tekst"], keuze))
+
+    def test_elk_woord_zonder_lidwoord_heeft_een_woordsoort(self):
+        """`ws` in de woordenlijst: zonder woordsoort zou 'madame' een keuze zijn bij 'Le garçon est ___'."""
+        soorten = {"bn", "ww", "groet", "aanspreking", "dag", "maand", "bw_tijd", "uur", "vz", "weer", "richting",
+                   "uitdrukking"}
+        for x in self.W.lijst()["woorden"]:
+            if self.W.is_zn(x):
+                self.assertNotIn("ws", x, x["id"])
+            else:
+                self.assertIn(x.get("ws"), soorten, x["id"])
+
+    def test_de_keuzes_zijn_van_dezelfde_soort(self):
+        """Een kleur bij een kleur, een maand bij een maand, een zn bij een zn: nooit een keuze die al door haar
+        soort wegvalt (Papa est ___ (boos): en colère, drôle, vieux, gentil)."""
+        W = self.W
+        for o, w, v, m in self.gaten(zaden=(0, 1)):
+            if W.GAT not in m.get("tekst", ""):
+                continue
+            ids = [x["id"] for x in W.lijst()["woorden"]
+                   if A.normaal(o.gat_vorm(x, o.gat_plan(w))) in {A.normaal(k) for k in m["opties"]}
+                   and x["thema"] == w["thema"]]
+            soorten = {(W.is_zn(x), W.soort_woord(x)) for x in W.lijst()["woorden"] if x["id"] in ids}
+            self.assertEqual(len(soorten), 1, (m["tekst"], m["opties"], soorten))
+
+    def test_een_werkwoord_heeft_de_grondvorm_als_aanwijzing(self):
+        o = ONDERWERPEN["frans.woordenschat.school"]
+        w = next(x for x in self.W.woorden(o.thema) if x["id"] == "lire")
+        v = o.vraag(w, "lees_kies", random.Random(0), 6)
+        self.assertTrue(v.talen[T.MOEILIJK]["tekst"].startswith("J'aime ___ (lezen)."))
+
+    def test_een_woord_in_een_andere_vorm_houdt_zijn_vraag(self):
+        for o, w, v, m in self.gaten(zaden=(0,)):
+            anders = self.W.zonder_lidwoord(w["fr"]).lower() != w["fz"].lower() and w["fr"] != w["fz"]
+            if anders:
+                self.assertNotIn(self.W.GAT, m.get("tekst", ""), w["fz"])
+
+    def test_normaal_en_typen_zonder_gat(self):
+        o = self.ons[0]
+        for w in self.W.woorden(o.thema)[:20]:
+            for vorm in (*self.W.KIES, "lees_typ", "schrijf_typ"):
+                v = o.vraag(w, vorm, random.Random(0), 6)
+                self.assertNotIn(self.W.GAT, v.talen[T.NORMAAL].get("tekst", ""))
+                if vorm not in self.W.KIES:
+                    self.assertNotIn(self.W.GAT, v.talen[T.MOEILIJK].get("tekst", ""))
+
+    def test_nakijken_denkfout_tip_en_f4(self):
+        for o, w, v, m in self.gaten(zaden=(0,)):
+            if self.W.GAT in m.get("tekst", ""):
+                break
+        T.pas_toe(v, 2)
+        self.assertTrue(o.nakijken(v, v.antwoord))
+        fout = next(k for k in v.model.opties if k != v.antwoord)
+        self.assertFalse(o.nakijken(v, fout))
+        code, tekst = o.diagnose(v, fout)
+        self.assertEqual(code, "fr_verwisseld")
+        self.assertIn(fout, tekst)
+        self.assertEqual(T.frans_van(tekst), f"‘{fout}’ ne va pas ici. Relis la phrase.")
+        self.assertEqual(o.tips(v), self.W.TIPS["gat"])
+        for tip in self.W.TIPS["gat"]:
+            self.assertNotEqual(T.frans_van(tip), tip)
+        self.assertTrue(T.wissel(v))   # F4: de gewone vraag in het Nederlands
+        self.assertNotIn(self.W.GAT, v.tekst)
+        self.assertNotIn(v.antwoord, ("",))
 
 
 class TestScherm(Basis):
@@ -423,6 +557,21 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "radical"))         # de namen van de stappen ook in het Frans
         self.assertTrue(self.ergens(scherm, "Wie doet het?"))   # na F4
 
+    def test_etre_of_avoir_de_nederlandse_zin_niet_op_moeilijk(self):
+        """De vertaling onder 'Nous ___ en classe. (être ou avoir?)': op Normaal wel, op Moeilijk pas na F4 (ze verraadt
+        het antwoord: 'Wij zijn …' → être)."""
+        o = F.ETRE_AVOIR
+        v = next(v for z in range(50) for v in [o.maak("6", rng=random.Random(z))]
+                 if getattr(v.model, "kies_ww", False) and v.model.nl)
+        nl = v.model.onder[:20]
+        scherm, _ = self.speel_vast(o, lambda: v, [], niveau=(curses.KEY_DOWN, OK))
+        self.assertTrue(self.ergens(scherm, "être ou avoir?"))
+        self.assertFalse(self.ergens(scherm, nl))
+        scherm, _ = self.speel_vast(o, lambda: v, [TAAL], niveau=(curses.KEY_DOWN, OK))
+        self.assertTrue(self.ergens(scherm, nl))   # F4: de Nederlandse zin
+        scherm, _ = self.speel_vast(o, lambda: v, [])
+        self.assertTrue(self.ergens(scherm, nl))   # Normaal: de zin blijft
+
     def test_leerstof_met_les_consignes(self):
         o = ONDERWERPEN["frans.werkwoorden.wie"]
         scherm, _ = self.speel_vast(o, self.wie(), [curses.KEY_F1] * 3 + [curses.KEY_NPAGE] * 8)
@@ -462,6 +611,22 @@ class TestScherm(Basis):
         scherm, _ = self.speel_vast(F.ER, maak, [fout, curses.KEY_F1], niveau=(curses.KEY_DOWN, OK))
         self.assertTrue(self.ergens(scherm, "✘ " + T.frans_van(F.TEKST["fr_ww_wie"])[:25]))
         self.assertTrue(self.ergens(scherm, "Indice 1 sur"))
+
+    def test_woordenschat_moeilijk_zin_met_gat(self):
+        from leeravontuur.kern.frans import woordenschat as W
+        o = ONDERWERPEN["frans.woordenschat.familie"]
+        w = next(x for x in W.woorden(o.thema) if x["fz"] == "cousin")
+        maak = lambda: o.vraag(w, "schrijf_kies", random.Random(0), 6)  # noqa: E731
+        v = T.pas_toe(maak(), 2)
+        juist, fout = v.model.juist, (v.model.juist + 1) % 4
+        scherm, a = self.speel_vast(o, maak, ["abcd"[juist]], niveau=(curses.KEY_DOWN, OK))
+        self.assertTrue(self.ergens(scherm, "Mon ___ (neef) a douze ans. Complète la phrase."))
+        self.assertTrue(a[0]["juist"], a)
+        scherm, a = self.speel_vast(o, maak, ["abcd"[fout]], niveau=(curses.KEY_DOWN, OK))
+        self.assertTrue(self.ergens(scherm, f"‘{v.model.opties[fout]}’ ne va pas ici."))
+        self.assertFalse(a[0]["juist"], a)
+        scherm, _ = self.speel_vast(o, maak, [TAAL], niveau=(curses.KEY_DOWN, OK))
+        self.assertTrue(self.ergens(scherm, "Hoe zeg je ‘de neef’ in het Frans?"))
 
 
 if __name__ == "__main__":

@@ -3,7 +3,11 @@
 This folder explains every file of the project, down to every function and who calls it. It exists so that the
 code can be inspected in full detail without reading it all. First made for version 0.28.0 (commit `6f33a3b`), brought
 up to date for version 0.43.3 (the consistency audit, `werk/afgewerkt/consistentie.md`), again for version 0.45.1, and
-again for version 0.99.8 (#176).
+again for version 0.99.8 (#176), and for version 0.99.14 (#180).
+
+**0.99.14** (16/12): the facts again for every file; explanations for what 0.99.9–0.99.14 added (Frans in het Frans:
+`kern/frans/consignes.py`, `hulp_fr.py`, `taalniveau.py`, the `frans()` forms per topic, the Woordenschat gap; the
+Getallenkennis topic; their tests and work files). `check.py`: 0 errors.
 
 **How the 0.99.8 update was done** (#176, 16/12): the facts again for every file (575 explained files, 4616
 functions and methods, 658 classes); explanations for every file and function added since 0.45.1 (Taal T1–T11, Frans

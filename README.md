@@ -7,7 +7,7 @@ Leeravontuur is een leerprogramma in de terminal voor kinderen in Vlaanderen. He
 is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit tot rekenen, taal en Frans
 (zie [het plan](docs/plan.md)).
 
-**Wat er nu in zit (versie 0.99.13, bèta):**
+**Wat er nu in zit (versie 0.99.14, bèta):**
 - **Windows:** bij de release staat een zip met `Leeravontuur.exe`. Uitpakken en starten; Python hoef je niet te installeren.
 - **Mijn avatar:** combineer gezichtstekens, kleding en handvoorwerpen; spaar voor sterrenbeeldschmink,
   een aurora-aura of de komeetkroon.
@@ -194,7 +194,10 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
 - **Frans** (0.66, het derde vak in het hoofdmenu, voor het 5de en 6de): **Woordenschat** in 8 thema's (familie,
   thuis en dieren, de dag en het jaar, school, lichaam en kleren, eten, vrije tijd, weer en natuur; 377 woorden).
   Elk woord staat in een zin: lezen (*Wat betekent ‘chien’?*) en schrijven (*Hoe zeg je ‘de hond’ in het Frans?*),
-  kiezen of typen. Een zelfstandig naamwoord schrijf je met le, la, l' of les, in de kleur van het lidwoord. Accenten
+  kiezen of typen (op Moeilijk sinds 0.99.14 ook: de Franse zin met een gat, *Mon ___ (neef) a douze ans.*).
+  **Frans in het Frans** (0.99.9–0.99.14): Makkelijk in het Nederlands, op Normaal de opdrachten in het Frans, op
+  Moeilijk ook de vragen, keuzes en de hulp; F4 (of de knop NL) toont het Nederlands. Een zelfstandig naamwoord
+  schrijf je met le, la, l' of les, in de kleur van het lidwoord. Accenten
   typ je met e' (é), e` (è), c, (ç) … of klik je onder het antwoordvak; een vergeten accent of lidwoord is "Bijna!" en
   een tweede kans. Sinds 0.67 ook **De getallen tot 100** (zoals in België: septante, nonante) en **Wat hoort er
   niet bij?**, en het domein **Lidwoorden en naamwoorden**: le/la/un/une, du/de la/des (pas de, aimer le), au/du,

@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/frans/getallen.py",
  "kind": "python",
  "layer": "kern",
- "lines": 281,
- "source_sha256": "a0e0efd07489fc1c15dc712c4ca83bee5417d9c7d7d12cc294c5e21ff556cd48",
+ "lines": 291,
+ "source_sha256": "003008fbade76e95b73f54bd1c87f4d829c3c0d5d3a3c1ce24e67641f19699fe",
  "purpose": "Frans › Woordenschat › De getallen tot 100, the Belgian way (septante, quatre-vingts, nonante), with the French forms explained.",
  "details": "Four forms: read and choose or type the number ('quarante-sept' → 47), write and choose or type the word (47 → 'quarante-sept'). The French forms (soixante-dix, quatre-vingt-dix) are also right, with a remark; a space instead of a hyphen and the new spelling 'vingt-et-un' are also right. The repeat box remembers the number ('fg/47'), not the form. Misconceptions: the Dutch reversed order (47 → 74), confusing 14 and 40, a missing or extra et, the s of quatre-vingts.",
  "module_docstring": "Frans › Woordenschat › De getallen tot 100 (F2, 0.67; werk/frans/woordenschat.md). Zonder curses.",
@@ -35,10 +35,26 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern.frans",
+   "names": ["consignes"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/consignes.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["taalniveau"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/taalniveau.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.kern.frans.woordenschat",
    "names": ["JAAR_NAAM", "TEKST", "accenten_tellen", "plaatsen"],
    "alias": null,
-   "line": 16,
+   "line": 18,
    "resolves_to": ["leeravontuur/kern/frans/woordenschat.py"],
    "internal": true
   }
@@ -53,9 +69,9 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [83]},
-    {"target": "leeravontuur/kern/frans/getallen.py::_alle_vormen", "lines": [82]},
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [281]}
+    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [85]},
+    {"target": "leeravontuur/kern/frans/getallen.py::_alle_vormen", "lines": [84]},
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [291]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -65,63 +81,63 @@
  "constants": [
   {
    "name": "PREFIX",
-   "line": 18,
+   "line": 20,
    "value_type": "Constant",
    "value_preview": "'fg'",
    "explanation": "Prefix of the card groups ('fg/47')."
   },
   {
    "name": "EENHEDEN",
-   "line": 19,
+   "line": 21,
    "value_type": "Call",
    "value_preview": "'zéro un deux trois quatre cinq six sept huit neuf dix onze douze tre…",
    "explanation": "The words for 0–19."
   },
   {
    "name": "TIENTALLEN",
-   "line": 21,
+   "line": 23,
    "value_type": "Dict",
    "value_preview": "{2: 'vingt', 3: 'trente', 4: 'quarante', 5: 'cinquante', 6: 'soixante…",
    "explanation": "The Belgian words for the tens."
   },
   {
    "name": "VERWAR",
-   "line": 24,
+   "line": 26,
    "value_type": "Dict",
    "value_preview": "{14: 40, 40: 14, 13: 30, 30: 13, 15: 50, 50: 15, 16: 60, 60: 16, 12: …",
    "explanation": "Numbers that are easily confused (14 ↔ 40, 2 ↔ 12 …)."
   },
   {
    "name": "DENKFOUTEN",
-   "line": 26,
+   "line": 28,
    "value_type": "Dict",
    "value_preview": "{'fr_accent': 'een accent vergeten of verkeerd (ecole in plaats van é…",
    "explanation": "Misconception code → description for the report."
   },
   {
    "name": "TEKST",
-   "line": 34,
+   "line": 36,
    "value_type": "Dict",
    "value_preview": "{'fr_accent': TEKST_WOORDEN['fr_accent'], 'fr_getal_omgedraaid': 'In …",
    "explanation": "Misconception code → what the child sees."
   },
   {
    "name": "VORMEN",
-   "line": 82,
+   "line": 84,
    "value_type": "Call",
    "value_preview": "_alle_vormen()",
    "explanation": "Comparison form → (number, kind)."
   },
   {
    "name": "VORMEN_ZONDER_ACCENT",
-   "line": 83,
+   "line": 85,
    "value_type": "DictComp",
    "value_preview": "{A.zonder_accent(k): w for k, w in VORMEN.items()}",
    "explanation": "The same without accents."
   },
   {
    "name": "GETALLEN",
-   "line": 281,
+   "line": 291,
    "value_type": "Call",
    "value_preview": "Getallen()",
    "explanation": "The topic instance."
@@ -132,22 +148,22 @@
   {
    "name": "Getallen",
    "qualname": "Getallen",
-   "lines": [99, 278],
+   "lines": [101, 288],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "",
    "explanation": "The topic frans.woordenschat.getallen.",
    "attributes": [
-    {"name": "id", "line": 100, "scope": "class", "value_preview": "'frans.woordenschat.getallen'"},
-    {"name": "naam", "line": 101, "scope": "class", "value_preview": "'De getallen tot 100'"},
+    {"name": "id", "line": 102, "scope": "class", "value_preview": "'frans.woordenschat.getallen'"},
+    {"name": "naam", "line": 103, "scope": "class", "value_preview": "'De getallen tot 100'"},
     {
      "name": "omschrijving",
-     "line": 102,
+     "line": 104,
      "scope": "class",
      "value_preview": "'de getallen tot 100 in het Frans, zoals in België (septant…"
     },
-    {"name": "denkfouten", "line": 103, "scope": "class", "value_preview": "DENKFOUTEN"},
-    {"name": "leerstof_tijdens_vraag", "line": 104, "scope": "class", "value_preview": "False"}
+    {"name": "denkfouten", "line": 105, "scope": "class", "value_preview": "DENKFOUTEN"},
+    {"name": "leerstof_tijdens_vraag", "line": 106, "scope": "class", "value_preview": "False"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -155,7 +171,7 @@
      "name": "jaar_naam",
      "qualname": "Getallen.jaar_naam",
      "kind": "method",
-     "lines": [106, 107],
+     "lines": [108, 109],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "jaar", "kind": "positional", "default": null, "annotation": null}
@@ -165,7 +181,7 @@
      "docstring": "",
      "explanation": "The French level name for a school year.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.jaar_naam", "lines": [107]}
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.jaar_naam", "lines": [109]}
      ],
      "unresolved_calls": [],
      "external_calls": ["leeravontuur.kern.frans.woordenschat.JAAR_NAAM.get", "super"],
@@ -176,7 +192,7 @@
      "name": "getallen",
      "qualname": "Getallen.getallen",
      "kind": "staticmethod",
-     "lines": [111, 112],
+     "lines": [113, 114],
      "params": [
       {"name": "p", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -189,16 +205,16 @@
      "external_calls": ["list", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.andere", "lines": [140]},
-      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.kies_onderwerp", "lines": [119]},
-      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.maak_met", "lines": [134]}
+      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.andere", "lines": [142]},
+      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.kies_onderwerp", "lines": [121]},
+      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.maak_met", "lines": [136]}
      ]
     },
     {
      "name": "gewicht",
      "qualname": "Getallen.gewicht",
      "kind": "staticmethod",
-     "lines": [115, 116],
+     "lines": [117, 118],
      "params": [
       {"name": "n", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null}
@@ -212,15 +228,15 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.kies_onderwerp", "lines": [121]},
-      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.maak_met", "lines": [135]}
+      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.kies_onderwerp", "lines": [123]},
+      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.maak_met", "lines": [137]}
      ]
     },
     {
      "name": "kies_onderwerp",
      "qualname": "Getallen.kies_onderwerp",
      "kind": "method",
-     "lines": [118, 122],
+     "lines": [120, 124],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
@@ -232,8 +248,8 @@
      "docstring": "",
      "explanation": "For repeats and mixed practice: picks a number group weighted by results and newness.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.getallen", "lines": [119]},
-      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.gewicht", "lines": [121]}
+      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.getallen", "lines": [121]},
+      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.gewicht", "lines": [123]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choices", "zip"],
@@ -244,7 +260,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "Getallen.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [124, 126],
+     "lines": [126, 128],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel_", "kind": "positional", "default": null, "annotation": null}
@@ -263,7 +279,7 @@
      "name": "maak_met",
      "qualname": "Getallen.maak_met",
      "kind": "method",
-     "lines": [128, 136],
+     "lines": [130, 138],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -275,9 +291,9 @@
      "docstring": "",
      "explanation": "Makes a question for the stored number or a weighted random number, in a random form of the learning line.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.getallen", "lines": [134]},
-      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.gewicht", "lines": [135]},
-      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.vraag", "lines": [136]}
+      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.getallen", "lines": [136]},
+      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.gewicht", "lines": [137]},
+      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.vraag", "lines": [138]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice", ".choices", "int"],
@@ -288,7 +304,7 @@
      "name": "andere",
      "qualname": "Getallen.andere",
      "kind": "method",
-     "lines": [138, 151],
+     "lines": [140, 153],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "n", "kind": "positional", "default": null, "annotation": null},
@@ -301,21 +317,21 @@
      "docstring": "Foute keuzes: eerst de getallen die je kunt verwarren (omgedraaid, 14 en 40), dan dichtbij.",
      "explanation": "Wrong options: first the confusable numbers (reversed, 14/40), then nearby ones, then random ones in range.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.getallen", "lines": [140]},
-      {"target": "leeravontuur/kern/frans/getallen.py::omgedraaid", "lines": [142]}
+      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.getallen", "lines": [142]},
+      {"target": "leeravontuur/kern/frans/getallen.py::omgedraaid", "lines": [144]}
      ],
      "unresolved_calls": [],
      "external_calls": [".sample", ".shuffle", "len", "max", "set", "sorted"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.vraag", "lines": [161, 167]}
+      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen._vraag", "lines": [171, 177]}
      ]
     },
     {
      "name": "vraag",
      "qualname": "Getallen.vraag",
      "kind": "method",
-     "lines": [153, 170],
+     "lines": [155, 161],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "n", "kind": "positional", "default": null, "annotation": null},
@@ -328,24 +344,54 @@
      "docstring": "",
      "explanation": "Builds the question for a number and a form (multiple choice, number box or the French answer box).",
      "calls": [
-      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.andere", "lines": [161, 167]},
-      {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [156, 167]},
-      {"target": "leeravontuur/kern/frans/woordenschat.py::plaatsen", "lines": [159]},
-      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [163, 169]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [162, 164, 168, 170]}
+      {"target": "leeravontuur/kern/frans/consignes.py::fr", "lines": [159, 161]},
+      {"target": "leeravontuur/kern/frans/getallen.py::Getallen._vraag", "lines": [156]},
+      {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [157]},
+      {"target": "leeravontuur/kern/frans/taalniveau.py::zet_talen", "lines": [160, 161]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::plaatsen", "lines": [160]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.maak_met", "lines": [138]}
+     ]
+    },
+    {
+     "name": "_vraag",
+     "qualname": "Getallen._vraag",
+     "kind": "method",
+     "lines": [163, 180],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "n", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vorm", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Builds one numbers question (read or write a number) with its French forms.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.andere", "lines": [171, 177]},
+      {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [166, 177]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::plaatsen", "lines": [169]},
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [173, 179]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [172, 174, 178, 180]}
      ],
      "unresolved_calls": [],
      "external_calls": ["str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.maak_met", "lines": [136]}
+      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.vraag", "lines": [156]}
      ]
     },
     {
      "name": "lees_vraag",
      "qualname": "Getallen.lees_vraag",
      "kind": "method",
-     "lines": [173, 176],
+     "lines": [183, 186],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -356,8 +402,8 @@
      "docstring": "",
      "explanation": "Reads the answer (a number, an option, or normalised French text).",
      "calls": [
-      {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [176]},
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [175]}
+      {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [186]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [185]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
@@ -368,7 +414,7 @@
      "name": "nakijken",
      "qualname": "Getallen.nakijken",
      "kind": "method",
-     "lines": [178, 190],
+     "lines": [188, 200],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -379,24 +425,24 @@
      "docstring": "",
      "explanation": "Checks: the number or option, or the typed word against the Belgian and French forms (accents per setting).",
      "calls": [
-      {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [189]},
-      {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [185]},
-      {"target": "leeravontuur/kern/frans/getallen.py::frankrijk", "lines": [186, 187]},
-      {"target": "leeravontuur/kern/frans/getallen.py::sleutel", "lines": [184, 185, 187]},
-      {"target": "leeravontuur/kern/frans/woordenschat.py::accenten_tellen", "lines": [188]}
+      {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [199]},
+      {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [195]},
+      {"target": "leeravontuur/kern/frans/getallen.py::frankrijk", "lines": [196, 197]},
+      {"target": "leeravontuur/kern/frans/getallen.py::sleutel", "lines": [194, 195, 197]},
+      {"target": "leeravontuur/kern/frans/woordenschat.py::accenten_tellen", "lines": [198]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.diagnose", "lines": [205]}
+      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.diagnose", "lines": [215]}
      ]
     },
     {
      "name": "bij_juist",
      "qualname": "Getallen.bij_juist",
      "kind": "method",
-     "lines": [192, 202],
+     "lines": [202, 212],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -407,10 +453,10 @@
      "docstring": "Een opmerking bij een juist antwoord: de vorm van Frankrijk, of een spatie waar een streepje hoort.",
      "explanation": "Remark on a right typed answer: the French form was used, or hyphens are missing.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [200]},
-      {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [199, 200, 201]},
-      {"target": "leeravontuur/kern/frans/getallen.py::frankrijk", "lines": [198]},
-      {"target": "leeravontuur/kern/frans/getallen.py::sleutel", "lines": [198]}
+      {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [210]},
+      {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [209, 210, 211]},
+      {"target": "leeravontuur/kern/frans/getallen.py::frankrijk", "lines": [208]},
+      {"target": "leeravontuur/kern/frans/getallen.py::sleutel", "lines": [208]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -421,7 +467,7 @@
      "name": "diagnose",
      "qualname": "Getallen.diagnose",
      "kind": "method",
-     "lines": [204, 233],
+     "lines": [214, 243],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -432,12 +478,12 @@
      "docstring": "",
      "explanation": "Finds the misconception: accent only, et, the s of 80, reversed number, 11–16 vs tens, or names the number the child wrote.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.nakijken", "lines": [205]},
-      {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [212, 220, 233]},
-      {"target": "leeravontuur/kern/frans/getallen.py::frankrijk", "lines": [214]},
-      {"target": "leeravontuur/kern/frans/getallen.py::lees_getal", "lines": [210, 216, 222, 224]},
-      {"target": "leeravontuur/kern/frans/getallen.py::omgedraaid", "lines": [229]},
-      {"target": "leeravontuur/kern/frans/getallen.py::sleutel", "lines": [209, 212, 214, 220]}
+      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.nakijken", "lines": [215]},
+      {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [222, 230, 243]},
+      {"target": "leeravontuur/kern/frans/getallen.py::frankrijk", "lines": [224]},
+      {"target": "leeravontuur/kern/frans/getallen.py::lees_getal", "lines": [220, 226, 232, 234]},
+      {"target": "leeravontuur/kern/frans/getallen.py::omgedraaid", "lines": [239]},
+      {"target": "leeravontuur/kern/frans/getallen.py::sleutel", "lines": [219, 222, 224, 230]}
      ],
      "unresolved_calls": [],
      "external_calls": ["int", "str"],
@@ -448,7 +494,7 @@
      "name": "uitleg",
      "qualname": "Getallen.uitleg",
      "kind": "method",
-     "lines": [236, 246],
+     "lines": [246, 256],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -458,8 +504,8 @@
      "docstring": "",
      "explanation": "The number in Belgian French, the French form when it differs, or how it is built (tens, then units).",
      "calls": [
-      {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [238, 245]},
-      {"target": "leeravontuur/kern/frans/getallen.py::frankrijk", "lines": [239, 240]}
+      {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [248, 255]},
+      {"target": "leeravontuur/kern/frans/getallen.py::frankrijk", "lines": [249, 250]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -470,7 +516,7 @@
      "name": "tips",
      "qualname": "Getallen.tips",
      "kind": "method",
-     "lines": [248, 253],
+     "lines": [258, 263],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -484,14 +530,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.tip", "lines": [256]}
+      {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.tip", "lines": [266]}
      ]
     },
     {
      "name": "tip",
      "qualname": "Getallen.tip",
      "kind": "method",
-     "lines": [255, 256],
+     "lines": [265, 266],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -501,7 +547,7 @@
      "docstring": "",
      "explanation": "The first tip.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.tips", "lines": [256]}
+      {"target": "leeravontuur/kern/frans/getallen.py::Getallen.tips", "lines": [266]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -512,7 +558,7 @@
      "name": "spiekbrief",
      "qualname": "Getallen.spiekbrief",
      "kind": "method",
-     "lines": [258, 275],
+     "lines": [268, 285],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -521,7 +567,7 @@
      "docstring": "",
      "explanation": "The cheat sheet: 0–20, the tens, how to combine them, and the forms used in France.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [261]}
+      {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [271]}
      ],
      "unresolved_calls": [],
      "external_calls": ["range"],
@@ -532,7 +578,7 @@
      "name": "kop_op_spiekbrief",
      "qualname": "Getallen.kop_op_spiekbrief",
      "kind": "method",
-     "lines": [277, 278],
+     "lines": [287, 288],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -555,7 +601,7 @@
    "name": "belgisch",
    "qualname": "belgisch",
    "kind": "function",
-   "lines": [43, 54],
+   "lines": [45, 56],
    "params": [
     {"name": "n", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -568,13 +614,14 @@
    "external_calls": ["divmod"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.bij_juist", "lines": [199, 200, 201]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.diagnose", "lines": [212, 220, 233]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.nakijken", "lines": [185]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.spiekbrief", "lines": [261]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.uitleg", "lines": [238, 245]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.vraag", "lines": [156, 167]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::_alle_vormen", "lines": [76]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen._vraag", "lines": [166, 177]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.bij_juist", "lines": [209, 210, 211]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.diagnose", "lines": [222, 230, 243]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.nakijken", "lines": [195]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.spiekbrief", "lines": [271]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.uitleg", "lines": [248, 255]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.vraag", "lines": [157]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::_alle_vormen", "lines": [78]},
     {"caller": "tests/test_f2_frans.py::TestGetallen.test_belgisch", "lines": [196, 200]}
    ]
   },
@@ -582,7 +629,7 @@
    "name": "frankrijk",
    "qualname": "frankrijk",
    "kind": "function",
-   "lines": [57, 64],
+   "lines": [59, 66],
    "params": [
     {"name": "n", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -595,18 +642,18 @@
    "external_calls": ["divmod"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.bij_juist", "lines": [198]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.diagnose", "lines": [214]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.nakijken", "lines": [186, 187]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.uitleg", "lines": [239, 240]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::_alle_vormen", "lines": [76]}
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.bij_juist", "lines": [208]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.diagnose", "lines": [224]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.nakijken", "lines": [196, 197]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.uitleg", "lines": [249, 250]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::_alle_vormen", "lines": [78]}
    ]
   },
   {
    "name": "sleutel",
    "qualname": "sleutel",
    "kind": "function",
-   "lines": [67, 69],
+   "lines": [69, 71],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -615,46 +662,46 @@
    "docstring": "Om te vergelijken: kleine letters, spaties en streepjes tellen hetzelfde.",
    "explanation": "Comparison form: normalised, spaces and hyphens the same.",
    "calls": [
-    {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [69]}
+    {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [71]}
    ],
    "unresolved_calls": [],
    "external_calls": ["re.sub"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.bij_juist", "lines": [198]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.diagnose", "lines": [209, 212, 214, 220]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.nakijken", "lines": [184, 185, 187]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::_alle_vormen", "lines": [78]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::lees_getal", "lines": [88]}
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.bij_juist", "lines": [208]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.diagnose", "lines": [219, 222, 224, 230]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.nakijken", "lines": [194, 195, 197]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::_alle_vormen", "lines": [80]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::lees_getal", "lines": [90]}
    ]
   },
   {
    "name": "_alle_vormen",
    "qualname": "_alle_vormen",
    "kind": "function",
-   "lines": [72, 79],
+   "lines": [74, 81],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "sleutel -> (getal, soort): \"be\" (België), \"fr\" (Frankrijk); zonder en met accenten.",
    "explanation": "Map comparison form → (number, 'be' or 'fr') for 0–100.",
    "calls": [
-    {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [76]},
-    {"target": "leeravontuur/kern/frans/getallen.py::frankrijk", "lines": [76]},
-    {"target": "leeravontuur/kern/frans/getallen.py::sleutel", "lines": [78]}
+    {"target": "leeravontuur/kern/frans/getallen.py::belgisch", "lines": [78]},
+    {"target": "leeravontuur/kern/frans/getallen.py::frankrijk", "lines": [78]},
+    {"target": "leeravontuur/kern/frans/getallen.py::sleutel", "lines": [80]}
    ],
    "unresolved_calls": [],
    "external_calls": ["range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/getallen.py::<module>", "lines": [82]}
+    {"caller": "leeravontuur/kern/frans/getallen.py::<module>", "lines": [84]}
    ]
   },
   {
    "name": "lees_getal",
    "qualname": "lees_getal",
    "kind": "function",
-   "lines": [86, 90],
+   "lines": [88, 92],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -663,14 +710,14 @@
    "docstring": "Welk getal is dit Franse woord (België of Frankrijk), of None.",
    "explanation": "The number a French word stands for (Belgian or French form, with or without accents), or None.",
    "calls": [
-    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [89]},
-    {"target": "leeravontuur/kern/frans/getallen.py::sleutel", "lines": [88]}
+    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [91]},
+    {"target": "leeravontuur/kern/frans/getallen.py::sleutel", "lines": [90]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.diagnose", "lines": [210, 216, 222, 224]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.diagnose", "lines": [220, 226, 232, 234]},
     {"caller": "tests/test_f2_frans.py::TestGetallen.test_belgisch", "lines": [200]}
    ]
   },
@@ -678,7 +725,7 @@
    "name": "omgedraaid",
    "qualname": "omgedraaid",
    "kind": "function",
-   "lines": [93, 96],
+   "lines": [95, 98],
    "params": [
     {"name": "n", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -691,8 +738,8 @@
    "external_calls": ["divmod"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.andere", "lines": [142]},
-    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.diagnose", "lines": [229]}
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.andere", "lines": [144]},
+    {"caller": "leeravontuur/kern/frans/getallen.py::Getallen.diagnose", "lines": [239]}
    ]
   }
  ]

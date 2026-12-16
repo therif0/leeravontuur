@@ -158,6 +158,13 @@ de map van het programma. Nagekeken tegen versie 0.99.8.
 - [ ] **Korte teksten in het Frans (0.99.13):** **Lezen en vertalen › Korte teksten** op **Normaal**: de vraag en "Où est la
   réponse? Choisis la phrase." in het Frans, de keuzes in het Nederlands. Op **Moeilijk**: ook de keuzes, de uitleg
   en de tips in het Frans; F4 toont alles in het Nederlands.
+- [ ] **Woordenschat op Moeilijk (0.99.14):** **Woordenschat › Ik en mijn familie** op **Moeilijk**: een keuzevraag
+  is een Franse zin met een gat en het Nederlandse woord erbij ("Mon ___ (neef) a douze ans. Complète la phrase.");
+  de 4 keuzes passen allemaal in de zin. Een foute keuze: "‘…’ ne va pas ici. Relis la phrase."; F4 toont de gewone
+  vraag met dezelfde woorden. Op **Normaal**: de opdracht in het Frans, het Nederlandse woord blijft.
+- [ ] **Frans in het Frans, de hele ronde (#180):** kies in elk domein van Frans één onderwerp op Makkelijk (alles
+  Nederlands, geen knop NL), Normaal (Franse opdracht, knop NL) en Moeilijk (Frans, ook de tip en de melding; F4 =
+  Nederlands).
 
 ## 4. Reeks, herhalen en punten
 - [ ] **Reeks van 10** (Enter op eender welk onderwerp): na 10 vragen een score en uitleg bij je fouten.
