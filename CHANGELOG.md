@@ -2,6 +2,21 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.10 — Frans in het Frans: de hulp
+De tweede stap van "Frans in het Frans" (#180): op **Moeilijk** krijg je ook de hulp in het Frans.
+- **De tip (F1)**, **de melding na een fout** en **de uitleg** ("Zo kan het") staan op Moeilijk in het Frans:
+  "Indice 1 sur 2: un (masculin) ou une (féminin); au pluriel: des.", "✘ Pas juste. La bonne réponse: b) un.",
+  "Avec nous, c'est ‘Nous jouons’, et non ‘jouez’." Ook de stappen van de werkwoorden ("Le radical du verbe
+  ‘parler’, c'est ‘parl’: sans -er.") en het overzicht na de reeks.
+- **F4 (of de knop NL)** toont die hulp in het Nederlands, net als de opdracht. Nog eens F4 en ze staat weer in het
+  Frans.
+- Op **Normaal** en **Makkelijk** blijft de hulp in het Nederlands. De **Leerstof** (de spiekbrief) blijft overal in
+  het Nederlands.
+- Zegt de uitleg alleen wat een woord in het Nederlands betekent ("la fleur  (de bloem)"), dan valt dat stukje op
+  Moeilijk weg; bij Woordenschat en de vertaaloefeningen blijft de vertaling staan, want die moet je net leren.
+- Belgisch Frans: septante, nonante, le dîner ('s middags), le souper ('s avonds). Wat ze in Frankrijk anders zeggen,
+  staat er soms bij.
+
 ## 0.99.9 — Frans in het Frans: de opdrachten
 De eerste stap van "Frans in het Frans" (#180): wie Frans leert, leest de opdrachten in het Frans.
 - **Hoeveel Frans** hangt af van het niveau dat je kiest. **Makkelijk** blijft in het Nederlands. Op **Normaal**

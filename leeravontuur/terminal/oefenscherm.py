@@ -151,9 +151,15 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
             for i, stuk in enumerate(stukken):
                 s.put(r.y + I.MAATJE_H - 2 + i, r.x + 2, stuk, "accent")
 
+    def taal(self, tekst):
+        """Frans (#180): op Moeilijk komt de hulp (tip, melding, uitleg) in het Frans, tot het kind F4 drukt. Andere
+        vragen: de tekst zoals hij is. Werkt op een tekst, (tekst, rol) en een lijst."""
+        return FT.toon(tekst, getattr(self, "vraag_nu", None))
+
     def teken_tipvak(self, r, titel, onder, tekst, rol):
         """Het vak Tip: de titel in de rand, onderaan F1 (klikbaar), de tekst gebroken op de breedte van het vak."""
         s, b = self.s, r.binnen
+        titel, tekst = OefenScherm.taal(self, titel), OefenScherm.taal(self, tekst)   # (ook "F1 = tip 1 van 2")
         vak.teken(s, r.y, r.x, r.h, r.w, titel, "", onder, HULP)
         vak.lijst(s, r.y + 1, b.x, r.h - 2, b.w, [(stuk, rol) for stuk in regels(tekst, b.w)])
 
@@ -184,7 +190,8 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
         Leerstof: PgUp, PgDn, het wiel of een klik op ▲▼ PgUp PgDn in de rand (#189; vroeger eindigde ze op …).
         gestapeld: breuken zoals op papier (terminal/breuk.py), zoveel regels als er passen (van onderaan)."""
         s, b = self.s, r.binnen
-        vak.teken(s, r.y, r.x, r.h, r.w, {"goed": "Goed!", "fout": "Wat ging er mis?"}.get(rol, "Uitleg"))
+        titel = {"goed": "Goed!", "fout": "Wat ging er mis?"}.get(rol, "Uitleg")
+        vak.teken(s, r.y, r.x, r.h, r.w, OefenScherm.taal(self, titel))   # Frans op Moeilijk: in het Frans (#180)
         uit = uitleg_regels(uitleg, b.w)
         if gestapeld:  # stapelen zoveel als past, van onderaan (meestal de som zelf); de rest plat (#124)
             hoog, i = [], len(uit)

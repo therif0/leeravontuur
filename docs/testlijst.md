@@ -144,6 +144,11 @@ de map van het programma. Nagekeken tegen versie 0.99.8.
   in het Frans). F4 of een klik op NL toont de opdracht in het Nederlands, nog eens F4 (FR) terug in het Frans.
 - [ ] **Werkwoorden › Wie doet het? › Stap voor stap** op Moeilijk: de stappen in het Frans ("Qui fait l'action?").
 - [ ] **F1 › Leerstof** bij een Frans onderwerp: onderaan staat "LES CONSIGNES" (de Franse opdrachten vertaald).
+- [ ] **De hulp in het Frans (0.99.10):** op **Moeilijk** bij **Lidwoorden › Le, la, un, une**: F1 geeft "Indice 1 sur
+  …" in het Frans; een fout antwoord geeft "✘ Pas juste. La bonne réponse: …" en de uitleg in het Frans; F4 toont alles
+  in het Nederlands. Op **Normaal** blijft de tip Nederlands.
+- [ ] **Werkwoorden op -er › Stap voor stap** op Moeilijk: een foute stap geeft een Franse melding (✘ …), F1 een
+  Franse tip; het overzicht na de reeks toont de uitleg ook in het Frans.
 
 ## 4. Reeks, herhalen en punten
 - [ ] **Reeks van 10** (Enter op eender welk onderwerp): na 10 vragen een score en uitleg bij je fouten.

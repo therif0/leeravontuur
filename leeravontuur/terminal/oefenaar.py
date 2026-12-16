@@ -455,9 +455,9 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         juist = getattr(v, "verwacht", None) or o.verwacht_tekst(v)
         regels.append((f"   ✘ Jij schreef: {r['antw'].strip()}    Juist is: {juist}", "fout"))
         d = r.get("d") or o.diagnose(v, o.lees_vraag(v, r["antw"]))
-        if d:
-            regels.append(("   " + d[1], "accent"))
-        return regels + [("   " + l, "") for l in o.uitleg(v)] + [("", "")]
+        if d:   # Frans op Moeilijk: de melding en de uitleg in het Frans, zoals tijdens de vraag (#180)
+            regels.append(("   " + FT.toon(d[1], v), "accent"))
+        return regels + [("   " + l, "") for l in FT.toon(list(o.uitleg(v)), v)] + [("", "")]
 
     def vrij_oefenen(self, o, jaar, soort):
         kr = self.kruimel + ([o.naam] if len(self.onderwerpen) > 1 else []) + ["Vrij oefenen"]

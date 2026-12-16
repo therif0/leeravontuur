@@ -160,15 +160,20 @@ class Lidwoord(_Lidwoorden):
         j, w = k["juist"], k["woord"]
         uit = [f"{met_lidwoord(j, w)} = {k['nl']}"]
         man = k["geslacht"].startswith("m")
+        enk = k.get("enkelvoud")
         if j in ("les", "des"):
-            uit.append(f"{j}: het woord staat in het meervoud." +
-                       (f" Enkelvoud: {k['enkelvoud']}." if k.get("enkelvoud") else ""))
+            uit.append(T.tweetalig(f"{j}: het woord staat in het meervoud." + (f" Enkelvoud: {enk}." if enk else ""),
+                                   f"{j}: le mot est au pluriel." + (f" Au singulier: {enk}." if enk else "")))
         elif j == "l'":
-            uit.append(f"l': {w} begint met een klinker of een h. Het is {'mannelijk' if man else 'vrouwelijk'}.")
+            uit.append(T.tweetalig(
+                f"l': {w} begint met een klinker of een h. Het is {'mannelijk' if man else 'vrouwelijk'}.",
+                f"l': {w} commence par une voyelle ou un h. C'est un mot {'masculin' if man else 'féminin'}."))
         elif k["id"] == "b_hamster":
-            uit.append("le hamster: deze h telt als een medeklinker (een uitzondering).")
+            uit.append(T.tweetalig("le hamster: deze h telt als een medeklinker (een uitzondering).",
+                                   "le hamster: ce h compte comme une consonne (une exception)."))
         else:
-            uit.append(f"{j}: {w} is {'mannelijk' if man else 'vrouwelijk'}.")
+            uit.append(T.tweetalig(f"{j}: {w} is {'mannelijk' if man else 'vrouwelijk'}.",
+                                   f"{j}: {w} est {'masculin' if man else 'féminin'}."))
         return uit
 
 
@@ -273,6 +278,7 @@ class Samentrekking(_Lidwoorden):
 ONREGELMATIG = {"blanc": "blanc, blanche", "beau": "beau, belle, beaux", "vieux": "vieux, vieille",
                 "gentil": "gentil, gentille", "violet": "violet, violette", "orange": "orange verandert nooit",
                 "gris": "gris: al een s, dus geen tweede s"}
+ONREGELMATIG_FR = {"orange": "orange ne change jamais", "gris": "gris: il y a déjà un s, donc pas de deuxième s"}
 
 
 class Bijvoeglijk(_Lidwoorden):
@@ -330,7 +336,8 @@ class Bijvoeglijk(_Lidwoorden):
         j = juiste(k)[0]
         uit = [f"{invullen(k['zin'], j)} = {k['zin_nl']}"]
         if k["bn"] in ONREGELMATIG:
-            uit.append(f"Onthoud: {ONREGELMATIG[k['bn']]}.")
+            uit.append(T.tweetalig(f"Onthoud: {ONREGELMATIG[k['bn']]}.",
+                                   f"Retiens: {ONREGELMATIG_FR.get(k['bn'], ONREGELMATIG[k['bn']])}."))
         else:
             uit.append("Vrouwelijk: + e. Meervoud: + s (staat er al een e of s, dan niet nog eens).")
         return uit

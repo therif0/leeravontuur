@@ -34,13 +34,15 @@ class TaalVakken:
         if spiek and obj.tips_op:
             tekst += KORT_HULP
         titel = tip_titel(obj.tip_getoond, obj.aantal_tips)
-        return titel, "F1 leerstof" if spiek and obj.tips_op else "F1 volgende", tekst, "accent"
+        return (self.taal(titel), "F1 leerstof" if spiek and obj.tips_op else "F1 volgende", self.taal(tekst),
+                "accent")   # Frans op Moeilijk: de tip in het Frans (#180)
 
     def teken_taal(self, o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg,
                    gezicht, ballon, spring):
         """Zinsdelen en Werkwoordspelling: het object geeft de stukken (opdracht_regels, vak_hoogte en teken_vak,
         na_regels, hint_tekst, tab_tekst, stappen_regels, toon_stappen, tip_aantal, spiek_kop)."""
         s = self.s
+        uitleg = self.taal(list(uitleg))   # Frans op Moeilijk: de uitleg in het Frans (#180)
         ind, maatje_r, stappen_r = self.vraagstuk_indeling(klad=False, stappen=obj.toon_stappen)
         links, b = ind.links, ind.links.binnen
         bezig = goed is None
@@ -50,7 +52,7 @@ class TaalVakken:
         werk_h = obj.vak_hoogte(b.w, uitslag, examen)
         if bezig:
             boven = obj.opdracht_regels(b.w)
-            mel = regels(obj.melding, b.w)[:I.MELDING_TAAL_MAX] if obj.melding else []
+            mel = regels(self.taal(obj.melding), b.w)[:I.MELDING_TAAL_MAX] if obj.melding else []
             hint = hint_regels(obj.hint_tekst(), b.w)[:I.HINT_KLEIN_MAX]
             grens = links.h - 3  # het vak Tip krijgt minstens 3 rijen
 
@@ -59,7 +61,7 @@ class TaalVakken:
             while hoogte() > grens and (hint or len(mel) > 1):  # te hoog: eerst de hint, dan een regel van de melding
                 (hint or mel).pop()
         else:
-            boven = [(r, rol) for r in regels(kop, b.w)] + obj.na_regels(examen)
+            boven = [(r, rol) for r in regels(self.taal(kop), b.w)] + obj.na_regels(examen)
             mel, hint = [], []
 
             def hoogte():

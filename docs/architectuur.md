@@ -728,6 +728,19 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   dezelfde vraag (opnieuw in de taal van het niveau, geen migratie). Stappen van stap voor stap hebben `Stap.vraag_fr`/`voor_fr`, getoond met `in_taal`.
   `tests/test_frans_in_het_frans.py` bewaakt dat elk onderwerp talen heeft en dat Normaal en Moeilijk geen
   Nederlandse opdrachtwoorden tonen.
+- **De hulp in het Frans** (0.99.10, #180): op Moeilijk (`hulp_in_het_frans(v)`: `v.taal == MOEILIJK`, dus F4 zet ze
+  terug in het Nederlands) tonen de schermen de tip, de melding, de uitleg, de kop na het nakijken en de titels van
+  die vakken in het Frans. De kern blijft Nederlandse tekst teruggeven; de Franse vorm zoekt `frans_van(tekst)`: een
+  `Tweetalig` (een str met `.fr`, voor tekst die per vraag gemaakt wordt; `+` houdt beide talen), anders `VERTALING`
+  (`consignes.HULP` + `kern/frans/hulp_fr.HULP_FR`: Nederlands → Frans, per vaste tekst), met een symbool vooraan
+  (✔ ✘ !), "Tip 1 van 2: " of een vaste staart (" Probeer nog eens.") eraf, en tot slot de patronen van
+  `hulp_fr.PATRONEN` (regex → Frans, voor de sjablonen zoals "Met X wordt het ‘…’, niet ‘…’."). De schermen roepen
+  `OefenScherm.taal(tekst)` (= `FT.toon(tekst, vraag_nu)`) op de plaats waar ze tekenen en meten (`vraag_object`,
+  `vraag_gewoon`, `taalvakken`, `leestekst`, `teken_tipvak`, `teken_uitleg`, het resultaat `fout_regels`); zo werkt
+  F4 ook na het nakijken. `zonder_vertaling(regel, nl)` (kaartjes) maakt van "FR = NL" of "FR  (NL)" het Franse deel
+  en laat een regel met alleen "(NL)" wegvallen (`WEG`). De spiekbrief blijft Nederlands. Nieuwe hulptekst bij Frans:
+  de Franse vorm in `HULP_FR` (of een patroon, of `T.tweetalig`); `test_elke_hulpregel_met_nederlands_heeft_frans` en
+  `test_vaste_tips_en_meldingen_hebben_frans` worden rood als ze ontbreekt.
 ## Werkwoordspelling
 - **Werkwoordspelling** (0.26, T3):
   - `inhoud/taal/werkwoorden.json`: de werkwoorden met elke vorm uitgeschreven (stam, tt = [ik, jij, hij, meervoud],

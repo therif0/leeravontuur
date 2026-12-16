@@ -151,6 +151,112 @@ class TestKern(unittest.TestCase):
         self.assertEqual(T.leerstof(ONDERWERPEN["wiskunde.hoofdrekenen.tafels"], [("x", "")]), [("x", "")])
 
 
+# ---- fase 2 (0.99.10): de hulp in het Frans op Moeilijk ------------------------------------------------------------
+# Nederlandse woorden in een hulpregel: dan moet er een Franse vorm zijn
+NL_HULP = NL | set("dat die dan dus eerst altijd alleen nog ook maar wordt staat hoort zijn naar voor kijk "
+                   "lees onthoud deelwoord werkwoord meervoud enkelvoud mannelijk vrouwelijk klinker gat stam uitgang "
+                   "zonder achter op om als ze zij hij ik jij wij goed fout let hele zelfde andere groep "
+                   "tegenwoordige toekomst verleden rijtje hoor zo nu want omdat krijgen komt geen".split())
+# een regel die zelf de vertaling is (Woordenschat: le lit = het bed; Naar het NL: de vertaalde zin) blijft staan
+VERTAALREGEL = re.compile(r" = |  —  ")
+
+
+def hulpregels(o, v):
+    """Alle hulp bij een vraag: tips, uitleg, de melding bij elk fout antwoord en (werkwoord) de stappen."""
+    uit = [("tip", t) for t in o.tips(v)] + [("uitleg", t) for t in o.uitleg(v)]
+    for f in list(getattr(v.model, "opties", []) or []) + ["xyz"]:
+        try:
+            d = o.diagnose(v, o.lees_vraag(v, f))
+        except Exception:   # noqa: BLE001 — niet elk antwoord past bij elke soort vraag
+            d = None
+        if d:
+            uit.append(("diagnose", d[1]))
+    W = getattr(o, "machine", None)
+    if W is not None and v.invoer == "werkwoord":
+        for alle in (True, False):
+            for st in W.stappen(v.model, alle):
+                uit += [("stap", st.uitleg)] + [("stap", t) for t in st.tips]
+                for a in list(range(len(st.opties))) + ["xyz", v.model.inf]:
+                    d = W.diagnose_stap(v.model, st, a)
+                    if d:
+                        uit.append(("stap", d[1]))
+    return [(k, t[0] if isinstance(t, tuple) else t) for k, t in uit]
+
+
+class TestHulp(unittest.TestCase):
+    def test_elke_hulpregel_met_nederlands_heeft_frans(self):
+        mis = set()
+        for oid in FRANS:
+            if oid in LATER:
+                continue
+            o = ONDERWERPEN[oid]
+            for v in vragen(o, aantal=10):
+                for soort, t in hulpregels(o, v):
+                    if not isinstance(t, str) or not t.strip() or T.frans_van(t):
+                        continue
+                    if soort == "uitleg" and VERTAALREGEL.search(t):
+                        continue
+                    if NL_HULP & set(re.findall(r"(?<![-\w])[a-zà-ÿœ]+(?!\w)", re.sub(r"‘[^’]*’", "", t.lower()))):
+                        mis.add((oid, soort, t))
+        self.assertFalse(sorted(mis)[:10], f"{len(mis)} hulpregels zonder Frans")
+
+    def test_vaste_tips_en_meldingen_hebben_frans(self):
+        import importlib
+        mis = []
+        for mod in ("getallen", "lezen", "lidwoorden", "tijden", "uit_het_hoofd", "voornaamwoorden", "werkwoorden",
+                    "woordenschat", "zinnen"):
+            m = importlib.import_module(f"leeravontuur.kern.frans.{mod}")
+            for naam in ("TEKST", "TIPS"):
+                d = getattr(m, naam, {})
+                for x in (d.values() if isinstance(d, dict) else [d]):
+                    mis += [t for t in (x if isinstance(x, (list, tuple)) else [x]) if not T.frans_van(t)]
+        for oid in FRANS:
+            if oid not in LATER:
+                for x in getattr(ONDERWERPEN[oid], "TIPS", {}).values():
+                    mis += [t for t in (x if isinstance(x, (list, tuple)) else [x]) if not T.frans_van(t)]
+        self.assertEqual(mis, [])
+
+    def test_toon_alleen_op_moeilijk_en_f4_terug(self):
+        o = ONDERWERPEN["frans.werkwoorden.wie"]
+        tip = o.tips(o.maak("5", rng=random.Random(4)))[0]
+        fr = T.frans_van(tip)
+        self.assertTrue(fr)
+        for niveau, verwacht in ((0, tip), (1, tip), (2, fr), (3, fr)):
+            v = T.pas_toe(o.maak("5", rng=random.Random(4)), niveau)
+            self.assertEqual(T.toon(tip, v), verwacht, niveau)
+        v = T.pas_toe(o.maak("5", rng=random.Random(4)), 2)
+        T.wissel(v)   # F4: de hulp in het Nederlands
+        self.assertEqual(T.toon(tip, v), tip)
+        self.assertEqual(T.toon(["x", (tip, "accent")], v), ["x", (tip, "accent")])
+
+    def test_kop_symbool_en_staart(self):
+        f = T.frans_van
+        self.assertEqual(f("Tip 2 van 3"), "Indice 2 sur 3")
+        self.assertEqual(f("Tip 2 van 3  ●●○"), "Indice 2 sur 3  ●●○")
+        self.assertEqual(f("Tip"), "Indice")
+        tip = "De stam is het werkwoord zonder -er."
+        self.assertEqual(f("Tip 1 van 2: " + tip), "Indice 1 sur 2: Le radical, c'est le verbe sans -er.")
+        self.assertEqual(f("✘ " + tip), "✘ Le radical, c'est le verbe sans -er.")
+        self.assertEqual(f("Nog niet." + C.NOG_EENS if hasattr(C, "NOG_EENS") else "Nog niet."), f("Nog niet.") and
+                         f("Nog niet." + (C.NOG_EENS if hasattr(C, "NOG_EENS") else "")))
+        self.assertIsNone(f("Een tekst die nergens staat."))
+
+    def test_vertaling_weg_op_moeilijk(self):
+        """Zo kan het op Moeilijk: de Nederlandse vertaling valt weg (F4 toont ze weer)."""
+        regels = ["la fleur  (de bloem)", "La fleur est belle. = De bloem is mooi.", "(De bloem is mooi.)", "x"]
+        t = [T.zonder_vertaling(r, ["De bloem is mooi."]) for r in regels]
+        v = T.pas_toe(ONDERWERPEN["frans.werkwoorden.wie"].maak("5", rng=random.Random(4)), 2)
+        self.assertEqual(T.toon(t, v), ["la fleur", "La fleur est belle.", "x"])
+        T.wissel(v)
+        self.assertEqual(T.toon(t, v), regels)
+
+    def test_franse_hulp_zonder_de_voor_een_klinker(self):
+        from leeravontuur.kern.frans.hulp_fr import HULP_FR
+        fout = [t for t in HULP_FR.values() if re.search(r"\bde [‘']?[aeiouéèêâîôûh]", re.sub(r"\([^)]*\)", "", t))
+                and "de la" not in t]
+        self.assertEqual(fout, [])
+
+
 class TestScherm(Basis):
     def speel_vast(self, o, maak, toetsen, niveau=(OK,)):
         with mock.patch.object(type(o), "maak_met", side_effect=lambda p, rng, data=None: maak()):
@@ -202,6 +308,41 @@ class TestScherm(Basis):
         o = ONDERWERPEN["frans.werkwoorden.wie"]
         scherm, _ = self.speel_vast(o, self.wie(), [curses.KEY_F1] * 3 + [curses.KEY_NPAGE] * 8)
         self.assertTrue(self.ergens(scherm, "LES CONSIGNES"))
+
+    def test_moeilijk_tip_en_fout_in_het_frans_f4_nederlands(self):
+        o = ONDERWERPEN["frans.werkwoorden.wie"]
+        maak = self.wie()
+        v = maak()
+        tip = o.tips(v)[0]
+        fout = "abcd"[(v.model.juist + 1) % len(v.model.opties)]
+        scherm, _ = self.speel_vast(o, maak, [curses.KEY_F1], niveau=(curses.KEY_DOWN, OK))
+        self.assertTrue(self.ergens(scherm, T.frans_van(tip)[:30]))
+        scherm, _ = self.speel_vast(o, maak, [curses.KEY_F1, TAAL], niveau=(curses.KEY_DOWN, OK))
+        self.assertTrue(self.ergens(scherm, tip[:30]))   # F4: de tip in het Nederlands
+        d = o.diagnose(v, o.lees_vraag(v, fout))[1]   # Moeilijk: geen tweede kans, meteen de uitleg
+        scherm, _ = self.speel_vast(o, maak, [fout], niveau=(curses.KEY_DOWN, OK))
+        self.assertTrue(self.ergens(scherm, T.frans_van(d)[:25]))
+        self.assertFalse(self.ergens(scherm, d[:25]))               # ook niet in het resultaat van de reeks
+        self.assertTrue(self.ergens(scherm, "✘ Pas juste. La bonne réponse:"))   # de kop en het vak ook
+        self.assertTrue(self.ergens(scherm, "Où est l'erreur?"))
+        scherm, _ = self.speel_vast(o, maak, [fout, TAAL], niveau=(curses.KEY_DOWN, OK))
+        self.assertTrue(self.ergens(scherm, d[:25]))                # F4 na het nakijken: in het Nederlands
+
+    def test_normaal_hulp_blijft_nederlands(self):
+        o = ONDERWERPEN["frans.werkwoorden.wie"]
+        maak = self.wie()
+        tip = o.tips(maak())[0]
+        scherm, _ = self.speel_vast(o, maak, [curses.KEY_F1])
+        self.assertTrue(self.ergens(scherm, tip[:30]))
+        self.assertFalse(self.ergens(scherm, T.frans_van(tip)[:30]))
+
+    def test_werkwoordmachine_moeilijk_melding_in_het_frans(self):
+        z = F.FrZin("nous", 3, "nous", "jouer", "au foot.")
+        maak = lambda: F.ER.stel(z, F.ER.parameters("6"), random.Random(0), "typ")  # noqa: E731
+        fout = str((F.PERSONEN.index(next(p for p in F.PERSONEN if "nous" in p.split(", "))) + 1) % len(F.PERSONEN) + 1)
+        scherm, _ = self.speel_vast(F.ER, maak, [fout, curses.KEY_F1], niveau=(curses.KEY_DOWN, OK))
+        self.assertTrue(self.ergens(scherm, "✘ " + T.frans_van(F.TEKST["fr_ww_wie"])[:25]))
+        self.assertTrue(self.ergens(scherm, "Indice 1 sur"))
 
 
 if __name__ == "__main__":

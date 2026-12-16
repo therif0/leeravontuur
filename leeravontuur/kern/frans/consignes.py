@@ -71,3 +71,24 @@ def spiekbrief():
     return [("LES CONSIGNES: de opdrachten in het Frans", "accent"), ("", ""),
             ("Op Normaal en Moeilijk staat de opdracht in het Frans. F4 toont ze in het Nederlands.", "dim"),
             ("", "")] + [(f"  {f}  =  {n}", "") for f, n in WOORDEN]
+
+
+# ---- de vaste kaders rond de hulp (fase 2, 0.99.10): Nederlands -> Frans --------------------------------------------
+from ..werkwijze import KORT_HULP, MEER_HULP, NOG_EENS, NOG_EENS_MAATJE, NOG_NIET, SPIEK_TIP  # noqa: E402
+
+HULP = {
+    NOG_NIET: "Pas encore.",
+    NOG_EENS: " Essaie encore une fois.",
+    NOG_EENS_MAATJE: "Essaie encore!",
+    MEER_HULP: " Encore besoin d'aide? Appuie encore sur F1: la leçon.",
+    KORT_HULP: " Encore F1: la leçon.",
+    SPIEK_TIP: "Regarde la leçon en dessous: la partie avec ▸ va avec cette question.",
+}
+STAARTEN = (NOG_EENS, MEER_HULP, KORT_HULP)   # vaste stukken die achter een hulptekst geplakt worden
+
+
+def tip_titel(nr, aantal=None):
+    """"Indice 2 sur 3" (de Franse kop van een tip)."""
+    if not nr:
+        return "Indice"
+    return f"Indice {nr} sur {aantal}" if aantal else f"Indice {nr}"

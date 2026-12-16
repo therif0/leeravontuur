@@ -388,8 +388,10 @@ class WerkwoordInvoer(StappenHulp):
                       "mislukt": list(self.mislukt), "direct": self.direct}
         if juist and self.eerste_fout is None:
             kop = "Meteen juist!"
-        elif juist:
-            kop = f"Juist, met een tweede kans bij: {namen}."
+        elif juist:   # Frans: ook in het Frans (op Moeilijk toont het scherm die, #180)
+            fr = ", ".join(dict.fromkeys(NAAM_FR.get(n, n) for n in self.pogingen))
+            kop = FT.tweetalig(f"Juist, met een tweede kans bij: {namen}.",
+                               f"Juste, avec une deuxième chance pour: {fr}." if self.frans else "")
         else:
             kop = "Zo vind je de vorm:"
         self.uitleg_na = [kop, *self.W.uitleg(self.zin)]
@@ -404,6 +406,11 @@ STAP_NAAM = {"wie": "wie", "getal": "één of meer", "stam": "stam", "regel": "r
 # Frans in het Frans (#180): de namen van de stappen als de vraag in het Frans staat
 STAP_NAAM_FR = {"wie": "qui", "stam": "radical", "uitgang": "terminaison", "vorm": "forme", "elisie": "je ou j'",
                 "ww": "être/avoir", "hulp": "avoir/être", "eerste": "1er mot", "tweede": "2e mot"}
+
+# Frans (#180): hoe een stap heet in "Juste, avec une deuxième chance pour: …"
+NAAM_FR = {"wie": "qui fait l'action", "stam": "le radical", "uitgang": "la terminaison", "vorm": "la forme",
+           "elisie": "je ou j'", "ww": "être ou avoir", "hulp": "avoir ou être", "eerste": "le premier mot",
+           "tweede": "le deuxième mot"}
 
 # hoe een stap heet in "Juist, met een tweede kans bij: …"
 NAAM = {"wie": "wie het doet", "getal": "één of meer", "stam": "de stam", "regel": "de regel",

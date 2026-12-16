@@ -237,8 +237,8 @@ class GewoneVraag:
         """De regels van het vak "Wat ging er mis?" (of "Goed!"): "Zo kan het" staat erin als het niet in de klad-kolom
         staat (zoals Oefenaar.uitwerking)."""
         if self.zo_in_kolom(ind, t) or not t.zo:
-            return t.na + t.waarom
-        return t.na + [("Zo kan het:", "bold")] + [("  " + r, "") for r in t.zo] + t.waarom
+            return self.taal(t.na + t.waarom)   # Frans op Moeilijk: in het Frans (#180)
+        return self.taal(t.na + [("Zo kan het:", "bold")] + [("  " + r, "") for r in t.zo] + t.waarom)
 
     # ---- het vak Vraag: de band, het model (of de getallenlijn), het antwoord, de melding (fase 3 en 4a) ----------
 
@@ -353,11 +353,11 @@ class GewoneVraag:
             if meten:
                 fy += 1
             else:
-                mel = melding_regels(t.melding, fw, max(1, min(I.MELDING_MAX, max_y - fy))) if t.melding and not in_klad else []  # voor de hint
+                mel = melding_regels(self.taal(t.melding), fw, max(1, min(I.MELDING_MAX, max_y - fy))) if t.melding and not in_klad else []  # voor de hint
                 hint = hint_regels(hint_voor(v), fw)[:max(0, max_y - fy - max(1, len(mel)))]
                 fy = vak.melding_hint(s, fy, fx, mel, t.melding_rol, hint)  # de hint tot max_y (#86)
         else:
-            for stuk in regels(t.kop, fw)[:I.KOP_MAX]:
+            for stuk in regels(self.taal(t.kop), fw)[:I.KOP_MAX]:
                 s.put(fy, fx, stuk, t.rol)
                 fy += 1
             if naast and naast_uitleg and not meten:
@@ -404,7 +404,7 @@ class GewoneVraag:
             kandidaten += [(I.oefenscherm(h, w, maatje=m, klokvenster=klok), True) for m in met_maatje]
         uitleg = not bezig and self.hulp.uitleg_na
         tip = bezig and self.hulp.tips and (not rustig or t.tip)
-        open_tip = self.open_tip(t) if tip else ""
+        open_tip = self.taal(self.open_tip(t)) if tip else ""
 
         def tekort(ind, reserve, krap):
             meet = _Meetvlak(s)
@@ -480,7 +480,7 @@ class GewoneVraag:
             if tip:
                 vraag_r, tip_r, spiek_r = self.verdeel_tip(
                     links, vraag_h, spiek and not rustig and getattr(o, "leerstof_tijdens_vraag", True),
-                    self.open_tip(t))
+                    self.taal(self.open_tip(t)))
             elif uitleg:
                 vraag_r, tip_r, spiek_r = self.verdeel_uitleg(links, vraag_h, spiek and not rustig, uitleg)
             else:  # een examen, Rustig zonder tip, of niets uit te leggen: de vraag krijgt de vrije plaats
@@ -533,6 +533,8 @@ class GewoneVraag:
             onder = "F1 leerstof"
         else:
             onder = "F1 volgende" if t.tip and t.tip_nr else "F1"
+        if t.tip:   # Frans op Moeilijk: de tip in het Frans (#180)
+            titel, tekst = self.taal(titel), self.taal(tekst)
         self.teken_tipvak(r, titel, onder, tekst, rol)
 
     def teken_klad(self, ind, t, bezig):
