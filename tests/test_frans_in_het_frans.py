@@ -184,6 +184,25 @@ def hulpregels(o, v):
     return [(k, t[0] if isinstance(t, tuple) else t) for k, t in uit]
 
 
+class TestGesprek(unittest.TestCase):
+    def test_de_spreker_in_het_frans_op_moeilijk(self):
+        """Een gesprekje (Antwoorden, 6de): 'Jij: Je voudrais un pain' wordt op Moeilijk 'Toi: …'; F4 toont 'Jij:'."""
+        o = ONDERWERPEN["frans.zinnen.antwoorden"]
+        gezien = 0
+        for k in o.kaartjes({"max_leerjaar": 9, "soorten": ["gesprek"]}):
+            if not any(r.startswith("Jij:") for r in k.get("tekst", [])):
+                continue
+            gezien += 1
+            v = T.pas_toe(o.vraag(k, random.Random(0)), 2)
+            self.assertFalse(any("Jij" in r for r in v.model.boven), v.model.boven)
+            self.assertTrue(any(r.startswith("Toi:") for r in v.model.boven))
+            T.wissel(v)
+            self.assertTrue(any(r.startswith("Jij:") for r in v.model.boven))
+            T.pas_toe(v, 1)   # Normaal: zoals het was
+            self.assertTrue(any(r.startswith("Jij:") for r in v.model.boven))
+        self.assertGreater(gezien, 0)
+
+
 class TestHulp(unittest.TestCase):
     def test_elke_hulpregel_met_nederlands_heeft_frans(self):
         mis = set()
@@ -335,7 +354,7 @@ class TestCultuur(unittest.TestCase):
 
 
 class TestKorteTeksten(unittest.TestCase):
-    """Fase 4 (0.99.12): de 72 vragen van Korte teksten in het Frans; Normaal: de vraag, Moeilijk: ook de keuzes en
+    """Fase 4 (0.99.13): de 72 vragen van Korte teksten in het Frans; Normaal: de vraag, Moeilijk: ook de keuzes en
     de uitleg; Waar staat het? in het Frans."""
     o = ONDERWERPEN["frans.lezen.teksten"]
 
