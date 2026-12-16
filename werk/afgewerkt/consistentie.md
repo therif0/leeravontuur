@@ -59,7 +59,7 @@ Per punt: risico · merkt het kind iets? · fase.
 - [x] **De melding en de hint tekenen** gebeurt in `vraag_inhoud` (`oefenscherm.py:689-699`), `teken_rooster`
   (`:238-246`) en `teken_vraagstuk` (`vraagstukvakken.py:202-269`) telkens anders. → Eén `teken_melding_hint(s, r,
   melding, hint)`. · middel · zie vraag 1 · E2
-- [x] De tip-code van zinsdelen/werkwoord (`werk/opruimen.md` 1–2): al samen in `stappenhulp.py`.
+- [x] De tip-code van zinsdelen/werkwoord (`werk/afgewerkt/opruimen.md` 1–2): al samen in `stappenhulp.py`.
 
 **4. Getallen die per scherm verschillen**
 - [x] De melding afgekapt op **2** rijen (`vraagstukvakken.py:202`), **4** (`oefenscherm.py:689`) of **6** (`:888`);

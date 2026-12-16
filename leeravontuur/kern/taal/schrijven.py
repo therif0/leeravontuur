@@ -1,5 +1,5 @@
-"""Nakijkbaar schrijven (Taal T10, 0.64; werk/taal/zinnen-en-teksten-schrijven.md): twee onderwerpen uit nagekeken
-lijsten van kaartjes (kern/kaartjes.py). Het kind schrijft niet vrij: het kiest of ordent, en leert uit de fout.
+"""Nakijkbaar schrijven (Taal T10, 0.64; werk/afgewerkt/taal/zinnen-en-teksten-schrijven.md): twee onderwerpen uit
+nagekeken lijsten van kaartjes (kern/kaartjes.py). Het kind schrijft niet vrij: het kiest of ordent, en leert uit de fout.
 
 Zinnen verbinden (Zinsontleding; inhoud/taal/zinsontleding/zinnen_verbinden.json):
 - voegwoord: welk voegwoord past in het gat? Er past er altijd maar één: ook de woordvolgorde telt (want ik ben ziek,

@@ -1,4 +1,4 @@
-"""Frans › Woordenschat (F1, 0.66; werk/frans/woordenschat.md). Zonder curses.
+"""Frans › Woordenschat (F1, 0.66; werk/afgewerkt/frans/woordenschat.md). Zonder curses.
 
 Een onderwerp per thema (Ik en mijn familie, Thuis en de dieren …), uit één woordenlijst (inhoud/frans/woorden.json,
 de woordvelden van het Drempelniveau). Elk woord staat in een zin, altijd (de lijst zegt het zelf: nooit "woordjes op

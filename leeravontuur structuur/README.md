@@ -9,6 +9,9 @@ again for version 0.99.8 (#176), and for version 0.99.14 (#180).
 `kern/frans/consignes.py`, `hulp_fr.py`, `taalniveau.py`, the `frans()` forms per topic, the Woordenschat gap; the
 Getallenkennis topic; their tests and work files). `check.py`: 0 errors.
 
+**werk/ cleanup** (16/12): the counterparts of the 76 work files that moved to `werk/afgewerkt/<vak>/` moved with
+them; a new counterpart for `werk/afgewerkt/opruimen-werk.md`. `check.py`: 0 errors.
+
 **How the 0.99.8 update was done** (#176, 16/12): the facts again for every file (575 explained files, 4616
 functions and methods, 658 classes); explanations for every file and function added since 0.45.1 (Taal T1–T11, Frans
 F1–F9, the avatar, the Windows build, the PDCA modules 0–6, Gemengd in Wiskunde), including every test method;

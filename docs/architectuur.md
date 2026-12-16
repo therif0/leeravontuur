@@ -272,17 +272,18 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   vormen met hun denkfout). De leerlijn geeft `max_leerjaar` en `soorten`; kaartjes van het hoogste leerjaar komen
   dubbel zo vaak. Een subklasse geeft alleen de vraag (`tekst`), de uitleg, de tips en de spiekbrief: **Woordenschat**
   (`kern/taal/woordenschat.py`: Synoniemen en tegenstellingen, Woorden maken). Het scherm is de gewone meerkeuze of
-  het tekstvak (geen eigen scherm). Elke lijst voor het kind wordt nagekeken door een reviewer-agent (werk/autonoom.md).
+  het tekstvak (geen eigen scherm). Elke lijst voor het kind wordt nagekeken door een reviewer-agent
+  (werk/afgewerkt/autonoom.md).
 
-## Frans (0.66, werk/frans/README.md)
+## Frans (0.66, werk/afgewerkt/frans/README.md)
 - **Kern:** `kern/frans/`. `accenten.py` = typen en nakijken: snelcodes (e' → é, e` → è, e^ → ê, c, → ç …),
   `normaal` (kleine letters, ’ → ', œ → oe, geen spatie na l'), het lidwoord (`lidwoord`, `kaal`) en `gelijk(a, b,
   accenten)`. In de ASCII-modus (`SP.ZONDER_TEKENS`) tellen de accenten niet mee. Geen toetsenbord heeft œ:
   `snelcode` roept `oe_woord` op, dat een heel woord uit `OE_WOORDEN` (soeur, coeur, oeuf …) meteen met œ schrijft
   (0.77, de vader); poème of Noël blijven zoals ze zijn, in ASCII gebeurt het niet.
 - **Woordenschat** (`kern/frans/woordenschat.py`): één onderwerp per thema (`frans.woordenschat.<thema>`) uit één lijst
-  (`inhoud/frans/woorden.json`, gemaakt en nagekeken als tabel, zie werk/frans/woordenschat.md). Elk woord staat in een
-  Franse en een Nederlandse zin; `fz`/`nz` = het woord zoals het in de zin staat (ook juist: *mange* = eet), `ook` =
+  (`inhoud/frans/woorden.json`, gemaakt en nagekeken als tabel, zie werk/afgewerkt/frans/woordenschat.md). Elk woord
+  staat in een Franse en een Nederlandse zin; `fz`/`nz` = het woord zoals het in de zin staat (ook juist: *mange* = eet), `ook` =
   andere juiste Franse vormen, `apart` = nooit samen als keuze, `fout` = een valse vriend. Vormen: `lees_kies`,
   `lees_typ`, `schrijf_kies`, `schrijf_typ` (de leerlijn kiest ze per niveau). Foute keuzes: hetzelfde thema, dezelfde
   soort (zn of niet), geen gedeelde betekenis; te weinig in het thema (werkwoorden) → uit de andere thema's.
@@ -363,7 +364,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - **Leerstof bij taalvakken:** `terminal/taalvakken.py` houdt de leerstof ook dicht als `leerstof_tijdens_vraag` uit
   staat (het rijtje van être verklapt het antwoord).
 
-- **Frans in het Frans** (0.99.9, #180, `werk/frans/in-het-frans.md`): het niveau dat het kind kiest, bepaalt de
+- **Frans in het Frans** (0.99.9, #180, `werk/afgewerkt/frans/in-het-frans.md`): het niveau dat het kind kiest, bepaalt de
   taal van de opdracht: Makkelijk Nederlands, Normaal Frans (met waar nodig de Nederlandse zin), Moeilijk alles Frans
   (`kern/frans/taalniveau.py`, `taal_van`). Een onderwerp maakt de vraag zoals altijd in het Nederlands en geeft met
   `zet_talen(v, normaal, moeilijk)` de Franse velden mee (`tekst`, `antwoord`, `verwacht_tekst`, `nadruk`, `opties`;

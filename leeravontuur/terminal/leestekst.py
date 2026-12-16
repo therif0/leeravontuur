@@ -1,4 +1,5 @@
-"""Bouwsteen TB5 (T8, 0.62): een leestekst met vragen (Taal › Begrijpend lezen; werk/taal/begrijpend-lezen.md).
+"""Bouwsteen TB5 (T8, 0.62): een leestekst met vragen (Taal › Begrijpend lezen;
+werk/afgewerkt/taal/begrijpend-lezen.md).
 
 Het scherm (OefenScherm via `teken_leestekst`, dezelfde lus en hetzelfde bewaren als elk invoer-object):
 - bovenaan de reeks; dan het vak met de tekst (de titel in de rand, scrollen met PgUp/PgDn, het wieltje of een klik op

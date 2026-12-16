@@ -1,4 +1,4 @@
-"""Frans › Lidwoorden en naamwoorden (F2, 0.67; werk/frans/lidwoorden-naamwoorden.md). Zonder curses.
+"""Frans › Lidwoorden en naamwoorden (F2, 0.67; werk/afgewerkt/frans/lidwoorden-naamwoorden.md). Zonder curses.
 
 Vijf onderwerpen uit nagekeken lijsten van kaartjes (inhoud/frans/, gemaakt met de woorden van de woordenlijst: het
 geslacht komt altijd uit de lijst, het kind moet nooit raden):

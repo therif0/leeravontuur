@@ -1,4 +1,4 @@
-"""F9 · 0.77.0 Frans: check + act (werk/frans/check.md). Bewaakt wat de check vond:
+"""F9 · 0.77.0 Frans: check + act (werk/afgewerkt/frans/check.md). Bewaakt wat de check vond:
 "Ook goed" hoogstens 2 andere vormen, de naam van het niveau zonder haakjes in haakjes, en de ASCII-modus (#177):
 geen snelcodes in de hint en œ als oe."""
 
@@ -91,7 +91,7 @@ class TestSchermAscii(Basis):
 
 
 class TestReviewer(unittest.TestCase):
-    """F9: bevindingen van de reviewer over de lijsten (werk/frans/check.md)."""
+    """F9: bevindingen van de reviewer over de lijsten (werk/afgewerkt/frans/check.md)."""
 
     def test_vlaamse_vertalingen_tellen_mee(self):
         from leeravontuur.kern.frans.woordenschat import juiste_nl, woord

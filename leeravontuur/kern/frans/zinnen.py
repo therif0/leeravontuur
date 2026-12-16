@@ -1,4 +1,4 @@
-"""Frans › Zinnen en vragen (F6, 0.71; werk/frans/zinnen-vragen-ontkenning.md). Zonder curses.
+"""Frans › Zinnen en vragen (F6, 0.71; werk/afgewerkt/frans/zinnen-vragen-ontkenning.md). Zonder curses.
 
 Vijf onderwerpen uit nagekeken lijsten van kaartjes (inhoud/frans/), met de hand geschreven:
 - Zin bouwen (`zb`, bouwen.json): de stukken in de juiste volgorde zetten (orden), met het Nederlands erbij;

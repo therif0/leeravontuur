@@ -119,6 +119,6 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
   2027), de periodes en de regel voor nieuwe ideeën (een fout die het kind merkt: meteen; past in de periode: in de
   rij; de rest: geparkeerd als GitHub-issue).
 - `docs/plan.md`: de details en alle fasen. `werk/wiskunde/README.md`: de kaart van Wiskunde L3–L6 tot de demo.
-- `werk/taal/README.md`: de kaart van Taal L3–L6 tot de demo (T1–T8). `werk/frans/README.md`: de kaart van Frans
+- `werk/taal/README.md`: de kaart van Taal L3–L6 (T1–T11). `werk/afgewerkt/frans/README.md`: de kaart van Frans
   (F1–F9). `docs/taal.md`: het plan voor Taal (de keuzes van de vader, de domeinen, de kleuren per zinsdeel en
   woordsoort).

@@ -1,4 +1,4 @@
-"""Frans › Lezen en vertalen (F7, 0.72; werk/frans/lezen-vertalen-schrijven.md). Zonder curses.
+"""Frans › Lezen en vertalen (F7, 0.72; werk/afgewerkt/frans/lezen-vertalen-schrijven.md). Zonder curses.
 
 Vier onderwerpen:
 - Korte teksten (`fl`, inhoud/frans/teksten.json): een Franse tekst met vragen in het Nederlands, op het scherm van

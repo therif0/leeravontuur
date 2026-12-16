@@ -1,5 +1,5 @@
 """#180 Frans in het Frans (0.99.9): de opdracht in het Frans op Normaal en Moeilijk, de schakelaar F4 (of de knop
-NL/FR) naar het Nederlands, het kaartje Les consignes. De keuzes van de vader: werk/frans/in-het-frans.md."""
+NL/FR) naar het Nederlands, het kaartje Les consignes. De keuzes van de vader: werk/afgewerkt/frans/in-het-frans.md."""
 
 import curses
 import random

@@ -1,6 +1,6 @@
 """Frans in het Frans (#180): hoeveel Nederlands een kind ziet, volgens het niveau dat het koos. Zonder curses.
 
-De keuzes van de vader (16/12, werk/frans/in-het-frans.md):
+De keuzes van de vader (16/12, werk/afgewerkt/frans/in-het-frans.md):
 - Makkelijk: de vraag in het Nederlands (zoals ze gemaakt wordt);
 - Normaal: de opdracht in het Frans, een vertaling tussen haakjes alleen waar ze nodig is;
 - Moeilijk (en hoger): alles in het Frans, ook de hulp (fase 2);

@@ -1,4 +1,4 @@
-"""Frans › Werkwoorden (F3, 0.68; werk/frans/werkwoorden.md): de tegenwoordige tijd. Zonder curses.
+"""Frans › Werkwoorden (F3, 0.68; werk/afgewerkt/frans/werkwoorden.md): de tegenwoordige tijd. Zonder curses.
 
 - De lijst: inhoud/frans/werkwoorden.json (gemaakt met een script, nagekeken): de werkwoorden op -er en être, avoir,
   aller, faire, met hun 6 vormen uitgeschreven; de onderwerpen (je … elles, namen, groepjes); zinnen met een vrij

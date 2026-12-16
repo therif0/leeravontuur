@@ -1,6 +1,7 @@
 # Breuken: zoals op papier, en begrijpen in plaats van een truc
 
-**Status:** GO
+**Status:** A en B gebouwd in W4 · 0.49.0 (therif0/leeravontuur#125). Open: C (breuken leren zien), een brainstorm
+zonder keuze, geparkeerd (zie [de kaart](README.md)).
 
 ## Waarom (12/11/2026)
 - **Een werkblad van school** (ongelijknamige breuken gelijknamig maken, dan optellen of aftrekken): 21 van de 22 juist.
