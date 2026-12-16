@@ -396,6 +396,12 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   een `Tweetalig` (dus Frans op Moeilijk). `diagnose` zet een Franse keuze eerst terug naar de Nederlandse (de lijst
   `fout` blijft Nederlands); de denkfoutteksten (`TEKST_FR`) en de tips (`TIPS_FR`) staan via `T.registreer` in
   `VERTALING`. `TestCultuur` (tests/test_frans_in_het_frans.py) bewaakt de velden.
+- **Korte teksten in het Frans** (0.99.13, #180): elke vraag in `inhoud/frans/teksten.json` heeft `vraag_fr`,
+  `keuzes_fr` (alle keuzes) en `uitleg_fr`. `KorteTeksten.vraag` zet de talen: Normaal = de Franse vraag (de keuzes
+  Nederlands), Moeilijk = ook `T.opties_in(v, keuzes_fr)`; "Waar staat het?" krijgt `WAAR_VRAAG_FR`. `diagnose` zet een
+  Franse keuze terug naar de Nederlandse, `uitleg` is een `Tweetalig`. De leestips (`LEES_TIPS_FR`) en de tweede tip
+  (alinea, lijstje, tabel, tussentitel: `hulp_fr`) staan in `VERTALING`. Raad het woord houdt Nederlandse keuzes (de
+  betekenis is de oefening). `TestKorteTeksten` bewaakt de velden; `LATER` in de tests is nu leeg.
 ## Werkwoordspelling
 - **Werkwoordspelling** (0.26, T3):
   - `inhoud/taal/werkwoorden.json`: de werkwoorden met elke vorm uitgeschreven (stam, tt = [ik, jij, hij, meervoud],

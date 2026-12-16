@@ -155,6 +155,9 @@ de map van het programma. Nagekeken tegen versie 0.99.8.
 - [ ] **Cultuur in het Frans (0.99.11):** **Cultuur › België** op **Normaal**: de vraag en de keuzes in het Frans,
   het weetje in het Nederlands. Op **Moeilijk**: ook het weetje en de melding in het Frans ("✘ Pas juste. La bonne
   réponse: …"); F4 toont alles in het Nederlands. Op **Makkelijk**: alles in het Nederlands.
+- [ ] **Korte teksten in het Frans (0.99.13):** **Lezen en vertalen › Korte teksten** op **Normaal**: de vraag en "Où est la
+  réponse? Choisis la phrase." in het Frans, de keuzes in het Nederlands. Op **Moeilijk**: ook de keuzes, de uitleg
+  en de tips in het Frans; F4 toont alles in het Nederlands.
 
 ## 4. Reeks, herhalen en punten
 - [ ] **Reeks van 10** (Enter op eender welk onderwerp): na 10 vragen een score en uitleg bij je fouten.

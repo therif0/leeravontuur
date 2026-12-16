@@ -6,9 +6,9 @@
 Lees "Gekozen (16/12)" en "Fasen" hieronder. Elke fase is een eigen versie, branch en pull request; samenvoegen als de
 CI groen is. De taken in de sessie: #87 (F0) tot #92 (F5).
 
-**Nu:** fase 3 (0.99.11, branch `frans-in-het-frans-3`): Cultuur in het Frans gebouwd (`vraag_fr`, `keuzes_fr`,
-`uitleg_fr` voor de 83 kaartjes, `_Cultuur.frans`, `TestCultuur`). Daarna fase 4: Korte teksten en Raad het woord in
-het Frans (`kern/frans/lezen.py`).
+**Nu:** fase 4 (0.99.13, branch `frans-in-het-frans-4`): Korte teksten in het Frans gebouwd (`vraag_fr`, `keuzes_fr`,
+`uitleg_fr` voor de 72 vragen, `KorteTeksten.vraag`, de leestips). Raad het woord houdt Nederlandse keuzes. Daarna
+fase 5: Woordenschat op Moeilijk (een Franse zin met een gat, 3 Franse keuzes uit hetzelfde thema) en de PDCA.
 
 ## Waarom
 De vader (14/12, na een test van Cultuur met de zoon): "De module is goed in elkaar gestoken, maar nog te veel vanuit
@@ -70,8 +70,8 @@ aan, Choisis = kies, Traduis = vertaal …).
    consignes en de test die het bewaakt.
 2. **0.99.10 De hulp op Moeilijk in het Frans:** tips, melding na een fout, uitleg (F4: Nederlands).
 3. **0.99.11 Cultuur in het Frans** (C): 83 kaartjes; nagelezen door een agent.
-4. **0.99.12 Korte teksten en Raad het woord in het Frans** (C).
-5. **0.99.13 Woordenschat op Moeilijk** (D) en **controle** (PDCA): de hele Frans-tour in tmux op 3 niveaus, de
+4. **0.99.13 Korte teksten en Raad het woord in het Frans** (C).
+5. **0.99.14 Woordenschat op Moeilijk** (D) en **controle** (PDCA): de hele Frans-tour in tmux op 3 niveaus, de
    testlijst bijgewerkt, #180 dicht.
 
  het Frans** (C): de vragen bij de 18 teksten.

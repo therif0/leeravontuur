@@ -259,7 +259,7 @@ class TestScherm(Basis):
         scherm, a = self.speel_tekst("f5_mer", [*toetsen, LETTERS[v.model.juist], OK, ("klik_op", ("zin", fout)),
                                                  ("klik_op", ("zin", w.antwoord))])
         self.assertTrue(self.ergens(scherm, "Une carte de la mer"))
-        self.assertTrue(self.ergens(scherm, "Waar staat het antwoord?"))
+        self.assertTrue(self.ergens(scherm, "Où est la réponse?"))  # Normaal: de opdracht in het Frans (#180)
         self.assertTrue(self.ergens(scherm, "Chère mamie,"))
         self.assertTrue(a[0]["juist"], a)
 
