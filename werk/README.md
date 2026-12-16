@@ -41,7 +41,7 @@ bouwen, op hun gewone plaats.
 |---|---|
 | [wiskunde/](wiskunde/README.md) | **in aanbouw (8/12, "actie"): de kaart** van alle wiskunde-hiaten L3–L6 tegen de schooldemo (15/2/2027): 8 bouwstenen, 9 clusters, de vragen per cluster; met de bronbestanden die nog een open stuk hebben (de andere staan in `afgewerkt/`) |
 | [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): heel Taal L3–L6; de kaart en de bronbestanden per domein |
-| [frans/](frans/README.md) | afgewerkt (F1–F9 en 0.99.0, 0.66.0–0.99.0): heel Frans L5–L6; daarna #180: [in-het-frans](frans/in-het-frans.md) (in overleg) |
+| [frans/](frans/README.md) | afgewerkt (F1–F9 en 0.99.0, 0.66.0–0.99.0): heel Frans L5–L6; daarna #180: [in-het-frans](frans/in-het-frans.md) (in aanbouw) |
 | [autonoom.md](autonoom.md) | in aanbouw (12/12): het zelfstandige plan (Taal, Frans, PDCA) terwijl de vader weg is |
 | [pdca.md](pdca.md) | **in aanbouw (15/12): de PDCA naar 1.0.0**, module per module nagekeken en beschreven (het handleidingproject) |
 | [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de vader |
