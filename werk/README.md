@@ -45,6 +45,7 @@ bouwen, op hun gewone plaats.
 | [autonoom.md](autonoom.md) | in aanbouw (12/12): het zelfstandige plan (Taal, Frans, PDCA) terwijl de vader weg is |
 | [pdca.md](pdca.md) | **in aanbouw (15/12): de PDCA naar 1.0.0**, module per module nagekeken en beschreven (het handleidingproject) |
 | [windows-uitgave.md](windows-uitgave.md) | afgewerkt (0.75.0, PR #174): Windows-zip met PyInstaller vanaf 0.75.0; oudere tags zijn niet geschikt voor de klok in een gebouwde `.exe` |
+| [hervatten.md](hervatten.md) | idee (15/12, voor 1.1): na een onverwacht einde meteen verder in de reeks, waar het kind was |
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
 | [avatar-aanpassen.md](avatar-aanpassen.md) | afgewerkt (Fasen A–C, 0.73.0–0.74.0, PR #171 en #172): combineerbare versieringen en zeldzame cosmetica; Fase D staat geparkeerd |
 | [issues.md](issues.md) | in aanbouw (7/12): de open GitHub-issues oplossen; alleen #95 blijft (wacht op de schets) |
