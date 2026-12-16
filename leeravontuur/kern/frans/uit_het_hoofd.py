@@ -1,4 +1,4 @@
-"""Frans › Van buiten leren (F8, 0.73; werk/frans/cultuur.md, docs/plan.md D2.4). Zonder curses.
+"""Frans › Van buiten leren (F8, 0.73; werk/afgewerkt/frans/cultuur.md, docs/plan.md D2.4). Zonder curses.
 
 Een tekstje (een versje, een liedje, een gesprek) leer je van buiten doordat er stap voor stap meer woorden
 wegvallen. Bij elke vraag staat de hele tekst er, met gaten; één gat is aan de beurt ([?]) en dat woord typ je

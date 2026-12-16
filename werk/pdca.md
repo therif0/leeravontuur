@@ -1,12 +1,12 @@
 # PDCA naar 1.0.0: elke module nagekeken en beschreven
 
-**Status:** in aanbouw (Claude, zelfstandig, 15/12/2026; hoort bij het goedgekeurde plan van 12/12) · **Branch:** per
-module `pdca-<n>-<module>` · **Hoort bij:** [autonoom.md](autonoom.md), issue therif0/leeravontuur#141
+**Status:** gebouwd: de modules 0–6 (0.99.1–0.99.7, therif0/leeravontuur#186–therif0/leeravontuur#198) en de
+structuurkaart (therif0/leeravontuur#202). **Open:** het voorstel voor 1.0.0 (onderaan): de vader beslist · **Hoort
+bij:** [autonoom.md](afgewerkt/autonoom.md), issue therif0/leeravontuur#141
 
 ## Hervatten
-- **Nu:** module 6, deel 1 (0.99.7, de kleine issues #187, #189, #191) op `pdca-6-herstel` (gestapeld op
-  `pdca-5-rest`, PR #197): bewijs, PR, samenvoegen bij groene CI (na #197). Daarna deel 2: het eindverslag en het
-  voorstel voor 1.0.0, dan de structuurkaart (#176).
+- **Nu:** klaar tot het voorstel voor 1.0.0 (onderaan), dat wacht op de vader. Daarna kwamen nog 0.99.8 (Gemengd),
+  0.99.9–0.99.14 (Frans in het Frans, #180) en 0.99.12 (Getallenkennis).
 - Per module één PR (0.99.x, herstelversie, geen tag); 1.0.0 is de keuze van de vader.
 
 ## Wat en waarom

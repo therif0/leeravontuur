@@ -36,7 +36,7 @@ DENKFOUTEN = {
     "ws_ander": "een woord een verkeerde woordsoort gegeven",
 }
 
-# de proefjes (werk/taal/woordsoorten.md): tip 1 van een stap, en de Leerstof
+# de proefjes (werk/afgewerkt/taal/woordsoorten.md): tip 1 van een stap, en de Leerstof
 PROEF = {
     "zn": "Kan er de of het voor? Dan is het een zelfstandig naamwoord. Ook een naam is een zn (Tom, Gent).",
     "lidw": "Er zijn maar drie lidwoorden: de, het en een. Ze staan voor een zelfstandig naamwoord.",

@@ -3,8 +3,8 @@
 **Status:** afgewerkt (Fasen A–C: 0.73.0 en 0.74.0, PR #171 en #172; Fase D staat geparkeerd).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** Fasen B+C samen bouwen in 0.74.0; Fase D blijft voorstel.
-- **Wacht op de vader:** niets voor B+C; na deze versie beslissen of Fase D uitgewerkt wordt.
+- **Nu:** Fasen A–C gebouwd (0.73.0–0.74.0). Open: Fase D (geparkeerd in `docs/todo.md`).
+- **Wacht op de vader:** of Fase D uitgewerkt wordt.
 - **Bewijs:** gerichte avatartests en winkel-/schermtests, volledige suite, `git diff --check`, visuele terminalcontrole op 80×24.
 - **Valkuilen:** bestaande avatar-ids en outfits behouden; nieuwe lagen zijn optioneel en geven oude configuraties een standaard; geen schemawijziging; patroon blijft 16×16.
 

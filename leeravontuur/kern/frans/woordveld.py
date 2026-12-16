@@ -1,4 +1,4 @@
-"""Frans › Woordenschat › Wat hoort er niet bij? (F2, 0.67; werk/frans/woordenschat.md). Zonder curses.
+"""Frans › Woordenschat › Wat hoort er niet bij? (F2, 0.67; werk/afgewerkt/frans/woordenschat.md). Zonder curses.
 
 Vier woorden uit de woordenlijst: drie uit één groep (dieren, kleren, dagen …) en één uit een groep van een andere
 familie (nooit eten naast drinken of kamers naast meubels: dan zou de keuze niet duidelijk zijn). De kaartjes staan in

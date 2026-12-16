@@ -1,4 +1,4 @@
-"""Taal › Woordenschat (T5–T6, werk/taal/betekenisrelaties.md, samenstellingen-afleidingen.md,
+"""Taal › Woordenschat (T5–T6, werk/afgewerkt/taal/betekenisrelaties.md, samenstellingen-afleidingen.md,
 figuurlijk-taalgebruik.md en taalgebruik.md). Zonder curses.
 
 Vier onderwerpen uit nagekeken lijsten van kaartjes (kern/kaartjes.py):

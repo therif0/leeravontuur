@@ -1,4 +1,5 @@
-"""Frans › Werkwoorden (F4, 0.69; werk/frans/werkwoorden.md): de nabije toekomst en de passé composé. Zonder curses.
+"""Frans › Werkwoorden (F4, 0.69; werk/afgewerkt/frans/werkwoorden.md): de nabije toekomst en de passé composé.
+Zonder curses.
 
 - De lijst is die van F3 (inhoud/frans/werkwoorden.json): per werkwoord ook het deelwoord en het hulpwerkwoord, per
   vrije zin de tijden waarin hij klopt (`tijden`: p = nu, f = Demain + de nabije toekomst, c = Hier + de passé

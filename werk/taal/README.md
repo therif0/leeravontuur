@@ -1,13 +1,13 @@
 # Taal: de kaart (L3–L6, tot de demo)
 
-**Status:** in aanbouw (T1–T4 in `main`, 9–12/12/2026; de rest zelfstandig volgens [werk/autonoom.md](../autonoom.md)). De vader koos op 9/12 alle aanbevelingen hieronder en schoof de demo
-6 maanden op: Taal wordt nu helemaal gebouwd vóór de demo, op ons eigen tempo. Deze kaart legt de 24 bronbestanden in
-deze map en het plan [docs/taal.md](../../docs/taal.md) samen, zoals [werk/wiskunde/README.md](../wiskunde/README.md)
-dat deed voor Wiskunde. **Er wordt gebouwd zodra de vader "actie" zegt**, versie per versie (zie Fasen).
+**Status:** afgewerkt: T1–T11 gebouwd (0.55.0–0.65.0, 9–12/12/2026). De bronbestanden staan nu in
+[afgewerkt/taal/](../afgewerkt/taal/); hier blijven alleen de ideeën die niet gekozen zijn ("Niet nu"). De vader koos op
+9/12 alle aanbevelingen hieronder en schoof de demo 6 maanden op. Deze kaart legt de bronbestanden en het plan
+[docs/taal.md](../../docs/taal.md) samen, zoals [werk/wiskunde/README.md](../wiskunde/README.md) dat deed voor Wiskunde.
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** zie de regel met ▶ in **Fasen** hieronder (versie, branch, wat af is, wat nog moet).
-- **Wacht op de vader:** niets; sinds 12/12 zelfstandig volgens [werk/autonoom.md](../autonoom.md) (de versies hieronder werden daar herverdeeld: T5–T11).
+- **Nu:** klaar: T1–T11 gebouwd en samengevoegd (0.55.0–0.65.0). Hier blijven alleen de ideeën onder "Niet nu".
+- **Wacht op de vader:** niets; sinds 12/12 zelfstandig volgens [werk/afgewerkt/autonoom.md](../afgewerkt/autonoom.md) (de versies hieronder werden daar herverdeeld: T5–T11).
 - **T3 in 3 commits:** (1) de lijsten `inhoud/taal/spelling/{eindletters,ei_au,doffe_klank}.json` (een gat als
   `"hon[d|t]"`, de eerste keuze is juist; `gat_uit` in `kern/taal/spelling.py`) + 3 onderwerpen (`taal.spelling.
   eindletters` prefix `el`, `taal.spelling.ei_au` prefix `ei`, `taal.spelling.doffe_klank` prefix `dk`) + leerlijnen +
@@ -39,17 +39,17 @@ dat deed voor Wiskunde. **Er wordt gebouwd zodra de vader "actie" zegt**, versie
 ## De clusters (L3–L6)
 | | Cluster | Bronbestanden | Bouwstenen | Grootte |
 |---|---|---|---|---|
-| **TC1** | **Woordsoorten** (het grijze domein) | [woordsoorten](woordsoorten.md) | TB1 | middel: het ontwerp staat al in taal.md (T2) |
-| **TC2** | **Spelling van woorden** (regels) | [meervoud](meervoud.md), [verkleinwoord](verkleinwoord.md), [open-gesloten lettergreep](spelling-open-gesloten-lettergreep.md), [eindletters](spelling-eindletters.md), [ei-ij-au-ou](spelling-ei-ij-au-ou.md), [doffe klank](spelling-doffe-klank.md) | TB2, TB4 | groot (6 regels, woordenlijsten om na te kijken) |
-| **TC3** | **Spelling: tekens en leenwoorden** | [hoofdletters-leestekens](hoofdletters-leestekens.md), [apostrof-trema-koppelteken](apostrof-trema-koppelteken-afkortingen.md), [leenwoorden](leenwoorden.md) | TB1, TB2, TB3 | middel |
-| **TC4** | **Woordenschat** | [betekenisrelaties](betekenisrelaties.md), [figuurlijk taalgebruik](figuurlijk-taalgebruik.md), [samenstellingen-afleidingen](samenstellingen-afleidingen.md), [taalgebruik](taalgebruik.md) | TB3 | middel (lijsten om na te kijken: ±150 uitdrukkingen, ±50 spreekwoorden) |
-| **TC5** | **Werkwoordspelling+** | [werkwoordspelling](werkwoordspelling.md) | bestaat | klein: "Alle tijden" (hebben/zijn erbij) |
-| **TC6** | **Zinsontleding+** | [zinsontleding](zinsontleding.md) | TB1, TB3 | klein–middel: soorten zinnen, een zin bouwen en zinsdelen verplaatsen |
-| **TC7** | **Begrijpend lezen** | [begrijpend-lezen](begrijpend-lezen.md), [tekstsoorten-conventies](tekstsoorten-conventies.md), [literatuur](literatuur.md) | TB5 | groot: Claude schrijft ±10 teksten per leerjaar, de vader leest ze na |
+| **TC1** | **Woordsoorten** (het grijze domein) | [woordsoorten](../afgewerkt/taal/woordsoorten.md) | TB1 | middel: het ontwerp staat al in taal.md (T2) |
+| **TC2** | **Spelling van woorden** (regels) | [meervoud](../afgewerkt/taal/meervoud.md), [verkleinwoord](../afgewerkt/taal/verkleinwoord.md), [open-gesloten lettergreep](../afgewerkt/taal/spelling-open-gesloten-lettergreep.md), [eindletters](../afgewerkt/taal/spelling-eindletters.md), [ei-ij-au-ou](../afgewerkt/taal/spelling-ei-ij-au-ou.md), [doffe klank](../afgewerkt/taal/spelling-doffe-klank.md) | TB2, TB4 | groot (6 regels, woordenlijsten om na te kijken) |
+| **TC3** | **Spelling: tekens en leenwoorden** | [hoofdletters-leestekens](../afgewerkt/taal/hoofdletters-leestekens.md), [apostrof-trema-koppelteken](../afgewerkt/taal/apostrof-trema-koppelteken-afkortingen.md), [leenwoorden](../afgewerkt/taal/leenwoorden.md) | TB1, TB2, TB3 | middel |
+| **TC4** | **Woordenschat** | [betekenisrelaties](../afgewerkt/taal/betekenisrelaties.md), [figuurlijk taalgebruik](../afgewerkt/taal/figuurlijk-taalgebruik.md), [samenstellingen-afleidingen](../afgewerkt/taal/samenstellingen-afleidingen.md), [taalgebruik](../afgewerkt/taal/taalgebruik.md) | TB3 | middel (lijsten om na te kijken: ±150 uitdrukkingen, ±50 spreekwoorden) |
+| **TC5** | **Werkwoordspelling+** | [werkwoordspelling](../afgewerkt/taal/werkwoordspelling.md) | bestaat | klein: "Alle tijden" (hebben/zijn erbij) |
+| **TC6** | **Zinsontleding+** | [zinsontleding](../afgewerkt/taal/zinsontleding.md) | TB1, TB3 | klein–middel: soorten zinnen, een zin bouwen en zinsdelen verplaatsen |
+| **TC7** | **Begrijpend lezen** | [begrijpend-lezen](../afgewerkt/taal/begrijpend-lezen.md), [tekstsoorten-conventies](../afgewerkt/taal/tekstsoorten-conventies.md), [literatuur](../afgewerkt/taal/literatuur.md) | TB5 | groot: Claude schrijft ±10 teksten per leerjaar, de vader leest ze na |
 
 **Niet nu** (na de demo, of niet op de computer): [technisch-lezen](technisch-lezen.md) en
 [klanken-alfabet](klanken-alfabet.md) en [klankzuivere woorden](spelling-klankzuivere-woorden.md) (vooral L1–L3,
-samen met Wiskunde L1–L2); [luisteren-spreken](luisteren-spreken.md) (geluid); [zinnen-en-teksten-schrijven](zinnen-en-teksten-schrijven.md)
+samen met Wiskunde L1–L2); [luisteren-spreken](luisteren-spreken.md) (geluid); [zinnen-en-teksten-schrijven](../afgewerkt/taal/zinnen-en-teksten-schrijven.md)
 (vrije teksten kan het programma niet nakijken; later een checklist).
 
 ## Menu's (gekozen 9/12: het voorstel van Claude)
@@ -96,9 +96,9 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
   licht op) + de teksten van het 5de (10).
 - [x] **T9 · 0.63.0** (in `main` 12/12, therif0/leeravontuur#154): TC7 Begrijpend lezen (2): de teksten van het 4de en het 6de (10 + 10), tekstsoorten en
   literatuur (vraag 12).
-- [x] **T10 · 0.64.0** (in `main` 12/12, therif0/leeravontuur#156): nakijkbaar schrijven ([zinnen-en-teksten-schrijven](zinnen-en-teksten-schrijven.md)): Zinnen
+- [x] **T10 · 0.64.0** (in `main` 12/12, therif0/leeravontuur#156): nakijkbaar schrijven ([zinnen-en-teksten-schrijven](../afgewerkt/taal/zinnen-en-teksten-schrijven.md)): Zinnen
   verbinden (in Zinsontleding), Tekst ordenen en verbeteren (in Begrijpend lezen); geen nieuw domein.
-- [ ] ▶ **T11 · 0.65.0** (branch `t11-taal-check`, [taal-check-en-act](taal-check-en-act.md)): Taal: check + act (heel
+- [x] **T11 · 0.65.0** (branch `t11-taal-check`, [taal-check-en-act](../afgewerkt/taal/taal-check-en-act.md)): Taal: check + act (heel
   Taal nagekeken; de toekomende tijd en Alfabet en woordenboek erbij; #157 en #158 geparkeerd).
 - [ ] **Bevroren (de laatste 2 weken vóór de demo):** alleen fouten; volledige test; generale repetitie.
 
@@ -109,17 +109,17 @@ vader kijkt ze na in de PR (vraag 3). Wat er al is, blijft werken; geen migratie
 | # | Vraag | Gekozen |
 |---|---|---|
 | 1 | Welke clusters vóór de demo? | **alle**: T1–T8 hierboven (de demo schoof 6 maanden op) |
-| 2 | Woordsoorten op Makkelijk (4de) al met vz en vw (zoals Op.stap)? ([woordsoorten](woordsoorten.md)) | ja |
+| 2 | Woordsoorten op Makkelijk (4de) al met vz en vw (zoals Op.stap)? ([woordsoorten](../afgewerkt/taal/woordsoorten.md)) | ja |
 | 3 | Wie maakt de woordenlijsten (spelling, woordenschat)? | Claude, met per woord de regel en het leerjaar; de vader kijkt ze na in de PR |
 | 4 | Spelling zonder dictee: welke vormen? | gatenwoord (TB2), foutenjager in een zin (TB1) en "welke schrijfwijze is juist?" (meerkeuze) |
-| 5 | Herhalen per woord (een fout woord komt terug)? ([ei-ij-au-ou](spelling-ei-ij-au-ou.md)) | ja, de herhaalbak met het woord als sleutel |
-| 6 | Lettergrepen splitsen als stap? ([open-gesloten](spelling-open-gesloten-lettergreep.md)) | ja op Makkelijk en Normaal; Moeilijk typt meteen |
-| 7 | Verlengen als stap bij d/t aan het eind (hond → honden)? ([eindletters](spelling-eindletters.md)) | ja op Makkelijk en Normaal |
-| 8 | Accenten en trema: typen of kiezen? ([apostrof-trema](apostrof-trema-koppelteken-afkortingen.md)) | kiezen (meerkeuze); typen alleen waar geen teken nodig is |
-| 9 | Werkwoordspelling: een 6de onderwerp "Alle tijden"? ([werkwoordspelling](werkwoordspelling.md)) | ja (hebben/zijn erbij in de lijst) |
-| 10 | Samenstellingen en afleidingen: Woordenschat of Spelling? ([samenstellingen](samenstellingen-afleidingen.md)) | Woordenschat, met de tussenletters (-s-, -e(n)-) op Moeilijk |
-| 11 | Taalgebruik (formeel, dialect): een onderwerp "Taal en mensen" in Woordenschat? ([taalgebruik](taalgebruik.md)) | ja, vóór de demo (T5); tussentaal alleen herkennen, nooit als juist antwoord |
-| 12 | Begrijpend lezen: wie schrijft de teksten, hoeveel? ([begrijpend-lezen](begrijpend-lezen.md)) | Claude, 10 per leerjaar (L4–L6), de vader leest na; vóór de demo (T7–T8) |
+| 5 | Herhalen per woord (een fout woord komt terug)? ([ei-ij-au-ou](../afgewerkt/taal/spelling-ei-ij-au-ou.md)) | ja, de herhaalbak met het woord als sleutel |
+| 6 | Lettergrepen splitsen als stap? ([open-gesloten](../afgewerkt/taal/spelling-open-gesloten-lettergreep.md)) | ja op Makkelijk en Normaal; Moeilijk typt meteen |
+| 7 | Verlengen als stap bij d/t aan het eind (hond → honden)? ([eindletters](../afgewerkt/taal/spelling-eindletters.md)) | ja op Makkelijk en Normaal |
+| 8 | Accenten en trema: typen of kiezen? ([apostrof-trema](../afgewerkt/taal/apostrof-trema-koppelteken-afkortingen.md)) | kiezen (meerkeuze); typen alleen waar geen teken nodig is |
+| 9 | Werkwoordspelling: een 6de onderwerp "Alle tijden"? ([werkwoordspelling](../afgewerkt/taal/werkwoordspelling.md)) | ja (hebben/zijn erbij in de lijst) |
+| 10 | Samenstellingen en afleidingen: Woordenschat of Spelling? ([samenstellingen](../afgewerkt/taal/samenstellingen-afleidingen.md)) | Woordenschat, met de tussenletters (-s-, -e(n)-) op Moeilijk |
+| 11 | Taalgebruik (formeel, dialect): een onderwerp "Taal en mensen" in Woordenschat? ([taalgebruik](../afgewerkt/taal/taalgebruik.md)) | ja, vóór de demo (T5); tussentaal alleen herkennen, nooit als juist antwoord |
+| 12 | Begrijpend lezen: wie schrijft de teksten, hoeveel? ([begrijpend-lezen](../afgewerkt/taal/begrijpend-lezen.md)) | Claude, 10 per leerjaar (L4–L6), de vader leest na; vóór de demo (T7–T8) |
 | | De menu's | het voorstel hierboven (geen nieuw domein, het hoofdmenu blijft) |
 
 ## Afwijkingen en kleine keuzes (bijhouden per versie)

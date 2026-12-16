@@ -1,6 +1,7 @@
 # Technisch lezen: woorden vlot lezen (decoderen)
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** idee, niet nu (de kaart van Taal, 9/12/2026): vooral L1–L3, na de demo; geparkeerd in
+therif0/leeravontuur#142. Uit het leerplan Op.stap.
 **Vak › domein:** Taal › Begrijpend lezen (grijs) of een nieuw domein "Lezen" · **Leerjaren:** L1–L5 · **Op.stap:**
 Lezen › Vlot en vloeiend lezen (klanken en letters, woorden lezen, zinnen en teksten lezen) · **Minimumdoelen:**
 4-1.1.1–1.1.4 (woorden lezen met inzicht in de opbouw; accuraat en geautomatiseerd; met tempo en intonatie;
@@ -32,7 +33,7 @@ was, of het moet het juiste woord bij een prentje of omschrijving kiezen. Hardop
 
 ## Leerstof
 - **Lange woorden:** splits in klankgroepen of in stukjes die je kent (voorvoegsel, grondwoord, achtervoegsel).
-- **Vreemde woorden:** een lijst klank → letters (zie [taal-leenwoorden.md](leenwoorden.md)).
+- **Vreemde woorden:** een lijst klank → letters (zie [taal-leenwoorden.md](../afgewerkt/taal/leenwoorden.md)).
 
 ## Denkfouten
 | Code | Het kind doet | Wat het programma zegt |

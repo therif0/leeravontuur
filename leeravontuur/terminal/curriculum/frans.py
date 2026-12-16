@@ -1,4 +1,5 @@
-"""Frans (F1–F9, vanaf 0.66; de kaart: werk/frans/README.md): de domeinen en onderwerpen in de volgorde van het menu.
+"""Frans (F1–F9, vanaf 0.66; de kaart: werk/afgewerkt/frans/README.md): de domeinen en onderwerpen in de volgorde van
+het menu.
 
 Frans begint in het 5de leerjaar; de niveaus heten daarom "begin Frans", "5de leerjaar" … (kern/frans/woordenschat.py).
 """

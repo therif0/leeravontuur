@@ -1,5 +1,5 @@
-"""Werkwoordspelling › Alle tijden (Taal T1, werk/taal/werkwoordspelling.md): de vier tijden van de aantonende wijs,
-hebben of zijn, en de gebiedende wijs. Zonder curses.
+"""Werkwoordspelling › Alle tijden (Taal T1, werk/afgewerkt/taal/werkwoordspelling.md): de vier tijden van de
+aantonende wijs, hebben of zijn, en de gebiedende wijs. Zonder curses.
 
 De vader (9/12, vraag 9: "Alle tijden" als 6de onderwerp van Werkwoordspelling). Vier soorten vragen:
 - `welke_tijd`: een zin, welke tijd is het? (ott, ovt, vtt, vvt, ottt; een keuze, altijd in die volgorde; hoogstens 4

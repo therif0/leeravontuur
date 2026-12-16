@@ -1,4 +1,4 @@
-"""Frans › Voornaamwoorden (F5, 0.70; werk/frans/voornaamwoorden.md). Zonder curses.
+"""Frans › Voornaamwoorden (F5, 0.70; werk/afgewerkt/frans/voornaamwoorden.md). Zonder curses.
 
 Zes onderwerpen uit nagekeken lijsten van kaartjes (inhoud/frans/, gemaakt met de woorden van de woordenlijst: het
 geslacht komt altijd uit de lijst en staat tussen haakjes, het kind moet nooit raden):

@@ -1,4 +1,4 @@
-"""Frans › Woordenschat › De getallen tot 100 (F2, 0.67; werk/frans/woordenschat.md). Zonder curses.
+"""Frans › Woordenschat › De getallen tot 100 (F2, 0.67; werk/afgewerkt/frans/woordenschat.md). Zonder curses.
 
 In België: septante (70), quatre-vingts (80), nonante (90). De vormen van Frankrijk (soixante-dix, quatre-vingt-dix)
 zijn ook juist, met een opmerking (de vader, 13/12: "Belgisch, maar leg uit wat de Franse buren doen").

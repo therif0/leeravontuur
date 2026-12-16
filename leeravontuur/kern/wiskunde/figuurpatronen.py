@@ -1,5 +1,5 @@
-"""Figuurpatronen op het rasterveld (W9, 0.54; werk/wiskunde/patronen.md): figuur 1, 2 en 3 staan naast elkaar, het
-kind kleurt figuur 4 rechts van de stippellijn (onderaan, tegen de lijn: zo is er maar één juist antwoord). Een
+"""Figuurpatronen op het rasterveld (W9, 0.54; werk/afgewerkt/wiskunde/patronen.md): figuur 1, 2 en 3 staan naast elkaar,
+het kind kleurt figuur 4 rechts van de stippellijn (onderaan, tegen de lijn: zo is er maar één juist antwoord). Een
 soort ("figuur") van de getallenlijn, naast de getallenpatronen."""
 
 from ..modellen import Rasterveld, raster_tekst

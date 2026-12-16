@@ -1,4 +1,4 @@
-"""Frans › Cultuur (F8, 0.73; werk/frans/cultuur.md). Zonder curses.
+"""Frans › Cultuur (F8, 0.73; werk/afgewerkt/frans/cultuur.md). Zonder curses.
 
 Drie onderwerpen uit één nagekeken lijst (inhoud/frans/cultuur.json), elk een meerkeuze in het Nederlands:
 - Waar spreekt men Frans? (`cw`): Frankrijk, Zwitserland, Québec, Monaco, Afrika, la francophonie;

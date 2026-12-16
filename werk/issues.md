@@ -4,7 +4,7 @@
 
 **Hervatten:** lees de regel **Nu**; elke fase op een eigen branch met een pull request (zie CLAUDE.md).
 
-**Nu:** I1 (0.40.1), I2 (0.41.0, #19), #17 (0.42.0–0.43.0, `werk/afgewerkt/staartdeling.md`) en de audit
+**Nu:** I1 (0.40.1), I2 (0.41.0, #19), #17 (0.42.0–0.43.0, `werk/afgewerkt/wiskunde/staartdeling.md`) en de audit
 (0.43.1–0.43.3, `werk/afgewerkt/consistentie.md`) zijn samengevoegd; #85–#88, #17 en #19 gesloten. Ook #102 (0.44.1)
 en #105 (0.45.0) zijn gesloten. Wacht op de vader: de schets voor #95 (in het issue). Daarna gaat dit bestand naar
 `werk/afgewerkt/`.
@@ -28,7 +28,7 @@ en #105 (0.45.0) zijn gesloten. Wacht op de vader: de schets voor #95 (in het is
 - [x] **I2 · 0.41.0 — Cijferen ×** (#19): Makkelijk = rij 2 schuift vanzelf op (de 0 staat er al), de aanpak onder het
   rooster, de onthouden-rij nagekeken als je naar de uitkomst gaat of Enter duwt (fout = rood + "! Redeneringsfout");
   Makkelijk en Normaal = F1 zegt het als een afgewerkte rij niet klopt. Moeilijk en hoger: niets.
-- [x] **#17:** gebouwd in 0.42.0 en 0.43.0 (`werk/afgewerkt/staartdeling.md`); gesloten.
+- [x] **#17:** gebouwd in 0.42.0 en 0.43.0 (`werk/afgewerkt/wiskunde/staartdeling.md`); gesloten.
 
 ## Beslist (de vader, 7/12)
 1. **#88:** zo laten, en sluiten.
