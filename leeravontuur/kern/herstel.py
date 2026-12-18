@@ -1,4 +1,4 @@
-"""Het ouderwachtwoord ontgrendelen via Solve It Now: vraag en antwoord (werk/naar-1.0.md).
+"""Het ouderwachtwoord ontgrendelen via Solve It Now: vraag en antwoord (werk/afgewerkt/naar-1.0.md).
 
 Een kind mag het wachtwoord van ouder/leraar niet zelf kunnen wissen. Daarom:
 1. `--wachtwoord-vergeten` toont een vraagcode (`HV-…`): willekeurig, eenmalig, bewaard in de opslag (wie het commando

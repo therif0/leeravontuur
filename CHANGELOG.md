@@ -2,6 +2,22 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.0.0 — Leeravontuur 1.0
+De eerste volledige versie: **Wiskunde en Taal** voor het 3de tot het 6de leerjaar en **Frans** voor het 5de en
+6de, nagekeken en beschreven.
+Er komt niets nieuws bij ten opzichte van 0.99.16; dit is wat er sinds 0.99.0 veranderde:
+- **Frans compleet** (0.99.0) en **Frans in het Frans** (0.99.9–0.99.14): op Makkelijk in het Nederlands, op Normaal
+  de opdrachten, de hulp en de cultuur in het Frans, op Moeilijk ook de korte teksten en een Franse zin met een gat.
+- **De controle van elke module** (0.99.1–0.99.7): de basis, Wiskunde, Taal, Frans en de rest werden nagekeken, de
+  kleine fouten verbeterd en de handleiding herschreven.
+- **Gemengd onderaan elk domein van Wiskunde** (0.99.8) en **Getallenkennis** (0.99.12).
+- **Ouder/leraar** (0.99.15): de nieuwe naam, en een wachtwoord dat een kind niet zelf kan wissen (ontgrendelen via
+  Solve It Now).
+- **Opruimen onder de motorkap** (0.99.16).
+
+Na 1.0.0 komt 1.1.0: hervatten na een onverwacht einde, meer woordenlijsten, de handleiding van Getallenkennis en
+wat het kind en de testlijst nog vinden.
+
 ## 0.99.16 — Opruimen onder de motorkap
 Voor het kind en de ouder verandert er niets. Ongebruikte code is weg en twee dubbele lijsten zijn er nu één (#199):
 de namen van de plaatswaarden (eenheden, tientallen …) en het aantal cijfers na de komma staan elk nog op één plaats.
