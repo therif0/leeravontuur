@@ -2,6 +2,10 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.16 — Opruimen onder de motorkap
+Voor het kind en de ouder verandert er niets. Ongebruikte code is weg en twee dubbele lijsten zijn er nu één (#199):
+de namen van de plaatswaarden (eenheden, tientallen …) en het aantal cijfers na de komma staan elk nog op één plaats.
+
 ## 0.99.15 — Ouder/leraar, en een wachtwoord dat een kind niet kan wissen
 - **"Ouders" heet nu "Ouder/leraar"** (tot er een eigen deel voor leraren komt): bij "Wie ben jij?", in de titels, bij
   het wachtwoord en de pin, en in de teksten voor het kind ("Vraag het aan je ouder of leraar."). De ouderpin heet nu

@@ -1096,7 +1096,7 @@ def _wie(rng, item):
     return _naam(rng) if keuze == "@naam" else keuze
 
 
-def stel_samen(structuur, variant, wereld, item, p, rng, zin_keuze=None):
+def stel_samen(structuur, variant, wereld, item, p, rng):
     """Bouwt één vraagstuk. Geeft (Verhaal, gewone tekst, sleuteldeel) of gooit Opnieuw."""
     s = STRUCTUREN[structuur]
     ctx = {}

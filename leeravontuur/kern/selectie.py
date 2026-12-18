@@ -1,6 +1,5 @@
 """Slimme keuze van vragen: meer oefenen op wat moeilijk is, niets herhalen wat recent al kwam."""
 
-import random
 from datetime import timedelta
 
 from . import klok
@@ -31,10 +30,3 @@ def gewichten(antwoorden, onderwerp_van, alle_onderwerpen):
         n, f = tel.get(o, (0, 0))
         uit[o] = 1.5 if n == 0 else 1.0 + 3.0 * f / n
     return uit
-
-
-def kies(items, gewicht=None):
-    """Willekeurig item, eventueel gewogen (gewicht: dict item -> getal)."""
-    if not gewicht:
-        return random.choice(items)
-    return random.choices(items, weights=[gewicht.get(i, 1.0) for i in items], k=1)[0]

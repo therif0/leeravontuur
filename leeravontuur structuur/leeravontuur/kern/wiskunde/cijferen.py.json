@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "kern",
  "lines": 895,
- "source_sha256": "c4ea0a9a530fcde158d72df4bc820283af2c85fc7651d32b148f976752be8045",
+ "source_sha256": "72432ca95d022ec9ff0925dfd021c00e4cb925693e0d493a785c3bf78575fb48",
  "purpose": "The topics of column arithmetic: adding, subtracting and multiplying under each other in a grid (with carry rows), and long division step by step.",
  "details": "The helper functions optel_kolommen, aftrek_kolommen and maal_rij compute, per column from right to left, exactly what happens (digits, carry or borrow, the digit to write) and are used for both the explanation and the per-cell help of the grid input. Optellen, Aftrekken and Vermenigvuldigen make a Rooster model (kern/modellen.py) and expect the answer rows through the grid input object (terminal/rooster.py); Delen builds the steps of a long division (deel, maal, min, neer) with staart_stappen and gives a hint per wrong step with staart_fout (terminal/rooster.py plays them). A decimal comma is handled per topic (aligned for + and -, placed by the child for x). Delen is marked `lang` (counts as a long question in mixed series). Note: _Cijferen.tip tells the child to press '?' for help, but the grid's help key is F1; and _decimalen here duplicates kern/getal.decimalen.",
  "module_docstring": "Cijferen: optellen, aftrekken en vermenigvuldigen onder elkaar in een rooster (met onthouden-rij), en de staartdeling stap voor stap (deel, vermenigvuldig, trek af, haal neer).",
@@ -13,7 +13,7 @@
   {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 6, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern.getal",
-   "names": ["fmt", "fmt_groot", "lees_getal"],
+   "names": ["decimalen", "fmt", "fmt_groot", "lees_getal"],
    "alias": null,
    "line": 8,
    "resolves_to": ["leeravontuur/kern/getal.py"],
@@ -1335,11 +1335,13 @@
    "decorators": [],
    "docstring": "",
    "explanation": "Number of decimals of a number (same as kern/getal.decimalen).",
-   "calls": [],
+   "calls": [
+    {"target": "leeravontuur/kern/getal.py::decimalen", "lines": [29]}
+   ],
    "unresolved_calls": [
     {"expr": "D", "lines": [29], "candidates": [], "candidates_count": 0}
    ],
-   "external_calls": [".as_tuple", ".normalize", "max"],
+   "external_calls": [],
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Aftrekken.maak_met", "lines": [439, 443]},
