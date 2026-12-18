@@ -5,7 +5,7 @@
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** 0.99.15 Ouder/leraar (branch `ouder-leraar`), daarna 0.99.16 (#199), dan 1.0.0.
-- **Wacht op de vader:** niets tot 1.0.0 (de tag en de release: zijn PowerShell-script).
+- **Wacht op de vader:** de publieke sleutel (vóór het samenvoegen van 0.99.15); de tag en de release van 1.0.0.
 - **Bewijs per versie:** volledige suite, aapjestest, tmux 80×24, `python3 docs/tools/handleiding.py --controleer`.
 - **Valkuilen:** na het bouwen de status van dit bestand bijwerken en het verhuizen (regel van 16/12); 1.0.0 brengt
   niets nieuws.
@@ -24,11 +24,20 @@
 - #145: de 3 keuzes van W9 blijven zoals gebouwd (issue gesloten).
 - **Ook vóór 1.0 (de vader, 18/12, "actie"):**
   - *Een kind kan het ouderwachtwoord te makkelijk wissen*: het aanmeldscherm toont zelf het commando
-    `--wachtwoord-vergeten`, en `JA` volstaat. Gekozen: een **herstelcode**. Bij het kiezen van het wachtwoord (en bij
-    een bestaande installatie: bij de volgende keer aanmelden) toont het programma één keer een herstelcode om op te
-    schrijven. `--wachtwoord-vergeten` vraagt die code in plaats van `JA`; het commando staat niet meer op het scherm.
-    Code kwijt: het wissen kan nog, maar dan blijft de datum zichtbaar in het deel ouder/leraar, zodat de ouder het
-    merkt. Het wachtwoord kiezen bij de allereerste start: blijft zoals nu.
+    `--wachtwoord-vergeten`, en `JA` volstaat. Gekozen (de vader, 18/12): **ontgrendelen via Solve It Now**
+    (vraag en antwoord):
+    - `--wachtwoord-vergeten` toont een unieke vraagcode (bv. `HV-7KQ2M-X4PLA-93F`), willekeurig, bewaard in de opslag
+      (`algemeen`, geen migratie): wie het commando opnieuw start, ziet dezelfde code.
+    - De klant stuurt die code naar Solve It Now. De vader maakt met zijn eigen programma (`tools/licentie_maken.py
+      --ontgrendel <vraagcode>`, met zijn geheime sleutel die alleen bij hem staat) een ontgrendelcode: een
+      Ed25519-handtekening over de vraagcode (`HO1-…`, ± 100 tekens, om te plakken).
+    - Het programma kijkt de ontgrendelcode na met de **publieke** sleutel in de code (`kern/herstel.py`, niet te
+      veranderen met een omgevingsvariabele). Klopt ze: het wachtwoord en de vraagcode worden gewist (eenmalig, een
+      oude ontgrendelcode werkt nooit meer). `JA` werkt niet meer.
+    - Het aanmeldscherm toont het commando niet meer, alleen: vraag hulp aan Solve It Now.
+    - Het sleutelpaar: hetzelfde als voor de licenties (één geheim bestand om te bewaren; de handtekening is gescheiden
+      door een eigen voorvoegsel). De vader maakt het met `--nieuw` op zijn computer en geeft alleen de publieke
+      sleutel. Het wachtwoord kiezen bij de allereerste start: blijft zoals nu.
   - *"Ouder" heet tijdelijk "Ouder/leraar"* (tot er een module voor leraren is): overal waar het zichtbaar is (menu,
     titel, wachtwoord, pincode, teksten voor het kind, handleiding, testlijst). Bewaarde ids en startargumenten
     (`--ouder`) blijven.
@@ -36,7 +45,7 @@
 ## Fasen (na "actie")
 | Versie | Wat |
 |---|---|
-| 0.99.15 | Ouder/leraar: de herstelcode en de nieuwe naam. Bewijs: suite, aapjestest, tmux 80×24 (aanmelden, de code, `--wachtwoord-vergeten`), nieuwe tests. |
+| 0.99.15 | Ouder/leraar: ontgrendelen via Solve It Now en de nieuwe naam. Bewijs: suite, aapjestest, tmux 80×24 (aanmelden, `--wachtwoord-vergeten` met een echte en een valse code), nieuwe tests. Samenvoegen pas met de publieke sleutel van de vader. |
 | 0.99.16 | #199: `selectie.kies()` weg, `_plaats(n, k)` zonder `n`, `stel_samen` zonder `zin_keuze`, de dubbels `PLAATSEN` en `_decimalen` samen (alleen als het gedrag gelijk blijft). Bewijs: suite, aapjestest, structuurkaart. |
 | 1.0.0 | geen nieuwe functies: `VERSIE`, in de CHANGELOG "1.0.0" met een korte samenvatting van 0.99.0–0.99.15, in de README "bèta" weg, `docs/koers.md` (1.0.0 ✔, daarna 1.1.0), de testlijst. PR, samenvoegen bij groene CI. Daarna de tag `v1.0.0` en de release met een PowerShell-script (de vader voert het uit; de Windows-bouw start vanzelf), mijlpaal 1.0.0 dicht. |
 
