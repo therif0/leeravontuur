@@ -1,11 +1,11 @@
 # Naar 1.0.0: wat nog moet
 
-**Status:** gekozen (de vader, 18/12/2026). Wacht op "actie". Vervangt het "Voorstel
+**Status:** in aanbouw (de vader: "actie", 18/12/2026). Vervangt het "Voorstel
 1.0.0" onderaan [pdca.md](pdca.md).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** de keuzes staan vast; daarna 0.99.15 (#199), dan 1.0.0.
-- **Wacht op de vader:** "actie".
+- **Nu:** 0.99.15 Ouder/leraar (branch `ouder-leraar`), daarna 0.99.16 (#199), dan 1.0.0.
+- **Wacht op de vader:** niets tot 1.0.0 (de tag en de release: zijn PowerShell-script).
 - **Bewijs per versie:** volledige suite, aapjestest, tmux 80×24, `python3 docs/tools/handleiding.py --controleer`.
 - **Valkuilen:** na het bouwen de status van dit bestand bijwerken en het verhuizen (regel van 16/12); 1.0.0 brengt
   niets nieuws.
@@ -22,11 +22,22 @@
 - Vóór 1.0: alleen #199 (dode code en dubbels weg). #158 (de lijsten van L3), #161 (Bijlage 1) en de handleiding van
   Getallenkennis gaan naar 1.1.0.
 - #145: de 3 keuzes van W9 blijven zoals gebouwd (issue gesloten).
+- **Ook vóór 1.0 (de vader, 18/12, "actie"):**
+  - *Een kind kan het ouderwachtwoord te makkelijk wissen*: het aanmeldscherm toont zelf het commando
+    `--wachtwoord-vergeten`, en `JA` volstaat. Gekozen: een **herstelcode**. Bij het kiezen van het wachtwoord (en bij
+    een bestaande installatie: bij de volgende keer aanmelden) toont het programma één keer een herstelcode om op te
+    schrijven. `--wachtwoord-vergeten` vraagt die code in plaats van `JA`; het commando staat niet meer op het scherm.
+    Code kwijt: het wissen kan nog, maar dan blijft de datum zichtbaar in het deel ouder/leraar, zodat de ouder het
+    merkt. Het wachtwoord kiezen bij de allereerste start: blijft zoals nu.
+  - *"Ouder" heet tijdelijk "Ouder/leraar"* (tot er een module voor leraren is): overal waar het zichtbaar is (menu,
+    titel, wachtwoord, pincode, teksten voor het kind, handleiding, testlijst). Bewaarde ids en startargumenten
+    (`--ouder`) blijven.
 
 ## Fasen (na "actie")
 | Versie | Wat |
 |---|---|
-| 0.99.15 | #199: `selectie.kies()` weg, `_plaats(n, k)` zonder `n`, `stel_samen` zonder `zin_keuze`, de dubbels `PLAATSEN` en `_decimalen` samen (alleen als het gedrag gelijk blijft; anders een opmerking in de PR). Bewijs: suite, aapjestest, structuurkaart. |
+| 0.99.15 | Ouder/leraar: de herstelcode en de nieuwe naam. Bewijs: suite, aapjestest, tmux 80×24 (aanmelden, de code, `--wachtwoord-vergeten`), nieuwe tests. |
+| 0.99.16 | #199: `selectie.kies()` weg, `_plaats(n, k)` zonder `n`, `stel_samen` zonder `zin_keuze`, de dubbels `PLAATSEN` en `_decimalen` samen (alleen als het gedrag gelijk blijft). Bewijs: suite, aapjestest, structuurkaart. |
 | 1.0.0 | geen nieuwe functies: `VERSIE`, in de CHANGELOG "1.0.0" met een korte samenvatting van 0.99.0–0.99.15, in de README "bèta" weg, `docs/koers.md` (1.0.0 ✔, daarna 1.1.0), de testlijst. PR, samenvoegen bij groene CI. Daarna de tag `v1.0.0` en de release met een PowerShell-script (de vader voert het uit; de Windows-bouw start vanzelf), mijlpaal 1.0.0 dicht. |
 
 ## Na 1.0.0 (1.1.0, tot de demo)

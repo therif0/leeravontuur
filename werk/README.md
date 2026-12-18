@@ -45,7 +45,7 @@ bouwen, op hun gewone plaats.
 |---|---|
 | [wiskunde/](wiskunde/README.md) | **in aanbouw (8/12, "actie"): de kaart** van de wiskunde-hiaten L3–L6 tot de demo; met de bronbestanden die nog een open stuk hebben (L1–L2, rekentaal, breuken leren zien …) |
 | [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): de kaart van Taal; hier blijven alleen de ideeën "Niet nu" (technisch lezen, klanken en alfabet L1–L2, klankzuivere woorden, luisteren en spreken: #142, #143) |
-| [naar-1.0.md](naar-1.0.md) | **gekozen (18/12): naar 1.0.0**: 0.99.15 (#199 opruimen), dan 1.0.0 (alleen de release); wacht op "actie" |
+| [naar-1.0.md](naar-1.0.md) | **in aanbouw (18/12): naar 1.0.0**: 0.99.15 Ouder/leraar (herstelcode, naam), 0.99.16 (#199 opruimen), dan 1.0.0 |
 | [pdca.md](pdca.md) | gebouwd (0.99.1–0.99.7); **open: het voorstel voor 1.0.0** (de vader beslist) |
 | [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de vader |
 | [hervatten.md](hervatten.md) | idee (15/12, voor 1.1): na een onverwacht einde meteen verder in de reeks, waar het kind was |
