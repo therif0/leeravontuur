@@ -61,7 +61,7 @@ de map van het programma. Nagekeken tegen versie 0.99.8.
 - [ ] **Cijferen → Optellen, plaatswaarden:** druk `p`: boven de kolommen staat `TD  D  H  T  E` (bij kommagetallen
   ook `t h`), de kolommen worden iets breder en rechts staat "◂ je staat bij de E (eenheden)". Typ een cijfer: de
   T licht op. Bij de volgende vraag (en morgen) staan ze er nog; nog eens `p` = weg. Bij vermenigvuldigen met een
-  kommagetal zegt `p` dat het daar niet gaat. **Ouders › Kinderen › kind › Weergave › Plaatswaarden bij cijferen**
+  kommagetal zegt `p` dat het daar niet gaat. **Ouder/leraar › Kinderen › kind › Weergave › Plaatswaarden bij cijferen**
   zet ze ook aan of uit.
 - [ ] **Cijferen → Vermenigvuldigen, Makkelijk** (een som met 2 cijfers onderaan): onder het rooster staat "Onthoud:
   eerst × de eenheden, dan × de tientallen". Vul rij 1 in, Tab: in rij 2 staat de 0 er al en je staat bij de
@@ -139,7 +139,7 @@ de map van het programma. Nagekeken tegen versie 0.99.8.
 - [ ] **Voornaamwoorden › Mon, ma, mes** en **Zinnen en vragen › Ne … pas:** telkens één reeks.
 - [ ] **Lezen en vertalen › Korte teksten:** een korte Franse tekst met vragen.
 - [ ] **Cultuur › België** en **Van buiten leren › Les jours de la semaine:** regel per regel.
-- [ ] **Ouders › Eigen inhoud:** zet een tekst klaar; het kind vindt hem bij **Van buiten leren › Mijn eigen tekst**.
+- [ ] **Ouder/leraar › Eigen inhoud:** zet een tekst klaar; het kind vindt hem bij **Van buiten leren › Mijn eigen tekst**.
 - [ ] **Door elkaar › Heel Frans:** vragen uit alle domeinen door elkaar.
 - [ ] Klopt het Frans (Belgisch Frans)? Schrijf op wat niet klopt.
 - [ ] **Frans in het Frans (0.99.9):** kies bij **Lidwoorden › Le, la, un, une** eens **Makkelijk** (de opdracht in
@@ -174,7 +174,7 @@ de map van het programma. Nagekeken tegen versie 0.99.8.
   start meteen. Makkelijk kiezen zegt "Dit oefen je pas vanaf het 6de leerjaar. Kies Moeilijk."
 - [ ] **Hoofdrekenen → Tafels, toets T (60 seconden):** de klok loopt, op het einde een overzicht met je records.
   **Z** = 20 sommen. **Hoofdrekenen → Snel gemengd** heeft alleen snelrekenen (Enter = 60 seconden).
-- [ ] Zet bij de ouder de timer uit (Ouders › Kinderen › Timer zichtbaar): nergens nog `[T]`, en Enter bij
+- [ ] Zet bij de ouder de timer uit (Ouder/leraar › Kinderen › Timer zichtbaar): nergens nog `[T]`, en Enter bij
   Hoofdrekenen › Snel gemengd start 20 sommen. Zet hem daarna terug.
 - [ ] **Wiskunde › Cijferen › Gemengd** (onderaan, ook in elk ander domein van Wiskunde): 10 vragen, + − × en de
   staartdeling door elkaar (alleen wat het kind al eens oefende); boven elke vraag staat het onderwerp. Daarna staat
@@ -187,7 +187,7 @@ de map van het programma. Nagekeken tegen versie 0.99.8.
   - [ ] "Vraag 1 van 20" met 20 bolletjes; boven elke vraag het thema en het onderwerp (bv. "Meten · Maten").
   - [ ] Het resultaat: je score, "Per thema: …", F (fouten opnieuw) en G (gelijkaardig) werken.
   - [ ] Daarna staat bij ▶ Verder "gemengd oefenen · 20 vragen". De volgende keer staan dezelfde thema's aangevinkt.
-  - [ ] Ouders › Kinderen › kind › **Gemengd oefenen** › Vast › kies Meten: het kind ziet "Vandaag oefen je: Meten.
+  - [ ] Ouder/leraar › Kinderen › kind › **Gemengd oefenen** › Vast › kies Meten: het kind ziet "Vandaag oefen je: Meten.
     Je ouder koos deze thema's." (geen afvinklijst). **Eén keer**: na één reeks tot het resultaat kiest het kind weer.
 - [ ] **Rapport** › Status per vaardigheid: iets dat beheerst is maar al 14 dagen niet geoefend werd, staat er als
   "fris houden".
@@ -198,9 +198,9 @@ de map van het programma. Nagekeken tegen versie 0.99.8.
 - [ ] **Mijn avatar** (7): aankleden en de kast; **L** = schermkleuren: elk thema werkt meteen en blijft na het
   herstarten.
 
-## 6. Ouderdeel
-- [ ] Start met `python3 leeravontuur.py --ouder` (of kies "Ouders" bij "Wie ben jij?"). Het vraagt je wachtwoord.
-  Het menu: 1 Rapporten · 2 Antwoorden · 3 Kinderen · 4 Punten · 5 Wachtwoord en ouderpin · 6 Opmerkingen ·
+## 6. Ouder/leraar
+- [ ] Start met `python3 leeravontuur.py --ouder` (of kies "Ouder/leraar" bij "Wie ben jij?"). Het vraagt je wachtwoord.
+  Het menu: 1 Rapporten · 2 Antwoorden · 3 Kinderen · 4 Punten · 5 Wachtwoord en pin · 6 Opmerkingen ·
   7 Eigen inhoud · 8 Sluiten.
 - [ ] **Rapporten:** kies je kind en "Vandaag": je ziet wat er geoefend werd per vak › domein, met de denkfouten.
   Snelrekenen staat apart onder zijn onderwerp (ook in de status). Exporteren (E): de CSV heeft achteraan vak
@@ -218,21 +218,26 @@ de map van het programma. Nagekeken tegen versie 0.99.8.
   veranderen meteen, alleen voor dat kind.
 - [ ] **Opmerkingen:** wat via "Zeg het ons" geschreven werd, staat hier.
 - [ ] **Stoppen op slot** (op een kopie, `LEERAVONTUUR_DATA`):
-  - [ ] Kinderen › kind › **Stoppen op slot**: zonder ouderpin vraagt het eerst een ouderpin (4 cijfers, twee keer).
+  - [ ] Kinderen › kind › **Stoppen op slot**: zonder pin vraagt het eerst een pin voor ouder/leraar (4 cijfers, twee keer).
     Daarna: "Bij de volgende start opent Leeravontuur meteen bij …". In de lijst van de kinderen staat "op slot".
   - [ ] Herstart het programma: het opent meteen het hoofdmenu van dat kind (geen titelscherm, geen pincode).
-  - [ ] **Esc** (of Stoppen): "Stoppen staat op slot. Vraag een ouder of leerkracht." Esc = terug naar het
+  - [ ] **Esc** (of Stoppen): "Stoppen staat op slot. Vraag een ouder of leraar." Esc = terug naar het
     hoofdmenu; 3 keer een foute pin = terug; de juiste pin = het titelscherm.
   - [ ] **Ctrl-C** in het hoofdmenu en in een oefening doet niets (ook op **Windows** nakijken). Op Linux ook Ctrl-Z
     en Ctrl-\.
   - [ ] `python3 leeravontuur.py --ouder` → Kinderen › kind › Stoppen op slot: "nee". De volgende start is weer
     gewoon (het titelscherm).
-  - [ ] **Wachtwoord en ouderpin › Ouderpin weghalen**: geen enkel kind staat nog op slot.
+  - [ ] **Wachtwoord en pin › Pin weghalen**: geen enkel kind staat nog op slot.
+- [ ] **Wachtwoord vergeten** (op een kopie): het aanmeldscherm toont geen commando meer, alleen "Vraag hulp aan Solve It
+  Now". `python3 leeravontuur.py --wachtwoord-vergeten`: een vraagcode `HV-…`; `JA` of een valse code: "Er is niets
+  veranderd"; opnieuw starten toont dezelfde vraagcode. Op je eigen computer: `python3 tools/licentie_maken.py
+  --ontgrendel HV-…` geeft de ontgrendelcode; plakken: "✔ Het wachtwoord is gewist". Dezelfde code een tweede keer
+  (na een nieuw wachtwoord) werkt niet meer.
 
 ## 6b. Licenties (pas als de vader ze aanzet; nu uitgeschakeld)
 - [ ] Zonder licentie: "Demo" op het titelscherm; alleen de demo-domeinen zijn open, de rest staat grijs met "in de
   volledige versie". Eén kind kan oefenen.
-- [ ] Ouders: alleen **Licentie**. Een sleutel plakken (`tools/licentie_maken.py`): "✔ Geldige licentie …", daarna is
+- [ ] Ouder/leraar: alleen **Licentie**. Een sleutel plakken (`tools/licentie_maken.py`): "✔ Geldige licentie …", daarna is
   alles open. Een verlopen of valse sleutel: "✘ …", de demo blijft.
 
 ## 7. Speciale standen

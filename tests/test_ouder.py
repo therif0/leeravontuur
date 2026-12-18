@@ -44,7 +44,7 @@ class TestToegang(OuderBasis):
         o = self.opslag(("Test", "5"))
         # Wie ben jij?: 1 Test, 2 Nieuw kind, 3 Ouders
         scherm, _ = self.speel([OK, "3", *WW, OK, *WW, OK, ESC, ESC], opslag=o)
-        self.assertTrue(self.ergens(scherm, "Ouderdeel"))
+        self.assertTrue(self.ergens(scherm, "Ouder/leraar"))
         self.assertTrue(wachtwoord.controleer(WW, o.ouder_wachtwoord()))
 
     def test_verschillende_wachtwoorden(self):
@@ -75,7 +75,7 @@ class TestToegang(OuderBasis):
         scherm = NepScherm([OK, *WW, OK, ESC])
         app = App(scherm, o, kleuren=False)
         app.start(ouder=True)  # komt terug zonder ToetsenOp: na Esc stopt het programma
-        self.assertTrue(any("Ouderdeel" in b for b in scherm.beelden))
+        self.assertTrue(any("Ouder/leraar" in b for b in scherm.beelden))
 
 
 class TestRapportenScherm(OuderBasis):
@@ -302,7 +302,7 @@ class TestStoppenOpSlot(OuderBasis):
         kind = o.kinderen()[0]
         self.assertTrue(stopslot.pin_ok(o, "4321"))
         self.assertTrue(stopslot.heeft_slot(o, kind.id))
-        self.assertTrue(self.ergens(scherm, "kies je eerst een ouderpin"))
+        self.assertTrue(self.ergens(scherm, "kies je eerst een pin voor ouder/leraar"))
         self.assertTrue(self.ergens(scherm, "opent Leeravontuur meteen bij Test"))
         self.assertTrue(self.ergens(scherm, "ja: start meteen bij dit kind"))
         # in de lijst van de kinderen staat "op slot" (met een slot start het bij het kind: de ouder via --ouder)
@@ -314,7 +314,7 @@ class TestStoppenOpSlot(OuderBasis):
         scherm, _ = self.beheer_slot(o, ("klik_op", ("kies", 5)), OK, ESC)
         self.assertIsNone(o.ouder_pin())
         self.assertFalse(o.instellingen_van(o.kinderen()[0].id).stoppen_slot)
-        self.assertTrue(self.ergens(scherm, "Er is niets veranderd: er is geen ouderpin."))
+        self.assertTrue(self.ergens(scherm, "Er is niets veranderd: er is geen pin voor ouder/leraar."))
 
     def test_uitzetten_en_pin_weghalen(self):
         o = self.met_wachtwoord(("Test", "5"), ("Ander", "4"))

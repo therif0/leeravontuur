@@ -12,6 +12,9 @@ repo, een chat of een pull request. Wie de geheime sleutel heeft, kan licenties 
         maakt een licentiesleutel (tekst) om aan de klant te geven.
     python3 tools/licentie_maken.py --controleer "LA1-…"
         kijkt een sleutel na met de publieke sleutel bij je geheime sleutel.
+    python3 tools/licentie_maken.py --ontgrendel "HV-…"
+        maakt de ontgrendelcode (HO1-…) voor de vraagcode die een klant stuurt als het wachtwoord van ouder/leraar
+        vergeten is (kern/herstel.py). Stuur de code alleen terug als je weet wie erom vraagt.
 """
 
 import argparse
@@ -24,7 +27,7 @@ from pathlib import Path
 WORTEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WORTEL))
 
-from leeravontuur.kern import ed25519, licentie  # noqa: E402
+from leeravontuur.kern import ed25519, herstel, licentie  # noqa: E402
 
 STANDAARD = Path.home() / ".leeravontuur" / "geheim.key"
 
@@ -60,7 +63,8 @@ def nieuw(pad):
     except OSError:
         pass
     print(f"Geheime sleutel bewaard in {pad} (maak een reservekopie op een veilige plek).")
-    print("Publieke sleutel (zet deze in leeravontuur/kern/licentie.py als PUBLIEKE_SLEUTEL):")
+    print("Publieke sleutel (zet deze in leeravontuur/kern/licentie.py en leeravontuur/kern/herstel.py als "
+          "PUBLIEKE_SLEUTEL):")
     print(ed25519.publieke_sleutel(geheim).hex())
 
 
@@ -74,6 +78,7 @@ def main(argv=None):
     p.add_argument("--kinderen", type=int, default=0, help="hoogstens zoveel kinderen (0 = geen grens)")
     p.add_argument("--editie", default="volledig")
     p.add_argument("--controleer", metavar="SLEUTEL", help="een licentiesleutel nakijken")
+    p.add_argument("--ontgrendel", metavar="VRAAGCODE", help="de ontgrendelcode maken voor een vraagcode (HV-…)")
     a = p.parse_args(argv)
     if a.sleutel and in_repo(a.sleutel):
         raise SystemExit("De geheime sleutel mag niet in de repo staan.")
@@ -82,12 +87,18 @@ def main(argv=None):
         return 0
     geheim = lees_geheim(a.sleutel)
     publiek = ed25519.publieke_sleutel(geheim)
+    if a.ontgrendel:
+        code = herstel.maak_code(geheim, a.ontgrendel)
+        if code is None:
+            raise SystemExit("Dat is geen geldige vraagcode (HV-…). Kijk na of ze volledig overgenomen is.")
+        print(code)
+        return 0
     if a.controleer:
         lic = licentie.controleer(a.controleer, publiek=publiek)
         print(licentie.uitleg(lic), f"({lic.reden})")
         return 0 if lic.geldig else 1
     if not a.klant or not a.tot:
-        p.error("geef --klant en --tot (of --nieuw, of --controleer)")
+        p.error("geef --klant en --tot (of --nieuw, --controleer of --ontgrendel)")
     try:
         van = date.fromisoformat(a.van) if a.van else date.today()
         tot = date.fromisoformat(a.tot)

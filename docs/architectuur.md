@@ -179,15 +179,20 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 ## Punten, wachtwoorden, rapporten en het slot
 - Punten: regels in `kern/punten.py`; een `Sessie` kent de punten per antwoord toe; elk punt staat in het logboek.
 - Wachtwoorden en pincodes alleen via `kern/wachtwoord.py` (pbkdf2, formaat met methode en iteraties).
+- **Wachtwoord vergeten** (0.99.15, `kern/herstel.py`): vraag en antwoord via Solve It Now. `--wachtwoord-vergeten`
+  toont een willekeurige vraagcode (`HV-…`, bewaard in `algemeen` als `herstel_vraag`); de ontgrendelcode (`HO1-…`) is
+  een Ed25519-handtekening over `leeravontuur-herstel-1:` + de vraag, gemaakt met `tools/licentie_maken.py
+  --ontgrendel` en de geheime sleutel (alleen bij de vader). Het programma kent alleen `herstel.PUBLIEKE_SLEUTEL`
+  (vast in de code, geen omgevingsvariabele). Klopt de code, dan worden het wachtwoord en de vraag gewist (eenmalig).
   Rapporten en export zitten in `kern/rapporten.py` (geeft regels met rollen terug; ook het logboek:
-  `antwoorden_lijst`, `punten_regels`, `zet_in_herhaalbak` voor Ouders › Antwoorden, #24); het ouderdeel in
+  `antwoorden_lijst`, `punten_regels`, `zet_in_herhaalbak` voor Ouder/leraar › Antwoorden, #24); het deel ouder/leraar in
   `terminal/schermen/ouder.py` zet `Scherm.slot` (vergrendelen na inactiviteit).
 - **Een datum kiezen** (0.45.0, #105): `kern/datumveld.py` (`DatumVeld`: de cijfers in het patroon `../../....`, de
   cursor, `datum()`, een dag/week/maand verder, `kalender_plekken`, de teksten) en het scherm
   `terminal/schermen/datumkeuze.kies_datum` (het vak, de kalender met de geoefende dagen in de rol `goedvak`, de
-  gekozen dag tussen haakjes, een klikzone per dag). Gebruikt in Ouders › Rapporten › Zelf kiezen.
+  gekozen dag tussen haakjes, een klikzone per dag). Gebruikt in Ouder/leraar › Rapporten › Zelf kiezen.
 - **Stoppen op slot** (0.23.2, `kern/stopslot.py`): per kind `Instellingen.stoppen_slot`, open te maken met de
-  ouderpin (`Opslag.ouder_pin`, 4 cijfers). Zonder ouderpin geldt geen slot (niemand zit vast). `App.start` gaat dan
+  pin van ouder/leraar (`Opslag.ouder_pin`, 4 cijfers). Zonder pin geldt geen slot (niemand zit vast). `App.start` gaat dan
   meteen naar `vergrendeld_kind` (geen titelscherm, geen "Wie ben jij?"), Esc/Stoppen in het hoofdmenu =
   `App.slotscherm` (Esc of 3× fout = terug), en `zonder_onderbreken` negeert Ctrl-C (ook Ctrl-\ en Ctrl-Z) zolang
   dat kind actief is. Openen: de pin, of `--ouder` › Kinderen › kind › Stoppen op slot.
@@ -204,7 +209,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - De demo (0.29.1): `Domein.demo` in het leerplan zegt wat open is (`CU.demo_ids()`); `App.demo`, `App.lic` en
   `App.aan_de_beurt()` (herhaalvragen alleen van open onderwerpen); `navigatie.dicht()` zet dichte domeinen grijs (ook in
   Leerstof) en `navigatie.start` weigert ze; Verder valt terug op kiezen; "Wie ben jij?" laat één kind kiezen
-  (`kinderen.grijs_kinderen`, ook de grens van een licentie voor n kinderen); het ouderdeel toont alleen Licentie.
+  (`kinderen.grijs_kinderen`, ook de grens van een licentie voor n kinderen); het deel ouder/leraar toont alleen Licentie.
   De controle gebeurt in menu's en bij het starten, nooit midden in een oefening; niets wordt gewist.
 
 ## Gemengd oefenen (een reeks uit verschillende onderwerpen)
@@ -352,7 +357,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   (`kern/modellen.py`, getekend in `terminal/modellen.teken_tekstje`) toont geen titel onder 30 rijen, zodat de hint
   op 80×24 onder de tekst past; daarom ook `MAX_REGELS = 7`. Een juist antwoord heeft nooit een denkfout. Mijn eigen
   tekst komt uit de instellingen van het kind (`eigen_titel`, `eigen_tekst`; geen migratie) en wordt ingevuld in
-  **Ouders › Eigen inhoud** met `scherm.regels_invoer` (meer regels, plakken mag; te veel regels → een melding). De
+  **Ouder/leraar › Eigen inhoud** met `scherm.regels_invoer` (meer regels, plakken mag; te veel regels → een melding). De
   herhaalbak bewaart een vingerafdruk van de tekst: verandert de tekst, dan is het een nieuw gat.
 - **Gemengd en Door elkaar** (0.76): `Gemengd.vak(vak_id)` mengt alle domeinen van een vak (in de demo alleen de
   demodomeinen); `Gemengd.domein(id, menu)` onthoudt met `menu` het item waarmee je begon, zodat Verder naar
@@ -548,5 +553,5 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - Spiekbrieven met dezelfde titel binnen een domein worden één keer getoond, dus dezelfde titel = dezelfde
   spiekbrief (test).
 - Instellingen: het kind kiest in Mijn avatar › **Schermkleuren** (L); de rest staat per kind bij de ouder
-  (Ouders › Kinderen › kind › **Weergave**). Er is geen menu Opties meer.
+  (Ouder/leraar › Kinderen › kind › **Weergave**). Er is geen menu Opties meer.
 - Over de indeling van de menu's beslist de vader: eerst een voorstel, dan bouwen.

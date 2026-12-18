@@ -1,4 +1,4 @@
-"""Het slot op Stoppen: de ouder zet het per kind aan (Ouders › Kinderen › kind › Stoppen op slot).
+"""Het slot op Stoppen: de ouder zet het per kind aan (Ouder/leraar › Kinderen › kind › Stoppen op slot).
 
 Staat het slot op, dan start het programma meteen bij dat kind en kan het kind alleen stoppen met de ouderpin
 (4 cijfers, `Opslag.ouder_pin`). Zonder ouderpin geldt geen enkel slot: zo zit niemand ooit vast.

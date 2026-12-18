@@ -24,7 +24,7 @@ Met de omgevingsvariabele `LEERAVONTUUR_DATA` kies je een andere map (zie [Start
 | `feedback.txt` | De opmerkingen uit [Zeg het ons](zeg-het-ons.md). |
 | `leeravontuur.lock` | Het slotbestand zolang het programma openstaat. |
 
-Geëxporteerde rapporten komen in **Documenten/Leeravontuur** (zie [het ouderdeel](ouderdeel.md#rapporten)).
+Geëxporteerde rapporten komen in **Documenten/Leeravontuur** (zie [het deel ouder/leraar](ouderdeel.md#rapporten)).
 
 **Naar een andere computer?** Kopieer de hele gegevensmap naar dezelfde plaats op de nieuwe computer (terwijl het
 programma gesloten is).
@@ -62,15 +62,17 @@ hoofdmenu. **De punten en antwoorden zijn bewaard.** De fout komt in het foutenl
 ### Het foutenlogboek
 
 - `python3 leeravontuur.py --fouten` toont de laatste 3 fouten en waar het bestand staat.
-- Het ouderdeel meldt onderaan als er fouten in het logboek staan.
+- Het deel ouder/leraar meldt onderaan als er fouten in het logboek staan.
 - Stuur het bestand `fouten.log` door aan wie het programma maakt; dan kan de fout opgelost worden.
 - Om een fout zelf te zoeken: start met `--debug`; dan stopt het programma met de volledige melding.
 
-## Het wachtwoord van het ouderdeel vergeten
+## Het wachtwoord van het deel ouder/leraar vergeten
 
-`python3 leeravontuur.py --wachtwoord-vergeten`, dan `JA` typen. Het wachtwoord is gewist; de gegevens van de
-kinderen blijven. De volgende keer in het ouderdeel kies je een nieuw. Een vergeten **pincode** van een kind haal je
-weg in het ouderdeel → Kinderen → Pincode.
+Start `python3 leeravontuur.py --wachtwoord-vergeten` en stuur de vraagcode (`HV-…`) naar Solve It Now. Plak de
+ontgrendelcode (`HO1-…`) die je terugkrijgt (start daarvoor gerust opnieuw: de vraagcode blijft dezelfde). Het
+wachtwoord is dan gewist; de gegevens van de kinderen blijven. De volgende keer in het deel ouder/leraar kies je een
+nieuw. Een vergeten **pincode** van een kind haal je
+weg in het deel ouder/leraar → Kinderen → Pincode.
 
 ## Het scherm ziet er raar uit
 
@@ -78,9 +80,9 @@ weg in het ouderdeel → Kinderen → Pincode.
 |---|---|
 | "Het venster is te klein" | Maak het terminalvenster groter: minstens 80 × 24 tekens. |
 | Bij het opstarten het scherm "Venster" | Het venster is kleiner dan 120 × 40, de beste grootte. Sleep de rand groter of zet het op volledig scherm; Enter gaat altijd verder. |
-| Vreemde tekens in plaats van lijnen of symbolen | Ouderdeel → Kinderen → een kind → Weergave → Eenvoudige tekens → aan, of start met `--ascii`. |
+| Vreemde tekens in plaats van lijnen of symbolen | Ouder/leraar → Kinderen → een kind → Weergave → Eenvoudige tekens → aan, of start met `--ascii`. |
 | Kleuren zijn moeilijk te onderscheiden | Mijn avatar → `L` schermkleuren (kleurenblind, hoog contrast), of start met `--kleurenblind` of `--contrast`. |
-| Klikken doet rare dingen, of je wil tekst kopiëren | Ouderdeel → Kinderen → een kind → Weergave → Muis → uit, of start met `--geen-muis`. |
+| Klikken doet rare dingen, of je wil tekst kopiëren | Ouder/leraar → Kinderen → een kind → Weergave → Muis → uit, of start met `--geen-muis`. |
 | Bij De klok verschijnt er geen klokvenster | Op Linux heeft Python soms het pakket voor vensters niet: `sudo apt install python3-tk` (Ubuntu, Debian) of `sudo dnf install python3-tkinter` (Fedora). Via ssh of zonder bureaublad kan het niet; dan tekent de terminal de klok zelf. |
 | Het klokvenster is niet te zien (terminal op volledig scherm) | Druk `F2`: de klok komt in de terminal. Of zet de terminal niet op volledig scherm maar gemaximaliseerd: dan blijft het klokvenster rechtsboven zichtbaar. |
 | Het klokvenster staat op een onhandige plek | Sleep het weg: de volgende keer komt het weer op die plek. |

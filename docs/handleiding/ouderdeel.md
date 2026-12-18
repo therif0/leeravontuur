@@ -1,21 +1,24 @@
-# Het ouderdeel
+# Ouder/leraar
 
-**Waar:** "Wie ben jij?" → **Ouders** (of start met `--ouder`) · [← terug naar de inhoud](README.md)
+**Waar:** "Wie ben jij?" → **Ouder/leraar** (of start met `--ouder`) · [← terug naar de inhoud](README.md)
 
-Hier volgt de ouder de vooruitgang op en stelt de kinderen in. Het ouderdeel is beveiligd met een
-**ouderwachtwoord** en sluit vanzelf na **10 minuten zonder toets**.
+Hier volgt de ouder de vooruitgang op en stelt de kinderen in. Het deel ouder/leraar is beveiligd met een
+**wachtwoord** en sluit vanzelf na **10 minuten zonder toets**.
 
 ## Het wachtwoord
 
 De eerste keer kies je een wachtwoord (minstens 4 tekens, twee keer typen). Daarna vraagt het programma het telkens;
 na 3 keer fout stopt het. Het wachtwoord wordt veilig bewaard (niet als gewone tekst).
 
-![Het ouderwachtwoord](beelden/ouder-wachtwoord.svg)
+![Het wachtwoord](beelden/ouder-wachtwoord.svg)
 
-Vergeten? Start het programma met `python3 leeravontuur.py --wachtwoord-vergeten` en typ `JA`: het wachtwoord wordt
-gewist, de gegevens van de kinderen blijven bewaard. De volgende keer kies je een nieuw.
+Vergeten? Start het programma met `python3 leeravontuur.py --wachtwoord-vergeten`. Het toont een **vraagcode**
+(`HV-…`). Stuur die naar Solve It Now; je krijgt een **ontgrendelcode** terug (`HO1-…`). Start opnieuw met
+`--wachtwoord-vergeten` (de vraagcode blijft dezelfde) en plak de ontgrendelcode: het wachtwoord wordt gewist, de
+gegevens van de kinderen blijven bewaard. De volgende keer kies je een nieuw. Zo kan een kind het wachtwoord niet zelf
+wissen; een ontgrendelcode werkt maar één keer.
 
-![Het ouderdeel](beelden/ouder-menu.svg)
+![Het deel ouder/leraar](beelden/ouder-menu.svg)
 
 | Keuze | Wat het doet |
 |---|---|
@@ -23,12 +26,12 @@ gewist, de gegevens van de kinderen blijven bewaard. De volgende keer kies je ee
 | **2. Antwoorden** | Elke vraag en wat het kind antwoordde, de nieuwste eerst; een vraag in de herhaalbak leggen. |
 | **3. Kinderen** | Per kind: naam, leerjaar, weergave, timer, pincode, Stoppen op slot, Gemengd oefenen, de winkelstraf, exporteren of wissen. |
 | **4. Punten** | Het puntenlogboek en bonuspunten geven. |
-| **5. Wachtwoord en ouderpin** | Het ouderwachtwoord wijzigen, of de ouderpin kiezen (die opent Stoppen op slot). |
+| **5. Wachtwoord en pin** | Het ouderwachtwoord wijzigen, of de pin van ouder/leraar kiezen (die opent Stoppen op slot). |
 | **6. Opmerkingen (n)** | Wat er via [Zeg het ons](zeg-het-ons.md) geschreven werd. |
 | **7. Eigen inhoud** | Een eigen Frans tekstje om van buiten te leren, per kind. |
 | **8. Sluiten** | Terug naar "Wie ben jij?". |
 
-Stonden er fouten in het foutenlogboek, dan meldt het ouderdeel dat onderaan (zie
+Stonden er fouten in het foutenlogboek, dan meldt het deel ouder/leraar dat onderaan (zie
 [Problemen oplossen](problemen-oplossen.md#het-foutenlogboek)).
 
 ## Rapporten
@@ -89,7 +92,7 @@ Kies een kind. Met `↑` `↓` en Enter wijzig je een instelling:
 | **Weergave** | Eenvoudige tekens, muis, typrichting, avatar, animaties, klokvenster, plaatswaarden bij cijferen. Zie [Weergave](opties.md). |
 | **Timer zichtbaar voor het kind** | ja / nee. Nee: het kind ziet geen seconden en bij [Snelrekenen](snelrekenen.md) alleen "20 sommen" zonder klok. De tijd staat wel in het rapport. |
 | **Pincode bij het starten** | Een pincode van 4 cijfers die het kind moet typen als het zijn naam kiest (zodat een broer of zus niet in zijn account oefent). Ook: een nieuwe pincode of de pincode weghalen. |
-| **Stoppen op slot** | ja / nee. Ja: bij de volgende start opent Leeravontuur meteen bij dit kind, en **Stoppen** kan alleen met de **ouderpin**. Voor een klas of als het kind niet zomaar mag stoppen. De eerste keer kies je een ouderpin (4 cijfers). |
+| **Stoppen op slot** | ja / nee. Ja: bij de volgende start opent Leeravontuur meteen bij dit kind, en **Stoppen** kan alleen met de **pin van ouder/leraar**. Voor een klas of als het kind niet zomaar mag stoppen. De eerste keer kies je een pin voor ouder/leraar (4 cijfers). |
 | **Gemengd oefenen** | Wie de thema's van [Gemengd oefenen](herhalen.md#gemengd-oefenen) kiest: *het kind* (standaard), *vast* (altijd de thema's die jij aanvinkt) of *één keer* (alleen de volgende reeks). |
 | **Winkel: 2x een foute som** | Wat er gebeurt als het kind bij het kopen 2 keer een foute som maakt: pakje na 10 juiste antwoorden, pakje na 15 minuten oefenen, 5 punten verzendkosten of geen straf. Zie [de winkel](avatar-en-winkel.md#kopen-eerst-even-rekenen). |
 | **Gegevens exporteren** | Alle antwoorden ooit, als `.csv` en `.json` (in Documenten/Leeravontuur). |
@@ -104,12 +107,12 @@ rij, record, gekocht …). Met `B` geef je **bonuspunten** (een aantal en een re
 
 ![Het puntenlogboek](beelden/ouder-punten.svg)
 
-## Wachtwoord en ouderpin
+## Wachtwoord en pin
 
 - **Wachtwoord wijzigen**: eerst het huidige, dan twee keer het nieuwe.
-- **Ouderpin kiezen**: 4 cijfers (twee keer typen). Staat Stoppen op slot, dan typt de ouder of leerkracht deze pin
-  om het kind te laten stoppen. Ze is niet hetzelfde als het ouderwachtwoord, zodat je ze in de klas kan gebruiken
-  zonder het ouderdeel te openen.
+- **Pin kiezen**: 4 cijfers (twee keer typen). Staat Stoppen op slot, dan typt de ouder of leraar deze pin
+  om het kind te laten stoppen. Ze is niet hetzelfde als het wachtwoord van ouder/leraar, zodat je ze in de klas kan gebruiken
+  zonder het deel ouder/leraar te openen.
 
 ## Opmerkingen
 
@@ -127,5 +130,5 @@ stap voor stap van buiten. Zie [Van buiten leren](frans/van-buiten.md#mijn-eigen
 
 ## Licentie
 
-Het ouderdeel heeft ook een keuze **Licentie** als het programma met licenties werkt. In deze versie staan de
+Het deel ouder/leraar heeft ook een keuze **Licentie** als het programma met licenties werkt. In deze versie staan de
 licenties uit: alles is open en de keuze staat er niet.

@@ -2,6 +2,17 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 0.99.15 — Ouder/leraar, en een wachtwoord dat een kind niet kan wissen
+- **"Ouders" heet nu "Ouder/leraar"** (tot er een eigen deel voor leraren komt): bij "Wie ben jij?", in de titels, bij
+  het wachtwoord en de pin, en in de teksten voor het kind ("Vraag het aan je ouder of leraar."). De ouderpin heet nu
+  gewoon de pin (van ouder/leraar). De handleiding en de testlijst zeggen het ook zo. Er verandert niets aan de
+  bewaarde gegevens, en `--ouder` blijft werken.
+- **Wachtwoord vergeten:** vroeger stond het commando op het aanmeldscherm en volstond `JA` om het wachtwoord te
+  wissen: dat kon een kind ook. Nu toont `--wachtwoord-vergeten` een **vraagcode** (`HV-…`). Die stuur je naar
+  Solve It Now, en je krijgt een **ontgrendelcode** terug (`HO1-…`) om te plakken. Alleen Solve It Now kan zo'n code
+  maken, en ze werkt maar één keer. Het aanmeldscherm toont het commando niet meer. De gegevens van de kinderen blijven
+  altijd bewaard.
+
 ## 0.99.14 — Frans in het Frans: Woordenschat op Moeilijk
 De laatste stap van "Frans in het Frans" (#180): op **Moeilijk** wordt een keuzevraag van **Woordenschat** een Franse
 zin met een gat.

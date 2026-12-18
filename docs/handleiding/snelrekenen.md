@@ -19,7 +19,7 @@ op het leerjaar van het kind, zonder klad, tips of tweede kans: hier gaat het om
   hebt (rood in de laatste 10 seconden).
 - **20 sommen** (`Z`): 20 sommen zo snel mogelijk. Bovenaan staat welke som je maakt en hoe lang je al bezig bent.
 
-Heeft de ouder "Timer zichtbaar voor het kind" uitgezet ([ouderdeel](ouderdeel.md#kinderen) → Kinderen), dan is er
+Heeft de ouder "Timer zichtbaar voor het kind" uitgezet ([ouder/leraar](ouderdeel.md#kinderen) → Kinderen), dan is er
 alleen **20 sommen**, zonder klok. Zo kan een kind dat stress krijgt van een klok toch oefenen.
 
 ## Tijdens de ronde

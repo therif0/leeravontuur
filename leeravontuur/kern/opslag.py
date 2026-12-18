@@ -366,6 +366,9 @@ class Opslag:
         self._schrijf("INSERT INTO algemeen (sleutel, waarde) VALUES (?, ?) "
                       "ON CONFLICT(sleutel) DO UPDATE SET waarde = excluded.waarde", (sleutel, waarde))
 
+    def verwijder_algemeen(self, sleutel):
+        self._schrijf("DELETE FROM algemeen WHERE sleutel = ?", (sleutel,))
+
     # ---- kinderen en instellingen ---------------------------------------------
 
     def kinderen(self):

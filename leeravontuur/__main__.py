@@ -23,9 +23,9 @@ def maak_parser():
     p.add_argument("--geen-muis", action="store_true", help="muis uitzetten (tekst selecteren werkt dan gewoon)")
     p.add_argument("--zonder-klokvenster", action="store_true",
                    help="de wijzerklok in de terminal tekenen, niet in een eigen venster")
-    p.add_argument("--ouder", action="store_true", help="meteen naar het ouderdeel (rapporten, kinderen, Stoppen op slot openen)")
+    p.add_argument("--ouder", action="store_true", help="meteen naar het deel ouder/leraar (rapporten, kinderen, Stoppen op slot openen)")
     p.add_argument("--wachtwoord-vergeten", action="store_true",
-                   help="het ouderwachtwoord wissen (de gegevens van de kinderen blijven bewaard)")
+                   help="het wachtwoord van ouder/leraar ontgrendelen met een code van Solve It Now")
     p.add_argument("--licentie", metavar="BESTAND",
                    help="een licentiesleutel uit dit bestand invoeren en tonen of ze geldig is")
     p.add_argument("--snelkoppeling", action="store_true", help="menu-snelkoppeling maken (Linux)")
@@ -66,20 +66,44 @@ def snelkoppeling():
     return 0
 
 
-def wachtwoord_vergeten():
+def wachtwoord_vergeten(invoer=input):
+    """Het wachtwoord van ouder/leraar ontgrendelen via Solve It Now: een vraagcode tonen, een ontgrendelcode vragen
+    (kern/herstel.py). Een kind kan het wachtwoord zo niet zelf wissen."""
+    from .kern import herstel
     from .kern.opslag import Opslag
     opslag = Opslag.open()
-    if not opslag.ouder_wachtwoord():
-        print("Er is nog geen ouderwachtwoord ingesteld.")
+    try:
+        if not opslag.ouder_wachtwoord():
+            print("Er is nog geen wachtwoord voor ouder/leraar ingesteld.")
+            return 0
+        if not herstel.mogelijk():
+            print("Ontgrendelen kan niet in deze versie. Neem contact op met Solve It Now.")
+            return 1
+        vraag = herstel.vraag(opslag)
+        print("Wachtwoord van ouder/leraar vergeten?")
+        print()
+        print("Stuur deze vraagcode naar Solve It Now:")
+        print()
+        print(f"    {vraag}")
+        print()
+        print("Je krijgt een ontgrendelcode terug (ze begint met HO1). De vraagcode blijft dezelfde tot het")
+        print("wachtwoord ontgrendeld is: je mag dit venster nu sluiten en later opnieuw starten.")
+        print()
+        try:
+            code = invoer("Ontgrendelcode (of Enter om te stoppen): ")
+        except (EOFError, KeyboardInterrupt):
+            code = ""
+        if not code.strip():
+            print("Er is niets veranderd.")
+            return 1
+        if not herstel.ontgrendel(opslag, code):
+            print("✘ Die ontgrendelcode hoort niet bij deze vraagcode. Er is niets veranderd.")
+            return 1
+        print("✔ Het wachtwoord is gewist. Bij de volgende keer in het deel ouder/leraar kies je een nieuw.")
+        print("  De gegevens van de kinderen zijn bewaard.")
         return 0
-    antwoord = input("Typ JA om het ouderwachtwoord te wissen (de gegevens blijven bewaard): ")
-    if antwoord.strip().upper() != "JA":
-        print("Er is niets veranderd.")
-        return 1
-    opslag.zet_ouder_wachtwoord(None)
-    opslag.sluit()
-    print("Het ouderwachtwoord is gewist. Bij de volgende keer in het ouderdeel kies je een nieuw.")
-    return 0
+    finally:
+        opslag.sluit()
 
 
 def licentie_invoeren(bestand):

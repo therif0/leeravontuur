@@ -82,7 +82,7 @@ class TestSlotscherm(SlotBasis):
         o = self.met_slot(("Lotte", "5"))
         scherm, _ = self.speel([ESC, *PIN, OK, OK], opslag=o)
         self.assertTrue(self.ergens(scherm, SLOT))
-        self.assertTrue(self.ergens(scherm, "De ouderpin (4 cijfers)."))
+        self.assertTrue(self.ergens(scherm, "De pin van ouder/leraar (4 cijfers)."))
         self.assertEqual(self.titels(scherm), 1)  # na de juiste pin: het titelscherm
         self.assertIn("Wie ben jij?", scherm.beelden[-1])
         self.assertTrue(stopslot.heeft_slot(o, next(k.id for k in o.kinderen() if k.naam == "Lotte")))  # het slot blijft voor de volgende start
@@ -102,7 +102,7 @@ class TestSlotscherm(SlotBasis):
     def test_drie_keer_fout_is_terug_naar_het_hoofdmenu(self):
         o = self.met_slot(("Lotte", "5"))
         scherm, _ = self.speel([ESC, *"1111", OK, *"2222", OK, *"3333", OK], opslag=o)
-        self.assertTrue(self.ergens(scherm, "Dat is niet de ouderpin. Probeer nog eens:"))
+        self.assertTrue(self.ergens(scherm, "Dat is niet de pin van ouder/leraar. Probeer nog eens:"))
         self.assertEqual(self.titels(scherm), 0)
         self.assertIn("Hallo Lotte!", scherm.beelden[-1])
 
