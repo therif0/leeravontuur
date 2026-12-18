@@ -5,8 +5,9 @@ De geheime sleutel staat in een bestand BUITEN de repo (standaard ~/.leeravontuu
 repo, een chat of een pull request. Wie de geheime sleutel heeft, kan licenties maken.
 
     python3 tools/licentie_maken.py --nieuw
-        maakt één keer een sleutelpaar en toont de publieke sleutel: zet die in leeravontuur/kern/licentie.py
-        (PUBLIEKE_SLEUTEL). Een bestaand bestand wordt nooit overschreven.
+        maakt één keer een sleutelpaar en toont de publieke sleutel: die komt in leeravontuur/kern/herstel.py
+        (PUBLIEKE_SLEUTEL, voor het ontgrendelen) en, als de licenties aangaan, in leeravontuur/kern/licentie.py.
+        Een bestaand bestand wordt nooit overschreven.
     python3 tools/licentie_maken.py --klant "Basisschool De Linde" --tot 2027-08-31 [--van 2026-09-01]
                                     [--kinderen 25] [--editie volledig]
         maakt een licentiesleutel (tekst) om aan de klant te geven.
@@ -63,8 +64,8 @@ def nieuw(pad):
     except OSError:
         pass
     print(f"Geheime sleutel bewaard in {pad} (maak een reservekopie op een veilige plek).")
-    print("Publieke sleutel (zet deze in leeravontuur/kern/licentie.py en leeravontuur/kern/herstel.py als "
-          "PUBLIEKE_SLEUTEL):")
+    print("Publieke sleutel (zet deze in leeravontuur/kern/herstel.py als PUBLIEKE_SLEUTEL, en pas als de licenties "
+          "aangaan ook in leeravontuur/kern/licentie.py):")
     print(ed25519.publieke_sleutel(geheim).hex())
 
 
