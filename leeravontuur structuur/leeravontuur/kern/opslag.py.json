@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/opslag.py",
  "kind": "python",
  "layer": "kern",
- "lines": 648,
- "source_sha256": "4b12abdf028f4c7ff4fc8600941bdc14be4cbc877647e67de4c6280e9d5ce944",
+ "lines": 651,
+ "source_sha256": "ee344a23f592c24f2a9eb46592853ca5df14f020ea760c07388209b32882efae",
  "purpose": "The database layer (SQLite): children, settings, sessions, answers, points, avatar, shop, repeat bin, parent secrets, backups and migrations.",
  "details": "Everything that is stored goes through the Opslag class (golden rule 4). Answers are only ever added, never changed (a database trigger aborts any UPDATE on them), every record has a UUID, and the schema grows only by appending a script to MIGRATIES (currently 5 versions; a copy of the database is made before any migration). Reading uses _lees/_een (a failure gives an empty or default result and sets `probleem`), writing uses _schrijf (a failure rolls back and sets `probleem`), so the child never sees a crash or lost work. A daily backup goes to the 'reserve' folder (7 kept) and is refreshed on closing; a corrupt file is set aside and the newest good backup restored; if even opening fails the program runs on an in-memory database and warns that progress is not saved.",
  "module_docstring": "De databank (SQLite): kinderen, instellingen per kind, sessies en antwoorden.",
@@ -60,6 +60,7 @@
   "leeravontuur/__main__.py",
   "tests/test_avatar.py",
   "tests/test_herhaling.py",
+  "tests/test_herstel.py",
   "tests/test_licentie.py",
   "tests/test_menu_architecture.py",
   "tests/test_opslag.py",
@@ -141,7 +142,7 @@
    "attributes": [],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/opslag.py::Opslag._migreer", "lines": [309]},
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.instellingen_van", "lines": [396]}
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.instellingen_van", "lines": [399]}
    ],
    "methods": []
   },
@@ -159,16 +160,16 @@
     {"name": "leerjaar", "line": 156, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.kind", "lines": [377]},
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.kinderen", "lines": [373]},
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.nieuw_kind", "lines": [381]}
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.kind", "lines": [380]},
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.kinderen", "lines": [376]},
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.nieuw_kind", "lines": [384]}
    ],
    "methods": []
   },
   {
    "name": "Opslag",
    "qualname": "Opslag",
-   "lines": [201, 648],
+   "lines": [201, 651],
    "bases": [],
    "decorators": [],
    "docstring": "",
@@ -181,6 +182,13 @@
    "instantiated_by": [
     {"caller": "tests/test_avatar.py::TestPunten.test_sessie_en_op_rij", "lines": [115]},
     {"caller": "tests/test_herhaling.py::TestHerhaalbak.setUp", "lines": [22]},
+    {"caller": "tests/test_herstel.py::TestCodes.setUp", "lines": [29]},
+    {"caller": "tests/test_herstel.py::TestCodes.test_valse_codes_kloppen_nooit", "lines": [50]},
+    {"caller": "tests/test_herstel.py::TestCodes.test_vragen_zijn_willekeurig", "lines": [38]},
+    {
+     "caller": "tests/test_herstel.py::TestHetProgrammaVanDeVader.test_ontgrendel_maakt_een_code_die_klopt",
+     "lines": [211]
+    },
     {"caller": "tests/test_licentie.py::TestSchakelaar.setUp", "lines": [107]},
     {"caller": "tests/test_opslag.py::TestAntwoorden.setUp", "lines": [59]},
     {"caller": "tests/test_opslag.py::TestKinderen.setUp", "lines": [34]},
@@ -220,6 +228,13 @@
      "called_by": [
       {"caller": "tests/test_avatar.py::TestPunten.test_sessie_en_op_rij", "lines": [115]},
       {"caller": "tests/test_herhaling.py::TestHerhaalbak.setUp", "lines": [22]},
+      {"caller": "tests/test_herstel.py::TestCodes.setUp", "lines": [29]},
+      {"caller": "tests/test_herstel.py::TestCodes.test_valse_codes_kloppen_nooit", "lines": [50]},
+      {"caller": "tests/test_herstel.py::TestCodes.test_vragen_zijn_willekeurig", "lines": [38]},
+      {
+       "caller": "tests/test_herstel.py::TestHetProgrammaVanDeVader.test_ontgrendel_maakt_een_code_die_klopt",
+       "lines": [211]
+      },
       {"caller": "tests/test_licentie.py::TestSchakelaar.setUp", "lines": [107]},
       {"caller": "tests/test_opslag.py::TestAntwoorden.setUp", "lines": [59]},
       {"caller": "tests/test_opslag.py::TestKinderen.setUp", "lines": [34]},
@@ -284,9 +299,16 @@
      "dynamic": [],
      "called_by": [
       {"caller": "docs/tools/schermafdrukken.py::maak_voorbeeld", "lines": [178]},
-      {"caller": "leeravontuur/__main__.py::licentie_invoeren", "lines": [93]},
-      {"caller": "leeravontuur/__main__.py::main", "lines": [182]},
-      {"caller": "leeravontuur/__main__.py::wachtwoord_vergeten", "lines": [71]},
+      {"caller": "leeravontuur/__main__.py::licentie_invoeren", "lines": [118]},
+      {"caller": "leeravontuur/__main__.py::main", "lines": [207]},
+      {"caller": "leeravontuur/__main__.py::wachtwoord_vergeten", "lines": [74]},
+      {"caller": "tests/test_herstel.py::TestWachtwoordVergeten.setUp", "lines": [108]},
+      {"caller": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [135]},
+      {
+       "caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_zonder_wachtwoord_niets_te_doen",
+       "lines": [189]
+      },
+      {"caller": "tests/test_herstel.py::TestWachtwoordVergeten.vraagcode", "lines": [141]},
       {"caller": "tests/test_menu_architecture.py::TestModiStarten.setUp", "lines": [160]},
       {"caller": "tests/test_opslag.py::TestOpenen.test_onbruikbaar_bestand_gaat_opzij", "lines": [163]},
       {"caller": "tests/test_opslag.py::TestOpenen.test_overzetten_uit_fase_1", "lines": [132, 141]},
@@ -480,24 +502,25 @@
      "external_calls": [".commit", ".execute", ".rollback"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_antwoord", "lines": [443]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_avatar", "lines": [538]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen", "lines": [409, 411]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_outfit", "lines": [576]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.herhaal_weg", "lines": [594]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.herhaal_zet", "lines": [586]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.lever", "lines": [562]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.nieuw_kind", "lines": [383, 385]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.punten_bij", "lines": [521]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.sluit_sessie", "lines": [438]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.start_sessie", "lines": [433]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_kind", "lines": [642, 644]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_outfit", "lines": [580]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_antwoord", "lines": [446]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_avatar", "lines": [541]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen", "lines": [412, 414]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_outfit", "lines": [579]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.herhaal_weg", "lines": [597]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.herhaal_zet", "lines": [589]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.lever", "lines": [565]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.nieuw_kind", "lines": [386, 388]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.punten_bij", "lines": [524]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.sluit_sessie", "lines": [441]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.start_sessie", "lines": [436]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_algemeen", "lines": [370]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_kind", "lines": [645, 647]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_outfit", "lines": [583]},
       {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_algemeen", "lines": [366]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_bezit", "lines": [554]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_ouder_pin", "lines": [629]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord", "lines": [619]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_pincode", "lines": [638]}
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_bezit", "lines": [557]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_ouder_pin", "lines": [632]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord", "lines": [622]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_pincode", "lines": [641]}
      ]
     },
     {
@@ -520,18 +543,18 @@
      "dynamic": [],
      "called_by": [
       {"caller": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [347]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.antwoorden", "lines": [462, 465]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.bezit", "lines": [545]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.gezien_sleutels", "lines": [492]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.herhaalbak", "lines": [600, 603]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.kinderen", "lines": [372]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.laatste_antwoorden", "lines": [471]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.outfits", "lines": [572]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.punten_log", "lines": [529]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.recente_antwoorden", "lines": [498]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.recente_antwoorden_van_sessies", "lines": [504]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.sessie_overzicht", "lines": [483]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.sessies", "lines": [647]}
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.antwoorden", "lines": [465, 468]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.bezit", "lines": [548]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.gezien_sleutels", "lines": [495]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.herhaalbak", "lines": [603, 606]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.kinderen", "lines": [375]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.laatste_antwoorden", "lines": [474]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.outfits", "lines": [575]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.punten_log", "lines": [532]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.recente_antwoorden", "lines": [501]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.recente_antwoorden_van_sessies", "lines": [507]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.sessie_overzicht", "lines": [486]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.sessies", "lines": [650]}
      ]
     },
     {
@@ -556,16 +579,16 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.al_juist", "lines": [511]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.al_juist", "lines": [514]},
       {"caller": "leeravontuur/kern/opslag.py::Opslag.algemeen", "lines": [362]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.antwoord_met_sleutel", "lines": [477]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.avatar", "lines": [534]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.instellingen_van", "lines": [397]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.kind", "lines": [376]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.pincode", "lines": [634]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.punten_saldo", "lines": [526]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.sinds", "lines": [567]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.telling", "lines": [455]}
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.antwoord_met_sleutel", "lines": [480]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.avatar", "lines": [537]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.instellingen_van", "lines": [400]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.kind", "lines": [379]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.pincode", "lines": [637]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.punten_saldo", "lines": [529]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.sinds", "lines": [570]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.telling", "lines": [458]}
      ]
     },
     {
@@ -610,9 +633,9 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.ouder_pin", "lines": [625]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord", "lines": [615]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_kind", "lines": [643]}
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.ouder_pin", "lines": [628]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord", "lines": [618]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_kind", "lines": [646]}
      ]
     },
     {
@@ -636,16 +659,37 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_om_uit_json", "lines": [422]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_ouder_pin", "lines": [631]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord", "lines": [621]}
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_om_uit_json", "lines": [425]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_ouder_pin", "lines": [634]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord", "lines": [624]}
      ]
+    },
+    {
+     "name": "verwijder_algemeen",
+     "qualname": "Opslag.verwijder_algemeen",
+     "kind": "method",
+     "lines": [369, 370],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Deletes one key from the algemeen table (used by kern/herstel.py to drop the used challenge).",
+     "calls": [
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [370]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
     },
     {
      "name": "kinderen",
      "qualname": "Opslag.kinderen",
      "kind": "method",
-     "lines": [371, 373],
+     "lines": [374, 376],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -654,21 +698,21 @@
      "docstring": "",
      "explanation": "All children (id, name, year) sorted by name.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Kind", "lines": [373]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [372]}
+      {"target": "leeravontuur/kern/opslag.py::Kind", "lines": [376]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [375]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_om_uit_json", "lines": [418]}
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_om_uit_json", "lines": [421]}
      ]
     },
     {
      "name": "kind",
      "qualname": "Opslag.kind",
      "kind": "method",
-     "lines": [375, 377],
+     "lines": [378, 380],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -678,21 +722,21 @@
      "docstring": "",
      "explanation": "One child by id, or None.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Kind", "lines": [377]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [376]}
+      {"target": "leeravontuur/kern/opslag.py::Kind", "lines": [380]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [379]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.instellingen_van", "lines": [394]}
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.instellingen_van", "lines": [397]}
      ]
     },
     {
      "name": "nieuw_kind",
      "qualname": "Opslag.nieuw_kind",
      "kind": "method",
-     "lines": [379, 387],
+     "lines": [382, 390],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "naam", "kind": "positional", "default": null, "annotation": null},
@@ -704,17 +748,17 @@
      "docstring": "",
      "explanation": "Creates a child with validated settings (name and year in the children table, the rest as JSON in the settings table) and returns it.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [380]},
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [382]},
-      {"target": "leeravontuur/kern/opslag.py::Kind", "lines": [381]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._data", "lines": [386]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [383, 385]},
-      {"target": "leeravontuur/kern/opslag.py::_nieuw_id", "lines": [381]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [383]},
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [385]},
+      {"target": "leeravontuur/kern/opslag.py::Kind", "lines": [384]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._data", "lines": [389]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [386, 388]},
+      {"target": "leeravontuur/kern/opslag.py::_nieuw_id", "lines": [384]}
      ],
      "unresolved_calls": [
       {
        "expr": "replace(inst or Instellingen(), naam=naam, leerjaar=leerjaa…",
-       "lines": [380],
+       "lines": [383],
        "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
        "candidates_count": 1
       }
@@ -722,14 +766,14 @@
      "external_calls": ["dataclasses.replace"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_om_uit_json", "lines": [421]}
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_om_uit_json", "lines": [424]}
      ]
     },
     {
      "name": "_data",
      "qualname": "Opslag._data",
      "kind": "staticmethod",
-     "lines": [390, 391],
+     "lines": [393, 394],
      "params": [
       {"name": "inst", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -742,15 +786,15 @@
      "external_calls": ["dataclasses.asdict", "json.dumps"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen", "lines": [413]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.nieuw_kind", "lines": [386]}
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen", "lines": [416]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.nieuw_kind", "lines": [389]}
      ]
     },
     {
      "name": "instellingen_van",
      "qualname": "Opslag.instellingen_van",
      "kind": "method",
-     "lines": [393, 404],
+     "lines": [396, 407],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -760,16 +804,16 @@
      "docstring": "",
      "explanation": "A child's settings: JSON data plus name and year from the children table, validated; raises OpslagFout for an unknown child.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [402]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [397]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.kind", "lines": [394]},
-      {"target": "leeravontuur/kern/opslag.py::OpslagFout", "lines": [396]},
-      {"target": "leeravontuur/kern/opslag.py::_json", "lines": [398]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [405]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [400]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.kind", "lines": [397]},
+      {"target": "leeravontuur/kern/opslag.py::OpslagFout", "lines": [399]},
+      {"target": "leeravontuur/kern/opslag.py::_json", "lines": [401]}
      ],
      "unresolved_calls": [
       {
        "expr": "inst.gecontroleerd",
-       "lines": [404],
+       "lines": [407],
        "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
        "candidates_count": 1
       }
@@ -782,7 +826,7 @@
      "name": "bewaar_instellingen",
      "qualname": "Opslag.bewaar_instellingen",
      "kind": "method",
-     "lines": [406, 413],
+     "lines": [409, 416],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -793,14 +837,14 @@
      "docstring": "",
      "explanation": "Stores validated settings (name and year in the children table, the rest as JSON).",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [408]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._data", "lines": [413]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [409, 411]}
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [411]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._data", "lines": [416]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [412, 414]}
      ],
      "unresolved_calls": [
       {
        "expr": "replace(inst).gecontroleerd",
-       "lines": [407],
+       "lines": [410],
        "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
        "candidates_count": 1
       }
@@ -813,7 +857,7 @@
      "name": "zet_om_uit_json",
      "qualname": "Opslag.zet_om_uit_json",
      "kind": "method",
-     "lines": [415, 427],
+     "lines": [418, 430],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "pad", "kind": "positional", "default": null, "annotation": null}
@@ -823,10 +867,10 @@
      "docstring": "Fase 1 bewaarde instellingen in een JSON-bestand: maak daar één kind van (eenmalig).",
      "explanation": "Once: when the legacy instellingen.json exists and there are no children, turns it into the first child, makes it the last chosen child and renames the file to .oud.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::laad_json", "lines": [420]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.kinderen", "lines": [418]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.nieuw_kind", "lines": [421]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.zet_algemeen", "lines": [422]}
+      {"target": "leeravontuur/kern/instellingen.py::laad_json", "lines": [423]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.kinderen", "lines": [421]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.nieuw_kind", "lines": [424]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.zet_algemeen", "lines": [425]}
      ],
      "unresolved_calls": [],
      "external_calls": [".exists", ".with_name", "pathlib.Path"],
@@ -837,7 +881,7 @@
      "name": "start_sessie",
      "qualname": "Opslag.start_sessie",
      "kind": "method",
-     "lines": [431, 435],
+     "lines": [434, 438],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -850,9 +894,9 @@
      "docstring": "",
      "explanation": "Inserts a new session row and returns its id.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [434]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [433]},
-      {"target": "leeravontuur/kern/opslag.py::_nieuw_id", "lines": [432]}
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [437]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [436]},
+      {"target": "leeravontuur/kern/opslag.py::_nieuw_id", "lines": [435]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -863,7 +907,7 @@
      "name": "sluit_sessie",
      "qualname": "Opslag.sluit_sessie",
      "kind": "method",
-     "lines": [437, 438],
+     "lines": [440, 441],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sessie_id", "kind": "positional", "default": null, "annotation": null}
@@ -873,8 +917,8 @@
      "docstring": "",
      "explanation": "Sets the end time of a session that is still open.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [438]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [438]}
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [441]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [441]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -885,7 +929,7 @@
      "name": "bewaar_antwoord",
      "qualname": "Opslag.bewaar_antwoord",
      "kind": "method",
-     "lines": [440, 449],
+     "lines": [443, 452],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sessie_id", "kind": "positional", "default": null, "annotation": null},
@@ -908,11 +952,11 @@
      "docstring": "",
      "explanation": "Inserts one answer (never updates): time, day, skill, year, mode, key, question, given answer, correct, diagnosis, duration, hint use, extra JSON and the expected answer text.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::dag", "lines": [447]},
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [447]},
-      {"target": "leeravontuur/kern/klok.py::nu", "lines": [442]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [443]},
-      {"target": "leeravontuur/kern/opslag.py::_nieuw_id", "lines": [447]}
+      {"target": "leeravontuur/kern/klok.py::dag", "lines": [450]},
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [450]},
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [445]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [446]},
+      {"target": "leeravontuur/kern/opslag.py::_nieuw_id", "lines": [450]}
      ],
      "unresolved_calls": [],
      "external_calls": ["bool", "int", "json.dumps", "max"],
@@ -923,7 +967,7 @@
      "name": "telling",
      "qualname": "Opslag.telling",
      "kind": "method",
-     "lines": [451, 457],
+     "lines": [454, 460],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -935,7 +979,7 @@
      "docstring": "(aantal, juist) voor een kind tussen twee dagen (JJJJ-MM-DD of date, beide inbegrepen).",
      "explanation": "(number of answers, number correct) of a child between two days inclusive.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [455]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [458]}
      ],
      "unresolved_calls": [],
      "external_calls": ["str"],
@@ -946,7 +990,7 @@
      "name": "antwoorden",
      "qualname": "Opslag.antwoorden",
      "kind": "method",
-     "lines": [459, 467],
+     "lines": [462, 470],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -958,7 +1002,7 @@
      "docstring": "Alle antwoorden van een kind, eventueel tussen twee dagen (beide inbegrepen), oudste eerst.",
      "explanation": "All answers of a child, optionally between two days, oldest first, as dicts.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [462, 465]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [465, 468]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict", "str"],
@@ -969,7 +1013,7 @@
      "name": "laatste_antwoorden",
      "qualname": "Opslag.laatste_antwoorden",
      "kind": "method",
-     "lines": [469, 473],
+     "lines": [472, 476],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -980,7 +1024,7 @@
      "docstring": "De laatste antwoorden van een kind, nieuwste eerst (het logboek voor de ouder, #24).",
      "explanation": "The last N answers of a child, newest first (the parent's log).",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [471]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [474]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict"],
@@ -991,7 +1035,7 @@
      "name": "antwoord_met_sleutel",
      "qualname": "Opslag.antwoord_met_sleutel",
      "kind": "method",
-     "lines": [475, 479],
+     "lines": [478, 482],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1003,7 +1047,7 @@
      "docstring": "Het laatste antwoord op deze vraag tot en met dit tijdstip (bv. bij een punt in het logboek), of None.",
      "explanation": "The latest answer to a question key up to a time, or None (links a points entry to its question).",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [477]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [480]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict"],
@@ -1014,7 +1058,7 @@
      "name": "sessie_overzicht",
      "qualname": "Opslag.sessie_overzicht",
      "kind": "method",
-     "lines": [481, 488],
+     "lines": [484, 491],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1026,7 +1070,7 @@
      "docstring": "Afgesloten sessies van één soort: [{start, aantal, juist, tijd_ms}], oudste eerst.",
      "explanation": "Closed sessions of one mode and skill with number of answers, correct and total time, oldest first.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [483]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [486]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict"],
@@ -1037,7 +1081,7 @@
      "name": "gezien_sleutels",
      "qualname": "Opslag.gezien_sleutels",
      "kind": "method",
-     "lines": [490, 494],
+     "lines": [493, 497],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1049,7 +1093,7 @@
      "docstring": "Vraagsleutels die dit kind sinds die dag al kreeg (om herhaling te vermijden).",
      "explanation": "The set of question keys a child answered for a skill since a day (used to avoid repeats).",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [492]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [495]}
      ],
      "unresolved_calls": [],
      "external_calls": ["str"],
@@ -1060,7 +1104,7 @@
      "name": "recente_antwoorden",
      "qualname": "Opslag.recente_antwoorden",
      "kind": "method",
-     "lines": [496, 500],
+     "lines": [499, 503],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1073,7 +1117,7 @@
      "docstring": "",
      "explanation": "The newest answers for a skill (newest first), optionally excluding some modes.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [498]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [501]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict", "len"],
@@ -1084,7 +1128,7 @@
      "name": "recente_antwoorden_van_sessies",
      "qualname": "Opslag.recente_antwoorden_van_sessies",
      "kind": "method",
-     "lines": [502, 507],
+     "lines": [505, 510],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1096,7 +1140,7 @@
      "docstring": "De nieuwste antwoorden uit sessies met deze vaardigheid (bv. snelrekenen.tafels), wat de vragen ook waren.",
      "explanation": "The newest answers from sessions of a given session-skill (for example speed practice), whatever skill each question had.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [504]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [507]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict"],
@@ -1107,7 +1151,7 @@
      "name": "al_juist",
      "qualname": "Opslag.al_juist",
      "kind": "method",
-     "lines": [509, 513],
+     "lines": [512, 516],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1118,7 +1162,7 @@
      "docstring": "Had dit kind deze exacte vraag ooit al juist? (dan levert ze geen punten meer op)",
      "explanation": "True when the child ever answered this exact question key correctly (then it earns no points).",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [511]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [514]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1129,7 +1173,7 @@
      "name": "punten_bij",
      "qualname": "Opslag.punten_bij",
      "kind": "method",
-     "lines": [517, 523],
+     "lines": [520, 526],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1142,11 +1186,11 @@
      "docstring": "",
      "explanation": "Adds an entry to the points log (positive or negative) with a reason and optional question key; ignores zero.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::dag", "lines": [523]},
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [523]},
-      {"target": "leeravontuur/kern/klok.py::nu", "lines": [520]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [521]},
-      {"target": "leeravontuur/kern/opslag.py::_nieuw_id", "lines": [523]}
+      {"target": "leeravontuur/kern/klok.py::dag", "lines": [526]},
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [526]},
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [523]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [524]},
+      {"target": "leeravontuur/kern/opslag.py::_nieuw_id", "lines": [526]}
      ],
      "unresolved_calls": [],
      "external_calls": ["int"],
@@ -1157,7 +1201,7 @@
      "name": "punten_saldo",
      "qualname": "Opslag.punten_saldo",
      "kind": "method",
-     "lines": [525, 526],
+     "lines": [528, 529],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -1167,7 +1211,7 @@
      "docstring": "",
      "explanation": "The child's points balance (sum of the log).",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [526]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [529]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1178,7 +1222,7 @@
      "name": "punten_log",
      "qualname": "Opslag.punten_log",
      "kind": "method",
-     "lines": [528, 531],
+     "lines": [531, 534],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1189,7 +1233,7 @@
      "docstring": "",
      "explanation": "The last N points entries, newest first.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [529]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [532]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict"],
@@ -1200,7 +1244,7 @@
      "name": "avatar",
      "qualname": "Opslag.avatar",
      "kind": "method",
-     "lines": [533, 535],
+     "lines": [536, 538],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -1210,8 +1254,8 @@
      "docstring": "",
      "explanation": "The child's stored avatar config, or None.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [534]},
-      {"target": "leeravontuur/kern/opslag.py::_json", "lines": [535]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [537]},
+      {"target": "leeravontuur/kern/opslag.py::_json", "lines": [538]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1222,7 +1266,7 @@
      "name": "bewaar_avatar",
      "qualname": "Opslag.bewaar_avatar",
      "kind": "method",
-     "lines": [537, 540],
+     "lines": [540, 543],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1233,8 +1277,8 @@
      "docstring": "",
      "explanation": "Stores or updates the child's avatar config.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [540]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [538]}
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [543]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [541]}
      ],
      "unresolved_calls": [],
      "external_calls": ["json.dumps"],
@@ -1245,7 +1289,7 @@
      "name": "bezit",
      "qualname": "Opslag.bezit",
      "kind": "method",
-     "lines": [544, 551],
+     "lines": [547, 554],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -1255,8 +1299,8 @@
      "docstring": "",
      "explanation": "Everything the child bought (layer, key, price, delivered, delivery condition) in purchase order.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [545]},
-      {"target": "leeravontuur/kern/opslag.py::_json", "lines": [549]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [548]},
+      {"target": "leeravontuur/kern/opslag.py::_json", "lines": [552]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict"],
@@ -1267,7 +1311,7 @@
      "name": "zet_bezit",
      "qualname": "Opslag.zet_bezit",
      "kind": "method",
-     "lines": [553, 559],
+     "lines": [556, 562],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1283,8 +1327,8 @@
      "docstring": "",
      "explanation": "Records a purchase (or updates the delivered flag of an existing one).",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [557]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [554]}
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [560]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [557]}
      ],
      "unresolved_calls": [],
      "external_calls": ["bool", "int", "json.dumps"],
@@ -1295,7 +1339,7 @@
      "name": "lever",
      "qualname": "Opslag.lever",
      "kind": "method",
-     "lines": [561, 563],
+     "lines": [564, 566],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1307,7 +1351,7 @@
      "docstring": "",
      "explanation": "Marks a purchased item as delivered.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [562]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [565]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1318,7 +1362,7 @@
      "name": "sinds",
      "qualname": "Opslag.sinds",
      "kind": "method",
-     "lines": [565, 569],
+     "lines": [568, 572],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1329,7 +1373,7 @@
      "docstring": "(juiste antwoorden, totale antwoordtijd in ms) sinds een tijdstip.",
      "explanation": "(correct answers, total answer time in ms) since a timestamp, used for package progress.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [567]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [570]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1340,7 +1384,7 @@
      "name": "outfits",
      "qualname": "Opslag.outfits",
      "kind": "method",
-     "lines": [571, 573],
+     "lines": [574, 576],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -1350,8 +1394,8 @@
      "docstring": "",
      "explanation": "The child's saved avatar combinations.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [572]},
-      {"target": "leeravontuur/kern/opslag.py::_json", "lines": [573]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [575]},
+      {"target": "leeravontuur/kern/opslag.py::_json", "lines": [576]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict"],
@@ -1362,7 +1406,7 @@
      "name": "bewaar_outfit",
      "qualname": "Opslag.bewaar_outfit",
      "kind": "method",
-     "lines": [575, 577],
+     "lines": [578, 580],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1374,9 +1418,9 @@
      "docstring": "",
      "explanation": "Saves an avatar combination under a name.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [577]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [576]},
-      {"target": "leeravontuur/kern/opslag.py::_nieuw_id", "lines": [577]}
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [580]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [579]},
+      {"target": "leeravontuur/kern/opslag.py::_nieuw_id", "lines": [580]}
      ],
      "unresolved_calls": [],
      "external_calls": ["json.dumps"],
@@ -1387,7 +1431,7 @@
      "name": "verwijder_outfit",
      "qualname": "Opslag.verwijder_outfit",
      "kind": "method",
-     "lines": [579, 580],
+     "lines": [582, 583],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "outfit_id", "kind": "positional", "default": null, "annotation": null}
@@ -1397,7 +1441,7 @@
      "docstring": "",
      "explanation": "Deletes a saved combination.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [580]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [583]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1408,7 +1452,7 @@
      "name": "herhaal_zet",
      "qualname": "Opslag.herhaal_zet",
      "kind": "method",
-     "lines": [584, 591],
+     "lines": [587, 594],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1423,9 +1467,9 @@
      "docstring": "",
      "explanation": "Inserts or updates a repeat-bin item (one per child, skill and topic) with its data, bin and due day.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [585]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [586]},
-      {"target": "leeravontuur/kern/opslag.py::_nieuw_id", "lines": [590]}
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [588]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [589]},
+      {"target": "leeravontuur/kern/opslag.py::_nieuw_id", "lines": [593]}
      ],
      "unresolved_calls": [],
      "external_calls": ["json.dumps", "str"],
@@ -1436,7 +1480,7 @@
      "name": "herhaal_weg",
      "qualname": "Opslag.herhaal_weg",
      "kind": "method",
-     "lines": [593, 595],
+     "lines": [596, 598],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1448,7 +1492,7 @@
      "docstring": "",
      "explanation": "Removes a repeat-bin item.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [594]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [597]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1459,7 +1503,7 @@
      "name": "herhaalbak",
      "qualname": "Opslag.herhaalbak",
      "kind": "method",
-     "lines": [597, 610],
+     "lines": [600, 613],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1470,8 +1514,8 @@
      "docstring": "Items in de herhaalbak (alleen die tot en met tot_dag aan de beurt zijn, als die gegeven is).",
      "explanation": "The repeat-bin items of a child, optionally only those due up to a day, with their data decoded.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [600, 603]},
-      {"target": "leeravontuur/kern/opslag.py::_json", "lines": [608]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [603, 606]},
+      {"target": "leeravontuur/kern/opslag.py::_json", "lines": [611]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict", "str"],
@@ -1482,7 +1526,7 @@
      "name": "ouder_wachtwoord",
      "qualname": "Opslag.ouder_wachtwoord",
      "kind": "method",
-     "lines": [614, 615],
+     "lines": [617, 618],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1491,7 +1535,7 @@
      "docstring": "",
      "explanation": "The parent password hash, or None.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.algemeen", "lines": [615]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.algemeen", "lines": [618]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1502,7 +1546,7 @@
      "name": "zet_ouder_wachtwoord",
      "qualname": "Opslag.zet_ouder_wachtwoord",
      "kind": "method",
-     "lines": [617, 621],
+     "lines": [620, 624],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "opgeslagen", "kind": "positional", "default": null, "annotation": null}
@@ -1512,8 +1556,8 @@
      "docstring": "",
      "explanation": "Stores or (with None) deletes the parent password hash.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [619]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.zet_algemeen", "lines": [621]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [622]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.zet_algemeen", "lines": [624]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1524,7 +1568,7 @@
      "name": "ouder_pin",
      "qualname": "Opslag.ouder_pin",
      "kind": "method",
-     "lines": [623, 625],
+     "lines": [626, 628],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1533,7 +1577,7 @@
      "docstring": "De ouderpin (4 cijfers, gehasht): opent het slot op Stoppen (kern/stopslot.py).",
      "explanation": "The parent PIN hash that opens the lock on quitting, or None.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.algemeen", "lines": [625]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.algemeen", "lines": [628]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1544,7 +1588,7 @@
      "name": "zet_ouder_pin",
      "qualname": "Opslag.zet_ouder_pin",
      "kind": "method",
-     "lines": [627, 631],
+     "lines": [630, 634],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "opgeslagen", "kind": "positional", "default": null, "annotation": null}
@@ -1554,8 +1598,8 @@
      "docstring": "",
      "explanation": "Stores or (with None) deletes the parent PIN hash.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [629]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.zet_algemeen", "lines": [631]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [632]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.zet_algemeen", "lines": [634]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1566,7 +1610,7 @@
      "name": "pincode",
      "qualname": "Opslag.pincode",
      "kind": "method",
-     "lines": [633, 635],
+     "lines": [636, 638],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -1576,7 +1620,7 @@
      "docstring": "",
      "explanation": "A child's PIN hash, or None.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [634]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._een", "lines": [637]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1587,7 +1631,7 @@
      "name": "zet_pincode",
      "qualname": "Opslag.zet_pincode",
      "kind": "method",
-     "lines": [637, 638],
+     "lines": [640, 641],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1598,8 +1642,8 @@
      "docstring": "",
      "explanation": "Stores a child's PIN hash.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::iso", "lines": [638]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [638]}
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [641]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [641]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1610,7 +1654,7 @@
      "name": "verwijder_kind",
      "qualname": "Opslag.verwijder_kind",
      "kind": "method",
-     "lines": [640, 644],
+     "lines": [643, 647],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -1620,8 +1664,8 @@
      "docstring": "Wist een kind met al zijn gegevens (instellingen, sessies, antwoorden).",
      "explanation": "Deletes a child with all their data (cascade) and clears the 'last child' pointer if it was this child.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [642, 644]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.algemeen", "lines": [643]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [645, 647]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.algemeen", "lines": [646]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1632,7 +1676,7 @@
      "name": "sessies",
      "qualname": "Opslag.sessies",
      "kind": "method",
-     "lines": [646, 648],
+     "lines": [649, 651],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -1642,7 +1686,7 @@
      "docstring": "",
      "explanation": "All sessions of a child, oldest first.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [647]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [650]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict"],
@@ -1734,11 +1778,11 @@
    "external_calls": ["json.loads"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.avatar", "lines": [535]},
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.bezit", "lines": [549]},
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.herhaalbak", "lines": [608]},
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.instellingen_van", "lines": [398]},
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.outfits", "lines": [573]}
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.avatar", "lines": [538]},
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.bezit", "lines": [552]},
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.herhaalbak", "lines": [611]},
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.instellingen_van", "lines": [401]},
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.outfits", "lines": [576]}
    ]
   },
   {
@@ -1756,12 +1800,12 @@
    "external_calls": ["str", "uuid.uuid4"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_antwoord", "lines": [447]},
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_outfit", "lines": [577]},
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.herhaal_zet", "lines": [590]},
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.nieuw_kind", "lines": [381]},
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.punten_bij", "lines": [523]},
-    {"caller": "leeravontuur/kern/opslag.py::Opslag.start_sessie", "lines": [432]}
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_antwoord", "lines": [450]},
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_outfit", "lines": [580]},
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.herhaal_zet", "lines": [593]},
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.nieuw_kind", "lines": [384]},
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.punten_bij", "lines": [526]},
+    {"caller": "leeravontuur/kern/opslag.py::Opslag.start_sessie", "lines": [435]}
    ]
   }
  ]

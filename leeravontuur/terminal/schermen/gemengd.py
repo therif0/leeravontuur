@@ -2,7 +2,7 @@
 
 De keuze en de vragen komen uit de kern (kern/reeks.py); de thema's zijn de domeinen van het leerplan
 (curriculum.gemengd_themas), dus Taal komt er later vanzelf bij. Het kind kiest de thema's, of de ouder legde ze vast
-(Ouders › Kinderen › kind › Gemengd oefenen: vast, of één keer).
+(Ouder/leraar › Kinderen › kind › Gemengd oefenen: vast, of één keer).
 
 Gemengd in het menu van een domein (T3, 0.57.0: Taal › Spelling › Gemengd): dezelfde reeks, met dat ene domein als
 thema (Gemengd.domein)."""
@@ -66,7 +66,7 @@ class Gemengd:
     def ouder_koos(self, namen, gekozen):
         """De ouder legde de thema's vast: tonen, Enter = starten. False bij Esc."""
         regels = [(f"Vandaag oefen je: {namen_tekst(namen, gekozen)}.", "bold"), ("", ""),
-                  ("Je ouder koos deze thema's.", "info"),
+                  ("Je ouder of leraar koos deze thema's.", "info"),
                   (f"Je krijgt {reeks.GEMENGD_AANTAL} vragen door elkaar.", "dim")]
         toetsen = {**{k: True for k in ENTER}, ("ok",): True, ESC: False, ("terug",): False}
         return self.s.lezer(self.kruimel, regels, [("Enter", "starten", ("ok",)), ("Esc", "terug", ("terug",))],

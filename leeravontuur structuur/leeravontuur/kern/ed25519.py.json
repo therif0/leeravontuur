@@ -12,7 +12,9 @@
   {"module": "hashlib", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false}
  ],
  "imported_by": [
+  "leeravontuur/kern/herstel.py",
   "leeravontuur/kern/licentie.py",
+  "tests/test_herstel.py",
   "tests/test_licentie.py",
   "tests/test_licentie_demo.py",
   "tools/licentie_maken.py"
@@ -265,7 +267,11 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/ed25519.py::controleer", "lines": [127, 128]}
+    {"caller": "leeravontuur/kern/ed25519.py::controleer", "lines": [127, 128]},
+    {
+     "caller": "tests/test_herstel.py::TestCodes.test_de_publieke_sleutel_van_solve_it_now_staat_erin",
+     "lines": [76]
+    }
    ]
   },
   {
@@ -312,11 +318,12 @@
    "external_calls": ["ValueError", "len"],
    "dynamic": [],
    "called_by": [
+    {"caller": "tests/test_herstel.py::<module>", "lines": [23]},
     {"caller": "tests/test_licentie.py::<module>", "lines": [18, 19]},
     {"caller": "tests/test_licentie.py::TestEd25519.test_rfc8032", "lines": [43]},
     {"caller": "tests/test_licentie_demo.py::<module>", "lines": [29]},
-    {"caller": "tools/licentie_maken.py::main", "lines": [84]},
-    {"caller": "tools/licentie_maken.py::nieuw", "lines": [64]}
+    {"caller": "tools/licentie_maken.py::main", "lines": [90]},
+    {"caller": "tools/licentie_maken.py::nieuw", "lines": [69]}
    ]
   },
   {
@@ -342,7 +349,12 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
+    {"caller": "leeravontuur/kern/herstel.py::maak_code", "lines": [71]},
     {"caller": "leeravontuur/kern/licentie.py::maak_sleutel", "lines": [84]},
+    {
+     "caller": "tests/test_herstel.py::TestCodes.test_licentiehandtekening_is_geen_ontgrendelcode",
+     "lines": [60]
+    },
     {"caller": "tests/test_licentie.py::TestEd25519.test_rfc8032", "lines": [44]}
    ]
   },
@@ -371,6 +383,7 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
+    {"caller": "leeravontuur/kern/herstel.py::klopt", "lines": [86]},
     {"caller": "leeravontuur/kern/licentie.py::controleer", "lines": [98]},
     {"caller": "tests/test_licentie.py::TestEd25519.test_rfc8032", "lines": [45, 46, 47]},
     {"caller": "tests/test_licentie.py::TestEd25519.test_rommel_geeft_false", "lines": [52]}

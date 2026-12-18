@@ -27,7 +27,7 @@ def _kies_kind(app):
         start = next((i for i, k in enumerate(kinderen) if k.id == laatste), 0)
         opties = [(k.naam, leerjaren.NAMEN[k.leerjaar]) for k in kinderen]
         opties.append(("+ Nieuw kind", "een eigen account maken"))
-        opties.append(("Ouders", "rapporten en instellingen (met wachtwoord)"))
+        opties.append(("Ouder/leraar", "rapporten en instellingen (met wachtwoord)"))
         info = [opslag.probleem] if opslag.probleem else []
         grijs = grijs_kinderen(app, kinderen, start)
         k = s.menu(KRUIMEL, "Wie ben jij?", opties, start=start, info=info, grijs=grijs)
@@ -70,7 +70,7 @@ def pincode_ok(app, kind):
     for poging in range(3):
         vraag = f"Hallo {kind.naam}! Typ je pincode:" if poging == 0 else "Niet juist. Probeer nog eens:"
         pin = app.s.invoer(KRUIMEL + [kind.naam], vraag, verborgen=True, max_lengte=4, cijfers=True,
-                           uitleg=["Pincode vergeten? Vraag het aan je ouders."])
+                           uitleg=["Pincode vergeten? Vraag het aan je ouder of leraar."])
         if pin is None:
             return False
         if wachtwoord.controleer(pin, opgeslagen):

@@ -38,7 +38,7 @@ het gat dat aan de beurt is: zo is er geen vast patroon om te onthouden. Hoe moe
 
 ## Mijn eigen tekst
 
-De ouder zet een eigen tekst klaar in het [ouderdeel](../ouderdeel.md): **Eigen inhoud**, kies het kind en typ de tekst
+De ouder zet een eigen tekst klaar in het [ouder/leraar](../ouderdeel.md): **Eigen inhoud**, kies het kind en typ de tekst
 (hoogstens 7 regels van 40 tekens). Het kind vindt hem in Frans › Van buiten leren › **Mijn eigen tekst**. Alles
 leegmaken en bewaren haalt de tekst weer weg. Staat er geen tekst klaar, dan zegt het programma dat.
 

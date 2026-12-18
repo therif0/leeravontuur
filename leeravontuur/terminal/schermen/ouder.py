@@ -14,10 +14,10 @@ from .datumkeuze import kies_datum
 from .gemengd import namen_tekst
 
 HOOFD = "Leeravontuur"
-KR = [HOOFD, "Ouders"]
+KR = [HOOFD, "Ouder/leraar"]
 SLOT_SECONDEN = 600
 PIN_ITERATIES = 100_000  # een pincode van 4 cijfers is toch snel te raden; snel controleren is hier belangrijker
-VERGETEN = "Vergeten? Start dan met:  python3 leeravontuur.py --wachtwoord-vergeten"
+VERGETEN = "Vergeten? Vraag hulp aan Solve It Now (zie de handleiding)."
 
 
 
@@ -50,8 +50,8 @@ class Ouderdeel:
                 self.menu()
             except Vergrendeld:
                 self.s.slot = None
-                self.melding("Het ouderdeel is vergrendeld",
-                             ["Er werd 10 minuten niets gedaan, dus het ouderdeel is gesloten."])
+                self.melding("Ouder/leraar is vergrendeld",
+                             ["Er werd 10 minuten niets gedaan, dus het deel ouder/leraar is gesloten."])
         except TerugNaar:
             pass
         finally:
@@ -62,7 +62,7 @@ class Ouderdeel:
         if not opgeslagen:
             return self.nieuw_wachtwoord(eerste=True)
         for poging in range(3):
-            vraag = "Ouderwachtwoord:" if poging == 0 else "Niet juist. Probeer nog eens:"
+            vraag = "Wachtwoord ouder/leraar:" if poging == 0 else "Niet juist. Probeer nog eens:"
             ww = self.s.invoer(KR, vraag, verborgen=True, max_lengte=40, uitleg=["", VERGETEN])
             if ww is None:
                 return False
@@ -74,10 +74,10 @@ class Ouderdeel:
         return False
 
     def nieuw_wachtwoord(self, eerste=False):
-        uitleg = (["Met dit wachtwoord kom je in het ouderdeel: rapporten, leerjaar, timer, pincodes …",
+        uitleg = (["Met dit wachtwoord kom je in het deel ouder/leraar: rapporten, leerjaar, timer, pincodes …",
                    "Kies iets dat je kind niet kan raden."] if eerste else [])
         while True:
-            ww = self.s.invoer(KR + ["Wachtwoord"], "Kies een ouderwachtwoord (minstens 4 tekens):",
+            ww = self.s.invoer(KR + ["Wachtwoord"], "Kies een wachtwoord voor ouder/leraar (minstens 4 tekens):",
                                verborgen=True, max_lengte=40, uitleg=uitleg)
             if ww is None:
                 return False
@@ -105,15 +105,15 @@ class Ouderdeel:
             self.melding("Wachtwoord", ["✔ Het nieuwe wachtwoord is bewaard."])
 
     def wachtwoord_en_pin(self):
-        kr = KR + ["Wachtwoord en ouderpin"]
+        kr = KR + ["Wachtwoord en pin"]
         while True:
             pin = bool(self.o.ouder_pin())
-            keuzes = [("Wachtwoord wijzigen", "voor het ouderdeel"),
-                      ("Ouderpin wijzigen" if pin else "Ouderpin kiezen", "4 cijfers: opent het slot op Stoppen")]
+            keuzes = [("Wachtwoord wijzigen", "voor het deel ouder/leraar"),
+                      ("Pin wijzigen" if pin else "Pin kiezen", "4 cijfers: opent het slot op Stoppen")]
             if pin:
-                keuzes.append(("Ouderpin weghalen", "zet ook elk slot op Stoppen af"))
-            k = self.s.menu(kr, "Wachtwoord en ouderpin", keuzes,
-                            info=["Met de ouderpin kan een kind stoppen als Stoppen op slot staat",
+                keuzes.append(("Pin weghalen", "zet ook elk slot op Stoppen af"))
+            k = self.s.menu(kr, "Wachtwoord en pin", keuzes,
+                            info=["Met de pin van ouder/leraar kan een kind stoppen als Stoppen op slot staat",
                                   "(Kinderen › een kind › Stoppen op slot)."])
             if k is None:
                 return
@@ -121,30 +121,30 @@ class Ouderdeel:
                 self.wachtwoord_wijzigen()
             elif k == 1:
                 if self.nieuwe_ouderpin(kr):
-                    self.melding("Ouderpin", ["✔ De nieuwe ouderpin is bewaard."])
+                    self.melding("Pin ouder/leraar", ["✔ De nieuwe pin is bewaard."])
             else:
                 stopslot.zet_alle_sloten_af(self.o)
                 self.o.zet_ouder_pin(None)
                 self.app.herlaad_kind()
-                self.melding("Ouderpin", ["✔ De ouderpin is weggehaald. Geen enkel kind staat nog op slot."])
+                self.melding("Pin ouder/leraar", ["✔ De pin is weggehaald. Geen enkel kind staat nog op slot."])
 
     def nieuwe_ouderpin(self, kr):
         """De ouderpin kiezen (twee keer typen). True als ze bewaard is."""
         uitleg = ["Kies 4 cijfers die je kind niet kent."]
         while True:
-            pin = self.s.invoer(kr + ["Ouderpin"], "Kies een ouderpin (4 cijfers):", verborgen=True, max_lengte=4,
+            pin = self.s.invoer(kr + ["Pin ouder/leraar"], "Kies een pin voor ouder/leraar (4 cijfers):", verborgen=True, max_lengte=4,
                                 cijfers=True, uitleg=uitleg)
             if pin is None:
                 return False
             if len(pin) != 4:
-                uitleg = ["Een ouderpin heeft precies 4 cijfers."]
+                uitleg = ["De pin heeft precies 4 cijfers."]
                 continue
-            nog = self.s.invoer(kr + ["Ouderpin"], "Typ de ouderpin nog eens:", verborgen=True, max_lengte=4,
+            nog = self.s.invoer(kr + ["Pin ouder/leraar"], "Typ de pin nog eens:", verborgen=True, max_lengte=4,
                                 cijfers=True)
             if nog is None:
                 return False
             if nog != pin:
-                uitleg = ["De twee ouderpinnen waren niet gelijk. Probeer opnieuw."]
+                uitleg = ["De twee pinnen waren niet gelijk. Probeer opnieuw."]
                 continue
             stopslot.zet_pin(self.o, pin)
             return True
@@ -217,7 +217,7 @@ class Ouderdeel:
                 ("Antwoorden", "elke vraag en wat je kind antwoordde", self.antwoorden),
                 ("Kinderen", "naam, leerjaar, timer, pincode, slot, wissen", self.kinderen),
                 ("Punten", "logboek bekijken, bonuspunten geven", self.punten),
-                ("Wachtwoord en ouderpin", "ouderpin = Stoppen op slot openen", self.wachtwoord_en_pin),
+                ("Wachtwoord en pin", "de pin opent Stoppen op slot", self.wachtwoord_en_pin),
                 (f"Opmerkingen ({len(feedback.lees())})", "wat er via 'Zeg het ons' geschreven werd",
                  self.opmerkingen),
                 # achteraan (F8): de vertrouwde nummers 1–6 blijven dezelfde
@@ -226,12 +226,12 @@ class Ouderdeel:
                 keuzes.append(("Licentie", "Demo: een licentiesleutel invoeren" if self.app.demo else
                                f"tot {licentie._datum(lic.tot)}", self.licentie))
             keuzes.append(("Sluiten", "", None))
-            info = ["Het ouderdeel sluit vanzelf na 10 minuten zonder toets."] + self.fouten_info()
+            info = ["Het deel ouder/leraar sluit vanzelf na 10 minuten zonder toets."] + self.fouten_info()
             if self.app.demo:
-                info = ["Dit is de demo. Met een licentie gaat het hele ouderdeel open."]
+                info = ["Dit is de demo. Met een licentie gaat het hele deel ouder/leraar open."]
             elif lic.bijna_op:
                 info.append(f"! De licentie loopt af op {licentie._datum(lic.tot)} (nog {lic.dagen_over} dagen).")
-            k = self.s.menu(KR, "Ouderdeel", [(label, uitleg) for label, uitleg, _ in keuzes], info=info)
+            k = self.s.menu(KR, "Ouder/leraar", [(label, uitleg) for label, uitleg, _ in keuzes], info=info)
             if k is None or keuzes[k][2] is None:
                 return
             keuzes[k][2]()
@@ -485,7 +485,7 @@ class Ouderdeel:
                 reden = self.s.invoer(kr + [kind.naam], "Waarom? (bv. goed rapport)", max_lengte=40)
                 if reden is None:
                     continue
-                self.o.punten_bij(kind.id, int(aantal), "bonus van de ouders" + (f": {reden}" if reden else ""))
+                self.o.punten_bij(kind.id, int(aantal), "bonus van ouder/leraar" + (f": {reden}" if reden else ""))
 
     # ---- kinderen --------------------------------------------------------------------
 
@@ -682,12 +682,12 @@ class Ouderdeel:
             stopslot.zet_slot(self.o, kind.id, False)
             return f"Stoppen staat niet meer op slot. {kind.naam} kan weer gewoon stoppen."
         if not self.o.ouder_pin():
-            self.melding("Ouderpin", ["Om Stoppen op slot te zetten, kies je eerst een ouderpin (4 cijfers).",
+            self.melding("Pin ouder/leraar", ["Om Stoppen op slot te zetten, kies je eerst een pin voor ouder/leraar (4 cijfers).",
                                       "Daarmee kan je kind later stoppen."])
             if not self.nieuwe_ouderpin(kr):
-                return "Er is niets veranderd: er is geen ouderpin."
+                return "Er is niets veranderd: er is geen pin voor ouder/leraar."
         stopslot.zet_slot(self.o, kind.id, True)
-        return f"Bij de volgende start opent Leeravontuur meteen bij {kind.naam}. Stoppen kan alleen met de ouderpin."
+        return f"Bij de volgende start opent Leeravontuur meteen bij {kind.naam}. Stoppen kan alleen met de pin van ouder/leraar."
 
     def exporteer_alles(self, kind):
         try:

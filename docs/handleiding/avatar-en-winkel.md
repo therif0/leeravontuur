@@ -45,7 +45,7 @@ je over?" Vanaf het 5de leerjaar is er soms **korting** (10 %, 20 %, 25 %, 50 %;
 - **Juist**: het item zit meteen in je kast, en je mag het aantrekken.
 - **Fout**: "Ben je zeker?" en nog één kans.
 - **Nog eens fout**: een **mini-lesje** met de uitleg, en dan een ludieke straf die de ouder kiest
-  ([ouderdeel](ouderdeel.md) → Kinderen → "Winkel: 2x een foute som"):
+  ([ouder/leraar](ouderdeel.md) → Kinderen → "Winkel: 2x een foute som"):
 
   | Straf | Wat er gebeurt |
   |---|---|
@@ -76,7 +76,7 @@ geel), hoog contrast of geen kleur. Een keuze geldt meteen; onderaan staat een v
 regel). Juist en fout hebben altijd ook een teken (✔ ✘ !), in elk thema. Zie
 [Weergave](opties.md#de-themas-naast-elkaar) voor de thema's naast elkaar.
 
-Geen avatar of geen bewegende avatar (springen bij een juist antwoord)? Dat zet de ouder uit in het ouderdeel:
+Geen avatar of geen bewegende avatar (springen bij een juist antwoord)? Dat zet de ouder uit in het deel ouder/leraar:
 Kinderen → een kind → [Weergave](opties.md).
 
 > **Voor het kind:** Spaar voor iets moois! Je verdient punten met juiste antwoorden, met 5 juist op rij en met

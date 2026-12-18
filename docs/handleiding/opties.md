@@ -1,6 +1,6 @@
 # Weergave (vroeger Opties)
 
-**Waar:** [ouderdeel](ouderdeel.md) → **Kinderen** → een kind → **Weergave**; de schermkleuren kiest het kind zelf bij
+**Waar:** [ouder/leraar](ouderdeel.md) → **Kinderen** → een kind → **Weergave**; de schermkleuren kiest het kind zelf bij
 [Mijn avatar](avatar-en-winkel.md#schermkleuren) (`L`) · [← terug naar de inhoud](README.md)
 
 Hoe het programma eruitziet voor één kind. Elk kind heeft zijn eigen weergave; een keuze wordt meteen bewaard en geldt

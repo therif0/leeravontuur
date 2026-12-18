@@ -74,7 +74,7 @@ Meetkunde, Data, kans en logica, Vraagstukken)
 - [Spiekbrieven](spiekbrieven.md): de Leerstof
 - [Weergave](opties.md): hoe het programma eruitziet per kind (vroeger Opties)
 - [Zeg het ons](zeg-het-ons.md)
-- [Het ouderdeel](ouderdeel.md): rapporten, kinderen, punten, wachtwoord, opmerkingen
+- [Het deel ouder/leraar](ouderdeel.md): rapporten, kinderen, punten, wachtwoord, opmerkingen
 - [Startargumenten](startargumenten.md): alle opties om het programma te starten
 - [Problemen oplossen](problemen-oplossen.md): gegevens, reservekopieën, foutenlogboek
 
@@ -98,7 +98,7 @@ Druk op een toets (of `Enter`). Daarna kies je wie er oefent:
 - Kies je eigen naam. Heeft de ouder een **pincode** ingesteld voor dat kind, dan vraagt het programma die eerst.
 - **+ Nieuw kind**: een eigen account maken met een naam en een leerjaar. Elk kind heeft zijn eigen punten,
   avatar, instellingen en vooruitgang.
-- **Ouders**: het [ouderdeel](ouderdeel.md), met een wachtwoord.
+- **Ouder/leraar**: het [ouder/leraar](ouderdeel.md), met een wachtwoord.
 
 ## Het hoofdmenu
 
@@ -113,11 +113,11 @@ Druk op een toets (of `Enter`). Daarna kies je wie er oefent:
 | **7. Mijn avatar** | Je avatar, je kast en de schermkleuren. Zie [Mijn avatar en de winkel](avatar-en-winkel.md). |
 | **8. Winkel** | Iets kopen met je punten. |
 | **9. Zeg het ons** | Schrijf wat je leuk, moeilijk of kapot vindt. Zie [Zeg het ons](zeg-het-ons.md). |
-| **0. Stoppen** | Terug naar het beginscherm (een ander kind kan dan kiezen). Alles is al bewaard. Heeft de ouder Stoppen op slot gezet, dan vraagt het programma eerst de ouderpin. |
+| **0. Stoppen** | Terug naar het beginscherm (een ander kind kan dan kiezen). Alles is al bewaard. Heeft de ouder Stoppen op slot gezet, dan vraagt het programma eerst de pin van ouder/leraar. |
 
 Rechts staat je **avatar** met je **punten**. Bovenaan rechts staat **Vandaag: x/y juist** zodra je vandaag
 geoefend hebt. Wat vroeger bij Opties stond (kleuren, muis, typrichting …), zet de ouder nu per kind in het
-ouderdeel (Kinderen › Weergave, zie [Weergave](opties.md)); de schermkleuren kiest het kind zelf bij Mijn avatar.
+ouder/leraar (Kinderen › Weergave, zie [Weergave](opties.md)); de schermkleuren kiest het kind zelf bij Mijn avatar.
 
 ## Bedienen: toetsen en muis
 
@@ -141,7 +141,7 @@ toetsen die nu werken. Elke knop kun je ook **aanklikken**.
 Kommagetallen typ je met een **komma**: `0,25` (een punt mag ook). Een negatief getal met een min: `-5`.
 Een eenheid achter je antwoord mag (`3,5 km`), het programma kijkt alleen naar het getal.
 
-> Werkt de muis niet goed, of wil je tekst selecteren om te kopiëren? Zet de muis uit in het ouderdeel (Kinderen ›
+> Werkt de muis niet goed, of wil je tekst selecteren om te kopiëren? Zet de muis uit in het deel ouder/leraar (Kinderen ›
 > Weergave) of start met `--geen-muis` (zie [Startargumenten](startargumenten.md)).
 
 ## Een onderwerp kiezen
@@ -178,7 +178,7 @@ De niveaus zijn **relatief tegenover het leerjaar van het kind**:
 | Moeilijk | een leerjaar hoger | 15 |
 | Heel moeilijk | twee leerjaren hoger | 20 |
 
-Het leerjaar van het kind stelt de ouder in (ouderdeel › Kinderen). Bestaat een onderwerp nog niet in een
+Het leerjaar van het kind stelt de ouder in (ouder/leraar › Kinderen). Bestaat een onderwerp nog niet in een
 leerjaar, dan staat er "(pas vanaf het …)" en kies je een ander niveau. Wat er per leerjaar aan bod komt, staat bij
 elk onderwerp in een tabel **Per leerjaar**. Frans begint op school in het 5de leerjaar: voor een kind uit
 het 5de heet Makkelijk daarom "begin Frans, 5de leerjaar" (de eerste woorden en zinnen).
@@ -295,4 +295,4 @@ Stop je een reeks in het midden met `Esc`, dan blijven de antwoorden die je al g
 | Een vraagstuk | eigen regels: zie [Vraagstukken](wiskunde/vraagstukken.md#punten) |
 
 Met punten koop je dingen voor je avatar in de [winkel](avatar-en-winkel.md). De ouder ziet elk punt in het
-puntenlogboek en kan bonuspunten geven ([ouderdeel](ouderdeel.md)).
+puntenlogboek en kan bonuspunten geven ([ouder/leraar](ouderdeel.md)).

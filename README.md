@@ -7,7 +7,7 @@ Leeravontuur is een leerprogramma in de terminal voor kinderen in Vlaanderen. He
 is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit tot rekenen, taal en Frans
 (zie [het plan](docs/plan.md)).
 
-**Wat er nu in zit (versie 0.99.14, bèta):**
+**Wat er nu in zit (versie 0.99.15, bèta):**
 - **Windows:** bij de release staat een zip met `Leeravontuur.exe`. Uitpakken en starten; Python hoef je niet te installeren.
 - **Mijn avatar:** combineer gezichtstekens, kleding en handvoorwerpen; spaar voor sterrenbeeldschmink,
   een aurora-aura of de komeetkroon.
@@ -231,7 +231,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   Het plan: [werk/afgewerkt/schermen.md](werk/afgewerkt/schermen.md).
 - **Niveaus volgens het leerjaar:**
   - Makkelijk = een jaar lager, Normaal = eigen leerjaar, Moeilijk = een jaar hoger, Heel moeilijk = twee jaar hoger.
-  - Het leerjaar stelt de ouder in (Ouders › Kinderen). Volgend schooljaar schuift alles mee.
+  - Het leerjaar stelt de ouder in (Ouder/leraar › Kinderen). Volgend schooljaar schuift alles mee.
 - **Herhalen en slim kiezen:**
   - na elke reeks (en na vrij oefenen): **fouten opnieuw** (dezelfde vragen) of **gelijkaardige vragen** (nieuwe getallen)
   - een **herhaalbak**: wat fout ging, komt de volgende dagen terug met nieuwe getallen (na 1, 3 en 7 dagen);
@@ -257,7 +257,7 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - een **kast** om te wisselen wat je draagt, en combinaties om te bewaren
 - **Een account per kind:** bij de start kies je wie er oefent ("Wie ben jij?"). Elk kind heeft eigen
   instellingen, en elk antwoord wordt bewaard (ook "vandaag al … vragen geoefend" blijft na een herstart).
-- **Ouderdeel** (achter een wachtwoord; via "Wie ben jij?" → Ouders, of `--ouder`):
+- **Ouder/leraar** (achter een wachtwoord; via "Wie ben jij?" → Ouder/leraar, of `--ouder`):
   - **rapporten** per dag, week, maand, schooljaar of zelf gekozen periode: score, tijd, per dag, per vak › domein ›
     onderwerp (snelrekenen apart), meest gemaakte denkfouten en de laatste fouten met het juiste antwoord
   - een **kalender** met de dagen waarop geoefend werd
@@ -267,11 +267,11 @@ is licht en kan ook met de muis bediend worden. Het groeit stap voor stap uit to
   - **kinderen beheren:** naam, leerjaar, weergave, timer zichtbaar of niet, pincode, Stoppen op slot, alle
     gegevens exporteren, alles wissen
   - **Stoppen op slot** (per kind, ook vooraf): het programma start meteen bij dat kind, en stoppen kan alleen met
-    de **ouderpin** (4 cijfers, bij "Wachtwoord en ouderpin"); Ctrl-C doet dan niets. Openen: met de pin of
+    de **pin van ouder/leraar** (4 cijfers, bij "Wachtwoord en pin"); Ctrl-C doet dan niets. Openen: met de pin of
     `--ouder`
-  - het ouderdeel sluit vanzelf na 10 minuten zonder toets
+  - het deel ouder/leraar sluit vanzelf na 10 minuten zonder toets
 - **Instellingen:** het kind kiest zelf de **schermkleuren** (Mijn avatar › Schermkleuren: ook voor
-  **kleurenblindheid**, hoog contrast of zonder kleur). De ouder zet per kind de **weergave** (Ouders › Kinderen ›
+  **kleurenblindheid**, hoog contrast of zonder kleur). De ouder zet per kind de **weergave** (Ouder/leraar › Kinderen ›
   Weergave): eenvoudige tekens, muis, typrichting, avatar, animaties en het klokvenster.
 
 ## Installeren en starten
@@ -316,12 +316,12 @@ Tot versie 0.20.3 heette de starter `oefeningen.py`. Die naam werkt nog altijd (
 
 ## Handleiding
 De volledige handleiding met schermafdrukken staat in [docs/handleiding](docs/handleiding/README.md): elk onderdeel,
-elke optie, wat er per leerjaar aan bod komt, de herkende denkfouten, het ouderdeel en alle startargumenten.
+elke optie, wat er per leerjaar aan bod komt, de herkende denkfouten, het deel ouder/leraar en alle startargumenten.
 
 ## Na een nieuwe versie
 - Wat er nieuw is: [CHANGELOG.md](CHANGELOG.md).
 - Een korte testlijst voor de ouder (± 15 minuten): [docs/testlijst.md](docs/testlijst.md).
-- Iets leuk, moeilijk of kapot? In het hoofdmenu staat **Zeg het ons**; de ouder leest het in het ouderdeel bij
+- Iets leuk, moeilijk of kapot? In het hoofdmenu staat **Zeg het ons**; de ouder leest het in het deel ouder/leraar bij
   **Opmerkingen** (het bestand `feedback.txt` in de gegevensmap). Er wordt niets verstuurd.
 
 ## Opties bij het starten
@@ -331,21 +331,23 @@ elke optie, wat er per leerjaar aan bod komt, de herkende denkfouten, het ouderd
 | `--contrast` | hoog contrast (zwart-wit) |
 | `--geen-kleur` | geen kleuren |
 | `--ascii` | alleen eenvoudige tekens (voor oude terminals) |
-| `--ouder` | meteen naar het ouderdeel (ook om Stoppen op slot te openen) |
+| `--ouder` | meteen naar het deel ouder/leraar (ook om Stoppen op slot te openen) |
 | `--geen-muis` | muis uit, zodat je tekst gewoon kunt selecteren (met de muis aan lukt dat meestal met Shift ingedrukt) |
 | `--versie` | versie tonen |
 | `--fouten` | de laatste onverwachte fouten tonen (uit `fouten.log`, om door te sturen als er iets misloopt) |
 | `--test` | de automatische tests uitvoeren |
 
-De kleuren kan het kind ook kiezen in Mijn avatar › Schermkleuren, de rest zet de ouder per kind in Ouders ›
+De kleuren kan het kind ook kiezen in Mijn avatar › Schermkleuren, de rest zet de ouder per kind in Ouder/leraar ›
 Kinderen › Weergave; dat wordt bewaard. Een startargument geldt alleen zolang het programma loopt.
 
-## Ouderwachtwoord vergeten?
+## Wachtwoord van ouder/leraar vergeten?
 ```bash
 python3 leeravontuur.py --wachtwoord-vergeten
 ```
-Dat wist alleen het wachtwoord; de gegevens van de kinderen blijven bewaard. Het wachtwoord is een slot tegen
-nieuwsgierige kinderen, geen echte beveiliging: wie aan de computer kan, kan het omzeilen. Wil je het echt
+Het programma toont een vraagcode (`HV-…`): stuur die naar Solve It Now en plak de ontgrendelcode (`HO1-…`) die je
+terugkrijgt. Dat wist alleen het wachtwoord; de gegevens van de kinderen blijven bewaard. Zo kan een kind het
+wachtwoord niet zelf wissen. Het wachtwoord is een slot tegen nieuwsgierige kinderen, geen echte beveiliging: wie de
+bestanden op de computer kan aanpassen, kan het omzeilen. Wil je het echt
 afschermen, geef je kind dan een eigen gebruikersaccount op de computer.
 
 ## Waar staan de gegevens?

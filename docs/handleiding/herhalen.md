@@ -31,7 +31,7 @@ op het einde. Staat er niets klaar, dan zegt het programma "Vandaag is er niets 
 
 ![Een herhaalvraag](beelden/herhalen-vraag.svg)
 
-De ouder kan zelf een vraag in de herhaalbak leggen: [ouderdeel](ouderdeel.md#antwoorden) → Antwoorden → `H`.
+De ouder kan zelf een vraag in de herhaalbak leggen: [ouder/leraar](ouderdeel.md#antwoorden) → Antwoorden → `H`.
 
 ## Gemengd oefenen
 
@@ -49,7 +49,7 @@ thema is een domein van een vak (Breuken, Spelling, Werkwoorden in het Frans …
   thema; daarna kan het kind de fouten opnieuw maken of nog een reeks doen (met dezelfde thema's).
 - De keuze van het kind wordt bewaard voor de volgende keer.
 
-**De ouder kan de thema's vastleggen** ([ouderdeel](ouderdeel.md#kinderen) → Kinderen → een kind → Gemengd
+**De ouder kan de thema's vastleggen** ([ouder/leraar](ouderdeel.md#kinderen) → Kinderen → een kind → Gemengd
 oefenen): *Het kind kiest* (standaard), *Vast* (altijd de thema's van de ouder) of *Eén keer* (alleen de volgende
 reeks, daarna kiest het kind weer). Dan ziet het kind geen afvinklijst, maar "Vandaag oefen je: …".
 

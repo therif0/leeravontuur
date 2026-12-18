@@ -321,15 +321,15 @@ class App:
 
     def slotscherm(self):
         """Stoppen staat op slot: True als de ouder de ouderpin typt (Esc of 3 keer fout = False)."""
-        vraag = "Stoppen staat op slot. Vraag een ouder of leerkracht."
+        vraag = "Stoppen staat op slot. Vraag je ouder of leraar."
         for _ in range(3):
             pin = self.s.invoer([HOOFD, "Stoppen"], vraag, verborgen=True, max_lengte=4, cijfers=True,
-                                uitleg=["De ouderpin (4 cijfers)."])
+                                uitleg=["De pin van ouder/leraar (4 cijfers)."])
             if pin is None:
                 return False
             if stopslot.pin_ok(self.opslag, pin):
                 return True
-            vraag = "Dat is niet de ouderpin. Probeer nog eens:"
+            vraag = "Dat is niet de pin van ouder/leraar. Probeer nog eens:"
         return False
 
     def oeps(self, fout):
@@ -347,7 +347,7 @@ class App:
             self.s.lezer([HOOFD, "Oeps"], [
                 ("! Oei, er ging iets mis.", "accent"), ("", ""),
                 ("Je punten en antwoorden zijn bewaard. Je gaat terug naar het menu.", ""), ("", ""),
-                ("Voor de ouder: de fout staat in het foutenlogboek", "dim"),
+                ("Voor ouder/leraar: de fout staat in het foutenlogboek", "dim"),
                 (f"  {foutlog.pad()}", "dim"),
                 ("  (of start met --fouten om ze te bekijken).", "dim")],
                 [("Enter", "naar het menu", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})

@@ -6,7 +6,7 @@ wegvallen. Bij elke vraag staat de hele tekst er, met gaten; één gat is aan de
   1 = om de 5 woorden een gat · 2 = om de 3 · 3 = om de 2 · 4 = van elk woord alleen de eerste letter · 5 = niets.
 Welke woorden wegvallen, hangt af van het gat dat aan de beurt is: zo is er geen vast patroon om te onthouden.
 
-Een onderwerp per tekst (inhoud/frans/van_buiten.json), en Mijn eigen tekst: die zet de ouder klaar (Ouders ›
+Een onderwerp per tekst (inhoud/frans/van_buiten.json), en Mijn eigen tekst: die zet de ouder klaar (Ouder/leraar ›
 Kinderen › kind); het scherm geeft ze door met zet_eigen() (zoals de ASCII-modus, kern/taal/spelling.py). De
 herhaalbak onthoudt een gat als "uh/<tekst>/<woord>"; bij de eigen tekst hoort er een vingerafdruk bij, zodat een
 veranderde tekst nooit een verkeerd gat geeft.
@@ -272,7 +272,7 @@ class EigenTekst(_VanBuiten):
     komt de eerste tekst uit de lijst, zodat er nooit iets crasht."""
     id = "frans.uit_het_hoofd.eigen"
     naam = "Mijn eigen tekst"
-    omschrijving = "een tekst die je ouder klaarzette, stap voor stap van buiten leren"
+    omschrijving = "een tekst die je ouder of leraar klaarzette, stap voor stap van buiten leren"
 
     def _tekst(self):
         if heeft_woorden(EIGEN["regels"]):

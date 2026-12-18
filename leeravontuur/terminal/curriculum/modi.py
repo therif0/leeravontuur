@@ -45,7 +45,7 @@ def _vak_gemengd(vak_id, app, kr):
 
 GEEN_EIGEN_TEKST = [("Er staat nog geen eigen tekst klaar.", "bold"), ("", ""),
                     ("Je mama of papa kan hier een tekst zetten om van buiten te leren", ""),
-                    ("(een versje, een liedje, je les): Ouders › Eigen inhoud.", ""), ("", ""),
+                    ("(een versje, een liedje, je les): Ouder/leraar › Eigen inhoud.", ""), ("", ""),
                     ("Tot dan kun je de andere teksten hierboven leren.", "dim")]
 
 

@@ -154,7 +154,7 @@ class TestDeOuderKiest(Basis):
         scherm, _ = self.speel([*NAAR_GEMENGD, OK], opslag=o)
         self.assertFalse(self.ergens(scherm, "Welke thema's oefen je door elkaar?"))
         self.assertTrue(self.ergens(scherm, "Vandaag oefen je: Meten."))
-        self.assertTrue(self.ergens(scherm, "Je ouder koos deze thema's."))
+        self.assertTrue(self.ergens(scherm, "Je ouder of leraar koos deze thema's."))
         self.assertTrue(self.ergens(scherm, "Meten · Maten"))
 
     def test_een_keer_vervalt_na_het_resultaat(self):

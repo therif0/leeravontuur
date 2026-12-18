@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 712,
- "source_sha256": "3b71c4dbe7934e286deaaef86a90629a2b04bcb41bfb7df1495138d46254a11f",
+ "source_sha256": "17b0419b4e9ede38e3ef44a3ce0dcbfe91f66713303ef2bae526f91f92778bed",
  "purpose": "The parent area behind a password: reports, calendar, export, answers log, points, managing children, display settings, password and parent PIN.",
  "details": "Ouderdeel is opened from the 'Wie ben jij?' screen (kinderen.py). open() asks the parent password (or creates it on first use, upgrading an outdated hash), sets a 10-minute inactivity lock (Scherm.slot; Vergrendeld is caught and shown as a message), and shows the menu. Everything it reads or writes goes through storage (app.opslag) or kern modules (rapporten, stopslot, wachtwoord, reeks, feedback, foutlog); this file only asks and shows. The per-child settings list (kind_beheren) uses `lijst()`, a generic 'name: value' list screen. Passwords and PINs are stored hashed (kern/wachtwoord); the child PIN uses fewer iterations (PIN_ITERATIES) for speed. Dangerous actions (wipe a child) require typing the child's name.",
  "module_docstring": "Het ouderdeel (achter een wachtwoord): rapporten, kalender, export, kinderen beheren.",
@@ -104,7 +104,12 @@
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/app.py", "leeravontuur/terminal/schermen/kinderen.py", "tests/test_ouder.py"],
+ "imported_by": [
+  "leeravontuur/terminal/app.py",
+  "leeravontuur/terminal/schermen/kinderen.py",
+  "tests/test_herstel.py",
+  "tests/test_ouder.py"
+ ],
  "module_calls": [],
  "constants": [
   {
@@ -118,7 +123,7 @@
    "name": "KR",
    "line": 17,
    "value_type": "List",
-   "value_preview": "[HOOFD, 'Ouders']",
+   "value_preview": "[HOOFD, 'Ouder/leraar']",
    "explanation": "Breadcrumb of the parent area."
   },
   {
@@ -139,7 +144,7 @@
    "name": "VERGETEN",
    "line": 20,
    "value_type": "Constant",
-   "value_preview": "'Vergeten? Start dan met: python3 leeravontuur.py --wachtwoord-verget…",
+   "value_preview": "'Vergeten? Vraag hulp aan Solve It Now (zie de handleiding).'",
    "explanation": "Help text for a forgotten password."
   }
  ],
