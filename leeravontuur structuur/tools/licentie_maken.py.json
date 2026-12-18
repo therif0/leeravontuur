@@ -3,23 +3,23 @@
  "path": "tools/licentie_maken.py",
  "kind": "python",
  "layer": "root",
- "lines": 119,
- "source_sha256": "5f523ca77312e21be796037a27b7a0a3856ac6bfda88cde5b0b6c15d4b5af52a",
+ "lines": 120,
+ "source_sha256": "fad810d27dd61fa7c4a05dc1faa98826dc8b882248129cf995e8ad6ef3902850",
  "purpose": "Makes licence keys; only for Solve It Now (the father), on his own computer.",
  "details": "Creates a key pair outside the repo (refuses a path inside it), reads the private key from a file and prints a signed key for a customer and period. The private key never enters the repo; *.key is git-ignored.",
  "module_docstring": "Licentiesleutels maken: alleen voor Solve It Now (de vader), op zijn eigen computer.",
  "imports": [
-  {"module": "argparse", "names": [], "alias": null, "line": 20, "resolves_to": [], "internal": false},
-  {"module": "os", "names": [], "alias": null, "line": 21, "resolves_to": [], "internal": false},
-  {"module": "secrets", "names": [], "alias": null, "line": 22, "resolves_to": [], "internal": false},
-  {"module": "sys", "names": [], "alias": null, "line": 23, "resolves_to": [], "internal": false},
-  {"module": "datetime", "names": ["date"], "alias": null, "line": 24, "resolves_to": [], "internal": false},
-  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 25, "resolves_to": [], "internal": false},
+  {"module": "argparse", "names": [], "alias": null, "line": 21, "resolves_to": [], "internal": false},
+  {"module": "os", "names": [], "alias": null, "line": 22, "resolves_to": [], "internal": false},
+  {"module": "secrets", "names": [], "alias": null, "line": 23, "resolves_to": [], "internal": false},
+  {"module": "sys", "names": [], "alias": null, "line": 24, "resolves_to": [], "internal": false},
+  {"module": "datetime", "names": ["date"], "alias": null, "line": 25, "resolves_to": [], "internal": false},
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 26, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern",
    "names": ["ed25519", "herstel", "licentie"],
    "alias": null,
-   "line": 30,
+   "line": 31,
    "resolves_to": [
     "leeravontuur/kern/__init__.py",
     "leeravontuur/kern/ed25519.py",
@@ -34,7 +34,7 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "tools/licentie_maken.py::main", "lines": [119]}
+    {"target": "tools/licentie_maken.py::main", "lines": [120]}
    ],
    "unresolved_calls": [],
    "external_calls": [".resolve", "pathlib.Path", "pathlib.Path.home", "str", "sys.exit", "sys.path.insert"],
@@ -44,14 +44,14 @@
  "constants": [
   {
    "name": "WORTEL",
-   "line": 27,
+   "line": 28,
    "value_type": "Attribute",
    "value_preview": "Path(__file__).resolve().parent.parent",
    "explanation": ""
   },
   {
    "name": "STANDAARD",
-   "line": 32,
+   "line": 33,
    "value_type": "BinOp",
    "value_preview": "Path.home() / '.leeravontuur' / 'geheim.key'",
    "explanation": ""
@@ -64,7 +64,7 @@
    "name": "in_repo",
    "qualname": "in_repo",
    "kind": "function",
-   "lines": [35, 40],
+   "lines": [36, 41],
    "params": [
     {"name": "pad", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -77,15 +77,15 @@
    "external_calls": [".relative_to", ".resolve"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tools/licentie_maken.py::main", "lines": [83]},
-    {"caller": "tools/licentie_maken.py::nieuw", "lines": [54]}
+    {"caller": "tools/licentie_maken.py::main", "lines": [84]},
+    {"caller": "tools/licentie_maken.py::nieuw", "lines": [55]}
    ]
   },
   {
    "name": "lees_geheim",
    "qualname": "lees_geheim",
    "kind": "function",
-   "lines": [43, 50],
+   "lines": [44, 51],
    "params": [
     {"name": "pad", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -98,14 +98,14 @@
    "external_calls": [".read_text", "SystemExit", "len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tools/licentie_maken.py::main", "lines": [88]}
+    {"caller": "tools/licentie_maken.py::main", "lines": [89]}
    ]
   },
   {
    "name": "nieuw",
    "qualname": "nieuw",
    "kind": "function",
-   "lines": [53, 68],
+   "lines": [54, 69],
    "params": [
     {"name": "pad", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -114,21 +114,21 @@
    "docstring": "",
    "explanation": "Makes a new key pair at a path outside the repo and prints the public key.",
    "calls": [
-    {"target": "leeravontuur/kern/ed25519.py::publieke_sleutel", "lines": [68]},
-    {"target": "tools/licentie_maken.py::in_repo", "lines": [54]}
+    {"target": "leeravontuur/kern/ed25519.py::publieke_sleutel", "lines": [69]},
+    {"target": "tools/licentie_maken.py::in_repo", "lines": [55]}
    ],
    "unresolved_calls": [],
    "external_calls": [".exists", ".mkdir", ".write_text", "SystemExit", "os.chmod", "print", "secrets.token_bytes"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tools/licentie_maken.py::main", "lines": [86]}
+    {"caller": "tools/licentie_maken.py::main", "lines": [87]}
    ]
   },
   {
    "name": "main",
    "qualname": "main",
    "kind": "function",
-   "lines": [71, 115],
+   "lines": [72, 116],
    "params": [
     {"name": "argv", "kind": "positional", "default": "None", "annotation": null}
    ],
@@ -137,14 +137,14 @@
    "docstring": "",
    "explanation": "Command line: new key pair, or a key for customer and period.",
    "calls": [
-    {"target": "leeravontuur/kern/ed25519.py::publieke_sleutel", "lines": [89]},
-    {"target": "leeravontuur/kern/herstel.py::maak_code", "lines": [91]},
-    {"target": "leeravontuur/kern/licentie.py::controleer", "lines": [97]},
-    {"target": "leeravontuur/kern/licentie.py::maak_sleutel", "lines": [111]},
-    {"target": "leeravontuur/kern/licentie.py::uitleg", "lines": [98]},
-    {"target": "tools/licentie_maken.py::in_repo", "lines": [83]},
-    {"target": "tools/licentie_maken.py::lees_geheim", "lines": [88]},
-    {"target": "tools/licentie_maken.py::nieuw", "lines": [86]}
+    {"target": "leeravontuur/kern/ed25519.py::publieke_sleutel", "lines": [90]},
+    {"target": "leeravontuur/kern/herstel.py::maak_code", "lines": [92]},
+    {"target": "leeravontuur/kern/licentie.py::controleer", "lines": [98]},
+    {"target": "leeravontuur/kern/licentie.py::maak_sleutel", "lines": [112]},
+    {"target": "leeravontuur/kern/licentie.py::uitleg", "lines": [99]},
+    {"target": "tools/licentie_maken.py::in_repo", "lines": [84]},
+    {"target": "tools/licentie_maken.py::lees_geheim", "lines": [89]},
+    {"target": "tools/licentie_maken.py::nieuw", "lines": [87]}
    ],
    "unresolved_calls": [],
    "external_calls": [
@@ -161,7 +161,7 @@
    ],
    "dynamic": [],
    "called_by": [
-    {"caller": "tools/licentie_maken.py::<module>", "lines": [119]}
+    {"caller": "tools/licentie_maken.py::<module>", "lines": [120]}
    ]
   }
  ]

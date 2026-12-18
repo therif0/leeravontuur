@@ -68,6 +68,15 @@ class TestCodes(unittest.TestCase):
         with mock.patch.object(herstel, "PUBLIEKE_SLEUTEL", "geen hex"):
             self.assertFalse(herstel.klopt(v, herstel.maak_code(GEHEIM, v)))
 
+    def test_de_publieke_sleutel_van_solve_it_now_staat_erin(self):
+        """Zonder sleutel kan niemand een vergeten wachtwoord ontgrendelen; ze moet een geldig punt zijn."""
+        self.assertTrue(herstel.mogelijk())
+        sleutel = bytes.fromhex(herstel.PUBLIEKE_SLEUTEL)
+        self.assertEqual(len(sleutel), 32)
+        self.assertIsNotNone(ed25519._decomprimeer(sleutel))
+        v = herstel.vraag(self.o)
+        self.assertFalse(herstel.klopt(v, herstel.maak_code(GEHEIM, v)))   # een testsleutel past er niet op
+
     def test_geen_omgevingsvariabele_voor_de_sleutel(self):
         bron = (WORTEL / "leeravontuur" / "kern" / "herstel.py").read_text(encoding="utf-8")
         self.assertNotIn("os.environ", bron)

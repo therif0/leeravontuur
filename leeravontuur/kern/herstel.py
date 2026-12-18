@@ -18,7 +18,7 @@ import secrets
 from . import ed25519
 
 # De publieke sleutel van Solve It Now (hex, 64 tekens), dezelfde als voor de licenties. None = ontgrendelen kan niet.
-PUBLIEKE_SLEUTEL = None
+PUBLIEKE_SLEUTEL = "1d399d261134dccfeada6a826ad040d321db80aeeca70a0bedec4e0259ef50af"
 
 VRAAG_VOORVOEGSEL = "HV"
 CODE_VOORVOEGSEL = "HO1"

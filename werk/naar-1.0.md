@@ -4,8 +4,8 @@
 1.0.0" onderaan [pdca.md](pdca.md).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 0.99.15 Ouder/leraar (branch `ouder-leraar`), daarna 0.99.16 (#199), dan 1.0.0.
-- **Wacht op de vader:** de publieke sleutel (vóór het samenvoegen van 0.99.15); de tag en de release van 1.0.0.
+- **Nu:** 0.99.16 (#199, branch `dode-code`), dan 1.0.0. ✔ 0.99.15 Ouder/leraar (PR #212, met de publieke sleutel van de vader, 18/12).
+- **Wacht op de vader:** de tag en de release van 1.0.0 (zijn PowerShell-script).
 - **Bewijs per versie:** volledige suite, aapjestest, tmux 80×24, `python3 docs/tools/handleiding.py --controleer`.
 - **Valkuilen:** na het bouwen de status van dit bestand bijwerken en het verhuizen (regel van 16/12); 1.0.0 brengt
   niets nieuws.

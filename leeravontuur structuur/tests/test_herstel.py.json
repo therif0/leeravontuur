@@ -3,8 +3,8 @@
  "path": "tests/test_herstel.py",
  "kind": "test",
  "layer": "tests",
- "lines": 213,
- "source_sha256": "03d1dd263681f4f7c5b10d76c391b45666021863f13ee098debaab44983ff0b9",
+ "lines": 222,
+ "source_sha256": "36a4fbda9814858311baf173e1cb6f4661ff728c87ff99cd5056736e1a3ddc33",
  "purpose": "Guards the rule that a child cannot wipe the parent/teacher password: only an unlock code signed by Solve It Now works, once, and JA no longer does.",
  "details": "Uses a test-only secret key. Covers the codes (random, stable challenge; tolerant parsing; false, foreign-key, licence-style and junk codes rejected; no public key = nothing works; no environment variable in kern/herstel.py), the one-time wipe, the console flow of --wachtwoord-vergeten (JA, Enter, EOF, Ctrl-C, real and false codes, no key, no password), the login hint without the command, and tools/licentie_maken.py --ontgrendel.",
  "module_docstring": "Het wachtwoord van ouder/leraar ontgrendelen via Solve It Now (kern/herstel.py, `--wachtwoord-vergeten`).",
@@ -58,7 +58,7 @@
    "module": "leeravontuur.terminal.schermen",
    "names": ["ouder"],
    "alias": null,
-   "line": 190,
+   "line": 199,
    "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/ouder.py"],
    "internal": true
   }
@@ -104,7 +104,7 @@
   {
    "name": "TestCodes",
    "qualname": "TestCodes",
-   "lines": [27, 89],
+   "lines": [27, 98],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -269,10 +269,34 @@
      "called_by": []
     },
     {
+     "name": "test_de_publieke_sleutel_van_solve_it_now_staat_erin",
+     "qualname": "TestCodes.test_de_publieke_sleutel_van_solve_it_now_staat_erin",
+     "kind": "method",
+     "lines": [71, 78],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Zonder sleutel kan niemand een vergeten wachtwoord ontgrendelen; ze moet een geldig punt zijn.",
+     "explanation": "The public key of Solve It Now is set, is a valid point, and a test key does not match it.",
+     "calls": [
+      {"target": "leeravontuur/kern/ed25519.py::_decomprimeer", "lines": [76]},
+      {"target": "leeravontuur/kern/herstel.py::klopt", "lines": [78]},
+      {"target": "leeravontuur/kern/herstel.py::maak_code", "lines": [78]},
+      {"target": "leeravontuur/kern/herstel.py::mogelijk", "lines": [73]},
+      {"target": "leeravontuur/kern/herstel.py::vraag", "lines": [77]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertIsNotNone", ".assertTrue", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_geen_omgevingsvariabele_voor_de_sleutel",
      "qualname": "TestCodes.test_geen_omgevingsvariabele_voor_de_sleutel",
      "kind": "method",
-     "lines": [71, 74],
+     "lines": [80, 83],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -290,7 +314,7 @@
      "name": "test_ontgrendelen_wist_wachtwoord_en_vraag_eenmalig",
      "qualname": "TestCodes.test_ontgrendelen_wist_wachtwoord_en_vraag_eenmalig",
      "kind": "method",
-     "lines": [76, 89],
+     "lines": [85, 98],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -299,21 +323,21 @@
      "docstring": "",
      "explanation": "Ontgrendelen wist wachtwoord en vraag eenmalig.",
      "calls": [
-      {"target": "leeravontuur/kern/herstel.py::maak_code", "lines": [79]},
-      {"target": "leeravontuur/kern/herstel.py::ontgrendel", "lines": [80, 82, 86, 88]},
-      {"target": "leeravontuur/kern/herstel.py::vraag", "lines": [78, 87]},
-      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [77, 85]}
+      {"target": "leeravontuur/kern/herstel.py::maak_code", "lines": [88]},
+      {"target": "leeravontuur/kern/herstel.py::ontgrendel", "lines": [89, 91, 95, 97]},
+      {"target": "leeravontuur/kern/herstel.py::vraag", "lines": [87, 96]},
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [86, 94]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.ouder_wachtwoord",
-       "lines": [81, 83, 89],
+       "lines": [90, 92, 98],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.zet_ouder_wachtwoord",
-       "lines": [77, 85],
+       "lines": [86, 94],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
        "candidates_count": 1
       }
@@ -327,15 +351,15 @@
   {
    "name": "TestWachtwoordVergeten",
    "qualname": "TestWachtwoordVergeten",
-   "lines": [92, 185],
+   "lines": [101, 194],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "De console: `--wachtwoord-vergeten`.",
    "explanation": "Console flow of --wachtwoord-vergeten.",
    "attributes": [
-    {"name": "map", "line": 96, "scope": "instance", "value_preview": null},
-    {"name": "oud", "line": 97, "scope": "instance", "value_preview": null},
-    {"name": "sleutel", "line": 102, "scope": "instance", "value_preview": null}
+    {"name": "map", "line": 105, "scope": "instance", "value_preview": null},
+    {"name": "oud", "line": 106, "scope": "instance", "value_preview": null},
+    {"name": "sleutel", "line": 111, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -343,7 +367,7 @@
      "name": "setUp",
      "qualname": "TestWachtwoordVergeten.setUp",
      "kind": "method",
-     "lines": [95, 103],
+     "lines": [104, 112],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -352,25 +376,25 @@
      "docstring": "",
      "explanation": "Setup.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [99]},
-      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [100]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [108]},
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [109]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.sluit",
-       "lines": [101],
+       "lines": [110],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       },
       {
        "expr": "o.zet_ouder_wachtwoord",
-       "lines": [100],
+       "lines": [109],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
        "candidates_count": 1
       },
       {
        "expr": "self.sleutel.start",
-       "lines": [103],
+       "lines": [112],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       }
@@ -383,7 +407,7 @@
      "name": "tearDown",
      "qualname": "TestWachtwoordVergeten.tearDown",
      "kind": "method",
-     "lines": [105, 111],
+     "lines": [114, 120],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -395,7 +419,7 @@
      "unresolved_calls": [
       {
        "expr": "self.sleutel.stop",
-       "lines": [106],
+       "lines": [115],
        "candidates": [
         "docs/tools/schermafdrukken.py::Draai.stop",
         "leeravontuur/terminal/nepscherm.py::NepKlokvenster.stop",
@@ -412,7 +436,7 @@
      "name": "start",
      "qualname": "TestWachtwoordVergeten.start",
      "kind": "method",
-     "lines": [113, 129],
+     "lines": [122, 138],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "antwoorden", "kind": "positional", "default": null, "annotation": null}
@@ -422,19 +446,19 @@
      "docstring": "`--wachtwoord-vergeten` met deze antwoorden; geeft (code, uitvoer, vraag, wachtwoord nog bewaard?).",
      "explanation": "`--wachtwoord-vergeten` met deze antwoorden; geeft (code, uitvoer, vraag, wachtwoord nog bewaard?).",
      "calls": [
-      {"target": "leeravontuur/__main__.py::wachtwoord_vergeten", "lines": [125]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [126]}
+      {"target": "leeravontuur/__main__.py::wachtwoord_vergeten", "lines": [134]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [135]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.ouder_wachtwoord",
-       "lines": [127],
+       "lines": [136],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord"],
        "candidates_count": 1
       },
       {
        "expr": "o.sluit",
-       "lines": [128],
+       "lines": [137],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       }
@@ -444,28 +468,28 @@
      "called_by": [
       {
        "caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_echte_ontgrendelcode_wist_het_wachtwoord",
-       "lines": [160]
+       "lines": [169]
       },
       {
        "caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_enter_of_ctrl_c_wist_niets",
-       "lines": [147]
+       "lines": [156]
       },
-      {"caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_ja_wist_niets_meer", "lines": [139]},
+      {"caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_ja_wist_niets_meer", "lines": [148]},
       {
        "caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_valse_ontgrendelcode_wist_niets",
-       "lines": [167]
+       "lines": [176]
       },
       {
        "caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_vraagcode_op_het_scherm_is_de_bewaarde_en_blijft",
-       "lines": [153, 154]
+       "lines": [162, 163]
       },
       {
        "caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_zonder_publieke_sleutel_geen_vraag",
-       "lines": [174]
+       "lines": [183]
       },
       {
        "caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_zonder_wachtwoord_niets_te_doen",
-       "lines": [183]
+       "lines": [192]
       }
      ]
     },
@@ -473,7 +497,7 @@
      "name": "invoer",
      "qualname": "TestWachtwoordVergeten.start.invoer",
      "kind": "nested",
-     "lines": [117, 121],
+     "lines": [126, 130],
      "params": [
       {"name": "_prompt", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -482,10 +506,10 @@
      "docstring": "",
      "explanation": "Fake input(): pops the next answer; raises it if it is an exception, calls it with the stored challenge if callable.",
      "calls": [
-      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.vraagcode", "lines": [121]}
+      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.vraagcode", "lines": [130]}
      ],
      "unresolved_calls": [
-      {"expr": "a", "lines": [121], "candidates": [], "candidates_count": 0}
+      {"expr": "a", "lines": [130], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["callable", "isinstance"],
      "dynamic": [],
@@ -495,7 +519,7 @@
      "name": "vraagcode",
      "qualname": "TestWachtwoordVergeten.vraagcode",
      "kind": "method",
-     "lines": [131, 136],
+     "lines": [140, 145],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -504,18 +528,18 @@
      "docstring": "",
      "explanation": "Vraagcode.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [132]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [141]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.algemeen",
-       "lines": [134],
+       "lines": [143],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
        "candidates_count": 1
       },
       {
        "expr": "o.sluit",
-       "lines": [136],
+       "lines": [145],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       }
@@ -523,14 +547,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_herstel.py::TestWachtwoordVergeten.start.invoer", "lines": [121]},
+      {"caller": "tests/test_herstel.py::TestWachtwoordVergeten.start.invoer", "lines": [130]},
       {
        "caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_echte_ontgrendelcode_wist_het_wachtwoord",
-       "lines": [164]
+       "lines": [173]
       },
       {
        "caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_vraagcode_op_het_scherm_is_de_bewaarde_en_blijft",
-       "lines": [155]
+       "lines": [164]
       }
      ]
     },
@@ -538,7 +562,7 @@
      "name": "test_ja_wist_niets_meer",
      "qualname": "TestWachtwoordVergeten.test_ja_wist_niets_meer",
      "kind": "method",
-     "lines": [138, 143],
+     "lines": [147, 152],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -547,7 +571,7 @@
      "docstring": "",
      "explanation": "Ja wist niets meer.",
      "calls": [
-      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [139]}
+      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [148]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertTrue"],
@@ -558,7 +582,7 @@
      "name": "test_enter_of_ctrl_c_wist_niets",
      "qualname": "TestWachtwoordVergeten.test_enter_of_ctrl_c_wist_niets",
      "kind": "method",
-     "lines": [145, 150],
+     "lines": [154, 159],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -567,7 +591,7 @@
      "docstring": "",
      "explanation": "Enter of ctrl c wist niets.",
      "calls": [
-      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [147]}
+      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [156]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertTrue", "EOFError", "KeyboardInterrupt"],
@@ -578,7 +602,7 @@
      "name": "test_vraagcode_op_het_scherm_is_de_bewaarde_en_blijft",
      "qualname": "TestWachtwoordVergeten.test_vraagcode_op_het_scherm_is_de_bewaarde_en_blijft",
      "kind": "method",
-     "lines": [152, 157],
+     "lines": [161, 166],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -587,8 +611,8 @@
      "docstring": "",
      "explanation": "Vraagcode op het scherm is de bewaarde en blijft.",
      "calls": [
-      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [153, 154]},
-      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.vraagcode", "lines": [155]}
+      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [162, 163]},
+      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.vraagcode", "lines": [164]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn"],
@@ -599,7 +623,7 @@
      "name": "test_echte_ontgrendelcode_wist_het_wachtwoord",
      "qualname": "TestWachtwoordVergeten.test_echte_ontgrendelcode_wist_het_wachtwoord",
      "kind": "method",
-     "lines": [159, 164],
+     "lines": [168, 173],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -608,9 +632,9 @@
      "docstring": "",
      "explanation": "Echte ontgrendelcode wist het wachtwoord.",
      "calls": [
-      {"target": "leeravontuur/kern/herstel.py::maak_code", "lines": [160]},
-      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [160]},
-      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.vraagcode", "lines": [164]}
+      {"target": "leeravontuur/kern/herstel.py::maak_code", "lines": [169]},
+      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [169]},
+      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.vraagcode", "lines": [173]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertFalse", ".assertIn", ".assertIsNone"],
@@ -621,7 +645,7 @@
      "name": "test_valse_ontgrendelcode_wist_niets",
      "qualname": "TestWachtwoordVergeten.test_valse_ontgrendelcode_wist_niets",
      "kind": "method",
-     "lines": [166, 170],
+     "lines": [175, 179],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -630,8 +654,8 @@
      "docstring": "",
      "explanation": "Valse ontgrendelcode wist niets.",
      "calls": [
-      {"target": "leeravontuur/kern/herstel.py::maak_code", "lines": [167]},
-      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [167]}
+      {"target": "leeravontuur/kern/herstel.py::maak_code", "lines": [176]},
+      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [176]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertTrue"],
@@ -642,7 +666,7 @@
      "name": "test_zonder_publieke_sleutel_geen_vraag",
      "qualname": "TestWachtwoordVergeten.test_zonder_publieke_sleutel_geen_vraag",
      "kind": "method",
-     "lines": [172, 177],
+     "lines": [181, 186],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -651,7 +675,7 @@
      "docstring": "",
      "explanation": "Zonder publieke sleutel geen vraag.",
      "calls": [
-      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [174]}
+      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [183]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertNotIn", ".assertTrue", "unittest.mock.patch.object"],
@@ -662,7 +686,7 @@
      "name": "test_zonder_wachtwoord_niets_te_doen",
      "qualname": "TestWachtwoordVergeten.test_zonder_wachtwoord_niets_te_doen",
      "kind": "method",
-     "lines": [179, 185],
+     "lines": [188, 194],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -671,19 +695,19 @@
      "docstring": "",
      "explanation": "Zonder wachtwoord niets te doen.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [180]},
-      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [183]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [189]},
+      {"target": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [192]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.sluit",
-       "lines": [182],
+       "lines": [191],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
        "candidates_count": 2
       },
       {
        "expr": "o.zet_ouder_wachtwoord",
-       "lines": [181],
+       "lines": [190],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
        "candidates_count": 1
       }
@@ -697,7 +721,7 @@
   {
    "name": "TestHetScherm",
    "qualname": "TestHetScherm",
-   "lines": [188, 192],
+   "lines": [197, 201],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -709,7 +733,7 @@
      "name": "test_aanmeldscherm_toont_het_commando_niet_meer",
      "qualname": "TestHetScherm.test_aanmeldscherm_toont_het_commando_niet_meer",
      "kind": "method",
-     "lines": [189, 192],
+     "lines": [198, 201],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -728,7 +752,7 @@
   {
    "name": "TestHetProgrammaVanDeVader",
    "qualname": "TestHetProgrammaVanDeVader",
-   "lines": [195, 209],
+   "lines": [204, 218],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "tools/licentie_maken.py --ontgrendel (met een geheime sleutel buiten de repo).",
@@ -740,7 +764,7 @@
      "name": "test_ontgrendel_maakt_een_code_die_klopt",
      "qualname": "TestHetProgrammaVanDeVader.test_ontgrendel_maakt_een_code_die_klopt",
      "kind": "method",
-     "lines": [198, 209],
+     "lines": [207, 218],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -749,9 +773,9 @@
      "docstring": "",
      "explanation": "Ontgrendel maakt een code die klopt.",
      "calls": [
-      {"target": "leeravontuur/kern/herstel.py::klopt", "lines": [206]},
-      {"target": "leeravontuur/kern/herstel.py::vraag", "lines": [202]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [202]}
+      {"target": "leeravontuur/kern/herstel.py::klopt", "lines": [215]},
+      {"target": "leeravontuur/kern/herstel.py::vraag", "lines": [211]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [211]}
      ],
      "unresolved_calls": [],
      "external_calls": [

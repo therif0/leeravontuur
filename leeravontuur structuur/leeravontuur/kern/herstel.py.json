@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "kern",
  "lines": 103,
- "source_sha256": "8f4caa2fff3e1ff3d7dee2cf530dc484cf73343605cbdad869a4fe862debd31b",
+ "source_sha256": "50a8bdcb2d81d47aa33fef8808cf1f2ca326efdd0f851beaf9e17c0b3f6ceade",
  "purpose": "Unlocking the parent/teacher password through Solve It Now: a random challenge code shown by the program, and an Ed25519-signed unlock code that only Solve It Now can make.",
  "details": "--wachtwoord-vergeten (leeravontuur/__main__.py) shows a challenge (HV-…, 8 random bytes, stored in the algemeen table as herstel_vraag, reused until unlocked). tools/licentie_maken.py --ontgrendel signs 'leeravontuur-herstel-1:' + the challenge with the father's secret key (same key pair as the licences, domain-separated) and prints HO1-… . The program only holds PUBLIEKE_SLEUTEL (fixed in the code, no environment variable). A valid code wipes the password and the challenge, so each code works once. Checking never raises.",
  "module_docstring": "Het ouderwachtwoord ontgrendelen via Solve It Now: vraag en antwoord (werk/naar-1.0.md).",
@@ -27,7 +27,7 @@
    "name": "PUBLIEKE_SLEUTEL",
    "line": 21,
    "value_type": "Constant",
-   "value_preview": "None",
+   "value_preview": "'1d399d261134dccfeada6a826ad040d321db80aeeca70a0bedec4e0259ef50af'",
    "explanation": ""
   },
   {
@@ -175,6 +175,10 @@
    "called_by": [
     {"caller": "leeravontuur/__main__.py::wachtwoord_vergeten", "lines": [82]},
     {
+     "caller": "tests/test_herstel.py::TestCodes.test_de_publieke_sleutel_van_solve_it_now_staat_erin",
+     "lines": [77]
+    },
+    {
      "caller": "tests/test_herstel.py::TestCodes.test_echte_code_klopt_ook_getypt_met_spaties_en_kleine_letters",
      "lines": [41]
     },
@@ -184,7 +188,7 @@
     },
     {
      "caller": "tests/test_herstel.py::TestCodes.test_ontgrendelen_wist_wachtwoord_en_vraag_eenmalig",
-     "lines": [78, 87]
+     "lines": [87, 96]
     },
     {"caller": "tests/test_herstel.py::TestCodes.test_valse_codes_kloppen_nooit", "lines": [49, 50]},
     {
@@ -195,7 +199,7 @@
     {"caller": "tests/test_herstel.py::TestCodes.test_zonder_publieke_sleutel_kan_niets", "lines": [64]},
     {
      "caller": "tests/test_herstel.py::TestHetProgrammaVanDeVader.test_ontgrendel_maakt_een_code_die_klopt",
-     "lines": [202]
+     "lines": [211]
     }
    ]
   },
@@ -222,24 +226,28 @@
    "dynamic": [],
    "called_by": [
     {
+     "caller": "tests/test_herstel.py::TestCodes.test_de_publieke_sleutel_van_solve_it_now_staat_erin",
+     "lines": [78]
+    },
+    {
      "caller": "tests/test_herstel.py::TestCodes.test_echte_code_klopt_ook_getypt_met_spaties_en_kleine_letters",
      "lines": [42]
     },
     {
      "caller": "tests/test_herstel.py::TestCodes.test_ontgrendelen_wist_wachtwoord_en_vraag_eenmalig",
-     "lines": [79]
+     "lines": [88]
     },
     {"caller": "tests/test_herstel.py::TestCodes.test_valse_codes_kloppen_nooit", "lines": [51, 52]},
     {"caller": "tests/test_herstel.py::TestCodes.test_zonder_publieke_sleutel_kan_niets", "lines": [67, 69]},
     {
      "caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_echte_ontgrendelcode_wist_het_wachtwoord",
-     "lines": [160]
+     "lines": [169]
     },
     {
      "caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_valse_ontgrendelcode_wist_niets",
-     "lines": [167]
+     "lines": [176]
     },
-    {"caller": "tools/licentie_maken.py::main", "lines": [91]}
+    {"caller": "tools/licentie_maken.py::main", "lines": [92]}
    ]
   },
   {
@@ -267,6 +275,10 @@
    "called_by": [
     {"caller": "leeravontuur/kern/herstel.py::ontgrendel", "lines": [99]},
     {
+     "caller": "tests/test_herstel.py::TestCodes.test_de_publieke_sleutel_van_solve_it_now_staat_erin",
+     "lines": [78]
+    },
+    {
      "caller": "tests/test_herstel.py::TestCodes.test_echte_code_klopt_ook_getypt_met_spaties_en_kleine_letters",
      "lines": [44, 46]
     },
@@ -278,7 +290,7 @@
     {"caller": "tests/test_herstel.py::TestCodes.test_zonder_publieke_sleutel_kan_niets", "lines": [67, 69]},
     {
      "caller": "tests/test_herstel.py::TestHetProgrammaVanDeVader.test_ontgrendel_maakt_een_code_die_klopt",
-     "lines": [206]
+     "lines": [215]
     }
    ]
   },
@@ -298,6 +310,10 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/__main__.py::wachtwoord_vergeten", "lines": [79]},
+    {
+     "caller": "tests/test_herstel.py::TestCodes.test_de_publieke_sleutel_van_solve_it_now_staat_erin",
+     "lines": [73]
+    },
     {"caller": "tests/test_herstel.py::TestCodes.test_zonder_publieke_sleutel_kan_niets", "lines": [66]}
    ]
   },
@@ -344,7 +360,7 @@
     {"caller": "leeravontuur/__main__.py::wachtwoord_vergeten", "lines": [100]},
     {
      "caller": "tests/test_herstel.py::TestCodes.test_ontgrendelen_wist_wachtwoord_en_vraag_eenmalig",
-     "lines": [80, 82, 86, 88]
+     "lines": [89, 91, 95, 97]
     }
    ]
   }
