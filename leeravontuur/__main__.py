@@ -86,8 +86,9 @@ def wachtwoord_vergeten(invoer=input):
         print()
         print(f"    {vraag}")
         print()
-        print("Je krijgt een ontgrendelcode terug (ze begint met HO1). De vraagcode blijft dezelfde tot het")
-        print("wachtwoord ontgrendeld is: je mag dit venster nu sluiten en later opnieuw starten.")
+        print("Je krijgt een ontgrendelcode terug (ze begint met HO1).")
+        print("De vraagcode blijft dezelfde tot het wachtwoord ontgrendeld is:")
+        print("je mag dit venster nu sluiten en later opnieuw starten.")
         print()
         try:
             code = invoer("Ontgrendelcode (of Enter om te stoppen): ")
@@ -99,8 +100,8 @@ def wachtwoord_vergeten(invoer=input):
         if not herstel.ontgrendel(opslag, code):
             print("✘ Die ontgrendelcode hoort niet bij deze vraagcode. Er is niets veranderd.")
             return 1
-        print("✔ Het wachtwoord is gewist. Bij de volgende keer in het deel ouder/leraar kies je een nieuw.")
-        print("  De gegevens van de kinderen zijn bewaard.")
+        print("✔ Het wachtwoord is gewist. De gegevens van de kinderen zijn bewaard.")
+        print("  De volgende keer in het deel ouder/leraar kies je een nieuw wachtwoord.")
         return 0
     finally:
         opslag.sluit()

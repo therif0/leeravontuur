@@ -1,0 +1,352 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/herstel.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 103,
+ "source_sha256": "8f4caa2fff3e1ff3d7dee2cf530dc484cf73343605cbdad869a4fe862debd31b",
+ "purpose": "Unlocking the parent/teacher password through Solve It Now: a random challenge code shown by the program, and an Ed25519-signed unlock code that only Solve It Now can make.",
+ "details": "--wachtwoord-vergeten (leeravontuur/__main__.py) shows a challenge (HV-…, 8 random bytes, stored in the algemeen table as herstel_vraag, reused until unlocked). tools/licentie_maken.py --ontgrendel signs 'leeravontuur-herstel-1:' + the challenge with the father's secret key (same key pair as the licences, domain-separated) and prints HO1-… . The program only holds PUBLIEKE_SLEUTEL (fixed in the code, no environment variable). A valid code wipes the password and the challenge, so each code works once. Checking never raises.",
+ "module_docstring": "Het ouderwachtwoord ontgrendelen via Solve It Now: vraag en antwoord (werk/naar-1.0.md).",
+ "imports": [
+  {"module": "base64", "names": [], "alias": null, "line": 15, "resolves_to": [], "internal": false},
+  {"module": "secrets", "names": [], "alias": null, "line": 16, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["ed25519"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/ed25519.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/__main__.py", "tests/test_herstel.py", "tools/licentie_maken.py"],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "PUBLIEKE_SLEUTEL",
+   "line": 21,
+   "value_type": "Constant",
+   "value_preview": "None",
+   "explanation": ""
+  },
+  {
+   "name": "VRAAG_VOORVOEGSEL",
+   "line": 23,
+   "value_type": "Constant",
+   "value_preview": "'HV'",
+   "explanation": ""
+  },
+  {
+   "name": "CODE_VOORVOEGSEL",
+   "line": 24,
+   "value_type": "Constant",
+   "value_preview": "'HO1'",
+   "explanation": ""
+  },
+  {
+   "name": "_DOMEIN",
+   "line": 25,
+   "value_type": "Constant",
+   "value_preview": "b'leeravontuur-herstel-1:'",
+   "explanation": ""
+  },
+  {"name": "_VRAAG_BYTES", "line": 26, "value_type": "Constant", "value_preview": "8", "explanation": ""},
+  {
+   "name": "_SLEUTEL",
+   "line": 27,
+   "value_type": "Constant",
+   "value_preview": "'herstel_vraag'",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "_naar_tekst",
+   "qualname": "_naar_tekst",
+   "kind": "function",
+   "lines": [30, 32],
+   "params": [
+    {"name": "voorvoegsel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "ruw", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Encodes bytes as grouped base32 text with a prefix.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["base64.b32encode", "len", "range"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/herstel.py::maak_code", "lines": [71]},
+    {"caller": "leeravontuur/kern/herstel.py::vraag", "lines": [60]},
+    {
+     "caller": "tests/test_herstel.py::TestCodes.test_licentiehandtekening_is_geen_ontgrendelcode",
+     "lines": [60]
+    }
+   ]
+  },
+  {
+   "name": "_uit_tekst",
+   "qualname": "_uit_tekst",
+   "kind": "function",
+   "lines": [35, 46],
+   "params": [
+    {"name": "voorvoegsel", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De bytes uit een getypte of geplakte code (spaties, regeleinden, streepjes en kleine letters mogen), of None.",
+   "explanation": "Decodes a typed or pasted code back to bytes, tolerating spaces, newlines, dashes and lower case; None when invalid.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["base64.b32decode", "isinstance", "len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/herstel.py::klopt", "lines": [82]},
+    {"caller": "leeravontuur/kern/herstel.py::vraag_bytes", "lines": [51]}
+   ]
+  },
+  {
+   "name": "vraag_bytes",
+   "qualname": "vraag_bytes",
+   "kind": "function",
+   "lines": [49, 52],
+   "params": [
+    {"name": "vraag", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De bytes van een vraagcode (`HV-…`), of None als ze niet klopt.",
+   "explanation": "The bytes of a challenge code, or None when it is not a valid HV code.",
+   "calls": [
+    {"target": "leeravontuur/kern/herstel.py::_uit_tekst", "lines": [51]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/herstel.py::klopt", "lines": [81]},
+    {"caller": "leeravontuur/kern/herstel.py::maak_code", "lines": [68]},
+    {"caller": "leeravontuur/kern/herstel.py::vraag", "lines": [58]},
+    {
+     "caller": "tests/test_herstel.py::TestCodes.test_licentiehandtekening_is_geen_ontgrendelcode",
+     "lines": [59]
+    },
+    {"caller": "tests/test_herstel.py::TestCodes.test_vraag_blijft_dezelfde_tot_ontgrendeld", "lines": [35]}
+   ]
+  },
+  {
+   "name": "vraag",
+   "qualname": "vraag",
+   "kind": "function",
+   "lines": [55, 62],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De vraagcode van deze installatie: de bewaarde, of een nieuwe (die meteen bewaard wordt).",
+   "explanation": "The challenge of this installation: the stored one or a new random one, stored at once.",
+   "calls": [
+    {"target": "leeravontuur/kern/herstel.py::_naar_tekst", "lines": [60]},
+    {"target": "leeravontuur/kern/herstel.py::vraag_bytes", "lines": [58]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen",
+     "lines": [57],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.zet_algemeen",
+     "lines": [61],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["secrets.token_bytes"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/__main__.py::wachtwoord_vergeten", "lines": [82]},
+    {
+     "caller": "tests/test_herstel.py::TestCodes.test_echte_code_klopt_ook_getypt_met_spaties_en_kleine_letters",
+     "lines": [41]
+    },
+    {
+     "caller": "tests/test_herstel.py::TestCodes.test_licentiehandtekening_is_geen_ontgrendelcode",
+     "lines": [58]
+    },
+    {
+     "caller": "tests/test_herstel.py::TestCodes.test_ontgrendelen_wist_wachtwoord_en_vraag_eenmalig",
+     "lines": [78, 87]
+    },
+    {"caller": "tests/test_herstel.py::TestCodes.test_valse_codes_kloppen_nooit", "lines": [49, 50]},
+    {
+     "caller": "tests/test_herstel.py::TestCodes.test_vraag_blijft_dezelfde_tot_ontgrendeld",
+     "lines": [32, 34]
+    },
+    {"caller": "tests/test_herstel.py::TestCodes.test_vragen_zijn_willekeurig", "lines": [38]},
+    {"caller": "tests/test_herstel.py::TestCodes.test_zonder_publieke_sleutel_kan_niets", "lines": [64]},
+    {
+     "caller": "tests/test_herstel.py::TestHetProgrammaVanDeVader.test_ontgrendel_maakt_een_code_die_klopt",
+     "lines": [202]
+    }
+   ]
+  },
+  {
+   "name": "maak_code",
+   "qualname": "maak_code",
+   "kind": "function",
+   "lines": [65, 71],
+   "params": [
+    {"name": "geheim", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vraag_tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De ontgrendelcode voor een vraagcode, met de geheime sleutel. Alleen voor tools/licentie_maken.py en de tests. Geeft None als de vraagcode niet klopt.",
+   "explanation": "The unlock code for a challenge, signed with the secret key; only for tools/licentie_maken.py and the tests.",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::onderteken", "lines": [71]},
+    {"target": "leeravontuur/kern/herstel.py::_naar_tekst", "lines": [71]},
+    {"target": "leeravontuur/kern/herstel.py::vraag_bytes", "lines": [68]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_herstel.py::TestCodes.test_echte_code_klopt_ook_getypt_met_spaties_en_kleine_letters",
+     "lines": [42]
+    },
+    {
+     "caller": "tests/test_herstel.py::TestCodes.test_ontgrendelen_wist_wachtwoord_en_vraag_eenmalig",
+     "lines": [79]
+    },
+    {"caller": "tests/test_herstel.py::TestCodes.test_valse_codes_kloppen_nooit", "lines": [51, 52]},
+    {"caller": "tests/test_herstel.py::TestCodes.test_zonder_publieke_sleutel_kan_niets", "lines": [67, 69]},
+    {
+     "caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_echte_ontgrendelcode_wist_het_wachtwoord",
+     "lines": [160]
+    },
+    {
+     "caller": "tests/test_herstel.py::TestWachtwoordVergeten.test_valse_ontgrendelcode_wist_niets",
+     "lines": [167]
+    },
+    {"caller": "tools/licentie_maken.py::main", "lines": [91]}
+   ]
+  },
+  {
+   "name": "klopt",
+   "qualname": "klopt",
+   "kind": "function",
+   "lines": [74, 88],
+   "params": [
+    {"name": "vraag_tekst", "kind": "positional", "default": null, "annotation": null},
+    {"name": "code", "kind": "positional", "default": null, "annotation": null},
+    {"name": "publiek", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Hoort deze ontgrendelcode bij deze vraagcode? Nooit een fout.",
+   "explanation": "Whether an unlock code belongs to a challenge, checked with the public key; never raises.",
+   "calls": [
+    {"target": "leeravontuur/kern/ed25519.py::controleer", "lines": [86]},
+    {"target": "leeravontuur/kern/herstel.py::_uit_tekst", "lines": [82]},
+    {"target": "leeravontuur/kern/herstel.py::vraag_bytes", "lines": [81]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["bool", "len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/herstel.py::ontgrendel", "lines": [99]},
+    {
+     "caller": "tests/test_herstel.py::TestCodes.test_echte_code_klopt_ook_getypt_met_spaties_en_kleine_letters",
+     "lines": [44, 46]
+    },
+    {
+     "caller": "tests/test_herstel.py::TestCodes.test_licentiehandtekening_is_geen_ontgrendelcode",
+     "lines": [61]
+    },
+    {"caller": "tests/test_herstel.py::TestCodes.test_valse_codes_kloppen_nooit", "lines": [51, 52, 54]},
+    {"caller": "tests/test_herstel.py::TestCodes.test_zonder_publieke_sleutel_kan_niets", "lines": [67, 69]},
+    {
+     "caller": "tests/test_herstel.py::TestHetProgrammaVanDeVader.test_ontgrendel_maakt_een_code_die_klopt",
+     "lines": [206]
+    }
+   ]
+  },
+  {
+   "name": "mogelijk",
+   "qualname": "mogelijk",
+   "kind": "function",
+   "lines": [91, 93],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Kan dit programma ontgrendelen? (Is er een publieke sleutel?)",
+   "explanation": "Whether this program can unlock at all (a public key is set).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["bool"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/__main__.py::wachtwoord_vergeten", "lines": [79]},
+    {"caller": "tests/test_herstel.py::TestCodes.test_zonder_publieke_sleutel_kan_niets", "lines": [66]}
+   ]
+  },
+  {
+   "name": "ontgrendel",
+   "qualname": "ontgrendel",
+   "kind": "function",
+   "lines": [96, 103],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "code", "kind": "positional", "default": null, "annotation": null},
+    {"name": "publiek", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Klopt de ontgrendelcode bij de bewaarde vraag, dan het wachtwoord en de vraag wissen. Geeft True of False.",
+   "explanation": "Checks the code against the stored challenge; on success wipes the password and the challenge.",
+   "calls": [
+    {"target": "leeravontuur/kern/herstel.py::klopt", "lines": [99]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen",
+     "lines": [98],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.verwijder_algemeen",
+     "lines": [102],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.verwijder_algemeen"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.zet_ouder_wachtwoord",
+     "lines": [101],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/__main__.py::wachtwoord_vergeten", "lines": [100]},
+    {
+     "caller": "tests/test_herstel.py::TestCodes.test_ontgrendelen_wist_wachtwoord_en_vraag_eenmalig",
+     "lines": [80, 82, 86, 88]
+    }
+   ]
+  }
+ ]
+}

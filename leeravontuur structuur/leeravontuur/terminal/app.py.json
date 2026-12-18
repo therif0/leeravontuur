@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 541,
- "source_sha256": "cb705f624b554f04f596911674c9f0e7cf1e9c35abc719659c8594cc6ee1e909",
+ "source_sha256": "61a0b74c2cf5f53b124e3da590e11020f88ac2dd7fbe004d98d82518fe6ebf13",
  "purpose": "The terminal app: the start screen, the main menu, the active child with their settings, the safety net for errors, and the Herhalen menus.",
  "details": "App.start decides the first screen: with the lock on Stoppen (stopslot) it goes straight to that child; otherwise title screen, 'Wie ben jij?' (kinderen.kies_kind), main menu, and back to the title screen on Stoppen; Esc on the title screen exits the program. The main menu (hoofdmenu) is built from the curriculum plus fixed items in groups (Verder, Herhalen; VAKKEN with Leerstof; JIJ with avatar and shop; FEEDBACK; Stoppen). Any exception in a screen is caught by App.oeps (logged to fouten.log, the child is reassured and returns to the menu; three errors within a minute exit; LEERAVONTUUR_DEBUG=1 re-raises). Settings: the active child's settings, with start arguments overriding them for the session without being stored (voorrang). The clock window (terminal/venster.py) is started or stopped by zet_klokvenster. 'Verder' continues the last exercise stored per child, and first offers to repeat when the last one was finished and repeat questions are due.",
  "module_docstring": "De terminal-app: startscherm en hoofdmenu (de vakken komen uit het leerplan: terminal/curriculum).",
@@ -306,7 +306,7 @@
     {"name": "_fouten", "line": 341, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/__main__.py::main.draai", "lines": [190]},
+    {"caller": "leeravontuur/__main__.py::main.draai", "lines": [215]},
     {"caller": "tests/test_gemengd.py::TestGerichteAap.test_aapjes_in_gemengd_oefenen", "lines": [226]},
     {"caller": "tests/test_licentie_demo.py::TestDemo.test_aapjes_in_de_demo", "lines": [125]},
     {"caller": "tests/test_menu_architecture.py::TestModiStarten.start", "lines": [173]},
@@ -371,7 +371,7 @@
      "external_calls": ["dataclasses.replace", "dict"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/__main__.py::main.draai", "lines": [190]},
+      {"caller": "leeravontuur/__main__.py::main.draai", "lines": [215]},
       {"caller": "tests/test_gemengd.py::TestGerichteAap.test_aapjes_in_gemengd_oefenen", "lines": [226]},
       {"caller": "tests/test_licentie_demo.py::TestDemo.test_aapjes_in_de_demo", "lines": [125]},
       {"caller": "tests/test_menu_architecture.py::TestModiStarten.start", "lines": [173]},
