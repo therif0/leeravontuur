@@ -2,10 +2,10 @@
 
 **Status:** afgewerkt (12–16/12/2026): heel Taal (T1–T11, 0.55.0–0.65.0), heel Frans (F1–F9, 0.66.0–0.99.0) en de PDCA
 (0.99.1–0.99.7) zijn gebouwd en samengevoegd. De voortgang staat in therif0/leeravontuur#141; wat nog open is (het
-voorstel voor 1.0.0), staat in [pdca.md](../pdca.md).
+voorstel voor 1.0.0), staat in [pdca.md](pdca.md).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** klaar (16/12/2026). Wat nog open is, staat in [pdca.md](../pdca.md): het voorstel voor 1.0.0.
+- **Nu:** klaar (16/12/2026). Wat nog open is, staat in [pdca.md](pdca.md): het voorstel voor 1.0.0.
 - **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
@@ -65,7 +65,7 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 - [x] F8 · 0.76.0 Frans: Cultuur, Van buiten leren, Door elkaar (therif0/leeravontuur#178)
 - [x] F9 · 0.77.0 Frans: check + act ([check](frans/check.md)) — #183
 - [x] 0.99.0 Frans compleet ([compleet](frans/compleet.md)): #184, mijlpaal #1 gesloten
-- [x] PDCA naar 1.0.0 ([pdca.md](../pdca.md)): module per module (handleidingproject; 1.0.0 kiest de vader)
+- [x] PDCA naar 1.0.0 ([pdca.md](pdca.md)): module per module (handleidingproject; 1.0.0 kiest de vader)
 
 ## Werkwijze per versie
 1. **Analyse** in het bronbestand: "Gekozen (Claude, zelfstandig, datum; de vader kijkt na)": de oefenvormen, de

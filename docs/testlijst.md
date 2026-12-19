@@ -3,7 +3,7 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of gebruik **Zeg het ons** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.0.0.
 
 ## 1. Starten en kind
 - [ ] Dubbelklik op **leeravontuur-win.bat** (Windows) of **leeravontuur-linux.sh** (Linux): het programma start.

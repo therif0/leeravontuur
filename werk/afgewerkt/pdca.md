@@ -2,7 +2,7 @@
 
 **Status:** gebouwd: de modules 0–6 (0.99.1–0.99.7, therif0/leeravontuur#186–therif0/leeravontuur#198) en de
 structuurkaart (therif0/leeravontuur#202). **Open:** het voorstel voor 1.0.0 (onderaan): de vader beslist · **Hoort
-bij:** [autonoom.md](afgewerkt/autonoom.md), issue therif0/leeravontuur#141
+bij:** [autonoom.md](autonoom.md), issue therif0/leeravontuur#141
 
 ## Hervatten
 - **Nu:** klaar tot het voorstel voor 1.0.0 (onderaan), dat wacht op de vader. Daarna kwamen nog 0.99.8 (Gemengd),
@@ -183,7 +183,7 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
 - Rond de vakken: ▶ Verder, Herhalen (de herhaalbak en Gemengd oefenen), snelrekenen (T en Z), de Leerstof, Mijn
   avatar en de winkel, Zeg het ons, het ouderdeel (8 keuzes) en Stoppen op slot.
 - **De handleiding is af:** 35 pagina's (deel 1 Wiskunde, deel 2 Taal, deel 3 Frans en de rest), 167
-  schermafdrukken, `NOG_TE_BESCHRIJVEN` is leeg. De testlijst van de ouder ([docs/testlijst.md](../docs/testlijst.md))
+  schermafdrukken, `NOG_TE_BESCHRIJVEN` is leeg. De testlijst van de ouder ([docs/testlijst.md](../../docs/testlijst.md))
   volgt de menu's van nu.
 - **Getest:** de volledige suite, de lange aapjestest, en de CI op Linux en Windows (Python 3.10 en 3.14) met de
   Windows-uitgave.

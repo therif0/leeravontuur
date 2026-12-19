@@ -1,10 +1,11 @@
 # Naar 1.0.0: wat nog moet
 
-**Status:** in aanbouw (de vader: "actie", 18/12/2026). Vervangt het "Voorstel
+**Status:** gebouwd: 0.99.15 (PR #212), 0.99.16 (PR #214) en 1.0.0 (de vader: "actie", 18/12/2026). Open: de tag en
+de release van 1.0.0 (het PowerShell-script van de vader). Vervangt het "Voorstel
 1.0.0" onderaan [pdca.md](pdca.md).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 1.0.0 (branch `versie-1.0`). ✔ 0.99.16 (#199, branch `dode-code`). ✔ 0.99.15 Ouder/leraar (PR #212, met de publieke sleutel van de vader, 18/12).
+- **Nu:** niets meer; daarna 1.1.0 (zie onderaan).
 - **Wacht op de vader:** de tag en de release van 1.0.0 (zijn PowerShell-script).
 - **Bewijs per versie:** volledige suite, aapjestest, tmux 80×24, `python3 docs/tools/handleiding.py --controleer`.
 - **Valkuilen:** na het bouwen de status van dit bestand bijwerken en het verhuizen (regel van 16/12); 1.0.0 brengt
@@ -50,7 +51,7 @@
 | 1.0.0 | geen nieuwe functies: `VERSIE`, in de CHANGELOG "1.0.0" met een korte samenvatting van 0.99.0–0.99.15, in de README "bèta" weg, `docs/koers.md` (1.0.0 ✔, daarna 1.1.0), de testlijst. PR, samenvoegen bij groene CI. Daarna de tag `v1.0.0` en de release met een PowerShell-script (de vader voert het uit; de Windows-bouw start vanzelf), mijlpaal 1.0.0 dicht. |
 
 ## Na 1.0.0 (1.1.0, tot de demo)
-#194 [hervatten](hervatten.md) na een onverwacht einde, #158 (de lijsten van L3), #161 (Bijlage 1), de handleiding van
+#194 [hervatten](../hervatten.md) na een onverwacht einde, #158 (de lijsten van L3), #161 (Bijlage 1), de handleiding van
 Getallenkennis, wat het kind en de testlijst vinden. Geparkeerd
-blijven: #95, #128, #142–#144, #157, #168, #179, [windows-scholen](windows-scholen.md), avatar Fase D,
-[vaardigheidspunten](vaardigheidspunten.md). De laatste 2 weken vóór de demo niets nieuws.
+blijven: #95, #128, #142–#144, #157, #168, #179, [windows-scholen](../windows-scholen.md), avatar Fase D,
+[vaardigheidspunten](../vaardigheidspunten.md). De laatste 2 weken vóór de demo niets nieuws.
