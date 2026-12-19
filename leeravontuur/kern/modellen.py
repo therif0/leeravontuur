@@ -46,10 +46,15 @@ def lijn_rond(van, tot, stap, **kw):
     return Getallenlijn(Decimal(van), Decimal(tot), Decimal(stap), **kw)
 
 
-# de plaatswaarden boven het rooster (#18): macht van 10 → (kort, lang)
-PLAATSEN = {7: ("TM", "tienmiljoenen"), 6: ("M", "miljoenen"), 5: ("HD", "honderdduizendtallen"),
-            4: ("TD", "tienduizendtallen"), 3: ("D", "duizendtallen"), 2: ("H", "honderdtallen"), 1: ("T", "tientallen"),
-            0: ("E", "eenheden"), -1: ("t", "tienden"), -2: ("h", "honderdsten"), -3: ("d", "duizendsten")}
+# alle plaatswaarden, één keer (ook voor wiskunde/getallen.py): (macht van 10, naam, afkorting)
+PLAATSWAARDEN = [
+    (10, "tienmiljarden", "TMd"), (9, "miljarden", "Md"), (8, "honderdmiljoenen", "HM"), (7, "tienmiljoenen", "TM"),
+    (6, "miljoenen", "M"), (5, "honderdduizendtallen", "HD"), (4, "tienduizendtallen", "TD"),
+    (3, "duizendtallen", "D"), (2, "honderdtallen", "H"), (1, "tientallen", "T"), (0, "eenheden", "E"),
+    (-1, "tienden", "t"), (-2, "honderdsten", "h"), (-3, "duizendsten", "d"),
+]
+# de plaatswaarden boven het rooster (#18): macht van 10 → (kort, lang), van tienmiljoenen tot duizendsten
+PLAATSEN = {k: (a, n) for k, n, a in PLAATSWAARDEN if -3 <= k <= 7}
 
 
 @dataclass

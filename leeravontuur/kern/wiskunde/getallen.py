@@ -9,18 +9,13 @@ from fractions import Fraction
 
 from ..getal import fmt, fmt_breuk, fmt_groot
 from ..getalwoorden import ROMEINS, in_woorden, romeins
-from ..modellen import Getallenlijn, Ordenlijst, meerkeuze, orden_tekst
+from ..modellen import PLAATSWAARDEN, Getallenlijn, Ordenlijst, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag, teken_klopt
 from . import figuurpatronen, relaties
 
 D = Decimal
 
-PLAATSEN = [  # (macht van 10, naam, afkorting)
-    (10, "tienmiljarden", "TMd"), (9, "miljarden", "Md"), (8, "honderdmiljoenen", "HM"), (7, "tienmiljoenen", "TM"),
-    (6, "miljoenen", "M"), (5, "honderdduizendtallen", "HD"), (4, "tienduizendtallen", "TD"),
-    (3, "duizendtallen", "D"), (2, "honderdtallen", "H"), (1, "tientallen", "T"), (0, "eenheden", "E"),
-    (-1, "tienden", "t"), (-2, "honderdsten", "h"), (-3, "duizendsten", "d"),
-]
+PLAATSEN = PLAATSWAARDEN  # (macht van 10, naam, afkorting): één lijst, in kern/modellen.py
 NAAM = {k: n for k, n, _ in PLAATSEN}
 AFK = {k: a for k, _, a in PLAATSEN}
 

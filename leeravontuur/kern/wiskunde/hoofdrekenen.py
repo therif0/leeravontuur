@@ -23,7 +23,7 @@ def _fouten(*codes):
     return {c: I.DENKFOUTEN[c] for c in codes}
 
 
-def _plaats(n, k):
+def _plaats(k):
     return {1: "tientallen", 2: "honderdtallen", 3: "duizendtallen"}.get(k, "cijfers")
 
 
@@ -338,7 +338,7 @@ class PlusMin(Onderwerp):
         verschil = abs(getal - v.antwoord)
         for k in (1, 2, 3):
             if verschil == 10 ** k:
-                return "onthouden", f"Je zit er precies {10 ** k} naast: kijk naar de {_plaats(0, k)} (onthouden?)."
+                return "onthouden", f"Je zit er precies {10 ** k} naast: kijk naar de {_plaats(k)} (onthouden?)."
         return None
 
     def spiekbrief(self):

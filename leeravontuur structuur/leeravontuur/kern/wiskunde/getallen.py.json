@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/wiskunde/getallen.py",
  "kind": "python",
  "layer": "kern",
- "lines": 1076,
- "source_sha256": "710b9681cd89b4085b64358453cf5bf2f175aa44910102627d9ee68e8b2b2e33",
+ "lines": 1071,
+ "source_sha256": "d1315e7fc648acf1c891840e7fbea9ce59774d46507bb1a2da6d61417fd46259",
  "purpose": "The topics of the domain 'Getallen': place value, rounding, divisibility (with divisors, multiples, primes, gcd and lcm) and the number line.",
  "details": "Four Onderwerp subclasses share a cheat sheet (SPIEKBRIEF) through the helper base class _Getallen: Plaatswaarde (digit at a place, value of a digit, compose a number from place values), Afronden (round to tens, hundreds ... tenths with ROUND_HALF_UP), Deelbaarheid (yes/no divisibility rules, primes, number of divisors, gcd, lcm) and GetallenlijnOnderwerp (read an arrow, point out a number with zoom, jumps, thermometer with negative numbers). Everything uses Decimal. Each topic gives thinking-error codes, explanations and hints, and a repetition group in onderwerp_van_sleutel. Note: PLAATSEN here (power, name, abbreviation, up to millions) overlaps in purpose with modellen.PLAATSEN (power -> (short, long), up to ten millions) which the grid uses.",
  "module_docstring": "Getallen: plaatswaarde, afronden, deelbaarheid (en delers, veelvouden, priemgetallen, ggd, kgv) en de getallenlijn (aflezen, aanduiden met inzoomen, sprongen, thermometer met negatieve getallen).",
@@ -44,7 +44,7 @@
   },
   {
    "module": "leeravontuur.kern.modellen",
-   "names": ["Getallenlijn", "Ordenlijst", "meerkeuze", "orden_tekst"],
+   "names": ["PLAATSWAARDEN", "Getallenlijn", "Ordenlijst", "meerkeuze", "orden_tekst"],
    "alias": null,
    "line": 12,
    "resolves_to": ["leeravontuur/kern/modellen.py"],
@@ -90,7 +90,7 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [1071, 1072, 1073, 1074, 1075]}
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [1066, 1067, 1068, 1069, 1070]}
    ],
    "unresolved_calls": [],
    "external_calls": ["fractions.Fraction", "range", "sorted"],
@@ -108,139 +108,139 @@
   {
    "name": "PLAATSEN",
    "line": 18,
-   "value_type": "List",
-   "value_preview": "[(10, 'tienmiljarden', 'TMd'), (9, 'miljarden', 'Md'), (8, 'honderdmi…",
-   "explanation": "Place names as (power of ten, name, abbreviation) from millions to thousandths."
+   "value_type": "Name",
+   "value_preview": "PLAATSWAARDEN",
+   "explanation": "Place names as (power of ten, name, abbreviation), ten billions to thousandths: the same list as modellen.PLAATSWAARDEN."
   },
   {
    "name": "NAAM",
-   "line": 24,
+   "line": 19,
    "value_type": "DictComp",
    "value_preview": "{k: n for k, n, _ in PLAATSEN}",
    "explanation": "Power of ten to place name."
   },
   {
    "name": "AFK",
-   "line": 25,
+   "line": 20,
    "value_type": "DictComp",
    "value_preview": "{k: a for k, _, a in PLAATSEN}",
    "explanation": "Power of ten to abbreviation."
   },
   {
    "name": "LEES_SOORTEN",
-   "line": 48,
+   "line": 43,
    "value_type": "Tuple",
    "value_preview": "('schrijven', 'lezen', 'herstructureren', 'miljoen', 'romeins')",
    "explanation": ""
   },
   {
    "name": "RELATIE_SOORTEN",
-   "line": 49,
+   "line": 44,
    "value_type": "Tuple",
    "value_preview": "('relatie', 'spin')",
    "explanation": ""
   },
   {
    "name": "LEES_TIPS",
-   "line": 50,
+   "line": 45,
    "value_type": "Dict",
    "value_preview": "{'schrijven': 'Schrijf eerst de miljoenen, dan de duizendtallen, dan …",
    "explanation": ""
   },
   {
    "name": "REGELS",
-   "line": 362,
+   "line": 357,
    "value_type": "Dict",
    "value_preview": "{2: 'het laatste cijfer is even (0, 2, 4, 6 of 8)', 3: 'de som van de…",
    "explanation": "Divisibility rules in words by divisor."
   },
   {
    "name": "REST_KENMERK",
-   "line": 487,
+   "line": 482,
    "value_type": "Dict",
    "value_preview": "{2: 'Kijk naar het laatste cijfer', 5: 'Kijk naar het laatste cijfer'…",
    "explanation": ""
   },
   {
    "name": "VERGELIJK_SOORTEN",
-   "line": 509,
+   "line": 504,
    "value_type": "Tuple",
    "value_preview": "('vergelijk', 'klopt', 'grootste', 'orden')",
    "explanation": ""
   },
   {
    "name": "DOOR_ELKAAR",
-   "line": 580,
+   "line": 575,
    "value_type": "Call",
    "value_preview": "sorted({Fraction(t, n) for n in (2, 4, 5, 8, 10, 20, 25) for t in ran…",
    "explanation": ""
   },
   {
    "name": "VORMEN",
-   "line": 582,
+   "line": 577,
    "value_type": "Tuple",
    "value_preview": "('breuk', 'procent', 'komma')",
    "explanation": ""
   },
   {
    "name": "TEL_SOORTEN",
-   "line": 602,
+   "line": 597,
    "value_type": "Tuple",
    "value_preview": "('rij', 'voor_na', 'afstand', 'patroon', 'figuur')",
    "explanation": ""
   },
   {
    "name": "PATRONEN",
-   "line": 604,
+   "line": 599,
    "value_type": "Tuple",
    "value_preview": "('maal', 'groei', 'afwissel')",
    "explanation": ""
   },
   {
    "name": "SPIEKBRIEF",
-   "line": 1017,
+   "line": 1012,
    "value_type": "List",
    "value_preview": "[('PLAATSWAARDE', 'accent'), (' M HD TD D H T E , t h d', 'bold'), ('…",
    "explanation": "The cheat sheet of the domain."
   },
   {
    "name": "PLAATSWAARDE",
-   "line": 1071,
+   "line": 1066,
    "value_type": "Call",
    "value_preview": "Plaatswaarde()",
    "explanation": "The one instance of the place-value topic."
   },
   {
    "name": "GETALLENKENNIS",
-   "line": 1072,
+   "line": 1067,
    "value_type": "Call",
    "value_preview": "Getallenkennis()",
    "explanation": ""
   },
   {
    "name": "AFRONDEN",
-   "line": 1073,
+   "line": 1068,
    "value_type": "Call",
    "value_preview": "Afronden()",
    "explanation": "The one instance of the rounding topic."
   },
   {
    "name": "DEELBAARHEID",
-   "line": 1074,
+   "line": 1069,
    "value_type": "Call",
    "value_preview": "Deelbaarheid()",
    "explanation": "The one instance of the divisibility topic."
   },
   {
    "name": "GETALLENLIJN",
-   "line": 1075,
+   "line": 1070,
    "value_type": "Call",
    "value_preview": "GetallenlijnOnderwerp()",
    "explanation": "The one instance of the number-line topic."
   },
   {
    "name": "ALLE",
-   "line": 1076,
+   "line": 1071,
    "value_type": "List",
    "value_preview": "[PLAATSWAARDE, GETALLENKENNIS, AFRONDEN, DEELBAARHEID, GETALLENLIJN]",
    "explanation": "List of the four topics of this domain."
@@ -257,7 +257,7 @@
   {
    "name": "_Getallen",
    "qualname": "_Getallen",
-   "lines": [41, 43],
+   "lines": [36, 38],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "",
@@ -269,7 +269,7 @@
      "name": "spiekbrief",
      "qualname": "_Getallen.spiekbrief",
      "kind": "method",
-     "lines": [42, 43],
+     "lines": [37, 38],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -288,28 +288,28 @@
   {
    "name": "Plaatswaarde",
    "qualname": "Plaatswaarde",
-   "lines": [103, 305],
+   "lines": [98, 300],
    "bases": ["_Getallen"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.getallen.plaatswaarde: place value.",
    "attributes": [
-    {"name": "id", "line": 104, "scope": "class", "value_preview": "'wiskunde.getallen.plaatswaarde'"},
-    {"name": "naam", "line": 105, "scope": "class", "value_preview": "'Plaatswaarde'"},
-    {"name": "spiek_kop", "line": 106, "scope": "class", "value_preview": "'PLAATSWAARDE'"},
+    {"name": "id", "line": 99, "scope": "class", "value_preview": "'wiskunde.getallen.plaatswaarde'"},
+    {"name": "naam", "line": 100, "scope": "class", "value_preview": "'Plaatswaarde'"},
+    {"name": "spiek_kop", "line": 101, "scope": "class", "value_preview": "'PLAATSWAARDE'"},
     {
      "name": "omschrijving",
-     "line": 107,
+     "line": 102,
      "scope": "class",
      "value_preview": "'elk cijfer, lezen en schrijven, miljoen'"
     },
     {
      "name": "denkfouten",
-     "line": 108,
+     "line": 103,
      "scope": "class",
      "value_preview": "{'cijfer_ipv_waarde': 'het cijfer gegeven in plaats van zij…"
     },
-    {"name": "vast", "line": 114, "scope": "class", "value_preview": "('soort',)"}
+    {"name": "vast", "line": 109, "scope": "class", "value_preview": "('soort',)"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -317,7 +317,7 @@
      "name": "maak_met",
      "qualname": "Plaatswaarde.maak_met",
      "kind": "method",
-     "lines": [116, 150],
+     "lines": [111, 145],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -329,29 +329,29 @@
      "docstring": "",
      "explanation": "Makes one of three question kinds: which digit stands at a place, how much a digit is worth, or compose a number from its place values (shuffled); digits and decimals follow the leerlijn.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [136, 142, 150]},
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [126, 137, 139]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [127, 136, 142, 150]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_lezen", "lines": [119]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [148]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_cijfer_op", "lines": [131, 133, 144]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_getal", "lines": [130]},
-      {"target": "leeravontuur/kern/wiskunde/relaties.py::maak", "lines": [121]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [131, 137, 145]},
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [121, 132, 134]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [122, 131, 137, 145]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_lezen", "lines": [114]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [143]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_cijfer_op", "lines": [126, 128, 139]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_getal", "lines": [125]},
+      {"target": "leeravontuur/kern/wiskunde/relaties.py::maak", "lines": [116]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [137, 142], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [132, 137], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".randint", ".scaleb", ".shuffle", "enumerate", "len", "max", "range", "str", "sum"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [148]}
+      {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [143]}
      ]
     },
     {
      "name": "uitleg",
      "qualname": "Plaatswaarde.uitleg",
      "kind": "method",
-     "lines": [152, 168],
+     "lines": [147, 163],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -361,13 +361,13 @@
      "docstring": "",
      "explanation": "Explanation per kind: the digits in a place table, the value as digit x place, or the composed number with zeros for empty places.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [161, 165, 167]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg_lezen", "lines": [155]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_cijfer_op", "lines": [159, 161, 163]},
-      {"target": "leeravontuur/kern/wiskunde/relaties.py::uitleg", "lines": [157]}
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [156, 160, 162]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg_lezen", "lines": [150]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_cijfer_op", "lines": [154, 156, 158]},
+      {"target": "leeravontuur/kern/wiskunde/relaties.py::uitleg", "lines": [152]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [158, 165], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [153, 160], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".scaleb", "range"],
      "dynamic": [],
@@ -377,7 +377,7 @@
      "name": "tip",
      "qualname": "Plaatswaarde.tip",
      "kind": "method",
-     "lines": [170, 175],
+     "lines": [165, 170],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -387,7 +387,7 @@
      "docstring": "",
      "explanation": "Count from the comma (or from the right): E, T, H, D ... and after the comma t, h, d.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/relaties.py::tip", "lines": [174]}
+      {"target": "leeravontuur/kern/wiskunde/relaties.py::tip", "lines": [169]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -398,7 +398,7 @@
      "name": "diagnose",
      "qualname": "Plaatswaarde.diagnose",
      "kind": "method",
-     "lines": [177, 190],
+     "lines": [172, 185],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -409,12 +409,12 @@
      "docstring": "",
      "explanation": "Recognises giving the digit instead of its value, or the digit one place to the side.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose_lezen", "lines": [182]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_cijfer_op", "lines": [186, 188]},
-      {"target": "leeravontuur/kern/wiskunde/relaties.py::diagnose", "lines": [184]}
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose_lezen", "lines": [177]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_cijfer_op", "lines": [181, 183]},
+      {"target": "leeravontuur/kern/wiskunde/relaties.py::diagnose", "lines": [179]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [185], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [180], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -424,7 +424,7 @@
      "name": "maak_lezen",
      "qualname": "Plaatswaarde.maak_lezen",
      "kind": "method",
-     "lines": [192, 250],
+     "lines": [187, 245],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "soort", "kind": "positional", "default": null, "annotation": null},
@@ -436,21 +436,21 @@
      "docstring": "",
      "explanation": "Makes a reading or writing question (words ↔ digits).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [244, 246]},
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [207, 217, 246]},
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [239, 241]},
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [202, 212, 241]},
       {
        "target": "leeravontuur/kern/getalwoorden.py::in_woorden",
-       "lines": [197, 200, 204, 207, 212, 213, 216, 218]
+       "lines": [192, 195, 199, 202, 207, 208, 211, 213]
       },
-      {"target": "leeravontuur/kern/getalwoorden.py::romeins", "lines": [250]},
-      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [218]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [200, 207, 217, 235, 244, 246, 250]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_aaneen", "lines": [231]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_buren_van", "lines": [212]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_met_nullen", "lines": [196, 203, 211]}
+      {"target": "leeravontuur/kern/getalwoorden.py::romeins", "lines": [245]},
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [213]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [195, 202, 212, 230, 239, 241, 245]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_aaneen", "lines": [226]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_buren_van", "lines": [207]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_met_nullen", "lines": [191, 198, 206]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [200, 207, 217, 235, 239, 241, 250], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [195, 202, 212, 230, 234, 236, 245], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [
       ".choice",
@@ -469,14 +469,14 @@
      ],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [119]}
+      {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [114]}
      ]
     },
     {
      "name": "uitleg_lezen",
      "qualname": "Plaatswaarde.uitleg_lezen",
      "kind": "method",
-     "lines": [252, 273],
+     "lines": [247, 268],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -486,25 +486,25 @@
      "docstring": "",
      "explanation": "The explanation of a reading or writing question.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [265]},
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [257, 260, 261, 264, 265]},
-      {"target": "leeravontuur/kern/getalwoorden.py::in_woorden", "lines": [257]},
-      {"target": "leeravontuur/kern/getalwoorden.py::romeins", "lines": [273]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [260]},
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [252, 255, 256, 259, 260]},
+      {"target": "leeravontuur/kern/getalwoorden.py::in_woorden", "lines": [252]},
+      {"target": "leeravontuur/kern/getalwoorden.py::romeins", "lines": [268]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [257, 260, 263, 264, 265], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [252, 255, 258, 259, 260], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg", "lines": [155]}
+      {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg", "lines": [150]}
      ]
     },
     {
      "name": "lees_vraag",
      "qualname": "Plaatswaarde.lees_vraag",
      "kind": "method",
-     "lines": [275, 278],
+     "lines": [270, 273],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -515,8 +515,8 @@
      "docstring": "",
      "explanation": "Reads a typed number word, else the normal reading.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [278]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::lees_getalwoord", "lines": [277]}
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [273]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::lees_getalwoord", "lines": [272]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
@@ -527,7 +527,7 @@
      "name": "diagnose_lezen",
      "qualname": "Plaatswaarde.diagnose_lezen",
      "kind": "method",
-     "lines": [280, 301],
+     "lines": [275, 296],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -538,26 +538,26 @@
      "docstring": "",
      "explanation": "The misconception of a reading question (digits typed instead of words, or a known error).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [287]},
-      {"target": "leeravontuur/kern/getalwoorden.py::in_woorden", "lines": [285, 298]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_aaneen", "lines": [294]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_buren_van", "lines": [285, 298]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_woordvorm", "lines": [285]}
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [282]},
+      {"target": "leeravontuur/kern/getalwoorden.py::in_woorden", "lines": [280, 293]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_aaneen", "lines": [289]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_buren_van", "lines": [280, 293]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_woordvorm", "lines": [280]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [287], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [282], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".to_integral_value", "any", "int", "isinstance", "len", "next", "str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose", "lines": [182]}
+      {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose", "lines": [177]}
      ]
     },
     {
      "name": "onderwerp_van_sleutel",
      "qualname": "Plaatswaarde.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [303, 305],
+     "lines": [298, 300],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -577,28 +577,28 @@
   {
    "name": "Afronden",
    "qualname": "Afronden",
-   "lines": [310, 357],
+   "lines": [305, 352],
    "bases": ["_Getallen"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.getallen.afronden: rounding.",
    "attributes": [
-    {"name": "id", "line": 311, "scope": "class", "value_preview": "'wiskunde.getallen.afronden'"},
-    {"name": "naam", "line": 312, "scope": "class", "value_preview": "'Afronden'"},
-    {"name": "spiek_kop", "line": 313, "scope": "class", "value_preview": "'AFRONDEN'"},
+    {"name": "id", "line": 306, "scope": "class", "value_preview": "'wiskunde.getallen.afronden'"},
+    {"name": "naam", "line": 307, "scope": "class", "value_preview": "'Afronden'"},
+    {"name": "spiek_kop", "line": 308, "scope": "class", "value_preview": "'AFRONDEN'"},
     {
      "name": "omschrijving",
-     "line": 314,
+     "line": 309,
      "scope": "class",
      "value_preview": "'op tientallen, honderdtallen … en tienden'"
     },
     {
      "name": "denkfouten",
-     "line": 315,
+     "line": 310,
      "scope": "class",
      "value_preview": "{'afgekapt': 'afgekapt in plaats van afgerond', 'verkeerde_…"
     },
-    {"name": "vast", "line": 316, "scope": "class", "value_preview": "('k',)"}
+    {"name": "vast", "line": 311, "scope": "class", "value_preview": "('k',)"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -606,7 +606,7 @@
      "name": "maak_met",
      "qualname": "Afronden.maak_met",
      "kind": "method",
-     "lines": [318, 326],
+     "lines": [313, 321],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -618,13 +618,13 @@
      "docstring": "",
      "explanation": "Makes a rounding question for a place (from the leerlijn or repetition data), with enough digits before or after the comma.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [325]},
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [325]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [325]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_getal", "lines": [322]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [320]},
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [320]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [320]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_getal", "lines": [317]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [323], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [318], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".normalize", ".quantize", ".randint", ".scaleb", "max", "str"],
      "dynamic": [],
@@ -634,7 +634,7 @@
      "name": "uitleg",
      "qualname": "Afronden.uitleg",
      "kind": "method",
-     "lines": [328, 334],
+     "lines": [323, 329],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -644,11 +644,11 @@
      "docstring": "",
      "explanation": "Look at the digit right of the place: 5 or more rounds up, less rounds down; shows the result.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [334]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_cijfer_op", "lines": [330]}
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [329]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_cijfer_op", "lines": [325]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [329], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [324], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -658,7 +658,7 @@
      "name": "tip",
      "qualname": "Afronden.tip",
      "kind": "method",
-     "lines": [336, 337],
+     "lines": [331, 332],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -677,7 +677,7 @@
      "name": "diagnose",
      "qualname": "Afronden.diagnose",
      "kind": "method",
-     "lines": [339, 348],
+     "lines": [334, 343],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -689,7 +689,7 @@
      "explanation": "Recognises truncating instead of rounding, and rounding at a neighbouring place.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "D", "lines": [342, 346], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [337, 341], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".quantize", ".scaleb"],
      "dynamic": [],
@@ -699,7 +699,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "Afronden.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [350, 357],
+     "lines": [345, 352],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -719,28 +719,28 @@
   {
    "name": "Deelbaarheid",
    "qualname": "Deelbaarheid",
-   "lines": [383, 484],
+   "lines": [378, 479],
    "bases": ["_Getallen"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.getallen.deelbaarheid: divisibility, primes, divisors, gcd, lcm.",
    "attributes": [
-    {"name": "id", "line": 384, "scope": "class", "value_preview": "'wiskunde.getallen.deelbaarheid'"},
-    {"name": "naam", "line": 385, "scope": "class", "value_preview": "'Deelbaarheid'"},
-    {"name": "spiek_kop", "line": 386, "scope": "class", "value_preview": "'DEELBAAR DOOR …'"},
+    {"name": "id", "line": 379, "scope": "class", "value_preview": "'wiskunde.getallen.deelbaarheid'"},
+    {"name": "naam", "line": 380, "scope": "class", "value_preview": "'Deelbaarheid'"},
+    {"name": "spiek_kop", "line": 381, "scope": "class", "value_preview": "'DEELBAAR DOOR …'"},
     {
      "name": "omschrijving",
-     "line": 387,
+     "line": 382,
      "scope": "class",
      "value_preview": "'kenmerken, delers, priemgetallen, ggd, kgv'"
     },
     {
      "name": "denkfouten",
-     "line": 388,
+     "line": 383,
      "scope": "class",
      "value_preview": "{'kenmerk': 'het kenmerk van deelbaarheid verkeerd toegepas…"
     },
-    {"name": "vast", "line": 389, "scope": "class", "value_preview": "('soort', 'deler')"}
+    {"name": "vast", "line": 384, "scope": "class", "value_preview": "('soort', 'deler')"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -748,7 +748,7 @@
      "name": "maak_met",
      "qualname": "Deelbaarheid.maak_met",
      "kind": "method",
-     "lines": [391, 425],
+     "lines": [386, 420],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -760,13 +760,13 @@
      "docstring": "",
      "explanation": "Makes one of five kinds: divisible by a number (yes/no), prime (yes/no), number of divisors, gcd, lcm.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [401, 408]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [401, 408, 413, 418, 422, 424]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_delers", "lines": [418]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_priem", "lines": [414]}
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [396, 403]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [396, 403, 408, 413, 417, 419]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_delers", "lines": [413]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_priem", "lines": [409]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [401, 408, 409, 418, 423, 425], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [396, 403, 404, 413, 418, 420], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".randint", ".random", ".sample", "len", "math.gcd", "max"],
      "dynamic": [],
@@ -776,7 +776,7 @@
      "name": "uitleg",
      "qualname": "Deelbaarheid.uitleg",
      "kind": "method",
-     "lines": [427, 459],
+     "lines": [422, 454],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -786,14 +786,14 @@
      "docstring": "",
      "explanation": "Explains with the rule of divisibility (digit sum where relevant), the factor pair, the lists of divisors or multiples.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [437]},
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [437]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_delers", "lines": [449, 454]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_priem", "lines": [443]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_uitleg_rest", "lines": [440]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [432]},
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [432]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_delers", "lines": [444, 449]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_priem", "lines": [438]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_uitleg_rest", "lines": [435]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [437], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [432], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["int", "len", "map", "math.gcd", "next", "range", "str", "sum"],
      "dynamic": [],
@@ -803,7 +803,7 @@
      "name": "tip",
      "qualname": "Deelbaarheid.tip",
      "kind": "method",
-     "lines": [461, 469],
+     "lines": [456, 464],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -822,7 +822,7 @@
      "name": "diagnose",
      "qualname": "Deelbaarheid.diagnose",
      "kind": "method",
-     "lines": [471, 476],
+     "lines": [466, 471],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -842,7 +842,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "Deelbaarheid.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [478, 484],
+     "lines": [473, 479],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -862,7 +862,7 @@
   {
    "name": "_TelSoorten",
    "qualname": "_TelSoorten",
-   "lines": [607, 740],
+   "lines": [602, 735],
    "bases": [],
    "decorators": [],
    "docstring": "Tellen op de getallenlijn (C1, 0.47): een getallenrij (wat komt erna, wat ontbreekt?), net voor of net na een getal (ook in tienden), en de afstand tussen twee getallen (ook over nul).",
@@ -874,7 +874,7 @@
      "name": "maak_tellen",
      "qualname": "_TelSoorten.maak_tellen",
      "kind": "method",
-     "lines": [611, 683],
+     "lines": [606, 678],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "soort", "kind": "positional", "default": null, "annotation": null},
@@ -886,16 +886,16 @@
      "docstring": "",
      "explanation": "Makes a counting question (sequence, just before or after, distance, figure pattern).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [630, 671, 682]},
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [628, 653, 670]},
-      {"target": "leeravontuur/kern/modellen.py::Getallenlijn", "lines": [681]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [630, 655, 671, 682]},
-      {"target": "leeravontuur/kern/wiskunde/figuurpatronen.py::maak", "lines": [614]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [625, 666, 677]},
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [623, 648, 665]},
+      {"target": "leeravontuur/kern/modellen.py::Getallenlijn", "lines": [676]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [625, 650, 666, 677]},
+      {"target": "leeravontuur/kern/wiskunde/figuurpatronen.py::maak", "lines": [609]}
      ],
      "unresolved_calls": [
       {
        "expr": "D",
-       "lines": [616, 617, 618, 653, 656, 660, 661, 663, 665, 681, 682, 683],
+       "lines": [611, 612, 613, 648, 651, 655, 656, 658, 660, 676, 677, 678],
        "candidates": [],
        "candidates_count": 0
       }
@@ -916,14 +916,14 @@
      ],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.maak_met", "lines": [901]}
+      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.maak_met", "lines": [896]}
      ]
     },
     {
      "name": "uitleg_tellen",
      "qualname": "_TelSoorten.uitleg_tellen",
      "kind": "method",
-     "lines": [685, 708],
+     "lines": [680, 703],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -933,24 +933,24 @@
      "docstring": "",
      "explanation": "The explanation of a counting question.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [699, 703, 707, 708]},
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [690, 700, 703]},
-      {"target": "leeravontuur/kern/wiskunde/figuurpatronen.py::uitleg", "lines": [688]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [694, 698, 702, 703]},
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [685, 695, 698]},
+      {"target": "leeravontuur/kern/wiskunde/figuurpatronen.py::uitleg", "lines": [683]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [690, 698, 700, 702, 707, 708], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [685, 693, 695, 697, 702, 703], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.uitleg", "lines": [958]}
+      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.uitleg", "lines": [953]}
      ]
     },
     {
      "name": "tip_tellen",
      "qualname": "_TelSoorten.tip_tellen",
      "kind": "method",
-     "lines": [710, 721],
+     "lines": [705, 716],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -960,20 +960,20 @@
      "docstring": "",
      "explanation": "The tip of a counting question.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/figuurpatronen.py::tip", "lines": [713]}
+      {"target": "leeravontuur/kern/wiskunde/figuurpatronen.py::tip", "lines": [708]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.tip", "lines": [985]}
+      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.tip", "lines": [980]}
      ]
     },
     {
      "name": "diagnose_tellen",
      "qualname": "_TelSoorten.diagnose_tellen",
      "kind": "method",
-     "lines": [723, 740],
+     "lines": [718, 735],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -984,15 +984,15 @@
      "docstring": "",
      "explanation": "The misconception of a counting question.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/figuurpatronen.py::diagnose", "lines": [726]}
+      {"target": "leeravontuur/kern/wiskunde/figuurpatronen.py::diagnose", "lines": [721]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [732, 736, 738], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [727, 731, 733], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.diagnose", "lines": [996]}
+      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.diagnose", "lines": [991]}
      ]
     }
    ]
@@ -1000,7 +1000,7 @@
   {
    "name": "_VergelijkSoorten",
    "qualname": "_VergelijkSoorten",
-   "lines": [743, 877],
+   "lines": [738, 872],
    "bases": [],
    "decorators": [],
    "docstring": "De vergelijk-soorten voor de getallenlijn (mengklasse).",
@@ -1008,7 +1008,7 @@
    "attributes": [
     {
      "name": "denkfouten",
-     "line": 746,
+     "line": 741,
      "scope": "class",
      "value_preview": "{'langer_is_groter': 'een kommagetal met meer cijfers na de…"
     }
@@ -1019,7 +1019,7 @@
      "name": "maak_vergelijk",
      "qualname": "_VergelijkSoorten.maak_vergelijk",
      "kind": "method",
-     "lines": [751, 784],
+     "lines": [746, 779],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "soort", "kind": "positional", "default": null, "annotation": null},
@@ -1031,32 +1031,32 @@
      "docstring": "Een vraag van een vergelijk-soort (VERGELIJK_SOORTEN). ≤ en ≥ mogen waar \"klopt\" in de leerlijn staat; vanaf de negatieve getallen (5de) ook 5 getallen ordenen en van groot naar klein.",
      "explanation": "Makes a comparison question; ≤ and ≥ where the learning line allows, ordering 5 numbers and large to small from the 5th.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [760, 767]},
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [760, 768, 771, 774, 780]},
-      {"target": "leeravontuur/kern/modellen.py::Ordenlijst", "lines": [784]},
-      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [778]},
-      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [783]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [760, 767, 776, 783]},
-      {"target": "leeravontuur/kern/onderwerp.py::teken_klopt", "lines": [768]},
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [755, 762]},
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [755, 763, 766, 769, 775]},
+      {"target": "leeravontuur/kern/modellen.py::Ordenlijst", "lines": [779]},
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [773]},
+      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [778]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [755, 762, 771, 778]},
+      {"target": "leeravontuur/kern/onderwerp.py::teken_klopt", "lines": [763]},
       {
        "target": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten._vergelijk_door_elkaar",
-       "lines": [756]
+       "lines": [751]
       },
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_reeks", "lines": [758, 763, 770]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_teken", "lines": [761]}
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_reeks", "lines": [753, 758, 765]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_teken", "lines": [756]}
      ],
      "unresolved_calls": [],
      "external_calls": [".random", "max", "min", "sorted", "str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.maak_met", "lines": [899]}
+      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.maak_met", "lines": [894]}
      ]
     },
     {
      "name": "_vergelijk_door_elkaar",
      "qualname": "_VergelijkSoorten._vergelijk_door_elkaar",
      "kind": "method",
-     "lines": [786, 805],
+     "lines": [781, 800],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "soort", "kind": "positional", "default": null, "annotation": null},
@@ -1068,25 +1068,25 @@
      "docstring": "Breuk, procent en kommagetal door elkaar: welk teken, het grootste (kleinste), of ordenen.",
      "explanation": "Fraction, percent and decimal mixed: which sign, the largest or smallest, or ordering.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Ordenlijst", "lines": [805]},
-      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [802]},
-      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [805]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [792, 800, 804]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_door_elkaar", "lines": [789, 794]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_teken", "lines": [792]}
+      {"target": "leeravontuur/kern/modellen.py::Ordenlijst", "lines": [800]},
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [797]},
+      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [800]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [787, 795, 799]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_door_elkaar", "lines": [784, 789]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_teken", "lines": [787]}
      ],
      "unresolved_calls": [],
      "external_calls": [".random", "sorted", "str", "zip"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.maak_vergelijk", "lines": [756]}
+      {"caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.maak_vergelijk", "lines": [751]}
      ]
     },
     {
      "name": "_uitleg_door_elkaar",
      "qualname": "_VergelijkSoorten._uitleg_door_elkaar",
      "kind": "method",
-     "lines": [807, 814],
+     "lines": [802, 809],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1096,23 +1096,23 @@
      "docstring": "",
      "explanation": "Explains a mixed-form comparison by turning everything into decimals.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [809, 813]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_teken", "lines": [813]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [804, 808]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_teken", "lines": [808]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [808], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [803], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["zip"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.uitleg_vergelijk", "lines": [834]}
+      {"caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.uitleg_vergelijk", "lines": [829]}
      ]
     },
     {
      "name": "nakijken",
      "qualname": "_VergelijkSoorten.nakijken",
      "kind": "method",
-     "lines": [816, 819],
+     "lines": [811, 814],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -1123,18 +1123,18 @@
      "docstring": "",
      "explanation": "Marks a comparison: ≤ and ≥ also count when they are true.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::teken_klopt", "lines": [818]}
+      {"target": "leeravontuur/kern/onderwerp.py::teken_klopt", "lines": [813]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [818], "candidates": [], "candidates_count": 0},
-      {"expr": "super().nakijken", "lines": [819], "candidates": [], "candidates_count": 22}
+      {"expr": "D", "lines": [813], "candidates": [], "candidates_count": 0},
+      {"expr": "super().nakijken", "lines": [814], "candidates": [], "candidates_count": 22}
      ],
      "external_calls": ["super"],
      "dynamic": [],
      "called_by": [
       {
        "caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.diagnose_vergelijk",
-       "lines": [855]
+       "lines": [850]
       }
      ]
     },
@@ -1142,7 +1142,7 @@
      "name": "tip_vergelijk",
      "qualname": "_VergelijkSoorten.tip_vergelijk",
      "kind": "method",
-     "lines": [821, 829],
+     "lines": [816, 824],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1156,14 +1156,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.tip", "lines": [983]}
+      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.tip", "lines": [978]}
      ]
     },
     {
      "name": "uitleg_vergelijk",
      "qualname": "_VergelijkSoorten.uitleg_vergelijk",
      "kind": "method",
-     "lines": [831, 844],
+     "lines": [826, 839],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1173,28 +1173,28 @@
      "docstring": "",
      "explanation": "The explanation of a comparison question.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [837, 840, 841]},
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [832, 835, 836]},
       {
        "target": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten._uitleg_door_elkaar",
-       "lines": [834]
+       "lines": [829]
       },
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten._waarom", "lines": [837, 844]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_teken", "lines": [837, 840]}
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten._waarom", "lines": [832, 839]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_teken", "lines": [832, 835]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [836, 839, 843], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [831, 834, 838], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["sorted"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.uitleg", "lines": [956]}
+      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.uitleg", "lines": [951]}
      ]
     },
     {
      "name": "_waarom",
      "qualname": "_VergelijkSoorten._waarom",
      "kind": "method",
-     "lines": [846, 851],
+     "lines": [841, 846],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "a", "kind": "positional", "default": null, "annotation": null},
@@ -1205,7 +1205,7 @@
      "docstring": "",
      "explanation": "Why one number is larger (negatives, different number of decimals, …).",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_cijfers", "lines": [849]}
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_cijfers", "lines": [844]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1213,7 +1213,7 @@
      "called_by": [
       {
        "caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.uitleg_vergelijk",
-       "lines": [837, 844]
+       "lines": [832, 839]
       }
      ]
     },
@@ -1221,7 +1221,7 @@
      "name": "diagnose_vergelijk",
      "qualname": "_VergelijkSoorten.diagnose_vergelijk",
      "kind": "method",
-     "lines": [853, 877],
+     "lines": [848, 872],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -1232,19 +1232,19 @@
      "docstring": "",
      "explanation": "The misconception of a wrong comparison.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [869]},
-      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [874]},
-      {"target": "leeravontuur/kern/onderwerp.py::teken_klopt", "lines": [865]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.nakijken", "lines": [855]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_cijfers", "lines": [865, 870, 871]}
+      {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [864]},
+      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [869]},
+      {"target": "leeravontuur/kern/onderwerp.py::teken_klopt", "lines": [860]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.nakijken", "lines": [850]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_cijfers", "lines": [860, 865, 866]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [862, 868], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [857, 863], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["list", "max", "min", "next", "reversed"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.diagnose", "lines": [994]}
+      {"caller": "leeravontuur/kern/wiskunde/getallen.py::GetallenlijnOnderwerp.diagnose", "lines": [989]}
      ]
     }
    ]
@@ -1252,28 +1252,28 @@
   {
    "name": "GetallenlijnOnderwerp",
    "qualname": "GetallenlijnOnderwerp",
-   "lines": [883, 1014],
+   "lines": [878, 1009],
    "bases": ["_TelSoorten", "_VergelijkSoorten", "_Getallen"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.getallen.getallenlijn: reading and pointing out on the number line, jumps, thermometer.",
    "attributes": [
-    {"name": "id", "line": 884, "scope": "class", "value_preview": "'wiskunde.getallen.getallenlijn'"},
-    {"name": "naam", "line": 885, "scope": "class", "value_preview": "'Getallenlijn'"},
-    {"name": "spiek_kop", "line": 886, "scope": "class", "value_preview": "'GETALLENLIJN'"},
+    {"name": "id", "line": 879, "scope": "class", "value_preview": "'wiskunde.getallen.getallenlijn'"},
+    {"name": "naam", "line": 880, "scope": "class", "value_preview": "'Getallenlijn'"},
+    {"name": "spiek_kop", "line": 881, "scope": "class", "value_preview": "'GETALLENLIJN'"},
     {
      "name": "omschrijving",
-     "line": 887,
+     "line": 882,
      "scope": "class",
      "value_preview": "'aflezen, tellen, vergelijken, ordenen'"
     },
     {
      "name": "denkfouten",
-     "line": 888,
+     "line": 883,
      "scope": "class",
      "value_preview": "{'streepje_ernaast': 'één streepje ernaast', 'niet_ingezoom…"
     },
-    {"name": "vast", "line": 894, "scope": "class", "value_preview": "('soort',)"}
+    {"name": "vast", "line": 889, "scope": "class", "value_preview": "('soort',)"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -1281,7 +1281,7 @@
      "name": "maak_met",
      "qualname": "GetallenlijnOnderwerp.maak_met",
      "kind": "method",
-     "lines": [896, 950],
+     "lines": [891, 945],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -1293,16 +1293,16 @@
      "docstring": "",
      "explanation": "Makes a number-line question: read the arrow, point out a number (sometimes between ticks, needing zoom), a jump (plus right, minus left) or a temperature change on a thermometer.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [918, 926, 940, 949]},
-      {"target": "leeravontuur/kern/modellen.py::Getallenlijn", "lines": [913, 938, 946]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [918, 926, 940, 948]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_TelSoorten.maak_tellen", "lines": [901]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.maak_vergelijk", "lines": [899]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [913, 921, 935, 944]},
+      {"target": "leeravontuur/kern/modellen.py::Getallenlijn", "lines": [908, 933, 941]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [913, 921, 935, 943]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_TelSoorten.maak_tellen", "lines": [896]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.maak_vergelijk", "lines": [894]}
      ],
      "unresolved_calls": [
       {
        "expr": "D",
-       "lines": [906, 907, 909, 910, 921, 938, 940, 941, 946, 949],
+       "lines": [901, 902, 904, 905, 916, 933, 935, 936, 941, 944],
        "candidates": [],
        "candidates_count": 0
       }
@@ -1315,7 +1315,7 @@
      "name": "uitleg",
      "qualname": "GetallenlijnOnderwerp.uitleg",
      "kind": "method",
-     "lines": [952, 978],
+     "lines": [947, 973],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1325,14 +1325,14 @@
      "docstring": "",
      "explanation": "Explains per kind: tick size and counting, zooming in, the jump steps, warmer is up and colder is down.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [960, 961, 963, 966, 967, 968, 973, 974, 977]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_TelSoorten.uitleg_tellen", "lines": [958]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.uitleg_vergelijk", "lines": [956]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [955, 956, 958, 961, 962, 963, 968, 969, 972]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_TelSoorten.uitleg_tellen", "lines": [953]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.uitleg_vergelijk", "lines": [951]}
      ],
      "unresolved_calls": [
       {
        "expr": "D",
-       "lines": [960, 963, 964, 965, 966, 967, 973, 974, 977],
+       "lines": [955, 958, 959, 960, 961, 962, 968, 969, 972],
        "candidates": [],
        "candidates_count": 0
       }
@@ -1345,7 +1345,7 @@
      "name": "tip",
      "qualname": "GetallenlijnOnderwerp.tip",
      "kind": "method",
-     "lines": [980, 990],
+     "lines": [975, 985],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1355,8 +1355,8 @@
      "docstring": "",
      "explanation": "Per kind: look at the value of a tick, move the arrow and zoom with + and -, or draw the jump in your mind.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_TelSoorten.tip_tellen", "lines": [985]},
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.tip_vergelijk", "lines": [983]}
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_TelSoorten.tip_tellen", "lines": [980]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.tip_vergelijk", "lines": [978]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1367,7 +1367,7 @@
      "name": "diagnose",
      "qualname": "GetallenlijnOnderwerp.diagnose",
      "kind": "method",
-     "lines": [992, 1010],
+     "lines": [987, 1005],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -1378,14 +1378,14 @@
      "docstring": "",
      "explanation": "Recognises not zooming in, one tick off, and jumping or changing temperature in the wrong direction.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/getallen.py::_TelSoorten.diagnose_tellen", "lines": [996]},
+      {"target": "leeravontuur/kern/wiskunde/getallen.py::_TelSoorten.diagnose_tellen", "lines": [991]},
       {
        "target": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.diagnose_vergelijk",
-       "lines": [994]
+       "lines": [989]
       }
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [1001, 1002, 1004], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [996, 997, 999], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["abs"],
      "dynamic": [],
@@ -1395,7 +1395,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "GetallenlijnOnderwerp.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [1012, 1014],
+     "lines": [1007, 1009],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -1415,18 +1415,18 @@
   {
    "name": "Getallenkennis",
    "qualname": "Getallenkennis",
-   "lines": [1061, 1068],
+   "lines": [1056, 1063],
    "bases": ["Plaatswaarde"],
    "decorators": [],
    "docstring": "Alleen de getallenrelaties van Plaatswaarde (de vader, 16/12): \"75 000 is … keer 25 000\", \"… minder dan 100 000\", de spin. Dezelfde vragen, uitleg, tips en denkfouten (relaties.py); Plaatswaarde blijft zoals het is. De leerlijn (wiskunde.g…",
    "explanation": "Only the number relations of Plaatswaarde (75 000 is … less than 100 000, the spider) with its own extended Leerstof.",
    "attributes": [
-    {"name": "id", "line": 1065, "scope": "class", "value_preview": "'wiskunde.getallen.getallenkennis'"},
-    {"name": "naam", "line": 1066, "scope": "class", "value_preview": "'Getallenkennis'"},
-    {"name": "spiek_kop", "line": 1067, "scope": "class", "value_preview": "'GETALLENKENNIS'"},
+    {"name": "id", "line": 1060, "scope": "class", "value_preview": "'wiskunde.getallen.getallenkennis'"},
+    {"name": "naam", "line": 1061, "scope": "class", "value_preview": "'Getallenkennis'"},
+    {"name": "spiek_kop", "line": 1062, "scope": "class", "value_preview": "'GETALLENKENNIS'"},
     {
      "name": "omschrijving",
-     "line": 1068,
+     "line": 1063,
      "scope": "class",
      "value_preview": "'75 000 is … minder dan 100 000, de spin'"
     }
@@ -1440,7 +1440,7 @@
    "name": "_getal",
    "qualname": "_getal",
    "kind": "function",
-   "lines": [28, 34],
+   "lines": [23, 29],
    "params": [
     {"name": "rng", "kind": "positional", "default": null, "annotation": null},
     {"name": "cijfers", "kind": "positional", "default": null, "annotation": null},
@@ -1453,7 +1453,7 @@
    "explanation": "A random number with the given digits before the comma and decimals after it, preferably with all digits different (tries up to 100 times).",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "D", "lines": [34], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [29], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [".randint", ".scaleb", "len", "range", "set", "str"],
    "dynamic": [],
@@ -1464,16 +1464,16 @@
     {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Optellen.maak_met", "lines": [303]},
     {"caller": "leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.maak_met", "lines": [563]},
     {"caller": "leeravontuur/kern/wiskunde/cijferen.py::foutenjager_maal", "lines": [169]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Afronden.maak_met", "lines": [322]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [130]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_reeks", "lines": [560]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Afronden.maak_met", "lines": [317]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [125]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_reeks", "lines": [555]}
    ]
   },
   {
    "name": "_cijfer_op",
    "qualname": "_cijfer_op",
    "kind": "function",
-   "lines": [37, 38],
+   "lines": [32, 33],
    "params": [
     {"name": "getal", "kind": "positional", "default": null, "annotation": null},
     {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -1487,17 +1487,17 @@
    "external_calls": [".scaleb", "abs", "int"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Afronden.uitleg", "lines": [330]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose", "lines": [186, 188]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [131, 133, 144]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg", "lines": [159, 161, 163]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Afronden.uitleg", "lines": [325]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose", "lines": [181, 183]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [126, 128, 139]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg", "lines": [154, 156, 158]}
    ]
   },
   {
    "name": "_met_nullen",
    "qualname": "_met_nullen",
    "kind": "function",
-   "lines": [59, 63],
+   "lines": [54, 58],
    "params": [
     {"name": "rng", "kind": "positional", "default": null, "annotation": null},
     {"name": "cijfers", "kind": "positional", "default": null, "annotation": null}
@@ -1511,14 +1511,14 @@
    "external_calls": [".randint", ".random", "int", "range", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_lezen", "lines": [196, 203, 211]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_lezen", "lines": [191, 198, 206]}
    ]
   },
   {
    "name": "_buren_van",
    "qualname": "_buren_van",
    "kind": "function",
-   "lines": [66, 80],
+   "lines": [61, 75],
    "params": [
     {"name": "n", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1531,15 +1531,15 @@
    "external_calls": ["int", "len", "range", "set", "sorted", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose_lezen", "lines": [285, 298]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_lezen", "lines": [212]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose_lezen", "lines": [280, 293]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_lezen", "lines": [207]}
    ]
   },
   {
    "name": "_woordvorm",
    "qualname": "_woordvorm",
    "kind": "function",
-   "lines": [83, 85],
+   "lines": [78, 80],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1552,15 +1552,15 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose_lezen", "lines": [285]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::lees_getalwoord", "lines": [94]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose_lezen", "lines": [280]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::lees_getalwoord", "lines": [89]}
    ]
   },
   {
    "name": "lees_getalwoord",
    "qualname": "lees_getalwoord",
    "kind": "function",
-   "lines": [88, 94],
+   "lines": [83, 89],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
     {"name": "juist", "kind": "positional", "default": null, "annotation": null}
@@ -1570,20 +1570,20 @@
    "docstring": "Leest een getal in woorden: de juiste schrijfwijze als het (op spaties en koppeltekens na) klopt, anders de getypte tekst (voor de diagnose). None als er niets staat.",
    "explanation": "Reads a number in words: the right spelling if it matches apart from spaces and hyphens, else the typed text for the diagnosis; None if empty.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/getallen.py::_woordvorm", "lines": [94]}
+    {"target": "leeravontuur/kern/wiskunde/getallen.py::_woordvorm", "lines": [89]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.lees_vraag", "lines": [277]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.lees_vraag", "lines": [272]}
    ]
   },
   {
    "name": "_aaneen",
    "qualname": "_aaneen",
    "kind": "function",
-   "lines": [97, 100],
+   "lines": [92, 95],
    "params": [
     {"name": "delen", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1593,13 +1593,13 @@
    "explanation": "What you get by writing the pieces after each other (4 H + 13 T + 5 E → 4135): the misconception.",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "D", "lines": [100], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [95], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": ["dict", "max", "range", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose_lezen", "lines": [294]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_lezen", "lines": [231]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose_lezen", "lines": [289]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_lezen", "lines": [226]},
     {"caller": "tests/test_getallen_c1.py::TestNieuweSoorten.test_denkfouten", "lines": [67]}
    ]
   },
@@ -1607,7 +1607,7 @@
    "name": "_delers",
    "qualname": "_delers",
    "kind": "function",
-   "lines": [375, 376],
+   "lines": [370, 371],
    "params": [
     {"name": "n", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1620,15 +1620,15 @@
    "external_calls": ["range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.maak_met", "lines": [418]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.uitleg", "lines": [449, 454]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.maak_met", "lines": [413]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.uitleg", "lines": [444, 449]}
    ]
   },
   {
    "name": "_priem",
    "qualname": "_priem",
    "kind": "function",
-   "lines": [379, 380],
+   "lines": [374, 375],
    "params": [
     {"name": "n", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1641,15 +1641,15 @@
    "external_calls": ["all", "int", "range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.maak_met", "lines": [414]},
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.uitleg", "lines": [443]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.maak_met", "lines": [409]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.uitleg", "lines": [438]}
    ]
   },
   {
    "name": "_uitleg_rest",
    "qualname": "_uitleg_rest",
    "kind": "function",
-   "lines": [493, 503],
+   "lines": [488, 498],
    "params": [
     {"name": "n", "kind": "positional", "default": null, "annotation": null},
     {"name": "deler", "kind": "positional", "default": null, "annotation": null}
@@ -1659,22 +1659,22 @@
    "docstring": "",
    "explanation": "Explains the remainder with the divisibility rule (digit sum for 3 and 9).",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [498]}
+    {"target": "leeravontuur/kern/getal.py::fmt_groot", "lines": [493]}
    ],
    "unresolved_calls": [
-    {"expr": "D", "lines": [498], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [493], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": ["int", "str", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.uitleg", "lines": [440]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Deelbaarheid.uitleg", "lines": [435]}
    ]
   },
   {
    "name": "_cijfers",
    "qualname": "_cijfers",
    "kind": "function",
-   "lines": [512, 514],
+   "lines": [507, 509],
    "params": [
     {"name": "g", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1687,19 +1687,19 @@
    "external_calls": [".as_tuple", ".normalize", "max"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten._waarom", "lines": [849]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten._waarom", "lines": [844]},
     {
      "caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.diagnose_vergelijk",
-     "lines": [865, 870, 871]
+     "lines": [860, 865, 866]
     },
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_buur", "lines": [532]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_buur", "lines": [527]}
    ]
   },
   {
    "name": "_buur",
    "qualname": "_buur",
    "kind": "function",
-   "lines": [517, 542],
+   "lines": [512, 537],
    "params": [
     {"name": "rng", "kind": "positional", "default": null, "annotation": null},
     {"name": "g", "kind": "positional", "default": null, "annotation": null},
@@ -1711,10 +1711,10 @@
    "docstring": "Een getal dat op g lijkt (een denkval): twee cijfers gewisseld, één cijfer anders, of een cijfer na de komma meer of minder (0,5 en 0,45).",
    "explanation": "A number that looks like g (a trap): two digits swapped, one digit different, or one decimal more or less.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/getallen.py::_cijfers", "lines": [532]}
+    {"target": "leeravontuur/kern/wiskunde/getallen.py::_cijfers", "lines": [527]}
    ],
    "unresolved_calls": [
-    {"expr": "D", "lines": [532, 541], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [527, 536], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [
     ".choice",
@@ -1733,14 +1733,14 @@
    ],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_reeks", "lines": [565]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_reeks", "lines": [560]}
    ]
   },
   {
    "name": "_reeks",
    "qualname": "_reeks",
    "kind": "function",
-   "lines": [545, 572],
+   "lines": [540, 567],
    "params": [
     {"name": "rng", "kind": "positional", "default": null, "annotation": null},
     {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -1752,11 +1752,11 @@
    "docstring": "n verschillende getallen die op elkaar lijken (allemaal even groot ongeveer), of (vanaf 5) negatieve getallen rond nul. max_cijfers: hoogstens zoveel cijfers voor de komma (een ordenlijst moet op één rij passen).",
    "explanation": "n different numbers of about the same size (or negatives around zero from the 5th); at most max_cijfers before the comma.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/getallen.py::_buur", "lines": [565]},
-    {"target": "leeravontuur/kern/wiskunde/getallen.py::_getal", "lines": [560]}
+    {"target": "leeravontuur/kern/wiskunde/getallen.py::_buur", "lines": [560]},
+    {"target": "leeravontuur/kern/wiskunde/getallen.py::_getal", "lines": [555]}
    ],
    "unresolved_calls": [
-    {"expr": "D", "lines": [552, 572], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [547, 567], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [
     ".choice",
@@ -1777,7 +1777,7 @@
    "called_by": [
     {
      "caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.maak_vergelijk",
-     "lines": [758, 763, 770]
+     "lines": [753, 758, 765]
     }
    ]
   },
@@ -1785,7 +1785,7 @@
    "name": "_teken",
    "qualname": "_teken",
    "kind": "function",
-   "lines": [575, 576],
+   "lines": [570, 571],
    "params": [
     {"name": "a", "kind": "positional", "default": null, "annotation": null},
     {"name": "b", "kind": "positional", "default": null, "annotation": null}
@@ -1801,16 +1801,16 @@
    "called_by": [
     {
      "caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten._uitleg_door_elkaar",
-     "lines": [813]
+     "lines": [808]
     },
     {
      "caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten._vergelijk_door_elkaar",
-     "lines": [792]
+     "lines": [787]
     },
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.maak_vergelijk", "lines": [761]},
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.maak_vergelijk", "lines": [756]},
     {
      "caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten.uitleg_vergelijk",
-     "lines": [837, 840]
+     "lines": [832, 835]
     },
     {"caller": "tests/test_bouwstenen.py::vergelijk_vraag", "lines": [44]}
    ]
@@ -1819,7 +1819,7 @@
    "name": "in_vorm",
    "qualname": "in_vorm",
    "kind": "function",
-   "lines": [585, 588],
+   "lines": [580, 583],
    "params": [
     {"name": "f", "kind": "positional", "default": null, "annotation": null},
     {"name": "vorm", "kind": "positional", "default": null, "annotation": null}
@@ -1829,23 +1829,23 @@
    "docstring": "Een nette breuk als breuk (3/8), procent (37,5 %) of kommagetal (0,375).",
    "explanation": "A neat fraction as fraction, percent or decimal.",
    "calls": [
-    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [588]},
-    {"target": "leeravontuur/kern/getal.py::fmt_breuk", "lines": [588]}
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [583]},
+    {"target": "leeravontuur/kern/getal.py::fmt_breuk", "lines": [583]}
    ],
    "unresolved_calls": [
-    {"expr": "D", "lines": [587], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [582], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_door_elkaar", "lines": [596]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::_door_elkaar", "lines": [591]}
    ]
   },
   {
    "name": "_door_elkaar",
    "qualname": "_door_elkaar",
    "kind": "function",
-   "lines": [591, 599],
+   "lines": [586, 594],
    "params": [
     {"name": "rng", "kind": "positional", "default": null, "annotation": null},
     {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -1856,17 +1856,17 @@
    "docstring": "k verschillende waarden (of 2 gelijke, in een andere vorm), elk in een vorm; minstens twee vormen.",
    "explanation": "k different values (or 2 equal ones in another form), each in a form, at least two forms.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/getallen.py::in_vorm", "lines": [596]}
+    {"target": "leeravontuur/kern/wiskunde/getallen.py::in_vorm", "lines": [591]}
    ],
    "unresolved_calls": [
-    {"expr": "D", "lines": [598, 599], "candidates": [], "candidates_count": 0}
+    {"expr": "D", "lines": [593, 594], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [".choice", ".sample", "all", "len", "range", "set", "zip"],
    "dynamic": [],
    "called_by": [
     {
      "caller": "leeravontuur/kern/wiskunde/getallen.py::_VergelijkSoorten._vergelijk_door_elkaar",
-     "lines": [789, 794]
+     "lines": [784, 789]
     }
    ]
   }

@@ -5,7 +5,7 @@ en de staartdeling stap voor stap (deel, vermenigvuldig, trek af, haal neer).
 import re
 from decimal import Decimal
 
-from ..getal import fmt, fmt_groot, lees_getal
+from ..getal import decimalen, fmt, fmt_groot, lees_getal
 from ..modellen import Rooster, Staartdeling, Stap, meerkeuze
 from ..onderwerp import Onderwerp, Vraag
 from .getallen import AFK, NAAM, _getal
@@ -26,7 +26,7 @@ def _cijfers(x):
 
 
 def _decimalen(x):
-    return max(0, -D(x).normalize().as_tuple().exponent)
+    return decimalen(D(x))
 
 
 def _geheel_lengte(x):
