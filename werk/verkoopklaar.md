@@ -1,11 +1,11 @@
 # Klaar voor de verkoop: onboarding en feedback
 
 **Status:** idee (de ontwikkelaar, 21/12/2026). Wacht op de antwoorden hieronder en op "actie".
-**Hoort bij:** de volgende mijlpaal (zie vraag 1).
+**Hoort bij:** mijlpaal 1.2.0 (de ontwikkelaar, 21/12).
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** de vragen aan de ontwikkelaar; nog niets gebouwd.
-- **Wacht op de ontwikkelaar:** de antwoorden op de vragen 1–8.
+- **Wacht op de ontwikkelaar:** de vragen 2, 3, 6 (uitleg gegeven), 7 en 8; dan "actie".
 
 ## Wat de ontwikkelaar vroeg (21/12)
 De MVP werkt; de volgende mijlpaal maakt het programma klaar voor de verkoop.
@@ -63,6 +63,14 @@ De MVP werkt; de volgende mijlpaal maakt het programma klaar voor de verkoop.
    de ouder of leraar en zet de eerste onderwerpen klaar in Gemengd oefenen (zie vraag 7).
 6. Overal **Overslaan** en later terug te vinden (Ouder/leraar › Instellingen › Rondleiding opnieuw).
 
+## Gekozen (de ontwikkelaar, 21/12)
+- **Mijlpaal 1.2.0** "klaar voor de verkoop"; 1.1.0 blijft de 4 kleine punten (#194, #158, #161, #213).
+- **Geen e-mailprogramma:** de mail als tekstbestand in Documenten/Leeravontuur, op het klembord, met het adres op het
+  scherm. Geen API voorlopig.
+- **Demogegevens: allebei.** Een demokind (5de leerjaar, ± 3 weken geschiedenis) voor een ouder die het programma
+  probeert, en een democlas met een paar kinderen voor een demonstratie op school. Allebei apart en met één klik weg.
+- Vraag 6 kreeg als antwoord "sqlite???": uitleg hieronder bij vraag 6.
+
 ## Vragen aan de ontwikkelaar
 1. **Mijlpaal:** komt dit in **1.1.0** (samen met #194, #158, #161, #213), of in een nieuwe mijlpaal (bv. **1.2.0
    "klaar voor verkoop"**)? *Aanbeveling:* 1.1.0 = de 4 open punten (klein), **1.2.0 = dit** (groot, eigen fasen).
@@ -74,8 +82,10 @@ De MVP werkt; de volgende mijlpaal maakt het programma klaar voor de verkoop.
 5. **Demogegevens:** wat moet de demo tonen, en voor wie (een ouder die het programma probeert, of een school bij een
    demonstratie)? *Aanbeveling:* één demokind in het 5de leerjaar met 3 weken geschiedenis, alleen zichtbaar voor
    ouder/leraar, met een knop "Demo weghalen".
-6. **De opslag:** opmerkingen met context in een nieuwe tabel = een **migratie** (bewaarde gegevens). Akkoord? De oude
-   `feedback.txt` blijft gelezen worden.
+6. **De opslag:** de gegevens staan in **SQLite** (`leeravontuur.db`, `kern/opslag.py`, met `MIGRATIES`). Een
+   opmerking met context in een nieuwe tabel betekent één nieuwe migratie: die voegt de tabel toe, verandert niets
+   aan wat er al is, en een reservekopie wordt vooraf gemaakt. De oude `feedback.txt` blijft gelezen worden.
+   Akkoord met die migratie? *Aanbeveling:* ja.
 7. **"Wat vind je moeilijk?"**: alleen een overzicht voor de ouder/leraar, of ook meteen meer oefenen op die
    onderwerpen? *Aanbeveling:* beide: het staat bij de ouder, en het zet die onderwerpen bovenaan Gemengd oefenen.
 8. **F12:** goed als toets? Sommige systemen gebruiken F11 en F12 zelf (volledig scherm, ontwikkelaarshulp in een
