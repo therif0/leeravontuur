@@ -5,6 +5,7 @@ import textwrap
 from datetime import date
 
 from ...kern import feedback, foutlog, klok, leerjaren, licentie, rapporten, reeks, stopslot, wachtwoord
+from ...kern import voor_jou as VJ
 from ...kern.frans import uit_het_hoofd as UH
 from ...kern.instellingen import MAX_TITEL, STRAFFEN
 from ...kern.paden import documenten_map
@@ -320,13 +321,21 @@ class Ouderdeel:
                    ord("k"): "kalender", ord("K"): "kalender", ("kalender",): "kalender",
                    ESC: None, ("terug",): None}
         while True:
-            keuze = self.s.lezer(kr + ["Rapport"], rapporten.regels(r, curriculum.indeling()), knoppen, toetsen)
+            regels = self.zegt_en_meet(kind) + rapporten.regels(r, curriculum.indeling())  # eerst: zeggen en meten
+            keuze = self.s.lezer(kr + ["Rapport"], regels, knoppen, toetsen)
             if keuze is None:
                 return
             if keuze == "export":
                 self.exporteer(r)
             elif keuze == "kalender":
                 self.kalender(kr, kind, periode.tot)
+
+    def zegt_en_meet(self, kind):
+        """Wat het kind zegt (Wat vind je moeilijk?) naast wat het programma meet (kern/voor_jou.py)."""
+        try:
+            return VJ.rapport_regels(self.app.voor_jou(kind, self.o.instellingen_van(kind.id)), kind.naam)
+        except Exception:  # noqa: BLE001 (het rapport moet altijd openen)
+            return []
 
     def exporteer(self, r):
         try:
