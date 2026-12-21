@@ -3,8 +3,8 @@
  "based_on_commit": "2a47f61",
  "note": "Every tracked file of the repository (except this folder). 'explained: false' = generated or legal text, listed only.",
  "counts": {
-  "files": 763,
-  "explained": 594,
+  "files": 766,
+  "explained": 597,
   "not_explained": 169
  },
  "files": [
@@ -39,7 +39,7 @@
    "path": ".gitignore",
    "kind": "config",
    "layer": "root",
-   "lines": 8,
+   "lines": 11,
    "explained": true,
    "purpose": "Files git ignores: Python caches.",
    "counterpart": "leeravontuur structuur/.gitignore.json"
@@ -48,7 +48,7 @@
    "path": "CHANGELOG.md",
    "kind": "markdown",
    "layer": "root",
-   "lines": 1577,
+   "lines": 1585,
    "explained": true,
    "purpose": "The changelog in plain language: what changed per version for the child and the parent, newest first (0.28.0 down to 0.11).",
    "counterpart": "leeravontuur structuur/CHANGELOG.md.json",
@@ -61,7 +61,7 @@
     "tools/release_notes.py",
     "werk/afgewerkt/schermen-inventaris.md"
    ],
-   "words": 22030
+   "words": 22111
   },
   {
    "path": "CLAUDE.md",
@@ -107,7 +107,7 @@
    "path": "README.md",
    "kind": "markdown",
    "layer": "root",
-   "lines": 167,
+   "lines": 168,
    "explained": true,
    "purpose": "The project README: what Leeravontuur is, what is in it, how to install on Linux, macOS and Windows, start options, the forgotten-password command, where data lives, developer pointers and the licence.",
    "counterpart": "leeravontuur structuur/README.md.json",
@@ -235,7 +235,7 @@
     "werk/wiskunde/README.md",
     "werk/wiskunde/breuken.md"
    ],
-   "words": 1538
+   "words": 1552
   },
   {
    "path": "docs/architectuur.md",
@@ -1951,7 +1951,7 @@
    "path": "docs/handleiding/ouderdeel.md",
    "kind": "markdown",
    "layer": "docs",
-   "lines": 139,
+   "lines": 144,
    "explained": true,
    "purpose": "Handbook page for parents: password, reports, children settings, points and remarks.",
    "counterpart": "leeravontuur structuur/docs/handleiding/ouderdeel.md.json",
@@ -1965,7 +1965,7 @@
     "docs/handleiding/startargumenten.md",
     "docs/handleiding/zeg-het-ons.md"
    ],
-   "words": 1339
+   "words": 1412
   },
   {
    "path": "docs/handleiding/problemen-oplossen.md",
@@ -4636,6 +4636,7 @@
     "leeravontuur/kern/foutlog.py",
     "leeravontuur/kern/herhaling.py",
     "leeravontuur/kern/herstel.py",
+    "leeravontuur/kern/instaptoets.py",
     "leeravontuur/kern/licentie.py",
     "leeravontuur/kern/onderwerp.py",
     "leeravontuur/kern/opslag.py",
@@ -4662,6 +4663,7 @@
     "leeravontuur/terminal/schermen/datumkeuze.py",
     "leeravontuur/terminal/schermen/eenheden.py",
     "leeravontuur/terminal/schermen/gemengd.py",
+    "leeravontuur/terminal/schermen/instaptoets.py",
     "leeravontuur/terminal/schermen/kinderen.py",
     "leeravontuur/terminal/schermen/onboarding.py",
     "leeravontuur/terminal/schermen/ouder.py",
@@ -4698,6 +4700,7 @@
     "tests/test_herhaling.py",
     "tests/test_herstel.py",
     "tests/test_hoofdrekenen.py",
+    "tests/test_instaptoets.py",
     "tests/test_inzicht.py",
     "tests/test_leerlijnen.py",
     "tests/test_licentie.py",
@@ -4927,7 +4930,7 @@
    "path": "leeravontuur/kern/feedback.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 93,
+   "lines": 163,
    "explained": true,
    "purpose": "Comments from the child or ouder/leraar (F12 everywhere and Zeg het ons), stored with their context so a report can be tied to an exercise; nothing is sent automatically.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/feedback.py.json",
@@ -4944,7 +4947,7 @@
     "tests/test_melden.py",
     "tests/test_ouder.py"
    ],
-   "functions": 6,
+   "functions": 11,
    "classes": 0
   },
   {
@@ -5584,6 +5587,27 @@
    "classes": 0
   },
   {
+   "path": "leeravontuur/kern/instaptoets.py",
+   "kind": "python",
+   "layer": "kern",
+   "lines": 71,
+   "explained": true,
+   "purpose": "The optional placement check: per domain 3 questions starting at the child's year, one year up after a correct answer and one down after a wrong one; a state per domain without a score.",
+   "counterpart": "leeravontuur structuur/leeravontuur/kern/instaptoets.py.json",
+   "imports": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/klok.py",
+    "leeravontuur/kern/leerjaren.py",
+    "leeravontuur/kern/voor_jou.py"
+   ],
+   "imported_by": [
+    "leeravontuur/terminal/schermen/instaptoets.py",
+    "tests/test_instaptoets.py"
+   ],
+   "functions": 8,
+   "classes": 1
+  },
+  {
    "path": "leeravontuur/kern/instellingen.py",
    "kind": "python",
    "layer": "kern",
@@ -5715,6 +5739,7 @@
     "leeravontuur/kern/feedback.py",
     "leeravontuur/kern/foutlog.py",
     "leeravontuur/kern/herhaling.py",
+    "leeravontuur/kern/instaptoets.py",
     "leeravontuur/kern/licentie.py",
     "leeravontuur/kern/opslag.py",
     "leeravontuur/kern/overzicht.py",
@@ -5753,6 +5778,7 @@
    "imports": [],
    "imported_by": [
     "docs/tools/handleiding.py",
+    "leeravontuur/kern/instaptoets.py",
     "leeravontuur/kern/instellingen.py",
     "leeravontuur/kern/leerlijnen.py",
     "leeravontuur/kern/onderwerp.py",
@@ -5773,6 +5799,7 @@
     "tests/test_getallen_c1.py",
     "tests/test_grootheden.py",
     "tests/test_hoofdrekenen.py",
+    "tests/test_instaptoets.py",
     "tests/test_inzicht.py",
     "tests/test_leerlijnen.py",
     "tests/test_meetkunde.py",
@@ -6187,6 +6214,7 @@
     "leeravontuur/terminal/app.py",
     "leeravontuur/terminal/oefenaar.py",
     "leeravontuur/terminal/schermen/gemengd.py",
+    "leeravontuur/terminal/schermen/instaptoets.py",
     "leeravontuur/terminal/schermen/ouder.py",
     "tests/test_gemengd.py",
     "tests/test_nieuwe_schermen.py",
@@ -6768,8 +6796,10 @@
    "counterpart": "leeravontuur structuur/leeravontuur/kern/voor_jou.py.json",
    "imports": [],
    "imported_by": [
+    "leeravontuur/kern/instaptoets.py",
     "leeravontuur/terminal/app.py",
     "leeravontuur/terminal/schermen/ouder.py",
+    "tests/test_instaptoets.py",
     "tests/test_voor_jou.py"
    ],
    "functions": 8,
@@ -7441,6 +7471,7 @@
     "leeravontuur/terminal/rasterveld.py",
     "leeravontuur/terminal/scherm.py",
     "leeravontuur/terminal/schermen/gemengd.py",
+    "leeravontuur/terminal/schermen/instaptoets.py",
     "leeravontuur/terminal/schermen/ouder.py",
     "leeravontuur/terminal/schermen/snelrekenen.py",
     "leeravontuur/terminal/schermen/winkel.py",
@@ -7558,6 +7589,7 @@
     "leeravontuur/terminal/schermen/__init__.py",
     "leeravontuur/terminal/schermen/eenheden.py",
     "leeravontuur/terminal/schermen/gemengd.py",
+    "leeravontuur/terminal/schermen/instaptoets.py",
     "leeravontuur/terminal/schermen/kinderen.py",
     "leeravontuur/terminal/schermen/onboarding.py",
     "leeravontuur/terminal/schermen/ouder.py",
@@ -7666,6 +7698,7 @@
     "leeravontuur/terminal/curriculum/wiskunde.py",
     "leeravontuur/terminal/navigatie.py",
     "leeravontuur/terminal/schermen/gemengd.py",
+    "leeravontuur/terminal/schermen/instaptoets.py",
     "leeravontuur/terminal/schermen/ouder.py",
     "tests/test_f1_frans.py",
     "tests/test_f2_frans.py",
@@ -8164,6 +8197,7 @@
     "leeravontuur/terminal/curriculum/modi.py",
     "leeravontuur/terminal/schermen/eenheden.py",
     "leeravontuur/terminal/schermen/gemengd.py",
+    "leeravontuur/terminal/schermen/instaptoets.py",
     "tests/test_oefenscherm.py",
     "tests/test_pdca_herstel.py",
     "tests/test_stabiliteit.py",
@@ -8309,6 +8343,7 @@
     "leeravontuur/terminal/schermen/datumkeuze.py",
     "leeravontuur/terminal/schermen/eenheden.py",
     "leeravontuur/terminal/schermen/gemengd.py",
+    "leeravontuur/terminal/schermen/instaptoets.py",
     "leeravontuur/terminal/schermen/kinderen.py",
     "leeravontuur/terminal/schermen/onboarding.py",
     "leeravontuur/terminal/schermen/ouder.py",
@@ -8359,6 +8394,7 @@
     "leeravontuur/terminal/curriculum/modi.py",
     "tests/test_gemengd.py",
     "tests/test_herstel.py",
+    "tests/test_instaptoets.py",
     "tests/test_oefenscherm.py",
     "tests/test_ouder.py",
     "tests/test_winkel.py"
@@ -8440,6 +8476,30 @@
    "classes": 1
   },
   {
+   "path": "leeravontuur/terminal/schermen/instaptoets.py",
+   "kind": "python",
+   "layer": "terminal",
+   "lines": 106,
+   "explained": true,
+   "purpose": "Screens of the placement check: offered once after 'Wat vind je moeilijk?' (Ja, Later, Nee), choose a subject, the questions without tips or second chance, then the result per domain in child-friendly words.",
+   "counterpart": "leeravontuur structuur/leeravontuur/terminal/schermen/instaptoets.py.json",
+   "imports": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/instaptoets.py",
+    "leeravontuur/kern/reeks.py",
+    "leeravontuur/terminal/__init__.py",
+    "leeravontuur/terminal/curriculum/__init__.py",
+    "leeravontuur/terminal/oefenaar.py",
+    "leeravontuur/terminal/scherm.py"
+   ],
+   "imported_by": [
+    "leeravontuur/terminal/app.py",
+    "tests/test_instaptoets.py"
+   ],
+   "functions": 9,
+   "classes": 2
+  },
+  {
    "path": "leeravontuur/terminal/schermen/kinderen.py",
    "kind": "python",
    "layer": "terminal",
@@ -8490,7 +8550,7 @@
    "path": "leeravontuur/terminal/schermen/ouder.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 729,
+   "lines": 775,
    "explained": true,
    "purpose": "The parent area behind a password: reports, calendar, export, answers log, points, managing children, display settings, password and parent PIN.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/schermen/ouder.py.json",
@@ -8523,7 +8583,7 @@
     "tests/test_herstel.py",
     "tests/test_ouder.py"
    ],
-   "functions": 35,
+   "functions": 36,
    "classes": 1
   },
   {
@@ -9858,6 +9918,28 @@
    "classes": 3
   },
   {
+   "path": "tests/test_instaptoets.py",
+   "kind": "test",
+   "layer": "tests",
+   "lines": 108,
+   "explained": true,
+   "purpose": "Guards the placement check: years move up and down within limits, a state per domain, Nee never again, Later asks again, stopping halfway keeps what was done, Voor jou uses the result.",
+   "counterpart": "leeravontuur structuur/tests/test_instaptoets.py.json",
+   "imports": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/instaptoets.py",
+    "leeravontuur/kern/leerjaren.py",
+    "leeravontuur/kern/voor_jou.py",
+    "leeravontuur/terminal/schermen/__init__.py",
+    "leeravontuur/terminal/schermen/instaptoets.py",
+    "tests/test_ouder.py",
+    "tests/test_schermen.py"
+   ],
+   "imported_by": [],
+   "functions": 9,
+   "classes": 2
+  },
+  {
    "path": "tests/test_invoer_objecten.py",
    "kind": "test",
    "layer": "tests",
@@ -10224,6 +10306,7 @@
    "imported_by": [
     "tests/test_f8_frans.py",
     "tests/test_gemengd.py",
+    "tests/test_instaptoets.py",
     "tests/test_licentie_demo.py",
     "tests/test_melden.py",
     "tests/test_nieuwe_schermen.py",
@@ -10501,6 +10584,7 @@
     "tests/test_grootheden.py",
     "tests/test_herhaling.py",
     "tests/test_hoofdrekenen.py",
+    "tests/test_instaptoets.py",
     "tests/test_licentie_demo.py",
     "tests/test_meetkunde.py",
     "tests/test_melden.py",
