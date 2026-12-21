@@ -1,0 +1,93 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/schermen/demo.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 32,
+ "source_sha256": "931bd5f32d3f7fd29b4b5951c73974001d0ba0ea16e7bf96655514f5e0c53d96",
+ "purpose": "The --demo question: load a demo child or class, remove the demo, or skip.",
+ "details": "Called from App.start(demo_laden=True) after the title screen.",
+ "module_docstring": "Demogegevens laden of weghalen (kern/demo.py): alleen bij het starten met `--demo`.",
+ "imports": [
+  {
+   "module": "leeravontuur.kern",
+   "names": ["demo"],
+   "alias": null,
+   "line": 3,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/demo.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 4,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ENTER", "ESC"],
+   "alias": null,
+   "line": 5,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/terminal/app.py"],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "KR",
+   "line": 7,
+   "value_type": "List",
+   "value_preview": "['Leeravontuur', 'Demo']",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "vraag",
+   "qualname": "vraag",
+   "kind": "function",
+   "lines": [10, 32],
+   "params": [
+    {"name": "app", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Start met --demo: demogegevens laden (een demokind of een democlas), weghalen, of overslaan.",
+   "explanation": "Asks to load or remove demo data and shows the result.",
+   "calls": [
+    {"target": "leeravontuur/kern/demo.py::geladen", "lines": [12]},
+    {"target": "leeravontuur/kern/demo.py::laad", "lines": [27]},
+    {"target": "leeravontuur/kern/demo.py::weg", "lines": [23]},
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [26]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "app.s.lezer",
+     "lines": [31],
+     "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "app.s.menu",
+     "lines": [18],
+     "candidates": [
+      "leeravontuur/terminal/scherm.py::Scherm.menu",
+      "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
+     ],
+     "candidates_count": 2
+    }
+   ],
+   "external_calls": ["len", "list"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [199]}
+   ]
+  }
+ ]
+}

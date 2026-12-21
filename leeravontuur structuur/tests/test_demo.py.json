@@ -1,0 +1,352 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_demo.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 83,
+ "source_sha256": "6021056c299104083d2da1fb5e99b5078fa12ab6df8ca74a2021dc43959b1dbc",
+ "purpose": "Guards the demo data: only with --demo, real usable history, removable (only the demo children), the clock is normal afterwards, no duplicates.",
+ "details": "Core and screen tests.",
+ "module_docstring": "Demogegevens (kern/demo.py, `--demo`).",
+ "imports": [
+  {"module": "unittest", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["demo"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/demo.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.opslag",
+   "names": ["Opslag"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/opslag.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.app",
+   "names": ["App"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/terminal/app.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.nepscherm",
+   "names": ["NepScherm", "ToetsenOp"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/terminal/nepscherm.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_ouder",
+   "names": ["OuderBasis"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["tests/test_ouder.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [20]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["list", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "THEMAS",
+   "line": 20,
+   "value_type": "ListComp",
+   "value_preview": "[(d.id, d.label, list(ids)) for _, d, ids in CU.gemengd_themas()]",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestKern",
+   "qualname": "TestKern",
+   "lines": [23, 49],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Core.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_demokind_met_geschiedenis",
+     "qualname": "TestKern.test_demokind_met_geschiedenis",
+     "kind": "method",
+     "lines": [24, 32],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Demokind met geschiedenis.",
+     "calls": [
+      {"target": "leeravontuur/kern/demo.py::laad", "lines": [26]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [25]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.instellingen_van",
+       "lines": [31],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.punten_saldo",
+       "lines": [30],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.telling",
+       "lines": [28],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.telling"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertGreater", ".assertIsNone", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_klas_en_weg_laat_echte_kinderen_staan",
+     "qualname": "TestKern.test_klas_en_weg_laat_echte_kinderen_staan",
+     "kind": "method",
+     "lines": [34, 43],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Klas en weg laat echte kinderen staan.",
+     "calls": [
+      {"target": "leeravontuur/kern/demo.py::geladen", "lines": [40, 43]},
+      {"target": "leeravontuur/kern/demo.py::laad", "lines": [37, 39]},
+      {"target": "leeravontuur/kern/demo.py::weg", "lines": [41]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [35]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.kinderen",
+       "lines": [42],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "o.nieuw_kind",
+       "lines": [36],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vreemde_bewaarde_waarde",
+     "qualname": "TestKern.test_vreemde_bewaarde_waarde",
+     "kind": "method",
+     "lines": [45, 49],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Vreemde bewaarde waarde.",
+     "calls": [
+      {"target": "leeravontuur/kern/demo.py::geladen", "lines": [48]},
+      {"target": "leeravontuur/kern/demo.py::weg", "lines": [49]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [46]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.zet_algemeen",
+       "lines": [47],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestScherm",
+   "qualname": "TestScherm",
+   "lines": [52, 79],
+   "bases": ["OuderBasis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Screens.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "start",
+     "qualname": "TestScherm.start",
+     "kind": "method",
+     "lines": [53, 59],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null},
+      {"name": "demo_laden", "kind": "positional", "default": "True", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Start.",
+     "calls": [
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [56]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [54]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "App(scherm, o, kleuren=False).start",
+       "lines": [56],
+       "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_demo.py::TestScherm.test_alleen_met_demo", "lines": [63]},
+      {"caller": "tests/test_demo.py::TestScherm.test_laden_en_weghalen", "lines": [68, 72]},
+      {"caller": "tests/test_demo.py::TestScherm.test_overslaan", "lines": [78]}
+     ]
+    },
+    {
+     "name": "test_alleen_met_demo",
+     "qualname": "TestScherm.test_alleen_met_demo",
+     "kind": "method",
+     "lines": [61, 64],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Alleen met demo.",
+     "calls": [
+      {"target": "tests/test_demo.py::TestScherm.start", "lines": [63]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".ergens", ".opslag"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_laden_en_weghalen",
+     "qualname": "TestScherm.test_laden_en_weghalen",
+     "kind": "method",
+     "lines": [66, 74],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Laden en weghalen.",
+     "calls": [
+      {"target": "tests/test_demo.py::TestScherm.start", "lines": [68, 72]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.kinderen",
+       "lines": [71, 74],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", ".opslag", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_overslaan",
+     "qualname": "TestScherm.test_overslaan",
+     "kind": "method",
+     "lines": [76, 79],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Overslaan.",
+     "calls": [
+      {"target": "tests/test_demo.py::TestScherm.start", "lines": [78]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.kinderen",
+       "lines": [79],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".opslag", "len"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}
