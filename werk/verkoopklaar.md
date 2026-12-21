@@ -98,6 +98,21 @@ De MVP werkt; de volgende mijlpaal maakt het programma klaar voor de verkoop.
 8. **F12:** goed als toets? Sommige systemen gebruiken F11 en F12 zelf (volledig scherm, ontwikkelaarshulp in een
    browser); in de terminal werkt F12 normaal. *Aanbeveling:* F12, en ook een klikbare knop "Melden" onderaan.
 
+## Wat we doen met "Wat vind je moeilijk?" (de ontwikkelaar, 21/12: alle drie, in deze volgorde)
+Wat het kind zegt, is een aanwijzing, geen meting. Daarom samen met een korte instaptoets en met wat het programma
+al meet (elk antwoord: juist of fout, de denkfout, de tijd, de tips).
+1. **"Voor jou" en zeggen tegenover meten:** bovenaan het hoofdmenu 2–3 voorstellen ("Breuken: even oefenen"), uit
+   wat het kind zei en wat het meet; Gemengd weegt de zwakke domeinen zwaarder. Geen "zwak" in de menu's van het
+   kind. Ouder/leraar ziet per domein wat het kind zegt naast wat het programma meet (bv. "zegt moeilijk, meet:
+   beheerst" = vertrouwen; "zegt niets, meet: wankel" = een blinde vlek).
+2. **De instaptoets** (vrijwillig, ± 10 minuten per vak, na "Wat vind je moeilijk?"): 2–3 vragen per domein op het
+   eigen leerjaar; goed = een jaar hoger, fout = een jaar lager. Per domein: beheerst, bijna of oefenen. Geen
+   score en geen "gebuisd" voor het kind ("Nu weten we waar je kan beginnen.").
+3. **Later:** een voorgesteld niveau per domein (na genoeg antwoorden: > 90 % of < 50 % juist; ouder/leraar of het
+   kind beslist, nooit vanzelf), een voorstel om het leerjaar hoger of lager te zetten, een uitdaging (vraagstukken,
+   Speurneus, snelrekenen) voor wie *Heel moeilijk* beheerst, en elke periode (± 6 weken) een korte check met "zo
+   ben je gegroeid".
+
 ## Fasen (na "actie"; elk een eigen versie, PR en bewijs)
 | Fase | Wat |
 |---|---|
