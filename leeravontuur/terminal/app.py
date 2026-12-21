@@ -367,7 +367,7 @@ class App:
         tekst = self.s.invoer(kr, "Wat loopt er mis, of wat wil je ons zeggen?", max_lengte=feedback.MAX_TEKST,
                               breedte=60, vrij=True, uitleg=[
                                   "We bewaren ook waar je was en wat er op het scherm stond.",
-                                  "Ouder/leraar leest het en kan het naar ons sturen. Esc = terug naar je oefening."])
+                                  "Ouder/leraar leest het en kan het doorsturen. Esc = terug."])
         if not tekst:
             return
         kind = self.kind
