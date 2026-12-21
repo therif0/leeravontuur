@@ -276,7 +276,7 @@ Begin
   oui                       ja
   non                       nee
   je m'appelle              ik heet
-  le père                   de ontwikkelaar
+  le père                   de vader
   la mère                   de moeder
   le frère                  de broer
   la sœur                   de zus
