@@ -1,6 +1,6 @@
 """Een reeks vragen uit verschillende onderwerpen: Gemengd oefenen nu, de examens later (zonder curses).
 
-Zo werkt het (de vader, 7/11: "zorg dat de examens later veel makkelijker gaan"):
+Zo werkt het (de ontwikkelaar, 7/11: "zorg dat de examens later veel makkelijker gaan"):
 - Een **thema** is een domein uit het leerplan (bv. "wiskunde.breuken"). De terminal geeft de thema's mee als data:
   {thema-id: (vaardigheid-id, ...)}. Zo kent de kern het leerplan niet, en komt Taal er later vanzelf bij.
 - `kies_onderwerpen` kiest welke vaardigheden in de reeks komen (gewogen: wat wegzakt eerst).
@@ -19,7 +19,7 @@ from . import catalogus, herhaling, klok, selectie  # noqa: F401 (catalogus: all
 from .onderwerp import ONDERWERPEN
 from .wiskunde import eenheden as E
 
-GEMENGD_AANTAL = 20  # de vader, 7/11
+GEMENGD_AANTAL = 20  # de ontwikkelaar, 7/11
 DOMEIN_AANTAL = 10   # Gemengd in het menu van een domein (Taal › Spelling › Gemengd): een reeks van 10
 MAX_LANG = 3  # hoogstens zoveel lange vragen (vraagstuk, staartdeling) in een reeks
 MAX_NA_ELKAAR = 2  # hoogstens zoveel vragen na elkaar uit hetzelfde thema (met één thema: hetzelfde onderwerp)
@@ -215,7 +215,7 @@ class Uitslag:
         return u
 
 
-# ---- wie kiest de thema's (de vader, 7/11) ---------------------------------------------
+# ---- wie kiest de thema's (de ontwikkelaar, 7/11) ---------------------------------------------
 
 KIND, VAST, EEN_KEER = "kind", "vast", "een_keer"
 STANDEN = {KIND: "het kind kiest", VAST: "vast", EEN_KEER: "één keer"}

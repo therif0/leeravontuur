@@ -47,7 +47,7 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
 
     # ---- tekenen in vakken -------------------------------------------------------------
     # bovenaan de reeks; links Vraag, Tip (of de uitleg) en de Spiekbrief; rechts het maatje (terminal/indeling.py).
-    # Cijferen heeft geen klad (de vader 22/11: het rooster is het rekenwerk).
+    # Cijferen heeft geen klad (de ontwikkelaar 22/11: het rooster is het rekenwerk).
 
     def vraag_titel(self, links, soort, nr, vrij, goed):
         """De titel van het vak Vraag (de hoeveelste vraag) en rechts in de rand het niveau."""

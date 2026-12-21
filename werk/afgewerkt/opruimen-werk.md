@@ -1,9 +1,9 @@
 # Opruimen van `werk/`: elke status juist, het afgewerkte in `werk/afgewerkt/`
 
-**Status:** afgewerkt (16/12/2026, deze pull request; de vader: "Subfolders per vak" en "actie" via het plan).
+**Status:** afgewerkt (16/12/2026, deze pull request; de ontwikkelaar: "Subfolders per vak" en "actie" via het plan).
 
 ## Waarom
-De vader (16/12): "heel wat nog niet verplaatst in 'afgewerkt', hoe komt het?"
+De ontwikkelaar (16/12): "heel wat nog niet verplaatst in 'afgewerkt', hoe komt het?"
 
 **Oorzaak (een fout van Claude):** de regel van 7/12 (gebouwd en niets meer open → `werk/afgewerkt/`) werd alleen
 toegepast bij de wiskunde van 9/12. Tijdens het zelfstandige werk (T1–T11, F1–F9, de PDCA, #180) werkte Claude alleen
@@ -13,7 +13,7 @@ verhuisde niets. Zo stonden gebouwde bestanden nog als "idee" of "in aanbouw".
 **Zodat het niet opnieuw gebeurt:** een regel in [werk/README.md](../README.md): in dezelfde pull request die iets
 bouwt, wordt de status van het bronbestand "afgewerkt: gebouwd in (versie, PR)" en verhuist het bestand.
 
-## Gekozen (de vader, 16/12)
+## Gekozen (de ontwikkelaar, 16/12)
 - Submappen per vak: `afgewerkt/wiskunde/`, `afgewerkt/taal/`, `afgewerkt/frans/`; wat bij geen vak hoort, blijft
   direct in `afgewerkt/`.
 
@@ -44,7 +44,7 @@ staartdeling), plus gemengd (0.99.8, #200) en getallenkennis (0.99.12, #207).
   (#142), klanken-alfabet (alfabetisch ordenen gebouwd in 0.65.0; L1–L2 in #142), luisteren-spreken (#143)
 - [x] `wiskunde/`: de kaart, breuken.md (A en B gebouwd in 0.49.0; C geparkeerd), getallen-tot-100,
   optellen-aftrekken-tot-100, tafels (L1–L2, na de demo), rekentaal (idee), splitsen (geparkeerd, #193)
-- [x] `pdca.md`: gebouwd; open: het voorstel voor 1.0.0 (de vader beslist)
+- [x] `pdca.md`: gebouwd; open: het voorstel voor 1.0.0 (de ontwikkelaar beslist)
 - [x] `avatar-aanpassen.md` (Fase D), `avatar-ouders`, `hervatten`, `windows-scholen`, `vaardigheidspunten`,
   `overzicht`, `licentie`, `issues` (#95), `structuur` (wacht op het nakijken)
 

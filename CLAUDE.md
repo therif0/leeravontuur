@@ -4,7 +4,7 @@ Leerprogramma van **Solve It Now** voor kinderen in Vlaanderen ("Jij en de leers
 je avontuur, zonder afleiding."). Alle rechten voorbehouden, zie `LICENSE`.
 Alle teksten in het programma zijn Nederlands (Vlaams), met komma als decimaalteken.
 
-**Doel:** 2 doelen, even belangrijk, om beurten: de zoon (5de leerjaar: wat hij dit jaar nodig heeft, en niets
+**Doel:** 2 doelen, even belangrijk, om beurten: het testkind (5de leerjaar: wat hij dit jaar nodig heeft, en niets
 vergeten) en het product (ook voor andere Vlaamse kinderen, scholen en coaches).
 
 ## Architectuur (niet doorbreken)
@@ -62,24 +62,24 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
   loslaatcode `$'\e[<0;X;Ym'`, anders telt de volgende klik niet. X10-codes (`\e[M` + 3 bytes) werken niet.
 
 ## Werkwijze met Claude
-- **De vader beslist** over alles wat het kind of de ouder ziet: menu's, namen, volgorde, teksten, rapport, export.
-  Claude doet een voorstel met een aanbeveling en bouwt pas na zijn akkoord. Noem hem "de vader", geen namen.
+- **De ontwikkelaar beslist** over alles wat het kind of de ouder ziet: menu's, namen, volgorde, teksten, rapport, export.
+  Claude doet een voorstel met een aanbeveling en bouwt pas na zijn akkoord. Noem hem "de ontwikkelaar", geen namen.
 - **Eerst een werkbestand.** Elke nieuwe functie of update wordt eerst uitgedacht in een md-bestand in `werk/`
-  (vragen, keuzes, fasen; zie `werk/README.md`). Er wordt pas gebouwd als de vader "actie" zegt. Het werkbestand is
+  (vragen, keuzes, fasen; zie `werk/README.md`). Er wordt pas gebouwd als de ontwikkelaar "actie" zegt. Het werkbestand is
   het plan en bevat alleen de huidige taak.
 - **Grote verandering** (een verbouwing, een nieuw vak): eerst een afvinkbare inventaris van wat er nu is, dan een
   plan in fasen. Elke fase: eigen commit(s), tests groen, dan stoppen en melden: wat veranderde, afwijkingen van het
   plan, de testoutput en de volgende fase. Pas verder na akkoord.
-- **Meerdere versies tegelijk:** keurt de vader een voorstel voor meerdere versies goed, dan bouwt Claude ze na
+- **Meerdere versies tegelijk:** keurt de ontwikkelaar een voorstel voor meerdere versies goed, dan bouwt Claude ze na
   elkaar zonder stop per fase. Elke versie op een eigen branch (gestapeld op de vorige), met een pull request naar
   `main`, hetzelfde bewijs en een kort bericht. Kleine keuzes die het voorstel niet noemt, neemt Claude zelf en zet
   ze onder "Keuzes" in de pull request. Claude stopt toch bij een databankmigratie, een wijziging aan het hoofdmenu,
-  iets dat ingaat tegen een eerdere keuze van de vader, of een test die niet netjes op te lossen is. Op het
+  iets dat ingaat tegen een eerdere keuze van de ontwikkelaar, of een test die niet netjes op te lossen is. Op het
   afgesproken stoppunt volgt een volledig verslag.
 - **Bewijs vóór "klaar":** de volledige suite (bij grote wijzigingen ook de lange aapjestest), schermen echt bekeken
   in tmux 80×24, en bij een verbouwing een vergelijking met de vorige versie op een kopie van echte gegevens. Wat niet
   nagekeken is, heet niet "klaar".
-- **Geen suite voor alleen documenten** (de vader, 7/12): md-bestanden verplaatsen of hernoemen (en de links
+- **Geen suite voor alleen documenten** (de ontwikkelaar, 7/12): md-bestanden verplaatsen of hernoemen (en de links
   aanpassen) vraagt geen testsuite. Wel als het Python raakt: een py-bestand verplaatsen, een import of code.
 - **Na een compact of pauze:** eerst het werkbestand met **Status: in aanbouw** in `werk/` lezen (het blok
   **Hervatten** en de regel **Nu**) en daar verdergaan.
@@ -88,30 +88,30 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
 - **Buiten de opdracht:** de opdracht niet zelf uitbreiden. Een fout die **blokkeert** (een crash, verkeerd
   nakijken, een onbruikbaar scherm): meteen oplossen in de lopende branch en melden. Een fout die **niet blokkeert**:
   meteen een GitHub-issue (via `gh api repos/…/issues`), kort beschreven zodat ze makkelijk op te lossen is (de
-  vader, 9/12).
-- De vader test op een kopie van de gegevens (`LEERAVONTUUR_DATA`), met een testlijst.
-- **Taal:** het programma en de documenten in de repo zijn in het Vlaams-Nederlands. Claude antwoordt de vader altijd
+  ontwikkelaar, 9/12).
+- De ontwikkelaar test op een kopie van de gegevens (`LEERAVONTUUR_DATA`), met een testlijst.
+- **Taal:** het programma en de documenten in de repo zijn in het Vlaams-Nederlands. Claude antwoordt de ontwikkelaar altijd
   in het Engels, ook als hij Nederlands schrijft.
 
 ## Uitbrengen
 - `main` is de versie die het kind gebruikt. Er wordt nooit rechtstreeks op `main` gewerkt en de geschiedenis van
   `main` wordt nooit herschreven.
 - Elke fase of verbetering op een eigen branch vanaf `main` (bv. `fase-13-werkwoorden`), met een pull request.
-- Claude doet het releasebeheer: samenvoegen in `main` zodra de CI groen is en de vader akkoord geeft (merge-commit,
+- Claude doet het releasebeheer: samenvoegen in `main` zodra de CI groen is en de ontwikkelaar akkoord geeft (merge-commit,
   geen squash), daarna de samengevoegde branch verwijderen.
 - Elke versie: `VERSIE` in `leeravontuur/__init__.py`, een stukje in `CHANGELOG.md` in gewone taal, README bijwerken.
 - Een release alleen bij een hoofd- of tussenversie (`X.0.0`, `0.Y.0`), niet bij een herstelversie (`0.34.1`). Na het
   samenvoegen maakt Claude de tag `vX.Y.Z` op `main` en de GitHub-release met de tekst uit de changelog, inclusief de
   herstelversies sinds de vorige release.
 - De handleiding (`docs/handleiding/`) wordt niet per versie herschreven, maar in één handleidingproject (een
-  volledige test van alle functies + de handleiding voor kind, ouder en coach), als de vader dat vraagt. Tot dan:
+  volledige test van alle functies + de handleiding voor kind, ouder en coach), als de ontwikkelaar dat vraagt. Tot dan:
   - een nieuw onderwerp komt in `NOG_TE_BESCHRIJVEN` in `tests/test_handleiding.py`;
   - een nieuw startargument komt meteen in `startargumenten.md`;
   - de automatische stukken bijwerken met `python3 docs/tools/handleiding.py`; `tests/test_handleiding.py` wordt rood
     als iets ontbreekt;
   - de schermafdrukken (`python3 docs/tools/schermafdrukken.py [naam…]`, tmux nodig, beelden in
     `docs/tools/scenarios.py`) zijn verouderd en worden pas in het handleidingproject opnieuw gemaakt.
-- Na een nieuwe versie doorloopt de vader `docs/testlijst.md`; opmerkingen van het kind staan in `feedback.txt`
+- Na een nieuwe versie doorloopt de ontwikkelaar `docs/testlijst.md`; opmerkingen van het kind staan in `feedback.txt`
   (ouderdeel › Opmerkingen).
 
 ## Plan
@@ -120,5 +120,5 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
   rij; de rest: geparkeerd als GitHub-issue).
 - `docs/plan.md`: de details en alle fasen. `werk/wiskunde/README.md`: de kaart van Wiskunde L3–L6 tot de demo.
 - `werk/taal/README.md`: de kaart van Taal L3–L6 (T1–T11). `werk/afgewerkt/frans/README.md`: de kaart van Frans
-  (F1–F9). `docs/taal.md`: het plan voor Taal (de keuzes van de vader, de domeinen, de kleuren per zinsdeel en
+  (F1–F9). `docs/taal.md`: het plan voor Taal (de keuzes van de ontwikkelaar, de domeinen, de kleuren per zinsdeel en
   woordsoort).

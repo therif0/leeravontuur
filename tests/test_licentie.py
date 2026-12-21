@@ -112,7 +112,7 @@ class TestSchakelaar(unittest.TestCase):
         self.addCleanup(klok.zet, None)
 
     def test_standaard_uit_alles_open(self):
-        self.assertFalse(licentie.ACTIEF)  # de vader zet hem aan
+        self.assertFalse(licentie.ACTIEF)  # de ontwikkelaar zet hem aan
         self.assertFalse(licentie.actief())
         self.assertEqual(licentie.status(self.o, PUBLIEK).reden, "uitgeschakeld")
         self.assertFalse(licentie.is_demo(self.o, PUBLIEK))

@@ -53,7 +53,7 @@ nakijken kan een programma zonder AI niet. Wel kan het de **bouwstenen** oefenen
 | `sc_voegwoord_betekenis` | *Ik blijf thuis maar het regent.* | "De regen is de reden: omdat." |
 | `sc_detail_kernidee` | kiest een detail als kernidee | "Gaat de hele tekst daarover, of maar één zin?" |
 
-## Gekozen (Claude, zelfstandig, 12/12/2026; de vader kijkt na)
+## Gekozen (Claude, zelfstandig, 12/12/2026; de ontwikkelaar kijkt na)
 Geen nieuw domein (de keuze van 9/12: 6 domeinen). Twee onderwerpen uit nagekeken lijsten (kaartjes, zoals T5–T7),
 elk kaartje met een leerjaar en een vaste id. Het kind schrijft niet vrij: het kiest of ordent, en leert uit de fout.
 Wat al elders zit, komt hier niet nog eens: verwijswoorden en het kernidee van een lange tekst (Begrijpend lezen),
@@ -109,7 +109,7 @@ de spiekbrief: VOEGWOORDEN (en, maar, want, of, dus; omdat, als, toen, terwijl, 
 SIGNAALWOORDEN (per verband één voorbeeld; de vragen gebruiken ook andere), EEN TEKST (begin, midden, slot;
 alinea's; titel), HERLEZEN (de checklist: hoofdletter, leesteken, herhaling, *en toen*).
 
-## Open vragen (beantwoord in Gekozen; de vader kijkt na)
+## Open vragen (beantwoord in Gekozen; de ontwikkelaar kijkt na)
 1. **Een domein "Schrijven"** in Taal (dan 7 domeinen) met de bouwstenen? **Aanbeveling:** ja, en de tekstoefening
    (T6 in `docs/taal.md`) hoort hier ook.
 2. **Vrije teksten** schrijven (een verhaal, een brief) kan het programma niet nakijken. **Aanbeveling:** een

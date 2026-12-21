@@ -37,7 +37,7 @@ vragend (*quel, quelle*); L6 het lijdend voorwerp in de 3de persoon (*je le vois
 | `fr_sa_son` | *son maison* voor "haar huis" | "Kijk naar maison: vrouwelijk, dus sa." |
 | `fr_lv_plaats` | *je vois le* | "Le staat voor het werkwoord: je le vois." |
 
-## Gekozen (Claude, autonoom, 13/12/2026; de vader kijkt na)
+## Gekozen (Claude, autonoom, 13/12/2026; de ontwikkelaar kijkt na)
 
 **Vooraf: wat is de beste ervaring voor een kind van 10–12?**
 - Een voornaamwoord kiezen hangt af van **twee dingen**: over wie of wat het gaat (de persoon, het Nederlands) en het

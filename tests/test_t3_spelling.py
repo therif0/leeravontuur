@@ -113,7 +113,7 @@ class TestLeerlijnen(unittest.TestCase):
                 self.assertTrue(o.woorden(o.parameters(o.jaar_voor(jaar))), (o.id, jaar))
 
     def test_verlengen_tot_het_vijfde(self):
-        """Verlengen als stap op Makkelijk en Normaal (de vader 9/12, vraag 7); Moeilijk vult meteen het gat in."""
+        """Verlengen als stap op Makkelijk en Normaal (de ontwikkelaar 9/12, vraag 7); Moeilijk vult meteen het gat in."""
         for jaar, aan in (("3", True), ("4", True), ("5", True), ("6", False), ("m1", False)):
             self.assertEqual(S.EINDLETTERS.parameters(jaar)["stap_voor_stap"], aan, jaar)
 

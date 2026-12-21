@@ -4,17 +4,17 @@
 - **0.44.0:** het scherm Venster bij het opstarten (onder 120×40), de maten op één plaats (`kern/schermmaat.py`).
 - **0.44.1:** elke melding van Oplossen helemaal in het vak Klad (#102). Afwijking van het plan: op een smal venster
   staat het klad in elke stap onder Vraag (anders paste de lange melding na een fout antwoord in stap 1 nergens).
-  Gevolg: op 80×24 geen spiekbrief in stap 1 en 2. De vader voegde het zo samen (variant A).
+  Gevolg: op 80×24 geen spiekbrief in stap 1 en 2. De ontwikkelaar voegde het zo samen (variant A).
 - Na 0.44.1 nog afgekapt (gemeten): de hint bij Vraagstukken op elke grootte (2 regels), de melding bij Taal en bij
-  een gewone vraag alleen op 80×24. De vader beslist of de hint meer regels krijgt.
+  een gewone vraag alleen op 80×24. De ontwikkelaar beslist of de hint meer regels krijgt.
 
 ## Waarom
-De vader testte Vraagstukken › Oplossen op 80×24: de melding ("! Dit kan ik niet lezen. Kijk je getallen en tekens
+De ontwikkelaar testte Vraagstukken › Oplossen op 80×24: de melding ("! Dit kan ik niet lezen. Kijk je getallen en tekens
 na.") en de hint eten de plaats op in het vak Vraag, en een lange melding valt na 2 regels weg (issue #102). Op een
 groter venster gebeurt dat minder. De schermen groeien mee tot **120×40** (`GRENS_B, GRENS_H` in
 `terminal/indeling.py`); daarboven blijft het blok zo groot en staat het in het midden.
 
-## Gekozen (de vader, 8/12)
+## Gekozen (de ontwikkelaar, 8/12)
 - **Het minimum niet verhogen.** In de plaats: bij het opstarten een scherm **Venster** dat de grootte van nu toont
   (live, terwijl je de rand sleept), met per maat wat dat betekent. **Alleen als het venster niet 120×40 (of groter)
   is**; op 120×40 start het programma gewoon.
@@ -62,10 +62,10 @@ Wat dat zegt:
 
  [Enter] toch verder  [Esc] stoppen
 ```
-De teksten (behalve die van 120×40) zijn een voorstel; de vader beslist. Kleiner dan 80×24: zoals nu het scherm
+De teksten (behalve die van 120×40) zijn een voorstel; de ontwikkelaar beslist. Kleiner dan 80×24: zoals nu het scherm
 "Het venster is te klein".
 
-## Vragen voor de vader
+## Vragen voor de ontwikkelaar
 Geen: alle vragen zijn beantwoord (zie Gekozen).
 
 ## Inventaris (wat er verandert)
@@ -86,4 +86,4 @@ Geen: alle vragen zijn beantwoord (zie Gekozen).
   vraag of eronder). Bewijs: de meting van hierboven geeft 0 afgekapte meldingen bij Oplossen; de beelden van de
   andere oefeningen blijven gelijk.
 - Daarna: de afgekapte hint bij Vraagstukken (gemeten, ook op 120×40) en de melding bij Taal op 80×24 opnieuw
-  meten en aan de vader tonen.
+  meten en aan de ontwikkelaar tonen.

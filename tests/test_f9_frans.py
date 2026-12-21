@@ -172,7 +172,7 @@ class TestAsciiOveral(Basis):
 
 
 class TestOeTypen(Basis):
-    """Geen toetsenbord heeft œ: typ oe, en in een woord met œ wordt het vanzelf œ (de vader, 14/12)."""
+    """Geen toetsenbord heeft œ: typ oe, en in een woord met œ wordt het vanzelf œ (de ontwikkelaar, 14/12)."""
 
     @staticmethod
     def typ(tekst):
@@ -208,7 +208,7 @@ class TestOeTypen(Basis):
 
 
 class TestMerci(Basis):
-    """De zoon typte bij merci "dank u" of "dankje" (de vader, 14/12): alle vormen van dank je/dank u/bedankt zijn
+    """Het testkind typte bij merci "dank u" of "dankje" (de ontwikkelaar, 14/12): alle vormen van dank je/dank u/bedankt zijn
     juist; aan elkaar (dankje) is Bijna! met een tweede kans."""
 
     def setUp(self):

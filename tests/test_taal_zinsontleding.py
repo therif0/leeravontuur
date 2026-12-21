@@ -134,7 +134,7 @@ class TestZinnenmachine(unittest.TestCase):
             self.assertNotRegex(groep, r"^een (grote|mooie|nieuwe|dikke) (boek|raam|kaartje|huis|paard)$")
 
     def test_geen_weggelaten_lv_op_makkelijk_en_normaal(self):
-        """"Oma at." alleen op Moeilijk en hoger (de vader, 7/11): op Makkelijk en Normaal krijgt een zin zonder lv
+        """"Oma at." alleen op Moeilijk en hoger (de ontwikkelaar, 7/11): op Makkelijk en Normaal krijgt een zin zonder lv
         alleen een werkwoord dat nooit een lv heeft (slapen, lachen …)."""
         werkwoorden = {w["inf"]: w for w in M.lijst()["werkwoorden"]}
         for jaar in ("3", "4", "5"):

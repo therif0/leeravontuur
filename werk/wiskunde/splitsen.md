@@ -1,8 +1,8 @@
 # Splitsbenen: splitsen en aanvullen
 
-**Status:** geparkeerd (de vader, 15/12/2026): komt later, met de uitbreiding naar een groter publiek (L1–L2).
-Voorstel van 15/12 (de vader vroeg het, met een foto van twee splitskaartjes: 3 en 4 → ▢, 8 → 5 en ▢). Er wordt
-niets gebouwd voor de vader "actie" zegt. · **Hoort bij:** [getallen-tot-100](getallen-tot-100.md) (het
+**Status:** geparkeerd (de ontwikkelaar, 15/12/2026): komt later, met de uitbreiding naar een groter publiek (L1–L2).
+Voorstel van 15/12 (de ontwikkelaar vroeg het, met een foto van twee splitskaartjes: 3 en 4 → ▢, 8 → 5 en ▢). Er wordt
+niets gebouwd voor de ontwikkelaar "actie" zegt. · **Hoort bij:** [getallen-tot-100](getallen-tot-100.md) (het
 splitshuisje voor L1–L2)
 
 ## Waarom
@@ -74,12 +74,12 @@ Het splitsbeen zoals op het kaartje, in het vak **Vraag**:
   - hetzelfde bij 1 000 en bij 1 (0,35 + 0,65).
 
 ## Gekozen
-- **15/12 (de vader):** dit hoort bij wat later komt, om Leeravontuur uit te breiden naar een groter publiek (Wiskunde
+- **15/12 (de ontwikkelaar):** dit hoort bij wat later komt, om Leeravontuur uit te breiden naar een groter publiek (Wiskunde
   L1–L2). Nu niet bouwen. De open vragen hieronder blijven tot dan open.
 
-## Open vragen (de vader beslist)
+## Open vragen (de ontwikkelaar beslist)
 1. **Voor wie?**
-   - Voor de zoon (5de) zijn de splitsingen tot 10 te makkelijk; de vriendjes van 100, 1 000 en 1 niet.
+   - Voor het testkind (5de) zijn de splitsingen tot 10 te makkelijk; de vriendjes van 100, 1 000 en 1 niet.
    - Voor een jonger kind is het hele L1–L2-stuk nodig, en dat komt na de demo.
    - **Aanbeveling:** nu bouwen vanaf L3 met de leerlijn hierboven; de rijen voor L1–L2 komen er later bij.
 2. **De naam in het menu.**

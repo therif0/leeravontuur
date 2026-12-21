@@ -315,7 +315,7 @@ class VraagstukInvoer(Plaats):
                 self.van = van
             return True
         if k == getattr(curses, "KEY_BTAB", -99):
-            return True  # Shift-Tab doet niets meer (de vader, 4/12)
+            return True  # Shift-Tab doet niets meer (de ontwikkelaar, 4/12)
         if self.fase == LEES:
             return False  # ↑↓ in stap 1: zie toets_lees (↓ = Gevraagd, dan stap 2)
         if k == curses.KEY_UP:

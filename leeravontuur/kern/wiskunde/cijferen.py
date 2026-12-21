@@ -812,7 +812,7 @@ class Delen(_Cijferen):
     def papier_nakijken(self, v, rijen, qcijfers, komma):
         """Het kind is klaar (Enter). Geeft (getypt antwoord, getal of None, diagnose of None), of (None, melding)
         als er nog geen quotiënt staat. Juist = het quotiënt klopt en een rest staat onderaan; tussenfouten bij een
-        juiste uitkomst tellen niet (de vader, 7/12)."""
+        juiste uitkomst tellen niet (de ontwikkelaar, 7/12)."""
         m = v.model
         nk = m.nakijken_papier(rijen, qcijfers, komma)
         if nk["uitkomst"] is None:
@@ -828,7 +828,7 @@ class Delen(_Cijferen):
         return tekst, (getal if rest_goed else None), self.papier_diagnose(v, nk, getal == v.antwoord)
 
     def papier_diagnose(self, v, nk, uitkomst_goed):
-        """Waar het misging: de eerste foute plaats op papier (beslissing 3 van de vader); geen tussenregels = None."""
+        """Waar het misging: de eerste foute plaats op papier (beslissing 3 van de ontwikkelaar); geen tussenregels = None."""
         f, deler = nk["fout"], v.model.deler
         if not nk["regels"]:
             return None if not uitkomst_goed else (None, "Schrijf de rest onderaan: wat blijft er over?")

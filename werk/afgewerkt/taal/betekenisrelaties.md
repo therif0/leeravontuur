@@ -46,7 +46,7 @@ splitsen, het vergelijken met een bekend woord, later een vreemde taal of een wo
 | `wd_betekenis_zin` | *licht* ↔ *donker* in "een lichte koffer" | "Wat betekent licht in deze zin: niet zwaar." |
 | `wd_trappen_onregelmatig` | *goed, goeder, goedst* | "Goed is onregelmatig: beter, best." |
 
-## Gekozen (Claude, zelfstandig 12/12/2026; de vader kijkt na in de PR)
+## Gekozen (Claude, zelfstandig 12/12/2026; de ontwikkelaar kijkt na in de PR)
 - **Onderwerp** `taal.woordenschat.synoniemen` "Synoniemen en tegenstellingen" (prefix `wb`), een nagekeken lijst
   `inhoud/taal/woordenschat/betekenis.json`: elk kaartje heeft een id, een soort, een leerjaar, (meestal) een zin, het
   juiste antwoord en de foute keuzes met hun denkfout. De herhaalbak per kaartje.
@@ -61,7 +61,7 @@ splitsen, het vergelijken met een bekend woord, later een vreemde taal of een wo
 
 ## Open vragen
 1. **De woordenlijsten:** synoniemen en tegenstellingen moeten nagekeken worden (er zijn veel randgevallen).
-   **Aanbeveling:** een lijst met per paar het leerjaar en een voorbeeldzin; Claude schrijft, de vader kijkt na
+   **Aanbeveling:** een lijst met per paar het leerjaar en een voorbeeldzin; Claude schrijft, de ontwikkelaar kijkt na
    (zoals de zinnen van Zinsontleding).
 
 ## Fasen

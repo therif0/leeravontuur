@@ -4,7 +4,7 @@
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** Fasen A–C gebouwd (0.73.0–0.74.0). Open: Fase D (geparkeerd in `docs/todo.md`).
-- **Wacht op de vader:** of Fase D uitgewerkt wordt.
+- **Wacht op de ontwikkelaar:** of Fase D uitgewerkt wordt.
 - **Bewijs:** gerichte avatartests en winkel-/schermtests, volledige suite, `git diff --check`, visuele terminalcontrole op 80×24.
 - **Valkuilen:** bestaande avatar-ids en outfits behouden; nieuwe lagen zijn optioneel en geven oude configuraties een standaard; geen schemawijziging; patroon blijft 16×16.
 

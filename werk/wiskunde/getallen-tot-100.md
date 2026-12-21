@@ -1,6 +1,6 @@
 # Getallen tot 100: tellen, splitsen, tientallen en eenheden (L1–L2)
 
-**Status:** idee (3/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** idee (3/12/2026). Uit het leerplan Op.stap; de ontwikkelaar koos nog niets.
 **Vak › domein:** Wiskunde › Getallen · **Leerjaren:** L1, L2 · **Op.stap:** Getallenkennis › Natuurlijke getallen
 (≤ 20 en ≤ 100: hoeveelheid, rangorde, (her)structureren; begrippen) · **Minimumdoel:** 4-2.1.1 (splitsingen tot 10 paraat)
 

@@ -40,7 +40,7 @@ dagtaak.
 |---|---|---|
 | `lt_thema_onderwerp` | noemt het onderwerp (een hond) als thema | "Waar gaat het eigenlijk over? Vriendschap, verdriet …?" |
 
-## Gekozen (Claude, zelfstandig, 12/12/2026; de vader kijkt na)
+## Gekozen (Claude, zelfstandig, 12/12/2026; de ontwikkelaar kijkt na)
 - **Samen met Begrijpend lezen** (zoals aanbevolen): de verhalen en gedichten van Teksten lezen krijgen
   literatuurvragen. Een verhaal heeft dan tot 8 vragen.
 - **Vragen:** wie is het hoofdpersonage? (`lt_bijpersonage`) · waar en wanneer speelt het? (`lt_tijd_plaats`) ·

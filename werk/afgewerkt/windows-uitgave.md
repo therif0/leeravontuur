@@ -5,7 +5,7 @@
 ## Hervatten (na een compact: lees eerst dit)
 
 - **Nu:** klaar (0.75.0, PR #174 samengevoegd).
-- **Wacht op de vader:** niets.
+- **Wacht op de ontwikkelaar:** niets.
 - **Bewijs:** volledige tests op Linux en Windows; de gebouwde `.exe` starten op een Windows-runner; klokterugval en opslag controleren; releaseworkflow op een testtag controleren.
 - **Valkuilen:** de klok start als apart proces; inhouds-JSON moet mee in de bundel; tags die al bestaan starten de workflow niet vanzelf. Tags tot en met 0.74.0 hebben de ingebouwde klokstart voor een `.exe` nog niet.
 

@@ -1,7 +1,7 @@
 """De zinsontleder: een zin als woordblokjes, de zinsdelen aanduiden (Taal, docs/taal.md). Een invoer-object voor
 terminal/oefenaar.py, zoals het vraagstuk (extra, uitleg_na).
 
-De vader (7/11):
+De ontwikkelaar (7/11):
 - stap voor stap zoals op school (pv → o → lv → mv; op Makkelijk eerst in zinsdelen verdelen);
 - **Tab** wisselt naar vrij kleuren (Makkelijk, Normaal); op Moeilijk is vrij kleuren meteen aan;
 - een fout geeft een tip en een tweede kans; daarna het juiste antwoord met de uitleg.

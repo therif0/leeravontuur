@@ -6,13 +6,13 @@ dag begint bij vandaag, PgUp/PgDn neemt de dag mee (31/01 → 28/02).
 
 ## Waarom
 Ouderdeel › Rapporten › kind › *Zelf kiezen* vraagt een datum ("bv. 01/10/2026"), maar het invoervak laat geen `/`
-toe (#105). De vader (8/12): "just change the input. give as input ../../.... if possible an input calendar selector.
+toe (#105). De ontwikkelaar (8/12): "just change the input. give as input ../../.... if possible an input calendar selector.
 behind the scenes in the backend, you make it a date".
 
 ## Voorstel
 Eén scherm per datum (Vanaf, daarna Tot en met), passend in 80×24:
 ```
- Leeravontuur › Ouders › Rapporten › Zoon › Vanaf welke dag?
+ Leeravontuur › Ouders › Rapporten › Kind › Vanaf welke dag?
 
     Vanaf welke dag?   [ 0 1 / 1 0 / . . . . ]
 
@@ -40,12 +40,12 @@ Eén scherm per datum (Vanaf, daarna Tot en met), passend in 80×24:
 - `rapporten.lees_datum` blijft (voor wie het nog gebruikt); `vraag_datum` in `terminal/schermen/ouder.py` gebruikt
   het nieuwe scherm. Geen databank, geen migratie.
 
-## Gekozen (de vader, 8/12: "ok, all four recommendations, actie")
+## Gekozen (de ontwikkelaar, 8/12: "ok, all four recommendations, actie")
 1. De kalender staat altijd onder het vak.
 2. De dagen waarop geoefend werd, zijn gekleurd.
 3. Vanaf: leeg vak, de kalender op vandaag. Tot en met: het vak al ingevuld met vandaag.
 4. Versie 0.45.0, met release.
-De vader vroeg ook of het betrouwbaar is en of een apart venster (zoals de klok) beter is: nee, in de terminal (de
+De ontwikkelaar vroeg ook of het betrouwbaar is en of een apart venster (zoals de klok) beter is: nee, in de terminal (de
 standaardbibliotheek rekent de datums; een venster vraagt tkinter, een terugval en twee codepaden).
 
 ## Fase (na "actie")

@@ -162,7 +162,7 @@ dan de toets.
 - [x] tests die met cijfers door de menu's lopen (`test_schermen`, de aap in `test_stabiliteit`, `test_avatar`,
       de onderwerptests)
 - [x] README, testlijst, CLAUDE.md (A6, 0.20.0)
-- [ ] → **handleidingproject** (beslissing van de vader): `docs/tools/scenarios.py` en alle schermafdrukken, de
+- [ ] → **handleidingproject** (beslissing van de ontwikkelaar): `docs/tools/scenarios.py` en alle schermafdrukken, de
       handleiding (`opties.md` en `snelrekenen.md` gaan op in de nieuwe plekken)
 
 ## Bewijs (controle vóór A6)

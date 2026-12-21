@@ -10,7 +10,7 @@ class TestNooitEenCrash(unittest.TestCase):
     """Wat het kind ook typt in het klad (elk teken dat het klad toelaat), het lezen crasht nooit."""
 
     def test_kwadraat_los_achter_een_getal(self):
-        for tekst in ("2²=4", "2 ² = 4", "²", "4³ = 64"):  # ² telt voor isdigit() als cijfer (de vader, 22/11)
+        for tekst in ("2²=4", "2 ² = 4", "²", "4³ = 64"):  # ² telt voor isdigit() als cijfer (de ontwikkelaar, 22/11)
             with self.subTest(tekst):
                 self.assertFalse(lees_regel(tekst).leesbaar)
         self.assertTrue(lees_regel("3 m² = 300 dm²").juist)

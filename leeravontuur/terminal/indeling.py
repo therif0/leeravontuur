@@ -2,7 +2,7 @@
 
 Eén plaats voor alle maten, zodat geen enkel scherm zelf kolommen telt:
 - van 80×24 (de ondergrens) groeien de vakken mee tot GRENS_B × GRENS_H; op een groter scherm (bv. de tty, 240×67)
-  blijft het blok zo groot en staat het in het midden (de vader 22/11);
+  blijft het blok zo groot en staat het in het midden (de ontwikkelaar 22/11);
 - bovenaan de reeks (een vak vanaf GROOT_H rijen, anders één regel), links Vraag, Tip en Spiekbrief, ernaast het klad
   (alleen waar er een klad is), rechts het maatje;
 - met het klokvenster open blijft de kolom van het maatje leeg: daar staat het venster (vraag 21).

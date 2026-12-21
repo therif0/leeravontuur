@@ -22,12 +22,12 @@ removed. `check.py`: 0 errors. What was noticed while mapping, and not fixed: is
 left out of the file name); their counterparts moved with them, and `werk/wiskunde/README.md` (the maths map) was
 added.
 
-**How the 0.45.1 update was done** (the father, 8/12): the same way as the 0.43.3 update below, for what changed since
+**How the 0.45.1 update was done** (the developer, 8/12): the same way as the 0.43.3 update below, for what changed since
 0.43.3: the facts again for every file; explanations for the 3 new program files (`kern/schermmaat.py`,
 `kern/datumveld.py`, `terminal/schermen/datumkeuze.py`), the new test file `tests/test_datumveld.py`, the 3 new work
 files in `werk/afgewerkt/`, and the changed functions, classes, constants and documents.
 
-**How the 0.43.3 update was done** (the father, 8/12: only what changed since 0.28.0, plus `index.json`):
+**How the 0.43.3 update was done** (the developer, 8/12: only what changed since 0.28.0, plus `index.json`):
 - The facts (line numbers, parameters, imports, calls, `called_by`) were made again from the syntax tree for every
   file, because a changed file also changes the `called_by` and `imported_by` of the files it calls.
 - Explanations were written for the new and changed files, functions and classes only; the explanations of the rest
@@ -85,14 +85,14 @@ Module-level code that runs when the file is imported (registrations, class bodi
 - **Reading an attribute is not a call.** A property that is only read (`obj.tips_op`) shows no `called_by`.
 - **Method calls on objects of unknown type** are listed as `unresolved_calls` with candidates instead of being
   guessed.
-- **The map is a snapshot.** It is not updated by a script or checked by a test. It is made again when the father
+- **The map is a snapshot.** It is not updated by a script or checked by a test. It is made again when the developer
   asks. `source_sha256` says which version of each file was explained.
 
 ## Words from the code you will meet
 
 | Word | Meaning |
 |---|---|
-| the father ("de vader") | The parent who decides everything the child or parent sees. |
+| the developer ("de ontwikkelaar") | Decides everything the child or parent sees. |
 | kern | The core: all logic and storage, no screens. |
 | terminal | The screens and input (curses). |
 | venster | Separate-process windows (tkinter), now only the clock window. |

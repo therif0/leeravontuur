@@ -37,7 +37,7 @@ figuurlijke betekenis vinden (L3), figuurlijk taalgebruik herkennen in teksten (
 |---|---|---|
 | `fg_letterlijk` | kiest de letterlijke betekenis | "Gebeurt dat echt? Wat wil de zin eigenlijk zeggen?" |
 
-## Gekozen (Claude, zelfstandig, 12/12/2026; de vader kijkt na)
+## Gekozen (Claude, zelfstandig, 12/12/2026; de ontwikkelaar kijkt na)
 - Een onderwerp **Uitdrukkingen en spreekwoorden** in Woordenschat (`taal.woordenschat.uitdrukkingen`), altijd kiezen.
 - Soorten en leerlijn: L3 *betekenis* (de uitdrukking in een zin) en *letterlijk of figuurlijk*; L4 + *vergelijking*
   (zo koppig als een …) en *kies* (welke uitdrukking past bij het verhaaltje); L5 + *spreekwoord* (wat betekent het);
@@ -55,7 +55,7 @@ figuurlijke betekenis vinden (L3), figuurlijk taalgebruik herkennen in teksten (
 ## Open vragen
 1. **De lijst:** welke uitdrukkingen kent een Vlaams kind in L3–L6? Er zijn Vlaamse en Nederlandse varianten.
    **Aanbeveling:** een nagekeken lijst van ±150 uitdrukkingen en ±50 spreekwoorden, met een Vlaams voorbeeld; de
-   vader kijkt na.
+   ontwikkelaar kijkt na.
 
 ## Fasen
 Pas als alles gekozen is.

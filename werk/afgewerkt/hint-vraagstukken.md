@@ -1,6 +1,6 @@
 # De hint bij Vraagstukken: helemaal in beeld
 
-**Status:** gebouwd (0.45.1, 8/12/2026). Gekozen door de vader in het gesprek (8/12): "A and move it in the best place
+**Status:** gebouwd (0.45.1, 8/12/2026). Gekozen door de ontwikkelaar in het gesprek (8/12): "A and move it in the best place
 in the project too in 1 go".
 
 ## Waarom

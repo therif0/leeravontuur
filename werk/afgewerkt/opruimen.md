@@ -1,6 +1,6 @@
 # Opruimen: wat eenvoudiger kan
 
-**Status:** gebouwd (16/11/2026, "actie" van de vader). Een audit van main (60ab177). Niets hiervan verandert wat
+**Status:** gebouwd (16/11/2026, "actie" van de ontwikkelaar). Een audit van main (60ab177). Niets hiervan verandert wat
 het kind ziet. Branches, na elkaar samen te voegen: `opruimen` → `opruimen-a` → `opruimen-b`.
 
 ## Gedaan (branch `opruimen`)

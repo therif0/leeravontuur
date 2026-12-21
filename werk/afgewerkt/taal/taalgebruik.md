@@ -43,7 +43,7 @@ jongerentaal en vaktaal (L4), tussentaal, taalfamilie, informatiebronnen door de
 |---|---|---|
 | `tg_beleefd_lang` | denkt dat een lange zin altijd formeel is | "Kijk naar u/jij en de begroeting." |
 
-## Gekozen (Claude, zelfstandig, 12/12/2026; de vader kijkt na)
+## Gekozen (Claude, zelfstandig, 12/12/2026; de ontwikkelaar kijkt na)
 - Een onderwerp **Taal en mensen** in Woordenschat (`taal.woordenschat.taal_en_mensen`; de aanbeveling van vraag 1),
   altijd kiezen.
 - Soorten en leerlijn: L3 *formeel* (formeel of informeel, wat zeg je tegen wie), *communicatie* (zender, ontvanger,
@@ -53,7 +53,7 @@ jongerentaal en vaktaal (L4), tussentaal, taalfamilie, informatiebronnen door de
   gebruiken, taal verandert.
 - Vraag 2 (tussentaal): alleen herkennen. Een zin in tussentaal of dialect is nooit het juiste antwoord op "hoe zeg je
   het"; een test bewaakt dat. De voorbeelden (*Ge moet da ni doen*, *Kunde gij mij efkes helpen?*) staan in de PR voor
-  de vader.
+  de ontwikkelaar.
 - De lijst (`inhoud/taal/woordenschat/taal_en_mensen.json`): 81 kaartjes, nagekeken door een reviewer-agent.
 - L1–L2 vallen buiten het plan (#142).
 
@@ -61,7 +61,7 @@ jongerentaal en vaktaal (L4), tussentaal, taalfamilie, informatiebronnen door de
 1. **Plaats:** een eigen domein (Taal heeft er nu 6) of een onderwerp in Woordenschat? **Aanbeveling:** onderwerp in
    Woordenschat ("Taal en mensen"), met een korte vragenlijst per leerjaar.
 2. **Tussentaal als voorbeeld** tonen: sommige ouders willen dat niet zien. **Aanbeveling:** alleen herkennen, nooit
-   als "juist" antwoord; de vader beslist over de voorbeelden.
+   als "juist" antwoord; de ontwikkelaar beslist over de voorbeelden.
 
 ## Fasen
 Pas als alles gekozen is.

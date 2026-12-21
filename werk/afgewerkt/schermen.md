@@ -5,7 +5,7 @@ zijn weg, `werk/afgewerkt/oude-schermen-weg.md`). Het kader rond ouderdeel, kind
 opmerkingen is een GitHub-issue geworden (therif0/leeravontuur#95). De inventaris (fase 0) staat in [schermen-inventaris.md](schermen-inventaris.md).
 
 ## Waarom
-De vader (21/11): het scherm wordt slecht benut, vooral rechts onder het maatje. Op een groter venster blijft alles
+De ontwikkelaar (21/11): het scherm wordt slecht benut, vooral rechts onder het maatje. Op een groter venster blijft alles
 linksboven in 80×24 staan. De vraag loopt over in de rest van de tekst, de tips zijn onduidelijk, het klad is één
 regel ("typ hier je rekenregels") en je ziet niet hoeveel plaats er is. Voorbeeld: **btop**, met duidelijke vakken
 en de titel in de rand. Het moet sober blijven, maar het mag een echte verbouwing worden: een betere 1.0.
@@ -140,7 +140,7 @@ en de titel in de rand. Het moet sober blijven, maar het mag een echte verbouwin
 
 ```
 
-## Beta: Cijferen (21/11, de vader: "een branch voor alleen cijferen, de huidige schermen niet aanpassen")
+## Beta: Cijferen (21/11, de ontwikkelaar: "een branch voor alleen cijferen, de huidige schermen niet aanpassen")
 - Starten: `LEERAVONTUUR_BETA=1 python3 leeravontuur.py`, dan Wiskunde › Cijferen (alle vier, reeks en vrij).
   Zonder die variabele is alles zoals in `main`.
 - `terminal/vak.py` (een vak met de titel in de rand) en `terminal/beta.py` (`BetaOefenaar`: alleen een vraag met
@@ -154,22 +154,22 @@ en de titel in de rand. Het moet sober blijven, maar het mag een echte verbouwin
   een oplossing; het klad gaat mee met het antwoord (`extra["klad"]`). Keuze van Claude, nog te bevestigen.
   **Spiekbrief** onderaan als er minstens 5 rijen over zijn (op 80×24 meestal niet). "deel → maal → min → neer"
   staat nu in de rand van het vak Vraag.
-- 22/11, tweede ronde (de vader, met een schermafdruk): **Reeks bovenaan** onder de broodkruimel (een vak vanaf 30
+- 22/11, tweede ronde (de ontwikkelaar, met een schermafdruk): **Reeks bovenaan** onder de broodkruimel (een vak vanaf 30
   rijen, anders één regel); de vraag valt op door **meer lucht** rond + − × : = (groter typen kan niet in een terminal,
-  de vader: dan laten vallen); het **klad is een kolom van boven tot onder** naast Vraag, Tip en Spiekbrief (hoogstens
+  de ontwikkelaar: dan laten vallen); het **klad is een kolom van boven tot onder** naast Vraag, Tip en Spiekbrief (hoogstens
   34 breed); de **spiekbrief scrollt** (PgUp, PgDn, het scrollwiel, of een klik op PgUp/PgDn in de rand); het maatje
   heeft de rechterkolom.
-- **Eén werkwijze voor alle oefeningen** (de vader: geen K, die typen ze in woorden): **Tab = het klad** en terug,
+- **Eén werkwijze voor alle oefeningen** (de ontwikkelaar: geen K, die typen ze in woorden): **Tab = het klad** en terug,
   zoals overal. In het rooster deed Tab "volgende rij": in de beta doet ↓ dat nu (de volgende rij, rechts
   beginnen). Zonder plaats voor het klad blijft Tab "volgende rij". De voetregel laat [r] weg als het klad er is
   (r staat in de rand), zodat [Esc] stoppen altijd past.
-- 22/11, de vraag (de vader, na schetsen in de chat; groter typen kan niet, grote blokcijfers "zijn niet mooi"): de
+- 22/11, de vraag (de ontwikkelaar, na schetsen in de chat; groter typen kan niet, grote blokcijfers "zijn niet mooi"): de
   vraag in **oranje op een donkergrijze band** (256 kleuren: 208 op 236), 3 rijen hoog vanaf 30 rijen (anders 1),
   één spatie van de rand; het rooster **rustiger** (de cijfers gewoon, niet vet); de **cursor donkergeel** (178);
   **twee lege rijen** onder "uitkomst". Rollen `b_vraag`, `b_band`, `b_cursor` in `terminal/thema.py`, met een eigen
   waarde per thema (kleurenblind: wit op grijs, want oranje is daar "fout"; hoog contrast: zwart op wit; zonder
   kleur: omgekeerd).
-- **Uitrollen** (de vader, 22/11): als hij goedkeurt wat hij ziet, krijgt **elke oefening** deze vraag (band, kleuren,
+- **Uitrollen** (de ontwikkelaar, 22/11): als hij goedkeurt wat hij ziet, krijgt **elke oefening** deze vraag (band, kleuren,
   cursor). Daarvoor komt eerst de inventaris (fase 0) van alle schermen en invoer-objecten.
 - Tests: `tests/test_beta.py` (elk rooster en elke staartdeling in elk leerjaar past in het vak).
 
@@ -182,12 +182,12 @@ en de titel in de rand. Het moet sober blijven, maar het mag een echte verbouwin
   Wat er al is: de reeks, de punten, vandaag, de herhaalbak, fris houden, laatst geoefend en het percentage juist.
   Nieuw: "Moeilijk voor jou" (de denkfouten per onderwerp tellen).
 
-## Gekozen over de uitrol (23/11, de vader)
-- **De uitrol gaat per kind, niet alles tegelijk** (voorstel van Claude, de vader akkoord): een schakelaar bij de ouder
-  zet de nieuwe schermen voor één kind aan of uit, zodat de vader zijn zoon kan overzetten wanneer hij klaar is en
+## Gekozen over de uitrol (23/11, de ontwikkelaar)
+- **De uitrol gaat per kind, niet alles tegelijk** (voorstel van Claude, de ontwikkelaar akkoord): een schakelaar bij de ouder
+  zet de nieuwe schermen voor één kind aan of uit, zodat de ontwikkelaar het testkind kan overzetten wanneer hij klaar is en
   meteen kan terugzetten. De details staan bij fase 7b.
 
-## Gekozen na de inventaris (22/11, de vader)
+## Gekozen na de inventaris (22/11, de ontwikkelaar)
 De details en de nummers staan in [schermen-inventaris.md](schermen-inventaris.md) (*Open vragen*).
 - **Eén werkwijze** voor alle oefeningen: Vraag, Klad (Tab), Tip (F1), dan de spiekbrief.
 - **Klad:** blijft uit waar het vandaag uit staat (het klad kijkt rekenregels na, als een rekenmachine). Waar er geen
@@ -204,7 +204,7 @@ De details en de nummers staan in [schermen-inventaris.md](schermen-inventaris.m
   in een examen krijgt de vraag de vrije plaats.
 - **Rustig (F3):** een schakelaar van het kind: alleen Vraag, Antwoord en Klad; alle toetsen blijven werken; F1 geeft
   toch een tip (even); onthouden per kind.
-- **Groot scherm:** de zoon heeft 1920×1080, vaak in een tty (ongeveer 240×67). De vakken groeien **tot ongeveer
+- **Groot scherm:** het testkind heeft 1920×1080, vaak in een tty (ongeveer 240×67). De vakken groeien **tot ongeveer
   120×40** en staan dan in het midden. De ondergrens blijft 80×24. **In de tty niets veranderen** (werkt perfect).
 - **Klokvenster open:** de rechterkolom (maatje) valt weg.
 - **Kleuren (de band, de rand):** voorzichtig, **per soort vraag een eigen ontwerp** waar het nodig is (bij Snelrekenen
@@ -283,7 +283,7 @@ niet netjes op te lossen is, en bij elke **schets** (★).
        een indeling past.
      - **Gezien:** na het nakijken kan de indeling veranderen (bv. Breuken optellen: tijdens de vraag geen tekening,
        daarna de brede breukbalken: het maatje wijkt en het klad gaat onder de vraag).
-     - **Vraag voor de vader:** een breed model op 80×24: het maatje wijkt (zo gebouwd), of de tekening kleiner?
+     - **Vraag voor de ontwikkelaar:** een breed model op 80×24: het maatje wijkt (zo gebouwd), of de tekening kleiner?
    - ✔ **4b · invoer-objecten** (0.32.0, branch `schermen-4b-objecten`). Gebouwd (4/12):
      - Breukbalk, honderdveld, schatkaart en wijzers in het vak Vraag (`INVOER_BETA`, `_stel_rooster`); Meetkunde in
        `DOMEINEN`. De tweede kans zoals het oude scherm (hulpje "… Probeer nog eens." tot de volgende toets); de hulp
@@ -298,7 +298,7 @@ niet netjes op te lossen is, en bij elke **schets** (★).
      - **Gezien:** de uitleg bij a → dam² zegt "0 plaatsen" en "gedeeld door 1" (de inhoud, ook op het oude scherm).
 5. **Vraagstukken** (★ eerst een schets van het ontwerp, ook de kleuren): het verhaal, Stappen rechts, de klad-kolom,
    de pijltjes, tips in Tip; Speurneus en Schatten en controleren. **De schets (4/12):**
-   [vraagstukken-scherm.md](vraagstukken-scherm.md), akkoord van de vader (4/12, alle 5 aanbevelingen).
+   [vraagstukken-scherm.md](vraagstukken-scherm.md), akkoord van de ontwikkelaar (4/12, alle 5 aanbevelingen).
    - **5a ✔ (0.33.0, branch `schermen-5a-oplossen`):** Oplossen in vakken (`terminal/beta_vraagstuk.py`), zoals de
      schets. Het oude scherm blijft gelijk (alle beelden voor en na vergeleken). Erbij (akkoord 4/12): zonder hulp (een
      examen) geen oplossing, geen ✔ ✘ en geen eigen tweede kans meer, ook in Speurneus en Schatten (oud scherm ook).
@@ -314,7 +314,7 @@ niet netjes op te lossen is, en bij elke **schets** (★).
      Afwijkingen van de schets: de reeks blijft bovenaan (zoals fase 3–5), de melding en de hulp staan in Vraag
      (geen apart vak Antwoord, zoals 5b), geen voortgangsregel in Vraag (Stappen toont het).
    - **6b ✔ (0.36.0, branch `schermen-6b-werkwoordspelling`):** Werkwoordspelling in vakken (alle vijf de
-     onderwerpen), volgens de schets [werkwoord-scherm.md](werkwoord-scherm.md) met de 7 aanbevelingen (de vader
+     onderwerpen), volgens de schets [werkwoord-scherm.md](werkwoord-scherm.md) met de 7 aanbevelingen (de ontwikkelaar
      5/12). Het oude scherm blijft gelijk (4369 beelden vergeleken), Zinsdelen ook (oud en bèta).
 7. **Rond de oefening:**
    - Menu's met een kaartje (scherm 4; nieuw in de kern: "Moeilijk voor jou").
@@ -327,23 +327,23 @@ niet netjes op te lossen is, en bij elke **schets** (★).
    - Dezelfde codepaden als de beta: de schakelaar kiest alleen welke weg het scherm neemt.
    - Instellingen staan per kind in de JSON, dus waarschijnlijk **geen migratie**. Vraagt het toch een migratie:
      **stoppen en vragen**.
-   - Open vragen voor de vader: de naam in het menu ("Nieuwe schermen"?); alleen per kind, of ook per domein; alleen
+   - Open vragen voor de ontwikkelaar: de naam in het menu ("Nieuwe schermen"?); alleen per kind, of ook per domein; alleen
      de ouder mag hem omzetten (aanbeveling: ja, het kind kiest dit niet zelf).
-   - **7b ✔ (0.37.0, branch `nieuwe-schermen-schakelaar`):** de vader (5/12): "nieuwe schermen" in deze laatste
+   - **7b ✔ (0.37.0, branch `nieuwe-schermen-schakelaar`):** de ontwikkelaar (5/12): "nieuwe schermen" in deze laatste
      ronde, en **standaard aan** (een klant ziet het programma op 6/12). De aanbevelingen: "Nieuwe schermen" bij
      Weergave, alleen per kind, alleen de ouder. Geen migratie. `LEERAVONTUUR_BETA=0` zet alles terug op de oude
      schermen. Fase 7 (de menu's, de leerstof, Gemengd, Herhalen, Snelrekenen, het einde van een reeks) blijft in de
      oude stijl tot later.
-   - **0.37.1 (branch `herhalen-gemengd-vakken`):** de vragen van Herhalen en Gemengd oefenen in vakken (de vader,
+   - **0.37.1 (branch `herhalen-gemengd-vakken`):** de vragen van Herhalen en Gemengd oefenen in vakken (de ontwikkelaar,
      5/12), met dezelfde bewaarde antwoorden als het oude scherm; in Gemengd het thema in de rand van Vraag. De
      afvinklijst van Gemengd blijft fase 7.
-   - **0.37.2 (branch `gemengd-schermen-nazicht`):** het nazicht van Gemengd en Herhalen (de vader, 5/12: "het meest
+   - **0.37.2 (branch `gemengd-schermen-nazicht`):** het nazicht van Gemengd en Herhalen (de ontwikkelaar, 5/12: "het meest
      gebruikte scherm"): elk onderwerp, oud en nieuw naast elkaar, vóór en na het nakijken, 80×24 en 120×40. Hersteld:
      de uitleg na een fout (hoog model: de leerstof wijkt; naast de klok), Schatten, de punten in de regel Reeks, het
      onderwerp in de rand. Alleen de nieuwe schermen (de oude verdwijnen).
 8. **Beta → iedereen:** (het plan: `werk/afgewerkt/oude-schermen-weg.md`, 6/12)
    - ✔ De schakelaar (`nieuwe_schermen` en `LEERAVONTUUR_BETA`) en de oude weg zijn weg (0.39.0–0.40.0): één
-     codepad, één `Oefenaar`. De vader testte met zijn zoon (6/12).
+     codepad, één `Oefenaar`. De ontwikkelaar testte met het testkind (6/12).
    - Het kader rond ouderdeel, kinderkeuze, winkel, slot, oeps en opmerkingen: therif0/leeravontuur#95.
    - ✔ Documenten: `docs/architectuur.md` (schermen: vakken en indeling), CLAUDE.md ("past in 80×24 en groeit mee"),
      `docs/testlijst.md`, CHANGELOG, README.

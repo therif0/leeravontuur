@@ -1,9 +1,9 @@
 # Taal: het plan (ontwerp, 7/11/2026)
 
 Wat er in Taal komt, wat Vlaanderen verwacht, hoe het kind oefent en wat het daarmee bereikt. Eerst dit plan, dan
-bouwen in fasen (telkens melden en wachten op de go van de vader). De richting staat in [koers.md](koers.md).
+bouwen in fasen (telkens melden en wachten op de go van de ontwikkelaar). De richting staat in [koers.md](koers.md).
 
-## Wat de vader koos (7/11)
+## Wat de ontwikkelaar koos (7/11)
 | Vraag | Keuze |
 |---|---|
 | School | **Steinerschool**; thuis volgen we het **katholieke leerplan** (ZILL, vanaf 2026-27 Op.stap) om voor te blijven |
@@ -18,7 +18,7 @@ bouwen in fasen (telkens melden en wachten op de go van de vader). De richting s
 | Menu | **alle domeinen**, wat nog niet gebouwd is in het grijs ("komt binnenkort") |
 | Daarna | **werkwoordspelling** (bouwt op pv en o), dan spelling, dan woordenschat en lezen |
 
-## Wat de vader koos (8/11, na de test met zijn zoon en een taaldossier van de leerkracht)
+## Wat de ontwikkelaar koos (8/11, na de test met het testkind en een taaldossier van de leerkracht)
 | Vraag | Keuze |
 |---|---|
 | Afkorting onderwerp | **o** (zoals op school: "schrijf er O bij"), niet *ow* |
@@ -157,7 +157,7 @@ De denkfouten komen in het rapport, de herhaalbak en het logboek, net als bij wi
    - De zin moet kloppen: de pv past bij het onderwerp (enkelvoud/meervoud), en het lv/mv past bij het werkwoord (*geven* heeft
      een lv en een mv, *slapen* geen lv).
 2. **Een nagekeken lijst** (`inhoud/taal/zinnen.json`) voor de lastige gevallen: inversie, een lang o, "er",
-   vragen, twee werkwoorden. Claude schrijft ze, de vader kijkt ze één keer na. Het schrijven gebeurt zo:
+   vragen, twee werkwoorden. Claude schrijft ze, de ontwikkelaar kijkt ze één keer na. Het schrijven gebeurt zo:
    ```
    [o De juf] [pv geeft] [mv de kinderen] [lv een boek].
    ```
@@ -209,7 +209,7 @@ Een test maakt elke zinsbouw in elk leerjaar en kijkt na:
 
 ---
 
-## De kleuren (de vader: één kleur per label, de afkorting staat er altijd bij; 8/11: de kleuren van de markeerstiften thuis)
+## De kleuren (de ontwikkelaar: één kleur per label, de afkorting staat er altijd bij; 8/11: de kleuren van de markeerstiften thuis)
 Een zinsdeel wordt **gemarkeerd zoals met een markeerstift**: zwarte tekst op een lichte achtergrond in zijn kleur,
 met de afkorting eronder. Zo kan het kind thuis op papier dezelfde stiften gebruiken. Juist en fout hebben altijd hun
 eigen ✔ en ✘. Waar het kind staat, staat een streep onder de woorden (niet de gele cursor, die zou op de pv lijken).
@@ -237,7 +237,7 @@ De woordsoorten (T2) krijgen hun kleuren pas in T2 (een voorstel, met de stiften
 - De kleuren zijn rollen in `terminal/thema.py`, zoals alle kleuren (een test kijkt na dat elk thema elk label heeft).
 - **De legende** staat op de spiekbrief en eventjes onderaan het scherm bij de eerste vraag.
 - Komt er een foto van het schrift met andere kleuren, dan passen we alleen deze tabel aan. (8/11: het taaldossier van de
-  leerkracht gebruikt rood voor het o, groen voor de pv en blauw voor het bn; de vader houdt de stiften: "op papier is
+  leerkracht gebruikt rood voor het o, groen voor de pv en blauw voor het bn; de ontwikkelaar houdt de stiften: "op papier is
   het anders".)
 
 ---
@@ -282,7 +282,7 @@ terminal/curriculum/taal.py     Vak Taal › 6 domeinen (wat nog niet gebouwd is
   antwoord staat pas in de uitleg, na de tweede kans.
 - **Geen gezegde geschreven** in de haakjes: dan is het werkwoordelijk gezegde de pv alleen.
 - **Een meewerkend voorwerp begint nooit met een naam** ("mijn zus Noor" leest als één onderwerp).
-- **"Oma at."** (een werkwoord zonder zijn gewone lv) alleen op Moeilijk (de vader).
+- **"Oma at."** (een werkwoord zonder zijn gewone lv) alleen op Moeilijk (de ontwikkelaar).
 - **Een groep:** Spatie of Shift+→ (niet elke terminal stuurt Shift+pijl). Met de muis: een klik op het woord ernaast
   maakt de groep groter (de terminal zegt niet of Shift ingedrukt is). In vrij kleuren wist **Backspace** (niet
   Spatie).
@@ -291,7 +291,7 @@ terminal/curriculum/taal.py     Vak Taal › 6 domeinen (wat nog niet gebouwd is
 - **Nadruk** met ‘enkele aanhalingstekens’, niet met sterretjes.
 - **Leerstof** vraagt nu eerst welk vak; een vak met één spiekbrief opent ze meteen.
 
-## Wat de vader koos (10/11): grotere stukken
+## Wat de ontwikkelaar koos (10/11): grotere stukken
 Eén voorstel voor T1.3b en heel T3, daarna bouwen zonder een stop per fase (zie CLAUDE.md, "Grotere stukken").
 - **2 pv's:** in Zinsdelen, alleen op Moeilijk. Stap 1 = alle persoonsvormen, daarna het onderwerp bij elke pv.
 - **Werkwoordspelling:** stap voor stap met Tab (zoals Zinsdelen), Moeilijk typt meteen; het ezelsbruggetje is
@@ -344,7 +344,7 @@ Eén voorstel voor T1.3b en heel T3, daarna bouwen zonder een stop per fase (zie
   met twee pv's.
 
 ## Nog open (bij het verslag van T1.1)
-- [x] De afkortingen in zijn schrift nakijken: het onderwerp is **o** (de vader, 8/11).
+- [x] De afkortingen in zijn schrift nakijken: het onderwerp is **o** (de ontwikkelaar, 8/11).
 - [ ] Hoe vaak eigen zinnen van de ouder in een reeks komen (bv. de helft).
 
 ## Bronnen

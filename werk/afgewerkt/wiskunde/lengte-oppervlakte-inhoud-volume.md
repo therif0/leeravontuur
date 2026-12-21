@@ -63,7 +63,7 @@ De diagnose van Maten kent al de verkeerde richting en het verkeerde aantal stap
 ## Open vragen
 1. **Oppervlakte vanaf L4** (zoals Op.stap)? **Aanbeveling:** ja, met alleen m², dm², cm² in L4.
 2. **Schatten en eenheid kiezen:** een nieuw onderwerp "Meten in het echt" in Meten, met een nagekeken lijst van
-   voorwerpen en hun maten. **Aanbeveling:** ja; Claude schrijft de lijst, de vader kijkt ze na.
+   voorwerpen en hun maten. **Aanbeveling:** ja; Claude schrijft de lijst, de ontwikkelaar kijkt ze na.
 3. **Landmaten en inhoud ↔ volume** als soorten in de tabel (bestaat al per maat). **Aanbeveling:** een eigen maat
    "Landmaten" en een soort "inhoud ↔ volume" in Maten gemengd.
 
