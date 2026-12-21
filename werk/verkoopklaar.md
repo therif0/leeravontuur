@@ -113,6 +113,10 @@ al meet (elk antwoord: juist of fout, de denkfout, de tijd, de tips).
    Speurneus, snelrekenen) voor wie *Heel moeilijk* beheerst, en elke periode (± 6 weken) een korte check met "zo
    ben je gegroeid".
 
+Gekozen voor stap 1 (21/12): "Voor jou" komt **in ▶ Verder** (geen nieuwe keuze in het hoofdmenu): is er niets om
+verder te doen, dan stelt ▶ Verder de voorstellen voor, en een regel onder het menu toont ze. Zeggen tegenover meten
+staat **in het rapport** van elk kind (een stuk per domein).
+
 ## Fasen (na "actie"; elk een eigen versie, PR en bewijs)
 | Fase | Wat |
 |---|---|
