@@ -121,8 +121,13 @@ rij, record, gekocht …). Met `B` geef je **bonuspunten** (een aantal en een re
 
 ## Opmerkingen
 
-Wat het kind of de ouder via [Zeg het ons](zeg-het-ons.md) schreef, de nieuwste eerst, met de naam en de datum.
-Bovenaan staat in welk bestand ze bewaard zijn (`feedback.txt`), zodat je ze kunt doorsturen.
+Wat het kind of de ouder via [Zeg het ons](zeg-het-ons.md) of met **F12** schreef, de nieuwste eerst, met de naam, de
+datum, waar het was en bij welke vraag. Er wordt niets vanzelf verstuurd: jij beslist.
+
+Met **V** stuur je alle nieuwe opmerkingen in één mail naar Solve It Now: je e-mailprogramma opent met de mail klaar,
+je kijkt ze na en drukt zelf op Verzenden. Heb je geen e-mailprogramma, of kies je **Als bestand bewaren**, dan komt
+de mail als tekstbestand in Documenten/Leeravontuur, om zelf te versturen. **Opzijzetten** = niet versturen. Een
+verstuurde of opzijgezette opmerking blijft in de lijst staan, maar gaat niet opnieuw mee.
 
 ![Opmerkingen](beelden/ouder-opmerkingen.svg)
 

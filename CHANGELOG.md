@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.0.7 — Opmerkingen versturen via ouder/leraar
+De vijfde stap naar 1.2.0.
+- Bij **Ouder/leraar › Opmerkingen** stuurt **V** alle nieuwe opmerkingen (Zeg het ons en F12, met waar het kind was
+  en de vraag) in één mail naar Solve It Now. Je e-mailprogramma opent met de mail klaar; je kijkt ze na en drukt zelf
+  op Verzenden.
+- Geen e-mailprogramma, of liever zelf: **Als bestand bewaren** zet de mail in Documenten/Leeravontuur.
+  **Opzijzetten** = niet versturen. Niets gaat ooit vanzelf weg.
+
 ## 1.0.6 — De instaptoets
 De vierde stap naar 1.2.0. (1.0.5 werd overgeslagen: wat een fout leek in Herhalen › Woordenboek, bleek een test met
 opzettelijk vreemde gegevens; het programma vangt die al op.)

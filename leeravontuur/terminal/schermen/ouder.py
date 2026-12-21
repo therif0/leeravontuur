@@ -266,19 +266,65 @@ class Ouderdeel:
 
     def opmerkingen(self):
         kr = KR + ["Opmerkingen"]
-        lijst = feedback.alle(self.o)
-        regels = [("Opmerkingen (Zeg het ons en F12), nieuwste eerst. Er wordt niets vanzelf verstuurd.", "dim"),
-                  ("", "")]
-        if not lijst:
-            regels.append(("Nog geen opmerkingen.", ""))
-        for m in lijst:
-            waar = m["context"].get("waar", "")
-            regels.append((f"{m['tijdstip'][8:10]}/{m['tijdstip'][5:7]} {m['tijdstip'][11:16]} · {m['naam']}"
-                           + (f" · {waar}" if waar else ""), "accent"))
-            regels.append((f"  {m['tekst']}", ""))
-            if m["context"].get("vraag"):
-                regels.append((f"  Bij de vraag: {m['context']['vraag']}", "dim"))
-        self.s.lezer(kr, regels, [("Esc", "terug", ("terug",))], {k: None for k in (*ENTER, ESC, ("terug",))})
+        melding = ""
+        while True:
+            lijst = feedback.alle(self.o)
+            nieuw = feedback.te_versturen(lijst)
+            regels = ([(melding, "goed" if melding.startswith("✔") else "info"), ("", "")] if melding else [])
+            regels += [("Zeg het ons en F12, nieuwste eerst. Niets gaat vanzelf weg.", "dim"),
+                       (f"Nog te versturen: {len(nieuw)} (V = versturen; je ziet de mail eerst)."
+                        if nieuw else "Alles is verstuurd of opzijgezet.", "dim"), ("", "")]
+            if not lijst:
+                regels.append(("Nog geen opmerkingen.", ""))
+            for m in lijst:
+                waar = m["context"].get("waar", "")
+                vlag = "" if m.get("status", "nieuw") == "nieuw" else f" · {m['status']}"
+                regels.append((f"{m['tijdstip'][8:10]}/{m['tijdstip'][5:7]} {m['tijdstip'][11:16]} · {m['naam']}"
+                               + (f" · {waar}" if waar else "") + vlag, "accent"))
+                regels.append((f"  {m['tekst']}", ""))
+                if m["context"].get("vraag"):
+                    regels.append((f"  Bij de vraag: {m['context']['vraag']}", "dim"))
+            knoppen = ([("V", "versturen", ("versturen",))] if nieuw else []) + [("Esc", "terug", ("terug",))]
+            toetsen = {k: None for k in (*ENTER, ESC, ("terug",))}
+            if nieuw:
+                toetsen.update({ord("v"): "v", ord("V"): "v", ("versturen",): "v"})
+            if self.s.lezer(kr, regels, knoppen, toetsen) != "v":
+                return
+            melding = self.versturen(kr, nieuw)
+
+    def versturen(self, kr, nieuw):
+        """De nieuwe opmerkingen in één mail: met het e-mailprogramma, of als bestand om zelf te versturen.
+        Geeft de melding voor het scherm."""
+        onderwerp, tekst = feedback.mail(nieuw)
+        adres = feedback.ADRES
+        keuzes = ([("Met je e-mailprogramma", f"naar {adres}; je ziet de mail eerst")] if adres else []) + \
+                 [("Als bestand bewaren", "in Documenten/Leeravontuur, om zelf te mailen"),
+                  ("Opzijzetten", "niet versturen (ze blijven hier staan)")]
+        k = self.s.menu(kr + ["Versturen"], f"{len(nieuw)} opmerking" + ("en" if len(nieuw) != 1 else "")
+                        + " versturen?", keuzes)
+        if k is None:
+            return ""
+        if not adres:
+            k += 1
+        if k == 2:
+            feedback.markeer(self.o, nieuw, "niet")
+            return "Opzijgezet: ze worden niet verstuurd."
+        pad = feedback.bewaar_bestand(documenten_map(), onderwerp, tekst)
+        if k == 0:
+            import webbrowser
+            link, _ = feedback.mailto(adres, onderwerp, tekst)
+            try:
+                gelukt = webbrowser.open(link)
+            except Exception:  # noqa: BLE001 (geen e-mailprogramma: dan het bestand)
+                gelukt = False
+            if gelukt:
+                feedback.markeer(self.o, nieuw, "verstuurd")
+                return "✔ Je e-mailprogramma opent met de mail. Kijk ze na en druk daar op Verzenden."
+        if pad:
+            feedback.markeer(self.o, nieuw, "verstuurd")
+            naar = f" naar {adres}" if adres else " naar Solve It Now"
+            return f"✔ Bewaard als {pad}. Stuur dat bestand{naar} (bijlage of plakken)."
+        return "! Bewaren lukte niet. Probeer het later opnieuw."
 
     # ---- rapporten -----------------------------------------------------------------
 

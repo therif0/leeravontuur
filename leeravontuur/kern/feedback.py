@@ -91,3 +91,73 @@ def alle(opslag):
             "context": {"waar": r["waar"], "versie": r["versie"]}, "versie": r["versie"], "status": "nieuw",
             "notitie": ""} for r in lees()]
     return sorted(uit + oud, key=lambda r: r["tijdstip"], reverse=True)
+
+
+# ---- versturen via ouder/leraar (werk/verkoopklaar.md, deel B) ---------------------------------------------------
+# Het adres staat niet in de openbare repo: het komt uit kern/_contact.py (git-ignored, ADRES = "..."), dat bij het
+# bouwen van een uitgave gemaakt wordt. Zonder adres kan ouder/leraar de mail als bestand bewaren en zelf versturen.
+try:
+    from ._contact import ADRES  # noqa: F401
+except ImportError:  # pragma: no cover - zonder bestand: geen adres
+    ADRES = ""
+
+MAX_MAILTO = 1800  # zo lang mag een mailto-link ongeveer zijn (anders openen sommige programma's ze niet)
+
+
+def te_versturen(opmerkingen):
+    """De opmerkingen die nog niet verstuurd of opzijgezet zijn (de oude uit feedback.txt tellen mee)."""
+    return [m for m in opmerkingen if m.get("status", "nieuw") == "nieuw"]
+
+
+def mail(opmerkingen, kind_naam=""):
+    """(onderwerp, tekst) voor één mail met deze opmerkingen en hun context."""
+    onderwerp = f"Leeravontuur {VERSIE}: {len(opmerkingen)} opmerking" + ("en" if len(opmerkingen) != 1 else "")
+    delen = [f"Opmerkingen uit Leeravontuur {VERSIE}, doorgestuurd door ouder/leraar.", ""]
+    for i, m in enumerate(opmerkingen, 1):
+        c = m.get("context") or {}
+        delen.append(f"--- {i}. {m.get('tijdstip', '')[:16].replace('T', ' ')} · {m.get('naam', '')}")
+        delen.append(m.get("tekst", ""))
+        for sleutel, label in (("waar", "Waar"), ("onderwerp", "Onderwerp"), ("vraag", "Vraag"),
+                               ("juist", "Juist antwoord"), ("niveau", "Niveau"), ("versie", "Versie"),
+                               ("systeem", "Systeem"), ("venster", "Venster")):
+            if c.get(sleutel) not in (None, ""):
+                delen.append(f"{label}: {c[sleutel]}")
+        if m.get("notitie"):
+            delen.append(f"Notitie van ouder/leraar: {m['notitie']}")
+        if c.get("scherm"):
+            delen += ["Scherm:", *("  " + r for r in c["scherm"])]
+        delen.append("")
+    return onderwerp, "\n".join(delen)
+
+
+def mailto(adres, onderwerp, tekst, maximum=MAX_MAILTO):
+    """Een mailto-link; een te lange tekst wordt ingekort met een verwijzing naar het bestand. Geeft (link, ingekort)."""
+    from urllib.parse import quote
+    ingekort = False
+    body = tekst
+    while len(quote(body)) > maximum and len(body) > 200:
+        body, ingekort = body[: int(len(body) * 0.8)], True
+    if ingekort:
+        body += "\n\n(… ingekort; het volledige bericht staat in het bestand dat Leeravontuur bewaarde)"
+    return f"mailto:{quote(adres)}?subject={quote(onderwerp)}&body={quote(body)}", ingekort
+
+
+def bewaar_bestand(map_, onderwerp, tekst):
+    """De mail als tekstbestand (om zelf te versturen). Geeft het pad, of None als het niet lukte."""
+    try:
+        map_.mkdir(parents=True, exist_ok=True)
+        pad = map_ / f"opmerkingen-{klok.iso()[:16].replace(':', '').replace('T', '-')}.txt"
+        pad.write_text(f"{onderwerp}\n\n{tekst}", encoding="utf-8")
+        return pad
+    except OSError:
+        return None
+
+
+def markeer(opslag, opmerkingen, status):
+    """Zet de status van deze opmerkingen (alleen die uit de opslag; de oude uit feedback.txt hebben geen id)."""
+    for m in opmerkingen:
+        if m.get("id"):
+            try:
+                opslag.zet_opmerking(m["id"], status=status)
+            except Exception:  # noqa: BLE001
+                pass
