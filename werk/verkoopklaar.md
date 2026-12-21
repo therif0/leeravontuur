@@ -1,11 +1,12 @@
 # Klaar voor de verkoop: onboarding en feedback
 
-**Status:** idee (de ontwikkelaar, 21/12/2026). Wacht op de antwoorden hieronder en op "actie".
+**Status:** in aanbouw ("actie", 21/12/2026).
 **Hoort bij:** mijlpaal 1.2.0 (de ontwikkelaar, 21/12).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** de vragen aan de ontwikkelaar; nog niets gebouwd.
-- **Wacht op de ontwikkelaar:** "actie" om te bouwen.
+- **Nu:** 1.0.1–1.0.6 in `main`; 1.0.7 (versturen, #224) en 1.0.8 (`--demo`, #225) wachten op de CI. Daarna
+  stap 3 (hieronder): eerst de vragen aan de ontwikkelaar.
+- **Wacht op de ontwikkelaar:** de keuzes voor stap 3; daarna fase 5 (de check en de release 1.2.0).
 
 ## Wat de ontwikkelaar vroeg (21/12)
 De MVP werkt; de volgende mijlpaal maakt het programma klaar voor de verkoop.
@@ -120,8 +121,29 @@ staat **in het rapport** van elk kind (een stuk per domein).
 ## Fasen (na "actie"; elk een eigen versie, PR en bewijs)
 | Fase | Wat |
 |---|---|
-| 1 | Opmerkingen met context in de kern en de opslag (migratie), F12 overal, het berichtvak |
-| 2 | Opmerkingen via ouder/leraar: lezen, aanvullen, versturen per e-mail, de terugval |
-| 3 | Onboarding: welkom, ouder/leraar, kinderen, het kind ("wat vind je moeilijk?") |
-| 4 | Demogegevens: het demokind, bekijken of overslaan, weghalen |
-| 5 | Check: tmux 80×24 de hele eerste start, de handleiding, de testlijst |
+| 1 | ✔ 1.0.2 Opmerkingen met context in de kern en de opslag (migratie), F12 overal, het berichtvak |
+| 3 | ✔ 1.0.3 Onboarding: welkom, ouder/leraar, kinderen, het kind ("wat vind je moeilijk?"), ook bestaande installaties |
+| – | ✔ 1.0.4 Stap 1: "Voor jou" in ▶ Verder, zeggen tegenover meten in het rapport |
+| – | ✔ 1.0.6 Stap 2: de instaptoets |
+| 2 | 1.0.7 Opmerkingen via ouder/leraar: lezen, aanvullen, versturen per e-mail, de terugval (#224) |
+| 4 | 1.0.8 Demogegevens met `--demo`: het demokind of de democlas, weghalen (#225) |
+| – | Stap 3 (voorstel hieronder, wacht op de keuzes) |
+| 5 | 1.2.0 Check: tmux 80×24 de hele eerste start, de handleiding, de testlijst, de release |
+
+## Stap 3: voorstel (Claude), wacht op de keuzes
+- **Een voorgesteld niveau per domein:** na ≥ 20 antwoorden op één niveau in de laatste 60 dagen: > 90 % juist =
+  "klaar voor een niveau hoger", < 50 % = "een niveau lager". Het voorstel staat bij ouder/leraar (bij het kind en
+  in het rapport) met één knop **Aanpassen**; nooit vanzelf.
+- **Een voorstel voor het leerjaar:** zijn ≥ 2/3 van de domeinen van een vak *beheerst* (of *oefenen*), dan
+  "Probeer het 6de leerjaar voor Wiskunde?" bij ouder/leraar. Het leerjaar per vak bestaat nog niet; vraag 2.
+- **Een uitdaging** voor wie *Heel moeilijk* beheerst: in ▶ Verder (Voor jou) een uitdaging uit Vraagstukken,
+  Speurneus of Snelrekenen van dat domein.
+- **Een korte check per periode** (± 6 weken): ▶ Verder biedt de instaptoets opnieuw aan, alleen voor de domeinen
+  die geoefend zijn; daarna "Zo ben je gegroeid" (vroeger tegenover nu, per domein, zonder score).
+
+### Vragen
+1. Akkoord met de drempels (≥ 20 antwoorden, > 90 % / < 50 %)? *Aanbeveling:* ja.
+2. **Leerjaar per vak** (bv. Wiskunde 6de, Taal 5de): nieuw in de Instellingen van het kind (geen migratie, de
+   instellingen zijn JSON). Of alleen één leerjaar voor alles? *Aanbeveling:* per vak.
+3. De check elke **6 weken**, of liever na elke schoolperiode (vaste data)? *Aanbeveling:* 6 weken na de vorige.
+4. Eén versie (1.0.9) of twee (1.0.9 voorstellen + 1.0.10 uitdaging en check)? *Aanbeveling:* twee.
