@@ -26,6 +26,7 @@ python3 leeravontuur.py --help
 | `--geen-muis` | muis uitzetten (tekst selecteren werkt dan gewoon) |
 | `--zonder-klokvenster` | de wijzerklok in de terminal tekenen, niet in een eigen venster |
 | `--ouder` | meteen naar het deel ouder/leraar (rapporten, kinderen, Stoppen op slot openen) |
+| `--demo` | demogegevens laden of weghalen (een demokind of een democlas, om het programma te tonen) |
 | `--wachtwoord-vergeten` | het wachtwoord van ouder/leraar ontgrendelen met een code van Solve It Now |
 | `--licentie` | een licentiesleutel uit dit bestand invoeren en tonen of ze geldig is |
 | `--snelkoppeling` | menu-snelkoppeling maken (Linux) |
@@ -63,6 +64,7 @@ Deze doen één ding in de terminal en starten het programma niet:
 | `--fouten` | De laatste 3 meldingen uit het foutenlogboek, en waar het bestand staat. Zie [Problemen oplossen](problemen-oplossen.md#het-foutenlogboek). |
 | `--wachtwoord-vergeten` | Toont een vraagcode (`HV-…`) om naar Solve It Now te sturen en vraagt de ontgrendelcode (`HO1-…`) die je terugkrijgt; klopt ze, dan is het wachtwoord van ouder/leraar gewist (de gegevens blijven). |
 | `--snelkoppeling` | Linux: maakt "Leeravontuur" in het startmenu (bij Onderwijs/Education). |
+| `--demo` | Na het titelscherm: **Demogegevens laden?** Een demokind (Mila, 5de leerjaar, ± 3 weken geoefend) of een democlas (5 kinderen), om het programma te tonen; of **Demo weghalen** (alleen de demokinderen, met hun antwoorden). Zonder `--demo` komt die vraag nooit. |
 
 `--ouder` start wel het programma, maar gaat meteen naar het wachtwoord van het [ouder/leraar](ouderdeel.md). Zo
 opent de ouder ook Stoppen op slot (Ouder/leraar › Kinderen › kind › Stoppen op slot), ook als de pin van ouder/leraar vergeten is:

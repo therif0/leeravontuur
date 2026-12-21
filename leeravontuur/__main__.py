@@ -24,6 +24,8 @@ def maak_parser():
     p.add_argument("--zonder-klokvenster", action="store_true",
                    help="de wijzerklok in de terminal tekenen, niet in een eigen venster")
     p.add_argument("--ouder", action="store_true", help="meteen naar het deel ouder/leraar (rapporten, kinderen, Stoppen op slot openen)")
+    p.add_argument("--demo", action="store_true",
+                   help="demogegevens laden of weghalen (een demokind of een democlas, om het programma te tonen)")
     p.add_argument("--wachtwoord-vergeten", action="store_true",
                    help="het wachtwoord van ouder/leraar ontgrendelen met een code van Solve It Now")
     p.add_argument("--licentie", metavar="BESTAND",
@@ -213,7 +215,7 @@ def main(argv=None):
 
     def draai(win):
         houder["app"] = app = App(win, opslag, voorrang)
-        app.start(ouder=args.ouder)
+        app.start(ouder=args.ouder, demo_laden=args.demo)
 
     mislukt = None
     try:

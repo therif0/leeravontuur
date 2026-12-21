@@ -185,7 +185,7 @@ class App:
 
     # ---- schermen ------------------------------------------------------------
 
-    def start(self, ouder=False):
+    def start(self, ouder=False, demo_laden=False):
         # Stoppen op slot (de ouder koos het kind al): meteen naar dat kind, zonder titelscherm of "Wie ben jij?"
         vast = None if ouder else stopslot.vergrendeld_kind(self.opslag)
         if vast is None:
@@ -194,6 +194,9 @@ class App:
         if self.opslag.probleem:  # bv. een teruggezette reservekopie: meteen zeggen, niet pas in het hoofdmenu
             self.s.lezer([HOOFD, "Let op"], [("! " + self.opslag.probleem, "accent")],
                          [("Enter", "verder", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
+        if demo_laden:  # --demo: demogegevens laden of weghalen (kern/demo.py)
+            from .schermen.demo import vraag as demo_vraag
+            demo_vraag(self)
         if ouder:
             from .schermen.ouder import Ouderdeel
             Ouderdeel(self).open()

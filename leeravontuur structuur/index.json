@@ -3,8 +3,8 @@
  "based_on_commit": "2a47f61",
  "note": "Every tracked file of the repository (except this folder). 'explained: false' = generated or legal text, listed only.",
  "counts": {
-  "files": 766,
-  "explained": 597,
+  "files": 767,
+  "explained": 598,
   "not_explained": 169
  },
  "files": [
@@ -48,7 +48,7 @@
    "path": "CHANGELOG.md",
    "kind": "markdown",
    "layer": "root",
-   "lines": 1585,
+   "lines": 1594,
    "explained": true,
    "purpose": "The changelog in plain language: what changed per version for the child and the parent, newest first (0.28.0 down to 0.11).",
    "counterpart": "leeravontuur structuur/CHANGELOG.md.json",
@@ -61,7 +61,7 @@
     "tools/release_notes.py",
     "werk/afgewerkt/schermen-inventaris.md"
    ],
-   "words": 22111
+   "words": 22197
   },
   {
    "path": "CLAUDE.md",
@@ -2013,7 +2013,7 @@
    "path": "docs/handleiding/startargumenten.md",
    "kind": "markdown",
    "layer": "docs",
-   "lines": 89,
+   "lines": 91,
    "explained": true,
    "purpose": "Handbook page listing all start arguments and environment variables.",
    "counterpart": "leeravontuur structuur/docs/handleiding/startargumenten.md.json",
@@ -2023,7 +2023,7 @@
     "docs/handleiding/opties.md",
     "docs/handleiding/problemen-oplossen.md"
    ],
-   "words": 711
+   "words": 772
   },
   {
    "path": "docs/handleiding/taal/lezen.md",
@@ -2566,7 +2566,7 @@
    "path": "leeravontuur/__main__.py",
    "kind": "python",
    "layer": "package",
-   "lines": 249,
+   "lines": 251,
    "explained": true,
    "purpose": "The program's command-line entry point: parses the start arguments, handles the one-off commands (version, tests, shortcut, forgotten password, error log) and otherwise starts the curses app.",
    "counterpart": "leeravontuur structuur/leeravontuur/__main__.py.json",
@@ -4741,6 +4741,7 @@
     "tests/test_taalvakken.py",
     "tests/test_vakken.py",
     "tests/test_verhoudingen.py",
+    "tests/test_versturen.py",
     "tests/test_voor_jou.py",
     "tests/test_vraagstukken.py",
     "tests/test_w5_meten.py",
@@ -4945,7 +4946,8 @@
     "leeravontuur/terminal/app.py",
     "leeravontuur/terminal/schermen/ouder.py",
     "tests/test_melden.py",
-    "tests/test_ouder.py"
+    "tests/test_ouder.py",
+    "tests/test_versturen.py"
    ],
    "functions": 11,
    "classes": 0
@@ -6094,6 +6096,7 @@
     "tests/test_reeks.py",
     "tests/test_schermen.py",
     "tests/test_stabiliteit.py",
+    "tests/test_versturen.py",
     "tests/test_voor_jou.py",
     "tests/test_winkel.py"
    ],
@@ -7555,7 +7558,7 @@
    "path": "leeravontuur/terminal/app.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 595,
+   "lines": 598,
    "explained": true,
    "purpose": "The terminal app: the start screen, the main menu, the active child with their settings, the safety net for errors, and the Herhalen menus.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/app.py.json",
@@ -10312,6 +10315,7 @@
     "tests/test_nieuwe_schermen.py",
     "tests/test_onboarding.py",
     "tests/test_stopslot.py",
+    "tests/test_versturen.py",
     "tests/test_voor_jou.py"
    ],
    "functions": 44,
@@ -10612,6 +10616,7 @@
     "tests/test_taal_scherm.py",
     "tests/test_taal_werkwoorden.py",
     "tests/test_verhoudingen.py",
+    "tests/test_versturen.py",
     "tests/test_voor_jou.py",
     "tests/test_w9_rasterveld.py",
     "tests/test_winkel.py",
@@ -11158,6 +11163,25 @@
     "leeravontuur/kern/wiskunde/verhoudingen.py",
     "leeravontuur/terminal/invultabel.py",
     "leeravontuur/terminal/tekst.py",
+    "tests/test_schermen.py"
+   ],
+   "imported_by": [],
+   "functions": 12,
+   "classes": 2
+  },
+  {
+   "path": "tests/test_versturen.py",
+   "kind": "test",
+   "layer": "tests",
+   "lines": 113,
+   "explained": true,
+   "purpose": "Guards sending comments through ouder/leraar: nothing leaves by itself, the mail is shown first or saved as a file, sent or set-aside comments do not come along again, no address in the repo.",
+   "counterpart": "leeravontuur structuur/tests/test_versturen.py.json",
+   "imports": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/feedback.py",
+    "leeravontuur/kern/opslag.py",
+    "tests/test_ouder.py",
     "tests/test_schermen.py"
    ],
    "imported_by": [],

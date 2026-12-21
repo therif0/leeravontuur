@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.0.8 — Demogegevens met --demo
+De zesde stap naar 1.2.0.
+- Start met `--demo`: na het titelscherm vraagt het programma **Demogegevens laden?** Een **demokind** (Mila, 5de
+  leerjaar, ± 3 weken geoefend; voor een ouder die het programma probeert) of een **democlas** (5 kinderen; voor een
+  school). Ze krijgen echte geschiedenis: rapporten, kalender, punten, Voor jou en zeggen tegenover meten tonen meteen
+  iets.
+- De demokinderen hebben *(demo)* achter hun naam en zijn met **Demo weghalen** weer weg (alleen zij). Zonder `--demo`
+  komt de vraag nooit.
+
 ## 1.0.7 — Opmerkingen versturen via ouder/leraar
 De vijfde stap naar 1.2.0.
 - Bij **Ouder/leraar › Opmerkingen** stuurt **V** alle nieuwe opmerkingen (Zeg het ons en F12, met waar het kind was
