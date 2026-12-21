@@ -55,9 +55,9 @@ De MVP werkt; de volgende mijlpaal maakt het programma klaar voor de verkoop.
 2. **Ouder of leraar:** het wachtwoord kiezen (twee keer), dan "Ben je een ouder of een leraar?" (de woorden
    daarna passen zich aan, bv. "je kind" of "je leerlingen"; zie vraag 3).
 3. **Kinderen toevoegen:** naam en leerjaar, eventueel een pincode.
-4. **Demogegevens** (vraag 5): "Wil je eerst zien wat Leeravontuur kan, met een voorbeeldkind?" Ja = een demokind
-   met een paar weken oefengeschiedenis (rapporten, kalender, denkfouten, punten, een avatar); het blijft apart en is
-   met één klik weg. Nee = overslaan.
+4. **Demogegevens** (vraag 5), **alleen met `--demo`** (de ontwikkelaar, 21/12): start je met
+   `leeravontuur.py --demo`, dan vraagt het programma of de demogegevens geladen moeten worden (het demokind, de
+   democlas, of overslaan). Zonder `--demo` komt die vraag nooit. De demo blijft apart en is met één klik weg.
 5. **Het kind** (bij zijn eerste keer): "Wat vind je moeilijk?" per vak, met een paar kaartjes om aan te vinken
    (bv. *de tafels*, *breuken*, *d/t*, *Frans: de woordjes*), en "Wat vind je leuk?". Wat het kind kiest, komt bij
    de ouder of leraar en zet de eerste onderwerpen klaar in Gemengd oefenen (zie vraag 7).
@@ -69,6 +69,7 @@ De MVP werkt; de volgende mijlpaal maakt het programma klaar voor de verkoop.
   scherm. Geen API voorlopig.
 - **Demogegevens: allebei.** Een demokind (5de leerjaar, ± 3 weken geschiedenis) voor een ouder die het programma
   probeert, en een democlas met een paar kinderen voor een demonstratie op school. Allebei apart en met één klik weg.
+- **De vraag naar de demo komt alleen met het startargument `--demo`** (21/12); een gewone start vraagt het nooit.
 - Vraag 6 kreeg als antwoord "sqlite???": uitleg hieronder bij vraag 6.
 - **Het e-mailadres** (vraag 2): de ontwikkelaar gaf een voorlopig adres en maakt later een eigen adres. Het adres
   komt **niet in deze (openbare) repo** tot de repo privé wordt (na 1.5): in de code staat één constante zonder adres,
