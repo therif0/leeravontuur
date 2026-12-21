@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/schermen/gemengd.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 145,
- "source_sha256": "e34244cb2f815dc5f424da88c133d6b2b582b57a29fd0616a03680bf8155502b",
+ "lines": 146,
+ "source_sha256": "31fbf344468cdfa7ea994664b10fde211e57b29f50a168b0025db72077aec310",
  "purpose": "Herhalen › Gemengd oefenen: questions from several themes mixed in one series so the child forgets nothing.",
  "details": "The plan (which questions, which themes) comes from kern/reeks.py; the themes are the domains of the curriculum (curriculum.gemengd_themas). The Gemengd class lets the child tick themes (afvinklijst) or, if the parent fixed them, shows them and starts. Then it builds a Reeksplan with reeks.gemengd_plan and plays it with Oefenaar.speel_plan; after a finished series a one-time parent choice expires (reeks.na_reeks) and the new settings are stored. The child can play 'another series' with the same themes without choosing again.",
  "module_docstring": "Herhalen › Gemengd oefenen: vragen uit verschillende thema's door elkaar, zodat het kind niets vergeet.",
@@ -65,7 +65,7 @@
   {
    "name": "Gemengd",
    "qualname": "Gemengd",
-   "lines": [46, 145],
+   "lines": [46, 146],
    "bases": [],
    "decorators": [],
    "docstring": "",
@@ -76,8 +76,8 @@
     {"name": "kruimel", "line": 50, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [514, 522]},
-    {"caller": "leeravontuur/terminal/app.py::App.gemengd", "lines": [553]},
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [548, 556]},
+    {"caller": "leeravontuur/terminal/app.py::App.gemengd", "lines": [587]},
     {"caller": "leeravontuur/terminal/curriculum/modi.py::_gemengd", "lines": [38]},
     {"caller": "leeravontuur/terminal/curriculum/modi.py::_vak_gemengd", "lines": [43]},
     {"caller": "tests/test_f8_frans.py::TestScherm.test_heel_frans_in_de_demo", "lines": [316]}
@@ -102,8 +102,8 @@
      "external_calls": ["list"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [514, 522]},
-      {"caller": "leeravontuur/terminal/app.py::App.gemengd", "lines": [553]},
+      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [548, 556]},
+      {"caller": "leeravontuur/terminal/app.py::App.gemengd", "lines": [587]},
       {"caller": "leeravontuur/terminal/curriculum/modi.py::_gemengd", "lines": [38]},
       {"caller": "leeravontuur/terminal/curriculum/modi.py::_vak_gemengd", "lines": [43]},
       {"caller": "tests/test_f8_frans.py::TestScherm.test_heel_frans_in_de_demo", "lines": [316]}
@@ -239,7 +239,7 @@
      "name": "speel",
      "qualname": "Gemengd.speel",
      "kind": "method",
-     "lines": [106, 118],
+     "lines": [106, 119],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "themas_", "kind": "positional", "default": null, "annotation": null},
@@ -256,31 +256,31 @@
      "explanation": "Plays one series from these themes, or says nothing was practised yet.",
      "calls": [
       {"target": "leeravontuur/kern/reeks.py::gemengd_plan", "lines": [108]},
-      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [115]},
-      {"target": "leeravontuur/terminal/schermen/gemengd.py::labels", "lines": [115]}
+      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [116]},
+      {"target": "leeravontuur/terminal/schermen/gemengd.py::labels", "lines": [116]}
      ],
      "unresolved_calls": [
       {
        "expr": "Oefenaar(self.app, self.kruimel, [], titel).speel_plan",
-       "lines": [115],
+       "lines": [116],
        "candidates": ["leeravontuur/terminal/oefenaar.py::Oefenaar.speel_plan"],
        "candidates_count": 1
       },
       {
        "expr": "self.app.oefening_af",
-       "lines": [114, 117],
+       "lines": [115, 118],
        "candidates": ["leeravontuur/terminal/app.py::App.oefening_af"],
        "candidates_count": 1
       },
       {
        "expr": "self.app.onthoud_oefening",
-       "lines": [113],
+       "lines": [114],
        "candidates": ["leeravontuur/terminal/app.py::App.onthoud_oefening"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.lezer",
-       "lines": [110],
+       "lines": [111],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
        "candidates_count": 1
       }
@@ -288,16 +288,16 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.domein", "lines": [127]},
+      {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.domein", "lines": [128]},
       {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.open", "lines": [89]},
-      {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.vak", "lines": [141]}
+      {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.vak", "lines": [142]}
      ]
     },
     {
      "name": "domein",
      "qualname": "Gemengd.domein",
      "kind": "method",
-     "lines": [120, 131],
+     "lines": [121, 132],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "domein_id", "kind": "positional", "default": null, "annotation": null},
@@ -308,8 +308,8 @@
      "docstring": "Gemengd in het menu van een domein (Taal › Spelling › Gemengd): de onderwerpen van dat domein door elkaar, zonder thema's te kiezen. Alleen wat al geoefend werd, zoals bij Gemengd oefenen.",
      "explanation": "Gemengd in a domain menu: that domain's practised topics mixed.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [123]},
-      {"target": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel", "lines": [127]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [124]},
+      {"target": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel", "lines": [128]}
      ],
      "unresolved_calls": [],
      "external_calls": ["next"],
@@ -320,7 +320,7 @@
      "name": "vak",
      "qualname": "Gemengd.vak",
      "kind": "method",
-     "lines": [133, 145],
+     "lines": [134, 146],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "vak_id", "kind": "positional", "default": null, "annotation": null}
@@ -330,8 +330,8 @@
      "docstring": "Door elkaar › Heel Frans (F8): alle domeinen van een vak door elkaar, zonder thema's te kiezen. Alleen wat al geoefend werd, zoals bij Gemengd oefenen.",
      "explanation": "Door elkaar › Heel Frans: all domains of a subject mixed.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [136]},
-      {"target": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel", "lines": [141]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [137]},
+      {"target": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel", "lines": [142]}
      ],
      "unresolved_calls": [],
      "external_calls": ["next"],
@@ -363,9 +363,9 @@
    "called_by": [
     {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.open", "lines": [76]},
     {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_moeilijk", "lines": [77]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.gemengd_oefenen", "lines": [675]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kind_beheren", "lines": [613]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::gemengd_waarde", "lines": [31]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.gemengd_oefenen", "lines": [792]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kind_beheren", "lines": [615]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::gemengd_waarde", "lines": [32]},
     {
      "caller": "tests/test_gemengd.py::TestDeReeks.test_lange_lijst_klik_op_een_thema_onderaan",
      "lines": [144]
@@ -390,7 +390,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel", "lines": [115]}
+    {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel", "lines": [116]}
    ]
   },
   {
@@ -412,8 +412,8 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.ouder_koos", "lines": [68]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.gemengd_oefenen", "lines": [684]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::gemengd_waarde", "lines": [33]}
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.gemengd_oefenen", "lines": [801]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::gemengd_waarde", "lines": [34]}
    ]
   }
  ]

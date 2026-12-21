@@ -70,6 +70,14 @@ class Instellingen:
     # de instaptoets (kern/instaptoets.py): {thema-id: {"staat": …, "dag": …}}, en of het kind ze nog krijgt
     instap: dict = field(default_factory=dict)
     instap_klaar: bool = False
+    # stap 3 (kern/voorstel.py): een eigen leerjaar per vak ({vak-id: leerjaar}; geen = het leerjaar van het kind) en
+    # het niveau dat ouder/leraar per domein koos ({thema-id: index in leerjaren.NIVEAUS}; geen = Normaal)
+    leerjaar_vak: dict = field(default_factory=dict)
+    niveaus: dict = field(default_factory=dict)
+
+    def leerjaar_voor(self, vak_id):
+        """Het leerjaar voor dit vak: het eigen leerjaar van dat vak, anders het leerjaar van het kind."""
+        return self.leerjaar_vak.get(vak_id) or self.leerjaar
 
     def gecontroleerd(self):
         """Zet ongeldige waarden terug op de standaard."""
@@ -114,6 +122,13 @@ class Instellingen:
         self.instap = {t: w for t, w in self.instap.items() if isinstance(t, str) and isinstance(w, dict)}
         if not isinstance(self.instap_klaar, bool):
             self.instap_klaar = False
+        if not isinstance(self.leerjaar_vak, dict):
+            self.leerjaar_vak = {}
+        self.leerjaar_vak = {v: j for v, j in self.leerjaar_vak.items() if isinstance(v, str) and j in LEERJAREN}
+        if not isinstance(self.niveaus, dict):
+            self.niveaus = {}
+        self.niveaus = {t: n for t, n in self.niveaus.items()
+                        if isinstance(t, str) and isinstance(n, int) and not isinstance(n, bool) and 0 <= n <= 3}
         from .frans.uit_het_hoofd import schoon   # hier: de kern van Frans laadt pas als het nodig is
         self.eigen_tekst = schoon([r for r in self.eigen_tekst if isinstance(r, str)])
         for veld in ("timer_zichtbaar", "avatar", "animaties", "klokvenster", "plaatswaarden", "rustig", "stoppen_slot",

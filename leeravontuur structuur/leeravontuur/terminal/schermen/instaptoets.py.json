@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 106,
- "source_sha256": "e3a46d755c45702c2c123e148e5c9922673a82e0843f35e012f1eb3b4f05d219",
+ "source_sha256": "c3c56555e228c2ff360d6385fa35fe2dcb12a7ccef444441275019854dae68f2",
  "purpose": "Screens of the placement check: offered once after 'Wat vind je moeilijk?' (Ja, Later, Nee), choose a subject, the questions without tips or second chance, then the result per domain in child-friendly words.",
  "details": "Reuses Oefenaar.speel with a lazy question list whose year depends on the previous answer, and an Oefenaar subclass whose verwerk only records the answer (no review box, no points).",
  "module_docstring": "De instaptoets (kern/instaptoets.py): na *Wat vind je moeilijk?* één keer aangeboden, vrijwillig, per vak.",
@@ -299,7 +299,7 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [209]}
+    {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [210]}
    ]
   },
   {
@@ -348,6 +348,15 @@
     {"target": "leeravontuur/terminal/schermen/instaptoets.py::domeinen", "lines": [78]}
    ],
    "unresolved_calls": [
+    {
+     "expr": "app.inst.leerjaar_voor",
+     "lines": [78, 92],
+     "candidates": [
+      "leeravontuur/kern/instellingen.py::Instellingen.leerjaar_voor",
+      "leeravontuur/terminal/app.py::App.leerjaar_voor"
+     ],
+     "candidates_count": 2
+    },
     {
      "expr": "app.s.lezer",
      "lines": [105],

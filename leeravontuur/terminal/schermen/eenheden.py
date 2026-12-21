@@ -62,13 +62,13 @@ class MatenOefenaar(Oefenaar):
             self.reeks(maten, jaar, soort)
 
     def keuze(self, gekozen, niveau, soort):
-        jaar = leerjaren.leerjaar_voor_niveau(self.app.inst.leerjaar, niveau)
+        jaar = leerjaren.leerjaar_voor_niveau(self.app.inst.leerjaar_voor("wiskunde"), niveau)
         if gekozen == "alles":
             gekozen = E.eenheden_voor(jaar)
         return gekozen, jaar, f"{soort} · {leerjaren.NIVEAUS[niveau][0]} ({leerjaren.NAMEN[jaar]})"
 
     def kies_niveau(self, kr, o=None):
-        eigen = self.app.inst.leerjaar
+        eigen = self.app.inst.leerjaar_voor("wiskunde")
         opties = []
         for i, (naam, _) in enumerate(leerjaren.NIVEAUS):
             jaar = leerjaren.leerjaar_voor_niveau(eigen, i)

@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 127,
- "source_sha256": "27062888919d30aceba2f449ca29b5e6483b80c17a1c06dae059130841c9261d",
+ "source_sha256": "403eadba19e62b2fea14ab7c0097a4ea163e68ee42a28825c829d4dad8158114",
  "purpose": "The Snelrekenen (speed arithmetic) screen: a 60-second or 20-sum round with a running clock, records and a history of recent rounds.",
  "details": "Snelrekenen.ronde wraps one round: it plays (speel), catches the TerugNaar of a confirmed stop via the breadcrumb so that the result is shown first, stores bonuses (kern/snelrekenen.beloon) and shows the result with records and the last rounds (uitslag), then re-raises. speel runs inside Scherm.bewaak with `ronde=True` so that the 'Wil je stoppen?' dialog pauses the clock. The question source and the records come from kern/snelrekenen.py; `klok` is a class attribute (time.monotonic) so tests can replace the clock.",
  "module_docstring": "Snelrekenen: een klok die meeloopt, records en een verloop over de dagen.",
@@ -200,6 +200,15 @@
        "candidates_count": 2
       },
       {"expr": "s.toets", "lines": [82], "candidates": [], "candidates_count": 25},
+      {
+       "expr": "self.app.inst.leerjaar_voor",
+       "lines": [39],
+       "candidates": [
+        "leeravontuur/kern/instellingen.py::Instellingen.leerjaar_voor",
+        "leeravontuur/terminal/app.py::App.leerjaar_voor"
+       ],
+       "candidates_count": 2
+      },
       {
        "expr": "self.app.sessie",
        "lines": [51],

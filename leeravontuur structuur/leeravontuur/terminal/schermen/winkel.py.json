@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 366,
- "source_sha256": "b762c49ecb93631b93d9fa6db2f0522b04044293149873863fd63fe6876773a7",
+ "source_sha256": "85f9fa7b87de77a2ae607b2822c68334625fe87daeb6f989c735061491b9634d",
  "purpose": "The 'Mijn avatar' screens: avatar hub, screen colours, the shop (buy items with points after a small calculation), and the wardrobe with saved outfits.",
  "details": "AvatarSchermen groups four screens that share the app, storage and the child's avatar config. The shop logic (catalogue, prices, delivery 'pakje', penalties, the maths challenge) is in kern/winkel.py (imported as W) and the avatar parts in kern/avatar.py; this file asks, shows and calls those functions. Buying always asks the child to compute the points left (a challenge at the child's school year) with one extra try; a wrong second answer triggers the configured penalty (a delayed package, a time-based delivery, shipping costs or nothing, set in the parent area). Too expensive items give a saving question instead.",
  "module_docstring": "Mijn avatar, de winkel en de kast (paskamer).",
@@ -80,8 +80,8 @@
     {"name": "o", "line": 28, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.mijn_avatar", "lines": [427]},
-    {"caller": "leeravontuur/terminal/app.py::App.winkel", "lines": [431]}
+    {"caller": "leeravontuur/terminal/app.py::App.mijn_avatar", "lines": [428]},
+    {"caller": "leeravontuur/terminal/app.py::App.winkel", "lines": [432]}
    ],
    "methods": [
     {
@@ -102,8 +102,8 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.mijn_avatar", "lines": [427]},
-      {"caller": "leeravontuur/terminal/app.py::App.winkel", "lines": [431]}
+      {"caller": "leeravontuur/terminal/app.py::App.mijn_avatar", "lines": [428]},
+      {"caller": "leeravontuur/terminal/app.py::App.winkel", "lines": [432]}
      ]
     },
     {
@@ -611,6 +611,15 @@
       {"target": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.vraag", "lines": [238, 248, 253]}
      ],
      "unresolved_calls": [
+      {
+       "expr": "self.app.inst.leerjaar_voor",
+       "lines": [247],
+       "candidates": [
+        "leeravontuur/kern/instellingen.py::Instellingen.leerjaar_voor",
+        "leeravontuur/terminal/app.py::App.leerjaar_voor"
+       ],
+       "candidates_count": 2
+      },
       {
        "expr": "self.s.menu",
        "lines": [262],

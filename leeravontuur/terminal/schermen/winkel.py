@@ -244,7 +244,7 @@ class AvatarSchermen:
             else:
                 self.melding(kr + [item.naam], [f"✘ Niet helemaal: het is {ch.antwoord}.", "", *ch.lesje])
             return
-        ch = W.challenge(saldo, item.prijs, self.app.inst.leerjaar)
+        ch = W.challenge(saldo, item.prijs, self.app.inst.leerjaar_voor("wiskunde"))
         antw = self.vraag(kr + [item.naam], ch.vraag, "blij", [f"{item.naam} kopen? Reken eerst even mee."])
         if antw is None:
             return

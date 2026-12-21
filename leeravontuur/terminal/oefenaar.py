@@ -59,14 +59,18 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
     def kies_niveau(self, kr, o):
         """Hoe moeilijk? Een niveau waarvan het leerjaar het onderwerp nog niet kent (bv. Snelheid pas vanaf het
         6de), kan niet: de keuze start dan op het dichtste niveau dat wel kan, en kiezen zegt waarom (#27)."""
-        eigen = self.app.inst.leerjaar
+        eigen = self.app.leerjaar_voor(o.id)
         jaren = [leerjaren.leerjaar_voor_niveau(eigen, i) for i in range(len(leerjaren.NIVEAUS))]
         kan = [o.aangeboden(j) for j in jaren]
         vanaf = next((j for j in leerjaren.LEERJAREN if o.aangeboden(j)), None)
         opties = [(naam, o.jaar_naam(j) + ("" if kan[i] else f"  (pas vanaf het {leerjaren.NAMEN[vanaf]})"))
                   for i, ((naam, _), j) in enumerate(zip(leerjaren.NIVEAUS, jaren))]
-        start = min((i for i in range(len(kan)) if kan[i]), key=lambda i: (abs(i - 1), -i), default=1)
+        gekozen = self.app.niveau_voor(o.id)   # wat ouder/leraar koos voor dit domein (stap 3), of None
+        doel = gekozen if gekozen is not None else 1
+        start = min((i for i in range(len(kan)) if kan[i]), key=lambda i: (abs(i - doel), -i), default=1)
         info = [f"Jouw leerjaar: {leerjaren.NAMEN[eigen]}"]
+        if gekozen is not None and gekozen != 1:
+            info[0] += f" · voor jou klaargezet: {leerjaren.NIVEAUS[gekozen][0]}"
         while True:
             k = self.s.menu(kr, "Hoe moeilijk?", opties, start=start, info=info)
             if k is None or kan[k] or not any(kan):
@@ -75,7 +79,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                                    f"Kies {leerjaren.NIVEAUS[start][0]}."]
 
     def start(self, o, vorm, niveau):
-        jaar = leerjaren.leerjaar_voor_niveau(self.app.inst.leerjaar, niveau)
+        jaar = leerjaren.leerjaar_voor_niveau(self.app.leerjaar_voor(o.id), niveau)
         self.niveau = niveau
         soort = f"{o.naam} · {leerjaren.NIVEAUS[niveau][0]} ({o.jaar_naam(jaar)})"
         if vorm == "vrij":
@@ -528,7 +532,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         vragen, soorten = [], []
         for i in items:
             o = onderwerp_van[i["vaardigheid"]]
-            vragen.append((o, o.maak_herhaling(i["data"], jaar)))
+            vragen.append((o, o.maak_herhaling(i["data"], self.app.leerjaar_voor(i["vaardigheid"]))))
             soorten.append((namen or {}).get(i["vaardigheid"], o.naam))
         return self.speel(kr, soort, "herhaalbak", jaar, vragen, items, soorten=soorten if namen else None)
 

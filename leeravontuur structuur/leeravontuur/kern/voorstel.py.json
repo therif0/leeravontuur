@@ -1,0 +1,304 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/voorstel.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 115,
+ "source_sha256": "9f0286948f0dc3314e9dab71866f0cceed3d8b9a3223f88e2862b4437496c3d2",
+ "purpose": "Core functions for step 3 (kern/voorstel.py): level suggestions per domain and year suggestions per subject, for ouder/leraar; never automatic.",
+ "details": "The caller passes the themes and subjects (the core does not know the curriculum). Thresholds: 20 answers, > 90 % / < 50 %, 2/3 of at least 3 measured domains.",
+ "module_docstring": "Stap 3 (werk/verkoopklaar.md): voorstellen voor ouder/leraar, nooit vanzelf.",
+ "imports": [
+  {
+   "module": "dataclasses",
+   "names": ["dataclass"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["leerjaren"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerjaren.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["voor_jou"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/voor_jou.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/terminal/app.py", "leeravontuur/terminal/schermen/ouder.py", "tests/test_voorstel.py"],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.dataclass"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "DAGEN",
+   "line": 17,
+   "value_type": "Attribute",
+   "value_preview": "VJ.DAGEN",
+   "explanation": "Look-back window (same as Voor jou)."
+  },
+  {
+   "name": "MIN_ANTWOORDEN",
+   "line": 18,
+   "value_type": "Constant",
+   "value_preview": "20",
+   "explanation": "Answers needed before a level suggestion."
+  },
+  {
+   "name": "HOGER",
+   "line": 19,
+   "value_type": "Constant",
+   "value_preview": "0.9",
+   "explanation": "Above this share: a level higher."
+  },
+  {
+   "name": "LAGER",
+   "line": 20,
+   "value_type": "Constant",
+   "value_preview": "0.5",
+   "explanation": "Below this share: a level lower."
+  },
+  {
+   "name": "MIN_DOMEINEN",
+   "line": 21,
+   "value_type": "Constant",
+   "value_preview": "3",
+   "explanation": "Measured domains needed for a year suggestion."
+  },
+  {
+   "name": "NORMAAL",
+   "line": 22,
+   "value_type": "Constant",
+   "value_preview": "1",
+   "explanation": "Index of Normaal."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Niveau",
+   "qualname": "Niveau",
+   "lines": [26, 41],
+   "bases": [],
+   "decorators": ["dataclass(frozen=True)"],
+   "docstring": "Een voorstel om het niveau van een domein te veranderen.",
+   "explanation": "A suggestion to change a domain's level.",
+   "attributes": [
+    {"name": "thema", "line": 28, "scope": "class", "value_preview": null},
+    {"name": "label", "line": 29, "scope": "class", "value_preview": null},
+    {"name": "van", "line": 30, "scope": "class", "value_preview": null},
+    {"name": "naar", "line": 31, "scope": "class", "value_preview": null},
+    {"name": "aantal", "line": 32, "scope": "class", "value_preview": null},
+    {"name": "juist", "line": 33, "scope": "class", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/voorstel.py::niveaus", "lines": [85]}
+   ],
+   "methods": [
+    {
+     "name": "deel",
+     "qualname": "Niveau.deel",
+     "kind": "property",
+     "lines": [36, 37],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "Share correct.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "tekst",
+     "qualname": "Niveau.tekst",
+     "kind": "method",
+     "lines": [39, 41],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "One line for the report.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["round"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Jaar",
+   "qualname": "Jaar",
+   "lines": [45, 58],
+   "bases": [],
+   "decorators": ["dataclass(frozen=True)"],
+   "docstring": "Een voorstel om het leerjaar van een vak te veranderen.",
+   "explanation": "A suggestion to change a subject's year.",
+   "attributes": [
+    {"name": "vak", "line": 47, "scope": "class", "value_preview": null},
+    {"name": "label", "line": 48, "scope": "class", "value_preview": null},
+    {"name": "van", "line": 49, "scope": "class", "value_preview": null},
+    {"name": "naar", "line": 50, "scope": "class", "value_preview": null},
+    {"name": "domeinen", "line": 51, "scope": "class", "value_preview": null},
+    {"name": "eens", "line": 52, "scope": "class", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/voorstel.py::jaren", "lines": [103]}
+   ],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "Jaar.tekst",
+     "kind": "method",
+     "lines": [54, 58],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "One line for the report.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "niveau_van",
+   "qualname": "niveau_van",
+   "kind": "function",
+   "lines": [61, 64],
+   "params": [
+    {"name": "niveaus", "kind": "positional", "default": null, "annotation": null},
+    {"name": "thema", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het niveau dat nu geldt voor dit domein (index in leerjaren.NIVEAUS).",
+   "explanation": "The level that applies now for a domain (Normaal by default).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["isinstance", "len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/voorstel.py::niveaus", "lines": [73]},
+    {"caller": "leeravontuur/terminal/app.py::App.niveau_voor", "lines": [498]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.niveau_per_domein", "lines": [746, 754]}
+   ]
+  },
+  {
+   "name": "niveaus",
+   "qualname": "niveaus",
+   "kind": "function",
+   "lines": [67, 86],
+   "params": [
+    {"name": "themas", "kind": "positional", "default": null, "annotation": null},
+    {"name": "telling", "kind": "positional", "default": null, "annotation": null},
+    {"name": "jaar_van", "kind": "positional", "default": null, "annotation": null},
+    {"name": "gekozen", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "themas = [(thema-id, label, onderwerp-ids)], telling = {(onderwerp-id, leerjaar): (aantal, juist)}, jaar_van = {thema-id: het leerjaar van het kind voor dat domein}, gekozen = Instellingen.niveaus. Geeft [Niveau] voor de domeinen waar geno…",
+   "explanation": "Level suggestions from the counts per (skill, year).",
+   "calls": [
+    {"target": "leeravontuur/kern/leerjaren.py::leerjaar_voor_niveau", "lines": [74, 84]},
+    {"target": "leeravontuur/kern/voorstel.py::Niveau", "lines": [85]},
+    {"target": "leeravontuur/kern/voorstel.py::niveau_van", "lines": [73]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len", "max", "min"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.voorstellen", "lines": [507]},
+    {"caller": "tests/test_voorstel.py::TestKern.test_hoger_en_lager", "lines": [40]},
+    {"caller": "tests/test_voorstel.py::TestKern.test_niet_voorbij_het_hoogste_niveau", "lines": [54]},
+    {"caller": "tests/test_voorstel.py::TestKern.test_rapport_regels", "lines": [74]},
+    {"caller": "tests/test_voorstel.py::TestKern.test_te_weinig_antwoorden_geen_voorstel", "lines": [36]},
+    {"caller": "tests/test_voorstel.py::TestKern.test_telt_op_het_niveau_dat_nu_geldt", "lines": [50]},
+    {"caller": "tests/test_voorstel.py::TestKern.test_tussen_de_drempels_niets", "lines": [46]}
+   ]
+  },
+  {
+   "name": "jaren",
+   "qualname": "jaren",
+   "kind": "function",
+   "lines": [89, 105],
+   "params": [
+    {"name": "vakken", "kind": "positional", "default": null, "annotation": null},
+    {"name": "domeinen", "kind": "positional", "default": null, "annotation": null},
+    {"name": "jaar_van", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "vakken = [(vak-id, label, [thema-ids])], domeinen = [voor_jou.Domein], jaar_van = {vak-id: leerjaar}. Geeft [Jaar] voor de vakken waar de meeste gemeten domeinen in dezelfde richting wijzen.",
+   "explanation": "Year suggestions per subject from the measured domains.",
+   "calls": [
+    {"target": "leeravontuur/kern/voorstel.py::Jaar", "lines": [103]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len", "sum"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.voorstellen", "lines": [509]},
+    {
+     "caller": "tests/test_voorstel.py::TestKern.test_leerjaar_lager_en_te_weinig_domeinen",
+     "lines": [67, 69, 70]
+    },
+    {"caller": "tests/test_voorstel.py::TestKern.test_leerjaar_voorstel", "lines": [60]}
+   ]
+  },
+  {
+   "name": "rapport_regels",
+   "qualname": "rapport_regels",
+   "kind": "function",
+   "lines": [108, 115],
+   "params": [
+    {"name": "niv", "kind": "positional", "default": null, "annotation": null},
+    {"name": "jr", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het stuk \"voorstellen\" voor het rapport van ouder/leraar: [(tekst, rol)], of [] als er niets is.",
+   "explanation": "The 'VOORSTELLEN' section of the report.",
+   "calls": [],
+   "unresolved_calls": [
+    {"expr": "j.tekst", "lines": [113], "candidates": [], "candidates_count": 40},
+    {"expr": "n.tekst", "lines": [114], "candidates": [], "candidates_count": 40}
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toon_rapport", "lines": [371]},
+    {"caller": "tests/test_voorstel.py::TestKern.test_rapport_regels", "lines": [73, 75]}
+   ]
+  }
+ ]
+}

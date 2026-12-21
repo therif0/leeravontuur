@@ -12,6 +12,7 @@ from datetime import timedelta
 from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE
 from ..kern import feedback, foutlog, herhaling, klok, leerjaren, licentie, schermmaat, stopslot
 from ..kern import voor_jou as VJ
+from ..kern import voorstel as VS
 from ..kern.instellingen import Instellingen
 from ..kern.frans import uit_het_hoofd as UH
 from ..kern.sessie import Sessie
@@ -181,7 +182,7 @@ class App:
 
     def sessie(self, modus, vaardigheid, leerjaar, punten=True):
         return Sessie(self.opslag, self.kind.id, modus, vaardigheid, leerjaar, na_antwoord=self.ververs_status,
-                      eigen_leerjaar=self.inst.leerjaar, punten=punten)
+                      eigen_leerjaar=self.leerjaar_voor(vaardigheid), punten=punten)
 
     # ---- schermen ------------------------------------------------------------
 
@@ -476,6 +477,39 @@ class App:
                                inst.instap)
         except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
             return []
+
+    def vak_van_id(self, opslag_id):
+        """Het vak (id) van een bewaarde id, via het leerplan; "" als het leerplan ze niet kent."""
+        try:
+            return CU.vak_van(CU.domein_van(CU.van_opslag(opslag_id)[0])).id
+        except (IndexError, StopIteration):
+            return ""
+
+    def leerjaar_voor(self, opslag_id, inst=None):
+        """Het leerjaar van het kind voor het vak van deze oefening (Instellingen.leerjaar_vak, stap 3)."""
+        return (inst or self.inst).leerjaar_voor(self.vak_van_id(opslag_id))
+
+    def niveau_voor(self, opslag_id):
+        """Het niveau dat ouder/leraar koos voor het domein van deze oefening, of None (dan Normaal)."""
+        try:
+            d = CU.domein_van(CU.van_opslag(opslag_id)[0])
+        except (IndexError, StopIteration):
+            return None
+        return VS.niveau_van(self.inst.niveaus, d.id) if d.id in self.inst.niveaus else None
+
+    def voorstellen(self, kind, inst):
+        """(niveaus, jaren): de voorstellen van stap 3 voor ouder/leraar (kern/voorstel.py). Nooit een fout."""
+        try:
+            sinds = klok.dag(klok.nu() - timedelta(days=VS.DAGEN))
+            gt = CU.gemengd_themas()
+            themas = [(d.id, d.label, list(ids)) for _, d, ids in gt]
+            jaar_van = {d.id: inst.leerjaar_voor(v.id) for v, d, _ in gt}
+            niv = VS.niveaus(themas, self.opslag.telling_per_leerjaar(kind.id, sinds), jaar_van, inst.niveaus)
+            vakken = [(v.id, v.label, [d.id for vv, d, _ in gt if vv is v]) for v in CU.VAKKEN]
+            jr = VS.jaren(vakken, self.voor_jou(kind, inst), {v.id: inst.leerjaar_voor(v.id) for v in CU.VAKKEN})
+            return niv, jr
+        except Exception:  # noqa: BLE001 (een voorstel mag het deel ouder/leraar nooit breken)
+            return [], []
 
     def kruimel_van(self, opslag_id):
         """Hoofdmenu › Vak › Domein › Onderwerp van een bewaarde id (via het leerplan), en het domein."""

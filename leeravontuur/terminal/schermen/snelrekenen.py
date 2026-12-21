@@ -36,7 +36,7 @@ class Snelrekenen:
 
     def speel(self, kr, soort, modus):
         s = self.s
-        jaar = self.app.inst.leerjaar
+        jaar = self.app.inst.leerjaar_voor("wiskunde")
         zichtbaar = self.app.inst.timer_zichtbaar
         juist = fout = 0
         laatste = ""
