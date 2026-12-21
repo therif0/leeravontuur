@@ -98,7 +98,10 @@ Druk op een toets (of `Enter`).
 ouder/leraar (is er al een, dan vraagt het programma dat eerst: een kind kan dit dus niet doen), en de **kinderen**
 (naam en leerjaar). `Esc` = later: dan kan het kind gewoon oefenen, en bij de volgende start komt het welkom terug, tot
 het gedaan is. **Elk kind** (ook een bestaand) krijgt één keer de vraag **Wat vind je nog moeilijk?** Het vinkt aan
-wat het moeilijk vindt (`Esc` = niets). Die thema's staan dan klaar in Gemengd oefenen, en ouder/leraar ziet ze
+wat het moeilijk vindt (`Esc` = niets). Daarna stelt het programma één keer een **instaptoets** voor (vrijwillig):
+per vak 3 vragen per onderwerp, zonder tips, punten of score. Een juist antwoord geeft een vraag van een jaar hoger,
+een fout een vraag van een jaar lager. Daarna ziet het kind per onderwerp *sterk*, *bijna* of *hier gaan we samen
+oefenen*. *Later* = de volgende keer opnieuw, *Nee* = nooit meer. Die thema's staan dan klaar in Gemengd oefenen, en ouder/leraar ziet ze
 bij Kinderen › het kind.
 
 Daarna kies je wie er oefent:

@@ -22,6 +22,7 @@ from . import navigatie
 from .oefenaar import Oefenaar, vorm_naam
 from .schermen import eenheden as EH
 from .schermen.kinderen import kies_kind
+from .schermen.instaptoets import aanbieden as instap_aanbieden
 from .schermen.onboarding import vraag_moeilijk
 from .venster import Klokvenster
 
@@ -202,6 +203,7 @@ class App:
             if kind is not None:
                 self.activeer(kind)
                 vraag_moeilijk(self)  # een nieuw kind: één keer "Wat vind je moeilijk?"
+                instap_aanbieden(self)  # daarna één keer de instaptoets (vrijwillig)
                 with zonder_onderbreken(stopslot.heeft_slot(self.opslag, kind.id)):
                     self.hoofdmenu()
             self.startscherm()  # Esc op het titelscherm sluit het programma
@@ -467,7 +469,8 @@ class App:
         try:
             sinds = klok.dag(klok.nu() - timedelta(days=VJ.DAGEN))
             themas = [(d.id, d.label, list(ids)) for _, d, ids in CU.gemengd_themas()]
-            return VJ.domeinen(themas, self.opslag.telling_per_vaardigheid(kind.id, sinds), inst.moeilijk)
+            return VJ.domeinen(themas, self.opslag.telling_per_vaardigheid(kind.id, sinds), inst.moeilijk,
+                               inst.instap)
         except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
             return []
 

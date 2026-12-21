@@ -159,7 +159,7 @@ class TestModiStarten(unittest.TestCase):
         os.environ["LEERAVONTUUR_DATA"] = self.tmp.name
         self.opslag = Opslag.open()
         self.opslag.zet_algemeen("onboarding", "klaar")  # de eerste start is al gedaan (test_onboarding)
-        self.kind = self.opslag.nieuw_kind("Test", "5", Instellingen(moeilijk_klaar=True))
+        self.kind = self.opslag.nieuw_kind("Test", "5", Instellingen(moeilijk_klaar=True, instap_klaar=True))
 
     def tearDown(self):
         self.opslag.sluit()

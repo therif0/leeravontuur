@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.0.6 — De instaptoets
+De vierde stap naar 1.2.0. (1.0.5 werd overgeslagen: wat een fout leek in Herhalen › Woordenboek, bleek een test met
+opzettelijk vreemde gegevens; het programma vangt die al op.)
+- Na *Wat vind je moeilijk?* stelt het programma één keer een **instaptoets** voor: vrijwillig, per vak 3 vragen per
+  onderwerp, zonder tips, punten of score. Juist = de volgende vraag een jaar hoger, fout = een jaar lager.
+- Daarna per onderwerp *sterk*, *bijna* of *hier gaan we samen oefenen*: "Nu weten we waar je kan beginnen."
+- **Voor jou** en het rapport gebruiken de uitslag zolang er nog te weinig gewone antwoorden zijn (in het rapport met
+  *(instaptoets)*). Later = de volgende keer opnieuw; Nee = nooit meer. Halverwege stoppen bewaart wat er al is.
+
 ## 1.0.4 — Voor jou
 De derde stap naar 1.2.0. Wat het kind moeilijk vindt, wordt nu gebruikt, samen met wat het programma meet.
 - **Voor jou:** is er nog geen vorige oefening, dan opent **▶ Verder** het domein waar oefenen het meest helpt: wat

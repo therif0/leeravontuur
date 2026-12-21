@@ -100,7 +100,7 @@ class Basis(unittest.TestCase):
         if onboarding:
             o.zet_algemeen("onboarding", "klaar")
         for naam, jaar, *opties in kinderen:
-            kind = o.nieuw_kind(naam, jaar, Instellingen(**{"moeilijk_klaar": True, **(opties[0] if opties else {})}))
+            kind = o.nieuw_kind(naam, jaar, Instellingen(**{"moeilijk_klaar": True, "instap_klaar": True, **(opties[0] if opties else {})}))
             if o.algemeen("laatste_kind") is None:
                 o.zet_algemeen("laatste_kind", kind.id)
         return o
