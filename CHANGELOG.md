@@ -2,6 +2,26 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.0.3 — De eerste start
+De tweede stap naar 1.2.0 ("klaar voor de verkoop").
+- **Elke installatie** (een nieuwe, en één keer ook een bestaande) begint met een welkom, en een volwassene stelt het
+  programma in: ouder of leraar (dat verandert alleen de woorden), het wachtwoord van ouder/leraar en de kinderen.
+  Is er al een wachtwoord, dan vraagt het programma dat eerst: een kind kan het dus niet doen. Esc = later: het kind
+  kan gewoon oefenen, en bij de volgende start komt het welkom terug, tot het gedaan is.
+- **Elk kind** (ook een bestaand) krijgt één keer de vraag *Wat vind je nog moeilijk?*. Wat het aanvinkt, staat
+  klaar in Gemengd oefenen, en ouder/leraar ziet het bij Kinderen › het kind.
+
+## 1.0.2 — Overal melden met F12
+De eerste stap naar 1.2.0 ("klaar voor de verkoop").
+- **F12, overal:** in het menu of midden in een oefening opent F12 een berichtvak. Typ wat er misloopt en druk Enter.
+  Het programma bewaart erbij waar het kind was, wat er op het scherm stond en, in een oefening, het onderwerp en de
+  vraag. Zo is een melding altijd aan een oefening te koppelen. Esc = niets bewaren; de oefening staat er weer zoals
+  ze was en de tijd van de vraag liep niet door.
+- **Zeg het ons** bewaart nu op dezelfde plaats. Bij **Ouder/leraar › Opmerkingen** staat bij elke opmerking waar het
+  was en bij welke vraag. De oude opmerkingen (uit `feedback.txt`) blijven zichtbaar.
+- Er wordt nog altijd niets vanzelf verstuurd. De opmerkingen staan in een nieuwe tabel in de gegevens; bij de eerste
+  start van deze versie maakt het programma eerst een reservekopie.
+
 ## 1.0.1 — Een nieuwe README
 Voor het kind verandert er niets.
 - De README is helemaal nieuw: kort, voor ouders en scholen, met een overzicht van wat er in Wiskunde, Taal en Frans

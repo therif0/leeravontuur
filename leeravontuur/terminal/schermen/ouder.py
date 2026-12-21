@@ -74,7 +74,7 @@ class Ouderdeel:
         return False
 
     def nieuw_wachtwoord(self, eerste=False):
-        uitleg = (["Met dit wachtwoord kom je in het deel ouder/leraar: rapporten, leerjaar, timer, pincodes …",
+        uitleg = (["Hiermee open je ouder/leraar: rapporten, leerjaar, timer, pincodes …",
                    "Kies iets dat je kind niet kan raden."] if eerste else [])
         while True:
             ww = self.s.invoer(KR + ["Wachtwoord"], "Kies een wachtwoord voor ouder/leraar (minstens 4 tekens):",
@@ -218,7 +218,7 @@ class Ouderdeel:
                 ("Kinderen", "naam, leerjaar, timer, pincode, slot, wissen", self.kinderen),
                 ("Punten", "logboek bekijken, bonuspunten geven", self.punten),
                 ("Wachtwoord en pin", "de pin opent Stoppen op slot", self.wachtwoord_en_pin),
-                (f"Opmerkingen ({len(feedback.lees())})", "wat er via 'Zeg het ons' geschreven werd",
+                (f"Opmerkingen ({len(feedback.alle(self.o))})", "wat er via 'Zeg het ons' geschreven werd",
                  self.opmerkingen),
                 # achteraan (F8): de vertrouwde nummers 1–6 blijven dezelfde
                 ("Eigen inhoud", "Frans: een tekst om van buiten te leren", self.eigen_inhoud)]
@@ -265,14 +265,18 @@ class Ouderdeel:
 
     def opmerkingen(self):
         kr = KR + ["Opmerkingen"]
-        lijst = feedback.lees()
-        regels = [("Opmerkingen uit 'Zeg het ons', nieuwste eerst. Ze staan in:", "dim"),
-                  (f"  {feedback.pad()}", "dim"), ("", "")]
+        lijst = feedback.alle(self.o)
+        regels = [("Opmerkingen (Zeg het ons en F12), nieuwste eerst. Er wordt niets vanzelf verstuurd.", "dim"),
+                  ("", "")]
         if not lijst:
             regels.append(("Nog geen opmerkingen.", ""))
         for m in lijst:
-            regels.append((f"{m['tijdstip'][8:10]}/{m['tijdstip'][5:7]} {m['tijdstip'][11:16]} · {m['naam']}", "accent"))
+            waar = m["context"].get("waar", "")
+            regels.append((f"{m['tijdstip'][8:10]}/{m['tijdstip'][5:7]} {m['tijdstip'][11:16]} · {m['naam']}"
+                           + (f" · {waar}" if waar else ""), "accent"))
             regels.append((f"  {m['tekst']}", ""))
+            if m["context"].get("vraag"):
+                regels.append((f"  Bij de vraag: {m['context']['vraag']}", "dim"))
         self.s.lezer(kr, regels, [("Esc", "terug", ("terug",))], {k: None for k in (*ENTER, ESC, ("terug",))})
 
     # ---- rapporten -----------------------------------------------------------------
@@ -549,6 +553,10 @@ class Ouderdeel:
                      ("Winkel: 2x een foute som", STRAFFEN[inst.winkel_straf]),
                      ("Gegevens exporteren", "alle antwoorden (CSV + JSON)"),
                      ("Alles van dit kind wissen", "")]
+            if not melding and inst.moeilijk:  # de eerste start: wat het kind zelf moeilijk vindt
+                from .gemengd import themas
+                labels = themas()[2]
+                melding = f"{kind.naam} vindt moeilijk: " + ", ".join(labels.get(t, t) for t in inst.moeilijk)
             sel = self.lijst(kr + [kind.naam], f"Instellingen van {kind.naam}", items, sel, melding)
             melding = ""
             if sel is None:

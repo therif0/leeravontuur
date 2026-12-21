@@ -3,8 +3,8 @@
  "path": "tests/test_ouder.py",
  "kind": "test",
  "layer": "tests",
- "lines": 407,
- "source_sha256": "860ca2185e146c91d9c5f4f0d3fdbb8b01b235cde373dfab53d4bb742dbf0ad5",
+ "lines": 408,
+ "source_sha256": "b002e710565003acd601be43e8968d0248ba1afd314ea6f58231711b60a50a09",
  "purpose": "Screen tests for the parent area, the PIN, the timer, remarks and the stop lock setup.",
  "details": "OuderBasis (also used by test_gemengd and test_stopslot) lowers password hash iterations and creates a database with a parent password. Covers access (first password, mismatch, three wrong, inactivity lock, --ouder), reports/export/calendar, managing a child (school year, timer, PIN, wipe, export all), display settings, the timer, 'Zeg het ons', the answers log and the stop-lock setup.",
  "module_docstring": "Schermtests voor het ouderdeel, de pincode en de timer.",
@@ -86,7 +86,7 @@
    "module": "leeravontuur.kern",
    "names": ["feedback"],
    "alias": null,
-   "line": 216,
+   "line": 217,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/feedback.py"],
    "internal": true
   },
@@ -94,17 +94,19 @@
    "module": "leeravontuur.kern.sessie",
    "names": ["Sessie"],
    "alias": null,
-   "line": 228,
+   "line": 229,
    "resolves_to": ["leeravontuur/kern/sessie.py"],
    "internal": true
   },
-  {"module": "random", "names": [], "alias": null, "line": 401, "resolves_to": [], "internal": false}
+  {"module": "random", "names": [], "alias": null, "line": 402, "resolves_to": [], "internal": false}
  ],
  "imported_by": [
   "tests/test_f8_frans.py",
   "tests/test_gemengd.py",
   "tests/test_licentie_demo.py",
+  "tests/test_melden.py",
   "tests/test_nieuwe_schermen.py",
+  "tests/test_onboarding.py",
   "tests/test_stopslot.py"
  ],
  "module_calls": [],
@@ -151,7 +153,7 @@
      "external_calls": [".setUp", "super", "tempfile.TemporaryDirectory"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_ouder.py::TestWachtwoordEnDatum.setUp", "lines": [354]}
+      {"caller": "tests/test_ouder.py::TestWachtwoordEnDatum.setUp", "lines": [355]}
      ]
     },
     {
@@ -199,8 +201,9 @@
      "external_calls": [".opslag"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_ouder.py::TestAntwoorden.met_antwoorden", "lines": [229]},
-      {"caller": "tests/test_ouder.py::TestAntwoorden.test_zonder_antwoorden", "lines": [257]},
+      {"caller": "tests/test_melden.py::TestF12.test_bij_ouder_leraar_zichtbaar_met_de_vraag", "lines": [117]},
+      {"caller": "tests/test_ouder.py::TestAntwoorden.met_antwoorden", "lines": [230]},
+      {"caller": "tests/test_ouder.py::TestAntwoorden.test_zonder_antwoorden", "lines": [258]},
       {"caller": "tests/test_ouder.py::TestKinderenBeheren.test_export_alles", "lines": [129]},
       {"caller": "tests/test_ouder.py::TestKinderenBeheren.test_leerjaar_wijzigen", "lines": [103]},
       {
@@ -212,30 +215,30 @@
       {"caller": "tests/test_ouder.py::TestRapportenScherm.test_rapport_export_en_kalender", "lines": [83]},
       {
        "caller": "tests/test_ouder.py::TestStoppenOpSlot.test_aanzetten_vraagt_eerst_een_ouderpin",
-       "lines": [299]
+       "lines": [300]
       },
-      {"caller": "tests/test_ouder.py::TestStoppenOpSlot.test_geen_slot_zonder_ouderpin", "lines": [266]},
+      {"caller": "tests/test_ouder.py::TestStoppenOpSlot.test_geen_slot_zonder_ouderpin", "lines": [267]},
       {
        "caller": "tests/test_ouder.py::TestStoppenOpSlot.test_het_laatst_gekozen_kind_met_slot",
-       "lines": [278]
+       "lines": [279]
       },
-      {"caller": "tests/test_ouder.py::TestStoppenOpSlot.test_ouderpin_kiezen_en_wijzigen", "lines": [336]},
-      {"caller": "tests/test_ouder.py::TestStoppenOpSlot.test_uitzetten_en_pin_weghalen", "lines": [320]},
-      {"caller": "tests/test_ouder.py::TestStoppenOpSlot.test_zonder_pin_verandert_er_niets", "lines": [313]},
+      {"caller": "tests/test_ouder.py::TestStoppenOpSlot.test_ouderpin_kiezen_en_wijzigen", "lines": [337]},
+      {"caller": "tests/test_ouder.py::TestStoppenOpSlot.test_uitzetten_en_pin_weghalen", "lines": [321]},
+      {"caller": "tests/test_ouder.py::TestStoppenOpSlot.test_zonder_pin_verandert_er_niets", "lines": [314]},
       {"caller": "tests/test_ouder.py::TestToegang.test_drie_keer_fout", "lines": [57]},
       {"caller": "tests/test_ouder.py::TestToegang.test_meteen_ouderdeel_met_argument", "lines": [74]},
       {"caller": "tests/test_ouder.py::TestToegang.test_vergrendelen_na_inactiviteit", "lines": [64]},
       {
        "caller": "tests/test_ouder.py::TestWachtwoordEnDatum.test_geoefende_dagen_esc_en_ascii",
-       "lines": [393]
+       "lines": [394]
       },
-      {"caller": "tests/test_ouder.py::TestWachtwoordEnDatum.test_kiezen_in_de_kalender", "lines": [383]},
-      {"caller": "tests/test_ouder.py::TestWachtwoordEnDatum.test_wachtwoord_wijzigen", "lines": [359]},
+      {"caller": "tests/test_ouder.py::TestWachtwoordEnDatum.test_kiezen_in_de_kalender", "lines": [384]},
+      {"caller": "tests/test_ouder.py::TestWachtwoordEnDatum.test_wachtwoord_wijzigen", "lines": [360]},
       {
        "caller": "tests/test_ouder.py::TestWachtwoordEnDatum.test_willekeurige_toetsen_nooit_een_crash",
-       "lines": [403]
+       "lines": [404]
       },
-      {"caller": "tests/test_ouder.py::TestWachtwoordEnDatum.test_zelf_een_periode_kiezen", "lines": [371]},
+      {"caller": "tests/test_ouder.py::TestWachtwoordEnDatum.test_zelf_een_periode_kiezen", "lines": [372]},
       {"caller": "tests/test_ouder.py::TestWeergave.test_alleen_voor_dat_kind", "lines": [162]},
       {"caller": "tests/test_ouder.py::TestWeergave.test_ascii_startargument_blijft_voorgaan", "lines": [179]},
       {"caller": "tests/test_ouder.py::TestWeergave.test_avatar_en_animaties_uitzetten", "lines": [145]},
@@ -1014,7 +1017,7 @@
   {
    "name": "TestZegHetOns",
    "qualname": "TestZegHetOns",
-   "lines": [201, 221],
+   "lines": [201, 222],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "",
@@ -1026,7 +1029,7 @@
      "name": "test_opmerking_bewaren_en_lezen",
      "qualname": "TestZegHetOns.test_opmerking_bewaren_en_lezen",
      "kind": "method",
-     "lines": [202, 213],
+     "lines": [202, 214],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1035,13 +1038,13 @@
      "docstring": "",
      "explanation": "A remark is stored and shown in the parent area.",
      "calls": [
-      {"target": "leeravontuur/kern/feedback.py::lees", "lines": [208]},
+      {"target": "leeravontuur/kern/feedback.py::alle", "lines": [208]},
       {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [204]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [206, 211],
+       "lines": [206, 212],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -1058,7 +1061,7 @@
      "name": "test_leeg_bewaart_niets_en_stoppen_met_een_cijfer",
      "qualname": "TestZegHetOns.test_leeg_bewaart_niets_en_stoppen_met_een_cijfer",
      "kind": "method",
-     "lines": [215, 221],
+     "lines": [216, 222],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1067,12 +1070,12 @@
      "docstring": "",
      "explanation": "An empty remark stores nothing.",
      "calls": [
-      {"target": "leeravontuur/kern/feedback.py::lees", "lines": [219]}
+      {"target": "leeravontuur/kern/feedback.py::alle", "lines": [220]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [218],
+       "lines": [219],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -1090,7 +1093,7 @@
   {
    "name": "TestAntwoorden",
    "qualname": "TestAntwoorden",
-   "lines": [224, 259],
+   "lines": [225, 260],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "#24: Ouders › Antwoorden › kind: elke vraag met het antwoord; Enter = details, H = in de herhaalbak.",
@@ -1102,7 +1105,7 @@
      "name": "met_antwoorden",
      "qualname": "TestAntwoorden.met_antwoorden",
      "kind": "method",
-     "lines": [227, 236],
+     "lines": [228, 237],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1111,13 +1114,13 @@
      "docstring": "",
      "explanation": "Storage with some stored answers.",
      "calls": [
-      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [231]},
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [229]}
+      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [232]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [230]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kinderen",
-       "lines": [230],
+       "lines": [231],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -1126,7 +1129,7 @@
       },
       {
        "expr": "ses.antwoord",
-       "lines": [234],
+       "lines": [235],
        "candidates": [
         "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
         "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
@@ -1137,7 +1140,7 @@
       },
       {
        "expr": "ses.vraag_getoond",
-       "lines": [233],
+       "lines": [234],
        "candidates": ["leeravontuur/kern/sessie.py::Sessie.vraag_getoond"],
        "candidates_count": 1
       }
@@ -1145,15 +1148,15 @@
      "external_calls": ["enumerate"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_ouder.py::TestAntwoorden.test_lijst_details_en_herhaalbak", "lines": [239]},
-      {"caller": "tests/test_ouder.py::TestAntwoorden.test_punten_tonen_de_vraag", "lines": [252]}
+      {"caller": "tests/test_ouder.py::TestAntwoorden.test_lijst_details_en_herhaalbak", "lines": [240]},
+      {"caller": "tests/test_ouder.py::TestAntwoorden.test_punten_tonen_de_vraag", "lines": [253]}
      ]
     },
     {
      "name": "test_lijst_details_en_herhaalbak",
      "qualname": "TestAntwoorden.test_lijst_details_en_herhaalbak",
      "kind": "method",
-     "lines": [238, 249],
+     "lines": [239, 250],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1162,18 +1165,18 @@
      "docstring": "",
      "explanation": "The answers list, the details page and H adding to the repeat bin.",
      "calls": [
-      {"target": "tests/test_ouder.py::TestAntwoorden.met_antwoorden", "lines": [239]}
+      {"target": "tests/test_ouder.py::TestAntwoorden.met_antwoorden", "lines": [240]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.herhaalbak",
-       "lines": [249],
+       "lines": [250],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaalbak"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [240],
+       "lines": [241],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -1190,7 +1193,7 @@
      "name": "test_punten_tonen_de_vraag",
      "qualname": "TestAntwoorden.test_punten_tonen_de_vraag",
      "kind": "method",
-     "lines": [251, 254],
+     "lines": [252, 255],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1199,12 +1202,12 @@
      "docstring": "",
      "explanation": "The points log shows the question.",
      "calls": [
-      {"target": "tests/test_ouder.py::TestAntwoorden.met_antwoorden", "lines": [252]}
+      {"target": "tests/test_ouder.py::TestAntwoorden.met_antwoorden", "lines": [253]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [253],
+       "lines": [254],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -1221,7 +1224,7 @@
      "name": "test_zonder_antwoorden",
      "qualname": "TestAntwoorden.test_zonder_antwoorden",
      "kind": "method",
-     "lines": [256, 259],
+     "lines": [257, 260],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1230,12 +1233,12 @@
      "docstring": "",
      "explanation": "An empty answers list says so.",
      "calls": [
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [257]}
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [258]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [258],
+       "lines": [259],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -1253,7 +1256,7 @@
   {
    "name": "TestStoppenOpSlot",
    "qualname": "TestStoppenOpSlot",
-   "lines": [262, 345],
+   "lines": [263, 346],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "Het slot op Stoppen (0.23.2): de ouderpin en \"Stoppen op slot\" per kind (kern/stopslot.py).",
@@ -1265,7 +1268,7 @@
      "name": "test_geen_slot_zonder_ouderpin",
      "qualname": "TestStoppenOpSlot.test_geen_slot_zonder_ouderpin",
      "kind": "method",
-     "lines": [265, 275],
+     "lines": [266, 276],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1274,16 +1277,16 @@
      "docstring": "",
      "explanation": "A lock flag without a parent PIN has no effect.",
      "calls": [
-      {"target": "leeravontuur/kern/stopslot.py::heeft_slot", "lines": [268, 271]},
-      {"target": "leeravontuur/kern/stopslot.py::pin_ok", "lines": [273, 274, 275]},
-      {"target": "leeravontuur/kern/stopslot.py::vergrendeld_kind", "lines": [269, 272]},
-      {"target": "leeravontuur/kern/stopslot.py::zet_pin", "lines": [270]},
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [266]}
+      {"target": "leeravontuur/kern/stopslot.py::heeft_slot", "lines": [269, 272]},
+      {"target": "leeravontuur/kern/stopslot.py::pin_ok", "lines": [274, 275, 276]},
+      {"target": "leeravontuur/kern/stopslot.py::vergrendeld_kind", "lines": [270, 273]},
+      {"target": "leeravontuur/kern/stopslot.py::zet_pin", "lines": [271]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [267]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kinderen",
-       "lines": [267],
+       "lines": [268],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -1299,7 +1302,7 @@
      "name": "test_het_laatst_gekozen_kind_met_slot",
      "qualname": "TestStoppenOpSlot.test_het_laatst_gekozen_kind_met_slot",
      "kind": "method",
-     "lines": [277, 287],
+     "lines": [278, 288],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1308,15 +1311,15 @@
      "docstring": "",
      "explanation": "The last chosen locked child is the one the program starts at.",
      "calls": [
-      {"target": "leeravontuur/kern/stopslot.py::vergrendeld_kind", "lines": [283, 285, 287]},
-      {"target": "leeravontuur/kern/stopslot.py::zet_alle_sloten_af", "lines": [286]},
-      {"target": "leeravontuur/kern/stopslot.py::zet_pin", "lines": [280]},
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [278]}
+      {"target": "leeravontuur/kern/stopslot.py::vergrendeld_kind", "lines": [284, 286, 288]},
+      {"target": "leeravontuur/kern/stopslot.py::zet_alle_sloten_af", "lines": [287]},
+      {"target": "leeravontuur/kern/stopslot.py::zet_pin", "lines": [281]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [279]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kinderen",
-       "lines": [281],
+       "lines": [282],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -1325,7 +1328,7 @@
       },
       {
        "expr": "o.zet_algemeen",
-       "lines": [282, 284],
+       "lines": [283, 285],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
        "candidates_count": 1
       }
@@ -1338,7 +1341,7 @@
      "name": "als_ouder",
      "qualname": "TestStoppenOpSlot.als_ouder",
      "kind": "method",
-     "lines": [289, 296],
+     "lines": [290, 297],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -1349,13 +1352,13 @@
      "docstring": "Starten met --ouder (titelscherm, dan meteen het wachtwoord).",
      "explanation": "Starts with --ouder and plays keys.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [293]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [291]}
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [294]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [292]}
      ],
      "unresolved_calls": [
       {
        "expr": "App(scherm, o, kleuren=False).start",
-       "lines": [293],
+       "lines": [294],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       }
@@ -1365,16 +1368,16 @@
      "called_by": [
       {
        "caller": "tests/test_ouder.py::TestStoppenOpSlot.test_aanzetten_vraagt_eerst_een_ouderpin",
-       "lines": [309]
+       "lines": [310]
       },
-      {"caller": "tests/test_ouder.py::TestStoppenOpSlot.test_uitzetten_en_pin_weghalen", "lines": [326, 330]}
+      {"caller": "tests/test_ouder.py::TestStoppenOpSlot.test_uitzetten_en_pin_weghalen", "lines": [327, 331]}
      ]
     },
     {
      "name": "test_aanzetten_vraagt_eerst_een_ouderpin",
      "qualname": "TestStoppenOpSlot.test_aanzetten_vraagt_eerst_een_ouderpin",
      "kind": "method",
-     "lines": [298, 310],
+     "lines": [299, 311],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1383,16 +1386,16 @@
      "docstring": "",
      "explanation": "Turns on 'Stoppen op slot' for a child with no parent PIN: the program first explains and asks for a parent PIN twice; afterwards the PIN is valid, the lock is set, the messages 'kies je eerst een ouderpin' and 'opent Leeravontuur meteen bij Test' were shown, the child list shows '5de leerjaar · op slot'.",
      "calls": [
-      {"target": "leeravontuur/kern/stopslot.py::heeft_slot", "lines": [304]},
-      {"target": "leeravontuur/kern/stopslot.py::pin_ok", "lines": [303]},
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [299]},
-      {"target": "tests/test_ouder.py::TestStoppenOpSlot.als_ouder", "lines": [309]},
-      {"target": "tests/test_ouder.py::TestStoppenOpSlot.beheer_slot", "lines": [301]}
+      {"target": "leeravontuur/kern/stopslot.py::heeft_slot", "lines": [305]},
+      {"target": "leeravontuur/kern/stopslot.py::pin_ok", "lines": [304]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [300]},
+      {"target": "tests/test_ouder.py::TestStoppenOpSlot.als_ouder", "lines": [310]},
+      {"target": "tests/test_ouder.py::TestStoppenOpSlot.beheer_slot", "lines": [302]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kinderen",
-       "lines": [302],
+       "lines": [303],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -1408,7 +1411,7 @@
      "name": "test_zonder_pin_verandert_er_niets",
      "qualname": "TestStoppenOpSlot.test_zonder_pin_verandert_er_niets",
      "kind": "method",
-     "lines": [312, 317],
+     "lines": [313, 318],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1417,19 +1420,19 @@
      "docstring": "",
      "explanation": "Cancelling the PIN prompt changes nothing.",
      "calls": [
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [313]},
-      {"target": "tests/test_ouder.py::TestStoppenOpSlot.beheer_slot", "lines": [314]}
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [314]},
+      {"target": "tests/test_ouder.py::TestStoppenOpSlot.beheer_slot", "lines": [315]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [316],
+       "lines": [317],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [316],
+       "lines": [317],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -1438,7 +1441,7 @@
       },
       {
        "expr": "o.ouder_pin",
-       "lines": [315],
+       "lines": [316],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_pin"],
        "candidates_count": 1
       }
@@ -1451,7 +1454,7 @@
      "name": "test_uitzetten_en_pin_weghalen",
      "qualname": "TestStoppenOpSlot.test_uitzetten_en_pin_weghalen",
      "kind": "method",
-     "lines": [319, 333],
+     "lines": [320, 334],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1460,22 +1463,22 @@
      "docstring": "",
      "explanation": "The lock can be turned off and removing the PIN switches all locks off.",
      "calls": [
-      {"target": "leeravontuur/kern/stopslot.py::heeft_slot", "lines": [327, 328]},
-      {"target": "leeravontuur/kern/stopslot.py::zet_pin", "lines": [321]},
-      {"target": "leeravontuur/kern/stopslot.py::zet_slot", "lines": [323]},
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [320]},
-      {"target": "tests/test_ouder.py::TestStoppenOpSlot.als_ouder", "lines": [326, 330]}
+      {"target": "leeravontuur/kern/stopslot.py::heeft_slot", "lines": [328, 329]},
+      {"target": "leeravontuur/kern/stopslot.py::zet_pin", "lines": [322]},
+      {"target": "leeravontuur/kern/stopslot.py::zet_slot", "lines": [324]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [321]},
+      {"target": "tests/test_ouder.py::TestStoppenOpSlot.als_ouder", "lines": [327, 331]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [332],
+       "lines": [333],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [322, 324],
+       "lines": [323, 325],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -1484,7 +1487,7 @@
       },
       {
        "expr": "o.ouder_pin",
-       "lines": [331],
+       "lines": [332],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_pin"],
        "candidates_count": 1
       }
@@ -1497,7 +1500,7 @@
      "name": "test_ouderpin_kiezen_en_wijzigen",
      "qualname": "TestStoppenOpSlot.test_ouderpin_kiezen_en_wijzigen",
      "kind": "method",
-     "lines": [335, 341],
+     "lines": [336, 342],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1506,13 +1509,13 @@
      "docstring": "",
      "explanation": "Choosing and changing the parent PIN.",
      "calls": [
-      {"target": "leeravontuur/kern/stopslot.py::pin_ok", "lines": [341]},
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [336]}
+      {"target": "leeravontuur/kern/stopslot.py::pin_ok", "lines": [342]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [337]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [337],
+       "lines": [338],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -1529,7 +1532,7 @@
      "name": "beheer_slot",
      "qualname": "TestStoppenOpSlot.beheer_slot",
      "kind": "method",
-     "lines": [343, 345],
+     "lines": [344, 346],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -1543,7 +1546,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [345],
+       "lines": [346],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -1557,9 +1560,9 @@
      "called_by": [
       {
        "caller": "tests/test_ouder.py::TestStoppenOpSlot.test_aanzetten_vraagt_eerst_een_ouderpin",
-       "lines": [301]
+       "lines": [302]
       },
-      {"caller": "tests/test_ouder.py::TestStoppenOpSlot.test_zonder_pin_verandert_er_niets", "lines": [314]}
+      {"caller": "tests/test_ouder.py::TestStoppenOpSlot.test_zonder_pin_verandert_er_niets", "lines": [315]}
      ]
     }
    ]
@@ -1567,7 +1570,7 @@
   {
    "name": "TestWachtwoordEnDatum",
    "qualname": "TestWachtwoordEnDatum",
-   "lines": [350, 407],
+   "lines": [351, 408],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "E3 (0.43.3): Ouderdeel › Wachtwoord wijzigen; een zelfgekozen periode (0.45.0: patroon en kalender).",
@@ -1579,7 +1582,7 @@
      "name": "setUp",
      "qualname": "TestWachtwoordEnDatum.setUp",
      "kind": "method",
-     "lines": [353, 356],
+     "lines": [354, 357],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1588,8 +1591,8 @@
      "docstring": "",
      "explanation": "Fixes today at 8/12/2026.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::zet", "lines": [355]},
-      {"target": "tests/test_ouder.py::OuderBasis.setUp", "lines": [354]}
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [356]},
+      {"target": "tests/test_ouder.py::OuderBasis.setUp", "lines": [355]}
      ],
      "unresolved_calls": [],
      "external_calls": [".addCleanup", ".astimezone", "datetime.datetime", "super"],
@@ -1600,7 +1603,7 @@
      "name": "test_wachtwoord_wijzigen",
      "qualname": "TestWachtwoordEnDatum.test_wachtwoord_wijzigen",
      "kind": "method",
-     "lines": [358, 366],
+     "lines": [359, 367],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1609,19 +1612,19 @@
      "docstring": "",
      "explanation": "Changing the password.",
      "calls": [
-      {"target": "leeravontuur/kern/wachtwoord.py::controleer", "lines": [365, 366]},
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [359]}
+      {"target": "leeravontuur/kern/wachtwoord.py::controleer", "lines": [366, 367]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [360]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.ouder_wachtwoord",
-       "lines": [365, 366],
+       "lines": [366, 367],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [361],
+       "lines": [362],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -1638,7 +1641,7 @@
      "name": "test_zelf_een_periode_kiezen",
      "qualname": "TestWachtwoordEnDatum.test_zelf_een_periode_kiezen",
      "kind": "method",
-     "lines": [368, 379],
+     "lines": [369, 380],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1647,12 +1650,12 @@
      "docstring": "0.45.0 (#105): het vak ../../.... (alleen cijfers, de / staan er al), een onmogelijke datum, dan Tot en met (al ingevuld met vandaag).",
      "explanation": "Choosing an own period (#105).",
      "calls": [
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [371]}
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [372]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [372],
+       "lines": [373],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -1669,7 +1672,7 @@
      "name": "test_kiezen_in_de_kalender",
      "qualname": "TestWachtwoordEnDatum.test_kiezen_in_de_kalender",
      "kind": "method",
-     "lines": [381, 390],
+     "lines": [382, 391],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1678,12 +1681,12 @@
      "docstring": "Pijltjes, PgUp en een klik op een dag; de gekozen dag tussen haakjes; Enter zonder datum zegt het.",
      "explanation": "Choosing in the calendar.",
      "calls": [
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [383]}
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [384]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [384],
+       "lines": [385],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -1700,7 +1703,7 @@
      "name": "test_geoefende_dagen_esc_en_ascii",
      "qualname": "TestWachtwoordEnDatum.test_geoefende_dagen_esc_en_ascii",
      "kind": "method",
-     "lines": [392, 398],
+     "lines": [393, 399],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1709,12 +1712,12 @@
      "docstring": "",
      "explanation": "Practised days, Esc and ASCII.",
      "calls": [
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [393]}
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [394]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [394],
+       "lines": [395],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -1731,7 +1734,7 @@
      "name": "test_willekeurige_toetsen_nooit_een_crash",
      "qualname": "TestWachtwoordEnDatum.test_willekeurige_toetsen_nooit_een_crash",
      "kind": "method",
-     "lines": [400, 407],
+     "lines": [401, 408],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1740,12 +1743,12 @@
      "docstring": "",
      "explanation": "Random keys never crash.",
      "calls": [
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [403]}
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [404]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [407],
+       "lines": [408],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",

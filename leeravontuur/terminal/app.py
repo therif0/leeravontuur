@@ -20,6 +20,7 @@ from . import navigatie
 from .oefenaar import Oefenaar, vorm_naam
 from .schermen import eenheden as EH
 from .schermen.kinderen import kies_kind
+from .schermen.onboarding import vraag_moeilijk
 from .venster import Klokvenster
 
 HOOFD = "Leeravontuur"
@@ -68,6 +69,7 @@ class App:
         self.basis = opslag.instellingen_van(laatste.id) if laatste else Instellingen()
         self.inst = replace(self.basis, **self.voorrang)
         self.s = Scherm(win, self.inst, kleuren)
+        self.s.melder = self.melden  # F12 overal
         self.zet_klokvenster()
         self.ververs_licentie()
 
@@ -197,6 +199,7 @@ class App:
             kind, vast = vast or kies_kind(self), None
             if kind is not None:
                 self.activeer(kind)
+                vraag_moeilijk(self)  # een nieuw kind: één keer "Wat vind je moeilijk?"
                 with zonder_onderbreken(stopslot.heeft_slot(self.opslag, kind.id)):
                     self.hoofdmenu()
             self.startscherm()  # Esc op het titelscherm sluit het programma
@@ -354,17 +357,43 @@ class App:
         except Exception:
             pass
 
+    def melden(self, regels, kruimel):
+        """F12, overal: een opmerking met wat er op het scherm stond en (in een oefening) de vraag. Ze komt bij
+        ouder/leraar (Opmerkingen); er wordt niets verstuurd. Esc = niets bewaren, terug naar waar je was."""
+        try:
+            extra = self.s.melden_extra() if self.s.melden_extra else {}
+        except Exception:  # noqa: BLE001
+            extra = {}
+        ctx = feedback.context(kruimel, regels, extra, self.s.maat())
+        kr = [*(kruimel or [HOOFD]), "Melden"]
+        tekst = self.s.invoer(kr, "Wat loopt er mis, of wat wil je ons zeggen?", max_lengte=feedback.MAX_TEKST,
+                              breedte=60, vrij=True, uitleg=[
+                                  "We bewaren ook waar je was en wat er op het scherm stond.",
+                                  "Ouder/leraar leest het en kan het doorsturen. Esc = terug."])
+        if not tekst:
+            return
+        kind = self.kind
+        gelukt = feedback.bewaar_melding(self.opslag, tekst, ctx, kind_id=kind.id if kind else None,
+                                         naam=self.inst.naam if kind else "ouder/leraar",
+                                         bron="kind" if kind else "ouder")
+        regels_ = ([("✔ Bedankt! Je melding is bewaard.", "goed")] if gelukt else
+                   [("! Bewaren lukte niet, sorry. Zeg het aan je ouder of leraar.", "accent")])
+        self.s.lezer(kr, regels_, [("Enter", "terug naar waar je was", ("ok",))],
+                     {k: None for k in (*ENTER, ESC, ("ok",))})
+
     def zeg_het_ons(self):
         """Een opmerking van het kind (of de ouder) bewaren in feedback.txt."""
         kr = [HOOFD, "Zeg het ons"]
         tekst = self.s.invoer(kr, "Wat wil je ons vertellen?", max_lengte=70, vrij=True, uitleg=[
             "Iets wat je leuk vindt, te moeilijk of te makkelijk, of iets wat niet werkt.",
-            "Het blijft op deze computer; je mama of papa kan het lezen en doorgeven."])
+            "Het blijft op deze computer; je ouder of leraar leest het en kan het doorgeven.",
+            "Tip: met F12 kan je overal iets melden, ook midden in een oefening."])
         if not tekst:
             return
-        gelukt = feedback.bewaar(self.inst.naam, tekst, "hoofdmenu")
+        gelukt = feedback.bewaar_melding(self.opslag, tekst, feedback.context(kr, ()),
+                                         kind_id=self.kind.id if self.kind else None, naam=self.inst.naam)
         regels = ([("✔ Bedankt! Je opmerking is bewaard.", "goed")] if gelukt else
-                  [("! Bewaren lukte niet, sorry. Zeg het gewoon aan je mama of papa.", "accent")])
+                  [("! Bewaren lukte niet, sorry. Zeg het gewoon aan je ouder of leraar.", "accent")])
         self.s.lezer(kr, regels, [("Enter", "ok", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
 
     def avatar_links(self):

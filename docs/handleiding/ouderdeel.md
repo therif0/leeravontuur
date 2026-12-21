@@ -7,7 +7,8 @@ Hier volgt de ouder de vooruitgang op en stelt de kinderen in. Het deel ouder/le
 
 ## Het wachtwoord
 
-De eerste keer kies je een wachtwoord (minstens 4 tekens, twee keer typen). Daarna vraagt het programma het telkens;
+De eerste keer kies je een wachtwoord (minstens 4 tekens, twee keer typen); bij een nieuwe installatie gebeurt dat
+meteen bij de eerste start ([Starten](README.md#starten-en-een-kind-kiezen)). Daarna vraagt het programma het telkens;
 na 3 keer fout stopt het. Het wachtwoord wordt veilig bewaard (niet als gewone tekst).
 
 ![Het wachtwoord](beelden/ouder-wachtwoord.svg)
@@ -27,7 +28,7 @@ wissen; een ontgrendelcode werkt maar één keer.
 | **3. Kinderen** | Per kind: naam, leerjaar, weergave, timer, pincode, Stoppen op slot, Gemengd oefenen, de winkelstraf, exporteren of wissen. |
 | **4. Punten** | Het puntenlogboek en bonuspunten geven. |
 | **5. Wachtwoord en pin** | Het ouderwachtwoord wijzigen, of de pin van ouder/leraar kiezen (die opent Stoppen op slot). |
-| **6. Opmerkingen (n)** | Wat er via [Zeg het ons](zeg-het-ons.md) geschreven werd. |
+| **6. Opmerkingen (n)** | Wat er via [Zeg het ons](zeg-het-ons.md) of met F12 gemeld werd, met waar het kind was en de vraag. |
 | **7. Eigen inhoud** | Een eigen Frans tekstje om van buiten te leren, per kind. |
 | **8. Sluiten** | Terug naar "Wie ben jij?". |
 
