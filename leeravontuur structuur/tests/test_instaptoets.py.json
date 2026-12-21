@@ -3,8 +3,8 @@
  "path": "tests/test_instaptoets.py",
  "kind": "test",
  "layer": "tests",
- "lines": 108,
- "source_sha256": "1be72d84f516c910084d3aad4902e2e7e4a1508dc74e92f408455c96d3120193",
+ "lines": 142,
+ "source_sha256": "f5c03faf8762f6e8558deb7aa60df786ab194183c7a214d376f6e07989e3a189",
  "purpose": "Guards the placement check: years move up and down within limits, a state per domain, Nee never again, Later asks again, stopping halfway keeps what was done, Voor jou uses the result.",
  "details": "Core and screen tests.",
  "module_docstring": "De instaptoets (kern/instaptoets.py, terminal/schermen/instaptoets.py).",
@@ -12,11 +12,12 @@
   {"module": "curses", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
   {"module": "random", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false},
   {"module": "unittest", "names": [], "alias": null, "line": 10, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 11, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern",
    "names": ["instaptoets"],
    "alias": null,
-   "line": 12,
+   "line": 13,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/instaptoets.py"],
    "internal": true
   },
@@ -24,7 +25,7 @@
    "module": "leeravontuur.kern",
    "names": ["leerjaren"],
    "alias": null,
-   "line": 13,
+   "line": 14,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerjaren.py"],
    "internal": true
   },
@@ -32,7 +33,7 @@
    "module": "leeravontuur.kern",
    "names": ["voor_jou"],
    "alias": null,
-   "line": 14,
+   "line": 15,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/voor_jou.py"],
    "internal": true
   },
@@ -40,7 +41,7 @@
    "module": "tests.test_ouder",
    "names": ["OuderBasis"],
    "alias": null,
-   "line": 16,
+   "line": 17,
    "resolves_to": ["tests/test_ouder.py"],
    "internal": true
   },
@@ -48,17 +49,32 @@
    "module": "tests.test_schermen",
    "names": ["ESC", "OK"],
    "alias": null,
-   "line": 17,
+   "line": 18,
    "resolves_to": ["tests/test_schermen.py"],
    "internal": true
   },
-  {"module": "unittest", "names": ["mock"], "alias": null, "line": 88, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.terminal.schermen",
    "names": ["instaptoets"],
    "alias": null,
    "line": 89,
    "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/instaptoets.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen",
+   "names": ["instaptoets"],
+   "alias": null,
+   "line": 120,
+   "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/instaptoets.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["app"],
+   "alias": null,
+   "line": 133,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/app.py"],
    "internal": true
   }
  ],
@@ -72,7 +88,7 @@
   {
    "name": "TestKern",
    "qualname": "TestKern",
-   "lines": [20, 64],
+   "lines": [21, 65],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -84,7 +100,7 @@
      "name": "test_volgend_jaar",
      "qualname": "TestKern.test_volgend_jaar",
      "kind": "method",
-     "lines": [21, 27],
+     "lines": [22, 28],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -93,7 +109,7 @@
      "docstring": "",
      "explanation": "Volgend jaar.",
      "calls": [
-      {"target": "leeravontuur/kern/instaptoets.py::volgend_jaar", "lines": [22, 23, 25, 26, 27]}
+      {"target": "leeravontuur/kern/instaptoets.py::volgend_jaar", "lines": [23, 24, 26, 27, 28]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -104,7 +120,7 @@
      "name": "test_staat",
      "qualname": "TestKern.test_staat",
      "kind": "method",
-     "lines": [29, 34],
+     "lines": [30, 35],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -113,7 +129,7 @@
      "docstring": "",
      "explanation": "Staat.",
      "calls": [
-      {"target": "leeravontuur/kern/instaptoets.py::staat", "lines": [30, 31, 32, 33, 34]}
+      {"target": "leeravontuur/kern/instaptoets.py::staat", "lines": [31, 32, 33, 34, 35]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIsNone"],
@@ -124,7 +140,7 @@
      "name": "test_toets_past_zich_aan",
      "qualname": "TestKern.test_toets_past_zich_aan",
      "kind": "method",
-     "lines": [36, 45],
+     "lines": [37, 46],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -133,12 +149,12 @@
      "docstring": "",
      "explanation": "Toets past zich aan.",
      "calls": [
-      {"target": "leeravontuur/kern/instaptoets.py::Toets.__init__", "lines": [37]}
+      {"target": "leeravontuur/kern/instaptoets.py::Toets.__init__", "lines": [38]}
      ],
      "unresolved_calls": [
       {
        "expr": "t.antwoord",
-       "lines": [40, 42, 44],
+       "lines": [41, 43, 45],
        "candidates": [
         "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
         "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
@@ -150,7 +166,7 @@
       },
       {
        "expr": "t.stap",
-       "lines": [39, 41, 43],
+       "lines": [40, 42, 44],
        "candidates": [
         "leeravontuur/kern/instaptoets.py::Toets.stap",
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
@@ -162,7 +178,7 @@
       },
       {
        "expr": "t.uitslag",
-       "lines": [45],
+       "lines": [46],
        "candidates": [
         "leeravontuur/kern/instaptoets.py::Toets.uitslag",
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.uitslag"
@@ -178,7 +194,7 @@
      "name": "test_bewaren",
      "qualname": "TestKern.test_bewaren",
      "kind": "method",
-     "lines": [47, 50],
+     "lines": [48, 51],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -187,7 +203,7 @@
      "docstring": "",
      "explanation": "Bewaren.",
      "calls": [
-      {"target": "leeravontuur/kern/instaptoets.py::bewaar", "lines": [48]}
+      {"target": "leeravontuur/kern/instaptoets.py::bewaar", "lines": [49]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn"],
@@ -198,7 +214,7 @@
      "name": "test_voor_jou_gebruikt_de_instaptoets",
      "qualname": "TestKern.test_voor_jou_gebruikt_de_instaptoets",
      "kind": "method",
-     "lines": [52, 64],
+     "lines": [53, 65],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -207,9 +223,9 @@
      "docstring": "",
      "explanation": "Voor jou gebruikt de instaptoets.",
      "calls": [
-      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [54, 60, 63]},
-      {"target": "leeravontuur/kern/voor_jou.py::rapport_regels", "lines": [57]},
-      {"target": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [56]}
+      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [55, 61, 64]},
+      {"target": "leeravontuur/kern/voor_jou.py::rapport_regels", "lines": [58]},
+      {"target": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [57]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn"],
@@ -221,7 +237,7 @@
   {
    "name": "TestScherm",
    "qualname": "TestScherm",
-   "lines": [67, 104],
+   "lines": [68, 138],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "",
@@ -233,7 +249,7 @@
      "name": "kind",
      "qualname": "TestScherm.kind",
      "kind": "method",
-     "lines": [68, 70],
+     "lines": [69, 71],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -245,7 +261,7 @@
      "unresolved_calls": [
       {
        "expr": "o.kinderen",
-       "lines": [70],
+       "lines": [71],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -257,18 +273,30 @@
      "dynamic": [],
      "called_by": [
       {
+       "caller": "tests/test_instaptoets.py::TestScherm.test_broodkruimel_in_de_toets_bewaart_wat_er_al_is",
+       "lines": [123]
+      },
+      {
+       "caller": "tests/test_instaptoets.py::TestScherm.test_broodkruimel_voor_het_menu_sluit_het_programma_niet",
+       "lines": [110]
+      },
+      {
+       "caller": "tests/test_instaptoets.py::TestScherm.test_een_fout_voor_het_menu_geeft_oeps",
+       "lines": [134]
+      },
+      {
        "caller": "tests/test_instaptoets.py::TestScherm.test_halverwege_stoppen_bewaart_wat_er_al_is",
        "lines": [90]
       },
-      {"caller": "tests/test_instaptoets.py::TestScherm.test_later_vraagt_het_opnieuw", "lines": [81]},
-      {"caller": "tests/test_instaptoets.py::TestScherm.test_nee_vraagt_het_nooit_meer", "lines": [73]}
+      {"caller": "tests/test_instaptoets.py::TestScherm.test_later_vraagt_het_opnieuw", "lines": [82]},
+      {"caller": "tests/test_instaptoets.py::TestScherm.test_nee_vraagt_het_nooit_meer", "lines": [74]}
      ]
     },
     {
      "name": "test_nee_vraagt_het_nooit_meer",
      "qualname": "TestScherm.test_nee_vraagt_het_nooit_meer",
      "kind": "method",
-     "lines": [72, 78],
+     "lines": [73, 79],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -277,18 +305,18 @@
      "docstring": "",
      "explanation": "Nee vraagt het nooit meer.",
      "calls": [
-      {"target": "tests/test_instaptoets.py::TestScherm.kind", "lines": [73]}
+      {"target": "tests/test_instaptoets.py::TestScherm.kind", "lines": [74]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [76],
+       "lines": [77],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [74, 77],
+       "lines": [75, 78],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -305,7 +333,7 @@
      "name": "test_later_vraagt_het_opnieuw",
      "qualname": "TestScherm.test_later_vraagt_het_opnieuw",
      "kind": "method",
-     "lines": [80, 85],
+     "lines": [81, 86],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -314,18 +342,18 @@
      "docstring": "",
      "explanation": "Later vraagt het opnieuw.",
      "calls": [
-      {"target": "tests/test_instaptoets.py::TestScherm.kind", "lines": [81]}
+      {"target": "tests/test_instaptoets.py::TestScherm.kind", "lines": [82]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [83],
+       "lines": [84],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [82, 84],
+       "lines": [83, 85],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -342,7 +370,7 @@
      "name": "test_halverwege_stoppen_bewaart_wat_er_al_is",
      "qualname": "TestScherm.test_halverwege_stoppen_bewaart_wat_er_al_is",
      "kind": "method",
-     "lines": [87, 104],
+     "lines": [88, 104],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -394,6 +422,132 @@
       "next",
       "unittest.mock.patch.object"
      ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_broodkruimel_voor_het_menu_sluit_het_programma_niet",
+     "qualname": "TestScherm.test_broodkruimel_voor_het_menu_sluit_het_programma_niet",
+     "kind": "method",
+     "lines": [106, 117],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een klik op de broodkruimel vóór het hoofdmenu ging niet terug maar sloot het programma (1.0.8).",
+     "explanation": "A breadcrumb click before the main menu goes to the menu instead of closing the program.",
+     "calls": [
+      {"target": "tests/test_instaptoets.py::TestScherm.kind", "lines": [110]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.instellingen_van",
+       "lines": [117],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [113, 117],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "o.verwijder_kind",
+       "lines": [113],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.verwijder_kind"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [111, 115],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens", ".opslag"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_broodkruimel_in_de_toets_bewaart_wat_er_al_is",
+     "qualname": "TestScherm.test_broodkruimel_in_de_toets_bewaart_wat_er_al_is",
+     "kind": "method",
+     "lines": [119, 130],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A breadcrumb click during the check keeps the answers given so far.",
+     "calls": [
+      {"target": "tests/test_instaptoets.py::TestScherm.kind", "lines": [123]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.instellingen_van",
+       "lines": [129],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.verwijder_kind",
+       "lines": [130],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.verwijder_kind"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [125],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", "enumerate", "len", "max", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_fout_voor_het_menu_geeft_oeps",
+     "qualname": "TestScherm.test_een_fout_voor_het_menu_geeft_oeps",
+     "kind": "method",
+     "lines": [132, 138],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "An error in a pre-menu screen shows Oeps and continues to the menu.",
+     "calls": [
+      {"target": "tests/test_instaptoets.py::TestScherm.kind", "lines": [134]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [136],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertTrue", ".ergens", "RuntimeError", "unittest.mock.patch.object"],
      "dynamic": [],
      "called_by": []
     }

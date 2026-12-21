@@ -10,7 +10,7 @@ from dataclasses import replace
 from ...kern import instaptoets as IT
 from ...kern import reeks
 from .. import curriculum as CU
-from ..scherm import ENTER, ESC
+from ..scherm import ENTER, ESC, TerugNaar
 
 KR = ["Leeravontuur", "Instaptoets"]
 WOORD = {"beheerst": "✔ sterk", "bijna": "bijna", "oefenen": "! hier gaan we samen oefenen"}
@@ -43,7 +43,11 @@ def aanbieden(app):
         if kv is None or kv >= len(vakken):
             _bewaar(app, instap_klaar=True)
             return
-        doe(app, vakken[kv])
+        try:
+            doe(app, vakken[kv])
+        except TerugNaar as t:
+            if t.niveau == 0:  # "Leeravontuur": naar het hoofdmenu; "Instaptoets": opnieuw "Welk vak?"
+                raise
 
 
 def domeinen(vak):
@@ -89,12 +93,19 @@ def doe(app, vak):
     items = [toets.domeinen[i // IT.VRAGEN][0] for i in range(len(toets))]
     labels = {tid: label for tid, label, _ in toets.domeinen}
     soorten = [f"Instaptoets {vak.label} · {labels[t]}" for t in items]
-    oef.speel(kr, f"Instaptoets {vak.label}", IT.MODUS, app.inst.leerjaar_voor(vak.id), _Vragen(app, toets), items=items,
-              vaardigheid=IT.MODUS, soorten=soorten)
+    weg = None
+    try:
+        oef.speel(kr, f"Instaptoets {vak.label}", IT.MODUS, app.inst.leerjaar_voor(vak.id),
+                  _Vragen(app, toets), items=items, vaardigheid=IT.MODUS, soorten=soorten)
+    except TerugNaar as t:  # Ja op de broodkruimel: eerst bewaren wat er al is, dan naar dat menu
+        weg = t
     uitslag = toets.uitslag()
+    if uitslag:
+        _bewaar(app, instap=IT.bewaar(app.inst.instap, uitslag))
+    if weg:
+        raise weg
     if not uitslag:
         return
-    _bewaar(app, instap=IT.bewaar(app.inst.instap, uitslag))
     regels = [("Nu weten we waar je kan beginnen.", "bold"), ("", "")]
     for tid, label, _ in toets.domeinen:
         if tid in uitslag:

@@ -19,6 +19,8 @@ De zesde stap naar 1.2.0.
   iets.
 - De demokinderen hebben *(demo)* achter hun naam en zijn met **Demo weghalen** weer weg (alleen zij). Zonder `--demo`
   komt de vraag nooit.
+- **Hersteld:** een klik bovenaan op *Leeravontuur* tijdens *Wat vind je moeilijk?* of de instaptoets sloot het
+  programma. Nu ga je naar het menu, en wat je in de instaptoets al antwoordde, blijft bewaard.
 
 ## 1.0.7 — Opmerkingen versturen via ouder/leraar
 De vijfde stap naar 1.2.0.

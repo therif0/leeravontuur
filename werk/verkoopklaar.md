@@ -135,8 +135,8 @@ staat **in het rapport** van elk kind (een stuk per domein).
 - **Een voorgesteld niveau per domein:** na ≥ 20 antwoorden op één niveau in de laatste 60 dagen: > 90 % juist =
   "klaar voor een niveau hoger", < 50 % = "een niveau lager". Het voorstel staat bij ouder/leraar (bij het kind en
   in het rapport) met één knop **Aanpassen**; nooit vanzelf.
-- **Een voorstel voor het leerjaar** (minstens 3 gemeten domeinen): zijn ≥ 2/3 van de domeinen van een vak *beheerst* (of *oefenen*), dan
-  "Wiskunde: naar het 6de leerjaar" bij ouder/leraar.
+- **Een voorstel voor het leerjaar** (minstens 3 gemeten domeinen): zijn ≥ 2/3 van de domeinen van een vak
+  *beheerst* (of *oefenen*), dan "Wiskunde: naar het 6de leerjaar" bij ouder/leraar.
 - **Een uitdaging** voor wie *Heel moeilijk* beheerst: in ▶ Verder (Voor jou) een uitdaging uit Vraagstukken,
   Speurneus of Snelrekenen van dat domein.
 - **Een korte check per periode** (± 6 weken): ▶ Verder biedt de instaptoets opnieuw aan, alleen voor de domeinen

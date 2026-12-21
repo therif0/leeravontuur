@@ -8,6 +8,7 @@ ook als het halverwege stopt; Voor jou gebruikt de uitslag zolang er te weinig g
 import curses
 import random
 import unittest
+from unittest import mock
 
 from leeravontuur.kern import instaptoets as IT
 from leeravontuur.kern import leerjaren
@@ -85,7 +86,6 @@ class TestScherm(OuderBasis):
         self.assertTrue(self.ergens(scherm, "instaptoets doen?"))
 
     def test_halverwege_stoppen_bewaart_wat_er_al_is(self):
-        from unittest import mock
         from leeravontuur.terminal.schermen import instaptoets as S
         o, k = self.kind()
         een = [("wiskunde.hoofdrekenen", "Hoofdrekenen", ["wiskunde.hoofdrekenen.tafels"])]  # altijd een getal typen
@@ -102,6 +102,40 @@ class TestScherm(OuderBasis):
         self.assertTrue(inst.instap_klaar)
         # de antwoorden zijn gewoon bewaard (modus instap)
         self.assertTrue(o.telling_per_vaardigheid(k.id, "2000-01-01"))
+
+    def test_broodkruimel_voor_het_menu_sluit_het_programma_niet(self):
+        """Een klik op de broodkruimel vóór het hoofdmenu ging niet terug maar sloot het programma (1.0.8)."""
+        kruimel = ("klik_op", ("kruimel", 0))
+        for toetsen in ([], ["1"]):                 # bij de vraag, en bij "Welk vak?"
+            o, _ = self.kind()
+            scherm, _ = self.speel([OK, OK, *toetsen, kruimel, ESC], opslag=o)
+            self.assertTrue(self.ergens(scherm, "Wat wil je doen?"))
+            o.verwijder_kind(o.kinderen()[0].id)
+        o = self.opslag(("Lien", "5", {"moeilijk_klaar": False, "instap_klaar": False}))
+        scherm, _ = self.speel([OK, OK, kruimel, ESC], opslag=o)   # bij "Wat vind je moeilijk?"
+        self.assertTrue(self.ergens(scherm, "Wat wil je doen?"))
+        self.assertFalse(o.instellingen_van(o.kinderen()[0].id).moeilijk_klaar)  # de volgende keer opnieuw
+
+    def test_broodkruimel_in_de_toets_bewaart_wat_er_al_is(self):
+        from leeravontuur.terminal.schermen import instaptoets as S
+        een = [("wiskunde.hoofdrekenen", "Hoofdrekenen", ["wiskunde.hoofdrekenen.tafels"])]
+        for niveau, daarna in ((0, "Wat wil je doen?"), (1, "Welk vak?")):
+            o, k = self.kind()
+            with mock.patch.object(S, "domeinen", lambda vak: een):
+                scherm, _ = self.speel([OK, OK, "1", "1", *"0", OK, OK, ("klik_op", ("kruimel", niveau)),
+                                        curses.KEY_LEFT, OK], opslag=o)
+            laatste = max(i for i, b in enumerate(scherm.beelden) if "Wil je stoppen" in b)
+            self.assertIn(daarna, scherm.beelden[laatste + 1])
+            self.assertEqual(len(o.instellingen_van(k.id).instap), 1)
+            o.verwijder_kind(k.id)
+
+    def test_een_fout_voor_het_menu_geeft_oeps(self):
+        from leeravontuur.terminal import app as A
+        o, _ = self.kind()
+        with mock.patch.object(A, "instap_aanbieden", side_effect=RuntimeError("expres")):
+            scherm, _ = self.speel([OK, OK, OK, ESC], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Oei, er ging iets mis"))
+        self.assertTrue(self.ergens(scherm, "Wat wil je doen?"))
 
 
 if __name__ == "__main__":

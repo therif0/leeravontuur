@@ -193,11 +193,12 @@ class App:
             self.venster_maat()
             self.startscherm()
         if self.opslag.probleem:  # bv. een teruggezette reservekopie: meteen zeggen, niet pas in het hoofdmenu
-            self.s.lezer([HOOFD, "Let op"], [("! " + self.opslag.probleem, "accent")],
-                         [("Enter", "verder", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
+            self.voor_het_menu(lambda app: app.s.lezer(
+                [HOOFD, "Let op"], [("! " + self.opslag.probleem, "accent")],
+                [("Enter", "verder", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))}))
         if demo_laden:  # --demo: demogegevens laden of weghalen (kern/demo.py)
             from .schermen.demo import vraag as demo_vraag
-            demo_vraag(self)
+            self.voor_het_menu(demo_vraag)
         if ouder:
             from .schermen.ouder import Ouderdeel
             Ouderdeel(self).open()
@@ -206,11 +207,23 @@ class App:
             kind, vast = vast or kies_kind(self), None
             if kind is not None:
                 self.activeer(kind)
-                vraag_moeilijk(self)  # een nieuw kind: één keer "Wat vind je moeilijk?"
-                instap_aanbieden(self)  # daarna één keer de instaptoets (vrijwillig)
+                self.voor_het_menu(vraag_moeilijk)  # een nieuw kind: één keer "Wat vind je moeilijk?"
+                self.voor_het_menu(instap_aanbieden)  # daarna één keer de instaptoets (vrijwillig)
                 with zonder_onderbreken(stopslot.heeft_slot(self.opslag, kind.id)):
                     self.hoofdmenu()
             self.startscherm()  # Esc op het titelscherm sluit het programma
+
+    def voor_het_menu(self, stap):
+        """Een scherm vóór het hoofdmenu (stap(app)), met hetzelfde vangnet als het hoofdmenu: een klik op de
+        broodkruimel gaat gewoon verder naar het menu, en een fout sluit het programma niet af."""
+        try:
+            stap(self)
+        except TerugNaar:
+            pass
+        except (SystemExit, KeyboardInterrupt, Vergrendeld):
+            raise
+        except Exception as e:  # vangnet
+            self.oeps(e)
 
     def venster_maat(self):
         """Het scherm Venster (werk/afgewerkt/schermgrootte.md): alleen bij het opstarten en alleen onder de beste maat. Toont de
