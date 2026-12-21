@@ -1,6 +1,6 @@
 """Woordsoorten aanduiden: de stappen, het nakijken, de denkfouten, de tips (de proefjes) en de uitleg. Zonder curses.
 
-De vader (9/12, werk/taal/README.md T1; het ontwerp in docs/taal.md T2):
+De ontwikkelaar (9/12, werk/taal/README.md T1; het ontwerp in docs/taal.md T2):
 - **stap voor stap** (Makkelijk en Normaal): "Duid alle zelfstandige naamwoorden aan" (Spatie = aan of uit, Enter =
   klaar), dan het lidw, het bn, het ww, en daarna **de rest**: de woorden die overblijven krijgen zelf hun soort
   (een cijfer: 5 telw, 6 vz …). Zo volgt het kind een vaste denkvolgorde, zoals op school;

@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "kern",
  "lines": 420,
- "source_sha256": "9a75db21ed9966e2dbd871c9eeb9a0bcee6547580598ed96e204496c9d4224d9",
+ "source_sha256": "bc9c604abddd3bbdedd9f4c5eb7314ee72aeae08c0ec56e40053d3bd3034cd70",
  "purpose": "The sentence machine: a sentence structure times words from the word list gives a fully analysed Dutch sentence.",
  "details": "As with word problems, the structure (a code from the leerlijn, such as o_pv_lv or bwb_pv_o_mv_lv) says which parts exist and in which order; the word list (inhoud/taal/woorden.json) supplies the words, so the machine knows both the sentence parts and the word classes. The finite verb agrees with the subject (singular/plural) and the tense; the object fits the verb (read a book, eat an apple). Eleven simple structures (including inversion, a question, a perfect tense with an auxiliary, a predicate with a linking verb, and 'aan/voor' indirect objects) and five compound ones with two pv's (en, shared subject, dat, terwijl, and terwijl fronted). A Bouwer builds the sentence piece by piece; choices that do not fit raise Opnieuw and are retried (up to 200 or 400 times) until the sentence is valid and fits the screen width.",
  "module_docstring": "De zinnenmachine: een zinsbouw × woorden uit de woordenlijst (inhoud/taal/woorden.json) = een volledig ontlede zin.",
@@ -507,7 +507,7 @@
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "Een werkwoord dat bij de zinsbouw past. zonder_lv = een zin zonder lijdend voorwerp; lv_weglaten = dan mag ook een werkwoord dat gewoonlijk een lv heeft (\"Oma eet.\"): alleen op Moeilijk en hoger (de vader, 7/11).",
+   "docstring": "Een werkwoord dat bij de zinsbouw past. zonder_lv = een zin zonder lijdend voorwerp; lv_weglaten = dan mag ook een werkwoord dat gewoonlijk een lv heeft (\"Oma eet.\"): alleen op Moeilijk en hoger (de ontwikkelaar, 7/11).",
    "explanation": "Picks a verb that fits the structure: needs a direct object or not (rarely a verb that usually has one but may omit it, only when allowed), needs an indirect object or not.",
    "calls": [
     {"target": "leeravontuur/kern/taal/zinnenmachine.py::lijst", "lines": [198]}

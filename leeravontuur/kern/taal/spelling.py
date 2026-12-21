@@ -3,7 +3,7 @@ T3 (0.57.0): d/t, b/p, ch/g aan het eind (met de verlengstap), ei/ij en au/ou, d
 T4 (0.58.0): Hoofdletters en leestekens, Trema, apostrof, koppelteken (met het accent en de afkortingen), Leenwoorden.
 
 De woorden komen uit een lijst per onderwerp (inhoud/taal/spelling/*.json), elk met zijn regel en het leerjaar
-(de vader 9/12, vraag 3: Claude schrijft de lijsten, de vader kijkt ze na). Vier vormen (vraag 4):
+(de ontwikkelaar 9/12, vraag 3: Claude schrijft de lijsten, de ontwikkelaar kijkt ze na). Vier vormen (vraag 4):
 - typ:          "het boek → de …": het hele woord typen (het gewone antwoordvak, invoer "spelling");
 - gat:          "b_men (o of oo?)": de letters typen die ontbreken (alleen bij de lettergreep);
 - kies:         welke schrijfwijze is juist? (meerkeuze; een woord met een trema komt alleen hier, vraag 8);
@@ -692,7 +692,7 @@ def uitleg(soort, w, vorm=None):
 
 
 # ---- Hoofdletters en leestekens (T4) -------------------------------------------------------------------------------
-# Zinnen in plaats van woorden. Drie vormen (de vader 12/12):
+# Zinnen in plaats van woorden. Drie vormen (de ontwikkelaar 12/12):
 # - hoofdletters: de zin in kleine letters; duid de woorden aan die een hoofdletter krijgen (TB1, invoer
 #   "spellingstappen", stap "woorden"); het antwoord = de posities ("0 4 7");
 # - foutenjager:  één woord met een hoofdletter te veel of te weinig; wijs het aan (het antwoord = de positie);

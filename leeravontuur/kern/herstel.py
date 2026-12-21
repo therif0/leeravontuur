@@ -4,7 +4,7 @@ Een kind mag het wachtwoord van ouder/leraar niet zelf kunnen wissen. Daarom:
 1. `--wachtwoord-vergeten` toont een vraagcode (`HV-…`): willekeurig, eenmalig, bewaard in de opslag (wie het commando
    opnieuw start, ziet dezelfde code).
 2. De klant stuurt de vraagcode naar Solve It Now. Daar maakt `tools/licentie_maken.py --ontgrendel` met de geheime
-   sleutel (alleen op de computer van de vader) een ontgrendelcode (`HO1-…`): een Ed25519-handtekening over de vraag.
+   sleutel (alleen op de computer van de ontwikkelaar) een ontgrendelcode (`HO1-…`): een Ed25519-handtekening over de vraag.
 3. Het programma kijkt de ontgrendelcode na met de publieke sleutel hieronder. Klopt ze, dan worden het wachtwoord en
    de vraag gewist: een ontgrendelcode werkt maar één keer.
 

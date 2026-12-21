@@ -7,7 +7,7 @@ Sinds 8/12 staan de bestanden per vak in `wiskunde/`, `taal/` en `frans/`; voor 
 heeft, staat sinds 0.52.0 in `afgewerkt/`.
 
 ## Waarom
-De vader wil het programma zo volledig mogelijk maken volgens het Vlaamse leerplan, liefst dat van het katholiek
+De ontwikkelaar wil het programma zo volledig mogelijk maken volgens het Vlaamse leerplan, liefst dat van het katholiek
 onderwijs (3/12/2026). Per thema en subthema een werkbestand, met genoeg detail om er de oefeningen en de leerstof
 uit te bouwen.
 
@@ -28,11 +28,11 @@ uit te bouwen.
 De Excel-bestanden en de PDF staan nu in de root van de repo. Ze zijn van Katholiek Onderwijs Vlaanderen.
 
 ## Gekozen
-- **De spiekbrief heet voortaan "leerstof"** (de vader, 3/12/2026). In elk bestand heet het blad met de regels en
+- **De spiekbrief heet voortaan "leerstof"** (de ontwikkelaar, 3/12/2026). In elk bestand heet het blad met de regels en
   voorbeelden daarom **Leerstof**. (In het menu heet de verzameling al Leerstof; het hernoemen in de code en de
   handleiding is een eigen werkbestand of een kleine taak, pas na "actie".)
-- **Bron:** het katholieke leerplan (Op.stap), naast de minimumdoelen (de vader, 3/12/2026).
-- **Vakken:** wiskunde, Nederlands (alle domeinen) en Frans (de vader, 3/12/2026: "zo volledig mogelijk").
+- **Bron:** het katholieke leerplan (Op.stap), naast de minimumdoelen (de ontwikkelaar, 3/12/2026).
+- **Vakken:** wiskunde, Nederlands (alle domeinen) en Frans (de ontwikkelaar, 3/12/2026: "zo volledig mogelijk").
 
 ## Open vragen (gelden voor veel bestanden)
 1. **L1 en L2 in het programma?** Het programma begint in het 3de (`kern/leerjaren.py`). 44 bestanden hebben ook inhoud
@@ -47,16 +47,16 @@ De Excel-bestanden en de PDF staan nu in de root van de repo. Ze zijn van Kathol
 4. **Figuren tekenen** (meetkunde): de terminal is grof voor schuine lijnen en hoeken. **Aanbeveling:** een proef met
    het klokvenster (tkinter) voor figuren; roosters (spiegelen, ontvouwingen, grondplannen) blijven in de terminal.
 5. **Nagekeken lijsten:** veel bestanden hebben woorden, zinnen of teksten nodig (spelling, synoniemen,
-   uitdrukkingen, leesteksten, Frans). **Aanbeveling:** zoals bij Zinsontleding: Claude schrijft, de vader kijkt
+   uitdrukkingen, leesteksten, Frans). **Aanbeveling:** zoals bij Zinsontleding: Claude schrijft, de ontwikkelaar kijkt
    één keer na, per lijst in `inhoud/`.
 6. **Nieuwe domeinen en een nieuw vak:** Statistiek en kans (wiskunde), Schrijven (taal), Frans (een derde vak in
-   het hoofdmenu). Het hoofdmenu en de menu's (max. 10) beslist de vader. **Aanbeveling:** eerst de domeinen binnen
+   het hoofdmenu). Het hoofdmenu en de menu's (max. 10) beslist de ontwikkelaar. **Aanbeveling:** eerst de domeinen binnen
    de bestaande vakken; Frans na Taal T2.
-7. **Volgorde:** wiskunde is niet meer bevroren (de vader, 7/12; `docs/koers.md`); Taal loopt nu (T2 woordsoorten).
-   **Aanbeveling:** dit overzicht verandert de koers niet. Bij elke nieuwe periode kiest de vader welke bestanden in
+7. **Volgorde:** wiskunde is niet meer bevroren (de ontwikkelaar, 7/12; `docs/koers.md`); Taal loopt nu (T2 woordsoorten).
+   **Aanbeveling:** dit overzicht verandert de koers niet. Bij elke nieuwe periode kiest de ontwikkelaar welke bestanden in
    overleg gaan. Voorstel voor de eerste keuze: de Taal-bestanden die bij T4 (spelling) en T5 (woordenschat en lezen)
    horen, en de "lijm" van de leerlijnen (vraag 8).
-8. **Het programma loopt soms voor of achter op Op.stap.** Dat is geen fout (Normaal mag voorlopen), maar de vader
+8. **Het programma loopt soms voor of achter op Op.stap.** Dat is geen fout (Normaal mag voorlopen), maar de ontwikkelaar
    beslist per geval. **Aanbeveling:** de leerlijnen bij wiskunde v2 naast Op.stap leggen, en de Op.stap-codes in het
    veld `doelen` van elke leerlijn-JSON zetten (het veld bestaat al en is leeg).
 
@@ -73,7 +73,7 @@ De Excel-bestanden en de PDF staan nu in de root van de repo. Ze zijn van Kathol
    | Assenstelsel (3, 4) | m1 | L5 |
    | Snelheid · schaal | L6 · L6 | L5 · L5 |
    | Groeipercentage | m1 | L6 |
-   | Lijdend en meewerkend voorwerp | L5 (keuze van de vader) | L6 |
+   | Lijdend en meewerkend voorwerp | L5 (keuze van de ontwikkelaar) | L6 |
    | Werkwoordspelling | vanaf L4 | tt vanaf L2, ovt vanaf L3 |
 9. **Niet in een terminal:** handschrift (pengreep, verbonden schrift) en het echte meten met een lat, weegschaal of
    geodriehoek. Die staan niet in een bestand. Spreken, luisteren en gesprekken staan in een geparkeerd bestand

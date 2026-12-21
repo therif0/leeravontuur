@@ -16,7 +16,7 @@ therif0/leeravontuur#157. · **Hoort bij:** [autonoom.md](../autonoom.md), [READ
 | zinsontleding | 0.25 + T7 | – |
 | begrijpend lezen, tekstsoorten, literatuur | T8, T9 | – |
 | zinnen-en-teksten-schrijven (het nakijkbare deel) | T10 | – |
-| docs/taal.md "later": scheidbare werkwoorden, bijvoeglijk gebruikt voltooid deelwoord, de tekstoefening | – | een keuze van de vader ("later") → **geparkeerd als issue** met een voorstel |
+| docs/taal.md "later": scheidbare werkwoorden, bijvoeglijk gebruikt voltooid deelwoord, de tekstoefening | – | een keuze van de ontwikkelaar ("later") → **geparkeerd als issue** met een voorstel |
 
 ## Check (gedaan vóór het bouwen)
 - **Elk Taal-onderwerp × elk leerjaar × 300 vragen** (`t11_audit.py`, 27 onderwerpen): geen crash, geen juist antwoord

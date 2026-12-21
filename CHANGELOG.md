@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.0.1 — Een nieuwe README
+Voor het kind verandert er niets.
+- De README is helemaal nieuw: kort, voor ouders en scholen, met een overzicht van wat er in Wiskunde, Taal en Frans
+  zit, hoe een oefening werkt, wat de ouder of leraar kan, en hoe je installeert (ook de Windows-zip).
+- In alle documenten en in de uitleg bij de code staat nu "de ontwikkelaar" en "het testkind" (neutraal).
+
 ## 1.0.0 — Leeravontuur 1.0
 De eerste volledige versie: **Wiskunde en Taal** voor het 3de tot het 6de leerjaar en **Frans** voor het 5de en
 6de, nagekeken en beschreven.
@@ -226,7 +232,7 @@ Taal en Frans zijn af voor het 3de tot het 6de leerjaar (Frans vanaf het 5de). W
 
 Nieuw in deze versie:
 - **Geen herhaling meer in een reeks Frans.** Op "begin Frans" hadden sommige onderwerpen maar 3 tot 9 kaartjes, zodat
-  dezelfde vraag snel terugkwam (de vader, 14/12: "te veel repetitie"). Er kwamen 86 nieuwe kaartjes bij, nagekeken
+  dezelfde vraag snel terugkwam (de ontwikkelaar, 14/12: "te veel repetitie"). Er kwamen 86 nieuwe kaartjes bij, nagekeken
   door twee nalezers. Elk onderwerp heeft nu minstens 12 kaartjes op elk niveau; een test bewaakt dat.
   - **Cultuur:** 42 nieuwe weetjes, Belgisch eerst: Rijsel en Duinkerke, *Bruxelles* en *Anvers*, *des frites*,
     *à tantôt*, *une praline* (in Frankrijk een amandel!), *le déjeuner* = het ontbijt, de rode haan van Wallonië,
@@ -492,7 +498,7 @@ Nieuw in deze versie:
 - Het 4de en het 6de leerjaar krijgen voorlopig dezelfde teksten; hun eigen teksten komen in 0.63.
 - **Kleine verbetering:** één zin bij Synoniemen was te lang voor twee regels (*luidruchtig*). Een test kijkt nu elk
   kaartje van elke lijst na, niet alleen wat het toeval kiest.
-- De teksten en vragen zijn nagekeken door een tweede, onafhankelijke lezer; ze staan in de pull request voor de vader.
+- De teksten en vragen zijn nagekeken door een tweede, onafhankelijke lezer; ze staan in de pull request voor de ontwikkelaar.
 
 ## 0.61.1 — Herstel: de zinnen van de zinnenmachine kloppen beter
 - **Zinsdelen, Woordsoorten en Zin bouwen** maken hun zinnen zelf (de zinnenmachine). Die zinnen waren altijd juist
@@ -519,7 +525,7 @@ Nieuw in deze versie:
 - **Kleine verbetering:** na een fout stond er een dubbele punt achter een antwoord dat al op een leesteken eindigt
   (*Het juiste antwoord is a) Kom hier!.*). Nu niet meer (ook bij Woordenschat).
 - De kaartjes en voorbeeldzinnen zijn nagekeken door een tweede, onafhankelijke lezer; ze staan in de pull request
-  voor de vader.
+  voor de ontwikkelaar.
 
 ## 0.60.1 — Herstel: de Leerstof verklapt niets, de uitleg bij een aanzicht past
 - **Spelling:** de Leerstof en de tips (die altijd naast de vraag staan) gebruikten soms precies het woord dat
@@ -542,7 +548,7 @@ Nieuw in deze versie:
   alleen herkennen: het is nooit het juiste antwoord op "hoe zeg je het".
 - **Gemengd:** alles van Woordenschat door elkaar.
 - De 269 nieuwe kaartjes zijn nagekeken door een tweede, onafhankelijke lezer; ze staan in de pull request voor de
-  vader.
+  ontwikkelaar.
 
 ## 0.59.0 — Woordenschat: synoniemen en tegenstellingen, woorden maken
 - **Taal › Woordenschat** is er (het was grijs). Twee onderwerpen:
@@ -559,7 +565,7 @@ Nieuw in deze versie:
 - Bij plakken ziet het programma wat er misging: een letter weggelaten (*handoek*), een letter te veel (*zwemmbad*) of
   los geschreven (*zwem bad*). De Leerstof naast de vraag geeft nooit het antwoord: de voorbeelden zijn andere woorden.
 - De vragen (259 kaartjes met het leerjaar) zijn nagekeken door een tweede, onafhankelijke lezer; ze staan in de
-  pull request voor de vader.
+  pull request voor de ontwikkelaar.
 
 ## 0.58.0 — Spelling: hoofdletters en leestekens, trema en apostrof, leenwoorden
 - **Taal › Spelling** is af: 10 onderwerpen. Nieuw: **Hoofdletters en leestekens**, **Trema, apostrof, koppelteken**
@@ -823,7 +829,7 @@ Alles staat bij een onderwerp dat er al was, door elkaar met de andere vragen (g
   Schatten en controleren), de hulpjes van de tests staan op één plaats, en er zijn tests bij voor het wachtwoord
   wijzigen en het zelf kiezen van een periode in het ouderdeel.
 - Gevonden: in het ouderdeel kan je bij "Zelf kiezen" geen `/` typen in een datum (met `-` lukt het wel). Dat blijft
-  voorlopig zo; de vader beslist (issue #105).
+  voorlopig zo; de ontwikkelaar beslist (issue #105).
 - De kaart van de code (`leeravontuur structuur/`) is bijgewerkt.
 
 ## 0.43.2 — Opgeruimd achter de schermen (2/3)
@@ -842,7 +848,7 @@ Alles staat bij een onderwerp dat er al was, door elkaar met de andere vragen (g
   tip krijgt, de toetsen Tab en Enter) staan nu elk op één plaats, en het afbreken van een tekst in een vak gebeurt
   overal op dezelfde manier.
 - Gevonden: in Vraagstukken en Zinsdelen valt een lange melding of tip soms na 2 regels weg. Dat blijft voorlopig zo;
-  de vader beslist hoe het beter kan (issue #102).
+  de ontwikkelaar beslist hoe het beter kan (issue #102).
 
 ## 0.43.0 — Staartdeling op papier (Moeilijk en Heel moeilijk)
 - **Moeilijk en Heel moeilijk:** je maakt de staartdeling helemaal zelf, zoals op papier. Je schrijft de maalregel

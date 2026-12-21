@@ -1,6 +1,6 @@
 """Frans in het Frans (#180): hoeveel Nederlands een kind ziet, volgens het niveau dat het koos. Zonder curses.
 
-De keuzes van de vader (16/12, werk/afgewerkt/frans/in-het-frans.md):
+De keuzes van de ontwikkelaar (16/12, werk/afgewerkt/frans/in-het-frans.md):
 - Makkelijk: de vraag in het Nederlands (zoals ze gemaakt wordt);
 - Normaal: de opdracht in het Frans, een vertaling tussen haakjes alleen waar ze nodig is;
 - Moeilijk (en hoger): alles in het Frans, ook de hulp (fase 2);
@@ -133,7 +133,7 @@ VERTALING = {**C.HULP, **HULP_FR}   # hulpteksten: Nederlands -> Frans (de vaste
 
 def met_vertaling(v):
     """Een Nederlandse zin onder een Franse zin (B, de vertaling): niet op Moeilijk zolang de vraag in het Frans
-    staat (de vader, 14/12: "Moeilijk: 100 % in het Frans"); F4 toont ze."""
+    staat (de ontwikkelaar, 14/12: "Moeilijk: 100 % in het Frans"); F4 toont ze."""
     return getattr(v, "taal", "") != MOEILIJK
 
 

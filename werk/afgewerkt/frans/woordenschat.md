@@ -53,13 +53,13 @@ de leerstof.
 | `fr_lidwoord_vergeten` | *maison* zonder *la* | "Leer het woord met zijn lidwoord: la maison." |
 | `fr_valse_vriend` | *la tante* = de taart | "Une tante is een tante. Een taart is une tarte." |
 
-## Gekozen (Claude, autonoom, 13/12/2026; de vader kijkt na)
-- **Frans als derde vak** in het hoofdmenu (de vader, 12/12): Wiskunde · Taal · Frans, met 8 domeinen; wat nog niet
+## Gekozen (Claude, autonoom, 13/12/2026; de ontwikkelaar kijkt na)
+- **Frans als derde vak** in het hoofdmenu (de ontwikkelaar, 12/12): Wiskunde · Taal · Frans, met 8 domeinen; wat nog niet
   gebouwd is, zegt "komt binnenkort". Stoppen kreeg toets 0.
 - **De lijst:** `inhoud/frans/woorden.json`, 377 woorden in 8 thema's uit de woordvelden (familie, thuis en dieren,
   tijd, school, lichaam en kleren, eten, vrije tijd en verkeer, weer en natuur), elk met lidwoord, geslacht,
   vertalingen, een Franse en een Nederlandse zin en het leerjaar (4 = begin 5de, 5, 6). Een reviewer-agent keek de
-  lijst na; de vergelijking met Bijlage 1 wacht op de vader (issue).
+  lijst na; de vergelijking met Bijlage 1 wacht op de ontwikkelaar (issue).
 - **Vier vormen per woord, altijd in een zin:** lezen (de Franse zin, "Wat betekent ‘chien’?") en schrijven (de
   Nederlandse zin, "Hoe zeg je ‘de hond’ in het Frans?"), elk kiezen of typen. Makkelijk = vooral lezen en kiezen,
   Normaal = alle vier, Moeilijk = meer typen.
@@ -80,7 +80,7 @@ de leerstof.
    vraagt). **Aanbeveling:** ja, maar pas na Taal T2; eerst alleen Woordenschat en Lidwoorden.
 2. **De woordenlijst in de repo:** de PDF is van Katholiek Onderwijs Vlaanderen. **Aanbeveling:** de PDF niet in de
    repo; Claude zet de woorden over naar `inhoud/frans/woorden.json` (woord, lidwoord, vertaling, woordveld,
-   voorbeeldzin, structuur), de vader kijkt een steekproef na.
+   voorbeeldzin, structuur), de ontwikkelaar kijkt een steekproef na.
 3. **Septante en nonante:** de woordenlijst gebruikt het Belgische *septante* en *nonante*. **Aanbeveling:** die
    aanleren, en *soixante-dix* en *quatre-vingt-dix* ook goedrekenen (met een opmerking).
 4. **Accenten typen** (*é, è, ç, à*): niet elk toetsenbord heeft ze. **Aanbeveling:** het programma aanvaardt de

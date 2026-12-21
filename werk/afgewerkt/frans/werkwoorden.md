@@ -46,7 +46,7 @@ lijken op de Werkwoordspelling die al bestaat (stam, uitgang, persoon).
 | `fr_futur_infinitief` | *je vais mange* | "Na aller komt de infinitief: manger." |
 | `fr_pc_hulpww` | *je mangé* | "Passé composé: j'ai mangé (met avoir)." |
 
-## Gekozen (Claude, autonoom, 13/12/2026; de vader kijkt na)
+## Gekozen (Claude, autonoom, 13/12/2026; de ontwikkelaar kijkt na)
 F3 · 0.68.0 is de **tegenwoordige tijd**; de nabije toekomst en de passé composé volgen in F4 · 0.69.0.
 
 **De lijst** (`inhoud/frans/werkwoorden.json`, gemaakt met een script en nagekeken door een tweede lezer):
@@ -105,7 +105,7 @@ F3 · 0.68.0 is de **tegenwoordige tijd**; de nabije toekomst en de passé compo
 - Een tweede lezer (reviewer-agent) keek de lijst na: verwerkt (zie de pull request).
 
 
-### F4 · 0.69.0: de nabije toekomst en de passé composé (Claude, autonoom, 13/12/2026; de vader kijkt na)
+### F4 · 0.69.0: de nabije toekomst en de passé composé (Claude, autonoom, 13/12/2026; de ontwikkelaar kijkt na)
 
 **Vooraf: wat is de beste ervaring voor een kind van 10–12?**
 - Een tijd is **twee woorden** (*je vais jouer*, *j'ai joué*). Het kind leert eerst het **eerste** woord (een vorm

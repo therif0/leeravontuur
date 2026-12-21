@@ -1,7 +1,7 @@
 # Staartdeling: zelf nadenken en zelf navigeren (#17)
 
 **Status:** gebouwd. S1 = 0.42.0 (therif0/leeravontuur#99), S2 = 0.43.0 (therif0/leeravontuur#100); #17 gesloten
-(8/12). Uit `werk/issues.md` (de vader, 7/12: "#17: eerst een schets").
+(8/12). Uit `werk/issues.md` (de ontwikkelaar, 7/12: "#17: eerst een schets").
 
 **Het issue:** de stappen zijn té duidelijk ("Hoeveel keer gaat 7 in 45?"): goed voor Makkelijk, maar daarboven
 denkt het kind niet meer na. En het kind moet zelf kunnen navigeren in de staartdeling.
@@ -53,7 +53,7 @@ Het kind schrijft alles zelf: het quotiënt rechts, de producten en verschillen 
 nieuw invoer-object (een rooster voor de staartdeling), met dezelfde toetsen als Cijferen (cijfers, pijltjes, Tab,
 Backspace, klik op een vakje).
 
-## Beslist (de vader, 7/12)
+## Beslist (de ontwikkelaar, 7/12)
 1. **Normaal:** ja: alleen de soort stap ("deel", "maal", "min", "neer"), en je typt in de staartdeling zelf. **Neer:**
    je typt het getal niet, je drukt op een toets (voorstel: spatie) en het cijfer daalt. Een stippellijn in de kolom
    toont welk cijfer naar beneden komt:

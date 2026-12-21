@@ -47,7 +47,7 @@ hoeveelheid en een ontkenning** (*beaucoup de, pas de*), en de **overeenkomst** 
 | `fr_pas_du` | *Je n'ai pas du pain.* | "Na pas wordt het de: pas de pain." |
 | `fr_bn_overeenkomst` | *une petit maison* | "Maison is vrouwelijk: petite." |
 
-## Gekozen (Claude, autonoom, 13/12/2026; de vader kijkt na)
+## Gekozen (Claude, autonoom, 13/12/2026; de ontwikkelaar kijkt na)
 Een domein **Lidwoorden en naamwoorden** met 6 onderwerpen. Alles met woorden uit de woordenlijst (F1), met hun
 lidwoord: nooit het geslacht van een onbekend woord raden. Kiezen (één klik, zoals in een schrift met ▢) en op
 Moeilijk ook typen. Elke foute keuze heeft haar eigen denkfout.

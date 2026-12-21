@@ -9,7 +9,7 @@ zonder keuze, geparkeerd (zie [de kaart](README.md)).
 - **Bij aftrekken** wisselt hij soms de eerste en de tweede breuk om.
 - **In het programma** staat een breuk op één regel (1/2). Op school staat de teller boven een streep en de noemer
   eronder. Dat vond hij moeilijk om te herkennen.
-- **Een truc in plaats van begrijpen:** de vader leerde hem een truc, en nu gebruikt hij die zonder te begrijpen wat
+- **Een truc in plaats van begrijpen:** de ontwikkelaar leerde hem een truc, en nu gebruikt hij die zonder te begrijpen wat
   een breuk is.
 
 Het programma heeft de oefening al: Wiskunde › Breuken en procenten › Optellen en aftrekken. Op Normaal (5de) mengt het
@@ -59,9 +59,9 @@ honderdveld (procenten).
 7. **"Leg uit"-vragen:** na een juist antwoord soms: "Waarom mag je 1/3 als 3/9 schrijven?" met 3 keuzes. Toont of hij
    begrijpt of een truc gebruikt.
 8. **De truc ontmaskeren:** een vraag waar de truc niet werkt of een fout geeft, zodat hij merkt dat begrijpen nodig
-   is. (Welke truc leerde de vader hem? Dan kan het programma die herkennen.)
+   is. (Welke truc leerde de ontwikkelaar hem? Dan kan het programma die herkennen.)
 
-**Open vragen voor de vader**
+**Open vragen voor de ontwikkelaar**
 - Welke truc gebruikt hij nu? Dan kan het programma die herkennen en er een uitleg op geven.
 - Wordt dit een eigen onderwerp in Breuken en procenten ("Breuken zien"), of een hulp in de bestaande oefeningen
   (een toets die de balken toont)?

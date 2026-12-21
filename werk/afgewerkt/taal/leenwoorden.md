@@ -37,7 +37,7 @@ Een tabel klank → schrijfwijze → 3 voorbeelden (de L5-rij hierboven), per le
 | `lw_klank` | schrijft wat hij hoort (*kado, sjoffeur*) | "Dit woord komt uit het Frans: daar schrijf je o als eau." |
 
 ## Gekozen
-- (de vader 12/12/2026) een lijst per klank met het gat op de klank ("ca_ (deau of do?)"), kiezen en de foutenjager; Claude maakte de lijst, de vader kijkt na in de PR (vraag 3).
+- (de ontwikkelaar 12/12/2026) een lijst per klank met het gat op de klank ("ca_ (deau of do?)"), kiezen en de foutenjager; Claude maakte de lijst, de ontwikkelaar kijkt na in de PR (vraag 3).
 
 ## Open vragen
 1. **De voorbeelden** in de tabel zijn een eerste lijst; een paar zijn nog fout of twijfelachtig (/ee/ als *ai*:

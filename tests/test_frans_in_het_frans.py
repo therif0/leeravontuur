@@ -1,5 +1,5 @@
 """#180 Frans in het Frans (0.99.9): de opdracht in het Frans op Normaal en Moeilijk, de schakelaar F4 (of de knop
-NL/FR) naar het Nederlands, het kaartje Les consignes. De keuzes van de vader: werk/afgewerkt/frans/in-het-frans.md."""
+NL/FR) naar het Nederlands, het kaartje Les consignes. De keuzes van de ontwikkelaar: werk/afgewerkt/frans/in-het-frans.md."""
 
 import curses
 import random
@@ -70,7 +70,7 @@ class TestKern(unittest.TestCase):
                 self.assertFalse(T.kan_wisselen(v), oid)
 
     def test_op_moeilijk_geen_nederlandse_opdracht(self):
-        """De regel van de vader (14/12): Moeilijk = 100 % Frans; alleen de leerstof zelf blijft (een woord of een
+        """De regel van de ontwikkelaar (14/12): Moeilijk = 100 % Frans; alleen de leerstof zelf blijft (een woord of een
         zin die vertaald wordt). F4 toont het Nederlands."""
         for oid in FRANS:
             if oid in LATER:
@@ -399,7 +399,7 @@ class TestKorteTeksten(unittest.TestCase):
 
 class TestWoordenschatGat(unittest.TestCase):
     """Fase 5 (0.99.14): Woordenschat op Moeilijk = de Franse zin met een gat, het Nederlandse woord als aanwijzing
-    (de vader, 16/12) en 4 Franse keuzes die in de zin passen."""
+    (de ontwikkelaar, 16/12) en 4 Franse keuzes die in de zin passen."""
 
     def setUp(self):
         from leeravontuur.kern.frans import woordenschat as W

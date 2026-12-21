@@ -2,7 +2,7 @@
 
 Dit zijn **alleen tekeningen**: er is nog niets gebouwd. Elk beeld is 80 × 24, zoals op het scherm (de avatar
 rechtsboven is weggelaten waar hij in de weg zou zitten). Per wens: wat er nu is, het beeld, mijn aanbeveling en
-wat de vader kiest (**bouwen**, **anders** (zeg hoe) of **niet**). Daarna bouw ik in fasen, één wens per fase en
+wat de ontwikkelaar kiest (**bouwen**, **anders** (zeg hoe) of **niet**). Daarna bouw ik in fasen, één wens per fase en
 per PR.
 
 Kies gerust in een reactie op de PR, bv. "1 bouwen, 2 anders: …, 3 bouwen, 4 later".
@@ -197,7 +197,7 @@ Normaal, rij 2 met de 0 en de zin bovenaan; `?` na het wisselen van rij:
 (▮ = waar het kind typt; de 0 van rij 2 staat er vanzelf, in het grijs)
 
 **Aanbeveling:** bouwen zoals hierboven. Daarvoor moet de leerlijn van het **4de** leerjaar × één cijfer worden
-(nu × 2 cijfers), anders blijft Makkelijk voor een kind van het 5de toch 2 rijen hebben. Dat is ook wat de vader in
+(nu × 2 cijfers), anders blijft Makkelijk voor een kind van het 5de toch 2 rijen hebben. Dat is ook wat de ontwikkelaar in
 #19 schrijft: in Makkelijk geen vermenigvuldiging met een tiental.
 
 - [ ] bouwen  - [ ] anders: …  - [ ] niet
@@ -390,9 +390,9 @@ dan kommagetallen en Moeilijk.
 ## Volgorde (aanbevolen)
 
 1. **0.22.0 — het logboek (#24):** A en B, plus de twee vraagtekens. Klein en meteen nuttig voor de ouder.
-2. **0.22.1 — vermenigvuldigen per niveau (#19):** plus de leerlijn van het 4de, als de vader dat kiest.
+2. **0.22.1 — vermenigvuldigen per niveau (#19):** plus de leerlijn van het 4de, als de ontwikkelaar dat kiest.
 3. **0.22.2 en 0.22.3 — het voorbeeld dat oplicht (#20c):** eerst cijferen, dan hoofdrekenen.
 4. **0.23 — de staartdeling zelf invullen (#17):** in twee fasen.
 
-Elke fase: een eigen PR met tests, de lange aapjestest en beelden in tmux, en daarna stoppen tot de vader akkoord
+Elke fase: een eigen PR met tests, de lange aapjestest en beelden in tmux, en daarna stoppen tot de ontwikkelaar akkoord
 geeft.

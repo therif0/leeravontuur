@@ -13,7 +13,7 @@ wijs) · **Zie ook:** `docs/taal.md` (T1)
 - **soorten zinnen**: mededelend, vragend, uitroepend (L2), enkelvoudig of samengesteld en ontkennend (L5);
 - **zinsdelen verplaatsen** terwijl de zin juist blijft (L3: de verplaatsproef);
 - **de gebiedende wijs** vormen (L5).
-Let op de timing: Op.stap legt het **lv en mv pas in L6** (de app: L5, op vraag van de vader), wwg en nwg in L5.
+Let op de timing: Op.stap legt het **lv en mv pas in L6** (de app: L5, op vraag van de ontwikkelaar), wwg en nwg in L5.
 
 ## Wat het kind moet kennen en kunnen
 | Leerjaar | Kunnen |
@@ -48,7 +48,7 @@ De diagnose van Zinsdelen heeft al 8 denkfouten (`zo_…`). Nieuw:
 | `zo_verplaats_stuk` | verplaatst maar een deel van een zinsdeel | "*haar kleinzoon* hoort samen: verplaats het samen." |
 | `zo_soort_teken` | kiest de soort alleen op het leesteken | "*Kom je?* is een vraag, *Kom!* is een bevel." |
 
-## Gekozen (Claude, zelfstandig, 12/12/2026; de vader kijkt na)
+## Gekozen (Claude, zelfstandig, 12/12/2026; de ontwikkelaar kijkt na)
 Twee nieuwe onderwerpen in **Taal › Zinsontleding** (naast Zinsdelen), en Gemengd. Alles kiezen of ordenen, niets
 vrij typen: een zin kan op te veel manieren juist zijn.
 
@@ -88,7 +88,7 @@ Leerlijn ordenen: L3 o-pv-lv; L4 + mv, nwg; L5 + vd; L6 en 1ste middelbaar de la
 wie vóór wat; de soorten zinnen; enkelvoudig/samengesteld; niet/geen; de gebiedende wijs = de ik-vorm.
 
 ## Open vragen
-1. **Lv en mv in L5 houden** (de keuze van de vader 7/11) terwijl Op.stap ze in L6 zet? **Aanbeveling:** houden; het
+1. **Lv en mv in L5 houden** (de keuze van de ontwikkelaar 7/11) terwijl Op.stap ze in L6 zet? **Aanbeveling:** houden; het
    kind kent ze, en Normaal mag voorlopen.
 2. **Zin bouwen en verplaatsen** als nieuw onderwerp "Zinnen bouwen" in Zinsontleding? **Aanbeveling:** ja, met de
    zinnenmachine (die al weet welke woorden een zinsdeel vormen).

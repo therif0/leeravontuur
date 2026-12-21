@@ -262,7 +262,7 @@ class TestWatOverblijft(unittest.TestCase):
         self.assertEqual(O.diagnose(v, a + b)[0], "vs_tussenstap")
 
     def test_waar_komt_dit_getal_vandaan(self):
-        """Het klad van de zoon: een juist antwoord, maar via een verzonnen getal (de 20)."""
+        """Het klad van het testkind: een juist antwoord, maar via een verzonnen getal (de 20)."""
         m = maak("5", "samen", "rest", 4).model
         t, a, b = (m.gegevens[k].waarde for k in "tab")
         r_ = t - a - b

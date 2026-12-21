@@ -1,7 +1,7 @@
 # Werkwijzen: inventaris (stap 1)
 
 Aanleiding: #33 kwam terug. Een klik op de broodkruimel midden in een vraag verlaat de oefening zonder te vragen.
-De vader vroeg een klein project om de werkwijzen (de wegen door het programma) na te kijken.
+De ontwikkelaar vroeg een klein project om de werkwijzen (de wegen door het programma) na te kijken.
 Dit is **stap 1: de inventaris**. Er is nog niets veranderd. Per scherm staat hieronder:
 - hoe je erin komt;
 - elke manier om eruit te gaan;
@@ -10,7 +10,7 @@ Dit is **stap 1: de inventaris**. Er is nog niets veranderd. Per scherm staat hi
 
 Gevonden in de code (versie 0.21.4) en nagekeken met een scan over alle oefeningen.
 
-Tekens: **✔** in orde · **✘** probleem (een kind merkt het) · **?** een keuze voor de vader.
+Tekens: **✔** in orde · **✘** probleem (een kind merkt het) · **?** een keuze voor de ontwikkelaar.
 
 ---
 
@@ -121,7 +121,7 @@ weg. Esc werkt nog wel, maar het kind ziet de knop niet.
 - In dezelfde fase: de voetregels van §5 (met de test).
 - Tests die elke uitgang uit elke soort oefening proberen.
 
-**Fase 2: de keuzes van de vader uit §1–§3** (alleen wat hij kiest)
+**Fase 2: de keuzes van de ontwikkelaar uit §1–§3** (alleen wat hij kiest)
 - Esc in het hoofdmenu → kader.
 - Ctrl-C → kader.
 - Het resultaat van een onderbroken reeks.
@@ -138,12 +138,12 @@ een voorstel met mockups.
 - **Fase 2** (0.21.6): Esc in het hoofdmenu vraagt eerst; een gestopte reeks (ook fouten opnieuw, gelijkaardige
   vragen en Maten) toont het resultaat van wat al gedaan is ("Je stopte na 2 van de 10 vragen.", met de punten).
   Meteen gestopt (nog niets beantwoord): gewoon terug naar het menu. ✔
-- **0.23.0** (het nieuwe hoofdmenu van de vader): Esc of Stoppen in het hoofdmenu = het titelscherm (dit vervangt het
+- **0.23.0** (het nieuwe hoofdmenu van de ontwikkelaar): Esc of Stoppen in het hoofdmenu = het titelscherm (dit vervangt het
   kader van fase 2); Esc op het titelscherm sluit het programma.
 - Geparkeerd: Ctrl-C, Enter op het resultaat, de toets q, Maten volgens de vaste werkwijze, de voetregels, de tip
   bij "Hoe laat kom je aan?".
 
-## Wat de vader koos (27/10)
+## Wat de ontwikkelaar koos (27/10)
 
 1. **Fase 1: bouwen.** Esc is de natuurlijke manier om te stoppen. De te lange voetregels (§5) **blijven zoals ze
    zijn**: als `[Esc] stoppen` er niet bij past, is dat geen probleem.

@@ -47,7 +47,7 @@ getallen en procenten afronden) · **Minimumdoelen:** 4-2.1.x, 6-2.1.x · **Zie 
 1. **Aantal schatten met een beeld dat verdwijnt:** **Aanbeveling:** zoals het getalbeeld (wiskunde-getallen-tot-100):
    eerst zonder timer, en een antwoord in een zone (marge van 20 %) goedrekenen.
 2. **Grootteorde-vragen** vragen kennis van de wereld (bevolking, gewicht). **Aanbeveling:** een nagekeken lijst
-   (`inhoud/`), zoals de nagekeken zinnen bij Taal; Claude schrijft, de vader kijkt na.
+   (`inhoud/`), zoals de nagekeken zinnen bij Taal; Claude schrijft, de ontwikkelaar kijkt na.
 
 ## Fasen
 Pas als alles gekozen is.

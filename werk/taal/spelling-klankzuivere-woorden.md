@@ -50,7 +50,7 @@ Zonder dictee (geen geluid), dus het kind leest of ziet het woord niet voluit:
 1. **Spelling zonder dictee:** het programma heeft geen geluid. **Aanbeveling:** zie de algemene vraag in
    [overzicht.md](../overzicht.md); hier: gatenwoord, foutenjager en woord bij een omschrijving.
 2. **Woordenlijsten:** per categorie een nagekeken lijst in `inhoud/taal/` (zoals `woorden.json`). **Aanbeveling:**
-   Claude stelt ze op met de categorie en het leerjaar, de vader kijkt na.
+   Claude stelt ze op met de categorie en het leerjaar, de ontwikkelaar kijkt na.
 
 ## Fasen
 Pas als alles gekozen is.

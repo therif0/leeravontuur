@@ -1,10 +1,10 @@
 # Windows voor scholen: starten, installeren, uitrollen
 
-**Status:** in overleg (de vader, 15/12/2026). Nog niet bouwen: eerst de test op een echte Windows-computer, dan de
+**Status:** in overleg (de ontwikkelaar, 15/12/2026). Nog niet bouwen: eerst de test op een echte Windows-computer, dan de
 keuzes hieronder, dan "actie".
 
 ## Waarom
-De vader (15/12) wil dat een school de app makkelijk kan starten, zonder dat de code te zien is, en dat ze kan worden
+De ontwikkelaar (15/12) wil dat een school de app makkelijk kan starten, zonder dat de code te zien is, en dat ze kan worden
 uitgerold, bijvoorbeeld met Intune. Ook: start de app meteen in de beste grootte (120 × 40)?
 
 ## Wat er al is
@@ -17,7 +17,7 @@ uitgerold, bijvoorbeeld met Intune. Ook: start de app meteen in de beste grootte
 - Het scherm Venster (`kern/schermmaat.py`): is het venster kleiner dan 120 × 40, dan vraagt de app om het groter te
   slepen.
 
-## Nu testen (de vader, op de Windows-computer)
+## Nu testen (de ontwikkelaar, op de Windows-computer)
 De zip van 0.99.4 staat bij de build van PR #192 (Actions › Windows-uitgave › de run van 15/12 › Artifacts ›
 `windows-uitgave`; blijft tot 22/12). Uitpakken en `Leeravontuur.exe` dubbelklikken. Noteer per punt ✔ of ✘:
 1. Welke Windows (10 of 11)? Opent de app in **Windows Terminal** (tabbladen bovenaan) of in het **klassieke
@@ -52,8 +52,8 @@ De zip van 0.99.4 staat bij de build van PR #192 (Actions › Windows-uitgave �
 
    (Een korte uitrolgids voor de ICT-coördinator in `docs/`.)
 4. **"De code niet zichtbaar".** Twee eerlijke opmerkingen:
-   - **De repo is openbaar:** de broncode staat op GitHub, wat de exe ook doet. Wil de vader de code echt
-     afschermen, dan moet de repo eerst privé (een keuze van de vader: de CI blijft werken, de releases ook).
+   - **De repo is openbaar:** de broncode staat op GitHub, wat de exe ook doet. Wil de ontwikkelaar de code echt
+     afschermen, dan moet de repo eerst privé (een keuze van de ontwikkelaar: de CI blijft werken, de releases ook).
    - In de exe zit nu Python-bytecode (PyInstaller). Die is met gratis gereedschap terug te halen. **Nuitka** maakt
      er C-code van: veel moeilijker te lezen, ook gratis, iets langere bouwtijd. Helemaal onzichtbaar maakt niets
      het. De woordenlijsten (JSON) zijn in beide gevallen leesbaar, tenzij ze worden ingebakken.
@@ -65,7 +65,7 @@ De zip van 0.99.4 staat bij de build van PR #192 (Actions › Windows-uitgave �
    - een codesigning-certificaat op naam van Solve It Now (een paar honderd euro per jaar);
    - Microsoft *Trusted Signing* (een klein bedrag per maand; voor bedrijven in de EU).
 
-   (Nodig voor scholen. Kiest de vader, want het kost geld.)
+   (Nodig voor scholen. Kiest de ontwikkelaar, want het kost geld.)
 6. **Gedeelde computers.**
    - Elke Windows-gebruiker heeft zijn eigen `%APPDATA%`. Op een klas-pc met één account delen alle kinderen dus één
      map, met elk een eigen kind en een eigen pin.

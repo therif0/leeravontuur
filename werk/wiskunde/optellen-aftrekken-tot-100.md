@@ -1,6 +1,6 @@
 # Optellen en aftrekken tot 20 en tot 100 (L1–L2)
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de ontwikkelaar koos nog niets.
 **Vak › domein:** Wiskunde › Hoofdrekenen · **Leerjaren:** L1, L2 · **Op.stap:** Bewerkingen › Hoofdrekenen:
 standaardprocedures (tot 20, tot 100); handig rekenen; begripsvorming · **Minimumdoel:** 4-2.2.x (optellen en
 aftrekken tot 20 paraat)

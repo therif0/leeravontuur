@@ -1,13 +1,13 @@
 # PDCA naar 1.0.0: elke module nagekeken en beschreven
 
 **Status:** gebouwd: de modules 0–6 (0.99.1–0.99.7, therif0/leeravontuur#186–therif0/leeravontuur#198) en de
-structuurkaart (therif0/leeravontuur#202). **Open:** het voorstel voor 1.0.0 (onderaan): de vader beslist · **Hoort
+structuurkaart (therif0/leeravontuur#202). **Open:** het voorstel voor 1.0.0 (onderaan): de ontwikkelaar beslist · **Hoort
 bij:** [autonoom.md](autonoom.md), issue therif0/leeravontuur#141
 
 ## Hervatten
-- **Nu:** klaar tot het voorstel voor 1.0.0 (onderaan), dat wacht op de vader. Daarna kwamen nog 0.99.8 (Gemengd),
+- **Nu:** klaar tot het voorstel voor 1.0.0 (onderaan), dat wacht op de ontwikkelaar. Daarna kwamen nog 0.99.8 (Gemengd),
   0.99.9–0.99.14 (Frans in het Frans, #180) en 0.99.12 (Getallenkennis).
-- Per module één PR (0.99.x, herstelversie, geen tag); 1.0.0 is de keuze van de vader.
+- Per module één PR (0.99.x, herstelversie, geen tag); 1.0.0 is de keuze van de ontwikkelaar.
 
 ## Wat en waarom
 Dit is het **handleidingproject** uit CLAUDE.md: alle functies volledig getest en de handleiding voor kind, ouder en
@@ -42,7 +42,7 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
 | 3 | Taal | 33 onderwerpen, nieuw deel 3 in de handleiding |
 | 4 | Frans | 49 onderwerpen, nieuw deel 4 (met wat de Fransen anders zeggen) |
 | 5 | De rest | Gemengd, Herhalen, snelrekenen, avatar en winkel, spiekbrieven, opties, ouderdeel, licentie, startargumenten, problemen oplossen |
-| 6 | Eindverslag | wat er is, keuzes om na te kijken, top 5 om met de zoon te testen; voorstel 1.0.0 |
+| 6 | Eindverslag | wat er is, keuzes om na te kijken, top 5 om met het testkind te testen; voorstel 1.0.0 |
 
 ## Module 0 · de basis (0.99.1)
 - [x] Inventaris: Venster, titel, Wie ben jij?, hoofdmenu (▶ Verder met Eerst herhalen, Herhalen, 3 vakken,
@@ -197,7 +197,7 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
 - **Kleine dingen, nu ook opgelost:** #185 (de hint per onderwerp), #187, #189, #191, "1 items", "1 seconden".
 - Wat buiten de PDCA viel, staat als issue (hieronder).
 
-*Keuzes om na te kijken (de vader)*
+*Keuzes om na te kijken (de ontwikkelaar)*
 1. Teksten die Claude koos: "Kop op!" (het maatje na een fout), "Typ het getal en druk Enter." (#185), de tip bij
    Schatten ("€ 2,95 is ongeveer € 3"), "Kijk er goed naar en schrijf het een paar keer." (ei/ij).
 2. Na het nakijken scrolt de uitleg vóór de Leerstof (#189): zo leest het kind eerst wat er misging.
@@ -206,7 +206,7 @@ coach in één keer herschreven. Taal en Frans zijn af (0.99.0); de handleiding 
    een mens. De bronnen staan per PR; #161 vergelijkt de Franse woorden met Bijlage 1.
 5. De oude open vragen: #145 (W9), #158 (te weinig kaartjes in het 3de), de merci-lijst.
 
-*Top 5 om met de zoon te testen (± 10 minuten elk)*
+*Top 5 om met het testkind te testen (± 10 minuten elk)*
 1. **Frans › Woordenschat** (een thema naar keuze, een reeks): typt hij de accenten vlot (toetsenbord, snelcode of
    klik)? Is "Bijna!" bij een vergeten accent duidelijk?
 2. **Taal › Werkwoordspelling › Verleden tijd: zwakke werkwoorden:** de stappen (de stam, 't kofschip): helpen ze, of wil hij meteen typen
@@ -222,21 +222,21 @@ Wat hij zegt, komt in `feedback.txt` (Zeg het ons) of in een issue; een fout die
   #179, #95 (kaders).
 - Na de PDCA: #180 (Frans in het Frans), eerst een werkbestand en een voorstel.
 - Documenten: #176 de structuurkaart (de volgende stap, alleen documenten).
-- Wacht op de vader: #193 splitsoefeningen, #194 hervatten (1.1.0), #195 Windows voor scholen, #145, #161.
+- Wacht op de ontwikkelaar: #193 splitsoefeningen, #194 hervatten (1.1.0), #195 Windows voor scholen, #145, #161.
 
-*Voorstel 1.0.0 (de vader beslist)*
-- **Aanbeveling:** 1.0.0 = 0.99.7, zonder nieuwe functies, nadat (1) de vader de testlijst doorliep, (2) de zoon de
+*Voorstel 1.0.0 (de ontwikkelaar beslist)*
+- **Aanbeveling:** 1.0.0 = 0.99.7, zonder nieuwe functies, nadat (1) de ontwikkelaar de testlijst doorliep, (2) het testkind de
   top 5 probeerde en (3) de structuurkaart (#176) bij is. Een fout uit (1) of (2) wordt eerst een 0.99.x.
 - **Bij "actie":** VERSIE 1.0.0, in de CHANGELOG "1.0.0" met een korte samenvatting van 0.99.0–0.99.x, in de README
   "bèta" weg, `docs/koers.md` bij (1.0.0 ✔, daarna 1.1.0 tot de demo); een PR, samenvoegen bij groene CI. Daarna de
-  tag `v1.0.0` en de release met `tags_en_releases.sh` (de vader) en de mijlpaal 1.0.0 dicht.
-- **Daarna (1.1.0, tot de demo):** #194 hervatten na een onverwacht einde, #180, wat de testlijst en de zoon vinden;
+  tag `v1.0.0` en de release met `tags_en_releases.sh` (de ontwikkelaar) en de mijlpaal 1.0.0 dicht.
+- **Daarna (1.1.0, tot de demo):** #194 hervatten na een onverwacht einde, #180, wat de testlijst en het testkind vinden;
   de laatste twee weken vóór de demo niets nieuws.
 
 ## Keuzes (Claude)
 - De structuurkaart (#176) wordt niet per module bijgewerkt maar één keer op het einde (module 6): elke module
   verandert regelnummers en de kaart zou telkens weer verouderen. Met een eenmalig script in de kladmap, niet in de
-  repo (de vader wil geen onderhoudsscript).
-- Eén PR per module, zodat de vader per stuk kan nalezen.
+  repo (de ontwikkelaar wil geen onderhoudsscript).
+- Eén PR per module, zodat de ontwikkelaar per stuk kan nalezen.
 - Geen nieuwe functies in de PDCA; wat ontbreekt, wordt een issue.
 - Na de PDCA: #180 (Frans in het Frans), eerst een werkbestand en een voorstel.

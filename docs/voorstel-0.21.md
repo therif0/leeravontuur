@@ -1,7 +1,7 @@
 # Voorstel 0.21: mockups (groep B)
 
 Dit zijn **alleen tekeningen**: er is nog niets gebouwd. Elk beeld is 80 × 24, zoals op het scherm (de avatar
-rechtsboven is vereenvoudigd). Per wens: wat er nu is, het beeld, mijn aanbeveling en wat de vader kiest
+rechtsboven is vereenvoudigd). Per wens: wat er nu is, het beeld, mijn aanbeveling en wat de ontwikkelaar kiest
 (**bouwen**, **anders** (zeg hoe) of **niet**). Daarna bouw ik 0.21 in fasen, één wens per fase.
 
 Kies gerust in een reactie op de PR, bv. "1 bouwen, 2 anders: links in plaats van rechts, 3a bouwen …".
@@ -353,7 +353,7 @@ van "TD en D gewisseld" en "tientallen en tienden verwisseld" wordt een nieuwe d
 ---
 
 ## Hoe het verder gaat
-1. De vader kiest per wens (in de PR of in de chat).
+1. De ontwikkelaar kiest per wens (in de PR of in de chat).
 2. Ik bouw 0.21 in fasen (één wens per fase, met tests en tmux-beelden), elke fase een eigen PR.
 3. Daarna de voorstellen van groep C: cijferend vermenigvuldigen per niveau (#19), de staartdeling zelf invullen
    (#17), het logboek voor de ouder (#24) en het voorbeeld dat oplicht (#20).

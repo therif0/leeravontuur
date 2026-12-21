@@ -4,7 +4,7 @@
   e" ë, c, ç …) en een rij letters om op te klikken onder het antwoordvak (terminal). In de ASCII-modus (geen speciale
   tekens op het scherm) tellen de accenten niet mee.
 - œ: geen toetsenbord heeft die letter. Typ oe: in een woord met œ (soeur, coeur, oeuf …) wordt het vanzelf œ zodra
-  het woord er staat (`oe_woord`, de vader 14/12); poème, Noël of coefficient blijven zoals ze zijn.
+  het woord er staat (`oe_woord`, de ontwikkelaar 14/12); poème, Noël of coefficient blijven zoals ze zijn.
 - Nakijken: kleine letters, ’ wordt ', œ wordt oe (soeur telt dus ook als juist), "l' école" wordt "l'école", een punt of
   uitroepteken op het einde telt niet.
 - Het lidwoord: le, la, l', les (bepaald) en un, une, des (onbepaald) vooraan.

@@ -45,11 +45,11 @@ een oefening op hoofdletters en leestekens ontbreekt.
 | `lt_komma_en` | *appels, peren, en bananen* | "Voor *en* staat in een opsomming geen komma." |
 
 ## Gekozen
-- (de vader 12/12/2026) hoofdletters = de woorden aanduiden (←→ en Spatie, of een klik); het leesteken kiezen; de foutenjager.
+- (de ontwikkelaar 12/12/2026) hoofdletters = de woorden aanduiden (←→ en Spatie, of een klik); het leesteken kiezen; de foutenjager.
 
 ## Open vragen
 1. **De voorbeelden in de L5-rij** moeten nagekeken worden tegen de Woordenlijst (windstreken: *het Noorden* als
-   gebied, *het noorden* als richting). **Aanbeveling:** de vader of Claude kijkt elk voorbeeld na voor het bouwen.
+   gebied, *het noorden* als richting). **Aanbeveling:** de ontwikkelaar of Claude kijkt elk voorbeeld na voor het bouwen.
 2. **Invoer:** letters aanklikken om er een hoofdletter van te maken (zoals woorden aanduiden in Zinsdelen).
    **Aanbeveling:** ja, het invoer-object van Zinsdelen hergebruiken.
 

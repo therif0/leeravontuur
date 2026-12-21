@@ -82,7 +82,7 @@ class TestLijsten(unittest.TestCase):
                 self.assertIn(woord, [t for t, _ in S.stukken(w["zin"])], w)
 
     def test_trema_en_accent_nooit_typen(self):
-        """Vraag 8 (de vader 9/12): een woord met een trema of een accent kies je, je typt het nooit."""
+        """Vraag 8 (de ontwikkelaar 9/12): een woord met een trema of een accent kies je, je typt het nooit."""
         for soort, o in ONDERWERP.items():
             if soort == "hl":
                 continue

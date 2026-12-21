@@ -40,7 +40,7 @@ samentrekking (*'s morgens, zo'n*), het accent; L6 trema, koppelteken, afkorting
 | `tr_koppel` | *zeeëgel* | "Bij een samenstelling: een koppelteken. Zee-egel." |
 
 ## Gekozen
-- (de vader 12/12/2026) één onderwerp "Trema, apostrof, koppelteken" met ook het accent (kiezen, 5de) en de afkortingen (typen, 6de); trema en accent altijd kiezen (vraag 8).
+- (de ontwikkelaar 12/12/2026) één onderwerp "Trema, apostrof, koppelteken" met ook het accent (kiezen, 5de) en de afkortingen (typen, 6de); trema en accent altijd kiezen (vraag 8).
 
 ## Open vragen
 1. **Accenten typen** in de terminal: niet elk toetsenbord heeft é. **Aanbeveling:** meerkeuze voor woorden met een

@@ -89,7 +89,7 @@ class TestLeerlijnen(unittest.TestCase):
             self.assertIn(o.id, ONDERWERPEN)
 
     def test_stap_voor_stap_tot_het_vijfde(self):
-        """Lettergrepen splitsen als stap op Makkelijk en Normaal (de vader 9/12, vraag 6); Moeilijk typt meteen."""
+        """Lettergrepen splitsen als stap op Makkelijk en Normaal (de ontwikkelaar 9/12, vraag 6); Moeilijk typt meteen."""
         o = S.LETTERGREEP
         for jaar, aan in (("4", True), ("5", True), ("6", False), ("m1", False)):
             self.assertEqual(o.parameters(jaar)["stap_voor_stap"], aan, jaar)

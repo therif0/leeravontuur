@@ -1,10 +1,10 @@
 # Vaardigheidspunten: oefeningen die zich aanpassen aan het kind
 
-**Status:** idee (4/12/2026). Wacht op de keuzes van de vader; daarna "actie". Volgens de regel van `docs/koers.md`
-een nieuw idee: geparkeerd, tenzij de vader het in de huidige periode wil.
+**Status:** idee (4/12/2026). Wacht op de keuzes van de ontwikkelaar; daarna "actie". Volgens de regel van `docs/koers.md`
+een nieuw idee: geparkeerd, tenzij de ontwikkelaar het in de huidige periode wil.
 
 ## Waarom
-- "Leeravontuur", maar er is weinig avontuur (de vader, 4/12). Uit drie voorstellen (dagboek, kaart, expedities)
+- "Leeravontuur", maar er is weinig avontuur (de ontwikkelaar, 4/12). Uit drie voorstellen (dagboek, kaart, expedities)
   koos hij het **ontdekkersdagboek** als basis, maar dat botst op één vraag: **wanneer weet het programma dat een kind
   iets beter of minder kent?**
 - Het antwoord: **vaardigheidspunten**, zoals de ELO van schaken. Elke oefening verandert de punten; de oefeningen
@@ -13,7 +13,7 @@ een nieuw idee: geparkeerd, tenzij de vader het in de huidige periode wil.
   een rating; het programma kiest vragen die het kind ongeveer 3 op 4 keer juist heeft.
 - De punten **meten**; het dagboek of de grappige rang **toont** het. Dit idee is dus de basis onder het dagboek.
 
-## Het idee van de vader (4/12)
+## Het idee van de ontwikkelaar (4/12)
 - Elk kind begint met 0 vaardigheidspunten; elke oefening geeft (of kost) punten; de moeilijkheid volgt de punten.
 - De **echte punten** ziet alleen de **leerkracht** (niet de ouder, niet het kind).
 - Het kind ziet een **grappige versie** (een rang), en het programma past zich aan op die score.
@@ -25,7 +25,7 @@ een nieuw idee: geparkeerd, tenzij de vader het in de huidige periode wil.
 2. **Starten vanaf het leerjaar**, niet vanaf 0: anders krijgt een kind van het 5de eerst veel te makkelijke vragen
    (saai, en het vertrouwen is weg). Het leerjaar is de eerste schatting; na enkele reeksen stuurt de rating bij.
 3. **Het leerjaar blijft het kader:** het leerjaar kiest **welke** onderwerpen (het leerplan en de eindtermen zijn per
-   jaar; "de zoon: wat hij dit jaar nodig heeft"), de punten kiezen **hoe moeilijk**.
+   jaar; "het testkind: wat hij dit jaar nodig heeft"), de punten kiezen **hoe moeilijk**.
 4. **De grappige rang zakt zelden:** de echte punten gaan op en neer, de rang stijgt vooral en zakt pas na een lange
    slechte reeks (een rang die zakt, voelt als straf voor een kind van 10).
 5. **Wat telt:** juist na een tip of een tweede kans telt minder; heel traag misschien ook. In een examen past niets
@@ -60,16 +60,16 @@ een nieuw idee: geparkeerd, tenzij de vader het in de huidige periode wil.
 5. **Telt de tijd mee?** Aanbeveling: niet in het begin (tijdsdruk past niet bij "zonder afleiding"); hoogstens heel
    traag = iets minder.
 6. **De grappige rang: welke titels?** Bv. dieren (mier → arend), avonturiers (verkenner → kapitein), of per vak eigen
-   titels (Breukenbaron, Tafelridder). De vader kiest; aanbeveling: avonturiers, dat past bij de naam.
+   titels (Breukenbaron, Tafelridder). De ontwikkelaar kiest; aanbeveling: avonturiers, dat past bij de naam.
 7. **Starten vanaf 0 of vanaf het leerjaar?** Aanbeveling: vanaf het leerjaar (zie Voorstel 2).
-8. **Wie mag de echte punten zien?** De vader: alleen de leerkracht. Vraag: ziet de vader ze in de testfase wel (om
+8. **Wie mag de echte punten zien?** De ontwikkelaar: alleen de leerkracht. Vraag: ziet de ontwikkelaar ze in de testfase wel (om
    na te kijken of ze kloppen)? Aanbeveling: ja, in een testrapport, tot de leerkracht-rol er is.
 9. **Bewaren of berekenen?** Aanbeveling: eerst berekenen uit de antwoorden (geen migratie); bewaren pas als het te
    traag wordt.
 
 ## Fasen (pas na de keuzes en "actie")
 1. **Onzichtbaar meten:** de punten per vaardigheid berekend uit de bestaande antwoorden, alleen zichtbaar voor de
-   vader in een testrapport. Hij kijkt of de getallen kloppen met wat hij bij zijn zoon ziet. Voor het kind verandert
+   ontwikkelaar in een testrapport. Hij kijkt of de getallen kloppen met wat hij bij het testkind ziet. Voor het kind verandert
    niets.
 2. **Aanpassen binnen het leerjaar:** de punten kiezen de moeilijkheid van de volgende vraag; het leerjaar kiest nog
    de onderwerpen. Fijnere treden in de leerlijnen waar nodig.

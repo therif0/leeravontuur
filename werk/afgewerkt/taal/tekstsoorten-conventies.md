@@ -47,7 +47,7 @@ en het beletselteken en de puntkomma.
 | `ts_onderwerp_doel` | verwart onderwerp en doel (een verhaal over dieren = informeren) | "Wil de tekst je iets leren of je laten genieten?" |
 | `ts_index_inhoud` | zoekt een woord in de inhoudsopgave | "Een los woord zoek je in de index, achteraan." |
 
-## Gekozen (Claude, zelfstandig, 12/12/2026; de vader kijkt na)
+## Gekozen (Claude, zelfstandig, 12/12/2026; de ontwikkelaar kijkt na)
 - **Een eigen onderwerp** `taal.lezen.tekstsoorten` "Tekstsoorten" in Begrijpend lezen (naast Teksten lezen), met
   korte **stukjes** (een recept, een uitnodiging, een affiche, een inhoudstafel, een register, een kaart met legende,
   een dienstregeling, een e-mail, een dagboek, een krantenartikel, een woordenboek, een interview, reclame …): 21

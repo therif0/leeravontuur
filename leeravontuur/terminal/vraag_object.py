@@ -213,7 +213,7 @@ class ObjectVraag:
         if tip_r:
             self.teken_tip(o, v, obj, tip_r, b.w, bezig, tip, spiek, kop, rol, uitleg)
         self.spiek_zicht = None
-        if spiek_r:  # de spiekbrief, altijd open (de vader, 22/11); in een examen niet
+        if spiek_r:  # de spiekbrief, altijd open (de ontwikkelaar, 22/11); in een examen niet
             self.teken_spiek(o, v, spiek_r)
         if ind.maatje:
             self.teken_maatje(ind.maatje, goed, tip, gezicht, ballon, spring)

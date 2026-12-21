@@ -1,13 +1,13 @@
 # Taal: de kaart (L3–L6, tot de demo)
 
 **Status:** afgewerkt: T1–T11 gebouwd (0.55.0–0.65.0, 9–12/12/2026). De bronbestanden staan nu in
-[afgewerkt/taal/](../afgewerkt/taal/); hier blijven alleen de ideeën die niet gekozen zijn ("Niet nu"). De vader koos op
+[afgewerkt/taal/](../afgewerkt/taal/); hier blijven alleen de ideeën die niet gekozen zijn ("Niet nu"). De ontwikkelaar koos op
 9/12 alle aanbevelingen hieronder en schoof de demo 6 maanden op. Deze kaart legt de bronbestanden en het plan
 [docs/taal.md](../../docs/taal.md) samen, zoals [werk/wiskunde/README.md](../wiskunde/README.md) dat deed voor Wiskunde.
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** klaar: T1–T11 gebouwd en samengevoegd (0.55.0–0.65.0). Hier blijven alleen de ideeën onder "Niet nu".
-- **Wacht op de vader:** niets; sinds 12/12 zelfstandig volgens [werk/afgewerkt/autonoom.md](../afgewerkt/autonoom.md) (de versies hieronder werden daar herverdeeld: T5–T11).
+- **Wacht op de ontwikkelaar:** niets; sinds 12/12 zelfstandig volgens [werk/afgewerkt/autonoom.md](../afgewerkt/autonoom.md) (de versies hieronder werden daar herverdeeld: T5–T11).
 - **T3 in 3 commits:** (1) de lijsten `inhoud/taal/spelling/{eindletters,ei_au,doffe_klank}.json` (een gat als
   `"hon[d|t]"`, de eerste keuze is juist; `gat_uit` in `kern/taal/spelling.py`) + 3 onderwerpen (`taal.spelling.
   eindletters` prefix `el`, `taal.spelling.ei_au` prefix `ei`, `taal.spelling.doffe_klank` prefix `dk`) + leerlijnen +
@@ -15,7 +15,7 @@
   Gemengd (een reeks over de 6 onderwerpen van Spelling), het menu (7 items), schermtests; (3) bewijs, documenten, PR.
 - **Bewijs per versie:** de suite, de lange aapjestest, Gemengd, tmux 80×24 en 120×40 (toetsen en muis); VERSIE,
   CHANGELOG, README, `python3 docs/tools/handleiding.py`; een nieuw onderwerp in `NOG_TE_BESCHRIJVEN`.
-- **Valkuilen:** een woordenlijst of tekst voor het kind wordt altijd door de vader nagekeken vóór ze in `main` komt;
+- **Valkuilen:** een woordenlijst of tekst voor het kind wordt altijd door de ontwikkelaar nagekeken vóór ze in `main` komt;
   geen geluid; ASCII-modus zet accenten om (oefeningen met é, ë werken daar niet); hoogstens 10 per menu; bewaarde
   ids nooit hernoemen (de kern-ids van Zinsdelen en Werkwoordspelling blijven).
 
@@ -45,7 +45,7 @@
 | **TC4** | **Woordenschat** | [betekenisrelaties](../afgewerkt/taal/betekenisrelaties.md), [figuurlijk taalgebruik](../afgewerkt/taal/figuurlijk-taalgebruik.md), [samenstellingen-afleidingen](../afgewerkt/taal/samenstellingen-afleidingen.md), [taalgebruik](../afgewerkt/taal/taalgebruik.md) | TB3 | middel (lijsten om na te kijken: ±150 uitdrukkingen, ±50 spreekwoorden) |
 | **TC5** | **Werkwoordspelling+** | [werkwoordspelling](../afgewerkt/taal/werkwoordspelling.md) | bestaat | klein: "Alle tijden" (hebben/zijn erbij) |
 | **TC6** | **Zinsontleding+** | [zinsontleding](../afgewerkt/taal/zinsontleding.md) | TB1, TB3 | klein–middel: soorten zinnen, een zin bouwen en zinsdelen verplaatsen |
-| **TC7** | **Begrijpend lezen** | [begrijpend-lezen](../afgewerkt/taal/begrijpend-lezen.md), [tekstsoorten-conventies](../afgewerkt/taal/tekstsoorten-conventies.md), [literatuur](../afgewerkt/taal/literatuur.md) | TB5 | groot: Claude schrijft ±10 teksten per leerjaar, de vader leest ze na |
+| **TC7** | **Begrijpend lezen** | [begrijpend-lezen](../afgewerkt/taal/begrijpend-lezen.md), [tekstsoorten-conventies](../afgewerkt/taal/tekstsoorten-conventies.md), [literatuur](../afgewerkt/taal/literatuur.md) | TB5 | groot: Claude schrijft ±10 teksten per leerjaar, de ontwikkelaar leest ze na |
 
 **Niet nu** (na de demo, of niet op de computer): [technisch-lezen](technisch-lezen.md) en
 [klanken-alfabet](klanken-alfabet.md) en [klankzuivere woorden](spelling-klankzuivere-woorden.md) (vooral L1–L3,
@@ -64,8 +64,8 @@ De 6 domeinen van taal.md blijven (geen nieuw domein vóór de demo):
 - **Begrijpend lezen:** Teksten lezen (TC7).
 
 ## Fasen (▶ = nu; elke versie een eigen branch en PR, gestapeld zoals W8–W9)
-De demo schoof 6 maanden op (de vader, 9/12): alle clusters komen vóór de demo, in deze volgorde. Elke versie stopt
-pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tegelijk") zodra de vader dat zegt.
+De demo schoof 6 maanden op (de ontwikkelaar, 9/12): alle clusters komen vóór de demo, in deze volgorde. Elke versie stopt
+pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tegelijk") zodra de ontwikkelaar dat zegt.
 - [x] **T1 · 0.55.0 · `t1-woordsoorten`** (in `main` 9/12, therif0/leeravontuur#137): TC1 Woordsoorten + TC5 Alle tijden.
   **Deelplan:** (1) De zinnen: elk woord van de nagekeken zinnen en van de zinnenmachine krijgt zijn woordsoort
   (vandaag deels; een test bewaakt dat er geen woord zonder soort meer is). (2) **Woordsoorten aanduiden**
@@ -76,7 +76,7 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
   Tips = de proefjes (*de/het* ervoor, kan je het vervoegen …), de Leerstof per woordsoort. (3) **Alle tijden**
   (`taal.werkwoordspelling.alle_tijden`, het 6de onderwerp, vraag 9): welke tijd is het (ott, ovt, vtt, vvt; keuze),
   zet in de tijd, hebben of zijn (denkfout `ww_hulpww`), de gebiedende wijs; de werkwoordenlijst (144) krijgt per
-  werkwoord het hulpwerkwoord (Claude vult in, de vader kijkt na in de PR).
+  werkwoord het hulpwerkwoord (Claude vult in, de ontwikkelaar kijkt na in de PR).
 - [x] **T2 · 0.56.0 · `t2-spelling`** (in `main` 10/12, therif0/leeravontuur#138): TC2 Spelling (1): de woordenlijst met een regel per woord (TB4, `inhoud/taal/spelling/…`, met
   het leerjaar) en de herhaalbak per woord (vraag 5); het gatenwoord (TB2), de foutenjager in een zin (TB1) en "welke
   schrijfwijze is juist?" (vraag 4). Onderwerpen: Meervoud, Verkleinwoord, Open en gesloten lettergreep (splitsen als
@@ -85,7 +85,7 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
   vraag 7), ei/ij en au/ou, de doffe klank (-ig, -lijk), Gemengd (spelling).
 - [x] **T4 · 0.58.0 · `t4-spelling`** (in `main` 12/12, therif0/leeravontuur#140): TC3 Tekens en leenwoorden:
   Hoofdletters en leestekens (TB1: de woorden aanduiden), Trema, apostrof, koppelteken (kiezen, vraag 8; met het
-  accent en de afkortingen, de vader 12/12), Leenwoorden. Daarmee telt Spelling 10 items.
+  accent en de afkortingen, de ontwikkelaar 12/12), Leenwoorden. Daarmee telt Spelling 10 items.
 - [x] **T5 · 0.59.0 · `t5-woordenschat`** (therif0/leeravontuur#147): TC4 Woordenschat (1): Synoniemen en tegenstellingen (+ trappen van
   vergelijking, overkoepelende woorden), Woorden maken (samenstellingen en afleidingen, de tussenletters op Moeilijk;
   vraag 10).
@@ -103,14 +103,14 @@ pas als het bewijs er is; meerdere versies na elkaar mag ("meerdere versies tege
 - [ ] **Bevroren (de laatste 2 weken vóór de demo):** alleen fouten; volledige test; generale repetitie.
 
 Elke lijst voor het kind (woorden, uitdrukkingen, teksten) schrijft Claude met per stuk de regel en het leerjaar; de
-vader kijkt ze na in de PR (vraag 3). Wat er al is, blijft werken; geen migratie (alleen nieuwe kern-ids).
+ontwikkelaar kijkt ze na in de PR (vraag 3). Wat er al is, blijft werken; geen migratie (alleen nieuwe kern-ids).
 
-## Gekozen (de vader, 9/12/2026: "Let's do your recommendations")
+## Gekozen (de ontwikkelaar, 9/12/2026: "Let's do your recommendations")
 | # | Vraag | Gekozen |
 |---|---|---|
 | 1 | Welke clusters vóór de demo? | **alle**: T1–T8 hierboven (de demo schoof 6 maanden op) |
 | 2 | Woordsoorten op Makkelijk (4de) al met vz en vw (zoals Op.stap)? ([woordsoorten](../afgewerkt/taal/woordsoorten.md)) | ja |
-| 3 | Wie maakt de woordenlijsten (spelling, woordenschat)? | Claude, met per woord de regel en het leerjaar; de vader kijkt ze na in de PR |
+| 3 | Wie maakt de woordenlijsten (spelling, woordenschat)? | Claude, met per woord de regel en het leerjaar; de ontwikkelaar kijkt ze na in de PR |
 | 4 | Spelling zonder dictee: welke vormen? | gatenwoord (TB2), foutenjager in een zin (TB1) en "welke schrijfwijze is juist?" (meerkeuze) |
 | 5 | Herhalen per woord (een fout woord komt terug)? ([ei-ij-au-ou](../afgewerkt/taal/spelling-ei-ij-au-ou.md)) | ja, de herhaalbak met het woord als sleutel |
 | 6 | Lettergrepen splitsen als stap? ([open-gesloten](../afgewerkt/taal/spelling-open-gesloten-lettergreep.md)) | ja op Makkelijk en Normaal; Moeilijk typt meteen |
@@ -119,7 +119,7 @@ vader kijkt ze na in de PR (vraag 3). Wat er al is, blijft werken; geen migratie
 | 9 | Werkwoordspelling: een 6de onderwerp "Alle tijden"? ([werkwoordspelling](../afgewerkt/taal/werkwoordspelling.md)) | ja (hebben/zijn erbij in de lijst) |
 | 10 | Samenstellingen en afleidingen: Woordenschat of Spelling? ([samenstellingen](../afgewerkt/taal/samenstellingen-afleidingen.md)) | Woordenschat, met de tussenletters (-s-, -e(n)-) op Moeilijk |
 | 11 | Taalgebruik (formeel, dialect): een onderwerp "Taal en mensen" in Woordenschat? ([taalgebruik](../afgewerkt/taal/taalgebruik.md)) | ja, vóór de demo (T5); tussentaal alleen herkennen, nooit als juist antwoord |
-| 12 | Begrijpend lezen: wie schrijft de teksten, hoeveel? ([begrijpend-lezen](../afgewerkt/taal/begrijpend-lezen.md)) | Claude, 10 per leerjaar (L4–L6), de vader leest na; vóór de demo (T7–T8) |
+| 12 | Begrijpend lezen: wie schrijft de teksten, hoeveel? ([begrijpend-lezen](../afgewerkt/taal/begrijpend-lezen.md)) | Claude, 10 per leerjaar (L4–L6), de ontwikkelaar leest na; vóór de demo (T7–T8) |
 | | De menu's | het voorstel hierboven (geen nieuw domein, het hoofdmenu blijft) |
 
 ## Afwijkingen en kleine keuzes (bijhouden per versie)
@@ -178,7 +178,7 @@ vader kijkt ze na in de PR (vraag 3). Wat er al is, blijft werken; geen migratie
   per onderwerp. Geen nieuwe opslag-id; Verder op het beginscherm kent de reeks ("spelling gemengd · 10 vragen").
 
 **T4 · 0.58.0**
-- Gekozen (de vader 12/12): hoofdletters = de woorden aanduiden die een hoofdletter krijgen (←→ en Spatie, of een
+- Gekozen (de ontwikkelaar 12/12): hoofdletters = de woorden aanduiden die een hoofdletter krijgen (←→ en Spatie, of een
   klik); "Trema, apostrof, koppelteken" krijgt ook het accent (kiezen, 5de) en de afkortingen (typen, 6de); de
   menunaam blijft.
 - De lijsten: hoofdletters 64 zinnen, leestekens 40 zinnen (in één lijst, `hoofdletters.json`), tekens 75

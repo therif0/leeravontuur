@@ -1,6 +1,6 @@
 # Avatar en winkel: de ouder (of de leerkracht) beslist
 
-**Status:** idee, niet dringend (4/12/2026). Wacht op de keuzes van de vader; daarna "actie".
+**Status:** idee, niet dringend (4/12/2026). Wacht op de keuzes van de ontwikkelaar; daarna "actie".
 
 ## Waarom
 Leerkrachten vinden de avatar en de winkel tegenstrijdig met "zonder afleiding" (het motto). Ze willen het kunnen
@@ -59,5 +59,5 @@ alle kinderen tegelijk.
 - **Later (als het gevraagd wordt):** vaste dagen en uren, via `kern/klok.py`.
 
 ## Past in de koers?
-Het product (scholen en coaches) vraagt erom, voor de zoon is het niet nodig. Volgens `docs/koers.md`: in de rij
-voor de periode van het product, of geparkeerd in `docs/todo.md` tot de vader beslist.
+Het product (scholen en coaches) vraagt erom, voor het testkind is het niet nodig. Volgens `docs/koers.md`: in de rij
+voor de periode van het product, of geparkeerd in `docs/todo.md` tot de ontwikkelaar beslist.

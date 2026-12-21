@@ -6,7 +6,7 @@ voorstel voor 1.0.0), staat in [pdca.md](pdca.md).
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** klaar (16/12/2026). Wat nog open is, staat in [pdca.md](pdca.md): het voorstel voor 1.0.0.
-- **Wacht op de vader:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
+- **Wacht op de ontwikkelaar:** niets (zie "Afspraken"). Wat hij later moet nakijken, staat per PR onder "Keuzes" en in de
   lijsttabellen.
 - **Bewijs per versie:** `timeout 900 python3 -m unittest discover -s tests` · de lange aapjestest
   (`LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=20 LEERAVONTUUR_AAP_RONDES=3 … -p test_stabiliteit.py`) · Gemengd
@@ -14,19 +14,19 @@ voorstel voor 1.0.0), staat in [pdca.md](pdca.md).
   `python3 docs/tools/handleiding.py` · `/code-review` · CI groen.
 - **Valkuilen:**
   - deze sessie mag geen tags pushen, geen branches verwijderen en geen releases maken (proxy 403): zet ze in het
-    issue #141 voor het script van de vader;
+    issue #141 voor het script van de ontwikkelaar;
   - niets aan de repo veranderen terwijl de suite loopt;
   - op 120×40 valt het scherm Venster weg (één Enter minder in tmux);
   - de meerkeuze kiest met letters (a, b, c) en heeft geen tweede kans;
   - de Leerstof staat op 120×40 altijd naast de vraag: geen voorbeeldwoord dat het antwoord verklapt waar dat te
     vermijden is.
 
-## Afspraken (de vader, 12/12/2026)
+## Afspraken (de ontwikkelaar, 12/12/2026)
 - Claude voegt elke versie zelf samen (merge-commit) na het volledige bewijs en een groene CI.
 - Frans komt als derde vak in het hoofdmenu met de eerste Frans-versie (de enige verandering aan het hoofdmenu).
 - Elke lijst of tekst voor het kind: Claude schrijft, een **onafhankelijke reviewer-agent** kijkt na (juist,
   eenduidig, de juiste regel, past bij het leerjaar, geen tweede juist antwoord, verklapt niets, Vlaams), Claude
-  verbetert. De tabellen blijven in de PR; wat de vader later vindt, wordt een issue en een herstel.
+  verbetert. De tabellen blijven in de PR; wat de ontwikkelaar later vindt, wordt een issue en een herstel.
 - De Franse woordenlijst komt uit de woordvelden van [frans/woordenschat.md](frans/woordenschat.md); later
   vergelijken met Bijlage 1 (een issue).
 - **Niet stoppen, parkeren:** een migratie, iets tegen een eerdere keuze, of een test die niet netjes lukt, wordt
@@ -61,14 +61,14 @@ Taal L1–L2 (technisch lezen, klanken, klankzuivere woorden: na Wiskunde L1–L
 - [x] F5 · 0.70.0 Frans: Voornaamwoorden (therif0/leeravontuur#166)
 - [x] F6 · 0.71.0 Frans: Zinnen, vragen, ontkenning (therif0/leeravontuur#167)
 - [x] F7 · 0.72.0 Frans: Lezen en vertalen (therif0/leeravontuur#169)
-- [x] (agent van de vader) 0.73.0–0.74.0 avatar aanpassen, 0.75.0 Windows-uitgave (#170–#174; nagekeken in #141)
+- [x] (agent van de ontwikkelaar) 0.73.0–0.74.0 avatar aanpassen, 0.75.0 Windows-uitgave (#170–#174; nagekeken in #141)
 - [x] F8 · 0.76.0 Frans: Cultuur, Van buiten leren, Door elkaar (therif0/leeravontuur#178)
 - [x] F9 · 0.77.0 Frans: check + act ([check](frans/check.md)) — #183
 - [x] 0.99.0 Frans compleet ([compleet](frans/compleet.md)): #184, mijlpaal #1 gesloten
-- [x] PDCA naar 1.0.0 ([pdca.md](pdca.md)): module per module (handleidingproject; 1.0.0 kiest de vader)
+- [x] PDCA naar 1.0.0 ([pdca.md](pdca.md)): module per module (handleidingproject; 1.0.0 kiest de ontwikkelaar)
 
 ## Werkwijze per versie
-1. **Analyse** in het bronbestand: "Gekozen (Claude, zelfstandig, datum; de vader kijkt na)": de oefenvormen, de
+1. **Analyse** in het bronbestand: "Gekozen (Claude, zelfstandig, datum; de ontwikkelaar kijkt na)": de oefenvormen, de
    leerlijn per leerjaar, de denkfouten (≤ 2 regels, verklapt niets), tips → spiekbrief, de Leerstof, het scherm op
    80×24. De vraag bij elke keuze: wat is de beste ervaring voor een kind van 9–12? Wat leert het uit een fout?
 2. **Inhoud:** de lijsten (regel + leerjaar per stuk) → de reviewer-agent → verbeteren.

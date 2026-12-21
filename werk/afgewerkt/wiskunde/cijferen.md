@@ -50,7 +50,7 @@ De diagnose van Cijferen heeft al eigen codes (lenen vergeten, kleinste van groo
    en hoger vanaf L5.
 2. **"Waar zit de fout?"** in Cijferen (zoals Speurneus bij Vraagstukken). **Aanbeveling:** ja, één nieuw onderwerp
    "Foutenjager" voor alle vier de bewerkingen.
-3. De gevonden fout in `structuur.md` (de tip zegt "Druk ?", de hulptoets is F1) hoort niet hier: melden aan de vader.
+3. De gevonden fout in `structuur.md` (de tip zegt "Druk ?", de hulptoets is F1) hoort niet hier: melden aan de ontwikkelaar.
 
 ## Fasen
 Pas als alles gekozen is.

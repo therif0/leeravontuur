@@ -194,7 +194,7 @@ def _hoofdletter(woorden):
 
 def kies_ww(rng, nodig_lv=False, nodig_mv=False, zonder_lv=False, lv_weglaten=True):
     """Een werkwoord dat bij de zinsbouw past. zonder_lv = een zin zonder lijdend voorwerp; lv_weglaten = dan mag ook
-    een werkwoord dat gewoonlijk een lv heeft ("Oma eet."): alleen op Moeilijk en hoger (de vader, 7/11)."""
+    een werkwoord dat gewoonlijk een lv heeft ("Oma eet."): alleen op Moeilijk en hoger (de ontwikkelaar, 7/11)."""
     kandidaten = [w for w in lijst()["werkwoorden"]
                   if (not nodig_lv or w.get("lv")) and (nodig_mv if w.get("mv_nodig") else (not nodig_mv or w.get("mv")))
                   and (not zonder_lv or not w.get("lv") or (lv_weglaten and w.get("zonder_lv")))]

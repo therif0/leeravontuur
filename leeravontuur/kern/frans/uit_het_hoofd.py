@@ -197,7 +197,7 @@ class _VanBuiten(Onderwerp):
         v = Vraag(self.id, f"{self.id}:{d['onderwerp']}", tekst, ws[i][3], "", d, invoer="frans",
                   model=Tekstje(self.titel(), met_gaten(regels, i, stap)),
                   model_na=Tekstje(self.titel(), met_gaten(regels, i, stap, ingevuld=True)))
-        return T.zet_talen(v, C.fr("gat"))   # alleen de opdracht: de tekst is al Frans (de vader, 16/12)
+        return T.zet_talen(v, C.fr("gat"))   # alleen de opdracht: de tekst is al Frans (de ontwikkelaar, 16/12)
 
     def woord(self, v):
         return woorden(tuple(self.regels()))[v.data["woord"]]

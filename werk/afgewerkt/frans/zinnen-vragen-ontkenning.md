@@ -40,7 +40,7 @@ gesprek) kan een programma als **dialoog met keuzes** oefenen.
 | `fr_ne_vergeten` | *Je mange pas.* | "In het geschreven Frans: ne … pas. Je ne mange pas." |
 | `fr_pas_plaats` | *Je ne pas mange.* | "Pas staat na de persoonsvorm." |
 
-## Gekozen (Claude, autonoom, 13/12/2026; de vader kijkt na)
+## Gekozen (Claude, autonoom, 13/12/2026; de ontwikkelaar kijkt na)
 
 **Vooraf: wat is de beste ervaring voor een kind van 10–12?**
 - Een zin bouwen is **stukken ordenen**, niet typen: het kind ziet de stukken in een kolom (zoals Zin bouwen in
@@ -96,7 +96,7 @@ na pas: de, de vraagwoorden en est-ce que, oui/non met een zin, de voegwoorden.
 3. De tip bij een lange zin rekende op een woordje ertussen; *Je ne vais pas à l'école, je suis malade* heeft een
    komma → de tip noemt beide; *Après l'école, je joue au foot* is een gewone zin.
 4. Kleiner: een testklasse stond na `unittest.main()`; de voorbeelden in de changelog komen nu uit de lijst.
-5. "De vader beslist over namen": valt onder het goedgekeurde zelfstandige plan (#141); de namen staan onder Keuzes.
+5. "De ontwikkelaar beslist over namen": valt onder het goedgekeurde zelfstandige plan (#141); de namen staan onder Keuzes.
 
 ## Open vragen
 1. Een zinnenmachine (zinnen uit de woordenlijst laten maken) blijft voor later; nu een nagekeken lijst.

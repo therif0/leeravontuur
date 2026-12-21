@@ -58,7 +58,7 @@ Een korte tekst (± 150–400 woorden volgens het leerjaar, op 80 × 24 met scro
 | `bl_verwijs_dichtstbij` | neemt het dichtstbijzijnde naamwoord als verwijzing | "Lees de zin ervoor: wie past bij *hij*?" |
 | `bl_letterlijk_impliciet` | zoekt letterlijk naar een antwoord dat afgeleid moet worden | "Het staat er niet letterlijk. Wat kan je eruit afleiden?" |
 
-## Gekozen (Claude, zelfstandig, 12/12/2026; de vader kijkt na)
+## Gekozen (Claude, zelfstandig, 12/12/2026; de ontwikkelaar kijkt na)
 Gebouwd in T8 · 0.62.0 (`kern/taal/lezen.py`, `terminal/leestekst.py`, `inhoud/taal/lezen/teksten.json`).
 - **Onderwerp:** Taal › Begrijpend lezen › **Teksten lezen** (`taal.lezen.teksten`). Alleen "reeks"; geen vrij
   oefenen. Niet in Gemengd (één vraag uit een lange tekst is te weinig per keer lezen; `gemengd=False` in het
@@ -69,7 +69,7 @@ Gebouwd in T8 · 0.62.0 (`kern/taal/lezen.py`, `terminal/leestekst.py`, `inhoud/
   sportdag met een tabel, het Atomium; instructie 2: pannenkoeken, een boon zien groeien; overtuigen 2: een brief aan
   de burgemeester, reclame voor SLIMMO; genieten 3: de verloren sleutel, de laatste penalty, kamperen in de tuin).
   115–190 woorden: op 80 × 24 is dat 2 à 3 keer scrollen. Een reviewer-agent keek alles na (feiten, één juist
-  antwoord, verklapt niets, Vlaams); zijn verbeteringen zitten erin. De vader leest ze later na (de tabel in de PR).
+  antwoord, verklapt niets, Vlaams); zijn verbeteringen zitten erin. De ontwikkelaar leest ze later na (de tabel in de PR).
 - **Soorten vragen:** letterlijk, tabel, volgorde, oorzaak, verwijswoord, signaalwoord, woordbetekenis, conclusie
   (impliciet), hoofdgedachte/titel, doel van de tekst, feit of mening, betrouwbaar (reclame, welke bron). Altijd
   meerkeuze met 4 keuzes, elke foute keuze met een denkfout.
@@ -96,7 +96,7 @@ Gebouwd in T8 · 0.62.0 (`kern/taal/lezen.py`, `terminal/leestekst.py`, `inhoud/
 ## Open vragen
 1. **Wie schrijft de teksten?** (geparkeerd in `docs/todo.md`) **Aanbeveling:** Claude schrijft per leerjaar teksten
    in de 4 leesdoelen (informeren, instructie, overtuigen, genieten), met de vragen en de zin waar elk antwoord
-   staat; de vader leest ze na. Teksten van school kunnen er later bij (zoals de eigen zinnen bij Zinsontleding).
+   staat; de ontwikkelaar leest ze na. Teksten van school kunnen er later bij (zoals de eigen zinnen bij Zinsontleding).
 2. **Hoeveel teksten?** **Aanbeveling:** eerst 10 per leerjaar (L4–L6), genoeg voor de dagtaak van de zomer.
 3. **Waar staat het antwoord** (een zin aanduiden) bij elke vraag als tweede stap? **Aanbeveling:** ja bij
    letterlijke vragen; het leert terugzoeken.
