@@ -5,7 +5,7 @@
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** de vragen aan de ontwikkelaar; nog niets gebouwd.
-- **Wacht op de ontwikkelaar:** de vragen 2, 3, 6 (uitleg gegeven), 7 en 8; dan "actie".
+- **Wacht op de ontwikkelaar:** de vragen 3, 6 (uitleg gegeven), 7 en 8; dan "actie".
 
 ## Wat de ontwikkelaar vroeg (21/12)
 De MVP werkt; de volgende mijlpaal maakt het programma klaar voor de verkoop.
@@ -70,6 +70,8 @@ De MVP werkt; de volgende mijlpaal maakt het programma klaar voor de verkoop.
 - **Demogegevens: allebei.** Een demokind (5de leerjaar, ± 3 weken geschiedenis) voor een ouder die het programma
   probeert, en een democlas met een paar kinderen voor een demonstratie op school. Allebei apart en met één klik weg.
 - Vraag 6 kreeg als antwoord "sqlite???": uitleg hieronder bij vraag 6.
+- **Het e-mailadres** (vraag 2): voorlopig `Yahya.arrassi+leeravontuur@gmail.com`; de ontwikkelaar maakt een eigen
+  adres. Het staat op één plaats in de code (een constante), zodat het later met één regel verandert.
 
 ## Vragen aan de ontwikkelaar
 1. **Mijlpaal:** komt dit in **1.1.0** (samen met #194, #158, #161, #213), of in een nieuwe mijlpaal (bv. **1.2.0
