@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 720,
- "source_sha256": "e233e0611eb05b7c8dcbe40ec94b8ae0f98adf5ab3a4c11efd79687908c3ef0c",
+ "source_sha256": "29fab0ca97114e6aaaba15efa490916e28b853764ef8ac7a5be1bf0599c9303a",
  "purpose": "The parent area behind a password: reports, calendar, export, answers log, points, managing children, display settings, password and parent PIN.",
  "details": "Ouderdeel is opened from the 'Wie ben jij?' screen (kinderen.py). open() asks the parent password (or creates it on first use, upgrading an outdated hash), sets a 10-minute inactivity lock (Scherm.slot; Vergrendeld is caught and shown as a message), and shows the menu. Everything it reads or writes goes through storage (app.opslag) or kern modules (rapporten, stopslot, wachtwoord, reeks, feedback, foutlog); this file only asks and shows. The per-child settings list (kind_beheren) uses `lijst()`, a generic 'name: value' list screen. Passwords and PINs are stored hashed (kern/wachtwoord); the child PIN uses fewer iterations (PIN_ITERATIES) for speed. Dangerous actions (wipe a child) require typing the child's name.",
  "module_docstring": "Het ouderdeel (achter een wachtwoord): rapporten, kalender, export, kinderen beheren.",
@@ -115,6 +115,7 @@
  "imported_by": [
   "leeravontuur/terminal/app.py",
   "leeravontuur/terminal/schermen/kinderen.py",
+  "leeravontuur/terminal/schermen/onboarding.py",
   "tests/test_herstel.py",
   "tests/test_ouder.py"
  ],
@@ -173,7 +174,8 @@
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [196]},
-    {"caller": "leeravontuur/terminal/schermen/kinderen.py::_kies_kind", "lines": [50]}
+    {"caller": "leeravontuur/terminal/schermen/kinderen.py::_kies_kind", "lines": [50]},
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::eerste_start", "lines": [35]}
    ],
    "methods": [
     {
@@ -195,7 +197,8 @@
      "dynamic": [],
      "called_by": [
       {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [196]},
-      {"caller": "leeravontuur/terminal/schermen/kinderen.py::_kies_kind", "lines": [50]}
+      {"caller": "leeravontuur/terminal/schermen/kinderen.py::_kies_kind", "lines": [50]},
+      {"caller": "leeravontuur/terminal/schermen/onboarding.py::eerste_start", "lines": [35]}
      ]
     },
     {

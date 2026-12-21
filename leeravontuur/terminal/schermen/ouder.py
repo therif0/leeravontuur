@@ -74,7 +74,7 @@ class Ouderdeel:
         return False
 
     def nieuw_wachtwoord(self, eerste=False):
-        uitleg = (["Met dit wachtwoord kom je in het deel ouder/leraar: rapporten, leerjaar, timer, pincodes …",
+        uitleg = (["Hiermee open je ouder/leraar: rapporten, leerjaar, timer, pincodes …",
                    "Kies iets dat je kind niet kan raden."] if eerste else [])
         while True:
             ww = self.s.invoer(KR + ["Wachtwoord"], "Kies een wachtwoord voor ouder/leraar (minstens 4 tekens):",

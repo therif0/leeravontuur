@@ -25,10 +25,10 @@ def eerste_start(app):
                 ("  2. het wachtwoord van ouder/leraar " + ("(dat je al hebt)," if heeft_ww else "kiezen,"), ""),
                 ("  3. de kinderen die oefenen.", "")])
     regels = [("Welkom bij Leeravontuur!", "bold"), ("", ""),
-              ("Een leerprogramma voor Wiskunde, Taal en Frans, van het 3de tot het 6de leerjaar.", ""),
+              ("Wiskunde, Taal en Frans, van het 3de tot het 6de leerjaar.", ""),
               ("Rustig oefenen, zonder reclame en zonder internet.", ""), ("", ""),
               ("Eerst stelt een ouder of leraar het programma in (± 2 minuten):", ""), *stappen, ("", ""),
-              ("Esc = later: dan kan je nu gewoon oefenen, en komt dit bij de volgende start terug.", "dim")]
+              ("Esc = later: dit komt dan bij de volgende start terug.", "dim")]
     toetsen = {**{k: True for k in ENTER}, ("ok",): True, ESC: False, ("terug",): False}
     if not _lees(app, KR, regels, [("Enter", "instellen", ("ok",)), ("Esc", "later", ("terug",))], toetsen):
         return False
@@ -62,7 +62,7 @@ def eerste_start(app):
         regels.append((f"Wie oefent: {', '.join(namen)}.", ""))
     regels += [("", ""),
                (f"Bij de eerste keer vraagt het programma {w['kind']} wat het moeilijk vindt.", ""),
-               ("Rapporten, instellingen en opmerkingen vind je bij Wie ben jij? › Ouder/leraar.", ""),
+               ("Rapporten en instellingen: bij Wie ben jij? › Ouder/leraar.", ""),
                ("Met F12 kan iedereen overal iets melden.", "dim")]
     _lees(app, KR + ["Klaar"], regels, [("Enter", "verder", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
     return True

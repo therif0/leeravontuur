@@ -14,7 +14,12 @@
    "names": ["leerjaren", "onboarding", "wachtwoord"],
    "alias": null,
    "line": 3,
-   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerjaren.py", "leeravontuur/kern/wachtwoord.py"],
+   "resolves_to": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/leerjaren.py",
+    "leeravontuur/kern/onboarding.py",
+    "leeravontuur/kern/wachtwoord.py"
+   ],
    "internal": true
   },
   {
@@ -30,8 +35,8 @@
    "names": ["eerste_start"],
    "alias": null,
    "line": 25,
-   "resolves_to": [],
-   "internal": false
+   "resolves_to": ["leeravontuur/terminal/schermen/onboarding.py"],
+   "internal": true
   },
   {
    "module": "leeravontuur.terminal.schermen.ouder",
@@ -42,7 +47,7 @@
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/app.py"],
+ "imported_by": ["leeravontuur/terminal/app.py", "leeravontuur/terminal/schermen/onboarding.py"],
  "module_calls": [],
  "constants": [
   {
@@ -92,9 +97,11 @@
    "docstring": "",
    "explanation": "The menu loop: with no children goes straight to nieuw_kind; otherwise lists children (with school year), '+ Nieuw kind' and 'Ouders', starts on the last used child, shows a storage problem message if there is one, and returns the child when the PIN is right; the Ouders item opens the parent area and reloads the child afterwards.",
    "calls": [
+    {"target": "leeravontuur/kern/onboarding.py::nodig", "lines": [24]},
     {"target": "leeravontuur/terminal/schermen/kinderen.py::grijs_kinderen", "lines": [37]},
     {"target": "leeravontuur/terminal/schermen/kinderen.py::nieuw_kind", "lines": [30, 45]},
     {"target": "leeravontuur/terminal/schermen/kinderen.py::pincode_ok", "lines": [42]},
+    {"target": "leeravontuur/terminal/schermen/onboarding.py::eerste_start", "lines": [26]},
     {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.__init__", "lines": [50]}
    ],
    "unresolved_calls": [
@@ -139,14 +146,7 @@
      "candidates_count": 2
     }
    ],
-   "external_calls": [
-    "enumerate",
-    "getattr",
-    "leeravontuur.kern.onboarding.nodig",
-    "leeravontuur.terminal.schermen.onboarding.eerste_start",
-    "len",
-    "next"
-   ],
+   "external_calls": ["enumerate", "getattr", "len", "next"],
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/schermen/kinderen.py::kies_kind", "lines": [14]}
@@ -262,7 +262,8 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/kinderen.py::_kies_kind", "lines": [30, 45]}
+    {"caller": "leeravontuur/terminal/schermen/kinderen.py::_kies_kind", "lines": [30, 45]},
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::eerste_start", "lines": [53]}
    ]
   }
  ]

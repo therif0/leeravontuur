@@ -1,0 +1,535 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_onboarding.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 134,
+ "source_sha256": "5950302cc2268bc165b33cffa20dc6240aeae101a41aa5e5a77ffec677b03b77",
+ "purpose": "Guards the first start: every installation until done, password first on an existing one, later comes back, children added, the child's difficulty question once and preselected in Gemengd.",
+ "details": "Core tests for kern/onboarding.py and screen tests with the fake screen.",
+ "module_docstring": "De eerste start (kern/onboarding.py, terminal/schermen/onboarding.py).",
+ "imports": [
+  {"module": "unittest", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["onboarding"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/onboarding.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["wachtwoord"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/wachtwoord.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.instellingen",
+   "names": ["Instellingen"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/instellingen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.opslag",
+   "names": ["Opslag"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/opslag.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_ouder",
+   "names": ["WW", "OuderBasis"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["tests/test_ouder.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "staat_in"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestKern",
+   "qualname": "TestKern",
+   "lines": [19, 48],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Core rules.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elke_installatie_tot_ze_gedaan_is",
+     "qualname": "TestKern.test_elke_installatie_tot_ze_gedaan_is",
+     "kind": "method",
+     "lines": [20, 27],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Elke installatie tot ze gedaan is.",
+     "calls": [
+      {"target": "leeravontuur/kern/onboarding.py::klaar", "lines": [26]},
+      {"target": "leeravontuur/kern/onboarding.py::nodig", "lines": [22, 25, 27]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [21]},
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [24]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.nieuw_kind",
+       "lines": [23],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.zet_ouder_wachtwoord",
+       "lines": [24],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_rol_en_woorden",
+     "qualname": "TestKern.test_rol_en_woorden",
+     "kind": "method",
+     "lines": [29, 35],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Rol en woorden.",
+     "calls": [
+      {"target": "leeravontuur/kern/onboarding.py::rol", "lines": [31, 35]},
+      {"target": "leeravontuur/kern/onboarding.py::woorden", "lines": [33]},
+      {"target": "leeravontuur/kern/onboarding.py::zet_rol", "lines": [32, 34]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [30]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_moeilijk",
+     "qualname": "TestKern.test_moeilijk",
+     "kind": "method",
+     "lines": [37, 42],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Moeilijk.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [39, 41, 42]},
+      {"target": "leeravontuur/kern/onboarding.py::zet_moeilijk", "lines": [39, 41, 42]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIsNone"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elk_kind_krijgt_de_vraag_een_keer",
+     "qualname": "TestKern.test_elk_kind_krijgt_de_vraag_een_keer",
+     "kind": "method",
+     "lines": [44, 48],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Elk kind krijgt de vraag een keer.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [45, 46, 47]},
+      {"target": "leeravontuur/kern/onboarding.py::moeilijk_vragen", "lines": [45, 46]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "Instellingen(moeilijk='kapot', moeilijk_klaar='ja').gecontr…",
+       "lines": [47],
+       "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestScherm",
+   "qualname": "TestScherm",
+   "lines": [51, 130],
+   "bases": ["OuderBasis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Screens.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "leeg",
+     "qualname": "TestScherm.leeg",
+     "kind": "method",
+     "lines": [52, 53],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Leeg.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".opslag"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_onboarding.py::TestScherm.test_later_werkt_zoals_vroeger_en_komt_terug",
+       "lines": [56]
+      },
+      {"caller": "tests/test_onboarding.py::TestScherm.test_leraar_woorden", "lines": [99]},
+      {"caller": "tests/test_onboarding.py::TestScherm.test_ouder_stelt_in", "lines": [80]}
+     ]
+    },
+    {
+     "name": "test_later_werkt_zoals_vroeger_en_komt_terug",
+     "qualname": "TestScherm.test_later_werkt_zoals_vroeger_en_komt_terug",
+     "kind": "method",
+     "lines": [55, 63],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Later werkt zoals vroeger en komt terug.",
+     "calls": [
+      {"target": "leeravontuur/kern/onboarding.py::nodig", "lines": [61]},
+      {"target": "tests/test_onboarding.py::TestScherm.leeg", "lines": [56]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.kinderen",
+       "lines": [59],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "o.ouder_wachtwoord",
+       "lines": [60],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [57, 62],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIsNone", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_bestaande_installatie_vraagt_eerst_het_wachtwoord",
+     "qualname": "TestScherm.test_bestaande_installatie_vraagt_eerst_het_wachtwoord",
+     "kind": "method",
+     "lines": [65, 77],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Bestaande installatie vraagt eerst het wachtwoord.",
+     "calls": [
+      {"target": "leeravontuur/kern/onboarding.py::nodig", "lines": [71, 74]},
+      {"target": "leeravontuur/kern/onboarding.py::rol", "lines": [75]},
+      {"target": "leeravontuur/kern/wachtwoord.py::controleer", "lines": [77]},
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [67]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.ouder_wachtwoord",
+       "lines": [77],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.zet_ouder_wachtwoord",
+       "lines": [67],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [70, 73],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", ".ergens", ".opslag"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_ouder_stelt_in",
+     "qualname": "TestScherm.test_ouder_stelt_in",
+     "kind": "method",
+     "lines": [79, 96],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Ouder stelt in.",
+     "calls": [
+      {"target": "leeravontuur/kern/onboarding.py::moeilijk_vragen", "lines": [96]},
+      {"target": "leeravontuur/kern/onboarding.py::rol", "lines": [92]},
+      {"target": "leeravontuur/kern/wachtwoord.py::controleer", "lines": [91]},
+      {"target": "tests/test_onboarding.py::TestScherm.leeg", "lines": [80]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.instellingen_van",
+       "lines": [96],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [90, 96],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "o.ouder_wachtwoord",
+       "lines": [91],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [89],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "all", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_leraar_woorden",
+     "qualname": "TestScherm.test_leraar_woorden",
+     "kind": "method",
+     "lines": [98, 102],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Leraar woorden.",
+     "calls": [
+      {"target": "leeravontuur/kern/onboarding.py::rol", "lines": [101]},
+      {"target": "tests/test_onboarding.py::TestScherm.leeg", "lines": [99]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [100],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_kind_kiest_wat_moeilijk_is",
+     "qualname": "TestScherm.test_het_kind_kiest_wat_moeilijk_is",
+     "kind": "method",
+     "lines": [104, 118],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Het kind kiest wat moeilijk is.",
+     "calls": [
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [113]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.instellingen_van",
+       "lines": [108],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [108],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "o.zet_ouder_wachtwoord",
+       "lines": [113],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [106, 114, 117],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", ".ergens", ".opslag", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_esc_slaat_de_vraag_over",
+     "qualname": "TestScherm.test_esc_slaat_de_vraag_over",
+     "kind": "method",
+     "lines": [120, 124],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Esc slaat de vraag over.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.instellingen_van",
+       "lines": [123],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [123],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [122],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".opslag"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_kind_dat_al_antwoordde_krijgt_de_vraag_niet",
+     "qualname": "TestScherm.test_een_kind_dat_al_antwoordde_krijgt_de_vraag_niet",
+     "kind": "method",
+     "lines": [126, 130],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Een kind dat al antwoordde krijgt de vraag niet.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [128],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens", ".opslag", "any", "tests.test_schermen.staat_in"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

@@ -1,0 +1,258 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/onboarding.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 61,
+ "source_sha256": "af35c90c0b66a7ed77134a9840239f3c117283475508c1cccdb58862c2645cf1",
+ "purpose": "The first start: every installation that has not done it (also existing ones) is set up by ouder/leraar, and every child answers once what it finds difficult.",
+ "details": "State lives in algemeen ('onboarding' = 'klaar', 'rol') and in the child's Instellingen (moeilijk, moeilijk_klaar); no migration. The role only changes the wording.",
+ "module_docstring": "De eerste start (onboarding, werk/verkoopklaar.md): eerst ouder/leraar, dan het kind.",
+ "imports": [],
+ "imported_by": [
+  "leeravontuur/terminal/schermen/kinderen.py",
+  "leeravontuur/terminal/schermen/onboarding.py",
+  "tests/test_onboarding.py"
+ ],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "OUDER",
+   "line": 13,
+   "value_type": "Tuple",
+   "value_preview": "('ouder', 'leraar')",
+   "explanation": ""
+  },
+  {
+   "name": "LERAAR",
+   "line": 13,
+   "value_type": "Tuple",
+   "value_preview": "('ouder', 'leraar')",
+   "explanation": ""
+  },
+  {"name": "ROLLEN", "line": 14, "value_type": "Tuple", "value_preview": "(OUDER, LERAAR)", "explanation": ""},
+  {
+   "name": "_ROL",
+   "line": 15,
+   "value_type": "Tuple",
+   "value_preview": "('rol', 'onboarding')",
+   "explanation": ""
+  },
+  {
+   "name": "_KLAAR",
+   "line": 15,
+   "value_type": "Tuple",
+   "value_preview": "('rol', 'onboarding')",
+   "explanation": ""
+  },
+  {
+   "name": "WOORDEN",
+   "line": 18,
+   "value_type": "Dict",
+   "value_preview": "{OUDER: {'wie': 'ouder', 'kinderen': 'je kinderen', 'kind': 'je kind'…",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "nodig",
+   "qualname": "nodig",
+   "kind": "function",
+   "lines": [24, 27],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Moet de eerste start nog gebeuren? Ja, tot ze één keer helemaal doorlopen is (ook bij een bestaande installatie).",
+   "explanation": "Whether the first start still has to happen (until it was completed once).",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen",
+     "lines": [27],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/kinderen.py::_kies_kind", "lines": [24]},
+    {
+     "caller": "tests/test_onboarding.py::TestKern.test_elke_installatie_tot_ze_gedaan_is",
+     "lines": [22, 25, 27]
+    },
+    {
+     "caller": "tests/test_onboarding.py::TestScherm.test_bestaande_installatie_vraagt_eerst_het_wachtwoord",
+     "lines": [71, 74]
+    },
+    {
+     "caller": "tests/test_onboarding.py::TestScherm.test_later_werkt_zoals_vroeger_en_komt_terug",
+     "lines": [61]
+    }
+   ]
+  },
+  {
+   "name": "klaar",
+   "qualname": "klaar",
+   "kind": "function",
+   "lines": [30, 31],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Marks the first start as done.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.zet_algemeen",
+     "lines": [31],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::eerste_start", "lines": [59]},
+    {"caller": "tests/test_onboarding.py::TestKern.test_elke_installatie_tot_ze_gedaan_is", "lines": [26]}
+   ]
+  },
+  {
+   "name": "rol",
+   "qualname": "rol",
+   "kind": "function",
+   "lines": [34, 36],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The chosen role (ouder or leraar), ouder by default.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen",
+     "lines": [35],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/onboarding.py::woorden", "lines": [45]},
+    {"caller": "tests/test_onboarding.py::TestKern.test_rol_en_woorden", "lines": [31, 35]},
+    {
+     "caller": "tests/test_onboarding.py::TestScherm.test_bestaande_installatie_vraagt_eerst_het_wachtwoord",
+     "lines": [75]
+    },
+    {"caller": "tests/test_onboarding.py::TestScherm.test_leraar_woorden", "lines": [101]},
+    {"caller": "tests/test_onboarding.py::TestScherm.test_ouder_stelt_in", "lines": [92]}
+   ]
+  },
+  {
+   "name": "zet_rol",
+   "qualname": "zet_rol",
+   "kind": "function",
+   "lines": [39, 41],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "r", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Stores the role if it is valid.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.zet_algemeen",
+     "lines": [41],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::eerste_start", "lines": [42]},
+    {"caller": "tests/test_onboarding.py::TestKern.test_rol_en_woorden", "lines": [32, 34]}
+   ]
+  },
+  {
+   "name": "woorden",
+   "qualname": "woorden",
+   "kind": "function",
+   "lines": [44, 45],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The words for the chosen role.",
+   "calls": [
+    {"target": "leeravontuur/kern/onboarding.py::rol", "lines": [45]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::eerste_start", "lines": [43]},
+    {"caller": "tests/test_onboarding.py::TestKern.test_rol_en_woorden", "lines": [33]}
+   ]
+  },
+  {
+   "name": "moeilijk_vragen",
+   "qualname": "moeilijk_vragen",
+   "kind": "function",
+   "lines": [48, 50],
+   "params": [
+    {"name": "inst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Moet het kind de vraag *Wat vind je moeilijk?* nog krijgen? (Ook een bestaand kind, één keer.)",
+   "explanation": "Whether the child still has to answer 'Wat vind je moeilijk?'.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["getattr"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_moeilijk", "lines": [74]},
+    {"caller": "tests/test_onboarding.py::TestKern.test_elk_kind_krijgt_de_vraag_een_keer", "lines": [45, 46]},
+    {"caller": "tests/test_onboarding.py::TestScherm.test_ouder_stelt_in", "lines": [96]}
+   ]
+  },
+  {
+   "name": "zet_moeilijk",
+   "qualname": "zet_moeilijk",
+   "kind": "function",
+   "lines": [53, 61],
+   "params": [
+    {"name": "inst", "kind": "positional", "default": null, "annotation": null},
+    {"name": "themas", "kind": "positional", "default": null, "annotation": null},
+    {"name": "alle", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het antwoord van het kind (themas = de aangevinkte thema-ids, alle = alle thema-ids, in volgorde). Bewaart het, zet het als keuze klaar in Gemengd oefenen, en vraagt het niet opnieuw. Geeft de nieuwe waarden als dict (voor dataclasses.repl…",
+   "explanation": "Turns the child's answer into settings: the chosen themes, answered, and the same themes preselected for Gemengd oefenen.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["list", "set"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_moeilijk", "lines": [83]},
+    {"caller": "tests/test_onboarding.py::TestKern.test_moeilijk", "lines": [39, 41, 42]}
+   ]
+  }
+ ]
+}
