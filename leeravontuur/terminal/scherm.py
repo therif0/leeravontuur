@@ -20,12 +20,13 @@ TAB = 9
 BACKSPACE = (curses.KEY_BACKSPACE, 127, 8)
 ESC = 27
 NIETS = -1
+MELDEN = curses.KEY_F12  # overal: een opmerking met wat er op het scherm staat (kern/feedback.py)
 HULP = curses.KEY_F1  # de hulp-toets (tip, hulp, spiekbrief). Niet ?: dat typt het kind in zijn klad (#14, 0.21.7)
 TAAL = curses.KEY_F4  # Frans (#180): de vraag in het Frans of in het Nederlands (de schakelaar, ook de knop NL/FR)
 # toetsen die het klokvenster doorgeeft (terminal/venster.py)
 VENSTER_TOETSEN = {"Enter": 10, "Escape": 27, "Left": curses.KEY_LEFT, "Right": curses.KEY_RIGHT,
                    "Up": curses.KEY_UP, "Down": curses.KEY_DOWN, "BackSpace": curses.KEY_BACKSPACE, "Tab": 9,
-                   "F1": curses.KEY_F1, "F4": curses.KEY_F4}
+                   "F1": curses.KEY_F1, "F4": curses.KEY_F4, "F12": curses.KEY_F12}
 
 # het numeriek klavier (#11) geeft soms een eigen toetscode in plaats van het teken:
 # - Windows (PDCurses): vaste codes voor / * - + . en Enter (ncurses gebruikt die codes niet);
@@ -127,6 +128,9 @@ class Scherm:
         self._bewakers = []    # Scherm.bewaak: de oefenschermen die nu lopen
         self._diepte = 0       # hoeveel deelschermen (menu, lezer …) er nu open zijn
         self._in_kader = False
+        self.melder = None     # F12 (overal): melder(scherm_regels, kruimel) opent het berichtvak (App.melden)
+        self._meldt = False
+        self.melden_extra = None  # een oefening zet hier wat bij de vraag hoort (onderwerp, vraag …): een functie
         try:
             win.keypad(True)
         except (curses.error, AttributeError):
@@ -252,6 +256,37 @@ class Scherm:
         finally:
             self._bewakers.pop()
 
+    def scherm_regels(self):
+        """Wat er nu op het scherm staat, regel per regel (voor de context van een melding)."""
+        h, w = self.win.getmaxyx()
+        regels = []
+        for y in range(h):
+            try:
+                regels.append(self.win.instr(y, 0, w).decode("utf-8", errors="replace").rstrip())
+            except (curses.error, AttributeError, TypeError, ValueError):
+                regels.append("")
+        return regels
+
+    def _melden(self):
+        """F12: het berichtvak (App.melden). De tijd van de vraag loopt niet door; nooit een crash."""
+        regels, kruimel = self.scherm_regels(), list(self.kruimel)
+        self._meldt = True
+        begin = time.monotonic()
+        try:
+            self.melder(regels, kruimel)
+        except (TerugNaar, Vergrendeld):
+            raise
+        except Exception:  # noqa: BLE001 (melden mag een oefening nooit stoppen)
+            pass
+        finally:
+            self._meldt = False
+            duur = time.monotonic() - begin
+            for b in self._bewakers:
+                if b.ses is not None:
+                    b.ses.pauze(duur)
+                if b.pauze:
+                    b.pauze(duur)
+
     def _wil_weg(self, esc):
         """True = weg (zonder vraag, of Ja in het kader), False = Nee: blijven."""
         if not self._bewakers or self._in_kader:
@@ -320,6 +355,9 @@ class Scherm:
                     raise Vergrendeld()
                 continue
             k = vertaal_klavier(k)
+            if k == MELDEN and self.melder and not self._meldt:
+                self._melden()
+                return curses.KEY_RESIZE  # opnieuw tekenen: de oefening staat er weer zoals ze was
             if k == curses.KEY_F2 and venster and venster.getekend:  # de klok in de terminal of terug in het venster
                 venster.wissel()
                 return curses.KEY_RESIZE  # opnieuw tekenen

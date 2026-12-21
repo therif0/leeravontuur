@@ -205,8 +205,9 @@ class TestZegHetOns(OuderBasis):
         tekst = "De breuken zijn leuk, maar 7/8 vs. 5/6 is moeilijk!"
         scherm, _ = self.speel([OK, OK, hm("Zeg het ons"), *tekst, OK, OK, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Bedankt!"))
-        lijst = feedback.lees()
+        lijst = feedback.alle(o)
         self.assertEqual([(m["naam"], m["tekst"]) for m in lijst], [("Imrane", tekst)])
+        self.assertEqual(lijst[0]["context"]["waar"], "Leeravontuur › Zeg het ons")
         # in het ouderdeel: Wie ben jij? → 3 Ouders, wachtwoord, 6 Opmerkingen
         scherm, _ = self.speel([OK, "3", *WW, OK, "6", ESC, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Opmerkingen (1)"))
@@ -216,7 +217,7 @@ class TestZegHetOns(OuderBasis):
         from leeravontuur.kern import feedback
         o = self.opslag(("Test", "5"))
         scherm, app = self.speel([OK, OK, hm("Zeg het ons"), OK, hm("Stoppen"), ESC, "x"], opslag=o)
-        self.assertEqual(feedback.lees(), [])
+        self.assertEqual(feedback.alle(o), [])
         self.assertEqual(hm("Stoppen"), str(len(HOOFDMENU) % 10))  # de laatste keuze
         self.assertEqual(scherm.toetsen, ["x"])  # Stoppen → titelscherm, Esc: gestopt (x niet meer gelezen)
 

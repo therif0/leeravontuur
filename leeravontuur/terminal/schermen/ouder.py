@@ -218,7 +218,7 @@ class Ouderdeel:
                 ("Kinderen", "naam, leerjaar, timer, pincode, slot, wissen", self.kinderen),
                 ("Punten", "logboek bekijken, bonuspunten geven", self.punten),
                 ("Wachtwoord en pin", "de pin opent Stoppen op slot", self.wachtwoord_en_pin),
-                (f"Opmerkingen ({len(feedback.lees())})", "wat er via 'Zeg het ons' geschreven werd",
+                (f"Opmerkingen ({len(feedback.alle(self.o))})", "wat er via 'Zeg het ons' geschreven werd",
                  self.opmerkingen),
                 # achteraan (F8): de vertrouwde nummers 1–6 blijven dezelfde
                 ("Eigen inhoud", "Frans: een tekst om van buiten te leren", self.eigen_inhoud)]
@@ -265,14 +265,18 @@ class Ouderdeel:
 
     def opmerkingen(self):
         kr = KR + ["Opmerkingen"]
-        lijst = feedback.lees()
-        regels = [("Opmerkingen uit 'Zeg het ons', nieuwste eerst. Ze staan in:", "dim"),
-                  (f"  {feedback.pad()}", "dim"), ("", "")]
+        lijst = feedback.alle(self.o)
+        regels = [("Opmerkingen (Zeg het ons en F12), nieuwste eerst. Er wordt niets vanzelf verstuurd.", "dim"),
+                  ("", "")]
         if not lijst:
             regels.append(("Nog geen opmerkingen.", ""))
         for m in lijst:
-            regels.append((f"{m['tijdstip'][8:10]}/{m['tijdstip'][5:7]} {m['tijdstip'][11:16]} · {m['naam']}", "accent"))
+            waar = m["context"].get("waar", "")
+            regels.append((f"{m['tijdstip'][8:10]}/{m['tijdstip'][5:7]} {m['tijdstip'][11:16]} · {m['naam']}"
+                           + (f" · {waar}" if waar else ""), "accent"))
             regels.append((f"  {m['tekst']}", ""))
+            if m["context"].get("vraag"):
+                regels.append((f"  Bij de vraag: {m['context']['vraag']}", "dim"))
         self.s.lezer(kr, regels, [("Esc", "terug", ("terug",))], {k: None for k in (*ENTER, ESC, ("terug",))})
 
     # ---- rapporten -----------------------------------------------------------------

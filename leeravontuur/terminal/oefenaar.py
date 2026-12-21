@@ -106,10 +106,17 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         self.open = True
         self.uitslag_extra = {}
         self.vraag_nu = FT.pas_toe(v, self.niveau)  # Frans: de taal van het gekozen niveau (#180), eerst weer Frans
-        with self.s.bewaak(lambda: self.open, ses):
-            if getattr(INVOER.get(v.invoer), "eigen_scherm", False):
-                return self._stel_vraag_scherm(kr, o, v, soort, ses, nr, resultaten, vrij)
-            return self._stel_vraag(kr, o, v, soort, ses, nr, resultaten, vrij)
+        vorige = self.s.melden_extra
+        self.s.melden_extra = lambda: {"onderwerp": o.id, "sleutel": v.sleutel, "vraag": v.tekst,
+                                       "juist": str(v.antwoord), "leerjaar": v.leerjaar, "niveau": self.niveau,
+                                       "soort": soort}  # F12: wat er bij deze vraag hoort (kern/feedback.py)
+        try:
+            with self.s.bewaak(lambda: self.open, ses):
+                if getattr(INVOER.get(v.invoer), "eigen_scherm", False):
+                    return self._stel_vraag_scherm(kr, o, v, soort, ses, nr, resultaten, vrij)
+                return self._stel_vraag(kr, o, v, soort, ses, nr, resultaten, vrij)
+        finally:
+            self.s.melden_extra = vorige
 
     # ---- de ene lus voor elke vraag (E2, 0.43.2) --------------------------------------
     # Elke soort vraag (gewoon antwoordvak, invoer-object, vraagstuk of Taal, eigen scherm) gebruikt dezelfde lus en
