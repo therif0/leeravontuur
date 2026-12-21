@@ -499,7 +499,7 @@ def _uitleg_rest(n, deler):
 
 
 # ---- vergelijken en ordenen: soorten van de getallenlijn (0.46, met de bouwstenen B1 meerkeuze, B2 ordenlijst en B3
-# ≤ ≥; de vader: wat bij een bestaand onderwerp past, komt erbij als soort vraag) -----------------------------------------
+# ≤ ≥; de ontwikkelaar: wat bij een bestaand onderwerp past, komt erbij als soort vraag) -----------------------------------------
 
 VERGELIJK_SOORTEN = ("vergelijk", "klopt", "grootste", "orden")  # klopt (≤ en ≥) vanaf het 4de leerjaar
 
@@ -1054,7 +1054,7 @@ SPIEKBRIEF = [
 ]
 
 class Getallenkennis(Plaatswaarde):
-    """Alleen de getallenrelaties van Plaatswaarde (de vader, 16/12): "75 000 is … keer 25 000", "… minder dan
+    """Alleen de getallenrelaties van Plaatswaarde (de ontwikkelaar, 16/12): "75 000 is … keer 25 000", "… minder dan
     100 000", de spin. Dezelfde vragen, uitleg, tips en denkfouten (relaties.py); Plaatswaarde blijft zoals het is.
     De leerlijn (wiskunde.getallen.getallenkennis) heeft alleen de soorten relatie en spin."""
     id = "wiskunde.getallen.getallenkennis"

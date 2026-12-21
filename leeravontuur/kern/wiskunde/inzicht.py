@@ -1,7 +1,7 @@
 """Rekenen met inzicht (werk/wiskunde, W3 · 0.48): handig rekenen, bewerkingen begrijpen en delen met rest.
 
 Geen eigen onderwerpen: het zijn soorten vragen bij de onderwerpen van Hoofdrekenen, door elkaar met de andere
-(de regel "inpassen, niet verspreiden" van de vader). Hier staan de makers, de uitleg, de tips en de diagnose;
+(de regel "inpassen, niet verspreiden" van de ontwikkelaar). Hier staan de makers, de uitleg, de tips en de diagnose;
 hoofdrekenen.py kiest de soort en stuurt door.
 
 - Maal- en deeltafels: delen met rest (`rest`), de namen product en quotiënt (`namen`), de rekenvolgorde

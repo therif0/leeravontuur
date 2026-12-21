@@ -4,7 +4,7 @@
 
 ### Waar het begon
 Het eerste programma (`oefeningen.py`, ±900 regels, één bestand, curses) oefende lengte en massa. Imrane
-(**5de leerjaar**, Vlaanderen) vond het superleuk. De vader wilde er een volwaardig leerprogramma van maken:
+(**5de leerjaar**, Vlaanderen) vond het superleuk. De ontwikkelaar wilde er een volwaardig leerprogramma van maken:
 - rekenen in de volle breedte, met een echt leerproces per onderwerp, hoofdrekenen en snelrekenen
 - vraagstukken met een kladblad en grondige uitleg waarom iets juist of fout is
 - kindaccounts, herhaling van fouten, en geen vragen die hij na een tijd van buiten kent
@@ -570,7 +570,7 @@ vaardigheidsbestand.
 8. De structuur laat ook **andere regio's** toe (bv. een pakket `nederland` met groep 7/8), zonder dat de app verandert.
 
 ### Gratis voor iedereen
-*Vervangen (de vader, 4/12/2026): een eigen licentie, alle rechten voorbehouden, met tijdslicenties en een demo.
+*Vervangen (de ontwikkelaar, 4/12/2026): een eigen licentie, alle rechten voorbehouden, met tijdslicenties en een demo.
 Zie [werk/licentie.md](../werk/licentie.md). Wat hieronder staat, is de oude keuze.*
 - **Startscherm en "Over":** *Leeravontuur, een gratis leerprogramma van Solve It Now. Iedereen moet kunnen leren.*
   Ook in de README en in `--versie`.
@@ -596,9 +596,9 @@ Zie [werk/licentie.md](../werk/licentie.md). Wat hieronder staat, is de oude keu
 *Nog niet ingepland.* De volledige brainstorm (coach eerst, deelpakket van de ouder, focusplan, klad terugzien,
 opdrachten en toetsen, klasschaal, en de vragen voor de sponsor) staat in [leerkracht-coach.md](leerkracht-coach.md).
 
-## Beslissingen van de vader (logboek)
+## Beslissingen van de ontwikkelaar (logboek)
 Wat beslist is, staat hier op één plek; de uitwerking staat in de code, `CLAUDE.md` en de CHANGELOG.
-- **Werkwijze:** de vader beslist over alles wat het kind of de ouder ziet; grote veranderingen eerst als inventaris
+- **Werkwijze:** de ontwikkelaar beslist over alles wat het kind of de ouder ziet; grote veranderingen eerst als inventaris
   en plan in fasen, met een stop na elke fase; samenvoegen pas na groene CI en zijn akkoord (merge-commit). Elke fout
   die hij vindt, wordt een GitHub-issue.
 - **Licentie:** CC BY-NC-SA 4.0, "Solve It Now · Iedereen moet kunnen leren" (zie N).
@@ -613,14 +613,14 @@ Wat beslist is, staat hier op één plek; de uitwerking staat in de code, `CLAUD
   ouder en coach). Tot dan houdt `NOG_TE_BESCHRIJVEN` bij wat er nog in moet.
 - **Coach en leerkracht:** eerst de coach, offline, de ouder blijft eigenaar van de gegevens
   (`docs/leerkracht-coach.md`); nog niet ingepland.
-- **Taal** begint pas als de vader klaar is met testen en de issues opgelost zijn.
-- **De koers (7/11/2026):** twee doelen even zwaar (de zoon en het product), om beurten per periode; gemengd oefenen
+- **Taal** begint pas als de ontwikkelaar klaar is met testen en de issues opgelost zijn.
+- **De koers (7/11/2026):** twee doelen even zwaar (het testkind en het product), om beurten per periode; gemengd oefenen
   tegen het vergeten; examens vóór juni; het slot op Stoppen eerst; vakantiewerk (dagtaak met spelletjes en
   begrijpend lezen) zodra de bouwstenen er zijn. De volgorde staat in [koers.md](koers.md), met de regel voor
   nieuwe ideeën.
 
 ## Fasen (elk apart getest, gedemonstreerd en gepusht; na elke fase werkt alles)
-Kleine fasen, zodat Imrane snel nieuwe dingen krijgt en de vader tussendoor kan bijsturen. De volgorde schoof
+Kleine fasen, zodat Imrane snel nieuwe dingen krijgt en de ontwikkelaar tussendoor kan bijsturen. De volgorde schoof
 onderweg (wat hij op school nodig had, ging voor). Status: **✔** klaar (met versie) · **▶** nu of volgende ·
 **·** gepland · **◐** deels.
 
@@ -649,7 +649,7 @@ onderweg (wat hij op school nodig had, ging voor). Status: **✔** klaar (met ve
 | ✔ 0.19 | 16d | **Eén vaste werkwijze** | elke oefening: lees, klad (`Tab`, elke regel nagekeken), antwoord; getrapte tips, tweede kans, "Zo kan het:"; slim × en : met splitsen |
 | ✔ 0.20 | A | **Nieuwe menu's** | het leerplan (`terminal/curriculum/`): Vak › Domein › Onderwerp met toetsen per onderwerp; snelrekenen in Hoofdrekenen; Opties verhuisd; rapport per vak › domein, snelrekenen apart; CSV met vak en domein |
 | ✔ 0.20.1 | – | **Numeriek klavier** (#11) | / * - + en Enter van het numeriek klavier op Windows en Linux |
-| ✔ 0.20.2–0.20.4 | – | **Issues uit de tests van de vader** | kleine verbeteringen, "Hoe moeilijk?" bij een hoger leerjaar, starten met een dubbelklik |
+| ✔ 0.20.2–0.20.4 | – | **Issues uit de tests van de ontwikkelaar** | kleine verbeteringen, "Hoe moeilijk?" bij een hoger leerjaar, starten met een dubbelklik |
 | ✔ 0.21.0–0.21.7 | – | **Werkwijzen** | digitaal klokje, het klad blijft staan, Esc en de broodkruimel vragen eerst, spiekbrief vanuit de oefening, plaatswaarden boven het rooster, hulp met F1 |
 | ✔ 0.22.0 | – | **Logboek voor de ouder** (#24) | Ouders › Antwoorden (vraag, antwoord, details, H = herhaalbak); punten met de vraag |
 | ✔ 0.23.0 | – | **Nieuw hoofdmenu** | groepen met kopjes, Leerstof, Taal grijs, Winkel, Stoppen = titelscherm, Verder |
@@ -657,26 +657,26 @@ onderweg (wat hij op school nodig had, ging voor). Status: **✔** klaar (met ve
 | ✔ 0.23.2 | – | **Het slot op Stoppen** | ouderpin, per kind "Stoppen op slot" (ook vooraf), herstart bij dat kind, Ctrl-C genegeerd |
 | ✔ 0.24.0 | G | **Gemengd oefenen** | Herhalen › Gemengd oefenen: 20 vragen door elkaar (ook Maten), thema's door het kind of de ouder (vast/één keer), "fris houden" in het rapport; de gedeelde reeks (`kern/reeks.py`) voor de examens |
 
-### Nieuwe volgorde (de vader, 8/12/2026)
+### Nieuwe volgorde (de ontwikkelaar, 8/12/2026)
 Tot de schooldemo van **maandag 15 februari 2027**: **Wiskunde L3–L6 af** volgens de kaart
 [werk/wiskunde/README.md](../werk/wiskunde/README.md) (0.46–0.52, af op 9/12), daarna 1–10 februari bevroren
-(testen, generale repetitie). **Bijgestuurd (de vader, 10/12):** de weken die over zijn, gaan naar de rest van
+(testen, generale repetitie). **Bijgestuurd (de ontwikkelaar, 10/12):** de weken die over zijn, gaan naar de rest van
 Wiskunde (W8 · 0.53.0 getallenrelaties en de kleine open stukken; W9 · 0.54.0 de extra's op het rasterveld, #128) en
 naar Taal (eerst de kaart `werk/taal/README.md`, dan T1, T2 … tot 31/1; wat niet af is, na de demo).
-**Bijgestuurd (de vader, 9/12):** W8 en W9 zijn af; de demo schoof 6 maanden op (rond half augustus 2027). De
+**Bijgestuurd (de ontwikkelaar, 9/12):** W8 en W9 zijn af; de demo schoof 6 maanden op (rond half augustus 2027). De
 tijd tot dan gaat naar **Taal L3–L6**, alle clusters van de kaart (T1 · 0.55.0 … T8 · 0.62.0), de laatste 2 weken
 bevroren.
 Na de demo, in deze volgorde: Wiskunde L1–L2 → Taal L1–L2 → Frans → de leerlingen (vaardigheidspunten,
 rapporten, niveau en wachtwoord per leerling) → servermodus → beveiliging voor scholen. De richting staat in
 [koers.md](koers.md). De tabel hieronder is de oude rij: examens, rekenpuzzels, dagtaak, de schooljaarwissel, coach,
-Avontuur, dictee, het handleidingproject en de publicatie zijn **geparkeerd** tot de vader ze opnieuw inplant;
+Avontuur, dictee, het handleidingproject en de publicatie zijn **geparkeerd** tot de ontwikkelaar ze opnieuw inplant;
 T2, Taal 2–4 en Frans 1–2 gaan op in "Taal L1–L6" en "Frans".
 
 ### Nog te doen (de oude rij, vóór 8/12/2026)
 | Status | # | Fase | Wat er daarna werkt |
 |---|---|---|---|
 | ✔ 0.25.0 | T1 | **Taal: zinsontleding** (plan: `docs/taal.md`) | de zinsontleder (pv, o, lv, mv; op Moeilijk wwg, nwg, bwb), stap voor stap of vrij kleuren, de proefjes als tips; Taal in het hoofdmenu. **0.25.1:** nagekeken zinnen en zinnen met twee pv's (Moeilijk) |
-| ✔ 0.26.2 | 13 | **Taal: werkwoordspelling** (T3, af in 0.26.0–0.26.2: tegenwoordige tijd, verleden tijd zwak en sterk, voltooid deelwoord, zet in de verleden tijd; de vader 8/11: vóór T2, school is met de verleden tijd bezig) | werkwoordmachine (tt, vt met 't kofschip, sterke ww, vd, bijvoeglijk vd), d/t-keuze, foutenjager |
+| ✔ 0.26.2 | 13 | **Taal: werkwoordspelling** (T3, af in 0.26.0–0.26.2: tegenwoordige tijd, verleden tijd zwak en sterk, voltooid deelwoord, zet in de verleden tijd; de ontwikkelaar 8/11: vóór T2, school is met de verleden tijd bezig) | werkwoordmachine (tt, vt met 't kofschip, sterke ww, vd, bijvoeglijk vd), d/t-keuze, foutenjager |
 | · | T2 | **Taal: woordsoorten** | zn, lidw, bn, ww, telw, vz, bijw, vw (Moeilijk: vnw); eigen zinnen van de ouder |
 | · | 14 | **Taal 2: spelling** | meervoud, verkleinwoord, lettergrepen, ei/ij-au/ou, tussen-s, trema/koppelteken/apostrof, snel-spellen |
 | · | 17 | **Taal 3: zinsontleding** | zinsontleder (pv, onderwerp, gezegde, LV, MV, bijw. bep.), woordsoorten, proefjes |

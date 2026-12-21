@@ -2,7 +2,7 @@
 
 Een licentiesleutel is een tekst die de ouder plakt: `LA1-` + base32 van (de gegevens als JSON + een Ed25519-
 handtekening van 64 bytes). Alleen Solve It Now kan sleutels maken (met de geheime sleutel, die alleen op de computer
-van de vader staat: tools/licentie_maken.py); het programma kent alleen de publieke sleutel en kan dus alleen
+van de ontwikkelaar staat: tools/licentie_maken.py); het programma kent alleen de publieke sleutel en kan dus alleen
 controleren.
 
 De schakelaar: zolang ACTIEF uit staat (en LEERAVONTUUR_LICENTIE niet "1" is), is alles open zoals vroeger. Staat hij
@@ -19,8 +19,8 @@ from datetime import date
 
 from . import ed25519, klok
 
-ACTIEF = False  # de vader zet dit aan als de licenties gebruikt worden
-PUBLIEKE_SLEUTEL = None  # de vader zet hier zijn publieke sleutel (hex), gemaakt met tools/licentie_maken.py --nieuw
+ACTIEF = False  # de ontwikkelaar zet dit aan als de licenties gebruikt worden
+PUBLIEKE_SLEUTEL = None  # de ontwikkelaar zet hier zijn publieke sleutel (hex), gemaakt met tools/licentie_maken.py --nieuw
 VOORVOEGSEL = "LA1"
 WAARSCHUW_DAGEN = 30  # zoveel dagen voor het einde krijgt de ouder een melding
 SLEUTEL_OPSLAG = "licentie"

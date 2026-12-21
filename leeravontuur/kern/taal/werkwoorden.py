@@ -1,7 +1,7 @@
 """Werkwoordspelling (T3, 0.26): de werkwoordenlijst, de zin met een gat, het denkschema in stappen, het nakijken, de
 denkfouten, de tips, de uitleg en de spiekbrieven. Zonder curses.
 
-De vader (10/11, docs/taal.md): stap voor stap zoals bij Zinsdelen (Tab = meteen typen; Moeilijk typt meteen), het
+De ontwikkelaar (10/11, docs/taal.md): stap voor stap zoals bij Zinsdelen (Tab = meteen typen; Moeilijk typt meteen), het
 ezelsbruggetje is 't kofschip. Elke vorm staat uitgeschreven in inhoud/taal/werkwoorden.json; de regels hieronder
 rekenen de zwakke vormen na (tests) en leggen ze uit, maar het antwoord komt altijd uit de lijst.
 

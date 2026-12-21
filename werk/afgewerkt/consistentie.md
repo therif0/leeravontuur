@@ -2,11 +2,11 @@
 
 **Status:** gebouwd (0.43.1–0.43.3, samengevoegd 8/12/2026: therif0/leeravontuur#103, #104, #106). Bouwde verder op
 `werk/afgewerkt/oude-schermen-weg.md`. **Niets veranderde voor het kind.** Wat overblijft, staat in issues: #102
-(afgekapte melding/hint) en #105 (geen `/` in een datum in het ouderdeel); de vader beslist.
+(afgekapte melding/hint) en #105 (geen `/` in een datum in het ouderdeel); de ontwikkelaar beslist.
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** klaar. E1 (0.43.1, #103), E2 (0.43.2, #104) en E3 (0.43.3, #106) zijn samengevoegd.
-  Gevonden in E1: afgekapte melding/hint in Vraagstukken en Taal = issue #102 (de vader beslist). De melding-grens
+  Gevonden in E1: afgekapte melding/hint in Vraagstukken en Taal = issue #102 (de ontwikkelaar beslist). De melding-grens
   van het invoer-object (2 eronder, 3 ernaast) en `OPDRACHT_BREED`/`KOP` vond E1 niet: in E2 meegenomen.
 - **Eerst opnieuw meten:** de audit is gemeten op 0.40.0; sinds 0.40.1–0.43.0 veranderden `oefenscherm.py`,
   `oefenaar.py`, `rooster.py` en `cijferen.py`. De regelnummers hieronder zijn dus richtwaarden.
@@ -101,7 +101,7 @@ Per punt: risico · merkt het kind iets? · fase.
   `test_oefenscherm.py` (5), `test_schermen.py` (3), `test_taalvakken.py` (2). → Tekst en klikzones. · laag · nee · E3 — de klik gaat nu via de zone; de
   `splitlines()[n]` testen de indeling zelf (de reeks op rij 1, de voetregel onderaan) en blijven.
 - [x] Gat: `Ouderdeel.wachtwoord_wijzigen` en `vraag_datum` lopen in geen enkele test. → Twee tests. · laag · nee · E3 — gedaan; daarbij gevonden: een `/` kan je
-  niet typen in de datum (issue #105, de vader beslist).
+  niet typen in de datum (issue #105, de ontwikkelaar beslist).
 
 **8. Documenten over code die er niet meer is**
 - [x] Docstrings die naar het weggehaalde `Oefenaar._stel_vraag` verwijzen ("zoals Oefenaar._stel_vraag", 9× in
@@ -120,10 +120,10 @@ in een volgorde waarin elke stap de volgende kleiner maakt.
 - **E3 · 0.43.3 — Opsplitsen, testhulp, documenten.** Punt 6, 7, de structuurkaart. Daarna het stoppunt met een
   volledig verslag.
 
-## Beslist (de vader, 8/12: "de meest efficiënte en effectieve methode om consistentie en stabiliteit te waarborgen")
+## Beslist (de ontwikkelaar, 8/12: "de meest efficiënte en effectieve methode om consistentie en stabiliteit te waarborgen")
 Claude koos dus de aanbevelingen:
 1. **Afkappen (melding, hint):** in E1 alleen één plaats met namen (`indeling.py`), dezelfde waarden: niets
-   zichtbaar. Nakijken of er bij Vraagstukken of Taal echt tekst wegvalt; zo ja: een GitHub-issue, de vader beslist.
+   zichtbaar. Nakijken of er bij Vraagstukken of Taal echt tekst wegvalt; zo ja: een GitHub-issue, de ontwikkelaar beslist.
 2. **Tekst voor het kind naar de kern:** ja, in E2, woord voor woord dezelfde teksten.
 3. **De structuurkaart:** alleen wat veranderde sinds 0.28.0, plus `index.json`, in E3.
 4. **E1–E3 na elkaar zonder stop**, één verslag op het einde; toch stoppen na E2 als er één beeld verschilt (en bij

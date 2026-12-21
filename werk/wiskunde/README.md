@@ -1,6 +1,6 @@
 # Wiskunde: de kaart (alle hiaten L3–L6 tegen de schooldemo)
 
-**Status:** in aanbouw (de vader, 8/12/2026: "menu ok, all clusters agreed, actie"). Tegen **10 februari 2027**
+**Status:** in aanbouw (de ontwikkelaar, 8/12/2026: "menu ok, all clusters agreed, actie"). Tegen **10 februari 2027**
 alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo in een school, vanaf zijn laptop.
 
 ## Hervatten (na een compact: lees eerst dit)
@@ -9,13 +9,13 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   versie op een eigen branch, **gestapeld** op de vorige (`w1-bouwstenen` → `w2-getallen` → …), met een PR naar
   `main`, hetzelfde bewijs en een kort bericht. Kleine keuzes zelf nemen en onder "Keuzes" in de PR zetten (en hier
   onder **Afwijkingen**). **Toch stoppen en vragen bij:** een databankmigratie, een wijziging aan het hoofdmenu, iets
-  dat ingaat tegen een keuze van de vader, of een test die niet netjes op te lossen is. De vader voegt zelf samen;
+  dat ingaat tegen een keuze van de ontwikkelaar, of een test die niet netjes op te lossen is. De ontwikkelaar voegt zelf samen;
   Claude maakt geen tags of releases (403) en verwijdert geen branches.
 - **Na elke versie:** dit bestand bijwerken (vinkje, ▶ naar de volgende, afwijkingen) in dezelfde branch, en de
-  vader een kort bericht: wat er nieuw is, de testoutput (laatste regels), de PR-link.
-- **Fouten onderweg (de vader, 9/12):** blokkeert ze (crash, verkeerd nakijken, onbruikbaar scherm): meteen
+  ontwikkelaar een kort bericht: wat er nieuw is, de testoutput (laatste regels), de PR-link.
+- **Fouten onderweg (de ontwikkelaar, 9/12):** blokkeert ze (crash, verkeerd nakijken, onbruikbaar scherm): meteen
   oplossen in de lopende branch; anders meteen een GitHub-issue, kort en makkelijk op te lossen beschreven.
-- **Wacht op de vader:** de antwoorden op de Taal-kaart (`werk/taal/README.md`); de PR's samenvoegen als de CI
+- **Wacht op de ontwikkelaar:** de antwoorden op de Taal-kaart (`werk/taal/README.md`); de PR's samenvoegen als de CI
   groen is.
 - **Bewijs per versie:** `python3 -m unittest discover -s tests` (alles groen); de lange aapjestest
   `LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=20 LEERAVONTUUR_AAP_RONDES=3 python3 -m unittest discover -s tests -p test_stabiliteit.py`;
@@ -38,13 +38,13 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   `merge.py all`, `build_extra.py`, `check.py`). Zijn ze weg: de suite en tmux volstaan als bewijs; de kaart van de
   code (`leeravontuur structuur/`) wordt dan pas na de demo bijgewerkt (melden).
 
-## Gekozen (de vader, 8/12/2026)
+## Gekozen (de ontwikkelaar, 8/12/2026)
 - Het plan en de planning hieronder; **alle clusters C1–C9 zoals aanbevolen** (de tabellen per cluster, met de
   regels "anders:").
 - **De menu-indeling:** 10 wiskundedomeinen, Breuken en procenten wordt **Breuken** + **Procenten**, nieuw
   **Data, kans en logica**. Het hoofdmenu verandert niet.
 - 1–10 februari bevroren; de snijlijn hieronder als het krap wordt.
-- **Inpassen, niet verspreiden** (de vader en zijn team, 8/12): wat bij een bestaand onderwerp past, wordt daar een
+- **Inpassen, niet verspreiden** (de ontwikkelaar en zijn team, 8/12): wat bij een bestaand onderwerp past, wordt daar een
   extra soort vraag (door elkaar in dezelfde reeks), geen nieuw menu-item; anders wordt het te verspreid. Een nieuw
   onderwerp alleen als niets past. Zo gaan de "NIEUW"-onderwerpen van de kaart (vragen alleen als het niet duidelijk
   is):
@@ -101,14 +101,14 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   beeld, keuzevraag). (4) C9: de nieuwe structuren bij Vraagstukken › Oplossen (gemiddelde, ongelijke verdeling,
   mengsel, intrest, groeipercentage).
   **Af:** suite, aapjestests, tmux 80×24; PR geopend. Zie Afwijkingen.
-- [x] **W7 · 0.52.0 · `w7-aanvullingen`** (de vader, 9/12: "actie"): wat in W6 vergeten werd (C7, C9).
+- [x] **W7 · 0.52.0 · `w7-aanvullingen`** (de ontwikkelaar, 9/12: "actie"): wat in W6 vergeten werd (C7, C9).
   **Deelplan:** (1) Hoeken vanaf L3: `vergelijk` (met een rechte hoek, <, = of >), `ordenen` (L4+, de ordenlijst),
   `samenstellen` (L3 zonder graden, L4+ in graden). (2) Schatkaart: `route` (L4+) en `assen_route` (L5+): start bij S,
   ga zoveel naar rechts en omhoog. (3) Figuren: `aanzicht` (L5+): het grondplan als invultabel (B4, nu met meer
   rijen), vul de hoogte van voren in. (4) Vraagstukken: de structuur `dichtheid` (L6, m1). (5) De bronbestanden die
-  af zijn naar `werk/afgewerkt/` (de vader vroeg het, 9/12); wat nog een open stuk heeft, blijft hier.
+  af zijn naar `werk/afgewerkt/` (de ontwikkelaar vroeg het, 9/12); wat nog een open stuk heeft, blijft hier.
   **Af:** suite, aapjestests, tmux 80×24 en 120×40 (toetsen en muis, ook Hoeken in L3); PR geopend. Zie Afwijkingen.
-- [x] **W8 · 0.53.0 · `w8-getallenrelaties`** (de vader, 10/12: de weken over gaan naar "de rest van Wiskunde"
+- [x] **W8 · 0.53.0 · `w8-getallenrelaties`** (de ontwikkelaar, 10/12: de weken over gaan naar "de rest van Wiskunde"
   en Taal; plan goedgekeurd). **Deelplan:** (1) **Getallenrelaties** (het werkblad "Structuur van 2500, 5000, 7500 en
   10 000", Kompas 4): bij Plaatswaarde de soorten `relatie` ("7500 is _ keer 2500", het dubbel, de helft, een breuk
   van, n H meer of minder, samen) en `spin` (één getal, omschrijvingen met een leeg vakje, in de invultabel); L3 tot
@@ -118,18 +118,18 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   schatten** met een stippenveld dat verdwijnt. (5) De heuristiek als tip bij Vraagstukken ("Een tekening helpt
   hier"). (6) Het aanzicht **van rechts** (Figuren).
   **Af:** suite, aapjestests, tmux 80×24 en 120×40; PR geopend. Zie Afwijkingen.
-- [x] **W9 · 0.54.0 · `w9-rasterveld-extra`** (#128; de vader koos 10/12 om het toch vóór de demo te doen): breuk ×
+- [x] **W9 · 0.54.0 · `w9-rasterveld-extra`** (#128; de ontwikkelaar koos 10/12 om het toch vóór de demo te doen): breuk ×
   breuk op het rasterveld, zelf een staafdiagram maken, figuurpatronen, verschuiven bij Spiegelen, de kans-simulatie
   als beeld zonder punten. Wat niet netjes in 80×24 past, valt af (melden).
   **Af:** alle vijf gebouwd (niets viel af); suite, aapjestests, tmux 80×24 en 120×40; PR geopend. Zie Afwijkingen.
-- [ ] ▶ **Taal (naast W8–W9):** eerst de kaart `werk/taal/README.md` (een documenten-PR); na de antwoorden van de vader
+- [ ] ▶ **Taal (naast W8–W9):** eerst de kaart `werk/taal/README.md` (een documenten-PR); na de antwoorden van de ontwikkelaar
   T1 · 0.55.0, T2 · 0.56.0 … tot 31/1; wat niet af is, gaat na de demo.
 - [ ] **Bevroren · 0.5x.y (1–10 feb):** alleen fouten; volledige test (elk onderwerp × niveau, tmux); generale
-  repetitie op de laptop van de vader. Geen demo-gegevens: de demo begint leeg (de vader, 10/12).
+  repetitie op de laptop van de ontwikkelaar. Geen demo-gegevens: de demo begint leeg (de ontwikkelaar, 10/12).
 
 ## Afwijkingen en kleine keuzes (bijhouden per versie)
 - **W1:** "Vergelijken en ordenen" (C1) kwam al in W1, om de bouwstenen te tonen, en werd na de regel "inpassen" van
-  de vader soorten vragen bij de **Getallenlijn** (`vergelijk`, `klopt` = ≤ ≥ vanaf L4, `grootste` = meerkeuze,
+  de ontwikkelaar soorten vragen bij de **Getallenlijn** (`vergelijk`, `klopt` = ≤ ≥ vanaf L4, `grootste` = meerkeuze,
   `orden` = ordenlijst; 5 getallen en ook van groot naar klein vanaf L5). Geen nieuw kern-id, geen nieuw menu-item.
 - **W1:** de menu-ids van Breuken en Procenten zijn nieuw (`wiskunde.breuken.*`, `wiskunde.procenten.*`); ze worden
   nergens bewaard ("Verder" bewaart het kern-id). De domein-ids staan wel in de Gemengd-keuze: een bewaarde
@@ -144,7 +144,7 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   een groeiende sprong, om beurten + en −) en `afstand` (vanaf L5, waar negatieve getallen beginnen; de lijn heeft
   hoogstens 31 streepjes). Getallen in woorden schrijft het programma volgens de Taalunie (`kern/getalwoorden.py`).
 - **W2, uitgesteld:** breuk, procent en kommagetal door elkaar vergelijken → W4 (bij C4); een aantal schatten en de
-  grootteorde → W3 (C3) of later (de grootteorde vraagt een lijst met wereldkennis die de vader nakijkt); deling met
+  grootteorde → W3 (C3) of later (de grootteorde vraagt een lijst met wereldkennis die de ontwikkelaar nakijkt); deling met
   rest → W3 ("rest met een kenmerk"); × 0,5 → W3 (Handig rekenen); een getal in woorden **typen** (B7) blijft een
   keuzevraag (staat op de snijlijn); figuurpatronen → W6 (B5 Rasterveld).
 - **W2, leerlijnen volgens de bronbestanden:** plusmin rekent met kommagetallen tot 2 cijfers na de komma in L4 en
@@ -164,7 +164,7 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   antwoordvak, niet in het restvak van de staartdeling (dat hoort bij het rooster). De Foutenjager zit bij + en −,
   nog niet bij × en : (komt in de bevroren periode alleen als er tijd is). De negenproef staat er nog niet bij als
   tip (de uitleg toont gewoon de juiste kolom).
-- **W3, nakijken door de vader:** de 16 korte verhalen bij "Welke bewerking past?"
+- **W3, nakijken door de ontwikkelaar:** de 16 korte verhalen bij "Welke bewerking past?"
   (`inhoud/vraagstukken/bewerkingsverhalen.json`) en de dingen bij "genoeg geld?" (`DINGEN` in
   `kern/wiskunde/vraagstukken.py`).
 - **W3, kleine keuzes:** bij de nieuwe soorten van Slim × en : mag het klad, maar het moet niet (het klad blijft
@@ -197,7 +197,7 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   "schrijf als getal" met heel veel stukken (m1) maakt een ander getal, zodat de vraag op 2 regels past.
 - **W4, fouten onderweg (issues, de nieuwe regel):** #122 "Druk ?" in de tip van Cijferen, #123 een uitdrukking breekt
   midden in "1 × 9", #124 de uitleg van breuken blijft plat als ze gestapeld niet past.
-- **W4, nakijken door de vader:** de situaties bij "recht of omgekeerd evenredig?" en de verhalen bij de regel van drie
+- **W4, nakijken door de ontwikkelaar:** de situaties bij "recht of omgekeerd evenredig?" en de verhalen bij de regel van drie
   en verhoudingsgewijs vergelijken (`kern/wiskunde/verhoudingen.py`: `SITUATIES`, `DRIE`, `RELATIEF`).
 
 - **W5:** alles ingepast. **Meten in het echt** (`wiskunde.meten.echt`) is een kern-onderwerp zonder eigen menu-item:
@@ -214,7 +214,7 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   vanaf L5 met ronde tijden.
 - **W5, kleine fouten hersteld:** "Wat is de volume?" werd "Wat is het volume?"; een maat (50 g) breekt niet meer
   over twee regels (`terminal/tekst.py`, getest).
-- **W5, nakijken door de vader:** de referentiematen (een appel ± 200 g …) en de situaties bij "welke eenheid?"
+- **W5, nakijken door de ontwikkelaar:** de referentiematen (een appel ± 200 g …) en de situaties bij "welke eenheid?"
   (`kern/wiskunde/echt.py`, REFERENTIES en EENHEID_KIEZEN).
 - **W6:** drie nieuwe onderwerpen en één nieuw domein, zoals afgesproken: **Meetkunde › Spiegelen**
   (`wiskunde.meetkunde.spiegelen`) en **Meetkunde › Figuren** (`wiskunde.meetkunde.figuren`), en het 10de domein
@@ -237,7 +237,7 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   groeit altijd; temperaturen worden nooit opgeteld. Bij "welk getal hoort er niet bij?" is er nooit een tweede
   kenmerk dat een ander getal apart zet (getest). Een prijs stijgt hoogstens 25 %; intrest is 1 tot 5 %. Een procent
   als factor (`× 1,2`, `× 0,8`) telt in het klad als een getal uit het verhaal.
-- **W6, nakijken door de vader:** de eigenschappen bij "wie ben ik?" (`kern/wiskunde/figuren.py`, `EIGENSCHAPPEN`), de
+- **W6, nakijken door de ontwikkelaar:** de eigenschappen bij "wie ben ik?" (`kern/wiskunde/figuren.py`, `EIGENSCHAPPEN`), de
   diagrammen en hun vragen (`kern/wiskunde/data.py`, `STAVEN`, `LIJNEN`), de kenmerken van het Venndiagram
   (`KENMERKEN`) en de mengsels (`inhoud/vraagstukken/werelden.json`, `meng`).
 
@@ -250,13 +250,13 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   = stomp …). Bij ordenen liggen de hoeken minstens 10° uit elkaar. De invultabel (B4) kan nu meer rijen (het
   grondplan staat erin, de laatste rij is in te vullen). Dichtheid: massa (V × d), volume (m : d) en een balk
   (l × b × h, dan × d).
-- **W7, bronbestanden:** de 30 bestanden die helemaal gebouwd zijn, staan nu in `werk/afgewerkt/` (de vader, 9/12).
+- **W7, bronbestanden:** de 30 bestanden die helemaal gebouwd zijn, staan nu in `werk/afgewerkt/` (de ontwikkelaar, 9/12).
   Hier blijven de bestanden met een open stuk: tabellen-grafieken, kans, spiegelen-symmetrie, patronen en
   bewerkingen-breuken (#128, af in W9); getallen-lezen-schrijven, cijferen, afronden-schatten en vraagstukken (af in W8);
   tafels (de tafelkaart in het rapport, na de demo);
   getallen-tot-100 en optellen-aftrekken-tot-100 (L1–L2, na de demo); breuken.md (breuken leren zien, geparkeerd) en
   rekentaal.md (een idee, ruimer dan wat gebouwd is). De L1–L2-stukken van de afgewerkte bestanden komen na de demo.
-- **W7, nakijken door de vader:** de stoffen en hun massa per cm³ (`kern/wiskunde/vraagstukken.py`, `STOFFEN`) en de
+- **W7, nakijken door de ontwikkelaar:** de stoffen en hun massa per cm³ (`kern/wiskunde/vraagstukken.py`, `STOFFEN`) en de
   hoeken samenstellen zonder graden (`kern/wiskunde/meetkunde.py`, `SAMEN_ZONDER_GRADEN`).
 - **W8, kleine keuzes:** de getallenrelaties zijn twee soorten bij Plaatswaarde (geen nieuw kern-id, geen menu-item):
   `relatie` (één zin met …) en `spin` (4 omschrijvingen van één getal in de invultabel; geen klad). Een verschil van
@@ -275,7 +275,7 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   lijn). De uitleg bij het aanzicht van voren valt weg bij 3 rijen in 80×24: issue #133.
 - **W8, bronbestanden:** getallen-lezen-schrijven, cijferen, afronden-schatten en vraagstukken zijn af en staan nu in
   `werk/afgewerkt/`.
-- **W8, nakijken door de vader:** de grootteorde (`inhoud/vraagstukken/grootteorde.json`), de structuren van de
+- **W8, nakijken door de ontwikkelaar:** de grootteorde (`inhoud/vraagstukken/grootteorde.json`), de structuren van de
   getallenrelaties per leerjaar (`inhoud/leerlijnen/wiskunde.getallen.plaatswaarde.json`, `relaties`) en de teksten
   "Een tekening helpt hier" (`inhoud/vraagstukken/zinnen.json`, `tekening`).
 - **W9, kleine keuzes:** alles als soorten in bestaande onderwerpen (geen nieuw kern-id, geen menu-item, geen
@@ -295,7 +295,7 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   staan nu in `werk/afgewerkt/`.
 
 ## Waarom
-De 42 werkbestanden (van 4/12, uit het leerplan Op.stap; de vader stak er veel werk in) vragen elk om oefeningen die
+De 42 werkbestanden (van 4/12, uit het leerplan Op.stap; de ontwikkelaar stak er veel werk in) vragen elk om oefeningen die
 sterk overlappen, met samen 81 open vragen. Los gebouwd lukt dat niet tegen februari. Samen gelegd worden het
 **8 bouwstenen** (één keer bouwen, overal gebruiken) en **9 clusters**. De bronbestanden blijven ongewijzigd in deze
 map; een bestand gaat naar `werk/afgewerkt/` zodra zijn cluster gebouwd is.
@@ -341,7 +341,7 @@ WISKUNDE L3–L6
 - **Splitsbenen** ([splitsen](splitsen.md), geparkeerd 15/12): splitsen en aanvullen tot 10, 100, 1 000 en 1; komt
   later, met L1–L2 (de uitbreiding naar een groter publiek).
 
-## Menu's (voorstel; de vader beslist)
+## Menu's (voorstel; de ontwikkelaar beslist)
 Wiskunde krijgt **10 domeinen** (het maximum): Getallen · Hoofdrekenen · Cijferen · **Breuken** · **Procenten** ·
 Meten · Tijd, geld en snelheid · Meetkunde · **Data, kans en logica** · Vraagstukken. Breuken en procenten is vol
 (10 onderwerpen) en wordt twee domeinen. Elk domein blijft ≤ 10. Een onderwerp dat verhuist, houdt zijn kern-id
@@ -366,7 +366,7 @@ Afronden+.
 | Herstructureren als soort? ([plaatswaarde](../afgewerkt/wiskunde/plaatswaarde.md)) | ja |
 | L6 tot 10 miljard (11 cijfers)? | ja, met spaties per drie cijfers |
 | Aantal schatten met een beeld dat verdwijnt ([afronden-schatten](../afgewerkt/wiskunde/afronden-schatten.md)) | ja, een stippenveld dat na enkele seconden verdwijnt, antwoord met keuze |
-| Grootteorde: kennis van de wereld | een nagekeken lijst in `inhoud/` (Claude schrijft, de vader kijkt na) |
+| Grootteorde: kennis van de wereld | een nagekeken lijst in `inhoud/` (Claude schrijft, de ontwikkelaar kijkt na) |
 | Patronen: waar in het menu? ([patronen](../afgewerkt/wiskunde/patronen.md)) | in Getallen |
 | Figuurpatronen met kleur | alleen vormen (■ □ ▲ ●), nooit alleen kleur |
 
@@ -484,14 +484,14 @@ verlies, gemiddelde) · overbodige gegevens en misleidende signaalwoorden.
 ## Planning (9 weken; elke versie: eigen branch, PR naar `main`, het gewone bewijs)
 | Week | Wat | Versie |
 |---|---|---|
-| 9–13 dec | deze kaart, `werk/` per vak, koers en plan herschreven; de antwoorden van de vader | docs |
+| 9–13 dec | deze kaart, `werk/` per vak, koers en plan herschreven; de antwoorden van de ontwikkelaar | docs |
 | 14–20 dec | B1 Keuze, B3 ≤ ≥, B2 Ordenlijst; de menu-indeling | 0.46.0 |
 | 21 dec–3 jan | C1 Getallen + de leerlijnen van C2 | 0.47.0 |
 | 4–10 jan | C2 Handig rekenen, Bewerkingen begrijpen; C3 | 0.48.0 |
 | 11–17 jan | B4 Invultabel, B8; C4; C9 Verhoudingen | 0.49.0 |
 | 18–24 jan | C5 (met de verticale schaal) + C6 | 0.50.0 |
 | 25–31 jan | B5 Rasterveld + B6 weergaven; C7 + C8; C9 structuren | 0.51.0 |
-| 1–10 feb | **bevroren**: alleen fouten; volledige test, demo-gegevens, generale repetitie op de laptop van de vader | 0.52.x |
+| 1–10 feb | **bevroren**: alleen fouten; volledige test, demo-gegevens, generale repetitie op de laptop van de ontwikkelaar | 0.52.x |
 | ma 15 feb | de demo | |
 
 **Snijlijn** als het krap wordt (in deze volgorde schrappen, nooit de stabiliteit): Ruimtefiguren, een staafdiagram

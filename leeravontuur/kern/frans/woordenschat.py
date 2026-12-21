@@ -35,7 +35,7 @@ GAT = "___"   # het gat in de Franse zin (Moeilijk, #180)
 # hoe een niveau heet bij Frans (Frans begint in het 5de: "4" is de eerste maanden)
 JAAR_NAAM = {"3": "begin Frans, 5de leerjaar", "4": "begin Frans, 5de leerjaar", "5": "5de leerjaar",
              "6": "6de leerjaar", "m1": "1ste middelbaar", "m2": "2de middelbaar"}
-# de kleur van het lidwoord (terminal/thema.py): le blauw, la rood, l' en les een eigen kleur (de vader, docs/plan.md)
+# de kleur van het lidwoord (terminal/thema.py): le blauw, la rood, l' en les een eigen kleur (de ontwikkelaar, docs/plan.md)
 ROL = {"le": "fr_le", "la": "fr_la", "l'": "fr_l", "les": "fr_l"}
 
 DENKFOUTEN = {
@@ -294,7 +294,7 @@ class Woorden(Onderwerp):
         return None
 
     def gat(self, w, v, plan, andere):
-        """Moeilijk: de Franse zin met een gat, met het Nederlandse woord als aanwijzing (de vader, 16/12: anders
+        """Moeilijk: de Franse zin met een gat, met het Nederlandse woord als aanwijzing (de ontwikkelaar, 16/12: anders
         passen er vaak meer keuzes, "Le ___ dort."), en de keuzes in de vorm van de zin ("Mon ___ (neef) a douze
         ans." met cousin, frère, garçon, grand-père)."""
         m = plan[0]

@@ -1,7 +1,7 @@
 # Frans in het Frans: minder Nederlands naarmate het moeilijker wordt (#180)
 
 **Status:** afgewerkt: gebouwd in 0.99.9–0.99.14 (therif0/leeravontuur#204–therif0/leeravontuur#209; de antwoorden van
-de vader: 16/12/2026); therif0/leeravontuur#180 is gesloten.
+de ontwikkelaar: 16/12/2026); therif0/leeravontuur#180 is gesloten.
 
 ## Hervatten
 Lees "Gekozen (16/12)" en "Fasen" hieronder. Elke fase is een eigen versie, branch en pull request; samenvoegen als de
@@ -12,10 +12,10 @@ niveaus in tmux) vond 3 dingen, opgelost in 0.99.14: foute keuzes van een andere
 Nederlandse zin onder Être en avoir op Moeilijk, "Jij:" in een gesprekje op Moeilijk.
 
 ## Waarom
-De vader (14/12, na een test van Cultuur met de zoon): "De module is goed in elkaar gestoken, maar nog te veel vanuit
+De ontwikkelaar (14/12, na een test van Cultuur met het testkind): "De module is goed in elkaar gestoken, maar nog te veel vanuit
 het Nederlands uitgewerkt. De bedoeling is dat ze Frans leren."
 
-## Gekozen (de vader, 14/12)
+## Gekozen (de ontwikkelaar, 14/12)
 - **Makkelijk:** het Nederlands mag nog (de opdracht).
 - **Normaal:** stukken minder Nederlands.
 - **Moeilijk:** 100 % in het Frans.
@@ -28,7 +28,7 @@ Vier soorten Nederlands, op alle niveaus hetzelfde:
 | **A. De opdracht** (een vaste zin) | bijna overal | "Vul aan:", "Welk lidwoord past?", "Maak ontkennend:", "Zet de stukken in de juiste volgorde:", "Vervoeg 'aimer'", "Welke tijd?", "Typ het woord op de plaats van [?]." | klein: ± 25 vaste zinnen, op één plaats in de kern |
 | **B. De vertaling tussen haakjes** | Lidwoorden, Voornaamwoorden, Zinnen | "Je mange un peu ___ fromage. (Ik eet een beetje kaas.)", "___ couleur (mijn kleur; la couleur)" | klein: het veld `zin_nl`/`nl` bestaat al; per soort beslissen of het nodig is |
 | **C. Een vraag in het Nederlands** | Cultuur (83 kaartjes), Korte teksten (18 teksten), Raad het woord | "Wat is 'la Marseillaise'?", "Hoeveel eieren heb je nodig?" | groot: per kaartje een Franse vraag (en Franse keuzes, en het weetje) |
-| **D. Nederlands als leerstof** | Woordenschat ("Hoe zeg je 'de fles' in het Frans?", "Wat betekent 'thé'?"), Naar het Frans, Naar het Nederlands | het Nederlandse woord of de zin zelf | een andere vorm van de vraag (zie hieron## Gekozen (de vader, 16/12)
+| **D. Nederlands als leerstof** | Woordenschat ("Hoe zeg je 'de fles' in het Frans?", "Wat betekent 'thé'?"), Naar het Frans, Naar het Nederlands | het Nederlandse woord of de zin zelf | een andere vorm van de vraag (zie hieron## Gekozen (de ontwikkelaar, 16/12)
 1. **Per niveau**: het niveau dat het kind kiest (Makkelijk, Normaal, Moeilijk) beslist, niet zijn leerjaar.
 2. **De hulp op Moeilijk eerst in het Frans**, met een schakelaar naar het Nederlands: de tips (F1), de melding na een
    fout en de uitleg "Zo kan het". De spiekbrief blijft Nederlands (ze is de samenvatting van de regels).
@@ -74,7 +74,7 @@ aan, Choisis = kies, Traduis = vertaal …).
 4. **0.99.13 Korte teksten en Raad het woord in het Frans** (C).
 5. **0.99.14 Woordenschat op Moeilijk** (D) en **controle** (PDCA): de hele Frans-tour in tmux op 3 niveaus, de
    testlijst bijgewerkt, #180 dicht.
-   Gekozen (de vader, 16/12): het Nederlandse woord als aanwijzing in het gat ("Mon ___ (neef) a douze ans."),
+   Gekozen (de ontwikkelaar, 16/12): het Nederlandse woord als aanwijzing in het gat ("Mon ___ (neef) a douze ans."),
    anders passen er vaak meer woorden.
 
 Hoort bij: issue #180.

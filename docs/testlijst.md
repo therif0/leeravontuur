@@ -234,7 +234,7 @@ de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.0.0.
   --ontgrendel HV-…` geeft de ontgrendelcode; plakken: "✔ Het wachtwoord is gewist". Dezelfde code een tweede keer
   (na een nieuw wachtwoord) werkt niet meer.
 
-## 6b. Licenties (pas als de vader ze aanzet; nu uitgeschakeld)
+## 6b. Licenties (pas als de ontwikkelaar ze aanzet; nu uitgeschakeld)
 - [ ] Zonder licentie: "Demo" op het titelscherm; alleen de demo-domeinen zijn open, de rest staat grijs met "in de
   volledige versie". Eén kind kan oefenen.
 - [ ] Ouder/leraar: alleen **Licentie**. Een sleutel plakken (`tools/licentie_maken.py`): "✔ Geldige licentie …", daarna is

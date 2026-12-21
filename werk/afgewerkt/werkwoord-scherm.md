@@ -1,6 +1,6 @@
 # Werkwoordspelling in vakken (schermen 1.0, fase 6b): de schets ★
 
-**Status:** gebouwd in 0.36.0 (branch `schermen-6b-werkwoordspelling`). **Gekozen:** de vader 5/12, alle 7
+**Status:** gebouwd in 0.36.0 (branch `schermen-6b-werkwoordspelling`). **Gekozen:** de ontwikkelaar 5/12, alle 7
 aanbevelingen hieronder. Afwijkingen bij het bouwen: 't kofschip staat er bij de verleden tijd zwak **en** het
 voltooid deelwoord (zoals nu, dat is "zoals nu" uit vraag 1); in Stappen heet de stap "zwak/sterk" (past in de smalle
 kolom op 80×24).
@@ -20,7 +20,7 @@ hetzelfde uitzien.
 - **Gevonden:** een regel "✔ één · stam: bak · 't kofschip: -te".
 - **Tab** = meteen de vorm typen, en terug. Op Moeilijk typ je altijd meteen.
 
-## Gekozen (eerdere keuzes van de vader)
+## Gekozen (eerdere keuzes van de ontwikkelaar)
 - **De vakken zoals 6a:** de reeks bovenaan, Vraag links, Tip en de Leerstof eronder, het maatje en Stappen rechts.
   (inventaris 22/11, Zinsdelen 0.35.0)
 - **Tab blijft:** wisselen tussen stap voor stap en meteen typen. (schermen.md, fase 6)

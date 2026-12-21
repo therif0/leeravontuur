@@ -1,5 +1,5 @@
 """De bouwstenen van de schermen 1.0 (werk/afgewerkt/schermen.md, fase 2): de indeling, en elk invoer-object en elk model past in
-zijn vak, op elke grootte (80×24, 120×40 en 240×67: de tty van de zoon)."""
+zijn vak, op elke grootte (80×24, 120×40 en 240×67: de tty van het testkind)."""
 
 import random
 import unittest

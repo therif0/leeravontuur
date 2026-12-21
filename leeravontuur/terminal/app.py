@@ -287,7 +287,7 @@ class App:
                 if self.opslag.probleem:
                     info.append(self.opslag.probleem)
                 te_herhalen = len(self.aan_de_beurt())
-                # in groepen, zoals in een spel (de vader, 0.23): kopjes vóór de vakken, "jij" en feedback
+                # in groepen, zoals in een spel (de ontwikkelaar, 0.23): kopjes vóór de vakken, "jij" en feedback
                 keuzes = [("▶ Verder", self.voorstel()[0], lambda: self.voorstel()[1]()),
                           (f"Herhalen ({te_herhalen})", "herhaalvragen en gemengd oefenen", self.herhalen)]
                 koppen = {len(keuzes): "VAKKEN"}

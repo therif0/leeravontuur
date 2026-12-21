@@ -71,7 +71,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   Nieuwe onderdelen: tests controleren het raster, het gezicht, de ankers en combinaties van de lagen.
 
 ## De vaste werkwijze
-- **Spiekbrief = Leerstof** (de vader, 3/12/2026; in het programma sinds 0.35.1): het kind en de ouder lezen overal
+- **Spiekbrief = Leerstof** (de ontwikkelaar, 3/12/2026; in het programma sinds 0.35.1): het kind en de ouder lezen overal
   "Leerstof". In de code blijft de naam `spiekbrief` (klassen, methodes, `Hulp.spiekbrief`, de toets `SPIEK_TOETS`):
   bewaarde ids en namen worden niet hernoemd. Een nieuwe tekst op het scherm zegt dus "leerstof".
 - **De vaste werkwijze** (elke oefening dezelfde, zodat het kind niet verloren loopt): lees, klad (`Tab`), antwoord;
@@ -182,7 +182,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - **Wachtwoord vergeten** (0.99.15, `kern/herstel.py`): vraag en antwoord via Solve It Now. `--wachtwoord-vergeten`
   toont een willekeurige vraagcode (`HV-…`, bewaard in `algemeen` als `herstel_vraag`); de ontgrendelcode (`HO1-…`) is
   een Ed25519-handtekening over `leeravontuur-herstel-1:` + de vraag, gemaakt met `tools/licentie_maken.py
-  --ontgrendel` en de geheime sleutel (alleen bij de vader). Het programma kent alleen `herstel.PUBLIEKE_SLEUTEL`
+  --ontgrendel` en de geheime sleutel (alleen bij de ontwikkelaar). Het programma kent alleen `herstel.PUBLIEKE_SLEUTEL`
   (vast in de code, geen omgevingsvariabele). Klopt de code, dan worden het wachtwoord en de vraag gewist (eenmalig).
   Rapporten en export zitten in `kern/rapporten.py` (geeft regels met rollen terug; ook het logboek:
   `antwoorden_lijst`, `punten_regels`, `zet_in_herhaalbak` voor Ouder/leraar › Antwoorden, #24); het deel ouder/leraar in
@@ -240,7 +240,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 ## Taal
 - Een object met eigen stappen (Zinsdelen, Werkwoordspelling, later Woordsoorten) erft van
   `terminal/stappenhulp.StappenHulp` (tips per stap, spiekbrief, de schakelaars van de `Hulp`).
-- **Taal** (0.25, het plan in `docs/taal.md`; de vader: thuis het katholieke leerplan):
+- **Taal** (0.25, het plan in `docs/taal.md`; de ontwikkelaar: thuis het katholieke leerplan):
   - `kern/taal/zinnen.py`: `Zin` (woorden met hun woordsoort + `Deel`en; volledig ontleed, de pv hoort bij het
     gezegde) en de **haakjes** (`[o De juf] [pv geeft] [lv een boek].`, `lees_haakjes`/`Zin.haakjes`), met fouten in
     gewone taal;
@@ -285,7 +285,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   `normaal` (kleine letters, ’ → ', œ → oe, geen spatie na l'), het lidwoord (`lidwoord`, `kaal`) en `gelijk(a, b,
   accenten)`. In de ASCII-modus (`SP.ZONDER_TEKENS`) tellen de accenten niet mee. Geen toetsenbord heeft œ:
   `snelcode` roept `oe_woord` op, dat een heel woord uit `OE_WOORDEN` (soeur, coeur, oeuf …) meteen met œ schrijft
-  (0.77, de vader); poème of Noël blijven zoals ze zijn, in ASCII gebeurt het niet.
+  (0.77, de ontwikkelaar); poème of Noël blijven zoals ze zijn, in ASCII gebeurt het niet.
 - **Woordenschat** (`kern/frans/woordenschat.py`): één onderwerp per thema (`frans.woordenschat.<thema>`) uit één lijst
   (`inhoud/frans/woorden.json`, gemaakt en nagekeken als tabel, zie werk/afgewerkt/frans/woordenschat.md). Elk woord
   staat in een Franse en een Nederlandse zin; `fz`/`nz` = het woord zoals het in de zin staat (ook juist: *mange* = eet), `ook` =
@@ -414,7 +414,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   maand, bw_tijd, weer, richting …), dan `gat_woorden` (3 foute woorden uit hetzelfde thema,
   niet boven het niveau, met een andere vorm). Dezelfde woorden gaan naar de gewone vraag (`_vraag(..., andere)`),
   zodat F4 dezelfde keuzes in het Nederlands toont; `gat()` zet de Moeilijk-vorm: de zin met `GAT` en `(nz)` als
-  aanwijzing (de vader, 16/12) en `T.opties_in` naar `gat_vorm(x)`. `diagnose` herkent een Franse gat-keuze
+  aanwijzing (de ontwikkelaar, 16/12) en `T.opties_in` naar `gat_vorm(x)`. `diagnose` herkent een Franse gat-keuze
   (`ander_gat`); `tips` geeft op Moeilijk `TIPS["gat"]`. `TestWoordenschatGat` bewaakt het.
 - **Moeilijk = 100 % Frans, ook buiten de vraag** (0.99.14): `T.met_vertaling(v)` beslist of een Nederlandse zin
   onder een Franse zin staat (Être en avoir: niet op Moeilijk tot F4). De schakelaar zet naast `VELDEN` ook de
@@ -543,15 +543,15 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   **V** vrij, **S** spiekbrief, **T** 60 s (alleen als de timer zichtbaar is), **Z** 20 sommen, **H** tabel-oefening;
   ook als kleine letter; een letter die niet geldt, doet niets. De voetregel toont alleen de toetsen van het
   gemarkeerde onderwerp en is klikbaar. Na een oefening of spiekbrief sta je terug op hetzelfde onderwerp.
-- Hoogstens **10 items per menu** (cijfertoetsen 1–9 en 0; test). Het hoofdmenu (0.23, de vader) staat in groepen
+- Hoogstens **10 items per menu** (cijfertoetsen 1–9 en 0; test). Het hoofdmenu (0.23, de ontwikkelaar) staat in groepen
   met kopjes (`Scherm.menu(koppen=, grijs=)`): ▶ Verder, Herhalen · VAKKEN (Wiskunde, Taal, Frans (0.66); grijs wat
   `CU.BINNENKORT` is; Leerstof = de spiekbrieven, met eerst "Welk vak?" als meer vakken spiekbrieven hebben) · JIJ
   (Mijn avatar, Winkel) · FEEDBACK (Zeg het ons) · Stoppen (toets 0): 10 keuzes, het menu is vol. Vóór er meer
-  bijkomt (Examens, Avontuur) eerst met de vader een oplossing kiezen.
+  bijkomt (Examens, Avontuur) eerst met de ontwikkelaar een oplossing kiezen.
   Verder: een reeks die tot het resultaat komt, is "af" (`App.oefening_af`); dan stelt Verder eerst herhalen voor.
   Herhalen is een menu (0.24): Mijn herhaalvragen (`App.herhaalvragen`) en Gemengd oefenen (`schermen/gemengd.py`).
 - Spiekbrieven met dezelfde titel binnen een domein worden één keer getoond, dus dezelfde titel = dezelfde
   spiekbrief (test).
 - Instellingen: het kind kiest in Mijn avatar › **Schermkleuren** (L); de rest staat per kind bij de ouder
   (Ouder/leraar › Kinderen › kind › **Weergave**). Er is geen menu Opties meer.
-- Over de indeling van de menu's beslist de vader: eerst een voorstel, dan bouwen.
+- Over de indeling van de menu's beslist de ontwikkelaar: eerst een voorstel, dan bouwen.

@@ -1,10 +1,10 @@
 # Verdergaan na een onverwacht einde (1.1)
 
-**Status:** idee (de vader, 15/12/2026): voor 1.1.0, na 1.0.0. Nog niet bouwen: eerst samen een zuinige aanpak
+**Status:** idee (de ontwikkelaar, 15/12/2026): voor 1.1.0, na 1.0.0. Nog niet bouwen: eerst samen een zuinige aanpak
 kiezen.
 
 ## Waarom
-De vader (15/12): als het kind het programma met geweld verlaat (het venster sluit, de computer valt uit, het
+De ontwikkelaar (15/12): als het kind het programma met geweld verlaat (het venster sluit, de computer valt uit, het
 programma wordt afgesloten), dan toont het startscherm bij het heropenen gewoon "verder", en het kind komt meteen
 terug waar het was.
 

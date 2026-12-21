@@ -23,7 +23,7 @@ woorden staan los. Een `|` scheidt de deelzinnen; zonder `|` delen de pv's één
 import re
 from dataclasses import dataclass, field
 
-# de zinsdelen, in de volgorde van de stappen (de vader, 7/11: pv → o → lv → mv; op Moeilijk komt de rest erbij)
+# de zinsdelen, in de volgorde van de stappen (de ontwikkelaar, 7/11: pv → o → lv → mv; op Moeilijk komt de rest erbij)
 ZINSDELEN = {
     "pv": "persoonsvorm",
     "o": "onderwerp",

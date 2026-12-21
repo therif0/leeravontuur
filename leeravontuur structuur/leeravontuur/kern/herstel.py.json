@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "kern",
  "lines": 103,
- "source_sha256": "e870ed41b4be4a1d2b37260e78b229bd0f72544592a425100e848891267f5f7e",
+ "source_sha256": "2eba211e8ad6c37f47abeaf6f0df5925c9328fdad1f9951ea14a610e3393efcf",
  "purpose": "Unlocking the parent/teacher password through Solve It Now: a random challenge code shown by the program, and an Ed25519-signed unlock code that only Solve It Now can make.",
  "details": "--wachtwoord-vergeten (leeravontuur/__main__.py) shows a challenge (HV-…, 8 random bytes, stored in the algemeen table as herstel_vraag, reused until unlocked). tools/licentie_maken.py --ontgrendel signs 'leeravontuur-herstel-1:' + the challenge with the developer's secret key (same key pair as the licences, domain-separated) and prints HO1-… . The program only holds PUBLIEKE_SLEUTEL (fixed in the code, no environment variable). A valid code wipes the password and the challenge, so each code works once. Checking never raises.",
  "module_docstring": "Het ouderwachtwoord ontgrendelen via Solve It Now: vraag en antwoord (werk/afgewerkt/naar-1.0.md).",
@@ -198,7 +198,7 @@
     {"caller": "tests/test_herstel.py::TestCodes.test_vragen_zijn_willekeurig", "lines": [38]},
     {"caller": "tests/test_herstel.py::TestCodes.test_zonder_publieke_sleutel_kan_niets", "lines": [64]},
     {
-     "caller": "tests/test_herstel.py::TestHetProgrammaVanDeVader.test_ontgrendel_maakt_een_code_die_klopt",
+     "caller": "tests/test_herstel.py::TestHetProgrammaVanDeOntwikkelaar.test_ontgrendel_maakt_een_code_die_klopt",
      "lines": [211]
     }
    ]
@@ -289,7 +289,7 @@
     {"caller": "tests/test_herstel.py::TestCodes.test_valse_codes_kloppen_nooit", "lines": [51, 52, 54]},
     {"caller": "tests/test_herstel.py::TestCodes.test_zonder_publieke_sleutel_kan_niets", "lines": [67, 69]},
     {
-     "caller": "tests/test_herstel.py::TestHetProgrammaVanDeVader.test_ontgrendel_maakt_een_code_die_klopt",
+     "caller": "tests/test_herstel.py::TestHetProgrammaVanDeOntwikkelaar.test_ontgrendel_maakt_een_code_die_klopt",
      "lines": [215]
     }
    ]

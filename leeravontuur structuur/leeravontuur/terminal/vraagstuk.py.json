@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 564,
- "source_sha256": "363bc61a06a74755042d6d8a206622b73af16d38c7c23b8f37c3e1d432abd553",
+ "source_sha256": "c69ef4a37fc51d4e90a16c503ec63ae77e45f77de011b329109f865e3a2e390f",
  "purpose": "Input objects for word problems: the four-step solver (read, plan, calculate in the klad, check), the 'Speurneus' (find the wrong line) and the multiple-choice 'kan dat kloppen' question.",
  "details": "Three input-object classes plug into terminal/oefenaar.py through the INVOER table: VraagstukInvoer ('vraagstuk'), SpeurInvoer ('speur') and KeuzeInvoer ('keuze'). All draw their own question text (eigen_tekst), handle F1 themselves (eigen_tip) and have no generic second chance (geen_tweede_kans); VraagstukInvoer gives its own single second chance at the answer step. The story, the model and the checking logic live in kern (kern/verhaal.py, kern/wiskunde/vraagstukken.py); this file only draws the story in a frame with clickable numbers, runs the four steps (LEES, PLAN, REKEN, CONTROLE), and collects what the Oefenaar stores with the answer (`extra`: tips, klad lines, first wrong answer, which givens were marked). The Oefenaar reads these objects through duck typing (attributes such as melding, fouten, uitleg_na, extra, hint, cursor_pos), so those names must stay.",
  "module_docstring": "Een vraagstuk oplossen in 4 stappen (Oplossen): Lees (gegeven en gevraagd), Plan, Reken (klad) en Controle (antwoord).",

@@ -6,7 +6,7 @@
 ## Plan: wat de bronbestanden vragen, naast wat er is
 | Bron (L5–L6, minimumdoelen Frans) | Gebouwd in | Gat? |
 |---|---|---|
-| [woordenschat](woordenschat.md) (6-10.6.1–3: woorden, lexicale structuren) | F1 (8 thema's, 379 woorden), F2 (getallen, woordveld, structuren) | – (de vergelijking met Bijlage 1 wacht op de vader: #161) |
+| [woordenschat](woordenschat.md) (6-10.6.1–3: woorden, lexicale structuren) | F1 (8 thema's, 379 woorden), F2 (getallen, woordveld, structuren) | – (de vergelijking met Bijlage 1 wacht op de ontwikkelaar: #161) |
 | [lidwoorden-naamwoorden](lidwoorden-naamwoorden.md) (6-10.5.1, 6-10.7.2–3, 6-10.7.6) | F2 (lidwoord, deelaanduidend, samentrekking, bijvoeglijk, structuren) | **deels:** de markeerders *schrijven* ja, *aanduiden* niet → #179 (na 0.99.0) |
 | [werkwoorden](werkwoorden.md) (6-10.3.6, 6-10.5.1, 6-10.7.4, 6-10.7.6) | F3 (être, avoir, -er, aller, faire, de tabel), F4 (futur proche, passé composé, welke tijd?, omzetten) | – |
 | [voornaamwoorden](voornaamwoorden.md) (6-10.7.6) | F5 (onderwerp, beklemtoond, bezittelijk, aanwijzend, vragend, lijdend voorwerp) | – |
@@ -55,10 +55,10 @@
   betekenis, zoals "nu" en "de nabije toekomst"; de tips zeggen al "ik heb gespeeld"); *c'est moi* (komt in geen
   oefening voor); de elisie-tips (zeggen al "voor een klinker"); *t-shirt* (zo schrijft het Frans het, T-shirt in
   het Nederlands).
-- **A5 · œ typen (de vader, 14/12):** typ oe, en in een woord met œ (sœur, cœur, œuf …) wordt het vanzelf œ
+- **A5 · œ typen (de ontwikkelaar, 14/12):** typ oe, en in een woord met œ (sœur, cœur, œuf …) wordt het vanzelf œ
   (`accenten.oe_woord`, na elke toets via `snelcode`); niet in ASCII.
-- **A6 · Merci (de zoon testte, 14/12):** *dank u* was al juist; nu ook *dankjewel/dankuwel*. *dankje* en *danku* aan
-  elkaar = denkfout `fr_nl_los` ("Bijna!", tweede kans). De vader kijkt in de antwoordenlijst wat er echt getypt werd.
+- **A6 · Merci (het testkind testte, 14/12):** *dank u* was al juist; nu ook *dankjewel/dankuwel*. *dankje* en *danku* aan
+  elkaar = denkfout `fr_nl_los` ("Bijna!", tweede kans). De ontwikkelaar kijkt in de antwoordenlijst wat er echt getypt werd.
 - **Issues:** #179 (markeerders aanduiden, nooit aangemaakt in F2).
 
 ## Fasen

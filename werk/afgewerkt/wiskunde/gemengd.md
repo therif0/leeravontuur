@@ -7,7 +7,7 @@ Het kind (15/12): "Waarom kan ik bij Cijferen niet gemengd kiezen? Het is of som
 staartdelen." Taal en Frans hebben een **Gemengd** onderaan elk domein; Wiskunde niet (alleen via Herhalen › Gemengd
 oefenen, met het thema Cijferen aangevinkt).
 
-## De keuze van de vader (15/12)
+## De keuze van de ontwikkelaar (15/12)
 - Gemengd onderaan **elk** domein van Wiskunde, niet alleen Cijferen.
 
 ## Hoe (kleine keuzes van Claude)

@@ -1,7 +1,7 @@
 """Taal › Begrijpend lezen (T8, 0.62; werk/afgewerkt/taal/begrijpend-lezen.md): een leestekst met vragen. Zonder
 curses.
 
-De teksten staan in inhoud/taal/lezen/teksten.json (Claude schreef ze, een reviewer keek ze na, de vader leest ze na).
+De teksten staan in inhoud/taal/lezen/teksten.json (Claude schreef ze, een reviewer keek ze na, de ontwikkelaar leest ze na).
 Een reeks = één tekst: al zijn vragen na elkaar (Oefenaar: `reeks_vragen`), en na een vraag met "waar": true meteen
 "Waar staat het?": het kind duidt de zin aan waar het antwoord staat (terugzoeken).
 - Een meerkeuzevraag bij de tekst: invoer "leestekst" (zoals de meerkeuze: geen tweede kans, raden is te makkelijk).

@@ -1,7 +1,7 @@
 """De werkwoordmachine: een zin met een gat, het denkschema in stappen (Taal › Werkwoordspelling, docs/taal.md). Een
 invoer-object voor terminal/oefenaar.py, zoals de zinsontleder (extra, uitleg_na).
 
-De vader (10/11):
+De ontwikkelaar (10/11):
 - stap voor stap zoals bij Zinsdelen: wie doet het, de stam, de regel ('t kofschip), dan de vorm typen;
 - **Tab** = meteen de vorm typen (en terug); op Moeilijk typ je altijd meteen;
 - een fout geeft een uitleg die bij de fout past en een tweede kans; daarna het juiste antwoord.

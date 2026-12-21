@@ -1,12 +1,12 @@
 # De oude schermen weg: één codepad, een slanke app
 
-**Status:** gebouwd (0.38.0–0.40.0, samengevoegd 6/12/2026: therif0/leeravontuur#92, #93). Doel van de vader: "de oude schermen weg en de app
-weer slank". Dit is fase 8 van `werk/afgewerkt/schermen.md` ("Beta → iedereen"); de voorwaarde daar ("de zoon oefende een tijd
-op de nieuwe schermen") vervalt: de vader beslist nu.
+**Status:** gebouwd (0.38.0–0.40.0, samengevoegd 6/12/2026: therif0/leeravontuur#92, #93). Doel van de ontwikkelaar: "de oude schermen weg en de app
+weer slank". Dit is fase 8 van `werk/afgewerkt/schermen.md` ("Beta → iedereen"); de voorwaarde daar ("het testkind oefende een tijd
+op de nieuwe schermen") vervalt: de ontwikkelaar beslist nu.
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** klaar. Alle fasen A–D zijn samengevoegd; het vervolg is de audit `werk/afgewerkt/consistentie.md`.
-- **Wacht op de vader:** niets (de release van 0.40.0: `release-0.40.0.sh`, de sessie mocht geen tag maken).
+- **Wacht op de ontwikkelaar:** niets (de release van 0.40.0: `release-0.40.0.sh`, de sessie mocht geen tag maken).
 - **Bewijs:** de volledige suite, de lange aapjestest (`LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=20
   LEERAVONTUUR_AAP_RONDES=3`, `-p test_stabiliteit.py`), de Gemengd-aapjestest (`-p test_gemengd.py -k aapjes`) en de
   beelden vergeleken met de vorige fase (NepScherm, vaste seed, 80×24 en 120×40).
@@ -71,26 +71,26 @@ kring van imports); de tip-code van zinsdelen/werkwoord was al samen (`stappenhu
 - De dubbele tip-code van zinsdelen/werkwoord samen (`werk/afgewerkt/opruimen.md`, punt 1 en 2), als ze er dan nog is.
 - Documenten: `docs/architectuur.md`, de structuurkaart (`leeravontuur structuur/`), CLAUDE.md,
   `werk/afgewerkt/schermen.md` (fase 8 ✔), `docs/testlijst.md`.
-- **Compact-regel** (de vader, 6/12): in CLAUDE.md één regel die naar het actieve werkbestand wijst (Status: in
+- **Compact-regel** (de ontwikkelaar, 6/12): in CLAUDE.md één regel die naar het actieve werkbestand wijst (Status: in
   aanbouw, het blok "Hervatten" en de regel "Nu"); in `werk/README.md` het vaste blok Hervatten als sjabloon (Nu,
-  Wacht op de vader, Bewijs, Valkuilen).
-- Daarna: de audit `werk/afgewerkt/consistentie.md` (taak van de vader, 6/12: inventaris, fasen, vragen; stoppen, bouwen pas na
+  Wacht op de ontwikkelaar, Bewijs, Valkuilen).
+- Daarna: de audit `werk/afgewerkt/consistentie.md` (taak van de ontwikkelaar, 6/12: inventaris, fasen, vragen; stoppen, bouwen pas na
   "actie").
 
 Daarna (apart, als issue of eigen werkbestand): #85, #86 (kleine dingen op de nieuwe schermen), fase 7.
 
-## Beslist (de vader, 6/12)
-- A, B, C, D als "grotere stukken": één akkoord, een PR per versie, **stoppen na B** (de vader test met de zoon),
+## Beslist (de ontwikkelaar, 6/12)
+- A, B, C, D als "grotere stukken": één akkoord, een PR per versie, **stoppen na B** (de ontwikkelaar test met het testkind),
   dan C en D in één keer.
 - B haalt "Nieuwe schermen" uit het ouderdeel (geen terugweg).
-- Fase 7 (menu's, leerstof, Snelrekenen, einde van een reeks): **geparkeerd**, eigen verbeteringen later (de vader
+- Fase 7 (menu's, leerstof, Snelrekenen, einde van een reeks): **geparkeerd**, eigen verbeteringen later (de ontwikkelaar
   heeft zijn ideeën op papier).
 - Versies 0.38.0 … 0.40.0; **alleen een release voor 0.40.0** (de laatste), geen tussenreleases.
 
-## Vragen voor de vader (met aanbeveling) — beantwoord, zie Beslist
+## Vragen voor de ontwikkelaar (met aanbeveling) — beantwoord, zie Beslist
 1. **Volgorde en stoppunten:** A, B, C, D na elkaar als "grotere stukken" (één akkoord, een PR per versie, één
    verslag op het einde)? *Aanbeveling:* ja, maar **stop na B** (dan gebruikt iedereen alleen nog de nieuwe
-   schermen; jij test even met de zoon), en C+D daarna in één keer.
+   schermen; jij test even met het testkind), en C+D daarna in één keer.
 2. **"Nieuwe schermen" uit het ouderdeel halen** in B (de ouder kan niet meer terug)? *Aanbeveling:* ja; een
    terugweg houden betekent de oude code houden.
 3. **Fase 7** (menu's, leerstof, Snelrekenen, einde van een reeks in de nieuwe stijl) hoort **niet** bij dit plan?

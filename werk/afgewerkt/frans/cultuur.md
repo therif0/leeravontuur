@@ -25,7 +25,7 @@ Geschikt voor korte quizvragen en als verrijking tussen de oefeningen.
 ## Leerstof
 - Een kaartje van de francofonie in woorden (geen landkaart in de terminal) en de 3 landstalen.
 
-## Gekozen (Claude, zelfstandig, 13/12/2026; de vader kijkt na)
+## Gekozen (Claude, zelfstandig, 13/12/2026; de ontwikkelaar kijkt na)
 De vraag bij elke keuze: wat is de beste ervaring voor een kind van 10–12 dat net Frans begint?
 
 ### 1. Cultuur (domein `frans.cultuur`, 3 onderwerpen + Gemengd)
@@ -79,4 +79,4 @@ Cultuur: de gewone meerkeuze. Van buiten leren: de vraag op de band ("Welk woord
   menu) · [x] 4. Bewijs (suite, aapjes, tmux, /code-review) · [ ] 5. PR, samenvoegen, #141
 
 ## Open vragen
-- Geen (zelfstandig gekozen; de vader kijkt de weetjes en teksten na in de PR).
+- Geen (zelfstandig gekozen; de ontwikkelaar kijkt de weetjes en teksten na in de PR).

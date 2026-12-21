@@ -49,7 +49,7 @@ class TestGeneratoren(unittest.TestCase):
                     self.controleer(o, v)
 
     def test_plaatswaarde_de_bedoelde_cijfer_valt_op(self):
-        """"Hoeveel is de 2 waard?": een cijfer mag er meer keren in staan (de vader, #75); de bedoelde valt op
+        """"Hoeveel is de 2 waard?": een cijfer mag er meer keren in staan (de ontwikkelaar, #75); de bedoelde valt op
         (Vraag.nadruk), en wat die waard is, is het antwoord."""
         o = next(o for o in G.ALLE if o.id == "wiskunde.getallen.plaatswaarde")
         dubbel = 0

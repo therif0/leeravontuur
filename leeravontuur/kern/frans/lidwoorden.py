@@ -150,7 +150,7 @@ class Lidwoord(_Lidwoorden):
     def tekst(self, k):
         return f"Welk lidwoord past?   ___ {k['woord']}   ({k['nl']})"
 
-    # de Nederlandse betekenis zegt welk soort lidwoord (de vader, het huis / een huis): in het Frans dezelfde hint
+    # de Nederlandse betekenis zegt welk soort lidwoord (de ontwikkelaar, het huis / een huis): in het Frans dezelfde hint
     HINT = {"bepaald": "le, la, l' ou les?", "onbepaald": "un, une ou des?"}
 
     def frans(self, k, v, taal):

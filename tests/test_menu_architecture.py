@@ -1,5 +1,5 @@
 """Bewaakt de vaste menustructuur: het leerplan (terminal/curriculum) is de enige bron van de menu's.
-Deze tests nooit afzwakken of overslaan om een wijziging te laten slagen; vraag het eerst aan de vader."""
+Deze tests nooit afzwakken of overslaan om een wijziging te laten slagen; vraag het eerst aan de ontwikkelaar."""
 
 import ast
 import os

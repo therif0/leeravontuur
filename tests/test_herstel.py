@@ -201,7 +201,7 @@ class TestHetScherm(unittest.TestCase):
         self.assertIn("Solve It Now", ouder.VERGETEN)
 
 
-class TestHetProgrammaVanDeVader(unittest.TestCase):
+class TestHetProgrammaVanDeOntwikkelaar(unittest.TestCase):
     """tools/licentie_maken.py --ontgrendel (met een geheime sleutel buiten de repo)."""
 
     def test_ontgrendel_maakt_een_code_die_klopt(self):

@@ -1,12 +1,12 @@
 # Leeravontuur structuur: een kaart van de hele code
 
-**Status:** gebouwd (23/11/2026, "actie" van de vader); bijgewerkt voor 0.43.3, 0.45.1 (8/12), 0.99.8 (#202) en 0.99.14 (#209). Wacht op het nakijken door de vader.
+**Status:** gebouwd (23/11/2026, "actie" van de ontwikkelaar); bijgewerkt voor 0.43.3, 0.45.1 (8/12), 0.99.8 (#202) en 0.99.14 (#209). Wacht op het nakijken door de ontwikkelaar.
 
 ## Waarom
-De vader wil de code van Claude tot in detail kunnen nakijken: elk bestand, elke klasse, elke functie en wie wie
+De ontwikkelaar wil de code van Claude tot in detail kunnen nakijken: elk bestand, elke klasse, elke functie en wie wie
 aanroept, in een vaste structuur, zonder dat hij iets hoeft te vragen of in te vullen.
 
-## Gekozen (de vader, 23/11)
+## Gekozen (de ontwikkelaar, 23/11)
 - Een map **`leeravontuur structuur/`** in de repo (met een spatie, zoals gevraagd) met voor **elk bestand een
   JSON-tegenhanger** op dezelfde plaats: `<pad>.json` (bv. `leeravontuur/kern/klad.py.json`).
 - **Claude schrijft alle uitleg zelf, met de hand, in één keer.** Niet: een script dat de uitleg maakt.
@@ -14,7 +14,7 @@ aanroept, in een vaste structuur, zonder dat hij iets hoeft te vragen of in te v
   `index.json` als "gegenereerd, niet uitgelegd".
 - **Engels** (de sleutels ook). Dit is een uitzondering op "documenten in het Vlaams": de kaart is voor Claude en voor
   wie de code nakijkt.
-- **Geen onderhoudsscript en geen test**: de kaart wordt opnieuw gemaakt als de vader het vraagt.
+- **Geen onderhoudsscript en geen test**: de kaart wordt opnieuw gemaakt als de ontwikkelaar het vraagt.
 
 ## Hoe
 - De **feiten** (regelnummers, parameters, wie wie aanroept) haalt een wegwerphulpje uit de syntaxisboom van elk
@@ -31,17 +31,17 @@ aanroept, in een vaste structuur, zonder dat hij iets hoeft te vragen of in te v
    het schema, elke functie en klasse staat erin, elk doel van een aanroep bestaat), de pull request.
 
 ## Grenzen
-De uitleg is Claude's lezing van de code en kan fouten bevatten: de vader kijkt na. De kaart beschrijft `main` op het
+De uitleg is Claude's lezing van de code en kan fouten bevatten: de ontwikkelaar kijkt na. De kaart beschrijft `main` op het
 moment van de commit waarvan ze gemaakt is.
 
 ## Gecontroleerd
-Een controle (niet in de repo, op verzoek van de vader geen onderhoudsscript) bewees: elk van de 227 bestanden heeft een
+Een controle (niet in de repo, op verzoek van de ontwikkelaar geen onderhoudsscript) bewees: elk van de 227 bestanden heeft een
 tegenhanger; elke tegenhanger klopt met `schema.json`; elke functie, methode en klasse uit de syntaxisboom staat erin
 met de juiste regels; elke aanroep verwijst naar iets dat bestaat en heeft zijn spiegel (`called_by`); de sha256 van elk
 bestand klopt met het bestand op `main` (6f33a3b). Tien willekeurige functies zijn met de hand naast de code gelegd; drie
 uitleggen van tests werden daarna scherper gemaakt.
 
-## Gevonden tijdens het in kaart brengen (niets aangepast, de vader beslist)
+## Gevonden tijdens het in kaart brengen (niets aangepast, de ontwikkelaar beslist)
 1. `kern/selectie.py` `kies()` wordt nergens aangeroepen (dode code).
 2. `kern/wiskunde/cijferen.py` `_Cijferen.tip` zegt "Druk ? ... voor hulp bij die kolom", maar de hulptoets is F1
    (`terminal/rooster.py`): een kind kan een verkeerde tekst zien.

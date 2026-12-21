@@ -1,6 +1,6 @@
 # Rekentaal: een oefenbundel als voorbeeld voor oefeningen in het programma
 
-**Status:** idee, in overleg (3/12/2026). De vader gaf een oefenbundel en wil dat "zo'n oefeningen" in het programma
+**Status:** idee, in overleg (3/12/2026). De ontwikkelaar gaf een oefenbundel en wil dat "zo'n oefeningen" in het programma
 komen. Dit bestand beschrijft de bundel en doet een voorstel; er wordt niets gebouwd voor hij "actie" zegt.
 De PDF zelf staat niet in de repo (7,5 MB, en niet door ons gemaakt): zeg het als ze er toch in moet.
 
@@ -67,8 +67,8 @@ een opmaakfout in het bestand).
 4. **Elke dag eerst terughalen** ("Weet je het nog?"), dan nieuw, en een **test zonder kaarten** op het einde.
 5. **Woord ↔ teken**: het kind leest het woord (helft, dubbel, voor, na) en kiest de bewerking.
 
-## Voorstel (de vader beslist)
-Wiskunde is niet meer bevroren (de vader, 7/12; `docs/koers.md`); toch eerst de vragen, dan bouwen.
+## Voorstel (de ontwikkelaar beslist)
+Wiskunde is niet meer bevroren (de ontwikkelaar, 7/12; `docs/koers.md`); toch eerst de vragen, dan bouwen.
 
 **Vragen**
 1. **Wanneer?** Nu, als uitzondering voor deze oefeningen · of geparkeerd tot wiskunde v2 (`docs/todo.md`).
@@ -81,7 +81,7 @@ Wiskunde is niet meer bevroren (de vader, 7/12; `docs/koers.md`); toch eerst de 
 6. **Frans** (*deux heures et demie*): wachten tot het vak Frans bestaat, of de vergelijking al als tekst in de
    spiekbrief?
 
-**Aanbeveling (Claude):** 1 → geparkeerd tot na de examens en voor de wiskunde-v2, tenzij de vader het nu wil; 2 → een
+**Aanbeveling (Claude):** 1 → geparkeerd tot na de examens en voor de wiskunde-v2, tenzij de ontwikkelaar het nu wil; 2 → een
 domein **Rekentaal** met drie onderwerpen: *Half, voor en over* (met de anker-stap, bovenop de klok), *Voor en na
 bij getallen* (nieuw) en *Helft, dubbel, drievoud* (nieuw, met de omgekeerde vorm); 3 → alleen wat nieuw is; 4 → bewaren
 voor de Dagtaak; 5 → alleen de beschrijving; 6 → wachten.

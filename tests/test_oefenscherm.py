@@ -123,7 +123,7 @@ class TestScherm(Basis):
         self.assertEqual(rij["vaardigheid"], o.id)
 
     def test_geen_klad_bij_cijferen_tab_is_volgende_rij(self):
-        """De vader 22/11: Cijferen krijgt geen klad-kolom (het rooster is het rekenwerk); Tab houdt in het rooster zijn
+        """De ontwikkelaar 22/11: Cijferen krijgt geen klad-kolom (het rooster is het rekenwerk); Tab houdt in het rooster zijn
         betekenis (volgende rij)."""
         o = ONDERWERPEN["wiskunde.cijferen.vermenigvuldigen"]
         scherm, _ = self.speel([*naar(o, "Enter"), TAB], hoogte=40, breedte=120)

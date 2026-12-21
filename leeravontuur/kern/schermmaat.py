@@ -9,7 +9,7 @@ MATEN = (
     (80, 24, ("het kleinste: lange zinnen vallen soms weg,", "het klad staat onder de vraag")),
     (100, 30, ("beter: alleen bij Vraagstukken valt soms nog tekst weg",)),
     (120, 30, ("het klad staat altijd naast de vraag",)),
-    (120, 40, ("Optimale grootte. Beste ervaring.",)),  # de tekst van de vader (8/12)
+    (120, 40, ("Optimale grootte. Beste ervaring.",)),  # de tekst van de ontwikkelaar (8/12)
 )
 
 TITEL = "Venster"

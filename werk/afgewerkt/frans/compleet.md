@@ -12,8 +12,8 @@
 ## Wat en waarom
 Geen nieuwe functies: wat het kind merkt of wat open staat in mijlpaal 1, afwerken. Daarna de PDCA naar 1.0.0.
 
-1. **Geen herhaling meer (#182, de vader 14/12: "te veel repetitie").** Op "begin Frans" (leerjaar 4, het niveau
-   van de zoon) hadden 12 onderwerpen minder dan 12 kaartjes; Cultuur › Waar spreekt men Frans? maar 3. Een reeks
+1. **Geen herhaling meer (#182, de ontwikkelaar 14/12: "te veel repetitie").** Op "begin Frans" (leerjaar 4, het niveau
+   van het testkind) hadden 12 onderwerpen minder dan 12 kaartjes; Cultuur › Waar spreekt men Frans? maar 3. Een reeks
    is 10 vragen, dus kwam hetzelfde kaartje snel terug.
    - 86 nieuwe kaartjes: Cultuur 42 (Belgisch eerst: Rijsel, Duinkerke, *à tantôt*, *une praline*, *le déjeuner*,
      *le chicon*; wat de Fransen anders zeggen in de uitleg), en 44 op "begin Frans" in Antwoorden, Vragen, Ontkennen,
@@ -29,5 +29,5 @@ Geen nieuwe functies: wat het kind merkt of wat open staat in mijlpaal 1, afwerk
    nagekeken, dan meteen ook de kaart).
 5. **Samenvatting:** VERSIE 0.99.0, CHANGELOG (Taal en Frans in gewone taal), README; mijlpaal 1 sluiten.
 
-**Na 0.99.0 (geparkeerd, met akkoord van de vader):** #179 (markeerders aanduiden), #168 (uit het geheugen
+**Na 0.99.0 (geparkeerd, met akkoord van de ontwikkelaar):** #179 (markeerders aanduiden), #168 (uit het geheugen
 schrijven, tekst aanvullen, luisteren), #180 (Frans in het Frans, na de PDCA).

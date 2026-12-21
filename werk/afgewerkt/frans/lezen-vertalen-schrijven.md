@@ -41,7 +41,7 @@ het **onderwerp, de gedachtegang en specifieke informatie** te herkennen. Luiste
 | `fr_bn_plaats_na` | *un rouge vélo* | "De meeste bijvoeglijke naamwoorden (zoals de kleuren) staan in het Frans ná het woord." |
 | `fl_woord_voor_woord` | *Ik heb tien jaren.* | "Woord voor woord werkt hier niet: in het Frans en het Nederlands zeg je dit anders." |
 
-## Gekozen (Claude, autonoom, 13/12/2026; de vader kijkt na)
+## Gekozen (Claude, autonoom, 13/12/2026; de ontwikkelaar kijkt na)
 Een domein **Lezen en vertalen** met 4 onderwerpen (ids nooit hernoemen):
 | Onderwerp | id | Wat | Niveaus |
 |---|---|---|---|

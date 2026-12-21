@@ -42,8 +42,8 @@ voorvoegsel, achtervoegsel (L5). Niets hiervan zit in het programma.
 | `wv_letter_weg` | *boekast* | "Boek + kast: geen letter valt weg." |
 | `wv_kern` | *een fietsbel is een fiets* | "Het laatste woord zegt wat het is." |
 
-## Gekozen (Claude, zelfstandig 12/12/2026; de vader kijkt na in de PR)
-- Vraag 1 en 2: de aanbevelingen (de vader 9/12, vraag 10): in **Woordenschat**, de tussenletters op Moeilijk.
+## Gekozen (Claude, zelfstandig 12/12/2026; de ontwikkelaar kijkt na in de PR)
+- Vraag 1 en 2: de aanbevelingen (de ontwikkelaar 9/12, vraag 10): in **Woordenschat**, de tussenletters op Moeilijk.
 - **Onderwerp** `taal.woordenschat.woorden_maken` "Woorden maken" (prefix `wv`), lijst
   `inhoud/taal/woordenschat/woorden_maken.json` (dezelfde kaartjes als Synoniemen en tegenstellingen).
 - **Soorten:** plakken (typen: *hand + doek*; L3) · wat is het? (*een fietsbel is een …*; kiezen; L3) · wat betekent

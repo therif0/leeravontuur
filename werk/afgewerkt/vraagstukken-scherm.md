@@ -1,8 +1,8 @@
 # Vraagstukken in vakken (schermen 1.0, fase 5): de schets
 
-**Status:** gebouwd. Akkoord en "actie" van de vader (4/12/2026); 5a gebouwd (0.33.0), 5b gebouwd (0.34.0).
+**Status:** gebouwd. Akkoord en "actie" van de ontwikkelaar (4/12/2026); 5a gebouwd (0.33.0), 5b gebouwd (0.34.0).
 
-## Gekozen (de vader, 4/12)
+## Gekozen (de ontwikkelaar, 4/12)
 De 5 aanbevelingen hieronder: het verhaal zonder band met de vraagzin in het oranje (rol `vraagzin`); het klad op
 80×24 onder het verhaal met Tip ernaast, op 120×40 een kolom; Tab = het klad en terug, ↑↓ = een andere stap,
 Shift-Tab vervalt; een korte samenvatting in Stappen; geen Stappen bij Schatten en controleren.
@@ -13,7 +13,7 @@ de 4 stappen zijn die van Polya (begrijpen, plannen, uitvoeren, terugblikken); n
 (signaalwoorden, ongelijke verdeling, mengsels …) zijn inhoud in de kern en vragen geen ander scherm; een heuristiek
 als tip ("Een tekening helpt hier", aanbeveling daar) komt in het vak Tip.
 
-## Al beslist (de vader, 22/11; inventaris vraag 8 en 9)
+## Al beslist (de ontwikkelaar, 22/11; inventaris vraag 8 en 9)
 - Het **verhaal** in het vak Vraag; gegevens aanduiden zoals nu. Plan en Controle staan ook in dat vak.
 - De **stappen** in een vak **Stappen** rechts (✔ gedaan, ▸ nu), zoals scherm 3 (zinsdelen).
 - **Geen eigen klad meer:** stap 3 Reken gebruikt het gewone klad; **Tab = het klad** en terug, zoals overal.
@@ -30,7 +30,7 @@ en een eigen tipregel.
 ## De schetsen (80×24, het kleinste scherm)
 Het voorbeeld is een echt vraagstuk uit het programma (5de leerjaar). Het maatje is hier een tekstgezicht; in het
 programma is het de getekende avatar. De tekst van de leerstof en de tips is hier ingekort. De spiekbrief heet
-**Leerstof** (de vader, 3/12, [overzicht.md](../overzicht.md)); het hernoemen in de bestaande schermen is een eigen taak.
+**Leerstof** (de ontwikkelaar, 3/12, [overzicht.md](../overzicht.md)); het hernoemen in de bestaande schermen is een eigen taak.
 
 1 · Stap 1 Lees: het verhaal in Vraag, de stappen rechts onder een korter maatje
 ```
@@ -255,7 +255,7 @@ klad-kolom); Lees en Plan staan in één regel samengevat
 - **Andere thema's:** dezelfde rollen, dus kleurenblind (wit op grijs voor de vraag), hoog contrast en zonder kleur
   werken vanzelf; juist/fout heeft altijd ook een symbool (✔ ✘ !).
 
-## Vragen voor de vader (met een aanbeveling)
+## Vragen voor de ontwikkelaar (met een aanbeveling)
 1. **Het verhaal zonder band, de vraagzin in oranje?** Aanbeveling: ja (zie Kleuren). Anders: de hele tekst op de
    band, zoals bij een gewone vraag.
 2. **Het klad op 80×24 onder de vraag, met Tip ernaast** (schets 2), en op 120×40 als kolom naast de vraag (schets 7)?

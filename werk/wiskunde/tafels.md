@@ -1,6 +1,6 @@
 # Maal- en deeltafels
 
-**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de vader koos nog niets.
+**Status:** idee (4/12/2026). Uit het leerplan Op.stap; de ontwikkelaar koos nog niets.
 **Vak › domein:** Wiskunde › Hoofdrekenen › Tafels (bestaat) · **Leerjaren:** L2–L6 · **Op.stap:** Bewerkingen ›
 Hoofdrekenen: standaardprocedures (tot 100); handig rekenen (compenseren, analogie met de tafels) ·
 **Minimumdoel:** 4-2.2.x (tafels van 1 tot 10 paraat)

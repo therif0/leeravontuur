@@ -1,13 +1,13 @@
 """Spelling in stappen (Taal › Spelling, T2 0.56.0): de foutenjager en het splitsen in lettergrepen. Een
 invoer-object voor de schermen met vakken (terminal/taalvakken.py), zoals de werkwoordmachine (terminal/werkwoord.py).
 
-- De foutenjager (de vader 9/12, vraag 4): een zin met één fout geschreven woord. Stap 1: wijs het woord aan (←→ en
+- De foutenjager (de ontwikkelaar 9/12, vraag 4): een zin met één fout geschreven woord. Stap 1: wijs het woord aan (←→ en
   Enter, of een klik). Stap 2: typ het juist.
 - Open en gesloten lettergreep op Makkelijk en Normaal (vraag 6): stap 1 = hoe splits je, lange of korte klank (een
   cijfer, ↑↓ en Enter, of een klik); stap 2 = de letters op de plaats van _ typen.
 - d/t, b/p, ch/g aan het eind op Makkelijk en Normaal (T3, vraag 7): stap 1 = maak het woord langer (twee …, een …,
   wij …: typen); stap 2 = de letters op de plaats van _ typen.
-- Hoofdletters en leestekens (T4, de vader 12/12): de zin staat in kleine letters; duid de woorden aan die een
+- Hoofdletters en leestekens (T4, de ontwikkelaar 12/12): de zin staat in kleine letters; duid de woorden aan die een
   hoofdletter krijgen (←→ en Spatie, of een klik = aan/uit; Enter = klaar). De foutenjager daar is één stap: wijs het
   woord aan met een hoofdletter te veel of te weinig.
 - Tab = meteen typen (en terug). Per stap één tweede kans, daarna de uitleg en de volgende stap.

@@ -1,7 +1,7 @@
 """Frans › Woordenschat › De getallen tot 100 (F2, 0.67; werk/afgewerkt/frans/woordenschat.md). Zonder curses.
 
 In België: septante (70), quatre-vingts (80), nonante (90). De vormen van Frankrijk (soixante-dix, quatre-vingt-dix)
-zijn ook juist, met een opmerking (de vader, 13/12: "Belgisch, maar leg uit wat de Franse buren doen").
+zijn ook juist, met een opmerking (de ontwikkelaar, 13/12: "Belgisch, maar leg uit wat de Franse buren doen").
 Vier vormen: lees_kies / lees_typ ("quarante-sept" → 47) en schrijf_kies / schrijf_typ (47 → "quarante-sept").
 Bij typen tellen een spatie en een streepje hetzelfde (dix sept is juist, met een opmerking: met een streepje), en
 "vingt-et-un" (de nieuwe spelling, alles met streepjes) is ook juist.

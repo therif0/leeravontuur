@@ -1,6 +1,6 @@
 """Zinsontleding: de stappen, het nakijken, de denkfouten, de tips (de proefjes) en de uitleg. Zonder curses.
 
-De vader (7/11, docs/taal.md): stap voor stap zoals op school (pv → o → lv → mv; op Moeilijk ook het gezegde en de
+De ontwikkelaar (7/11, docs/taal.md): stap voor stap zoals op school (pv → o → lv → mv; op Moeilijk ook het gezegde en de
 bwb), een tip met het proefje en een tweede kans, en de vraag zoals op school: "wie/wat + pv + o?".
 In elke stap kiest het kind woorden (een tuple met posities) of zegt het dat het zinsdeel er niet is (None).
 

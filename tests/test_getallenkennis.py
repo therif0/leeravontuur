@@ -1,4 +1,4 @@
-"""Getallenkennis (0.99.12, de vader 16/12): een eigen onderwerp in Wiskunde › Getallen, net na Plaatswaarde, met alleen
+"""Getallenkennis (0.99.12, de ontwikkelaar 16/12): een eigen onderwerp in Wiskunde › Getallen, net na Plaatswaarde, met alleen
 de getallenrelaties ("75 000 is … keer 25 000", "… minder dan 100 000") en de spin. Plaatswaarde blijft zoals het was."""
 import random
 import re
@@ -35,7 +35,7 @@ class TestKern(unittest.TestCase):
         self.assertIn("relatie", G.PLAATSWAARDE.parameters("5")["soorten"])
 
     def test_5de_leerjaar_met_100_000(self):
-        """De vraag van de vader: "75 000 is … minder dan 100 000" hoort bij het 5de leerjaar."""
+        """De vraag van de ontwikkelaar: "75 000 is … minder dan 100 000" hoort bij het 5de leerjaar."""
         teksten = " ".join(GK.maak("5", rng=random.Random(z)).tekst for z in range(200))
         self.assertIn("100 000", teksten)
         self.assertIn("minder dan", teksten)

@@ -1,5 +1,5 @@
 """De bouwstenen van 0.46 (werk/wiskunde/README.md): B1 de gewone meerkeuzevraag, B2 de ordenlijst, B3 vergelijken
-met ≤ en ≥, en waar ze nu staan: soorten vragen bij Getallen › Getallenlijn (de vader: wat bij een bestaand onderwerp
+met ≤ en ≥, en waar ze nu staan: soorten vragen bij Getallen › Getallenlijn (de ontwikkelaar: wat bij een bestaand onderwerp
 past, komt erbij als soort vraag)."""
 
 import curses

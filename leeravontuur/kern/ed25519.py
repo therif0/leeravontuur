@@ -1,7 +1,7 @@
 """Ed25519-handtekeningen (RFC 8032), in zuiver Python: alleen de standaardbibliotheek.
 
 Het programma gebruikt alleen `controleer` (met de publieke sleutel van Solve It Now in kern/licentie.py). `onderteken`
-en `publieke_sleutel` zijn er voor tools/licentie_maken.py, dat op de computer van de vader licenties maakt met de
+en `publieke_sleutel` zijn er voor tools/licentie_maken.py, dat op de computer van de ontwikkelaar licenties maakt met de
 geheime sleutel. Niet snel (een paar honderdsten van een seconde), maar een licentie wordt maar af en toe nagekeken.
 De code volgt de referentie in RFC 8032, hoofdstuk 6.
 """

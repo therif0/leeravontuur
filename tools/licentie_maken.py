@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Licentiesleutels maken: alleen voor Solve It Now (de vader), op zijn eigen computer.
+"""Licentiesleutels maken: alleen voor Solve It Now (de ontwikkelaar), op zijn eigen computer.
 
 De geheime sleutel staat in een bestand BUITEN de repo (standaard ~/.leeravontuur/geheim.key). Ze komt nooit in de
 repo, een chat of een pull request. Wie de geheime sleutel heeft, kan licenties maken.
