@@ -4,9 +4,9 @@
 **Hoort bij:** mijlpaal 1.2.0 (de ontwikkelaar, 21/12).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 1.0.1–1.0.6 in `main`; 1.0.7 (versturen, #224) en 1.0.8 (`--demo`, #225) wachten op de CI. Daarna
-  stap 3 (hieronder): eerst de vragen aan de ontwikkelaar.
-- **Wacht op de ontwikkelaar:** de keuzes voor stap 3; daarna fase 5 (de check en de release 1.2.0).
+- **Nu:** 1.0.1–1.0.7 in `main`; 1.0.8 (`--demo`, #225) wacht op de CI; 1.0.9 (leerjaar per vak, voorstellen) is
+  gebouwd (branch `stap3-voorstellen`). Daarna 1.0.10: de uitdaging en de check na 6 weken.
+- **Daarna:** fase 5 (de check en de release 1.2.0).
 
 ## Wat de ontwikkelaar vroeg (21/12)
 De MVP werkt; de volgende mijlpaal maakt het programma klaar voor de verkoop.
@@ -125,17 +125,18 @@ staat **in het rapport** van elk kind (een stuk per domein).
 | 3 | ✔ 1.0.3 Onboarding: welkom, ouder/leraar, kinderen, het kind ("wat vind je moeilijk?"), ook bestaande installaties |
 | – | ✔ 1.0.4 Stap 1: "Voor jou" in ▶ Verder, zeggen tegenover meten in het rapport |
 | – | ✔ 1.0.6 Stap 2: de instaptoets |
-| 2 | 1.0.7 Opmerkingen via ouder/leraar: lezen, aanvullen, versturen per e-mail, de terugval (#224) |
+| 2 | ✔ 1.0.7 Opmerkingen via ouder/leraar: lezen, aanvullen, versturen per e-mail, de terugval (#224) |
 | 4 | 1.0.8 Demogegevens met `--demo`: het demokind of de democlas, weghalen (#225) |
-| – | Stap 3 (voorstel hieronder, wacht op de keuzes) |
+| – | 1.0.9 Stap 3, deel 1: een leerjaar per vak, voorstellen voor het niveau en het leerjaar |
+| – | 1.0.10 Stap 3, deel 2: de uitdaging, de check na 6 weken |
 | 5 | 1.2.0 Check: tmux 80×24 de hele eerste start, de handleiding, de testlijst, de release |
 
-## Stap 3: voorstel (Claude), wacht op de keuzes
+## Stap 3 (de ontwikkelaar, 21/12: ja op de vier aanbevelingen)
 - **Een voorgesteld niveau per domein:** na ≥ 20 antwoorden op één niveau in de laatste 60 dagen: > 90 % juist =
   "klaar voor een niveau hoger", < 50 % = "een niveau lager". Het voorstel staat bij ouder/leraar (bij het kind en
   in het rapport) met één knop **Aanpassen**; nooit vanzelf.
-- **Een voorstel voor het leerjaar:** zijn ≥ 2/3 van de domeinen van een vak *beheerst* (of *oefenen*), dan
-  "Probeer het 6de leerjaar voor Wiskunde?" bij ouder/leraar. Het leerjaar per vak bestaat nog niet; vraag 2.
+- **Een voorstel voor het leerjaar** (minstens 3 gemeten domeinen): zijn ≥ 2/3 van de domeinen van een vak *beheerst* (of *oefenen*), dan
+  "Wiskunde: naar het 6de leerjaar" bij ouder/leraar.
 - **Een uitdaging** voor wie *Heel moeilijk* beheerst: in ▶ Verder (Voor jou) een uitdaging uit Vraagstukken,
   Speurneus of Snelrekenen van dat domein.
 - **Een korte check per periode** (± 6 weken): ▶ Verder biedt de instaptoets opnieuw aan, alleen voor de domeinen
