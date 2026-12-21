@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.0.4 — Voor jou
+De derde stap naar 1.2.0. Wat het kind moeilijk vindt, wordt nu gebruikt, samen met wat het programma meet.
+- **Voor jou:** is er nog geen vorige oefening, dan opent **▶ Verder** het domein waar oefenen het meest helpt: wat
+  het programma als *oefenen* meet, dan wat het kind moeilijk vindt en nog niet beheerst. Onder het hoofdmenu staat
+  *Voor jou: …*. Het kind ziet nooit het woord "zwak".
+- **In het rapport** (ouder/leraar) staat bovenaan per domein wat het kind zegt naast wat het programma meet, met een
+  duiding: *kan meer dan het denkt*, *hier helpt oefenen*, of *zegt niets, maar loopt vast*. Met minder dan 8
+  antwoorden in een domein zegt het programma nog niets.
+
 ## 1.0.3 — De eerste start
 De tweede stap naar 1.2.0 ("klaar voor de verkoop").
 - **Elke installatie** (een nieuwe, en één keer ook een bestaande) begint met een welkom, en een volwassene stelt het

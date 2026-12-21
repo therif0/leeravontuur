@@ -7,9 +7,11 @@ import signal
 import time
 from contextlib import contextmanager
 from dataclasses import replace
+from datetime import timedelta
 
 from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE
 from ..kern import feedback, foutlog, herhaling, klok, leerjaren, licentie, schermmaat, stopslot
+from ..kern import voor_jou as VJ
 from ..kern.instellingen import Instellingen
 from ..kern.frans import uit_het_hoofd as UH
 from ..kern.sessie import Sessie
@@ -289,6 +291,8 @@ class App:
                     info.append(f"Je pakje is aangekomen: {item.naam}! Kijk in je kast.")
                 if self.opslag.probleem:
                     info.append(self.opslag.probleem)
+                if regel := VJ.regel_voor_kind(self.voor_jou()):
+                    info.append(regel)
                 te_herhalen = len(self.aan_de_beurt())
                 # in groepen, zoals in een spel (de ontwikkelaar, 0.23): kopjes vóór de vakken, "jij" en feedback
                 keuzes = [("▶ Verder", self.voorstel()[0], lambda: self.voorstel()[1]()),
@@ -446,8 +450,26 @@ class App:
             verder()
 
     def kiezen(self):
-        """Geen vorige oefening: het eerste vak openen."""
+        """Geen vorige oefening: het eerste voorstel van Voor jou (kern/voor_jou.py), anders het eerste vak openen."""
+        v = VJ.voorstellen(self.voor_jou())
+        if v:
+            vak, dom = next((vk, d) for vk, d, _ in CU.gemengd_themas() if d.id == v[0].id)
+            return (f"voor jou: {v[0].label}",
+                    lambda: navigatie.domein(self, dom, [HOOFD, vak.label, dom.label]))
         return "kies iets om te leren", lambda: navigatie.vak(self, CU.VAKKEN[0], [HOOFD])
+
+    def voor_jou(self, kind=None, inst=None):
+        """Per domein wat het kind zegt en wat het programma meet (kern/voor_jou.py). Nooit een fout: [] bij een
+        probleem."""
+        kind, inst = kind or self.kind, inst or self.inst
+        if kind is None:
+            return []
+        try:
+            sinds = klok.dag(klok.nu() - timedelta(days=VJ.DAGEN))
+            themas = [(d.id, d.label, list(ids)) for _, d, ids in CU.gemengd_themas()]
+            return VJ.domeinen(themas, self.opslag.telling_per_vaardigheid(kind.id, sinds), inst.moeilijk)
+        except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
+            return []
 
     def kruimel_van(self, opslag_id):
         """Hoofdmenu › Vak › Domein › Onderwerp van een bewaarde id (via het leerplan), en het domein."""

@@ -37,7 +37,10 @@ Stonden er fouten in het foutenlogboek, dan meldt het deel ouder/leraar dat onde
 
 ## Rapporten
 
-Kies een kind en een periode:
+Kies een kind en een periode. Bovenaan elk rapport staat **wat het kind zegt en wat het programma meet** (de laatste
+60 dagen): per domein wat het kind moeilijk vindt (bij de eerste start), naast wat het programma meet (*beheerst*,
+*bijna*, *oefenen*, of *nog niet bekend* bij te weinig antwoorden), met een korte duiding: *kan meer dan het denkt*,
+*hier helpt oefenen*, of *zegt niets, maar loopt vast* (een blinde vlek).
 
 ![Welke periode?](beelden/ouder-periode.svg)
 

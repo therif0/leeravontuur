@@ -574,6 +574,12 @@ class Opslag:
         if notitie is not None:
             self._schrijf("UPDATE opmerkingen SET notitie = ? WHERE id = ?", (notitie, opmerking_id))
 
+    def telling_per_vaardigheid(self, kind_id, sinds_dag):
+        """{vaardigheid: (aantal, juist)} van de antwoorden van dit kind vanaf deze dag (kern/voor_jou.py)."""
+        rijen = self._lees("SELECT vaardigheid, COUNT(*) AS n, COALESCE(SUM(juist), 0) AS j FROM antwoorden "
+                           "WHERE kind_id = ? AND dag >= ? GROUP BY vaardigheid", (kind_id, sinds_dag))
+        return {r["vaardigheid"]: (r["n"], r["j"]) for r in rijen}
+
     def punten_saldo(self, kind_id):
         return self._een("SELECT COALESCE(SUM(punten), 0) FROM punten WHERE kind_id = ?", (kind_id,), (0,))[0]
 

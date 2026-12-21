@@ -116,7 +116,7 @@ Daarna kies je wie er oefent:
 
 | Keuze | Wat het doet |
 |---|---|
-| **1. ▶ Verder** | Gaat verder met de vorige oefening (ernaast staat welke). Was die af en staan er herhaalvragen klaar, dan vraagt het programma eerst: *Eerst herhalen* of *Verder*. |
+| **1. ▶ Verder** | Gaat verder met de vorige oefening (ernaast staat welke). Was die af en staan er herhaalvragen klaar, dan vraagt het programma eerst: *Eerst herhalen* of *Verder*. Is er nog geen vorige oefening, dan opent het **Voor jou**: het domein dat het kind moeilijk vindt of waar het programma ziet dat oefenen helpt. Onder het menu staat dan *Voor jou: …*. |
 | **2. Herhalen (n)** | De vragen die je moeilijk vond, met nieuwe getallen, en gemengd oefenen. Het getal = hoeveel er vandaag klaarstaan. Zie [Herhalen](herhalen.md). |
 | **3. Wiskunde**, **4. Taal**, **5. Frans** | Een vak: daarna kies je een domein en een onderwerp (zie hieronder). |
 | **6. Leerstof** | De uitleg (spiekbrief) van elk domein, om terug te lezen. Zie [Spiekbrieven](spiekbrieven.md). |
