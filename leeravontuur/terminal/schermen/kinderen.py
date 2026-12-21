@@ -1,6 +1,6 @@
 """Schermen om een kind te kiezen of een nieuw kind aan te maken."""
 
-from ...kern import leerjaren, wachtwoord
+from ...kern import leerjaren, onboarding, wachtwoord
 from ..scherm import TerugNaar
 
 KRUIMEL = ["Leeravontuur", "Wie ben jij?"]
@@ -21,6 +21,11 @@ def _kies_kind(app):
     s, opslag = app.s, app.opslag
     while True:
         kinderen = opslag.kinderen()
+        if onboarding.nodig(opslag) and not getattr(app, "onboarding_later", False):
+            from .onboarding import eerste_start
+            if not eerste_start(app):  # Esc = later: bij de volgende start komt ze terug
+                app.onboarding_later = True
+            continue
         if not kinderen:
             return nieuw_kind(app)
         laatste = opslag.algemeen("laatste_kind")
@@ -78,25 +83,27 @@ def pincode_ok(app, kind):
     return False
 
 
-def nieuw_kind(app):
-    """Naam en leerjaar vragen en het kind aanmaken. None bij Esc."""
+def nieuw_kind(app, door_volwassene=False):
+    """Naam en leerjaar vragen en het kind aanmaken. None bij Esc. door_volwassene: ouder/leraar maakt het aan (bij de
+    eerste start), anders het kind zelf. Elk kind krijgt één keer *Wat vind je moeilijk?* (kern/onboarding.py)."""
     s, opslag = app.s, app.opslag
-    kr = KRUIMEL + ["Nieuw kind"]
-    vraag = "Hallo! Hoe heet je?"
+    kr = (["Leeravontuur", "Welkom", "Kinderen"] if door_volwassene else KRUIMEL + ["Nieuw kind"])
+    vraag = "Hoe heet het kind?" if door_volwassene else "Hallo! Hoe heet je?"
     bestaand = {k.naam.lower() for k in opslag.kinderen()}
     while True:
         naam = s.invoer(kr, vraag)
         if naam is None:
             return None
         if not naam:
-            vraag = "Typ eerst je naam:"
+            vraag = "Typ eerst de naam:" if door_volwassene else "Typ eerst je naam:"
             continue
         if naam.lower() in bestaand:
             vraag = f"Er is al iemand die {naam} heet. Kies een andere naam (bv. met een initiaal):"
             continue
         break
     opties = [(leerjaren.NAMEN[j], "") for j in leerjaren.LEERJAREN]
-    k = s.menu(kr, f"In welk leerjaar zit je, {naam}?", opties, start=leerjaren.LEERJAREN.index("5"))
+    vraag = f"In welk leerjaar zit {naam}?" if door_volwassene else f"In welk leerjaar zit je, {naam}?"
+    k = s.menu(kr, vraag, opties, start=leerjaren.LEERJAREN.index("5"))
     if k is None:
         return None
     return opslag.nieuw_kind(naam, leerjaren.LEERJAREN[k])

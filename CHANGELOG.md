@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.0.3 — De eerste start
+De tweede stap naar 1.2.0 ("klaar voor de verkoop").
+- **Elke installatie** (een nieuwe, en één keer ook een bestaande) begint met een welkom, en een volwassene stelt het
+  programma in: ouder of leraar (dat verandert alleen de woorden), het wachtwoord van ouder/leraar en de kinderen.
+  Is er al een wachtwoord, dan vraagt het programma dat eerst: een kind kan het dus niet doen. Esc = later: het kind
+  kan gewoon oefenen, en bij de volgende start komt het welkom terug, tot het gedaan is.
+- **Elk kind** (ook een bestaand) krijgt één keer de vraag *Wat vind je nog moeilijk?*. Wat het aanvinkt, staat
+  klaar in Gemengd oefenen, en ouder/leraar ziet het bij Kinderen › het kind.
+
 ## 1.0.2 — Overal melden met F12
 De eerste stap naar 1.2.0 ("klaar voor de verkoop").
 - **F12, overal:** in het menu of midden in een oefening opent F12 een berichtvak. Typ wat er misloopt en druk Enter.

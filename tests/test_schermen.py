@@ -91,12 +91,16 @@ class Basis(unittest.TestCase):
             os.environ["LEERAVONTUUR_DATA"] = self.oud
         self.tmp.cleanup()
 
-    def opslag(self, *kinderen):
-        """Databank in de tijdelijke map met de gevraagde kinderen: (naam, leerjaar[, {opties}])."""
+    def opslag(self, *kinderen, onboarding=True):
+        """Databank in de tijdelijke map met de gevraagde kinderen: (naam, leerjaar[, {opties}]). Standaard is de eerste
+        start al gedaan en kreeg elk kind de vraag "Wat vind je moeilijk?" al (test_onboarding test die zelf);
+        onboarding=False = een installatie die ze nog niet deed."""
         o = Opslag.open()
         self.open.append(o)
+        if onboarding:
+            o.zet_algemeen("onboarding", "klaar")
         for naam, jaar, *opties in kinderen:
-            kind = o.nieuw_kind(naam, jaar, Instellingen(**(opties[0] if opties else {})))
+            kind = o.nieuw_kind(naam, jaar, Instellingen(**{"moeilijk_klaar": True, **(opties[0] if opties else {})}))
             if o.algemeen("laatste_kind") is None:
                 o.zet_algemeen("laatste_kind", kind.id)
         return o
@@ -119,8 +123,8 @@ class Basis(unittest.TestCase):
 
 class TestStart(Basis):
     def test_eerste_start_maakt_kind(self):
-        o = self.opslag()
-        scherm, app = self.speel([OK, *"Imrane", OK, OK, ESC], opslag=o)
+        o = self.opslag(onboarding=False)
+        scherm, app = self.speel([OK, ESC, *"Imrane", OK, OK, ESC, ESC], opslag=o)  # Esc = de eerste start overslaan
         self.assertTrue(self.ergens(scherm, "Solve It Now"))
         self.assertTrue(self.ergens(scherm, "Hallo Imrane!"))
         kinderen = o.kinderen()
@@ -1051,13 +1055,14 @@ INVOER_OBJECTEN = {"rooster", "staart", "vraagstuk", "speur", "keuze", "balk", "
 class TestTypen(Basis):
     def test_broodkruimel_bij_een_nieuw_kind(self):
         """Een klik op "Wie ben jij?" terwijl je je naam typt: terug naar de keuze, nooit een fout."""
-        scherm, app = self.speel([OK, ("klik_op", ("kruimel", 1)), ("klik_op", ("kruimel", 0)), *"Zoë", OK, OK, ESC],
-                                 opslag=self.opslag())
+        scherm, app = self.speel([OK, ESC, ("klik_op", ("kruimel", 1)), ("klik_op", ("kruimel", 0)), *"Zoë", OK, OK,
+                                  ESC, ESC],
+                                 opslag=self.opslag(onboarding=False))
         self.assertTrue(self.ergens(scherm, "Hallo! Hoe heet je?"))
         self.assertEqual(app.kind.naam, "Zoë")
 
     def test_accenten_typen(self):
-        scherm, app = self.speel([OK, *"Zoë", OK, OK, ESC], opslag=self.opslag())
+        scherm, app = self.speel([OK, ESC, *"Zoë", OK, OK, ESC, ESC], opslag=self.opslag(onboarding=False))
         self.assertEqual(app.kind.naam, "Zoë")
 
     def test_te_klein_venster(self):

@@ -64,6 +64,9 @@ class Instellingen:
     # Frans › Van buiten leren › Mijn eigen tekst (F8): de tekst die de ouder klaarzette (titel, regels)
     eigen_titel: str = ""
     eigen_tekst: list = field(default_factory=list)
+    # de eerste start (kern/onboarding.py): wat het kind moeilijk vindt (thema-ids), en of het die vraag al kreeg
+    moeilijk: list = field(default_factory=list)
+    moeilijk_klaar: bool = False
 
     def gecontroleerd(self):
         """Zet ongeldige waarden terug op de standaard."""
@@ -98,6 +101,11 @@ class Instellingen:
         self.eigen_titel = " ".join(self.eigen_titel.split())[:MAX_TITEL]
         if not isinstance(self.eigen_tekst, list):
             self.eigen_tekst = []
+        if not (isinstance(self.moeilijk, list) and all(isinstance(t, str) for t in self.moeilijk)):
+            self.moeilijk = []
+        self.moeilijk = nieuwe_themas(self.moeilijk)
+        if not isinstance(self.moeilijk_klaar, bool):
+            self.moeilijk_klaar = False
         from .frans.uit_het_hoofd import schoon   # hier: de kern van Frans laadt pas als het nodig is
         self.eigen_tekst = schoon([r for r in self.eigen_tekst if isinstance(r, str)])
         for veld in ("timer_zichtbaar", "avatar", "animaties", "klokvenster", "plaatswaarden", "rustig", "stoppen_slot",

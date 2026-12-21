@@ -91,7 +91,17 @@ Alles werkt vanaf 80 × 24; groter is rustiger (het klad staat dan altijd naast 
 
 ![Het startscherm](beelden/basis-start.svg)
 
-Druk op een toets (of `Enter`). Daarna kies je wie er oefent:
+Druk op een toets (of `Enter`).
+
+**De eerste start** (een nieuwe installatie, en één keer ook een bestaande): een volwassene stelt het programma in, in
+± 2 minuten: wie je bent (**ouder** of **leraar**; dat verandert alleen de woorden), het **wachtwoord** van
+ouder/leraar (is er al een, dan vraagt het programma dat eerst: een kind kan dit dus niet doen), en de **kinderen**
+(naam en leerjaar). `Esc` = later: dan kan het kind gewoon oefenen, en bij de volgende start komt het welkom terug, tot
+het gedaan is. **Elk kind** (ook een bestaand) krijgt één keer de vraag **Wat vind je nog moeilijk?** Het vinkt aan
+wat het moeilijk vindt (`Esc` = niets). Die thema's staan dan klaar in Gemengd oefenen, en ouder/leraar ziet ze
+bij Kinderen › het kind.
+
+Daarna kies je wie er oefent:
 
 ![Wie ben jij?](beelden/basis-kind-kiezen.svg)
 
