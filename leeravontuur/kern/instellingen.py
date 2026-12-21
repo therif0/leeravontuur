@@ -67,6 +67,9 @@ class Instellingen:
     # de eerste start (kern/onboarding.py): wat het kind moeilijk vindt (thema-ids), en of het die vraag al kreeg
     moeilijk: list = field(default_factory=list)
     moeilijk_klaar: bool = False
+    # de instaptoets (kern/instaptoets.py): {thema-id: {"staat": …, "dag": …}}, en of het kind ze nog krijgt
+    instap: dict = field(default_factory=dict)
+    instap_klaar: bool = False
 
     def gecontroleerd(self):
         """Zet ongeldige waarden terug op de standaard."""
@@ -106,6 +109,11 @@ class Instellingen:
         self.moeilijk = nieuwe_themas(self.moeilijk)
         if not isinstance(self.moeilijk_klaar, bool):
             self.moeilijk_klaar = False
+        if not isinstance(self.instap, dict):
+            self.instap = {}
+        self.instap = {t: w for t, w in self.instap.items() if isinstance(t, str) and isinstance(w, dict)}
+        if not isinstance(self.instap_klaar, bool):
+            self.instap_klaar = False
         from .frans.uit_het_hoofd import schoon   # hier: de kern van Frans laadt pas als het nodig is
         self.eigen_tekst = schoon([r for r in self.eigen_tekst if isinstance(r, str)])
         for veld in ("timer_zichtbaar", "avatar", "animaties", "klokvenster", "plaatswaarden", "rustig", "stoppen_slot",

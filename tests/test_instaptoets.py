@@ -1,0 +1,108 @@
+"""De instaptoets (kern/instaptoets.py, terminal/schermen/instaptoets.py).
+
+De regels die dit bewaakt: juist = een jaar hoger, fout = een jaar lager, binnen de grenzen; per domein een staat
+zonder score; Nee = nooit meer gevraagd, Later of Esc = de volgende keer opnieuw; wat het kind al deed, blijft bewaard
+ook als het halverwege stopt; Voor jou gebruikt de uitslag zolang er te weinig gewone antwoorden zijn.
+"""
+
+import curses
+import random
+import unittest
+
+from leeravontuur.kern import instaptoets as IT
+from leeravontuur.kern import leerjaren
+from leeravontuur.kern import voor_jou as VJ
+
+from tests.test_ouder import OuderBasis
+from tests.test_schermen import ESC, OK
+
+
+class TestKern(unittest.TestCase):
+    def test_volgend_jaar(self):
+        self.assertEqual(IT.volgend_jaar("5", True), "6")
+        self.assertEqual(IT.volgend_jaar("5", False), "4")
+        eerste, laatste = leerjaren.LEERJAREN[0], leerjaren.LEERJAREN[-1]
+        self.assertEqual(IT.volgend_jaar(eerste, False), eerste)
+        self.assertEqual(IT.volgend_jaar(laatste, True), laatste)
+        self.assertEqual(IT.volgend_jaar("onzin", True), "6")
+
+    def test_staat(self):
+        self.assertIsNone(IT.staat([]))
+        self.assertEqual(IT.staat([True, True, True]), VJ.STAAT_BEHEERST)
+        self.assertEqual(IT.staat([True, False, True]), VJ.STAAT_BIJNA)
+        self.assertEqual(IT.staat([False, False, True]), VJ.OEFENEN)
+        self.assertEqual(IT.staat([False]), VJ.OEFENEN)
+
+    def test_toets_past_zich_aan(self):
+        t = IT.Toets([("a", "A", ["a1"]), ("b", "B", ["b1"]), ("c", "C", [])], "5", random.Random(1))
+        self.assertEqual(len(t), 2 * IT.VRAGEN)              # een domein zonder vaardigheden valt weg
+        self.assertEqual(t.stap(0), ("a", "a1", "5"))
+        t.antwoord("a", True)
+        self.assertEqual(t.stap(1)[2], "6")
+        t.antwoord("a", False)
+        self.assertEqual(t.stap(2)[2], "5")
+        t.antwoord("a", True)
+        self.assertEqual(t.uitslag(), {"a": VJ.STAAT_BIJNA})
+
+    def test_bewaren(self):
+        uit = IT.bewaar({"x": {"staat": "oefenen", "dag": "2026-01-01"}}, {"a": "beheerst"}, "2026-12-21")
+        self.assertEqual(uit["a"], {"staat": "beheerst", "dag": "2026-12-21"})
+        self.assertIn("x", uit)
+
+    def test_voor_jou_gebruikt_de_instaptoets(self):
+        themas = [("a", "Getallen", ["a1"])]
+        d = VJ.domeinen(themas, {}, [], {"a": {"staat": "oefenen"}})[0]
+        self.assertEqual(d.staat, VJ.OEFENEN)
+        self.assertEqual([x.label for x in VJ.voorstellen([d])], ["Getallen"])
+        tekst = "\n".join(t for t, _ in VJ.rapport_regels([d], "Lien"))
+        self.assertIn("oefenen (instaptoets)", tekst)
+        # genoeg gewone antwoorden: die winnen
+        d2 = VJ.domeinen(themas, {"a1": (10, 10)}, [], {"a": {"staat": "oefenen"}})[0]
+        self.assertEqual(d2.staat, VJ.STAAT_BEHEERST)
+        # vreemde waarden: niets
+        d3 = VJ.domeinen(themas, {}, [], {"a": {"staat": "raar"}, "b": "x"})[0]
+        self.assertEqual(d3.staat, VJ.ONBEKEND)
+
+
+class TestScherm(OuderBasis):
+    def kind(self):
+        o = self.opslag(("Lien", "5", {"instap_klaar": False}))
+        return o, o.kinderen()[0]
+
+    def test_nee_vraagt_het_nooit_meer(self):
+        o, k = self.kind()
+        scherm, _ = self.speel([OK, OK, "3", ESC], opslag=o)
+        self.assertTrue(self.ergens(scherm, "wil je een korte instaptoets doen?"))
+        self.assertTrue(o.instellingen_van(k.id).instap_klaar)
+        scherm, _ = self.speel([OK, OK, ESC], opslag=o)
+        self.assertFalse(self.ergens(scherm, "instaptoets doen?"))
+
+    def test_later_vraagt_het_opnieuw(self):
+        o, k = self.kind()
+        self.speel([OK, OK, "2", ESC], opslag=o)
+        self.assertFalse(o.instellingen_van(k.id).instap_klaar)
+        scherm, _ = self.speel([OK, OK, ESC, ESC], opslag=o)
+        self.assertTrue(self.ergens(scherm, "instaptoets doen?"))
+
+    def test_halverwege_stoppen_bewaart_wat_er_al_is(self):
+        from unittest import mock
+        from leeravontuur.terminal.schermen import instaptoets as S
+        o, k = self.kind()
+        een = [("wiskunde.hoofdrekenen", "Hoofdrekenen", ["wiskunde.hoofdrekenen.tafels"])]  # altijd een getal typen
+        patch = mock.patch.object(S, "domeinen", lambda vak: een)
+        patch.start()
+        self.addCleanup(patch.stop)
+        # Ja, Wiskunde, één antwoord ("0"), dan Esc (← = "Ja, stoppen") en Klaar
+        stoppen = [ESC, curses.KEY_LEFT, OK]
+        scherm, _ = self.speel([OK, OK, "1", "1", *"0", OK, OK, *stoppen, OK, "4", ESC], opslag=o)  # OK = de uitslag
+        self.assertTrue(self.ergens(scherm, "Instaptoets › Wiskunde"))
+        inst = o.instellingen_van(k.id)
+        self.assertEqual(len(inst.instap), 1)
+        self.assertIn(next(iter(inst.instap.values()))["staat"], (VJ.OEFENEN, VJ.STAAT_BEHEERST))
+        self.assertTrue(inst.instap_klaar)
+        # de antwoorden zijn gewoon bewaard (modus instap)
+        self.assertTrue(o.telling_per_vaardigheid(k.id, "2000-01-01"))
+
+
+if __name__ == "__main__":
+    unittest.main()

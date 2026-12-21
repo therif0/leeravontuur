@@ -28,6 +28,7 @@ class Domein:
     zegt_moeilijk: bool
     aantal: int
     juist: int
+    instap: str = ""   # de staat uit de instaptoets (kern/instaptoets.py), zolang er te weinig antwoorden zijn
 
     @property
     def deel(self):
@@ -36,7 +37,7 @@ class Domein:
     @property
     def staat(self):
         if self.aantal < MIN_ANTWOORDEN:
-            return ONBEKEND
+            return self.instap or ONBEKEND
         if self.deel >= BEHEERST:
             return STAAT_BEHEERST
         return STAAT_BIJNA if self.deel >= BIJNA else OEFENEN
@@ -56,17 +57,19 @@ class Domein:
         return ""
 
 
-def domeinen(themas, telling, moeilijk):
+def domeinen(themas, telling, moeilijk, instap=None):
     """themas = [(id, label, onderwerp-ids)], telling = {onderwerp-id: (aantal, juist)}, moeilijk = de thema-ids die
-    het kind aanvinkte. Geeft een Domein per thema, in de volgorde van het leerplan."""
+    het kind aanvinkte, instap = Instellingen.instap. Geeft een Domein per thema, in de volgorde van het leerplan."""
     gezegd = set(moeilijk or [])
+    instap = instap or {}
     uit = []
     for tid, label, ids in themas:
         n = j = 0
         for oid in ids:
             a, b = telling.get(oid, (0, 0))
             n, j = n + a, j + b
-        uit.append(Domein(tid, label, tid in gezegd, n, j))
+        st = (instap.get(tid) or {}).get("staat", "") if isinstance(instap.get(tid), dict) else ""
+        uit.append(Domein(tid, label, tid in gezegd, n, j, st if st in (OEFENEN, STAAT_BIJNA, STAAT_BEHEERST) else ""))
     return uit
 
 
@@ -101,7 +104,12 @@ def rapport_regels(lijst, naam):
                       ("", "")]
     for d in rijen:
         zegt = "zegt: moeilijk" if d.zegt_moeilijk else "zegt: –"
-        meet = d.staat if d.staat == ONBEKEND else f"{d.staat} ({round(d.deel * 100)} % van {d.aantal})"
+        if d.staat == ONBEKEND:
+            meet = d.staat
+        elif d.aantal < MIN_ANTWOORDEN:
+            meet = f"{d.staat} (instaptoets)"
+        else:
+            meet = f"{d.staat} ({round(d.deel * 100)} % van {d.aantal})"
         uit.append((f"  {d.label:<24} {zegt:<16} meet: {meet}", ""))
         if d.duiding:
             uit.append((f"  {'':<24} → {d.duiding}", "dim"))
