@@ -27,7 +27,7 @@ wissen; een ontgrendelcode werkt maar één keer.
 | **3. Kinderen** | Per kind: naam, leerjaar, weergave, timer, pincode, Stoppen op slot, Gemengd oefenen, de winkelstraf, exporteren of wissen. |
 | **4. Punten** | Het puntenlogboek en bonuspunten geven. |
 | **5. Wachtwoord en pin** | Het ouderwachtwoord wijzigen, of de pin van ouder/leraar kiezen (die opent Stoppen op slot). |
-| **6. Opmerkingen (n)** | Wat er via [Zeg het ons](zeg-het-ons.md) geschreven werd. |
+| **6. Opmerkingen (n)** | Wat er via [Zeg het ons](zeg-het-ons.md) of met F12 gemeld werd, met waar het kind was en de vraag. |
 | **7. Eigen inhoud** | Een eigen Frans tekstje om van buiten te leren, per kind. |
 | **8. Sluiten** | Terug naar "Wie ben jij?". |
 

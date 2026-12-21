@@ -139,6 +139,22 @@ MIGRATIES = [
         aangemaakt TEXT NOT NULL
     );
     """,
+    # versie 6: opmerkingen met context (F12 en Zeg het ons; ouder/leraar beslist of ze verstuurd worden)
+    """
+    CREATE TABLE opmerkingen (
+        id       TEXT PRIMARY KEY,
+        tijdstip TEXT NOT NULL,
+        kind_id  TEXT REFERENCES kinderen(id) ON DELETE SET NULL,
+        naam     TEXT NOT NULL,
+        bron     TEXT NOT NULL,
+        tekst    TEXT NOT NULL,
+        context  TEXT NOT NULL,
+        versie   TEXT NOT NULL,
+        status   TEXT NOT NULL DEFAULT 'nieuw',
+        notitie  TEXT NOT NULL DEFAULT ''
+    );
+    CREATE INDEX opmerkingen_tijdstip ON opmerkingen(tijdstip);
+    """,
 ]
 
 # deze velden van Instellingen staan in de tabel kinderen, de rest in instellingen.data
@@ -524,6 +540,39 @@ class Opslag:
         self._schrijf("INSERT INTO punten (id, kind_id, tijdstip, dag, punten, reden, sleutel) "
                       "VALUES (?, ?, ?, ?, ?, ?, ?)",
                       (_nieuw_id(), kind_id, klok.iso(t), klok.dag(t), int(punten), reden, sleutel))
+
+    # ---- opmerkingen (kern/feedback.py) ----------------------------------------
+
+    def opmerking_toevoegen(self, kind_id, naam, bron, tekst, context, versie):
+        """Een opmerking (van het kind of van ouder/leraar) met haar context (een dict). Geeft het id."""
+        nieuw = _nieuw_id()
+        self._schrijf("INSERT INTO opmerkingen (id, tijdstip, kind_id, naam, bron, tekst, context, versie) "
+                      "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                      (nieuw, klok.iso(), kind_id, naam, bron, tekst,
+                       json.dumps(context, ensure_ascii=False, sort_keys=True), versie))
+        return nieuw
+
+    def opmerkingen(self, status=None):
+        """De opmerkingen, nieuwste eerst; de context terug als dict."""
+        sql, waarden = "SELECT * FROM opmerkingen", ()
+        if status:
+            sql, waarden = sql + " WHERE status = ?", (status,)
+        uit = []
+        for r in self._lees(sql + " ORDER BY tijdstip DESC, rowid DESC", waarden):
+            d = dict(r)
+            try:
+                d["context"] = json.loads(d["context"])
+            except (TypeError, ValueError):
+                d["context"] = {}
+            uit.append(d)
+        return uit
+
+    def zet_opmerking(self, opmerking_id, status=None, notitie=None):
+        """De status ('nieuw', 'verstuurd', 'niet') of de notitie van ouder/leraar aanpassen."""
+        if status is not None:
+            self._schrijf("UPDATE opmerkingen SET status = ? WHERE id = ?", (status, opmerking_id))
+        if notitie is not None:
+            self._schrijf("UPDATE opmerkingen SET notitie = ? WHERE id = ?", (notitie, opmerking_id))
 
     def punten_saldo(self, kind_id):
         return self._een("SELECT COALESCE(SUM(punten), 0) FROM punten WHERE kind_id = ?", (kind_id,), (0,))[0]

@@ -9,9 +9,15 @@ Het kind (of de ouder) schrijft wat leuk is, te moeilijk of te makkelijk, of wat
 
 ![Je opmerking is bewaard](beelden/zeg-het-ons-bedankt.svg)
 
-De opmerking blijft **op de computer**: niets wordt verstuurd. Ze komt in het bestand `feedback.txt` in de
-gegevensmap (zie [Problemen oplossen](problemen-oplossen.md#waar-staan-de-gegevens)), met de datum, de naam van het
-kind en waar het was. De ouder leest alles in het [ouder/leraar](ouderdeel.md#opmerkingen) → **Opmerkingen** en kan het
+De opmerking blijft **op de computer**: niets wordt verstuurd. Ze komt in de gegevens van het programma, met de datum,
+de naam van het kind en waar het was. (Opmerkingen van vóór versie 1.0.2 staan in het bestand `feedback.txt` in de
+gegevensmap; die blijven zichtbaar.)
+
+## Overal melden met F12
+Druk **F12**, waar je ook bent: in het menu, of midden in een oefening. Er komt een berichtvak: typ wat er misloopt of
+wat je wil zeggen, en druk Enter. Het programma bewaart ook **waar je was en wat er op het scherm stond**, en in een
+oefening ook het onderwerp en de vraag. Zo kan wie het programma maakt precies zien over welke vraag het gaat. `Esc` =
+niets bewaren; je komt terug in je oefening zoals ze was, en de tijd van de vraag liep niet door. De ouder leest alles in het [ouder/leraar](ouderdeel.md#opmerkingen) → **Opmerkingen** en kan het
 doorgeven aan wie het programma maakt.
 
 > **Voor het kind:** Vind je iets saai, te moeilijk of kapot? Schrijf het hier. Zo wordt het programma beter.

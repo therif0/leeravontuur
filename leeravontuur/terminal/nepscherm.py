@@ -68,6 +68,11 @@ class NepScherm:
     def move(self, y, x):
         pass
 
+    def instr(self, y, x, n=None):
+        """Wat er op het scherm staat (voor een melding met F12), als bytes zoals curses."""
+        rij = "".join(self.raster[y][x:] if n is None else self.raster[y][x:x + n])
+        return rij.encode("utf-8")
+
     def refresh(self):
         self._zonder_toets += 1
         if self._zonder_toets > MAX_ZONDER_TOETS:
