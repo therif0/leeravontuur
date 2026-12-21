@@ -44,6 +44,7 @@ bouwen, op hun gewone plaats.
 | Bestand | Status |
 |---|---|
 | [verkoopklaar.md](verkoopklaar.md) | **idee (21/12): klaar voor de verkoop**: feedback met context (F12), opmerkingen via ouder/leraar per e-mail, onboarding, demogegevens; wacht op de antwoorden |
+| [gebruikslog.md](gebruikslog.md) | in overleg (21/12): een lokaal gebruikslog zonder namen of scores (blijven kinderen het gebruiken, en welke onderwerpen?); wacht op de open vragen en "actie" |
 | [wiskunde/](wiskunde/README.md) | **in aanbouw (8/12, "actie"): de kaart** van de wiskunde-hiaten L3–L6 tot de demo; met de bronbestanden die nog een open stuk hebben (L1–L2, rekentaal, breuken leren zien …) |
 | [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): de kaart van Taal; hier blijven alleen de ideeën "Niet nu" (technisch lezen, klanken en alfabet L1–L2, klankzuivere woorden, luisteren en spreken: #142, #143) |
 | [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de ontwikkelaar |
