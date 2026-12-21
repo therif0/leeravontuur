@@ -7,7 +7,8 @@ Hier volgt de ouder de vooruitgang op en stelt de kinderen in. Het deel ouder/le
 
 ## Het wachtwoord
 
-De eerste keer kies je een wachtwoord (minstens 4 tekens, twee keer typen). Daarna vraagt het programma het telkens;
+De eerste keer kies je een wachtwoord (minstens 4 tekens, twee keer typen); bij een nieuwe installatie gebeurt dat
+meteen bij de eerste start ([Starten](README.md#starten-en-een-kind-kiezen)). Daarna vraagt het programma het telkens;
 na 3 keer fout stopt het. Het wachtwoord wordt veilig bewaard (niet als gewone tekst).
 
 ![Het wachtwoord](beelden/ouder-wachtwoord.svg)

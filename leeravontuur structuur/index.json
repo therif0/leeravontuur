@@ -1,10 +1,10 @@
 {
  "schema": "leeravontuur-structuur/index/1",
- "based_on_commit": "b4c15bd",
+ "based_on_commit": "057a639",
  "note": "Every tracked file of the repository (except this folder). 'explained: false' = generated or legal text, listed only.",
  "counts": {
-  "files": 757,
-  "explained": 588,
+  "files": 761,
+  "explained": 592,
   "not_explained": 169
  },
  "files": [
@@ -48,7 +48,7 @@
    "path": "CHANGELOG.md",
    "kind": "markdown",
    "layer": "root",
-   "lines": 1550,
+   "lines": 1559,
    "explained": true,
    "purpose": "The changelog in plain language: what changed per version for the child and the parent, newest first (0.28.0 down to 0.11).",
    "counterpart": "leeravontuur structuur/CHANGELOG.md.json",
@@ -61,7 +61,7 @@
     "tools/release_notes.py",
     "werk/afgewerkt/schermen-inventaris.md"
    ],
-   "words": 21653
+   "words": 21777
   },
   {
    "path": "CLAUDE.md",
@@ -107,7 +107,7 @@
    "path": "README.md",
    "kind": "markdown",
    "layer": "root",
-   "lines": 165,
+   "lines": 167,
    "explained": true,
    "purpose": "The project README: what Leeravontuur is, what is in it, how to install on Linux, macOS and Windows, start options, the forgotten-password command, where data lives, developer pointers and the licence.",
    "counterpart": "leeravontuur structuur/README.md.json",
@@ -235,7 +235,7 @@
     "werk/wiskunde/README.md",
     "werk/wiskunde/breuken.md"
    ],
-   "words": 1509
+   "words": 1538
   },
   {
    "path": "docs/architectuur.md",
@@ -264,7 +264,7 @@
    "path": "docs/handleiding/README.md",
    "kind": "markdown",
    "layer": "docs",
-   "lines": 299,
+   "lines": 309,
    "explained": true,
    "purpose": "The handbook's front page and table of contents: starting, the main menu, operating with keys and mouse, levels, the fixed work method, free practice, series of 10 and points.",
    "counterpart": "leeravontuur structuur/docs/handleiding/README.md.json",
@@ -281,7 +281,7 @@
     "docs/handleiding/startargumenten.md",
     "docs/handleiding/zeg-het-ons.md"
    ],
-   "words": 2626
+   "words": 2750
   },
   {
    "path": "docs/handleiding/avatar-en-winkel.md",
@@ -1951,7 +1951,7 @@
    "path": "docs/handleiding/ouderdeel.md",
    "kind": "markdown",
    "layer": "docs",
-   "lines": 134,
+   "lines": 135,
    "explained": true,
    "purpose": "Handbook page for parents: password, reports, children settings, points and remarks.",
    "counterpart": "leeravontuur structuur/docs/handleiding/ouderdeel.md.json",
@@ -1965,7 +1965,7 @@
     "docs/handleiding/startargumenten.md",
     "docs/handleiding/zeg-het-ons.md"
    ],
-   "words": 1251
+   "words": 1263
   },
   {
    "path": "docs/handleiding/problemen-oplossen.md",
@@ -4663,6 +4663,7 @@
     "leeravontuur/terminal/schermen/eenheden.py",
     "leeravontuur/terminal/schermen/gemengd.py",
     "leeravontuur/terminal/schermen/kinderen.py",
+    "leeravontuur/terminal/schermen/onboarding.py",
     "leeravontuur/terminal/schermen/ouder.py",
     "leeravontuur/terminal/schermen/snelrekenen.py",
     "leeravontuur/terminal/schermen/winkel.py",
@@ -4702,9 +4703,11 @@
     "tests/test_licentie.py",
     "tests/test_licentie_demo.py",
     "tests/test_meetkunde.py",
+    "tests/test_melden.py",
     "tests/test_menu_architecture.py",
     "tests/test_nieuwe_schermen.py",
     "tests/test_oefenscherm.py",
+    "tests/test_onboarding.py",
     "tests/test_opslag.py",
     "tests/test_ouder.py",
     "tests/test_pdca_basis.py",
@@ -4937,6 +4940,7 @@
     "docs/tools/schermafdrukken.py",
     "leeravontuur/terminal/app.py",
     "leeravontuur/terminal/schermen/ouder.py",
+    "tests/test_melden.py",
     "tests/test_ouder.py"
    ],
    "functions": 6,
@@ -5582,7 +5586,7 @@
    "path": "leeravontuur/kern/instellingen.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 121,
+   "lines": 129,
    "explained": true,
    "purpose": "The per-child settings (name, year, colours, mouse, locks, mixed-practice choices) and their validation.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/instellingen.py.json",
@@ -5603,6 +5607,7 @@
     "tests/test_klok.py",
     "tests/test_menu_architecture.py",
     "tests/test_oefenscherm.py",
+    "tests/test_onboarding.py",
     "tests/test_opslag.py",
     "tests/test_reeks.py",
     "tests/test_schermen.py",
@@ -5933,6 +5938,23 @@
    "classes": 30
   },
   {
+   "path": "leeravontuur/kern/onboarding.py",
+   "kind": "python",
+   "layer": "kern",
+   "lines": 61,
+   "explained": true,
+   "purpose": "The first start: every installation that has not done it (also existing ones) is set up by ouder/leraar, and every child answers once what it finds difficult.",
+   "counterpart": "leeravontuur structuur/leeravontuur/kern/onboarding.py.json",
+   "imports": [],
+   "imported_by": [
+    "leeravontuur/terminal/schermen/kinderen.py",
+    "leeravontuur/terminal/schermen/onboarding.py",
+    "tests/test_onboarding.py"
+   ],
+   "functions": 7,
+   "classes": 0
+  },
+  {
    "path": "leeravontuur/kern/onderwerp.py",
    "kind": "python",
    "layer": "kern",
@@ -6034,7 +6056,9 @@
     "tests/test_herhaling.py",
     "tests/test_herstel.py",
     "tests/test_licentie.py",
+    "tests/test_melden.py",
     "tests/test_menu_architecture.py",
+    "tests/test_onboarding.py",
     "tests/test_opslag.py",
     "tests/test_rapporten.py",
     "tests/test_reeks.py",
@@ -6745,6 +6769,7 @@
     "leeravontuur/terminal/schermen/kinderen.py",
     "leeravontuur/terminal/schermen/ouder.py",
     "tests/test_herstel.py",
+    "tests/test_onboarding.py",
     "tests/test_ouder.py",
     "tests/test_rapporten.py",
     "tests/test_stopslot.py"
@@ -7478,7 +7503,7 @@
    "path": "leeravontuur/terminal/app.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 568,
+   "lines": 570,
    "explained": true,
    "purpose": "The terminal app: the start screen, the main menu, the active child with their settings, the safety net for errors, and the Herhalen menus.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/app.py.json",
@@ -7512,6 +7537,7 @@
     "leeravontuur/terminal/schermen/eenheden.py",
     "leeravontuur/terminal/schermen/gemengd.py",
     "leeravontuur/terminal/schermen/kinderen.py",
+    "leeravontuur/terminal/schermen/onboarding.py",
     "leeravontuur/terminal/schermen/ouder.py",
     "leeravontuur/terminal/schermen/winkel.py",
     "leeravontuur/terminal/venster.py"
@@ -8262,6 +8288,7 @@
     "leeravontuur/terminal/schermen/eenheden.py",
     "leeravontuur/terminal/schermen/gemengd.py",
     "leeravontuur/terminal/schermen/kinderen.py",
+    "leeravontuur/terminal/schermen/onboarding.py",
     "leeravontuur/terminal/schermen/ouder.py",
     "leeravontuur/terminal/schermen/snelrekenen.py",
     "leeravontuur/terminal/schermen/winkel.py",
@@ -8382,6 +8409,7 @@
    "imported_by": [
     "leeravontuur/terminal/app.py",
     "leeravontuur/terminal/curriculum/modi.py",
+    "leeravontuur/terminal/schermen/onboarding.py",
     "leeravontuur/terminal/schermen/ouder.py",
     "tests/test_f8_frans.py",
     "tests/test_gemengd.py"
@@ -8393,28 +8421,54 @@
    "path": "leeravontuur/terminal/schermen/kinderen.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 102,
+   "lines": 109,
    "explained": true,
    "purpose": "The 'Wie ben jij?' screens: choose a child, enter a PIN, create a new child.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/schermen/kinderen.py.json",
    "imports": [
     "leeravontuur/kern/__init__.py",
     "leeravontuur/kern/leerjaren.py",
+    "leeravontuur/kern/onboarding.py",
     "leeravontuur/kern/wachtwoord.py",
     "leeravontuur/terminal/scherm.py",
+    "leeravontuur/terminal/schermen/onboarding.py",
     "leeravontuur/terminal/schermen/ouder.py"
    ],
    "imported_by": [
-    "leeravontuur/terminal/app.py"
+    "leeravontuur/terminal/app.py",
+    "leeravontuur/terminal/schermen/onboarding.py"
    ],
    "functions": 5,
+   "classes": 0
+  },
+  {
+   "path": "leeravontuur/terminal/schermen/onboarding.py",
+   "kind": "python",
+   "layer": "terminal",
+   "lines": 91,
+   "explained": true,
+   "purpose": "Screens of the first start: welcome, role, password (asked first when one exists), children; and the child's one-time 'Wat vind je moeilijk?' checklist.",
+   "counterpart": "leeravontuur structuur/leeravontuur/terminal/schermen/onboarding.py.json",
+   "imports": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/onboarding.py",
+    "leeravontuur/terminal/scherm.py",
+    "leeravontuur/terminal/schermen/gemengd.py",
+    "leeravontuur/terminal/schermen/kinderen.py",
+    "leeravontuur/terminal/schermen/ouder.py"
+   ],
+   "imported_by": [
+    "leeravontuur/terminal/app.py",
+    "leeravontuur/terminal/schermen/kinderen.py"
+   ],
+   "functions": 3,
    "classes": 0
   },
   {
    "path": "leeravontuur/terminal/schermen/ouder.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 716,
+   "lines": 720,
    "explained": true,
    "purpose": "The parent area behind a password: reports, calendar, export, answers log, points, managing children, display settings, password and parent PIN.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/schermen/ouder.py.json",
@@ -8442,6 +8496,7 @@
    "imported_by": [
     "leeravontuur/terminal/app.py",
     "leeravontuur/terminal/schermen/kinderen.py",
+    "leeravontuur/terminal/schermen/onboarding.py",
     "tests/test_herstel.py",
     "tests/test_ouder.py"
    ],
@@ -9965,10 +10020,29 @@
    "classes": 5
   },
   {
+   "path": "tests/test_melden.py",
+   "kind": "test",
+   "layer": "tests",
+   "lines": 126,
+   "explained": true,
+   "purpose": "Guards F12 everywhere: a comment knows where the child was, dismissing stores nothing and the exercise continues, and a comment never stops the program.",
+   "counterpart": "leeravontuur structuur/tests/test_melden.py.json",
+   "imports": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/feedback.py",
+    "leeravontuur/kern/opslag.py",
+    "tests/test_ouder.py",
+    "tests/test_schermen.py"
+   ],
+   "imported_by": [],
+   "functions": 16,
+   "classes": 3
+  },
+  {
    "path": "tests/test_menu_architecture.py",
    "kind": "test",
    "layer": "tests",
-   "lines": 342,
+   "lines": 343,
    "explained": true,
    "purpose": "Guards the fixed menu structure: the curriculum (terminal/curriculum) is the only source of the menus.",
    "counterpart": "leeravontuur structuur/tests/test_menu_architecture.py.json",
@@ -10064,6 +10138,27 @@
    "classes": 15
   },
   {
+   "path": "tests/test_onboarding.py",
+   "kind": "test",
+   "layer": "tests",
+   "lines": 134,
+   "explained": true,
+   "purpose": "Guards the first start: every installation until done, password first on an existing one, later comes back, children added, the child's difficulty question once and preselected in Gemengd.",
+   "counterpart": "leeravontuur structuur/tests/test_onboarding.py.json",
+   "imports": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/instellingen.py",
+    "leeravontuur/kern/onboarding.py",
+    "leeravontuur/kern/opslag.py",
+    "leeravontuur/kern/wachtwoord.py",
+    "tests/test_ouder.py",
+    "tests/test_schermen.py"
+   ],
+   "imported_by": [],
+   "functions": 12,
+   "classes": 2
+  },
+  {
    "path": "tests/test_opslag.py",
    "kind": "test",
    "layer": "tests",
@@ -10107,7 +10202,9 @@
     "tests/test_f8_frans.py",
     "tests/test_gemengd.py",
     "tests/test_licentie_demo.py",
+    "tests/test_melden.py",
     "tests/test_nieuwe_schermen.py",
+    "tests/test_onboarding.py",
     "tests/test_stopslot.py"
    ],
    "functions": 44,
@@ -10332,7 +10429,7 @@
    "path": "tests/test_schermen.py",
    "kind": "test",
    "layer": "tests",
-   "lines": 1186,
+   "lines": 1191,
    "explained": true,
    "purpose": "Screen tests without a real terminal: keys, mouse clicks and the scroll wheel through NepScherm, for most of the program.",
    "counterpart": "leeravontuur structuur/tests/test_schermen.py.json",
@@ -10382,7 +10479,9 @@
     "tests/test_hoofdrekenen.py",
     "tests/test_licentie_demo.py",
     "tests/test_meetkunde.py",
+    "tests/test_melden.py",
     "tests/test_nieuwe_schermen.py",
+    "tests/test_onboarding.py",
     "tests/test_ouder.py",
     "tests/test_pdca_herstel.py",
     "tests/test_pdca_wiskunde.py",

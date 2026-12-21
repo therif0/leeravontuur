@@ -74,7 +74,7 @@ class Ouderdeel:
         return False
 
     def nieuw_wachtwoord(self, eerste=False):
-        uitleg = (["Met dit wachtwoord kom je in het deel ouder/leraar: rapporten, leerjaar, timer, pincodes …",
+        uitleg = (["Hiermee open je ouder/leraar: rapporten, leerjaar, timer, pincodes …",
                    "Kies iets dat je kind niet kan raden."] if eerste else [])
         while True:
             ww = self.s.invoer(KR + ["Wachtwoord"], "Kies een wachtwoord voor ouder/leraar (minstens 4 tekens):",
@@ -553,6 +553,10 @@ class Ouderdeel:
                      ("Winkel: 2x een foute som", STRAFFEN[inst.winkel_straf]),
                      ("Gegevens exporteren", "alle antwoorden (CSV + JSON)"),
                      ("Alles van dit kind wissen", "")]
+            if not melding and inst.moeilijk:  # de eerste start: wat het kind zelf moeilijk vindt
+                from .gemengd import themas
+                labels = themas()[2]
+                melding = f"{kind.naam} vindt moeilijk: " + ", ".join(labels.get(t, t) for t in inst.moeilijk)
             sel = self.lijst(kr + [kind.naam], f"Instellingen van {kind.naam}", items, sel, melding)
             melding = ""
             if sel is None:

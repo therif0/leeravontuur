@@ -7,7 +7,7 @@ Leeravontuur is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot
 **Wiskunde**, **Taal** en **Frans** volgens de Vlaamse leerplannen, in rust: geen reclame, geen filmpjes, geen
 internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenster dat je ook met de muis bedient.
 
-**Versie 1.0.2.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
+**Versie 1.0.3.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
 
 ## In het kort
 | | |
@@ -97,6 +97,8 @@ Het deel **Ouder/leraar** staat achter een wachtwoord (bij "Wie ben jij?" → Ou
 - Het deel sluit vanzelf na 10 minuten zonder toets. Een kind kan het wachtwoord niet zelf wissen (zie hieronder).
 
 ## Installeren en starten
+Bij de eerste start stelt een ouder of leraar het programma in (± 2 minuten): een wachtwoord en de kinderen. Elk kind
+zegt daarna zelf wat het moeilijk vindt.
 
 ### Windows (het eenvoudigst)
 Download de zip met `Leeravontuur.exe` bij de [laatste release](https://github.com/therif0/leeravontuur/releases/latest),

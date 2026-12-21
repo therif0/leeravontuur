@@ -20,6 +20,7 @@ from . import navigatie
 from .oefenaar import Oefenaar, vorm_naam
 from .schermen import eenheden as EH
 from .schermen.kinderen import kies_kind
+from .schermen.onboarding import vraag_moeilijk
 from .venster import Klokvenster
 
 HOOFD = "Leeravontuur"
@@ -198,6 +199,7 @@ class App:
             kind, vast = vast or kies_kind(self), None
             if kind is not None:
                 self.activeer(kind)
+                vraag_moeilijk(self)  # een nieuw kind: één keer "Wat vind je moeilijk?"
                 with zonder_onderbreken(stopslot.heeft_slot(self.opslag, kind.id)):
                     self.hoofdmenu()
             self.startscherm()  # Esc op het titelscherm sluit het programma
