@@ -235,7 +235,7 @@ class TestAapjes(Basis):
         toetsen = list("0123456789") * 3 + list("abcdefghijklmnopqrstuvwxyz") + list("VSTZH") + list(" ?+-,/<>=r") + list(":x*().") + ["\t"] * 2 + \
             [OK] * 8 + [ESC] * 2 + ["\t", "\b", "Ą", "œ", "é"] + \
             [curses.KEY_LEFT, curses.KEY_RIGHT, curses.KEY_UP, curses.KEY_DOWN] * 4 + \
-            [curses.KEY_BACKSPACE, curses.KEY_DC, curses.KEY_HOME, curses.KEY_F1]
+            [curses.KEY_BACKSPACE, curses.KEY_DC, curses.KEY_HOME, curses.KEY_F1, curses.KEY_F12]
         uit = []
         for _ in range(n):
             r = rng.random()
@@ -254,6 +254,7 @@ class TestAapjes(Basis):
     def test_aapjes(self):
         with mock.patch.dict(os.environ, {"LEERAVONTUUR_DEBUG": "1"}):  # geen vangnet: elke fout moet boven komen
             for seed in self.SEEDS:
+                random.seed(seed)  # ook de vragen (die soms random gebruiken): een fout is zo na te spelen
                 rng = random.Random(seed)
                 opslag = self.opslag(("Aap", rng.choice(["3", "4", "5", "6", "m1"])))
                 scherm = NepScherm(self.gebeurtenissen(rng, self.STAPPEN))
@@ -280,6 +281,7 @@ class TestAapjes(Basis):
         rondes = int(os.environ.get("LEERAVONTUUR_AAP_RONDES", "1"))
         with mock.patch.dict(os.environ, {"LEERAVONTUUR_DEBUG": "1"}):
             for ronde in range(rondes):
+                random.seed(99 + ronde)  # ook de vragen: een fout is zo na te spelen
                 self.gericht(onderwerpen, random.Random(99 + ronde))
         self.assertGreater(self.bereikt, 0.9 * len(onderwerpen) * 2 * 2 * rondes,
                            "de aapjes kwamen niet in de oefeningen")
