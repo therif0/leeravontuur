@@ -1,0 +1,91 @@
+# Klaar voor de verkoop: onboarding en feedback
+
+**Status:** idee (de ontwikkelaar, 21/12/2026). Wacht op de antwoorden hieronder en op "actie".
+**Hoort bij:** de volgende mijlpaal (zie vraag 1).
+
+## Hervatten (na een compact: lees eerst dit)
+- **Nu:** de vragen aan de ontwikkelaar; nog niets gebouwd.
+- **Wacht op de ontwikkelaar:** de antwoorden op de vragen 1–8.
+
+## Wat de ontwikkelaar vroeg (21/12)
+De MVP werkt; de volgende mijlpaal maakt het programma klaar voor de verkoop.
+1. **Onboarding:** eerst de ouder (of leraar), dan het kind. Het kind vertellen wat het moeilijk vindt. Vragen of er
+   **demogegevens** komen (die moeten we nog maken), en of je die wil bekijken of overslaan.
+2. **Zeg het ons wordt een functie van ouder/leraar.** Het kind kan nog altijd iets schrijven, maar het gaat naar de
+   ouder of leraar; die beslist of het verstuurd wordt. Versturen opent een **e-mail**, zodat de opmerking bij Solve
+   It Now aankomt. Lukt e-mail niet (geen e-mailprogramma), dan een andere weg (bv. een API).
+3. **Een feedbacktoets overal (F12):** een berichtvak bovenop de oefening die bezig is. De opmerking krijgt
+   automatisch mee **waar** het was (het onderwerp, de vraag, het antwoord, het klad, de versie), zodat ze later te
+   analyseren is. Wegklikken mag; de oefening loopt gewoon verder.
+
+## Wat er nu is
+- [x] `kern/feedback.py`: een opmerking als één regel in `feedback.txt` (tijd, naam, waar, versie, tekst); niets
+  wordt verstuurd.
+- [x] **Zeg het ons** in het hoofdmenu (kind); de ouder leest alles bij **Ouder/leraar › Opmerkingen**.
+- [x] "waar" is nu een korte tekst (het menu); de vraag, het antwoord en het klad zitten er niet in.
+- [x] De eerste start: het wachtwoord van ouder/leraar kiezen bij de eerste keer in dat deel, een kind toevoegen bij
+  "Wie ben jij?". Geen rondleiding, geen vragen aan het kind.
+- [x] F10, F11 en F12 zijn nog vrij (F1 = tips, F3 = Rustig, F4 = NL/FR).
+- [x] Er is geen netwerkcode: het programma verstuurt nooit iets.
+
+## Voorstel (Claude), met de open vragen
+
+### A. Feedback met context (F12, overal)
+- Eén centrale plek in de invoer (`terminal/scherm.py`): F12 werkt in elk scherm, ook midden in een oefening. Een
+  berichtvak ("Wat loopt er mis of wat vind je?"), Enter = bewaren, Esc = weg; daarna precies terug waar je was
+  (de vraag, het klad, de tijd van de vraag loopt niet verder).
+- De kern bewaart een **opmerking met context**: het onderwerp (kern-id en menupad), het niveau, de vraag zoals het
+  kind ze zag, het antwoord tot nu toe, het klad, de tip waar het kind was, de versie, het systeem en de
+  venstergrootte. Nieuw in de opslag (een tabel, dus een **migratie**; zie vraag 6).
+- Ook in het deel ouder/leraar en in de menu's (dan zonder vraag).
+
+### B. Opmerkingen gaan via ouder/leraar
+- Het kind (Zeg het ons of F12) schrijft; de opmerking komt in **Ouder/leraar › Opmerkingen** met de context.
+- De ouder of leraar ziet ze, kan er iets bij schrijven, en kiest **Versturen** of **Niet versturen**. Niets gaat ooit
+  vanzelf weg.
+- **Versturen** opent het e-mailprogramma met een klaargemaakte mail (`mailto:`, standaardbibliotheek): het adres,
+  een onderwerp ("Leeravontuur 1.x: opmerking over Breuken › Vereenvoudigen") en de tekst met de context. De ouder
+  ziet de mail en klikt zelf op verzenden.
+- **Geen e-mailprogramma** (vraag 4): de mail als tekstbestand in Documenten/Leeravontuur, en de tekst op het klembord,
+  met het adres op het scherm ("plak dit in je webmail"). Een eigen API (internet, een server van Solve It Now) kan
+  later; dat vraagt een server, toestemming van de ouder en een privacyverklaring.
+
+### C. Onboarding (de eerste start)
+1. **Welkom** (één scherm): wat Leeravontuur is.
+2. **Ouder of leraar:** het wachtwoord kiezen (twee keer), dan "Ben je een ouder of een leraar?" (de woorden
+   daarna passen zich aan, bv. "je kind" of "je leerlingen"; zie vraag 3).
+3. **Kinderen toevoegen:** naam en leerjaar, eventueel een pincode.
+4. **Demogegevens** (vraag 5): "Wil je eerst zien wat Leeravontuur kan, met een voorbeeldkind?" Ja = een demokind
+   met een paar weken oefengeschiedenis (rapporten, kalender, denkfouten, punten, een avatar); het blijft apart en is
+   met één klik weg. Nee = overslaan.
+5. **Het kind** (bij zijn eerste keer): "Wat vind je moeilijk?" per vak, met een paar kaartjes om aan te vinken
+   (bv. *de tafels*, *breuken*, *d/t*, *Frans: de woordjes*), en "Wat vind je leuk?". Wat het kind kiest, komt bij
+   de ouder of leraar en zet de eerste onderwerpen klaar in Gemengd oefenen (zie vraag 7).
+6. Overal **Overslaan** en later terug te vinden (Ouder/leraar › Instellingen › Rondleiding opnieuw).
+
+## Vragen aan de ontwikkelaar
+1. **Mijlpaal:** komt dit in **1.1.0** (samen met #194, #158, #161, #213), of in een nieuwe mijlpaal (bv. **1.2.0
+   "klaar voor verkoop"**)? *Aanbeveling:* 1.1.0 = de 4 open punten (klein), **1.2.0 = dit** (groot, eigen fasen).
+2. **Het e-mailadres** voor de opmerkingen (en om te tonen bij "wachtwoord vergeten").
+3. **Ouder of leraar** kiezen bij de start, met aangepaste woorden: ja of nee? *Aanbeveling:* ja, maar alleen de
+   woorden; de functies blijven dezelfde tot er een eigen deel voor leraren is.
+4. **Geen e-mailprogramma:** volstaat de terugval (tekstbestand + klembord + het adres)? Of wil je nu al een API
+   (dan moet er een server komen)? *Aanbeveling:* eerst de terugval; een API later en altijd met toestemming.
+5. **Demogegevens:** wat moet de demo tonen, en voor wie (een ouder die het programma probeert, of een school bij een
+   demonstratie)? *Aanbeveling:* één demokind in het 5de leerjaar met 3 weken geschiedenis, alleen zichtbaar voor
+   ouder/leraar, met een knop "Demo weghalen".
+6. **De opslag:** opmerkingen met context in een nieuwe tabel = een **migratie** (bewaarde gegevens). Akkoord? De oude
+   `feedback.txt` blijft gelezen worden.
+7. **"Wat vind je moeilijk?"**: alleen een overzicht voor de ouder/leraar, of ook meteen meer oefenen op die
+   onderwerpen? *Aanbeveling:* beide: het staat bij de ouder, en het zet die onderwerpen bovenaan Gemengd oefenen.
+8. **F12:** goed als toets? Sommige systemen gebruiken F11 en F12 zelf (volledig scherm, ontwikkelaarshulp in een
+   browser); in de terminal werkt F12 normaal. *Aanbeveling:* F12, en ook een klikbare knop "Melden" onderaan.
+
+## Fasen (na "actie"; elk een eigen versie, PR en bewijs)
+| Fase | Wat |
+|---|---|
+| 1 | Opmerkingen met context in de kern en de opslag (migratie), F12 overal, het berichtvak |
+| 2 | Opmerkingen via ouder/leraar: lezen, aanvullen, versturen per e-mail, de terugval |
+| 3 | Onboarding: welkom, ouder/leraar, kinderen, het kind ("wat vind je moeilijk?") |
+| 4 | Demogegevens: het demokind, bekijken of overslaan, weghalen |
+| 5 | Check: tmux 80×24 de hele eerste start, de handleiding, de testlijst |
