@@ -28,9 +28,14 @@ PAD = Path(__file__).resolve().parent.parent / "inhoud"
 
 
 @lru_cache(maxsize=None)
+def laad_lijst(pad, naam):
+    """Eén lijst uit een JSON-bestand (pad tegenover inhoud/), als tuple."""
+    return tuple(json.loads((PAD / pad).read_text(encoding="utf-8"))[naam])
+
+
 def laad(pad):
     """De kaartjes van een lijst (pad tegenover inhoud/), als tuple."""
-    return tuple(json.loads((PAD / pad).read_text(encoding="utf-8"))["kaartjes"])
+    return laad_lijst(pad, "kaartjes")
 
 
 def juiste(k):

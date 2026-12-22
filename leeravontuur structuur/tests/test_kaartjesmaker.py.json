@@ -1,0 +1,509 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_kaartjesmaker.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 126,
+ "source_sha256": "cb94741a06cad4ec471c3bb83486ea62349664af75930488f95671ae128b4c0c",
+ "purpose": "Tests of the card maker and the scenes of Soorten zinnen (1.2.1).",
+ "details": "Walks through every written-out sentence: complete scenes, capital, matching punctuation, no duplicates, fixed ids; enough questions and balance per grade; from grade 4 the option 'gebiedend' is always there; a mistake returns as the same sentence; the longest sentence fits the screen.",
+ "module_docstring": "De kaartjesmaker (1.2.1): sjablonen × taferelen voor Soorten zinnen (kern/kaartjesmaker.py).",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "re", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["kaartjes"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/kaartjes.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["kaartjesmaker"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/kaartjesmaker.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["leerlijnen"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerlijnen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["LETTERS"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["zinnen_bouwen"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/zinnen_bouwen.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_t11_taal",
+   "names": ["vaste_vraag"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["tests/test_t11_taal.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "Basis", "naar"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_t11_taal",
+   "names": ["vaste_vraag"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": [],
+   "internal": false
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/kaartjesmaker.py::taferelen", "lines": [21]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "SZ.alle",
+     "lines": [22],
+     "candidates": [
+      "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
+      "leeravontuur/kern/taal/zinnen.py::Zin.alle",
+      "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen.alle"
+     ],
+     "candidates_count": 3
+    }
+   ],
+   "external_calls": ["unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "SZ",
+   "line": 20,
+   "value_type": "Attribute",
+   "value_preview": "ZB.SOORTEN_ZINNEN",
+   "explanation": ""
+  },
+  {
+   "name": "TAFERELEN",
+   "line": 21,
+   "value_type": "Call",
+   "value_preview": "KM.taferelen('taal/zinsontleding/taferelen.json')",
+   "explanation": ""
+  },
+  {
+   "name": "GEMAAKT",
+   "line": 22,
+   "value_type": "ListComp",
+   "value_preview": "[k for k in SZ.alle() if 'patroon' in k]",
+   "explanation": ""
+  },
+  {
+   "name": "TEKEN",
+   "line": 23,
+   "value_type": "Dict",
+   "value_preview": "{ZB.MEDEDELEND: '.', ZB.VRAGEND: '?', ZB.UITROEPEND: '!', ZB.GEBIEDEN…",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestTaferelen",
+   "qualname": "TestTaferelen",
+   "lines": [26, 61],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Every scene and every written-out sentence.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elk_tafereel_is_volledig",
+     "qualname": "TestTaferelen.test_elk_tafereel_is_volledig",
+     "kind": "method",
+     "lines": [27, 33],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "All fields, unique ids.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertRegex", ".assertTrue", "all", "isinstance", "len", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_zin_past_bij_haar_soort",
+     "qualname": "TestTaferelen.test_elke_zin_past_bij_haar_soort",
+     "kind": "method",
+     "lines": [35, 45],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Elke uitgeschreven zin: een hoofdletter, het juiste leesteken, geen restjes, en nergens twee keer.",
+     "explanation": "Capital, one matching punctuation mark, no duplicates, at most 60 characters.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "SZ.alle",
+       "lines": [37],
+       "candidates": [
+        "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
+        "leeravontuur/kern/taal/zinnen.py::Zin.alle",
+        "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen.alle"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIn",
+      ".assertLessEqual",
+      ".assertNotRegex",
+      ".assertTrue",
+      "len",
+      "re.findall",
+      "set"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_volledige_zinnen_volgen_hun_sjabloon",
+     "qualname": "TestTaferelen.test_de_volledige_zinnen_volgen_hun_sjabloon",
+     "kind": "method",
+     "lines": [47, 51],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The sentences wat, roep and weet have their pattern.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertRegex"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_genoeg_patronen_en_vaste_ids",
+     "qualname": "TestTaferelen.test_genoeg_patronen_en_vaste_ids",
+     "kind": "method",
+     "lines": [53, 61],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "At least 6 patterns in grade 3; ids never renamed.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertGreaterEqual", ".assertLessEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestSoortenZinnenMetTaferelen",
+   "qualname": "TestSoortenZinnenMetTaferelen",
+   "lines": [64, 107],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The topic with the scenes.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_minstens_dertig_vragen_en_een_evenwicht",
+     "qualname": "TestSoortenZinnenMetTaferelen.test_minstens_dertig_vragen_en_een_evenwicht",
+     "kind": "method",
+     "lines": [65, 78],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Elk leerjaar: genoeg verschillende vragen, en geen soort zin die de andere verdringt.",
+     "explanation": "At least 30 questions per grade; each kind of sentence between 15 and 45 %.",
+     "calls": [
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [68]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "SZ.gewicht",
+       "lines": [74],
+       "candidates": [
+        "leeravontuur/kern/frans/getallen.py::Getallen.gewicht",
+        "leeravontuur/kern/frans/woordenschat.py::Woorden.gewicht",
+        "leeravontuur/kern/kaartjes.py::Kaartjes.gewicht",
+        "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen.gewicht"
+       ],
+       "candidates_count": 4
+      },
+      {
+       "expr": "SZ.kaartjes",
+       "lines": [69],
+       "candidates": [
+        "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes",
+        "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes",
+        "leeravontuur/kern/kaartjes.py::Kaartjes.kaartjes"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertGreater", ".assertGreaterEqual", ".assertLess", "len", "sum"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vanaf_l4_staat_gebiedend_er_altijd_bij",
+     "qualname": "TestSoortenZinnenMetTaferelen.test_vanaf_l4_staat_gebiedend_er_altijd_bij",
+     "kind": "method",
+     "lines": [80, 87],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "3 options in grade 3, 4 from grade 4 on.",
+     "calls": [
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [82]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "SZ.kaartjes",
+       "lines": [83],
+       "candidates": [
+        "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes",
+        "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes",
+        "leeravontuur/kern/kaartjes.py::Kaartjes.kaartjes"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "SZ.maak_met", "lines": [85], "candidates": [], "candidates_count": 62}
+     ],
+     "external_calls": [".assertEqual", "len", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_fout_komt_terug_als_dezelfde_zin",
+     "qualname": "TestSoortenZinnenMetTaferelen.test_een_fout_komt_terug_als_dezelfde_zin",
+     "kind": "method",
+     "lines": [89, 96],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Herhalen gives the same sentence for every card.",
+     "calls": [
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [91]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "SZ.herhaal_data",
+       "lines": [95],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "SZ.kaartjes",
+       "lines": [92],
+       "candidates": [
+        "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes",
+        "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes",
+        "leeravontuur/kern/kaartjes.py::Kaartjes.kaartjes"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "SZ.maak_met", "lines": [93, 95], "candidates": [], "candidates_count": 62},
+      {"expr": "SZ.onderwerp_van_sleutel", "lines": [94], "candidates": [], "candidates_count": 44}
+     ],
+     "external_calls": [".assertEqual", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_geschrapte_zin_breekt_herhalen_niet",
+     "qualname": "TestSoortenZinnenMetTaferelen.test_een_geschrapte_zin_breekt_herhalen_niet",
+     "kind": "method",
+     "lines": [98, 100],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "An unknown id gives another question.",
+     "calls": [
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [99]}
+     ],
+     "unresolved_calls": [
+      {"expr": "SZ.maak_met", "lines": [99], "candidates": [], "candidates_count": 62},
+      {"expr": "SZ.nakijken", "lines": [100], "candidates": [], "candidates_count": 22}
+     ],
+     "external_calls": [".assertTrue", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_diagnose_en_uitleg",
+     "qualname": "TestSoortenZinnenMetTaferelen.test_diagnose_en_uitleg",
+     "kind": "method",
+     "lines": [102, 107],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The misconceptions of the misleading sentences.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "SZ.diagnose", "lines": [106], "candidates": [], "candidates_count": 64},
+      {
+       "expr": "SZ.kaartje",
+       "lines": [105],
+       "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
+       "candidates_count": 1
+      },
+      {"expr": "SZ.uitleg", "lines": [107], "candidates": [], "candidates_count": 66},
+      {"expr": "SZ.vraag", "lines": [105], "candidates": [], "candidates_count": 12}
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestOpHetScherm",
+   "qualname": "TestOpHetScherm",
+   "lines": [110, 122],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "On the screen.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_de_langste_zin_past",
+     "qualname": "TestOpHetScherm.test_de_langste_zin_past",
+     "kind": "method",
+     "lines": [111, 122],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The longest sentence and all options at 80×24 and 120×40.",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::opties", "lines": [121]},
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [113]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "SZ.voor_niveau",
+       "lines": [114, 121],
+       "candidates": [
+        "leeravontuur/kern/frans/voornaamwoorden.py::Vragend.voor_niveau",
+        "leeravontuur/kern/kaartjes.py::Kaartjes.voor_niveau",
+        "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen.voor_niveau"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "SZ.vraag", "lines": [114], "candidates": [], "candidates_count": 12},
+      {
+       "expr": "app.opslag.recente_antwoorden",
+       "lines": [119],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [117],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [
+      ".assertTrue",
+      ".ergens",
+      "len",
+      "max",
+      "random.Random",
+      "test_schermen.naar",
+      "test_t11_taal.vaste_vraag"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

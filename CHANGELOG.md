@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.2.1 — Meer verschillende zinnen
+- **Taal › Zinsontleding › Soorten zinnen** heeft veel meer zinnen: in het 3de leerjaar 140 in plaats van 20. Ze komen
+  uit 15 kleine taferelen (een zieke poes, een zandkasteel, een sneeuwman …), dus elke zin klopt en klinkt gewoon.
+- Vanaf het 4de leerjaar staat *een gebiedende zin* nu bij elke vraag over soorten zinnen als keuze. Vroeger ontbrak ze soms.
+
 ## 1.2.0 — Klaar om te delen
 Alles wat er sinds 1.0.0 bijkwam, samen nagekeken en beschreven in de handleiding.
 

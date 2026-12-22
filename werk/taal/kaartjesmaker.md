@@ -1,7 +1,14 @@
 # De kaartjesmaker: meer verschillende vragen zonder elk kaartje apart te schrijven
 
-**Status:** klaar voor actie (22/12/2026: de 4 vragen zijn beantwoord, zie Gekozen). Lost #158 op en legt de basis voor
-de regelonderwerpen van Frans (#226). Nog niet bouwen: wacht op "actie".
+**Status:** in aanbouw ("actie" voor K1 op 22/12/2026). Lost #158 op en legt de basis voor de
+regelonderwerpen van Frans (#226).
+
+## Hervatten (na een compact: lees eerst dit)
+- **Nu:** K1 (1.2.1, branch `versie-1.2.1`): gebouwd, de pull request staat open. Daarna K2 (1.2.2), na "actie".
+- **Wacht op de ontwikkelaar:** de antwoorden van de drie lezers (CSV en prompt in de chat), en zelf 20 zinnen lezen.
+  Pas daarna samenvoegen.
+- **Bewijs:** `tests/test_kaartjesmaker.py`, `tests/test_t7_zinsontleding.py`, de volledige suite, tmux 80×24.
+- **Valkuilen:** een id van een sjabloon of tafereel nooit hernoemen; een geschrapte zin mag Herhalen niet breken.
 
 ## Gekozen (de ontwikkelaar, 22/12/2026)
 1. **De aanpak mag zo:** regels met sjablonen, betekenis met de matrix. Claude schrijft de rijen zelf; de ontwikkelaar
@@ -63,7 +70,8 @@ Eén tafereel: *onze buurvrouw · geeft · de planten water · elke avond · in 
 - De uitroepen staan volledig in het tafereel: een regel kan ze niet maken.
 - 15 taferelen × 8 sjablonen = ongeveer 120 zinnen. Maar het blijven **8 patronen**: dat getal telt mee.
 - Eerst wordt het patroon gekozen, dan het tafereel. Zo krijgt het kind geen vijf ja/nee-vragen na elkaar.
-- De gebiedende zin komt pas vanaf het 5de leerjaar, zoals nu.
+- De gebiedende zin komt vanaf het 4de leerjaar, zoals nu: elk tafereel heeft daarvoor ook een bevel (*Geef de planten
+  wat water.*), dus 15 × 9 = 135 zinnen.
 
 ### B. De matrix
 Eén rij = één vraag. Vaste kolommen, zodat een test elke rij kan nakijken: `id` · `soort` · `leerjaar` · de vraag ·
@@ -106,20 +114,21 @@ Een vraag van L3 komt ook in L4 en hoger voor. Daarom volstaat het om vooral L3 
 Samen ongeveer 70 rijen in ronde 1 en 135 in ronde 2, naast de zinnen uit de sjablonen.
 
 ## Het nakijken door drie lezers
-1. Claude maakt per fase een CSV: `id;onderwerp;leerjaar;vraag;a;b;c`. De keuzes staan door elkaar en **het juiste
+1. Claude maakt per fase een CSV: `id;onderwerp;leerjaar;vraag;a;b;c;d` (d kan leeg zijn). De keuzes staan door elkaar en **het juiste
    antwoord staat er niet in**. Claude houdt de sleutel apart.
 2. De ontwikkelaar geeft de CSV met deze prompt aan elke lezer, telkens in een nieuw gesprek:
 
 ```
 Je bent een ervaren leerkracht lager onderwijs in Vlaanderen. In het CSV-bestand staan meerkeuzevragen Nederlands voor
-kinderen. De kolommen: id;onderwerp;leerjaar;vraag;a;b;c. Het juiste antwoord staat er niet bij.
+kinderen. De kolommen: id;onderwerp;leerjaar;vraag;a;b;c;d (d kan leeg zijn). Het juiste antwoord
+staat er niet bij.
 
 Los elke vraag zelf op. Vul daarna ook elke andere keuze in en ga na of die ook verdedigbaar is.
 Gebruik Standaardnederlands zoals in België. Vlaamse woorden die in Van Dale staan, zijn goed.
 
 Geef voor elke vraag precies één regel, in een codeblok, zonder kop en zonder extra tekst:
 id;antwoord;ook_mogelijk;probleem;opmerking
-- antwoord: a, b of c (de beste keuze)
+- antwoord: a, b, c of d (de beste keuze)
 - ook_mogelijk: de letters van andere keuzes die ook juist kunnen zijn, of -
 - probleem: geen, dubbel, taalfout, onnatuurlijk, te_moeilijk of onduidelijk
 - opmerking: hoogstens 12 woorden, of - (gebruik geen puntkomma)
@@ -139,8 +148,8 @@ Sla geen enkele vraag over. Twijfel je, zeg dat dan: gok niet.
   migratie, geen wijziging aan het menu.
 
 ## Bewaking (tests)
-- Elk onderwerp van Taal: minstens 30 verschillende vragen per leerjaar (na ronde 2: 60 voor deze zes), en bij sjablonen minstens 6 patronen. Een
-  onderwerp dat bewust een kleine lijst heeft, staat met de reden in de test.
+- Elk onderwerp van Taal: minstens 30 verschillende vragen per leerjaar (na ronde 2: 60 voor deze zes), en bij
+  sjablonen minstens 6 patronen. Een onderwerp dat bewust een kleine lijst heeft, staat met de reden in de test.
 - Elke rij: alle velden, geen dubbele id of vraag, het juiste antwoord niet bij de foute, past in 80×24.
 - Herhalen: elke nieuwe vraag kan in de herhaalbak en komt terug als dezelfde zin.
 - Elke uitgeschreven zin: een hoofdletter, het juiste leesteken, en het antwoord dat bij het sjabloon hoort.
