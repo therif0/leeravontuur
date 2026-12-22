@@ -87,10 +87,10 @@ Bronnen: Australian Museum, Sydney University Museum, Smithsonian, Natural Histo
 - Bij de keuze staat dan "las je al · nieuwe vragen". Bewaarde antwoorden blijven gelden: er komen alleen nieuwe vraag-ids bij.
 
 **B. Een lange tekst op meer pagina's.** Het kind moet echt zoeken, zoals in een boek. **Gekozen door de ontwikkelaar (22/12): bladeren per
-pagina, niet scrollen.** Nog niet gebouwd.
+pagina, niet scrollen.** Bladeren is gebouwd in 1.4.2 voor alle teksten; de lange teksten zelf nog niet.
 - Een pagina is een afgerond stuk van het verhaal en past volledig in het tekstvak boven de vraag. Op 80×24 zijn dat 7 regels, dus ongeveer 75
   woorden. Een lange tekst telt dan 5 à 6 pagina's (± 400 woorden). Een zin loopt nooit door op de volgende pagina.
-- Bladeren met PgUp en PgDn, het wieltje of een klik; bovenaan staat "pagina 2 van 6". De pagina's zijn op elk scherm dezelfde.
+- Bladeren met PgUp en PgDn, het wieltje of een klik; in de rand staat "pagina 2 van 6". De pagina's zijn op elk scherm dezelfde.
 - De vragen gaan door elkaar over alle pagina's. Bij een vraag springt het programma niet zelf naar de juiste pagina; dat doet pas tip 2.
 - Het hoeft niet in één keer: stoppen en later verdergaan kan al sinds 1.3.0, en de tekst blijft dan op dezelfde pagina staan.
 - Voor het 5de en het 6de, bij de keuze te herkennen aan "lang, 6 pagina's". Dit past keuze 5 hierboven aan: gewone teksten blijven even
@@ -100,7 +100,7 @@ pagina, niet scrollen.** Nog niet gebouwd.
 |---|---|
 | 6. Reeks B bij alle teksten of alleen bij de weetteksten? | alle teksten, de 20 van het 5de eerst |
 | 7. Hoeveel lange teksten per leerjaar? | 3 om te beginnen, dan kijken hoe het testkind ze vindt |
-| 9. Ook de gewone teksten per pagina in plaats van scrollen? | ja: dan 2 à 3 pagina's, en overal dezelfde manier van lezen |
+| 9. Ook de gewone teksten per pagina in plaats van scrollen? | **ja (22/12), gebouwd in 1.4.2** |
 | 8. Wat eerst? | A vóór B: A geeft het snelst dubbel zoveel leeswerk zonder nieuw scherm |
 
 ## Fasen (pas na "actie")

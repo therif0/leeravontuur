@@ -4,6 +4,7 @@ terminal/leestekst.py)."""
 import curses
 import os
 import random
+import re
 import unittest
 from datetime import datetime, timedelta
 from unittest import mock
@@ -12,6 +13,8 @@ from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import herhaling, klok
 from leeravontuur.kern.modellen import LETTERS
 from leeravontuur.kern.taal import lezen as LZ
+from leeravontuur.terminal.oefenaar import Oefenaar
+from leeravontuur.terminal.tekst import regels
 from leeravontuur.terminal import leestekst as LT
 try:
     from .test_schermen import ESC, OK, Basis, hm, naar
@@ -228,11 +231,69 @@ class TestScherm(Basis):
         a = app.opslag.recente_antwoorden(app.kind.id, O.id, 2)
         self.assertTrue(a[0]["juist"], a)
 
-    def test_de_tekst_scrolt_en_de_gekleurde_zin_staat_in_beeld(self):
+    def test_bladeren_in_de_tekst(self):
         scherm, _ = self.speel_tekst("l5_bever", [curses.KEY_NPAGE, curses.KEY_NPAGE, ("wiel", 1), ("wiel", -1)])
-        self.assertTrue(self.ergens(scherm, "PgUp PgDn"))
-        self.assertTrue(self.ergens(scherm, "natuur rijker."))   # de laatste zin: gescrold
-        self.assertTrue(self.ergens(scherm, "▼ PgUp PgDn"))
+        nrs = [re.search(r"pagina (\d) van (\d)", b).groups() for b in scherm.beelden if "pagina" in b]
+        laatste = nrs[0][1]
+        self.assertEqual(nrs[0], ("1", laatste))
+        self.assertIn((laatste, laatste), nrs)
+        self.assertTrue(self.ergens(scherm, "natuur rijker."))   # de laatste zin
+        zien = [b for b in scherm.beelden if f"pagina {laatste} van {laatste}" in b][0]
+        self.assertIn("◀ PgUp", zien)
+        self.assertNotIn("PgDn ▶", zien)
+
+    def test_dezelfde_paginas_op_elk_scherm(self):
+        """"Het stond op pagina 2" klopt altijd: elke pagina begint op elke grootte met dezelfde regel."""
+        begin = {}
+        for h, b in ((24, 80), (26, 90), (30, 100), (40, 120)):
+            scherm, _ = self.speel_tekst("l5_bever", [curses.KEY_NPAGE, curses.KEY_NPAGE], hoogte=h, breedte=b)
+            for beeld in scherm.beelden:
+                m = re.search(r"pagina (\d) van (\d)", beeld)
+                if m:
+                    regels = beeld.splitlines()
+                    i = next(i for i, r in enumerate(regels) if "┤ De bever" in r or "bever" in r and "┤" in r)
+                    eerste = next(r[2:78].strip(" │▸") for r in regels[i + 1:] if r[2:78].strip(" │▸"))
+                    begin.setdefault(m.groups(), set()).add(eerste[:40])
+        self.assertGreaterEqual(len(begin), 3)
+        self.assertTrue(all(len(x) == 1 for x in begin.values()), begin)
+
+    def test_tip_2_slaat_de_pagina_open_met_een_pijl(self):
+        """De tweede tip: de pagina met de juiste alinea, met ▸ naast elke regel ervan."""
+        t = LZ.tekst("l5_bever")
+        v = O.vraag(t, t["vragen"][0], random.Random(0))
+        scherm, _ = self.speel_tekst("l5_bever", [curses.KEY_END, curses.KEY_F1, curses.KEY_F1])
+        lijnen, bladen = LT.paginas_van(v.model)
+        nr = next(i for i, (van, tot) in enumerate(bladen) if any(a == O.alinea(v) - 1 and st for st, a in lijnen[van:tot]))
+        beeld = next(b for b in reversed(scherm.beelden) if "Tip 2 van" in b)
+        self.assertIn(f"pagina {nr + 1} van", beeld)
+        hoog = sum(1 for st, a in lijnen if st and a == O.alinea(v) - 1)
+        self.assertGreaterEqual(beeld.count("│▸"), hoog)
+
+    def test_een_open_tip_staat_er_helemaal_op(self):
+        """Een pagina past altijd helemaal, en toch wordt geen tip afgeknipt (80 × 24, elke vraag, tip 1 en 2)."""
+        echt, kort = LT.LeestekstScherm.teken_tekstvak, []
+
+        def tekstvak(scherm, obj, r, bezig, goed):
+            lijnen, bladen = LT.paginas_van(obj.m)
+            if r.h - 2 < min(LT.PAGINA_H, max(tot - van for van, tot in bladen)):
+                kort.append(("tekst", obj.m.titel, r.h))
+            return echt(scherm, obj, r, bezig, goed)
+
+        def tipvak(scherm, r, titel, onder, tekst, rol):
+            if len(regels(tekst, r.binnen.w)) > r.h - 2:
+                kort.append(("tip", tekst))
+        with mock.patch.object(LT.LeestekstScherm, "teken_tekstvak", tekstvak), \
+                mock.patch.object(Oefenaar, "teken_tipvak", tipvak):
+            for t in LZ.teksten():
+                toetsen = []
+                for q in t["vragen"]:
+                    v = O.vraag(t, q, random.Random(0))
+                    toetsen += [curses.KEY_F1, curses.KEY_F1, LETTERS[v.model.juist], OK]
+                    if q.get("waar"):
+                        w = O.vraag(t, q, random.Random(0), waar=True)
+                        toetsen += [curses.KEY_F1, curses.KEY_F1, *[curses.KEY_DOWN] * w.antwoord, OK, OK]
+                self.speel_tekst(t["id"], toetsen)
+        self.assertEqual(kort, [])
 
     def test_elke_tekst_past_op_elke_grootte(self):
         """De hele tekst juist en fout doorlopen (vraag, waar staat het, uitleg) op 80×24, 100×30 en 120×40: geen regel
@@ -275,9 +336,9 @@ class TestScherm(Basis):
         _, w = self.eerste("l5_tent")
         self.assertTrue(vraagtekst(w).endswith("?)"), vraagtekst(w))
 
-    def test_de_cursor_volgt_het_scrollen(self):
-        """Eerst scrollen (PgDn), dan ↓: de cursor begint bij de eerste zin die in beeld staat; de tekst springt niet
-        terug naar boven."""
+    def test_de_cursor_volgt_het_bladeren(self):
+        """Eerst bladeren (PgDn), dan ↓: de cursor begint bij de eerste zin van die pagina; de tekst springt niet
+        terug naar pagina 1."""
         _, w = self.eerste("l5_sleutel")
         obj = LT.WaarInvoer(w, O)
         obj.zichtbaar = {7, 8, 9}
@@ -289,7 +350,7 @@ class TestScherm(Basis):
         scherm, _ = self.speel_tekst("l5_sleutel", [LETTERS[0], OK, curses.KEY_NPAGE, curses.KEY_NPAGE,
                                                      curses.KEY_DOWN])
         na = [b for b in scherm.beelden if "Waar staat het antwoord" in b and "│▸" in b]
-        self.assertTrue(na and "▲" in na[-1], "de cursor staat in beeld en de tekst is nog gescrold")
+        self.assertTrue(na and "pagina 3 van" in na[-1], "de cursor staat op de pagina die open ligt")
 
     @mock.patch.dict(os.environ, {"LEERAVONTUUR_DEBUG": "1"})   # een echte fout faalt de test (geen "Oei")
     def test_herhalen_toont_de_hele_tekst(self):

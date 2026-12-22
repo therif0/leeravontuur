@@ -156,9 +156,9 @@ class Ouderdeel:
     # ---- hulpjes -----------------------------------------------------------------
 
     def melding(self, titel, regels):
-        self.s.lezer(KR + [titel], [(r, "fout" if r.startswith("✘") else "goed" if r.startswith("✔") else "")
-                                    for r in regels],
-                     [("Enter", "ok", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
+        self.s.lijst_lezer(KR + [titel], [(r, "fout" if r.startswith("✘") else "goed" if r.startswith("✔") else "")
+                                          for r in regels],
+                           [("Enter", "ok", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
 
     def kies_kind(self, kr, vraag):
         kinderen = self.o.kinderen()
@@ -255,8 +255,8 @@ class Ouderdeel:
             regels += [("", ""), ("Een licentiesleutel krijg je van Solve It Now. Ze begint met LA1-.", "dim")]
             if melding:
                 regels += [("", ""), (melding, "goed" if melding.startswith("✔") else "fout")]
-            keuze = self.s.lezer(kr, regels, [("S", "sleutel invoeren", ("sleutel",)), ("Esc", "terug", ("terug",))],
-                                 {ord("s"): "s", ord("S"): "s", ("sleutel",): "s", ESC: None, ("terug",): None})
+            keuze = self.s.lijst_lezer(kr, regels, [("S", "sleutel invoeren", ("sleutel",)), ("Esc", "terug", ("terug",))],
+                                       {ord("s"): "s", ord("S"): "s", ("sleutel",): "s", ESC: None, ("terug",): None})
             if keuze is None:
                 return
             tekst = self.s.invoer(kr + ["Sleutel"], "Plak de licentiesleutel en druk Enter:", max_lengte=600,
@@ -295,7 +295,7 @@ class Ouderdeel:
             toetsen = {k: None for k in (*ENTER, ESC, ("terug",))}
             if nieuw:
                 toetsen.update({ord("v"): "v", ord("V"): "v", ("versturen",): "v"})
-            if self.s.lezer(kr, regels, knoppen, toetsen) != "v":
+            if self.s.lijst_lezer(kr, regels, knoppen, toetsen) != "v":
                 return
             melding = self.versturen(kr, nieuw)
 
@@ -378,7 +378,7 @@ class Ouderdeel:
         while True:
             regels = (self.zegt_en_meet(kind) + VS.rapport_regels(*self.app.voorstellen(kind, self.o.instellingen_van(
                 kind.id))) + rapporten.regels(r, curriculum.indeling()))  # eerst: zeggen en meten, de voorstellen
-            keuze = self.s.lezer(kr + ["Rapport"], regels, knoppen, toetsen)
+            keuze = self.s.lijst_lezer(kr + ["Rapport"], regels, knoppen, toetsen)
             if keuze is None:
                 return
             if keuze == "export":
@@ -393,7 +393,7 @@ class Ouderdeel:
         van het log in Documenten, om zelf te mailen; er wordt niets verstuurd."""
         knoppen = [("B", "bewaren om te mailen", ("bewaar",)), ("Esc", "terug", ("terug",))]
         toetsen = {ord("b"): True, ord("B"): True, ("bewaar",): True, ESC: None, ("terug",): None}
-        while self.s.lezer(kr + ["Gebruik"], GL.regels(kind.id, kind.naam, curriculum.log_naam), knoppen, toetsen):
+        while self.s.lijst_lezer(kr + ["Gebruik"], GL.regels(kind.id, kind.naam, curriculum.log_naam), knoppen, toetsen):
             pad = GL.bewaar_kopie(documenten_map())
             if pad is None:
                 self.melding("Gebruik", ["✘ Bewaren lukte niet, of er is nog niets gelogd."])
@@ -539,8 +539,8 @@ class Ouderdeel:
             regels += [("", ""), (f"In de herhaalbak: {'ja' if in_bak else 'nee'}", "info")]
             if melding:
                 regels.append((melding, "goed" if melding.startswith("✔") else "info"))
-            keuze = self.s.lezer(kr + [a["wanneer"]], regels,
-                                 [("H", "in de herhaalbak", ("h",)), ("Esc", "terug", ("terug",))], toetsen)
+            keuze = self.s.lijst_lezer(kr + [a["wanneer"]], regels,
+                                       [("H", "in de herhaalbak", ("h",)), ("Esc", "terug", ("terug",))], toetsen)
             if keuze is None:
                 return
             melding = self.herhaal(kind, a)
@@ -559,10 +559,10 @@ class Ouderdeel:
                 regels += rapporten.punten_regels(self.o, kind.id, 30)  # met de vraag en het antwoord (#24)
                 if len(regels) == 3:
                     regels.append(("  Nog geen punten.", "dim"))
-                keuze = self.s.lezer(kr + [kind.naam], regels,
-                                     [("B", "bonus geven", ("bonus",)), ("Esc", "terug", ("terug",))],
-                                     {ord("b"): "bonus", ord("B"): "bonus", ("bonus",): "bonus",
-                                      ESC: None, ("terug",): None})
+                keuze = self.s.lijst_lezer(kr + [kind.naam], regels,
+                                           [("B", "bonus geven", ("bonus",)), ("Esc", "terug", ("terug",))],
+                                           {ord("b"): "bonus", ord("B"): "bonus", ("bonus",): "bonus",
+                                            ESC: None, ("terug",): None})
                 if keuze is None:
                     break
                 aantal = self.s.invoer(kr + [kind.naam], "Hoeveel bonuspunten?", max_lengte=4, cijfers=True)

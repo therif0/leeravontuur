@@ -141,5 +141,4 @@ def doe(app, vak, alleen=None):
             regels.append((f"  {label:<26} {WOORD.get(s, s)}", "goed" if s == "beheerst" else
                            "accent" if s == "oefenen" else ""))
     regels += [("", ""), ("★ Voor jou in het hoofdmenu stelt voor waar je best begint.", "dim")]
-    app.s.lezer(kr + ["Klaar"], regels, [("Enter", "verder", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))},
-                scroll_uitleg="")
+    app.s.lezer(kr + ["Klaar"], regels, [("Enter", "verder", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})

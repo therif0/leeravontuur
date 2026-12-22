@@ -31,5 +31,4 @@ def vraag(app):
         melding = [(f"✔ Geladen: {', '.join(x.naam for x in nieuw)}." if nieuw else "De demokinderen zijn er al.",
                     "goed"),
                    ("Kies een demokind bij Wie ben jij?, of bekijk de rapporten bij Ouder/leraar.", "")]
-    app.s.lezer(KR, melding, [("Enter", "verder", ("ok",))], {x: None for x in (*ENTER, ESC, ("ok",))},
-                scroll_uitleg="")
+    app.s.lezer(KR, melding, [("Enter", "verder", ("ok",))], {x: None for x in (*ENTER, ESC, ("ok",))})

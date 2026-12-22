@@ -59,7 +59,7 @@ class ObjectVraag:
         tip_gebruikt = False
         tweede = v.invoer not in GEEN_TWEEDE_KANS and self.hulp.tweede_kans
         self.kans_melding = ""  # na een eerste fout: het hulpje (tot de volgende toets), in plaats van obj.melding
-        self.spiek_top, self.spiek_zicht = None, None  # None = bij het stuk van de vraag; zicht = (top, plaats)
+        self.blad = {}  # de leerstof opent bij het stuk van de vraag
         self.herkansing = False
         ses.vraag_getoond()
         lof = random.choice(LOF)
@@ -212,7 +212,6 @@ class ObjectVraag:
             s.put(vy + i, links.x + 4, regel, "vraag")
         if tip_r:
             self.teken_tip(o, v, obj, tip_r, b.w, bezig, tip, spiek, kop, rol, uitleg)
-        self.spiek_zicht = None
         if spiek_r:  # de spiekbrief, altijd open (de ontwikkelaar, 22/11); in een examen niet
             self.teken_spiek(o, v, spiek_r)
         if ind.maatje:

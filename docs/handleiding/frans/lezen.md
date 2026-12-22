@@ -23,7 +23,7 @@ leerjaar".
 
 ## Korte teksten
 
-Bij **Korte teksten** start `Enter` meteen een reeks: één tekst met al zijn vragen. Het scherm werkt zoals bij [Teksten lezen](../taal/lezen.md#teksten-lezen) in Taal: scrollen met `PgUp` `PgDn` of het wieltje, kiezen met de letter, en na een letterlijke vraag "Waar staat het?".
+Bij **Korte teksten** start `Enter` meteen een reeks: één tekst met al zijn vragen. Het scherm werkt zoals bij [Teksten lezen](../taal/lezen.md#teksten-lezen) in Taal: bladeren met `PgUp` `PgDn` of het wieltje, kiezen met de letter, en na een letterlijke vraag "Waar staat het?".
 
 **Per leerjaar**
 

@@ -93,9 +93,9 @@ class TestTijdEnWoordbeeld(unittest.TestCase):
         self.assertGreater(gezien, 10)
 
 
-class TestUitlegScrolt(Basis):
-    """#189: een lange uitleg na het nakijken eindigde op 80×24 op "…"; nu scrolt het vak "Wat ging er mis?" zoals de
-    Leerstof (PgUp, PgDn, het wiel, een klik op PgUp/PgDn in de rand)."""
+class TestUitlegBladert(Basis):
+    """#189: een lange uitleg na het nakijken eindigde op 80×24 op "…"; nu blader je in het vak "Wat ging er mis?", zoals
+    in de Leerstof (1.4.2: overal pagina's)."""
 
     LANG = [f"Regel {i} van de uitleg." for i in range(1, 15)]
 
@@ -103,7 +103,7 @@ class TestUitlegScrolt(Basis):
         o = ONDERWERPEN["wiskunde.breuken.optellen"]
         v = o.maak("5", rng=random.Random(3), data={"soort": "ongelijknamig"})
         with mock.patch.object(Oefenaar, "nieuwe_vragen", lambda self, o_, jaar: [(o, v)]), \
-                mock.patch.object(type(o), "uitleg", lambda self, v_: list(TestUitlegScrolt.LANG)), \
+                mock.patch.object(type(o), "uitleg", lambda self, v_: list(TestUitlegBladert.LANG)), \
                 mock.patch.object(type(o), "oplossing_of_niets", lambda self, v_: None):
             scherm, _ = self.speel([*naar(o, "Enter"), "1", curses.KEY_DOWN, "2", OK, "1", curses.KEY_DOWN, "2", OK,
                                     *na, ESC, ESC, ESC, ESC, ESC, ESC])
@@ -113,17 +113,19 @@ class TestUitlegScrolt(Basis):
         beeld = self.speel_fout([])[-1]
         self.assertIn("Regel 1 van de uitleg.", beeld)
         self.assertNotIn("Regel 14 van de uitleg.", beeld)
-        self.assertIn("▼ PgUp PgDn", beeld)
+        self.assertIn("pagina 1 van", beeld)
+        self.assertIn("PgDn ▶", beeld)
         self.assertNotIn("│ …", beeld)
 
     def test_pgdn_toont_het_einde(self):
         beeld = self.speel_fout([curses.KEY_NPAGE, curses.KEY_NPAGE, curses.KEY_NPAGE])[-1]
         self.assertIn("Regel 14 van de uitleg.", beeld)
-        self.assertIn("▲  PgUp PgDn", beeld)
+        self.assertIn("◀ PgUp", beeld)
+        self.assertNotIn("PgDn ▶", beeld)
 
     def test_wiel_en_klik(self):
         beelden = self.speel_fout([("wiel", 1), ("wiel", 1), ("wiel", 1), ("wiel", 1),
-                                   ("klik_op", curses.KEY_PPAGE), ("klik_op", curses.KEY_PPAGE)])
+                                   *[("klik_op", ("blad", "uitleg", -1))] * 4])
         self.assertTrue(any("Regel 14 van de uitleg." in b for b in beelden))
         self.assertIn("Regel 1 van de uitleg.", beelden[-1])
 

@@ -541,8 +541,15 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   een eigen scherm (Eenheden: `tabel.TabelInvoer`/`EenheidInvoer`) gaat door `Oefenaar._stel_vraag_scherm`;
   `OefenScherm.teken_scherm` tekent het in het vak Vraag (`plaats(x, breed, y, onder)`: in een vak breekt de tekst af op de breedte en stopt boven de rand). **Rustig** (F3) is `Instellingen.rustig` (per kind, in de JSON: geen migratie). Het plan en de fasen: `werk/afgewerkt/schermen.md`, de inventaris: `werk/afgewerkt/schermen-inventaris.md`.
 - `terminal/vak.py`: een vak met een rand en een titel in de rand (zoals btop), een toets in de onderrand (klikbaar),
-  een rand in de rol `rand_focus` voor het vak waar het kind typt, en scrollen (`lijst`, `scroll_rand`, `scroll_stap`:
-  PgUp, PgDn, het wiel, een klik in de rand). In ASCII-modus worden de randen + - | (`tekens.py`).
+  een rand in de rol `rand_focus` voor het vak waar het kind typt, en de aanduiding om te bladeren (`blad_rand`, `blad_teken`,
+  `blad_stap`). In ASCII-modus worden de randen + - | (`tekens.py`).
+- **Bladeren** (1.4.2, `werk/afgewerkt/bladeren.md`): wat het kind **leest**, staat op pagina's; een lijst waarin ouder/leraar iets **opzoekt**, scrolt
+  (`Scherm.lijst_lezer`), net als een lijst waaruit je kiest. `kern/bladeren.py` verdeelt regels over pagina's: hele stukken (`knippen` zegt per
+  regel hoe erg een nieuwe pagina daar is), zo weinig mogelijk pagina's, ongeveer even vol. In een oefening: `OefenScherm.pagina(naam, bladen)`
+  kiest de pagina van een vak en `blader(k)` leest de toets; het vak dat eerst getekend wordt, krijgt PgUp en PgDn (na het nakijken de uitleg), elk
+  vak heeft klikbare pijlen (`("blad", naam, ±1)`). Bladeren hoort bij de bewaarde toetsen van een lopende reeks. Over het hele scherm:
+  `Scherm.lezer`. Een leestekst (`leestekst.paginas_van`) heeft op elk scherm dezelfde pagina's: `TEKST_B` breed, hoogstens `PAGINA_H` regels, en
+  geen alinea is langer (`tests/test_bladeren.py`).
 - `terminal/indeling.py`: welk vak waar staat. Van 80×24 groeien de vakken mee tot 120×40; daarboven (bv. de tty,
   240×67) blijft het blok zo groot en staat het in het midden. Bovenaan de reeks (een vak vanaf 30 rijen), links Vraag,
   Tip en Spiekbrief (`verdeel`), het klad als kolom (alleen waar er een klad is), rechts het maatje; met het

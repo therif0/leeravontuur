@@ -212,7 +212,7 @@ class TestScherm(Basis):
             toetsen = []
             for q in t["vragen"]:
                 v = TS.vraag(t, q, random.Random(0))
-                toetsen += [LETTERS[(v.model.juist + 1) % len(v.model.opties)], OK]
+                toetsen += [curses.KEY_NPAGE, LETTERS[(v.model.juist + 1) % len(v.model.opties)], OK]
             for h, b in ((24, 80), (40, 120)):
                 with self.subTest(stukje=t["id"], grootte=(h, b)), vaste_stukjes([t["id"]]):
                     scherm, _ = self.speel([*naar(TS.id, "Enter", niveau=OK), *toetsen, ESC, ESC, ESC],
@@ -222,12 +222,11 @@ class TestScherm(Basis):
                         for regel in beeld.splitlines():
                             self.assertLessEqual(len(regel), b, regel)
                     self.assertTrue(self.ergens(scherm, t["titel"][:30]))
-                    if h == 40:   # groot genoeg: het hele stukje in beeld (op 80 × 24 scrolt een lang stukje)
-                        for r in regels_van(t):
-                            self.assertTrue(self.ergens(scherm, r.strip()[:20]), (t["id"], r))
+                    for r in regels_van(t):   # met één keer bladeren is alles te zien
+                        self.assertTrue(self.ergens(scherm, r.strip()[:20]), (t["id"], r))
 
     def test_tip_2_toont_de_tussentitel_die_ze_noemt(self):
-        """Tip 2 noemt de tussentitel; de tekst scrolt zo dat die titel in beeld staat (80 × 24)."""
+        """Tip 2 noemt de tussentitel; de pagina met die titel gaat open (80 × 24)."""
         t = LZ.tekst("l6_plastic")
         q = next(x for x in t["vragen"] if x["id"] == "kwal")
 
@@ -251,7 +250,8 @@ class TestScherm(Basis):
         t = LZ.tekst("l4_regen")
         v = O.vraag(t, t["vragen"][0], random.Random(0))
         with vaste_reeks("l4_regen"):
-            scherm, _ = self.speel([*naar(O.id, "Enter", niveau=OK), LETTERS[v.model.juist], OK, ESC, ESC])
+            scherm, _ = self.speel([*naar(O.id, "Enter", niveau=OK), curses.KEY_NPAGE, curses.KEY_NPAGE,
+                                     curses.KEY_NPAGE, LETTERS[v.model.juist], OK, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "Tik, tik, tik op het raam,"))
         self.assertTrue(self.ergens(scherm, "de eenden zwemmen er zo blij."))
 

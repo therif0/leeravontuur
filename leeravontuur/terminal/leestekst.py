@@ -2,13 +2,15 @@
 werk/afgewerkt/taal/begrijpend-lezen.md).
 
 Het scherm (OefenScherm via `teken_leestekst`, dezelfde lus en hetzelfde bewaren als elk invoer-object):
-- bovenaan de reeks; dan het vak met de tekst (de titel in de rand, scrollen met PgUp/PgDn, het wieltje of een klik op
-  PgUp/PgDn in de rand); de zin waarover de vraag gaat licht op (▸ in de kantlijn);
+- bovenaan de reeks; dan het vak met de tekst (de titel in de rand) op pagina's van hoogstens PAGINA_H regels: bladeren
+  met PgUp/PgDn, het wieltje of een klik op ◀ ▶ in de rand); de zin waarover de vraag gaat licht op (▸ in de kantlijn);
 - daaronder het vak Vraag: de vraag op een band en de keuzes (a, b, c, d), of bij "Waar staat het?" alleen de vraag:
   dan kies je een zin in de tekst (↑↓, Enter, of een klik op de zin);
-- onderaan het vak Tip (F1; de tweede tip scrolt naar de alinea waar het staat); na het nakijken de uitleg, en in de
+- onderaan het vak Tip (F1; de tweede tip slaat de pagina open waar het staat, met ▸ naast die alinea); na het nakijken de uitleg, en in de
   tekst licht de zin op waar het antwoord staat.
-Het maatje staat er alleen als het vak Vraag dan nog breed genoeg is om rustig te lezen (TEKST_MIN).
+De pagina's zijn op elk scherm dezelfde ("het stond op pagina 3"): de tekst is altijd TEKST_B breed en een pagina past
+altijd helemaal; is er weinig plaats, dan wijken eerst de hint en de lege rijen. Het maatje staat er alleen als er
+plaats voor is naast een tekst van TEKST_B breed.
 De logica (de teksten, nakijken, denkfouten, tips) staat in kern/taal/lezen.py; het model in kern/modellen.Leestekst.
 """
 
@@ -16,15 +18,15 @@ import curses
 
 from . import indeling as I
 from . import vak
+from ..kern import bladeren as BL
 from ..kern.werkwijze import GEEN_TIPS, HINTS, KORT_HULP, NOG_NIET, NOG_EENS
 from .keuzes import MeerkeuzeInvoer
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP
 from .tekst import hint_regels, leesbaar, melding_regels, regels, uitleg_regels
 
-TEKST_B = 74      # zo breed hoogstens een regel van de tekst (rustig lezen, ook op een breed scherm)
-TEKST_MIN = 56    # smaller dan dit: geen maatje, de tekst krijgt de hele breedte
-TEKST_MIN_H = 5   # zoveel regels tekst minstens
-KANT = "▸"        # in de kantlijn: deze zin licht op
+TEKST_B = 74      # zo breed is een regel van de tekst, op elk scherm (rustig lezen, en overal dezelfde pagina's)
+PAGINA_H = 7      # zoveel regels heeft een pagina hoogstens; geen alinea is langer (test_bladeren)
+KANT = "▸"        # in de kantlijn: deze zin licht op, of (na tip 2) hier staat het
 
 
 def regels_van(model, breed):
@@ -59,9 +61,15 @@ def regels_van(model, breed):
     return uit
 
 
+def paginas_van(model):
+    """(de regels van `regels_van`, de pagina's [(van, tot)]): alleen hele alinea's op een pagina."""
+    lijnen = regels_van(model, TEKST_B)
+    return lijnen, BL.paginas([not stukken for stukken, _ in lijnen], PAGINA_H)
+
+
 class LeestekstInvoer(MeerkeuzeInvoer):
     """Een meerkeuzevraag bij de tekst (zoals B1: de letter, ↑↓ en Enter, of een klik; geen tweede kans). Het object
-    onthoudt ook wat de tekst doet: welke zin oplicht, waar hij moet staan (scrollen), de tips."""
+    onthoudt ook wat de tekst doet: welke zin oplicht, welke pagina open moet, de tips."""
     leestekst = True
     geen_tweede_kans = True
     kies_zin = False
@@ -73,7 +81,8 @@ class LeestekstInvoer(MeerkeuzeInvoer):
         self.tips = list(o.tips(v))
         self.tip_nr, self.tiptekst = 0, ""
         self.naar = self.eerste_licht()  # de zin die in beeld moet (eerst de zin die oplicht), of None
-        self.naar_alinea = None          # na de tweede tip: deze alinea bovenaan
+        self.tip_alinea = None           # na de tweede tip: hier staat het (▸ in de kantlijn), geteld vanaf 0
+        self.naar_alinea = False         # de pagina met die alinea moet nog open
         self.gekozen_zin = None
 
     @property
@@ -85,17 +94,18 @@ class LeestekstInvoer(MeerkeuzeInvoer):
 
     def hulp(self, o):
         """F1: de volgende tip (de laatste blijft staan: nog eens F1 = de Leerstof). De tweede tip zegt in welke alinea
-        het staat: die komt bovenaan in beeld."""
+        het staat: die pagina gaat open, met ▸ naast de alinea."""
         if not self.tips:
             return o.tip(self.v)
         self.tip_nr = min(self.tip_nr + 1, len(self.tips))
         self.tiptekst = self.tips[self.tip_nr - 1]
-        if self.tip_nr == 2:
-            self.naar_alinea = self.o.alinea(self.v)
+        alinea = self.o.alinea(self.v) if self.tip_nr == 2 else None
+        if alinea:
+            self.tip_alinea, self.naar_alinea = alinea - 1, True
         return self.tiptekst
 
     def knoppen(self):
-        return [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("PgDn", "tekst", curses.KEY_NPAGE),
+        return [("↑↓", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("PgDn", "bladeren", curses.KEY_NPAGE),
                 ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
 
     def zin_rol(self, n, bezig, uitslag):
@@ -133,7 +143,7 @@ class WaarInvoer(LeestekstInvoer):
         return []
 
     def knoppen(self):
-        return [("↑↓", "zin", None), ("Enter", "deze zin", ENTER_TOETS), ("PgDn", "tekst", curses.KEY_NPAGE),
+        return [("↑↓", "zin", None), ("Enter", "deze zin", ENTER_TOETS), ("PgDn", "bladeren", curses.KEY_NPAGE),
                 ("F1", "tip", HULP), ("Esc", "stoppen", ESC)]
 
     def zin_rol(self, n, bezig, uitslag):
@@ -152,7 +162,7 @@ class WaarInvoer(LeestekstInvoer):
             return None
         if k in (curses.KEY_UP, curses.KEY_DOWN):
             omlaag = k == curses.KEY_DOWN
-            if self.zichtbaar and self.zin not in self.zichtbaar:  # gescrold: verder vanaf wat in beeld staat
+            if self.zichtbaar and self.zin not in self.zichtbaar:  # gebladerd: verder vanaf wat in beeld staat
                 self.zin = min(self.zichtbaar) if omlaag else max(self.zichtbaar)
             else:
                 self.zin = max(0, min(self.aantal - 1, self.zin + (1 if omlaag else -1)))
@@ -171,13 +181,14 @@ INVOER = {"leestekst": LeestekstInvoer, "leestekst_zin": WaarInvoer}
 
 class LeestekstScherm:
     """Voor de Oefenaar (mengklasse van OefenScherm): het scherm van een leestekst."""
+    tekst_open = (None, 0)  # (de titel, de regel waar de pagina begint): de tekst die nog open ligt
 
     def indeling_leestekst(self):
         s = self.s
         h, w = s.maat()
         klok = s.klokvenster is not None and s.klokvenster.toont()
         ind = I.oefenscherm(h, w, maatje=self.app.inst.avatar, klokvenster=klok)
-        if ind.maatje and ind.links.binnen.w < TEKST_MIN:
+        if ind.maatje and ind.links.binnen.w < TEKST_B:
             ind = I.oefenscherm(h, w, maatje=False)
         return ind
 
@@ -197,25 +208,34 @@ class LeestekstScherm:
         melding = self.taal(getattr(self, "kans_melding", "") or obj.melding)
         mel = melding_regels(melding, b.w, I.MELDING_ONDER_MAX) if bezig and melding else []
         hint = hint_regels(obj.hint, b.w)[:2] if bezig else []
-        vraag_h = 2 + len(vraag) + (1 + len(keuzes) if keuzes else 0) + (1 + len(mel) + len(hint) if bezig else 0)
         tiptekst = self.taal(obj.tiptekst + (KORT_HULP if spiek and obj.tips_op else "")) if obj.tiptekst else ""
         if bezig:
-            onder_h = 2 + min(3, len(regels(tiptekst, b.w))) if self.hulp.tips and tiptekst else 3
+            onder_h = 2 + max(1, len(regels(tiptekst, b.w)) if self.hulp.tips and tiptekst else 1)
         else:
             onder = [(self.taal(kop), rol), ("", "")] + list(uitleg)
             onder_h = 2 + len(uitleg_regels(onder, b.w))
-        tekst_h = links.h - vraag_h - onder_h
-        while tekst_h < TEKST_MIN_H + 2 and hint:  # te weinig plaats: eerst de hint weg (de tip vroeg het kind zelf)
+        # een pagina past altijd helemaal. Te weinig plaats: eerst de hint weg (de tip vroeg het kind zelf), dan de lege
+        # rijen; pas dan een kortere tip, of een uitleg op meer pagina's
+        tussen, na = bool(keuzes), 1 if bezig else 0
+
+        def rest():
+            return links.h - onder_h - (2 + len(vraag) + tussen + len(keuzes) + na + len(mel) + len(hint))
+        nodig = PAGINA_H + 2
+        while rest() < nodig and hint:
             hint.pop()
-            vraag_h -= 1
-            tekst_h += 1
-        if tekst_h < TEKST_MIN_H + 2:  # dan de uitleg of de tip korter
-            onder_h = max(3, onder_h - (TEKST_MIN_H + 2 - tekst_h))
-            tekst_h = links.h - vraag_h - onder_h
-        tekst_r = I.Rechthoek(links.y, links.x, max(3, tekst_h), links.w)
+        if rest() < nodig and not mel:
+            na = 0
+        if rest() < nodig:
+            tussen = 0
+        if rest() < nodig and not bezig:
+            onder.pop(1)
+            onder_h -= 1
+        onder_h = max(3, onder_h - max(0, nodig - rest()))
+        tekst_h = min(rest(), nodig + 2)  # veel plaats: een lege rij boven en onder de tekst; de rest gaat naar onderen
+        vraag_h = 2 + len(vraag) + tussen + len(keuzes) + na + len(mel) + len(hint)
+        tekst_r = I.Rechthoek(links.y, links.x, tekst_h, links.w)
         vraag_r = I.Rechthoek(tekst_r.onder, links.x, vraag_h, links.w)
         onder_r = I.Rechthoek(vraag_r.onder, links.x, links.onder - vraag_r.onder, links.w)
-        self.teken_tekstvak(obj, tekst_r, bezig, goed)
         # Vraag
         titel, niveau = self.vraag_titel(links, soort, nr, vrij, goed)
         vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau)
@@ -225,12 +245,13 @@ class LeestekstScherm:
             s.put(y, links.x + 4, regel, "vraag")
             y += 1
         if keuzes:
-            obj.teken(s, y + 1, None if bezig else goed)
-            y += 1 + len(keuzes)
+            y += tussen
+            obj.teken(s, y, None if bezig else goed)
+            y += len(keuzes)
         if bezig:
-            y += 1 if mel else 0  # een lege regel tussen de vraag (of de keuzes) en de melding, niet onderaan
+            y += na if mel else 0  # een lege regel tussen de vraag (of de keuzes) en de melding, niet onderaan
             vak.melding_hint(s, y, b.x, mel, "fout" if getattr(self, "kans_melding", "") else obj.melding_rol, hint,
-                             1 if not mel else None)
+                             na if not mel else None)
         # Tip of de uitleg
         if onder_r.h >= 3:
             if not bezig:
@@ -243,54 +264,50 @@ class LeestekstScherm:
             else:
                 self.teken_tipvak(onder_r, "Tip", "F1", f"F1 = tip 1 van {len(obj.tips)}" +
                                   (", daarna de leerstof." if spiek else "."), "dim")
+        self.teken_tekstvak(obj, tekst_r, bezig, goed)  # na de uitleg: past die niet, dan bladeren PgUp en PgDn daar
         if ind.maatje:
             self.teken_maatje(ind.maatje, goed, tip, gezicht, ballon, spring)
         s.cursor(False)
 
     def teken_tekstvak(self, obj, r, bezig, goed):
-        """De tekst in een vak met scrollen. Het scrollen gebruikt spiek_top en spiek_zicht van de Oefenaar: zo neemt
-        de vraag-lus PgUp, PgDn en het wieltje over, ook na het nakijken."""
+        """Eén pagina van de tekst in haar vak. Bij een volgende vraag over dezelfde tekst ligt ze nog open op de
+        pagina waar het kind was, tenzij de vraag, tip 2, de cursor of de uitslag een andere pagina nodig heeft."""
         s, b = self.s, r.binnen
-        breed = min(TEKST_B, b.w)
-        lijnen = regels_van(obj.m, breed)
-        plaats = max(1, r.h - 2)
+        lijnen, bladen = paginas_van(obj.m)
         eerste = {}  # zin -> de eerste regel waar ze staat
         for i, (stukken, _) in enumerate(lijnen):
             for _, n in stukken:
                 eerste.setdefault(n, i)
-        top = self.spiek_top or 0
-        doel = None
+        naar = None
         if not bezig and getattr(obj, "na_nakijken", True) and obj.m.bron and obj.toon_bron():
-            doel, obj.na_nakijken = eerste.get(obj.m.bron[0]), False  # één keer: de zin met het antwoord in beeld
+            naar, obj.na_nakijken = eerste.get(obj.m.bron[0]), False  # één keer: de zin met het antwoord in beeld
         elif obj.naar_alinea:
-            doel = next((i for i, (_, a) in enumerate(lijnen) if a == obj.naar_alinea - 1), None)
-            obj.naar_alinea = None
-            if doel is not None:  # de alinea bovenaan, met haar tussentitel erboven (tip 2 noemt die titel)
-                kop = doel > 0 and any(n in obj.m.koppen for _, n in lijnen[doel - 1][0])
-                top = doel - 1 if kop else doel
-                doel = None
+            naar = next((i for i, (stukken, a) in enumerate(lijnen) if stukken and a == obj.tip_alinea), None)
+            obj.naar_alinea = False
         elif obj.naar is not None:
-            doel = eerste.get(obj.naar)
-            obj.naar = None
-        if doel is not None and not top <= doel < top + plaats:  # in beeld, met een regel ervoor
-            top = max(0, doel - 1)
-        top = max(0, min(top, len(lijnen) - plaats))
-        self.spiek_top = top
-        self.spiek_zicht = (top, plaats) if len(lijnen) > plaats else None
+            naar, obj.naar = eerste.get(obj.naar), None
+        if naar is not None:
+            self.blad["tekst"] = naar
+        elif "tekst" not in self.blad and self.tekst_open[0] == obj.m.titel:
+            self.blad["tekst"] = self.tekst_open[1]
+        van, tot, rand = self.pagina("tekst", bladen)
+        self.tekst_open = (obj.m.titel, van)
         vak.teken(s, r.y, r.x, r.h, r.w, obj.m.titel)
-        obj.zichtbaar = {n for n, i in eerste.items() if top <= i < top + plaats}  # de zinnen die in beeld beginnen
-        for i, (stukken, _) in enumerate(lijnen[top:top + plaats]):
-            y, x = r.y + 1 + i, b.x
-            kant = None
+        obj.zichtbaar = {n for n, i in eerste.items() if van <= i < tot}  # de zinnen op deze pagina
+        y0 = r.y + 1 + (r.h - 2 > PAGINA_H)
+        for i, (stukken, alinea) in enumerate(lijnen[van:tot]):
+            y, x = y0 + i, b.x
+            kant = ("accent", KANT) if bezig and stukken and alinea == obj.tip_alinea else None
             for j, (tekst, n) in enumerate(stukken):
                 stijl = obj.zin_rol(n, bezig, goed)
                 s.put(y, x, tekst, stijl[0] if stijl else ("bold" if n in obj.m.koppen else ""))  # een kop: vet, niet gekleurd
                 if bezig and (zone := obj.zin_zone(n)):  # het laatste stuk van een regel: klikbaar tot aan de rand
                     s.zones.voeg(y, x, 1, b.x + b.w - x if j == len(stukken) - 1 else len(tekst), zone)
-                if stijl and not kant:
+                if stijl and not kant and obj.tip_alinea is None:
+                    kant = stijl
+                elif stijl and (obj.kies_zin or not bezig):
                     kant = stijl
                 x += len(tekst)
             if kant:
                 s.put(y, b.x - 2, kant[1], kant[0] if kant[0] != "cursor" else "accent")
-        if len(lijnen) > plaats:
-            vak.scroll_rand(s, r.y, r.x, r.h, r.w, top > 0, top + plaats < len(lijnen))
+        rand(r)

@@ -71,7 +71,7 @@ class GewoneVraag:
         periode = aantal + spiek
         tweede = v.invoer not in GEEN_TWEEDE_KANS and self.hulp.tweede_kans
         tip_gebruikt, eerste_fout, klad_ok, analyse = False, None, False, None
-        self.spiek_top, self.spiek_zicht, self.spiek_open = None, None, False
+        self.blad, self.spiek_open = {}, False
         self.herkansing = False
         ses.vraag_getoond()
         lof = random.choice(LOF)
@@ -95,7 +95,7 @@ class GewoneVraag:
                 return True
             return False
 
-        def scroll(k):  # op de getallenlijn zoomt het wiel (zoals altijd)
+        def bladert(k):  # op de getallenlijn zoomt het wiel (zoals altijd)
             return not (lijnen and isinstance(k, tuple) and k[0] == "scroll" and t.goed is None)
 
         def toets(k):
@@ -110,7 +110,8 @@ class GewoneVraag:
                 t.tiptekst = self.volgende_tip(o, v, tips, t.tip_nr, kb, spiek)
                 if t.tiptekst is None:  # na de laatste tip: de spiekbrief (#20)
                     if self.spiek_open:  # ze staat al open: naar het stuk van deze vraag
-                        self.spiek_top, t.tiptekst = None, SPIEK_TIP
+                        self.blad.pop("leerstof", None)
+                        t.tiptekst = SPIEK_TIP
                     else:  # geen plaats (of Rustig): over het hele scherm, zoals altijd
                         t.tip = False
                         self.spiekbrief(kr + ["Leerstof"], o, v)
@@ -200,7 +201,7 @@ class GewoneVraag:
         return self.vraag_lus(kr, nr, vrij, t, knoppen,
                               lambda: self.teken_gewoon(o, v, t, soort, ses, nr, resultaten, vrij, spiek, aantal,
                                                         periode),
-                              toets, eerst=rustig_toets, scroll=scroll)
+                              toets, eerst=rustig_toets, bladert=bladert)
 
     def nagekeken(self, o, v, t, goed, d, analyse, klad_ok, extra, vrij):
         """Wat er na het nakijken staat: de kop (in het vak Vraag), de uitleg ("Wat ging er mis?") en, waar de kern
@@ -363,10 +364,10 @@ class GewoneVraag:
             if naast and naast_uitleg and not meten:
                 extra = uitleg_regels(naast_uitleg, fw)
                 plaats = links.onder - 1 - (fy + 1)
-                if len(extra) > plaats > 1:  # past ze niet naast het model: het vak eronder scrolt (#189) ...
+                if len(extra) > plaats > 1:  # past ze niet naast het model: in het vak eronder blader je (#189) ...
                     vraag_h = min(max(fy, y + mh) - links.y + 1, links.h - (links.onder - 1 - max_y))
                     onder = links.h - vraag_h - 2  # de rijen van het vak "Wat ging er mis?" onder de vraag
-                    if onder < I.UITLEG_SCROLL_MIN:  # ... tenzij dat vak te klein is: dan zoveel als past, hier
+                    if onder < I.UITLEG_BLAD_MIN:  # ... tenzij dat vak te klein is: dan zoveel als past, hier
                         extra = extra[:plaats - 1] + [("…", "dim")]
                 if fy + 1 + len(extra) <= links.onder - 1:
                     for i, (stuk, ro) in enumerate(extra):
@@ -498,7 +499,6 @@ class GewoneVraag:
             self.teken_tip_gewoon(t, tip_r, spiek, aantal, periode)
         elif tip_r:
             self.teken_uitleg(tip_r, t.rol, uitleg, getattr(v, "gestapeld", False))
-        self.spiek_zicht = None
         if spiek_r:  # de spiekbrief, open waar er plaats is (in een examen en in Rustig niet)
             self.teken_spiek(o, v, spiek_r)
         self.spiek_open = spiek_r is not None

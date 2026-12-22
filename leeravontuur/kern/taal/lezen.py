@@ -10,7 +10,7 @@ Een reeks = één tekst: al zijn vragen na elkaar (Oefenaar: `reeks_vragen`), en
 Sinds 1.3.1 (werk/taal/leesteksten.md) kiest het kind zelf: `keuze` geeft 3 teksten die het nog niet las, met hun thema;
 na de laatste vraag volgt een weetje (`weetje`). Las het alles al, dan eerst wat het langst geleden is.
 Na het nakijken licht de zin op waar het antwoord staat (`bron`); tijdens de vraag de zin waarover het gaat (`licht`).
-De tweede tip zegt in welke alinea het staat (de terminal scrolt ernaartoe).
+De tweede tip zegt in welke alinea het staat (de terminal slaat die pagina open).
 """
 
 import json

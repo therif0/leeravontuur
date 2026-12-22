@@ -10,7 +10,7 @@ KR = ["Leeravontuur", "Welkom"]
 
 
 def _lees(app, kr, regels, knoppen, toetsen):
-    return app.s.lezer(kr, regels, knoppen, toetsen, scroll_uitleg="")
+    return app.s.lezer(kr, regels, knoppen, toetsen)
 
 
 def eerste_start(app):
@@ -91,4 +91,4 @@ def vraag_moeilijk(app, kruimel=("Leeravontuur",), zelf=False):
         app.s.lezer([*kruimel, "Wat vind je moeilijk?"],
                     [("✔ Bedankt! Daar oefen je extra op in Herhalen › Gemengd oefenen.", "goed"),
                      ("Je ouder of leraar ziet het ook.", "dim")],
-                    [("Enter", "verder", ("ok",))], {x: None for x in (*ENTER, ESC, ("ok",))}, scroll_uitleg="")
+                    [("Enter", "verder", ("ok",))], {x: None for x in (*ENTER, ESC, ("ok",))})

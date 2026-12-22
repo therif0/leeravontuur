@@ -28,7 +28,7 @@ UITLEG_MIN = 5               # na het nakijken: zoveel rijen blijven minstens ov
 # Hoeveel regels een tekst in een vak hoogstens krijgt (de rest valt weg):
 KOP_MAX = 3                  # de kop boven de vraag
 MELDING_MAX = 4              # de melding onder het antwoord (gewoon scherm; de hint loopt tot onderaan)
-UITLEG_SCROLL_MIN = 3        # zoveel rijen heeft het vak "Wat ging er mis?" minstens nodig om te scrollen (#189)
+UITLEG_BLAD_MIN = 3          # zoveel rijen heeft het vak "Wat ging er mis?" minstens nodig om te bladeren (#189)
 MELDING_UITLEG_MAX = 6       # de melding in het vak Uitleg na het nakijken
 MELDING_KLEIN_MAX = 2  # in de smalle vakken van Vraagstukken
 MELDING_TAAL_MAX = 3   # in Taal (PDCA 3: een denkfout met de vraag erbij is vaak 3 regels; te hoog = eerst de hint weg)

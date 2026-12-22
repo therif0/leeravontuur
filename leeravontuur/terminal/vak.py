@@ -3,14 +3,13 @@
 Alleen weergave: wat er in het vak staat, tekent het scherm zelf binnen de rand (`indeling.Rechthoek.binnen`).
 - `teken`: de rand, de titel (links boven), een tekst rechts boven, een toets in de onderrand (klikbaar, dezelfde actie
   als de toets). Het vak waar het kind typt (`focus`), krijgt de rand in de rol `rand_focus`.
-- `lijst`: regels met rollen in een vak, vanaf regel `top`, afgeknipt op de breedte; met `scroll_rand` komen ▲ ▼ en
-  "PgUp PgDn" (klikbaar) in de onderrand als niet alles past.
+- `lijst`: regels met rollen in een vak, afgeknipt op de breedte.
+- `blad_rand`, `blad_teken`, `blad_stap`: bladeren (kern/bladeren.py). Past niet alles, dan staat in de onderrand
+  "◀ PgUp  pagina 2 van 3  PgDn ▶", met klikbare pijlen; overal dezelfde aanduiding en dezelfde toetsen.
 In ASCII-modus worden de randtekens + - | (`terminal/tekens.py`).
 """
 
 import curses
-
-SCROLL_TEKST = "PgUp PgDn"
 
 
 def label(s, y, x, tekst, rol="bold", rand="rand"):
@@ -42,13 +41,10 @@ def teken(s, y, x, h, w, titel="", rechts="", onder="", actie=None, focus=False,
             s.zones.voeg(y + h - 1, ox, 1, len(onder) + 4, actie)
 
 
-def lijst(s, y, x, h, w, regels, top=0):
-    """Regels (tekst, rol) in een vlak van h rijen en w kolommen, vanaf regel top (begrensd zodat het vlak vol staat).
-    Geeft (top, meer_boven, meer_onder)."""
-    top = max(0, min(len(regels) - h, top))
-    for i, (tekst, rol) in enumerate(regels[top:top + h]):
+def lijst(s, y, x, h, w, regels):
+    """Regels (tekst, rol) in een vlak van h rijen en w kolommen."""
+    for i, (tekst, rol) in enumerate(regels[:h]):
         s.put(y + i, x, tekst[:w], rol)
-    return top, top > 0, top + h < len(regels)
 
 
 def melding_hint(s, y, x, mel, rol, hint, tussen=None):
@@ -63,22 +59,40 @@ def melding_hint(s, y, x, mel, rol, hint, tussen=None):
     return y + tussen + len(hint)
 
 
-def scroll_rand(s, y, x, h, w, boven, onder, rand="rand"):
-    """▲ ▼ PgUp PgDn rechts in de onderrand van een vak (y, x, h, w); PgUp en PgDn zijn klikbaar (dezelfde actie als
-    de toets). Alleen tekenen als er iets te scrollen is."""
-    tekst = f"{'▲' if boven else ' '}{'▼' if onder else ' '} {SCROLL_TEKST}"
-    ox = x + w - 6 - len(tekst)
-    label(s, y + h - 1, ox, tekst, "knop", rand)
-    s.zones.voeg(y + h - 1, ox + 5, 1, 4, curses.KEY_PPAGE)
-    s.zones.voeg(y + h - 1, ox + 10, 1, 4, curses.KEY_NPAGE)
+def blad_tekst(nr, aantal, toetsen=True):
+    """(links, midden, rechts) van de aanduiding "◀ PgUp  pagina 2 van 3  PgDn ▶"; op de eerste pagina geen ◀, op de
+    laatste geen ▶ (de plaats blijft leeg, zodat er niets verspringt). toetsen = False: alleen de pijlen, voor een
+    tweede vak op hetzelfde scherm (PgUp en PgDn bladeren maar in één vak)."""
+    links, rechts = ("◀ PgUp", "PgDn ▶") if toetsen else ("◀", "▶")
+    return (links if nr else " " * len(links), f"pagina {nr + 1} van {aantal}",
+            rechts if nr < aantal - 1 else " " * len(rechts))
 
 
-def scroll_stap(k, top, plaats):
-    """De nieuwe top na een toets (PgUp, PgDn) of het scrollwiel (("scroll", 1) of ("scroll", -1)), of None als het geen scrolltoets is."""
-    if k == curses.KEY_PPAGE:
-        return top - (plaats - 1)
-    if k == curses.KEY_NPAGE:
-        return top + (plaats - 1)
-    if isinstance(k, tuple) and k[0] == "scroll":
-        return top + 3 * k[1]
+def blad_teken(s, y, x, naam, nr, aantal, toetsen=True):
+    """De aanduiding vanaf (y, x), overal dezelfde: ◀ en ▶ zijn klikbaar (("blad", naam, -1 of 1))."""
+    links, midden, rechts = blad_tekst(nr, aantal, toetsen)
+    s.put(y, x, links, "knop")
+    s.put(y, x + len(links) + 1, midden, "bold")
+    rx = x + len(links) + len(midden) + 2
+    s.put(y, rx, rechts, "knop")
+    if nr:
+        s.zones.voeg(y, x, 1, len(links), ("blad", naam, -1))
+    if nr < aantal - 1:
+        s.zones.voeg(y, rx, 1, len(rechts), ("blad", naam, 1))
+
+
+def blad_rand(s, r, naam, nr, aantal, toetsen=True):
+    """De aanduiding rechts in de onderrand van het vak r."""
+    breed = sum(map(len, blad_tekst(nr, aantal, toetsen))) + 2
+    x = r.x + r.w - 6 - breed
+    label(s, r.onder - 1, x, " " * breed, "knop")
+    blad_teken(s, r.onder - 1, x + 2, naam, nr, aantal, toetsen)
+
+
+def blad_stap(k):
+    """Hoeveel pagina's verder: PgDn of het wieltje omlaag = 1, PgUp of omhoog = -1; een andere toets: None."""
+    if k in (curses.KEY_NPAGE, ("scroll", 1)):
+        return 1
+    if k in (curses.KEY_PPAGE, ("scroll", -1)):
+        return -1
     return None

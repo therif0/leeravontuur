@@ -78,7 +78,7 @@ class Gemengd:
                   (f"Je krijgt {reeks.GEMENGD_AANTAL} vragen door elkaar.", "dim")]
         toetsen = {**{k: True for k in ENTER}, ("ok",): True, ESC: False, ("terug",): False}
         return self.s.lezer(self.kruimel, regels, [("Enter", "starten", ("ok",)), ("Esc", "terug", ("terug",))],
-                            toetsen, scroll_uitleg="")
+                            toetsen)
 
     def open(self):
         items, koppen, namen, ids = themas(alleen_demo=self.app.demo)

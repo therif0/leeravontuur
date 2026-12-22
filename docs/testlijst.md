@@ -3,7 +3,14 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.4.1.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.4.2.
+
+## 0e. Nieuw in 1.4.2 (± 5 minuten)
+- [ ] **Bladeren in een tekst:** Taal › Begrijpend lezen › Teksten lezen. Blader met `PgDn`, met het wieltje en met een klik op ▶. Elke pagina
+  toont hele alinea's.
+- [ ] **De tweede tip:** druk twee keer `F1`. De juiste pagina gaat open, met ▸ naast de alinea.
+- [ ] **De leerstof en het resultaat:** kijk een lang blad na (bv. Leerstof › Wiskunde › Getallen) en een resultaat met een paar fouten. Elke fout
+  staat met haar uitleg op één pagina.
 
 ## 0d. Nieuw in 1.4.1 (± 10 minuten)
 - [ ] **De zes verhalen:** lees ze zelf (`leeravontuur/inhoud/taal/lezen/teksten.json` of in het programma). Klopt elk verhaal met het
@@ -88,7 +95,7 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   antwoord en klad staan er nog); nog eens F1: weer tip 1. Een `?` in het klad
   (bv. `47 + 99 = ?`) is gewoon een vraag aan jezelf: geen tip en geen ✘.
   Typ een fout antwoord: een hulpje en een tweede kans. Nog eens fout: het antwoord en "Zo kan het:". Is de
-  uitleg te lang voor het vak, dan staat er ▼ PgUp PgDn in de rand: PgDn of het muiswiel toont de rest.
+  uitleg te lang voor het vak, dan staat er "pagina 1 van 2" in de rand: PgDn of het muiswiel toont de rest.
 - [ ] **Het klad en Tab** (bv. Breuken → Optellen en aftrekken): typ in het klad een regel **zonder**
   Enter en druk Tab: de regel blijft staan (met ✔ of ✘) en je staat in je antwoord.
 - [ ] **Je klad na het nakijken** (Hoofdrekenen → Optellen en aftrekken, bv. 47 + 99): klad `47 + 100 = 147` en
@@ -171,7 +178,7 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
 - [ ] **Spelling › ei/ij, au/ou:** typ de letters voor de `_`. Fout: de denkfout ("het is een woordbeeld") en de
   uitleg met het woord en zijn familie.
 - [ ] **Woordenschat › Synoniemen en tegenstellingen:** kies a, b of c; geen tweede kans bij een keuze.
-- [ ] **Begrijpend lezen › Teksten lezen:** één tekst met zijn vragen; de tekst scrolt (PgUp PgDn); bij *Waar staat
+- [ ] **Begrijpend lezen › Teksten lezen:** één tekst met zijn vragen; de tekst staat op pagina's (PgUp PgDn); bij *Waar staat
   het?* duid je de zin aan.
 - [ ] Zijn de zinnen en woorden goed Nederlands? Schrijf op wat niet klopt (met het onderwerp en de zin).
 
