@@ -1,10 +1,10 @@
 {
  "schema": "leeravontuur-structuur/index/1",
- "based_on_commit": "06a8e97",
+ "based_on_commit": "1288b56",
  "note": "Every tracked file of the repository (except this folder). 'explained: false' = generated or legal text, listed only.",
  "counts": {
-  "files": 791,
-  "explained": 614,
+  "files": 792,
+  "explained": 615,
   "not_explained": 177
  },
  "files": [
@@ -48,7 +48,7 @@
    "path": "CHANGELOG.md",
    "kind": "markdown",
    "layer": "root",
-   "lines": 1675,
+   "lines": 1681,
    "explained": true,
    "purpose": "The changelog in plain language: what changed per version for the child and the parent, newest first (0.28.0 down to 0.11).",
    "counterpart": "leeravontuur structuur/CHANGELOG.md.json",
@@ -61,7 +61,7 @@
     "tools/release_notes.py",
     "werk/afgewerkt/schermen-inventaris.md"
    ],
-   "words": 23243
+   "words": 23304
   },
   {
    "path": "CLAUDE.md",
@@ -4553,7 +4553,7 @@
    "path": "leeravontuur/inhoud/taal/woordenschat/taal_en_mensen.json",
    "kind": "json",
    "layer": "inhoud",
-   "lines": 87,
+   "lines": 102,
    "explained": true,
    "purpose": "Cards about language and people: formal and informal, polite requests, communication, varieties of Dutch, body language, language families.",
    "counterpart": "leeravontuur structuur/leeravontuur/inhoud/taal/woordenschat/taal_en_mensen.json.json",
@@ -4644,7 +4644,7 @@
    "path": "leeravontuur/inhoud/taal/zinsontleding/zinnen_verbinden.json",
    "kind": "json",
    "layer": "inhoud",
-   "lines": 701,
+   "lines": 917,
    "explained": true,
    "purpose": "Cards for joining sentences: the conjunction that fits, signal words, what a conjunction does, gluing two sentences.",
    "counterpart": "leeravontuur structuur/leeravontuur/inhoud/taal/zinsontleding/zinnen_verbinden.json.json",
@@ -4789,6 +4789,7 @@
     "tests/test_frans_in_het_frans.py",
     "tests/test_gebruikslog.py",
     "tests/test_gemengd.py",
+    "tests/test_genoeg_vragen.py",
     "tests/test_getallen.py",
     "tests/test_getallen_c1.py",
     "tests/test_getallenkennis.py",
@@ -4955,6 +4956,7 @@
     "tests/test_f8_frans.py",
     "tests/test_f9_frans.py",
     "tests/test_frans_in_het_frans.py",
+    "tests/test_genoeg_vragen.py",
     "tests/test_getallen_c1.py",
     "tests/test_getallenkennis.py",
     "tests/test_handleiding.py",
@@ -6028,6 +6030,7 @@
     "tests/test_f6_frans.py",
     "tests/test_f7_frans.py",
     "tests/test_f8_frans.py",
+    "tests/test_genoeg_vragen.py",
     "tests/test_kaartjesmaker.py",
     "tests/test_leerlijnen.py",
     "tests/test_pdca_taal.py",
@@ -6698,6 +6701,7 @@
    "imported_by": [
     "leeravontuur/kern/catalogus.py",
     "leeravontuur/terminal/curriculum/taal.py",
+    "tests/test_genoeg_vragen.py",
     "tests/test_t10_schrijven.py"
    ],
    "functions": 4,
@@ -6811,6 +6815,7 @@
    "imported_by": [
     "leeravontuur/kern/catalogus.py",
     "leeravontuur/terminal/curriculum/taal.py",
+    "tests/test_genoeg_vragen.py",
     "tests/test_t5_woordenschat.py",
     "tests/test_t6_woordenschat.py"
    ],
@@ -10062,6 +10067,25 @@
    ],
    "functions": 18,
    "classes": 6
+  },
+  {
+   "path": "tests/test_genoeg_vragen.py",
+   "kind": "test",
+   "layer": "tests",
+   "lines": 56,
+   "explained": true,
+   "purpose": "Guards that the Taal card lists have enough different questions per grade (#158, 1.2.2).",
+   "counterpart": "leeravontuur structuur/tests/test_genoeg_vragen.py.json",
+   "imports": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/catalogus.py",
+    "leeravontuur/kern/leerlijnen.py",
+    "leeravontuur/kern/taal/schrijven.py",
+    "leeravontuur/kern/taal/woordenschat.py"
+   ],
+   "imported_by": [],
+   "functions": 5,
+   "classes": 1
   },
   {
    "path": "tests/test_getallen.py",
@@ -13339,14 +13363,15 @@
    "path": "werk/taal/kaartjesmaker.md",
    "kind": "markdown",
    "layer": "werk",
-   "lines": 176,
+   "lines": 183,
    "explained": true,
    "purpose": "Work file (in progress, 22/12/2026): more different questions in the thin Taal lists (#158).",
    "counterpart": "leeravontuur structuur/werk/taal/kaartjesmaker.md.json",
    "referenced_by": [
-    "docs/architectuur.md"
+    "docs/architectuur.md",
+    "tests/test_genoeg_vragen.py"
    ],
-   "words": 1954
+   "words": 2103
   },
   {
    "path": "werk/taal/klanken-alfabet.md",

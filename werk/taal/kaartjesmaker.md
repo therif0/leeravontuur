@@ -1,16 +1,23 @@
 # De kaartjesmaker: meer verschillende vragen zonder elk kaartje apart te schrijven
 
-**Status:** in aanbouw ("actie" voor K1 op 22/12/2026). Lost #158 op en legt de basis voor de
+**Status:** in aanbouw ("actie" voor K1 en K2 op 22/12/2026). Lost #158 op en legt de basis voor de
 regelonderwerpen van Frans (#226).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** K1 (1.2.1, branch `versie-1.2.1`): gebouwd en nagekeken door zes lezers. Daarna K2 (1.2.2), na "actie".
-- **Wacht op de ontwikkelaar:** "actie" voor K2.
+- **Nu:** K2 (1.2.2, branch `versie-1.2.2`, gestapeld op 1.2.1): 18 rijen Zinnen verbinden en 15 rijen Taal en mensen
+  geschreven en nagekeken door zes lezers. K1 (1.2.1) is samengevoegd. Daarna K3 (1.2.3), na "actie".
+- **Wacht op de ontwikkelaar:** 5 aangepaste vragen en zelf 20 vragen lezen; dan samenvoegen.
+- **De zes lezers van K2** (22/12): 62 vragen (33 nieuwe, 29 oudere van leerjaar 3), 1 ander antwoord op 372 (een vergissing).
+  Bij 5 vragen was een foute keuze toch te verdedigen; die keuze of de vraag is vervangen: zv01, zv08, zv101, zv102, ts05.
+  Neem dit mee in K3: *of* en *want* kunnen vaker dan je denkt; een keuze die op de woordvolgorde strandt, is veiliger.
+- **Evenwicht** (de ontwikkelaar, 22/12): *en* was 6 keer juist en maar 1 keer een foute keuze. Nu is elk juist voegwoord van
+  leerjaar 3 ook minstens 5 keer een foute keuze (een test bewaakt het). *Omdat* en *dus* zijn er alleen een foute keuze:
+  in K4 ook zinnen waar ze juist zijn (voorstel).
 - **De zes lezers van K1** (22/12): 135 zinnen, 9 andere antwoorden (telkens één lezer tegen vijf: vergissingen). Gekozen door
   de ontwikkelaar: een bevel met een ! (*Zet je helm op!*) heeft twee juiste antwoorden (veld `ook`), met evenveel punten
   en de zin dat het andere ook juist was. Daarnaast staat er bij elk tafereel een rustig bevel met een punt. *Met haar
   hond* werd *met de hond*. Neem dit mee in K2: kan een zin twee antwoorden hebben, geef ze dan allebei.
-- **Bewijs:** `tests/test_kaartjesmaker.py`, `tests/test_t7_zinsontleding.py`, de volledige suite, tmux 80×24.
+- **Bewijs:** `tests/test_genoeg_vragen.py` (K2), `tests/test_kaartjesmaker.py`, `tests/test_t7_zinsontleding.py`, de volledige suite, tmux 80×24.
 - **Valkuilen:** een id van een sjabloon of tafereel nooit hernoemen; een geschrapte zin mag Herhalen niet breken.
 
 ## Gekozen (de ontwikkelaar, 22/12/2026)

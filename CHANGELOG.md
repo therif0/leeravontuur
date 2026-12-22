@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.2.2 — Meer vragen voor het 3de leerjaar
+- **Zinnen verbinden** heeft 18 nieuwe zinnen met *en, maar, want, of* en *toen*: 30 vragen in het 3de leerjaar in plaats
+  van 12.
+- **Taal en mensen** heeft 15 nieuwe vragen over formeel en informeel, zender en ontvanger, en soorten taal: 32 vragen in
+  het 3de leerjaar in plaats van 17.
+
 ## 1.2.1 — Meer verschillende zinnen
 - **Taal › Zinsontleding › Soorten zinnen** heeft veel meer zinnen: in het 3de leerjaar 140 in plaats van 20. Ze komen
   uit 15 kleine taferelen (een zieke poes, een zandkasteel, een sneeuwman …), dus elke zin klopt en klinkt gewoon.
