@@ -1,0 +1,94 @@
+# Motivatie: regelmaat, badges en de winkel
+
+**Status:** in overleg (de ontwikkelaar, 22/12/2026: "work file first"). Wacht op de keuzes hieronder; daarna "actie".
+**Hoort bij:** [hervatten.md](hervatten.md) (de pot en de bonus "in één keer") en [avatar-ouders.md](avatar-ouders.md) (de winkel pas
+open na het doel van vandaag).
+
+## Waarom
+- **De winkel raakt leeg.** Wie veel oefent, heeft na een tijd alles gekocht. Dan zijn punten niets meer waard.
+- **Elke dag oefenen telt**, ook als het iets makkelijks is: een vast half uur wordt een gewoonte. Nu beloont het programma dat
+  niet: een vraag die het kind al eens juist had, geeft 0 punten.
+
+## Gemeten (22/12)
+De winkel heeft 70 items te koop, samen **22.228 punten**. Drie ervan (Komeetkroon 5000, Aurora-aura 3000,
+Sterrenbeeldschmink 2000) zijn bijna de helft.
+
+| Vragen per dag | Punten per dag | Alles gekocht na |
+|---|---|---|
+| 20 | 150–200 | 113–148 dagen |
+| 40 | 300–395 | 56–74 dagen |
+| 60 | 450–590 | 38–50 dagen |
+
+Een schatting (70 tot 85 % juist, elke dag, eigen niveau, alleen nieuwe vragen). In het echt duurt het langer, want herhaalde
+vragen geven niets. Een schooljaar van 180 dagen met 40 vragen geeft hoogstens 54.000 tot 71.000 punten: twee tot drie keer de
+winkel van nu.
+
+## Gekozen (de ontwikkelaar, 22/12)
+- Eerst dit bestand, dan pas bouwen.
+- Een kleine bonus voor een reeks **in één keer** (in 1.3.0, bij hervatten).
+
+## Deel 1 · Regelmaat (voorstel: 1.4.0)
+**Het dagdoel.** Een aantal minuten per dag, per kind, gekozen in Ouder/leraar. Alles telt mee: elk vak, elk niveau, ook vrij
+oefenen, Snelrekenen en Herhalen.
+
+**Wat is een minuut oefenen?** De tijd van de antwoorden (`tijd_ms`, die bewaart het programma nu al), hoogstens 3 minuten per
+vraag. Het programma open laten staan telt dus niet. Er komt geen migratie.
+
+**De week.** In het hoofdmenu, met een symbool en niet alleen een kleur:
+```
+Deze week   ma ✔   di ✔   wo ·   do ✔   vr 18 van 30 min   za   zo
+```
+- Dagdoel gehaald: **+20 punten**, één keer per dag.
+- Weekdoel gehaald (5 van de 7 dagen): **+50 punten**. Twee dagen vrij horen erbij; het moeten geen dagen na elkaar zijn.
+- Zo komt er ongeveer 150 punten per week bij: genoeg om te tellen, te weinig om de winkel te legen.
+
+**Wegblijven kost niets.** Geen punten weg en geen teller die terug op nul springt. Wie ziek was of op vakantie, begint anders met
+een straf, net als opnieuw beginnen het moeilijkst is. Na een week of langer: *"Fijn dat je er weer bent!"*
+
+**Voor ouder/leraar:** in het rapport de weken met het aantal gehaalde dagen en de minuten per dag.
+
+## Deel 2 · Badges (voorstel: na 1.4.0)
+Een badge verdien je, je kan ze niet kopen, en je verliest ze nooit. Eén scherm bij JIJ, met wat al gehaald is en hoe ver de
+volgende is.
+
+| Soort | Voorbeelden |
+|---|---|
+| Regelmaat | 10, 50 en 100 dagen je dagdoel gehaald · 4 weken je weekdoel gehaald |
+| Volhouden | 10 en 50 reeksen afgemaakt · een reeks afgemaakt die nog openstond |
+| Bijleren | een domein beheerst · 100 herhaalvragen juist · een vraag juist die eerst fout was |
+| Proberen | elk vak geoefend · een uitdaging gedaan |
+
+- **Speciale items:** sommige badges geven een item voor de avatar dat niet te koop is (fase D van de avatar).
+- **Geen vergelijking** met andere kinderen: geen ranglijst.
+- Geen badge voor snel of voor alles juist: dat duwt een kind naar makkelijke oefeningen.
+
+## Deel 3 · De winkel (voorstel: samen met de badges, daarna per tussenversie)
+- **Grote spaardoelen:** een achtergrond voor de avatar en een maatje dat meeloopt, van 1500 tot 4000 punten.
+- **Enkele nieuwe items per tussenversie**, zodat er altijd iets nieuws te zien is.
+- **Richtgetal:** samen ongeveer 60.000 punten, een schooljaar. Nu is dat 22.228.
+- Niet: verrassingsdozen, "alleen vandaag" of punten kopen. Dat is gokken en druk, en het past niet bij "zonder afleiding".
+- De prijzen van wat er nu is, veranderen niet.
+
+**Leerkrachten** vinden de winkel soms een afleiding. [avatar-ouders.md](avatar-ouders.md) stelt daarom voor: de winkel gaat open als het
+doel van vandaag gehaald is. Dat dagdoel is hetzelfde als in deel 1, dus het past er bijna vanzelf bij.
+
+## Keuzes voor de ontwikkelaar (aanbeveling tussen haakjes)
+1. Hoeveel minuten is het dagdoel als niemand iets kiest? (20; ouder/leraar kiest 10, 20, 30, 40 of uit)
+2. Hoeveel dagen per week? (5 van de 7)
+3. Kost wegblijven punten? (nee, je mist alleen de bonus)
+4. Badges met speciale items die niet te koop zijn? (ja, een twaalftal badges om te beginnen)
+5. Nieuw in de winkel: achtergronden, een maatje of allebei? (allebei)
+6. Kan ouder/leraar kiezen dat de winkel pas opengaat na het dagdoel? (ja, standaard uit)
+
+## Kleine keuzes van Claude
+- De week begint op maandag. De dag is de dag van de computer, zoals overal (`kern/klok.py`).
+- Een lager of hoger dagdoel geldt vanaf vandaag; dagen die al gehaald zijn, blijven gehaald.
+- Dagen van vóór de nieuwe versie tellen mee voor de badges, maar geven achteraf geen punten.
+- Staat de avatar uit, dan blijven het dagdoel en de badges werken.
+
+## Fasen (pas na "actie")
+- **R1 · 1.4.0 Regelmaat:** de kern (minuten, dag, week, bonus), de keuze in Ouder/leraar, de week in het hoofdmenu en in het
+  rapport, de winkel na het dagdoel.
+- **R2 · Badges:** de kern, het scherm, de melding na een oefening, de speciale items.
+- **R3 · De winkel:** achtergronden en maatjes, getekend in 16×16 zoals de rest; de prijzen nagerekend met de meting hierboven.
+- **Let op:** de regel met de week verandert het hoofdmenu; het voorbeeldscherm gaat eerst langs de ontwikkelaar.
