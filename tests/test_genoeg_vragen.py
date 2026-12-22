@@ -5,11 +5,12 @@ import unittest
 
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import leerlijnen
-from leeravontuur.kern.taal.schrijven import ZINNEN_VERBINDEN
-from leeravontuur.kern.taal.woordenschat import TAAL_EN_MENSEN
+from leeravontuur.kern.onderwerp import ONDERWERPEN
+from leeravontuur.kern.taal.schrijven import TEKST_ORDENEN, ZINNEN_VERBINDEN
+from leeravontuur.kern.taal.woordenschat import TAAL_EN_MENSEN, UITDRUKKINGEN
 
 MINSTENS = 30   # drie reeksen van 10 zonder herhaling
-AANGEVULD = (ZINNEN_VERBINDEN, TAAL_EN_MENSEN)   # Soorten zinnen: tests/test_kaartjesmaker.py
+AANGEVULD = (ZINNEN_VERBINDEN, TAAL_EN_MENSEN, TEKST_ORDENEN, UITDRUKKINGEN)   # kaartjes; Soorten zinnen: tests/test_kaartjesmaker.py
 JAREN = ("3", "4", "5", "6", "m1")
 
 
@@ -19,6 +20,26 @@ class TestGenoegVragen(unittest.TestCase):
             for jaar in JAREN:
                 vragen = {(o.tekst(k), str(k["juist"])) for k in o.kaartjes(leerlijnen.parameters(o.id, jaar))}
                 self.assertGreaterEqual(len(vragen), MINSTENS, (o.id, jaar))
+
+    def test_heel_taal_heeft_minstens_dertig_vragen_per_leerjaar(self):
+        """Wat het kind echt krijgt (maak_met), voor elk onderwerp van Taal, ook een nieuw (#158)."""
+        taal = [o for id_, o in ONDERWERPEN.items() if id_.startswith("taal.")]
+        self.assertGreater(len(taal), 20)
+        for o in taal:
+            for jaar in JAREN:
+                p, rng, vragen = leerlijnen.parameters(o.id, jaar), random.Random(1), set()
+                for _ in range(3000):
+                    v = o.maak_met(p, rng)
+                    vragen.add((v.tekst, str(v.antwoord)))
+                    if len(vragen) >= MINSTENS:
+                        break
+                self.assertGreaterEqual(len(vragen), MINSTENS, (o.id, jaar))
+
+    def test_begin_midden_en_slot_in_evenwicht(self):
+        """Leerjaar 3: geen van de drie antwoorden komt veel vaker voor, zodat gokken niet loont."""
+        ks = TEKST_ORDENEN.kaartjes(leerlijnen.parameters(TEKST_ORDENEN.id, "3"))
+        aantal = [sum(k["juist"] == a for k in ks) for a in ("het begin", "het midden", "het slot")]
+        self.assertLessEqual(max(aantal) - min(aantal), 2, aantal)
 
     def test_elk_soort_vraag_en_voegwoord_komt_genoeg_voor(self):
         """De matrix van leerjaar 3 heeft geen gaten: elk voegwoord is minstens 6 keer juist, elke soort 10 keer."""

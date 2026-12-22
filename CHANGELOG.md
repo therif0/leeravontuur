@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.2.3 — Overal in Taal genoeg verschillende vragen
+Elk onderwerp van Taal heeft nu in elk leerjaar minstens 30 verschillende vragen: drie reeksen zonder herhaling.
+- **Tekst ordenen en verbeteren:** 18 nieuwe vragen voor het 3de leerjaar (30 in plaats van 12).
+- **Leenwoorden:** 10 nieuwe woorden met een lange *a*, zoals *kano, cavia* en *tornado* (32 vragen in plaats van 12).
+- **Tekstsoorten:** 4 nieuwe stukjes met elk 3 vragen: een postkaart, een menukaart, een briefje en een mop (32 vragen in het
+  3de en 4de leerjaar in plaats van 20).
+- **Uitdrukkingen en spreekwoorden:** 8 nieuwe vragen, zoals *een krop in de keel krijgen* (32 in plaats van 24).
+
 ## 1.2.2 — Meer vragen voor het 3de leerjaar
 - **Zinnen verbinden** heeft 18 nieuwe zinnen met *en, maar, want, of* en *toen*: 30 vragen in het 3de leerjaar in plaats
   van 12.
