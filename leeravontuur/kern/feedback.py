@@ -74,9 +74,34 @@ def bewaar_melding(opslag, tekst, context_, kind_id=None, naam="", bron="kind"):
     if not tekst or opslag is None:
         return False
     try:
-        opslag.opmerking_toevoegen(kind_id, naam or "?", bron, tekst, context_ or {}, VERSIE)
-        return True
+        return opslag.opmerking_toevoegen(kind_id, naam or "?", bron, tekst, context_ or {}, VERSIE) is not None
     except Exception:  # noqa: BLE001 (een melding mag het programma nooit doen stoppen)
+        return False
+
+
+_OUD = "feedback_txt"  # in `algemeen`: "<tijdstip> <status>" van de laatste oude opmerking die afgehandeld is
+
+
+def _oud_afgehandeld(opslag):
+    """(tijdstip, status): de oude opmerkingen tot en met dan zijn verstuurd of opzijgezet."""
+    try:
+        tot, status = (opslag.algemeen(_OUD) or "").split(" ")
+        return tot, status
+    except Exception:  # noqa: BLE001 (nog niets afgehandeld, of geen opslag)
+        return "", "nieuw"
+
+
+def wis(naam):
+    """De oude opmerkingen van dit kind uit feedback.txt (bij "Alles van dit kind wissen"). False als het niet lukte."""
+    try:
+        if not pad().exists():
+            return True
+        regels = pad().read_text(encoding="utf-8", errors="replace").splitlines()
+        blijft = [r for r in regels if r.split("\t")[1:2] != [naam]]
+        if blijft != regels:
+            pad().write_text("".join(r + "\n" for r in blijft), encoding="utf-8")
+        return True
+    except OSError:
         return False
 
 
@@ -87,8 +112,10 @@ def alle(opslag):
         uit = opslag.opmerkingen() if opslag is not None else []
     except Exception:  # noqa: BLE001
         uit = []
+    tot, status = _oud_afgehandeld(opslag)
     oud = [{"id": None, "tijdstip": r["tijdstip"], "naam": r["naam"], "bron": "kind", "tekst": r["tekst"],
-            "context": {"waar": r["waar"], "versie": r["versie"]}, "versie": r["versie"], "status": "nieuw",
+            "context": {"waar": r["waar"], "versie": r["versie"]}, "versie": r["versie"],
+            "status": status if r["tijdstip"] <= tot else "nieuw",
             "notitie": ""} for r in lees()]
     return sorted(uit + oud, key=lambda r: r["tijdstip"], reverse=True)
 
@@ -154,7 +181,11 @@ def bewaar_bestand(map_, onderwerp, tekst):
 
 
 def markeer(opslag, opmerkingen, status):
-    """Zet de status van deze opmerkingen (alleen die uit de opslag; de oude uit feedback.txt hebben geen id)."""
+    """Zet de status van deze opmerkingen. De oude uit feedback.txt hebben geen id: daar onthoudt de opslag tot waar ze
+    afgehandeld zijn (ouder/leraar handelt ze altijd allemaal samen af)."""
+    oud = [m["tijdstip"] for m in opmerkingen if not m.get("id")]
+    if oud:
+        opslag.zet_algemeen(_OUD, f"{max(oud)} {status}")
     for m in opmerkingen:
         if m.get("id"):
             try:

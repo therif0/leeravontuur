@@ -3,8 +3,8 @@
  "based_on_commit": "3636d47",
  "note": "Every tracked file of the repository (except this folder). 'explained: false' = generated or legal text, listed only.",
  "counts": {
-  "files": 777,
-  "explained": 608,
+  "files": 779,
+  "explained": 610,
   "not_explained": 169
  },
  "files": [
@@ -48,7 +48,7 @@
    "path": "CHANGELOG.md",
    "kind": "markdown",
    "layer": "root",
-   "lines": 1623,
+   "lines": 1634,
    "explained": true,
    "purpose": "The changelog in plain language: what changed per version for the child and the parent, newest first (0.28.0 down to 0.11).",
    "counterpart": "leeravontuur structuur/CHANGELOG.md.json",
@@ -61,7 +61,7 @@
     "tools/release_notes.py",
     "werk/afgewerkt/schermen-inventaris.md"
    ],
-   "words": 22610
+   "words": 22754
   },
   {
    "path": "CLAUDE.md",
@@ -4720,6 +4720,7 @@
     "tests/test_onboarding.py",
     "tests/test_opslag.py",
     "tests/test_ouder.py",
+    "tests/test_pdca_12.py",
     "tests/test_pdca_basis.py",
     "tests/test_pdca_frans.py",
     "tests/test_pdca_taal.py",
@@ -4920,7 +4921,7 @@
    "path": "leeravontuur/kern/demo.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 95,
+   "lines": 96,
    "explained": true,
    "purpose": "Demo data, only with --demo: a demo child or a demo class with about three weeks of real history, removable with one choice.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/demo.py.json",
@@ -4934,7 +4935,8 @@
     "leeravontuur/terminal/app.py",
     "leeravontuur/terminal/schermen/demo.py",
     "tests/test_demo.py",
-    "tests/test_gebruikslog.py"
+    "tests/test_gebruikslog.py",
+    "tests/test_pdca_12.py"
    ],
    "functions": 4,
    "classes": 0
@@ -4963,7 +4965,7 @@
    "path": "leeravontuur/kern/feedback.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 163,
+   "lines": 194,
    "explained": true,
    "purpose": "Comments from the child or ouder/leraar (F12 everywhere and Zeg het ons), stored with their context so a report can be tied to an exercise; nothing is sent automatically.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/feedback.py.json",
@@ -4979,9 +4981,10 @@
     "leeravontuur/terminal/schermen/ouder.py",
     "tests/test_melden.py",
     "tests/test_ouder.py",
+    "tests/test_pdca_12.py",
     "tests/test_versturen.py"
    ],
-   "functions": 11,
+   "functions": 13,
    "classes": 0
   },
   {
@@ -6137,7 +6140,7 @@
    "path": "leeravontuur/kern/opslag.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 714,
+   "lines": 717,
    "explained": true,
    "purpose": "The database layer (SQLite): children, settings, sessions, answers, points, avatar, shop, repeat bin, parent secrets, backups and migrations.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/opslag.py.json",
@@ -6257,6 +6260,7 @@
     "leeravontuur/kern/datumveld.py",
     "leeravontuur/terminal/oefenaar.py",
     "leeravontuur/terminal/schermen/ouder.py",
+    "tests/test_pdca_12.py",
     "tests/test_pdca_basis.py",
     "tests/test_rapporten.py",
     "tests/test_reeks.py"
@@ -6875,9 +6879,9 @@
     "leeravontuur/terminal/app.py",
     "leeravontuur/terminal/schermen/ouder.py",
     "tests/test_instaptoets.py",
+    "tests/test_pdca_12.py",
     "tests/test_uitdaging_en_check.py",
-    "tests/test_voor_jou.py",
-    "tests/test_voorstel.py"
+    "tests/test_voor_jou.py"
    ],
    "functions": 8,
    "classes": 1
@@ -6886,7 +6890,7 @@
    "path": "leeravontuur/kern/voorstel.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 128,
+   "lines": 130,
    "explained": true,
    "purpose": "Core functions for step 3 (kern/voorstel.py): level suggestions per domain and year suggestions per subject, for ouder/leraar; never automatic.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/voorstel.py.json",
@@ -6898,6 +6902,7 @@
    "imported_by": [
     "leeravontuur/terminal/app.py",
     "leeravontuur/terminal/schermen/ouder.py",
+    "tests/test_pdca_12.py",
     "tests/test_uitdaging_en_check.py",
     "tests/test_voorstel.py"
    ],
@@ -6922,6 +6927,7 @@
     "tests/test_onboarding.py",
     "tests/test_ouder.py",
     "tests/test_rapporten.py",
+    "tests/test_stabiliteit.py",
     "tests/test_stopslot.py"
    ],
    "functions": 4,
@@ -7602,6 +7608,7 @@
     "tests/test_meetkunde.py",
     "tests/test_menu_architecture.py",
     "tests/test_oefenscherm.py",
+    "tests/test_pdca_12.py",
     "tests/test_pdca_taal.py",
     "tests/test_pdca_wiskunde.py",
     "tests/test_rapporten.py",
@@ -7659,7 +7666,7 @@
    "path": "leeravontuur/terminal/app.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 758,
+   "lines": 759,
    "explained": true,
    "purpose": "The terminal app: the start screen, the main menu, the active child with their settings, the safety net for errors, and the Herhalen menus.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/app.py.json",
@@ -7825,6 +7832,7 @@
     "tests/test_getallenkennis.py",
     "tests/test_menu_architecture.py",
     "tests/test_oefenscherm.py",
+    "tests/test_pdca_12.py",
     "tests/test_rapporten.py",
     "tests/test_reeks.py",
     "tests/test_schermen.py",
@@ -8544,7 +8552,7 @@
    "path": "leeravontuur/terminal/schermen/demo.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 32,
+   "lines": 35,
    "explained": true,
    "purpose": "The --demo question: load a demo child or class, remove the demo, or skip.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/schermen/demo.py.json",
@@ -8692,7 +8700,7 @@
    "path": "leeravontuur/terminal/schermen/ouder.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 917,
+   "lines": 933,
    "explained": true,
    "purpose": "The parent area behind a password: reports, calendar, export, answers log, points, managing children, display settings, password and parent PIN.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/schermen/ouder.py.json",
@@ -8727,7 +8735,7 @@
     "tests/test_herstel.py",
     "tests/test_ouder.py"
    ],
-   "functions": 44,
+   "functions": 45,
    "classes": 1
   },
   {
@@ -10323,7 +10331,7 @@
    "path": "tests/test_melden.py",
    "kind": "test",
    "layer": "tests",
-   "lines": 126,
+   "lines": 125,
    "explained": true,
    "purpose": "Guards F12 everywhere: a comment knows where the child was, dismissing stores nothing and the exercise continues, and a comment never stops the program.",
    "counterpart": "leeravontuur structuur/tests/test_melden.py.json",
@@ -10508,6 +10516,7 @@
     "tests/test_melden.py",
     "tests/test_nieuwe_schermen.py",
     "tests/test_onboarding.py",
+    "tests/test_pdca_12.py",
     "tests/test_stopslot.py",
     "tests/test_uitdaging_en_check.py",
     "tests/test_versturen.py",
@@ -10516,6 +10525,31 @@
    ],
    "functions": 44,
    "classes": 10
+  },
+  {
+   "path": "tests/test_pdca_12.py",
+   "kind": "test",
+   "layer": "tests",
+   "lines": 142,
+   "explained": true,
+   "purpose": "What the 1.2 PDCA found, each with a test that failed first.",
+   "counterpart": "leeravontuur structuur/tests/test_pdca_12.py.json",
+   "imports": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/demo.py",
+    "leeravontuur/kern/feedback.py",
+    "leeravontuur/kern/rapporten.py",
+    "leeravontuur/kern/voor_jou.py",
+    "leeravontuur/kern/voorstel.py",
+    "leeravontuur/terminal/__init__.py",
+    "leeravontuur/terminal/curriculum/__init__.py",
+    "tests/test_ouder.py",
+    "tests/test_schermen.py",
+    "tests/test_voorstel.py"
+   ],
+   "imported_by": [],
+   "functions": 14,
+   "classes": 2
   },
   {
    "path": "tests/test_pdca_basis.py",
@@ -10793,6 +10827,7 @@
     "tests/test_nieuwe_schermen.py",
     "tests/test_onboarding.py",
     "tests/test_ouder.py",
+    "tests/test_pdca_12.py",
     "tests/test_pdca_herstel.py",
     "tests/test_pdca_wiskunde.py",
     "tests/test_pdca_wiskunde2.py",
@@ -10829,7 +10864,7 @@
    "path": "tests/test_stabiliteit.py",
    "kind": "test",
    "layer": "tests",
-   "lines": 310,
+   "lines": 334,
    "explained": true,
    "purpose": "Stability tests: no crashes and no lost data (generators, keys, database copies and damage, the safety net, and the monkey test).",
    "counterpart": "leeravontuur structuur/tests/test_stabiliteit.py.json",
@@ -10843,6 +10878,7 @@
     "leeravontuur/kern/onderwerp.py",
     "leeravontuur/kern/opslag.py",
     "leeravontuur/kern/verhaal.py",
+    "leeravontuur/kern/wachtwoord.py",
     "leeravontuur/kern/wiskunde/__init__.py",
     "leeravontuur/kern/wiskunde/hoofdrekenen.py",
     "leeravontuur/kern/wiskunde/vraagstukken.py",
@@ -10862,7 +10898,7 @@
     "tests/test_taal_scherm.py",
     "tests/test_taal_werkwoorden.py"
    ],
-   "functions": 22,
+   "functions": 23,
    "classes": 6
   },
   {
@@ -11441,7 +11477,7 @@
    "path": "tests/test_voorstel.py",
    "kind": "test",
    "layer": "tests",
-   "lines": 147,
+   "lines": 145,
    "explained": true,
    "purpose": "Guards step 3: suggestions only after enough answers and never automatic, thresholds, per-subject year used by exercises, preset level, instaptoets excluded, odd stored values ignored.",
    "counterpart": "leeravontuur structuur/tests/test_voorstel.py.json",
@@ -11450,12 +11486,12 @@
     "leeravontuur/kern/instellingen.py",
     "leeravontuur/kern/klok.py",
     "leeravontuur/kern/opslag.py",
-    "leeravontuur/kern/voor_jou.py",
     "leeravontuur/kern/voorstel.py",
     "tests/test_ouder.py",
     "tests/test_schermen.py"
    ],
    "imported_by": [
+    "tests/test_pdca_12.py",
     "tests/test_uitdaging_en_check.py"
    ],
    "functions": 17,
@@ -11835,7 +11871,7 @@
    "path": "werk/README.md",
    "kind": "markdown",
    "layer": "werk",
-   "lines": 82,
+   "lines": 83,
    "explained": true,
    "purpose": "Explains the work-files convention: think first in a markdown file in werk/, build only after the developer says 'actie'.",
    "counterpart": "leeravontuur structuur/werk/README.md.json",
@@ -11847,7 +11883,7 @@
     "werk/overzicht.md",
     "werk/structuur.md"
    ],
-   "words": 1061
+   "words": 1080
   },
   {
    "path": "werk/afgewerkt/autonoom.md",
@@ -13076,6 +13112,20 @@
    "words": 2521
   },
   {
+   "path": "werk/pdca-1.2.md",
+   "kind": "markdown",
+   "layer": "werk",
+   "lines": 60,
+   "explained": true,
+   "purpose": "The work file of the 1.2 PDCA: everything since 1.0.0 checked together.",
+   "counterpart": "leeravontuur structuur/werk/pdca-1.2.md.json",
+   "referenced_by": [
+    "tests/test_pdca_12.py",
+    "werk/README.md"
+   ],
+   "words": 698
+  },
+  {
    "path": "werk/structuur.md",
    "kind": "markdown",
    "layer": "werk",
@@ -13191,7 +13241,8 @@
     "leeravontuur/kern/voor_jou.py",
     "leeravontuur/kern/voorstel.py",
     "leeravontuur/terminal/app.py",
-    "werk/README.md"
+    "werk/README.md",
+    "werk/pdca-1.2.md"
    ],
    "words": 2008
   },

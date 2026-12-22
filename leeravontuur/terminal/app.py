@@ -422,7 +422,7 @@ class App:
                                   "Ouder/leraar leest het en kan het doorsturen. Esc = terug."])
         if not tekst:
             return
-        kind = self.kind
+        kind = None if self.s.slot else self.kind  # in het deel ouder/leraar schrijft ouder/leraar
         gelukt = feedback.bewaar_melding(self.opslag, tekst, ctx, kind_id=kind.id if kind else None,
                                          naam=self.inst.naam if kind else "ouder/leraar",
                                          bron="kind" if kind else "ouder")
@@ -436,7 +436,7 @@ class App:
         kr = [HOOFD, "Zeg het ons"]
         tekst = self.s.invoer(kr, "Wat wil je ons vertellen?", max_lengte=70, vrij=True, uitleg=[
             "Iets wat je leuk vindt, te moeilijk of te makkelijk, of iets wat niet werkt.",
-            "Het blijft op deze computer; je ouder of leraar leest het en kan het doorgeven.",
+            "Het blijft op deze computer. Je ouder of leraar leest het.",
             "Tip: met F12 kan je overal iets melden, ook midden in een oefening."])
         if not tekst:
             return
@@ -625,9 +625,10 @@ class App:
             gt = CU.gemengd_themas()
             themas = [(d.id, d.label, list(ids)) for _, d, ids in gt]
             jaar_van = {d.id: inst.leerjaar_voor(v.id) for v, d, _ in gt}
-            niv = VS.niveaus(themas, self.opslag.telling_per_leerjaar(kind.id, sinds), jaar_van, inst.niveaus)
+            telling = self.opslag.telling_per_leerjaar(kind.id, sinds)
+            niv = VS.niveaus(themas, telling, jaar_van, inst.niveaus)
             vakken = [(v.id, v.label, [d.id for vv, d, _ in gt if vv is v]) for v in CU.VAKKEN]
-            jr = VS.jaren(vakken, self.voor_jou(kind, inst), {v.id: inst.leerjaar_voor(v.id) for v in CU.VAKKEN})
+            jr = VS.jaren(vakken, themas, telling, {v.id: inst.leerjaar_voor(v.id) for v in CU.VAKKEN})
             return niv, jr
         except Exception:  # noqa: BLE001 (een voorstel mag het deel ouder/leraar nooit breken)
             return [], []

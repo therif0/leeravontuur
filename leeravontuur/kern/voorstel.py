@@ -38,7 +38,7 @@ class Niveau:
 
     def tekst(self):
         return (f"{self.label}: {leerjaren.NIVEAUS[self.van][0]} → {leerjaren.NIVEAUS[self.naar][0]} "
-                f"({round(self.deel * 100)} % juist van {self.aantal})")
+                f"({round(self.deel * 100)} % van {self.aantal})")
 
 
 @dataclass(frozen=True)
@@ -53,9 +53,8 @@ class Jaar:
 
     def tekst(self):
         richting = "hoger" if leerjaren.LEERJAREN.index(self.naar) > leerjaren.LEERJAREN.index(self.van) else "lager"
-        staat = VJ.STAAT_BEHEERST if richting == "hoger" else VJ.OEFENEN
         return (f"{self.label}: {leerjaren.NAMEN[self.van]} → {leerjaren.NAMEN[self.naar]} "
-                f"({self.eens} van {self.domeinen} domeinen: {staat})")
+                f"({self.eens}/{self.domeinen} {'beheerst' if richting == 'hoger' else 'nog oefenen'})")
 
 
 def niveau_van(niveaus, thema):
@@ -86,16 +85,19 @@ def niveaus(themas, telling, jaar_van, gekozen):
     return uit
 
 
-def jaren(vakken, domeinen, jaar_van):
-    """vakken = [(vak-id, label, [thema-ids])], domeinen = [voor_jou.Domein], jaar_van = {vak-id: leerjaar}.
-    Geeft [Jaar] voor de vakken waar de meeste gemeten domeinen in dezelfde richting wijzen."""
-    per_id = {d.id: d for d in domeinen}
+def jaren(vakken, themas, telling, jaar_van):
+    """vakken = [(vak-id, label, [thema-ids])], themas en telling zoals bij `niveaus`, jaar_van = {vak-id: leerjaar}.
+    Geeft [Jaar] voor de vakken waar de meeste gemeten domeinen in dezelfde richting wijzen. Alleen de antwoorden op
+    het leerjaar van nu (Normaal) tellen: wie Heel moeilijk probeert en fouten maakt, hoeft geen jaar lager."""
+    per_id = {tid: (label, ids) for tid, label, ids in themas}
     uit = []
     for vid, label, tids in vakken:
-        gemeten = [per_id[t] for t in tids if t in per_id and per_id[t].aantal >= VJ.MIN_ANTWOORDEN]
+        nu = jaar_van[vid]
+        eigen = {oid: n for (oid, jaar), n in telling.items() if jaar == nu}
+        gemeten = [d for d in VJ.domeinen([(t, *per_id[t]) for t in tids if t in per_id], eigen, [])
+                   if d.aantal >= VJ.MIN_ANTWOORDEN]
         if len(gemeten) < MIN_DOMEINEN:
             continue
-        nu = jaar_van[vid]
         i = leerjaren.LEERJAREN.index(nu)
         for staat, stap in ((VJ.STAAT_BEHEERST, 1), (VJ.OEFENEN, -1)):
             eens = sum(d.staat == staat for d in gemeten)
@@ -122,7 +124,7 @@ def rapport_regels(niv, jr):
     """Het stuk "voorstellen" voor het rapport van ouder/leraar: [(tekst, rol)], of [] als er niets is."""
     if not niv and not jr:
         return []
-    uit = [(f"VOORSTELLEN (laatste {DAGEN} dagen; aanpassen bij Kinderen › Leerjaar en niveau)", "accent")]
-    uit += [("  Leerjaar  " + j.tekst(), "") for j in jr]
-    uit += [("  Niveau    " + n.tekst(), "") for n in niv]
+    uit = [("VOORSTELLEN (aanpassen: Kinderen › Leerjaar en niveau)", "accent")]
+    uit += [("  " + j.tekst(), "") for j in jr]
+    uit += [("  " + n.tekst(), "") for n in niv]
     return uit + [("", "")]

@@ -1,0 +1,562 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_pdca_12.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 142,
+ "source_sha256": "5d735cf70c16f2fc21ef01910eafd5fb8d91692c54bee8e2ed38aec49e0d1aa1",
+ "purpose": "What the 1.2 PDCA found, each with a test that failed first.",
+ "details": "See werk/pdca-1.2.md.",
+ "module_docstring": "Wat de PDCA van 1.2 vond (werk/pdca-1.2.md), elk met een test die eerst faalde.",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 14, "resolves_to": [], "internal": false},
+  {"module": "sqlite3", "names": [], "alias": null, "line": 15, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 16, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 17, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["demo"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/demo.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["feedback"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/feedback.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["rapporten"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/rapporten.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["voor_jou"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/voor_jou.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["voorstel"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/voorstel.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_ouder",
+   "names": ["WW", "OuderBasis"],
+   "alias": null,
+   "line": 26,
+   "resolves_to": ["tests/test_ouder.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK"],
+   "alias": null,
+   "line": 27,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_voorstel",
+   "names": ["antwoorden"],
+   "alias": null,
+   "line": 28,
+   "resolves_to": ["tests/test_voorstel.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "DRIE",
+   "line": 30,
+   "value_type": "Tuple",
+   "value_preview": "('wiskunde.breuken.herkennen', 'wiskunde.hoofdrekenen.tafels', 'wisku…",
+   "explanation": "Three topics in three domains."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "VolleSchijf",
+   "qualname": "VolleSchijf",
+   "lines": [33, 45],
+   "bases": [],
+   "decorators": [],
+   "docstring": "Een databank waar een nieuwe opmerking niet meer bij kan.",
+   "explanation": "A full disk (helper).",
+   "attributes": [
+    {"name": "con", "line": 37, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "tests/test_pdca_12.py::Test.test_bewaard_alleen_als_het_bewaard_is", "lines": [54]}
+   ],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "VolleSchijf.__init__",
+     "kind": "method",
+     "lines": [36, 37],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "con", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Init.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_pdca_12.py::Test.test_bewaard_alleen_als_het_bewaard_is", "lines": [54]}
+     ]
+    },
+    {
+     "name": "execute",
+     "qualname": "VolleSchijf.execute",
+     "kind": "method",
+     "lines": [39, 42],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sql", "kind": "positional", "default": null, "annotation": null},
+      {"name": "a", "kind": "vararg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Execute.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".execute", "sqlite3.OperationalError"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "__getattr__",
+     "qualname": "VolleSchijf.__getattr__",
+     "kind": "method",
+     "lines": [44, 45],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "naam", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Getattr.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["getattr"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Test",
+   "qualname": "Test",
+   "lines": [48, 138],
+   "bases": ["OuderBasis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The faults found.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "ouder",
+     "qualname": "Test.ouder",
+     "kind": "method",
+     "lines": [49, 50],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "vararg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Ouder.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [50],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_pdca_12.py::Test.test_een_ander_leerjaar_zet_de_niveaus_terug", "lines": [105]}
+     ]
+    },
+    {
+     "name": "test_bewaard_alleen_als_het_bewaard_is",
+     "qualname": "Test.test_bewaard_alleen_als_het_bewaard_is",
+     "kind": "method",
+     "lines": [52, 59],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Bewaard alleen als het bewaard is.",
+     "calls": [
+      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [55]},
+      {"target": "tests/test_pdca_12.py::VolleSchijf.__init__", "lines": [54]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [56],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens", ".opslag"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_oude_opmerkingen_raken_verstuurd",
+     "qualname": "Test.test_oude_opmerkingen_raken_verstuurd",
+     "kind": "method",
+     "lines": [61, 67],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Oude opmerkingen raken verstuurd.",
+     "calls": [
+      {"target": "leeravontuur/kern/feedback.py::alle", "lines": [64, 65, 66, 67]},
+      {"target": "leeravontuur/kern/feedback.py::bewaar", "lines": [63]},
+      {"target": "leeravontuur/kern/feedback.py::markeer", "lines": [65]},
+      {"target": "leeravontuur/kern/feedback.py::te_versturen", "lines": [64, 65, 66]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".opslag", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_alles_wissen_wist_ook_de_opmerkingen",
+     "qualname": "Test.test_alles_wissen_wist_ook_de_opmerkingen",
+     "kind": "method",
+     "lines": [69, 82],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Alles wissen wist ook de opmerkingen.",
+     "calls": [
+      {"target": "leeravontuur/kern/feedback.py::alle", "lines": [81]},
+      {"target": "leeravontuur/kern/feedback.py::bewaar", "lines": [72, 73]},
+      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [74, 75]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [70]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.algemeen",
+       "lines": [82],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [71, 77, 80],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "o.zet_algemeen",
+       "lines": [76],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [79],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIsNone", "next", "sorted", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_leerjaar_voorstel_kijkt_naar_het_eigen_leerjaar",
+     "qualname": "Test.test_leerjaar_voorstel_kijkt_naar_het_eigen_leerjaar",
+     "kind": "method",
+     "lines": [84, 93],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Leerjaar voorstel kijkt naar het eigen leerjaar.",
+     "calls": [
+      {"target": "tests/test_voorstel.py::antwoorden", "lines": [91]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.voorstellen",
+       "lines": [92],
+       "candidates": ["leeravontuur/terminal/app.py::App.voorstellen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.instellingen_van",
+       "lines": [92],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [89],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [86],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".opslag", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_f12_bij_ouder_leraar_is_van_ouder_leraar",
+     "qualname": "Test.test_f12_bij_ouder_leraar_is_van_ouder_leraar",
+     "kind": "method",
+     "lines": [95, 100],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "F12 bij ouder leraar is van ouder leraar.",
+     "calls": [
+      {"target": "leeravontuur/kern/feedback.py::alle", "lines": [99]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [96]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [98],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_ander_leerjaar_zet_de_niveaus_terug",
+     "qualname": "Test.test_een_ander_leerjaar_zet_de_niveaus_terug",
+     "kind": "method",
+     "lines": [102, 108],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Een ander leerjaar zet de niveaus terug.",
+     "calls": [
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [103]},
+      {"target": "tests/test_pdca_12.py::Test.ouder", "lines": [105]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.instellingen_van",
+       "lines": [106],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [106],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_demo_half_geladen_is_nog_weg_te_halen",
+     "qualname": "Test.test_demo_half_geladen_is_nog_weg_te_halen",
+     "kind": "method",
+     "lines": [110, 125],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het programma sluit terwijl de democlas geladen wordt: wat er al is, blijft een demokind.",
+     "explanation": "Demo half geladen is nog weg te halen.",
+     "calls": [
+      {"target": "leeravontuur/kern/demo.py::laad", "lines": [122]},
+      {"target": "leeravontuur/kern/demo.py::weg", "lines": [124]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [122]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.kinderen",
+       "lines": [123, 125],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertGreater",
+      ".assertRaises",
+      ".opslag",
+      "len",
+      "list",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "sluit_halverwege",
+     "qualname": "Test.test_demo_half_geladen_is_nog_weg_te_halen.sluit_halverwege",
+     "kind": "nested",
+     "lines": [116, 120],
+     "params": [
+      {"name": "a", "kind": "vararg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Stops halfway (helper).",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "echt", "lines": [120], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_rapport_past_op_een_regel",
+     "qualname": "Test.test_het_rapport_past_op_een_regel",
+     "kind": "method",
+     "lines": [127, 135],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De lezer toont 72 tekens per regel; langer breekt af midden in \"(100 % van 11)\".",
+     "explanation": "Het rapport past op een regel.",
+     "calls": [
+      {"target": "leeravontuur/kern/voor_jou.py::Domein", "lines": [131]},
+      {"target": "leeravontuur/kern/voor_jou.py::rapport_regels", "lines": [132]},
+      {"target": "leeravontuur/kern/voorstel.py::Jaar", "lines": [134]},
+      {"target": "leeravontuur/kern/voorstel.py::Niveau", "lines": [133]},
+      {"target": "leeravontuur/kern/voorstel.py::rapport_regels", "lines": [135]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertLessEqual", "len", "max"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_instaptoets_heeft_een_naam_in_het_rapport",
+     "qualname": "Test.test_instaptoets_heeft_een_naam_in_het_rapport",
+     "kind": "method",
+     "lines": [137, 138],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Instaptoets heeft een naam in het rapport.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

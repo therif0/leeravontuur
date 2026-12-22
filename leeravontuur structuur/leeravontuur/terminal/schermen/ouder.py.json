@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/schermen/ouder.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 917,
- "source_sha256": "adc7af8e4eb0b775d008b0d5e6fa4226dd40f90b2ba2ce952a8e91252cfec031",
+ "lines": 933,
+ "source_sha256": "4098e4a42f60c4f27dd06166dedfeb4439f78c54ef0dc258f522788b3318cec3",
  "purpose": "The parent area behind a password: reports, calendar, export, answers log, points, managing children, display settings, password and parent PIN.",
  "details": "Ouderdeel is opened from the 'Wie ben jij?' screen (kinderen.py). open() asks the parent password (or creates it on first use, upgrading an outdated hash), sets a 10-minute inactivity lock (Scherm.slot; Vergrendeld is caught and shown as a message), and shows the menu. Everything it reads or writes goes through storage (app.opslag) or kern modules (rapporten, stopslot, wachtwoord, reeks, feedback, foutlog); this file only asks and shows. The per-child settings list (kind_beheren) uses `lijst()`, a generic 'name: value' list screen. Passwords and PINs are stored hashed (kern/wachtwoord); the child PIN uses fewer iterations (PIN_ITERATIES) for speed. Dangerous actions (wipe a child) require typing the child's name.",
  "module_docstring": "Het ouderdeel (achter een wachtwoord): rapporten, kalender, export, kinderen beheren.",
@@ -123,7 +123,7 @@
    "module": "leeravontuur.terminal.schermen.gemengd",
    "names": ["themas"],
    "alias": null,
-   "line": 798,
+   "line": 812,
    "resolves_to": ["leeravontuur/terminal/schermen/gemengd.py"],
    "internal": true
   },
@@ -187,7 +187,7 @@
   {
    "name": "Ouderdeel",
    "qualname": "Ouderdeel",
-   "lines": [38, 917],
+   "lines": [38, 933],
    "bases": [],
    "decorators": [],
    "docstring": "",
@@ -445,7 +445,7 @@
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.stoppen_op_slot", "lines": [887]},
+      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.stoppen_op_slot", "lines": [901]},
       {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.wachtwoord_en_pin", "lines": [126]}
      ]
     },
@@ -477,18 +477,18 @@
      "called_by": [
       {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.eigen_inhoud", "lines": [595, 601, 604]},
       {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer", "lines": [412, 414]},
-      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [899]},
+      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [913]},
       {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.gebruik", "lines": [394, 396]},
       {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_kind", "lines": [165]},
       {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.open", "lines": [56]},
-      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.stoppen_op_slot", "lines": [885]},
+      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.stoppen_op_slot", "lines": [899]},
       {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toegang", "lines": [76]},
       {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.wachtwoord_en_pin", "lines": [127, 132]},
       {
        "caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.wachtwoord_wijzigen",
        "lines": [105, 108]
       },
-      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.wissen", "lines": [908, 916]}
+      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.wissen", "lines": [922, 932]}
      ]
     },
     {
@@ -613,7 +613,7 @@
      "called_by": [
       {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kind_beheren", "lines": [637]},
       {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.leerjaar_en_niveau", "lines": [706]},
-      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.weergave", "lines": [839]}
+      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.weergave", "lines": [853]}
      ]
     },
     {
@@ -1448,7 +1448,7 @@
      "name": "leerjaar_en_niveau",
      "qualname": "Ouderdeel.leerjaar_en_niveau",
      "kind": "method",
-     "lines": [684, 725],
+     "lines": [684, 724],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -1459,22 +1459,17 @@
      "docstring": "Het leerjaar (voor alles en per vak), het niveau per domein, en de voorstellen van het programma: één keuze past een voorstel aan. Nooit vanzelf; het kind kiest het niveau nog altijd zelf bij \"Hoe moeilijk?\".",
      "explanation": "The year (all and per subject), the level per domain and the suggestions; Enter applies one.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.leerjaar_vak", "lines": [721]},
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel._zet_leerjaar", "lines": [718]},
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.leerjaar_vak", "lines": [720]},
       {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.lijst", "lines": [706]},
-      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.niveau_per_domein", "lines": [723]},
-      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.pas_aan", "lines": [725]}
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.niveau_per_domein", "lines": [722]},
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.pas_aan", "lines": [724]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.app.voorstellen",
        "lines": [691],
        "candidates": ["leeravontuur/terminal/app.py::App.voorstellen"],
-       "candidates_count": 1
-      },
-      {
-       "expr": "self.o.bewaar_instellingen",
-       "lines": [719],
-       "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
        "candidates_count": 1
       },
       {
@@ -1503,7 +1498,7 @@
      "name": "leerjaar_vak",
      "qualname": "Ouderdeel.leerjaar_vak",
      "kind": "method",
-     "lines": [727, 737],
+     "lines": [726, 736],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -1515,18 +1510,18 @@
      "docstring": "",
      "explanation": "Chooses an own year for one subject.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel._zet_jaar", "lines": [737]}
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel._zet_jaar", "lines": [736]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.instellingen_van",
-       "lines": [728],
+       "lines": [727],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.menu",
-       "lines": [732],
+       "lines": [731],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -1537,14 +1532,57 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.leerjaar_en_niveau", "lines": [721]}
+      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.leerjaar_en_niveau", "lines": [720]}
+     ]
+    },
+    {
+     "name": "_zet_leerjaar",
+     "qualname": "Ouderdeel._zet_leerjaar",
+     "kind": "method",
+     "lines": [738, 751],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kind", "kind": "positional", "default": null, "annotation": null},
+      {"name": "jaar", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het leerjaar van het kind. De niveaus van de vakken die dat leerjaar volgen, gaan terug naar Normaal.",
+     "explanation": "Saves the child's year and resets the preset levels of subjects that follow it.",
+     "calls": [
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [744]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.app.herlaad_kind",
+       "lines": [749],
+       "candidates": ["leeravontuur/terminal/app.py::App.herlaad_kind"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.bewaar_instellingen",
+       "lines": [748],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.instellingen_van",
+       "lines": [740],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.leerjaar_en_niveau", "lines": [718]}
      ]
     },
     {
      "name": "_zet_jaar",
      "qualname": "Ouderdeel._zet_jaar",
      "kind": "method",
-     "lines": [739, 754],
+     "lines": [753, 768],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind", "kind": "positional", "default": null, "annotation": null},
@@ -1557,12 +1595,12 @@
      "docstring": "Een eigen leerjaar voor een vak (None = zoals het kind). De niveaus van dat vak gaan terug naar Normaal: ze waren gekozen tegenover het oude leerjaar.",
      "explanation": "Saves a subject's year and resets that subject's preset levels.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [747]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [761]}
      ],
      "unresolved_calls": [
       {
        "expr": "inst.leerjaar_voor",
-       "lines": [753],
+       "lines": [767],
        "candidates": [
         "leeravontuur/kern/instellingen.py::Instellingen.leerjaar_voor",
         "leeravontuur/terminal/app.py::App.leerjaar_voor"
@@ -1571,19 +1609,19 @@
       },
       {
        "expr": "self.app.herlaad_kind",
-       "lines": [752],
+       "lines": [766],
        "candidates": ["leeravontuur/terminal/app.py::App.herlaad_kind"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.bewaar_instellingen",
-       "lines": [751],
+       "lines": [765],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.instellingen_van",
-       "lines": [742],
+       "lines": [756],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       }
@@ -1591,15 +1629,15 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.leerjaar_vak", "lines": [737]},
-      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.pas_aan", "lines": [793]}
+      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.leerjaar_vak", "lines": [736]},
+      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.pas_aan", "lines": [807]}
      ]
     },
     {
      "name": "niveau_per_domein",
      "qualname": "Ouderdeel.niveau_per_domein",
      "kind": "method",
-     "lines": [756, 778],
+     "lines": [770, 792],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -1610,15 +1648,15 @@
      "docstring": "Eerst het vak, dan het domein, dan het niveau (elk menu hoogstens 10 keuzes).",
      "explanation": "Subject, then domain, then level (each menu at most 10 items).",
      "calls": [
-      {"target": "leeravontuur/kern/leerjaren.py::leerjaar_voor_niveau", "lines": [772]},
-      {"target": "leeravontuur/kern/voorstel.py::niveau_van", "lines": [766, 774]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [758]},
-      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel._zet_niveau", "lines": [778]}
+      {"target": "leeravontuur/kern/leerjaren.py::leerjaar_voor_niveau", "lines": [786]},
+      {"target": "leeravontuur/kern/voorstel.py::niveau_van", "lines": [780, 788]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [772]},
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel._zet_niveau", "lines": [792]}
      ],
      "unresolved_calls": [
       {
        "expr": "inst.leerjaar_voor",
-       "lines": [770],
+       "lines": [784],
        "candidates": [
         "leeravontuur/kern/instellingen.py::Instellingen.leerjaar_voor",
         "leeravontuur/terminal/app.py::App.leerjaar_voor"
@@ -1627,13 +1665,13 @@
       },
       {
        "expr": "self.o.instellingen_van",
-       "lines": [764],
+       "lines": [778],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.menu",
-       "lines": [759, 765, 771],
+       "lines": [773, 779, 785],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -1644,14 +1682,14 @@
      "external_calls": ["enumerate"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.leerjaar_en_niveau", "lines": [723]}
+      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.leerjaar_en_niveau", "lines": [722]}
      ]
     },
     {
      "name": "_zet_niveau",
      "qualname": "Ouderdeel._zet_niveau",
      "kind": "method",
-     "lines": [780, 788],
+     "lines": [794, 802],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind", "kind": "positional", "default": null, "annotation": null},
@@ -1667,19 +1705,19 @@
      "unresolved_calls": [
       {
        "expr": "self.app.herlaad_kind",
-       "lines": [787],
+       "lines": [801],
        "candidates": ["leeravontuur/terminal/app.py::App.herlaad_kind"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.bewaar_instellingen",
-       "lines": [786],
+       "lines": [800],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.instellingen_van",
-       "lines": [781],
+       "lines": [795],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       }
@@ -1687,15 +1725,15 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.niveau_per_domein", "lines": [778]},
-      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.pas_aan", "lines": [794]}
+      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.niveau_per_domein", "lines": [792]},
+      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.pas_aan", "lines": [808]}
      ]
     },
     {
      "name": "pas_aan",
      "qualname": "Ouderdeel.pas_aan",
      "kind": "method",
-     "lines": [790, 794],
+     "lines": [804, 808],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind", "kind": "positional", "default": null, "annotation": null},
@@ -1706,21 +1744,21 @@
      "docstring": "Een voorstel van het programma aanpassen (één keuze).",
      "explanation": "Applies one suggestion.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel._zet_jaar", "lines": [793]},
-      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel._zet_niveau", "lines": [794]}
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel._zet_jaar", "lines": [807]},
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel._zet_niveau", "lines": [808]}
      ],
      "unresolved_calls": [],
      "external_calls": ["isinstance"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.leerjaar_en_niveau", "lines": [725]}
+      {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.leerjaar_en_niveau", "lines": [724]}
      ]
     },
     {
      "name": "gemengd_oefenen",
      "qualname": "Ouderdeel.gemengd_oefenen",
      "kind": "method",
-     "lines": [796, 821],
+     "lines": [810, 835],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -1731,32 +1769,32 @@
      "docstring": "Wie kiest de thema's van Gemengd oefenen: het kind, vast (de ouder), of één keer (de volgende reeks).",
      "explanation": "Chooses who picks the themes of Gemengd oefenen (child, fixed, or once) and, for parent modes, which themes; stores it in the child's settings and returns a message.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::ouder_keuze", "lines": [800]},
-      {"target": "leeravontuur/terminal/schermen/gemengd.py::namen_tekst", "lines": [821]},
-      {"target": "leeravontuur/terminal/schermen/gemengd.py::themas", "lines": [812]}
+      {"target": "leeravontuur/kern/reeks.py::ouder_keuze", "lines": [814]},
+      {"target": "leeravontuur/terminal/schermen/gemengd.py::namen_tekst", "lines": [835]},
+      {"target": "leeravontuur/terminal/schermen/gemengd.py::themas", "lines": [826]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.bewaar_instellingen",
-       "lines": [810, 819],
+       "lines": [824, 833],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.instellingen_van",
-       "lines": [799],
+       "lines": [813],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.afvink",
-       "lines": [814],
+       "lines": [828],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.afvink"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.menu",
-       "lines": [802],
+       "lines": [816],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -1774,7 +1812,7 @@
      "name": "weergave",
      "qualname": "Ouderdeel.weergave",
      "kind": "method",
-     "lines": [823, 857],
+     "lines": [837, 871],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -1785,24 +1823,24 @@
      "docstring": "Hoe het programma eruitziet voor dit kind (vroeger Opties bij het kind). Elke keuze wordt meteen bewaard en geldt meteen als dit kind het actieve is; een startargument (--ascii …) gaat voor zolang het programma loopt.",
      "explanation": "The display settings of a child (simple characters, mouse, typing direction in tables, avatar, animations, clock in a separate window, place values); each toggle is stored and applied at once.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.lijst", "lines": [839]}
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.lijst", "lines": [853]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.app.herlaad_kind",
-       "lines": [857],
+       "lines": [871],
        "candidates": ["leeravontuur/terminal/app.py::App.herlaad_kind"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.bewaar_instellingen",
-       "lines": [856],
+       "lines": [870],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.instellingen_van",
-       "lines": [830],
+       "lines": [844],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       }
@@ -1817,7 +1855,7 @@
      "name": "pincode",
      "qualname": "Ouderdeel.pincode",
      "kind": "method",
-     "lines": [859, 877],
+     "lines": [873, 891],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -1829,24 +1867,24 @@
      "docstring": "",
      "explanation": "Sets or removes a child's PIN (four digits typed twice, stored hashed) and returns the message.",
      "calls": [
-      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [876]}
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [890]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.zet_pincode",
-       "lines": [865, 876],
+       "lines": [879, 890],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_pincode"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.invoer",
-       "lines": [867, 873],
+       "lines": [881, 887],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.invoer"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.menu",
-       "lines": [861],
+       "lines": [875],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -1864,7 +1902,7 @@
      "name": "stoppen_op_slot",
      "qualname": "Ouderdeel.stoppen_op_slot",
      "kind": "method",
-     "lines": [879, 890],
+     "lines": [893, 904],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -1875,15 +1913,15 @@
      "docstring": "Aan of uit. Aanzetten zonder ouderpin vraagt eerst een ouderpin (zonder pin geldt geen slot).",
      "explanation": "Turns the stop lock of a child on or off; switching on needs a parent PIN (asked first if none exists).",
      "calls": [
-      {"target": "leeravontuur/kern/stopslot.py::heeft_slot", "lines": [881]},
-      {"target": "leeravontuur/kern/stopslot.py::zet_slot", "lines": [882, 889]},
-      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.melding", "lines": [885]},
-      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.nieuwe_ouderpin", "lines": [887]}
+      {"target": "leeravontuur/kern/stopslot.py::heeft_slot", "lines": [895]},
+      {"target": "leeravontuur/kern/stopslot.py::zet_slot", "lines": [896, 903]},
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.melding", "lines": [899]},
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.nieuwe_ouderpin", "lines": [901]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.ouder_pin",
-       "lines": [884],
+       "lines": [898],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_pin"],
        "candidates_count": 1
       }
@@ -1898,7 +1936,7 @@
      "name": "exporteer_alles",
      "qualname": "Ouderdeel.exporteer_alles",
      "kind": "method",
-     "lines": [892, 900],
+     "lines": [906, 914],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind", "kind": "positional", "default": null, "annotation": null}
@@ -1908,14 +1946,14 @@
      "docstring": "",
      "explanation": "Exports all data of a child (CSV report over all time plus a JSON file with everything) and shows the paths, or returns the error.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::nu", "lines": [894]},
-      {"target": "leeravontuur/kern/paden.py::documenten_map", "lines": [895, 896]},
-      {"target": "leeravontuur/kern/rapporten.py::Periode", "lines": [894]},
-      {"target": "leeravontuur/kern/rapporten.py::exporteer", "lines": [895]},
-      {"target": "leeravontuur/kern/rapporten.py::exporteer_alles", "lines": [896]},
-      {"target": "leeravontuur/kern/rapporten.py::maak_rapport", "lines": [894]},
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::indeling", "lines": [895]},
-      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.melding", "lines": [899]}
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [908]},
+      {"target": "leeravontuur/kern/paden.py::documenten_map", "lines": [909, 910]},
+      {"target": "leeravontuur/kern/rapporten.py::Periode", "lines": [908]},
+      {"target": "leeravontuur/kern/rapporten.py::exporteer", "lines": [909]},
+      {"target": "leeravontuur/kern/rapporten.py::exporteer_alles", "lines": [910]},
+      {"target": "leeravontuur/kern/rapporten.py::maak_rapport", "lines": [908]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::indeling", "lines": [909]},
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.melding", "lines": [913]}
      ],
      "unresolved_calls": [],
      "external_calls": [".date", "datetime.date"],
@@ -1928,7 +1966,7 @@
      "name": "wissen",
      "qualname": "Ouderdeel.wissen",
      "kind": "method",
-     "lines": [902, 917],
+     "lines": [916, 933],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -1939,20 +1977,22 @@
      "docstring": "",
      "explanation": "Wipes a child completely after the parent types the child's name; returns True when wiped.",
      "calls": [
-      {"target": "leeravontuur/kern/gebruikslog.py::pad", "lines": [915]},
-      {"target": "leeravontuur/kern/gebruikslog.py::wis", "lines": [914]},
-      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.melding", "lines": [908, 916]}
+      {"target": "leeravontuur/kern/feedback.py::pad", "lines": [929]},
+      {"target": "leeravontuur/kern/feedback.py::wis", "lines": [928]},
+      {"target": "leeravontuur/kern/gebruikslog.py::pad", "lines": [931]},
+      {"target": "leeravontuur/kern/gebruikslog.py::wis", "lines": [930]},
+      {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.melding", "lines": [922, 932]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.verwijder_kind",
-       "lines": [910],
+       "lines": [924],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.verwijder_kind"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.invoer",
-       "lines": [903],
+       "lines": [917],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.invoer"],
        "candidates_count": 1
       }

@@ -110,7 +110,7 @@ def rapport_regels(lijst, naam):
             meet = f"{d.staat} (instaptoets)"
         else:
             meet = f"{d.staat} ({round(d.deel * 100)} % van {d.aantal})"
-        uit.append((f"  {d.label:<24} {zegt:<16} meet: {meet}", ""))
+        uit.append((f"  {d.label:<25} {zegt:<14} meet: {meet}", ""))
         if d.duiding:
-            uit.append((f"  {'':<24} → {d.duiding}", "dim"))
+            uit.append((f"  {'':<25} → {d.duiding}", "dim"))
     return uit + [("", "")]

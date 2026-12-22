@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/schermen/demo.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 32,
- "source_sha256": "931bd5f32d3f7fd29b4b5951c73974001d0ba0ea16e7bf96655514f5e0c53d96",
+ "lines": 35,
+ "source_sha256": "8c89151b594bbb2f06f7f431fbd9d18efa8452a942b593f67cd88c93b59c68e6",
  "purpose": "The --demo question: load a demo child or class, remove the demo, or skip.",
  "details": "Called from App.start(demo_laden=True) after the title screen.",
  "module_docstring": "Demogegevens laden of weghalen (kern/demo.py): alleen bij het starten met `--demo`.",
@@ -52,7 +52,7 @@
    "name": "vraag",
    "qualname": "vraag",
    "kind": "function",
-   "lines": [10, 32],
+   "lines": [10, 35],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -62,14 +62,14 @@
    "explanation": "Asks to load or remove demo data and shows the result.",
    "calls": [
     {"target": "leeravontuur/kern/demo.py::geladen", "lines": [12]},
-    {"target": "leeravontuur/kern/demo.py::laad", "lines": [27]},
+    {"target": "leeravontuur/kern/demo.py::laad", "lines": [30]},
     {"target": "leeravontuur/kern/demo.py::weg", "lines": [23]},
     {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [26]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.lezer",
-     "lines": [31],
+     "lines": [34],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
      "candidates_count": 1
     },
@@ -81,6 +81,24 @@
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
      ],
      "candidates_count": 2
+    },
+    {
+     "expr": "app.s.nieuw",
+     "lines": [27],
+     "candidates": ["leeravontuur/terminal/scherm.py::Scherm.nieuw"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "app.s.put",
+     "lines": [28],
+     "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+     "candidates_count": 2
+    },
+    {
+     "expr": "app.s.win.refresh",
+     "lines": [29],
+     "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.refresh"],
+     "candidates_count": 1
     }
    ],
    "external_calls": ["len", "list"],

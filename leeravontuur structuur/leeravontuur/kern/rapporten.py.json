@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "kern",
  "lines": 483,
- "source_sha256": "2386c3263c75bcd1b7d29455a5a17dd2c2e585600c6920224bb2462676da58df",
+ "source_sha256": "633b0ac4a0cda41c51c38f4e75324a1008725cbc38659accf564a4ebe91cdb7a",
  "purpose": "Reports for parents: per period, per day, per skill, thinking errors, calendar, CSV/text export, and the parent's log of answers and points.",
  "details": "Everything here returns plain data or lines of (text, role); the screen chooses the colours. A Rapport is built from the answers in a period plus the all-time status per skill and the repeat bin; regels() turns it into text lines, optionally grouped per subject and domain using an 'indeling' (stored id -> (subject, domain, topic)) that the terminal takes from the curriculum. Speed-practice answers are reported under their session's skill. The export writes a CSV (semicolon-separated with BOM so Excel reads UTF-8) and a TXT, and a full JSON export of one child. The log helpers (antwoorden_lijst, punten_regels) and the 'put a question back in the repeat bin' helpers serve Ouders > Antwoorden (#24).",
  "module_docstring": "Rapporten voor ouders: per periode, per dag, per vaardigheid, denkfouten, kalender en export.",
@@ -74,6 +74,7 @@
   "leeravontuur/kern/datumveld.py",
   "leeravontuur/terminal/oefenaar.py",
   "leeravontuur/terminal/schermen/ouder.py",
+  "tests/test_pdca_12.py",
   "tests/test_pdca_basis.py",
   "tests/test_rapporten.py",
   "tests/test_reeks.py"
@@ -148,7 +149,7 @@
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/rapporten.py::periodes", "lines": [57, 58, 59, 60, 61]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [894]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [908]},
     {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [363]},
     {"caller": "tests/test_rapporten.py::TestIndeling.setUp", "lines": [219]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_cijfers", "lines": [59]},
@@ -392,7 +393,7 @@
    "external_calls": [".isoformat", "bool", "collections.Counter", "len", "list"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [894]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [908]},
     {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toon_rapport", "lines": [366]},
     {"caller": "tests/test_rapporten.py::TestIndeling.setUp", "lines": [219]},
     {
@@ -850,7 +851,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer", "lines": [410]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [895]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [909]},
     {
      "caller": "tests/test_rapporten.py::TestIndeling.test_export_zelfde_kolommen_plus_vak_en_domein",
      "lines": [325]
@@ -894,7 +895,7 @@
    "external_calls": [".mkdir", ".write_text", "json.dumps", "pathlib.Path", "re.sub"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [896]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [910]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_export", "lines": [110]}
    ]
   },

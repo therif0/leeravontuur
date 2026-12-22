@@ -60,14 +60,13 @@ class TestKern(unittest.TestCase):
         self.assertEqual((m["status"], m["notitie"]), ("verstuurd", "doorgestuurd"))
         self.assertEqual(self.o.opmerkingen("nieuw"), [])
 
-    def test_migratie_6_en_een_kind_wissen_laat_de_opmerking(self):
+    def test_migratie_6_en_een_kind_wissen_wist_zijn_opmerkingen(self):
         self.assertEqual(self.o.versie, len(MIGRATIES))
         kind = self.o.nieuw_kind("Lien", "5")
         feedback.bewaar_melding(self.o, "tekst", {}, kind.id, "Lien")
+        feedback.bewaar_melding(self.o, "van de ouder", {}, None, "ouder/leraar", "ouder")
         self.o.verwijder_kind(kind.id)
-        m = self.o.opmerkingen()[0]
-        self.assertIsNone(m["kind_id"])
-        self.assertEqual(m["naam"], "Lien")
+        self.assertEqual([m["tekst"] for m in self.o.opmerkingen()], ["van de ouder"])
 
 
 class TestF12(OuderBasis):

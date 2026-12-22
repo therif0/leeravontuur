@@ -3,8 +3,8 @@
  "path": "tests/test_voorstel.py",
  "kind": "test",
  "layer": "tests",
- "lines": 147,
- "source_sha256": "5580f9c1df76f7c96257503f52a51347029a755a29b3f3c94fb04cc1f3e555e1",
+ "lines": 145,
+ "source_sha256": "17abb62d8114d08299317e2b37b200234c9e35ae19e7557ad8d3eaa120084bd1",
  "purpose": "Guards step 3: suggestions only after enough answers and never automatic, thresholds, per-subject year used by exercises, preset level, instaptoets excluded, odd stored values ignored.",
  "details": "Core and screen tests.",
  "module_docstring": "Stap 3 (kern/voorstel.py): voorstellen voor ouder/leraar, een leerjaar per vak en een niveau per domein.",
@@ -20,17 +20,9 @@
   },
   {
    "module": "leeravontuur.kern",
-   "names": ["voor_jou"],
-   "alias": null,
-   "line": 13,
-   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/voor_jou.py"],
-   "internal": true
-  },
-  {
-   "module": "leeravontuur.kern",
    "names": ["voorstel"],
    "alias": null,
-   "line": 14,
+   "line": 13,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/voorstel.py"],
    "internal": true
   },
@@ -38,7 +30,7 @@
    "module": "leeravontuur.kern.instellingen",
    "names": ["Instellingen"],
    "alias": null,
-   "line": 15,
+   "line": 14,
    "resolves_to": ["leeravontuur/kern/instellingen.py"],
    "internal": true
   },
@@ -46,7 +38,7 @@
    "module": "leeravontuur.kern.opslag",
    "names": ["Opslag"],
    "alias": null,
-   "line": 16,
+   "line": 15,
    "resolves_to": ["leeravontuur/kern/opslag.py"],
    "internal": true
   },
@@ -54,7 +46,7 @@
    "module": "tests.test_ouder",
    "names": ["WW", "OuderBasis"],
    "alias": null,
-   "line": 18,
+   "line": 17,
    "resolves_to": ["tests/test_ouder.py"],
    "internal": true
   },
@@ -62,29 +54,36 @@
    "module": "tests.test_schermen",
    "names": ["ESC", "OK"],
    "alias": null,
-   "line": 19,
+   "line": 18,
    "resolves_to": ["tests/test_schermen.py"],
    "internal": true
   }
  ],
- "imported_by": ["tests/test_uitdaging_en_check.py"],
+ "imported_by": ["tests/test_pdca_12.py", "tests/test_uitdaging_en_check.py"],
  "module_calls": [
   {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
  ],
  "constants": [
   {
    "name": "THEMAS",
-   "line": 21,
+   "line": 20,
    "value_type": "List",
    "value_preview": "[('a', 'Getallen', ['a1']), ('b', 'Breuken', ['b1'])]",
    "explanation": "Test themes."
   },
   {
    "name": "JAAR",
-   "line": 22,
+   "line": 21,
    "value_type": "Dict",
    "value_preview": "{'a': '5', 'b': '5'}",
    "explanation": "Test years."
+  },
+  {
+   "name": "ABC",
+   "line": 22,
+   "value_type": "List",
+   "value_preview": "[('a', 'A', ['a']), ('b', 'B', ['b']), ('c', 'C', ['c'])]",
+   "explanation": ""
   },
   {
    "name": "BREUKEN",
@@ -99,7 +98,7 @@
   {
    "name": "TestKern",
    "qualname": "TestKern",
-   "lines": [34, 93],
+   "lines": [34, 91],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -213,7 +212,7 @@
      "name": "test_leerjaar_voorstel",
      "qualname": "TestKern.test_leerjaar_voorstel",
      "kind": "method",
-     "lines": [57, 62],
+     "lines": [57, 61],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -222,11 +221,10 @@
      "docstring": "",
      "explanation": "Leerjaar voorstel.",
      "calls": [
-      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [58]},
-      {"target": "leeravontuur/kern/voorstel.py::jaren", "lines": [60]}
+      {"target": "leeravontuur/kern/voorstel.py::jaren", "lines": [59]}
      ],
      "unresolved_calls": [
-      {"expr": "j.tekst", "lines": [62], "candidates": [], "candidates_count": 40}
+      {"expr": "j.tekst", "lines": [61], "candidates": [], "candidates_count": 40}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -236,7 +234,7 @@
      "name": "test_leerjaar_lager_en_te_weinig_domeinen",
      "qualname": "TestKern.test_leerjaar_lager_en_te_weinig_domeinen",
      "kind": "method",
-     "lines": [64, 70],
+     "lines": [63, 68],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -245,8 +243,7 @@
      "docstring": "",
      "explanation": "Leerjaar lager en te weinig domeinen.",
      "calls": [
-      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [65]},
-      {"target": "leeravontuur/kern/voorstel.py::jaren", "lines": [67, 69, 70]}
+      {"target": "leeravontuur/kern/voorstel.py::jaren", "lines": [65, 67, 68]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -257,7 +254,7 @@
      "name": "test_rapport_regels",
      "qualname": "TestKern.test_rapport_regels",
      "kind": "method",
-     "lines": [72, 77],
+     "lines": [70, 75],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -266,8 +263,8 @@
      "docstring": "",
      "explanation": "Rapport regels.",
      "calls": [
-      {"target": "leeravontuur/kern/voorstel.py::niveaus", "lines": [74]},
-      {"target": "leeravontuur/kern/voorstel.py::rapport_regels", "lines": [73, 75]}
+      {"target": "leeravontuur/kern/voorstel.py::niveaus", "lines": [72]},
+      {"target": "leeravontuur/kern/voorstel.py::rapport_regels", "lines": [71, 73]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertTrue", "all", "len"],
@@ -278,7 +275,7 @@
      "name": "test_instellingen",
      "qualname": "TestKern.test_instellingen",
      "kind": "method",
-     "lines": [79, 85],
+     "lines": [77, 83],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -287,24 +284,24 @@
      "docstring": "",
      "explanation": "Instellingen.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [80, 85]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [78, 83]}
      ],
      "unresolved_calls": [
       {
        "expr": "Instellingen(leerjaar='5', leerjaar_vak={'taal': '6', 'fran…",
-       "lines": [80],
+       "lines": [78],
        "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
        "candidates_count": 1
       },
       {
        "expr": "Instellingen(leerjaar_vak='kapot', niveaus=[1]).gecontrolee…",
-       "lines": [85],
+       "lines": [83],
        "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
        "candidates_count": 1
       },
       {
        "expr": "inst.leerjaar_voor",
-       "lines": [84],
+       "lines": [82],
        "candidates": [
         "leeravontuur/kern/instellingen.py::Instellingen.leerjaar_voor",
         "leeravontuur/terminal/app.py::App.leerjaar_voor"
@@ -320,7 +317,7 @@
      "name": "test_opslag_telt_per_leerjaar_zonder_instaptoets",
      "qualname": "TestKern.test_opslag_telt_per_leerjaar_zonder_instaptoets",
      "kind": "method",
-     "lines": [87, 93],
+     "lines": [85, 91],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -329,20 +326,20 @@
      "docstring": "",
      "explanation": "Opslag telt per leerjaar zonder instaptoets.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::dag", "lines": [93]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [88]},
-      {"target": "tests/test_voorstel.py::antwoorden", "lines": [90, 91, 92]}
+      {"target": "leeravontuur/kern/klok.py::dag", "lines": [91]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [86]},
+      {"target": "tests/test_voorstel.py::antwoorden", "lines": [88, 89, 90]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.nieuw_kind",
-       "lines": [89],
+       "lines": [87],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       },
       {
        "expr": "o.telling_per_leerjaar",
-       "lines": [93],
+       "lines": [91],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.telling_per_leerjaar"],
        "candidates_count": 1
       }
@@ -356,7 +353,7 @@
   {
    "name": "TestScherm",
    "qualname": "TestScherm",
-   "lines": [96, 143],
+   "lines": [94, 141],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "",
@@ -368,7 +365,7 @@
      "name": "ouder",
      "qualname": "TestScherm.ouder",
      "kind": "method",
-     "lines": [97, 100],
+     "lines": [95, 98],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -382,7 +379,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [99],
+       "lines": [97],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -396,17 +393,17 @@
      "called_by": [
       {
        "caller": "tests/test_voorstel.py::TestScherm.test_leerjaar_per_vak_zet_de_niveaus_terug",
-       "lines": [115, 120]
+       "lines": [113, 118]
       },
-      {"caller": "tests/test_voorstel.py::TestScherm.test_niveau_per_domein_kiezen", "lines": [126]},
-      {"caller": "tests/test_voorstel.py::TestScherm.test_voorstel_aanpassen", "lines": [106, 109]}
+      {"caller": "tests/test_voorstel.py::TestScherm.test_niveau_per_domein_kiezen", "lines": [124]},
+      {"caller": "tests/test_voorstel.py::TestScherm.test_voorstel_aanpassen", "lines": [104, 107]}
      ]
     },
     {
      "name": "test_voorstel_aanpassen",
      "qualname": "TestScherm.test_voorstel_aanpassen",
      "kind": "method",
-     "lines": [102, 110],
+     "lines": [100, 108],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -415,20 +412,20 @@
      "docstring": "",
      "explanation": "Voorstel aanpassen.",
      "calls": [
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [103]},
-      {"target": "tests/test_voorstel.py::TestScherm.ouder", "lines": [106, 109]},
-      {"target": "tests/test_voorstel.py::antwoorden", "lines": [105]}
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [101]},
+      {"target": "tests/test_voorstel.py::TestScherm.ouder", "lines": [104, 107]},
+      {"target": "tests/test_voorstel.py::antwoorden", "lines": [103]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [110],
+       "lines": [108],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [104],
+       "lines": [102],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -444,7 +441,7 @@
      "name": "test_leerjaar_per_vak_zet_de_niveaus_terug",
      "qualname": "TestScherm.test_leerjaar_per_vak_zet_de_niveaus_terug",
      "kind": "method",
-     "lines": [112, 121],
+     "lines": [110, 119],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -453,19 +450,19 @@
      "docstring": "",
      "explanation": "Leerjaar per vak zet de niveaus terug.",
      "calls": [
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [113]},
-      {"target": "tests/test_voorstel.py::TestScherm.ouder", "lines": [115, 120]}
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [111]},
+      {"target": "tests/test_voorstel.py::TestScherm.ouder", "lines": [113, 118]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [116, 121],
+       "lines": [114, 119],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [114],
+       "lines": [112],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -481,7 +478,7 @@
      "name": "test_niveau_per_domein_kiezen",
      "qualname": "TestScherm.test_niveau_per_domein_kiezen",
      "kind": "method",
-     "lines": [123, 128],
+     "lines": [121, 126],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -490,19 +487,19 @@
      "docstring": "",
      "explanation": "Niveau per domein kiezen.",
      "calls": [
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [124]},
-      {"target": "tests/test_voorstel.py::TestScherm.ouder", "lines": [126]}
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [122]},
+      {"target": "tests/test_voorstel.py::TestScherm.ouder", "lines": [124]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [127],
+       "lines": [125],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [125],
+       "lines": [123],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -518,7 +515,7 @@
      "name": "test_leerjaar_van_het_vak_en_klaargezet_niveau_bij_het_kind",
      "qualname": "TestScherm.test_leerjaar_van_het_vak_en_klaargezet_niveau_bij_het_kind",
      "kind": "method",
-     "lines": [130, 137],
+     "lines": [128, 135],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -530,7 +527,7 @@
      "unresolved_calls": [
       {
        "expr": "app.leerjaar_voor",
-       "lines": [133, 134],
+       "lines": [131, 132],
        "candidates": [
         "leeravontuur/kern/instellingen.py::Instellingen.leerjaar_voor",
         "leeravontuur/terminal/app.py::App.leerjaar_voor"
@@ -539,13 +536,13 @@
       },
       {
        "expr": "app.niveau_voor",
-       "lines": [135, 136, 137],
+       "lines": [133, 134, 135],
        "candidates": ["leeravontuur/terminal/app.py::App.niveau_voor"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [132],
+       "lines": [130],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -562,7 +559,7 @@
      "name": "test_rapport_toont_de_voorstellen",
      "qualname": "TestScherm.test_rapport_toont_de_voorstellen",
      "kind": "method",
-     "lines": [139, 143],
+     "lines": [137, 141],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -571,13 +568,13 @@
      "docstring": "",
      "explanation": "Rapport toont de voorstellen.",
      "calls": [
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [140]},
-      {"target": "tests/test_voorstel.py::antwoorden", "lines": [141]}
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [138]},
+      {"target": "tests/test_voorstel.py::antwoorden", "lines": [139]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kinderen",
-       "lines": [141],
+       "lines": [139],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -586,7 +583,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [142],
+       "lines": [140],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -649,6 +646,10 @@
    "dynamic": [],
    "called_by": [
     {
+     "caller": "tests/test_pdca_12.py::Test.test_leerjaar_voorstel_kijkt_naar_het_eigen_leerjaar",
+     "lines": [91]
+    },
+    {
      "caller": "tests/test_uitdaging_en_check.py::TestScherm.test_check_via_verder_en_zo_ben_je_gegroeid",
      "lines": [110]
     },
@@ -674,10 +675,10 @@
     },
     {
      "caller": "tests/test_voorstel.py::TestKern.test_opslag_telt_per_leerjaar_zonder_instaptoets",
-     "lines": [90, 91, 92]
+     "lines": [88, 89, 90]
     },
-    {"caller": "tests/test_voorstel.py::TestScherm.test_rapport_toont_de_voorstellen", "lines": [141]},
-    {"caller": "tests/test_voorstel.py::TestScherm.test_voorstel_aanpassen", "lines": [105]}
+    {"caller": "tests/test_voorstel.py::TestScherm.test_rapport_toont_de_voorstellen", "lines": [139]},
+    {"caller": "tests/test_voorstel.py::TestScherm.test_voorstel_aanpassen", "lines": [103]}
    ]
   }
  ]
