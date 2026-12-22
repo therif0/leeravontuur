@@ -79,6 +79,23 @@ volgende is.
 **Leerkrachten** vinden de winkel soms een afleiding. [avatar-ouders.md](avatar-ouders.md) stelt daarom voor: de winkel gaat open als het
 doel van vandaag gehaald is. Dat dagdoel is hetzelfde als in deel 1, dus het past er bijna vanzelf bij.
 
+## Voorbeeldscherm: het hoofdmenu (wacht op akkoord)
+De week komt op de lege regel onder "Hallo": het menu schuift niet op en er komt geen keuze bij. Op 80×24:
+```
+    Hallo Mila! Wat wil je doen?
+    Deze week  ma ✔  di ✔  wo ·  do ✔  vr 12 van 20 min  za    zo
+    OEFENEN                                                      ▄▄▄▄▄▄▄▄▄▄
+       1. ▶ Verder       breuken herkennen · vraag 7 van 10     ▀▀▀▀▀▀▀▀▀▀▀▀
+```
+| Wanneer | De regel |
+|---|---|
+| Doel gehaald | `Deze week  ma ✔  di ✔  wo ·  do ✔  vr ✔ +20 punten  za    zo` |
+| Weekdoel gehaald | `Deze week  ma ✔  di ✔  wo ✔  do ✔  vr ✔ weekdoel! +50 punten  za    zo` |
+| Meer dan een week weg | `Fijn dat je er weer bent!  vr 0 van 20 min` |
+| Dagdoel uit | geen regel, zoals nu |
+
+✔ = gehaald · `·` = niet gehaald, zonder kleur of commentaar · leeg = moet nog komen.
+
 ## Kleine keuzes van Claude
 - De week begint op maandag. De dag is de dag van de computer, zoals overal (`kern/klok.py`).
 - Een lager of hoger dagdoel geldt vanaf vandaag; dagen die al gehaald zijn, blijven gehaald.

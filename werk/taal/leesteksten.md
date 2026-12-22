@@ -1,0 +1,83 @@
+# Leesteksten waar je iets van leert
+
+**Status:** in overleg (22/12/2026). Wacht op de keuzes hieronder; daarna "actie".
+**Vak › domein:** Taal › Begrijpend lezen › Teksten lezen. Zie ook [begrijpend-lezen](../afgewerkt/taal/begrijpend-lezen.md).
+
+## Waarom
+- Het testkind las alle teksten in enkele sessies, en daarna kwamen ze terug.
+- Het vond de onderwerpen saai en wil **iets nieuws leren**: brandweer, Egypte, geschiedenis, technologie.
+
+## Gemeten (22/12)
+| | 4de | 5de | 6de |
+|---|---|---|---|
+| Teksten nu | 10 | 10 | 10 |
+| Waarvan informatief (doel *informeren*) | 3 | 3 | 3 |
+
+Een reeks is één tekst, dus na 10 keer is alles gelezen. De test op genoeg vragen telt de vragen (60 per leerjaar) en
+zag dat niet. Van de 30 teksten zijn er 21 een verhaal, reclame, brief, recept of spelregel.
+
+## Voorstel
+1. **20 nieuwe weetteksten per leerjaar** (4de, 5de, 6de): van 10 naar 30 teksten, 60 nieuwe in totaal. Het 5de eerst.
+2. **Zelf kiezen:** bij *Een tekst* toont het programma 3 titels die het kind nog niet las, elk met het thema. Kiezen mag met een
+   toets of klik; de onderste keuze is *Verras mij*.
+3. **Na de vragen: "Wist je dat?"** met één extra weetje dat niet in de tekst stond.
+4. **Alles gelezen?** Dan eerst de tekst van het langst geleden, met "Deze tekst las je al." Nu is het toeval.
+5. **Een test telt voortaan teksten**, niet alleen vragen: minstens 30 per leerjaar.
+
+De verhalen, brieven en reclames blijven: ze oefenen andere doelen van het leerplan (personage, betrouwbaarheid, doel).
+
+## Thema's en titels (voorstel voor het 5de)
+| Thema | Teksten |
+|---|---|
+| Helpers in nood | Brandweer: wat doet elke seconde? · De noodcentrale 112 · Een speurhond aan het werk |
+| Oude volken | Mummies · Hoe bouw je een piramide? · Een dag bij de Romeinen · De Vikingen en hun schepen |
+| Geschiedenis | Een ridder in zijn harnas · Pest in de stad · De eerste boekdrukkers · Kinderen in de mijn |
+| Techniek | Hoe werkt een robotstofzuiger? · Wat gebeurt er als je een bericht stuurt? · Windmolens op zee · De eerste fiets |
+| Ruimte en aarde | Leven in het ruimtestation ISS · Waarom beeft de aarde? · Vulkanen |
+| Dieren en lichaam | De octopus · Waarom slaap je? |
+
+## Voorbeeld (5de, om te laten lezen)
+**Mummies**
+
+> In het oude Egypte geloofden de mensen in een leven na de dood. De ziel had dan nog altijd een lichaam nodig, dachten ze.
+> Daarom mocht het lichaam niet vergaan. Ze maakten er een mummie van.
+>
+> Dat was een vreemd werk. Met een lange haak haalden ze de hersenen weg, door de neus! Ook de maag, de lever, de longen en de
+> darmen gingen eruit. Die kregen vaak elk een eigen pot. Het hart bleef meestal zitten.
+>
+> Daarna moest het lichaam drogen. Ze bedekten het met natron, een soort zout. Dat zoog al het vocht op. Na ongeveer veertig
+> dagen was het lichaam droog. Dan wikkelden ze het in lange repen linnen. Alles samen duurde het zowat zeventig dagen.
+>
+> Niet alleen mensen werden een mummie. In Egypte vond men ook heel veel mummies van katten. Veel daarvan waren een geschenk
+> voor Bastet, een godin die op een kat leek.
+
+| Soort | Vraag | Juist | Fout |
+|---|---|---|---|
+| oorzaak | Waarom maakten de Egyptenaren mummies? | De ziel had het lichaam nog nodig. | Ze wilden het hart bewaren. · Ze wilden de goden bang maken. · Er was geen plaats om iemand te begraven. |
+| letterlijk | Wat bleef meestal in het lichaam? | het hart | de hersenen · de longen · de maag |
+| woord | Wat deed de natron? | het vocht opzuigen | het lichaam inwikkelen · de potten sluiten · de hersenen losmaken |
+| verwijs | "**Die** kregen vaak elk een eigen pot." Wat is *die*? | de maag, de lever, de longen en de darmen | de hersenen · de mummies · de haken |
+| volgorde | Wat gebeurde het laatst? | het lichaam inwikkelen | drogen in natron · de hersenen weghalen · de maag eruit halen |
+| conclusie | Waarom liet men het lichaam zo lang drogen? | Een droog lichaam vergaat niet zo snel. | Dan werd het lichter om te dragen. · Dan paste het in een pot. · Zo had men tijd om te feesten. |
+
+**Wist je dat?** Rond 1890 ging een schip met tot 180.000 kattenmummies naar Engeland. Daar werd er mest van gemaakt.
+
+Bronnen: Australian Museum, Sydney University Museum, Smithsonian, Natural History Museum en het Manchester Museum.
+
+## De feiten moeten kloppen
+- Elk feit komt uit minstens één museum, encyclopedie of officiële bron. De bron staat bij de tekst in het JSON-bestand (`bron_feiten`),
+  niet op het scherm.
+- Daarna de rondes met andere AI's zoals bij de zinnen van Taal: klopt het feit, is er één juist antwoord, past het bij het leerjaar?
+- Oorlog, dood en ziekte: eerlijk maar zacht, zonder akelige details voor het 4de.
+
+## Keuzes voor de ontwikkelaar (aanbeveling tussen haakjes)
+1. Hoeveel nieuwe teksten per leerjaar: 10, 20 of 30? (20)
+2. Kiest het kind zelf uit 3 titels? (ja, met *Verras mij*)
+3. "Wist je dat?" na de vragen? (ja)
+4. Welke thema's van de tabel moeten erbij of weg? (laat het testkind er 5 aanduiden: die komen eerst)
+5. Mag de tekst langer zijn dan nu (120–190 woorden)? (nee, even lang: het blijft een oefening van ± 10 minuten)
+
+## Fasen (pas na "actie")
+- **L1:** zelf kiezen, "Wist je dat?", de volgorde als alles gelezen is, de test; de eerste 10 teksten voor het 5de.
+- **L2:** nog 10 voor het 5de.
+- **L3:** 20 voor het 6de. **L4:** 20 voor het 4de.
