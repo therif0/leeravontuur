@@ -7,11 +7,14 @@ Een reeks = één tekst: al zijn vragen na elkaar (Oefenaar: `reeks_vragen`), en
 - Een meerkeuzevraag bij de tekst: invoer "leestekst" (zoals de meerkeuze: geen tweede kans, raden is te makkelijk).
 - Waar staat het?: invoer "leestekst_zin"; het antwoord is het nummer van een zin (vanaf 0, over de hele tekst; een
   regel van een lijst telt als een zin). Hier wel een tweede kans: er zijn veel zinnen.
+Sinds 1.3.1 (werk/taal/leesteksten.md) kiest het kind zelf: `keuze` geeft 3 teksten die het nog niet las, met hun thema;
+na de laatste vraag volgt een weetje (`weetje`). Las het alles al, dan eerst wat het langst geleden is.
 Na het nakijken licht de zin op waar het antwoord staat (`bron`); tijdens de vraag de zin waarover het gaat (`licht`).
 De tweede tip zegt in welke alinea het staat (de terminal scrolt ernaartoe).
 """
 
 import json
+import random
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -256,6 +259,7 @@ class TekstenLezen(Onderwerp):
     omschrijving = "een tekst lezen en vragen beantwoorden"
     denkfouten = DENKFOUTEN
     hele_tekst = True  # Oefenaar: een reeks = de vragen van één tekst (reeks_vragen)
+    zelf_kiezen = True  # Oefenaar: eerst kiest het kind een tekst (keuze); Frans › Korte teksten nog niet
     prefix = PREFIX  # het begin van de groep (lt/tekst/vraag): nooit hernoemen (bewaarde sleutels)
     pad = PAD
     # de teksten voor het kind: een subklasse (Frans › Teksten lezen, F7) zet er eigen teksten in
@@ -274,16 +278,41 @@ class TekstenLezen(Onderwerp):
         for v in vragen:  # in het resultaat en bij Fouten opnieuw volgt 'Waar staat het?' niet meer
             v.data.pop("waar_volgt", None)
 
-    def reeks_vragen(self, leerjaar, vermijd=(), rng=None):
-        """Alle vragen van één tekst, in volgorde (met 'waar staat het?' na een vraag met waar). Eerst een tekst die
-        het kind nog niet (of lang niet meer) las."""
-        import random as _r
-        rng = rng or _r
+    def gelezen(self, gezien):
+        """{tekst-id: de laatste dag dat het kind hem las}. gezien = {sleutel: dag} (opslag.laatst_gezien)."""
+        uit = {}
+        for sleutel, dag in gezien.items():
+            delen = (self.onderwerp_van_sleutel(sleutel) or "").split("/")
+            if len(delen) >= 3:
+                uit[delen[1]] = max(dag, uit.get(delen[1], ""))
+        return uit
+
+    def op_volgorde(self, leerjaar, gezien=None, rng=None):
+        """[(tekst, al gelezen?)]: eerst wat het kind nooit las (door elkaar), dan wat het langst geleden is."""
+        rng = rng or random
+        gelezen = self.gelezen(gezien or {})
+        alle = self.teksten_voor(self.parameters(self.jaar_voor(leerjaar)))
+        rng.shuffle(alle)
+        return [(t, t["id"] in gelezen) for t in sorted(alle, key=lambda t: gelezen.get(t["id"], ""))]
+
+    def keuze(self, leerjaar, gezien=None, rng=None, aantal=3):
+        """De teksten waaruit het kind kiest, [(tekst, al gelezen?)]: nieuwe teksten eerst, en liefst elk een ander
+        thema (nooit een oude tekst om een ander thema te hebben)."""
+        rij = self.op_volgorde(leerjaar, gezien, rng)
+        nieuw = [x for x in rij if not x[1]]
+        uit = []
+        for x in nieuw:
+            if x[0].get("thema") not in {t.get("thema") for t, _ in uit}:
+                uit.append(x)
+        uit += [x for x in nieuw if x not in uit] + rij[len(nieuw):]
+        return uit[:aantal]
+
+    def reeks_vragen(self, leerjaar, gezien=None, rng=None, tekst=None):
+        """Alle vragen van één tekst, in volgorde (met 'waar staat het?' na een vraag met waar). tekst = wat het kind
+        koos; anders een die het nog niet las, of die het langst geleden las."""
+        rng = rng or random
         leerjaar = self.jaar_voor(leerjaar)
-        p = self.parameters(leerjaar)
-        alle = self.teksten_voor(p)
-        nieuw = [t for t in alle if not any(s.startswith(f"{self.id}:{self.prefix}/{t['id']}/") for s in vermijd)]
-        t = rng.choice(nieuw or alle)
+        t = tekst or self.op_volgorde(leerjaar, gezien, rng)[0][0]
         uit = []
         for q in t["vragen"]:
             uit.append(self.vraag(t, q, rng, leerjaar=leerjaar))
@@ -291,6 +320,12 @@ class TekstenLezen(Onderwerp):
                 uit[-1].data["waar_volgt"] = True  # na het nakijken nog niet tonen waar het staat
                 uit.append(self.vraag(t, q, rng, waar=True, leerjaar=leerjaar))
         return uit
+
+    def weetje(self, vragen):
+        """Het weetje bij de tekst van deze vragen ("Wist je dat?"), of None."""
+        ids = {v.data.get("tekst") for v in vragen}
+        t = self.zoek_tekst(ids.pop()) if len(ids) == 1 else None
+        return t.get("weetje") if t else None
 
     def maak_met(self, p, rng, data=None):
         groep = (data or {}).get("onderwerp") or ""
@@ -436,6 +471,7 @@ class Tekstsoorten(TekstenLezen):
     naam = "Tekstsoorten"
     omschrijving = "herkennen wat voor tekst het is en waarvoor hij dient"
     hele_tekst = False
+    zelf_kiezen = False
     prefix = "ts"
     pad = PAD_SOORTEN
 

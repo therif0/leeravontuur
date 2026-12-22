@@ -24,9 +24,9 @@ DOELEN = {"informeren", "instructie", "overtuigen", "genieten"}
 
 
 class TestTeksten(unittest.TestCase):
-    def test_tien_teksten_van_het_5de_in_de_vier_leesdoelen(self):
+    def test_twintig_teksten_van_het_5de_in_de_vier_leesdoelen(self):
         t5 = [t for t in LZ.teksten() if t["leerjaar"] == "5"]
-        self.assertEqual(len(t5), 10)
+        self.assertGreaterEqual(len(t5), 20)   # 1.3.1; het doel is 30 (werk/taal/leesteksten.md)
         self.assertEqual({t["doel"] for t in t5}, DOELEN)
         self.assertEqual(len({t["id"] for t in LZ.teksten()}), len(LZ.teksten()))
 
@@ -79,13 +79,15 @@ class TestReeks(unittest.TestCase):
                 self.assertIn(vs[i - 1].tekst, v.tekst)
 
     def test_eerst_een_tekst_die_je_nog_niet_las(self):
-        gelezen = set()
-        for _ in range(10):
-            vs = O.reeks_vragen("5", gelezen, random.Random(len(gelezen)))
-            nieuw = vs[0].data["tekst"]
-            self.assertFalse(any(f"/{nieuw}/" in s for s in gelezen), nieuw)
-            gelezen |= {v.sleutel for v in vs}
-        self.assertEqual(len({s.split("/")[1] for s in gelezen}), 10)
+        gezien, volgorde = {}, []
+        aantal = len([t for t in LZ.teksten() if t["leerjaar"] == "5"])
+        for dag in range(aantal):
+            vs = O.reeks_vragen("5", gezien, random.Random(dag))
+            volgorde.append(vs[0].data["tekst"])
+            gezien.update({v.sleutel: f"2026-10-{dag + 1:02d}" for v in vs})
+        self.assertEqual(len(set(volgorde)), aantal)   # elke tekst één keer
+        vs = O.reeks_vragen("5", gezien, random.Random(3))   # alles gelezen: wat het langst geleden is
+        self.assertEqual(vs[0].data["tekst"], volgorde[0])
 
     def test_elke_vraag_heeft_juist_een_juist_antwoord(self):
         for t in LZ.teksten():
@@ -162,7 +164,7 @@ class TestRegels(unittest.TestCase):
 def vaste_reeks(t_id):
     t = LZ.tekst(t_id)
 
-    def reeks(self, leerjaar, vermijd=(), rng=None):
+    def reeks(self, leerjaar, gezien=None, rng=None, tekst=None):
         uit = []
         for q in t["vragen"]:
             uit.append(self.vraag(t, q, random.Random(0), leerjaar="5"))
@@ -170,7 +172,7 @@ def vaste_reeks(t_id):
                 uit[-1].data["waar_volgt"] = True
                 uit.append(self.vraag(t, q, random.Random(0), waar=True, leerjaar="5"))
         return uit
-    return mock.patch.object(type(O), "reeks_vragen", reeks)
+    return mock.patch.multiple(type(O), reeks_vragen=reeks, zelf_kiezen=False)   # deze tekst: niets te kiezen
 
 
 class TestScherm(Basis):
@@ -319,6 +321,82 @@ class TestScherm(Basis):
         self.assertNotIn(O.id, [i for _, _, ids in C.gemengd_themas() for i in ids])
         scherm, _ = self.speel([*naar(O.id, "Enter", niveau=None), ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "Teksten lezen"))
+
+
+class TestZelfKiezen(Basis):
+    """1.3.1 (werk/taal/leesteksten.md): zelf een tekst kiezen, een weetje, en teksten waar je iets van leert."""
+
+    def test_drie_nieuwe_teksten_met_elk_een_ander_thema(self):
+        for zaad in range(20):
+            rij = O.keuze("5", {}, random.Random(zaad))
+            self.assertEqual(len({t["thema"] for t, _ in rij}), 3)
+            self.assertFalse(any(al for _, al in rij))
+
+    def test_een_nieuwe_tekst_gaat_voor_op_een_ander_thema(self):
+        t5 = [t for t in LZ.teksten() if t["leerjaar"] == "5"]
+        nieuw = {"l5_mummies", "l5_vikingen"}   # hetzelfde thema, en al de rest is gelezen
+        gezien = {f"{O.id}:lt/{t['id']}/x": f"2026-11-{i + 1:02d}" for i, t in enumerate(t5) if t["id"] not in nieuw}
+        rij = O.keuze("5", gezien, random.Random(1))
+        self.assertEqual({t["id"] for t, al in rij if not al}, nieuw)
+        self.assertEqual(rij[2][0]["id"], next(t["id"] for t in t5 if t["id"] not in nieuw))   # langst geleden
+        self.assertTrue(rij[2][1])
+
+    def test_elke_tekst_heeft_een_thema_en_een_weettekst_zijn_bronnen(self):
+        for t in LZ.teksten():
+            self.assertTrue(t.get("thema"), t["id"])
+            self.assertLessEqual(len(t["titel"]) + len(t["thema"]), 56, t["id"])   # past met ' · las je al' op 80 breed
+            if t.get("weetje"):
+                self.assertGreaterEqual(len(t["bron_feiten"]), 2, t["id"])
+        self.assertGreaterEqual(sum(bool(t.get("weetje")) for t in LZ.teksten()), 10)
+
+    def test_het_juiste_antwoord_is_niet_te_raden_aan_de_lengte(self):
+        """Bij de nieuwe teksten is het langste (of kortste) antwoord hoogstens in 40 % van de vragen juist."""
+        vragen = [q for t in LZ.teksten() if t.get("weetje") for q in t["vragen"]]
+        for naam, telt in (("langst", lambda q: len(q["juist"]) > max(map(len, q["fout"]))),
+                           ("kortst", lambda q: len(q["juist"]) < min(map(len, q["fout"])))):
+            self.assertLessEqual(sum(map(telt, vragen)) / len(vragen), 0.4, naam)
+
+    def lees(self, keuze):
+        """Kies een tekst en antwoord overal juist. Geeft (scherm, de gelezen tekst)."""
+        gelezen = []
+        echt = type(O).reeks_vragen
+
+        def spion(zelf, *a, **k):
+            vs = echt(zelf, *a, **k)
+            gelezen.append(vs)
+            return vs
+        t = LZ.tekst("l5_mummies")
+        with mock.patch.object(type(O), "reeks_vragen", spion), \
+                mock.patch.object(type(O), "keuze", lambda *a, **k: [(t, False), (LZ.tekst("l5_iss"), True)]):
+            scherm, app = self.speel([*naar(O.id, "Enter", niveau=OK), *keuze, ESC, ESC, ESC])
+        return scherm, gelezen
+
+    def test_kiezen_met_een_toets_en_een_klik(self):
+        for keuze in (["1"], [("klik_op", ("kies", 0))], [OK]):
+            scherm, gelezen = self.lees(keuze)
+            self.assertTrue(self.ergens(scherm, "Welke tekst wil je lezen?"))
+            self.assertTrue(self.ergens(scherm, "oude volken"))
+            self.assertTrue(self.ergens(scherm, "las je al"))
+            self.assertEqual(gelezen[0][0].data["tekst"], "l5_mummies")
+
+    def test_verras_mij_en_esc(self):
+        scherm, gelezen = self.lees(["3"])
+        self.assertTrue(self.ergens(scherm, "Verras mij"))
+        self.assertEqual(len(gelezen), 1)
+        self.assertEqual(self.lees([ESC])[1], [])
+
+    def test_wist_je_dat_na_de_hele_tekst_en_niet_na_stoppen(self):
+        t = LZ.tekst("l5_mummies")
+        toetsen = []
+        for q in t["vragen"]:
+            toetsen += [LETTERS[O.vraag(t, q, random.Random(0)).model.juist], OK]
+            if q.get("waar"):
+                toetsen += [*[curses.KEY_DOWN] * O.vraag(t, q, random.Random(0), waar=True).antwoord, OK, OK]
+        for te_doen, verwacht in ((toetsen, True), ([*toetsen[:2], ESC, curses.KEY_LEFT, OK], False)):
+            with vaste_reeks("l5_mummies"):
+                scherm, _ = self.speel([*naar(O.id, "Enter", niveau=OK), *te_doen, ESC, ESC, ESC])
+            self.assertTrue(self.ergens(scherm, "Je score"))
+            self.assertEqual(bool(self.ergens(scherm, "Wist je dat?")), verwacht)
 
 
 if __name__ == "__main__":

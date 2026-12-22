@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.3.1 — Teksten waar je iets van leert
+- **Tien nieuwe leesteksten voor het 5de leerjaar**, van 10 naar 20: mummies, de brandweer, een speurhond, de Vikingen, een ridder
+  in zijn harnas, de robotstofzuiger, de reis van een berichtje, het ruimtestation, wonen naast een vulkaan en de octopus. De feiten
+  komen van musea, officiële websites en wetenschappelijke bronnen.
+- **Zelf je tekst kiezen:** je ziet drie titels die je nog niet las, met hun thema. Of kies *Verras mij*.
+- **Wist je dat?** Na de laatste vraag van een nieuwe tekst krijg je nog een weetje.
+- Las je alles al, dan komt eerst de tekst die het langst geleden is. Vroeger was dat toeval.
+
 ## 1.3.0 — Verder waar je was
 - **▶ Verder brengt je terug naar dezelfde vraag**, met je klad, je tips en je score, ook als het venster dichtging of de
   computer uitviel. In het hoofdmenu staat waar je bent, bv. *breuken herkennen · vraag 7 van 10*. Dit werkt voor elke reeks, ook

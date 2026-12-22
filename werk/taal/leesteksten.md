@@ -77,7 +77,27 @@ Bronnen: Australian Museum, Sydney University Museum, Smithsonian, Natural Histo
 4. Welke thema's van de tabel moeten erbij of weg? (laat het testkind er 5 aanduiden: die komen eerst)
 5. Mag de tekst langer zijn dan nu (120–190 woorden)? (nee, even lang: het blijft een oefening van ± 10 minuten)
 
+## Ideeën van de ontwikkelaar (22/12, tijdens L1): wachten op "actie"
+**A. Andere vragen bij dezelfde tekst.** Leest het kind een tekst opnieuw, dan krijgt het een tweede reeks vragen.
+- Elke tekst krijgt een reeks A en een reeks B van 5 à 6 vragen. Bij de eerste keer A, bij de tweede keer B, daarna om beurten.
+- Reeks B vraagt meer denkwerk (conclusie, woordbetekenis, mening), want het kind kent de tekst al.
+- Bij de keuze staat dan "las je al · nieuwe vragen". Bewaarde antwoorden blijven gelden: er komen alleen nieuwe vraag-ids bij.
+
+**B. Een lange tekst op meer pagina's.** Het kind moet echt zoeken, zoals in een boek.
+- 3 à 4 pagina's van ongeveer 120 woorden, elk met een eigen titel. Bladeren met PgUp en PgDn of een klik; bovenaan staat "pagina 2 van 4".
+- De vragen gaan door elkaar over alle pagina's. Bij een vraag springt het programma niet zelf naar de juiste pagina; dat doet pas tip 2.
+- Het hoeft niet in één keer: stoppen en later verdergaan kan al sinds 1.3.0, en de tekst blijft dan op dezelfde pagina staan.
+- Voor het 5de en het 6de, bij de keuze te herkennen aan "lang, 4 pagina's". Dit past keuze 5 hierboven aan: gewone teksten blijven even
+  lang, de lange komen erbij.
+
+| Vraag | Aanbeveling |
+|---|---|
+| 6. Reeks B bij alle teksten of alleen bij de weetteksten? | alle teksten, de 20 van het 5de eerst |
+| 7. Hoeveel lange teksten per leerjaar? | 3 om te beginnen, dan kijken hoe het testkind ze vindt |
+| 8. Wat eerst? | A vóór B: A geeft het snelst dubbel zoveel leeswerk zonder nieuw scherm |
+
 ## Fasen (pas na "actie")
-- **L1:** zelf kiezen, "Wist je dat?", de volgorde als alles gelezen is, de test; de eerste 10 teksten voor het 5de.
+- **L1** (gebouwd, 1.3.1): zelf kiezen, "Wist je dat?", de volgorde als alles gelezen is, de test; de eerste 10 teksten voor het 5de.
 - **L2:** nog 10 voor het 5de.
 - **L3:** 20 voor het 6de. **L4:** 20 voor het 4de.
+- **L5 (voorstel):** andere vragen bij dezelfde tekst. **L6 (voorstel):** lange teksten op meer pagina's.
