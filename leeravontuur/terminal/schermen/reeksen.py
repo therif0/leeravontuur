@@ -32,7 +32,7 @@ def voorstel(app):
     if len(alle) == 1:
         st = alle[0]
         waar = f" · vraag {st.gedaan + 1} van {st.totaal}"
-        ruimte = (app.avatar_links() or app.s.maat()[1] - 2) - UITLEG_X - len(waar)
+        ruimte = app.avatar_links() - UITLEG_X - len(waar)
         return kort(st.naam, max(8, ruimte)) + waar, lambda: open_weer(app, st)
     return f"{len(alle)} reeksen wachten op je", lambda: kies(app)
 

@@ -1,0 +1,1036 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_badges.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 227,
+ "source_sha256": "e30089221701c259cdc3e9e0142382b7e1e09e2da841d8d1818d01042c50d2d9",
+ "purpose": "Tests of the badges: counting, storing, texts and screens.",
+ "details": "Uses the clock helpers of tests/test_regelmaat.py.",
+ "module_docstring": "1.6.0 (werk/motivatie.md): de badges, de trofeeënbalk in het hoofdmenu en de items die erbij horen (kern/badges.py).",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["avatar", "badges", "lopend", "winkel"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/avatar.py",
+    "leeravontuur/kern/badges.py",
+    "leeravontuur/kern/lopend.py",
+    "leeravontuur/kern/winkel.py"
+   ],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["ONDERWERPEN"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.sessie",
+   "names": ["Sessie"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/sessie.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.vaardigheden",
+   "names": ["VAKKEN"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/vaardigheden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.voor_jou",
+   "names": ["Domein"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/voor_jou.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.app",
+   "names": ["App"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/terminal/app.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_regelmaat",
+   "names": ["TAFELS", "Dagen"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["tests/test_regelmaat.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "naar"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 222,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "test_regelmaat",
+   "names": ["TAFELS", "Dagen"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "naar"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": [],
+   "internal": false
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [],
+ "registries": [],
+ "classes": [
+  {
+   "name": "BadgeBasis",
+   "qualname": "BadgeBasis",
+   "lines": [22, 42],
+   "bases": ["Dagen"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Shared helpers.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "standen",
+     "qualname": "BadgeBasis.standen",
+     "kind": "method",
+     "lines": [23, 24],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "domeinen", "kind": "positional", "default": "()", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The states by id.",
+     "calls": [
+      {"target": "leeravontuur/kern/badges.py::standen", "lines": [24]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_badges.py::TestScherm.test_een_badge_na_een_reeks_staat_in_het_resultaat_en_komt_een_keer",
+       "lines": [207]
+      },
+      {
+       "caller": "tests/test_badges.py::TestScherm.test_een_uitdaging_telt_als_er_echt_geoefend_is",
+       "lines": [218]
+      },
+      {"caller": "tests/test_badges.py::TestTellen.test_dagen_en_weken", "lines": [78, 82]},
+      {"caller": "tests/test_badges.py::TestTellen.test_dagen_van_voor_het_dagdoel_tellen_mee", "lines": [89]},
+      {
+       "caller": "tests/test_badges.py::TestTellen.test_een_dag_met_een_hoger_doel_telt_pas_als_het_gehaald_is",
+       "lines": [95, 97]
+      },
+      {
+       "caller": "tests/test_badges.py::TestTellen.test_een_fout_na_een_juist_antwoord_is_niet_rechtgezet",
+       "lines": [134]
+      },
+      {"caller": "tests/test_badges.py::TestTellen.test_een_te_korte_reeks_telt_niet", "lines": [118]},
+      {"caller": "tests/test_badges.py::TestTellen.test_elk_vak", "lines": [139]},
+      {"caller": "tests/test_badges.py::TestTellen.test_elke_badge_heeft_een_telling", "lines": [70]},
+      {
+       "caller": "tests/test_badges.py::TestTellen.test_het_item_ligt_in_de_kast_en_een_badge_blijft",
+       "lines": [147]
+      },
+      {"caller": "tests/test_badges.py::TestTellen.test_rechtgezet_herhaald_en_beheerst", "lines": [122]},
+      {
+       "caller": "tests/test_badges.py::TestTellen.test_reeksen_van_vroeger_en_van_nu",
+       "lines": [104, 107, 109, 110]
+      }
+     ]
+    },
+    {
+     "name": "verdien",
+     "qualname": "BadgeBasis.verdien",
+     "kind": "method",
+     "lines": [26, 27],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "domeinen", "kind": "positional", "default": "()", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The ids of the badges earned now.",
+     "calls": [
+      {"target": "leeravontuur/kern/badges.py::verdien", "lines": [27]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_badges.py::TestTellen.test_dagen_en_weken", "lines": [80, 81]},
+      {"caller": "tests/test_badges.py::TestTellen.test_een_gewist_kind_laat_niets_achter", "lines": [152]},
+      {"caller": "tests/test_badges.py::TestTellen.test_elke_badge_heeft_een_telling", "lines": [71]},
+      {
+       "caller": "tests/test_badges.py::TestTellen.test_het_item_ligt_in_de_kast_en_een_badge_blijft",
+       "lines": [144]
+      },
+      {
+       "caller": "tests/test_badges.py::TestTellen.test_rechtgezet_herhaald_en_beheerst",
+       "lines": [124, 126, 128, 129]
+      },
+      {"caller": "tests/test_badges.py::TestTellen.test_reeksen_van_vroeger_en_van_nu", "lines": [112]}
+     ]
+    },
+    {
+     "name": "antwoorden",
+     "qualname": "BadgeBasis.antwoorden",
+     "kind": "method",
+     "lines": [29, 33],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "n", "kind": "positional", "default": null, "annotation": null},
+      {"name": "modus", "kind": "positional", "default": "'vrij'", "annotation": null},
+      {"name": "vaardigheid", "kind": "positional", "default": "TAFELS", "annotation": null},
+      {"name": "juist", "kind": "positional", "default": "True", "annotation": null},
+      {"name": "begin", "kind": "positional", "default": "'x'", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Stores n answers in one session.",
+     "calls": [
+      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [30]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ses.antwoord",
+       "lines": [33],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
+        "leeravontuur/kern/instaptoets.py::Toets.antwoord",
+        "leeravontuur/kern/lopend.py::Lopend.antwoord",
+        "leeravontuur/kern/sessie.py::Sessie.antwoord",
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.antwoord"
+       ],
+       "candidates_count": 6
+      },
+      {
+       "expr": "ses.vraag_getoond",
+       "lines": [32],
+       "candidates": ["leeravontuur/kern/sessie.py::Sessie.vraag_getoond"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["range"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_badges.py::TestScherm.test_een_uitdaging_telt_als_er_echt_geoefend_is",
+       "lines": [216]
+      },
+      {
+       "caller": "tests/test_badges.py::TestTellen.test_een_fout_na_een_juist_antwoord_is_niet_rechtgezet",
+       "lines": [132, 133]
+      },
+      {"caller": "tests/test_badges.py::TestTellen.test_elk_vak", "lines": [138]},
+      {
+       "caller": "tests/test_badges.py::TestTellen.test_rechtgezet_herhaald_en_beheerst",
+       "lines": [121, 123, 125]
+      },
+      {
+       "caller": "tests/test_badges.py::TestTellen.test_reeksen_van_vroeger_en_van_nu",
+       "lines": [101, 102, 103, 105]
+      }
+     ]
+    },
+    {
+     "name": "reeks",
+     "qualname": "BadgeBasis.reeks",
+     "kind": "method",
+     "lines": [35, 42],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "onderbreek", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays a full series of 10, optionally stopped halfway.",
+     "calls": [
+      {"target": "leeravontuur/kern/lopend.py::Lopend.nieuw", "lines": [38]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "lp.antwoord",
+       "lines": [42],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
+        "leeravontuur/kern/instaptoets.py::Toets.antwoord",
+        "leeravontuur/kern/lopend.py::Lopend.antwoord",
+        "leeravontuur/kern/sessie.py::Sessie.antwoord",
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.antwoord"
+       ],
+       "candidates_count": 6
+      },
+      {
+       "expr": "lp.onderbreek",
+       "lines": [41],
+       "candidates": ["leeravontuur/kern/lopend.py::Lopend.onderbreek"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.maak",
+       "lines": [37],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["dict", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_badges.py::TestScherm.test_een_badge_na_een_reeks_staat_in_het_resultaat_en_komt_een_keer",
+       "lines": [204]
+      },
+      {"caller": "tests/test_badges.py::TestTellen.test_een_gewist_kind_laat_niets_achter", "lines": [151]},
+      {"caller": "tests/test_badges.py::TestTellen.test_reeksen_van_vroeger_en_van_nu", "lines": [108, 111]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestLijst",
+   "qualname": "TestLijst",
+   "lines": [45, 65],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The list and its items.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elke_badge_is_volledig_en_past",
+     "qualname": "TestLijst.test_elke_badge_is_volledig_en_past",
+     "kind": "method",
+     "lines": [46, 51],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Ids are unique; names fit the bar.",
+     "calls": [
+      {"target": "leeravontuur/kern/badges.py::alle", "lines": [47, 48]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertGreater", ".assertLessEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_item_bij_een_badge_bestaat_en_is_niet_te_koop",
+     "qualname": "TestLijst.test_een_item_bij_een_badge_bestaat_en_is_niet_te_koop",
+     "kind": "method",
+     "lines": [53, 59],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Badge items exist and are not in the shop.",
+     "calls": [
+      {"target": "leeravontuur/kern/avatar.py::opties", "lines": [58]},
+      {"target": "leeravontuur/kern/badges.py::alle", "lines": [55]},
+      {"target": "leeravontuur/kern/winkel.py::catalogus", "lines": [54]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".assertNotIn", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elk_onderdeel_van_de_avatar_kan_je_krijgen",
+     "qualname": "TestLijst.test_elk_onderdeel_van_de_avatar_kan_je_krijgen",
+     "kind": "method",
+     "lines": [61, 65],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every avatar part is in the shop or comes with a badge.",
+     "calls": [
+      {"target": "leeravontuur/kern/avatar.py::opties", "lines": [64]},
+      {"target": "leeravontuur/kern/badges.py::alle", "lines": [62]},
+      {"target": "leeravontuur/kern/winkel.py::catalogus", "lines": [62]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestTellen",
+   "qualname": "TestTellen",
+   "lines": [68, 154],
+   "bases": ["BadgeBasis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Counting and earning.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_elke_badge_heeft_een_telling",
+     "qualname": "TestTellen.test_elke_badge_heeft_een_telling",
+     "kind": "method",
+     "lines": [69, 71],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every badge can be counted; a new child has none.",
+     "calls": [
+      {"target": "leeravontuur/kern/badges.py::alle", "lines": [70]},
+      {"target": "tests/test_badges.py::BadgeBasis.standen", "lines": [70]},
+      {"target": "tests/test_badges.py::BadgeBasis.verdien", "lines": [71]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_dagen_en_weken",
+     "qualname": "TestTellen.test_dagen_en_weken",
+     "kind": "method",
+     "lines": [73, 82],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Daily and weekly goals count, and a badge comes once.",
+     "calls": [
+      {"target": "tests/test_badges.py::BadgeBasis.standen", "lines": [78, 82]},
+      {"target": "tests/test_badges.py::BadgeBasis.verdien", "lines": [80, 81]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.oefen",
+       "lines": [77],
+       "candidates": ["leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.oefen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".dag", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_dagen_van_voor_het_dagdoel_tellen_mee",
+     "qualname": "TestTellen.test_dagen_van_voor_het_dagdoel_tellen_mee",
+     "kind": "method",
+     "lines": [84, 89],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Days before the daily goal existed count from 20 minutes.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::dag", "lines": [88]},
+      {"target": "tests/test_badges.py::BadgeBasis.standen", "lines": [89]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.oefen",
+       "lines": [85, 87],
+       "candidates": ["leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.oefen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".dag"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_dag_met_een_hoger_doel_telt_pas_als_het_gehaald_is",
+     "qualname": "TestTellen.test_een_dag_met_een_hoger_doel_telt_pas_als_het_gehaald_is",
+     "kind": "method",
+     "lines": [91, 97],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "With a goal of 40, 25 minutes is not enough.",
+     "calls": [
+      {"target": "tests/test_badges.py::BadgeBasis.standen", "lines": [95, 97]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.bewaar_instellingen",
+       "lines": [93],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.oefen",
+       "lines": [94, 96],
+       "candidates": ["leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.oefen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_reeksen_van_vroeger_en_van_nu",
+     "qualname": "TestTellen.test_reeksen_van_vroeger_en_van_nu",
+     "kind": "method",
+     "lines": [99, 112],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Older sessions and new series add up without counting one twice.",
+     "calls": [
+      {"target": "leeravontuur/kern/badges.py::reeks_af", "lines": [106]},
+      {"target": "tests/test_badges.py::BadgeBasis.antwoorden", "lines": [101, 102, 103, 105]},
+      {"target": "tests/test_badges.py::BadgeBasis.reeks", "lines": [108, 111]},
+      {"target": "tests/test_badges.py::BadgeBasis.standen", "lines": [104, 107, 109, 110]},
+      {"target": "tests/test_badges.py::BadgeBasis.verdien", "lines": [112]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_te_korte_reeks_telt_niet",
+     "qualname": "TestTellen.test_een_te_korte_reeks_telt_niet",
+     "kind": "method",
+     "lines": [114, 118],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Repeating mistakes is not a full series.",
+     "calls": [
+      {"target": "leeravontuur/kern/lopend.py::Lopend.nieuw", "lines": [116]},
+      {"target": "tests/test_badges.py::BadgeBasis.standen", "lines": [118]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "lp.antwoord",
+       "lines": [117],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
+        "leeravontuur/kern/instaptoets.py::Toets.antwoord",
+        "leeravontuur/kern/lopend.py::Lopend.antwoord",
+        "leeravontuur/kern/sessie.py::Sessie.antwoord",
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.antwoord"
+       ],
+       "candidates_count": 6
+      },
+      {
+       "expr": "o.maak",
+       "lines": [116],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", "dict"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_rechtgezet_herhaald_en_beheerst",
+     "qualname": "TestTellen.test_rechtgezet_herhaald_en_beheerst",
+     "kind": "method",
+     "lines": [120, 129],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Corrected question, 100 review questions, mastered domain.",
+     "calls": [
+      {"target": "leeravontuur/kern/voor_jou.py::Domein", "lines": [127]},
+      {"target": "tests/test_badges.py::BadgeBasis.antwoorden", "lines": [121, 123, 125]},
+      {"target": "tests/test_badges.py::BadgeBasis.standen", "lines": [122]},
+      {"target": "tests/test_badges.py::BadgeBasis.verdien", "lines": [124, 126, 128, 129]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_fout_na_een_juist_antwoord_is_niet_rechtgezet",
+     "qualname": "TestTellen.test_een_fout_na_een_juist_antwoord_is_niet_rechtgezet",
+     "kind": "method",
+     "lines": [131, 134],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The order matters.",
+     "calls": [
+      {"target": "tests/test_badges.py::BadgeBasis.antwoorden", "lines": [132, 133]},
+      {"target": "tests/test_badges.py::BadgeBasis.standen", "lines": [134]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elk_vak",
+     "qualname": "TestTellen.test_elk_vak",
+     "kind": "method",
+     "lines": [136, 139],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "One step per practised subject.",
+     "calls": [
+      {"target": "tests/test_badges.py::BadgeBasis.antwoorden", "lines": [138]},
+      {"target": "tests/test_badges.py::BadgeBasis.standen", "lines": [139]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "enumerate"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_item_ligt_in_de_kast_en_een_badge_blijft",
+     "qualname": "TestTellen.test_het_item_ligt_in_de_kast_en_een_badge_blijft",
+     "kind": "method",
+     "lines": [141, 148],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The item can be worn; the badge stays when the domain drops; no points change.",
+     "calls": [
+      {"target": "leeravontuur/kern/voor_jou.py::Domein", "lines": [142]},
+      {"target": "leeravontuur/kern/winkel.py::draag", "lines": [146]},
+      {"target": "leeravontuur/kern/winkel.py::in_kast", "lines": [143, 145]},
+      {"target": "tests/test_badges.py::BadgeBasis.standen", "lines": [147]},
+      {"target": "tests/test_badges.py::BadgeBasis.verdien", "lines": [144]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.punten_saldo",
+       "lines": [148],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertNotIn", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_gewist_kind_laat_niets_achter",
+     "qualname": "TestTellen.test_een_gewist_kind_laat_niets_achter",
+     "kind": "method",
+     "lines": [150, 154],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Deleting a child removes badges and counters.",
+     "calls": [
+      {"target": "leeravontuur/kern/voor_jou.py::Domein", "lines": [152]},
+      {"target": "tests/test_badges.py::BadgeBasis.reeks", "lines": [151]},
+      {"target": "tests/test_badges.py::BadgeBasis.verdien", "lines": [152]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.algemeen_met",
+       "lines": [154],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen_met"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.verwijder_kind",
+       "lines": [153],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.verwijder_kind"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestTekst",
+   "qualname": "TestTekst",
+   "lines": [157, 178],
+   "bases": ["BadgeBasis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The texts fit.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_de_balk_en_het_scherm_passen",
+     "qualname": "TestTekst.test_de_balk_en_het_scherm_passen",
+     "kind": "method",
+     "lines": [158, 166],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Widths and heights fit 120x30.",
+     "calls": [
+      {"target": "leeravontuur/kern/badges.py::Stand", "lines": [160]},
+      {"target": "leeravontuur/kern/badges.py::alle", "lines": [159, 161]},
+      {"target": "leeravontuur/kern/badges.py::balk", "lines": [162, 163]},
+      {"target": "leeravontuur/kern/badges.py::scherm", "lines": [164, 165]},
+      {"target": "leeravontuur/kern/badges.py::volgende", "lines": [166]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIsNone", ".assertLessEqual", ".assertTrue", "all", "enumerate", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_laatste_drie_en_de_dichtste",
+     "qualname": "TestTekst.test_de_laatste_drie_en_de_dichtste",
+     "kind": "method",
+     "lines": [168, 173],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The bar shows the newest three and the closest next one.",
+     "calls": [
+      {"target": "leeravontuur/kern/badges.py::Stand", "lines": [169]},
+      {"target": "leeravontuur/kern/badges.py::alle", "lines": [169]},
+      {"target": "leeravontuur/kern/badges.py::balk", "lines": [171]},
+      {"target": "leeravontuur/kern/badges.py::meter", "lines": [173]},
+      {"target": "leeravontuur/kern/badges.py::volgende", "lines": [172, 173]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "zip"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_veel_badges_tegelijk_is_een_regel",
+     "qualname": "TestTekst.test_veel_badges_tegelijk_is_een_regel",
+     "kind": "method",
+     "lines": [175, 178],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Many new badges become one line.",
+     "calls": [
+      {"target": "leeravontuur/kern/badges.py::alle", "lines": [176, 177]},
+      {"target": "leeravontuur/kern/badges.py::melding", "lines": [176, 177, 178]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestScherm",
+   "qualname": "TestScherm",
+   "lines": [181, 218],
+   "bases": ["BadgeBasis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The bar, the screen and the result.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "beeld",
+     "qualname": "TestScherm.beeld",
+     "kind": "method",
+     "lines": [182, 183],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "scherm", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The first screen that contains a text.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["next"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_badges.py::TestScherm.test_de_balk_staat_in_het_hoofdmenu_ook_zonder_avatar",
+       "lines": [191]
+      },
+      {
+       "caller": "tests/test_badges.py::TestScherm.test_een_badge_na_een_reeks_staat_in_het_resultaat_en_komt_een_keer",
+       "lines": [206, 209, 210]
+      },
+      {
+       "caller": "tests/test_badges.py::TestScherm.test_toets_en_klik_openen_hetzelfde_scherm",
+       "lines": [198, 200]
+      }
+     ]
+    },
+    {
+     "name": "test_de_balk_staat_in_het_hoofdmenu_ook_zonder_avatar",
+     "qualname": "TestScherm.test_de_balk_staat_in_het_hoofdmenu_ook_zonder_avatar",
+     "kind": "method",
+     "lines": [185, 193],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The bar is shown at every size, also with the avatar off.",
+     "calls": [
+      {"target": "leeravontuur/kern/badges.py::alle", "lines": [191]},
+      {"target": "tests/test_badges.py::TestScherm.beeld", "lines": [191]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.bewaar_instellingen",
+       "lines": [188],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [190],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIn", ".assertIsNotNone", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_toets_en_klik_openen_hetzelfde_scherm",
+     "qualname": "TestScherm.test_toets_en_klik_openen_hetzelfde_scherm",
+     "kind": "method",
+     "lines": [195, 200],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "b, B and a click open the badges, and so does B in Mijn avatar.",
+     "calls": [
+      {"target": "tests/test_badges.py::TestScherm.beeld", "lines": [198, 200]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [197, 199],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIsNotNone", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_badge_na_een_reeks_staat_in_het_resultaat_en_komt_een_keer",
+     "qualname": "TestScherm.test_een_badge_na_een_reeks_staat_in_het_resultaat_en_komt_een_keer",
+     "kind": "method",
+     "lines": [202, 210],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A new badge appears in the result, once.",
+     "calls": [
+      {"target": "tests/test_badges.py::BadgeBasis.reeks", "lines": [204]},
+      {"target": "tests/test_badges.py::BadgeBasis.standen", "lines": [207]},
+      {"target": "tests/test_badges.py::TestScherm.beeld", "lines": [206, 209, 210]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [205, 208],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIn", ".assertIsNone", ".assertIsNotNone", "range", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_uitdaging_telt_als_er_echt_geoefend_is",
+     "qualname": "TestScherm.test_een_uitdaging_telt_als_er_echt_geoefend_is",
+     "kind": "method",
+     "lines": [212, 218],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A challenge counts from ten answers.",
+     "calls": [
+      {"target": "leeravontuur/terminal/app.py::App.open_uitdaging", "lines": [217]},
+      {"target": "tests/test_badges.py::BadgeBasis.antwoorden", "lines": [216]},
+      {"target": "tests/test_badges.py::BadgeBasis.standen", "lines": [218]},
+      {"target": "tests/test_badges.py::app_onderwerp", "lines": [214]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [213],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", "unittest.mock.patch"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "app_onderwerp",
+   "qualname": "app_onderwerp",
+   "kind": "function",
+   "lines": [221, 223],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A menu topic for the challenge test.",
+   "calls": [
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [223]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_badges.py::TestScherm.test_een_uitdaging_telt_als_er_echt_geoefend_is",
+     "lines": [214]
+    }
+   ]
+  }
+ ]
+}

@@ -49,7 +49,7 @@ bouwen, op hun gewone plaats.
 | [zelfstandig.md](zelfstandig.md) | in aanbouw (22/12): de volgorde van alles wat gepland en geparkeerd is, tot hoogstens 1.99; **begin hier na een pauze** |
 | [taal/leesteksten.md](taal/leesteksten.md) | in aanbouw: 20 nieuwe leesteksten per leerjaar waar je iets van leert (het 5de is klaar in 1.5.0, met een tweede reeks vragen); daarna lange teksten, het 6de en het 4de |
 | [frans/aanvullen.md](frans/aanvullen.md) | in overleg (22/12): Frans naar minstens 60 verschillende vragen per onderwerp (#226) |
-| [motivatie.md](motivatie.md) | regelmaat (dagdoel en week) is gebouwd in 1.4.0; daarna, na "actie", badges met een trofeeënbalk en nieuwe spaardoelen in de winkel |
+| [motivatie.md](motivatie.md) | regelmaat (1.4.0) en badges (1.6.0) zijn gebouwd; de nieuwe spaardoelen in de winkel komen in 1.9 |
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
 | [licentie.md](licentie.md) | gebouwd en uitgeschakeld (0.28.1–0.29.1): tijdslicenties en de demo; **open:** aanzetten en gebouwde versies per systeem |
 | [licentietekst.md](licentietekst.md) | de uitgewerkte licentietekst (de ontwikkelaar, 7/12); staat nog niet in `LICENSE` |

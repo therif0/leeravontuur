@@ -3,7 +3,12 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.5.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.6.0.
+
+## 0h. Nieuw in 1.6.0 (± 5 minuten, op een kopie van je gegevens)
+- [ ] **De eerste start:** het hoofdmenu zegt hoeveel badges het kind al verdiende met wat het vroeger deed. Klopt dat ongeveer?
+- [ ] **De balk:** onder de avatar staan de laatste badges en de volgende. Druk op `B`, of klik erop: alle badges.
+- [ ] **De kast:** hoort er bij een verdiende badge een item, dan ligt het in de kast (Mijn avatar › `K`).
 
 ## 0g. Nieuw in 1.5.0 (± 15 minuten, met het kind)
 - [ ] **Nieuwe teksten:** Taal › Begrijpend lezen › Teksten lezen toont eerst teksten die het kind nog niet las. Laat het er een kiezen en lees mee: klopt

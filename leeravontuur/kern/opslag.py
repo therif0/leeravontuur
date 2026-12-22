@@ -604,6 +604,23 @@ class Opslag:
         """De laatste dag vóór `dag` waarop dit kind oefende, of None."""
         return self._een("SELECT MAX(dag) FROM antwoorden WHERE kind_id = ? AND dag < ?", (kind_id, dag), (None,))[0]
 
+    # ---- badges (kern/badges.py) ------------------------------------------------
+
+    def volle_sessies(self, kind_id, minstens):
+        """Zoveel sessies met een reeks van minstens zoveel antwoorden."""
+        return self._een("SELECT COUNT(*) FROM (SELECT sessie_id FROM antwoorden WHERE kind_id = ? AND modus IN "
+                         "('reeks', 'gemengd', 'tabel') GROUP BY sessie_id HAVING COUNT(*) >= ?)", (kind_id, minstens), (0,))[0]
+
+    def juist_in_modus(self, kind_id, modus):
+        return self._een("SELECT COUNT(*) FROM antwoorden WHERE kind_id = ? AND modus = ? AND juist = 1",
+                         (kind_id, modus), (0,))[0]
+
+    def ooit_rechtgezet(self, kind_id):
+        """Had het kind ooit een vraag juist die eerder fout was?"""
+        return self._een("SELECT 1 FROM antwoorden f JOIN antwoorden g ON g.kind_id = f.kind_id AND g.sleutel = f.sleutel "
+                         "WHERE f.kind_id = ? AND f.juist = 0 AND g.juist = 1 AND g.rowid > f.rowid LIMIT 1",
+                         (kind_id,)) is not None
+
     # ---- opmerkingen (kern/feedback.py) ----------------------------------------
 
     def opmerking_toevoegen(self, kind_id, naam, bron, tekst, context, versie):
@@ -771,7 +788,7 @@ class Opslag:
         """Wist een kind met al zijn gegevens (instellingen, sessies, antwoorden, opmerkingen)."""
         self._schrijf("DELETE FROM opmerkingen WHERE kind_id = ?", (kind_id,))
         self.verwijder_algemeen(f"laatste_oefening:{kind_id}")
-        for stuk in ("reeks", "stand", "vervallen"):   # de lopende reeksen (kern/lopend.py)
+        for stuk in ("reeks", "stand", "vervallen", "badge", "teller"):   # kern/lopend.py en kern/badges.py
             for sleutel, _ in self.algemeen_met(f"{stuk}:{kind_id}:"):
                 self.verwijder_algemeen(sleutel)
         self._schrijf("DELETE FROM kinderen WHERE id = ?", (kind_id,))

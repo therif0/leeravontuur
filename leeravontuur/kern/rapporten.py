@@ -43,8 +43,7 @@ def seconden(n):
     """1 seconde, 2 seconden (ook 0 seconden)."""
     return f"{n} seconde" if n == 1 else f"{n} seconden"
 
-def datum(d):
-    return d.strftime("%d/%m/%Y")
+datum = klok.datum
 
 
 def begin_schooljaar(d):

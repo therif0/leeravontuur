@@ -16,7 +16,7 @@ speelt ze opnieuw af (Oefenaar.vraag_lus)."""
 import json
 import time
 
-from . import klok, reeks
+from . import badges, klok, reeks
 from . import punten as P
 from .bewaarvorm import Onleesbaar, pak, pak_uit
 from .onderwerp import ONDERWERPEN
@@ -251,7 +251,10 @@ class Lopend(Stand):
             if self.in_een_keer and self.boekingen:   # niet voor een reeks zonder één juist antwoord
                 bonus = P.BONUS_IN_EEN_KEER
                 self.boek(bonus, "reeks in één keer")
-        self.betaal_uit()
+        with self.opslag.samen():
+            if self.volledig:
+                badges.reeks_af(self.opslag, self.kind_id, self.in_een_keer)
+            self.betaal_uit()
         return bonus
 
     def resultaten(self):

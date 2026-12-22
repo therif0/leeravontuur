@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 755,
- "source_sha256": "fbedd0bd9fd177bc7ec1a9e91b46dab283ae2f2d0d5e036ea04a0aa8415f0f08",
+ "source_sha256": "ffa462581d38cd496924b8d23af0552de285a1a16e4f8e11639530a0cadf4452",
  "purpose": "The one screen that plays every exercise of every topic: read the question, work in the scratch pad (klad), answer, get checked, with series, results, repeat bin and hints.",
  "details": "Oefenaar is built per topic menu (app, kruimel, list of Onderwerp objects, domein) and is the single code path for free practice, a series of 10, 'fouten opnieuw', 'gelijkaardige vragen', the repeat bin and Gemengd oefenen (via speel_plan). _stel_vraag draws and handles one ordinary question; _stel_vraag_scherm handles input objects that draw the whole screen themselves (tabel.py); other input objects (rooster, balk, vraagstuk, zinsdelen, werkwoord ...) plug into _stel_vraag through the INVOER table, so calls to their methods are dynamic and show up as unresolved. All logic about correctness, diagnosis, points and storage is delegated to kern (Onderwerp, Sessie, herhaling, selectie, punten, klad.analyseer); this file only decides what to show and which key does what. Very long method: _stel_vraag is ~350 lines of drawing plus a key loop, so read it in the order: set-up, draw (model / obj / lijn / digi / klad), feedback after checking, key handling, checking and second chance, storing the answer. Since 1.3.0 every series is a running series (kern/lopend.py): stored from its first question, its typed keys are replayed when it opens again.",
  "module_docstring": "De Oefenaar: het oefenscherm voor elk onderwerp uit kern/onderwerp.py (vraag → antwoord), in vakken.",
@@ -30,11 +30,12 @@
   },
   {
    "module": "leeravontuur.kern",
-   "names": ["herhaling", "leerjaren", "lopend", "reeks", "selectie"],
+   "names": ["badges", "herhaling", "leerjaren", "lopend", "reeks", "selectie"],
    "alias": null,
    "line": 15,
    "resolves_to": [
     "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/badges.py",
     "leeravontuur/kern/herhaling.py",
     "leeravontuur/kern/leerjaren.py",
     "leeravontuur/kern/lopend.py",
@@ -246,8 +247,8 @@
     {"name": "toon_soort", "line": 420, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [674]},
-    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [766]},
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [704]},
+    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [796]},
     {"caller": "leeravontuur/terminal/curriculum/modi.py::_oefenaar", "lines": [19]},
     {"caller": "leeravontuur/terminal/curriculum/modi.py::_spiek_oefenaar", "lines": [64]},
     {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [25]},
@@ -275,8 +276,8 @@
      "external_calls": ["list"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [674]},
-      {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [766]},
+      {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [704]},
+      {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [796]},
       {"caller": "leeravontuur/terminal/curriculum/modi.py::_oefenaar", "lines": [19]},
       {"caller": "leeravontuur/terminal/curriculum/modi.py::_spiek_oefenaar", "lines": [64]},
       {"caller": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [25]},
@@ -1585,6 +1586,7 @@
      "docstring": "",
      "explanation": "Builds and shows the result: score with a message by percentage, the topic line, the per-theme line for Gemengd oefenen, a note when stopped early, points earned and balance, average time, today's total, then for every mistake the question, what the child wrote, the right answer, the diagnosis and the explanation (fout_regels). Offers keys F (redo mistakes), G (similar), Enter/N (new) and Esc (menu), with click zones for each. Returns the chosen key's action.",
      "calls": [
+      {"target": "leeravontuur/kern/badges.py::melding", "lines": [609]},
       {"target": "leeravontuur/kern/rapporten.py::seconden", "lines": [612]},
       {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.fout_regels", "lines": [623]},
       {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.is_fout", "lines": [617]},
@@ -1592,6 +1594,12 @@
       {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.weetje_van", "lines": [614]}
      ],
      "unresolved_calls": [
+      {
+       "expr": "self.app.nieuwe_badges",
+       "lines": [609],
+       "candidates": ["leeravontuur/terminal/app.py::App.nieuwe_badges"],
+       "candidates_count": 1
+      },
       {
        "expr": "self.app.opslag.punten_saldo",
        "lines": [606],
@@ -1988,7 +1996,7 @@
    "external_calls": ["getattr"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [671]},
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [701]},
     {"caller": "leeravontuur/terminal/curriculum/modi.py::_oefenaar", "lines": [20]},
     {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.reeks", "lines": [543]}
    ]
