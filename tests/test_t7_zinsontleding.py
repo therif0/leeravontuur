@@ -70,7 +70,7 @@ class TestSoortenZinnen(unittest.TestCase):
                 self.assertTrue(SZ.nakijken(v, v.antwoord))
                 for i, opt in enumerate(v.model.opties):
                     if i != v.model.juist:
-                        self.assertFalse(SZ.nakijken(v, opt))
+                        self.assertEqual(SZ.nakijken(v, opt), opt in v.model.ook, v.tekst)
                 self.assertTrue(SZ.uitleg(v) and all(SZ.uitleg(v)))
                 self.assertIn(SZ.kop_op_spiekbrief(v), [t for t, _ in SZ.spiekbrief()])
 

@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/taal/zinnen_bouwen.py",
  "kind": "python",
  "layer": "kern",
- "lines": 377,
- "source_sha256": "6738c894fc1aa49184a513a1731d0d4d7bdf7e61cdfd52998eafa6b33d309382",
+ "lines": 380,
+ "source_sha256": "4939883b21af4ffdc5104bc4fb4f98b04fc51b394e6a7cd9d521521edfaef1ed",
  "purpose": "Zinsontleding+: Soorten zinnen (cards) and Zin bouwen (from the sentence machine).",
  "details": "Soorten zinnen (checked cards, inhoud/taal/zinsontleding/soorten_zinnen.json): soort (statement, question, exclamation on L3; + command on L4+, also sentences whose punctuation misleads), enkel (simple or compound, L5+), ontkennend (niet or geen, L5+), gebiedend (make it a command: the ik-form, L5+). Zin bouwen (kern/taal/zinnenmachine.py: every sentence is already parsed): ordenen (put the shuffled parts in order in a vertical ordering list; the task says the sentence starts with the subject and only patterns with one right order are used, so a right sentence is never marked wrong; with an indirect object the direct object is always indefinite) and verplaatsen (the moving test: 'Put ‘in de tuin’ in front. Which sentence is right?', a choice). Since 1.2.1 Soorten zinnen also has 135 sentences from templates × scenes (kern/kaartjesmaker.py, inhoud/taal/zinsontleding/taferelen.json).",
  "module_docstring": "Zinsontleding+ (Taal T7, 0.61): Soorten zinnen en Zin bouwen.",
@@ -69,9 +69,12 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/kaartjesmaker.py::Sjabloon", "lines": [64, 66, 68, 71, 73, 75, 78, 81, 83]},
+    {
+     "target": "leeravontuur/kern/kaartjesmaker.py::Sjabloon",
+     "lines": [64, 66, 68, 71, 73, 75, 78, 81, 83, 86]
+    },
     {"target": "leeravontuur/kern/kaartjesmaker.py::hoofdletter", "lines": [64, 66, 71, 75]},
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [177, 377]}
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [180, 380]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -144,56 +147,56 @@
   },
   {
    "name": "SOORTEN_ZINNEN",
-   "line": 177,
+   "line": 180,
    "value_type": "Call",
    "value_preview": "SoortenZinnen()",
    "explanation": "The topic object."
   },
   {
    "name": "ORDENEN",
-   "line": 182,
+   "line": 185,
    "value_type": "Tuple",
    "value_preview": "('o_pv_lv', 'o_pv_mv_lv', 'o_pv_nwg', 'o_pv_lv_vd', 'o_pv_mv_lv_vd')",
    "explanation": "The patterns for ordering (they start with the subject: one order)."
   },
   {
    "name": "VERPLAATSEN",
-   "line": 183,
+   "line": 186,
    "value_type": "Tuple",
    "value_preview": "('o_pv_lv_bwb',)",
    "explanation": "The patterns for the moving test."
   },
   {
    "name": "TEKEN",
-   "line": 184,
+   "line": 187,
    "value_type": "Constant",
    "value_preview": "'/'",
    "explanation": "The separator of an order."
   },
   {
    "name": "DENKFOUTEN_ZB",
-   "line": 186,
+   "line": 189,
    "value_type": "Dict",
    "value_preview": "{'zb_begin': 'de zin niet begonnen met het stuk dat de opdracht noemt…",
    "explanation": "Misconceptions of building sentences."
   },
   {
    "name": "TEKST_ZB",
-   "line": 193,
+   "line": 196,
    "value_type": "Dict",
    "value_preview": "{'zb_begin': 'Lees de opdracht nog eens: met welk stuk begint de zin?…",
    "explanation": "Code → what the child sees."
   },
   {
    "name": "SPIEKBRIEF_ZB",
-   "line": 358,
+   "line": 361,
    "value_type": "List",
    "value_preview": "[('Zin bouwen', 'accent'), ('', ''), ('ZIN BOUWEN', 'accent'), (' Een…",
    "explanation": "The cheat sheet lines."
   },
   {
    "name": "ZIN_BOUWEN",
-   "line": 377,
+   "line": 380,
    "value_type": "Call",
    "value_preview": "ZinBouwen()",
    "explanation": "The topic object."
@@ -204,44 +207,44 @@
   {
    "name": "SoortenZinnen",
    "qualname": "SoortenZinnen",
-   "lines": [89, 174],
+   "lines": [92, 177],
    "bases": ["Kaartjes"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'Soorten zinnen' (taal.zinsontleding.soorten), prefix sz.",
    "attributes": [
-    {"name": "id", "line": 90, "scope": "class", "value_preview": "'taal.zinsontleding.soorten'"},
-    {"name": "naam", "line": 91, "scope": "class", "value_preview": "'Soorten zinnen'"},
+    {"name": "id", "line": 93, "scope": "class", "value_preview": "'taal.zinsontleding.soorten'"},
+    {"name": "naam", "line": 94, "scope": "class", "value_preview": "'Soorten zinnen'"},
     {
      "name": "omschrijving",
-     "line": 92,
+     "line": 95,
      "scope": "class",
      "value_preview": "'mededelend, vragend, gebiedend …; niet of geen'"
     },
     {
      "name": "lijst_pad",
-     "line": 93,
+     "line": 96,
      "scope": "class",
      "value_preview": "'taal/zinsontleding/soorten_zinnen.json'"
     },
-    {"name": "prefix", "line": 94, "scope": "class", "value_preview": "'sz'"},
-    {"name": "denkfouten", "line": 95, "scope": "class", "value_preview": "DENKFOUTEN_SZ"},
-    {"name": "DENKFOUT_TEKST", "line": 96, "scope": "class", "value_preview": "TEKST_SZ"},
+    {"name": "prefix", "line": 97, "scope": "class", "value_preview": "'sz'"},
+    {"name": "denkfouten", "line": 98, "scope": "class", "value_preview": "DENKFOUTEN_SZ"},
+    {"name": "DENKFOUT_TEKST", "line": 99, "scope": "class", "value_preview": "TEKST_SZ"},
     {
      "name": "TIPS",
-     "line": 97,
+     "line": 100,
      "scope": "class",
      "value_preview": "{'soort': ['Wat wil de zin? Iets vertellen, iets vragen, ie…"
     },
     {
      "name": "KOP",
-     "line": 108,
+     "line": 111,
      "scope": "class",
      "value_preview": "{'soort': 'SOORTEN ZINNEN', 'enkel': 'ENKELVOUDIG OF SAMENG…"
     },
     {
      "name": "SPIEKBRIEF",
-     "line": 110,
+     "line": 113,
      "scope": "class",
      "value_preview": "[('Soorten zinnen', 'accent'), ('', ''), ('SOORTEN ZINNEN',…"
     }
@@ -252,7 +255,7 @@
      "name": "alle",
      "qualname": "SoortenZinnen.alle",
      "kind": "method",
-     "lines": [145, 146],
+     "lines": [148, 149],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -261,22 +264,22 @@
      "docstring": "",
      "explanation": "The written cards plus the sentences from the scenes (cached).",
      "calls": [
-      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.alle", "lines": [146]},
-      {"target": "leeravontuur/kern/kaartjesmaker.py::schrijf_uit", "lines": [146]},
-      {"target": "leeravontuur/kern/kaartjesmaker.py::taferelen", "lines": [146]}
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.alle", "lines": [149]},
+      {"target": "leeravontuur/kern/kaartjesmaker.py::schrijf_uit", "lines": [149]},
+      {"target": "leeravontuur/kern/kaartjesmaker.py::taferelen", "lines": [149]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen._aantal", "lines": [158]}
+      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen._aantal", "lines": [161]}
      ]
     },
     {
      "name": "gewicht",
      "qualname": "SoortenZinnen.gewicht",
      "kind": "method",
-     "lines": [148, 153],
+     "lines": [151, 156],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -287,8 +290,8 @@
      "docstring": "De taferelen wegen per soort zin even zwaar, hoeveel sjablonen of taferelen er ook zijn.",
      "explanation": "Written cards as usual; the scene sentences weigh equally per kind of sentence.",
      "calls": [
-      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.gewicht", "lines": [150]},
-      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen._aantal", "lines": [153]}
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.gewicht", "lines": [153]},
+      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen._aantal", "lines": [156]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
@@ -299,7 +302,7 @@
      "name": "_aantal",
      "qualname": "SoortenZinnen._aantal",
      "kind": "method",
-     "lines": [156, 158],
+     "lines": [159, 161],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "juist", "kind": "positional", "default": null, "annotation": null}
@@ -309,20 +312,20 @@
      "docstring": "Hoeveel zinnen uit een tafereel van deze soort zijn.",
      "explanation": "How many scene sentences have this answer (cached).",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen.alle", "lines": [158]}
+      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen.alle", "lines": [161]}
      ],
      "unresolved_calls": [],
      "external_calls": ["sum"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen.gewicht", "lines": [153]}
+      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen.gewicht", "lines": [156]}
      ]
     },
     {
      "name": "voor_niveau",
      "qualname": "SoortenZinnen.voor_niveau",
      "kind": "method",
-     "lines": [160, 164],
+     "lines": [163, 167],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -342,7 +345,7 @@
      "name": "tekst",
      "qualname": "SoortenZinnen.tekst",
      "kind": "method",
-     "lines": [166, 174],
+     "lines": [169, 177],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -362,22 +365,22 @@
   {
    "name": "ZinBouwen",
    "qualname": "ZinBouwen",
-   "lines": [237, 355],
+   "lines": [240, 358],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'Zin bouwen' (taal.zinsontleding.bouwen).",
    "attributes": [
-    {"name": "id", "line": 238, "scope": "class", "value_preview": "'taal.zinsontleding.bouwen'"},
-    {"name": "naam", "line": 239, "scope": "class", "value_preview": "'Zin bouwen'"},
+    {"name": "id", "line": 241, "scope": "class", "value_preview": "'taal.zinsontleding.bouwen'"},
+    {"name": "naam", "line": 242, "scope": "class", "value_preview": "'Zin bouwen'"},
     {
      "name": "omschrijving",
-     "line": 240,
+     "line": 243,
      "scope": "class",
      "value_preview": "'de zinsdelen in volgorde, de verplaatsproef'"
     },
-    {"name": "denkfouten", "line": 241, "scope": "class", "value_preview": "DENKFOUTEN_ZB"},
-    {"name": "DENKFOUT_TEKST", "line": 242, "scope": "class", "value_preview": "TEKST_ZB"}
+    {"name": "denkfouten", "line": 244, "scope": "class", "value_preview": "DENKFOUTEN_ZB"},
+    {"name": "DENKFOUT_TEKST", "line": 245, "scope": "class", "value_preview": "TEKST_ZB"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -385,7 +388,7 @@
      "name": "soorten",
      "qualname": "ZinBouwen.soorten",
      "kind": "method",
-     "lines": [244, 246],
+     "lines": [247, 249],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null}
@@ -399,15 +402,15 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.kies_onderwerp", "lines": [249]},
-      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.maak_met", "lines": [255, 256]}
+      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.kies_onderwerp", "lines": [252]},
+      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.maak_met", "lines": [258, 259]}
      ]
     },
     {
      "name": "kies_onderwerp",
      "qualname": "ZinBouwen.kies_onderwerp",
      "kind": "method",
-     "lines": [248, 250],
+     "lines": [251, 253],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
@@ -419,7 +422,7 @@
      "docstring": "",
      "explanation": "Picks a kind weighted by the results.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.soorten", "lines": [249]}
+      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.soorten", "lines": [252]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choices"],
@@ -430,7 +433,7 @@
      "name": "maak_met",
      "qualname": "ZinBouwen.maak_met",
      "kind": "method",
-     "lines": [252, 259],
+     "lines": [255, 262],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -442,9 +445,9 @@
      "docstring": "",
      "explanation": "Makes an ordering or moving question.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.ordenen", "lines": [258]},
-      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.soorten", "lines": [255, 256]},
-      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.verplaatsen", "lines": [259]}
+      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.ordenen", "lines": [261]},
+      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.soorten", "lines": [258, 259]},
+      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.verplaatsen", "lines": [262]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice"],
@@ -455,7 +458,7 @@
      "name": "ordenen",
      "qualname": "ZinBouwen.ordenen",
      "kind": "method",
-     "lines": [262, 278],
+     "lines": [265, 281],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "zb", "kind": "positional", "default": null, "annotation": null},
@@ -467,26 +470,26 @@
      "docstring": "",
      "explanation": "The parts shuffled in an Ordenlijst; the subject starts.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Ordenlijst", "lines": [278]},
-      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [277]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [277]},
-      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.ordenen", "lines": [270]},
-      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::stukken", "lines": [265]},
-      {"target": "leeravontuur/kern/taal/zinnenmachine.py::maak", "lines": [264]}
+      {"target": "leeravontuur/kern/modellen.py::Ordenlijst", "lines": [281]},
+      {"target": "leeravontuur/kern/modellen.py::orden_tekst", "lines": [280]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [280]},
+      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.ordenen", "lines": [273]},
+      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::stukken", "lines": [268]},
+      {"target": "leeravontuur/kern/taal/zinnenmachine.py::maak", "lines": [267]}
      ],
      "unresolved_calls": [],
      "external_calls": [".shuffle", "dict", "list", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.maak_met", "lines": [258]},
-      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.ordenen", "lines": [270]}
+      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.maak_met", "lines": [261]},
+      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.ordenen", "lines": [273]}
      ]
     },
     {
      "name": "verplaatsen",
      "qualname": "ZinBouwen.verplaatsen",
      "kind": "method",
-     "lines": [281, 295],
+     "lines": [284, 298],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "zb", "kind": "positional", "default": null, "annotation": null},
@@ -498,25 +501,25 @@
      "docstring": "",
      "explanation": "Move a part to the front: choose the right sentence (inversion) among wrong ones.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [294]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [293]},
-      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::_klein", "lines": [284]},
-      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::_zin", "lines": [286, 287]},
-      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::stukken", "lines": [283]},
-      {"target": "leeravontuur/kern/taal/zinnenmachine.py::maak", "lines": [282]}
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [297]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [296]},
+      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::_klein", "lines": [287]},
+      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::_zin", "lines": [289, 290]},
+      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::stukken", "lines": [286]},
+      {"target": "leeravontuur/kern/taal/zinnenmachine.py::maak", "lines": [285]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.maak_met", "lines": [259]}
+      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.maak_met", "lines": [262]}
      ]
     },
     {
      "name": "onderwerp_van_sleutel",
      "qualname": "ZinBouwen.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [297, 299],
+     "lines": [300, 302],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -535,7 +538,7 @@
      "name": "lees_vraag",
      "qualname": "ZinBouwen.lees_vraag",
      "kind": "method",
-     "lines": [302, 305],
+     "lines": [305, 308],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -546,7 +549,7 @@
      "docstring": "",
      "explanation": "Reads the order or choice.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [305]}
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [308]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
@@ -557,7 +560,7 @@
      "name": "nakijken",
      "qualname": "ZinBouwen.nakijken",
      "kind": "method",
-     "lines": [307, 310],
+     "lines": [310, 313],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -568,7 +571,7 @@
      "docstring": "",
      "explanation": "Checks it.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::_woorden", "lines": [309]}
+      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::_woorden", "lines": [312]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -579,7 +582,7 @@
      "name": "diagnose",
      "qualname": "ZinBouwen.diagnose",
      "kind": "method",
-     "lines": [312, 314],
+     "lines": [315, 317],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -590,7 +593,7 @@
      "docstring": "",
      "explanation": "(code, text) of the misconception.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.diagnose_code", "lines": [313]}
+      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.diagnose_code", "lines": [316]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -601,7 +604,7 @@
      "name": "diagnose_code",
      "qualname": "ZinBouwen.diagnose_code",
      "kind": "method",
-     "lines": [316, 333],
+     "lines": [319, 336],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -616,14 +619,14 @@
      "external_calls": ["dict", "len", "zip"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.diagnose", "lines": [313]}
+      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.diagnose", "lines": [316]}
      ]
     },
     {
      "name": "uitleg",
      "qualname": "ZinBouwen.uitleg",
      "kind": "method",
-     "lines": [335, 339],
+     "lines": [338, 342],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -642,7 +645,7 @@
      "name": "tips",
      "qualname": "ZinBouwen.tips",
      "kind": "method",
-     "lines": [341, 346],
+     "lines": [344, 349],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -656,14 +659,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.tip", "lines": [349]}
+      {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.tip", "lines": [352]}
      ]
     },
     {
      "name": "tip",
      "qualname": "ZinBouwen.tip",
      "kind": "method",
-     "lines": [348, 349],
+     "lines": [351, 352],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -673,7 +676,7 @@
      "docstring": "",
      "explanation": "The first tip.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.tips", "lines": [349]}
+      {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.tips", "lines": [352]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -684,7 +687,7 @@
      "name": "spiekbrief",
      "qualname": "ZinBouwen.spiekbrief",
      "kind": "method",
-     "lines": [351, 352],
+     "lines": [354, 355],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -702,7 +705,7 @@
      "name": "kop_op_spiekbrief",
      "qualname": "ZinBouwen.kop_op_spiekbrief",
      "kind": "method",
-     "lines": [354, 355],
+     "lines": [357, 358],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -725,7 +728,7 @@
    "name": "stukken",
    "qualname": "stukken",
    "kind": "function",
-   "lines": [202, 215],
+   "lines": [205, 218],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -737,7 +740,7 @@
    "unresolved_calls": [
     {
      "expr": "zin.label_van",
-     "lines": [209],
+     "lines": [212],
      "candidates": ["leeravontuur/kern/taal/zinnen.py::Zin.label_van"],
      "candidates_count": 1
     }
@@ -745,15 +748,15 @@
    "external_calls": ["enumerate"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.ordenen", "lines": [265]},
-    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.verplaatsen", "lines": [283]}
+    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.ordenen", "lines": [268]},
+    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.verplaatsen", "lines": [286]}
    ]
   },
   {
    "name": "_klein",
    "qualname": "_klein",
    "kind": "function",
-   "lines": [218, 221],
+   "lines": [221, 224],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
     {"name": "eerste", "kind": "positional", "default": null, "annotation": null}
@@ -767,14 +770,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.verplaatsen", "lines": [284]}
+    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.verplaatsen", "lines": [287]}
    ]
   },
   {
    "name": "_groot",
    "qualname": "_groot",
    "kind": "function",
-   "lines": [224, 225],
+   "lines": [227, 228],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -787,14 +790,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::_zin", "lines": [234]}
+    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::_zin", "lines": [237]}
    ]
   },
   {
    "name": "_woorden",
    "qualname": "_woorden",
    "kind": "function",
-   "lines": [228, 230],
+   "lines": [231, 233],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -807,14 +810,14 @@
    "external_calls": ["re.sub"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.nakijken", "lines": [309]}
+    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.nakijken", "lines": [312]}
    ]
   },
   {
    "name": "_zin",
    "qualname": "_zin",
    "kind": "function",
-   "lines": [233, 234],
+   "lines": [236, 237],
    "params": [
     {"name": "delen", "kind": "positional", "default": null, "annotation": null},
     {"name": "leesteken", "kind": "positional", "default": "'.'", "annotation": null}
@@ -824,13 +827,13 @@
    "docstring": "",
    "explanation": "The parts glued into a sentence with its punctuation.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::_groot", "lines": [234]}
+    {"target": "leeravontuur/kern/taal/zinnen_bouwen.py::_groot", "lines": [237]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.verplaatsen", "lines": [286, 287]}
+    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::ZinBouwen.verplaatsen", "lines": [289, 290]}
    ]
   }
  ]

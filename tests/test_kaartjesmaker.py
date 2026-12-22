@@ -20,12 +20,12 @@ except ImportError:
 SZ = ZB.SOORTEN_ZINNEN
 TAFERELEN = KM.taferelen("taal/zinsontleding/taferelen.json")
 GEMAAKT = [k for k in SZ.alle() if "patroon" in k]
-TEKEN = {ZB.MEDEDELEND: ".", ZB.VRAGEND: "?", ZB.UITROEPEND: "!", ZB.GEBIEDEND: "."}
+TEKEN = {ZB.MEDEDELEND: ".", ZB.VRAGEND: "?", ZB.UITROEPEND: "!", ZB.GEBIEDEND: ".!"}
 
 
 class TestTaferelen(unittest.TestCase):
     def test_elk_tafereel_is_volledig(self):
-        velden = {"id", "wie", "pv", "rest", "vooraan", "vraagwoord", "weet", "wat", "roep", "bevel"}
+        velden = {"id", "wie", "pv", "rest", "vooraan", "vraagwoord", "weet", "wat", "roep", "bevel", "bevel_roep"}
         self.assertEqual(len({t["id"] for t in TAFERELEN}), len(TAFERELEN))
         for t in TAFERELEN:
             self.assertEqual(set(t) - {"pv_ev"}, velden, t["id"])
@@ -50,11 +50,11 @@ class TestTaferelen(unittest.TestCase):
             self.assertRegex(t["roep"], r"^[^,]+, .*!$")
             self.assertRegex(t["weet"], r" (wie|wat|waar|hoe|hoeveel|of) .*\.$")
 
-    def test_een_bevel_eindigt_op_een_punt(self):
-        """Met een ! kan "uitroepend" ook juist zijn (Zet je helm op!): zo'n zin heeft geen eerlijke vraag."""
+    def test_bij_een_bevel_met_een_uitroepteken_is_uitroepend_ook_juist(self):
+        """Zet je helm op! is gebiedend en uitroepend: allebei tellen ze, en alleen daar."""
         for k in SZ.alle():
-            if k["juist"] == ZB.GEBIEDEND:
-                self.assertTrue(k["zin"].endswith("."), k["zin"])
+            twee = k["juist"] == ZB.GEBIEDEND and k["zin"].endswith("!")
+            self.assertEqual(list(k.get("ook", ())), [ZB.UITROEPEND] if twee else [], k["zin"])
 
     def test_genoeg_patronen_en_vaste_ids(self):
         self.assertGreaterEqual(len({k["patroon"] for k in GEMAAKT if k["leerjaar"] == 3}), 6)
@@ -62,7 +62,7 @@ class TestTaferelen(unittest.TestCase):
                          {f"{s.id}.{t['id']}" for s in ZB.SJABLONEN_SZ for t in TAFERELEN})
         # de herhaalbak van een kind bewaart deze ids: nooit hernoemen
         self.assertEqual([s.id for s in ZB.SJABLONEN_SZ],
-                         ["gewoon", "vooraan", "weet", "janee", "wie", "vraagwoord", "wat", "roep", "bevel"])
+                         ["gewoon", "vooraan", "weet", "janee", "wie", "vraagwoord", "wat", "roep", "bevel", "bevelroep"])
         self.assertLessEqual({"planten", "brood", "boek", "bal", "hond", "soep", "kasteel", "bus", "raam", "fiets", "taart",
                               "poes", "tent", "lied", "sneeuw"}, {t["id"] for t in TAFERELEN})
 
@@ -105,6 +105,21 @@ class TestSoortenZinnenMetTaferelen(unittest.TestCase):
         v = SZ.maak_met(leerlijnen.parameters(SZ.id, "3"), random.Random(1), {"onderwerp": "sz/wie.bestaat_niet"})
         self.assertTrue(v.tekst and SZ.nakijken(v, v.antwoord))
 
+    def test_twee_juiste_antwoorden(self):
+        """Allebei juist, zonder denkfout, en het kind leest dat het andere ook juist was."""
+        for id_ in ("bevelroep.fiets", "sz22"):
+            v = SZ.vraag(SZ.kaartje(id_), random.Random(0))
+            for keuze, ander in ((ZB.GEBIEDEND, ZB.UITROEPEND), (ZB.UITROEPEND, ZB.GEBIEDEND)):
+                self.assertTrue(SZ.nakijken(v, keuze), (id_, keuze))
+                self.assertIsNone(SZ.diagnose(v, keuze), (id_, keuze))
+                self.assertIn(f"{ander} was ook juist", SZ.bij_juist(v, keuze)[0])
+            self.assertRegex(v.verwacht, r"^[a-d]\) een gebiedende zin of [a-d]\) een uitroepende zin$")
+            for keuze in (ZB.MEDEDELEND, ZB.VRAGEND):
+                self.assertFalse(SZ.nakijken(v, keuze), (id_, keuze))
+        v = SZ.vraag(SZ.kaartje("bevel.fiets"), random.Random(0))
+        self.assertFalse(SZ.nakijken(v, ZB.UITROEPEND))
+        self.assertEqual(SZ.bij_juist(v, ZB.GEBIEDEND), [])
+
     def test_diagnose_en_uitleg(self):
         for id_, fout, code in (("wat.taart", ZB.VRAGEND, "zs_eerste_woord"), ("weet.poes", ZB.VRAGEND, "zs_eerste_woord"),
                                 ("bevel.soep", ZB.MEDEDELEND, "zs_teken"), ("bevel.fiets", ZB.MEDEDELEND, "zs_teken")):
@@ -114,6 +129,21 @@ class TestSoortenZinnenMetTaferelen(unittest.TestCase):
 
 
 class TestOpHetScherm(Basis):
+    def test_het_tweede_juiste_antwoord_telt_volledig(self):
+        """Uitroepend bij Zet je helm op!: juist, evenveel punten als gebiedend, en geen kruisje op het scherm."""
+        v = SZ.vraag(SZ.voor_niveau(SZ.kaartje("bevelroep.fiets"), leerlijnen.parameters(SZ.id, "4")), random.Random(0))
+        punten = []
+        for keuze, ander in ((ZB.GEBIEDEND, ZB.UITROEPEND), (ZB.UITROEPEND, ZB.GEBIEDEND)):
+            with vaste_vraag(SZ, v):
+                scherm, app = self.speel([*naar(SZ.id, "Enter", niveau=OK), LETTERS[v.model.opties.index(keuze)], ESC, ESC])
+            self.assertTrue(app.opslag.recente_antwoorden(app.kind.id, SZ.id, 5)[0]["juist"], keuze)
+            self.assertTrue(self.ergens(scherm, f"{ander} was ook juist"), keuze)
+            for soort in (keuze, ander):
+                self.assertFalse(self.ergens(scherm, f"✘ {LETTERS[v.model.opties.index(soort)]}) {soort}"), soort)
+            punten.append(app.opslag.punten_saldo(app.kind.id))
+        self.assertGreater(punten[0], 0)
+        self.assertEqual(punten[0], punten[1])
+
     def test_de_langste_zin_past(self):
         k = max(GEMAAKT, key=lambda k: len(k["zin"]))
         p = leerlijnen.parameters(SZ.id, "4")

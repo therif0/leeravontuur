@@ -3,8 +3,8 @@
  "path": "tests/test_kaartjesmaker.py",
  "kind": "test",
  "layer": "tests",
- "lines": 132,
- "source_sha256": "4faa99f9f71253ecf6c2bc2d5d102ef5dd3cd453c474a14b25c40169abc1b9ea",
+ "lines": 162,
+ "source_sha256": "0e1f2014e0a93fd65bdce3af1c498b3f01606f32d4e72fa054c0640dc1b27f18",
  "purpose": "Tests of the card maker and the scenes of Soorten zinnen (1.2.1).",
  "details": "Walks through every written-out sentence: complete scenes, capital, matching punctuation, no duplicates, fixed ids; enough questions and balance per grade; from grade 4 the option 'gebiedend' is always there; a mistake returns as the same sentence; the longest sentence fits the screen.",
  "module_docstring": "De kaartjesmaker (1.2.1): sjablonen × taferelen voor Soorten zinnen (kern/kaartjesmaker.py).",
@@ -234,8 +234,8 @@
      "called_by": []
     },
     {
-     "name": "test_een_bevel_eindigt_op_een_punt",
-     "qualname": "TestTaferelen.test_een_bevel_eindigt_op_een_punt",
+     "name": "test_bij_een_bevel_met_een_uitroepteken_is_uitroepend_ook_juist",
+     "qualname": "TestTaferelen.test_bij_een_bevel_met_een_uitroepteken_is_uitroepend_ook_juist",
      "kind": "method",
      "lines": [53, 57],
      "params": [
@@ -243,8 +243,8 @@
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "Met een ! kan \"uitroepend\" ook juist zijn (Zet je helm op!): zo'n zin heeft geen eerlijke vraag.",
-     "explanation": "Every command ends with a full stop: with ! 'uitroepend' would be defensible too.",
+     "docstring": "Zet je helm op! is gebiedend en uitroepend: allebei tellen ze, en alleen daar.",
+     "explanation": "A command with ! has two right answers (field ook); every other card has one.",
      "calls": [],
      "unresolved_calls": [
       {
@@ -258,7 +258,7 @@
        "candidates_count": 3
       }
      ],
-     "external_calls": [".assertTrue"],
+     "external_calls": [".assertEqual", "list"],
      "dynamic": [],
      "called_by": []
     },
@@ -285,7 +285,7 @@
   {
    "name": "TestSoortenZinnenMetTaferelen",
    "qualname": "TestSoortenZinnenMetTaferelen",
-   "lines": [70, 113],
+   "lines": [70, 128],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -434,10 +434,59 @@
      "called_by": []
     },
     {
+     "name": "test_twee_juiste_antwoorden",
+     "qualname": "TestSoortenZinnenMetTaferelen.test_twee_juiste_antwoorden",
+     "kind": "method",
+     "lines": [108, 121],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Allebei juist, zonder denkfout, en het kind leest dat het andere ook juist was.",
+     "explanation": "Both answers are right, without a thinking error, and the remark names the other one.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "SZ.bij_juist",
+       "lines": [115, 121],
+       "candidates": [
+        "leeravontuur/kern/frans/cultuur.py::_Cultuur.bij_juist",
+        "leeravontuur/kern/frans/getallen.py::Getallen.bij_juist",
+        "leeravontuur/kern/frans/uit_het_hoofd.py::_VanBuiten.bij_juist",
+        "leeravontuur/kern/frans/woordenschat.py::Woorden.bij_juist",
+        "leeravontuur/kern/kaartjes.py::Kaartjes.bij_juist",
+        "leeravontuur/kern/onderwerp.py::Onderwerp.bij_juist"
+       ],
+       "candidates_count": 6
+      },
+      {"expr": "SZ.diagnose", "lines": [114], "candidates": [], "candidates_count": 64},
+      {
+       "expr": "SZ.kaartje",
+       "lines": [111, 119],
+       "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
+       "candidates_count": 1
+      },
+      {"expr": "SZ.nakijken", "lines": [113, 118, 120], "candidates": [], "candidates_count": 22},
+      {"expr": "SZ.vraag", "lines": [111, 119], "candidates": [], "candidates_count": 12}
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertFalse",
+      ".assertIn",
+      ".assertIsNone",
+      ".assertRegex",
+      ".assertTrue",
+      "random.Random"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_diagnose_en_uitleg",
      "qualname": "TestSoortenZinnenMetTaferelen.test_diagnose_en_uitleg",
      "kind": "method",
-     "lines": [108, 113],
+     "lines": [123, 128],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -447,15 +496,15 @@
      "explanation": "The misconceptions of the misleading sentences.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "SZ.diagnose", "lines": [112], "candidates": [], "candidates_count": 64},
+      {"expr": "SZ.diagnose", "lines": [127], "candidates": [], "candidates_count": 64},
       {
        "expr": "SZ.kaartje",
-       "lines": [111],
+       "lines": [126],
        "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
        "candidates_count": 1
       },
-      {"expr": "SZ.uitleg", "lines": [113], "candidates": [], "candidates_count": 66},
-      {"expr": "SZ.vraag", "lines": [111], "candidates": [], "candidates_count": 12}
+      {"expr": "SZ.uitleg", "lines": [128], "candidates": [], "candidates_count": 66},
+      {"expr": "SZ.vraag", "lines": [126], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertEqual", ".assertTrue", "random.Random"],
      "dynamic": [],
@@ -466,7 +515,7 @@
   {
    "name": "TestOpHetScherm",
    "qualname": "TestOpHetScherm",
-   "lines": [116, 128],
+   "lines": [131, 158],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -475,10 +524,79 @@
    "instantiated_by": [],
    "methods": [
     {
+     "name": "test_het_tweede_juiste_antwoord_telt_volledig",
+     "qualname": "TestOpHetScherm.test_het_tweede_juiste_antwoord_telt_volledig",
+     "kind": "method",
+     "lines": [132, 145],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Uitroepend bij Zet je helm op!: juist, evenveel punten als gebiedend, en geen kruisje op het scherm.",
+     "explanation": "On screen: the second right answer gives the same points and no cross.",
+     "calls": [
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [134]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "SZ.kaartje",
+       "lines": [134],
+       "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "SZ.voor_niveau",
+       "lines": [134],
+       "candidates": [
+        "leeravontuur/kern/frans/voornaamwoorden.py::Vragend.voor_niveau",
+        "leeravontuur/kern/kaartjes.py::Kaartjes.voor_niveau",
+        "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen.voor_niveau"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "SZ.vraag", "lines": [134], "candidates": [], "candidates_count": 12},
+      {
+       "expr": "app.opslag.punten_saldo",
+       "lines": [143],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "app.opslag.recente_antwoorden",
+       "lines": [139],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [138],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertFalse",
+      ".assertGreater",
+      ".assertTrue",
+      ".ergens",
+      "random.Random",
+      "test_schermen.naar",
+      "test_t11_taal.vaste_vraag"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_de_langste_zin_past",
      "qualname": "TestOpHetScherm.test_de_langste_zin_past",
      "kind": "method",
-     "lines": [117, 128],
+     "lines": [147, 158],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -487,13 +605,13 @@
      "docstring": "",
      "explanation": "The longest sentence and all options at 80×24 and 120×40.",
      "calls": [
-      {"target": "leeravontuur/kern/kaartjes.py::opties", "lines": [127]},
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [119]}
+      {"target": "leeravontuur/kern/kaartjes.py::opties", "lines": [157]},
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [149]}
      ],
      "unresolved_calls": [
       {
        "expr": "SZ.voor_niveau",
-       "lines": [120, 127],
+       "lines": [150, 157],
        "candidates": [
         "leeravontuur/kern/frans/voornaamwoorden.py::Vragend.voor_niveau",
         "leeravontuur/kern/kaartjes.py::Kaartjes.voor_niveau",
@@ -501,16 +619,16 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "SZ.vraag", "lines": [120], "candidates": [], "candidates_count": 12},
+      {"expr": "SZ.vraag", "lines": [150], "candidates": [], "candidates_count": 12},
       {
        "expr": "app.opslag.recente_antwoorden",
-       "lines": [125],
+       "lines": [155],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [123],
+       "lines": [153],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",

@@ -53,8 +53,8 @@ class MeerkeuzeInvoer(_Object):
         uit += self.stippenveld(bezig)
         for j, optie in enumerate(self.m.opties):
             teken, rol = ("▸", "bold") if bezig and self.sel == j else (" ", "")
-            if not bezig:  # nagekeken: alleen de juiste en de gekozen optie (zo is er plaats voor de uitleg, 0.48)
-                if j == self.m.juist:
+            if not bezig:  # nagekeken: alleen elke juiste en de gekozen optie (zo is er plaats voor de uitleg, 0.48)
+                if j == self.m.juist or optie in getattr(self.m, "ook", ()):
                     teken, rol = "✔", "goed"
                 elif j == self.gekozen:
                     teken, rol = "✘", "fout"

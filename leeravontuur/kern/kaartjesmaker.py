@@ -22,6 +22,7 @@ class Sjabloon:
     juist: str
     uitleg: str
     fout: dict = field(default_factory=dict)   # de foute keuze → denkfout-code of ""
+    ook: tuple = ()   # keuzes uit fout die ook juist zijn (kern/kaartjes.py)
 
 
 def hoofdletter(tekst):
@@ -35,7 +36,7 @@ def schrijf_uit(sjablonen, taferelen, soort):
         for t in taferelen:
             uit.append({"id": f"{s.id}.{t['id']}", "patroon": s.id, "soort": soort, "leerjaar": s.leerjaar, "zin": s.bouw(t),
                         "juist": s.juist, "fout": dict(s.fout),
-                        "uitleg": s.uitleg})
+                        "uitleg": s.uitleg, "ook": list(s.ook)})
     return tuple(uit)
 
 

@@ -58,8 +58,8 @@ GEWICHT_SOORT = 15   # hoe zwaar de taferelen per soort zin wegen tegenover de g
 
 
 # De velden van een tafereel: wie (het onderwerp), pv, rest, vooraan (een bepaling), vraagwoord; en volledige zinnen die
-# een regel niet kan maken: weet (een vraagwoord in een mededelende zin), wat (Wat een …!), roep (Oei, …!), bevel.
-# Een bevel eindigt hier altijd op een punt: met een ! is "uitroepend" ook te verdedigen (de zes lezers van 1.2.1).
+# een regel niet kan maken: weet (een vraagwoord in een mededelende zin), wat (Wat een …!), roep (Oei, …!), bevel
+# (rustig, met een punt) en bevel_roep (met een !: dan is "uitroepend" ook juist, zeiden de zes lezers van 1.2.1).
 SJABLONEN_SZ = (
     KM.Sjabloon("gewoon", 3, lambda t: KM.hoofdletter(f"{t['wie']} {t['pv']} {t['rest']}."), MEDEDELEND,
                 "Je vertelt iets: een mededelende zin.", {VRAGEND: "", UITROEPEND: ""}),
@@ -83,6 +83,9 @@ SJABLONEN_SZ = (
     KM.Sjabloon("bevel", 4, lambda t: t["bevel"], GEBIEDEND,
                 "Je zegt wat iemand moet doen: een gebiedende zin (een bevel).",
                 {MEDEDELEND: "zs_teken", VRAGEND: "", UITROEPEND: ""}),
+    KM.Sjabloon("bevelroep", 4, lambda t: t["bevel_roep"], GEBIEDEND,
+                "Je zegt wat iemand moet doen (gebiedend), en je roept het uit (uitroepend).",
+                {MEDEDELEND: "", VRAGEND: "", UITROEPEND: ""}, ook=(UITROEPEND,)),
 )
 
 

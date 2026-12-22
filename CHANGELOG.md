@@ -6,7 +6,8 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 - **Taal › Zinsontleding › Soorten zinnen** heeft veel meer zinnen: in het 3de leerjaar 140 in plaats van 20. Ze komen
   uit 15 kleine taferelen (een zieke poes, een zandkasteel, een sneeuwman …), dus elke zin klopt en klinkt gewoon.
 - Vanaf het 4de leerjaar staat *een gebiedende zin* nu bij elke vraag over soorten zinnen als keuze. Vroeger ontbrak ze soms.
-- Een bevel eindigt in deze oefening nu op een punt. Met een uitroepteken (*Ruim je kamer op!*) kon *uitroepend* ook juist zijn.
+- Bij een bevel met een uitroepteken (*Zet je helm op!*) zijn *gebiedend* en *uitroepend* nu allebei juist, met evenveel
+  punten. Het programma zegt erbij dat het andere antwoord ook juist was.
 
 ## 1.2.0 — Klaar om te delen
 Alles wat er sinds 1.0.0 bijkwam, samen nagekeken en beschreven in de handleiding.

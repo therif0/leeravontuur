@@ -6,9 +6,10 @@ regelonderwerpen van Frans (#226).
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** K1 (1.2.1, branch `versie-1.2.1`): gebouwd en nagekeken door zes lezers. Daarna K2 (1.2.2), na "actie".
 - **Wacht op de ontwikkelaar:** "actie" voor K2.
-- **De zes lezers van K1** (22/12): 135 zinnen, 9 andere antwoorden (telkens één lezer tegen vijf: vergissingen). Herschreven:
-  5 bevels en 3 oudere kaartjes met een ! (*uitroepend* kan dan ook) werden rustige bevelen met een punt; *met haar hond*
-  werd *met de hond*. Neem dit mee in K2: een zin moet in elke situatie maar één juist antwoord hebben.
+- **De zes lezers van K1** (22/12): 135 zinnen, 9 andere antwoorden (telkens één lezer tegen vijf: vergissingen). Gekozen door
+  de ontwikkelaar: een bevel met een ! (*Zet je helm op!*) heeft twee juiste antwoorden (veld `ook`), met evenveel punten
+  en de zin dat het andere ook juist was. Daarnaast staat er bij elk tafereel een rustig bevel met een punt. *Met haar
+  hond* werd *met de hond*. Neem dit mee in K2: kan een zin twee antwoorden hebben, geef ze dan allebei.
 - **Bewijs:** `tests/test_kaartjesmaker.py`, `tests/test_t7_zinsontleding.py`, de volledige suite, tmux 80×24.
 - **Valkuilen:** een id van een sjabloon of tafereel nooit hernoemen; een geschrapte zin mag Herhalen niet breken.
 

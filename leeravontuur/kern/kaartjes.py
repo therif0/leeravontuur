@@ -5,6 +5,8 @@ Een kaartje (een object in de JSON-lijst onder "kaartjes") is één vraag, met d
 - `juist`: het juiste antwoord (een tekst), of bij typen een lijst van alle juiste vormen (de eerste wordt getoond);
 - `fout`: {foute keuze of foute vorm: denkfout-code of ""}; bij kiezen zijn dat de andere keuzes (1 tot 3;
   1 alleen bij "welke schrijfwijze is juist?", waar er maar twee schrijfwijzen zijn);
+- `ook` (niet verplicht, bij kiezen): keuzes uit `fout` die ook juist zijn (1.2.1: "Zet je helm op!" is gebiedend en
+  uitroepend). Ze tellen volledig mee, en het kind leest dat het andere antwoord ook juist was;
 - `vorm`: "kies" (een meerkeuze), "typ" of "orden" (T10: `juist` = de stukken in de juiste volgorde, ze komen door
   elkaar in een kolom; na het nakijken staat de kolom in de juiste volgorde); zonder `vorm`: typ als `juist` een
   lijst is, anders kies;
@@ -125,7 +127,7 @@ class Kaartjes(Onderwerp):
             goed = k["juist"]
             boven = [*k["tekst"], ""] if k.get("tekst") else []
             return Vraag(self.id, sleutel, self.tekst(k), goed, "", d, invoer="meerkeuze",
-                         **{x: y for x, y in meerkeuze(opties(k), goed, rng, boven=boven).items() if x != "antwoord"})
+                         **{x: y for x, y in meerkeuze(opties(k), goed, rng, boven=boven, ook=k.get("ook", ())).items() if x != "antwoord"})
         if vorm(k) == "orden":
             juist = juiste(k)
             items = list(juist)
@@ -135,6 +137,12 @@ class Kaartjes(Onderwerp):
                          model=Ordenlijst(items, TEKEN, kolom=True, toon_juist=True), verwacht_tekst=" ".join(juist))
         d["vorm"] = "kaartje"  # het gewone antwoordvak voor één woord (werkwijze.soort_hint: "Typ het woord …")
         return Vraag(self.id, sleutel, self.tekst(k), juiste(k)[0], "", d, invoer="spelling")
+
+    def bij_juist(self, v, getal):
+        """Zijn er twee juiste keuzes (`ook`), dan zegt het programma dat de andere ook juist was."""
+        ook = getattr(v.model, "ook", ())
+        ander = [a for a in (v.antwoord, *ook) if a != getal] if ook else []
+        return [f"En {' en '.join(ander)} was ook juist. Goed gedaan!"] if ander else []
 
     def k(self, v):
         return self.kaartje(v.data["id"])
@@ -153,7 +161,7 @@ class Kaartjes(Onderwerp):
 
     def nakijken(self, v, getal):
         if v.invoer == "meerkeuze":
-            return getal == v.antwoord
+            return getal == v.antwoord or getal in getattr(v.model, "ook", ())   # ook = een tweede juiste keuze
         if v.invoer == "orden":   # de woorden in volgorde: "Ik kom. / Jij gaat." en "Ik kom. Jij gaat." zijn gelijk
             return _woorden(getal) == _woorden(v.antwoord)
         return normaal(getal) in {normaal(a) for a in juiste(self.k(v))}
