@@ -3,8 +3,8 @@
  "path": "docs/tools/scenarios.py",
  "kind": "python",
  "layer": "docs",
- "lines": 1485,
- "source_sha256": "c0b7afd8d79e8fcef1e427d4b611d9d72862ab99d513e9187f07689548e10349",
+ "lines": 1487,
+ "source_sha256": "aa8d0d59800b93716f723f0f2e35d2960533fc0285e435214bdd195fe024f7a8",
  "purpose": "The list of screenshots for the handbook: per image the keys the program receives and when to photograph.",
  "details": "Each function decorated with @scenario(name, ...) receives a Draai object (from schermafdrukken.py) that already stands in the main menu (unless kind=False) and navigates with d.toets/d.wacht and photographs with d.foto(name, title). Keys are tmux key names, ('tekst', text) for typed text and ('klik', row, col) for mouse clicks. The scenario functions are all named `_` (they are only registered, never called by name), so they appear in this map by their line number: the keys are '_@<line of the def>'. Answers are computed from the question text on screen (the fixed random seed LEERAVONTUUR_ZAAD makes questions repeat). Note from CLAUDE.md: these images still show the menus of version 0.19 and are redone in the handbook project. Run via `python3 docs/tools/schermafdrukken.py [prefix]`.",
  "module_docstring": "De schermafdrukken van de handleiding: per beeld welke toetsen het programma krijgt.",
@@ -140,12 +140,12 @@
    "resolves_to": ["leeravontuur/kern/wiskunde/grootheden.py"],
    "internal": true
   },
-  {"module": "json", "names": [], "alias": null, "line": 1400, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 1402, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern.frans",
    "names": ["accenten"],
    "alias": null,
-   "line": 1401,
+   "line": 1403,
    "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/accenten.py"],
    "internal": true
   },
@@ -153,7 +153,7 @@
    "module": "schermafdrukken",
    "names": ["WORTEL"],
    "alias": null,
-   "line": 1402,
+   "line": 1404,
    "resolves_to": [],
    "internal": false
   },
@@ -161,7 +161,7 @@
    "module": "leeravontuur.kern.frans",
    "names": ["accenten"],
    "alias": null,
-   "line": 1414,
+   "line": 1416,
    "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/accenten.py"],
    "internal": true
   }
@@ -277,16 +277,16 @@
       1322,
       1348,
       1356,
-      1363,
-      1407,
-      1425,
-      1433,
-      1440,
-      1451,
-      1458,
-      1465,
-      1472,
-      1481
+      1365,
+      1409,
+      1427,
+      1435,
+      1442,
+      1453,
+      1460,
+      1467,
+      1474,
+      1483
      ]
     }
    ],
@@ -451,16 +451,16 @@
       1322,
       1348,
       1356,
-      1363,
-      1407,
-      1425,
-      1433,
-      1440,
-      1451,
-      1458,
-      1465,
-      1472,
-      1481
+      1365,
+      1409,
+      1427,
+      1435,
+      1442,
+      1453,
+      1460,
+      1467,
+      1474,
+      1483
      ]
     }
    ]
@@ -628,14 +628,14 @@
    "called_by": [
     {
      "caller": "docs/tools/scenarios.py::_",
-     "lines": [186, 275, 295, 369, 430, 444, 524, 548, 570, 610, 793, 869, 881, 985, 1260, 1334, 1416, 1417]
+     "lines": [186, 275, 295, 369, 430, 444, 524, 548, 570, 610, 793, 869, 881, 985, 1260, 1334, 1418, 1419]
     },
     {"caller": "docs/tools/scenarios.py::_opnieuw", "lines": [58]},
     {"caller": "docs/tools/scenarios.py::antwoord", "lines": [51]},
     {"caller": "docs/tools/scenarios.py::breuken_vraag", "lines": [456]},
     {"caller": "docs/tools/scenarios.py::rooster_getallen", "lines": [397]},
     {"caller": "docs/tools/scenarios.py::tafel_antwoord", "lines": [933]},
-    {"caller": "docs/tools/scenarios.py::terug_naar_hoofdmenu", "lines": [1389]},
+    {"caller": "docs/tools/scenarios.py::terug_naar_hoofdmenu", "lines": [1391]},
     {"caller": "docs/tools/scenarios.py::thema_beeld", "lines": [1192]},
     {"caller": "docs/tools/scenarios.py::verhaal", "lines": [759]},
     {"caller": "docs/tools/scenarios.py::vraagregel", "lines": [104]},
@@ -4475,7 +4475,7 @@
    "called_by": [
     {
      "caller": "docs/tools/scenarios.py::_",
-     "lines": [1254, 1268, 1275, 1283, 1291, 1299, 1306, 1316, 1324, 1350, 1358, 1365]
+     "lines": [1254, 1268, 1275, 1283, 1291, 1299, 1306, 1316, 1324, 1350, 1358, 1367]
     }
    ]
   },
@@ -4831,7 +4831,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1357, 1360],
+   "lines": [1357, 1362],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4845,13 +4845,14 @@
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1360],
+     "lines": [1362],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
+    {"expr": "d.toets", "lines": [1360], "candidates": [], "candidates_count": 26},
     {
      "expr": "d.wacht",
-     "lines": [1359],
+     "lines": [1359, 1361],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -4864,7 +4865,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1364, 1368],
+   "lines": [1366, 1370],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4873,24 +4874,24 @@
    "docstring": "",
    "explanation": "Scenario 'taal-tekst-ordenen': Free practice of Tekst ordenen: searches for an ordering question and photographs it.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::taal", "lines": [1365]}
+    {"target": "docs/tools/scenarios.py::taal", "lines": [1367]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1368],
+     "lines": [1370],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1366],
+     "lines": [1368],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [1367],
+     "lines": [1369],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -4907,7 +4908,7 @@
    "name": "frans",
    "qualname": "frans",
    "kind": "function",
-   "lines": [1373, 1384],
+   "lines": [1375, 1386],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null},
     {"name": "domein", "kind": "positional", "default": null, "annotation": null},
@@ -4921,10 +4922,10 @@
    "explanation": "Main menu → Frans → domain → topic (by place) → free practice or a series → level (2 = Normaal).",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "d.toets", "lines": [1376, 1378, 1380, 1381, 1383], "candidates": [], "candidates_count": 26},
+    {"expr": "d.toets", "lines": [1378, 1380, 1382, 1383, 1385], "candidates": [], "candidates_count": 26},
     {
      "expr": "d.wacht",
-     "lines": [1377, 1379, 1382],
+     "lines": [1379, 1381, 1384],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -4934,7 +4935,7 @@
    "called_by": [
     {
      "caller": "docs/tools/scenarios.py::_",
-     "lines": [1409, 1427, 1435, 1442, 1446, 1453, 1460, 1467, 1474, 1483]
+     "lines": [1411, 1429, 1437, 1444, 1448, 1455, 1462, 1469, 1476, 1485]
     }
    ]
   },
@@ -4942,7 +4943,7 @@
    "name": "terug_naar_hoofdmenu",
    "qualname": "terug_naar_hoofdmenu",
    "kind": "function",
-   "lines": [1387, 1395],
+   "lines": [1389, 1397],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4951,13 +4952,13 @@
    "docstring": "",
    "explanation": "Stops (confirming if needed) and goes back through the menus to the main menu.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1389]}
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1391]}
    ],
    "unresolved_calls": [
-    {"expr": "d.toets", "lines": [1388, 1390, 1392, 1394], "candidates": [], "candidates_count": 26},
+    {"expr": "d.toets", "lines": [1390, 1392, 1394, 1396], "candidates": [], "candidates_count": 26},
     {
      "expr": "d.wacht",
-     "lines": [1391, 1393, 1395],
+     "lines": [1393, 1395, 1397],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -4965,34 +4966,34 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::_", "lines": [1445]}
+    {"caller": "docs/tools/scenarios.py::_", "lines": [1447]}
    ]
   },
   {
    "name": "_met_accent",
    "qualname": "_met_accent",
    "kind": "function",
-   "lines": [1398, 1404],
+   "lines": [1400, 1406],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "Nederlands woord (zoals in de vraag) → het Franse woord, alleen voor woorden met een accent.",
    "explanation": "Dutch word → French word, only for words with an accent (from the Frans word list).",
    "calls": [
-    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [1404]}
+    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [1406]}
    ],
    "unresolved_calls": [],
    "external_calls": [".read_text", "json.loads"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::_", "lines": [1413]}
+    {"caller": "docs/tools/scenarios.py::_", "lines": [1415]}
    ]
   },
   {
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1408, 1422],
+   "lines": [1410, 1424],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -5001,28 +5002,28 @@
    "docstring": "",
    "explanation": "Scenario 'frans-woordenschat': Frans Schrijven en typen: photographs a typing question with the letters to click, then searches for a word with an accent and photographs the accent help.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::_met_accent", "lines": [1413]},
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1409]},
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1416, 1417]},
-    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [1418]}
+    {"target": "docs/tools/scenarios.py::_met_accent", "lines": [1415]},
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1411]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1418, 1419]},
+    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [1420]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1412, 1422],
+     "lines": [1414, 1424],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [1418, 1421], "candidates": [], "candidates_count": 26},
+    {"expr": "d.toets", "lines": [1420, 1423], "candidates": [], "candidates_count": 26},
     {
      "expr": "d.wacht",
-     "lines": [1410, 1419],
+     "lines": [1412, 1421],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [1411],
+     "lines": [1413],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -5039,7 +5040,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1426, 1430],
+   "lines": [1428, 1432],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -5048,24 +5049,24 @@
    "docstring": "",
    "explanation": "Scenario 'frans-getallen': Frans getallen: searches for septante or nonante (as in Belgium) and photographs it.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1427]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1429]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1430],
+     "lines": [1432],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1428],
+     "lines": [1430],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [1429],
+     "lines": [1431],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -5082,7 +5083,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1434, 1437],
+   "lines": [1436, 1439],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -5091,18 +5092,18 @@
    "docstring": "",
    "explanation": "Scenario 'frans-lidwoord': Free practice of le, la, un, une: photographs choosing the article.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1435]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1437]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1437],
+     "lines": [1439],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1436],
+     "lines": [1438],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -5115,7 +5116,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1441, 1448],
+   "lines": [1443, 1450],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -5124,19 +5125,19 @@
    "docstring": "",
    "explanation": "Scenario 'frans-werkwoorden': Verbs in -er step by step (first 'who does it?'), then back to the main menu and photographs conjugating in a table.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1442, 1446]},
-    {"target": "docs/tools/scenarios.py::terug_naar_hoofdmenu", "lines": [1445]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1444, 1448]},
+    {"target": "docs/tools/scenarios.py::terug_naar_hoofdmenu", "lines": [1447]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1444, 1448],
+     "lines": [1446, 1450],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1443, 1447],
+     "lines": [1445, 1449],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -5149,7 +5150,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1452, 1455],
+   "lines": [1454, 1457],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -5158,18 +5159,18 @@
    "docstring": "",
    "explanation": "Scenario 'frans-voornaamwoorden': Free practice of mon, ma, mes: photographs choosing the possessive.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1453]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1455]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1455],
+     "lines": [1457],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1454],
+     "lines": [1456],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -5182,7 +5183,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1459, 1462],
+   "lines": [1461, 1464],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -5191,18 +5192,18 @@
    "docstring": "",
    "explanation": "Scenario 'frans-zin-bouwen': Free practice of Zinnen maken: photographs ordering the pieces.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1460]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1462]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1462],
+     "lines": [1464],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1461],
+     "lines": [1463],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -5215,7 +5216,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1466, 1469],
+   "lines": [1468, 1471],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -5224,18 +5225,18 @@
    "docstring": "",
    "explanation": "Scenario 'frans-lezen': Korte teksten (a series): photographs the French text at the top and the question in Dutch.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1467]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1469]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1469],
+     "lines": [1471],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1468],
+     "lines": [1470],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -5248,7 +5249,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1473, 1478],
+   "lines": [1475, 1480],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -5257,19 +5258,19 @@
    "docstring": "",
    "explanation": "Scenario 'frans-cultuur': Cultuur België (a series, where the fact stays until Enter): answers a and photographs the fact after the answer.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1474]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1476]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1478],
+     "lines": [1480],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [1476], "candidates": [], "candidates_count": 26},
+    {"expr": "d.toets", "lines": [1478], "candidates": [], "candidates_count": 26},
     {
      "expr": "d.wacht",
-     "lines": [1475],
+     "lines": [1477],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -5282,7 +5283,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1482, 1485],
+   "lines": [1484, 1487],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -5291,18 +5292,18 @@
    "docstring": "",
    "explanation": "Scenario 'frans-van-buiten': Van buiten leren (a series only): photographs 'Je me présente', the text with gaps, one gap at a time.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1483]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1485]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1485],
+     "lines": [1487],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1484],
+     "lines": [1486],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
