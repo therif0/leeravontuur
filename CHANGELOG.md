@@ -9,6 +9,7 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 - **De leerstof naast een vraag is korter:** een lang blad toont enkel het stuk dat bij de vraag hoort. De hele leerstof staat nog altijd op `F1`.
 - **Getallenkennis:** elke soort vraag (meer en minder, hoeveel verschil, keer en deel, de spin) heeft haar eigen stuk in de leerstof.
 - De handleiding toont de schermen op de nieuwe grootte.
+- **Voor de ontwikkelaar:** `tools/uitgave.sh` en `tools/uitgave.ps1` zetten de ontbrekende tags; GitHub maakt daarna zelf de release.
 
 ## 1.4.2 — Bladeren in plaats van scrollen
 - **Wat het kind leest, staat overal op pagina's**, zoals in een boek: leesteksten (Nederlands en Frans), de leerstof, *Wat ging er mis?*,

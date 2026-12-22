@@ -6,17 +6,22 @@ from pathlib import Path
 
 
 def release_notities(changelog, versie):
-    """Geef (titel, tekst) van exact één versie-sectie."""
+    """(titel, tekst) van een versie. Een tussenversie (1.4.0) neemt de herstelversies sinds de vorige tussenversie mee
+    (1.3.1, 1.3.2 …): die krijgen zelf geen release."""
     regels = changelog.splitlines()
     kop = re.compile(rf"^## {re.escape(versie)}(?:\s+.*)?$")
     begin = next((i for i, regel in enumerate(regels) if kop.fullmatch(regel)), None)
     if begin is None:
         raise ValueError(f"Geen changelog-sectie voor versie {versie}.")
 
-    einde = next((i for i in range(begin + 1, len(regels)) if regels[i].startswith("## ")), len(regels))
-    tekst = "\n".join(regels[begin + 1:einde]).strip()
+    koppen = [i for i in range(begin + 1, len(regels)) if regels[i].startswith("## ")] + [len(regels)]
+    tekst = "\n".join(regels[begin + 1:koppen[0]]).strip()
     if not tekst:
         raise ValueError(f"De changelog-sectie voor versie {versie} is leeg.")
+    if versie.endswith(".0"):
+        herstel = re.compile(r"^## \d+\.\d+\.(?!0\b)\d+")
+        einde = next(i for i in koppen if i == len(regels) or not herstel.match(regels[i]))
+        tekst = "\n".join(regels[begin + 1:einde]).strip()
     return regels[begin][3:].strip(), tekst
 
 

@@ -1428,7 +1428,7 @@ def _(d):
 def _(d):
     frans(d, 1, 9)
     d.wacht("Vrij oefenen")
-    d.zoek(r"Welk getal is ‘(septante|nonante)", OPNIEUW)
+    d.zoek(r"‘(septante|nonante)[^’]*’", OPNIEUW)
     d.foto("frans-getallen", "De getallen: septante en nonante, zoals in België")
 
 

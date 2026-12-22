@@ -52,6 +52,7 @@ Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
 Een fout die het kind merkt, gaat altijd voor.
 
 ## Voor de ontwikkelaar
-- **Releases:** één script voor het weekend (bash, Linux) en één voor de week (PowerShell, Windows), in `tools/`.
+- **Releases:** in het weekend `bash tools/uitgave.sh --takken` (Linux), in de week
+  `powershell -ExecutionPolicy Bypass -File tools\uitgave.ps1 --takken` (Windows). Met `--proef` erbij zie je eerst wat er gebeurt.
 - Nakijken wat alleen op een echte computer kan: `docs/testlijst.md`.
 - De officiële Franse woordenlijst (Bijlage 1, #161): zonder die lijst blijven de woordthema's zoals ze zijn.

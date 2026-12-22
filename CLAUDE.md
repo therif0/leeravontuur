@@ -98,11 +98,11 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
   `main` wordt nooit herschreven.
 - Elke fase of verbetering op een eigen branch vanaf `main` (bv. `fase-13-werkwoorden`), met een pull request.
 - Claude doet het releasebeheer: samenvoegen in `main` zodra de CI groen is en de ontwikkelaar akkoord geeft (merge-commit,
-  geen squash), daarna de samengevoegde branch verwijderen.
+  geen squash).
 - Elke versie: `VERSIE` in `leeravontuur/__init__.py`, een stukje in `CHANGELOG.md` in gewone taal, README bijwerken.
-- Een release alleen bij een hoofd- of tussenversie (`X.0.0`, `0.Y.0`), niet bij een herstelversie (`0.34.1`). Na het
-  samenvoegen maakt Claude de tag `vX.Y.Z` op `main` en de GitHub-release met de tekst uit de changelog, inclusief de
-  herstelversies sinds de vorige release.
+- Een release alleen bij een hoofd- of tussenversie (`X.0.0`, `X.Y.0`), niet bij een herstelversie (`1.3.1`). De ontwikkelaar start daarvoor
+  `tools/uitgave.sh` (Linux) of `tools/uitgave.ps1` (Windows): dat zet de ontbrekende tags op `main` en ruimt met `--takken` de samengevoegde
+  branches op. GitHub bouwt dan zelf de zip en de release, met de herstelversies sinds de vorige tussenversie erbij.
 - De handleiding (`docs/handleiding/`) wordt niet per versie herschreven, maar in één handleidingproject (een
   volledige test van alle functies + de handleiding voor kind, ouder en coach), als de ontwikkelaar dat vraagt. Tot dan:
   - een nieuw onderwerp komt in `NOG_TE_BESCHRIJVEN` in `tests/test_handleiding.py`;

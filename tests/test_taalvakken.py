@@ -67,7 +67,7 @@ class TestZinsdelenInVakken(Basis):
         self.assertIn("Maak er een vraag van", laatste(scherm, "┤ Tip 1 van 2 ├"))
         tip2 = laatste(scherm, "┤ Tip 2 van 2 ├")
         self.assertIn("┤ F1 leerstof ├", tip2)
-        self.assertIn("Nog eens F1:", tip2)
+        self.assertIn("eens F1: de leerstof.", tip2)
         self.assertTrue(self.ergens(scherm, "› Leerstof"))  # F1 na de laatste tip: de hele spiekbrief
 
     def test_na_het_nakijken_de_ontleding_en_de_uitleg(self):

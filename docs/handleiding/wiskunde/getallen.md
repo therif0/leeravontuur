@@ -207,7 +207,8 @@ GETALLENKENNIS
   De plaatsen: T = 10 · H = 100 · D = 1 000 · TD = 10 000 · HD = 100 000
   Tel de nullen: H heeft er 2, D 3, TD 4, HD 5.
   25 H = 2 500 · 35 D = 35 000 · 4 TD = 40 000 · 5 HD = 500 000
-  Meer dan en minder dan: zoek je het grote of het kleine getal?
+
+Meer dan en minder dan: zoek je het grote of het kleine getal?
   25 000 minder dan 100 000 is …    100 000 − 25 000 = 75 000 (kleiner)
   25 000 meer dan 60 000 is …       60 000 + 25 000 = 85 000 (groter)
   Pas op! Staat "is" vooraan? Dan is het net omgekeerd:
@@ -216,9 +217,11 @@ GETALLENKENNIS
   Twijfel je? Zet beide getallen op de getallenlijn.
   Controle: zet je antwoord terug in de zin.
   75 000 is 25 000 minder dan 100 000? Klopt!
-  Hoeveel verschil?
+
+Hoeveel verschil?
   100 000 is … TD meer dan 60 000:  100 000 − 60 000 = 40 000 = 4 TD
-  Keer, dubbel, helft, deel
+
+Keer, dubbel, helft, deel
   75 000 is … keer 25 000:  25 000, 50 000, 75 000 → 3 keer
   80 000 is het dubbel van …:  80 000 : 2 = 40 000
   40 000 is de helft van …:  2 × 40 000 = 80 000
@@ -227,13 +230,15 @@ GETALLENKENNIS
   2 keer 25 000 en 1 keer 20 000 is samen …:  50 000 + 20 000 = 70 000
   100 000 is … meer dan 3 keer 25 000:  eerst 3 × 25 000 = 75 000,
     dan 100 000 − 75 000 = 25 000
-  Handige getallen om te onthouden
+
+Handige getallen om te onthouden
   25 000 + 75 000 = 100 000 · 4 × 25 000 = 100 000
   20 000 + 80 000 = 100 000 · 5 × 20 000 = 100 000
   Kleiner: 250 + 750 = 1 000 · 2 500 + 7 500 = 10 000
   Groter: 250 000 + 750 000 = 1 000 000
   Met kommagetallen net zo: 0,25 + 0,75 = 1 · 4 × 0,25 = 1 · 5 × 0,2 = 1
-  De spin: één getal in het midden, elke poot zegt het anders.
+
+De spin: één getal in het midden, elke poot zegt het anders
   Rond 50 000:  50 000 minder dan 100 000 · 2 keer 25 000
     de helft van 100 000 · 20 000 en 20 000 en 10 000
     5 D minder dan 55 000
