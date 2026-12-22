@@ -35,6 +35,12 @@ class TestGenoegVragen(unittest.TestCase):
             if k["soort"] == "voegwoord":
                 self.assertIn(k["fout"].get("en"), (None, "zv_volgorde"), k["id"])
 
+    def test_een_juist_voegwoord_is_ook_vaak_een_foute_keuze(self):
+        """Anders leert een kind: staat 'en' erbij, dan is het altijd juist (de ontwikkelaar, 22/12/2026)."""
+        ks = ZINNEN_VERBINDEN.kaartjes(leerlijnen.parameters(ZINNEN_VERBINDEN.id, "3"))
+        for woord in {k["juist"].lower() for k in ks}:
+            self.assertGreaterEqual(sum(woord in map(str.lower, k["fout"]) for k in ks), 5, woord)
+
     def test_een_fout_komt_terug_als_dezelfde_vraag(self):
         for o in AANGEVULD:
             for jaar in ("3", "6"):

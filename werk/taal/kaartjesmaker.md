@@ -10,6 +10,9 @@ regelonderwerpen van Frans (#226).
 - **De zes lezers van K2** (22/12): 62 vragen (33 nieuwe, 29 oudere van leerjaar 3), 1 ander antwoord op 372 (een vergissing).
   Bij 5 vragen was een foute keuze toch te verdedigen; die keuze of de vraag is vervangen: zv01, zv08, zv101, zv102, ts05.
   Neem dit mee in K3: *of* en *want* kunnen vaker dan je denkt; een keuze die op de woordvolgorde strandt, is veiliger.
+- **Evenwicht** (de ontwikkelaar, 22/12): *en* was 6 keer juist en maar 1 keer een foute keuze. Nu is elk juist voegwoord van
+  leerjaar 3 ook minstens 5 keer een foute keuze (een test bewaakt het). *Omdat* en *dus* zijn er alleen een foute keuze:
+  in K4 ook zinnen waar ze juist zijn (voorstel).
 - **De zes lezers van K1** (22/12): 135 zinnen, 9 andere antwoorden (telkens één lezer tegen vijf: vergissingen). Gekozen door
   de ontwikkelaar: een bevel met een ! (*Zet je helm op!*) heeft twee juiste antwoorden (veld `ook`), met evenveel punten
   en de zin dat het andere ook juist was. Daarnaast staat er bij elk tafereel een rustig bevel met een punt. *Met haar
