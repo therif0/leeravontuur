@@ -7,38 +7,34 @@ from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import leerlijnen
 from leeravontuur.kern.onderwerp import ONDERWERPEN
 from leeravontuur.kern.taal.schrijven import TEKST_ORDENEN, ZINNEN_VERBINDEN
-from leeravontuur.kern.taal.woordenschat import TAAL_EN_MENSEN, UITDRUKKINGEN
+from leeravontuur.kern.taal.woordenschat import SYNONIEMEN, TAAL_EN_MENSEN, UITDRUKKINGEN, WOORDEN_MAKEN
 
-MINSTENS = 30   # drie reeksen van 10 zonder herhaling
-RUIM = 60       # ronde 2 (1.2.4): de zes onderwerpen die het kleinst waren
-RUIME = ("taal.zinsontleding.soorten", "taal.zinsontleding.verbinden", "taal.woordenschat.taal_en_mensen",
-         "taal.lezen.ordenen", "taal.lezen.tekstsoorten", "taal.spelling.leenwoorden")
-AANGEVULD = (ZINNEN_VERBINDEN, TAAL_EN_MENSEN, TEKST_ORDENEN, UITDRUKKINGEN)   # kaartjes; Soorten zinnen: tests/test_kaartjesmaker.py
+MINSTENS = 60   # zes reeksen van 10 zonder herhaling (30 in ronde 1; sinds 1.2.5 haalt elk onderwerp van Taal 60)
+# kaartjes; Soorten zinnen: tests/test_kaartjesmaker.py
+AANGEVULD = (ZINNEN_VERBINDEN, TAAL_EN_MENSEN, TEKST_ORDENEN, UITDRUKKINGEN, SYNONIEMEN, WOORDEN_MAKEN)
 JAREN = ("3", "4", "5", "6", "m1")
 
 
 class TestGenoegVragen(unittest.TestCase):
-    def test_minstens_dertig_verschillende_vragen_per_leerjaar(self):
+    def test_genoeg_verschillende_kaartjes_per_leerjaar(self):
         for o in AANGEVULD:
             for jaar in JAREN:
                 vragen = {(o.tekst(k), str(k["juist"])) for k in o.kaartjes(leerlijnen.parameters(o.id, jaar))}
                 self.assertGreaterEqual(len(vragen), MINSTENS, (o.id, jaar))
 
     def test_heel_taal_heeft_genoeg_vragen_per_leerjaar(self):
-        """Wat het kind echt krijgt (maak_met), voor elk onderwerp van Taal, ook een nieuw (#158): 30, of 60 na ronde 2."""
+        """Wat het kind echt krijgt (maak_met), voor elk onderwerp van Taal, ook een nieuw (#158)."""
         taal = [o for id_, o in ONDERWERPEN.items() if id_.startswith("taal.")]
         self.assertGreater(len(taal), 20)
-        self.assertLessEqual(set(RUIME), {o.id for o in taal})
         for o in taal:
-            minstens = RUIM if o.id in RUIME else MINSTENS
             for jaar in JAREN:
                 p, rng, vragen = leerlijnen.parameters(o.id, jaar), random.Random(1), set()
                 for _ in range(3000):
                     v = o.maak_met(p, rng)
                     vragen.add((v.tekst, str(v.antwoord)))
-                    if len(vragen) >= minstens:
+                    if len(vragen) >= MINSTENS:
                         break
-                self.assertGreaterEqual(len(vragen), minstens, (o.id, jaar))
+                self.assertGreaterEqual(len(vragen), MINSTENS, (o.id, jaar))
 
     def test_begin_midden_en_slot_in_evenwicht(self):
         """Leerjaar 3: geen van de drie antwoorden komt veel vaker voor, zodat gokken niet loont."""

@@ -1,16 +1,18 @@
 # De kaartjesmaker: meer verschillende vragen zonder elk kaartje apart te schrijven
 
-**Status:** in aanbouw ("actie" voor K1 tot K4 op 22/12/2026). Lost #158 op en legt de basis voor de
+**Status:** in aanbouw ("actie" voor K1 tot K5 op 22/12/2026). Lost #158 op en legt de basis voor de
 regelonderwerpen van Frans (#226).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** K4 (1.2.4, branch `versie-1.2.4`, gestapeld op 1.2.3): 30 rijen Zinnen verbinden, 30 Taal en mensen, 31 Tekst ordenen,
+- **Nu:** K5 (1.2.5, branch `versie-1.2.5`, gestapeld op 1.2.4): de thesaurus (80 woorden, 160 vragen), 10 groepen, 29
+  Uitdrukkingen, 26 Woorden maken en 13 Hoofdletters. Heel Taal haalt 60 per leerjaar; één regel in de test bewaakt het.
+- **Wacht op de ontwikkelaar:** de antwoorden van de lezers op K4 (157 vragen) en K5 (225 vragen), en per fase zelf 20 vragen
+  lezen. Eerst 1.2.4 samenvoegen, dan 1.2.5.
+- **K4 is gebouwd** (1.2.4, branch `versie-1.2.4`, gestapeld op 1.2.3): 30 rijen Zinnen verbinden, 30 Taal en mensen, 31 Tekst ordenen,
   15 Leenwoorden en 17 stukjes (51 vragen) Tekstsoorten. Elk van de zes onderwerpen haalt 60 per leerjaar (een test bewaakt het).
 - **Afwijking van het plan:** 17 stukjes in plaats van 10. Leerjaar 6 krijgt alleen de stukjes van 5 en 6 en stond op 41;
   daarom 7 stukjes op het niveau van leerjaar 5.
 - **Omdat en dus** zijn in leerjaar 3 nu ook juist (7 en 6 zinnen), het voorstel uit K2.
-- **Wacht op de ontwikkelaar:** de antwoorden van de lezers op K4 (157 vragen) en zelf 20 vragen lezen. Dan samenvoegen.
-- **Nog onder de 60 in leerjaar 3**, buiten deze zes: Synoniemen 31, Uitdrukkingen 32, Woorden maken 36, Hoofdletters 54.
 - **K3 is klaar** (1.2.3, branch `versie-1.2.3`, gestapeld op 1.2.2): 18 rijen Tekst ordenen, 10 Leenwoorden, 4 stukjes (12 vragen)
   Tekstsoorten en 8 Uitdrukkingen. Die laatste stond niet in het plan: de meting gaf 24 in leerjaar 3. K1 en K2 zijn nagekeken.
 - **De zes lezers van K3** (22/12): 90 vragen (48 nieuwe, 42 oudere), 1 ander antwoord op 540 (een vergissing). Aangepast: een zin
@@ -37,6 +39,18 @@ regelonderwerpen van Frans (#226).
    Copilot en/of Claude, en plakt hun antwoorden in de chat. Zij nemen de plaats in van een reviewer-agent. Daarna leest
    de ontwikkelaar zelf 20 vragen per fase.
 4. **Herhalen: dezelfde zin**, zoals nu. Een test bewaakt dat elke nieuwe vraag na een fout ook echt terugkomt.
+
+## De thesaurus (K5)
+De ontwikkelaar (22/12/2026): een thesaurus, dan zijn er ook tegenstellingen; zelf gemaakt, met een leerjaar per woord, 80 woorden.
+- **Waarom een eigen lijst.** Open Dutch WordNet is gratis en telt ongeveer 54 000 woorden, maar maar 342 verbanden tussen
+  tegenstellingen. Van 15 gewone woorden hadden er 4 een bruikbaar synoniem en 1 een tegenstelling. De licentie (CC BY-SA 4.0)
+  vraagt bovendien om een aangepaste lijst onder dezelfde licentie te delen.
+- **Een regel = één betekenis** in `inhoud/taal/woordenschat/thesaurus.json`: `id, leerjaar, woord, zin, zelfde, omgekeerd, ander`.
+  *Oud* bij opa (*jong*) en *oud* bij een fiets (*nieuw*) zijn twee regels.
+- **Twee vragen per regel.** Het juiste antwoord van de ene is de denkfout van de andere; `ander` is geen van beide.
+- **Evenwicht.** De thesaurus weegt samen evenveel als de geschreven synoniemen en tegenstellingen, hoeveel woorden er ook
+  bijkomen. Zo blijven de trappen, het overkoepelende woord en de nuance aan bod komen.
+- **Valkuil:** een woord dat op de spiekbrief of in een tip staat, mag geen antwoord zijn (een test bewaakt het).
 
 ## Waarom
 Een kind van het 3de leerjaar ziet in sommige onderwerpen van Taal na 1 of 2 reeksen van 10 dezelfde vragen terug.
@@ -167,7 +181,7 @@ Sla geen enkele vraag over. Twijfel je, zeg dat dan: gok niet.
   migratie, geen wijziging aan het menu.
 
 ## Bewaking (tests)
-- Elk onderwerp van Taal: minstens 30 verschillende vragen per leerjaar (na ronde 2: 60 voor deze zes), en bij
+- Elk onderwerp van Taal: minstens 60 verschillende vragen per leerjaar (30 na ronde 1), en bij
   sjablonen minstens 6 patronen. Een onderwerp dat bewust een kleine lijst heeft, staat met de reden in de test.
 - Elke rij: alle velden, geen dubbele id of vraag, het juiste antwoord niet bij de foute, past in 80×24.
 - Herhalen: elke nieuwe vraag kan in de herhaalbak en komt terug als dezelfde zin.
@@ -180,6 +194,7 @@ Sla geen enkele vraag over. Twijfel je, zeg dat dan: gok niet.
 | K2 | 1.2.2 | De matrix voor Zinnen verbinden en Taal en mensen |
 | K3 | 1.2.3 | De matrix voor Tekst ordenen, Leenwoorden en Tekstsoorten; de test op 30 voor heel Taal; #158 dicht |
 | K4 | 1.2.4 | Ronde 2: nog eens 30 erbij, op dezelfde manier nagekeken |
+| K5 | 1.2.5 | De thesaurus voor Synoniemen, en Uitdrukkingen, Woorden maken en Hoofdletters; 60 voor heel Taal |
 | later | januari | Frans (#226): de regelonderwerpen met A, de rest met B; een eigen werkbestand |
 
 Per fase: een pull request, de CSV voor de drie lezers, en samenvoegen pas als hun opmerkingen verwerkt zijn.

@@ -4,7 +4,7 @@ figuurlijk-taalgebruik.md en taalgebruik.md). Zonder curses.
 Vier onderwerpen uit nagekeken lijsten van kaartjes (kern/kaartjes.py):
 - Synoniemen en tegenstellingen (`wb`, inhoud/taal/woordenschat/betekenis.json): synoniem en tegenstelling in een zin,
   de trappen van vergelijking (typen), het overkoepelende woord, welk woord hoort er niet bij, de betekenis uit de zin,
-  de nuance;
+  de nuance. Sinds 1.2.5 ook uit onze thesaurus (thesaurus.json, kern/kaartjesmaker.py): per woord twee vragen;
 - Woorden maken (`wv`, woorden_maken.json): plakken (typen), wat is het (het laatste deel), wat betekent het,
   grondwoord/voor-/achtervoegsel, een woord maken (typen), de tussenletters -en- en -s-.
 Synoniemen en tegenstellingen worden gekozen, nooit getypt: er zijn bijna altijd meer juiste woorden. De foute keuzes
@@ -16,7 +16,10 @@ zijn denkfouten (het omgekeerde, hetzelfde, een andere betekenis van het woord).
   lichaamstaal, taalfamilie, taal in de wereld. Tussentaal alleen herkennen: nooit het juiste antwoord op "hoe zeg je het".
 """
 
-from ..kaartjes import Kaartjes, juiste, normaal
+from functools import lru_cache
+
+from .. import kaartjesmaker as KM
+from ..kaartjes import Kaartjes, juiste, laad_lijst, normaal
 from ..werkwijze import met_punt
 
 DENKFOUTEN_WB = {
@@ -58,6 +61,9 @@ TEKST_WV = {
     "wv_tussen_s": "Een tussen-s schrijf je alleen als je ze hoort.",
     "wv_tussen_uniek": "Is er maar één van (de zon)? Dan schrijf je geen n.",
 }
+
+
+THESAURUS = "taal/woordenschat/thesaurus.json"
 
 
 def _q(woord):
@@ -121,6 +127,25 @@ class SynoniemenTegenstellingen(Kaartjes):
         ("  Lijkt het op een woord dat je kent?", ""),
         ("  Zet je antwoord in de zin: klopt de zin nog?", ""),
     ]
+
+    @lru_cache(maxsize=None)
+    def alle(self):
+        return super().alle() + KM.uit_thesaurus(laad_lijst(THESAURUS, "families"))
+
+    def gewicht(self, k, p):
+        """De thesaurus weegt samen even zwaar als de geschreven synoniemen en tegenstellingen, hoeveel woorden er ook
+        in staan: zo blijven ook de trappen, het overkoepelende woord en de nuance aan bod komen."""
+        w = super().gewicht(k, p)
+        return w * self._deel(p["max_leerjaar"]) if "patroon" in k else w
+
+    @lru_cache(maxsize=None)
+    def _deel(self, max_leerjaar):
+        """Het gewicht van de geschreven synoniemen en tegenstellingen, gedeeld door dat van de thesaurus."""
+        p = {"max_leerjaar": max_leerjaar, "soorten": ("synoniem", "tegenstelling")}
+        som = {True: 0.0, False: 0.0}
+        for k in self.kaartjes(p):
+            som["patroon" in k] += super().gewicht(k, p)
+        return som[False] / som[True]
 
     def tekst(self, k):
         s = k["soort"]
