@@ -68,18 +68,21 @@ def eerste_start(app):
     return True
 
 
-def vraag_moeilijk(app, kruimel=("Leeravontuur",)):
-    """Elk kind (ook een bestaand): één keer *Wat vind je moeilijk?*. Esc = niets aanvinken (dan vraagt het niet
-    opnieuw)."""
-    if not OB.moeilijk_vragen(app.inst):
+def vraag_moeilijk(app, kruimel=("Leeravontuur",), zelf=False):
+    """Elk kind (ook een bestaand): één keer *Wat vind je moeilijk?*. Esc = overslaan (dan vraagt het niet opnieuw).
+    zelf = het kind koos dit bij Voor jou: met wat het eerder aanvinkte, en Esc verandert niets."""
+    if not zelf and not OB.moeilijk_vragen(app.inst):
         return
     from .gemengd import themas
     items, koppen, _, _ = themas(alleen_demo=getattr(app, "demo", False))
     alle = [t for t, _ in items]
     lijst = [(t, label, "") for t, label in items]
     k = app.s.afvink([*kruimel, "Wat vind je moeilijk?"],
-                     f"Hallo {app.inst.naam}! Wat vind je nog moeilijk? Vink aan (Esc = overslaan).", lijst, [],
+                     f"Hallo {app.inst.naam}! Wat vind je nog moeilijk? Vink aan (Esc = overslaan).", lijst,
+                     [t for t in alle if zelf and t in app.inst.moeilijk],
                      koppen, ok="klaar", leeg="Vink iets aan, of druk Esc als je niets moeilijk vindt.")
+    if zelf and k is None:
+        return
     app.inst = replace(app.inst, **OB.zet_moeilijk(app.inst, k or [], alle))
     app.basis = replace(app.basis, moeilijk=app.inst.moeilijk, moeilijk_klaar=True,
                         gemengd_themas=app.inst.gemengd_themas)

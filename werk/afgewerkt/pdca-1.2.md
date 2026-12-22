@@ -58,6 +58,12 @@ Geen enkele fout moest een GitHub-issue worden.
    Speurneus bij Wiskunde.
 
 ## Act: 1.2.0
+- [x] Na de eerste test van de ontwikkelaar (22/12): ★ Voor jou als keuze 2 onder het kopje OEFENEN (gekozen uit twee
+  schetsen); *Zeg het ons* uit het menu, F12 als uitleg; F12 met een soort. Zijn vraag of F12 bij *Er klopt iets niet* de
+  denkstappen kan tonen: ja, uit de kern (elk onderwerp heeft uitleg: 3000 van 3000 vragen), maar pas na het nakijken, zodat
+  niemand er het antwoord mee opzoekt.
+- [x] Zijn fout: na de eerste start kwam er geen vraag voor het kind. Nagebootst: het kind was eerder alleen begonnen en
+  had de vragen overgeslagen. Opgelost (`onboarding.klaar`, en altijd bij Voor jou).
 - [x] De handleiding, de schermafdrukken, de testlijst.
 - [x] CHANGELOG, VERSIE, README, koers, de structuurkaart; de werkbestanden naar `afgewerkt/`.
 - [x] Het releasescript voor de ontwikkelaar, en het verslag.

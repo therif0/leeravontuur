@@ -8,9 +8,10 @@ Alles wat er sinds 1.0.0 bijkwam, samen nagekeken en beschreven in de handleidin
 **Voor het kind**
 - **De eerste start** vraagt elk kind één keer wat het moeilijk vindt, en stelt een korte **instaptoets** voor
   (vrijwillig, zonder score).
-- **Voor jou:** ▶ Verder stelt voor wat het meeste helpt. Zes weken na de instaptoets komt een **korte check** (*Zo ben je
+- **★ Voor jou** in het hoofdmenu stelt voor wat het meeste helpt. Zes weken na de instaptoets komt een **korte check** (*Zo ben je
   gegroeid*), en wie een domein op *Heel moeilijk* beheerst, krijgt een **uitdaging**.
-- **F12**, overal: laat iets weten, met de vraag en het scherm erbij.
+- **F12**, overal: zeg dat iets leuk, te moeilijk of te makkelijk is, of dat er iets niet klopt. De vraag en het scherm gaan
+  mee; schrijven mag, maar hoeft niet.
 
 **Voor ouder of leraar**
 - **Een rondleiding bij de eerste start** (± 2 minuten), ook één keer voor wie het programma al had.
@@ -22,6 +23,12 @@ Alles wat er sinds 1.0.0 bijkwam, samen nagekeken en beschreven in de handleidin
 - Start met `--demo` voor een voorbeeldkind of een voorbeeldklas.
 
 **Nieuw in 1.2.0 zelf**
+- **Het hoofdmenu** heeft een kopje *Oefenen*, met **★ Voor jou** als eigen keuze (vroeger stond het als een regel onderaan,
+  en kon je het niet kiezen). In een groot venster staat alles ruimer.
+- *Zeg het ons* is geen keuze meer: onderaan staat dat **F12** overal werkt. F12 vraagt eerst **wat** je wil zeggen. Bij
+  *Er klopt iets niet* zie je, na het nakijken, **hoe het programma rekent**.
+- Sloeg een kind de vragen bij de start over vóór ouder/leraar de eerste start deed, dan kwamen ze nooit meer terug. Nu
+  wel, en de instaptoets en *Wat vind je moeilijk?* staan altijd bij Voor jou.
 - De handleiding is bijgewerkt: de eerste start, de voorstellen, Leerjaar en niveau, Gebruik, Getallenkennis, en een eigen
   Windows-account voor het kind.
 - *Woordenschat* bestaat bij Taal en bij Frans: in het rapport en bij Voor jou staat het vak er nu bij.

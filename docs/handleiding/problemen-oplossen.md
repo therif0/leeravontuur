@@ -101,5 +101,5 @@ Elk Windows-account heeft zijn eigen gegevensmap: installeer en start Leeravontu
 
 ## Nog iets anders?
 
-Gebruik **Zeg het ons** in het programma, of geef de opmerking door aan wie het programma maakt, samen met
+Druk **F12** in het programma ([Zeg het ons](zeg-het-ons.md)), of geef de opmerking door aan wie het programma maakt, samen met
 `fouten.log` en de versie (`python3 leeravontuur.py --versie`).

@@ -503,16 +503,18 @@ class Scherm:
             regels = list(info)
             if koppen:  # groepen: elke keuze één rij, een kopje (en een lege regel als er plaats is)
                 nodig = 5 + len(opties) + sum(1 for t in koppen.values() if t) + len([i for i in koppen if i])
-                ruim = nodig + (len(regels) + 1 if regels else 0) <= h - 3  # anders zonder lege regels
+                rest = len(regels) + 1 if regels else 0
+                ruim = nodig + rest <= h - 3  # anders zonder lege regels
+                stap = 2 if nodig + rest + len(opties) <= h - 3 else 1  # een groot venster: om de andere rij
                 rijen, y = [], 5
                 for i in range(len(opties)):
                     if i in koppen:
-                        y += 1 if ruim and i else 0
+                        y += 1 if ruim and i and stap == 1 else 0
                         if koppen[i]:
                             self.put(y, 4, koppen[i], "accent")
                             y += 1
                     rijen.append(y)
-                    y += 1
+                    y += stap
                 info_y = y + (1 if ruim else 0)
             else:
                 stap = 2 if 5 + 2 * len(opties) < h - 4 else 1

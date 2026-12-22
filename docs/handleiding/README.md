@@ -17,7 +17,7 @@ staat in de [CHANGELOG](../../CHANGELOG.md).
 - [Starten en een kind kiezen](#starten-en-een-kind-kiezen)
 - [De eerste start](#de-eerste-start)
 - [Het hoofdmenu](#het-hoofdmenu)
-- [Wat stelt het programma voor?](#wat-stelt-het-programma-voor)
+- [Voor jou](#voor-jou)
 - [Bedienen: toetsen en muis](#bedienen-toetsen-en-muis)
 - [Een onderwerp kiezen](#een-onderwerp-kiezen)
 - [Niveaus: Makkelijk tot Heel moeilijk](#niveaus-makkelijk-tot-heel-moeilijk)
@@ -125,9 +125,12 @@ Een nieuwe installatie, en één keer ook een bestaande: een **volwassene** stel
 
 - **De instaptoets**, vrijwillig: per vak 3 vragen per onderwerp, zonder tips, punten of score. Een juist antwoord geeft
   een vraag van een jaar hoger, een fout een vraag van een jaar lager. Daarna ziet het kind per onderwerp *sterk*,
-  *bijna* of *hier gaan we samen oefenen*. *Later* = de volgende keer opnieuw, *Nee* = nooit meer.
+  *bijna* of *hier gaan we samen oefenen*. *Later* = de volgende keer opnieuw, *Nee* = niet meer vragen.
 
   ![De instaptoets](beelden/welkom-instaptoets.svg)
+
+Wie al geoefend heeft, krijgt de instaptoets niet meer vanzelf. Wie een vraag oversloeg vóór ouder/leraar de eerste start
+deed, krijgt ze daarna nog één keer. En ze staan altijd bij [Voor jou](#voor-jou).
 
 ## Het hoofdmenu
 
@@ -135,31 +138,36 @@ Een nieuwe installatie, en één keer ook een bestaande: een **volwassene** stel
 
 | Keuze | Wat het doet |
 |---|---|
-| **1. ▶ Verder** | Gaat verder met de vorige oefening (ernaast staat welke). Was die af en staan er herhaalvragen klaar, dan vraagt het programma eerst: *Eerst herhalen* of *Verder*. Is er nog geen vorige oefening, dan opent het **Voor jou**: het domein dat het kind moeilijk vindt of waar het programma ziet dat oefenen helpt. Onder het menu staat dan *Voor jou: …*. |
-| **2. Herhalen (n)** | De vragen die je moeilijk vond, met nieuwe getallen, en gemengd oefenen. Het getal = hoeveel er vandaag klaarstaan. Zie [Herhalen](herhalen.md). |
-| **3. Wiskunde**, **4. Taal**, **5. Frans** | Een vak: daarna kies je een domein en een onderwerp (zie hieronder). |
-| **6. Leerstof** | De uitleg (spiekbrief) van elk domein, om terug te lezen. Zie [Spiekbrieven](spiekbrieven.md). |
-| **7. Mijn avatar** | Je avatar, je kast en de schermkleuren. Zie [Mijn avatar en de winkel](avatar-en-winkel.md). |
-| **8. Winkel** | Iets kopen met je punten. |
-| **9. Zeg het ons** | Schrijf wat je leuk, moeilijk of kapot vindt. Zie [Zeg het ons](zeg-het-ons.md). |
+| **1. ▶ Verder** | Gaat verder met de vorige oefening (ernaast staat welke). Was die af en staan er herhaalvragen klaar, dan vraagt het programma eerst: *Eerst herhalen* of *Verder*. Is er nog geen vorige oefening, dan opent het **Voor jou**. |
+| **2. ★ Voor jou** | Wat het programma dit kind voorstelt (ernaast staat al wat). Zie [Voor jou](#voor-jou). |
+| **3. Herhalen (n)** | De vragen die je moeilijk vond, met nieuwe getallen, en gemengd oefenen. Het getal = hoeveel er vandaag klaarstaan. Zie [Herhalen](herhalen.md). |
+| **4. Wiskunde**, **5. Taal**, **6. Frans** | Een vak: daarna kies je een domein en een onderwerp (zie hieronder). |
+| **7. Leerstof** | De uitleg (spiekbrief) van elk domein, om terug te lezen. Zie [Spiekbrieven](spiekbrieven.md). |
+| **8. Mijn avatar** | Je avatar, je kast en de schermkleuren. Zie [Mijn avatar en de winkel](avatar-en-winkel.md). |
+| **9. Winkel** | Iets kopen met je punten. |
 | **0. Stoppen** | Terug naar het beginscherm (een ander kind kan dan kiezen). Alles is al bewaard. Heeft de ouder Stoppen op slot gezet, dan vraagt het programma eerst de pin van ouder/leraar. |
+
+Onderaan staat hoe je iets laat weten: met **F12**, overal (zie [Zeg het ons](zeg-het-ons.md)).
 
 Rechts staat je **avatar** met je **punten**. Bovenaan rechts staat **Vandaag: x/y juist** zodra je vandaag
 geoefend hebt. Wat vroeger bij Opties stond (kleuren, muis, typrichting …), zet de ouder nu per kind in het
 ouder/leraar (Kinderen › Weergave, zie [Weergave](opties.md)); de schermkleuren kiest het kind zelf bij Mijn avatar.
 
-## Wat stelt het programma voor?
+## Voor jou
 
 Het programma kijkt naar wat het kind zegt (*Wat vind je moeilijk?*) en naar wat het meet (de antwoorden van de laatste 60
-dagen). Daaruit komen voorstellen, bij **▶ Verder** en in een regel onder het hoofdmenu. Het kind kiest altijd zelf, en een
-oefening die nog bezig is, gaat voor.
+dagen). Daaruit komen voorstellen, bij **★ Voor jou** in het hoofdmenu. Het kind kiest altijd zelf.
 
-- **Voor jou:** de domeinen waar oefenen het meeste helpt.
-- **Een korte check**, 6 weken na de instaptoets: *Zin in een korte check?* Hoogstens 15 vragen, alleen over wat het kind
-  intussen oefende. Daarna ziet het **Zo ben je gegroeid** (bv. *Breuken: van nog oefenen naar sterk*), zonder score. *Nu
-  niet* = een week later opnieuw. Wie de instaptoets niet deed, krijgt geen check: er is niets om mee te vergelijken.
+![Voor jou](beelden/voor-jou.svg)
+
+- **De domeinen** waar oefenen het meeste helpt.
+- **Een korte check**, 6 weken na de instaptoets. Hoogstens 15 vragen, alleen over wat het kind intussen oefende. Daarna
+  ziet het **Zo ben je gegroeid** (bv. *Breuken: van nog oefenen naar sterk*), zonder score. Wie de instaptoets niet deed,
+  krijgt geen check: er is niets om mee te vergelijken.
 - **Een uitdaging**, voor wie een domein op *Heel moeilijk* beheerst (minstens 20 antwoorden, 85 % juist): na Breuken een
   vraagstuk, na Getallen een Speurneus, na Hoofdrekenen de tafels in 60 seconden, na een domein van Frans Heel Frans.
+- **Instaptoets** (zolang die niet gedaan is) en **Wat vind je moeilijk?**: ook voor wie deze vragen bij de start
+  oversloeg, of van gedacht verandert.
 
 Ouder/leraar krijgt ook voorstellen, voor het [leerjaar en het niveau](ouderdeel.md#leerjaar-en-niveau).
 

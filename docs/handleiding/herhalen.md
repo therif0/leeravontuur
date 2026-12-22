@@ -1,6 +1,6 @@
 # Herhalen en Gemengd oefenen
 
-**Waar:** hoofdmenu → **2. Herhalen (n)**, of **1. ▶ Verder** · [← terug naar de inhoud](README.md)
+**Waar:** hoofdmenu → **3. Herhalen (n)**, of **1. ▶ Verder** · [← terug naar de inhoud](README.md)
 
 Herhalen heeft twee delen: **Mijn herhaalvragen** (wat het kind fout had, komt terug) en **Gemengd oefenen** (alles
 door elkaar, zodat het kind niets vergeet). Het getal tussen haakjes in het hoofdmenu is hoeveel herhaalvragen er

@@ -1,6 +1,6 @@
 # Snelrekenen
 
-**Waar:** hoofdmenu → **3. Wiskunde** → **Hoofdrekenen** → *Optellen en aftrekken*, *Tafels* of *Snel gemengd*, met de
+**Waar:** hoofdmenu → **4. Wiskunde** → **Hoofdrekenen** → *Optellen en aftrekken*, *Tafels* of *Snel gemengd*, met de
 toets `T` (60 seconden) of `Z` (20 sommen) · [← terug naar de inhoud](README.md)
 
 Tegen de klok rekenen, om de basis vlot te krijgen. De vragen komen uit [Hoofdrekenen](wiskunde/hoofdrekenen.md),

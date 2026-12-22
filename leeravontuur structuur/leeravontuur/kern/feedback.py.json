@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/feedback.py",
  "kind": "python",
  "layer": "kern",
- "lines": 194,
- "source_sha256": "147e6339360c4f08837eb9c6d088078530331bf093253bc7163187c9efd3dffa",
+ "lines": 213,
+ "source_sha256": "af5c263bfd83e67c6d06e83f884cdb49763c7bc641f1fe3202cd6ecbdf185620",
  "purpose": "Comments from the child or ouder/leraar (F12 everywhere and Zeg het ons), stored with their context so a report can be tied to an exercise; nothing is sent automatically.",
  "details": "Nothing is sent anywhere: remarks go to feedback.txt as tab-separated lines (timestamp, name, where, program version, text) so a parent can pass the file on. Writing must never crash the program, so I/O errors return False or an empty list instead of raising. Used by the terminal feedback screen and by the parent area.",
  "module_docstring": "Opmerkingen van het kind of van ouder/leraar: met F12 overal, en via \"Zeg het ons\".",
@@ -30,7 +30,7 @@
    "module": "leeravontuur.kern._contact",
    "names": ["ADRES"],
    "alias": null,
-   "line": 127,
+   "line": 141,
    "resolves_to": [],
    "internal": false
   },
@@ -38,7 +38,7 @@
    "module": "urllib.parse",
    "names": ["quote"],
    "alias": null,
-   "line": 162,
+   "line": 181,
    "resolves_to": [],
    "internal": false
   }
@@ -57,23 +57,31 @@
   {"name": "MAX_REGELS", "line": 14, "value_type": "Constant", "value_preview": "40", "explanation": ""},
   {"name": "MAX_BREEDTE", "line": 15, "value_type": "Constant", "value_preview": "120", "explanation": ""},
   {"name": "MAX_TEKST", "line": 16, "value_type": "Constant", "value_preview": "500", "explanation": ""},
+  {"name": "FOUT", "line": 19, "value_type": "Constant", "value_preview": "'fout'", "explanation": ""},
+  {
+   "name": "SOORTEN",
+   "line": 20,
+   "value_type": "List",
+   "value_preview": "[('leuk', 'Leuk!', 'dit vind ik goed'), ('moeilijk', 'Te moeilijk', '…",
+   "explanation": ""
+  },
   {
    "name": "BESTAND",
-   "line": 18,
+   "line": 26,
    "value_type": "Constant",
    "value_preview": "'feedback.txt'",
    "explanation": "File name of the remarks file."
   },
   {
    "name": "_OUD",
-   "line": 82,
+   "line": 96,
    "value_type": "Constant",
    "value_preview": "'feedback_txt'",
    "explanation": "Key in algemeen for the handled old comments."
   },
   {
    "name": "MAX_MAILTO",
-   "line": 131,
+   "line": 145,
    "value_type": "Constant",
    "value_preview": "1800",
    "explanation": "Approximate maximum length of a mailto link."
@@ -86,30 +94,30 @@
    "name": "pad",
    "qualname": "pad",
    "kind": "function",
-   "lines": [21, 22],
+   "lines": [29, 30],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "",
    "explanation": "Path of feedback.txt inside the data folder (paden.data_map).",
    "calls": [
-    {"target": "leeravontuur/kern/paden.py::data_map", "lines": [22]}
+    {"target": "leeravontuur/kern/paden.py::data_map", "lines": [30]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/feedback.py::bewaar", "lines": [31]},
-    {"caller": "leeravontuur/kern/feedback.py::lees", "lines": [43]},
-    {"caller": "leeravontuur/kern/feedback.py::wis", "lines": [97, 99, 102]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.wissen", "lines": [928]}
+    {"caller": "leeravontuur/kern/feedback.py::bewaar", "lines": [39]},
+    {"caller": "leeravontuur/kern/feedback.py::lees", "lines": [51]},
+    {"caller": "leeravontuur/kern/feedback.py::wis", "lines": [111, 113, 116]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.wissen", "lines": [932]}
    ]
   },
   {
    "name": "bewaar",
    "qualname": "bewaar",
    "kind": "function",
-   "lines": [25, 37],
+   "lines": [33, 45],
    "params": [
     {"name": "naam", "kind": "positional", "default": null, "annotation": null},
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
@@ -120,13 +128,13 @@
    "docstring": "Bewaart één opmerking. Geeft True als het gelukt is.",
    "explanation": "Appends one remark (whitespace collapsed) as a tab-separated line with timestamp, name, place in the program and version; returns True on success, False for empty text or an OS error.",
    "calls": [
-    {"target": "leeravontuur/kern/feedback.py::pad", "lines": [31]},
-    {"target": "leeravontuur/kern/klok.py::iso", "lines": [34]}
+    {"target": "leeravontuur/kern/feedback.py::pad", "lines": [39]},
+    {"target": "leeravontuur/kern/klok.py::iso", "lines": [42]}
    ],
    "unresolved_calls": [
     {
      "expr": "p.open",
-     "lines": [33],
+     "lines": [41],
      "candidates": [
       "leeravontuur/kern/opslag.py::Opslag.open",
       "leeravontuur/terminal/schermen/gemengd.py::Gemengd.open",
@@ -147,27 +155,27 @@
    "name": "lees",
    "qualname": "lees",
    "kind": "function",
-   "lines": [40, 51],
+   "lines": [48, 59],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "Alle opmerkingen, nieuwste eerst: [{tijdstip, naam, waar, versie, tekst}].",
    "explanation": "Reads all remarks back as dicts (tijdstip, naam, waar, versie, tekst), newest first; lines that do not have exactly 5 fields are skipped, a missing file gives an empty list.",
    "calls": [
-    {"target": "leeravontuur/kern/feedback.py::pad", "lines": [43]}
+    {"target": "leeravontuur/kern/feedback.py::pad", "lines": [51]}
    ],
    "unresolved_calls": [],
    "external_calls": [".read_text", "dict", "len", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/feedback.py::alle", "lines": [119]}
+    {"caller": "leeravontuur/kern/feedback.py::alle", "lines": [133]}
    ]
   },
   {
    "name": "context",
    "qualname": "context",
    "kind": "function",
-   "lines": [54, 68],
+   "lines": [62, 76],
    "params": [
     {"name": "waar", "kind": "positional", "default": "()", "annotation": null},
     {"name": "scherm", "kind": "positional", "default": "()", "annotation": null},
@@ -183,16 +191,37 @@
    "external_calls": ["list", "platform.python_version", "platform.release", "platform.system", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.melden", "lines": [417]},
-    {"caller": "leeravontuur/terminal/app.py::App.zeg_het_ons", "lines": [443]},
-    {"caller": "tests/test_melden.py::TestKern.test_context_kort_en_zonder_lege_regels", "lines": [25]}
+    {"caller": "leeravontuur/terminal/app.py::App.melden", "lines": [423]},
+    {"caller": "tests/test_melden.py::TestKern.test_context_kort_en_zonder_lege_regels", "lines": [28]}
+   ]
+  },
+  {
+   "name": "soort_label",
+   "qualname": "soort_label",
+   "kind": "function",
+   "lines": [79, 81],
+   "params": [
+    {"name": "soort", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het label van een soort melding, of \"\" (een opmerking van vóór 1.2.0 heeft er geen).",
+   "explanation": "The label of a kind of report (F12), or empty for remarks from before 1.2.0.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["next"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [87]},
+    {"caller": "leeravontuur/kern/feedback.py::mail", "lines": [160]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen", "lines": [286]}
    ]
   },
   {
    "name": "bewaar_melding",
    "qualname": "bewaar_melding",
    "kind": "function",
-   "lines": [71, 79],
+   "lines": [84, 93],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
@@ -203,13 +232,15 @@
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "Een opmerking met context in de opslag. Geeft True als het gelukt is; een fout geeft False, nooit een crash.",
+   "docstring": "Een opmerking met context in de opslag. Geeft True als het gelukt is; een fout geeft False, nooit een crash. Koos het kind een soort (context_[\"melding\"]), dan mag de tekst leeg zijn.",
    "explanation": "Stores a comment with its context in the database; empty text, no storage or any error gives False, never a crash.",
-   "calls": [],
+   "calls": [
+    {"target": "leeravontuur/kern/feedback.py::soort_label", "lines": [87]}
+   ],
    "unresolved_calls": [
     {
      "expr": "opslag.opmerking_toevoegen",
-     "lines": [77],
+     "lines": [91],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.opmerking_toevoegen"],
      "candidates_count": 1
     }
@@ -217,17 +248,16 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.melden", "lines": [426]},
-    {"caller": "leeravontuur/terminal/app.py::App.zeg_het_ons", "lines": [443]},
-    {"caller": "tests/test_melden.py::TestKern.test_bewaren_en_lezen", "lines": [35]},
-    {"caller": "tests/test_melden.py::TestKern.test_een_kapotte_opslag_geeft_false", "lines": [53]},
-    {"caller": "tests/test_melden.py::TestKern.test_leeg_of_zonder_opslag_bewaart_niets", "lines": [41, 42]},
+    {"caller": "leeravontuur/terminal/app.py::App.melden", "lines": [430]},
+    {"caller": "tests/test_melden.py::TestKern.test_bewaren_en_lezen", "lines": [38]},
+    {"caller": "tests/test_melden.py::TestKern.test_een_kapotte_opslag_geeft_false", "lines": [56]},
+    {"caller": "tests/test_melden.py::TestKern.test_leeg_of_zonder_opslag_bewaart_niets", "lines": [44, 45]},
     {
      "caller": "tests/test_melden.py::TestKern.test_migratie_6_en_een_kind_wissen_wist_zijn_opmerkingen",
-     "lines": [66, 67]
+     "lines": [69, 70]
     },
-    {"caller": "tests/test_melden.py::TestKern.test_status_en_notitie", "lines": [56]},
-    {"caller": "tests/test_melden.py::TestKern.test_te_lang_wordt_ingekort", "lines": [46]},
+    {"caller": "tests/test_melden.py::TestKern.test_status_en_notitie", "lines": [59]},
+    {"caller": "tests/test_melden.py::TestKern.test_te_lang_wordt_ingekort", "lines": [49]},
     {"caller": "tests/test_pdca_12.py::Test.test_alles_wissen_wist_ook_de_opmerkingen", "lines": [74, 75]},
     {"caller": "tests/test_pdca_12.py::Test.test_bewaard_alleen_als_het_bewaard_is", "lines": [55]},
     {"caller": "tests/test_versturen.py::TestKern.test_te_versturen_en_markeren", "lines": [43, 44]},
@@ -238,7 +268,7 @@
    "name": "_oud_afgehandeld",
    "qualname": "_oud_afgehandeld",
    "kind": "function",
-   "lines": [85, 91],
+   "lines": [99, 105],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -250,7 +280,7 @@
    "unresolved_calls": [
     {
      "expr": "opslag.algemeen",
-     "lines": [88],
+     "lines": [102],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
      "candidates_count": 1
     }
@@ -258,14 +288,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/feedback.py::alle", "lines": [115]}
+    {"caller": "leeravontuur/kern/feedback.py::alle", "lines": [129]}
    ]
   },
   {
    "name": "wis",
    "qualname": "wis",
    "kind": "function",
-   "lines": [94, 105],
+   "lines": [108, 119],
    "params": [
     {"name": "naam", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -274,20 +304,20 @@
    "docstring": "De oude opmerkingen van dit kind uit feedback.txt (bij \"Alles van dit kind wissen\"). False als het niet lukte.",
    "explanation": "Removes a child's old comments from feedback.txt.",
    "calls": [
-    {"target": "leeravontuur/kern/feedback.py::pad", "lines": [97, 99, 102]}
+    {"target": "leeravontuur/kern/feedback.py::pad", "lines": [111, 113, 116]}
    ],
    "unresolved_calls": [],
    "external_calls": [".exists", ".read_text", ".write_text"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.wissen", "lines": [927]}
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.wissen", "lines": [931]}
    ]
   },
   {
    "name": "alle",
    "qualname": "alle",
    "kind": "function",
-   "lines": [108, 120],
+   "lines": [122, 134],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -296,13 +326,13 @@
    "docstring": "Alle opmerkingen, nieuwste eerst: die uit de opslag (met context) en de oude uit feedback.txt.",
    "explanation": "All comments, newest first: the ones in the database plus the old lines from feedback.txt.",
    "calls": [
-    {"target": "leeravontuur/kern/feedback.py::_oud_afgehandeld", "lines": [115]},
-    {"target": "leeravontuur/kern/feedback.py::lees", "lines": [119]}
+    {"target": "leeravontuur/kern/feedback.py::_oud_afgehandeld", "lines": [129]},
+    {"target": "leeravontuur/kern/feedback.py::lees", "lines": [133]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.opmerkingen",
-     "lines": [112],
+     "lines": [126],
      "candidates": [
       "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
@@ -316,10 +346,10 @@
     {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu", "lines": [224]},
     {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen", "lines": [273]},
     {
-     "caller": "tests/test_ouder.py::TestZegHetOns.test_leeg_bewaart_niets_en_stoppen_met_een_cijfer",
+     "caller": "tests/test_ouder.py::TestOpmerkingen.test_esc_bewaart_niets_en_stoppen_met_een_cijfer",
      "lines": [221]
     },
-    {"caller": "tests/test_ouder.py::TestZegHetOns.test_opmerking_bewaren_en_lezen", "lines": [209]},
+    {"caller": "tests/test_ouder.py::TestOpmerkingen.test_opmerking_bewaren_en_lezen", "lines": [209]},
     {"caller": "tests/test_pdca_12.py::Test.test_alles_wissen_wist_ook_de_opmerkingen", "lines": [81]},
     {"caller": "tests/test_pdca_12.py::Test.test_f12_bij_ouder_leraar_is_van_ouder_leraar", "lines": [99]},
     {"caller": "tests/test_pdca_12.py::Test.test_oude_opmerkingen_raken_verstuurd", "lines": [64, 65, 66, 67]}
@@ -329,7 +359,7 @@
    "name": "te_versturen",
    "qualname": "te_versturen",
    "kind": "function",
-   "lines": [134, 136],
+   "lines": [148, 150],
    "params": [
     {"name": "opmerkingen", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -351,7 +381,7 @@
    "name": "mail",
    "qualname": "mail",
    "kind": "function",
-   "lines": [139, 157],
+   "lines": [153, 176],
    "params": [
     {"name": "opmerkingen", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_naam", "kind": "positional", "default": "''", "annotation": null}
@@ -360,12 +390,15 @@
    "decorators": [],
    "docstring": "(onderwerp, tekst) voor één mail met deze opmerkingen en hun context.",
    "explanation": "Subject and body of one mail with these comments and their context.",
-   "calls": [],
+   "calls": [
+    {"target": "leeravontuur/kern/feedback.py::soort_label", "lines": [160]}
+   ],
    "unresolved_calls": [],
    "external_calls": ["enumerate", "len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.versturen", "lines": [300]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.versturen", "lines": [304]},
+    {"caller": "tests/test_melden.py::TestF12.test_een_soort_zonder_tekst", "lines": [123]},
     {"caller": "tests/test_versturen.py::TestKern.test_mail_met_context", "lines": [25]}
    ]
   },
@@ -373,7 +406,7 @@
    "name": "mailto",
    "qualname": "mailto",
    "kind": "function",
-   "lines": [160, 169],
+   "lines": [179, 188],
    "params": [
     {"name": "adres", "kind": "positional", "default": null, "annotation": null},
     {"name": "onderwerp", "kind": "positional", "default": null, "annotation": null},
@@ -389,7 +422,7 @@
    "external_calls": ["int", "len", "urllib.parse.quote"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.versturen", "lines": [317]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.versturen", "lines": [321]},
     {"caller": "tests/test_versturen.py::TestKern.test_mailto_kort_en_ingekort", "lines": [34, 37]}
    ]
   },
@@ -397,7 +430,7 @@
    "name": "bewaar_bestand",
    "qualname": "bewaar_bestand",
    "kind": "function",
-   "lines": [172, 180],
+   "lines": [191, 199],
    "params": [
     {"name": "map_", "kind": "positional", "default": null, "annotation": null},
     {"name": "onderwerp", "kind": "positional", "default": null, "annotation": null},
@@ -408,13 +441,13 @@
    "docstring": "De mail als tekstbestand (om zelf te versturen). Geeft het pad, of None als het niet lukte.",
    "explanation": "Saves the mail as a text file to send yourself; returns the path or None.",
    "calls": [
-    {"target": "leeravontuur/kern/klok.py::iso", "lines": [176]}
+    {"target": "leeravontuur/kern/klok.py::iso", "lines": [195]}
    ],
    "unresolved_calls": [],
    "external_calls": [".mkdir", ".write_text"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.versturen", "lines": [314]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.versturen", "lines": [318]},
     {"caller": "tests/test_versturen.py::TestKern.test_bestand", "lines": [51]}
    ]
   },
@@ -422,7 +455,7 @@
    "name": "markeer",
    "qualname": "markeer",
    "kind": "function",
-   "lines": [183, 194],
+   "lines": [202, 213],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "opmerkingen", "kind": "positional", "default": null, "annotation": null},
@@ -436,13 +469,13 @@
    "unresolved_calls": [
     {
      "expr": "opslag.zet_algemeen",
-     "lines": [188],
+     "lines": [207],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
      "candidates_count": 1
     },
     {
      "expr": "opslag.zet_opmerking",
-     "lines": [192],
+     "lines": [211],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_opmerking"],
      "candidates_count": 1
     }
@@ -450,7 +483,7 @@
    "external_calls": ["max"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.versturen", "lines": [312, 323, 326]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.versturen", "lines": [316, 327, 330]},
     {"caller": "tests/test_pdca_12.py::Test.test_oude_opmerkingen_raken_verstuurd", "lines": [65]},
     {"caller": "tests/test_versturen.py::TestKern.test_te_versturen_en_markeren", "lines": [46]}
    ]

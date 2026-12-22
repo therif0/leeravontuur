@@ -1,6 +1,6 @@
 # Spiekbrieven (Leerstof)
 
-**Waar:** hoofdmenu → **6. Leerstof** → een vak → een domein (of in een domein: het onderwerp kiezen en `S`, en
+**Waar:** hoofdmenu → **7. Leerstof** → een vak → een domein (of in een domein: het onderwerp kiezen en `S`, en
 tijdens het oefenen het vak **Leerstof** onderaan of twee keer `F1`) · [← terug naar de inhoud](README.md)
 
 Per domein een blad met de regels, trucjes en voorbeelden om terug te lezen, zoals een spiekbriefje van school.

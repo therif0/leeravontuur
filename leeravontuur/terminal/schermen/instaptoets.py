@@ -35,6 +35,11 @@ def aanbieden(app):
         _bewaar(app, instap_klaar=True)
     if k != 0:
         return
+    kies_vak(app)
+
+
+def kies_vak(app):
+    """"Welk vak?" tot Klaar (ook langs Voor jou, voor wie eerst Nee zei)."""
     app.gebruik.onderwerp("instaptoets")
     while True:
         vakken = [v for v in CU.VAKKEN if domeinen(v)]
@@ -52,8 +57,8 @@ def aanbieden(app):
 
 
 def check(app, vak_id, themas):
-    """De korte check na 6 weken (▶ Verder): dezelfde toets, alleen voor deze domeinen, en daarna "zo ben je gegroeid".
-    Ook wie meteen stopt, krijgt de vraag pas over een week opnieuw."""
+    """De korte check na 6 weken (★ Voor jou): dezelfde toets, alleen voor deze domeinen, en daarna "zo ben je gegroeid".
+    Ook na een check die meteen stopte, komt ze pas over een week terug."""
     app.gebruik.onderwerp("check")
     check_later(app)
     doe(app, next(v for v in CU.VAKKEN if v.id == vak_id), themas)
@@ -135,6 +140,6 @@ def doe(app, vak, alleen=None):
             s = uitslag[tid]
             regels.append((f"  {label:<26} {WOORD.get(s, s)}", "goed" if s == "beheerst" else
                            "accent" if s == "oefenen" else ""))
-    regels += [("", ""), ("▶ Verder in het hoofdmenu stelt voor waar je best begint.", "dim")]
+    regels += [("", ""), ("★ Voor jou in het hoofdmenu stelt voor waar je best begint.", "dim")]
     app.s.lezer(kr + ["Klaar"], regels, [("Enter", "verder", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))},
                 scroll_uitleg="")

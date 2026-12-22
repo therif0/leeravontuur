@@ -21,10 +21,10 @@ ESC = "\x1b"
 OK = "\n"
 F1 = curses.KEY_F1  # de hulp-toets (tip, hulp, spiekbrief); ? typt gewoon een vraagteken (0.21.7)
 
-# keuzes in het hoofdmenu (als toets), in groepen (0.23): Verder, Herhalen · VAKKEN · JIJ · FEEDBACK · Stoppen
-HOOFDMENU = ["▶ Verder", "Herhalen", *[v.label for v in CU.VAKKEN], *[label for label, _ in CU.BINNENKORT],
-             "Leerstof", "Mijn avatar", "Winkel", "Zeg het ons", "Stoppen"]
-# de rijen op het scherm (met de kopjes VAKKEN, JIJ, FEEDBACK en de lege regels ertussen)
+# keuzes in het hoofdmenu (als toets), in groepen (1.2.0): OEFENEN · VAKKEN · JIJ · Stoppen
+HOOFDMENU = ["▶ Verder", "★ Voor jou", "Herhalen", *[v.label for v in CU.VAKKEN], *[label for label, _ in CU.BINNENKORT],
+             "Leerstof", "Mijn avatar", "Winkel", "Stoppen"]
+# de rijen op het scherm (met de kopjes OEFENEN, VAKKEN, JIJ en de lege regels ertussen)
 
 
 def hm(keuze):
@@ -416,19 +416,25 @@ class TestMuis(Basis):
                 self.assertEqual(scherm.toetsen, ["x"])  # Esc op het titelscherm: het programma stopte
 
     def test_hoofdmenu_in_groepen(self):
-        """0.23: kopjes VAKKEN, JIJ, FEEDBACK; Winkel en Leerstof rechtstreeks. Taal is er sinds 0.25 (de
+        """1.2.0: kopjes OEFENEN, VAKKEN, JIJ; Voor jou is een keuze; F12 staat er als uitleg. Winkel en Leerstof rechtstreeks. Taal is er sinds 0.25 (de
         domeinen die nog niet gebouwd zijn, staan grijs in het menu van Taal), Frans sinds 0.66 (Stoppen = 0)."""
         scherm, _ = self.speel([OK, OK])
         menu = next(b for b in scherm.beelden if "Wat wil je doen?" in b).split("\n")
-        for kop, rij in (("VAKKEN", 7), ("JIJ", 12), ("FEEDBACK", 15)):
+        for kop, rij in (("OEFENEN", 5), ("VAKKEN", 10), ("JIJ", 16)):
             self.assertEqual(menu[rij][:40].strip(), kop)  # (rechts staan de avatar en de punten)
         self.assertEqual(len(menu), 24)
-        self.assertTrue(menu[17].strip().startswith("0. Stoppen"))
+        self.assertTrue(menu[20].strip().startswith("0. Stoppen"))
+        self.assertTrue(menu[21].strip().startswith("F12 (of Fn + F12) = zeg het ons, overal"))
+        groot, _ = self.speel([OK, OK], hoogte=40, breedte=120)   # veel plaats: om de andere rij
+        rijen = next(b for b in groot.beelden if "Wat wil je doen?" in b).split("\n")
+        nrs = [i for i, r in enumerate(rijen) if any(f" {n}. " in r[:14] for n in range(10))]
+        self.assertEqual(len(nrs), 10)
+        self.assertTrue(all(b - a >= 2 for a, b in zip(nrs, nrs[1:])))
         scherm, _ = self.speel([OK, OK, hm("Taal"), "6"])
         self.assertTrue(self.ergens(scherm, "Leeravontuur › Taal"))
         self.assertTrue(self.ergens(scherm, "Begrijpend lezen"))  # sinds 0.62 zijn alle domeinen van Taal gebouwd
         self.assertFalse(self.ergens(scherm, "komt binnenkort"))
-        scherm, app = self.speel([OK, OK, *[curses.KEY_DOWN] * 5, OK])  # Verder, Herhalen, Wiskunde, Taal, Frans, Leerstof
+        scherm, app = self.speel([OK, OK, *[curses.KEY_DOWN] * 6, OK])  # Verder, Voor jou, Herhalen, Wiskunde, Taal, Frans, Leerstof
         self.assertTrue(self.ergens(scherm, "Leeravontuur › Leerstof"))
         scherm, _ = self.speel([OK, OK, hm("Winkel")])
         self.assertTrue(self.ergens(scherm, "Leeravontuur › Winkel"))

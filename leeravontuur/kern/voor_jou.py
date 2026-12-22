@@ -2,7 +2,7 @@
 
 Per domein (een thema van Gemengd oefenen) telt het programma de antwoorden van de laatste DAGEN dagen. Te weinig
 antwoorden = nog niet bekend. Daaruit komen:
-- de **voorstellen** voor het kind (▶ Verder, een regel onder het hoofdmenu): eerst wat het meet als *oefenen*, dan wat
+- de **voorstellen** voor het kind (★ Voor jou in het hoofdmenu): eerst wat het meet als *oefenen*, dan wat
   het kind moeilijk vindt en nog niet beheerst, dan *bijna*. Nooit het woord "zwak" voor het kind;
 - de **vergelijking** voor ouder/leraar (in het rapport): per domein wat het kind zegt en wat het programma meet, met
   een korte duiding.
@@ -86,12 +86,6 @@ def voorstellen(lijst, aantal=MAX_VOORSTELLEN):
         return None
     gerangschikt = sorted((d for d in lijst if rang(d) is not None), key=lambda d: (rang(d), d.deel))
     return gerangschikt[:aantal]
-
-
-def regel_voor_kind(lijst):
-    """De regel onder het hoofdmenu, of "" als er niets voor te stellen is."""
-    v = voorstellen(lijst)
-    return ("Voor jou: " + ", ".join(d.label for d in v)) if v else ""
 
 
 def rapport_regels(lijst, naam):

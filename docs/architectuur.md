@@ -547,10 +547,16 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   ook als kleine letter; een letter die niet geldt, doet niets. De voetregel toont alleen de toetsen van het
   gemarkeerde onderwerp en is klikbaar. Na een oefening of spiekbrief sta je terug op hetzelfde onderwerp.
 - Hoogstens **10 items per menu** (cijfertoetsen 1–9 en 0; test). Het hoofdmenu (0.23, de ontwikkelaar) staat in groepen
-  met kopjes (`Scherm.menu(koppen=, grijs=)`): ▶ Verder, Herhalen · VAKKEN (Wiskunde, Taal, Frans (0.66); grijs wat
+  met kopjes (`Scherm.menu(koppen=, grijs=)`): OEFENEN (▶ Verder, ★ Voor jou, Herhalen; 1.2.0) · VAKKEN (Wiskunde, Taal, Frans (0.66); grijs wat
   `CU.BINNENKORT` is; Leerstof = de spiekbrieven, met eerst "Welk vak?" als meer vakken spiekbrieven hebben) · JIJ
-  (Mijn avatar, Winkel) · FEEDBACK (Zeg het ons) · Stoppen (toets 0): 10 keuzes, het menu is vol. Vóór er meer
-  bijkomt (Examens, Avontuur) eerst met de ontwikkelaar een oplossing kiezen.
+  (Mijn avatar, Winkel) · Stoppen (toets 0): 10 keuzes, het menu is vol. Vóór er meer bijkomt (Examens, Avontuur) eerst
+  met de ontwikkelaar een oplossing kiezen. Onderaan staat de uitleg over F12 (geen keuze). In een groot venster staan
+  de keuzes om de andere rij.
+  Voor jou (`App.voor_jou_keuzes`): de korte check, de domeinen (`kern/voor_jou.py`), de uitdaging, en de instaptoets en
+  *Wat vind je moeilijk?*. Verder stelt zelf niets voor: het gaat verder.
+  F12 (`App.melden`): eerst een soort (`feedback.SOORTEN`; de ids staan in de opslag), dan een tekst die leeg mag zijn.
+  Bij *Er klopt iets niet* toont het de stappen van de kern, **alleen na het nakijken** (anders verklapt F12 het antwoord);
+  bewaard worden ze altijd.
   Verder: een reeks die tot het resultaat komt, is "af" (`App.oefening_af`); dan stelt Verder eerst herhalen voor.
   Herhalen is een menu (0.24): Mijn herhaalvragen (`App.herhaalvragen`) en Gemengd oefenen (`schermen/gemengd.py`).
 - Spiekbrieven met dezelfde titel binnen een domein worden één keer getoond, dus dezelfde titel = dezelfde

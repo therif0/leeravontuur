@@ -20,7 +20,7 @@ def scenario(naam, **opties):
 
 def wiskunde(d, domein, onderwerp=None):
     """Hoofdmenu → Wiskunde → domein (→ het onderwerp op plaats `onderwerp`, gemarkeerd met ↓)."""
-    d.toets("3")
+    d.toets("4")
     d.wacht("Welk onderwerp")
     d.toets(str(domein))
     d.wacht("wat wil je oefenen")
@@ -84,7 +84,7 @@ def _(d):
 
 @scenario("basis-menus")
 def _(d):
-    d.toets("3")
+    d.toets("4")
     d.wacht("Welk onderwerp")
     d.foto("basis-domeinen", "Wiskunde: de domeinen")
     d.toets("2")
@@ -951,7 +951,7 @@ def _(d):
 
 @scenario("herhalen")
 def _(d):
-    d.toets("2")
+    d.toets("3")
     d.wacht("Wat wil je herhalen")
     d.foto("herhalen-start", "Herhalen: wat wil je herhalen?")
     d.toets("1")
@@ -961,7 +961,7 @@ def _(d):
 
 @scenario("herhalen-gemengd")
 def _(d):
-    d.toets("2")
+    d.toets("3")
     d.wacht("Wat wil je herhalen")
     d.toets("2")
     d.wacht("Welke thema")
@@ -970,7 +970,7 @@ def _(d):
 
 @scenario("avatar")
 def _(d):
-    d.toets("7")
+    d.toets("8")
     d.wacht("winkel")
     d.foto("avatar-hub", "Mijn avatar")
     d.toets("w")
@@ -990,7 +990,7 @@ def _(d):
 
 @scenario("avatar-kast")
 def _(d):
-    d.toets("7")
+    d.toets("8")
     d.wacht("winkel")
     d.toets("k")
     d.wacht("Kies wat je aantrekt")
@@ -1003,21 +1003,18 @@ def _(d):
 
 @scenario("spiekbrieven")
 def _(d):
-    d.toets("6")
+    d.toets("7")
     d.wacht("Welk vak")
     d.toets("3")
     d.wacht("Welke leerstof")
     d.foto("spiekbrieven", "Leerstof: de spiekbrieven van Frans")
 
 
-@scenario("zeg-het-ons")
+@scenario("voor-jou")
 def _(d):
-    d.toets("9")
-    d.wacht("Wat wil je ons vertellen")
-    d.toets(("tekst", "De schatkaart is leuk!"))
-    d.foto("zeg-het-ons", "Zeg het ons")
-    d.toets("Enter")
-    d.foto("zeg-het-ons-bedankt", "Je opmerking is bewaard")
+    d.toets("2")
+    d.wacht("Wat past er bij jou")
+    d.foto("voor-jou", "Voor jou: wat het programma voorstelt")
 
 
 def ouderdeel(d, keuze=None):
@@ -1162,14 +1159,30 @@ def _(d):
 
 @scenario("melden")
 def _(d):
-    d.toets("3")
-    d.wacht("Welk onderwerp")
-    d.toets("2", "3", "2")
-    d.wacht("vraag 1 van")
+    wiskunde(d, 2, 3)   # Hoofdrekenen › Tafels
+    d.toets("v")
+    d.wacht("Hoe moeilijk")
+    d.toets("2")
+    d.zoek(r"Typ het getal", OPNIEUW)
     d.toets("F12")
-    d.wacht("Wat loopt er mis")
-    d.toets(("tekst", "Ik snap deze vraag niet"))
-    d.foto("melden", "F12: melden, overal")
+    d.wacht("Wat wil je zeggen")
+    d.foto("melden", "F12, overal: wat wil je zeggen?")
+    d.toets("Escape")
+    d.wacht("Typ het getal")
+    time.sleep(0.3)
+    d.toets(("tekst", "999"), "Enter")
+    d.wacht("Probeer nog eens")
+    d.toets(("tekst", "999"), "Enter")   # twee keer fout: nagekeken
+    d.wacht("Het juiste antwoord is")
+    d.toets("F12")
+    d.wacht("Wat wil je zeggen")
+    d.toets("4")
+    d.wacht("Zo komt het programma")
+    d.foto("melden-stappen", "Er klopt iets niet: hoe het programma rekent")
+    d.toets("Enter")
+    d.wacht("Wil je er iets bij schrijven")
+    d.toets(("tekst", "Ik snap de tweede stap niet"))
+    d.foto("melden-tekst", "Er iets bij schrijven, als je wil")
 
 
 def thema_beeld(d, naam, titel):
@@ -1225,7 +1238,7 @@ def _(d):
 def taal(d, domein, onderwerp, niveau=2, vorm="v"):
     """Hoofdmenu → Taal → domein → onderwerp (plaats in het menu) → vrij oefenen ("v"; Teksten lezen heeft alleen
     een reeks: "Enter") → niveau."""
-    d.toets("4")
+    d.toets("5")
     d.wacht("Welk onderwerp")
     d.toets(str(domein))
     d.wacht("wat wil je oefenen")
@@ -1360,7 +1373,7 @@ def _(d):
 def frans(d, domein, onderwerp, niveau=2, vorm="v"):
     """Hoofdmenu → Frans → domein → onderwerp (plaats in het menu) → vrij oefenen ("v") of een reeks ("Enter") →
     niveau (2 = Normaal = 5de leerjaar voor het voorbeeldkind)."""
-    d.toets("5")
+    d.toets("6")
     d.wacht("Welk onderwerp")
     d.toets(str(domein))
     d.wacht("wat wil je oefenen")

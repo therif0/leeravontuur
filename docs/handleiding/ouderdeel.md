@@ -28,7 +28,7 @@ wissen; een ontgrendelcode werkt maar één keer.
 | **3. Kinderen** | Per kind: naam, leerjaar, weergave, timer, pincode, Stoppen op slot, Gemengd oefenen, de winkelstraf, exporteren of wissen. |
 | **4. Punten** | Het puntenlogboek en bonuspunten geven. |
 | **5. Wachtwoord en pin** | Het ouderwachtwoord wijzigen, of de pin van ouder/leraar kiezen (die opent Stoppen op slot). |
-| **6. Opmerkingen (n)** | Wat er via [Zeg het ons](zeg-het-ons.md) of met F12 gemeld werd, met waar het kind was en de vraag. |
+| **6. Opmerkingen (n)** | Wat er met [F12](zeg-het-ons.md) gemeld werd, met waar het kind was en de vraag. |
 | **7. Eigen inhoud** | Een eigen Frans tekstje om van buiten te leren, per kind. |
 | **8. Sluiten** | Terug naar "Wie ben jij?". |
 
@@ -146,8 +146,8 @@ rij, record, gekocht …). Met `B` geef je **bonuspunten** (een aantal en een re
 
 ## Opmerkingen
 
-Wat het kind of de ouder via [Zeg het ons](zeg-het-ons.md) of met **F12** schreef, de nieuwste eerst, met de naam, de
-datum, waar het was en bij welke vraag. Er wordt niets vanzelf verstuurd: jij beslist.
+Wat het kind of de ouder met [F12](zeg-het-ons.md) liet weten, de nieuwste eerst, met de naam, de datum, waar het was en
+bij welke vraag. Bij *Er klopt iets niet* staat er ook hoe het programma rekent. Er wordt niets vanzelf verstuurd: jij beslist.
 
 Met **V** bewaar je alle nieuwe opmerkingen in één tekstbestand in Documenten/Leeravontuur (**Als bestand bewaren**), dat
 je zelf mailt naar wie het programma maakt. Kent jouw versie het adres van Solve It Now, dan kan je ook meteen je
