@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/wiskunde/relaties.py",
  "kind": "python",
  "layer": "kern",
- "lines": 320,
- "source_sha256": "358076768259dcd2e612efad3ae52e2711a3110502bd41326e98c808d3f049e6",
+ "lines": 338,
+ "source_sha256": "2edaca28200ff2ca60e8c9bdd65a3f62e3deee28f88d63f8b57678524ee8c7db",
  "purpose": "Getallenrelaties (W8, 0.53): express a number in other numbers ('7500 is _ keer 2500'), and the spider.",
  "details": "Like the worksheet 'Structure of 2500, 5000, 7500 and 10 000': '7500 is _ keer 2500', '8000 is het dubbel van _', '6000 is _ H meer dan 2500', and the spider (one number in the middle, descriptions with an empty box, in the input table). A structure is (u25, u20, largest): the multiples of u25 and of u20 up to the largest number; the learning line gives the structures per grade (Plaatswaarde, parameter `relaties`). Data and logic only; Plaatswaarde calls it.",
  "module_docstring": "Getallenrelaties (W8, 0.53): een getal uitdrukken in andere getallen, zoals het werkblad \"Structuur van 2500, 5000, 7500 en 10 000\" (Kompas 4): \"7500 is _ keer 2500\", \"8000 is het dubbel van _\", \"6000 is _ H meer dan 2500\", en de spin (één…",
@@ -75,8 +75,15 @@
    "explanation": "Misconception code → description."
   },
   {
-   "name": "SPIEK",
+   "name": "KOPJES",
    "line": 283,
+   "value_type": "Dict",
+   "value_preview": "{'meer_minder': 'Meer dan en minder dan: zoek je het grote of het kle…",
+   "explanation": "The headings of the pieces of the lesson text, by kind of question."
+  },
+  {
+   "name": "SPIEK",
+   "line": 285,
    "value_type": "List",
    "value_preview": "[(' De plaatsen: T = 10 · H = 100 · D = 1 000 · TD = 10 000 · HD = 10…",
    "explanation": "The cheat sheet lines."
@@ -207,7 +214,7 @@
    "external_calls": [".choice", "range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [116]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.maak_met", "lines": [119]}
    ]
   },
   {
@@ -323,7 +330,7 @@
    "external_calls": ["int", "range", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg", "lines": [152]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.uitleg", "lines": [155]}
    ]
   },
   {
@@ -343,7 +350,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.tip", "lines": [169]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.tip", "lines": [172]}
    ]
   },
   {
@@ -370,7 +377,27 @@
    "external_calls": ["isinstance", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose", "lines": [179]}
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.diagnose", "lines": [182]}
+   ]
+  },
+  {
+   "name": "kop",
+   "qualname": "kop",
+   "kind": "function",
+   "lines": [330, 338],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het kopje in de leerstof dat bij deze vraag hoort, of None als het geen getallenrelatie is.",
+   "explanation": "The heading in the lesson text for this question (spin, more/less, difference, times), or None when it is not a number relation.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/wiskunde/getallen.py::Plaatswaarde.kop_op_spiekbrief", "lines": [112]}
    ]
   }
  ]

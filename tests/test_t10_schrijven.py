@@ -210,7 +210,7 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "de pv schuift naar het einde."))
 
     def test_elk_kaartje_past_op_elke_grootte(self):
-        """Elk kaartje, fout beantwoord (denkfout en uitleg), op 80×24 en 120×40: niets te breed of te hoog, het
+        """Elk kaartje, fout beantwoord (denkfout en uitleg), op 120×30 en 120×40: niets te breed of te hoog, het
         stukje en de keuzes helemaal in beeld."""
         for o in (ZV, TO):
             for k in o.alle():

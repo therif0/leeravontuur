@@ -207,7 +207,7 @@ class TestScherm(Basis):
         self.assertTrue(v.tekst)
 
     def test_elk_stukje_past_op_elke_grootte(self):
-        """Elk stukje, elke vraag fout beantwoord (denkfout en uitleg) op 80×24 en 120×40: niets te breed of te hoog."""
+        """Elk stukje, elke vraag fout beantwoord (denkfout en uitleg) op 120×30 en 120×40: niets te breed of te hoog."""
         for t in stukjes():
             toetsen = []
             for q in t["vragen"]:

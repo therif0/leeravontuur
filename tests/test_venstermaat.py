@@ -1,4 +1,4 @@
-"""Het programma vraagt bij het opstarten zelf een groter venster (terminal/venstermaat.py, werk/venstergrootte.md)."""
+"""Het programma vraagt bij het opstarten zelf een groter venster (terminal/venstermaat.py, werk/afgewerkt/venstergrootte.md)."""
 
 import io
 import unittest

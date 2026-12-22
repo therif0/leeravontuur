@@ -122,7 +122,7 @@ class TestDeReeks(Basis):
         self.assertTrue(self.ergens(scherm, "Kies minstens één thema."))
 
 
-    def test_lange_lijst_scrolt_op_80x24(self):
+    def test_lange_lijst_scrolt_op_het_minimum(self):
         """PDCA 5: met drie vakken is de lijst langer dan 80×24; de laatste thema's (Frans) moeten te zien en te
         kiezen zijn, en de lijst mag niet over de voetregel schrijven."""
         items = G.themas()[0]

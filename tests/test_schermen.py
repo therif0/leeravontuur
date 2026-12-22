@@ -175,7 +175,7 @@ class TestStart(Basis):
 
 class TestVenster(Basis):
     """Het scherm Venster (0.44.0, werk/afgewerkt/schermgrootte.md): bij het opstarten, alleen onder 120×40. Onder 120×30 kan je
-    niet verder (1.4.3, werk/venstergrootte.md)."""
+    niet verder (1.4.3, werk/afgewerkt/venstergrootte.md)."""
     TITEL = "Druk op een toets om te beginnen"
 
     def speel_maat(self, toetsen, h=30, w=120, **opties):

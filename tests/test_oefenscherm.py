@@ -581,7 +581,7 @@ class TestEenheden(Basis):
                 self.assertTrue(uit)
                 zoals_vroeger(self, f"TestEenheden.test_in_vakken_en_bewaard_zoals_op_het_gewone_scherm:{menu}", uit)
 
-    def test_de_tabel_past_op_80x24(self):
+    def test_de_tabel_past_op_het_minimum(self):
         """Elke tabel (ook die van oppervlakte met de kopregel ha a ca) en de hele uitleg na een fout: binnen 80×24,
         niets afgekapt (…); een smalle tabel laat het maatje staan."""
         for menu in ("lengte", "massa", "inhoud", "oppervlakte", "volume"):

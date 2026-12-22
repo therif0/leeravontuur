@@ -1,0 +1,57 @@
+# Zelfstandig verder, tot hoogstens 1.99
+
+**Status:** in aanbouw ("actie" voor alles wat gepland of geparkeerd is, de ontwikkelaar, 22/12/2026).
+
+## Hervatten (na een compact: lees eerst dit)
+- **Nu:** V · 1.4.3 (het venster). Daarna de rij hieronder, van boven naar onder.
+- **Wat klaar is**, staat afgevinkt in de rij, met het nummer van de pull request.
+
+## Waarvoor we het doen
+1. 🧒 **Het testkind** (5de leerjaar) heeft wat het dit jaar nodig heeft, vergeet niets en leert er graag iets bij.
+2. 🌍 **Het product** is klaar om te verkopen aan ouders, scholen en coaches, met een demo in een school rond half augustus 2027.
+
+De twee komen om beurten aan bod. Een versie die geen van beide dient, komt er niet.
+
+## De afspraken
+- Claude kiest zelf, volgens de aanbevelingen in de werkbestanden, en zet elke keuze onder "Keuzes" in de pull request.
+- Wat **privé** is, komt nooit op GitHub: niet in de code, een issue, een pull request of dit bestand.
+- Elke versie: een eigen branch op de vorige, de volledige suite met de lange aapjestest, de schermen echt bekeken, een pull request, samenvoegen als
+  de CI groen is.
+- Een databankmigratie alleen als het echt niet anders kan, en dan eerst op een kopie van echte gegevens. Bewaarde ids en antwoorden blijven altijd.
+- De licentiecontrole blijft uit tot de ontwikkelaar ze aanzet.
+- Wat geld kost, een account vraagt of op de computer van de ontwikkelaar moet gebeuren, komt onder "Voor de ontwikkelaar".
+
+## Elke versie nakijken
+1. **Eén werkwijze:** doet een nieuw scherm hetzelfde als de andere (toetsen, klik, tips, bladeren, stoppen)?
+2. **Hergebruik:** bestaat dit al ergens? Dan die code gebruiken of ze samen op één plaats zetten.
+3. **Dood:** code die niemand nog oproept, gaat weg. Een test die niets meer bewaakt, ook.
+4. **Echt gebruik:** speel wat een kind doet: een reeks met fouten, stoppen halverwege, morgen verder, een klein venster, een oude databank.
+
+Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
+
+## De rij
+| | Voor | Wat | Waar |
+|---|---|---|---|
+| [ ] | 🧒 | **V · 1.4.3** het venster minstens 120×30, de leerstof naast een vraag korter | [venstergrootte](afgewerkt/venstergrootte.md) |
+| [ ] | 🧒 | **1.5** lezen: nog 10 teksten voor het 5de, een tweede reeks vragen bij elke tekst, het juiste antwoord niet langer het langste (#242) | [leesteksten](taal/leesteksten.md) |
+| [ ] | 🧒 | **1.6** badges en de trofeeënbalk | [motivatie](motivatie.md) |
+| [ ] | 🌍 | **1.7** de demo zonder licentie, die niets bewaart; de snelgids, de veelgestelde vragen en de Bijbel | [licentie](licentie.md) |
+| [ ] | | **nakijkronde 1** | |
+| [ ] | 🌍 | **1.8** Frans aanvullen: A1 en A2, de elf dunste onderwerpen (#226) | [aanvullen](frans/aanvullen.md) |
+| [ ] | 🧒 | **1.9** de winkel: achtergronden en maatjes | [motivatie](motivatie.md) |
+| [ ] | 🧒 | **1.10** lange leesteksten van 5 à 6 pagina's | [leesteksten](taal/leesteksten.md) |
+| [ ] | | **nakijkronde 2** | |
+| [ ] | 🌍 | **1.11** Frans: korte teksten van 6 naar 15 (A3) | [aanvullen](frans/aanvullen.md) |
+| [ ] | 🌍 | **1.12** 20 leesteksten voor het 6de · **1.13** 20 voor het 4de | [leesteksten](taal/leesteksten.md) |
+| [ ] | 🌍 | **1.14** Frans: de rest (A4), de markeerders met de muis (#179) | [aanvullen](frans/aanvullen.md) |
+| [ ] | | **nakijkronde 3** | |
+| [ ] | 🌍 | **1.15** schermen: een kader rond ouder/leraar, kinderkeuze en winkel (#95) | |
+| [ ] | 🌍 | **1.16** Windows voor scholen: het installatieprogramma en de uitrolgids | [windows-scholen](windows-scholen.md) |
+| [ ] | 🌍 | **daarna** wat overblijft in de issues: #157, #168, #128 | |
+
+Een fout die het kind merkt, gaat altijd voor.
+
+## Voor de ontwikkelaar
+- **Releases:** één script voor het weekend (bash, Linux) en één voor de week (PowerShell, Windows), in `tools/`.
+- Nakijken wat alleen op een echte computer kan: `docs/testlijst.md`.
+- De officiële Franse woordenlijst (Bijlage 1, #161): zonder die lijst blijven de woordthema's zoals ze zijn.

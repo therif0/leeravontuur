@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 884,
- "source_sha256": "9877789c2337e53917b66e283327b9438aec4ac8e5dcb317363c94edf08448dc",
+ "source_sha256": "5a9236f923162f2e467cb4cd92db76828fe7f817b3bd1b955698f3cfc3df6d20",
  "purpose": "The base of every screen: drawing with roles, the title bar with breadcrumb, footer buttons, mouse and keyboard input, and the general screens (menu, tick list, reader, confirm box, text input).",
  "details": "A Scherm wraps a curses window (or the fake one of tests) and the child's settings. put() draws text with a colour role (never a colour; ASCII fallback through tekens.py); nieuw() starts a screen with the title bar (breadcrumb, each part clickable) and a footer of clickable buttons; every clickable thing registers a click zone with the action of its key (Klikzones). toets() waits for a key or click and returns a code (letters as ord), a tuple action from a click zone, or raises TerugNaar (click on the breadcrumb) or Vergrendeld (too long idle in a protected area). A guard (bewaak) makes leaving an unfinished question or round ask 'Wil je stoppen?' first; deelscherm marks screens on top of another so Esc belongs to them. It also translates the numeric keypad (Windows PDCurses codes and ncurses names), keys from the clock window, and typed characters whose code collides with a curses key (teken_van). The F1 key is the help key (not '?', which the child types in the klad).",
  "module_docstring": "De basis van elk scherm: tekenen met rollen, titel met broodkruimel, knoppen, muis en invoer.",
@@ -31,10 +31,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern",
+   "names": ["schermmaat"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/schermmaat.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.kern.taal",
    "names": ["spelling"],
    "alias": null,
-   "line": 11,
+   "line": 12,
    "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
    "internal": true
   },
@@ -42,21 +50,13 @@
    "module": "leeravontuur.terminal",
    "names": ["tekens", "thema", "vak"],
    "alias": null,
-   "line": 12,
+   "line": 13,
    "resolves_to": [
     "leeravontuur/terminal/__init__.py",
     "leeravontuur/terminal/tekens.py",
     "leeravontuur/terminal/thema.py",
     "leeravontuur/terminal/vak.py"
    ],
-   "internal": true
-  },
-  {
-   "module": "leeravontuur.terminal.indeling",
-   "names": ["MIN_B", "MIN_H"],
-   "alias": null,
-   "line": 13,
-   "resolves_to": ["leeravontuur/terminal/indeling.py"],
    "internal": true
   },
   {
@@ -130,6 +130,7 @@
   "tests/test_pdca_wiskunde2.py",
   "tests/test_schermen.py",
   "tests/test_stabiliteit.py",
+  "tests/test_vakken.py",
   "tests/test_vraagstukken.py",
   "tests/test_w5_meten.py",
   "tests/test_w6_data.py",
@@ -370,9 +371,10 @@
     {"caller": "tests/test_f9_frans.py::TestAsciiOveral.test_werkwoordzin", "lines": [131]},
     {"caller": "tests/test_getallen.py::TestNadruk.test_scherm_tekent_omgekeerd", "lines": [222]},
     {"caller": "tests/test_klok.py::TestTekenen.test_past_en_ascii", "lines": [112]},
-    {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1154]},
-    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1101]},
+    {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1171]},
+    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1118]},
     {"caller": "tests/test_stabiliteit.py::TestToetsen.test_teken_met_toetscode_wordt_teken", "lines": [129]},
+    {"caller": "tests/test_vakken.py::TestBladrand.test_zonder_pijl_loopt_de_rand_door", "lines": [77]},
     {
      "caller": "tests/test_vraagstukken.py::TestInvoer.test_tijdstip_als_op_een_digitaal_klokje",
      "lines": [409, 413]
@@ -442,12 +444,13 @@
       {"caller": "tests/test_f9_frans.py::TestAsciiOveral.test_werkwoordzin", "lines": [131]},
       {"caller": "tests/test_getallen.py::TestNadruk.test_scherm_tekent_omgekeerd", "lines": [222]},
       {"caller": "tests/test_klok.py::TestTekenen.test_past_en_ascii", "lines": [112]},
-      {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1154]},
-      {"caller": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1101]},
+      {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1171]},
+      {"caller": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1118]},
       {
        "caller": "tests/test_stabiliteit.py::TestToetsen.test_teken_met_toetscode_wordt_teken",
        "lines": [129]
       },
+      {"caller": "tests/test_vakken.py::TestBladrand.test_zonder_pijl_loopt_de_rand_door", "lines": [77]},
       {
        "caller": "tests/test_vraagstukken.py::TestInvoer.test_tijdstip_als_op_een_digitaal_klokje",
        "lines": [409, 413]
@@ -570,7 +573,7 @@
       {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [507, 519, 531, 537, 540, 542, 544]},
       {"caller": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [200, 212, 214, 220]},
       {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [829, 832, 835, 837]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [452, 453]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [453]},
       {"caller": "leeravontuur/terminal/scherm.py::Scherm.tekstvak", "lines": [242, 243]},
       {"caller": "leeravontuur/terminal/scherm.py::Scherm.voet", "lines": [227, 234, 236]}
      ]
@@ -1096,8 +1099,10 @@
      "docstring": "",
      "explanation": "If the window is smaller than 80x24 shows a notice (and waits) and returns True.",
      "calls": [
+      {"target": "leeravontuur/kern/schermmaat.py::is_genoeg", "lines": [447]},
+      {"target": "leeravontuur/kern/schermmaat.py::te_klein", "lines": [452]},
       {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [449]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [452, 453]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [453]},
       {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [454]}
      ],
      "unresolved_calls": [
@@ -1120,7 +1125,7 @@
        "candidates_count": 2
       }
      ],
-     "external_calls": [],
+     "external_calls": ["enumerate"],
      "dynamic": [],
      "called_by": [
       {"caller": "leeravontuur/terminal/scherm.py::Scherm.afvink", "lines": [593]},
@@ -1609,12 +1614,12 @@
     {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.toets", "lines": [282, 299]},
     {"caller": "leeravontuur/terminal/speurneus.py::SpeurInvoer.toets", "lines": [46]},
     {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag._stel_gewoon.toets", "lines": [138, 152]},
-    {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [289]},
+    {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [276]},
     {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.toets", "lines": [306, 325]},
     {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.toets", "lines": [296]},
     {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [320]},
-    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_linux_op_naam", "lines": [1140]},
-    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_tekens_en_enter", "lines": [1107]},
+    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_linux_op_naam", "lines": [1157]},
+    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_tekens_en_enter", "lines": [1124]},
     {"caller": "tests/test_stabiliteit.py::TestToetsen.test_functietoetsen_typen_niets", "lines": [125, 126]}
    ]
   },

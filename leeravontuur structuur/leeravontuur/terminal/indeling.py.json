@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/indeling.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 109,
- "source_sha256": "a3ec390b24f39c1c4f3a3b20a95017602fcc8eb989bf7fe45f31d0e461340db1",
+ "lines": 106,
+ "source_sha256": "221bb35092bad1c169445f7b9891667c7d5769c6bf9ed3478191afa2edeb87dc",
  "purpose": "The layout of the panel screens: which panel goes where, by screen size (werk/schermen.md).",
  "details": "One place for all sizes so no screen counts columns itself: from 80x24 the panels grow to 120x40; on a bigger screen (such as a tty of 240x67) the block stays that size and sits in the middle. The series bar is on top (a panel from 30 rows, else one line), Question, Tip and cheat sheet on the left, the klad beside them where a klad exists, the buddy on the right; with the clock window open the buddy's column stays empty. Rows 0 (breadcrumb) and h-1 (key bar) belong to the whole screen.",
  "module_docstring": "De indeling van de schermen met vakken (werk/afgewerkt/schermen.md): welk vak waar staat, volgens de grootte van het scherm.",
@@ -29,7 +29,6 @@
  "imported_by": [
   "leeravontuur/terminal/leestekst.py",
   "leeravontuur/terminal/oefenscherm.py",
-  "leeravontuur/terminal/scherm.py",
   "leeravontuur/terminal/taalvakken.py",
   "leeravontuur/terminal/vraag_gewoon.py",
   "leeravontuur/terminal/vraag_object.py",
@@ -83,11 +82,11 @@
    "explanation": "Largest block height (40)."
   },
   {
-   "name": "GROOT_H",
+   "name": "REEKS_H",
    "line": 18,
    "value_type": "Constant",
-   "value_preview": "30",
-   "explanation": "From this many rows the series gets a panel."
+   "value_preview": "3",
+   "explanation": "The height of the Reeks panel."
   },
   {
    "name": "MAATJE_B",
@@ -135,43 +134,48 @@
    "name": "SPIEK_MIN",
    "line": 22,
    "value_type": "Constant",
-   "value_preview": "4",
-   "explanation": "Rows needed for the cheat-sheet panel."
+   "value_preview": "6",
+   "explanation": "The Leerstof panel only appears from this many rows."
+  },
+  {
+   "name": "SPIEK_BLADEN",
+   "line": 23,
+   "value_type": "Constant",
+   "value_preview": "3",
+   "explanation": "The lesson text stays whole in a panel up to this many pages; above it only the question's piece is shown."
   },
   {
    "name": "BINNEN_X",
-   "line": 23,
+   "line": 24,
    "value_type": "Constant",
    "value_preview": "3",
    "explanation": "Inner left margin of a panel."
   },
-  {"name": "HOOG", "line": 24, "value_type": "Constant", "value_preview": "7", "explanation": ""},
-  {"name": "KLAD_ONDER", "line": 25, "value_type": "Constant", "value_preview": "5", "explanation": ""},
-  {"name": "KLAD_ONDER_B", "line": 26, "value_type": "Constant", "value_preview": "34", "explanation": ""},
-  {"name": "UITLEG_MIN", "line": 27, "value_type": "Constant", "value_preview": "5", "explanation": ""},
-  {"name": "KOP_MAX", "line": 29, "value_type": "Constant", "value_preview": "3", "explanation": ""},
-  {"name": "MELDING_MAX", "line": 30, "value_type": "Constant", "value_preview": "4", "explanation": ""},
-  {"name": "UITLEG_BLAD_MIN", "line": 31, "value_type": "Constant", "value_preview": "3", "explanation": ""},
+  {"name": "HOOG", "line": 25, "value_type": "Constant", "value_preview": "7", "explanation": ""},
+  {"name": "UITLEG_MIN", "line": 26, "value_type": "Constant", "value_preview": "5", "explanation": ""},
+  {"name": "KOP_MAX", "line": 28, "value_type": "Constant", "value_preview": "3", "explanation": ""},
+  {"name": "MELDING_MAX", "line": 29, "value_type": "Constant", "value_preview": "4", "explanation": ""},
+  {"name": "UITLEG_BLAD_MIN", "line": 30, "value_type": "Constant", "value_preview": "3", "explanation": ""},
   {
    "name": "MELDING_UITLEG_MAX",
-   "line": 32,
+   "line": 31,
    "value_type": "Constant",
    "value_preview": "6",
    "explanation": ""
   },
-  {"name": "MELDING_KLEIN_MAX", "line": 33, "value_type": "Constant", "value_preview": "2", "explanation": ""},
-  {"name": "MELDING_TAAL_MAX", "line": 34, "value_type": "Constant", "value_preview": "3", "explanation": ""},
-  {"name": "HINT_KLEIN_MAX", "line": 35, "value_type": "Constant", "value_preview": "3", "explanation": ""},
+  {"name": "MELDING_KLEIN_MAX", "line": 32, "value_type": "Constant", "value_preview": "2", "explanation": ""},
+  {"name": "MELDING_TAAL_MAX", "line": 33, "value_type": "Constant", "value_preview": "3", "explanation": ""},
+  {"name": "HINT_KLEIN_MAX", "line": 34, "value_type": "Constant", "value_preview": "3", "explanation": ""},
   {
    "name": "MELDING_ONDER_MAX",
-   "line": 36,
+   "line": 35,
    "value_type": "Tuple",
    "value_preview": "(2, 3)",
    "explanation": ""
   },
   {
    "name": "MELDING_NAAST_MAX",
-   "line": 36,
+   "line": 35,
    "value_type": "Tuple",
    "value_preview": "(2, 3)",
    "explanation": ""
@@ -182,64 +186,60 @@
   {
    "name": "Rechthoek",
    "qualname": "Rechthoek",
-   "lines": [40, 57],
+   "lines": [39, 56],
    "bases": [],
    "decorators": ["dataclass(frozen=True)"],
    "docstring": "",
    "explanation": "A frozen rectangle (y, x, height, width) with helpers.",
    "attributes": [
-    {"name": "y", "line": 41, "scope": "class", "value_preview": null},
-    {"name": "x", "line": 42, "scope": "class", "value_preview": null},
-    {"name": "h", "line": 43, "scope": "class", "value_preview": null},
-    {"name": "w", "line": 44, "scope": "class", "value_preview": null}
+    {"name": "y", "line": 40, "scope": "class", "value_preview": null},
+    {"name": "x", "line": 41, "scope": "class", "value_preview": null},
+    {"name": "h", "line": 42, "scope": "class", "value_preview": null},
+    {"name": "w", "line": 43, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/indeling.py::Rechthoek.binnen", "lines": [49]},
-    {"caller": "leeravontuur/terminal/indeling.py::blok", "lines": [73]},
-    {"caller": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [83, 90, 92, 93]},
-    {"caller": "leeravontuur/terminal/indeling.py::verdeel", "lines": [99, 106, 108]},
+    {"caller": "leeravontuur/terminal/indeling.py::Rechthoek.binnen", "lines": [48]},
+    {"caller": "leeravontuur/terminal/indeling.py::blok", "lines": [71]},
+    {"caller": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [80, 87, 89, 90]},
+    {"caller": "leeravontuur/terminal/indeling.py::verdeel", "lines": [96, 103, 105]},
     {
      "caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst",
      "lines": [236, 237, 238]
     },
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.tip_rijen", "lines": [198]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.tip_rijen", "lines": [197]},
     {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_uitleg", "lines": [116, 120]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [430]},
-    {
-     "caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon",
-     "lines": [465, 478, 490, 493]
-    },
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon.klad_r", "lines": [471]},
-    {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [159]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [426]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [470, 473]},
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.groei_tip",
-     "lines": [310, 311, 312]
+     "lines": [284, 285, 286]
     },
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag",
-     "lines": [420, 422, 424]
+     "lines": [394, 396, 398]
     },
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk",
-     "lines": [195, 200, 201, 203, 205, 206, 242]
+     "lines": [183, 188, 189, 217]
     },
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_na",
-     "lines": [355, 358]
+     "lines": [329, 332]
     },
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_indeling",
      "lines": [142, 143]
     },
-    {"caller": "tests/test_oefenscherm.py::TestMaatjeBallon.ballon", "lines": [871]},
+    {"caller": "tests/test_oefenscherm.py::TestMaatjeBallon.ballon", "lines": [881]},
     {
      "caller": "tests/test_oefenscherm.py::TestUitlegGestapeld.test_stapelen_zoveel_als_past_van_onderaan",
-     "lines": [933]
+     "lines": [943]
     },
     {"caller": "tests/test_pdca_wiskunde.py::TestTipGaatVoor.test_verdeel_tip", "lines": [46]},
+    {"caller": "tests/test_vakken.py::TestBladrand.test_zonder_pijl_loopt_de_rand_door", "lines": [78]},
     {
      "caller": "tests/test_vakken.py::TestIndeling.test_groeit_tot_120_bij_40_en_staat_dan_in_het_midden",
-     "lines": [85, 86]
+     "lines": [107, 108]
     }
    ],
    "methods": [
@@ -247,7 +247,7 @@
      "name": "binnen",
      "qualname": "Rechthoek.binnen",
      "kind": "property",
-     "lines": [47, 49],
+     "lines": [46, 48],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -256,7 +256,7 @@
      "docstring": "Waar de tekst in het vak komt: binnen de rand, met twee spaties links en rechts.",
      "explanation": "Where text goes inside a panel: inside the border with two spaces each side.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [49]}
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [48]}
      ],
      "unresolved_calls": [],
      "external_calls": ["max"],
@@ -267,7 +267,7 @@
      "name": "onder",
      "qualname": "Rechthoek.onder",
      "kind": "property",
-     "lines": [52, 53],
+     "lines": [51, 52],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -285,7 +285,7 @@
      "name": "rechts",
      "qualname": "Rechthoek.rechts",
      "kind": "property",
-     "lines": [56, 57],
+     "lines": [55, 56],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -304,21 +304,20 @@
   {
    "name": "Oefenscherm",
    "qualname": "Oefenscherm",
-   "lines": [61, 67],
+   "lines": [60, 65],
    "bases": [],
    "decorators": ["dataclass(frozen=True)"],
    "docstring": "",
    "explanation": "The set of rectangles of one practice screen.",
    "attributes": [
-    {"name": "blok", "line": 62, "scope": "class", "value_preview": null},
-    {"name": "groot", "line": 63, "scope": "class", "value_preview": null},
-    {"name": "reeks", "line": 64, "scope": "class", "value_preview": null},
-    {"name": "links", "line": 65, "scope": "class", "value_preview": null},
-    {"name": "klad", "line": 66, "scope": "class", "value_preview": null},
-    {"name": "maatje", "line": 67, "scope": "class", "value_preview": null}
+    {"name": "blok", "line": 61, "scope": "class", "value_preview": null},
+    {"name": "reeks", "line": 62, "scope": "class", "value_preview": null},
+    {"name": "links", "line": 63, "scope": "class", "value_preview": null},
+    {"name": "klad", "line": 64, "scope": "class", "value_preview": null},
+    {"name": "maatje", "line": 65, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [93]}
+    {"caller": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [90]}
    ],
    "methods": []
   }
@@ -328,7 +327,7 @@
    "name": "blok",
    "qualname": "blok",
    "kind": "function",
-   "lines": [70, 73],
+   "lines": [68, 71],
    "params": [
     {"name": "h", "kind": "positional", "default": null, "annotation": null},
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -338,17 +337,17 @@
    "docstring": "Het blok tussen de broodkruimel en de toetsen: hoogstens GRENS_B × GRENS_H, in het midden.",
    "explanation": "The block between breadcrumb and key bar: at most 120 x 40, centred.",
    "calls": [
-    {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [73]}
+    {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [71]}
    ],
    "unresolved_calls": [],
    "external_calls": ["min"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [80]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [402]},
+    {"caller": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [78]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [401]},
     {
      "caller": "tests/test_vakken.py::TestIndeling.test_groeit_tot_120_bij_40_en_staat_dan_in_het_midden",
-     "lines": [85, 86, 87]
+     "lines": [107, 108, 109]
     }
    ]
   },
@@ -356,7 +355,7 @@
    "name": "oefenscherm",
    "qualname": "oefenscherm",
    "kind": "function",
-   "lines": [76, 93],
+   "lines": [74, 90],
    "params": [
     {"name": "h", "kind": "positional", "default": null, "annotation": null},
     {"name": "w", "kind": "positional", "default": null, "annotation": null},
@@ -370,9 +369,9 @@
    "docstring": "De vakken van een oefenscherm. maatje = het kind wil zijn avatar zien; klokvenster = het klokvenster staat open (dan blijft de kolom van het maatje leeg); klad = deze vraag heeft een klad; vraag_b = zo breed moet het vak Vraag minstens zij…",
    "explanation": "The rectangles of a practice screen (series, left column, klad column if there is room, buddy column) for a screen size and options.",
    "calls": [
-    {"target": "leeravontuur/terminal/indeling.py::Oefenscherm", "lines": [93]},
-    {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [83, 90, 92, 93]},
-    {"target": "leeravontuur/terminal/indeling.py::blok", "lines": [80]}
+    {"target": "leeravontuur/terminal/indeling.py::Oefenscherm", "lines": [90]},
+    {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [80, 87, 89, 90]},
+    {"target": "leeravontuur/terminal/indeling.py::blok", "lines": [78]}
    ],
    "unresolved_calls": [],
    "external_calls": ["min"],
@@ -380,21 +379,22 @@
    "called_by": [
     {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.indeling_leestekst", "lines": [190, 192]},
     {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_scherm", "lines": [77, 84]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [398, 404, 405]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling", "lines": [397, 403]},
     {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.indeling", "lines": [130, 133]},
     {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_indeling", "lines": [136]},
     {
      "caller": "tests/test_oefenscherm.py::TestSpeurneusSchatten.test_past_op_elke_grootte_in_elk_leerjaar",
-     "lines": [845]
+     "lines": [855]
     },
-    {"caller": "tests/test_oefenscherm.py::TestVraagstuk.test_elke_hint_past_helemaal", "lines": [725]},
+    {"caller": "tests/test_oefenscherm.py::TestVraagstuk.test_elke_hint_past_helemaal", "lines": [735]},
     {
      "caller": "tests/test_oefenscherm.py::TestVraagstuk.test_past_op_elke_grootte_in_elk_leerjaar",
-     "lines": [753]
+     "lines": [763]
     },
+    {"caller": "tests/test_taalvakken.py::TestWerkwoordInVakken.test_een_lange_zin_past", "lines": [257]},
     {
      "caller": "tests/test_taalvakken.py::TestWerkwoordInVakken.test_past_op_elke_grootte_op_elk_niveau",
-     "lines": [281]
+     "lines": [283]
     },
     {
      "caller": "tests/test_taalvakken.py::TestZinsdelenInVakken.test_past_op_elke_grootte_op_elk_niveau",
@@ -402,27 +402,24 @@
     },
     {
      "caller": "tests/test_vakken.py::TestIndeling.test_elk_vak_binnen_het_scherm_en_niets_overlapt",
-     "lines": [71]
+     "lines": [93]
     },
-    {"caller": "tests/test_vakken.py::TestIndeling.test_klad_alleen_als_er_plaats_is", "lines": [103, 104]},
+    {"caller": "tests/test_vakken.py::TestIndeling.test_klad_alleen_als_er_plaats_is", "lines": [123, 124]},
     {
      "caller": "tests/test_vakken.py::TestIndeling.test_klokvenster_open_geen_maatje_maar_de_kolom_blijft_vrij",
-     "lines": [98]
+     "lines": [118]
     },
-    {
-     "caller": "tests/test_vakken.py::TestIndeling.test_reeks_een_vak_vanaf_30_rijen",
-     "lines": [92, 93, 94, 95]
-    },
-    {"caller": "tests/test_vakken.py::TestIndeling.test_verdeel_tip_en_spiekbrief", "lines": [109, 114]},
-    {"caller": "tests/test_vakken.py::TestPast.plaats", "lines": [121, 125]},
-    {"caller": "tests/test_vakken.py::TestPast.test_elk_model_past_in_het_vak", "lines": [184]}
+    {"caller": "tests/test_vakken.py::TestIndeling.test_reeks_is_overal_een_vak", "lines": [115]},
+    {"caller": "tests/test_vakken.py::TestIndeling.test_verdeel_tip_en_spiekbrief", "lines": [129, 134]},
+    {"caller": "tests/test_vakken.py::TestPast.plaats", "lines": [141, 145]},
+    {"caller": "tests/test_vakken.py::TestPast.test_elk_model_past_in_het_vak", "lines": [204]}
    ]
   },
   {
    "name": "verdeel",
    "qualname": "verdeel",
    "kind": "function",
-   "lines": [96, 109],
+   "lines": [93, 106],
    "params": [
     {"name": "links", "kind": "positional", "default": null, "annotation": null},
     {"name": "vraag_h", "kind": "positional", "default": null, "annotation": null},
@@ -434,21 +431,18 @@
    "docstring": "De kolom links: Vraag (vraag_h rijen, met de rand), daaronder Tip (of de uitleg na het nakijken) en, als er plaats is, de Spiekbrief tot onderaan. Geeft (vraag, tip, spiek of None).",
    "explanation": "Splits the left column into Question, Tip (or the explanation after checking) and, when there is room, the cheat sheet; returns (question, tip, cheat sheet or None).",
    "calls": [
-    {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [99, 106, 108]}
+    {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [96, 103, 105]}
    ],
    "unresolved_calls": [],
    "external_calls": ["max", "min"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_tip", "lines": [203, 205]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_uitleg", "lines": [211, 213]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_tip", "lines": [202, 204]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.verdeel_uitleg", "lines": [210, 212]},
     {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [72]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [389]},
-    {
-     "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk",
-     "lines": [197, 208]
-    },
-    {"caller": "tests/test_vakken.py::TestIndeling.test_verdeel_tip_en_spiekbrief", "lines": [110, 113, 115]}
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [363]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [185]},
+    {"caller": "tests/test_vakken.py::TestIndeling.test_verdeel_tip_en_spiekbrief", "lines": [130, 133, 135]}
    ]
   }
  ]

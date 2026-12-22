@@ -89,8 +89,8 @@ Elk Windows-account heeft zijn eigen gegevensmap: installeer en start Leeravontu
 
 | Wat je ziet | Oplossing |
 |---|---|
-| "Het venster is te klein" | Maak het terminalvenster groter: minstens 80 × 24 tekens. |
-| Bij het opstarten het scherm "Venster" | Het venster is kleiner dan 120 × 40, de beste grootte. Sleep de rand groter of zet het op volledig scherm; Enter gaat altijd verder. |
+| "Het venster is te klein" | Het moet minstens 120 × 30 tekens groot zijn. Maak de letters kleiner (`Ctrl` en `-`), sleep de rand groter of zet het venster op volledig scherm. Je werk blijft staan. |
+| Bij het opstarten het scherm "Venster" | Het venster is kleiner dan 120 × 40, de beste grootte. Maak de letters kleiner (`Ctrl` en `-`), sleep de rand groter of zet het op volledig scherm. Vanaf 120 × 30 gaat Enter verder; daaronder gaat het programma vanzelf verder zodra het past. |
 | Vreemde tekens in plaats van lijnen of symbolen | Ouder/leraar → Kinderen → een kind → Weergave → Eenvoudige tekens → aan, of start met `--ascii`. |
 | Kleuren zijn moeilijk te onderscheiden | Mijn avatar → `L` schermkleuren (kleurenblind, hoog contrast), of start met `--kleurenblind` of `--contrast`. |
 | Klikken doet rare dingen, of je wil tekst kopiëren | Ouder/leraar → Kinderen → een kind → Weergave → Muis → uit, of start met `--geen-muis`. |

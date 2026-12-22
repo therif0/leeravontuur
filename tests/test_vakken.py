@@ -1,15 +1,19 @@
 """De bouwstenen van de schermen 1.0 (werk/afgewerkt/schermen.md, fase 2): de indeling, en elk invoer-object en elk model past in
-zijn vak, op elke grootte (80×24, 120×40 en 240×67: de tty van het testkind)."""
+zijn vak, op elke grootte (120×30, 120×40 en 240×67: de tty van het testkind)."""
 
 import random
 import unittest
 
 from leeravontuur.kern import catalogus  # laadt alle onderwerpen
 from leeravontuur.kern import overzicht as OZ
+from leeravontuur.kern.instellingen import Instellingen
 from leeravontuur.kern.leerjaren import LEERJAREN
 from leeravontuur.kern.wiskunde import eenheden as E
 from leeravontuur.terminal import indeling as I
 from leeravontuur.terminal import modellen as M
+from leeravontuur.terminal import vak
+from leeravontuur.terminal.nepscherm import NepScherm
+from leeravontuur.terminal.scherm import Scherm
 from leeravontuur.terminal.werkwijze import INVOER
 
 GROOTTES = [(30, 120), (36, 120), (40, 120), (67, 240)]
@@ -61,6 +65,24 @@ class Opnemer:
 
     def __getattr__(self, naam):
         raise AttributeError(naam)
+
+
+class TestBladrand(unittest.TestCase):
+    def test_zonder_pijl_loopt_de_rand_door(self):
+        """De aanduiding van de pagina's (1.4.3): waar geen pijl staat, staat de rand en geen leeg zwart blokje; het
+        woord "pagina" staat op elke pagina op dezelfde plaats."""
+        plaatsen = set()
+        for nr, links, rechts in ((0, False, True), (1, True, True), (2, True, False)):
+            nep = NepScherm()
+            s = Scherm(nep, Instellingen(), kleuren=False)
+            r = I.Rechthoek(5, 0, 6, 100)
+            vak.teken(s, r.y, r.x, r.h, r.w, "Leerstof")
+            vak.blad_rand(s, r, "leerstof", nr, 3)
+            rij = nep.tekst().splitlines()[r.onder - 1]
+            self.assertEqual(("◀" in rij, "▶" in rij), (links, rechts), rij)
+            self.assertNotIn("   ", rij.rstrip())
+            plaatsen.add(rij.index("pagina"))
+        self.assertEqual(len(plaatsen), 1)
 
 
 class TestIndeling(unittest.TestCase):

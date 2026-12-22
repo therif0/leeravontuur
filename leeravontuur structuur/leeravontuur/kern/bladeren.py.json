@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/bladeren.py",
  "kind": "python",
  "layer": "kern",
- "lines": 90,
- "source_sha256": "0519e38bc590c77539fd05b3e1a50973b30963dbbb77c808b2f03b0bf6721ac7",
+ "lines": 98,
+ "source_sha256": "778a47b733d3dd1172c5bcb28b8accb3e81bd1a57c106f7f9c745fc766fcb8d7",
  "purpose": "Reading by pages (1.4.2): divides lines over pages, whole pieces first.",
  "details": "A small dynamic programme: least harm from splitting, then the fewest pages, then evenly filled pages. Knows nothing about screens or keys.",
  "module_docstring": "Bladeren (1.4.2, werk/afgewerkt/bladeren.md): wat het kind leest, staat op pagina's, overal op dezelfde manier.",
@@ -13,7 +13,8 @@
   "leeravontuur/terminal/leestekst.py",
   "leeravontuur/terminal/oefenscherm.py",
   "leeravontuur/terminal/scherm.py",
-  "tests/test_bladeren.py"
+  "tests/test_bladeren.py",
+  "tests/test_getallenkennis.py"
  ],
  "module_calls": [],
  "constants": [
@@ -89,8 +90,9 @@
    "called_by": [
     {"caller": "leeravontuur/kern/bladeren.py::is_kopje", "lines": [24]},
     {"caller": "leeravontuur/kern/bladeren.py::knippen", "lines": [33]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [163]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [232]},
+    {"caller": "leeravontuur/kern/bladeren.py::stuk_van", "lines": [91]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [158]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [231]},
     {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [661]},
     {
      "caller": "tests/test_bladeren.py::TestPaginas.test_alles_staat_er_een_keer_op_en_niets_is_te_lang",
@@ -147,8 +149,8 @@
    "external_calls": ["enumerate", "set"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [163]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [232]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [158]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [231]},
     {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [661]},
     {
      "caller": "tests/test_bladeren.py::TestPaginas.test_alles_staat_er_een_keer_op_en_niets_is_te_lang",
@@ -183,8 +185,8 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/leestekst.py::paginas_van", "lines": [67]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [163]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [232]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [159, 162]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [231]},
     {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [661]},
     {
      "caller": "tests/test_bladeren.py::TestPaginas.test_alles_staat_er_een_keer_op_en_niets_is_te_lang",
@@ -196,7 +198,7 @@
      "lines": [32, 34]
     },
     {"caller": "tests/test_bladeren.py::TestPaginas.test_ongeveer_even_vol", "lines": [39]},
-    {"caller": "tests/test_bladeren.py::TestPaginas.test_past_alles_dan_een_pagina", "lines": [49, 50, 51]}
+    {"caller": "tests/test_bladeren.py::TestPaginas.test_past_alles_dan_een_pagina", "lines": [54, 55, 56]}
    ]
   },
   {
@@ -220,10 +222,38 @@
    ]
   },
   {
+   "name": "stuk_van",
+   "qualname": "stuk_van",
+   "kind": "function",
+   "lines": [88, 93],
+   "params": [
+    {"name": "regels", "kind": "positional", "default": null, "annotation": null},
+    {"name": "begin", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het stuk dat met dit kopje begint: (van, tot), tot de volgende lege regel.",
+   "explanation": "The lines of the piece around the given line: from its heading up to the next heading. Used when the whole lesson text would take too many pages in a panel.",
+   "calls": [
+    {"target": "leeravontuur/kern/bladeren.py::is_leeg", "lines": [91]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [154]},
+    {"caller": "tests/test_bladeren.py::TestPaginas.test_het_stuk_van_de_vraag", "lines": [50, 51]},
+    {
+     "caller": "tests/test_getallenkennis.py::TestKern.test_elke_soort_vraag_heeft_haar_eigen_stuk",
+     "lines": [87]
+    }
+   ]
+  },
+  {
    "name": "pagina_van",
    "qualname": "pagina_van",
    "kind": "function",
-   "lines": [88, 90],
+   "lines": [96, 98],
    "params": [
     {"name": "paginas_", "kind": "positional", "default": null, "annotation": null},
     {"name": "regel", "kind": "positional", "default": null, "annotation": null}
@@ -237,9 +267,9 @@
    "external_calls": ["enumerate", "len", "next"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.pagina", "lines": [123]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.pagina", "lines": [118]},
     {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [664]},
-    {"caller": "tests/test_bladeren.py::TestPaginas.test_pagina_van", "lines": [54]}
+    {"caller": "tests/test_bladeren.py::TestPaginas.test_pagina_van", "lines": [59]}
    ]
   }
  ]

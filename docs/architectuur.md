@@ -28,11 +28,11 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     2 309 540,527?", #75): de kern zet de plaats in `Vraag.nadruk` (geen kleur); het scherm tekent
     `tekens.markeer(v.tekst, v.nadruk)` en `Scherm.put` zet dat teken omgekeerd (de rol eromheen met `A_REVERSE`
     omgedraaid, dus ook zonder kleur en op de band). De tekst blijft even lang: afbreken, lucht en afknippen werken.
-  - Alles moet passen in 80×24.
-  - De kleinste en de beste maat (80×24 en 120×40) staan op één plaats: `kern/schermmaat.py` (`MINIMUM`, `BESTE`);
+  - Alles moet passen in 120×30.
+  - De kleinste en de beste maat (120×30 en 120×40) staan op één plaats: `kern/schermmaat.py` (`MINIMUM`, `BESTE`);
     `terminal/indeling.py` (`MIN_B`, `GRENS_B` …) en `terminal/scherm.py` nemen ze over. Bij het opstarten, vóór het
     titelscherm en alleen onder 120×40, toont `App.venster_maat` het scherm **Venster** met de teksten van
-    `schermmaat.regels(b, h)` (live bij KEY_RESIZE; Enter = verder, Esc = stoppen). Niet bij "Stoppen op slot" (meteen
+    `schermmaat.regels(b, h)` (live bij KEY_RESIZE; Esc = stoppen). Onder het minimum gaat het vanzelf verder zodra het past; daarboven is Enter = verder. Daarvóór, nog vóór curses, vraagt `terminal/venstermaat.py` de terminal zelf om het minimum als het venster kleiner is. Niet bij "Stoppen op slot" (meteen
     naar het kind) en niet bij een terugkeer naar het titelscherm. In de schermtests (`NepScherm`) staat het uit,
     behalve met `NepScherm(..., schermmaat=True)` (`TestVenster`).
 
@@ -548,13 +548,14 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   regel hoe erg een nieuwe pagina daar is), zo weinig mogelijk pagina's, ongeveer even vol. In een oefening: `OefenScherm.pagina(naam, bladen)`
   kiest de pagina van een vak en `blader(k)` leest de toets; het vak dat eerst getekend wordt, krijgt PgUp en PgDn (na het nakijken de uitleg), elk
   vak heeft klikbare pijlen (`("blad", naam, ±1)`). Bladeren hoort bij de bewaarde toetsen van een lopende reeks. Over het hele scherm:
-  `Scherm.lezer`. Een leestekst (`leestekst.paginas_van`) heeft op elk scherm dezelfde pagina's: `TEKST_B` breed, hoogstens `PAGINA_H` regels, en
+  `Scherm.lezer`. **De leerstof in een vak** (1.4.3): past ze in hoogstens `SPIEK_BLADEN` pagina's, dan staat ze er helemaal; anders enkel het stuk dat bij
+  de vraag hoort (`bladeren.stuk_van`). De hele leerstof blijft op F1. Een leestekst (`leestekst.paginas_van`) heeft op elk scherm dezelfde pagina's: `TEKST_B` breed, hoogstens `PAGINA_H` regels, en
   geen alinea is langer (`tests/test_bladeren.py`).
-- `terminal/indeling.py`: welk vak waar staat. Van 80×24 groeien de vakken mee tot 120×40; daarboven (bv. de tty,
-  240×67) blijft het blok zo groot en staat het in het midden. Bovenaan de reeks (een vak vanaf 30 rijen), links Vraag,
+- `terminal/indeling.py`: welk vak waar staat. Van 120×30 groeien de vakken mee tot 120×40; daarboven (bv. de tty,
+  240×67) blijft het blok zo groot en staat het in het midden. Bovenaan de reeks, links Vraag,
   Tip en Spiekbrief (`verdeel`), het klad als kolom (alleen waar er een klad is), rechts het maatje; met het
   klokvenster open blijft de kolom van het maatje leeg. Geen enkel scherm telt zelf kolommen. Ook de vaste maten
-  (`HOOG`, `KLAD_ONDER`, `UITLEG_MIN`) en hoeveel regels een melding, hint of kop hoogstens krijgt (`KOP_MAX`,
+  (`HOOG`, `REEKS_H`, `UITLEG_MIN`) en hoeveel regels een melding, hint of kop hoogstens krijgt (`KOP_MAX`,
   `MELDING_MAX`, …) staan hier, elk met een naam.
 - `terminal/tekst.py`: tekst afbreken voor een vak (`regels`, `hint_regels` met " · " als breekpunt, `uitleg_regels`);
   elk scherm met vakken gebruikt deze functies.
@@ -567,7 +568,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   elk thema (ook de schermkleuren van de winkel).
 - Wat er in Reeks en de kaartjes staat, komt uit de kern als regels met rollen (`kern/overzicht.py`: de reeks,
   vandaag, de herhaalbak, laatst geoefend, fris houden).
-- Tests: `tests/test_vakken.py` (de indeling; elk invoer-object en elk model past op 80×24, 100×30, 120×40 en 240×67).
+- Tests: `tests/test_vakken.py` (de indeling; elk invoer-object en elk model past op 120×30, 120×40 en 240×67).
   Klikken in een test gaat via de zone van een actie: `("klik_op", actie)` in `NepScherm`, niet via (y, x).
 
 ## Menu's (Vak › Domein › Onderwerp)

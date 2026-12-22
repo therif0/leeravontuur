@@ -296,7 +296,7 @@ class TestScherm(Basis):
         self.assertEqual(kort, [])
 
     def test_elke_tekst_past_op_elke_grootte(self):
-        """De hele tekst juist en fout doorlopen (vraag, waar staat het, uitleg) op 80×24, 100×30 en 120×40: geen regel
+        """De hele tekst juist en fout doorlopen (vraag, waar staat het, uitleg) op 120×30 en 120×40: geen regel
         te breed of te hoog (speel_tekst kijkt de breedte na)."""
         for t in LZ.teksten():
             toetsen, n = [], 0

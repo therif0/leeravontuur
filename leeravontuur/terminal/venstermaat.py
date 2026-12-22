@@ -1,4 +1,4 @@
-"""Het venster zelf de goede maat laten nemen, vóór curses start (werk/venstergrootte.md).
+"""Het venster zelf de goede maat laten nemen, vóór curses start (werk/afgewerkt/venstergrootte.md).
 
 De terminal krijgt de gewone vraag "word zo groot" (CSI 8 ; rijen ; kolommen t). Niet elke terminal luistert: dan
 verandert er niets en legt het scherm Venster uit wat te doen (kern/schermmaat.py). Er komt nooit een fout van."""

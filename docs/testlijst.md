@@ -3,7 +3,14 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.4.2.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.4.3.
+
+## 0f. Nieuw in 1.4.3 (± 5 minuten, op de laptop van het kind)
+- [ ] **Het venster:** start het programma zoals altijd. Wordt het venster vanzelf groot genoeg, of zegt het scherm **Venster** wat je moet
+  doen? Noteer welke terminal het is (Windows, Konsole …).
+- [ ] **De letters kleiner:** maak het venster klein en druk `Ctrl` en `-` tot het past. Het programma gaat vanzelf verder.
+- [ ] **De leerstof naast de vraag:** druk in een oefening `F1` tot de leerstof er staat (bv. Zinsdelen). In het vak staat enkel het stuk dat bij
+  de vraag hoort; de hele leerstof opent met nog eens `F1`.
 
 ## 0e. Nieuw in 1.4.2 (± 5 minuten)
 - [ ] **Bladeren in een tekst:** Taal › Begrijpend lezen › Teksten lezen. Blader met `PgDn`, met het wieltje en met een klik op ▶. Elke pagina
@@ -300,10 +307,10 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
 - [ ] Het **numeriek klavier** (Num Lock aan): typ in het klad `12 + 3 = 15`, `4 * 5 = 20`, `8 / 2 = 4` en
   `9 - 1 = 8` met de toetsen van het klavier; de kleine Enter werkt in de menu's en in het antwoord.
 - [ ] De muis: klikken op een menukeuze, een knop onderaan of de broodkruimel bovenaan werkt.
-- [ ] Het venster kleiner maken dan 80×24 geeft een melding; weer groter maken werkt gewoon verder.
+- [ ] Het venster kleiner maken dan 120×30 geeft een melding; weer groter maken werkt gewoon verder.
 - [ ] Opstarten in een venster kleiner dan 120×40: eerst het scherm **Venster** met de grootte van nu. De rand slepen
   past het getal en de ✔/✘ meteen aan; op 120×40 staat er "✔ Zo is het goed!" en Enter gaat naar het titelscherm.
-  Esc stopt. Opstarten op 120×40 of groter: meteen het titelscherm.
+  Onder 120×30 kan je niet verder; zodra het past, gaat het vanzelf. Esc stopt. Opstarten op 120×40 of groter: meteen het titelscherm.
 
 ## 8. Stoppen en terugkomen
 - [ ] **Esc midden in een vraag** (typ eerst iets, en een regel in het klad): het kader "Wil je stoppen met deze

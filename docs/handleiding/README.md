@@ -87,9 +87,9 @@ Meetkunde, Data, kans en logica, Vraagstukken)
 Start het programma met `python3 leeravontuur.py` in de map van het programma (op Windows: dubbelklik op
 `leeravontuur-win.bat`, of `python leeravontuur.py`). Hoe je het installeert, staat in de [README](../../README.md).
 
-Is het venster kleiner dan 120 × 40, dan zegt het eerste scherm (**Venster**) hoe groot het nu is en wat je wint met
-een groter venster. Sleep de rand groter of zet het venster op volledig scherm; met `Enter` ga je toch verder.
-Alles werkt vanaf 80 × 24; groter is rustiger (het klad staat dan altijd naast de vraag).
+Het venster moet minstens 120 × 30 tekens groot zijn. Is het kleiner, dan vraagt het programma zelf een groter venster. Kan dat niet, dan zegt het eerste scherm (**Venster**) hoe groot het nu is.
+Maak de letters kleiner (`Ctrl` en `-`), sleep de rand groter of zet het venster op volledig scherm: zodra het past, gaat het programma vanzelf
+verder. Het best is 120 × 40; vanaf 120 × 30 ga je met `Enter` toch verder.
 
 ![Het startscherm](beelden/basis-start.svg)
 

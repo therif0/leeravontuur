@@ -7,7 +7,7 @@ Leeravontuur is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot
 **Wiskunde**, **Taal** en **Frans** volgens de Vlaamse leerplannen, in rust: geen reclame, geen filmpjes, geen
 internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenster dat je ook met de muis bedient.
 
-**Versie 1.4.2.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
+**Versie 1.4.3.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
 
 ## In het kort
 | | |
@@ -132,7 +132,8 @@ gebruikt tkinter; installeer het zo nodig met `sudo apt install python3-tk` (Ubu
 `sudo dnf install python3-tkinter` (Fedora). Zonder tkinter tekent het programma de klok zelf.
 
 ### Goed om te weten
-- Het venster moet minstens **80×24** tekens groot zijn; het best is **120×40**.
+- Het venster moet minstens **120×30** tekens groot zijn; het best is **120×40**. Is het te klein, dan vraagt het programma zelf een groter
+  venster. Lukt dat niet, maak dan de letters kleiner (`Ctrl` en `-`) of zet het venster op volledig scherm.
 - Bijwerken: `git pull` (of de nieuwe zip op Windows). De gegevens van de kinderen blijven bewaard.
 - Opties bij het starten (kleurenblindheid, hoog contrast, zonder muis …): `python3 leeravontuur.py --help` of de
   [startargumenten](docs/handleiding/startargumenten.md).

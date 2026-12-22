@@ -3,8 +3,8 @@
  "path": "tests/test_pdca_wiskunde2.py",
  "kind": "test",
  "layer": "tests",
- "lines": 156,
- "source_sha256": "e624894ce30f312b6bb15d4b4a32b289728c50903bc115393e1d46fd7b835e2b",
+ "lines": 155,
+ "source_sha256": "d620996c480843e767a7ba802070e0bfb1662948e9c933e29551401f3ac78768",
  "purpose": "Tests PDCA module 2 (0.99.3): the whole tip and explanation fit, no unit twice, formulas on one line, a time line in a narrow scratch pad.",
  "details": "The open tip and the explanation after checking always fit at 80×24 under a tall model (the clock, a Venn diagram, the treasure map); no '8 km km'; '180°' without a space; 'In een zak zit 1 knikker'; Leerstof formulas don't break; a time line fits the narrow scratch pad of a word problem.",
  "module_docstring": "PDCA module 2 (Wiskunde 2, 0.99.3): wat het nakijken van tijd, geld en snelheid, meetkunde, data en vraagstukken vond en oploste.",
@@ -35,12 +35,12 @@
    "resolves_to": [],
    "internal": false
   },
-  {"module": "re", "names": [], "alias": null, "line": 92, "resolves_to": [], "internal": false},
+  {"module": "re", "names": [], "alias": null, "line": 91, "resolves_to": [], "internal": false},
   {
    "module": "test_schermen",
    "names": ["naar_spiekbrief"],
    "alias": null,
-   "line": 132,
+   "line": 131,
    "resolves_to": [],
    "internal": false
   },
@@ -48,7 +48,7 @@
    "module": "leeravontuur.terminal.kladblad",
    "names": ["Kladblad"],
    "alias": null,
-   "line": 149,
+   "line": 148,
    "resolves_to": ["leeravontuur/terminal/kladblad.py"],
    "internal": true
   },
@@ -56,7 +56,7 @@
    "module": "leeravontuur.terminal.scherm",
    "names": ["ENTER"],
    "alias": null,
-   "line": 150,
+   "line": 149,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   }
@@ -183,7 +183,7 @@
       {"target": "tests/test_pdca_wiskunde2.py::TestDeHeleTip.tip_op_scherm", "lines": [54]}
      ],
      "unresolved_calls": [],
-     "external_calls": [".assertIn"],
+     "external_calls": [".assertIn", ".assertRegex"],
      "dynamic": [],
      "called_by": []
     }
@@ -192,7 +192,7 @@
   {
    "name": "TestDeHeleUitleg",
    "qualname": "TestDeHeleUitleg",
-   "lines": [60, 84],
+   "lines": [60, 83],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "Na het nakijken staat de hele uitleg op het scherm, ook op 80×24 onder een hoog object. Bij \"Zet de klok\" stond er onder de klok een vak \"Wat ging er mis?\" met alleen \"…\"; nu staat de uitleg naast de klok (waar tijdens de vraag de hint sto…",
@@ -235,21 +235,21 @@
      "name": "test_rekenen_met_de_klok_fout",
      "qualname": "TestDeHeleUitleg.test_rekenen_met_de_klok_fout",
      "kind": "method",
-     "lines": [75, 84],
+     "lines": [75, 83],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "Naast een hoge klok met een klad-kolom past de uitleg nergens helemaal: dan staat ze waar het meeste ervan te lezen is (naast de klok), niet in een vak van één rij \"…\".",
+     "docstring": "Naast een hoge klok met een klad-kolom staat de uitleg naast de klok, niet in een vak van één rij \"…\".",
      "explanation": "Next to a tall clock the explanation stands where most of it fits.",
      "calls": [
-      {"target": "tests/test_pdca_wiskunde2.py::vraag", "lines": [78]}
+      {"target": "tests/test_pdca_wiskunde2.py::vraag", "lines": [77]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [81],
+       "lines": [80],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -267,7 +267,7 @@
   {
    "name": "TestGeenDubbeleEenheid",
    "qualname": "TestGeenDubbeleEenheid",
-   "lines": [87, 126],
+   "lines": [86, 125],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "De stappen van een vraagstuk zeiden \"dus 800 000 cm = 8 km km.\" en \"0,5 kg kg van € 33,90\": het getal in de tekst draagt zijn eenheid al. Geen tekst van Wiskunde (vraag, uitleg, stappen) zet een eenheid twee keer.",
@@ -279,7 +279,7 @@
      "name": "test_nergens_twee_keer",
      "qualname": "TestGeenDubbeleEenheid.test_nergens_twee_keer",
      "kind": "method",
-     "lines": [91, 107],
+     "lines": [90, 106],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -291,7 +291,7 @@
      "unresolved_calls": [
       {
        "expr": "o.maak",
-       "lines": [100],
+       "lines": [99],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -301,11 +301,11 @@
       },
       {
        "expr": "o.oplossing_of_niets",
-       "lines": [103],
+       "lines": [102],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.oplossing_of_niets"],
        "candidates_count": 1
       },
-      {"expr": "o.uitleg", "lines": [104], "candidates": [], "candidates_count": 66}
+      {"expr": "o.uitleg", "lines": [103], "candidates": [], "candidates_count": 66}
      ],
      "external_calls": [
       ".assertIsNone",
@@ -324,7 +324,7 @@
      "name": "test_een_hoek_zonder_spatie",
      "qualname": "TestGeenDubbeleEenheid.test_een_hoek_zonder_spatie",
      "kind": "method",
-     "lines": [109, 117],
+     "lines": [108, 116],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -336,7 +336,7 @@
      "unresolved_calls": [
       {
        "expr": "o.maak",
-       "lines": [113],
+       "lines": [112],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -353,7 +353,7 @@
      "name": "test_een_knikker_zit_in_de_zak",
      "qualname": "TestGeenDubbeleEenheid.test_een_knikker_zit_in_de_zak",
      "kind": "method",
-     "lines": [119, 126],
+     "lines": [118, 125],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -365,7 +365,7 @@
      "unresolved_calls": [
       {
        "expr": "o.maak",
-       "lines": [124],
+       "lines": [123],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -383,7 +383,7 @@
   {
    "name": "TestLeerstofFormules",
    "qualname": "TestLeerstofFormules",
-   "lines": [129, 142],
+   "lines": [128, 141],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -395,7 +395,7 @@
      "name": "test_elke_formule_op_een_regel",
      "qualname": "TestLeerstofFormules.test_elke_formule_op_een_regel",
      "kind": "method",
-     "lines": [130, 142],
+     "lines": [129, 141],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -407,7 +407,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [134],
+       "lines": [133],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -425,7 +425,7 @@
   {
    "name": "TestLangeRegelInEenSmalKlad",
    "qualname": "TestLangeRegelInEenSmalKlad",
-   "lines": [145, 156],
+   "lines": [144, 155],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -437,7 +437,7 @@
      "name": "test_een_tijdregel_past",
      "qualname": "TestLangeRegelInEenSmalKlad.test_een_tijdregel_past",
      "kind": "method",
-     "lines": [146, 156],
+     "lines": [145, 155],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -446,10 +446,10 @@
      "docstring": "Op 80×24 is het klad van een vraagstuk smal: na 27 tekens kwam er niets meer bij, dus \"16.25 u - 1 u 25 min = 15.00 u\" werd \"… = 15.\" en dan \"Dit kan ik niet lezen\".",
      "explanation": "A time calculation fits the narrow scratch pad.",
      "calls": [
-      {"target": "leeravontuur/terminal/kladblad.py::Kladblad.__init__", "lines": [151]}
+      {"target": "leeravontuur/terminal/kladblad.py::Kladblad.__init__", "lines": [150]}
      ],
      "unresolved_calls": [
-      {"expr": "kb.toets", "lines": [153, 154], "candidates": [], "candidates_count": 26}
+      {"expr": "kb.toets", "lines": [152, 153], "candidates": [], "candidates_count": 26}
      ],
      "external_calls": [".assertEqual", ".assertTrue", "ord"],
      "dynamic": [],
@@ -491,7 +491,7 @@
    "called_by": [
     {"caller": "tests/test_pdca_wiskunde2.py::TestDeHeleTip.tip_op_scherm", "lines": [33]},
     {"caller": "tests/test_pdca_wiskunde2.py::TestDeHeleUitleg.test_de_klok_zetten_fout", "lines": [66]},
-    {"caller": "tests/test_pdca_wiskunde2.py::TestDeHeleUitleg.test_rekenen_met_de_klok_fout", "lines": [78]}
+    {"caller": "tests/test_pdca_wiskunde2.py::TestDeHeleUitleg.test_rekenen_met_de_klok_fout", "lines": [77]}
    ]
   }
  ]
