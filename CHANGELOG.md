@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.2.4 — Nog eens zoveel vragen
+De zes onderwerpen van Taal met de minste vragen hebben nu in elk leerjaar minstens 60 verschillende vragen: zes reeksen
+zonder herhaling. Soorten zinnen had ze al; dit kwam erbij:
+- **Zinnen verbinden:** 30 nieuwe zinnen. In het 3de leerjaar zijn *omdat* en *dus* nu ook soms het juiste antwoord.
+- **Tekst ordenen en verbeteren:** 22 nieuwe teksten om te ordenen en 9 zinnen voor begin, midden of slot.
+- **Taal en mensen:** 30 nieuwe vragen over formeel en informeel, zender en ontvanger, en dialect.
+- **Leenwoorden:** 15 nieuwe woorden met een lange *a*, zoals *agenda, koala* en *lawine*.
+- **Tekstsoorten:** 17 nieuwe stukjes met elk 3 vragen, zoals een raadsel, een fabel, een etiket, een lesrooster, een
+  zoekertje en een lezersbrief.
+
 ## 1.2.3 — Overal in Taal genoeg verschillende vragen
 Elk onderwerp van Taal heeft nu in elk leerjaar minstens 30 verschillende vragen: drie reeksen zonder herhaling.
 - **Tekst ordenen en verbeteren:** 18 nieuwe vragen voor het 3de leerjaar (30 in plaats van 12).

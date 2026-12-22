@@ -1,12 +1,18 @@
 # De kaartjesmaker: meer verschillende vragen zonder elk kaartje apart te schrijven
 
-**Status:** in aanbouw ("actie" voor K1 en K2 op 22/12/2026). Lost #158 op en legt de basis voor de
+**Status:** in aanbouw ("actie" voor K1 tot K4 op 22/12/2026). Lost #158 op en legt de basis voor de
 regelonderwerpen van Frans (#226).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** K3 (1.2.3, branch `versie-1.2.3`, gestapeld op 1.2.2): 18 rijen Tekst ordenen, 10 Leenwoorden, 4 stukjes (12 vragen)
+- **Nu:** K4 (1.2.4, branch `versie-1.2.4`, gestapeld op 1.2.3): 30 rijen Zinnen verbinden, 30 Taal en mensen, 31 Tekst ordenen,
+  15 Leenwoorden en 17 stukjes (51 vragen) Tekstsoorten. Elk van de zes onderwerpen haalt 60 per leerjaar (een test bewaakt het).
+- **Afwijking van het plan:** 17 stukjes in plaats van 10. Leerjaar 6 krijgt alleen de stukjes van 5 en 6 en stond op 41;
+  daarom 7 stukjes op het niveau van leerjaar 5.
+- **Omdat en dus** zijn in leerjaar 3 nu ook juist (7 en 6 zinnen), het voorstel uit K2.
+- **Wacht op de ontwikkelaar:** de antwoorden van de lezers op K4 (157 vragen) en zelf 20 vragen lezen. Dan samenvoegen.
+- **Nog onder de 60 in leerjaar 3**, buiten deze zes: Synoniemen 31, Uitdrukkingen 32, Woorden maken 36, Hoofdletters 54.
+- **K3 is klaar** (1.2.3, branch `versie-1.2.3`, gestapeld op 1.2.2): 18 rijen Tekst ordenen, 10 Leenwoorden, 4 stukjes (12 vragen)
   Tekstsoorten en 8 Uitdrukkingen. Die laatste stond niet in het plan: de meting gaf 24 in leerjaar 3. K1 en K2 zijn nagekeken.
-- **Wacht op de ontwikkelaar:** de aangepaste vragen en zelf 20 vragen lezen. Dan samenvoegen en #158 sluiten. Daarna K4, na "actie".
 - **De zes lezers van K3** (22/12): 90 vragen (48 nieuwe, 42 oudere), 1 ander antwoord op 540 (een vergissing). Aangepast: een zin
   voor *het midden* verwijst nu naar iets dat al gebeurde (*weer, ook nog, die*), en de vraag is *Waar past deze zin het best?*;
   *uit je vel springen* is *heel boos worden*. Ook to04, to107, ub01 en ub12 zijn duidelijker.
@@ -122,7 +128,7 @@ Een vraag van L3 komt ook in L4 en hoger voor. Daarom volstaat het om vooral L3 
 | Taal en mensen | B | 15 rijen | 30 rijen |
 | Tekst ordenen | B | 18 rijen (8 verhaaltjes, 10 × begin, midden of slot) | 30 rijen |
 | Leenwoorden | B | 9 woorden (elk woord geeft 2 vragen), bv. radio, lama, agenda, kano | 15 woorden |
-| Tekstsoorten | B | 4 stukjes met elk 3 vragen | 10 stukjes met elk 3 vragen |
+| Tekstsoorten | B | 4 stukjes met elk 3 vragen | 17 stukjes met elk 3 vragen |
 
 Samen ongeveer 70 rijen in ronde 1 en 135 in ronde 2, naast de zinnen uit de sjablonen.
 
