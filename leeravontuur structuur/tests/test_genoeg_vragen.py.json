@@ -1,0 +1,203 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_genoeg_vragen.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 50,
+ "source_sha256": "2aec1c737c616111c2e42f2fd9232602edcf98b181c7139bc91fe9fcab5edd76",
+ "purpose": "Guards that the Taal card lists have enough different questions per grade (#158, 1.2.2).",
+ "details": "For the lists filled in by phase: at least 30 different questions in every grade, no gaps in the grade 3 matrix, 'en' never a wrong choice where it also fits, and a mistake returns as the same question.",
+ "module_docstring": "Genoeg verschillende vragen per leerjaar in de lijsten van Taal (#158, werk/taal/kaartjesmaker.md; vanaf 1.2.2).",
+ "imports": [
+  {"module": "random", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["leerlijnen"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerlijnen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal.schrijven",
+   "names": ["ZINNEN_VERBINDEN"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/taal/schrijven.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal.woordenschat",
+   "names": ["TAAL_EN_MENSEN"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": ["leeravontuur/kern/taal/woordenschat.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
+ ],
+ "constants": [
+  {"name": "MINSTENS", "line": 11, "value_type": "Constant", "value_preview": "30", "explanation": ""},
+  {
+   "name": "AANGEVULD",
+   "line": 12,
+   "value_type": "Tuple",
+   "value_preview": "(ZINNEN_VERBINDEN, TAAL_EN_MENSEN)",
+   "explanation": ""
+  },
+  {
+   "name": "JAREN",
+   "line": 13,
+   "value_type": "Tuple",
+   "value_preview": "('3', '4', '5', '6', 'm1')",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestGenoegVragen",
+   "qualname": "TestGenoegVragen",
+   "lines": [16, 46],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Zinnen verbinden and Taal en mensen.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_minstens_dertig_verschillende_vragen_per_leerjaar",
+     "qualname": "TestGenoegVragen.test_minstens_dertig_verschillende_vragen_per_leerjaar",
+     "kind": "method",
+     "lines": [17, 21],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "At least 30 different questions in every grade.",
+     "calls": [
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [20]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.kaartjes",
+       "lines": [20],
+       "candidates": [
+        "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes",
+        "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes",
+        "leeravontuur/kern/kaartjes.py::Kaartjes.kaartjes"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "o.tekst", "lines": [20], "candidates": [], "candidates_count": 40}
+     ],
+     "external_calls": [".assertGreaterEqual", "len", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elk_soort_vraag_en_voegwoord_komt_genoeg_voor",
+     "qualname": "TestGenoegVragen.test_elk_soort_vraag_en_voegwoord_komt_genoeg_voor",
+     "kind": "method",
+     "lines": [23, 30],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De matrix van leerjaar 3 heeft geen gaten: elk voegwoord is minstens 6 keer juist, elke soort 10 keer.",
+     "explanation": "Grade 3: every conjunction is right at least 6 times, every kind of question comes at least 10 times.",
+     "calls": [
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [25, 28]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertGreaterEqual",
+      "leeravontuur.kern.taal.schrijven.ZINNEN_VERBINDEN.kaartjes",
+      "leeravontuur.kern.taal.woordenschat.TAAL_EN_MENSEN.kaartjes",
+      "sum"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_en_is_nooit_een_foute_keuze_waar_het_ook_kan",
+     "qualname": "TestGenoegVragen.test_en_is_nooit_een_foute_keuze_waar_het_ook_kan",
+     "kind": "method",
+     "lines": [32, 36],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "'en' past in bijna elke gewone zin: het is alleen fout als de pv achteraan staat (zv_volgorde).",
+     "explanation": "'en' is only a wrong choice when the verb order rules it out.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", "leeravontuur.kern.taal.schrijven.ZINNEN_VERBINDEN.alle"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_fout_komt_terug_als_dezelfde_vraag",
+     "qualname": "TestGenoegVragen.test_een_fout_komt_terug_als_dezelfde_vraag",
+     "kind": "method",
+     "lines": [38, 46],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every card returns from the repeat box as the same question.",
+     "calls": [
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [41]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.herhaal_data",
+       "lines": [45],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.herhaal_data"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "o.kaartjes",
+       "lines": [42],
+       "candidates": [
+        "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes",
+        "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes",
+        "leeravontuur/kern/kaartjes.py::Kaartjes.kaartjes"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "o.maak_met", "lines": [43, 45], "candidates": [], "candidates_count": 62},
+      {"expr": "o.onderwerp_van_sleutel", "lines": [44], "candidates": [], "candidates_count": 44}
+     ],
+     "external_calls": [".assertEqual", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

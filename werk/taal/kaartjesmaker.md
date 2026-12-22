@@ -1,16 +1,17 @@
 # De kaartjesmaker: meer verschillende vragen zonder elk kaartje apart te schrijven
 
-**Status:** in aanbouw ("actie" voor K1 op 22/12/2026). Lost #158 op en legt de basis voor de
+**Status:** in aanbouw ("actie" voor K1 en K2 op 22/12/2026). Lost #158 op en legt de basis voor de
 regelonderwerpen van Frans (#226).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** K1 (1.2.1, branch `versie-1.2.1`): gebouwd en nagekeken door zes lezers. Daarna K2 (1.2.2), na "actie".
-- **Wacht op de ontwikkelaar:** "actie" voor K2.
+- **Nu:** K2 (1.2.2, branch `versie-1.2.2`, gestapeld op 1.2.1): 18 rijen Zinnen verbinden en 15 rijen Taal en mensen
+  geschreven. K1 (1.2.1, #233) is nagekeken en wordt samengevoegd zodra de CI groen is. Daarna K3 (1.2.3), na "actie".
+- **Wacht op de ontwikkelaar:** de antwoorden van de lezers op K2 (33 nieuwe vragen, en de 29 oudere van leerjaar 3).
 - **De zes lezers van K1** (22/12): 135 zinnen, 9 andere antwoorden (telkens één lezer tegen vijf: vergissingen). Gekozen door
   de ontwikkelaar: een bevel met een ! (*Zet je helm op!*) heeft twee juiste antwoorden (veld `ook`), met evenveel punten
   en de zin dat het andere ook juist was. Daarnaast staat er bij elk tafereel een rustig bevel met een punt. *Met haar
   hond* werd *met de hond*. Neem dit mee in K2: kan een zin twee antwoorden hebben, geef ze dan allebei.
-- **Bewijs:** `tests/test_kaartjesmaker.py`, `tests/test_t7_zinsontleding.py`, de volledige suite, tmux 80×24.
+- **Bewijs:** `tests/test_genoeg_vragen.py` (K2), `tests/test_kaartjesmaker.py`, `tests/test_t7_zinsontleding.py`, de volledige suite, tmux 80×24.
 - **Valkuilen:** een id van een sjabloon of tafereel nooit hernoemen; een geschrapte zin mag Herhalen niet breken.
 
 ## Gekozen (de ontwikkelaar, 22/12/2026)
