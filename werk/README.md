@@ -47,7 +47,7 @@ bouwen, op hun gewone plaats.
 | [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): de kaart van Taal; hier blijven alleen de ideeën "Niet nu" (technisch lezen, klanken en alfabet L1–L2, klankzuivere woorden, luisteren en spreken: #142, #143) |
 | [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de ontwikkelaar |
 | [zelfstandig.md](zelfstandig.md) | in aanbouw (22/12): de volgorde van alles wat gepland en geparkeerd is, tot hoogstens 1.99; **begin hier na een pauze** |
-| [taal/leesteksten.md](taal/leesteksten.md) | in aanbouw: 20 nieuwe leesteksten per leerjaar waar je iets van leert (de eerste 10 in 1.3.1); voorstel: andere vragen bij dezelfde tekst en lange teksten |
+| [taal/leesteksten.md](taal/leesteksten.md) | in aanbouw: 20 nieuwe leesteksten per leerjaar waar je iets van leert (het 5de is klaar in 1.5.0, met een tweede reeks vragen); daarna lange teksten, het 6de en het 4de |
 | [frans/aanvullen.md](frans/aanvullen.md) | in overleg (22/12): Frans naar minstens 60 verschillende vragen per onderwerp (#226) |
 | [motivatie.md](motivatie.md) | regelmaat (dagdoel en week) is gebouwd in 1.4.0; daarna, na "actie", badges met een trofeeënbalk en nieuwe spaardoelen in de winkel |
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |

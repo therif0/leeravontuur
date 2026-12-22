@@ -3,7 +3,12 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.4.3.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.5.0.
+
+## 0g. Nieuw in 1.5.0 (± 15 minuten, met het kind)
+- [ ] **Nieuwe teksten:** Taal › Begrijpend lezen › Teksten lezen toont eerst teksten die het kind nog niet las. Laat het er een kiezen en lees mee: klopt
+  alles, en is het boeiend?
+- [ ] **Andere vragen:** las het kind alle teksten, dan staat er *las je al, nieuwe vragen*. Kies er zo een: de vragen zijn anders dan de eerste keer.
 
 ## 0f. Nieuw in 1.4.3 (± 5 minuten, op de laptop van het kind)
 - [ ] **Het venster:** start het programma zoals altijd. Wordt het venster vanzelf groot genoeg, of zegt het scherm **Venster** wat je moet

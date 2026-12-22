@@ -29,6 +29,9 @@ Bovenaan staat de tekst, met de titel in de rand; daaronder het vak **Vraag** me
 
 ![Teksten lezen: de tekst en de eerste vraag](../beelden/taal-lezen.svg)
 
+Het kind kiest zelf uit drie titels, of neemt *Verras mij*. Nieuwe teksten komen eerst. Leest het een tekst van het 5de
+opnieuw, dan krijgt het andere vragen (*las je al, nieuwe vragen*).
+
 Er zijn teksten voor het 4de, het 5de en het 6de leerjaar: verhalen, uitleg, een gedicht … De teksten zijn
 geschreven voor dit programma en nagekeken.
 

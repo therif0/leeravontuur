@@ -29,7 +29,7 @@ DOELEN = {"informeren", "instructie", "overtuigen", "genieten"}
 class TestTeksten(unittest.TestCase):
     def test_twintig_teksten_van_het_5de_in_de_vier_leesdoelen(self):
         t5 = [t for t in LZ.teksten() if t["leerjaar"] == "5"]
-        self.assertGreaterEqual(len(t5), 20)   # 1.3.1; het doel is 30 (werk/taal/leesteksten.md)
+        self.assertGreaterEqual(len(t5), 36)   # 1.5.0: minstens 30 (werk/taal/leesteksten.md) en 6 uit de heilige boeken
         self.assertEqual({t["doel"] for t in t5}, DOELEN)
         self.assertEqual(len({t["id"] for t in LZ.teksten()}), len(LZ.teksten()))
 
@@ -37,8 +37,9 @@ class TestTeksten(unittest.TestCase):
         for t in LZ.teksten():
             zinnen = [z for _, z in LZ.eenheden(t)]
             self.assertTrue(4 <= len(t["vragen"]) <= 8, t["id"])   # T9: verhalen tot 8 (literatuurvragen)
-            self.assertEqual(len({q["id"] for q in t["vragen"]}), len(t["vragen"]), t["id"])
-            for q in t["vragen"]:
+            alle = LZ.alle_vragen(t)   # de ids van reeks A en B zijn samen uniek (ze staan in de bewaarde sleutels)
+            self.assertEqual(len({q["id"] for q in alle}), len(alle), t["id"])
+            for q in alle:
                 naam = f"{t['id']}/{q['id']}"
                 self.assertIn(q["soort"], SOORTEN, naam)
                 self.assertLessEqual(len(q["vraag"]), 108, naam)
@@ -53,6 +54,11 @@ class TestTeksten(unittest.TestCase):
                     self.assertTrue(q.get("bron"), naam)
                 if q["soort"] in ("verwijs", "signaal"):
                     self.assertTrue(q.get("licht"), naam)   # "in de gekleurde zin": er moet een zin oplichten
+
+    def test_elke_tekst_van_het_5de_heeft_een_tweede_reeks(self):
+        for t in LZ.teksten():
+            if t["leerjaar"] == "5":
+                self.assertGreaterEqual(len(t["vragen_b"]), 5, t["id"])
 
     def test_de_denkfouten_zijn_kort_en_geregistreerd(self):
         from leeravontuur.kern import vaardigheden
@@ -92,9 +98,33 @@ class TestReeks(unittest.TestCase):
         vs = O.reeks_vragen("5", gezien, random.Random(3))   # alles gelezen: wat het langst geleden is
         self.assertEqual(vs[0].data["tekst"], volgorde[0])
 
+    def test_eerst_reeks_a_dan_b_dan_om_beurten(self):
+        t, gezien, volgorde = LZ.tekst("l5_bever"), {}, []
+        a = {q["id"] for q in t["vragen"]}
+        for dag in range(4):
+            vs = O.reeks_vragen("5", gezien, random.Random(dag), tekst=t)
+            volgorde.append("A" if vs[0].data["vraag"] in a else "B")
+            gezien.update({v.sleutel: f"2026-10-{dag + 1:02d}" for v in vs})
+        self.assertEqual(volgorde, ["A", "B", "A", "B"])
+
+    def test_de_keuze_zegt_waar_nog_nieuwe_vragen_bij_horen(self):
+        """Nieuwe teksten eerst, dan wat nog een tweede reeks heeft, dan de rest."""
+        gezien, standen = {}, []
+        t5 = [t for t in LZ.teksten() if t["leerjaar"] == "5"]
+        for reeks, stand in (("vragen", LZ.ANDERE), ("vragen_b", LZ.GELEZEN)):
+            for i, t in enumerate(t5):
+                gezien.update({f"{O.id}:lt/{t['id']}/{q['id']}": f"2026-1{len(standen)}-{i % 28 + 1:02d}" for q in t[reeks]})
+            rij = O.keuze("5", gezien, random.Random(0))
+            standen.append({st for _, st in rij})
+            self.assertEqual(standen[-1], {stand})
+            opties, info = O.keuze_tekst(rij)
+            self.assertEqual(info, LZ.KEUZE_INFO[stand])
+            self.assertTrue(all(LZ.STAND_TEKST[stand] in uitleg for _, uitleg in opties))
+        self.assertIsNone(O.keuze_tekst(O.keuze("5", {}, random.Random(0)))[1])
+
     def test_elke_vraag_heeft_juist_een_juist_antwoord(self):
         for t in LZ.teksten():
-            for q in t["vragen"]:
+            for q in LZ.alle_vragen(t):
                 v = O.vraag(t, q, random.Random(1))
                 self.assertEqual(v.model.opties.count(q["juist"]), 1)
                 self.assertTrue(O.nakijken(v, O.lees_vraag(v, LETTERS[v.model.juist])))
@@ -164,12 +194,12 @@ class TestRegels(unittest.TestCase):
         self.assertIn(([], 1), lijnen)   # een lege regel tussen de alinea's
 
 
-def vaste_reeks(t_id):
+def vaste_reeks(t_id, vragen="vragen"):
     t = LZ.tekst(t_id)
 
     def reeks(self, leerjaar, gezien=None, rng=None, tekst=None):
         uit = []
-        for q in t["vragen"]:
+        for q in t[vragen]:
             uit.append(self.vraag(t, q, random.Random(0), leerjaar="5"))
             if q.get("waar"):
                 uit[-1].data["waar_volgt"] = True
@@ -179,8 +209,8 @@ def vaste_reeks(t_id):
 
 
 class TestScherm(Basis):
-    def speel_tekst(self, t_id, toetsen, **opties):
-        with vaste_reeks(t_id):
+    def speel_tekst(self, t_id, toetsen, vragen="vragen", **opties):
+        with vaste_reeks(t_id, vragen):
             scherm, app = self.speel([*naar(O.id, "Enter", niveau=OK), *toetsen, ESC, ESC], **opties)
         for b in scherm.beelden:
             for regel in b.splitlines():
@@ -270,7 +300,7 @@ class TestScherm(Basis):
         self.assertGreaterEqual(beeld.count("│▸"), hoog)
 
     def test_een_open_tip_staat_er_helemaal_op(self):
-        """Een pagina past altijd helemaal, en toch wordt geen tip afgeknipt (80 × 24, elke vraag, tip 1 en 2)."""
+        """Een pagina past altijd helemaal, en toch wordt geen tip afgeknipt (120 × 30, elke vraag, tip 1 en 2)."""
         echt, kort = LT.LeestekstScherm.teken_tekstvak, []
 
         def tekstvak(scherm, obj, r, bezig, goed):
@@ -284,23 +314,23 @@ class TestScherm(Basis):
                 kort.append(("tip", tekst))
         with mock.patch.object(LT.LeestekstScherm, "teken_tekstvak", tekstvak), \
                 mock.patch.object(Oefenaar, "teken_tipvak", tipvak):
-            for t in LZ.teksten():
+            for t, vragen in [(t, r) for t in LZ.teksten() for r in ("vragen", "vragen_b") if r in t]:
                 toetsen = []
-                for q in t["vragen"]:
+                for q in t[vragen]:
                     v = O.vraag(t, q, random.Random(0))
                     toetsen += [curses.KEY_F1, curses.KEY_F1, LETTERS[v.model.juist], OK]
                     if q.get("waar"):
                         w = O.vraag(t, q, random.Random(0), waar=True)
                         toetsen += [curses.KEY_F1, curses.KEY_F1, *[curses.KEY_DOWN] * w.antwoord, OK, OK]
-                self.speel_tekst(t["id"], toetsen)
+                self.speel_tekst(t["id"], toetsen, vragen)
         self.assertEqual(kort, [])
 
     def test_elke_tekst_past_op_elke_grootte(self):
         """De hele tekst juist en fout doorlopen (vraag, waar staat het, uitleg) op 120×30 en 120×40: geen regel
         te breed of te hoog (speel_tekst kijkt de breedte na)."""
-        for t in LZ.teksten():
+        for t, vragen in [(t, r) for t in LZ.teksten() for r in ("vragen", "vragen_b") if r in t]:
             toetsen, n = [], 0
-            for q in t["vragen"]:
+            for q in t[vragen]:
                 v = O.vraag(t, q, random.Random(0))
                 toetsen += [LETTERS[(v.model.juist + 1) % len(v.model.opties)], OK]   # fout: de denkfout en de uitleg
                 n += 1
@@ -308,13 +338,13 @@ class TestScherm(Basis):
                     w = O.vraag(t, q, random.Random(0), waar=True)
                     toetsen += [*[curses.KEY_DOWN] * w.antwoord, OK, OK]   # juist, dan Enter = volgende vraag
                     n += 1
-            for h, b in ((30, 120), (40, 120)):
-                with self.subTest(tekst=t["id"], grootte=(h, b)):
-                    scherm, a = self.speel_tekst(t["id"], toetsen, hoogte=h, breedte=b)
+            for h, b in ((30, 120), (40, 120)) if vragen == "vragen" else ((30, 120),):   # reeks B: dezelfde tekst
+                with self.subTest(tekst=t["id"], vragen=vragen, grootte=(h, b)):
+                    scherm, a = self.speel_tekst(t["id"], toetsen, vragen, hoogte=h, breedte=b)
                     for beeld in scherm.beelden:
                         self.assertLessEqual(len(beeld.splitlines()), h)
                     self.assertTrue(self.ergens(scherm, t["titel"]))
-                    self.assertTrue(self.ergens(scherm, f"Je score: {n - len(t['vragen'])} / {n}"),
+                    self.assertTrue(self.ergens(scherm, f"Je score: {n - len(t[vragen])} / {n}"),
                                     "elke vraag beantwoord: de vragen fout, waar staat het juist")
 
     def test_na_de_reeks_de_echte_uitleg_en_de_zin(self):
@@ -421,8 +451,11 @@ class TestZelfKiezen(Basis):
                     self.assertIn(boek.split()[-1], " ".join(t["alineas"][0]), t["id"])
 
     def test_het_juiste_antwoord_is_niet_te_raden_aan_de_lengte(self):
-        """Bij de nieuwe teksten is het langste (of kortste) antwoord hoogstens in 40 % van de vragen juist."""
-        vragen = [q for t in LZ.teksten() if t.get("weetje") for q in t["vragen"]]
+        """Het langste (of kortste) antwoord is hoogstens in 40 % van de vragen juist (#242), ook per leerjaar."""
+        for jaar in "456":
+            self.kijk_lengte([q for t in LZ.teksten() if t["leerjaar"] == jaar for q in LZ.alle_vragen(t)])
+
+    def kijk_lengte(self, vragen):
         for naam, telt in (("langst", lambda q: len(q["juist"]) > max(map(len, q["fout"]))),
                            ("kortst", lambda q: len(q["juist"]) < min(map(len, q["fout"])))):
             self.assertLessEqual(sum(map(telt, vragen)) / len(vragen), 0.4, naam)
@@ -438,7 +471,7 @@ class TestZelfKiezen(Basis):
             return vs
         t = LZ.tekst("l5_mummies")
         with mock.patch.object(type(O), "reeks_vragen", spion), \
-                mock.patch.object(type(O), "keuze", lambda *a, **k: [(t, False), (LZ.tekst("l5_iss"), True)]):
+                mock.patch.object(type(O), "keuze", lambda *a, **k: [(t, LZ.NIEUW), (LZ.tekst("l5_iss"), LZ.GELEZEN)]):
             scherm, app = self.speel([*naar(O.id, "Enter", niveau=OK), *keuze, ESC, ESC, ESC])
         return scherm, gelezen
 

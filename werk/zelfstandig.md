@@ -3,7 +3,7 @@
 **Status:** in aanbouw ("actie" voor alles wat gepland of geparkeerd is, de ontwikkelaar, 22/12/2026).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** V · 1.4.3 (het venster). Daarna de rij hieronder, van boven naar onder.
+- **Nu:** 1.6 (badges en de trofeeënbalk). Daarna de rij hieronder, van boven naar onder.
 - **Wat klaar is**, staat afgevinkt in de rij, met het nummer van de pull request.
 
 ## Waarvoor we het doen
@@ -32,8 +32,8 @@ Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
 ## De rij
 | | Voor | Wat | Waar |
 |---|---|---|---|
-| [ ] | 🧒 | **V · 1.4.3** het venster minstens 120×30, de leerstof naast een vraag korter | [venstergrootte](afgewerkt/venstergrootte.md) |
-| [ ] | 🧒 | **1.5** lezen: nog 10 teksten voor het 5de, een tweede reeks vragen bij elke tekst, het juiste antwoord niet langer het langste (#242) | [leesteksten](taal/leesteksten.md) |
+| [x] | 🧒 | **V · 1.4.3** (#246) het venster minstens 120×30, de leerstof naast een vraag korter | [venstergrootte](afgewerkt/venstergrootte.md) |
+| [x] | 🧒 | **1.5** lezen: nog 10 teksten voor het 5de, een tweede reeks vragen bij elke tekst, het juiste antwoord niet langer het langste (#242) | [leesteksten](taal/leesteksten.md) |
 | [ ] | 🧒 | **1.6** badges en de trofeeënbalk | [motivatie](motivatie.md) |
 | [ ] | 🌍 | **1.7** de demo zonder licentie, die niets bewaart; de snelgids, de veelgestelde vragen en de Bijbel | [licentie](licentie.md) |
 | [ ] | | **nakijkronde 1** | |
