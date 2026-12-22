@@ -3,8 +3,8 @@
  "path": "tests/test_stabiliteit.py",
  "kind": "test",
  "layer": "tests",
- "lines": 310,
- "source_sha256": "744876ccfc8c47e1447e15ce8876ccc2f32604f11c1032516c1288add6d74990",
+ "lines": 334,
+ "source_sha256": "941770558dc2a482a29051d542e4bf0d0ad91c43d89f6feac6bfefd4af7d8a5c",
  "purpose": "Stability tests: no crashes and no lost data (generators, keys, database copies and damage, the safety net, and the monkey test).",
  "details": "TempData runs tests against a temporary data folder. TestGeneratoren makes questions for every topic and year and repeats them across years and with odd data; TestToetsen checks function keys type nothing; TestDatabank checks the daily copy, the backup for a damaged file, the copy before a migration, a locked database and damaged JSON; TestVangnet checks that an error in a screen returns to the menu and sessions are closed; TestAapjes presses random keys and clicks through the whole app (the long run is controlled by LEERAVONTUUR_AAP, _AAP_SEEDS and _AAP_RONDES).",
  "module_docstring": "Stabiliteit: geen crashes en geen verloren gegevens.",
@@ -146,10 +146,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern",
+   "names": ["wachtwoord"],
+   "alias": null,
+   "line": 278,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/wachtwoord.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.terminal",
    "names": ["curriculum"],
    "alias": null,
-   "line": 278,
+   "line": 302,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
    "internal": true
   },
@@ -157,7 +165,7 @@
    "module": "leeravontuur.terminal",
    "names": ["app"],
    "alias": null,
-   "line": 290,
+   "line": 314,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/app.py"],
    "internal": true
   }
@@ -917,7 +925,7 @@
   {
    "name": "TestAapjes",
    "qualname": "TestAapjes",
-   "lines": [229, 307],
+   "lines": [229, 331],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "Willekeurige toetsen en klikken door de hele app. Er mag nooit een fout komen, en niets mag blijven hangen.",
@@ -930,12 +938,18 @@
      "value_preview": "int(os.environ.get('LEERAVONTUUR_AAP', '700'))"
     },
     {
-     "name": "SEEDS",
+     "name": "BEGIN",
      "line": 232,
      "scope": "class",
-     "value_preview": "range(int(os.environ.get('LEERAVONTUUR_AAP_SEEDS', '12')))"
+     "value_preview": "int(os.environ.get('LEERAVONTUUR_AAP_BEGIN', '0'))"
     },
-    {"name": "bereikt", "line": 279, "scope": "instance", "value_preview": null}
+    {
+     "name": "SEEDS",
+     "line": 233,
+     "scope": "class",
+     "value_preview": "range(BEGIN, BEGIN + int(os.environ.get('LEERAVONTUUR_AAP_S…"
+    },
+    {"name": "bereikt", "line": 303, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -943,7 +957,7 @@
      "name": "gebeurtenissen",
      "qualname": "TestAapjes.gebeurtenissen",
      "kind": "method",
-     "lines": [234, 252],
+     "lines": [235, 253],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "rng", "kind": "positional", "default": null, "annotation": null},
@@ -958,15 +972,16 @@
      "external_calls": [".choice", ".random", ".randrange", "list", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_stabiliteit.py::TestAapjes.gericht", "lines": [295]},
-      {"caller": "tests/test_stabiliteit.py::TestAapjes.test_aapjes", "lines": [260]}
+      {"caller": "tests/test_stabiliteit.py::TestAapjes.gericht", "lines": [319]},
+      {"caller": "tests/test_stabiliteit.py::TestAapjes.test_aapjes", "lines": [261]},
+      {"caller": "tests/test_stabiliteit.py::TestAapjes.test_aapjes_vanaf_de_eerste_start", "lines": [287]}
      ]
     },
     {
      "name": "test_aapjes",
      "qualname": "TestAapjes.test_aapjes",
      "kind": "method",
-     "lines": [254, 273],
+     "lines": [255, 274],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -975,18 +990,18 @@
      "docstring": "",
      "explanation": "Random keys and clicks through the whole app for several seeds; no error and nothing hangs.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [262]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [260]},
-      {"target": "tests/test_stabiliteit.py::TestAapjes.gebeurtenissen", "lines": [260]}
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [263]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [261]},
+      {"target": "tests/test_stabiliteit.py::TestAapjes.gebeurtenissen", "lines": [261]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.start",
-       "lines": [264],
+       "lines": [265],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       },
-      {"expr": "scherm.tekst", "lines": [268, 270], "candidates": [], "candidates_count": 40}
+      {"expr": "scherm.tekst", "lines": [269, 271], "candidates": [], "candidates_count": 40}
      ],
      "external_calls": [
       ".choice",
@@ -1002,10 +1017,47 @@
      "called_by": []
     },
     {
+     "name": "test_aapjes_vanaf_de_eerste_start",
+     "qualname": "TestAapjes.test_aapjes_vanaf_de_eerste_start",
+     "kind": "method",
+     "lines": [276, 297],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een nieuwe installatie, een bestaande zonder eerste start, en --demo (PDCA 1.2).",
+     "explanation": "Monkeys from a new install, an existing one and with --demo.",
+     "calls": [
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [286]},
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [290]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [287]},
+      {"target": "tests/test_stabiliteit.py::TestAapjes.gebeurtenissen", "lines": [287]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "App(scherm, opslag, kleuren=False).start",
+       "lines": [290],
+       "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
+       "candidates_count": 2
+      },
+      {
+       "expr": "opslag.zet_ouder_wachtwoord",
+       "lines": [286],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
+       "candidates_count": 1
+      },
+      {"expr": "scherm.tekst", "lines": [294], "candidates": [], "candidates_count": 40}
+     ],
+     "external_calls": [".opslag", "AssertionError", "random.Random", "random.seed", "type", "unittest.mock.patch.dict"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_gerichte_aapjes_in_elke_oefening",
      "qualname": "TestAapjes.test_gerichte_aapjes_in_elke_oefening",
      "kind": "method",
-     "lines": [275, 287],
+     "lines": [299, 311],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1014,8 +1066,8 @@
      "docstring": "Naar elke oefening (elk onderwerp van het leerplan, vrij oefenen en een reeks) en daar willekeurig drukken en klikken.",
      "explanation": "The same but aimed at every exercise (free and series).",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [280]},
-      {"target": "tests/test_stabiliteit.py::TestAapjes.gericht", "lines": [285]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [304]},
+      {"target": "tests/test_stabiliteit.py::TestAapjes.gericht", "lines": [309]}
      ],
      "unresolved_calls": [],
      "external_calls": [
@@ -1036,7 +1088,7 @@
      "name": "gericht",
      "qualname": "TestAapjes.gericht",
      "kind": "method",
-     "lines": [289, 307],
+     "lines": [313, 331],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "onderwerpen", "kind": "positional", "default": null, "annotation": null},
@@ -1047,25 +1099,25 @@
      "docstring": "",
      "explanation": "Runs the aimed monkey run for a list of topics.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [299]},
-      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [297]},
-      {"target": "tests/test_stabiliteit.py::TestAapjes.gebeurtenissen", "lines": [295]}
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [323]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [321]},
+      {"target": "tests/test_stabiliteit.py::TestAapjes.gebeurtenissen", "lines": [319]}
      ],
      "unresolved_calls": [
       {
        "expr": "app_mod.App(scherm, opslag, kleuren=False).start",
-       "lines": [299],
+       "lines": [323],
        "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
        "candidates_count": 2
       },
-      {"expr": "scherm.tekst", "lines": [303, 306], "candidates": [], "candidates_count": 40}
+      {"expr": "scherm.tekst", "lines": [327, 330], "candidates": [], "candidates_count": 40}
      ],
      "external_calls": [".fail", ".opslag", "AssertionError", "any", "test_schermen.naar", "type"],
      "dynamic": [],
      "called_by": [
       {
        "caller": "tests/test_stabiliteit.py::TestAapjes.test_gerichte_aapjes_in_elke_oefening",
-       "lines": [285]
+       "lines": [309]
       }
      ]
     }

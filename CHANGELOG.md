@@ -2,6 +2,17 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.0.12 — Alles sinds 1.0 nagekeken
+De tiende stap naar 1.2.0: alles wat er sinds 1.0.0 bijkwam, samen getest. Opgelost:
+- Kon een opmerking niet bewaard worden (bv. een volle schijf), dan stond er toch "bewaard". Nu zegt het programma het.
+- **Alles van dit kind wissen** wist nu ook de opmerkingen van dat kind.
+- Het **voorstel voor het leerjaar** kijkt alleen nog naar oefeningen op het eigen leerjaar. Fouten op *Heel moeilijk* gaven
+  vroeger het voorstel om een jaar lager te gaan.
+- Een ander leerjaar kiezen zet de klaargezette niveaus terug op Normaal.
+- Oude opmerkingen bleven altijd "nog te versturen"; F12 bij ouder/leraar kreeg de naam van het kind.
+- Sluit je het programma terwijl de democlas geladen wordt, dan kan je ze nog altijd weghalen.
+- Het rapport past beter op het scherm, en enkele teksten zijn verbeterd.
+
 ## 1.0.11 — Een uitdaging, en zo ben je gegroeid
 De negende stap naar 1.2.0 (het laatste stuk van "Wat vind je moeilijk?"). Allebei via **▶ Verder**, en nooit midden in
 een oefening die nog bezig is.

@@ -24,6 +24,9 @@ def vraag(app):
         melding = [(f"✔ {n} demokind" + ("eren" if n != 1 else "") + " weggehaald.", "goed")]
     else:
         themas = [(d.id, d.label, list(ids)) for _, d, ids in CU.gemengd_themas()]
+        app.s.nieuw(KR, [])  # een democlas duurt even: zeg het, zodat niemand het venster sluit
+        app.s.put(3, 4, "De demogegevens worden gemaakt. Even geduld …", "info")
+        app.s.win.refresh()
         nieuw = DM.laad(app.opslag, themas, klas=(k == 1))
         melding = [(f"✔ Geladen: {', '.join(x.naam for x in nieuw)}." if nieuw else "De demokinderen zijn er al.",
                     "goed"),

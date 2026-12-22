@@ -10,7 +10,6 @@ netjes genegeerd.
 import unittest
 
 from leeravontuur.kern import klok
-from leeravontuur.kern import voor_jou as VJ
 from leeravontuur.kern import voorstel as VS
 from leeravontuur.kern.instellingen import Instellingen
 from leeravontuur.kern.opslag import Opslag
@@ -20,6 +19,7 @@ from tests.test_schermen import ESC, OK
 
 THEMAS = [("a", "Getallen", ["a1"]), ("b", "Breuken", ["b1"])]
 JAAR = {"a": "5", "b": "5"}
+ABC = [("a", "A", ["a"]), ("b", "B", ["b"]), ("c", "C", ["c"])]
 BREUKEN = "wiskunde.breuken.herkennen"
 
 
@@ -40,7 +40,7 @@ class TestKern(unittest.TestCase):
         a, b = VS.niveaus(THEMAS, tel, JAAR, {})
         self.assertEqual((a.thema, a.van, a.naar), ("a", 1, 2))
         self.assertEqual((b.thema, b.van, b.naar), ("b", 1, 0))
-        self.assertIn("Normaal → Moeilijk (95 % juist van 20)", a.tekst())
+        self.assertIn("Normaal → Moeilijk (95 % van 20)", a.tekst())
 
     def test_tussen_de_drempels_niets(self):
         self.assertEqual(VS.niveaus(THEMAS, {("a1", "5"): (20, 15)}, JAAR, {}), [])
@@ -55,19 +55,17 @@ class TestKern(unittest.TestCase):
                                     {"a": "m2", "b": "5"}, {"a": 3}), [])
 
     def test_leerjaar_voorstel(self):
-        doms = VJ.domeinen([("a", "A", ["a"]), ("b", "B", ["b"]), ("c", "C", ["c"])],
-                           {"a": (10, 10), "b": (10, 9), "c": (10, 5)}, [])
-        (j,) = VS.jaren([("wiskunde", "Wiskunde", ["a", "b", "c"])], doms, {"wiskunde": "5"})
+        tel = {("a", "5"): (10, 10), ("b", "5"): (10, 9), ("c", "5"): (10, 5)}
+        (j,) = VS.jaren([("wiskunde", "Wiskunde", ["a", "b", "c"])], ABC, tel, {"wiskunde": "5"})
         self.assertEqual((j.van, j.naar, j.eens, j.domeinen), ("5", "6", 2, 3))
         self.assertIn("5de leerjaar → 6de leerjaar", j.tekst())
 
     def test_leerjaar_lager_en_te_weinig_domeinen(self):
-        doms = VJ.domeinen([("a", "A", ["a"]), ("b", "B", ["b"]), ("c", "C", ["c"])],
-                           {"a": (10, 2), "b": (10, 3), "c": (10, 4)}, [])
-        (j,) = VS.jaren([("taal", "Taal", ["a", "b", "c"])], doms, {"taal": "5"})
+        tel = {(t, jaar): (10, n) for t, n in (("a", 2), ("b", 3), ("c", 4)) for jaar in ("3", "5")}
+        (j,) = VS.jaren([("taal", "Taal", ["a", "b", "c"])], ABC, tel, {"taal": "5"})
         self.assertEqual(j.naar, "4")
-        self.assertEqual(VS.jaren([("taal", "Taal", ["a", "b"])], doms, {"taal": "5"}), [])
-        self.assertEqual(VS.jaren([("taal", "Taal", ["a", "b", "c"])], doms, {"taal": "3"}), [])
+        self.assertEqual(VS.jaren([("taal", "Taal", ["a", "b"])], ABC, tel, {"taal": "5"}), [])
+        self.assertEqual(VS.jaren([("taal", "Taal", ["a", "b", "c"])], ABC, tel, {"taal": "3"}), [])
 
     def test_rapport_regels(self):
         self.assertEqual(VS.rapport_regels([], []), [])

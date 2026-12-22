@@ -229,7 +229,8 @@ class TestVangnet(Basis):
 class TestAapjes(Basis):
     """Willekeurige toetsen en klikken door de hele app. Er mag nooit een fout komen, en niets mag blijven hangen."""
     STAPPEN = int(os.environ.get("LEERAVONTUUR_AAP", "700"))
-    SEEDS = range(int(os.environ.get("LEERAVONTUUR_AAP_SEEDS", "12")))
+    BEGIN = int(os.environ.get("LEERAVONTUUR_AAP_BEGIN", "0"))  # andere zaadjes: een nieuwe aap
+    SEEDS = range(BEGIN, BEGIN + int(os.environ.get("LEERAVONTUUR_AAP_SEEDS", "12")))
 
     def gebeurtenissen(self, rng, n):
         toetsen = list("0123456789") * 3 + list("abcdefghijklmnopqrstuvwxyz") + list("VSTZH") + list(" ?+-,/<>=r") + list(":x*().") + ["\t"] * 2 + \
@@ -271,6 +272,29 @@ class TestAapjes(Basis):
                     if not scherm.toetsen:
                         break
                     scherm.h, scherm.w = 24, 80  # opnieuw starten, zoals een kind dat het programma weer opent
+
+    def test_aapjes_vanaf_de_eerste_start(self):
+        """Een nieuwe installatie, een bestaande zonder eerste start, en --demo (PDCA 1.2)."""
+        from leeravontuur.kern import wachtwoord
+        with mock.patch.dict(os.environ, {"LEERAVONTUUR_DEBUG": "1"}):
+            for seed in self.SEEDS:
+                random.seed(seed)
+                rng = random.Random(1000 + seed)
+                opslag = self.opslag(*([("Aap", "5", {"moeilijk_klaar": False, "instap_klaar": False})]
+                                       if seed % 3 else []), onboarding=False)
+                if seed % 3 == 2:
+                    opslag.zet_ouder_wachtwoord(wachtwoord.maak("1111"))
+                scherm = NepScherm(self.gebeurtenissen(rng, self.STAPPEN))
+                while True:
+                    try:
+                        App(scherm, opslag, kleuren=False).start(demo_laden=seed % 2 == 0)
+                    except (ToetsenOp, SystemExit):
+                        pass
+                    except Exception as e:  # noqa: BLE001
+                        raise AssertionError(f"seed {seed}: {type(e).__name__}: {e}\n{scherm.tekst()}") from e
+                    if not scherm.toetsen:
+                        break
+                    scherm.h, scherm.w = 24, 80
 
     def test_gerichte_aapjes_in_elke_oefening(self):
         """Naar elke oefening (elk onderwerp van het leerplan, vrij oefenen en een reeks) en daar willekeurig

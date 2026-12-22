@@ -715,8 +715,7 @@ class Ouderdeel:
                                 info=["De niveaus schuiven mee: Makkelijk = een jaar lager, "
                                       "Heel moeilijk = twee jaar hoger."])
                 if k is not None:
-                    inst.leerjaar = leerjaren.LEERJAREN[k]
-                    self.o.bewaar_instellingen(kind.id, inst)
+                    melding = self._zet_leerjaar(kind, leerjaren.LEERJAREN[k])
             elif sel <= vakken:
                 melding = self.leerjaar_vak(kr, kind, curriculum.VAKKEN[sel - 1])
             elif sel == vakken + 1:
@@ -735,6 +734,21 @@ class Ouderdeel:
         if k is None:
             return ""
         return self._zet_jaar(kind, vak.id, vak.label, leerjaren.LEERJAREN[k - 1] if k else None)
+
+    def _zet_leerjaar(self, kind, jaar):
+        """Het leerjaar van het kind. De niveaus van de vakken die dat leerjaar volgen, gaan terug naar Normaal."""
+        inst = self.o.instellingen_van(kind.id)
+        if jaar == inst.leerjaar:
+            return ""
+        inst.leerjaar = jaar
+        doms = {d.id for v, d, _ in curriculum.gemengd_themas() if v.id not in inst.leerjaar_vak}
+        terug = [t for t in inst.niveaus if t in doms]
+        for t in terug:
+            del inst.niveaus[t]
+        self.o.bewaar_instellingen(kind.id, inst)
+        self.app.herlaad_kind()
+        return (f"✔ {kind.naam}: {leerjaren.NAMEN[jaar]}."
+                + (" De klaargezette niveaus staan weer op Normaal." if terug else ""))
 
     def _zet_jaar(self, kind, vak_id, label, jaar):
         """Een eigen leerjaar voor een vak (None = zoals het kind). De niveaus van dat vak gaan terug naar Normaal:
@@ -901,7 +915,7 @@ class Ouderdeel:
 
     def wissen(self, kr, kind):
         naam = self.s.invoer(kr, f"Typ '{kind.naam}' om ALLES van dit kind te wissen:", max_lengte=20,
-                             uitleg=["Dit wist het account, de instellingen en alle antwoorden.",
+                             uitleg=["Dit wist het account, de instellingen, alle antwoorden en opmerkingen.",
                                      "Dat kan niet ongedaan gemaakt worden. Exporteer eerst als je iets wil bewaren."])
         if naam != kind.naam:
             if naam is not None:
@@ -911,6 +925,8 @@ class Ouderdeel:
         regels = [f"✔ Alle gegevens van {kind.naam} zijn gewist."]
         if self.app.gebruik.kind == kind.id:
             self.app.gebruik.kind = None
+        if not feedback.wis(kind.naam):
+            regels += ["", "✘ Alleen zijn oude opmerkingen niet. Je mag dit bestand zelf wissen:", f"  {feedback.pad()}"]
         if not GL.wis(kind.id):
             regels += ["", "✘ Alleen in het gebruikslog lukte dat niet. Je mag dit bestand zelf wissen:", f"  {GL.pad()}"]
         self.melding("Wissen", regels)

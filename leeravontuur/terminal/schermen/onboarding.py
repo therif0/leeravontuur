@@ -61,7 +61,7 @@ def eerste_start(app):
     if namen:
         regels.append((f"Wie oefent: {', '.join(namen)}.", ""))
     regels += [("", ""),
-               (f"Bij de eerste keer vraagt het programma {w['kind']} wat het moeilijk vindt.", ""),
+               ("Elk kind krijgt bij zijn eerste keer de vraag: Wat vind je moeilijk?", ""),
                ("Rapporten en instellingen: bij Wie ben jij? › Ouder/leraar.", ""),
                ("Met F12 kan iedereen overal iets melden.", "dim")]
     _lees(app, KR + ["Klaar"], regels, [("Enter", "verder", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})

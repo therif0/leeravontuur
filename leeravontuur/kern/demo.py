@@ -61,6 +61,8 @@ def laad(opslag, themas, klas=False, rng=None, dagen=DAGEN):
             kind = opslag.nieuw_kind(naam, jaar, Instellingen(moeilijk=moeilijk, moeilijk_klaar=True,
                                                               instap_klaar=True))
             nieuw.append(kind)
+            # meteen onthouden: sluit het programma tijdens het laden, dan is ook een half demokind nog weg te halen
+            opslag.zet_algemeen(_SLEUTEL, json.dumps([*geladen(opslag), kind.id]))
             for d in range(dagen, 0, -1):
                 if rng.random() > 0.7:  # niet elke dag
                     continue
@@ -70,7 +72,6 @@ def laad(opslag, themas, klas=False, rng=None, dagen=DAGEN):
                     _sessie(opslag, kind, jaar, themas, kans, rng)
     finally:
         klok.zet(None)
-    opslag.zet_algemeen(_SLEUTEL, json.dumps(geladen(opslag) + [k.id for k in nieuw]))
     return nieuw
 
 

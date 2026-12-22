@@ -544,13 +544,14 @@ class Opslag:
     # ---- opmerkingen (kern/feedback.py) ----------------------------------------
 
     def opmerking_toevoegen(self, kind_id, naam, bron, tekst, context, versie):
-        """Een opmerking (van het kind of van ouder/leraar) met haar context (een dict). Geeft het id."""
+        """Een opmerking (van het kind of van ouder/leraar) met haar context (een dict). Geeft het id, of None als het niet
+        bewaard kon worden."""
         nieuw = _nieuw_id()
-        self._schrijf("INSERT INTO opmerkingen (id, tijdstip, kind_id, naam, bron, tekst, context, versie) "
-                      "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                      (nieuw, klok.iso(), kind_id, naam, bron, tekst,
-                       json.dumps(context, ensure_ascii=False, sort_keys=True), versie))
-        return nieuw
+        gelukt = self._schrijf("INSERT INTO opmerkingen (id, tijdstip, kind_id, naam, bron, tekst, context, versie) "
+                               "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                               (nieuw, klok.iso(), kind_id, naam, bron, tekst,
+                                json.dumps(context, ensure_ascii=False, sort_keys=True), versie))
+        return nieuw if gelukt else None
 
     def opmerkingen(self, status=None):
         """De opmerkingen, nieuwste eerst; de context terug als dict."""
@@ -704,7 +705,9 @@ class Opslag:
         self._schrijf("UPDATE kinderen SET pincode = ?, gewijzigd = ? WHERE id = ?", (opgeslagen, klok.iso(), kind_id))
 
     def verwijder_kind(self, kind_id):
-        """Wist een kind met al zijn gegevens (instellingen, sessies, antwoorden)."""
+        """Wist een kind met al zijn gegevens (instellingen, sessies, antwoorden, opmerkingen)."""
+        self._schrijf("DELETE FROM opmerkingen WHERE kind_id = ?", (kind_id,))
+        self.verwijder_algemeen(f"laatste_oefening:{kind_id}")
         self._schrijf("DELETE FROM kinderen WHERE id = ?", (kind_id,))
         if self.algemeen("laatste_kind") == kind_id:
             self._schrijf("DELETE FROM algemeen WHERE sleutel = 'laatste_kind'")
