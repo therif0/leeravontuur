@@ -10,6 +10,9 @@ from leeravontuur.kern.taal.schrijven import TEKST_ORDENEN, ZINNEN_VERBINDEN
 from leeravontuur.kern.taal.woordenschat import TAAL_EN_MENSEN, UITDRUKKINGEN
 
 MINSTENS = 30   # drie reeksen van 10 zonder herhaling
+RUIM = 60       # ronde 2 (1.2.4): de zes onderwerpen die het kleinst waren
+RUIME = ("taal.zinsontleding.soorten", "taal.zinsontleding.verbinden", "taal.woordenschat.taal_en_mensen",
+         "taal.lezen.ordenen", "taal.lezen.tekstsoorten", "taal.spelling.leenwoorden")
 AANGEVULD = (ZINNEN_VERBINDEN, TAAL_EN_MENSEN, TEKST_ORDENEN, UITDRUKKINGEN)   # kaartjes; Soorten zinnen: tests/test_kaartjesmaker.py
 JAREN = ("3", "4", "5", "6", "m1")
 
@@ -21,19 +24,21 @@ class TestGenoegVragen(unittest.TestCase):
                 vragen = {(o.tekst(k), str(k["juist"])) for k in o.kaartjes(leerlijnen.parameters(o.id, jaar))}
                 self.assertGreaterEqual(len(vragen), MINSTENS, (o.id, jaar))
 
-    def test_heel_taal_heeft_minstens_dertig_vragen_per_leerjaar(self):
-        """Wat het kind echt krijgt (maak_met), voor elk onderwerp van Taal, ook een nieuw (#158)."""
+    def test_heel_taal_heeft_genoeg_vragen_per_leerjaar(self):
+        """Wat het kind echt krijgt (maak_met), voor elk onderwerp van Taal, ook een nieuw (#158): 30, of 60 na ronde 2."""
         taal = [o for id_, o in ONDERWERPEN.items() if id_.startswith("taal.")]
         self.assertGreater(len(taal), 20)
+        self.assertLessEqual(set(RUIME), {o.id for o in taal})
         for o in taal:
+            minstens = RUIM if o.id in RUIME else MINSTENS
             for jaar in JAREN:
                 p, rng, vragen = leerlijnen.parameters(o.id, jaar), random.Random(1), set()
                 for _ in range(3000):
                     v = o.maak_met(p, rng)
                     vragen.add((v.tekst, str(v.antwoord)))
-                    if len(vragen) >= MINSTENS:
+                    if len(vragen) >= minstens:
                         break
-                self.assertGreaterEqual(len(vragen), MINSTENS, (o.id, jaar))
+                self.assertGreaterEqual(len(vragen), minstens, (o.id, jaar))
 
     def test_begin_midden_en_slot_in_evenwicht(self):
         """Leerjaar 3: geen van de drie antwoorden komt veel vaker voor, zodat gokken niet loont."""
@@ -44,7 +49,7 @@ class TestGenoegVragen(unittest.TestCase):
     def test_elk_soort_vraag_en_voegwoord_komt_genoeg_voor(self):
         """De matrix van leerjaar 3 heeft geen gaten: elk voegwoord is minstens 6 keer juist, elke soort 10 keer."""
         ks = ZINNEN_VERBINDEN.kaartjes(leerlijnen.parameters(ZINNEN_VERBINDEN.id, "3"))
-        for woord in ("en", "maar", "want", "of", "toen"):
+        for woord in ("en", "maar", "want", "of", "toen", "omdat", "dus"):
             self.assertGreaterEqual(sum(k["juist"].lower() == woord for k in ks), 6, woord)
         ks = TAAL_EN_MENSEN.kaartjes(leerlijnen.parameters(TAAL_EN_MENSEN.id, "3"))
         for soort in ("formeel", "communicatie", "taalsoort"):
