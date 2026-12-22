@@ -34,6 +34,7 @@ def start(app, onderwerp, toets, kr):
     """Wat er gebeurt na een toets op een onderwerp (kr eindigt op het onderwerp)."""
     if dicht(app, CU.domein_van(onderwerp)):
         return
+    app.gebruik.onderwerp(onderwerp.id)
     if toets == CU.SPIEK_TOETS:
         onderwerp.spiek.toon(app, kr + ["Leerstof"])
         return
@@ -121,6 +122,12 @@ def brieven_van(domein_):
     return list({o.spiek.titel: o.spiek for o in domein_.onderwerpen if o.spiek}.values())
 
 
+def _toon_brief(app, domein_, brief, kr):
+    """Een spiekbrief uit Leerstof tonen; in het gebruikslog telt ze als het eerste onderwerp met die brief."""
+    app.gebruik.onderwerp(next(o.id for o in domein_.onderwerpen if o.spiek and o.spiek.titel == brief.titel))
+    brief.toon(app, kr)
+
+
 @dataclass(frozen=True)
 class _SpiekKeuze:
     label: str
@@ -140,7 +147,7 @@ def _spiek_domeinen(app, vak_, kr):
     def open_domein(keuze, kr_):
         brieven = brieven_van(keuze.domein)
         if len(brieven) == 1:
-            brieven[0].toon(app, kr_)
+            _toon_brief(app, keuze.domein, brieven[0], kr_)
         else:
             _spiek_lijst(app, keuze.domein, kr_)
     grijs = {i: DICHT.format(label=k.label) for i, k in enumerate(keuzes) if dicht(app, k.domein)}
@@ -159,7 +166,7 @@ def _spiek_lijst(app, domein_, kr):
             if k is None:
                 return
             sel = k
-            brieven[k].toon(app, kr + [brieven[k].titel])
+            _toon_brief(app, domein_, brieven[k], kr + [brieven[k].titel])
         except TerugNaar as t:
             if t.niveau < len(kr) - 1:
                 raise

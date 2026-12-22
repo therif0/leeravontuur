@@ -205,6 +205,9 @@ de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.0.0.
 - [ ] **Rapporten:** kies je kind en "Vandaag": je ziet wat er geoefend werd per vak › domein, met de denkfouten.
   Snelrekenen staat apart onder zijn onderwerp (ook in de status). Exporteren (E): de CSV heeft achteraan vak
   en domein.
+- [ ] **Gebruik** (1.0.10, ook in de Windows-`.exe`): oefen enkele minuten als kind en sluit het venster met het kruisje.
+  Start opnieuw en open Rapporten › je kind › Vandaag › `G`: de tijd klopt op ongeveer een minuut na en de onderwerpen
+  staan er. `B` bewaart een bestand in Documenten/Leeravontuur; open het: geen naam, geen antwoorden.
 - [ ] **Rapporten › Zelf kiezen:** typ `01102026` in het vak `../../....` (de `/` staan er al); `31022026` zegt
   "✘ Dat is geen geldige datum.". Kies daarna een dag met de pijltjes, PgUp/PgDn en een klik; de geoefende dagen
   zijn gekleurd. "Tot en met" staat al op vandaag.

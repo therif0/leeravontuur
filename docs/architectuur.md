@@ -55,6 +55,9 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     `onderwerp_van_sleutel` moet elke eigen sleutel aankunnen (let op ':' in de sleutel).
   - Toetsen: getypte tekens met een code van een curses-toets (257–511, bv. œ) komen als `("teken", ch)`.
     Gebruik `scherm.teken_van(k)` om een getypt teken te krijgen, nooit `chr(k)` op een toetscode.
+  - Het gebruikslog (`kern/gebruikslog.py`, `gebruikslog.jsonl`): een eigen bestand naast de databank, zonder namen of
+    scores; schrijven geeft nooit een fout. Een nieuwe weg naar een onderwerp die niet langs `navigatie.start` gaat,
+    meldt het zelf met `app.gebruik.onderwerp(id)`.
   - Vangnet: een fout in een scherm → `App.oeps` (fouten.log via `kern/foutlog.py`, terug naar het hoofdmenu).
     `--debug` of `LEERAVONTUUR_DEBUG=1` zet het vangnet uit. Slotbestand tegen twee keer openen: `kern/slot.py`.
   - `tests/test_stabiliteit.py` (elke generator × elk leerjaar, herhaling over leerjaren, databank, vangnet en de

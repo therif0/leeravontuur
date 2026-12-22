@@ -43,7 +43,7 @@ bouwen, op hun gewone plaats.
 ## Overzicht (wat nog open is)
 | Bestand | Status |
 |---|---|
-| [verkoopklaar.md](verkoopklaar.md) | **idee (21/12): klaar voor de verkoop**: feedback met context (F12), opmerkingen via ouder/leraar per e-mail, onboarding, demogegevens; wacht op de antwoorden |
+| [verkoopklaar.md](verkoopklaar.md) | **in aanbouw (21/12): klaar voor de verkoop** (1.2.0): nog de uitdaging en de check na 6 weken (1.0.11), en de release |
 | [wiskunde/](wiskunde/README.md) | **in aanbouw (8/12, "actie"): de kaart** van de wiskunde-hiaten L3–L6 tot de demo; met de bronbestanden die nog een open stuk hebben (L1–L2, rekentaal, breuken leren zien …) |
 | [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): de kaart van Taal; hier blijven alleen de ideeën "Niet nu" (technisch lezen, klanken en alfabet L1–L2, klankzuivere woorden, luisteren en spreken: #142, #143) |
 | [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de ontwikkelaar |
@@ -68,6 +68,7 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 | [naar-1.0.md](afgewerkt/naar-1.0.md) | 0.99.15–1.0.0 (18/12): Ouder/leraar en ontgrendelen via Solve It Now, #199 opruimen, 1.0.0; daarna 1.1.0 |
 | [pdca.md](afgewerkt/pdca.md) | 0.99.1–0.99.7: elke module nagekeken, de handleiding herschreven; het voorstel 1.0.0 werd [naar-1.0.md](afgewerkt/naar-1.0.md) |
 | [autonoom.md](afgewerkt/autonoom.md) | 12–16/12: het zelfstandige plan (heel Taal, heel Frans, de PDCA) terwijl de ontwikkelaar weg was |
+| [gebruikslog.md](afgewerkt/gebruikslog.md) | 1.0.10: een lokaal gebruikslog zonder namen of scores, en het scherm Gebruik in Rapporten |
 | [windows-uitgave.md](afgewerkt/windows-uitgave.md) | 0.75.0 (PR #174): Windows-zip met PyInstaller; oudere tags zijn niet geschikt voor de klok in een gebouwde `.exe` |
 | [opruimen.md](afgewerkt/opruimen.md) | 16/11: drie pull requests, een audit van main |
 | [schermen.md](afgewerkt/schermen.md) | 0.27.0–0.40.0: schermen 1.0, elke oefening in vakken (het kader rond de andere schermen: therif0/leeravontuur#95) |

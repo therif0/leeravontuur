@@ -130,6 +130,7 @@ class Scherm:
         self._in_kader = False
         self.melder = None     # F12 (overal): melder(scherm_regels, kruimel) opent het berichtvak (App.melden)
         self._meldt = False
+        self.bij_toets = None  # bij elke toets of klik van het kind (App: het gebruikslog)
         self.melden_extra = None  # een oefening zet hier wat bij de vraag hoort (onderwerp, vraag …): een functie
         try:
             win.keypad(True)
@@ -316,6 +317,8 @@ class Scherm:
         vragen de broodkruimel en Esc eerst of het kind echt wil stoppen.
         """
         k = self._toets(wacht_ms)
+        if self.bij_toets and k not in (NIETS, curses.KEY_RESIZE):
+            self.bij_toets()
         if isinstance(k, tuple) and k and k[0] == "kruimel":
             if not self._wil_weg(esc=False):
                 return curses.KEY_RESIZE

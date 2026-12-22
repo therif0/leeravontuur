@@ -146,6 +146,13 @@ def maten_oefenaar(app, kr):
     return MatenOefenaar(app, kr)
 
 
+def menu_id(data):
+    """Het menu-id van een onthouden maten-oefening (▶ Verder), voor het gebruikslog."""
+    vaste = {"Door elkaar": "maten_gemengd", "Zelf gekozen": "maten_zelf_kiezen"}
+    soort = next((s for s, naam in E.NAMEN.items() if naam == data["soort"]), "maten_gemengd")
+    return "wiskunde.meten." + vaste.get(data["soort"], soort)
+
+
 def herhalen(app, kr, items):
     """Vragen uit de herhaalbak (met nieuwe getallen), op het eigen leerjaar van het kind; altijd als gewone vraag."""
     return MatenOefenaar(app, kr).herhalen(kr, items, {E.OMZETTEN.id: E.Maten()}, soort="Herhalen · eenheden")

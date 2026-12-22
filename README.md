@@ -7,7 +7,7 @@ Leeravontuur is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot
 **Wiskunde**, **Taal** en **Frans** volgens de Vlaamse leerplannen, in rust: geen reclame, geen filmpjes, geen
 internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenster dat je ook met de muis bedient.
 
-**Versie 1.0.9.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
+**Versie 1.0.10.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
 
 ## In het kort
 | | |
@@ -89,6 +89,7 @@ en het klad.
 Het deel **Ouder/leraar** staat achter een wachtwoord (bij "Wie ben jij?" → Ouder/leraar, of start met `--ouder`).
 - **Rapporten** per dag, week, maand of schooljaar: de score, de tijd, per vak, domein en onderwerp, de meest gemaakte
   denkfouten. Een **kalender** toont de dagen waarop geoefend werd.
+- **Gebruik** (G in een rapport): op hoeveel dagen, hoelang en welke onderwerpen het kind opende.
 - **Antwoorden:** elke vraag met wat het kind antwoordde, met de denkfout, de tijd en het klad. Een vraag kan je in de
   herhaalbak leggen.
 - **Export** naar CSV (Excel, LibreOffice) en TXT.
@@ -153,6 +154,9 @@ Daar staat `leeravontuur.db`: de kinderen, hun instellingen en elk antwoord. **E
 - Raakt de databank beschadigd, dan zet het programma zelf de nieuwste goede kopie terug.
 - Loopt er iets mis, dan komt het kind terug in het menu en wordt de fout bewaard in `fouten.log` (bekijk met
   `--fouten`).
+- **Het gebruikslog** (`gebruikslog.jsonl`, in dezelfde map): wanneer een kind begint, hoelang het bezig is en welke
+  onderwerpen het opent. Zonder namen, antwoorden of scores (alleen een willekeurig nummer per kind), en ook dit blijft
+  op de computer. Ouder/leraar ziet het bij Rapporten (**G**) en beslist zelf of het bestand gedeeld wordt.
 
 ## Handleiding
 De volledige handleiding staat in [docs/handleiding](docs/handleiding/README.md): elk onderdeel, wat er per leerjaar
