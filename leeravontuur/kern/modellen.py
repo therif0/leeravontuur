@@ -598,6 +598,11 @@ def meerkeuze(opties, juist, rng=None, boven=(), stippen=(), verdwijn_na=0, ook=
             "antwoord": juist, "verwacht_tekst": " of ".join(f"{LETTERS[opties.index(o)]}) {o}" for o in (juist, *ook))}
 
 
+def juiste_opties(model):
+    """Elke juiste optie van een meerkeuze (tekst): de eerste is het antwoord, daarna wat ook juist is (`ook`)."""
+    return [model.opties[model.juist], *getattr(model, "ook", ())]
+
+
 @dataclass
 class Leestekst:
     """Een leestekst met een vraag (bouwsteen TB5, T8; kern/taal/lezen.py). alineas = [(lijst?, [zin, ...])]: een

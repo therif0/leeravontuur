@@ -85,7 +85,7 @@ SJABLONEN_SZ = (
                 {MEDEDELEND: "zs_teken", VRAGEND: "", UITROEPEND: ""}),
     KM.Sjabloon("bevelroep", 4, lambda t: t["bevel_roep"], GEBIEDEND,
                 "Je zegt wat iemand moet doen (gebiedend), en je roept het uit (uitroepend).",
-                {MEDEDELEND: "", VRAGEND: "", UITROEPEND: ""}, ook=(UITROEPEND,)),
+                {MEDEDELEND: "", VRAGEND: ""}, ook=(UITROEPEND,)),
 )
 
 
@@ -121,7 +121,7 @@ class SoortenZinnen(Kaartjes):
         ("  Uitroepend: je roept iets uit.", ""),
         ("      Wat een regen!", "dim"),
         ("  Gebiedend: iemand moet iets doen (een bevel),", ""),
-        ("  met ! of met een punt.", ""),
+        ("  met een punt. Met een ! is ze ook uitroepend.", ""),
         ("      Neem je regenjas mee!", "dim"),
         ("", ""),
         ("ENKELVOUDIG OF SAMENGESTELD", "accent"),

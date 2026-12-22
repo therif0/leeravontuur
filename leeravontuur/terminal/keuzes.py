@@ -6,7 +6,7 @@ import curses
 import textwrap
 
 from ..kern import klok
-from ..kern.modellen import LETTERS, orden_tekst
+from ..kern.modellen import LETTERS, juiste_opties, orden_tekst
 from ..kern.werkwijze import HINTS
 from .invoer import Plaats
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, teken_van
@@ -51,10 +51,11 @@ class MeerkeuzeInvoer(_Object):
         bezig = uitslag is None
         uit = [(r, "", None) for r in getattr(self.m, "boven", []) or []]
         uit += self.stippenveld(bezig)
+        juist = juiste_opties(self.m)
         for j, optie in enumerate(self.m.opties):
             teken, rol = ("▸", "bold") if bezig and self.sel == j else (" ", "")
             if not bezig:  # nagekeken: alleen elke juiste en de gekozen optie (zo is er plaats voor de uitleg, 0.48)
-                if j == self.m.juist or optie in getattr(self.m, "ook", ()):
+                if optie in juist:
                     teken, rol = "✔", "goed"
                 elif j == self.gekozen:
                     teken, rol = "✘", "fout"

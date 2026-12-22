@@ -258,7 +258,7 @@ SOORTEN ZINNEN
   Uitroepend: je roept iets uit.
       Wat een regen!
   Gebiedend: iemand moet iets doen (een bevel),
-  met ! of met een punt.
+  met een punt. Met een ! is ze ook uitroepend.
       Neem je regenjas mee!
 
 ENKELVOUDIG OF SAMENGESTELD

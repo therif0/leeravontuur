@@ -9,6 +9,7 @@ from leeravontuur.kern import kaartjes as KA
 from leeravontuur.kern import kaartjesmaker as KM
 from leeravontuur.kern import leerlijnen
 from leeravontuur.kern.modellen import LETTERS
+from leeravontuur.kern.onderwerp import ONDERWERPEN
 from leeravontuur.kern.taal import zinnen_bouwen as ZB
 try:
     from .test_schermen import ESC, OK, Basis, naar
@@ -65,6 +66,19 @@ class TestTaferelen(unittest.TestCase):
                          ["gewoon", "vooraan", "weet", "janee", "wie", "vraagwoord", "wat", "roep", "bevel", "bevelroep"])
         self.assertLessEqual({"planten", "brood", "boek", "bal", "hond", "soep", "kasteel", "bus", "raam", "fiets", "taart",
                               "poes", "tent", "lied", "sneeuw"}, {t["id"] for t in TAFERELEN})
+
+
+class TestTweeJuisteKeuzes(unittest.TestCase):
+    def test_een_keuze_is_juist_of_fout_nooit_allebei(self):
+        """In elke lijst van kaartjes, ook in Frans: juist, ook en fout overlappen niet, en ook staat alleen bij kiezen."""
+        lijsten = [o for o in ONDERWERPEN.values() if isinstance(o, KA.Kaartjes) and o.alle()]
+        self.assertGreater(len(lijsten), 10)
+        for o in lijsten:
+            for k in o.alle():
+                if KA.vorm(k) == "kies":
+                    self.assertEqual(len(KA.opties(k)), len(set(KA.opties(k))), (o.id, k["id"]))
+                else:
+                    self.assertFalse(k.get("ook"), (o.id, k["id"]))
 
 
 class TestSoortenZinnenMetTaferelen(unittest.TestCase):

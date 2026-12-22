@@ -5,8 +5,8 @@ Een kaartje (een object in de JSON-lijst onder "kaartjes") is één vraag, met d
 - `juist`: het juiste antwoord (een tekst), of bij typen een lijst van alle juiste vormen (de eerste wordt getoond);
 - `fout`: {foute keuze of foute vorm: denkfout-code of ""}; bij kiezen zijn dat de andere keuzes (1 tot 3;
   1 alleen bij "welke schrijfwijze is juist?", waar er maar twee schrijfwijzen zijn);
-- `ook` (niet verplicht, bij kiezen): keuzes uit `fout` die ook juist zijn (1.2.1: "Zet je helm op!" is gebiedend en
-  uitroepend). Ze tellen volledig mee, en het kind leest dat het andere antwoord ook juist was;
+- `ook` (niet verplicht, bij kiezen): andere keuzes die ook juist zijn, dus niet in `fout` (1.2.1: "Zet je helm op!" is
+  gebiedend en uitroepend). Ze tellen volledig mee, en het kind leest dat het andere antwoord ook juist was;
 - `vorm`: "kies" (een meerkeuze), "typ" of "orden" (T10: `juist` = de stukken in de juiste volgorde, ze komen door
   elkaar in een kolom; na het nakijken staat de kolom in de juiste volgorde); zonder `vorm`: typ als `juist` een
   lijst is, anders kies;
@@ -21,7 +21,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from .modellen import Ordenlijst, meerkeuze, orden_tekst
+from .modellen import Ordenlijst, juiste_opties, meerkeuze, orden_tekst
 from .onderwerp import Onderwerp, Vraag
 from .werkwijze import met_punt
 from .taal import spelling as SP
@@ -50,13 +50,13 @@ def vorm(k):
 
 
 def opties(k):
-    """De keuzes bij kiezen: het juiste antwoord en de foute keuzes."""
-    return [k["juist"]] + list(k.get("fout", {}))
+    """De keuzes bij kiezen: het juiste antwoord, wat ook juist is en de foute keuzes."""
+    return [k["juist"], *k.get("ook", ()), *k.get("fout", {})]
 
 
 def teksten(k):
     """Alle antwoorden en keuzes van een kaartje (om na te gaan of er een é of ë in staat)."""
-    return juiste(k) + list(k.get("fout", {}))
+    return [*juiste(k), *k.get("ook", ()), *k.get("fout", {})]
 
 
 def _letter_met_teken(tekst):
@@ -126,8 +126,8 @@ class Kaartjes(Onderwerp):
         if vorm(k) == "kies":
             goed = k["juist"]
             boven = [*k["tekst"], ""] if k.get("tekst") else []
-            return Vraag(self.id, sleutel, self.tekst(k), goed, "", d, invoer="meerkeuze",
-                         **{x: y for x, y in meerkeuze(opties(k), goed, rng, boven=boven, ook=k.get("ook", ())).items() if x != "antwoord"})
+            mk = meerkeuze(opties(k), goed, rng, boven=boven, ook=k.get("ook", ()))
+            return Vraag(self.id, sleutel, self.tekst(k), eenheid="", data=d, invoer="meerkeuze", **mk)
         if vorm(k) == "orden":
             juist = juiste(k)
             items = list(juist)
@@ -140,8 +140,7 @@ class Kaartjes(Onderwerp):
 
     def bij_juist(self, v, getal):
         """Zijn er twee juiste keuzes (`ook`), dan zegt het programma dat de andere ook juist was."""
-        ook = getattr(v.model, "ook", ())
-        ander = [a for a in (v.antwoord, *ook) if a != getal] if ook else []
+        ander = [a for a in juiste_opties(v.model) if a != getal] if v.invoer == "meerkeuze" else []
         return [f"En {' en '.join(ander)} was ook juist. Goed gedaan!"] if ander else []
 
     def k(self, v):
@@ -161,7 +160,7 @@ class Kaartjes(Onderwerp):
 
     def nakijken(self, v, getal):
         if v.invoer == "meerkeuze":
-            return getal == v.antwoord or getal in getattr(v.model, "ook", ())   # ook = een tweede juiste keuze
+            return getal in juiste_opties(v.model)
         if v.invoer == "orden":   # de woorden in volgorde: "Ik kom. / Jij gaat." en "Ik kom. Jij gaat." zijn gelijk
             return _woorden(getal) == _woorden(v.antwoord)
         return normaal(getal) in {normaal(a) for a in juiste(self.k(v))}
