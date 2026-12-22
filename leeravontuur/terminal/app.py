@@ -29,6 +29,8 @@ from .schermen.kinderen import kies_kind
 from .schermen import instaptoets as IS
 from .schermen.instaptoets import aanbieden as instap_aanbieden
 from .schermen.onboarding import vraag_moeilijk
+from .schermen import reeksen as RS
+from .tekst import klein
 from .venster import Klokvenster
 
 HOOFD = "Leeravontuur"
@@ -56,15 +58,6 @@ def zonder_onderbreken(aan=True):
                 signal.signal(sig, handler if handler is not None else signal.SIG_DFL)
             except (ValueError, OSError):
                 pass
-
-
-def klein(naam):
-    """Een naam midden in een zin (naast ▶ Verder): de eerste letter klein, de rest zoals hij is ("waar spreekt men
-    Frans?"). Een titel waarvan het tweede woord met een hoofdletter begint (Frère Jacques), blijft zoals hij is."""
-    woorden = naam.split()
-    if not naam or (len(woorden) > 1 and woorden[1][:1].isupper()):
-        return naam
-    return naam[0].lower() + naam[1:]
 
 
 class App:
@@ -186,9 +179,9 @@ class App:
         except ValueError:
             return None
 
-    def sessie(self, modus, vaardigheid, leerjaar, punten=True):
+    def sessie(self, modus, vaardigheid, leerjaar, punten=True, pot=None):
         return Sessie(self.opslag, self.kind.id, modus, vaardigheid, leerjaar, na_antwoord=self.ververs_status,
-                      eigen_leerjaar=self.leerjaar_voor(vaardigheid), punten=punten)
+                      eigen_leerjaar=self.leerjaar_voor(vaardigheid), punten=punten, pot=pot)
 
     # ---- schermen ------------------------------------------------------------
 
@@ -470,8 +463,10 @@ class App:
         AvatarSchermen(self).winkel([HOOFD, "Winkel"])
 
     def voorstel(self):
-        """(uitleg, actie) voor 'Verder': de vorige oefening. Was die af en staan er herhaalvragen klaar, dan vraagt
+        """(uitleg, actie) voor 'Verder': een reeks die nog niet af is, anders de vorige oefening. Was die af en staan er herhaalvragen klaar, dan vraagt
         Verder eerst of het kind wil herhalen (Verder gekozen). Geen vorige oefening: herhalen, anders kiezen."""
+        if wacht := RS.voorstel(self):  # een reeks die nog niet af is (1.3.0)
+            return wacht
         n = len(self.aan_de_beurt())
         try:
             vorige = self._vorige_voorstel()
@@ -689,6 +684,17 @@ class App:
                     self.gelogd(EH.menu_id(vorige), lambda: EH.maten_oefenaar(self, kr).hervat(vorige)))
         return None
 
+    def log_id(self, vorige):
+        """Het menu-id van een onthouden oefening, voor het gebruikslog. Nooit een fout."""
+        try:
+            if vorige.get("onderwerp") == "eenheden":
+                return EH.menu_id(vorige)
+            if vorige.get("onderwerp") == "oefenaar":
+                return CU.van_opslag(vorige["vaardigheid"])[0].id
+        except (IndexError, KeyError, StopIteration, TypeError):
+            pass
+        return vorige.get("menu") or "gemengd"
+
     def _open_in_demo(self, vorige):
         if vorige.get("onderwerp") == "gemengd":
             return True
@@ -717,6 +723,10 @@ class App:
 
     def herhaalvragen(self):
         kr = [HOOFD, "Herhalen", "Mijn herhaalvragen"]
+        wacht = next((st for st in RS.open_van(self) if st.modus == "herhaalbak"), None)
+        if wacht:  # eerst de herhaalreeks die nog niet af is (het zijn dezelfde vragen)
+            RS.open_weer(self, wacht)
+            return
         self.gebruik.onderwerp("herhalen")
         items = self.aan_de_beurt()[:10]
         if not items:
@@ -728,21 +738,28 @@ class App:
         from ..kern import catalogus
         eenheden = [i for i in items if i["vaardigheid"] == "wiskunde.eenheden.omzetten"]
         andere = [i for i in items if i["vaardigheid"] in catalogus.ONDERWERPEN]
-        res, gestopt = [], False
+        res, gestopt, wacht = [], False, None
         if eenheden:
-            r, gestopt = EH.herhalen(self, kr, eenheden)
-            res += r
+            scherm = EH.maten_oefenaar(self, kr)
+            r, gestopt = EH.herhalen(scherm, kr, eenheden)
+            res, wacht = res + r, scherm.wacht_regel(gestopt)
         if andere and not gestopt:
             namen = {i: f"{d} · {o}" for i, (_, d, o) in CU.indeling().items()}
-            r, _ = Oefenaar(self, kr, [], "Herhalen").herhalen(kr, andere, catalogus.ONDERWERPEN, namen=namen)
-            res += r
-        items = eenheden + andere
+            scherm = Oefenaar(self, kr, [], "Herhalen")
+            r, gestopt = scherm.herhalen(kr, andere, catalogus.ONDERWERPEN, namen=namen)
+            res, wacht = res + r, scherm.wacht_regel(gestopt)
+        self.herhaal_resultaat(eenheden + andere, res, wacht)
+
+    def herhaal_resultaat(self, items, res, wacht=None):
+        """Na het herhalen: hoeveel juist, en wanneer elke vraag terugkomt. wacht = de regel van een reeks die nog niet
+        af is."""
+        kr = [HOOFD, "Herhalen", "Mijn herhaalvragen"]
         if not res:
             return
         na = {i["onderwerp"]: i for i in self.opslag.herhaalbak(self.kind.id)}
         beheerst = later = morgen = 0
         for item, r in zip(items, res):
-            if item["onderwerp"] not in na:
+            if item is None or item["onderwerp"] not in na:
                 beheerst += 1
             elif r["goed"]:
                 later += 1
@@ -759,4 +776,6 @@ class App:
                            "terug (om te zien of het blijft zitten).", "info"))
         if morgen:
             regels.append((f"✘ {morgen} {'vraag komt' if morgen == 1 else 'vragen komen'} morgen terug.", "fout"))
+        if wacht:
+            regels += [("", ""), wacht]
         self.s.lezer(kr + ["Klaar"], regels, [("Enter", "ok", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})

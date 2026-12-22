@@ -1,3 +1,4 @@
+import curses
 import unittest
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -123,7 +124,7 @@ class TestSchermen(Basis):
 
     def test_verder_hervat_vorige_oefening(self):
         o = self.opslag(("Test", "5"))
-        self.speel([*naar("wiskunde.meten.lengte", "Enter"), ESC, ESC, ESC, ESC, ESC], opslag=o)
+        self.speel([*naar("wiskunde.meten.lengte", "Enter"), ESC, curses.KEY_LEFT, OK, ESC, ESC, ESC], opslag=o)  # nog niets gedaan
         scherm, _ = self.speel([OK, OK, "1", ESC, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "eenheden · reeks van 10 · lengte"))
         self.assertTrue(self.ergens(scherm, "Vraag 1 van 10"))

@@ -323,7 +323,7 @@ class TestScherm(Basis, Schoon):
         o = self.opslag(("Test", "5"))
         from leeravontuur.kern.frans import woordenschat as W
         geoefend(o, o.kinderen()[0].id, W.WOORDEN[W.THEMAS[0]].id)
-        scherm, _ = self.speel([OK, OK, hm("Frans"), "9", "2", ESC, ESC, ESC, ESC], opslag=o)
+        scherm, _ = self.speel([OK, OK, hm("Frans"), "9", "2", ESC, curses.KEY_LEFT, OK, ESC, ESC, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Door elkaar › Alle woorden"))
         self.assertTrue(self.ergens(scherm, "alle woorden · 10 vragen"))
         self.assertFalse(self.ergens(scherm, "woordenschat gemengd"))

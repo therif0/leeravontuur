@@ -135,9 +135,9 @@ class TestSchermen(Basis):
             scherm, app = self.speel([*naar("wiskunde.meten.lengte", "Enter"), *antwoorden,
                                       ESC, ESC, ESC, ESC, ESC], opslag=o)
         # 10 x 10 + 2 x 10 (5 en 10 op rij) + 20 (geen fout)
-        self.assertEqual(o.punten_saldo(app.kind.id), 140)
-        self.assertTrue(self.ergens(scherm, "Je verdiende 140 punten"))
-        self.assertTrue(self.ergens(scherm, "+10 punten"))
+        self.assertEqual(o.punten_saldo(app.kind.id), 145)  # 10 × 10, 2 × 10, 20 en 5 in één keer
+        self.assertTrue(self.ergens(scherm, "Je verdiende 145 punten"))
+        self.assertTrue(self.ergens(scherm, "+10 · in de pot: 10"))
         self.assertTrue(self.ergens(scherm, "[^o^]"))  # trots na 5 op rij (tekstgezicht zonder kleuren)
 
     def test_mijn_avatar(self):

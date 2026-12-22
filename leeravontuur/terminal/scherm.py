@@ -96,6 +96,7 @@ class Bewaker:
     pauze: object         # (seconden) -> None, bv. de klok van snelrekenen stilzetten, of None
     klok: object          # waarmee de tijd in het kader gemeten wordt
     diepte: int           # Esc hoort alleen op deze diepte bij de bewaker
+    tekst: object = None  # () -> (vraag, uitleg) in het kader, of None = de gewone tekst
 
 
 def deelscherm(f):
@@ -245,13 +246,14 @@ class Scherm:
     # ---- invoer ----------------------------------------------------------
 
     @contextlib.contextmanager
-    def bewaak(self, actief, ses=None, ronde=False, pauze=None, klok=time.monotonic):
+    def bewaak(self, actief, ses=None, ronde=False, pauze=None, klok=time.monotonic, tekst=None):
         """Zolang een oefenscherm loopt (#33): weggaan vraagt eerst "Wil je stoppen?" (Nee gekozen) als actief()
         waar is, d.w.z. als er iets nog niet nagekeken is. Dat geldt voor een klik op de broodkruimel (ook vanuit een
         deelscherm, bv. de spiekbrief in een vraag) en voor Esc in het oefenscherm zelf. Nee: toets() geeft
         KEY_RESIZE (opnieuw tekenen, alles blijft staan); Ja: TerugNaar of ESC, zoals zonder bewaker.
-        De tijd in het kader telt niet mee (Sessie.pauze, en pauze(seconden) voor een eigen klok)."""
-        self._bewakers.append(Bewaker(actief, ses, ronde, pauze, klok, self._diepte))
+        De tijd in het kader telt niet mee (Sessie.pauze, en pauze(seconden) voor een eigen klok).
+        tekst() = wat er in het kader staat (vraag, uitleg), bv. voor een reeks die op het kind wacht."""
+        self._bewakers.append(Bewaker(actief, ses, ronde, pauze, klok, self._diepte, tekst))
         try:
             yield
         finally:
@@ -300,6 +302,8 @@ class Scherm:
         try:
             if b.ronde:
                 return self.bevestig("Wil je stoppen met deze ronde?", "De klok staat stil tot je kiest.")
+            if b.tekst:
+                return self.bevestig(*b.tekst())
             return self.bevestig("Wil je stoppen met deze vraag?", "Ze is nog niet nagekeken.")
         finally:
             self._in_kader = False
@@ -688,25 +692,29 @@ class Scherm:
     @deelscherm
     def bevestig(self, vraag, uitleg="", ja="Ja, stoppen", nee="Nee, verder"):
         """Een kader midden over het scherm met twee knoppen: [ja] links, [nee] rechts en al gekozen (#33).
-        ← → (of Tab) kiest, Enter of spatie bevestigt, Esc = nee; een klik op een knop kiest die. True = ja."""
+        ← → (of Tab) kiest, Enter of spatie bevestigt, Esc = nee; een klik op een knop kiest die. True = ja.
+        uitleg = een regel, of een lijst van regels (het kader groeit mee)."""
+        uitleg = [uitleg] if isinstance(uitleg, str) else list(uitleg)
+        extra = max(0, len(uitleg) - 1)
         sel = 1  # 0 = ja, 1 = nee
         knoppen = [f"[ {ja} ]", f"[ {nee} ]"]
         while True:
             h, w = self.win.getmaxyx()
-            breed = max(len(vraag), len(uitleg), len(knoppen[0]) + len(knoppen[1]) + 3) + 6
-            y, x = max(1, h // 2 - 4), max(0, (w - breed) // 2)
+            breed = max(len(vraag), *map(len, uitleg), len(knoppen[0]) + len(knoppen[1]) + 3) + 6
+            y, x = max(1, h // 2 - 4 - extra), max(0, (w - breed) // 2)
             self.zones.wis()
             self.cursor(False)
             self.put(y, x, "┌" + "─" * (breed - 2) + "┐", "accent")
-            for i in range(1, 6):
+            for i in range(1, 6 + extra):
                 self.put(y + i, x, "│" + " " * (breed - 2) + "│", "accent")
-            self.put(y + 6, x, "└" + "─" * (breed - 2) + "┘", "accent")
+            self.put(y + 6 + extra, x, "└" + "─" * (breed - 2) + "┘", "accent")
             self.put(y + 1, x + 3, vraag, "bold")
-            self.put(y + 2, x + 3, uitleg, "dim")
+            for i, regel in enumerate(uitleg):
+                self.put(y + 2 + i, x + 3, regel, "dim")
             kx = x + (breed - len(knoppen[0]) - len(knoppen[1]) - 3) // 2
             for i, tekst in enumerate(knoppen):
-                self.put(y + 4, kx, tekst, "cursor" if sel == i else "knop")
-                self.zones.voeg(y + 4, kx, 1, len(tekst), ("bevestig", i == 0))
+                self.put(y + 4 + extra, kx, tekst, "cursor" if sel == i else "knop")
+                self.zones.voeg(y + 4 + extra, kx, 1, len(tekst), ("bevestig", i == 0))
                 kx += len(tekst) + 3
             self.voet([("←→", "kiezen", None), ("Enter", "ok", ENTER_TOETS), ("Esc", nee.split(",")[-1].strip(), ESC)])
             k = self.toets()

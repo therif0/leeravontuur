@@ -166,7 +166,7 @@ class TestGemengdNazicht(OuderBasis):
     def test_de_punten_blijven_in_de_regel_reeks(self):
         scherm = self.gemengd(["wiskunde.hoofdrekenen.tafels"] * 20,
                               lambda a: [k for i in range(6) for k in [*a[i], OK, OK]], midden=True)
-        self.assertTrue(any("✔✔✔✔✔✔◉" in b and "punten +" in b and "6 op rij" in b for b in scherm.beelden))
+        self.assertTrue(any("✔✔✔✔✔✔◉" in b and "in de pot 6" in b and "6 op rij" in b for b in scherm.beelden))
 
     def test_het_onderwerp_valt_nooit_weg(self):
         scherm = self.gemengd(["wiskunde.hoofdrekenen.splitsen"] * 2, lambda a: [], midden=True)

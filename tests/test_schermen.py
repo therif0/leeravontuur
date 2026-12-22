@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 
+from leeravontuur.kern import lopend
 from leeravontuur.kern.instellingen import Instellingen
 from leeravontuur.kern.opslag import Opslag
 from leeravontuur.terminal import curriculum as CU
@@ -94,9 +95,13 @@ class Basis(unittest.TestCase):
     def opslag(self, *kinderen, onboarding=True):
         """Databank in de tijdelijke map met de gevraagde kinderen: (naam, leerjaar[, {opties}]). Standaard is de eerste
         start al gedaan en kreeg elk kind de vraag "Wat vind je moeilijk?" al (test_onboarding test die zelf);
-        onboarding=False = een installatie die ze nog niet deed."""
+        onboarding=False = een installatie die ze nog niet deed. Een tweede keer in dezelfde test: dezelfde databank,
+        maar zonder de reeksen die nog wachten (hoogstens 5 per kind; wie Verder test, houdt dezelfde opslag)."""
         o = Opslag.open()
         self.open.append(o)
+        for kind in o.kinderen():
+            for reeks in lopend.open_reeksen(o, kind.id):
+                reeks.wis()
         if onboarding:
             o.zet_algemeen("onboarding", "klaar")
         for naam, jaar, *opties in kinderen:
@@ -848,7 +853,8 @@ class TestWerkwijze(Basis):
         self.assertIn("Je stopte na 2 van de 10 vragen.", resultaat)
         self.assertIn("Je score: 1 / 2", resultaat)
         self.assertIn("[F] fouten opnieuw", resultaat)
-        self.assertIn("★ Je verdiende", resultaat)  # de punten van wat al gedaan is
+        self.assertIn("★ Je reeks wacht op je, met 10 punten in de pot.", resultaat)
+        self.assertIn("[Enter] verder", resultaat)
         # meteen gestopt (nog niets beantwoord): gewoon terug naar het menu
         scherm, _ = self.speel([*reeks, ESC, curses.KEY_LEFT, OK], opslag=o)
         self.assertFalse(self.ergens(scherm, "› Resultaat"))
