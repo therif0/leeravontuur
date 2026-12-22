@@ -667,7 +667,7 @@ class TestSchermen(Basis):
         self.assertTrue(self.ergens(scherm, "D  H  T  E  ◂ je staat bij de E"))
 
     def test_spiekbrief(self):
-        scherm, _ = self.speel([*naar_spiekbrief("Cijferen"), ESC, ESC, ESC, ESC])
+        scherm, _ = self.speel([*naar_spiekbrief("Cijferen"), *[curses.KEY_NPAGE] * 4, ESC, ESC, ESC, ESC])
         self.assertTrue(self.ergens(scherm, "STAARTDELING"))
 
 

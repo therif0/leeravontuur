@@ -3,8 +3,8 @@
  "path": "tests/test_bladeren.py",
  "kind": "test",
  "layer": "tests",
- "lines": 71,
- "source_sha256": "102d09d15e97d99a9efc682626c38720205686ba28c23d970ef7ca438e8d27ae",
+ "lines": 78,
+ "source_sha256": "e14ebcc1b61a385868d8e0131a30bcfee671e7f95f4cdb60232eae0b06ec63c7",
  "purpose": "Tests of reading by pages (1.4.2).",
  "details": "Random line lists, and all Dutch and French texts.",
  "module_docstring": "Bladeren (1.4.2, werk/afgewerkt/bladeren.md): wat het kind leest, staat op pagina's met hele stukken, overal met dezelfde toetsen en dezelfde aanduiding.",
@@ -70,7 +70,7 @@
   {
    "name": "TestPaginas",
    "qualname": "TestPaginas",
-   "lines": [15, 47],
+   "lines": [15, 54],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -157,10 +157,32 @@
      "called_by": []
     },
     {
+     "name": "test_geen_bijna_lege_pagina",
+     "qualname": "TestPaginas.test_geen_bijna_lege_pagina",
+     "kind": "method",
+     "lines": [41, 46],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Eén regel en dan een groot stuk (Leerstof › Spelling): het stuk wordt geknipt, geen pagina met één regel.",
+     "explanation": "Checks: no page with a single line before a big piece.",
+     "calls": [
+      {"target": "leeravontuur/kern/bladeren.py::is_leeg", "lines": [44]},
+      {"target": "leeravontuur/kern/bladeren.py::knippen", "lines": [44]},
+      {"target": "leeravontuur/kern/bladeren.py::paginas", "lines": [44]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", "all", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_past_alles_dan_een_pagina",
      "qualname": "TestPaginas.test_past_alles_dan_een_pagina",
      "kind": "method",
-     "lines": [41, 44],
+     "lines": [48, 51],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -169,7 +191,7 @@
      "docstring": "",
      "explanation": "Checks: past alles dan een pagina.",
      "calls": [
-      {"target": "leeravontuur/kern/bladeren.py::paginas", "lines": [42, 43, 44]}
+      {"target": "leeravontuur/kern/bladeren.py::paginas", "lines": [49, 50, 51]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", "len"],
@@ -180,7 +202,7 @@
      "name": "test_pagina_van",
      "qualname": "TestPaginas.test_pagina_van",
      "kind": "method",
-     "lines": [46, 47],
+     "lines": [53, 54],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -189,7 +211,7 @@
      "docstring": "",
      "explanation": "Checks: pagina van.",
      "calls": [
-      {"target": "leeravontuur/kern/bladeren.py::pagina_van", "lines": [47]}
+      {"target": "leeravontuur/kern/bladeren.py::pagina_van", "lines": [54]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -201,7 +223,7 @@
   {
    "name": "TestLeesteksten",
    "qualname": "TestLeesteksten",
-   "lines": [50, 59],
+   "lines": [57, 66],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -213,7 +235,7 @@
      "name": "test_elke_tekst_heeft_alleen_hele_alineas_op_een_pagina",
      "qualname": "TestLeesteksten.test_elke_tekst_heeft_alleen_hele_alineas_op_een_pagina",
      "kind": "method",
-     "lines": [51, 59],
+     "lines": [58, 66],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -222,10 +244,10 @@
      "docstring": "Ook een nieuwe tekst: geen alinea is langer dan een pagina (PAGINA_H), anders moet ze korter.",
      "explanation": "Checks: elke tekst heeft alleen hele alineas op een pagina.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/lezen.py::laad", "lines": [53]},
-      {"target": "leeravontuur/kern/taal/lezen.py::model_van", "lines": [55]},
-      {"target": "leeravontuur/kern/taal/lezen.py::teksten", "lines": [53]},
-      {"target": "leeravontuur/terminal/leestekst.py::paginas_van", "lines": [55]}
+      {"target": "leeravontuur/kern/taal/lezen.py::laad", "lines": [60]},
+      {"target": "leeravontuur/kern/taal/lezen.py::model_van", "lines": [62]},
+      {"target": "leeravontuur/kern/taal/lezen.py::teksten", "lines": [60]},
+      {"target": "leeravontuur/terminal/leestekst.py::paginas_van", "lines": [62]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertLessEqual", ".subTest", "collections.Counter", "max"],
@@ -237,7 +259,7 @@
   {
    "name": "TestAanduiding",
    "qualname": "TestAanduiding",
-   "lines": [62, 67],
+   "lines": [69, 74],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -249,7 +271,7 @@
      "name": "test_overal_even_breed_en_alleen_pijlen_die_iets_doen",
      "qualname": "TestAanduiding.test_overal_even_breed_en_alleen_pijlen_die_iets_doen",
      "kind": "method",
-     "lines": [63, 67],
+     "lines": [70, 74],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -258,7 +280,7 @@
      "docstring": "",
      "explanation": "Checks: overal even breed en alleen pijlen die iets doen.",
      "calls": [
-      {"target": "leeravontuur/terminal/vak.py::blad_tekst", "lines": [64, 65, 66, 67]}
+      {"target": "leeravontuur/terminal/vak.py::blad_tekst", "lines": [71, 72, 73, 74]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],

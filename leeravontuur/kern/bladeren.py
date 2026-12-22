@@ -12,6 +12,8 @@ NIEUWE_REGEL = 1  # binnen een stuk, vóór een regel die vooraan begint
 INGESPRONGEN = 10  # vóór een regel die bij de regel erboven hoort
 MIDDEN_IN = 100   # midden in een zin (de regel werd afgebroken)
 NA_KOPJE = 1000   # een kopje alleen onderaan de pagina
+DUN = 30          # een pagina met 1 of 2 regels, terwijl er veel meer op past (DUN_VANAF)
+DUN_VANAF = 8
 
 
 def is_leeg(regel):
@@ -70,7 +72,9 @@ def paginas(leeg, plaats, knip=None):
                 continue
             volgende = begin_van(tot)
             straf, aantal, ruimte = beste[volgende][0]
-            keuzes.append(((straf + (knip[volgende] if volgende < einde else 0), aantal + 1,
+            straf += knip[volgende] if volgende < einde else 0
+            straf += DUN if tot - van <= 2 and plaats >= DUN_VANAF else 0
+            keuzes.append(((straf, aantal + 1,
                             ruimte + (plaats - (tot - van)) ** 2), tot))
         beste[van] = min(keuzes, key=lambda k: (k[0], -k[1]))
     uit, van = [], begin_van(0)

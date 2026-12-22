@@ -38,6 +38,13 @@ class TestPaginas(unittest.TestCase):
         leeg = [False] * 11
         self.assertEqual(BL.paginas(leeg, 10, [0] * 11), [(0, 6), (6, 11)])
 
+    def test_geen_bijna_lege_pagina(self):
+        """Eén regel en dan een groot stuk (Leerstof › Spelling): het stuk wordt geknipt, geen pagina met één regel."""
+        regels = [("uitleg", ""), ("", ""), ("KOP", "accent"), *[("  regel", "")] * 18]
+        bladen = BL.paginas([BL.is_leeg(r) for r in regels], 20, BL.knippen(regels))
+        self.assertEqual(len(bladen), 2)
+        self.assertTrue(all(tot - van > 2 for van, tot in bladen), bladen)
+
     def test_past_alles_dan_een_pagina(self):
         self.assertEqual(BL.paginas([False, True, False, True], 5), [(0, 3)])
         self.assertEqual(len(BL.paginas([], 5)), 1)
