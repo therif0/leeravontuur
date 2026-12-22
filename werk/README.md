@@ -45,6 +45,7 @@ bouwen, op hun gewone plaats.
 |---|---|
 | [wiskunde/](wiskunde/README.md) | **in aanbouw (8/12, "actie"): de kaart** van de wiskunde-hiaten L3–L6 tot de demo; met de bronbestanden die nog een open stuk hebben (L1–L2, rekentaal, breuken leren zien …) |
 | [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): de kaart van Taal; hier blijven alleen de ideeën "Niet nu" (technisch lezen, klanken en alfabet L1–L2, klankzuivere woorden, luisteren en spreken: #142, #143) |
+| [taal/kaartjesmaker.md](taal/kaartjesmaker.md) | in overleg (22/12): meer verschillende vragen in de dunne lijsten van Taal (#158), met sjablonen en een nagekeken matrix |
 | [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de ontwikkelaar |
 | [hervatten.md](hervatten.md) | idee (15/12, voor 1.1): na een onverwacht einde meteen verder in de reeks, waar het kind was |
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
