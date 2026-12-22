@@ -3,8 +3,8 @@
  "path": "leeravontuur/inhoud/avatar/winkel.json",
  "kind": "json",
  "layer": "inhoud",
- "lines": 112,
- "source_sha256": "cfe84814f8074d6e21ea295808de8af83909cff86001907d1eb8a2f9d5a7b070",
+ "lines": 133,
+ "source_sha256": "34c84999f641fde4af50a1d6833fc1f263dc753791a25855f3fba590bdc06364",
  "purpose": "Shop data: which avatar parts are free and what the others cost in points.",
  "details": "Loaded by kern/winkel.py (BESTAND). 'gratis' lists the parts every child has from the start (square shape, blue, plain eyes, round ears and no ears); 'prijzen' maps layer -> part id -> price in points. The catalogue in kern/winkel.catalogus is built from this file plus the part names in onderdelen.json. Part ids must match onderdelen.json.",
  "keys": ["uitleg", "gratis", "prijzen"],
@@ -51,7 +51,17 @@
    },
    "kleding": {"$keys": ["sjaal", "vlinderdas", "hoodie", "cape"], "$count": 4, "$values": "number"},
    "hand": {"boek": "number", "bloem": "number", "kompas": "number"},
-   "aura": {"aurora": "number"}
+   "aura": {"aurora": "number"},
+   "achtergrond": {
+    "$keys": ["lucht", "weide", "strand", "nacht", "sneeuw", "onderwater", "vulkaan", "ruimte"],
+    "$count": 8,
+    "$values": "number"
+   },
+   "huisdier": {
+    "$keys": ["slak", "konijn", "egel", "pinguin", "poes", "hond", "uil", "robot", "…"],
+    "$count": 9,
+    "$values": "number"
+   }
   }
  },
  "read_by": ["leeravontuur/kern/winkel.py"],

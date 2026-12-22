@@ -2,6 +2,12 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.9.0 — Een grotere winkel
+- **Achtergronden:** acht plaatsen voor je avatar, van een blauwe lucht (600 punten) tot de ruimte (4000).
+- **Huisdieren:** een slak, konijn, egel, pinguïn, poes, hond, uil, robotje of draakje zit naast je en gaat overal mee, ook tijdens het oefenen.
+- **Iets om voor te sparen:** de hele winkel kost nu ongeveer 60 000 punten, genoeg voor een schooljaar. Wat er al was, kost evenveel als vroeger, en
+  wat je kocht, blijft van jou.
+
 ## 1.8.0 — Meer Frans
 - **Elf onderwerpen van Frans hebben nu minstens 60 verschillende vragen** in het 5de en in het 6de; vroeger waren er dat soms maar 16. Een kind herkent
   ze dus niet meer na twee reeksen. Het gaat om *du, de la, des*, *au en du*, de vaste zinnetjes, Antwoorden, Zinnen verbinden, Naar het Nederlands, Naar

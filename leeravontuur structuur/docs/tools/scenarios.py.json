@@ -3,8 +3,8 @@
  "path": "docs/tools/scenarios.py",
  "kind": "python",
  "layer": "docs",
- "lines": 1494,
- "source_sha256": "9cc988c70600810da6c4512b4f11d3329f33ea9be8ebaf4199100c584fe717af",
+ "lines": 1517,
+ "source_sha256": "574c2850c5518b24372552fe2c5825832d97f28f99539a5acb7f50ad4e48f7f7",
  "purpose": "The list of screenshots for the handbook: per image the keys the program receives and when to photograph.",
  "details": "Each function decorated with @scenario(name, ...) receives a Draai object (from schermafdrukken.py) that already stands in the main menu (unless kind=False) and navigates with d.toets/d.wacht and photographs with d.foto(name, title). Keys are tmux key names, ('tekst', text) for typed text and ('klik', row, col) for mouse clicks. The scenario functions are all named `_` (they are only registered, never called by name), so they appear in this map by their line number: the keys are '_@<line of the def>'. Answers are computed from the question text on screen (the fixed random seed LEERAVONTUUR_ZAAD makes questions repeat). Note from CLAUDE.md: these images still show the menus of version 0.19 and are redone in the handbook project. Run via `python3 docs/tools/schermafdrukken.py [prefix]`.",
  "module_docstring": "De schermafdrukken van de handleiding: per beeld welke toetsen het programma krijgt.",
@@ -287,7 +287,8 @@
       1467,
       1474,
       1483,
-      1490
+      1490,
+      1497
      ]
     }
    ],
@@ -462,7 +463,8 @@
       1467,
       1474,
       1483,
-      1490
+      1490,
+      1497
      ]
     }
    ]
@@ -630,7 +632,7 @@
    "called_by": [
     {
      "caller": "docs/tools/scenarios.py::_",
-     "lines": [186, 275, 295, 369, 430, 444, 524, 548, 570, 610, 793, 869, 881, 985, 1260, 1334, 1418, 1419]
+     "lines": [186, 275, 295, 369, 430, 444, 524, 548, 570, 610, 793, 869, 881, 985, 1260, 1334, 1418, 1419, 1506]
     },
     {"caller": "docs/tools/scenarios.py::_opnieuw", "lines": [58]},
     {"caller": "docs/tools/scenarios.py::antwoord", "lines": [51]},
@@ -706,7 +708,8 @@
       892,
       911,
       947,
-      986
+      986,
+      1511
      ]
     },
     {"caller": "docs/tools/scenarios.py::volgende", "lines": [255]}
@@ -5343,6 +5346,41 @@
     }
    ],
    "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1498, 1517],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('avatar-huisdier')"],
+   "docstring": "",
+   "explanation": "Scenario avatar-huisdier: buys the first background and the first pet (with or without a discount question), wears them and photographs Mijn avatar.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [1511]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1506]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [1517],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {"expr": "d.toets", "lines": [1500, 1502, 1504, 1513, 1515], "candidates": [], "candidates_count": 26},
+    {
+     "expr": "d.wacht",
+     "lines": [1501, 1503, 1505, 1512, 1514, 1516],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [".group", "int", "re.search", "str"],
    "dynamic": [],
    "called_by": []
   }

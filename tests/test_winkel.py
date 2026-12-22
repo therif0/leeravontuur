@@ -28,6 +28,18 @@ class TestCatalogus(unittest.TestCase):
         self.assertEqual(W.zoek("gezicht", "sterrenbeeld").prijs, 2000)
         self.assertEqual(W.zoek("aura", "aurora").prijs, 3000)
         self.assertEqual(W.zoek("hoed", "komeetkroon").prijs, 5000)
+
+    def test_de_winkel_is_groot_genoeg_voor_een_schooljaar(self):
+        """Samen ongeveer 60 000 punten (werk/afgewerkt/motivatie.md); geen item kost meer dan de komeetkroon."""
+        prijzen = [i.prijs for i in W.catalogus()]
+        self.assertGreaterEqual(sum(prijzen), 60_000)
+        self.assertEqual(max(prijzen), 5000)
+
+    def test_elke_laag_staat_in_precies_een_categorie_en_in_een_menu_van_10(self):
+        lagen = [laag for groep in W.CATEGORIEEN.values() for laag in groep]
+        self.assertEqual(sorted(lagen), sorted(W.LAGEN))
+        self.assertEqual(sorted(lagen), sorted(A.LAGEN))
+        self.assertLessEqual(len(W.CATEGORIEEN), 10)
         self.assertTrue(all(i.prijs == 0 for i in W.catalogus("vorm") if i.sleutel == "vierkant"))
 
 
@@ -167,12 +179,24 @@ class TestWinkelSchermen(Basis):
         self.assertTrue(self.ergens(scherm, "Gezicht"))
         self.assertTrue(self.ergens(scherm, "Kleding"))
         self.assertTrue(self.ergens(scherm, "Aura"))
+        self.assertTrue(self.ergens(scherm, "Achtergrond"))
+        self.assertTrue(self.ergens(scherm, "Huisdier"))
+
+    def test_een_huisdier_kopen_aantrekken_en_weer_thuislaten(self):
+        o = self.met_punten(1000)
+        ch = W.Challenge("Je hebt 1000 punten. Dit kost 800 punten. Hoeveel heb je over?", 200, 800, ["1000 − 800"])
+        with mock.patch.object(W, "challenge", return_value=ch):
+            scherm, app = self.speel([OK, OK, hm("Winkel"), "0", OK, *"200", OK, "1", ESC, ESC, ESC], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Huisdieren"))
+        self.assertEqual(A.geldig(o.avatar(app.kind.id))["huisdier"], "slak")
+        self.assertTrue(W.draag(o, app.kind.id, "huisdier", None))
+        self.assertIsNone(A.geldig(o.avatar(app.kind.id))["huisdier"])
 
     def test_oude_outfit_trekt_nieuwe_lagen_uit(self):
         o = self.met_punten(200)
         kind = o.kinderen()[0]
         oud = {laag: waarde for laag, waarde in A.STANDAARD.items()
-               if laag not in ("gezicht", "kleding", "hand", "aura")}
+               if laag not in ("gezicht", "kleding", "hand", "aura", "achtergrond", "huisdier")}
         o.bewaar_outfit(kind.id, "Oud", oud)
         item = W.zoek("gezicht", "sproeten")
         W.koop(o, kind.id, item, item.prijs, True)

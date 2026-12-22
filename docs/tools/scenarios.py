@@ -1492,3 +1492,26 @@ def _(d):
     d.toets("b")
     d.wacht("Een badge verlies je nooit")
     d.foto("avatar-badges", "Mijn badges")
+
+
+@scenario("avatar-huisdier")
+def _(d):
+    for soort in ("9", "0"):    # een achtergrond en een huisdier: telkens het eerste, en meteen aantrekken
+        d.toets("9")
+        d.wacht("Wat wil je bekijken")
+        d.toets(soort)
+        d.wacht("Kies iets om het te passen")
+        d.toets("Enter")
+        d.wacht("Hoeveel punten heb je over")
+        tekst = " ".join(scherm_tekst(d).split())
+        prijs, saldo = (int(re.search(p, tekst).group(1)) for p in (r"kost(?: normaal)? (\d+)", r"Je hebt (\d+) punten"))
+        korting = re.search(r"(\d+) % korting", tekst)
+        if korting:
+            prijs -= prijs * int(korting.group(1)) // 100
+        antwoord(d, str(saldo - prijs))
+        d.wacht("Meteen aantrekken")
+        d.toets("1", "Escape", "Escape")
+        d.wacht("Wat wil je doen")
+    d.toets("8")
+    d.wacht("Gezichtje")
+    d.foto("avatar-huisdier", "Een avatar met een achtergrond en een huisdier")

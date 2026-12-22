@@ -16,8 +16,8 @@ nieuwe dingen in de winkel.
 
 ![De winkel](beelden/avatar-winkel.svg)
 
-Er zijn acht soorten: vormen, kleuren, ogen, oren, haar, hoeden, versieringen en aura's (achter elke soort staat
-hoeveel items er zijn). Kies een soort, en dan een item: rechts zie je
+Er zijn tien soorten: vormen, kleuren, ogen, oren, haar, hoeden, versieringen, aura's, achtergronden en huisdieren
+(achter elke soort staat hoeveel items er zijn). Kies een soort, en dan een item: rechts zie je
 meteen hoe je eruitziet ("passen"). Bij elk item staat de prijs (★), of "✔ in je kast" of "pakje onderweg".
 
 Je kunt nu ook sparen voor nieuwe kapsels (krullen, vlechten, paardenstaart, lang haar en zijscheiding), lachende,
@@ -31,6 +31,15 @@ een handvoorwerp (boekje, bloem of kompas). Die kunnen samen met bijvoorbeeld ee
 **Aura's** staat de aurora-aura. De zeldzame keuzes zijn sterrenbeeldschmink (2.000 punten), aurora-aura (3.000) en
 de komeetkroon (5.000). Een aura staat achter het gezichtje; een handvoorwerp en kleding hebben elk hun eigen plek.
 In de kast staan alle lagen onder elkaar.
+
+### Achtergronden en huisdieren: om voor te sparen
+
+Een **achtergrond** (blauwe lucht, bloemenweide, strand, sterrennacht, sneeuwlandschap, onder water, vulkaan, in de
+ruimte) staat achter je hele avatar. Een **huisdier** (slak, konijn, egel, pinguïn, poes, hond, uil, robotje, draakje)
+zit naast je en gaat overal mee, ook tijdens het oefenen. Ze kosten tussen 600 en 4.000 punten: iets om een paar weken
+voor te sparen. Je draagt er van elk één tegelijk; wat je kocht, blijft in je kast.
+
+![Een avatar met een achtergrond en een huisdier](beelden/avatar-huisdier.svg)
 
 ![De hoeden in de winkel](beelden/avatar-hoeden.svg)
 

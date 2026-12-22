@@ -193,6 +193,8 @@ class Scherm:
     def nieuw(self, kruimel, knoppen=()):
         """Leeg scherm met titelbalk (broodkruimel, klikbaar) en een voetbalk met knoppen."""
         self.win.erase()
+        if self.kleuren:
+            thema.nieuw_beeld()
         if self.klokvenster:
             self.klokvenster.nieuw_beeld()
         self.zones.wis()

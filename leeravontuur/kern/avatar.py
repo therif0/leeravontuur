@@ -11,10 +11,11 @@ from pathlib import Path
 
 BESTAND = Path(__file__).resolve().parent.parent / "inhoud" / "avatar" / "onderdelen.json"
 GROOTTE = 16
-LAGEN = ("vorm", "kleur", "ogen", "oren", "haar", "hoed", "accessoire", "gezicht", "kleding", "hand", "aura")
+LAGEN = ("vorm", "kleur", "ogen", "oren", "haar", "hoed", "accessoire", "gezicht", "kleding", "hand", "aura",
+         "achtergrond", "huisdier")
 STANDAARD = {"vorm": "vierkant", "kleur": "blauw", "ogen": "gewoon", "oren": "rond",
              "haar": None, "hoed": None, "accessoire": None, "gezicht": None, "kleding": None, "hand": None,
-             "aura": None}
+             "aura": None, "achtergrond": None, "huisdier": None}
 
 
 @lru_cache(maxsize=1)
@@ -85,6 +86,9 @@ def teken(config=None, uitdrukking="normaal"):
     uit = d["uitdrukkingen"].get(uitdrukking, d["uitdrukkingen"]["normaal"])
     raster = [[None] * GROOTTE for _ in range(GROOTTE)]
 
+    if c["achtergrond"]:
+        achter = d["achtergrond"][c["achtergrond"]]
+        _plaats(raster, achter["pixels"], 0, 0, achter["palet"])
     if c["aura"]:
         _plaats(raster, d["aura"][c["aura"]]["pixels"], 0, 0, kleuren)
     _plaats(raster, vorm["pixels"], 0, 0, kleuren)
@@ -117,6 +121,9 @@ def teken(config=None, uitdrukking="normaal"):
     for laag in ("accessoire", "kleding", "hand"):
         if c[laag]:
             _plaats_item(raster, d[laag][c[laag]], a, kleuren)
+    if c["huisdier"]:   # onderaan links, vóór de avatar (een hand houdt iets vast aan de rechterkant)
+        dier = d["huisdier"][c["huisdier"]]
+        _plaats(raster, dier["pixels"], GROOTTE - len(dier["pixels"]), 0, dier["palet"])
     return raster
 
 

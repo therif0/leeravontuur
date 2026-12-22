@@ -17,7 +17,8 @@ from .leerjaren import LEERJAREN
 BESTAND = Path(__file__).resolve().parent.parent / "inhoud" / "avatar" / "winkel.json"
 LAGEN = {"vorm": "Vormen", "kleur": "Kleuren", "ogen": "Ogen", "oren": "Oren", "haar": "Haar",
          "hoed": "Hoeden", "accessoire": "Accessoires", "gezicht": "Gezicht",
-         "kleding": "Kleding", "hand": "Hand", "aura": "Aura"}
+         "kleding": "Kleding", "hand": "Hand", "aura": "Aura", "achtergrond": "Achtergrond",
+         "huisdier": "Huisdier"}
 CATEGORIEEN = {
     "Vormen": ("vorm",),
     "Kleuren": ("kleur",),
@@ -27,6 +28,8 @@ CATEGORIEEN = {
     "Hoeden": ("hoed",),
     "Versieringen": ("accessoire", "gezicht", "kleding", "hand"),
     "Aura's": ("aura",),
+    "Achtergronden": ("achtergrond",),
+    "Huisdieren": ("huisdier",),
 }
 PAKJE_JUIST = 10
 PAKJE_MINUTEN = 15

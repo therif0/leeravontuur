@@ -1,4 +1,4 @@
-"""Regelmaat (1.4.0, werk/motivatie.md): een dagdoel in minuten en de week. Zonder curses.
+"""Regelmaat (1.4.0, werk/afgewerkt/motivatie.md): een dagdoel in minuten en de week. Zonder curses.
 
 - Een minuut oefenen = de tijd van de antwoorden, hoogstens 3 minuten per vraag: het programma open laten staan telt niet.
 - Het dagdoel halen geeft één keer per dag punten, 5 van de 7 dagen in een week (maandag tot zondag) nog eens. De regel in het

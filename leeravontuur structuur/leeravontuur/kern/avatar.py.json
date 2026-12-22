@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/avatar.py",
  "kind": "python",
  "layer": "kern",
- "lines": 162,
- "source_sha256": "e524c33e4ced74553d221aedc2cb1a3fa1850511ab16768ee528307c131369f6",
+ "lines": 169,
+ "source_sha256": "72643445811e4613fa60b22d4a718e4266621419dad5ea9873105335475f0cd0",
  "purpose": "Builds the avatar: a 16x16 pixel face from layered parts, and the small reactions of the practice buddy.",
  "details": "The parts (shapes, colours, eyes, ears, nose, mouth expressions, hair, hats, accessories) are pixel-art data in inhoud/avatar/onderdelen.json; this module composes them into a raster of '#rrggbb' or None (transparent) that the terminal draws with half-block characters (terminal/avatar.py). An expression (happy, thinking, ...) picks the mouth and sometimes the eyes so the avatar reacts. It also holds the praise texts, the short 'psst' tips per diagnosis code and the text faces used when there is no room for pixels.",
  "module_docstring": "De avatar: een blokje van 16x16 pixels, samengesteld uit lagen. Geeft gewone kleurdata terug; de terminal (of later een GUI) tekent ze.",
@@ -33,6 +33,7 @@
   "leeravontuur/terminal/schermen/winkel.py",
   "tests/test_avatar.py",
   "tests/test_badges.py",
+  "tests/test_kleurparen.py",
   "tests/test_pdca_wiskunde.py",
   "tests/test_winkel.py"
  ],
@@ -69,35 +70,35 @@
   },
   {
    "name": "STANDAARD",
-   "line": 15,
+   "line": 16,
    "value_type": "Dict",
    "value_preview": "{'vorm': 'vierkant', 'kleur': 'blauw', 'ogen': 'gewoon', 'oren': 'ron…",
    "explanation": "Default avatar config (square blue body, normal eyes, round ears, no hair, hat or accessory)."
   },
   {
    "name": "LOF",
-   "line": 125,
+   "line": 132,
    "value_type": "List",
    "value_preview": "['Top!', 'Super!', 'Yes!', 'Knap!', 'Goed zo!', 'Prima!']",
    "explanation": "Praise words for a correct answer."
   },
   {
    "name": "TIPS",
-   "line": 126,
+   "line": 133,
    "value_type": "Dict",
    "value_preview": "{'verkeerde_richting': 'Andere kant op!', 'factor_10': 'Tel de kolomm…",
    "explanation": "Short buddy tip per diagnosis code."
   },
   {
    "name": "AANMOEDIGING",
-   "line": 145,
+   "line": 152,
    "value_type": "List",
    "value_preview": "['Kop op!', 'Volgende lukt!', 'Niet erg, probeer!']",
    "explanation": ""
   },
   {
    "name": "TEKSTGEZICHT",
-   "line": 159,
+   "line": 166,
    "value_type": "Dict",
    "value_preview": "{'normaal': '[o_o]', 'blij': '[^_^]', 'trots': '[^o^]', 'verrast': '[…",
    "explanation": "Text faces per expression for when the pixel avatar does not fit."
@@ -110,7 +111,7 @@
    "name": "onderdelen",
    "qualname": "onderdelen",
    "kind": "function",
-   "lines": [21, 22],
+   "lines": [22, 23],
    "params": [],
    "returns": null,
    "decorators": ["lru_cache(maxsize=1)"],
@@ -121,26 +122,30 @@
    "external_calls": [".read_text", "json.loads"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/avatar.py::geldig", "lines": [34]},
-    {"caller": "leeravontuur/kern/avatar.py::opties", "lines": [27]},
-    {"caller": "leeravontuur/kern/avatar.py::teken", "lines": [79]},
+    {"caller": "leeravontuur/kern/avatar.py::geldig", "lines": [35]},
+    {"caller": "leeravontuur/kern/avatar.py::opties", "lines": [28]},
+    {"caller": "leeravontuur/kern/avatar.py::teken", "lines": [80]},
     {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.hub", "lines": [49]},
     {"caller": "tests/test_avatar.py::TestAvatar.test_alle_onderdelen_en_laagcombinaties", "lines": [23]},
-    {"caller": "tests/test_avatar.py::TestAvatar.test_gezicht_op_het_lijf", "lines": [70]},
-    {"caller": "tests/test_avatar.py::TestAvatar.test_haar_en_hoeden_vullen_de_breedte", "lines": [62]},
+    {
+     "caller": "tests/test_avatar.py::TestAvatar.test_een_achtergrond_vult_alles_en_een_huisdier_past_in_de_hoek",
+     "lines": [55]
+    },
+    {"caller": "tests/test_avatar.py::TestAvatar.test_gezicht_op_het_lijf", "lines": [86]},
+    {"caller": "tests/test_avatar.py::TestAvatar.test_haar_en_hoeden_vullen_de_breedte", "lines": [78]},
     {
      "caller": "tests/test_avatar.py::TestAvatar.test_nieuwe_patronen_vallen_binnen_het_raster",
      "lines": [47]
     },
-    {"caller": "tests/test_avatar.py::TestAvatar.test_uitdrukkingen_verschillen", "lines": [85]},
-    {"caller": "tests/test_avatar.py::TestAvatar.test_zeldzame_en_combineerbare_lagen_samen", "lines": [57]}
+    {"caller": "tests/test_avatar.py::TestAvatar.test_uitdrukkingen_verschillen", "lines": [101]},
+    {"caller": "tests/test_avatar.py::TestAvatar.test_zeldzame_en_combineerbare_lagen_samen", "lines": [73]}
    ]
   },
   {
    "name": "opties",
    "qualname": "opties",
    "kind": "function",
-   "lines": [25, 29],
+   "lines": [26, 30],
    "params": [
     {"name": "laag", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -149,14 +154,14 @@
    "docstring": "{sleutel: naam} van alles wat er in een laag bestaat.",
    "explanation": "Dict key -> display name of everything available in a layer.",
    "calls": [
-    {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [27]}
+    {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [28]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/badges.py::Badge.item_naam", "lines": [40]},
-    {"caller": "leeravontuur/kern/winkel.py::catalogus", "lines": [55]},
+    {"caller": "leeravontuur/kern/winkel.py::catalogus", "lines": [58]},
     {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.kast", "lines": [311]},
     {
      "caller": "tests/test_badges.py::TestLijst.test_een_item_bij_een_badge_bestaat_en_is_niet_te_koop",
@@ -166,6 +171,10 @@
      "caller": "tests/test_badges.py::TestLijst.test_elk_onderdeel_van_de_avatar_kan_je_krijgen",
      "lines": [64]
     },
+    {
+     "caller": "tests/test_kleurparen.py::TestKleurparen.test_heel_de_winkel_bekijken_met_256_paren",
+     "lines": [47, 48, 49]
+    },
     {"caller": "tests/test_winkel.py::TestCatalogus.test_alles_bestaat", "lines": [22]}
    ]
   },
@@ -173,7 +182,7 @@
    "name": "geldig",
    "qualname": "geldig",
    "kind": "function",
-   "lines": [32, 43],
+   "lines": [33, 44],
    "params": [
     {"name": "config", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -182,31 +191,35 @@
    "docstring": "Vult ontbrekende of onbekende onderdelen aan met de standaard.",
    "explanation": "Completes a stored avatar config: missing or unknown parts fall back to the defaults (hair, hat and accessory default to none).",
    "calls": [
-    {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [34]}
+    {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [35]}
    ],
    "unresolved_calls": [],
    "external_calls": ["dict"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/avatar.py::teken", "lines": [80]},
-    {"caller": "leeravontuur/kern/winkel.py::draag", "lines": [177]},
+    {"caller": "leeravontuur/kern/avatar.py::teken", "lines": [81]},
+    {"caller": "leeravontuur/kern/winkel.py::draag", "lines": [180]},
     {"caller": "leeravontuur/terminal/app.py::App.avatar_config", "lines": [156]},
     {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.combinaties", "lines": [374]},
-    {"caller": "tests/test_avatar.py::TestAvatar.test_geldig", "lines": [92, 94]},
+    {"caller": "tests/test_avatar.py::TestAvatar.test_geldig", "lines": [108, 110]},
     {
      "caller": "tests/test_winkel.py::TestKopen.test_combineerbare_lagen_bewaren_in_avatar_en_outfit",
-     "lines": [121, 126]
+     "lines": [133, 138]
     },
-    {"caller": "tests/test_winkel.py::TestKopen.test_juist_meteen_in_de_kast", "lines": [89]},
+    {"caller": "tests/test_winkel.py::TestKopen.test_juist_meteen_in_de_kast", "lines": [101]},
     {
      "caller": "tests/test_winkel.py::TestKopen.test_oude_avatarconfig_krijgt_standaard_voor_nieuwe_lagen",
-     "lines": [131]
+     "lines": [143]
     },
-    {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_kast_en_combinatie", "lines": [218]},
-    {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_kopen_met_juiste_som", "lines": [189]},
+    {
+     "caller": "tests/test_winkel.py::TestWinkelSchermen.test_een_huisdier_kopen_aantrekken_en_weer_thuislaten",
+     "lines": [191, 193]
+    },
+    {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_kast_en_combinatie", "lines": [242]},
+    {"caller": "tests/test_winkel.py::TestWinkelSchermen.test_kopen_met_juiste_som", "lines": [213]},
     {
      "caller": "tests/test_winkel.py::TestWinkelSchermen.test_oude_outfit_trekt_nieuwe_lagen_uit",
-     "lines": [181]
+     "lines": [205]
     }
    ]
   },
@@ -214,7 +227,7 @@
    "name": "_mix",
    "qualname": "_mix",
    "kind": "function",
-   "lines": [46, 53],
+   "lines": [47, 54],
    "params": [
     {"name": "hexkleur", "kind": "positional", "default": null, "annotation": null},
     {"name": "factor", "kind": "positional", "default": null, "annotation": null}
@@ -228,14 +241,14 @@
    "external_calls": ["int", "round"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/avatar.py::teken", "lines": [82]}
+    {"caller": "leeravontuur/kern/avatar.py::teken", "lines": [83]}
    ]
   },
   {
    "name": "_plaats",
    "qualname": "_plaats",
    "kind": "function",
-   "lines": [56, 65],
+   "lines": [57, 66],
    "params": [
     {"name": "raster", "kind": "positional", "default": null, "annotation": null},
     {"name": "patroon", "kind": "positional", "default": null, "annotation": null},
@@ -253,15 +266,18 @@
    "external_calls": ["enumerate"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/avatar.py::_plaats_item", "lines": [73]},
-    {"caller": "leeravontuur/kern/avatar.py::teken", "lines": [89, 90, 93, 94, 100, 101, 104, 106, 113, 116]}
+    {"caller": "leeravontuur/kern/avatar.py::_plaats_item", "lines": [74]},
+    {
+     "caller": "leeravontuur/kern/avatar.py::teken",
+     "lines": [91, 93, 94, 97, 98, 104, 105, 108, 110, 117, 120, 126]
+    }
    ]
   },
   {
    "name": "_plaats_item",
    "qualname": "_plaats_item",
    "kind": "function",
-   "lines": [68, 74],
+   "lines": [69, 75],
    "params": [
     {"name": "raster", "kind": "positional", "default": null, "annotation": null},
     {"name": "item", "kind": "positional", "default": null, "annotation": null},
@@ -273,20 +289,20 @@
    "docstring": "",
    "explanation": "Places one avatar item on the grid at its anchor, in its colours.",
    "calls": [
-    {"target": "leeravontuur/kern/avatar.py::_plaats", "lines": [73]}
+    {"target": "leeravontuur/kern/avatar.py::_plaats", "lines": [74]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/avatar.py::teken", "lines": [109, 119]}
+    {"caller": "leeravontuur/kern/avatar.py::teken", "lines": [113, 123]}
    ]
   },
   {
    "name": "teken",
    "qualname": "teken",
    "kind": "function",
-   "lines": [77, 120],
+   "lines": [78, 127],
    "params": [
     {"name": "config", "kind": "positional", "default": "None", "annotation": null},
     {"name": "uitdrukking", "kind": "positional", "default": "'normaal'", "annotation": null}
@@ -296,31 +312,39 @@
    "docstring": "Het raster: GROOTTE rijen van GROOTTE kleuren ('#rrggbb' of None = doorzichtig).",
    "explanation": "Composes the avatar raster: body, ears, eyes, nose, mouth (by expression), then hair, hat and accessory at the anchors of the chosen shape; body shading colours derive from the chosen body colour.",
    "calls": [
-    {"target": "leeravontuur/kern/avatar.py::_mix", "lines": [82]},
+    {"target": "leeravontuur/kern/avatar.py::_mix", "lines": [83]},
     {
      "target": "leeravontuur/kern/avatar.py::_plaats",
-     "lines": [89, 90, 93, 94, 100, 101, 104, 106, 113, 116]
+     "lines": [91, 93, 94, 97, 98, 104, 105, 108, 110, 117, 120, 126]
     },
-    {"target": "leeravontuur/kern/avatar.py::_plaats_item", "lines": [109, 119]},
-    {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [80]},
-    {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [79]}
+    {"target": "leeravontuur/kern/avatar.py::_plaats_item", "lines": [113, 123]},
+    {"target": "leeravontuur/kern/avatar.py::geldig", "lines": [81]},
+    {"target": "leeravontuur/kern/avatar.py::onderdelen", "lines": [80]}
    ],
    "unresolved_calls": [],
    "external_calls": ["dict", "len", "max", "range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/avatar.py::teken", "lines": [22]},
-    {"caller": "leeravontuur/terminal/avatar.py::teken_groot", "lines": [40]},
+    {"caller": "leeravontuur/terminal/avatar.py::_raster", "lines": [20]},
     {"caller": "tests/test_avatar.py::TestAvatar.test_alle_onderdelen_en_laagcombinaties", "lines": [39]},
-    {"caller": "tests/test_avatar.py::TestAvatar.test_uitdrukkingen_verschillen", "lines": [85]},
-    {"caller": "tests/test_avatar.py::TestAvatar.test_zeldzame_en_combineerbare_lagen_samen", "lines": [58]}
+    {
+     "caller": "tests/test_avatar.py::TestAvatar.test_een_achtergrond_vult_alles_en_een_huisdier_past_in_de_hoek",
+     "lines": [58, 59, 63]
+    },
+    {"caller": "tests/test_avatar.py::TestAvatar.test_uitdrukkingen_verschillen", "lines": [101]},
+    {"caller": "tests/test_avatar.py::TestAvatar.test_zeldzame_en_combineerbare_lagen_samen", "lines": [74]},
+    {
+     "caller": "tests/test_kleurparen.py::TestKleurparen.test_een_oude_terminal_toont_de_avatar_zonder_achtergrond",
+     "lines": [59, 61]
+    },
+    {"caller": "tests/test_kleurparen.py::paren_van", "lines": [13]}
    ]
   },
   {
    "name": "reactie",
    "qualname": "reactie",
    "kind": "function",
-   "lines": [148, 156],
+   "lines": [155, 163],
    "params": [
     {"name": "juist", "kind": "positional", "default": null, "annotation": null},
     {"name": "op_rij", "kind": "positional", "default": "0", "annotation": null},
@@ -337,7 +361,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.bewaar_antwoord", "lines": [266]},
-    {"caller": "tests/test_avatar.py::TestAvatar.test_reactie", "lines": [97, 98, 99, 100]},
+    {"caller": "tests/test_avatar.py::TestAvatar.test_reactie", "lines": [113, 114, 115, 116]},
     {"caller": "tests/test_pdca_wiskunde.py::TestMaatje.test_geen_bijna", "lines": [91]}
    ]
   }
