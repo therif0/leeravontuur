@@ -179,7 +179,7 @@ class TekstOrdenen(Kaartjes):
         if s == "volgorde":
             return f"Zet de zinnen in de juiste volgorde: ‘{k['titel']}’."
         if s == "bms":
-            return f"{k['zin']}   Waar hoort deze zin in een verhaal?"
+            return f"{k['zin']}   Waar past deze zin het best in een verhaal?"
         return k["vraag"]
 
     def diagnose_extra(self, k, getal):
