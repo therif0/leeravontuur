@@ -1356,6 +1356,8 @@ def _(d):
 @scenario("taal-lezen")
 def _(d):
     taal(d, 6, 1, vorm="Enter")
+    d.wacht("Welke tekst wil je lezen")
+    d.toets("1")
     d.wacht("vraag 1 van")
     d.foto("taal-lezen", "Teksten lezen: de tekst bovenaan, de vraag eronder")
 
