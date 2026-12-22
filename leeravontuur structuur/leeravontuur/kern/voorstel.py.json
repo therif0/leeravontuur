@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/voorstel.py",
  "kind": "python",
  "layer": "kern",
- "lines": 115,
- "source_sha256": "9f0286948f0dc3314e9dab71866f0cceed3d8b9a3223f88e2862b4437496c3d2",
+ "lines": 128,
+ "source_sha256": "fa11a753bbf46853d7438180ed39ba3f481f088153d2c2c00bae77986c092a57",
  "purpose": "Core functions for step 3 (kern/voorstel.py): level suggestions per domain and year suggestions per subject, for ouder/leraar; never automatic.",
  "details": "The caller passes the themes and subjects (the core does not know the curriculum). Thresholds: 20 answers, > 90 % / < 50 %, 2/3 of at least 3 measured domains.",
  "module_docstring": "Stap 3 (werk/verkoopklaar.md): voorstellen voor ouder/leraar, nooit vanzelf.",
@@ -34,7 +34,12 @@
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/app.py", "leeravontuur/terminal/schermen/ouder.py", "tests/test_voorstel.py"],
+ "imported_by": [
+  "leeravontuur/terminal/app.py",
+  "leeravontuur/terminal/schermen/ouder.py",
+  "tests/test_uitdaging_en_check.py",
+  "tests/test_voorstel.py"
+ ],
  "module_calls": [
   {
    "scope": "module",
@@ -209,7 +214,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/voorstel.py::niveaus", "lines": [73]},
-    {"caller": "leeravontuur/terminal/app.py::App.niveau_voor", "lines": [531]},
+    {"caller": "leeravontuur/terminal/app.py::App.niveau_voor", "lines": [619]},
     {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.niveau_per_domein", "lines": [766, 774]}
    ]
   },
@@ -237,7 +242,7 @@
    "external_calls": ["len", "max", "min"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.voorstellen", "lines": [540]},
+    {"caller": "leeravontuur/terminal/app.py::App.voorstellen", "lines": [628]},
     {"caller": "tests/test_voorstel.py::TestKern.test_hoger_en_lager", "lines": [40]},
     {"caller": "tests/test_voorstel.py::TestKern.test_niet_voorbij_het_hoogste_niveau", "lines": [54]},
     {"caller": "tests/test_voorstel.py::TestKern.test_rapport_regels", "lines": [74]},
@@ -267,7 +272,7 @@
    "external_calls": ["len", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.voorstellen", "lines": [542]},
+    {"caller": "leeravontuur/terminal/app.py::App.voorstellen", "lines": [630]},
     {
      "caller": "tests/test_voorstel.py::TestKern.test_leerjaar_lager_en_te_weinig_domeinen",
      "lines": [67, 69, 70]
@@ -276,10 +281,38 @@
    ]
   },
   {
+   "name": "beheerst_heel_moeilijk",
+   "qualname": "beheerst_heel_moeilijk",
+   "kind": "function",
+   "lines": [108, 118],
+   "params": [
+    {"name": "themas", "kind": "positional", "default": null, "annotation": null},
+    {"name": "telling", "kind": "positional", "default": null, "annotation": null},
+    {"name": "jaar_van", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De thema-ids waar het kind klaar is voor een uitdaging: genoeg antwoorden op Heel moeilijk, en die beheerst het (dezelfde grens als in Voor jou). De parameters zoals bij `niveaus`.",
+   "explanation": "The domains a child masters at Heel moeilijk: ready for a challenge.",
+   "calls": [
+    {"target": "leeravontuur/kern/leerjaren.py::leerjaar_voor_niveau", "lines": [113]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len", "sum"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.uitdaging", "lines": [528]},
+    {
+     "caller": "tests/test_uitdaging_en_check.py::TestUitdagingKern.test_alleen_op_heel_moeilijk",
+     "lines": [82, 83, 84, 85]
+    }
+   ]
+  },
+  {
    "name": "rapport_regels",
    "qualname": "rapport_regels",
    "kind": "function",
-   "lines": [108, 115],
+   "lines": [121, 128],
    "params": [
     {"name": "niv", "kind": "positional", "default": null, "annotation": null},
     {"name": "jr", "kind": "positional", "default": null, "annotation": null}
@@ -290,8 +323,8 @@
    "explanation": "The 'VOORSTELLEN' section of the report.",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "j.tekst", "lines": [113], "candidates": [], "candidates_count": 40},
-    {"expr": "n.tekst", "lines": [114], "candidates": [], "candidates_count": 40}
+    {"expr": "j.tekst", "lines": [126], "candidates": [], "candidates_count": 40},
+    {"expr": "n.tekst", "lines": [127], "candidates": [], "candidates_count": 40}
    ],
    "external_calls": [],
    "dynamic": [],

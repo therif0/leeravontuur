@@ -89,7 +89,23 @@ def zoek(id_):
     return next((o for o in onderwerpen() if o.id == id_), None)
 
 
-LOG_NAMEN = {"herhalen": "Mijn herhaalvragen", "gemengd": "Gemengd oefenen", "instaptoets": "Instaptoets"}
+LOG_NAMEN = {"herhalen": "Mijn herhaalvragen", "gemengd": "Gemengd oefenen", "instaptoets": "Instaptoets",
+             "check": "Korte check"}
+
+# Een uitdaging voor wie Heel moeilijk van een domein beheerst: (menu-id, modus). Een ander domein, zodat het kind
+# toepast wat het kan, of snelrekenen tegen de klok. Een domein dat hier niet staat (Frans door elkaar), heeft er geen.
+_SPEURNEUS, _OPLOSSEN = ("wiskunde.vraagstukken.speurneus", "reeks"), ("wiskunde.vraagstukken.oplossen", "reeks")
+_SNEL, _HEEL_FRANS = ("wiskunde.hoofdrekenen.tafels", "60s"), ("frans.door_elkaar.alles", "reeks")
+_TEKST = ("taal.lezen.ordenen", "reeks")
+UITDAGING = {
+    "wiskunde.hoofdrekenen": _SNEL, "wiskunde.vraagstukken": _SNEL,
+    **{f"wiskunde.{d}": _OPLOSSEN for d in ("cijferen", "breuken", "procenten", "meten", "tijd_geld_snelheid")},
+    **{f"wiskunde.{d}": _SPEURNEUS for d in ("getallen", "meetkunde", "data")},
+    **{f"taal.{d}": _TEKST for d in ("zinsontleding", "werkwoordspelling", "woordsoorten", "spelling", "woordenschat")},
+    "taal.lezen": ("taal.woordenschat.uitdrukkingen", "reeks"),
+    **{f"frans.{d}": _HEEL_FRANS for d in ("woordenschat", "lidwoorden", "werkwoorden", "voornaamwoorden", "zinnen",
+                                           "lezen", "cultuur")},
+}
 
 
 def log_naam(id_):

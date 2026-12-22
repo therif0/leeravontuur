@@ -105,6 +105,19 @@ def jaren(vakken, domeinen, jaar_van):
     return uit
 
 
+def beheerst_heel_moeilijk(themas, telling, jaar_van):
+    """De thema-ids waar het kind klaar is voor een uitdaging: genoeg antwoorden op Heel moeilijk, en die beheerst het
+    (dezelfde grens als in Voor jou). De parameters zoals bij `niveaus`."""
+    uit = []
+    for tid, _, ids in themas:
+        jaar = leerjaren.leerjaar_voor_niveau(jaar_van[tid], len(leerjaren.NIVEAUS) - 1)
+        paren = [telling.get((oid, jaar), (0, 0)) for oid in ids]
+        n, j = sum(a for a, _ in paren), sum(b for _, b in paren)
+        if n >= MIN_ANTWOORDEN and j / n >= VJ.BEHEERST:
+            uit.append(tid)
+    return uit
+
+
 def rapport_regels(niv, jr):
     """Het stuk "voorstellen" voor het rapport van ouder/leraar: [(tekst, rol)], of [] als er niets is."""
     if not niv and not jr:

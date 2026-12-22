@@ -49,6 +49,7 @@
   "tests/test_reeks.py",
   "tests/test_stabiliteit.py",
   "tests/test_t8_lezen.py",
+  "tests/test_uitdaging_en_check.py",
   "tests/test_voor_jou.py",
   "tests/test_voorstel.py",
   "tests/test_w8_aanvullingen.py"
@@ -87,6 +88,8 @@
     {"caller": "leeravontuur/kern/gebruikslog.py::overzicht", "lines": [135]},
     {"caller": "leeravontuur/kern/herhaling.py::_beheersing", "lines": [69]},
     {"caller": "leeravontuur/kern/herhaling.py::vandaag", "lines": [22]},
+    {"caller": "leeravontuur/kern/instaptoets.py::check", "lines": [96]},
+    {"caller": "leeravontuur/kern/instaptoets.py::check_later", "lines": [122]},
     {"caller": "leeravontuur/kern/klok.py::dag", "lines": [25]},
     {"caller": "leeravontuur/kern/klok.py::iso", "lines": [20]},
     {"caller": "leeravontuur/kern/licentie.py::_vandaag", "lines": [119]},
@@ -98,12 +101,18 @@
     {"caller": "leeravontuur/kern/rapporten.py::periodes", "lines": [55]},
     {"caller": "leeravontuur/kern/reeks.py::stand", "lines": [77]},
     {"caller": "leeravontuur/kern/selectie.py::recent_gezien", "lines": [12]},
-    {"caller": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [507]},
-    {"caller": "leeravontuur/terminal/app.py::App.voorstellen", "lines": [536]},
+    {"caller": "leeravontuur/terminal/app.py::App.uitdaging", "lines": [526]},
+    {"caller": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [595]},
+    {"caller": "leeravontuur/terminal/app.py::App.voorstellen", "lines": [624]},
     {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.teken", "lines": [98]},
     {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.verborgen", "lines": [84]},
     {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [894]},
     {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [353]},
+    {
+     "caller": "tests/test_uitdaging_en_check.py::TestScherm.test_nu_niet_gaat_verder_en_vraagt_het_een_week_niet",
+     "lines": [132]
+    },
+    {"caller": "tests/test_uitdaging_en_check.py::TestScherm.vroeger", "lines": [105]},
     {"caller": "tests/test_w8_aanvullingen.py::TestAantalSchatten.test_de_stippen_verdwijnen", "lines": [207]},
     {
      "caller": "tests/test_w8_aanvullingen.py::TestAantalSchatten.test_in_het_oefenscherm_verdwijnen_ze_zonder_toets",
@@ -240,19 +249,24 @@
    "external_calls": [".date", ".isoformat"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/instaptoets.py::bewaar", "lines": [67]},
+    {"caller": "leeravontuur/kern/instaptoets.py::bewaar", "lines": [74]},
     {"caller": "leeravontuur/kern/opslag.py::Opslag.bewaar_antwoord", "lines": [466]},
     {"caller": "leeravontuur/kern/opslag.py::Opslag.dagkopie", "lines": [287, 288]},
     {"caller": "leeravontuur/kern/opslag.py::Opslag.punten_bij", "lines": [542]},
     {"caller": "leeravontuur/kern/opslag.py::Opslag.sluit", "lines": [371]},
     {"caller": "leeravontuur/kern/overzicht.py::vandaag_regel", "lines": [54]},
     {"caller": "leeravontuur/kern/snelrekenen.py::beloon", "lines": [69]},
-    {"caller": "leeravontuur/terminal/app.py::App.vandaag", "lines": [145]},
-    {"caller": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [507]},
-    {"caller": "leeravontuur/terminal/app.py::App.voorstellen", "lines": [536]},
+    {"caller": "leeravontuur/terminal/app.py::App.uitdaging", "lines": [526]},
+    {"caller": "leeravontuur/terminal/app.py::App.vandaag", "lines": [150]},
+    {"caller": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [595]},
+    {"caller": "leeravontuur/terminal/app.py::App.voorstellen", "lines": [624]},
     {
      "caller": "tests/test_stabiliteit.py::TestDatabank.test_vergrendelde_databank_crasht_niet",
      "lines": [178]
+    },
+    {
+     "caller": "tests/test_uitdaging_en_check.py::TestScherm.test_check_via_verder_en_zo_ben_je_gegroeid",
+     "lines": [122]
     },
     {"caller": "tests/test_voor_jou.py::TestKern.test_opslag_telt_per_vaardigheid", "lines": [63]},
     {
