@@ -5,6 +5,7 @@ import textwrap
 from datetime import date
 
 from ...kern import feedback, foutlog, klok, leerjaren, licentie, rapporten, reeks, stopslot, wachtwoord
+from ...kern import gebruikslog as GL
 from ...kern import voor_jou as VJ
 from ...kern import voorstel as VS
 from ...kern.frans import uit_het_hoofd as UH
@@ -363,9 +364,11 @@ class Ouderdeel:
 
     def toon_rapport(self, kr, kind, periode):
         r = rapporten.maak_rapport(self.o, kind, periode)
-        knoppen = [("E", "exporteren", ("export",)), ("K", "kalender", ("kalender",)), ("Esc", "terug", ("terug",))]
+        knoppen = [("E", "exporteren", ("export",)), ("K", "kalender", ("kalender",)), ("G", "gebruik", ("gebruik",)),
+                   ("Esc", "terug", ("terug",))]
         toetsen = {ord("e"): "export", ord("E"): "export", ("export",): "export",
                    ord("k"): "kalender", ord("K"): "kalender", ("kalender",): "kalender",
+                   ord("g"): "gebruik", ord("G"): "gebruik", ("gebruik",): "gebruik",
                    ESC: None, ("terug",): None}
         while True:
             regels = (self.zegt_en_meet(kind) + VS.rapport_regels(*self.app.voorstellen(kind, self.o.instellingen_van(
@@ -377,6 +380,23 @@ class Ouderdeel:
                 self.exporteer(r)
             elif keuze == "kalender":
                 self.kalender(kr, kind, periode.tot)
+            elif keuze == "gebruik":
+                self.gebruik(kr, kind)
+
+    def gebruik(self, kr, kind):
+        """Hoe vaak en hoelang dit kind het programma gebruikt en wat het opent (kern/gebruikslog.py). B = een kopie
+        van het log in Documenten, om zelf te mailen; er wordt niets verstuurd."""
+        knoppen = [("B", "bewaren om te mailen", ("bewaar",)), ("Esc", "terug", ("terug",))]
+        toetsen = {ord("b"): True, ord("B"): True, ("bewaar",): True, ESC: None, ("terug",): None}
+        while self.s.lezer(kr + ["Gebruik"], GL.regels(kind.id, kind.naam, curriculum.log_naam), knoppen, toetsen):
+            pad = GL.bewaar_kopie(documenten_map())
+            if pad is None:
+                self.melding("Gebruik", ["✘ Bewaren lukte niet, of er is nog niets gelogd."])
+            else:
+                self.melding("Gebruik", ["✔ Het gebruikslog is bewaard:", "", f"  {pad}", "",
+                                         "Delen met Solve It Now? Stuur dit bestand dan zelf in een mail.", "",
+                                         "Erin staat voor alle kinderen op deze computer wanneer en hoelang",
+                                         "ze bezig waren en wat ze openden. Geen namen, antwoorden of scores."])
 
     def zegt_en_meet(self, kind):
         """Wat het kind zegt (Wat vind je moeilijk?) naast wat het programma meet (kern/voor_jou.py)."""
@@ -888,5 +908,10 @@ class Ouderdeel:
                 self.melding("Wissen", ["De naam klopte niet. Er is niets gewist."])
             return False
         self.o.verwijder_kind(kind.id)
-        self.melding("Wissen", [f"✔ Alle gegevens van {kind.naam} zijn gewist."])
+        regels = [f"✔ Alle gegevens van {kind.naam} zijn gewist."]
+        if self.app.gebruik.kind == kind.id:
+            self.app.gebruik.kind = None
+        if not GL.wis(kind.id):
+            regels += ["", "✘ Alleen in het gebruikslog lukte dat niet. Je mag dit bestand zelf wissen:", f"  {GL.pad()}"]
+        self.melding("Wissen", regels)
         return True

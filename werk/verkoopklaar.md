@@ -4,8 +4,8 @@
 **Hoort bij:** mijlpaal 1.2.0 (de ontwikkelaar, 21/12).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 1.0.1–1.0.7 in `main`; 1.0.8 (`--demo`, #225) wacht op de CI; 1.0.9 (leerjaar per vak, voorstellen) is
-  gebouwd (branch `stap3-voorstellen`). Daarna 1.0.10: de uitdaging en de check na 6 weken.
+- **Nu:** 1.0.1–1.0.9 in `main`; 1.0.10 is het gebruikslog ([afgewerkt/gebruikslog.md](afgewerkt/gebruikslog.md)).
+  Daarna 1.0.11: de uitdaging en de check na 6 weken (wacht op "actie").
 - **Daarna:** fase 5 (de check en de release 1.2.0).
 
 ## Wat de ontwikkelaar vroeg (21/12)
@@ -126,9 +126,9 @@ staat **in het rapport** van elk kind (een stuk per domein).
 | – | ✔ 1.0.4 Stap 1: "Voor jou" in ▶ Verder, zeggen tegenover meten in het rapport |
 | – | ✔ 1.0.6 Stap 2: de instaptoets |
 | 2 | ✔ 1.0.7 Opmerkingen via ouder/leraar: lezen, aanvullen, versturen per e-mail, de terugval (#224) |
-| 4 | 1.0.8 Demogegevens met `--demo`: het demokind of de democlas, weghalen (#225) |
-| – | 1.0.9 Stap 3, deel 1: een leerjaar per vak, voorstellen voor het niveau en het leerjaar |
-| – | 1.0.10 Stap 3, deel 2: de uitdaging, de check na 6 weken |
+| 4 | ✔ 1.0.8 Demogegevens met `--demo`: het demokind of de democlas, weghalen (#225) |
+| – | ✔ 1.0.9 Stap 3, deel 1: een leerjaar per vak, voorstellen voor het niveau en het leerjaar |
+| – | 1.0.11 Stap 3, deel 2: de uitdaging, de check na 6 weken |
 | 5 | 1.2.0 Check: tmux 80×24 de hele eerste start, de handleiding, de testlijst, de release |
 
 ## Stap 3 (de ontwikkelaar, 21/12: ja op de vier aanbevelingen)

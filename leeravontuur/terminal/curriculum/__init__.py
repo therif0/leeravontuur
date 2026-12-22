@@ -89,6 +89,15 @@ def zoek(id_):
     return next((o for o in onderwerpen() if o.id == id_), None)
 
 
+LOG_NAMEN = {"herhalen": "Mijn herhaalvragen", "gemengd": "Gemengd oefenen", "instaptoets": "Instaptoets"}
+
+
+def log_naam(id_):
+    """De naam van een id uit het gebruikslog: "Breuken · Vergelijken" (een onbekend id blijft zoals het is)."""
+    o = zoek(id_)
+    return f"{domein_van(o).label} · {o.label}" if o else LOG_NAMEN.get(id_, id_)
+
+
 def domein_van(onderwerp):
     return next(d for d in domeinen() if onderwerp in d.onderwerpen)
 

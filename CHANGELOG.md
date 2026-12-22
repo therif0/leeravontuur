@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.0.10 — Gebruik: blijft een kind oefenen, en waarin?
+De achtste stap naar 1.2.0.
+- In een rapport (**Ouder/leraar › Rapporten**) toont **G** het gebruik van dat kind in de laatste 30 dagen: op hoeveel
+  dagen, hoe vaak en hoelang, en welke onderwerpen het opende. Een stilte van meer dan 5 minuten telt niet mee.
+- Daarvoor houdt het programma een **gebruikslog** bij op deze computer (vanaf deze versie). Er staan geen namen,
+  antwoorden of scores in, en er wordt **niets verstuurd**. Met **B** bewaar je een kopie in Documenten/Leeravontuur, als
+  je die zelf wil mailen.
+- Lukt het bijhouden niet (bv. een volle schijf), dan merkt het kind daar niets van.
+
 ## 1.0.9 — Leerjaar per vak en voorstellen voor het niveau
 De zevende stap naar 1.2.0 (stap 3 van "Wat vind je moeilijk?").
 - Bij **Ouder/leraar › Kinderen › Leerjaar en niveau**: een **eigen leerjaar per vak** (bv. Wiskunde in het 6de, Taal

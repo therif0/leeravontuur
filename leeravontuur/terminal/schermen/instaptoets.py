@@ -35,6 +35,7 @@ def aanbieden(app):
         _bewaar(app, instap_klaar=True)
     if k != 0:
         return
+    app.gebruik.onderwerp("instaptoets")
     while True:
         vakken = [v for v in CU.VAKKEN if domeinen(v)]
         kv = app.s.menu(KR, "Welk vak?", [(v.label, f"{len(domeinen(v))} onderwerp" + ("en" if len(domeinen(v)) != 1 else ""))

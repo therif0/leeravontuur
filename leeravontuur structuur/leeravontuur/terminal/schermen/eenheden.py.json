@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/schermen/eenheden.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 155,
- "source_sha256": "517be56e99c8c48249f9c5cc55893098b862d9d9fb605cce03fd31c646f84c69",
+ "lines": 162,
+ "source_sha256": "c4b69c95c84ebae2aa5f69993a00a212242f68010ef05c897ead5860cfb26929",
  "purpose": "The Maten (unit conversion) screen: an Oefenaar subclass that adds choosing units yourself, level choice and a result that also counts table mistakes.",
  "details": "MatenOefenaar reuses everything of Oefenaar (series, free practice, result, repeat bin) and only adds what Maten does differently: oefen() picks the unit set ('zelf' lets the child tick units, 'alles' mixes everything for the school year, otherwise one category from kern/wiskunde/eenheden), asks the level, remembers the exercise for 'Verder waar je was' (app.onthoud_oefening) and plays the form 'vrij', 'reeks' or 'tabel'; hervat() replays the stored choice. The questions are made lazily one at a time (een_voor_een) by E.Maten. A result row counts as a mistake when the answer was wrong or the unit table was wrong (is_fout), and the mistake lines explain both. herhalen() and spiekbrief() are module-level entry points used by the curriculum registry.",
  "module_docstring": "Eenheden omzetten (Maten): de Oefenaar met de eenhedentabel (terminal/tabel.py).",
@@ -62,6 +62,7 @@
  "imported_by": [
   "leeravontuur/terminal/app.py",
   "leeravontuur/terminal/curriculum/modi.py",
+  "tests/test_gebruikslog.py",
   "tests/test_oefenscherm.py",
   "tests/test_w5_meten.py"
  ],
@@ -101,9 +102,9 @@
     {"name": "echt", "line": 45, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [151]},
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [158]},
     {"caller": "leeravontuur/terminal/schermen/eenheden.py::maten_oefenaar", "lines": [146]},
-    {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [155]}
+    {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [162]}
    ],
    "methods": [
     {
@@ -127,9 +128,9 @@
      "external_calls": ["super"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [151]},
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::herhalen", "lines": [158]},
       {"caller": "leeravontuur/terminal/schermen/eenheden.py::maten_oefenaar", "lines": [146]},
-      {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [155]}
+      {"caller": "leeravontuur/terminal/schermen/eenheden.py::spiekbrief", "lines": [162]}
      ]
     },
     {
@@ -432,15 +433,36 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [574]},
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [597]},
     {"caller": "leeravontuur/terminal/curriculum/modi.py::_eenheden", "lines": [29]}
+   ]
+  },
+  {
+   "name": "menu_id",
+   "qualname": "menu_id",
+   "kind": "function",
+   "lines": [149, 153],
+   "params": [
+    {"name": "data", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het menu-id van een onthouden maten-oefening (▶ Verder), voor het gebruikslog.",
+   "explanation": "The menu id of a remembered measures exercise, for the usage log.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["next"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [597]},
+    {"caller": "tests/test_gebruikslog.py::TestScherm.test_alle_ids_zijn_bekend", "lines": [215]}
    ]
   },
   {
    "name": "herhalen",
    "qualname": "herhalen",
    "kind": "function",
-   "lines": [149, 151],
+   "lines": [156, 158],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -451,13 +473,13 @@
    "docstring": "Vragen uit de herhaalbak (met nieuwe getallen), op het eigen leerjaar van het kind; altijd als gewone vraag.",
    "explanation": "Plays repeat-bin items for the conversion skill with new numbers at the child's own school year, as normal questions (not the table).",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.__init__", "lines": [151]},
-    {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [151]}
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.__init__", "lines": [158]},
+    {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [158]}
    ],
    "unresolved_calls": [
     {
      "expr": "MatenOefenaar(app, kr).herhalen",
-     "lines": [151],
+     "lines": [158],
      "candidates": ["leeravontuur/terminal/app.py::App.herhalen", "leeravontuur/terminal/oefenaar.py::Oefenaar.herhalen"],
      "candidates_count": 2
     }
@@ -465,14 +487,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [616]}
+    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [641]}
    ]
   },
   {
    "name": "spiekbrief",
    "qualname": "spiekbrief",
    "kind": "function",
-   "lines": [154, 155],
+   "lines": [161, 162],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -482,11 +504,11 @@
    "docstring": "",
    "explanation": "Shows the Maten cheat sheet.",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.__init__", "lines": [155]},
-    {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [155]}
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.__init__", "lines": [162]},
+    {"target": "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.__init__", "lines": [162]}
    ],
    "unresolved_calls": [
-    {"expr": "MatenOefenaar(app, kr).spiekbrief", "lines": [155], "candidates": [], "candidates_count": 43}
+    {"expr": "MatenOefenaar(app, kr).spiekbrief", "lines": [162], "candidates": [], "candidates_count": 43}
    ],
    "external_calls": [],
    "dynamic": [],

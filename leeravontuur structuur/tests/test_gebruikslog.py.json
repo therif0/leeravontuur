@@ -1,0 +1,1063 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_gebruikslog.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 273,
+ "source_sha256": "4c6ac56bd5cb5bfd0d93d51a7563d3515e0b327a7d6df0e21bd19e9fa9f4cd42",
+ "purpose": "Guards the usage log: no names or scores, never in the child's way, one line per opened topic, survives a closed window.",
+ "details": "Core and screen tests.",
+ "module_docstring": "Het gebruikslog (kern/gebruikslog.py): lokaal, zonder namen of scores, en nooit in de weg.",
+ "imports": [
+  {"module": "json", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {"module": "os", "names": [], "alias": null, "line": 10, "resolves_to": [], "internal": false},
+  {"module": "subprocess", "names": [], "alias": null, "line": 11, "resolves_to": [], "internal": false},
+  {"module": "sys", "names": [], "alias": null, "line": 12, "resolves_to": [], "internal": false},
+  {"module": "tempfile", "names": [], "alias": null, "line": 13, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 14, "resolves_to": [], "internal": false},
+  {
+   "module": "datetime",
+   "names": ["datetime", "timedelta", "timezone"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 16, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 17, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["demo"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/demo.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["gebruikslog"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/gebruikslog.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok", "paden"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py", "leeravontuur/kern/paden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen",
+   "names": ["eenheden"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/eenheden.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_ouder",
+   "names": ["WW", "OuderBasis"],
+   "alias": null,
+   "line": 25,
+   "resolves_to": ["tests/test_ouder.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "hm"],
+   "alias": null,
+   "line": 26,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["datetime.datetime", "datetime.timedelta", "datetime.timezone", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "NU",
+   "line": 28,
+   "value_type": "Call",
+   "value_preview": "datetime(2026, 12, 22, 16, 30, tzinfo=timezone(timedelta(hours=1)))",
+   "explanation": "Fixed test time."
+  },
+  {
+   "name": "TAFELS",
+   "line": 29,
+   "value_type": "Constant",
+   "value_preview": "'wiskunde.hoofdrekenen.tafels'",
+   "explanation": "A real topic id."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestKern",
+   "qualname": "TestKern",
+   "lines": [36, 176],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Core.",
+   "attributes": [
+    {"name": "map", "line": 38, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "TestKern.setUp",
+     "kind": "method",
+     "lines": [37, 44],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Setup.",
+     "calls": [
+      {"target": "tests/test_gebruikslog.py::TestKern.op", "lines": [44]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "p.start",
+       "lines": [41],
+       "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".addCleanup", "tempfile.TemporaryDirectory", "unittest.mock.patch.dict"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "op",
+     "qualname": "TestKern.op",
+     "kind": "method",
+     "lines": [46, 47],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "minuten", "kind": "positional", "default": "0", "annotation": null},
+      {"name": "seconden", "kind": "positional", "default": "0", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Op.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [47]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["datetime.timedelta"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_gebruikslog.py::TestKern.setUp", "lines": [44]},
+      {"caller": "tests/test_gebruikslog.py::TestKern.test_afgebroken_en_vreemde_regels", "lines": [108]},
+      {
+       "caller": "tests/test_gebruikslog.py::TestKern.test_bezig_hoogstens_een_keer_per_minuut",
+       "lines": [67]
+      },
+      {"caller": "tests/test_gebruikslog.py::TestKern.test_een_gewone_sessie", "lines": [52, 54]},
+      {"caller": "tests/test_gebruikslog.py::TestKern.test_een_lange_stilte_telt_niet_mee", "lines": [86]},
+      {
+       "caller": "tests/test_gebruikslog.py::TestKern.test_kinderen_en_vensters_door_elkaar",
+       "lines": [94, 97]
+      },
+      {"caller": "tests/test_gebruikslog.py::TestKern.test_overzicht", "lines": [138]},
+      {
+       "caller": "tests/test_gebruikslog.py::TestKern.test_zonder_einde_blijft_de_duur_bekend",
+       "lines": [75, 77]
+      }
+     ]
+    },
+    {
+     "name": "test_een_gewone_sessie",
+     "qualname": "TestKern.test_een_gewone_sessie",
+     "kind": "method",
+     "lines": [49, 59],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Een gewone sessie.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::Log.__init__", "lines": [50]},
+      {"target": "leeravontuur/kern/gebruikslog.py::sessies", "lines": [58]},
+      {"target": "tests/test_gebruikslog.py::TestKern.op", "lines": [52, 54]},
+      {"target": "tests/test_gebruikslog.py::ruw", "lines": [56, 57]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "log.begin",
+       "lines": [51],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.begin"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "log.einde",
+       "lines": [55],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.einde"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "log.onderwerp",
+       "lines": [53],
+       "candidates": [
+        "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
+        "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.onderwerp",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp"
+       ],
+       "candidates_count": 4
+      }
+     ],
+     "external_calls": [".assertEqual", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_bezig_hoogstens_een_keer_per_minuut",
+     "qualname": "TestKern.test_bezig_hoogstens_een_keer_per_minuut",
+     "kind": "method",
+     "lines": [61, 69],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Bezig hoogstens een keer per minuut.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::Log.__init__", "lines": [62]},
+      {"target": "leeravontuur/kern/gebruikslog.py::pad", "lines": [64]},
+      {"target": "tests/test_gebruikslog.py::TestKern.op", "lines": [67]},
+      {"target": "tests/test_gebruikslog.py::ruw", "lines": [69]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "log.begin",
+       "lines": [65],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.begin"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "log.bezig",
+       "lines": [63, 68],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.bezig"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".exists", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_zonder_einde_blijft_de_duur_bekend",
+     "qualname": "TestKern.test_zonder_einde_blijft_de_duur_bekend",
+     "kind": "method",
+     "lines": [71, 80],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Zonder einde blijft de duur bekend.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::Log.__init__", "lines": [72, 78]},
+      {"target": "leeravontuur/kern/gebruikslog.py::sessies", "lines": [79]},
+      {"target": "tests/test_gebruikslog.py::TestKern.op", "lines": [75, 77]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "GL.Log().begin",
+       "lines": [78],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.begin"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "log.begin",
+       "lines": [73],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.begin"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "log.bezig",
+       "lines": [76],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.bezig"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_lange_stilte_telt_niet_mee",
+     "qualname": "TestKern.test_een_lange_stilte_telt_niet_mee",
+     "kind": "method",
+     "lines": [82, 88],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Een lange stilte telt niet mee.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::Log.__init__", "lines": [83]},
+      {"target": "leeravontuur/kern/gebruikslog.py::sessies", "lines": [88]},
+      {"target": "tests/test_gebruikslog.py::TestKern.op", "lines": [86]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "log.begin",
+       "lines": [84],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.begin"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "log.bezig",
+       "lines": [87],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.bezig"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_kinderen_en_vensters_door_elkaar",
+     "qualname": "TestKern.test_kinderen_en_vensters_door_elkaar",
+     "kind": "method",
+     "lines": [90, 101],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Kinderen en vensters door elkaar.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::Log.__init__", "lines": [91]},
+      {"target": "leeravontuur/kern/gebruikslog.py::sessies", "lines": [99, 100, 101]},
+      {"target": "tests/test_gebruikslog.py::TestKern.op", "lines": [94, 97]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "a.begin",
+       "lines": [92, 98],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.begin"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "a.onderwerp",
+       "lines": [95],
+       "candidates": [
+        "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
+        "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.onderwerp",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp"
+       ],
+       "candidates_count": 4
+      },
+      {
+       "expr": "b.begin",
+       "lines": [93],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.begin"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "b.einde",
+       "lines": [96],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.einde"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "datetime.timedelta", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_afgebroken_en_vreemde_regels",
+     "qualname": "TestKern.test_afgebroken_en_vreemde_regels",
+     "kind": "method",
+     "lines": [103, 110],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Afgebroken en vreemde regels.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::Log.__init__", "lines": [104, 109]},
+      {"target": "leeravontuur/kern/gebruikslog.py::lees", "lines": [110]},
+      {"target": "leeravontuur/kern/gebruikslog.py::pad", "lines": [105]},
+      {"target": "tests/test_gebruikslog.py::TestKern.op", "lines": [108]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "GL.Log().begin",
+       "lines": [104, 109],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.begin"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "GL.pad().open",
+       "lines": [105],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.open",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.open",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.open"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".write"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_schrijven_geeft_nooit_een_fout",
+     "qualname": "TestKern.test_schrijven_geeft_nooit_een_fout",
+     "kind": "method",
+     "lines": [112, 125],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Schrijven geeft nooit een fout.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::Log.__init__", "lines": [113]},
+      {"target": "leeravontuur/kern/gebruikslog.py::bewaar_kopie", "lines": [125]},
+      {"target": "leeravontuur/kern/gebruikslog.py::lees", "lines": [123]},
+      {"target": "leeravontuur/kern/gebruikslog.py::overzicht", "lines": [124]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "log.begin",
+       "lines": [115, 121],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.begin"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "log.bezig",
+       "lines": [117],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.bezig"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "log.einde",
+       "lines": [118, 122],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.einde"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "log.onderwerp",
+       "lines": [116],
+       "candidates": [
+        "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
+        "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.onderwerp",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp"
+       ],
+       "candidates_count": 4
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIsNone",
+      ".write_text",
+      "OSError",
+      "pathlib.Path",
+      "str",
+      "unittest.mock.patch.dict",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_overzicht",
+     "qualname": "TestKern.test_overzicht",
+     "kind": "method",
+     "lines": [127, 147],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Overzicht.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::Log.__init__", "lines": [128]},
+      {"target": "leeravontuur/kern/gebruikslog.py::overzicht", "lines": [139]},
+      {"target": "leeravontuur/kern/gebruikslog.py::regels", "lines": [143, 147]},
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [131, 136]},
+      {"target": "tests/test_gebruikslog.py::TestKern.op", "lines": [138]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "log.begin",
+       "lines": [132],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.begin"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "log.einde",
+       "lines": [137],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.einde"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "log.onderwerp",
+       "lines": [133, 135],
+       "candidates": [
+        "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
+        "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.onderwerp",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp"
+       ],
+       "candidates_count": 4
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", "datetime.timedelta", "range", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_duur_tekst",
+     "qualname": "TestKern.test_duur_tekst",
+     "kind": "method",
+     "lines": [149, 151],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Duur tekst.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::duur_tekst", "lines": [150]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_wissen_en_kopie",
+     "qualname": "TestKern.test_wissen_en_kopie",
+     "kind": "method",
+     "lines": [153, 162],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Wissen en kopie.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::Log.__init__", "lines": [155]},
+      {"target": "leeravontuur/kern/gebruikslog.py::bewaar_kopie", "lines": [156]},
+      {"target": "leeravontuur/kern/gebruikslog.py::pad", "lines": [157]},
+      {"target": "leeravontuur/kern/gebruikslog.py::wis", "lines": [158, 161]},
+      {"target": "tests/test_gebruikslog.py::ruw", "lines": [159, 162]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "GL.Log().begin",
+       "lines": [155],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log.begin"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertFalse",
+      ".assertTrue",
+      ".read_bytes",
+      "pathlib.Path",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_hard_afgebroken_programma",
+     "qualname": "TestKern.test_een_hard_afgebroken_programma",
+     "kind": "method",
+     "lines": [164, 169],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Een hard afgebroken programma.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::lees", "lines": [169]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".resolve", "pathlib.Path", "subprocess.run"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_dezelfde_datamap_in_een_exe",
+     "qualname": "TestKern.test_dezelfde_datamap_in_een_exe",
+     "kind": "method",
+     "lines": [171, 176],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Dezelfde datamap in een exe.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::pad", "lines": [172, 175]},
+      {"target": "leeravontuur/kern/paden.py::data_map", "lines": [176]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestScherm",
+   "qualname": "TestScherm",
+   "lines": [179, 269],
+   "bases": ["OuderBasis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Screens.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "onderwerpen",
+     "qualname": "TestScherm.onderwerpen",
+     "kind": "method",
+     "lines": [180, 181],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Onderwerpen.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::lees", "lines": [181]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_gebruikslog.py::TestScherm.test_elke_weg_geeft_een_regel", "lines": [202]},
+      {"caller": "tests/test_gebruikslog.py::TestScherm.test_leerstof_en_instaptoets", "lines": [208]}
+     ]
+    },
+    {
+     "name": "test_elke_weg_geeft_een_regel",
+     "qualname": "TestScherm.test_elke_weg_geeft_een_regel",
+     "kind": "method",
+     "lines": [183, 203],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Elke weg geeft een regel.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::lees", "lines": [203]},
+      {"target": "leeravontuur/kern/gebruikslog.py::pad", "lines": [195]},
+      {"target": "tests/test_gebruikslog.py::TestScherm.onderwerpen", "lines": [202]},
+      {"target": "tests/test_schermen.py::hm", "lines": [186]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.kinderen",
+       "lines": [197],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "o.zet_algemeen",
+       "lines": [198, 200],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [201],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".opslag", ".subTest", ".unlink", "json.dumps", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_leerstof_en_instaptoets",
+     "qualname": "TestScherm.test_leerstof_en_instaptoets",
+     "kind": "method",
+     "lines": [205, 211],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Leerstof en instaptoets.",
+     "calls": [
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [211]},
+      {"target": "tests/test_gebruikslog.py::TestScherm.onderwerpen", "lines": [208]},
+      {"target": "tests/test_schermen.py::hm", "lines": [207]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [207],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIsNotNone", ".opslag", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_alle_ids_zijn_bekend",
+     "qualname": "TestScherm.test_alle_ids_zijn_bekend",
+     "kind": "method",
+     "lines": [213, 217],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Alle ids zijn bekend.",
+     "calls": [
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::log_naam", "lines": [216, 217]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [215]},
+      {"target": "leeravontuur/terminal/schermen/eenheden.py::menu_id", "lines": [215]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIsNotNone"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_geen_naam_antwoord_of_score",
+     "qualname": "TestScherm.test_geen_naam_antwoord_of_score",
+     "kind": "method",
+     "lines": [219, 228],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Geen naam antwoord of score.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::pad", "lines": [224]},
+      {"target": "tests/test_gebruikslog.py::ruw", "lines": [227]},
+      {"target": "tests/test_schermen.py::hm", "lines": [221]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.kinderen",
+       "lines": [223],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "o.telling_per_vaardigheid",
+       "lines": [223],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.telling_per_vaardigheid"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [221],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertLessEqual", ".assertNotIn", ".assertTrue", ".opslag", ".read_text", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_stoppen_en_een_fout_eindigen_de_sessie",
+     "qualname": "TestScherm.test_stoppen_en_een_fout_eindigen_de_sessie",
+     "kind": "method",
+     "lines": [230, 233],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Stoppen en een fout eindigen de sessie.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::lees", "lines": [233]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [232],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".opslag"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_kind_merkt_niets_als_loggen_mislukt",
+     "qualname": "TestScherm.test_het_kind_merkt_niets_als_loggen_mislukt",
+     "kind": "method",
+     "lines": [235, 242],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Het kind merkt niets als loggen mislukt.",
+     "calls": [
+      {"target": "tests/test_schermen.py::hm", "lines": [237]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [238, 240],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIsNone", ".opslag", "OSError", "list", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_demokind_wordt_niet_gelogd",
+     "qualname": "TestScherm.test_een_demokind_wordt_niet_gelogd",
+     "kind": "method",
+     "lines": [244, 248],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Een demokind wordt niet gelogd.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::lees", "lines": [248]},
+      {"target": "tests/test_schermen.py::hm", "lines": [247]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.kinderen",
+       "lines": [246],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "o.zet_algemeen",
+       "lines": [246],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [247],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".opslag", "json.dumps"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_ouder_leraar_ziet_en_bewaart_het",
+     "qualname": "TestScherm.test_ouder_leraar_ziet_en_bewaart_het",
+     "kind": "method",
+     "lines": [250, 262],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Ouder leraar ziet en bewaart het.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::lees", "lines": [253, 262]},
+      {"target": "leeravontuur/kern/gebruikslog.py::pad", "lines": [258]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [251]},
+      {"target": "tests/test_schermen.py::hm", "lines": [252]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [252, 256],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertTrue",
+      ".ergens",
+      ".glob",
+      ".read_bytes",
+      "len",
+      "pathlib.Path",
+      "tempfile.TemporaryDirectory",
+      "unittest.mock.patch.dict"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_alles_wissen_wist_ook_het_log",
+     "qualname": "TestScherm.test_alles_wissen_wist_ook_het_log",
+     "kind": "method",
+     "lines": [264, 269],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Alles wissen wist ook het log.",
+     "calls": [
+      {"target": "leeravontuur/kern/gebruikslog.py::lees", "lines": [267, 269]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [265]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.kinderen",
+       "lines": [269],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [266, 268],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "ruw",
+   "qualname": "ruw",
+   "kind": "function",
+   "lines": [32, 33],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The raw lines of the log.",
+   "calls": [
+    {"target": "leeravontuur/kern/gebruikslog.py::pad", "lines": [33]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".read_text", "json.loads"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_gebruikslog.py::TestKern.test_bezig_hoogstens_een_keer_per_minuut", "lines": [69]},
+    {"caller": "tests/test_gebruikslog.py::TestKern.test_een_gewone_sessie", "lines": [56, 57]},
+    {"caller": "tests/test_gebruikslog.py::TestKern.test_wissen_en_kopie", "lines": [159, 162]},
+    {"caller": "tests/test_gebruikslog.py::TestScherm.test_geen_naam_antwoord_of_score", "lines": [227]}
+   ]
+  }
+ ]
+}

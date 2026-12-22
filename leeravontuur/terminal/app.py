@@ -11,6 +11,8 @@ from datetime import timedelta
 
 from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE
 from ..kern import feedback, foutlog, herhaling, klok, leerjaren, licentie, schermmaat, stopslot
+from ..kern import demo as DM
+from ..kern import gebruikslog as GL
 from ..kern import voor_jou as VJ
 from ..kern import voorstel as VS
 from ..kern.instellingen import Instellingen
@@ -74,6 +76,8 @@ class App:
         self.inst = replace(self.basis, **self.voorrang)
         self.s = Scherm(win, self.inst, kleuren)
         self.s.melder = self.melden  # F12 overal
+        self.gebruik = GL.Log()  # het gebruikslog (kern/gebruikslog.py): lokaal, zonder namen of scores
+        self.s.bij_toets = self.gebruik.bezig
         self.zet_klokvenster()
         self.ververs_licentie()
 
@@ -207,11 +211,26 @@ class App:
             kind, vast = vast or kies_kind(self), None
             if kind is not None:
                 self.activeer(kind)
-                self.voor_het_menu(vraag_moeilijk)  # een nieuw kind: één keer "Wat vind je moeilijk?"
-                self.voor_het_menu(instap_aanbieden)  # daarna één keer de instaptoets (vrijwillig)
-                with zonder_onderbreken(stopslot.heeft_slot(self.opslag, kind.id)):
-                    self.hoofdmenu()
+                try:
+                    self.log_kind()
+                    self.voor_het_menu(vraag_moeilijk)  # een nieuw kind: één keer "Wat vind je moeilijk?"
+                    self.voor_het_menu(instap_aanbieden)  # daarna één keer de instaptoets (vrijwillig)
+                    with zonder_onderbreken(stopslot.heeft_slot(self.opslag, kind.id)):
+                        self.hoofdmenu()
+                finally:
+                    self.gebruik.einde()
             self.startscherm()  # Esc op het titelscherm sluit het programma
+
+    def log_kind(self):
+        """Het gebruikslog begint een sessie voor dit kind (niet voor een demokind)."""
+        self.gebruik.begin(None if self.kind.id in DM.geladen(self.opslag) else self.kind.id)
+
+    def gelogd(self, id_, actie):
+        """actie, maar eerst het geopende onderwerp in het gebruikslog (▶ Verder gaat niet langs navigatie.start)."""
+        def doe():
+            self.gebruik.onderwerp(id_)
+            return actie()
+        return doe
 
     def voor_het_menu(self, stap):
         """Een scherm vóór het hoofdmenu (stap(app)), met hetzelfde vangnet als het hoofdmenu: een klik op de
@@ -302,6 +321,7 @@ class App:
                 if kind is None:
                     return
                 self.activeer(kind)
+                self.log_kind()
             try:
                 naam = self.inst.naam
                 info = []
@@ -546,7 +566,8 @@ class App:
                 vorm = vorm_naam(o, vorige["vorm"]).lower()
                 kr, d = self.kruimel_van(o.id)
                 return (f"{klein(o.naam)} · {vorm}",
-                        lambda: Oefenaar(self, kr, [o], d.label).start(o, vorige["vorm"], vorige["niveau"]))
+                        self.gelogd(CU.van_opslag(o.id)[0].id, lambda: Oefenaar(self, kr, [o], d.label).start(
+                            o, vorige["vorm"], vorige["niveau"])))
         if vorige.get("onderwerp") == "gemengd":
             from ..kern.reeks import DOMEIN_AANTAL, GEMENGD_AANTAL
             d = next((d for d in CU.domeinen() if d.id == vorige.get("domein")), None)
@@ -558,20 +579,22 @@ class App:
                 kr = [HOOFD, CU.vak_van(waar).label, waar.label] + ([o.label] if o else [])
                 eigen = menu and o and o.label != CU.GEMENGD  # Alle woorden; niet bij "Gemengd"
                 naam = klein(o.label) if eigen else f"{klein(d.label)} gemengd"
-                return f"{naam} · {DOMEIN_AANTAL} vragen", lambda: Gemengd(self, kr).domein(d.id, menu)
+                return (f"{naam} · {DOMEIN_AANTAL} vragen",
+                        self.gelogd(o.id if o else "gemengd", lambda: Gemengd(self, kr).domein(d.id, menu)))
             vak_ = next((v for v in CU.VAKKEN if v.id == vorige.get("vak")), None)
             if vak_:  # Door elkaar › Heel Frans (F8)
                 from .schermen.gemengd import Gemengd
                 o = CU.zoek(f"{vak_.id}.door_elkaar.alles")
                 d = CU.domein_van(o) if o else None
                 kr = [HOOFD, vak_.label] + ([d.label, o.label] if o else [])
-                return f"heel {vak_.label.lower()} door elkaar · {GEMENGD_AANTAL} vragen", \
-                    lambda: Gemengd(self, kr).vak(vak_.id)
+                return (f"heel {vak_.label.lower()} door elkaar · {GEMENGD_AANTAL} vragen",
+                        self.gelogd(o.id if o else "gemengd", lambda: Gemengd(self, kr).vak(vak_.id)))
             return f"gemengd oefenen · {GEMENGD_AANTAL} vragen", self.gemengd
         if vorige.get("onderwerp") == "eenheden":
             vorm = {"vrij": "vrij oefenen", "reeks": "reeks van 10", "tabel": "tabel-oefening"}[vorige["vorm"]]
             kr = self.kruimel_van(OMZETTEN.id)[0][:-1]
-            return f"eenheden · {vorm} · {vorige['soort'].lower()}", lambda: EH.maten_oefenaar(self, kr).hervat(vorige)
+            return (f"eenheden · {vorm} · {vorige['soort'].lower()}",
+                    self.gelogd(EH.menu_id(vorige), lambda: EH.maten_oefenaar(self, kr).hervat(vorige)))
         return None
 
     def _open_in_demo(self, vorige):
@@ -597,10 +620,12 @@ class App:
 
     def gemengd(self):
         from .schermen.gemengd import TITEL, Gemengd
+        self.gebruik.onderwerp("gemengd")
         Gemengd(self, [HOOFD, "Herhalen", TITEL]).open()
 
     def herhaalvragen(self):
         kr = [HOOFD, "Herhalen", "Mijn herhaalvragen"]
+        self.gebruik.onderwerp("herhalen")
         items = self.aan_de_beurt()[:10]
         if not items:
             self.s.lezer(kr, [("Vandaag is er niets te herhalen. Goed zo!", "goed"), ("", ""),
