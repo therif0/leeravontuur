@@ -589,6 +589,21 @@ class Opslag:
                       "VALUES (?, ?, ?, ?, ?, ?, ?)",
                       (_nieuw_id(), kind_id, klok.iso(t), klok.dag(t), int(punten), reden, sleutel))
 
+    def punten_dagen(self, kind_id, begin, van, tot):
+        """De dagen (JJJJ-MM-DD) met een regel in het logboek waarvan de sleutel zo begint (kern/regelmaat.py)."""
+        return {r[0] for r in self._lees("SELECT DISTINCT dag FROM punten WHERE kind_id = ? AND substr(sleutel, 1, ?) = ? "
+                                         "AND dag BETWEEN ? AND ?", (kind_id, len(begin), begin, van, tot))}
+
+    def oefentijd(self, kind_id, van, tot, hoogstens):
+        """{dag: milliseconden geoefend}; één antwoord telt hoogstens `hoogstens` mee."""
+        return dict(tuple(r) for r in self._lees(
+            "SELECT dag, SUM(MIN(MAX(tijd_ms, 0), ?)) FROM antwoorden WHERE kind_id = ? AND dag BETWEEN ? AND ? GROUP BY dag",
+            (hoogstens, kind_id, van, tot)))
+
+    def vorige_oefendag(self, kind_id, dag):
+        """De laatste dag vóór `dag` waarop dit kind oefende, of None."""
+        return self._een("SELECT MAX(dag) FROM antwoorden WHERE kind_id = ? AND dag < ?", (kind_id, dag), (None,))[0]
+
     # ---- opmerkingen (kern/feedback.py) ----------------------------------------
 
     def opmerking_toevoegen(self, kind_id, naam, bron, tekst, context, versie):

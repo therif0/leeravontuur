@@ -10,7 +10,7 @@ from dataclasses import replace
 from datetime import timedelta
 
 from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE
-from ..kern import feedback, foutlog, herhaling, klok, leerjaren, licentie, schermmaat, stopslot
+from ..kern import feedback, foutlog, herhaling, klok, leerjaren, licentie, regelmaat, schermmaat, stopslot
 from ..kern import demo as DM
 from ..kern import gebruikslog as GL
 from ..kern import instaptoets as IT
@@ -320,6 +320,7 @@ class App:
             try:
                 naam = self.inst.naam
                 info = []
+                regelmaat.begin(self.opslag, self.kind.id, self.inst)
                 from ..kern import winkel as W
                 for item in W.lever_pakjes(self.opslag, self.kind.id):
                     info.append(f"Je pakje is aangekomen: {item.naam}! Kijk in je kast.")
@@ -338,13 +339,13 @@ class App:
                                lambda: navigatie.spiekbrieven(self, [HOOFD, "Leerstof"])))
                 koppen[len(keuzes)] = "JIJ"
                 keuzes += [("Mijn avatar", "kast en schermkleuren", self.mijn_avatar),
-                           ("Winkel", "iets kopen met je punten", self.winkel)]
+                           ("Winkel", self.winkel_uitleg(), self.winkel)]
                 koppen[len(keuzes)] = ""
                 keuzes.append(("Stoppen", "terug naar het beginscherm", None))
                 k = self.s.menu([HOOFD], f"Hallo{' ' + naam if naam else ''}! Wat wil je doen?",
                                 [(label, uitleg) for label, uitleg, _ in keuzes], info=info,
                                 onder="F12 (of Fn + F12) = zeg het ons, overal: leuk, moeilijk of kapot?",
-                                extra=self.teken_avatar_menu,
+                                extra=self.teken_hoofdmenu,
                                 uitleg_tot=self.avatar_links(), koppen=koppen, grijs=grijs, esc="stoppen")
                 if k is None or keuzes[k][2] is None:  # Esc of Stoppen: naar het titelscherm
                     if stopslot.heeft_slot(self.opslag, self.kind.id) and not self.slotscherm():
@@ -444,19 +445,33 @@ class App:
         from . import avatar as AV
         return self.s.maat()[1] - AV.BREEDTE - 3
 
-    def teken_avatar_menu(self):
-        """Rechts in het hoofdmenu: de avatar en de punten."""
+    def teken_hoofdmenu(self):
+        """Onder "Hallo" de week (kern/regelmaat.py), rechts de avatar en de punten."""
+        w = regelmaat.week(self.opslag, self.kind.id, self.inst)
+        if w:
+            x = 4
+            for tekst, rol in regelmaat.regel(w):
+                self.s.put(4, x, tekst, rol)
+                x += len(tekst)
+        self.teken_avatar_menu(5 if w else 4)
+
+    def teken_avatar_menu(self, y):
+        """Rechts in het hoofdmenu: de avatar en de punten. Met de week erboven een rij lager (een hoed is tot boven)."""
         if not self.inst.avatar:
             return
         from . import avatar as AV
         h, w = self.s.maat()
         x = w - AV.BREEDTE - 2
-        AV.teken(self.s, 4, x, self.avatar_config(), "blij")
-        self.s.put(4 + AV.HOOGTE + 1, x, f"★ {self.opslag.punten_saldo(self.kind.id)} punten", "accent")
+        AV.teken(self.s, y, x, self.avatar_config(), "blij")
+        self.s.put(y + AV.HOOGTE + 1, x, f"★ {self.opslag.punten_saldo(self.kind.id)} punten", "accent")
 
     def mijn_avatar(self):
         from .schermen.winkel import AvatarSchermen
         AvatarSchermen(self).hub()
+
+    def winkel_uitleg(self):
+        nog = regelmaat.winkel_dicht(self.opslag, self.kind.id, self.inst)
+        return f"open na je dagdoel: nog {nog} min" if nog else "iets kopen met je punten"
 
     def winkel(self):
         from .schermen.winkel import AvatarSchermen

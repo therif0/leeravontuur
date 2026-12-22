@@ -3,6 +3,7 @@
 import time
 
 from . import punten as P
+from . import regelmaat
 
 
 class Sessie:
@@ -25,6 +26,7 @@ class Sessie:
         self.pot = pot            # een lopende reeks (kern/lopend.py): haar punten wachten tot ze af is, of None
         self.op_rij = pot.op_rij if pot else 0   # aantal juist na elkaar
         self.punten = pot.pot if pot else 0      # totaal in deze sessie (of in de pot)
+        self.regelmaat = []       # de teksten van een dagdoel of weekdoel dat in deze sessie gehaald werd
         self.al_bezig = 0         # seconden die al naar de vraag gingen vóór het programma dichtging
         self.met_punten = punten  # False: geen punten (later een examen, kern/reeks.Hulp)
 
@@ -66,6 +68,7 @@ class Sessie:
             p += P.BONUS_OP_RIJ
         self.laatste_punten = p
         self.punten += p
+        self.regelmaat += [tekst for _, tekst in regelmaat.na_antwoord(self.opslag, self.kind_id)]
         if self.na_antwoord:
             self.na_antwoord()
 

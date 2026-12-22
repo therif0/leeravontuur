@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 
-from . import catalogus, herhaling, klok, leerjaren, vaardigheden
+from . import catalogus, herhaling, klok, leerjaren, regelmaat, vaardigheden
 from . import snelrekenen as SR
 
 DAGEN = ["ma", "di", "wo", "do", "vr", "za", "zo"]
@@ -97,6 +97,8 @@ class Rapport:
     snelstatus: list = field(default_factory=list)    # [(snelrekenen.<soort>, status, aantal, laatst, pct)]
     herhaalbak: int = 0
     herhaal_vandaag: int = 0
+    minuten: dict = field(default_factory=dict)       # "JJJJ-MM-DD" -> minuten geoefend (zoals het dagdoel telt)
+    weken: list = field(default_factory=list)         # [(maandag, gehaalde dagen, weekdoel?)] (kern/regelmaat.py)
 
     @property
     def procent(self):
@@ -109,6 +111,10 @@ def maak_rapport(opslag, kind, periode):
     # de status telt snelrekenen apart (zoals PER ONDERWERP): een snelle ronde verandert de gewone status niet
     r.status = herhaling.overzicht(opslag, kind.id, list(vaardigheden.REGISTER.values()), zonder_modi=SNEL)
     r.snelstatus = herhaling.overzicht_sessies(opslag, kind.id, [SR.vaardigheid(s) for s in SR.SOORTEN])
+    van, tot = periode.van, periode.tot
+    r.minuten = {dag: ms // 60000 for dag, ms in
+                 opslag.oefentijd(kind.id, van.isoformat(), tot.isoformat(), regelmaat.MAX_MS).items()}
+    r.weken = regelmaat.rapport_weken(opslag, kind.id, van, tot)
     r.herhaalbak = len(opslag.herhaalbak(kind.id))
     r.herhaal_vandaag = len(herhaling.aan_de_beurt(opslag, kind.id))
     # snelrekenen telt apart: een snelrekensom is bewaard met de vaardigheid van de vraag (bv. de tafels), de sessie
@@ -239,7 +245,13 @@ def regels(r, indeling=None):
         n, j = r.per_dag[dag]
         d = date.fromisoformat(dag)
         uit.append((f"  {DAGEN[d.weekday()]} {d.strftime('%d/%m')}  {_balk(j, n)}  "
-                    f"{n:3d} {'vraag ' if n == 1 else 'vragen'}  {round(100 * j / n):3d} % juist", ""))
+                    f"{n:3d} {'vraag ' if n == 1 else 'vragen'}  {round(100 * j / n):3d} % juist  "
+                    f"{r.minuten.get(dag, 0):3d} min", ""))
+    if r.weken:
+        uit += [("", ""), ("DAGDOEL PER WEEK", "accent")]
+        for m, n, klaar in r.weken:
+            uit.append((f"  week van {m.strftime('%d/%m')}  {n} {'dag ' if n == 1 else 'dagen'} gehaald"
+                        + ("  ✔ weekdoel" if klaar else ""), ""))
     uit += [("", ""), ("PER ONDERWERP", "accent")]
     if indeling is None:
         for bron, pv in sorted(r.per_vaardigheid.items(), key=lambda x: -x[1]["aantal"]):

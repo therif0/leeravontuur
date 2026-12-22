@@ -45,7 +45,7 @@ je over?" Vanaf het 5de leerjaar is er soms **korting** (10 %, 20 %, 25 %, 50 %;
 - **Juist**: het item zit meteen in je kast, en je mag het aantrekken.
 - **Fout**: "Ben je zeker?" en nog één kans.
 - **Nog eens fout**: een **mini-lesje** met de uitleg, en dan een ludieke straf die de ouder kiest
-  ([ouder/leraar](ouderdeel.md) → Kinderen → "Winkel: 2x een foute som"):
+  ([ouder/leraar](ouderdeel.md) → Kinderen → Dagdoel en winkel → "Winkel: 2x een foute som"):
 
   | Straf | Wat er gebeurt |
   |---|---|

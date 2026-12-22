@@ -77,6 +77,12 @@ class Instellingen:
     # de korte check na 6 weken (kern/instaptoets.py): niet vóór deze dag opnieuw vragen (JJJJ-MM-DD, of "")
     check_later: str = ""
 
+    # regelmaat (kern/regelmaat.py): het dagdoel in minuten (0 = uit), vanaf welke dag het telt, en of de winkel pas
+    # opengaat als het gehaald is
+    dagdoel: int = 20
+    dagdoel_sinds: str = ""
+    winkel_na_doel: bool = False
+
     def leerjaar_voor(self, vak_id):
         """Het leerjaar voor dit vak: het eigen leerjaar van dat vak, anders het leerjaar van het kind."""
         return self.leerjaar_vak.get(vak_id) or self.leerjaar
@@ -126,6 +132,10 @@ class Instellingen:
             self.instap_klaar = False
         if not isinstance(self.check_later, str):
             self.check_later = ""
+        if isinstance(self.dagdoel, bool) or self.dagdoel not in (0, 10, 20, 30, 40):   # regelmaat.KEUZES
+            self.dagdoel = std.dagdoel
+        if not isinstance(self.dagdoel_sinds, str):
+            self.dagdoel_sinds = ""
         if not isinstance(self.leerjaar_vak, dict):
             self.leerjaar_vak = {}
         self.leerjaar_vak = {v: j for v, j in self.leerjaar_vak.items() if isinstance(v, str) and j in LEERJAREN}
@@ -136,7 +146,7 @@ class Instellingen:
         from .frans.uit_het_hoofd import schoon   # hier: de kern van Frans laadt pas als het nodig is
         self.eigen_tekst = schoon([r for r in self.eigen_tekst if isinstance(r, str)])
         for veld in ("timer_zichtbaar", "avatar", "animaties", "klokvenster", "plaatswaarden", "rustig", "stoppen_slot",
-                     "nieuwe_schermen"):
+                     "nieuwe_schermen", "winkel_na_doel"):
             if not isinstance(getattr(self, veld), bool):
                 setattr(self, veld, getattr(std, veld))
         return self

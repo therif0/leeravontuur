@@ -4,7 +4,8 @@ import curses
 import textwrap
 from datetime import date
 
-from ...kern import feedback, foutlog, klok, leerjaren, licentie, rapporten, reeks, stopslot, wachtwoord
+from ...kern import (feedback, foutlog, klok, leerjaren, licentie, rapporten, reeks, regelmaat, stopslot,
+                     wachtwoord)
 from ...kern import gebruikslog as GL
 from ...kern import voor_jou as VJ
 from ...kern import voorstel as VS
@@ -631,7 +632,7 @@ class Ouderdeel:
                      ("Stoppen op slot", "ja: start meteen bij dit kind" if stopslot.heeft_slot(self.o, kind.id)
                       else "nee"),
                      ("Gemengd oefenen", gemengd_waarde(inst)),
-                     ("Winkel: 2x een foute som", STRAFFEN[inst.winkel_straf]),
+                     ("Dagdoel en winkel", self.dagdoel_waarde(inst)),
                      ("Gegevens exporteren", "alle antwoorden (CSV + JSON)"),
                      ("Alles van dit kind wissen", "")]
             if not melding and inst.moeilijk:  # de eerste start: wat het kind zelf moeilijk vindt
@@ -663,16 +664,48 @@ class Ouderdeel:
             elif sel == 6:
                 melding = self.gemengd_oefenen(kr + [kind.naam], kind)
             elif sel == 7:
-                straffen = list(STRAFFEN)
-                inst.winkel_straf = straffen[(straffen.index(inst.winkel_straf) + 1) % len(straffen)]
-                self.o.bewaar_instellingen(kind.id, inst)
-                melding = "Wat er gebeurt als je kind 2 keer een foute som maakt bij het kopen."
+                self.dagdoel_en_winkel(kr + [kind.naam], kind)
             elif sel == 8:
                 melding = self.exporteer_alles(kind)
             elif sel == 9:
                 if self.wissen(kr + [kind.naam], kind):
                     return
             self.app.herlaad_kind()
+
+    # ---- dagdoel en winkel (kern/regelmaat.py, 1.4.0) ------------------------------------------
+
+    @staticmethod
+    def dagdoel_waarde(inst):
+        uit = f"{inst.dagdoel} minuten per dag" if inst.dagdoel else "geen dagdoel"
+        return uit + (" · winkel daarna open" if inst.dagdoel and inst.winkel_na_doel else "")
+
+    def dagdoel_en_winkel(self, kr, kind):
+        """Hoeveel minuten per dag, of de winkel daarop wacht, en wat er gebeurt bij een foute som in de winkel."""
+        kr = kr + ["Dagdoel en winkel"]
+        uitleg = [f"Dagdoel gehaald = {regelmaat.PUNTEN_DAG} punten, {regelmaat.DAGEN_PER_WEEK} dagen in een week = nog eens "
+                  f"{regelmaat.PUNTEN_WEEK}. Wegblijven kost niets.",
+                  "Enkel de tijd van de antwoorden telt, hoogstens 3 minuten per vraag.",
+                  "Wat er gebeurt als je kind 2 keer een foute som maakt bij het kopen."]
+        sel = 0
+        while True:
+            inst = self.o.instellingen_van(kind.id)
+            items = [("Dagdoel", regelmaat.keuze_tekst(inst.dagdoel)),
+                     ("Winkel pas open na het dagdoel", "ja" if inst.winkel_na_doel else "nee"),
+                     ("Winkel: 2x een foute som", STRAFFEN[inst.winkel_straf])]
+            sel = self.lijst(kr, f"Dagdoel en winkel van {kind.naam}", items, sel, uitleg[0 if sel is None else sel])
+            if sel is None:
+                return
+            if sel == 0:
+                k = self.s.menu(kr, "Hoeveel minuten per dag?", [(regelmaat.keuze_tekst(m), "") for m in regelmaat.KEUZES],
+                                start=regelmaat.KEUZES.index(inst.dagdoel), info=[uitleg[1]])
+                if k is not None:
+                    regelmaat.zet_doel(inst, regelmaat.KEUZES[k])
+            elif sel == 1:
+                inst.winkel_na_doel = not inst.winkel_na_doel
+            else:
+                straffen = list(STRAFFEN)
+                inst.winkel_straf = straffen[(straffen.index(inst.winkel_straf) + 1) % len(straffen)]
+            self.o.bewaar_instellingen(kind.id, inst)
 
     # ---- leerjaar en niveau (stap 3, kern/voorstel.py) -----------------------------------------
 

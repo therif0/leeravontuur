@@ -67,6 +67,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         self.bij_antwoord = None  # speel: wat er samen met het antwoord bewaard wordt (resultaat, herhaalbak, stand)
         self.speelt_af = False  # de bewaarde toetsen van een vraag worden afgespeeld (vraag_lus)
         self._af_te_spelen = []
+        self.regelmaat = []   # dagdoel of weekdoel gehaald tijdens de laatste reeks (kern/regelmaat.py)
         self.in_een_keer = 0  # de bonus "in één keer" van de laatste reeks
 
     # ---- niveau en start ------------------------------------------------------------
@@ -422,6 +423,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         resultaten = lp.resultaten() if lp else []
         self.totaal = len(vragen)
         self.verdiend = self.in_een_keer = 0
+        self.regelmaat = []
         gesteld = [(r["o"], r["v"]) for r in resultaten]  # wat echt gesteld werd (Maten maakt een vraag pas op tijd)
         nieuw = {}
 
@@ -464,6 +466,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                 raise
             finally:
                 self.bij_antwoord = None
+                self.regelmaat = ses.regelmaat
                 self.verdiend = lp.pot if lp else ses.punten  # ook bij stoppen: de punten van wat al gedaan is
                 for o in {id(o): o for o, _ in gesteld}.values():  # niet elk onderwerp erft van Onderwerp (Maten)
                     if klaar := getattr(o, "reeks_klaar", None):
@@ -606,6 +609,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                            f"{self.app.opslag.punten_saldo(self.app.kind.id)}.", "accent"))
         if self.in_een_keer:
             regels.append((f"In één keer afgemaakt: {self.in_een_keer} punten extra (al meegeteld).", "goed"))
+        regels += [(f"★ {tekst}", "goed") for tekst in self.regelmaat]
         if self.app.inst.timer_zichtbaar and totaal:
             gem = round(sum(r['tijd'] for r in resultaten) / totaal / 1000)
             regels.append((f"Gemiddeld {seconden(gem)} per vraag.", "info"))
