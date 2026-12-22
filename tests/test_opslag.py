@@ -21,7 +21,7 @@ class TestSchema(unittest.TestCase):
             pad = Path(tmp) / "test.db"
             o = Opslag(pad)
             self.assertEqual(o.versie, len(MIGRATIES))
-            kind = o.nieuw_kind("Imrane", "5")
+            kind = o.nieuw_kind("Mila", "5")
             o.sluit()
             o2 = Opslag(pad)  # opnieuw openen verandert niets
             self.assertEqual(o2.versie, len(MIGRATIES))
@@ -34,12 +34,12 @@ class TestKinderen(unittest.TestCase):
         self.o = Opslag()
 
     def test_nieuw_kind_en_instellingen(self):
-        a = self.o.nieuw_kind("Imrane", "5")
+        a = self.o.nieuw_kind("Mila", "5")
         b = self.o.nieuw_kind("Amira", "3")
         self.assertNotEqual(a.id, b.id)
-        self.assertEqual([k.naam for k in self.o.kinderen()], ["Amira", "Imrane"])  # op naam
+        self.assertEqual([k.naam for k in self.o.kinderen()], ["Amira", "Mila"])  # op naam
         inst = self.o.instellingen_van(a.id)
-        self.assertEqual((inst.naam, inst.leerjaar, inst.thema), ("Imrane", "5", "standaard"))
+        self.assertEqual((inst.naam, inst.leerjaar, inst.thema), ("Mila", "5", "standaard"))
         inst.thema, inst.muis, inst.leerjaar = "rood-groen", False, "6"
         self.o.bewaar_instellingen(a.id, inst)
         terug = self.o.instellingen_van(a.id)
@@ -57,7 +57,7 @@ class TestKinderen(unittest.TestCase):
 class TestAntwoorden(unittest.TestCase):
     def setUp(self):
         self.o = Opslag()
-        self.kind = self.o.nieuw_kind("Imrane", "5")
+        self.kind = self.o.nieuw_kind("Mila", "5")
 
     def tearDown(self):
         klok.zet(None)
@@ -127,11 +127,11 @@ class TestOpenen(unittest.TestCase):
 
     def test_overzetten_uit_fase_1(self):
         json_pad = instellingen.pad()
-        json_pad.write_text(json.dumps({"naam": "Imrane", "leerjaar": "5", "thema": "contrast",
+        json_pad.write_text(json.dumps({"naam": "Mila", "leerjaar": "5", "thema": "contrast",
                                         "typrichting": -1}), encoding="utf-8")
         o = Opslag.open()
         kinderen = o.kinderen()
-        self.assertEqual([k.naam for k in kinderen], ["Imrane"])
+        self.assertEqual([k.naam for k in kinderen], ["Mila"])
         inst = o.instellingen_van(kinderen[0].id)
         self.assertEqual((inst.thema, inst.typrichting), ("contrast", -1))
         self.assertEqual(o.algemeen("laatste_kind"), kinderen[0].id)

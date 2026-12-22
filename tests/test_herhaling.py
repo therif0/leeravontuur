@@ -20,7 +20,7 @@ ID = E.OMZETTEN.id
 class TestHerhaalbak(unittest.TestCase):
     def setUp(self):
         self.o = Opslag()
-        self.kind = self.o.nieuw_kind("Imrane", "5")
+        self.kind = self.o.nieuw_kind("Mila", "5")
         klok.zet(DAG)
 
     def tearDown(self):

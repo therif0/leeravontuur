@@ -1,4 +1,4 @@
-"""Voor jou: wat het kind zegt (Wat vind je moeilijk?) naast wat het programma meet (werk/verkoopklaar.md, stap 1).
+"""Voor jou: wat het kind zegt (Wat vind je moeilijk?) naast wat het programma meet (werk/afgewerkt/verkoopklaar.md, stap 1).
 
 Per domein (een thema van Gemengd oefenen) telt het programma de antwoorden van de laatste DAGEN dagen. Te weinig
 antwoorden = nog niet bekend. Daaruit komen:

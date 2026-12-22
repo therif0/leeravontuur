@@ -1,4 +1,4 @@
-"""De eerste start (onboarding, werk/verkoopklaar.md): eerst ouder/leraar, dan het kind.
+"""De eerste start (onboarding, werk/afgewerkt/verkoopklaar.md): eerst ouder/leraar, dan het kind.
 
 1. **Elke installatie** die de eerste start nog niet deed (ook een bestaande, de ontwikkelaar 21/12): welkom, ouder
    of leraar, het wachtwoord, de kinderen. Is er al een wachtwoord, dan vraagt het programma dat eerst (een kind kan

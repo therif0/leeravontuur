@@ -124,31 +124,31 @@ class Basis(unittest.TestCase):
 class TestStart(Basis):
     def test_eerste_start_maakt_kind(self):
         o = self.opslag(onboarding=False)
-        scherm, app = self.speel([OK, ESC, *"Imrane", OK, OK, ESC, ESC], opslag=o)  # Esc = de eerste start overslaan
+        scherm, app = self.speel([OK, ESC, *"Mila", OK, OK, ESC, ESC], opslag=o)  # Esc = de eerste start overslaan
         self.assertTrue(self.ergens(scherm, "Solve It Now"))
-        self.assertTrue(self.ergens(scherm, "Hallo Imrane!"))
+        self.assertTrue(self.ergens(scherm, "Hallo Mila!"))
         kinderen = o.kinderen()
-        self.assertEqual([(k.naam, k.leerjaar) for k in kinderen], [("Imrane", "5")])
+        self.assertEqual([(k.naam, k.leerjaar) for k in kinderen], [("Mila", "5")])
         self.assertEqual(o.algemeen("laatste_kind"), kinderen[0].id)
 
     def test_tweede_start_kiest_laatste_kind(self):
-        o = self.opslag(("Amira", "3"), ("Imrane", "5"))
-        o.zet_algemeen("laatste_kind", next(k.id for k in o.kinderen() if k.naam == "Imrane"))
+        o = self.opslag(("Amira", "3"), ("Mila", "5"))
+        o.zet_algemeen("laatste_kind", next(k.id for k in o.kinderen() if k.naam == "Mila"))
         scherm, app = self.speel([OK, OK, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Wie ben jij?"))
-        self.assertEqual(app.kind.naam, "Imrane")
+        self.assertEqual(app.kind.naam, "Mila")
 
     def test_dubbele_naam(self):
-        o = self.opslag(("Imrane", "5"))
-        scherm, _ = self.speel([OK, "2", *"imrane", OK, ESC], opslag=o)
-        self.assertTrue(self.ergens(scherm, "Er is al iemand die imrane heet"))
+        o = self.opslag(("Mila", "5"))
+        scherm, _ = self.speel([OK, "2", *"mila", OK, ESC], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Er is al iemand die mila heet"))
 
     def test_wissel_van_kind_met_eigen_instellingen(self):
         """Wisselen gaat via Stoppen → het titelscherm → Wie ben jij? (0.23: geen "Wissel van kind" meer)."""
-        o = self.opslag(("Amira", "3", {"thema": "rood-groen"}), ("Imrane", "5"))
-        scherm, app = self.speel([OK, "1", hm("Stoppen"), OK, "2"], opslag=o)  # Amira, dan Imrane
+        o = self.opslag(("Amira", "3", {"thema": "rood-groen"}), ("Mila", "5"))
+        scherm, app = self.speel([OK, "1", hm("Stoppen"), OK, "2"], opslag=o)  # Amira, dan Mila
         self.assertTrue(self.ergens(scherm, "Hallo Amira!"))
-        self.assertEqual(app.kind.naam, "Imrane")
+        self.assertEqual(app.kind.naam, "Mila")
         self.assertEqual(app.inst.thema, "standaard")
         self.assertEqual(app.inst.leerjaar, "5")
 
@@ -223,7 +223,7 @@ class TestVenster(Basis):
 
     def test_alleen_bij_het_opstarten(self):
         """Stoppen → het titelscherm: daar komt het scherm Venster niet meer."""
-        o = self.opslag(("Amira", "3"), ("Imrane", "5"))
+        o = self.opslag(("Amira", "3"), ("Mila", "5"))
         scherm, _ = self.speel_maat([OK, OK, "1", hm("Stoppen"), OK, "2"], opslag=o)
         self.assertTrue(self.ergens(scherm, "Hallo Amira!"))
         titel = self.eerste(scherm, self.TITEL)

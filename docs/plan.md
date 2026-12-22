@@ -3,7 +3,7 @@
 ## Context
 
 ### Waar het begon
-Het eerste programma (`oefeningen.py`, ±900 regels, één bestand, curses) oefende lengte en massa. Imrane
+Het eerste programma (`oefeningen.py`, ±900 regels, één bestand, curses) oefende lengte en massa. Het testkind
 (**5de leerjaar**, Vlaanderen) vond het superleuk. De ontwikkelaar wilde er een volwaardig leerprogramma van maken:
 - rekenen in de volle breedte, met een echt leerproces per onderwerp, hoofdrekenen en snelrekenen
 - vraagstukken met een kladblad en grondige uitleg waarom iets juist of fout is
@@ -37,7 +37,7 @@ structuur van 0.20 waren verouderd; ze staan in de geschiedenis van git.)
 ## Eerlijke inschatting (ook wat minder goed is)
 - **De omvang is groot.** Het werd ruim 15× het eerste programma, gebouwd in 20+ kleine versies waarbij
   **na elke versie iets bruikbaars werkt**: eerst het fundament (accounts, opslag, rapport, geschiedenis), dan
-  onderwerp per onderwerp. Dat blijft zo voor Taal en Frans. Wat Imrane op school nodig heeft, kan voorgaan.
+  onderwerp per onderwerp. Dat blijft zo voor Taal en Frans. Wat het testkind op school nodig heeft, kan voorgaan.
 - **De terminal is een sterkte én een grens.** Rekenen, spelling, grammatica en woordenschat werken er uitstekend
   (snel, geen afleiding, toetsenbord). Zonder afbeeldingen en geluid zijn sommige dingen wel beperkt:
   - **Geen computerstem.** Robotstemmen zijn niet leuk voor een kind. **Dictees worden afgedrukt** en de ouder leest
@@ -329,7 +329,7 @@ Er zijn ingebouwde woordenschatpakketten per thema. Net als bij Nederlands kan d
      is het gewoon van buiten leren met de herhaalbak.
    - **Je → j'** voor een klinker (*j'ai*, *j'habite*) wordt apart geoefend.
 3. **Korte zinnetjes:**
-   - **Zinnen bouwen** met woordblokjes in de juiste volgorde (*Je / m'appelle / Imrane*).
+   - **Zinnen bouwen** met woordblokjes in de juiste volgorde (*Je / m'appelle / Mila*).
    - Korte zinnen **vertalen** (NL → FR en FR → NL), met flexibele controle (meerdere juiste antwoorden mogelijk).
    - Een **gatenzin**: het juiste werkwoord of woord invullen.
    - **Vragen en antwoorden** (*Comment tu t'appelles ? → Je m'appelle …*), een eerste stap naar gesprekjes.
@@ -512,11 +512,11 @@ maar als **pixel-art**:
 ---
 
 ## M. Volgend schooljaar: niveaus schuiven mee
-**Ja: als Imrane in het 6de zit, wordt Heel moeilijk het 2de middelbaar.**
+**Ja: als het testkind in het 6de zit, wordt Heel moeilijk het 2de middelbaar.**
 - Het **leerjaar** staat in het profiel van het kind, niet in de code. De niveaus zijn een **verschuiving**
   tegenover dat leerjaar (−1, 0, +1, +2).
 - **Schooljaarwissel:** vanaf 1 september vraagt het programma (in het ouderdeel en bij de eerste start):
-  "*Zit Imrane nu in het 6de leerjaar?* [Ja] [Aanpassen]". Dubbelen of een sprong kan dus ook.
+  "*Zit het kind nu in het 6de leerjaar?* [Ja] [Aanpassen]". Dubbelen of een sprong kan dus ook.
 - **Wat blijft:** alle geschiedenis, de beheersing per vaardigheid, de herhaalbak, de punten en de avatar.
   Wat hij al beheerst, gaat naar onderhoud. Wat nieuw is in het 6de, krijgt de status "nog niet gezien".
 - **Rapporten per schooljaar**, met een vergelijking: "*5de lj: breuken 78 % → 6de lj: 85 %*".
@@ -620,7 +620,7 @@ Wat beslist is, staat hier op één plek; de uitwerking staat in de code, `CLAUD
   nieuwe ideeën.
 
 ## Fasen (elk apart getest, gedemonstreerd en gepusht; na elke fase werkt alles)
-Kleine fasen, zodat Imrane snel nieuwe dingen krijgt en de ontwikkelaar tussendoor kan bijsturen. De volgorde schoof
+Kleine fasen, zodat het testkind snel nieuwe dingen krijgt en de ontwikkelaar tussendoor kan bijsturen. De volgorde schoof
 onderweg (wat hij op school nodig had, ging voor). Status: **✔** klaar (met versie) · **▶** nu of volgende ·
 **·** gepland · **◐** deels.
 
@@ -695,7 +695,7 @@ T2, Taal 2–4 en Frans 1–2 gaan op in "Taal L1–L6" en "Frans".
 | ◐ | 27 | **Publicatie** | de licentie (CC BY-NC-SA 4.0) is er; nog: `pipx`-pakket, kant-en-klare programma's via GitHub Actions, dekkingsrapport, inhoudspakketten met versies, "Over"-scherm |
 
 Elke nieuwe fase voegt ook passende **winkelitems en avatar-reacties** toe (bv. een rekenmachine-bril na Cijferen).
-De volgorde kan verschuiven als Imrane iets dringend nodig heeft voor school.
+De volgorde kan verschuiven als het testkind iets dringend nodig heeft voor school.
 
 ## Verificatie
 - `python -m unittest`:

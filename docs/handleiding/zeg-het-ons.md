@@ -17,7 +17,11 @@ gegevensmap; die blijven zichtbaar.)
 Druk **F12**, waar je ook bent: in het menu, of midden in een oefening. Er komt een berichtvak: typ wat er misloopt of
 wat je wil zeggen, en druk Enter. Het programma bewaart ook **waar je was en wat er op het scherm stond**, en in een
 oefening ook het onderwerp en de vraag. Zo kan wie het programma maakt precies zien over welke vraag het gaat. `Esc` =
-niets bewaren; je komt terug in je oefening zoals ze was, en de tijd van de vraag liep niet door. De ouder leest alles in het [ouder/leraar](ouderdeel.md#opmerkingen) → **Opmerkingen** en kan het
-doorgeven aan wie het programma maakt.
+niets bewaren; je komt terug in je oefening zoals ze was, en de tijd van de vraag liep niet door.
+
+![Melden met F12](beelden/melden.svg)
+
+De ouder of leraar leest alles bij [Ouder/leraar](ouderdeel.md#opmerkingen) → **Opmerkingen** en kan het doorgeven aan wie
+het programma maakt.
 
 > **Voor het kind:** Vind je iets saai, te moeilijk of kapot? Schrijf het hier. Zo wordt het programma beter.

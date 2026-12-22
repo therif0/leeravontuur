@@ -110,7 +110,7 @@ dubbelklikbestand per systeem: `leeravontuur-win.bat`, `leeravontuur-linux.sh` (
   - de automatische stukken bijwerken met `python3 docs/tools/handleiding.py`; `tests/test_handleiding.py` wordt rood
     als iets ontbreekt;
   - de schermafdrukken (`python3 docs/tools/schermafdrukken.py [naam…]`, tmux nodig, beelden in
-    `docs/tools/scenarios.py`) zijn verouderd en worden pas in het handleidingproject opnieuw gemaakt.
+    `docs/tools/scenarios.py`) tonen het voorbeeldkind Mila; bij een nieuw scherm alleen die beelden opnieuw maken.
 - Na een nieuwe versie doorloopt de ontwikkelaar `docs/testlijst.md`; opmerkingen van het kind staan in `feedback.txt`
   (ouderdeel › Opmerkingen).
 

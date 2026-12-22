@@ -631,8 +631,7 @@ class Ouderdeel:
                      ("Gegevens exporteren", "alle antwoorden (CSV + JSON)"),
                      ("Alles van dit kind wissen", "")]
             if not melding and inst.moeilijk:  # de eerste start: wat het kind zelf moeilijk vindt
-                from .gemengd import themas
-                labels = themas()[2]
+                labels = {d.id: curriculum.domein_naam(d) for d in curriculum.domeinen()}
                 melding = f"{kind.naam} vindt moeilijk: " + ", ".join(labels.get(t, t) for t in inst.moeilijk)
             sel = self.lijst(kr + [kind.naam], f"Instellingen van {kind.naam}", items, sel, melding)
             melding = ""

@@ -5,7 +5,7 @@ komen. Dit bestand beschrijft de bundel en doet een voorstel; er wordt niets geb
 De PDF zelf staat niet in de repo (7,5 MB, en niet door ons gemaakt): zeg het als ze er toch in moet.
 
 ## De bundel
-**"Rekentaal. Oefenbundel voor Imrane"**, 16 bladen (deze selectie): 10 dagen, 8 leerkaarten, elke dag ± een kwartier.
+**"Rekentaal. Oefenbundel"**, 16 bladen (deze selectie): 10 dagen, 8 leerkaarten, elke dag ± een kwartier.
 De oplossingen staan volgens het titelblad op 2 laatste bladen die in deze selectie ontbreken.
 
 - **Titelblad:** de werkwijze in 5 stappen (1 dagblad per dag · eerst de leerkaart hardop lezen en van buiten leren ·

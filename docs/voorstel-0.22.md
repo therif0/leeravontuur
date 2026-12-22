@@ -14,9 +14,9 @@ Kies gerust in een reactie op de PR, bv. "1 bouwen, 2 anders: …, 3 bouwen, 4 l
 **Nu:** Ouders › Punten › kind toont alleen de punten en een reden. Wat de vraag was en wat het kind antwoordde,
 staat er niet bij:
 ```text
- Leeravontuur › Ouders › Punten › Imrane
+ Leeravontuur › Ouders › Punten › Mila
 
-    Imrane heeft 30 punten.
+    Mila heeft 30 punten.
 
     LAATSTE WIJZIGINGEN
       25/10 16:49    +10  juist antwoord
@@ -25,9 +25,9 @@ staat er niet bij:
 
 **Voorstel A: in Punten de vraag erbij** (wat bij elk punt hoort):
 ```text
- Leeravontuur › Ouders › Punten › Imrane
+ Leeravontuur › Ouders › Punten › Mila
 
-    Imrane heeft 30 punten.
+    Mila heeft 30 punten.
 
     LAATSTE WIJZIGINGEN
       25/10 16:49    +10  juist antwoord · Omtrek: rechthoek op het rooster
@@ -55,9 +55,9 @@ staat er niet bij:
 geven). Met ↑↓ kies je een antwoord; **Enter** toont de details, **H** steekt de vraag in de herhaalbak (het kind
 krijgt ze morgen terug, met nieuwe getallen):
 ```text
- Leeravontuur › Ouders › Antwoorden › Imrane
+ Leeravontuur › Ouders › Antwoorden › Mila
 
-    Laatste antwoorden van Imrane (nieuwste eerst)             [D] per dag
+    Laatste antwoorden van Mila (nieuwste eerst)             [D] per dag
 
     25/10 18:50  ✘  Meetkunde · Oppervlakte   jij: 1          juist: 12 cm²
     25/10 18:40  ✘  Meetkunde · Omtrek        jij: 1          juist: 16 cm
@@ -82,7 +82,7 @@ krijgt ze morgen terug, met nieuwe getallen):
 ```
 Details van één antwoord:
 ```text
- Leeravontuur › Ouders › Antwoorden › Imrane › 24/10 18:02
+ Leeravontuur › Ouders › Antwoorden › Mila › 24/10 18:02
 
     Tafels · Normaal (5de leerjaar) · reeks van 10
 

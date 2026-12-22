@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 759,
- "source_sha256": "265cf94f7b865945359658f6fb5a6c61be3733b4d00dd7a5fd8b82210302f4aa",
+ "source_sha256": "898ba804b6e4a3288b69bd314f5703c76c417426660470394be0af4fdb3b3901",
  "purpose": "The terminal app: the start screen, the main menu, the active child with their settings, the safety net for errors, and the Herhalen menus.",
  "details": "App.start decides the first screen: with the lock on Stoppen (stopslot) it goes straight to that child; otherwise title screen, 'Wie ben jij?' (kinderen.kies_kind), main menu, and back to the title screen on Stoppen; Esc on the title screen exits the program. The main menu (hoofdmenu) is built from the curriculum plus fixed items in groups (Verder, Herhalen; VAKKEN with Leerstof; JIJ with avatar and shop; FEEDBACK; Stoppen). Any exception in a screen is caught by App.oeps (logged to fouten.log, the child is reassured and returns to the menu; three errors within a minute exit; LEERAVONTUUR_DEBUG=1 re-raises). Settings: the active child's settings, with start arguments overriding them for the session without being stored (voorrang). The clock window (terminal/venster.py) is started or stopped by zet_klokvenster. 'Verder' continues the last exercise stored per child, and first offers to repeat when the last one was finished and repeat questions are due.",
  "module_docstring": "De terminal-app: startscherm en hoofdmenu (de vakken komen uit het leerplan: terminal/curriculum).",
@@ -1714,7 +1714,8 @@
      "docstring": "Eén keer per domein zolang het programma loopt: het kind krijgt niet telkens dezelfde vraag.",
      "explanation": "Offers the challenge once per domain per run.",
      "calls": [
-      {"target": "leeravontuur/terminal/app.py::App.open_uitdaging", "lines": [552]}
+      {"target": "leeravontuur/terminal/app.py::App.open_uitdaging", "lines": [552]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [550]}
      ],
      "unresolved_calls": [
       {
@@ -1833,6 +1834,7 @@
       {"target": "leeravontuur/kern/klok.py::dag", "lines": [595]},
       {"target": "leeravontuur/kern/klok.py::nu", "lines": [595]},
       {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [597]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [596]},
       {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [596]}
      ],
      "unresolved_calls": [
@@ -1951,6 +1953,7 @@
       {"target": "leeravontuur/kern/klok.py::nu", "lines": [624]},
       {"target": "leeravontuur/kern/voorstel.py::jaren", "lines": [631]},
       {"target": "leeravontuur/kern/voorstel.py::niveaus", "lines": [629]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [626]},
       {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [625]}
      ],
      "unresolved_calls": [

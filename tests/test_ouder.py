@@ -202,12 +202,12 @@ class TestTimer(OuderBasis):
 class TestZegHetOns(OuderBasis):
     def test_opmerking_bewaren_en_lezen(self):
         from leeravontuur.kern import feedback
-        o = self.met_wachtwoord(("Imrane", "5"))
+        o = self.met_wachtwoord(("Mila", "5"))
         tekst = "De breuken zijn leuk, maar 7/8 vs. 5/6 is moeilijk!"
         scherm, _ = self.speel([OK, OK, hm("Zeg het ons"), *tekst, OK, OK, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Bedankt!"))
         lijst = feedback.alle(o)
-        self.assertEqual([(m["naam"], m["tekst"]) for m in lijst], [("Imrane", tekst)])
+        self.assertEqual([(m["naam"], m["tekst"]) for m in lijst], [("Mila", tekst)])
         self.assertEqual(lijst[0]["context"]["waar"], "Leeravontuur › Zeg het ons")
         # in het ouderdeel: Wie ben jij? → 3 Ouders, wachtwoord, 6 Opmerkingen
         scherm, _ = self.speel([OK, "3", *WW, OK, "6", ESC, ESC], opslag=o)

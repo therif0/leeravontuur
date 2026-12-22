@@ -21,7 +21,8 @@ Met de omgevingsvariabele `LEERAVONTUUR_DATA` kies je een andere map (zie [Start
 | `leeravontuur.db` | De databank: kinderen, instellingen, alle antwoorden, punten, avatar, herhaalbak. |
 | `reserve/` | Reservekopieën van de databank (zie hieronder). |
 | `fouten.log` | Het foutenlogboek. |
-| `feedback.txt` | De opmerkingen uit [Zeg het ons](zeg-het-ons.md). |
+| `gebruikslog.jsonl` | Het [gebruikslog](ouderdeel.md#rapporten): wanneer, hoelang en welke onderwerpen; geen namen of scores. |
+| `feedback.txt` | Oude opmerkingen, van vóór versie 1.0.2 (de nieuwe staan in de databank). |
 | `leeravontuur.lock` | Het slotbestand zolang het programma openstaat. |
 
 Geëxporteerde rapporten komen in **Documenten/Leeravontuur** (zie [het deel ouder/leraar](ouderdeel.md#rapporten)).
@@ -73,6 +74,16 @@ ontgrendelcode (`HO1-…`) die je terugkrijgt (start daarvoor gerust opnieuw: de
 wachtwoord is dan gewist; de gegevens van de kinderen blijven. De volgende keer in het deel ouder/leraar kies je een
 nieuw. Een vergeten **pincode** van een kind haal je
 weg in het deel ouder/leraar → Kinderen → Pincode.
+
+## Het kind een eigen Windows-account geven
+
+Een kind kan het wachtwoord van ouder/leraar niet zelf wissen. Wie aan de bestanden kan, kan wel de hele gegevensmap
+verwijderen; dan is ook al het werk van het kind weg. De beste bescherming, thuis en op school:
+
+- geef het kind een **standaard** Windows-account (Instellingen → Accounts → Gezin of Andere gebruikers);
+- houd het **beheerdersaccount** voor jezelf, met een eigen wachtwoord.
+
+Elk Windows-account heeft zijn eigen gegevensmap: installeer en start Leeravontuur in het account van het kind.
 
 ## Het scherm ziet er raar uit
 

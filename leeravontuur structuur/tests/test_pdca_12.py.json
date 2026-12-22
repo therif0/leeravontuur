@@ -3,11 +3,11 @@
  "path": "tests/test_pdca_12.py",
  "kind": "test",
  "layer": "tests",
- "lines": 142,
- "source_sha256": "5d735cf70c16f2fc21ef01910eafd5fb8d91692c54bee8e2ed38aec49e0d1aa1",
+ "lines": 152,
+ "source_sha256": "6aefcfa52b02051c4c37f8f295e2df00bd15bdf601295726439b8a6d2eb2dab3",
  "purpose": "What the 1.2 PDCA found, each with a test that failed first.",
  "details": "See werk/pdca-1.2.md.",
- "module_docstring": "Wat de PDCA van 1.2 vond (werk/pdca-1.2.md), elk met een test die eerst faalde.",
+ "module_docstring": "Wat de PDCA van 1.2 vond (werk/afgewerkt/pdca-1.2.md), elk met een test die eerst faalde.",
  "imports": [
   {"module": "curses", "names": [], "alias": null, "line": 14, "resolves_to": [], "internal": false},
   {"module": "sqlite3", "names": [], "alias": null, "line": 15, "resolves_to": [], "internal": false},
@@ -181,7 +181,7 @@
   {
    "name": "Test",
    "qualname": "Test",
-   "lines": [48, 138],
+   "lines": [48, 148],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "",
@@ -538,10 +538,44 @@
      "called_by": []
     },
     {
+     "name": "test_twee_domeinen_met_dezelfde_naam",
+     "qualname": "Test.test_twee_domeinen_met_dezelfde_naam",
+     "kind": "method",
+     "lines": [137, 145],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Woordenschat bestaat bij Taal en bij Frans: buiten het vak staat het vak erbij.",
+     "explanation": "Woordenschat (Taal) and Woordenschat (Frans) can be told apart.",
+     "calls": [
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [145]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [144]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [144]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [139]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [140],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "any"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_instaptoets_heeft_een_naam_in_het_rapport",
      "qualname": "Test.test_instaptoets_heeft_een_naam_in_het_rapport",
      "kind": "method",
-     "lines": [137, 138],
+     "lines": [147, 148],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],

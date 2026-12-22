@@ -493,7 +493,7 @@ class App:
             return f"uitdaging: {u[1].label}", lambda: self.uitdaging_of_verder(u, actie)
         return uitleg, actie
 
-    # ---- de korte check en de uitdaging (werk/verkoopklaar.md, stap 3) ----------------------------
+    # ---- de korte check en de uitdaging (werk/afgewerkt/verkoopklaar.md, stap 3) ----------------------------
 
     def check(self):
         """(vak-id, [thema-ids]) als het tijd is voor een korte check (kern/instaptoets.py), anders None. Nooit een
@@ -547,7 +547,7 @@ class App:
     def uitdaging_of_verder(self, u, verder):
         """Eén keer per domein zolang het programma loopt: het kind krijgt niet telkens dezelfde vraag."""
         self.uitgedaagd.add(u[0].id)
-        if self.s.bevestig(f"Knap: {u[0].label} op Heel moeilijk!", f"Klaar voor een uitdaging: {u[1].label}?",
+        if self.s.bevestig(f"Knap: {CU.domein_naam(u[0])} op Heel moeilijk!", f"Klaar voor een uitdaging: {u[1].label}?",
                            ja="Uitdaging", nee="Verder"):
             self.open_uitdaging(u)
         else:
@@ -593,7 +593,7 @@ class App:
             return []
         try:
             sinds = klok.dag(klok.nu() - timedelta(days=VJ.DAGEN))
-            themas = [(d.id, d.label, list(ids)) for _, d, ids in CU.gemengd_themas()]
+            themas = [(d.id, CU.domein_naam(d), list(ids)) for _, d, ids in CU.gemengd_themas()]
             return VJ.domeinen(themas, self.opslag.telling_per_vaardigheid(kind.id, sinds), inst.moeilijk,
                                inst.instap)
         except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
@@ -623,7 +623,7 @@ class App:
         try:
             sinds = klok.dag(klok.nu() - timedelta(days=VS.DAGEN))
             gt = CU.gemengd_themas()
-            themas = [(d.id, d.label, list(ids)) for _, d, ids in gt]
+            themas = [(d.id, CU.domein_naam(d), list(ids)) for _, d, ids in gt]
             jaar_van = {d.id: inst.leerjaar_voor(v.id) for v, d, _ in gt}
             telling = self.opslag.telling_per_leerjaar(kind.id, sinds)
             niv = VS.niveaus(themas, telling, jaar_van, inst.niveaus)

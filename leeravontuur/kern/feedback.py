@@ -2,7 +2,7 @@
 
 Sinds 1.0.2 staat een opmerking in de opslag (tabel `opmerkingen`) met haar **context**: waar het kind was, wat er
 op het scherm stond, en (in een oefening) het onderwerp, de vraag, het antwoord en het klad. Zo is een melding later
-te koppelen aan een oefening. Er wordt niets vanzelf verstuurd: ouder/leraar beslist (werk/verkoopklaar.md).
+te koppelen aan een oefening. Er wordt niets vanzelf verstuurd: ouder/leraar beslist (werk/afgewerkt/verkoopklaar.md).
 De oude opmerkingen in `feedback.txt` blijven leesbaar. Bewaren mag nooit crashen.
 """
 
@@ -120,7 +120,7 @@ def alle(opslag):
     return sorted(uit + oud, key=lambda r: r["tijdstip"], reverse=True)
 
 
-# ---- versturen via ouder/leraar (werk/verkoopklaar.md, deel B) ---------------------------------------------------
+# ---- versturen via ouder/leraar (werk/afgewerkt/verkoopklaar.md, deel B) ---------------------------------------------------
 # Het adres staat niet in de openbare repo: het komt uit kern/_contact.py (git-ignored, ADRES = "..."), dat bij het
 # bouwen van een uitgave gemaakt wordt. Zonder adres kan ouder/leraar de mail als bestand bewaren en zelf versturen.
 try:

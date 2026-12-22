@@ -44,7 +44,7 @@ class TestDatums(unittest.TestCase):
 class TestRapport(unittest.TestCase):
     def setUp(self):
         self.o = Opslag()
-        self.kind = self.o.nieuw_kind("Imrane", "5")
+        self.kind = self.o.nieuw_kind("Mila", "5")
         s = self.o.start_sessie(self.kind.id, "reeks", "wiskunde.eenheden.omzetten", "5")
         for dag, juist, diagnose in [(20, True, None), (20, False, "verkeerde_richting"), (22, True, None),
                                      (22, False, "verkeerde_richting"), (22, False, "factor_10"), (30, True, None)]:
@@ -106,7 +106,7 @@ class TestRapport(unittest.TestCase):
             self.assertEqual(len(rijen), 1 + 6)
             self.assertEqual(rijen[1][6], "100 cm")
             self.assertEqual(rijen[1][9], "4,0")
-            self.assertIn("Rapport van Imrane", txt_pad.read_text(encoding="utf-8"))
+            self.assertIn("Rapport van Mila", txt_pad.read_text(encoding="utf-8"))
             json_pad = rapporten.exporteer_alles(self.o, self.kind, tmp)
             self.assertIn('"antwoorden"', json_pad.read_text(encoding="utf-8"))
 
@@ -124,7 +124,7 @@ class TestLogboek(unittest.TestCase):
     def setUp(self):
         from leeravontuur.kern.sessie import Sessie
         self.o = Opslag()
-        self.kind = self.o.nieuw_kind("Imrane", "5")
+        self.kind = self.o.nieuw_kind("Mila", "5")
         ses = Sessie(self.o, self.kind.id, "reeks", "wiskunde.hoofdrekenen.tafels", "5")
         for i, (vraag, gegeven, juist) in enumerate([("7 × 8 = ?", "54", False), ("6 × 9 = ?", "54", True)]):
             klok.zet(datetime(2026, 10, 24, 18, i, tzinfo=CET))
@@ -202,7 +202,7 @@ class TestIndeling(unittest.TestCase):
 
     def setUp(self):
         self.o = Opslag()
-        self.kind = self.o.nieuw_kind("Imrane", "5")
+        self.kind = self.o.nieuw_kind("Mila", "5")
         klok.zet(datetime(2026, 10, 20, 15, 0, tzinfo=CET))
         # (sessie: modus, vaardigheid) -> antwoorden (vaardigheid van de vraag, juist)
         for modus, sessie, antwoorden in [

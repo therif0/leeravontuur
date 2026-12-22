@@ -6,8 +6,8 @@ Alle oefeningen volgen [de vaste werkwijze](../README.md#de-vaste-werkwijze-lees
 klad (`Tab`), antwoord; `F1` voor een tip, en bij een fout een tweede kans. Een onderwerp kies je zoals bij
 [elk onderwerp](../README.md#een-onderwerp-kiezen): `Enter` = een reeks van 10, `V` = vrij oefenen, `S` = de leerstof.
 
-Inzicht in getallen: wat elk cijfer waard is, de **getallenlijn** (aflezen, aanduiden met inzoomen, vergelijken,
-ordenen, rijen en patronen, de thermometer), afronden en deelbaarheid. De vier onderwerpen staan hieronder in de
+Inzicht in getallen: wat elk cijfer waard is, hoe getallen zich tot elkaar verhouden, de **getallenlijn** (aflezen, aanduiden met inzoomen, vergelijken,
+ordenen, rijen en patronen, de thermometer), afronden en deelbaarheid. De vijf onderwerpen staan hieronder in de
 volgorde van het menu.
 
 ## Plaatswaarde
@@ -44,6 +44,34 @@ en een getal in woorden typen. De uitleg zegt bij welke plaats het cijfer staat 
 - bij een getallenrelatie H, D of T verward (10 keer te veel of te weinig)
 - bij een getallenrelatie keer en min (of plus) verward
 - bij een getallenrelatie het aantal keer gegeven in plaats van de breuk
+<!-- /auto -->
+
+## Getallenkennis
+
+Alleen de **getallenrelaties**: "75 000 is … keer 25 000", "75 000 is … minder dan 100 000", "60 000 is 35 D meer dan …",
+en de **spin** (één getal in het midden; elke poot zegt het op een andere manier). Dezelfde vragen, tips en uitleg als bij
+Plaatswaarde, waar ze tussen de andere komen: hier oefen je ze apart. De leerstof (kopje GETALLENKENNIS) legt uit hoeveel
+nullen elke plaats heeft, hoe je *meer dan* en *minder dan* uit elkaar houdt, en welke getallen handig zijn om te
+onthouden (25 000 + 75 000 = 100 000).
+
+![Getallenkennis](../beelden/getallen-getallenkennis.svg)
+
+**Per leerjaar**
+
+<!-- auto:leerlijn wiskunde.getallen.getallenkennis -->
+|  | 3de leerjaar | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
+|---|---|---|---|---|---|
+| **hoogstens cijfers** | 4 | 5 | 7 | 11 | idem |
+| **hoogstens cijfers na de komma** | 0 | 2 | 3 | idem | idem |
+| **soorten vragen** | getallenrelatie (7 500 is … keer 2 500), de spin (één getal, 4 omschrijvingen) | idem | idem | idem | idem |
+| **getallenrelaties met (stuk, stuk, tot)** | (250, 200, 1000) | (2500, 2000, 10 000) | (25 000, 20 000, 100 000), (250 000, 200 000, 1 000 000) | + (0,25, 0,2, 1) | (250 000, 200 000, 1 000 000), (2 500 000, 2 000 000, 10 000 000), (0,25, 0,2, 1) |
+| **een getal in woorden typen** | nee | idem | idem | ja | idem |
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten wiskunde.getallen.getallenkennis -->
+*(dezelfde als bij Plaatswaarde hierboven)*
 <!-- /auto -->
 
 ## Getallenlijn

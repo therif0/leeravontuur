@@ -1,11 +1,10 @@
 # PDCA van 1.2: alles sinds 1.0.0 nagekeken
 
-**Status:** in aanbouw (de ontwikkelaar, 22/12/2026: "pdca check since 1.0"). **Hoort bij:** mijlpaal 1.2.0,
-[verkoopklaar.md](verkoopklaar.md). Dezelfde werkwijze als [afgewerkt/pdca.md](afgewerkt/pdca.md).
+**Status:** afgewerkt: 1.0.12 en 1.2.0 (de ontwikkelaar, 22/12/2026: "pdca check since 1.0"). **Hoort bij:** mijlpaal 1.2.0,
+[verkoopklaar.md](verkoopklaar.md). Dezelfde werkwijze als [afgewerkt/pdca.md](pdca.md).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** Plan, Do en Check zijn klaar; de fouten zijn opgelost in 1.0.12. Daarna Act: 1.2.0 (de handleiding, de
-  schermafdrukken, de testlijst, de changelog en het releasescript).
+- **Nu:** klaar; de release 1.2.0 maakt de ontwikkelaar zelf.
 - **Wacht op de ontwikkelaar:** de voorstellen onderaan, de test in de Windows-`.exe`, en de release zelf.
 - **Bewijs:** `tests/test_pdca_12.py`, de hele suite, de aapjes met nieuwe zaadjes (`LEERAVONTUUR_AAP_BEGIN`).
 - **Valkuilen:** een test die onder `&` loopt, negeert Ctrl-C (`test_stopslot` faalt dan).
@@ -43,6 +42,10 @@ Sinds 1.0.0 (18/12) kwamen er elf versies bij, elk apart getest maar nooit samen
 | Een ander leerjaar voor het kind liet de klaargezette niveaus staan | plots een jaar te moeilijk of te makkelijk |
 | "instap" in rapport en export; afgebroken regels in het rapport; een afgeknipte regel in Zeg het ons; "een leerling wat het moeilijk vindt" | slordig |
 
+Bij het maken van de schermafdrukken voor 1.2.0 kwam er nog één bij: *Woordenschat* (Taal en Frans) stond twee keer in het
+rapport zonder verschil. Opgelost in 1.2.0. De voornaam van het testkind stond nog in de handleiding, de tests en
+`docs/plan.md`; nu heet het voorbeeldkind Mila.
+
 Geen enkele fout moest een GitHub-issue worden.
 
 ## Voorstellen (de ontwikkelaar beslist)
@@ -55,6 +58,6 @@ Geen enkele fout moest een GitHub-issue worden.
    Speurneus bij Wiskunde.
 
 ## Act: 1.2.0
-- [ ] De handleiding, de schermafdrukken, de testlijst.
-- [ ] CHANGELOG, VERSIE, README, koers, de structuurkaart; de werkbestanden naar `afgewerkt/`.
-- [ ] Het releasescript voor de ontwikkelaar, en het verslag.
+- [x] De handleiding, de schermafdrukken, de testlijst.
+- [x] CHANGELOG, VERSIE, README, koers, de structuurkaart; de werkbestanden naar `afgewerkt/`.
+- [x] Het releasescript voor de ontwikkelaar, en het verslag.

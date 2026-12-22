@@ -108,10 +108,17 @@ UITDAGING = {
 }
 
 
+def domein_naam(domein):
+    """De naam van een domein buiten zijn vak (Voor jou, het rapport): met het vak erbij als er twee zo heten
+    ("Woordenschat (Frans)")."""
+    dubbel = sum(d.label == domein.label for d in domeinen()) > 1
+    return f"{domein.label} ({vak_van(domein).label})" if dubbel else domein.label
+
+
 def log_naam(id_):
     """De naam van een id uit het gebruikslog: "Breuken · Vergelijken" (een onbekend id blijft zoals het is)."""
     o = zoek(id_)
-    return f"{domein_van(o).label} · {o.label}" if o else LOG_NAMEN.get(id_, id_)
+    return f"{domein_naam(domein_van(o))} · {o.label}" if o else LOG_NAMEN.get(id_, id_)
 
 
 def domein_van(onderwerp):

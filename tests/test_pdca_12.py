@@ -1,4 +1,4 @@
-"""Wat de PDCA van 1.2 vond (werk/pdca-1.2.md), elk met een test die eerst faalde.
+"""Wat de PDCA van 1.2 vond (werk/afgewerkt/pdca-1.2.md), elk met een test die eerst faalde.
 
 - "Bewaard" zeggen mag alleen als de opmerking echt bewaard is.
 - De oude opmerkingen (feedback.txt, vóór 1.0.2) blijven niet eeuwig "nog te versturen".
@@ -133,6 +133,16 @@ class Test(OuderBasis):
         niv = VS.Niveau("x", lang, 2, 3, 120, 120)
         jaar = VS.Jaar("wiskunde", "Wiskunde", "m1", "m2", 10, 10)
         self.assertLessEqual(max(len(t) for t, _ in VS.rapport_regels([niv], [jaar])), rapporten.LEZER)
+
+    def test_twee_domeinen_met_dezelfde_naam(self):
+        """Woordenschat bestaat bij Taal en bij Frans: buiten het vak staat het vak erbij."""
+        o = self.met_wachtwoord(("Lien", "5", {"moeilijk": ["taal.woordenschat", "frans.woordenschat"]}))
+        scherm, _ = self.speel([OK, "1", ESC, OK, "3", *WW, OK, "1", "1", "1", *[ESC] * 6], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Voor jou: Woordenschat (Taal), Woordenschat (Frans)"))
+        for naam in ("Woordenschat (Taal)", "Woordenschat (Frans)"):
+            self.assertTrue(any("zegt: moeilijk" in r and naam in r for b in scherm.beelden for r in b.split("\n")))
+        breuken = CU.domein_van(CU.zoek("wiskunde.breuken.herkennen"))
+        self.assertEqual(CU.domein_naam(breuken), "Breuken")
 
     def test_instaptoets_heeft_een_naam_in_het_rapport(self):
         self.assertEqual(rapporten.MODI_RAPPORT["instap"], "instaptoets")

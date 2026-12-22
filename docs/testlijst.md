@@ -5,6 +5,23 @@ Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer e
 klopt; schrijf op wat niet klopt (of gebruik **Zeg het ons** in het programma). Starten: `python3 leeravontuur.py` in
 de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.0.0.
 
+## 0. Nieuw in 1.2.0 (± 15 minuten, in de Windows-`.exe`)
+Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
+- [ ] **De eerste start:** welkom, ouder of leraar, het wachtwoord, een kind. Kies het kind: *Wat vind je moeilijk?* en de
+  instaptoets. Doe één vak van de instaptoets.
+- [ ] **Een bestaande installatie:** je kinderen, punten en rapporten zijn er nog. Het wachtwoord wordt eerst gevraagd.
+- [ ] **Een uitdaging** (1.0.11): maak 20 vragen van één domein op Heel moeilijk (minstens 17 juist) en een reeks af:
+  ▶ Verder stelt een uitdaging voor. "Verder" gaat gewoon door met de vorige oefening.
+- [ ] **De korte check** (1.0.11): zet de datum van de computer 6 weken vooruit na een instaptoets en minstens 8 vragen in
+  een domein: ▶ Verder vraagt "Zin in een korte check?". Zet de datum daarna terug.
+- [ ] **Gebruik** (1.0.10, ook in de Windows-`.exe`): oefen enkele minuten als kind en sluit het venster met het kruisje.
+  Start opnieuw en open Rapporten › je kind › Vandaag › `G`: de tijd klopt op ongeveer een minuut na en de onderwerpen
+  staan er. `B` bewaart een bestand in Documenten/Leeravontuur; open het: geen naam, geen antwoorden.
+- [ ] **F12** midden in een oefening: typ iets, Enter; je komt terug bij dezelfde vraag. Bij Ouder/leraar › Opmerkingen staat
+  het met de vraag erbij; **V** › Als bestand bewaren maakt een bestand in Documenten/Leeravontuur.
+- [ ] **Leerjaar en niveau** (Kinderen › je kind): zet Wiskunde een jaar hoger; bij *Hoe moeilijk?* schuiven de leerjaren mee.
+- [ ] **`--demo`:** laad de democlas, bekijk een rapport, en haal ze met `--demo` weer weg.
+
 ## 1. Starten en kind
 - [ ] Dubbelklik op **leeravontuur-win.bat** (Windows) of **leeravontuur-linux.sh** (Linux): het programma start.
   `py oefeningen.py` (de oude naam) start ook nog.
@@ -205,13 +222,6 @@ de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.0.0.
 - [ ] **Rapporten:** kies je kind en "Vandaag": je ziet wat er geoefend werd per vak › domein, met de denkfouten.
   Snelrekenen staat apart onder zijn onderwerp (ook in de status). Exporteren (E): de CSV heeft achteraan vak
   en domein.
-- [ ] **Een uitdaging** (1.0.11): maak 20 vragen van één domein op Heel moeilijk (minstens 17 juist) en een reeks af:
-  ▶ Verder stelt een uitdaging voor. "Verder" gaat gewoon door met de vorige oefening.
-- [ ] **De korte check** (1.0.11): zet de datum van de computer 6 weken vooruit na een instaptoets en minstens 8 vragen in
-  een domein: ▶ Verder vraagt "Zin in een korte check?". Zet de datum daarna terug.
-- [ ] **Gebruik** (1.0.10, ook in de Windows-`.exe`): oefen enkele minuten als kind en sluit het venster met het kruisje.
-  Start opnieuw en open Rapporten › je kind › Vandaag › `G`: de tijd klopt op ongeveer een minuut na en de onderwerpen
-  staan er. `B` bewaart een bestand in Documenten/Leeravontuur; open het: geen naam, geen antwoorden.
 - [ ] **Rapporten › Zelf kiezen:** typ `01102026` in het vak `../../....` (de `/` staan er al); `31022026` zegt
   "✘ Dat is geen geldige datum.". Kies daarna een dag met de pijltjes, PgUp/PgDn en een klik; de geoefende dagen
   zijn gekleurd. "Tot en met" staat al op vandaag.

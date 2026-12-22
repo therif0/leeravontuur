@@ -1,4 +1,4 @@
-"""De instaptoets (werk/verkoopklaar.md, stap 2): vrijwillig, kort, per vak.
+"""De instaptoets (werk/afgewerkt/verkoopklaar.md, stap 2): vrijwillig, kort, per vak.
 
 Per domein VRAGEN vragen, te beginnen op het eigen leerjaar. Juist = de volgende vraag een jaar hoger, fout = een jaar
 lager. Per domein komt er een staat uit (beheerst, bijna, oefenen), zonder score voor het kind. De antwoorden worden
