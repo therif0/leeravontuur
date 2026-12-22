@@ -1,13 +1,13 @@
 # De kaartjesmaker: meer verschillende vragen zonder elk kaartje apart te schrijven
 
-**Status:** in aanbouw ("actie" voor K1 tot K5 op 22/12/2026). Lost #158 op en legt de basis voor de
+**Status:** afgewerkt: K1 tot K5 gebouwd in 1.2.1–1.2.5 (22/12/2026, PR #236 en #237 voor K4 en K5). Loste #158 op en legt de basis voor de
 regelonderwerpen van Frans (#226).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** K5 (1.2.5, branch `versie-1.2.5`, gestapeld op 1.2.4): de thesaurus (80 woorden, 160 vragen), 10 groepen, 29
+- **Nu:** alles is samengevoegd in `main`. K5 (1.2.5): de thesaurus (80 woorden, 160 vragen), 10 groepen, 29
   Uitdrukkingen, 26 Woorden maken en 13 Hoofdletters. Heel Taal haalt 60 per leerjaar; één regel in de test bewaakt het.
 - **De 32 aangepaste vragen** van K4 en K5 zijn in de chat nagekeken (22/12): geen fouten, ub106 en ub110 nog wat bijgeschaafd.
-  Na het akkoord van de ontwikkelaar: eerst 1.2.4 samenvoegen, dan 1.2.5.
+  1.2.4 en 1.2.5 zijn na zijn akkoord samengevoegd. Frans (#226) krijgt in januari een eigen werkbestand.
 - **Afspraak over de lezers** (de ontwikkelaar, 22/12): antwoordt maar één AI anders, dan telt dat niet mee, tenzij de opmerking een
   echte fout aanwijst.
 - **K4 is gebouwd** (1.2.4, branch `versie-1.2.4`, gestapeld op 1.2.3): 30 rijen Zinnen verbinden, 30 Taal en mensen, 31 Tekst ordenen,
