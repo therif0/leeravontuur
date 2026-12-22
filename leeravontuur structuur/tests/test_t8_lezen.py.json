@@ -3,8 +3,8 @@
  "path": "tests/test_t8_lezen.py",
  "kind": "test",
  "layer": "tests",
- "lines": 325,
- "source_sha256": "a8217e347c6d4ff79781bd5d84dd345639a3f5be4b10079bfc7501bcb7347eb7",
+ "lines": 403,
+ "source_sha256": "eef6357dca07378075a75d6a8c91c47622daa9ec4fd32e808cc016dc7cc2208e",
  "purpose": "Tests Taal T8 (0.62): reading comprehension: the reading text (TB5) and the 5th-grade texts (kern/taal/lezen.py, terminal/leestekst.py).",
  "details": "The texts (ten of the 5th grade across the four reading goals, every question complete and unambiguous), the series (an unread text first, 'Waar staat het?', a repeat makes the same question, tips and the paragraph), line breaking, and the screens: keys and mouse, scrolling, every text at every size, the result's real explanation, Herhalen and F/G after a stopped text, and not in Gemengd.",
  "module_docstring": "T8 (0.62.0): Begrijpend lezen: de leestekst (TB5) en de teksten van het 5de (kern/taal/lezen.py, terminal/leestekst.py).",
@@ -90,7 +90,7 @@
    "module": "leeravontuur.terminal.werkwijze",
    "names": ["vraagtekst"],
    "alias": null,
-   "line": 272,
+   "line": 274,
    "resolves_to": ["leeravontuur/terminal/werkwijze.py"],
    "internal": true
   },
@@ -98,7 +98,7 @@
    "module": "leeravontuur.terminal",
    "names": ["curriculum"],
    "alias": null,
-   "line": 318,
+   "line": 320,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
    "internal": true
   }
@@ -157,8 +157,8 @@
    "instantiated_by": [],
    "methods": [
     {
-     "name": "test_tien_teksten_van_het_5de_in_de_vier_leesdoelen",
-     "qualname": "TestTeksten.test_tien_teksten_van_het_5de_in_de_vier_leesdoelen",
+     "name": "test_twintig_teksten_van_het_5de_in_de_vier_leesdoelen",
+     "qualname": "TestTeksten.test_twintig_teksten_van_het_5de_in_de_vier_leesdoelen",
      "kind": "method",
      "lines": [27, 31],
      "params": [
@@ -167,12 +167,12 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Ten 5th-grade texts across the four reading goals.",
+     "explanation": "At least twenty texts, all four reading goals.",
      "calls": [
       {"target": "leeravontuur/kern/taal/lezen.py::teksten", "lines": [28, 31]}
      ],
      "unresolved_calls": [],
-     "external_calls": [".assertEqual", "len"],
+     "external_calls": [".assertEqual", ".assertGreaterEqual", "len"],
      "dynamic": [],
      "called_by": []
     },
@@ -238,7 +238,7 @@
   {
    "name": "TestReeks",
    "qualname": "TestReeks",
-   "lines": [67, 144],
+   "lines": [67, 146],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -277,7 +277,7 @@
      "name": "test_eerst_een_tekst_die_je_nog_niet_las",
      "qualname": "TestReeks.test_eerst_een_tekst_die_je_nog_niet_las",
      "kind": "method",
-     "lines": [81, 88],
+     "lines": [81, 90],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -285,16 +285,18 @@
      "decorators": [],
      "docstring": "",
      "explanation": "First a text you haven't read.",
-     "calls": [],
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::teksten", "lines": [83]}
+     ],
      "unresolved_calls": [
       {
        "expr": "O.reeks_vragen",
-       "lines": [84],
+       "lines": [85, 89],
        "candidates": ["leeravontuur/kern/taal/lezen.py::TekstenLezen.reeks_vragen"],
        "candidates_count": 1
       }
      ],
-     "external_calls": [".assertEqual", ".assertFalse", "any", "len", "random.Random", "range", "set"],
+     "external_calls": [".assertEqual", "len", "random.Random", "range", "set"],
      "dynamic": [],
      "called_by": []
     },
@@ -302,7 +304,7 @@
      "name": "test_elke_vraag_heeft_juist_een_juist_antwoord",
      "qualname": "TestReeks.test_elke_vraag_heeft_juist_een_juist_antwoord",
      "kind": "method",
-     "lines": [90, 102],
+     "lines": [92, 104],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -311,14 +313,14 @@
      "docstring": "",
      "explanation": "Every question has exactly one right answer.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/lezen.py::eenheden", "lines": [102]},
-      {"target": "leeravontuur/kern/taal/lezen.py::teksten", "lines": [91]}
+      {"target": "leeravontuur/kern/taal/lezen.py::eenheden", "lines": [104]},
+      {"target": "leeravontuur/kern/taal/lezen.py::teksten", "lines": [93]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [98], "candidates": [], "candidates_count": 64},
-      {"expr": "O.lees_vraag", "lines": [95, 101], "candidates": [], "candidates_count": 25},
-      {"expr": "O.nakijken", "lines": [95, 97, 101], "candidates": [], "candidates_count": 22},
-      {"expr": "O.vraag", "lines": [93, 100], "candidates": [], "candidates_count": 12}
+      {"expr": "O.diagnose", "lines": [100], "candidates": [], "candidates_count": 64},
+      {"expr": "O.lees_vraag", "lines": [97, 103], "candidates": [], "candidates_count": 25},
+      {"expr": "O.nakijken", "lines": [97, 99, 103], "candidates": [], "candidates_count": 22},
+      {"expr": "O.vraag", "lines": [95, 102], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", "random.Random"],
      "dynamic": [],
@@ -328,7 +330,7 @@
      "name": "test_waar_staat_het_herkent_een_woord_uit_de_vraag",
      "qualname": "TestReeks.test_waar_staat_het_herkent_een_woord_uit_de_vraag",
      "kind": "method",
-     "lines": [104, 111],
+     "lines": [106, 113],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -337,12 +339,12 @@
      "docstring": "",
      "explanation": "'Waar staat het?' recognises a word from the question.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/lezen.py::eenheden", "lines": [108]},
-      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [105]}
+      {"target": "leeravontuur/kern/taal/lezen.py::eenheden", "lines": [110]},
+      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [107]}
      ],
      "unresolved_calls": [
-      {"expr": "O.diagnose", "lines": [110, 111], "candidates": [], "candidates_count": 64},
-      {"expr": "O.vraag", "lines": [107], "candidates": [], "candidates_count": 12}
+      {"expr": "O.diagnose", "lines": [112, 113], "candidates": [], "candidates_count": 64},
+      {"expr": "O.vraag", "lines": [109], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertEqual", "next", "random.Random"],
      "dynamic": [],
@@ -352,7 +354,7 @@
      "name": "test_herhaling_maakt_dezelfde_vraag",
      "qualname": "TestReeks.test_herhaling_maakt_dezelfde_vraag",
      "kind": "method",
-     "lines": [113, 120],
+     "lines": [115, 122],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -364,7 +366,7 @@
      "unresolved_calls": [
       {
        "expr": "O.maak_herhaling",
-       "lines": [115, 118],
+       "lines": [117, 120],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling",
@@ -372,7 +374,7 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "O.onderwerp_van_sleutel", "lines": [120], "candidates": [], "candidates_count": 44}
+      {"expr": "O.onderwerp_van_sleutel", "lines": [122], "candidates": [], "candidates_count": 44}
      ],
      "external_calls": [".assertEqual", ".assertFalse", ".assertTrue"],
      "dynamic": [],
@@ -382,7 +384,7 @@
      "name": "test_tips_en_de_alinea",
      "qualname": "TestReeks.test_tips_en_de_alinea",
      "kind": "method",
-     "lines": [122, 129],
+     "lines": [124, 131],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -391,17 +393,17 @@
      "docstring": "",
      "explanation": "Tips and the paragraph.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [123]}
+      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [125]}
      ],
      "unresolved_calls": [
       {
        "expr": "O.alinea",
-       "lines": [126],
+       "lines": [128],
        "candidates": ["leeravontuur/kern/taal/lezen.py::TekstenLezen.alinea"],
        "candidates_count": 1
       },
-      {"expr": "O.tips", "lines": [127, 129], "candidates": [], "candidates_count": 18},
-      {"expr": "O.vraag", "lines": [125, 129], "candidates": [], "candidates_count": 12}
+      {"expr": "O.tips", "lines": [129, 131], "candidates": [], "candidates_count": 18},
+      {"expr": "O.vraag", "lines": [127, 131], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertEqual", ".assertIn", ".assertNotIn", "next", "random.Random"],
      "dynamic": [],
@@ -411,7 +413,7 @@
      "name": "test_een_tabel_of_lijstje_is_geen_alinea",
      "qualname": "TestReeks.test_een_tabel_of_lijstje_is_geen_alinea",
      "kind": "method",
-     "lines": [131, 138],
+     "lines": [133, 140],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -420,11 +422,11 @@
      "docstring": "",
      "explanation": "A table or list is not a paragraph.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [133, 136]}
+      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [135, 138]}
      ],
      "unresolved_calls": [
-      {"expr": "O.tips", "lines": [134, 138], "candidates": [], "candidates_count": 18},
-      {"expr": "O.vraag", "lines": [134, 138], "candidates": [], "candidates_count": 12}
+      {"expr": "O.tips", "lines": [136, 140], "candidates": [], "candidates_count": 18},
+      {"expr": "O.vraag", "lines": [136, 140], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertIn", ".assertTrue", "any", "next", "random.Random"],
      "dynamic": [],
@@ -434,7 +436,7 @@
      "name": "test_de_uitleg_verklapt_de_zin_niet_als_waar_staat_het_volgt",
      "qualname": "TestReeks.test_de_uitleg_verklapt_de_zin_niet_als_waar_staat_het_volgt",
      "kind": "method",
-     "lines": [140, 144],
+     "lines": [142, 146],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -446,11 +448,11 @@
      "unresolved_calls": [
       {
        "expr": "O.reeks_vragen",
-       "lines": [141],
+       "lines": [143],
        "candidates": ["leeravontuur/kern/taal/lezen.py::TekstenLezen.reeks_vragen"],
        "candidates_count": 1
       },
-      {"expr": "O.uitleg", "lines": [144], "candidates": [], "candidates_count": 66}
+      {"expr": "O.uitleg", "lines": [146], "candidates": [], "candidates_count": 66}
      ],
      "external_calls": [".assertNotIn", "random.Random", "set"],
      "dynamic": [],
@@ -461,7 +463,7 @@
   {
    "name": "TestRegels",
    "qualname": "TestRegels",
-   "lines": [147, 159],
+   "lines": [149, 161],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -473,7 +475,7 @@
      "name": "test_de_tekst_breekt_af_en_houdt_de_zinnen",
      "qualname": "TestRegels.test_de_tekst_breekt_af_en_houdt_de_zinnen",
      "kind": "method",
-     "lines": [148, 159],
+     "lines": [150, 161],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -482,10 +484,10 @@
      "docstring": "",
      "explanation": "The text breaks lines and keeps its sentences.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/lezen.py::eenheden", "lines": [155, 158]},
-      {"target": "leeravontuur/kern/taal/lezen.py::model_van", "lines": [150]},
-      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [149]},
-      {"target": "leeravontuur/terminal/leestekst.py::regels_van", "lines": [151]}
+      {"target": "leeravontuur/kern/taal/lezen.py::eenheden", "lines": [157, 160]},
+      {"target": "leeravontuur/kern/taal/lezen.py::model_van", "lines": [152]},
+      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [151]},
+      {"target": "leeravontuur/terminal/leestekst.py::regels_van", "lines": [153]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertLessEqual", "len", "list", "range", "set", "sorted", "sum"],
@@ -497,7 +499,7 @@
   {
    "name": "TestScherm",
    "qualname": "TestScherm",
-   "lines": [176, 321],
+   "lines": [178, 323],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -509,7 +511,7 @@
      "name": "speel_tekst",
      "qualname": "TestScherm.speel_tekst",
      "kind": "method",
-     "lines": [177, 183],
+     "lines": [179, 185],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "t_id", "kind": "positional", "default": null, "annotation": null},
@@ -521,18 +523,18 @@
      "docstring": "",
      "explanation": "Plays one fixed text.",
      "calls": [
-      {"target": "tests/test_t8_lezen.py::vaste_reeks", "lines": [178]}
+      {"target": "tests/test_t8_lezen.py::vaste_reeks", "lines": [180]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.opslag.recente_antwoorden",
-       "lines": [183],
+       "lines": [185],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [179],
+       "lines": [181],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -544,27 +546,27 @@
      "external_calls": [".assertLessEqual", "len", "test_schermen.naar"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_t8_lezen.py::TestScherm.test_de_cursor_volgt_het_scrollen", "lines": [287]},
+      {"caller": "tests/test_t8_lezen.py::TestScherm.test_de_cursor_volgt_het_scrollen", "lines": [289]},
       {
        "caller": "tests/test_t8_lezen.py::TestScherm.test_de_tekst_scrolt_en_de_gekleurde_zin_staat_in_beeld",
-       "lines": [230]
+       "lines": [232]
       },
       {
        "caller": "tests/test_t8_lezen.py::TestScherm.test_een_foute_keuze_geeft_de_denkfout_en_de_tip_scrolt",
-       "lines": [211]
+       "lines": [213]
       },
-      {"caller": "tests/test_t8_lezen.py::TestScherm.test_elke_tekst_past_op_elke_grootte", "lines": [250]},
+      {"caller": "tests/test_t8_lezen.py::TestScherm.test_elke_tekst_past_op_elke_grootte", "lines": [252]},
       {
        "caller": "tests/test_t8_lezen.py::TestScherm.test_na_de_reeks_de_echte_uitleg_en_de_zin",
-       "lines": [264]
+       "lines": [266]
       },
       {
        "caller": "tests/test_t8_lezen.py::TestScherm.test_vraag_en_waar_staat_het_met_toetsen",
-       "lines": [192]
+       "lines": [194]
       },
       {
        "caller": "tests/test_t8_lezen.py::TestScherm.test_waar_staat_het_met_de_muis_en_een_tweede_kans",
-       "lines": [202]
+       "lines": [204]
       }
      ]
     },
@@ -572,7 +574,7 @@
      "name": "eerste",
      "qualname": "TestScherm.eerste",
      "kind": "method",
-     "lines": [185, 187],
+     "lines": [187, 189],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "t_id", "kind": "positional", "default": null, "annotation": null}
@@ -582,30 +584,30 @@
      "docstring": "",
      "explanation": "The first question of a fixed text.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [186]}
+      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [188]}
      ],
      "unresolved_calls": [
-      {"expr": "O.vraag", "lines": [187], "candidates": [], "candidates_count": 12}
+      {"expr": "O.vraag", "lines": [189], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": ["random.Random"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_t8_lezen.py::TestScherm.test_de_cursor_volgt_het_scrollen", "lines": [279]},
+      {"caller": "tests/test_t8_lezen.py::TestScherm.test_de_cursor_volgt_het_scrollen", "lines": [281]},
       {
        "caller": "tests/test_t8_lezen.py::TestScherm.test_in_het_resultaat_geen_vraagteken_achter_de_vraag",
-       "lines": [273]
+       "lines": [275]
       },
       {
        "caller": "tests/test_t8_lezen.py::TestScherm.test_naast_het_einde_van_een_zin_klikken_kiest_die_zin",
-       "lines": [221]
+       "lines": [223]
       },
       {
        "caller": "tests/test_t8_lezen.py::TestScherm.test_vraag_en_waar_staat_het_met_toetsen",
-       "lines": [190]
+       "lines": [192]
       },
       {
        "caller": "tests/test_t8_lezen.py::TestScherm.test_waar_staat_het_met_de_muis_en_een_tweede_kans",
-       "lines": [201]
+       "lines": [203]
       }
      ]
     },
@@ -613,7 +615,7 @@
      "name": "test_vraag_en_waar_staat_het_met_toetsen",
      "qualname": "TestScherm.test_vraag_en_waar_staat_het_met_toetsen",
      "kind": "method",
-     "lines": [189, 198],
+     "lines": [191, 200],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -622,8 +624,8 @@
      "docstring": "",
      "explanation": "Question and 'Waar staat het?' by keys.",
      "calls": [
-      {"target": "tests/test_t8_lezen.py::TestScherm.eerste", "lines": [190]},
-      {"target": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [192]}
+      {"target": "tests/test_t8_lezen.py::TestScherm.eerste", "lines": [192]},
+      {"target": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [194]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
@@ -634,7 +636,7 @@
      "name": "test_waar_staat_het_met_de_muis_en_een_tweede_kans",
      "qualname": "TestScherm.test_waar_staat_het_met_de_muis_en_een_tweede_kans",
      "kind": "method",
-     "lines": [200, 205],
+     "lines": [202, 207],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -643,8 +645,8 @@
      "docstring": "",
      "explanation": "'Waar staat het?' by mouse with a second chance.",
      "calls": [
-      {"target": "tests/test_t8_lezen.py::TestScherm.eerste", "lines": [201]},
-      {"target": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [202]}
+      {"target": "tests/test_t8_lezen.py::TestScherm.eerste", "lines": [203]},
+      {"target": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [204]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens"],
@@ -655,7 +657,7 @@
      "name": "test_een_foute_keuze_geeft_de_denkfout_en_de_tip_scrolt",
      "qualname": "TestScherm.test_een_foute_keuze_geeft_de_denkfout_en_de_tip_scrolt",
      "kind": "method",
-     "lines": [207, 217],
+     "lines": [209, 219],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -664,11 +666,11 @@
      "docstring": "",
      "explanation": "A wrong choice gives the misconception and the tip scrolls.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [208]},
-      {"target": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [211]}
+      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [210]},
+      {"target": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [213]}
      ],
      "unresolved_calls": [
-      {"expr": "O.vraag", "lines": [209], "candidates": [], "candidates_count": 12}
+      {"expr": "O.vraag", "lines": [211], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertFalse", ".assertTrue", ".ergens", "next", "random.Random"],
      "dynamic": [],
@@ -678,7 +680,7 @@
      "name": "test_naast_het_einde_van_een_zin_klikken_kiest_die_zin",
      "qualname": "TestScherm.test_naast_het_einde_van_een_zin_klikken_kiest_die_zin",
      "kind": "method",
-     "lines": [219, 227],
+     "lines": [221, 229],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -687,19 +689,19 @@
      "docstring": "De klikzone van het laatste stuk van een regel loopt tot aan de rand van het vak (80 breed: kolom 76, de binnenkant van het vak).",
      "explanation": "The click zone of a line's last piece runs to the box's edge.",
      "calls": [
-      {"target": "tests/test_t8_lezen.py::TestScherm.eerste", "lines": [221]},
-      {"target": "tests/test_t8_lezen.py::vaste_reeks", "lines": [222]}
+      {"target": "tests/test_t8_lezen.py::TestScherm.eerste", "lines": [223]},
+      {"target": "tests/test_t8_lezen.py::vaste_reeks", "lines": [224]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.opslag.recente_antwoorden",
-       "lines": [226],
+       "lines": [228],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [223],
+       "lines": [225],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -716,7 +718,7 @@
      "name": "test_de_tekst_scrolt_en_de_gekleurde_zin_staat_in_beeld",
      "qualname": "TestScherm.test_de_tekst_scrolt_en_de_gekleurde_zin_staat_in_beeld",
      "kind": "method",
-     "lines": [229, 233],
+     "lines": [231, 235],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -725,7 +727,7 @@
      "docstring": "",
      "explanation": "The text scrolls and the coloured sentence is in view.",
      "calls": [
-      {"target": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [230]}
+      {"target": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [232]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens"],
@@ -736,7 +738,7 @@
      "name": "test_elke_tekst_past_op_elke_grootte",
      "qualname": "TestScherm.test_elke_tekst_past_op_elke_grootte",
      "kind": "method",
-     "lines": [235, 255],
+     "lines": [237, 257],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -745,11 +747,11 @@
      "docstring": "De hele tekst juist en fout doorlopen (vraag, waar staat het, uitleg) op 80×24, 100×30 en 120×40: geen regel te breed of te hoog (speel_tekst kijkt de breedte na).",
      "explanation": "The whole text right and wrong at 80×24, 100×30 and 120×40.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/lezen.py::teksten", "lines": [238]},
-      {"target": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [250]}
+      {"target": "leeravontuur/kern/taal/lezen.py::teksten", "lines": [240]},
+      {"target": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [252]}
      ],
      "unresolved_calls": [
-      {"expr": "O.vraag", "lines": [241, 245], "candidates": [], "candidates_count": 12}
+      {"expr": "O.vraag", "lines": [243, 247], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertLessEqual", ".assertTrue", ".ergens", ".subTest", "len", "random.Random"],
      "dynamic": [],
@@ -759,7 +761,7 @@
      "name": "test_na_de_reeks_de_echte_uitleg_en_de_zin",
      "qualname": "TestScherm.test_na_de_reeks_de_echte_uitleg_en_de_zin",
      "kind": "method",
-     "lines": [257, 269],
+     "lines": [259, 271],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -768,19 +770,19 @@
      "docstring": "Na de reeks volgt 'Waar staat het?' niet meer: het resultaat geeft de echte uitleg (geen 'volgende vraag'), en bij Fouten opnieuw licht de zin met het antwoord op.",
      "explanation": "After the series the result gives the real explanation.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [260]},
-      {"target": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.__init__", "lines": [269]},
-      {"target": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [264]}
+      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [262]},
+      {"target": "leeravontuur/terminal/leestekst.py::LeestekstInvoer.__init__", "lines": [271]},
+      {"target": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [266]}
      ],
      "unresolved_calls": [
       {
        "expr": "LT.LeestekstInvoer(v, O).toon_bron",
-       "lines": [269],
+       "lines": [271],
        "candidates": ["leeravontuur/terminal/leestekst.py::LeestekstInvoer.toon_bron"],
        "candidates_count": 1
       },
-      {"expr": "O.uitleg", "lines": [268], "candidates": [], "candidates_count": 66},
-      {"expr": "O.vraag", "lines": [261, 262], "candidates": [], "candidates_count": 12}
+      {"expr": "O.uitleg", "lines": [270], "candidates": [], "candidates_count": 66},
+      {"expr": "O.vraag", "lines": [263, 264], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertIn", ".assertNotIn", ".assertTrue", "next", "random.Random"],
      "dynamic": [],
@@ -790,7 +792,7 @@
      "name": "test_in_het_resultaat_geen_vraagteken_achter_de_vraag",
      "qualname": "TestScherm.test_in_het_resultaat_geen_vraagteken_achter_de_vraag",
      "kind": "method",
-     "lines": [271, 274],
+     "lines": [273, 276],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -799,8 +801,8 @@
      "docstring": "",
      "explanation": "No question mark after the question in the result.",
      "calls": [
-      {"target": "leeravontuur/terminal/werkwijze.py::vraagtekst", "lines": [274]},
-      {"target": "tests/test_t8_lezen.py::TestScherm.eerste", "lines": [273]}
+      {"target": "leeravontuur/terminal/werkwijze.py::vraagtekst", "lines": [276]},
+      {"target": "tests/test_t8_lezen.py::TestScherm.eerste", "lines": [275]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue"],
@@ -811,7 +813,7 @@
      "name": "test_de_cursor_volgt_het_scrollen",
      "qualname": "TestScherm.test_de_cursor_volgt_het_scrollen",
      "kind": "method",
-     "lines": [276, 290],
+     "lines": [278, 292],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -820,12 +822,12 @@
      "docstring": "Eerst scrollen (PgDn), dan ↓: de cursor begint bij de eerste zin die in beeld staat; de tekst springt niet terug naar boven.",
      "explanation": "After PgDn the cursor starts at the first sentence in view.",
      "calls": [
-      {"target": "leeravontuur/terminal/leestekst.py::WaarInvoer.__init__", "lines": [280]},
-      {"target": "tests/test_t8_lezen.py::TestScherm.eerste", "lines": [279]},
-      {"target": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [287]}
+      {"target": "leeravontuur/terminal/leestekst.py::WaarInvoer.__init__", "lines": [282]},
+      {"target": "tests/test_t8_lezen.py::TestScherm.eerste", "lines": [281]},
+      {"target": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [289]}
      ],
      "unresolved_calls": [
-      {"expr": "obj.toets", "lines": [282, 285], "candidates": [], "candidates_count": 26}
+      {"expr": "obj.toets", "lines": [284, 287], "candidates": [], "candidates_count": 26}
      ],
      "external_calls": [".assertEqual", ".assertTrue"],
      "dynamic": [],
@@ -835,7 +837,7 @@
      "name": "test_herhalen_toont_de_hele_tekst",
      "qualname": "TestScherm.test_herhalen_toont_de_hele_tekst",
      "kind": "method",
-     "lines": [293, 303],
+     "lines": [295, 305],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -844,13 +846,13 @@
      "docstring": "Een foute vraag van gisteren komt terug bij Herhalen, met de hele tekst (ook de stap Waar staat het?).",
      "explanation": "A wrong question comes back in Herhalen with the whole text.",
      "calls": [
-      {"target": "leeravontuur/kern/herhaling.py::fout", "lines": [298]},
-      {"target": "leeravontuur/kern/klok.py::zet", "lines": [297, 299]}
+      {"target": "leeravontuur/kern/herhaling.py::fout", "lines": [300]},
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [299, 301]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kinderen",
-       "lines": [296],
+       "lines": [298],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -859,7 +861,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [300],
+       "lines": [302],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -884,7 +886,7 @@
      "name": "test_na_de_tekst_fouten_opnieuw_en_gelijkaardig",
      "qualname": "TestScherm.test_na_de_tekst_fouten_opnieuw_en_gelijkaardig",
      "kind": "method",
-     "lines": [306, 315],
+     "lines": [308, 317],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -893,14 +895,14 @@
      "docstring": "Na een gestopte tekst: F (de foute vragen opnieuw) en G (gelijkaardig) tonen weer de hele tekst.",
      "explanation": "After a stopped text, F and G show the whole text again.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [308]},
-      {"target": "tests/test_t8_lezen.py::vaste_reeks", "lines": [312]}
+      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [310]},
+      {"target": "tests/test_t8_lezen.py::vaste_reeks", "lines": [314]}
      ],
      "unresolved_calls": [
-      {"expr": "O.vraag", "lines": [309], "candidates": [], "candidates_count": 12},
+      {"expr": "O.vraag", "lines": [311], "candidates": [], "candidates_count": 12},
       {
        "expr": "self.speel",
-       "lines": [313],
+       "lines": [315],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -917,7 +919,7 @@
      "name": "test_in_het_menu_en_niet_in_gemengd",
      "qualname": "TestScherm.test_in_het_menu_en_niet_in_gemengd",
      "kind": "method",
-     "lines": [317, 321],
+     "lines": [319, 323],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -926,12 +928,12 @@
      "docstring": "",
      "explanation": "In the menu and not in Gemengd.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [319]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [321]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [320],
+       "lines": [322],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -945,6 +947,250 @@
      "called_by": []
     }
    ]
+  },
+  {
+   "name": "TestZelfKiezen",
+   "qualname": "TestZelfKiezen",
+   "lines": [326, 399],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "1.3.1 (werk/taal/leesteksten.md): zelf een tekst kiezen, een weetje, en teksten waar je iets van leert.",
+   "explanation": "Choosing a text, the fact, informative texts (1.3.1).",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_drie_nieuwe_teksten_met_elk_een_ander_thema",
+     "qualname": "TestZelfKiezen.test_drie_nieuwe_teksten_met_elk_een_ander_thema",
+     "kind": "method",
+     "lines": [329, 333],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Three unread texts with different themes.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "O.keuze",
+       "lines": [331],
+       "candidates": [
+        "leeravontuur/kern/taal/lezen.py::TekstenLezen.keuze",
+        "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.keuze"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", "any", "len", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_nieuwe_tekst_gaat_voor_op_een_ander_thema",
+     "qualname": "TestZelfKiezen.test_een_nieuwe_tekst_gaat_voor_op_een_ander_thema",
+     "kind": "method",
+     "lines": [335, 342],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Unread wins from a different theme; then the longest ago.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::teksten", "lines": [336]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "O.keuze",
+       "lines": [339],
+       "candidates": [
+        "leeravontuur/kern/taal/lezen.py::TekstenLezen.keuze",
+        "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.keuze"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", "enumerate", "next", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_tekst_heeft_een_thema_en_een_weettekst_zijn_bronnen",
+     "qualname": "TestZelfKiezen.test_elke_tekst_heeft_een_thema_en_een_weettekst_zijn_bronnen",
+     "kind": "method",
+     "lines": [344, 350],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Theme everywhere, two sources for each text with a fact.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::teksten", "lines": [345, 350]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertGreaterEqual", ".assertLessEqual", ".assertTrue", "bool", "len", "sum"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_juiste_antwoord_is_niet_te_raden_aan_de_lengte",
+     "qualname": "TestZelfKiezen.test_het_juiste_antwoord_is_niet_te_raden_aan_de_lengte",
+     "kind": "method",
+     "lines": [352, 357],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Bij de nieuwe teksten is het langste (of kortste) antwoord hoogstens in 40 % van de vragen juist.",
+     "explanation": "The longest or shortest option is right in at most 40 % of the new questions.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::teksten", "lines": [354]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertLessEqual", "len", "map", "max", "min", "sum"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "lees",
+     "qualname": "TestZelfKiezen.lees",
+     "kind": "method",
+     "lines": [359, 372],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "keuze", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Kies een tekst en antwoord overal juist. Geeft (scherm, de gelezen tekst).",
+     "explanation": "Plays the choice screen and records which text started.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [368, 370]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [371],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["test_schermen.naar", "type", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_t8_lezen.py::TestZelfKiezen.test_kiezen_met_een_toets_en_een_klik",
+       "lines": [376]
+      },
+      {"caller": "tests/test_t8_lezen.py::TestZelfKiezen.test_verras_mij_en_esc", "lines": [383, 386]}
+     ]
+    },
+    {
+     "name": "spion",
+     "qualname": "TestZelfKiezen.lees.spion",
+     "kind": "nested",
+     "lines": [364, 367],
+     "params": [
+      {"name": "zelf", "kind": "positional", "default": null, "annotation": null},
+      {"name": "a", "kind": "vararg", "default": null, "annotation": null},
+      {"name": "k", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Records the questions that were made.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "echt", "lines": [365], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_kiezen_met_een_toets_en_een_klik",
+     "qualname": "TestZelfKiezen.test_kiezen_met_een_toets_en_een_klik",
+     "kind": "method",
+     "lines": [374, 380],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Key, click and Enter do the same.",
+     "calls": [
+      {"target": "tests/test_t8_lezen.py::TestZelfKiezen.lees", "lines": [376]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_verras_mij_en_esc",
+     "qualname": "TestZelfKiezen.test_verras_mij_en_esc",
+     "kind": "method",
+     "lines": [382, 386],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Surprise starts a text; Esc starts none.",
+     "calls": [
+      {"target": "tests/test_t8_lezen.py::TestZelfKiezen.lees", "lines": [383, 386]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_wist_je_dat_na_de_hele_tekst_en_niet_na_stoppen",
+     "qualname": "TestZelfKiezen.test_wist_je_dat_na_de_hele_tekst_en_niet_na_stoppen",
+     "kind": "method",
+     "lines": [388, 399],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The fact only after a finished text.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [389]},
+      {"target": "tests/test_t8_lezen.py::vaste_reeks", "lines": [396]}
+     ],
+     "unresolved_calls": [
+      {"expr": "O.vraag", "lines": [392, 394], "candidates": [], "candidates_count": 12},
+      {
+       "expr": "self.speel",
+       "lines": [397],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "bool", "random.Random", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
   }
  ],
  "functions": [
@@ -952,7 +1198,7 @@
    "name": "vaste_reeks",
    "qualname": "vaste_reeks",
    "kind": "function",
-   "lines": [162, 173],
+   "lines": [164, 175],
    "params": [
     {"name": "t_id", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -961,20 +1207,24 @@
    "docstring": "",
    "explanation": "A fixed series.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [163]}
+    {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [165]}
    ],
    "unresolved_calls": [],
-   "external_calls": ["type", "unittest.mock.patch.object"],
+   "external_calls": ["type", "unittest.mock.patch.multiple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [178]},
+    {"caller": "tests/test_t8_lezen.py::TestScherm.speel_tekst", "lines": [180]},
     {
      "caller": "tests/test_t8_lezen.py::TestScherm.test_na_de_tekst_fouten_opnieuw_en_gelijkaardig",
-     "lines": [312]
+     "lines": [314]
     },
     {
      "caller": "tests/test_t8_lezen.py::TestScherm.test_naast_het_einde_van_een_zin_klikken_kiest_die_zin",
-     "lines": [222]
+     "lines": [224]
+    },
+    {
+     "caller": "tests/test_t8_lezen.py::TestZelfKiezen.test_wist_je_dat_na_de_hele_tekst_en_niet_na_stoppen",
+     "lines": [396]
     }
    ]
   },
@@ -982,12 +1232,13 @@
    "name": "reeks",
    "qualname": "vaste_reeks.reeks",
    "kind": "nested",
-   "lines": [165, 172],
+   "lines": [167, 174],
    "params": [
     {"name": "self", "kind": "positional", "default": null, "annotation": null},
     {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
-    {"name": "vermijd", "kind": "positional", "default": "()", "annotation": null},
-    {"name": "rng", "kind": "positional", "default": "None", "annotation": null}
+    {"name": "gezien", "kind": "positional", "default": "None", "annotation": null},
+    {"name": "rng", "kind": "positional", "default": "None", "annotation": null},
+    {"name": "tekst", "kind": "positional", "default": "None", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
@@ -995,7 +1246,7 @@
    "explanation": "A fixed series of this text's questions.",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "self.vraag", "lines": [168, 171], "candidates": [], "candidates_count": 12}
+    {"expr": "self.vraag", "lines": [170, 173], "candidates": [], "candidates_count": 12}
    ],
    "external_calls": ["random.Random"],
    "dynamic": [],

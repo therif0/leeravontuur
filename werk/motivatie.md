@@ -1,6 +1,6 @@
 # Motivatie: regelmaat, badges en de winkel
 
-**Status:** in aanbouw: R1 (1.4.0) na "actie" van de ontwikkelaar (22/12/2026), met het voorbeeldscherm goedgekeurd. R2 en R3
+**Status:** R1 is gebouwd (1.4.0, 22/12/2026), met het voorbeeldscherm goedgekeurd. R2 en R3
 wachten op een eigen "actie".
 **Hoort bij:** [hervatten.md](afgewerkt/hervatten.md) (de pot en de bonus "in één keer") en [avatar-ouders.md](avatar-ouders.md) (de winkel pas
 open na het doel van vandaag).
@@ -103,10 +103,14 @@ De week komt op de lege regel onder "Hallo": het menu schuift niet op en er komt
 - De week begint op maandag. De dag is de dag van de computer, zoals overal (`kern/klok.py`).
 - Een lager of hoger dagdoel geldt vanaf vandaag; dagen die al gehaald zijn, blijven gehaald.
 - Dagen van vóór de nieuwe versie tellen mee voor de badges, maar geven achteraf geen punten.
+- Dagen van vóór de eerste start met 1.4.0 (of vóór een nieuw kind bestond) blijven leeg in de week, niet "gemist".
+- Het resultaat van een reeks zegt het ook als het dagdoel gehaald is, want de punten staan dan al in het totaal.
+- De avatar staat in het hoofdmenu een rij lager, zodat een hoed niet door de regel met de week loopt.
+- Bij Kinderen staat "Dagdoel en winkel" op de plaats van "Winkel: 2x een foute som"; die keuze zit er nu in.
 - Staat de avatar uit, dan blijven het dagdoel en de badges werken.
 
 ## Fasen (pas na "actie")
-- **R1 · 1.4.0 Regelmaat:** de kern (minuten, dag, week, bonus), de keuze in Ouder/leraar, de week in het hoofdmenu en in het
+- **R1 · 1.4.0 Regelmaat** (gebouwd): de kern (minuten, dag, week, bonus), de keuze in Ouder/leraar, de week in het hoofdmenu en in het
   rapport, de winkel na het dagdoel.
 - **R2 · Badges:** de kern, het scherm, de melding na een oefening, de speciale items.
 - **R3 · De winkel:** achtergronden en maatjes, getekend in 16×16 zoals de rest; de prijzen nagerekend met de meting hierboven.

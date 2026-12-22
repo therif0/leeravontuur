@@ -3,7 +3,14 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.3.1.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.4.0.
+
+## 0c. Nieuw in 1.4.0 (± 10 minuten, op een kopie van je gegevens)
+- [ ] **Het dagdoel:** zet het bij Ouder/leraar › Kinderen › Dagdoel en winkel op 10 minuten. Oefen tot het gehaald is: het resultaat
+  zegt dat er 20 punten bij kwamen en in het hoofdmenu staat een ✔ bij vandaag.
+- [ ] **De week:** kijk op de volgende dagen of de dagen kloppen. Een dag niets doen kost geen punten.
+- [ ] **De winkel na het dagdoel:** zet dat aan. De winkel zegt hoeveel minuten nog; daarna gaat ze open.
+- [ ] **Het rapport:** de minuten per dag en "DAGDOEL PER WEEK".
 
 ## 0b. Nieuw in 1.3.1 (± 10 minuten, laat het kind kiezen)
 - [ ] **Een tekst kiezen:** Taal › Begrijpend lezen › Teksten lezen toont drie titels met een thema en *Verras mij*. Kies er een met

@@ -1,0 +1,486 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/regelmaat.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 148,
+ "source_sha256": "96d2c91827b2c578dafeed2eb98938f5e66fa3fe62f89239fc2050a9a4d562b9",
+ "purpose": "Regular practice (1.4.0): a day goal in minutes, the week, and their bonuses.",
+ "details": "Minutes are the answer times, at most 3 per question. The points line ('dagdoel:<day>', 'weekdoel:<monday>') is also the proof that a day was reached, so there is no migration, no double bonus, and a changed goal never takes a day away. Staying away costs nothing.",
+ "module_docstring": "Regelmaat (1.4.0, werk/motivatie.md): een dagdoel in minuten en de week. Zonder curses.",
+ "imports": [
+  {
+   "module": "dataclasses",
+   "names": ["dataclass", "field"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "datetime",
+   "names": ["date", "timedelta"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/rapporten.py",
+  "leeravontuur/kern/sessie.py",
+  "leeravontuur/terminal/app.py",
+  "leeravontuur/terminal/schermen/ouder.py",
+  "leeravontuur/terminal/schermen/winkel.py",
+  "tests/test_regelmaat.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "<class Week>",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.field"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "KEUZES",
+   "line": 15,
+   "value_type": "Tuple",
+   "value_preview": "(0, 10, 20, 30, 40)",
+   "explanation": ""
+  },
+  {"name": "STANDAARD", "line": 16, "value_type": "Constant", "value_preview": "20", "explanation": ""},
+  {"name": "MAX_MS", "line": 17, "value_type": "BinOp", "value_preview": "3 * 60 * 1000", "explanation": ""},
+  {"name": "DAGEN_PER_WEEK", "line": 18, "value_type": "Constant", "value_preview": "5", "explanation": ""},
+  {"name": "PUNTEN_DAG", "line": 19, "value_type": "Constant", "value_preview": "20", "explanation": ""},
+  {"name": "PUNTEN_WEEK", "line": 20, "value_type": "Constant", "value_preview": "50", "explanation": ""},
+  {"name": "LANG_WEG", "line": 21, "value_type": "Constant", "value_preview": "7", "explanation": ""},
+  {
+   "name": "DAGEN",
+   "line": 22,
+   "value_type": "Tuple",
+   "value_preview": "('ma', 'di', 'wo', 'do', 'vr', 'za', 'zo')",
+   "explanation": ""
+  },
+  {
+   "name": "DAG",
+   "line": 23,
+   "value_type": "Tuple",
+   "value_preview": "('dagdoel:', 'weekdoel:')",
+   "explanation": ""
+  },
+  {
+   "name": "WEEK",
+   "line": 23,
+   "value_type": "Tuple",
+   "value_preview": "('dagdoel:', 'weekdoel:')",
+   "explanation": ""
+  },
+  {
+   "name": "GEHAALD",
+   "line": 25,
+   "value_type": "Tuple",
+   "value_preview": "('gehaald', 'gemist', 'vandaag', 'leeg')",
+   "explanation": ""
+  },
+  {
+   "name": "GEMIST",
+   "line": 25,
+   "value_type": "Tuple",
+   "value_preview": "('gehaald', 'gemist', 'vandaag', 'leeg')",
+   "explanation": ""
+  },
+  {
+   "name": "VANDAAG",
+   "line": 25,
+   "value_type": "Tuple",
+   "value_preview": "('gehaald', 'gemist', 'vandaag', 'leeg')",
+   "explanation": ""
+  },
+  {
+   "name": "LEEG",
+   "line": 25,
+   "value_type": "Tuple",
+   "value_preview": "('gehaald', 'gemist', 'vandaag', 'leeg')",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Week",
+   "qualname": "Week",
+   "lines": [79, 89],
+   "bases": [],
+   "decorators": ["dataclass"],
+   "docstring": "",
+   "explanation": "The current week for the menu.",
+   "attributes": [
+    {"name": "doel", "line": 80, "scope": "class", "value_preview": null},
+    {"name": "minuten", "line": 81, "scope": "class", "value_preview": "0"},
+    {"name": "dagen", "line": 82, "scope": "class", "value_preview": "field(default_factory=list)"},
+    {"name": "week_vandaag", "line": 83, "scope": "class", "value_preview": "False"},
+    {"name": "terug", "line": 84, "scope": "class", "value_preview": "False"}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/regelmaat.py::week", "lines": [99]},
+    {"caller": "tests/test_regelmaat.py::TestKern.test_de_regel_past_altijd_op_80_breed", "lines": [153]}
+   ],
+   "methods": [
+    {
+     "name": "gehaald",
+     "qualname": "Week.gehaald",
+     "kind": "property",
+     "lines": [87, 89],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "Is het dagdoel van vandaag gehaald?",
+     "explanation": "Is today's goal reached?",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "keuze_tekst",
+   "qualname": "keuze_tekst",
+   "kind": "function",
+   "lines": [28, 29],
+   "params": [
+    {"name": "minuten", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A day goal as text.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.dagdoel_en_winkel", "lines": [692, 699]}
+   ]
+  },
+  {
+   "name": "maandag",
+   "qualname": "maandag",
+   "kind": "function",
+   "lines": [32, 33],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The Monday of a date's week.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".weekday", "datetime.timedelta"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/regelmaat.py::na_antwoord", "lines": [64]},
+    {"caller": "leeravontuur/kern/regelmaat.py::rapport_weken", "lines": [144, 146]},
+    {"caller": "leeravontuur/kern/regelmaat.py::week", "lines": [97]}
+   ]
+  },
+  {
+   "name": "_vandaag",
+   "qualname": "_vandaag",
+   "kind": "function",
+   "lines": [36, 37],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Today's date (kern/klok).",
+   "calls": [
+    {"target": "leeravontuur/kern/klok.py::nu", "lines": [37]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".date"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/regelmaat.py::na_antwoord", "lines": [63]},
+    {"caller": "leeravontuur/kern/regelmaat.py::regel", "lines": [114, 118]},
+    {"caller": "leeravontuur/kern/regelmaat.py::week", "lines": [96]}
+   ]
+  },
+  {
+   "name": "begin",
+   "qualname": "begin",
+   "kind": "function",
+   "lines": [40, 47],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
+    {"name": "inst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Vanaf wanneer het dagdoel telt: de eerste keer dat het kind er een heeft. Dagen ervoor zijn niet gemist. `inst` kan startargumenten bevatten (--ascii, --contrast): enkel de datum gaat naar de bewaarde instellingen.",
+   "explanation": "Stores from which day the goal counts, the first time.",
+   "calls": [
+    {"target": "leeravontuur/kern/klok.py::dag", "lines": [44]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.bewaar_instellingen",
+     "lines": [47],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.instellingen_van",
+     "lines": [45],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [323]},
+    {"caller": "tests/test_regelmaat.py::Dagen.oefen", "lines": [38]},
+    {
+     "caller": "tests/test_regelmaat.py::TestKern.test_dagen_voor_het_begin_zijn_niet_gemist",
+     "lines": [104, 110]
+    },
+    {
+     "caller": "tests/test_regelmaat.py::TestKern.test_startargumenten_worden_niet_mee_bewaard",
+     "lines": [115]
+    }
+   ]
+  },
+  {
+   "name": "zet_doel",
+   "qualname": "zet_doel",
+   "kind": "function",
+   "lines": [50, 54],
+   "params": [
+    {"name": "inst", "kind": "positional", "default": null, "annotation": null},
+    {"name": "minuten", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Ouder/leraar kiest een ander dagdoel. Van uit naar aan: de dagen ertussen zijn niet gemist.",
+   "explanation": "Changes the goal; from off to on starts counting again.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.dagdoel_en_winkel", "lines": [702]},
+    {
+     "caller": "tests/test_regelmaat.py::TestKern.test_dagen_voor_het_begin_zijn_niet_gemist",
+     "lines": [107, 109]
+    },
+    {"caller": "tests/test_regelmaat.py::TestKern.test_een_hoger_doel_neemt_geen_dag_af", "lines": [88]},
+    {"caller": "tests/test_regelmaat.py::TestKern.test_uit_geeft_niets", "lines": [95]}
+   ]
+  },
+  {
+   "name": "na_antwoord",
+   "qualname": "na_antwoord",
+   "kind": "function",
+   "lines": [57, 75],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Na elk antwoord (Sessie): is het dagdoel of het weekdoel nu gehaald? Boekt de punten hoogstens één keer en geeft [(punten, tekst voor het kind)].",
+   "explanation": "After each answer: books the day and week bonus once and returns the texts for the child.",
+   "calls": [
+    {"target": "leeravontuur/kern/regelmaat.py::_vandaag", "lines": [63]},
+    {"target": "leeravontuur/kern/regelmaat.py::maandag", "lines": [64]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.instellingen_van",
+     "lines": [60],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.oefentijd",
+     "lines": [66],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.oefentijd"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.punten_bij",
+     "lines": [69, 73],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_bij"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.punten_dagen",
+     "lines": [65, 71, 72],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_dagen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [".isoformat", "datetime.timedelta", "len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/sessie.py::Sessie.antwoord", "lines": [71]}
+   ]
+  },
+  {
+   "name": "week",
+   "qualname": "week",
+   "kind": "function",
+   "lines": [92, 109],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
+    {"name": "inst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De week van vandaag, of None zonder dagdoel.",
+   "explanation": "The state of the current week, or None without a goal.",
+   "calls": [
+    {"target": "leeravontuur/kern/regelmaat.py::Week", "lines": [99]},
+    {"target": "leeravontuur/kern/regelmaat.py::_vandaag", "lines": [96]},
+    {"target": "leeravontuur/kern/regelmaat.py::maandag", "lines": [97]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.oefentijd",
+     "lines": [99],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.oefentijd"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.punten_dagen",
+     "lines": [98, 106],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_dagen"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.vorige_oefendag",
+     "lines": [107],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.vorige_oefendag"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [".isoformat", "bool", "datetime.date.fromisoformat", "datetime.timedelta", "enumerate", "max"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/regelmaat.py::winkel_dicht", "lines": [136]},
+    {"caller": "leeravontuur/terminal/app.py::App.teken_hoofdmenu", "lines": [450]},
+    {"caller": "tests/test_regelmaat.py::Dagen.regel", "lines": [48]},
+    {
+     "caller": "tests/test_regelmaat.py::TestKern.test_dagen_voor_het_begin_zijn_niet_gemist",
+     "lines": [105, 111]
+    },
+    {"caller": "tests/test_regelmaat.py::TestKern.test_een_hoger_doel_neemt_geen_dag_af", "lines": [90]},
+    {"caller": "tests/test_regelmaat.py::TestKern.test_een_vraag_telt_hoogstens_drie_minuten", "lines": [61]},
+    {"caller": "tests/test_regelmaat.py::TestKern.test_uit_geeft_niets", "lines": [98]},
+    {"caller": "tests/test_regelmaat.py::TestKern.test_wegblijven_kost_niets", "lines": [83]}
+   ]
+  },
+  {
+   "name": "regel",
+   "qualname": "regel",
+   "kind": "function",
+   "lines": [112, 129],
+   "params": [
+    {"name": "w", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De regel in het hoofdmenu als stukken [(tekst, rol)].",
+   "explanation": "The week line of the main menu as (text, role) pieces.",
+   "calls": [
+    {"target": "leeravontuur/kern/regelmaat.py::_vandaag", "lines": [114, 118]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".weekday"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.teken_hoofdmenu", "lines": [453]},
+    {"caller": "tests/test_regelmaat.py::Dagen.regel", "lines": [48]},
+    {"caller": "tests/test_regelmaat.py::TestKern.test_de_regel_past_altijd_op_80_breed", "lines": [153]}
+   ]
+  },
+  {
+   "name": "winkel_dicht",
+   "qualname": "winkel_dicht",
+   "kind": "function",
+   "lines": [132, 137],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
+    {"name": "inst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Ouder/leraar koos: de winkel gaat pas open na het dagdoel. Geeft hoeveel minuten nog, of 0 (open).",
+   "explanation": "Minutes left before the shop opens, or 0.",
+   "calls": [
+    {"target": "leeravontuur/kern/regelmaat.py::week", "lines": [136]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["max"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.winkel_uitleg", "lines": [473]},
+    {"caller": "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.winkel", "lines": [125]},
+    {"caller": "tests/test_regelmaat.py::TestSchermen.test_zonder_dagdoel_is_de_winkel_open", "lines": [191]}
+   ]
+  },
+  {
+   "name": "rapport_weken",
+   "qualname": "rapport_weken",
+   "kind": "function",
+   "lines": [140, 148],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
+    {"name": "van", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tot", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "[(maandag, gehaalde dagen, weekdoel?)] in een periode, alleen de weken met een gehaalde dag.",
+   "explanation": "Reached days per week for the report.",
+   "calls": [
+    {"target": "leeravontuur/kern/regelmaat.py::maandag", "lines": [144, 146]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.punten_dagen",
+     "lines": [143, 147],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_dagen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [".isoformat", "datetime.date.fromisoformat", "sorted"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/rapporten.py::maak_rapport", "lines": [117]}
+   ]
+  }
+ ]
+}

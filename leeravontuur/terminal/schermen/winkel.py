@@ -5,7 +5,7 @@ import textwrap
 
 from ...kern import avatar as A
 from ...kern import winkel as W
-from ...kern import instellingen
+from ...kern import instellingen, regelmaat
 from .. import avatar as AV
 from ..scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC
 
@@ -122,6 +122,12 @@ class AvatarSchermen:
     def winkel(self, kr=None):
         """De winkel; ook rechtstreeks vanuit het hoofdmenu (dan met kr = [Leeravontuur, Winkel])."""
         kr = kr or [HOOFD, "Mijn avatar", "Winkel"]
+        nog = regelmaat.winkel_dicht(self.app.opslag, self.app.kind.id, self.app.inst)
+        if nog:
+            self.s.menu(kr, "De winkel is nog dicht.", [("Terug", "")],
+                        info=[f"Ze gaat open als je dagdoel gehaald is: nog {nog} {'minuut' if nog == 1 else 'minuten'}.",
+                              "Je punten blijven staan."])
+            return
         while True:
             categorieen = list(W.CATEGORIEEN.items())
             k = self.s.menu(kr, f"Wat wil je bekijken? (je hebt {self.saldo()} punten)",

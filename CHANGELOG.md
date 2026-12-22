@@ -2,6 +2,17 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.4.0 — Regelmaat
+- **Een dagdoel:** 20 minuten oefenen per dag. Alles telt mee: elk vak, elk niveau, ook herhalen. Enkel de tijd van de antwoorden
+  telt, hoogstens 3 minuten per vraag, dus het programma open laten staan helpt niet.
+- **De week in het hoofdmenu**, bv. *Deze week  ma ✔  di ✔  wo ·  do ✔  vr 12 van 20 min*. Dagdoel gehaald geeft 20 punten, en
+  5 dagen in een week nog eens 50. Twee vrije dagen per week horen erbij.
+- **Wegblijven kost niets:** geen punten weg en geen teller die op nul springt. Na een week of langer staat er *Fijn dat je er weer
+  bent!*
+- **Ouder/leraar kiest** bij Kinderen › Dagdoel en winkel: 10, 20, 30 of 40 minuten, of uit. En of de winkel pas opengaat na het
+  dagdoel (standaard niet).
+- **Het rapport** toont de minuten per dag en hoeveel dagen per week het dagdoel gehaald is.
+
 ## 1.3.1 — Teksten waar je iets van leert
 - **Tien nieuwe leesteksten voor het 5de leerjaar**, van 10 naar 20: mummies, de brandweer, een speurhond, de Vikingen, een ridder
   in zijn harnas, de robotstofzuiger, de reis van een berichtje, het ruimtestation, wonen naast een vulkaan en de octopus. De feiten

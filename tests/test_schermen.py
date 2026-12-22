@@ -934,7 +934,7 @@ class TestWerkwijze(Basis):
         scherm, app = self.speel([*self.plusmin(), *"146", OK, ESC, ESC, ESC, ESC], opslag=o)
         menu = next(b for b in reversed(scherm.beelden) if "▶ Verder" in b).split("\n")
         tot = 80 - AV.BREEDTE - 3
-        for regel in menu[5:13]:
+        for regel in menu[6:14]:   # de avatar begint op rij 5, onder de week (1.4.0)
             self.assertEqual(regel[tot:tot + 2].strip(), "", regel)
         self.assertTrue(any("rekenen, meten en meetkunde" in r for r in menu))
         self.assertTrue(any("kast en schermkleuren" in r for r in menu))

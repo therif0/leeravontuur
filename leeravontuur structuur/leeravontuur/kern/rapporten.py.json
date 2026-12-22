@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/rapporten.py",
  "kind": "python",
  "layer": "kern",
- "lines": 483,
- "source_sha256": "633b0ac4a0cda41c51c38f4e75324a1008725cbc38659accf564a4ebe91cdb7a",
+ "lines": 495,
+ "source_sha256": "0fdaf2dd03cfa02e7a3de9476d98d13dfcbdd11ef787e7ba960d296f0c4e5aa7",
  "purpose": "Reports for parents: per period, per day, per skill, thinking errors, calendar, CSV/text export, and the parent's log of answers and points.",
  "details": "Everything here returns plain data or lines of (text, role); the screen chooses the colours. A Rapport is built from the answers in a period plus the all-time status per skill and the repeat bin; regels() turns it into text lines, optionally grouped per subject and domain using an 'indeling' (stored id -> (subject, domain, topic)) that the terminal takes from the curriculum. Speed-practice answers are reported under their session's skill. The export writes a CSV (semicolon-separated with BOM so Excel reads UTF-8) and a TXT, and a full JSON export of one child. The log helpers (antwoorden_lijst, punten_regels) and the 'put a question back in the repeat bin' helpers serve Ouders > Antwoorden (#24).",
  "module_docstring": "Rapporten voor ouders: per periode, per dag, per vaardigheid, denkfouten, kalender en export.",
@@ -40,7 +40,7 @@
   {"module": "pathlib", "names": ["Path"], "alias": null, "line": 13, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern",
-   "names": ["catalogus", "herhaling", "klok", "leerjaren", "vaardigheden"],
+   "names": ["catalogus", "herhaling", "klok", "leerjaren", "regelmaat", "vaardigheden"],
    "alias": null,
    "line": 15,
    "resolves_to": [
@@ -49,6 +49,7 @@
     "leeravontuur/kern/herhaling.py",
     "leeravontuur/kern/klok.py",
     "leeravontuur/kern/leerjaren.py",
+    "leeravontuur/kern/regelmaat.py",
     "leeravontuur/kern/vaardigheden.py"
    ],
    "internal": true
@@ -65,7 +66,7 @@
    "module": "leeravontuur.kern.wiskunde",
    "names": ["eenheden"],
    "alias": null,
-   "line": 455,
+   "line": 467,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/eenheden.py"],
    "internal": true
   }
@@ -77,7 +78,8 @@
   "tests/test_pdca_12.py",
   "tests/test_pdca_basis.py",
   "tests/test_rapporten.py",
-  "tests/test_reeks.py"
+  "tests/test_reeks.py",
+  "tests/test_regelmaat.py"
  ],
  "module_calls": [
   {
@@ -149,13 +151,14 @@
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/kern/rapporten.py::periodes", "lines": [57, 58, 59, 60, 61]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [911]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [367]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [944]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [368]},
     {"caller": "tests/test_rapporten.py::TestIndeling.setUp", "lines": [219]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_cijfers", "lines": [59]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_export", "lines": [100]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_leeg", "lines": [88]},
-    {"caller": "tests/test_rapporten.py::TestRapport.test_vraagstukken", "lines": [80]}
+    {"caller": "tests/test_rapporten.py::TestRapport.test_vraagstukken", "lines": [80]},
+    {"caller": "tests/test_regelmaat.py::TestKern.test_het_rapport_toont_minuten_en_weken", "lines": [160]}
    ],
    "methods": [
     {
@@ -183,7 +186,7 @@
   {
    "name": "Rapport",
    "qualname": "Rapport",
-   "lines": [85, 103],
+   "lines": [85, 105],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "",
@@ -202,10 +205,12 @@
     {"name": "status", "line": 96, "scope": "class", "value_preview": "field(default_factory=list)"},
     {"name": "snelstatus", "line": 97, "scope": "class", "value_preview": "field(default_factory=list)"},
     {"name": "herhaalbak", "line": 98, "scope": "class", "value_preview": "0"},
-    {"name": "herhaal_vandaag", "line": 99, "scope": "class", "value_preview": "0"}
+    {"name": "herhaal_vandaag", "line": 99, "scope": "class", "value_preview": "0"},
+    {"name": "minuten", "line": 100, "scope": "class", "value_preview": "field(default_factory=dict)"},
+    {"name": "weken", "line": 101, "scope": "class", "value_preview": "field(default_factory=list)"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::maak_rapport", "lines": [108]},
+    {"caller": "leeravontuur/kern/rapporten.py::maak_rapport", "lines": [110]},
     {"caller": "tests/test_rapporten.py::TestIndeling.test_per_onderwerp_past_in_de_lezer", "lines": [259]},
     {"caller": "tests/test_rapporten.py::TestIndeling.test_status_past_in_de_lezer", "lines": [313]}
    ],
@@ -214,7 +219,7 @@
      "name": "procent",
      "qualname": "Rapport.procent",
      "kind": "property",
-     "lines": [102, 103],
+     "lines": [104, 105],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -249,8 +254,8 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [235]},
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.rapport", "lines": [597]},
+    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [241]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.rapport", "lines": [615]},
     {"caller": "tests/test_pdca_basis.py::TestSeconden.test_enkelvoud_en_meervoud", "lines": [47, 48, 49]}
    ]
   },
@@ -272,7 +277,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/rapporten.py::Periode.tekst", "lines": [37, 38]},
-    {"caller": "leeravontuur/kern/rapporten.py::_status_regels.regel", "lines": [292]}
+    {"caller": "leeravontuur/kern/rapporten.py::_status_regels.regel", "lines": [304]}
    ]
   },
   {
@@ -316,7 +321,7 @@
    "external_calls": [".date", ".weekday", "datetime.timedelta"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [350]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [351]},
     {"caller": "tests/test_rapporten.py::TestDatums.test_periodes", "lines": [37, 41]},
     {"caller": "tests/test_reeks.py::TestFrisInHetRapport.test_status_per_vaardigheid", "lines": [65]}
    ]
@@ -348,7 +353,7 @@
    "name": "maak_rapport",
    "qualname": "maak_rapport",
    "kind": "function",
-   "lines": [106, 145],
+   "lines": [108, 151],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind", "kind": "positional", "default": null, "annotation": null},
@@ -359,17 +364,18 @@
    "docstring": "",
    "explanation": "Builds the Rapport: answers of the period with totals per day, per skill (counts, correct, time, modes, and word-problem tips/scratch-pad (klad) statistics), thinking-error counts, plus all-time status per skill (speed practice separate), repeat-bin sizes.",
    "calls": [
-    {"target": "leeravontuur/kern/herhaling.py::aan_de_beurt", "lines": [113]},
-    {"target": "leeravontuur/kern/herhaling.py::overzicht", "lines": [110]},
-    {"target": "leeravontuur/kern/herhaling.py::overzicht_sessies", "lines": [111]},
-    {"target": "leeravontuur/kern/rapporten.py::Rapport", "lines": [108]},
-    {"target": "leeravontuur/kern/rapporten.py::_extra", "lines": [134]},
-    {"target": "leeravontuur/kern/snelrekenen.py::vaardigheid", "lines": [111]}
+    {"target": "leeravontuur/kern/herhaling.py::aan_de_beurt", "lines": [119]},
+    {"target": "leeravontuur/kern/herhaling.py::overzicht", "lines": [112]},
+    {"target": "leeravontuur/kern/herhaling.py::overzicht_sessies", "lines": [113]},
+    {"target": "leeravontuur/kern/rapporten.py::Rapport", "lines": [110]},
+    {"target": "leeravontuur/kern/rapporten.py::_extra", "lines": [140]},
+    {"target": "leeravontuur/kern/regelmaat.py::rapport_weken", "lines": [117]},
+    {"target": "leeravontuur/kern/snelrekenen.py::vaardigheid", "lines": [113]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.antwoorden",
-     "lines": [107],
+     "lines": [109],
      "candidates": [
       "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
       "leeravontuur/kern/opslag.py::Opslag.antwoorden",
@@ -379,13 +385,19 @@
     },
     {
      "expr": "opslag.herhaalbak",
-     "lines": [112],
+     "lines": [118],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaalbak"],
      "candidates_count": 1
     },
     {
-     "expr": "opslag.sessies",
+     "expr": "opslag.oefentijd",
      "lines": [116],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.oefentijd"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.sessies",
+     "lines": [122],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.sessies"],
      "candidates_count": 1
     }
@@ -393,8 +405,8 @@
    "external_calls": [".isoformat", "bool", "collections.Counter", "len", "list"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [911]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toon_rapport", "lines": [370]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [944]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toon_rapport", "lines": [371]},
     {"caller": "tests/test_rapporten.py::TestIndeling.setUp", "lines": [219]},
     {
      "caller": "tests/test_rapporten.py::TestIndeling.test_status_een_snelle_ronde_verandert_de_gewone_status_niet",
@@ -408,14 +420,15 @@
     {"caller": "tests/test_rapporten.py::TestRapport.test_export", "lines": [100]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_leeg", "lines": [88]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_vraagstukken", "lines": [80]},
-    {"caller": "tests/test_reeks.py::TestFrisInHetRapport.test_status_per_vaardigheid", "lines": [65]}
+    {"caller": "tests/test_reeks.py::TestFrisInHetRapport.test_status_per_vaardigheid", "lines": [65]},
+    {"caller": "tests/test_regelmaat.py::TestKern.test_het_rapport_toont_minuten_en_weken", "lines": [160]}
    ]
   },
   {
    "name": "_extra",
    "qualname": "_extra",
    "kind": "function",
-   "lines": [148, 153],
+   "lines": [154, 159],
    "params": [
     {"name": "a", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -428,14 +441,14 @@
    "external_calls": ["isinstance", "json.loads"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::maak_rapport", "lines": [134]}
+    {"caller": "leeravontuur/kern/rapporten.py::maak_rapport", "lines": [140]}
    ]
   },
   {
    "name": "_getal",
    "qualname": "_getal",
    "kind": "function",
-   "lines": [156, 157],
+   "lines": [162, 163],
    "params": [
     {"name": "x", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -448,14 +461,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::_onderwerp_regels", "lines": [196]}
+    {"caller": "leeravontuur/kern/rapporten.py::_onderwerp_regels", "lines": [202]}
    ]
   },
   {
    "name": "_balk",
    "qualname": "_balk",
    "kind": "function",
-   "lines": [160, 162],
+   "lines": [166, 168],
    "params": [
     {"name": "deel", "kind": "positional", "default": null, "annotation": null},
     {"name": "geheel", "kind": "positional", "default": null, "annotation": null},
@@ -470,14 +483,14 @@
    "external_calls": ["round"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [241]}
+    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [247]}
    ]
   },
   {
    "name": "_duur",
    "qualname": "_duur",
    "kind": "function",
-   "lines": [165, 171],
+   "lines": [171, 177],
    "params": [
     {"name": "ms", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -490,14 +503,14 @@
    "external_calls": ["round"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [234]}
+    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [240]}
    ]
   },
   {
    "name": "naam",
    "qualname": "naam",
    "kind": "function",
-   "lines": [174, 178],
+   "lines": [180, 184],
    "params": [
     {"name": "bron", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -506,23 +519,23 @@
    "docstring": "De naam van een vaardigheid, of \"Snelrekenen: Tafels\" voor snelrekenen.tafels.",
    "explanation": "Display name of a skill, or 'Snelrekenen: Tafels' for a speed-practice source.",
    "calls": [
-    {"target": "leeravontuur/kern/catalogus.py::naam", "lines": [178]}
+    {"target": "leeravontuur/kern/catalogus.py::naam", "lines": [184]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::_per_domein", "lines": [212]},
-    {"caller": "leeravontuur/kern/rapporten.py::_status_regels", "lines": [282]},
-    {"caller": "leeravontuur/kern/rapporten.py::antwoorden_lijst", "lines": [407]},
-    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [246]}
+    {"caller": "leeravontuur/kern/rapporten.py::_per_domein", "lines": [218]},
+    {"caller": "leeravontuur/kern/rapporten.py::_status_regels", "lines": [294]},
+    {"caller": "leeravontuur/kern/rapporten.py::antwoorden_lijst", "lines": [419]},
+    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [258]}
    ]
   },
   {
    "name": "_onderwerp_regels",
    "qualname": "_onderwerp_regels",
    "kind": "function",
-   "lines": [181, 199],
+   "lines": [187, 205],
    "params": [
     {"name": "label", "kind": "positional", "default": null, "annotation": null},
     {"name": "pv", "kind": "positional", "default": null, "annotation": null},
@@ -535,21 +548,21 @@
    "docstring": "kort: elke regel past in de lezer (72 tekens): de gemiddelde tijd komt waar plaats is (zoals vroeger achteraan de eerste regel, anders achter de manieren, anders op een eigen regel).",
    "explanation": "The report lines of one topic (count, percent correct, average time, modes, and word-problem details), laid out to fit the reader width when short=True.",
    "calls": [
-    {"target": "leeravontuur/kern/rapporten.py::_getal", "lines": [196]}
+    {"target": "leeravontuur/kern/rapporten.py::_getal", "lines": [202]}
    ],
    "unresolved_calls": [],
    "external_calls": [".most_common", "len", "round"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [246]},
-    {"caller": "leeravontuur/kern/rapporten.py::regels.regel", "lines": [251, 252]}
+    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [258]},
+    {"caller": "leeravontuur/kern/rapporten.py::regels.regel", "lines": [263, 264]}
    ]
   },
   {
    "name": "_rang",
    "qualname": "_rang",
    "kind": "function",
-   "lines": [202, 205],
+   "lines": [208, 211],
    "params": [
     {"name": "indeling", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -562,15 +575,15 @@
    "external_calls": ["enumerate", "len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::_status_regels", "lines": [302]},
-    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [253]}
+    {"caller": "leeravontuur/kern/rapporten.py::_status_regels", "lines": [314]},
+    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [265]}
    ]
   },
   {
    "name": "_per_domein",
    "qualname": "_per_domein",
    "kind": "function",
-   "lines": [208, 217],
+   "lines": [214, 223],
    "params": [
     {"name": "items", "kind": "positional", "default": null, "annotation": null},
     {"name": "indeling", "kind": "positional", "default": null, "annotation": null},
@@ -581,23 +594,23 @@
    "docstring": "items = [(bron, …)] gesorteerd; per (vak, domein) een kopregel, daaronder regel(label, item).",
    "explanation": "Inserts a heading line per (subject, domain) before the lines of its items.",
    "calls": [
-    {"target": "leeravontuur/kern/rapporten.py::naam", "lines": [212]}
+    {"target": "leeravontuur/kern/rapporten.py::naam", "lines": [218]}
    ],
    "unresolved_calls": [
-    {"expr": "regel", "lines": [216], "candidates": [], "candidates_count": 0}
+    {"expr": "regel", "lines": [222], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::_status_regels", "lines": [303]},
-    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [254]}
+    {"caller": "leeravontuur/kern/rapporten.py::_status_regels", "lines": [315]},
+    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [266]}
    ]
   },
   {
    "name": "regels",
    "qualname": "regels",
    "kind": "function",
-   "lines": [220, 267],
+   "lines": [226, 279],
    "params": [
     {"name": "r", "kind": "positional", "default": null, "annotation": null},
     {"name": "indeling", "kind": "positional", "default": "None", "annotation": null}
@@ -607,18 +620,18 @@
    "docstring": "Het rapport als regels (tekst, rol), voor op het scherm en in het tekstbestand.",
    "explanation": "The report as (text, role) lines: header, summary, per day, per topic (grouped when an indeling is given), most common thinking errors, status, and the last 10 mistakes.",
    "calls": [
-    {"target": "leeravontuur/kern/catalogus.py::denkfout", "lines": [258]},
-    {"target": "leeravontuur/kern/rapporten.py::_balk", "lines": [241]},
-    {"target": "leeravontuur/kern/rapporten.py::_duur", "lines": [234]},
-    {"target": "leeravontuur/kern/rapporten.py::_onderwerp_regels", "lines": [246]},
-    {"target": "leeravontuur/kern/rapporten.py::_per_domein", "lines": [254]},
-    {"target": "leeravontuur/kern/rapporten.py::_rang", "lines": [253]},
-    {"target": "leeravontuur/kern/rapporten.py::_status_regels", "lines": [229, 259]},
-    {"target": "leeravontuur/kern/rapporten.py::naam", "lines": [246]},
-    {"target": "leeravontuur/kern/rapporten.py::seconden", "lines": [235]}
+    {"target": "leeravontuur/kern/catalogus.py::denkfout", "lines": [270]},
+    {"target": "leeravontuur/kern/rapporten.py::_balk", "lines": [247]},
+    {"target": "leeravontuur/kern/rapporten.py::_duur", "lines": [240]},
+    {"target": "leeravontuur/kern/rapporten.py::_onderwerp_regels", "lines": [258]},
+    {"target": "leeravontuur/kern/rapporten.py::_per_domein", "lines": [266]},
+    {"target": "leeravontuur/kern/rapporten.py::_rang", "lines": [265]},
+    {"target": "leeravontuur/kern/rapporten.py::_status_regels", "lines": [235, 271]},
+    {"target": "leeravontuur/kern/rapporten.py::naam", "lines": [258]},
+    {"target": "leeravontuur/kern/rapporten.py::seconden", "lines": [241]}
    ],
    "unresolved_calls": [
-    {"expr": "rang", "lines": [254], "candidates": [], "candidates_count": 0}
+    {"expr": "rang", "lines": [266], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [
     ".most_common",
@@ -632,8 +645,8 @@
    ],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::exporteer", "lines": [359]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toon_rapport", "lines": [379]},
+    {"caller": "leeravontuur/kern/rapporten.py::exporteer", "lines": [371]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toon_rapport", "lines": [380]},
     {"caller": "tests/test_rapporten.py::TestIndeling.test_per_onderwerp_past_in_de_lezer", "lines": [265]},
     {
      "caller": "tests/test_rapporten.py::TestIndeling.test_snelrekenen_apart_onder_zijn_onderwerp",
@@ -649,14 +662,15 @@
     {"caller": "tests/test_rapporten.py::TestRapport.test_cijfers", "lines": [63]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_leeg", "lines": [89, 90]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_vraagstukken", "lines": [81]},
-    {"caller": "tests/test_reeks.py::TestFrisInHetRapport.test_status_per_vaardigheid", "lines": [69]}
+    {"caller": "tests/test_reeks.py::TestFrisInHetRapport.test_status_per_vaardigheid", "lines": [69]},
+    {"caller": "tests/test_regelmaat.py::TestKern.test_het_rapport_toont_minuten_en_weken", "lines": [161]}
    ]
   },
   {
    "name": "regel",
    "qualname": "regels.regel",
    "kind": "nested",
-   "lines": [248, 252],
+   "lines": [260, 264],
    "params": [
     {"name": "label", "kind": "positional", "default": null, "annotation": null},
     {"name": "item", "kind": "positional", "default": null, "annotation": null}
@@ -666,8 +680,8 @@
    "docstring": "",
    "explanation": "Formats one topic's lines, with the speed-practice variant for sums.",
    "calls": [
-    {"target": "leeravontuur/kern/rapporten.py::_onderwerp_regels", "lines": [251, 252]},
-    {"target": "leeravontuur/kern/rapporten.py::_snel", "lines": [251]}
+    {"target": "leeravontuur/kern/rapporten.py::_onderwerp_regels", "lines": [263, 264]},
+    {"target": "leeravontuur/kern/rapporten.py::_snel", "lines": [263]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -678,7 +692,7 @@
    "name": "_snel",
    "qualname": "_snel",
    "kind": "function",
-   "lines": [270, 272],
+   "lines": [282, 284],
    "params": [
     {"name": "label", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -691,15 +705,15 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::_status_regels.regel", "lines": [288]},
-    {"caller": "leeravontuur/kern/rapporten.py::regels.regel", "lines": [251]}
+    {"caller": "leeravontuur/kern/rapporten.py::_status_regels.regel", "lines": [300]},
+    {"caller": "leeravontuur/kern/rapporten.py::regels.regel", "lines": [263]}
    ]
   },
   {
    "name": "_status_regels",
    "qualname": "_status_regels",
    "kind": "function",
-   "lines": [275, 306],
+   "lines": [287, 318],
    "params": [
     {"name": "r", "kind": "positional", "default": null, "annotation": null},
     {"name": "indeling", "kind": "positional", "default": "None", "annotation": null}
@@ -709,25 +723,25 @@
    "docstring": "Status per vaardigheid (los van de periode) en de herhaalbak; met een indeling per vak en domein. Snelrekenen heeft een eigen regel (onder zijn onderwerp); met een indeling past elke regel in de lezer.",
    "explanation": "The all-time status per skill and the repeat-bin line, grouped per domain with an indeling and fitted to the reader width.",
    "calls": [
-    {"target": "leeravontuur/kern/rapporten.py::_per_domein", "lines": [303]},
-    {"target": "leeravontuur/kern/rapporten.py::_rang", "lines": [302]},
-    {"target": "leeravontuur/kern/rapporten.py::_status_regels.regel", "lines": [300]},
-    {"target": "leeravontuur/kern/rapporten.py::naam", "lines": [282]}
+    {"target": "leeravontuur/kern/rapporten.py::_per_domein", "lines": [315]},
+    {"target": "leeravontuur/kern/rapporten.py::_rang", "lines": [314]},
+    {"target": "leeravontuur/kern/rapporten.py::_status_regels.regel", "lines": [312]},
+    {"target": "leeravontuur/kern/rapporten.py::naam", "lines": [294]}
    ],
    "unresolved_calls": [
-    {"expr": "rang", "lines": [303], "candidates": [], "candidates_count": 0}
+    {"expr": "rang", "lines": [315], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": ["sorted"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [229, 259]}
+    {"caller": "leeravontuur/kern/rapporten.py::regels", "lines": [235, 271]}
    ]
   },
   {
    "name": "regel",
    "qualname": "_status_regels.regel",
    "kind": "nested",
-   "lines": [284, 295],
+   "lines": [296, 307],
    "params": [
     {"name": "label", "kind": "positional", "default": null, "annotation": null},
     {"name": "item", "kind": "positional", "default": null, "annotation": null}
@@ -737,21 +751,21 @@
    "docstring": "",
    "explanation": "Formats one skill's status line (status, count, last practised, percent of the last 20), split over two lines when too long.",
    "calls": [
-    {"target": "leeravontuur/kern/rapporten.py::_snel", "lines": [288]},
-    {"target": "leeravontuur/kern/rapporten.py::datum", "lines": [292]}
+    {"target": "leeravontuur/kern/rapporten.py::_snel", "lines": [300]},
+    {"target": "leeravontuur/kern/rapporten.py::datum", "lines": [304]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::_status_regels", "lines": [300]}
+    {"caller": "leeravontuur/kern/rapporten.py::_status_regels", "lines": [312]}
    ]
   },
   {
    "name": "kalender",
    "qualname": "kalender",
    "kind": "function",
-   "lines": [309, 318],
+   "lines": [321, 330],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -766,7 +780,7 @@
    "unresolved_calls": [
     {
      "expr": "opslag.antwoorden",
-     "lines": [312],
+     "lines": [324],
      "candidates": [
       "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
       "leeravontuur/kern/opslag.py::Opslag.antwoorden",
@@ -778,8 +792,8 @@
    "external_calls": [".isoformat", "calendar.monthrange", "datetime.date", "int"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kalender", "lines": [429]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [359]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kalender", "lines": [430]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [360]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_kalender", "lines": [93]}
    ]
   },
@@ -787,7 +801,7 @@
    "name": "kalender_regels",
    "qualname": "kalender_regels",
    "kind": "function",
-   "lines": [321, 333],
+   "lines": [333, 345],
    "params": [
     {"name": "jaar", "kind": "positional", "default": null, "annotation": null},
     {"name": "maand", "kind": "positional", "default": null, "annotation": null},
@@ -802,7 +816,7 @@
    "external_calls": [".monthdayscalendar", "calendar.Calendar", "enumerate"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kalender", "lines": [433]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kalender", "lines": [434]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_kalender", "lines": [95]}
    ]
   },
@@ -810,7 +824,7 @@
    "name": "bestandsnaam",
    "qualname": "bestandsnaam",
    "kind": "function",
-   "lines": [336, 338],
+   "lines": [348, 350],
    "params": [
     {"name": "r", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -823,14 +837,14 @@
    "external_calls": [".isoformat", "re.sub"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::exporteer", "lines": [346]}
+    {"caller": "leeravontuur/kern/rapporten.py::exporteer", "lines": [358]}
    ]
   },
   {
    "name": "exporteer",
    "qualname": "exporteer",
    "kind": "function",
-   "lines": [341, 360],
+   "lines": [353, 372],
    "params": [
     {"name": "r", "kind": "positional", "default": null, "annotation": null},
     {"name": "map_", "kind": "positional", "default": null, "annotation": null},
@@ -841,17 +855,17 @@
    "docstring": "Schrijft een CSV (alle antwoorden) en een TXT (het rapport). Geeft de twee paden terug. De kolommen vak en domein komen achteraan (uit de indeling; snelrekenen via zijn sessie).",
    "explanation": "Writes the CSV (all answers with skill, year, mode, question, answer, expected, correct, thinking error, time, hint used, subject, domain) and the text report; returns both paths.",
    "calls": [
-    {"target": "leeravontuur/kern/catalogus.py::denkfout", "lines": [357]},
-    {"target": "leeravontuur/kern/catalogus.py::naam", "lines": [354]},
-    {"target": "leeravontuur/kern/rapporten.py::bestandsnaam", "lines": [346]},
-    {"target": "leeravontuur/kern/rapporten.py::regels", "lines": [359]}
+    {"target": "leeravontuur/kern/catalogus.py::denkfout", "lines": [369]},
+    {"target": "leeravontuur/kern/catalogus.py::naam", "lines": [366]},
+    {"target": "leeravontuur/kern/rapporten.py::bestandsnaam", "lines": [358]},
+    {"target": "leeravontuur/kern/rapporten.py::regels", "lines": [371]}
    ],
    "unresolved_calls": [],
    "external_calls": [".mkdir", ".write_text", ".writerow", "csv.writer", "open", "pathlib.Path", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer", "lines": [414]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [912]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer", "lines": [415]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [945]},
     {
      "caller": "tests/test_rapporten.py::TestIndeling.test_export_zelfde_kolommen_plus_vak_en_domein",
      "lines": [325]
@@ -863,7 +877,7 @@
    "name": "exporteer_alles",
    "qualname": "exporteer_alles",
    "kind": "function",
-   "lines": [363, 372],
+   "lines": [375, 384],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind", "kind": "positional", "default": null, "annotation": null},
@@ -877,7 +891,7 @@
    "unresolved_calls": [
     {
      "expr": "opslag.antwoorden",
-     "lines": [370],
+     "lines": [382],
      "candidates": [
       "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
       "leeravontuur/kern/opslag.py::Opslag.antwoorden",
@@ -887,7 +901,7 @@
     },
     {
      "expr": "opslag.sessies",
-     "lines": [370],
+     "lines": [382],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.sessies"],
      "candidates_count": 1
     }
@@ -895,7 +909,7 @@
    "external_calls": [".mkdir", ".write_text", "json.dumps", "pathlib.Path", "re.sub"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [913]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [946]},
     {"caller": "tests/test_rapporten.py::TestRapport.test_export", "lines": [110]}
    ]
   },
@@ -903,7 +917,7 @@
    "name": "vraag_netjes",
    "qualname": "vraag_netjes",
    "kind": "function",
-   "lines": [377, 383],
+   "lines": [389, 395],
    "params": [
     {"name": "vraag", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -916,8 +930,8 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::antwoorden_lijst", "lines": [408]},
-    {"caller": "leeravontuur/kern/rapporten.py::vraag_kort", "lines": [388]},
+    {"caller": "leeravontuur/kern/rapporten.py::antwoorden_lijst", "lines": [420]},
+    {"caller": "leeravontuur/kern/rapporten.py::vraag_kort", "lines": [400]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_vraag_netjes_en_te_lang", "lines": [152, 153]}
    ]
   },
@@ -925,7 +939,7 @@
    "name": "vraag_kort",
    "qualname": "vraag_kort",
    "kind": "function",
-   "lines": [386, 392],
+   "lines": [398, 404],
    "params": [
     {"name": "vraag", "kind": "positional", "default": null, "annotation": null},
     {"name": "gegeven", "kind": "positional", "default": null, "annotation": null}
@@ -935,14 +949,14 @@
    "docstring": "De vraag met het antwoord van het kind erin: '7 × 8 = ?' + '54' -> '7 × 8 = 54', anders 'vraag → 54'.",
    "explanation": "The question with the child's answer filled in: '7 x 8 = ?' and '54' give '7 x 8 = 54', otherwise 'question -> answer'.",
    "calls": [
-    {"target": "leeravontuur/kern/rapporten.py::vraag_netjes", "lines": [388]}
+    {"target": "leeravontuur/kern/rapporten.py::vraag_netjes", "lines": [400]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::antwoord_tekst", "lines": [422, 426]},
-    {"caller": "leeravontuur/kern/rapporten.py::punten_regels", "lines": [446]},
+    {"caller": "leeravontuur/kern/rapporten.py::antwoord_tekst", "lines": [434, 438]},
+    {"caller": "leeravontuur/kern/rapporten.py::punten_regels", "lines": [458]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_vraag_kort", "lines": [147, 148, 149]}
    ]
   },
@@ -950,7 +964,7 @@
    "name": "_wanneer",
    "qualname": "_wanneer",
    "kind": "function",
-   "lines": [395, 397],
+   "lines": [407, 409],
    "params": [
     {"name": "tijdstip", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -963,15 +977,15 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::antwoorden_lijst", "lines": [407]},
-    {"caller": "leeravontuur/kern/rapporten.py::punten_regels", "lines": [443]}
+    {"caller": "leeravontuur/kern/rapporten.py::antwoorden_lijst", "lines": [419]},
+    {"caller": "leeravontuur/kern/rapporten.py::punten_regels", "lines": [455]}
    ]
   },
   {
    "name": "antwoorden_lijst",
    "qualname": "antwoorden_lijst",
    "kind": "function",
-   "lines": [400, 415],
+   "lines": [412, 427],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -982,16 +996,16 @@
    "docstring": "De laatste antwoorden, nieuwste eerst, klaar om te tonen: [{wanneer, juist, naam, vraag, gegeven, verwacht, denkfout, klad, tijd_s, hulp, modus, leerjaar, vaardigheid, sleutel}].",
    "explanation": "The last N answers, newest first, ready to display (time, correct, skill name, question, answer, expected, thinking error, klad lines, seconds, hint used, mode, year, skill id, key).",
    "calls": [
-    {"target": "leeravontuur/kern/catalogus.py::denkfout", "lines": [410]},
-    {"target": "leeravontuur/kern/rapporten.py::_json_veilig", "lines": [405]},
-    {"target": "leeravontuur/kern/rapporten.py::_wanneer", "lines": [407]},
-    {"target": "leeravontuur/kern/rapporten.py::naam", "lines": [407]},
-    {"target": "leeravontuur/kern/rapporten.py::vraag_netjes", "lines": [408]}
+    {"target": "leeravontuur/kern/catalogus.py::denkfout", "lines": [422]},
+    {"target": "leeravontuur/kern/rapporten.py::_json_veilig", "lines": [417]},
+    {"target": "leeravontuur/kern/rapporten.py::_wanneer", "lines": [419]},
+    {"target": "leeravontuur/kern/rapporten.py::naam", "lines": [419]},
+    {"target": "leeravontuur/kern/rapporten.py::vraag_netjes", "lines": [420]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.laatste_antwoorden",
-     "lines": [404],
+     "lines": [416],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.laatste_antwoorden"],
      "candidates_count": 1
     }
@@ -999,7 +1013,7 @@
    "external_calls": ["bool", "dict", "isinstance", "round"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden_van", "lines": [466]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden_van", "lines": [467]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_antwoorden_nieuwste_eerst", "lines": [163]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_in_de_herhaalbak", "lines": [179, 181]}
    ]
@@ -1008,7 +1022,7 @@
    "name": "antwoord_tekst",
    "qualname": "antwoord_tekst",
    "kind": "function",
-   "lines": [418, 429],
+   "lines": [430, 441],
    "params": [
     {"name": "a", "kind": "positional", "default": null, "annotation": null},
     {"name": "breedte", "kind": "positional", "default": null, "annotation": null}
@@ -1018,13 +1032,13 @@
    "docstring": "Eén regel in de lijst Antwoorden: 'naam · vraag met antwoord (juist: …)'. Is ze te lang, dan wordt alleen de vraag ingekort: het antwoord van het kind en het juiste antwoord blijven altijd staan.",
    "explanation": "One line of the answers list; when too long only the question is shortened so the child's answer and the correct answer always stay visible.",
    "calls": [
-    {"target": "leeravontuur/kern/rapporten.py::vraag_kort", "lines": [422, 426]}
+    {"target": "leeravontuur/kern/rapporten.py::vraag_kort", "lines": [434, 438]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len", "max"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden_van", "lines": [481]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden_van", "lines": [482]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_vraag_netjes_en_te_lang", "lines": [156, 160]}
    ]
   },
@@ -1032,7 +1046,7 @@
    "name": "_json_veilig",
    "qualname": "_json_veilig",
    "kind": "function",
-   "lines": [432, 436],
+   "lines": [444, 448],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1045,14 +1059,14 @@
    "external_calls": ["json.loads"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::antwoorden_lijst", "lines": [405]}
+    {"caller": "leeravontuur/kern/rapporten.py::antwoorden_lijst", "lines": [417]}
    ]
   },
   {
    "name": "punten_regels",
    "qualname": "punten_regels",
    "kind": "function",
-   "lines": [439, 450],
+   "lines": [451, 462],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1063,19 +1077,19 @@
    "docstring": "Het puntenlogboek met bij elk punt voor een antwoord ook de vraag en het antwoord (#24): [(tekst, rol)].",
    "explanation": "The points log as lines (+ in good colour, - in wrong colour), with the question and answer after entries earned by an answer.",
    "calls": [
-    {"target": "leeravontuur/kern/rapporten.py::_wanneer", "lines": [443]},
-    {"target": "leeravontuur/kern/rapporten.py::vraag_kort", "lines": [446]}
+    {"target": "leeravontuur/kern/rapporten.py::_wanneer", "lines": [455]},
+    {"target": "leeravontuur/kern/rapporten.py::vraag_kort", "lines": [458]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.antwoord_met_sleutel",
-     "lines": [444],
+     "lines": [456],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.antwoord_met_sleutel"],
      "candidates_count": 1
     },
     {
      "expr": "opslag.punten_log",
-     "lines": [442],
+     "lines": [454],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_log"],
      "candidates_count": 1
     }
@@ -1083,7 +1097,7 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.punten", "lines": [558]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.punten", "lines": [559]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_punten_met_de_vraag", "lines": [173]}
    ]
   },
@@ -1091,7 +1105,7 @@
    "name": "herhaal_onderwerp",
    "qualname": "herhaal_onderwerp",
    "kind": "function",
-   "lines": [453, 466],
+   "lines": [465, 478],
    "params": [
     {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null},
     {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -1101,23 +1115,23 @@
    "docstring": "(onderwerp, data) om een bewaarde vraag in de herhaalbak te steken, of None als dat niet kan.",
    "explanation": "(topic, data) needed to put a stored question into the repeat bin, or None when impossible (handles unit conversion separately; lazily imports eenheden).",
    "calls": [
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::onderwerp_van_sleutel", "lines": [457]}
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::onderwerp_van_sleutel", "lines": [469]}
    ],
    "unresolved_calls": [
-    {"expr": "o.onderwerp_van_sleutel", "lines": [465], "candidates": [], "candidates_count": 44}
+    {"expr": "o.onderwerp_van_sleutel", "lines": [477], "candidates": [], "candidates_count": 44}
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/rapporten.py::in_herhaalbak", "lines": [471]},
-    {"caller": "leeravontuur/kern/rapporten.py::zet_in_herhaalbak", "lines": [479]}
+    {"caller": "leeravontuur/kern/rapporten.py::in_herhaalbak", "lines": [483]},
+    {"caller": "leeravontuur/kern/rapporten.py::zet_in_herhaalbak", "lines": [491]}
    ]
   },
   {
    "name": "in_herhaalbak",
    "qualname": "in_herhaalbak",
    "kind": "function",
-   "lines": [469, 473],
+   "lines": [481, 485],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1129,12 +1143,12 @@
    "docstring": "Staat deze vraag (haar onderwerp) al in de herhaalbak?",
    "explanation": "Whether a question's topic is already in the repeat bin.",
    "calls": [
-    {"target": "leeravontuur/kern/rapporten.py::herhaal_onderwerp", "lines": [471]}
+    {"target": "leeravontuur/kern/rapporten.py::herhaal_onderwerp", "lines": [483]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.herhaalbak",
-     "lines": [473],
+     "lines": [485],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaalbak"],
      "candidates_count": 1
     }
@@ -1142,8 +1156,8 @@
    "external_calls": ["any", "bool"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoord_details", "lines": [537]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.herhaal", "lines": [516]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoord_details", "lines": [538]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.herhaal", "lines": [517]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_in_de_herhaalbak", "lines": [180, 184]}
    ]
   },
@@ -1151,7 +1165,7 @@
    "name": "zet_in_herhaalbak",
    "qualname": "zet_in_herhaalbak",
    "kind": "function",
-   "lines": [476, 483],
+   "lines": [488, 495],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -1163,14 +1177,14 @@
    "docstring": "De ouder steekt een vraag in de herhaalbak (H): morgen komt een gelijkaardige vraag terug (met nieuwe getallen). True als het lukte.",
    "explanation": "The parent puts a question in the repeat bin: records it as a wrong topic so a similar question returns tomorrow; True on success.",
    "calls": [
-    {"target": "leeravontuur/kern/herhaling.py::fout", "lines": [482]},
-    {"target": "leeravontuur/kern/rapporten.py::herhaal_onderwerp", "lines": [479]}
+    {"target": "leeravontuur/kern/herhaling.py::fout", "lines": [494]},
+    {"target": "leeravontuur/kern/rapporten.py::herhaal_onderwerp", "lines": [491]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.herhaal", "lines": [518]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.herhaal", "lines": [519]},
     {"caller": "tests/test_rapporten.py::TestLogboek.test_in_de_herhaalbak", "lines": [183]}
    ]
   }

@@ -191,6 +191,10 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   `Keuze`) gebruikt de controle-regel van het vraagstuk. Beide bouwen op `VRAAGSTUKKEN.maak_met`.
 
 ## Punten, wachtwoorden, rapporten en het slot
+- **Regelmaat** (1.4.0, `kern/regelmaat.py`): `Sessie.antwoord` kijkt na elk antwoord of het dagdoel (`Instellingen.dagdoel`,
+  minuten uit `tijd_ms`, hoogstens 3 per vraag) of het weekdoel gehaald is. De regel in het puntenlogboek (`dagdoel:JJJJ-MM-DD`,
+  `weekdoel:<maandag>`) is ook het bewijs dat een dag gehaald is: geen migratie, geen tweede keer punten, en een hoger doel neemt geen
+  dag af. `dagdoel_sinds` = vanaf wanneer een lege dag als gemist telt. Deze punten gaan nooit in de pot van een reeks.
 - Punten: regels in `kern/punten.py`; een `Sessie` kent de punten per antwoord toe; elk punt staat in het logboek.
 - **De pot** (1.3.0): in een reeks gaan de punten eerst naar `Sessie.pot` (een `lopend.Lopend`) en pas als de reeks af is naar
   het logboek (`Stand.betaal_uit`). Laat het kind een reeks vallen (`laat_vallen`), dan krijgen haar sessies een
