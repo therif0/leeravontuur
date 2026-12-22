@@ -96,14 +96,6 @@ class Verhoudingen(Onderwerp):
     klad = "ja"
     vast = ("soort",)
 
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
-    def maak_met(self, p, rng, data=None):
-        soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
-        return getattr(self, "_" + soort)(p, rng)
-
     # ---- de verhoudingstabel (invultabel) ----------------------------------------------------------------------
     def _tabel(self, p, rng):
         boven, onder, eenheid = rng.choice(TABELLEN)

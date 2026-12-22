@@ -92,10 +92,6 @@ def onderwerp_van(vaardigheid):
     return MATEN if vaardigheid == E.OMZETTEN.id else ONDERWERPEN.get(vaardigheid)
 
 
-def is_maten(o):
-    return o is MATEN
-
-
 def vaardigheid_van(o, v):
     """Onder welke vaardigheid het antwoord op vraag v komt: die van het onderwerp, behalve bij een onderwerp dat
     vragen van een ander onderwerp tussen de zijne zet (Maten gemengd met Meten in het echt, 0.50)."""

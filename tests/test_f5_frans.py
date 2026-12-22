@@ -10,7 +10,7 @@ from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import leerlijnen
 from leeravontuur.kern.frans import voornaamwoorden as V
 from leeravontuur.kern.frans import woordenschat as W
-from leeravontuur.kern.kaartjes import juiste, opties
+from leeravontuur.kern.kaartjes import opties
 from leeravontuur.terminal import curriculum as CU
 
 try:

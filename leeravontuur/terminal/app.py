@@ -703,9 +703,9 @@ class App:
                             o, vorige["vorm"], vorige["niveau"])))
         if vorige.get("onderwerp") == "gemengd":
             from ..kern.reeks import DOMEIN_AANTAL, GEMENGD_AANTAL
+            from .schermen.gemengd import Gemengd
             d = next((d for d in CU.domeinen() if d.id == vorige.get("domein")), None)
             if d:  # Gemengd in het menu van een domein (Taal › Spelling › Gemengd), of elders (Door elkaar › Alle woorden)
-                from .schermen.gemengd import Gemengd
                 menu = vorige.get("menu")
                 o = CU.zoek(menu or f"{d.id}.gemengd")
                 waar = CU.domein_van(o) if o else d
@@ -716,7 +716,6 @@ class App:
                         self.gelogd(o.id if o else "gemengd", lambda: Gemengd(self, kr).domein(d.id, menu)))
             vak_ = next((v for v in CU.VAKKEN if v.id == vorige.get("vak")), None)
             if vak_:  # Door elkaar › Heel Frans (F8)
-                from .schermen.gemengd import Gemengd
                 o = CU.zoek(f"{vak_.id}.door_elkaar.alles")
                 d = CU.domein_van(o) if o else None
                 kr = [HOOFD, vak_.label] + ([d.label, o.label] if o else [])

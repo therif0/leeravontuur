@@ -184,7 +184,7 @@ class Ouderdeel:
             s.nieuw(kr, knoppen)
             h, w = s.maat()
             s.put(2, 4, titel, "bold")
-            stap = 2 if 5 + 2 * len(items) <= h - 3 else 1  # veel items: dichter bij elkaar (alles in 80 × 24)
+            stap = 2 if 5 + 2 * len(items) <= h - 3 else 1  # veel items: dichter bij elkaar (alles in het kleinste venster)
             for i, (label, waarde) in enumerate(items):
                 y = 4 + stap * i
                 s.put(y, 6, f" {label:<28} ", "cursor" if i == sel else "")

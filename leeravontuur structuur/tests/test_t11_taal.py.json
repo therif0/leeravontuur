@@ -3,8 +3,8 @@
  "path": "tests/test_t11_taal.py",
  "kind": "test",
  "layer": "tests",
- "lines": 300,
- "source_sha256": "befcabe82b29bf2e7ca6ba95d095cd9a7386ccb5f52fbc730c2f6cf15e78f134",
+ "lines": 298,
+ "source_sha256": "497daaf537abee0016b943c98fa3be6c8781ed95548bfc6cdbdb2d07a6a937e1",
  "purpose": "Tests Taal T11 (0.65): the future tense (ottt) in Alle tijden and the topic Alfabet en woordenboek.",
  "details": "The dictionary list (groups, cards, enough per grade, the cheat sheet gives nothing away), ordering by grade (shared first letters grow with the grade), 'between' always has a right page, the diagnosis and why, headwords, repeats with other words, weights; the ottt (learning line, which tense, put in a tense, jij zal/zult) and the screens.",
  "module_docstring": "Taal T11 (0.65): de toekomende tijd (ottt) in Alle tijden en het nieuwe onderwerp Alfabet en woordenboek (kern/taal/woordenboek.py, inhoud/taal/woordenschat/woordenboek.json). Ook: hebben en zijn mogen allebei bij een werkwoord met hulp_be…",
@@ -98,7 +98,7 @@
    "module": "leeravontuur.terminal",
    "names": ["curriculum"],
    "alias": null,
-   "line": 294,
+   "line": 292,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
    "internal": true
   }
@@ -271,7 +271,7 @@
   {
    "name": "TestWoordenboek",
    "qualname": "TestWoordenboek",
-   "lines": [88, 161],
+   "lines": [88, 159],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -297,7 +297,7 @@
      ],
      "unresolved_calls": [
       {"expr": "WB.lees_vraag", "lines": [100], "candidates": [], "candidates_count": 25},
-      {"expr": "WB.maak_met", "lines": [93], "candidates": [], "candidates_count": 62},
+      {"expr": "WB.maak_met", "lines": [93], "candidates": [], "candidates_count": 55},
       {"expr": "WB.nakijken", "lines": [100, 101, 102], "candidates": [], "candidates_count": 22},
       {"expr": "WB.uitleg", "lines": [103], "candidates": [], "candidates_count": 66}
      ],
@@ -334,7 +334,7 @@
      "unresolved_calls": [
       {"expr": "WB.diagnose", "lines": [115], "candidates": [], "candidates_count": 64},
       {"expr": "WB.lees_vraag", "lines": [115], "candidates": [], "candidates_count": 25},
-      {"expr": "WB.maak_met", "lines": [108], "candidates": [], "candidates_count": 62},
+      {"expr": "WB.maak_met", "lines": [108], "candidates": [], "candidates_count": 55},
       {"expr": "WB.uitleg", "lines": [116], "candidates": [], "candidates_count": 66}
      ],
      "external_calls": [".assertEqual", ".assertLessEqual", "len", "random.Random", "range"],
@@ -365,7 +365,7 @@
      "name": "test_waarom",
      "qualname": "TestWoordenboek.test_waarom",
      "kind": "method",
-     "lines": [126, 130],
+     "lines": [126, 128],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -374,7 +374,6 @@
      "docstring": "",
      "explanation": "Why a comes before b.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/woordenboek.py::rangtelwoord", "lines": [129, 130]},
       {"target": "leeravontuur/kern/taal/woordenboek.py::waarom", "lines": [127, 128]}
      ],
      "unresolved_calls": [],
@@ -386,7 +385,7 @@
      "name": "test_trefwoord",
      "qualname": "TestWoordenboek.test_trefwoord",
      "kind": "method",
-     "lines": [132, 138],
+     "lines": [130, 136],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -395,11 +394,11 @@
      "docstring": "",
      "explanation": "Headwords.",
      "calls": [
-      {"target": "tests/test_t11_taal.py::p", "lines": [133]}
+      {"target": "tests/test_t11_taal.py::p", "lines": [131]}
      ],
      "unresolved_calls": [
-      {"expr": "WB.diagnose", "lines": [137, 138], "candidates": [], "candidates_count": 64},
-      {"expr": "WB.maak_met", "lines": [133], "candidates": [], "candidates_count": 62}
+      {"expr": "WB.diagnose", "lines": [135, 136], "candidates": [], "candidates_count": 64},
+      {"expr": "WB.maak_met", "lines": [131], "candidates": [], "candidates_count": 55}
      ],
      "external_calls": [".assertEqual", "random.Random"],
      "dynamic": [],
@@ -409,7 +408,7 @@
      "name": "test_herhaling_en_vreemde_data",
      "qualname": "TestWoordenboek.test_herhaling_en_vreemde_data",
      "kind": "method",
-     "lines": [140, 151],
+     "lines": [138, 149],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -418,12 +417,12 @@
      "docstring": "Een herhaling: dezelfde soort en moeilijkheid (gelijk), maar andere woorden (het kind zag het antwoord).",
      "explanation": "A repeat keeps the kind and difficulty but uses other words; odd data doesn't crash.",
      "calls": [
-      {"target": "tests/test_t11_taal.py::p", "lines": [143]}
+      {"target": "tests/test_t11_taal.py::p", "lines": [141]}
      ],
      "unresolved_calls": [
       {
        "expr": "WB.herhaal_data",
-       "lines": [145],
+       "lines": [143],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data",
@@ -433,7 +432,7 @@
       },
       {
        "expr": "WB.maak_herhaling",
-       "lines": [145, 150],
+       "lines": [143, 148],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling",
@@ -441,8 +440,8 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "WB.maak_met", "lines": [143], "candidates": [], "candidates_count": 62},
-      {"expr": "WB.onderwerp_van_sleutel", "lines": [144], "candidates": [], "candidates_count": 44}
+      {"expr": "WB.maak_met", "lines": [141], "candidates": [], "candidates_count": 55},
+      {"expr": "WB.onderwerp_van_sleutel", "lines": [142], "candidates": [], "candidates_count": 27}
      ],
      "external_calls": [".assertEqual", ".assertNotEqual", ".assertTrue", "random.Random"],
      "dynamic": [],
@@ -452,7 +451,7 @@
      "name": "test_gewichten",
      "qualname": "TestWoordenboek.test_gewichten",
      "kind": "method",
-     "lines": [153, 161],
+     "lines": [151, 159],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -464,7 +463,7 @@
      "unresolved_calls": [
       {
        "expr": "WB.maak",
-       "lines": [158],
+       "lines": [156],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -482,7 +481,7 @@
   {
    "name": "TestToekomendeTijd",
    "qualname": "TestToekomendeTijd",
-   "lines": [164, 216],
+   "lines": [162, 214],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -494,7 +493,7 @@
      "name": "d",
      "qualname": "TestToekomendeTijd.d",
      "kind": "method",
-     "lines": [165, 168],
+     "lines": [163, 166],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kw", "kind": "kwarg", "default": null, "annotation": null}
@@ -510,11 +509,11 @@
      "called_by": [
       {
        "caller": "tests/test_t11_taal.py::TestToekomendeTijd.test_hebben_en_zijn_mogen_allebei",
-       "lines": [212, 216]
+       "lines": [210, 214]
       },
       {
        "caller": "tests/test_t11_taal.py::TestToekomendeTijd.test_zet",
-       "lines": [186, 187, 188, 189, 190, 191, 192, 193, 194, 196, 197, 198, 199]
+       "lines": [184, 185, 186, 187, 188, 189, 190, 191, 192, 194, 195, 196, 197]
       }
      ]
     },
@@ -522,7 +521,7 @@
      "name": "test_leerlijn",
      "qualname": "TestToekomendeTijd.test_leerlijn",
      "kind": "method",
-     "lines": [170, 173],
+     "lines": [168, 171],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -531,7 +530,7 @@
      "docstring": "",
      "explanation": "The ottt from the 6th.",
      "calls": [
-      {"target": "tests/test_t11_taal.py::p", "lines": [171, 172, 173]}
+      {"target": "tests/test_t11_taal.py::p", "lines": [169, 170, 171]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertNotIn"],
@@ -542,7 +541,7 @@
      "name": "test_welke_tijd",
      "qualname": "TestToekomendeTijd.test_welke_tijd",
      "kind": "method",
-     "lines": [175, 183],
+     "lines": [173, 181],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -551,11 +550,11 @@
      "docstring": "",
      "explanation": "'Which tense' with the ottt.",
      "calls": [
-      {"target": "tests/test_t11_taal.py::p", "lines": [177]}
+      {"target": "tests/test_t11_taal.py::p", "lines": [175]}
      ],
      "unresolved_calls": [
-      {"expr": "AT.diagnose", "lines": [183], "candidates": [], "candidates_count": 64},
-      {"expr": "AT.maak_met", "lines": [177], "candidates": [], "candidates_count": 62}
+      {"expr": "AT.diagnose", "lines": [181], "candidates": [], "candidates_count": 64},
+      {"expr": "AT.maak_met", "lines": [175], "candidates": [], "candidates_count": 55}
      ],
      "external_calls": [".assertEqual", ".assertIn", ".assertTrue", "len", "next", "random.Random", "range", "set"],
      "dynamic": [],
@@ -565,7 +564,7 @@
      "name": "test_zet",
      "qualname": "TestToekomendeTijd.test_zet",
      "kind": "method",
-     "lines": [185, 202],
+     "lines": [183, 200],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -574,15 +573,15 @@
      "docstring": "",
      "explanation": "Putting a sentence in the ottt.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/alle_tijden.py::diagnose", "lines": [192, 193, 194, 196, 197, 198]},
+      {"target": "leeravontuur/kern/taal/alle_tijden.py::diagnose", "lines": [190, 191, 192, 194, 195, 196]},
       {
        "target": "leeravontuur/kern/taal/alle_tijden.py::nakijken_zet",
-       "lines": [186, 187, 188, 189, 190, 191]
+       "lines": [184, 185, 186, 187, 188, 189]
       },
-      {"target": "leeravontuur/kern/taal/alle_tijden.py::uitleg", "lines": [199]},
+      {"target": "leeravontuur/kern/taal/alle_tijden.py::uitleg", "lines": [197]},
       {
        "target": "tests/test_t11_taal.py::TestToekomendeTijd.d",
-       "lines": [186, 187, 188, 189, 190, 191, 192, 193, 194, 196, 197, 198, 199]
+       "lines": [184, 185, 186, 187, 188, 189, 190, 191, 192, 194, 195, 196, 197]
       }
      ],
      "unresolved_calls": [],
@@ -594,7 +593,7 @@
      "name": "test_spiekbrief_verklapt_geen_zin_uit_de_vragen",
      "qualname": "TestToekomendeTijd.test_spiekbrief_verklapt_geen_zin_uit_de_vragen",
      "kind": "method",
-     "lines": [204, 206],
+     "lines": [202, 204],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -603,7 +602,7 @@
      "docstring": "De voorbeelden van de spiekbrief gebruiken een werkwoord dat niet in de lijst staat.",
      "explanation": "The cheat sheet examples use a verb not in the list.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [206]}
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::lijst", "lines": [204]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIsNone", "next"],
@@ -614,7 +613,7 @@
      "name": "test_hebben_en_zijn_mogen_allebei",
      "qualname": "TestToekomendeTijd.test_hebben_en_zijn_mogen_allebei",
      "kind": "method",
-     "lines": [208, 216],
+     "lines": [206, 214],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -623,9 +622,9 @@
      "docstring": "",
      "explanation": "For hulp_beide verbs both auxiliaries are right.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/alle_tijden.py::nakijken_zet", "lines": [213, 214, 215, 216]},
-      {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [210]},
-      {"target": "tests/test_t11_taal.py::TestToekomendeTijd.d", "lines": [212, 216]}
+      {"target": "leeravontuur/kern/taal/alle_tijden.py::nakijken_zet", "lines": [211, 212, 213, 214]},
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::ww", "lines": [208]},
+      {"target": "tests/test_t11_taal.py::TestToekomendeTijd.d", "lines": [210, 214]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse", ".assertTrue", "dict"],
@@ -637,7 +636,7 @@
   {
    "name": "TestScherm",
    "qualname": "TestScherm",
-   "lines": [223, 296],
+   "lines": [221, 294],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -649,7 +648,7 @@
      "name": "speel_vraag",
      "qualname": "TestScherm.speel_vraag",
      "kind": "method",
-     "lines": [224, 227],
+     "lines": [222, 225],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -662,18 +661,18 @@
      "docstring": "",
      "explanation": "Plays one fixed question.",
      "calls": [
-      {"target": "tests/test_t11_taal.py::vaste_vraag", "lines": [225]}
+      {"target": "tests/test_t11_taal.py::vaste_vraag", "lines": [223]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.opslag.recente_antwoorden",
-       "lines": [227],
+       "lines": [225],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [226],
+       "lines": [224],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -685,23 +684,23 @@
      "external_calls": ["test_schermen.naar"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_t11_taal.py::TestScherm.test_elke_soort_past_op_elke_grootte", "lines": [275]},
+      {"caller": "tests/test_t11_taal.py::TestScherm.test_elke_soort_past_op_elke_grootte", "lines": [273]},
       {
        "caller": "tests/test_t11_taal.py::TestScherm.test_ordenen_fout_toont_de_juiste_volgorde",
-       "lines": [237]
+       "lines": [235]
       },
-      {"caller": "tests/test_t11_taal.py::TestScherm.test_ordenen_met_toetsen", "lines": [231]},
-      {"caller": "tests/test_t11_taal.py::TestScherm.test_ottt_typen", "lines": [287]},
-      {"caller": "tests/test_t11_taal.py::TestScherm.test_tip_en_spiekbrief", "lines": [263]},
-      {"caller": "tests/test_t11_taal.py::TestScherm.test_trefwoord_fout_met_een_letter", "lines": [256]},
-      {"caller": "tests/test_t11_taal.py::TestScherm.test_tussen_met_de_muis", "lines": [250]}
+      {"caller": "tests/test_t11_taal.py::TestScherm.test_ordenen_met_toetsen", "lines": [229]},
+      {"caller": "tests/test_t11_taal.py::TestScherm.test_ottt_typen", "lines": [285]},
+      {"caller": "tests/test_t11_taal.py::TestScherm.test_tip_en_spiekbrief", "lines": [261]},
+      {"caller": "tests/test_t11_taal.py::TestScherm.test_trefwoord_fout_met_een_letter", "lines": [254]},
+      {"caller": "tests/test_t11_taal.py::TestScherm.test_tussen_met_de_muis", "lines": [248]}
      ]
     },
     {
      "name": "test_ordenen_met_toetsen",
      "qualname": "TestScherm.test_ordenen_met_toetsen",
      "kind": "method",
-     "lines": [229, 233],
+     "lines": [227, 231],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -710,11 +709,11 @@
      "docstring": "",
      "explanation": "Ordering by keys.",
      "calls": [
-      {"target": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [231]},
-      {"target": "tests/test_t11_taal.py::p", "lines": [230]}
+      {"target": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [229]},
+      {"target": "tests/test_t11_taal.py::p", "lines": [228]}
      ],
      "unresolved_calls": [
-      {"expr": "WB.maak_met", "lines": [230], "candidates": [], "candidates_count": 62}
+      {"expr": "WB.maak_met", "lines": [228], "candidates": [], "candidates_count": 55}
      ],
      "external_calls": [".assertTrue", ".ergens", "random.Random", "test_t7_zinsontleding.zet_goed"],
      "dynamic": [],
@@ -724,7 +723,7 @@
      "name": "test_ordenen_fout_toont_de_juiste_volgorde",
      "qualname": "TestScherm.test_ordenen_fout_toont_de_juiste_volgorde",
      "kind": "method",
-     "lines": [235, 246],
+     "lines": [233, 244],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -733,12 +732,12 @@
      "docstring": "",
      "explanation": "A wrong order shows the right one.",
      "calls": [
-      {"target": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [237]},
-      {"target": "tests/test_t11_taal.py::p", "lines": [236]}
+      {"target": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [235]},
+      {"target": "tests/test_t11_taal.py::p", "lines": [234]}
      ],
      "unresolved_calls": [
-      {"expr": "WB.diagnose", "lines": [238], "candidates": [], "candidates_count": 64},
-      {"expr": "WB.maak_met", "lines": [236], "candidates": [], "candidates_count": 62}
+      {"expr": "WB.diagnose", "lines": [236], "candidates": [], "candidates_count": 64},
+      {"expr": "WB.maak_met", "lines": [234], "candidates": [], "candidates_count": 55}
      ],
      "external_calls": [".assertIn", ".assertTrue", ".ergens", "next", "random.Random", "reversed", "zip"],
      "dynamic": [],
@@ -748,7 +747,7 @@
      "name": "test_tussen_met_de_muis",
      "qualname": "TestScherm.test_tussen_met_de_muis",
      "kind": "method",
-     "lines": [248, 252],
+     "lines": [246, 250],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -757,11 +756,11 @@
      "docstring": "",
      "explanation": "'Between' by mouse.",
      "calls": [
-      {"target": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [250]},
-      {"target": "tests/test_t11_taal.py::p", "lines": [249]}
+      {"target": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [248]},
+      {"target": "tests/test_t11_taal.py::p", "lines": [247]}
      ],
      "unresolved_calls": [
-      {"expr": "WB.maak_met", "lines": [249], "candidates": [], "candidates_count": 62}
+      {"expr": "WB.maak_met", "lines": [247], "candidates": [], "candidates_count": 55}
      ],
      "external_calls": [".assertTrue", ".ergens", "random.Random"],
      "dynamic": [],
@@ -771,7 +770,7 @@
      "name": "test_trefwoord_fout_met_een_letter",
      "qualname": "TestScherm.test_trefwoord_fout_met_een_letter",
      "kind": "method",
-     "lines": [254, 259],
+     "lines": [252, 257],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -780,11 +779,11 @@
      "docstring": "",
      "explanation": "A wrong headword by letter.",
      "calls": [
-      {"target": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [256]},
-      {"target": "tests/test_t11_taal.py::p", "lines": [255]}
+      {"target": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [254]},
+      {"target": "tests/test_t11_taal.py::p", "lines": [253]}
      ],
      "unresolved_calls": [
-      {"expr": "WB.maak_met", "lines": [255], "candidates": [], "candidates_count": 62}
+      {"expr": "WB.maak_met", "lines": [253], "candidates": [], "candidates_count": 55}
      ],
      "external_calls": [".assertTrue", ".ergens", "random.Random"],
      "dynamic": [],
@@ -794,7 +793,7 @@
      "name": "test_tip_en_spiekbrief",
      "qualname": "TestScherm.test_tip_en_spiekbrief",
      "kind": "method",
-     "lines": [261, 265],
+     "lines": [259, 263],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -803,11 +802,11 @@
      "docstring": "",
      "explanation": "Tip and cheat sheet.",
      "calls": [
-      {"target": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [263]},
-      {"target": "tests/test_t11_taal.py::p", "lines": [262]}
+      {"target": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [261]},
+      {"target": "tests/test_t11_taal.py::p", "lines": [260]}
      ],
      "unresolved_calls": [
-      {"expr": "WB.maak_met", "lines": [262], "candidates": [], "candidates_count": 62}
+      {"expr": "WB.maak_met", "lines": [260], "candidates": [], "candidates_count": 55}
      ],
      "external_calls": [".assertTrue", ".ergens", "random.Random"],
      "dynamic": [],
@@ -817,7 +816,7 @@
      "name": "test_elke_soort_past_op_elke_grootte",
      "qualname": "TestScherm.test_elke_soort_past_op_elke_grootte",
      "kind": "method",
-     "lines": [267, 283],
+     "lines": [265, 281],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -826,13 +825,13 @@
      "docstring": "",
      "explanation": "Every kind fits every size.",
      "calls": [
-      {"target": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [275]},
-      {"target": "tests/test_t11_taal.py::p", "lines": [268]}
+      {"target": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [273]},
+      {"target": "tests/test_t11_taal.py::p", "lines": [266]}
      ],
      "unresolved_calls": [
       {
        "expr": "WB.alle",
-       "lines": [270],
+       "lines": [268],
        "candidates": [
         "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
         "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.alle",
@@ -841,9 +840,9 @@
        ],
        "candidates_count": 4
       },
-      {"expr": "WB.maak_met", "lines": [268], "candidates": [], "candidates_count": 62},
-      {"expr": "WB.uitleg", "lines": [283], "candidates": [], "candidates_count": 66},
-      {"expr": "WB.vraag", "lines": [270], "candidates": [], "candidates_count": 12}
+      {"expr": "WB.maak_met", "lines": [266], "candidates": [], "candidates_count": 55},
+      {"expr": "WB.uitleg", "lines": [281], "candidates": [], "candidates_count": 66},
+      {"expr": "WB.vraag", "lines": [268], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertLessEqual", ".assertTrue", ".ergens", ".subTest", "enumerate", "len", "random.Random"],
      "dynamic": [],
@@ -853,7 +852,7 @@
      "name": "test_ottt_typen",
      "qualname": "TestScherm.test_ottt_typen",
      "kind": "method",
-     "lines": [285, 289],
+     "lines": [283, 287],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -862,11 +861,11 @@
      "docstring": "",
      "explanation": "Typing the ottt.",
      "calls": [
-      {"target": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [287]},
-      {"target": "tests/test_t11_taal.py::p", "lines": [286]}
+      {"target": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [285]},
+      {"target": "tests/test_t11_taal.py::p", "lines": [284]}
      ],
      "unresolved_calls": [
-      {"expr": "AT.maak_met", "lines": [286], "candidates": [], "candidates_count": 62}
+      {"expr": "AT.maak_met", "lines": [284], "candidates": [], "candidates_count": 55}
      ],
      "external_calls": [".assertTrue", ".ergens", "random.Random"],
      "dynamic": [],
@@ -876,7 +875,7 @@
      "name": "test_in_het_menu_en_gemengd",
      "qualname": "TestScherm.test_in_het_menu_en_gemengd",
      "kind": "method",
-     "lines": [291, 296],
+     "lines": [289, 294],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -885,12 +884,12 @@
      "docstring": "",
      "explanation": "In the menu and Gemengd.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [295]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [293]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [292],
+       "lines": [290],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -928,21 +927,21 @@
    "dynamic": [],
    "called_by": [
     {"caller": "tests/test_t11_taal.py::TestLijst.test_genoeg_per_leerjaar", "lines": [67, 71]},
-    {"caller": "tests/test_t11_taal.py::TestScherm.test_elke_soort_past_op_elke_grootte", "lines": [268]},
+    {"caller": "tests/test_t11_taal.py::TestScherm.test_elke_soort_past_op_elke_grootte", "lines": [266]},
     {
      "caller": "tests/test_t11_taal.py::TestScherm.test_ordenen_fout_toont_de_juiste_volgorde",
-     "lines": [236]
+     "lines": [234]
     },
-    {"caller": "tests/test_t11_taal.py::TestScherm.test_ordenen_met_toetsen", "lines": [230]},
-    {"caller": "tests/test_t11_taal.py::TestScherm.test_ottt_typen", "lines": [286]},
-    {"caller": "tests/test_t11_taal.py::TestScherm.test_tip_en_spiekbrief", "lines": [262]},
-    {"caller": "tests/test_t11_taal.py::TestScherm.test_trefwoord_fout_met_een_letter", "lines": [255]},
-    {"caller": "tests/test_t11_taal.py::TestScherm.test_tussen_met_de_muis", "lines": [249]},
-    {"caller": "tests/test_t11_taal.py::TestToekomendeTijd.test_leerlijn", "lines": [171, 172, 173]},
-    {"caller": "tests/test_t11_taal.py::TestToekomendeTijd.test_welke_tijd", "lines": [177]},
-    {"caller": "tests/test_t11_taal.py::TestWoordenboek.test_herhaling_en_vreemde_data", "lines": [143]},
+    {"caller": "tests/test_t11_taal.py::TestScherm.test_ordenen_met_toetsen", "lines": [228]},
+    {"caller": "tests/test_t11_taal.py::TestScherm.test_ottt_typen", "lines": [284]},
+    {"caller": "tests/test_t11_taal.py::TestScherm.test_tip_en_spiekbrief", "lines": [260]},
+    {"caller": "tests/test_t11_taal.py::TestScherm.test_trefwoord_fout_met_een_letter", "lines": [253]},
+    {"caller": "tests/test_t11_taal.py::TestScherm.test_tussen_met_de_muis", "lines": [247]},
+    {"caller": "tests/test_t11_taal.py::TestToekomendeTijd.test_leerlijn", "lines": [169, 170, 171]},
+    {"caller": "tests/test_t11_taal.py::TestToekomendeTijd.test_welke_tijd", "lines": [175]},
+    {"caller": "tests/test_t11_taal.py::TestWoordenboek.test_herhaling_en_vreemde_data", "lines": [141]},
     {"caller": "tests/test_t11_taal.py::TestWoordenboek.test_ordenen_per_leerjaar", "lines": [93]},
-    {"caller": "tests/test_t11_taal.py::TestWoordenboek.test_trefwoord", "lines": [133]},
+    {"caller": "tests/test_t11_taal.py::TestWoordenboek.test_trefwoord", "lines": [131]},
     {
      "caller": "tests/test_t11_taal.py::TestWoordenboek.test_tussen_heeft_altijd_een_juiste_bladzijde",
      "lines": [108]
@@ -953,7 +952,7 @@
    "name": "vaste_vraag",
    "qualname": "vaste_vraag",
    "kind": "function",
-   "lines": [219, 220],
+   "lines": [217, 218],
    "params": [
     {"name": "o", "kind": "positional", "default": null, "annotation": null},
     {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -967,7 +966,7 @@
    "external_calls": ["type", "unittest.mock.patch.object"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [225]}
+    {"caller": "tests/test_t11_taal.py::TestScherm.speel_vraag", "lines": [223]}
    ]
   }
  ]

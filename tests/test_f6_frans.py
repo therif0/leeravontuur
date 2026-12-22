@@ -9,7 +9,7 @@ from unittest import mock
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import leerlijnen
 from leeravontuur.kern.frans import zinnen as Z
-from leeravontuur.kern.kaartjes import juiste, opties, vorm
+from leeravontuur.kern.kaartjes import opties, vorm
 from leeravontuur.terminal import curriculum as CU
 
 try:

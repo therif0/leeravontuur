@@ -32,7 +32,7 @@ def _kies_kind(app):
         start = next((i for i, k in enumerate(kinderen) if k.id == laatste), 0)
         opties = [(k.naam, leerjaren.NAMEN[k.leerjaar]) for k in kinderen]
         opties.append(("+ Nieuw kind", "een eigen account maken"))
-        opties.append(("Ouder/leraar", "rapporten en instellingen (met wachtwoord)"))
+        opties.append(("Ouder/leraar", "rapporten en instellingen" + ("" if app.demo else " (met wachtwoord)")))
         info = [opslag.probleem] if opslag.probleem else []
         k = s.menu(KRUIMEL, "Wie ben jij?", opties, start=start, info=info,
                    grijs=vol(app, kinderen))

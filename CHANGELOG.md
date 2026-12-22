@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.7.1 — Opgeruimd
+- Je merkt er bijna niets van: de code is nagekeken en opgeruimd. Wat niemand nog gebruikte, is weg, en wat op 17 plaatsen hetzelfde stond, staat nu op
+  één plaats. 18 000 vragen van vóór en na zijn vergeleken: ze zijn gelijk.
+- In de demo gaat Ouder/leraar open zonder wachtwoord te vragen; dat staat nu ook zo in de lijst.
+
 ## 1.7.0 — Een demo die niets bewaart
 - **De demo toont het hele programma, zonder licentie.** Er wordt niets bewaard: sluit je ze, dan is alles weg. De echte gegevens op de computer blijven
   ongemoeid. Start met `--demo` en kies een demokind, een democlas of leeg beginnen.

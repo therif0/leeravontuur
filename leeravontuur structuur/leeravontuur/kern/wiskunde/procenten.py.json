@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/wiskunde/procenten.py",
  "kind": "python",
  "layer": "kern",
- "lines": 457,
- "source_sha256": "31026c89daa6df9fac11a48397c1721d3573dfde6ca759e09956b6e20be4b253",
+ "lines": 450,
+ "source_sha256": "ac8d3fdbdf540d6cae5fc626109a3dac6d8cad4cc95fc9cdff11658f6ff521f1",
  "purpose": "The topics of percentages: the hundred-field, percent versus fraction versus decimal, percent of a number (with the percentage strip), and discount, VAT and percentage change.",
  "details": "Four Onderwerp subclasses sharing a base _Procenten (cheat sheet, repetition group from the key, question kind from the leerlijn, and a reader that ignores % and the euro sign). The helper deel_uitleg and deel_regels explain and write out a handy strategy for p percent of a total (half, quarter, three quarters, a tenth, a hundredth, five percent, multiples of ten, else per 1 percent), used by both ProcentVan and Korting. Models: Honderdveld (colour or read the field) and Procentstrook (shown after checking). ProcentVan and Korting have worked solutions in klad lines. Money results are shown with two decimals via geld().",
  "module_docstring": "Procenten: het honderdveld (aflezen en kleuren), procent ↔ breuk ↔ kommagetal, procent van een getal (met de procentstrook) en korting, btw en procentuele verandering.",
@@ -66,7 +66,7 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [453, 454, 455, 456]}
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [446, 447, 448, 449]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -97,70 +97,70 @@
   },
   {
    "name": "NETTE_BREUKEN",
-   "line": 157,
+   "line": 150,
    "value_type": "List",
    "value_preview": "[(1, 2), (1, 4), (3, 4), (1, 5), (2, 5), (3, 5), (4, 5), (1, 10), (3,…",
    "explanation": "Fractions (numerator, denominator) with a whole percentage, for conversions."
   },
   {
    "name": "PARAAT",
-   "line": 161,
+   "line": 154,
    "value_type": "List",
    "value_preview": "[(1, 2), (1, 4), (3, 4), (1, 5), (1, 10), (1, 100)]",
    "explanation": ""
   },
   {
    "name": "PARAAT_SOORTEN",
-   "line": 162,
+   "line": 155,
    "value_type": "Tuple",
    "value_preview": "('breuk_naar_procent', 'procent_naar_breuk', 'komma_naar_procent', 'p…",
    "explanation": ""
   },
   {
    "name": "GEHEEL_ZINNEN",
-   "line": 252,
+   "line": 245,
    "value_type": "List",
    "value_preview": "['{pct} % is {deel}. Hoeveel is 100 %?', '{pct} % van de kinderen kom…",
    "explanation": ""
   },
   {
    "name": "DINGEN",
-   "line": 348,
+   "line": 341,
    "value_type": "List",
    "value_preview": "['een fiets', 'een jas', 'een spelcomputer', 'een paar schoenen', 'ee…",
    "explanation": "Things used in discount and VAT questions."
   },
   {
    "name": "VELD",
-   "line": 453,
+   "line": 446,
    "value_type": "Call",
    "value_preview": "Veld()",
    "explanation": "The one instance of the hundred-field topic."
   },
   {
    "name": "OMZETTEN",
-   "line": 454,
+   "line": 447,
    "value_type": "Call",
    "value_preview": "Omzetten()",
    "explanation": "The one instance of the conversion topic."
   },
   {
    "name": "PROCENT_VAN",
-   "line": 455,
+   "line": 448,
    "value_type": "Call",
    "value_preview": "ProcentVan()",
    "explanation": "The one instance of the percent-of topic."
   },
   {
    "name": "KORTING",
-   "line": 456,
+   "line": 449,
    "value_type": "Call",
    "value_preview": "Korting()",
    "explanation": "The one instance of the discount topic."
   },
   {
    "name": "ALLE",
-   "line": 457,
+   "line": 450,
    "value_type": "List",
    "value_preview": "[VELD, OMZETTEN, PROCENT_VAN, KORTING]",
    "explanation": "List of the four topics."
@@ -177,7 +177,7 @@
   {
    "name": "_Procenten",
    "qualname": "_Procenten",
-   "lines": [84, 99],
+   "lines": [84, 92],
    "bases": ["Onderwerp"],
    "decorators": [],
    "docstring": "",
@@ -207,55 +207,10 @@
      "called_by": []
     },
     {
-     "name": "onderwerp_van_sleutel",
-     "qualname": "_Procenten.onderwerp_van_sleutel",
-     "kind": "method",
-     "lines": [91, 93],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null},
-      {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "The question kind from a stored key.",
-     "calls": [],
-     "unresolved_calls": [],
-     "external_calls": ["len"],
-     "dynamic": [],
-     "called_by": []
-    },
-    {
-     "name": "soort",
-     "qualname": "_Procenten.soort",
-     "kind": "method",
-     "lines": [95, 96],
-     "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null},
-      {"name": "p", "kind": "positional", "default": null, "annotation": null},
-      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
-      {"name": "data", "kind": "positional", "default": null, "annotation": null}
-     ],
-     "returns": null,
-     "decorators": [],
-     "docstring": "",
-     "explanation": "The question kind from repetition data or a random one from the leerlijn.",
-     "calls": [],
-     "unresolved_calls": [],
-     "external_calls": [".choice"],
-     "dynamic": [],
-     "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.maak_met", "lines": [363]},
-      {"caller": "leeravontuur/kern/wiskunde/procenten.py::Omzetten.maak_met", "lines": [180]},
-      {"caller": "leeravontuur/kern/wiskunde/procenten.py::ProcentVan.maak_met", "lines": [268]},
-      {"caller": "leeravontuur/kern/wiskunde/procenten.py::Veld.maak_met", "lines": [113]}
-     ]
-    },
-    {
      "name": "lees",
      "qualname": "_Procenten.lees",
      "kind": "method",
-     "lines": [98, 99],
+     "lines": [91, 92],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
@@ -265,7 +220,7 @@
      "docstring": "",
      "explanation": "Reads a typed number ignoring a percent sign or euro sign.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [99]}
+      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [92]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -277,24 +232,24 @@
   {
    "name": "Veld",
    "qualname": "Veld",
-   "lines": [104, 152],
+   "lines": [97, 145],
    "bases": ["_Procenten"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.procenten.honderdveld: the hundred-field.",
    "attributes": [
-    {"name": "id", "line": 105, "scope": "class", "value_preview": "'wiskunde.procenten.honderdveld'"},
-    {"name": "naam", "line": 106, "scope": "class", "value_preview": "'Het honderdveld'"},
-    {"name": "spiek_kop", "line": 107, "scope": "class", "value_preview": "'PROCENT = PER HONDERD'"},
+    {"name": "id", "line": 98, "scope": "class", "value_preview": "'wiskunde.procenten.honderdveld'"},
+    {"name": "naam", "line": 99, "scope": "class", "value_preview": "'Het honderdveld'"},
+    {"name": "spiek_kop", "line": 100, "scope": "class", "value_preview": "'PROCENT = PER HONDERD'"},
     {
      "name": "omschrijving",
-     "line": 108,
+     "line": 101,
      "scope": "class",
      "value_preview": "'procent = per honderd: aflezen en kleuren'"
     },
     {
      "name": "denkfouten",
-     "line": 109,
+     "line": 102,
      "scope": "class",
      "value_preview": "{'wit_geteld': 'de witte vakjes geteld in plaats van de gek…"
     }
@@ -305,7 +260,7 @@
      "name": "maak_met",
      "qualname": "Veld.maak_met",
      "kind": "method",
-     "lines": [112, 128],
+     "lines": [105, 121],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -317,12 +272,12 @@
      "docstring": "",
      "explanation": "Makes a hundred-field question: colour a percentage, colour a simple fraction (as a percentage), or read which percentage is coloured.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Honderdveld", "lines": [121, 126, 128]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [120, 125, 127]},
-      {"target": "leeravontuur/kern/wiskunde/procenten.py::_Procenten.soort", "lines": [113]}
+      {"target": "leeravontuur/kern/modellen.py::Honderdveld", "lines": [114, 119, 121]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.soort", "lines": [106]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [113, 118, 120]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [120, 125, 127], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [113, 118, 120], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".randint", "range", "set"],
      "dynamic": [],
@@ -332,7 +287,7 @@
      "name": "uitleg",
      "qualname": "Veld.uitleg",
      "kind": "method",
-     "lines": [130, 139],
+     "lines": [123, 132],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -351,7 +306,7 @@
      "name": "tip",
      "qualname": "Veld.tip",
      "kind": "method",
-     "lines": [141, 142],
+     "lines": [134, 135],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -370,7 +325,7 @@
      "name": "diagnose",
      "qualname": "Veld.diagnose",
      "kind": "method",
-     "lines": [144, 152],
+     "lines": [137, 145],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -381,10 +336,10 @@
      "docstring": "",
      "explanation": "Recognises counting the white squares and answering with the decimal instead of the percentage.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [151]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [144]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [150, 151], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [143, 144], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -395,23 +350,23 @@
   {
    "name": "Omzetten",
    "qualname": "Omzetten",
-   "lines": [166, 247],
+   "lines": [159, 240],
    "bases": ["_Procenten"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.procenten.omzetten: percent, fraction and decimal.",
    "attributes": [
-    {"name": "id", "line": 167, "scope": "class", "value_preview": "'wiskunde.procenten.omzetten'"},
-    {"name": "naam", "line": 168, "scope": "class", "value_preview": "'Procent, breuk en kommagetal'"},
-    {"name": "spiek_kop", "line": 169, "scope": "class", "value_preview": "'HANDIG OM TE KENNEN'"},
-    {"name": "omschrijving", "line": 170, "scope": "class", "value_preview": "'25 % = 1/4 = 0,25'"},
+    {"name": "id", "line": 160, "scope": "class", "value_preview": "'wiskunde.procenten.omzetten'"},
+    {"name": "naam", "line": 161, "scope": "class", "value_preview": "'Procent, breuk en kommagetal'"},
+    {"name": "spiek_kop", "line": 162, "scope": "class", "value_preview": "'HANDIG OM TE KENNEN'"},
+    {"name": "omschrijving", "line": 163, "scope": "class", "value_preview": "'25 % = 1/4 = 0,25'"},
     {
      "name": "denkfouten",
-     "line": 171,
+     "line": 164,
      "scope": "class",
      "value_preview": "{'komma_procent': 'kommagetal en procent: de komma 2 plaats…"
     },
-    {"name": "vast", "line": 175, "scope": "class", "value_preview": "('soort', 'paraat')"}
+    {"name": "vast", "line": 168, "scope": "class", "value_preview": "('soort', 'paraat')"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -419,7 +374,7 @@
      "name": "maak_met",
      "qualname": "Omzetten.maak_met",
      "kind": "method",
-     "lines": [177, 192],
+     "lines": [170, 185],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -431,14 +386,14 @@
      "docstring": "",
      "explanation": "Makes a conversion between percent, fraction and decimal for a 'nice' fraction (four directions: percent to fraction, fraction to percent, decimal to percent, percent to decimal).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [185, 191, 192]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [185, 188, 191, 192]},
-      {"target": "leeravontuur/kern/wiskunde/procenten.py::Omzetten._paraat", "lines": [179]},
-      {"target": "leeravontuur/kern/wiskunde/procenten.py::_Procenten.soort", "lines": [180]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [178, 184, 185]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.soort", "lines": [173]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [178, 181, 184, 185]},
+      {"target": "leeravontuur/kern/wiskunde/procenten.py::Omzetten._paraat", "lines": [172]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [182], "candidates": [], "candidates_count": 0},
-      {"expr": "F", "lines": [186], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [175], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [179], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", "str"],
      "dynamic": [],
@@ -448,7 +403,7 @@
      "name": "_paraat",
      "qualname": "Omzetten._paraat",
      "kind": "method",
-     "lines": [194, 210],
+     "lines": [187, 203],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "rng", "kind": "positional", "default": null, "annotation": null},
@@ -459,24 +414,24 @@
      "docstring": "Paraat (Snelrekenen, 60 s of 20 sommen): de zes breuken die je vanbuiten kent, in alle richtingen. De vraag zegt zelf wat je typt (het snelrekenscherm toont geen eenheid).",
      "explanation": "Speed practice: the six fractions you know by heart, in all directions.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [205, 206, 207, 209]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [210]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [198, 199, 200, 202]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [203]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [199], "candidates": [], "candidates_count": 0},
-      {"expr": "F", "lines": [205, 209], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [192], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [198, 202], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", "str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/wiskunde/procenten.py::Omzetten.maak_met", "lines": [179]}
+      {"caller": "leeravontuur/kern/wiskunde/procenten.py::Omzetten.maak_met", "lines": [172]}
      ]
     },
     {
      "name": "uitleg",
      "qualname": "Omzetten.uitleg",
      "kind": "method",
-     "lines": [212, 229],
+     "lines": [205, 222],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -486,10 +441,10 @@
      "docstring": "",
      "explanation": "Percent means per hundred; make the denominator 100; times 100 or divide by 100 for decimals.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [215, 218, 220, 222, 226, 228, 229]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [208, 211, 213, 215, 219, 221, 222]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [214], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [207], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -499,7 +454,7 @@
      "name": "tip",
      "qualname": "Omzetten.tip",
      "kind": "method",
-     "lines": [231, 232],
+     "lines": [224, 225],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -518,7 +473,7 @@
      "name": "diagnose",
      "qualname": "Omzetten.diagnose",
      "kind": "method",
-     "lines": [234, 247],
+     "lines": [227, 240],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -529,10 +484,10 @@
      "docstring": "",
      "explanation": "Recognises a correct but unsimplified fraction and a misplaced comma (a factor of 10 or 100 off).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [244]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [237]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [243, 244], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [236, 237], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["isinstance"],
      "dynamic": [],
@@ -543,28 +498,28 @@
   {
    "name": "ProcentVan",
    "qualname": "ProcentVan",
-   "lines": [257, 343],
+   "lines": [250, 336],
    "bases": ["_Procenten"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.procenten.van: percent of a number.",
    "attributes": [
-    {"name": "id", "line": 258, "scope": "class", "value_preview": "'wiskunde.procenten.van'"},
-    {"name": "naam", "line": 259, "scope": "class", "value_preview": "'Procent van een getal'"},
-    {"name": "spiek_kop", "line": 260, "scope": "class", "value_preview": "'PROCENT VAN EEN GETAL'"},
+    {"name": "id", "line": 251, "scope": "class", "value_preview": "'wiskunde.procenten.van'"},
+    {"name": "naam", "line": 252, "scope": "class", "value_preview": "'Procent van een getal'"},
+    {"name": "spiek_kop", "line": 253, "scope": "class", "value_preview": "'PROCENT VAN EEN GETAL'"},
     {
      "name": "omschrijving",
-     "line": 261,
+     "line": 254,
      "scope": "class",
      "value_preview": "'20 % van 80, en hoeveel % is 12 van 48?'"
     },
     {
      "name": "denkfouten",
-     "line": 262,
+     "line": 255,
      "scope": "class",
      "value_preview": "{'procent_als_antwoord': 'het percentage zelf als antwoord …"
     },
-    {"name": "klad", "line": 305, "scope": "class", "value_preview": "'ja'"}
+    {"name": "klad", "line": 298, "scope": "class", "value_preview": "'ja'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -572,7 +527,7 @@
      "name": "maak_met",
      "qualname": "ProcentVan.maak_met",
      "kind": "method",
-     "lines": [267, 288],
+     "lines": [260, 281],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -584,13 +539,13 @@
      "docstring": "",
      "explanation": "Makes 'p percent of a total' (total chosen so the part is a nice number, with the strip shown after checking) or 'how many percent is part of total'.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [280, 281, 284, 285]},
-      {"target": "leeravontuur/kern/modellen.py::Procentstrook", "lines": [282, 286, 288]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [280, 284, 287]},
-      {"target": "leeravontuur/kern/wiskunde/procenten.py::_Procenten.soort", "lines": [268]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [273, 274, 277, 278]},
+      {"target": "leeravontuur/kern/modellen.py::Procentstrook", "lines": [275, 279, 281]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.soort", "lines": [261]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [273, 277, 280]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [275, 281, 282, 285, 286, 288], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [268, 274, 275, 278, 279, 281], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".randint", ".randrange", "len", "math.gcd", "max"],
      "dynamic": [],
@@ -600,7 +555,7 @@
      "name": "uitleg",
      "qualname": "ProcentVan.uitleg",
      "kind": "method",
-     "lines": [290, 303],
+     "lines": [283, 296],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -610,12 +565,12 @@
      "docstring": "",
      "explanation": "The handy strategy sentence, or the fraction of the total turned into hundredths.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [295, 297, 301]},
-      {"target": "leeravontuur/kern/wiskunde/procenten.py::deel_uitleg", "lines": [303]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [288, 290, 294]},
+      {"target": "leeravontuur/kern/wiskunde/procenten.py::deel_uitleg", "lines": [296]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [293, 299], "candidates": [], "candidates_count": 0},
-      {"expr": "F", "lines": [300], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [286, 292], "candidates": [], "candidates_count": 0},
+      {"expr": "F", "lines": [293], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["math.gcd"],
      "dynamic": [],
@@ -625,7 +580,7 @@
      "name": "oplossing",
      "qualname": "ProcentVan.oplossing",
      "kind": "method",
-     "lines": [307, 317],
+     "lines": [300, 310],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -635,12 +590,12 @@
      "docstring": "",
      "explanation": "The worked solution as klad lines (the strategy lines, or part : total then times 100).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [312, 313, 316]},
-      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [312, 316, 317]},
-      {"target": "leeravontuur/kern/wiskunde/procenten.py::deel_regels", "lines": [317]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [305, 306, 309]},
+      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [305, 309, 310]},
+      {"target": "leeravontuur/kern/wiskunde/procenten.py::deel_regels", "lines": [310]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [310, 315, 316], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [303, 308, 309], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["math.gcd"],
      "dynamic": [],
@@ -650,7 +605,7 @@
      "name": "tip",
      "qualname": "ProcentVan.tip",
      "kind": "method",
-     "lines": [319, 324],
+     "lines": [312, 317],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -669,7 +624,7 @@
      "name": "diagnose",
      "qualname": "ProcentVan.diagnose",
      "kind": "method",
-     "lines": [326, 343],
+     "lines": [319, 336],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -680,10 +635,10 @@
      "docstring": "",
      "explanation": "Recognises giving the percentage itself, dividing by the percentage, and computing the other part (100 percent minus).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [335]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [328]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [333, 339], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [326, 332], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -694,28 +649,28 @@
   {
    "name": "Korting",
    "qualname": "Korting",
-   "lines": [352, 450],
+   "lines": [345, 443],
    "bases": ["_Procenten"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic wiskunde.procenten.korting: discount, VAT and percentage change.",
    "attributes": [
-    {"name": "id", "line": 353, "scope": "class", "value_preview": "'wiskunde.procenten.korting'"},
-    {"name": "naam", "line": 354, "scope": "class", "value_preview": "'Korting en btw'"},
-    {"name": "spiek_kop", "line": 355, "scope": "class", "value_preview": "'KORTING EN BTW'"},
+    {"name": "id", "line": 346, "scope": "class", "value_preview": "'wiskunde.procenten.korting'"},
+    {"name": "naam", "line": 347, "scope": "class", "value_preview": "'Korting en btw'"},
+    {"name": "spiek_kop", "line": 348, "scope": "class", "value_preview": "'KORTING EN BTW'"},
     {
      "name": "omschrijving",
-     "line": 356,
+     "line": 349,
      "scope": "class",
      "value_preview": "'wat betaal je met korting of met btw?'"
     },
     {
      "name": "denkfouten",
-     "line": 357,
+     "line": 350,
      "scope": "class",
      "value_preview": "{'alleen_korting': 'alleen de korting berekend (niet afgetr…"
     },
-    {"name": "klad", "line": 409, "scope": "class", "value_preview": "'ja'"}
+    {"name": "klad", "line": 402, "scope": "class", "value_preview": "'ja'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -723,7 +678,7 @@
      "name": "maak_met",
      "qualname": "Korting.maak_met",
      "kind": "method",
-     "lines": [362, 392],
+     "lines": [355, 385],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -735,14 +690,14 @@
      "docstring": "",
      "explanation": "Makes a discount, VAT, price-increase or price-decrease question with a thing to buy and numbers that come out nicely.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [390]},
-      {"target": "leeravontuur/kern/modellen.py::Procentstrook", "lines": [374]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [372, 381, 390]},
-      {"target": "leeravontuur/kern/wiskunde/procenten.py::_Procenten.soort", "lines": [363]},
-      {"target": "leeravontuur/kern/wiskunde/procenten.py::geld", "lines": [375, 383, 391]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [383]},
+      {"target": "leeravontuur/kern/modellen.py::Procentstrook", "lines": [367]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.soort", "lines": [356]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [365, 374, 383]},
+      {"target": "leeravontuur/kern/wiskunde/procenten.py::geld", "lines": [368, 376, 384]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [370, 374, 379, 387, 391], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [363, 367, 372, 380, 384], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", ".randint", "math.gcd", "max", "str"],
      "dynamic": [],
@@ -752,7 +707,7 @@
      "name": "uitleg",
      "qualname": "Korting.uitleg",
      "kind": "method",
-     "lines": [394, 407],
+     "lines": [387, 400],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -762,12 +717,12 @@
      "docstring": "",
      "explanation": "The strategy for the amount, then subtracting (discount) or adding (VAT), or the difference compared with the old price.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [399, 403]},
-      {"target": "leeravontuur/kern/wiskunde/procenten.py::deel_uitleg", "lines": [399, 403]},
-      {"target": "leeravontuur/kern/wiskunde/procenten.py::geld", "lines": [399, 400, 403, 404, 406, 407]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [392, 396]},
+      {"target": "leeravontuur/kern/wiskunde/procenten.py::deel_uitleg", "lines": [392, 396]},
+      {"target": "leeravontuur/kern/wiskunde/procenten.py::geld", "lines": [392, 393, 396, 397, 399, 400]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [398, 402, 405], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [391, 395, 398], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["abs"],
      "dynamic": [],
@@ -777,7 +732,7 @@
      "name": "oplossing",
      "qualname": "Korting.oplossing",
      "kind": "method",
-     "lines": [411, 421],
+     "lines": [404, 414],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -787,12 +742,12 @@
      "docstring": "",
      "explanation": "The worked solution as klad lines: the amount, then the new price; or the difference, divided by the old price, times 100.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [416, 419, 420, 421]},
-      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [415, 419]},
-      {"target": "leeravontuur/kern/wiskunde/procenten.py::deel_regels", "lines": [415]}
+      {"target": "leeravontuur/kern/getal.py::fmt", "lines": [409, 412, 413, 414]},
+      {"target": "leeravontuur/kern/klad.py::oplossing_van", "lines": [408, 412]},
+      {"target": "leeravontuur/kern/wiskunde/procenten.py::deel_regels", "lines": [408]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [414, 417, 420, 421], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [407, 410, 413, 414], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["abs", "max", "min"],
      "dynamic": [],
@@ -802,7 +757,7 @@
      "name": "tip",
      "qualname": "Korting.tip",
      "kind": "method",
-     "lines": [423, 429],
+     "lines": [416, 422],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -821,7 +776,7 @@
      "name": "diagnose",
      "qualname": "Korting.diagnose",
      "kind": "method",
-     "lines": [431, 450],
+     "lines": [424, 443],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -832,10 +787,10 @@
      "docstring": "",
      "explanation": "Recognises giving the discount or VAT amount only, adding a discount, forgetting the VAT, and taking the percentage of the wrong base.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/procenten.py::geld", "lines": [440]}
+      {"target": "leeravontuur/kern/wiskunde/procenten.py::geld", "lines": [433]}
      ],
      "unresolved_calls": [
-      {"expr": "D", "lines": [437, 447, 448], "candidates": [], "candidates_count": 0}
+      {"expr": "D", "lines": [430, 440, 441], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".quantize", "abs"],
      "dynamic": [],
@@ -866,24 +821,24 @@
    "external_calls": [".quantize", ".to_integral_value"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/grootheden.py::Geld._stukken", "lines": [401]},
+    {"caller": "leeravontuur/kern/wiskunde/grootheden.py::Geld._stukken", "lines": [389]},
     {
      "caller": "leeravontuur/kern/wiskunde/grootheden.py::Geld.maak_met",
-     "lines": [366, 369, 377, 378, 385, 386]
+     "lines": [354, 357, 365, 366, 373, 374]
     },
     {
      "caller": "leeravontuur/kern/wiskunde/grootheden.py::Geld.uitleg",
-     "lines": [425, 433, 435, 438, 439, 441, 442]
+     "lines": [413, 421, 423, 426, 427, 429, 430]
     },
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.diagnose", "lines": [440]},
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.maak_met", "lines": [375, 383, 391]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.diagnose", "lines": [433]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.maak_met", "lines": [368, 376, 384]},
     {
      "caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.uitleg",
-     "lines": [399, 400, 403, 404, 406, 407]
+     "lines": [392, 393, 396, 397, 399, 400]
     },
     {
      "caller": "leeravontuur/kern/wiskunde/verhoudingen.py::Verhoudingen._regel_van_drie",
-     "lines": [146, 150]
+     "lines": [138, 142]
     },
     {"caller": "leeravontuur/kern/wiskunde/verhoudingen.py::_getal", "lines": [86]},
     {"caller": "leeravontuur/kern/wiskunde/vraagstukken.py::Bouw.reken_tekst.getal", "lines": [164]},
@@ -917,8 +872,8 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.oplossing", "lines": [415]},
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::ProcentVan.oplossing", "lines": [317]}
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.oplossing", "lines": [408]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::ProcentVan.oplossing", "lines": [310]}
    ]
   },
   {
@@ -943,8 +898,8 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.uitleg", "lines": [399, 403]},
-    {"caller": "leeravontuur/kern/wiskunde/procenten.py::ProcentVan.uitleg", "lines": [303]}
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::Korting.uitleg", "lines": [392, 396]},
+    {"caller": "leeravontuur/kern/wiskunde/procenten.py::ProcentVan.uitleg", "lines": [296]}
    ]
   }
  ]

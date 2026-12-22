@@ -3,8 +3,8 @@
  "path": "tests/test_t5_woordenschat.py",
  "kind": "test",
  "layer": "tests",
- "lines": 305,
- "source_sha256": "c622df1635bca3f57cea8bf1c4d7d3a5ec814750ddab225fb19705c4b6af3b4b",
+ "lines": 304,
+ "source_sha256": "1b9e1e7d1c881b24cb3c444b1e0f2905aaf1e96fceeb179bec190b6eb5ad462d",
  "purpose": "Tests Taal T5 (0.59): Woordenschat (1): synonyms and opposites, making words (kern/kaartjes.py).",
  "details": "The cards, the learning lines, the questions per grade (a card of the grade comes more often), the repeat box per card, ASCII mode, the misconceptions (wrong options, known typing errors, a letter too many or too few when joining), that the tips never give a card away, and the screens.",
  "module_docstring": "Taal T5 (0.59.0): Woordenschat (1): Synoniemen en tegenstellingen, Woorden maken. De kaartjes (kern/kaartjes.py), de leerlijnen, de vragen per leerjaar, de denkfouten (verklappen niets), de herhaalbak per kaartje, de ASCII-modus, het scher…",
@@ -70,18 +70,10 @@
    "internal": true
   },
   {
-   "module": "leeravontuur.terminal",
-   "names": ["curriculum"],
-   "alias": null,
-   "line": 17,
-   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
-   "internal": true
-  },
-  {
    "module": "tests.test_schermen",
    "names": ["ESC", "OK", "Basis", "naar"],
    "alias": null,
-   "line": 19,
+   "line": 18,
    "resolves_to": ["tests/test_schermen.py"],
    "internal": true
   },
@@ -89,7 +81,7 @@
    "module": "test_schermen",
    "names": ["ESC", "OK", "Basis", "naar"],
    "alias": null,
-   "line": 21,
+   "line": 20,
    "resolves_to": [],
    "internal": false
   },
@@ -97,18 +89,18 @@
    "module": "leeravontuur.kern.werkwijze",
    "names": ["HINTS", "ONLEESBAAR", "soort_hint"],
    "alias": null,
-   "line": 212,
+   "line": 211,
    "resolves_to": ["leeravontuur/kern/werkwijze.py"],
    "internal": true
   },
-  {"module": "re", "names": [], "alias": null, "line": 229, "resolves_to": [], "internal": false}
+  {"module": "re", "names": [], "alias": null, "line": 228, "resolves_to": [], "internal": false}
  ],
  "imported_by": ["tests/test_t6_woordenschat.py", "tests/test_t7_zinsontleding.py"],
  "module_calls": [
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/kaartjes.py::laad_lijst", "lines": [24]}
+    {"target": "leeravontuur/kern/kaartjes.py::laad_lijst", "lines": [23]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -118,28 +110,28 @@
  "constants": [
   {
    "name": "ONDERWERPEN",
-   "line": 23,
+   "line": 22,
    "value_type": "Tuple",
    "value_preview": "(W.SYNONIEMEN, W.WOORDEN_MAKEN)",
    "explanation": "The topic codes."
   },
   {
    "name": "FAMILIES",
-   "line": 24,
+   "line": 23,
    "value_type": "Call",
    "value_preview": "KA.laad_lijst(W.THESAURUS, 'families')",
    "explanation": "The word families of the thesaurus."
   },
   {
    "name": "JAREN",
-   "line": 25,
+   "line": 24,
    "value_type": "Tuple",
    "value_preview": "('3', '4', '5', '6', 'm1')",
    "explanation": "The levels."
   },
   {
    "name": "VELDEN",
-   "line": 27,
+   "line": 26,
    "value_type": "Dict",
    "value_preview": "{'synoniem': ('zin', 'woord'), 'tegenstelling': ('zin', 'woord'), 'tr…",
    "explanation": "The fields every card has."
@@ -150,7 +142,7 @@
   {
    "name": "TestKaartjes",
    "qualname": "TestKaartjes",
-   "lines": [33, 82],
+   "lines": [32, 81],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -162,7 +154,7 @@
      "name": "test_elk_kaartje_is_volledig",
      "qualname": "TestKaartjes.test_elk_kaartje_is_volledig",
      "kind": "method",
-     "lines": [34, 52],
+     "lines": [33, 51],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -171,15 +163,15 @@
      "docstring": "",
      "explanation": "Every card is complete.",
      "calls": [
-      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [51]},
-      {"target": "leeravontuur/kern/kaartjes.py::opties", "lines": [47]},
-      {"target": "leeravontuur/kern/kaartjes.py::vorm", "lines": [46]},
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [38]}
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [50]},
+      {"target": "leeravontuur/kern/kaartjes.py::opties", "lines": [46]},
+      {"target": "leeravontuur/kern/kaartjes.py::vorm", "lines": [45]},
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [37]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.alle",
-       "lines": [36, 39],
+       "lines": [35, 38],
        "candidates": [
         "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
         "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.alle",
@@ -197,7 +189,7 @@
      "name": "test_synoniemen_en_tegenstellingen_worden_gekozen",
      "qualname": "TestKaartjes.test_synoniemen_en_tegenstellingen_worden_gekozen",
      "kind": "method",
-     "lines": [54, 61],
+     "lines": [53, 60],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -206,12 +198,12 @@
      "docstring": "",
      "explanation": "Synonyms and opposites are chosen, not typed.",
      "calls": [
-      {"target": "leeravontuur/kern/kaartjes.py::vorm", "lines": [57]}
+      {"target": "leeravontuur/kern/kaartjes.py::vorm", "lines": [56]}
      ],
      "unresolved_calls": [
       {
        "expr": "W.SYNONIEMEN.alle",
-       "lines": [55],
+       "lines": [54],
        "candidates": [
         "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
         "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.alle",
@@ -229,7 +221,7 @@
      "name": "test_plakken_is_de_twee_delen",
      "qualname": "TestKaartjes.test_plakken_is_de_twee_delen",
      "kind": "method",
-     "lines": [63, 66],
+     "lines": [62, 65],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -238,12 +230,12 @@
      "docstring": "",
      "explanation": "A joined word is its two parts.",
      "calls": [
-      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [66]}
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [65]}
      ],
      "unresolved_calls": [
       {
        "expr": "W.WOORDEN_MAKEN.alle",
-       "lines": [64],
+       "lines": [63],
        "candidates": [
         "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
         "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.alle",
@@ -261,7 +253,7 @@
      "name": "test_genoeg_kaartjes_per_leerjaar",
      "qualname": "TestKaartjes.test_genoeg_kaartjes_per_leerjaar",
      "kind": "method",
-     "lines": [68, 76],
+     "lines": [67, 75],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -273,7 +265,7 @@
      "unresolved_calls": [
       {
        "expr": "o.kaartjes",
-       "lines": [72],
+       "lines": [71],
        "candidates": [
         "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes",
         "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes",
@@ -283,7 +275,7 @@
       },
       {
        "expr": "o.parameters",
-       "lines": [71],
+       "lines": [70],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       }
@@ -296,7 +288,7 @@
      "name": "test_de_lijsten_zijn_geldige_json_met_een_kaartje_per_regel",
      "qualname": "TestKaartjes.test_de_lijsten_zijn_geldige_json_met_een_kaartje_per_regel",
      "kind": "method",
-     "lines": [78, 82],
+     "lines": [77, 81],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -315,7 +307,7 @@
   {
    "name": "TestThesaurus",
    "qualname": "TestThesaurus",
-   "lines": [85, 123],
+   "lines": [84, 122],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "De thesaurus (1.2.5): één betekenis per regel, twee vragen per woord.",
@@ -327,7 +319,7 @@
      "name": "test_elke_familie_is_volledig",
      "qualname": "TestThesaurus.test_elke_familie_is_volledig",
      "kind": "method",
-     "lines": [87, 97],
+     "lines": [86, 96],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -345,7 +337,7 @@
      "name": "test_elke_familie_geeft_twee_vragen",
      "qualname": "TestThesaurus.test_elke_familie_geeft_twee_vragen",
      "kind": "method",
-     "lines": [99, 107],
+     "lines": [98, 106],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -357,11 +349,11 @@
      "unresolved_calls": [
       {
        "expr": "W.SYNONIEMEN.kaartje",
-       "lines": [102],
+       "lines": [101],
        "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
        "candidates_count": 1
       },
-      {"expr": "W.SYNONIEMEN.uitleg_auto", "lines": [106], "candidates": [], "candidates_count": 25}
+      {"expr": "W.SYNONIEMEN.uitleg_auto", "lines": [105], "candidates": [], "candidates_count": 25}
      ],
      "external_calls": [".assertEqual", ".assertTrue"],
      "dynamic": [],
@@ -371,7 +363,7 @@
      "name": "test_een_woord_wordt_niet_dubbel_gevraagd",
      "qualname": "TestThesaurus.test_een_woord_wordt_niet_dubbel_gevraagd",
      "kind": "method",
-     "lines": [109, 112],
+     "lines": [108, 111],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -380,7 +372,7 @@
      "docstring": "Staat een woord al bij de geschreven kaartjes, dan hoort het niet ook nog in de thesaurus.",
      "explanation": "A word of the written cards is not in the thesaurus too.",
      "calls": [
-      {"target": "leeravontuur/kern/kaartjes.py::laad", "lines": [111]}
+      {"target": "leeravontuur/kern/kaartjes.py::laad", "lines": [110]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse"],
@@ -391,7 +383,7 @@
      "name": "test_de_andere_soorten_blijven_aan_bod_komen",
      "qualname": "TestThesaurus.test_de_andere_soorten_blijven_aan_bod_komen",
      "kind": "method",
-     "lines": [114, 123],
+     "lines": [113, 122],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -403,7 +395,7 @@
      "unresolved_calls": [
       {
        "expr": "o.gewicht",
-       "lines": [121],
+       "lines": [120],
        "candidates": [
         "leeravontuur/kern/frans/getallen.py::Getallen.gewicht",
         "leeravontuur/kern/frans/woordenschat.py::Woorden.gewicht",
@@ -415,7 +407,7 @@
       },
       {
        "expr": "o.kaartjes",
-       "lines": [119],
+       "lines": [118],
        "candidates": [
         "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes",
         "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes",
@@ -425,7 +417,7 @@
       },
       {
        "expr": "o.parameters",
-       "lines": [118],
+       "lines": [117],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       }
@@ -439,7 +431,7 @@
   {
    "name": "TestVragen",
    "qualname": "TestVragen",
-   "lines": [126, 171],
+   "lines": [125, 170],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -451,7 +443,7 @@
      "name": "test_elke_vraag_heeft_een_juist_antwoord",
      "qualname": "TestVragen.test_elke_vraag_heeft_een_juist_antwoord",
      "kind": "method",
-     "lines": [127, 141],
+     "lines": [126, 140],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -461,10 +453,10 @@
      "explanation": "Every question has a right answer.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "o.lees_vraag", "lines": [134, 137, 140], "candidates": [], "candidates_count": 25},
+      {"expr": "o.lees_vraag", "lines": [133, 136, 139], "candidates": [], "candidates_count": 25},
       {
        "expr": "o.maak",
-       "lines": [132],
+       "lines": [131],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -472,9 +464,9 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "o.nakijken", "lines": [134, 137, 140], "candidates": [], "candidates_count": 22},
-      {"expr": "o.tips", "lines": [141], "candidates": [], "candidates_count": 18},
-      {"expr": "o.uitleg", "lines": [141], "candidates": [], "candidates_count": 66}
+      {"expr": "o.nakijken", "lines": [133, 136, 139], "candidates": [], "candidates_count": 22},
+      {"expr": "o.tips", "lines": [140], "candidates": [], "candidates_count": 18},
+      {"expr": "o.uitleg", "lines": [140], "candidates": [], "candidates_count": 66}
      ],
      "external_calls": [".assertFalse", ".assertTrue", "enumerate", "random.Random", "range"],
      "dynamic": [],
@@ -484,7 +476,7 @@
      "name": "test_een_kaartje_van_het_leerjaar_komt_vaker",
      "qualname": "TestVragen.test_een_kaartje_van_het_leerjaar_komt_vaker",
      "kind": "method",
-     "lines": [143, 147],
+     "lines": [142, 146],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -496,13 +488,13 @@
      "unresolved_calls": [
       {
        "expr": "o.k",
-       "lines": [146],
+       "lines": [145],
        "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.k", "leeravontuur/kern/taal/woordenboek.py::Woordenboek.k"],
        "candidates_count": 2
       },
       {
        "expr": "o.maak",
-       "lines": [146],
+       "lines": [145],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -519,7 +511,7 @@
      "name": "test_herhaalbak_per_kaartje",
      "qualname": "TestVragen.test_herhaalbak_per_kaartje",
      "kind": "method",
-     "lines": [149, 158],
+     "lines": [148, 157],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -531,7 +523,7 @@
      "unresolved_calls": [
       {
        "expr": "o.herhaal_data",
-       "lines": [152],
+       "lines": [151],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data",
@@ -539,10 +531,10 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "o.kies_onderwerp", "lines": [157], "candidates": [], "candidates_count": 21},
+      {"expr": "o.kies_onderwerp", "lines": [156], "candidates": [], "candidates_count": 21},
       {
        "expr": "o.maak",
-       "lines": [151],
+       "lines": [150],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -552,7 +544,7 @@
       },
       {
        "expr": "o.maak_herhaling",
-       "lines": [154],
+       "lines": [153],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling",
@@ -560,10 +552,10 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "o.onderwerp_van_sleutel", "lines": [156], "candidates": [], "candidates_count": 44},
+      {"expr": "o.onderwerp_van_sleutel", "lines": [155], "candidates": [], "candidates_count": 27},
       {
        "expr": "o.parameters",
-       "lines": [157],
+       "lines": [156],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       }
@@ -576,7 +568,7 @@
      "name": "test_herhaling_met_een_kaartje_dat_niet_meer_bestaat",
      "qualname": "TestVragen.test_herhaling_met_een_kaartje_dat_niet_meer_bestaat",
      "kind": "method",
-     "lines": [160, 163],
+     "lines": [159, 162],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -586,10 +578,10 @@
      "explanation": "A repeat of a card that no longer exists doesn't crash.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "o.lees_vraag", "lines": [163], "candidates": [], "candidates_count": 25},
+      {"expr": "o.lees_vraag", "lines": [162], "candidates": [], "candidates_count": 25},
       {
        "expr": "o.maak_herhaling",
-       "lines": [162],
+       "lines": [161],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling",
@@ -597,7 +589,7 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "o.nakijken", "lines": [163], "candidates": [], "candidates_count": 22}
+      {"expr": "o.nakijken", "lines": [162], "candidates": [], "candidates_count": 22}
      ],
      "external_calls": [".assertTrue"],
      "dynamic": [],
@@ -607,7 +599,7 @@
      "name": "test_ascii_modus",
      "qualname": "TestVragen.test_ascii_modus",
      "kind": "method",
-     "lines": [165, 171],
+     "lines": [164, 170],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -616,14 +608,14 @@
      "docstring": "",
      "explanation": "ASCII mode.",
      "calls": [
-      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [171]},
-      {"target": "leeravontuur/kern/kaartjes.py::opties", "lines": [171]},
-      {"target": "leeravontuur/kern/taal/spelling.py::met_teken", "lines": [171]}
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [170]},
+      {"target": "leeravontuur/kern/kaartjes.py::opties", "lines": [170]},
+      {"target": "leeravontuur/kern/taal/spelling.py::met_teken", "lines": [170]}
      ],
      "unresolved_calls": [
       {
        "expr": "W.SYNONIEMEN.kaartjes",
-       "lines": [168],
+       "lines": [167],
        "candidates": [
         "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes",
         "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes",
@@ -633,7 +625,7 @@
       },
       {
        "expr": "W.SYNONIEMEN.parameters",
-       "lines": [167],
+       "lines": [166],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       }
@@ -647,7 +639,7 @@
   {
    "name": "TestDenkfouten",
    "qualname": "TestDenkfouten",
-   "lines": [174, 260],
+   "lines": [173, 259],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -659,7 +651,7 @@
      "name": "kaartje",
      "qualname": "TestDenkfouten.kaartje",
      "kind": "method",
-     "lines": [175, 177],
+     "lines": [174, 176],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -673,22 +665,22 @@
      "unresolved_calls": [
       {
        "expr": "o.kaartje",
-       "lines": [176],
+       "lines": [175],
        "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
        "candidates_count": 1
       },
-      {"expr": "o.vraag", "lines": [177], "candidates": [], "candidates_count": 12}
+      {"expr": "o.vraag", "lines": [176], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": ["random.Random"],
      "dynamic": [],
      "called_by": [
       {
        "caller": "tests/test_t5_woordenschat.py::TestDenkfouten.test_foute_keuzes_geven_hun_denkfout",
-       "lines": [181]
+       "lines": [180]
       },
       {
        "caller": "tests/test_t5_woordenschat.py::TestDenkfouten.test_uitleg_tips_en_spiekbrief",
-       "lines": [259]
+       "lines": [258]
       }
      ]
     },
@@ -696,7 +688,7 @@
      "name": "test_foute_keuzes_geven_hun_denkfout",
      "qualname": "TestDenkfouten.test_foute_keuzes_geven_hun_denkfout",
      "kind": "method",
-     "lines": [179, 185],
+     "lines": [178, 184],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -705,12 +697,12 @@
      "docstring": "",
      "explanation": "Wrong options give their misconception.",
      "calls": [
-      {"target": "tests/test_t5_woordenschat.py::TestDenkfouten.kaartje", "lines": [181]}
+      {"target": "tests/test_t5_woordenschat.py::TestDenkfouten.kaartje", "lines": [180]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.alle",
-       "lines": [184],
+       "lines": [183],
        "candidates": [
         "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
         "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.alle",
@@ -719,8 +711,8 @@
        ],
        "candidates_count": 4
       },
-      {"expr": "o.diagnose", "lines": [182, 183, 185], "candidates": [], "candidates_count": 64},
-      {"expr": "o.vraag", "lines": [184], "candidates": [], "candidates_count": 12}
+      {"expr": "o.diagnose", "lines": [181, 182, 184], "candidates": [], "candidates_count": 64},
+      {"expr": "o.vraag", "lines": [183], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertEqual", ".assertIsNone", "next", "random.Random"],
      "dynamic": [],
@@ -730,7 +722,7 @@
      "name": "test_typen_herkent_gekende_fouten",
      "qualname": "TestDenkfouten.test_typen_herkent_gekende_fouten",
      "kind": "method",
-     "lines": [187, 201],
+     "lines": [186, 200],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -742,7 +734,7 @@
      "unresolved_calls": [
       {
        "expr": "m.alle",
-       "lines": [198, 200],
+       "lines": [197, 199],
        "candidates": [
         "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
         "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.alle",
@@ -751,11 +743,11 @@
        ],
        "candidates_count": 4
       },
-      {"expr": "m.diagnose", "lines": [199, 201], "candidates": [], "candidates_count": 64},
-      {"expr": "m.vraag", "lines": [198, 200], "candidates": [], "candidates_count": 12},
+      {"expr": "m.diagnose", "lines": [198, 200], "candidates": [], "candidates_count": 64},
+      {"expr": "m.vraag", "lines": [197, 199], "candidates": [], "candidates_count": 12},
       {
        "expr": "o.alle",
-       "lines": [189, 194],
+       "lines": [188, 193],
        "candidates": [
         "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
         "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.alle",
@@ -764,10 +756,10 @@
        ],
        "candidates_count": 4
       },
-      {"expr": "o.diagnose", "lines": [191], "candidates": [], "candidates_count": 64},
-      {"expr": "o.lees_vraag", "lines": [190, 191, 193, 196], "candidates": [], "candidates_count": 25},
-      {"expr": "o.nakijken", "lines": [190, 193, 196], "candidates": [], "candidates_count": 22},
-      {"expr": "o.vraag", "lines": [189, 194], "candidates": [], "candidates_count": 12}
+      {"expr": "o.diagnose", "lines": [190], "candidates": [], "candidates_count": 64},
+      {"expr": "o.lees_vraag", "lines": [189, 190, 192, 195], "candidates": [], "candidates_count": 25},
+      {"expr": "o.nakijken", "lines": [189, 192, 195], "candidates": [], "candidates_count": 22},
+      {"expr": "o.vraag", "lines": [188, 193], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", "next", "random.Random"],
      "dynamic": [],
@@ -777,7 +769,7 @@
      "name": "test_plakken_herkent_een_letter_te_veel_te_weinig_of_los",
      "qualname": "TestDenkfouten.test_plakken_herkent_een_letter_te_veel_te_weinig_of_los",
      "kind": "method",
-     "lines": [203, 209],
+     "lines": [202, 208],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -789,7 +781,7 @@
      "unresolved_calls": [
       {
        "expr": "m.alle",
-       "lines": [205],
+       "lines": [204],
        "candidates": [
         "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
         "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.alle",
@@ -798,9 +790,9 @@
        ],
        "candidates_count": 4
       },
-      {"expr": "m.diagnose", "lines": [208, 209], "candidates": [], "candidates_count": 64},
-      {"expr": "m.lees_vraag", "lines": [208], "candidates": [], "candidates_count": 25},
-      {"expr": "m.vraag", "lines": [205], "candidates": [], "candidates_count": 12}
+      {"expr": "m.diagnose", "lines": [207, 208], "candidates": [], "candidates_count": 64},
+      {"expr": "m.lees_vraag", "lines": [207], "candidates": [], "candidates_count": 25},
+      {"expr": "m.vraag", "lines": [204], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertEqual", ".assertIsNone", "next", "random.Random"],
      "dynamic": [],
@@ -810,7 +802,7 @@
      "name": "test_typen_krijgt_de_hint_voor_een_woord",
      "qualname": "TestDenkfouten.test_typen_krijgt_de_hint_voor_een_woord",
      "kind": "method",
-     "lines": [211, 219],
+     "lines": [210, 218],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -819,12 +811,12 @@
      "docstring": "",
      "explanation": "Typing gets the hint for a word.",
      "calls": [
-      {"target": "leeravontuur/kern/werkwijze.py::soort_hint", "lines": [218, 219]}
+      {"target": "leeravontuur/kern/werkwijze.py::soort_hint", "lines": [217, 218]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.alle",
-       "lines": [214],
+       "lines": [213],
        "candidates": [
         "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
         "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.alle",
@@ -833,7 +825,7 @@
        ],
        "candidates_count": 4
       },
-      {"expr": "o.vraag", "lines": [215], "candidates": [], "candidates_count": 12}
+      {"expr": "o.vraag", "lines": [214], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertEqual", ".assertIn", "random.Random"],
      "dynamic": [],
@@ -843,7 +835,7 @@
      "name": "test_een_getypte_keuze_zonder_hoofdletter_telt",
      "qualname": "TestDenkfouten.test_een_getypte_keuze_zonder_hoofdletter_telt",
      "kind": "method",
-     "lines": [221, 224],
+     "lines": [220, 223],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -855,12 +847,12 @@
      "unresolved_calls": [
       {
        "expr": "o.kaartje",
-       "lines": [223],
+       "lines": [222],
        "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
        "candidates_count": 1
       },
-      {"expr": "o.lees_vraag", "lines": [224], "candidates": [], "candidates_count": 25},
-      {"expr": "o.vraag", "lines": [223], "candidates": [], "candidates_count": 12}
+      {"expr": "o.lees_vraag", "lines": [223], "candidates": [], "candidates_count": 25},
+      {"expr": "o.vraag", "lines": [222], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertEqual", "random.Random"],
      "dynamic": [],
@@ -870,7 +862,7 @@
      "name": "test_tips_en_spiekbrief_verklappen_geen_kaartje",
      "qualname": "TestDenkfouten.test_tips_en_spiekbrief_verklappen_geen_kaartje",
      "kind": "method",
-     "lines": [226, 236],
+     "lines": [225, 235],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -879,12 +871,12 @@
      "docstring": "De Leerstof staat altijd naast de vraag: geen voorbeeld mag het antwoord (of het gevraagde woord) van een kaartje zijn. Behalve bij \"deel\": de lijst van voor- en achtervoegsels is de leerstof zelf.",
      "explanation": "No example in the Leerstof is the answer of a card.",
      "calls": [
-      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [235]}
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [234]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.alle",
-       "lines": [232],
+       "lines": [231],
        "candidates": [
         "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
         "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.alle",
@@ -902,7 +894,7 @@
      "name": "test_de_meldingen_zijn_kort_en_verklappen_niets",
      "qualname": "TestDenkfouten.test_de_meldingen_zijn_kort_en_verklappen_niets",
      "kind": "method",
-     "lines": [238, 249],
+     "lines": [237, 248],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -911,13 +903,13 @@
      "docstring": "",
      "explanation": "The messages are short and give nothing away.",
      "calls": [
-      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [248]},
-      {"target": "leeravontuur/kern/kaartjes.py::vorm", "lines": [244]}
+      {"target": "leeravontuur/kern/kaartjes.py::juiste", "lines": [247]},
+      {"target": "leeravontuur/kern/kaartjes.py::vorm", "lines": [243]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.alle",
-       "lines": [243],
+       "lines": [242],
        "candidates": [
         "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
         "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.alle",
@@ -935,7 +927,7 @@
      "name": "test_uitleg_tips_en_spiekbrief",
      "qualname": "TestDenkfouten.test_uitleg_tips_en_spiekbrief",
      "kind": "method",
-     "lines": [251, 260],
+     "lines": [250, 259],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -944,12 +936,12 @@
      "docstring": "",
      "explanation": "Explanation, tips and cheat sheet.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [256]},
-      {"target": "tests/test_t5_woordenschat.py::TestDenkfouten.kaartje", "lines": [259]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [255]},
+      {"target": "tests/test_t5_woordenschat.py::TestDenkfouten.kaartje", "lines": [258]}
      ],
      "unresolved_calls": [
-      {"expr": "W.WOORDEN_MAKEN.uitleg", "lines": [260], "candidates": [], "candidates_count": 66},
-      {"expr": "o.spiekbrief", "lines": [253], "candidates": [], "candidates_count": 43}
+      {"expr": "W.WOORDEN_MAKEN.uitleg", "lines": [259], "candidates": [], "candidates_count": 66},
+      {"expr": "o.spiekbrief", "lines": [252], "candidates": [], "candidates_count": 43}
      ],
      "external_calls": [".assertEqual", ".assertIn", ".assertLessEqual", "len"],
      "dynamic": [],
@@ -960,7 +952,7 @@
   {
    "name": "TestScherm",
    "qualname": "TestScherm",
-   "lines": [269, 305],
+   "lines": [268, 304],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -972,7 +964,7 @@
      "name": "speel_kaartje",
      "qualname": "TestScherm.speel_kaartje",
      "kind": "method",
-     "lines": [270, 276],
+     "lines": [269, 275],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -984,18 +976,18 @@
      "docstring": "",
      "explanation": "Plays one fixed card.",
      "calls": [
-      {"target": "tests/test_t5_woordenschat.py::vast_kaartje", "lines": [271]}
+      {"target": "tests/test_t5_woordenschat.py::vast_kaartje", "lines": [270]}
      ],
      "unresolved_calls": [
       {
        "expr": "app.opslag.recente_antwoorden",
-       "lines": [276],
+       "lines": [275],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [272],
+       "lines": [271],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -1007,16 +999,16 @@
      "external_calls": [".assertLessEqual", "len", "test_schermen.naar"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_t5_woordenschat.py::TestScherm.test_kiezen_met_de_muis_en_fout", "lines": [290]},
-      {"caller": "tests/test_t5_woordenschat.py::TestScherm.test_kiezen_met_een_toets", "lines": [281]},
-      {"caller": "tests/test_t5_woordenschat.py::TestScherm.test_typen_met_een_tweede_kans", "lines": [297]}
+      {"caller": "tests/test_t5_woordenschat.py::TestScherm.test_kiezen_met_de_muis_en_fout", "lines": [289]},
+      {"caller": "tests/test_t5_woordenschat.py::TestScherm.test_kiezen_met_een_toets", "lines": [280]},
+      {"caller": "tests/test_t5_woordenschat.py::TestScherm.test_typen_met_een_tweede_kans", "lines": [296]}
      ]
     },
     {
      "name": "test_kiezen_met_een_toets",
      "qualname": "TestScherm.test_kiezen_met_een_toets",
      "kind": "method",
-     "lines": [278, 284],
+     "lines": [277, 283],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1025,16 +1017,16 @@
      "docstring": "",
      "explanation": "Choosing with a key.",
      "calls": [
-      {"target": "tests/test_t5_woordenschat.py::TestScherm.speel_kaartje", "lines": [281]}
+      {"target": "tests/test_t5_woordenschat.py::TestScherm.speel_kaartje", "lines": [280]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kaartje",
-       "lines": [280],
+       "lines": [279],
        "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
        "candidates_count": 1
       },
-      {"expr": "o.vraag", "lines": [280], "candidates": [], "candidates_count": 12}
+      {"expr": "o.vraag", "lines": [279], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertTrue", ".ergens", "random.Random"],
      "dynamic": [],
@@ -1044,7 +1036,7 @@
      "name": "test_kiezen_met_de_muis_en_fout",
      "qualname": "TestScherm.test_kiezen_met_de_muis_en_fout",
      "kind": "method",
-     "lines": [286, 293],
+     "lines": [285, 292],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1053,16 +1045,16 @@
      "docstring": "",
      "explanation": "Choosing by mouse, wrong.",
      "calls": [
-      {"target": "tests/test_t5_woordenschat.py::TestScherm.speel_kaartje", "lines": [290]}
+      {"target": "tests/test_t5_woordenschat.py::TestScherm.speel_kaartje", "lines": [289]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kaartje",
-       "lines": [288],
+       "lines": [287],
        "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
        "candidates_count": 1
       },
-      {"expr": "o.vraag", "lines": [288], "candidates": [], "candidates_count": 12}
+      {"expr": "o.vraag", "lines": [287], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertTrue", ".ergens", "random.Random"],
      "dynamic": [],
@@ -1072,7 +1064,7 @@
      "name": "test_typen_met_een_tweede_kans",
      "qualname": "TestScherm.test_typen_met_een_tweede_kans",
      "kind": "method",
-     "lines": [295, 300],
+     "lines": [294, 299],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1081,7 +1073,7 @@
      "docstring": "",
      "explanation": "Typing with a second chance.",
      "calls": [
-      {"target": "tests/test_t5_woordenschat.py::TestScherm.speel_kaartje", "lines": [297]}
+      {"target": "tests/test_t5_woordenschat.py::TestScherm.speel_kaartje", "lines": [296]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens"],
@@ -1092,7 +1084,7 @@
      "name": "test_in_het_menu",
      "qualname": "TestScherm.test_in_het_menu",
      "kind": "method",
-     "lines": [302, 305],
+     "lines": [301, 304],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1104,7 +1096,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [303],
+       "lines": [302],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -1125,7 +1117,7 @@
    "name": "vast_kaartje",
    "qualname": "vast_kaartje",
    "kind": "function",
-   "lines": [263, 266],
+   "lines": [262, 265],
    "params": [
     {"name": "o", "kind": "positional", "default": null, "annotation": null},
     {"name": "id_", "kind": "positional", "default": null, "annotation": null}
@@ -1138,16 +1130,16 @@
    "unresolved_calls": [
     {
      "expr": "o.kaartje",
-     "lines": [265],
+     "lines": [264],
      "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
      "candidates_count": 1
     },
-    {"expr": "o.vraag", "lines": [266], "candidates": [], "candidates_count": 12}
+    {"expr": "o.vraag", "lines": [265], "candidates": [], "candidates_count": 12}
    ],
    "external_calls": ["random.Random", "type", "unittest.mock.patch.object"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_t5_woordenschat.py::TestScherm.speel_kaartje", "lines": [271]}
+    {"caller": "tests/test_t5_woordenschat.py::TestScherm.speel_kaartje", "lines": [270]}
    ]
   }
  ]

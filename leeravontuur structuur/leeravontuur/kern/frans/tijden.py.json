@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/frans/tijden.py",
  "kind": "python",
  "layer": "kern",
- "lines": 736,
- "source_sha256": "82eb48e8171889cb49f9c468acf0a16aba98685b8ed38f6cac300e8bc140f5d6",
+ "lines": 727,
+ "source_sha256": "6e0bee9a78af752722009446403b29afa97934e454acf60e4bfac5fea913bb4e",
  "purpose": "Frans › Werkwoorden (2): the near future (futur proche) and the passé composé.",
  "details": "Uses F3's list (inhoud/frans/werkwoorden.json): per verb also the participle and the auxiliary, per free sentence the tenses it fits (p = now, f = Demain + near future, c = Hier + passé composé). A tense is two words (allons jouer, ai mangé, est allée); the gap takes both, the subject stands before it (j' when the first word starts with a vowel, so the child never types je or j'; in the passé composé the gap takes je along so j' doesn't give away avoir). Step by step through terminal/werkwoord.py (this module is the `machine`): who? → (passé composé) avoir or être? → first word → second word → type it all; Tab types at once. Agreement with être (elle est allée): accepted without it on the 6th grade (the explanation says it), 'Bijna!' on Moeilijk; with je, tu, nous, vous and on every form is right because the gender is unknown. Four topics: futur proche, passé composé, Omzetten, Welke tijd?.",
  "module_docstring": "Frans › Werkwoorden (F4, 0.69; werk/afgewerkt/frans/werkwoorden.md): de nabije toekomst en de passé composé. Zonder curses.",
@@ -77,7 +77,7 @@
   },
   {
    "module": "leeravontuur.kern.frans.werkwoorden",
-   "names": ["KORT", "PERSONEN", "hoofd", "klinker", "lijst", "regelmatig", "stam", "ww"],
+   "names": ["KORT", "hoofd", "klinker", "lijst", "regelmatig", "ww"],
    "alias": null,
    "line": 26,
    "resolves_to": ["leeravontuur/kern/frans/werkwoorden.py"],
@@ -95,7 +95,7 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [735]}
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [726]}
    ],
    "unresolved_calls": [],
    "external_calls": ["dataclasses.dataclass"],
@@ -174,36 +174,50 @@
    "explanation": "Misconception code → what the child sees."
   },
   {
+   "name": "_gelijk",
+   "line": 244,
+   "value_type": "Tuple",
+   "value_preview": "(F._gelijk, F._kaal)",
+   "explanation": ""
+  },
+  {
+   "name": "_kaal",
+   "line": 244,
+   "value_type": "Tuple",
+   "value_preview": "(F._gelijk, F._kaal)",
+   "explanation": ""
+  },
+  {
    "name": "FUTUR",
-   "line": 735,
+   "line": 726,
    "value_type": "Tuple",
    "value_preview": "(FuturProche(), PasseCompose(), Omzetten(), WelkeTijd())",
    "explanation": "The topic object."
   },
   {
    "name": "PASSE_COMPOSE",
-   "line": 735,
+   "line": 726,
    "value_type": "Tuple",
    "value_preview": "(FuturProche(), PasseCompose(), Omzetten(), WelkeTijd())",
    "explanation": "The topic object."
   },
   {
    "name": "OMZETTEN",
-   "line": 735,
+   "line": 726,
    "value_type": "Tuple",
    "value_preview": "(FuturProche(), PasseCompose(), Omzetten(), WelkeTijd())",
    "explanation": "The topic object."
   },
   {
    "name": "WELKE_TIJD",
-   "line": 735,
+   "line": 726,
    "value_type": "Tuple",
    "value_preview": "(FuturProche(), PasseCompose(), Omzetten(), WelkeTijd())",
    "explanation": "The topic object."
   },
   {
    "name": "ONDERWERPEN",
-   "line": 736,
+   "line": 727,
    "value_type": "Tuple",
    "value_preview": "(FUTUR, PASSE_COMPOSE, WELKE_TIJD, OMZETTEN)",
    "explanation": "The four topics."
@@ -234,8 +248,8 @@
     {"name": "tekst_fr", "line": 216, "scope": "class", "value_preview": "tekst"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::WelkeTijd.maak_met", "lines": [685]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.vrije_zinnen", "lines": [534]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::WelkeTijd.maak_met", "lines": [676]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.vrije_zinnen", "lines": [525]},
     {"caller": "leeravontuur/kern/frans/tijden.py::zin_in_tijd", "lines": [231]},
     {"caller": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [240]},
     {"caller": "tests/test_f4_frans.py::tz", "lines": [23]},
@@ -599,15 +613,15 @@
   {
    "name": "_Tijden",
    "qualname": "_Tijden",
-   "lines": [507, 615],
+   "lines": [498, 606],
    "bases": ["F._Werkwoorden"],
    "decorators": [],
    "docstring": "De basis van F4: een zin met een gat van twee woorden (invoer \"werkwoord\" met deze module als machine), of kiezen (meerkeuze). Leerlijn: max_leerjaar, werkwoorden, vormen (\"kies\", \"typ\"), stap_voor_stap; per onderwerp meer (akkoord_streng,…",
    "explanation": "Base of the F4 topics (on F3's _Werkwoorden).",
    "attributes": [
-    {"name": "denkfouten", "line": 511, "scope": "class", "value_preview": "DENKFOUTEN"},
-    {"name": "machine", "line": 512, "scope": "class", "value_preview": "None"},
-    {"name": "tijd", "line": 513, "scope": "class", "value_preview": "'f'"}
+    {"name": "denkfouten", "line": 502, "scope": "class", "value_preview": "DENKFOUTEN"},
+    {"name": "machine", "line": 503, "scope": "class", "value_preview": "None"},
+    {"name": "tijd", "line": 504, "scope": "class", "value_preview": "'f'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -615,7 +629,7 @@
      "name": "tijd_van",
      "qualname": "_Tijden.tijd_van",
      "kind": "method",
-     "lines": [515, 517],
+     "lines": [506, 508],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -630,14 +644,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.kies_zin", "lines": [547]}
+      {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.kies_zin", "lines": [538]}
      ]
     },
     {
      "name": "vrije_zinnen",
      "qualname": "_Tijden.vrije_zinnen",
      "kind": "method",
-     "lines": [519, 536],
+     "lines": [510, 527],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "inf", "kind": "positional", "default": null, "annotation": null},
@@ -650,23 +664,23 @@
      "docstring": "De vrije zinnen van dit werkwoord die in deze tijd (en in de brontijd) kloppen, met elk onderwerp.",
      "explanation": "The free sentences of a verb that fit this tense (and the source tense), with each subject.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::TijdZin", "lines": [534]},
-      {"target": "leeravontuur/kern/frans/tijden.py::tijden", "lines": [524]},
-      {"target": "leeravontuur/kern/frans/werkwoorden.py::lijst", "lines": [521]}
+      {"target": "leeravontuur/kern/frans/tijden.py::TijdZin", "lines": [525]},
+      {"target": "leeravontuur/kern/frans/tijden.py::tijden", "lines": [515]},
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::lijst", "lines": [512]}
      ],
      "unresolved_calls": [],
      "external_calls": ["bool"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/tijden.py::WelkeTijd.maak_met", "lines": [676, 680]},
-      {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.kies_zin", "lines": [548]}
+      {"caller": "leeravontuur/kern/frans/tijden.py::WelkeTijd.maak_met", "lines": [667, 671]},
+      {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.kies_zin", "lines": [539]}
      ]
     },
     {
      "name": "kies_zin",
      "qualname": "_Tijden.kies_zin",
      "kind": "method",
-     "lines": [538, 556],
+     "lines": [529, 547],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -680,26 +694,26 @@
      "docstring": "Een zin: eerst het werkwoord, dan de persoon, dan de zin. Een herhaling houdt werkwoord en persoon.",
      "explanation": "A sentence: verb, then person, then sentence; a repeat keeps verb and person.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.kies_zin", "lines": [555]},
-      {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.tijd_van", "lines": [547]},
-      {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.vrije_zinnen", "lines": [548]},
-      {"target": "leeravontuur/kern/frans/werkwoorden.py::_Werkwoorden.werkwoorden", "lines": [543, 545]}
+      {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.kies_zin", "lines": [546]},
+      {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.tijd_van", "lines": [538]},
+      {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.vrije_zinnen", "lines": [539]},
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::_Werkwoorden.werkwoorden", "lines": [534, 536]}
      ],
      "unresolved_calls": [
-      {"expr": "past", "lines": [548], "candidates": [], "candidates_count": 0}
+      {"expr": "past", "lines": [539], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": [".choice", "RuntimeError", "int", "len", "range", "sorted"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.kies_zin", "lines": [555]},
-      {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.maak_met", "lines": [594]}
+      {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.kies_zin", "lines": [546]},
+      {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.maak_met", "lines": [585]}
      ]
     },
     {
      "name": "foute_keuzes",
      "qualname": "_Tijden.foute_keuzes",
      "kind": "method",
-     "lines": [558, 572],
+     "lines": [549, 563],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "zin", "kind": "positional", "default": null, "annotation": null}
@@ -709,14 +723,14 @@
      "docstring": "Foute vormen voor kiezen: elk met een eigen denkfout (de diagnose zegt waarom).",
      "explanation": "Wrong forms for multiple choice, each with its own misconception.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::deelwoord", "lines": [564]},
-      {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [567]},
-      {"target": "leeravontuur/kern/frans/werkwoorden.py::ww", "lines": [560, 562, 568]}
+      {"target": "leeravontuur/kern/frans/tijden.py::deelwoord", "lines": [555]},
+      {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [558]},
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::ww", "lines": [551, 553, 559]}
      ],
      "unresolved_calls": [
       {
        "expr": "zin.juiste",
-       "lines": [571],
+       "lines": [562],
        "candidates": ["leeravontuur/kern/frans/tijden.py::TijdZin.juiste"],
        "candidates_count": 1
       }
@@ -724,14 +738,14 @@
      "external_calls": ["next", "set"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.stel", "lines": [579]}
+      {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.stel", "lines": [570]}
      ]
     },
     {
      "name": "stel",
      "qualname": "_Tijden.stel",
      "kind": "method",
-     "lines": [574, 590],
+     "lines": [565, 581],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "zin", "kind": "positional", "default": null, "annotation": null},
@@ -744,18 +758,18 @@
      "docstring": "",
      "explanation": "Builds the question: typed step by step or chosen.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/consignes.py::fr", "lines": [588]},
-      {"target": "leeravontuur/kern/frans/taalniveau.py::zet_talen", "lines": [584, 590]},
-      {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.foute_keuzes", "lines": [579]},
-      {"target": "leeravontuur/kern/frans/werkwoorden.py::_Werkwoorden.groep", "lines": [575, 577]},
-      {"target": "leeravontuur/kern/frans/werkwoorden.py::met_je", "lines": [582]},
-      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [586]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [584, 590]}
+      {"target": "leeravontuur/kern/frans/consignes.py::fr", "lines": [579]},
+      {"target": "leeravontuur/kern/frans/taalniveau.py::zet_talen", "lines": [575, 581]},
+      {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.foute_keuzes", "lines": [570]},
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::_Werkwoorden.groep", "lines": [566, 568]},
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::met_je", "lines": [573]},
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [577]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [575, 581]}
      ],
      "unresolved_calls": [
       {
        "expr": "zin.antwoorden",
-       "lines": [581],
+       "lines": [572],
        "candidates": [
         "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
         "leeravontuur/kern/opslag.py::Opslag.antwoorden",
@@ -767,14 +781,14 @@
      "external_calls": [".shuffle", "dataclasses.asdict", "set"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.maak_met", "lines": [594]}
+      {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.maak_met", "lines": [585]}
      ]
     },
     {
      "name": "maak_met",
      "qualname": "_Tijden.maak_met",
      "kind": "method",
-     "lines": [592, 594],
+     "lines": [583, 585],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -786,8 +800,8 @@
      "docstring": "",
      "explanation": "Makes the question.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.kies_zin", "lines": [594]},
-      {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.stel", "lines": [594]}
+      {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.kies_zin", "lines": [585]},
+      {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.stel", "lines": [585]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice"],
@@ -798,7 +812,7 @@
      "name": "nakijken",
      "qualname": "_Tijden.nakijken",
      "kind": "method",
-     "lines": [596, 599],
+     "lines": [587, 590],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -809,8 +823,8 @@
      "docstring": "",
      "explanation": "Checks the answer.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [599]},
-      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [599]}
+      {"target": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [590]},
+      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [590]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -821,7 +835,7 @@
      "name": "diagnose",
      "qualname": "_Tijden.diagnose",
      "kind": "method",
-     "lines": [601, 602],
+     "lines": [592, 593],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -832,8 +846,8 @@
      "docstring": "",
      "explanation": "The misconception.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [602]},
-      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [602]}
+      {"target": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [593]},
+      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [593]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -844,7 +858,7 @@
      "name": "uitleg",
      "qualname": "_Tijden.uitleg",
      "kind": "method",
-     "lines": [604, 605],
+     "lines": [595, 596],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -854,8 +868,8 @@
      "docstring": "",
      "explanation": "The explanation.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::uitleg", "lines": [605]},
-      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [605]}
+      {"target": "leeravontuur/kern/frans/tijden.py::uitleg", "lines": [596]},
+      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [596]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -866,7 +880,7 @@
      "name": "tips",
      "qualname": "_Tijden.tips",
      "kind": "method",
-     "lines": [607, 608],
+     "lines": [598, 599],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -876,8 +890,8 @@
      "docstring": "",
      "explanation": "The steps as tips.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [608]},
-      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [608]}
+      {"target": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [599]},
+      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [599]}
      ],
      "unresolved_calls": [],
      "external_calls": ["list"],
@@ -888,7 +902,7 @@
      "name": "spiekbrief",
      "qualname": "_Tijden.spiekbrief",
      "kind": "method",
-     "lines": [610, 611],
+     "lines": [601, 602],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -897,7 +911,7 @@
      "docstring": "",
      "explanation": "The cheat sheet.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::_brief", "lines": [611]}
+      {"target": "leeravontuur/kern/frans/tijden.py::_brief", "lines": [602]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -908,7 +922,7 @@
      "name": "kop_op_spiekbrief",
      "qualname": "_Tijden.kop_op_spiekbrief",
      "kind": "method",
-     "lines": [613, 615],
+     "lines": [604, 606],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -918,9 +932,9 @@
      "docstring": "",
      "explanation": "The cheat sheet part to show first.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::_brief", "lines": [615]},
-      {"target": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [614]},
-      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [614]}
+      {"target": "leeravontuur/kern/frans/tijden.py::_brief", "lines": [606]},
+      {"target": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [605]},
+      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [605]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -932,21 +946,21 @@
   {
    "name": "FuturProche",
    "qualname": "FuturProche",
-   "lines": [618, 625],
+   "lines": [609, 616],
    "bases": ["_Tijden"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'De nabije toekomst' (frans.werkwoorden.futur_proche).",
    "attributes": [
-    {"name": "id", "line": 619, "scope": "class", "value_preview": "'frans.werkwoorden.futur_proche'"},
-    {"name": "naam", "line": 620, "scope": "class", "value_preview": "'De nabije toekomst'"},
+    {"name": "id", "line": 610, "scope": "class", "value_preview": "'frans.werkwoorden.futur_proche'"},
+    {"name": "naam", "line": 611, "scope": "class", "value_preview": "'De nabije toekomst'"},
     {
      "name": "omschrijving",
-     "line": 621,
+     "line": 612,
      "scope": "class",
      "value_preview": "'aller + het hele werkwoord: demain, je vais jouer'"
     },
-    {"name": "prefix", "line": 622, "scope": "class", "value_preview": "'fwf'"}
+    {"name": "prefix", "line": 613, "scope": "class", "value_preview": "'fwf'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -954,7 +968,7 @@
      "name": "tijd_van",
      "qualname": "FuturProche.tijd_van",
      "kind": "method",
-     "lines": [624, 625],
+     "lines": [615, 616],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -975,21 +989,21 @@
   {
    "name": "PasseCompose",
    "qualname": "PasseCompose",
-   "lines": [628, 635],
+   "lines": [619, 626],
    "bases": ["_Tijden"],
    "decorators": [],
    "docstring": "",
    "explanation": "Topic 'De passé composé' (frans.werkwoorden.passe_compose).",
    "attributes": [
-    {"name": "id", "line": 629, "scope": "class", "value_preview": "'frans.werkwoorden.passe_compose'"},
-    {"name": "naam", "line": 630, "scope": "class", "value_preview": "'De passé composé'"},
+    {"name": "id", "line": 620, "scope": "class", "value_preview": "'frans.werkwoorden.passe_compose'"},
+    {"name": "naam", "line": 621, "scope": "class", "value_preview": "'De passé composé'"},
     {
      "name": "omschrijving",
-     "line": 631,
+     "line": 622,
      "scope": "class",
      "value_preview": "\"avoir (of être) + het deelwoord: hier, j'ai joué\""
     },
-    {"name": "prefix", "line": 632, "scope": "class", "value_preview": "'fwc'"}
+    {"name": "prefix", "line": 623, "scope": "class", "value_preview": "'fwc'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -997,7 +1011,7 @@
      "name": "tijd_van",
      "qualname": "PasseCompose.tijd_van",
      "kind": "method",
-     "lines": [634, 635],
+     "lines": [625, 626],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -1018,21 +1032,21 @@
   {
    "name": "Omzetten",
    "qualname": "Omzetten",
-   "lines": [638, 649],
+   "lines": [629, 640],
    "bases": ["_Tijden"],
    "decorators": [],
    "docstring": "Zet een zin in een andere tijd: Je mange une pomme. → Demain, je ___ une pomme. (vais manger) Leerlijn: naar (\"f\", \"fc\"), van (\"p\", \"pfc\").",
    "explanation": "Topic 'Omzetten': put a sentence in another tense (frans.werkwoorden.omzetten).",
    "attributes": [
-    {"name": "id", "line": 641, "scope": "class", "value_preview": "'frans.werkwoorden.omzetten'"},
-    {"name": "naam", "line": 642, "scope": "class", "value_preview": "'Omzetten'"},
+    {"name": "id", "line": 632, "scope": "class", "value_preview": "'frans.werkwoorden.omzetten'"},
+    {"name": "naam", "line": 633, "scope": "class", "value_preview": "'Omzetten'"},
     {
      "name": "omschrijving",
-     "line": 643,
+     "line": 634,
      "scope": "class",
      "value_preview": "'een zin in de nabije toekomst of de passé composé zetten'"
     },
-    {"name": "prefix", "line": 644, "scope": "class", "value_preview": "'fwz'"}
+    {"name": "prefix", "line": 635, "scope": "class", "value_preview": "'fwz'"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -1040,7 +1054,7 @@
      "name": "tijd_van",
      "qualname": "Omzetten.tijd_van",
      "kind": "method",
-     "lines": [646, 649],
+     "lines": [637, 640],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -1061,22 +1075,22 @@
   {
    "name": "WelkeTijd",
    "qualname": "WelkeTijd",
-   "lines": [652, 730],
+   "lines": [643, 721],
    "bases": ["_Tijden"],
    "decorators": [],
    "docstring": "Welke tijd? Een zin zonder tijdwoord (Demain verklapt het): nu, de nabije toekomst of de passé composé. Met valkuilen: Je vais à l'école (aller + een plaats = nu), J'ai un chien (avoir + iets = nu). Leerlijn: max_leerjaar, werkwoorden, tij…",
    "explanation": "Topic 'Welke tijd?' (frans.werkwoorden.welke_tijd); 'chercher' is left out (je vais chercher is also 'ik ga halen').",
    "attributes": [
-    {"name": "id", "line": 656, "scope": "class", "value_preview": "'frans.werkwoorden.welke_tijd'"},
-    {"name": "naam", "line": 657, "scope": "class", "value_preview": "'Welke tijd?'"},
+    {"name": "id", "line": 647, "scope": "class", "value_preview": "'frans.werkwoorden.welke_tijd'"},
+    {"name": "naam", "line": 648, "scope": "class", "value_preview": "'Welke tijd?'"},
     {
      "name": "omschrijving",
-     "line": 658,
+     "line": 649,
      "scope": "class",
      "value_preview": "'nu, de nabije toekomst of de passé composé?'"
     },
-    {"name": "prefix", "line": 659, "scope": "class", "value_preview": "'fwk'"},
-    {"name": "NIET_IN", "line": 660, "scope": "class", "value_preview": "('chercher',)"}
+    {"name": "prefix", "line": 650, "scope": "class", "value_preview": "'fwk'"},
+    {"name": "NIET_IN", "line": 651, "scope": "class", "value_preview": "('chercher',)"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -1084,7 +1098,7 @@
      "name": "kies_onderwerp",
      "qualname": "WelkeTijd.kies_onderwerp",
      "kind": "method",
-     "lines": [662, 664],
+     "lines": [653, 655],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
@@ -1105,7 +1119,7 @@
      "name": "maak_met",
      "qualname": "WelkeTijd.maak_met",
      "kind": "method",
-     "lines": [666, 696],
+     "lines": [657, 687],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "p", "kind": "positional", "default": null, "annotation": null},
@@ -1117,15 +1131,15 @@
      "docstring": "",
      "explanation": "A sentence without a time word, sometimes a trap (aller + a place, avoir + a thing): choose now, near future or passé composé.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/consignes.py::fr", "lines": [695]},
-      {"target": "leeravontuur/kern/frans/taalniveau.py::opties_in", "lines": [696]},
-      {"target": "leeravontuur/kern/frans/taalniveau.py::zet_talen", "lines": [696]},
-      {"target": "leeravontuur/kern/frans/tijden.py::TijdZin", "lines": [685]},
-      {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.vrije_zinnen", "lines": [676, 680]},
-      {"target": "leeravontuur/kern/frans/tijden.py::zin_in_tijd", "lines": [686]},
-      {"target": "leeravontuur/kern/frans/werkwoorden.py::_Werkwoorden.werkwoorden", "lines": [669, 680]},
-      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [692]},
-      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [690]}
+      {"target": "leeravontuur/kern/frans/consignes.py::fr", "lines": [686]},
+      {"target": "leeravontuur/kern/frans/taalniveau.py::opties_in", "lines": [687]},
+      {"target": "leeravontuur/kern/frans/taalniveau.py::zet_talen", "lines": [687]},
+      {"target": "leeravontuur/kern/frans/tijden.py::TijdZin", "lines": [676]},
+      {"target": "leeravontuur/kern/frans/tijden.py::_Tijden.vrije_zinnen", "lines": [667, 671]},
+      {"target": "leeravontuur/kern/frans/tijden.py::zin_in_tijd", "lines": [677]},
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::_Werkwoorden.werkwoorden", "lines": [660, 671]},
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [683]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [681]}
      ],
      "unresolved_calls": [],
      "external_calls": [".choice", ".random", "RuntimeError", "dataclasses.asdict", "next", "range"],
@@ -1136,7 +1150,7 @@
      "name": "diagnose",
      "qualname": "WelkeTijd.diagnose",
      "kind": "method",
-     "lines": [698, 708],
+     "lines": [689, 699],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -1156,7 +1170,7 @@
      "name": "uitleg",
      "qualname": "WelkeTijd.uitleg",
      "kind": "method",
-     "lines": [710, 723],
+     "lines": [701, 714],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1166,8 +1180,8 @@
      "docstring": "",
      "explanation": "Why the sentence is in that tense.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [716]},
-      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [711]}
+      {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [707]},
+      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [702]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1178,7 +1192,7 @@
      "name": "tips",
      "qualname": "WelkeTijd.tips",
      "kind": "method",
-     "lines": [725, 727],
+     "lines": [716, 718],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1197,7 +1211,7 @@
      "name": "kop_op_spiekbrief",
      "qualname": "WelkeTijd.kop_op_spiekbrief",
      "kind": "method",
-     "lines": [729, 730],
+     "lines": [720, 721],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1236,10 +1250,10 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/frans/tijden.py::TijdZin.juiste", "lines": [164]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.foute_keuzes", "lines": [564]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_diagnose_pc", "lines": [322]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.foute_keuzes", "lines": [555]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_diagnose_pc", "lines": [313]},
     {"caller": "leeravontuur/kern/frans/tijden.py::akkoord", "lines": [91]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [395]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [386]},
     {"caller": "tests/test_f4_frans.py::TestLijst.test_deelwoord_en_hulp", "lines": [36]}
    ]
   },
@@ -1264,15 +1278,15 @@
    "called_by": [
     {"caller": "leeravontuur/kern/frans/tijden.py::TijdZin.eerste", "lines": [138]},
     {"caller": "leeravontuur/kern/frans/tijden.py::TijdZin.juiste", "lines": [163]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::WelkeTijd.uitleg", "lines": [716]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.foute_keuzes", "lines": [567]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_diagnose_pc", "lines": [320, 321, 339]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_eerste_fout", "lines": [269]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_vorm_stap", "lines": [358]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::WelkeTijd.uitleg", "lines": [707]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.foute_keuzes", "lines": [558]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_diagnose_pc", "lines": [311, 312, 330]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_eerste_fout", "lines": [260]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_vorm_stap", "lines": [349]},
     {"caller": "leeravontuur/kern/frans/tijden.py::akkoord", "lines": [92]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::kort", "lines": [455]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [403]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::uitleg", "lines": [474]}
+    {"caller": "leeravontuur/kern/frans/tijden.py::kort", "lines": [446]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [394]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::uitleg", "lines": [465]}
    ]
   },
   {
@@ -1318,7 +1332,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.vrije_zinnen", "lines": [524]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.vrije_zinnen", "lines": [515]},
     {"caller": "tests/test_f4_frans.py::TestLijst.test_tijden", "lines": [40, 41, 43]}
    ]
   },
@@ -1359,8 +1373,8 @@
    "called_by": [
     {"caller": "leeravontuur/kern/frans/tijden.py::TijdZin.boven", "lines": [196]},
     {"caller": "leeravontuur/kern/frans/tijden.py::TijdZin.boven_fr", "lines": [201]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::WelkeTijd.maak_met", "lines": [686]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::uitleg", "lines": [468]}
+    {"caller": "leeravontuur/kern/frans/tijden.py::WelkeTijd.maak_met", "lines": [677]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::uitleg", "lines": [459]}
    ]
   },
   {
@@ -1382,67 +1396,21 @@
    "external_calls": ["isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::WelkeTijd.uitleg", "lines": [711]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.diagnose", "lines": [602]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.kop_op_spiekbrief", "lines": [614]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.nakijken", "lines": [599]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.tips", "lines": [608]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.uitleg", "lines": [605]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::WelkeTijd.uitleg", "lines": [702]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.diagnose", "lines": [593]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.kop_op_spiekbrief", "lines": [605]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.nakijken", "lines": [590]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.tips", "lines": [599]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.uitleg", "lines": [596]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_herhaling", "lines": [227]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_omzetten", "lines": [214]}
-   ]
-  },
-  {
-   "name": "_gelijk",
-   "qualname": "_gelijk",
-   "kind": "function",
-   "lines": [244, 245],
-   "params": [
-    {"name": "a", "kind": "positional", "default": null, "annotation": null},
-    {"name": "b", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": [],
-   "docstring": "",
-   "explanation": "F3's comparison (accents per setting, 1990 spelling).",
-   "calls": [
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::_gelijk", "lines": [245]}
-   ],
-   "unresolved_calls": [],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [259, 260]}
-   ]
-  },
-  {
-   "name": "_kaal",
-   "qualname": "_kaal",
-   "kind": "function",
-   "lines": [248, 253],
-   "params": [
-    {"name": "zin", "kind": "positional", "default": null, "annotation": null},
-    {"name": "g", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": [],
-   "docstring": "Het getypte zonder onderwerp ervoor (j'ai mangé → ai mangé, léa est allée → est allée).",
-   "explanation": "The typed text without the subject in front (j'ai mangé → ai mangé).",
-   "calls": [],
-   "unresolved_calls": [],
-   "external_calls": ["len"],
-   "dynamic": [],
-   "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_stap", "lines": [438]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [279]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [260]}
    ]
   },
   {
    "name": "nakijken",
    "qualname": "nakijken",
    "kind": "function",
-   "lines": [256, 260],
+   "lines": [247, 251],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null},
     {"name": "getypt", "kind": "positional", "default": null, "annotation": null}
@@ -1452,14 +1420,14 @@
    "docstring": "",
    "explanation": "Whether the two typed words are right.",
    "calls": [
-    {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [257]},
-    {"target": "leeravontuur/kern/frans/tijden.py::_gelijk", "lines": [259, 260]},
-    {"target": "leeravontuur/kern/frans/tijden.py::_kaal", "lines": [260]}
+    {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [248]}
    ],
    "unresolved_calls": [
+    {"expr": "_gelijk", "lines": [250, 251], "candidates": [], "candidates_count": 0},
+    {"expr": "_kaal", "lines": [251], "candidates": [], "candidates_count": 0},
     {
      "expr": "zin.antwoorden",
-     "lines": [259],
+     "lines": [250],
      "candidates": [
       "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
       "leeravontuur/kern/opslag.py::Opslag.antwoorden",
@@ -1469,7 +1437,7 @@
     },
     {
      "expr": "zin.juiste",
-     "lines": [260],
+     "lines": [251],
      "candidates": ["leeravontuur/kern/frans/tijden.py::TijdZin.juiste"],
      "candidates_count": 1
     }
@@ -1477,8 +1445,8 @@
    "external_calls": ["any"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.nakijken", "lines": [599]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [277]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.nakijken", "lines": [590]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [268]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_futur", "lines": [108, 109]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_avoir", "lines": [121, 122, 134]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_etre_akkoord", "lines": [170, 174, 178]},
@@ -1490,7 +1458,7 @@
    "name": "nakijken_stap",
    "qualname": "nakijken_stap",
    "kind": "function",
-   "lines": [263, 264],
+   "lines": [254, 255],
    "params": [
     {"name": "stap", "kind": "positional", "default": null, "annotation": null},
     {"name": "antwoord", "kind": "positional", "default": null, "annotation": null}
@@ -1500,13 +1468,13 @@
    "docstring": "",
    "explanation": "F3's step check.",
    "calls": [
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::nakijken_stap", "lines": [264]}
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::nakijken_stap", "lines": [255]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_stap", "lines": [431]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_stap", "lines": [422]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_stap_met_onderwerp", "lines": [143, 147]}
    ]
   },
@@ -1514,7 +1482,7 @@
    "name": "_eerste_fout",
    "qualname": "_eerste_fout",
    "kind": "function",
-   "lines": [267, 271],
+   "lines": [258, 262],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null},
     {"name": "a", "kind": "positional", "default": null, "annotation": null}
@@ -1524,24 +1492,24 @@
    "docstring": "Een fout eerste woord (de vorm van aller, avoir of être): de melding van F3.",
    "explanation": "For a wrong first word (a form of aller, avoir or être): F3's message.",
    "calls": [
-    {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [269]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::FrZin", "lines": [270]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::diagnose_vorm", "lines": [270]}
+    {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [260]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::FrZin", "lines": [261]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::diagnose_vorm", "lines": [261]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::_diagnose_futur", "lines": [312]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_diagnose_pc", "lines": [337]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_stap", "lines": [438]}
+    {"caller": "leeravontuur/kern/frans/tijden.py::_diagnose_futur", "lines": [303]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_diagnose_pc", "lines": [328]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_stap", "lines": [429]}
    ]
   },
   {
    "name": "diagnose_vorm",
    "qualname": "diagnose_vorm",
    "kind": "function",
-   "lines": [274, 294],
+   "lines": [265, 285],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null},
     {"name": "getypt", "kind": "positional", "default": null, "annotation": null}
@@ -1551,18 +1519,18 @@
    "docstring": "(code, wat het programma zegt) bij een fout antwoord, of None. Zegt het antwoord niet.",
    "explanation": "(code, message) for a wrong answer, or None; never says the answer. Also catches the wrong tense (futur where the passé composé belongs and vice versa).",
    "calls": [
-    {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [276, 281]},
-    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [281, 283, 289]},
-    {"target": "leeravontuur/kern/frans/tijden.py::_diagnose_futur", "lines": [293]},
-    {"target": "leeravontuur/kern/frans/tijden.py::_diagnose_pc", "lines": [294]},
-    {"target": "leeravontuur/kern/frans/tijden.py::_kaal", "lines": [279]},
-    {"target": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [277]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::klinker", "lines": [286]}
+    {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [267, 272]},
+    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [272, 274, 280]},
+    {"target": "leeravontuur/kern/frans/tijden.py::_diagnose_futur", "lines": [284]},
+    {"target": "leeravontuur/kern/frans/tijden.py::_diagnose_pc", "lines": [285]},
+    {"target": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [268]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::klinker", "lines": [277]}
    ],
    "unresolved_calls": [
+    {"expr": "_kaal", "lines": [270], "candidates": [], "candidates_count": 0},
     {
      "expr": "zin.antwoorden",
-     "lines": [281],
+     "lines": [272],
      "candidates": [
       "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
       "leeravontuur/kern/opslag.py::Opslag.antwoorden",
@@ -1572,7 +1540,7 @@
     },
     {
      "expr": "zin.juiste",
-     "lines": [283, 289],
+     "lines": [274, 280],
      "candidates": ["leeravontuur/kern/frans/tijden.py::TijdZin.juiste"],
      "candidates_count": 1
     }
@@ -1580,8 +1548,8 @@
    "external_calls": ["any"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.diagnose", "lines": [602]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_stap", "lines": [434, 445]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.diagnose", "lines": [593]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_stap", "lines": [425, 436]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.d", "lines": [102]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_avoir", "lines": [135]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_onregelmatig", "lines": [192]}
@@ -1591,7 +1559,7 @@
    "name": "_diagnose_futur",
    "qualname": "_diagnose_futur",
    "kind": "function",
-   "lines": [297, 315],
+   "lines": [288, 306],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null},
     {"name": "woorden", "kind": "positional", "default": null, "annotation": null}
@@ -1601,21 +1569,21 @@
    "docstring": "",
    "explanation": "The near-future errors (no aller, a conjugated form after aller, a missing second word).",
    "calls": [
-    {"target": "leeravontuur/kern/frans/tijden.py::_eerste_fout", "lines": [312]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::ww", "lines": [298, 305, 308]}
+    {"target": "leeravontuur/kern/frans/tijden.py::_eerste_fout", "lines": [303]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::ww", "lines": [289, 296, 299]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [293]}
+    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [284]}
    ]
   },
   {
    "name": "_diagnose_pc",
    "qualname": "_diagnose_pc",
    "kind": "function",
-   "lines": [318, 344],
+   "lines": [309, 335],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null},
     {"name": "woorden", "kind": "positional", "default": null, "annotation": null}
@@ -1625,25 +1593,25 @@
    "docstring": "",
    "explanation": "The passé composé errors (no auxiliary, avoir/être swapped, infinitive or -é on an irregular verb, agreement).",
    "calls": [
-    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [342]},
-    {"target": "leeravontuur/kern/frans/tijden.py::_eerste_fout", "lines": [337]},
-    {"target": "leeravontuur/kern/frans/tijden.py::deelwoord", "lines": [322]},
-    {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [320, 321, 339]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::regelmatig", "lines": [341, 342]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::ww", "lines": [319, 330, 340]}
+    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [333]},
+    {"target": "leeravontuur/kern/frans/tijden.py::_eerste_fout", "lines": [328]},
+    {"target": "leeravontuur/kern/frans/tijden.py::deelwoord", "lines": [313]},
+    {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [311, 312, 330]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::regelmatig", "lines": [332, 333]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::ww", "lines": [310, 321, 331]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [294]}
+    {"caller": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [285]}
    ]
   },
   {
    "name": "_wie",
    "qualname": "_wie",
    "kind": "function",
-   "lines": [348, 349],
+   "lines": [339, 340],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1652,21 +1620,21 @@
    "docstring": "",
    "explanation": "F3's who-does-it step for the sentence.",
    "calls": [
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::FrZin", "lines": [349]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::stappen", "lines": [349]}
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::FrZin", "lines": [340]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::stappen", "lines": [340]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [388]}
+    {"caller": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [379]}
    ]
   },
   {
    "name": "_vorm_stap",
    "qualname": "_vorm_stap",
    "kind": "function",
-   "lines": [352, 374],
+   "lines": [343, 365],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null},
     {"name": "direct", "kind": "positional", "default": null, "annotation": null}
@@ -1676,14 +1644,14 @@
    "docstring": "",
    "explanation": "The last step: type both words.",
    "calls": [
-    {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [358]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::regelmatig", "lines": [360]},
-    {"target": "leeravontuur/kern/taal/werkwoorden.py::Stap", "lines": [373]}
+    {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [349]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::regelmatig", "lines": [351]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::Stap", "lines": [364]}
    ],
    "unresolved_calls": [
     {
      "expr": "zin.antwoorden",
-     "lines": [373],
+     "lines": [364],
      "candidates": [
       "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
       "leeravontuur/kern/opslag.py::Opslag.antwoorden",
@@ -1695,14 +1663,14 @@
    "external_calls": ["tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [387, 427]}
+    {"caller": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [378, 418]}
    ]
   },
   {
    "name": "_met_onderwerp",
    "qualname": "_met_onderwerp",
    "kind": "function",
-   "lines": [377, 382],
+   "lines": [368, 373],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null},
     {"name": "w", "kind": "positional", "default": null, "annotation": null}
@@ -1712,20 +1680,20 @@
    "docstring": "Het eerste woord, ook met het onderwerp ervoor (je vais, j'ai, nous allons, léa va): ook juist in een stap.",
    "explanation": "The first word, also with the subject in front (je vais, j'ai, léa va): also right in a step.",
    "calls": [
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::met_je", "lines": [381]}
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::met_je", "lines": [372]}
    ],
    "unresolved_calls": [],
    "external_calls": ["tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [390, 410]}
+    {"caller": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [381, 401]}
    ]
   },
   {
    "name": "stappen",
    "qualname": "stappen",
    "kind": "function",
-   "lines": [385, 427],
+   "lines": [376, 418],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null},
     {"name": "stap_voor_stap", "kind": "positional", "default": "True", "annotation": null}
@@ -1735,21 +1703,21 @@
    "docstring": "",
    "explanation": "The steps for the sentence; the last is always typing the form.",
    "calls": [
-    {"target": "leeravontuur/kern/frans/tijden.py::_met_onderwerp", "lines": [390, 410]},
-    {"target": "leeravontuur/kern/frans/tijden.py::_vorm_stap", "lines": [387, 427]},
-    {"target": "leeravontuur/kern/frans/tijden.py::_wie", "lines": [388]},
-    {"target": "leeravontuur/kern/frans/tijden.py::deelwoord", "lines": [395]},
-    {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [403]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::klinker", "lines": [421]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::regelmatig", "lines": [417]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::rijtje", "lines": [412]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::ww", "lines": [395]},
-    {"target": "leeravontuur/kern/taal/werkwoorden.py::Stap", "lines": [390, 397, 404, 410, 414, 422]}
+    {"target": "leeravontuur/kern/frans/tijden.py::_met_onderwerp", "lines": [381, 401]},
+    {"target": "leeravontuur/kern/frans/tijden.py::_vorm_stap", "lines": [378, 418]},
+    {"target": "leeravontuur/kern/frans/tijden.py::_wie", "lines": [379]},
+    {"target": "leeravontuur/kern/frans/tijden.py::deelwoord", "lines": [386]},
+    {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [394]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::klinker", "lines": [412]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::regelmatig", "lines": [408]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::rijtje", "lines": [403]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::ww", "lines": [386]},
+    {"target": "leeravontuur/kern/taal/werkwoorden.py::Stap", "lines": [381, 388, 395, 401, 405, 413]}
    ],
    "unresolved_calls": [
     {
      "expr": "zin.juiste",
-     "lines": [415],
+     "lines": [406],
      "candidates": ["leeravontuur/kern/frans/tijden.py::TijdZin.juiste"],
      "candidates_count": 1
     }
@@ -1757,8 +1725,8 @@
    "external_calls": [".shuffle", "list", "random.Random", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.kop_op_spiekbrief", "lines": [614]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.tips", "lines": [608]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.kop_op_spiekbrief", "lines": [605]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.tips", "lines": [599]},
     {"caller": "tests/test_f4_frans.py::TestLijst.test_elke_vraag_op_elk_niveau", "lines": [69]},
     {
      "caller": "tests/test_f4_frans.py::TestNakijken.test_keuze_na_aller_niet_altijd_de_eerste",
@@ -1776,7 +1744,7 @@
    "name": "diagnose_stap",
    "qualname": "diagnose_stap",
    "kind": "function",
-   "lines": [430, 448],
+   "lines": [421, 439],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null},
     {"name": "stap", "kind": "positional", "default": null, "annotation": null},
@@ -1787,14 +1755,15 @@
    "docstring": "",
    "explanation": "(code, message) for a wrong step answer.",
    "calls": [
-    {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [438, 444]},
-    {"target": "leeravontuur/kern/frans/tijden.py::_eerste_fout", "lines": [438]},
-    {"target": "leeravontuur/kern/frans/tijden.py::_kaal", "lines": [438]},
-    {"target": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [434, 445]},
-    {"target": "leeravontuur/kern/frans/tijden.py::nakijken_stap", "lines": [431]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::met_je", "lines": [445]}
+    {"target": "leeravontuur/kern/frans/accenten.py::normaal", "lines": [429, 435]},
+    {"target": "leeravontuur/kern/frans/tijden.py::_eerste_fout", "lines": [429]},
+    {"target": "leeravontuur/kern/frans/tijden.py::diagnose_vorm", "lines": [425, 436]},
+    {"target": "leeravontuur/kern/frans/tijden.py::nakijken_stap", "lines": [422]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::met_je", "lines": [436]}
    ],
-   "unresolved_calls": [],
+   "unresolved_calls": [
+    {"expr": "_kaal", "lines": [429], "candidates": [], "candidates_count": 0}
+   ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
@@ -1806,7 +1775,7 @@
    "name": "kort",
    "qualname": "kort",
    "kind": "function",
-   "lines": [451, 462],
+   "lines": [442, 453],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null},
     {"name": "stap", "kind": "positional", "default": null, "annotation": null}
@@ -1816,8 +1785,8 @@
    "docstring": "",
    "explanation": "A step's short summary.",
    "calls": [
-    {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [455]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::met_je", "lines": [461]}
+    {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [446]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::met_je", "lines": [452]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -1828,7 +1797,7 @@
    "name": "uitleg",
    "qualname": "uitleg",
    "kind": "function",
-   "lines": [465, 482],
+   "lines": [456, 473],
    "params": [
     {"name": "zin", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1837,15 +1806,15 @@
    "docstring": "",
    "explanation": "The explanation: how the tense is built and the full sentence.",
    "calls": [
-    {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [474]},
-    {"target": "leeravontuur/kern/frans/tijden.py::zin_in_tijd", "lines": [468]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::klinker", "lines": [478]},
-    {"target": "leeravontuur/kern/frans/werkwoorden.py::met_je", "lines": [479]}
+    {"target": "leeravontuur/kern/frans/tijden.py::hulp", "lines": [465]},
+    {"target": "leeravontuur/kern/frans/tijden.py::zin_in_tijd", "lines": [459]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::klinker", "lines": [469]},
+    {"target": "leeravontuur/kern/frans/werkwoorden.py::met_je", "lines": [470]}
    ],
    "unresolved_calls": [
     {
      "expr": "zin.vol",
-     "lines": [468],
+     "lines": [459],
      "candidates": [
       "leeravontuur/kern/frans/tijden.py::TijdZin.vol",
       "leeravontuur/kern/frans/werkwoorden.py::FrZin.vol",
@@ -1857,7 +1826,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.uitleg", "lines": [605]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.uitleg", "lines": [596]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_etre_akkoord", "lines": [175]}
    ]
   },
@@ -1865,7 +1834,7 @@
    "name": "_brief",
    "qualname": "_brief",
    "kind": "function",
-   "lines": [486, 503],
+   "lines": [477, 494],
    "params": [],
    "returns": null,
    "decorators": [],
@@ -1876,8 +1845,8 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.kop_op_spiekbrief", "lines": [615]},
-    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.spiekbrief", "lines": [611]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.kop_op_spiekbrief", "lines": [606]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::_Tijden.spiekbrief", "lines": [602]},
     {"caller": "tests/test_f4_frans.py::TestLijst.test_spiekbrief_en_teksten", "lines": [86]}
    ]
   }

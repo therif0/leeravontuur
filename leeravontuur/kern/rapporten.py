@@ -61,25 +61,6 @@ def periodes(vandaag=None):
     ]
 
 
-def lees_datum(tekst, vandaag=None):
-    """'24/10/2026', '24-10-2026', '24/10' (dit jaar) of '2026-10-24' → date, of None."""
-    t = tekst.strip()
-    v = vandaag or klok.nu().date()
-    try:
-        m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", t)
-        if m:
-            return date(int(m[1]), int(m[2]), int(m[3]))
-        m = re.fullmatch(r"(\d{1,2})[/.-](\d{1,2})(?:[/.-](\d{2,4}))?", t)
-        if m:
-            jaar = int(m[3]) if m[3] else v.year
-            if jaar < 100:
-                jaar += 2000
-            return date(jaar, int(m[2]), int(m[1]))
-    except ValueError:
-        return None
-    return None
-
-
 @dataclass
 class Rapport:
     kind: object

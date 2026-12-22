@@ -5,7 +5,7 @@ from decimal import Decimal
 from unittest import mock
 
 from leeravontuur.kern import leerjaren
-from leeravontuur.kern.getal import fmt, lees_getal
+from leeravontuur.kern.getal import lees_getal
 from leeravontuur.kern.instellingen import Instellingen
 from leeravontuur.kern.modellen import Rooster, Staartdeling
 from leeravontuur.kern.onderwerp import Vraag

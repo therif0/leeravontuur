@@ -528,10 +528,6 @@ class Maten:
         return regel_uitleg(omzetting(v))
 
     @staticmethod
-    def uitleg_tabel(v):
-        return tabel_uitleg(omzetting(v))
-
-    @staticmethod
     def verwacht_tekst(v):
         return v.verwacht
 

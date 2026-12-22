@@ -249,7 +249,6 @@ class TestDeTekstPast(unittest.TestCase):
         o = catalogus.ONDERWERPEN["taal.zinsontleding"]
         for jaar in ("4", "5", "6"):
             for seed in range(20):
-                import random
                 v = o.maak(jaar, rng=random.Random(seed))
                 obj = ZinsdelenInvoer(v, o)
                 for label in obj.stappen:

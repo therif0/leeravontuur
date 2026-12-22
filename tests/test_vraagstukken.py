@@ -5,7 +5,6 @@ import random
 import re
 import unittest
 from decimal import Decimal
-from fractions import Fraction
 
 from leeravontuur.kern import punten as P
 from leeravontuur.kern import verhaal as V

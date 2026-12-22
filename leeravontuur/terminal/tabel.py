@@ -150,7 +150,7 @@ class TabelInvoer(_Maat):
     """De eenhedentabel: cijfers in de vakjes, de komma verzetten, dan het antwoord aflezen."""
     x0 = 4
     eerste_rij = 4
-    lucht = 0  # de tabel van oppervlakte (met de kopregel ha a ca) en de uitleg passen net op 80×24
+    lucht = 0  # de tabel van oppervlakte (met de kopregel ha a ca) en de uitleg passen net in het kleinste venster
     volgende = "volgende oefening"
     lof = springt = maatje_ruim = False
 

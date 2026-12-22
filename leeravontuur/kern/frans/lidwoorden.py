@@ -90,12 +90,6 @@ TEKST = {
     "fr_uur": "Hoe laat is het? Dan zeg je il est … heures.",
     "fr_land_stad": "Bij een stad zeg je à, bij een land zoals België of Frankrijk: en.",
 }
-TIP_VUL_AAN = ["Lees de Nederlandse zin: wat betekent de Franse zin?",
-               "Probeer elke keuze in de zin. Welke klinkt juist, en waarom?"]
-
-
-def _rol(lidwoord):
-    return {"le": "fr_le", "un": "fr_le", "la": "fr_la", "une": "fr_la"}.get(lidwoord, "fr_l")
 
 
 class _Lidwoorden(FransKaartjes):

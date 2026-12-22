@@ -3,19 +3,18 @@
  "path": "tests/test_voor_jou.py",
  "kind": "test",
  "layer": "tests",
- "lines": 105,
- "source_sha256": "ae6345e316087e8f25026eeea57871a02267bd18d75a2d4a55482ec465313772",
+ "lines": 103,
+ "source_sha256": "b3f471c4035d3f2e8c705f18ee24f8173024c705b46c212d55821f32f78e7f19",
  "purpose": "Guards Voor jou: too few answers means unknown, suggestions never say 'zwak', measured 'oefenen' comes first, ouder/leraar sees saying and measuring, menu and report never break.",
  "details": "Core tests and screen tests.",
  "module_docstring": "Voor jou (kern/voor_jou.py): wat het kind zegt naast wat het programma meet.",
  "imports": [
-  {"module": "curses", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
-  {"module": "unittest", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern",
    "names": ["klok"],
    "alias": null,
-   "line": 11,
+   "line": 10,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py"],
    "internal": true
   },
@@ -23,7 +22,7 @@
    "module": "leeravontuur.kern",
    "names": ["voor_jou"],
    "alias": null,
-   "line": 12,
+   "line": 11,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/voor_jou.py"],
    "internal": true
   },
@@ -31,23 +30,15 @@
    "module": "leeravontuur.kern.opslag",
    "names": ["Opslag"],
    "alias": null,
-   "line": 13,
+   "line": 12,
    "resolves_to": ["leeravontuur/kern/opslag.py"],
-   "internal": true
-  },
-  {
-   "module": "leeravontuur.kern.instellingen",
-   "names": ["Instellingen"],
-   "alias": null,
-   "line": 14,
-   "resolves_to": ["leeravontuur/kern/instellingen.py"],
    "internal": true
   },
   {
    "module": "tests.test_ouder",
    "names": ["WW", "OuderBasis"],
    "alias": null,
-   "line": 16,
+   "line": 14,
    "resolves_to": ["tests/test_ouder.py"],
    "internal": true
   },
@@ -55,7 +46,7 @@
    "module": "tests.test_schermen",
    "names": ["ESC", "OK", "hm", "hm_klik"],
    "alias": null,
-   "line": 17,
+   "line": 15,
    "resolves_to": ["tests/test_schermen.py"],
    "internal": true
   }
@@ -67,7 +58,7 @@
  "constants": [
   {
    "name": "THEMAS",
-   "line": 19,
+   "line": 17,
    "value_type": "List",
    "value_preview": "[('a', 'Getallen', ['a1', 'a2']), ('b', 'Breuken', ['b1']), ('c', 'Sp…",
    "explanation": ""
@@ -78,7 +69,7 @@
   {
    "name": "TestKern",
    "qualname": "TestKern",
-   "lines": [22, 61],
+   "lines": [20, 59],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -90,7 +81,7 @@
      "name": "test_te_weinig_is_nog_niet_bekend",
      "qualname": "TestKern.test_te_weinig_is_nog_niet_bekend",
      "kind": "method",
-     "lines": [23, 26],
+     "lines": [21, 24],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -99,8 +90,8 @@
      "docstring": "",
      "explanation": "Te weinig is nog niet bekend.",
      "calls": [
-      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [24]},
-      {"target": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [26]}
+      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [22]},
+      {"target": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [24]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -111,7 +102,7 @@
      "name": "test_telling_over_de_onderwerpen_van_een_domein",
      "qualname": "TestKern.test_telling_over_de_onderwerpen_van_een_domein",
      "kind": "method",
-     "lines": [28, 30],
+     "lines": [26, 28],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -120,7 +111,7 @@
      "docstring": "",
      "explanation": "Telling over de onderwerpen van een domein.",
      "calls": [
-      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [29]}
+      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [27]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -131,7 +122,7 @@
      "name": "test_volgorde_van_de_voorstellen",
      "qualname": "TestKern.test_volgorde_van_de_voorstellen",
      "kind": "method",
-     "lines": [32, 35],
+     "lines": [30, 33],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -140,8 +131,8 @@
      "docstring": "",
      "explanation": "Volgorde van de voorstellen.",
      "calls": [
-      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [34]},
-      {"target": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [35]}
+      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [32]},
+      {"target": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [33]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -152,7 +143,7 @@
      "name": "test_wat_het_kind_zegt_telt_mee",
      "qualname": "TestKern.test_wat_het_kind_zegt_telt_mee",
      "kind": "method",
-     "lines": [37, 39],
+     "lines": [35, 37],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -161,8 +152,8 @@
      "docstring": "",
      "explanation": "Wat het kind zegt telt mee.",
      "calls": [
-      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [38]},
-      {"target": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [39]}
+      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [36]},
+      {"target": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [37]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -173,7 +164,7 @@
      "name": "test_duiding",
      "qualname": "TestKern.test_duiding",
      "kind": "method",
-     "lines": [41, 46],
+     "lines": [39, 44],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -182,7 +173,7 @@
      "docstring": "",
      "explanation": "Duiding.",
      "calls": [
-      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [43]}
+      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [41]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn"],
@@ -193,7 +184,7 @@
      "name": "test_rapport_regels",
      "qualname": "TestKern.test_rapport_regels",
      "kind": "method",
-     "lines": [48, 56],
+     "lines": [46, 54],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -202,8 +193,8 @@
      "docstring": "",
      "explanation": "Rapport regels.",
      "calls": [
-      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [49, 55]},
-      {"target": "leeravontuur/kern/voor_jou.py::rapport_regels", "lines": [50, 54, 55]}
+      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [47, 53]},
+      {"target": "leeravontuur/kern/voor_jou.py::rapport_regels", "lines": [48, 52, 53]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertTrue", "all", "len"],
@@ -214,7 +205,7 @@
      "name": "test_opslag_telt_per_vaardigheid",
      "qualname": "TestKern.test_opslag_telt_per_vaardigheid",
      "kind": "method",
-     "lines": [58, 61],
+     "lines": [56, 59],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -223,19 +214,19 @@
      "docstring": "",
      "explanation": "Opslag telt per vaardigheid.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::dag", "lines": [61]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [59]}
+      {"target": "leeravontuur/kern/klok.py::dag", "lines": [59]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [57]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.nieuw_kind",
-       "lines": [60],
+       "lines": [58],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       },
       {
        "expr": "o.telling_per_vaardigheid",
-       "lines": [61],
+       "lines": [59],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.telling_per_vaardigheid"],
        "candidates_count": 1
       }
@@ -249,7 +240,7 @@
   {
    "name": "TestScherm",
    "qualname": "TestScherm",
-   "lines": [64, 101],
+   "lines": [62, 99],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "",
@@ -261,7 +252,7 @@
      "name": "test_voor_jou_is_een_keuze_in_het_hoofdmenu",
      "qualname": "TestScherm.test_voor_jou_is_een_keuze_in_het_hoofdmenu",
      "kind": "method",
-     "lines": [65, 73],
+     "lines": [63, 71],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -270,13 +261,13 @@
      "docstring": "",
      "explanation": "Voor jou is a main-menu choice, by key and click.",
      "calls": [
-      {"target": "tests/test_schermen.py::hm", "lines": [67]},
-      {"target": "tests/test_schermen.py::hm_klik", "lines": [67]}
+      {"target": "tests/test_schermen.py::hm", "lines": [65]},
+      {"target": "tests/test_schermen.py::hm_klik", "lines": [65]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [68],
+       "lines": [66],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -293,7 +284,7 @@
      "name": "test_verder_zonder_vorige_oefening",
      "qualname": "TestScherm.test_verder_zonder_vorige_oefening",
      "kind": "method",
-     "lines": [75, 79],
+     "lines": [73, 77],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -305,7 +296,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [77],
+       "lines": [75],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -322,7 +313,7 @@
      "name": "test_nog_geen_tips",
      "qualname": "TestScherm.test_nog_geen_tips",
      "kind": "method",
-     "lines": [81, 86],
+     "lines": [79, 84],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -331,12 +322,12 @@
      "docstring": "Een nieuw kind: Voor jou is nooit leeg; het kind kan zelf zeggen of tonen wat het kan.",
      "explanation": "A new child: Voor jou is never empty.",
      "calls": [
-      {"target": "tests/test_schermen.py::hm", "lines": [84]}
+      {"target": "tests/test_schermen.py::hm", "lines": [82]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [84],
+       "lines": [82],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -353,7 +344,7 @@
      "name": "test_moeilijk_opnieuw_aanvinken",
      "qualname": "TestScherm.test_moeilijk_opnieuw_aanvinken",
      "kind": "method",
-     "lines": [88, 95],
+     "lines": [86, 93],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -362,18 +353,18 @@
      "docstring": "",
      "explanation": "The child can change what it finds difficult; Esc changes nothing.",
      "calls": [
-      {"target": "tests/test_schermen.py::hm", "lines": [91]}
+      {"target": "tests/test_schermen.py::hm", "lines": [89]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [93, 95],
+       "lines": [91, 93],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [90],
+       "lines": [88],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -382,7 +373,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [92, 94],
+       "lines": [90, 92],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -399,7 +390,7 @@
      "name": "test_rapport_toont_zeggen_en_meten",
      "qualname": "TestScherm.test_rapport_toont_zeggen_en_meten",
      "kind": "method",
-     "lines": [97, 101],
+     "lines": [95, 99],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -408,12 +399,12 @@
      "docstring": "",
      "explanation": "Rapport toont zeggen en meten.",
      "calls": [
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [98]}
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [96]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [99],
+       "lines": [97],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",

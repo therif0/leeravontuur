@@ -3,8 +3,8 @@
  "path": "tests/test_taal_scherm.py",
  "kind": "test",
  "layer": "tests",
- "lines": 283,
- "source_sha256": "99b1ad78b93284d9f19627d9c14c443aac682e0cc485cd5d2f5a366046d193f3",
+ "lines": 282,
+ "source_sha256": "ce7616b3748fe373955b0cc1c3436c27f77decca46cdd7cc0e120e545b1f5de3",
  "purpose": "Tests the sentence parser (Zinsdelen) on screen: step by step, Tab, free colouring, dividing, mouse, second chance, two finite verbs.",
  "details": "Questions are replaced by fixed sentences (vaste_zin patches Zinsontleding.maak_zin) so the keys are known. Covers terminal/zinsdelen.ZinsdelenInvoer through the real app on the fake screen, plus a monkey test, text-fits-the-screen checks and the no-second-chance (exam) rule.",
  "module_docstring": "Taal T1.2: de zinsontleder op het scherm (stap voor stap, Tab, vrij kleuren, verdelen, de muis, de tweede kans).",
@@ -107,7 +107,7 @@
    "module": "leeravontuur.kern",
    "names": ["catalogus"],
    "alias": null,
-   "line": 270,
+   "line": 269,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/catalogus.py"],
    "internal": true
   },
@@ -126,8 +126,7 @@
    "line": 228,
    "resolves_to": [],
    "internal": false
-  },
-  {"module": "random", "names": [], "alias": null, "line": 252, "resolves_to": [], "internal": false}
+  }
  ],
  "imported_by": ["tests/test_nieuwe_schermen.py"],
  "module_calls": [
@@ -921,7 +920,7 @@
   {
    "name": "TestDeTekstPast",
    "qualname": "TestDeTekstPast",
-   "lines": [244, 263],
+   "lines": [244, 262],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -933,7 +932,7 @@
      "name": "test_hints_en_legende_passen",
      "qualname": "TestDeTekstPast.test_hints_en_legende_passen",
      "kind": "method",
-     "lines": [245, 263],
+     "lines": [245, 262],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -942,12 +941,12 @@
      "docstring": "De hint staat op kolom 6 (de Oefenaar), dus hoogstens 72 tekens; de legende naast het maatje 56.",
      "explanation": "Hints are at most 72 characters and the legend beside the buddy at most 56.",
      "calls": [
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.__init__", "lines": [254]}
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.__init__", "lines": [253]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.maak",
-       "lines": [253],
+       "lines": [252],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -957,7 +956,7 @@
       },
       {
        "expr": "obj.hint_tekst",
-       "lines": [259],
+       "lines": [258],
        "candidates": [
         "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.hint_tekst",
         "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.hint_tekst",
@@ -967,7 +966,7 @@
        ],
        "candidates_count": 5
       },
-      {"expr": "obj.vraag", "lines": [261], "candidates": [], "candidates_count": 12}
+      {"expr": "obj.vraag", "lines": [260], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertLessEqual", "len", "random.Random", "range"],
      "dynamic": [],
@@ -978,7 +977,7 @@
   {
    "name": "TestZonderTweedeKans",
    "qualname": "TestZonderTweedeKans",
-   "lines": [266, 279],
+   "lines": [265, 278],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "Hulp.EXAMEN (later): de Oefenaar zet tweede_kans uit; dan is één fout meteen het juiste antwoord.",
@@ -990,7 +989,7 @@
      "name": "test_meteen_de_uitleg",
      "qualname": "TestZonderTweedeKans.test_meteen_de_uitleg",
      "kind": "method",
-     "lines": [269, 279],
+     "lines": [268, 278],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -999,13 +998,13 @@
      "docstring": "",
      "explanation": "Without a second chance (exam), one mistake gives the answer and explanation at once.",
      "calls": [
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.__init__", "lines": [274]},
-      {"target": "tests/test_taal_scherm.py::vaste_zin", "lines": [272]}
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.__init__", "lines": [273]},
+      {"target": "tests/test_taal_scherm.py::vaste_zin", "lines": [271]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.maak",
-       "lines": [273],
+       "lines": [272],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -1013,7 +1012,7 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "obj.toets", "lines": [276], "candidates": [], "candidates_count": 26}
+      {"expr": "obj.toets", "lines": [275], "candidates": [], "candidates_count": 26}
      ],
      "external_calls": [".assertEqual", ".assertIn"],
      "dynamic": [],
@@ -1044,7 +1043,7 @@
    "called_by": [
     {"caller": "tests/test_taal_scherm.py::TestStapVoorStap.speel_zin", "lines": [39]},
     {"caller": "tests/test_taal_scherm.py::TestTweePersoonsvormen.speel_zin", "lines": [155]},
-    {"caller": "tests/test_taal_scherm.py::TestZonderTweedeKans.test_meteen_de_uitleg", "lines": [272]}
+    {"caller": "tests/test_taal_scherm.py::TestZonderTweedeKans.test_meteen_de_uitleg", "lines": [271]}
    ]
   }
  ]

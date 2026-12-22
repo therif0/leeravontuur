@@ -1,10 +1,8 @@
-"""Wat de vakken rond een oefening tonen (Reeks, Vandaag, Herhaalbak, fris houden, laatst geoefend), als regels met
+"""De regel Reeks boven een oefening (de bolletjes, de stand en de pot), als stukken met
 rollen (gouden regels 1 en 2: de kern rekent, het scherm tekent alleen). Zonder curses.
 
 Een regel is een lijst stukken (tekst, rol); `tekst(regel)` plakt ze aan elkaar.
 """
-
-from . import herhaling, klok, reeks
 
 JUIST, FOUT, NU, LATER = ("✔", "goed"), ("✘", "fout"), ("◉", "accent"), ("○", "dim")
 
@@ -47,40 +45,3 @@ def reeks_regel(goed, nr, totaal, punten=None, op_rij=0, vrij=None, breed=None):
         if regel or weg != "juist":  # vrij oefenen: geen bolletjes, dus "juist" blijft
             delen = [d for d in delen if d[0] != weg]
     return regel + [("  ·  ".join(t for _, t in delen), "dim")]
-
-
-def vandaag_regel(opslag, kind_id):
-    """'14 van 17 juist' vandaag, of [] als er vandaag nog niets geoefend werd."""
-    n, j = opslag.telling(kind_id, klok.dag())
-    return [(f"{j} van {n} juist", "")] if n else []
-
-
-def herhaalbak_regel(opslag, kind_id):
-    """Hoeveel herhaalvragen er vandaag aan de beurt zijn."""
-    n = len(herhaling.aan_de_beurt(opslag, kind_id))
-    return [(f"{n} {'herhaalvraag' if n == 1 else 'herhaalvragen'}", "accent" if n else "dim")]
-
-
-def _dagen(n):
-    return "vandaag" if n == 0 else "gisteren" if n == 1 else f"{n} dagen geleden"
-
-
-def onderwerp_regels(opslag, kind_id, vaardigheid):
-    """Over één onderwerp (het kaartje bij een menu): laatst geoefend, juist van de laatste antwoorden, fris houden en
-    de herhaalbak. Een lijst (label, waarde, rol); [] als het nog nooit geoefend werd."""
-    st = reeks.stand(opslag, kind_id, vaardigheid)
-    if st is None:
-        return []
-    stand, dagen = st
-    recent = opslag.recente_antwoorden(kind_id, vaardigheid, 10)
-    juist = sum(bool(a["juist"]) for a in recent)
-    regels = [("Laatst geoefend", _dagen(dagen), ""), ("Juist", f"{juist} van {len(recent)}", "")]
-    if stand == herhaling.FRIS_HOUDEN:
-        regels.append(("Fris houden", "nu oefenen: dat zakt anders weg", "accent"))
-    elif stand == herhaling.BEHEERST:
-        nog = max(0, herhaling.FRIS_DAGEN - dagen)
-        regels.append(("Fris houden", f"nog {nog} {'dag' if nog == 1 else 'dagen'}", "dim"))
-    bak = sum(1 for i in opslag.herhaalbak(kind_id) if i["vaardigheid"] == vaardigheid)
-    if bak:
-        regels.append(("Herhaalbak", f"{bak} {'vraag' if bak == 1 else 'vragen'}", "accent"))
-    return regels

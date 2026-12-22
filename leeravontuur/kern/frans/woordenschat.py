@@ -16,7 +16,6 @@ andere vormen uit de lijst ("ook": verte, le bic, la salle de bain). Woorden met
 
 import functools
 import json
-import random
 import re
 
 from ..kaartjes import PAD

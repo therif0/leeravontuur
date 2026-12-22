@@ -142,10 +142,6 @@ class Klok(Onderwerp):
                   "klok_met_100": "gerekend alsof een uur 100 minuten heeft"}
     vast = ("soort",)
 
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
     def kies_onderwerp(self, gewichten, p, rng):
         w = [gewichten.get(s, 1.0) for s in p["soorten"]]
         return {"soort": rng.choices(p["soorten"], weights=w, k=1)[0]}

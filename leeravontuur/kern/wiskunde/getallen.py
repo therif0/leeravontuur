@@ -298,10 +298,6 @@ class Plaatswaarde(_Getallen):
                 return "nul_vergeten", "Tel de cijfers: hoeveel plaatsen heeft het getal? Een 0 zeg je niet, maar hij telt."
         return None
 
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
-
 
 # ---- afronden ------------------------------------------------------------------------------
 
@@ -971,7 +967,7 @@ class GetallenlijnOnderwerp(_TelSoorten, _VergelijkSoorten, _Getallen):
             tussen = ", ".join(fmt(D(a + i * (1 if sp > 0 else -1))) for i in range(1, abs(sp) + 1))
             return [f"Start bij {fmt(D(a))} en spring {abs(sp)} naar {richting}: {tussen}.", f"Je komt uit bij {fmt(v.antwoord)}."]
         nu, vers = d["nu"], d["verschil"]
-        return [f"Warmer = naar boven (naar rechts), kouder = naar beneden (naar links).",
+        return ["Warmer = naar boven (naar rechts), kouder = naar beneden (naar links).",
                 f"Van {fmt(D(nu))} °C {abs(vers)} graden {'omhoog' if vers > 0 else 'omlaag'}: {fmt(v.antwoord)} °C.",
                 "Onder 0 wordt het getal na het minteken groter als het kouder wordt."]
 
@@ -1006,10 +1002,6 @@ class GetallenlijnOnderwerp(_TelSoorten, _VergelijkSoorten, _Getallen):
         if d["soort"] == "temperatuur" and getal == d["nu"] - d["verschil"]:
             return "sprong_verkeerde_kant", "Warmer is naar boven (hoger getal), kouder naar beneden."
         return None
-
-    def onderwerp_van_sleutel(self, sleutel):
-        delen = sleutel.split(":")
-        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
 
 
 SPIEKBRIEF = [

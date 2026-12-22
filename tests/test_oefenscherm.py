@@ -745,7 +745,7 @@ class TestVraagstuk(Basis):
         hele verhaal staat er (tot het vraagteken) en Tip heeft minstens één rij."""
         from leeravontuur.terminal import indeling as I
         from leeravontuur.terminal.vraagstukvakken import VRAAG_B
-        R, D, U = curses.KEY_RIGHT, curses.KEY_DOWN, curses.KEY_UP
+        R, D = curses.KEY_RIGHT, curses.KEY_DOWN
         rand = set("│╭╮╰╯├┤─ ")  # een rand, of leeg (onder de vakken na het nakijken)
         for jaar in ("3", "4", "5", "6", "m1"):
             vragen = vraagstukken(jaar, zaden=(0, 1, 2))
@@ -956,7 +956,7 @@ class TestGestapeldScherm(Basis):
         from leeravontuur.kern.wiskunde import breuken as B
         v = B.OPTELLEN.maak("5", rng=random.Random(3), data={"soort": "ongelijknamig"})
         self.assertTrue(v.gestapeld)
-        x, y = v.data["x"], v.data["y"]
+        x = v.data["x"]
         juist = f"{v.antwoord.numerator}/{v.antwoord.denominator}"
         t, n = juist.split("/")
         o = ONDERWERPEN[B.OPTELLEN.id]

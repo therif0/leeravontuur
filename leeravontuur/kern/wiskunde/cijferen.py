@@ -77,9 +77,6 @@ class _Cijferen(Onderwerp):
 
 # ---- Foutenjager (0.48): een uitgewerkte som met één fout; in welke kolom ging het mis? ---------------------
 
-FOUTENJAGER = {"fj_onthouden": "het onthouden vergeten",
-               "fj_kleinste": "de kleinste van de grootste afgetrokken",
-               "fj_lenen": "geleend, maar de kolom links niet 1 kleiner gemaakt"}
 DENK_FJ = {"foutenjager_kolom": "bij de Foutenjager niet de eerste kolom gekozen die niet klopt"}
 
 
@@ -121,10 +118,6 @@ FJ_TIP = "Reken zelf, van rechts naar links, kolom per kolom. Waar staat het eer
 FJ_STAP_TIP = ("Reken elke regel zelf na, van boven naar onder. De eerste regel die niet klopt, is de fout. "
                "Negenproef: tel de cijfers van elk getal op tot je één cijfer hebt; × of : met die cijfers moet "
                "kloppen.")
-FOUTENJAGER_STAP = {"fj_nul": "de 0 vergeten (een rij niet opgeschoven, of een 0 in het quotiënt)",
-                    "fj_onthouden_maal": "bij het vermenigvuldigen het onthouden vergeten",
-                    "fj_optellen": "bij het optellen van de rijen het onthouden vergeten",
-                    "fj_rest_te_groot": "bij de staartdeling te weinig keer genomen (de rest is te groot)"}
 DENK_FJ_STAP = {"foutenjager_stap": "bij de Foutenjager niet de eerste regel gekozen die niet klopt"}
 
 

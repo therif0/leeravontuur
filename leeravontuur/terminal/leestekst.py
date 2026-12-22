@@ -19,7 +19,7 @@ import curses
 from . import indeling as I
 from . import vak
 from ..kern import bladeren as BL
-from ..kern.werkwijze import GEEN_TIPS, HINTS, KORT_HULP, NOG_NIET, NOG_EENS
+from ..kern.werkwijze import GEEN_TIPS, HINTS, KORT_HULP
 from .keuzes import MeerkeuzeInvoer
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP
 from .tekst import hint_regels, leesbaar, melding_regels, regels, uitleg_regels

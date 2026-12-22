@@ -417,7 +417,6 @@ class TestMuis(Basis):
 
     def test_een_volle_reeks_is_af(self):
         """Een reeks tot het resultaat = af; vrij oefenen nooit (dat bepaalt of Verder eerst herhalen voorstelt)."""
-        from leeravontuur.terminal.app import App
         o = self.verder_klaar(af=False)
         scherm, app = self.speel([*naar("wiskunde.meten.massa", "Enter"), *[k for _ in range(10) for k in ("1", OK, OK)]],
                                  opslag=o)
@@ -1020,7 +1019,6 @@ class TestWerkwijze(Basis):
         self.assertTrue(self.ergens(scherm, "✔ Deze regel klopt."))
 
     def test_ja_nee_zonder_tweede_kans(self):
-        from decimal import Decimal
         from leeravontuur.kern.onderwerp import Vraag
         from leeravontuur.kern.wiskunde import getallen as G
         v = Vraag(G.DEELBAARHEID.id, f"{G.DEELBAARHEID.id}:deelbaar:4677:3", "Is 4 677 deelbaar door 3? (ja of nee)",

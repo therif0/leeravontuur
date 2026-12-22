@@ -8,7 +8,6 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from leeravontuur.kern import instellingen, klok
-from leeravontuur.kern.instellingen import Instellingen
 from leeravontuur.kern.opslag import MIGRATIES, Opslag
 from leeravontuur.kern.sessie import Sessie
 

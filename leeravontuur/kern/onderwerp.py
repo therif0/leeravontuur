@@ -111,8 +111,14 @@ class Onderwerp:
 
     # ---- te overschrijven ------------------------------------------------------
     def maak_met(self, p, rng, data=None):
-        """Maak een vraag met de parameters p van de leerlijn. data = vaste kenmerken (herhaling)."""
-        raise NotImplementedError
+        """Maak een vraag met de parameters p van de leerlijn. data = vaste kenmerken (herhaling). Standaard heeft de
+        leerlijn `soorten` en maakt `_<soort>(p, rng)` de vraag; een ander onderwerp maakt zijn eigen maak_met."""
+        soort = data["soort"] if data and data.get("soort") in p["soorten"] else rng.choice(p["soorten"])
+        return getattr(self, "_" + soort)(p, rng)
+
+    def soort(self, p, rng, data):
+        """De soort van een herhaling, of een nieuwe uit de leerlijn."""
+        return data["soort"] if data and "soort" in data else rng.choice(p["soorten"])
 
     def uitleg(self, v):
         return [f"Het juiste antwoord is {met_punt(v.verwacht)}"]
@@ -307,4 +313,6 @@ class Onderwerp:
         return self.lees(tekst)
 
     def onderwerp_van_sleutel(self, sleutel):
-        return None
+        """Het onderdeel (bv. "tafel 7") uit een sleutel `<id>:<onderdeel>:…`, of None."""
+        delen = sleutel.split(":")
+        return delen[1] if len(delen) >= 3 and delen[0] == self.id else None
