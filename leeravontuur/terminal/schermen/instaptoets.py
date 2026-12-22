@@ -79,7 +79,7 @@ class _Vragen:
 def doe(app, vak):
     """De instaptoets van één vak; bewaart de uitslag en toont ze."""
     from ..oefenaar import Oefenaar
-    toets = IT.Toets(domeinen(vak), app.inst.leerjaar, random)
+    toets = IT.Toets(domeinen(vak), app.inst.leerjaar_voor(vak.id), random)
     if not len(toets):
         return
     kr = KR + [vak.label]
@@ -95,8 +95,8 @@ def doe(app, vak):
     soorten = [f"Instaptoets {vak.label} · {labels[t]}" for t in items]
     weg = None
     try:
-        oef.speel(kr, f"Instaptoets {vak.label}", IT.MODUS, app.inst.leerjaar, _Vragen(app, toets), items=items,
-                  vaardigheid=IT.MODUS, soorten=soorten)
+        oef.speel(kr, f"Instaptoets {vak.label}", IT.MODUS, app.inst.leerjaar_voor(vak.id),
+                  _Vragen(app, toets), items=items, vaardigheid=IT.MODUS, soorten=soorten)
     except TerugNaar as t:  # Ja op de broodkruimel: eerst bewaren wat er al is, dan naar dat menu
         weg = t
     uitslag = toets.uitslag()

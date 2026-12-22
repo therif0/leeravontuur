@@ -105,7 +105,8 @@ class Gemengd:
 
     def speel(self, themas_, namen, titel, onthoud, leeg, eerst, aantal=reeks.GEMENGD_AANTAL):
         """Eén reeks uit deze thema's. (af, nog een reeks?), of None als er nog niets geoefend werd (met een melding)."""
-        plan = reeks.gemengd_plan(self.app.opslag, self.app.kind.id, themas_, self.app.inst.leerjaar, titel, aantal)
+        plan = reeks.gemengd_plan(self.app.opslag, self.app.kind.id, themas_, self.app.inst.leerjaar, titel, aantal,
+                                  jaar_van=self.app.leerjaar_voor)
         if plan is None:
             self.s.lezer(self.kruimel, [(leeg, "bold"), ("", ""), (f"{eerst}; daarna komt het hier terug.", "")],
                          [("Enter", "ok", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})

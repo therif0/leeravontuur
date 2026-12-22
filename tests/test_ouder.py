@@ -101,7 +101,8 @@ class TestKinderenBeheren(OuderBasis):
 
     def test_leerjaar_wijzigen(self):
         o = self.met_wachtwoord(("Test", "5"))
-        self.beheer(o, ("klik_op", ("kies", 1)), "4")  # Leerjaar is de 2de keuze; "4" = 6de leerjaar
+        # Leerjaar en niveau is de 2de keuze, daarin Leerjaar (alle vakken) de 1ste; "4" = 6de leerjaar
+        self.beheer(o, ("klik_op", ("kies", 1)), ("klik_op", ("kies", 0)), "4", ESC)
         self.assertEqual(o.kinderen()[0].leerjaar, "6")
 
     def test_timer_verbergen(self):

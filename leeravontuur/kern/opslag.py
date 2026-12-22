@@ -580,6 +580,14 @@ class Opslag:
                            "WHERE kind_id = ? AND dag >= ? GROUP BY vaardigheid", (kind_id, sinds_dag))
         return {r["vaardigheid"]: (r["n"], r["j"]) for r in rijen}
 
+    def telling_per_leerjaar(self, kind_id, sinds_dag):
+        """{(vaardigheid, leerjaar): (aantal, juist)} van de antwoorden van dit kind vanaf deze dag, zonder de
+        instaptoets (kern/voorstel.py)."""
+        rijen = self._lees("SELECT vaardigheid, leerjaar, COUNT(*) AS n, COALESCE(SUM(juist), 0) AS j FROM antwoorden "
+                           "WHERE kind_id = ? AND dag >= ? AND modus != 'instap' GROUP BY vaardigheid, leerjaar",
+                           (kind_id, sinds_dag))
+        return {(r["vaardigheid"], r["leerjaar"]): (r["n"], r["j"]) for r in rijen}
+
     def punten_saldo(self, kind_id):
         return self._een("SELECT COALESCE(SUM(punten), 0) FROM punten WHERE kind_id = ?", (kind_id,), (0,))[0]
 

@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.0.9 — Leerjaar per vak en voorstellen voor het niveau
+De zevende stap naar 1.2.0 (stap 3 van "Wat vind je moeilijk?").
+- Bij **Ouder/leraar › Kinderen › Leerjaar en niveau**: een **eigen leerjaar per vak** (bv. Wiskunde in het 6de, Taal
+  in het 5de) en een **niveau per domein** dat klaarstaat bij "Hoe moeilijk?". Het kind kan nog altijd zelf kiezen.
+- Het programma doet **voorstellen** uit de antwoorden van de laatste 60 dagen: na minstens 20 antwoorden op een
+  niveau meer dan 90 % juist = een niveau hoger, minder dan 50 % = een niveau lager; zijn 2/3 van de domeinen van een
+  vak beheerst (of nog te oefenen), dan een leerjaar hoger (of lager). Eén keuze past een voorstel aan; niets
+  verandert vanzelf. De voorstellen staan ook bovenaan het rapport.
+
 ## 1.0.8 — Demogegevens met --demo
 De zesde stap naar 1.2.0.
 - Start met `--demo`: na het titelscherm vraagt het programma **Demogegevens laden?** Een **demokind** (Mila, 5de

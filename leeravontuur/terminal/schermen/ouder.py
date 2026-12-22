@@ -6,6 +6,7 @@ from datetime import date
 
 from ...kern import feedback, foutlog, klok, leerjaren, licentie, rapporten, reeks, stopslot, wachtwoord
 from ...kern import voor_jou as VJ
+from ...kern import voorstel as VS
 from ...kern.frans import uit_het_hoofd as UH
 from ...kern.instellingen import MAX_TITEL, STRAFFEN
 from ...kern.paden import documenten_map
@@ -367,7 +368,8 @@ class Ouderdeel:
                    ord("k"): "kalender", ord("K"): "kalender", ("kalender",): "kalender",
                    ESC: None, ("terug",): None}
         while True:
-            regels = self.zegt_en_meet(kind) + rapporten.regels(r, curriculum.indeling())  # eerst: zeggen en meten
+            regels = (self.zegt_en_meet(kind) + VS.rapport_regels(*self.app.voorstellen(kind, self.o.instellingen_van(
+                kind.id))) + rapporten.regels(r, curriculum.indeling()))  # eerst: zeggen en meten, de voorstellen
             keuze = self.s.lezer(kr + ["Rapport"], regels, knoppen, toetsen)
             if keuze is None:
                 return
@@ -598,7 +600,7 @@ class Ouderdeel:
             inst = self.o.instellingen_van(kind.id)
             heeft_pin = bool(self.o.pincode(kind.id))
             items = [("Naam", kind.naam),
-                     ("Leerjaar", leerjaren.NAMEN[kind.leerjaar]),
+                     ("Leerjaar en niveau", self.leerjaar_waarde(kind, inst)),
                      ("Weergave", "tekens, muis, avatar, klokvenster …"),
                      ("Timer zichtbaar voor het kind", "ja" if inst.timer_zichtbaar else "nee (alleen in rapport)"),
                      ("Pincode bij het starten", "ja" if heeft_pin else "nee"),
@@ -625,14 +627,7 @@ class Ouderdeel:
                     inst.naam = naam
                     self.o.bewaar_instellingen(kind.id, inst)
             elif sel == 1:
-                k = self.s.menu(kr + [kind.naam], f"In welk leerjaar zit {kind.naam}?",
-                                [(leerjaren.NAMEN[j], "") for j in leerjaren.LEERJAREN],
-                                start=leerjaren.LEERJAREN.index(kind.leerjaar),
-                                info=["De niveaus schuiven mee: Makkelijk = een jaar lager, "
-                                      "Heel moeilijk = twee jaar hoger."])
-                if k is not None:
-                    inst.leerjaar = leerjaren.LEERJAREN[k]
-                    self.o.bewaar_instellingen(kind.id, inst)
+                self.leerjaar_en_niveau(kr + [kind.naam], kind)
             elif sel == 2:
                 self.weergave(kr + [kind.naam], kind)
             elif sel == 3:
@@ -655,6 +650,128 @@ class Ouderdeel:
                 if self.wissen(kr + [kind.naam], kind):
                     return
             self.app.herlaad_kind()
+
+    # ---- leerjaar en niveau (stap 3, kern/voorstel.py) -----------------------------------------
+
+    def leerjaar_waarde(self, kind, inst):
+        """De waarde naast "Leerjaar en niveau": het leerjaar, een eigen leerjaar per vak, het aantal voorstellen."""
+        uit = leerjaren.NAMEN[inst.leerjaar]
+        if inst.leerjaar_vak:
+            uit += " · eigen per vak"
+        n = sum(map(len, self.app.voorstellen(kind, inst)))
+        return uit + (f" · {n} voorstel" + ("len" if n != 1 else "") if n else "")
+
+    def leerjaar_en_niveau(self, kr, kind):
+        """Het leerjaar (voor alles en per vak), het niveau per domein, en de voorstellen van het programma: één
+        keuze past een voorstel aan. Nooit vanzelf; het kind kiest het niveau nog altijd zelf bij "Hoe moeilijk?"."""
+        kr = kr + ["Leerjaar en niveau"]
+        sel, melding = 0, "Een voorstel komt uit de antwoorden van de laatste 60 dagen. Enter = aanpassen."
+        while True:
+            inst = self.o.instellingen_van(kind.id)
+            niv, jr = self.app.voorstellen(kind, inst)
+            voorstellen = (jr + niv)[:5]
+            items = [("Leerjaar (alle vakken)", leerjaren.NAMEN[inst.leerjaar])]
+            items += [(f"Leerjaar {v.label}", leerjaren.NAMEN[inst.leerjaar_vak[v.id]] if v.id in inst.leerjaar_vak
+                       else "zoals hierboven") for v in curriculum.VAKKEN]
+            items.append(("Niveau per domein", f"{len(inst.niveaus)} klaargezet" if inst.niveaus
+                          else "overal Normaal"))
+            for v in voorstellen:
+                if isinstance(v, VS.Jaar):
+                    hoger = leerjaren.LEERJAREN.index(v.naar) > leerjaren.LEERJAREN.index(v.van)
+                    items.append((f"→ {v.label}"[:28], f"naar {leerjaren.NAMEN[v.naar]} ({v.eens}/{v.domeinen} "
+                                  + ("beheerst)" if hoger else "oefenen)")))
+                else:
+                    items.append((f"→ {v.label}"[:28], f"{leerjaren.NIVEAUS[v.van][0]} → "
+                                  f"{leerjaren.NIVEAUS[v.naar][0]} ({round(v.deel * 100)} % van {v.aantal})"))
+            sel = self.lijst(kr, f"Leerjaar en niveau van {kind.naam}", items, min(sel, len(items) - 1), melding)
+            melding = ""
+            if sel is None:
+                return
+            vakken = len(curriculum.VAKKEN)
+            if sel == 0:
+                k = self.s.menu(kr, f"In welk leerjaar zit {kind.naam}?",
+                                [(leerjaren.NAMEN[j], "") for j in leerjaren.LEERJAREN],
+                                start=leerjaren.LEERJAREN.index(inst.leerjaar),
+                                info=["De niveaus schuiven mee: Makkelijk = een jaar lager, "
+                                      "Heel moeilijk = twee jaar hoger."])
+                if k is not None:
+                    inst.leerjaar = leerjaren.LEERJAREN[k]
+                    self.o.bewaar_instellingen(kind.id, inst)
+            elif sel <= vakken:
+                melding = self.leerjaar_vak(kr, kind, curriculum.VAKKEN[sel - 1])
+            elif sel == vakken + 1:
+                melding = self.niveau_per_domein(kr, kind)
+            else:
+                melding = self.pas_aan(kind, voorstellen[sel - vakken - 2])
+
+    def leerjaar_vak(self, kr, kind, vak):
+        inst = self.o.instellingen_van(kind.id)
+        opties = [("Zoals het kind", leerjaren.NAMEN[inst.leerjaar])] + [(leerjaren.NAMEN[j], "")
+                                                                          for j in leerjaren.LEERJAREN]
+        nu = inst.leerjaar_vak.get(vak.id)
+        k = self.s.menu(kr + [vak.label], f"Leerjaar voor {vak.label}?", opties,
+                        start=leerjaren.LEERJAREN.index(nu) + 1 if nu else 0,
+                        info=[f"Bv. een kind dat {vak.label} al vlot kan, oefent een jaar hoger."])
+        if k is None:
+            return ""
+        return self._zet_jaar(kind, vak.id, vak.label, leerjaren.LEERJAREN[k - 1] if k else None)
+
+    def _zet_jaar(self, kind, vak_id, label, jaar):
+        """Een eigen leerjaar voor een vak (None = zoals het kind). De niveaus van dat vak gaan terug naar Normaal:
+        ze waren gekozen tegenover het oude leerjaar."""
+        inst = self.o.instellingen_van(kind.id)
+        if jaar is None or jaar == inst.leerjaar:
+            inst.leerjaar_vak.pop(vak_id, None)
+        else:
+            inst.leerjaar_vak[vak_id] = jaar
+        doms = {d.id for v, d, _ in curriculum.gemengd_themas() if v.id == vak_id}
+        terug = [t for t in inst.niveaus if t in doms]
+        for t in terug:
+            del inst.niveaus[t]
+        self.o.bewaar_instellingen(kind.id, inst)
+        self.app.herlaad_kind()
+        return (f"✔ {label}: {leerjaren.NAMEN[inst.leerjaar_voor(vak_id)]}."
+                + (" De niveaus van dit vak staan weer op Normaal." if terug else ""))
+
+    def niveau_per_domein(self, kr, kind):
+        """Eerst het vak, dan het domein, dan het niveau (elk menu hoogstens 10 keuzes)."""
+        gt = curriculum.gemengd_themas()
+        k = self.s.menu(kr + ["Niveau"], "Welk vak?", [(v.label, "") for v in curriculum.VAKKEN])
+        if k is None:
+            return ""
+        vak = curriculum.VAKKEN[k]
+        doms = [d for v, d, _ in gt if v is vak][:10]
+        inst = self.o.instellingen_van(kind.id)
+        k = self.s.menu(kr + ["Niveau", vak.label], "Welk domein?",
+                        [(d.label, leerjaren.NIVEAUS[VS.niveau_van(inst.niveaus, d.id)][0]) for d in doms])
+        if k is None:
+            return ""
+        d = doms[k]
+        jaar = inst.leerjaar_voor(vak.id)
+        k = self.s.menu(kr + ["Niveau", vak.label, d.label], f"Welk niveau voor {d.label}?",
+                        [(n, leerjaren.NAMEN[leerjaren.leerjaar_voor_niveau(jaar, i)])
+                         for i, (n, _) in enumerate(leerjaren.NIVEAUS)],
+                        start=VS.niveau_van(inst.niveaus, d.id),
+                        info=["Dit niveau staat klaar bij \"Hoe moeilijk?\"; het kind kan nog altijd zelf kiezen."])
+        if k is None:
+            return ""
+        return self._zet_niveau(kind, d.id, d.label, k)
+
+    def _zet_niveau(self, kind, thema, label, niveau):
+        inst = self.o.instellingen_van(kind.id)
+        if niveau == VS.NORMAAL:
+            inst.niveaus.pop(thema, None)
+        else:
+            inst.niveaus[thema] = niveau
+        self.o.bewaar_instellingen(kind.id, inst)
+        self.app.herlaad_kind()
+        return f"✔ {label}: {leerjaren.NIVEAUS[niveau][0]} staat klaar."
+
+    def pas_aan(self, kind, v):
+        """Een voorstel van het programma aanpassen (één keuze)."""
+        if isinstance(v, VS.Jaar):
+            return self._zet_jaar(kind, v.vak, v.label, v.naar)
+        return self._zet_niveau(kind, v.thema, v.label, v.naar)
 
     def gemengd_oefenen(self, kr, kind):
         """Wie kiest de thema's van Gemengd oefenen: het kind, vast (de ouder), of één keer (de volgende reeks)."""

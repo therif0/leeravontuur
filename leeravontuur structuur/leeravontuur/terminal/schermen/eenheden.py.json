@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 155,
- "source_sha256": "0f0bf1afcbdbdd7e263fea5f40619a6c5bfb01214932a09afbf9f01a841b38fa",
+ "source_sha256": "517be56e99c8c48249f9c5cc55893098b862d9d9fb605cce03fd31c646f84c69",
  "purpose": "The Maten (unit conversion) screen: an Oefenaar subclass that adds choosing units yourself, level choice and a result that also counts table mistakes.",
  "details": "MatenOefenaar reuses everything of Oefenaar (series, free practice, result, repeat bin) and only adds what Maten does differently: oefen() picks the unit set ('zelf' lets the child tick units, 'alles' mixes everything for the school year, otherwise one category from kern/wiskunde/eenheden), asks the level, remembers the exercise for 'Verder waar je was' (app.onthoud_oefening) and plays the form 'vrij', 'reeks' or 'tabel'; hervat() replays the stored choice. The questions are made lazily one at a time (een_voor_een) by E.Maten. A result row counts as a mistake when the answer was wrong or the unit table was wrong (is_fout), and the mistake lines explain both. herhalen() and spiekbrief() are module-level entry points used by the curriculum registry.",
  "module_docstring": "Eenheden omzetten (Maten): de Oefenaar met de eenhedentabel (terminal/tabel.py).",
@@ -236,7 +236,17 @@
       {"target": "leeravontuur/kern/leerjaren.py::leerjaar_voor_niveau", "lines": [65]},
       {"target": "leeravontuur/kern/wiskunde/eenheden.py::eenheden_voor", "lines": [67]}
      ],
-     "unresolved_calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.app.inst.leerjaar_voor",
+       "lines": [65],
+       "candidates": [
+        "leeravontuur/kern/instellingen.py::Instellingen.leerjaar_voor",
+        "leeravontuur/terminal/app.py::App.leerjaar_voor"
+       ],
+       "candidates_count": 2
+      }
+     ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
@@ -262,6 +272,15 @@
       {"target": "leeravontuur/kern/leerjaren.py::leerjaar_voor_niveau", "lines": [74]}
      ],
      "unresolved_calls": [
+      {
+       "expr": "self.app.inst.leerjaar_voor",
+       "lines": [71],
+       "candidates": [
+        "leeravontuur/kern/instellingen.py::Instellingen.leerjaar_voor",
+        "leeravontuur/terminal/app.py::App.leerjaar_voor"
+       ],
+       "candidates_count": 2
+      },
       {
        "expr": "self.s.menu",
        "lines": [76],
@@ -413,7 +432,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [527]},
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [574]},
     {"caller": "leeravontuur/terminal/curriculum/modi.py::_eenheden", "lines": [29]}
    ]
   },
@@ -446,7 +465,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [569]}
+    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [616]}
    ]
   },
   {

@@ -169,24 +169,26 @@ def maak_vraag(opslag, kind_id, vaardigheid, leerjaar, vermijd):
     return ONDERWERPEN[vaardigheid].maak(leerjaar, vermijd, gew)
 
 
-def maak_vragen(opslag, kind_id, keuze, leerjaar):
-    """[Reeksvraag] voor de gekozen [(thema, vaardigheid)]."""
+def maak_vragen(opslag, kind_id, keuze, leerjaar, jaar_van=None):
+    """[Reeksvraag] voor de gekozen [(thema, vaardigheid)]. jaar_van(vaardigheid) = het leerjaar voor die
+    vaardigheid (een eigen leerjaar per vak), anders leerjaar."""
     vermijd, uit = {}, []
     for thema, vid in keuze:
         if vid not in vermijd:
             vermijd[vid] = selectie.recent_gezien(opslag, kind_id, vid)
-        v = maak_vraag(opslag, kind_id, vid, leerjaar, vermijd[vid])
+        v = maak_vraag(opslag, kind_id, vid, jaar_van(vid) if jaar_van else leerjaar, vermijd[vid])
         vermijd[vid].add(v.sleutel)
         uit.append(Reeksvraag(thema, vid, v))
     return uit
 
 
-def gemengd_plan(opslag, kind_id, themas, leerjaar, titel="Gemengd oefenen", aantal=GEMENGD_AANTAL, rng=random):
+def gemengd_plan(opslag, kind_id, themas, leerjaar, titel="Gemengd oefenen", aantal=GEMENGD_AANTAL, rng=random,
+                 jaar_van=None):
     """Het plan voor Gemengd oefenen, of None als er in die thema's nog niets geoefend werd."""
     keuze = kies_onderwerpen(opslag, kind_id, themas, aantal, rng)
     if not keuze:
         return None
-    return Reeksplan("gemengd", titel, leerjaar, maak_vragen(opslag, kind_id, keuze, leerjaar), Hulp.ALLES)
+    return Reeksplan("gemengd", titel, leerjaar, maak_vragen(opslag, kind_id, keuze, leerjaar, jaar_van), Hulp.ALLES)
 
 
 # ---- de uitslag ----------------------------------------------------------------------
