@@ -21,7 +21,7 @@ class Sjabloon:
     bouw: object
     juist: str
     uitleg: str
-    fout: dict = field(default_factory=dict)   # de foute keuze → denkfout-code of "" (of een functie van de zin)
+    fout: dict = field(default_factory=dict)   # de foute keuze → denkfout-code of ""
 
 
 def hoofdletter(tekst):
@@ -33,9 +33,8 @@ def schrijf_uit(sjablonen, taferelen, soort):
     uit = []
     for s in sjablonen:
         for t in taferelen:
-            zin = s.bouw(t)
-            uit.append({"id": f"{s.id}.{t['id']}", "patroon": s.id, "soort": soort, "leerjaar": s.leerjaar, "zin": zin,
-                        "juist": s.juist, "fout": dict(s.fout(zin) if callable(s.fout) else s.fout),
+            uit.append({"id": f"{s.id}.{t['id']}", "patroon": s.id, "soort": soort, "leerjaar": s.leerjaar, "zin": s.bouw(t),
+                        "juist": s.juist, "fout": dict(s.fout),
                         "uitleg": s.uitleg})
     return tuple(uit)
 

@@ -57,14 +57,9 @@ MEDEDELEND, VRAGEND, UITROEPEND, GEBIEDEND = (
 GEWICHT_SOORT = 15   # hoe zwaar de taferelen per soort zin wegen tegenover de geschreven kaartjes (elk 1)
 
 
-def _bevel_fout(zin):
-    """Een bevel met een punt lijkt mededelend, een bevel met ! lijkt uitroepend: dan misleidt het teken."""
-    lijkt = UITROEPEND if zin.endswith("!") else MEDEDELEND
-    return {s: "zs_teken" if s == lijkt else "" for s in (MEDEDELEND, VRAGEND, UITROEPEND)}
-
-
 # De velden van een tafereel: wie (het onderwerp), pv, rest, vooraan (een bepaling), vraagwoord; en volledige zinnen die
 # een regel niet kan maken: weet (een vraagwoord in een mededelende zin), wat (Wat een …!), roep (Oei, …!), bevel.
+# Een bevel eindigt hier altijd op een punt: met een ! is "uitroepend" ook te verdedigen (de zes lezers van 1.2.1).
 SJABLONEN_SZ = (
     KM.Sjabloon("gewoon", 3, lambda t: KM.hoofdletter(f"{t['wie']} {t['pv']} {t['rest']}."), MEDEDELEND,
                 "Je vertelt iets: een mededelende zin.", {VRAGEND: "", UITROEPEND: ""}),
@@ -86,7 +81,8 @@ SJABLONEN_SZ = (
     KM.Sjabloon("roep", 3, lambda t: t["roep"], UITROEPEND,
                 "Je roept uit wat je voelt: een uitroepende zin.", {MEDEDELEND: "", VRAGEND: ""}),
     KM.Sjabloon("bevel", 4, lambda t: t["bevel"], GEBIEDEND,
-                "Je zegt wat iemand moet doen: een gebiedende zin (een bevel).", _bevel_fout),
+                "Je zegt wat iemand moet doen: een gebiedende zin (een bevel).",
+                {MEDEDELEND: "zs_teken", VRAGEND: "", UITROEPEND: ""}),
 )
 
 

@@ -3,8 +3,8 @@
  "path": "tests/test_kaartjesmaker.py",
  "kind": "test",
  "layer": "tests",
- "lines": 126,
- "source_sha256": "cb94741a06cad4ec471c3bb83486ea62349664af75930488f95671ae128b4c0c",
+ "lines": 132,
+ "source_sha256": "4faa99f9f71253ecf6c2bc2d5d102ef5dd3cd453c474a14b25c40169abc1b9ea",
  "purpose": "Tests of the card maker and the scenes of Soorten zinnen (1.2.1).",
  "details": "Walks through every written-out sentence: complete scenes, capital, matching punctuation, no duplicates, fixed ids; enough questions and balance per grade; from grade 4 the option 'gebiedend' is always there; a mistake returns as the same sentence; the longest sentence fits the screen.",
  "module_docstring": "De kaartjesmaker (1.2.1): sjablonen × taferelen voor Soorten zinnen (kern/kaartjesmaker.py).",
@@ -151,7 +151,7 @@
   {
    "name": "TestTaferelen",
    "qualname": "TestTaferelen",
-   "lines": [26, 61],
+   "lines": [26, 67],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -234,10 +234,39 @@
      "called_by": []
     },
     {
+     "name": "test_een_bevel_eindigt_op_een_punt",
+     "qualname": "TestTaferelen.test_een_bevel_eindigt_op_een_punt",
+     "kind": "method",
+     "lines": [53, 57],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Met een ! kan \"uitroepend\" ook juist zijn (Zet je helm op!): zo'n zin heeft geen eerlijke vraag.",
+     "explanation": "Every command ends with a full stop: with ! 'uitroepend' would be defensible too.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "SZ.alle",
+       "lines": [55],
+       "candidates": [
+        "leeravontuur/kern/kaartjes.py::Kaartjes.alle",
+        "leeravontuur/kern/taal/zinnen.py::Zin.alle",
+        "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen.alle"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_genoeg_patronen_en_vaste_ids",
      "qualname": "TestTaferelen.test_genoeg_patronen_en_vaste_ids",
      "kind": "method",
-     "lines": [53, 61],
+     "lines": [59, 67],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -256,7 +285,7 @@
   {
    "name": "TestSoortenZinnenMetTaferelen",
    "qualname": "TestSoortenZinnenMetTaferelen",
-   "lines": [64, 107],
+   "lines": [70, 113],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -268,7 +297,7 @@
      "name": "test_minstens_dertig_vragen_en_een_evenwicht",
      "qualname": "TestSoortenZinnenMetTaferelen.test_minstens_dertig_vragen_en_een_evenwicht",
      "kind": "method",
-     "lines": [65, 78],
+     "lines": [71, 84],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -277,12 +306,12 @@
      "docstring": "Elk leerjaar: genoeg verschillende vragen, en geen soort zin die de andere verdringt.",
      "explanation": "At least 30 questions per grade; each kind of sentence between 15 and 45 %.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [68]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [74]}
      ],
      "unresolved_calls": [
       {
        "expr": "SZ.gewicht",
-       "lines": [74],
+       "lines": [80],
        "candidates": [
         "leeravontuur/kern/frans/getallen.py::Getallen.gewicht",
         "leeravontuur/kern/frans/woordenschat.py::Woorden.gewicht",
@@ -293,7 +322,7 @@
       },
       {
        "expr": "SZ.kaartjes",
-       "lines": [69],
+       "lines": [75],
        "candidates": [
         "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes",
         "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes",
@@ -310,7 +339,7 @@
      "name": "test_vanaf_l4_staat_gebiedend_er_altijd_bij",
      "qualname": "TestSoortenZinnenMetTaferelen.test_vanaf_l4_staat_gebiedend_er_altijd_bij",
      "kind": "method",
-     "lines": [80, 87],
+     "lines": [86, 93],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -319,12 +348,12 @@
      "docstring": "",
      "explanation": "3 options in grade 3, 4 from grade 4 on.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [82]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [88]}
      ],
      "unresolved_calls": [
       {
        "expr": "SZ.kaartjes",
-       "lines": [83],
+       "lines": [89],
        "candidates": [
         "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes",
         "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes",
@@ -332,7 +361,7 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "SZ.maak_met", "lines": [85], "candidates": [], "candidates_count": 62}
+      {"expr": "SZ.maak_met", "lines": [91], "candidates": [], "candidates_count": 62}
      ],
      "external_calls": [".assertEqual", "len", "random.Random"],
      "dynamic": [],
@@ -342,7 +371,7 @@
      "name": "test_een_fout_komt_terug_als_dezelfde_zin",
      "qualname": "TestSoortenZinnenMetTaferelen.test_een_fout_komt_terug_als_dezelfde_zin",
      "kind": "method",
-     "lines": [89, 96],
+     "lines": [95, 102],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -351,12 +380,12 @@
      "docstring": "",
      "explanation": "Herhalen gives the same sentence for every card.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [91]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [97]}
      ],
      "unresolved_calls": [
       {
        "expr": "SZ.herhaal_data",
-       "lines": [95],
+       "lines": [101],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.herhaal_data",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.herhaal_data",
@@ -366,7 +395,7 @@
       },
       {
        "expr": "SZ.kaartjes",
-       "lines": [92],
+       "lines": [98],
        "candidates": [
         "leeravontuur/kern/frans/cultuur.py::_Cultuur.kaartjes",
         "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes",
@@ -374,8 +403,8 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "SZ.maak_met", "lines": [93, 95], "candidates": [], "candidates_count": 62},
-      {"expr": "SZ.onderwerp_van_sleutel", "lines": [94], "candidates": [], "candidates_count": 44}
+      {"expr": "SZ.maak_met", "lines": [99, 101], "candidates": [], "candidates_count": 62},
+      {"expr": "SZ.onderwerp_van_sleutel", "lines": [100], "candidates": [], "candidates_count": 44}
      ],
      "external_calls": [".assertEqual", "random.Random"],
      "dynamic": [],
@@ -385,7 +414,7 @@
      "name": "test_een_geschrapte_zin_breekt_herhalen_niet",
      "qualname": "TestSoortenZinnenMetTaferelen.test_een_geschrapte_zin_breekt_herhalen_niet",
      "kind": "method",
-     "lines": [98, 100],
+     "lines": [104, 106],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -394,11 +423,11 @@
      "docstring": "",
      "explanation": "An unknown id gives another question.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [99]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [105]}
      ],
      "unresolved_calls": [
-      {"expr": "SZ.maak_met", "lines": [99], "candidates": [], "candidates_count": 62},
-      {"expr": "SZ.nakijken", "lines": [100], "candidates": [], "candidates_count": 22}
+      {"expr": "SZ.maak_met", "lines": [105], "candidates": [], "candidates_count": 62},
+      {"expr": "SZ.nakijken", "lines": [106], "candidates": [], "candidates_count": 22}
      ],
      "external_calls": [".assertTrue", "random.Random"],
      "dynamic": [],
@@ -408,7 +437,7 @@
      "name": "test_diagnose_en_uitleg",
      "qualname": "TestSoortenZinnenMetTaferelen.test_diagnose_en_uitleg",
      "kind": "method",
-     "lines": [102, 107],
+     "lines": [108, 113],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -418,15 +447,15 @@
      "explanation": "The misconceptions of the misleading sentences.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "SZ.diagnose", "lines": [106], "candidates": [], "candidates_count": 64},
+      {"expr": "SZ.diagnose", "lines": [112], "candidates": [], "candidates_count": 64},
       {
        "expr": "SZ.kaartje",
-       "lines": [105],
+       "lines": [111],
        "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
        "candidates_count": 1
       },
-      {"expr": "SZ.uitleg", "lines": [107], "candidates": [], "candidates_count": 66},
-      {"expr": "SZ.vraag", "lines": [105], "candidates": [], "candidates_count": 12}
+      {"expr": "SZ.uitleg", "lines": [113], "candidates": [], "candidates_count": 66},
+      {"expr": "SZ.vraag", "lines": [111], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": [".assertEqual", ".assertTrue", "random.Random"],
      "dynamic": [],
@@ -437,7 +466,7 @@
   {
    "name": "TestOpHetScherm",
    "qualname": "TestOpHetScherm",
-   "lines": [110, 122],
+   "lines": [116, 128],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -449,7 +478,7 @@
      "name": "test_de_langste_zin_past",
      "qualname": "TestOpHetScherm.test_de_langste_zin_past",
      "kind": "method",
-     "lines": [111, 122],
+     "lines": [117, 128],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -458,13 +487,13 @@
      "docstring": "",
      "explanation": "The longest sentence and all options at 80×24 and 120×40.",
      "calls": [
-      {"target": "leeravontuur/kern/kaartjes.py::opties", "lines": [121]},
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [113]}
+      {"target": "leeravontuur/kern/kaartjes.py::opties", "lines": [127]},
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [119]}
      ],
      "unresolved_calls": [
       {
        "expr": "SZ.voor_niveau",
-       "lines": [114, 121],
+       "lines": [120, 127],
        "candidates": [
         "leeravontuur/kern/frans/voornaamwoorden.py::Vragend.voor_niveau",
         "leeravontuur/kern/kaartjes.py::Kaartjes.voor_niveau",
@@ -472,16 +501,16 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "SZ.vraag", "lines": [114], "candidates": [], "candidates_count": 12},
+      {"expr": "SZ.vraag", "lines": [120], "candidates": [], "candidates_count": 12},
       {
        "expr": "app.opslag.recente_antwoorden",
-       "lines": [119],
+       "lines": [125],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [117],
+       "lines": [123],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",

@@ -20,7 +20,7 @@ except ImportError:
 SZ = ZB.SOORTEN_ZINNEN
 TAFERELEN = KM.taferelen("taal/zinsontleding/taferelen.json")
 GEMAAKT = [k for k in SZ.alle() if "patroon" in k]
-TEKEN = {ZB.MEDEDELEND: ".", ZB.VRAGEND: "?", ZB.UITROEPEND: "!", ZB.GEBIEDEND: ".!"}
+TEKEN = {ZB.MEDEDELEND: ".", ZB.VRAGEND: "?", ZB.UITROEPEND: "!", ZB.GEBIEDEND: "."}
 
 
 class TestTaferelen(unittest.TestCase):
@@ -49,6 +49,12 @@ class TestTaferelen(unittest.TestCase):
             self.assertRegex(t["wat"], r"^Wat .*!$")
             self.assertRegex(t["roep"], r"^[^,]+, .*!$")
             self.assertRegex(t["weet"], r" (wie|wat|waar|hoe|hoeveel|of) .*\.$")
+
+    def test_een_bevel_eindigt_op_een_punt(self):
+        """Met een ! kan "uitroepend" ook juist zijn (Zet je helm op!): zo'n zin heeft geen eerlijke vraag."""
+        for k in SZ.alle():
+            if k["juist"] == ZB.GEBIEDEND:
+                self.assertTrue(k["zin"].endswith("."), k["zin"])
 
     def test_genoeg_patronen_en_vaste_ids(self):
         self.assertGreaterEqual(len({k["patroon"] for k in GEMAAKT if k["leerjaar"] == 3}), 6)
@@ -101,7 +107,7 @@ class TestSoortenZinnenMetTaferelen(unittest.TestCase):
 
     def test_diagnose_en_uitleg(self):
         for id_, fout, code in (("wat.taart", ZB.VRAGEND, "zs_eerste_woord"), ("weet.poes", ZB.VRAGEND, "zs_eerste_woord"),
-                                ("bevel.soep", ZB.MEDEDELEND, "zs_teken"), ("bevel.fiets", ZB.UITROEPEND, "zs_teken")):
+                                ("bevel.soep", ZB.MEDEDELEND, "zs_teken"), ("bevel.fiets", ZB.MEDEDELEND, "zs_teken")):
             v = SZ.vraag(SZ.kaartje(id_), random.Random(0))
             self.assertEqual(SZ.diagnose(v, fout)[0], code, id_)
             self.assertTrue(SZ.uitleg(v)[0], id_)

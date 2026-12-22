@@ -4,9 +4,11 @@
 regelonderwerpen van Frans (#226).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** K1 (1.2.1, branch `versie-1.2.1`): gebouwd, de pull request staat open. Daarna K2 (1.2.2), na "actie".
-- **Wacht op de ontwikkelaar:** de antwoorden van de drie lezers (CSV en prompt in de chat), en zelf 20 zinnen lezen.
-  Pas daarna samenvoegen.
+- **Nu:** K1 (1.2.1, branch `versie-1.2.1`): gebouwd en nagekeken door zes lezers. Daarna K2 (1.2.2), na "actie".
+- **Wacht op de ontwikkelaar:** "actie" voor K2.
+- **De zes lezers van K1** (22/12): 135 zinnen, 9 andere antwoorden (telkens één lezer tegen vijf: vergissingen). Herschreven:
+  5 bevels en 3 oudere kaartjes met een ! (*uitroepend* kan dan ook) werden rustige bevelen met een punt; *met haar hond*
+  werd *met de hond*. Neem dit mee in K2: een zin moet in elke situatie maar één juist antwoord hebben.
 - **Bewijs:** `tests/test_kaartjesmaker.py`, `tests/test_t7_zinsontleding.py`, de volledige suite, tmux 80×24.
 - **Valkuilen:** een id van een sjabloon of tafereel nooit hernoemen; een geschrapte zin mag Herhalen niet breken.
 

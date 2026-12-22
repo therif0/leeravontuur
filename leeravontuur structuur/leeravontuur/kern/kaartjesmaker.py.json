@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/kaartjesmaker.py",
  "kind": "python",
  "layer": "kern",
- "lines": 45,
- "source_sha256": "a190c87825ac4d960ca6c9c9c71fc183e1b2b710b47bfe5f93a2ed311e17e4ff",
+ "lines": 44,
+ "source_sha256": "78f71770bc1b85a6aba5aaf102ea62eda82665d1d7366c6956405dde278d0319",
  "purpose": "The card maker (1.2.1): templates × scenes → cards, for topics where a rule gives the answer.",
  "details": "A scene (tafereel) is a group of words that fit together; words of different scenes are never mixed, so no odd sentences arise. Everything is written out beforehand (a finite list that a test walks through), not invented per question. The id '<template>.<scene>' is stored by Herhalen: never rename a template or scene. Used by Soorten zinnen (kern/taal/zinnen_bouwen.py).",
  "module_docstring": "De kaartjesmaker (1.2.1): sjablonen × taferelen → kaartjes (kern/kaartjes.py). Zonder curses.",
@@ -53,7 +53,7 @@
    "bases": [],
    "decorators": ["dataclass(frozen=True)"],
    "docstring": "`bouw(tafereel)` geeft de zin; al de rest is voor elk tafereel gelijk.",
-   "explanation": "One sentence pattern: id, school year, bouw(scene) → sentence, right answer, explanation, wrong options (a dict, or a function of the sentence).",
+   "explanation": "One sentence pattern: id, school year, bouw(scene) → sentence, right answer, explanation, wrong options.",
    "attributes": [
     {"name": "id", "line": 19, "scope": "class", "value_preview": null},
     {"name": "leerjaar", "line": 20, "scope": "class", "value_preview": null},
@@ -65,7 +65,7 @@
    "instantiated_by": [
     {
      "caller": "leeravontuur/kern/taal/zinnen_bouwen.py::<module>",
-     "lines": [69, 71, 73, 76, 78, 80, 83, 86, 88]
+     "lines": [64, 66, 68, 71, 73, 75, 78, 81, 83]
     }
    ],
    "methods": []
@@ -89,14 +89,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::<module>", "lines": [69, 71, 76, 80]}
+    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::<module>", "lines": [64, 66, 71, 75]}
    ]
   },
   {
    "name": "schrijf_uit",
    "qualname": "schrijf_uit",
    "kind": "function",
-   "lines": [31, 40],
+   "lines": [31, 39],
    "params": [
     {"name": "sjablonen", "kind": "positional", "default": null, "annotation": null},
     {"name": "taferelen", "kind": "positional", "default": null, "annotation": null},
@@ -108,29 +108,19 @@
    "explanation": "Every template with every scene: a tuple of cards, with 'patroon' = the template id (for the weight and the tests).",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "s.bouw", "lines": [36], "candidates": [], "candidates_count": 26},
-    {
-     "expr": "s.fout",
-     "lines": [38],
-     "candidates": [
-      "leeravontuur/kern/datumveld.py::DatumVeld.fout",
-      "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.fout",
-      "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.fout"
-     ],
-     "candidates_count": 3
-    }
+    {"expr": "s.bouw", "lines": [36], "candidates": [], "candidates_count": 26}
    ],
-   "external_calls": ["callable", "dict", "tuple"],
+   "external_calls": ["dict", "tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen.alle", "lines": [150]}
+    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen.alle", "lines": [146]}
    ]
   },
   {
    "name": "taferelen",
    "qualname": "taferelen",
    "kind": "function",
-   "lines": [43, 45],
+   "lines": [42, 44],
    "params": [
     {"name": "pad", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -139,13 +129,13 @@
    "docstring": "De taferelen van een lijst (pad tegenover inhoud/), als tuple.",
    "explanation": "The scenes of a list, as a tuple.",
    "calls": [
-    {"target": "leeravontuur/kern/kaartjes.py::laad_lijst", "lines": [45]}
+    {"target": "leeravontuur/kern/kaartjes.py::laad_lijst", "lines": [44]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen.alle", "lines": [150]},
+    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::SoortenZinnen.alle", "lines": [146]},
     {"caller": "tests/test_kaartjesmaker.py::<module>", "lines": [21]}
    ]
   }
