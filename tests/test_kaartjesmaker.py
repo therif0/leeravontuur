@@ -164,7 +164,7 @@ class TestOpHetScherm(Basis):
         k = max(GEMAAKT, key=lambda k: len(k["zin"]))
         p = leerlijnen.parameters(SZ.id, "4")
         v = SZ.vraag(SZ.voor_niveau(k, p), random.Random(0))
-        for h, b in ((24, 80), (40, 120)):
+        for h, b in ((30, 120), (40, 120)):
             with vaste_vraag(SZ, v):
                 scherm, app = self.speel([*naar(SZ.id, "Enter", niveau=OK), LETTERS[v.model.juist], ESC, ESC],
                                          hoogte=h, breedte=b)

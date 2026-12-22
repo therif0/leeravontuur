@@ -395,7 +395,7 @@ class TestScherm(Basis):
     def test_past_op_elke_grootte(self):
         for id_ in ("petit_dejeuner", "il_y_a_du_soleil", "boite_a_tartines", "ecole"):
             for vorm in VORMEN:
-                for h, b in ((24, 80), (40, 120)):
+                for h, b in ((30, 120), (40, 120)):
                     with self.subTest(id_=id_, vorm=vorm, grootte=(h, b)):
                         scherm, _ = self.speel_woord(id_, vorm, [*"xx", OK], hoogte=h, breedte=b)
                         for beeld in scherm.beelden:

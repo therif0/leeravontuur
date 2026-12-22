@@ -236,7 +236,7 @@ class TestScherm(Basis):
             scherm, app = self.speel([*naar(O.id, "Enter", niveau=OK), *toetsen, ESC, ESC], **opties)
         for b in scherm.beelden:
             for regel in b.splitlines():
-                self.assertLessEqual(len(regel), opties.get("breedte", 80), regel)
+                self.assertLessEqual(len(regel), opties.get("breedte", 120), regel)
         return scherm, app.opslag.recente_antwoorden(app.kind.id, O.id, 20)
 
     def speel_vast(self, o, maak, toetsen, **opties):
@@ -283,7 +283,7 @@ class TestScherm(Basis):
                     w = O.vraag(t, q, random.Random(0), waar=True)
                     toetsen += [*[curses.KEY_DOWN] * w.antwoord, OK, OK]
                     n += 1
-            for h, b in ((24, 80), (40, 120)):
+            for h, b in ((30, 120), (40, 120)):
                 with self.subTest(tekst=t["id"], grootte=(h, b)):
                     scherm, a = self.speel_tekst(t["id"], toetsen, hoogte=h, breedte=b)
                     for beeld in scherm.beelden:
@@ -322,7 +322,7 @@ class TestScherm(Basis):
     def test_past_op_elke_grootte(self):
         for o in KAARTJES:
             k = max(o.alle(), key=lambda k: len(o.tekst(k)) + max(len(x) for x in [*juiste(k), *k["fout"]]))
-            for h, b in ((24, 80), (40, 120)):
+            for h, b in ((30, 120), (40, 120)):
                 with self.subTest(o=o.id, grootte=(h, b)):
                     scherm, _ = self.speel_vast(o, lambda: o.vraag(k, random.Random(0)), [OK], hoogte=h, breedte=b)
                     for beeld in scherm.beelden:

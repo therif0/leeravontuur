@@ -494,7 +494,7 @@ class TestHetScherm(Basis):
         self.assertEqual(a["vraag"], "Gisteren ___ Noor in het park. (fietsen)")
         for b in scherm.beelden:
             for regel in b.splitlines():
-                self.assertLessEqual(len(regel), 80, regel)
+                self.assertLessEqual(len(regel), 120, regel)
 
     def test_fout_in_de_vorm_dan_tweede_kans(self):
         toetsen = ["1", *"fiets", OK, "j", *"fietsde", OK, "\b", "\b", *"te", OK, ESC, ESC]

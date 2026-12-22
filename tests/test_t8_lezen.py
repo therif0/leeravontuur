@@ -184,7 +184,7 @@ class TestScherm(Basis):
             scherm, app = self.speel([*naar(O.id, "Enter", niveau=OK), *toetsen, ESC, ESC], **opties)
         for b in scherm.beelden:
             for regel in b.splitlines():
-                self.assertLessEqual(len(regel), opties.get("breedte", 80), regel)
+                self.assertLessEqual(len(regel), opties.get("breedte", 120), regel)
         return scherm, app.opslag.recente_antwoorden(app.kind.id, O.id, 20)
 
     def eerste(self, t_id):
@@ -245,7 +245,7 @@ class TestScherm(Basis):
     def test_dezelfde_paginas_op_elk_scherm(self):
         """"Het stond op pagina 2" klopt altijd: elke pagina begint op elke grootte met dezelfde regel."""
         begin = {}
-        for h, b in ((24, 80), (26, 90), (30, 100), (40, 120)):
+        for h, b in ((30, 120), (40, 120)):
             scherm, _ = self.speel_tekst("l5_bever", [curses.KEY_NPAGE, curses.KEY_NPAGE], hoogte=h, breedte=b)
             for beeld in scherm.beelden:
                 m = re.search(r"pagina (\d) van (\d)", beeld)
@@ -308,7 +308,7 @@ class TestScherm(Basis):
                     w = O.vraag(t, q, random.Random(0), waar=True)
                     toetsen += [*[curses.KEY_DOWN] * w.antwoord, OK, OK]   # juist, dan Enter = volgende vraag
                     n += 1
-            for h, b in ((24, 80), (30, 100), (40, 120)):
+            for h, b in ((30, 120), (40, 120)):
                 with self.subTest(tekst=t["id"], grootte=(h, b)):
                     scherm, a = self.speel_tekst(t["id"], toetsen, hoogte=h, breedte=b)
                     for beeld in scherm.beelden:

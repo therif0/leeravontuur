@@ -245,7 +245,7 @@ class TestAapjes(Basis):
             elif r < 0.17:
                 uit.append(("wiel", rng.choice([-1, 1])))
             elif r < 0.18:
-                uit.append(("grootte", *rng.choice([(24, 80), (30, 100), (20, 70), (24, 80)])))
+                uit.append(("grootte", *rng.choice([(30, 120), (20, 70), (30, 120)])))
             elif r < 0.19:
                 uit.append(("wacht",))
             else:
@@ -271,7 +271,7 @@ class TestAapjes(Basis):
                         raise AssertionError(f"seed {seed}: {type(e).__name__}: {e}\n{scherm.tekst()}") from e
                     if not scherm.toetsen:
                         break
-                    scherm.h, scherm.w = 24, 80  # opnieuw starten, zoals een kind dat het programma weer opent
+                    scherm.h, scherm.w = 30, 120  # opnieuw starten, zoals een kind dat het programma weer opent
 
     def test_aapjes_vanaf_de_eerste_start(self):
         """Een nieuwe installatie, een bestaande zonder eerste start, en --demo (PDCA 1.2)."""
@@ -294,7 +294,7 @@ class TestAapjes(Basis):
                         raise AssertionError(f"seed {seed}: {type(e).__name__}: {e}\n{scherm.tekst()}") from e
                     if not scherm.toetsen:
                         break
-                    scherm.h, scherm.w = 24, 80
+                    scherm.h, scherm.w = 30, 120
 
     def test_gerichte_aapjes_in_elke_oefening(self):
         """Naar elke oefening (elk onderwerp van het leerplan, vrij oefenen en een reeks) en daar willekeurig

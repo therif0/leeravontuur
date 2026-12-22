@@ -53,7 +53,7 @@ class TestDeHeleTip(Basis):
     def test_schatkaart_met_tweede_kans(self):
         beeld = self.tip_op_scherm("wiskunde.meetkunde.coordinaten", "wiskunde.meetkunde.schatkaart", "6",
                                    "Start bij S", [OK, F1], "omhoog of omlaag")
-        self.assertIn("Probeer nog eens", beeld)  # de melding van de tweede kans blijft
+        self.assertRegex(beeld, r"Probeer nog +│[\s\S]*eens!")  # de melding van de tweede kans blijft
         self.assertIn("A  B  C", beeld)  # de hele kaart, met de letters onderaan
 
 
@@ -73,14 +73,13 @@ class TestDeHeleUitleg(Basis):
         self.assertNotIn("│ …", beeld)
 
     def test_rekenen_met_de_klok_fout(self):
-        """Naast een hoge klok met een klad-kolom past de uitleg nergens helemaal: dan staat ze waar het meeste ervan te
-        lezen is (naast de klok), niet in een vak van één rij "…"."""
+        """Naast een hoge klok met een klad-kolom staat de uitleg naast de klok, niet in een vak van één rij "…"."""
         v = vraag("wiskunde.eenheden.klok", "6", "vroeger?")
         o = self.opslag(("Test", "6"))
         with mock.patch.object(ONDERWERPEN["wiskunde.eenheden.klok"], "maak", side_effect=[v] * 5):
             scherm, _ = self.speel([*naar("wiskunde.tijd_geld_snelheid.klok"), "1", OK, "1", OK, *STOP], opslag=o)
         beeld = [b for b in scherm.beelden if "✘" in b][-1]
-        self.assertIn("Zo kan het:", beeld)
+        self.assertIn("┤ Zo kan het ├", beeld)
         self.assertNotIn("Wat ging er mis?", beeld)
 
 

@@ -213,7 +213,7 @@ class TestScherm(Basis):
             for q in t["vragen"]:
                 v = TS.vraag(t, q, random.Random(0))
                 toetsen += [curses.KEY_NPAGE, LETTERS[(v.model.juist + 1) % len(v.model.opties)], OK]
-            for h, b in ((24, 80), (40, 120)):
+            for h, b in ((30, 120), (40, 120)):
                 with self.subTest(stukje=t["id"], grootte=(h, b)), vaste_stukjes([t["id"]]):
                     scherm, _ = self.speel([*naar(TS.id, "Enter", niveau=OK), *toetsen, ESC, ESC, ESC],
                                            hoogte=h, breedte=b)

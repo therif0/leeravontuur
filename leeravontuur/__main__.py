@@ -177,6 +177,7 @@ def main(argv=None):
 
     from .kern import foutlog
     from .kern.opslag import Opslag
+    from .terminal import venstermaat
     from .terminal.app import App
 
     # argumenten gaan voor op de bewaarde instellingen (maar worden niet bewaard)
@@ -212,6 +213,7 @@ def main(argv=None):
     except locale.Error:  # een onbekende taalinstelling: dan gewoon zonder
         pass
     houder = {}
+    venstermaat.vraag()  # te klein? Dan vraagt het programma zelf een groter venster
 
     def draai(win):
         houder["app"] = app = App(win, opslag, voorrang)

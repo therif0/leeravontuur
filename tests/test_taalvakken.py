@@ -117,7 +117,7 @@ class TestZinsdelenInVakken(Basis):
         scherm, _ = self.speel_zin(lang + ".", [*[R] * 7, OK])
         beeld = laatste(scherm, "Stap 2 van")
         rijen = beeld.splitlines()
-        self.assertTrue(all(len(r) <= 80 for r in rijen))
+        self.assertTrue(all(len(r) <= 120 for r in rijen))
         tekst = " ".join(" ".join(r.strip("│ ").split()) for r in rijen)
         self.assertIn("schelpen.", tekst)
 
@@ -127,7 +127,7 @@ class TestZinsdelenInVakken(Basis):
         from leeravontuur.terminal import indeling as I
         rand = set("│╭╮╰╯├┤─ ")
         for niveau in ("1", OK, "3", "4"):
-            for h, w in ((24, 80), (40, 120), (67, 240)):
+            for h, w in ((30, 120), (40, 120), (67, 240)):
                 with self.subTest(niveau=niveau, maat=(h, w)):
                     self.tearDown()
                     self.setUp()
@@ -255,7 +255,7 @@ class TestWerkwoordInVakken(Basis):
         scherm, _ = self.speel_zin(lang, ["1", *"fiets", OK, "j", *"fiets"])
         beeld = laatste(scherm, "Stap 4 van 4")
         rijen = beeld.splitlines()
-        self.assertTrue(all(len(r) <= 80 for r in rijen))
+        self.assertTrue(all(len(r) <= 120 for r in rijen))
         self.assertTrue(all(r[59] in "│╮╯" for r in rijen[2:12]), beeld)  # niets over de rand van Vraag
         links = [r[:60] for r in rijen]
         tekst = " ".join(" ".join(r.strip("│ ").split()) for r in links)
@@ -269,7 +269,7 @@ class TestWerkwoordInVakken(Basis):
         pool = [F1, "1", "2", "j", "n", OK, OK, TAB, curses.KEY_RIGHT, curses.KEY_DOWN, *"kookte", BS]
         for o in ONDERWERPEN:
             for niveau in ("1", OK, "3"):
-                for h, w in ((24, 80), (40, 120), (67, 240)):
+                for h, w in ((30, 120), (40, 120), (67, 240)):
                     with self.subTest(o=o.id, niveau=niveau, maat=(h, w)):
                         self.tearDown()
                         self.setUp()

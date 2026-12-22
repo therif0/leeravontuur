@@ -218,7 +218,7 @@ class TestScherm(Basis):
                     fout = [OK, OK]
                 else:
                     fout = [LETTERS[(v.model.juist + 1) % len(v.model.opties)]]
-                for h, b in ((24, 80), (40, 120)):
+                for h, b in ((30, 120), (40, 120)):
                     with self.subTest(k=k["id"], grootte=(h, b)):
                         scherm, _ = self.speel_kaartje(o, k["id"], fout, hoogte=h, breedte=b)
                         for beeld in scherm.beelden:

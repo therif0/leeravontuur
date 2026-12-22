@@ -241,29 +241,32 @@ class App:
 
     def venster_maat(self):
         """Het scherm Venster (werk/afgewerkt/schermgrootte.md): alleen bij het opstarten en alleen onder de beste maat. Toont de
-        grootte van nu (live, terwijl het kind de rand sleept) en wat elke maat betekent; Enter = verder."""
+        grootte van nu (live, terwijl het kind de rand sleept) en wat elke maat betekent; Enter = verder. Onder de
+        kleinste maat kan je niet verder: zodra het venster groot genoeg is, gaat het vanzelf."""
         s = self.s
         if getattr(s.win, "nep", False) and not getattr(s.win, "schermmaat", False):
-            return  # de schermtests spelen op 80×24 en zien dit scherm niet
+            return  # de schermtests spelen op de kleinste maat en zien dit scherm niet
         h, w = s.maat()
         if schermmaat.is_beste(w, h):
             return
+        begon_te_klein = not schermmaat.is_genoeg(w, h)
         while True:
-            if s.te_klein():
-                continue
             s.cursor(False)
             h, w = s.maat()
+            genoeg = schermmaat.is_genoeg(w, h)
+            if begon_te_klein and genoeg:
+                return
             goed = schermmaat.is_beste(w, h)
             s.nieuw([HOOFD, schermmaat.TITEL],
-                    [("Enter", schermmaat.VERDER if goed else schermmaat.TOCH_VERDER, ENTER_TOETS),
+                    [*([("Enter", schermmaat.VERDER if goed else schermmaat.TOCH_VERDER, ENTER_TOETS)] if genoeg else []),
                      ("Esc", schermmaat.STOPPEN, ESC)])
             regels = schermmaat.regels(w, h)
             breedte = max(len(tekst) for tekst, _ in regels)
-            x, y = max(2, (w - breedte) // 2), max(2, (h - len(regels)) // 2 - 1)
+            x, y = max(0, (w - breedte) // 2), max(1, (h - len(regels)) // 2 - 1)
             for i, (tekst, rol) in enumerate(regels):
                 s.put(y + i, x, tekst, rol)
             k = s.toets()
-            if k in ENTER:
+            if k in ENTER and genoeg:
                 return
             if k == ESC:
                 raise SystemExit

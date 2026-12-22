@@ -12,6 +12,7 @@ Tekent een scherm heel vaak zonder op een toets te wachten, dan hangt het: dat g
 
 import curses
 
+from ..kern.schermmaat import MINIMUM
 from .venster import Klokvenster
 
 
@@ -34,7 +35,7 @@ class NepScherm:
     nep = True
     schermmaat = False  # het scherm Venster bij het opstarten: alleen in de tests die het zelf aanzetten
 
-    def __init__(self, toetsen=(), hoogte=24, breedte=80, schermmaat=False):
+    def __init__(self, toetsen=(), hoogte=MINIMUM[1], breedte=MINIMUM[0], schermmaat=False):
         self.h, self.w = hoogte, breedte
         self.schermmaat = schermmaat
         self.toetsen = list(toetsen)

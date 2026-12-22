@@ -26,12 +26,12 @@ class TestKern(unittest.TestCase):
 
     def test_context_kort_en_zonder_lege_regels(self):
         c = feedback.context(["Leeravontuur", "", "Breuken"], ["a" * 200, "b", "", ""], {"vraag": "1/2", "x": ""},
-                             (24, 80))
+                             (30, 120))
         self.assertEqual(c["waar"], "Leeravontuur › Breuken")
         self.assertEqual(c["scherm"], ["a" * feedback.MAX_BREEDTE, "b"])
         self.assertEqual(c["vraag"], "1/2")
         self.assertNotIn("x", c)
-        self.assertEqual(c["venster"], "80×24")
+        self.assertEqual(c["venster"], "120×30")
 
     def test_bewaren_en_lezen(self):
         kind = self.o.nieuw_kind("Lien", "5")
@@ -93,7 +93,8 @@ class TestF12(OuderBasis):
         self.assertTrue(c["onderwerp"].startswith("wiskunde.hoofdrekenen"))
         self.assertTrue(c["vraag"])
         self.assertIn("Hoofdrekenen", c["waar"])
-        self.assertTrue(any(c["vraag"].split("=")[0].strip()[:10] in r for r in c["scherm"]))
+        kort = c["vraag"].split("=")[0].replace(" ", "")[:10]   # (op het scherm staan er meer spaties in een som)
+        self.assertTrue(any(kort in r.replace(" ", "") for r in c["scherm"]), (kort, c["scherm"]))
         # daarna staat de vraag er weer (na het bedankje komt de oefening terug, niet het menu)
         self.assertTrue(self.na(scherm, "Bedankt!", "Vraag 1 van 10"))
 

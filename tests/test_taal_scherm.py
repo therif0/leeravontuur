@@ -51,7 +51,7 @@ class TestStapVoorStap(Basis):
         self.assertTrue(antwoorden[0]["juist"])
         for b in scherm.beelden:
             for regel in b.splitlines():
-                self.assertLessEqual(len(regel), 80, regel)
+                self.assertLessEqual(len(regel), 120, regel)
 
     def test_fout_tip_en_tweede_kans(self):
         # pv: eerst Morgen (fout), dan een tip, dan juist; de rest juist
@@ -164,7 +164,7 @@ class TestTweePersoonsvormen(Basis):
         self.assertTrue(app.opslag.recente_antwoorden(app.kind.id, "taal.zinsontleding", 5)[0]["juist"])
         for b in scherm.beelden:
             for regel in b.splitlines():
-                self.assertLessEqual(len(regel), 80, regel)
+                self.assertLessEqual(len(regel), 120, regel)
 
     def test_een_pv_vergeten_dan_tweede_kans(self):
         scherm, app = self.speel_zin(GROOT, [R, SP, OK, *[R] * 7, SP, OK, OK, *[R] * 3, SP, OK, ESC, ESC])

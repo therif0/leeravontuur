@@ -271,7 +271,7 @@ class TestScherm(Basis):
 
     def test_past_op_elke_grootte(self):
         lang = tz("Ma sœur et moi", 3, "nous", "arriver", "à huit heures.", "c", van="f")
-        for h, b in ((24, 80), (40, 120)):
+        for h, b in ((30, 120), (40, 120)):
             with self.subTest(grootte=(h, b)):
                 scherm, _ = self.speel_vast(T.OMZETTEN, self.stel(T.OMZETTEN, lang), ["4"], hoogte=h, breedte=b)
                 for beeld in scherm.beelden:

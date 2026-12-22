@@ -202,7 +202,7 @@ class TestOeTypen(Basis):
         v = gat(FAMILLE, "sœur")
         with mock.patch.object(type(FAMILLE), "maak_met", side_effect=lambda p, rng, data=None: copy.deepcopy(v)):
             scherm, _ = self.speel([*naar(FAMILLE.id, "Enter", niveau=OK), *"soeur", OK, ESC, ESC, ESC])
-        self.assertTrue(self.ergens(scherm, "│   sœur  "))   # het vak toont sœur terwijl je typt
+        self.assertTrue(self.ergens(scherm, "[?].   sœur  "))   # het vak toont sœur terwijl je typt
         self.assertTrue(self.ergens(scherm, "✔ "))   # juist (de lof zelf is willekeurig)
 
 
