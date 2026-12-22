@@ -1,21 +1,27 @@
-"""Demogegevens (kern/demo.py, `--demo`).
+"""De demo (kern/demo.py, `--demo`).
 
-De regels die dit bewaakt: alleen met --demo komt de vraag; het demokind en de democlas krijgen echte, bruikbare
-geschiedenis; ze zijn met één keuze weer weg (en alleen zij); de klok staat daarna weer gewoon; twee keer laden maakt
-geen dubbele kinderen.
+De regels die dit bewaakt: de demo heeft geen licentie nodig en alles is er open; ze schrijft niets in de gegevens of in
+Documenten; het demokind en de democlas krijgen bruikbare geschiedenis; de klok staat daarna weer gewoon.
 """
 
+import contextlib
+import io
+import os
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
+from leeravontuur import __main__ as hoofd
 from leeravontuur.kern import demo as DM
-from leeravontuur.kern import klok
+from leeravontuur.kern import feedback, klok, paden
 from leeravontuur.kern.opslag import Opslag
 from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal.app import App
 from leeravontuur.terminal.nepscherm import NepScherm, ToetsenOp
 
 from tests.test_ouder import OuderBasis
-from tests.test_schermen import ESC, OK
+from tests.test_schermen import ESC, OK, hm
 
 THEMAS = [(d.id, d.label, list(ids)) for _, d, ids in CU.gemengd_themas()]
 
@@ -31,52 +37,107 @@ class TestKern(unittest.TestCase):
         self.assertEqual(len(o.instellingen_van(kind.id).moeilijk), 2)
         self.assertIsNone(klok._vast)  # de klok staat weer gewoon
 
-    def test_klas_en_weg_laat_echte_kinderen_staan(self):
-        o = Opslag()
-        echt = o.nieuw_kind("Lien", "5")
-        nieuw = DM.laad(o, THEMAS, klas=True)
-        self.assertEqual(len(nieuw), len(DM.KLAS))
-        self.assertEqual(DM.laad(o, THEMAS, klas=True), [])   # twee keer: geen dubbels
-        self.assertEqual(len(DM.geladen(o)), len(DM.KLAS))
-        self.assertEqual(DM.weg(o), len(DM.KLAS))
-        self.assertEqual([k.id for k in o.kinderen()], [echt.id])
-        self.assertEqual(DM.geladen(o), [])
+    def test_democlas(self):
+        self.assertEqual(len(DM.laad(Opslag(), THEMAS, klas=True)), len(DM.KLAS))
 
-    def test_vreemde_bewaarde_waarde(self):
-        o = Opslag()
-        o.zet_algemeen("demo_kinderen", "geen json")
-        self.assertEqual(DM.geladen(o), [])
-        self.assertEqual(DM.weg(o), 0)
+    def test_zonder_sporen(self):
+        for oud in ({}, {"LEERAVONTUUR_DATA": "/ergens"}):
+            with mock.patch.dict(os.environ, oud):
+                if not oud:
+                    os.environ.pop("LEERAVONTUUR_DATA", None)
+                with DM.zonder_sporen():
+                    map_ = paden.data_map()
+                    self.assertTrue(feedback.bewaar("Mila", "een opmerking"))
+                    self.assertTrue(map_.is_dir())
+                self.assertFalse(map_.exists())
+                self.assertEqual(os.environ.get("LEERAVONTUUR_DATA"), oud.get("LEERAVONTUUR_DATA"))
 
 
 class TestScherm(OuderBasis):
-    def start(self, toetsen, o, demo_laden=True):
-        scherm = NepScherm(toetsen)
+    def start(self, toetsen, demo=True):
+        o, scherm = Opslag(), NepScherm(toetsen)
+        app = App(scherm, o, kleuren=False, demo=demo)
         try:
-            App(scherm, o, kleuren=False).start(demo_laden=demo_laden)
+            app.start()
         except (ToetsenOp, SystemExit):
             pass
-        return scherm
+        return scherm, app
 
-    def test_alleen_met_demo(self):
-        o = self.opslag(("Lien", "5"))
-        scherm = self.start([OK, ESC, ESC], o, demo_laden=False)
-        self.assertFalse(self.ergens(scherm, "Demogegevens laden?"))
+    def test_alleen_in_de_demo(self):
+        scherm, _ = self.start([OK, ESC, ESC, ESC], demo=False)
+        self.assertFalse(self.ergens(scherm, "Wat wil je zien?"))
 
-    def test_laden_en_weghalen(self):
-        o = self.opslag(("Lien", "5"))
-        scherm = self.start([OK, "1", OK, ESC, ESC], o)  # OK = het titelscherm
-        self.assertTrue(self.ergens(scherm, "Demogegevens laden?"))
+    def test_demokind_en_het_hoofdmenu(self):
+        scherm, app = self.start([OK, "1", OK, OK, hm("Wiskunde"), "2", ESC, ESC, ESC, ESC])  # OK = het titelscherm
+        self.assertTrue(self.ergens(scherm, "Demo: alles is open, er wordt niets bewaard"))
         self.assertTrue(self.ergens(scherm, "✔ Geladen: Mila (demo)."))
-        self.assertEqual(len(o.kinderen()), 2)
-        scherm = self.start([OK, "3", OK, ESC, ESC], o)        # 3 = Demo weghalen
-        self.assertTrue(self.ergens(scherm, "✔ 1 demokind weggehaald."))
-        self.assertEqual([k.naam for k in o.kinderen()], ["Lien"])
+        self.assertTrue(self.ergens(scherm, "Dit is de demo: alles is open, maar er wordt niets bewaard."))
+        self.assertTrue(self.ergens(scherm, "Hoofdrekenen: wat wil je oefenen?"))
+        self.assertFalse(self.ergens(scherm, "Welkom bij"))   # geen eerste start na het laden
 
-    def test_overslaan(self):
-        o = self.opslag(("Lien", "5"))
-        self.start([OK, "3", ESC, ESC], o)                     # zonder demo: 3 = Overslaan
-        self.assertEqual(len(o.kinderen()), 1)
+    def test_democlas_en_leeg_beginnen(self):
+        _, app = self.start([OK, "2", OK, ESC, ESC])
+        self.assertEqual(len(app.opslag.kinderen()), len(DM.KLAS))
+        _, app = self.start([OK, "3", ESC, ESC, ESC])
+        self.assertEqual(app.opslag.kinderen(), [])
+
+    def test_exporteren_schrijft_niets(self):
+        from leeravontuur.terminal.schermen.ouder import Ouderdeel
+        with tempfile.TemporaryDirectory() as docs, mock.patch.dict(os.environ, {"LEERAVONTUUR_DOCUMENTEN": docs}):
+            _, app = self.start([OK, "1", OK, ESC, ESC])
+            deel = Ouderdeel(app)
+            deel.melding = lambda titel, regels: meldingen.append(regels[0])
+            meldingen = []
+            deel.exporteer_alles(app.opslag.kinderen()[0])
+            deel.exporteer(None)
+            self.assertEqual(len(meldingen), 2)
+            self.assertIn("niets bewaard", meldingen[0])
+            self.assertEqual(list(Path(docs).iterdir()), [])
+
+
+class TestHoofd(unittest.TestCase):
+    """Van het startargument tot het sluiten, met een nepscherm in plaats van curses."""
+
+    def draai(self, argv, toetsen, data):
+        schermen, uit = [], io.StringIO()
+
+        def wrapper(f):
+            scherm = NepScherm(toetsen.pop(0))
+            schermen.append(scherm)
+            try:
+                return f(scherm)
+            except ToetsenOp:
+                return None
+
+        echt = App.__init__
+        with mock.patch.dict(os.environ, {"LEERAVONTUUR_DATA": str(data)}), \
+                mock.patch("curses.wrapper", wrapper), mock.patch("locale.setlocale"), \
+                mock.patch("leeravontuur.terminal.venstermaat.vraag"), \
+                mock.patch.object(App, "__init__", lambda self, win, o, v=None, demo=False:
+                                  echt(self, win, o, v, kleuren=False, demo=demo)), \
+                contextlib.redirect_stdout(uit):
+            code = hoofd.main(argv)
+        return code, schermen, uit.getvalue()
+
+    def test_demo_laat_geen_spoor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data"
+            code, _, uit = self.draai(["--demo"], [[OK, "1", OK, OK, ESC, ESC, ESC]], data)
+            self.assertEqual(code, 0)
+            self.assertIn("Mila (demo)", uit)
+            self.assertFalse(data.exists())
+
+    def test_zonder_licentie_kiezen_voor_de_demo(self):
+        """De licenties staan aan: eerst de keuze, dan de demo in het geheugen. In de echte opslag komt niets bij."""
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"LEERAVONTUUR_LICENTIE": "1"}):
+            o = Opslag.open(Path(tmp) / "leeravontuur.db")
+            o.nieuw_kind("Lien", "5")
+            o.sluit()
+            _, schermen, _ = self.draai([], [["1"], [OK, "1", OK, OK, ESC, ESC, ESC]], Path(tmp))
+            self.assertEqual(len(schermen), 2)
+            o = Opslag.open(Path(tmp) / "leeravontuur.db")
+            self.assertEqual([k.naam for k in o.kinderen()], ["Lien"])
+            o.sluit()
 
 
 if __name__ == "__main__":

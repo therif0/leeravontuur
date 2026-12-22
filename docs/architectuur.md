@@ -226,16 +226,15 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - `kern/licentie.py`: een tijdslicentie per klant (`LA1-…`, JSON + Ed25519-handtekening, `kern/ed25519.py` in zuiver
   Python). `controleer` geeft altijd een `Licentie` (geldig, reden …), nooit een fout. `status(opslag)` gebruikt de
   bewaarde sleutel (`opslag.algemeen("licentie")`) en de laatst geziene datum (de klok terugzetten helpt niet).
-- De schakelaar `licentie.ACTIEF` staat uit (alles open); `LEERAVONTUUR_LICENTIE=1` zet hem aan om te testen. Zonder
-  geldige licentie = demo; wat de demo toelaat, staat in het leerplan en de schermen, niet in de kern.
+- De schakelaar `licentie.ACTIEF` staat uit (alles open); `LEERAVONTUUR_LICENTIE=1` zet hem aan om te testen. Aan en geen geldige licentie:
+  `schermen/demo.zonder_licentie` vraagt vóór het titelscherm *Demo*, *Licentie* of (met bewaarde kinderen) *Ouder/leraar*.
 - Sleutels maken: `tools/licentie_maken.py`, alleen bij Solve It Now. De geheime sleutel staat buiten de repo
   (`*.key` in `.gitignore`, het script weigert een pad in de repo); het programma kent alleen `PUBLIEKE_SLEUTEL`.
   Er is bewust geen omgevingsvariabele om een andere publieke sleutel te zetten (dan kan iedereen zelf sleutels maken).
-- De demo (0.29.1): `Domein.demo` in het leerplan zegt wat open is (`CU.demo_ids()`); `App.demo`, `App.lic` en
-  `App.aan_de_beurt()` (herhaalvragen alleen van open onderwerpen); `navigatie.dicht()` zet dichte domeinen grijs (ook in
-  Leerstof) en `navigatie.start` weigert ze; Verder valt terug op kiezen; "Wie ben jij?" laat één kind kiezen
-  (`kinderen.grijs_kinderen`, ook de grens van een licentie voor n kinderen); het deel ouder/leraar toont alleen Licentie.
-  De controle gebeurt in menu's en bij het starten, nooit midden in een oefening; niets wordt gewist.
+- **De demo (1.7.0, `kern/demo.py`)** heeft geen licentie nodig: alles is open, maar niets wordt bewaard. `__main__.speel` start ze met `Opslag()` (in het
+  geheugen) binnen `demo.zonder_sporen()`, dat `LEERAVONTUUR_DATA` naar een tijdelijke map zet voor de logboeken. `App.demo` zegt alleen dat het de demo
+  is; geen enkel onderwerp of menu kijkt ernaar. Een nieuw bestand buiten de gegevensmap (bv. een export) vraagt eerst `Ouderdeel.mag_bewaren`.
+- De grens van een licentie voor n kinderen: `kinderen.vol` zet *+ Nieuw kind* grijs. Nooit een controle midden in een oefening, en niets wordt gewist.
 
 ## Gemengd oefenen (een reeks uit verschillende onderwerpen)
 - **Een reeks uit verschillende onderwerpen** (0.24, `kern/reeks.py`; Gemengd oefenen nu, de examens later):

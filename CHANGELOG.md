@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.7.0 — Een demo die niets bewaart
+- **De demo toont het hele programma, zonder licentie.** Er wordt niets bewaard: sluit je ze, dan is alles weg. De echte gegevens op de computer blijven
+  ongemoeid. Start met `--demo` en kies een demokind, een democlas of leeg beginnen.
+- **Demokinderen komen niet meer tussen de echte kinderen te staan.** Laadde je er vroeger, dan staan ze er nog: wis ze bij Ouder/leraar › Kinderen.
+- **Loopt een licentie ooit af, dan blijven de rapporten open.** De ouder kan ze bekijken en exporteren; er wordt niets gewist. (De licenties staan nog uit:
+  het programma is helemaal open.)
+- **Nieuw om te lezen:** een [snelgids](docs/handleiding/snelgids.html) van één pagina, de [veelgestelde vragen](docs/veelgestelde-vragen.md), en voor wie
+  verder bouwt [de Bijbel](docs/bijbel.md).
+
 ## 1.6.0 — Badges
 - **Twaalf badges om te verdienen**, voor regelmaat, volhouden, bijleren en proberen. Een badge koop je niet, en je verliest ze nooit. Er is geen badge voor
   snel zijn of voor alles juist, en geen vergelijking met andere kinderen.

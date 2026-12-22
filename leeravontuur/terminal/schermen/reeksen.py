@@ -10,10 +10,9 @@ UITLEG_X = 25  # in het hoofdmenu begint de uitleg op deze kolom: de plaats in d
 
 
 def open_van(app):
-    """De lopende reeksen van dit kind die het nu mag openen (in de demo: alleen wat open is). Nooit een fout."""
+    """De lopende reeksen van dit kind. Nooit een fout."""
     try:
-        return [st for st in lopend.open_reeksen(app.opslag, app.kind.id)
-                if not app.demo or not st.begin or app._open_in_demo(st.begin)]
+        return lopend.open_reeksen(app.opslag, app.kind.id)
     except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
         return []
 

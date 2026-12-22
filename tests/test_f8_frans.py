@@ -5,7 +5,6 @@ tekst die stap voor stap woorden verliest, ook een eigen tekst van de ouder via 
 import copy
 import curses
 import random
-from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -305,18 +304,6 @@ class TestScherm(Basis, Schoon):
         self.assertTrue(self.ergens(scherm, "Door elkaar › Heel Frans"))
         self.assertTrue(self.ergens(scherm, "Cultuur · Wist je dat?"))
         self.assertTrue(self.ergens(scherm, "Vraag 1 van 20"))
-
-    def test_heel_frans_in_de_demo(self):
-        """/code-review: in de demo alleen de domeinen die open zijn."""
-        from leeravontuur.terminal.schermen.gemengd import Gemengd
-        gevraagd = []
-        for demo in (False, True):
-            app = SimpleNamespace(demo=demo, s=None)
-            with mock.patch.object(Gemengd, "speel", lambda self, themas_, *a, **k: gevraagd.append(set(themas_))):
-                Gemengd(app, []).vak("frans")
-        frans = next(v for v in CU.VAKKEN if v.id == "frans")
-        self.assertEqual(gevraagd[1], {d.id for d in frans.domeinen if d.demo} & gevraagd[0])
-        self.assertLess(len(gevraagd[1]), len(gevraagd[0]))
 
     def test_alle_woorden_komt_terug_via_verder(self):
         """/code-review: Door elkaar › Alle woorden onthoudt zijn eigen menu-item (niet Woordenschat › Gemengd)."""

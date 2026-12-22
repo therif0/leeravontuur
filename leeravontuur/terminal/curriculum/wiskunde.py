@@ -65,7 +65,7 @@ WISKUNDE = Vak("wiskunde", "Wiskunde", (
         oefenaar("getallen.afronden", "Afronden", G.AFRONDEN, GETALLEN, "Getallen"),
         oefenaar("getallen.deelbaarheid", "Deelbaarheid", G.DEELBAARHEID, GETALLEN, "Getallen"),
         gemengd_onderwerp("wiskunde.getallen", GETALLEN),
-    ), "plaatswaarde, getallenkennis, afronden, deelbaarheid", demo=True),
+    ), "plaatswaarde, getallenkennis, afronden, deelbaarheid"),
     Domein("wiskunde.hoofdrekenen", HOOFDREKENEN, (
         oefenaar("hoofdrekenen.optellen_aftrekken", "Optellen en aftrekken", H.PLUSMIN, HOOFDREKENEN, "Hoofdrekenen",
                  snel="plusmin"),

@@ -25,7 +25,7 @@ def maak_parser():
                    help="de wijzerklok in de terminal tekenen, niet in een eigen venster")
     p.add_argument("--ouder", action="store_true", help="meteen naar het deel ouder/leraar (rapporten, kinderen, Stoppen op slot openen)")
     p.add_argument("--demo", action="store_true",
-                   help="demogegevens laden of weghalen (een demokind of een democlas, om het programma te tonen)")
+                   help="de demo: alles is open en er wordt niets bewaard (met een demokind of een democlas om te tonen)")
     p.add_argument("--wachtwoord-vergeten", action="store_true",
                    help="het wachtwoord van ouder/leraar ontgrendelen met een code van Solve It Now")
     p.add_argument("--licentie", metavar="BESTAND",
@@ -172,13 +172,11 @@ def main(argv=None):
         import random
         random.seed(os.environ["LEERAVONTUUR_ZAAD"])
 
-    import curses
     import locale
 
-    from .kern import foutlog
+    from .kern import demo as DM
     from .kern.opslag import Opslag
     from .terminal import venstermaat
-    from .terminal.app import App
 
     # argumenten gaan voor op de bewaarde instellingen (maar worden niet bewaard)
     voorrang = {}
@@ -195,6 +193,25 @@ def main(argv=None):
     if args.zonder_klokvenster:
         voorrang["klokvenster"] = False
 
+    try:
+        locale.setlocale(locale.LC_ALL, "")
+    except locale.Error:  # een onbekende taalinstelling: dan gewoon zonder
+        pass
+    venstermaat.vraag()  # te klein? Dan vraagt het programma zelf een groter venster
+    demo = args.demo
+    if not demo:
+        if not alleen_open():
+            return 0
+        code, demo = speel(Opslag.open(), voorrang, args)
+    if demo:
+        with DM.zonder_sporen():
+            code, _ = speel(Opslag(), voorrang, args, demo=True)
+    print(f"{NAAM} · een leerprogramma van {MAKER}")
+    return code
+
+
+def alleen_open():
+    """Neemt het slot (kern/slot.py). False als het programma al open is en de gebruiker niet toch wil starten."""
     from .kern import slot
     al_open = slot.bezet()
     if al_open:
@@ -205,19 +222,22 @@ def main(argv=None):
         except EOFError:
             antwoord = ""
         if antwoord.strip().lower() not in ("j", "ja"):
-            return 0
+            return False
     slot.neem()
-    opslag = Opslag.open()
-    try:
-        locale.setlocale(locale.LC_ALL, "")
-    except locale.Error:  # een onbekende taalinstelling: dan gewoon zonder
-        pass
+    return True
+
+
+def speel(opslag, voorrang, args, demo=False):
+    """Het programma met deze opslag, tot het sluit. Geeft (exitcode, wil de gebruiker de demo?)."""
+    import curses
+
+    from .kern import foutlog
+    from .terminal.app import App
     houder = {}
-    venstermaat.vraag()  # te klein? Dan vraagt het programma zelf een groter venster
 
     def draai(win):
-        houder["app"] = app = App(win, opslag, voorrang)
-        app.start(ouder=args.ouder, demo_laden=args.demo)
+        houder["app"] = app = App(win, opslag, voorrang, demo=demo)
+        houder["demo"] = app.start(ouder=args.ouder)
 
     mislukt = None
     try:
@@ -232,6 +252,9 @@ def main(argv=None):
     app = houder.get("app")
     if app:
         app.zet_klokvenster(False)
+    if houder.get("demo"):
+        opslag.sluit()
+        return 0, True
     groet = "Tot de volgende keer!"
     if app and app.kind:
         groet = f"Tot de volgende keer, {app.kind.naam}!"
@@ -241,12 +264,12 @@ def main(argv=None):
     opslag.sluit()
     print(groet)
     if mislukt is not None:
-        print("Oei, er ging iets mis en het programma moest stoppen. Je antwoorden zijn bewaard.")
-        print(f"De fout staat in {foutlog.pad()} (bekijk ze met --fouten).")
+        print("Oei, er ging iets mis en het programma moest stoppen." + ("" if demo else " Je antwoorden zijn bewaard."))
+        if not demo:
+            print(f"De fout staat in {foutlog.pad()} (bekijk ze met --fouten).")
     if opslag.probleem:
         print(opslag.probleem)
-    print(f"{NAAM} · een leerprogramma van {MAKER}")
-    return 1 if mislukt is not None else 0
+    return (1 if mislukt is not None else 0), False
 
 
 if __name__ == "__main__":

@@ -509,9 +509,14 @@ def argumenten():
     return regels
 
 
-MAKERS = {"leerlijn": leerlijn_tabel, "denkfouten": denkfouten, "spiekbrief": spiekbrief,
+def beeld(naam):
+    """Een schermafdruk in de pagina zelf (de snelgids is één bestand, zonder andere bestanden of internet)."""
+    return (MAP / "beelden" / f"{naam}.svg").read_text(encoding="utf-8").splitlines()
+
+
+MAKERS = {"beeld": beeld, "leerlijn": leerlijn_tabel, "denkfouten": denkfouten, "spiekbrief": spiekbrief,
           "argumenten": lambda _: argumenten()}
-BLOK = re.compile(r"(<!-- auto:(\w+)\s*([\w.]*) -->\n)(.*?)(<!-- /auto -->)", re.S)
+BLOK = re.compile(r"(<!-- auto:(\w+)\s*([\w.-]*) -->\n)(.*?)(<!-- /auto -->)", re.S)
 
 
 def vul_in(tekst):
@@ -527,7 +532,7 @@ def vul_in(tekst):
 
 
 def pagina_s():
-    return sorted(MAP.rglob("*.md"))
+    return sorted([*MAP.rglob("*.md"), MAP / "snelgids.html"])
 
 
 def main(argv):

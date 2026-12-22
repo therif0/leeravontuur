@@ -41,7 +41,6 @@ class Domein:
     label: str
     onderwerpen: tuple
     uitleg: str = ""
-    demo: bool = False            # open in de demo (zonder licentie, kern/licentie.py)
 
 
 @dataclass(frozen=True)
@@ -144,11 +143,6 @@ def indeling():
                 for i in o.opslag:
                     uit.setdefault(i, (v.label, d.label, GROEPEN.get(i, o.label)))
     return uit
-
-
-def demo_ids():
-    """De bewaarde ids van de onderwerpen die in de demo open zijn (zonder licentie)."""
-    return {i for d in domeinen() if d.demo for o in d.onderwerpen for i in o.opslag}
 
 
 def gemengd_themas():

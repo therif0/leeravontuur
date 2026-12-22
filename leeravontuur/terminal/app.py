@@ -11,7 +11,6 @@ from datetime import timedelta
 
 from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE
 from ..kern import badges, feedback, foutlog, herhaling, klok, leerjaren, licentie, regelmaat, schermmaat, stopslot
-from ..kern import demo as DM
 from ..kern import gebruikslog as GL
 from ..kern import instaptoets as IT
 from ..kern import voor_jou as VJ
@@ -25,6 +24,8 @@ from . import curriculum as CU
 from . import navigatie
 from .oefenaar import Oefenaar, vorm_naam
 from .schermen import eenheden as EH
+from .schermen.demo import NIETS_BEWAARD, zonder_licentie
+from .schermen.demo import begin as demo_begin
 from .schermen.kinderen import kies_kind
 from .schermen import instaptoets as IS
 from .schermen.instaptoets import aanbieden as instap_aanbieden
@@ -61,9 +62,10 @@ def zonder_onderbreken(aan=True):
 
 
 class App:
-    def __init__(self, win, opslag, voorrang=None, kleuren=True):
-        """voorrang = instellingen uit de argumenten bij het starten (bv. {"thema": "contrast"})."""
-        self.opslag = opslag
+    def __init__(self, win, opslag, voorrang=None, kleuren=True, demo=False):
+        """voorrang = instellingen uit de argumenten bij het starten (bv. {"thema": "contrast"}). demo = alles open, maar niets
+        bewaard (kern/demo.py: opslag zit dan in het geheugen)."""
+        self.opslag, self.demo = opslag, demo
         self.voorrang = dict(voorrang or {})
         self.kind = None
         laatste = opslag.kind(opslag.algemeen("laatste_kind") or "")
@@ -81,18 +83,9 @@ class App:
     def ververs_licentie(self):
         self.lic = licentie.status(self.opslag)
 
-    @property
-    def demo(self):
-        """Zonder geldige licentie (en met de licenties aan): de demo."""
-        return not self.lic.geldig
-
     def aan_de_beurt(self):
-        """De herhaalvragen van vandaag (in de demo alleen die van de open onderwerpen)."""
-        items = herhaling.aan_de_beurt(self.opslag, self.kind.id)
-        if self.demo:
-            open_ = CU.demo_ids()
-            items = [i for i in items if i["vaardigheid"] in open_]
-        return items
+        """De herhaalvragen van vandaag."""
+        return herhaling.aan_de_beurt(self.opslag, self.kind.id)
 
     # ---- het actieve kind ------------------------------------------------------
 
@@ -185,7 +178,13 @@ class App:
 
     # ---- schermen ------------------------------------------------------------
 
-    def start(self, ouder=False, demo_laden=False):
+    def start(self, ouder=False):
+        """Speelt tot het programma sluit. Geeft True als er zonder licentie voor de demo gekozen werd: wie dit aanroept, begint
+        dan opnieuw met een lege opslag in het geheugen (__main__.speel)."""
+        if not self.demo and not self.lic.geldig:
+            self.venster_maat()
+            if zonder_licentie(self):
+                return True
         # Stoppen op slot (de ouder koos het kind al): meteen naar dat kind, zonder titelscherm of "Wie ben jij?"
         vast = None if ouder else stopslot.vergrendeld_kind(self.opslag)
         if vast is None:
@@ -195,13 +194,12 @@ class App:
             self.voor_het_menu(lambda app: app.s.lezer(
                 [HOOFD, "Let op"], [("! " + self.opslag.probleem, "accent")],
                 [("Enter", "verder", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))}))
-        if demo_laden:  # --demo: demogegevens laden of weghalen (kern/demo.py)
-            from .schermen.demo import vraag as demo_vraag
-            self.voor_het_menu(demo_vraag)
+        if self.demo:
+            self.voor_het_menu(demo_begin)
         if ouder:
             from .schermen.ouder import Ouderdeel
             Ouderdeel(self).open()
-            return
+            return False
         while True:  # titelscherm → Wie ben jij? → hoofdmenu; Stoppen = terug naar het titelscherm
             kind, vast = vast or kies_kind(self), None
             if kind is not None:
@@ -217,8 +215,8 @@ class App:
             self.startscherm()  # Esc op het titelscherm sluit het programma
 
     def log_kind(self):
-        """Het gebruikslog begint een sessie voor dit kind (niet voor een demokind)."""
-        self.gebruik.begin(None if self.kind.id in DM.geladen(self.opslag) else self.kind.id)
+        """Het gebruikslog begint een sessie voor dit kind."""
+        self.gebruik.begin(self.kind.id)
 
     def gelogd(self, id_, actie):
         """actie, maar eerst het geopende onderwerp in het gebruikslog (▶ Verder gaat niet langs navigatie.start)."""
@@ -293,7 +291,7 @@ class App:
                 ("rekenen · taal · Frans", "info"),
                 (f"Een leerprogramma van {MAKER}", "dim"),
                 ("", ""),
-                *([("Demo: zonder licentie", "accent"), ("", "")] if self.demo else []),
+                *([("Demo: alles is open, er wordt niets bewaard", "accent"), ("", "")] if self.demo else []),
                 ("Druk op een toets om te beginnen", "goed"),
                 ("", ""),
             ]
@@ -328,6 +326,8 @@ class App:
                 for item in W.lever_pakjes(self.opslag, self.kind.id):
                     info.append(f"Je pakje is aangekomen: {item.naam}! Kijk in je kast.")
                 info += badges.melding(self.nieuwe_badges())
+                if self.demo:
+                    info.append(NIETS_BEWAARD)
                 if self.opslag.probleem:
                     info.append(self.opslag.probleem)
                 self.badge_balk = badges.balk(self.badges())
@@ -395,7 +395,7 @@ class App:
             self.s.cursor(False)
             self.s.lezer([HOOFD, "Oeps"], [
                 ("! Oei, er ging iets mis.", "accent"), ("", ""),
-                ("Je punten en antwoorden zijn bewaard. Je gaat terug naar het menu.", ""), ("", ""),
+                (("" if self.demo else "Je punten en antwoorden zijn bewaard. ") + "Je gaat terug naar het menu.", ""), ("", ""),
                 ("Voor ouder/leraar: de fout staat in het foutenlogboek", "dim"),
                 (f"  {foutlog.pad()}", "dim"),
                 ("  (of start met --fouten om ze te bekijken).", "dim")],
@@ -575,7 +575,7 @@ class App:
         fout."""
         try:
             vakken = [(v.id, [(d.id, ids) for vv, d, ids in CU.gemengd_themas()
-                              if vv is v and not navigatie.dicht(self, d)]) for v in CU.VAKKEN]
+                              if vv is v]) for v in CU.VAKKEN]
 
             def telling(dag):
                 uit = {}
@@ -600,7 +600,7 @@ class App:
                     id_, modus = CU.UITDAGING[d.id]
                     o = CU.zoek(id_)
                     # snelrekenen blijft een uitdaging; een reeks niet meer als het kind dat domein ook al beheerst
-                    if (modus != "reeks" or CU.domein_van(o).id not in sterk) and not navigatie.dicht(self, CU.domein_van(o)):
+                    if (modus != "reeks" or CU.domein_van(o).id not in sterk):
                         return d, o, "Enter" if modus == "reeks" else CU.TOETS[modus]
         except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
             pass
@@ -690,8 +690,6 @@ class App:
         vorige = self.laatste_oefening()
         if not isinstance(vorige, dict):
             return None
-        if self.demo and not self._open_in_demo(vorige):
-            return None  # een oefening die in de demo dicht is: dan gewoon kiezen
         if vorige.get("onderwerp") == "oefenaar" and not 0 <= vorige["niveau"] < len(leerjaren.NIVEAUS):
             return None
         if vorige.get("onderwerp") == "oefenaar":
@@ -742,12 +740,6 @@ class App:
         except (IndexError, KeyError, StopIteration, TypeError):
             pass
         return vorige.get("menu") or "gemengd"
-
-    def _open_in_demo(self, vorige):
-        if vorige.get("onderwerp") == "gemengd":
-            return True
-        vid = vorige.get("vaardigheid") if vorige.get("onderwerp") == "oefenaar" else OMZETTEN.id
-        return vid in CU.demo_ids()
 
     def herhalen(self):
         """Herhalen (0.24): de herhaalvragen, of Gemengd oefenen (zodat het kind niets vergeet)."""

@@ -11,6 +11,8 @@ De schermafdrukken zijn echte beelden van het programma (120 × 30 tekens), met 
 Elke pagina is nagekeken tegen het programma (0.99.7; wat er sinds 1.0 bijkwam, tegen 1.2.0). Wat er daarna veranderde,
 staat in de [CHANGELOG](../../CHANGELOG.md).
 
+Weinig tijd? De [snelgids](snelgids.html) zegt het in één pagina, en de [veelgestelde vragen](../veelgestelde-vragen.md) geven korte antwoorden.
+
 ## Inhoud
 
 **Starten en de basis** (deze pagina)

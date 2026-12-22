@@ -135,10 +135,6 @@ def status(opslag, publiek=None):
     return controleer(opslag.algemeen(SLEUTEL_OPSLAG), _vandaag(opslag), publiek)
 
 
-def is_demo(opslag, publiek=None):
-    return not status(opslag, publiek).geldig
-
-
 def bewaar(opslag, tekst, publiek=None):
     """Een geplakte sleutel nakijken en, als ze geldig is, bewaren. Geeft de Licentie (ook als ze niet geldig is)."""
     lic = controleer(tekst, _vandaag(opslag), publiek)

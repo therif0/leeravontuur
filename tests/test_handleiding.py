@@ -31,7 +31,7 @@ def laad_script():
 class TestHandleiding(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.paginas = {p: p.read_text(encoding="utf-8") for p in MAP.rglob("*.md")}
+        cls.paginas = {p: p.read_text(encoding="utf-8") for p in laad_script().pagina_s()}
         cls.alles = "\n".join(cls.paginas.values())
 
     def test_elk_onderwerp_staat_erin(self):
