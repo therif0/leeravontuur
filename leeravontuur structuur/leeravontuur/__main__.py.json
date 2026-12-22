@@ -3,8 +3,8 @@
  "path": "leeravontuur/__main__.py",
  "kind": "python",
  "layer": "package",
- "lines": 249,
- "source_sha256": "cb0468a52f6335c1f988c12ceb9fc57cf35829b9225f525f861f32a1e9751e56",
+ "lines": 251,
+ "source_sha256": "f0c7e87d493218a4e1da613b0f8c801af422a2c6feaecceb8f6c3d4c5bccaed5",
  "purpose": "The program's command-line entry point: parses the start arguments, handles the one-off commands (version, tests, shortcut, forgotten password, error log) and otherwise starts the curses app.",
  "details": "main() is called by leeravontuur.py (and `python -m leeravontuur`). Order: version/tests/shortcut/forgotten-password/error-log commands return early; --debug and LEERAVONTUUR_ZAAD (a fixed random seed for handbook screenshots) set the environment; then it imports curses and the App, builds a 'voorrang' dict from the display arguments (they win over stored settings but are not stored), checks the lock file kern/slot (a second copy asks for confirmation), opens storage, sets the locale and runs curses.wrapper(draai) so that App.start runs. A last-resort handler writes unexpected exceptions to the error log (kern/foutlog) instead of showing Python errors to the child; afterwards it closes the clock window, builds the goodbye (with the child's name and today's score) and closes storage. ESCDELAY=25 is set at import time so Esc reacts at once. Exit code 1 when the app crashed.",
  "module_docstring": "Leeravontuur starten: python3 leeravontuur.py (of python3 -m leeravontuur).",
@@ -26,7 +26,7 @@
    "module": "leeravontuur.kern",
    "names": ["herstel"],
    "alias": null,
-   "line": 72,
+   "line": 74,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/herstel.py"],
    "internal": true
   },
@@ -34,7 +34,7 @@
    "module": "leeravontuur.kern.opslag",
    "names": ["Opslag"],
    "alias": null,
-   "line": 73,
+   "line": 75,
    "resolves_to": ["leeravontuur/kern/opslag.py"],
    "internal": true
   },
@@ -42,7 +42,7 @@
    "module": "leeravontuur.kern",
    "names": ["licentie"],
    "alias": null,
-   "line": 111,
+   "line": 113,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/licentie.py"],
    "internal": true
   },
@@ -50,7 +50,7 @@
    "module": "leeravontuur.kern.opslag",
    "names": ["Opslag"],
    "alias": null,
-   "line": 112,
+   "line": 114,
    "resolves_to": ["leeravontuur/kern/opslag.py"],
    "internal": true
   },
@@ -58,18 +58,18 @@
    "module": "leeravontuur.kern",
    "names": ["foutlog"],
    "alias": null,
-   "line": 128,
+   "line": 130,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/foutlog.py"],
    "internal": true
   },
-  {"module": "unittest", "names": [], "alias": null, "line": 142, "resolves_to": [], "internal": false},
-  {"module": "curses", "names": [], "alias": null, "line": 173, "resolves_to": [], "internal": false},
-  {"module": "locale", "names": [], "alias": null, "line": 174, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 144, "resolves_to": [], "internal": false},
+  {"module": "curses", "names": [], "alias": null, "line": 175, "resolves_to": [], "internal": false},
+  {"module": "locale", "names": [], "alias": null, "line": 176, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern",
    "names": ["foutlog"],
    "alias": null,
-   "line": 176,
+   "line": 178,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/foutlog.py"],
    "internal": true
   },
@@ -77,7 +77,7 @@
    "module": "leeravontuur.kern.opslag",
    "names": ["Opslag"],
    "alias": null,
-   "line": 177,
+   "line": 179,
    "resolves_to": ["leeravontuur/kern/opslag.py"],
    "internal": true
   },
@@ -85,7 +85,7 @@
    "module": "leeravontuur.terminal.app",
    "names": ["App"],
    "alias": null,
-   "line": 178,
+   "line": 180,
    "resolves_to": ["leeravontuur/terminal/app.py"],
    "internal": true
   },
@@ -93,11 +93,11 @@
    "module": "leeravontuur.kern",
    "names": ["slot"],
    "alias": null,
-   "line": 195,
+   "line": 197,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/slot.py"],
    "internal": true
   },
-  {"module": "random", "names": [], "alias": null, "line": 170, "resolves_to": [], "internal": false}
+  {"module": "random", "names": [], "alias": null, "line": 172, "resolves_to": [], "internal": false}
  ],
  "imported_by": [
   "docs/tools/handleiding.py",
@@ -110,7 +110,7 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/__main__.py::main", "lines": [249]}
+    {"target": "leeravontuur/__main__.py::main", "lines": [251]}
    ],
    "unresolved_calls": [],
    "external_calls": ["os.environ.setdefault", "sys.exit"],
@@ -125,7 +125,7 @@
    "name": "maak_parser",
    "qualname": "maak_parser",
    "kind": "function",
-   "lines": [14, 36],
+   "lines": [14, 38],
    "params": [],
    "returns": null,
    "decorators": [],
@@ -137,7 +137,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "docs/tools/handleiding.py::argumenten", "lines": [504]},
-    {"caller": "leeravontuur/__main__.py::lees_argumenten", "lines": [40]},
+    {"caller": "leeravontuur/__main__.py::lees_argumenten", "lines": [42]},
     {"caller": "tests/test_handleiding.py::TestHandleiding.test_elk_startargument_staat_erin", "lines": [54]}
    ]
   },
@@ -145,7 +145,7 @@
    "name": "lees_argumenten",
    "qualname": "lees_argumenten",
    "kind": "function",
-   "lines": [39, 40],
+   "lines": [41, 42],
    "params": [
     {"name": "argv", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -154,20 +154,20 @@
    "docstring": "",
    "explanation": "Parses an argument list with the parser.",
    "calls": [
-    {"target": "leeravontuur/__main__.py::maak_parser", "lines": [40]}
+    {"target": "leeravontuur/__main__.py::maak_parser", "lines": [42]}
    ],
    "unresolved_calls": [],
    "external_calls": [".parse_args"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/__main__.py::main", "lines": [153]}
+    {"caller": "leeravontuur/__main__.py::main", "lines": [155]}
    ]
   },
   {
    "name": "snelkoppeling",
    "qualname": "snelkoppeling",
    "kind": "function",
-   "lines": [43, 66],
+   "lines": [45, 68],
    "params": [],
    "returns": null,
    "decorators": [],
@@ -191,14 +191,14 @@
    ],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/__main__.py::main", "lines": [160]}
+    {"caller": "leeravontuur/__main__.py::main", "lines": [162]}
    ]
   },
   {
    "name": "wachtwoord_vergeten",
    "qualname": "wachtwoord_vergeten",
    "kind": "function",
-   "lines": [69, 107],
+   "lines": [71, 109],
    "params": [
     {"name": "invoer", "kind": "positional", "default": "input", "annotation": null}
    ],
@@ -207,22 +207,22 @@
    "docstring": "Het wachtwoord van ouder/leraar ontgrendelen via Solve It Now: een vraagcode tonen, een ontgrendelcode vragen (kern/herstel.py). Een kind kan het wachtwoord zo niet zelf wissen.",
    "explanation": "Wipes the parent password after the user types JA (children's data stays). Returns an exit code.",
    "calls": [
-    {"target": "leeravontuur/kern/herstel.py::mogelijk", "lines": [79]},
-    {"target": "leeravontuur/kern/herstel.py::ontgrendel", "lines": [100]},
-    {"target": "leeravontuur/kern/herstel.py::vraag", "lines": [82]},
-    {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [74]}
+    {"target": "leeravontuur/kern/herstel.py::mogelijk", "lines": [81]},
+    {"target": "leeravontuur/kern/herstel.py::ontgrendel", "lines": [102]},
+    {"target": "leeravontuur/kern/herstel.py::vraag", "lines": [84]},
+    {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [76]}
    ],
    "unresolved_calls": [
-    {"expr": "invoer", "lines": [94], "candidates": [], "candidates_count": 0},
+    {"expr": "invoer", "lines": [96], "candidates": [], "candidates_count": 0},
     {
      "expr": "opslag.ouder_wachtwoord",
-     "lines": [76],
+     "lines": [78],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord"],
      "candidates_count": 1
     },
     {
      "expr": "opslag.sluit",
-     "lines": [107],
+     "lines": [109],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
      "candidates_count": 2
     }
@@ -230,7 +230,7 @@
    "external_calls": ["print"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/__main__.py::main", "lines": [162]},
+    {"caller": "leeravontuur/__main__.py::main", "lines": [164]},
     {"caller": "tests/test_herstel.py::TestWachtwoordVergeten.start", "lines": [134]}
    ]
   },
@@ -238,7 +238,7 @@
    "name": "licentie_invoeren",
    "qualname": "licentie_invoeren",
    "kind": "function",
-   "lines": [110, 124],
+   "lines": [112, 126],
    "params": [
     {"name": "bestand", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -247,15 +247,15 @@
    "docstring": "",
    "explanation": "Enters a licence file from the command line and reports the result.",
    "calls": [
-    {"target": "leeravontuur/kern/licentie.py::actief", "lines": [122]},
-    {"target": "leeravontuur/kern/licentie.py::bewaar", "lines": [119]},
-    {"target": "leeravontuur/kern/licentie.py::uitleg", "lines": [121]},
-    {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [118]}
+    {"target": "leeravontuur/kern/licentie.py::actief", "lines": [124]},
+    {"target": "leeravontuur/kern/licentie.py::bewaar", "lines": [121]},
+    {"target": "leeravontuur/kern/licentie.py::uitleg", "lines": [123]},
+    {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [120]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.sluit",
-     "lines": [120],
+     "lines": [122],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
      "candidates_count": 2
     }
@@ -263,7 +263,7 @@
    "external_calls": [".read_text", "pathlib.Path", "print"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/__main__.py::main", "lines": [164]},
+    {"caller": "leeravontuur/__main__.py::main", "lines": [166]},
     {"caller": "tests/test_licentie_demo.py::TestDemo.test_licentie_uit_een_bestand", "lines": [112, 113]}
    ]
   },
@@ -271,28 +271,28 @@
    "name": "toon_fouten",
    "qualname": "toon_fouten",
    "kind": "function",
-   "lines": [127, 138],
+   "lines": [129, 140],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "",
    "explanation": "Prints the last three entries of the error log and the log's path.",
    "calls": [
-    {"target": "leeravontuur/kern/foutlog.py::meldingen", "lines": [129]},
-    {"target": "leeravontuur/kern/foutlog.py::pad", "lines": [136]}
+    {"target": "leeravontuur/kern/foutlog.py::meldingen", "lines": [131]},
+    {"target": "leeravontuur/kern/foutlog.py::pad", "lines": [138]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len", "print"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/__main__.py::main", "lines": [166]}
+    {"caller": "leeravontuur/__main__.py::main", "lines": [168]}
    ]
   },
   {
    "name": "draai_tests",
    "qualname": "draai_tests",
    "kind": "function",
-   "lines": [141, 149],
+   "lines": [143, 151],
    "params": [],
    "returns": null,
    "decorators": [],
@@ -313,14 +313,14 @@
    ],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/__main__.py::main", "lines": [158]}
+    {"caller": "leeravontuur/__main__.py::main", "lines": [160]}
    ]
   },
   {
    "name": "main",
    "qualname": "main",
    "kind": "function",
-   "lines": [152, 245],
+   "lines": [154, 247],
    "params": [
     {"name": "argv", "kind": "positional", "default": "None", "annotation": null}
    ],
@@ -329,34 +329,34 @@
    "docstring": "",
    "explanation": "The whole start-up sequence described above. Returns the process exit code.",
    "calls": [
-    {"target": "leeravontuur/__main__.py::draai_tests", "lines": [158]},
-    {"target": "leeravontuur/__main__.py::lees_argumenten", "lines": [153]},
-    {"target": "leeravontuur/__main__.py::licentie_invoeren", "lines": [164]},
-    {"target": "leeravontuur/__main__.py::snelkoppeling", "lines": [160]},
-    {"target": "leeravontuur/__main__.py::toon_fouten", "lines": [166]},
-    {"target": "leeravontuur/__main__.py::wachtwoord_vergeten", "lines": [162]},
-    {"target": "leeravontuur/kern/foutlog.py::pad", "lines": [241]},
-    {"target": "leeravontuur/kern/foutlog.py::schrijf", "lines": [226]},
-    {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [207]},
-    {"target": "leeravontuur/kern/slot.py::bezet", "lines": [196]},
-    {"target": "leeravontuur/kern/slot.py::neem", "lines": [206]}
+    {"target": "leeravontuur/__main__.py::draai_tests", "lines": [160]},
+    {"target": "leeravontuur/__main__.py::lees_argumenten", "lines": [155]},
+    {"target": "leeravontuur/__main__.py::licentie_invoeren", "lines": [166]},
+    {"target": "leeravontuur/__main__.py::snelkoppeling", "lines": [162]},
+    {"target": "leeravontuur/__main__.py::toon_fouten", "lines": [168]},
+    {"target": "leeravontuur/__main__.py::wachtwoord_vergeten", "lines": [164]},
+    {"target": "leeravontuur/kern/foutlog.py::pad", "lines": [243]},
+    {"target": "leeravontuur/kern/foutlog.py::schrijf", "lines": [228]},
+    {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [209]},
+    {"target": "leeravontuur/kern/slot.py::bezet", "lines": [198]},
+    {"target": "leeravontuur/kern/slot.py::neem", "lines": [208]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.vandaag",
-     "lines": [234],
+     "lines": [236],
      "candidates": ["leeravontuur/terminal/app.py::App.vandaag"],
      "candidates_count": 1
     },
     {
      "expr": "app.zet_klokvenster",
-     "lines": [230],
+     "lines": [232],
      "candidates": ["leeravontuur/terminal/app.py::App.zet_klokvenster"],
      "candidates_count": 1
     },
     {
      "expr": "opslag.sluit",
-     "lines": [237],
+     "lines": [239],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
      "candidates_count": 2
     }
@@ -372,14 +372,14 @@
    ],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/__main__.py::<module>", "lines": [249]}
+    {"caller": "leeravontuur/__main__.py::<module>", "lines": [251]}
    ]
   },
   {
    "name": "draai",
    "qualname": "main.draai",
    "kind": "nested",
-   "lines": [214, 216],
+   "lines": [216, 218],
    "params": [
     {"name": "win", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -388,12 +388,12 @@
    "docstring": "",
    "explanation": "The function given to curses.wrapper: builds the App with the screen, storage and display overrides, remembers it in a holder (for the goodbye) and starts it (straight into the parent area with --ouder).",
    "calls": [
-    {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [215]}
+    {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [217]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.start",
-     "lines": [216],
+     "lines": [218],
      "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
      "candidates_count": 2
     }

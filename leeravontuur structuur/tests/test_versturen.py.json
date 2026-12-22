@@ -1,0 +1,460 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_versturen.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 113,
+ "source_sha256": "44c5cffa3bb0442ee6cee84d520b9fa26bc32417a352b3ff28086d4741438da8",
+ "purpose": "Guards sending comments through ouder/leraar: nothing leaves by itself, the mail is shown first or saved as a file, sent or set-aside comments do not come along again, no address in the repo.",
+ "details": "Core and screen tests (webbrowser and the address are mocked).",
+ "module_docstring": "Opmerkingen versturen via ouder/leraar (kern/feedback.py, Ouder/leraar › Opmerkingen › V).",
+ "imports": [
+  {"module": "os", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "tempfile", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 10, "resolves_to": [], "internal": false},
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 11, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 12, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["feedback"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/feedback.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.opslag",
+   "names": ["Opslag"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/opslag.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_ouder",
+   "names": ["WW", "OuderBasis"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["tests/test_ouder.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".resolve", "pathlib.Path", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "WORTEL",
+   "line": 20,
+   "value_type": "Attribute",
+   "value_preview": "Path(__file__).resolve().parent.parent",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestKern",
+   "qualname": "TestKern",
+   "lines": [23, 57],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Core.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_mail_met_context",
+     "qualname": "TestKern.test_mail_met_context",
+     "kind": "method",
+     "lines": [24, 31],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Mail met context.",
+     "calls": [
+      {"target": "leeravontuur/kern/feedback.py::mail", "lines": [25]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_mailto_kort_en_ingekort",
+     "qualname": "TestKern.test_mailto_kort_en_ingekort",
+     "kind": "method",
+     "lines": [33, 39],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Mailto kort en ingekort.",
+     "calls": [
+      {"target": "leeravontuur/kern/feedback.py::mailto", "lines": [34, 37]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertLess", ".assertTrue", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_te_versturen_en_markeren",
+     "qualname": "TestKern.test_te_versturen_en_markeren",
+     "kind": "method",
+     "lines": [41, 47],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Te versturen en markeren.",
+     "calls": [
+      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [43, 44]},
+      {"target": "leeravontuur/kern/feedback.py::markeer", "lines": [46]},
+      {"target": "leeravontuur/kern/feedback.py::te_versturen", "lines": [47]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [42]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.opmerkingen",
+       "lines": [45, 47],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_bestand",
+     "qualname": "TestKern.test_bestand",
+     "kind": "method",
+     "lines": [49, 52],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Bestand.",
+     "calls": [
+      {"target": "leeravontuur/kern/feedback.py::bewaar_bestand", "lines": [51]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".read_text", "pathlib.Path", "tempfile.TemporaryDirectory"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_geen_adres_in_de_repo",
+     "qualname": "TestKern.test_geen_adres_in_de_repo",
+     "kind": "method",
+     "lines": [54, 57],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Geen adres in de repo.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn", ".read_text"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestScherm",
+   "qualname": "TestScherm",
+   "lines": [60, 109],
+   "bases": ["OuderBasis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Screens.",
+   "attributes": [
+    {"name": "docs", "line": 63, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "TestScherm.setUp",
+     "kind": "method",
+     "lines": [61, 67],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Setup.",
+     "calls": [
+      {"target": "tests/test_ouder.py::OuderBasis.setUp", "lines": [62]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "p.start",
+       "lines": [66],
+       "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".addCleanup", "super", "tempfile.TemporaryDirectory", "unittest.mock.patch.dict"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "met_opmerking",
+     "qualname": "TestScherm.met_opmerking",
+     "kind": "method",
+     "lines": [69, 72],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Met opmerking.",
+     "calls": [
+      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [71]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [70]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_versturen.py::TestScherm.test_geen_e_mailprogramma_dan_het_bestand",
+       "lines": [97]
+      },
+      {"caller": "tests/test_versturen.py::TestScherm.test_met_adres_het_e_mailprogramma", "lines": [88]},
+      {"caller": "tests/test_versturen.py::TestScherm.test_opzijzetten", "lines": [104]},
+      {"caller": "tests/test_versturen.py::TestScherm.test_zonder_adres_een_bestand", "lines": [78]}
+     ]
+    },
+    {
+     "name": "naar_opmerkingen",
+     "qualname": "TestScherm.naar_opmerkingen",
+     "kind": "method",
+     "lines": [74, 75],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Naar opmerkingen.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_versturen.py::TestScherm.test_geen_e_mailprogramma_dan_het_bestand",
+       "lines": [100]
+      },
+      {"caller": "tests/test_versturen.py::TestScherm.test_met_adres_het_e_mailprogramma", "lines": [91]},
+      {"caller": "tests/test_versturen.py::TestScherm.test_opzijzetten", "lines": [106]},
+      {"caller": "tests/test_versturen.py::TestScherm.test_zonder_adres_een_bestand", "lines": [80]}
+     ]
+    },
+    {
+     "name": "test_zonder_adres_een_bestand",
+     "qualname": "TestScherm.test_zonder_adres_een_bestand",
+     "kind": "method",
+     "lines": [77, 85],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Zonder adres een bestand.",
+     "calls": [
+      {"target": "tests/test_versturen.py::TestScherm.met_opmerking", "lines": [78]},
+      {"target": "tests/test_versturen.py::TestScherm.naar_opmerkingen", "lines": [80]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.opmerkingen",
+       "lines": [85],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [80],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIn",
+      ".assertTrue",
+      ".ergens",
+      ".glob",
+      ".read_text",
+      "len",
+      "list",
+      "pathlib.Path",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_met_adres_het_e_mailprogramma",
+     "qualname": "TestScherm.test_met_adres_het_e_mailprogramma",
+     "kind": "method",
+     "lines": [87, 94],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Met adres het e mailprogramma.",
+     "calls": [
+      {"target": "tests/test_versturen.py::TestScherm.met_opmerking", "lines": [88]},
+      {"target": "tests/test_versturen.py::TestScherm.naar_opmerkingen", "lines": [91]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.opmerkingen",
+       "lines": [94],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [91],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "unittest.mock.patch", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_geen_e_mailprogramma_dan_het_bestand",
+     "qualname": "TestScherm.test_geen_e_mailprogramma_dan_het_bestand",
+     "kind": "method",
+     "lines": [96, 101],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Geen e mailprogramma dan het bestand.",
+     "calls": [
+      {"target": "tests/test_versturen.py::TestScherm.met_opmerking", "lines": [97]},
+      {"target": "tests/test_versturen.py::TestScherm.naar_opmerkingen", "lines": [100]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [100],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertTrue", ".ergens", "unittest.mock.patch", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_opzijzetten",
+     "qualname": "TestScherm.test_opzijzetten",
+     "kind": "method",
+     "lines": [103, 109],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Opzijzetten.",
+     "calls": [
+      {"target": "tests/test_versturen.py::TestScherm.met_opmerking", "lines": [104]},
+      {"target": "tests/test_versturen.py::TestScherm.naar_opmerkingen", "lines": [106]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.opmerkingen",
+       "lines": [107],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [106],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", ".glob", "list", "pathlib.Path", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}
