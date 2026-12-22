@@ -4,9 +4,9 @@
 regelonderwerpen van Frans (#226).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** K2 (1.2.2, branch `versie-1.2.2`, gestapeld op 1.2.1): 18 rijen Zinnen verbinden en 15 rijen Taal en mensen
-  geschreven en nagekeken door zes lezers. K1 (1.2.1) is samengevoegd. Daarna K3 (1.2.3), na "actie".
-- **Wacht op de ontwikkelaar:** 5 aangepaste vragen en zelf 20 vragen lezen; dan samenvoegen.
+- **Nu:** K3 (1.2.3, branch `versie-1.2.3`, gestapeld op 1.2.2): 18 rijen Tekst ordenen, 10 Leenwoorden, 4 stukjes (12 vragen)
+  Tekstsoorten en 8 Uitdrukkingen. Die laatste stond niet in het plan: de meting gaf 24 in leerjaar 3. K1 en K2 zijn nagekeken.
+- **Wacht op de ontwikkelaar:** de antwoorden van de lezers op K3 en zelf 20 vragen lezen. Dan #158 sluiten. Daarna K4, na "actie".
 - **De zes lezers van K2** (22/12): 62 vragen (33 nieuwe, 29 oudere van leerjaar 3), 1 ander antwoord op 372 (een vergissing).
   Bij 5 vragen was een foute keuze toch te verdedigen; die keuze of de vraag is vervangen: zv01, zv08, zv101, zv102, ts05.
   Neem dit mee in K3: *of* en *want* kunnen vaker dan je denkt; een keuze die op de woordvolgorde strandt, is veiliger.
