@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/schermen/onboarding.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 91,
- "source_sha256": "d4ebe2af91eb41df6247331d16b49188a5faa5b9be2e843f08dee77d3f99b208",
+ "lines": 94,
+ "source_sha256": "169eccf05ba0aeda71c61dc4b603bf8b4daeec6719dd469f36f49e5738502fed",
  "purpose": "Screens of the first start: welcome, role, password (asked first when one exists), children; and the child's one-time 'Wat vind je moeilijk?' checklist.",
  "details": "Called from kinderen._kies_kind (eerste_start) and App.start (vraag_moeilijk). Esc on the welcome means later: it comes back at the next start.",
  "module_docstring": "De eerste start (kern/onboarding.py): welkom, ouder of leraar, het wachtwoord, de kinderen; en voor een nieuw kind één keer *Wat vind je moeilijk?*. Overal mag je overslaan.",
@@ -171,24 +171,25 @@
    "name": "vraag_moeilijk",
    "qualname": "vraag_moeilijk",
    "kind": "function",
-   "lines": [71, 91],
+   "lines": [71, 94],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
-    {"name": "kruimel", "kind": "positional", "default": "('Leeravontuur',)", "annotation": null}
+    {"name": "kruimel", "kind": "positional", "default": "('Leeravontuur',)", "annotation": null},
+    {"name": "zelf", "kind": "positional", "default": "False", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "Elk kind (ook een bestaand): één keer *Wat vind je moeilijk?*. Esc = niets aanvinken (dan vraagt het niet opnieuw).",
+   "docstring": "Elk kind (ook een bestaand): één keer *Wat vind je moeilijk?*. Esc = overslaan (dan vraagt het niet opnieuw). zelf = het kind koos dit bij Voor jou: met wat het eerder aanvinkte, en Esc verandert niets.",
    "explanation": "Asks the child once which themes it finds difficult and saves the answer (Esc = nothing).",
    "calls": [
     {"target": "leeravontuur/kern/onboarding.py::moeilijk_vragen", "lines": [74]},
-    {"target": "leeravontuur/kern/onboarding.py::zet_moeilijk", "lines": [83]},
+    {"target": "leeravontuur/kern/onboarding.py::zet_moeilijk", "lines": [86]},
     {"target": "leeravontuur/terminal/schermen/gemengd.py::themas", "lines": [77]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.bewaar",
-     "lines": [86],
+     "lines": [89],
      "candidates": ["leeravontuur/terminal/app.py::App.bewaar", "leeravontuur/terminal/vraagstuk.py::_MetTip.bewaar"],
      "candidates_count": 2
     },
@@ -200,14 +201,16 @@
     },
     {
      "expr": "app.s.lezer",
-     "lines": [88],
+     "lines": [91],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
      "candidates_count": 1
     }
    ],
    "external_calls": ["dataclasses.replace", "getattr"],
    "dynamic": [],
-   "called_by": []
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.voor_jou_keuzes", "lines": [508]}
+   ]
   }
  ]
 }

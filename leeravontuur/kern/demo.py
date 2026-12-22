@@ -1,4 +1,4 @@
-"""Demogegevens (werk/verkoopklaar.md, deel C4): alleen met `--demo`.
+"""Demogegevens (werk/afgewerkt/verkoopklaar.md, deel C4): alleen met `--demo`.
 
 Een **demokind** (voor een ouder die het programma probeert) of een **democlas** (voor een demonstratie op school),
 met een paar weken oefengeschiedenis: antwoorden, sessies en punten, zodat de rapporten, de kalender, Voor jou en

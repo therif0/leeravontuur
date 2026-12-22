@@ -80,7 +80,6 @@ class App:
         self.s.melder = self.melden  # F12 overal
         self.gebruik = GL.Log()  # het gebruikslog (kern/gebruikslog.py): lokaal, zonder namen of scores
         self.s.bij_toets = self.gebruik.bezig
-        self.uitgedaagd = set()  # de domeinen waarvoor Verder al een uitdaging voorstelde
         self.zet_klokvenster()
         self.ververs_licentie()
 
@@ -105,8 +104,6 @@ class App:
     # ---- het actieve kind ------------------------------------------------------
 
     def activeer(self, kind):
-        if self.kind is None or self.kind.id != kind.id:
-            self.uitgedaagd = set()
         self.kind = kind
         self.basis = self.opslag.instellingen_van(kind.id)
         self.inst = replace(self.basis, **self.voorrang)
@@ -335,15 +332,12 @@ class App:
                     info.append(f"Je pakje is aangekomen: {item.naam}! Kijk in je kast.")
                 if self.opslag.probleem:
                     info.append(self.opslag.probleem)
-                if regel := VJ.regel_voor_kind(self.voor_jou()):
-                    info.append(regel)
-                elif u := self.uitdaging():
-                    info.append(f"Uitdaging voor jou: {u[1].label}")
                 te_herhalen = len(self.aan_de_beurt())
-                # in groepen, zoals in een spel (de ontwikkelaar, 0.23): kopjes vóór de vakken, "jij" en feedback
+                # in groepen, zoals in een spel (de ontwikkelaar, 0.23): kopjes OEFENEN, VAKKEN en JIJ
                 keuzes = [("▶ Verder", self.voorstel()[0], lambda: self.voorstel()[1]()),
+                          ("★ Voor jou", self.voor_jou_uitleg(), self.voor_jou_menu),
                           (f"Herhalen ({te_herhalen})", "herhaalvragen en gemengd oefenen", self.herhalen)]
-                koppen = {len(keuzes): "VAKKEN"}
+                koppen = {0: "OEFENEN", len(keuzes): "VAKKEN"}
                 keuzes += [(v.label, v.uitleg, lambda v=v: navigatie.vak(self, v, [HOOFD])) for v in CU.VAKKEN]
                 grijs = {len(keuzes) + i: f"{label} komt binnenkort." for i, (label, _) in enumerate(CU.BINNENKORT)}
                 keuzes += [(label, uitleg, None) for label, uitleg in CU.BINNENKORT]
@@ -352,13 +346,12 @@ class App:
                 koppen[len(keuzes)] = "JIJ"
                 keuzes += [("Mijn avatar", "kast en schermkleuren", self.mijn_avatar),
                            ("Winkel", "iets kopen met je punten", self.winkel)]
-                koppen[len(keuzes)] = "FEEDBACK"
-                keuzes.append(("Zeg het ons", "wat vind je leuk of moeilijk?", self.zeg_het_ons))
                 koppen[len(keuzes)] = ""
                 keuzes.append(("Stoppen", "terug naar het beginscherm", None))
                 k = self.s.menu([HOOFD], f"Hallo{' ' + naam if naam else ''}! Wat wil je doen?",
                                 [(label, uitleg) for label, uitleg, _ in keuzes], info=info,
-                                onder=f"{MAKER} · {MOTTO}", extra=self.teken_avatar_menu,
+                                onder="F12 (of Fn + F12) = zeg het ons, overal: leuk, moeilijk of kapot?",
+                                extra=self.teken_avatar_menu,
                                 uitleg_tot=self.avatar_links(), koppen=koppen, grijs=grijs, esc="stoppen")
                 if k is None or keuzes[k][2] is None:  # Esc of Stoppen: naar het titelscherm
                     if stopslot.heeft_slot(self.opslag, self.kind.id) and not self.slotscherm():
@@ -414,13 +407,24 @@ class App:
             extra = self.s.melden_extra() if self.s.melden_extra else {}
         except Exception:  # noqa: BLE001
             extra = {}
-        ctx = feedback.context(kruimel, regels, extra, self.s.maat())
         kr = [*(kruimel or [HOOFD]), "Melden"]
-        tekst = self.s.invoer(kr, "Wat loopt er mis, of wat wil je ons zeggen?", max_lengte=feedback.MAX_TEKST,
-                              breedte=60, vrij=True, uitleg=[
-                                  "We bewaren ook waar je was en wat er op het scherm stond.",
-                                  "Ouder/leraar leest het en kan het doorsturen. Esc = terug."])
-        if not tekst:
+        k = self.s.menu(kr, "Wat wil je zeggen?", [(naam, uitleg) for _, naam, uitleg in feedback.SOORTEN],
+                        info=["Ouder/leraar leest het. Waar je was en wat er op het scherm stond, gaat mee."])
+        if k is None:
+            return
+        soort, naam, _ = feedback.SOORTEN[k]
+        extra["melding"] = soort
+        uitleg = ["Enter = bewaren (leeg mag ook). Esc = toch niet."]
+        if soort == feedback.FOUT and extra.get("stappen"):
+            if extra.get("nagekeken"):
+                self.toon_stappen(kr, extra)
+            else:  # de stappen verklappen het antwoord: pas na het nakijken
+                uitleg += ["", "Druk na je antwoord weer op F12: dan zie je hoe het programma rekent."]
+        ctx = feedback.context(kruimel, regels, extra, self.s.maat())
+        tekst = self.s.invoer(kr, f"{naam} Wil je er iets bij schrijven?" if naam.endswith("!") else
+                              f"{naam}. Wil je er iets bij schrijven?", max_lengte=feedback.MAX_TEKST, breedte=60,
+                              vrij=True, uitleg=uitleg)
+        if tekst is None:
             return
         kind = None if self.s.slot else self.kind  # in het deel ouder/leraar schrijft ouder/leraar
         gelukt = feedback.bewaar_melding(self.opslag, tekst, ctx, kind_id=kind.id if kind else None,
@@ -431,20 +435,14 @@ class App:
         self.s.lezer(kr, regels_, [("Enter", "terug naar waar je was", ("ok",))],
                      {k: None for k in (*ENTER, ESC, ("ok",))})
 
-    def zeg_het_ons(self):
-        """Een opmerking van het kind (of de ouder) bewaren in feedback.txt."""
-        kr = [HOOFD, "Zeg het ons"]
-        tekst = self.s.invoer(kr, "Wat wil je ons vertellen?", max_lengte=70, vrij=True, uitleg=[
-            "Iets wat je leuk vindt, te moeilijk of te makkelijk, of iets wat niet werkt.",
-            "Het blijft op deze computer. Je ouder of leraar leest het.",
-            "Tip: met F12 kan je overal iets melden, ook midden in een oefening."])
-        if not tekst:
-            return
-        gelukt = feedback.bewaar_melding(self.opslag, tekst, feedback.context(kr, ()),
-                                         kind_id=self.kind.id if self.kind else None, naam=self.inst.naam)
-        regels = ([("✔ Bedankt! Je opmerking is bewaard.", "goed")] if gelukt else
-                  [("! Bewaren lukte niet, sorry. Zeg het gewoon aan je ouder of leraar.", "accent")])
-        self.s.lezer(kr, regels, [("Enter", "ok", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
+    def toon_stappen(self, kr, extra):
+        """F12 › Er klopt iets niet, na het nakijken: hoe het programma aan zijn antwoord komt."""
+        regels = [("Zo komt het programma aan zijn antwoord:", "bold"), ("", ""), (f"  {extra.get('vraag', '')}", "accent"),
+                  ("", "")]
+        regels += [(f"  {r}", "") for r in extra["stappen"]]
+        regels += [("", ""), ("Klopt er een stap niet? Schrijf hierna welke.", "info")]
+        self.s.lezer(kr + ["Zo rekent het programma"], regels, [("Enter", "verder", ("ok",))],
+                     {k: None for k in (*ENTER, ESC, ("ok",))})
 
     def avatar_links(self):
         """De kolom waar de avatar in het hoofdmenu begint (de uitleg stopt ervoor), of None zonder avatar."""
@@ -479,21 +477,60 @@ class App:
             vorige = self._vorige_voorstel()
         except (KeyError, IndexError, TypeError, ValueError, AttributeError, StopIteration):  # oude of vreemde gegevens
             vorige = None
-        af = vorige is None or bool(self.laatste_oefening().get("af"))
-        ch = self.check() if af else None  # nooit midden in een oefening die nog bezig is
-        if ch:
-            return "korte check: hoe ver sta je nu?", lambda: self.check_of_verder(ch)
         if vorige is None:
             return (f"eerst je {n} herhaalvragen", self.herhaalvragen) if n else self.kiezen()
         uitleg, actie = vorige
-        if n and af:
+        if n and self.laatste_oefening().get("af"):
             return uitleg, lambda: self.herhalen_of_verder(actie, n)
-        u = self.uitdaging(self._vorig_domein()) if af else None
-        if u and u[0].id not in self.uitgedaagd:
-            return f"uitdaging: {u[1].label}", lambda: self.uitdaging_of_verder(u, actie)
         return uitleg, actie
 
-    # ---- de korte check en de uitdaging (werk/verkoopklaar.md, stap 3) ----------------------------
+    # ---- Voor jou: de voorstellen (1.2.0) ------------------------------------------------------
+
+    def voor_jou_tips(self):
+        """[(label, uitleg, actie)]: de korte check, de domeinen om te oefenen (kern/voor_jou.py) en de uitdaging."""
+        uit = []
+        if ch := self.check():
+            uit.append(("Korte check", "hoe ver sta je nu?", lambda: IS.check(self, *ch)))
+        for d in VJ.voorstellen(self.voor_jou()):
+            vak, dom = next((v, dd) for v, dd, _ in CU.gemengd_themas() if dd.id == d.id)
+            uit.append((d.label, "dit vond je moeilijk" if d.zegt_moeilijk else "even oefenen",
+                        lambda vak=vak, dom=dom: navigatie.domein(self, dom, [HOOFD, vak.label, dom.label])))
+        if u := self.uitdaging():
+            uit.append((f"Uitdaging: {u[1].label}", f"je bent sterk in {CU.domein_naam(u[0])}",
+                        lambda: self.open_uitdaging(u)))
+        return uit
+
+    def voor_jou_keuzes(self):
+        """De tips, en daaronder wat het kind zelf kan zeggen of tonen (ook als het dat bij de start oversloeg)."""
+        uit = self.voor_jou_tips()
+        if not self.inst.instap:
+            uit.append(("Instaptoets", "zo weten we waar je kan beginnen", lambda: IS.kies_vak(self)))
+        uit.append(("Wat vind je moeilijk?", "vink aan, dan helpen we", lambda: vraag_moeilijk(
+            self, (HOOFD, "Voor jou"), zelf=True)))
+        return uit
+
+    def voor_jou_uitleg(self):
+        """Wat er naast ★ Voor jou staat."""
+        namen = [("korte check" if label == "Korte check" else klein(label) if label.startswith("Uitdaging") else label)
+                 for label, _, _ in self.voor_jou_tips()]
+        return ", ".join(namen) or "tips die bij jou passen"
+
+    def voor_jou_menu(self):
+        """★ Voor jou: kiezen uit de voorstellen."""
+        kr = [HOOFD, "Voor jou"]
+        while True:
+            keuzes = self.voor_jou_keuzes()
+            k = self.s.menu(kr, "Wat past er bij jou?", [(label, uitleg) for label, uitleg, _ in keuzes],
+                            info=["Dit stelt het programma voor. Jij kiest."])
+            if k is None:
+                return
+            try:
+                keuzes[k][2]()
+            except TerugNaar as t:
+                if t.niveau < 1:
+                    raise
+
+    # ---- de korte check en de uitdaging (werk/afgewerkt/verkoopklaar.md, stap 3) ----------------------------
 
     def check(self):
         """(vak-id, [thema-ids]) als het tijd is voor een korte check (kern/instaptoets.py), anders None. Nooit een
@@ -511,17 +548,9 @@ class App:
         except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
             return None
 
-    def check_of_verder(self, ch):
-        if self.s.bevestig("Zin in een korte check?", "Zo zie je hoe je gegroeid bent. Geen punten, geen score.",
-                           ja="Korte check", nee="Nu niet"):
-            IS.check(self, *ch)
-        else:
-            IS.check_later(self)
-            self.voorstel()[1]()
-
-    def uitdaging(self, domein_id=None):
-        """(het beheerste domein, het onderwerp van de uitdaging, de toets) of None. domein_id = alleen voor dat domein;
-        anders het eerste domein dat het kind op Heel moeilijk beheerst. Nooit een fout."""
+    def uitdaging(self):
+        """(het beheerste domein, het onderwerp van de uitdaging, de toets) voor het eerste domein dat het kind op Heel
+        moeilijk beheerst, of None. Nooit een fout."""
         try:
             sinds = klok.dag(klok.nu() - timedelta(days=VS.DAGEN))
             gt = CU.gemengd_themas()
@@ -529,7 +558,7 @@ class App:
                                               self.opslag.telling_per_leerjaar(self.kind.id, sinds),
                                               {d.id: self.inst.leerjaar_voor(v.id) for v, d, _ in gt})
             for _, d, _ in gt:
-                if domein_id in (None, d.id) and d.id in sterk and d.id in CU.UITDAGING:
+                if d.id in sterk and d.id in CU.UITDAGING:
                     id_, modus = CU.UITDAGING[d.id]
                     o = CU.zoek(id_)
                     # snelrekenen blijft een uitdaging; een reeks niet meer als het kind dat domein ook al beheerst
@@ -544,26 +573,6 @@ class App:
         d = CU.domein_van(o)
         navigatie.start(self, o, toets, [HOOFD, CU.vak_van(d).label, d.label, o.label])
 
-    def uitdaging_of_verder(self, u, verder):
-        """Eén keer per domein zolang het programma loopt: het kind krijgt niet telkens dezelfde vraag."""
-        self.uitgedaagd.add(u[0].id)
-        if self.s.bevestig(f"Knap: {u[0].label} op Heel moeilijk!", f"Klaar voor een uitdaging: {u[1].label}?",
-                           ja="Uitdaging", nee="Verder"):
-            self.open_uitdaging(u)
-        else:
-            verder()
-
-    def _vorig_domein(self):
-        """Het domein-id van de vorige oefening, of "" als ze bij geen domein hoort."""
-        vorige = self.laatste_oefening()
-        if vorige.get("onderwerp") == "gemengd":
-            return vorige.get("domein") or ""
-        vid = OMZETTEN.id if vorige.get("onderwerp") == "eenheden" else vorige.get("vaardigheid")
-        try:
-            return CU.domein_van(CU.van_opslag(vid)[0]).id
-        except (IndexError, StopIteration):
-            return ""
-
     def herhalen_of_verder(self, verder, n):
         """De vorige oefening is af: eerst herhalen voorstellen, maar Verder staat gekozen (0.23)."""
         if self.s.bevestig("Je vorige oefening is af. Goed zo!",
@@ -574,15 +583,9 @@ class App:
             verder()
 
     def kiezen(self):
-        """Geen vorige oefening: het eerste voorstel van Voor jou (kern/voor_jou.py), anders het eerste vak openen."""
-        v = VJ.voorstellen(self.voor_jou())
-        if v:
-            vak, dom = next((vk, d) for vk, d, _ in CU.gemengd_themas() if d.id == v[0].id)
-            return (f"voor jou: {v[0].label}",
-                    lambda: navigatie.domein(self, dom, [HOOFD, vak.label, dom.label]))
-        u = self.uitdaging()
-        if u:
-            return f"uitdaging: {u[1].label}", lambda: self.open_uitdaging(u)
+        """Geen vorige oefening: Voor jou als er iets voor te stellen is, anders het eerste vak openen."""
+        if self.voor_jou_tips():
+            return "begin met wat bij jou past", self.voor_jou_menu
         return "kies iets om te leren", lambda: navigatie.vak(self, CU.VAKKEN[0], [HOOFD])
 
     def voor_jou(self, kind=None, inst=None):
@@ -593,7 +596,7 @@ class App:
             return []
         try:
             sinds = klok.dag(klok.nu() - timedelta(days=VJ.DAGEN))
-            themas = [(d.id, d.label, list(ids)) for _, d, ids in CU.gemengd_themas()]
+            themas = [(d.id, CU.domein_naam(d), list(ids)) for _, d, ids in CU.gemengd_themas()]
             return VJ.domeinen(themas, self.opslag.telling_per_vaardigheid(kind.id, sinds), inst.moeilijk,
                                inst.instap)
         except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
@@ -623,7 +626,7 @@ class App:
         try:
             sinds = klok.dag(klok.nu() - timedelta(days=VS.DAGEN))
             gt = CU.gemengd_themas()
-            themas = [(d.id, d.label, list(ids)) for _, d, ids in gt]
+            themas = [(d.id, CU.domein_naam(d), list(ids)) for _, d, ids in gt]
             jaar_van = {d.id: inst.leerjaar_voor(v.id) for v, d, _ in gt}
             telling = self.opslag.telling_per_leerjaar(kind.id, sinds)
             niv = VS.niveaus(themas, telling, jaar_van, inst.niveaus)

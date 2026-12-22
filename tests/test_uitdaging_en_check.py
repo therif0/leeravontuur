@@ -1,12 +1,10 @@
-"""De korte check na 6 weken en de uitdaging (stap 3, deel 2; 1.0.11), allebei via ▶ Verder.
+"""De korte check na 6 weken en de uitdaging (1.0.11), sinds 1.2.0 allebei bij ★ Voor jou.
 
 De regels die dit bewaakt: de check komt pas 6 weken na de vorige meting, alleen voor wat het kind intussen oefende, en
-na "Nu niet" een week niet meer; het kind ziet hoe het groeide, zonder score en zonder dat achteruitgaan als falen
-klinkt; een uitdaging komt pas als het kind Heel moeilijk beheerst; Verder onderbreekt nooit een oefening die nog bezig
-is; en nee zeggen brengt het kind gewoon verder.
+na een check een week niet meer; het kind ziet hoe het groeide, zonder score en zonder dat achteruitgaan als falen
+klinkt; een uitdaging komt pas als het kind Heel moeilijk beheerst; en Verder gaat altijd gewoon verder.
 """
 
-import curses
 import json
 import unittest
 from datetime import date, timedelta
@@ -22,7 +20,7 @@ from leeravontuur.terminal import curriculum as CU
 from leeravontuur.terminal.schermen import instaptoets as S
 
 from tests.test_ouder import OuderBasis
-from tests.test_schermen import ESC, OK
+from tests.test_schermen import ESC, OK, hm
 from tests.test_voorstel import BREUKEN, antwoorden
 
 D = date(2026, 12, 22)
@@ -105,16 +103,16 @@ class TestScherm(OuderBasis):
         dag = (klok.nu() - timedelta(days=50)).date().isoformat()
         return {"wiskunde.breuken": {"staat": staat, "dag": dag}}
 
-    def test_check_via_verder_en_zo_ben_je_gegroeid(self):
+    def test_check_en_zo_ben_je_gegroeid(self):
         o, kind = self.kind(instap=self.vroeger())
         antwoorden(o, kind, BREUKEN, "5", 5, 4)
         # de tafels als vragen, zodat elk antwoord een getal is; de uitslag ligt vast
         een = [("wiskunde.breuken", "Breuken", ["wiskunde.hoofdrekenen.tafels"])]
         with mock.patch.object(IT, "staat", lambda goed: VJ.STAAT_BEHEERST), \
                 mock.patch.object(S, "domeinen", lambda vak: een):
-            scherm, _ = self.speel([OK, OK, OK, curses.KEY_LEFT, OK, *["0", OK, OK] * 3, OK, ESC, ESC], opslag=o)
-        self.assertTrue(self.ergens(scherm, "korte check: hoe ver sta je nu?"))
-        self.assertTrue(self.ergens(scherm, "Zin in een korte check?"))
+            scherm, _ = self.speel([OK, OK, hm("★ Voor jou"), "1", *["0", OK, OK] * 3, OK, ESC, ESC, ESC], opslag=o)
+        self.assertTrue(self.ergens(scherm, "★ Voor jou    korte check"))
+        self.assertTrue(self.ergens(scherm, "hoe ver sta je nu?"))
         self.assertTrue(self.ergens(scherm, "Korte check Wiskunde · Breuken"))
         self.assertTrue(self.ergens(scherm, "Zo ben je gegroeid!"))
         self.assertTrue(self.ergens(scherm, "van nog oefenen naar sterk"))
@@ -123,51 +121,35 @@ class TestScherm(OuderBasis):
         self.assertEqual(inst.check_later, IT.check_later())
         self.assertIn("check", [g.get("id") for g in GL.lees()])
 
-    def test_nu_niet_gaat_verder_en_vraagt_het_een_week_niet(self):
+    def test_verder_gaat_altijd_gewoon_verder(self):
+        """Ook met een check en een uitdaging klaar: Verder stelt niets voor, dat doet Voor jou."""
         o, kind = self.kind(instap=self.vroeger())
-        antwoorden(o, kind, BREUKEN, "5", 5, 4)
-        scherm, app = self.speel([OK, OK, OK, OK], opslag=o)
-        self.assertTrue(self.ergens(scherm, "Breuken › Herkennen"))    # gewoon verder met de vorige oefening
-        self.assertIsNone(app.check())
-        with mock.patch.object(klok, "nu", lambda echt=klok.nu(): echt + timedelta(days=7)):
-            self.assertIsNotNone(app.check())
-
-    def test_nooit_midden_in_een_oefening(self):
-        o, kind = self.kind(af=False, instap=self.vroeger())
         antwoorden(o, kind, BREUKEN, "m1", 25, 0)
-        scherm, app = self.speel([OK, OK, ESC], opslag=o)
+        scherm, app = self.speel([OK, OK, OK], opslag=o)
         self.assertIsNotNone(app.check())
-        self.assertFalse(self.ergens(scherm, "korte check"))
-        self.assertFalse(self.ergens(scherm, "uitdaging:"))
+        self.assertIsNotNone(app.uitdaging())
+        self.assertTrue(self.ergens(scherm, "Breuken › Herkennen"))
 
-    def test_uitdaging_na_een_oefening_die_af_is(self):
+    def test_uitdaging(self):
         o, kind = self.kind()
         antwoorden(o, kind, BREUKEN, "m1", 24, 1)
-        scherm, _ = self.speel([OK, OK, OK, curses.KEY_LEFT, OK, ESC, ESC], opslag=o)
-        self.assertTrue(self.ergens(scherm, "uitdaging: Oplossen"))
-        self.assertTrue(self.ergens(scherm, "Knap: Breuken op Heel moeilijk!"))
+        scherm, _ = self.speel([OK, OK, hm("★ Voor jou"), "1", ESC, ESC, ESC], opslag=o)
+        self.assertTrue(self.ergens(scherm, "Uitdaging: Oplossen"))
+        self.assertTrue(self.ergens(scherm, "je bent sterk in Breuken"))
         self.assertTrue(self.ergens(scherm, "Vraagstukken › Oplossen"))
-        self.assertTrue(self.ergens(scherm, "Uitdaging voor jou: Oplossen"))
         self.assertEqual([g["id"] for g in GL.lees() if g["wat"] == "onderwerp"], ["wiskunde.vraagstukken.oplossen"])
-        # Verder zeggen = de vorige oefening, en in deze start niet opnieuw vragen
-        scherm, app = self.speel([OK, OK, OK, OK], opslag=o)
-        self.assertTrue(self.ergens(scherm, "Breuken › Herkennen"))
-        self.assertEqual(app.uitgedaagd, {"wiskunde.breuken"})
-        self.assertNotIn("uitdaging", app.voorstel()[0])
 
-    def test_uitdaging_zonder_vorige_oefening(self):
+    def test_uitdaging_tegen_de_klok(self):
         o, kind = self.kind(oefening=None)
         antwoorden(o, kind, "wiskunde.hoofdrekenen.tafels", "m1", 25, 0)
-        scherm, _ = self.speel([OK, OK, OK, ESC, ESC], opslag=o)
-        self.assertTrue(self.ergens(scherm, "uitdaging: Tafels"))
+        scherm, _ = self.speel([OK, OK, hm("★ Voor jou"), "1", ESC, ESC, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Tafels › 60 seconden"))
 
-    def test_een_voorstel_om_te_oefenen_gaat_voor(self):
+    def test_oefenen_staat_voor_de_uitdaging(self):
         o, kind = self.kind(oefening=None, moeilijk=["wiskunde.meten"])
         antwoorden(o, kind, BREUKEN, "m1", 25, 0)
-        scherm, _ = self.speel([OK, OK, ESC], opslag=o)
-        self.assertTrue(self.ergens(scherm, "Voor jou: Meten"))
-        self.assertFalse(self.ergens(scherm, "Uitdaging voor jou"))
+        _, app = self.speel([OK, OK, ESC], opslag=o)
+        self.assertEqual([k[0] for k in app.voor_jou_tips()], ["Meten", "Uitdaging: Oplossen"])
 
     def test_een_fout_breekt_het_menu_niet(self):
         o, kind = self.kind(instap=self.vroeger())

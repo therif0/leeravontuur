@@ -113,7 +113,9 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         vorige = self.s.melden_extra
         self.s.melden_extra = lambda: {"onderwerp": o.id, "sleutel": v.sleutel, "vraag": v.tekst,
                                        "juist": str(v.antwoord), "leerjaar": v.leerjaar, "niveau": self.niveau,
-                                       "soort": soort}  # F12: wat er bij deze vraag hoort (kern/feedback.py)
+                                       "soort": soort,
+                                       "nagekeken": not self.open and self.hulp.uitleg_na,
+                                       "stappen": self.stappen_tekst(o, v)}  # F12: wat er bij deze vraag hoort
         try:
             with self.s.bewaak(lambda: self.open, ses):
                 if getattr(INVOER.get(v.invoer), "eigen_scherm", False):
@@ -266,6 +268,13 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         if a and a["eerste"]:
             return f"{kop}: {a['eerste'][2]}"
         return f"{kop}: je klad ziet er goed uit. Reken verder, of vul je antwoord in (Tab)."
+
+    def stappen_tekst(self, o, v):
+        """Hoe het programma aan het antwoord komt, als gewone regels (F12 › Er klopt iets niet)."""
+        try:
+            return [r[0] if isinstance(r, tuple) else str(r) for r in self.uitwerking(o, v) or []]
+        except Exception:  # noqa: BLE001 (melden mag een oefening nooit stoppen)
+            return []
 
     @staticmethod
     def uitwerking(o, v):

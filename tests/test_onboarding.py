@@ -6,6 +6,7 @@ je moeilijk?*, en dat komt klaar te staan in Gemengd oefenen; ook een bestaande 
 """
 
 import unittest
+from dataclasses import replace
 
 from leeravontuur.kern import onboarding as OB
 from leeravontuur.kern import wachtwoord
@@ -61,6 +62,19 @@ class TestScherm(OuderBasis):
         self.assertTrue(OB.nodig(o))                     # Esc = later
         scherm, _ = self.speel([OK, ESC, ESC], opslag=o)  # bij de volgende start: weer het welkom
         self.assertTrue(self.ergens(scherm, "Welkom bij Leeravontuur!"))
+
+    def test_overgeslagen_vragen_komen_terug_na_de_eerste_start(self):
+        """1.2.0: een kind dat eerder alleen begon en de vragen oversloeg, krijgt ze na de eerste start van ouder/leraar
+        nog een keer; wie wel antwoordde, niet."""
+        o = self.opslag(("Lien", "5"), ("Sem", "5"), onboarding=False)
+        lien, sem = o.kinderen()
+        for kind, moeilijk, instap in ((lien, [], {}), (sem, ["wiskunde.breuken"], {"x": {"staat": "bijna"}})):
+            o.bewaar_instellingen(kind.id, replace(o.instellingen_van(kind.id), moeilijk=moeilijk, moeilijk_klaar=True,
+                                                   instap=instap, instap_klaar=True))
+        OB.klaar(o)
+        self.assertEqual([(o.instellingen_van(k.id).moeilijk_klaar, o.instellingen_van(k.id).instap_klaar)
+                          for k in (lien, sem)], [(False, False), (True, True)])
+        self.assertEqual(o.instellingen_van(sem.id).moeilijk, ["wiskunde.breuken"])
 
     def test_bestaande_installatie_vraagt_eerst_het_wachtwoord(self):
         o = self.opslag(("Lien", "5"), onboarding=False)

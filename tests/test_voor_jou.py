@@ -14,7 +14,7 @@ from leeravontuur.kern.opslag import Opslag
 from leeravontuur.kern.instellingen import Instellingen
 
 from tests.test_ouder import WW, OuderBasis
-from tests.test_schermen import ESC, OK
+from tests.test_schermen import ESC, OK, hm, hm_klik
 
 THEMAS = [("a", "Getallen", ["a1", "a2"]), ("b", "Breuken", ["b1"]), ("c", "Spelling", ["c1"])]
 
@@ -33,8 +33,6 @@ class TestKern(unittest.TestCase):
         telling = {"a1": (10, 9), "b1": (10, 4), "c1": (10, 7)}
         lijst = VJ.domeinen(THEMAS, telling, ["a"])
         self.assertEqual([d.label for d in VJ.voorstellen(lijst)], ["Breuken", "Spelling"])  # beheerst: niet
-        self.assertEqual(VJ.regel_voor_kind(lijst), "Voor jou: Breuken, Spelling")
-        self.assertNotIn("zwak", VJ.regel_voor_kind(lijst).lower())
 
     def test_wat_het_kind_zegt_telt_mee(self):
         lijst = VJ.domeinen(THEMAS, {}, ["c"])
@@ -64,19 +62,37 @@ class TestKern(unittest.TestCase):
 
 
 class TestScherm(OuderBasis):
-    def test_hoofdmenu_en_verder_met_wat_het_kind_zegt(self):
+    def test_voor_jou_is_een_keuze_in_het_hoofdmenu(self):
         o = self.opslag(("Lien", "5", {"moeilijk": ["wiskunde.breuken"]}))
-        scherm, _ = self.speel([OK, OK, ESC], opslag=o)
-        self.assertTrue(self.ergens(scherm, "Voor jou: Breuken"))
-        self.assertTrue(self.ergens(scherm, "voor jou: Breuken"))   # ▶ Verder (geen vorige oefening)
-        scherm, _ = self.speel([OK, OK, OK, ESC, ESC], opslag=o)  # ▶ Verder opent Breuken
-        self.assertTrue(self.ergens(scherm, "Breuken: wat wil je oefenen?"))
+        for keuze in (hm("★ Voor jou"), hm_klik("★ Voor jou")):
+            scherm, _ = self.speel([OK, OK, keuze, "1", ESC, ESC, ESC], opslag=o)
+            self.assertTrue(self.ergens(scherm, "2. ★ Voor jou    Breuken"))
+            self.assertTrue(self.ergens(scherm, "Wat past er bij jou?"))
+            self.assertTrue(self.ergens(scherm, "dit vond je moeilijk"))
+            self.assertTrue(self.ergens(scherm, "Breuken: wat wil je oefenen?"))
+            self.assertFalse(any("zwak" in b.lower() for b in scherm.beelden))
 
-    def test_zonder_iets_geen_regel(self):
+    def test_verder_zonder_vorige_oefening(self):
+        o = self.opslag(("Lien", "5", {"moeilijk": ["wiskunde.breuken"]}))
+        scherm, _ = self.speel([OK, OK, OK, ESC, ESC], opslag=o)
+        self.assertTrue(self.ergens(scherm, "begin met wat bij jou past"))
+        self.assertTrue(self.ergens(scherm, "Wat past er bij jou?"))
+
+    def test_nog_geen_tips(self):
+        """Een nieuw kind: Voor jou is nooit leeg; het kind kan zelf zeggen of tonen wat het kan."""
         o = self.opslag(("Lien", "5"))
-        scherm, _ = self.speel([OK, OK, ESC], opslag=o)
-        self.assertFalse(self.ergens(scherm, "Voor jou:"))
-        self.assertTrue(self.ergens(scherm, "kies iets om te leren"))
+        scherm, _ = self.speel([OK, OK, hm("★ Voor jou"), ESC, ESC], opslag=o)
+        for tekst in ("tips die bij jou passen", "kies iets om te leren", "1. Instaptoets", "2. Wat vind je moeilijk?"):
+            self.assertTrue(self.ergens(scherm, tekst), tekst)
+
+    def test_moeilijk_opnieuw_aanvinken(self):
+        o = self.opslag(("Lien", "5", {"moeilijk": ["wiskunde.breuken"], "instap": {"x": {"staat": "bijna"}}}))
+        kind = o.kinderen()[0]
+        laatste = [OK, OK, hm("★ Voor jou"), "2"]               # Breuken, Wat vind je moeilijk?
+        self.speel([*laatste, ESC, ESC, ESC], opslag=o)          # Esc: niets verandert
+        self.assertEqual(o.instellingen_van(kind.id).moeilijk, ["wiskunde.breuken"])
+        self.speel([*laatste, " ", OK, OK, ESC, ESC], opslag=o)  # Getallen erbij; Breuken stond al aan
+        self.assertEqual(o.instellingen_van(kind.id).moeilijk, ["wiskunde.getallen", "wiskunde.breuken"])
 
     def test_rapport_toont_zeggen_en_meten(self):
         o = self.met_wachtwoord(("Lien", "5", {"moeilijk": ["wiskunde.breuken"]}))

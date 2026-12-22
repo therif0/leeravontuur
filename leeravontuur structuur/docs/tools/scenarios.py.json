@@ -3,8 +3,8 @@
  "path": "docs/tools/scenarios.py",
  "kind": "python",
  "layer": "docs",
- "lines": 1399,
- "source_sha256": "f374466b72c83e7a45bcf6d03cc91271c876ce6b392bdc753fa910a030619ba5",
+ "lines": 1485,
+ "source_sha256": "c0b7afd8d79e8fcef1e427d4b611d9d72862ab99d513e9187f07689548e10349",
  "purpose": "The list of screenshots for the handbook: per image the keys the program receives and when to photograph.",
  "details": "Each function decorated with @scenario(name, ...) receives a Draai object (from schermafdrukken.py) that already stands in the main menu (unless kind=False) and navigates with d.toets/d.wacht and photographs with d.foto(name, title). Keys are tmux key names, ('tekst', text) for typed text and ('klik', row, col) for mouse clicks. The scenario functions are all named `_` (they are only registered, never called by name), so they appear in this map by their line number: the keys are '_@<line of the def>'. Answers are computed from the question text on screen (the fixed random seed LEERAVONTUUR_ZAAD makes questions repeat). Note from CLAUDE.md: these images still show the menus of version 0.19 and are redone in the handbook project. Run via `python3 docs/tools/schermafdrukken.py [prefix]`.",
  "module_docstring": "De schermafdrukken van de handleiding: per beeld welke toetsen het programma krijgt.",
@@ -79,7 +79,7 @@
    "module": "decimal",
    "names": ["Decimal"],
    "alias": null,
-   "line": 356,
+   "line": 364,
    "resolves_to": [],
    "internal": false
   },
@@ -87,7 +87,7 @@
    "module": "decimal",
    "names": ["Decimal"],
    "alias": null,
-   "line": 420,
+   "line": 428,
    "resolves_to": [],
    "internal": false
   },
@@ -95,16 +95,16 @@
    "module": "leeravontuur.kern.wiskunde.cijferen",
    "names": ["staart_stappen"],
    "alias": null,
-   "line": 421,
+   "line": 429,
    "resolves_to": ["leeravontuur/kern/wiskunde/cijferen.py"],
    "internal": true
   },
-  {"module": "math", "names": [], "alias": null, "line": 461, "resolves_to": [], "internal": false},
+  {"module": "math", "names": [], "alias": null, "line": 469, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern.wiskunde.klok",
    "names": ["lees_woorden"],
    "alias": null,
-   "line": 597,
+   "line": 605,
    "resolves_to": ["leeravontuur/kern/wiskunde/klok.py"],
    "internal": true
   },
@@ -112,7 +112,7 @@
    "module": "leeravontuur.kern.wiskunde.grootheden",
    "names": ["klok_tekst"],
    "alias": null,
-   "line": 598,
+   "line": 606,
    "resolves_to": ["leeravontuur/kern/wiskunde/grootheden.py"],
    "internal": true
   },
@@ -120,7 +120,7 @@
    "module": "schermafdrukken",
    "names": ["BEELDEN"],
    "alias": null,
-   "line": 610,
+   "line": 618,
    "resolves_to": [],
    "internal": false
   },
@@ -128,7 +128,7 @@
    "module": "leeravontuur.venster.klokbeeld",
    "names": ["naar_svg", "vormen"],
    "alias": null,
-   "line": 611,
+   "line": 619,
    "resolves_to": ["leeravontuur/venster/klokbeeld.py"],
    "internal": true
   },
@@ -136,16 +136,16 @@
    "module": "leeravontuur.kern.wiskunde.grootheden",
    "names": ["duur_tekst", "klok_tekst", "lees_duur", "lees_klok"],
    "alias": null,
-   "line": 832,
+   "line": 840,
    "resolves_to": ["leeravontuur/kern/wiskunde/grootheden.py"],
    "internal": true
   },
-  {"module": "json", "names": [], "alias": null, "line": 1314, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 1400, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern.frans",
    "names": ["accenten"],
    "alias": null,
-   "line": 1315,
+   "line": 1401,
    "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/accenten.py"],
    "internal": true
   },
@@ -153,7 +153,7 @@
    "module": "schermafdrukken",
    "names": ["WORTEL"],
    "alias": null,
-   "line": 1316,
+   "line": 1402,
    "resolves_to": [],
    "internal": false
   },
@@ -161,7 +161,7 @@
    "module": "leeravontuur.kern.frans",
    "names": ["accenten"],
    "alias": null,
-   "line": 1328,
+   "line": 1414,
    "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/accenten.py"],
    "internal": true
   }
@@ -193,95 +193,100 @@
       313,
       322,
       330,
-      337,
-      346,
+      338,
+      345,
       354,
-      375,
-      396,
-      408,
-      415,
-      431,
-      455,
-      467,
-      476,
-      491,
-      501,
-      511,
-      527,
+      362,
+      383,
+      404,
+      416,
+      423,
+      439,
+      463,
+      475,
+      484,
+      499,
+      509,
+      519,
       535,
-      546,
-      556,
-      568,
-      578,
+      543,
+      554,
+      564,
+      576,
       586,
-      595,
-      607,
-      624,
+      594,
+      603,
+      615,
       632,
-      642,
-      652,
-      662,
+      640,
+      650,
+      660,
       670,
-      679,
-      689,
+      678,
+      687,
       697,
-      706,
-      715,
+      705,
+      714,
       723,
-      730,
-      739,
-      779,
-      804,
+      731,
+      738,
+      747,
+      787,
       812,
-      830,
-      856,
-      868,
-      879,
-      888,
-      898,
-      907,
-      914,
-      930,
-      944,
-      954,
-      963,
-      983,
-      996,
-      1005,
-      1028,
-      1037,
-      1057,
-      1066,
-      1075,
-      1086,
-      1095,
-      1113,
-      1118,
-      1123,
-      1128,
-      1133,
-      1138,
-      1143,
-      1166,
-      1180,
-      1187,
-      1195,
-      1203,
-      1211,
-      1218,
-      1236,
-      1262,
-      1270,
-      1277,
-      1321,
-      1339,
-      1347,
-      1354,
-      1365,
-      1372,
-      1379,
-      1386,
-      1395
+      820,
+      838,
+      864,
+      876,
+      887,
+      896,
+      906,
+      915,
+      922,
+      938,
+      952,
+      962,
+      971,
+      991,
+      1004,
+      1013,
+      1033,
+      1042,
+      1062,
+      1071,
+      1080,
+      1091,
+      1100,
+      1107,
+      1120,
+      1131,
+      1160,
+      1199,
+      1204,
+      1209,
+      1214,
+      1219,
+      1224,
+      1229,
+      1252,
+      1266,
+      1273,
+      1281,
+      1289,
+      1297,
+      1304,
+      1322,
+      1348,
+      1356,
+      1363,
+      1407,
+      1425,
+      1433,
+      1440,
+      1451,
+      1458,
+      1465,
+      1472,
+      1481
      ]
     }
    ],
@@ -362,95 +367,100 @@
       313,
       322,
       330,
-      337,
-      346,
+      338,
+      345,
       354,
-      375,
-      396,
-      408,
-      415,
-      431,
-      455,
-      467,
-      476,
-      491,
-      501,
-      511,
-      527,
+      362,
+      383,
+      404,
+      416,
+      423,
+      439,
+      463,
+      475,
+      484,
+      499,
+      509,
+      519,
       535,
-      546,
-      556,
-      568,
-      578,
+      543,
+      554,
+      564,
+      576,
       586,
-      595,
-      607,
-      624,
+      594,
+      603,
+      615,
       632,
-      642,
-      652,
-      662,
+      640,
+      650,
+      660,
       670,
-      679,
-      689,
+      678,
+      687,
       697,
-      706,
-      715,
+      705,
+      714,
       723,
-      730,
-      739,
-      779,
-      804,
+      731,
+      738,
+      747,
+      787,
       812,
-      830,
-      856,
-      868,
-      879,
-      888,
-      898,
-      907,
-      914,
-      930,
-      944,
-      954,
-      963,
-      983,
-      996,
-      1005,
-      1028,
-      1037,
-      1057,
-      1066,
-      1075,
-      1086,
-      1095,
-      1113,
-      1118,
-      1123,
-      1128,
-      1133,
-      1138,
-      1143,
-      1166,
-      1180,
-      1187,
-      1195,
-      1203,
-      1211,
-      1218,
-      1236,
-      1262,
-      1270,
-      1277,
-      1321,
-      1339,
-      1347,
-      1354,
-      1365,
-      1372,
-      1379,
-      1386,
-      1395
+      820,
+      838,
+      864,
+      876,
+      887,
+      896,
+      906,
+      915,
+      922,
+      938,
+      952,
+      962,
+      971,
+      991,
+      1004,
+      1013,
+      1033,
+      1042,
+      1062,
+      1071,
+      1080,
+      1091,
+      1100,
+      1107,
+      1120,
+      1131,
+      1160,
+      1199,
+      1204,
+      1209,
+      1214,
+      1219,
+      1224,
+      1229,
+      1252,
+      1266,
+      1273,
+      1281,
+      1289,
+      1297,
+      1304,
+      1322,
+      1348,
+      1356,
+      1363,
+      1407,
+      1425,
+      1433,
+      1440,
+      1451,
+      1458,
+      1465,
+      1472,
+      1481
      ]
     }
    ]
@@ -500,7 +510,7 @@
    "external_calls": ["str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::_", "lines": [173, 245, 741, 890, 932]},
+    {"caller": "docs/tools/scenarios.py::_", "lines": [173, 245, 749, 898, 940, 1162]},
     {"caller": "docs/tools/scenarios.py::eenheden", "lines": [164]},
     {"caller": "docs/tools/scenarios.py::oefen", "lines": [33]}
    ]
@@ -549,53 +559,54 @@
       315,
       324,
       332,
-      339,
-      348,
-      357,
-      377,
-      398,
-      410,
-      417,
-      433,
-      457,
-      469,
-      478,
-      493,
-      503,
-      513,
-      529,
+      340,
+      347,
+      356,
+      365,
+      385,
+      406,
+      418,
+      425,
+      441,
+      465,
+      477,
+      486,
+      501,
+      511,
+      521,
       537,
-      548,
-      558,
-      570,
-      580,
+      545,
+      556,
+      566,
+      578,
       588,
-      599,
-      626,
+      596,
+      607,
       634,
-      644,
-      654,
-      664,
+      642,
+      652,
+      662,
       672,
-      681,
-      691,
+      680,
+      689,
       699,
-      708,
-      717,
+      707,
+      716,
       725,
-      732,
-      814,
-      833,
-      858,
-      870,
-      881,
-      900,
-      909,
-      916
+      733,
+      740,
+      822,
+      841,
+      866,
+      878,
+      889,
+      908,
+      917,
+      924
      ]
     },
-    {"caller": "docs/tools/scenarios.py::thema_beeld", "lines": [1103]},
-    {"caller": "docs/tools/scenarios.py::wisselgeld_vraag", "lines": [768]}
+    {"caller": "docs/tools/scenarios.py::thema_beeld", "lines": [1189]},
+    {"caller": "docs/tools/scenarios.py::wisselgeld_vraag", "lines": [776]}
    ]
   },
   {
@@ -617,16 +628,16 @@
    "called_by": [
     {
      "caller": "docs/tools/scenarios.py::_",
-     "lines": [186, 275, 295, 361, 422, 436, 516, 540, 562, 602, 785, 861, 873, 977, 1174, 1248, 1330, 1331]
+     "lines": [186, 275, 295, 369, 430, 444, 524, 548, 570, 610, 793, 869, 881, 985, 1260, 1334, 1416, 1417]
     },
     {"caller": "docs/tools/scenarios.py::_opnieuw", "lines": [58]},
     {"caller": "docs/tools/scenarios.py::antwoord", "lines": [51]},
-    {"caller": "docs/tools/scenarios.py::breuken_vraag", "lines": [448]},
-    {"caller": "docs/tools/scenarios.py::rooster_getallen", "lines": [389]},
-    {"caller": "docs/tools/scenarios.py::tafel_antwoord", "lines": [925]},
-    {"caller": "docs/tools/scenarios.py::terug_naar_hoofdmenu", "lines": [1303]},
-    {"caller": "docs/tools/scenarios.py::thema_beeld", "lines": [1106]},
-    {"caller": "docs/tools/scenarios.py::verhaal", "lines": [751]},
+    {"caller": "docs/tools/scenarios.py::breuken_vraag", "lines": [456]},
+    {"caller": "docs/tools/scenarios.py::rooster_getallen", "lines": [397]},
+    {"caller": "docs/tools/scenarios.py::tafel_antwoord", "lines": [933]},
+    {"caller": "docs/tools/scenarios.py::terug_naar_hoofdmenu", "lines": [1389]},
+    {"caller": "docs/tools/scenarios.py::thema_beeld", "lines": [1192]},
+    {"caller": "docs/tools/scenarios.py::verhaal", "lines": [759]},
     {"caller": "docs/tools/scenarios.py::vraagregel", "lines": [104]},
     {"caller": "docs/tools/scenarios.py::vul_tabel", "lines": [201]}
    ]
@@ -667,33 +678,33 @@
       301,
       309,
       326,
-      342,
-      380,
-      463,
-      472,
-      487,
-      497,
+      350,
+      388,
+      471,
+      480,
+      495,
       505,
-      531,
-      542,
+      513,
+      539,
       550,
-      564,
-      574,
-      603,
-      638,
+      558,
+      572,
+      582,
+      611,
       646,
-      658,
-      675,
-      685,
-      719,
-      735,
-      800,
+      654,
+      666,
+      683,
+      693,
+      727,
+      743,
       808,
-      826,
-      884,
-      903,
-      939,
-      978
+      816,
+      834,
+      892,
+      911,
+      947,
+      986
      ]
     },
     {"caller": "docs/tools/scenarios.py::volgende", "lines": [255]}
@@ -727,7 +738,7 @@
    "external_calls": ["str", "time.sleep"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::_", "lines": [379, 674, 710]}
+    {"caller": "docs/tools/scenarios.py::_", "lines": [387, 682, 718]}
    ]
   },
   {
@@ -1510,21 +1521,21 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [331, 334],
+   "lines": [331, 335],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
-   "decorators": ["scenario('getallen-afronden')"],
+   "decorators": ["scenario('getallen-getallenkennis')"],
    "docstring": "",
-   "explanation": "Scenario 'getallen-afronden': Rounding: photographs a question.",
+   "explanation": "A number relation.",
    "calls": [
     {"target": "docs/tools/scenarios.py::oefen", "lines": [332]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [334],
+     "lines": [335],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
@@ -1533,44 +1544,10 @@
      "lines": [333],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
-    }
-   ],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [338, 343],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('getallen-deelbaarheid')"],
-   "docstring": "",
-   "explanation": "Scenario 'getallen-deelbaarheid': Divisibility: photographs a question.",
-   "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [342]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [339]}
-   ],
-   "unresolved_calls": [
-    {
-     "expr": "d.foto",
-     "lines": [343],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
-     "candidates_count": 1
-    },
-    {
-     "expr": "d.wacht",
-     "lines": [340],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
-     "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [341],
+     "lines": [334],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -1587,16 +1564,50 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [347, 351],
+   "lines": [339, 342],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
-   "decorators": ["scenario('getallen-lijn')"],
+   "decorators": ["scenario('getallen-afronden')"],
    "docstring": "",
-   "explanation": "Scenario 'getallen-lijn': Number line, pointing out: photographs a question.",
+   "explanation": "Scenario 'getallen-afronden': Rounding: photographs a question.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [348]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [340]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [342],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.wacht",
+     "lines": [341],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [346, 351],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('getallen-deelbaarheid')"],
+   "docstring": "",
+   "explanation": "Scenario 'getallen-deelbaarheid': Divisibility: photographs a question.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [350]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [347]}
    ],
    "unresolved_calls": [
     {
@@ -1607,13 +1618,13 @@
     },
     {
      "expr": "d.wacht",
-     "lines": [349],
+     "lines": [348],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [350],
+     "lines": [349],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -1630,7 +1641,50 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [355, 372],
+   "lines": [355, 359],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('getallen-lijn')"],
+   "docstring": "",
+   "explanation": "Scenario 'getallen-lijn': Number line, pointing out: photographs a question.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [356]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [359],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.wacht",
+     "lines": [357],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.zoek",
+     "lines": [358],
+     "candidates": [
+      "docs/tools/schermafdrukken.py::Draai.zoek",
+      "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
+      "leeravontuur/terminal/nepscherm.py::NepScherm.zoek"
+     ],
+     "candidates_count": 3
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [363, 380],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1639,26 +1693,26 @@
    "docstring": "",
    "explanation": "Scenario 'getallen-lijn-zoom': Number line: zooms in with + and photographs the zoomed line.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [357]},
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [361]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [365]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [369]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [372],
+     "lines": [380],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [370, 371], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [378, 379], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [358],
+     "lines": [366],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [360],
+     "lines": [368],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -1675,7 +1729,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [376, 381],
+   "lines": [384, 389],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1684,26 +1738,26 @@
    "docstring": "",
    "explanation": "Scenario 'getallen-lijn-aflezen': Number line / thermometer, reading off at a higher level: photographs a question.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::_opnieuw", "lines": [379]},
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [380]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [377]}
+    {"target": "docs/tools/scenarios.py::_opnieuw", "lines": [387]},
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [388]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [385]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [381],
+     "lines": [389],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [378],
+     "lines": [386],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [379],
+     "lines": [387],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -1720,7 +1774,7 @@
    "name": "rooster_getallen",
    "qualname": "rooster_getallen",
    "kind": "function",
-   "lines": [386, 393],
+   "lines": [394, 401],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1729,20 +1783,20 @@
    "docstring": "De getallen in het rooster (cijfers met een spatie ertussen), van boven naar onder.",
    "explanation": "Reads the numbers of the column sum from rows 8-20 of the screen (without operators and spaces).",
    "calls": [
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [389]}
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [397]}
    ],
    "unresolved_calls": [],
    "external_calls": ["re.fullmatch", "re.search"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::_", "lines": [401]}
+    {"caller": "docs/tools/scenarios.py::_", "lines": [409]}
    ]
   },
   {
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [397, 405],
+   "lines": [405, 413],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1751,20 +1805,20 @@
    "docstring": "",
    "explanation": "Scenario 'cijferen-optellen': Column addition: fills in the grid (reading the numbers with rooster_getallen), photographs it and a hint on a cell with F1.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [398]},
-    {"target": "docs/tools/scenarios.py::rooster_getallen", "lines": [401]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [406]},
+    {"target": "docs/tools/scenarios.py::rooster_getallen", "lines": [409]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [400, 405],
+     "lines": [408, 413],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [403, 404], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [411, 412], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [399],
+     "lines": [407],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -1777,7 +1831,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [409, 412],
+   "lines": [417, 420],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1786,18 +1840,18 @@
    "docstring": "",
    "explanation": "Scenario 'cijferen-vermenigvuldigen': Column multiplication: photographs the grid.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [410]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [418]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [412],
+     "lines": [420],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [411],
+     "lines": [419],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -1810,7 +1864,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [416, 426],
+   "lines": [424, 434],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1819,21 +1873,21 @@
    "docstring": "",
    "explanation": "Scenario 'cijferen-staart': Long division: photographs step 1 and the division growing as steps are answered.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [417]},
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [422]},
-    {"target": "leeravontuur/kern/wiskunde/cijferen.py::staart_stappen", "lines": [423]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [425]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [430]},
+    {"target": "leeravontuur/kern/wiskunde/cijferen.py::staart_stappen", "lines": [431]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [419, 426],
+     "lines": [427, 434],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [425], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [433], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [418],
+     "lines": [426],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -1846,7 +1900,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [432, 443],
+   "lines": [440, 451],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1855,26 +1909,26 @@
    "docstring": "",
    "explanation": "Scenario 'breuken-arceren': Fraction bar: photographs the bar, shaded pieces, and the checked verdict.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [433]},
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [436]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [441]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [444]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [438, 441, 443],
+     "lines": [446, 449, 451],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [440, 442], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [448, 450], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [434],
+     "lines": [442],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [435],
+     "lines": [443],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -1891,7 +1945,7 @@
    "name": "breuken_vraag",
    "qualname": "breuken_vraag",
    "kind": "function",
-   "lines": [446, 452],
+   "lines": [454, 460],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1900,20 +1954,20 @@
    "docstring": "De gestapelde breuken van de vraag (teller boven, noemer onder de breukstreep) en het teken ertussen.",
    "explanation": "The stacked fractions of the question (numerator over the fraction bar over the denominator) and the sign between them.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [448]}
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [456]}
    ],
    "unresolved_calls": [],
    "external_calls": ["list", "map", "re.findall", "zip"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::_", "lines": [460, 481]}
+    {"caller": "docs/tools/scenarios.py::_", "lines": [468, 489]}
    ]
   },
   {
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [456, 464],
+   "lines": [464, 472],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1922,26 +1976,26 @@
    "docstring": "",
    "explanation": "Scenario 'breuken-vereenvoudigen': Simplifying fractions: photographs a question.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [463]},
-    {"target": "docs/tools/scenarios.py::breuken_vraag", "lines": [460]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [457]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [471]},
+    {"target": "docs/tools/scenarios.py::breuken_vraag", "lines": [468]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [465]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [464],
+     "lines": [472],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [458],
+     "lines": [466],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [459],
+     "lines": [467],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -1958,7 +2012,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [468, 473],
+   "lines": [476, 481],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1967,19 +2021,19 @@
    "docstring": "",
    "explanation": "Scenario 'breuken-vergelijken': Comparing fractions: photographs the question and the checked explanation.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [472]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [469]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [480]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [477]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [471, 473],
+     "lines": [479, 481],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [470],
+     "lines": [478],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -1992,7 +2046,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [477, 488],
+   "lines": [485, 496],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2001,21 +2055,21 @@
    "docstring": "",
    "explanation": "Scenario 'breuken-optellen': Adding fractions: photographs a question and the explanation after adding numerators and denominators (bars show why it is wrong).",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [487]},
-    {"target": "docs/tools/scenarios.py::breuken_vraag", "lines": [481]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [478]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [495]},
+    {"target": "docs/tools/scenarios.py::breuken_vraag", "lines": [489]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [486]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [486, 488],
+     "lines": [494, 496],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [484], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [492], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [479],
+     "lines": [487],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -2028,7 +2082,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [492, 498],
+   "lines": [500, 506],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2037,25 +2091,25 @@
    "docstring": "",
    "explanation": "Scenario 'breuken-van': A fraction of a number: photographs the question and the explanation with groups.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [497]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [493]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [505]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [501]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [496, 498],
+     "lines": [504, 506],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [494],
+     "lines": [502],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [495],
+     "lines": [503],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -2072,7 +2126,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [502, 506],
+   "lines": [510, 514],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2081,19 +2135,19 @@
    "docstring": "",
    "explanation": "Scenario 'breuken-kommagetal': Fraction and decimal: photographs a question.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [505]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [503]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [513]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [511]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [506],
+     "lines": [514],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [504],
+     "lines": [512],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -2106,7 +2160,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [512, 524],
+   "lines": [520, 532],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2115,26 +2169,26 @@
    "docstring": "",
    "explanation": "Scenario 'procenten-veld': Hundred-square: photographs the square, whole rows coloured with r and single cells with Space, and the checked result.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [513]},
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [516]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [521]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [524]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [517, 522, 524],
+     "lines": [525, 530, 532],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [519, 521, 523], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [527, 529, 531], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [514],
+     "lines": [522],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [515],
+     "lines": [523],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -2151,7 +2205,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [528, 532],
+   "lines": [536, 540],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2160,19 +2214,19 @@
    "docstring": "",
    "explanation": "Scenario 'procenten-omzetten': Percent, fraction, decimal conversion: photographs a question.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [531]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [529]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [539]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [537]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [532],
+     "lines": [540],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [530],
+     "lines": [538],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -2185,7 +2239,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [536, 543],
+   "lines": [544, 551],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2194,26 +2248,26 @@
    "docstring": "",
    "explanation": "Scenario 'procenten-van': Percent of a number with the percentage strip: photographs the question and the explanation when the percentage was given as the answer.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [542]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [537]},
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [540]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [550]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [545]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [548]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [541, 543],
+     "lines": [549, 551],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [538],
+     "lines": [546],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [539],
+     "lines": [547],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -2230,7 +2284,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [547, 551],
+   "lines": [555, 559],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2239,19 +2293,19 @@
    "docstring": "",
    "explanation": "Scenario 'procenten-korting': Discount and VAT at a higher level: photographs a question.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [550]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [548]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [558]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [556]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [551],
+     "lines": [559],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [549],
+     "lines": [557],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -2264,7 +2318,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [557, 565],
+   "lines": [565, 573],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2273,26 +2327,26 @@
    "docstring": "",
    "explanation": "Scenario 'tijd-gemengd': Minutes to hours and minutes: photographs the question and the explanation after counting with 100 instead of 60.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [564]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [558]},
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [562]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [572]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [566]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [570]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [561, 565],
+     "lines": [569, 573],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [559],
+     "lines": [567],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [560],
+     "lines": [568],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -2309,7 +2363,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [569, 575],
+   "lines": [577, 583],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2318,25 +2372,25 @@
    "docstring": "",
    "explanation": "Scenario 'tijd-eindtijd': Arrival time: photographs the question and the checked explanation.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [574]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [570]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [582]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [578]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [573, 575],
+     "lines": [581, 583],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [571],
+     "lines": [579],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [572],
+     "lines": [580],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -2353,7 +2407,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [579, 583],
+   "lines": [587, 591],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2362,59 +2416,15 @@
    "docstring": "",
    "explanation": "Scenario 'klok-lezen': Reading the analogue clock: photographs a question.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [580]}
-   ],
-   "unresolved_calls": [
-    {
-     "expr": "d.foto",
-     "lines": [583],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
-     "candidates_count": 1
-    },
-    {
-     "expr": "d.wacht",
-     "lines": [581],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
-     "candidates_count": 1
-    },
-    {
-     "expr": "d.zoek",
-     "lines": [582],
-     "candidates": [
-      "docs/tools/schermafdrukken.py::Draai.zoek",
-      "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
-      "leeravontuur/terminal/nepscherm.py::NepScherm.zoek"
-     ],
-     "candidates_count": 3
-    }
-   ],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [587, 592],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('klok-zetten')"],
-   "docstring": "",
-   "explanation": "Scenario 'klok-zetten': Setting the clock hands: photographs the clock where the hour hand turns along.",
-   "calls": [
     {"target": "docs/tools/scenarios.py::oefen", "lines": [588]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [592],
+     "lines": [591],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [591], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
      "lines": [589],
@@ -2440,101 +2450,34 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [596, 604],
+   "lines": [595, 600],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
-   "decorators": ["scenario('klok-woorden-fout')"],
+   "decorators": ["scenario('klok-zetten')"],
    "docstring": "",
-   "explanation": "Scenario 'klok-woorden-fout': Clock in words: reads 'half vier' as 'half vijf' and photographs the explanation about 'half'.",
+   "explanation": "Scenario 'klok-zetten': Setting the clock hands: photographs the clock where the hour hand turns along.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [603]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [599]},
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [602]},
-    {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_tekst", "lines": [603]},
-    {"target": "leeravontuur/kern/wiskunde/klok.py::lees_woorden", "lines": [603]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [596]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [604],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
-     "candidates_count": 1
-    },
-    {
-     "expr": "d.wacht",
      "lines": [600],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
-     "candidates_count": 1
-    },
-    {
-     "expr": "d.zoek",
-     "lines": [601],
-     "candidates": [
-      "docs/tools/schermafdrukken.py::Draai.zoek",
-      "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
-      "leeravontuur/terminal/nepscherm.py::NepScherm.zoek"
-     ],
-     "candidates_count": 3
-    }
-   ],
-   "external_calls": [".group", "re.search"],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [608, 621],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('klokvenster')"],
-   "docstring": "Het klokvenster (tkinter) kan tmux niet fotograferen: het beeld komt uit dezelfde vormen (venster/klokbeeld.py).",
-   "explanation": "Scenario 'klokvenster': Cannot photograph the tkinter window with tmux: draws two SVG images of the clock window from klokbeeld.vormen/naar_svg (reading, and setting with the correct hands in green) into the handbook images folder.",
-   "calls": [
-    {"target": "leeravontuur/venster/klokbeeld.py::naar_svg", "lines": [619]},
-    {"target": "leeravontuur/venster/klokbeeld.py::vormen", "lines": [613, 614]}
-   ],
-   "unresolved_calls": [],
-   "external_calls": [".write_text", "print"],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [625, 629],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('klok-ascii', argumenten=['--a…"],
-   "docstring": "",
-   "explanation": "Scenario 'klok-ascii': Starts with --ascii and photographs the clock in characters (# hour hand, * minute hand).",
-   "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [626]}
-   ],
-   "unresolved_calls": [
-    {
-     "expr": "d.foto",
-     "lines": [629],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
+    {"expr": "d.toets", "lines": [599], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [627],
+     "lines": [597],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [628],
+     "lines": [598],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -2551,22 +2494,89 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [633, 639],
+   "lines": [604, 612],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
-   "decorators": ["scenario('tijd-geld')"],
+   "decorators": ["scenario('klok-woorden-fout')"],
    "docstring": "",
-   "explanation": "Scenario 'tijd-geld': Money: photographs a change question and its explanation.",
+   "explanation": "Scenario 'klok-woorden-fout': Clock in words: reads 'half vier' as 'half vijf' and photographs the explanation about 'half'.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [638]},
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [611]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [607]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [610]},
+    {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_tekst", "lines": [611]},
+    {"target": "leeravontuur/kern/wiskunde/klok.py::lees_woorden", "lines": [611]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [612],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.wacht",
+     "lines": [608],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.zoek",
+     "lines": [609],
+     "candidates": [
+      "docs/tools/schermafdrukken.py::Draai.zoek",
+      "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
+      "leeravontuur/terminal/nepscherm.py::NepScherm.zoek"
+     ],
+     "candidates_count": 3
+    }
+   ],
+   "external_calls": [".group", "re.search"],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [616, 629],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('klokvenster')"],
+   "docstring": "Het klokvenster (tkinter) kan tmux niet fotograferen: het beeld komt uit dezelfde vormen (venster/klokbeeld.py).",
+   "explanation": "Scenario 'klokvenster': Cannot photograph the tkinter window with tmux: draws two SVG images of the clock window from klokbeeld.vormen/naar_svg (reading, and setting with the correct hands in green) into the handbook images folder.",
+   "calls": [
+    {"target": "leeravontuur/venster/klokbeeld.py::naar_svg", "lines": [627]},
+    {"target": "leeravontuur/venster/klokbeeld.py::vormen", "lines": [621, 622]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".write_text", "print"],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [633, 637],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('klok-ascii', argumenten=['--a…"],
+   "docstring": "",
+   "explanation": "Scenario 'klok-ascii': Starts with --ascii and photographs the clock in characters (# hour hand, * minute hand).",
+   "calls": [
     {"target": "docs/tools/scenarios.py::oefen", "lines": [634]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [637, 639],
+     "lines": [637],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
@@ -2595,7 +2605,51 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [643, 647],
+   "lines": [641, 647],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('tijd-geld')"],
+   "docstring": "",
+   "explanation": "Scenario 'tijd-geld': Money: photographs a change question and its explanation.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [646]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [642]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [645, 647],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.wacht",
+     "lines": [643],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.zoek",
+     "lines": [644],
+     "candidates": [
+      "docs/tools/schermafdrukken.py::Draai.zoek",
+      "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
+      "leeravontuur/terminal/nepscherm.py::NepScherm.zoek"
+     ],
+     "candidates_count": 3
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [651, 655],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2604,19 +2658,19 @@
    "docstring": "",
    "explanation": "Scenario 'tijd-snelheid': Speed at a higher level: photographs a question.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [646]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [644]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [654]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [652]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [647],
+     "lines": [655],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [645],
+     "lines": [653],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -2629,7 +2683,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [653, 659],
+   "lines": [661, 667],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2638,25 +2692,25 @@
    "docstring": "",
    "explanation": "Scenario 'meetkunde-rooster': Perimeter on the cm² grid: photographs the grid and the checked result with the outline marked.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [658]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [654]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [666]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [662]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [657, 659],
+     "lines": [665, 667],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [655],
+     "lines": [663],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [656],
+     "lines": [664],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -2673,7 +2727,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [663, 667],
+   "lines": [671, 675],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2682,57 +2736,12 @@
    "docstring": "",
    "explanation": "Scenario 'meetkunde-driehoek': Triangle with half cells: photographs the grid.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [664]}
-   ],
-   "unresolved_calls": [
-    {
-     "expr": "d.foto",
-     "lines": [667],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
-     "candidates_count": 1
-    },
-    {
-     "expr": "d.wacht",
-     "lines": [665],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
-     "candidates_count": 1
-    },
-    {
-     "expr": "d.zoek",
-     "lines": [666],
-     "candidates": [
-      "docs/tools/schermafdrukken.py::Draai.zoek",
-      "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
-      "leeravontuur/terminal/nepscherm.py::NepScherm.zoek"
-     ],
-     "candidates_count": 3
-    }
-   ],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [671, 676],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('meetkunde-formules')"],
-   "docstring": "",
-   "explanation": "Scenario 'meetkunde-formules': Formulas (circle) at a higher level: photographs a question.",
-   "calls": [
-    {"target": "docs/tools/scenarios.py::_opnieuw", "lines": [674]},
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [675]},
     {"target": "docs/tools/scenarios.py::oefen", "lines": [672]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [676],
+     "lines": [675],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
@@ -2761,7 +2770,52 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [680, 686],
+   "lines": [679, 684],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('meetkunde-formules')"],
+   "docstring": "",
+   "explanation": "Scenario 'meetkunde-formules': Formulas (circle) at a higher level: photographs a question.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::_opnieuw", "lines": [682]},
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [683]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [680]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [684],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.wacht",
+     "lines": [681],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.zoek",
+     "lines": [682],
+     "candidates": [
+      "docs/tools/schermafdrukken.py::Draai.zoek",
+      "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
+      "leeravontuur/terminal/nepscherm.py::NepScherm.zoek"
+     ],
+     "candidates_count": 3
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [688, 694],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2770,25 +2824,25 @@
    "docstring": "",
    "explanation": "Scenario 'meetkunde-hoek': What kind of angle: photographs the question and the checked explanation.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [685]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [681]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [693]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [689]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [684, 686],
+     "lines": [692, 694],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [682],
+     "lines": [690],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [683],
+     "lines": [691],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -2805,7 +2859,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [690, 694],
+   "lines": [698, 702],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -2814,59 +2868,15 @@
    "docstring": "",
    "explanation": "Scenario 'meetkunde-schatkaart': Treasure map: photographs the map question.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [691]}
-   ],
-   "unresolved_calls": [
-    {
-     "expr": "d.foto",
-     "lines": [694],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
-     "candidates_count": 1
-    },
-    {
-     "expr": "d.wacht",
-     "lines": [692],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
-     "candidates_count": 1
-    },
-    {
-     "expr": "d.zoek",
-     "lines": [693],
-     "candidates": [
-      "docs/tools/schermafdrukken.py::Draai.zoek",
-      "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
-      "leeravontuur/terminal/nepscherm.py::NepScherm.zoek"
-     ],
-     "candidates_count": 3
-    }
-   ],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [698, 703],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('meetkunde-kruisje')"],
-   "docstring": "",
-   "explanation": "Scenario 'meetkunde-kruisje': Placing the cross with arrows or a click: photographs it.",
-   "calls": [
     {"target": "docs/tools/scenarios.py::oefen", "lines": [699]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [703],
+     "lines": [702],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [702], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
      "lines": [700],
@@ -2892,35 +2902,34 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [707, 712],
+   "lines": [706, 711],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
-   "decorators": ["scenario('meetkunde-assen')"],
+   "decorators": ["scenario('meetkunde-kruisje')"],
    "docstring": "",
-   "explanation": "Scenario 'meetkunde-assen': Coordinate system (first year of secondary school): photographs it.",
+   "explanation": "Scenario 'meetkunde-kruisje': Placing the cross with arrows or a click: photographs it.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::_opnieuw", "lines": [710]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [708]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [707]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [712],
+     "lines": [711],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [711], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [710], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [709],
+     "lines": [708],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [710],
+     "lines": [709],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -2937,17 +2946,17 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [716, 720],
+   "lines": [715, 720],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
-   "decorators": ["scenario('meetkunde-schaal')"],
+   "decorators": ["scenario('meetkunde-assen')"],
    "docstring": "",
-   "explanation": "Scenario 'meetkunde-schaal': Scale at a higher level: photographs a question.",
+   "explanation": "Scenario 'meetkunde-assen': Coordinate system (first year of secondary school): photographs it.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [719]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [717]}
+    {"target": "docs/tools/scenarios.py::_opnieuw", "lines": [718]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [716]}
    ],
    "unresolved_calls": [
     {
@@ -2956,11 +2965,22 @@
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
+    {"expr": "d.toets", "lines": [719], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [718],
+     "lines": [717],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
+    },
+    {
+     "expr": "d.zoek",
+     "lines": [718],
+     "candidates": [
+      "docs/tools/schermafdrukken.py::Draai.zoek",
+      "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
+      "leeravontuur/terminal/nepscherm.py::NepScherm.zoek"
+     ],
+     "candidates_count": 3
     }
    ],
    "external_calls": [],
@@ -2971,21 +2991,22 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [724, 727],
+   "lines": [724, 728],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
-   "decorators": ["scenario('meetkunde-spiegelen')"],
+   "decorators": ["scenario('meetkunde-schaal')"],
    "docstring": "",
-   "explanation": "Scenario 'meetkunde-spiegelen': Free practice of Spiegelen: photographs colouring the cells on the other side of the mirror axis.",
+   "explanation": "Scenario 'meetkunde-schaal': Scale at a higher level: photographs a question.",
    "calls": [
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [727]},
     {"target": "docs/tools/scenarios.py::oefen", "lines": [725]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [727],
+     "lines": [728],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
@@ -3004,28 +3025,27 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [731, 736],
+   "lines": [732, 735],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
-   "decorators": ["scenario('meetkunde-figuren')"],
+   "decorators": ["scenario('meetkunde-spiegelen')"],
    "docstring": "",
-   "explanation": "Scenario 'meetkunde-figuren': Free practice of Figuren: photographs a question, answers 1 and photographs the marked answer.",
+   "explanation": "Scenario 'meetkunde-spiegelen': Free practice of Spiegelen: photographs colouring the cells on the other side of the mirror axis.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [735]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [732]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [733]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [734, 736],
+     "lines": [735],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [733],
+     "lines": [734],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3038,7 +3058,41 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [740, 744],
+   "lines": [739, 744],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('meetkunde-figuren')"],
+   "docstring": "",
+   "explanation": "Scenario 'meetkunde-figuren': Free practice of Figuren: photographs a question, answers 1 and photographs the marked answer.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [743]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [740]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [742, 744],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.wacht",
+     "lines": [741],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [748, 752],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3047,19 +3101,19 @@
    "docstring": "",
    "explanation": "Scenario 'meetkunde-spiekbrief': Opens the Meetkunde cheat sheet and photographs it.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::wiskunde", "lines": [741]}
+    {"target": "docs/tools/scenarios.py::wiskunde", "lines": [749]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [744],
+     "lines": [752],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [742], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [750], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [743],
+     "lines": [751],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3072,7 +3126,7 @@
    "name": "verhaal",
    "qualname": "verhaal",
    "kind": "function",
-   "lines": [749, 755],
+   "lines": [757, 763],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3081,21 +3135,21 @@
    "docstring": "De tekst in het kader 'Het verhaal' als één regel.",
    "explanation": "The story text of a word problem, read from the framed lines of the screen as one line.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [751]}
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [759]}
    ],
    "unresolved_calls": [],
    "external_calls": ["any", "enumerate", "next"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::_", "lines": [817, 836]},
-    {"caller": "docs/tools/scenarios.py::wisselgeld_vraag", "lines": [771]}
+    {"caller": "docs/tools/scenarios.py::_", "lines": [825, 844]},
+    {"caller": "docs/tools/scenarios.py::wisselgeld_vraag", "lines": [779]}
    ]
   },
   {
    "name": "getal",
    "qualname": "getal",
    "kind": "function",
-   "lines": [758, 759],
+   "lines": [766, 767],
    "params": [
     {"name": "t", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3108,14 +3162,14 @@
    "external_calls": ["float"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::wisselgeld_vraag", "lines": [774]}
+    {"caller": "docs/tools/scenarios.py::wisselgeld_vraag", "lines": [782]}
    ]
   },
   {
    "name": "bedrag",
    "qualname": "bedrag",
    "kind": "function",
-   "lines": [762, 763],
+   "lines": [770, 771],
    "params": [
     {"name": "x", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3128,14 +3182,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::_", "lines": [792, 793, 797, 799, 800, 808]}
+    {"caller": "docs/tools/scenarios.py::_", "lines": [800, 801, 805, 807, 808, 816]}
    ]
   },
   {
    "name": "wisselgeld_vraag",
    "qualname": "wisselgeld_vraag",
    "kind": "function",
-   "lines": [766, 776],
+   "lines": [774, 784],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3144,24 +3198,24 @@
    "docstring": "Vrij oefenen op Normaal tot er een wisselgeld-vraagstuk zonder overbodig gegeven staat: (a, p, b).",
    "explanation": "Free-practices word problems until a change-giving problem without extra givens appears and returns (count, unit price, amount paid); raises RuntimeError after 300 tries.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::getal", "lines": [774]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [768]},
-    {"target": "docs/tools/scenarios.py::verhaal", "lines": [771]}
+    {"target": "docs/tools/scenarios.py::getal", "lines": [782]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [776]},
+    {"target": "docs/tools/scenarios.py::verhaal", "lines": [779]}
    ],
    "unresolved_calls": [
-    {"expr": "d.toets", "lines": [775], "candidates": [], "candidates_count": 25}
+    {"expr": "d.toets", "lines": [783], "candidates": [], "candidates_count": 25}
    ],
    "external_calls": [".group", "RuntimeError", "int", "len", "range", "re.findall", "re.search", "time.sleep"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::_", "lines": [781, 806]}
+    {"caller": "docs/tools/scenarios.py::_", "lines": [789, 814]}
    ]
   },
   {
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [780, 801],
+   "lines": [788, 809],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3170,21 +3224,21 @@
    "docstring": "",
    "explanation": "Scenario 'vraagstukken-stappen': Word problem in four steps: photographs the start, step 1 (givens marked, what is asked), steps 2-3 (plan and klad checked per line), three tips with F1, and the worked solution after checking. Uses wisselgeld_vraag to find a suitable problem and computes the answers.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [800]},
-    {"target": "docs/tools/scenarios.py::bedrag", "lines": [792, 793, 797, 799, 800]},
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [785]},
-    {"target": "docs/tools/scenarios.py::wisselgeld_vraag", "lines": [781]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [808]},
+    {"target": "docs/tools/scenarios.py::bedrag", "lines": [800, 801, 805, 807, 808]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [793]},
+    {"target": "docs/tools/scenarios.py::wisselgeld_vraag", "lines": [789]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [782, 789, 794, 796, 801],
+     "lines": [790, 797, 802, 804, 809],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.toets",
-     "lines": [783, 787, 788, 790, 792, 793, 795, 798, 799],
+     "lines": [791, 795, 796, 798, 800, 801, 803, 806, 807],
      "candidates": [],
      "candidates_count": 25
     }
@@ -3197,7 +3251,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [805, 809],
+   "lines": [813, 817],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3206,18 +3260,18 @@
    "docstring": "",
    "explanation": "Scenario 'vraagstukken-tweede-kans': Gives the immediate answer to a problem that is an intermediate result: photographs the hint and the request to make a klad.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [808]},
-    {"target": "docs/tools/scenarios.py::bedrag", "lines": [808]},
-    {"target": "docs/tools/scenarios.py::wisselgeld_vraag", "lines": [806]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [816]},
+    {"target": "docs/tools/scenarios.py::bedrag", "lines": [816]},
+    {"target": "docs/tools/scenarios.py::wisselgeld_vraag", "lines": [814]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [809],
+     "lines": [817],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [807], "candidates": [], "candidates_count": 25}
+    {"expr": "d.toets", "lines": [815], "candidates": [], "candidates_count": 25}
    ],
    "external_calls": [],
    "dynamic": [],
@@ -3227,7 +3281,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [813, 827],
+   "lines": [821, 835],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3236,18 +3290,18 @@
    "docstring": "",
    "explanation": "Scenario 'vraagstukken-tegels': Tiles problem answered with the perimeter instead of the area: photographs the hint.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [826]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [814]},
-    {"target": "docs/tools/scenarios.py::verhaal", "lines": [817]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [834]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [822]},
+    {"target": "docs/tools/scenarios.py::verhaal", "lines": [825]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [827],
+     "lines": [835],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [821, 825], "candidates": [], "candidates_count": 25}
+    {"expr": "d.toets", "lines": [829, 833], "candidates": [], "candidates_count": 25}
    ],
    "external_calls": [".groups", "RuntimeError", "int", "range", "re.search", "str", "time.sleep"],
    "dynamic": [],
@@ -3257,7 +3311,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [831, 853],
+   "lines": [839, 861],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3266,21 +3320,21 @@
    "docstring": "",
    "explanation": "Scenario 'vraagstukken-tijd': Time problem answered as if an hour had 100 minutes: photographs the klad hint, then clock times in the klad.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [833]},
-    {"target": "docs/tools/scenarios.py::verhaal", "lines": [836]},
-    {"target": "leeravontuur/kern/wiskunde/grootheden.py::duur_tekst", "lines": [852]},
-    {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_tekst", "lines": [852]},
-    {"target": "leeravontuur/kern/wiskunde/grootheden.py::lees_duur", "lines": [844]},
-    {"target": "leeravontuur/kern/wiskunde/grootheden.py::lees_klok", "lines": [839, 844]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [841]},
+    {"target": "docs/tools/scenarios.py::verhaal", "lines": [844]},
+    {"target": "leeravontuur/kern/wiskunde/grootheden.py::duur_tekst", "lines": [860]},
+    {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_tekst", "lines": [860]},
+    {"target": "leeravontuur/kern/wiskunde/grootheden.py::lees_duur", "lines": [852]},
+    {"target": "leeravontuur/kern/wiskunde/grootheden.py::lees_klok", "lines": [847, 852]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [851, 853],
+     "lines": [859, 861],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [841, 849, 850, 852], "candidates": [], "candidates_count": 25}
+    {"expr": "d.toets", "lines": [849, 857, 858, 860], "candidates": [], "candidates_count": 25}
    ],
    "external_calls": ["RuntimeError", "divmod", "int", "len", "range", "re.findall", "re.search", "time.sleep"],
    "dynamic": [],
@@ -3290,7 +3344,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [857, 865],
+   "lines": [865, 873],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3299,17 +3353,17 @@
    "docstring": "",
    "explanation": "Scenario 'vraagstukken-speurneus': Speurneus (find the wrong line): photographs it.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [858]},
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [861]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [866]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [869]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [865],
+     "lines": [873],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [863, 864], "candidates": [], "candidates_count": 25}
+    {"expr": "d.toets", "lines": [871, 872], "candidates": [], "candidates_count": 25}
    ],
    "external_calls": ["range", "re.search", "time.sleep"],
    "dynamic": [],
@@ -3319,7 +3373,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [869, 876],
+   "lines": [877, 884],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3328,17 +3382,17 @@
    "docstring": "",
    "explanation": "Scenario 'vraagstukken-kan': 'Can that be right?' estimation question: photographs it.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [870]},
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [873]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [878]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [881]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [876],
+     "lines": [884],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [875], "candidates": [], "candidates_count": 25}
+    {"expr": "d.toets", "lines": [883], "candidates": [], "candidates_count": 25}
    ],
    "external_calls": ["range", "time.sleep"],
    "dynamic": [],
@@ -3348,7 +3402,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [880, 885],
+   "lines": [888, 893],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3357,19 +3411,19 @@
    "docstring": "",
    "explanation": "Scenario 'vraagstukken-verhoudingen': Free practice of Verhoudingen: photographs a ratio table, answers 1 and photographs the marked answer.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [884]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [881]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [892]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [889]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [883, 885],
+     "lines": [891, 893],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [882],
+     "lines": [890],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3382,7 +3436,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [889, 893],
+   "lines": [897, 901],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3391,19 +3445,19 @@
    "docstring": "",
    "explanation": "Scenario 'vraagstukken-spiekbrief': Opens the Vraagstukken cheat sheet and photographs it.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::wiskunde", "lines": [890]}
+    {"target": "docs/tools/scenarios.py::wiskunde", "lines": [898]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [893],
+     "lines": [901],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [891], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [899], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [892],
+     "lines": [900],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3416,7 +3470,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [899, 904],
+   "lines": [907, 912],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3425,19 +3479,19 @@
    "docstring": "",
    "explanation": "Scenario 'data-grafieken': Free practice of tables and graphs: photographs reading a graph, answers 1 and photographs the marked answer.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [903]},
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [900]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [911]},
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [908]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [902, 904],
+     "lines": [910, 912],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [901],
+     "lines": [909],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3450,7 +3504,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [908, 911],
+   "lines": [916, 919],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3459,40 +3513,7 @@
    "docstring": "",
    "explanation": "Scenario 'data-kans': Free practice of Kans: photographs a certain/possible/impossible question.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [909]}
-   ],
-   "unresolved_calls": [
-    {
-     "expr": "d.foto",
-     "lines": [911],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
-     "candidates_count": 1
-    },
-    {
-     "expr": "d.wacht",
-     "lines": [910],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
-     "candidates_count": 1
-    }
-   ],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [915, 919],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('data-logica')"],
-   "docstring": "",
-   "explanation": "Scenario 'data-logica': Free practice of sorting and logic: searches for a Venn diagram and photographs it.",
-   "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [916]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [917]}
    ],
    "unresolved_calls": [
     {
@@ -3503,13 +3524,46 @@
     },
     {
      "expr": "d.wacht",
-     "lines": [917],
+     "lines": [918],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [923, 927],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('data-logica')"],
+   "docstring": "",
+   "explanation": "Scenario 'data-logica': Free practice of sorting and logic: searches for a Venn diagram and photographs it.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [924]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [927],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.wacht",
+     "lines": [925],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [918],
+     "lines": [926],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -3526,7 +3580,7 @@
    "name": "tafel_antwoord",
    "qualname": "tafel_antwoord",
    "kind": "function",
-   "lines": [924, 927],
+   "lines": [932, 935],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3535,20 +3589,20 @@
    "docstring": "",
    "explanation": "Solves the arithmetic question on screen (× : + −) and returns the answer as text.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [925]}
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [933]}
    ],
    "unresolved_calls": [],
    "external_calls": [".group", "int", "re.search", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::_", "lines": [939]}
+    {"caller": "docs/tools/scenarios.py::_", "lines": [947]}
    ]
   },
   {
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [931, 941],
+   "lines": [939, 949],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3557,21 +3611,21 @@
    "docstring": "",
    "explanation": "Scenario 'snelrekenen': Speed arithmetic: photographs the menu, the 60 seconds / 20 sums choice, a running 20-sum round (answers computed with tafel_antwoord) and the result with the record.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [939]},
-    {"target": "docs/tools/scenarios.py::tafel_antwoord", "lines": [939]},
-    {"target": "docs/tools/scenarios.py::wiskunde", "lines": [932]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [947]},
+    {"target": "docs/tools/scenarios.py::tafel_antwoord", "lines": [947]},
+    {"target": "docs/tools/scenarios.py::wiskunde", "lines": [940]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [933, 938, 941],
+     "lines": [941, 946, 949],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [934], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [942], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [935],
+     "lines": [943],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3584,7 +3638,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [945, 951],
+   "lines": [953, 959],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3596,14 +3650,14 @@
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [948, 951],
+     "lines": [956, 959],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [946, 949], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [954, 957], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [947, 950],
+     "lines": [955, 958],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3616,7 +3670,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [955, 960],
+   "lines": [963, 968],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3628,14 +3682,14 @@
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [960],
+     "lines": [968],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [956, 958], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [964, 966], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [957, 959],
+     "lines": [965, 967],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3648,7 +3702,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [964, 980],
+   "lines": [972, 988],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3657,20 +3711,20 @@
    "docstring": "",
    "explanation": "Scenario 'avatar': Avatar hub, shop, hats shelf, the buy question and a successful purchase.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::antwoord", "lines": [978]},
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [977]}
+    {"target": "docs/tools/scenarios.py::antwoord", "lines": [986]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [985]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [967, 970, 973, 976, 980],
+     "lines": [975, 978, 981, 984, 988],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [965, 968, 971, 974], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [973, 976, 979, 982], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [966, 969],
+     "lines": [974, 977],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3683,7 +3737,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [984, 993],
+   "lines": [992, 1001],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3695,14 +3749,14 @@
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [990, 993],
+     "lines": [998, 1001],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [985, 987, 989, 991], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [993, 995, 997, 999], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [986, 988],
+     "lines": [994, 996],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3715,7 +3769,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [997, 1002],
+   "lines": [1005, 1010],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3727,14 +3781,14 @@
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1002],
+     "lines": [1010],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [998, 1000], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1006, 1008], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [999, 1001],
+     "lines": [1007, 1009],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3747,26 +3801,26 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1006, 1012],
+   "lines": [1014, 1017],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
-   "decorators": ["scenario('zeg-het-ons')"],
+   "decorators": ["scenario('voor-jou')"],
    "docstring": "",
-   "explanation": "Scenario 'zeg-het-ons': Writes a remark through 'Zeg het ons' and photographs the form and the thank-you.",
+   "explanation": "Scenario 'voor-jou': opens Voor jou (choice 2 of the main menu) and captures the list of suggestions.",
    "calls": [],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1010, 1012],
+     "lines": [1017],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [1007, 1009, 1011], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1015], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [1008],
+     "lines": [1016],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3779,7 +3833,7 @@
    "name": "ouderdeel",
    "qualname": "ouderdeel",
    "kind": "function",
-   "lines": [1015, 1025],
+   "lines": [1020, 1030],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null},
     {"name": "keuze", "kind": "positional", "default": "None", "annotation": null}
@@ -3790,10 +3844,10 @@
    "explanation": "Navigates from the start screen to the parent password prompt.",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "d.toets", "lines": [1017, 1019, 1023, 1025], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1022, 1024, 1028, 1030], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [1018, 1020, 1024],
+     "lines": [1023, 1025, 1029],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3801,14 +3855,14 @@
    "external_calls": ["str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::_", "lines": [1030, 1039, 1059, 1068, 1077, 1088, 1097]}
+    {"caller": "docs/tools/scenarios.py::_", "lines": [1035, 1044, 1064, 1073, 1082, 1093, 1102, 1109, 1122]}
    ]
   },
   {
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1029, 1034],
+   "lines": [1034, 1039],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3817,19 +3871,19 @@
    "docstring": "",
    "explanation": "Scenario 'ouder-menu': Parent area: photographs the password prompt and the parent menu (uses ouderdeel()).",
    "calls": [
-    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1030]}
+    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1035]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1031, 1034],
+     "lines": [1036, 1039],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [1032], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1037], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [1033],
+     "lines": [1038],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3842,7 +3896,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1038, 1054],
+   "lines": [1043, 1059],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3851,19 +3905,19 @@
    "docstring": "",
    "explanation": "Scenario 'ouder-rapport': Parent area: period choice, a report, the per-topic report, the calendar and an export.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1039]}
+    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1044]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1043, 1046, 1048, 1051, 1054],
+     "lines": [1048, 1051, 1053, 1056, 1059],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [1041, 1044, 1047, 1049, 1052], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1046, 1049, 1052, 1054, 1057], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [1040, 1042],
+     "lines": [1045, 1047],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3876,7 +3930,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1058, 1063],
+   "lines": [1063, 1068],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3885,19 +3939,19 @@
    "docstring": "",
    "explanation": "Scenario 'ouder-antwoorden': Opens the parents' part for the first child and photographs the latest answers.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1059]}
+    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1064]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1063],
+     "lines": [1068],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [1061], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1066], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [1060, 1062],
+     "lines": [1065, 1067],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3910,7 +3964,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1067, 1072],
+   "lines": [1072, 1077],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3919,19 +3973,19 @@
    "docstring": "",
    "explanation": "Scenario 'ouder-kinderen': Parent area: the settings of one child.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1068]}
+    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1073]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1072],
+     "lines": [1077],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [1070], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1075], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [1069, 1071],
+     "lines": [1074, 1076],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3944,7 +3998,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1076, 1083],
+   "lines": [1081, 1088],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3953,19 +4007,19 @@
    "docstring": "",
    "explanation": "Scenario 'opties': Photographs the old options screen.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1077]}
+    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1082]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1083],
+     "lines": [1088],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [1079, 1081], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1084, 1086], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [1078, 1080, 1082],
+     "lines": [1083, 1085, 1087],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -3978,7 +4032,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1087, 1092],
+   "lines": [1092, 1097],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -3987,19 +4041,19 @@
    "docstring": "",
    "explanation": "Scenario 'ouder-punten': Parent area: the points log.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1088]}
+    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1093]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1092],
+     "lines": [1097],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [1090], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1095], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [1089],
+     "lines": [1094],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -4012,7 +4066,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1096, 1099],
+   "lines": [1101, 1104],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4021,14 +4075,168 @@
    "docstring": "",
    "explanation": "Scenario 'ouder-opmerkingen': Parent area: the remarks from 'Zeg het ons'.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1097]}
+    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1102]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1099],
+     "lines": [1104],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
+    }
+   ],
+   "external_calls": ["time.sleep"],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1108, 1117],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('ouder-gebruik', kind=False)"],
+   "docstring": "",
+   "explanation": "The Gebruik screen in a report.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1109]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [1117],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {"expr": "d.toets", "lines": [1111, 1113, 1115], "candidates": [], "candidates_count": 25},
+    {
+     "expr": "d.wacht",
+     "lines": [1110, 1112, 1116],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["time.sleep"],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1121, 1128],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('ouder-leerjaar', kind=False)"],
+   "docstring": "",
+   "explanation": "Leerjaar en niveau with the suggestions.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::ouderdeel", "lines": [1122]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [1128],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {"expr": "d.toets", "lines": [1124, 1126], "candidates": [], "candidates_count": 25},
+    {
+     "expr": "d.wacht",
+     "lines": [1123, 1125, 1127],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1132, 1157],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('welkom', kind=False, leeg=Tru…"],
+   "docstring": "De eerste start, met een lege gegevensmap.",
+   "explanation": "The first start with an empty data folder.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [1136, 1154, 1157],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.toets",
+     "lines": [1134, 1137, 1139, 1141, 1143, 1145, 1147, 1149, 1151, 1153, 1155],
+     "candidates": [],
+     "candidates_count": 25
+    },
+    {
+     "expr": "d.wacht",
+     "lines": [1135, 1138, 1140, 1142, 1144, 1146, 1148, 1150, 1152, 1156],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1161, 1185],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('melden')"],
+   "docstring": "",
+   "explanation": "F12 in the middle of an exercise.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::wiskunde", "lines": [1162]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [1169, 1181, 1185],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.toets",
+     "lines": [1163, 1165, 1167, 1170, 1173, 1175, 1177, 1179, 1182, 1184],
+     "candidates": [],
+     "candidates_count": 25
+    },
+    {
+     "expr": "d.wacht",
+     "lines": [1164, 1168, 1171, 1174, 1176, 1178, 1180, 1183],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.zoek",
+     "lines": [1166],
+     "candidates": [
+      "docs/tools/schermafdrukken.py::Draai.zoek",
+      "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
+      "leeravontuur/terminal/nepscherm.py::NepScherm.zoek"
+     ],
+     "candidates_count": 3
     }
    ],
    "external_calls": ["time.sleep"],
@@ -4039,7 +4247,7 @@
    "name": "thema_beeld",
    "qualname": "thema_beeld",
    "kind": "function",
-   "lines": [1102, 1110],
+   "lines": [1188, 1196],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null},
     {"name": "naam", "kind": "positional", "default": null, "annotation": null},
@@ -4050,317 +4258,17 @@
    "docstring": "",
    "explanation": "Starts a fraction-bar question, shades the needed pieces and photographs the screen in the started theme, for the colour themes.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::oefen", "lines": [1103]},
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1106]}
+    {"target": "docs/tools/scenarios.py::oefen", "lines": [1189]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1192]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1110],
+     "lines": [1196],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [1108, 1109], "candidates": [], "candidates_count": 25},
-    {
-     "expr": "d.wacht",
-     "lines": [1104],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
-     "candidates_count": 1
-    },
-    {
-     "expr": "d.zoek",
-     "lines": [1105],
-     "candidates": [
-      "docs/tools/schermafdrukken.py::Draai.zoek",
-      "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
-      "leeravontuur/terminal/nepscherm.py::NepScherm.zoek"
-     ],
-     "candidates_count": 3
-    }
-   ],
-   "external_calls": [".group", "int", "range", "re.search"],
-   "dynamic": [],
-   "called_by": [
-    {"caller": "docs/tools/scenarios.py::_", "lines": [1115, 1120, 1125, 1130, 1135, 1140]}
-   ]
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [1114, 1115],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('start-standaard')"],
-   "docstring": "",
-   "explanation": "Scenario 'start-standaard': Photographs the default theme through thema_beeld.",
-   "calls": [
-    {"target": "docs/tools/scenarios.py::thema_beeld", "lines": [1115]}
-   ],
-   "unresolved_calls": [],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [1119, 1120],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('start-kleurenblind', argument…"],
-   "docstring": "",
-   "explanation": "Scenario 'start-kleurenblind': Photographs the theme started with --kleurenblind.",
-   "calls": [
-    {"target": "docs/tools/scenarios.py::thema_beeld", "lines": [1120]}
-   ],
-   "unresolved_calls": [],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [1124, 1125],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('start-blauw-geel', argumenten…"],
-   "docstring": "",
-   "explanation": "Scenario 'start-blauw-geel': Photographs the theme started with --kleurenblind blauw-geel.",
-   "calls": [
-    {"target": "docs/tools/scenarios.py::thema_beeld", "lines": [1125]}
-   ],
-   "unresolved_calls": [],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [1129, 1130],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('start-contrast', argumenten=[…"],
-   "docstring": "",
-   "explanation": "Scenario 'start-contrast': Photographs the theme started with --contrast.",
-   "calls": [
-    {"target": "docs/tools/scenarios.py::thema_beeld", "lines": [1130]}
-   ],
-   "unresolved_calls": [],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [1134, 1135],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('start-geen-kleur', argumenten…"],
-   "docstring": "",
-   "explanation": "Scenario 'start-geen-kleur': Photographs the theme started with --geen-kleur.",
-   "calls": [
-    {"target": "docs/tools/scenarios.py::thema_beeld", "lines": [1135]}
-   ],
-   "unresolved_calls": [],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [1139, 1140],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('start-ascii', argumenten=['--…"],
-   "docstring": "",
-   "explanation": "Scenario 'start-ascii': Photographs the theme started with --ascii.",
-   "calls": [
-    {"target": "docs/tools/scenarios.py::thema_beeld", "lines": [1140]}
-   ],
-   "unresolved_calls": [],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [1144, 1147],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('start-ouder', argumenten=['--…"],
-   "docstring": "",
-   "explanation": "Scenario 'start-ouder': Starts with --ouder (no child) and photographs the parent password screen directly.",
-   "calls": [],
-   "unresolved_calls": [
-    {
-     "expr": "d.foto",
-     "lines": [1147],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
-     "candidates_count": 1
-    },
-    {"expr": "d.toets", "lines": [1145], "candidates": [], "candidates_count": 25},
-    {
-     "expr": "d.wacht",
-     "lines": [1146],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
-     "candidates_count": 1
-    }
-   ],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "taal",
-   "qualname": "taal",
-   "kind": "function",
-   "lines": [1152, 1163],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null},
-    {"name": "domein", "kind": "positional", "default": null, "annotation": null},
-    {"name": "onderwerp", "kind": "positional", "default": null, "annotation": null},
-    {"name": "niveau", "kind": "positional", "default": "2", "annotation": null},
-    {"name": "vorm", "kind": "positional", "default": "'v'", "annotation": null}
-   ],
-   "returns": null,
-   "decorators": [],
-   "docstring": "Hoofdmenu → Taal → domein → onderwerp (plaats in het menu) → vrij oefenen (\"v\"; Teksten lezen heeft alleen een reeks: \"Enter\") → niveau.",
-   "explanation": "Main menu → Taal → domain → topic (by place) → free practice or a series → level.",
-   "calls": [],
-   "unresolved_calls": [
-    {"expr": "d.toets", "lines": [1155, 1157, 1159, 1160, 1162], "candidates": [], "candidates_count": 25},
-    {
-     "expr": "d.wacht",
-     "lines": [1156, 1158, 1161],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
-     "candidates_count": 1
-    }
-   ],
-   "external_calls": ["str", "time.sleep"],
-   "dynamic": [],
-   "called_by": [
-    {
-     "caller": "docs/tools/scenarios.py::_",
-     "lines": [1168, 1182, 1189, 1197, 1205, 1213, 1220, 1230, 1238, 1264, 1272, 1279]
-    }
-   ]
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [1167, 1177],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('taal-zinsdelen')"],
-   "docstring": "",
-   "explanation": "Scenario 'taal-zinsdelen': Zinsdelen step by step: photographs finding the verb first, then searches for a sentence that doesn't start with it and photographs the misconception.",
-   "calls": [
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1174]},
-    {"target": "docs/tools/scenarios.py::taal", "lines": [1168]}
-   ],
-   "unresolved_calls": [
-    {
-     "expr": "d.foto",
-     "lines": [1170, 1177],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
-     "candidates_count": 1
-    },
-    {"expr": "d.toets", "lines": [1172, 1176], "candidates": [], "candidates_count": 25},
-    {
-     "expr": "d.wacht",
-     "lines": [1169],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
-     "candidates_count": 1
-    }
-   ],
-   "external_calls": ["range", "time.sleep"],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [1181, 1184],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('taal-soorten-zinnen')"],
-   "docstring": "",
-   "explanation": "Scenario 'taal-soorten-zinnen': Free practice of Soorten zinnen: photographs a question.",
-   "calls": [
-    {"target": "docs/tools/scenarios.py::taal", "lines": [1182]}
-   ],
-   "unresolved_calls": [
-    {
-     "expr": "d.foto",
-     "lines": [1184],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
-     "candidates_count": 1
-    },
-    {
-     "expr": "d.wacht",
-     "lines": [1183],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
-     "candidates_count": 1
-    }
-   ],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": []
-  },
-  {
-   "name": "_",
-   "qualname": "_",
-   "kind": "function",
-   "lines": [1188, 1192],
-   "params": [
-    {"name": "d", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": ["scenario('taal-zin-bouwen')"],
-   "docstring": "",
-   "explanation": "Scenario 'taal-zin-bouwen': Free practice of Zin bouwen: searches for a building question and photographs it.",
-   "calls": [
-    {"target": "docs/tools/scenarios.py::taal", "lines": [1189]}
-   ],
-   "unresolved_calls": [
-    {
-     "expr": "d.foto",
-     "lines": [1192],
-     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
-     "candidates_count": 1
-    },
+    {"expr": "d.toets", "lines": [1194, 1195], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
      "lines": [1190],
@@ -4378,6 +4286,28 @@
      "candidates_count": 3
     }
    ],
+   "external_calls": [".group", "int", "range", "re.search"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "docs/tools/scenarios.py::_", "lines": [1201, 1206, 1211, 1216, 1221, 1226]}
+   ]
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1200, 1201],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('start-standaard')"],
+   "docstring": "",
+   "explanation": "Scenario 'start-standaard': Photographs the default theme through thema_beeld.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::thema_beeld", "lines": [1201]}
+   ],
+   "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": []
@@ -4386,7 +4316,285 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1196, 1200],
+   "lines": [1205, 1206],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('start-kleurenblind', argument…"],
+   "docstring": "",
+   "explanation": "Scenario 'start-kleurenblind': Photographs the theme started with --kleurenblind.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::thema_beeld", "lines": [1206]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1210, 1211],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('start-blauw-geel', argumenten…"],
+   "docstring": "",
+   "explanation": "Scenario 'start-blauw-geel': Photographs the theme started with --kleurenblind blauw-geel.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::thema_beeld", "lines": [1211]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1215, 1216],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('start-contrast', argumenten=[…"],
+   "docstring": "",
+   "explanation": "Scenario 'start-contrast': Photographs the theme started with --contrast.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::thema_beeld", "lines": [1216]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1220, 1221],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('start-geen-kleur', argumenten…"],
+   "docstring": "",
+   "explanation": "Scenario 'start-geen-kleur': Photographs the theme started with --geen-kleur.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::thema_beeld", "lines": [1221]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1225, 1226],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('start-ascii', argumenten=['--…"],
+   "docstring": "",
+   "explanation": "Scenario 'start-ascii': Photographs the theme started with --ascii.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::thema_beeld", "lines": [1226]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1230, 1233],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('start-ouder', argumenten=['--…"],
+   "docstring": "",
+   "explanation": "Scenario 'start-ouder': Starts with --ouder (no child) and photographs the parent password screen directly.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [1233],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {"expr": "d.toets", "lines": [1231], "candidates": [], "candidates_count": 25},
+    {
+     "expr": "d.wacht",
+     "lines": [1232],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "taal",
+   "qualname": "taal",
+   "kind": "function",
+   "lines": [1238, 1249],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null},
+    {"name": "domein", "kind": "positional", "default": null, "annotation": null},
+    {"name": "onderwerp", "kind": "positional", "default": null, "annotation": null},
+    {"name": "niveau", "kind": "positional", "default": "2", "annotation": null},
+    {"name": "vorm", "kind": "positional", "default": "'v'", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Hoofdmenu → Taal → domein → onderwerp (plaats in het menu) → vrij oefenen (\"v\"; Teksten lezen heeft alleen een reeks: \"Enter\") → niveau.",
+   "explanation": "Main menu → Taal → domain → topic (by place) → free practice or a series → level.",
+   "calls": [],
+   "unresolved_calls": [
+    {"expr": "d.toets", "lines": [1241, 1243, 1245, 1246, 1248], "candidates": [], "candidates_count": 25},
+    {
+     "expr": "d.wacht",
+     "lines": [1242, 1244, 1247],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["str", "time.sleep"],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "docs/tools/scenarios.py::_",
+     "lines": [1254, 1268, 1275, 1283, 1291, 1299, 1306, 1316, 1324, 1350, 1358, 1365]
+    }
+   ]
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1253, 1263],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('taal-zinsdelen')"],
+   "docstring": "",
+   "explanation": "Scenario 'taal-zinsdelen': Zinsdelen step by step: photographs finding the verb first, then searches for a sentence that doesn't start with it and photographs the misconception.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1260]},
+    {"target": "docs/tools/scenarios.py::taal", "lines": [1254]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [1256, 1263],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {"expr": "d.toets", "lines": [1258, 1262], "candidates": [], "candidates_count": 25},
+    {
+     "expr": "d.wacht",
+     "lines": [1255],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["range", "time.sleep"],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1267, 1270],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('taal-soorten-zinnen')"],
+   "docstring": "",
+   "explanation": "Scenario 'taal-soorten-zinnen': Free practice of Soorten zinnen: photographs a question.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::taal", "lines": [1268]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [1270],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.wacht",
+     "lines": [1269],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1274, 1278],
+   "params": [
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": ["scenario('taal-zin-bouwen')"],
+   "docstring": "",
+   "explanation": "Scenario 'taal-zin-bouwen': Free practice of Zin bouwen: searches for a building question and photographs it.",
+   "calls": [
+    {"target": "docs/tools/scenarios.py::taal", "lines": [1275]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "d.foto",
+     "lines": [1278],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.wacht",
+     "lines": [1276],
+     "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "d.zoek",
+     "lines": [1277],
+     "candidates": [
+      "docs/tools/schermafdrukken.py::Draai.zoek",
+      "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
+      "leeravontuur/terminal/nepscherm.py::NepScherm.zoek"
+     ],
+     "candidates_count": 3
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_",
+   "qualname": "_",
+   "kind": "function",
+   "lines": [1282, 1286],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4395,19 +4603,19 @@
    "docstring": "",
    "explanation": "Scenario 'taal-werkwoordspelling': Tegenwoordige tijd step by step: presses F1 and photographs the question with a tip.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::taal", "lines": [1197]}
+    {"target": "docs/tools/scenarios.py::taal", "lines": [1283]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1200],
+     "lines": [1286],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [1199], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1285], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [1198],
+     "lines": [1284],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -4420,7 +4628,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1204, 1208],
+   "lines": [1290, 1294],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4429,24 +4637,24 @@
    "docstring": "",
    "explanation": "Scenario 'taal-alle-tijden': Free practice of Alle tijden: searches for 'Welke tijd' and photographs it.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::taal", "lines": [1205]}
+    {"target": "docs/tools/scenarios.py::taal", "lines": [1291]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1208],
+     "lines": [1294],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1206],
+     "lines": [1292],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [1207],
+     "lines": [1293],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -4463,7 +4671,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1212, 1215],
+   "lines": [1298, 1301],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4472,18 +4680,18 @@
    "docstring": "",
    "explanation": "Scenario 'taal-woordsoorten': Woordsoorten: photographs marking the word classes, step 1.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::taal", "lines": [1213]}
+    {"target": "docs/tools/scenarios.py::taal", "lines": [1299]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1215],
+     "lines": [1301],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1214],
+     "lines": [1300],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -4496,7 +4704,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1219, 1233],
+   "lines": [1305, 1319],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4505,25 +4713,25 @@
    "docstring": "",
    "explanation": "Scenario 'taal-spelling': Spelling: photographs the error hunter, goes back to the main menu and photographs another Spelling topic.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::taal", "lines": [1220, 1230]}
+    {"target": "docs/tools/scenarios.py::taal", "lines": [1306, 1316]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1223, 1233],
+     "lines": [1309, 1319],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [1224, 1226, 1228], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1310, 1312, 1314], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [1221, 1225, 1227, 1229, 1231],
+     "lines": [1307, 1311, 1313, 1315, 1317],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [1222, 1232],
+     "lines": [1308, 1318],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -4540,7 +4748,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1237, 1259],
+   "lines": [1323, 1345],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4549,25 +4757,25 @@
    "docstring": "",
    "explanation": "Scenario 'taal-woordenschat': Woordenschat: photographs synonyms and opposites, then plays a series (where the explanation stays until Enter) and photographs it.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1248]},
-    {"target": "docs/tools/scenarios.py::taal", "lines": [1238]}
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1334]},
+    {"target": "docs/tools/scenarios.py::taal", "lines": [1324]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1240, 1259],
+     "lines": [1326, 1345],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.toets",
-     "lines": [1241, 1243, 1245, 1249, 1255, 1257],
+     "lines": [1327, 1329, 1331, 1335, 1341, 1343],
      "candidates": [],
      "candidates_count": 25
     },
     {
      "expr": "d.wacht",
-     "lines": [1239, 1242, 1244, 1246, 1251, 1256],
+     "lines": [1325, 1328, 1330, 1332, 1337, 1342],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -4580,7 +4788,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1263, 1267],
+   "lines": [1349, 1353],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4589,24 +4797,24 @@
    "docstring": "",
    "explanation": "Scenario 'taal-woordenboek': Free practice of Alfabet en woordenboek: searches for 'tussen welke' and photographs it.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::taal", "lines": [1264]}
+    {"target": "docs/tools/scenarios.py::taal", "lines": [1350]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1267],
+     "lines": [1353],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1265],
+     "lines": [1351],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [1266],
+     "lines": [1352],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -4623,7 +4831,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1271, 1274],
+   "lines": [1357, 1360],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4632,18 +4840,18 @@
    "docstring": "",
    "explanation": "Scenario 'taal-lezen': Teksten lezen (a series only): photographs the text at the top and the question below.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::taal", "lines": [1272]}
+    {"target": "docs/tools/scenarios.py::taal", "lines": [1358]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1274],
+     "lines": [1360],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1273],
+     "lines": [1359],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -4656,7 +4864,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1278, 1282],
+   "lines": [1364, 1368],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4665,24 +4873,24 @@
    "docstring": "",
    "explanation": "Scenario 'taal-tekst-ordenen': Free practice of Tekst ordenen: searches for an ordering question and photographs it.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::taal", "lines": [1279]}
+    {"target": "docs/tools/scenarios.py::taal", "lines": [1365]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1282],
+     "lines": [1368],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1280],
+     "lines": [1366],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [1281],
+     "lines": [1367],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -4699,7 +4907,7 @@
    "name": "frans",
    "qualname": "frans",
    "kind": "function",
-   "lines": [1287, 1298],
+   "lines": [1373, 1384],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null},
     {"name": "domein", "kind": "positional", "default": null, "annotation": null},
@@ -4713,10 +4921,10 @@
    "explanation": "Main menu → Frans → domain → topic (by place) → free practice or a series → level (2 = Normaal).",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "d.toets", "lines": [1290, 1292, 1294, 1295, 1297], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1376, 1378, 1380, 1381, 1383], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [1291, 1293, 1296],
+     "lines": [1377, 1379, 1382],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -4726,7 +4934,7 @@
    "called_by": [
     {
      "caller": "docs/tools/scenarios.py::_",
-     "lines": [1323, 1341, 1349, 1356, 1360, 1367, 1374, 1381, 1388, 1397]
+     "lines": [1409, 1427, 1435, 1442, 1446, 1453, 1460, 1467, 1474, 1483]
     }
    ]
   },
@@ -4734,7 +4942,7 @@
    "name": "terug_naar_hoofdmenu",
    "qualname": "terug_naar_hoofdmenu",
    "kind": "function",
-   "lines": [1301, 1309],
+   "lines": [1387, 1395],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4743,13 +4951,13 @@
    "docstring": "",
    "explanation": "Stops (confirming if needed) and goes back through the menus to the main menu.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1303]}
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1389]}
    ],
    "unresolved_calls": [
-    {"expr": "d.toets", "lines": [1302, 1304, 1306, 1308], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1388, 1390, 1392, 1394], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [1305, 1307, 1309],
+     "lines": [1391, 1393, 1395],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -4757,34 +4965,34 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::_", "lines": [1359]}
+    {"caller": "docs/tools/scenarios.py::_", "lines": [1445]}
    ]
   },
   {
    "name": "_met_accent",
    "qualname": "_met_accent",
    "kind": "function",
-   "lines": [1312, 1318],
+   "lines": [1398, 1404],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "Nederlands woord (zoals in de vraag) → het Franse woord, alleen voor woorden met een accent.",
    "explanation": "Dutch word → French word, only for words with an accent (from the Frans word list).",
    "calls": [
-    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [1318]}
+    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [1404]}
    ],
    "unresolved_calls": [],
    "external_calls": [".read_text", "json.loads"],
    "dynamic": [],
    "called_by": [
-    {"caller": "docs/tools/scenarios.py::_", "lines": [1327]}
+    {"caller": "docs/tools/scenarios.py::_", "lines": [1413]}
    ]
   },
   {
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1322, 1336],
+   "lines": [1408, 1422],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4793,28 +5001,28 @@
    "docstring": "",
    "explanation": "Scenario 'frans-woordenschat': Frans Schrijven en typen: photographs a typing question with the letters to click, then searches for a word with an accent and photographs the accent help.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::_met_accent", "lines": [1327]},
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1323]},
-    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1330, 1331]},
-    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [1332]}
+    {"target": "docs/tools/scenarios.py::_met_accent", "lines": [1413]},
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1409]},
+    {"target": "docs/tools/scenarios.py::scherm_tekst", "lines": [1416, 1417]},
+    {"target": "leeravontuur/kern/frans/accenten.py::zonder_accent", "lines": [1418]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1326, 1336],
+     "lines": [1412, 1422],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [1332, 1335], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1418, 1421], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [1324, 1333],
+     "lines": [1410, 1419],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [1325],
+     "lines": [1411],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -4831,7 +5039,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1340, 1344],
+   "lines": [1426, 1430],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4840,24 +5048,24 @@
    "docstring": "",
    "explanation": "Scenario 'frans-getallen': Frans getallen: searches for septante or nonante (as in Belgium) and photographs it.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1341]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1427]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1344],
+     "lines": [1430],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1342],
+     "lines": [1428],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     },
     {
      "expr": "d.zoek",
-     "lines": [1343],
+     "lines": [1429],
      "candidates": [
       "docs/tools/schermafdrukken.py::Draai.zoek",
       "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -4874,7 +5082,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1348, 1351],
+   "lines": [1434, 1437],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4883,18 +5091,18 @@
    "docstring": "",
    "explanation": "Scenario 'frans-lidwoord': Free practice of le, la, un, une: photographs choosing the article.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1349]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1435]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1351],
+     "lines": [1437],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1350],
+     "lines": [1436],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -4907,7 +5115,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1355, 1362],
+   "lines": [1441, 1448],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4916,19 +5124,19 @@
    "docstring": "",
    "explanation": "Scenario 'frans-werkwoorden': Verbs in -er step by step (first 'who does it?'), then back to the main menu and photographs conjugating in a table.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1356, 1360]},
-    {"target": "docs/tools/scenarios.py::terug_naar_hoofdmenu", "lines": [1359]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1442, 1446]},
+    {"target": "docs/tools/scenarios.py::terug_naar_hoofdmenu", "lines": [1445]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1358, 1362],
+     "lines": [1444, 1448],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1357, 1361],
+     "lines": [1443, 1447],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -4941,7 +5149,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1366, 1369],
+   "lines": [1452, 1455],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4950,18 +5158,18 @@
    "docstring": "",
    "explanation": "Scenario 'frans-voornaamwoorden': Free practice of mon, ma, mes: photographs choosing the possessive.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1367]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1453]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1369],
+     "lines": [1455],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1368],
+     "lines": [1454],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -4974,7 +5182,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1373, 1376],
+   "lines": [1459, 1462],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -4983,18 +5191,18 @@
    "docstring": "",
    "explanation": "Scenario 'frans-zin-bouwen': Free practice of Zinnen maken: photographs ordering the pieces.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1374]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1460]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1376],
+     "lines": [1462],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1375],
+     "lines": [1461],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -5007,7 +5215,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1380, 1383],
+   "lines": [1466, 1469],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -5016,18 +5224,18 @@
    "docstring": "",
    "explanation": "Scenario 'frans-lezen': Korte teksten (a series): photographs the French text at the top and the question in Dutch.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1381]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1467]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1383],
+     "lines": [1469],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1382],
+     "lines": [1468],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -5040,7 +5248,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1387, 1392],
+   "lines": [1473, 1478],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -5049,19 +5257,19 @@
    "docstring": "",
    "explanation": "Scenario 'frans-cultuur': Cultuur België (a series, where the fact stays until Enter): answers a and photographs the fact after the answer.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1388]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1474]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1392],
+     "lines": [1478],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
-    {"expr": "d.toets", "lines": [1390], "candidates": [], "candidates_count": 25},
+    {"expr": "d.toets", "lines": [1476], "candidates": [], "candidates_count": 25},
     {
      "expr": "d.wacht",
-     "lines": [1389],
+     "lines": [1475],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }
@@ -5074,7 +5282,7 @@
    "name": "_",
    "qualname": "_",
    "kind": "function",
-   "lines": [1396, 1399],
+   "lines": [1482, 1485],
    "params": [
     {"name": "d", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -5083,18 +5291,18 @@
    "docstring": "",
    "explanation": "Scenario 'frans-van-buiten': Van buiten leren (a series only): photographs 'Je me présente', the text with gaps, one gap at a time.",
    "calls": [
-    {"target": "docs/tools/scenarios.py::frans", "lines": [1397]}
+    {"target": "docs/tools/scenarios.py::frans", "lines": [1483]}
    ],
    "unresolved_calls": [
     {
      "expr": "d.foto",
-     "lines": [1399],
+     "lines": [1485],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.foto"],
      "candidates_count": 1
     },
     {
      "expr": "d.wacht",
-     "lines": [1398],
+     "lines": [1484],
      "candidates": ["docs/tools/schermafdrukken.py::Draai.wacht"],
      "candidates_count": 1
     }

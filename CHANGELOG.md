@@ -2,6 +2,40 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.2.0 — Klaar om te delen
+Alles wat er sinds 1.0.0 bijkwam, samen nagekeken en beschreven in de handleiding.
+
+**Voor het kind**
+- **De eerste start** vraagt elk kind één keer wat het moeilijk vindt, en stelt een korte **instaptoets** voor
+  (vrijwillig, zonder score).
+- **★ Voor jou** in het hoofdmenu stelt voor wat het meeste helpt. Zes weken na de instaptoets komt een **korte check** (*Zo ben je
+  gegroeid*), en wie een domein op *Heel moeilijk* beheerst, krijgt een **uitdaging**.
+- **F12**, overal: zeg dat iets leuk, te moeilijk of te makkelijk is, of dat er iets niet klopt. De vraag en het scherm gaan
+  mee; schrijven mag, maar hoeft niet.
+
+**Voor ouder of leraar**
+- **Een rondleiding bij de eerste start** (± 2 minuten), ook één keer voor wie het programma al had.
+- In het rapport: **wat het kind zegt naast wat het programma meet**, voorstellen, en met **G** het **gebruik** (hoe vaak,
+  hoelang, welke onderwerpen).
+- **Leerjaar en niveau:** een eigen leerjaar per vak en een niveau per domein. Het programma stelt voor, jij beslist.
+- **Opmerkingen:** lees wat het kind schreef en bewaar het in één bestand om te mailen. Er wordt nooit iets vanzelf
+  verstuurd.
+- Start met `--demo` voor een voorbeeldkind of een voorbeeldklas.
+
+**Nieuw in 1.2.0 zelf**
+- **Het hoofdmenu** heeft een kopje *Oefenen*, met **★ Voor jou** als eigen keuze (vroeger stond het als een regel onderaan,
+  en kon je het niet kiezen). In een groot venster staat alles ruimer.
+- *Zeg het ons* is geen keuze meer: onderaan staat dat **F12** overal werkt. F12 vraagt eerst **wat** je wil zeggen. Bij
+  *Er klopt iets niet* zie je, na het nakijken, **hoe het programma rekent**.
+- Sloeg een kind de vragen bij de start over vóór ouder/leraar de eerste start deed, dan kwamen ze nooit meer terug. Nu
+  wel, en de instaptoets en *Wat vind je moeilijk?* staan altijd bij Voor jou.
+- De handleiding is bijgewerkt: de eerste start, de voorstellen, Leerjaar en niveau, Gebruik, Getallenkennis, en een eigen
+  Windows-account voor het kind.
+- *Woordenschat* bestaat bij Taal en bij Frans: in het rapport en bij Voor jou staat het vak er nu bij.
+
+De details staan per versie hieronder (1.0.1 tot 1.0.12). Je gegevens blijven zoals ze waren; vóór de update maakt het
+programma een reservekopie.
+
 ## 1.0.12 — Alles sinds 1.0 nagekeken
 De tiende stap naar 1.2.0: alles wat er sinds 1.0.0 bijkwam, samen getest. Opgelost:
 - Kon een opmerking niet bewaard worden (bv. een volle schijf), dan stond er toch "bewaard". Nu zegt het programma het.

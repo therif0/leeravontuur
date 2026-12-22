@@ -1,6 +1,6 @@
 # Mijn avatar en de winkel
 
-**Waar:** hoofdmenu → **7. Mijn avatar** (of meteen **8. Winkel**) · [← terug naar de inhoud](README.md)
+**Waar:** hoofdmenu → **8. Mijn avatar** (of meteen **9. Winkel**) · [← terug naar de inhoud](README.md)
 
 Elk kind heeft een eigen **avatar**: een gezichtje in pixel-art dat in het hoofdmenu staat en als **oefenmaatje**
 meekijkt tijdens het oefenen (blij bij een juist antwoord, met een kleine hint bij een fout). Met punten koop je

@@ -1,11 +1,10 @@
 # Klaar voor de verkoop: onboarding en feedback
 
-**Status:** in aanbouw ("actie", 21/12/2026).
+**Status:** afgewerkt: gebouwd in 1.0.1–1.0.11, nagekeken en uitgebracht als 1.2.0 (22/12/2026).
 **Hoort bij:** mijlpaal 1.2.0 (de ontwikkelaar, 21/12).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 1.0.1–1.0.10 in `main`; 1.0.11 (de uitdaging en de korte check) is gebouwd: stap 3 is af.
-- **Daarna:** fase 5 (de check en de release 1.2.0).
+- **Nu:** klaar. De ontwikkelaar maakt de release met het script.
 
 ## Wat de ontwikkelaar vroeg (21/12)
 De MVP werkt; de volgende mijlpaal maakt het programma klaar voor de verkoop.
@@ -128,7 +127,7 @@ staat **in het rapport** van elk kind (een stuk per domein).
 | 4 | ✔ 1.0.8 Demogegevens met `--demo`: het demokind of de democlas, weghalen (#225) |
 | – | ✔ 1.0.9 Stap 3, deel 1: een leerjaar per vak, voorstellen voor het niveau en het leerjaar |
 | – | ✔ 1.0.11 Stap 3, deel 2: de uitdaging, de check na 6 weken |
-| 5 | 1.2.0 Check: tmux 80×24 de hele eerste start, de handleiding, de testlijst, de release |
+| 5 | ✔ 1.2.0 Check: tmux 80×24 de hele eerste start, de handleiding, de testlijst, de release |
 
 ## Stap 3 (de ontwikkelaar, 21/12: ja op de vier aanbevelingen)
 - **Een voorgesteld niveau per domein:** na ≥ 20 antwoorden op één niveau in de laatste 60 dagen: > 90 % juist =

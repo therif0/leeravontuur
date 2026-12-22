@@ -221,7 +221,7 @@ class Ouderdeel:
                 ("Kinderen", "naam, leerjaar, timer, pincode, slot, wissen", self.kinderen),
                 ("Punten", "logboek bekijken, bonuspunten geven", self.punten),
                 ("Wachtwoord en pin", "de pin opent Stoppen op slot", self.wachtwoord_en_pin),
-                (f"Opmerkingen ({len(feedback.alle(self.o))})", "wat er via 'Zeg het ons' geschreven werd",
+                (f"Opmerkingen ({len(feedback.alle(self.o))})", "wat er met F12 gemeld werd",
                  self.opmerkingen),
                 # achteraan (F8): de vertrouwde nummers 1–6 blijven dezelfde
                 ("Eigen inhoud", "Frans: een tekst om van buiten te leren", self.eigen_inhoud)]
@@ -273,7 +273,7 @@ class Ouderdeel:
             lijst = feedback.alle(self.o)
             nieuw = feedback.te_versturen(lijst)
             regels = ([(melding, "goed" if melding.startswith("✔") else "info"), ("", "")] if melding else [])
-            regels += [("Zeg het ons en F12, nieuwste eerst. Niets gaat vanzelf weg.", "dim"),
+            regels += [("Gemeld met F12, nieuwste eerst. Niets gaat vanzelf weg.", "dim"),
                        (f"Nog te versturen: {len(nieuw)} (V = versturen; je ziet de mail eerst)."
                         if nieuw else "Alles is verstuurd of opzijgezet.", "dim"), ("", "")]
             if not lijst:
@@ -283,9 +283,13 @@ class Ouderdeel:
                 vlag = "" if m.get("status", "nieuw") == "nieuw" else f" · {m['status']}"
                 regels.append((f"{m['tijdstip'][8:10]}/{m['tijdstip'][5:7]} {m['tijdstip'][11:16]} · {m['naam']}"
                                + (f" · {waar}" if waar else "") + vlag, "accent"))
-                regels.append((f"  {m['tekst']}", ""))
+                soort = feedback.soort_label(m["context"].get("melding"))
+                regels.append((f"  {soort}: {m['tekst']}" if soort and soort != m["tekst"] else f"  {m['tekst']}", ""))
                 if m["context"].get("vraag"):
                     regels.append((f"  Bij de vraag: {m['context']['vraag']}", "dim"))
+                if m["context"].get("melding") == feedback.FOUT:
+                    regels += [(f"  Zo rekent het programma: {r}" if i == 0 else f"    {r}", "dim")
+                               for i, r in enumerate(m["context"].get("stappen") or [])]
             knoppen = ([("V", "versturen", ("versturen",))] if nieuw else []) + [("Esc", "terug", ("terug",))]
             toetsen = {k: None for k in (*ENTER, ESC, ("terug",))}
             if nieuw:
@@ -631,8 +635,7 @@ class Ouderdeel:
                      ("Gegevens exporteren", "alle antwoorden (CSV + JSON)"),
                      ("Alles van dit kind wissen", "")]
             if not melding and inst.moeilijk:  # de eerste start: wat het kind zelf moeilijk vindt
-                from .gemengd import themas
-                labels = themas()[2]
+                labels = {d.id: curriculum.domein_naam(d) for d in curriculum.domeinen()}
                 melding = f"{kind.naam} vindt moeilijk: " + ", ".join(labels.get(t, t) for t in inst.moeilijk)
             sel = self.lijst(kr + [kind.naam], f"Instellingen van {kind.naam}", items, sel, melding)
             melding = ""

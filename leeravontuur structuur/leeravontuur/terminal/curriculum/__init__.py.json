@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/curriculum/__init__.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 157,
- "source_sha256": "1d07a78890d4b0e7e886c8444c0c4c50e329af9a44896797e4cdcb4609a87858",
+ "lines": 164,
+ "source_sha256": "fd44c15f72a2113b2a46898bc0ab1b824b2f7e17cada6923ca8ba17d64be4a9f",
  "purpose": "The curriculum as a menu: Subject > Domain > Topic, with the practice forms (modes) per topic. All menus, cheat sheets and the report grouping come from here.",
  "details": "No other menu file contains the names of subjects, domains or topics. Ids are menu ids (fixed); `opslag` points to the stored skill ids (kern skills and snelrekenen.<kind>) that never change. A mode or a cheat sheet is a function f(app, breadcrumb) that starts an existing screen. The dataclasses Spiekbrief, Onderwerp, Domein and Vak describe the tree; VAKKEN (Wiskunde, Taal) is imported lazily from wiskunde.py and taal.py at the bottom of the module. Helper functions search the tree and produce the data the core needs (the report grouping `indeling` and the themes of mixed practice `gemengd_themas`). BINNENKORT (subjects shown grey in the main menu) is currently always empty because Taal is a real subject now.",
  "module_docstring": "Het leerplan als menu: Vak → Domein → Onderwerp, met per onderwerp de oefenvormen (modi).",
@@ -72,6 +72,7 @@
   "tests/test_f8_frans.py",
   "tests/test_gebruikslog.py",
   "tests/test_getallenkennis.py",
+  "tests/test_melden.py",
   "tests/test_menu_architecture.py",
   "tests/test_oefenscherm.py",
   "tests/test_pdca_12.py",
@@ -395,10 +396,12 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [662]},
-    {"caller": "leeravontuur/terminal/curriculum/__init__.py::demo_ids", "lines": [144]},
-    {"caller": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [118]},
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [665]},
+    {"caller": "leeravontuur/terminal/curriculum/__init__.py::demo_ids", "lines": [151]},
+    {"caller": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [114]},
+    {"caller": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [125]},
     {"caller": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [84]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kind_beheren", "lines": [638]},
     {
      "caller": "tests/test_menu_architecture.py::TestNavigatie.test_geen_namen_in_de_menumodules",
      "lines": [334]
@@ -426,7 +429,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [127]},
+    {"caller": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [134]},
     {"caller": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [89]},
     {"caller": "tests/test_menu_architecture.py::TestModiStarten.test_elke_modus", "lines": [184]},
     {"caller": "tests/test_menu_architecture.py::TestModiStarten.test_elke_spiekbrief", "lines": [200]},
@@ -472,15 +475,16 @@
    "external_calls": ["next"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [666, 676]},
-    {"caller": "leeravontuur/terminal/app.py::App.uitdaging", "lines": [534]},
-    {"caller": "leeravontuur/terminal/curriculum/__init__.py::log_naam", "lines": [113]},
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [669, 679]},
+    {"caller": "leeravontuur/terminal/app.py::App.uitdaging", "lines": [563]},
+    {"caller": "leeravontuur/terminal/curriculum/__init__.py::log_naam", "lines": [120]},
     {"caller": "tests/test_gebruikslog.py::TestScherm.test_alle_ids_zijn_bekend", "lines": [215]},
     {"caller": "tests/test_gebruikslog.py::TestScherm.test_leerstof_en_instaptoets", "lines": [211]},
     {
      "caller": "tests/test_menu_architecture.py::TestNavigatie.test_broodkruimel_uit_elke_soort_oefening",
      "lines": [320]
     },
+    {"caller": "tests/test_pdca_12.py::Test.test_twee_domeinen_met_dezelfde_naam", "lines": [144]},
     {"caller": "tests/test_schermen.py::menu_onderwerp", "lines": [42]},
     {"caller": "tests/test_t1_alle_tijden.py::TestVragen.test_in_het_menu", "lines": [112]},
     {"caller": "tests/test_t1_woordsoorten.py::TestOnderwerp.test_in_het_menu", "lines": [173]},
@@ -490,16 +494,44 @@
     },
     {
      "caller": "tests/test_uitdaging_en_check.py::TestUitdagingKern.test_elke_uitdaging_bestaat",
-     "lines": [90]
+     "lines": [88]
     },
     {"caller": "tests/test_wiskunde_gemengd.py::TestMenu.test_snel_gemengd_houdt_zijn_id", "lines": [36]}
+   ]
+  },
+  {
+   "name": "domein_naam",
+   "qualname": "domein_naam",
+   "kind": "function",
+   "lines": [111, 115],
+   "params": [
+    {"name": "domein", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De naam van een domein buiten zijn vak (Voor jou, het rapport): met het vak erbij als er twee zo heten (\"Woordenschat (Frans)\").",
+   "explanation": "A domain's name outside its subject; with the subject if two share a name.",
+   "calls": [
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::domeinen", "lines": [114]},
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::vak_van", "lines": [115]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["sum"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [599]},
+    {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [499]},
+    {"caller": "leeravontuur/terminal/app.py::App.voorstellen", "lines": [629]},
+    {"caller": "leeravontuur/terminal/curriculum/__init__.py::log_naam", "lines": [121]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kind_beheren", "lines": [638]},
+    {"caller": "tests/test_pdca_12.py::Test.test_twee_domeinen_met_dezelfde_naam", "lines": [145]}
    ]
   },
   {
    "name": "log_naam",
    "qualname": "log_naam",
    "kind": "function",
-   "lines": [111, 114],
+   "lines": [118, 121],
    "params": [
     {"name": "id_", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -508,8 +540,9 @@
    "docstring": "De naam van een id uit het gebruikslog: \"Breuken · Vergelijken\" (een onbekend id blijft zoals het is).",
    "explanation": "The readable name of an id from the usage log.",
    "calls": [
-    {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [114]},
-    {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [113]}
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [121]},
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [121]},
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [120]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -522,7 +555,7 @@
    "name": "domein_van",
    "qualname": "domein_van",
    "kind": "function",
-   "lines": [117, 118],
+   "lines": [124, 125],
    "params": [
     {"name": "onderwerp", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -531,29 +564,29 @@
    "docstring": "",
    "explanation": "The domain a topic belongs to.",
    "calls": [
-    {"target": "leeravontuur/terminal/curriculum/__init__.py::domeinen", "lines": [118]}
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::domeinen", "lines": [125]}
    ],
    "unresolved_calls": [],
    "external_calls": ["next"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorig_domein", "lines": [563]},
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [667, 677]},
-    {"caller": "leeravontuur/terminal/app.py::App.kruimel_van", "lines": [639]},
-    {"caller": "leeravontuur/terminal/app.py::App.niveau_voor", "lines": [616]},
-    {"caller": "leeravontuur/terminal/app.py::App.open_uitdaging", "lines": [544]},
-    {"caller": "leeravontuur/terminal/app.py::App.uitdaging", "lines": [536]},
-    {"caller": "leeravontuur/terminal/app.py::App.vak_van_id", "lines": [605]},
-    {"caller": "leeravontuur/terminal/curriculum/__init__.py::log_naam", "lines": [114]},
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [670, 680]},
+    {"caller": "leeravontuur/terminal/app.py::App.kruimel_van", "lines": [642]},
+    {"caller": "leeravontuur/terminal/app.py::App.niveau_voor", "lines": [619]},
+    {"caller": "leeravontuur/terminal/app.py::App.open_uitdaging", "lines": [573]},
+    {"caller": "leeravontuur/terminal/app.py::App.uitdaging", "lines": [565]},
+    {"caller": "leeravontuur/terminal/app.py::App.vak_van_id", "lines": [608]},
+    {"caller": "leeravontuur/terminal/curriculum/__init__.py::log_naam", "lines": [121]},
     {"caller": "leeravontuur/terminal/navigatie.py::start", "lines": [35]},
     {
      "caller": "tests/test_menu_architecture.py::TestNavigatie.test_broodkruimel_uit_elke_soort_oefening",
      "lines": [321]
     },
+    {"caller": "tests/test_pdca_12.py::Test.test_twee_domeinen_met_dezelfde_naam", "lines": [144]},
     {"caller": "tests/test_schermen.py::naar", "lines": [49]},
     {
      "caller": "tests/test_uitdaging_en_check.py::TestUitdagingKern.test_elke_uitdaging_bestaat",
-     "lines": [92]
+     "lines": [90]
     },
     {"caller": "tests/test_wiskunde_gemengd.py::TestMenu.test_snel_gemengd_houdt_zijn_id", "lines": [39]}
    ]
@@ -562,7 +595,7 @@
    "name": "vak_van",
    "qualname": "vak_van",
    "kind": "function",
-   "lines": [121, 122],
+   "lines": [128, 129],
    "params": [
     {"name": "domein", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -575,10 +608,11 @@
    "external_calls": ["next"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [668]},
-    {"caller": "leeravontuur/terminal/app.py::App.kruimel_van", "lines": [640]},
-    {"caller": "leeravontuur/terminal/app.py::App.open_uitdaging", "lines": [545]},
-    {"caller": "leeravontuur/terminal/app.py::App.vak_van_id", "lines": [605]},
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [671]},
+    {"caller": "leeravontuur/terminal/app.py::App.kruimel_van", "lines": [643]},
+    {"caller": "leeravontuur/terminal/app.py::App.open_uitdaging", "lines": [574]},
+    {"caller": "leeravontuur/terminal/app.py::App.vak_van_id", "lines": [608]},
+    {"caller": "leeravontuur/terminal/curriculum/__init__.py::domein_naam", "lines": [115]},
     {"caller": "tests/test_schermen.py::naar", "lines": [50]}
    ]
   },
@@ -586,7 +620,7 @@
    "name": "van_opslag",
    "qualname": "van_opslag",
    "kind": "function",
-   "lines": [125, 127],
+   "lines": [132, 134],
    "params": [
     {"name": "opslag_id", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -595,17 +629,16 @@
    "docstring": "De onderwerpen die bij een bewaarde id horen (de zeven maten delen er één).",
    "explanation": "The topics that belong to a stored id (the seven unit kinds share one).",
    "calls": [
-    {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [127]}
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [134]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._vorig_domein", "lines": [563]},
-    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [658]},
-    {"caller": "leeravontuur/terminal/app.py::App.kruimel_van", "lines": [638]},
-    {"caller": "leeravontuur/terminal/app.py::App.niveau_voor", "lines": [616]},
-    {"caller": "leeravontuur/terminal/app.py::App.vak_van_id", "lines": [605]},
+    {"caller": "leeravontuur/terminal/app.py::App._vorige_voorstel", "lines": [661]},
+    {"caller": "leeravontuur/terminal/app.py::App.kruimel_van", "lines": [641]},
+    {"caller": "leeravontuur/terminal/app.py::App.niveau_voor", "lines": [619]},
+    {"caller": "leeravontuur/terminal/app.py::App.vak_van_id", "lines": [608]},
     {"caller": "tests/test_schermen.py::menu_onderwerp", "lines": [42]},
     {"caller": "tests/test_t3_spelling.py::TestGemengd.test_spelen_in_het_menu", "lines": [379]}
    ]
@@ -614,7 +647,7 @@
    "name": "indeling",
    "qualname": "indeling",
    "kind": "function",
-   "lines": [130, 139],
+   "lines": [137, 146],
    "params": [],
    "returns": null,
    "decorators": [],
@@ -625,10 +658,10 @@
    "external_calls": ["leeravontuur.terminal.curriculum.wiskunde.GROEPEN.get"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [733]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer", "lines": [410]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [909]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toon_rapport", "lines": [375]},
+    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [736]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer", "lines": [414]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.exporteer_alles", "lines": [912]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.toon_rapport", "lines": [379]},
     {
      "caller": "tests/test_rapporten.py::TestIndeling.test_export_zelfde_kolommen_plus_vak_en_domein",
      "lines": [325]
@@ -654,28 +687,28 @@
    "name": "demo_ids",
    "qualname": "demo_ids",
    "kind": "function",
-   "lines": [142, 144],
+   "lines": [149, 151],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "De bewaarde ids van de onderwerpen die in de demo open zijn (zonder licentie).",
    "explanation": "The stored ids of the topics open in the demo.",
    "calls": [
-    {"target": "leeravontuur/terminal/curriculum/__init__.py::domeinen", "lines": [144]}
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::domeinen", "lines": [151]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App._open_in_demo", "lines": [693]},
-    {"caller": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [101]}
+    {"caller": "leeravontuur/terminal/app.py::App._open_in_demo", "lines": [696]},
+    {"caller": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [100]}
    ]
   },
   {
    "name": "gemengd_themas",
    "qualname": "gemengd_themas",
    "kind": "function",
-   "lines": [147, 157],
+   "lines": [154, 164],
    "params": [],
    "returns": null,
    "decorators": [],
@@ -686,20 +719,20 @@
    "external_calls": ["tuple"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.check", "lines": [502]},
-    {"caller": "leeravontuur/terminal/app.py::App.kiezen", "lines": [580]},
-    {"caller": "leeravontuur/terminal/app.py::App.uitdaging", "lines": [527]},
-    {"caller": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [596]},
-    {"caller": "leeravontuur/terminal/app.py::App.voorstellen", "lines": [625]},
+    {"caller": "leeravontuur/terminal/app.py::App.check", "lines": [539]},
+    {"caller": "leeravontuur/terminal/app.py::App.uitdaging", "lines": [556]},
+    {"caller": "leeravontuur/terminal/app.py::App.voor_jou", "lines": [599]},
+    {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [495]},
+    {"caller": "leeravontuur/terminal/app.py::App.voorstellen", "lines": [628]},
     {"caller": "leeravontuur/terminal/schermen/demo.py::vraag", "lines": [26]},
     {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.domein", "lines": [124]},
     {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.vak", "lines": [137]},
     {"caller": "leeravontuur/terminal/schermen/gemengd.py::labels", "lines": [35]},
     {"caller": "leeravontuur/terminal/schermen/gemengd.py::themas", "lines": [22]},
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::domeinen", "lines": [67]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel._zet_jaar", "lines": [761]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel._zet_leerjaar", "lines": [744]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.niveau_per_domein", "lines": [772]},
+    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::domeinen", "lines": [72]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel._zet_jaar", "lines": [764]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel._zet_leerjaar", "lines": [747]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.niveau_per_domein", "lines": [775]},
     {"caller": "tests/test_demo.py::<module>", "lines": [20]},
     {"caller": "tests/test_f1_frans.py::TestScherm.test_in_gemengd", "lines": [407]},
     {"caller": "tests/test_f7_frans.py::TestScherm.test_in_het_menu", "lines": [339]},
@@ -721,7 +754,7 @@
     },
     {
      "caller": "tests/test_uitdaging_en_check.py::TestUitdagingKern.test_elke_uitdaging_bestaat",
-     "lines": [88]
+     "lines": [86]
     },
     {"caller": "tests/test_wiskunde_gemengd.py::TestMenu.test_elk_domein_eindigt_met_gemengd", "lines": [23]}
    ]

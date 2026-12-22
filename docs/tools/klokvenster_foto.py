@@ -40,7 +40,7 @@ def main(python):
         env=dict(env, LEERAVONTUUR_DATA=str(data), LEERAVONTUUR_ZAAD="klokvenster-scherm"))
     try:
         time.sleep(3)
-        for t in ["Return", "Return", "2", "1", "7", "4", "1", "2"]:  # Imrane → Wiskunde → De klok → vrij, normaal
+        for t in ["Return", "Return", "2", "1", "7", "4", "1", "2"]:  # Mila → Wiskunde → De klok → vrij, normaal
             subprocess.run(["xdotool", "key", t], env=env)
             time.sleep(0.6)
         time.sleep(2.5)

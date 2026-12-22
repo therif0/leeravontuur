@@ -1,4 +1,4 @@
-"""Stap 3 (werk/verkoopklaar.md): voorstellen voor ouder/leraar, nooit vanzelf.
+"""Stap 3 (werk/afgewerkt/verkoopklaar.md): voorstellen voor ouder/leraar, nooit vanzelf.
 
 - **Een niveau per domein:** na genoeg antwoorden (MIN_ANTWOORDEN in de laatste DAGEN dagen) op het niveau dat nu
   geldt: meer dan HOGER juist = een niveau hoger voorstellen, minder dan LAGER = een niveau lager.

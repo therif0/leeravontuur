@@ -6,9 +6,12 @@ vraag); wegklikken bewaart niets en de oefening loopt gewoon verder; een melding
 
 import curses
 import unittest
+from unittest import mock
 
 from leeravontuur.kern import feedback
 from leeravontuur.kern.opslag import MIGRATIES, Opslag
+from leeravontuur.kern.wiskunde.hoofdrekenen import Tafels
+from leeravontuur.terminal import curriculum as CU
 
 from tests.test_ouder import WW, OuderBasis
 from tests.test_schermen import OK, hm, staat_in
@@ -81,8 +84,8 @@ class TestF12(OuderBasis):
 
     def test_f12_in_een_vraag_bewaart_de_context(self):
         o = self.opslag(("Lien", "5"))
-        scherm, _ = self.speel([*self.tot_de_vraag(), F12, *"de som klopt niet", OK, OK], opslag=o)
-        self.assertTrue(any(staat_in(b, "Wat loopt er mis") for b in scherm.beelden))
+        scherm, _ = self.speel([*self.tot_de_vraag(), F12, "4", *"de som klopt niet", OK, OK], opslag=o)
+        self.assertTrue(any(staat_in(b, "Wat wil je zeggen?") for b in scherm.beelden))
         self.assertTrue(any(staat_in(b, "Bedankt! Je melding is bewaard.") for b in scherm.beelden))
         m = o.opmerkingen()[0]
         c = m["context"]
@@ -96,29 +99,82 @@ class TestF12(OuderBasis):
 
     def test_esc_bewaart_niets_en_de_vraag_loopt_verder(self):
         o = self.opslag(("Lien", "5"))
-        scherm, _ = self.speel([*self.tot_de_vraag(), F12, *"toch niet", ESC], opslag=o)
+        scherm, _ = self.speel([*self.tot_de_vraag(), F12, "2", *"toch niet", ESC], opslag=o)
         self.assertEqual(o.opmerkingen(), [])
-        self.assertTrue(self.na(scherm, "Wat loopt er mis", "Vraag 1 van 10"))
+        self.assertTrue(self.na(scherm, "Wat wil je zeggen?", "Vraag 1 van 10"))
 
     def test_f12_in_het_hoofdmenu(self):
         o = self.opslag(("Lien", "5"))
-        self.speel([OK, OK, F12, *"leuk!", OK, OK], opslag=o)
+        self.speel([OK, OK, F12, "1", *"leuk!", OK, OK], opslag=o)
         c = o.opmerkingen()[0]["context"]
         self.assertEqual(c["waar"], "Leeravontuur")
         self.assertNotIn("vraag", c)
 
     def test_f12_in_het_berichtvak_doet_niets(self):
         o = self.opslag(("Lien", "5"))
-        self.speel([OK, OK, F12, F12, *"een", OK, OK], opslag=o)
+        self.speel([OK, OK, F12, F12, "6", F12, *"een", OK, OK], opslag=o)
         self.assertEqual([m["tekst"] for m in o.opmerkingen()], ["een"])
+
+    def test_een_soort_zonder_tekst(self):
+        o = self.met_wachtwoord(("Lien", "5"))
+        self.speel([OK, OK, F12, "2", OK, OK], opslag=o)
+        (m,) = o.opmerkingen()
+        self.assertEqual((m["tekst"], m["context"]["melding"]), ("Te moeilijk", "moeilijk"))
+        self.assertNotIn("Soort:", feedback.mail([m])[1])   # niet twee keer hetzelfde
+
+    ZO = "Zo komt het programma aan zijn antwoord"
+
+    def test_de_stappen_pas_na_het_nakijken(self):
+        """Er klopt iets niet: vóór het nakijken verklappen de stappen het antwoord (ook tussen fout en de tweede
+        kans). Ze gaan wel altijd mee met de melding."""
+        maak = Tafels.maak
+        som = lambda o, leerjaar, *a, **k: maak(o, leerjaar, data={"soort": "tafel", "tafel": 7})  # noqa: E731
+        o = self.opslag(("Lien", "5"))
+        with mock.patch.object(Tafels, "maak", som):
+            scherm, _ = self.speel([OK, OK, hm("Wiskunde"), "2", "3", "2", F12, "4", *"voor", OK, OK,
+                                    *"98765", OK, F12, "4", *"tussen", OK, OK], opslag=o)
+            self.assertFalse(self.ergens(scherm, self.ZO))
+            self.assertTrue(self.ergens(scherm, "weer op F12: dan zie je hoe het programma rekent."))
+            self.assertEqual([m["tekst"] for m in o.opmerkingen()], ["tussen", "voor"])
+            self.assertTrue(all(m["context"]["stappen"] for m in o.opmerkingen()))
+            scherm, _ = self.speel([OK, OK, hm("Wiskunde"), "2", "3", "2", *"98765", OK, *"98765", OK, F12, "4", OK,
+                                    *"na", OK, OK], opslag=o)
+        self.assertTrue(self.ergens(scherm, self.ZO))
+        self.assertEqual(o.opmerkingen()[0]["tekst"], "na")
+
+    def test_de_stappen_nooit_bij_een_open_vraag(self):
+        """In elk domein, met elk soort vraag: staan de stappen er, dan was de vraag nagekeken."""
+        gezien = 0
+        for vi, vak in enumerate(CU.VAKKEN):
+            for di, d in enumerate(vak.domeinen):
+                for proef in (["9"], [*"zzz", OK], [" ", OK], [OK, OK, OK]):
+                    toetsen = [OK, OK, hm(vak.label), str((di + 1) % 10), "1", "2", F12, "4", OK, OK]
+                    for _ in range(3):
+                        toetsen += [*proef, F12, "4", OK, OK, OK]
+                    scherm, _ = self.speel(toetsen, opslag=self.opslag(("Lien", "5")))
+                    vorige = ""
+                    for b in scherm.beelden:
+                        if self.ZO in b:
+                            gezien += 1
+                            self.assertIn("volgende", vorige.split("\n")[-1], f"{d.id} {proef}\n{vorige}")
+                        elif "Melden" not in b.split("\n")[0]:
+                            vorige = b
+        self.assertGreater(gezien, 5)
+
+    def test_geen_stappen_in_de_instaptoets(self):
+        o = self.opslag(("Lien", "5", {"instap_klaar": False}))
+        scherm, _ = self.speel([OK, OK, "1", "1", *"1", OK, F12, "4", *"x", OK, OK], opslag=o)
+        self.assertFalse(self.ergens(scherm, self.ZO))
 
     def test_bij_ouder_leraar_zichtbaar_met_de_vraag(self):
         o = self.met_wachtwoord(("Lien", "5"))
-        self.speel([*self.tot_de_vraag(), F12, *"raar", OK, OK], opslag=o)
+        self.speel([*self.tot_de_vraag(), F12, "4", *"raar", OK, OK], opslag=o)
         vraag = o.opmerkingen()[0]["context"]["vraag"]
         scherm, _ = self.speel([OK, "3", *WW, OK, "6", ESC, ESC], opslag=o)
         self.assertTrue(any(staat_in(b, "Opmerkingen (1)") for b in scherm.beelden))
         self.assertTrue(any(staat_in(b, "Bij de vraag: " + vraag[:30]) for b in scherm.beelden))
+        self.assertTrue(any(staat_in(b, "Er klopt iets niet: raar") for b in scherm.beelden))
+        self.assertTrue(any(staat_in(b, "Zo rekent het programma:") for b in scherm.beelden))
 
 
 if __name__ == "__main__":

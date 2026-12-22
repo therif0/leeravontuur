@@ -199,25 +199,25 @@ class TestTimer(OuderBasis):
         self.assertFalse(self.vrije_vraag(False))
 
 
-class TestZegHetOns(OuderBasis):
+class TestOpmerkingen(OuderBasis):
     def test_opmerking_bewaren_en_lezen(self):
         from leeravontuur.kern import feedback
-        o = self.met_wachtwoord(("Imrane", "5"))
+        o = self.met_wachtwoord(("Mila", "5"))
         tekst = "De breuken zijn leuk, maar 7/8 vs. 5/6 is moeilijk!"
-        scherm, _ = self.speel([OK, OK, hm("Zeg het ons"), *tekst, OK, OK, ESC], opslag=o)
+        scherm, _ = self.speel([OK, OK, curses.KEY_F12, "6", *tekst, OK, OK, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Bedankt!"))
         lijst = feedback.alle(o)
-        self.assertEqual([(m["naam"], m["tekst"]) for m in lijst], [("Imrane", tekst)])
-        self.assertEqual(lijst[0]["context"]["waar"], "Leeravontuur › Zeg het ons")
+        self.assertEqual([(m["naam"], m["tekst"]) for m in lijst], [("Mila", tekst)])
+        self.assertEqual(lijst[0]["context"]["waar"], "Leeravontuur")
         # in het ouderdeel: Wie ben jij? → 3 Ouders, wachtwoord, 6 Opmerkingen
         scherm, _ = self.speel([OK, "3", *WW, OK, "6", ESC, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "Opmerkingen (1)"))
         self.assertTrue(self.ergens(scherm, "7/8 vs. 5/6"))
 
-    def test_leeg_bewaart_niets_en_stoppen_met_een_cijfer(self):
+    def test_esc_bewaart_niets_en_stoppen_met_een_cijfer(self):
         from leeravontuur.kern import feedback
         o = self.opslag(("Test", "5"))
-        scherm, app = self.speel([OK, OK, hm("Zeg het ons"), OK, hm("Stoppen"), ESC, "x"], opslag=o)
+        scherm, app = self.speel([OK, OK, curses.KEY_F12, ESC, hm("Stoppen"), ESC, "x"], opslag=o)
         self.assertEqual(feedback.alle(o), [])
         self.assertEqual(hm("Stoppen"), str(len(HOOFDMENU) % 10))  # de laatste keuze
         self.assertEqual(scherm.toetsen, ["x"])  # Stoppen → titelscherm, Esc: gestopt (x niet meer gelezen)

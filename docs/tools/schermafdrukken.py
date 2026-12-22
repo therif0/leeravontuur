@@ -155,12 +155,14 @@ def naar_svg(raster, titel=""):
 # ---- het voorbeeldkind -------------------------------------------------------------------------------------
 
 def maak_voorbeeld(map_):
-    """Een databank met Imrane (5de leerjaar), een ouderwachtwoord ('ouder') en drie weken oefengeschiedenis."""
+    """Een databank met Mila (5de leerjaar), een ouderwachtwoord ('ouder') en drie weken oefengeschiedenis."""
     import random
     from datetime import datetime, timedelta
 
     os.environ["LEERAVONTUUR_DATA"] = str(map_)
-    from leeravontuur.kern import avatar, catalogus, feedback, herhaling, klok, sessie, wachtwoord  # noqa: F401
+    from leeravontuur.kern import avatar, catalogus, feedback, gebruikslog, herhaling, klok, sessie  # noqa: F401
+    from leeravontuur.kern import onboarding, wachtwoord
+    from leeravontuur.kern.instellingen import Instellingen
     from leeravontuur.kern.onderwerp import ONDERWERPEN
     from leeravontuur.kern.opslag import Opslag
     from leeravontuur.kern.sessie import Sessie
@@ -177,7 +179,9 @@ def maak_voorbeeld(map_):
     echte_tijd, sessie.time = sessie.time, Stopwatch
     opslag = Opslag.open()
     opslag.zet_ouder_wachtwoord(wachtwoord.maak("ouder"))
-    kind = opslag.nieuw_kind("Imrane", "5")
+    onboarding.klaar(opslag)
+    kind = opslag.nieuw_kind("Mila", "5", Instellingen(moeilijk=["wiskunde.breuken"], moeilijk_klaar=True,
+                                                       instap_klaar=True))
     vandaag = datetime.now().astimezone().replace(hour=16, minute=0, second=0, microsecond=0)
     onderwerpen = [o for o in ONDERWERPEN.values() if o.aangeboden("5")]
     for dagen in range(21, 0, -1):
@@ -195,6 +199,17 @@ def maak_voorbeeld(map_):
                 if not juist:
                     herhaling.fout(opslag, kind.id, o.id, o.onderwerp(v), o.herhaal_data(v))
             ses.sluit()
+        log = gebruikslog.Log()  # het scherm Gebruik (Rapporten › G)
+        begin = vandaag - timedelta(days=dagen)
+        klok.zet(begin)
+        log.begin(kind.id)
+        for minuut in range(1, rng.randint(12, 35)):
+            klok.zet(begin + timedelta(minutes=minuut))
+            if minuut % 9 == 1:
+                log.onderwerp(rng.choice(["wiskunde.hoofdrekenen.tafels", "wiskunde.breuken.vergelijken", "herhalen",
+                                          "taal.spelling.meervoud", "wiskunde.cijferen.optellen"]))
+            log.bezig()
+        log.einde()
     klok.zet(None)
     sessie.time = echte_tijd
     opslag.punten_bij(kind.id, 250, "bonus van de ouders: goed rapport")
@@ -208,7 +223,7 @@ def maak_voorbeeld(map_):
     kleren = {**avatar.STANDAARD, "vorm": "rond", "kleur": "groen", "hoed": "pet", "accessoire": "zakhorloge"}
     opslag.bewaar_avatar(kind.id, kleren)
     opslag.bewaar_outfit(kind.id, "Op uitstap", kleren)
-    feedback.bewaar("Imrane", "De schatkaart is leuk! Mag er ook een kaart met eilanden komen?", "hoofdmenu")
+    feedback.bewaar("Mila", "De schatkaart is leuk! Mag er ook een kaart met eilanden komen?", "hoofdmenu")
     opslag.sluit()
 
 
@@ -237,10 +252,13 @@ def rustig(max_s=3.0):
 class Draai:
     """Eén keer het programma starten en er toetsen naar sturen."""
 
-    def __init__(self, voorbeeld, zaad, argumenten=(), kind=True):
+    def __init__(self, voorbeeld, zaad, argumenten=(), kind=True, leeg=False):
         self.map = Path("/tmp/leeravontuur")
         shutil.rmtree(self.map, ignore_errors=True)
-        shutil.copytree(voorbeeld, self.map)
+        if leeg:  # een nieuwe installatie: de eerste start
+            self.map.mkdir(parents=True)
+        else:
+            shutil.copytree(voorbeeld, self.map)
         tmux("kill-session", "-t", SESSIE)
         omgeving = (f"LEERAVONTUUR_DATA={self.map} LEERAVONTUUR_ZAAD={zaad} LEERAVONTUUR_KLOKVENSTER=0 ESCDELAY=300 "
                     f"LEERAVONTUUR_DOCUMENTEN={self.map / 'Documenten'}")
@@ -250,7 +268,7 @@ class Draai:
         if re.search(r"[›>] Venster", scherm()):  # onder 120×40 eerst het scherm Venster (0.44.0; --ascii: >)
             self.toets("Enter")
             self.wacht("Druk op een toets")
-        if kind:  # startscherm → Imrane
+        if kind:  # startscherm → Mila
             self.toets("Enter")
             self.wacht("Wie ben jij?")
             self.toets("1")
@@ -318,7 +336,8 @@ def main(filters):
     for naam, (f, opties) in SCENARIOS.items():
         if filters and not any(naam.startswith(x) for x in filters):
             continue
-        d = Draai(voorbeeld, naam, opties.get("argumenten", ()), opties.get("kind", True))
+        d = Draai(voorbeeld, naam, opties.get("argumenten", ()), opties.get("kind", True),
+                  opties.get("leeg", False))
         try:
             f(d)
         except RuntimeError as e:

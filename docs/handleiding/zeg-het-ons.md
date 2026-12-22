@@ -1,23 +1,32 @@
 # Zeg het ons
 
-**Waar:** hoofdmenu → **9. Zeg het ons** · [← terug naar de inhoud](README.md)
+**Waar:** overal, met **F12** (op sommige laptops `Fn` + `F12`) · [← terug naar de inhoud](README.md)
 
-Het kind (of de ouder) schrijft wat leuk is, te moeilijk of te makkelijk, of wat niet werkt. Typ je opmerking
-(hoogstens 70 tekens; alle letters, cijfers en leestekens mogen) en druk Enter. `Esc` = toch niets bewaren.
+Iets leuk, te moeilijk of kapot? Druk **F12**, in het menu of midden in een oefening, en kies wat je wil zeggen.
 
-![Zeg het ons](beelden/zeg-het-ons.svg)
+![Wat wil je zeggen?](beelden/melden.svg)
 
-![Je opmerking is bewaard](beelden/zeg-het-ons-bedankt.svg)
+Daarna kan je er iets bij schrijven. Dat hoeft niet: druk Enter, en je melding is bewaard. `Esc` = toch niets bewaren. Je
+komt terug in je oefening zoals ze was, en de tijd van de vraag liep niet door.
 
-De opmerking blijft **op de computer**: niets wordt verstuurd. Ze komt in de gegevens van het programma, met de datum,
-de naam van het kind en waar het was. (Opmerkingen van vóór versie 1.0.2 staan in het bestand `feedback.txt` in de
-gegevensmap; die blijven zichtbaar.)
+![Er iets bij schrijven](beelden/melden-tekst.svg)
 
-## Overal melden met F12
-Druk **F12**, waar je ook bent: in het menu, of midden in een oefening. Er komt een berichtvak: typ wat er misloopt of
-wat je wil zeggen, en druk Enter. Het programma bewaart ook **waar je was en wat er op het scherm stond**, en in een
-oefening ook het onderwerp en de vraag. Zo kan wie het programma maakt precies zien over welke vraag het gaat. `Esc` =
-niets bewaren; je komt terug in je oefening zoals ze was, en de tijd van de vraag liep niet door. De ouder leest alles in het [ouder/leraar](ouderdeel.md#opmerkingen) → **Opmerkingen** en kan het
-doorgeven aan wie het programma maakt.
+Het programma bewaart ook **waar je was en wat er op het scherm stond**, en in een oefening de vraag, het juiste antwoord
+en hoe het programma rekent. Zo is precies te zien over welke vraag het gaat.
 
-> **Voor het kind:** Vind je iets saai, te moeilijk of kapot? Schrijf het hier. Zo wordt het programma beter.
+## Er klopt iets niet
+Denk je dat het programma fout is? Druk **F12** nadat je antwoord nagekeken is en kies **Er klopt iets niet**. Dan zie je
+stap voor stap hoe het programma aan zijn antwoord komt. Soms zie je zo zelf wat er misging; anders schrijf je welke stap
+niet klopt.
+
+![Hoe het programma rekent](beelden/melden-stappen.svg)
+
+Vóór het nakijken toont F12 die stappen **niet**, ook niet bij de tweede kans: anders verklapt het het antwoord. De melding
+wordt dan gewoon bewaard, mét de stappen voor ouder/leraar.
+
+## Waar gaat het naartoe?
+Alles blijft **op de computer**: niets wordt vanzelf verstuurd. De ouder of leraar leest het bij
+[Ouder/leraar](ouderdeel.md#opmerkingen) → **Opmerkingen** en kan het doorgeven aan wie het programma maakt. (Opmerkingen
+van vóór versie 1.0.2 staan in het bestand `feedback.txt` in de gegevensmap; die blijven zichtbaar.)
+
+> **Voor het kind:** Vind je iets saai, te moeilijk of kapot? Druk F12. Zo wordt het programma beter.

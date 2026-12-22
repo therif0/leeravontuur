@@ -2,7 +2,7 @@
 
 Sinds 1.0.2 staat een opmerking in de opslag (tabel `opmerkingen`) met haar **context**: waar het kind was, wat er
 op het scherm stond, en (in een oefening) het onderwerp, de vraag, het antwoord en het klad. Zo is een melding later
-te koppelen aan een oefening. Er wordt niets vanzelf verstuurd: ouder/leraar beslist (werk/verkoopklaar.md).
+te koppelen aan een oefening. Er wordt niets vanzelf verstuurd: ouder/leraar beslist (werk/afgewerkt/verkoopklaar.md).
 De oude opmerkingen in `feedback.txt` blijven leesbaar. Bewaren mag nooit crashen.
 """
 
@@ -14,6 +14,14 @@ from . import klok, paden
 MAX_REGELS = 40      # zoveel regels van het scherm gaan mee
 MAX_BREEDTE = 120    # en zo breed
 MAX_TEKST = 500      # zo lang mag een opmerking zijn
+
+# wat het kind kan melden (F12): (id, label, uitleg). De ids staan in de opslag: nooit hernoemen.
+FOUT = "fout"
+SOORTEN = [("leuk", "Leuk!", "dit vind ik goed"), ("moeilijk", "Te moeilijk", "ik snap het niet"),
+           ("makkelijk", "Te makkelijk", "dit kan ik al"),
+           (FOUT, "Er klopt iets niet", "de vraag of het antwoord is fout"),
+           ("kan_niet", "Dit kan ik niet doen", "het lukt niet, of het scherm hapert"),
+           ("anders", "Iets anders", "een idee of een vraag")]
 
 BESTAND = "feedback.txt"
 
@@ -68,9 +76,15 @@ def context(waar=(), scherm=(), extra=None, venster=None):
     return uit
 
 
+def soort_label(soort):
+    """Het label van een soort melding, of "" (een opmerking van vóór 1.2.0 heeft er geen)."""
+    return next((naam for id_, naam, _ in SOORTEN if id_ == soort), "")
+
+
 def bewaar_melding(opslag, tekst, context_, kind_id=None, naam="", bron="kind"):
-    """Een opmerking met context in de opslag. Geeft True als het gelukt is; een fout geeft False, nooit een crash."""
-    tekst = " ".join((tekst or "").split())[:MAX_TEKST]
+    """Een opmerking met context in de opslag. Geeft True als het gelukt is; een fout geeft False, nooit een crash.
+    Koos het kind een soort (context_["melding"]), dan mag de tekst leeg zijn."""
+    tekst = " ".join((tekst or "").split())[:MAX_TEKST] or soort_label((context_ or {}).get("melding"))
     if not tekst or opslag is None:
         return False
     try:
@@ -120,7 +134,7 @@ def alle(opslag):
     return sorted(uit + oud, key=lambda r: r["tijdstip"], reverse=True)
 
 
-# ---- versturen via ouder/leraar (werk/verkoopklaar.md, deel B) ---------------------------------------------------
+# ---- versturen via ouder/leraar (werk/afgewerkt/verkoopklaar.md, deel B) ---------------------------------------------------
 # Het adres staat niet in de openbare repo: het komt uit kern/_contact.py (git-ignored, ADRES = "..."), dat bij het
 # bouwen van een uitgave gemaakt wordt. Zonder adres kan ouder/leraar de mail als bestand bewaren en zelf versturen.
 try:
@@ -143,7 +157,10 @@ def mail(opmerkingen, kind_naam=""):
     for i, m in enumerate(opmerkingen, 1):
         c = m.get("context") or {}
         delen.append(f"--- {i}. {m.get('tijdstip', '')[:16].replace('T', ' ')} · {m.get('naam', '')}")
+        soort = soort_label(c.get("melding"))
         delen.append(m.get("tekst", ""))
+        if soort and soort != m.get("tekst"):
+            delen.append(f"Soort: {soort}")
         for sleutel, label in (("waar", "Waar"), ("onderwerp", "Onderwerp"), ("vraag", "Vraag"),
                                ("juist", "Juist antwoord"), ("niveau", "Niveau"), ("versie", "Versie"),
                                ("systeem", "Systeem"), ("venster", "Venster")):
@@ -151,6 +168,8 @@ def mail(opmerkingen, kind_naam=""):
                 delen.append(f"{label}: {c[sleutel]}")
         if m.get("notitie"):
             delen.append(f"Notitie van ouder/leraar: {m['notitie']}")
+        if c.get("stappen"):
+            delen += ["Zo rekent het programma:", *("  " + r for r in c["stappen"])]
         if c.get("scherm"):
             delen += ["Scherm:", *("  " + r for r in c["scherm"])]
         delen.append("")

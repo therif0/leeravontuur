@@ -17,7 +17,7 @@ from leeravontuur.kern.onderwerp import ONDERWERPEN
 WORTEL = Path(__file__).resolve().parent.parent
 MAP = WORTEL / "docs" / "handleiding"
 
-NOG_TE_BESCHRIJVEN = {"wiskunde.getallen.getallenkennis"}  # onderwerp-ids (bv. "taal.werkwoorden.tt"), leeg na het handleidingproject
+NOG_TE_BESCHRIJVEN = set()  # onderwerp-ids (bv. "taal.werkwoorden.tt"), leeg na het handleidingproject
 
 
 def laad_script():

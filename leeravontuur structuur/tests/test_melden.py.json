@@ -3,19 +3,20 @@
  "path": "tests/test_melden.py",
  "kind": "test",
  "layer": "tests",
- "lines": 125,
- "source_sha256": "308360942a57aa48c9e2b96a52c6e9d20954ebc7739d95838be0dad6388a813c",
+ "lines": 181,
+ "source_sha256": "5844d6ad6d967ca63d35cff471e31d0a232f1a627c4a0f5fcab44a4a47b605d8",
  "purpose": "Guards F12 everywhere: a comment knows where the child was, dismissing stores nothing and the exercise continues, and a comment never stops the program.",
  "details": "Core tests for context trimming, storing, length limit, broken storage, status/note and migration 6 (deleting a child keeps the comment); screen tests with the fake screen.",
  "module_docstring": "F12 overal: een opmerking met context (kern/feedback.py, Opslag.opmerkingen, Scherm._melden, App.melden).",
  "imports": [
   {"module": "curses", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
   {"module": "unittest", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 9, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern",
    "names": ["feedback"],
    "alias": null,
-   "line": 10,
+   "line": 11,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/feedback.py"],
    "internal": true
   },
@@ -23,15 +24,31 @@
    "module": "leeravontuur.kern.opslag",
    "names": ["MIGRATIES", "Opslag"],
    "alias": null,
-   "line": 11,
+   "line": 12,
    "resolves_to": ["leeravontuur/kern/opslag.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde.hoofdrekenen",
+   "names": ["Tafels"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/wiskunde/hoofdrekenen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
    "internal": true
   },
   {
    "module": "tests.test_ouder",
    "names": ["WW", "OuderBasis"],
    "alias": null,
-   "line": 13,
+   "line": 16,
    "resolves_to": ["tests/test_ouder.py"],
    "internal": true
   },
@@ -39,7 +56,7 @@
    "module": "tests.test_schermen",
    "names": ["OK", "hm", "staat_in"],
    "alias": null,
-   "line": 14,
+   "line": 17,
    "resolves_to": ["tests/test_schermen.py"],
    "internal": true
   }
@@ -49,21 +66,21 @@
   {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []}
  ],
  "constants": [
-  {"name": "ESC", "line": 16, "value_type": "Constant", "value_preview": "'\\x1b'", "explanation": ""},
-  {"name": "F12", "line": 17, "value_type": "Attribute", "value_preview": "curses.KEY_F12", "explanation": ""}
+  {"name": "ESC", "line": 19, "value_type": "Constant", "value_preview": "'\\x1b'", "explanation": ""},
+  {"name": "F12", "line": 20, "value_type": "Attribute", "value_preview": "curses.KEY_F12", "explanation": ""}
  ],
  "registries": [],
  "classes": [
   {
    "name": "TestKern",
    "qualname": "TestKern",
-   "lines": [20, 69],
+   "lines": [23, 72],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
    "explanation": "Core and storage of comments with context.",
    "attributes": [
-    {"name": "o", "line": 22, "scope": "instance", "value_preview": null}
+    {"name": "o", "line": 25, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -71,7 +88,7 @@
      "name": "setUp",
      "qualname": "TestKern.setUp",
      "kind": "method",
-     "lines": [21, 22],
+     "lines": [24, 25],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -80,7 +97,7 @@
      "docstring": "",
      "explanation": "Setup.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [22]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [25]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -91,7 +108,7 @@
      "name": "test_context_kort_en_zonder_lege_regels",
      "qualname": "TestKern.test_context_kort_en_zonder_lege_regels",
      "kind": "method",
-     "lines": [24, 31],
+     "lines": [27, 34],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -100,7 +117,7 @@
      "docstring": "",
      "explanation": "Context kort en zonder lege regels.",
      "calls": [
-      {"target": "leeravontuur/kern/feedback.py::context", "lines": [25]}
+      {"target": "leeravontuur/kern/feedback.py::context", "lines": [28]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertNotIn"],
@@ -111,7 +128,7 @@
      "name": "test_bewaren_en_lezen",
      "qualname": "TestKern.test_bewaren_en_lezen",
      "kind": "method",
-     "lines": [33, 38],
+     "lines": [36, 41],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -120,18 +137,18 @@
      "docstring": "",
      "explanation": "Bewaren en lezen.",
      "calls": [
-      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [35]}
+      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [38]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.nieuw_kind",
-       "lines": [34],
+       "lines": [37],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.opmerkingen",
-       "lines": [36],
+       "lines": [39],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
@@ -147,7 +164,7 @@
      "name": "test_leeg_of_zonder_opslag_bewaart_niets",
      "qualname": "TestKern.test_leeg_of_zonder_opslag_bewaart_niets",
      "kind": "method",
-     "lines": [40, 43],
+     "lines": [43, 46],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -156,12 +173,12 @@
      "docstring": "",
      "explanation": "Leeg of zonder opslag bewaart niets.",
      "calls": [
-      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [41, 42]}
+      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [44, 45]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.opmerkingen",
-       "lines": [43],
+       "lines": [46],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
@@ -177,7 +194,7 @@
      "name": "test_te_lang_wordt_ingekort",
      "qualname": "TestKern.test_te_lang_wordt_ingekort",
      "kind": "method",
-     "lines": [45, 47],
+     "lines": [48, 50],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -186,12 +203,12 @@
      "docstring": "",
      "explanation": "Te lang wordt ingekort.",
      "calls": [
-      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [46]}
+      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [49]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.opmerkingen",
-       "lines": [47],
+       "lines": [50],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
@@ -207,7 +224,7 @@
      "name": "test_een_kapotte_opslag_geeft_false",
      "qualname": "TestKern.test_een_kapotte_opslag_geeft_false",
      "kind": "method",
-     "lines": [49, 53],
+     "lines": [52, 56],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -216,8 +233,8 @@
      "docstring": "",
      "explanation": "Een kapotte opslag geeft false.",
      "calls": [
-      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [53]},
-      {"target": "tests/test_melden.py::TestKern.test_een_kapotte_opslag_geeft_false.Kapot", "lines": [53]}
+      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [56]},
+      {"target": "tests/test_melden.py::TestKern.test_een_kapotte_opslag_geeft_false.Kapot", "lines": [56]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertFalse"],
@@ -228,7 +245,7 @@
      "name": "test_status_en_notitie",
      "qualname": "TestKern.test_status_en_notitie",
      "kind": "method",
-     "lines": [55, 61],
+     "lines": [58, 64],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -237,12 +254,12 @@
      "docstring": "",
      "explanation": "Status en notitie.",
      "calls": [
-      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [56]}
+      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [59]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.opmerkingen",
-       "lines": [57, 59, 61],
+       "lines": [60, 62, 64],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
@@ -251,7 +268,7 @@
       },
       {
        "expr": "self.o.zet_opmerking",
-       "lines": [58],
+       "lines": [61],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_opmerking"],
        "candidates_count": 1
       }
@@ -264,7 +281,7 @@
      "name": "test_migratie_6_en_een_kind_wissen_wist_zijn_opmerkingen",
      "qualname": "TestKern.test_migratie_6_en_een_kind_wissen_wist_zijn_opmerkingen",
      "kind": "method",
-     "lines": [63, 69],
+     "lines": [66, 72],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -273,18 +290,18 @@
      "docstring": "",
      "explanation": "Migration 6; wiping a child removes its comments, not those of the parent.",
      "calls": [
-      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [66, 67]}
+      {"target": "leeravontuur/kern/feedback.py::bewaar_melding", "lines": [69, 70]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.nieuw_kind",
-       "lines": [65],
+       "lines": [68],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.opmerkingen",
-       "lines": [69],
+       "lines": [72],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
@@ -293,7 +310,7 @@
       },
       {
        "expr": "self.o.verwijder_kind",
-       "lines": [68],
+       "lines": [71],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.verwijder_kind"],
        "candidates_count": 1
       }
@@ -307,21 +324,21 @@
   {
    "name": "Kapot",
    "qualname": "TestKern.test_een_kapotte_opslag_geeft_false.Kapot",
-   "lines": [50, 52],
+   "lines": [53, 55],
    "bases": [],
    "decorators": [],
    "docstring": "",
    "explanation": "A storage that always fails.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "tests/test_melden.py::TestKern.test_een_kapotte_opslag_geeft_false", "lines": [53]}
+    {"caller": "tests/test_melden.py::TestKern.test_een_kapotte_opslag_geeft_false", "lines": [56]}
    ],
    "methods": [
     {
      "name": "opmerking_toevoegen",
      "qualname": "TestKern.test_een_kapotte_opslag_geeft_false.TestKern.test_een_kapotte_opslag_geeft_false.Kapot.opmerking_toevoegen",
      "kind": "method",
-     "lines": [51, 52],
+     "lines": [54, 55],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "a", "kind": "vararg", "default": null, "annotation": null}
@@ -341,19 +358,26 @@
   {
    "name": "TestF12",
    "qualname": "TestF12",
-   "lines": [72, 121],
+   "lines": [75, 177],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "",
    "explanation": "F12 in the app: in a question, Esc, main menu, no recursion, visible for ouder/leraar.",
-   "attributes": [],
+   "attributes": [
+    {
+     "name": "ZO",
+     "line": 125,
+     "scope": "class",
+     "value_preview": "'Zo komt het programma aan zijn antwoord'"
+    }
+   ],
    "instantiated_by": [],
    "methods": [
     {
      "name": "na",
      "qualname": "TestF12.na",
      "kind": "staticmethod",
-     "lines": [74, 77],
+     "lines": [77, 80],
      "params": [
       {"name": "scherm", "kind": "positional", "default": null, "annotation": null},
       {"name": "eerst", "kind": "positional", "default": null, "annotation": null},
@@ -370,16 +394,16 @@
      "called_by": [
       {
        "caller": "tests/test_melden.py::TestF12.test_esc_bewaart_niets_en_de_vraag_loopt_verder",
-       "lines": [101]
+       "lines": [104]
       },
-      {"caller": "tests/test_melden.py::TestF12.test_f12_in_een_vraag_bewaart_de_context", "lines": [95]}
+      {"caller": "tests/test_melden.py::TestF12.test_f12_in_een_vraag_bewaart_de_context", "lines": [98]}
      ]
     },
     {
      "name": "tot_de_vraag",
      "qualname": "TestF12.tot_de_vraag",
      "kind": "method",
-     "lines": [79, 80],
+     "lines": [82, 83],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -388,25 +412,25 @@
      "docstring": "",
      "explanation": "Tot de vraag.",
      "calls": [
-      {"target": "tests/test_schermen.py::hm", "lines": [80]}
+      {"target": "tests/test_schermen.py::hm", "lines": [83]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_melden.py::TestF12.test_bij_ouder_leraar_zichtbaar_met_de_vraag", "lines": [117]},
+      {"caller": "tests/test_melden.py::TestF12.test_bij_ouder_leraar_zichtbaar_met_de_vraag", "lines": [171]},
       {
        "caller": "tests/test_melden.py::TestF12.test_esc_bewaart_niets_en_de_vraag_loopt_verder",
-       "lines": [99]
+       "lines": [102]
       },
-      {"caller": "tests/test_melden.py::TestF12.test_f12_in_een_vraag_bewaart_de_context", "lines": [84]}
+      {"caller": "tests/test_melden.py::TestF12.test_f12_in_een_vraag_bewaart_de_context", "lines": [87]}
      ]
     },
     {
      "name": "test_f12_in_een_vraag_bewaart_de_context",
      "qualname": "TestF12.test_f12_in_een_vraag_bewaart_de_context",
      "kind": "method",
-     "lines": [82, 95],
+     "lines": [85, 98],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -415,13 +439,13 @@
      "docstring": "",
      "explanation": "F12 in een vraag bewaart de context.",
      "calls": [
-      {"target": "tests/test_melden.py::TestF12.na", "lines": [95]},
-      {"target": "tests/test_melden.py::TestF12.tot_de_vraag", "lines": [84]}
+      {"target": "tests/test_melden.py::TestF12.na", "lines": [98]},
+      {"target": "tests/test_melden.py::TestF12.tot_de_vraag", "lines": [87]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.opmerkingen",
-       "lines": [87],
+       "lines": [90],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
@@ -430,7 +454,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [84],
+       "lines": [87],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -447,7 +471,7 @@
      "name": "test_esc_bewaart_niets_en_de_vraag_loopt_verder",
      "qualname": "TestF12.test_esc_bewaart_niets_en_de_vraag_loopt_verder",
      "kind": "method",
-     "lines": [97, 101],
+     "lines": [100, 104],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -456,13 +480,13 @@
      "docstring": "",
      "explanation": "Esc bewaart niets en de vraag loopt verder.",
      "calls": [
-      {"target": "tests/test_melden.py::TestF12.na", "lines": [101]},
-      {"target": "tests/test_melden.py::TestF12.tot_de_vraag", "lines": [99]}
+      {"target": "tests/test_melden.py::TestF12.na", "lines": [104]},
+      {"target": "tests/test_melden.py::TestF12.tot_de_vraag", "lines": [102]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.opmerkingen",
-       "lines": [100],
+       "lines": [103],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
@@ -471,7 +495,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [99],
+       "lines": [102],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -488,7 +512,7 @@
      "name": "test_f12_in_het_hoofdmenu",
      "qualname": "TestF12.test_f12_in_het_hoofdmenu",
      "kind": "method",
-     "lines": [103, 108],
+     "lines": [106, 111],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -500,7 +524,7 @@
      "unresolved_calls": [
       {
        "expr": "o.opmerkingen",
-       "lines": [106],
+       "lines": [109],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
@@ -509,7 +533,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [105],
+       "lines": [108],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -526,7 +550,7 @@
      "name": "test_f12_in_het_berichtvak_doet_niets",
      "qualname": "TestF12.test_f12_in_het_berichtvak_doet_niets",
      "kind": "method",
-     "lines": [110, 113],
+     "lines": [113, 116],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -538,7 +562,7 @@
      "unresolved_calls": [
       {
        "expr": "o.opmerkingen",
-       "lines": [113],
+       "lines": [116],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
@@ -547,7 +571,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [112],
+       "lines": [115],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -561,25 +585,25 @@
      "called_by": []
     },
     {
-     "name": "test_bij_ouder_leraar_zichtbaar_met_de_vraag",
-     "qualname": "TestF12.test_bij_ouder_leraar_zichtbaar_met_de_vraag",
+     "name": "test_een_soort_zonder_tekst",
+     "qualname": "TestF12.test_een_soort_zonder_tekst",
      "kind": "method",
-     "lines": [115, 121],
+     "lines": [118, 123],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Bij ouder leraar zichtbaar met de vraag.",
+     "explanation": "A kind without text is stored.",
      "calls": [
-      {"target": "tests/test_melden.py::TestF12.tot_de_vraag", "lines": [117]},
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [116]}
+      {"target": "leeravontuur/kern/feedback.py::mail", "lines": [123]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [119]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.opmerkingen",
-       "lines": [118],
+       "lines": [121],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
@@ -588,7 +612,157 @@
       },
       {
        "expr": "self.speel",
-       "lines": [117, 119],
+       "lines": [120],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_stappen_pas_na_het_nakijken",
+     "qualname": "TestF12.test_de_stappen_pas_na_het_nakijken",
+     "kind": "method",
+     "lines": [127, 143],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Er klopt iets niet: vóór het nakijken verklappen de stappen het antwoord (ook tussen fout en de tweede kans). Ze gaan wel altijd mee met de melding.",
+     "explanation": "The worked steps are never shown before marking (nor before the second try), but always stored.",
+     "calls": [
+      {"target": "tests/test_schermen.py::hm", "lines": [134, 140]}
+     ],
+     "unresolved_calls": [
+      {"expr": "maak", "lines": [131], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "o.opmerkingen",
+       "lines": [138, 139, 143],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [134, 140],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertFalse",
+      ".assertTrue",
+      ".ergens",
+      ".opslag",
+      "all",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_stappen_nooit_bij_een_open_vraag",
+     "qualname": "TestF12.test_de_stappen_nooit_bij_een_open_vraag",
+     "kind": "method",
+     "lines": [145, 162],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "In elk domein, met elk soort vraag: staan de stappen er, dan was de vraag nagekeken.",
+     "explanation": "In every domain and kind of question: when the steps are shown, the question had been marked.",
+     "calls": [
+      {"target": "tests/test_schermen.py::hm", "lines": [151]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [154],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertGreater", ".assertIn", ".opslag", "enumerate", "range", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_geen_stappen_in_de_instaptoets",
+     "qualname": "TestF12.test_geen_stappen_in_de_instaptoets",
+     "kind": "method",
+     "lines": [164, 167],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The placement test never shows the steps.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [166],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertFalse", ".ergens", ".opslag"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_bij_ouder_leraar_zichtbaar_met_de_vraag",
+     "qualname": "TestF12.test_bij_ouder_leraar_zichtbaar_met_de_vraag",
+     "kind": "method",
+     "lines": [169, 177],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Bij ouder leraar zichtbaar met de vraag.",
+     "calls": [
+      {"target": "tests/test_melden.py::TestF12.tot_de_vraag", "lines": [171]},
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [170]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.opmerkingen",
+       "lines": [172],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.opmerkingen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.opmerkingen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [171, 173],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",

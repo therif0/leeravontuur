@@ -3,13 +3,23 @@
  "path": "leeravontuur/kern/onboarding.py",
  "kind": "python",
  "layer": "kern",
- "lines": 61,
- "source_sha256": "af35c90c0b66a7ed77134a9840239f3c117283475508c1cccdb58862c2645cf1",
+ "lines": 71,
+ "source_sha256": "33a0bfb57685d069cffb7d6a098859ce3b57d4e85aec5f75d068330dd5667e12",
  "purpose": "The first start: every installation that has not done it (also existing ones) is set up by ouder/leraar, and every child answers once what it finds difficult.",
  "details": "State lives in algemeen ('onboarding' = 'klaar', 'rol') and in the child's Instellingen (moeilijk, moeilijk_klaar); no migration. The role only changes the wording.",
- "module_docstring": "De eerste start (onboarding, werk/verkoopklaar.md): eerst ouder/leraar, dan het kind.",
- "imports": [],
+ "module_docstring": "De eerste start (onboarding, werk/afgewerkt/verkoopklaar.md): eerst ouder/leraar, dan het kind.",
+ "imports": [
+  {
+   "module": "dataclasses",
+   "names": ["replace"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": [],
+   "internal": false
+  }
+ ],
  "imported_by": [
+  "docs/tools/schermafdrukken.py",
   "leeravontuur/terminal/schermen/kinderen.py",
   "leeravontuur/terminal/schermen/onboarding.py",
   "tests/test_onboarding.py"
@@ -18,36 +28,36 @@
  "constants": [
   {
    "name": "OUDER",
-   "line": 13,
+   "line": 15,
    "value_type": "Tuple",
    "value_preview": "('ouder', 'leraar')",
    "explanation": ""
   },
   {
    "name": "LERAAR",
-   "line": 13,
+   "line": 15,
    "value_type": "Tuple",
    "value_preview": "('ouder', 'leraar')",
    "explanation": ""
   },
-  {"name": "ROLLEN", "line": 14, "value_type": "Tuple", "value_preview": "(OUDER, LERAAR)", "explanation": ""},
+  {"name": "ROLLEN", "line": 16, "value_type": "Tuple", "value_preview": "(OUDER, LERAAR)", "explanation": ""},
   {
    "name": "_ROL",
-   "line": 15,
+   "line": 17,
    "value_type": "Tuple",
    "value_preview": "('rol', 'onboarding')",
    "explanation": ""
   },
   {
    "name": "_KLAAR",
-   "line": 15,
+   "line": 17,
    "value_type": "Tuple",
    "value_preview": "('rol', 'onboarding')",
    "explanation": ""
   },
   {
    "name": "WOORDEN",
-   "line": 18,
+   "line": 20,
    "value_type": "Dict",
    "value_preview": "{OUDER: {'wie': 'ouder', 'kinderen': 'je kinderen', 'kind': 'je kind'…",
    "explanation": ""
@@ -60,7 +70,7 @@
    "name": "nodig",
    "qualname": "nodig",
    "kind": "function",
-   "lines": [24, 27],
+   "lines": [26, 29],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -72,7 +82,7 @@
    "unresolved_calls": [
     {
      "expr": "opslag.algemeen",
-     "lines": [27],
+     "lines": [29],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
      "candidates_count": 1
     }
@@ -83,15 +93,15 @@
     {"caller": "leeravontuur/terminal/schermen/kinderen.py::_kies_kind", "lines": [24]},
     {
      "caller": "tests/test_onboarding.py::TestKern.test_elke_installatie_tot_ze_gedaan_is",
-     "lines": [22, 25, 27]
+     "lines": [23, 26, 28]
     },
     {
      "caller": "tests/test_onboarding.py::TestScherm.test_bestaande_installatie_vraagt_eerst_het_wachtwoord",
-     "lines": [71, 74]
+     "lines": [85, 88]
     },
     {
      "caller": "tests/test_onboarding.py::TestScherm.test_later_werkt_zoals_vroeger_en_komt_terug",
-     "lines": [61]
+     "lines": [62]
     }
    ]
   },
@@ -99,35 +109,61 @@
    "name": "klaar",
    "qualname": "klaar",
    "kind": "function",
-   "lines": [30, 31],
+   "lines": [32, 41],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "",
+   "docstring": "De eerste start is doorlopen. Een kind dat eerder alleen begon en de vragen oversloeg, krijgt ze nu nog een keer (anders lijkt het na de eerste start of er voor het kind niets komt).",
    "explanation": "Marks the first start as done.",
    "calls": [],
    "unresolved_calls": [
     {
+     "expr": "opslag.bewaar_instellingen",
+     "lines": [41],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.instellingen_van",
+     "lines": [37],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.kinderen",
+     "lines": [36],
+     "candidates": [
+      "leeravontuur/kern/opslag.py::Opslag.kinderen",
+      "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+     ],
+     "candidates_count": 2
+    },
+    {
      "expr": "opslag.zet_algemeen",
-     "lines": [31],
+     "lines": [35],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
      "candidates_count": 1
     }
    ],
-   "external_calls": [],
+   "external_calls": ["dataclasses.replace", "getattr"],
    "dynamic": [],
    "called_by": [
+    {"caller": "docs/tools/schermafdrukken.py::maak_voorbeeld", "lines": [182]},
     {"caller": "leeravontuur/terminal/schermen/onboarding.py::eerste_start", "lines": [59]},
-    {"caller": "tests/test_onboarding.py::TestKern.test_elke_installatie_tot_ze_gedaan_is", "lines": [26]}
+    {"caller": "tests/test_onboarding.py::TestKern.test_elke_installatie_tot_ze_gedaan_is", "lines": [27]},
+    {
+     "caller": "tests/test_onboarding.py::TestScherm.test_overgeslagen_vragen_komen_terug_na_de_eerste_start",
+     "lines": [74]
+    }
    ]
   },
   {
    "name": "rol",
    "qualname": "rol",
    "kind": "function",
-   "lines": [34, 36],
+   "lines": [44, 46],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -139,7 +175,7 @@
    "unresolved_calls": [
     {
      "expr": "opslag.algemeen",
-     "lines": [35],
+     "lines": [45],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
      "candidates_count": 1
     }
@@ -147,21 +183,21 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/onboarding.py::woorden", "lines": [45]},
-    {"caller": "tests/test_onboarding.py::TestKern.test_rol_en_woorden", "lines": [31, 35]},
+    {"caller": "leeravontuur/kern/onboarding.py::woorden", "lines": [55]},
+    {"caller": "tests/test_onboarding.py::TestKern.test_rol_en_woorden", "lines": [32, 36]},
     {
      "caller": "tests/test_onboarding.py::TestScherm.test_bestaande_installatie_vraagt_eerst_het_wachtwoord",
-     "lines": [75]
+     "lines": [89]
     },
-    {"caller": "tests/test_onboarding.py::TestScherm.test_leraar_woorden", "lines": [101]},
-    {"caller": "tests/test_onboarding.py::TestScherm.test_ouder_stelt_in", "lines": [92]}
+    {"caller": "tests/test_onboarding.py::TestScherm.test_leraar_woorden", "lines": [115]},
+    {"caller": "tests/test_onboarding.py::TestScherm.test_ouder_stelt_in", "lines": [106]}
    ]
   },
   {
    "name": "zet_rol",
    "qualname": "zet_rol",
    "kind": "function",
-   "lines": [39, 41],
+   "lines": [49, 51],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "r", "kind": "positional", "default": null, "annotation": null}
@@ -174,7 +210,7 @@
    "unresolved_calls": [
     {
      "expr": "opslag.zet_algemeen",
-     "lines": [41],
+     "lines": [51],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
      "candidates_count": 1
     }
@@ -183,14 +219,14 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/schermen/onboarding.py::eerste_start", "lines": [42]},
-    {"caller": "tests/test_onboarding.py::TestKern.test_rol_en_woorden", "lines": [32, 34]}
+    {"caller": "tests/test_onboarding.py::TestKern.test_rol_en_woorden", "lines": [33, 35]}
    ]
   },
   {
    "name": "woorden",
    "qualname": "woorden",
    "kind": "function",
-   "lines": [44, 45],
+   "lines": [54, 55],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -199,21 +235,21 @@
    "docstring": "",
    "explanation": "The words for the chosen role.",
    "calls": [
-    {"target": "leeravontuur/kern/onboarding.py::rol", "lines": [45]}
+    {"target": "leeravontuur/kern/onboarding.py::rol", "lines": [55]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/schermen/onboarding.py::eerste_start", "lines": [43]},
-    {"caller": "tests/test_onboarding.py::TestKern.test_rol_en_woorden", "lines": [33]}
+    {"caller": "tests/test_onboarding.py::TestKern.test_rol_en_woorden", "lines": [34]}
    ]
   },
   {
    "name": "moeilijk_vragen",
    "qualname": "moeilijk_vragen",
    "kind": "function",
-   "lines": [48, 50],
+   "lines": [58, 60],
    "params": [
     {"name": "inst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -227,15 +263,15 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_moeilijk", "lines": [74]},
-    {"caller": "tests/test_onboarding.py::TestKern.test_elk_kind_krijgt_de_vraag_een_keer", "lines": [45, 46]},
-    {"caller": "tests/test_onboarding.py::TestScherm.test_ouder_stelt_in", "lines": [96]}
+    {"caller": "tests/test_onboarding.py::TestKern.test_elk_kind_krijgt_de_vraag_een_keer", "lines": [46, 47]},
+    {"caller": "tests/test_onboarding.py::TestScherm.test_ouder_stelt_in", "lines": [110]}
    ]
   },
   {
    "name": "zet_moeilijk",
    "qualname": "zet_moeilijk",
    "kind": "function",
-   "lines": [53, 61],
+   "lines": [63, 71],
    "params": [
     {"name": "inst", "kind": "positional", "default": null, "annotation": null},
     {"name": "themas", "kind": "positional", "default": null, "annotation": null},
@@ -250,8 +286,8 @@
    "external_calls": ["list", "set"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_moeilijk", "lines": [83]},
-    {"caller": "tests/test_onboarding.py::TestKern.test_moeilijk", "lines": [39, 41, 42]}
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_moeilijk", "lines": [86]},
+    {"caller": "tests/test_onboarding.py::TestKern.test_moeilijk", "lines": [40, 42, 43]}
    ]
   }
  ]

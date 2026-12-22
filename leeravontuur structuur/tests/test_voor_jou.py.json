@@ -3,8 +3,8 @@
  "path": "tests/test_voor_jou.py",
  "kind": "test",
  "layer": "tests",
- "lines": 89,
- "source_sha256": "3d8c9e0de0c4194b9069bc340a0ae7af3a7725ba28a51ea6f038bed705123210",
+ "lines": 105,
+ "source_sha256": "ae6345e316087e8f25026eeea57871a02267bd18d75a2d4a55482ec465313772",
  "purpose": "Guards Voor jou: too few answers means unknown, suggestions never say 'zwak', measured 'oefenen' comes first, ouder/leraar sees saying and measuring, menu and report never break.",
  "details": "Core tests and screen tests.",
  "module_docstring": "Voor jou (kern/voor_jou.py): wat het kind zegt naast wat het programma meet.",
@@ -53,7 +53,7 @@
   },
   {
    "module": "tests.test_schermen",
-   "names": ["ESC", "OK"],
+   "names": ["ESC", "OK", "hm", "hm_klik"],
    "alias": null,
    "line": 17,
    "resolves_to": ["tests/test_schermen.py"],
@@ -78,7 +78,7 @@
   {
    "name": "TestKern",
    "qualname": "TestKern",
-   "lines": [22, 63],
+   "lines": [22, 61],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -131,7 +131,7 @@
      "name": "test_volgorde_van_de_voorstellen",
      "qualname": "TestKern.test_volgorde_van_de_voorstellen",
      "kind": "method",
-     "lines": [32, 37],
+     "lines": [32, 35],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -141,11 +141,10 @@
      "explanation": "Volgorde van de voorstellen.",
      "calls": [
       {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [34]},
-      {"target": "leeravontuur/kern/voor_jou.py::regel_voor_kind", "lines": [36, 37]},
       {"target": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [35]}
      ],
      "unresolved_calls": [],
-     "external_calls": [".assertEqual", ".assertNotIn"],
+     "external_calls": [".assertEqual"],
      "dynamic": [],
      "called_by": []
     },
@@ -153,7 +152,7 @@
      "name": "test_wat_het_kind_zegt_telt_mee",
      "qualname": "TestKern.test_wat_het_kind_zegt_telt_mee",
      "kind": "method",
-     "lines": [39, 41],
+     "lines": [37, 39],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -162,8 +161,8 @@
      "docstring": "",
      "explanation": "Wat het kind zegt telt mee.",
      "calls": [
-      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [40]},
-      {"target": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [41]}
+      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [38]},
+      {"target": "leeravontuur/kern/voor_jou.py::voorstellen", "lines": [39]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -174,7 +173,7 @@
      "name": "test_duiding",
      "qualname": "TestKern.test_duiding",
      "kind": "method",
-     "lines": [43, 48],
+     "lines": [41, 46],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -183,7 +182,7 @@
      "docstring": "",
      "explanation": "Duiding.",
      "calls": [
-      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [45]}
+      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [43]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn"],
@@ -194,7 +193,7 @@
      "name": "test_rapport_regels",
      "qualname": "TestKern.test_rapport_regels",
      "kind": "method",
-     "lines": [50, 58],
+     "lines": [48, 56],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -203,8 +202,8 @@
      "docstring": "",
      "explanation": "Rapport regels.",
      "calls": [
-      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [51, 57]},
-      {"target": "leeravontuur/kern/voor_jou.py::rapport_regels", "lines": [52, 56, 57]}
+      {"target": "leeravontuur/kern/voor_jou.py::domeinen", "lines": [49, 55]},
+      {"target": "leeravontuur/kern/voor_jou.py::rapport_regels", "lines": [50, 54, 55]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertTrue", "all", "len"],
@@ -215,7 +214,7 @@
      "name": "test_opslag_telt_per_vaardigheid",
      "qualname": "TestKern.test_opslag_telt_per_vaardigheid",
      "kind": "method",
-     "lines": [60, 63],
+     "lines": [58, 61],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -224,19 +223,19 @@
      "docstring": "",
      "explanation": "Opslag telt per vaardigheid.",
      "calls": [
-      {"target": "leeravontuur/kern/klok.py::dag", "lines": [63]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [61]}
+      {"target": "leeravontuur/kern/klok.py::dag", "lines": [61]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [59]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.nieuw_kind",
-       "lines": [62],
+       "lines": [60],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
        "candidates_count": 1
       },
       {
        "expr": "o.telling_per_vaardigheid",
-       "lines": [63],
+       "lines": [61],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.telling_per_vaardigheid"],
        "candidates_count": 1
       }
@@ -250,7 +249,7 @@
   {
    "name": "TestScherm",
    "qualname": "TestScherm",
-   "lines": [66, 85],
+   "lines": [64, 101],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "",
@@ -259,22 +258,25 @@
    "instantiated_by": [],
    "methods": [
     {
-     "name": "test_hoofdmenu_en_verder_met_wat_het_kind_zegt",
-     "qualname": "TestScherm.test_hoofdmenu_en_verder_met_wat_het_kind_zegt",
+     "name": "test_voor_jou_is_een_keuze_in_het_hoofdmenu",
+     "qualname": "TestScherm.test_voor_jou_is_een_keuze_in_het_hoofdmenu",
      "kind": "method",
-     "lines": [67, 73],
+     "lines": [65, 73],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Hoofdmenu en verder met wat het kind zegt.",
-     "calls": [],
+     "explanation": "Voor jou is a main-menu choice, by key and click.",
+     "calls": [
+      {"target": "tests/test_schermen.py::hm", "lines": [67]},
+      {"target": "tests/test_schermen.py::hm_klik", "lines": [67]}
+     ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [69, 72],
+       "lines": [68],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -283,13 +285,13 @@
        "candidates_count": 3
       }
      ],
-     "external_calls": [".assertTrue", ".ergens", ".opslag"],
+     "external_calls": [".assertFalse", ".assertTrue", ".ergens", ".opslag", "any"],
      "dynamic": [],
      "called_by": []
     },
     {
-     "name": "test_zonder_iets_geen_regel",
-     "qualname": "TestScherm.test_zonder_iets_geen_regel",
+     "name": "test_verder_zonder_vorige_oefening",
+     "qualname": "TestScherm.test_verder_zonder_vorige_oefening",
      "kind": "method",
      "lines": [75, 79],
      "params": [
@@ -298,7 +300,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Zonder iets geen regel.",
+     "explanation": "Verder without a last exercise opens Voor jou.",
      "calls": [],
      "unresolved_calls": [
       {
@@ -312,7 +314,84 @@
        "candidates_count": 3
       }
      ],
-     "external_calls": [".assertFalse", ".assertTrue", ".ergens", ".opslag"],
+     "external_calls": [".assertTrue", ".ergens", ".opslag"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_nog_geen_tips",
+     "qualname": "TestScherm.test_nog_geen_tips",
+     "kind": "method",
+     "lines": [81, 86],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een nieuw kind: Voor jou is nooit leeg; het kind kan zelf zeggen of tonen wat het kan.",
+     "explanation": "A new child: Voor jou is never empty.",
+     "calls": [
+      {"target": "tests/test_schermen.py::hm", "lines": [84]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [84],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertTrue", ".ergens", ".opslag"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_moeilijk_opnieuw_aanvinken",
+     "qualname": "TestScherm.test_moeilijk_opnieuw_aanvinken",
+     "kind": "method",
+     "lines": [88, 95],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The child can change what it finds difficult; Esc changes nothing.",
+     "calls": [
+      {"target": "tests/test_schermen.py::hm", "lines": [91]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.instellingen_van",
+       "lines": [93, 95],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "o.kinderen",
+       "lines": [90],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.speel",
+       "lines": [92, 94],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".opslag"],
      "dynamic": [],
      "called_by": []
     },
@@ -320,7 +399,7 @@
      "name": "test_rapport_toont_zeggen_en_meten",
      "qualname": "TestScherm.test_rapport_toont_zeggen_en_meten",
      "kind": "method",
-     "lines": [81, 85],
+     "lines": [97, 101],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -329,12 +408,12 @@
      "docstring": "",
      "explanation": "Rapport toont zeggen en meten.",
      "calls": [
-      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [82]}
+      {"target": "tests/test_ouder.py::OuderBasis.met_wachtwoord", "lines": [98]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [83],
+       "lines": [99],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",

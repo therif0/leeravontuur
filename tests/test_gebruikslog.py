@@ -189,8 +189,8 @@ class TestScherm(OuderBasis):
                            "soort": "Door elkaar"}, [OK], ["wiskunde.meten.maten_gemengd"]),
                 ("domein gemengd", {"onderwerp": "gemengd", "domein": "wiskunde.breuken"}, [OK],
                  ["wiskunde.breuken.gemengd"]),
-                ("herhalen", None, ["2", "1", OK, ESC, ESC], ["herhalen"]),
-                ("gemengd", None, ["2", "2", ESC, ESC, ESC], ["gemengd"])):
+                ("herhalen", None, [hm("Herhalen"), "1", OK, ESC, ESC], ["herhalen"]),
+                ("gemengd", None, [hm("Herhalen"), "2", ESC, ESC, ESC], ["gemengd"])):
             with self.subTest(naam):
                 GL.pad().unlink(missing_ok=True)
                 o = self.opslag((naam, "5"))

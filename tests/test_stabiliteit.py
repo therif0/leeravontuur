@@ -146,12 +146,12 @@ class TestDatabank(TempData):
 
     def test_beschadigd_bestand_krijgt_de_reservekopie(self):
         o = Opslag.open(self.pad())  # de eerste kopie van vandaag is nog leeg …
-        kind = o.nieuw_kind("Imrane", "5")
+        kind = o.nieuw_kind("Mila", "5")
         o.sluit()  # … maar bij het afsluiten wordt ze ververst
         self.pad().write_bytes(b"kapot" * 100)
         o = Opslag.open(self.pad())
         self.assertIn("reservekopie", o.probleem)
-        self.assertEqual([k.naam for k in o.kinderen()], ["Imrane"])
+        self.assertEqual([k.naam for k in o.kinderen()], ["Mila"])
         self.assertEqual(o.kinderen()[0].id, kind.id)
         self.assertTrue(list(Path(self.tmp.name).glob("leeravontuur.db.beschadigd-*")))
         o.sluit()

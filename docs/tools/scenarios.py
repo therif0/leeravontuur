@@ -20,7 +20,7 @@ def scenario(naam, **opties):
 
 def wiskunde(d, domein, onderwerp=None):
     """Hoofdmenu → Wiskunde → domein (→ het onderwerp op plaats `onderwerp`, gemarkeerd met ↓)."""
-    d.toets("3")
+    d.toets("4")
     d.wacht("Welk onderwerp")
     d.toets(str(domein))
     d.wacht("wat wil je oefenen")
@@ -84,7 +84,7 @@ def _(d):
 
 @scenario("basis-menus")
 def _(d):
-    d.toets("3")
+    d.toets("4")
     d.wacht("Welk onderwerp")
     d.foto("basis-domeinen", "Wiskunde: de domeinen")
     d.toets("2")
@@ -327,16 +327,24 @@ def _(d):
     d.foto("getallen-plaatswaarde", "Plaatswaarde")
 
 
+@scenario("getallen-getallenkennis")
+def _(d):
+    oefen(d, 1, 2)
+    d.wacht("Vrij oefenen")
+    d.zoek("minder dan|meer dan|keer", OPNIEUW)
+    d.foto("getallen-getallenkennis", "Getallenkennis: een getallenrelatie")
+
+
 @scenario("getallen-afronden")
 def _(d):
-    oefen(d, 1, 3)
+    oefen(d, 1, 4)
     d.wacht("Rond")
     d.foto("getallen-afronden", "Afronden")
 
 
 @scenario("getallen-deelbaarheid")
 def _(d):
-    oefen(d, 1, 4)
+    oefen(d, 1, 5)
     d.wacht("Vrij oefenen")
     d.zoek("deelbaar door", OPNIEUW)
     antwoord(d, "nee")
@@ -345,7 +353,7 @@ def _(d):
 
 @scenario("getallen-lijn")
 def _(d):
-    oefen(d, 1, 2)
+    oefen(d, 1, 3)
     d.wacht("Vrij oefenen")
     d.zoek("Duid", OPNIEUW)
     d.foto("getallen-lijn-aanduiden", "Aanduiden op de getallenlijn")
@@ -354,7 +362,7 @@ def _(d):
 @scenario("getallen-lijn-zoom")
 def _(d):
     from decimal import Decimal
-    oefen(d, 1, 2)
+    oefen(d, 1, 3)
     d.wacht("Vrij oefenen")
     for _ in range(40):  # een getal dat tussen twee streepjes ligt
         d.zoek("Duid", OPNIEUW)
@@ -374,7 +382,7 @@ def _(d):
 
 @scenario("getallen-lijn-aflezen")
 def _(d):
-    oefen(d, 1, 2, niveau=3)
+    oefen(d, 1, 3, niveau=3)
     d.wacht("Vrij oefenen")
     d.zoek("Welk getal staat bij de pijl|°C", [lambda d: _opnieuw(d, niveau=3)])
     antwoord(d, "1")
@@ -943,7 +951,7 @@ def _(d):
 
 @scenario("herhalen")
 def _(d):
-    d.toets("2")
+    d.toets("3")
     d.wacht("Wat wil je herhalen")
     d.foto("herhalen-start", "Herhalen: wat wil je herhalen?")
     d.toets("1")
@@ -953,7 +961,7 @@ def _(d):
 
 @scenario("herhalen-gemengd")
 def _(d):
-    d.toets("2")
+    d.toets("3")
     d.wacht("Wat wil je herhalen")
     d.toets("2")
     d.wacht("Welke thema")
@@ -962,7 +970,7 @@ def _(d):
 
 @scenario("avatar")
 def _(d):
-    d.toets("7")
+    d.toets("8")
     d.wacht("winkel")
     d.foto("avatar-hub", "Mijn avatar")
     d.toets("w")
@@ -982,7 +990,7 @@ def _(d):
 
 @scenario("avatar-kast")
 def _(d):
-    d.toets("7")
+    d.toets("8")
     d.wacht("winkel")
     d.toets("k")
     d.wacht("Kies wat je aantrekt")
@@ -995,21 +1003,18 @@ def _(d):
 
 @scenario("spiekbrieven")
 def _(d):
-    d.toets("6")
+    d.toets("7")
     d.wacht("Welk vak")
     d.toets("3")
     d.wacht("Welke leerstof")
     d.foto("spiekbrieven", "Leerstof: de spiekbrieven van Frans")
 
 
-@scenario("zeg-het-ons")
+@scenario("voor-jou")
 def _(d):
-    d.toets("9")
-    d.wacht("Wat wil je ons vertellen")
-    d.toets(("tekst", "De schatkaart is leuk!"))
-    d.foto("zeg-het-ons", "Zeg het ons")
-    d.toets("Enter")
-    d.foto("zeg-het-ons-bedankt", "Je opmerking is bewaard")
+    d.toets("2")
+    d.wacht("Wat past er bij jou")
+    d.foto("voor-jou", "Voor jou: wat het programma voorstelt")
 
 
 def ouderdeel(d, keuze=None):
@@ -1017,7 +1022,7 @@ def ouderdeel(d, keuze=None):
     d.toets("Enter")
     d.wacht("Wie ben jij?")
     d.toets("3")
-    d.wacht("Ouderwachtwoord")
+    d.wacht("Wachtwoord ouder/leraar")
     if keuze is None:
         return
     d.toets(("tekst", "ouder"), "Enter")
@@ -1099,6 +1104,87 @@ def _(d):
     d.foto("ouder-opmerkingen", "Opmerkingen uit 'Zeg het ons'")
 
 
+@scenario("ouder-gebruik", kind=False)
+def _(d):
+    ouderdeel(d, 1)
+    d.wacht("Van welk kind")
+    d.toets("1")
+    d.wacht("Welke periode")
+    d.toets("4")
+    time.sleep(0.5)
+    d.toets("g")
+    d.wacht("GEBRUIK VAN")
+    d.foto("ouder-gebruik", "Gebruik: hoe vaak, hoelang en welke onderwerpen")
+
+
+@scenario("ouder-leerjaar", kind=False)
+def _(d):
+    ouderdeel(d, 3)
+    d.wacht("Welk kind")
+    d.toets("1")
+    d.wacht("Instellingen van")
+    d.toets("Down", "Enter")
+    d.wacht("Leerjaar en niveau van")
+    d.foto("ouder-leerjaar", "Leerjaar en niveau, met de voorstellen van het programma")
+
+
+@scenario("welkom", kind=False, leeg=True)
+def _(d):
+    """De eerste start, met een lege gegevensmap."""
+    d.toets("Enter")
+    d.wacht("Welkom bij Leeravontuur")
+    d.foto("welkom", "De eerste start")
+    d.toets("Enter")
+    d.wacht("Wie stelt")
+    d.toets("1")
+    d.wacht("Kies een wachtwoord")
+    d.toets(("tekst", "ouder"), "Enter", ("tekst", "ouder"), "Enter")
+    d.wacht("Hoe heet het kind")
+    d.toets(("tekst", "Mila"), "Enter")
+    d.wacht("In welk leerjaar")
+    d.toets("3")
+    d.wacht("Wie oefent")
+    d.toets("2")
+    d.wacht("is ingesteld")
+    d.toets("Enter")
+    d.wacht("Wie ben jij")
+    d.toets("1")
+    d.wacht("Wat vind je nog moeilijk")
+    d.toets("Down", "Down", "Down", "Space")
+    d.foto("welkom-moeilijk", "Wat vind je moeilijk?")
+    d.toets("Enter", "Enter")
+    d.wacht("korte instaptoets")
+    d.foto("welkom-instaptoets", "De instaptoets: vrijwillig")
+
+
+@scenario("melden")
+def _(d):
+    wiskunde(d, 2, 3)   # Hoofdrekenen › Tafels
+    d.toets("v")
+    d.wacht("Hoe moeilijk")
+    d.toets("2")
+    d.zoek(r"Typ het getal", OPNIEUW)
+    d.toets("F12")
+    d.wacht("Wat wil je zeggen")
+    d.foto("melden", "F12, overal: wat wil je zeggen?")
+    d.toets("Escape")
+    d.wacht("Typ het getal")
+    time.sleep(0.3)
+    d.toets(("tekst", "999"), "Enter")
+    d.wacht("Probeer nog eens")
+    d.toets(("tekst", "999"), "Enter")   # twee keer fout: nagekeken
+    d.wacht("Het juiste antwoord is")
+    d.toets("F12")
+    d.wacht("Wat wil je zeggen")
+    d.toets("4")
+    d.wacht("Zo komt het programma")
+    d.foto("melden-stappen", "Er klopt iets niet: hoe het programma rekent")
+    d.toets("Enter")
+    d.wacht("Wil je er iets bij schrijven")
+    d.toets(("tekst", "Ik snap de tweede stap niet"))
+    d.foto("melden-tekst", "Er iets bij schrijven, als je wil")
+
+
 def thema_beeld(d, naam, titel):
     oefen(d, 4, 1)   # Breuken › Herkennen: de breukbalk
     d.wacht("Vrij oefenen")
@@ -1143,7 +1229,7 @@ def _(d):
 @scenario("start-ouder", argumenten=["--ouder"], kind=False)
 def _(d):
     d.toets("Enter")
-    d.wacht("Ouderwachtwoord")
+    d.wacht("Wachtwoord ouder/leraar")
     d.foto("start-ouder", "--ouder: meteen naar het ouderdeel")
 
 
@@ -1152,7 +1238,7 @@ def _(d):
 def taal(d, domein, onderwerp, niveau=2, vorm="v"):
     """Hoofdmenu → Taal → domein → onderwerp (plaats in het menu) → vrij oefenen ("v"; Teksten lezen heeft alleen
     een reeks: "Enter") → niveau."""
-    d.toets("4")
+    d.toets("5")
     d.wacht("Welk onderwerp")
     d.toets(str(domein))
     d.wacht("wat wil je oefenen")
@@ -1287,7 +1373,7 @@ def _(d):
 def frans(d, domein, onderwerp, niveau=2, vorm="v"):
     """Hoofdmenu → Frans → domein → onderwerp (plaats in het menu) → vrij oefenen ("v") of een reeks ("Enter") →
     niveau (2 = Normaal = 5de leerjaar voor het voorbeeldkind)."""
-    d.toets("5")
+    d.toets("6")
     d.wacht("Welk onderwerp")
     d.toets(str(domein))
     d.wacht("wat wil je oefenen")

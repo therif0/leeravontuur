@@ -150,7 +150,8 @@ class TestSchermen(Basis):
     def test_avatar_uit(self):
         o = self.opslag(("Test", "5", {"avatar": False}))
         scherm, _ = self.speel([OK, OK, ESC], opslag=o)
-        self.assertFalse(self.ergens(scherm, "★"))
+        self.assertTrue(self.ergens(scherm, "Wat wil je doen?"))
+        self.assertFalse(self.ergens(scherm, "★ 0 punten"))
 
 
 def curses_rechts():
