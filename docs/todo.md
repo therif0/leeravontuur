@@ -31,7 +31,7 @@ in de huidige periode = in de rij; al de rest = hier geparkeerd. De ideeën zelf
       punten voor de leerkracht; de basis voor het ontdekkersdagboek. Zie [werk/vaardigheidspunten.md](../werk/vaardigheidspunten.md) (4/12).
 - [ ] Avatar Fase D: speciale uiterlijkheden die alleen via Achievements vrijspelen (Achievement Mode staat nog op
       papier; mogelijke basis: punten en vaardigheidspunten) en een eigen avatar of cosmetica voor scholen die hun
-      eigen stijl willen. Eerst Achievement Mode en de schoolkeuzes uitwerken; zie [werk/avatar-aanpassen.md](../werk/avatar-aanpassen.md).
+      eigen stijl willen. Eerst Achievement Mode en de schoolkeuzes uitwerken; zie [werk/afgewerkt/avatar-aanpassen.md](../werk/afgewerkt/avatar-aanpassen.md).
 
 ## Wiskunde v2 (met feedback; niet meer bevroren sinds 7/12/2026)
 - [ ] Groep C: ✔ #19 (QoL vermenigvuldigen, 0.41.0), #20c (spiekbrieven, rest), ✔ #17 (staartdeling, 0.42.0–0.43.0)

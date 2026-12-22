@@ -43,15 +43,13 @@ bouwen, op hun gewone plaats.
 ## Overzicht (wat nog open is)
 | Bestand | Status |
 |---|---|
-| [wiskunde/](wiskunde/README.md) | **in aanbouw (8/12, "actie"): de kaart** van de wiskunde-hiaten L3–L6 tot de demo; met de bronbestanden die nog een open stuk hebben (L1–L2, rekentaal, breuken leren zien …) |
+| [wiskunde/](wiskunde/README.md) | afgewerkt (W1–W9, 0.46.0–0.54.0): de kaart van Wiskunde L3–L6; hier blijven alleen de bestanden met een open stuk (L1–L2, rekentaal, breuken leren zien) |
 | [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): de kaart van Taal; hier blijven alleen de ideeën "Niet nu" (technisch lezen, klanken en alfabet L1–L2, klankzuivere woorden, luisteren en spreken: #142, #143) |
-| [taal/kaartjesmaker.md](taal/kaartjesmaker.md) | **in aanbouw** (22/12; K1 = 1.2.1): meer verschillende vragen in de dunne lijsten van Taal (#158), met sjablonen en een nagekeken matrix |
 | [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de ontwikkelaar |
-| [hervatten.md](hervatten.md) | idee (15/12, voor 1.1): na een onverwacht einde meteen verder in de reeks, waar het kind was |
+| [hervatten.md](hervatten.md) | in overleg (22/12): na een onverwacht einde meteen verder bij dezelfde vraag; uitgezocht en gemeten, wacht op de keuzes van de ontwikkelaar |
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
-| [avatar-aanpassen.md](avatar-aanpassen.md) | Fasen A–C gebouwd (0.73.0–0.74.0, PR #171 en #172); **open: Fase D** (geparkeerd) |
-| [issues.md](issues.md) | in aanbouw (7/12): de open GitHub-issues oplossen; alleen #95 blijft (wacht op de schets) |
-| [licentie.md](licentie.md) | in uitvoering (4/12: eigen licentie in 0.28.1; tijdslicenties en demo, uitgeschakeld) |
+| [licentie.md](licentie.md) | gebouwd en uitgeschakeld (0.28.1–0.29.1): tijdslicenties en de demo; **open:** aanzetten en gebouwde versies per systeem |
+| [licentietekst.md](licentietekst.md) | de uitgewerkte licentietekst (de ontwikkelaar, 7/12); staat nog niet in `LICENSE` |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de ontwikkelaar) |
 | [structuur.md](structuur.md) | gebouwd (23/11), bijgewerkt tot 0.99.14 (16/12): de kaart van de code in `leeravontuur structuur/`; wacht op het nakijken door de ontwikkelaar |
 | [vaardigheidspunten.md](vaardigheidspunten.md) | idee (4/12: punten per vaardigheid zoals ELO, oefeningen passen zich aan; een grappige rang voor het kind, de echte punten voor de leerkracht) |
@@ -71,6 +69,9 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 | [verkoopklaar.md](afgewerkt/verkoopklaar.md) | 1.2.0 (1.0.1–1.0.11): de eerste start, F12, Voor jou, de instaptoets, voorstellen, opmerkingen versturen, `--demo` |
 | [pdca-1.2.md](afgewerkt/pdca-1.2.md) | 1.0.12 en 1.2.0: alles sinds 1.0.0 samen nagekeken |
 | [gebruikslog.md](afgewerkt/gebruikslog.md) | 1.0.10: een lokaal gebruikslog zonder namen of scores, en het scherm Gebruik in Rapporten |
+| [taal/kaartjesmaker.md](afgewerkt/taal/kaartjesmaker.md) | 1.2.1–1.2.5: minstens 60 verschillende vragen per leerjaar in elk onderwerp van Taal (#158), met een eigen thesaurus |
+| [avatar-aanpassen.md](afgewerkt/avatar-aanpassen.md) | 0.73.0–0.74.0: meer keuze voor de avatar (fasen A–C; fase D staat geparkeerd in `docs/todo.md`) |
+| [issues.md](afgewerkt/issues.md) | 0.40.1–0.45.0: de open GitHub-issues van december opgelost (#95 blijft een issue) |
 | [windows-uitgave.md](afgewerkt/windows-uitgave.md) | 0.75.0 (PR #174): Windows-zip met PyInstaller; oudere tags zijn niet geschikt voor de klok in een gebouwde `.exe` |
 | [opruimen.md](afgewerkt/opruimen.md) | 16/11: drie pull requests, een audit van main |
 | [schermen.md](afgewerkt/schermen.md) | 0.27.0–0.40.0: schermen 1.0, elke oefening in vakken (het kader rond de andere schermen: therif0/leeravontuur#95) |

@@ -289,7 +289,7 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   uit: `Sjabloon` × tafereel (`inhoud/…/taferelen.json`: woorden die samen kloppen, nooit gemengd). De lijst is eindig, dus
   een test overloopt elke zin. Het id is `<sjabloon>.<tafereel>` (de herhaalbak: nooit hernoemen). Nu alleen voor Soorten
   zinnen (`SJABLONEN_SZ`): `SoortenZinnen.alle()` = de geschreven kaartjes + de zinnen uit de taferelen, elke soort zin
-  weegt even zwaar (`GEWICHT_SOORT`). Beslist de betekenis, dan komen er geschreven kaartjes (`werk/taal/kaartjesmaker.md`).
+  weegt even zwaar (`GEWICHT_SOORT`). Beslist de betekenis, dan komen er geschreven kaartjes (`werk/afgewerkt/taal/kaartjesmaker.md`).
 
 ## Frans (0.66, werk/afgewerkt/frans/README.md)
 - **Kern:** `kern/frans/`. `accenten.py` = typen en nakijken: snelcodes (e' → é, e` → è, e^ → ê, c, → ç …),

@@ -1,4 +1,4 @@
-"""Genoeg verschillende vragen per leerjaar in de lijsten van Taal (#158, werk/taal/kaartjesmaker.md; vanaf 1.2.2)."""
+"""Genoeg verschillende vragen per leerjaar in de lijsten van Taal (#158, werk/afgewerkt/taal/kaartjesmaker.md)."""
 
 import random
 import unittest

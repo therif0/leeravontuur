@@ -1,10 +1,10 @@
 # Wiskunde: de kaart (alle hiaten L3–L6 tegen de schooldemo)
 
-**Status:** in aanbouw (de ontwikkelaar, 8/12/2026: "menu ok, all clusters agreed, actie"). Tegen **10 februari 2027**
-alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo in een school, vanaf zijn laptop.
+**Status:** afgewerkt: L3–L6 gebouwd in W1–W9 (0.46.0–0.54.0, 9/12/2026), daarna Getallenkennis (0.99.12). Hier blijven de kaart en
+de ideeën die nog open zijn (vooral L1–L2). De demo schoof op naar rond half augustus 2027 (`docs/koers.md`).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** zie de regel met ▶ in **Fasen** hieronder (versie, branch, wat af is, wat nog moet).
+- **Nu:** klaar en samengevoegd. Enkel de geparkeerde stukken blijven open (#95, #128 en de bestanden in deze map).
 - **Werkwijze (CLAUDE.md, "meerdere versies tegelijk"):** de versies na elkaar bouwen zonder stop per fase; elke
   versie op een eigen branch, **gestapeld** op de vorige (`w1-bouwstenen` → `w2-getallen` → …), met een PR naar
   `main`, hetzelfde bewijs en een kort bericht. Kleine keuzes zelf nemen en onder "Keuzes" in de PR zetten (en hier
@@ -15,8 +15,7 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   ontwikkelaar een kort bericht: wat er nieuw is, de testoutput (laatste regels), de PR-link.
 - **Fouten onderweg (de ontwikkelaar, 9/12):** blokkeert ze (crash, verkeerd nakijken, onbruikbaar scherm): meteen
   oplossen in de lopende branch; anders meteen een GitHub-issue, kort en makkelijk op te lossen beschreven.
-- **Wacht op de ontwikkelaar:** de antwoorden op de Taal-kaart (`werk/taal/README.md`); de PR's samenvoegen als de CI
-  groen is.
+- **Wacht op de ontwikkelaar:** niets.
 - **Bewijs per versie:** `python3 -m unittest discover -s tests` (alles groen); de lange aapjestest
   `LEERAVONTUUR_AAP=3000 LEERAVONTUUR_AAP_SEEDS=20 LEERAVONTUUR_AAP_RONDES=3 python3 -m unittest discover -s tests -p test_stabiliteit.py`;
   `-p test_gemengd.py -k aapjes`; elk nieuw scherm echt bekeken in tmux 80×24 (`TERM=xterm-256color`, op een kopie
@@ -64,7 +63,7 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
 
   Blijven nieuw (niets past): Verhoudingen, Figuren, Spiegelen en het domein Data, kans en logica.
 
-## Fasen (▶ = nu)
+## Fasen
 - [x] **W1 · 0.46.0 · `w1-bouwstenen`:** B1 Keuze (een gewone meerkeuzevraag a/b/c/d voor elk onderwerp, muis en
   toetsen), B3 vergelijken met ≤ en ≥, B2 Ordenlijst (getallen in volgorde zetten: pijltjes of muis), het domein
   Breuken en procenten gesplitst in Breuken en Procenten. Geen nieuwe onderwerpen behalve wat de bouwstenen toont.
@@ -122,7 +121,7 @@ alle wiskunde-hiaten L3–L6 gebouwd en stabiel; **maandag 15 februari** de demo
   breuk op het rasterveld, zelf een staafdiagram maken, figuurpatronen, verschuiven bij Spiegelen, de kans-simulatie
   als beeld zonder punten. Wat niet netjes in 80×24 past, valt af (melden).
   **Af:** alle vijf gebouwd (niets viel af); suite, aapjestests, tmux 80×24 en 120×40; PR geopend. Zie Afwijkingen.
-- [ ] ▶ **Taal (naast W8–W9):** eerst de kaart `werk/taal/README.md` (een documenten-PR); na de antwoorden van de ontwikkelaar
+- [x] **Taal (naast W8–W9; klaar in 0.65.0):** eerst de kaart `werk/taal/README.md` (een documenten-PR); na de antwoorden van de ontwikkelaar
   T1 · 0.55.0, T2 · 0.56.0 … tot 31/1; wat niet af is, gaat na de demo.
 - [ ] **Bevroren · 0.5x.y (1–10 feb):** alleen fouten; volledige test (elk onderwerp × niveau, tmux); generale
   repetitie op de laptop van de ontwikkelaar. Geen demo-gegevens: de demo begint leeg (de ontwikkelaar, 10/12).
