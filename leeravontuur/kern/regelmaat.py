@@ -38,10 +38,13 @@ def _vandaag():
 
 
 def begin(opslag, kind_id, inst):
-    """Vanaf wanneer het dagdoel telt: de eerste keer dat het kind er een heeft. Dagen ervoor zijn niet gemist."""
+    """Vanaf wanneer het dagdoel telt: de eerste keer dat het kind er een heeft. Dagen ervoor zijn niet gemist.
+    `inst` kan startargumenten bevatten (--ascii, --contrast): enkel de datum gaat naar de bewaarde instellingen."""
     if inst.dagdoel and not inst.dagdoel_sinds:
         inst.dagdoel_sinds = klok.dag()
-        opslag.bewaar_instellingen(kind_id, inst)
+        bewaard = opslag.instellingen_van(kind_id)
+        bewaard.dagdoel_sinds = inst.dagdoel_sinds
+        opslag.bewaar_instellingen(kind_id, bewaard)
 
 
 def zet_doel(inst, minuten):

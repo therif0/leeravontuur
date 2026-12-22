@@ -110,6 +110,13 @@ class TestKern(Dagen):
         R.begin(self.o, self.kind.id, self.inst)
         self.assertNotIn(R.GEMIST, [s for _, s in R.week(self.o, self.kind.id, self.inst).dagen])
 
+    def test_startargumenten_worden_niet_mee_bewaard(self):
+        self.inst.ascii, self.inst.thema = True, "contrast"   # zoals met --ascii --contrast
+        R.begin(self.o, self.kind.id, self.inst)
+        bewaard = self.o.instellingen_van(self.kind.id)
+        self.assertEqual((bewaard.ascii, bewaard.thema), (None, "standaard"))
+        self.assertEqual(bewaard.dagdoel_sinds, klok.dag())
+
     def test_kapotte_instellingen(self):
         for fout in (True, "20", 7, None):
             self.assertEqual(Instellingen(dagdoel=fout).gecontroleerd().dagdoel, R.STANDAARD)
@@ -197,6 +204,7 @@ class TestSchermen(Dagen):
             neer = [curses.KEY_DOWN]
             scherm, _ = self.speel([*menu, *neer * 7, OK, OK, "5", *neer, OK, ESC, ESC, ESC, ESC, ESC], opslag=self.o)
         self.assertTrue(self.ergens(scherm, "Hoeveel minuten per dag?"))
+        self.assertTrue(any("Winkel pas na het dagdoel  " in b for b in scherm.beelden))   # los van de waarde ernaast
         self.assertTrue(self.ergens(scherm, "40 minuten per dag · winkel daarna open"))
         inst = self.o.instellingen_van(self.kind.id)
         self.assertEqual((inst.dagdoel, inst.winkel_na_doel), (40, True))

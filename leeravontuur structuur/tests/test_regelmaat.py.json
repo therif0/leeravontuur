@@ -3,8 +3,8 @@
  "path": "tests/test_regelmaat.py",
  "kind": "test",
  "layer": "tests",
- "lines": 206,
- "source_sha256": "e764a571609fc68682834720a44f975f0a3f968ef7649315388ee1ab7150531d",
+ "lines": 214,
+ "source_sha256": "32dcd548871d891f84668a0bbe5153752186cc89e0dec75463aa9dc0a48034d9",
  "purpose": "Tests of regular practice (1.4.0).",
  "details": "The clock is fixed, so days and weeks are played in a moment.",
  "module_docstring": "1.4.0 (werk/motivatie.md): het dagdoel, de week in het hoofdmenu, het rapport en de winkel (kern/regelmaat.py).",
@@ -188,10 +188,10 @@
       },
       {
        "caller": "tests/test_regelmaat.py::TestKern.test_de_regel_in_het_hoofdmenu",
-       "lines": [121, 123, 126, 130, 133, 135]
+       "lines": [128, 130, 133, 137, 140, 142]
       },
-      {"caller": "tests/test_regelmaat.py::TestKern.test_de_regel_past_altijd_op_80_breed", "lines": [141]},
-      {"caller": "tests/test_regelmaat.py::TestKern.test_het_rapport_toont_minuten_en_weken", "lines": [151]},
+      {"caller": "tests/test_regelmaat.py::TestKern.test_de_regel_past_altijd_op_80_breed", "lines": [148]},
+      {"caller": "tests/test_regelmaat.py::TestKern.test_het_rapport_toont_minuten_en_weken", "lines": [158]},
       {
        "caller": "tests/test_regelmaat.py::TestKern.test_vijf_dagen_is_het_weekdoel_ook_met_vrije_dagen",
        "lines": [65, 67, 70]
@@ -247,7 +247,7 @@
      "called_by": [
       {
        "caller": "tests/test_regelmaat.py::TestKern.test_de_regel_in_het_hoofdmenu",
-       "lines": [122, 124, 127, 129, 131]
+       "lines": [129, 131, 134, 136, 138]
       },
       {"caller": "tests/test_regelmaat.py::TestKern.test_een_hoger_doel_neemt_geen_dag_af", "lines": [87, 91]},
       {
@@ -258,7 +258,7 @@
        "caller": "tests/test_regelmaat.py::TestKern.test_het_dagdoel_geeft_een_keer_punten",
        "lines": [53, 55, 56]
       },
-      {"caller": "tests/test_regelmaat.py::TestKern.test_het_rapport_toont_minuten_en_weken", "lines": [152]},
+      {"caller": "tests/test_regelmaat.py::TestKern.test_het_rapport_toont_minuten_en_weken", "lines": [159]},
       {"caller": "tests/test_regelmaat.py::TestKern.test_uit_geeft_niets", "lines": [97]},
       {
        "caller": "tests/test_regelmaat.py::TestKern.test_vijf_dagen_is_het_weekdoel_ook_met_vrije_dagen",
@@ -269,10 +269,10 @@
        "caller": "tests/test_regelmaat.py::TestKern.test_zes_en_zeven_dagen_geven_geen_tweede_weekdoel",
        "lines": [77]
       },
-      {"caller": "tests/test_regelmaat.py::TestSchermen.test_de_week_staat_onder_hallo", "lines": [162]},
+      {"caller": "tests/test_regelmaat.py::TestSchermen.test_de_week_staat_onder_hallo", "lines": [169]},
       {
        "caller": "tests/test_regelmaat.py::TestSchermen.test_de_winkel_wacht_op_het_dagdoel",
-       "lines": [171, 177]
+       "lines": [178, 184]
       }
      ]
     },
@@ -298,7 +298,7 @@
      "called_by": [
       {
        "caller": "tests/test_regelmaat.py::TestKern.test_de_regel_in_het_hoofdmenu",
-       "lines": [125, 128, 132, 134, 136]
+       "lines": [132, 135, 139, 141, 143]
       }
      ]
     }
@@ -307,7 +307,7 @@
   {
    "name": "TestKern",
    "qualname": "TestKern",
-   "lines": [51, 157],
+   "lines": [51, 164],
    "bases": ["Dagen"],
    "decorators": [],
    "docstring": "",
@@ -542,10 +542,38 @@
      "called_by": []
     },
     {
+     "name": "test_startargumenten_worden_niet_mee_bewaard",
+     "qualname": "TestKern.test_startargumenten_worden_niet_mee_bewaard",
+     "kind": "method",
+     "lines": [113, 118],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Checks: startargumenten worden niet mee bewaard.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::dag", "lines": [118]},
+      {"target": "leeravontuur/kern/regelmaat.py::begin", "lines": [115]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.instellingen_van",
+       "lines": [116],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_kapotte_instellingen",
      "qualname": "TestKern.test_kapotte_instellingen",
      "kind": "method",
-     "lines": [113, 117],
+     "lines": [120, 124],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -554,18 +582,18 @@
      "docstring": "",
      "explanation": "Checks: kapotte instellingen.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [115, 117]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [122, 124]}
      ],
      "unresolved_calls": [
       {
        "expr": "Instellingen(dagdoel=fout).gecontroleerd",
-       "lines": [115],
+       "lines": [122],
        "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
        "candidates_count": 1
       },
       {
        "expr": "Instellingen(dagdoel=goed).gecontroleerd",
-       "lines": [117],
+       "lines": [124],
        "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
        "candidates_count": 1
       }
@@ -578,7 +606,7 @@
      "name": "test_de_regel_in_het_hoofdmenu",
      "qualname": "TestKern.test_de_regel_in_het_hoofdmenu",
      "kind": "method",
-     "lines": [119, 136],
+     "lines": [126, 143],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -587,9 +615,9 @@
      "docstring": "",
      "explanation": "Checks: de regel in het hoofdmenu.",
      "calls": [
-      {"target": "tests/test_regelmaat.py::Dagen.dag", "lines": [121, 123, 126, 130, 133, 135]},
-      {"target": "tests/test_regelmaat.py::Dagen.oefen", "lines": [122, 124, 127, 129, 131]},
-      {"target": "tests/test_regelmaat.py::Dagen.regel", "lines": [125, 128, 132, 134, 136]}
+      {"target": "tests/test_regelmaat.py::Dagen.dag", "lines": [128, 130, 133, 137, 140, 142]},
+      {"target": "tests/test_regelmaat.py::Dagen.oefen", "lines": [129, 131, 134, 136, 138]},
+      {"target": "tests/test_regelmaat.py::Dagen.regel", "lines": [132, 135, 139, 141, 143]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIn", ".assertNotIn"],
@@ -600,7 +628,7 @@
      "name": "test_de_regel_past_altijd_op_80_breed",
      "qualname": "TestKern.test_de_regel_past_altijd_op_80_breed",
      "kind": "method",
-     "lines": [138, 147],
+     "lines": [145, 154],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -609,9 +637,9 @@
      "docstring": "",
      "explanation": "Checks: de regel past altijd op 80 breed.",
      "calls": [
-      {"target": "leeravontuur/kern/regelmaat.py::Week", "lines": [146]},
-      {"target": "leeravontuur/kern/regelmaat.py::regel", "lines": [146]},
-      {"target": "tests/test_regelmaat.py::Dagen.dag", "lines": [141]}
+      {"target": "leeravontuur/kern/regelmaat.py::Week", "lines": [153]},
+      {"target": "leeravontuur/kern/regelmaat.py::regel", "lines": [153]},
+      {"target": "tests/test_regelmaat.py::Dagen.dag", "lines": [148]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertLessEqual", "enumerate", "len", "range"],
@@ -622,7 +650,7 @@
      "name": "test_het_rapport_toont_minuten_en_weken",
      "qualname": "TestKern.test_het_rapport_toont_minuten_en_weken",
      "kind": "method",
-     "lines": [149, 157],
+     "lines": [156, 164],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -631,11 +659,11 @@
      "docstring": "",
      "explanation": "Checks: het rapport toont minuten en weken.",
      "calls": [
-      {"target": "leeravontuur/kern/rapporten.py::Periode", "lines": [153]},
-      {"target": "leeravontuur/kern/rapporten.py::maak_rapport", "lines": [153]},
-      {"target": "leeravontuur/kern/rapporten.py::regels", "lines": [154]},
-      {"target": "tests/test_regelmaat.py::Dagen.dag", "lines": [151]},
-      {"target": "tests/test_regelmaat.py::Dagen.oefen", "lines": [152]}
+      {"target": "leeravontuur/kern/rapporten.py::Periode", "lines": [160]},
+      {"target": "leeravontuur/kern/rapporten.py::maak_rapport", "lines": [160]},
+      {"target": "leeravontuur/kern/rapporten.py::regels", "lines": [161]},
+      {"target": "tests/test_regelmaat.py::Dagen.dag", "lines": [158]},
+      {"target": "tests/test_regelmaat.py::Dagen.oefen", "lines": [159]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", "datetime.date"],
@@ -647,7 +675,7 @@
   {
    "name": "TestSchermen",
    "qualname": "TestSchermen",
-   "lines": [160, 202],
+   "lines": [167, 210],
    "bases": ["Dagen"],
    "decorators": [],
    "docstring": "",
@@ -659,7 +687,7 @@
      "name": "test_de_week_staat_onder_hallo",
      "qualname": "TestSchermen.test_de_week_staat_onder_hallo",
      "kind": "method",
-     "lines": [161, 168],
+     "lines": [168, 175],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -668,12 +696,12 @@
      "docstring": "",
      "explanation": "Checks: de week staat onder hallo.",
      "calls": [
-      {"target": "tests/test_regelmaat.py::Dagen.oefen", "lines": [162]}
+      {"target": "tests/test_regelmaat.py::Dagen.oefen", "lines": [169]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [164],
+       "lines": [171],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -690,7 +718,7 @@
      "name": "test_de_winkel_wacht_op_het_dagdoel",
      "qualname": "TestSchermen.test_de_winkel_wacht_op_het_dagdoel",
      "kind": "method",
-     "lines": [170, 180],
+     "lines": [177, 187],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -699,18 +727,18 @@
      "docstring": "",
      "explanation": "Checks: de winkel wacht op het dagdoel.",
      "calls": [
-      {"target": "tests/test_regelmaat.py::Dagen.oefen", "lines": [171, 177]}
+      {"target": "tests/test_regelmaat.py::Dagen.oefen", "lines": [178, 184]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.bewaar_instellingen",
-       "lines": [173],
+       "lines": [180],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [174, 178],
+       "lines": [181, 185],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -727,7 +755,7 @@
      "name": "test_zonder_dagdoel_is_de_winkel_open",
      "qualname": "TestSchermen.test_zonder_dagdoel_is_de_winkel_open",
      "kind": "method",
-     "lines": [182, 184],
+     "lines": [189, 191],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -736,7 +764,7 @@
      "docstring": "",
      "explanation": "Checks: zonder dagdoel is de winkel open.",
      "calls": [
-      {"target": "leeravontuur/kern/regelmaat.py::winkel_dicht", "lines": [184]}
+      {"target": "leeravontuur/kern/regelmaat.py::winkel_dicht", "lines": [191]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -747,7 +775,7 @@
      "name": "test_het_resultaat_zegt_dat_het_dagdoel_gehaald_is",
      "qualname": "TestSchermen.test_het_resultaat_zegt_dat_het_dagdoel_gehaald_is",
      "kind": "method",
-     "lines": [186, 191],
+     "lines": [193, 198],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -759,7 +787,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [188],
+       "lines": [195],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -776,7 +804,7 @@
      "name": "test_ouder_leraar_kiest_het_doel_en_de_winkel",
      "qualname": "TestSchermen.test_ouder_leraar_kiest_het_doel_en_de_winkel",
      "kind": "method",
-     "lines": [193, 202],
+     "lines": [200, 210],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -785,24 +813,24 @@
      "docstring": "",
      "explanation": "Checks: ouder leraar kiest het doel en de winkel.",
      "calls": [
-      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [195]}
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [202]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.instellingen_van",
-       "lines": [201],
+       "lines": [209],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.zet_ouder_wachtwoord",
-       "lines": [195],
+       "lines": [202],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [198],
+       "lines": [205],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -811,7 +839,7 @@
        "candidates_count": 3
       }
      ],
-     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "unittest.mock.patch.object"],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "any", "unittest.mock.patch.object"],
      "dynamic": [],
      "called_by": []
     }

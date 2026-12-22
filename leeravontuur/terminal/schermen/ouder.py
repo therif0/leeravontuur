@@ -690,7 +690,7 @@ class Ouderdeel:
         while True:
             inst = self.o.instellingen_van(kind.id)
             items = [("Dagdoel", regelmaat.keuze_tekst(inst.dagdoel)),
-                     ("Winkel pas open na het dagdoel", "ja" if inst.winkel_na_doel else "nee"),
+                     ("Winkel pas na het dagdoel", "ja" if inst.winkel_na_doel else "nee"),
                      ("Winkel: 2x een foute som", STRAFFEN[inst.winkel_straf])]
             sel = self.lijst(kr, f"Dagdoel en winkel van {kind.naam}", items, sel, uitleg[0 if sel is None else sel])
             if sel is None:
