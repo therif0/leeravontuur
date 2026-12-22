@@ -3,17 +3,25 @@
  "path": "leeravontuur/kern/instaptoets.py",
  "kind": "python",
  "layer": "kern",
- "lines": 71,
- "source_sha256": "b1e46b8325a1c2bf02dc1dcfd1494ba8b60994ac6e9a7d69ab31d42d778f6e5d",
+ "lines": 142,
+ "source_sha256": "54c2771c59f9a5bf21cd29ac2bffc2d3a15757d927c7628f2b17b5132a35ad45",
  "purpose": "The optional placement check: per domain 3 questions starting at the child's year, one year up after a correct answer and one down after a wrong one; a state per domain without a score.",
  "details": "Answers are stored as normal answers with modus 'instap'; the state per domain goes into Instellingen.instap so kern/voor_jou.py can use it while there are too few normal answers. No migration.",
  "module_docstring": "De instaptoets (werk/verkoopklaar.md, stap 2): vrijwillig, kort, per vak.",
  "imports": [
   {
+   "module": "datetime",
+   "names": ["date", "timedelta"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
    "module": "leeravontuur.kern",
    "names": ["klok", "leerjaren"],
    "alias": null,
-   "line": 11,
+   "line": 13,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py", "leeravontuur/kern/leerjaren.py"],
    "internal": true
   },
@@ -21,36 +29,83 @@
    "module": "leeravontuur.kern",
    "names": ["voor_jou"],
    "alias": null,
-   "line": 12,
+   "line": 14,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/voor_jou.py"],
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/schermen/instaptoets.py", "tests/test_instaptoets.py"],
+ "imported_by": [
+  "leeravontuur/terminal/app.py",
+  "leeravontuur/terminal/schermen/instaptoets.py",
+  "tests/test_instaptoets.py",
+  "tests/test_uitdaging_en_check.py"
+ ],
  "module_calls": [],
  "constants": [
-  {"name": "VRAGEN", "line": 14, "value_type": "Constant", "value_preview": "3", "explanation": ""},
-  {"name": "MODUS", "line": 15, "value_type": "Constant", "value_preview": "'instap'", "explanation": ""}
+  {"name": "VRAGEN", "line": 16, "value_type": "Constant", "value_preview": "3", "explanation": ""},
+  {"name": "MODUS", "line": 17, "value_type": "Constant", "value_preview": "'instap'", "explanation": ""},
+  {
+   "name": "CHECK_NA",
+   "line": 19,
+   "value_type": "Constant",
+   "value_preview": "42",
+   "explanation": "Days after the previous measurement."
+  },
+  {
+   "name": "CHECK_GEOEFEND",
+   "line": 20,
+   "value_type": "Constant",
+   "value_preview": "8",
+   "explanation": "Answers needed since then."
+  },
+  {
+   "name": "CHECK_DOMEINEN",
+   "line": 21,
+   "value_type": "Constant",
+   "value_preview": "5",
+   "explanation": "Most domains in one check."
+  },
+  {
+   "name": "CHECK_LATER",
+   "line": 22,
+   "value_type": "Constant",
+   "value_preview": "7",
+   "explanation": "Days before asking again."
+  },
+  {
+   "name": "_RANG",
+   "line": 125,
+   "value_type": "Dict",
+   "value_preview": "{VJ.OEFENEN: 0, VJ.STAAT_BIJNA: 1, VJ.STAAT_BEHEERST: 2}",
+   "explanation": "Order of the states."
+  },
+  {
+   "name": "_WOORD",
+   "line": 126,
+   "value_type": "Dict",
+   "value_preview": "{VJ.OEFENEN: 'nog oefenen', VJ.STAAT_BIJNA: 'bijna', VJ.STAAT_BEHEERS…",
+   "explanation": "Words for the child."
+  }
  ],
  "registries": [],
  "classes": [
   {
    "name": "Toets",
    "qualname": "Toets",
-   "lines": [37, 62],
+   "lines": [44, 69],
    "bases": [],
    "decorators": [],
    "docstring": "Een instaptoets voor één vak: de domeinen na elkaar, VRAGEN per domein, het leerjaar past zich aan. domeinen = [(thema-id, label, vaardigheden)]; kies(vaardigheden, rng) = welke vaardigheid nu.",
    "explanation": "A placement check for one subject: domains in order, VRAGEN per domain, the year adapts per domain.",
    "attributes": [
-    {"name": "domeinen", "line": 42, "scope": "instance", "value_preview": null},
-    {"name": "start", "line": 43, "scope": "instance", "value_preview": null},
-    {"name": "rng", "line": 44, "scope": "instance", "value_preview": null},
-    {"name": "goed", "line": 45, "scope": "instance", "value_preview": null},
-    {"name": "jaar", "line": 46, "scope": "instance", "value_preview": null}
+    {"name": "domeinen", "line": 49, "scope": "instance", "value_preview": null},
+    {"name": "start", "line": 50, "scope": "instance", "value_preview": null},
+    {"name": "rng", "line": 51, "scope": "instance", "value_preview": null},
+    {"name": "goed", "line": 52, "scope": "instance", "value_preview": null},
+    {"name": "jaar", "line": 53, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [83]},
+    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [97]},
     {"caller": "tests/test_instaptoets.py::TestKern.test_toets_past_zich_aan", "lines": [38]}
    ],
    "methods": [
@@ -58,7 +113,7 @@
      "name": "__init__",
      "qualname": "Toets.__init__",
      "kind": "method",
-     "lines": [41, 46],
+     "lines": [48, 53],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "domeinen", "kind": "positional", "default": null, "annotation": null},
@@ -74,7 +129,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [83]},
+      {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [97]},
       {"caller": "tests/test_instaptoets.py::TestKern.test_toets_past_zich_aan", "lines": [38]}
      ]
     },
@@ -82,7 +137,7 @@
      "name": "__len__",
      "qualname": "Toets.__len__",
      "kind": "method",
-     "lines": [48, 49],
+     "lines": [55, 56],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -100,7 +155,7 @@
      "name": "stap",
      "qualname": "Toets.stap",
      "kind": "method",
-     "lines": [51, 54],
+     "lines": [58, 61],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "i", "kind": "positional", "default": null, "annotation": null}
@@ -119,7 +174,7 @@
      "name": "antwoord",
      "qualname": "Toets.antwoord",
      "kind": "method",
-     "lines": [56, 58],
+     "lines": [63, 65],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "tid", "kind": "positional", "default": null, "annotation": null},
@@ -130,7 +185,7 @@
      "docstring": "",
      "explanation": "Records an answer for a domain and moves its year up or down.",
      "calls": [
-      {"target": "leeravontuur/kern/instaptoets.py::volgend_jaar", "lines": [58]}
+      {"target": "leeravontuur/kern/instaptoets.py::volgend_jaar", "lines": [65]}
      ],
      "unresolved_calls": [],
      "external_calls": ["bool"],
@@ -141,7 +196,7 @@
      "name": "uitslag",
      "qualname": "Toets.uitslag",
      "kind": "method",
-     "lines": [60, 62],
+     "lines": [67, 69],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -150,7 +205,7 @@
      "docstring": "{thema-id: staat} van de domeinen die minstens één antwoord kregen.",
      "explanation": "The state per domain that got at least one answer.",
      "calls": [
-      {"target": "leeravontuur/kern/instaptoets.py::staat", "lines": [62]}
+      {"target": "leeravontuur/kern/instaptoets.py::staat", "lines": [69]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -165,7 +220,7 @@
    "name": "volgend_jaar",
    "qualname": "volgend_jaar",
    "kind": "function",
-   "lines": [18, 22],
+   "lines": [25, 29],
    "params": [
     {"name": "jaar", "kind": "positional", "default": null, "annotation": null},
     {"name": "goed", "kind": "positional", "default": null, "annotation": null}
@@ -179,7 +234,7 @@
    "external_calls": ["len", "list", "max", "min"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/instaptoets.py::Toets.antwoord", "lines": [58]},
+    {"caller": "leeravontuur/kern/instaptoets.py::Toets.antwoord", "lines": [65]},
     {"caller": "tests/test_instaptoets.py::TestKern.test_volgend_jaar", "lines": [23, 24, 26, 27, 28]}
    ]
   },
@@ -187,7 +242,7 @@
    "name": "staat",
    "qualname": "staat",
    "kind": "function",
-   "lines": [25, 34],
+   "lines": [32, 41],
    "params": [
     {"name": "goed", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -200,7 +255,7 @@
    "external_calls": ["len", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/instaptoets.py::Toets.uitslag", "lines": [62]},
+    {"caller": "leeravontuur/kern/instaptoets.py::Toets.uitslag", "lines": [69]},
     {"caller": "tests/test_instaptoets.py::TestKern.test_staat", "lines": [31, 32, 33, 34, 35]}
    ]
   },
@@ -208,7 +263,7 @@
    "name": "bewaar",
    "qualname": "bewaar",
    "kind": "function",
-   "lines": [65, 71],
+   "lines": [72, 78],
    "params": [
     {"name": "inst_instap", "kind": "positional", "default": null, "annotation": null},
     {"name": "uitslag", "kind": "positional", "default": null, "annotation": null},
@@ -219,14 +274,148 @@
    "docstring": "De nieuwe waarde van Instellingen.instap: {thema-id: {\"staat\": …, \"dag\": …}} (de nieuwste wint).",
    "explanation": "The new value of Instellingen.instap with the result and the day.",
    "calls": [
-    {"target": "leeravontuur/kern/klok.py::dag", "lines": [67]}
+    {"target": "leeravontuur/kern/klok.py::dag", "lines": [74]}
    ],
    "unresolved_calls": [],
    "external_calls": ["dict"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [105]},
+    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [119]},
     {"caller": "tests/test_instaptoets.py::TestKern.test_bewaren", "lines": [49]}
+   ]
+  },
+  {
+   "name": "_dag",
+   "qualname": "_dag",
+   "kind": "function",
+   "lines": [83, 87],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "An ISO date, or None.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["datetime.date.fromisoformat"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/instaptoets.py::check", "lines": [97, 104]}
+   ]
+  },
+  {
+   "name": "check",
+   "qualname": "check",
+   "kind": "function",
+   "lines": [90, 118],
+   "params": [
+    {"name": "vakken", "kind": "positional", "default": null, "annotation": null},
+    {"name": "instap", "kind": "positional", "default": null, "annotation": null},
+    {"name": "telling_sinds", "kind": "positional", "default": null, "annotation": null},
+    {"name": "later", "kind": "positional", "default": "''", "annotation": null},
+    {"name": "vandaag", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(vak-id, [thema-ids]) voor een korte check, of None als het nog geen tijd is.",
+   "explanation": "The subject and domains for a short check, or None when it is not time yet.",
+   "calls": [
+    {"target": "leeravontuur/kern/instaptoets.py::_dag", "lines": [97, 104]},
+    {"target": "leeravontuur/kern/klok.py::nu", "lines": [96]}
+   ],
+   "unresolved_calls": [
+    {"expr": "telling_sinds", "lines": [108], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": [".date", ".isoformat", "len", "sorted", "sum"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.check", "lines": [510]},
+    {"caller": "tests/test_uitdaging_en_check.py::TestCheckKern.check", "lines": [38]},
+    {
+     "caller": "tests/test_uitdaging_en_check.py::TestCheckKern.test_hoogstens_5_domeinen_de_meest_geoefende",
+     "lines": [53]
+    }
+   ]
+  },
+  {
+   "name": "check_later",
+   "qualname": "check_later",
+   "kind": "function",
+   "lines": [121, 122],
+   "params": [
+    {"name": "vandaag", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The day from which the check may be offered again.",
+   "calls": [
+    {"target": "leeravontuur/kern/klok.py::nu", "lines": [122]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".date", ".isoformat", "datetime.timedelta"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::check_later", "lines": [63]},
+    {"caller": "tests/test_uitdaging_en_check.py::TestCheckKern.test_later", "lines": [58]},
+    {
+     "caller": "tests/test_uitdaging_en_check.py::TestScherm.test_check_via_verder_en_zo_ben_je_gegroeid",
+     "lines": [123]
+    }
+   ]
+  },
+  {
+   "name": "gegroeid",
+   "qualname": "gegroeid",
+   "kind": "function",
+   "lines": [129, 131],
+   "params": [
+    {"name": "oud", "kind": "positional", "default": null, "annotation": null},
+    {"name": "nieuw", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Is het kind in dit domein vooruitgegaan?",
+   "explanation": "Did the child move up in this domain?",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/instaptoets.py::groei", "lines": [136]},
+    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [125]},
+    {
+     "caller": "tests/test_uitdaging_en_check.py::TestCheckKern.test_groei_zonder_score_en_zonder_falen",
+     "lines": [76]
+    }
+   ]
+  },
+  {
+   "name": "groei",
+   "qualname": "groei",
+   "kind": "function",
+   "lines": [134, 142],
+   "params": [
+    {"name": "oud", "kind": "positional", "default": null, "annotation": null},
+    {"name": "nieuw", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(tekst, rol) voor het kind: vroeger tegenover nu, zonder score. Achteruit klinkt nooit als falen.",
+   "explanation": "Then versus now for the child, without a score.",
+   "calls": [
+    {"target": "leeravontuur/kern/instaptoets.py::gegroeid", "lines": [136]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [132]},
+    {
+     "caller": "tests/test_uitdaging_en_check.py::TestCheckKern.test_groei_zonder_score_en_zonder_falen",
+     "lines": [69, 73]
+    }
    ]
   }
  ]

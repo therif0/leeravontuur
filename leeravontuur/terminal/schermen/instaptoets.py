@@ -51,6 +51,18 @@ def aanbieden(app):
                 raise
 
 
+def check(app, vak_id, themas):
+    """De korte check na 6 weken (▶ Verder): dezelfde toets, alleen voor deze domeinen, en daarna "zo ben je gegroeid".
+    Ook wie meteen stopt, krijgt de vraag pas over een week opnieuw."""
+    app.gebruik.onderwerp("check")
+    check_later(app)
+    doe(app, next(v for v in CU.VAKKEN if v.id == vak_id), themas)
+
+
+def check_later(app):
+    _bewaar(app, check_later=IT.check_later())
+
+
 def domeinen(vak):
     return [(d.id, d.label, [i for i in ids if reeks.bestaat(i)]) for v, d, ids in CU.gemengd_themas()
             if v is vak and any(reeks.bestaat(i) for i in ids)]
@@ -77,13 +89,15 @@ class _Vragen:
         return (self[i] for i in range(len(self)))
 
 
-def doe(app, vak):
-    """De instaptoets van één vak; bewaart de uitslag en toont ze."""
+def doe(app, vak, alleen=None):
+    """De instaptoets van één vak; bewaart de uitslag en toont ze. alleen = de thema-ids van een korte check."""
     from ..oefenaar import Oefenaar
-    toets = IT.Toets(domeinen(vak), app.inst.leerjaar_voor(vak.id), random)
+    naam = "Instaptoets" if alleen is None else "Korte check"
+    oud = app.inst.instap
+    toets = IT.Toets([d for d in domeinen(vak) if alleen is None or d[0] in alleen], app.inst.leerjaar_voor(vak.id), random)
     if not len(toets):
         return
-    kr = KR + [vak.label]
+    kr = [KR[0], naam, vak.label]
 
     class Meten(Oefenaar):
         def verwerk(self, o, v, goed, item=None):   # geen herhaalbak, geen punten: alleen meten
@@ -93,10 +107,10 @@ def doe(app, vak):
     oef.hulp = reeks.Hulp.EXAMEN
     items = [toets.domeinen[i // IT.VRAGEN][0] for i in range(len(toets))]
     labels = {tid: label for tid, label, _ in toets.domeinen}
-    soorten = [f"Instaptoets {vak.label} · {labels[t]}" for t in items]
+    soorten = [f"{naam} {vak.label} · {labels[t]}" for t in items]
     weg = None
     try:
-        oef.speel(kr, f"Instaptoets {vak.label}", IT.MODUS, app.inst.leerjaar_voor(vak.id),
+        oef.speel(kr, f"{naam} {vak.label}", IT.MODUS, app.inst.leerjaar_voor(vak.id),
                   _Vragen(app, toets), items=items, vaardigheid=IT.MODUS, soorten=soorten)
     except TerugNaar as t:  # Ja op de broodkruimel: eerst bewaren wat er al is, dan naar dat menu
         weg = t
@@ -107,9 +121,17 @@ def doe(app, vak):
         raise weg
     if not uitslag:
         return
-    regels = [("Nu weten we waar je kan beginnen.", "bold"), ("", "")]
+    if alleen is not None:
+        gegroeid = any(IT.gegroeid(oud[t]["staat"], s) for t, s in uitslag.items())
+        regels = [("Zo ben je gegroeid!" if gegroeid else "Goed gedaan! Nu weten we weer waar je staat.", "bold"),
+                  ("Vergeleken met de vorige keer:", "dim"), ("", "")]
+    else:
+        regels = [("Nu weten we waar je kan beginnen.", "bold"), ("", "")]
     for tid, label, _ in toets.domeinen:
-        if tid in uitslag:
+        if tid in uitslag and alleen is not None:
+            tekst, rol = IT.groei(oud[tid]["staat"], uitslag[tid])
+            regels.append((f"  {label:<26} {tekst}", rol))
+        elif tid in uitslag:
             s = uitslag[tid]
             regels.append((f"  {label:<26} {WOORD.get(s, s)}", "goed" if s == "beheerst" else
                            "accent" if s == "oefenen" else ""))

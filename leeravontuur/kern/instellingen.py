@@ -74,6 +74,8 @@ class Instellingen:
     # het niveau dat ouder/leraar per domein koos ({thema-id: index in leerjaren.NIVEAUS}; geen = Normaal)
     leerjaar_vak: dict = field(default_factory=dict)
     niveaus: dict = field(default_factory=dict)
+    # de korte check na 6 weken (kern/instaptoets.py): niet vóór deze dag opnieuw vragen (JJJJ-MM-DD, of "")
+    check_later: str = ""
 
     def leerjaar_voor(self, vak_id):
         """Het leerjaar voor dit vak: het eigen leerjaar van dat vak, anders het leerjaar van het kind."""
@@ -122,6 +124,8 @@ class Instellingen:
         self.instap = {t: w for t, w in self.instap.items() if isinstance(t, str) and isinstance(w, dict)}
         if not isinstance(self.instap_klaar, bool):
             self.instap_klaar = False
+        if not isinstance(self.check_later, str):
+            self.check_later = ""
         if not isinstance(self.leerjaar_vak, dict):
             self.leerjaar_vak = {}
         self.leerjaar_vak = {v: j for v, j in self.leerjaar_vak.items() if isinstance(v, str) and j in LEERJAREN}

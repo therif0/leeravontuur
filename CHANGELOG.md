@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.0.11 — Een uitdaging, en zo ben je gegroeid
+De negende stap naar 1.2.0 (het laatste stuk van "Wat vind je moeilijk?"). Allebei via **▶ Verder**, en nooit midden in
+een oefening die nog bezig is.
+- **Een korte check:** 6 weken na de instaptoets vraagt Verder of het kind een korte check wil: hoogstens 15 vragen, alleen
+  over wat het intussen oefende. Daarna ziet het **Zo ben je gegroeid** (bv. Breuken: van nog oefenen naar sterk), zonder
+  score. "Nu niet" = een week later opnieuw. Wie de instaptoets niet deed, krijgt geen check.
+- **Een uitdaging** voor wie een domein op *Heel moeilijk* beheerst (minstens 20 antwoorden, 85 % juist): bv. na Breuken
+  een vraagstuk oplossen, na Hoofdrekenen de tafels in 60 seconden, na Frans Heel Frans door elkaar.
+
 ## 1.0.10 — Gebruik: blijft een kind oefenen, en waarin?
 De achtste stap naar 1.2.0.
 - In een rapport (**Ouder/leraar › Rapporten**) toont **G** het gebruik van dat kind in de laatste 30 dagen: op hoeveel

@@ -205,6 +205,10 @@ de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.0.0.
 - [ ] **Rapporten:** kies je kind en "Vandaag": je ziet wat er geoefend werd per vak › domein, met de denkfouten.
   Snelrekenen staat apart onder zijn onderwerp (ook in de status). Exporteren (E): de CSV heeft achteraan vak
   en domein.
+- [ ] **Een uitdaging** (1.0.11): maak 20 vragen van één domein op Heel moeilijk (minstens 17 juist) en een reeks af:
+  ▶ Verder stelt een uitdaging voor. "Verder" gaat gewoon door met de vorige oefening.
+- [ ] **De korte check** (1.0.11): zet de datum van de computer 6 weken vooruit na een instaptoets en minstens 8 vragen in
+  een domein: ▶ Verder vraagt "Zin in een korte check?". Zet de datum daarna terug.
 - [ ] **Gebruik** (1.0.10, ook in de Windows-`.exe`): oefen enkele minuten als kind en sluit het venster met het kruisje.
   Start opnieuw en open Rapporten › je kind › Vandaag › `G`: de tijd klopt op ongeveer een minuut na en de onderwerpen
   staan er. `B` bewaart een bestand in Documenten/Leeravontuur; open het: geen naam, geen antwoorden.
