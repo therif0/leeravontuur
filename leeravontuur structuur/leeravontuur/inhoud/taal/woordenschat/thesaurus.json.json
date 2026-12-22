@@ -1,0 +1,41 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/inhoud/taal/woordenschat/thesaurus.json",
+ "kind": "json",
+ "layer": "inhoud",
+ "lines": 85,
+ "source_sha256": "eb998778655cd3f6c36b80d8ff237010e93825b507efea16c0ff8a4601379540",
+ "purpose": "The thesaurus (1.2.5): 80 graded word families for Synoniemen en tegenstellingen.",
+ "details": "Read by kern/taal/woordenschat.py; kern/kaartjesmaker.py (uit_thesaurus) makes two cards of every line. Own content. Checked by TestThesaurus in tests/test_t5_woordenschat.py.",
+ "keys": ["uitleg", "families"],
+ "shape": {
+  "uitleg": "string",
+  "families": {
+   "$list": 80,
+   "$items": {
+    "ander": "string",
+    "id": "string",
+    "leerjaar": "number",
+    "omgekeerd": "string",
+    "woord": "string",
+    "zelfde": "string",
+    "zin": "string"
+   }
+  }
+ },
+ "read_by": ["leeravontuur/kern/taal/woordenschat.py"],
+ "field_notes": [
+  {"key": "uitleg", "explanation": "A note for whoever edits the file."},
+  {"key": "families", "explanation": "The word families: one line = one meaning of a word in a sentence."},
+  {
+   "key": "families[].id",
+   "explanation": "Stable id; Herhalen stores 'zelfde.<id>' and 'omgekeerd.<id>', so it is never renamed."
+  },
+  {"key": "families[].leerjaar", "explanation": "First school year the word may be asked."},
+  {"key": "families[].woord", "explanation": "The word, exactly as it stands in the sentence."},
+  {"key": "families[].zin", "explanation": "The sentence that fixes the meaning."},
+  {"key": "families[].zelfde", "explanation": "The synonym."},
+  {"key": "families[].omgekeerd", "explanation": "The opposite."},
+  {"key": "families[].ander", "explanation": "A choice that is neither."}
+ ]
+}

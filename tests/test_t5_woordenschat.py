@@ -21,6 +21,7 @@ except ImportError:
     from test_schermen import ESC, OK, Basis, naar
 
 ONDERWERPEN = (W.SYNONIEMEN, W.WOORDEN_MAKEN)
+FAMILIES = KA.laad_lijst(W.THESAURUS, "families")
 JAREN = ("3", "4", "5", "6", "m1")
 # de velden die elke soort nodig heeft om zijn vraag te maken
 VELDEN = {"synoniem": ("zin", "woord"), "tegenstelling": ("zin", "woord"), "trappen": ("reeks",),
@@ -78,6 +79,48 @@ class TestKaartjes(unittest.TestCase):
         for o in ONDERWERPEN:
             tekst = (KA.PAD / o.lijst_pad).read_text(encoding="utf-8")
             self.assertEqual(len(json.loads(tekst)["kaartjes"]), tekst.count('{"id": '))
+        self.assertEqual(len(FAMILIES), (KA.PAD / W.THESAURUS).read_text(encoding="utf-8").count('{"id": '))
+
+
+class TestThesaurus(unittest.TestCase):
+    """De thesaurus (1.2.5): één betekenis per regel, twee vragen per woord."""
+    def test_elke_familie_is_volledig(self):
+        self.assertGreaterEqual(len(FAMILIES), 80)
+        self.assertEqual(len(FAMILIES), len({f["id"] for f in FAMILIES}))
+        for f in FAMILIES:
+            self.assertEqual(set(f), {"id", "leerjaar", "woord", "zin", "zelfde", "omgekeerd", "ander"}, f)
+            self.assertRegex(f["id"], r"^[a-z_]+$")
+            self.assertRegex(f["zin"], rf"(?<!\w){f['woord']}(?!\w)", f["id"])   # het woord staat letterlijk in de zin
+            keuzes = [f["zelfde"], f["omgekeerd"], f["ander"], f["woord"]]
+            self.assertEqual(len(set(keuzes)), 4, f["id"])
+            for keuze in keuzes[:3]:   # een keuze die al in de zin staat, valt op
+                self.assertNotRegex(f["zin"], rf"(?<!\w){keuze}(?!\w)", f["id"])
+
+    def test_elke_familie_geeft_twee_vragen(self):
+        """Het juiste antwoord van de ene vraag is de denkfout van de andere, en de uitleg noemt beide woorden."""
+        for f in FAMILIES:
+            syn, teg = (W.SYNONIEMEN.kaartje(f"{s}.{f['id']}") for s in ("zelfde", "omgekeerd"))
+            self.assertEqual((syn["juist"], syn["fout"][teg["juist"]]), (f["zelfde"], "wd_omgekeerd"))
+            self.assertEqual((teg["juist"], teg["fout"][syn["juist"]]), (f["omgekeerd"], "wd_zelfde"))
+            for k in (syn, teg):
+                uitleg = W.SYNONIEMEN.uitleg_auto(k)[0]
+                self.assertTrue(k["woord"] in uitleg and k["juist"] in uitleg, uitleg)
+
+    def test_een_woord_wordt_niet_dubbel_gevraagd(self):
+        """Staat een woord al bij de geschreven kaartjes, dan hoort het niet ook nog in de thesaurus."""
+        geschreven = {k["woord"] for k in KA.laad(W.SYNONIEMEN.lijst_pad) if "woord" in k}
+        self.assertFalse(geschreven & {f["woord"] for f in FAMILIES})
+
+    def test_de_andere_soorten_blijven_aan_bod_komen(self):
+        """Hoe groot de thesaurus ook wordt: samen weegt hij evenveel als de geschreven synoniemen en tegenstellingen."""
+        o = W.SYNONIEMEN
+        for jaar in JAREN:
+            p, som = o.parameters(jaar), Counter()
+            for k in o.kaartjes(p):
+                som["thesaurus" if "patroon" in k else "paar" if k["soort"] in ("synoniem", "tegenstelling")
+                    else "rest"] += o.gewicht(k, p)
+            self.assertAlmostEqual(som["thesaurus"], som["paar"], msg=jaar)
+            self.assertGreater(som["rest"] / sum(som.values()), 0.3, jaar)
 
 
 class TestVragen(unittest.TestCase):

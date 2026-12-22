@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.2.5 — Een eigen thesaurus
+- **Synoniemen en tegenstellingen** krijgt een eigen thesaurus: 80 woorden met hun leerjaar, een zin, een synoniem en een
+  tegenstelling. Elk woord geeft twee vragen (*vuil* is *vies*, en het tegenovergestelde is *proper*). In het 3de leerjaar zijn
+  er nu 95 verschillende vragen in plaats van 31, in het 6de 321 in plaats van 154. Ook 10 nieuwe groepen, zoals *bestek*.
+- **Uitdrukkingen en spreekwoorden:** 29 nieuwe vragen, zoals *in je nopjes zijn* en *met je mond vol tanden staan*.
+- **Woorden maken:** 26 nieuwe samenstellingen, zoals *nachttafel* en *sneeuwbal*.
+- **Hoofdletters en leestekens:** 13 nieuwe zinnen.
+- Elk onderwerp van Taal heeft nu in elk leerjaar minstens 60 verschillende vragen: zes reeksen zonder herhaling.
+
 ## 1.2.4 — Nog eens zoveel vragen
 De zes onderwerpen van Taal met de minste vragen hebben nu in elk leerjaar minstens 60 verschillende vragen: zes reeksen
 zonder herhaling. Soorten zinnen had ze al; dit kwam erbij:

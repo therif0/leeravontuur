@@ -42,3 +42,17 @@ def schrijf_uit(sjablonen, taferelen, soort):
 def taferelen(pad):
     """De taferelen van een lijst (pad tegenover inhoud/), als tuple."""
     return laad_lijst(pad, "taferelen")
+
+
+def uit_thesaurus(families):
+    """De thesaurus (1.2.5): een familie = één betekenis van een woord in een zin, met een woord dat hetzelfde betekent
+    (`zelfde`), het tegenovergestelde (`omgekeerd`) en een woord dat geen van beide is (`ander`). Elke familie geeft
+    twee kaartjes; het juiste antwoord van de ene vraag is de denkfout van de andere. Ids: "zelfde.<id>" en
+    "omgekeerd.<id>"."""
+    uit = []
+    for f in families:
+        for soort, juist, fout, code in (("synoniem", "zelfde", "omgekeerd", "wd_omgekeerd"),
+                                         ("tegenstelling", "omgekeerd", "zelfde", "wd_zelfde")):
+            uit.append({"id": f"{juist}.{f['id']}", "patroon": juist, "soort": soort, "leerjaar": f["leerjaar"],
+                        "zin": f["zin"], "woord": f["woord"], "juist": f[juist], "fout": {f[fout]: code, f["ander"]: ""}})
+    return tuple(uit)
