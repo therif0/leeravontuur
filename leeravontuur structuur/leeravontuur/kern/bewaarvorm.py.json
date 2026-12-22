@@ -1,0 +1,182 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/bewaarvorm.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 100,
+ "source_sha256": "7ace87a6547efa6f848f6815c6ce44087c672143a41c06a693cc291ef84a9579",
+ "purpose": "Exact JSON form of a question (1.3.0): pack and unpack.",
+ "details": "Plain JSON values stay as they are; everything else becomes a small tagged object with the key '#': tuple, set, frozenset, dict with other keys, Decimal, Fraction, and dataclasses from kern (module path and fields). Unpacking only ever makes dataclasses that live in kern; anything unknown or damaged gives Onleesbaar, never another error.",
+ "module_docstring": "Gegevens van het programma als JSON, en exact terug: een Vraag met al haar modellen, breuken en decimale getallen.",
+ "imports": [
+  {"module": "dataclasses", "names": [], "alias": null, "line": 10, "resolves_to": [], "internal": false},
+  {"module": "importlib", "names": [], "alias": null, "line": 11, "resolves_to": [], "internal": false},
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 12, "resolves_to": [], "internal": false},
+  {
+   "module": "fractions",
+   "names": ["Fraction"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": [],
+   "internal": false
+  }
+ ],
+ "imported_by": ["leeravontuur/kern/lopend.py", "tests/test_lopend.py"],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "MERK",
+   "line": 15,
+   "value_type": "Constant",
+   "value_preview": "'#'",
+   "explanation": "The key that marks a packed value."
+  },
+  {
+   "name": "KERN",
+   "line": 16,
+   "value_type": "BinOp",
+   "value_preview": "__name__.rsplit('.', 1)[0] + '.'",
+   "explanation": "The package prefix; only dataclasses from here are stored."
+  },
+  {"name": "_KLASSEN", "line": 17, "value_type": "Dict", "value_preview": "{}", "explanation": ""}
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Onleesbaar",
+   "qualname": "Onleesbaar",
+   "lines": [20, 21],
+   "bases": ["Exception"],
+   "decorators": [],
+   "docstring": "Deze gegevens kunnen niet bewaard worden, of niet meer gelezen.",
+   "explanation": "This data cannot be stored or read back.",
+   "attributes": [],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/bewaarvorm.py::_klasse", "lines": [54]},
+    {"caller": "leeravontuur/kern/bewaarvorm.py::_object", "lines": [72, 75]},
+    {"caller": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [46]},
+    {"caller": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [100]},
+    {"caller": "leeravontuur/kern/lopend.py::Lopend.laad", "lines": [200, 206]},
+    {"caller": "leeravontuur/kern/lopend.py::onderwerp_uit", "lines": [49]}
+   ],
+   "methods": []
+  }
+ ],
+ "functions": [
+  {
+   "name": "pak",
+   "qualname": "pak",
+   "kind": "function",
+   "lines": [24, 46],
+   "params": [
+    {"name": "x", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "x als gegevens voor json.dumps.",
+   "explanation": "Turns a value into plain JSON data; Onleesbaar for something it does not know.",
+   "calls": [
+    {"target": "leeravontuur/kern/bewaarvorm.py::Onleesbaar", "lines": [46]},
+    {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [29, 32, 33, 35, 37, 45]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["all", "dataclasses.fields", "dataclasses.is_dataclass", "getattr", "len", "sorted", "str", "type"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [29, 32, 33, 35, 37, 45]},
+    {"caller": "leeravontuur/kern/lopend.py::Lopend.antwoord", "lines": [242]},
+    {"caller": "leeravontuur/kern/lopend.py::Lopend.bewaar_vragen", "lines": [179, 181]},
+    {"caller": "leeravontuur/kern/lopend.py::Lopend.toets", "lines": [227]},
+    {"caller": "leeravontuur/kern/lopend.py::onderwerp_data", "lines": [39]},
+    {
+     "caller": "tests/test_lopend.py::TestBewaarvorm.test_elke_vraag_van_elk_onderwerp.zelfde",
+     "lines": [70, 72]
+    },
+    {"caller": "tests/test_lopend.py::TestBewaarvorm.test_heen_en_terug", "lines": [53]},
+    {"caller": "tests/test_lopend.py::TestBewaarvorm.test_wat_niet_kan", "lines": [59, 63]}
+   ]
+  },
+  {
+   "name": "_klasse",
+   "qualname": "_klasse",
+   "kind": "function",
+   "lines": [49, 56],
+   "params": [
+    {"name": "naam", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Finds the kern dataclass that belongs to a stored name, or Onleesbaar.",
+   "calls": [
+    {"target": "leeravontuur/kern/bewaarvorm.py::Onleesbaar", "lines": [54]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.is_dataclass", "getattr", "importlib.import_module", "isinstance"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/bewaarvorm.py::_object", "lines": [61]}
+   ]
+  },
+  {
+   "name": "_object",
+   "qualname": "_object",
+   "kind": "function",
+   "lines": [59, 76],
+   "params": [
+    {"name": "naam", "kind": "positional", "default": null, "annotation": null},
+    {"name": "velden", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een dataclass met deze velden, zonder ze opnieuw te laten rekenen (__post_init__): exact wat bewaard werd.",
+   "explanation": "One tagged object back to its value.",
+   "calls": [
+    {"target": "leeravontuur/kern/bewaarvorm.py::Onleesbaar", "lines": [72, 75]},
+    {"target": "leeravontuur/kern/bewaarvorm.py::_klasse", "lines": [61]},
+    {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [66]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".default_factory", "dataclasses.fields", "dict"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [91]}
+   ]
+  },
+  {
+   "name": "pak_uit",
+   "qualname": "pak_uit",
+   "kind": "function",
+   "lines": [79, 100],
+   "params": [
+    {"name": "x", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Terug van pak(). Past het niet (meer): Onleesbaar.",
+   "explanation": "The exact original value from the packed data; every failure becomes Onleesbaar.",
+   "calls": [
+    {"target": "leeravontuur/kern/bewaarvorm.py::Onleesbaar", "lines": [100]},
+    {"target": "leeravontuur/kern/bewaarvorm.py::_object", "lines": [91]},
+    {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [83, 88, 93, 95]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["isinstance", "str"],
+   "dynamic": [
+    {"kind": "subscript-call", "line": 95, "expr": "{'t': tuple, 's': set, 'f': frozenset}[merk]"},
+    {"kind": "subscript-call", "line": 96, "expr": "{'D': Decimal, 'F': Fraction}[merk]"}
+   ],
+   "called_by": [
+    {"caller": "leeravontuur/kern/bewaarvorm.py::_object", "lines": [66]},
+    {"caller": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [83, 88, 93, 95]},
+    {"caller": "leeravontuur/kern/lopend.py::Lopend.begin_vraag", "lines": [223]},
+    {"caller": "leeravontuur/kern/lopend.py::Lopend.laad", "lines": [192, 198]},
+    {"caller": "leeravontuur/kern/lopend.py::Lopend.resultaten", "lines": [258]},
+    {"caller": "leeravontuur/kern/lopend.py::onderwerp_uit", "lines": [46]},
+    {"caller": "tests/test_lopend.py::TestBewaarvorm.test_elke_vraag_van_elk_onderwerp.zelfde", "lines": [70]},
+    {"caller": "tests/test_lopend.py::TestBewaarvorm.test_heen_en_terug", "lines": [53]},
+    {"caller": "tests/test_lopend.py::TestBewaarvorm.test_wat_niet_kan", "lines": [65]}
+   ]
+  }
+ ]
+}

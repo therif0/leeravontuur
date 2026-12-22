@@ -46,8 +46,7 @@ bouwen, op hun gewone plaats.
 | [wiskunde/](wiskunde/README.md) | afgewerkt (W1–W9, 0.46.0–0.54.0): de kaart van Wiskunde L3–L6; hier blijven alleen de bestanden met een open stuk (L1–L2, rekentaal, breuken leren zien) |
 | [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): de kaart van Taal; hier blijven alleen de ideeën "Niet nu" (technisch lezen, klanken en alfabet L1–L2, klankzuivere woorden, luisteren en spreken: #142, #143) |
 | [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de ontwikkelaar |
-| [hervatten.md](hervatten.md) | keuzes gemaakt (22/12), wacht op "actie" (1.3.0): meteen verder bij dezelfde vraag, hoogstens 5 open reeksen, punten in een pot |
-| [motivatie.md](motivatie.md) | in overleg (22/12): regelmaat (dagdoel en week), badges en nieuwe spaardoelen in de winkel |
+| [motivatie.md](motivatie.md) | keuzes gemaakt (22/12), wacht op "actie" (1.4.0): regelmaat (dagdoel en week), daarna badges en nieuwe spaardoelen in de winkel |
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
 | [licentie.md](licentie.md) | gebouwd en uitgeschakeld (0.28.1–0.29.1): tijdslicenties en de demo; **open:** aanzetten en gebouwde versies per systeem |
 | [licentietekst.md](licentietekst.md) | de uitgewerkte licentietekst (de ontwikkelaar, 7/12); staat nog niet in `LICENSE` |
@@ -68,6 +67,7 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 | [pdca.md](afgewerkt/pdca.md) | 0.99.1–0.99.7: elke module nagekeken, de handleiding herschreven; het voorstel 1.0.0 werd [naar-1.0.md](afgewerkt/naar-1.0.md) |
 | [autonoom.md](afgewerkt/autonoom.md) | 12–16/12: het zelfstandige plan (heel Taal, heel Frans, de PDCA) terwijl de ontwikkelaar weg was |
 | [verkoopklaar.md](afgewerkt/verkoopklaar.md) | 1.2.0 (1.0.1–1.0.11): de eerste start, F12, Voor jou, de instaptoets, voorstellen, opmerkingen versturen, `--demo` |
+| [hervatten.md](afgewerkt/hervatten.md) | 1.3.0: verder in dezelfde vraag, hoogstens 5 open reeksen, punten in een pot, de bonus in één keer |
 | [pdca-1.2.md](afgewerkt/pdca-1.2.md) | 1.0.12 en 1.2.0: alles sinds 1.0.0 samen nagekeken |
 | [gebruikslog.md](afgewerkt/gebruikslog.md) | 1.0.10: een lokaal gebruikslog zonder namen of scores, en het scherm Gebruik in Rapporten |
 | [taal/kaartjesmaker.md](afgewerkt/taal/kaartjesmaker.md) | 1.2.1–1.2.5: minstens 60 verschillende vragen per leerjaar in elk onderwerp van Taal (#158), met een eigen thesaurus |

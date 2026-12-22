@@ -1,0 +1,2171 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_lopend.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 523,
+ "source_sha256": "81d491ddc03c8805051712c7371e781b8b4fe5f8273be1f50ef7ccf7e975045a",
+ "purpose": "Tests of running series (1.3.0): storing, going on, the pot and the five places.",
+ "details": "The programme is cut off by running out of keys, without any chance to save. TestAlles does this inside a question of every topic and compares the last screen with the resumed one; TestAfgebroken is a small monkey that stops at random moments and checks that every point is booked exactly once.",
+ "module_docstring": "1.3.0 · Een reeks die nog niet af is: bewaren, verdergaan, de pot en de 5 plaatsen (kern/lopend.py).",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "os", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "re", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {
+   "module": "fractions",
+   "names": ["Fraction"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 11, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["bewaarvorm"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/bewaarvorm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus", "lopend", "reeks"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/catalogus.py",
+    "leeravontuur/kern/lopend.py",
+    "leeravontuur/kern/reeks.py"
+   ],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["punten"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/punten.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.opslag",
+   "names": ["Opslag"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": ["leeravontuur/kern/opslag.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["eenheden"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/eenheden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde",
+   "names": ["hoofdrekenen"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/hoofdrekenen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde.echt",
+   "names": ["MatenMetEcht"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": ["leeravontuur/kern/wiskunde/echt.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 25,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.oefenaar",
+   "names": ["Oefenaar"],
+   "alias": null,
+   "line": 26,
+   "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["HULP", "TAB", "TerugNaar"],
+   "alias": null,
+   "line": 27,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "Basis", "hm", "naar"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["Vraag"],
+   "alias": null,
+   "line": 35,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "Basis", "hm", "naar"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern.sessie",
+   "names": ["Sessie"],
+   "alias": null,
+   "line": 134,
+   "resolves_to": ["leeravontuur/kern/sessie.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["test_schermen.hm", "test_schermen.naar", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "LINKS",
+   "line": 29,
+   "value_type": "Attribute",
+   "value_preview": "curses.KEY_LEFT",
+   "explanation": "The left arrow key."
+  },
+  {
+   "name": "STOP",
+   "line": 30,
+   "value_type": "List",
+   "value_preview": "[ESC, LINKS, OK]",
+   "explanation": "Keys to stop: Esc and yes."
+  },
+  {
+   "name": "VERDER",
+   "line": 31,
+   "value_type": "List",
+   "value_preview": "[OK, OK, hm('▶ Verder')]",
+   "explanation": "Keys from the start to Verder."
+  },
+  {
+   "name": "TAFELS",
+   "line": 253,
+   "value_type": "Call",
+   "value_preview": "naar(H.TAFELS.id, 'Enter')",
+   "explanation": "Keys to a series of multiplication tables."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestBewaarvorm",
+   "qualname": "TestBewaarvorm",
+   "lines": [49, 82],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The packed form, for every topic.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_heen_en_terug",
+     "qualname": "TestBewaarvorm.test_heen_en_terug",
+     "kind": "method",
+     "lines": [50, 55],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Values come back equal and of the same type.",
+     "calls": [
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [53]},
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [53]},
+      {"target": "tests/test_lopend.py::tafel", "lines": [52]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIs",
+      "decimal.Decimal",
+      "fractions.Fraction",
+      "frozenset",
+      "json.dumps",
+      "json.loads",
+      "type"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_wat_niet_kan",
+     "qualname": "TestBewaarvorm.test_wat_niet_kan",
+     "kind": "method",
+     "lines": [57, 65],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Foreign or damaged data gives Onleesbaar.",
+     "calls": [
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [59, 63]},
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [65]},
+      {"target": "tests/test_lopend.py::tafel", "lines": [63]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertRaises", "object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_vraag_van_elk_onderwerp",
+     "qualname": "TestBewaarvorm.test_elke_vraag_van_elk_onderwerp",
+     "kind": "method",
+     "lines": [67, 82],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Elk onderwerp, elk leerjaar: een vraag komt exact terug, met haar modellen. Ook Maten en een leestekst.",
+     "explanation": "Every topic, four grades: the question comes back exactly.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.__init__", "lines": [80]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.__init__", "lines": [80]},
+      {"target": "leeravontuur/kern/wiskunde/eenheden.py::eenheden_voor", "lines": [80]},
+      {
+       "target": "tests/test_lopend.py::TestBewaarvorm.test_elke_vraag_van_elk_onderwerp.zelfde",
+       "lines": [76, 79, 82]
+      }
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [76, 82],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "o.reeks_vragen",
+       "lines": [78],
+       "candidates": ["leeravontuur/kern/taal/lezen.py::TekstenLezen.reeks_vragen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["getattr", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "zelfde",
+     "qualname": "TestBewaarvorm.test_elke_vraag_van_elk_onderwerp.zelfde",
+     "kind": "nested",
+     "lines": [69, 72],
+     "params": [
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "waar", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Compares a question with its unpacked copy.",
+     "calls": [
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [70, 72]},
+      {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [70]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "json.dumps", "json.loads"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_lopend.py::TestBewaarvorm.test_elke_vraag_van_elk_onderwerp",
+       "lines": [76, 79, 82]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MetKind",
+   "qualname": "MetKind",
+   "lines": [85, 97],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Base: a database in memory with one child.",
+   "attributes": [
+    {"name": "o", "line": 87, "scope": "instance", "value_preview": null},
+    {"name": "kind", "line": 89, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "MetKind.setUp",
+     "kind": "method",
+     "lines": [86, 89],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Prepares the test.",
+     "calls": [
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [87]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.nieuw_kind",
+       "lines": [89],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".addCleanup"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "nieuw",
+     "qualname": "MetKind.nieuw",
+     "kind": "method",
+     "lines": [91, 92],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vragen", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "modus", "kind": "positional", "default": "'reeks'", "annotation": null},
+      {"name": "meer", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Starts a series.",
+     "calls": [
+      {"target": "leeravontuur/kern/lopend.py::Lopend.nieuw", "lines": [92]},
+      {"target": "tests/test_lopend.py::tafels", "lines": [92]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_lopend.py::TestDePot.test_een_onderwerp_dat_niet_meer_bestaat", "lines": [169]},
+      {
+       "caller": "tests/test_lopend.py::TestDePot.test_geen_bonus_voor_een_reeks_zonder_iets_juist_of_een_korte",
+       "lines": [125, 129]
+      },
+      {"caller": "tests/test_lopend.py::TestDePot.test_in_een_keer", "lines": [113]},
+      {"caller": "tests/test_lopend.py::TestDePot.test_kapotte_vragen_de_pot_blijft_leesbaar", "lines": [153]},
+      {"caller": "tests/test_lopend.py::TestDePot.test_kind_wissen", "lines": [189, 192]},
+      {"caller": "tests/test_lopend.py::TestDePot.test_laten_vallen_geeft_de_vragen_terug", "lines": [143]},
+      {"caller": "tests/test_lopend.py::TestDePot.test_loopt_vast", "lines": [177]},
+      {"caller": "tests/test_lopend.py::TestDePot.test_pas_uitbetaald_als_de_reeks_af_is", "lines": [102]}
+     ]
+    },
+    {
+     "name": "antwoord",
+     "qualname": "MetKind.antwoord",
+     "kind": "method",
+     "lines": [94, 97],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "r", "kind": "positional", "default": null, "annotation": null},
+      {"name": "goed", "kind": "positional", "default": "True", "annotation": null},
+      {"name": "punten", "kind": "positional", "default": "10", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Gives one answer.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "r.antwoord",
+       "lines": [97],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
+        "leeravontuur/kern/instaptoets.py::Toets.antwoord",
+        "leeravontuur/kern/lopend.py::Lopend.antwoord",
+        "leeravontuur/kern/sessie.py::Sessie.antwoord",
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.antwoord"
+       ],
+       "candidates_count": 6
+      },
+      {
+       "expr": "r.boek",
+       "lines": [96],
+       "candidates": ["leeravontuur/kern/lopend.py::Lopend.boek"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["dict"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_lopend.py::TestDePot.test_geen_bonus_voor_een_reeks_zonder_iets_juist_of_een_korte",
+       "lines": [127, 130]
+      },
+      {"caller": "tests/test_lopend.py::TestDePot.test_in_een_keer", "lines": [114, 120]},
+      {"caller": "tests/test_lopend.py::TestDePot.test_kapotte_vragen_de_pot_blijft_leesbaar", "lines": [154]},
+      {"caller": "tests/test_lopend.py::TestDePot.test_loopt_vast", "lines": [178]},
+      {
+       "caller": "tests/test_lopend.py::TestDePot.test_pas_uitbetaald_als_de_reeks_af_is",
+       "lines": [104, 106]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestDePot",
+   "qualname": "TestDePot",
+   "lines": [100, 196],
+   "bases": ["MetKind"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The pot, the bonuses, dropping, damaged data.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_pas_uitbetaald_als_de_reeks_af_is",
+     "qualname": "TestDePot.test_pas_uitbetaald_als_de_reeks_af_is",
+     "kind": "method",
+     "lines": [101, 109],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Points arrive only at the end, with both bonuses.",
+     "calls": [
+      {"target": "leeravontuur/kern/lopend.py::open_reeksen", "lines": [108]},
+      {"target": "tests/test_lopend.py::MetKind.antwoord", "lines": [104, 106]},
+      {"target": "tests/test_lopend.py::MetKind.nieuw", "lines": [102]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.algemeen_met",
+       "lines": [109],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen_met"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.punten_saldo",
+       "lines": [105, 107],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_in_een_keer",
+     "qualname": "TestDePot.test_in_een_keer",
+     "kind": "method",
+     "lines": [111, 122],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Zelf stoppen kost enkel de bonus van 5; de bonus voor een reeks zonder fout blijft mogelijk.",
+     "explanation": "Stopping costs only the bonus of 5.",
+     "calls": [
+      {"target": "leeravontuur/kern/lopend.py::Lopend.laad", "lines": [118]},
+      {"target": "leeravontuur/kern/lopend.py::open_reeksen", "lines": [118]},
+      {"target": "tests/test_lopend.py::MetKind.antwoord", "lines": [114, 120]},
+      {"target": "tests/test_lopend.py::MetKind.nieuw", "lines": [113]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "r.onderbreek",
+       "lines": [116],
+       "candidates": ["leeravontuur/kern/lopend.py::Lopend.onderbreek"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.punten_saldo",
+       "lines": [122],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_geen_bonus_voor_een_reeks_zonder_iets_juist_of_een_korte",
+     "qualname": "TestDePot.test_geen_bonus_voor_een_reeks_zonder_iets_juist_of_een_korte",
+     "kind": "method",
+     "lines": [124, 131],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "No end bonus for a short series or without a right answer.",
+     "calls": [
+      {"target": "tests/test_lopend.py::MetKind.antwoord", "lines": [127, 130]},
+      {"target": "tests/test_lopend.py::MetKind.nieuw", "lines": [125, 129]},
+      {"target": "tests/test_lopend.py::tafels", "lines": [129]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.punten_saldo",
+       "lines": [128, 131],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_laten_vallen_geeft_de_vragen_terug",
+     "qualname": "TestDePot.test_laten_vallen_geeft_de_vragen_terug",
+     "kind": "method",
+     "lines": [133, 150],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Questions of a dropped series can earn points again.",
+     "calls": [
+      {"target": "tests/test_lopend.py::MetKind.nieuw", "lines": [143]},
+      {
+       "target": "tests/test_lopend.py::TestDePot.test_laten_vallen_geeft_de_vragen_terug.doe",
+       "lines": [144, 149]
+      },
+      {"target": "tests/test_lopend.py::tafel", "lines": [135]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "r.laat_vallen",
+       "lines": [146],
+       "candidates": ["leeravontuur/kern/lopend.py::Stand.laat_vallen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.al_juist",
+       "lines": [145, 148, 150],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.al_juist"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.punten_saldo",
+       "lines": [147],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "doe",
+     "qualname": "TestDePot.test_laten_vallen_geeft_de_vragen_terug.doe",
+     "kind": "nested",
+     "lines": [137, 142],
+     "params": [
+      {"name": "pot", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays keys with fixed questions.",
+     "calls": [
+      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [138]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ses.antwoord",
+       "lines": [141],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
+        "leeravontuur/kern/instaptoets.py::Toets.antwoord",
+        "leeravontuur/kern/lopend.py::Lopend.antwoord",
+        "leeravontuur/kern/sessie.py::Sessie.antwoord",
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.antwoord"
+       ],
+       "candidates_count": 6
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_lopend.py::TestDePot.test_laten_vallen_geeft_de_vragen_terug",
+       "lines": [144, 149]
+      }
+     ]
+    },
+    {
+     "name": "test_kapotte_vragen_de_pot_blijft_leesbaar",
+     "qualname": "TestDePot.test_kapotte_vragen_de_pot_blijft_leesbaar",
+     "kind": "method",
+     "lines": [152, 161],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Damaged questions: the pot is still paid.",
+     "calls": [
+      {"target": "leeravontuur/kern/lopend.py::Lopend.laad", "lines": [158]},
+      {"target": "leeravontuur/kern/lopend.py::open_reeksen", "lines": [156, 161]},
+      {"target": "tests/test_lopend.py::MetKind.antwoord", "lines": [154]},
+      {"target": "tests/test_lopend.py::MetKind.nieuw", "lines": [153]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "r.sleutel",
+       "lines": [155],
+       "candidates": [
+        "leeravontuur/kern/lopend.py::Stand.sleutel",
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.sleutel"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.o.punten_saldo",
+       "lines": [160],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.zet_algemeen",
+       "lines": [155],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "st.betaal_uit",
+       "lines": [159],
+       "candidates": ["leeravontuur/kern/lopend.py::Stand.betaal_uit"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertRaises"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vreemde_stand_telt_niet_mee",
+     "qualname": "TestDePot.test_vreemde_stand_telt_niet_mee",
+     "kind": "method",
+     "lines": [163, 166],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A damaged state is skipped.",
+     "calls": [
+      {"target": "leeravontuur/kern/lopend.py::open_reeksen", "lines": [166]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.zet_algemeen",
+       "lines": [165],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_onderwerp_dat_niet_meer_bestaat",
+     "qualname": "TestDePot.test_een_onderwerp_dat_niet_meer_bestaat",
+     "kind": "method",
+     "lines": [168, 173],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A removed topic gives Onleesbaar.",
+     "calls": [
+      {"target": "leeravontuur/kern/lopend.py::Lopend.laad", "lines": [173]},
+      {"target": "tests/test_lopend.py::MetKind.nieuw", "lines": [169]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertRaises", "unittest.mock.patch.dict"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_loopt_vast",
+     "qualname": "TestDePot.test_loopt_vast",
+     "kind": "method",
+     "lines": [175, 184],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een vraag waarin het programma altijd vastloopt, houdt geen plaats bezet en kost geen punten.",
+     "explanation": "Three crashes on one question pay out the pot.",
+     "calls": [
+      {"target": "leeravontuur/kern/lopend.py::Lopend.laad", "lines": [181]},
+      {"target": "leeravontuur/kern/lopend.py::open_reeksen", "lines": [180, 181, 183]},
+      {"target": "tests/test_lopend.py::MetKind.antwoord", "lines": [178]},
+      {"target": "tests/test_lopend.py::MetKind.nieuw", "lines": [177]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "r.liep_vast",
+       "lines": [182],
+       "candidates": ["leeravontuur/kern/lopend.py::Lopend.liep_vast"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.punten_saldo",
+       "lines": [184],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_kind_wissen",
+     "qualname": "TestDePot.test_kind_wissen",
+     "kind": "method",
+     "lines": [186, 196],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Deleting a child removes only its own series.",
+     "calls": [
+      {"target": "leeravontuur/kern/lopend.py::Lopend.nieuw", "lines": [188]},
+      {"target": "tests/test_lopend.py::MetKind.nieuw", "lines": [189, 192]},
+      {"target": "tests/test_lopend.py::tafels", "lines": [188]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "r.laat_vallen",
+       "lines": [191],
+       "candidates": ["leeravontuur/kern/lopend.py::Stand.laat_vallen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.algemeen_met",
+       "lines": [194],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen_met"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.nieuw_kind",
+       "lines": [187],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.verwijder_kind",
+       "lines": [193],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.verwijder_kind"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", "all", "len"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestSamen",
+   "qualname": "TestSamen",
+   "lines": [199, 224],
+   "bases": ["MetKind"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "All or nothing in one transaction.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_alles_of_niets",
+     "qualname": "TestSamen.test_alles_of_niets",
+     "kind": "method",
+     "lines": [200, 213],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "An error undoes the whole block.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.algemeen",
+       "lines": [207, 212],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.punten_bij",
+       "lines": [203, 209],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_bij"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.punten_saldo",
+       "lines": [207, 212],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.samen",
+       "lines": [202, 204, 208, 210],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.samen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.zet_algemeen",
+       "lines": [205, 211],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertRaises"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_mislukte_opdracht_neemt_alles_mee",
+     "qualname": "TestSamen.test_een_mislukte_opdracht_neemt_alles_mee",
+     "kind": "method",
+     "lines": [215, 224],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Ook wat erna komt; en daarna werkt bewaren gewoon weer.",
+     "explanation": "One failed write undoes the block; later writes work.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.o._schrijf",
+       "lines": [219],
+       "candidates": ["leeravontuur/kern/gebruikslog.py::Log._schrijf", "leeravontuur/kern/opslag.py::Opslag._schrijf"],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.o.punten_bij",
+       "lines": [218, 220, 223],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_bij"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.punten_saldo",
+       "lines": [221, 224],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.samen",
+       "lines": [217],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.samen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Scherm",
+   "qualname": "Scherm",
+   "lines": [227, 250],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "Een kind met een databank die open blijft tussen twee keer spelen; de toetsen op = het programma valt weg, zonder nog iets te kunnen bewaren (zoals een computer die uitvalt).",
+   "explanation": "Base: play, cut off, play on in the same database.",
+   "attributes": [
+    {"name": "o", "line": 238, "scope": "instance", "value_preview": null},
+    {"name": "kind", "line": 239, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "Scherm.setUp",
+     "kind": "method",
+     "lines": [231, 239],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Prepares the test.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "p.start",
+       "lines": [236],
+       "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.o.kinderen",
+       "lines": [239],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.kinderen",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".addCleanup", ".opslag", ".setUp", "super", "unittest.mock.patch.dict", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "doe",
+     "qualname": "Scherm.doe",
+     "kind": "method",
+     "lines": [241, 244],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vragen", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "maat", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays keys with fixed questions.",
+     "calls": [
+      {"target": "tests/test_lopend.py::tafels", "lines": [242]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [244],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": ["list", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_lopend.py::TestAlles.test_nog_een_reeks_na_het_hervatten", "lines": [481, 482]},
+      {"caller": "tests/test_lopend.py::TestVerder.test_broodkruimel", "lines": [302]},
+      {
+       "caller": "tests/test_lopend.py::TestVerder.test_de_tijd_dat_het_programma_dicht_was_telt_niet",
+       "lines": [313, 317]
+      },
+      {
+       "caller": "tests/test_lopend.py::TestVerder.test_een_eerste_fout_geeft_geen_extra_kans",
+       "lines": [307, 308]
+      },
+      {
+       "caller": "tests/test_lopend.py::TestVerder.test_enter_in_het_resultaat_gaat_meteen_verder",
+       "lines": [291]
+      },
+      {"caller": "tests/test_lopend.py::TestVerder.test_kan_niet_meer_open", "lines": [332, 334]},
+      {"caller": "tests/test_lopend.py::TestVerder.test_meer_reeksen_een_lijst", "lines": [321, 322, 324]},
+      {"caller": "tests/test_lopend.py::TestVerder.test_na_een_onverwacht_einde", "lines": [259, 261]},
+      {"caller": "tests/test_lopend.py::TestVerder.test_niets_beantwoord_geen_reeks", "lines": [296, 298]},
+      {
+       "caller": "tests/test_lopend.py::TestVerder.test_stoppen_na_het_nakijken_waarschuwt_voor_de_bonus",
+       "lines": [286]
+      },
+      {"caller": "tests/test_lopend.py::TestVerder.test_toetsen_die_niet_meer_passen", "lines": [342, 346]},
+      {
+       "caller": "tests/test_lopend.py::TestVerder.test_weg_na_het_nakijken_vraagt_dezelfde_vraag_niet_opnieuw",
+       "lines": [272, 273]
+      },
+      {"caller": "tests/test_lopend.py::TestVerder.test_zelf_stoppen", "lines": [278, 281]},
+      {"caller": "tests/test_lopend.py::TestVijfPlaatsen.test_vier_is_niet_vol", "lines": [394]},
+      {"caller": "tests/test_lopend.py::TestVijfPlaatsen.test_vol_dan_stoppen", "lines": [369]},
+      {"caller": "tests/test_lopend.py::TestVijfPlaatsen.test_vol_dan_terug", "lines": [388]},
+      {"caller": "tests/test_lopend.py::TestVijfPlaatsen.test_vol_dan_verder_met_die_reeks", "lines": [382]}
+     ]
+    },
+    {
+     "name": "standen",
+     "qualname": "Scherm.standen",
+     "kind": "method",
+     "lines": [246, 247],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The open series.",
+     "calls": [
+      {"target": "leeravontuur/kern/lopend.py::open_reeksen", "lines": [247]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_lopend.py::TestAfgebroken.test_aap", "lines": [506, 516, 517]},
+      {"caller": "tests/test_lopend.py::TestAlles.test_elk_scherm_komt_exact_terug", "lines": [418, 427]},
+      {
+       "caller": "tests/test_lopend.py::TestAlles.test_gemengd_met_het_resultaat_per_thema",
+       "lines": [454, 460]
+      },
+      {"caller": "tests/test_lopend.py::TestAlles.test_herhaalvragen", "lines": [471, 478]},
+      {"caller": "tests/test_lopend.py::TestAlles.test_maten_maakt_de_volgende_vragen", "lines": [437, 442]},
+      {"caller": "tests/test_lopend.py::TestAlles.test_nog_een_reeks_na_het_hervatten", "lines": [484]},
+      {"caller": "tests/test_lopend.py::TestVerder.test_broodkruimel", "lines": [303]},
+      {
+       "caller": "tests/test_lopend.py::TestVerder.test_de_tijd_dat_het_programma_dicht_was_telt_niet",
+       "lines": [314]
+      },
+      {
+       "caller": "tests/test_lopend.py::TestVerder.test_enter_in_het_resultaat_gaat_meteen_verder",
+       "lines": [293]
+      },
+      {"caller": "tests/test_lopend.py::TestVerder.test_kan_niet_meer_open", "lines": [333]},
+      {"caller": "tests/test_lopend.py::TestVerder.test_meer_reeksen_een_lijst", "lines": [323]},
+      {"caller": "tests/test_lopend.py::TestVerder.test_na_een_onverwacht_einde", "lines": [268]},
+      {"caller": "tests/test_lopend.py::TestVerder.test_niets_beantwoord_geen_reeks", "lines": [297, 299]},
+      {
+       "caller": "tests/test_lopend.py::TestVerder.test_stoppen_na_het_nakijken_waarschuwt_voor_de_bonus",
+       "lines": [288]
+      },
+      {"caller": "tests/test_lopend.py::TestVerder.test_toetsen_die_niet_meer_passen", "lines": [343, 349]},
+      {"caller": "tests/test_lopend.py::TestVerder.test_vrij_oefenen_betaalt_meteen", "lines": [353]},
+      {
+       "caller": "tests/test_lopend.py::TestVerder.test_weg_na_het_nakijken_vraagt_dezelfde_vraag_niet_opnieuw",
+       "lines": [275]
+      },
+      {"caller": "tests/test_lopend.py::TestVijfPlaatsen.test_vier_is_niet_vol", "lines": [395]},
+      {"caller": "tests/test_lopend.py::TestVijfPlaatsen.test_vol_dan_stoppen", "lines": [367, 368, 376, 377]},
+      {"caller": "tests/test_lopend.py::TestVijfPlaatsen.test_vol_dan_terug", "lines": [389]},
+      {
+       "caller": "tests/test_lopend.py::TestVijfPlaatsen.test_vol_dan_verder_met_die_reeks",
+       "lines": [381, 384]
+      }
+     ]
+    },
+    {
+     "name": "saldo",
+     "qualname": "Scherm.saldo",
+     "kind": "method",
+     "lines": [249, 250],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The paid-out points.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.punten_saldo",
+       "lines": [250],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_lopend.py::TestAfgebroken.test_aap", "lines": [516]},
+      {"caller": "tests/test_lopend.py::TestVerder.test_kan_niet_meer_open", "lines": [337]},
+      {"caller": "tests/test_lopend.py::TestVerder.test_na_een_onverwacht_einde", "lines": [260, 267]},
+      {"caller": "tests/test_lopend.py::TestVerder.test_zelf_stoppen", "lines": [283]},
+      {"caller": "tests/test_lopend.py::TestVijfPlaatsen.test_vol_dan_stoppen", "lines": [377]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TestVerder",
+   "qualname": "TestVerder",
+   "lines": [256, 353],
+   "bases": ["Scherm"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Going on after a cut-off or after stopping.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_na_een_onverwacht_einde",
+     "qualname": "TestVerder.test_na_een_onverwacht_einde",
+     "kind": "method",
+     "lines": [257, 269],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het programma valt weg in vraag 4: Verder brengt het kind naar vraag 4, en de reeks telt nog als in één keer.",
+     "explanation": "Same question, same input, full bonus.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [259, 261]},
+      {"target": "tests/test_lopend.py::Scherm.saldo", "lines": [260, 267]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [268]},
+      {"target": "tests/test_lopend.py::antwoorden", "lines": [259, 261]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.antwoorden",
+       "lines": [269],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_weg_na_het_nakijken_vraagt_dezelfde_vraag_niet_opnieuw",
+     "qualname": "TestVerder.test_weg_na_het_nakijken_vraagt_dezelfde_vraag_niet_opnieuw",
+     "kind": "method",
+     "lines": [271, 275],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A checked question is not asked twice.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [272, 273]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [275]},
+      {"target": "tests/test_lopend.py::antwoorden", "lines": [272]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_zelf_stoppen",
+     "qualname": "TestVerder.test_zelf_stoppen",
+     "kind": "method",
+     "lines": [277, 283],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The stop text and the result.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [278, 281]},
+      {"target": "tests/test_lopend.py::Scherm.saldo", "lines": [283]},
+      {"target": "tests/test_lopend.py::antwoorden", "lines": [278, 281]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_stoppen_na_het_nakijken_waarschuwt_voor_de_bonus",
+     "qualname": "TestVerder.test_stoppen_na_het_nakijken_waarschuwt_voor_de_bonus",
+     "kind": "method",
+     "lines": [285, 288],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The box also appears after a checked question.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [286]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [288]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_enter_in_het_resultaat_gaat_meteen_verder",
+     "qualname": "TestVerder.test_enter_in_het_resultaat_gaat_meteen_verder",
+     "kind": "method",
+     "lines": [290, 293],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Enter goes on with the series.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [291]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [293]},
+      {"target": "tests/test_lopend.py::antwoorden", "lines": [291]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_niets_beantwoord_geen_reeks",
+     "qualname": "TestVerder.test_niets_beantwoord_geen_reeks",
+     "kind": "method",
+     "lines": [295, 299],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Stopping before the first answer leaves nothing.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [296, 298]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [297, 299]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_broodkruimel",
+     "qualname": "TestVerder.test_broodkruimel",
+     "kind": "method",
+     "lines": [301, 304],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The breadcrumb counts as stopping.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [302]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [303]},
+      {"target": "tests/test_lopend.py::antwoorden", "lines": [302]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_eerste_fout_geeft_geen_extra_kans",
+     "qualname": "TestVerder.test_een_eerste_fout_geeft_geen_extra_kans",
+     "kind": "method",
+     "lines": [306, 310],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The first wrong try is remembered.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [307, 308]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.antwoorden",
+       "lines": [309],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_tijd_dat_het_programma_dicht_was_telt_niet",
+     "qualname": "TestVerder.test_de_tijd_dat_het_programma_dicht_was_telt_niet",
+     "kind": "method",
+     "lines": [312, 318],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Closed time does not count.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [313, 317]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [314]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.antwoorden",
+       "lines": [318],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "st.bewaar",
+       "lines": [316],
+       "candidates": [
+        "leeravontuur/kern/lopend.py::Stand.bewaar",
+        "leeravontuur/terminal/app.py::App.bewaar",
+        "leeravontuur/terminal/vraagstuk.py::_MetTip.bewaar"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_meer_reeksen_een_lijst",
+     "qualname": "TestVerder.test_meer_reeksen_een_lijst",
+     "kind": "method",
+     "lines": [320, 329],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The list.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [321, 322, 324]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [323]},
+      {"target": "tests/test_lopend.py::antwoorden", "lines": [321, 322]},
+      {"target": "tests/test_lopend.py::tafels", "lines": [322]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertTrue", ".ergens", "str", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_kan_niet_meer_open",
+     "qualname": "TestVerder.test_kan_niet_meer_open",
+     "kind": "method",
+     "lines": [331, 338],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Message and pot when unreadable.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [332, 334]},
+      {"target": "tests/test_lopend.py::Scherm.saldo", "lines": [337]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [333]},
+      {"target": "tests/test_lopend.py::antwoorden", "lines": [332]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.zet_algemeen",
+       "lines": [333],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.standen()[0].sleutel",
+       "lines": [333],
+       "candidates": [
+        "leeravontuur/kern/lopend.py::Stand.sleutel",
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.sleutel"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "test_schermen.hm"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_toetsen_die_niet_meer_passen",
+     "qualname": "TestVerder.test_toetsen_die_niet_meer_passen",
+     "kind": "method",
+     "lines": [340, 349],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De bewaarde toetsen zouden de vraag nakijken (een nieuwe versie): dan begint de vraag opnieuw, zonder antwoord.",
+     "explanation": "Replay never stores an answer.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [342, 346]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [343, 349]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.antwoorden",
+       "lines": [348],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "st.bewaar",
+       "lines": [345],
+       "candidates": [
+        "leeravontuur/kern/lopend.py::Stand.bewaar",
+        "leeravontuur/terminal/app.py::App.bewaar",
+        "leeravontuur/terminal/vraagstuk.py::_MetTip.bewaar"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vrij_oefenen_betaalt_meteen",
+     "qualname": "TestVerder.test_vrij_oefenen_betaalt_meteen",
+     "kind": "method",
+     "lines": [351, 353],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Free practice has no series.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [353]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [352],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestVijfPlaatsen",
+   "qualname": "TestVijfPlaatsen",
+   "lines": [356, 395],
+   "bases": ["Scherm"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "All places full.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "vul",
+     "qualname": "TestVijfPlaatsen.vul",
+     "kind": "method",
+     "lines": [357, 363],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "n", "kind": "positional", "default": "lopend.MAX_OPEN", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Fills places with series.",
+     "calls": [
+      {"target": "leeravontuur/kern/lopend.py::Lopend.nieuw", "lines": [359]},
+      {"target": "tests/test_lopend.py::tafels", "lines": [359]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "r.antwoord",
+       "lines": [363],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
+        "leeravontuur/kern/instaptoets.py::Toets.antwoord",
+        "leeravontuur/kern/lopend.py::Lopend.antwoord",
+        "leeravontuur/kern/sessie.py::Sessie.antwoord",
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.antwoord"
+       ],
+       "candidates_count": 6
+      },
+      {
+       "expr": "r.boek",
+       "lines": [362],
+       "candidates": ["leeravontuur/kern/lopend.py::Lopend.boek"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["dict", "range"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_lopend.py::TestVijfPlaatsen.test_vier_is_niet_vol", "lines": [393]},
+      {"caller": "tests/test_lopend.py::TestVijfPlaatsen.test_vol_dan_stoppen", "lines": [366]},
+      {"caller": "tests/test_lopend.py::TestVijfPlaatsen.test_vol_dan_terug", "lines": [387]},
+      {"caller": "tests/test_lopend.py::TestVijfPlaatsen.test_vol_dan_verder_met_die_reeks", "lines": [380]}
+     ]
+    },
+    {
+     "name": "test_vol_dan_stoppen",
+     "qualname": "TestVijfPlaatsen.test_vol_dan_stoppen",
+     "kind": "method",
+     "lines": [365, 377],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Full: stop one.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [369]},
+      {"target": "tests/test_lopend.py::Scherm.saldo", "lines": [377]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [367, 368, 376, 377]},
+      {"target": "tests/test_lopend.py::TestVijfPlaatsen.vul", "lines": [366]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertNotIn", ".assertTrue", ".ergens", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vol_dan_verder_met_die_reeks",
+     "qualname": "TestVijfPlaatsen.test_vol_dan_verder_met_die_reeks",
+     "kind": "method",
+     "lines": [379, 384],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Full: finish one.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [382]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [381, 384]},
+      {"target": "tests/test_lopend.py::TestVijfPlaatsen.vul", "lines": [380]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vol_dan_terug",
+     "qualname": "TestVijfPlaatsen.test_vol_dan_terug",
+     "kind": "method",
+     "lines": [386, 390],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Full: back.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [388]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [389]},
+      {"target": "tests/test_lopend.py::TestVijfPlaatsen.vul", "lines": [387]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".ergens", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vier_is_niet_vol",
+     "qualname": "TestVijfPlaatsen.test_vier_is_niet_vol",
+     "kind": "method",
+     "lines": [392, 395],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Four leaves one place.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [394]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [395]},
+      {"target": "tests/test_lopend.py::TestVijfPlaatsen.vul", "lines": [393]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestAlles",
+   "qualname": "TestAlles",
+   "lines": [403, 484],
+   "bases": ["Scherm"],
+   "decorators": [],
+   "docstring": "Elk onderwerp: val weg midden in een vraag, en ze staat er weer precies zo.",
+   "explanation": "Every topic and every kind of series.",
+   "attributes": [
+    {
+     "name": "POOL",
+     "line": 406,
+     "scope": "class",
+     "value_preview": "['1', '2', '7', 'j', 'n', ',', ' ', TAB, TAB, OK, HULP, cur…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "onderwerpen",
+     "qualname": "TestAlles.onderwerpen",
+     "kind": "method",
+     "lines": [408, 409],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Topics with a series.",
+     "calls": [
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [409]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["set"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_lopend.py::TestAlles.test_elk_scherm_komt_exact_terug", "lines": [414, 428]}
+     ]
+    },
+    {
+     "name": "test_elk_scherm_komt_exact_terug",
+     "qualname": "TestAlles.test_elk_scherm_komt_exact_terug",
+     "kind": "method",
+     "lines": [411, 428],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every topic: the resumed screen equals the old one.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [418, 427]},
+      {"target": "tests/test_lopend.py::TestAlles.onderwerpen", "lines": [414, 428]},
+      {"target": "tests/test_lopend.py::TestAlles.zelfde_vraag", "lines": [424]},
+      {"target": "tests/test_lopend.py::zonder_maatje", "lines": [426]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [417, 422],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "self.standen()[0].wis",
+       "lines": [427],
+       "candidates": ["leeravontuur/kern/lopend.py::Stand.wis", "leeravontuur/terminal/klikzones.py::Klikzones.wis"],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertGreater",
+      ".choice",
+      "len",
+      "random.Random",
+      "random.seed",
+      "range",
+      "test_schermen.naar"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "zelfde_vraag",
+     "qualname": "TestAlles.zelfde_vraag",
+     "kind": "staticmethod",
+     "lines": [431, 433],
+     "params": [
+      {"name": "beeld", "kind": "positional", "default": null, "annotation": null},
+      {"name": "gedaan", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["staticmethod"],
+     "docstring": "Was de vraag nog niet nagekeken en stond er geen ander scherm (de leerstof) over?",
+     "explanation": "Is the cut-off screen still the open question?",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_lopend.py::TestAlles.test_elk_scherm_komt_exact_terug", "lines": [424]}
+     ]
+    },
+    {
+     "name": "test_maten_maakt_de_volgende_vragen",
+     "qualname": "TestAlles.test_maten_maakt_de_volgende_vragen",
+     "kind": "method",
+     "lines": [435, 442],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Maten makes the next questions after resuming.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [437, 442]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.antwoorden",
+       "lines": [441],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "self.speel",
+       "lines": [436, 439],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "len", "test_schermen.naar"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_gemengd_met_het_resultaat_per_thema",
+     "qualname": "TestAlles.test_gemengd_met_het_resultaat_per_thema",
+     "kind": "method",
+     "lines": [444, 463],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Mixed practice keeps its themes; wrong ones again is a series too.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [454, 460]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.laatste_oefening",
+       "lines": [458],
+       "candidates": ["leeravontuur/terminal/app.py::App.laatste_oefening"],
+       "candidates_count": 1
+      },
+      {"expr": "echt", "lines": [452], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "self.o.bewaar_antwoord",
+       "lines": [447],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.bewaar_antwoord",
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.bewaar_antwoord"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "self.o.start_sessie",
+       "lines": [446],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.start_sessie"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [453, 456, 462],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertTrue",
+      ".ergens",
+      "next",
+      "range",
+      "test_schermen.naar",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_herhaalvragen",
+     "qualname": "TestAlles.test_herhaalvragen",
+     "kind": "method",
+     "lines": [465, 478],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Repeat questions go on in the same series.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [471, 478]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.antwoorden",
+       "lines": [478],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "self.o.herhaal_zet",
+       "lines": [467],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaal_zet"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [470, 474],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "len", "test_schermen.hm"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_nog_een_reeks_na_het_hervatten",
+     "qualname": "TestAlles.test_nog_een_reeks_na_het_hervatten",
+     "kind": "method",
+     "lines": [480, 484],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Another series after a resumed one.",
+     "calls": [
+      {"target": "tests/test_lopend.py::Scherm.doe", "lines": [481, 482]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [484]},
+      {"target": "tests/test_lopend.py::antwoorden", "lines": [481, 482]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestAfgebroken",
+   "qualname": "TestAfgebroken",
+   "lines": [487, 519],
+   "bases": ["Scherm"],
+   "decorators": [],
+   "docstring": "De aap: het programma valt op willekeurige momenten weg. Nooit een crash, nooit een antwoord dubbel of kwijt, en elke pot wordt precies één keer uitbetaald.",
+   "explanation": "The monkey with random cut-offs.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_aap",
+     "qualname": "TestAfgebroken.test_aap",
+     "kind": "method",
+     "lines": [491, 519],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Random cut-offs: no crash, every point booked once.",
+     "calls": [
+      {"target": "leeravontuur/kern/lopend.py::Lopend.laad", "lines": [518]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::onderwerpen", "lines": [493]},
+      {"target": "tests/test_lopend.py::Scherm.saldo", "lines": [516]},
+      {"target": "tests/test_lopend.py::Scherm.standen", "lines": [506, 516, 517]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.speel",
+       "lines": [515],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "st.laat_vallen",
+       "lines": [510],
+       "candidates": ["leeravontuur/kern/lopend.py::Stand.laat_vallen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIsNone",
+      ".choice",
+      ".randint",
+      ".random",
+      "int",
+      "len",
+      "os.environ.get",
+      "random.Random",
+      "random.seed",
+      "range",
+      "set",
+      "sum",
+      "test_schermen.naar",
+      "unittest.mock.patch.dict",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "boek",
+     "qualname": "TestAfgebroken.test_aap.boek",
+     "kind": "nested",
+     "lines": [498, 501],
+     "params": [
+      {"name": "st", "kind": "positional", "default": null, "annotation": null},
+      {"name": "punten", "kind": "positional", "default": null, "annotation": null},
+      {"name": "reden", "kind": "positional", "default": null, "annotation": null},
+      {"name": "sleutel", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Counts every point put in a pot.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "echt", "lines": [501], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "tafel",
+   "qualname": "tafel",
+   "kind": "function",
+   "lines": [34, 37],
+   "params": [
+    {"name": "a", "kind": "positional", "default": null, "annotation": null},
+    {"name": "b", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A real multiplication question.",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [36]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["decimal.Decimal"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_lopend.py::TestBewaarvorm.test_heen_en_terug", "lines": [52]},
+    {"caller": "tests/test_lopend.py::TestBewaarvorm.test_wat_niet_kan", "lines": [63]},
+    {"caller": "tests/test_lopend.py::TestDePot.test_laten_vallen_geeft_de_vragen_terug", "lines": [135]},
+    {"caller": "tests/test_lopend.py::tafels", "lines": [41]}
+   ]
+  },
+  {
+   "name": "tafels",
+   "qualname": "tafels",
+   "kind": "function",
+   "lines": [40, 41],
+   "params": [
+    {"name": "n", "kind": "positional", "default": "10", "annotation": null},
+    {"name": "vanaf", "kind": "positional", "default": "2", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A series of them.",
+   "calls": [
+    {"target": "tests/test_lopend.py::tafel", "lines": [41]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["range"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_lopend.py::MetKind.nieuw", "lines": [92]},
+    {"caller": "tests/test_lopend.py::Scherm.doe", "lines": [242]},
+    {
+     "caller": "tests/test_lopend.py::TestDePot.test_geen_bonus_voor_een_reeks_zonder_iets_juist_of_een_korte",
+     "lines": [129]
+    },
+    {"caller": "tests/test_lopend.py::TestDePot.test_kind_wissen", "lines": [188]},
+    {"caller": "tests/test_lopend.py::TestVerder.test_meer_reeksen_een_lijst", "lines": [322]},
+    {"caller": "tests/test_lopend.py::TestVijfPlaatsen.vul", "lines": [359]}
+   ]
+  },
+  {
+   "name": "antwoorden",
+   "qualname": "antwoorden",
+   "kind": "function",
+   "lines": [44, 46],
+   "params": [
+    {"name": "n", "kind": "positional", "default": null, "annotation": null},
+    {"name": "vanaf", "kind": "positional", "default": "0", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De toetsen voor n juiste antwoorden (en Enter naar de volgende vraag).",
+   "explanation": "The keys for n right answers.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["range", "str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_lopend.py::TestAlles.test_nog_een_reeks_na_het_hervatten", "lines": [481, 482]},
+    {"caller": "tests/test_lopend.py::TestVerder.test_broodkruimel", "lines": [302]},
+    {
+     "caller": "tests/test_lopend.py::TestVerder.test_enter_in_het_resultaat_gaat_meteen_verder",
+     "lines": [291]
+    },
+    {"caller": "tests/test_lopend.py::TestVerder.test_kan_niet_meer_open", "lines": [332]},
+    {"caller": "tests/test_lopend.py::TestVerder.test_meer_reeksen_een_lijst", "lines": [321, 322]},
+    {"caller": "tests/test_lopend.py::TestVerder.test_na_een_onverwacht_einde", "lines": [259, 261]},
+    {
+     "caller": "tests/test_lopend.py::TestVerder.test_weg_na_het_nakijken_vraagt_dezelfde_vraag_niet_opnieuw",
+     "lines": [272]
+    },
+    {"caller": "tests/test_lopend.py::TestVerder.test_zelf_stoppen", "lines": [278, 281]}
+   ]
+  },
+  {
+   "name": "zonder_maatje",
+   "qualname": "zonder_maatje",
+   "kind": "function",
+   "lines": [398, 400],
+   "params": [
+    {"name": "beeld", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het beeld zonder wat niet hoeft te kloppen: de ballon en het gezicht (rechts), en de tijd.",
+   "explanation": "The screen without the parts that may differ (the time).",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["re.sub"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_lopend.py::TestAlles.test_elk_scherm_komt_exact_terug", "lines": [426]}
+   ]
+  }
+ ]
+}

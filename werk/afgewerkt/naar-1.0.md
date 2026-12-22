@@ -51,7 +51,7 @@ de release van 1.0.0 (het PowerShell-script van de ontwikkelaar). Vervangt het "
 | 1.0.0 | geen nieuwe functies: `VERSIE`, in de CHANGELOG "1.0.0" met een korte samenvatting van 0.99.0–0.99.15, in de README "bèta" weg, `docs/koers.md` (1.0.0 ✔, daarna 1.1.0), de testlijst. PR, samenvoegen bij groene CI. Daarna de tag `v1.0.0` en de release met een PowerShell-script (de ontwikkelaar voert het uit; de Windows-bouw start vanzelf), mijlpaal 1.0.0 dicht. |
 
 ## Na 1.0.0 (1.1.0, tot de demo)
-#194 [hervatten](../hervatten.md) na een onverwacht einde, #158 (de lijsten van L3), #161 (Bijlage 1), de handleiding van
+#194 [hervatten](hervatten.md) na een onverwacht einde, #158 (de lijsten van L3), #161 (Bijlage 1), de handleiding van
 Getallenkennis, wat het kind en de testlijst vinden. Geparkeerd
 blijven: #95, #128, #142–#144, #157, #168, #179, [windows-scholen](../windows-scholen.md), avatar Fase D,
 [vaardigheidspunten](../vaardigheidspunten.md). De laatste 2 weken vóór de demo niets nieuws.

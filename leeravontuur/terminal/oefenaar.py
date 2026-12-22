@@ -609,12 +609,14 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         knoppen = [("Enter", "nieuw", ("nieuw",))]
         if wacht:  # Enter = meteen verder met deze reeks
             toetsen[("verder",)] = "verder"
-            knoppen = [("Enter", "verder", ("verder",)), ("N", "nieuw", ("nieuw",))]
+            knoppen = [("Enter", "verder", ("verder",))]
         if fouten:
             toetsen.update({ord("f"): "fouten", ord("F"): "fouten", ("fouten",): "fouten",
                             ord("g"): "gelijkaardig", ord("G"): "gelijkaardig", ("gelijk",): "gelijkaardig"})
             knoppen = [("F", "fouten opnieuw", ("fouten",)), ("G", "gelijkaardig", ("gelijk",))] + knoppen
         knoppen.append(("Esc", "menu", ("menu",)))
+        if wacht:  # achteraan: in een smal venster valt deze knop weg, niet Esc
+            knoppen.append(("N", "nieuw", ("nieuw",)))
         return self.s.lezer(kr + ["Resultaat"], regels, knoppen, toetsen, scroll_uitleg="")
 
     FG_UITLEG = "Met F probeer je dezelfde vragen opnieuw, met G gelijkaardige vragen."

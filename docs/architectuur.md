@@ -101,6 +101,17 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   Een gestopte reeks met al minstens één antwoord toont het resultaat van wat gedaan is (`na_reeks(..., gestopt)`:
   "Je stopte na 2 van de 10 vragen."). Esc of Stoppen in het hoofdmenu = het titelscherm (`App.start` is een lus:
   titelscherm → Wie ben jij? → hoofdmenu); Esc op het titelscherm sluit het programma.
+- **Een reeks die nog niet af is** (1.3.0, `kern/lopend.py`): elke reeks via `Oefenaar.speel` staat van de eerste vraag af in
+  `algemeen`, in twee stukken: `reeks:<kind>:<id>` (de vragen zelf, ingepakt met `kern/bewaarvorm.py`) en `stand:<kind>:<id>` (de
+  antwoorden, de pot, de toetsen van de vraag van nu). Hoogstens `lopend.MAX_OPEN` per kind.
+  - **Bewaren:** antwoord, punten, herhaalbak en stand samen in één transactie (`Opslag.samen`, via `Oefenaar.bij_antwoord`);
+    elke toets in de vraag van nu ook (letters en cijfers hoogstens één keer per seconde).
+  - **Terug:** `schermen/reeksen.open_weer` maakt het scherm van toen en `vraag_lus` speelt de bewaarde toetsen opnieuw af op een
+    getekend scherm: zo komen klad, tips en tweede kans terug zonder code per soort vraag. Een nieuwe soort vraag hoeft
+    dus niets te doen, zolang ze door de lus loopt. Zou een bewaarde toets de vraag nakijken, dan begint ze opnieuw
+    (`HerspeelFout`): er wordt nooit een antwoord bewaard dat het kind nu niet gaf.
+  - **Een vraag** (`Vraag.data`, de modellen) mag alleen gewone gegevens en dataclasses uit de kern bevatten; `tests/test_lopend.py`
+    kijkt dat na voor elk onderwerp en vergelijkt het scherm van vóór en na.
 - **Eén vraag-lus** (0.43.2): elke soort vraag loopt door `Oefenaar.vraag_lus` (tekenen, de knoppen na het
   nakijken, Esc, de spiekbrief scrollen) en bewaart met `Oefenaar.bewaar_antwoord` (de punten, het maatje);
   `zonder_uitslag` en `zonder_f1` zijn de regels van een examen. Per soort (`_stel_gewoon`, `_stel_rooster`,
@@ -181,6 +192,10 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 
 ## Punten, wachtwoorden, rapporten en het slot
 - Punten: regels in `kern/punten.py`; een `Sessie` kent de punten per antwoord toe; elk punt staat in het logboek.
+- **De pot** (1.3.0): in een reeks gaan de punten eerst naar `Sessie.pot` (een `lopend.Lopend`) en pas als de reeks af is naar
+  het logboek (`Stand.betaal_uit`). Laat het kind een reeks vallen (`laat_vallen`), dan krijgen haar sessies een
+  `vervallen:<kind>:<sessie>` en slaat `Opslag.al_juist` ze over: haar vragen kunnen weer punten geven. Kan een reeks niet meer
+  open, of loopt het programma 3 keer vast in dezelfde vraag, dan wordt de pot gewoon uitbetaald.
 - Wachtwoorden en pincodes alleen via `kern/wachtwoord.py` (pbkdf2, formaat met methode en iteraties).
 - **Wachtwoord vergeten** (0.99.15, `kern/herstel.py`): vraag en antwoord via Solve It Now. `--wachtwoord-vergeten`
   toont een willekeurige vraagcode (`HV-…`, bewaard in `algemeen` als `herstel_vraag`); de ontgrendelcode (`HO1-…`) is
@@ -561,7 +576,8 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   met de ontwikkelaar een oplossing kiezen. Onderaan staat de uitleg over F12 (geen keuze). In een groot venster staan
   de keuzes om de andere rij.
   Voor jou (`App.voor_jou_keuzes`): de korte check, de domeinen (`kern/voor_jou.py`), de uitdaging, en de instaptoets en
-  *Wat vind je moeilijk?*. Verder stelt zelf niets voor: het gaat verder.
+  *Wat vind je moeilijk?*. Verder stelt zelf niets voor: het gaat verder (eerst in
+  een reeks die nog niet af is, `schermen/reeksen.py`; wachten er meer, dan een lijst).
   F12 (`App.melden`): eerst een soort (`feedback.SOORTEN`; de ids staan in de opslag), dan een tekst die leeg mag zijn.
   Bij *Er klopt iets niet* toont het de stappen van de kern, **alleen na het nakijken** (anders verklapt F12 het antwoord);
   bewaard worden ze altijd.

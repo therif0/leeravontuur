@@ -7,7 +7,7 @@ Leeravontuur is een leerprogramma voor kinderen in Vlaanderen, van het **3de tot
 **Wiskunde**, **Taal** en **Frans** volgens de Vlaamse leerplannen, in rust: geen reclame, geen filmpjes, geen
 internet nodig. Het draait op **Windows en Linux**, in een eenvoudig tekstvenster dat je ook met de muis bedient.
 
-**Versie 1.2.5.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
+**Versie 1.3.0.** Wat er bij elke versie veranderde, staat in de [CHANGELOG](CHANGELOG.md).
 
 ## In het kort
 | | |
@@ -70,8 +70,10 @@ vier gelezen als 4.30"*, en legt uit hoe het wel moet.
 - **Gemengd oefenen:** 20 vragen uit de thema's die het kind (of de ouder of leraar) kiest, met het meeste gewicht
   voor wat lang niet geoefend werd.
 - **Snelrekenen:** 60 seconden zoveel mogelijk, of 20 sommen zo snel mogelijk.
-- **Punten, een avatar en een winkel:** punten voor elk juist antwoord, bonussen voor goede reeksen, een pixel-avatar
-  die meeleeft, en een winkel waar elke aankoop een rekenvraag is.
+- **Later verder:** stopt het kind in een reeks, of valt de computer uit, dan brengt ▶ Verder het terug naar dezelfde vraag, met
+  zijn klad erbij. Hoogstens 5 reeksen kunnen wachten.
+- **Punten, een avatar en een winkel:** punten voor elk juist antwoord (ze wachten in een pot tot de reeks af is), bonussen
+  voor goede reeksen, een pixel-avatar die meeleeft, en een winkel waar elke aankoop een rekenvraag is.
 - **Zeg het ons met F12:** overal, ook midden in een oefening, laat het kind weten wat leuk, moeilijk of kapot is. Het kiest
   wat het wil zeggen en schrijft er iets bij als het wil: het programma bewaart erbij over welke vraag het gaat. De ouder of leraar leest het in het programma en
   stuurt het, als die dat wil, met één toets naar Solve It Now.

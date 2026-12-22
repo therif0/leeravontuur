@@ -1,0 +1,382 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/schermen/reeksen.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 111,
+ "source_sha256": "0d8b090fb948ff992142d920cfea9b44c7fb6d6e7693c6bd557dfa22eaf5ba36",
+ "purpose": "Open series on screen (1.3.0): the first menu choice Verder, the list, and choosing which series stops when all places are full.",
+ "details": "open_weer is the one way back for every kind of series: it builds the right exercise screen, replays the series and shows the usual result.",
+ "module_docstring": "De reeksen die nog niet af zijn (1.3.0, kern/lopend.py): ▶ Verder in het hoofdmenu, en kiezen welke reeks stopt als alle plaatsen vol zijn. Eén weg terug voor elke reeks: open_weer maakt het juiste scherm en speelt ze af.",
+ "imports": [
+  {
+   "module": "leeravontuur.kern",
+   "names": ["lopend"],
+   "alias": null,
+   "line": 4,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/lopend.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.kladblad",
+   "names": ["kort"],
+   "alias": null,
+   "line": 5,
+   "resolves_to": ["leeravontuur/terminal/kladblad.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ENTER", "ESC"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.oefenaar",
+   "names": ["Oefenaar"],
+   "alias": null,
+   "line": 90,
+   "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen.eenheden",
+   "names": ["MatenOefenaar"],
+   "alias": null,
+   "line": 91,
+   "resolves_to": ["leeravontuur/terminal/schermen/eenheden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen.gemengd",
+   "names": ["ouder_keuze_af"],
+   "alias": null,
+   "line": 106,
+   "resolves_to": ["leeravontuur/terminal/schermen/gemengd.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/terminal/app.py", "leeravontuur/terminal/oefenaar.py"],
+ "module_calls": [],
+ "constants": [
+  {
+   "name": "HOOFD",
+   "line": 8,
+   "value_type": "Constant",
+   "value_preview": "'Leeravontuur'",
+   "explanation": "First part of the breadcrumb."
+  },
+  {
+   "name": "UITLEG_X",
+   "line": 9,
+   "value_type": "Constant",
+   "value_preview": "25",
+   "explanation": "Column where the explanation starts in the main menu."
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "open_van",
+   "qualname": "open_van",
+   "kind": "function",
+   "lines": [12, 18],
+   "params": [
+    {"name": "app", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De lopende reeksen van dit kind die het nu mag openen (in de demo: alleen wat open is). Nooit een fout.",
+   "explanation": "The open series this child may open now (demo: only the open parts); never an error.",
+   "calls": [
+    {"target": "leeravontuur/kern/lopend.py::open_reeksen", "lines": [15]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "app._open_in_demo",
+     "lines": [16],
+     "candidates": ["leeravontuur/terminal/app.py::App._open_in_demo"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [726]},
+    {"caller": "leeravontuur/terminal/schermen/reeksen.py::kies", "lines": [42]},
+    {"caller": "leeravontuur/terminal/schermen/reeksen.py::voorstel", "lines": [29]}
+   ]
+  },
+  {
+   "name": "uitleg",
+   "qualname": "uitleg",
+   "kind": "function",
+   "lines": [21, 24],
+   "params": [
+    {"name": "st", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Naast de naam van een reeks: hoe ver ze is en wat er wacht.",
+   "explanation": "Progress, waiting points and 'almost done' next to a series.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/reeksen.py::kies", "lines": [43]},
+    {"caller": "leeravontuur/terminal/schermen/reeksen.py::maak_plaats", "lines": [57, 63]}
+   ]
+  },
+  {
+   "name": "voorstel",
+   "qualname": "voorstel",
+   "kind": "function",
+   "lines": [27, 37],
+   "params": [
+    {"name": "app", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(uitleg, actie) voor ▶ Verder als er een reeks wacht, anders None.",
+   "explanation": "Text and action for Verder when a series waits, else None; the place in the series always fits.",
+   "calls": [
+    {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [36]},
+    {"target": "leeravontuur/terminal/schermen/reeksen.py::kies", "lines": [37]},
+    {"target": "leeravontuur/terminal/schermen/reeksen.py::open_van", "lines": [29]},
+    {"target": "leeravontuur/terminal/schermen/reeksen.py::open_weer", "lines": [36]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "app.avatar_links",
+     "lines": [35],
+     "candidates": ["leeravontuur/terminal/app.py::App.avatar_links"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "app.s.maat",
+     "lines": [35],
+     "candidates": [
+      "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
+      "leeravontuur/terminal/scherm.py::Scherm.maat",
+      "leeravontuur/venster/klokvenster.py::Venster.maat"
+     ],
+     "candidates_count": 3
+    }
+   ],
+   "external_calls": ["len", "max"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.voorstel", "lines": [468]}
+   ]
+  },
+  {
+   "name": "kies",
+   "qualname": "kies",
+   "kind": "function",
+   "lines": [40, 45],
+   "params": [
+    {"name": "app", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Meer dan één reeks open: welke?",
+   "explanation": "The list when more than one series is open.",
+   "calls": [
+    {"target": "leeravontuur/terminal/schermen/reeksen.py::open_van", "lines": [42]},
+    {"target": "leeravontuur/terminal/schermen/reeksen.py::open_weer", "lines": [45]},
+    {"target": "leeravontuur/terminal/schermen/reeksen.py::uitleg", "lines": [43]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "app.s.menu",
+     "lines": [43],
+     "candidates": [
+      "leeravontuur/terminal/scherm.py::Scherm.menu",
+      "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
+     ],
+     "candidates_count": 2
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/reeksen.py::voorstel", "lines": [37]}
+   ]
+  },
+  {
+   "name": "maak_plaats",
+   "qualname": "maak_plaats",
+   "kind": "function",
+   "lines": [48, 69],
+   "params": [
+    {"name": "app", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "True als er plaats is voor een nieuwe reeks. Zijn alle plaatsen vol, dan kiest het kind: een reeks afmaken (daarna False: de nieuwe reeks begint niet vanzelf), een reeks stoppen, of terug.",
+   "explanation": "True when there is room for a new series; otherwise the child finishes one, stops one or goes back.",
+   "calls": [
+    {"target": "leeravontuur/kern/lopend.py::open_reeksen", "lines": [52]},
+    {"target": "leeravontuur/terminal/schermen/reeksen.py::open_weer", "lines": [66]},
+    {"target": "leeravontuur/terminal/schermen/reeksen.py::uitleg", "lines": [57, 63]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "app.s.menu",
+     "lines": [56, 63],
+     "candidates": [
+      "leeravontuur/terminal/scherm.py::Scherm.menu",
+      "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
+     ],
+     "candidates_count": 2
+    },
+    {
+     "expr": "st.laat_vallen",
+     "lines": [69],
+     "candidates": ["leeravontuur/kern/lopend.py::Stand.laat_vallen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.speel", "lines": [411]}
+   ]
+  },
+  {
+   "name": "haal",
+   "qualname": "haal",
+   "kind": "function",
+   "lines": [72, 85],
+   "params": [
+    {"name": "app", "kind": "positional", "default": null, "annotation": null},
+    {"name": "st", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De reeks met haar vragen. Kan ze niet meer open (een nieuwe versie, kapotte gegevens), dan krijgt het kind zijn pot, een woordje uitleg, en is het antwoord None.",
+   "explanation": "Loads a series; unreadable means pot paid out, a short message and None.",
+   "calls": [
+    {"target": "leeravontuur/kern/lopend.py::Lopend.laad", "lines": [76]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "app.s.lezer",
+     "lines": [81],
+     "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "app.ververs_status",
+     "lines": [80],
+     "candidates": ["leeravontuur/terminal/app.py::App.ververs_status"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "st.betaal_uit",
+     "lines": [79],
+     "candidates": ["leeravontuur/kern/lopend.py::Stand.betaal_uit"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.na_reeks", "lines": [549]},
+    {"caller": "leeravontuur/terminal/schermen/reeksen.py::open_weer", "lines": [92]}
+   ]
+  },
+  {
+   "name": "open_weer",
+   "qualname": "open_weer",
+   "kind": "function",
+   "lines": [88, 111],
+   "params": [
+    {"name": "app", "kind": "positional", "default": null, "annotation": null},
+    {"name": "st", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een lopende reeks verder spelen, en daarna het resultaat zoals bij elke reeks.",
+   "explanation": "Plays a stored series to its result.",
+   "calls": [
+    {"target": "leeravontuur/terminal/schermen/gemengd.py::ouder_keuze_af", "lines": [107]},
+    {"target": "leeravontuur/terminal/schermen/reeksen.py::haal", "lines": [92]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "app._vorige_voorstel",
+     "lines": [109],
+     "candidates": ["leeravontuur/terminal/app.py::App._vorige_voorstel"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "app.gebruik.onderwerp",
+     "lines": [97],
+     "candidates": [
+      "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
+      "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
+      "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.onderwerp",
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.onderwerp"
+     ],
+     "candidates_count": 4
+    },
+    {
+     "expr": "app.herhaal_resultaat",
+     "lines": [102],
+     "candidates": ["leeravontuur/terminal/app.py::App.herhaal_resultaat"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "app.log_id",
+     "lines": [97],
+     "candidates": ["leeravontuur/terminal/app.py::App.log_id"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "app.onthoud_oefening",
+     "lines": [96],
+     "candidates": ["leeravontuur/terminal/app.py::App.onthoud_oefening"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "scherm.ga_verder",
+     "lines": [100],
+     "candidates": ["leeravontuur/terminal/oefenaar.py::Oefenaar.ga_verder"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "scherm.na_verder",
+     "lines": [104],
+     "candidates": ["leeravontuur/terminal/oefenaar.py::Oefenaar.na_verder"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "scherm.wacht_regel",
+     "lines": [102],
+     "candidates": ["leeravontuur/terminal/oefenaar.py::Oefenaar.wacht_regel"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["dict"],
+   "dynamic": [
+    {
+     "kind": "subscript-call",
+     "line": 98,
+     "expr": "{c.scherm_id: c for c in (Oefenaar, MatenOefenaar)}[lp.kader['scherm'…"
+    },
+    {"kind": "subscript-call", "line": 111, "expr": "actie[1]"}
+   ],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/app.py::App.herhaalvragen", "lines": [728]},
+    {"caller": "leeravontuur/terminal/schermen/reeksen.py::kies", "lines": [45]},
+    {"caller": "leeravontuur/terminal/schermen/reeksen.py::maak_plaats", "lines": [66]},
+    {"caller": "leeravontuur/terminal/schermen/reeksen.py::voorstel", "lines": [36]}
+   ]
+  }
+ ]
+}
