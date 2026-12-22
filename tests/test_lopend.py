@@ -278,6 +278,19 @@ class TestVerder(Scherm):
         scherm, _ = self.doe(VERDER, vragen)
         self.assertIn("pagina 3 van 4", [b for b in scherm.beelden if "De bever is terug" in b][-1])
 
+    def test_zelf_stoppen_de_tekst_blijft_op_haar_pagina(self):
+        """Zelf stoppen bij de volgende vraag, zonder te bladeren: na Verder ligt de tekst op de pagina waar ze lag, niet
+        weer op pagina 1 (1.10.0)."""
+        from leeravontuur.kern.modellen import LETTERS
+        from leeravontuur.kern.taal import lezen as LZ
+        t = LZ.tekst("l5_toetanchamon")   # het antwoord van vraag 1 staat op pagina 5; daar ligt de tekst dan open
+        vragen = [(LZ.TEKSTEN_LEZEN, LZ.TEKSTEN_LEZEN.vraag(t, q, random.Random(0))) for q in t["vragen"][:4]]
+        juist = LETTERS[vragen[0][1].model.juist]
+        self.doe([*naar(H.TAFELS.id, "Enter"), juist, OK, OK, *STOP, ESC], vragen)
+        self.assertEqual(self.standen()[0].blad[0], t["titel"])
+        scherm, _ = self.doe(VERDER, vragen)
+        self.assertIn("pagina 5 van 6", [b for b in scherm.beelden if t["titel"] in b][-1])
+
     def test_weg_na_het_nakijken_vraagt_dezelfde_vraag_niet_opnieuw(self):
         self.doe([*TAFELS, *antwoorden(2), *"28", OK])   # vraag 3 nagekeken, nog niet op Enter
         scherm, _ = self.doe(VERDER)

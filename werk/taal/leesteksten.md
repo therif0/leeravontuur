@@ -1,6 +1,6 @@
 # Leesteksten waar je iets van leert
 
-**Status:** in aanbouw ("actie", 22/12/2026): L1 in 1.3.1, L2 en L5 (5de) in 1.5.0. Alle aanbevelingen hieronder zijn goedgekeurd.
+**Status:** in aanbouw ("actie", 22/12/2026): L1 in 1.3.1, L2 en L5 (5de) in 1.5.0, L6 in 1.10.0. Nog te doen: L3 en L4. Alle aanbevelingen hieronder zijn goedgekeurd.
 **Vak › domein:** Taal › Begrijpend lezen › Teksten lezen. Zie ook [begrijpend-lezen](../afgewerkt/taal/begrijpend-lezen.md).
 
 ## Waarom
@@ -87,7 +87,7 @@ Bronnen: Australian Museum, Sydney University Museum, Smithsonian, Natural Histo
 - Bij de keuze staat dan "las je al · nieuwe vragen". Bewaarde antwoorden blijven gelden: er komen alleen nieuwe vraag-ids bij.
 
 **B. Een lange tekst op meer pagina's.** Het kind moet echt zoeken, zoals in een boek. **Gekozen door de ontwikkelaar (22/12): bladeren per
-pagina, niet scrollen.** Bladeren is gebouwd in 1.4.2 voor alle teksten; de lange teksten zelf nog niet.
+pagina, niet scrollen.** Bladeren is gebouwd in 1.4.2 voor alle teksten, de zes lange teksten in 1.10.0.
 - Een pagina is een afgerond stuk van het verhaal en past volledig in het tekstvak boven de vraag. Op 80×24 zijn dat 7 regels, dus ongeveer 75
   woorden. Een lange tekst telt dan 5 à 6 pagina's (± 400 woorden). Een zin loopt nooit door op de volgende pagina.
 - Bladeren met PgUp en PgDn, het wieltje of een klik; in de rand staat "pagina 2 van 6". De pagina's zijn op elk scherm dezelfde.
@@ -107,4 +107,4 @@ pagina, niet scrollen.** Bladeren is gebouwd in 1.4.2 voor alle teksten; de lang
 - **L1** (gebouwd, 1.3.1): zelf kiezen, "Wist je dat?", de volgorde als alles gelezen is, de test; de eerste 10 teksten voor het 5de.
 - **L2** (gebouwd, 1.5.0): nog 10 voor het 5de.
 - **L3:** 20 voor het 6de. **L4:** 20 voor het 4de.
-- **L5** (gebouwd voor het 5de, 1.5.0): andere vragen bij dezelfde tekst; het 6de en het 4de samen met L3 en L4. **L6** (1.10): lange teksten op meer pagina's.
+- **L5** (gebouwd voor het 5de, 1.5.0): andere vragen bij dezelfde tekst; het 6de en het 4de samen met L3 en L4. **L6** (gebouwd, 1.10.0): 3 lange teksten van 6 pagina's voor het 5de en 3 voor het 6de.

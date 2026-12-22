@@ -1,5 +1,5 @@
 {
- "uitleg": "Begrijpend lezen (T8, 0.62): de leesteksten met hun vragen. Elke tekst: id (vast, nooit hernoemen), leerjaar, titel, doel (informeren, instructie, overtuigen, genieten), alineas (een lijst van zinnen, of {\"lijst\": [regels]} voor een tabel, een opsomming of stappen, {\"strofe\": [versregels]} voor een gedicht, {\"kop\": tussentitel}: elke regel telt als een zin). Elke vraag: id (vast), soort, vraag, juist, fout {optie: denkfout}, bron (een stukje tekst uit de zin waar het antwoord staat, of een lijst), licht (een stukje tekst uit de zin die oplicht bij de vraag), waar (true: daarna 'waar staat het?'), uitleg (na het nakijken). Claude schreef de teksten (12/12/2026); een reviewer-agent keek ze na; de ontwikkelaar leest ze later na. Sinds 1.3.1: thema (staat bij de titel als het kind zelf een tekst kiest), weetje (Wist je dat?, na de laatste vraag) en bron_feiten (waar de feiten vandaan komen; niet op het scherm).",
+ "uitleg": "Begrijpend lezen (T8, 0.62): de leesteksten met hun vragen. Elke tekst: id (vast, nooit hernoemen), leerjaar, titel, doel (informeren, instructie, overtuigen, genieten), alineas (een lijst van zinnen, of {\"lijst\": [regels]} voor een tabel, een opsomming of stappen, {\"strofe\": [versregels]} voor een gedicht, {\"kop\": tussentitel}: elke regel telt als een zin). Elke vraag: id (vast), soort, vraag, juist, fout {optie: denkfout}, bron (een stukje tekst uit de zin waar het antwoord staat, of een lijst), licht (een stukje tekst uit de zin die oplicht bij de vraag), waar (true: daarna 'waar staat het?'), uitleg (na het nakijken). Claude schreef de teksten (12/12/2026); een reviewer-agent keek ze na; de ontwikkelaar leest ze later na. Sinds 1.3.1: thema (staat bij de titel als het kind zelf een tekst kiest), weetje (Wist je dat?, na de laatste vraag) en bron_feiten (waar de feiten vandaan komen; niet op het scherm). Sinds 1.10.0: paginas (alleen bij een lange tekst): zoveel pagina's telt ze; elke alinea is een pagina van hoogstens 7 regels van 74 tekens.",
  "teksten": [
   {
    "id": "l4_ooievaar",
@@ -8050,6 +8050,778 @@
    ]
   },
   {
+   "id": "l5_toetanchamon",
+   "leerjaar": "5",
+   "titel": "Het graf van de vergeten koning",
+   "doel": "informeren",
+   "thema": "oude volken",
+   "paginas": 6,
+   "alineas": [
+    [
+     "In 1922 zoekt de Engelsman Howard Carter al jaren in een dal in Egypte.",
+     "Hij wil het graf vinden van een farao die bijna niemand kent: Toetanchamon.",
+     "Volgens andere zoekers is er in dat dal niets meer te vinden.",
+     "Het geld voor het werk komt van een rijke man, Lord Carnarvon.",
+     "Die heeft er genoeg van.",
+     "Nog één winter wil hij betalen, en dan is het gedaan."
+    ],
+    [
+     "Op 4 november vinden de werklui een trede in de rots.",
+     "Ze graven verder en vinden nog een trede, en nog een.",
+     "Onder aan de trap zit een deur, met oude stempels erop.",
+     "Carter wil niets liever dan kijken wat erachter zit.",
+     "Toch laat hij de trap weer vol zand gooien.",
+     "Hij stuurt een telegram naar Engeland: Lord Carnarvon moet erbij zijn."
+    ],
+    [
+     "Drie weken later staan ze samen voor een tweede deur.",
+     "Carter maakt er een klein gat in en houdt er een kaars voor.",
+     "Warme lucht uit het graf doet de vlam flikkeren.",
+     "Eerst ziet hij niets, maar dan wennen zijn ogen aan het donker.",
+     "‘Kan je iets zien?’ vraagt Lord Carnarvon ongeduldig.",
+     "‘Ja,’ zegt Carter, ‘wonderlijke dingen.’"
+    ],
+    [
+     "De kamer staat zo vol als een rommelige zolder.",
+     "Er zijn gouden bedden, wagens in stukken, kisten met kleren en zelfs eten.",
+     "Lang geleden waren er al dieven binnen, maar die namen niet veel mee.",
+     "Carter wil niets breken of door elkaar halen.",
+     "Daarom krijgt elk voorwerp een nummer en een foto voor het naar buiten mag.",
+     "Zo duurt het ongeveer tien jaar voor het graf leeg is."
+    ],
+    [
+     "Pas in 1925 ziet Carter de farao zelf.",
+     "Hij ligt in drie kisten die precies in elkaar passen.",
+     "De binnenste is van goud, en op het gezicht van de mummie ligt een gouden masker.",
+     "Dokters onderzoeken het lichaam.",
+     "Toetanchamon was nog een kind van een jaar of negen toen hij koning werd.",
+     "Toen hij stierf, was hij nog geen twintig."
+    ],
+    [
+     "Waarom vond niemand dit graf eerder?",
+     "Latere farao's wilden dat iedereen Toetanchamon vergat, en lieten zijn naam weghalen.",
+     "Veel later bouwden arbeiders hutten boven op de ingang.",
+     "Zo wist niemand nog dat er iets onder lag.",
+     "De graven van beroemde farao's werden bijna helemaal leeggeroofd.",
+     "Dat van de vergeten koning bleef bewaard, en nu kent iedereen zijn naam."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "jong",
+     "soort": "letterlijk",
+     "vraag": "Hoe oud was Toetanchamon ongeveer toen hij koning werd?",
+     "juist": "negen jaar",
+     "fout": {
+      "vijftien jaar": "bl_eigen_kennis",
+      "drie jaar": "bl_woorden_uit_tekst",
+      "twintig jaar": "bl_woorden_uit_tekst"
+     },
+     "bron": "een jaar of negen",
+     "waar": true,
+     "uitleg": "Hij was een kind van een jaar of negen. Toen hij stierf, was hij nog geen twintig."
+    },
+    {
+     "id": "haast",
+     "soort": "conclusie",
+     "vraag": "Waarom is 1922 een spannend jaar voor Carter?",
+     "juist": "Vindt hij nu niets, dan stopt het geld.",
+     "fout": {
+      "Een andere zoeker vond net een trede.": "bl_woorden_uit_tekst",
+      "Hij moet terug naar Engeland verhuizen.": "bl_te_ver",
+      "In Egypte mag niemand nog graven.": "bl_eigen_kennis"
+     },
+     "bron": "Nog één winter wil hij betalen",
+     "uitleg": "Lord Carnarvon betaalt nog één winter. Het is dus de laatste kans."
+    },
+    {
+     "id": "dieven",
+     "soort": "letterlijk",
+     "vraag": "Was Carter de eerste die na de begrafenis in het graf kwam?",
+     "juist": "Nee, er waren al dieven geweest.",
+     "fout": {
+      "Ja, de stempels op de deur waren nog heel.": "bl_woorden_uit_tekst",
+      "Nee, Lord Carnarvon was er al eerder.": "bl_te_ver",
+      "Ja, want niemand kende de plaats van het graf.": "bl_niet_alles"
+     },
+     "bron": "Lang geleden waren er al dieven",
+     "waar": true,
+     "uitleg": "Er waren al dieven binnen geweest, maar ze namen niet veel mee."
+    },
+    {
+     "id": "zand",
+     "soort": "oorzaak",
+     "vraag": "Waarom laat Carter de trap weer vol zand gooien?",
+     "juist": "Hij wil wachten op Lord Carnarvon.",
+     "fout": {
+      "Hij is bang van wat achter de deur zit.": "bl_eigen_kennis",
+      "Hij vindt de trap niet belangrijk genoeg.": "bl_te_ver",
+      "Hij wil arbeiders er hutten laten bouwen.": "bl_woorden_uit_tekst"
+     },
+     "bron": "Hij stuurt een telegram",
+     "uitleg": "Lord Carnarvon betaalde alles en moest erbij zijn. Intussen beschermde het zand de trap."
+    },
+    {
+     "id": "die",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘die’. Wie namen niet veel mee?",
+     "juist": "de dieven",
+     "fout": {
+      "de werklui": "bl_eigen_kennis",
+      "de farao's": "bl_eigen_kennis",
+      "de dokters": "bl_woorden_uit_tekst"
+     },
+     "licht": "maar die namen niet veel mee",
+     "bron": "Lang geleden waren er al dieven",
+     "uitleg": "Het woord staat in dezelfde zin: de dieven namen niet veel mee."
+    },
+    {
+     "id": "tienjaar",
+     "soort": "oorzaak",
+     "vraag": "Waarom duurt het zo lang voor het graf leeg is?",
+     "juist": "Elk voorwerp krijgt eerst een nummer en een foto.",
+     "fout": {
+      "De trap ligt telkens weer vol zand.": "bl_woorden_uit_tekst",
+      "Er is geen geld meer om werklui te betalen.": "bl_woorden_uit_tekst",
+      "Dieven komen elke nacht terug.": "bl_te_ver"
+     },
+     "bron": "Daarom krijgt elk voorwerp",
+     "uitleg": "Carter werkt heel precies: hij wil niets breken of door elkaar halen."
+    },
+    {
+     "id": "bewaard",
+     "soort": "conclusie",
+     "vraag": "Waarom was het een geluk dat men Toetanchamon vergeten was?",
+     "juist": "Dieven zochten er niet meer naar.",
+     "fout": {
+      "Zo kreeg hij een groter graf.": "bl_te_ver",
+      "Zo werd hij later toch nog farao.": "bl_volgorde",
+      "Zo konden er meer mensen op bezoek.": "bl_te_ver"
+     },
+     "bron": "bleef bewaard",
+     "uitleg": "Niemand wist nog dat er iets lag. De graven van beroemde farao's werden wel leeggeroofd."
+    },
+    {
+     "id": "volgorde",
+     "soort": "volgorde",
+     "vraag": "Wat gebeurt er het eerst?",
+     "juist": "De werklui vinden een trede.",
+     "fout": {
+      "Carter ziet het masker.": "bl_volgorde",
+      "Lord Carnarvon komt aan.": "bl_volgorde",
+      "Carter kijkt door een gat.": "bl_volgorde"
+     },
+     "bron": "vinden de werklui een trede",
+     "uitleg": "Eerst de trede, dan komt Lord Carnarvon, dan het gat in de deur en pas in 1925 het masker."
+    }
+   ],
+   "vragen_b": [
+    {
+     "id": "zolder",
+     "soort": "woord",
+     "vraag": "Waarom vergelijkt de schrijver de kamer met een zolder?",
+     "juist": "Alles staat er door elkaar.",
+     "fout": {
+      "De kamer ligt boven in een huis.": "bl_woord",
+      "Je moet er met een ladder in.": "bl_eigen_kennis",
+      "Er is een schuin dak boven.": "bl_eigen_kennis"
+     },
+     "bron": "een rommelige zolder",
+     "uitleg": "Er stonden bedden, wagens, kisten en eten, allemaal door elkaar."
+    },
+    {
+     "id": "drie",
+     "soort": "conclusie",
+     "vraag": "Carter opent de kisten van de farao. Waar ziet hij het gouden masker?",
+     "juist": "in de derde kist die hij opent",
+     "fout": {
+      "boven op de grootste kist": "bl_te_ver",
+      "in de eerste kist die hij opent": "bl_niet_alles",
+      "naast de kisten, op de grond": "bl_eigen_kennis"
+     },
+     "bron": "Hij ligt in drie kisten",
+     "uitleg": "De kisten passen in elkaar. De mummie met het masker ligt in de binnenste, dus in de derde."
+    },
+    {
+     "id": "vlam",
+     "soort": "oorzaak",
+     "vraag": "Waardoor flikkert de vlam van de kaars?",
+     "juist": "door warme lucht uit het graf",
+     "fout": {
+      "door de adem van Lord Carnarvon": "bl_eigen_kennis",
+      "door de wind in de woestijn": "bl_eigen_kennis",
+      "door het zand dat naar beneden valt": "bl_woorden_uit_tekst"
+     },
+     "bron": "doet de vlam flikkeren",
+     "waar": true,
+     "uitleg": "Achter de deur zat al heel lang warme lucht. Die stroomde door het gat naar buiten."
+    },
+    {
+     "id": "ongelijk",
+     "soort": "conclusie",
+     "vraag": "Wie had ongelijk?",
+     "juist": "de zoekers die zeiden dat er niets meer lag",
+     "fout": {
+      "de werklui die de eerste trede vonden": "bl_te_ver",
+      "de dokters die het lichaam onderzochten": "bl_te_ver",
+      "Lord Carnarvon, die het werk betaalde": "bl_niet_alles"
+     },
+     "bron": "niets meer te vinden",
+     "uitleg": "Volgens andere zoekers lag er niets meer. Carter bewees het tegendeel."
+    },
+    {
+     "id": "waarkijken",
+     "soort": "leesaanpak",
+     "vraag": "Je wil weten waarom het graf zo lang verborgen bleef. Waar kijk je?",
+     "juist": "bij de vraag in de laatste alinea",
+     "fout": {
+      "bij het gesprek aan de tweede deur": "bl_woorden_uit_tekst",
+      "bij de zin over de drie kisten": "bl_woorden_uit_tekst",
+      "bij het begin, over het geld": "bl_woorden_uit_tekst"
+     },
+     "bron": "Waarom vond niemand",
+     "uitleg": "De laatste alinea begint met precies die vraag: Waarom vond niemand dit graf eerder?"
+    },
+    {
+     "id": "grap",
+     "soort": "hoofdgedachte",
+     "vraag": "Welke zin past het best bij de hele tekst?",
+     "juist": "Een vergeten koning wordt de bekendste van allemaal.",
+     "fout": {
+      "Een kaars helpt je om in het donker te kijken.": "bl_detail",
+      "Een rijke man betaalt de reis van een zoeker.": "bl_detail",
+      "Wie jong koning wordt, sterft ook jong.": "bl_te_ver"
+     },
+     "bron": "nu kent iedereen zijn naam",
+     "uitleg": "Het verhaal begint met een farao die niemand kent en eindigt met: nu kent iedereen zijn naam."
+    }
+   ],
+   "weetje": "In het graf lag een dolk van ijzer uit een meteoriet. Dat ijzer viel dus uit de ruimte!",
+   "bron_feiten": [
+    "National Geographic: Howard Carter and Tutankhamun's tomb",
+    "World History Encyclopedia: The Discovery of Tutankhamun's Tomb",
+    "Griffith Institute, Oxford: Tutankhamun, Anatomy of an Excavation"
+   ]
+  },
+  {
+   "id": "l5_titanic",
+   "leerjaar": "5",
+   "titel": "De nacht van de Titanic",
+   "doel": "informeren",
+   "thema": "geschiedenis",
+   "paginas": 6,
+   "alineas": [
+    [
+     "Het is april 1912.",
+     "De Titanic vertrekt uit Engeland naar New York.",
+     "Ze is op dat moment het grootste schip van de wereld: 269 meter lang.",
+     "Er is een zwembad aan boord, een sportzaal en een bibliotheek.",
+     "Wie veel betaalt, slaapt bovenaan in een prachtige kamer.",
+     "Wie weinig geld heeft, slaapt diep onder in het schip."
+    ],
+    [
+     "Op zondag 14 april krijgt de Titanic berichten van andere schepen: let op, er drijft ijs!",
+     "Toch vaart de kapitein niet trager, want dat deed toen bijna niemand.",
+     "De nacht is helder, zonder maan en zonder wind.",
+     "Dat lijkt goed nieuws, maar dat is het niet.",
+     "Zonder wind zijn er geen golven die tegen het ijs slaan.",
+     "Daardoor zie je een ijsberg pas als hij vlakbij is."
+    ],
+    [
+     "Twee mannen staan hoog in de mast op de uitkijk.",
+     "Om 23.40 uur ziet een van hen iets donkers.",
+     "Hij luidt drie keer de bel en roept: ‘IJsberg, recht vooruit!’",
+     "Het schip draait, maar te laat: het ijs schuurt langs de zijkant.",
+     "Veel reizigers voelen alleen een klein schokje en slapen gewoon verder.",
+     "Intussen stroomt onderin het water naar binnen."
+    ],
+    [
+     "Het schip kan blijven drijven als er vooraan vier ruimtes vollopen.",
+     "Nu zijn het er meer.",
+     "De man die het schip tekende, rekent uit dat het over een paar uur zinkt.",
+     "Er zijn ongeveer 2200 mensen aan boord, maar in de reddingsboten kunnen er maar 1178.",
+     "Dat mocht toen, want de regels waren oud.",
+     "Ze waren gemaakt voor veel kleinere schepen."
+    ],
+    [
+     "Vrouwen en kinderen mogen eerst in de boten.",
+     "Toch vertrekken de eerste boten halfleeg.",
+     "Veel mensen geloven niet dat zo'n groot schip kan zinken, en blijven liever binnen in het warme licht.",
+     "In de radiokamer seinen twee mannen zonder ophouden om hulp.",
+     "Een ander schip, de Carpathia, hoort hen en vaart zo snel het kan.",
+     "Maar het is nog uren varen."
+    ],
+    [
+     "Om 2.20 uur zinkt de Titanic in het ijskoude water.",
+     "Als de Carpathia aankomt, leven er nog ongeveer 700 mensen.",
+     "Na de ramp komen er nieuwe regels.",
+     "Voortaan moet er in de reddingsboten plaats zijn voor iedereen.",
+     "De radio moet dag en nacht bemand zijn.",
+     "En er komt een ijswacht, die nu nog altijd naar ijsbergen zoekt."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "plaats",
+     "soort": "letterlijk",
+     "vraag": "Voor hoeveel mensen was er plaats in de reddingsboten?",
+     "juist": "1178",
+     "fout": {
+      "2200": "bl_woorden_uit_tekst",
+      "700": "bl_woorden_uit_tekst",
+      "1912": "bl_woorden_uit_tekst"
+     },
+     "bron": "maar 1178",
+     "waar": true,
+     "uitleg": "Er waren ongeveer 2200 mensen, maar in de boten was plaats voor 1178."
+    },
+    {
+     "id": "wind",
+     "soort": "oorzaak",
+     "vraag": "Waarom was het jammer dat er geen wind was?",
+     "juist": "Er sloegen geen golven tegen het ijs.",
+     "fout": {
+      "Het schip kon daardoor niet sneller varen.": "bl_eigen_kennis",
+      "De bel klonk daardoor niet ver genoeg.": "bl_eigen_kennis",
+      "Het water werd daardoor ijskoud.": "bl_woorden_uit_tekst"
+     },
+     "bron": "geen golven die tegen het ijs",
+     "waar": true,
+     "uitleg": "Golven die tegen het ijs slaan, verraden een ijsberg. Zonder wind zag je hem pas van vlakbij."
+    },
+    {
+     "id": "ze",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘Ze’. Wat was gemaakt voor kleinere schepen?",
+     "juist": "de regels",
+     "fout": {
+      "de reddingsboten": "bl_eigen_kennis",
+      "de ruimtes": "bl_woorden_uit_tekst",
+      "de mensen": "bl_verwijs_dichtstbij"
+     },
+     "licht": "Ze waren gemaakt voor",
+     "bron": "want de regels waren oud",
+     "uitleg": "Lees de zin ervoor: het gaat over de oude regels."
+    },
+    {
+     "id": "halfleeg",
+     "soort": "oorzaak",
+     "vraag": "Waarom vertrekken de eerste boten halfleeg?",
+     "juist": "Veel mensen voelen zich binnen veiliger.",
+     "fout": {
+      "Er zijn te weinig vrouwen en kinderen.": "bl_eigen_kennis",
+      "De boten zijn gemaakt voor oude regels.": "bl_woorden_uit_tekst",
+      "De Carpathia neemt de anderen mee.": "bl_volgorde"
+     },
+     "bron": "blijven liever binnen",
+     "uitleg": "Veel mensen geloven niet dat het schip kan zinken, en blijven liever binnen."
+    },
+    {
+     "id": "schokje",
+     "soort": "conclusie",
+     "vraag": "Wat weet je over de reizigers om 23.45 uur?",
+     "juist": "De meeste weten niet hoe erg het is.",
+     "fout": {
+      "Ze staan allemaal al bij de boten.": "bl_volgorde",
+      "Ze hoorden de bel en zijn bang.": "bl_te_ver",
+      "Ze zien de Carpathia aankomen.": "bl_volgorde"
+     },
+     "bron": "een klein schokje",
+     "uitleg": "De meeste reizigers voelden maar een klein schokje en sliepen gewoon verder."
+    },
+    {
+     "id": "toch",
+     "soort": "signaal",
+     "vraag": "In de gekleurde zin staat ‘Toch’. Wat zou je na die berichten verwachten?",
+     "juist": "dat het schip trager gaat varen",
+     "fout": {
+      "dat het schip een zwembad heeft": "bl_woorden_uit_tekst",
+      "dat de nacht heel helder wordt": "bl_signaal",
+      "dat de andere schepen zinken": "bl_te_ver"
+     },
+     "licht": "Toch vaart de kapitein niet trager",
+     "bron": "let op, er drijft ijs",
+     "uitleg": "Je krijgt een waarschuwing voor ijs, en dan verwacht je dat je trager vaart. ‘Toch’ gaat daartegen in."
+    },
+    {
+     "id": "regels",
+     "soort": "letterlijk",
+     "vraag": "Welke regel kwam er na de ramp?",
+     "juist": "Er moet een plaats in een boot zijn voor iedereen.",
+     "fout": {
+      "Vrouwen en kinderen mogen eerst in de boten.": "bl_volgorde",
+      "Schepen mogen niet meer in de nacht varen.": "bl_eigen_kennis",
+      "Een schip mag niet langer zijn dan 269 meter.": "bl_woorden_uit_tekst"
+     },
+     "bron": "Voortaan moet er",
+     "waar": true,
+     "uitleg": "Voortaan moet er in de reddingsboten plaats zijn voor iedereen."
+    },
+    {
+     "id": "rekenen",
+     "soort": "conclusie",
+     "vraag": "In de boten was plaats voor 1178, en ongeveer 700 mensen leefden nog. Wat weet je?",
+     "juist": "Er bleven plaatsen leeg.",
+     "fout": {
+      "Alle boten zaten vol.": "bl_oorzaak_gevolg",
+      "Er waren te veel boten.": "bl_te_ver",
+      "De boten zonken ook.": "bl_te_ver"
+     },
+     "bron": "boten halfleeg",
+     "uitleg": "Er was plaats voor ongeveer 500 mensen meer. De eerste boten vertrokken halfleeg."
+    }
+   ],
+   "vragen_b": [
+    {
+     "id": "lijkt",
+     "soort": "woord",
+     "vraag": "In de gekleurde zin staat ‘goed nieuws’. Welk nieuws lijkt goed?",
+     "juist": "dat de nacht helder en stil is",
+     "fout": {
+      "dat er berichten komen over ijs": "bl_verwijs_dichtstbij",
+      "dat de kapitein niet trager vaart": "bl_verwijs_dichtstbij",
+      "dat je de ijsberg snel ziet": "bl_te_ver"
+     },
+     "licht": "Dat lijkt goed nieuws",
+     "bron": "De nacht is helder",
+     "uitleg": "Een heldere, stille nacht lijkt veilig. Maar zonder golven zie je een ijsberg moeilijk."
+    },
+    {
+     "id": "vier",
+     "soort": "conclusie",
+     "vraag": "Wat zou er gebeurd zijn als er vooraan maar drie ruimtes volliepen?",
+     "juist": "Het schip was blijven drijven.",
+     "fout": {
+      "Het schip was sneller gezonken.": "bl_oorzaak_gevolg",
+      "Het schip was halfvol gebleven.": "bl_woorden_uit_tekst",
+      "Het schip was in twee gebroken.": "bl_eigen_kennis"
+     },
+     "bron": "vier ruimtes vollopen",
+     "uitleg": "Met vier volle ruimtes kan het schip nog drijven, dus met drie zeker."
+    },
+    {
+     "id": "onder",
+     "soort": "conclusie",
+     "vraag": "Wie merkte het water waarschijnlijk het eerst?",
+     "juist": "mensen met een goedkope kamer",
+     "fout": {
+      "mensen in de bibliotheek": "bl_woorden_uit_tekst",
+      "mensen met een dure kamer": "bl_oorzaak_gevolg",
+      "de mannen in de mast": "bl_woorden_uit_tekst"
+     },
+     "bron": "slaapt diep onder in het schip",
+     "uitleg": "Wie weinig betaalde, sliep onderin. Daar stroomde het water naar binnen."
+    },
+    {
+     "id": "tijd",
+     "soort": "volgorde",
+     "vraag": "Hoelang duurde het van de botsing tot het schip zonk?",
+     "juist": "2 uur en 40 minuten",
+     "fout": {
+      "3 uur en 20 minuten": "bl_woorden_uit_tekst",
+      "1 uur en 40 minuten": "bl_woorden_uit_tekst",
+      "21 uur en 20 minuten": "bl_woorden_uit_tekst"
+     },
+     "bron": [
+      "Om 23.40 uur",
+      "Om 2.20 uur"
+     ],
+     "uitleg": "Van 23.40 tot 24.00 uur is 20 minuten, en dan nog 2 uur en 20 minuten."
+    },
+    {
+     "id": "radio",
+     "soort": "conclusie",
+     "vraag": "Waarom moet er sindsdien dag en nacht iemand bij de radio zitten?",
+     "juist": "Dan hoort altijd iemand een schip in nood.",
+     "fout": {
+      "Dan kunnen reizigers naar muziek luisteren.": "bl_eigen_kennis",
+      "Dan weet de kapitein hoe laat het is.": "bl_eigen_kennis",
+      "Dan drijven er minder ijsbergen op zee.": "bl_oorzaak_gevolg"
+     },
+     "bron": "dag en nacht bemand",
+     "uitleg": "De Carpathia hoorde het bericht gelukkig. Een schip zonder iemand aan de radio hoort niets."
+    },
+    {
+     "id": "les",
+     "soort": "hoofdgedachte",
+     "vraag": "Welke titel past ook bij de hele tekst?",
+     "juist": "Een ramp waar we van leerden",
+     "fout": {
+      "Een zwembad op zee": "bl_detail",
+      "Twee mannen in de mast": "bl_detail",
+      "Reizen voor weinig geld": "bl_detail"
+     },
+     "bron": "Na de ramp komen er nieuwe regels",
+     "uitleg": "De tekst vertelt hoe het misliep, en wat er daarna veranderde."
+    }
+   ],
+   "weetje": "Het wrak van de Titanic werd pas in 1985 gevonden. Het ligt in twee stukken, bijna vier kilometer diep.",
+   "bron_feiten": [
+    "Royal Museums Greenwich: RMS Titanic facts",
+    "World History Encyclopedia: RMS Titanic",
+    "Encyclopaedia Britannica: Titanic"
+   ]
+  },
+  {
+   "id": "l5_kabels",
+   "leerjaar": "5",
+   "titel": "Het internet ligt op de zeebodem",
+   "doel": "informeren",
+   "thema": "techniek",
+   "paginas": 6,
+   "alineas": [
+    [
+     "Je kijkt naar een filmpje dat uit Amerika komt.",
+     "Hoe raakt dat bij jou?",
+     "Veel mensen denken: door de lucht, met een satelliet.",
+     "Dat klopt bijna nooit.",
+     "Haast alles wat we naar een ander werelddeel sturen, reist door kabels op de bodem van de zee.",
+     "Er liggen er honderden, en ze zijn samen lang genoeg om dertig keer rond de aarde te gaan."
+    ],
+    [
+     "De eerste kabel tussen Europa en Amerika lag er in 1858.",
+     "De koningin van Engeland stuurde er een bericht van 98 woorden door.",
+     "Dat duurde ongeveer zestien uur!",
+     "Toch was iedereen dolblij, want een brief was meer dan een week onderweg met de boot.",
+     "Na een paar weken was de kabel al stuk.",
+     "Pas in 1866 kwam er een die goed bleef werken."
+    ],
+    [
+     "In een kabel van nu zitten draadjes van glas, zo dun als een haar.",
+     "Daar schieten lichtflitsen door, miljarden per seconde.",
+     "Rond het glas zitten lagen metaal en plastic, tegen het water en tegen schokken.",
+     "Diep in de oceaan is zo'n kabel maar zo dik als een tuinslang.",
+     "Dicht bij de kust is hij dikker.",
+     "Daar varen veel boten, en is het gevaar dus groter."
+    ],
+    [
+     "Een kabel leggen is een werk van maanden.",
+     "Eerst zoeken kenners een veilige weg, ver van vulkanen en diepe kloven.",
+     "Dan vertrekt een schip met de kabel in reusachtige rollen aan boord.",
+     "Het vaart traag en laat de kabel achter zich in zee zakken.",
+     "Bij de kust trekt een ploeg een geul in de bodem.",
+     "Daar komt de kabel in te liggen, onder het zand."
+    ],
+    [
+     "Bijten haaien die kabels stuk?",
+     "Ja, dat is echt gebeurd!",
+     "Rond 1985 vond men haaientanden in een kabel bij de Canarische Eilanden.",
+     "Toch zijn haaien niet de grote vijand.",
+     "Minder dan 1 op de 100 pannes komt door een dier.",
+     "De meeste kabels gaan stuk door mensen: een anker of een visnet blijft eraan haken."
+    ],
+    [
+     "Elk jaar gaat er 150 tot 200 keer een kabel stuk.",
+     "Jij merkt daar meestal niets van, want je filmpje neemt gewoon een andere kabel.",
+     "Intussen vaart een herstelschip naar de plek.",
+     "Met een haak haalt het de kabel naar boven.",
+     "Aan boord maken mensen de glasdraadjes heel precies weer aan elkaar vast.",
+     "Daarna zakt de kabel terug naar de diepte."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "weg",
+     "soort": "letterlijk",
+     "vraag": "Hoe reist een filmpje uit Amerika meestal naar jou?",
+     "juist": "door een kabel in zee",
+     "fout": {
+      "door de lucht, met een satelliet": "bl_niet_alles",
+      "met een schip vol rollen": "bl_woorden_uit_tekst",
+      "door een buis met water": "bl_eigen_kennis"
+     },
+     "bron": "op de bodem van de zee",
+     "waar": true,
+     "uitleg": "Veel mensen denken aan een satelliet, maar bijna alles reist door kabels in zee."
+    },
+    {
+     "id": "haai",
+     "soort": "conclusie",
+     "vraag": "Je vriend zegt: ‘Kabels gaan vooral stuk door haaien.’ Wat antwoord je?",
+     "juist": "Dat gebeurt, maar meestal komt het door mensen.",
+     "fout": {
+      "Dat klopt, want er zaten haaientanden in een kabel.": "bl_niet_alles",
+      "Dat kan niet, want haaien zwemmen nooit zo diep.": "bl_eigen_kennis",
+      "Dat klopt, het gebeurt 150 tot 200 keer per jaar.": "bl_woorden_uit_tekst"
+     },
+     "bron": "De meeste kabels gaan stuk door mensen",
+     "uitleg": "Haaien beten echt in kabels, maar minder dan 1 op de 100 pannes komt door een dier."
+    },
+    {
+     "id": "glas",
+     "soort": "letterlijk",
+     "vraag": "Waarvan zijn de draadjes binnen in een kabel?",
+     "juist": "van glas",
+     "fout": {
+      "van metaal": "bl_woorden_uit_tekst",
+      "van plastic": "bl_woorden_uit_tekst",
+      "van haar": "bl_woorden_uit_tekst"
+     },
+     "bron": "zitten draadjes van glas",
+     "waar": true,
+     "uitleg": "De draadjes zijn van glas, zo dun als een haar. Metaal en plastic zitten eromheen."
+    },
+    {
+     "id": "dolblij",
+     "soort": "oorzaak",
+     "vraag": "Een bericht duurde zestien uur. Waarom was men toch zo blij?",
+     "juist": "Een brief duurde nog veel langer.",
+     "fout": {
+      "De koningin betaalde alles.": "bl_eigen_kennis",
+      "Het bericht was heel lang.": "bl_woorden_uit_tekst",
+      "De kabel bleef goed werken.": "bl_volgorde"
+     },
+     "bron": "een brief was meer dan een week",
+     "uitleg": "Een brief was meer dan een week onderweg. Dan is zestien uur heel snel."
+    },
+    {
+     "id": "merken",
+     "soort": "oorzaak",
+     "vraag": "Er gaat een kabel stuk en jij merkt er niets van. Hoe komt dat?",
+     "juist": "Je filmpje neemt een andere weg.",
+     "fout": {
+      "Het schip herstelt hem in een minuut.": "bl_te_ver",
+      "Er liggen reservekabels in je huis.": "bl_eigen_kennis",
+      "Er is altijd een satelliet die helpt.": "bl_eigen_kennis"
+     },
+     "bron": "neemt gewoon een andere kabel",
+     "uitleg": "Er liggen honderden kabels. Is er een stuk, dan gaat het door een andere."
+    },
+    {
+     "id": "daar",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘Daar’. Waar komt de kabel te liggen?",
+     "juist": "in de geul",
+     "fout": {
+      "aan boord": "bl_woorden_uit_tekst",
+      "in de kloven": "bl_woorden_uit_tekst",
+      "op de kust": "bl_verwijs_dichtstbij"
+     },
+     "licht": "Daar komt de kabel in te liggen",
+     "bron": "trekt een ploeg een geul",
+     "uitleg": "Lees de zin ervoor: de ploeg trekt een geul in de bodem."
+    },
+    {
+     "id": "dikker",
+     "soort": "oorzaak",
+     "vraag": "Waarom is een kabel dicht bij de kust dikker?",
+     "juist": "Daar kan een boot hem sneller raken.",
+     "fout": {
+      "Daar is het water veel dieper.": "bl_eigen_kennis",
+      "Daar zitten meer glasdraadjes in.": "bl_te_ver",
+      "Daar bijten er meer haaien in.": "bl_woorden_uit_tekst"
+     },
+     "bron": "is het gevaar dus groter",
+     "uitleg": "Bij de kust varen veel boten. Een anker kan er de kabel raken."
+    },
+    {
+     "id": "volgorde",
+     "soort": "volgorde",
+     "vraag": "Wat gebeurt er eerst als men een kabel legt?",
+     "juist": "Kenners kiezen een weg.",
+     "fout": {
+      "Een schip vertrekt met rollen.": "bl_volgorde",
+      "De kabel zakt in zee.": "bl_volgorde",
+      "Een haak haalt de kabel op.": "bl_woorden_uit_tekst"
+     },
+     "bron": "Eerst zoeken kenners",
+     "uitleg": "Eerst zoekt men een veilige weg. De haak dient pas bij een herstelling."
+    }
+   ],
+   "vragen_b": [
+    {
+     "id": "uren",
+     "soort": "conclusie",
+     "vraag": "Hoeveel woorden gingen er in 1858 ongeveer door de kabel in één uur?",
+     "juist": "ongeveer 6",
+     "fout": {
+      "ongeveer 16": "bl_woorden_uit_tekst",
+      "ongeveer 98": "bl_woorden_uit_tekst",
+      "ongeveer 60": "bl_eigen_kennis"
+     },
+     "bron": [
+      "98 woorden",
+      "ongeveer zestien uur"
+     ],
+     "uitleg": "98 woorden in zestien uur: 98 : 16 is ongeveer 6."
+    },
+    {
+     "id": "ploeg",
+     "soort": "woord",
+     "vraag": "In de gekleurde zin staat ‘ploeg’. Wat is dat hier?",
+     "juist": "een toestel dat een geul trekt",
+     "fout": {
+      "een groep mensen die samenwerkt": "bl_woord",
+      "een boot die kabels ophaalt": "bl_woord",
+      "een vis die in het zand leeft": "bl_eigen_kennis"
+     },
+     "licht": "trekt een ploeg een geul",
+     "bron": "trekt een ploeg een geul",
+     "uitleg": "Een ploeg kan ook een groep mensen zijn. Hier trekt ze een geul, zoals een boer op zijn veld."
+    },
+    {
+     "id": "vulkaan",
+     "soort": "conclusie",
+     "vraag": "Waarom blijft men met een kabel weg van vulkanen?",
+     "juist": "Een uitbarsting kan de kabel breken.",
+     "fout": {
+      "Er zwemmen daar te veel haaien rond.": "bl_eigen_kennis",
+      "Het licht van de vulkaan stoort de flitsen.": "bl_te_ver",
+      "Er varen daar te veel vissersboten.": "bl_woorden_uit_tekst"
+     },
+     "bron": "ver van vulkanen",
+     "uitleg": "Het staat er niet letterlijk, maar men zoekt een veilige weg. Een vulkaan kan alles vernielen."
+    },
+    {
+     "id": "eerste",
+     "soort": "letterlijk",
+     "vraag": "Wanneer kwam er een kabel naar Amerika die goed bleef werken?",
+     "juist": "in 1866",
+     "fout": {
+      "in 1858": "bl_niet_alles",
+      "in 1985": "bl_woorden_uit_tekst",
+      "in 1898": "bl_eigen_kennis"
+     },
+     "bron": "goed bleef werken",
+     "waar": true,
+     "uitleg": "De kabel van 1858 was na een paar weken stuk. Die van 1866 bleef werken."
+    },
+    {
+     "id": "diepzee",
+     "soort": "conclusie",
+     "vraag": "Waar ligt de dunste kabel?",
+     "juist": "midden in de oceaan",
+     "fout": {
+      "vlak bij het strand": "bl_oorzaak_gevolg",
+      "in een haven": "bl_oorzaak_gevolg",
+      "overal is hij even dik": "bl_niet_alles"
+     },
+     "bron": "zo dik als een tuinslang",
+     "uitleg": "Diep in de oceaan is hij zo dik als een tuinslang. Bij de kust is hij dikker."
+    },
+    {
+     "id": "vraag",
+     "soort": "doel",
+     "vraag": "Waarom begint de schrijver een stuk met: ‘Bijten haaien die kabels stuk?’",
+     "juist": "om je nieuwsgierig te maken",
+     "fout": {
+      "omdat hij het zelf niet weet": "bl_te_ver",
+      "om je bang te maken van de zee": "bl_te_ver",
+      "omdat jij het moet opzoeken": "bl_eigen_kennis"
+     },
+     "bron": "Bijten haaien die kabels stuk?",
+     "uitleg": "De schrijver stelt een vraag en geeft meteen het antwoord. Zo wil je verder lezen."
+    }
+   ],
+   "weetje": "Een lichtflits is in minder dan een tiende van een seconde van Europa in Amerika. Dat is sneller dan je met je ogen knippert.",
+   "bron_feiten": [
+    "ITU: Submarine cable resilience",
+    "International Cable Protection Committee: sharks and cable faults",
+    "IEEE Spectrum: The first transatlantic telegraph cable",
+    "TeleGeography: What happens when submarine cables break"
+   ]
+  },
+  {
    "id": "l6_plastic",
    "leerjaar": "6",
    "titel": "Plastic in de zee",
@@ -9342,6 +10114,772 @@
      },
      "uitleg": "Door de brief leert Milan over zijn familie van vroeger, en samen beleven ze wat Jeanne beleefde."
     }
+   ]
+  },
+  {
+   "id": "l6_belgica",
+   "leerjaar": "6",
+   "titel": "Gevangen in het ijs",
+   "doel": "informeren",
+   "thema": "geschiedenis",
+   "paginas": 6,
+   "alineas": [
+    [
+     "In augustus 1897 vertrekt de Belgica uit Antwerpen, met Adrien de Gerlache als kapitein.",
+     "Hij wil naar Antarctica, een werelddeel waar men nog bijna niets over weet.",
+     "De bemanning is een bont gezelschap: Belgen, Noren, Polen, een Roemeen en een Amerikaanse dokter, Frederick Cook.",
+     "Een van de Noren heet Roald Amundsen.",
+     "Die naam zal later de hele wereld kennen."
+    ],
+    [
+     "De reis loopt vertraging op.",
+     "Toch vaart De Gerlache eind februari nog verder naar het zuiden, terwijl de zomer daar bijna voorbij is.",
+     "Begin maart 1898 sluit het ijs zich rond het schip.",
+     "Volgens sommigen deed de kapitein dat met opzet: hij wou er als eerste een winter doorbrengen.",
+     "Maar er zijn niet eens genoeg warme kleren aan boord voor iedereen."
+    ],
+    [
+     "Midden mei gaat de zon onder, en ze komt meer dan twee maanden niet terug.",
+     "In het donker worden de mannen ziek: hun tandvlees bloedt en hun benen zwellen op.",
+     "Dat is scheurbuik, een ziekte door een tekort aan vitamine C.",
+     "Sommigen worden somber of verward.",
+     "De kapitein is er zo slecht aan toe dat hij zijn testament schrijft."
+    ],
+    [
+     "Dokter Cook weet niets over vitamines, want die zijn dan nog niet ontdekt.",
+     "Hij weet wel dat de Inuit in het hoge noorden vers vlees eten, en geen scheurbuik krijgen.",
+     "Daarom wil hij dat iedereen pinguïn en zeehond eet.",
+     "De kapitein vindt dat zo vies dat hij het eerst verbiedt.",
+     "Maar wie ervan eet, geneest snel, en op den duur eet ook hij mee."
+    ],
+    [
+     "De zon komt terug, maar het ijs laat niet los.",
+     "In januari 1899 zit het schip nog altijd vast, en voor een tweede winter is iedereen bang.",
+     "In de verte ligt een plek met open water.",
+     "De mannen zagen en hakken een maand lang, dag en nacht, een kanaal tot daar.",
+     "Als het bijna af is, schuift het ijs weer dicht.",
+     "Pas midden februari gaat het vanzelf opnieuw open."
+    ],
+    [
+     "Op 14 maart 1899 bereikt de Belgica de open zee, na meer dan een jaar in het ijs.",
+     "In november is ze weer in Antwerpen, met kisten vol metingen, planten en dieren.",
+     "Nooit eerder had iemand daar een winter lang het weer genoteerd.",
+     "Ook Amundsen had goed opgelet.",
+     "Twaalf jaar later is hij de eerste mens op de Zuidpool, en onderweg eet hij vers zeehondenvlees."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "ziekte",
+     "soort": "letterlijk",
+     "vraag": "Waardoor kregen de mannen scheurbuik?",
+     "juist": "door te weinig vitamine C",
+     "fout": {
+      "door het vlees van pinguïns": "bl_oorzaak_gevolg",
+      "door te weinig warme kleren": "bl_woorden_uit_tekst",
+      "door het zware werk met de zaag": "bl_volgorde"
+     },
+     "bron": "een ziekte door een tekort",
+     "waar": true,
+     "uitleg": "Scheurbuik komt door een tekort aan vitamine C. Het verse vlees hielp juist."
+    },
+    {
+     "id": "inuit",
+     "soort": "oorzaak",
+     "vraag": "Hoe kwam Cook op het idee om vers vlees te geven?",
+     "juist": "Hij keek naar wat de Inuit aten.",
+     "fout": {
+      "Hij had net vitamine C ontdekt.": "bl_niet_alles",
+      "De kapitein vond het lekker.": "bl_niet_alles",
+      "Amundsen raadde het hem aan.": "bl_te_ver"
+     },
+     "bron": "de Inuit in het hoge noorden",
+     "uitleg": "De Inuit aten vers vlees en kregen geen scheurbuik. Vitamines kende nog niemand."
+    },
+    {
+     "id": "hij",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘ook hij’. Wie eet er mee?",
+     "juist": "de kapitein",
+     "fout": {
+      "dokter Cook": "bl_woorden_uit_tekst",
+      "Amundsen": "bl_woorden_uit_tekst",
+      "wie geneest": "bl_verwijs_dichtstbij"
+     },
+     "licht": "op den duur eet ook hij mee",
+     "bron": "De kapitein vindt dat zo vies",
+     "uitleg": "Lees de zin ervoor: de kapitein verbood het eerst, en eet dan toch mee."
+    },
+    {
+     "id": "amundsen",
+     "soort": "conclusie",
+     "vraag": "Wat leerde Amundsen op de Belgica dat hem later hielp?",
+     "juist": "wat je moet eten in de kou",
+     "fout": {
+      "hoe je een kanaal in het ijs kan zagen": "bl_woorden_uit_tekst",
+      "hoe je een schip kan laten vastvriezen": "bl_te_ver",
+      "welke weg naar de Zuidpool de kortste is": "bl_eigen_kennis"
+     },
+     "bron": [
+      "zeehondenvlees",
+      "goed opgelet"
+     ],
+     "uitleg": "Onderweg naar de Zuidpool at hij vers zeehondenvlees, zoals dokter Cook had aangeraden."
+    },
+    {
+     "id": "los",
+     "soort": "letterlijk",
+     "vraag": "Hoe raakt het schip uit het ijs?",
+     "juist": "langs een kanaal dat de mannen maakten",
+     "fout": {
+      "doordat het ijs in de zomer smelt": "bl_eigen_kennis",
+      "doordat een ander schip het trekt": "bl_eigen_kennis",
+      "langs een weg die er altijd al was": "bl_woorden_uit_tekst"
+     },
+     "bron": "een kanaal tot daar",
+     "waar": true,
+     "uitleg": "De mannen zaagden en hakten een kanaal tot aan het open water."
+    },
+    {
+     "id": "gevaar",
+     "soort": "conclusie",
+     "vraag": "Wat was onvoorzichtig van de kapitein?",
+     "juist": "verder varen toen de zomer bijna om was",
+     "fout": {
+      "een Amerikaanse dokter meenemen": "bl_te_ver",
+      "metingen doen in de winter": "bl_te_ver",
+      "in augustus uit Antwerpen vertrekken": "bl_te_ver"
+     },
+     "bron": "terwijl de zomer daar bijna voorbij is",
+     "uitleg": "Het werd winter, en er waren niet genoeg warme kleren. Toch voer hij verder."
+    },
+    {
+     "id": "hoelang",
+     "soort": "volgorde",
+     "vraag": "Hoelang zat de Belgica ongeveer vast?",
+     "juist": "iets meer dan een jaar",
+     "fout": {
+      "iets meer dan twee maanden": "bl_woorden_uit_tekst",
+      "ongeveer een maand": "bl_woorden_uit_tekst",
+      "meer dan twee jaar": "bl_niet_alles"
+     },
+     "bron": [
+      "Begin maart 1898",
+      "Op 14 maart 1899"
+     ],
+     "uitleg": "Van begin maart 1898 tot 14 maart 1899: iets meer dan een jaar."
+    },
+    {
+     "id": "naam",
+     "soort": "conclusie",
+     "vraag": "Waarom schrijft de auteur dat de hele wereld de naam Amundsen zal kennen?",
+     "juist": "Hij was later de eerste op de Zuidpool.",
+     "fout": {
+      "Hij was de kapitein van de Belgica.": "bl_niet_alles",
+      "Hij genas iedereen van scheurbuik.": "bl_woorden_uit_tekst",
+      "Hij kwam als enige levend terug.": "bl_te_ver"
+     },
+     "bron": "de eerste mens op de Zuidpool",
+     "uitleg": "De uitleg volgt pas op het einde: twaalf jaar later was hij de eerste mens op de Zuidpool."
+    }
+   ],
+   "vragen_b": [
+    {
+     "id": "bont",
+     "soort": "woord",
+     "vraag": "In de gekleurde zin staat ‘een bont gezelschap’. Wat betekent dat?",
+     "juist": "heel verschillende mensen",
+     "fout": {
+      "mensen in een warme jas van bont": "bl_woord",
+      "mensen met veel ruzie": "bl_eigen_kennis",
+      "mensen die goed kunnen zingen": "bl_eigen_kennis"
+     },
+     "licht": "een bont gezelschap",
+     "bron": "een bont gezelschap",
+     "uitleg": "Na het dubbelpunt staat de uitleg: mensen uit allerlei landen."
+    },
+    {
+     "id": "maar",
+     "soort": "signaal",
+     "vraag": "In de gekleurde zin staat ‘Maar’. Wat wil de schrijver duidelijk maken?",
+     "juist": "dat het plan slecht voorbereid was",
+     "fout": {
+      "dat de winter toch zacht bleef": "bl_signaal",
+      "dat de kapitein gelijk had": "bl_signaal",
+      "dat er te veel mensen meegingen": "bl_te_ver"
+     },
+     "licht": "Maar er zijn niet eens genoeg",
+     "bron": "warme kleren aan boord",
+     "uitleg": "Wie een winter wil blijven, moet warme kleren hebben. ‘Maar’ laat zien dat dat niet klopte."
+    },
+    {
+     "id": "testament",
+     "soort": "conclusie",
+     "vraag": "De kapitein schrijft zijn testament. Wat denkt hij dan?",
+     "juist": "dat hij misschien gaat sterven",
+     "fout": {
+      "dat hij snel weer naar huis kan": "bl_te_ver",
+      "dat het ijs morgen zal breken": "bl_te_ver",
+      "dat Cook een slechte dokter is": "bl_te_ver"
+     },
+     "bron": "zijn testament schrijft",
+     "uitleg": "In een testament staat wie jouw spullen krijgt als je sterft."
+    },
+    {
+     "id": "metingen",
+     "soort": "letterlijk",
+     "vraag": "Wat had niemand voor hen ooit gedaan?",
+     "juist": "daar een hele winter het weer opschrijven",
+     "fout": {
+      "de Zuidpool bereiken": "bl_volgorde",
+      "naar Antarctica varen": "bl_te_ver",
+      "in het hoge noorden vers vlees eten": "bl_woorden_uit_tekst"
+     },
+     "bron": "een winter lang het weer genoteerd",
+     "waar": true,
+     "uitleg": "Nooit eerder had iemand daar een winter lang het weer genoteerd. De Zuidpool kwam pas later."
+    },
+    {
+     "id": "bewijs",
+     "soort": "conclusie",
+     "vraag": "Waaraan zag Cook dat zijn idee klopte?",
+     "juist": "Wie vers vlees at, werd beter.",
+     "fout": {
+      "De kapitein werd kwaad op hem.": "bl_woorden_uit_tekst",
+      "Hij vond vitamines in het vlees.": "bl_niet_alles",
+      "De zon kwam weer op.": "bl_volgorde"
+     },
+     "bron": "Maar wie ervan eet",
+     "uitleg": "Hij kende vitamines niet, maar hij zag wel dat wie ervan at snel genas."
+    },
+    {
+     "id": "titel",
+     "soort": "hoofdgedachte",
+     "vraag": "Welke zin past het best bij de hele tekst?",
+     "juist": "Slim nadenken redt een schip in het ijs.",
+     "fout": {
+      "Pinguïns smaken vies, maar je went eraan.": "bl_detail",
+      "De zon blijft op Antarctica twee maanden weg.": "bl_detail",
+      "Een kapitein moet altijd als eerste eten.": "bl_te_ver"
+     },
+     "bron": "zagen en hakken een maand lang",
+     "uitleg": "De dokter dacht na over het eten en de mannen zaagden een kanaal. Samen kwamen ze eruit."
+    }
+   ],
+   "weetje": "Bij Antarctica ligt een eiland dat Anvers heet, naar de provincie Antwerpen. De Gerlache gaf het die naam.",
+   "bron_feiten": [
+    "Wikipedia: Belgian Antarctic Expedition",
+    "Frederick Cook: Through the First Antarctic Night, 1898-1899 (Project Gutenberg)",
+    "Oceanwide Expeditions: The birth of polar legends"
+   ]
+  },
+  {
+   "id": "l6_maan",
+   "leerjaar": "6",
+   "titel": "De Eagle is geland",
+   "doel": "informeren",
+   "thema": "ruimte en aarde",
+   "paginas": 6,
+   "alineas": [
+    [
+     "Op 16 juli 1969 vertrekt een raket van 110 meter hoog uit Florida.",
+     "Helemaal bovenin, in een cabine die niet veel groter is dan een auto, zitten drie mannen.",
+     "Neil Armstrong, Buzz Aldrin en Michael Collins zijn op weg naar de maan.",
+     "Ze weten dat het kan mislopen.",
+     "Voor de president ligt er zelfs een toespraak klaar, voor als ze niet terugkomen."
+    ],
+    [
+     "Vier dagen later vliegen ze rondjes om de maan.",
+     "Armstrong en Aldrin kruipen in de maanlander, de Eagle.",
+     "Collins blijft alleen achter in het moederschip.",
+     "Telkens als hij achter de maan vliegt, houdt die de radio tegen.",
+     "Dan kan hij bijna vijftig minuten met niemand praten.",
+     "Toch voelde hij zich niet eenzaam, schreef hij later."
+    ],
+    [
+     "De Eagle zakt naar de maan, en plots klinkt er een alarm: 1202.",
+     "Armstrong en Aldrin weten niet wat dat betekent.",
+     "Op aarde zoekt een jonge technicus het nummer op in een lijstje.",
+     "De computer heeft te veel werk, maar hij doet het belangrijkste eerst.",
+     "‘Ga door’, zegt de vluchtleiding.",
+     "Het alarm klinkt nog een paar keer, en het antwoord blijft hetzelfde."
+    ],
+    [
+     "Dan kijkt Armstrong door het raampje.",
+     "De computer stuurt hen naar een krater vol grote rotsblokken!",
+     "Hij neemt zelf de besturing over en zoekt een vlakke plek.",
+     "Intussen raakt de brandstof op.",
+     "‘Zestig seconden’, klinkt het van de aarde, en wat later: ‘Dertig seconden.’",
+     "Dan staat de Eagle stil.",
+     "Armstrong klinkt heel rustig, maar zijn hart slaat 150 keer per minuut."
+    ],
+    [
+     "Uren later klimt Armstrong de ladder af.",
+     "Het is een kleine stap voor een mens, zegt hij, maar een reuzensprong voor de mensheid.",
+     "Op de maan weeg je zes keer minder dan op aarde.",
+     "Aldrin en hij huppelen dus meer dan ze stappen.",
+     "Ze verzamelen meer dan twintig kilo stenen en stof.",
+     "Wind is er niet, en daarom staan hun voetstappen er waarschijnlijk nog."
+    ],
+    [
+     "Op 24 juli plonst de capsule in de Grote Oceaan.",
+     "Een feest komt er niet meteen, want de drie mannen worden wekenlang opgesloten.",
+     "Men is bang dat ze ziektekiemen van de maan meebrachten.",
+     "De president zwaait hen toe door een ruit.",
+     "Niemand wordt ziek, want op de maan leeft niets.",
+     "Na hen liepen nog tien mensen op de maan, de laatste in 1972."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "collins",
+     "soort": "letterlijk",
+     "vraag": "Wie van de drie liep niet op de maan?",
+     "juist": "Michael Collins",
+     "fout": {
+      "Neil Armstrong": "bl_woorden_uit_tekst",
+      "Buzz Aldrin": "bl_woorden_uit_tekst",
+      "de technicus": "bl_woorden_uit_tekst"
+     },
+     "bron": "Collins blijft alleen achter",
+     "waar": true,
+     "uitleg": "Collins bleef in het moederschip, dat rond de maan vloog."
+    },
+    {
+     "id": "alarm",
+     "soort": "oorzaak",
+     "vraag": "Waarom ging alarm 1202 af?",
+     "juist": "De computer had te veel werk.",
+     "fout": {
+      "De brandstof was bijna op.": "bl_volgorde",
+      "De radio viel achter de maan weg.": "bl_woorden_uit_tekst",
+      "De Eagle vloog naar een krater.": "bl_volgorde"
+     },
+     "bron": "heeft te veel werk",
+     "waar": true,
+     "uitleg": "De computer had te veel werk, maar deed het belangrijkste eerst. Daarom mochten ze doorgaan."
+    },
+    {
+     "id": "voetstappen",
+     "soort": "oorzaak",
+     "vraag": "Waarom staan de voetstappen er waarschijnlijk nog?",
+     "juist": "Er is geen wind die ze uitwist.",
+     "fout": {
+      "Je weegt er zes keer minder.": "bl_woorden_uit_tekst",
+      "Er zijn nog tien mensen geweest.": "bl_woorden_uit_tekst",
+      "De bodem is er hard als steen.": "bl_eigen_kennis"
+     },
+     "bron": "Wind is er niet",
+     "uitleg": "Zonder wind waait het stof niet weg. Daar blijft alles liggen."
+    },
+    {
+     "id": "rustig",
+     "soort": "conclusie",
+     "vraag": "Hoe voelde Armstrong zich bij de landing?",
+     "juist": "gespannen, al hoorde je dat niet",
+     "fout": {
+      "rustig, want hij had veel brandstof": "bl_niet_alles",
+      "kwaad, omdat de computer stuk was": "bl_te_ver",
+      "eenzaam, omdat Collins er niet was": "bl_woorden_uit_tekst"
+     },
+     "bron": "zijn hart slaat 150 keer",
+     "uitleg": "Hij klonk rustig, maar zijn hart sloeg 150 keer per minuut. Dat is heel snel als je stilzit."
+    },
+    {
+     "id": "die",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘die’. Wat houdt de radio tegen?",
+     "juist": "de maan",
+     "fout": {
+      "het moederschip": "bl_verwijs_dichtstbij",
+      "de Eagle": "bl_verwijs_dichtstbij",
+      "de aarde": "bl_eigen_kennis"
+     },
+     "licht": "houdt die de radio tegen",
+     "bron": "houdt die de radio tegen",
+     "uitleg": "Lees het begin van de zin: hij vliegt achter de maan, en die houdt de radio tegen."
+    },
+    {
+     "id": "ruit",
+     "soort": "oorzaak",
+     "vraag": "Waarom gaf de president hun geen hand?",
+     "juist": "Men was bang voor ziektekiemen.",
+     "fout": {
+      "Ze waren te moe om op te staan.": "bl_eigen_kennis",
+      "Hij had een toespraak klaar.": "bl_woorden_uit_tekst",
+      "Ze hadden te veel stenen bij.": "bl_woorden_uit_tekst"
+     },
+     "bron": "bang dat ze ziektekiemen",
+     "uitleg": "De mannen zaten opgesloten: misschien brachten ze een ziekte mee van de maan."
+    },
+    {
+     "id": "zelf",
+     "soort": "conclusie",
+     "vraag": "Wat had er kunnen gebeuren als Armstrong niet zelf stuurde?",
+     "juist": "Een landing tussen de rotsblokken.",
+     "fout": {
+      "Een botsing met het moederschip.": "bl_te_ver",
+      "Een alarm dat nooit meer stopte.": "bl_woorden_uit_tekst",
+      "Een vlucht rechtstreeks naar huis.": "bl_te_ver"
+     },
+     "bron": "stuurt hen naar een krater",
+     "uitleg": "De computer koos een krater vol grote rotsblokken. Daar kon de Eagle omvallen."
+    },
+    {
+     "id": "aantal",
+     "soort": "conclusie",
+     "vraag": "Hoeveel mensen liepen er in totaal op de maan, volgens de tekst?",
+     "juist": "twaalf",
+     "fout": {
+      "tien": "bl_niet_alles",
+      "dertien": "bl_niet_alles",
+      "drie": "bl_woorden_uit_tekst"
+     },
+     "bron": "Na hen liepen nog tien",
+     "uitleg": "Armstrong en Aldrin zijn er twee, en na hen nog tien: samen twaalf. Collins liep er niet."
+    }
+   ],
+   "vragen_b": [
+    {
+     "id": "toespraak",
+     "soort": "conclusie",
+     "vraag": "Waarom lag er een toespraak klaar?",
+     "juist": "voor het geval dat de mannen stierven",
+     "fout": {
+      "om de winnaars te feliciteren": "bl_niet_alles",
+      "om de raket te laten vertrekken": "bl_eigen_kennis",
+      "omdat de president graag sprak": "bl_te_ver"
+     },
+     "bron": "voor als ze niet terugkomen",
+     "uitleg": "Men wist dat het gevaarlijk was. De president moest dan iets kunnen zeggen."
+    },
+    {
+     "id": "gewicht",
+     "soort": "conclusie",
+     "vraag": "Een steen weegt op aarde 18 kilo. Hoe zwaar voelt hij op de maan?",
+     "juist": "als 3 kilo",
+     "fout": {
+      "als 6 kilo": "bl_woorden_uit_tekst",
+      "als 12 kilo": "bl_eigen_kennis",
+      "als 108 kilo": "bl_oorzaak_gevolg"
+     },
+     "bron": "weeg je zes keer minder",
+     "uitleg": "Zes keer minder: 18 : 6 = 3."
+    },
+    {
+     "id": "sprong",
+     "soort": "woord",
+     "vraag": "In de gekleurde zin staat ‘een reuzensprong’. Wat bedoelt Armstrong?",
+     "juist": "Voor alle mensen is dit een grote vooruitgang.",
+     "fout": {
+      "Hij sprong heel ver van de ladder.": "bl_woord",
+      "Op de maan kan je hoger springen.": "bl_woord",
+      "Alle mensen gaan naar de maan verhuizen.": "bl_te_ver"
+     },
+     "licht": "een reuzensprong",
+     "bron": "een reuzensprong",
+     "uitleg": "Zijn eigen stap is klein, maar voor de mensheid is het iets heel groots."
+    },
+    {
+     "id": "ofniet",
+     "soort": "letterlijk",
+     "vraag": "Wat deed de vluchtleiding toen het alarm nog eens klonk?",
+     "juist": "Ze liet hen gewoon verder landen.",
+     "fout": {
+      "Ze nam de besturing over.": "bl_woorden_uit_tekst",
+      "Ze liet hen terugkeren.": "bl_eigen_kennis",
+      "Ze zette de computer uit.": "bl_eigen_kennis"
+     },
+     "bron": "het antwoord blijft hetzelfde",
+     "waar": true,
+     "uitleg": "Het antwoord bleef hetzelfde: ‘Ga door’."
+    },
+    {
+     "id": "opgesloten",
+     "soort": "conclusie",
+     "vraag": "Was het nodig om de mannen op te sluiten?",
+     "juist": "Nee, maar dat wist men toen nog niet.",
+     "fout": {
+      "Ja, want ze waren alle drie ziek.": "bl_niet_alles",
+      "Ja, want er leeft van alles op de maan.": "bl_niet_alles",
+      "Nee, en dat wist men toen ook al.": "bl_te_ver"
+     },
+     "bron": "op de maan leeft niets",
+     "uitleg": "Niemand werd ziek. Pas achteraf wist men zeker dat er op de maan niets leeft."
+    },
+    {
+     "id": "spanning",
+     "soort": "leesaanpak",
+     "vraag": "Hoe maakt de schrijver de landing spannend?",
+     "juist": "Hij telt de seconden brandstof af.",
+     "fout": {
+      "Hij zegt vooraf dat het goed komt.": "bl_te_ver",
+      "Hij vertelt eerst over het feest.": "bl_volgorde",
+      "Hij legt uit hoe een raket werkt.": "bl_eigen_kennis"
+     },
+     "bron": "Zestig seconden",
+     "uitleg": "‘Zestig seconden’, ‘Dertig seconden’: je leest verder, want je wil weten of het lukt."
+    }
+   ],
+   "weetje": "Het knopje om weer te vertrekken brak af. Buzz Aldrin duwde de schakelaar dan maar in met een stift. Het werkte!",
+   "bron_feiten": [
+    "NASA: Apollo Expeditions to the Moon (SP-350)",
+    "The Planetary Society: Apollo 11",
+    "Science Museum: Apollo 11, the most difficult moments"
+   ]
+  },
+  {
+   "id": "l6_pokken",
+   "leerjaar": "6",
+   "titel": "De ziekte die niet meer bestaat",
+   "doel": "informeren",
+   "thema": "dieren en lichaam",
+   "paginas": 6,
+   "alineas": [
+    [
+     "Stel je een ziekte voor waaraan ongeveer 3 op de 10 zieken sterven.",
+     "Wie blijft leven, houdt vaak diepe littekens of wordt blind.",
+     "Zo waren de pokken.",
+     "Ze bestonden al duizenden jaren en troffen iedereen, van boer tot koning.",
+     "Een geneesmiddel was er niet.",
+     "Eén ding wist men wel: wie de pokken had gehad, kreeg ze nooit meer."
+    ],
+    [
+     "Rond 1790 luistert de Engelse dokter Edward Jenner naar wat boeren vertellen.",
+     "Meisjes die koeien melken, krijgen soms koepokken: een lichte ziekte, met wat blaasjes op de handen.",
+     "Volgens de boeren krijgen die meisjes daarna nooit de echte pokken.",
+     "Veel dokters halen daar hun schouders over op.",
+     "Jenner niet: hij wil weten of het klopt."
+    ],
+    [
+     "Op 14 mei 1796 doet hij een proef.",
+     "Hij neemt vocht uit een blaasje op de hand van een melkmeisje.",
+     "Dat brengt hij in krasjes op de arm van James Phipps, een jongen van acht.",
+     "James is een paar dagen wat ziek en geneest.",
+     "Weken later brengt Jenner hem in contact met de echte pokken, maar de jongen wordt niet ziek.",
+     "Vandaag zou zo'n proef op een kind streng verboden zijn."
+    ],
+    [
+     "Niet iedereen is blij met het nieuws.",
+     "Op een spotprent groeien er kleine koeien uit de armen van wie ingeënt is.",
+     "Toch willen steeds meer mensen het middel, want het werkt.",
+     "Het krijgt de naam vaccin, naar vacca, het Latijnse woord voor koe.",
+     "Je lichaam oefent ermee op een zwakke vijand.",
+     "Daarna herkent het ook de sterke, en valt het die meteen aan."
+    ],
+    [
+     "Toch sterven er in de twintigste eeuw nog miljoenen mensen aan de pokken.",
+     "In 1967 begint een groot plan om de ziekte overal te stoppen.",
+     "Iedereen op aarde inenten lukt niet, en daarom draaien de teams het om.",
+     "Ze zoeken elke zieke op, en enten alle mensen rond die zieke in.",
+     "Zo maken ze telkens een ring waar het virus niet uit kan.",
+     "Ze reizen ervoor tot in de verste dorpen."
+    ],
+    [
+     "In oktober 1977 wordt een kok in een ziekenhuis in Somalië ziek: Ali Maow Maalin.",
+     "Hij geneest, en is de laatste mens die de pokken op een gewone manier kreeg.",
+     "Men zoekt nog twee jaar verder, maar vindt geen zieken meer.",
+     "In 1980 is het officieel: de pokken zijn uitgeroeid.",
+     "Het is de enige ziekte bij mensen waarmee dat ooit gelukt is.",
+     "Maalin hielp later zelf mee om kinderen in te enten."
+    ]
+   ],
+   "vragen": [
+    {
+     "id": "naam",
+     "soort": "letterlijk",
+     "vraag": "Waar komt het woord ‘vaccin’ vandaan?",
+     "juist": "van het Latijnse woord voor koe",
+     "fout": {
+      "van de naam van een melkmeisje": "bl_woorden_uit_tekst",
+      "van het Engelse woord voor arm": "bl_woorden_uit_tekst",
+      "van de naam van een dorp in Somalië": "bl_woorden_uit_tekst"
+     },
+     "bron": "het Latijnse woord voor koe",
+     "waar": true,
+     "uitleg": "Vacca is Latijn voor koe. Het eerste vaccin kwam van koepokken."
+    },
+    {
+     "id": "boeren",
+     "soort": "conclusie",
+     "vraag": "Wat deed Jenner anders dan de andere dokters?",
+     "juist": "Hij nam het verhaal van de boeren ernstig.",
+     "fout": {
+      "Hij gaf zieke mensen een geneesmiddel.": "bl_niet_alles",
+      "Hij ging zelf koeien melken op een boerderij.": "bl_te_ver",
+      "Hij lachte met wat de meisjes vertelden.": "bl_niet_alles"
+     },
+     "bron": "hij wil weten of het klopt",
+     "uitleg": "De andere dokters haalden hun schouders op. Jenner onderzocht of het klopte."
+    },
+    {
+     "id": "ring",
+     "soort": "oorzaak",
+     "vraag": "Waarom entten de teams vooral mensen rond een zieke in?",
+     "juist": "Zo kon het virus niet verder.",
+     "fout": {
+      "Zo werd de zieke zelf sneller beter.": "bl_te_ver",
+      "Zo hoefde men niet te reizen.": "bl_niet_alles",
+      "Zo waren er meer koepokken.": "bl_woorden_uit_tekst"
+     },
+     "bron": "een ring waar het virus",
+     "uitleg": "Wie rond de zieke woont, kan de pokken dan niet meer krijgen of doorgeven."
+    },
+    {
+     "id": "dat",
+     "soort": "verwijs",
+     "vraag": "In de gekleurde zin staat ‘Dat’. Wat brengt Jenner in de krasjes?",
+     "juist": "het vocht uit het blaasje",
+     "fout": {
+      "het bloed van het meisje": "bl_eigen_kennis",
+      "het virus van de echte pokken": "bl_volgorde",
+      "de melk van een koe": "bl_eigen_kennis"
+     },
+     "licht": "Dat brengt hij in krasjes",
+     "bron": "Hij neemt vocht",
+     "uitleg": "Lees de zin ervoor: hij neemt vocht uit een blaasje."
+    },
+    {
+     "id": "kok",
+     "soort": "letterlijk",
+     "vraag": "Waarom is Ali Maow Maalin bekend?",
+     "juist": "Hij was de laatste gewone pokkenzieke.",
+     "fout": {
+      "Hij vond het eerste vaccin uit.": "bl_woorden_uit_tekst",
+      "Hij stierf als laatste aan de pokken.": "bl_niet_alles",
+      "Hij begon het grote plan van 1967.": "bl_woorden_uit_tekst"
+     },
+     "bron": "de laatste mens die de pokken",
+     "waar": true,
+     "uitleg": "Hij was de laatste die de pokken op een gewone manier kreeg. Hij genas."
+    },
+    {
+     "id": "koeien",
+     "soort": "conclusie",
+     "vraag": "Wat wou de tekenaar van de spotprent zeggen?",
+     "juist": "Pas op, van zo'n prik word je een koe!",
+     "fout": {
+      "Drink meer melk, dan blijf je gezond.": "bl_eigen_kennis",
+      "Koeien hebben ook een prik nodig.": "bl_te_ver",
+      "Dokter Jenner is een goede boer.": "bl_te_ver"
+     },
+     "bron": "Op een spotprent",
+     "uitleg": "Hij lachte met het middel uit koeien, en maakte de mensen er bang voor."
+    },
+    {
+     "id": "oefent",
+     "soort": "conclusie",
+     "vraag": "Wat is de ‘zwakke vijand’ waarop je lichaam oefent?",
+     "juist": "de koepokken",
+     "fout": {
+      "de echte pokken": "bl_oorzaak_gevolg",
+      "een spotprent": "bl_woorden_uit_tekst",
+      "de kou": "bl_eigen_kennis"
+     },
+     "bron": "op een zwakke vijand",
+     "uitleg": "De koepokken zijn een lichte ziekte. Zo leert je lichaam ook de echte pokken herkennen."
+    },
+    {
+     "id": "volgorde",
+     "soort": "volgorde",
+     "vraag": "Wat gebeurde er het laatst?",
+     "juist": "De ziekte werd uitgeroeid verklaard.",
+     "fout": {
+      "Een kok in Somalië genas.": "bl_volgorde",
+      "Teams maakten ringen rond zieken.": "bl_volgorde",
+      "James Phipps kreeg krasjes op zijn arm.": "bl_volgorde"
+     },
+     "bron": "In 1980 is het officieel",
+     "uitleg": "James in 1796, de ringen vanaf 1967, de kok in 1977 en het einde in 1980."
+    }
+   ],
+   "vragen_b": [
+    {
+     "id": "tien",
+     "soort": "conclusie",
+     "vraag": "In een dorp krijgen 50 mensen de pokken. Hoeveel sterven er ongeveer?",
+     "juist": "ongeveer 15",
+     "fout": {
+      "ongeveer 3": "bl_woorden_uit_tekst",
+      "ongeveer 30": "bl_woorden_uit_tekst",
+      "ongeveer 10": "bl_woorden_uit_tekst"
+     },
+     "bron": "3 op de 10 zieken",
+     "uitleg": "3 op de 10 is 15 op de 50."
+    },
+    {
+     "id": "verboden",
+     "soort": "conclusie",
+     "vraag": "Waarom zou de proef met James vandaag verboden zijn?",
+     "juist": "De jongen had ervan kunnen sterven.",
+     "fout": {
+      "De proef duurde veel te lang.": "bl_te_ver",
+      "De koepokken bestaan niet meer.": "bl_eigen_kennis",
+      "De tuin van Jenner was te klein.": "bl_eigen_kennis"
+     },
+     "bron": "streng verboden",
+     "uitleg": "Jenner gaf een kind de echte pokken. Als hij zich vergist had, was James misschien gestorven."
+    },
+    {
+     "id": "schouders",
+     "soort": "woord",
+     "vraag": "Veel dokters ‘halen hun schouders op’. Wat betekent dat hier?",
+     "juist": "Ze vinden het niet belangrijk.",
+     "fout": {
+      "Ze hebben pijn in hun rug.": "bl_woord",
+      "Ze zijn heel verbaasd.": "bl_woord",
+      "Ze willen er meer over weten.": "bl_oorzaak_gevolg"
+     },
+     "licht": "halen daar hun schouders",
+     "bron": "halen daar hun schouders",
+     "uitleg": "Ze doen niets met wat de boeren vertellen. Jenner doet dat wel: ‘Jenner niet’."
+    },
+    {
+     "id": "wist",
+     "soort": "letterlijk",
+     "vraag": "Wat wist men over de pokken al lang vóór Jenner?",
+     "juist": "Je kan ze maar één keer krijgen.",
+     "fout": {
+      "Je geneest door melk te drinken.": "bl_eigen_kennis",
+      "Je krijgt ze van een virus.": "bl_eigen_kennis",
+      "Je kan je laten inenten met koepokken.": "bl_volgorde"
+     },
+     "bron": "Eén ding wist men wel",
+     "waar": true,
+     "uitleg": "Wie de pokken had gehad, kreeg ze nooit meer."
+    },
+    {
+     "id": "tweejaar",
+     "soort": "conclusie",
+     "vraag": "Waarom wachtte men na 1977 nog drie jaar met het grote nieuws?",
+     "juist": "Men wou zeker zijn dat er geen zieken meer waren.",
+     "fout": {
+      "Men moest eerst de kok uit Somalië genezen.": "bl_volgorde",
+      "Men had nog niet genoeg vaccin voor iedereen.": "bl_te_ver",
+      "Men was vergeten om het te vertellen.": "bl_eigen_kennis"
+     },
+     "bron": "Men zoekt nog twee jaar verder",
+     "uitleg": "Er kon nog ergens een zieke zijn. Pas na lang zoeken was men zeker."
+    },
+    {
+     "id": "hoofd",
+     "soort": "hoofdgedachte",
+     "vraag": "Welke zin vat de hele tekst samen?",
+     "juist": "Kijken en samenwerken versloeg een ziekte.",
+     "fout": {
+      "Meisjes die koeien melken, worden zelden ziek.": "bl_detail",
+      "Een kok in Somalië werd ziek en genas weer.": "bl_detail",
+      "Tekenaars lachten vroeger met dokters.": "bl_detail"
+     },
+     "bron": "de pokken zijn uitgeroeid",
+     "uitleg": "Jenner keek goed naar de melkmeisjes. Later werkten teams over de hele wereld samen."
+    }
+   ],
+   "weetje": "Ook bij dieren is het één keer gelukt: runderpest, een ziekte van koeien, is sinds 2011 uitgeroeid.",
+   "bron_feiten": [
+    "WHO: History of smallpox vaccination",
+    "CDC: History of Smallpox",
+    "Nature Milestones in Vaccines: Edward Jenner (1796)"
    ]
   }
  ]

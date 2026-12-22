@@ -11,6 +11,8 @@ Sinds 1.3.1 (werk/taal/leesteksten.md) kiest het kind zelf: `keuze` geeft 3 teks
 na de laatste vraag volgt een weetje (`weetje`). Las het alles al, dan eerst wat het langst geleden is.
 Sinds 1.5.0 heeft een tekst twee reeksen vragen: `vragen` en `vragen_b` (meer denkwerk, andere ids). De eerste keer krijgt het
 kind reeks A, de tweede keer B, daarna telkens de reeks van het langst geleden (`reeks_van`).
+Sinds 1.10.0 zijn er ook lange teksten (veld `paginas`): elke alinea is een pagina, en de vragen gaan door elkaar over alle
+pagina's. Bij de keuze staat er dan "lang, 6 pagina's" bij.
 Na het nakijken licht de zin op waar het antwoord staat (`bron`); tijdens de vraag de zin waarover het gaat (`licht`).
 De tweede tip zegt in welke alinea het staat (de terminal slaat die pagina open).
 """
@@ -204,6 +206,7 @@ NIEUW, ANDERE, GELEZEN = range(3)  # hoe goed kent het kind een tekst al? (op_vo
 STAND_TEKST = {NIEUW: "", ANDERE: "las je al, nieuwe vragen", GELEZEN: "las je al"}
 KEUZE_INFO = {ANDERE: "Je las al deze teksten al. Bij sommige horen nog nieuwe vragen: die komen eerst.",
               GELEZEN: "Je las al deze teksten al. Eerst komt wat het langst geleden is."}
+LANG = "lang, {} pagina's"   # bij de keuze, voor een tekst met het veld paginas
 WAAR_VRAAG = "Waar staat het antwoord? Kies de zin. ({vraag})"
 STOPWOORDEN = {"waarom", "wanneer", "hoeveel", "welke", "wordt", "werd", "deze", "die", "het", "een", "zich",
                "staat", "zijn", "haar", "hebben", "heeft", "moet", "doen", "deed", "nadat", "meteen", "tekst"}
@@ -336,7 +339,8 @@ class TekstenLezen(Onderwerp):
 
     def keuze_tekst(self, rij):
         """Wat het kind bij de keuze leest: ([(titel, uitleg)], een zin erboven of None)."""
-        opties = [(t["titel"], " · ".join(x for x in (t.get("thema"), STAND_TEKST[stand]) if x)) for t, stand in rij]
+        opties = [(t["titel"], " · ".join(x for x in (t.get("thema"), LANG.format(t["paginas"]) if t.get("paginas") else "",
+                                                      STAND_TEKST[stand]) if x)) for t, stand in rij]
         return opties, KEUZE_INFO.get(min(stand for _, stand in rij))
 
     def reeks_vragen(self, leerjaar, gezien=None, rng=None, tekst=None):

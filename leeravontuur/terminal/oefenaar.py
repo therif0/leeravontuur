@@ -130,7 +130,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         lp = self.lopend
         self._af_te_spelen = []
         if lp:  # een reeks die weer opengaat: de toetsen van deze vraag, met de keuzes van toen
-            self._af_te_spelen = lp.begin_vraag(self.app.inst.plaatswaarden)
+            self._af_te_spelen = lp.begin_vraag(self.app.inst.plaatswaarden, list(self.tekst_open))
             if self._af_te_spelen and lp.plaatswaarden is not None:
                 self.app.inst.plaatswaarden = lp.plaatswaarden
             ses.al_bezig = lp.tijd
@@ -486,6 +486,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         """Een lopende reeks afmaken, vanaf de vraag waar het kind was. Geeft (resultaten, gestopt?)."""
         k = lp.kader
         self.niveau, self.themas = k["niveau"], k["themas"]
+        if lp.blad:  # een leestekst gaat open op de pagina waar het kind was
+            self.tekst_open = tuple(lp.blad)
         vragen = lp.vragen
         if len(vragen) < lp.totaal:  # Maten: de volgende vragen bestaan nog niet
             o = vragen[0][0]
