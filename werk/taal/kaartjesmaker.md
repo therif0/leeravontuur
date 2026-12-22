@@ -9,7 +9,9 @@ regelonderwerpen van Frans (#226).
 - **Afwijking van het plan:** 17 stukjes in plaats van 10. Leerjaar 6 krijgt alleen de stukjes van 5 en 6 en stond op 41;
   daarom 7 stukjes op het niveau van leerjaar 5.
 - **Omdat en dus** zijn in leerjaar 3 nu ook juist (7 en 6 zinnen), het voorstel uit K2.
-- **Wacht op de ontwikkelaar:** de antwoorden van de lezers op K4 (157 vragen) en zelf 20 vragen lezen. Dan samenvoegen.
+- **De zes lezers van K4** (22/12): 157 vragen, 3 andere antwoorden op 942 (telkens één lezer: vergissingen). Zes vragen zijn
+  duidelijker gemaakt: zv134, to132, to133, to144, *lawine* en ts_toren. *Of* bleek nog eens te kunnen waar het fout stond.
+- **Wacht op de ontwikkelaar:** één lezer kijkt de zes aangepaste vragen na, en zelf 20 vragen lezen. Dan samenvoegen.
 - **Nog onder de 60 in leerjaar 3**, buiten deze zes: Synoniemen 31, Uitdrukkingen 32, Woorden maken 36, Hoofdletters 54.
 - **K3 is klaar** (1.2.3, branch `versie-1.2.3`, gestapeld op 1.2.2): 18 rijen Tekst ordenen, 10 Leenwoorden, 4 stukjes (12 vragen)
   Tekstsoorten en 8 Uitdrukkingen. Die laatste stond niet in het plan: de meting gaf 24 in leerjaar 3. K1 en K2 zijn nagekeken.
