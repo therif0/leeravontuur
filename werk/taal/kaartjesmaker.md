@@ -6,8 +6,10 @@ regelonderwerpen van Frans (#226).
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** K5 (1.2.5, branch `versie-1.2.5`, gestapeld op 1.2.4): de thesaurus (80 woorden, 160 vragen), 10 groepen, 29
   Uitdrukkingen, 26 Woorden maken en 13 Hoofdletters. Heel Taal haalt 60 per leerjaar; één regel in de test bewaakt het.
-- **Wacht op de ontwikkelaar:** één lezer kijkt de 32 aangepaste vragen van K4 en K5 na, en zelf per fase 20 vragen lezen.
-  Eerst 1.2.4 samenvoegen, dan 1.2.5.
+- **De 32 aangepaste vragen** van K4 en K5 zijn in de chat nagekeken (22/12): geen fouten, ub106 en ub110 nog wat bijgeschaafd.
+  Na het akkoord van de ontwikkelaar: eerst 1.2.4 samenvoegen, dan 1.2.5.
+- **Afspraak over de lezers** (de ontwikkelaar, 22/12): antwoordt maar één AI anders, dan telt dat niet mee, tenzij de opmerking een
+  echte fout aanwijst.
 - **K4 is gebouwd** (1.2.4, branch `versie-1.2.4`, gestapeld op 1.2.3): 30 rijen Zinnen verbinden, 30 Taal en mensen, 31 Tekst ordenen,
   15 Leenwoorden en 17 stukjes (51 vragen) Tekstsoorten. Elk van de zes onderwerpen haalt 60 per leerjaar (een test bewaakt het).
 - **Afwijking van het plan:** 17 stukjes in plaats van 10. Leerjaar 6 krijgt alleen de stukjes van 5 en 6 en stond op 41;
