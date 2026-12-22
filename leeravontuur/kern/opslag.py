@@ -13,6 +13,7 @@ import json
 import shutil
 import sqlite3
 import uuid
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
@@ -218,6 +219,7 @@ class Opslag:
     def __init__(self, pad=":memory:"):
         self.pad = str(pad)
         self.probleem = None  # tekst als er iets niet bewaard kon worden
+        self._samen, self._mislukt = 0, False   # samen(): hoe diep, en ging er al iets mis?
         self.con = sqlite3.connect(self.pad, timeout=5)  # wacht even als een ander programma schrijft
         try:
             self.con.row_factory = sqlite3.Row
@@ -338,17 +340,45 @@ class Opslag:
 
     def _schrijf(self, sql, waarden=()):
         """Een schrijfopdracht die het programma nooit laat crashen."""
+        if self._mislukt:   # in samen(): een eerdere opdracht lukte niet, dan ook deze niet
+            return False
         try:
             self.con.execute(sql, waarden)
-            self.con.commit()
+            if not self._samen:
+                self.con.commit()
             return True
         except sqlite3.IntegrityError:
             self.con.rollback()
             raise
         except sqlite3.Error as e:
             self.con.rollback()
+            self._mislukt = self._samen > 0
             self.probleem = f"Bewaren lukte niet ({e})."
             return False
+
+    @contextmanager
+    def samen(self):
+        """Alles wat in dit blok geschreven wordt, komt samen in de databank of helemaal niet (bv. een antwoord, zijn
+        punten en de stand van de reeks), ook als de computer net dan uitvalt. Mag in elkaar zitten."""
+        self._samen += 1
+        try:
+            yield
+        except BaseException:
+            self.con.rollback()
+            self._mislukt = self._samen > 1   # ook wat er in het buitenste blok nog volgt
+            raise
+        finally:
+            self._samen -= 1
+            if not self._samen:
+                mislukt, self._mislukt = self._mislukt, False
+                try:
+                    if mislukt:
+                        self.con.rollback()
+                    else:
+                        self.con.commit()
+                except sqlite3.Error as e:
+                    self.con.rollback()
+                    self.probleem = f"Bewaren lukte niet ({e})."
 
     def _lees(self, sql, waarden=()):
         """De rijen van een leesopdracht. Lukt lezen niet (bv. de databank is vergrendeld of beschadigd), dan een
@@ -384,6 +414,12 @@ class Opslag:
 
     def verwijder_algemeen(self, sleutel):
         self._schrijf("DELETE FROM algemeen WHERE sleutel = ?", (sleutel,))
+
+    def algemeen_met(self, begin):
+        """[(sleutel, waarde)] van alles waarvan de sleutel zo begint."""
+        rijen = self._lees("SELECT sleutel, waarde FROM algemeen WHERE substr(sleutel, 1, ?) = ? ORDER BY sleutel",
+                           (len(begin), begin))
+        return [(r[0], r[1]) for r in rijen]
 
     # ---- kinderen en instellingen ---------------------------------------------
 
@@ -526,10 +562,17 @@ class Opslag:
         return [dict(r) for r in rijen]
 
     def al_juist(self, kind_id, sleutel):
-        """Had dit kind deze exacte vraag ooit al juist? (dan levert ze geen punten meer op)"""
-        r = self._een("SELECT 1 FROM antwoorden WHERE kind_id = ? AND sleutel = ? AND juist = 1 LIMIT 1",
-                      (kind_id, sleutel))
+        """Had dit kind deze exacte vraag ooit al juist? (dan levert ze geen punten meer op). Niet in een reeks die
+        het liet vallen: daar kreeg het geen punten voor (sessie_vervalt)."""
+        begin = f"vervallen:{kind_id}:"
+        r = self._een("SELECT 1 FROM antwoorden WHERE kind_id = ? AND sleutel = ? AND juist = 1 AND sessie_id NOT IN "
+                      "(SELECT substr(sleutel, ?) FROM algemeen WHERE substr(sleutel, 1, ?) = ?) LIMIT 1",
+                      (kind_id, sleutel, len(begin) + 1, len(begin), begin))
         return r is not None
+
+    def sessie_vervalt(self, kind_id, sessie_id):
+        """De punten van deze sessie zijn niet uitbetaald: het kind liet de reeks vallen (kern/lopend.py)."""
+        self.zet_algemeen(f"vervallen:{kind_id}:{sessie_id}", klok.dag())
 
     # ---- punten en avatar --------------------------------------------------------------
 
@@ -708,6 +751,9 @@ class Opslag:
         """Wist een kind met al zijn gegevens (instellingen, sessies, antwoorden, opmerkingen)."""
         self._schrijf("DELETE FROM opmerkingen WHERE kind_id = ?", (kind_id,))
         self.verwijder_algemeen(f"laatste_oefening:{kind_id}")
+        for stuk in ("reeks", "stand", "vervallen"):   # de lopende reeksen (kern/lopend.py)
+            for sleutel, _ in self.algemeen_met(f"{stuk}:{kind_id}:"):
+                self.verwijder_algemeen(sleutel)
         self._schrijf("DELETE FROM kinderen WHERE id = ?", (kind_id,))
         if self.algemeen("laatste_kind") == kind_id:
             self._schrijf("DELETE FROM algemeen WHERE sleutel = 'laatste_kind'")

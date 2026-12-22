@@ -8,6 +8,9 @@ Regels (eerlijk en moeilijk te 'farmen'):
 - elke 5 juist op rij: +10; een reeks van 10 zonder fout: +20; een onderwerp beheerst in de herhaalbak: +15
 - een vraagstuk: dubbel (het is meer werk), −3 per tip (minstens 5), +5 zonder tip, +5 als het klad helemaal juist is;
   pas juist na een fout eerste antwoord: de helft
+- de punten van een reeks wachten in een pot tot de reeks af is (kern/lopend.py); laat het kind een reeks zelf vallen, dan
+  is haar pot weg. Vrij oefenen en Snelrekenen betalen meteen
+- een volle reeks in één keer afmaken (niet zelf gestopt): +5
 - een gewone oefening (de vaste werkwijze): −2 per tip (minstens 2), +2 als het klad helemaal juist is, pas juist na
   een tweede kans: de helft
 """
@@ -19,6 +22,7 @@ OP_RIJ = 5
 BONUS_OP_RIJ = 10
 BONUS_PERFECT = 20
 BONUS_BEHEERST = 15
+BONUS_IN_EEN_KEER = 5
 BONUS_TABEL = 5
 TIP_KOST = 3
 BONUS_ZONDER_TIP = 5

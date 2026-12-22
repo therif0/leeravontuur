@@ -7,7 +7,7 @@ from . import punten as P
 
 class Sessie:
     def __init__(self, opslag, kind_id, modus, vaardigheid, leerjaar, na_antwoord=None, eigen_leerjaar=None,
-                 punten=True):
+                 punten=True, pot=None):
         self.opslag = opslag
         self.kind_id = kind_id
         self.modus = modus
@@ -22,13 +22,20 @@ class Sessie:
         self.laatste_tijd_ms = 0
         self.eigen_leerjaar = eigen_leerjaar or leerjaar
         self.laatste_punten = 0   # punten voor het laatste antwoord (incl. bonus)
-        self.op_rij = 0           # aantal juist na elkaar
-        self.punten = 0           # totaal in deze sessie
+        self.pot = pot            # een lopende reeks (kern/lopend.py): haar punten wachten tot ze af is, of None
+        self.op_rij = pot.op_rij if pot else 0   # aantal juist na elkaar
+        self.punten = pot.pot if pot else 0      # totaal in deze sessie (of in de pot)
+        self.al_bezig = 0         # seconden die al naar de vraag gingen vóór het programma dichtging
         self.met_punten = punten  # False: geen punten (later een examen, kern/reeks.Hulp)
 
     def vraag_getoond(self):
         """Roep dit één keer op wanneer een nieuwe vraag verschijnt: daar start de tijdmeting."""
-        self._start = time.monotonic()
+        self._start = time.monotonic() - self.al_bezig
+        self.al_bezig = 0
+
+    def bezig(self):
+        """Zoveel seconden is het kind al bezig met deze vraag."""
+        return time.monotonic() - self._start if self._start is not None else 0
 
     def pauze(self, seconden):
         """Zoveel seconden tellen niet mee voor de vraag (bv. het kader "Wil je stoppen?", #33)."""
@@ -53,19 +60,25 @@ class Sessie:
             p = 0
         self.op_rij = self.op_rij + 1 if juist else 0
         if p:
-            self.opslag.punten_bij(self.kind_id, p, reden, sleutel)
+            self._boek(p, reden, sleutel)
         if juist and self.met_punten and self.op_rij % P.OP_RIJ == 0:
-            self.opslag.punten_bij(self.kind_id, P.BONUS_OP_RIJ, f"{self.op_rij} juist op rij")
+            self._boek(P.BONUS_OP_RIJ, f"{self.op_rij} juist op rij")
             p += P.BONUS_OP_RIJ
         self.laatste_punten = p
         self.punten += p
         if self.na_antwoord:
             self.na_antwoord()
 
+    def _boek(self, punten, reden, sleutel=None):
+        if self.pot is not None:
+            self.pot.boek(punten, reden, sleutel)
+        else:
+            self.opslag.punten_bij(self.kind_id, punten, reden, sleutel)
+
     def bonus(self, punten, reden):
         if not self.met_punten:
             return
-        self.opslag.punten_bij(self.kind_id, punten, reden)
+        self._boek(punten, reden)
         self.punten += punten
 
     def sluit(self):
