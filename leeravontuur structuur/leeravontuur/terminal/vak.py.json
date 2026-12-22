@@ -3,33 +3,26 @@
  "path": "leeravontuur/terminal/vak.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 84,
- "source_sha256": "da3cc34c7de2c8985e5936eb5d6212af0b185e4f17683675e74cc39fac32dff3",
+ "lines": 98,
+ "source_sha256": "d8249a919f9cecc815139615af9343ac562b119427852db7f7411d2f604c87b7",
  "purpose": "A bordered panel with a title in the border, like btop: the building block of the new screens (werk/schermen.md).",
  "details": "Display only; what is inside a panel the screen draws itself within the border. teken draws the border (the panel the child types in gets the focus role), the title top left, a text top right and a key in the bottom border (clickable, same action as the key); lijst draws coloured lines from a top line, cut to the width; scroll_rand adds clickable PgUp/PgDn marks when not everything fits; scroll_stap turns PgUp, PgDn or the wheel into a new top line. In ASCII mode the border characters become + - |.",
  "module_docstring": "Een vak met een rand en een titel in de rand, zoals btop: de bouwsteen van de schermen 1.0 (werk/afgewerkt/schermen.md).",
  "imports": [
-  {"module": "curses", "names": [], "alias": null, "line": 11, "resolves_to": [], "internal": false}
+  {"module": "curses", "names": [], "alias": null, "line": 12, "resolves_to": [], "internal": false}
  ],
  "imported_by": [
   "leeravontuur/terminal/leestekst.py",
-  "leeravontuur/terminal/oefenaar.py",
   "leeravontuur/terminal/oefenscherm.py",
+  "leeravontuur/terminal/scherm.py",
   "leeravontuur/terminal/taalvakken.py",
   "leeravontuur/terminal/vraag_gewoon.py",
   "leeravontuur/terminal/vraag_object.py",
-  "leeravontuur/terminal/vraagstukvakken.py"
+  "leeravontuur/terminal/vraagstukvakken.py",
+  "tests/test_bladeren.py"
  ],
  "module_calls": [],
- "constants": [
-  {
-   "name": "SCROLL_TEKST",
-   "line": 13,
-   "value_type": "Constant",
-   "value_preview": "'PgUp PgDn'",
-   "explanation": "The text of the scroll mark."
-  }
- ],
+ "constants": [],
  "registries": [],
  "classes": [],
  "functions": [
@@ -37,7 +30,7 @@
    "name": "label",
    "qualname": "label",
    "kind": "function",
-   "lines": [16, 21],
+   "lines": [15, 20],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -54,7 +47,7 @@
    "unresolved_calls": [
     {
      "expr": "s.put",
-     "lines": [18, 19, 20],
+     "lines": [17, 18, 19],
      "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
      "candidates_count": 2
     }
@@ -62,15 +55,15 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/vak.py::scroll_rand", "lines": [71]},
-    {"caller": "leeravontuur/terminal/vak.py::teken", "lines": [35, 37, 40]}
+    {"caller": "leeravontuur/terminal/vak.py::blad_rand", "lines": [88]},
+    {"caller": "leeravontuur/terminal/vak.py::teken", "lines": [34, 36, 39]}
    ]
   },
   {
    "name": "teken",
    "qualname": "teken",
    "kind": "function",
-   "lines": [24, 42],
+   "lines": [23, 41],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -89,18 +82,18 @@
    "docstring": "De rand van (y, x) tot (y + h - 1, x + w - 1). titel = links in de bovenrand, rechts = rechts in de bovenrand (valt weg als het niet past), onder = een toets rechts in de onderrand, klikbaar met actie (dezelfde als de toets).",
    "explanation": "Draws a panel border from (y, x) with height h and width w, a title, a right-hand caption (dropped if no room) and a clickable key in the bottom border; the focus panel uses the focus border role.",
    "calls": [
-    {"target": "leeravontuur/terminal/vak.py::label", "lines": [35, 37, 40]}
+    {"target": "leeravontuur/terminal/vak.py::label", "lines": [34, 36, 39]}
    ],
    "unresolved_calls": [
     {
      "expr": "s.put",
-     "lines": [30, 32, 33, 34],
+     "lines": [29, 31, 32, 33],
      "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
      "candidates_count": 2
     },
     {
      "expr": "s.zones.voeg",
-     "lines": [42],
+     "lines": [41],
      "candidates": [
       "leeravontuur/kern/lopend.py::Lopend.voeg",
       "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -113,28 +106,28 @@
    "external_calls": ["len", "range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [221]},
-    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_tekstvak", "lines": [280]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje", "lines": [141]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_reeks", "lines": [103]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_scherm", "lines": [90]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [131]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak", "lines": [161]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [192]},
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [241]},
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_tekstvak", "lines": [295]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje", "lines": [171]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_reeks", "lines": [102]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_scherm", "lines": [89]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [162]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak", "lines": [191]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [222]},
     {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [74]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [495]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [496]},
     {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [547, 564, 575]},
     {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [205]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [391]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_stappenvak", "lines": [318]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [390]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_stappenvak", "lines": [317]},
     {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [210]},
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_klad",
-     "lines": [266]
+     "lines": [265]
     },
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_na",
-     "lines": [334, 346]
+     "lines": [333, 345]
     }
    ]
   },
@@ -142,42 +135,41 @@
    "name": "lijst",
    "qualname": "lijst",
    "kind": "function",
-   "lines": [45, 51],
+   "lines": [44, 47],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y", "kind": "positional", "default": null, "annotation": null},
     {"name": "x", "kind": "positional", "default": null, "annotation": null},
     {"name": "h", "kind": "positional", "default": null, "annotation": null},
     {"name": "w", "kind": "positional", "default": null, "annotation": null},
-    {"name": "regels", "kind": "positional", "default": null, "annotation": null},
-    {"name": "top", "kind": "positional", "default": "0", "annotation": null}
+    {"name": "regels", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "Regels (tekst, rol) in een vlak van h rijen en w kolommen, vanaf regel top (begrensd zodat het vlak vol staat). Geeft (top, meer_boven, meer_onder).",
-   "explanation": "Draws lines (text, role) in an area from a top line, clamped so the area is full; returns (top, more above, more below).",
+   "docstring": "Regels (tekst, rol) in een vlak van h rijen en w kolommen.",
+   "explanation": "Lines with roles in an area.",
    "calls": [],
    "unresolved_calls": [
     {
      "expr": "s.put",
-     "lines": [50],
+     "lines": [47],
      "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
      "candidates_count": 2
     }
    ],
-   "external_calls": ["enumerate", "len", "max", "min"],
+   "external_calls": ["enumerate"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [133]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak", "lines": [162]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [200]}
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [165]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak", "lines": [192]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [234]}
    ]
   },
   {
    "name": "melding_hint",
    "qualname": "melding_hint",
    "kind": "function",
-   "lines": [54, 63],
+   "lines": [50, 59],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -195,7 +187,7 @@
    "unresolved_calls": [
     {
      "expr": "s.put",
-     "lines": [60, 62],
+     "lines": [56, 58],
      "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
      "candidates_count": 2
     }
@@ -203,39 +195,72 @@
    "external_calls": ["enumerate", "len", "max"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [232]},
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [253]},
     {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [83]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [358]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [359]},
     {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [188]},
     {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [231]}
    ]
   },
   {
-   "name": "scroll_rand",
-   "qualname": "scroll_rand",
+   "name": "blad_tekst",
+   "qualname": "blad_tekst",
    "kind": "function",
-   "lines": [66, 73],
+   "lines": [62, 68],
+   "params": [
+    {"name": "nr", "kind": "positional", "default": null, "annotation": null},
+    {"name": "aantal", "kind": "positional", "default": null, "annotation": null},
+    {"name": "toetsen", "kind": "positional", "default": "True", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(links, midden, rechts) van de aanduiding \"◀ PgUp pagina 2 van 3 PgDn ▶\"; op de eerste pagina geen ◀, op de laatste geen ▶ (de plaats blijft leeg, zodat er niets verspringt). toetsen = False: alleen de pijlen, voor een tweede vak op hetzel…",
+   "explanation": "The three parts of '◀ PgUp  pagina 2 van 3  PgDn ▶'; blank where there is no page.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [671]},
+    {"caller": "leeravontuur/terminal/vak.py::blad_rand", "lines": [86]},
+    {"caller": "leeravontuur/terminal/vak.py::blad_teken", "lines": [73]},
+    {
+     "caller": "tests/test_bladeren.py::TestAanduiding.test_overal_even_breed_en_alleen_pijlen_die_iets_doen",
+     "lines": [64, 65, 66, 67]
+    }
+   ]
+  },
+  {
+   "name": "blad_teken",
+   "qualname": "blad_teken",
+   "kind": "function",
+   "lines": [71, 81],
    "params": [
     {"name": "s", "kind": "positional", "default": null, "annotation": null},
     {"name": "y", "kind": "positional", "default": null, "annotation": null},
     {"name": "x", "kind": "positional", "default": null, "annotation": null},
-    {"name": "h", "kind": "positional", "default": null, "annotation": null},
-    {"name": "w", "kind": "positional", "default": null, "annotation": null},
-    {"name": "boven", "kind": "positional", "default": null, "annotation": null},
-    {"name": "onder", "kind": "positional", "default": null, "annotation": null},
-    {"name": "rand", "kind": "positional", "default": "'rand'", "annotation": null}
+    {"name": "naam", "kind": "positional", "default": null, "annotation": null},
+    {"name": "nr", "kind": "positional", "default": null, "annotation": null},
+    {"name": "aantal", "kind": "positional", "default": null, "annotation": null},
+    {"name": "toetsen", "kind": "positional", "default": "True", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "▲ ▼ PgUp PgDn rechts in de onderrand van een vak (y, x, h, w); PgUp en PgDn zijn klikbaar (dezelfde actie als de toets). Alleen tekenen als er iets te scrollen is.",
-   "explanation": "Draws the scroll marks and registers click zones for PgUp and PgDn in the bottom border.",
+   "docstring": "De aanduiding vanaf (y, x), overal dezelfde: ◀ en ▶ zijn klikbaar ((\"blad\", naam, -1 of 1)).",
+   "explanation": "Draws that label with clickable arrows, the same everywhere.",
    "calls": [
-    {"target": "leeravontuur/terminal/vak.py::label", "lines": [71]}
+    {"target": "leeravontuur/terminal/vak.py::blad_tekst", "lines": [73]}
    ],
    "unresolved_calls": [
     {
+     "expr": "s.put",
+     "lines": [74, 75, 77],
+     "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+     "candidates_count": 2
+    },
+    {
      "expr": "s.zones.voeg",
-     "lines": [72, 73],
+     "lines": [79, 81],
      "candidates": [
       "leeravontuur/kern/lopend.py::Lopend.voeg",
       "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -248,31 +273,58 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_tekstvak", "lines": [296]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek", "lines": [136]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [204]}
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [671]},
+    {"caller": "leeravontuur/terminal/vak.py::blad_rand", "lines": [89]}
    ]
   },
   {
-   "name": "scroll_stap",
-   "qualname": "scroll_stap",
+   "name": "blad_rand",
+   "qualname": "blad_rand",
    "kind": "function",
-   "lines": [76, 84],
+   "lines": [84, 89],
    "params": [
-    {"name": "k", "kind": "positional", "default": null, "annotation": null},
-    {"name": "top", "kind": "positional", "default": null, "annotation": null},
-    {"name": "plaats", "kind": "positional", "default": null, "annotation": null}
+    {"name": "s", "kind": "positional", "default": null, "annotation": null},
+    {"name": "r", "kind": "positional", "default": null, "annotation": null},
+    {"name": "naam", "kind": "positional", "default": null, "annotation": null},
+    {"name": "nr", "kind": "positional", "default": null, "annotation": null},
+    {"name": "aantal", "kind": "positional", "default": null, "annotation": null},
+    {"name": "toetsen", "kind": "positional", "default": "True", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "De nieuwe top na een toets (PgUp, PgDn) of het scrollwiel ((\"scroll\", 1) of (\"scroll\", -1)), of None als het geen scrolltoets is.",
-   "explanation": "The new top line after PgUp, PgDn or the wheel, or None when the key does not scroll.",
-   "calls": [],
+   "docstring": "De aanduiding rechts in de onderrand van het vak r.",
+   "explanation": "The label in the bottom border of a panel.",
+   "calls": [
+    {"target": "leeravontuur/terminal/vak.py::blad_teken", "lines": [89]},
+    {"target": "leeravontuur/terminal/vak.py::blad_tekst", "lines": [86]},
+    {"target": "leeravontuur/terminal/vak.py::label", "lines": [88]}
+   ],
    "unresolved_calls": [],
-   "external_calls": ["isinstance"],
+   "external_calls": ["map", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.vraag_lus", "lines": [222, 225]}
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.pagina", "lines": [128]}
+   ]
+  },
+  {
+   "name": "blad_stap",
+   "qualname": "blad_stap",
+   "kind": "function",
+   "lines": [92, 98],
+   "params": [
+    {"name": "k", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Hoeveel pagina's verder: PgDn of het wieltje omlaag = 1, PgUp of omhoog = -1; een andere toets: None.",
+   "explanation": "How many pages a key or the wheel turns, or None.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.blader", "lines": [137]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [679]}
    ]
   }
  ]

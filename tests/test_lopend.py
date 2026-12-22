@@ -268,6 +268,16 @@ class TestVerder(Scherm):
         self.assertEqual(self.standen(), [])
         self.assertEqual(len(self.o.antwoorden(self.kind)), 10)
 
+    def test_de_tekst_ligt_open_op_dezelfde_pagina(self):
+        """Weg terwijl het kind op pagina 3 van een leestekst zit (gebladerd met een toets en een klik): ook na Verder
+        pagina 3 (1.4.2)."""
+        from leeravontuur.kern.taal import lezen as LZ
+        t = LZ.tekst("l5_bever")
+        vragen = [(LZ.TEKSTEN_LEZEN, LZ.TEKSTEN_LEZEN.vraag(t, q, random.Random(0))) for q in t["vragen"]]
+        self.doe([*naar(H.TAFELS.id, "Enter"), curses.KEY_NPAGE, ("klik_op", ("blad", "tekst", 1))], vragen)
+        scherm, _ = self.doe(VERDER, vragen)
+        self.assertIn("pagina 3 van 4", [b for b in scherm.beelden if "De bever is terug" in b][-1])
+
     def test_weg_na_het_nakijken_vraagt_dezelfde_vraag_niet_opnieuw(self):
         self.doe([*TAFELS, *antwoorden(2), *"28", OK])   # vraag 3 nagekeken, nog niet op Enter
         scherm, _ = self.doe(VERDER)

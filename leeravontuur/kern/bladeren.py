@@ -1,4 +1,4 @@
-"""Bladeren (1.4.2, werk/bladeren.md): wat het kind leest, staat op pagina's, overal op dezelfde manier.
+"""Bladeren (1.4.2, werk/afgewerkt/bladeren.md): wat het kind leest, staat op pagina's, overal op dezelfde manier.
 
 Een pagina toont hele stukken: een alinea, een kopje met zijn regels, een fout met haar uitleg. `paginas` zoekt de beste
 verdeling: eerst zo weinig mogelijk stukken doorknippen, dan zo weinig mogelijk pagina's, dan pagina's die ongeveer even

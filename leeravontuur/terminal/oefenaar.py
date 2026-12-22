@@ -18,7 +18,6 @@ from ..kern.frans import taalniveau as FT
 from ..kern.klad import analyseer
 from ..kern.rapporten import seconden
 from ..kern.werkwijze import BEWAARD, LOF, MEER_HULP, tip_titel
-from . import vak
 from .oefenscherm import OefenScherm
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, NIETS, TAAL, TerugNaar, Vergrendeld, teken_van
 from .schermen.reeksen import haal, maak_plaats

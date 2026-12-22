@@ -3,8 +3,8 @@
  "path": "tests/test_pdca_herstel.py",
  "kind": "test",
  "layer": "tests",
- "lines": 132,
- "source_sha256": "db30d22b9ac16cc825a016c354eb263adb0735a67587927c432a000ca595ae24",
+ "lines": 134,
+ "source_sha256": "450343ff2c264832e469d8d2e8dbbe3b08b050d7614493d94f0c0ec34a80d4ec",
  "purpose": "Tests PDCA module 6 (0.99.7): #187 no calculation twice, #191 the time never alone on a line and ei/ij, #189 the explanation scrolls.",
  "details": "Kern tests for the why without a repeated calculation and the text fixes; nepscherm tests with a fixed long explanation that scrolls by arrow, PgDn, wheel and click.",
  "module_docstring": "PDCA module 6 (0.99.7): de kleine issues uit de PDCA (#187, #191, #189).",
@@ -58,7 +58,7 @@
  "module_calls": [
   {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["unittest.main"], "dynamic": []},
   {
-   "scope": "<class TestUitlegScrolt>",
+   "scope": "<class TestUitlegBladert>",
    "calls": [],
    "unresolved_calls": [],
    "external_calls": ["range"],
@@ -234,13 +234,13 @@
    ]
   },
   {
-   "name": "TestUitlegScrolt",
-   "qualname": "TestUitlegScrolt",
-   "lines": [96, 128],
+   "name": "TestUitlegBladert",
+   "qualname": "TestUitlegBladert",
+   "lines": [96, 130],
    "bases": ["Basis"],
    "decorators": [],
-   "docstring": "#189: een lange uitleg na het nakijken eindigde op 80×24 op \"…\"; nu scrolt het vak \"Wat ging er mis?\" zoals de Leerstof (PgUp, PgDn, het wiel, een klik op PgUp/PgDn in de rand).",
-   "explanation": "#189.",
+   "docstring": "#189: een lange uitleg na het nakijken eindigde op 80×24 op \"…\"; nu blader je in het vak \"Wat ging er mis?\", zoals in de Leerstof (1.4.2: overal pagina's).",
+   "explanation": "A long explanation is read by pages (#189).",
    "attributes": [
     {
      "name": "LANG",
@@ -253,7 +253,7 @@
    "methods": [
     {
      "name": "speel_fout",
-     "qualname": "TestUitlegScrolt.speel_fout",
+     "qualname": "TestUitlegBladert.speel_fout",
      "kind": "method",
      "lines": [102, 110],
      "params": [
@@ -263,7 +263,7 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Answers a fixed question wrong twice with a long explanation and returns the frames.",
+     "explanation": "Checks: speel fout.",
      "calls": [],
      "unresolved_calls": [
       {
@@ -291,27 +291,27 @@
      "dynamic": [],
      "called_by": [
       {
-       "caller": "tests/test_pdca_herstel.py::TestUitlegScrolt.test_eerst_het_begin_met_pijl_omlaag",
+       "caller": "tests/test_pdca_herstel.py::TestUitlegBladert.test_eerst_het_begin_met_pijl_omlaag",
        "lines": [113]
       },
-      {"caller": "tests/test_pdca_herstel.py::TestUitlegScrolt.test_pgdn_toont_het_einde", "lines": [120]},
-      {"caller": "tests/test_pdca_herstel.py::TestUitlegScrolt.test_wiel_en_klik", "lines": [125]}
+      {"caller": "tests/test_pdca_herstel.py::TestUitlegBladert.test_pgdn_toont_het_einde", "lines": [121]},
+      {"caller": "tests/test_pdca_herstel.py::TestUitlegBladert.test_wiel_en_klik", "lines": [127]}
      ]
     },
     {
      "name": "test_eerst_het_begin_met_pijl_omlaag",
-     "qualname": "TestUitlegScrolt.test_eerst_het_begin_met_pijl_omlaag",
+     "qualname": "TestUitlegBladert.test_eerst_het_begin_met_pijl_omlaag",
      "kind": "method",
-     "lines": [112, 117],
+     "lines": [112, 118],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "First the beginning, with ▼ in the border.",
+     "explanation": "Checks: eerst het begin met pijl omlaag.",
      "calls": [
-      {"target": "tests/test_pdca_herstel.py::TestUitlegScrolt.speel_fout", "lines": [113]}
+      {"target": "tests/test_pdca_herstel.py::TestUitlegBladert.speel_fout", "lines": [113]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertNotIn"],
@@ -320,38 +320,38 @@
     },
     {
      "name": "test_pgdn_toont_het_einde",
-     "qualname": "TestUitlegScrolt.test_pgdn_toont_het_einde",
+     "qualname": "TestUitlegBladert.test_pgdn_toont_het_einde",
      "kind": "method",
-     "lines": [119, 122],
+     "lines": [120, 124],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "PgDn shows the end.",
+     "explanation": "Checks: pgdn toont het einde.",
      "calls": [
-      {"target": "tests/test_pdca_herstel.py::TestUitlegScrolt.speel_fout", "lines": [120]}
+      {"target": "tests/test_pdca_herstel.py::TestUitlegBladert.speel_fout", "lines": [121]}
      ],
      "unresolved_calls": [],
-     "external_calls": [".assertIn"],
+     "external_calls": [".assertIn", ".assertNotIn"],
      "dynamic": [],
      "called_by": []
     },
     {
      "name": "test_wiel_en_klik",
-     "qualname": "TestUitlegScrolt.test_wiel_en_klik",
+     "qualname": "TestUitlegBladert.test_wiel_en_klik",
      "kind": "method",
-     "lines": [124, 128],
+     "lines": [126, 130],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "The wheel and a click scroll too.",
+     "explanation": "Checks: wiel en klik.",
      "calls": [
-      {"target": "tests/test_pdca_herstel.py::TestUitlegScrolt.speel_fout", "lines": [125]}
+      {"target": "tests/test_pdca_herstel.py::TestUitlegBladert.speel_fout", "lines": [127]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertTrue", "any"],

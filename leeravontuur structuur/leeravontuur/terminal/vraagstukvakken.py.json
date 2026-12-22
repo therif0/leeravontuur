@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/vraagstukvakken.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 436,
- "source_sha256": "072414172d589e3bab3996ad162c6223b3a423c8c98dd620d00f1aad1e04dd77",
+ "lines": 434,
+ "source_sha256": "130c2ec6c396ffe85b0d74addefb214bec1c01ea2018eabd95ee4e0b6acd67a1",
  "purpose": "Word problems in panels: Oplossen, Speurneus and Schatten en controleren.",
  "details": "VraagstukVakken is a mixin of the Oefenaar. _stel_vraagstuk runs the question on Oefenaar.vraag_lus; teken_vraagstuk draws Vraag (the story), the scratch pad for step 3, the Stappen panel, Tip, spiekbrief and buddy. While Oplossen is busy and a Klad panel is shown (beside or under Vraag), its message (melding) is drawn at the bottom of Klad instead of in Vraag (#102, 0.44.1), so it is never cut off. The input objects are in vraagstuk.py, speurneus.py and schatten.py.",
  "module_docstring": "Schermen 1.0, fase 5: de vraagstukken in vakken (werk/afgewerkt/vraagstukken-scherm.md): Oplossen (5a), Speurneus en Schatten en controleren (5b). Een mengklasse voor de Oefenaar (terminal/oefenaar.py).",
@@ -162,14 +162,14 @@
   {
    "name": "VraagstukVakken",
    "qualname": "VraagstukVakken",
-   "lines": [61, 436],
+   "lines": [61, 434],
    "bases": [],
    "decorators": [],
    "docstring": "Voor de Oefenaar (mengklasse): _stel_vraagstuk (de lus) en teken_vraagstuk (de vakken).",
    "explanation": "Mixin for Oefenaar: _stel_vraagstuk (the loop) and teken_vraagstuk (the panels).",
    "attributes": [
-    {"name": "herkansing", "line": 83, "scope": "instance", "value_preview": null},
-    {"name": "spiek_zicht", "line": 238, "scope": "instance", "value_preview": null}
+    {"name": "blad", "line": 82, "scope": "instance", "value_preview": null},
+    {"name": "herkansing", "line": 83, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -321,7 +321,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [367]},
+      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [366]},
       {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [172]}
      ]
     },
@@ -371,7 +371,7 @@
      "name": "teken_vraagstuk",
      "qualname": "VraagstukVakken.teken_vraagstuk",
      "kind": "method",
-     "lines": [169, 260],
+     "lines": [169, 259],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -398,29 +398,29 @@
      "explanation": "Draws the Oplossen screen; decides whether the Klad panel is beside or under Vraag and whether the message goes into Klad, and reserves its rows.",
      "calls": [
       {"target": "leeravontuur/kern/verhaal.py::regels", "lines": [179]},
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [195, 200, 201, 203, 205, 206, 243]},
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [195, 200, 201, 203, 205, 206, 242]},
       {"target": "leeravontuur/terminal/indeling.py::verdeel", "lines": [197, 208]},
       {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [237]},
       {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [233]},
       {"target": "leeravontuur/terminal/vak.py::melding_hint", "lines": [231]},
       {"target": "leeravontuur/terminal/vak.py::teken", "lines": [210]},
-      {"target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.groei_tip", "lines": [241]},
+      {"target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.groei_tip", "lines": [240]},
       {"target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.klad_melding", "lines": [186]},
-      {"target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_stappenvak", "lines": [254]},
+      {"target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_stappenvak", "lines": [253]},
       {
        "target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_klad",
-       "lines": [245]
+       "lines": [244]
       },
       {
        "target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_na",
-       "lines": [249]
+       "lines": [248]
       },
       {"target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraag_rijen", "lines": [183]},
       {
        "target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_indeling",
        "lines": [172]
       },
-      {"target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_tip", "lines": [240]}
+      {"target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_tip", "lines": [239]}
      ],
      "unresolved_calls": [
       {
@@ -472,7 +472,7 @@
       },
       {
        "expr": "s.cursor",
-       "lines": [258, 260],
+       "lines": [257, 259],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -499,7 +499,7 @@
       },
       {
        "expr": "self.teken_maatje",
-       "lines": [256],
+       "lines": [255],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje"],
        "candidates_count": 1
       },
@@ -511,13 +511,13 @@
       },
       {
        "expr": "self.teken_spiek",
-       "lines": [252],
+       "lines": [251],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_tipvak",
-       "lines": [247],
+       "lines": [246],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak"],
        "candidates_count": 1
       },
@@ -536,7 +536,7 @@
      "name": "teken_vraagstuk_klad",
      "qualname": "VraagstukVakken.teken_vraagstuk_klad",
      "kind": "method",
-     "lines": [262, 278],
+     "lines": [261, 277],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "obj", "kind": "positional", "default": null, "annotation": null},
@@ -547,20 +547,20 @@
      "docstring": "Stap 3: het klad in een vak (Tab in de rand); een klik in het vak = naar het klad.",
      "explanation": "Step 3: the scratch pad in a panel (a click in it goes to the scratch pad); the message of Oplossen at the bottom of the panel, keeping at least 2 rows for the klad.",
      "calls": [
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [266]},
-      {"target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.klad_melding", "lines": [271]}
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [265]},
+      {"target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.klad_melding", "lines": [270]}
      ],
      "unresolved_calls": [
-      {"expr": "obj.kb.teken", "lines": [276], "candidates": [], "candidates_count": 16},
+      {"expr": "obj.kb.teken", "lines": [275], "candidates": [], "candidates_count": 16},
       {
        "expr": "s.put",
-       "lines": [275],
+       "lines": [274],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.zones.voeg",
-       "lines": [267],
+       "lines": [266],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -573,14 +573,14 @@
      "external_calls": ["enumerate", "len", "max"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [245]}
+      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [244]}
      ]
     },
     {
      "name": "klad_melding",
      "qualname": "VraagstukVakken.klad_melding",
      "kind": "staticmethod",
-     "lines": [281, 283],
+     "lines": [280, 282],
      "params": [
       {"name": "obj", "kind": "positional", "default": null, "annotation": null},
       {"name": "klad_w", "kind": "positional", "default": null, "annotation": null}
@@ -590,7 +590,7 @@
      "docstring": "De melding van Oplossen, afgebroken op de breedte van het vak Klad (de rand en een spatie aan elke kant).",
      "explanation": "The message of Oplossen wrapped to the width of the Klad panel (border and a space on each side).",
      "calls": [
-      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [283]}
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [282]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -599,7 +599,7 @@
       {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [186]},
       {
        "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_klad",
-       "lines": [271]
+       "lines": [270]
       }
      ]
     },
@@ -607,7 +607,7 @@
      "name": "vraagstuk_tip",
      "qualname": "VraagstukVakken.vraagstuk_tip",
      "kind": "method",
-     "lines": [285, 298],
+     "lines": [284, 297],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "obj", "kind": "positional", "default": null, "annotation": null},
@@ -619,21 +619,21 @@
      "docstring": "Wat in het vak Tip komt: (titel, knop in de rand, tekst, rol); de tips van het vraagstuk, \"Tip n van 4\".",
      "explanation": "What goes in the Tip panel: the word problem's tips as 'Tip n van 4'.",
      "calls": [
-      {"target": "leeravontuur/kern/werkwijze.py::tip_titel", "lines": [298]},
-      {"target": "leeravontuur/kern/werkwijze.py::tip_zonder_nummer", "lines": [291]}
+      {"target": "leeravontuur/kern/werkwijze.py::tip_titel", "lines": [297]},
+      {"target": "leeravontuur/kern/werkwijze.py::tip_zonder_nummer", "lines": [290]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [240]}
+      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [239]}
      ]
     },
     {
      "name": "groei_tip",
      "qualname": "VraagstukVakken.groei_tip",
      "kind": "staticmethod",
-     "lines": [301, 313],
+     "lines": [300, 312],
      "params": [
       {"name": "tip_r", "kind": "positional", "default": null, "annotation": null},
       {"name": "spiek_r", "kind": "positional", "default": null, "annotation": null},
@@ -644,22 +644,22 @@
      "docstring": "Past de tip niet in het vak Tip, dan groeit het vak in de spiekbrief: die krimpt, of valt weg als er minder dan SPIEK_MIN rijen zouden overblijven. Geeft (tip, spiekbrief).",
      "explanation": "When the tip does not fit, the Tip panel grows into the spiekbrief, which shrinks or disappears.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [311, 312, 313]},
-      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [306]}
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [310, 311, 312]},
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [305]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [414]},
-      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [241]}
+      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [412]},
+      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [240]}
      ]
     },
     {
      "name": "teken_stappenvak",
      "qualname": "VraagstukVakken.teken_stappenvak",
      "kind": "method",
-     "lines": [315, 322],
+     "lines": [314, 321],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "obj", "kind": "positional", "default": null, "annotation": null},
@@ -671,13 +671,13 @@
      "docstring": "Rechts: de 4 stappen (✔ gedaan, ▸ nu) met eronder kort wat er al is; een klik = naar die stap.",
      "explanation": "The right panel with the 4 steps; a click goes to that step.",
      "calls": [
-      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [320]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [318]}
+      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [319]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [317]}
      ],
      "unresolved_calls": [
       {
        "expr": "obj.stappen_regels",
-       "lines": [319],
+       "lines": [318],
        "candidates": [
         "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.stappen_regels",
         "leeravontuur/terminal/speurneus.py::SpeurInvoer.stappen_regels",
@@ -690,13 +690,13 @@
       },
       {
        "expr": "s.put",
-       "lines": [320],
+       "lines": [319],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.zones.voeg",
-       "lines": [322],
+       "lines": [321],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -709,15 +709,15 @@
      "external_calls": ["enumerate"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [433]},
-      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [254]}
+      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [431]},
+      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [253]}
      ]
     },
     {
      "name": "teken_vraagstuk_na",
      "qualname": "VraagstukVakken.teken_vraagstuk_na",
      "kind": "method",
-     "lines": [324, 359],
+     "lines": [323, 358],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -736,35 +736,35 @@
      "docstring": "Na het nakijken: Jouw klad naast Zo kan het, daaronder de uitleg en (waar er plaats is) de spiekbrief. In een examen alleen Jouw klad (de tekens van het klad zag het kind al tijdens het rekenen).",
      "explanation": "After checking: the child's scratch next to 'Zo kan het', the explanation and the spiekbrief where it fits.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [337]},
-      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::antwoordzin", "lines": [350]},
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [356, 359]},
-      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [336, 342, 348]},
-      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [353]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [334, 346]}
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::analyseer_klad", "lines": [336]},
+      {"target": "leeravontuur/kern/wiskunde/vraagstukken.py::antwoordzin", "lines": [349]},
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [355, 358]},
+      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [335, 341, 347]},
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [352]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [333, 345]}
      ],
      "unresolved_calls": [
       {
        "expr": "kb.merk",
-       "lines": [341],
+       "lines": [340],
        "candidates": ["leeravontuur/terminal/kladblad.py::Kladblad.merk"],
        "candidates_count": 1
       },
       {
        "expr": "s.put",
-       "lines": [336, 342, 343, 348],
+       "lines": [335, 341, 342, 347],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "self.teken_spiek",
-       "lines": [359],
+       "lines": [358],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_uitleg",
-       "lines": [356],
+       "lines": [355],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg"],
        "candidates_count": 1
       }
@@ -772,14 +772,14 @@
      "external_calls": ["any", "enumerate", "isinstance", "len", "list", "max", "min", "range", "sum"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [249]}
+      {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [248]}
      ]
     },
     {
      "name": "teken_keuzevraag",
      "qualname": "VraagstukVakken.teken_keuzevraag",
      "kind": "method",
-     "lines": [361, 436],
+     "lines": [360, 434],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -805,30 +805,30 @@
      "docstring": "De Speurneus en een keuzevraag (Schatten en controleren, 5b): Vraag (het verhaal en de keuzes), Tip, de spiekbrief; rechts het maatje, bij de Speurneus met Stappen. Na het nakijken: de uitleg in plaats van Tip.",
      "explanation": "Draws Speurneus and Schatten en controleren: Vraag with story and choices, Tip, spiekbrief, buddy.",
      "calls": [
-      {"target": "leeravontuur/kern/verhaal.py::regels", "lines": [372]},
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [422, 424, 426]},
-      {"target": "leeravontuur/terminal/indeling.py::verdeel", "lines": [390]},
-      {"target": "leeravontuur/terminal/tekst.py::hint_regels", "lines": [373]},
-      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [374, 377, 419]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [391]},
-      {"target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.groei_tip", "lines": [414]},
+      {"target": "leeravontuur/kern/verhaal.py::regels", "lines": [371]},
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [420, 422, 424]},
+      {"target": "leeravontuur/terminal/indeling.py::verdeel", "lines": [389]},
+      {"target": "leeravontuur/terminal/tekst.py::hint_regels", "lines": [372]},
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [373, 376, 417]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [390]},
+      {"target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.groei_tip", "lines": [412]},
       {
        "target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag.hoogte",
-       "lines": [384, 386, 390]
+       "lines": [383, 385, 389]
       },
-      {"target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_stappenvak", "lines": [433]},
+      {"target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_stappenvak", "lines": [431]},
       {
        "target": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_indeling",
-       "lines": [367]
+       "lines": [366]
       },
-      {"target": "leeravontuur/terminal/vraagstukvakken.py::teken_verhaal", "lines": [393]},
-      {"target": "leeravontuur/terminal/vraagstukvakken.py::vraag_vanaf", "lines": [393]}
+      {"target": "leeravontuur/terminal/vraagstukvakken.py::teken_verhaal", "lines": [392]},
+      {"target": "leeravontuur/terminal/vraagstukvakken.py::vraag_vanaf", "lines": [392]}
      ],
      "unresolved_calls": [
-      {"expr": "obj.hulp", "lines": [410], "candidates": [], "candidates_count": 12},
+      {"expr": "obj.hulp", "lines": [408], "candidates": [], "candidates_count": 12},
       {
        "expr": "obj.plaats",
-       "lines": [371],
+       "lines": [370],
        "candidates": [
         "leeravontuur/kern/modellen.py::Rooster.plaats",
         "leeravontuur/terminal/invoer.py::Plaats.plaats",
@@ -839,7 +839,7 @@
       },
       {
        "expr": "obj.vak_regels",
-       "lines": [380, 387],
+       "lines": [379, 386],
        "candidates": [
         "leeravontuur/terminal/schatten.py::KeuzeInvoer.vak_regels",
         "leeravontuur/terminal/speurneus.py::SpeurInvoer.vak_regels"
@@ -848,7 +848,7 @@
       },
       {
        "expr": "s.cursor",
-       "lines": [436],
+       "lines": [434],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -858,13 +858,13 @@
       },
       {
        "expr": "s.put",
-       "lines": [397, 404],
+       "lines": [396, 403],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.zones.voeg",
-       "lines": [399],
+       "lines": [398],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -875,37 +875,37 @@
       },
       {
        "expr": "self.teken_maatje",
-       "lines": [435],
+       "lines": [433],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_reeks",
-       "lines": [388],
+       "lines": [387],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_reeks"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_spiek",
-       "lines": [431],
+       "lines": [429],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_tipvak",
-       "lines": [416],
+       "lines": [414],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_uitleg",
-       "lines": [422],
+       "lines": [420],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg"],
        "candidates_count": 1
       },
       {
        "expr": "self.vraag_titel",
-       "lines": [389],
+       "lines": [388],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.vraag_titel"],
        "candidates_count": 1
       }
@@ -918,7 +918,7 @@
      "name": "hoogte",
      "qualname": "VraagstukVakken.teken_keuzevraag.hoogte",
      "kind": "nested",
-     "lines": [382, 383],
+     "lines": [381, 382],
      "params": [],
      "returns": null,
      "decorators": [],
@@ -931,7 +931,7 @@
      "called_by": [
       {
        "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag",
-       "lines": [384, 386, 390]
+       "lines": [383, 385, 389]
       }
      ]
     }
@@ -958,7 +958,7 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [393]}
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [392]}
    ]
   },
   {
@@ -989,7 +989,7 @@
    "external_calls": ["enumerate", "len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [393]}
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_keuzevraag", "lines": [392]}
    ]
   }
  ]

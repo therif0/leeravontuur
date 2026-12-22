@@ -4,7 +4,7 @@
  "kind": "test",
  "layer": "tests",
  "lines": 260,
- "source_sha256": "73dfed67ffb3c3e0efce56501458ddd33a339b68813a476f2a6b53144d78314e",
+ "source_sha256": "8e18590e9a87542785e29e9c29c7547d243f3d6cbad6fc3f613a0abfba7ac8d9",
  "purpose": "Tests Taal T9 (0.63): reading (2): the 4th- and 6th-grade texts, literature questions, subheadings and verses, and text types.",
  "details": "The texts per grade (literature questions in stories, subheadings and two writers in the 6th, list lines fit), the blocks (verse, subheading, poem lines), text types (pieces per grade, the title never gives the type away, ASCII card), and the screens at every size, tip 2 scrolling to its subheading, Gemengd.",
  "module_docstring": "T9 (0.63.0): Begrijpend lezen (2): de teksten van het 4de en het 6de, literatuurvragen, tussentitels en strofen, en het onderwerp Tekstsoorten (kern/taal/lezen.py, inhoud/taal/lezen/tekstsoorten.json).",
@@ -91,7 +91,7 @@
    "module": "leeravontuur.terminal",
    "names": ["curriculum"],
    "alias": null,
-   "line": 245,
+   "line": 244,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
    "internal": true
   }
@@ -647,7 +647,7 @@
      "name": "test_elk_stukje_past_op_elke_grootte",
      "qualname": "TestScherm.test_elk_stukje_past_op_elke_grootte",
      "kind": "method",
-     "lines": [209, 227],
+     "lines": [209, 226],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -656,7 +656,7 @@
      "docstring": "Elk stukje, elke vraag fout beantwoord (denkfout en uitleg) op 80×24 en 120×40: niets te breed of te hoog.",
      "explanation": "Every piece, every question wrong, at 80×24 and 120×40: nothing too wide.",
      "calls": [
-      {"target": "tests/test_t9_lezen.py::regels_van", "lines": [226]},
+      {"target": "tests/test_t9_lezen.py::regels_van", "lines": [225]},
       {"target": "tests/test_t9_lezen.py::stukjes", "lines": [211]},
       {"target": "tests/test_t9_lezen.py::vaste_stukjes", "lines": [217]}
      ],
@@ -681,21 +681,21 @@
      "name": "test_tip_2_toont_de_tussentitel_die_ze_noemt",
      "qualname": "TestScherm.test_tip_2_toont_de_tussentitel_die_ze_noemt",
      "kind": "method",
-     "lines": [229, 242],
+     "lines": [228, 241],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "Tip 2 noemt de tussentitel; de tekst scrolt zo dat die titel in beeld staat (80 × 24).",
+     "docstring": "Tip 2 noemt de tussentitel; de pagina met die titel gaat open (80 × 24).",
      "explanation": "Tip 2 scrolls its subheading into view.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [231]}
+      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [230]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [237],
+       "lines": [236],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -712,7 +712,7 @@
      "name": "reeks",
      "qualname": "TestScherm.test_tip_2_toont_de_tussentitel_die_ze_noemt.reeks",
      "kind": "nested",
-     "lines": [234, 235],
+     "lines": [233, 234],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
@@ -726,7 +726,7 @@
      "explanation": "A series of one fixed question.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self.vraag", "lines": [235], "candidates": [], "candidates_count": 12}
+      {"expr": "self.vraag", "lines": [234], "candidates": [], "candidates_count": 12}
      ],
      "external_calls": ["random.Random"],
      "dynamic": [],
@@ -736,7 +736,7 @@
      "name": "test_tekstsoorten_in_gemengd_en_teksten_niet",
      "qualname": "TestScherm.test_tekstsoorten_in_gemengd_en_teksten_niet",
      "kind": "method",
-     "lines": [244, 248],
+     "lines": [243, 247],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -745,7 +745,7 @@
      "docstring": "",
      "explanation": "Text types in Gemengd, texts not.",
      "calls": [
-      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [246]}
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [245]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertIn", ".assertNotIn"],
@@ -756,7 +756,7 @@
      "name": "test_een_tekst_van_het_4de_met_een_gedicht",
      "qualname": "TestScherm.test_een_tekst_van_het_4de_met_een_gedicht",
      "kind": "method",
-     "lines": [250, 256],
+     "lines": [249, 256],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -765,13 +765,13 @@
      "docstring": "",
      "explanation": "A 4th-grade text with a poem.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [251]}
+      {"target": "leeravontuur/kern/taal/lezen.py::tekst", "lines": [250]}
      ],
      "unresolved_calls": [
-      {"expr": "O.vraag", "lines": [252], "candidates": [], "candidates_count": 12},
+      {"expr": "O.vraag", "lines": [251], "candidates": [], "candidates_count": 12},
       {
        "expr": "self.speel",
-       "lines": [254],
+       "lines": [253],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -846,7 +846,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_t9_lezen.py::TestScherm.test_elk_stukje_past_op_elke_grootte", "lines": [226]},
+    {"caller": "tests/test_t9_lezen.py::TestScherm.test_elk_stukje_past_op_elke_grootte", "lines": [225]},
     {"caller": "tests/test_t9_lezen.py::TestTekstsoorten.test_de_kaart_is_ascii", "lines": [178]},
     {
      "caller": "tests/test_t9_lezen.py::TestTekstsoorten.test_elke_vraag_heeft_juist_een_juist_antwoord",

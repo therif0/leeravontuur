@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/vraag_object.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 240,
- "source_sha256": "9acacc210e64e8985b8db58eb16d3fa9baef7ce0d96acc840637b1b7bdf76206",
+ "lines": 239,
+ "source_sha256": "15f979ca3861c61e9f676fcbdfd7f68a0303f6f1e699100559ed6a49313fe035",
  "purpose": "An input object in the Vraag panel: the grid and long division (Cijferen), fraction bar, hundred square, treasure map and clock.",
  "details": "Split from oefenscherm.py in 0.43.3. ObjectVraag is a mixin of the Oefenaar (via OefenScherm). _stel_rooster runs the object on Oefenaar.vraag_lus; the object draws itself in its rectangle, this file draws the panels around it.",
  "module_docstring": "Een invoer-object in het vak Vraag (fase 2 en 4b): het rooster en de staartdeling (Cijferen), de breukbalk, het honderdveld, de schatkaart en de wijzers. Mengklasse van OefenScherm (oefenscherm.py); de lus is Oefenaar.vraag_lus.",
@@ -115,15 +115,15 @@
   {
    "name": "ObjectVraag",
    "qualname": "ObjectVraag",
-   "lines": [44, 240],
+   "lines": [44, 239],
    "bases": [],
    "decorators": [],
    "docstring": "Het deel van de Oefenaar dat een vraag met een invoer-object stelt en tekent (mengklasse).",
    "explanation": "Mixin for Oefenaar: asks and draws a question with an input object.",
    "attributes": [
     {"name": "kans_melding", "line": 61, "scope": "instance", "value_preview": null},
-    {"name": "herkansing", "line": 63, "scope": "instance", "value_preview": null},
-    {"name": "spiek_zicht", "line": 215, "scope": "instance", "value_preview": null}
+    {"name": "blad", "line": 62, "scope": "instance", "value_preview": null},
+    {"name": "herkansing", "line": 63, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -185,7 +185,7 @@
       {"kind": "subscript-call", "line": 51, "expr": "INVOER[v.invoer]"}
      ],
      "called_by": [
-      {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm._stel_vraag", "lines": [43]}
+      {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm._stel_vraag", "lines": [42]}
      ]
     },
     {
@@ -355,7 +355,7 @@
      "name": "teken",
      "qualname": "ObjectVraag.teken",
      "kind": "method",
-     "lines": [142, 223],
+     "lines": [142, 222],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -423,7 +423,7 @@
       {"expr": "obj.teken", "lines": [165], "candidates": [], "candidates_count": 16},
       {
        "expr": "s.cursor",
-       "lines": [221, 223],
+       "lines": [220, 222],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -445,7 +445,7 @@
       },
       {
        "expr": "self.teken_maatje",
-       "lines": [219],
+       "lines": [218],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje"],
        "candidates_count": 1
       },
@@ -457,7 +457,7 @@
       },
       {
        "expr": "self.teken_spiek",
-       "lines": [217],
+       "lines": [216],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek"],
        "candidates_count": 1
       },
@@ -494,7 +494,7 @@
      "name": "teken_tip",
      "qualname": "ObjectVraag.teken_tip",
      "kind": "method",
-     "lines": [225, 240],
+     "lines": [224, 239],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -514,25 +514,25 @@
      "docstring": "Het vak onder een invoer-object: de tip tijdens het rekenen, de uitleg na het nakijken (dezelfde vakken als bij een gewone vraag: teken_tipvak en teken_uitleg).",
      "explanation": "The panel under the object: the tip while working, the explanation after checking.",
      "calls": [
-      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [235]}
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [234]}
      ],
      "unresolved_calls": [
-      {"expr": "obj.hulp", "lines": [234], "candidates": [], "candidates_count": 12},
+      {"expr": "obj.hulp", "lines": [233], "candidates": [], "candidates_count": 12},
       {
        "expr": "self.taal",
-       "lines": [235, 237],
+       "lines": [234, 236],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.taal"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_tipvak",
-       "lines": [240],
+       "lines": [239],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_uitleg",
-       "lines": [229],
+       "lines": [228],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg"],
        "candidates_count": 1
       }
@@ -587,7 +587,7 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [195]},
+    {"caller": "leeravontuur/terminal/leestekst.py::LeestekstScherm.teken_leestekst", "lines": [206]},
     {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag.teken", "lines": [150]}
    ]
   }

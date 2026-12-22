@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "terminal",
  "lines": 969,
- "source_sha256": "8d8d690c74dd9287bbdd28bd77c579fe153aedc6a452d7e4c992a8f44133e467",
+ "source_sha256": "b1de882bc2b397587b8838a8b1ab4b4fcb06efeb45301881e6fbcc79faf01f80",
  "purpose": "The parent area behind a password: reports, calendar, export, answers log, points, managing children, display settings, password and parent PIN.",
  "details": "Ouderdeel is opened from the 'Wie ben jij?' screen (kinderen.py). open() asks the parent password (or creates it on first use, upgrading an outdated hash), sets a 10-minute inactivity lock (Scherm.slot; Vergrendeld is caught and shown as a message), and shows the menu. Everything it reads or writes goes through storage (app.opslag) or kern modules (rapporten, stopslot, wachtwoord, reeks, feedback, foutlog); this file only asks and shows. The per-child settings list (kind_beheren) uses `lijst()`, a generic 'name: value' list screen. Passwords and PINs are stored hashed (kern/wachtwoord); the child PIN uses fewer iterations (PIN_ITERATIES) for speed. Dangerous actions (wipe a child) require typing the child's name.",
  "module_docstring": "Het ouderdeel (achter een wachtwoord): rapporten, kalender, export, kinderen beheren.",
@@ -470,9 +470,9 @@
      "calls": [],
      "unresolved_calls": [
       {
-       "expr": "self.s.lezer",
+       "expr": "self.s.lijst_lezer",
        "lines": [159],
-       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lijst_lezer"],
        "candidates_count": 1
       }
      ],
@@ -716,9 +716,9 @@
        "candidates_count": 1
       },
       {
-       "expr": "self.s.lezer",
+       "expr": "self.s.lijst_lezer",
        "lines": [258],
-       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lijst_lezer"],
        "candidates_count": 1
       }
      ],
@@ -746,9 +746,9 @@
      ],
      "unresolved_calls": [
       {
-       "expr": "self.s.lezer",
+       "expr": "self.s.lijst_lezer",
        "lines": [298],
-       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lijst_lezer"],
        "candidates_count": 1
       }
      ],
@@ -893,9 +893,9 @@
        "candidates_count": 1
       },
       {
-       "expr": "self.s.lezer",
+       "expr": "self.s.lijst_lezer",
        "lines": [381],
-       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lijst_lezer"],
        "candidates_count": 1
       }
      ],
@@ -927,9 +927,9 @@
      ],
      "unresolved_calls": [
       {
-       "expr": "self.s.lezer",
+       "expr": "self.s.lijst_lezer",
        "lines": [396],
-       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lijst_lezer"],
        "candidates_count": 1
       }
      ],
@@ -1203,9 +1203,9 @@
      ],
      "unresolved_calls": [
       {
-       "expr": "self.s.lezer",
+       "expr": "self.s.lijst_lezer",
        "lines": [542],
-       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lijst_lezer"],
        "candidates_count": 1
       }
      ],
@@ -1251,9 +1251,9 @@
        "candidates_count": 1
       },
       {
-       "expr": "self.s.lezer",
+       "expr": "self.s.lijst_lezer",
        "lines": [562],
-       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lijst_lezer"],
        "candidates_count": 1
       }
      ],
