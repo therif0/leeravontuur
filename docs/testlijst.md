@@ -3,7 +3,11 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.4.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.4.1.
+
+## 0d. Nieuw in 1.4.1 (± 10 minuten)
+- [ ] **De zes verhalen:** lees ze zelf (`leeravontuur/inhoud/taal/lezen/teksten.json` of in het programma). Klopt elk verhaal met het
+  boek, en is de toon even respectvol voor alle drie?
 
 ## 0c. Nieuw in 1.4.0 (± 10 minuten, op een kopie van je gegevens)
 - [ ] **Het dagdoel:** zet het bij Ouder/leraar › Kinderen › Dagdoel en winkel op 10 minuten. Oefen tot het gehaald is: het resultaat

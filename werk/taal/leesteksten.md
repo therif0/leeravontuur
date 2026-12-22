@@ -67,6 +67,9 @@ Bronnen: Australian Museum, Sydney University Museum, Smithsonian, Natural Histo
 ## De feiten moeten kloppen
 - Elk feit komt uit minstens één museum, encyclopedie of officiële bron. De bron staat bij de tekst in het JSON-bestand (`bron_feiten`),
   niet op het scherm.
+- **Verhalen uit de heilige boeken** (gevraagd door de ontwikkelaar, 22/12; gebouwd in 1.4.1): twee uit de Koran, twee uit het Nieuwe
+  Testament, twee uit de Thora. Afspraken: het boek staat in de eerste zin en bij het thema; navertellen, niets verzinnen (hoofdstuk en
+  vers in `bron_feiten`); elke godsdienst evenveel verhalen en dezelfde toon; nooit een vraag over wat waar is of wat je gelooft.
 - Daarna de rondes met andere AI's zoals bij de zinnen van Taal: klopt het feit, is er één juist antwoord, past het bij het leerjaar?
 - Oorlog, dood en ziekte: eerlijk maar zacht, zonder akelige details voor het 4de.
 
