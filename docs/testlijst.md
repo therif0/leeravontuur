@@ -6,7 +6,7 @@ klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `p
 de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.8.0.
 
 ## 0j. Nieuw in 1.8.0 (± 10 minuten, met het kind)
-- [ ] **Frans › Cultuur:** doe een reeks van elk van de drie. Klopt elk weetje? Druk op `F4`: de vraag, de keuzes en de uitleg staan in het Frans.
+- [ ] **Frans › Cultuur:** doe een reeks van elk van de drie. Klopt elk weetje? Vanaf *Normaal* is alles in het Frans; `F4` toont het Nederlands.
 - [ ] **Frans › Lezen › Naar het Frans** en **Raad het woord:** is er telkens maar één antwoord dat past?
 - [ ] **Frans › Zinnen › Zinnen verbinden** op *Moeilijk* (zonder de Nederlandse zin): past er maar één woord?
 

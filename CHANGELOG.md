@@ -6,7 +6,7 @@ In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 - **Elf onderwerpen van Frans hebben nu minstens 60 verschillende vragen** in het 5de en in het 6de; vroeger waren er dat soms maar 16. Een kind herkent
   ze dus niet meer na twee reeksen. Het gaat om *du, de la, des*, *au en du*, de vaste zinnetjes, Antwoorden, Zinnen verbinden, Naar het Nederlands, Naar
   het Frans, Raad het woord, en de drie van Cultuur.
-- **Cultuur vertelt meer:** 122 nieuwe weetjes, van de tunnel onder de zee tot de haan die *cocorico* zegt. Met `F4` lees je ze ook in het Frans.
+- **Cultuur vertelt meer:** 122 nieuwe weetjes, van de tunnel onder de zee tot de haan die *cocorico* zegt. Ze staan in het Frans (behalve op *Makkelijk*); `F4` toont het Nederlands.
 - **De uitleg na een fout noemt het vraagwoord** bij *Avec qui?*, *À quelle heure?*, *De quelle couleur?* en *Quel jour?*.
 - Bij Zinnen verbinden waren er enkele zinnen waar twee woorden pasten; nu is er telkens één juist antwoord.
 
