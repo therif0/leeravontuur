@@ -4,7 +4,7 @@
  "kind": "test",
  "layer": "tests",
  "lines": 260,
- "source_sha256": "b7acc59b8167893c4fdd4fb7c15bbf286ccb67e62d383cc132ec4ef6ae5c6f20",
+ "source_sha256": "73dfed67ffb3c3e0efce56501458ddd33a339b68813a476f2a6b53144d78314e",
  "purpose": "Tests Taal T9 (0.63): reading (2): the 4th- and 6th-grade texts, literature questions, subheadings and verses, and text types.",
  "details": "The texts per grade (literature questions in stories, subheadings and two writers in the 6th, list lines fit), the blocks (verse, subheading, poem lines), text types (pieces per grade, the title never gives the type away, ASCII card), and the screens at every size, tip 2 scrolling to its subheading, Gemengd.",
  "module_docstring": "T9 (0.63.0): Begrijpend lezen (2): de teksten van het 4de en het 6de, literatuurvragen, tussentitels en strofen, en het onderwerp Tekstsoorten (kern/taal/lezen.py, inhoud/taal/lezen/tekstsoorten.json).",
@@ -166,7 +166,7 @@
       {"target": "leeravontuur/kern/taal/lezen.py::teksten", "lines": [40]}
      ],
      "unresolved_calls": [],
-     "external_calls": [".assertEqual", "len"],
+     "external_calls": [".assertEqual", ".assertGreaterEqual", "len"],
      "dynamic": [],
      "called_by": []
     },
@@ -704,7 +704,7 @@
        "candidates_count": 3
       }
      ],
-     "external_calls": [".assertIn", "next", "test_schermen.naar", "type", "unittest.mock.patch.object"],
+     "external_calls": [".assertIn", "next", "test_schermen.naar", "type", "unittest.mock.patch.multiple"],
      "dynamic": [],
      "called_by": []
     },
@@ -716,8 +716,9 @@
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
-      {"name": "vermijd", "kind": "positional", "default": "()", "annotation": null},
-      {"name": "rng", "kind": "positional", "default": "None", "annotation": null}
+      {"name": "gezien", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "rng", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": "None", "annotation": null}
      ],
      "returns": null,
      "decorators": [],
