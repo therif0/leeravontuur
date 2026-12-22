@@ -565,9 +565,9 @@ def _(d):
 def _(d):
     oefen(d, 7, 2)
     d.wacht("Vrij oefenen")
-    d.zoek(r"\b1[0-5]\d min = \? u \? min", OPNIEUW, keer=250)  # 100 … 159 min: met 100 rekenen geeft een denkfout
+    d.zoek(r"\b[12][0-5]\d min\s+=\s+\? u \? min", OPNIEUW, keer=250)  # 105 … 255: met 100 rekenen geeft een denkfout
     d.foto("tijd-gemengd", "Minuten omzetten in uren en minuten")
-    minuten = int(re.search(r"(\d+) min = \? u", scherm_tekst(d)).group(1))
+    minuten = int(re.search(r"(\d+) min\s+=\s+\? u", scherm_tekst(d)).group(1))
     u, m = divmod(minuten, 100)  # de klassieke fout: rekenen met 100
     antwoord(d, f"{u} u {m} min" if m < 60 else "1 u")
     d.foto("tijd-gemengd-fout", "Gerekend met 100 in plaats van 60")
