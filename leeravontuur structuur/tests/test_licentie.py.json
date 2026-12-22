@@ -4,7 +4,7 @@
  "kind": "test",
  "layer": "tests",
  "lines": 180,
- "source_sha256": "c837ba50cfc4a257fc3ce929c313924601691ec7c376d6f6d8bd3b85edcfbbf5",
+ "source_sha256": "b609d8ffa132ff17a65b67c8b3954962e4fc001886af9e229fb2214cba0029e5",
  "purpose": "Tests for the licences: Ed25519 per RFC 8032, the licence key, the switch and the key-making script; never a crash.",
  "details": "Uses throwaway key pairs; checks that the private key is never created inside the repo.",
  "module_docstring": "Licenties (0.29.0, werk/licentie.md): Ed25519 volgens RFC 8032, de licentiesleutel, de schakelaar en het script om sleutels te maken. Nooit een crash: alles wat niet klopt, is \"geen licentie\".",
@@ -393,17 +393,16 @@
      "explanation": "Switched off by default: everything open.",
      "calls": [
       {"target": "leeravontuur/kern/licentie.py::actief", "lines": [116]},
-      {"target": "leeravontuur/kern/licentie.py::is_demo", "lines": [118]},
-      {"target": "leeravontuur/kern/licentie.py::status", "lines": [117]}
+      {"target": "leeravontuur/kern/licentie.py::status", "lines": [117, 118]}
      ],
      "unresolved_calls": [],
-     "external_calls": [".assertEqual", ".assertFalse"],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue"],
      "dynamic": [],
      "called_by": []
     },
     {
-     "name": "test_aan_zonder_sleutel_is_demo",
-     "qualname": "TestSchakelaar.test_aan_zonder_sleutel_is_demo",
+     "name": "test_aan_zonder_sleutel_is_ongeldig",
+     "qualname": "TestSchakelaar.test_aan_zonder_sleutel_is_ongeldig",
      "kind": "method",
      "lines": [120, 124],
      "params": [
@@ -412,14 +411,13 @@
      "returns": null,
      "decorators": [],
      "docstring": "",
-     "explanation": "Switched on without a key: demo.",
+     "explanation": "Switched on without a key: not valid.",
      "calls": [
       {"target": "leeravontuur/kern/licentie.py::actief", "lines": [122]},
-      {"target": "leeravontuur/kern/licentie.py::is_demo", "lines": [124]},
-      {"target": "leeravontuur/kern/licentie.py::status", "lines": [123]}
+      {"target": "leeravontuur/kern/licentie.py::status", "lines": [123, 124]}
      ],
      "unresolved_calls": [],
-     "external_calls": [".assertEqual", ".assertTrue", "unittest.mock.patch.dict"],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", "unittest.mock.patch.dict"],
      "dynamic": [],
      "called_by": []
     },
@@ -437,8 +435,7 @@
      "explanation": "Only a valid key is stored.",
      "calls": [
       {"target": "leeravontuur/kern/licentie.py::bewaar", "lines": [128, 130]},
-      {"target": "leeravontuur/kern/licentie.py::is_demo", "lines": [132]},
-      {"target": "leeravontuur/kern/licentie.py::status", "lines": [131]},
+      {"target": "leeravontuur/kern/licentie.py::status", "lines": [131, 132]},
       {"target": "tests/test_licentie.py::sleutel", "lines": [130]}
      ],
      "unresolved_calls": [
@@ -449,7 +446,7 @@
        "candidates_count": 1
       }
      ],
-     "external_calls": [".assertEqual", ".assertFalse", ".assertIsNone", ".assertTrue", "unittest.mock.patch.object"],
+     "external_calls": [".assertEqual", ".assertIsNone", ".assertTrue", "unittest.mock.patch.object"],
      "dynamic": [],
      "called_by": []
     },

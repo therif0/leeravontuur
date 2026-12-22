@@ -3,8 +3,8 @@
  "path": "leeravontuur/__main__.py",
  "kind": "python",
  "layer": "package",
- "lines": 253,
- "source_sha256": "10c2b6f2957e0b4c6dea5141e695003f7eae0b8548b9a93f1b7231ea389f6914",
+ "lines": 276,
+ "source_sha256": "425dfb3ed933900b8545d7e15f5420c29c9571e47e1b63d60f8dc83f1ebbb14e",
  "purpose": "The program's command-line entry point: parses the start arguments, handles the one-off commands (version, tests, shortcut, forgotten password, error log) and otherwise starts the curses app.",
  "details": "main() is called by leeravontuur.py (and `python -m leeravontuur`). Order: version/tests/shortcut/forgotten-password/error-log commands return early; --debug and LEERAVONTUUR_ZAAD (a fixed random seed for handbook screenshots) set the environment; then it imports curses and the App, builds a 'voorrang' dict from the display arguments (they win over stored settings but are not stored), checks the lock file kern/slot (a second copy asks for confirmation), opens storage, sets the locale and runs curses.wrapper(draai) so that App.start runs. A last-resort handler writes unexpected exceptions to the error log (kern/foutlog) instead of showing Python errors to the child; afterwards it closes the clock window, builds the goodbye (with the child's name and today's score) and closes storage. ESCDELAY=25 is set at import time so Esc reacts at once. Exit code 1 when the app crashed.",
  "module_docstring": "Leeravontuur starten: python3 leeravontuur.py (of python3 -m leeravontuur).",
@@ -63,21 +63,20 @@
    "internal": true
   },
   {"module": "unittest", "names": [], "alias": null, "line": 144, "resolves_to": [], "internal": false},
-  {"module": "curses", "names": [], "alias": null, "line": 175, "resolves_to": [], "internal": false},
-  {"module": "locale", "names": [], "alias": null, "line": 176, "resolves_to": [], "internal": false},
+  {"module": "locale", "names": [], "alias": null, "line": 175, "resolves_to": [], "internal": false},
   {
    "module": "leeravontuur.kern",
-   "names": ["foutlog"],
+   "names": ["demo"],
    "alias": null,
-   "line": 178,
-   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/foutlog.py"],
+   "line": 177,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/demo.py"],
    "internal": true
   },
   {
    "module": "leeravontuur.kern.opslag",
    "names": ["Opslag"],
    "alias": null,
-   "line": 179,
+   "line": 178,
    "resolves_to": ["leeravontuur/kern/opslag.py"],
    "internal": true
   },
@@ -85,24 +84,33 @@
    "module": "leeravontuur.terminal",
    "names": ["venstermaat"],
    "alias": null,
-   "line": 180,
+   "line": 179,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/venstermaat.py"],
-   "internal": true
-  },
-  {
-   "module": "leeravontuur.terminal.app",
-   "names": ["App"],
-   "alias": null,
-   "line": 181,
-   "resolves_to": ["leeravontuur/terminal/app.py"],
    "internal": true
   },
   {
    "module": "leeravontuur.kern",
    "names": ["slot"],
    "alias": null,
-   "line": 198,
+   "line": 215,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/slot.py"],
+   "internal": true
+  },
+  {"module": "curses", "names": [], "alias": null, "line": 232, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["foutlog"],
+   "alias": null,
+   "line": 234,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/foutlog.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.app",
+   "names": ["App"],
+   "alias": null,
+   "line": 235,
+   "resolves_to": ["leeravontuur/terminal/app.py"],
    "internal": true
   },
   {"module": "random", "names": [], "alias": null, "line": 172, "resolves_to": [], "internal": false}
@@ -110,6 +118,7 @@
  "imported_by": [
   "docs/tools/handleiding.py",
   "leeravontuur.py",
+  "tests/test_demo.py",
   "tests/test_handleiding.py",
   "tests/test_herstel.py",
   "tests/test_licentie_demo.py"
@@ -118,7 +127,7 @@
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/__main__.py::main", "lines": [253]}
+    {"target": "leeravontuur/__main__.py::main", "lines": [276]}
    ],
    "unresolved_calls": [],
    "external_calls": ["os.environ.setdefault", "sys.exit"],
@@ -272,7 +281,10 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/__main__.py::main", "lines": [166]},
-    {"caller": "tests/test_licentie_demo.py::TestDemo.test_licentie_uit_een_bestand", "lines": [112, 113]}
+    {
+     "caller": "tests/test_licentie_demo.py::TestZonderLicentie.test_licentie_uit_een_bestand",
+     "lines": [88, 89]
+    }
    ]
   },
   {
@@ -328,7 +340,7 @@
    "name": "main",
    "qualname": "main",
    "kind": "function",
-   "lines": [154, 249],
+   "lines": [154, 210],
    "params": [
     {"name": "argv", "kind": "positional", "default": "None", "annotation": null}
    ],
@@ -337,72 +349,112 @@
    "docstring": "",
    "explanation": "The whole start-up sequence described above. Returns the process exit code.",
    "calls": [
+    {"target": "leeravontuur/__main__.py::alleen_open", "lines": [203]},
     {"target": "leeravontuur/__main__.py::draai_tests", "lines": [160]},
     {"target": "leeravontuur/__main__.py::lees_argumenten", "lines": [155]},
     {"target": "leeravontuur/__main__.py::licentie_invoeren", "lines": [166]},
     {"target": "leeravontuur/__main__.py::snelkoppeling", "lines": [162]},
+    {"target": "leeravontuur/__main__.py::speel", "lines": [205, 208]},
     {"target": "leeravontuur/__main__.py::toon_fouten", "lines": [168]},
     {"target": "leeravontuur/__main__.py::wachtwoord_vergeten", "lines": [164]},
-    {"target": "leeravontuur/kern/foutlog.py::pad", "lines": [245]},
-    {"target": "leeravontuur/kern/foutlog.py::schrijf", "lines": [230]},
-    {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [210]},
-    {"target": "leeravontuur/kern/slot.py::bezet", "lines": [199]},
-    {"target": "leeravontuur/kern/slot.py::neem", "lines": [209]},
-    {"target": "leeravontuur/terminal/venstermaat.py::vraag", "lines": [216]}
+    {"target": "leeravontuur/kern/demo.py::zonder_sporen", "lines": [207]},
+    {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [208]},
+    {"target": "leeravontuur/kern/opslag.py::Opslag.open", "lines": [205]},
+    {"target": "leeravontuur/terminal/venstermaat.py::vraag", "lines": [200]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["locale.setlocale", "os.environ.get", "print", "random.seed"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/__main__.py::<module>", "lines": [276]},
+    {"caller": "tests/test_demo.py::TestHoofd.draai", "lines": [124]}
+   ]
+  },
+  {
+   "name": "alleen_open",
+   "qualname": "alleen_open",
+   "kind": "function",
+   "lines": [213, 227],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Neemt het slot (kern/slot.py). False als het programma al open is en de gebruiker niet toch wil starten.",
+   "explanation": "Takes the lock file; asks first when the program is already open. False = do not start.",
+   "calls": [
+    {"target": "leeravontuur/kern/slot.py::bezet", "lines": [216]},
+    {"target": "leeravontuur/kern/slot.py::neem", "lines": [226]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["input", "print", "sys.stdin.isatty"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/__main__.py::main", "lines": [203]}
+   ]
+  },
+  {
+   "name": "speel",
+   "qualname": "speel",
+   "kind": "function",
+   "lines": [230, 272],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "voorrang", "kind": "positional", "default": null, "annotation": null},
+    {"name": "args", "kind": "positional", "default": null, "annotation": null},
+    {"name": "demo", "kind": "positional", "default": "False", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het programma met deze opslag, tot het sluit. Geeft (exitcode, wil de gebruiker de demo?).",
+   "explanation": "Runs the app with one storage until it closes. Returns (exit code, does the user want the demo).",
+   "calls": [
+    {"target": "leeravontuur/kern/foutlog.py::pad", "lines": [269]},
+    {"target": "leeravontuur/kern/foutlog.py::schrijf", "lines": [250]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.vandaag",
-     "lines": [238],
+     "lines": [261],
      "candidates": ["leeravontuur/terminal/app.py::App.vandaag"],
      "candidates_count": 1
     },
     {
      "expr": "app.zet_klokvenster",
-     "lines": [234],
+     "lines": [254],
      "candidates": ["leeravontuur/terminal/app.py::App.zet_klokvenster"],
      "candidates_count": 1
     },
     {
      "expr": "opslag.sluit",
-     "lines": [241],
+     "lines": [256, 264],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
      "candidates_count": 2
     }
    ],
-   "external_calls": [
-    "curses.wrapper",
-    "input",
-    "locale.setlocale",
-    "os.environ.get",
-    "print",
-    "random.seed",
-    "sys.stdin.isatty"
-   ],
+   "external_calls": ["curses.wrapper", "print"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/__main__.py::<module>", "lines": [253]}
+    {"caller": "leeravontuur/__main__.py::main", "lines": [205, 208]}
    ]
   },
   {
    "name": "draai",
-   "qualname": "main.draai",
+   "qualname": "speel.draai",
    "kind": "nested",
-   "lines": [218, 220],
+   "lines": [238, 240],
    "params": [
     {"name": "win", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
    "decorators": [],
    "docstring": "",
-   "explanation": "The function given to curses.wrapper: builds the App with the screen, storage and display overrides, remembers it in a holder (for the goodbye) and starts it (straight into the parent area with --ouder).",
+   "explanation": "Called by curses.wrapper: makes the App and starts it.",
    "calls": [
-    {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [219]}
+    {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [239]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.start",
-     "lines": [220],
+     "lines": [240],
      "candidates": ["leeravontuur/terminal/app.py::App.start", "leeravontuur/terminal/oefenaar.py::Oefenaar.start"],
      "candidates_count": 2
     }

@@ -64,6 +64,8 @@ class Ouderdeel:
 
     def toegang(self):
         opgeslagen = self.o.ouder_wachtwoord()
+        if not opgeslagen and self.app.demo:   # niets te beschermen: meteen tonen wat de volwassene ziet
+            return True
         if not opgeslagen:
             return self.nieuw_wachtwoord(eerste=True)
         for poging in range(3):

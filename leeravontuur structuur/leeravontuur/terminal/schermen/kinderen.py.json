@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/schermen/kinderen.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 109,
- "source_sha256": "1af8722778460fc16887351768bd2c2a8dfb377a14c9e9f16b48ebee6cdee278",
+ "lines": 98,
+ "source_sha256": "1f649995e6f2ec548f182eb783423ab076541bd22b80a4b2f68a586a301933b1",
  "purpose": "The 'Wie ben jij?' screens: choose a child, enter a PIN, create a new child.",
  "details": "kies_kind loops over _kies_kind and turns a click on the breadcrumb into the right result. The menu lists the children, '+ Nieuw kind' and 'Ouders' (which opens the parent area from terminal/schermen/ouder.py through a local import to avoid a cycle). A PIN, if set, is checked with kern/wachtwoord (three tries); a new child is created in the storage after asking a name (unique, case-insensitive) and school year.",
  "module_docstring": "Schermen om een kind te kiezen of een nieuw kind aan te maken.",
@@ -80,8 +80,8 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [318]},
-    {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [206]}
+    {"caller": "leeravontuur/terminal/app.py::App.hoofdmenu", "lines": [316]},
+    {"caller": "leeravontuur/terminal/app.py::App.start", "lines": [204]}
    ]
   },
   {
@@ -98,9 +98,9 @@
    "explanation": "The menu loop: with no children goes straight to nieuw_kind; otherwise lists children (with school year), '+ Nieuw kind' and 'Ouders', starts on the last used child, shows a storage problem message if there is one, and returns the child when the PIN is right; the Ouders item opens the parent area and reloads the child afterwards.",
    "calls": [
     {"target": "leeravontuur/kern/onboarding.py::nodig", "lines": [24]},
-    {"target": "leeravontuur/terminal/schermen/kinderen.py::grijs_kinderen", "lines": [37]},
     {"target": "leeravontuur/terminal/schermen/kinderen.py::nieuw_kind", "lines": [30, 45]},
     {"target": "leeravontuur/terminal/schermen/kinderen.py::pincode_ok", "lines": [42]},
+    {"target": "leeravontuur/terminal/schermen/kinderen.py::vol", "lines": [38]},
     {"target": "leeravontuur/terminal/schermen/onboarding.py::eerste_start", "lines": [26]},
     {"target": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.__init__", "lines": [50]}
    ],
@@ -138,7 +138,7 @@
     },
     {
      "expr": "s.menu",
-     "lines": [38],
+     "lines": [37],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -153,32 +153,31 @@
    ]
   },
   {
-   "name": "grijs_kinderen",
-   "qualname": "grijs_kinderen",
+   "name": "vol",
+   "qualname": "vol",
    "kind": "function",
-   "lines": [54, 68],
+   "lines": [54, 57],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
-    {"name": "kinderen", "kind": "positional", "default": null, "annotation": null},
-    {"name": "laatste", "kind": "positional", "default": null, "annotation": null}
+    {"name": "kinderen", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "Wat er grijs staat bij \"Wie ben jij?\" (kern/licentie.py): in de demo kan alleen het laatst gekozen kind oefenen en komt er geen kind bij; met een licentie voor n kinderen komt er na n geen kind meer bij. De gegevens van de andere kinderen …",
-   "explanation": "What is greyed out at 'Wie ben jij?' in the demo or under a licence limit.",
+   "docstring": "{index van \"+ Nieuw kind\": melding} als er met deze licentie geen kind meer bij mag (kern/licentie.py), anders {}.",
+   "explanation": "Greys out '+ Nieuw kind' when the licence allows no more children.",
    "calls": [],
    "unresolved_calls": [],
-   "external_calls": ["getattr", "len", "range"],
+   "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/kinderen.py::_kies_kind", "lines": [37]}
+    {"caller": "leeravontuur/terminal/schermen/kinderen.py::_kies_kind", "lines": [38]}
    ]
   },
   {
    "name": "pincode_ok",
    "qualname": "pincode_ok",
    "kind": "function",
-   "lines": [71, 83],
+   "lines": [60, 72],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind", "kind": "positional", "default": null, "annotation": null}
@@ -188,12 +187,12 @@
    "docstring": "",
    "explanation": "Asks the PIN (hidden, 4 digits) up to three times; returns True with no PIN set or the right PIN, False on Esc or three failures.",
    "calls": [
-    {"target": "leeravontuur/kern/wachtwoord.py::controleer", "lines": [81]}
+    {"target": "leeravontuur/kern/wachtwoord.py::controleer", "lines": [70]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.opslag.pincode",
-     "lines": [72],
+     "lines": [61],
      "candidates": [
       "leeravontuur/kern/opslag.py::Opslag.pincode",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.pincode"
@@ -202,7 +201,7 @@
     },
     {
      "expr": "app.s.invoer",
-     "lines": [77],
+     "lines": [66],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.invoer"],
      "candidates_count": 1
     }
@@ -217,7 +216,7 @@
    "name": "nieuw_kind",
    "qualname": "nieuw_kind",
    "kind": "function",
-   "lines": [86, 109],
+   "lines": [75, 98],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "door_volwassene", "kind": "positional", "default": "False", "annotation": null}
@@ -230,7 +229,7 @@
    "unresolved_calls": [
     {
      "expr": "opslag.kinderen",
-     "lines": [92],
+     "lines": [81],
      "candidates": [
       "leeravontuur/kern/opslag.py::Opslag.kinderen",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -239,19 +238,19 @@
     },
     {
      "expr": "opslag.nieuw_kind",
-     "lines": [109],
+     "lines": [98],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
      "candidates_count": 1
     },
     {
      "expr": "s.invoer",
-     "lines": [94],
+     "lines": [83],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.invoer"],
      "candidates_count": 1
     },
     {
      "expr": "s.menu",
-     "lines": [106],
+     "lines": [95],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"

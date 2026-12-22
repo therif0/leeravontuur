@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/navigatie.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 172,
- "source_sha256": "c3d7a160e7db1940e46dfa97a3acdb1419659d751b78e6f8e90a45482ccaa640",
+ "lines": 158,
+ "source_sha256": "445b756cf84e800468dea0c9cc833f7929d2bbd794e6fedd3810f521111bfc61",
  "purpose": "The curriculum menus: main menu > subject > domain > topic with a key per topic, and the cheat-sheet menus.",
  "details": "Everything comes from terminal/curriculum; no names of subjects, domains or topics appear here. A mode is a key on the highlighted topic, never a menu: Enter starts the first mode the topic has, V free practice, S cheat sheet, T 60 s, Z 20 sums, H table exercise; a key that does not apply does nothing. The footer shows only the keys of the highlighted topic and is clickable. After an exercise or cheat sheet you are back on the same topic. The 60-second mode only shows when the parent left the timer visible.",
  "module_docstring": "De menu's van het leerplan: Vak → Domein → Onderwerp + toets, en de Spiekbrieven.",
@@ -44,32 +44,24 @@
    "dynamic": []
   }
  ],
- "constants": [
-  {
-   "name": "DICHT",
-   "line": 75,
-   "value_type": "Constant",
-   "value_preview": "'{label}: in de volledige versie (met een licentie).'",
-   "explanation": ""
-  }
- ],
+ "constants": [],
  "registries": [],
  "classes": [
   {
    "name": "_SpiekKeuze",
    "qualname": "_SpiekKeuze",
-   "lines": [132, 135],
+   "lines": [119, 122],
    "bases": [],
    "decorators": ["dataclass(frozen=True)"],
    "docstring": "",
    "explanation": "A menu entry for a domain in the cheat-sheet menu.",
    "attributes": [
-    {"name": "label", "line": 133, "scope": "class", "value_preview": null},
-    {"name": "uitleg", "line": 134, "scope": "class", "value_preview": null},
-    {"name": "domein", "line": 135, "scope": "class", "value_preview": null}
+    {"name": "label", "line": 120, "scope": "class", "value_preview": null},
+    {"name": "uitleg", "line": 121, "scope": "class", "value_preview": null},
+    {"name": "domein", "line": 122, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen", "lines": [145]}
+    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen", "lines": [132]}
    ],
    "methods": []
   }
@@ -93,7 +85,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/navigatie.py::start", "lines": [41]},
+    {"caller": "leeravontuur/terminal/navigatie.py::start", "lines": [39]},
     {"caller": "leeravontuur/terminal/navigatie.py::toetsen_voor", "lines": [23]}
    ]
   },
@@ -114,7 +106,7 @@
    "external_calls": ["iter", "next"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/navigatie.py::start", "lines": [42]},
+    {"caller": "leeravontuur/terminal/navigatie.py::start", "lines": [40]},
     {"caller": "leeravontuur/terminal/navigatie.py::toetsen_voor", "lines": [24]}
    ]
   },
@@ -139,14 +131,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/navigatie.py::domein", "lines": [100]}
+    {"caller": "leeravontuur/terminal/navigatie.py::domein", "lines": [87]}
    ]
   },
   {
    "name": "start",
    "qualname": "start",
    "kind": "function",
-   "lines": [33, 43],
+   "lines": [33, 41],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "onderwerp", "kind": "positional", "default": null, "annotation": null},
@@ -158,15 +150,13 @@
    "docstring": "Wat er gebeurt na een toets op een onderwerp (kr eindigt op het onderwerp).",
    "explanation": "What happens after a key on a topic: opens the cheat sheet or runs the mode's starter function.",
    "calls": [
-    {"target": "leeravontuur/terminal/curriculum/__init__.py::domein_van", "lines": [35]},
-    {"target": "leeravontuur/terminal/navigatie.py::dicht", "lines": [35]},
-    {"target": "leeravontuur/terminal/navigatie.py::enter_modus", "lines": [42]},
-    {"target": "leeravontuur/terminal/navigatie.py::modi_voor", "lines": [41]}
+    {"target": "leeravontuur/terminal/navigatie.py::enter_modus", "lines": [40]},
+    {"target": "leeravontuur/terminal/navigatie.py::modi_voor", "lines": [39]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.gebruik.onderwerp",
-     "lines": [37],
+     "lines": [35],
      "candidates": [
       "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
       "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
@@ -177,25 +167,25 @@
     },
     {
      "expr": "onderwerp.spiek.toon",
-     "lines": [39],
+     "lines": [37],
      "candidates": ["leeravontuur/terminal/venster.py::Klokvenster.toon"],
      "candidates_count": 1
     }
    ],
    "external_calls": ["next"],
    "dynamic": [
-    {"kind": "subscript-call", "line": 43, "expr": "modi[modus]"}
+    {"kind": "subscript-call", "line": 41, "expr": "modi[modus]"}
    ],
    "called_by": [
     {"caller": "leeravontuur/terminal/app.py::App.open_uitdaging", "lines": [614]},
-    {"caller": "leeravontuur/terminal/navigatie.py::domein", "lines": [104]}
+    {"caller": "leeravontuur/terminal/navigatie.py::domein", "lines": [91]}
    ]
   },
   {
    "name": "kort",
    "qualname": "kort",
    "kind": "function",
-   "lines": [46, 50],
+   "lines": [44, 48],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
     {"name": "breedte", "kind": "positional", "default": null, "annotation": null}
@@ -209,14 +199,14 @@
    "external_calls": ["len", "max"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/navigatie.py::opties_met_uitleg", "lines": [57]}
+    {"caller": "leeravontuur/terminal/navigatie.py::opties_met_uitleg", "lines": [55]}
    ]
   },
   {
    "name": "opties_met_uitleg",
    "qualname": "opties_met_uitleg",
    "kind": "function",
-   "lines": [53, 57],
+   "lines": [51, 55],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "items", "kind": "positional", "default": null, "annotation": null}
@@ -226,12 +216,12 @@
    "docstring": "[(label, uitleg)] met de uitleg ingekort tot wat naast de labels past (zoals Scherm.menu ze zet).",
    "explanation": "[(label, explanation)] with the explanation shortened to what fits next to the labels.",
    "calls": [
-    {"target": "leeravontuur/terminal/navigatie.py::kort", "lines": [57]}
+    {"target": "leeravontuur/terminal/navigatie.py::kort", "lines": [55]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.maat",
-     "lines": [56],
+     "lines": [54],
      "candidates": [
       "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
       "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -243,15 +233,15 @@
    "external_calls": ["len", "max"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/navigatie.py::_menu", "lines": [65]},
-    {"caller": "leeravontuur/terminal/navigatie.py::domein", "lines": [99]}
+    {"caller": "leeravontuur/terminal/navigatie.py::_menu", "lines": [63]},
+    {"caller": "leeravontuur/terminal/navigatie.py::domein", "lines": [86]}
    ]
   },
   {
    "name": "_menu",
    "qualname": "_menu",
    "kind": "function",
-   "lines": [60, 72],
+   "lines": [58, 70],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -265,58 +255,33 @@
    "docstring": "Een gewoon keuzemenu (vak of domein) dat na een keuze op dezelfde plek terugkomt. grijs = {index: melding}.",
    "explanation": "A plain choice menu (subject or domain) that comes back at the same place after a choice; handles going back through TerugNaar.",
    "calls": [
-    {"target": "leeravontuur/terminal/navigatie.py::opties_met_uitleg", "lines": [65]}
+    {"target": "leeravontuur/terminal/navigatie.py::opties_met_uitleg", "lines": [63]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.menu",
-     "lines": [65],
+     "lines": [63],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
      ],
      "candidates_count": 2
     },
-    {"expr": "open_item", "lines": [69], "candidates": [], "candidates_count": 0}
+    {"expr": "open_item", "lines": [67], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen", "lines": [157]},
-    {"caller": "leeravontuur/terminal/navigatie.py::spiekbrieven", "lines": [117]},
-    {"caller": "leeravontuur/terminal/navigatie.py::vak", "lines": [89]}
-   ]
-  },
-  {
-   "name": "dicht",
-   "qualname": "dicht",
-   "kind": "function",
-   "lines": [78, 80],
-   "params": [
-    {"name": "app", "kind": "positional", "default": null, "annotation": null},
-    {"name": "domein_", "kind": "positional", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": [],
-   "docstring": "Is dit domein dicht in de demo (zonder licentie, kern/licentie.py)?",
-   "explanation": "Whether this domain is closed in the demo.",
-   "calls": [],
-   "unresolved_calls": [],
-   "external_calls": ["getattr"],
-   "dynamic": [],
-   "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.check", "lines": [578]},
-    {"caller": "leeravontuur/terminal/app.py::App.uitdaging", "lines": [603]},
-    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen", "lines": [153]},
-    {"caller": "leeravontuur/terminal/navigatie.py::start", "lines": [35]},
-    {"caller": "leeravontuur/terminal/navigatie.py::vak", "lines": [88]}
+    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen", "lines": [143]},
+    {"caller": "leeravontuur/terminal/navigatie.py::spiekbrieven", "lines": [104]},
+    {"caller": "leeravontuur/terminal/navigatie.py::vak", "lines": [76]}
    ]
   },
   {
    "name": "vak",
    "qualname": "vak",
    "kind": "function",
-   "lines": [83, 89],
+   "lines": [73, 76],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "vak_", "kind": "positional", "default": null, "annotation": null},
@@ -324,12 +289,11 @@
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "Hoofdmenu › Vak: de domeinen. Een domein zonder onderwerpen (nog niet gebouwd) staat er grijs, net als een domein dat in de demo dicht is.",
+   "docstring": "Hoofdmenu › Vak: de domeinen. Een domein zonder onderwerpen (nog niet gebouwd) staat er grijs.",
    "explanation": "Main menu > subject: the domains; a domain without topics is grey with 'komt binnenkort'.",
    "calls": [
-    {"target": "leeravontuur/terminal/navigatie.py::_menu", "lines": [89]},
-    {"target": "leeravontuur/terminal/navigatie.py::dicht", "lines": [88]},
-    {"target": "leeravontuur/terminal/navigatie.py::domein", "lines": [89]}
+    {"target": "leeravontuur/terminal/navigatie.py::_menu", "lines": [76]},
+    {"target": "leeravontuur/terminal/navigatie.py::domein", "lines": [76]}
    ],
    "unresolved_calls": [],
    "external_calls": ["enumerate"],
@@ -343,7 +307,7 @@
    "name": "domein",
    "qualname": "domein",
    "kind": "function",
-   "lines": [92, 107],
+   "lines": [79, 94],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "domein_", "kind": "positional", "default": null, "annotation": null},
@@ -354,14 +318,14 @@
    "docstring": "Vak › Domein: de onderwerpen, met per onderwerp de toetsen in de voetregel.",
    "explanation": "Subject > domain: the topics, with per-topic keys in the footer.",
    "calls": [
-    {"target": "leeravontuur/terminal/navigatie.py::opties_met_uitleg", "lines": [99]},
-    {"target": "leeravontuur/terminal/navigatie.py::start", "lines": [104]},
-    {"target": "leeravontuur/terminal/navigatie.py::toetsen_voor", "lines": [100]}
+    {"target": "leeravontuur/terminal/navigatie.py::opties_met_uitleg", "lines": [86]},
+    {"target": "leeravontuur/terminal/navigatie.py::start", "lines": [91]},
+    {"target": "leeravontuur/terminal/navigatie.py::toetsen_voor", "lines": [87]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.menu",
-     "lines": [98],
+     "lines": [85],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -373,14 +337,14 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [535]},
-    {"caller": "leeravontuur/terminal/navigatie.py::vak", "lines": [89]}
+    {"caller": "leeravontuur/terminal/navigatie.py::vak", "lines": [76]}
    ]
   },
   {
    "name": "spiekbrieven",
    "qualname": "spiekbrieven",
    "kind": "function",
-   "lines": [110, 117],
+   "lines": [97, 104],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr", "kind": "positional", "default": null, "annotation": null}
@@ -390,9 +354,9 @@
    "docstring": "Hoofdmenu › Spiekbrieven › (Vak ›) Domein › de spiekbrief (#20). \"Welk vak?\" valt weg zolang er één vak is; een domein met één spiekbrief opent die meteen, met meer kies je er nog een (elke titel één keer).",
    "explanation": "Main menu > cheat sheets: skips 'Welk vak?' when only one subject has cheat sheets.",
    "calls": [
-    {"target": "leeravontuur/terminal/navigatie.py::_menu", "lines": [117]},
-    {"target": "leeravontuur/terminal/navigatie.py::_spiek_domeinen", "lines": [115, 117]},
-    {"target": "leeravontuur/terminal/navigatie.py::brieven_van", "lines": [113]}
+    {"target": "leeravontuur/terminal/navigatie.py::_menu", "lines": [104]},
+    {"target": "leeravontuur/terminal/navigatie.py::_spiek_domeinen", "lines": [102, 104]},
+    {"target": "leeravontuur/terminal/navigatie.py::brieven_van", "lines": [100]}
    ],
    "unresolved_calls": [],
    "external_calls": ["any", "len"],
@@ -405,7 +369,7 @@
    "name": "brieven_van",
    "qualname": "brieven_van",
    "kind": "function",
-   "lines": [120, 122],
+   "lines": [107, 109],
    "params": [
     {"name": "domein_", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -418,17 +382,17 @@
    "external_calls": ["list"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen", "lines": [141]},
-    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen.open_domein", "lines": [148]},
-    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_lijst", "lines": [161]},
-    {"caller": "leeravontuur/terminal/navigatie.py::spiekbrieven", "lines": [113]}
+    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen", "lines": [128]},
+    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen.open_domein", "lines": [135]},
+    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_lijst", "lines": [147]},
+    {"caller": "leeravontuur/terminal/navigatie.py::spiekbrieven", "lines": [100]}
    ]
   },
   {
    "name": "_toon_brief",
    "qualname": "_toon_brief",
    "kind": "function",
-   "lines": [125, 128],
+   "lines": [112, 115],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "domein_", "kind": "positional", "default": null, "annotation": null},
@@ -443,7 +407,7 @@
    "unresolved_calls": [
     {
      "expr": "app.gebruik.onderwerp",
-     "lines": [127],
+     "lines": [114],
      "candidates": [
       "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
       "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
@@ -454,7 +418,7 @@
     },
     {
      "expr": "brief.toon",
-     "lines": [128],
+     "lines": [115],
      "candidates": ["leeravontuur/terminal/venster.py::Klokvenster.toon"],
      "candidates_count": 1
     }
@@ -462,15 +426,15 @@
    "external_calls": ["next"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen.open_domein", "lines": [150]},
-    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_lijst", "lines": [169]}
+    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen.open_domein", "lines": [137]},
+    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_lijst", "lines": [155]}
    ]
   },
   {
    "name": "_spiek_domeinen",
    "qualname": "_spiek_domeinen",
    "kind": "function",
-   "lines": [138, 157],
+   "lines": [125, 143],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "vak_", "kind": "positional", "default": null, "annotation": null},
@@ -481,24 +445,23 @@
    "docstring": "",
    "explanation": "The domains with cheat sheets of a subject; one domain with one sheet opens at once.",
    "calls": [
-    {"target": "leeravontuur/terminal/navigatie.py::_SpiekKeuze", "lines": [145]},
-    {"target": "leeravontuur/terminal/navigatie.py::_menu", "lines": [157]},
-    {"target": "leeravontuur/terminal/navigatie.py::_spiek_domeinen.open_domein", "lines": [155]},
-    {"target": "leeravontuur/terminal/navigatie.py::brieven_van", "lines": [141]},
-    {"target": "leeravontuur/terminal/navigatie.py::dicht", "lines": [153]}
+    {"target": "leeravontuur/terminal/navigatie.py::_SpiekKeuze", "lines": [132]},
+    {"target": "leeravontuur/terminal/navigatie.py::_menu", "lines": [143]},
+    {"target": "leeravontuur/terminal/navigatie.py::_spiek_domeinen.open_domein", "lines": [141]},
+    {"target": "leeravontuur/terminal/navigatie.py::brieven_van", "lines": [128]}
    ],
    "unresolved_calls": [],
-   "external_calls": ["enumerate", "len"],
+   "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/navigatie.py::spiekbrieven", "lines": [115, 117]}
+    {"caller": "leeravontuur/terminal/navigatie.py::spiekbrieven", "lines": [102, 104]}
    ]
   },
   {
    "name": "open_domein",
    "qualname": "_spiek_domeinen.open_domein",
    "kind": "nested",
-   "lines": [147, 152],
+   "lines": [134, 139],
    "params": [
     {"name": "keuze", "kind": "positional", "default": null, "annotation": null},
     {"name": "kr_", "kind": "positional", "default": null, "annotation": null}
@@ -508,22 +471,22 @@
    "docstring": "",
    "explanation": "Opens the cheat sheet of a chosen domain, or the list when there are several.",
    "calls": [
-    {"target": "leeravontuur/terminal/navigatie.py::_spiek_lijst", "lines": [152]},
-    {"target": "leeravontuur/terminal/navigatie.py::_toon_brief", "lines": [150]},
-    {"target": "leeravontuur/terminal/navigatie.py::brieven_van", "lines": [148]}
+    {"target": "leeravontuur/terminal/navigatie.py::_spiek_lijst", "lines": [139]},
+    {"target": "leeravontuur/terminal/navigatie.py::_toon_brief", "lines": [137]},
+    {"target": "leeravontuur/terminal/navigatie.py::brieven_van", "lines": [135]}
    ],
    "unresolved_calls": [],
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen", "lines": [155]}
+    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen", "lines": [141]}
    ]
   },
   {
    "name": "_spiek_lijst",
    "qualname": "_spiek_lijst",
    "kind": "function",
-   "lines": [160, 172],
+   "lines": [146, 158],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "domein_", "kind": "positional", "default": null, "annotation": null},
@@ -534,13 +497,13 @@
    "docstring": "",
    "explanation": "A menu of the cheat sheets of one domain.",
    "calls": [
-    {"target": "leeravontuur/terminal/navigatie.py::_toon_brief", "lines": [169]},
-    {"target": "leeravontuur/terminal/navigatie.py::brieven_van", "lines": [161]}
+    {"target": "leeravontuur/terminal/navigatie.py::_toon_brief", "lines": [155]},
+    {"target": "leeravontuur/terminal/navigatie.py::brieven_van", "lines": [147]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.s.menu",
-     "lines": [165],
+     "lines": [151],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -551,7 +514,7 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen.open_domein", "lines": [152]}
+    {"caller": "leeravontuur/terminal/navigatie.py::_spiek_domeinen.open_domein", "lines": [139]}
    ]
   }
  ]

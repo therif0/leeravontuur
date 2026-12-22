@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/licentie.py",
  "kind": "python",
  "layer": "kern",
- "lines": 169,
- "source_sha256": "b43825fc47c3e148ca2e93c16e2d11a33b0fa88750a96b55d2a78040406ffaef",
+ "lines": 165,
+ "source_sha256": "eabd17072465bdc1d904829ab4f4e5ad3a9d0b97d8bec0695f29e21c04c1b7b1",
  "purpose": "Time licences per customer, signed by Solve It Now and checked with the public key; switched off until the developer turns it on.",
  "details": "A key is base32 text of signed JSON data (customer, until-date, kind). ACTIEF = False and PUBLIEKE_SLEUTEL = None keep everything open; LEERAVONTUUR_LICENTIE=1 only switches the check on for tests, no environment variable can replace the public key. _vandaag never goes back before the last date the program saw (stored via kern/opslag), so turning the clock back does not extend a licence. Used by terminal/app.py (demo mode), navigatie, kinderen and the parent screen.",
  "module_docstring": "Licenties: een tijdslicentie per klant, ondertekend door Solve It Now (werk/licentie.md).",
@@ -33,6 +33,7 @@
  "imported_by": [
   "leeravontuur/__main__.py",
   "leeravontuur/terminal/app.py",
+  "leeravontuur/terminal/schermen/demo.py",
   "leeravontuur/terminal/schermen/ouder.py",
   "tests/test_licentie.py",
   "tests/test_licentie_demo.py",
@@ -137,8 +138,8 @@
    "called_by": [
     {"caller": "leeravontuur/__main__.py::licentie_invoeren", "lines": [124]},
     {"caller": "leeravontuur/kern/licentie.py::status", "lines": [133]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu", "lines": [229]},
-    {"caller": "tests/test_licentie.py::TestSchakelaar.test_aan_zonder_sleutel_is_demo", "lines": [122]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu", "lines": [238]},
+    {"caller": "tests/test_licentie.py::TestSchakelaar.test_aan_zonder_sleutel_is_ongeldig", "lines": [122]},
     {"caller": "tests/test_licentie.py::TestSchakelaar.test_standaard_uit_alles_open", "lines": [116]}
    ]
   },
@@ -230,7 +231,7 @@
      "lines": [91]
     },
     {"caller": "tests/test_licentie.py::sleutel", "lines": [25]},
-    {"caller": "tests/test_licentie_demo.py::sleutel", "lines": [33]},
+    {"caller": "tests/test_licentie_demo.py::sleutel", "lines": [32]},
     {"caller": "tools/licentie_maken.py::main", "lines": [112]}
    ]
   },
@@ -259,7 +260,7 @@
    "external_calls": [".date", ".isoformat", "datetime.date.fromisoformat", "dict", "int", "json.loads", "len", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/licentie.py::bewaar", "lines": [144]},
+    {"caller": "leeravontuur/kern/licentie.py::bewaar", "lines": [140]},
     {"caller": "leeravontuur/kern/licentie.py::status", "lines": [135]},
     {"caller": "tests/test_licentie.py::TestScript.test_nieuw_maken_nakijken", "lines": [168]},
     {
@@ -317,7 +318,7 @@
    "external_calls": [".date", ".isoformat", "datetime.date.fromisoformat"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/licentie.py::bewaar", "lines": [144]},
+    {"caller": "leeravontuur/kern/licentie.py::bewaar", "lines": [140]},
     {"caller": "leeravontuur/kern/licentie.py::status", "lines": [135]}
    ]
   },
@@ -351,48 +352,28 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/licentie.py::is_demo", "lines": [139]},
-    {"caller": "leeravontuur/terminal/app.py::App.ververs_licentie", "lines": [82]},
-    {"caller": "tests/test_licentie.py::TestSchakelaar.test_aan_zonder_sleutel_is_demo", "lines": [123]},
-    {"caller": "tests/test_licentie.py::TestSchakelaar.test_bewaren_alleen_als_ze_geldig_is", "lines": [131]},
+    {"caller": "leeravontuur/terminal/app.py::App.ververs_licentie", "lines": [84]},
+    {
+     "caller": "tests/test_licentie.py::TestSchakelaar.test_aan_zonder_sleutel_is_ongeldig",
+     "lines": [123, 124]
+    },
+    {
+     "caller": "tests/test_licentie.py::TestSchakelaar.test_bewaren_alleen_als_ze_geldig_is",
+     "lines": [131, 132]
+    },
     {
      "caller": "tests/test_licentie.py::TestSchakelaar.test_de_klok_terugzetten_helpt_niet",
      "lines": [138, 140]
     },
     {"caller": "tests/test_licentie.py::TestSchakelaar.test_rare_datum_in_de_opslag", "lines": [146]},
-    {"caller": "tests/test_licentie.py::TestSchakelaar.test_standaard_uit_alles_open", "lines": [117]}
-   ]
-  },
-  {
-   "name": "is_demo",
-   "qualname": "is_demo",
-   "kind": "function",
-   "lines": [138, 139],
-   "params": [
-    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
-    {"name": "publiek", "kind": "positional", "default": "None", "annotation": null}
-   ],
-   "returns": null,
-   "decorators": [],
-   "docstring": "",
-   "explanation": "True when licences are on and there is no valid licence, so the program runs as a demo.",
-   "calls": [
-    {"target": "leeravontuur/kern/licentie.py::status", "lines": [139]}
-   ],
-   "unresolved_calls": [],
-   "external_calls": [],
-   "dynamic": [],
-   "called_by": [
-    {"caller": "tests/test_licentie.py::TestSchakelaar.test_aan_zonder_sleutel_is_demo", "lines": [124]},
-    {"caller": "tests/test_licentie.py::TestSchakelaar.test_bewaren_alleen_als_ze_geldig_is", "lines": [132]},
-    {"caller": "tests/test_licentie.py::TestSchakelaar.test_standaard_uit_alles_open", "lines": [118]}
+    {"caller": "tests/test_licentie.py::TestSchakelaar.test_standaard_uit_alles_open", "lines": [117, 118]}
    ]
   },
   {
    "name": "bewaar",
    "qualname": "bewaar",
    "kind": "function",
-   "lines": [142, 147],
+   "lines": [138, 143],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null},
@@ -403,13 +384,13 @@
    "docstring": "Een geplakte sleutel nakijken en, als ze geldig is, bewaren. Geeft de Licentie (ook als ze niet geldig is).",
    "explanation": "Checks a pasted key and stores it when valid; returns the Licentie either way.",
    "calls": [
-    {"target": "leeravontuur/kern/licentie.py::_vandaag", "lines": [144]},
-    {"target": "leeravontuur/kern/licentie.py::controleer", "lines": [144]}
+    {"target": "leeravontuur/kern/licentie.py::_vandaag", "lines": [140]},
+    {"target": "leeravontuur/kern/licentie.py::controleer", "lines": [140]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.zet_algemeen",
-     "lines": [146],
+     "lines": [142],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
      "candidates_count": 1
     }
@@ -418,21 +399,24 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/__main__.py::licentie_invoeren", "lines": [121]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.licentie", "lines": [266]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.licentie", "lines": [274]},
     {
      "caller": "tests/test_licentie.py::TestSchakelaar.test_bewaren_alleen_als_ze_geldig_is",
      "lines": [128, 130]
     },
     {"caller": "tests/test_licentie.py::TestSchakelaar.test_de_klok_terugzetten_helpt_niet", "lines": [136]},
     {"caller": "tests/test_licentie.py::TestSchakelaar.test_rare_datum_in_de_opslag", "lines": [145]},
-    {"caller": "tests/test_licentie_demo.py::TestDemo.test_licentie_voor_twee_kinderen", "lines": [87]}
+    {
+     "caller": "tests/test_licentie_demo.py::TestZonderLicentie.test_licentie_voor_twee_kinderen",
+     "lines": [78]
+    }
    ]
   },
   {
    "name": "uitleg",
    "qualname": "uitleg",
    "kind": "function",
-   "lines": [150, 162],
+   "lines": [146, 158],
    "params": [
     {"name": "lic", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -441,14 +425,15 @@
    "docstring": "Een korte zin voor de ouder over deze licentie.",
    "explanation": "One sentence for the parent describing the licence state.",
    "calls": [
-    {"target": "leeravontuur/kern/licentie.py::_datum", "lines": [156, 160]}
+    {"target": "leeravontuur/kern/licentie.py::_datum", "lines": [152, 156]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/__main__.py::licentie_invoeren", "lines": [123]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.licentie", "lines": [251, 268]},
+    {"caller": "leeravontuur/terminal/schermen/demo.py::zonder_licentie", "lines": [18]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.licentie", "lines": [259, 276]},
     {"caller": "tests/test_licentie.py::TestSleutel.test_uitleg_voor_elke_reden", "lines": [101, 102]},
     {"caller": "tools/licentie_maken.py::main", "lines": [99]}
    ]
@@ -457,7 +442,7 @@
    "name": "_datum",
    "qualname": "_datum",
    "kind": "function",
-   "lines": [165, 169],
+   "lines": [161, 165],
    "params": [
     {"name": "iso", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -466,15 +451,15 @@
    "docstring": "",
    "explanation": "Parses an ISO date, or None.",
    "calls": [
-    {"target": "leeravontuur/kern/klok.py::datum", "lines": [167]}
+    {"target": "leeravontuur/kern/klok.py::datum", "lines": [163]}
    ],
    "unresolved_calls": [],
    "external_calls": ["datetime.date.fromisoformat"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/licentie.py::uitleg", "lines": [156, 160]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.licentie", "lines": [253]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu", "lines": [231, 237]}
+    {"caller": "leeravontuur/kern/licentie.py::uitleg", "lines": [152, 156]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.licentie", "lines": [261]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu", "lines": [239, 245]}
    ]
   }
  ]

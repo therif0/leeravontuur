@@ -81,6 +81,11 @@ class TestScherm(OuderBasis):
         _, app = self.start([OK, "3", ESC, ESC, ESC])
         self.assertEqual(app.opslag.kinderen(), [])
 
+    def test_ouder_leraar_zonder_wachtwoord(self):
+        scherm, _ = self.start([OK, "1", OK, "3", "1", "1", ESC, ESC, ESC, ESC, ESC, ESC])
+        self.assertTrue(self.ergens(scherm, "Rapporten"))
+        self.assertTrue(self.ergens(scherm, "Welke periode"))
+
     def test_exporteren_schrijft_niets(self):
         from leeravontuur.terminal.schermen.ouder import Ouderdeel
         with tempfile.TemporaryDirectory() as docs, mock.patch.dict(os.environ, {"LEERAVONTUUR_DOCUMENTEN": docs}):
