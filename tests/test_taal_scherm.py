@@ -76,7 +76,7 @@ class TestStapVoorStap(Basis):
         tip2 = next(b for b in scherm.beelden if "Tip 2 van 2" in b)
         self.assertTrue(staat_in(tip2, "Nog eens F1: de leerstof."))  # de tip staat over twee regels
         brief = next(b for b in scherm.beelden if "› Leerstof" in b)
-        self.assertIn("HET ONDERWERP (o)", "\n".join(brief.splitlines()[:5]))  # geopend bij de stap van het o
+        self.assertIn("▸ HET ONDERWERP (o)", brief)  # geopend op de pagina met de stap van het o
         self.assertIn("[Esc] terug naar je vraag", brief)
         na = scherm.beelden[scherm.beelden.index(brief) + 1:]
         self.assertTrue(any("Stap 2 van 4" in b for b in na))

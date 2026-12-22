@@ -162,9 +162,10 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "Probeer nog"))
         code = TO.diagnose(v, " / ".join(v.model.items))
         self.assertTrue(code and self.ergens(scherm, code[1][:40]), code)
-        laatste = next(b for b in reversed(scherm.beelden) if "┤ Wat ging er mis? ├" in b)
+        laatste = next(b for b in reversed(scherm.beelden) if "┤ Wat ging er mis? ├" in b
+                       and "Wil je stoppen?" not in b)
         rijen = [r for r in laatste.splitlines() if "  [ " in r]
-        self.assertEqual(len(rijen), len(k["juist"]))
+        self.assertEqual(len(rijen), len(k["juist"]), laatste)
         for rij, zin in zip(rijen, k["juist"]):
             self.assertIn(zin, rij)
             self.assertTrue("✔" in rij or "✘" in rij, rij)

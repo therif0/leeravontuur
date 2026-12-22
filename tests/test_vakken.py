@@ -171,7 +171,7 @@ class TestPast(unittest.TestCase):
                     obj.plaatswaarden = pw
                 for h, w in GROOTTES:
                     ind, b = self.plaats(obj, h, w)
-                    vraag_h = 1 + (1 + 2 * ind.groot) + 1 + obj.hoogte() + 1 + 1 + 1  # band, lege rij, melding, rand
+                    vraag_h = 1 + 3 + 1 + obj.hoogte() + 1 + 1 + 1  # band, lege rij, melding, rand
                     with self.subTest(o=o.id, sleutel=v.sleutel, pw=pw, h=h, w=w):
                         self.assertLessEqual(vraag_h + 3, ind.links.h)  # + het vak Tip (3 rijen)
 

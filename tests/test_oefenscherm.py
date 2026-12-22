@@ -769,7 +769,7 @@ class TestVraagstuk(Basis):
                     self.assertGreater(len(beelden), 10 * len(vragen) // 2)
                     for b in beelden:
                         rijen = b.splitlines()
-                        for y in range(ind.blok.y + (3 if ind.groot else 1), ind.blok.onder):
+                        for y in range(ind.blok.y + 3, ind.blok.onder):
                             for x in kolommen:
                                 self.assertIn(rijen[y][x], rand, f"rij {y}, kolom {x}:\n{b}")
                         self.assertIn("?", b)
@@ -858,7 +858,7 @@ class TestSpeurneusSchatten(Basis):
                         self.assertGreater(len(beelden), 24)
                         for b in beelden:
                             rijen = b.splitlines()
-                            for y in range(ind.blok.y + (3 if ind.groot else 1), ind.blok.onder):
+                            for y in range(ind.blok.y + 3, ind.blok.onder):
                                 for x in kolommen:
                                     self.assertIn(rijen[y][x], rand, f"rij {y}, kolom {x}:\n{b}")
                             self.assertIn("?", b)

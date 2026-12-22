@@ -198,19 +198,6 @@ class VraagstukInvoer(Plaats):
             self.cursor_pos = (y, vak + 1 + len(tekst))
         return rijen
 
-    def teken_samenvatting(self, s, y, x, rechts):
-        """Stap 1 en 2 in één regel (de schermen met vakken, als het klad onder de vraag staat): de aangeduide getallen
-        en het plan; een klik = naar die stap."""
-        nodig = [self.m.gegevens[g].tekst for g in self.aangeduid if self.m.gegevens[g].nodig]
-        links = "Gegeven: " + (" · ".join(nodig) if nodig else "nog niets aangeduid")
-        s.put(y, x, links[:max(0, rechts - x)], "" if nodig else "dim")
-        s.zones.voeg(y, x, 1, min(len(links), max(0, rechts - x)), ("fase", LEES))
-        px = x + len(links) + 3
-        plan = "Plan: " + (self.plan_tekst() if self.plan else "—")
-        if px + len(plan) <= rechts:
-            s.put(y, px, plan, "" if self.plan else "dim")
-            s.zones.voeg(y, px, 1, len(plan), ("fase", PLAN))
-
     def stappen_regels(self, uitslag=None, examen=False):
         """Het vak Stappen (de schermen met vakken): per stap (tekst, rol, klik), ✔ gedaan, ▸ nu, met eronder kort wat
         er al is (bv. "3 van 3", "+ dan :", "2 regels ✔")."""

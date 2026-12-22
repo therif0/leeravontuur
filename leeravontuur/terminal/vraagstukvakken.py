@@ -3,7 +3,7 @@ Schatten en controleren (5b). Een mengklasse voor de Oefenaar (terminal/oefenaar
 
 - Vraag: het verhaal (zonder band, de vraagzin in de rol `vraagzin`), daaronder de stap van nu (Lees, Plan, Controle)
   en de hint. Na het nakijken: het verhaal en juist/fout.
-- Klad: op een breed scherm een kolom naast Vraag; op 80×24 onder Vraag, met Tip ernaast (sinds 0.44.1 in elke stap).
+- Klad: een kolom naast Vraag.
   De melding staat helemaal onderaan in Klad (0.44.1, #102), niet meer in Vraag.
 - Tip (de tips van het vraagstuk, "Tip n van 4" in de rand) en de Spiekbrief, waar er plaats is.
 - Rechts het maatje en daaronder Stappen (✔ gedaan, ▸ nu, met kort wat er al is); zonder maatje de hele kolom.
@@ -29,7 +29,7 @@ from .indeling import Rechthoek
 from .kladblad import kort
 from .scherm import HULP, TAB
 from .tekst import hint_regels, regels
-from .vraagstuk import CONTROLE, LEES, PLAN, REKEN, VraagstukInvoer
+from .vraagstuk import CONTROLE, PLAN, REKEN, VraagstukInvoer
 from .werkwijze import INVOER
 
 VRAAG_B = VS.BREEDTE + 2 * I.BINNEN_X  # zo breed moet Vraag zijn voor een klad-kolom ernaast (het verhaal ongebroken)
@@ -145,26 +145,20 @@ class VraagstukVakken:
             stappen_r = kolom
         return ind, maatje_r, stappen_r
 
-    def vraag_rijen(self, obj, b, wide, bezig, kop, in_klad=False):
-        """Wat er in Vraag komt (onder het verhaal) en hoeveel rijen: (stap_h, melding, hint, gevraagd_onder).
-        in_klad: de melding staat in het vak Klad, niet in Vraag."""
+    def vraag_rijen(self, obj, b, bezig, kop):
+        """Wat er in Vraag komt (onder het verhaal) en hoeveel rijen: (stap_h, hint, gevraagd_onder). De
+        melding staat in het vak Klad (#102)."""
         m = obj.m
         if not bezig:
             kop_r = regels(kop, b.w)
-            return len(kop_r) + (0 if obj.uitwerking else 1), [], [], False
+            return len(kop_r) + (0 if obj.uitwerking else 1), [], False
         breedste = max(len(x) for x in m.opties)
         gevraagd_onder = b.x + 10 + 2 + breedste + 9 > b.rechts
         voor, na = m.antwoordzin
         antw_h = 2 if b.x + len(voor) + 12 + len(na) > b.rechts else 1
-        if wide or obj.fase in (LEES, PLAN):
-            stap_h = (3 if gevraagd_onder else 2) + 1 + (obj.fase == PLAN) + (antw_h + 1 if obj.fase == CONTROLE else 0)
-        elif obj.fase == REKEN:
-            stap_h = 1
-        else:
-            stap_h = antw_h
-        mel = regels(obj.melding, b.w)[:I.MELDING_KLEIN_MAX] if obj.melding and not in_klad else []
+        stap_h = (3 if gevraagd_onder else 2) + 1 + (obj.fase == PLAN) + (antw_h + 1 if obj.fase == CONTROLE else 0)
         hint = hint_regels(obj.hint_tekst(), b.w)[:I.HINT_KLEIN_MAX]
-        return stap_h, mel, hint, gevraagd_onder
+        return stap_h, hint, gevraagd_onder
 
     def teken_vraagstuk(self, o, v, obj, soort, ses, nr, resultaten, vrij, goed, tip, spiek, kop, rol, uitleg,
                         gezicht, ballon, spring):
@@ -172,40 +166,27 @@ class VraagstukVakken:
         ind, maatje_r, stappen_r = self.vraagstuk_indeling()
         links = ind.links
         bezig = goed is None
-        wide = ind.klad is not None
-        breed = (ind.klad.rechts if wide else links.rechts) - links.x  # links en de klad-kolom samen
+        breed = ind.klad.rechts - links.x  # links en de klad-kolom samen
         b = links.binnen
         obj.plaats(b.x, b.w)
         obj.lijnen = V.regels(obj.m.zinnen, b.w)
         n = len(obj.lijnen)
-        onder = bezig and not wide  # het klad onder het verhaal, in elke stap (de melding staat erin, #102)
-        in_klad = bezig and (wide or onder)  # de melding helemaal in het vak Klad (#102)
-        stap_h, mel, hint, gevraagd_onder = self.vraag_rijen(obj, b, wide, bezig, kop, in_klad)
-        rest = ((0 if in_klad else max(1, len(mel))) + len(hint) + 1) if bezig else 0
-        vraag_h = 1 + n + 1 + stap_h + 1 + rest
-        klad_mel = len(self.klad_melding(obj, I.KLAD_ONDER_B)) + 1 if onder and obj.melding else 0
-        grens = links.h - (I.KLAD_ONDER + klad_mel if onder else 3 if bezig else I.UITLEG_MIN + 3)
-        while vraag_h > grens and (hint or len(mel) > 1):  # te hoog: eerst de hint, dan een regel van de melding
-            (hint or mel).pop()
+        stap_h, hint, gevraagd_onder = self.vraag_rijen(obj, b, bezig, kop)
+        vraag_h = 1 + n + 1 + stap_h + 1 + (len(hint) + 1 if bezig else 0)
+        while hint and vraag_h > links.h - 3:  # te hoog (Tip krijgt minstens 3 rijen): de hint wijkt
+            hint.pop()
             vraag_h -= 1
         self.teken_reeks(ind, ses, nr, resultaten, vrij, goed)
         titel, niveau = self.vraag_titel(links, soort, nr, vrij, goed)
         klad_r = tip_r = spiek_r = None
         if not bezig:
             vraag_r = Rechthoek(links.y, links.x, vraag_h, breed)
-        elif wide:
+        else:
             vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, True, spiek)
             klad_r = ind.klad
             if spiek_r:  # de spiekbrief over de hele breedte; het klad stopt erboven
                 spiek_r = Rechthoek(spiek_r.y, links.x, spiek_r.h, breed)
                 klad_r = Rechthoek(klad_r.y, klad_r.x, spiek_r.y - klad_r.y, klad_r.w)
-        elif onder:
-            vraag_r = Rechthoek(links.y, links.x, vraag_h, links.w)
-            h = links.onder - vraag_r.onder
-            klad_r = Rechthoek(vraag_r.onder, links.x, h, I.KLAD_ONDER_B)
-            tip_r = Rechthoek(vraag_r.onder, links.x + I.KLAD_ONDER_B, h, links.w - I.KLAD_ONDER_B)
-        else:
-            vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, True, spiek)
         # Vraag: het verhaal, dan de stap van nu (of juist/fout), de melding en de hint
         vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau)
         x, rechts = vraag_r.x + I.BINNEN_X, vraag_r.rechts - I.BINNEN_X
@@ -214,21 +195,15 @@ class VraagstukVakken:
         y += n + 1
         obj.cursor_pos = None
         if bezig:
-            if wide or obj.fase in (LEES, PLAN):
-                y += obj.teken_lees(s, y, x, rechts, gevraagd_onder)
-                s.put(y, x, "Plan:", "dim")
-                s.zones.voeg(y, x, 1, 5, ("fase", PLAN))
-                obj.teken_plan(s, y, x + 10, knop_y=y + 1, knop_x=x + 10)
-                y += 1 + (obj.fase == PLAN)
-                if obj.fase == CONTROLE:
-                    y += 1 + obj.teken_controle(s, y + 1, x, rechts)
-            elif obj.fase == REKEN:
-                obj.teken_samenvatting(s, y, x, rechts)
-                y += 1
-            else:
-                y += obj.teken_controle(s, y, x, rechts)
+            y += obj.teken_lees(s, y, x, rechts, gevraagd_onder)
+            s.put(y, x, "Plan:", "dim")
+            s.zones.voeg(y, x, 1, 5, ("fase", PLAN))
+            obj.teken_plan(s, y, x + 10, knop_y=y + 1, knop_x=x + 10)
+            y += 1 + (obj.fase == PLAN)
+            if obj.fase == CONTROLE:
+                y += 1 + obj.teken_controle(s, y + 1, x, rechts)
             y += 1
-            vak.melding_hint(s, y, x, mel, obj.melding_rol, hint, tussen=0 if in_klad else None)
+            vak.melding_hint(s, y, x, [], "", hint, tussen=0)
         else:
             kop_r = regels(kop, rechts - x)
             for i, stuk in enumerate(kop_r):
@@ -238,10 +213,9 @@ class VraagstukVakken:
         if bezig:
             inhoud = self.vraagstuk_tip(obj, spiek, tip_r)
             tip_r, spiek_r = self.groei_tip(tip_r, spiek_r, inhoud[2])
-            if wide and klad_r:  # het klad stopt boven de spiekbrief (die kan door de tip gekrompen zijn)
-                klad_r = Rechthoek(klad_r.y, klad_r.x, (spiek_r.y if spiek_r else links.onder) - klad_r.y, klad_r.w)
-            if klad_r:
-                self.teken_vraagstuk_klad(obj, klad_r)
+            # het klad stopt boven de spiekbrief (die kan door de tip gekrompen zijn)
+            klad_r = Rechthoek(klad_r.y, klad_r.x, (spiek_r.y if spiek_r else links.onder) - klad_r.y, klad_r.w)
+            self.teken_vraagstuk_klad(obj, klad_r)
             if tip_r and tip_r.h >= 3:
                 self.teken_tipvak(tip_r, *inhoud)
         else:

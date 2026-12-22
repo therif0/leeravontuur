@@ -143,25 +143,17 @@ class ObjectVraag:
               gezicht, ballon, spring):
         s = self.s
         ind = self.indeling(obj)
-        links, b, groot = ind.links, ind.links.binnen, ind.groot
+        links, b = ind.links, ind.links.binnen
         bezig = goed is None
         self.teken_reeks(ind, ses, nr, resultaten, vrij, goed)
-        vy = links.y + 1 + groot      # de vraag, op een band (op een groot scherm 3 rijen hoog)
+        vy = links.y + 2      # de vraag, op een band met een rij erboven en eronder
         vraag = vraag_regels(ruim(tekens.markeer(v.tekst, v.nadruk)), links.w - 8)
-        oy = vy + 1 + len(vraag) + groot  # het object, na een lege rij
+        oy = vy + len(vraag) + 2  # het object, na een lege rij
         melding = self.taal(getattr(self, "kans_melding", "") or obj.melding)
         open_tip = self.taal(obj.hulp(o)) if bezig and tip and self.hulp.tips else ""
         kop, uitleg = self.taal(kop), self.taal(list(uitleg))   # Frans op Moeilijk: in het Frans (#180)
         tip_h = self.tip_rijen(links, open_tip)
         alles = [] if bezig else [(kop, rol), ("", "")] + list(uitleg)  # na het nakijken: de kop en de uitleg
-        if (open_tip or alles) and not groot:  # past de open tip (of de uitleg) zelfs zonder lege rijen en hint niet
-            naast_vooraf = self.tekst_naast(obj, b)  # (de klok, de schatkaart met de tweede kans): dan gaat ook de
-            nodig = tip_h if bezig else 2 + len(uitleg_regels(alles, I.Rechthoek(0, links.x, 3, links.w).binnen.w))
-            laagst = oy + max(obj.hoogte(not bezig), obj.meet(s, staten=(goed,)).onder)  # lege rij onder de vraag weg
-            if bezig and melding and not naast_vooraf:
-                laagst += len(melding_regels(melding, b.w, I.MELDING_ONDER_MAX))
-            if laagst + 1 + nodig > links.onder and (bezig or not naast_vooraf):  # (naast: de uitleg kan ernaast)
-                oy -= 1
         obj.teken(s, oy, goed, tip)   # eerst: de wijzers weten pas dan of de klok in het klokvenster staat
         # de eerste rij onder het object: daar komt de rand (of de melding); gemeten, want niet elk object telt zijn
         # hoogte vanaf dezelfde rij (de wijzers tekenen een rij lager)
@@ -206,7 +198,7 @@ class ObjectVraag:
                   ord("r") if bezig and richting is not None else None)
         for i, (stuk, ro) in enumerate(ernaast):
             s.put(my + i, mx, stuk, ro)
-        for r in range(vy - groot, vy + len(vraag) + groot):  # de band: één spatie van de rand
+        for r in range(vy - 1, vy + len(vraag) + 1):  # de band: één spatie van de rand
             s.put(r, links.x + 2, " " * (links.w - 4), "band")
         for i, regel in enumerate(vraag):
             s.put(vy + i, links.x + 4, regel, "vraag")

@@ -93,17 +93,12 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
             self.teken_maatje(ind.maatje, goed, obj.denkt, gezicht, ballon, spring)
 
     def teken_reeks(self, ind, ses, nr, resultaten, vrij, goed):
-        """Bovenaan, onder de broodkruimel: hoe ver je bent (de regel komt uit kern/overzicht.py). Op een groot scherm
-        in een vak, anders één regel."""
+        """Bovenaan, onder de broodkruimel: hoe ver je bent (de regel komt uit kern/overzicht.py)."""
         s, r = self.s, ind.reeks
         naam = "Vrij oefenen" if vrij else "Reeks"
         goed_lijst = [x["goed"] for x in resultaten or []] + ([goed] if goed is not None else [])  # vrij: geen lijst
-        if ind.groot:
-            vak.teken(s, r.y, r.x, r.h, r.w, naam)
-            y, x = r.y + 1, r.x + 3
-        else:
-            s.put(r.y, r.x + 1, naam, "accent")
-            y, x = r.y, r.x + 1 + len(naam) + 3
+        vak.teken(s, r.y, r.x, r.h, r.w, naam)
+        y, x = r.y + 1, r.x + 3
         regel = OZ.reeks_regel(goed_lijst, nr, self.totaal, ses.punten if ses.met_punten else None, ses.op_rij,
                                (self.vrij_goed + bool(goed), self.vrij_aantal + (goed is not None)) if vrij else None,
                                breed=r.rechts - 2 - x)

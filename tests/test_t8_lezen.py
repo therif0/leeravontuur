@@ -222,12 +222,12 @@ class TestScherm(Basis):
         self.assertFalse(a[0]["juist"], a)
 
     def test_naast_het_einde_van_een_zin_klikken_kiest_die_zin(self):
-        """De klikzone van het laatste stuk van een regel loopt tot aan de rand van het vak (80 breed: kolom 76, de binnenkant van het vak)."""
+        """De klikzone van het laatste stuk van een regel loopt tot aan de rand van het vak (120 breed: kolom 96, de binnenkant van het vak)."""
         v, w = self.eerste("l5_tent")
         with vaste_reeks("l5_tent"):
             scherm, app = self.speel([*naar(O.id, "Enter", niveau=OK), LETTERS[v.model.juist], OK,
                                       ("klik_rand", ("zin", w.antwoord)), ESC, ESC])
-        self.assertEqual(scherm.laatste_klik[1], 76)
+        self.assertEqual(scherm.laatste_klik[1], 96)
         a = app.opslag.recente_antwoorden(app.kind.id, O.id, 2)
         self.assertTrue(a[0]["juist"], a)
 
