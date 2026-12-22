@@ -5,8 +5,11 @@ regelonderwerpen van Frans (#226).
 
 ## Hervatten (na een compact: lees eerst dit)
 - **Nu:** K2 (1.2.2, branch `versie-1.2.2`, gestapeld op 1.2.1): 18 rijen Zinnen verbinden en 15 rijen Taal en mensen
-  geschreven. K1 (1.2.1, #233) is nagekeken en wordt samengevoegd zodra de CI groen is. Daarna K3 (1.2.3), na "actie".
-- **Wacht op de ontwikkelaar:** de antwoorden van de lezers op K2 (33 nieuwe vragen, en de 29 oudere van leerjaar 3).
+  geschreven en nagekeken door zes lezers. K1 (1.2.1) is samengevoegd. Daarna K3 (1.2.3), na "actie".
+- **Wacht op de ontwikkelaar:** 5 aangepaste vragen en zelf 20 vragen lezen; dan samenvoegen.
+- **De zes lezers van K2** (22/12): 62 vragen (33 nieuwe, 29 oudere van leerjaar 3), 1 ander antwoord op 372 (een vergissing).
+  Bij 5 vragen was een foute keuze toch te verdedigen; die keuze of de vraag is vervangen: zv01, zv08, zv101, zv102, ts05.
+  Neem dit mee in K3: *of* en *want* kunnen vaker dan je denkt; een keuze die op de woordvolgorde strandt, is veiliger.
 - **De zes lezers van K1** (22/12): 135 zinnen, 9 andere antwoorden (telkens één lezer tegen vijf: vergissingen). Gekozen door
   de ontwikkelaar: een bevel met een ! (*Zet je helm op!*) heeft twee juiste antwoorden (veld `ook`), met evenveel punten
   en de zin dat het andere ook juist was. Daarnaast staat er bij elk tafereel een rustig bevel met een punt. *Met haar
