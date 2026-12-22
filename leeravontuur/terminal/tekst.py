@@ -54,3 +54,12 @@ def uitleg_regels(uitleg, breed):
         tekst, ro = regel if isinstance(regel, tuple) else (regel, "accent")
         uit += [(stuk, ro) for stuk in regels(tekst, breed, "  " if ro == "" else "")]
     return uit
+
+
+def klein(naam):
+    """Een naam midden in een zin (naast ▶ Verder): de eerste letter klein, de rest zoals hij is ("waar spreekt men
+    Frans?"). Een titel waarvan het tweede woord met een hoofdletter begint (Frère Jacques), blijft zoals hij is."""
+    woorden = naam.split()
+    if not naam or (len(woorden) > 1 and woorden[1][:1].isupper()):
+        return naam
+    return naam[0].lower() + naam[1:]

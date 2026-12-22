@@ -12,7 +12,7 @@ from decimal import Decimal
 from types import SimpleNamespace
 
 from ..kern import avatar as A
-from ..kern import herhaling, leerjaren, reeks, selectie
+from ..kern import herhaling, leerjaren, lopend, reeks, selectie
 from ..kern import punten as P
 from ..kern.frans import taalniveau as FT
 from ..kern.klad import analyseer
@@ -20,12 +20,15 @@ from ..kern.rapporten import seconden
 from ..kern.werkwijze import BEWAARD, LOF, MEER_HULP, tip_titel
 from . import vak
 from .oefenscherm import OefenScherm
-from .scherm import ENTER, ENTER_TOETS, ESC, HULP, NIETS, TAAL
+from .scherm import ENTER, ENTER_TOETS, ESC, HULP, NIETS, TAAL, TerugNaar, Vergrendeld, teken_van
+from .schermen.reeksen import haal, maak_plaats
+from .tekst import klein
 from .taalvakken import TaalVakken
 from .vraagstukvakken import VraagstukVakken
 from .werkwijze import INVOER, REEKS, vraagtekst
 
 
+BIJREEKS = ("fouten_opnieuw", "gelijkaardig")  # een reeks na een reeks
 VORM_NAAM = {"vrij": "Vrij oefenen", "reeks": "Reeks van 10"}
 
 
@@ -34,11 +37,16 @@ def vorm_naam(o, vorm):
     return "Een tekst" if vorm == "reeks" and getattr(o, "hele_tekst", False) else VORM_NAAM[vorm]
 
 
+class HerspeelFout(Exception):
+    """De bewaarde toetsen van een vraag passen niet meer: de vraag begint opnieuw (stel_vraag)."""
+
+
 class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
+    scherm_id = "oefenaar"  # welk scherm een lopende reeks weer opent (schermen/reeksen.py)
     toon_soort = False  # Gemengd oefenen: per vraag het thema en het onderwerp in de rand van Vraag (vraag_titel)
     uitleg_naast = False  # na het nakijken: de uitleg staat naast een hoog model (vraag_inhoud)
 
-    def __init__(self, app, kruimel, onderwerpen, domein):
+    def __init__(self, app, kruimel, onderwerpen=(), domein=""):
         self.app = app
         self.s = app.s
         self.kruimel = list(kruimel)   # tot en met de naam van het domein
@@ -53,6 +61,13 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         self.niveau = 1  # het gekozen niveau (leerjaren.NIVEAUS): Normaal, behalve na "Hoe moeilijk?" (start)
         self.per_thema = ""  # Gemengd oefenen: "Per thema: …" in het resultaat
         self.uitslag_extra = {}  # wat een invoer-object over het laatste antwoord meegeeft (Maten: de tabel juist?)
+        self.af = False  # de laatste reeks is tot het einde gespeeld
+        self.themas = None  # Gemengd oefenen: per vraag de naam van het thema (voor per_thema)
+        self.lopend = None  # de reeks die nu loopt (kern/lopend.py), of None (vrij oefenen, een toets)
+        self.bij_antwoord = None  # speel: wat er samen met het antwoord bewaard wordt (resultaat, herhaalbak, stand)
+        self.speelt_af = False  # de bewaarde toetsen van een vraag worden afgespeeld (vraag_lus)
+        self._af_te_spelen = []
+        self.in_een_keer = 0  # de bonus "in één keer" van de laatste reeks
 
     # ---- niveau en start ------------------------------------------------------------
 
@@ -90,6 +105,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
     def spiekbrief(self, kr, o, v=None):
         """De spiekbrief. Met een vraag v (vanuit de oefening, #20): bij het kopje van die vraag, en Esc = terug naar
         de vraag."""
+        if self.speelt_af:  # het kind las ze al
+            return
         regels = []
         alle = o if isinstance(o, (list, tuple)) else [o]
         for x in alle:  # een domein kan meer spiekbrieven hebben
@@ -109,6 +126,14 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         Een invoer-object met een eigen scherm (Maten) tekent alles onder de voortgang zelf."""
         self.open = True
         self.uitslag_extra = {}
+        self.ses = ses
+        lp = self.lopend
+        self._af_te_spelen = []
+        if lp:  # een reeks die weer opengaat: de toetsen van deze vraag, met de keuzes van toen
+            self._af_te_spelen = lp.begin_vraag(self.app.inst.plaatswaarden)
+            if self._af_te_spelen and lp.plaatswaarden is not None:
+                self.app.inst.plaatswaarden = lp.plaatswaarden
+            ses.al_bezig = lp.tijd
         self.vraag_nu = FT.pas_toe(v, self.niveau)  # Frans: de taal van het gekozen niveau (#180), eerst weer Frans
         vorige = self.s.melden_extra
         self.s.melden_extra = lambda: {"onderwerp": o.id, "sleutel": v.sleutel, "vraag": v.tekst,
@@ -117,12 +142,41 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                                        "nagekeken": not self.open and self.hulp.uitleg_na,
                                        "stappen": self.stappen_tekst(o, v)}  # F12: wat er bij deze vraag hoort
         try:
-            with self.s.bewaak(lambda: self.open, ses):
-                if getattr(INVOER.get(v.invoer), "eigen_scherm", False):
-                    return self._stel_vraag_scherm(kr, o, v, soort, ses, nr, resultaten, vrij)
-                return self._stel_vraag(kr, o, v, soort, ses, nr, resultaten, vrij)
+            with self.s.bewaak(lambda: self.open or bool(self.lopend and self.lopend.bonus_op_spel), ses,
+                               tekst=self.stop_tekst):
+                stel = (self._stel_vraag_scherm if getattr(INVOER.get(v.invoer), "eigen_scherm", False)
+                        else self._stel_vraag)
+                try:
+                    return stel(kr, o, v, soort, ses, nr, resultaten, vrij)
+                except HerspeelFout:  # dan zonder de toetsen van toen
+                    lp.opnieuw()
+                    return stel(kr, o, v, soort, ses, nr, resultaten, vrij)
         finally:
             self.s.melden_extra = vorige
+
+    def stop_tekst(self):
+        """Wat er in het kader "Wil je stoppen?" staat: een reeks wacht op het kind (kern/lopend.py)."""
+        lp = self.lopend
+        if not lp or not lp.gedaan:
+            return "Wil je stoppen met deze vraag?", "Ze is nog niet nagekeken."
+        uitleg = [lp.wacht_tekst]
+        if lp.bonus_op_spel:
+            uitleg.append(f"Enkel de bonus van {P.BONUS_IN_EEN_KEER} punten voor 'in één keer' vervalt.")
+        return "Wil je stoppen?", uitleg
+
+    def _speel_af(self, teken, toets):
+        """De bewaarde toetsen van deze vraag opnieuw, elk op een getekend scherm (zo klopt ook een klik): het klad, de
+        tips en de eerste foute poging staan er weer. Past er iets niet (meer), dan HerspeelFout."""
+        toetsen, self._af_te_spelen = self._af_te_spelen, []
+        self.speelt_af = True
+        try:
+            for k in toetsen:
+                teken()
+                toets(k)
+        except Exception as e:  # noqa: BLE001 (een nieuwe versie, vreemde gegevens: dan begint de vraag opnieuw)
+            raise HerspeelFout from e
+        finally:
+            self.speelt_af = False
 
     # ---- de ene lus voor elke vraag (E2, 0.43.2) --------------------------------------
     # Elke soort vraag (gewoon antwoordvak, invoer-object, vraagstuk of Taal, eigen scherm) gebruikt dezelfde lus en
@@ -148,6 +202,9 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                 kn = knoppen()
             s.nieuw(kr, self.met_taalknop(kn))
             self.uitleg_zicht = None  # teken_uitleg zet het als de uitleg scrolt
+            if self._af_te_spelen:
+                self._speel_af(teken, toets)
+                continue
             teken()
             if t.spring:
                 s.pauze(170)
@@ -177,6 +234,8 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
                 s.cursor(False)
                 return None
             toets(k)
+            if self.lopend and t.goed is None:  # om deze vraag later terug te halen zoals ze nu is
+                self.lopend.toets(k, self.ses.bezig(), meteen=k in ENTER or teken_van(k) is None)
 
     vraag_nu = None  # de vraag die nu getoond wordt (voor de schakelaar F4)
 
@@ -195,13 +254,21 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
 
     def bewaar_antwoord(self, ses, o, v, t, buf, goed, d, hulp, extra, springt=True):
         """Na het nakijken, voor elke soort vraag: bewaren (met de punten) en het maatje laten reageren.
-        Geeft (de tijd, de punten) als tekst voor de kop."""
+        Geeft (de tijd, de punten) als tekst voor de kop. In een reeks wachten de punten in de pot."""
+        if self.speelt_af:  # een antwoord wordt nooit bewaard door toetsen van vroeger
+            raise HerspeelFout
         self.laatste_d = d
-        ses.antwoord(v.sleutel, vraagtekst(v), buf.strip(), goed, d[0] if d else None, hulp=hulp,
-                     extra=extra, verwacht=v.verwacht, vaardigheid=reeks.vaardigheid_van(o, v), leerjaar=v.leerjaar)
+        with self.app.opslag.samen():  # het antwoord, de punten, de herhaalbak en de stand van de reeks
+            ses.antwoord(v.sleutel, vraagtekst(v), buf.strip(), goed, d[0] if d else None, hulp=hulp, extra=extra,
+                         verwacht=v.verwacht, vaardigheid=reeks.vaardigheid_van(o, v), leerjaar=v.leerjaar)
+            pot = ses.punten
+            if self.bij_antwoord:
+                self.bij_antwoord(buf, goed)
         t.gezicht, t.ballon = A.reactie(goed, ses.op_rij, d[0] if d else None)
         t.spring = goed and springt and self.app.inst.animaties and self.app.inst.avatar
-        return self.tijd_tekst(ses), (f"  +{ses.laatste_punten} punten" if ses.laatste_punten else "")
+        n = ses.laatste_punten
+        return self.tijd_tekst(ses), ("" if not n else f"  +{n} · in de pot: {pot}" if self.lopend else
+                                      f"  +{n} punten")
 
     def zonder_uitslag(self, t):
         """Zonder hulp (een examen): niet zeggen of het juist was; het maatje blijft gewoon."""
@@ -324,7 +391,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         if item is not None:
             if goed:
                 if herhaling.juist(opslag, item):
-                    opslag.punten_bij(kind.id, P.BONUS_BEHEERST, "onderwerp beheerst in de herhaalbak")
+                    self.ses.bonus(P.BONUS_BEHEERST, "onderwerp beheerst in de herhaalbak")
             else:
                 herhaling.fout(opslag, kind.id, item["vaardigheid"], item["onderwerp"], item["data"])
         elif not goed:
@@ -337,38 +404,115 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         onderwerpen = {o.onderwerp_van_sleutel(a["sleutel"]) for a in recent} - {None}
         return selectie.gewichten(recent, o.onderwerp_van_sleutel, onderwerpen) if onderwerpen else None
 
-    def speel(self, kr, soort, modus, jaar, vragen, items=None, vaardigheid=None, soorten=None):
+    def speel(self, kr, soort, modus, jaar, vragen, items=None, vaardigheid=None, soorten=None, verder=None):
         """vragen = [(onderwerp, vraag)]; soorten = per vraag de regel onder de voortgang (anders soort).
-        Geeft (resultaten, gestopt?)."""
+        verder = een lopende reeks (kern/lopend.py) om af te maken. Geeft (resultaten, gestopt?)."""
+        if verder is None and self.hulp.punten:
+            if not maak_plaats(self.app):  # alle plaatsen vol: het kind maakte er een af, of koos terug
+                self.lopend = None
+                return [], True
+            verder = lopend.Lopend.nieuw(
+                self.app.opslag, self.app.kind.id, self.naam_van(soort, modus), modus, vragen,
+                dict(kr=list(kr), soort=soort, jaar=jaar, vaardigheid=vaardigheid, soorten=soorten,
+                     themas=None if modus in BIJREEKS else self.themas,
+                     niveau=self.niveau, scherm=self.scherm_id),
+                begin=None if modus == "herhaalbak" else self.app.laatste_oefening(), items=items)
+        lp = self.lopend = verder
         self.toon_soort = bool(soorten)
-        resultaten = []
+        resultaten = lp.resultaten() if lp else []
         self.totaal = len(vragen)
-        self.verdiend = 0
-        gesteld = []  # de vragen die echt gesteld werden (Maten maakt ze pas als ze aan de beurt zijn)
-        with self.app.sessie(modus, vaardigheid or vragen[0][0].id, jaar, punten=self.hulp.punten) as ses:
+        self.verdiend = self.in_een_keer = 0
+        gesteld = [(r["o"], r["v"]) for r in resultaten]  # wat echt gesteld werd (Maten maakt een vraag pas op tijd)
+        nieuw = {}
+
+        def bij_antwoord(buf, goed):  # samen met het antwoord: het resultaat, de herhaalbak en de stand van de reeks
+            nr, o, v = nieuw["vraag"]
+            r = dict(antw=buf, goed=goed, tijd=ses.laatste_tijd_ms, d=self.laatste_d, **self.uitslag_extra,
+                     soort=soorten[nr] if soorten else None)  # voor Fouten opnieuw (#85)
+            nieuw["r"] = dict(r, o=o, v=v)
+            self.verwerk(o, v, goed and not self.herkansing, items[nr] if items else None)
+            if lp:
+                self.in_een_keer = lp.antwoord(r, ses.op_rij)
+
+        with self.app.sessie(modus, vaardigheid or vragen[0][0].id, jaar, punten=self.hulp.punten, pot=lp) as ses:
+            if lp:
+                lp.sessies.append(ses.id)
+                lp.bewaar()
+            self.bij_antwoord = bij_antwoord
             try:
-                for nr, (o, v) in enumerate(vragen):
+                for nr in range(len(resultaten), len(vragen)):
+                    o, v = vragen[nr]
+                    if lp and nr >= len(lp.vragen):
+                        lp.voeg(o, v)
                     gesteld.append((o, v))
+                    nieuw["vraag"] = nr, o, v
                     uit = self.stel_vraag(kr, o, v, soorten[nr] if soorten else soort, ses, nr, resultaten)
                     if uit is None:
-                        return resultaten, True
-                    resultaten.append(dict(o=o, v=v, antw=uit[0], goed=uit[1], tijd=ses.laatste_tijd_ms,
-                                           d=self.laatste_d, **self.uitslag_extra,
-                                           soort=soorten[nr] if soorten else None))  # voor Fouten opnieuw (#85)
-                    self.verwerk(o, v, uit[1] and not self.herkansing, items[nr] if items else None)
+                        break
+                    resultaten.append(nieuw.pop("r"))
                     if uit[-1]:
-                        return resultaten, True
-                volledig = (modus, len(vragen)) in (("reeks", REEKS), ("tabel", REEKS), ("gemengd", reeks.GEMENGD_AANTAL),
-                                                    ("gemengd", reeks.DOMEIN_AANTAL))
-                volledig = volledig or (modus == "reeks" and getattr(vragen[0][0], "hele_tekst", False))
-                if volledig and self.hulp.punten and all(r["goed"] for r in resultaten):
-                    ses.bonus(P.BONUS_PERFECT, f"reeks van {len(vragen)} zonder fout")
+                        break
+                if lp:
+                    lp.onderbreek()  # niet af: het kind stopte zelf
+            except BaseException as e:
+                if lp and isinstance(e, TerugNaar):
+                    lp.onderbreek()
+                elif lp and isinstance(e, Exception) and not isinstance(e, Vergrendeld):
+                    lp.liep_vast()
+                elif lp and lp.open:  # het programma sluit (of gaat op slot): dat koos het kind niet
+                    lp.bewaar()
+                raise
             finally:
-                self.verdiend = ses.punten  # ook bij stoppen: de punten van wat al gedaan is
+                self.bij_antwoord = None
+                self.verdiend = lp.pot if lp else ses.punten  # ook bij stoppen: de punten van wat al gedaan is
                 for o in {id(o): o for o, _ in gesteld}.values():  # niet elk onderwerp erft van Onderwerp (Maten)
                     if klaar := getattr(o, "reeks_klaar", None):
                         klaar([v for oo, v in gesteld if oo is o])
-        return resultaten, False
+        return resultaten, len(resultaten) < len(vragen)
+
+    def wacht_regel(self, gestopt):
+        """De regel in het resultaat van een reeks die op het kind wacht, of None als ze af is."""
+        lp = self.lopend
+        return (f"★ {lp.wacht_tekst}", "accent") if gestopt and lp and lp.open else None
+
+    def naam_van(self, soort, modus):
+        """De naam van een lopende reeks (▶ Verder): "breuken optellen", "tafels (fouten opnieuw)" …"""
+        naam = soort.split(" · ")[0]
+        extra = {"fouten_opnieuw": " (fouten opnieuw)", "gelijkaardig": " (gelijkaardig)", "tabel": " (tabel)"}
+        return "herhaalvragen" if modus == "herhaalbak" else klein(naam) + extra.get(modus, "")
+
+    def ga_verder(self, lp):
+        """Een lopende reeks afmaken, vanaf de vraag waar het kind was. Geeft (resultaten, gestopt?)."""
+        k = lp.kader
+        self.niveau, self.themas = k["niveau"], k["themas"]
+        vragen = lp.vragen
+        if len(vragen) < lp.totaal:  # Maten: de volgende vragen bestaan nog niet
+            o = vragen[0][0]
+            vermijd = selectie.recent_gezien(self.app.opslag, self.app.kind.id, o.id) | {v.sleutel for _, v in vragen}
+            vragen = EenVoorEen(o, k["jaar"], vermijd, self.gewichten(o), lp.totaal, vragen)
+        return self.speel(k["kr"], k["soort"], lp.modus, k["jaar"], vragen, lp.items, k["vaardigheid"], k["soorten"],
+                          verder=lp)
+
+    def na_verder(self, res, gestopt):
+        """Het resultaat van een reeks die weer openging. True = nog een reeks."""
+        lp, k = self.lopend, self.lopend.kader
+        self.is_af(res, gestopt)
+        kr = k["kr"][:-1] if lp.modus in BIJREEKS else k["kr"]
+        return bool(res) and self.na_reeks(kr, k["soort"], k["jaar"], res, gestopt)
+
+    def is_af(self, res, gestopt):
+        """Na een reeks: is ze af (▶ Verder stelt daarna eerst herhalen voor), en hoe ging het per thema? Fouten opnieuw
+        en gelijkaardige vragen horen bij de reeks ervoor."""
+        if self.lopend is not None and self.lopend.modus in BIJREEKS:
+            return
+        self.af = not gestopt
+        self.app.oefening_af(self.af)
+        if self.themas:
+            self.per_thema = self.thema_regel(res)
+
+    def thema_regel(self, res):
+        u = reeks.Uitslag.van([(reeks.Reeksvraag(t, "", None), r["goed"], r["tijd"]) for t, r in zip(self.themas, res)])
+        return "Per thema: " + " · ".join(f"{t} {g}/{n}" for t, (g, n) in u.per_thema.items())
 
     def nieuwe_vragen(self, o, jaar, aantal=REEKS):
         vermijd = selectie.recent_gezien(self.app.opslag, self.app.kind.id, o.id)
@@ -390,18 +534,24 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         while True:
             self.app.oefening_af(False)
             res, gestopt = self.speel(kr, soort, modus, jaar, self.nieuwe_vragen(o, jaar))
-            self.app.oefening_af(not gestopt)  # helemaal af: Verder stelt daarna eerst herhalen voor
+            self.is_af(res, gestopt)
             if (gestopt and not res) or not self.na_reeks(kr, soort, jaar, res, gestopt):
                 return
 
     def na_reeks(self, kr, soort, jaar, res, gestopt=False):
-        """Het resultaat (ook van een gestopte reeks: wat al gedaan is), en daarna eventueel fouten opnieuw of
-        gelijkaardige vragen. True = nog een reeks."""
+        """Het resultaat (ook van een gestopte reeks: wat al gedaan is), en daarna eventueel verder met die reeks,
+        fouten opnieuw of gelijkaardige vragen. True = nog een reeks."""
         while True:
             keuze = self.rapport(kr, soort, res, gestopt)
             fouten = [r for r in res if self.is_fout(r)]
             soorten = [r["soort"] for r in fouten] if all(r.get("soort") for r in fouten) else None  # #85
-            if keuze == "fouten" and fouten:
+            if keuze == "verder":
+                lp = haal(self.app, self.lopend)
+                if lp is None:
+                    return False
+                res, gestopt = self.ga_verder(lp)
+                self.is_af(res, gestopt)
+            elif keuze == "fouten" and fouten:
                 res, gestopt = self.speel(kr + ["Fouten opnieuw"], soort, "fouten_opnieuw", jaar,
                                           [(r["o"], r["v"]) for r in fouten], soorten=soorten)
             elif keuze == "gelijkaardig" and fouten:
@@ -432,11 +582,16 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         regels = [(f"Je score: {goed} / {totaal}", rol), (bericht, rol), (soort, "dim")]
         if self.per_thema:  # Gemengd oefenen: wat zakt er weg?
             regels.append((self.per_thema, "info"))
+        wacht = self.wacht_regel(gestopt)
         if gestopt:  # een onderbroken reeks: het resultaat van wat al gedaan is
             regels.insert(0, (f"Je stopte na {totaal} van de {self.totaal} vragen.", "info"))
-        if self.verdiend:
+        if wacht:
+            regels.append(wacht)
+        elif self.verdiend:
             regels.append((f"★ Je verdiende {self.verdiend} punten. Je hebt er nu "
                            f"{self.app.opslag.punten_saldo(self.app.kind.id)}.", "accent"))
+        if self.in_een_keer:
+            regels.append((f"In één keer afgemaakt: {self.in_een_keer} punten extra (al meegeteld).", "goed"))
         if self.app.inst.timer_zichtbaar and totaal:
             gem = round(sum(r['tijd'] for r in resultaten) / totaal / 1000)
             regels.append((f"Gemiddeld {seconden(gem)} per vraag.", "info"))
@@ -450,13 +605,18 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             regels += self.fout_regels(i, r)
         toetsen = {ord("n"): "nieuw", ord("N"): "nieuw", ESC: "menu", ("nieuw",): "nieuw", ("menu",): "menu",
                    **self.rapport_toetsen}
-        toetsen.update({k: "nieuw" for k in ENTER})
+        toetsen.update({k: "verder" if wacht else "nieuw" for k in ENTER})
         knoppen = [("Enter", "nieuw", ("nieuw",))]
+        if wacht:  # Enter = meteen verder met deze reeks
+            toetsen[("verder",)] = "verder"
+            knoppen = [("Enter", "verder", ("verder",))]
         if fouten:
             toetsen.update({ord("f"): "fouten", ord("F"): "fouten", ("fouten",): "fouten",
                             ord("g"): "gelijkaardig", ord("G"): "gelijkaardig", ("gelijk",): "gelijkaardig"})
             knoppen = [("F", "fouten opnieuw", ("fouten",)), ("G", "gelijkaardig", ("gelijk",))] + knoppen
         knoppen.append(("Esc", "menu", ("menu",)))
+        if wacht:  # achteraan: in een smal venster valt deze knop weg, niet Esc
+            knoppen.append(("N", "nieuw", ("nieuw",)))
         return self.s.lezer(kr + ["Resultaat"], regels, knoppen, toetsen, scroll_uitleg="")
 
     FG_UITLEG = "Met F probeer je dezelfde vragen opnieuw, met G gelijkaardige vragen."
@@ -483,6 +643,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         kr = self.kruimel + ([o.naam] if len(self.onderwerpen) > 1 else []) + ["Vrij oefenen"]
         self.app.oefening_af(False)  # vrij oefenen is nooit "af"
         self.vrij_goed = self.vrij_aantal = 0
+        self.lopend = None  # geen reeks: de punten komen er meteen bij
         fouten = []
         vermijd = selectie.recent_gezien(self.app.opslag, self.app.kind.id, o.id)
         gew = self.gewichten(o)
@@ -522,17 +683,17 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         labels = labels or {}
         soorten = [f"{namen.get(rv.thema, rv.thema)} · {labels.get(rv.vaardigheid, o.naam)}"
                    for rv, (o, _) in zip(plan.vragen, vragen)]
+        self.themas = [namen.get(rv.thema, rv.thema) for rv in plan.vragen]
         res, gestopt = self.speel(kr, plan.titel, plan.soort, plan.leerjaar, vragen, soorten=soorten,
                                   vaardigheid=plan.soort)
         if gestopt and not res:
             return False, False
-        u = reeks.Uitslag.van([(rv, r["goed"], r["tijd"]) for rv, r in zip(plan.vragen, res)])
-        self.per_thema = "Per thema: " + " · ".join(f"{namen.get(t, t)} {g}/{n}" for t, (g, n) in u.per_thema.items())
+        self.is_af(res, gestopt)
         try:
             nog = self.na_reeks(kr, plan.titel, plan.leerjaar, res, gestopt)
         finally:
             self.per_thema = ""
-        return not gestopt, nog
+        return self.af, nog
 
     def herhalen(self, kr, items, onderwerp_van, soort="Herhalen", namen=None):
         """Herhaalbak-items (met nieuwe getallen), op het eigen leerjaar. namen = {vaardigheid: "domein · onderwerp"}
@@ -550,10 +711,11 @@ class EenVoorEen:
     """De vragen van een reeks die pas gemaakt worden als ze aan de beurt zijn (Maten: de vorige vraag bepaalt mee
     de volgende, zoals vroeger in het scherm van de eenheden)."""
 
-    def __init__(self, o, jaar, vermijd, gewichten, aantal):
+    def __init__(self, o, jaar, vermijd, gewichten, aantal, vragen=()):
+        """vragen = wat er al gesteld werd (een reeks die weer opengaat)."""
         self.o, self.jaar, self.vermijd, self.gew, self.aantal = o, jaar, vermijd, gewichten, aantal
-        self.vragen = []
-        o.vorige = None  # een nieuwe reeks begint opnieuw
+        self.vragen = list(vragen)
+        o.vorige = next((v.data["omzetting"] for _, v in reversed(self.vragen) if "omzetting" in v.data), None)
 
     def __len__(self):
         return self.aantal

@@ -43,6 +43,14 @@ def namen_tekst(namen, gekozen):
     return ", ".join(namen[t] for t in gekozen if t in namen)  # komma's: een label heeft zelf al "en"
 
 
+def ouder_keuze_af(app):
+    """Een reeks Gemengd oefenen is af: "één keer" van de ouder vervalt."""
+    na = reeks.na_reeks(app.inst)
+    if na is not app.inst:
+        app.inst = app.s.inst = na
+        app.bewaar()
+
+
 class Gemengd:
     def __init__(self, app, kruimel):
         self.app = app
@@ -95,10 +103,7 @@ class Gemengd:
                 continue
             af, nog = uit
             if af:
-                na = reeks.na_reeks(self.app.inst)  # "één keer" van de ouder vervalt
-                if na is not self.app.inst:
-                    self.app.inst = self.app.s.inst = na
-                    self.app.bewaar()
+                ouder_keuze_af(self.app)
             if not nog:
                 return
             zelfde = gekozen
@@ -114,8 +119,6 @@ class Gemengd:
         self.app.onthoud_oefening(onthoud)
         self.app.oefening_af(False)
         af, nog = Oefenaar(self.app, self.kruimel, [], titel).speel_plan(self.kruimel, plan, namen, labels())
-        if af:
-            self.app.oefening_af(True)
         return af, nog
 
     def domein(self, domein_id, menu=None):

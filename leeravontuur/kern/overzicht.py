@@ -26,8 +26,8 @@ def bolletjes(goed, nr, totaal):
 
 
 def reeks_regel(goed, nr, totaal, punten=None, op_rij=0, vrij=None, breed=None):
-    """De regel Reeks: de bolletjes en "vraag 3 van 10 · juist 1 van 2 · punten +5 · 3 op rij". vrij = (juist, gedaan)
-    bij vrij oefenen (geen bolletjes); punten = None als de reeks geen punten geeft (een examen). breed = zoveel tekens
+    """De regel Reeks: de bolletjes en "vraag 3 van 10 · juist 1 van 2 · in de pot 5 · 3 op rij". vrij = (juist, gedaan)
+    bij vrij oefenen (geen bolletjes; daar komen de punten meteen: "punten +5"); punten = None als de reeks geen punten geeft (een examen). breed = zoveel tekens
     is er plaats: past het niet, dan valt eerst "vraag 3 van 10" weg (dat staat ook in de rand van Vraag), dan "juist"
     (de bolletjes tonen het) en dan "op rij"; de punten blijven altijd staan (0.37.1)."""
     if vrij is not None:
@@ -37,7 +37,7 @@ def reeks_regel(goed, nr, totaal, punten=None, op_rij=0, vrij=None, breed=None):
         delen = [("vraag", f"vraag {nr + 1} van {totaal}")] + ([("juist", f"juist {sum(goed)} van {len(goed)}")]
                                                               if goed else [])
     if punten is not None:
-        delen.append(("punten", f"punten +{punten}"))
+        delen.append(("punten", f"punten +{punten}" if vrij is not None else f"in de pot {punten}"))
     if op_rij >= 2:
         delen.append(("op_rij", f"{op_rij} op rij"))
     lengte = sum(len(t) for t, _ in regel)

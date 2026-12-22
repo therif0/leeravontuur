@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "kern",
  "lines": 86,
- "source_sha256": "d926b86891156d42aea88264f5bc24579e54c52ff8883bf8c5208a329f2fdb7f",
+ "source_sha256": "e7953e11f4b995a885d3ae36c4c8ec8003f2ff7ba5f0e574c4f315a9243d98c4",
  "purpose": "Builds the small status lines shown around an exercise (series bar, today's score, repeat bin, per-topic card) as lists of (text, role).",
  "details": "Following golden rules 1 and 2, the core decides what is shown and the screen only draws it: each line is a list of (text, role) pieces with roles such as good, wrong, accent and dim. These feed the Reeks and Vandaag panels of the newer screen layout and the topic card in menus.",
  "module_docstring": "Wat de vakken rond een oefening tonen (Reeks, Vandaag, Herhaalbak, fris houden, laatst geoefend), als regels met rollen (gouden regels 1 en 2: de kern rekent, het scherm tekent alleen). Zonder curses.",
@@ -121,7 +121,7 @@
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "De regel Reeks: de bolletjes en \"vraag 3 van 10 · juist 1 van 2 · punten +5 · 3 op rij\". vrij = (juist, gedaan) bij vrij oefenen (geen bolletjes); punten = None als de reeks geen punten geeft (een examen). breed = zoveel tekens is er plaat…",
+   "docstring": "De regel Reeks: de bolletjes en \"vraag 3 van 10 · juist 1 van 2 · in de pot 5 · 3 op rij\". vrij = (juist, gedaan) bij vrij oefenen (geen bolletjes; daar komen de punten meteen: \"punten +5\"); punten = None als de reeks geen punten geeft (ee…",
    "explanation": "The Reeks line: the circles and 'vraag 3 van 10 · juist 1 van 2 · punten +5 · 3 op rij'; in free practice just the correct count; the points part is omitted when the series gives no points (an exam).",
    "calls": [
     {"target": "leeravontuur/kern/overzicht.py::bolletjes", "lines": [36]}

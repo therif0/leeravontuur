@@ -3,8 +3,8 @@
  "path": "tests/test_kaartjesmaker.py",
  "kind": "test",
  "layer": "tests",
- "lines": 176,
- "source_sha256": "0947e3a53b89c7236371a69c5a8509347dd46ee463ab7193f26a009c88208a43",
+ "lines": 178,
+ "source_sha256": "508916be27c16f225ae2dc7f56938a47fb1ebd3102ae04c4b3ccce417bd6822b",
  "purpose": "Tests of the card maker and the scenes of Soorten zinnen (1.2.1).",
  "details": "Walks through every written-out sentence: complete scenes, capital, matching punctuation, no duplicates, fixed ids; enough questions and balance per grade; from grade 4 the option 'gebiedend' is always there; a mistake returns as the same sentence; the longest sentence fits the screen.",
  "module_docstring": "De kaartjesmaker (1.2.1): sjablonen × taferelen voor Soorten zinnen (kern/kaartjesmaker.py).",
@@ -38,10 +38,10 @@
   },
   {
    "module": "leeravontuur.kern",
-   "names": ["leerlijnen"],
+   "names": ["leerlijnen", "lopend"],
    "alias": null,
    "line": 10,
-   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerlijnen.py"],
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/leerlijnen.py", "leeravontuur/kern/lopend.py"],
    "internal": true
   },
   {
@@ -581,7 +581,7 @@
   {
    "name": "TestOpHetScherm",
    "qualname": "TestOpHetScherm",
-   "lines": [145, 172],
+   "lines": [145, 174],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -593,7 +593,7 @@
      "name": "test_het_tweede_juiste_antwoord_telt_volledig",
      "qualname": "TestOpHetScherm.test_het_tweede_juiste_antwoord_telt_volledig",
      "kind": "method",
-     "lines": [146, 159],
+     "lines": [146, 161],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -602,7 +602,8 @@
      "docstring": "Uitroepend bij Zet je helm op!: juist, evenveel punten als gebiedend, en geen kruisje op het scherm.",
      "explanation": "On screen: the second right answer gives the same points and no cross.",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [148]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [148]},
+      {"target": "leeravontuur/kern/lopend.py::open_reeksen", "lines": [157]}
      ],
      "unresolved_calls": [
       {
@@ -623,12 +624,6 @@
       },
       {"expr": "SZ.vraag", "lines": [148], "candidates": [], "candidates_count": 12},
       {
-       "expr": "app.opslag.punten_saldo",
-       "lines": [157],
-       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
-       "candidates_count": 1
-      },
-      {
        "expr": "app.opslag.recente_antwoorden",
        "lines": [153],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
@@ -643,6 +638,12 @@
         "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
        ],
        "candidates_count": 3
+      },
+      {
+       "expr": "st.laat_vallen",
+       "lines": [159],
+       "candidates": ["leeravontuur/kern/lopend.py::Stand.laat_vallen"],
+       "candidates_count": 1
       }
      ],
      "external_calls": [
@@ -662,7 +663,7 @@
      "name": "test_de_langste_zin_past",
      "qualname": "TestOpHetScherm.test_de_langste_zin_past",
      "kind": "method",
-     "lines": [161, 172],
+     "lines": [163, 174],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -671,13 +672,13 @@
      "docstring": "",
      "explanation": "The longest sentence and all options at 80×24 and 120×40.",
      "calls": [
-      {"target": "leeravontuur/kern/kaartjes.py::opties", "lines": [171]},
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [163]}
+      {"target": "leeravontuur/kern/kaartjes.py::opties", "lines": [173]},
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [165]}
      ],
      "unresolved_calls": [
       {
        "expr": "SZ.voor_niveau",
-       "lines": [164, 171],
+       "lines": [166, 173],
        "candidates": [
         "leeravontuur/kern/frans/voornaamwoorden.py::Vragend.voor_niveau",
         "leeravontuur/kern/kaartjes.py::Kaartjes.voor_niveau",
@@ -685,16 +686,16 @@
        ],
        "candidates_count": 3
       },
-      {"expr": "SZ.vraag", "lines": [164], "candidates": [], "candidates_count": 12},
+      {"expr": "SZ.vraag", "lines": [166], "candidates": [], "candidates_count": 12},
       {
        "expr": "app.opslag.recente_antwoorden",
-       "lines": [169],
+       "lines": [171],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [167],
+       "lines": [169],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",

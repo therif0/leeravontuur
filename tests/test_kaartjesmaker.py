@@ -7,7 +7,7 @@ import unittest
 from leeravontuur.kern import catalogus  # noqa: F401 (registreert alles)
 from leeravontuur.kern import kaartjes as KA
 from leeravontuur.kern import kaartjesmaker as KM
-from leeravontuur.kern import leerlijnen
+from leeravontuur.kern import leerlijnen, lopend
 from leeravontuur.kern.modellen import LETTERS
 from leeravontuur.kern.onderwerp import ONDERWERPEN
 from leeravontuur.kern.taal import zinnen_bouwen as ZB
@@ -154,7 +154,9 @@ class TestOpHetScherm(Basis):
             self.assertTrue(self.ergens(scherm, f"{ander} was ook juist"), keuze)
             for soort in (keuze, ander):
                 self.assertFalse(self.ergens(scherm, f"✘ {LETTERS[v.model.opties.index(soort)]}) {soort}"), soort)
-            punten.append(app.opslag.punten_saldo(app.kind.id))
+            st, = lopend.open_reeksen(app.opslag, app.kind.id)   # de reeks is nog niet af: de punten wachten
+            punten.append(st.pot)
+            st.laat_vallen()   # dan geeft dezelfde vraag straks weer punten
         self.assertGreater(punten[0], 0)
         self.assertEqual(punten[0], punten[1])
 

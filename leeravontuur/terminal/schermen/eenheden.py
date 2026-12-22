@@ -17,11 +17,16 @@ from ..scherm import ENTER, ENTER_TOETS, ESC
 
 
 class MatenOefenaar(Oefenaar):
+    scherm_id = "maten"
     FG_UITLEG = "Met F probeer je dezelfde vragen opnieuw, met G gelijkaardige vragen met nieuwe getallen."
     rapport_toetsen = {ord("m"): "menu", ord("M"): "menu"}
 
     def __init__(self, app, kruimel):
         super().__init__(app, kruimel, [], "Meten")  # kruimel: tot en met het onderwerp (bv. Meten › Lengte (m))
+
+    def naam_van(self, soort, modus):
+        naam = super().naam_van(soort, modus)
+        return naam if modus == "herhaalbak" else f"maten: {naam}"
 
     # ---- keuzes --------------------------------------------------------
 
@@ -153,9 +158,9 @@ def menu_id(data):
     return "wiskunde.meten." + vaste.get(data["soort"], soort)
 
 
-def herhalen(app, kr, items):
+def herhalen(scherm, kr, items):
     """Vragen uit de herhaalbak (met nieuwe getallen), op het eigen leerjaar van het kind; altijd als gewone vraag."""
-    return MatenOefenaar(app, kr).herhalen(kr, items, {E.OMZETTEN.id: E.Maten()}, soort="Herhalen · eenheden")
+    return scherm.herhalen(kr, items, {E.OMZETTEN.id: E.Maten()}, soort="Herhalen · eenheden")
 
 
 def spiekbrief(app, kr):

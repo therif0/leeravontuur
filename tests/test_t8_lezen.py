@@ -261,7 +261,8 @@ class TestScherm(Basis):
         v = O.vraag(t, t["vragen"][0], random.Random(0))
         w = O.vraag(t, t["vragen"][0], random.Random(0), waar=True)
         fout = LETTERS[(v.model.juist + 1) % 4]
-        scherm, _ = self.speel_tekst("l5_bever", [fout, OK, *[curses.KEY_DOWN] * w.antwoord, OK])   # dan stoppen
+        scherm, _ = self.speel_tekst("l5_bever", [fout, OK, *[curses.KEY_DOWN] * w.antwoord, OK, OK,
+                                                   ESC, curses.KEY_LEFT, OK])   # dan stoppen
         resultaat = next(b for b in scherm.beelden if "Je score" in b)
         self.assertNotIn("volgende vraag", resultaat)
         self.assertIn(O.uitleg(v)[0][:30], resultaat)

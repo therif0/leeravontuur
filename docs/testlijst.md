@@ -3,7 +3,18 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.0.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.3.0.
+
+## 0a. Nieuw in 1.3.0 (± 10 minuten, op een kopie van je gegevens)
+- [ ] **Het venster valt weg:** begin een reeks, maak 2 vragen, typ iets in het klad van vraag 3 en sluit het venster met het
+  kruisje. Start opnieuw: bij ▶ Verder staat "vraag 3 van 10". Kies Verder: het klad en je score staan er nog.
+- [ ] **Zelf stoppen:** Esc in een reeks zegt hoeveel punten er wachten en dat enkel de bonus van 5 vervalt. In het resultaat
+  gaat Enter meteen verder met deze reeks.
+- [ ] **De pot:** na een juist antwoord staat er "+10 · in de pot: …"; het puntentotaal in het hoofdmenu verandert pas als de
+  reeks af is.
+- [ ] **Meer reeksen:** stop 5 verschillende reeksen na één vraag. ▶ Verder toont een lijst. Begin een zesde: kies welke stopt, en
+  kijk na dat Verder, Stoppen en Terug doen wat er staat.
+- [ ] **Vrij oefenen** (V) geeft de punten meteen.
 
 ## 0. Nieuw in 1.2.0 (± 15 minuten, in de Windows-`.exe`)
 Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
@@ -46,7 +57,7 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   Enter (Ja) brengt je naar dat menu. Na het nakijken gaat het meteen.
 - [ ] **Leerstof** vraagt eerst welk vak, dan het domein. **Getallen** opent meteen de leerstof; **Meten** vraagt
   eerst welke.
-- [ ] **▶ Verder** start de vorige oefening. Was die af (een reeks tot het resultaat) en staan er herhaalvragen
+- [ ] **▶ Verder** gaat door in de reeks die nog niet af is. Wacht er geen, dan start het de vorige oefening. Was die af (een reeks tot het resultaat) en staan er herhaalvragen
   klaar, dan vraagt Verder eerst: [Eerst herhalen] [Verder], met Verder gekozen.
 
 ## 3. Eén oefening per domein (telkens: **Wiskunde › domein › onderwerp**, **V** = vrij oefenen, *Normaal*)

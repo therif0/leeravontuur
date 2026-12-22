@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/scherm.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 836,
- "source_sha256": "02cc9c743d20ef5dee14e14be3bb27d02010a246baac8cf29edea7be06d190f9",
+ "lines": 844,
+ "source_sha256": "6c3ef61f888a1eb327b972abd91c8efa0582a8f9b570c3d69842a1c176bc914d",
  "purpose": "The base of every screen: drawing with roles, the title bar with breadcrumb, footer buttons, mouse and keyboard input, and the general screens (menu, tick list, reader, confirm box, text input).",
  "details": "A Scherm wraps a curses window (or the fake one of tests) and the child's settings. put() draws text with a colour role (never a colour; ASCII fallback through tekens.py); nieuw() starts a screen with the title bar (breadcrumb, each part clickable) and a footer of clickable buttons; every clickable thing registers a click zone with the action of its key (Klikzones). toets() waits for a key or click and returns a code (letters as ord), a tuple action from a click zone, or raises TerugNaar (click on the breadcrumb) or Vergrendeld (too long idle in a protected area). A guard (bewaak) makes leaving an unfinished question or round ask 'Wil je stoppen?' first; deelscherm marks screens on top of another so Esc belongs to them. It also translates the numeric keypad (Windows PDCurses codes and ncurses names), keys from the clock window, and typed characters whose code collides with a curses key (teken_van). The F1 key is the help key (not '?', which the child types in the klad).",
  "module_docstring": "De basis van elk scherm: tekenen met rollen, titel met broodkruimel, knoppen, muis en invoer.",
@@ -93,6 +93,7 @@
   "leeravontuur/terminal/schermen/kinderen.py",
   "leeravontuur/terminal/schermen/onboarding.py",
   "leeravontuur/terminal/schermen/ouder.py",
+  "leeravontuur/terminal/schermen/reeksen.py",
   "leeravontuur/terminal/schermen/snelrekenen.py",
   "leeravontuur/terminal/schermen/winkel.py",
   "leeravontuur/terminal/spellingstappen.py",
@@ -112,6 +113,7 @@
   "tests/test_getallen.py",
   "tests/test_klok.py",
   "tests/test_klokvenster.py",
+  "tests/test_lopend.py",
   "tests/test_pdca_wiskunde2.py",
   "tests/test_schermen.py",
   "tests/test_stabiliteit.py",
@@ -248,7 +250,7 @@
     {"name": "niveau", "line": 83, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [325]}
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [329]}
    ],
    "methods": [
     {
@@ -269,7 +271,7 @@
      "external_calls": ["super"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [325]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [329]}
      ]
     }
    ]
@@ -284,14 +286,14 @@
    "explanation": "Raised after too long without a key in a protected area (the parent area).",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/scherm.py::Scherm._toets", "lines": [358]}
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm._toets", "lines": [362]}
    ],
    "methods": []
   },
   {
    "name": "Bewaker",
    "qualname": "Bewaker",
-   "lines": [91, 98],
+   "lines": [91, 99],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "Een oefenscherm met iets dat nog niet nagekeken is (zie Scherm.bewaak).",
@@ -302,45 +304,46 @@
     {"name": "ronde", "line": 95, "scope": "class", "value_preview": null},
     {"name": "pauze", "line": 96, "scope": "class", "value_preview": null},
     {"name": "klok", "line": 97, "scope": "class", "value_preview": null},
-    {"name": "diepte", "line": 98, "scope": "class", "value_preview": null}
+    {"name": "diepte", "line": 98, "scope": "class", "value_preview": null},
+    {"name": "tekst", "line": 99, "scope": "class", "value_preview": "None"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/scherm.py::Scherm.bewaak", "lines": [254]}
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.bewaak", "lines": [256]}
    ],
    "methods": []
   },
   {
    "name": "Scherm",
    "qualname": "Scherm",
-   "lines": [114, 835],
+   "lines": [115, 843],
    "bases": [],
    "decorators": [],
    "docstring": "",
    "explanation": "The screen object that everything in the terminal layer draws on and reads input from.",
    "attributes": [
-    {"name": "win", "line": 116, "scope": "instance", "value_preview": null},
-    {"name": "inst", "line": 117, "scope": "instance", "value_preview": null},
-    {"name": "kleuren", "line": 118, "scope": "instance", "value_preview": null},
-    {"name": "zones", "line": 119, "scope": "instance", "value_preview": null},
-    {"name": "kruimel", "line": 122, "scope": "instance", "value_preview": null},
-    {"name": "status", "line": 123, "scope": "instance", "value_preview": null},
-    {"name": "status_kort", "line": 124, "scope": "instance", "value_preview": null},
-    {"name": "slot", "line": 125, "scope": "instance", "value_preview": null},
-    {"name": "klokvenster", "line": 126, "scope": "instance", "value_preview": null},
-    {"name": "_laatste_toets", "line": 127, "scope": "instance", "value_preview": null},
-    {"name": "_bewakers", "line": 128, "scope": "instance", "value_preview": null},
-    {"name": "_diepte", "line": 129, "scope": "instance", "value_preview": null},
-    {"name": "_in_kader", "line": 130, "scope": "instance", "value_preview": null},
-    {"name": "melder", "line": 131, "scope": "instance", "value_preview": null},
-    {"name": "_meldt", "line": 132, "scope": "instance", "value_preview": null},
-    {"name": "bij_toets", "line": 133, "scope": "instance", "value_preview": null},
-    {"name": "melden_extra", "line": 134, "scope": "instance", "value_preview": null},
-    {"name": "ascii", "line": 143, "scope": "instance", "value_preview": null},
-    {"name": "c", "line": 144, "scope": "instance", "value_preview": null},
-    {"name": "muis", "line": 145, "scope": "instance", "value_preview": null}
+    {"name": "win", "line": 117, "scope": "instance", "value_preview": null},
+    {"name": "inst", "line": 118, "scope": "instance", "value_preview": null},
+    {"name": "kleuren", "line": 119, "scope": "instance", "value_preview": null},
+    {"name": "zones", "line": 120, "scope": "instance", "value_preview": null},
+    {"name": "kruimel", "line": 123, "scope": "instance", "value_preview": null},
+    {"name": "status", "line": 124, "scope": "instance", "value_preview": null},
+    {"name": "status_kort", "line": 125, "scope": "instance", "value_preview": null},
+    {"name": "slot", "line": 126, "scope": "instance", "value_preview": null},
+    {"name": "klokvenster", "line": 127, "scope": "instance", "value_preview": null},
+    {"name": "_laatste_toets", "line": 128, "scope": "instance", "value_preview": null},
+    {"name": "_bewakers", "line": 129, "scope": "instance", "value_preview": null},
+    {"name": "_diepte", "line": 130, "scope": "instance", "value_preview": null},
+    {"name": "_in_kader", "line": 131, "scope": "instance", "value_preview": null},
+    {"name": "melder", "line": 132, "scope": "instance", "value_preview": null},
+    {"name": "_meldt", "line": 133, "scope": "instance", "value_preview": null},
+    {"name": "bij_toets", "line": 134, "scope": "instance", "value_preview": null},
+    {"name": "melden_extra", "line": 135, "scope": "instance", "value_preview": null},
+    {"name": "ascii", "line": 144, "scope": "instance", "value_preview": null},
+    {"name": "c", "line": 145, "scope": "instance", "value_preview": null},
+    {"name": "muis", "line": 146, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.__init__", "lines": [79]},
+    {"caller": "leeravontuur/terminal/app.py::App.__init__", "lines": [72]},
     {"caller": "tests/test_cijferen.py::TestPlaatswaarden.teken", "lines": [165]},
     {
      "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_moeilijk_klikken_en_komma",
@@ -354,8 +357,8 @@
     {"caller": "tests/test_f9_frans.py::TestAsciiOveral.test_werkwoordzin", "lines": [131]},
     {"caller": "tests/test_getallen.py::TestNadruk.test_scherm_tekent_omgekeerd", "lines": [222]},
     {"caller": "tests/test_klok.py::TestTekenen.test_past_en_ascii", "lines": [112]},
-    {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1148]},
-    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1095]},
+    {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1154]},
+    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1101]},
     {"caller": "tests/test_stabiliteit.py::TestToetsen.test_teken_met_toetscode_wordt_teken", "lines": [129]},
     {
      "caller": "tests/test_vraagstukken.py::TestInvoer.test_tijdstip_als_op_een_digitaal_klokje",
@@ -386,7 +389,7 @@
      "name": "__init__",
      "qualname": "Scherm.__init__",
      "kind": "method",
-     "lines": [115, 139],
+     "lines": [116, 140],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "win", "kind": "positional", "default": null, "annotation": null},
@@ -398,13 +401,13 @@
      "docstring": "",
      "explanation": "Stores the window, settings and colour flag, makes the click zones and guard list, enables keypad, and applies settings.",
      "calls": [
-      {"target": "leeravontuur/terminal/klikzones.py::Klikzones.__init__", "lines": [119]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.pas_toe", "lines": [139]}
+      {"target": "leeravontuur/terminal/klikzones.py::Klikzones.__init__", "lines": [120]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.pas_toe", "lines": [140]}
      ],
      "unresolved_calls": [
       {
        "expr": "win.keypad",
-       "lines": [136],
+       "lines": [137],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.keypad"],
        "candidates_count": 1
       }
@@ -412,7 +415,7 @@
      "external_calls": ["getattr", "time.monotonic"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/app.py::App.__init__", "lines": [79]},
+      {"caller": "leeravontuur/terminal/app.py::App.__init__", "lines": [72]},
       {"caller": "tests/test_cijferen.py::TestPlaatswaarden.teken", "lines": [165]},
       {
        "caller": "tests/test_cijferen.py::TestSchermen.test_staartdeling_moeilijk_klikken_en_komma",
@@ -426,8 +429,8 @@
       {"caller": "tests/test_f9_frans.py::TestAsciiOveral.test_werkwoordzin", "lines": [131]},
       {"caller": "tests/test_getallen.py::TestNadruk.test_scherm_tekent_omgekeerd", "lines": [222]},
       {"caller": "tests/test_klok.py::TestTekenen.test_past_en_ascii", "lines": [112]},
-      {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1148]},
-      {"caller": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1095]},
+      {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1154]},
+      {"caller": "tests/test_schermen.py::TestNumeriekKlavier.toetsen", "lines": [1101]},
       {
        "caller": "tests/test_stabiliteit.py::TestToetsen.test_teken_met_toetscode_wordt_teken",
        "lines": [129]
@@ -461,7 +464,7 @@
      "name": "pas_toe",
      "qualname": "Scherm.pas_toe",
      "kind": "method",
-     "lines": [141, 158],
+     "lines": [142, 159],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -470,21 +473,21 @@
      "docstring": "(Opnieuw) het thema, de ASCII-terugval en de muis instellen volgens de instellingen.",
      "explanation": "(Re)applies the theme, the ASCII fallback and the mouse setting from the settings.",
      "calls": [
-      {"target": "leeravontuur/terminal/tekens.py::ascii_nodig", "lines": [143]},
-      {"target": "leeravontuur/terminal/thema.py::maak", "lines": [144]}
+      {"target": "leeravontuur/terminal/tekens.py::ascii_nodig", "lines": [144]},
+      {"target": "leeravontuur/terminal/thema.py::maak", "lines": [145]}
      ],
      "unresolved_calls": [],
      "external_calls": ["curses.mouseinterval", "curses.mousemask", "getattr"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [139]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.__init__", "lines": [140]}
      ]
     },
     {
      "name": "maat",
      "qualname": "Scherm.maat",
      "kind": "method",
-     "lines": [162, 163],
+     "lines": [163, 164],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -496,7 +499,7 @@
      "unresolved_calls": [
       {
        "expr": "self.win.getmaxyx",
-       "lines": [163],
+       "lines": [164],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.getmaxyx"],
        "candidates_count": 1
       }
@@ -509,7 +512,7 @@
      "name": "put",
      "qualname": "Scherm.put",
      "kind": "method",
-     "lines": [165, 178],
+     "lines": [166, 179],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -522,20 +525,20 @@
      "docstring": "",
      "explanation": "Draws text at a position with a role; ignores positions outside the window, converts to ASCII when needed and never writes the last cell of the last row.",
      "calls": [
-      {"target": "leeravontuur/terminal/tekens.py::naar_ascii", "lines": [175]},
-      {"target": "leeravontuur/terminal/tekens.py::oe_uitschrijven", "lines": [171]},
-      {"target": "leeravontuur/terminal/tekens.py::stukken", "lines": [173]}
+      {"target": "leeravontuur/terminal/tekens.py::naar_ascii", "lines": [176]},
+      {"target": "leeravontuur/terminal/tekens.py::oe_uitschrijven", "lines": [172]},
+      {"target": "leeravontuur/terminal/tekens.py::stukken", "lines": [174]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.win.addstr",
-       "lines": [175],
+       "lines": [176],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.addstr"],
        "candidates_count": 1
       },
       {
        "expr": "self.win.getmaxyx",
-       "lines": [167],
+       "lines": [168],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.getmaxyx"],
        "candidates_count": 1
       }
@@ -545,24 +548,24 @@
      "called_by": [
       {
        "caller": "leeravontuur/terminal/scherm.py::Scherm.afvink",
-       "lines": [593, 603, 608, 610, 613, 615, 617]
+       "lines": [597, 607, 612, 614, 617, 619, 621]
       },
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.bevestig", "lines": [700, 702, 703, 704, 705, 708]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [742, 746]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [665, 667]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [502, 514, 526, 532, 535, 537, 539]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [198, 210, 212, 218]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [781, 784, 787, 789]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [447, 448]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.tekstvak", "lines": [240, 241]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.voet", "lines": [225, 232, 234]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.bevestig", "lines": [707, 709, 710, 711, 713, 716]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [750, 754]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [669, 671]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [506, 518, 530, 536, 539, 541, 543]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [199, 211, 213, 219]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [789, 792, 795, 797]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [451, 452]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.tekstvak", "lines": [241, 242]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.voet", "lines": [226, 233, 235]}
      ]
     },
     {
      "name": "cursor",
      "qualname": "Scherm.cursor",
      "kind": "method",
-     "lines": [180, 189],
+     "lines": [181, 190],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "aan", "kind": "positional", "default": null, "annotation": null},
@@ -577,7 +580,7 @@
      "unresolved_calls": [
       {
        "expr": "self.win.move",
-       "lines": [187],
+       "lines": [188],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.move"],
        "candidates_count": 1
       }
@@ -585,20 +588,20 @@
      "external_calls": ["curses.curs_set"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.afvink", "lines": [590]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.bevestig", "lines": [699]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [747, 750, 753]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [651]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [496]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [790, 800, 803]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [444]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.afvink", "lines": [594]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.bevestig", "lines": [706]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [755, 758, 761]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [655]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [500]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [798, 808, 811]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [448]}
      ]
     },
     {
      "name": "nieuw",
      "qualname": "Scherm.nieuw",
      "kind": "method",
-     "lines": [191, 220],
+     "lines": [192, 221],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kruimel", "kind": "positional", "default": null, "annotation": null},
@@ -609,60 +612,61 @@
      "docstring": "Leeg scherm met titelbalk (broodkruimel, klikbaar) en een voetbalk met knoppen.",
      "explanation": "Starts a screen: clears it, clears the click zones, draws the title bar (shortening middle breadcrumb parts when too long, each part a click zone ('kruimel', i)) and the status, then the footer.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [198, 210, 212, 218]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.voet", "lines": [220]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [199, 211, 213, 219]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.voet", "lines": [221]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.klokvenster.nieuw_beeld",
-       "lines": [195],
+       "lines": [196],
        "candidates": ["leeravontuur/terminal/venster.py::Klokvenster.nieuw_beeld"],
        "candidates_count": 1
       },
       {
        "expr": "self.win.erase",
-       "lines": [193],
+       "lines": [194],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.erase"],
        "candidates_count": 1
       },
       {
        "expr": "self.win.getmaxyx",
-       "lines": [197],
+       "lines": [198],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.getmaxyx"],
        "candidates_count": 1
       },
       {
        "expr": "self.zones.voeg",
-       "lines": [214],
+       "lines": [215],
        "candidates": [
+        "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
         "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
         "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       },
       {
        "expr": "self.zones.wis",
-       "lines": [196],
-       "candidates": ["leeravontuur/terminal/klikzones.py::Klikzones.wis"],
-       "candidates_count": 1
+       "lines": [197],
+       "candidates": ["leeravontuur/kern/lopend.py::Stand.wis", "leeravontuur/terminal/klikzones.py::Klikzones.wis"],
+       "candidates_count": 2
       }
      ],
      "external_calls": ["enumerate", "isinstance", "len", "list", "max", "range", "sum"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.afvink", "lines": [591]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [741]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [663]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [500]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [780]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.afvink", "lines": [595]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [749]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [667]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [504]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [788]}
      ]
     },
     {
      "name": "voet",
      "qualname": "Scherm.voet",
      "kind": "method",
-     "lines": [222, 237],
+     "lines": [223, 238],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "knoppen", "kind": "positional", "default": null, "annotation": null}
@@ -672,38 +676,39 @@
      "docstring": "knoppen = [(toets, uitleg, actie)]; elke knop is klikbaar en doet hetzelfde als de toets.",
      "explanation": "Draws the footer buttons [key] text; each is a click zone with the key's action; stops when out of room.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [225, 232, 234]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [226, 233, 235]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.win.getmaxyx",
-       "lines": [224],
+       "lines": [225],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.getmaxyx"],
        "candidates_count": 1
       },
       {
        "expr": "self.zones.voeg",
-       "lines": [236],
+       "lines": [237],
        "candidates": [
+        "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
         "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
         "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.bevestig", "lines": [711]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [220]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.bevestig", "lines": [719]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [221]}
      ]
     },
     {
      "name": "tekstvak",
      "qualname": "Scherm.tekstvak",
      "kind": "method",
-     "lines": [239, 243],
+     "lines": [240, 244],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "y", "kind": "positional", "default": null, "annotation": null},
@@ -718,46 +723,48 @@
      "docstring": "",
      "explanation": "Draws a text box (padded) and optionally makes it a click zone.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [240, 241]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [241, 242]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.zones.voeg",
-       "lines": [243],
+       "lines": [244],
        "candidates": [
+        "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
         "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
         "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [744]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [785]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [752]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [793]}
      ]
     },
     {
      "name": "bewaak",
      "qualname": "Scherm.bewaak",
      "kind": "method",
-     "lines": [248, 258],
+     "lines": [249, 260],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "actief", "kind": "positional", "default": null, "annotation": null},
       {"name": "ses", "kind": "positional", "default": "None", "annotation": null},
       {"name": "ronde", "kind": "positional", "default": "False", "annotation": null},
       {"name": "pauze", "kind": "positional", "default": "None", "annotation": null},
-      {"name": "klok", "kind": "positional", "default": "time.monotonic", "annotation": null}
+      {"name": "klok", "kind": "positional", "default": "time.monotonic", "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": "None", "annotation": null}
      ],
      "returns": null,
      "decorators": ["contextlib.contextmanager"],
      "docstring": "Zolang een oefenscherm loopt (#33): weggaan vraagt eerst \"Wil je stoppen?\" (Nee gekozen) als actief() waar is, d.w.z. als er iets nog niet nagekeken is. Dat geldt voor een klik op de broodkruimel (ook vanuit een deelscherm, bv. de spiekbri…",
      "explanation": "Context manager: while an exercise screen runs, leaving (breadcrumb click, or Esc in the exercise itself) asks 'Wil je stoppen?' when something is not yet checked (actief()); time in the box does not count.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Bewaker", "lines": [254]}
+      {"target": "leeravontuur/terminal/scherm.py::Bewaker", "lines": [256]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -768,7 +775,7 @@
      "name": "scherm_regels",
      "qualname": "Scherm.scherm_regels",
      "kind": "method",
-     "lines": [260, 269],
+     "lines": [262, 271],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -780,13 +787,13 @@
      "unresolved_calls": [
       {
        "expr": "self.win.getmaxyx",
-       "lines": [262],
+       "lines": [264],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.getmaxyx"],
        "candidates_count": 1
       },
       {
        "expr": "self.win.instr",
-       "lines": [266],
+       "lines": [268],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.instr"],
        "candidates_count": 1
       }
@@ -794,14 +801,14 @@
      "external_calls": ["range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm._melden", "lines": [273]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm._melden", "lines": [275]}
      ]
     },
     {
      "name": "_melden",
      "qualname": "Scherm._melden",
      "kind": "method",
-     "lines": [271, 289],
+     "lines": [273, 291],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -810,18 +817,18 @@
      "docstring": "F12: het berichtvak (App.melden). De tijd van de vraag loopt niet door; nooit een crash.",
      "explanation": "Handles F12: takes the screen snapshot and breadcrumb, calls the melder, pauses the question timers for the time spent, never crashes.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.scherm_regels", "lines": [273]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.scherm_regels", "lines": [275]}
      ],
      "unresolved_calls": [
       {
        "expr": "b.pauze",
-       "lines": [289],
+       "lines": [291],
        "candidates": ["leeravontuur/kern/sessie.py::Sessie.pauze", "leeravontuur/terminal/scherm.py::Scherm.pauze"],
        "candidates_count": 2
       },
       {
        "expr": "b.ses.pauze",
-       "lines": [287],
+       "lines": [289],
        "candidates": ["leeravontuur/kern/sessie.py::Sessie.pauze", "leeravontuur/terminal/scherm.py::Scherm.pauze"],
        "candidates_count": 2
       }
@@ -829,14 +836,14 @@
      "external_calls": [".melder", "list", "time.monotonic"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm._toets", "lines": [362]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm._toets", "lines": [366]}
      ]
     },
     {
      "name": "_wil_weg",
      "qualname": "Scherm._wil_weg",
      "kind": "method",
-     "lines": [291, 310],
+     "lines": [293, 314],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "esc", "kind": "positional", "default": null, "annotation": null}
@@ -846,33 +853,34 @@
      "docstring": "True = weg (zonder vraag, of Ja in het kader), False = Nee: blijven.",
      "explanation": "True to leave (no guard, nothing to lose, or Yes in the box); False when the child chose to stay; pauses the session timer during the box.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.bevestig", "lines": [302, 303]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.bevestig", "lines": [304, 306, 307]}
      ],
      "unresolved_calls": [
       {
        "expr": "b.pauze",
-       "lines": [310],
+       "lines": [314],
        "candidates": ["leeravontuur/kern/sessie.py::Sessie.pauze", "leeravontuur/terminal/scherm.py::Scherm.pauze"],
        "candidates_count": 2
       },
       {
        "expr": "b.ses.pauze",
-       "lines": [308],
+       "lines": [312],
        "candidates": ["leeravontuur/kern/sessie.py::Sessie.pauze", "leeravontuur/terminal/scherm.py::Scherm.pauze"],
        "candidates_count": 2
-      }
+      },
+      {"expr": "b.tekst", "lines": [306], "candidates": [], "candidates_count": 40}
      ],
      "external_calls": [".actief", ".klok"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [323, 326]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [327, 330]}
      ]
     },
     {
      "name": "toets",
      "qualname": "Scherm.toets",
      "kind": "method",
-     "lines": [312, 328],
+     "lines": [316, 332],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "wacht_ms", "kind": "positional", "default": "None", "annotation": null}
@@ -882,28 +890,28 @@
      "docstring": "Wacht op een toets of klik (met wacht_ms: hoogstens zo lang, en dan NIETS).",
      "explanation": "Waits for a key or click; a breadcrumb click or Esc may first trigger the guard (returns KEY_RESIZE to redraw when the child stays); raises TerugNaar for the breadcrumb.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm._toets", "lines": [319]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm._wil_weg", "lines": [323, 326]},
-      {"target": "leeravontuur/terminal/scherm.py::TerugNaar.__init__", "lines": [325]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm._toets", "lines": [323]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm._wil_weg", "lines": [327, 330]},
+      {"target": "leeravontuur/terminal/scherm.py::TerugNaar.__init__", "lines": [329]}
      ],
      "unresolved_calls": [],
      "external_calls": [".bij_toets", "isinstance"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.afvink", "lines": [618]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.bevestig", "lines": [712]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [748]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [668]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [542]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [791]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [449]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.afvink", "lines": [622]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.bevestig", "lines": [720]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [756]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [672]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [546]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [799]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [453]}
      ]
     },
     {
      "name": "_toets",
      "qualname": "Scherm._toets",
      "kind": "method",
-     "lines": [330, 390],
+     "lines": [334, 394],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "wacht_ms", "kind": "positional", "default": "None", "annotation": null}
@@ -913,41 +921,41 @@
      "docstring": "",
      "explanation": "The low-level wait: refreshes, lets the clock window poll messages (every 100 ms), handles timeouts (returns NIETS) and the idle lock (Vergrendeld), key translation (keypad, F2 toggles the clock window, characters), resize (also on Windows) and mouse events.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm._melden", "lines": [362]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm._muis", "lines": [382]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm._van_venster", "lines": [345]},
-      {"target": "leeravontuur/terminal/scherm.py::Vergrendeld", "lines": [358]},
-      {"target": "leeravontuur/terminal/scherm.py::is_functietoets", "lines": [348, 370]},
-      {"target": "leeravontuur/terminal/scherm.py::vertaal_klavier", "lines": [360]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm._melden", "lines": [366]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm._muis", "lines": [386]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm._van_venster", "lines": [349]},
+      {"target": "leeravontuur/terminal/scherm.py::Vergrendeld", "lines": [362]},
+      {"target": "leeravontuur/terminal/scherm.py::is_functietoets", "lines": [352, 374]},
+      {"target": "leeravontuur/terminal/scherm.py::vertaal_klavier", "lines": [364]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.win.get_wch",
-       "lines": [351],
+       "lines": [355],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.get_wch"],
        "candidates_count": 1
       },
       {
        "expr": "self.win.refresh",
-       "lines": [331],
+       "lines": [335],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.refresh"],
        "candidates_count": 1
       },
       {
        "expr": "self.win.timeout",
-       "lines": [339],
+       "lines": [343],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.timeout"],
        "candidates_count": 1
       },
       {
        "expr": "venster.beeld_klaar",
-       "lines": [334],
+       "lines": [338],
        "candidates": ["leeravontuur/terminal/venster.py::Klokvenster.beeld_klaar"],
        "candidates_count": 1
       },
       {
        "expr": "venster.volgende",
-       "lines": [345],
+       "lines": [349],
        "candidates": [
         "leeravontuur/terminal/nepscherm.py::NepKlokvenster.volgende",
         "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.volgende",
@@ -960,7 +968,7 @@
       },
       {
        "expr": "venster.wissel",
-       "lines": [365, 387],
+       "lines": [369, 391],
        "candidates": [
         "leeravontuur/terminal/balk.py::BalkInvoer.wissel",
         "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.wissel",
@@ -975,14 +983,14 @@
      "external_calls": ["curses.resize_term", "hasattr", "isinstance", "len", "max", "min", "ord", "time.monotonic"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [319]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [323]}
      ]
     },
     {
      "name": "_van_venster",
      "qualname": "Scherm._van_venster",
      "kind": "staticmethod",
-     "lines": [393, 411],
+     "lines": [397, 415],
      "params": [
       {"name": "b", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -995,14 +1003,14 @@
      "external_calls": ["float", "isinstance", "len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm._toets", "lines": [345]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm._toets", "lines": [349]}
      ]
     },
     {
      "name": "_muis",
      "qualname": "Scherm._muis",
      "kind": "method",
-     "lines": [413, 425],
+     "lines": [417, 429],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1012,10 +1020,10 @@
      "explanation": "Reads a mouse event: wheel up and down as ('scroll', -1/1), a click as the action of the zone under it, else None.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "getmouse", "lines": [416], "candidates": [], "candidates_count": 0},
+      {"expr": "getmouse", "lines": [420], "candidates": [], "candidates_count": 0},
       {
        "expr": "self.zones.zoek",
-       "lines": [424],
+       "lines": [428],
        "candidates": [
         "docs/tools/schermafdrukken.py::Draai.zoek",
         "leeravontuur/terminal/klikzones.py::Klikzones.zoek",
@@ -1027,14 +1035,14 @@
      "external_calls": ["getattr"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm._toets", "lines": [382]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm._toets", "lines": [386]}
      ]
     },
     {
      "name": "bewerk",
      "qualname": "Scherm.bewerk",
      "kind": "staticmethod",
-     "lines": [428, 436],
+     "lines": [432, 440],
      "params": [
       {"name": "buf", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -1046,7 +1054,7 @@
      "docstring": "Typen in een antwoordvak. Geeft de nieuwe tekst terug. extra = tekens die dit vak ook neemt (een apostrof bij Spelling: auto's).",
      "explanation": "Typing in an answer box: Backspace deletes, allowed characters (letters, digits and a few signs) are appended up to a maximum length; returns the new text.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [433]}
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [437]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
@@ -1062,7 +1070,7 @@
      "name": "te_klein",
      "qualname": "Scherm.te_klein",
      "kind": "method",
-     "lines": [440, 450],
+     "lines": [444, 454],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1071,45 +1079,45 @@
      "docstring": "",
      "explanation": "If the window is smaller than 80x24 shows a notice (and waits) and returns True.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [444]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [447, 448]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [449]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [448]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [451, 452]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [453]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.win.erase",
-       "lines": [445],
+       "lines": [449],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.erase"],
        "candidates_count": 1
       },
       {
        "expr": "self.win.getmaxyx",
-       "lines": [441],
+       "lines": [445],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.getmaxyx"],
        "candidates_count": 1
       },
       {
        "expr": "self.zones.wis",
-       "lines": [446],
-       "candidates": ["leeravontuur/terminal/klikzones.py::Klikzones.wis"],
-       "candidates_count": 1
+       "lines": [450],
+       "candidates": ["leeravontuur/kern/lopend.py::Stand.wis", "leeravontuur/terminal/klikzones.py::Klikzones.wis"],
+       "candidates_count": 2
       }
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.afvink", "lines": [588]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [739]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [649]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [494]},
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [778]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.afvink", "lines": [592]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [747]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.lezer", "lines": [653]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [498]},
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [786]}
      ]
     },
     {
      "name": "pauze",
      "qualname": "Scherm.pauze",
      "kind": "method",
-     "lines": [452, 460],
+     "lines": [456, 464],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "ms", "kind": "positional", "default": null, "annotation": null}
@@ -1122,7 +1130,7 @@
      "unresolved_calls": [
       {
        "expr": "self.win.refresh",
-       "lines": [456],
+       "lines": [460],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.refresh"],
        "candidates_count": 1
       }
@@ -1135,7 +1143,7 @@
      "name": "menu",
      "qualname": "Scherm.menu",
      "kind": "method",
-     "lines": [463, 567],
+     "lines": [467, 571],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kruimel", "kind": "positional", "default": null, "annotation": null},
@@ -1156,33 +1164,34 @@
      "docstring": "Keuzemenu. opties = [(label, uitleg)]. Geeft de index terug, of None bij Esc/terug. uitleg_tot = de kolom waar de uitleg moet stoppen (bv. vóór de avatar); te lang = ingekort met '…'. koppen = {index: \"VAKKEN\"}: een kopje vóór die keuze (\"…",
      "explanation": "A choice menu: options with explanation, optional headings (koppen) and grey options (grijs) that cannot be chosen, per-option key lists (toetsen) giving (index, key) results, digit keys, arrows, clicks and the wheel; returns the index (or (index, key)) or None for Esc.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [496]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.menu.gekozen", "lines": [548, 559, 561, 563, 567]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.menu.stap_naar", "lines": [550, 553, 555]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [500]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [502, 514, 526, 532, 535, 537, 539]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [494]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [542]},
-      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [566, 567]},
-      {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [528]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [500]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.menu.gekozen", "lines": [552, 563, 565, 567, 571]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.menu.stap_naar", "lines": [554, 557, 559]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [504]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [506, 518, 530, 536, 539, 541, 543]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [498]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [546]},
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [570, 571]},
+      {"target": "leeravontuur/terminal/tekst.py::leesbaar", "lines": [532]}
      ],
      "unresolved_calls": [
-      {"expr": "extra", "lines": [541], "candidates": [], "candidates_count": 0},
+      {"expr": "extra", "lines": [545], "candidates": [], "candidates_count": 0},
       {
        "expr": "self.win.getmaxyx",
-       "lines": [501],
+       "lines": [505],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.getmaxyx"],
        "candidates_count": 1
       },
       {
        "expr": "self.zones.voeg",
-       "lines": [533],
+       "lines": [537],
        "candidates": [
+        "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
         "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
         "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": ["enumerate", "isinstance", "len", "list", "max", "min", "ord", "range", "sum"],
@@ -1193,7 +1202,7 @@
      "name": "gekozen",
      "qualname": "Scherm.menu.gekozen",
      "kind": "nested",
-     "lines": [483, 484],
+     "lines": [487, 488],
      "params": [
       {"name": "i", "kind": "positional", "default": null, "annotation": null},
       {"name": "toets", "kind": "positional", "default": "'Enter'", "annotation": null}
@@ -1207,14 +1216,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [548, 559, 561, 563, 567]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [552, 563, 565, 567, 571]}
      ]
     },
     {
      "name": "stap_naar",
      "qualname": "Scherm.menu.stap_naar",
      "kind": "nested",
-     "lines": [486, 491],
+     "lines": [490, 495],
      "params": [
       {"name": "i", "kind": "positional", "default": null, "annotation": null},
       {"name": "richting", "kind": "positional", "default": null, "annotation": null}
@@ -1228,14 +1237,14 @@
      "external_calls": ["len", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [550, 553, 555]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [554, 557, 559]}
      ]
     },
     {
      "name": "afvink",
      "qualname": "Scherm.afvink",
      "kind": "method",
-     "lines": [570, 641],
+     "lines": [574, 645],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kruimel", "kind": "positional", "default": null, "annotation": null},
@@ -1251,28 +1260,29 @@
      "docstring": "Een afvinklijst. items = [(id, label, uitleg)], aan = de ids die aan staan, koppen = {index: \"WISKUNDE\"}. Spatie, x of een klik = aan/uit, A = alles aan (of alles uit als alles al aan stond), Enter = ok. Geeft de aangevinkte ids (in de vol…",
      "explanation": "A tick list: Space, x or a click toggles, A selects all (or none), Enter confirms (at least one must be on); returns the ticked ids in order, or None for Esc.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [590]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [591]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [593, 603, 608, 610, 613, 615, 617]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [588]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [618]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [594]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [595]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [597, 607, 612, 614, 617, 619, 621]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [592]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [622]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.win.getmaxyx",
-       "lines": [592],
+       "lines": [596],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.getmaxyx"],
        "candidates_count": 1
       },
       {
        "expr": "self.zones.voeg",
-       "lines": [611],
+       "lines": [615],
        "candidates": [
+        "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
         "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
         "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": ["enumerate", "isinstance", "len", "max", "min", "ord", "range", "set"],
@@ -1283,7 +1293,7 @@
      "name": "lezer",
      "qualname": "Scherm.lezer",
      "kind": "method",
-     "lines": [644, 686],
+     "lines": [648, 690],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kruimel", "kind": "positional", "default": null, "annotation": null},
@@ -1298,17 +1308,17 @@
      "docstring": "Scrollbare tekst. regels = [(tekst, rol)]; toetsen = {toets of actie: terugwaarde}. begin = de tekst van een regel (bv. een kopje) die bovenaan moet staan bij het openen.",
      "explanation": "A scrollable text reader (wrapping, arrows, PgUp/PgDn, wheel, Home/End) with extra keys that return values, and an optional line to open at.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [651]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [663]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [665, 667]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [649]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [668]},
-      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [656]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [655]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [667]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [669, 671]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [653]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [672]},
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [660]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.win.getmaxyx",
-       "lines": [652],
+       "lines": [656],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.getmaxyx"],
        "candidates_count": 1
       }
@@ -1321,7 +1331,7 @@
      "name": "bevestig",
      "qualname": "Scherm.bevestig",
      "kind": "method",
-     "lines": [689, 724],
+     "lines": [693, 732],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "vraag", "kind": "positional", "default": null, "annotation": null},
@@ -1331,49 +1341,50 @@
      ],
      "returns": null,
      "decorators": ["deelscherm"],
-     "docstring": "Een kader midden over het scherm met twee knoppen: [ja] links, [nee] rechts en al gekozen (#33). ← → (of Tab) kiest, Enter of spatie bevestigt, Esc = nee; een klik op een knop kiest die. True = ja.",
+     "docstring": "Een kader midden over het scherm met twee knoppen: [ja] links, [nee] rechts en al gekozen (#33). ← → (of Tab) kiest, Enter of spatie bevestigt, Esc = nee; een klik op een knop kiest die. True = ja. uitleg = een regel, of een lijst van rege…",
      "explanation": "A confirm box in the middle with [yes] and [no] buttons, 'no' preselected; arrows/Tab choose, Enter or space confirms, Esc is no, a click chooses; True for yes.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [699]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [700, 702, 703, 704, 705, 708]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [712]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.voet", "lines": [711]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [706]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [707, 709, 710, 711, 713, 716]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [720]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.voet", "lines": [719]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.win.getmaxyx",
-       "lines": [695],
+       "lines": [702],
        "candidates": ["leeravontuur/terminal/nepscherm.py::NepScherm.getmaxyx"],
        "candidates_count": 1
       },
       {
        "expr": "self.zones.voeg",
-       "lines": [709],
+       "lines": [717],
        "candidates": [
+        "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
         "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
         "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       },
       {
        "expr": "self.zones.wis",
-       "lines": [698],
-       "candidates": ["leeravontuur/terminal/klikzones.py::Klikzones.wis"],
-       "candidates_count": 1
+       "lines": [705],
+       "candidates": ["leeravontuur/kern/lopend.py::Stand.wis", "leeravontuur/terminal/klikzones.py::Klikzones.wis"],
+       "candidates_count": 2
       }
      ],
-     "external_calls": ["enumerate", "isinstance", "len", "max", "ord", "range"],
+     "external_calls": ["enumerate", "isinstance", "len", "list", "map", "max", "ord", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/scherm.py::Scherm._wil_weg", "lines": [302, 303]}
+      {"caller": "leeravontuur/terminal/scherm.py::Scherm._wil_weg", "lines": [304, 306, 307]}
      ]
     },
     {
      "name": "invoer",
      "qualname": "Scherm.invoer",
      "kind": "method",
-     "lines": [727, 764],
+     "lines": [735, 772],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kruimel", "kind": "positional", "default": null, "annotation": null},
@@ -1391,13 +1402,13 @@
      "docstring": "Eén regel tekst laten typen (bv. een naam of wachtwoord). Geeft de tekst of None bij Esc.",
      "explanation": "Asks for one line of text (name, password, PIN, remark): hidden dots, digits only, or free characters; returns the text or None for Esc.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [747, 750, 753]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [741]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [742, 746]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [739]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.tekstvak", "lines": [744]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [748]},
-      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [755]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [755, 758, 761]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [749]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [750, 754]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [747]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.tekstvak", "lines": [752]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [756]},
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [763]}
      ],
      "unresolved_calls": [],
      "external_calls": ["enumerate", "len"],
@@ -1408,7 +1419,7 @@
      "name": "regels_invoer",
      "qualname": "Scherm.regels_invoer",
      "kind": "method",
-     "lines": [767, 835],
+     "lines": [775, 843],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kruimel", "kind": "positional", "default": null, "annotation": null},
@@ -1423,13 +1434,13 @@
      "docstring": "Een tekst van een paar regels laten typen of plakken (bv. een versje om van buiten te leren). Enter = een nieuwe regel (zo werkt plakken ook), ↑↓ of een klik = een andere regel, Backspace in een lege regel = terug naar de vorige. Een te la…",
      "explanation": "Lets the user type or paste a few lines of text (e.g. a verse to learn).",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [790, 800, 803]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [780]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [781, 784, 787, 789]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [778]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.tekstvak", "lines": [785]},
-      {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [791]},
-      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [792]}
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.cursor", "lines": [798, 808, 811]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.nieuw", "lines": [788]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.put", "lines": [789, 792, 795, 797]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.te_klein", "lines": [786]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.tekstvak", "lines": [793]},
+      {"target": "leeravontuur/terminal/scherm.py::Scherm.toets", "lines": [799]},
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [800]}
      ],
      "unresolved_calls": [],
      "external_calls": ["enumerate", "isinstance", "len", "list", "max", "min", "range"],
@@ -1457,7 +1468,7 @@
    "external_calls": ["curses.keyname", "isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/scherm.py::Scherm._toets", "lines": [360]}
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm._toets", "lines": [364]}
    ]
   },
   {
@@ -1477,7 +1488,7 @@
    "external_calls": ["isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/scherm.py::Scherm._toets", "lines": [348, 370]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm._toets", "lines": [352, 374]},
     {"caller": "leeravontuur/terminal/scherm.py::teken_van", "lines": [73]}
    ]
   },
@@ -1503,11 +1514,12 @@
     {"caller": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.toets", "lines": [223]},
     {"caller": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.toets", "lines": [122]},
     {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.toets", "lines": [111]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.vraag_lus", "lines": [238]},
     {"caller": "leeravontuur/terminal/schatten.py::KeuzeInvoer.toets", "lines": [43]},
-    {"caller": "leeravontuur/terminal/scherm.py::Scherm.bewerk", "lines": [433]},
-    {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [755]},
-    {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [566, 567]},
-    {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [792]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.bewerk", "lines": [437]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [763]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [570, 571]},
+    {"caller": "leeravontuur/terminal/scherm.py::Scherm.regels_invoer", "lines": [800]},
     {"caller": "leeravontuur/terminal/schermen/datumkeuze.py::kies_datum", "lines": [46]},
     {"caller": "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel", "lines": [103, 104]},
     {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.toets", "lines": [282, 299]},
@@ -1517,8 +1529,8 @@
     {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.toets", "lines": [306, 325]},
     {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.toets", "lines": [296]},
     {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [320]},
-    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_linux_op_naam", "lines": [1134]},
-    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_tekens_en_enter", "lines": [1101]},
+    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_linux_op_naam", "lines": [1140]},
+    {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_tekens_en_enter", "lines": [1107]},
     {"caller": "tests/test_stabiliteit.py::TestToetsen.test_functietoetsen_typen_niets", "lines": [125, 126]}
    ]
   },
@@ -1526,7 +1538,7 @@
    "name": "deelscherm",
    "qualname": "deelscherm",
    "kind": "function",
-   "lines": [101, 111],
+   "lines": [102, 112],
    "params": [
     {"name": "f", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -1544,7 +1556,7 @@
    "name": "binnen",
    "qualname": "deelscherm.binnen",
    "kind": "nested",
-   "lines": [105, 110],
+   "lines": [106, 111],
    "params": [
     {"name": "self", "kind": "positional", "default": null, "annotation": null},
     {"name": "args", "kind": "vararg", "default": null, "annotation": null},
@@ -1556,7 +1568,7 @@
    "explanation": "The wrapper that counts the depth around the call.",
    "calls": [],
    "unresolved_calls": [
-    {"expr": "f", "lines": [108], "candidates": [], "candidates_count": 0}
+    {"expr": "f", "lines": [109], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [],
    "dynamic": [],

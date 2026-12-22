@@ -2,6 +2,17 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.3.0 — Verder waar je was
+- **▶ Verder brengt je terug naar dezelfde vraag**, met je klad, je tips en je score, ook als het venster dichtging of de
+  computer uitviel. In het hoofdmenu staat waar je bent, bv. *breuken herkennen · vraag 7 van 10*. Dit werkt voor elke reeks, ook
+  Gemengd, Herhalen, Vraagstukken, Taal en Frans. Niet voor Snelrekenen, want daar loopt een klok.
+- **Hoogstens 5 reeksen kunnen wachten.** Wachten er meer dan één, dan kies je bij ▶ Verder welke. Zijn alle 5 plaatsen vol en
+  begin je een nieuwe, dan maak je eerst een reeks af of kies je welke stopt.
+- **De pot:** de punten van een reeks wachten tot de reeks af is (*+10 · in de pot: 60*). Dan komen ze bij je punten. Alleen een
+  reeks die je zelf laat vallen, kost je haar pot; haar vragen kunnen later weer punten geven.
+- **In één keer:** 5 punten extra voor wie een hele reeks afmaakt zonder te stoppen. Stop je toch, dan verlies je enkel die 5.
+- Vrij oefenen en Snelrekenen betalen meteen, zoals vroeger. De punten die je al had, veranderen niet.
+
 ## 1.2.5 — Een eigen thesaurus
 - **Synoniemen en tegenstellingen** krijgt een eigen thesaurus: 80 woorden met hun leerjaar, een zin, een synoniem en een
   tegenstelling. Elk woord geeft twee vragen (*vuil* is *vies*, en het tegenovergestelde is *proper*). In het 3de leerjaar zijn

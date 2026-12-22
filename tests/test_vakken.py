@@ -195,7 +195,7 @@ class TestPast(unittest.TestCase):
 class TestOverzicht(unittest.TestCase):
     def test_reeks_regel(self):
         regel = OZ.reeks_regel([True, False], 2, 10, punten=5, op_rij=0)
-        self.assertEqual(OZ.tekst(regel), "✔✘◉○○○○○○○   vraag 3 van 10  ·  juist 1 van 2  ·  punten +5")
+        self.assertEqual(OZ.tekst(regel), "✔✘◉○○○○○○○   vraag 3 van 10  ·  juist 1 van 2  ·  in de pot 5")
         self.assertEqual(regel[0], ("✔", "goed"))
         self.assertEqual(regel[1], ("✘", "fout"))
         self.assertIn("3 op rij", OZ.tekst(OZ.reeks_regel([True] * 3, 3, 10, op_rij=3)))
@@ -204,9 +204,9 @@ class TestOverzicht(unittest.TestCase):
     def test_reeks_regel_past_in_de_breedte(self):
         """0.37.1: past het niet, dan valt eerst "vraag", dan "juist", dan "op rij" weg; de punten blijven."""
         lang = OZ.reeks_regel([True] * 6, 6, 20, punten=60, op_rij=6)
-        self.assertEqual(OZ.tekst(lang), "✔✔✔✔✔✔◉○○○○○○○○○○○○○   vraag 7 van 20  ·  juist 6 van 6  ·  punten +60  ·  6 op rij")
-        for breed, rest in ((70, "juist 6 van 6  ·  punten +60  ·  6 op rij"), (50, "punten +60  ·  6 op rij"),
-                            (30, "punten +60")):
+        self.assertEqual(OZ.tekst(lang), "✔✔✔✔✔✔◉○○○○○○○○○○○○○   vraag 7 van 20  ·  juist 6 van 6  ·  in de pot 60  ·  6 op rij")
+        for breed, rest in ((70, "juist 6 van 6  ·  in de pot 60  ·  6 op rij"), (50, "in de pot 60  ·  6 op rij"),
+                            (30, "in de pot 60")):
             self.assertEqual(OZ.tekst(OZ.reeks_regel([True] * 6, 6, 20, punten=60, op_rij=6, breed=breed)),
                              "✔✔✔✔✔✔◉○○○○○○○○○○○○○   " + rest)
         self.assertEqual(OZ.tekst(OZ.reeks_regel([], 0, 10, vrij=(2, 3), breed=5)), "juist 2 van 3")  # vrij: blijft

@@ -1,7 +1,8 @@
 # Motivatie: regelmaat, badges en de winkel
 
-**Status:** in overleg (de ontwikkelaar, 22/12/2026: "work file first"). Wacht op de keuzes hieronder; daarna "actie".
-**Hoort bij:** [hervatten.md](hervatten.md) (de pot en de bonus "in één keer") en [avatar-ouders.md](avatar-ouders.md) (de winkel pas
+**Status:** klaar voor actie (de ontwikkelaar, 22/12/2026: alle 6 aanbevelingen goedgekeurd). Wacht op "actie" voor 1.4.0; het
+voorbeeldscherm van het hoofdmenu gaat eerst langs de ontwikkelaar.
+**Hoort bij:** [hervatten.md](afgewerkt/hervatten.md) (de pot en de bonus "in één keer") en [avatar-ouders.md](avatar-ouders.md) (de winkel pas
 open na het doel van vandaag).
 
 ## Waarom
@@ -25,7 +26,13 @@ winkel van nu.
 
 ## Gekozen (de ontwikkelaar, 22/12)
 - Eerst dit bestand, dan pas bouwen.
-- Een kleine bonus voor een reeks **in één keer** (in 1.3.0, bij hervatten).
+- Een kleine bonus voor een reeks **in één keer** (gebouwd in 1.3.0, bij hervatten).
+- **Het dagdoel** is 20 minuten als niemand iets kiest; ouder/leraar kiest 10, 20, 30, 40 of uit.
+- **De week:** 5 van de 7 dagen.
+- **Wegblijven kost geen punten:** je mist alleen de bonus.
+- **Badges:** een twaalftal om te beginnen, met speciale items die niet te koop zijn.
+- **De winkel:** achtergronden én een maatje.
+- **Ouder/leraar kan kiezen** dat de winkel pas opengaat na het dagdoel; standaard uit.
 
 ## Deel 1 · Regelmaat (voorstel: 1.4.0)
 **Het dagdoel.** Een aantal minuten per dag, per kind, gekozen in Ouder/leraar. Alles telt mee: elk vak, elk niveau, ook vrij
@@ -71,14 +78,6 @@ volgende is.
 
 **Leerkrachten** vinden de winkel soms een afleiding. [avatar-ouders.md](avatar-ouders.md) stelt daarom voor: de winkel gaat open als het
 doel van vandaag gehaald is. Dat dagdoel is hetzelfde als in deel 1, dus het past er bijna vanzelf bij.
-
-## Keuzes voor de ontwikkelaar (aanbeveling tussen haakjes)
-1. Hoeveel minuten is het dagdoel als niemand iets kiest? (20; ouder/leraar kiest 10, 20, 30, 40 of uit)
-2. Hoeveel dagen per week? (5 van de 7)
-3. Kost wegblijven punten? (nee, je mist alleen de bonus)
-4. Badges met speciale items die niet te koop zijn? (ja, een twaalftal badges om te beginnen)
-5. Nieuw in de winkel: achtergronden, een maatje of allebei? (allebei)
-6. Kan ouder/leraar kiezen dat de winkel pas opengaat na het dagdoel? (ja, standaard uit)
 
 ## Kleine keuzes van Claude
 - De week begint op maandag. De dag is de dag van de computer, zoals overal (`kern/klok.py`).
