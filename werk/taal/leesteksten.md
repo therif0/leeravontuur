@@ -1,6 +1,6 @@
 # Leesteksten waar je iets van leert
 
-**Status:** in overleg (22/12/2026). Wacht op de keuzes hieronder; daarna "actie".
+**Status:** in aanbouw ("actie", 22/12/2026): L1 in 1.3.1. Alle aanbevelingen hieronder zijn goedgekeurd.
 **Vak › domein:** Taal › Begrijpend lezen › Teksten lezen. Zie ook [begrijpend-lezen](../afgewerkt/taal/begrijpend-lezen.md).
 
 ## Waarom
