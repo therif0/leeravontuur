@@ -1,6 +1,7 @@
 """Zinsontleding+ (Taal T7, 0.61): Soorten zinnen en Zin bouwen.
 
-Soorten zinnen (een nagekeken lijst van kaartjes, kern/kaartjes.py, inhoud/taal/zinsontleding/soorten_zinnen.json):
+Soorten zinnen (een nagekeken lijst van kaartjes, kern/kaartjes.py, inhoud/taal/zinsontleding/soorten_zinnen.json, en
+sinds 1.2.1 zinnen uit sjablonen × taferelen, kern/kaartjesmaker.py, inhoud/taal/zinsontleding/taferelen.json):
 - soort:      mededelend, vragend, uitroepend (L3); + gebiedend (L4+). Ook zinnen waar het leesteken misleidt.
 - enkel:      enkelvoudig (één pv) of samengesteld (twee of meer pv's) (L5+)
 - ontkennend: niet of geen? (L5+)
@@ -21,7 +22,9 @@ Zin bouwen (de zinnenmachine, kern/taal/zinnenmachine.py: elke zin is al ontleed
 """
 
 import re
+from functools import lru_cache
 
+from .. import kaartjesmaker as KM
 from ..kaartjes import Kaartjes
 from ..modellen import Ordenlijst, meerkeuze, orden_tekst
 from ..onderwerp import Onderwerp, Vraag
@@ -47,6 +50,43 @@ TEKST_SZ = {
     "zs_gebied_inf": "Dat is het hele werkwoord. Een bevel is de ik-vorm: wat zeg je bij ik …?",
     "zs_geen_bevel": "Dat is nog geen bevel: waar staat het werkwoord in een bevel?",
 }
+
+
+MEDEDELEND, VRAGEND, UITROEPEND, GEBIEDEND = (
+    f"een {s} zin" for s in ("mededelende", "vragende", "uitroepende", "gebiedende"))
+GEWICHT_SOORT = 15   # hoe zwaar de taferelen per soort zin wegen tegenover de geschreven kaartjes (elk 1)
+
+
+# De velden van een tafereel: wie (het onderwerp), pv, rest, vooraan (een bepaling), vraagwoord; en volledige zinnen die
+# een regel niet kan maken: weet (een vraagwoord in een mededelende zin), wat (Wat een …!), roep (Oei, …!), bevel
+# (rustig, met een punt) en bevel_roep (met een !: dan is "uitroepend" ook juist, zeiden de zes lezers van 1.2.1).
+SJABLONEN_SZ = (
+    KM.Sjabloon("gewoon", 3, lambda t: KM.hoofdletter(f"{t['wie']} {t['pv']} {t['rest']}."), MEDEDELEND,
+                "Je vertelt iets: een mededelende zin.", {VRAGEND: "", UITROEPEND: ""}),
+    KM.Sjabloon("vooraan", 3, lambda t: KM.hoofdletter(f"{t['vooraan']} {t['pv']} {t['wie']} {t['rest']}."), MEDEDELEND,
+                "Je vertelt iets, en er staat een punt: een mededelende zin.", {VRAGEND: "", UITROEPEND: ""}),
+    KM.Sjabloon("weet", 3, lambda t: t["weet"], MEDEDELEND,
+                "Je vertelt iets; je stelt zelf geen vraag. Er staat een punt.",
+                {VRAGEND: "zs_eerste_woord", UITROEPEND: ""}),
+    KM.Sjabloon("janee", 3, lambda t: KM.hoofdletter(f"{t['pv']} {t['wie']} {t['rest']}?"), VRAGEND,
+                "Het werkwoord staat vooraan en je vraagt iets: een vragende zin.", {MEDEDELEND: "", UITROEPEND: ""}),
+    KM.Sjabloon("wie", 3, lambda t: f"Wie {t.get('pv_ev', t['pv'])} {t['rest']}?", VRAGEND,
+                "Je vraagt wie het doet: een vragende zin.", {MEDEDELEND: "", UITROEPEND: ""}),
+    KM.Sjabloon("vraagwoord", 3, lambda t: KM.hoofdletter(f"{t['vraagwoord']} {t['pv']} {t['wie']} {t['rest']}?"),
+                VRAGEND, "Je vraagt iets, met een vraagwoord vooraan: een vragende zin.",
+                {MEDEDELEND: "", UITROEPEND: ""}),
+    KM.Sjabloon("wat", 3, lambda t: t["wat"], UITROEPEND,
+                "Je roept iets uit. De zin begint met 'wat', maar je vraagt niets.",
+                {MEDEDELEND: "", VRAGEND: "zs_eerste_woord"}),
+    KM.Sjabloon("roep", 3, lambda t: t["roep"], UITROEPEND,
+                "Je roept uit wat je voelt: een uitroepende zin.", {MEDEDELEND: "", VRAGEND: ""}),
+    KM.Sjabloon("bevel", 4, lambda t: t["bevel"], GEBIEDEND,
+                "Je zegt wat iemand moet doen: een gebiedende zin (een bevel).",
+                {MEDEDELEND: "zs_teken", VRAGEND: "", UITROEPEND: ""}),
+    KM.Sjabloon("bevelroep", 4, lambda t: t["bevel_roep"], GEBIEDEND,
+                "Je zegt wat iemand moet doen (gebiedend), en je roept het uit (uitroepend).",
+                {MEDEDELEND: "", VRAGEND: ""}, ook=(UITROEPEND,)),
+)
 
 
 class SoortenZinnen(Kaartjes):
@@ -81,7 +121,7 @@ class SoortenZinnen(Kaartjes):
         ("  Uitroepend: je roept iets uit.", ""),
         ("      Wat een regen!", "dim"),
         ("  Gebiedend: iemand moet iets doen (een bevel),", ""),
-        ("  met ! of met een punt.", ""),
+        ("  met een punt. Met een ! is ze ook uitroepend.", ""),
         ("      Neem je regenjas mee!", "dim"),
         ("", ""),
         ("ENKELVOUDIG OF SAMENGESTELD", "accent"),
@@ -103,6 +143,28 @@ class SoortenZinnen(Kaartjes):
         ("      jij springt → Spring!", "dim"),
         ("  Let op: zijn heeft een eigen bevel.", ""),
     ]
+
+    @lru_cache(maxsize=None)
+    def alle(self):
+        return super().alle() + KM.schrijf_uit(SJABLONEN_SZ, KM.taferelen("taal/zinsontleding/taferelen.json"), "soort")
+
+    def gewicht(self, k, p):
+        """De taferelen wegen per soort zin even zwaar, hoeveel sjablonen of taferelen er ook zijn."""
+        w = super().gewicht(k, p)
+        if "patroon" not in k:
+            return w
+        return w * GEWICHT_SOORT / self._aantal(k["juist"])
+
+    @lru_cache(maxsize=None)
+    def _aantal(self, juist):
+        """Hoeveel zinnen uit een tafereel van deze soort zijn."""
+        return sum("patroon" in k and k["juist"] == juist for k in self.alle())
+
+    def voor_niveau(self, k, p):
+        """Vanaf L4 is er altijd de keuze gebiedend, ook bij een zin van L3 (anders verklapt een ontbrekende keuze iets)."""
+        if k["soort"] == "soort" and p["max_leerjaar"] >= 4 and k["juist"] != GEBIEDEND:
+            return {**k, "fout": {**k["fout"], GEBIEDEND: k["fout"].get(GEBIEDEND, "")}}
+        return k
 
     def tekst(self, k):
         s, zin = k["soort"], k["zin"]

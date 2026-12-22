@@ -282,6 +282,14 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   (`kern/taal/woordenschat.py`: Synoniemen en tegenstellingen, Woorden maken). Het scherm is de gewone meerkeuze of
   het tekstvak (geen eigen scherm). Elke lijst voor het kind wordt nagekeken door een reviewer-agent
   (werk/afgewerkt/autonoom.md).
+- **Twee juiste keuzes** (1.2.1): een kaartje kan bij `ook` andere keuzes noemen die ook juist zijn (*Zet je helm op!* is
+  gebiedend en uitroepend). `modellen.juiste_opties(model)` is de enige plaats die zegt wat juist is: nakijken, de ✔ op
+  het scherm en *was ook juist* (`Kaartjes.bij_juist`) gebruiken die.
+- **De kaartjesmaker** (1.2.1, `kern/kaartjesmaker.py`): waar een regel het antwoord geeft, schrijft het programma de kaartjes
+  uit: `Sjabloon` × tafereel (`inhoud/…/taferelen.json`: woorden die samen kloppen, nooit gemengd). De lijst is eindig, dus
+  een test overloopt elke zin. Het id is `<sjabloon>.<tafereel>` (de herhaalbak: nooit hernoemen). Nu alleen voor Soorten
+  zinnen (`SJABLONEN_SZ`): `SoortenZinnen.alle()` = de geschreven kaartjes + de zinnen uit de taferelen, elke soort zin
+  weegt even zwaar (`GEWICHT_SOORT`). Beslist de betekenis, dan komen er geschreven kaartjes (`werk/taal/kaartjesmaker.md`).
 
 ## Frans (0.66, werk/afgewerkt/frans/README.md)
 - **Kern:** `kern/frans/`. `accenten.py` = typen en nakijken: snelcodes (e' → é, e` → è, e^ → ê, c, → ç …),

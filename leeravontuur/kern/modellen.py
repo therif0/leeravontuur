@@ -579,21 +579,28 @@ class Meerkeuze:
     boven: list = field(default_factory=list)  # vaste regels boven de opties, bv. een uitgewerkte som (Foutenjager)
     stippen: list = field(default_factory=list)  # (rij, kolom) van elke stip in een stippenveld boven de opties (0.53)
     verdwijn_na: int = 0  # na zoveel seconden verdwijnen de stippen (aantal schatten, 0.53); 0 = ze blijven
+    ook: tuple = ()  # opties die ook juist zijn (1.2.1, kern/kaartjes.py)
 
 
 LETTERS = "abcd"
 
 
-def meerkeuze(opties, juist, rng=None, boven=(), stippen=(), verdwijn_na=0):
+def meerkeuze(opties, juist, rng=None, boven=(), stippen=(), verdwijn_na=0, ook=()):
     """De velden voor een Vraag met invoer "meerkeuze": {model, antwoord, verwacht_tekst}. juist = de juiste optie
     (tekst); met rng komen de opties door elkaar. Het antwoord is de tekst van de juiste optie. boven = regels die
     boven de opties staan (letter voor letter, niet afgebroken); stippen = een stippenveld boven de opties, dat na
-    verdwijn_na seconden verdwijnt (aantal schatten)."""
+    verdwijn_na seconden verdwijnt (aantal schatten); ook = opties die ook juist zijn."""
     opties = list(opties)
     if rng is not None:
         rng.shuffle(opties)
     j = opties.index(juist)
-    return {"model": Meerkeuze(opties, j, list(boven), list(stippen), verdwijn_na), "antwoord": juist, "verwacht_tekst": f"{LETTERS[j]}) {juist}"}
+    return {"model": Meerkeuze(opties, j, list(boven), list(stippen), verdwijn_na, tuple(ook)),
+            "antwoord": juist, "verwacht_tekst": " of ".join(f"{LETTERS[opties.index(o)]}) {o}" for o in (juist, *ook))}
+
+
+def juiste_opties(model):
+    """Elke juiste optie van een meerkeuze (tekst): de eerste is het antwoord, daarna wat ook juist is (`ook`)."""
+    return [model.opties[model.juist], *getattr(model, "ook", ())]
 
 
 @dataclass
