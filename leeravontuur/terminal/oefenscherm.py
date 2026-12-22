@@ -143,7 +143,9 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
 
     def teken_spiek(self, o, v, r):
         """De spiekbrief in een vak, met het stuk van deze vraag in het licht (de rest gedimd). Past ze niet, dan
-        blader je; ze opent op de pagina met dat stuk."""
+        blader je; ze opent op de pagina met dat stuk. Zijn het te veel pagina's (I.SPIEK_BLADEN: een klein vak
+        of een lang blad), dan staat alleen dat stuk er (1.4.3): de hele Leerstof staat achter F1 na de laatste tip, en
+        in het menu Leerstof."""
         s, b = self.s, r.binnen
         kop = o.kop_op_spiekbrief(v)
         brief, i_kop, vervolg = [], None, []  # de regels, gebroken op de breedte van het vak (met dezelfde inspringing)
@@ -154,13 +156,15 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
             stukken = regels(tekst, b.w, inspring + "  ")  # + "▸ " = r.w - 4; 10 000 blijft heel
             vervolg += range(len(brief) + 1, len(brief) + len(stukken))
             brief += [(stuk, ro) for stuk in stukken]
-        stuk, getoond = False, []
-        for i, (tekst, ro) in enumerate(brief):
-            if i_kop is not None:  # het stuk van de vraag: van het kopje tot de volgende lege regel
-                stuk = i >= i_kop and (stuk or i == i_kop) and not (i > i_kop and not tekst.strip())
-            getoond.append((("▸ " if i == i_kop else "  ") + tekst, (ro or "") if stuk or i_kop is None else "dim"))
+        begin, einde = (0, len(brief)) if i_kop is None else BL.stuk_van(brief, i_kop)
+        getoond = [(("▸ " if i == i_kop else "  ") + tekst, (ro or "") if begin <= i < einde else "dim")
+                   for i, (tekst, ro) in enumerate(brief)]
         vak.teken(s, r.y, r.x, r.h, r.w, "Leerstof", o.naam)
-        bladen = BL.paginas([BL.is_leeg(x) for x in brief], r.h - 2, BL.knippen(brief, vervolg))
+        leeg, knip = [BL.is_leeg(x) for x in brief], BL.knippen(brief, vervolg)
+        bladen = BL.paginas(leeg, r.h - 2, knip)
+        if len(bladen) > I.SPIEK_BLADEN:
+            bladen = [(begin + van, begin + tot) for van, tot in
+                      BL.paginas(leeg[begin:einde], r.h - 2, knip[begin:einde])]
         van, tot, rand = self.pagina("leerstof", bladen, i_kop or 0)
         vak.lijst(s, r.y + 1, r.x + 2, r.h - 2, r.w - 4, getoond[van:tot])
         rand(r)

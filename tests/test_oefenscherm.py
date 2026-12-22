@@ -159,14 +159,25 @@ class TestScherm(Basis):
 
     def test_bladeren_in_de_leerstof(self):
         """Past de spiekbrief niet: PgDn en het wieltje bladeren."""
-        import curses
         o = ONDERWERPEN["wiskunde.cijferen.vermenigvuldigen"]
-        scherm, _ = self.speel([*naar(o, "Enter"), curses.KEY_NPAGE, ("wiel", 1)], hoogte=34, breedte=120)
+        with mock.patch.object(OS.I, "SPIEK_BLADEN", 99):   # de hele Leerstof, hoeveel pagina's het ook zijn
+            scherm, _ = self.speel([*naar(o, "Enter"), curses.KEY_NPAGE, ("wiel", 1)], hoogte=34, breedte=120)
         beelden = [b for b in scherm.beelden if "┤ Leerstof ├" in b]
         self.assertRegex(beelden[0], r"pagina \d van \d+")
         self.assertIn("▸ VERMENIGVULDIGEN", beelden[0])
         self.assertNotIn("▸ VERMENIGVULDIGEN", beelden[-1])
         self.assertTrue(all("[Esc] stoppen" in b for b in beelden))
+
+    def test_te_veel_paginas_dan_alleen_het_stuk_van_de_vraag(self):
+        """1.4.3: past de hele Leerstof niet in SPIEK_BLADEN pagina's, dan staat alleen het stuk van de vraag er, en dat
+        blijft zo als het kind bladert; past ze wel, dan staat ze er helemaal."""
+        o = "wiskunde.hoofdrekenen.tafels"
+        for bladen, heel in ((1, False), (99, True)):
+            with mock.patch.object(OS.I, "SPIEK_BLADEN", bladen), zonder_nieuwe_soorten():
+                scherm, _ = self.speel([*naar(o, "Enter"), *[curses.KEY_PPAGE] * 20, *[curses.KEY_NPAGE] * 20])
+            beelden = [b for b in scherm.beelden if "┤ Leerstof ├" in b]
+            self.assertTrue(any("▸ TAFELS" in b for b in beelden))
+            self.assertEqual(any("COMPENSEREN" in b for b in beelden), heel)
 
     def test_vrij_oefenen_cijferen(self):
         """Vrij oefenen heeft geen lijst met resultaten: de regel Reeks mag daar niet op vastlopen."""
@@ -177,8 +188,9 @@ class TestScherm(Basis):
     def test_spiekbrief_verliest_geen_letters(self):
         """Een lange regel in de spiekbrief wordt gebroken, nooit afgeknipt (ook met "▸ " ervoor)."""
         o = ONDERWERPEN["wiskunde.hoofdrekenen.plusmin"]
-        scherm, _ = self.speel([*naar(o, "Enter"), *[curses.KEY_PPAGE] * 5, *[curses.KEY_NPAGE] * 9],
-                               hoogte=40, breedte=120)
+        with mock.patch.object(OS.I, "SPIEK_BLADEN", 99):
+            scherm, _ = self.speel([*naar(o, "Enter"), *[curses.KEY_PPAGE] * 5, *[curses.KEY_NPAGE] * 9],
+                                   hoogte=40, breedte=120)
         rijen = [r.split("│")[1] for beeld in scherm.beelden if "┤ Leerstof ├" in beeld
                  for r in beeld.splitlines() if "│" in r and "┤ Leerstof" not in r]
         brief = " ".join(w for r in rijen for w in r.split())

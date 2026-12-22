@@ -45,6 +45,11 @@ class TestPaginas(unittest.TestCase):
         self.assertEqual(len(bladen), 2)
         self.assertTrue(all(tot - van > 2 for van, tot in bladen), bladen)
 
+    def test_het_stuk_van_de_vraag(self):
+        regels = [("A", "accent"), ("  a", ""), ("", ""), ("B", "accent"), ("  b", ""), ("  c", ""), ("", ""), ("C", "")]
+        self.assertEqual(BL.stuk_van(regels, 3), (3, 6))
+        self.assertEqual(BL.stuk_van(regels, 7), (7, 8))
+
     def test_past_alles_dan_een_pagina(self):
         self.assertEqual(BL.paginas([False, True, False, True], 5), [(0, 3)])
         self.assertEqual(len(BL.paginas([], 5)), 1)
