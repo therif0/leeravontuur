@@ -142,6 +142,7 @@ class KorteTeksten(TekstenLezen):
     naam = "Korte teksten"
     omschrijving = "een Franse tekst lezen en vragen beantwoorden (in het Nederlands)"
     hele_tekst = True
+    zelf_kiezen = False  # nog maar 6 teksten per leerjaar (werk/frans/aanvullen.md)
     prefix = "fl"   # nooit hernoemen (bewaarde sleutels)
     pad = Path(__file__).resolve().parent.parent.parent / "inhoud" / "frans" / "teksten.json"
     denkfouten = DENKFOUTEN

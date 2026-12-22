@@ -1,7 +1,7 @@
 # Motivatie: regelmaat, badges en de winkel
 
-**Status:** klaar voor actie (de ontwikkelaar, 22/12/2026: alle 6 aanbevelingen goedgekeurd). Wacht op "actie" voor 1.4.0; het
-voorbeeldscherm van het hoofdmenu gaat eerst langs de ontwikkelaar.
+**Status:** in aanbouw: R1 (1.4.0) na "actie" van de ontwikkelaar (22/12/2026), met het voorbeeldscherm goedgekeurd. R2 en R3
+wachten op een eigen "actie".
 **Hoort bij:** [hervatten.md](afgewerkt/hervatten.md) (de pot en de bonus "in één keer") en [avatar-ouders.md](avatar-ouders.md) (de winkel pas
 open na het doel van vandaag).
 
@@ -66,6 +66,9 @@ volgende is.
 | Proberen | elk vak geoefend · een uitdaging gedaan |
 
 - **Speciale items:** sommige badges geven een item voor de avatar dat niet te koop is (fase D van de avatar).
+- **Een trofeeënbalk in het hoofdmenu** (idee van de ontwikkelaar, 22/12; samen met de badges, niet eerder: een lege balk zegt niets).
+  Vanaf 120 kolommen rechts onder de avatar: de laatste drie badges en hoe ver de volgende is. Op 80 kolommen één korte regel, bv.
+  "3 van 12 badges". In 1.4.0 blijft die plaats vrij.
 - **Geen vergelijking** met andere kinderen: geen ranglijst.
 - Geen badge voor snel of voor alles juist: dat duwt een kind naar makkelijke oefeningen.
 
@@ -78,6 +81,23 @@ volgende is.
 
 **Leerkrachten** vinden de winkel soms een afleiding. [avatar-ouders.md](avatar-ouders.md) stelt daarom voor: de winkel gaat open als het
 doel van vandaag gehaald is. Dat dagdoel is hetzelfde als in deel 1, dus het past er bijna vanzelf bij.
+
+## Voorbeeldscherm: het hoofdmenu (goedgekeurd, 22/12)
+De week komt op de lege regel onder "Hallo": het menu schuift niet op en er komt geen keuze bij. Op 80×24:
+```
+    Hallo Mila! Wat wil je doen?
+    Deze week  ma ✔  di ✔  wo ·  do ✔  vr 12 van 20 min  za    zo
+    OEFENEN                                                      ▄▄▄▄▄▄▄▄▄▄
+       1. ▶ Verder       breuken herkennen · vraag 7 van 10     ▀▀▀▀▀▀▀▀▀▀▀▀
+```
+| Wanneer | De regel |
+|---|---|
+| Doel gehaald | `Deze week  ma ✔  di ✔  wo ·  do ✔  vr ✔ +20 punten  za    zo` |
+| Weekdoel gehaald | `Deze week  ma ✔  di ✔  wo ✔  do ✔  vr ✔ weekdoel! +50 punten  za    zo` |
+| Meer dan een week weg | `Fijn dat je er weer bent!  vr 0 van 20 min` |
+| Dagdoel uit | geen regel, zoals nu |
+
+✔ = gehaald · `·` = niet gehaald, zonder kleur of commentaar · leeg = moet nog komen.
 
 ## Kleine keuzes van Claude
 - De week begint op maandag. De dag is de dag van de computer, zoals overal (`kern/klok.py`).

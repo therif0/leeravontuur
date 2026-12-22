@@ -38,7 +38,7 @@ class TestTeksten(unittest.TestCase):
     def test_tien_teksten_per_leerjaar_in_de_vier_leesdoelen(self):
         for j in "456":
             tj = [t for t in LZ.teksten() if t["leerjaar"] == j]
-            self.assertEqual(len(tj), 10, j)
+            self.assertGreaterEqual(len(tj), {"5": 20}.get(j, 10), j)
             self.assertEqual({t["doel"] for t in tj}, DOELEN, j)
 
     def test_elk_leerjaar_leest_zijn_eigen_teksten(self):
@@ -231,9 +231,9 @@ class TestScherm(Basis):
         t = LZ.tekst("l6_plastic")
         q = next(x for x in t["vragen"] if x["id"] == "kwal")
 
-        def reeks(self, leerjaar, vermijd=(), rng=None):
+        def reeks(self, leerjaar, gezien=None, rng=None, tekst=None):
             return [self.vraag(t, q, random.Random(0), leerjaar="6")]
-        with mock.patch.object(type(O), "reeks_vragen", reeks):
+        with mock.patch.multiple(type(O), reeks_vragen=reeks, zelf_kiezen=False):
             scherm, _ = self.speel([*naar(O.id, "Enter", niveau=OK), curses.KEY_F1, curses.KEY_F1, ESC, ESC, ESC])
         beeld = next(b for b in scherm.beelden if "Tip 2 van 2" in b)
         self.assertIn("onder de tussentitel ‘Gevaar voor dieren’", beeld.replace("\n", " ").replace("│", " ") or beeld)

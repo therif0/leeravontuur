@@ -548,6 +548,11 @@ class Opslag:
                            "AND dag >= ?", (kind_id, vaardigheid, str(sinds)))
         return {r[0] for r in rijen}
 
+    def laatst_gezien(self, kind_id, vaardigheid):
+        """{vraagsleutel: de laatste dag dat dit kind ze kreeg}, over de hele geschiedenis (welke tekst las het al?)."""
+        return dict(tuple(r) for r in self._lees("SELECT sleutel, MAX(dag) FROM antwoorden WHERE kind_id = ? AND "
+                                                 "vaardigheid = ? GROUP BY sleutel", (kind_id, vaardigheid)))
+
     def recente_antwoorden(self, kind_id, vaardigheid, aantal=200, zonder_modi=()):
         zonder = f" AND modus NOT IN ({', '.join('?' * len(zonder_modi))})" if zonder_modi else ""
         rijen = self._lees(f"SELECT * FROM antwoorden WHERE kind_id = ? AND vaardigheid = ?{zonder} "

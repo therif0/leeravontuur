@@ -1,0 +1,55 @@
+# Frans: de dunne onderwerpen aanvullen
+
+**Status:** in overleg (22/12/2026). Wacht op de keuzes hieronder; daarna "actie". Issue: therif0/leeravontuur#226. Eerst gepland voor
+januari 2027; de ontwikkelaar trok het naar voren (22/12).
+
+## Waarom
+Een kind herkent de vragen na 2 of 3 reeksen van 10. Bij Taal is het minimum 60 verschillende vragen per leerjaar; bij Frans niet.
+
+## Gemeten (22/12, verschillende vragen per onderwerp)
+| Onderwerp | 5de | 6de |
+|---|---|---|
+| Zinnen verbinden | 16 | 16 |
+| Cultuur: waar spreekt men Frans | 19 | 26 |
+| Cultuur: België | 20 | 26 |
+| Naar het Frans | 20 | 35 |
+| Lidwoorden: samen (*au, du*) | 20 | 40 |
+| Raad het woord | 21 | 29 |
+| Lidwoorden: structuren | 22 | 37 |
+| Cultuur: weetjes | 23 | 31 |
+| Antwoorden | 24 | 43 |
+| Lidwoorden: *du, de la, des* | 24 | 45 |
+| Naar het Nederlands | 25 | 35 |
+| *moi, toi* | 32 | 40 |
+| Vragen stellen | 28 | 41 |
+| *quel, quelle* | 29 | 52 |
+| *le, la, les* (lijdend) | 32 | 32 |
+| Zinnen bouwen | 32 | 40 |
+| Bijvoeglijk naamwoord | 33 | 79 |
+| Ontkennen | 34 | 39 |
+| Woordveld | 34 | 66 |
+| *il, elle* | 35 | 44 |
+| Woordenschat (8 thema's) | 29–43 | 43–52 |
+| **Korte teksten** | **6 teksten** | **6 teksten** |
+
+Genoeg: de werkwoorden, getallen, *ce/cette*. *Van buiten leren* is met opzet een vaste tekst.
+
+## Voorstel
+- **Het doel:** 60 per leerjaar, zoals bij Taal, voor elk onderwerp behalve *Van buiten leren*.
+- **Woordenschat groeit met woorden**, niet met zinnen: 60 per thema vraagt meer woorden. Eerst #161 (de officiële woordenlijst). Zolang die
+  er niet is: tot 50 per thema.
+- **Korte teksten:** van 6 naar 15 per leerjaar, met dezelfde aanpak als [leesteksten](../taal/leesteksten.md): thema's waar je iets van leert.
+- **Regels waar het kan:** lidwoorden, ontkennen, *le/la/les* en *quel* kunnen uit patronen met vaste woorden komen (geslacht en meervoud
+  liggen vast). Cultuur, vertalen en dialogen worden één voor één geschreven.
+- **Nakijken:** dezelfde rondes met andere AI's: klopt het Frans, één juist antwoord, past het bij het leerjaar?
+
+## Keuzes voor de ontwikkelaar (aanbeveling tussen haakjes)
+1. Het doel per onderwerp en leerjaar: 40 of 60? (60)
+2. De volgorde? (de 11 dunste eerst, dan de teksten, dan de rest)
+3. Woordenschat nu al, of wachten op de officiële lijst (`Frans_Bijlage_1-woordenlijst.pdf`)? (wachten, de rest kan door)
+
+## Fasen (pas na "actie")
+- **A1:** Zinnen verbinden, *au/du*, structuren, *du/de la/des*, Antwoorden.
+- **A2:** Naar het Frans, Naar het Nederlands, Raad het woord, de drie van Cultuur.
+- **A3:** Korte teksten.
+- **A4:** voornaamwoorden, vragen, ontkennen, bouwen, bijvoeglijk, woordveld. **A5:** Woordenschat, na #161.

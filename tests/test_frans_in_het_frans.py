@@ -374,7 +374,7 @@ class TestKorteTeksten(unittest.TestCase):
         self.assertEqual(n, 72)
 
     def test_niveaus_waar_staat_het_en_f4(self):
-        vragen_ = self.o.reeks_vragen("5", rng=random.Random(3))
+        vragen_ = self.o.reeks_vragen("5", rng=random.Random(3), tekst=self.o.zoek_tekst("f5_journee"))
         v, waar = vragen_[0], vragen_[1]
         T.pas_toe(v, 1)
         self.assertEqual(v.tekst, "Comment est-ce que l'enfant va à l'école?")
@@ -393,7 +393,7 @@ class TestKorteTeksten(unittest.TestCase):
         self.assertEqual(T.toon(self.o.tips(waar), waar)[1], "C'est dans le paragraphe 1. Relis bien ce paragraphe.")
 
     def test_normaal_hulp_nederlands(self):
-        v = T.pas_toe(self.o.reeks_vragen("5", rng=random.Random(3))[1], 1)
+        v = T.pas_toe(self.o.reeks_vragen("5", rng=random.Random(3), tekst=self.o.zoek_tekst("f5_journee"))[1], 1)
         self.assertEqual(T.toon(self.o.tips(v), v), self.o.tips(v))
 
 

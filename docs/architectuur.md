@@ -256,6 +256,10 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     `FRIS_DAGEN`) staat ook in het rapport.
 
 ## Taal
+- **Teksten lezen** (`kern/taal/lezen.py`): een reeks = één tekst. Sinds 1.3.1 kiest het kind eerst zelf (`keuze`: 3 teksten die het
+  nog niet las, liefst elk een ander thema; `Oefenaar.kies_tekst`), en volgt na de laatste vraag het `weetje`. Wat al gelezen is,
+  komt uit de antwoorden (`opslag.laatst_gezien`); is alles gelezen, dan eerst wat het langst geleden is. Een nieuwe weettekst heeft
+  `thema`, `weetje` en `bron_feiten` (minstens 2 bronnen). `zelf_kiezen = False` voor Tekstsoorten en Frans › Korte teksten.
 - Een object met eigen stappen (Zinsdelen, Werkwoordspelling, later Woordsoorten) erft van
   `terminal/stappenhulp.StappenHulp` (tips per stap, spiekbrief, de schakelaars van de `Hulp`).
 - **Taal** (0.25, het plan in `docs/taal.md`; de ontwikkelaar: thuis het katholieke leerplan):

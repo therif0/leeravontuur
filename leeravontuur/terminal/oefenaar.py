@@ -515,10 +515,10 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         return "Per thema: " + " · ".join(f"{t} {g}/{n}" for t, (g, n) in u.per_thema.items())
 
     def nieuwe_vragen(self, o, jaar, aantal=REEKS):
+        if getattr(o, "hele_tekst", False):  # Begrijpend lezen: een reeks = de vragen van één tekst (T8)
+            return [(o, v) for v in o.reeks_vragen(jaar, self.app.opslag.laatst_gezien(self.app.kind.id, o.id))]
         vermijd = selectie.recent_gezien(self.app.opslag, self.app.kind.id, o.id)
         gew = self.gewichten(o)
-        if getattr(o, "hele_tekst", False):  # Begrijpend lezen: een reeks = de vragen van één tekst (T8)
-            return [(o, v) for v in o.reeks_vragen(jaar, vermijd)]
         if getattr(o, "een_voor_een", False):  # Maten: elke vraag pas als ze aan de beurt is
             return EenVoorEen(o, jaar, vermijd, gew, aantal)
         uit = []
@@ -528,12 +528,26 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             uit.append((o, v))
         return uit
 
+    def kies_tekst(self, kr, o, jaar):
+        """Begrijpend lezen: het kind kiest zelf zijn tekst (1.3.1). Geeft de vragen van die tekst, of None bij Esc."""
+        gezien = self.app.opslag.laatst_gezien(self.app.kind.id, o.id)
+        rij = o.keuze(jaar, gezien)
+        opties = [(t["titel"], t.get("thema", "") + (" · las je al" if al else "")) for t, al in rij]
+        info = ["Je las al deze teksten al. Eerst komt wat het langst geleden is."] if all(al for _, al in rij) else []
+        i = self.s.menu(kr, "Welke tekst wil je lezen?", opties + [("Verras mij", "")], info)
+        if i is None:
+            return None
+        return [(o, v) for v in o.reeks_vragen(jaar, gezien, tekst=rij[i][0] if i < len(rij) else None)]
+
     def reeks(self, o, jaar, soort, modus="reeks", naam=None):
         naam = naam or vorm_naam(o, "reeks")
         kr = self.kruimel + ([o.naam] if len(self.onderwerpen) > 1 else []) + [naam]
         while True:
             self.app.oefening_af(False)
-            res, gestopt = self.speel(kr, soort, modus, jaar, self.nieuwe_vragen(o, jaar))
+            vragen = self.kies_tekst(kr, o, jaar) if getattr(o, "zelf_kiezen", False) else self.nieuwe_vragen(o, jaar)
+            if vragen is None:
+                return
+            res, gestopt = self.speel(kr, soort, modus, jaar, vragen)
             self.is_af(res, gestopt)
             if (gestopt and not res) or not self.na_reeks(kr, soort, jaar, res, gestopt):
                 return
@@ -596,6 +610,9 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
             gem = round(sum(r['tijd'] for r in resultaten) / totaal / 1000)
             regels.append((f"Gemiddeld {seconden(gem)} per vraag.", "info"))
         regels += [("", ""), (f"Vandaag in totaal: {j} van {n} juist.", "info"), ("", "")]
+        weetje = None if gestopt or not resultaten else self.weetje_van(resultaten)
+        if weetje:
+            regels += [("Wist je dat?", "accent"), (weetje, ""), ("", "")]
         fouten = [(i, r) for i, r in enumerate(resultaten) if self.is_fout(r)]
         if not fouten:
             regels.append(("Geen enkele fout. Proficiat!", "goed"))
@@ -618,6 +635,12 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken):
         if wacht:  # achteraan: in een smal venster valt deze knop weg, niet Esc
             knoppen.append(("N", "nieuw", ("nieuw",)))
         return self.s.lezer(kr + ["Resultaat"], regels, knoppen, toetsen, scroll_uitleg="")
+
+    @staticmethod
+    def weetje_van(resultaten):
+        """Na een hele tekst: het weetje dat erbij hoort (Begrijpend lezen), of None."""
+        o = resultaten[0]["o"]
+        return o.weetje([r["v"] for r in resultaten]) if getattr(o, "hele_tekst", False) else None
 
     FG_UITLEG = "Met F probeer je dezelfde vragen opnieuw, met G gelijkaardige vragen."
     rapport_toetsen = {}  # extra toetsen in het resultaat (Maten: m = menu)
