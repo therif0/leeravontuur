@@ -13,7 +13,7 @@ MINSTENS = 60   # zes reeksen van 10 zonder herhaling (30 in ronde 1; sinds 1.2.
 # kaartjes; Soorten zinnen: tests/test_kaartjesmaker.py
 AANGEVULD = (ZINNEN_VERBINDEN, TAAL_EN_MENSEN, TEKST_ORDENEN, UITDRUKKINGEN, SYNONIEMEN, WOORDEN_MAKEN)
 JAREN = ("3", "4", "5", "6", "m1")
-# Frans, aangevuld in 1.8 (werk/frans/aanvullen.md, A1 en A2). De derde regel: A4 (1.14).
+# Frans, aangevuld in 1.8 (werk/afgewerkt/frans/aanvullen.md, A1 en A2). De derde regel: A4 (1.14).
 FRANS = tuple(f"frans.{x}" for x in (
     "lidwoorden.deel", "lidwoorden.samen", "lidwoorden.structuren", "zinnen.antwoorden", "zinnen.verbinden",
     "lezen.naar_nl", "lezen.naar_fr", "lezen.raden", "cultuur.waar", "cultuur.belgie", "cultuur.weetjes",

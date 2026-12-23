@@ -60,11 +60,13 @@
   "leeravontuur/kern/frans/woordenschat.py",
   "leeravontuur/kern/frans/zinnen.py",
   "leeravontuur/kern/kaartjesmaker.py",
+  "leeravontuur/kern/taal/bijzondere_vormen.py",
   "leeravontuur/kern/taal/schrijven.py",
   "leeravontuur/kern/taal/woordenboek.py",
   "leeravontuur/kern/taal/woordenschat.py",
   "leeravontuur/kern/taal/zinnen_bouwen.py",
   "tests/test_099_frans.py",
+  "tests/test_bijzondere_vormen.py",
   "tests/test_f2_frans.py",
   "tests/test_f5_frans.py",
   "tests/test_f6_frans.py",
@@ -415,10 +417,9 @@
       {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.diagnose", "lines": [81]},
       {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.nakijken", "lines": [77]},
       {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.uitleg", "lines": [47]},
-      {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.diagnose", "lines": [274]},
-      {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.diagnose", "lines": [126]},
-      {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.juiste_zin", "lines": [102]},
-      {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.lees_vraag", "lines": [117]},
+      {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.diagnose", "lines": [288]},
+      {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.diagnose", "lines": [99]},
+      {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.juiste_zin", "lines": [93]},
       {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.diagnose", "lines": [169]},
       {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.nakijken", "lines": [165]},
       {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.uitleg", "lines": [181]},
@@ -705,6 +706,7 @@
    "external_calls": [".read_text", "json.loads", "tuple"],
    "dynamic": [],
    "called_by": [
+    {"caller": "leeravontuur/kern/frans/lezen.py::berichten", "lines": [409]},
     {"caller": "leeravontuur/kern/kaartjes.py::laad", "lines": [40]},
     {"caller": "leeravontuur/kern/kaartjesmaker.py::taferelen", "lines": [40]},
     {"caller": "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.alle", "lines": [133]},
@@ -756,8 +758,12 @@
    "called_by": [
     {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.diagnose", "lines": [83]},
     {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.nakijken", "lines": [77]},
-    {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.diagnose_extra", "lines": [282]},
-    {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.uitleg_auto", "lines": [293]},
+    {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.diagnose_extra", "lines": [296]},
+    {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.uitleg_auto", "lines": [307]},
+    {"caller": "leeravontuur/kern/frans/lezen.py::UitHetGeheugen.diagnose_extra", "lines": [397]},
+    {"caller": "leeravontuur/kern/frans/lezen.py::UitHetGeheugen.frans", "lines": [386]},
+    {"caller": "leeravontuur/kern/frans/lezen.py::UitHetGeheugen.tekst", "lines": [383]},
+    {"caller": "leeravontuur/kern/frans/lezen.py::UitHetGeheugen.vraag", "lines": [390]},
     {"caller": "leeravontuur/kern/frans/lidwoorden.py::Bijvoeglijk.uitleg_auto", "lines": [332]},
     {"caller": "leeravontuur/kern/frans/zinnen.py::Bouwen.diagnose_extra", "lines": [120]},
     {"caller": "leeravontuur/kern/frans/zinnen.py::Bouwen.uitleg_auto", "lines": [130]},
@@ -765,6 +771,7 @@
     {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.uitleg_auto", "lines": [187]},
     {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.vraag", "lines": [132, 139]},
     {"caller": "leeravontuur/kern/kaartjes.py::teksten", "lines": [59]},
+    {"caller": "leeravontuur/kern/taal/bijzondere_vormen.py::BijzondereVormen.uitleg_auto", "lines": [97]},
     {"caller": "leeravontuur/kern/taal/schrijven.py::TekstOrdenen.diagnose_extra", "lines": [188]},
     {
      "caller": "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.uitleg_auto",
@@ -777,12 +784,25 @@
     },
     {"caller": "leeravontuur/kern/taal/woordenschat.py::WoordenMaken.diagnose_extra", "lines": [251]},
     {"caller": "leeravontuur/kern/taal/woordenschat.py::WoordenMaken.uitleg_auto", "lines": [261]},
+    {
+     "caller": "tests/test_bijzondere_vormen.py::TestKaartjes.test_denkfout_en_tips_verklappen_niets",
+     "lines": [68]
+    },
+    {
+     "caller": "tests/test_bijzondere_vormen.py::TestKaartjes.test_elke_zin_heeft_een_gat_en_past",
+     "lines": [24]
+    },
+    {
+     "caller": "tests/test_bijzondere_vormen.py::TestKaartjes.test_het_deelwoord_voor_een_naamwoord",
+     "lines": [48]
+    },
+    {"caller": "tests/test_bijzondere_vormen.py::TestKaartjes.test_scheidbaar_volgt_de_regel", "lines": [32]},
     {"caller": "tests/test_f2_frans.py::TestLijsten.test_elk_kaartje_is_volledig", "lines": [44]},
     {"caller": "tests/test_f2_frans.py::TestNakijken.test_bijvoeglijk_typen", "lines": [179, 180, 182, 184]},
     {"caller": "tests/test_f2_frans.py::TestScherm.test_bijvoeglijk_typen_met_accent", "lines": [303]},
-    {"caller": "tests/test_f7_frans.py::TestKaartjes.test_elk_kaartje_is_volledig", "lines": [118, 119]},
-    {"caller": "tests/test_f7_frans.py::TestNakijken.test_de_hulp_verklapt_geen_kaartje", "lines": [206]},
-    {"caller": "tests/test_f7_frans.py::TestScherm.test_past_op_elke_grootte", "lines": [347]},
+    {"caller": "tests/test_f7_frans.py::TestKaartjes.test_elk_kaartje_is_volledig", "lines": [151, 152]},
+    {"caller": "tests/test_f7_frans.py::TestNakijken.test_de_hulp_verklapt_geen_kaartje", "lines": [239]},
+    {"caller": "tests/test_f7_frans.py::TestScherm.test_past_op_elke_grootte", "lines": [393]},
     {"caller": "tests/test_f9_frans.py::TestOokGoed.test_en_nog_telt_juist", "lines": [45, 47]},
     {"caller": "tests/test_f9_frans.py::TestOokGoed.test_hoogstens_twee_andere_vormen", "lines": [34, 39]},
     {
@@ -825,13 +845,17 @@
    "called_by": [
     {"caller": "leeravontuur/kern/frans/kaartjes.py::FransKaartjes.kaartjes.botst", "lines": [38]},
     {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.vraag", "lines": [126, 131]},
+    {
+     "caller": "tests/test_bijzondere_vormen.py::TestKaartjes.test_denkfout_en_tips_verklappen_niets",
+     "lines": [73]
+    },
     {"caller": "tests/test_f2_frans.py::TestLijsten.test_elk_kaartje_is_volledig", "lines": [45]},
     {
      "caller": "tests/test_f2_frans.py::TestNakijken.test_ascii_geen_keuzes_die_gelijk_lijken",
      "lines": [206]
     },
     {"caller": "tests/test_f6_frans.py::TestLijsten.test_elk_kaartje_is_volledig", "lines": [46]},
-    {"caller": "tests/test_f7_frans.py::TestKaartjes.test_elk_kaartje_is_volledig", "lines": [114]},
+    {"caller": "tests/test_f7_frans.py::TestKaartjes.test_elk_kaartje_is_volledig", "lines": [147]},
     {
      "caller": "tests/test_kaartjesmaker.py::TestTweeJuisteKeuzes.test_een_keuze_is_juist_of_fout_nooit_allebei",
      "lines": [78]
@@ -884,7 +908,7 @@
     },
     {"caller": "tests/test_f5_frans.py::TestLijsten.test_elk_kaartje_is_volledig", "lines": [37, 38]},
     {"caller": "tests/test_f6_frans.py::TestLijsten.test_elk_kaartje_is_volledig", "lines": [52, 53, 54]},
-    {"caller": "tests/test_f7_frans.py::TestKaartjes.test_elk_kaartje_is_volledig", "lines": [115, 116]},
+    {"caller": "tests/test_f7_frans.py::TestKaartjes.test_elk_kaartje_is_volledig", "lines": [148, 149]},
     {"caller": "tests/test_f8_frans.py::TestCultuur.test_de_lijst", "lines": [73]},
     {"caller": "tests/test_kaartjesmaker.py::TestOpHetScherm.test_de_langste_zin_past", "lines": [173]},
     {
@@ -962,7 +986,8 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.diagnose_extra", "lines": [281, 283]},
+    {"caller": "leeravontuur/kern/frans/lezen.py::NaarFrans.diagnose_extra", "lines": [295, 297]},
+    {"caller": "leeravontuur/kern/frans/lezen.py::UitHetGeheugen.diagnose_extra", "lines": [397]},
     {"caller": "leeravontuur/kern/frans/zinnen.py::Bouwen.diagnose_extra", "lines": [120]},
     {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.nakijken", "lines": [164]}
    ]

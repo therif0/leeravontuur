@@ -1,4 +1,4 @@
-"""Frans › Lidwoorden en naamwoorden › De -e en de -s (1.14.0, #179; werk/frans/aanvullen.md). Zonder curses.
+"""Frans › Lidwoorden en naamwoorden › De -e en de -s (1.14.0, #179; werk/afgewerkt/frans/aanvullen.md). Zonder curses.
 
 Duid in een zin de woorden aan met een markeerder: de -e van het vrouwelijk (une petite table verte) of de -s van het
 meervoud (les petits chats). Hetzelfde aanduiden als de hoofdletters bij Taal (invoer "spellingstappen", één stap van

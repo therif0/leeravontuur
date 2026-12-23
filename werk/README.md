@@ -47,7 +47,6 @@ bouwen, op hun gewone plaats.
 | [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): de kaart van Taal; hier blijven alleen de ideeën "Niet nu" (technisch lezen, klanken en alfabet L1–L2, klankzuivere woorden, luisteren en spreken: #142, #143) |
 | [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de ontwikkelaar |
 | [zelfstandig.md](zelfstandig.md) | in aanbouw (22/12): de volgorde van alles wat gepland en geparkeerd is, tot hoogstens 1.99; **begin hier na een pauze** |
-| [frans/aanvullen.md](frans/aanvullen.md) | in overleg (22/12): Frans naar minstens 60 verschillende vragen per onderwerp (#226) |
 | [licentie.md](licentie.md) | gebouwd en uitgeschakeld (0.28.1–0.29.1): tijdslicenties en de demo; **open:** aanzetten en gebouwde versies per systeem |
 | [licentietekst.md](licentietekst.md) | de uitgewerkte licentietekst (de ontwikkelaar, 7/12); staat nog niet in `LICENSE` |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de ontwikkelaar) |
@@ -62,7 +61,7 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 |---|---|
 | [wiskunde/](afgewerkt/wiskunde/) (42 bronbestanden, bv. [hoeken.md](afgewerkt/wiskunde/hoeken.md)) | 0.42.0–0.99.12: gebouwd volgens de kaart [wiskunde/README.md](wiskunde/README.md), met de staartdeling (#17), Gemengd (0.99.8) en Getallenkennis (0.99.12) |
 | [taal/](afgewerkt/taal/) (21 bronbestanden, bv. [woordsoorten.md](afgewerkt/taal/woordsoorten.md)) | 0.55.0–0.65.0: T1–T11, heel Taal L3–L6 volgens de kaart [taal/README.md](taal/README.md) |
-| [frans/](afgewerkt/frans/README.md) (de kaart en 10 bronbestanden) | 0.66.0–0.99.14: F1–F9, Frans compleet (0.99.0) en Frans in het Frans (#180) |
+| [frans/](afgewerkt/frans/README.md) (de kaart en 11 bronbestanden) | 0.66.0–1.14.0: F1–F9, Frans compleet (0.99.0), Frans in het Frans (#180) en aanvullen tot 60 vragen (#226) |
 | [naar-1.0.md](afgewerkt/naar-1.0.md) | 0.99.15–1.0.0 (18/12): Ouder/leraar en ontgrendelen via Solve It Now, #199 opruimen, 1.0.0; daarna 1.1.0 |
 | [pdca.md](afgewerkt/pdca.md) | 0.99.1–0.99.7: elke module nagekeken, de handleiding herschreven; het voorstel 1.0.0 werd [naar-1.0.md](afgewerkt/naar-1.0.md) |
 | [autonoom.md](afgewerkt/autonoom.md) | 12–16/12: het zelfstandige plan (heel Taal, heel Frans, de PDCA) terwijl de ontwikkelaar weg was |

@@ -68,6 +68,8 @@
   "leeravontuur/kern/frans/markeerders.py",
   "leeravontuur/kern/frans/woordenschat.py",
   "leeravontuur/kern/kaartjes.py",
+  "leeravontuur/kern/taal/aanduiden.py",
+  "leeravontuur/kern/taal/taaldossier.py",
   "leeravontuur/kern/werkwijze.py",
   "leeravontuur/terminal/curriculum/taal.py",
   "leeravontuur/terminal/invultabel.py",
@@ -87,7 +89,8 @@
   "tests/test_t2_spelling.py",
   "tests/test_t3_spelling.py",
   "tests/test_t4_spelling.py",
-  "tests/test_t5_woordenschat.py"
+  "tests/test_t5_woordenschat.py",
+  "tests/test_taaldossier.py"
  ],
  "module_calls": [
   {
@@ -1670,7 +1673,10 @@
     {"caller": "leeravontuur/kern/taal/spelling.py::foute_vormen", "lines": [271, 274]},
     {"caller": "leeravontuur/kern/taal/spelling.py::nakijken_stap", "lines": [939]},
     {"caller": "leeravontuur/kern/taal/spelling.py::stappen", "lines": [908, 922, 927]},
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.klaar", "lines": [318]},
+    {"caller": "leeravontuur/kern/taal/taaldossier.py::Taaldossier.diagnose", "lines": [151]},
+    {"caller": "leeravontuur/kern/taal/taaldossier.py::Taaldossier.lees_vraag", "lines": [136]},
+    {"caller": "leeravontuur/kern/taal/taaldossier.py::Taaldossier.nakijken", "lines": [143]},
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.klaar", "lines": [321]},
     {"caller": "tests/test_t2_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [78]},
     {
      "caller": "tests/test_t2_spelling.py::TestLijsten.test_elk_woord_heeft_een_foute_vorm_die_niet_juist_is",
@@ -1749,9 +1755,9 @@
     {"caller": "leeravontuur/kern/taal/spelling.py::zin_met_puntjes", "lines": [1010]},
     {
      "caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.juist_met_hulp",
-     "lines": [128, 130, 131]
+     "lines": [131, 133, 134]
     },
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.stappen_regels", "lines": [190]},
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.stappen_regels", "lines": [193]},
     {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_juist_geeft_geen_diagnose", "lines": [177]},
     {"caller": "tests/test_t2_spelling.py::TestDenkfouten.test_uitleg_en_tips", "lines": [201]},
     {"caller": "tests/test_t2_spelling.py::TestLijsten.test_een_zin_voor_de_foutenjager", "lines": [74]},
@@ -2298,10 +2304,10 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders._posities", "lines": [89]},
-    {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.diagnose", "lines": [126]},
-    {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.juiste_zin", "lines": [103]},
-    {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.vraag", "lines": [82]},
+    {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.juiste_zin", "lines": [94]},
+    {"caller": "leeravontuur/kern/taal/aanduiden.py::posities", "lines": [19]},
+    {"caller": "leeravontuur/kern/taal/aanduiden.py::posities_samen", "lines": [24]},
+    {"caller": "leeravontuur/kern/taal/aanduiden.py::zin_van", "lines": [14]},
     {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.juiste_zin", "lines": [1255]},
     {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.lees_vraag", "lines": [1318]},
     {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1304]},
@@ -2311,7 +2317,8 @@
     {"caller": "leeravontuur/kern/taal/spelling.py::hl_valkuilen", "lines": [750]},
     {"caller": "leeravontuur/kern/taal/spelling.py::hl_zin", "lines": [764]},
     {"caller": "tests/test_f2_frans.py::TestLijsten.test_elke_markeerder_of_valkuil_is_gekend", "lines": [90]},
-    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_zinnen_van_hoofdletters", "lines": [76, 80]}
+    {"caller": "tests/test_t4_spelling.py::TestLijsten.test_zinnen_van_hoofdletters", "lines": [76, 80]},
+    {"caller": "tests/test_taaldossier.py::Verhalen.test_elk_verhaal_klopt", "lines": [29]}
    ]
   },
   {
@@ -2381,10 +2388,11 @@
    "external_calls": ["sorted", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders._posities", "lines": [89]},
+    {"caller": "leeravontuur/kern/taal/aanduiden.py::posities", "lines": [19]},
+    {"caller": "leeravontuur/kern/taal/aanduiden.py::posities_samen", "lines": [26]},
     {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.lees_vraag", "lines": [1318]},
     {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.vraag", "lines": [1306]},
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.toets", "lines": [230]}
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.toets", "lines": [233]}
    ]
   },
   {
@@ -2404,13 +2412,14 @@
    "external_calls": ["int", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.diagnose", "lines": [127]},
-    {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.gegeven_tekst", "lines": [111]},
-    {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.nakijken", "lines": [121]},
+    {"caller": "leeravontuur/kern/taal/aanduiden.py::Aanduiden.gegeven_tekst", "lines": [40]},
+    {"caller": "leeravontuur/kern/taal/aanduiden.py::Aanduiden.nakijken", "lines": [53]},
+    {"caller": "leeravontuur/kern/taal/aanduiden.py::Aanduiden.te_veel", "lines": [59]},
     {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.diagnose", "lines": [1337]},
     {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.gegeven_tekst", "lines": [1263]},
     {"caller": "leeravontuur/kern/taal/spelling.py::HoofdlettersLeestekens.nakijken", "lines": [1327]},
-    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [950]}
+    {"caller": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [950]},
+    {"caller": "leeravontuur/kern/taal/taaldossier.py::Taaldossier.juiste_zin", "lines": [130]}
    ]
   },
   {
@@ -2796,7 +2805,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/taal/spelling.py::diagnose_stap", "lines": [943]},
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.kies", "lines": [286]},
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.kies", "lines": [289]},
     {"caller": "tests/test_t2_spelling.py::TestStappen.test_foutenjager", "lines": [219]},
     {"caller": "tests/test_t2_spelling.py::TestVragen.test_25_vragen_per_leerjaar", "lines": [116]},
     {
@@ -2863,7 +2872,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.kies", "lines": [289, 305]},
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.kies", "lines": [292, 308]},
     {"caller": "tests/test_t3_spelling.py::TestVerlengstap.test_eerst_verlengen_dan_het_gat", "lines": [188]}
    ]
   },

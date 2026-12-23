@@ -3,8 +3,8 @@
  "path": "tests/test_regelmaat.py",
  "kind": "test",
  "layer": "tests",
- "lines": 214,
- "source_sha256": "1e663bc5fb2b371eb7997b0f2dc2835896c59660b3d03f1ca6c07d437022f004",
+ "lines": 243,
+ "source_sha256": "c06abb878b3b8448468c548d3835d80e0c9bf0776db5f277ed6471cc50c61bda",
  "purpose": "Tests of regular practice (1.4.0).",
  "details": "The clock is fixed, so days and weeks are played in a moment.",
  "module_docstring": "1.4.0 (werk/afgewerkt/motivatie.md): het dagdoel, de week in het hoofdmenu, het rapport en de winkel (kern/regelmaat.py).",
@@ -51,7 +51,7 @@
   },
   {
    "module": "leeravontuur.kern.instellingen",
-   "names": ["Instellingen"],
+   "names": ["Instellingen", "zet_klas"],
    "alias": null,
    "line": 11,
    "resolves_to": ["leeravontuur/kern/instellingen.py"],
@@ -675,7 +675,7 @@
   {
    "name": "TestSchermen",
    "qualname": "TestSchermen",
-   "lines": [167, 210],
+   "lines": [167, 239],
    "bases": ["Dagen"],
    "decorators": [],
    "docstring": "",
@@ -767,7 +767,7 @@
       {"target": "leeravontuur/kern/regelmaat.py::winkel_dicht", "lines": [191]}
      ],
      "unresolved_calls": [],
-     "external_calls": [".assertEqual"],
+     "external_calls": [".assertIsNone"],
      "dynamic": [],
      "called_by": []
     },
@@ -840,6 +840,142 @@
       }
      ],
      "external_calls": [".assertEqual", ".assertTrue", ".ergens", "any", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_winkel_en_de_kast_dicht",
+     "qualname": "TestSchermen.test_de_winkel_en_de_kast_dicht",
+     "kind": "method",
+     "lines": [212, 221],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Closed: no buying and no changing, screen colours stay, points stay.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.bewaar_instellingen",
+       "lines": [214],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.punten_bij",
+       "lines": [215],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_bij"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.punten_saldo",
+       "lines": [221],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.punten_saldo"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [216],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", ".ergens", "test_schermen.hm"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_klasstand_voor_alle_kinderen",
+     "qualname": "TestSchermen.test_de_klasstand_voor_alle_kinderen",
+     "kind": "method",
+     "lines": [223, 233],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "One choice changes all children, and back.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::zet_klas", "lines": [232]},
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [226]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.o.instellingen_van",
+       "lines": [230],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.nieuw_kind",
+       "lines": [224],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.o.zet_ouder_wachtwoord",
+       "lines": [226],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.speel",
+       "lines": [227],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens", "getattr", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_oude_keuze_blijft",
+     "qualname": "TestSchermen.test_een_oude_keuze_blijft",
+     "kind": "method",
+     "lines": [235, 239],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "1.4–1.18 bewaarde winkel_na_doel.",
+     "explanation": "The choice stored by 1.4 to 1.18 is still read.",
+     "calls": [
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [237, 238, 239]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "Instellingen().gecontroleerd",
+       "lines": [238],
+       "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "Instellingen(winkel='open', winkel_na_doel=True).gecontrole…",
+       "lines": [239],
+       "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "Instellingen(winkel_na_doel=True).gecontroleerd",
+       "lines": [237],
+       "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual"],
      "dynamic": [],
      "called_by": []
     }
