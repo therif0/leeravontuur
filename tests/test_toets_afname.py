@@ -19,6 +19,7 @@ from leeravontuur.kern.taal import woordsoorten as W
 from leeravontuur.kern.taal import zinsontleding as Z
 from leeravontuur.kern.toetsen import afname as AF
 from leeravontuur.kern.toetsen import matrijs as M
+from leeravontuur.kern.toetsen import publicatie as PB
 from leeravontuur.kern.toetsen import recept
 from leeravontuur.terminal import keuzes as K
 from leeravontuur.terminal import zinsdelen as ZD
@@ -26,6 +27,7 @@ from leeravontuur.terminal.app import App
 from leeravontuur.terminal.nepscherm import NepScherm, ToetsenOp
 from leeravontuur.terminal.scherm import ESC, HULP, NIET_GELEERD, TAB
 from leeravontuur.terminal.toetsoefenaar import ToetsOefenaar
+from leeravontuur.terminal.toezicht import Toezicht
 
 KEER = int(os.environ.get("LEERAVONTUUR_AAP_RONDES", "1"))
 VORIGE, VOLGENDE = curses.KEY_PPAGE, curses.KEY_NPAGE
@@ -85,7 +87,7 @@ class Kind(unittest.TestCase):
         af = AF.Afname.laad(self.opslag, self.kind.id, toets) or AF.Afname.nieuw(
             self.opslag, self.kind.id, toets, ToetsOefenaar.keuzes(app.inst))
         try:
-            einde = ToetsOefenaar(app, af).maak()
+            einde = ToetsOefenaar(app, af, Toezicht(app, ["Toets"])).maak()
         except ToetsenOp:
             einde = "dicht"
         return AF.Afname.laad(self.opslag, self.kind.id, toets), einde
@@ -98,12 +100,12 @@ class Kind(unittest.TestCase):
 class TestAfname(Kind):
     def test_de_toets_blijft_bewaard_zoals_ze_is(self):
         t = toets_van(OPTELLEN, M.Regel(M.E.OMZETTEN.id, ((1, 2),), maat="lengte"))
-        AF.bewaar_toets(self.opslag, t)
-        terug = AF.laad_toets(self.opslag, t.id)
-        self.assertEqual((terug, terug.id), (t, t.id))
-        self.assertIsNone(AF.laad_toets(self.opslag, "K7M4P"))
+        PB.bewaar(self.opslag, PB.Publicatie(t))
+        terug = PB.laad(self.opslag, t.id)
+        self.assertEqual((terug.toets, terug.id), (t, t.id))
+        self.assertIsNone(PB.laad(self.opslag, "K7M4P"))
         self.opslag.zet_algemeen("toets:K7M4P", "{kapot")
-        self.assertIsNone(AF.laad_toets(self.opslag, "K7M4P"))
+        self.assertIsNone(PB.laad(self.opslag, "K7M4P"))
 
     def test_elk_antwoord_juist(self):
         t = toets_van(TAFELS)
@@ -197,11 +199,11 @@ class TestAfname(Kind):
 
     def test_een_kind_wissen_wist_zijn_toetsen(self):
         t = toets_van(TAFELS)
-        AF.bewaar_toets(self.opslag, t)
+        PB.bewaar(self.opslag, PB.Publicatie(t))
         self.maak(t, ["7", "\n"])
         self.opslag.verwijder_kind(self.kind.id)
         self.assertEqual([k for k, _ in self.opslag.algemeen_met("") if self.kind.id in k], [])
-        self.assertEqual(AF.laad_toets(self.opslag, t.id), t)
+        self.assertEqual(PB.laad(self.opslag, t.id).toets, t)
 
     def test_onleesbaar(self):
         t = toets_van(TAFELS)

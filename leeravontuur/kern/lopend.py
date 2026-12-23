@@ -146,6 +146,15 @@ def open_reeksen(opslag, kind_id):
     return sorted(uit, key=lambda s: s.gewijzigd, reverse=True)
 
 
+def vaardigheden(stand):
+    """De bewaarde ids van de onderwerpen in deze reeks. Onleesbaar = geen."""
+    try:
+        d = json.loads(stand.opslag.algemeen(stand.sleutel(VRAGEN)) or "null")
+        return {x.get("id", E.OMZETTEN.id) for x in d["onderwerpen"]}
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return set()
+
+
 # ---- de reeks met haar vragen --------------------------------------------------------------
 
 class Lopend(Stand):

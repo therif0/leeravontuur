@@ -19,6 +19,7 @@ from ..kern import voorstel as VS
 from ..kern.instellingen import Instellingen
 from ..kern.frans import uit_het_hoofd as UH
 from ..kern.sessie import Sessie
+from ..kern.toetsen import toezicht
 from .scherm import ENTER, ENTER_TOETS, ESC, Scherm, TerugNaar, Vergrendeld
 from ..kern.wiskunde import eenheden as E
 from . import curriculum as CU
@@ -88,9 +89,28 @@ class App:
         """De herhaalvragen van vandaag."""
         return herhaling.aan_de_beurt(self.opslag, self.kind.id, self.niet_geleerd())
 
+    def toets_dicht(self):
+        """De menu-ids van de onderwerpen in een toets die nog niet af is: dicht, net als Leerstof (kern/toetsen/toezicht.py)."""
+        if not self.kind:
+            return set()
+        return {o.id for v, menu in toezicht.onderbroken(self.opslag, self.kind.id)
+                for o in ([CU.zoek(menu)] if menu and CU.zoek(menu) else CU.van_opslag(v))}
+
+    def dichte_vaardigheden(self):
+        return {i for menu in self.toets_dicht() for i in CU.zoek(menu).opslag}
+
+    def nog_een_toets(self, kr):
+        self.s.lezer(kr, [("Je toets is nog niet klaar.", "bold"), ("Vraag je leraar om verder te doen.", "")],
+                     [("Enter", "terug", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
+
+    def leerstof(self):
+        kr = [HOOFD, "Leerstof"]
+        self.nog_een_toets(kr) if self.toets_dicht() else navigatie.spiekbrieven(self, kr)
+
     def niet_geleerd(self):
-        """De bewaarde ids die het kind nog niet leerde in de klas: het programma vraagt ze niet (kern/niet_geleerd.py)."""
-        niet = self.inst.niet_geleerd
+        """De bewaarde ids die het programma niet vraagt: wat het kind nog niet leerde in de klas (kern/niet_geleerd.py), en wat in
+        een toets zit die nog niet af is."""
+        niet = {**self.inst.niet_geleerd, **dict.fromkeys(self.toets_dicht(), "")}
         return NG.bewaarde_ids(niet, [(o.id, o.opslag) for o in CU.onderwerpen()]) if niet else set()
 
     def geleerd(self):
@@ -354,7 +374,7 @@ class App:
                 grijs = {len(keuzes) + i: f"{label} komt binnenkort." for i, (label, _) in enumerate(CU.BINNENKORT)}
                 keuzes += [(label, uitleg, None) for label, uitleg in CU.BINNENKORT]
                 keuzes.append(("Leerstof", "uitleg om terug te kijken",
-                               lambda: navigatie.spiekbrieven(self, [HOOFD, "Leerstof"])))
+                               self.leerstof))
                 koppen[len(keuzes)] = "JIJ"
                 keuzes += [("Mijn avatar", "kast, badges en schermkleuren", self.mijn_avatar),
                            ("Winkel", self.winkel_uitleg(), self.winkel)]
@@ -431,6 +451,8 @@ class App:
         soort, naam, _ = feedback.SOORTEN[k]
         extra["melding"] = soort
         uitleg = ["Enter = bewaren (leeg mag ook). Esc = toch niet."]
+        if self.s.in_toets:   # geen oplossing, ook geen belofte
+            extra.pop("stappen", None)
         if soort == feedback.FOUT and extra.get("stappen"):
             if extra.get("nagekeken"):
                 self.toon_stappen(kr, extra)
@@ -615,7 +637,8 @@ class App:
                     id_, modus = CU.UITDAGING[d.id]
                     o = CU.zoek(id_)
                     # snelrekenen blijft een uitdaging; een reeks niet meer als het kind dat domein ook al beheerst
-                    if (modus != "reeks" or CU.domein_van(o).id not in sterk) and id_ not in self.inst.niet_geleerd:
+                    if (modus != "reeks" or CU.domein_van(o).id not in sterk) and \
+                            id_ not in self.inst.niet_geleerd and id_ not in self.toets_dicht():
                         return d, o, "Enter" if modus == "reeks" else CU.TOETS[modus]
         except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
             pass
@@ -713,7 +736,7 @@ class App:
     def _vorige_voorstel(self):
         """De vorige oefening (ook een die nog door een oudere versie bewaard is: het leerplan vindt ze via opslag)."""
         vorige = self.laatste_oefening()
-        if not isinstance(vorige, dict):
+        if not isinstance(vorige, dict) or self.log_id(vorige) in self.toets_dicht():
             return None
         if vorige.get("onderwerp") == "oefenaar" and not 0 <= vorige["niveau"] < len(leerjaren.NIVEAUS):
             return None

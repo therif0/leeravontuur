@@ -12,6 +12,7 @@ from . import klok
 from .paden import data_map
 
 BESTAND = "leeravontuur.lock"
+TOETS = " toets"
 
 
 def _draait(pid):
@@ -65,6 +66,25 @@ def neem(map_=None):
     except OSError:
         return
     atexit.register(geef_vrij, map_)
+
+
+def zet_toets(aan, map_=None):
+    """Er loopt een toets: dan mag het programma geen 2de keer open ("toch starten")."""
+    pad = (map_ or data_map()) / BESTAND
+    try:
+        pid, sinds = pad.read_text(encoding="utf-8").split(" ")[:2]
+        if int(pid) == os.getpid():
+            pad.write_text(f"{pid} {sinds}{TOETS if aan else ''}", encoding="utf-8")
+    except (OSError, ValueError):
+        pass
+
+
+def met_toets(map_=None):
+    """Loopt er een toets in het programma dat al openstaat?"""
+    try:
+        return ((map_ or data_map()) / BESTAND).read_text(encoding="utf-8").endswith(TOETS) and bool(bezet(map_))
+    except OSError:
+        return False
 
 
 def geef_vrij(map_=None):

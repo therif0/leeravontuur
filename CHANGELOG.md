@@ -2,6 +2,16 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.28.0 — De tijd en het toezicht bij een toets
+De derde stap van overhoring, toets en examen. Een toets maken kan nog niet: dat is de volgende stap.
+- **Starten:** binnen het afgesproken uur begint het kind zelf. Vroeger of later kan alleen met het wachtwoord van de leraar en een reden. Te vroeg klaargezet?
+  Dan telt het scherm af en begint de toets vanzelf. Te laat? De leraar kiest: de volle tijd, of stoppen samen met de klas.
+- **De tijd staat bovenaan in minuten,** met één rustige melding bij 5 minuten. Het kind kan ze verbergen met `F3`. Is de tijd om, dan telt wat er staat.
+- **Een pauze** (`F9`, met het wachtwoord) maakt het scherm leeg. De toetstijd staat stil, ook als de computer uitvalt.
+- **Stoppen kan altijd,** maar alleen de leraar laat het kind weer verdergaan, bij dezelfde vraag. Hij kan de toets ook afsluiten.
+- **Zolang een toets niet af is,** zijn de leerstof en de onderwerpen van die toets dicht in het gewone programma: hoogstens 7 dagen.
+- **Een 2de venster** openen kan niet terwijl er een toets loopt.
+
 ## 1.27.0 — Een kind maakt een toets
 De tweede stap van overhoring, toets en examen: het scherm waarop een kind de toets maakt. Openen kan nog niet, dat komt met de volgende stappen.
 - **Dezelfde oefeningen, maar stil:** geen maatje, geen punten, geen tips en nergens een ✔ of ✘, ook niet in het klad.

@@ -216,6 +216,9 @@ def alleen_open():
     al_open = slot.bezet()
     if al_open:
         print(f"{NAAM} staat al open ({al_open}).")
+        if slot.met_toets():
+            print("Er loopt een toets. Maak die eerst af.")
+            return False
         print("Twee keer tegelijk openen kan antwoorden doen verloren gaan.")
         try:
             antwoord = input("Toch starten? Typ j en Enter (anders stopt het): ") if sys.stdin.isatty() else "j"

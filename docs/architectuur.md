@@ -287,6 +287,14 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
   - **Stil** (`Hulp.TOETS`, `Plaats.stil`): geen teken van juist of fout. Een nieuw invoer-object dat tijdens de vraag iets nakijkt, laat dat weg in
     `zet_stil()`. Neemt Enter waar de cursor staat, zet dan `cursor_is_keuze = True`: wie weggaat zonder te kiezen, koos niets.
   - De aapjestest (`tests/test_toets_afname.py`) doet vanzelf elke nieuwe soort vraag mee.
+- **De tijd en het toezicht** (1.28.0): `kern/toetsen/publicatie.py` (de toets op deze computer, haar venster en toetswachtwoord; `start` = binnen,
+  vroeg of laat), `kern/toetsen/toezicht.py`, `terminal/toezicht.py` (wachtwoord, reden, pauze, aftellen) en `terminal/schermen/toetsstart.py`.
+  - `Toetsklok` is een wekker zoals die van de winkel (`Scherm.met_wekker`): `tik()` telt de toetstijd met de monotone klok en bewaart elke 5 seconden
+    dat het kind nog bezig is. Is ze om, dan geeft `toets()` `TijdOp`.
+  - `Afname.gebeurd` is de tijdlijn voor het verslag; alles wat de leraar moet weten, gaat langs `Afname.meld`.
+  - `App.toets_dicht()` geeft de onderwerpen van een toets die niet af is. Wie een nieuwe weg naar een oefening maakt, kijkt dat na (`navigatie.start`,
+    `App.niet_geleerd` en `reeksen.open_van` doen het al).
+  - In een toets staat `Scherm.in_toets` aan: `F12` is geen pauze en toont geen oplossing.
 - **Het grote bewijs** (1000 toetsen per leerjaar): `LEERAVONTUUR_TOETSEN=1000 python3 -m unittest tests.test_toets_kern`.
 
 ## Taal
