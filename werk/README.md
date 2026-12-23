@@ -51,7 +51,7 @@ bouwen, op hun gewone plaats.
 | [licentietekst.md](licentietekst.md) | de uitgewerkte licentietekst (de ontwikkelaar, 7/12); staat nog niet in `LICENSE` |
 | [overzicht.md](overzicht.md) | idee (4/12: het leerplan Op.stap in 73 werkbestanden, wiskunde, taal en Frans; wacht op de keuzes van de ontwikkelaar) |
 | [structuur.md](structuur.md) | gebouwd (23/11), bijgewerkt tot 0.99.14 (16/12): de kaart van de code in `leeravontuur structuur/`; wacht op het nakijken door de ontwikkelaar |
-| [vaardigheidspunten.md](vaardigheidspunten.md) | idee (4/12: punten per vaardigheid zoals ELO, oefeningen passen zich aan; een grappige rang voor het kind, de echte punten voor de leerkracht) |
+| [vaardigheidspunten.md](vaardigheidspunten.md) | fase 1 gebouwd in 1.22.0, de rest wacht (4/12: punten per vaardigheid zoals ELO, oefeningen passen zich aan; een grappige rang voor het kind, de echte punten voor de leerkracht) |
 
 ## Afgewerkt (`werk/afgewerkt/`)
 Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opruiming van 16/12 staat in

@@ -1,0 +1,462 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_vaardigheidspunten.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 120,
+ "source_sha256": "a326eb52b565ec7152e0868d87f83edd19e8fefe068903b15c4c631b496fe70b",
+ "purpose": "Tests of the skill points (1.22).",
+ "details": "The computation with simulated children, and the developer tool.",
+ "module_docstring": "Vaardigheidspunten, fase 1 (werk/vaardigheidspunten.md): de berekening en het testrapport van de ontwikkelaar.",
+ "imports": [
+  {"module": "contextlib", "names": [], "alias": null, "line": 2, "resolves_to": [], "internal": false},
+  {"module": "importlib.util", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "io", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "statistics", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "tempfile", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["vaardigheidspunten"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/vaardigheidspunten.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.opslag",
+   "names": ["BESTAND", "Opslag"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/opslag.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.sessie",
+   "names": ["Sessie"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/sessie.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".resolve", "pathlib.Path", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "WORTEL",
+   "line": 15,
+   "value_type": "Attribute",
+   "value_preview": "Path(__file__).resolve().parent.parent",
+   "explanation": "The repository folder."
+  },
+  {
+   "name": "TAFELS",
+   "line": 16,
+   "value_type": "Constant",
+   "value_preview": "'wiskunde.hoofdrekenen.tafels'",
+   "explanation": "Id of the skill used in the tests."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestBerekening",
+   "qualname": "TestBerekening",
+   "lines": [29, 73],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The computation.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_drie_op_vier_op_het_eigen_niveau",
+     "qualname": "TestBerekening.test_drie_op_vier_op_het_eigen_niveau",
+     "kind": "method",
+     "lines": [30, 34],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: drie op vier op het eigen niveau.",
+     "calls": [
+      {"target": "leeravontuur/kern/vaardigheidspunten.py::van_leerjaar", "lines": [31]},
+      {"target": "leeravontuur/kern/vaardigheidspunten.py::verwacht", "lines": [32, 33, 34]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertAlmostEqual", ".assertEqual", ".assertGreater"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_hulp_telt_half",
+     "qualname": "TestBerekening.test_hulp_telt_half",
+     "kind": "method",
+     "lines": [36, 42],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: hulp telt half.",
+     "calls": [
+      {"target": "leeravontuur/kern/vaardigheidspunten.py::score", "lines": [37, 38, 40, 42]},
+      {"target": "tests/test_vaardigheidspunten.py::a", "lines": [37, 38, 39, 41]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_begint_op_het_leerjaar_van_de_eerste_vraag",
+     "qualname": "TestBerekening.test_begint_op_het_leerjaar_van_de_eerste_vraag",
+     "kind": "method",
+     "lines": [44, 46],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: begint op het leerjaar van de eerste vraag.",
+     "calls": [
+      {"target": "leeravontuur/kern/vaardigheidspunten.py::standen", "lines": [45, 46]},
+      {"target": "tests/test_vaardigheidspunten.py::a", "lines": [45]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_juist_stijgt_en_fout_daalt_binnen_de_grenzen",
+     "qualname": "TestBerekening.test_juist_stijgt_en_fout_daalt_binnen_de_grenzen",
+     "kind": "method",
+     "lines": [48, 52],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: juist stijgt en fout daalt binnen de grenzen.",
+     "calls": [
+      {"target": "leeravontuur/kern/vaardigheidspunten.py::standen", "lines": [49, 50, 51, 52]},
+      {"target": "tests/test_vaardigheidspunten.py::a", "lines": [49, 50, 51, 52]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertGreater", ".assertLess", ".assertLessEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vindt_het_echte_niveau",
+     "qualname": "TestBerekening.test_vindt_het_echte_niveau",
+     "kind": "method",
+     "lines": [54, 59],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Gemiddeld over 40 kinderen klopt het getal, en ook voor één kind zit het er zelden een half leerjaar naast.",
+     "explanation": "Test: vindt het echte niveau.",
+     "calls": [
+      {"target": "leeravontuur/kern/vaardigheidspunten.py::standen", "lines": [57]},
+      {"target": "tests/test_vaardigheidspunten.py::kind_met_niveau", "lines": [57]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertGreater", ".assertLess", "abs", "range", "statistics.mean", "sum"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_snelrekenen_telt_niet_en_vaardigheden_staan_los",
+     "qualname": "TestBerekening.test_snelrekenen_telt_niet_en_vaardigheden_staan_los",
+     "kind": "method",
+     "lines": [61, 65],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: snelrekenen telt niet en vaardigheden staan los.",
+     "calls": [
+      {"target": "leeravontuur/kern/vaardigheidspunten.py::standen", "lines": [62]},
+      {"target": "tests/test_vaardigheidspunten.py::a", "lines": [62]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertGreater", ".assertLess"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_voorspelling_klopt_bij_een_gewoon_kind",
+     "qualname": "TestBerekening.test_de_voorspelling_klopt_bij_een_gewoon_kind",
+     "kind": "method",
+     "lines": [67, 73],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "In elke groep hoogstens 10 procentpunten verschil (de punten schommelen een beetje), en gemiddeld bijna geen.",
+     "explanation": "Test: de voorspelling klopt bij een gewoon kind.",
+     "calls": [
+      {"target": "leeravontuur/kern/vaardigheidspunten.py::klopt_het", "lines": [70]},
+      {"target": "leeravontuur/kern/vaardigheidspunten.py::standen", "lines": [69]},
+      {"target": "tests/test_vaardigheidspunten.py::kind_met_niveau", "lines": [69]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertLess", "abs", "range", "sum"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestTestrapport",
+   "qualname": "TestTestrapport",
+   "lines": [76, 116],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "tools/vaardigheidspunten.py: leest een kopie en verandert niets.",
+   "explanation": "The developer tool.",
+   "attributes": [
+    {"name": "tool", "line": 81, "scope": "instance", "value_preview": null},
+    {"name": "pad", "line": 85, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "TestTestrapport.setUp",
+     "kind": "method",
+     "lines": [79, 91],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Loads the tool and makes a small database.",
+     "calls": [
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [86]},
+      {"target": "leeravontuur/kern/sessie.py::Sessie.__init__", "lines": [88]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "opslag.nieuw_kind",
+       "lines": [87],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "opslag.sluit",
+       "lines": [91],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.sluit", "leeravontuur/kern/sessie.py::Sessie.sluit"],
+       "candidates_count": 2
+      },
+      {
+       "expr": "ses.antwoord",
+       "lines": [90],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
+        "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
+        "leeravontuur/kern/instaptoets.py::Toets.antwoord",
+        "leeravontuur/kern/lopend.py::Lopend.antwoord",
+        "leeravontuur/kern/sessie.py::Sessie.antwoord",
+        "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.antwoord"
+       ],
+       "candidates_count": 6
+      }
+     ],
+     "external_calls": [
+      ".addCleanup",
+      ".exec_module",
+      "importlib.util.module_from_spec",
+      "importlib.util.spec_from_file_location",
+      "pathlib.Path",
+      "range",
+      "tempfile.TemporaryDirectory"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "draai",
+     "qualname": "TestTestrapport.draai",
+     "kind": "method",
+     "lines": [93, 97],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "args", "kind": "vararg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Runs the tool and catches its output.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".getvalue", ".main", "contextlib.redirect_stdout", "io.StringIO", "str"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_vaardigheidspunten.py::TestTestrapport.test_een_ander_kind_of_geen_bestand",
+       "lines": [108, 109]
+      },
+      {"caller": "tests/test_vaardigheidspunten.py::TestTestrapport.test_rapport", "lines": [101]}
+     ]
+    },
+    {
+     "name": "test_rapport",
+     "qualname": "TestTestrapport.test_rapport",
+     "kind": "method",
+     "lines": [99, 105],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: rapport.",
+     "calls": [
+      {"target": "tests/test_vaardigheidspunten.py::TestTestrapport.draai", "lines": [101]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".read_bytes"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_ander_kind_of_geen_bestand",
+     "qualname": "TestTestrapport.test_een_ander_kind_of_geen_bestand",
+     "kind": "method",
+     "lines": [107, 109],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: een ander kind of geen bestand.",
+     "calls": [
+      {"target": "tests/test_vaardigheidspunten.py::TestTestrapport.draai", "lines": [108, 109]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_programma_toont_ze_nergens",
+     "qualname": "TestTestrapport.test_het_programma_toont_ze_nergens",
+     "kind": "method",
+     "lines": [111, 116],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Fase 1 is onzichtbaar meten: geen scherm en geen rapport gebruikt de punten.",
+     "explanation": "Test: het programma toont ze nergens.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertNotIn", ".read_text", ".rglob"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "a",
+   "qualname": "a",
+   "kind": "function",
+   "lines": [19, 20],
+   "params": [
+    {"name": "juist", "kind": "positional", "default": "1", "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": "'5'", "annotation": null},
+    {"name": "vaardigheid", "kind": "positional", "default": "TAFELS", "annotation": null},
+    {"name": "modus", "kind": "positional", "default": "'reeks'", "annotation": null},
+    {"name": "hulp", "kind": "positional", "default": "0", "annotation": null},
+    {"name": "extra", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "One stored answer.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_vaardigheidspunten.py::TestBerekening.test_begint_op_het_leerjaar_van_de_eerste_vraag",
+     "lines": [45]
+    },
+    {
+     "caller": "tests/test_vaardigheidspunten.py::TestBerekening.test_hulp_telt_half",
+     "lines": [37, 38, 39, 41]
+    },
+    {
+     "caller": "tests/test_vaardigheidspunten.py::TestBerekening.test_juist_stijgt_en_fout_daalt_binnen_de_grenzen",
+     "lines": [49, 50, 51, 52]
+    },
+    {
+     "caller": "tests/test_vaardigheidspunten.py::TestBerekening.test_snelrekenen_telt_niet_en_vaardigheden_staan_los",
+     "lines": [62]
+    },
+    {"caller": "tests/test_vaardigheidspunten.py::kind_met_niveau", "lines": [26]}
+   ]
+  },
+  {
+   "name": "kind_met_niveau",
+   "qualname": "kind_met_niveau",
+   "kind": "function",
+   "lines": [23, 26],
+   "params": [
+    {"name": "echt", "kind": "positional", "default": null, "annotation": null},
+    {"name": "aantal", "kind": "positional", "default": null, "annotation": null},
+    {"name": "zaad", "kind": "positional", "default": null, "annotation": null},
+    {"name": "jaren", "kind": "positional", "default": "('5',)", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Antwoorden van een kind dat echt `echt` punten waard is.",
+   "explanation": "Answers of a simulated child with a known level.",
+   "calls": [
+    {"target": "leeravontuur/kern/vaardigheidspunten.py::verwacht", "lines": [26]},
+    {"target": "tests/test_vaardigheidspunten.py::a", "lines": [26]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".choice", ".random", "int", "random.Random", "range"],
+   "dynamic": [],
+   "called_by": [
+    {
+     "caller": "tests/test_vaardigheidspunten.py::TestBerekening.test_de_voorspelling_klopt_bij_een_gewoon_kind",
+     "lines": [69]
+    },
+    {"caller": "tests/test_vaardigheidspunten.py::TestBerekening.test_vindt_het_echte_niveau", "lines": [57]}
+   ]
+  }
+ ]
+}

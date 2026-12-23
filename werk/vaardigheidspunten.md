@@ -1,7 +1,20 @@
 # Vaardigheidspunten: oefeningen die zich aanpassen aan het kind
 
-**Status:** idee (4/12/2026). Wacht op de keuzes van de ontwikkelaar; daarna "actie". Volgens de regel van `docs/koers.md`
-een nieuw idee: geparkeerd, tenzij de ontwikkelaar het in de huidige periode wil.
+**Status:** fase 1 gebouwd in 1.22.0 (onzichtbaar meten; "actie" voor alles wat geparkeerd was, 22/12/2026). Fase 2 tot 4 wachten: eerst kijkt
+de ontwikkelaar of de getallen kloppen met wat hij bij het testkind ziet.
+
+## Gebouwd: fase 1 (1.22.0)
+- `kern/vaardigheidspunten.py` berekent de punten per vaardigheid uit de bewaarde antwoorden. Niets wordt bewaard, dus geen migratie.
+- **100 punten = 1 leerjaar.** 500 = ongeveer 3 op 4 vragen van het 5de meteen juist, en de helft van die van het 6de (vragen 4 en 7 hieronder).
+- Een vaardigheid begint op het leerjaar van haar eerste vraag. De eerste 20 vragen bewegen de punten sneller (vraag 3).
+- Meteen juist = 1, juist met een tip of een tweede kans = een half, fout = 0. De tijd en snelrekenen tellen niet mee (vraag 5).
+- **Bekijken:** `python3 tools/vaardigheidspunten.py` (of met het pad van een kopie erbij, of `--kind naam`). Het leest een kopie en verandert niets.
+  Het is geen startargument van het programma: anders ziet iemand de punten van een kind zonder het wachtwoord van ouder/leraar.
+- **Nakijken:** onderaan staat per groep wat de punten voorspelden en wat het echt was. Getest met nagebootste kinderen: na 120 vragen zit het
+  getal er gemiddeld minder dan 15 punten naast, en voor één kind meestal minder dan een half leerjaar.
+- **Weet dat:** bij een meerkeuzevraag is gokken soms juist; zulke vaardigheden staan dus wat te hoog.
+
+**Voor fase 2** (aanpassen binnen het leerjaar) is nodig: de ontwikkelaar vindt de getallen geloofwaardig, op echte gegevens.
 
 ## Waarom
 - "Leeravontuur", maar er is weinig avontuur (de ontwikkelaar, 4/12). Uit drie voorstellen (dagboek, kaart, expedities)
@@ -68,7 +81,7 @@ een nieuw idee: geparkeerd, tenzij de ontwikkelaar het in de huidige periode wil
    traag wordt.
 
 ## Fasen (pas na de keuzes en "actie")
-1. **Onzichtbaar meten:** de punten per vaardigheid berekend uit de bestaande antwoorden, alleen zichtbaar voor de
+1. ✔ **Onzichtbaar meten** (1.22.0): de punten per vaardigheid berekend uit de bestaande antwoorden, alleen zichtbaar voor de
    ontwikkelaar in een testrapport. Hij kijkt of de getallen kloppen met wat hij bij het testkind ziet. Voor het kind verandert
    niets.
 2. **Aanpassen binnen het leerjaar:** de punten kiezen de moeilijkheid van de volgende vraag; het leerjaar kiest nog

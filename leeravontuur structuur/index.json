@@ -3,8 +3,8 @@
  "based_on_commit": "9dc2d3f",
  "note": "Every tracked file of the repository (except this folder). 'explained: false' = generated or legal text, listed only.",
  "counts": {
-  "files": 845,
-  "explained": 665,
+  "files": 848,
+  "explained": 668,
   "not_explained": 180
  },
  "files": [
@@ -48,7 +48,7 @@
    "path": "CHANGELOG.md",
    "kind": "markdown",
    "layer": "root",
-   "lines": 1877,
+   "lines": 1881,
    "explained": true,
    "purpose": "The changelog in plain language: what changed per version for the child and the parent, newest first (0.28.0 down to 0.11).",
    "counterpart": "leeravontuur structuur/CHANGELOG.md.json",
@@ -63,7 +63,7 @@
     "tools/uitgave.py",
     "werk/afgewerkt/schermen-inventaris.md"
    ],
-   "words": 26232
+   "words": 26280
   },
   {
    "path": "CLAUDE.md",
@@ -2383,7 +2383,6 @@
     "werk/afgewerkt/wiskunde/rekentaal.md",
     "werk/afgewerkt/wiskunde/staartdeling.md",
     "werk/overzicht.md",
-    "werk/vaardigheidspunten.md",
     "werk/wiskunde/README.md",
     "werk/wiskunde/splitsen.md"
    ],
@@ -2488,7 +2487,7 @@
    "path": "docs/testlijst.md",
    "kind": "markdown",
    "layer": "docs",
-   "lines": 411,
+   "lines": 415,
    "explained": true,
    "purpose": "The parent's test list (about 15 minutes) to go through after each new version: a checklist per area.",
    "counterpart": "leeravontuur structuur/docs/testlijst.md.json",
@@ -2506,7 +2505,7 @@
     "werk/afgewerkt/schermgrootte.md",
     "werk/zelfstandig.md"
    ],
-   "words": 6473
+   "words": 6515
   },
   {
    "path": "docs/todo.md",
@@ -4976,6 +4975,7 @@
     "leeravontuur/kern/stopslot.py",
     "leeravontuur/kern/taal/woordenschat.py",
     "leeravontuur/kern/taal/zinnen_bouwen.py",
+    "leeravontuur/kern/vaardigheidspunten.py",
     "leeravontuur/kern/voorstel.py",
     "leeravontuur/kern/winkel.py",
     "leeravontuur/kern/wiskunde/eenheden.py",
@@ -5085,6 +5085,7 @@
     "tests/test_taal_zinsontleding.py",
     "tests/test_taalvakken.py",
     "tests/test_uitdaging_en_check.py",
+    "tests/test_vaardigheidspunten.py",
     "tests/test_vakken.py",
     "tests/test_venstermaat.py",
     "tests/test_verhoudingen.py",
@@ -5100,7 +5101,8 @@
     "tests/test_werkwijze.py",
     "tests/test_winkel.py",
     "tests/test_wiskunde_gemengd.py",
-    "tools/licentie_maken.py"
+    "tools/licentie_maken.py",
+    "tools/vaardigheidspunten.py"
    ],
    "functions": 0,
    "classes": 0
@@ -5302,7 +5304,8 @@
     "tests/test_w8_aanvullingen.py",
     "tests/test_w9_rasterveld.py",
     "tests/test_werkwijze.py",
-    "tests/test_wiskunde_gemengd.py"
+    "tests/test_wiskunde_gemengd.py",
+    "tools/vaardigheidspunten.py"
    ],
    "functions": 2,
    "classes": 0
@@ -6331,6 +6334,7 @@
     "leeravontuur/kern/onderwerp.py",
     "leeravontuur/kern/punten.py",
     "leeravontuur/kern/rapporten.py",
+    "leeravontuur/kern/vaardigheidspunten.py",
     "leeravontuur/kern/voorstel.py",
     "leeravontuur/kern/winkel.py",
     "leeravontuur/terminal/app.py",
@@ -6685,10 +6689,12 @@
     "tests/test_reeks.py",
     "tests/test_schermen.py",
     "tests/test_stabiliteit.py",
+    "tests/test_vaardigheidspunten.py",
     "tests/test_versturen.py",
     "tests/test_voor_jou.py",
     "tests/test_voorstel.py",
-    "tests/test_winkel.py"
+    "tests/test_winkel.py",
+    "tools/vaardigheidspunten.py"
    ],
    "functions": 78,
    "classes": 3
@@ -6727,7 +6733,8 @@
     "leeravontuur/kern/slot.py",
     "leeravontuur/terminal/schermen/ouder.py",
     "tests/test_demo.py",
-    "tests/test_gebruikslog.py"
+    "tests/test_gebruikslog.py",
+    "tools/vaardigheidspunten.py"
    ],
    "functions": 2,
    "classes": 0
@@ -6782,7 +6789,8 @@
     "tests/test_pdca_basis.py",
     "tests/test_rapporten.py",
     "tests/test_reeks.py",
-    "tests/test_regelmaat.py"
+    "tests/test_regelmaat.py",
+    "tools/vaardigheidspunten.py"
    ],
    "functions": 34,
    "classes": 2
@@ -6917,7 +6925,8 @@
     "tests/test_ouder.py",
     "tests/test_rapporten.py",
     "tests/test_reeks.py",
-    "tests/test_regelmaat.py"
+    "tests/test_regelmaat.py",
+    "tests/test_vaardigheidspunten.py"
    ],
    "functions": 10,
    "classes": 1
@@ -6958,6 +6967,7 @@
    ],
    "imported_by": [
     "leeravontuur/kern/rapporten.py",
+    "leeravontuur/kern/vaardigheidspunten.py",
     "leeravontuur/terminal/curriculum/modi.py",
     "leeravontuur/terminal/curriculum/wiskunde.py",
     "leeravontuur/terminal/schermen/snelrekenen.py",
@@ -7491,9 +7501,30 @@
     "tests/test_menu_architecture.py",
     "tests/test_rapporten.py",
     "tests/test_t8_lezen.py",
-    "tests/test_t9_lezen.py"
+    "tests/test_t9_lezen.py",
+    "tools/vaardigheidspunten.py"
    ],
    "functions": 3,
+   "classes": 1
+  },
+  {
+   "path": "leeravontuur/kern/vaardigheidspunten.py",
+   "kind": "python",
+   "layer": "kern",
+   "lines": 102,
+   "explained": true,
+   "purpose": "Skill points, phase 1: how far a child is per skill, computed from the stored answers.",
+   "counterpart": "leeravontuur structuur/leeravontuur/kern/vaardigheidspunten.py.json",
+   "imports": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/leerjaren.py",
+    "leeravontuur/kern/snelrekenen.py"
+   ],
+   "imported_by": [
+    "tests/test_vaardigheidspunten.py",
+    "tools/vaardigheidspunten.py"
+   ],
+   "functions": 9,
    "classes": 1
   },
   {
@@ -12491,6 +12522,24 @@
    "classes": 1
   },
   {
+   "path": "tests/test_vaardigheidspunten.py",
+   "kind": "test",
+   "layer": "tests",
+   "lines": 120,
+   "explained": true,
+   "purpose": "Tests of the skill points (1.22).",
+   "counterpart": "leeravontuur structuur/tests/test_vaardigheidspunten.py.json",
+   "imports": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/opslag.py",
+    "leeravontuur/kern/sessie.py",
+    "leeravontuur/kern/vaardigheidspunten.py"
+   ],
+   "imported_by": [],
+   "functions": 14,
+   "classes": 2
+  },
+  {
    "path": "tests/test_vakken.py",
    "kind": "test",
    "layer": "tests",
@@ -13015,6 +13064,27 @@
    "counterpart": "leeravontuur structuur/tools/uitgave.sh.json"
   },
   {
+   "path": "tools/vaardigheidspunten.py",
+   "kind": "python",
+   "layer": "root",
+   "lines": 85,
+   "explained": true,
+   "purpose": "Developer tool: a test report of the skill points.",
+   "counterpart": "leeravontuur structuur/tools/vaardigheidspunten.py.json",
+   "imports": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/catalogus.py",
+    "leeravontuur/kern/opslag.py",
+    "leeravontuur/kern/paden.py",
+    "leeravontuur/kern/rapporten.py",
+    "leeravontuur/kern/vaardigheden.py",
+    "leeravontuur/kern/vaardigheidspunten.py"
+   ],
+   "imported_by": [],
+   "functions": 3,
+   "classes": 0
+  },
+  {
    "path": "tools/windows_bundle_smoke.py",
    "kind": "python",
    "layer": "root",
@@ -13044,7 +13114,7 @@
     "werk/structuur.md",
     "werk/zelfstandig.md"
    ],
-   "words": 1196
+   "words": 1203
   },
   {
    "path": "werk/afgewerkt/autonoom.md",
@@ -14540,16 +14610,19 @@
    "path": "werk/vaardigheidspunten.md",
    "kind": "markdown",
    "layer": "werk",
-   "lines": 81,
+   "lines": 94,
    "explained": true,
    "purpose": "Idea file: skill points so exercises adapt to the child.",
    "counterpart": "leeravontuur structuur/werk/vaardigheidspunten.md.json",
    "referenced_by": [
     "docs/todo.md",
+    "leeravontuur/kern/vaardigheidspunten.py",
+    "tests/test_vaardigheidspunten.py",
+    "tools/vaardigheidspunten.py",
     "werk/README.md",
     "werk/zelfstandig.md"
    ],
-   "words": 1006
+   "words": 1234
   },
   {
    "path": "werk/windows-scholen.md",
@@ -14644,7 +14717,7 @@
    "path": "werk/zelfstandig.md",
    "kind": "markdown",
    "layer": "werk",
-   "lines": 68,
+   "lines": 69,
    "explained": true,
    "purpose": "Work file: the order of everything planned and parked, up to at most version 1.99, with the goals, the rules and what each version must be checked on.",
    "counterpart": "leeravontuur structuur/werk/zelfstandig.md.json",
@@ -14655,7 +14728,7 @@
     "werk/README.md",
     "werk/afgewerkt/taal/leesteksten.md"
    ],
-   "words": 956
+   "words": 981
   }
  ]
 }
