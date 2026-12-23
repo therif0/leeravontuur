@@ -1,6 +1,12 @@
 # Toetsen: overhoring, toets en examen
 
-**Status:** klaar voor actie (23/12/2026: alle keuzes gemaakt, ronde 3 verwerkt in de tekst). Nog niets gebouwd; wacht op "actie" voor E1.
+**Status:** in aanbouw (E1; "actie" op 23/12/2026, alleen voor E1). E2 en later wachten op een nieuwe "actie".
+
+## Hervatten (na een compact: lees eerst dit)
+- **Nu:** E1 is gebouwd (1.26.0, branch `toetsen-e1`, `kern/toetsen/`): de pull request wacht op de ontwikkelaar.
+- **Wacht op de ontwikkelaar:** E1 nakijken en samenvoegen, daarna "actie" voor E2.
+- **Bewijs:** `python3 -m unittest tests.test_toets_kern`, en 1000 toetsen per leerjaar met `LEERAVONTUUR_TOETSEN=1000` ervoor.
+- **Valkuilen:** een toets hangt nooit af van wat een kind deed; het toeval komt altijd uit het startgetal, nooit uit `random` zelf.
 
 ## Waarom
 De ontwikkelaar (23/12): het programma is vrij volledig; tijd voor een echt plan voor de examens, zo volledig mogelijk. Een ouder of leraar moet geen
@@ -58,6 +64,8 @@ Regel "80 % juist = het kind kan het". Hoe vaak is dat oordeel fout?
 | 20 | 4 % | 1 % |
 
 - **Minder dan 5: geen oordeel. 5 tot 9: een aanwijzing. Vanaf 10: een oordeel.** De leraar mag eronder gaan, maar ziet dan wat het kost.
+- **Eén leestekst, of één verhaal van het taaldossier, geeft hoogstens een aanwijzing,** ook met 10 vragen of meer: wie die ene tekst niet begrijpt,
+  mist alles samen. Daarom telt één tekst voor hoogstens 5 vragen mee. Twee teksten kunnen dus wel een oordeel geven.
 - Het resultaat staat **per onderwerp** voorop, de som erachter: wie 70 % haalt op 20 vragen, kan ook 50 of 90 % halen.
 
 ## De levensloop van een toets
@@ -69,7 +77,8 @@ per kind:   wacht (aftelklok) ─▶ bezig ─▶ ingeleverd ─▶ nagekeken �
                      pauze ◀─────┘   │        └── tijd om
                   onderbroken ◀──────┘
 ```
-- **Gepubliceerd = vast.** Iets veranderen maakt een kopie met een nieuw ID. Zo hoort elk resultaat bij precies één toets.
+- **Gepubliceerd = vast.** Iets veranderen maakt een kopie met een nieuw ID. Zo hoort elk resultaat bij precies één toets. Wat bij het ID hoort, staat bij
+  *Delen*.
 - **Eén poging per kind.** Een nieuwe poging geeft alleen de leraar, met een reden. De oude blijft staan.
 
 ## De leraar maakt een toets (`--toets`)
@@ -77,7 +86,9 @@ Het scherm na het wachtwoord: **Nieuwe toets · Mijn toetsen · Toets openen met
 
 1. **Zelf of automatisch?** Soort, leerjaar, titel.
 2. **De stof:** vak, dan onderwerpen aanvinken; ernaast *geoefend*, *beheerst*, *nog niet gezien* of *nog niet geleerd* (als het kind op deze computer oefent).
-3. **De matrijs:** per onderwerp het aantal vragen (+ en −), het niveau en de punten. De raming telt meteen mee.
+3. **De matrijs:** per onderwerp het aantal vragen (+ en −), het niveau en de punten. De raming telt meteen mee. Bij Teksten lezen, Korte teksten en
+   het Taaldossier kiest de leraar het aantal **teksten**; ernaast staat hoeveel vragen dat zijn (meestal 8 of 9, in de tweede reeks 5 tot 7, een
+   verhaal van het taaldossier 10). Een tekst komt altijd met al zijn vragen.
 4. **Nakijken:** elke vraag met haar oplossing. Een vraag die je niet wil, wissel je of haal je weg.
 5. **Opties:** wanneer, tijdslimiet, wanneer het kind zijn score ziet.
 6. **Het overzicht**, dan publiceren. Daar staan het ID en de knop **Deelcode kopiëren**.
@@ -120,14 +131,22 @@ Het scherm na het wachtwoord: **Nieuwe toets · Mijn toetsen · Toets openen met
 |---|---|
 | Elk onderwerp is al geleerd (de lijst *Nog niet geleerd*, 1.24.0) | "Mila leerde *Procenten* nog niet in de klas." |
 | Elk onderwerp is al geoefend | "Mila oefende *Procenten* nog niet." |
-| Minstens 5 vragen per onderwerp | "Met 3 vragen weet je nog niets over *Breuken vergelijken*." |
+| Minstens 5 vragen per onderwerp (een examen: per domein) | "Met 3 vragen weet je nog niets over *Breuken vergelijken*." |
 | ± 1 op 4 *Makkelijk*, de rest *Normaal*; de eerste 2 vragen makkelijk | stelt de verdeling voor |
-| Niet alleen meerkeuze, als het onderwerp ook typen heeft | kiest eerst de getypte vragen |
-| De duur past | "± 50 minuten: maak er 2 delen van, of haal 12 vragen weg." |
+| *Makkelijk* bestaat voor dit onderwerp | "*Procenten* heeft geen Makkelijk in het 4de leerjaar: alle vragen zijn Normaal." |
+| Niet alleen meerkeuze, als het onderwerp ook typen heeft | kiest eerst getypte vragen, tot minstens de helft getypt is |
+| De duur past: hoogstens 40 minuten per deel | "± 50 minuten: maak er 2 delen van, of haal 12 vragen weg." |
+| Genoeg verschillende vragen: nooit 2 keer dezelfde in één toets | "Van *Breuk en kommagetal* zijn er hier maar 5 verschillende vragen." |
+| Genoeg verschillende vragen voor een variant B zonder herhaling | "Voor een variant B van *Breuk en kommagetal* zijn er te weinig verschillende vragen." |
 | Geen vragen die het kind deze week al kreeg | wisselt ze |
-| De titel bestaat nog niet | vraagt een andere titel |
+| De titel van een nieuwe toets bestaat nog niet | vraagt een andere titel |
 
-Alleen een dubbele titel houdt je tegen; bij al de rest beslist de leraar. Wat hij negeerde, staat in het overzicht.
+Alleen een dubbele titel van een **nieuwe** toets houdt je tegen; bij al de rest beslist de leraar. Wat hij negeerde, staat in het overzicht. Een
+geïmporteerde toets houdt altijd zijn titel en ID, ook als die titel hier al bestaat: de lijst toont dan het ID ernaast.
+
+**Zonder Makkelijk.** *Makkelijk* is de leerstof van een jaar lager. In het 3de bestaat het dus voor geen enkel onderwerp. Is de leerstof van een jaar lager
+precies dezelfde (bv. *Teksten lezen* in het 4de), dan bestaat het ook niet echt; Frans heeft het dan wel, want daar staat de vraag op Makkelijk in het
+Nederlands. Geteld in 1.26.0: in het 4de hebben 22 van de 116 onderwerpen geen Makkelijk, in het 5de 6 van de 121 en in het 6de 6 van de 123. Zonder Makkelijk zijn alle vragen Normaal en begint de toets met de 2 kortste vragen.
 
 ### Hoe lang duurt een vraag?
 Eerst een vaste waarde per soort, zodat de raming er altijd is. Dit zijn **schattingen**, nog niet gemeten:
@@ -140,8 +159,9 @@ Eerst een vaste waarde per soort, zodat de raming er altijd is. Dit zijn **schat
 | lang | 4 | vraagstuk, staartdeling |
 | leestekst | 5 + 1 per vraag | de tekst telt als één geheel met al zijn vragen |
 
-- Heeft het kind genoeg eigen tijden (`tijd_ms` staat bij elk antwoord), dan telt zijn eigen mediaan. Bij een klas: het traagste kwart.
-- **Tijdslimiet = raming + 25 %**, afgerond op 5 minuten. De leraar kan dat veranderen.
+- Heeft het kind genoeg eigen tijden (`tijd_ms` staat bij elk antwoord), dan telt zijn eigen mediaan. Genoeg = 10 antwoorden op dat onderwerp. Bij een
+  klas: het traagste kwart. Een leestekst houdt de vaste waarde: het lezen zelf zit alleen in de tijd van de eerste vraag.
+- **Tijdslimiet = raming + 25 %**, naar boven afgerond op 5 minuten. De leraar kan dat veranderen.
 - **Tijd en punten zijn 2 dingen.** Elke vraag is één punt, tenzij de leraar iets anders kiest. Anders weegt één vraagstuk 8 keer zo zwaar als een
   meerkeuzevraag, alleen omdat het langer duurt.
 
@@ -190,15 +210,21 @@ leesbaar. Een gepubliceerde toets wordt ook lokaal zo bewaard: een update tussen
 
 **Het ID** komt uit de vingerafdruk: dezelfde toets heeft op elke computer hetzelfde ID. Daarom 5 tekens zonder O, 0, I en 1 (`K7M4P`), geen 4
 cijfers: bij 50 toetsen is de kans op 2 dezelfde nummers met 4 cijfers al 12 %, met 5 tekens zelfs bij 200 toetsen minder dan 0,1 %.
+- **Hoort bij het ID:** de vingerafdruk van de vragen, de titel, de soort, het leerjaar, de punten en de tijdslimiet. Eén daarvan anders = een ander ID.
+- **Hoort er niet bij:** de dag, het venster om te starten en het toetswachtwoord. Een collega neemt dezelfde toets dus op een andere dag af, met
+  hetzelfde ID.
+- **Het slot op de deelcode kijkt alleen naar de vragen,** niet naar de titel of de tijd.
 
 **De code is de oplossingensleutel.** Wie ze opent in het deel van de leraar, ziet alle antwoorden, en thuis heeft een ouder zijn eigen wachtwoord.
 Kinderen krijgen alleen het ID. Dat staat bij de knop.
 
 ## Volgorde en variant B
-- **De volgorde verschilt per kind**, binnen grenzen: de eerste 2 vragen blijven makkelijk, en een leestekst blijft samen met al zijn vragen.
+- **De volgorde verschilt per kind**, binnen grenzen: de eerste 2 vragen blijven makkelijk (zonder Makkelijk: de 2 kortste), en een leestekst blijft samen
+  met al zijn vragen, in hun eigen volgorde.
 - **Elke vraag heeft een vast nummer**, dat van de oplossingensleutel. Het kind ziet zijn eigen telling ("vraag 7 van 20"); het verslag, de klaslijst en het
   bespreken met de klas gebruiken het vaste nummer.
 - **Variant B:** zelfde matrijs, andere vragen. De leraar kijkt ze apart na. Ze heeft een eigen ID en staat in de lijst onder dezelfde titel, met een B.
+  Ze komt in E4; de controle of er genoeg verschillende vragen voor zijn, zit al in E1.
 
 ## Het toetswachtwoord
 - **Thuis** volstaat het wachtwoord van ouder/leraar.
@@ -358,7 +384,8 @@ niet. De *Servermodus* (docs/koers.md) lost dit later helemaal op; de toetsmap i
 - De vingerafdruk rekent op wat het kind ziet en wat juist is, niet op alle interne velden. Tussen 1.10 en 1.23 kregen veel vragen een extra leeg veld:
   dezelfde vraag, andere gegevens.
 - Een test in de CI bewaart enkele oude deelcodes en toetsbestanden. Breekt een versie ze, dan staat dat in de CHANGELOG.
-- *Snelrekenen* en *van buiten leren* doen niet mee (een andere manier van meten). *Zelf schrijven* kan later, met punten door de leraar.
+- *Snelrekenen* en *van buiten leren* doen niet mee (een andere manier van meten), en *Uit het geheugen* (Frans) ook niet: wie vrij mag bladeren, kan de
+  zin opnieuw lezen. *Zelf schrijven* kan later, met punten door de leraar.
 - Windows: een 2de snelkoppeling **Leeravontuur Toetsen**. Een leraar typt geen argumenten.
 - Een toets heet nooit een voorspelling van de [Vlaamse toetsen](https://www.vlaanderen.be/onderwijs-en-vorming/vlaamse-toetsen).
 

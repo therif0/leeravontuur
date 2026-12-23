@@ -2,6 +2,13 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.26.0 — De motor voor een toets
+Nog niets te zien op het scherm: dit is de eerste stap van overhoring, toets en examen.
+- **Het programma kan zelf een toets samenstellen** uit de gekozen onderwerpen, met een voorstel voor het aantal vragen, het niveau en de tijd.
+- **Dezelfde toets op elke computer:** een kort recept maakt overal precies dezelfde vragen. Lukt dat niet, dan zegt het programma welke vraag anders
+  is, in plaats van een andere toets te geven.
+- **Het kijkt mee:** genoeg vragen om iets te weten, niet te lang, alleen wat het kind al leerde en oefende, en nooit 2 keer dezelfde vraag.
+
 ## 1.25.0 — Dit leerde ik nog niet
 - **In elke oefening een knop: `F5` nog niet geleerd.** De vraag telt dan niet als fout en geeft geen punten. Het kind kiest: *Leg het me uit* (de
   leerstof, en dan proberen op Makkelijk) of *Iets anders oefenen*. Wat al in de pot zat, krijgt het. In Gemengd oefenen en de herhaalvragen gaat

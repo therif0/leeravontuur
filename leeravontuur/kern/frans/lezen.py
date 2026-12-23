@@ -361,6 +361,7 @@ class Raden(_Lezen):
 class UitHetGeheugen(NaarFrans):
     """Een Franse zin lezen, onthouden en typen. Nakijken en de volgorde: zoals bij Naar het Frans."""
     id = "frans.lezen.geheugen"
+    in_toets = False   # wie vrij mag bladeren, leest de zin gewoon opnieuw
     naam = "Uit het geheugen"
     omschrijving = "lees een Franse zin, onthoud hem en typ hem"
     lijst_pad = "frans/geheugen.json"

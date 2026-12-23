@@ -26,7 +26,7 @@ nieuw() { git diff -U0 "$BASIS...HEAD" -- "$@" | grep -E '^\+([^+]|$)'; }
    `nieuw leeravontuur/kern | grep -E '(^|[^.[:alnum:]_])(print|input)\(|(from|import) .*(terminal|venster|curses|tkinter)'`
 2. **Staat elke nieuwe toets of klik in een tekst op de vaste plaats?** Hoe je iets bedient ("druk Enter", "F1 = tip"), staat
    alleen in `kern/werkwijze.py`, en in het Frans in `kern/frans/hulp_fr.py`. Een vraag, tip of uitleg zegt wat het kind moet
-   doen, niet met welke toets.
+   doen, niet met welke toets. (In `kern/toetsen/` is een *toets* een test van het kind: dat telt niet.)
    `nieuw leeravontuur/kern leeravontuur/inhoud ':!*/werkwijze.py' ':!*/hulp_fr.py' | grep -E '\b(F[0-9]{1,2}|Tab|Enter|Esc|Backspace|PgUp|PgDn|[Ss]patie|[Kk]lik|[Mm]uis|[Tt]oets|[Pp]ijltjes?)\b|←|→|↑|↓'`
 3. **Staat elke nieuwe regel over wat er na een antwoord gebeurt in `kern/`?** Juist of fout, tweede kans, tips, punten, wat
    er bewaard wordt. `terminal/` roept de regel op en toont wat eruit komt.

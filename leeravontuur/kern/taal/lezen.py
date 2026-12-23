@@ -354,8 +354,12 @@ class TekstenLezen(Onderwerp):
         rng = rng or random
         leerjaar = self.jaar_voor(leerjaar)
         t = tekst or self.op_volgorde(leerjaar, gezien, rng)[0][0]
+        return self.vragen_van(t, self.reeks_van(t, self.gelezen(gezien or {}).get(t["id"], {}))[0], rng, leerjaar)
+
+    def vragen_van(self, t, reeks, rng, leerjaar):
+        """De vragen van één reeks (t["vragen"] of t["vragen_b"]) van deze tekst, in volgorde."""
         uit = []
-        for q in self.reeks_van(t, self.gelezen(gezien or {}).get(t["id"], {}))[0]:
+        for q in reeks:
             uit.append(self.vraag(t, q, rng, leerjaar=leerjaar))
             if q.get("waar"):
                 uit[-1].data["waar_volgt"] = True  # na het nakijken nog niet tonen waar het staat

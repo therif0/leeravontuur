@@ -156,6 +156,7 @@ def een_letter_anders(a, b):
 
 class _VanBuiten(Onderwerp):
     """De basis: een subklasse geeft tekst_id(), titel() en regels()."""
+    in_toets = False
     denkfouten = DENKFOUTEN
     leerstof_tijdens_vraag = False   # de spiekbrief is de tekst zelf
 
