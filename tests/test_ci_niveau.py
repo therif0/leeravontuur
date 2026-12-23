@@ -20,7 +20,7 @@ WORKFLOW = REPO / ".github" / "workflows" / "tests.yml"
 class TestNiveau(unittest.TestCase):
     def test_elk_soort_bestand(self):
         for bestand, niveau in {
-                "werk/toetsen.md": CN.GEEN, "leeravontuur structuur/index.json": CN.GEEN,
+                "werk/toetsen.md": CN.GEEN,
                 "docs/handleiding/README.md": CN.DOCUMENTEN, "docs/handleiding/beelden/a.svg": CN.DOCUMENTEN,
                 "CHANGELOG.md": CN.DOCUMENTEN, "README.md": CN.DOCUMENTEN,
                 "docs/tools/handleiding.py": CN.NORMAAL, "leeravontuur/terminal/app.py": CN.NORMAAL,
@@ -43,7 +43,7 @@ class TestNiveau(unittest.TestCase):
         veel = [f"leeravontuur/terminal/a{i}.py" for i in range(CN.VEEL)]
         self.assertEqual(CN.kies(veel)[0], CN.MAXIMUM)
         self.assertEqual(CN.kies(veel[1:])[0], CN.NORMAAL)
-        self.assertEqual(CN.kies([f"leeravontuur structuur/leeravontuur/a{i}.py.json" for i in range(300)])[0], CN.GEEN)
+        self.assertEqual(CN.kies([f"werk/a{i}.md" for i in range(300)])[0], CN.GEEN)
 
     def test_niets_gevonden_is_maximum(self):
         self.assertEqual(CN.kies([])[0], CN.MAXIMUM)

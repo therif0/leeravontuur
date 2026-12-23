@@ -25,7 +25,7 @@ ALTIJD_MAXIMUM = (
     "leeravontuur-win.bat", "leeravontuur-linux.sh", "leeravontuur-toetsen-win.bat", "leeravontuur-toetsen-linux.sh",
     "requirements.txt", "tests/ci.py", "tests/ci_niveau.py",
     ".github/", "tools/")
-ZONDER_TEST = ("werk/", "leeravontuur structuur/")   # geen enkele test leest deze mappen
+ZONDER_TEST = ("werk/",)   # geen enkele test leest deze map
 LOSSE_DOCUMENTEN = ("README.md", "CHANGELOG.md", "CLAUDE.md", "LICENSE")
 
 # de jobs van tests.yml die bij een niveau moeten slagen
