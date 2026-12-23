@@ -319,6 +319,14 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "Klein: vrijdag (dag, maand of seizoen)."))
         self.assertTrue(a and not a[0]["juist"], a)
 
+    def test_het_rapport_is_leesbaar(self):
+        """Bewaard wordt de zin met de gekozen hoofdletters (of het aangeduide woord), geen posities."""
+        _, a = self.speel_zin("hl01", "hoofdletters", [ord(" "), OK, OK])
+        self.assertFalse(a[0]["juist"])
+        self.assertTrue(a[0]["gegeven"][0].isupper() and a[0]["gegeven"][1:].islower(), a[0]["gegeven"])
+        _, a = self.speel_zin("hl01", "foutenjager", [("klik_op", ("woord", 1)), ("klik_op", ("woord", 1))])
+        self.assertTrue(a[0]["gegeven"].isalpha(), a[0]["gegeven"])
+
     def test_foutenjager(self):
         v = S.HOOFDLETTERS.vraag(S.woord_van("hl", "hl01"), "foutenjager", S.HOOFDLETTERS.parameters("5"),
                                  random.Random(0))

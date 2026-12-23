@@ -771,11 +771,6 @@ def hl_zin(w, fout=None):
     return Zin(woorden, [])
 
 
-def hl_juiste_woorden(w):
-    """De woorden van de zin zoals hij hoort (om na het nakijken te tonen)."""
-    return [t for t, _ in stukken(w["zin"])]
-
-
 def hl_fouten(w):
     """[(positie, foute tekst, code)]: de fouten die de foutenjager kan maken (niet in het eerste woord)."""
     toks = stukken(w["zin"])
@@ -1022,6 +1017,8 @@ class Spelling(Onderwerp):
     """De gemeenschappelijke basis: een woord uit de lijst, een vorm, de herhaalbak per woord."""
     soort = "mv"
     denkfouten = DENKFOUTEN
+    alleen_zin = False            # is het werk alleen woorden aanwijzen in de zin (één stap)?
+    na_kop = "Zo schrijf je het:"  # boven het juiste antwoord, na het nakijken
 
     def woorden(self, p):
         uit = [w for w in lijst(self.soort) if w["leerjaar"] <= p["max_leerjaar"]]
@@ -1076,6 +1073,28 @@ class Spelling(Onderwerp):
             return Vraag(self.id, sleutel, tekst, letters, "", d, invoer="spelling", verwacht_tekst=goed,
                          nadruk=(tekst.index(GAT),))
         return Vraag(self.id, sleutel, self.typ_tekst(w), goed, "", d, invoer="spelling")
+
+    # ---- voor het invoer-object met stappen (terminal/spellingstappen.py) -----------------------------------------
+    def stappen(self, v, direct=False):
+        return stappen(v, direct)
+
+    def diagnose_stap(self, v, stap, antwoord):
+        return diagnose_stap(v, stap, antwoord)
+
+    def juiste_zin(self, v):
+        """[(woord, veranderd?)]: de zin zoals hij hoort (de foutenjager: het foute woord is verbeterd)."""
+        goed, plek = juist(self.w(v)), v.data.get("plek")
+        return [(hoofdletter(goed) if w.tekst[:1].isupper() else goed, True) if i == plek else (w.tekst, False)
+                for i, w in enumerate(v.model.woorden)]
+
+    @staticmethod
+    def gemerkt(tekst):
+        """Hoe een aangeduid woord in de zin staat."""
+        return tekst
+
+    def gegeven_tekst(self, v, getypt):
+        """Het antwoord zoals het bewaard wordt en in het rapport staat (leesbaar, geen posities)."""
+        return getypt
 
     def onderwerp_van_sleutel(self, sleutel):
         delen = sleutel.split(":", 2)
@@ -1229,6 +1248,22 @@ class HoofdlettersLeestekens(Spelling):
     naam = "Hoofdletters en leestekens"
     omschrijving = "namen, dagen en maanden; . ? ! , :"
     soort = "hl"
+    alleen_zin = True
+
+    def juiste_zin(self, v):
+        """[(woord, veranderd?)]: de zin met de juiste hoofdletters."""
+        return [(t, t != w.tekst) for (t, _), w in zip(stukken(self.w(v)["zin"]), v.model.woorden)]
+
+    @staticmethod
+    def gemerkt(tekst):
+        return hoofdletter(tekst)
+
+    def gegeven_tekst(self, v, getypt):
+        """De zin met de hoofdletters die het kind koos; bij de foutenjager het woord dat het aanwees."""
+        woorden, gekozen = v.model.woorden, hl_posities(getypt)
+        if v.data["vorm"] == "foutenjager":
+            return " ".join(woorden[i].tekst for i in sorted(gekozen) if i < len(woorden))
+        return Zin([Woord(self.gemerkt(w.tekst), w.soort) if i in gekozen else w for i, w in enumerate(woorden)], []).tekst
 
     @staticmethod
     def past(w, vorm):

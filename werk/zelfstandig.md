@@ -3,7 +3,7 @@
 **Status:** in aanbouw ("actie" voor alles wat gepland of geparkeerd is, de ontwikkelaar, 22/12/2026).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 1.14 (Frans aanvullen, A4, en #179). Daarna de rij hieronder, van boven naar onder.
+- **Nu:** nakijkronde 3, dan 1.15 (#95). Daarna de rij hieronder, van boven naar onder.
 - **Wat klaar is**, staat afgevinkt in de rij, met het nummer van de pull request.
 
 ## Waarvoor we het doen
@@ -44,7 +44,7 @@ Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
 | [x] | 🌍 | **1.11** Frans: korte teksten van 6 naar 15 (A3) | [aanvullen](frans/aanvullen.md) |
 | [x] | 🌍 | **1.12** 20 leesteksten voor het 6de, met reeks B | [leesteksten](afgewerkt/taal/leesteksten.md) |
 | [x] | 🌍 | **1.13** 20 leesteksten voor het 4de, met reeks B | [leesteksten](afgewerkt/taal/leesteksten.md) |
-| [ ] | 🌍 | **1.14** Frans: de rest (A4), de markeerders met de muis (#179) | [aanvullen](frans/aanvullen.md) |
+| [x] | 🌍 | **1.14** Frans: de rest (A4), de markeerders met de muis (#179) | [aanvullen](frans/aanvullen.md) |
 | [ ] | | **nakijkronde 3** | |
 | [ ] | 🌍 | **1.15** schermen: een kader rond ouder/leraar, kinderkeuze en winkel (#95) | |
 | [ ] | 🌍 | **1.16** Windows voor scholen: het installatieprogramma en de uitrolgids | [windows-scholen](windows-scholen.md) |

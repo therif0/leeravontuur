@@ -1,0 +1,473 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/frans/markeerders.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 149,
+ "source_sha256": "b5c210845b02ab4e97d88c80924c309c9037887da6bdc9c20bf83e8e4acac3e7",
+ "purpose": "Frans › De -e en de -s: mark the words with the feminine -e or the plural -s in a sentence.",
+ "details": "A card topic with the same marking input as Hoofdletters in Taal (terminal/spellingstappen.py). A wrong answer is sorted into four misconceptions: a letter of the word itself, a verb ending, a word that doesn't end in the letter, or a forgotten marker.",
+ "module_docstring": "Frans › Lidwoorden en naamwoorden › De -e en de -s (1.14.0, #179; werk/frans/aanvullen.md). Zonder curses.",
+ "imports": [
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["Vraag"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal",
+   "names": ["spelling"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal.werkwoorden",
+   "names": ["Stap"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/taal/werkwoorden.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.taal.zinnen",
+   "names": ["LT", "Woord", "Zin"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/taal/zinnen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["taalniveau"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/taalniveau.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans.kaartjes",
+   "names": ["FransKaartjes"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["leeravontuur/kern/frans/kaartjes.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/kern/frans/lidwoorden.py", "tests/test_f2_frans.py"],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [149]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "DENKFOUTEN",
+   "line": 19,
+   "value_type": "Dict",
+   "value_preview": "{'fr_mark_letter': 'een woord aangeduid dat niet op -e (of -s) eindig…",
+   "explanation": "The misconceptions with their description for the report."
+  },
+  {
+   "name": "TEKST",
+   "line": 25,
+   "value_type": "Dict",
+   "value_preview": "{'fr_mark_letter': 'Kijk naar de laatste letter van elk woord dat je …",
+   "explanation": "The message for the child per misconception."
+  },
+  {
+   "name": "OPDRACHT",
+   "line": 31,
+   "value_type": "Dict",
+   "value_preview": "{'vrouwelijk': ('Welke woorden hebben een -e van het vrouwelijk?', 'Q…",
+   "explanation": "The instruction per kind, in Dutch and French."
+  },
+  {
+   "name": "MARKEERDERS",
+   "line": 149,
+   "value_type": "Call",
+   "value_preview": "Markeerders()",
+   "explanation": "The one instance, listed in kern/frans/lidwoorden.py."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Markeerders",
+   "qualname": "Markeerders",
+   "lines": [42, 146],
+   "bases": ["FransKaartjes"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The topic De -e en de -s.",
+   "attributes": [
+    {"name": "id", "line": 43, "scope": "class", "value_preview": "'frans.lidwoorden.markeerders'"},
+    {"name": "naam", "line": 44, "scope": "class", "value_preview": "'De -e en de -s'"},
+    {
+     "name": "omschrijving",
+     "line": 45,
+     "scope": "class",
+     "value_preview": "'de markeerders van het vrouwelijk en het meervoud aanduide…"
+    },
+    {"name": "lijst_pad", "line": 46, "scope": "class", "value_preview": "'frans/markeerders.json'"},
+    {"name": "prefix", "line": 47, "scope": "class", "value_preview": "'mk'"},
+    {"name": "denkfouten", "line": 48, "scope": "class", "value_preview": "DENKFOUTEN"},
+    {"name": "DENKFOUT_TEKST", "line": 49, "scope": "class", "value_preview": "TEKST"},
+    {"name": "alleen_zin", "line": 50, "scope": "class", "value_preview": "True"},
+    {"name": "na_kop", "line": 51, "scope": "class", "value_preview": "'Zo is het juist:'"},
+    {
+     "name": "TIPS",
+     "line": 52,
+     "scope": "class",
+     "value_preview": "{'vrouwelijk': ['Zoek eerst alle woorden die op een -e eind…"
+    },
+    {
+     "name": "KOP",
+     "line": 58,
+     "scope": "class",
+     "value_preview": "{'vrouwelijk': 'DE -E VAN HET VROUWELIJK', 'meervoud': 'DE …"
+    },
+    {
+     "name": "SPIEKBRIEF",
+     "line": 59,
+     "scope": "class",
+     "value_preview": "[('Frans: de markeerders', 'accent'), ('', ''), ('DE -E VAN…"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "tekst",
+     "qualname": "Markeerders.tekst",
+     "kind": "method",
+     "lines": [74, 75],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The sentence itself.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "frans",
+     "qualname": "Markeerders.frans",
+     "kind": "method",
+     "lines": [77, 78],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "taal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "No separate French version: the sentence is already French.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "vraag",
+     "qualname": "Markeerders.vraag",
+     "kind": "method",
+     "lines": [80, 85],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes the question: the sentence as loose words, the answer as positions.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/markeerders.py::Markeerders._posities", "lines": [83]},
+      {"target": "leeravontuur/kern/frans/taalniveau.py::zet_talen", "lines": [85]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [83]},
+      {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [82]},
+      {"target": "leeravontuur/kern/taal/zinnen.py::Woord", "lines": [82]},
+      {"target": "leeravontuur/kern/taal/zinnen.py::Zin", "lines": [82]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_posities",
+     "qualname": "Markeerders._posities",
+     "kind": "staticmethod",
+     "lines": [88, 89],
+     "params": [
+      {"name": "k", "kind": "positional", "default": null, "annotation": null},
+      {"name": "woorden", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["staticmethod"],
+     "docstring": "",
+     "explanation": "The positions of the given words in the sentence, as stored in the answer.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_antwoord", "lines": [89]},
+      {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [89]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["enumerate"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.lees_vraag", "lines": [117]},
+      {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.vraag", "lines": [83]}
+     ]
+    },
+    {
+     "name": "stappen",
+     "qualname": "Markeerders.stappen",
+     "kind": "method",
+     "lines": [91, 95],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "direct", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The one step of the exercise, with the instruction in Dutch and French.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/werkwoorden.py::Stap", "lines": [94]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["tuple"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "diagnose_stap",
+     "qualname": "Markeerders.diagnose_stap",
+     "kind": "method",
+     "lines": [97, 98],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "stap", "kind": "positional", "default": null, "annotation": null},
+      {"name": "antwoord", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The misconception for the step (the same as for the whole question).",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/markeerders.py::Markeerders.diagnose", "lines": [98]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "juiste_zin",
+     "qualname": "Markeerders.juiste_zin",
+     "kind": "method",
+     "lines": [100, 103],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "[(woord, is het een markeerder?)] van de hele zin.",
+     "explanation": "The sentence with, per word, whether it is a marker (shown after checking).",
+     "calls": [
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.k", "lines": [102]},
+      {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [103]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "gemerkt",
+     "qualname": "Markeerders.gemerkt",
+     "kind": "staticmethod",
+     "lines": [106, 107],
+     "params": [
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["staticmethod"],
+     "docstring": "",
+     "explanation": "A marked word stays as it is.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "gegeven_tekst",
+     "qualname": "Markeerders.gegeven_tekst",
+     "kind": "method",
+     "lines": [109, 111],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getypt", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De aangeduide woorden (zo staan ze in het rapport).",
+     "explanation": "The marked words, readable in the report.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_posities", "lines": [111]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "lees_vraag",
+     "qualname": "Markeerders.lees_vraag",
+     "kind": "method",
+     "lines": [114, 118],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Accepts positions, or the words themselves.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/markeerders.py::Markeerders._posities", "lines": [117]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.k", "lines": [117]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["all"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "nakijken",
+     "qualname": "Markeerders.nakijken",
+     "kind": "method",
+     "lines": [120, 121],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Right when exactly the right words are marked.",
+     "calls": [
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_posities", "lines": [121]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["bool"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.diagnose", "lines": [124]}
+     ]
+    },
+    {
+     "name": "diagnose",
+     "qualname": "Markeerders.diagnose",
+     "kind": "method",
+     "lines": [123, 134],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Which misconception a wrong answer shows.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/markeerders.py::Markeerders.nakijken", "lines": [124]},
+      {"target": "leeravontuur/kern/kaartjes.py::Kaartjes.k", "lines": [126]},
+      {"target": "leeravontuur/kern/taal/spelling.py::hl_posities", "lines": [127]},
+      {"target": "leeravontuur/kern/taal/spelling.py::stukken", "lines": [126]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["any", "len", "sorted"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.diagnose_stap", "lines": [98]}
+     ]
+    },
+    {
+     "name": "uitleg_auto",
+     "qualname": "Markeerders.uitleg_auto",
+     "kind": "method",
+     "lines": [136, 146],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The markers with their base form, the traps with the reason, and the Dutch meaning.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/markeerders.py::zonder", "lines": [138]},
+      {"target": "leeravontuur/kern/frans/taalniveau.py::tweetalig", "lines": [139, 144]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "zonder",
+   "qualname": "zonder",
+   "kind": "function",
+   "lines": [37, 39],
+   "params": [
+    {"name": "k", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "{woord: hoe het is zonder de markeerder} van een kaartje.",
+   "explanation": "The marked words of a card with their form without the marker.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/markeerders.py::Markeerders.uitleg_auto", "lines": [138]},
+    {
+     "caller": "tests/test_f2_frans.py::TestLijsten.test_elke_markeerder_of_valkuil_is_gekend",
+     "lines": [93, 95]
+    }
+   ]
+  }
+ ]
+}

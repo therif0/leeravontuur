@@ -13,6 +13,7 @@ Hoe je Frans typt (accenten, het lidwoord) staat bij [Frans typen](woordenschat.
 | **Au, à la, du, de la** | À en de samen met le, la, l' en les: *au cinéma*, *la porte du jardin*. Vanaf het 5de. |
 | **Petit, petite** | Het bijvoeglijk naamwoord past zich aan (petit, petite, petits, petites), en zijn plaats: vóór of ná het naamwoord. Vanaf het 5de. |
 | **À vélo, en été** | Vaste structuren: vervoer (*à vélo*, *en bus*), tijd (*en été*), avoir (*j'ai faim*), het weer en het uur, plaats. Vanaf het 5de. |
+| **De -e en de -s** | In een zin de woorden aanduiden met de -e van het vrouwelijk of de -s van het meervoud (klik, of `←` `→` en `spatie`; `Enter` = klaar). Vanaf het 5de. |
 | **Gemengd** | Alles van Lidwoorden en naamwoorden door elkaar, uit wat het kind al geoefend heeft (eerst een onderwerp hierboven oefenen). |
 
 Kies een onderwerp met `↑` `↓` en dan de manier van oefenen, zoals bij [elk onderwerp](../README.md#een-onderwerp-kiezen):
@@ -144,6 +145,30 @@ of vrouwelijk is. Elke foute keuze is een denkfout met een eigen uitleg, die het
 *(dezelfde als bij Le, la, un, une hierboven)*
 <!-- /auto -->
 
+## De -e en de -s
+
+Hoort de -e of de -s bij het woord zelf (*table*, *dans*), of zegt ze dat het woord vrouwelijk is (*une petite table*) of dat er meer dan één is (*les petits
+chats*)? Het kind duidt in een zin elk woord met zo'n markeerder aan en drukt op `Enter`. Eén woord vergeten of te veel is een fout, met een tweede kans.
+In het rapport staan de woorden die het kind aanduidde.
+
+**Per leerjaar**
+
+<!-- auto:leerlijn frans.lidwoorden.markeerders -->
+|  | 5de leerjaar | 6de leerjaar |
+|---|---|---|
+| **woorden en zinnen tot** | 5de leerjaar | 6de leerjaar |
+| **soorten vragen** | de -e van het vrouwelijk, de -s van het meervoud | idem |
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten frans.lidwoorden.markeerders -->
+- een woord aangeduid dat niet op -e (of -s) eindigt
+- een -e of -s aangeduid die bij het woord zelf hoort (une table, dans)
+- de uitgang van een werkwoord aangeduid (il mange, tu manges)
+- een markeerder overgeslagen (vaak het lidwoord: une, les, des)
+<!-- /auto -->
+
 ## Leerstof
 
 `S` in het menu toont de leerstof; tijdens het oefenen staat ze onderaan in het vak **Leerstof** (`PgUp` `PgDn`).
@@ -272,5 +297,23 @@ HET WEER EN HET UUR
 PLAATS
   à gauche, à droite, à la maison (thuis)
   à Bruxelles, à Liège · en Belgique, en France
+```
+<!-- /auto -->
+
+<!-- auto:spiekbrief frans.lidwoorden.markeerders -->
+```text
+Frans: de markeerders
+
+DE -E VAN HET VROUWELIJK
+  un → une, petit → petite, cousin → cousine
+  Zonder de -e blijft er een mannelijk woord over.
+  Geen markeerder: une table, le père, rouge
+  (die -e hoort bij het woord), il mange (werkwoord)
+
+DE -S VAN HET MEERVOUD
+  le chat → les chats, petit → petits
+  De -s staat er omdat er meer dan één is.
+  Geen markeerder: dans, sous, gris, la souris
+  (die -s hoort bij het woord), tu manges (werkwoord)
 ```
 <!-- /auto -->

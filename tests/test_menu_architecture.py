@@ -36,6 +36,7 @@ BEWAARD = {
     "frans.woordenschat.familie", "frans.woordenschat.thuis", "frans.woordenschat.tijd", "frans.woordenschat.school", "frans.woordenschat.lichaam", "frans.woordenschat.eten", "frans.woordenschat.vrije_tijd", "frans.woordenschat.weer",
     "frans.woordenschat.getallen", "frans.woordenschat.woordveld", "frans.lidwoorden.lidwoord", "frans.lidwoorden.deel",
     "frans.lidwoorden.samen", "frans.lidwoorden.bijvoeglijk", "frans.lidwoorden.structuren",
+    "frans.lidwoorden.markeerders",
     "frans.werkwoorden.etre_avoir", "frans.werkwoorden.er", "frans.werkwoorden.aller_faire", "frans.werkwoorden.wie",
     "frans.werkwoorden.tabel", "frans.werkwoorden.futur_proche", "frans.werkwoorden.passe_compose",
     "frans.werkwoorden.welke_tijd", "frans.werkwoorden.omzetten",

@@ -310,6 +310,8 @@ SOORTEN = {  # de interne namen van soorten vragen → leesbaar
     "frans.lidwoorden.deel.deel": "du, de la, de l', des", "frans.lidwoorden.deel.pas_de": "na pas en een hoeveelheid: de",
     "frans.lidwoorden.deel.aimer": "na aimer: le, la, les", "frans.lidwoorden.samen.a": "à + le … (au, aux)",
     "frans.lidwoorden.samen.de": "de + le … (du, des)", "frans.lidwoorden.bijvoeglijk.plaats": "vóór of na het naamwoord",
+    "frans.lidwoorden.markeerders.vrouwelijk": "de -e van het vrouwelijk",
+    "frans.lidwoorden.markeerders.meervoud": "de -s van het meervoud",
     "frans.lidwoorden.structuren.vervoer": "vervoer", "frans.lidwoorden.structuren.tijd": "tijd",
     "frans.lidwoorden.structuren.avoir": "met avoir", "frans.lidwoorden.structuren.weer": "het weer en het uur",
     "frans.lidwoorden.structuren.plaats": "plaats",

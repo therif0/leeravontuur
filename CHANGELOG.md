@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.14.0 — Meer Frans
+- **Meer dan 300 nieuwe vragen bij Frans**: *petit, petite*, *il, elle*, *moi, toi*, *quel, quelle*, *le, la, les*, zinnen bouwen, ontkennen, vragen
+  stellen en *Wat hoort er niet bij?*. Elk van die onderwerpen heeft nu minstens 60 verschillende vragen in het 5de en in het 6de.
+- **Nieuw: De -e en de -s** (Frans › Lidwoorden en naamwoorden). Klik in een zin de woorden aan met de -e van het vrouwelijk of de -s van het
+  meervoud. Let op: de -e van *table* hoort gewoon bij het woord.
+- **Voor de ouder of leraar:** duidt een kind woorden aan (ook bij *Hoofdletters en leestekens*), dan staan die woorden nu in het rapport. Vroeger
+  stonden er cijfers.
+
 ## 1.13.0 — Leesteksten voor het 4de leerjaar
 - **20 nieuwe teksten voor het 4de**: dino's onder de grond, de eerste trein van België, een papa die op het ei past, praten met je handen, hoe een
   bij honing maakt, wat een slurf kan, van cacaoboon tot praline, eerst de flits en dan de knal … Kort, met korte zinnen en een *Wist je dat?*.
