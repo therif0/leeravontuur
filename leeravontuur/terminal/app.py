@@ -495,8 +495,8 @@ class App:
         AvatarSchermen(self).hub()
 
     def winkel_uitleg(self):
-        nog = regelmaat.winkel_dicht(self.opslag, self.kind.id, self.inst)
-        return f"open na je dagdoel: nog {nog} min" if nog else "iets kopen met je punten"
+        dicht = regelmaat.winkel_dicht(self.opslag, self.kind.id, self.inst)
+        return dicht[0] if dicht else "iets kopen met je punten"
 
     def winkel(self):
         from .schermen.winkel import AvatarSchermen

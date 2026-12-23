@@ -38,6 +38,11 @@ STRAFFEN = {
 }
 
 
+# wanneer het kind in de winkel mag (ouder/leraar kiest); de punten tellen altijd verder
+WINKEL_OPEN, WINKEL_NA_DOEL, WINKEL_DICHT = "open", "doel", "dicht"
+WINKEL = {WINKEL_OPEN: "altijd open", WINKEL_NA_DOEL: "open na het dagdoel", WINKEL_DICHT: "dicht, de kast ook"}
+
+
 MAX_TITEL = 30   # de titel van de eigen tekst (Frans › Van buiten leren)
 
 
@@ -77,11 +82,12 @@ class Instellingen:
     # de korte check na 6 weken (kern/instaptoets.py): niet vóór deze dag opnieuw vragen (JJJJ-MM-DD, of "")
     check_later: str = ""
 
-    # regelmaat (kern/regelmaat.py): het dagdoel in minuten (0 = uit), vanaf welke dag het telt, en of de winkel pas
-    # opengaat als het gehaald is
+    # regelmaat (kern/regelmaat.py): het dagdoel in minuten (0 = uit), vanaf welke dag het telt, en wanneer de winkel
+    # open is (WINKEL; "" = nog niet gekozen)
     dagdoel: int = 20
     dagdoel_sinds: str = ""
-    winkel_na_doel: bool = False
+    winkel: str = ""
+    winkel_na_doel: bool = False  # 1.4.0–1.18.0; sinds 1.19.0 alleen nog gelezen om `winkel` in te vullen (regel 4)
 
     def leerjaar_voor(self, vak_id):
         """Het leerjaar voor dit vak: het eigen leerjaar van dat vak, anders het leerjaar van het kind."""
@@ -105,6 +111,8 @@ class Instellingen:
             self.typrichting = std.typrichting
         if self.winkel_straf not in STRAFFEN:
             self.winkel_straf = std.winkel_straf
+        if self.winkel not in WINKEL:
+            self.winkel = WINKEL_NA_DOEL if self.winkel_na_doel is True else WINKEL_OPEN
         if self.gemengd_themas is not None and not (isinstance(self.gemengd_themas, list) and
                                                      all(isinstance(t, str) for t in self.gemengd_themas)):
             self.gemengd_themas = None
@@ -150,6 +158,15 @@ class Instellingen:
             if not isinstance(getattr(self, veld), bool):
                 setattr(self, veld, getattr(std, veld))
         return self
+
+
+def zet_klas(inst, aan):
+    """De klasstand, voor een klas of een coach: de avatar blijft, maar zonder winkelen en zonder beweging. Uit = de
+    winkel weer open en de beweging terug."""
+    inst.winkel = WINKEL_DICHT if aan else WINKEL_OPEN
+    inst.animaties = not aan
+    if aan:
+        inst.avatar = True
 
 
 def pad():

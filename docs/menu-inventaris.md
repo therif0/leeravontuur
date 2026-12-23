@@ -21,7 +21,8 @@ Toetsen in de nieuwe onderwerpenlijst: **Enter** reeks van 10 · **V** vrij oefe
 - [x] Kinderen › kind › Leerjaar
 - [x] Kinderen › kind › Timer zichtbaar voor het kind
 - [x] Kinderen › kind › Pincode bij het starten (nieuw / weghalen)
-- [x] Kinderen › kind › Dagdoel en winkel (dagdoel, winkel na het dagdoel, 2x een foute som)
+- [x] Kinderen › kind › Dagdoel en winkel (dagdoel, de winkel: open, na het dagdoel of dicht, 2x een foute som)
+- [x] Kinderen › Voor een klas (de klasstand voor alle kinderen)
 - [x] Kinderen › kind › Gegevens exporteren
 - [x] Kinderen › kind › Alles van dit kind wissen
 - [x] Punten: logboek, B bonus geven

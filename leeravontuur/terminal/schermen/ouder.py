@@ -4,7 +4,7 @@ import curses
 import textwrap
 from datetime import date
 
-from ...kern import (feedback, foutlog, klok, leerjaren, licentie, rapporten, reeks, regelmaat, stopslot,
+from ...kern import (feedback, foutlog, instellingen, klok, leerjaren, licentie, rapporten, reeks, regelmaat, stopslot,
                      wachtwoord)
 from ...kern import gebruikslog as GL
 from ...kern import voor_jou as VJ
@@ -36,6 +36,13 @@ def gemengd_waarde(inst):
     gekozen = [t for t in gekozen if t in namen]
     tekst = namen_tekst(namen, gekozen) if len(gekozen) <= 2 else f"{len(gekozen)} thema's"
     return f"{reeks.STANDEN[stand]}: {tekst}"
+
+
+def volgende(keuzes, nu):
+    """De keuze na deze (en na de laatste weer de eerste)."""
+    rij = list(keuzes)
+    return rij[(rij.index(nu) + 1) % len(rij)]
+
 
 class Ouderdeel:
     def __init__(self, app):
@@ -163,15 +170,18 @@ class Ouderdeel:
                                           for r in regels],
                            [("Enter", "ok", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
 
-    def kies_kind(self, kr, vraag):
+    def kies_kind(self, kr, vraag, erbij=()):
+        """Een kind uit de lijst, of None (Esc). erbij = nog keuzes onder de kinderen: dan komt hun nummer terug."""
         kinderen = self.o.kinderen()
         if not kinderen:
             self.melding("Kinderen", ["Er zijn nog geen kinderen. Een kind maakt zijn account bij de start aan."])
             return None
         k = self.s.menu(kr, vraag, [(k.naam, leerjaren.NAMEN[k.leerjaar]
                                      + (" · op slot" if stopslot.heeft_slot(self.o, k.id) else ""))
-                                    for k in kinderen])
-        return None if k is None else kinderen[k]
+                                    for k in kinderen] + list(erbij))
+        if k is None:
+            return None
+        return kinderen[k] if k < len(kinderen) else k - len(kinderen)
 
     def lijst(self, kr, titel, items, sel=0, melding=""):
         """Een lijst 'naam: waarde' om te wijzigen. Geeft de gekozen index of None (Esc)."""
@@ -625,10 +635,31 @@ class Ouderdeel:
     def kinderen(self):
         kr = KR + ["Kinderen"]
         while True:
-            kind = self.kies_kind(kr, "Welk kind?")
+            kind = self.kies_kind(kr, "Welk kind?", [("Voor een klas", "één keuze voor alle kinderen")])
             if kind is None:
                 return
-            self.kind_beheren(kr, kind)
+            if kind == 0:
+                self.voor_een_klas(kr + ["Voor een klas"])
+            else:
+                self.kind_beheren(kr, kind)
+
+    def voor_een_klas(self, kr):
+        """De klasstand (kern/instellingen.zet_klas) voor alle kinderen samen, aan of uit."""
+        k = self.s.menu(kr, "Voor alle kinderen samen:", [
+            ("Klasstand aan", "avatar blijft, winkel en kast dicht, geen beweging"),
+            ("Klasstand uit", "winkel altijd open, beweging terug")], info=[
+                "De punten tellen altijd verder. Per kind aanpassen kan daarna nog.",
+                "Komt er later een kind bij? Kies dit dan nog eens."])
+        if k is None:
+            return
+        kinderen = self.o.kinderen()
+        for kind in kinderen:
+            inst = self.o.instellingen_van(kind.id)
+            instellingen.zet_klas(inst, k == 0)
+            self.o.bewaar_instellingen(kind.id, inst)
+        self.app.herlaad_kind()
+        n = len(kinderen)
+        self.melding("Voor een klas", [f"✔ Klasstand {'aan' if k == 0 else 'uit'} voor {n} {'kind' if n == 1 else 'kinderen'}."])
 
     def kind_beheren(self, kr, kind):
         sel, melding = 0, ""
@@ -691,7 +722,9 @@ class Ouderdeel:
     @staticmethod
     def dagdoel_waarde(inst):
         uit = f"{inst.dagdoel} minuten per dag" if inst.dagdoel else "geen dagdoel"
-        return uit + (" · winkel daarna open" if inst.dagdoel and inst.winkel_na_doel else "")
+        winkel = {instellingen.WINKEL_NA_DOEL: " · winkel daarna open" if inst.dagdoel else "",
+                  instellingen.WINKEL_DICHT: " · winkel dicht"}
+        return uit + winkel.get(inst.winkel, "")
 
     def dagdoel_en_winkel(self, kr, kind):
         """Hoeveel minuten per dag, of de winkel daarop wacht, en wat er gebeurt bij een foute som in de winkel."""
@@ -704,7 +737,7 @@ class Ouderdeel:
         while True:
             inst = self.o.instellingen_van(kind.id)
             items = [("Dagdoel", regelmaat.keuze_tekst(inst.dagdoel)),
-                     ("Winkel pas na het dagdoel", "ja" if inst.winkel_na_doel else "nee"),
+                     ("De winkel", instellingen.WINKEL[inst.winkel]),
                      ("Winkel: 2x een foute som", STRAFFEN[inst.winkel_straf])]
             sel = self.lijst(kr, f"Dagdoel en winkel van {kind.naam}", items, sel, uitleg[0 if sel is None else sel])
             if sel is None:
@@ -715,10 +748,9 @@ class Ouderdeel:
                 if k is not None:
                     regelmaat.zet_doel(inst, regelmaat.KEUZES[k])
             elif sel == 1:
-                inst.winkel_na_doel = not inst.winkel_na_doel
+                inst.winkel = volgende(instellingen.WINKEL, inst.winkel)
             else:
-                straffen = list(STRAFFEN)
-                inst.winkel_straf = straffen[(straffen.index(inst.winkel_straf) + 1) % len(straffen)]
+                inst.winkel_straf = volgende(STRAFFEN, inst.winkel_straf)
             self.o.bewaar_instellingen(kind.id, inst)
 
     # ---- leerjaar en niveau (stap 3, kern/voorstel.py) -----------------------------------------

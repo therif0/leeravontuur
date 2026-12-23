@@ -1,6 +1,10 @@
 # Avatar en winkel: de ouder (of de leerkracht) beslist
 
-**Status:** idee, niet dringend (4/12/2026). Wacht op de keuzes van de ontwikkelaar; daarna "actie".
+**Status:** afgewerkt: gebouwd in 1.4.0 (de winkel na het dagdoel) en 1.19.0 (de winkel dicht, de klasstand). Vaste dagen en uren: pas als een
+school erom vraagt.
+
+**Zo is het geworden:** de keuze staat bij *Kinderen › kind › Dagdoel en winkel*, en *Voor een klas* onderaan *Kinderen*. "Avatar tonen" bleef bij
+Weergave, en het dagdoel telt minuten (1.4.0). In het hoofdmenu blijft de winkel kiesbaar, met de reden waarom ze dicht is.
 
 ## Waarom
 Leerkrachten vinden de avatar en de winkel tegenstrijdig met "zonder afleiding" (het motto). Ze willen het kunnen

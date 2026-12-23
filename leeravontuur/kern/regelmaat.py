@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 
 from . import klok
+from .instellingen import WINKEL_DICHT, WINKEL_NA_DOEL
 
 KEUZES = (0, 10, 20, 30, 40)   # minuten per dag (0 = uit)
 STANDAARD = 20
@@ -129,12 +130,22 @@ def regel(w):
     return uit
 
 
+BLIJVEN = "Je punten blijven staan."
+
+
 def winkel_dicht(opslag, kind_id, inst):
-    """Ouder/leraar koos: de winkel gaat pas open na het dagdoel. Geeft hoeveel minuten nog, of 0 (open)."""
-    if not (inst.winkel_na_doel and inst.dagdoel):
-        return 0
+    """Waarom de winkel nu dicht is: (kort voor het hoofdmenu, [regels in de winkel]), of None als ze open is. Ouder/
+    leraar kiest: altijd open, pas na het dagdoel, of dicht."""
+    if inst.winkel == WINKEL_DICHT:
+        return "nu dicht, je punten blijven staan", ["Je ouder of leraar deed de winkel dicht.", BLIJVEN]
+    if inst.winkel != WINKEL_NA_DOEL or not inst.dagdoel:
+        return None
     w = week(opslag, kind_id, inst)
-    return max(0, w.doel - w.minuten)
+    nog = w.doel - w.minuten
+    if nog <= 0:
+        return None
+    return f"open na je dagdoel: nog {nog} min", [
+        f"Ze gaat open als je dagdoel gehaald is: nog {nog} {'minuut' if nog == 1 else 'minuten'}.", BLIJVEN]
 
 
 def rapport_weken(opslag, kind_id, van, tot):

@@ -127,11 +127,8 @@ class AvatarSchermen:
     def winkel(self, kr=None):
         """De winkel; ook rechtstreeks vanuit het hoofdmenu (dan met kr = [Leeravontuur, Winkel])."""
         kr = kr or [HOOFD, "Mijn avatar", "Winkel"]
-        nog = regelmaat.winkel_dicht(self.app.opslag, self.app.kind.id, self.app.inst)
-        if nog:
-            self.s.menu(kr, "De winkel is nog dicht.", [("Terug", "")],
-                        info=[f"Ze gaat open als je dagdoel gehaald is: nog {nog} {'minuut' if nog == 1 else 'minuten'}.",
-                              "Je punten blijven staan."])
+        if dicht := regelmaat.winkel_dicht(self.app.opslag, self.app.kind.id, self.app.inst):
+            self.s.menu(kr, "De winkel is nu dicht.", [("Terug", "")], info=dicht[1])
             return
         while True:
             categorieen = list(W.CATEGORIEEN.items())
@@ -294,6 +291,10 @@ class AvatarSchermen:
     def kast(self):
         s = self.s
         kr = [HOOFD, "Mijn avatar", "Kast"]
+        if self.app.inst.winkel == instellingen.WINKEL_DICHT:
+            s.menu(kr, "De kast is nu dicht.", [("Terug", "")],
+                   info=["Je ouder of leraar deed de winkel en de kast dicht.", "Je avatar blijft zoals hij is."])
+            return
         lagen = list(W.LAGEN)
         sel = 0
         knoppen = [("↑↓", "laag", None), ("←→", "wisselen", None), ("B", "bewaren", ord("b")),

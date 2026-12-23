@@ -52,6 +52,7 @@ Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
 | [x] | 🌍 | **1.17** Frans: uit het geheugen schrijven en een tekst aanvullen (#168) | |
 | [x] | 🧒 | **1.18** Taal: het taaldossier, een kort verhaal ontleden en in de verleden tijd zetten (#157) | |
 | [x] | | Wiskunde, de extra's van het rasterveld (#128): waren al gebouwd in 0.54.0 | [wiskunde](wiskunde/README.md) |
+| [x] | 🌍 | **1.19** de winkel dicht en de klasstand, voor scholen en coaches | [avatar-ouders](afgewerkt/avatar-ouders.md) |
 | [ ] | | **nakijkronde 4** | |
 
 Een fout die het kind merkt, gaat altijd voor.
