@@ -21,7 +21,7 @@ def voorstel(soort, titel, leerjaar, regels, kinderen=()):
     else:
         over = max(over, M.AANWIJZING_VANAF * len(los))
         aantal = {r: _eerlijk(over, len(los), i) for i, r in enumerate(los)}
-    regels = [replace(r, aantal=vast.get(r) or _past(r, leerjaar, aantal[r])) for r in regels]
+    regels = [replace(r, aantal=vast[r]) if r in vast else zoveel(r, leerjaar, aantal[r]) for r in regels]
     m = M.Matrijs(titel, soort, leerjaar, tuple(regels), None, s.delen)
     return replace(m, limiet=raming.tijdslimiet(raming.van_matrijs(m, kinderen))) if s.limiet else m
 
@@ -32,11 +32,14 @@ def verdeel(n, regel, leerjaar):
     return tuple((i, k) for i, k in ((M.MAKKELIJK, makkelijk), (M.NORMAAL, n - makkelijk)) if k)
 
 
-def _past(regel, leerjaar, n):
-    """Zoveel vragen als gevraagd, of minder als het onderwerp er niet zoveel verschillende heeft."""
-    while n and M.tekort(replace(regel, aantal=verdeel(n, regel, leerjaar)), leerjaar) is not None:
+def zoveel(regel, leerjaar, n):
+    """De regel met n vragen (of teksten), of minder als het onderwerp er niet zoveel verschillende heeft; zonder aantal als er geen zijn."""
+    while n:
+        r = replace(regel, aantal=((M.NORMAAL, n),) if M.is_tekst(regel) else verdeel(n, regel, leerjaar))
+        if M.tekort(r, leerjaar) is None:
+            return r
         n -= 1
-    return verdeel(n, regel, leerjaar)
+    return replace(regel, aantal=())
 
 
 def _eerlijk(totaal, delen, plaats):

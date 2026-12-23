@@ -5,12 +5,14 @@
 ## Hervatten (na een compact: lees eerst dit)
 - **Klaar:** E1 (1.26.0, de kern), E2 (1.27.0, branch `toetsen-e2`: het kind maakt een toets), E3 (1.28.0, branch `toetsen-e3`: tijd en toezicht) en
   E4 (1.29.0, branch `toetsen-e4`: de leraar maakt een toets), E5 (1.30.0, branch `toetsen-e5`: het verslag), E6 (1.31.0, branch `toetsen-e6`: delen), E7
-  (1.32.0, branch `toetsen-e7`: de klas), E8 (1.33.0, branch `toetsen-e8`: de andere aanpassingen).
-- **Nu:** E9 (automatisch samenstellen), branch `toetsen-e9` op `toetsen-e8`. E10 vraagt echte kinderen.
+  (1.32.0, branch `toetsen-e7`: de klas), E8 (1.33.0, branch `toetsen-e8`: de andere aanpassingen), E9 (1.34.0, branch `toetsen-e9`: automatisch
+  samenstellen).
+- **Nu:** alles tot en met E9 is gebouwd. Alleen E10 blijft, en die vraagt echte kinderen: laat er een paar een toets maken en leg hun tijd naast de raming.
+  Zit ze er meer dan 20 % naast, dan nieuwe waarden in `raming.py`. Pas daarna verhuist dit bestand naar `werk/afgewerkt/`.
 - **Bewijs:** `python3 -m unittest tests.test_toets_kern`, en 1000 toetsen per leerjaar met `LEERAVONTUUR_TOETSEN=1000` ervoor. E2:
   `tests.test_toets_afname`, lang met `LEERAVONTUUR_AAP_RONDES=20` ervoor. E3: `tests.test_toets_toezicht`, een test per rij van de 2 tabellen.
   E4: `tests.test_toets_bouwer`. E5: `tests.test_toets_verslag`. E6: `tests.test_toets_delen`. E7: `tests.test_toets_klas`. E8:
-  `tests.test_toets_aanpassing`.
+  `tests.test_toets_aanpassing`. E9: `tests.test_toets_automatisch`.
 - **Valkuilen:** een toets hangt nooit af van wat een kind deed; het toeval komt altijd uit het startgetal, nooit uit `random` zelf.
 
 ## Waarom

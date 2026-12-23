@@ -9,7 +9,6 @@ from datetime import timedelta
 
 from .. import klok
 from ..rapporten import SNEL
-from ..wiskunde import eenheden as E
 from . import afdruk
 from . import matrijs as M
 from . import raming as R
@@ -39,18 +38,12 @@ def kind_van(opslag, kind, regels):
     sinds = (klok.nu() - timedelta(days=DEZE_WEEK - 1)).date().isoformat()
     alle, tijden, geoefend, gezien = opslag.antwoorden(kind.id), {}, set(), set()
     for r in regels:
-        mijn = [a for a in alle if a["vaardigheid"] == r.vaardigheid and r.maat in ("", _maat(a["sleutel"]))]
+        mijn = [a for a in alle if a["vaardigheid"] == r.vaardigheid and r.maat in ("", M.maat_van(a["sleutel"]))]
         if mijn:
             geoefend.add((r.vaardigheid, r.maat))
         tijden[r.vaardigheid, r.maat] = R.eigen_tijd([a["tijd_ms"] or 0 for a in mijn if a["modus"] not in SNEL])
         gezien.update(a["sleutel"] for a in mijn if a["dag"] >= sinds)
     return Kind(kind.naam, tijden, geoefend, set(opslag.instellingen_van(kind.id).niet_geleerd), gezien)
-
-
-def _maat(sleutel):
-    """Bij welke maat hoort deze omzetting? (l en dl: inhoud, ook al staan ze ook bij volume)"""
-    van = (E.onderwerp_van_sleutel(sleutel) or "").split(">")[0]
-    return next((m for m, eenheden in E.EENHEDEN.items() if van in eenheden), None)
 
 
 # ---- de controles ----------------------------------------------------------------------------------------------

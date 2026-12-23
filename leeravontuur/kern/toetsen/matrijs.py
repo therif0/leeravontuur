@@ -113,6 +113,12 @@ def onderwerp(regel, jaar):
     return E.Maten(_maten(regel, jaar)) if is_maten(regel) else ONDERWERPEN[regel.vaardigheid]
 
 
+def maat_van(sleutel):
+    """Bij welke maat hoort deze omzetting? (l en dl: inhoud, ook al staan ze ook bij volume)"""
+    van = (E.onderwerp_van_sleutel(sleutel) or "").split(">")[0]
+    return next((m for m, eenheden in E.EENHEDEN.items() if van in eenheden), None)
+
+
 def _leerstof(regel, jaar):
     """Wat het kind in dit leerjaar bij dit onderwerp leert (om te vergelijken), of None als het er niet bestaat."""
     if not is_maten(regel):

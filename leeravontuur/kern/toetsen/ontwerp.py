@@ -14,12 +14,13 @@ from datetime import datetime
 from .. import klok, reeks
 from ..bewaarvorm import Onleesbaar, pak, pak_uit
 from ..herhaling import BEHEERST
+from . import automatisch
 from . import controles as C
 from . import matrijs as M
 from . import publicatie as PB
 from . import raming as R
 from . import recept
-from .voorstel import verdeel, voorstel
+from .voorstel import verdeel, voorstel, zoveel
 
 ONTWERP = "toetsontwerp"
 NAKIJKEN = 3                  # de stap van de bouwer waar de vragen er zijn; een variant B begint daar
@@ -84,14 +85,14 @@ class Ontwerp:
         self.regels = tuple(al.get((r.vaardigheid, r.maat)) or self._erbij(r) for r in regels)
 
     def _erbij(self, regel):
-        return voorstel("toets", "", self.leerjaar, [replace(regel, aantal=())]).regels[0] if M.is_tekst(regel) else self._zoveel(
-            regel, M.AANWIJZING_VANAF)
+        return voorstel("toets", "", self.leerjaar, [replace(regel, aantal=())]).regels[0] if M.is_tekst(regel) else zoveel(
+            regel, self.leerjaar, M.AANWIJZING_VANAF)
 
-    def _zoveel(self, regel, n):
-        """n vragen, of zoveel verschillende als er zijn."""
-        while n and M.tekort(r := replace(regel, aantal=verdeel(n, regel, self.leerjaar)), self.leerjaar) is not None:
-            n -= 1
-        return r if n else replace(regel, aantal=())
+    def kies_automatisch(self, opslag, kinderen, stof, minuten):
+        """Het programma kiest de onderwerpen uit stof. False als de kinderen er nog niets van oefenden: dan komt het uit het leerjaar."""
+        keuze = automatisch.kies(opslag, kinderen, stof, self.soort, self.leerjaar, minuten, self.zaad)
+        self.regels, self.toets = keuze.regels, None
+        return keuze.geoefend
 
     def zet(self, i, wat, erbij):
         """Eén meer of minder in regel i. wat = VRAGEN (verdeeld over Makkelijk en Normaal), PUNTEN of een niveau.
@@ -280,7 +281,5 @@ def stand(opslag, kinderen, regel):
 def _stand(opslag, kind, regel):
     if regel.menu in opslag.instellingen_van(kind.id).niet_geleerd:
         return NIET_GELEERD
-    if regel.maat:    # de maten delen één vaardigheid
-        return GEOEFEND if C.kind_van(opslag, kind, [regel]).geoefend else NIET_GEZIEN
-    st = reeks.stand(opslag, kind.id, regel.vaardigheid)
+    st = automatisch.stand_van(opslag, kind, regel)
     return NIET_GEZIEN if st is None else KENT if st[0] in (BEHEERST, reeks.FRIS) else GEOEFEND
