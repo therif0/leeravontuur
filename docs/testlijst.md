@@ -3,7 +3,11 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.17.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.18.0.
+
+## 0t. Nieuw in 1.18.0 (± 5 minuten, met het kind)
+- [ ] **Taal › Zinsontleding › Taaldossier:** kies een verhaal en doe de reeks. Lijkt het op het taaldossier van school?
+- [ ] Duid eens maar een stuk van het onderwerp aan (*uil* in plaats van *de oude uil*): helpt de melding?
 
 ## 0s. Nieuw in 1.17.0 (± 10 minuten, met het kind)
 - [ ] **Frans › Lezen en vertalen › Uit het geheugen:** doe een reeks. Begrijpt het kind vanzelf dat de zin verdwijnt? Zijn de zinnen niet te lang?

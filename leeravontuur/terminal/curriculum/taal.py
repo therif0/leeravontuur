@@ -8,6 +8,7 @@ from ...kern.taal import bijzondere_vormen as BV
 from ...kern.taal import lezen as LZ
 from ...kern.taal import schrijven as SC
 from ...kern.taal import spelling as SP
+from ...kern.taal import taaldossier as TD
 from ...kern.taal import werkwoorden as WW
 from ...kern.taal import woordenboek as WB
 from ...kern.taal import woordenschat as WD
@@ -37,6 +38,10 @@ TAAL = Vak("taal", "Taal", (
         oefenaar("zinsontleding.soorten", "Soorten zinnen", ZB.SOORTEN_ZINNEN, ZINSONTLEDING, "Soorten zinnen"),
         oefenaar("zinsontleding.bouwen", "Zin bouwen", ZB.ZIN_BOUWEN, ZINSONTLEDING, "Zin bouwen"),
         oefenaar("zinsontleding.verbinden", "Zinnen verbinden", SC.ZINNEN_VERBINDEN, ZINSONTLEDING, "Zinnen verbinden"),
+        Onderwerp("taal.zinsontleding.taaldossier", TD.TAALDOSSIER.naam,
+                  {"reeks": M.oefenaar(TD.TAALDOSSIER.id, "reeks", ZINSONTLEDING)},
+                  Spiekbrief(TD.TAALDOSSIER.naam, M.spiek_oefenaar(TD.TAALDOSSIER.id)), (TD.TAALDOSSIER.id,),
+                  "een verhaal zoals in het taaldossier van school", gemengd=False),
         gemengd_onderwerp("taal.zinsontleding", "Zinsontleding"),
     ), "zinsdelen, soorten zinnen, zin bouwen, verbinden"),
     Domein("taal.werkwoordspelling", WERKWOORDSPELLING, (

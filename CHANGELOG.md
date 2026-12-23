@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.18.0 — Het taaldossier
+- **Nieuw bij Zinsontleding: Taaldossier.** Een kort verhaal van vijf zinnen, zoals het taaldossier van school. Per zin duid je het onderwerp, de
+  persoonsvorm of de bijvoeglijke naamwoorden aan, en daarna zet je de zin in de verleden tijd. Je kiest zelf je verhaal; 24 verhalen, en doe je
+  een verhaal nog eens, dan krijg je andere vragen.
+
 ## 1.17.0 — Frans: onthouden en aanvullen
 - **Nieuw: Uit het geheugen** (Frans › Lezen en vertalen). Lees een Franse zin, onthoud hem en typ hem. De zin verdwijnt pas als je begint te
   typen, dus je leest op je eigen tempo. Fout? Dan mag je nog eens kijken.

@@ -12,6 +12,7 @@ klad: `Tab` wisselt hier tussen stap voor stap en alles in één keer.
 | **Soorten zinnen** | Mededelend, vragend, uitroepend of gebiedend; vanaf het 5de ook enkelvoudig of samengesteld, *niet* of *geen*, en een bevel maken. |
 | **Zin bouwen** | De stukken van een zin in de juiste volgorde zetten, en de verplaatsproef. |
 | **Zinnen verbinden** | Het voegwoord of signaalwoord dat past; vanaf het 5de twee zinnen tot één zin maken. |
+| **Taaldossier** | Een kort verhaal zoals in het taaldossier van school: per zin iets aanduiden, dan de persoonsvorm in de verleden tijd. |
 | **Gemengd** | Alles van Zinsontleding door elkaar, uit wat het kind al geoefend heeft (eerst een onderwerp hierboven oefenen). |
 
 Kies een onderwerp met `↑` `↓` en dan de manier van oefenen, zoals bij [elk onderwerp](../README.md#een-onderwerp-kiezen):
@@ -169,6 +170,35 @@ bepaling, nwg = naamwoordelijk gezegde, vd = voltooid deelwoord.
 - na want, maar, en, dus de pv naar achteren geschoven
 - er geen één zin van gemaakt (een punt in het midden)
 - na een bijzin vooraan niet meteen de pv gezet
+<!-- /auto -->
+
+## Taaldossier
+
+Een kort verhaal van vijf zinnen, zoals het taaldossier van school (vanaf het 4de). Het kind kiest zelf een verhaal; een reeks is één verhaal,
+met twee vragen per zin:
+
+- **Aanduiden:** het hele onderwerp, de persoonsvorm of alle bijvoeglijke naamwoorden. Met `←` `→` ga je van woord naar woord, met de spatiebalk
+  (of een klik) duid je aan of weer af, met `Enter` ben je klaar.
+- **De verleden tijd:** typ de persoonsvorm van dezelfde zin in de verleden tijd.
+
+Doet het kind een verhaal nog eens, dan duidt het in elke zin iets anders aan.
+
+**Per leerjaar**
+
+<!-- auto:leerlijn taal.zinsontleding.taaldossier -->
+|  | 4de leerjaar | 5de leerjaar | 6de leerjaar | 1ste middelbaar |
+|---|---|---|---|---|
+| **leerjaren** | 4 | 5 | 6 | + 5 |
+<!-- /auto -->
+
+**Herkende denkfouten**
+
+<!-- auto:denkfouten taal.zinsontleding.taaldossier -->
+- van het onderwerp maar een stuk aangeduid (uil in plaats van de oude uil)
+- een ander zinsdeel of een ander woord aangeduid dan gevraagd
+- een bijvoeglijk naamwoord overgeslagen
+- de persoonsvorm in de tegenwoordige tijd laten staan
+- een sterk werkwoord als een zwak geschreven, of omgekeerd (loopte)
 <!-- /auto -->
 
 ## Leerstof
@@ -332,5 +362,31 @@ SIGNAALWOORDEN
   besluit:       samengevat
   Reden = waarom het gebeurt.
   Gevolg = wat er daarna van komt.
+```
+<!-- /auto -->
+
+**Taaldossier**
+
+<!-- auto:spiekbrief taal.zinsontleding.taaldossier -->
+```text
+Taaldossier
+
+HET ONDERWERP
+  Wie of wat doet het? Neem alle woorden samen.
+    De kleine jongen fluit. → de kleine jongen
+
+DE PERSOONSVORM
+  Maak een vraag: de persoonsvorm komt vooraan.
+    Fluit de kleine jongen? → fluit
+
+HET BIJVOEGLIJK NAAMWOORD
+  Zegt hoe iets of iemand is.
+    een gele paraplu → geel, dus: gele
+  Niet: mijn, elke, drie.
+
+NAAR DE VERLEDEN TIJD
+  Zet ‘gisteren’ vooraan en luister.
+  Andere klank: fluit → floot.
+  Zelfde klank: stam + te(n) of de(n), 't kofschip.
 ```
 <!-- /auto -->

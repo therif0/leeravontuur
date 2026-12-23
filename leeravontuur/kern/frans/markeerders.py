@@ -11,8 +11,8 @@ Elk woord van de zin dat op die letter eindigt, staat in een van de twee (tests/
 
 from ..onderwerp import Vraag
 from ..taal import spelling as SP
+from ..taal.aanduiden import Aanduiden, posities, zin_van
 from ..taal.werkwoorden import Stap
-from ..taal.zinnen import LT, Woord, Zin
 from . import taalniveau as T
 from .kaartjes import FransKaartjes
 
@@ -39,7 +39,7 @@ def zonder(k):
     return k["mannelijk"] if k["soort"] == "vrouwelijk" else k["enkelvoud"]
 
 
-class Markeerders(FransKaartjes):
+class Markeerders(Aanduiden, FransKaartjes):
     id = "frans.lidwoorden.markeerders"
     naam = "De -e en de -s"
     omschrijving = "de markeerders van het vrouwelijk en het meervoud aanduiden in een zin"
@@ -47,8 +47,6 @@ class Markeerders(FransKaartjes):
     prefix = "mk"
     denkfouten = DENKFOUTEN
     DENKFOUT_TEKST = TEKST
-    alleen_zin = True        # het werk is de zin zelf (terminal/spellingstappen.py)
-    na_kop = "Zo is het juist:"
     TIPS = {
         "vrouwelijk": ["Zoek eerst alle woorden die op een -e eindigen.",
                        "Haal de -e weg. Blijft er een goed mannelijk woord over (grande → grand)? Dan is het een markeerder."],
@@ -79,14 +77,10 @@ class Markeerders(FransKaartjes):
 
     def vraag(self, k, rng):
         d = {"onderwerp": f"{self.prefix}/{k['id']}", "id": k["id"], "soort": k["soort"], "vorm": "aanduiden"}
-        zin = Zin([Woord(t, LT if lt else None) for t, lt in SP.stukken(k["zin"])], [])
-        v = Vraag(self.id, f"{self.id}:{d['onderwerp']}", zin.tekst, self._posities(k, k["juist"]), "", d,
+        zin = zin_van(k["zin"])
+        v = Vraag(self.id, f"{self.id}:{d['onderwerp']}", zin.tekst, posities(k["zin"], k["juist"]), "", d,
                   invoer="spellingstappen", model=zin, verwacht_tekst=", ".join(k["juist"]))
         return T.zet_talen(v, {})
-
-    @staticmethod
-    def _posities(k, woorden):
-        return SP.hl_antwoord(i for i, (t, lt) in enumerate(SP.stukken(k["zin"])) if not lt and t in woorden)
 
     def stappen(self, v, direct=False):
         soort = v.data["soort"]
@@ -102,29 +96,19 @@ class Markeerders(FransKaartjes):
         k = self.k(v)
         return [(t, not lt and t in k["juist"]) for t, lt in SP.stukken(k["zin"])]
 
-    @staticmethod
-    def gemerkt(tekst):
-        return tekst
-
     def gegeven_tekst(self, v, getypt):
-        """De aangeduide woorden (zo staan ze in het rapport)."""
-        return ", ".join(v.model.woorden[i].tekst for i in sorted(SP.hl_posities(getypt)) if i < len(v.model.woorden))
+        return self.aangeduid_tekst(v, getypt)
 
-    # ---- nakijken: de posities van de woorden ("0 1 4"), of de woorden zelf (het rapport) ------------------------
     def lees_vraag(self, v, tekst):
-        t = (tekst or "").strip()
-        if t and not all(c.isdigit() or c.isspace() for c in t):
-            return self._posities(self.k(v), t.replace(",", " ").split()) or None
-        return t or None
+        return self.lees_aangeduid(v, tekst)
 
     def nakijken(self, v, getal):
-        return bool(getal) and SP.hl_posities(getal) == SP.hl_posities(v.antwoord)
+        return self.is_juist_aangeduid(v, getal)
 
     def diagnose(self, v, getal):
         if self.nakijken(v, getal):
             return None
-        k, toks = self.k(v), SP.stukken(v.tekst)
-        te_veel = [toks[p][0] for p in sorted(SP.hl_posities(getal) - SP.hl_posities(v.antwoord)) if p < len(toks)]
+        k, te_veel = self.k(v), self.te_veel(v, getal)
         if not te_veel:
             code = "fr_mark_vergeten"
         elif any(t not in k["valkuil"] for t in te_veel):

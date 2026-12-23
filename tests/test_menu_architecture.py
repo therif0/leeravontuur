@@ -32,7 +32,7 @@ BEWAARD = {
     "taal.spelling.eindletters", "taal.spelling.ei_au", "taal.spelling.doffe_klank",
     "taal.spelling.hoofdletters", "taal.spelling.tekens", "taal.spelling.leenwoorden",
     "taal.woordenschat.synoniemen", "taal.woordenschat.woorden_maken", "taal.woordenschat.uitdrukkingen",
-    "taal.woordenschat.taal_en_mensen", "taal.zinsontleding.soorten", "taal.zinsontleding.bouwen", "taal.lezen.teksten", "taal.lezen.tekstsoorten", "taal.zinsontleding.verbinden", "taal.lezen.ordenen", "taal.woordenschat.woordenboek",
+    "taal.woordenschat.taal_en_mensen", "taal.zinsontleding.soorten", "taal.zinsontleding.bouwen", "taal.zinsontleding.taaldossier", "taal.lezen.teksten", "taal.lezen.tekstsoorten", "taal.zinsontleding.verbinden", "taal.lezen.ordenen", "taal.woordenschat.woordenboek",
     "frans.woordenschat.familie", "frans.woordenschat.thuis", "frans.woordenschat.tijd", "frans.woordenschat.school", "frans.woordenschat.lichaam", "frans.woordenschat.eten", "frans.woordenschat.vrije_tijd", "frans.woordenschat.weer",
     "frans.woordenschat.getallen", "frans.woordenschat.woordveld", "frans.lidwoorden.lidwoord", "frans.lidwoorden.deel",
     "frans.lidwoorden.samen", "frans.lidwoorden.bijvoeglijk", "frans.lidwoorden.structuren",

@@ -3,7 +3,7 @@
 **Status:** in aanbouw ("actie" voor alles wat gepland of geparkeerd is, de ontwikkelaar, 22/12/2026).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** 1.18, Wiskunde (#128). Windows voor scholen wacht op de test en de keuzes van de ontwikkelaar. Daarna de rij hieronder, van boven naar onder.
+- **Nu:** nakijkronde 4. Windows voor scholen wacht op de test en de keuzes van de ontwikkelaar. Daarna de rij hieronder, van boven naar onder.
 - **Wat klaar is**, staat afgevinkt in de rij, met het nummer van de pull request.
 
 ## Waarvoor we het doen
@@ -50,7 +50,9 @@ Na elke 3 versies komt een ronde die alleen nakijkt en opruimt.
 | wacht | 🌍 | Windows voor scholen: het installatieprogramma en de uitrolgids (eerst de test op een echte Windows-computer en de keuzes) | [windows-scholen](windows-scholen.md) |
 | [x] | 🧒 | **1.16** Taal: scheidbare werkwoorden en het bijvoeglijk voltooid deelwoord (#157) | |
 | [x] | 🌍 | **1.17** Frans: uit het geheugen schrijven en een tekst aanvullen (#168) | |
-| [ ] | 🌍 | **1.18** Wiskunde: wat overblijft van het rasterveld (#128) | |
+| [x] | 🧒 | **1.18** Taal: het taaldossier, een kort verhaal ontleden en in de verleden tijd zetten (#157) | |
+| [x] | | Wiskunde, de extra's van het rasterveld (#128): waren al gebouwd in 0.54.0 | [wiskunde](wiskunde/README.md) |
+| [ ] | | **nakijkronde 4** | |
 
 Een fout die het kind merkt, gaat altijd voor.
 
