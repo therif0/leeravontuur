@@ -9,6 +9,7 @@ from ...kern import klok, leerjaren
 from ...kern.opslag import Opslag
 from ...kern.toetsen import afdruk
 from ...kern.toetsen import afname as AF
+from ...kern.toetsen import automatisch as AU
 from ...kern.toetsen import controles as C
 from ...kern.toetsen import matrijs as M
 from ...kern.toetsen import ontwerp as OW
@@ -137,15 +138,39 @@ class Bouwer:
         while True:
             aantal = [sum(r.domein == d.id for r in o.regels for d, _ in stof) for _, stof in vakken]
             keuzes = [(v.label, hoeveel(n, "onderwerp", "onderwerpen") + " gekozen" if n else "") for (v, _), n in zip(vakken, aantal)]
+            keuzes.append(("Automatisch", "jij kiest het vak en de duur, het programma de onderwerpen"))
             if o.regels:
                 keuzes.append(("Verder", "hoeveel vragen per onderwerp?"))
-            k = s.menu(self.kr, "Waarover gaat de toets?", keuzes, start=len(vakken) if o.regels else 0,
-                       koppen={len(vakken): ""} if o.regels else None)
+            k = s.menu(self.kr, "Waarover gaat de toets?", keuzes, start=len(keuzes) - 1 if o.regels else 0, koppen={len(vakken): ""})
             if k is None:
                 return -1
-            if k == len(vakken):
+            if k > len(vakken) or k == len(vakken) and self.automatisch(vakken):
                 return 1
+            if k == len(vakken):
+                continue
             self.kies_onderwerpen(*vakken[k])
+
+    def automatisch(self, vakken):
+        """Een vak en een duur, en het programma vult de matrijs in. True als het gelukt is."""
+        o, s, kr = self.o, self.s, [*self.kr, "Automatisch"]
+        if o.regels and not s.bevestig("Automatisch kiezen?", "De onderwerpen die er al staan, gaan weg.", "Kiezen", "Houden"):
+            return False
+        k = s.menu(kr, "Welk vak?", [(v.label, "") for v, _ in vakken])
+        if k is None:
+            return False
+        t = s.invoer(kr, "Hoeveel minuten duurt de toets?", str(AU.DUUR[o.soort]), 3, cijfers=True, uitleg=[
+            f"Van {AU.KORTST} tot {AU.LANGST}, met de tijdslimiet erbij."])
+        if not t:
+            return False
+        geoefend = o.kies_automatisch(self.opslag, self.kinderen, [r for _, rij in vakken[k][1] for _, r in rij],
+                                      min(AU.LANGST, max(AU.KORTST, int(t))))
+        self.ververs()
+        self.bewaar()
+        if not geoefend:
+            wie = "Je koos geen kinderen" if not self.kinderen else "Ze oefenden dit vak nog niet (genoeg)"
+            zeg(self.app, kr, [f"{wie}: de onderwerpen komen uit de leerstof van het {leerjaren.NAMEN[o.leerjaar]}.", "",
+                               "Kijk zelf na of alles al geleerd en geoefend is. Je kan alles nog veranderen."])
+        return True
 
     def kies_onderwerpen(self, vak, stof):
         o = self.o

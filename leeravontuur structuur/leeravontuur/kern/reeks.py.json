@@ -4,7 +4,7 @@
  "kind": "python",
  "layer": "kern",
  "lines": 266,
- "source_sha256": "aee231e8c26497a34d1f4a5090236028cda258002a0d039aa616a48983df5156",
+ "source_sha256": "a401b8396890c4fcccd5065c742c24c01f5c006612587bd69b2dfd6a77f906f9",
  "purpose": "A series of questions drawn from several topics: the engine of 'Gemengd oefenen' and, later, exams.",
  "details": "The terminal supplies the themes (domains of the curriculum) as data {theme id: (skill ids)}, so the core does not know the curriculum and Taal joined automatically. kies_onderwerpen picks which practised skills enter the series (weighted: skills that are fading come most, each pick halves its weight, at most 2 in a row from one theme and 3 long questions); maak_vragen builds the questions into a Reeksplan with a Hulp object saying which help exists (Hulp.EXAMEN switches everything off); the terminal plays the plan and Uitslag summarises it per theme. Unit conversion (Maten) takes part through an adapter object. Also holds the parent's choice of themes (child chooses, fixed, or one time).",
  "module_docstring": "Een reeks vragen uit verschillende onderwerpen: Gemengd oefenen nu, de examens later (zonder curses).",
@@ -61,6 +61,7 @@
  "imported_by": [
   "leeravontuur/kern/demo.py",
   "leeravontuur/kern/lopend.py",
+  "leeravontuur/kern/toetsen/automatisch.py",
   "leeravontuur/kern/toetsen/ontwerp.py",
   "leeravontuur/kern/toetsen/resultaat.py",
   "leeravontuur/kern/toetsen/verslag.py",
@@ -85,6 +86,7 @@
   "tests/test_taal_werkwoorden.py",
   "tests/test_taalvakken.py",
   "tests/test_toets_afname.py",
+  "tests/test_toets_automatisch.py",
   "tests/test_w5_meten.py"
  ],
  "module_calls": [
@@ -340,11 +342,12 @@
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
     {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null},
-    {"name": "vandaag", "kind": "positional", "default": "None", "annotation": null}
+    {"name": "vandaag", "kind": "positional", "default": "None", "annotation": null},
+    {"name": "telt", "kind": "positional", "default": "None", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "(stand, dagen sinds het laatst geoefend) of None als het nog nooit geoefend werd. stand: \"fris houden\" (beheerst, maar lang niet geoefend), \"bezig\" of \"beheerst\".",
+   "docstring": "(stand, dagen sinds het laatst geoefend) of None als het nog nooit geoefend werd. stand: \"fris houden\" (beheerst, maar lang niet geoefend), \"bezig\" of \"beheerst\". telt(antwoord) = telt dit antwoord mee?",
    "explanation": "(state, days since last practised) of a skill, or None if never practised; state is 'fris houden', 'bezig' or 'beheerst' using the same rule as reports (speed practice answers are ignored).",
    "calls": [
     {"target": "leeravontuur/kern/herhaling.py::status", "lines": [81]},
@@ -356,13 +359,14 @@
      "lines": [78],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
      "candidates_count": 1
-    }
+    },
+    {"expr": "telt", "lines": [78], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [".date", "datetime.date.fromisoformat"],
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [140]},
-    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::_stand", "lines": [285]},
+    {"caller": "leeravontuur/kern/toetsen/automatisch.py::stand_van", "lines": [79]},
     {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.geoefend", "lines": [61]},
     {"caller": "tests/test_reeks.py::TestStand.test_snelrekenen_telt_niet", "lines": [57]},
     {"caller": "tests/test_reeks.py::TestStand.test_standen", "lines": [47, 49, 51, 53]}

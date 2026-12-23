@@ -164,6 +164,7 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
   ★ Voor jou toont een uitdaging. ▶ Verder gaat gewoon door met de vorige oefening.
 - [ ] **Een toets maken** (1.29.0): start *Leeravontuur Toetsen* › *Voor de leraar* › *Nieuwe toets*. Lukt het in 5 minuten, zonder uitleg? Kijk bij het
   nakijken of de uitwerking klopt, wissel een vraag, en doe de proefrit. Open de toets daarna als kind met het ID.
+- [ ] **Automatisch een toets** (1.34.0): kies het testkind, *Automatisch*, Wiskunde, 30 minuten. Kloppen de onderwerpen met wat het nu nodig heeft?
 - [ ] **Een toets in de klas** (1.32.0): 2 of 3 computers met dezelfde toetsmap (een gedeelde map, daarna een USB-stick). Zet een toets klaar, laat een kind met
   account en een zonder ze maken, geef vrij en start het programma van het kind opnieuw. Trek ook eens de stick of het netwerk uit. Later: op echte
   schoolcomputers.

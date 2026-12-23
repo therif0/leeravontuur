@@ -72,10 +72,10 @@ class Reeksplan:
 
 # ---- de stand van een vaardigheid ---------------------------------------------------
 
-def stand(opslag, kind_id, vaardigheid, vandaag=None):
+def stand(opslag, kind_id, vaardigheid, vandaag=None, telt=None):
     """(stand, dagen sinds het laatst geoefend) of None als het nog nooit geoefend werd.
-    stand: "fris houden" (beheerst, maar lang niet geoefend), "bezig" of "beheerst"."""
-    rijen = opslag.recente_antwoorden(kind_id, vaardigheid, 200, SNEL)
+    stand: "fris houden" (beheerst, maar lang niet geoefend), "bezig" of "beheerst". telt(antwoord) = telt dit antwoord mee?"""
+    rijen = [a for a in opslag.recente_antwoorden(kind_id, vaardigheid, 200, SNEL) if telt is None or telt(a)]
     if not rijen:
         return None
     st = herhaling.status(rijen)  # dezelfde regel als in het rapport (herhaling._beheersing)

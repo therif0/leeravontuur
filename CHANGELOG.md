@@ -2,6 +2,15 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.34.0 — Een toets die zichzelf samenstelt
+De negende stap van overhoring, toets en examen: weinig tijd? Kies bij *Waarover gaat de toets?* voor **Automatisch**. Jij geeft een vak en een aantal minuten,
+het programma kiest de onderwerpen.
+- Alleen wat het kind oefende, en nooit wat bij *Nog niet geleerd* staat. De helft is waar het nog mee bezig is, een kwart om fris te houden en een kwart dat
+  het al kan. Voor meer kinderen: wat minstens 3 op de 4 oefenden.
+- De toets past in de tijd die je gaf, volgens het tempo van het kind.
+- Oefende het kind nog niets, of koos je geen kinderen? Dan komen de onderwerpen uit de leerstof van het leerjaar, en dat staat er ook bij.
+- Je kan alles nog veranderen, en de vragen kijk je zelf na, zoals altijd.
+
 ## 1.33.0 — Een toets op maat van een kind
 De achtste stap van overhoring, toets en examen: wat een kind nodig heeft, stel je één keer in bij *Kinderen* › kind › *Aanpassingen bij een toets*. Voor één
 toets anders? *Mijn toetsen* › je toets › *Aanpassingen*.

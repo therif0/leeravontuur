@@ -44,6 +44,8 @@ python3 leeravontuur.py --help
 `leeravontuur-toetsen-linux.sh` (Linux). Het kind typt het ID van zijn toets; de leraar of ouder typt zijn wachtwoord en maakt een toets. Met
 `--toetsid K7M4P` staat het kind meteen bij die toets.
 
+- **Weinig tijd?** Kies bij *Waarover gaat de toets?* voor *Automatisch*: je geeft een vak en een duur, het programma kiest de onderwerpen uit wat het kind
+  oefende. Alles blijft te veranderen.
 - **De resultaten** staan bij *Voor de leraar* › *Resultaten*, en ook bij *Ouder/leraar* › *Rapporten* › *Toetsen*. Het kind ziet zijn resultaat pas als je
   het vrijgeeft, tenzij je bij het maken van de toets iets anders koos.
 - **Delen met een collega:** *Mijn toetsen* › je toets › *Delen* geeft een deelcode of een toetsbestand. Je collega opent ze met *Toets openen*. Wie de code
