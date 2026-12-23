@@ -47,7 +47,6 @@ bouwen, op hun gewone plaats.
 | [taal/](taal/README.md) | afgewerkt (T1–T11, 0.55.0–0.65.0): de kaart van Taal; hier blijven alleen de ideeën "Niet nu" (technisch lezen, klanken en alfabet L1–L2, klankzuivere woorden, luisteren en spreken: #142, #143) |
 | [windows-scholen.md](windows-scholen.md) | in overleg (15/12): Windows voor scholen: grootte bij de start, installatieprogramma, Intune, de code afschermen, ondertekenen; eerst de test van de ontwikkelaar |
 | [zelfstandig.md](zelfstandig.md) | in aanbouw (22/12): de volgorde van alles wat gepland en geparkeerd is, tot hoogstens 1.99; **begin hier na een pauze** |
-| [taal/leesteksten.md](taal/leesteksten.md) | in aanbouw: 20 nieuwe leesteksten per leerjaar waar je iets van leert (het 5de is klaar in 1.5.0, met een tweede reeks vragen); daarna lange teksten, het 6de en het 4de |
 | [frans/aanvullen.md](frans/aanvullen.md) | in overleg (22/12): Frans naar minstens 60 verschillende vragen per onderwerp (#226) |
 | [avatar-ouders.md](avatar-ouders.md) | idee, niet dringend (4/12: de ouder of leerkracht zet de winkel en de avatar uit of op momenten) |
 | [licentie.md](licentie.md) | gebouwd en uitgeschakeld (0.28.1–0.29.1): tijdslicenties en de demo; **open:** aanzetten en gebouwde versies per systeem |
@@ -76,6 +75,7 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 | [pdca-1.2.md](afgewerkt/pdca-1.2.md) | 1.0.12 en 1.2.0: alles sinds 1.0.0 samen nagekeken |
 | [gebruikslog.md](afgewerkt/gebruikslog.md) | 1.0.10: een lokaal gebruikslog zonder namen of scores, en het scherm Gebruik in Rapporten |
 | [taal/kaartjesmaker.md](afgewerkt/taal/kaartjesmaker.md) | 1.2.1–1.2.5: minstens 60 verschillende vragen per leerjaar in elk onderwerp van Taal (#158), met een eigen thesaurus |
+| [taal/leesteksten.md](afgewerkt/taal/leesteksten.md) | 1.3.1–1.13.0: 60 nieuwe leesteksten waar je iets van leert, zelf kiezen, *Wist je dat?*, een tweede reeks vragen en 6 lange teksten |
 | [avatar-aanpassen.md](afgewerkt/avatar-aanpassen.md) | 0.73.0–0.74.0: meer keuze voor de avatar (fasen A–C; fase D staat geparkeerd in `docs/todo.md`) |
 | [issues.md](afgewerkt/issues.md) | 0.40.1–0.45.0: de open GitHub-issues van december opgelost (#95 blijft een issue) |
 | [windows-uitgave.md](afgewerkt/windows-uitgave.md) | 0.75.0 (PR #174): Windows-zip met PyInstaller; oudere tags zijn niet geschikt voor de klok in een gebouwde `.exe` |

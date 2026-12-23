@@ -38,7 +38,7 @@ class TestTeksten(unittest.TestCase):
     def test_genoeg_teksten_per_leerjaar_in_de_vier_leesdoelen(self):
         for j in "456":
             tj = [t for t in LZ.teksten() if t["leerjaar"] == j]
-            self.assertGreaterEqual(len(tj), {"4": 10}.get(j, 30), j)
+            self.assertGreaterEqual(len(tj), 30, j)
             self.assertEqual({t["doel"] for t in tj}, DOELEN, j)
 
     def test_elk_leerjaar_leest_zijn_eigen_teksten(self):

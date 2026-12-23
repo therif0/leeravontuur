@@ -1,7 +1,7 @@
 # Leesteksten waar je iets van leert
 
-**Status:** in aanbouw ("actie", 22/12/2026): L1 in 1.3.1, L2 en L5 (5de) in 1.5.0, L6 in 1.10.0, L3 (6de) in 1.12.0. Nog te doen: L4. Alle aanbevelingen hieronder zijn goedgekeurd.
-**Vak › domein:** Taal › Begrijpend lezen › Teksten lezen. Zie ook [begrijpend-lezen](../afgewerkt/taal/begrijpend-lezen.md).
+**Status:** afgewerkt (1.13.0, 23/12/2026): L1 in 1.3.1, L2 en L5 (5de) in 1.5.0, L6 in 1.10.0, L3 (6de) in 1.12.0, L4 (4de) in 1.13.0. Alles is gebouwd. Alle aanbevelingen hieronder zijn goedgekeurd.
+**Vak › domein:** Taal › Begrijpend lezen › Teksten lezen. Zie ook [begrijpend-lezen](begrijpend-lezen.md).
 
 ## Waarom
 - Het testkind las alle teksten in enkele sessies, en daarna kwamen ze terug.
@@ -119,5 +119,5 @@ Elke tekst: 150 à 190 woorden, reeks A van 6 à 7 vragen en reeks B van 5, een 
 - **L1** (gebouwd, 1.3.1): zelf kiezen, "Wist je dat?", de volgorde als alles gelezen is, de test; de eerste 10 teksten voor het 5de.
 - **L2** (gebouwd, 1.5.0): nog 10 voor het 5de.
 - **L3** (gebouwd, 1.12.0): 20 voor het 6de, met reeks B voor alle teksten van het 6de.
-- **L4:** 20 voor het 4de.
-- **L5** (gebouwd voor het 5de, 1.5.0): andere vragen bij dezelfde tekst; het 6de en het 4de samen met L3 en L4. **L6** (gebouwd, 1.10.0): 3 lange teksten van 6 pagina's voor het 5de en 3 voor het 6de.
+- **L4** (gebouwd, 1.13.0): 20 voor het 4de, met reeks B voor alle teksten van het 4de.
+- **L5** (gebouwd voor het 5de, 1.5.0): andere vragen bij dezelfde tekst; het 6de en het 4de samen met L3 en L4 (gebouwd). **L6** (gebouwd, 1.10.0): 3 lange teksten van 6 pagina's voor het 5de en 3 voor het 6de.

@@ -7,7 +7,7 @@ Een reeks = één tekst: al zijn vragen na elkaar (Oefenaar: `reeks_vragen`), en
 - Een meerkeuzevraag bij de tekst: invoer "leestekst" (zoals de meerkeuze: geen tweede kans, raden is te makkelijk).
 - Waar staat het?: invoer "leestekst_zin"; het antwoord is het nummer van een zin (vanaf 0, over de hele tekst; een
   regel van een lijst telt als een zin). Hier wel een tweede kans: er zijn veel zinnen.
-Sinds 1.3.1 (werk/taal/leesteksten.md) kiest het kind zelf: `keuze` geeft 3 teksten die het nog niet las, met hun thema;
+Sinds 1.3.1 (werk/afgewerkt/taal/leesteksten.md) kiest het kind zelf: `keuze` geeft 3 teksten die het nog niet las, met hun thema;
 na de laatste vraag volgt een weetje (`weetje`). Las het alles al, dan eerst wat het langst geleden is.
 Sinds 1.5.0 heeft een tekst twee reeksen vragen: `vragen` en `vragen_b` (meer denkwerk, andere ids). De eerste keer krijgt het
 kind reeks A, de tweede keer B, daarna telkens de reeks van het langst geleden (`reeks_van`).

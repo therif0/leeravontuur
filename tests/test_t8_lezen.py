@@ -29,7 +29,7 @@ DOELEN = {"informeren", "instructie", "overtuigen", "genieten"}
 class TestTeksten(unittest.TestCase):
     def test_twintig_teksten_van_het_5de_in_de_vier_leesdoelen(self):
         t5 = [t for t in LZ.teksten() if t["leerjaar"] == "5"]
-        self.assertGreaterEqual(len(t5), 36)   # 1.5.0: minstens 30 (werk/taal/leesteksten.md) en 6 uit de heilige boeken
+        self.assertGreaterEqual(len(t5), 36)   # 1.5.0: minstens 30 (werk/afgewerkt/taal/leesteksten.md) en 6 uit de heilige boeken
         self.assertEqual({t["doel"] for t in t5}, DOELEN)
         self.assertEqual(len({t["id"] for t in LZ.teksten()}), len(LZ.teksten()))
 
@@ -56,10 +56,9 @@ class TestTeksten(unittest.TestCase):
                 if q["soort"] in ("verwijs", "signaal"):
                     self.assertTrue(q.get("licht"), naam)   # "in de gekleurde zin": er moet een zin oplichten
 
-    def test_elke_tekst_van_het_5de_en_het_6de_heeft_een_tweede_reeks(self):
+    def test_elke_tekst_heeft_een_tweede_reeks(self):
         for t in LZ.teksten():
-            if t["leerjaar"] in "56":
-                self.assertGreaterEqual(len(t["vragen_b"]), 5, t["id"])
+            self.assertGreaterEqual(len(t.get("vragen_b", ())), 5, t["id"])
 
     def test_de_denkfouten_zijn_kort_en_geregistreerd(self):
         from leeravontuur.kern import vaardigheden
@@ -416,7 +415,7 @@ class TestScherm(Basis):
 
 
 class TestLangeTeksten(Basis):
-    """1.10.0 (werk/taal/leesteksten.md, idee B): 5 à 6 pagina's, elke alinea een pagina, vragen door elkaar."""
+    """1.10.0 (werk/afgewerkt/taal/leesteksten.md, idee B): 5 à 6 pagina's, elke alinea een pagina, vragen door elkaar."""
     lang = [t for t in LZ.teksten() if t.get("paginas")]
 
     def test_drie_per_leerjaar_met_twee_reeksen(self):
@@ -463,7 +462,7 @@ class TestLangeTeksten(Basis):
 
 
 class TestZelfKiezen(Basis):
-    """1.3.1 (werk/taal/leesteksten.md): zelf een tekst kiezen, een weetje, en teksten waar je iets van leert."""
+    """1.3.1 (werk/afgewerkt/taal/leesteksten.md): zelf een tekst kiezen, een weetje, en teksten waar je iets van leert."""
 
     def test_drie_nieuwe_teksten_met_elk_een_ander_thema(self):
         for zaad in range(20):
