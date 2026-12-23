@@ -10,9 +10,11 @@ UITLEG_X = 25  # in het hoofdmenu begint de uitleg op deze kolom: de plaats in d
 
 
 def open_van(app):
-    """De lopende reeksen van dit kind. Nooit een fout."""
+    """De lopende reeksen van dit kind. Zit er iets in van een toets die nog niet af is, dan wacht de reeks. Nooit een fout."""
     try:
-        return lopend.open_reeksen(app.opslag, app.kind.id)
+        alle = lopend.open_reeksen(app.opslag, app.kind.id)
+        dicht = app.dichte_vaardigheden()
+        return [st for st in alle if not dicht & lopend.vaardigheden(st)] if dicht else alle
     except Exception:  # noqa: BLE001 (een voorstel mag het menu nooit breken)
         return []
 

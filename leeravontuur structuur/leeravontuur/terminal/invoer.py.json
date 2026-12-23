@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/invoer.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 78,
- "source_sha256": "f6e4fec0173ae1b722b909a72952e22552a96f03de222be260c9b669c69c9f27",
+ "lines": 97,
+ "source_sha256": "156b372dcd3d37ba14f7236b0c092173ea53ebbe85ca3b0e689ffa5c1a0adb54",
  "purpose": "What every input object (grid, fraction bar, sentence parts, word problem ...) can do: get a rectangle and say how big it is.",
  "details": "Building blocks of the panel screens (werk/schermen.md). x0 is the left side of what it draws (without plaats(), the old fixed column, so ordinary screens do not change); plaats(x, width) puts it in a panel; breedte() measures the width needed by drawing on a measuring surface (_Meetvlak) during the question and after checking, then restores the object's state; hoogte() and randtekst() are supplied by each object. Plaats is the base class of most input objects.",
  "module_docstring": "Wat elk invoer-object kan (rooster, staartdeling, breukbalk, zinsdelen, vraagstuk …): een rechthoek krijgen en zeggen hoe groot het is (de bouwstenen van de schermen 1.0, werk/afgewerkt/schermen.md).",
@@ -36,10 +36,10 @@
     {"name": "onder", "line": 25, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/invoer.py::Plaats.meet", "lines": [70]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling.tekort", "lines": [412]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [450]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [325]}
+    {"caller": "leeravontuur/terminal/invoer.py::Plaats.meet", "lines": [89]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling.tekort", "lines": [415]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [453, 463]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [328]}
    ],
    "methods": [
     {
@@ -60,10 +60,10 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/invoer.py::Plaats.meet", "lines": [70]},
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling.tekort", "lines": [412]},
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [450]},
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [325]}
+      {"caller": "leeravontuur/terminal/invoer.py::Plaats.meet", "lines": [89]},
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.kies_indeling.tekort", "lines": [415]},
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_gewoon", "lines": [453, 463]},
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [328]}
      ]
     },
     {
@@ -224,22 +224,106 @@
   {
    "name": "Plaats",
    "qualname": "Plaats",
-   "lines": [49, 78],
+   "lines": [49, 97],
    "bases": [],
    "decorators": [],
    "docstring": "",
    "explanation": "Base class that gives an input object a panel position and a measured size.",
    "attributes": [
     {"name": "in_vak", "line": 50, "scope": "class", "value_preview": "False"},
-    {"name": "breed", "line": 51, "scope": "class", "value_preview": "None"}
+    {"name": "breed", "line": 51, "scope": "class", "value_preview": "None"},
+    {"name": "stil", "line": 54, "scope": "class", "value_preview": "False"},
+    {"name": "cursor_is_keuze", "line": 55, "scope": "class", "value_preview": "False"},
+    {"name": "enter_bewaart", "line": 57, "scope": "class", "value_preview": "True"},
+    {"name": "stil", "line": 60, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
     {
+     "name": "zet_stil",
+     "qualname": "Plaats.zet_stil",
+     "kind": "method",
+     "lines": [59, 60],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Silent for a test: no sign of right or wrong.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.zet_stil", "lines": [47]},
+      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.zet_stil", "lines": [342]},
+      {"caller": "leeravontuur/terminal/stappenhulp.py::StapVoorStap.zet_stil", "lines": [62]},
+      {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.zet_stil", "lines": [73]},
+      {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.zet_stil", "lines": [56]},
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.zet_stil", "lines": [63]}
+     ]
+    },
+    {
+     "name": "al_bezig",
+     "qualname": "Plaats.al_bezig",
+     "kind": "method",
+     "lines": [62, 63],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "seconden", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Zo lang was het kind al bezig met deze vraag, bij een vorig bezoek.",
+     "explanation": "How long the child already spent on this question before.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "naar_antwoord",
+     "qualname": "Plaats.naar_antwoord",
+     "kind": "method",
+     "lines": [65, 66],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het kind gaat weg zonder Enter: naar het vak waar Enter het antwoord neemt.",
+     "explanation": "Leaving without Enter: go to the field where Enter takes the answer.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "werk",
+     "qualname": "Plaats.werk",
+     "kind": "method",
+     "lines": [68, 70],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Wat het kind al maakte, als Enter ook iets neemt waar het kind nog niets deed. Anders None.",
+     "explanation": "What the child already made, to see whether anything changed.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "plaats",
      "qualname": "Plaats.plaats",
      "kind": "method",
-     "lines": [53, 54],
+     "lines": [72, 73],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "x", "kind": "positional", "default": null, "annotation": null},
@@ -254,14 +338,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/tabel.py::_Maat.plaats", "lines": [54]}
+      {"caller": "leeravontuur/terminal/tabel.py::_Maat.plaats", "lines": [53]}
      ]
     },
     {
      "name": "randtekst",
      "qualname": "Plaats.randtekst",
      "kind": "method",
-     "lines": [56, 57],
+     "lines": [75, 76],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -279,7 +363,7 @@
      "name": "teken_voor_maat",
      "qualname": "Plaats.teken_voor_maat",
      "kind": "method",
-     "lines": [59, 61],
+     "lines": [78, 80],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -291,19 +375,19 @@
      "explanation": "Draws once on a measuring surface (an object may override this).",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self.teken", "lines": [61], "candidates": [], "candidates_count": 17}
+      {"expr": "self.teken", "lines": [80], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/invoer.py::Plaats.meet", "lines": [74]}
+      {"caller": "leeravontuur/terminal/invoer.py::Plaats.meet", "lines": [93]}
      ]
     },
     {
      "name": "breedte",
      "qualname": "Plaats.breedte",
      "kind": "method",
-     "lines": [63, 66],
+     "lines": [82, 85],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": "None", "annotation": null}
@@ -313,7 +397,7 @@
      "docstring": "Zoveel kolommen vanaf x0, tijdens de vraag en na het nakijken. s = het echte scherm (voor wat een object aan het scherm vraagt, bv. of pixels kunnen); er wordt niets op getekend.",
      "explanation": "How many columns from x0 the object needs, measured on what it draws.",
      "calls": [
-      {"target": "leeravontuur/terminal/invoer.py::Plaats.meet", "lines": [66]}
+      {"target": "leeravontuur/terminal/invoer.py::Plaats.meet", "lines": [85]}
      ],
      "unresolved_calls": [],
      "external_calls": ["max"],
@@ -324,7 +408,7 @@
      "name": "meet",
      "qualname": "Plaats.meet",
      "kind": "method",
-     "lines": [68, 78],
+     "lines": [87, 97],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": "None", "annotation": null},
@@ -335,15 +419,15 @@
      "docstring": "Tekent op een meetvlak (tijdens de vraag en na het nakijken) en zet daarna alles terug zoals het was.",
      "explanation": "Draws on a measuring surface in the given states (during the question and after checking) and restores the object's saved state afterwards.",
      "calls": [
-      {"target": "leeravontuur/terminal/invoer.py::Plaats.teken_voor_maat", "lines": [74]},
-      {"target": "leeravontuur/terminal/invoer.py::_Meetvlak.__init__", "lines": [70]}
+      {"target": "leeravontuur/terminal/invoer.py::Plaats.teken_voor_maat", "lines": [93]},
+      {"target": "leeravontuur/terminal/invoer.py::_Meetvlak.__init__", "lines": [89]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/invoer.py::Plaats.breedte", "lines": [66]},
-      {"caller": "leeravontuur/terminal/tabel.py::_Maat.hoogte", "lines": [75]}
+      {"caller": "leeravontuur/terminal/invoer.py::Plaats.breedte", "lines": [85]},
+      {"caller": "leeravontuur/terminal/tabel.py::_Maat.hoogte", "lines": [74]}
      ]
     }
    ]

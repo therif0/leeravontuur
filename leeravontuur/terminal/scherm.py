@@ -140,6 +140,7 @@ class Scherm:
         self._in_kader = False
         self.melder = None     # F12 (overal): melder(scherm_regels, kruimel) opent het berichtvak (App.melden)
         self._meldt = False
+        self.in_toets = False  # een kind maakt een toets (terminal/toetsoefenaar.py)
         self.bij_toets = None  # bij elke toets of klik van het kind (App: het gebruikslog)
         self.melden_extra = None  # een oefening zet hier wat bij de vraag hoort (onderwerp, vraag …): een functie
         try:
@@ -319,20 +320,21 @@ class Scherm:
         return regels
 
     def _melden(self):
-        """F12: het berichtvak (App.melden). De tijd van de vraag loopt niet door; nooit een crash."""
+        """F12: het berichtvak (App.melden). De tijd van de vraag loopt niet door, behalve in een toets (in_toets: anders is
+        het een gratis pauze); nooit een crash."""
         regels, kruimel = self.scherm_regels(), list(self.kruimel)
         self._meldt = True
         begin = time.monotonic()
         try:
-            with self.wekker_stil():
+            with contextlib.nullcontext() if self.in_toets else self.wekker_stil():
                 self.melder(regels, kruimel)
-        except (TerugNaar, Vergrendeld):
+        except (TerugNaar, Vergrendeld, TijdOp):
             raise
         except Exception:  # noqa: BLE001 (melden mag een oefening nooit stoppen)
             pass
         finally:
             self._meldt = False
-            duur = time.monotonic() - begin
+            duur = 0 if self.in_toets else time.monotonic() - begin
             for b in self._bewakers:
                 if b.ses is not None:
                     b.ses.pauze(duur)
@@ -382,8 +384,7 @@ class Scherm:
 
     def _toets(self, wacht_ms=None):
         self.win.refresh()
-        if self.wekker and self.wekker.op:
-            raise TijdOp()
+        self._kijk_wekker()
         venster = self.klokvenster
         if venster:
             venster.beeld_klaar()
@@ -411,8 +412,7 @@ class Scherm:
                     return NIETS
                 if self.slot and stil >= self.slot:
                     raise Vergrendeld()
-                if self.wekker and self.wekker.op:
-                    raise TijdOp()
+                self._kijk_wekker()
                 if self.wekker and self.wekker.tekst() != self._wekkertekst:  # een minuut verder
                     self.wekker.bewaar()
                     return curses.KEY_RESIZE  # opnieuw tekenen
@@ -448,6 +448,12 @@ class Scherm:
                     return curses.KEY_RESIZE
                 return actie
             return k
+
+    def _kijk_wekker(self):
+        if self.wekker:
+            self.wekker.tik()
+            if self.wekker.op:
+                raise TijdOp()
 
     @staticmethod
     def _van_venster(b):
@@ -872,16 +878,16 @@ class Scherm:
                 buf += ch
 
     @deelscherm
-    def regels_invoer(self, kruimel, vraag, regels=(), max_regels=8, max_lengte=40, uitleg=()):
+    def regels_invoer(self, kruimel, vraag, regels=(), max_regels=8, max_lengte=40, uitleg=(), klaar="bewaren"):
         """Een tekst van een paar regels laten typen of plakken (bv. een versje om van buiten te leren). Enter = een
         nieuwe regel (zo werkt plakken ook), ↑↓ of een klik = een andere regel, Backspace in een lege regel = terug
         naar de vorige. Een te lange regel loopt door op de volgende (op een spatie). Zijn alle regels vol, dan valt
         de rest weg (nooit aan een andere regel geplakt). F2 = bewaren, F3 = alles leegmaken, Esc = terug zonder te
-        bewaren. Geeft de regels (een lijst) of None bij Esc."""
+        bewaren. klaar = wat er bij F2 staat. Geeft de regels (een lijst) of None bij Esc."""
         rs = list(regels)[:max_regels] or [""]
         rij = len(rs) - 1
         weg = False   # na Enter op de laatste regel die er nog bij kon: de rest van een plakbeurt valt weg
-        knoppen = [("F2", "bewaren", curses.KEY_F2), ("F3", "leegmaken", curses.KEY_F3), ("Esc", "terug", ESC)]
+        knoppen = [("F2", klaar, curses.KEY_F2), ("F3", "leegmaken", curses.KEY_F3), ("Esc", "terug", ESC)]
         while True:
             if self.te_klein():
                 continue

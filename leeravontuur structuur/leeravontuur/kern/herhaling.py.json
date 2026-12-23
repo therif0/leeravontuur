@@ -30,6 +30,9 @@
   "docs/tools/schermafdrukken.py",
   "leeravontuur/kern/rapporten.py",
   "leeravontuur/kern/reeks.py",
+  "leeravontuur/kern/toetsen/automatisch.py",
+  "leeravontuur/kern/toetsen/ontwerp.py",
+  "leeravontuur/kern/toetsen/resultaat.py",
   "leeravontuur/terminal/app.py",
   "leeravontuur/terminal/oefenaar.py",
   "tests/test_gemengd.py",
@@ -38,7 +41,8 @@
   "tests/test_niet_geleerd.py",
   "tests/test_nieuwe_schermen.py",
   "tests/test_reeks.py",
-  "tests/test_t8_lezen.py"
+  "tests/test_t8_lezen.py",
+  "tests/test_toets_automatisch.py"
  ],
  "module_calls": [],
  "constants": [
@@ -163,7 +167,8 @@
    "called_by": [
     {"caller": "docs/tools/schermafdrukken.py::maak_voorbeeld", "lines": [209]},
     {"caller": "leeravontuur/kern/rapporten.py::zet_in_herhaalbak", "lines": [474]},
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.verwerk", "lines": [408, 410]},
+    {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij", "lines": [156]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.verwerk", "lines": [413, 415]},
     {"caller": "tests/test_herhaling.py::TestHerhaalbak.test_fout_begint_opnieuw", "lines": [52, 55]},
     {"caller": "tests/test_herhaling.py::TestHerhaalbak.test_leitner", "lines": [34]},
     {"caller": "tests/test_herhaling.py::TestSchermen.test_herhalen_en_verder", "lines": [114]},
@@ -204,7 +209,7 @@
    "external_calls": ["datetime.timedelta"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.verwerk", "lines": [405]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.verwerk", "lines": [410]},
     {"caller": "tests/test_herhaling.py::TestHerhaalbak.test_fout_begint_opnieuw", "lines": [54]},
     {"caller": "tests/test_herhaling.py::TestHerhaalbak.test_leitner", "lines": [39, 45, 48]}
    ]
@@ -238,7 +243,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/rapporten.py::maak_rapport", "lines": [99]},
-    {"caller": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [89]},
+    {"caller": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [91]},
     {
      "caller": "tests/test_gemengd.py::TestDeReeks.test_maten_in_de_reeks_en_het_resultaat_per_thema",
      "lines": [101]
@@ -271,7 +276,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/herhaling.py::_beheersing", "lines": [69]},
-    {"caller": "leeravontuur/kern/reeks.py::stand", "lines": [76]},
+    {"caller": "leeravontuur/kern/reeks.py::stand", "lines": [81]},
     {"caller": "tests/test_herhaling.py::TestHerhaalbak.test_status", "lines": [61, 62, 63, 64, 65]}
    ]
   },

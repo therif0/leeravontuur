@@ -215,7 +215,7 @@ class TestNakijken(unittest.TestCase):
 
     def test_in_het_resultaat_geen_vraagteken_achter_een_zin(self):
         from leeravontuur.kern.frans import getallen as FG
-        from leeravontuur.terminal.werkwijze import vraagtekst
+        from leeravontuur.kern.reeks import vraagtekst
         self.assertEqual(vraagtekst(kaartje(FL.NAAR_FR, "t_beau")), "Typ in het Frans:   Het is mooi weer.")
         self.assertEqual(vraagtekst(kaartje(FL.NAAR_NL, "chat_noir")), "Wat betekent:   J'ai un chat noir.")
         p = FG.GETALLEN.parameters(FG.GETALLEN.jaar_voor("5"))   # de andere onderwerpen bewaren hun vraag zoals vroeger

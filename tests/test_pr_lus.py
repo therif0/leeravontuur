@@ -17,6 +17,9 @@ TOETSEN = re.compile(r"\b(F\d{1,2}|Tab|Enter|Esc|Backspace|PgUp|PgDn|[Ss]patie|[
 # In de data betekenen "muis", "toets" en "spatie" iets anders, en F1 tot F9 zijn de fasen van Frans.
 TOETSEN_IN_DATA = re.compile(r"\b(Tab|Enter|Esc|Backspace|PgUp|PgDn|[Kk]lik|[Pp]ijltjes?)\b")
 
+# In kern/toetsen/ is een toets een test van het kind (werk/toetsen.md), geen knop.
+IN_TOETSEN = re.compile(TOETSEN.pattern.replace("|[Tt]oets", ""))
+
 VASTE_PLAATS = {"werkwijze.py", "frans/hulp_fr.py"}
 # Oude teksten die toch een toets noemen (of een woord dat erop lijkt), met hoe vaak. Er komt niets bij: een nieuwe zin over
 # een toets hoort op de vaste plaats. Haal je er een weg, verlaag dan het getal.
@@ -26,6 +29,7 @@ OUD = {
     "frans/lezen.py": 1,
     "frans/lidwoorden.py": 2,
     "frans/woordenschat.py": 4,
+    "rapporten.py": 2,   # een toets die het kind maakte
     "taal/spelling.py": 11,
     "taal/woordenschat.py": 1,
     "taal/woordsoorten.py": 2,
@@ -40,6 +44,12 @@ OUD = {
 # Wat er los bewaard wordt (Opslag.zet_algemeen): bestand en sleutel. Iets nieuws? Kijk eerst of het geen toets of plaats op
 # het scherm is (punt 4 van docs/pr-loop.md) en zet het er dan bij.
 BEWAARD = {
+    ("kern/opslag.py", "f'gast:{kind.id}'"),
+    ("kern/toetsen/toetsmap.py", "MAP"),
+    ("kern/toetsen/toetsmap.py", "f'{AF.AFNAME}:{begin}'"),
+    ("kern/toetsen/toetsmap.py", "f'{AF.VRAAG}:{begin}:{n}'"),
+    ("kern/toetsen/toetsmap.py", "f'{RS.RESULTAAT}:{begin}'"),
+    ("kern/toetsen/toetsmap.py", "sleutel"),
     ("kern/badges.py", "f'{BADGE}:{kind_id}:{b.id}'"),
     ("kern/badges.py", "sleutel"),
     ("kern/feedback.py", "_OUD"),
@@ -56,6 +66,11 @@ BEWAARD = {
     ("kern/opslag.py", "f'vervallen:{kind_id}:{sessie_id}'"),
     ("kern/taal/zelf_schrijven.py", "_sleutel(kind_id, t.opdracht)"),
     ("kern/winkeltijd.py", "_sleutel(self.kind_id)"),
+    ("kern/toetsen/ontwerp.py", "f'{ONTWERP}:{self.id}'"),
+    ("kern/toetsen/resultaat.py", "self._sleutel"),
+    ("kern/toetsen/publicatie.py", "f'{TOETS}:{publicatie.id}'"),
+    ("kern/toetsen/afname.py", "self._sleutel(AFNAME)"),
+    ("kern/toetsen/afname.py", "self._sleutel(VRAAG, self.nummer(self.nu))"),
     ("terminal/app.py", "'klokvenster_plek'"),
     ("terminal/app.py", "'laatste_kind'"),
     ("terminal/app.py", "f'laatste_oefening:{self.kind.id}'"),
@@ -102,8 +117,8 @@ def teksten_in(data):
 
 
 def toetsen_per_bestand():
-    gevonden = Counter({naam: sum(len(TOETSEN.findall(t)) for t in teksten(boom)) for naam, boom in bomen(KERN)
-                        if naam not in VASTE_PLAATS})
+    gevonden = Counter({naam: sum(len((IN_TOETSEN if naam.startswith("toetsen/") else TOETSEN).findall(t))
+                                  for t in teksten(boom)) for naam, boom in bomen(KERN) if naam not in VASTE_PLAATS})
     return dict(+gevonden)
 
 
@@ -143,6 +158,7 @@ class TestPrLus(unittest.TestCase):
                          '    from .. import venster\n    import curses.ascii\n    print(x)\n    return f"Druk {x} op Tab"\n')
         self.assertEqual([wat for _, wat in sorted(aan_het_scherm(boom))], ["terminal", "venster", "curses.ascii", "print()"])
         self.assertEqual([m for t in teksten(boom) for m in TOETSEN.findall(t)], ["Tab"])
+        self.assertEqual(IN_TOETSEN.findall("De toets begint met Enter"), ["Enter"])
 
 
 if __name__ == "__main__":

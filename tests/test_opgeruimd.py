@@ -14,6 +14,8 @@ ELDERS = {p: p.read_text(encoding="utf-8") for m in ("tests", "tools", "docs/too
           if p != Path(__file__).resolve()}
 # alleen voor de tests en de hulpprogramma's (die maken er sleutels, codes, lijnen en een nepvenster mee)
 MAG = {"maak_code", "maak_sleutel", "lijn_rond", "NepKlokvenster", "JAREN", "MAX_PER_MENU", "MELDING_KLEIN_MAX"}
+# de kern van een toets wacht op haar schermen (werk/toetsen.md, E3 en E6); eens in gebruik, gaat de naam hier weg
+WACHT = set()
 LADEN = ("catalogus.py",)   # importeert elk onderwerp om het te laten registreren
 
 
@@ -53,8 +55,9 @@ class TestOpgeruimd(unittest.TestCase):
         aantal = collections.Counter(n for s in PROGRAMMA.values() for n in namen(s))
         soorten = soorten_van_leerlijnen()
         dood = [f"{p.name}: {n}" for p, s in PROGRAMMA.items() for n in gemaakt(ast.parse(s))
-                if aantal[n] == 1 and n not in MAG and n not in soorten]
+                if aantal[n] == 1 and n not in MAG | WACHT and n not in soorten]
         self.assertEqual(dood, [], "nergens gebruikt: weg ermee")
+        self.assertEqual({n for n in WACHT if aantal[n] != 1}, set(), "intussen in gebruik: haal het uit WACHT")
 
     def test_geen_kopieen(self):
         """Dezelfde functie van 4 regels of meer op twee plaatsen: zet ze samen op één plaats."""

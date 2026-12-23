@@ -313,7 +313,8 @@ def _paren(eenheden, cat=None):
     return paren
 
 
-def maak_vraag(eenheden, leerjaar, tabel=False, vorige=None, paar=None, vermijd=(), gewichten=None, cat=None):
+def maak_vraag(eenheden, leerjaar, tabel=False, vorige=None, paar=None, vermijd=(), gewichten=None, cat=None,
+               rng=random):
     """Maakt een willekeurige omzetting tussen twee gekozen eenheden van dezelfde soort.
 
     De moeilijkheid komt uit de leerlijn van het gegeven leerjaar. Lukt het niet binnen die
@@ -340,12 +341,12 @@ def maak_vraag(eenheden, leerjaar, tabel=False, vorige=None, paar=None, vermijd=
         w = [gewichten.get(f"{a}>{b}", 1.0) for a, b, _ in paren]
     for poging in range(6000):
         nv = p if poging < 3000 else los
-        van, naar, c = random.choices(paren, weights=w, k=1)[0] if w else random.choice(paren)
-        n = random.randint(*nv["cijfers"])
-        m = random.randint(10 ** (n - 1), 10 ** n - 1)
+        van, naar, c = rng.choices(paren, weights=w, k=1)[0] if w else rng.choice(paren)
+        n = rng.randint(*nv["cijfers"])
+        m = rng.randint(10 ** (n - 1), 10 ** n - 1)
         if n > 1 and m % 10 == 0:
             continue
-        v = Omzetting(c, van, naar, Decimal(m).scaleb(random.randint(-3, 4)))
+        v = Omzetting(c, van, naar, Decimal(m).scaleb(rng.randint(-3, 4)))
         if decimalen(v.getal) > nv["dec_getal"] or decimalen(v.antwoord) > nv["dec_antw"]:
             continue
         if v.getal >= nv["max_getal"] or v.antwoord >= nv["max_antw"]:
@@ -357,7 +358,7 @@ def maak_vraag(eenheden, leerjaar, tabel=False, vorige=None, paar=None, vermijd=
         if v.sleutel in vermijd and poging < 2000:  # lukt het niet, dan toch maar een eerder gezien getal
             continue
         return v
-    van, naar, c = random.choice(paren)
+    van, naar, c = rng.choice(paren)
     return Omzetting(c, van, naar, Decimal(1))
 
 

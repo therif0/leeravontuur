@@ -4,7 +4,7 @@
  "kind": "test",
  "layer": "tests",
  "lines": 414,
- "source_sha256": "e1a9f3d827eb030a697ad3a52c49da5b77949a7b5795b72e3be9ecd1932093bf",
+ "source_sha256": "029b2e50aae4e27ed0c0d37ea840bb8dbce1ab85e809944d65b6709d2603276d",
  "purpose": "Tests Frans F7 (0.72): reading and translating: short French texts, translating both ways, guessing a word.",
  "details": "Short French texts on the reading text (TB5), six per grade; translation cards (lengths per Op.stap, the word in the sentence, typing on Heel moeilijk, false friends only there); checking (every right form, the comma may go, another right order, oe for œ, ASCII) and the screens.",
  "module_docstring": "F7 · 0.72: Frans › Lezen en vertalen: korte Franse teksten op de leestekst (TB5), vertalen naar het Nederlands en naar het Frans (kiezen en typen, met een lijst van juiste vormen), een woord raden (ook valse vrienden), de leerlijnen, het m…",
@@ -103,11 +103,11 @@
    "internal": true
   },
   {
-   "module": "leeravontuur.terminal.werkwijze",
+   "module": "leeravontuur.kern.reeks",
    "names": ["vraagtekst"],
    "alias": null,
    "line": 218,
-   "resolves_to": ["leeravontuur/terminal/werkwijze.py"],
+   "resolves_to": ["leeravontuur/kern/reeks.py"],
    "internal": true
   },
   {
@@ -516,7 +516,7 @@
        ],
        "candidates_count": 5
       },
-      {"expr": "o.tekst", "lines": [143], "candidates": [], "candidates_count": 45}
+      {"expr": "o.tekst", "lines": [143], "candidates": [], "candidates_count": 47}
      ],
      "external_calls": [
       ".assertEqual",
@@ -636,7 +636,7 @@
       {"expr": "o.kop_op_spiekbrief", "lines": [183], "candidates": [], "candidates_count": 26},
       {"expr": "o.lees_vraag", "lines": [176], "candidates": [], "candidates_count": 28},
       {"expr": "o.maak_met", "lines": [173], "candidates": [], "candidates_count": 56},
-      {"expr": "o.nakijken", "lines": [176, 181], "candidates": [], "candidates_count": 24},
+      {"expr": "o.nakijken", "lines": [176, 181], "candidates": [], "candidates_count": 25},
       {
        "expr": "o.parameters",
        "lines": [170],
@@ -803,7 +803,7 @@
      "docstring": "",
      "explanation": "No question mark after a sentence in the result.",
      "calls": [
-      {"target": "leeravontuur/terminal/werkwijze.py::vraagtekst", "lines": [219, 220, 223]},
+      {"target": "leeravontuur/kern/reeks.py::vraagtekst", "lines": [219, 220, 223]},
       {"target": "tests/test_f7_frans.py::kaartje", "lines": [219, 220]}
      ],
      "unresolved_calls": [
@@ -1071,7 +1071,7 @@
      "explanation": "A fixed series of this text's questions.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self_.vraag", "lines": [279, 282], "candidates": [], "candidates_count": 16}
+      {"expr": "self_.vraag", "lines": [279, 282], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": ["random.Random"],
      "dynamic": [],
@@ -1093,7 +1093,7 @@
       {"target": "tests/test_f7_frans.py::TestScherm.speel_tekst", "lines": [303]}
      ],
      "unresolved_calls": [
-      {"expr": "O.vraag", "lines": [295, 298, 301], "candidates": [], "candidates_count": 16},
+      {"expr": "O.vraag", "lines": [295, 298, 301], "candidates": [], "candidates_count": 17},
       {
        "expr": "O.zoek_tekst",
        "lines": [292],
@@ -1176,7 +1176,7 @@
       {"target": "tests/test_f7_frans.py::TestScherm.speel_tekst", "lines": [327]}
      ],
      "unresolved_calls": [
-      {"expr": "O.vraag", "lines": [325], "candidates": [], "candidates_count": 16},
+      {"expr": "O.vraag", "lines": [325], "candidates": [], "candidates_count": 17},
       {
        "expr": "O.zoek_tekst",
        "lines": [323],
@@ -1208,7 +1208,7 @@
       {"target": "tests/test_f7_frans.py::teksten", "lines": [332]}
      ],
      "unresolved_calls": [
-      {"expr": "O.vraag", "lines": [335, 339], "candidates": [], "candidates_count": 16}
+      {"expr": "O.vraag", "lines": [335, 339], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertLessEqual", ".assertTrue", ".ergens", ".subTest", "len", "random.Random"],
      "dynamic": [],
@@ -1358,8 +1358,8 @@
        ],
        "candidates_count": 5
       },
-      {"expr": "o.tekst", "lines": [393], "candidates": [], "candidates_count": 45},
-      {"expr": "o.vraag", "lines": [396], "candidates": [], "candidates_count": 16}
+      {"expr": "o.tekst", "lines": [393], "candidates": [], "candidates_count": 47},
+      {"expr": "o.vraag", "lines": [396], "candidates": [], "candidates_count": 17}
      ],
      "external_calls": [".assertLessEqual", ".speel_vast", ".subTest", "len", "max", "random.Random"],
      "dynamic": [],
@@ -1446,7 +1446,7 @@
      "candidates": ["leeravontuur/kern/kaartjes.py::Kaartjes.kaartje"],
      "candidates_count": 1
     },
-    {"expr": "o.vraag", "lines": [35], "candidates": [], "candidates_count": 16}
+    {"expr": "o.vraag", "lines": [35], "candidates": [], "candidates_count": 17}
    ],
    "external_calls": ["random.Random"],
    "dynamic": [],
@@ -1500,7 +1500,7 @@
    "unresolved_calls": [
     {"expr": "o.diagnose", "lines": [40], "candidates": [], "candidates_count": 66},
     {"expr": "o.lees_vraag", "lines": [39], "candidates": [], "candidates_count": 28},
-    {"expr": "o.nakijken", "lines": [41], "candidates": [], "candidates_count": 24}
+    {"expr": "o.nakijken", "lines": [41], "candidates": [], "candidates_count": 25}
    ],
    "external_calls": [],
    "dynamic": [],

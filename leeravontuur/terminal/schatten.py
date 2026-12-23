@@ -15,6 +15,7 @@ NAAST_MAATJE = 58  # de vraag: hoogstens zo breed (zo staat ze naast het maatje)
 class KeuzeInvoer(_MetTip):
     """Een vraag bij een verhaal met 2 of 3 keuzes (a, b, c): typen, ↑↓ en Enter, of klikken."""
     geen_tweede_kans = True  # kiezen: raden is te makkelijk
+    cursor_is_keuze = True
 
     def __init__(self, v, o):
         self.v, self.o, self.m = v, o, v.model

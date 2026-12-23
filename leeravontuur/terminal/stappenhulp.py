@@ -11,7 +11,6 @@ SPATIE = ord(" ")
 class StappenHulp(Plaats):
     x0 = 4                    # de linkerkant: de opdracht; de zin staat 3 verder
     geen_tweede_kans = True   # het object kijkt zelf stap voor stap na (met een eigen tweede kans)
-    vraag_is_zin = True       # in het rapport is de vraag de zin zelf (geen " ?" erachter)
 
     def begin_hulp(self):
         self.tips, self.tip_nr, self.tiptekst = 0, 0, ""
@@ -19,6 +18,10 @@ class StappenHulp(Plaats):
         self.tweede_kans = True     # de Oefenaar zet het volgens de Hulp (een examen later: uit)
         self.spiekbrief_aan = True  # idem: na de laatste tip opent F1 de spiekbrief (bij het kopje van de stap)
         self.aantal_tips = 2
+
+    def kies_iets(self, tekst):
+        """Een toets: Enter zonder dat er iets staat."""
+        self.melding, self.melding_rol = tekst, "accent"
 
     def geef_tip(self, tips, kop):
         """De volgende tip van deze stap; `kop` = waar de spiekbrief daarna opent."""
@@ -54,6 +57,17 @@ class StappenHulp(Plaats):
 class StapVoorStap(StappenHulp):
     """Een vraag in stappen (`stappen`, een lijst uit de kern; `stap` = de hoeveelste): een keuze, een woord aanduiden of
     typen, met Tab = meteen typen (`kan_wisselen`, `direct`)."""
+    def zet_stil(self):
+        """Een toets: meteen typen; stap voor stap zegt het object bij elke stap of ze juist is."""
+        super().zet_stil()
+        if self.kan_wisselen:
+            self.wissel()
+            self.kan_wisselen = False
+
+    @property
+    def cursor_is_keuze(self):
+        return self.nu.soort in ("keuze", "woord")
+
     stappen_breed = None  # de maat van het vak Stappen (gezet door het scherm): de tekst van een stap breekt af,
     stappen_hoog = None   # tenzij het dan niet meer past (dan één regel, met … op het einde)
 

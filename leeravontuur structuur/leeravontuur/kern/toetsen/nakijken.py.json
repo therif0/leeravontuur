@@ -1,0 +1,220 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/toetsen/nakijken.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 87,
+ "source_sha256": "c6d178507ae73e0f7f24460fc1af56e2c3ddc7798852fa3236fa268f19c787b4",
+ "purpose": "For the teacher who reviews a question: which mistakes the program recognises.",
+ "details": "Tries likely wrong answers and keeps those that Onderwerp.diagnose names.",
+ "module_docstring": "Wat de leraar bij één vraag ziet vóór hij publiceert: de uitwerking en welke foute antwoorden het programma herkent.",
+ "imports": [
+  {"module": "decimal", "names": ["Decimal"], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {
+   "module": "fractions",
+   "names": ["Fraction"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "itertools",
+   "names": ["permutations"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "re", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.getal",
+   "names": ["fmt"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/getal.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.vaardigheden",
+   "names": ["DENKFOUTEN"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/vaardigheden.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["leeravontuur/terminal/nakijkoefenaar.py", "tests/test_toets_bouwer.py"],
+ "module_calls": [
+  {"scope": "module", "calls": [], "unresolved_calls": [], "external_calls": ["re.compile"], "dynamic": []}
+ ],
+ "constants": [
+  {
+   "name": "INVOER",
+   "line": 14,
+   "value_type": "Tuple",
+   "value_preview": "('meerkeuze', 'janee', 'vergelijk', 'breuk', 'getal')",
+   "explanation": ""
+  },
+  {"name": "MEEST", "line": 15, "value_type": "Constant", "value_preview": "3", "explanation": ""},
+  {"name": "MEEST_GETALLEN", "line": 16, "value_type": "Constant", "value_preview": "4", "explanation": ""},
+  {
+   "name": "_BREUK",
+   "line": 17,
+   "value_type": "Tuple",
+   "value_preview": "(re.compile('(\\\\d+)/(\\\\d+)'), re.compile('\\\\d[\\\\d ]*(?:,\\\\d+)?'))",
+   "explanation": ""
+  },
+  {
+   "name": "_GETAL",
+   "line": 17,
+   "value_type": "Tuple",
+   "value_preview": "(re.compile('(\\\\d+)/(\\\\d+)'), re.compile('\\\\d[\\\\d ]*(?:,\\\\d+)?'))",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "denkfouten",
+   "qualname": "denkfouten",
+   "kind": "function",
+   "lines": [20, 33],
+   "params": [
+    {"name": "o", "kind": "positional", "default": null, "annotation": null},
+    {"name": "v", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "[(fout antwoord, wat er dan misging)]: hoogstens MEEST, elk een andere denkfout.",
+   "explanation": "At most 3 (wrong answer, what went wrong).",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/nakijken.py::_getoond", "lines": [30]},
+    {"target": "leeravontuur/kern/toetsen/nakijken.py::_kandidaten", "lines": [23]}
+   ],
+   "unresolved_calls": [
+    {"expr": "o.diagnose", "lines": [26], "candidates": [], "candidates_count": 66},
+    {"expr": "o.lees_vraag", "lines": [25], "candidates": [], "candidates_count": 28},
+    {"expr": "o.nakijken", "lines": [26], "candidates": [], "candidates_count": 25}
+   ],
+   "external_calls": ["len", "list"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.uitwerking_leraar", "lines": [55]},
+    {"caller": "tests/test_toets_bouwer.py::Denkfouten.test_het_voorbeeld_van_het_plan", "lines": [277]},
+    {"caller": "tests/test_toets_bouwer.py::Denkfouten.test_nooit_het_juiste_antwoord", "lines": [291]}
+   ]
+  },
+  {
+   "name": "_getoond",
+   "qualname": "_getoond",
+   "kind": "function",
+   "lines": [36, 37],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null},
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "What the child sees of the question.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/nakijken.py::denkfouten", "lines": [30]}
+   ]
+  },
+  {
+   "name": "_kandidaten",
+   "qualname": "_kandidaten",
+   "kind": "function",
+   "lines": [40, 54],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Antwoorden die een kind zou kunnen geven, als getypte tekst.",
+   "explanation": "Wrong answers a child could give, as typed text.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/nakijken.py::_breuken", "lines": [52]},
+    {"target": "leeravontuur/kern/toetsen/nakijken.py::_getallen", "lines": [54]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".findall", ".sub", "fractions.Fraction", "getattr", "int", "list"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/nakijken.py::denkfouten", "lines": [23]}
+   ]
+  },
+  {
+   "name": "_breuken",
+   "qualname": "_breuken",
+   "kind": "function",
+   "lines": [57, 67],
+   "params": [
+    {"name": "breuken", "kind": "positional", "default": null, "annotation": null},
+    {"name": "antwoord", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Wrong fractions to try.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["abs", "isinstance", "itertools.permutations", "list"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/nakijken.py::_kandidaten", "lines": [52]}
+   ]
+  },
+  {
+   "name": "_getallen",
+   "qualname": "_getallen",
+   "kind": "function",
+   "lines": [70, 81],
+   "params": [
+    {"name": "getallen", "kind": "positional", "default": null, "annotation": null},
+    {"name": "antwoord", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Wrong numbers to try.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/nakijken.py::_tekst", "lines": [81]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["fractions.Fraction", "itertools.permutations", "list"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/nakijken.py::_kandidaten", "lines": [54]}
+   ]
+  },
+  {
+   "name": "_tekst",
+   "qualname": "_tekst",
+   "kind": "function",
+   "lines": [84, 87],
+   "params": [
+    {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Zoals een kind het typt, of None bij een getal met een lange staart.",
+   "explanation": "As a child types it, or None for a long tail.",
+   "calls": [
+    {"target": "leeravontuur/kern/getal.py::fmt", "lines": [87]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["decimal.Decimal"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/nakijken.py::_getallen", "lines": [81]}
+   ]
+  }
+ ]
+}

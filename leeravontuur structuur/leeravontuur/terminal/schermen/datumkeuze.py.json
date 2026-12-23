@@ -27,7 +27,7 @@
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/schermen/ouder.py"],
+ "imported_by": ["leeravontuur/terminal/schermen/ouder.py", "leeravontuur/terminal/schermen/toetsbouwer.py"],
  "module_calls": [],
  "constants": [
   {
@@ -93,8 +93,12 @@
     {
      "expr": "s.nieuw",
      "lines": [23],
-     "candidates": ["leeravontuur/kern/lopend.py::Lopend.nieuw", "leeravontuur/terminal/scherm.py::Scherm.nieuw"],
-     "candidates_count": 2
+     "candidates": [
+      "leeravontuur/kern/lopend.py::Lopend.nieuw",
+      "leeravontuur/kern/toetsen/afname.py::Afname.nieuw",
+      "leeravontuur/terminal/scherm.py::Scherm.nieuw"
+     ],
+     "candidates_count": 3
     },
     {
      "expr": "s.te_klein",
@@ -158,15 +162,17 @@
      "candidates": [
       "leeravontuur/kern/datumveld.py::DatumVeld.typ",
       "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.typ",
+      "leeravontuur/kern/toetsen/afname.py::Afname.typ",
       "leeravontuur/terminal/schermen/schrijven.py::Schrijven.typ"
      ],
-     "candidates_count": 3
+     "candidates_count": 4
     }
    ],
    "external_calls": ["isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [386, 389]}
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kies_periode", "lines": [392, 395]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::kies_venster", "lines": [458]}
    ]
   },
   {
@@ -242,7 +248,7 @@
      "candidates": ["leeravontuur/kern/datumveld.py::DatumVeld.kop", "leeravontuur/kern/frans/woordenschat.py::Woorden.kop"],
      "candidates_count": 2
     },
-    {"expr": "veld.tekst", "lines": [52], "candidates": [], "candidates_count": 45}
+    {"expr": "veld.tekst", "lines": [52], "candidates": [], "candidates_count": 47}
    ],
    "external_calls": [".timetuple", "len", "set"],
    "dynamic": [],

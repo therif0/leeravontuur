@@ -33,6 +33,28 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
     de uitleg na het nakijken). Een gewone vraag: vraag_gewoon.py; een invoer-object: vraag_object.py."""
 
     blad, blad_zicht = {}, {}  # zie `pagina`
+    zet_alleen = False  # de bewaarde toetsen van een toets: het object neemt ze aan, maar niets wordt nagekeken
+
+    # hoe het kind het scherm wil; een toets kiest dat zelf (toetsoefenaar.py)
+    @property
+    def rustig(self):
+        return self.app.inst.rustig
+
+    @property
+    def met_maatje(self):
+        return self.app.inst.avatar
+
+    @property
+    def plaatswaarden(self):
+        return self.app.inst.plaatswaarden
+
+    def zet_plaatswaarden(self, aan):
+        self.app.inst.plaatswaarden = aan  # p: onthouden voor dit kind
+        self.app.bewaar()
+
+    def midden(self, links, breed, hoog=0):
+        """Het stuk van het vak Vraag waarin de vraag komt: het hele vak (een toets zet ze in het midden)."""
+        return links
 
     def _stel_vraag(self, kr, o, v, soort, ses, nr, resultaten, vrij):
         if v.invoer in ("vraagstuk", "speur", "keuze", "zinsdelen", "woordsoorten", "werkwoord",
@@ -74,19 +96,23 @@ class OefenScherm(GewoneVraag, ObjectVraag, LeestekstScherm):
         s = self.s
         h, w = s.maat()
         klok = s.klokvenster is not None and s.klokvenster.toont()
-        ind = I.oefenscherm(h, w, maatje=self.app.inst.avatar, klokvenster=klok)
+        ind = I.oefenscherm(h, w, maatje=self.met_maatje, klokvenster=klok)
         for poging in (1, 2):
-            links, b = ind.links, ind.links.binnen
-            obj.plaats(b.x, b.w, b.y + obj.lucht - obj.eerste_rij)
-            m = obj.meet(s)
+            links = ind.links
+            for _ in range(2):  # eerst meten; daarna eventueel in het midden (midden)
+                b = links.binnen
+                obj.plaats(b.x, b.w, b.y + obj.lucht - obj.eerste_rij)
+                m = obj.meet(s)
+                links = self.midden(links, m.rechts - b.x + 2 * I.BINNEN_X, m.onder - links.y)
             if poging == 2 or not ind.maatje or (m.rechts <= b.rechts and m.onder <= links.onder - 1):
                 break
             ind = I.oefenscherm(h, w, maatje=False)
         obj.onder = links.onder - 1  # de uitleg stopt boven de rand
         bezig = goed is None
         self.teken_reeks(ind, ses, nr, resultaten, vrij, goed)
-        titel, niveau = self.vraag_titel(links, soort, nr, vrij, goed)
-        vak.teken(s, links.y, links.x, links.h, links.w, titel, niveau, obj.randtekst() if bezig else "",
+        kader = ind.links
+        titel, niveau = self.vraag_titel(kader, soort, nr, vrij, goed)
+        vak.teken(s, kader.y, kader.x, kader.h, kader.w, titel, niveau, obj.randtekst() if bezig else "",
                   ("richting",) if bezig and obj.randtekst() else None)
         obj.teken(s, goed)
         if ind.maatje:

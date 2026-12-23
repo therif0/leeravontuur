@@ -2,6 +2,98 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.34.0 — Een toets die zichzelf samenstelt
+De negende stap van overhoring, toets en examen: weinig tijd? Kies bij *Waarover gaat de toets?* voor **Automatisch**. Jij geeft een vak en een aantal minuten,
+het programma kiest de onderwerpen.
+- Alleen wat het kind oefende, en nooit wat bij *Nog niet geleerd* staat. De helft is waar het nog mee bezig is, een kwart om fris te houden en een kwart dat
+  het al kan. Voor meer kinderen: wat minstens 3 op de 4 oefenden.
+- De toets past in de tijd die je gaf, volgens het tempo van het kind.
+- Oefende het kind nog niets, of koos je geen kinderen? Dan komen de onderwerpen uit de leerstof van het leerjaar, en dat staat er ook bij.
+- Je kan alles nog veranderen, en de vragen kijk je zelf na, zoals altijd.
+
+## 1.33.0 — Een toets op maat van een kind
+De achtste stap van overhoring, toets en examen: wat een kind nodig heeft, stel je één keer in bij *Kinderen* › kind › *Aanpassingen bij een toets*. Voor één
+toets anders? *Mijn toetsen* › je toets › *Aanpassingen*.
+- **In delen:** na elk deel vanzelf een pauze. De vragen zijn dan weg en de tijd staat stil.
+- **Een spelfout telt niet:** is een antwoord bijna juist, dan krijgt het een **?** en beslis jij. Niet bij Spelling en werkwoorden: daar gaat het net om de
+  letters.
+- **Meer lucht in teksten:** een lege regel tussen de zinnen.
+- **Voorgelezen** en **rekenmachine mag:** 2 vinkjes voor het verslag.
+- Elke maatregel staat in het verslag. Nergens staat waarom.
+
+## 1.32.0 — Een toets in de klas
+De zevende stap van overhoring, toets en examen: 20 computers, één lijst van resultaten.
+- **De toetsmap:** een gedeelde map van de school of een USB-stick, die je op elke computer één keer instelt. Je zet de toets erin, elk kind opent ze met
+  het ID, en jij ziet iedereen in één lijst.
+- **Een toetswachtwoord** van minstens 10 tekens, voor die ene toets. Zo hoeft je eigen wachtwoord nooit op de computers van de klas.
+- **Geen account nodig:** een kind dat niet op die computer staat, typt zijn voornaam en klasnummer.
+- **Vrijgeven** gaat vanzelf terug: de computer van het kind haalt het resultaat bij de volgende start op.
+- **Netwerk weg, stick vergeten?** Er gaat niets verloren. Het programma probeert het later opnieuw en zegt dat ook.
+- **Meer tijd voor een kind:** bij *Kinderen* › kind › *Aanpassingen bij een toets*, of voor één toets (ook per klasnummer). We bewaren de maatregel, nooit de
+  reden.
+- In een klas en bij de klasstand zijn er geen 50 punten voor het inleveren.
+- *Timer zichtbaar voor het kind* staat nu bij *Weergave*.
+
+## 1.31.0 — Een toets delen
+De zesde stap van overhoring, toets en examen: jouw toets op de computer van een collega.
+- **Een deelcode,** met één klik op het klembord, om in een mail te plakken. De andere computer maakt er precies dezelfde vragen mee, met dezelfde titel en
+  hetzelfde ID. Lukt dat niet, dan zegt het programma welke vraag anders is, in plaats van een andere toets te geven.
+- **Een toetsbestand** (`.toets`), met de vragen zelf: dat werkt ook als de andere computer een andere versie heeft.
+- **Openen:** *Voor de leraar* › *Toets openen*. Staat de code op het klembord, dan is één keuze genoeg. Een bestand vindt het programma zelf in
+  Documenten, Downloads of op het bureaublad.
+- **Let op:** de code en het bestand zijn de oplossingensleutel. Kinderen krijgen alleen het ID.
+
+## 1.30.0 — De resultaten van een toets
+De vijfde stap van overhoring, toets en examen: wat de leraar te weten komt, en wat het kind ziet.
+- **Het verslag per kind:** de punten, per onderwerp *zit goed*, *bijna* of *nog oefenen*, elke vraag met het antwoord en de tijd, en alles wat er gebeurde.
+  Pauzes en onderbrekingen staan bovenaan, met hun uur, duur en reden.
+- **Het verslag van de klas:** welke vragen gingen bij veel kinderen mis, en wat typten ze?
+- **Alsnog goed of half goed,** met een reden. Typte een ander kind hetzelfde, dan kan dat er in één keer bij.
+- **Vrijgeven:** pas dan ziet het kind zijn resultaat en telt de toets mee bij zijn oefeningen. Het bespreekt de vragen die nog niet juist waren, met de
+  uitleg ernaast, en ze komen terug bij *Herhalen*. Bij de opties kies je ook: meteen na het inleveren.
+- **Een nieuwe poging** kan alleen als jij het zegt. De eerste blijft bewaard.
+- **50 punten voor het inleveren,** nooit voor de score, en alleen als minstens de helft ingevuld is.
+- **Exporteren:** een verslag om af te drukken, en een bestand voor Excel.
+- Je vindt het bij *Leeravontuur Toetsen* › *Voor de leraar* › *Resultaten*, en bij *Ouder/leraar* › *Rapporten* › *Toetsen*.
+
+## 1.29.0 — De leraar maakt een toets
+De vierde stap van overhoring, toets en examen: nu kan je er zelf een maken, en kan een kind ze openen.
+- **Leeravontuur Toetsen** is een aparte start, los van het oefenen: dubbelklik op `leeravontuur-toetsen-win.bat` (Windows) of
+  `leeravontuur-toetsen-linux.sh` (Linux). Het kind typt het ID van zijn toets, de leraar zijn wachtwoord.
+- **In 6 stappen naar een toets:** soort, stof, aantal vragen, nakijken, opties en overzicht. Het programma stelt alles voor; jij verandert wat je wil. Bij
+  elk onderwerp zie je of het kind het al oefende of leerde, en de duur telt meteen mee.
+- **Nakijken:** links de vraag zoals het kind ze ziet, rechts het juiste antwoord, de uitwerking en de fouten die het programma herkent. Een vraag die
+  je niet wil, wissel je of haal je weg.
+- **Het overzicht** zegt wat er nog scheelt. Daarna krijgt de toets haar ID, bijvoorbeeld K7M4P, en verandert ze niet meer.
+- **Een proefrit** toont precies wat het kind ziet. Er wordt niets bewaard.
+- **Variant B** heeft dezelfde onderwerpen maar andere vragen, voor wie ziek was of ernaast zit. Een **kopie** maak je om iets te veranderen.
+- **Halfweg stoppen mag:** je ontwerp staat bij *Mijn toetsen*. Een verslag komt in de volgende stap.
+
+## 1.28.0 — De tijd en het toezicht bij een toets
+De derde stap van overhoring, toets en examen. Een toets maken kan nog niet: dat is de volgende stap.
+- **Starten:** binnen het afgesproken uur begint het kind zelf. Vroeger of later kan alleen met het wachtwoord van de leraar en een reden. Te vroeg klaargezet?
+  Dan telt het scherm af en begint de toets vanzelf. Te laat? De leraar kiest: de volle tijd, of stoppen samen met de klas.
+- **De tijd staat bovenaan in minuten,** met één rustige melding bij 5 minuten. Het kind kan ze verbergen met `F3`. Is de tijd om, dan telt wat er staat.
+- **Een pauze** (`F9`, met het wachtwoord) maakt het scherm leeg. De toetstijd staat stil, ook als de computer uitvalt.
+- **Stoppen kan altijd,** maar alleen de leraar laat het kind weer verdergaan, bij dezelfde vraag. Hij kan de toets ook afsluiten.
+- **Zolang een toets niet af is,** zijn de leerstof en de onderwerpen van die toets dicht in het gewone programma: hoogstens 7 dagen.
+- **Een 2de venster** openen kan niet terwijl er een toets loopt.
+
+## 1.27.0 — Een kind maakt een toets
+De tweede stap van overhoring, toets en examen: het scherm waarop een kind de toets maakt. Openen kan nog niet, dat komt met de volgende stappen.
+- **Dezelfde oefeningen, maar stil:** geen maatje, geen punten, geen tips en nergens een ✔ of ✘, ook niet in het klad.
+- **Vrij bladeren** met `PgUp` en `PgDn`, of met een klik op de balk bovenaan: ● ingevuld, ○ overgeslagen, · nog niet gezien. Overslaan mag, en een
+  antwoord verbeteren kan tot het inleveren.
+- **Na de laatste vraag een overzicht:** wat is nog leeg? Inleveren kan alleen daar.
+- **Niets gaat verloren:** gaat het venster dicht, dan staat elke vraag er weer precies zoals het kind ze achterliet.
+
+## 1.26.0 — De motor voor een toets
+Nog niets te zien op het scherm: dit is de eerste stap van overhoring, toets en examen.
+- **Het programma kan zelf een toets samenstellen** uit de gekozen onderwerpen, met een voorstel voor het aantal vragen, het niveau en de tijd.
+- **Dezelfde toets op elke computer:** een kort recept maakt overal precies dezelfde vragen. Lukt dat niet, dan zegt het programma welke vraag anders
+  is, in plaats van een andere toets te geven.
+- **Het kijkt mee:** genoeg vragen om iets te weten, niet te lang, alleen wat het kind al leerde en oefende, en nooit 2 keer dezelfde vraag.
+
 ## 1.25.0 — Dit leerde ik nog niet
 - **In elke oefening een knop: `F5` nog niet geleerd.** De vraag telt dan niet als fout en geeft geen punten. Het kind kiest: *Leg het me uit* (de
   leerstof, en dan proberen op Makkelijk) of *Iets anders oefenen*. Wat al in de pot zat, krijgt het. In Gemengd oefenen en de herhaalvragen gaat

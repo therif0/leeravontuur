@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/taalvakken.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 120,
- "source_sha256": "bf907b0cfa924f15b018825800912c537cf472e1fe04091e0b3770bbcbe8f044",
+ "lines": 127,
+ "source_sha256": "077807f99124f1f8b8069294342e0dd546c112c0ed77e835e4451fcc6e1ddffe",
  "purpose": "Taal in panels: how Zinsdelen and Werkwoordspelling are drawn by the Oefenaar.",
  "details": "TaalVakken is a mixin of the Oefenaar. The Taal objects (terminal/zinsdelen.py, werkwoord.py) provide the pieces (instruction rows, panel height, teken_vak, after-checking rows); this file places them in Vraag, Tip, Spiekbrief and buddy panels.",
  "module_docstring": "Schermen 1.0, fase 6: Taal in vakken. 6a = Zinsdelen (werk/afgewerkt/schermen.md, scherm 3), 6b = Werkwoordspelling (werk/afgewerkt/werkwoord-scherm.md).",
@@ -60,13 +60,15 @@
  ],
  "imported_by": ["leeravontuur/terminal/oefenaar.py", "tests/test_oefenscherm.py"],
  "module_calls": [],
- "constants": [],
+ "constants": [
+  {"name": "TAAL_B", "line": 21, "value_type": "Constant", "value_preview": "84", "explanation": ""}
+ ],
  "registries": [],
  "classes": [
   {
    "name": "TaalVakken",
    "qualname": "TaalVakken",
-   "lines": [21, 120],
+   "lines": [24, 127],
    "bases": [],
    "decorators": [],
    "docstring": "Voor de Oefenaar (mengklasse): teken_taal (de vakken van Zinsdelen en Werkwoordspelling).",
@@ -78,7 +80,7 @@
      "name": "taal_tip",
      "qualname": "TaalVakken.taal_tip",
      "kind": "method",
-     "lines": [24, 38],
+     "lines": [27, 41],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "obj", "kind": "positional", "default": null, "annotation": null},
@@ -89,13 +91,13 @@
      "docstring": "Wat in het vak Tip komt: (titel, knop in de rand, tekst, rol).",
      "explanation": "What goes in the Tip panel: title, border button, text and role.",
      "calls": [
-      {"target": "leeravontuur/kern/werkwijze.py::tip_titel", "lines": [36]},
-      {"target": "leeravontuur/kern/werkwijze.py::tip_zonder_nummer", "lines": [31]}
+      {"target": "leeravontuur/kern/werkwijze.py::tip_titel", "lines": [39]},
+      {"target": "leeravontuur/kern/werkwijze.py::tip_zonder_nummer", "lines": [34]}
      ],
      "unresolved_calls": [
       {
        "expr": "obj.tip_aantal",
-       "lines": [29],
+       "lines": [32],
        "candidates": [
         "leeravontuur/terminal/stappenhulp.py::StapVoorStap.tip_aantal",
         "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.tip_aantal",
@@ -105,7 +107,7 @@
       },
       {
        "expr": "self.taal",
-       "lines": [37],
+       "lines": [40],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.taal"],
        "candidates_count": 1
       }
@@ -113,14 +115,14 @@
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [86]}
+      {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [93]}
      ]
     },
     {
      "name": "teken_taal",
      "qualname": "TaalVakken.teken_taal",
      "kind": "method",
-     "lines": [40, 102],
+     "lines": [43, 109],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -146,19 +148,19 @@
      "docstring": "Zinsdelen en Werkwoordspelling: het object geeft de stukken (opdracht_regels, vak_hoogte en teken_vak, na_regels, hint_tekst, tab_tekst, stappen_regels, toon_stappen, tip_aantal, spiek_kop).",
      "explanation": "Draws a Taal question in panels from the pieces the object provides.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::verdeel", "lines": [72]},
-      {"target": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_tip", "lines": [86]},
-      {"target": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_uitleg", "lines": [91]},
-      {"target": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal.hoogte", "lines": [61, 72]},
-      {"target": "leeravontuur/terminal/tekst.py::hint_regels", "lines": [56]},
-      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [55, 64]},
-      {"target": "leeravontuur/terminal/vak.py::melding_hint", "lines": [83]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [74]}
+      {"target": "leeravontuur/terminal/indeling.py::verdeel", "lines": [77]},
+      {"target": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_tip", "lines": [93]},
+      {"target": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_uitleg", "lines": [98]},
+      {"target": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal.hoogte", "lines": [66, 77]},
+      {"target": "leeravontuur/terminal/tekst.py::hint_regels", "lines": [61]},
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [60, 69]},
+      {"target": "leeravontuur/terminal/vak.py::melding_hint", "lines": [90]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [81]}
      ],
      "unresolved_calls": [
       {
        "expr": "obj.hint_tekst",
-       "lines": [56],
+       "lines": [61],
        "candidates": [
         "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.hint_tekst",
         "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.hint_tekst",
@@ -170,7 +172,7 @@
       },
       {
        "expr": "obj.na_regels",
-       "lines": [64],
+       "lines": [69],
        "candidates": [
         "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.na_regels",
         "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.na_regels",
@@ -181,7 +183,7 @@
       },
       {
        "expr": "obj.opdracht_regels",
-       "lines": [54],
+       "lines": [59],
        "candidates": [
         "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.opdracht_regels",
         "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.opdracht_regels",
@@ -192,7 +194,7 @@
       },
       {
        "expr": "obj.plaats",
-       "lines": [50],
+       "lines": [55],
        "candidates": [
         "leeravontuur/kern/modellen.py::Rooster.plaats",
         "leeravontuur/terminal/invoer.py::Plaats.plaats",
@@ -203,7 +205,7 @@
       },
       {
        "expr": "obj.spiek_kop",
-       "lines": [85],
+       "lines": [92],
        "candidates": [
         "leeravontuur/terminal/stappenhulp.py::StapVoorStap.spiek_kop",
         "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.spiek_kop",
@@ -213,7 +215,7 @@
       },
       {
        "expr": "obj.tab_tekst",
-       "lines": [73],
+       "lines": [80],
        "candidates": [
         "leeravontuur/terminal/stappenhulp.py::StapVoorStap.tab_tekst",
         "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.tab_tekst",
@@ -223,7 +225,7 @@
       },
       {
        "expr": "obj.teken_vak",
-       "lines": [81],
+       "lines": [88],
        "candidates": [
         "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.teken_vak",
         "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.teken_vak",
@@ -234,7 +236,7 @@
       },
       {
        "expr": "obj.vak_hoogte",
-       "lines": [52],
+       "lines": [57],
        "candidates": [
         "leeravontuur/terminal/stappenhulp.py::StapVoorStap.vak_hoogte",
         "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.vak_hoogte",
@@ -244,7 +246,7 @@
       },
       {
        "expr": "s.cursor",
-       "lines": [100, 102],
+       "lines": [107, 109],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -254,63 +256,86 @@
       },
       {
        "expr": "s.put",
-       "lines": [77],
+       "lines": [84],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "self.groei_tip",
-       "lines": [87],
+       "lines": [94],
        "candidates": ["leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.groei_tip"],
        "candidates_count": 1
       },
       {
+       "expr": "self.midden",
+       "lines": [51],
+       "candidates": [
+        "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.midden",
+        "leeravontuur/terminal/oefenscherm.py::OefenScherm.midden",
+        "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.midden"
+       ],
+       "candidates_count": 3
+      },
+      {
        "expr": "self.taal",
-       "lines": [45, 55, 64],
+       "lines": [48, 60, 69],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.taal"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_maatje",
-       "lines": [98],
+       "lines": [105],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_maatje"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_reeks",
-       "lines": [69],
-       "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_reeks"],
-       "candidates_count": 1
+       "lines": [74],
+       "candidates": [
+        "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.teken_reeks",
+        "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_reeks",
+        "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.teken_reeks"
+       ],
+       "candidates_count": 3
       },
       {
        "expr": "self.teken_spiek",
-       "lines": [93],
+       "lines": [100],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_spiek"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_stappenvak",
-       "lines": [96],
+       "lines": [103],
        "candidates": ["leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_stappenvak"],
        "candidates_count": 1
       },
       {
        "expr": "self.teken_tipvak",
-       "lines": [89],
+       "lines": [96],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_tipvak"],
        "candidates_count": 1
       },
       {
        "expr": "self.vraag_titel",
-       "lines": [70],
-       "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.vraag_titel"],
-       "candidates_count": 1
+       "lines": [75],
+       "candidates": [
+        "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_titel",
+        "leeravontuur/terminal/oefenscherm.py::OefenScherm.vraag_titel",
+        "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.vraag_titel",
+        "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.vraag_titel",
+        "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.vraag_titel"
+       ],
+       "candidates_count": 5
       },
       {
        "expr": "self.vraagstuk_indeling",
-       "lines": [46],
-       "candidates": ["leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_indeling"],
-       "candidates_count": 1
+       "lines": [49],
+       "candidates": [
+        "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraagstuk_indeling",
+        "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_indeling"
+       ],
+       "candidates_count": 2
       }
      ],
      "external_calls": ["getattr", "len", "list", "min"],
@@ -321,7 +346,7 @@
      "name": "hoogte",
      "qualname": "TaalVakken.teken_taal.hoogte",
      "kind": "nested",
-     "lines": [59, 60],
+     "lines": [64, 65],
      "params": [],
      "returns": null,
      "decorators": [],
@@ -337,7 +362,7 @@
      "name": "hoogte",
      "qualname": "TaalVakken.teken_taal.hoogte",
      "kind": "nested",
-     "lines": [67, 68],
+     "lines": [72, 73],
      "params": [],
      "returns": null,
      "decorators": [],
@@ -348,14 +373,14 @@
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [61, 72]}
+      {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [66, 77]}
      ]
     },
     {
      "name": "taal_uitleg",
      "qualname": "TaalVakken.taal_uitleg",
      "kind": "method",
-     "lines": [104, 120],
+     "lines": [111, 127],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "links", "kind": "positional", "default": null, "annotation": null},
@@ -369,13 +394,13 @@
      "docstring": "Na het nakijken: de uitleg onder Vraag, zo hoog als nodig (dat is het leerstuk); de spiekbrief krijgt wat overblijft (minstens SPIEK_MIN rijen). Geeft de rechthoek van de spiekbrief (of None).",
      "explanation": "After checking: the explanation under Vraag as high as needed; the spiekbrief gets the rest.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [116, 120]},
-      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [113]}
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [123, 127]},
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [120]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.teken_uitleg",
-       "lines": [116],
+       "lines": [123],
        "candidates": ["leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg"],
        "candidates_count": 1
       }
@@ -383,7 +408,7 @@
      "external_calls": ["isinstance", "len", "min", "sum"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [91]}
+      {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.teken_taal", "lines": [98]}
      ]
     }
    ]

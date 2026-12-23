@@ -38,7 +38,8 @@ Stonden er fouten in het foutenlogboek, dan meldt het deel ouder/leraar dat onde
 
 ## Rapporten
 
-Kies een kind en een periode. Bovenaan elk rapport staat **wat het kind zegt en wat het programma meet** (de laatste
+Kies een kind en een periode, of onderaan **Toetsen**: de resultaten van elke toets, met wat er gebeurde, om te
+verbeteren, vrij te geven of te exporteren (zie [Toetsen](startargumenten.md#toetsen---toets-en---toetsid)). Bovenaan elk rapport staat **wat het kind zegt en wat het programma meet** (de laatste
 60 dagen): per domein wat het kind moeilijk vindt (bij de eerste start), naast wat het programma meet (*beheerst*,
 *bijna*, *oefenen*, of *nog niet bekend* bij te weinig antwoorden; met *(instaptoets)* als het programma het voorlopig
 uit de instaptoets haalt), met een korte duiding: *kan meer dan het denkt*,
@@ -105,8 +106,9 @@ Kies een kind. Met `↑` `↓` en Enter wijzig je een instelling:
 |---|---|
 | **Naam** | De naam wijzigen (twee kinderen mogen niet dezelfde naam hebben). |
 | **Leerjaar en niveau** | Het leerjaar van het kind en per vak, het niveau per domein, en de voorstellen van het programma. Zie [hieronder](#leerjaar-en-niveau). |
-| **Weergave** | Eenvoudige tekens, muis, typrichting, avatar, animaties, klokvenster, plaatswaarden bij cijferen. Zie [Weergave](opties.md). |
-| **Timer zichtbaar voor het kind** | ja / nee. Nee: het kind ziet geen seconden en bij [Snelrekenen](snelrekenen.md) alleen "20 sommen" zonder klok. De tijd staat wel in het rapport. |
+| **Weergave** | Eenvoudige tekens, muis, typrichting, avatar, animaties, klokvenster, plaatswaarden bij cijferen, en of het kind zijn tijd ziet. Zie [Weergave](opties.md). |
+| **Weergave › Timer zichtbaar voor het kind** | ja / nee. Nee: het kind ziet geen seconden en bij [Snelrekenen](snelrekenen.md) alleen "20 sommen" zonder klok. De tijd staat wel in het rapport. |
+| **Aanpassingen bij een toets** | Meer tijd, in delen met een pauze, een spelfout telt niet (jij beslist bij *bijna juist*), meer lucht in teksten, en 2 vinkjes voor het verslag (voorgelezen, rekenmachine). Elke toets neemt ze over. We bewaren alleen de maatregel, nooit de reden. |
 | **Pincode bij het starten** | Een pincode van 4 cijfers die het kind moet typen als het zijn naam kiest (zodat een broer of zus niet in zijn account oefent). Ook: een nieuwe pincode of de pincode weghalen. |
 | **Stoppen op slot** | ja / nee. Ja: bij de volgende start opent Leeravontuur meteen bij dit kind, en **Stoppen** kan alleen met de **pin van ouder/leraar**. Voor een klas of als het kind niet zomaar mag stoppen. De eerste keer kies je een pin voor ouder/leraar (4 cijfers). |
 | **Gemengd oefenen** | Wie de thema's van [Gemengd oefenen](herhalen.md#gemengd-oefenen) kiest: *het kind* (standaard), *vast* (altijd de thema's die jij aanvinkt) of *één keer* (alleen de volgende reeks). |

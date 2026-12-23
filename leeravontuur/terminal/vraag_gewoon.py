@@ -29,6 +29,7 @@ from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .tekst import hint_regels, melding_regels, regels, uitleg_regels, vraag_regels
 from .werkwijze import ANTWOORD, EXTRA_TEKENS, GEEN_TWEEDE_KANS, INVOER, KLAD, KLAD_BREED, vak_lengte
 
+REGEL_NAKIJKEN = "regel nakijken"   # Enter in het klad
 RUSTIG = curses.KEY_F3  # Rustig: alleen Vraag, Antwoord en Klad (de keuze van het kind wordt onthouden)
 
 
@@ -59,12 +60,12 @@ class GewoneVraag:
         s = self.s
         lijnen = [v.model] if v.invoer == "lijn" else None  # aanduiden: de zoomstapel
         digi = v.invoer == "klok"  # een tijdstip typ je op het digitale klokje (#21)
-        kb = Kladblad() if not lijnen and o.klad_voor(v) else None
-        verplicht = kb is not None and o.klad_voor(v) == "verplicht"
+        kb = Kladblad(self.hulp.stil) if not lijnen and o.klad_voor(v) else None
+        verplicht = kb is not None and o.klad_voor(v) == "verplicht" and not self.hulp.stil
         t = SimpleNamespace(buf="", melding="", melding_rol="fout", goed=None, tip=False, tiptekst="", tip_nr=0,
                             kb=kb, focus=KLAD if verplicht else ANTWOORD, plek=None, kop="", rol="", na=[], zo=[],
                             waarom=[], status=None, gezicht="normaal", ballon="", spring=False, lijnen=lijnen,
-                            cursor=0, verborgen=False)
+                            cursor=0, verborgen=False, obj=None)
         tips = o.tips(v)
         spiek = bool(o.spiekbrief()) and self.hulp.spiekbrief
         aantal = max(1, len(tips) + (kb is not None))  # zoals Oefenaar.volgende_tip
@@ -77,14 +78,14 @@ class GewoneVraag:
         lof = random.choice(LOF)
 
         def knoppen():
-            rustig = self.app.inst.rustig
+            rustig = self.rustig
             tip_knop = "leerstof" if spiek and t.tip_nr % periode == periode - 1 else "tip"
             if lijnen:  # aanduiden: de pijl, zoomen en Enter
                 eerst = [("←→", "pijl", None), ("+", "zoom in", ord("+")), ("−", "zoom uit", ord("-")),
                          ("Enter", "hier!", ENTER_TOETS)]
             else:
                 eerst = ([("Tab", "antwoord" if t.focus == KLAD else "klad", TAB)] if kb else []) + [
-                    ("Enter", "regel nakijken" if t.focus == KLAD else "controleren", ENTER_TOETS)]
+                    ("Enter", REGEL_NAKIJKEN if t.focus == KLAD else "controleren", ENTER_TOETS)]
             return eerst + ([("F1", tip_knop, HULP)] if self.hulp.tips else []) + [
                 ("Esc", "stoppen", ESC), ("F3", "alles tonen" if rustig else "rustig", RUSTIG)]
 
@@ -100,7 +101,7 @@ class GewoneVraag:
 
         def toets(k):
             nonlocal tip_gebruikt, eerste_fout, klad_ok, analyse
-            if self.app.inst.rustig and k != HULP:  # in Rustig staat een tip er maar even
+            if self.rustig and k != HULP:  # in Rustig staat een tip er maar even
                 t.tip = False
             if k == HULP:
                 if not self.hulp.tips:  # zonder hulp (een examen): F1 doet niets
@@ -168,6 +169,8 @@ class GewoneVraag:
                     return
             if getal is None:
                 t.melding, t.melding_rol = (LEEG if not t.buf.strip() else ONLEESBAAR.get(soort_hint(v), GEEN_GETAL)), "fout"
+                return
+            if self.zet_alleen:
                 return
             goed = o.nakijken(v, getal)
             d = o.diagnose(v, getal)
@@ -393,9 +396,9 @@ class GewoneVraag:
         als de vraag dan nog past (PDCA 2)."""
         s = self.s
         h, w = s.maat()
-        rustig = self.app.inst.rustig
+        rustig = self.rustig
         klok = s.klokvenster is not None and s.klokvenster.toont()
-        met_maatje = [True, False] if self.app.inst.avatar and not rustig else [False]
+        met_maatje = [True, False] if self.met_maatje and not rustig else [False]
         if t.kb is None:
             kandidaten = [I.oefenscherm(h, w, maatje=m, klokvenster=klok) for m in met_maatje]
         else:
@@ -443,19 +446,24 @@ class GewoneVraag:
         nakijken de uitleg) en de Spiekbrief; het klad in een kolom ernaast; rechts het maatje.
         Rustig: alleen Vraag en Klad."""
         s = self.s
-        rustig = self.app.inst.rustig
+        rustig = self.rustig
         bezig = t.goed is None
         model = self.huidig_model(v, t)
         if isinstance(model, Wijzerklok) and s.klokvenster is not None:  # eerst de klok in het venster zetten (of
             M.teken_model(_Meetvlak(s), 0, model, uitslag=t.goed, tekst=v.tekst)  # niet): dan weet toont() het
         ind, krap = self.kies_indeling(v, t, bezig)
         links = ind.links
-        if not rustig:
+        if not rustig or self.hulp.stil:
             self.teken_reeks(ind, ses, nr, resultaten, vrij, t.goed)
         tip = bezig and self.hulp.tips and (not rustig or t.tip)
         reserve = self.reserve  # de rijen onder Vraag: Tip (de hele open tip als dat kan) of de uitleg
         self.uitleg_naast = False
         naast_uitleg = self.uitleg_gewoon(ind, t) if not bezig and self.hulp.uitleg_na else None
+        if self.hulp.stil:  # een toets: de vraag in het midden
+            meet = _Meetvlak(s)
+            meet.klokvenster = None
+            eind = self.vraag_inhoud(meet, links, v, t, bezig, 0, krap, meten=True)[0]
+            links = self.midden(links, meet.rechts - links.x + I.BINNEN_X + 1, eind - links.y)
         y, cursor, _ = self.vraag_inhoud(s, links, v, t, bezig, links.onder - 1 - reserve, krap,
                                          naast_uitleg=naast_uitleg)
         vraag_h = min(y - links.y + 1, links.h - reserve)
@@ -468,7 +476,7 @@ class GewoneVraag:
         elif uitleg:
             vraag_r, tip_r, spiek_r = self.verdeel_uitleg(links, vraag_h, spiek and not rustig, uitleg)
         else:  # een examen, Rustig zonder tip, of niets uit te leggen: de vraag krijgt de vrije plaats
-            vraag_r = links
+            vraag_r = ind.links
         if spiek_r and ind.klad:  # de Leerstof over de hele breedte; het klad stopt erboven (#127)
             smal = dataclasses.replace(ind, klad=I.Rechthoek(ind.klad.y, ind.klad.x, spiek_r.y - ind.klad.y,
                                                              ind.klad.w))
@@ -477,7 +485,7 @@ class GewoneVraag:
                 ind = smal
         titel, niveau = self.vraag_titel(links, soort, nr, vrij, t.goed)
         vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau,
-                  "F3 alles" if rustig else "F3 rustig", RUSTIG)
+                  *(("", None) if self.hulp.stil else ("F3 alles" if rustig else "F3 rustig", RUSTIG)))
         if tip_r and bezig:
             self.teken_tip_gewoon(t, tip_r, spiek, aantal, periode)
         elif tip_r:

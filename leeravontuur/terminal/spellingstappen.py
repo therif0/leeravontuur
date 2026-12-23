@@ -64,6 +64,9 @@ class SpellingInvoer(StapVoorStap):
         self.hint = ""
         self.getypt = ""
 
+    def werk(self):
+        return set(self.gemerkt) if self.nu.soort == "woorden" else None
+
     def opdracht_regels(self, breed):
         stap = self.nu
         vraag = FT.in_taal(self.v, stap.vraag, stap.vraag_fr)

@@ -22,7 +22,8 @@ ALTIJD_MAXIMUM = (
     "leeravontuur/kern/opslag.py", "leeravontuur/kern/bewaarvorm.py", "leeravontuur/kern/paden.py",
     "leeravontuur/kern/slot.py", "leeravontuur/kern/wachtwoord.py", "leeravontuur/kern/herstel.py",
     "leeravontuur/kern/licentie.py", "leeravontuur/kern/ed25519.py", "leeravontuur/__main__.py", "leeravontuur.py",
-    "leeravontuur-win.bat", "leeravontuur-linux.sh", "requirements.txt", "tests/ci.py", "tests/ci_niveau.py",
+    "leeravontuur-win.bat", "leeravontuur-linux.sh", "leeravontuur-toetsen-win.bat", "leeravontuur-toetsen-linux.sh",
+    "requirements.txt", "tests/ci.py", "tests/ci_niveau.py",
     ".github/", "tools/")
 ZONDER_TEST = ("werk/", "leeravontuur structuur/")   # geen enkele test leest deze mappen
 LOSSE_DOCUMENTEN = ("README.md", "CHANGELOG.md", "CLAUDE.md", "LICENSE")

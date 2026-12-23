@@ -1,0 +1,556 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/toetsen/publicatie.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 100,
+ "source_sha256": "b38b8efcd146789972450a84f4a9a789b1200c3bc74d8274fddc840cbed058d0",
+ "purpose": "A published test on this computer: the test itself, when it may start and its test password.",
+ "details": "Stored in algemeen as toets:<ID> with its questions, so an update changes nothing. The day, the window and the password do not belong to the ID.",
+ "module_docstring": "De gepubliceerde toets op deze computer: de toets zelf, wanneer ze mag starten en haar toetswachtwoord.",
+ "imports": [
+  {"module": "json", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {
+   "module": "dataclasses",
+   "names": ["dataclass", "field", "replace"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "datetime",
+   "names": ["datetime", "timedelta"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur",
+   "names": ["VERSIE"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.bewaarvorm",
+   "names": ["Onleesbaar", "pak", "pak_uit"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/bewaarvorm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["aanpassing"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/aanpassing.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen.recept",
+   "names": ["Toets"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/toetsen/recept.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/toetsen/deel.py",
+  "leeravontuur/kern/toetsen/ontwerp.py",
+  "leeravontuur/kern/toetsen/resultaat.py",
+  "leeravontuur/kern/toetsen/toetsmap.py",
+  "leeravontuur/terminal/schermen/toetsbouwer.py",
+  "leeravontuur/terminal/schermen/toetsdelen.py",
+  "leeravontuur/terminal/schermen/toetsdeur.py",
+  "leeravontuur/terminal/schermen/toetsklas.py",
+  "leeravontuur/terminal/schermen/toetsstart.py",
+  "leeravontuur/terminal/schermen/toetsverslag.py",
+  "tests/test_toets_afname.py",
+  "tests/test_toets_automatisch.py",
+  "tests/test_toets_bouwer.py",
+  "tests/test_toets_delen.py",
+  "tests/test_toets_klas.py",
+  "tests/test_toets_toezicht.py",
+  "tests/test_toets_verslag.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.dataclass"],
+   "dynamic": []
+  },
+  {
+   "scope": "<class Publicatie>",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.field"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {"name": "TOETS", "line": 16, "value_type": "Constant", "value_preview": "'toets'", "explanation": ""},
+  {
+   "name": "BINNEN",
+   "line": 17,
+   "value_type": "Tuple",
+   "value_preview": "('binnen', 'vroeg', 'laat', 'altijd vragen')",
+   "explanation": ""
+  },
+  {
+   "name": "VROEG",
+   "line": 17,
+   "value_type": "Tuple",
+   "value_preview": "('binnen', 'vroeg', 'laat', 'altijd vragen')",
+   "explanation": ""
+  },
+  {
+   "name": "LAAT",
+   "line": 17,
+   "value_type": "Tuple",
+   "value_preview": "('binnen', 'vroeg', 'laat', 'altijd vragen')",
+   "explanation": ""
+  },
+  {
+   "name": "ALTIJD_VRAGEN",
+   "line": 17,
+   "value_type": "Tuple",
+   "value_preview": "('binnen', 'vroeg', 'laat', 'altijd vragen')",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Publicatie",
+   "qualname": "Publicatie",
+   "lines": [21, 51],
+   "bases": [],
+   "decorators": ["dataclass(frozen=True)"],
+   "docstring": "",
+   "explanation": "A test with its start window and hashed test password.",
+   "attributes": [
+    {"name": "toets", "line": 22, "scope": "class", "value_preview": null},
+    {"name": "van", "line": 23, "scope": "class", "value_preview": "''"},
+    {"name": "tot", "line": 24, "scope": "class", "value_preview": "''"},
+    {"name": "wachtwoord", "line": 25, "scope": "class", "value_preview": "''"},
+    {"name": "gemaakt", "line": 26, "scope": "class", "value_preview": "''"},
+    {"name": "versie", "line": 27, "scope": "class", "value_preview": "VERSIE"},
+    {"name": "variant_van", "line": 28, "scope": "class", "value_preview": "''"},
+    {"name": "meteen", "line": 29, "scope": "class", "value_preview": "False"},
+    {"name": "klas", "line": 30, "scope": "class", "value_preview": "False"},
+    {"name": "eigen", "line": 31, "scope": "class", "value_preview": "True"},
+    {"name": "aanpassingen", "line": 32, "scope": "class", "value_preview": "field(default_factory=dict)"}
+   ],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [112]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [79]},
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.publiceer", "lines": [211]},
+    {"caller": "leeravontuur/kern/toetsen/publicatie.py::lees", "lines": [67]},
+    {
+     "caller": "tests/test_toets_afname.py::TestAfname.test_de_toets_blijft_bewaard_zoals_ze_is",
+     "lines": [104]
+    },
+    {
+     "caller": "tests/test_toets_afname.py::TestAfname.test_een_kind_wissen_wist_zijn_toetsen",
+     "lines": [203]
+    },
+    {
+     "caller": "tests/test_toets_automatisch.py::Kern.test_niets_over_een_kind_in_de_deelcode",
+     "lines": [141]
+    },
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_veel_toetsen", "lines": [416]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_bestanden", "lines": [105]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_elke_soort_vraag_in_een_bestand", "lines": [47]},
+    {"caller": "tests/test_toets_delen.py::publicatie", "lines": [31]},
+    {"caller": "tests/test_toets_toezicht.py::Toezicht.publiceer", "lines": [69, 70]},
+    {"caller": "tests/test_toets_verslag.py::Basis.publiceer", "lines": [53]},
+    {
+     "caller": "tests/test_toets_verslag.py::HetResultaat.test_een_examen_oordeelt_per_domein",
+     "lines": [186]
+    },
+    {
+     "caller": "tests/test_toets_verslag.py::HetResultaat.test_elke_soort_vraag_kan_vrijgegeven_worden",
+     "lines": [162]
+    },
+    {"caller": "tests/test_toets_verslag.py::Schermen.test_elke_soort_vraag", "lines": [384]}
+   ],
+   "methods": [
+    {
+     "name": "id",
+     "qualname": "Publicatie.id",
+     "kind": "property",
+     "lines": [35, 36],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "The ID of the test.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "start",
+     "qualname": "Publicatie.start",
+     "kind": "method",
+     "lines": [38, 43],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nu", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Mag het kind nu zelf starten? BINNEN, VROEG, LAAT of ALTIJD_VRAGEN (geen venster).",
+     "explanation": "Inside the window, too early, too late, or no window.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [42]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::moment", "lines": [43]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "nog_met_de_klas",
+     "qualname": "Publicatie.nog_met_de_klas",
+     "kind": "method",
+     "lines": [45, 51],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "limiet", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nu", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Hoeveel hele minuten een laatkomer nog heeft als hij stopt met de klas (de laatste die op tijd startte), of None als dat niet kan (geen venster, geen tijdslimiet, of de klas is al klaar).",
+     "explanation": "Minutes left for a latecomer who stops with the class.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::nu", "lines": [50]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::moment", "lines": [50]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".total_seconds", "datetime.timedelta", "int"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "moment",
+   "qualname": "moment",
+   "kind": "function",
+   "lines": [54, 55],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "ISO text to a datetime.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["datetime.datetime.fromisoformat"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/publicatie.py::Publicatie.nog_met_de_klas", "lines": [50]},
+    {"caller": "leeravontuur/kern/toetsen/publicatie.py::Publicatie.start", "lines": [43]},
+    {"caller": "leeravontuur/kern/toetsen/publicatie.py::lees", "lines": [70]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::kies_venster", "lines": [458, 461, 465]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::venster", "lines": [445, 446]},
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.regels", "lines": [115, 117]},
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.vroeg", "lines": [125]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_uren", "lines": [213]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_een_vast_uur", "lines": [369]}
+   ]
+  },
+  {
+   "name": "bewaar",
+   "qualname": "bewaar",
+   "kind": "function",
+   "lines": [58, 60],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "publicatie", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Stores it.",
+   "calls": [
+    {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [60]},
+    {"target": "leeravontuur/kern/klok.py::iso", "lines": [60]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.zet_algemeen",
+     "lines": [59],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["json.dumps", "vars"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/deel.py::voeg_toe", "lines": [154]},
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.publiceer", "lines": [213]},
+    {"caller": "leeravontuur/kern/toetsen/publicatie.py::verander", "lines": [95]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::zet_klaar", "lines": [130]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::zoek", "lines": [147]},
+    {
+     "caller": "tests/test_toets_afname.py::TestAfname.test_de_toets_blijft_bewaard_zoals_ze_is",
+     "lines": [104]
+    },
+    {
+     "caller": "tests/test_toets_afname.py::TestAfname.test_een_kind_wissen_wist_zijn_toetsen",
+     "lines": [203]
+    },
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_veel_toetsen", "lines": [416]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_een_bestand", "lines": [171]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_kopieren", "lines": [147]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_wat_er_al_staat_blijft", "lines": [120]},
+    {"caller": "tests/test_toets_klas.py::Klas.publiceer", "lines": [62]},
+    {"caller": "tests/test_toets_toezicht.py::Toezicht.publiceer", "lines": [71]},
+    {"caller": "tests/test_toets_verslag.py::Basis.publiceer", "lines": [54]}
+   ]
+  },
+  {
+   "name": "lees",
+   "qualname": "lees",
+   "kind": "function",
+   "lines": [63, 73],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De Publicatie in deze tekst, of None als ze niet te lezen is.",
+   "explanation": "From text, or None when unreadable.",
+   "calls": [
+    {"target": "leeravontuur/kern/bewaarvorm.py::pak_uit", "lines": [69]},
+    {"target": "leeravontuur/kern/toetsen/aanpassing.py::schoon", "lines": [68]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::Publicatie", "lines": [67]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::moment", "lines": [70]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["bool", "isinstance", "json.loads", "str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/publicatie.py::alle", "lines": [83]},
+    {"caller": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [78]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::zoek", "lines": [144]}
+   ]
+  },
+  {
+   "name": "laad",
+   "qualname": "laad",
+   "kind": "function",
+   "lines": [76, 78],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "id_", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De gepubliceerde toets, of None als ze hier niet staat of niet meer te lezen is.",
+   "explanation": "From this computer, or None.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::lees", "lines": [78]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen",
+     "lines": [78],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/deel.py::voeg_toe", "lines": [152]},
+    {"caller": "leeravontuur/kern/toetsen/resultaat.py::nieuw_voor", "lines": [220]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::zoek", "lines": [137]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::probeer", "lines": [97]},
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::zet_klaar", "lines": [108]},
+    {
+     "caller": "tests/test_toets_afname.py::TestAfname.test_de_toets_blijft_bewaard_zoals_ze_is",
+     "lines": [105, 107, 109]
+    },
+    {
+     "caller": "tests/test_toets_afname.py::TestAfname.test_een_kind_wissen_wist_zijn_toetsen",
+     "lines": [207]
+    },
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_een_ander_uur_houdt_het_id", "lines": [196]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_een_kopie_heeft_een_eigen_titel_en_id", "lines": [191]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_publiceren", "lines": [166]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_variant_b", "lines": [180]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_een_bestand", "lines": [177, 181]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_een_code_plakken", "lines": [166]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_openen_van_het_klembord", "lines": [158]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_wat_er_al_staat_blijft", "lines": [122]},
+    {"caller": "tests/test_toets_klas.py::Aanpassingen.test_wat_voorgaat", "lines": [330]},
+    {"caller": "tests/test_toets_klas.py::Schermen.test_aanpassingen_bij_de_toets", "lines": [408]},
+    {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_een_halve_publicatie", "lines": [191]},
+    {"caller": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [93]}
+   ]
+  },
+  {
+   "name": "alle",
+   "qualname": "alle",
+   "kind": "function",
+   "lines": [81, 84],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Alle gepubliceerde toetsen op deze computer, de nieuwste eerst; wat niet te lezen is, staat er niet bij.",
+   "explanation": "Every published test on this computer.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::lees", "lines": [83]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen_met",
+     "lines": [83],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen_met"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["sorted"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.controleer", "lines": [199]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::haal_op", "lines": [256]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::werk_bij", "lines": [232]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::titel_vragen", "lines": [426]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::leraar", "lines": [77]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::mijn_toetsen", "lines": [120]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toetsen", "lines": [53]},
+    {"caller": "tests/test_toets_automatisch.py::Scherm.test_van_vak_en_duur_tot_id", "lines": [189]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_een_ander_uur_houdt_het_id", "lines": [196]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_publiceren", "lines": [166]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_van_begin_tot_id", "lines": [332]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_variant_b_en_kopie", "lines": [392, 393]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_wissen", "lines": [409]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_wissen_kan_niet_als_een_kind_begon", "lines": [403]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_niet_nodig", "lines": [186]},
+    {"caller": "tests/test_toets_klas.py::Schermen.test_wissen_haalt_ze_uit_de_map", "lines": [416]}
+   ]
+  },
+  {
+   "name": "naam",
+   "qualname": "naam",
+   "kind": "function",
+   "lines": [87, 89],
+   "params": [
+    {"name": "publicatie", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De titel, met een B erbij voor de variant.",
+   "explanation": "The title, with B for the variant.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/deel.py::bewaar_bestand", "lines": [123]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::delen", "lines": [22]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::probeer", "lines": [98, 100]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bouw", "lines": [109]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::een_toets", "lines": [152, 168]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::titel", "lines": [131]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::wis", "lines": [219]},
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::voor_de_klas", "lines": [71]},
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::wie_ben_jij", "lines": [196]},
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::zet_klaar", "lines": [109]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::app_naam", "lines": [240]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_kind", "lines": [133]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::een_toets", "lines": [80, 95]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toetsen", "lines": [56, 60]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_variant_b", "lines": [180]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_variant_b_en_kopie", "lines": [392]}
+   ]
+  },
+  {
+   "name": "verander",
+   "qualname": "verander",
+   "kind": "function",
+   "lines": [92, 96],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "publicatie", "kind": "positional", "default": null, "annotation": null},
+    {"name": "velden", "kind": "kwarg", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Dezelfde toets met een ander uur, wachtwoord of andere aanpassingen: het ID blijft.",
+   "explanation": "Another hour, password or measures; same ID.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::bewaar", "lines": [95]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["dataclasses.replace"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::verander", "lines": [118]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_een_ander_uur_houdt_het_id", "lines": [195]},
+    {"caller": "tests/test_toets_klas.py::Aanpassingen.test_wat_voorgaat", "lines": [328]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_een_ander_uur_of_wachtwoord", "lines": [166]}
+   ]
+  },
+  {
+   "name": "wis",
+   "qualname": "wis",
+   "kind": "function",
+   "lines": [99, 100],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "id_", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Removes it.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.verwijder_algemeen",
+     "lines": [100],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.verwijder_algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::wis", "lines": [227]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_een_bestand", "lines": [175, 178]},
+    {"caller": "tests/test_toets_klas.py::Klas.publiceer", "lines": [60]}
+   ]
+  }
+ ]
+}

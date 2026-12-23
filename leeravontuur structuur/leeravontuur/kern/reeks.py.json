@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/reeks.py",
  "kind": "python",
  "layer": "kern",
- "lines": 252,
- "source_sha256": "fe9fa5e8567664db2968fed503bd0e0af8f6b19e1dbb2994818e37804d4844fc",
+ "lines": 266,
+ "source_sha256": "a401b8396890c4fcccd5065c742c24c01f5c006612587bd69b2dfd6a77f906f9",
  "purpose": "A series of questions drawn from several topics: the engine of 'Gemengd oefenen' and, later, exams.",
  "details": "The terminal supplies the themes (domains of the curriculum) as data {theme id: (skill ids)}, so the core does not know the curriculum and Taal joined automatically. kies_onderwerpen picks which practised skills enter the series (weighted: skills that are fading come most, each pick halves its weight, at most 2 in a row from one theme and 3 long questions); maak_vragen builds the questions into a Reeksplan with a Hulp object saying which help exists (Hulp.EXAMEN switches everything off); the terminal plays the plan and Uitslag summarises it per theme. Unit conversion (Maten) takes part through an adapter object. Also holds the parent's choice of themes (child chooses, fixed, or one time).",
  "module_docstring": "Een reeks vragen uit verschillende onderwerpen: Gemengd oefenen nu, de examens later (zonder curses).",
@@ -34,10 +34,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern.frans",
+   "names": ["taalniveau"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/taalniveau.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.kern.onderwerp",
    "names": ["ONDERWERPEN"],
    "alias": null,
-   "line": 19,
+   "line": 20,
    "resolves_to": ["leeravontuur/kern/onderwerp.py"],
    "internal": true
   },
@@ -45,7 +53,7 @@
    "module": "leeravontuur.kern.wiskunde",
    "names": ["eenheden"],
    "alias": null,
-   "line": 20,
+   "line": 21,
    "resolves_to": ["leeravontuur/kern/wiskunde/__init__.py", "leeravontuur/kern/wiskunde/eenheden.py"],
    "internal": true
   }
@@ -53,32 +61,43 @@
  "imported_by": [
   "leeravontuur/kern/demo.py",
   "leeravontuur/kern/lopend.py",
+  "leeravontuur/kern/toetsen/automatisch.py",
+  "leeravontuur/kern/toetsen/ontwerp.py",
+  "leeravontuur/kern/toetsen/resultaat.py",
+  "leeravontuur/kern/toetsen/verslag.py",
   "leeravontuur/terminal/app.py",
+  "leeravontuur/terminal/nakijkoefenaar.py",
   "leeravontuur/terminal/nog_niet.py",
   "leeravontuur/terminal/oefenaar.py",
   "leeravontuur/terminal/schermen/gemengd.py",
   "leeravontuur/terminal/schermen/instaptoets.py",
   "leeravontuur/terminal/schermen/ouder.py",
+  "leeravontuur/terminal/toetsoefenaar.py",
+  "tests/test_f7_frans.py",
   "tests/test_gemengd.py",
+  "tests/test_invoer_objecten.py",
   "tests/test_lopend.py",
   "tests/test_nieuwe_schermen.py",
   "tests/test_oefenscherm.py",
   "tests/test_reeks.py",
   "tests/test_t3_spelling.py",
   "tests/test_t4_spelling.py",
+  "tests/test_t8_lezen.py",
   "tests/test_taal_werkwoorden.py",
   "tests/test_taalvakken.py",
+  "tests/test_toets_afname.py",
+  "tests/test_toets_automatisch.py",
   "tests/test_w5_meten.py"
  ],
  "module_calls": [
   {
    "scope": "module",
    "calls": [
-    {"target": "leeravontuur/kern/reeks.py::Hulp", "lines": [48, 49]},
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.__init__", "lines": [87]}
+    {"target": "leeravontuur/kern/reeks.py::Hulp", "lines": [52, 53]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::Maten.__init__", "lines": [92]}
    ],
    "unresolved_calls": [],
-   "external_calls": ["dataclasses.dataclass"],
+   "external_calls": ["dataclasses.dataclass", "dataclasses.replace"],
    "dynamic": []
   },
   {
@@ -98,100 +117,107 @@
  ],
  "constants": [
   {
+   "name": "HELE_VRAAG",
+   "line": 24,
+   "value_type": "Tuple",
+   "value_preview": "('eenheid', 'tabel', 'leestekst', 'leestekst_zin', 'zinsdelen', 'woor…",
+   "explanation": ""
+  },
+  {
    "name": "GEMENGD_AANTAL",
-   "line": 22,
+   "line": 25,
    "value_type": "Constant",
    "value_preview": "20",
    "explanation": "Default number of questions in mixed practice (20)."
   },
-  {"name": "DOMEIN_AANTAL", "line": 23, "value_type": "Constant", "value_preview": "10", "explanation": ""},
+  {"name": "DOMEIN_AANTAL", "line": 26, "value_type": "Constant", "value_preview": "10", "explanation": ""},
   {
    "name": "MAX_LANG",
-   "line": 24,
+   "line": 27,
    "value_type": "Constant",
    "value_preview": "3",
    "explanation": "Most long questions in one series."
   },
   {
    "name": "MAX_NA_ELKAAR",
-   "line": 25,
+   "line": 28,
    "value_type": "Constant",
    "value_preview": "2",
    "explanation": "Most consecutive questions from one theme."
   },
   {
    "name": "FRIS_DAGEN",
-   "line": 26,
+   "line": 29,
    "value_type": "Attribute",
    "value_preview": "herhaling.FRIS_DAGEN",
    "explanation": "Days after which a mastered skill counts as 'fris houden' (from herhaling)."
   },
   {
    "name": "SNEL",
-   "line": 27,
+   "line": 30,
    "value_type": "Tuple",
    "value_preview": "('snel60', 'snel20')",
    "explanation": "Modes of speed practice, ignored when judging skills."
   },
   {
    "name": "GEWICHT_FRIS",
-   "line": 30,
+   "line": 33,
    "value_type": "Constant",
    "value_preview": "4.0",
    "explanation": "Weight of a fading skill."
   },
   {
    "name": "GEWICHT_BEZIG",
-   "line": 31,
+   "line": 34,
    "value_type": "Constant",
    "value_preview": "2.0",
    "explanation": "Weight of a skill in progress."
   },
   {
    "name": "GEWICHT_BEHEERST",
-   "line": 32,
+   "line": 35,
    "value_type": "Constant",
    "value_preview": "1.0",
    "explanation": "Weight of a mastered skill."
   },
   {
    "name": "FRIS",
-   "line": 34,
+   "line": 37,
    "value_type": "Attribute",
    "value_preview": "herhaling.FRIS_HOUDEN",
    "explanation": "State name 'fris houden'."
   },
   {
    "name": "MATEN",
-   "line": 87,
+   "line": 92,
    "value_type": "Call",
    "value_preview": "E.Maten()",
    "explanation": "Adapter that lets unit conversion (kern/wiskunde/eenheden.py) act like a topic in a series."
   },
   {
    "name": "KIND",
-   "line": 218,
+   "line": 232,
    "value_type": "Tuple",
    "value_preview": "('kind', 'vast', 'een_keer')",
    "explanation": "Parent setting: the child chooses."
   },
   {
    "name": "VAST",
-   "line": 218,
+   "line": 232,
    "value_type": "Tuple",
    "value_preview": "('kind', 'vast', 'een_keer')",
    "explanation": "Parent setting: fixed themes."
   },
   {
    "name": "EEN_KEER",
-   "line": 218,
+   "line": 232,
    "value_type": "Tuple",
    "value_preview": "('kind', 'vast', 'een_keer')",
    "explanation": "Parent setting: themes for the next series only."
   },
   {
    "name": "STANDEN",
-   "line": 219,
+   "line": 233,
    "value_type": "Dict",
    "value_preview": "{KIND: 'het kind kiest', VAST: 'vast', EEN_KEER: 'één keer'}",
    "explanation": "Display names of the parent settings."
@@ -202,40 +228,41 @@
   {
    "name": "Hulp",
    "qualname": "Hulp",
-   "lines": [38, 45],
+   "lines": [41, 49],
    "bases": [],
    "decorators": ["dataclass(frozen=True)"],
    "docstring": "Welke hulp er is tijdens de reeks. Het klad is er altijd (de vaste werkwijze).",
    "explanation": "Frozen switches for what help exists during a series: tips, second chance, cheat sheet, explanation afterwards, repeat bin and points; Hulp.ALLES has everything on, Hulp.EXAMEN everything off.",
    "attributes": [
-    {"name": "tips", "line": 40, "scope": "class", "value_preview": "True"},
-    {"name": "tweede_kans", "line": 41, "scope": "class", "value_preview": "True"},
-    {"name": "spiekbrief", "line": 42, "scope": "class", "value_preview": "True"},
-    {"name": "uitleg_na", "line": 43, "scope": "class", "value_preview": "True"},
-    {"name": "herhaalbak", "line": 44, "scope": "class", "value_preview": "True"},
-    {"name": "punten", "line": 45, "scope": "class", "value_preview": "True"}
+    {"name": "tips", "line": 43, "scope": "class", "value_preview": "True"},
+    {"name": "tweede_kans", "line": 44, "scope": "class", "value_preview": "True"},
+    {"name": "spiekbrief", "line": 45, "scope": "class", "value_preview": "True"},
+    {"name": "uitleg_na", "line": 46, "scope": "class", "value_preview": "True"},
+    {"name": "herhaalbak", "line": 47, "scope": "class", "value_preview": "True"},
+    {"name": "punten", "line": 48, "scope": "class", "value_preview": "True"},
+    {"name": "stil", "line": 49, "scope": "class", "value_preview": "False"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/reeks.py::<module>", "lines": [48, 49]}
+    {"caller": "leeravontuur/kern/reeks.py::<module>", "lines": [52, 53]}
    ],
    "methods": []
   },
   {
    "name": "Reeksvraag",
    "qualname": "Reeksvraag",
-   "lines": [53, 56],
+   "lines": [58, 61],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "",
    "explanation": "One question of a series with its theme and skill id.",
    "attributes": [
-    {"name": "thema", "line": 54, "scope": "class", "value_preview": null},
-    {"name": "vaardigheid", "line": 55, "scope": "class", "value_preview": null},
-    {"name": "vraag", "line": 56, "scope": "class", "value_preview": null}
+    {"name": "thema", "line": 59, "scope": "class", "value_preview": null},
+    {"name": "vaardigheid", "line": 60, "scope": "class", "value_preview": null},
+    {"name": "vraag", "line": 61, "scope": "class", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/reeks.py::maak_vragen", "lines": [177]},
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.thema_regel", "lines": [548]},
+    {"caller": "leeravontuur/kern/reeks.py::maak_vragen", "lines": [191]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.thema_regel", "lines": [553]},
     {"caller": "tests/test_reeks.py::TestUitslag.test_per_thema", "lines": [164]}
    ],
    "methods": []
@@ -243,20 +270,20 @@
   {
    "name": "Reeksplan",
    "qualname": "Reeksplan",
-   "lines": [60, 65],
+   "lines": [65, 70],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "",
    "explanation": "A series ready to play: kind (mixed, later exam), title, school year, questions and the Hulp.",
    "attributes": [
-    {"name": "soort", "line": 61, "scope": "class", "value_preview": null},
-    {"name": "titel", "line": 62, "scope": "class", "value_preview": null},
-    {"name": "leerjaar", "line": 63, "scope": "class", "value_preview": null},
-    {"name": "vragen", "line": 64, "scope": "class", "value_preview": "field(default_factory=list)"},
-    {"name": "hulp", "line": 65, "scope": "class", "value_preview": "Hulp.ALLES"}
+    {"name": "soort", "line": 66, "scope": "class", "value_preview": null},
+    {"name": "titel", "line": 67, "scope": "class", "value_preview": null},
+    {"name": "leerjaar", "line": 68, "scope": "class", "value_preview": null},
+    {"name": "vragen", "line": 69, "scope": "class", "value_preview": "field(default_factory=list)"},
+    {"name": "hulp", "line": 70, "scope": "class", "value_preview": "Hulp.ALLES"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/kern/reeks.py::gemengd_plan", "lines": [187]},
+    {"caller": "leeravontuur/kern/reeks.py::gemengd_plan", "lines": [201]},
     {"caller": "tests/test_gemengd.py::Basis.vast_plan", "lines": [53]}
    ],
    "methods": []
@@ -264,17 +291,17 @@
   {
    "name": "Uitslag",
    "qualname": "Uitslag",
-   "lines": [193, 213],
+   "lines": [207, 227],
    "bases": [],
    "decorators": ["dataclass"],
    "docstring": "",
    "explanation": "The result of a series: correct, total, time, per-theme counts and the wrong questions.",
    "attributes": [
-    {"name": "goed", "line": 194, "scope": "class", "value_preview": "0"},
-    {"name": "totaal", "line": 195, "scope": "class", "value_preview": "0"},
-    {"name": "tijd_ms", "line": 196, "scope": "class", "value_preview": "0"},
-    {"name": "per_thema", "line": 197, "scope": "class", "value_preview": "field(default_factory=dict)"},
-    {"name": "fouten", "line": 198, "scope": "class", "value_preview": "field(default_factory=list)"}
+    {"name": "goed", "line": 208, "scope": "class", "value_preview": "0"},
+    {"name": "totaal", "line": 209, "scope": "class", "value_preview": "0"},
+    {"name": "tijd_ms", "line": 210, "scope": "class", "value_preview": "0"},
+    {"name": "per_thema", "line": 211, "scope": "class", "value_preview": "field(default_factory=dict)"},
+    {"name": "fouten", "line": 212, "scope": "class", "value_preview": "field(default_factory=list)"}
    ],
    "instantiated_by": [],
    "methods": [
@@ -282,7 +309,7 @@
      "name": "van",
      "qualname": "Uitslag.van",
      "kind": "classmethod",
-     "lines": [201, 213],
+     "lines": [215, 227],
      "params": [
       {"name": "cls", "kind": "positional", "default": null, "annotation": null},
       {"name": "antwoorden", "kind": "positional", "default": null, "annotation": null}
@@ -293,12 +320,12 @@
      "explanation": "Builds the result from (Reeksvraag, correct, time) tuples: totals, time, [correct, total] per theme in order of first appearance, and the list of wrong questions.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "cls", "lines": [203], "candidates": [], "candidates_count": 0}
+      {"expr": "cls", "lines": [217], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["bool"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.thema_regel", "lines": [548]},
+      {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.thema_regel", "lines": [553]},
       {"caller": "tests/test_reeks.py::TestUitslag.test_per_thema", "lines": [165]}
      ]
     }
@@ -310,33 +337,36 @@
    "name": "stand",
    "qualname": "stand",
    "kind": "function",
-   "lines": [70, 80],
+   "lines": [75, 85],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
     {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null},
-    {"name": "vandaag", "kind": "positional", "default": "None", "annotation": null}
+    {"name": "vandaag", "kind": "positional", "default": "None", "annotation": null},
+    {"name": "telt", "kind": "positional", "default": "None", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "(stand, dagen sinds het laatst geoefend) of None als het nog nooit geoefend werd. stand: \"fris houden\" (beheerst, maar lang niet geoefend), \"bezig\" of \"beheerst\".",
+   "docstring": "(stand, dagen sinds het laatst geoefend) of None als het nog nooit geoefend werd. stand: \"fris houden\" (beheerst, maar lang niet geoefend), \"bezig\" of \"beheerst\". telt(antwoord) = telt dit antwoord mee?",
    "explanation": "(state, days since last practised) of a skill, or None if never practised; state is 'fris houden', 'bezig' or 'beheerst' using the same rule as reports (speed practice answers are ignored).",
    "calls": [
-    {"target": "leeravontuur/kern/herhaling.py::status", "lines": [76]},
-    {"target": "leeravontuur/kern/klok.py::nu", "lines": [77]}
+    {"target": "leeravontuur/kern/herhaling.py::status", "lines": [81]},
+    {"target": "leeravontuur/kern/klok.py::nu", "lines": [82]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.recente_antwoorden",
-     "lines": [73],
+     "lines": [78],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
      "candidates_count": 1
-    }
+    },
+    {"expr": "telt", "lines": [78], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [".date", "datetime.date.fromisoformat"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [126]},
+    {"caller": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [140]},
+    {"caller": "leeravontuur/kern/toetsen/automatisch.py::stand_van", "lines": [79]},
     {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.geoefend", "lines": [61]},
     {"caller": "tests/test_reeks.py::TestStand.test_snelrekenen_telt_niet", "lines": [57]},
     {"caller": "tests/test_reeks.py::TestStand.test_standen", "lines": [47, 49, 51, 53]}
@@ -346,7 +376,7 @@
    "name": "gewicht",
    "qualname": "gewicht",
    "kind": "function",
-   "lines": [83, 84],
+   "lines": [88, 89],
    "params": [
     {"name": "st", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -359,14 +389,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [128]}
+    {"caller": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [142]}
    ]
   },
   {
    "name": "onderwerp_van",
    "qualname": "onderwerp_van",
    "kind": "function",
-   "lines": [90, 92],
+   "lines": [95, 97],
    "params": [
     {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -379,7 +409,7 @@
    "external_calls": ["leeravontuur.kern.onderwerp.ONDERWERPEN.get"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.speel_plan", "lines": [741]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.speel_plan", "lines": [746]},
     {"caller": "leeravontuur/terminal/schermen/instaptoets.py::_Vragen.__getitem__", "lines": [84]}
    ]
   },
@@ -387,7 +417,7 @@
    "name": "vaardigheid_van",
    "qualname": "vaardigheid_van",
    "kind": "function",
-   "lines": [95, 98],
+   "lines": [100, 103],
    "params": [
     {"name": "o", "kind": "positional", "default": null, "annotation": null},
     {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -400,7 +430,7 @@
    "unresolved_calls": [
     {
      "expr": "o.vaardigheid_van",
-     "lines": [98],
+     "lines": [103],
      "candidates": ["leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.vaardigheid_van"],
      "candidates_count": 1
     }
@@ -408,10 +438,11 @@
    "external_calls": ["hasattr"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.onderwerp_van", "lines": [706]},
+    {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij", "lines": [150]},
+    {"caller": "leeravontuur/terminal/app.py::App.onderwerp_van", "lines": [737]},
     {"caller": "leeravontuur/terminal/nog_niet.py::NogNiet.vangnet", "lines": [64]},
     {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.bewaar_antwoord", "lines": [275]},
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.verwerk", "lines": [410]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.verwerk", "lines": [415]},
     {
      "caller": "tests/test_w5_meten.py::TestMatenGemengd.test_af_en_toe_een_vraag_in_het_echt",
      "lines": [155]
@@ -423,10 +454,47 @@
    ]
   },
   {
+   "name": "vraagtekst",
+   "qualname": "vraagtekst",
+   "kind": "function",
+   "lines": [106, 112],
+   "params": [
+    {"name": "v", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De vraag zoals ze in het rapport en in de databank staat: '7 × 8 = ?'. Een vraagstuk eindigt zelf al op een vraagteken; bij HELE_VRAAG is de tekst de vraag.",
+   "explanation": "The question as in every report.",
+   "calls": [
+    {"target": "leeravontuur/kern/frans/taalniveau.py::vaste_tekst", "lines": [109]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["getattr"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij", "lines": [152]},
+    {"caller": "leeravontuur/kern/toetsen/verslag.py::_gegevens", "lines": [266]},
+    {"caller": "leeravontuur/kern/toetsen/verslag.py::_vraag", "lines": [139]},
+    {"caller": "leeravontuur/kern/toetsen/verslag.py::exporteer", "lines": [244]},
+    {"caller": "leeravontuur/kern/toetsen/verslag.py::klas", "lines": [216]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.bewaar_antwoord", "lines": [274]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.fout_regels", "lines": [696]},
+    {
+     "caller": "tests/test_f7_frans.py::TestNakijken.test_in_het_resultaat_geen_vraagteken_achter_een_zin",
+     "lines": [219, 220, 223]
+    },
+    {"caller": "tests/test_invoer_objecten.py::TestInvoerObjecten.test_vraagtekst", "lines": [20, 21, 22, 23]},
+    {
+     "caller": "tests/test_t8_lezen.py::TestScherm.test_in_het_resultaat_geen_vraagteken_achter_de_vraag",
+     "lines": [367]
+    }
+   ]
+  },
+  {
    "name": "is_lang",
    "qualname": "is_lang",
    "kind": "function",
-   "lines": [101, 103],
+   "lines": [115, 117],
    "params": [
     {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -439,7 +507,7 @@
    "external_calls": ["bool", "leeravontuur.kern.onderwerp.ONDERWERPEN.get"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [135, 143]},
+    {"caller": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [149, 157]},
     {"caller": "tests/test_reeks.py::TestKiezen.test_niet_te_veel_na_elkaar_en_lang", "lines": [101]}
    ]
   },
@@ -447,7 +515,7 @@
    "name": "bestaat",
    "qualname": "bestaat",
    "kind": "function",
-   "lines": [106, 107],
+   "lines": [120, 121],
    "params": [
     {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -461,7 +529,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/demo.py::laad", "lines": [47]},
-    {"caller": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [124]},
+    {"caller": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [138]},
     {"caller": "leeravontuur/terminal/schermen/gemengd.py::Gemengd.geoefend", "lines": [61]},
     {"caller": "leeravontuur/terminal/schermen/instaptoets.py::domeinen", "lines": [66, 67]},
     {
@@ -474,7 +542,7 @@
    "name": "kies_onderwerpen",
    "qualname": "kies_onderwerpen",
    "kind": "function",
-   "lines": [112, 144],
+   "lines": [126, 158],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -488,16 +556,16 @@
    "docstring": "[(thema, vaardigheid)] voor een reeks van `aantal` vragen, uit de gegeven thema's ({thema-id: (vaardigheid-id, ...)}). Alleen wat al geoefend werd (wat nieuw is, leer je in het eigen menu). Leeg = in die thema's werd nog niets geoefend.",
    "explanation": "Chooses (theme, skill) pairs for a series of N questions from the practised skills of the given themes, with state weights, halving after each pick, a cap on consecutive questions from one theme and on long questions; empty when nothing was practised.",
    "calls": [
-    {"target": "leeravontuur/kern/reeks.py::bestaat", "lines": [124]},
-    {"target": "leeravontuur/kern/reeks.py::gewicht", "lines": [128]},
-    {"target": "leeravontuur/kern/reeks.py::is_lang", "lines": [135, 143]},
-    {"target": "leeravontuur/kern/reeks.py::stand", "lines": [126]}
+    {"target": "leeravontuur/kern/reeks.py::bestaat", "lines": [138]},
+    {"target": "leeravontuur/kern/reeks.py::gewicht", "lines": [142]},
+    {"target": "leeravontuur/kern/reeks.py::is_lang", "lines": [149, 157]},
+    {"target": "leeravontuur/kern/reeks.py::stand", "lines": [140]}
    ],
    "unresolved_calls": [],
    "external_calls": [".choices", "any", "dict", "len", "list", "range", "set"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/reeks.py::gemengd_plan", "lines": [184]},
+    {"caller": "leeravontuur/kern/reeks.py::gemengd_plan", "lines": [198]},
     {"caller": "tests/test_reeks.py::TestKiezen.test_alleen_wat_al_geoefend_werd", "lines": [80, 82]},
     {"caller": "tests/test_reeks.py::TestKiezen.test_deterministisch_met_een_vaste_seed", "lines": [109, 110]},
     {"caller": "tests/test_reeks.py::TestKiezen.test_fris_houden_komt_het_vaakst", "lines": [91]},
@@ -514,7 +582,7 @@
    "name": "_gewichten",
    "qualname": "_gewichten",
    "kind": "function",
-   "lines": [149, 157],
+   "lines": [163, 171],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -525,13 +593,13 @@
    "docstring": "Zoals in een gewone reeks: wat vaak fout gaat, komt vaker.",
    "explanation": "Sub-topic weights from recent answers for one skill (wrong topics come more often), with a separate path for unit conversion pairs.",
    "calls": [
-    {"target": "leeravontuur/kern/selectie.py::gewichten", "lines": [154, 157]}
+    {"target": "leeravontuur/kern/selectie.py::gewichten", "lines": [168, 171]}
    ],
    "unresolved_calls": [
-    {"expr": "o.onderwerp_van_sleutel", "lines": [156], "candidates": [], "candidates_count": 24},
+    {"expr": "o.onderwerp_van_sleutel", "lines": [170], "candidates": [], "candidates_count": 24},
     {
      "expr": "opslag.recente_antwoorden",
-     "lines": [151],
+     "lines": [165],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
      "candidates_count": 1
     }
@@ -539,14 +607,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [162]}
+    {"caller": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [176]}
    ]
   },
   {
    "name": "maak_vraag",
    "qualname": "maak_vraag",
    "kind": "function",
-   "lines": [160, 165],
+   "lines": [174, 179],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -559,28 +627,29 @@
    "docstring": "Eén vraag van een vaardigheid (ook Maten), niet recent al gezien.",
    "explanation": "One question for a skill (also unit conversion) that was not seen recently.",
    "calls": [
-    {"target": "leeravontuur/kern/reeks.py::_gewichten", "lines": [162]},
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::als_vraag", "lines": [164]},
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::eenheden_voor", "lines": [164]},
-    {"target": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [164]}
+    {"target": "leeravontuur/kern/reeks.py::_gewichten", "lines": [176]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::als_vraag", "lines": [178]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::eenheden_voor", "lines": [178]},
+    {"target": "leeravontuur/kern/wiskunde/eenheden.py::maak_vraag", "lines": [178]}
    ],
    "unresolved_calls": [
     {
      "expr": "ONDERWERPEN[vaardigheid].maak",
-     "lines": [165],
+     "lines": [179],
      "candidates": [
       "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
       "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
-      "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak"
+      "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak",
+      "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.maak"
      ],
-     "candidates_count": 3
+     "candidates_count": 4
     }
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/demo.py::_sessie", "lines": [80]},
-    {"caller": "leeravontuur/kern/reeks.py::maak_vragen", "lines": [175]},
+    {"caller": "leeravontuur/kern/reeks.py::maak_vragen", "lines": [189]},
     {"caller": "leeravontuur/terminal/schermen/instaptoets.py::_Vragen.__getitem__", "lines": [82]},
     {
      "caller": "tests/test_reeks.py::TestElkOnderwerp.test_elke_vaardigheid_van_het_leerplan_in_elk_leerjaar",
@@ -592,7 +661,7 @@
    "name": "maak_vragen",
    "qualname": "maak_vragen",
    "kind": "function",
-   "lines": [168, 178],
+   "lines": [182, 192],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -605,17 +674,17 @@
    "docstring": "[Reeksvraag] voor de gekozen [(thema, vaardigheid)]. jaar_van(vaardigheid) = het leerjaar voor die vaardigheid (een eigen leerjaar per vak), anders leerjaar.",
    "explanation": "Builds the Reeksvraag list for the chosen pairs, remembering keys already used in this series per skill so no question repeats.",
    "calls": [
-    {"target": "leeravontuur/kern/reeks.py::Reeksvraag", "lines": [177]},
-    {"target": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [175]},
-    {"target": "leeravontuur/kern/selectie.py::recent_gezien", "lines": [174]}
+    {"target": "leeravontuur/kern/reeks.py::Reeksvraag", "lines": [191]},
+    {"target": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [189]},
+    {"target": "leeravontuur/kern/selectie.py::recent_gezien", "lines": [188]}
    ],
    "unresolved_calls": [
-    {"expr": "jaar_van", "lines": [175], "candidates": [], "candidates_count": 0}
+    {"expr": "jaar_van", "lines": [189], "candidates": [], "candidates_count": 0}
    ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/reeks.py::gemengd_plan", "lines": [187]},
+    {"caller": "leeravontuur/kern/reeks.py::gemengd_plan", "lines": [201]},
     {"caller": "tests/test_gemengd.py::Basis.vast_plan", "lines": [53]}
    ]
   },
@@ -623,7 +692,7 @@
    "name": "gemengd_plan",
    "qualname": "gemengd_plan",
    "kind": "function",
-   "lines": [181, 187],
+   "lines": [195, 201],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -639,9 +708,9 @@
    "docstring": "Het plan voor Gemengd oefenen, of None als er in die thema's nog niets geoefend werd.",
    "explanation": "The plan for Gemengd oefenen, or None when nothing was practised in those themes.",
    "calls": [
-    {"target": "leeravontuur/kern/reeks.py::Reeksplan", "lines": [187]},
-    {"target": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [184]},
-    {"target": "leeravontuur/kern/reeks.py::maak_vragen", "lines": [187]}
+    {"target": "leeravontuur/kern/reeks.py::Reeksplan", "lines": [201]},
+    {"target": "leeravontuur/kern/reeks.py::kies_onderwerpen", "lines": [198]},
+    {"target": "leeravontuur/kern/reeks.py::maak_vragen", "lines": [201]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -656,7 +725,7 @@
    "name": "ouder_keuze",
    "qualname": "ouder_keuze",
    "kind": "function",
-   "lines": [222, 229],
+   "lines": [236, 243],
    "params": [
     {"name": "inst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -669,10 +738,10 @@
    "external_calls": ["isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/reeks.py::na_reeks", "lines": [250]},
-    {"caller": "leeravontuur/kern/reeks.py::themas_voor_reeks", "lines": [235]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.gemengd_oefenen", "lines": [1052]},
-    {"caller": "leeravontuur/terminal/schermen/ouder.py::gemengd_waarde", "lines": [35]},
+    {"caller": "leeravontuur/kern/reeks.py::na_reeks", "lines": [264]},
+    {"caller": "leeravontuur/kern/reeks.py::themas_voor_reeks", "lines": [249]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.gemengd_oefenen", "lines": [1060]},
+    {"caller": "leeravontuur/terminal/schermen/ouder.py::gemengd_waarde", "lines": [38]},
     {
      "caller": "tests/test_gemengd.py::TestDeOuderKiest.test_een_keer_vervalt_na_het_resultaat",
      "lines": [166, 168]
@@ -684,7 +753,7 @@
    "name": "themas_voor_reeks",
    "qualname": "themas_voor_reeks",
    "kind": "function",
-   "lines": [232, 245],
+   "lines": [246, 259],
    "params": [
     {"name": "inst", "kind": "positional", "default": null, "annotation": null},
     {"name": "alle", "kind": "positional", "default": null, "annotation": null}
@@ -694,7 +763,7 @@
    "docstring": "(thema's voor de volgende reeks, mag het kind kiezen?). alle = de thema-ids van het leerplan (volgorde). Thema's die niet (meer) bestaan, vallen weg; blijft er niets over van de keuze van de ouder, dan kiest het kind.",
    "explanation": "The themes for the next series and whether the child may choose: the parent's fixed or one-time themes win; else the child's own choice; else all themes; themes that no longer exist are dropped.",
    "calls": [
-    {"target": "leeravontuur/kern/reeks.py::ouder_keuze", "lines": [235]}
+    {"target": "leeravontuur/kern/reeks.py::ouder_keuze", "lines": [249]}
    ],
    "unresolved_calls": [],
    "external_calls": ["isinstance", "list"],
@@ -712,7 +781,7 @@
    "name": "na_reeks",
    "qualname": "na_reeks",
    "kind": "function",
-   "lines": [248, 252],
+   "lines": [262, 266],
    "params": [
     {"name": "inst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -721,7 +790,7 @@
    "docstring": "Een reeks is af: \"één keer\" van de ouder vervalt (daarna kiest het kind weer). Geeft de nieuwe instellingen.",
    "explanation": "After a series ends, a parent's 'one time' choice expires: returns new settings with the child choosing again; otherwise the same settings.",
    "calls": [
-    {"target": "leeravontuur/kern/reeks.py::ouder_keuze", "lines": [250]}
+    {"target": "leeravontuur/kern/reeks.py::ouder_keuze", "lines": [264]}
    ],
    "unresolved_calls": [],
    "external_calls": ["dataclasses.replace"],

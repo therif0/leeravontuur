@@ -102,6 +102,7 @@ class Onderwerp:
     omschrijving = ""
     denkfouten = {}
     klad = None  # de vaste werkwijze: None (niets te rekenen), "ja" (klad mag) of "verplicht" (klad moet)
+    in_toets = True  # mee in een toets (kern/toetsen); False = een andere manier van meten (van buiten leren)
     lang = False  # een vraag duurt lang (vraagstuk, staartdeling): in een gemengde reeks er hoogstens een paar
 
     def __init__(self):

@@ -10,6 +10,7 @@ from leeravontuur import VERSIE
 
 WORTEL = Path(__file__).resolve().parent.parent
 STARTBESTANDEN = {"win32": "leeravontuur-win.bat", "linux": "leeravontuur-linux.sh"}  # macOS niet meer (4/12/2026)
+TOETSEN = {s: naam.replace("leeravontuur-", "leeravontuur-toetsen-") for s, naam in STARTBESTANDEN.items()}  # met --toets
 
 
 def versie(opdracht):
@@ -34,9 +35,10 @@ class TestStarten(unittest.TestCase):
 
     def test_regeleinden(self):
         """Windows wil CRLF in een .bat, Linux LF (anders start het script niet)."""
-        bat = (WORTEL / STARTBESTANDEN["win32"]).read_bytes()
-        self.assertEqual(bat.count(b"\n"), bat.count(b"\r\n"))
-        for naam in (STARTBESTANDEN["linux"],):
+        for naam in (STARTBESTANDEN["win32"], TOETSEN["win32"]):
+            bat = (WORTEL / naam).read_bytes()
+            self.assertEqual(bat.count(b"\n"), bat.count(b"\r\n"))
+        for naam in (STARTBESTANDEN["linux"], TOETSEN["linux"]):
             with self.subTest(naam):
                 tekst = (WORTEL / naam).read_bytes()
                 self.assertNotIn(b"\r", tekst)
@@ -44,9 +46,16 @@ class TestStarten(unittest.TestCase):
 
     @unittest.skipIf(sys.platform == "win32", "uitvoerbaar-bit bestaat niet op Windows")
     def test_uitvoerbaar(self):
-        for naam in (STARTBESTANDEN["linux"],):
+        for naam in (STARTBESTANDEN["linux"], TOETSEN["linux"]):
             with self.subTest(naam):
                 self.assertTrue(os.access(WORTEL / naam, os.X_OK))
+
+    def test_leeravontuur_toetsen(self):
+        """De 2de snelkoppeling start hetzelfde bestand, met --toets."""
+        for systeem, naam in TOETSEN.items():
+            tekst = (WORTEL / naam).read_text(encoding="ascii")
+            self.assertIn(STARTBESTANDEN[systeem], tekst)
+            self.assertIn("--toets", tekst)
 
     def test_startbestand_van_dit_systeem(self):
         naam = STARTBESTANDEN.get("linux" if sys.platform.startswith("linux") else sys.platform)

@@ -1,0 +1,2001 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_toets_toezicht.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 434,
+ "source_sha256": "bec021756120ddd3abe9ba27ccdbf8e95811493e1cfa72a1e16a4dd7d44719fe",
+ "purpose": "Tests of time and supervision: one per row of the two tables in werk/toetsen.md.",
+ "details": "A fake clock moves the hour and the monotonic clock together.",
+ "module_docstring": "De tijd en het toezicht bij een toets (E3, werk/toetsen.md). Elke rij van \"De toets starten\" en van \"Toezicht\" heeft hier een test.",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "tempfile", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {
+   "module": "datetime",
+   "names": ["datetime", "timedelta"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur",
+   "names": ["__main__"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/__init__.py", "leeravontuur/__main__.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok", "lopend", "slot", "wachtwoord"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/klok.py",
+    "leeravontuur/kern/lopend.py",
+    "leeravontuur/kern/slot.py",
+    "leeravontuur/kern/wachtwoord.py"
+   ],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["ONDERWERPEN"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.opslag",
+   "names": ["Opslag"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/opslag.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["afname"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/afname.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["matrijs"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/matrijs.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["publicatie"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/publicatie.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["recept"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/recept.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["toezicht"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/toezicht.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["navigatie"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/navigatie.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.app",
+   "names": ["App"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["leeravontuur/terminal/app.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.nepscherm",
+   "names": ["NepScherm", "ToetsenOp"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": ["leeravontuur/terminal/nepscherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ESC", "MELDEN"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen",
+   "names": ["reeksen"],
+   "alias": null,
+   "line": 25,
+   "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/reeksen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen.toetsstart",
+   "names": ["ToetsStart"],
+   "alias": null,
+   "line": 26,
+   "resolves_to": ["leeravontuur/terminal/schermen/toetsstart.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".astimezone", "datetime.datetime", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "TAFELS",
+   "line": 28,
+   "value_type": "Constant",
+   "value_preview": "'wiskunde.hoofdrekenen.tafels'",
+   "explanation": ""
+  },
+  {
+   "name": "VOLGENDE",
+   "line": 29,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_NPAGE, curses.KEY_F3, curses.KEY_F9)",
+   "explanation": ""
+  },
+  {
+   "name": "F3",
+   "line": 29,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_NPAGE, curses.KEY_F3, curses.KEY_F9)",
+   "explanation": ""
+  },
+  {
+   "name": "F9",
+   "line": 29,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_NPAGE, curses.KEY_F3, curses.KEY_F9)",
+   "explanation": ""
+  },
+  {"name": "WW", "line": 30, "value_type": "List", "value_preview": "[*'geheim', '\\n']", "explanation": ""},
+  {
+   "name": "NEGEN",
+   "line": 31,
+   "value_type": "Call",
+   "value_preview": "datetime(2027, 1, 12, 9, 0).astimezone()",
+   "explanation": ""
+  },
+  {
+   "name": "OPTELLEN",
+   "line": 32,
+   "value_type": "Constant",
+   "value_preview": "'wiskunde.breuken.optellen'",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Tijd",
+   "qualname": "Tijd",
+   "lines": [35, 54],
+   "bases": [],
+   "decorators": [],
+   "docstring": "Een klok die alleen verspringt als de test dat vraagt: het uur en de monotone klok samen.",
+   "explanation": "Tests: Tijd.",
+   "attributes": [
+    {"name": "mono", "line": 39, "scope": "instance", "value_preview": null},
+    {"name": "nu", "line": 48, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "tests/test_toets_toezicht.py::Toezicht.setUp", "lines": [65]}
+   ],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "Tijd.__init__",
+     "kind": "method",
+     "lines": [38, 45],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "test", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nu", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Tijd.zet", "lines": [44]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "p.start",
+       "lines": [42],
+       "candidates": [
+        "leeravontuur/kern/toetsen/publicatie.py::Publicatie.start",
+        "leeravontuur/terminal/app.py::App.start",
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.start"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".addCleanup", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_toezicht.py::Toezicht.setUp", "lines": [65]}
+     ]
+    },
+    {
+     "name": "zet",
+     "qualname": "Tijd.zet",
+     "kind": "method",
+     "lines": [47, 49],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nu", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::zet", "lines": [49]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_toezicht.py::Tijd.__init__", "lines": [44]},
+      {"caller": "tests/test_toets_toezicht.py::Tijd.voorbij", "lines": [54]}
+     ]
+    },
+    {
+     "name": "voorbij",
+     "qualname": "Tijd.voorbij",
+     "kind": "method",
+     "lines": [51, 54],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "seconden", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uur", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "uur = zoveel seconden verspringt het uur (anders evenveel).",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Tijd.zet", "lines": [54]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Toezicht",
+   "qualname": "Toezicht",
+   "lines": [57, 107],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Tests: Toezicht.",
+   "attributes": [
+    {"name": "opslag", "line": 59, "scope": "instance", "value_preview": null},
+    {"name": "kind", "line": 64, "scope": "instance", "value_preview": null},
+    {"name": "tijd", "line": 65, "scope": "instance", "value_preview": null},
+    {"name": "p", "line": 69, "scope": "instance", "value_preview": null},
+    {"name": "s", "line": 89, "scope": "instance", "value_preview": null},
+    {"name": "app", "line": 90, "scope": "instance", "value_preview": null},
+    {"name": "einde", "line": 93, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "Toezicht.setUp",
+     "kind": "method",
+     "lines": [58, 65],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [59]},
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [60]},
+      {"target": "tests/test_toets_toezicht.py::Tijd.__init__", "lines": [65]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ouder.start",
+       "lines": [62],
+       "candidates": [
+        "leeravontuur/kern/toetsen/publicatie.py::Publicatie.start",
+        "leeravontuur/terminal/app.py::App.start",
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.start"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "self.opslag.nieuw_kind",
+       "lines": [64],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.nieuw_kind"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.opslag.zet_ouder_wachtwoord",
+       "lines": [60],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".addCleanup", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_toezicht.py::DeTijd.setUp", "lines": [196]},
+      {"caller": "tests/test_toets_toezicht.py::HetToezicht.setUp", "lines": [255]},
+      {"caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.setUp", "lines": [369]}
+     ]
+    },
+    {
+     "name": "publiceer",
+     "qualname": "Toezicht.publiceer",
+     "kind": "method",
+     "lines": [67, 72],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "limiet", "kind": "positional", "default": "35", "annotation": null},
+      {"name": "van", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "tot", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "ww", "kind": "positional", "default": "''", "annotation": null},
+      {"name": "regels", "kind": "positional", "default": "((TAFELS, 4),)", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [69]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::Matrijs", "lines": [68]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::Regel", "lines": [68]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::Publicatie", "lines": [69, 70]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::bewaar", "lines": [71]},
+      {"target": "leeravontuur/kern/toetsen/recept.py::maak", "lines": [69]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["tuple"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_geen_venster", "lines": [166]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_het_toetswachtwoord", "lines": [178]},
+      {"caller": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [75]}
+     ]
+    },
+    {
+     "name": "venster",
+     "qualname": "Toezicht.venster",
+     "kind": "method",
+     "lines": [74, 75],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "meer", "kind": "kwarg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.publiceer", "lines": [75]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["datetime.timedelta"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_toezicht.py::DeTijd.setUp", "lines": [197]},
+      {"caller": "tests/test_toets_toezicht.py::DeTijd.test_zonder_limiet", "lines": [246]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_binnen_het_venster", "lines": [112]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_een_andere_reden_typen", "lines": [172]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_een_halve_publicatie", "lines": [189]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_het_startscherm", "lines": [119]},
+      {
+       "caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_het_uur_komt_terwijl_het_kind_wacht",
+       "lines": [183]
+      },
+      {
+       "caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_laat_en_de_klas_is_al_klaar",
+       "lines": [161]
+      },
+      {
+       "caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_laat_stoppen_samen_met_de_klas",
+       "lines": [155]
+      },
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_laat_volle_tijd", "lines": [148]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_vroeg_klaarzetten", "lines": [126]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_vroeg_nu_starten", "lines": [136]},
+      {
+       "caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_vroeg_zonder_wachtwoord",
+       "lines": [142]
+      },
+      {"caller": "tests/test_toets_toezicht.py::HetToezicht.setUp", "lines": [256]},
+      {"caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.setUp", "lines": [370]}
+     ]
+    },
+    {
+     "name": "speel",
+     "qualname": "Toezicht.speel",
+     "kind": "method",
+     "lines": [77, 96],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het kind opent de toets, tot de toetsen op zijn (= het venster gaat dicht). Een getal in een tuple (\"na\", s) laat zoveel seconden voorbijgaan vóór de volgende toets.",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [93]},
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [90]},
+      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.__init__", "lines": [93]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel.Scherm", "lines": [89]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ToetsStart(self.app, PB.laad(self.opslag, self.p.id)).open",
+       "lines": [93],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.open",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.open",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.open",
+        "leeravontuur/terminal/schermen/schrijven.py::Schrijven.open",
+        "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.open",
+        "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open"
+       ],
+       "candidates_count": 6
+      },
+      {
+       "expr": "self.app.activeer",
+       "lines": [91],
+       "candidates": ["leeravontuur/terminal/app.py::App.activeer"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": ["list"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_toezicht.py::DeTijd.test_de_tijd_is_om", "lines": [232]},
+      {"caller": "tests/test_toets_toezicht.py::DeTijd.test_de_tijd_verbergen", "lines": [222, 227]},
+      {
+       "caller": "tests/test_toets_toezicht.py::DeTijd.test_een_melding_bij_5_minuten",
+       "lines": [214, 216, 218]
+      },
+      {
+       "caller": "tests/test_toets_toezicht.py::DeTijd.test_het_uur_verzetten_geeft_geen_tijd",
+       "lines": [210]
+      },
+      {"caller": "tests/test_toets_toezicht.py::DeTijd.test_in_minuten", "lines": [200, 202]},
+      {
+       "caller": "tests/test_toets_toezicht.py::DeTijd.test_ook_in_het_overzicht_en_in_het_kader",
+       "lines": [242]
+      },
+      {"caller": "tests/test_toets_toezicht.py::DeTijd.test_zonder_limiet", "lines": [247]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_binnen_het_venster", "lines": [114]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_een_andere_reden_typen", "lines": [174]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_geen_venster", "lines": [167, 169]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_het_startscherm", "lines": [120]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_het_toetswachtwoord", "lines": [179]},
+      {
+       "caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_het_uur_komt_terwijl_het_kind_wacht",
+       "lines": [185]
+      },
+      {
+       "caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_laat_en_de_klas_is_al_klaar",
+       "lines": [163]
+      },
+      {
+       "caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_laat_stoppen_samen_met_de_klas",
+       "lines": [157]
+      },
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_laat_volle_tijd", "lines": [150]},
+      {
+       "caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_vroeg_klaarzetten",
+       "lines": [128, 131]
+      },
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_vroeg_nu_starten", "lines": [138]},
+      {
+       "caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_vroeg_zonder_wachtwoord",
+       "lines": [144]
+      },
+      {
+       "caller": "tests/test_toets_toezicht.py::HetToezicht.test_afsluiten_door_de_leraar",
+       "lines": [316, 317, 321]
+      },
+      {
+       "caller": "tests/test_toets_toezicht.py::HetToezicht.test_de_toetstijd_staat_stil_tijdens_een_onderbreking",
+       "lines": [307, 309]
+      },
+      {"caller": "tests/test_toets_toezicht.py::HetToezicht.test_een_computer_die_sliep", "lines": [312]},
+      {"caller": "tests/test_toets_toezicht.py::HetToezicht.test_f12_is_geen_gratis_pauze", "lines": [325]},
+      {"caller": "tests/test_toets_toezicht.py::HetToezicht.test_f12_toont_geen_oplossing", "lines": [330]},
+      {
+       "caller": "tests/test_toets_toezicht.py::HetToezicht.test_f9_zonder_wachtwoord_is_geen_pauze",
+       "lines": [272]
+      },
+      {
+       "caller": "tests/test_toets_toezicht.py::HetToezicht.test_hervatten_bij_dezelfde_vraag",
+       "lines": [299, 300, 302]
+      },
+      {"caller": "tests/test_toets_toezicht.py::HetToezicht.test_het_venster_gaat_dicht", "lines": [289, 292]},
+      {
+       "caller": "tests/test_toets_toezicht.py::HetToezicht.test_onleesbaar_is_geen_crash_en_geen_nieuwe_toets",
+       "lines": [358]
+      },
+      {"caller": "tests/test_toets_toezicht.py::HetToezicht.test_pauze", "lines": [259]},
+      {"caller": "tests/test_toets_toezicht.py::HetToezicht.test_stoppen", "lines": [277, 279, 282]},
+      {
+       "caller": "tests/test_toets_toezicht.py::HetToezicht.test_verder_na_de_pauze_met_het_wachtwoord",
+       "lines": [266]
+      },
+      {"caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.setUp", "lines": [371]},
+      {
+       "caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.test_open_na_het_inleveren",
+       "lines": [416]
+      }
+     ]
+    },
+    {
+     "name": "afname",
+     "qualname": "Toezicht.afname",
+     "kind": "property",
+     "lines": [99, 100],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.laad", "lines": [100]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "beeld",
+     "qualname": "Toezicht.beeld",
+     "kind": "property",
+     "lines": [103, 104],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "wat",
+     "qualname": "Toezicht.wat",
+     "kind": "method",
+     "lines": [106, 107],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_toezicht.py::DeTijd.test_de_tijd_is_om", "lines": [234]},
+      {"caller": "tests/test_toets_toezicht.py::DeTijd.test_de_tijd_verbergen", "lines": [225]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_binnen_het_venster", "lines": [115]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_een_andere_reden_typen", "lines": [175]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_laat_volle_tijd", "lines": [151]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_vroeg_klaarzetten", "lines": [133]},
+      {"caller": "tests/test_toets_toezicht.py::DeToetsStarten.test_te_vroeg_nu_starten", "lines": [139]},
+      {
+       "caller": "tests/test_toets_toezicht.py::HetToezicht.test_afsluiten_door_de_leraar",
+       "lines": [318, 319]
+      },
+      {
+       "caller": "tests/test_toets_toezicht.py::HetToezicht.test_f9_zonder_wachtwoord_is_geen_pauze",
+       "lines": [273]
+      },
+      {"caller": "tests/test_toets_toezicht.py::HetToezicht.test_het_venster_gaat_dicht", "lines": [295]},
+      {"caller": "tests/test_toets_toezicht.py::HetToezicht.test_pauze", "lines": [263]},
+      {"caller": "tests/test_toets_toezicht.py::HetToezicht.test_stoppen", "lines": [284]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Scherm",
+   "qualname": "Toezicht.speel.Scherm",
+   "lines": [82, 88],
+   "bases": ["NepScherm"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Tests: Scherm.",
+   "attributes": [],
+   "instantiated_by": [
+    {"caller": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [89]}
+   ],
+   "methods": [
+    {
+     "name": "get_wch",
+     "qualname": "Toezicht.speel.Toezicht.speel.Scherm.get_wch",
+     "kind": "method",
+     "lines": [83, 88],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.get_wch", "lines": [88]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".voorbij", "isinstance", "super"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "DeToetsStarten",
+   "qualname": "DeToetsStarten",
+   "lines": [110, 191],
+   "bases": ["Toezicht"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Tests: DeToetsStarten.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_binnen_het_venster",
+     "qualname": "DeToetsStarten.test_binnen_het_venster",
+     "kind": "method",
+     "lines": [111, 116],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: binnen het venster.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [114]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [112]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.wat", "lines": [115]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.tijd.zet",
+       "lines": [113],
+       "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_startscherm",
+     "qualname": "DeToetsStarten.test_het_startscherm",
+     "kind": "method",
+     "lines": [118, 123],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: het startscherm.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [120]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [119]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_te_vroeg_klaarzetten",
+     "qualname": "DeToetsStarten.test_te_vroeg_klaarzetten",
+     "kind": "method",
+     "lines": [125, 133],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: te vroeg klaarzetten.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [128, 131]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [126]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.wat", "lines": [133]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.tijd.zet",
+       "lines": [127],
+       "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertIsNone", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_te_vroeg_nu_starten",
+     "qualname": "DeToetsStarten.test_te_vroeg_nu_starten",
+     "kind": "method",
+     "lines": [135, 139],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: te vroeg nu starten.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [138]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [136]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.wat", "lines": [139]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.tijd.zet",
+       "lines": [137],
+       "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_te_vroeg_zonder_wachtwoord",
+     "qualname": "DeToetsStarten.test_te_vroeg_zonder_wachtwoord",
+     "kind": "method",
+     "lines": [141, 145],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: te vroeg zonder wachtwoord.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [144]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [142]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.tijd.zet",
+       "lines": [143],
+       "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertIn", ".assertIsNone", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_te_laat_volle_tijd",
+     "qualname": "DeToetsStarten.test_te_laat_volle_tijd",
+     "kind": "method",
+     "lines": [147, 151],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: te laat volle tijd.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [150]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [148]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.wat", "lines": [151]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.tijd.zet",
+       "lines": [149],
+       "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_te_laat_stoppen_samen_met_de_klas",
+     "qualname": "DeToetsStarten.test_te_laat_stoppen_samen_met_de_klas",
+     "kind": "method",
+     "lines": [153, 158],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De laatste van de klas begon om 9.15 u. en stopt om 9.50 u.",
+     "explanation": "Test: te laat stoppen samen met de klas.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [157]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [155]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.tijd.zet",
+       "lines": [156],
+       "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_te_laat_en_de_klas_is_al_klaar",
+     "qualname": "DeToetsStarten.test_te_laat_en_de_klas_is_al_klaar",
+     "kind": "method",
+     "lines": [160, 163],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: te laat en de klas is al klaar.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [163]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [161]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.tijd.zet",
+       "lines": [162],
+       "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_geen_venster",
+     "qualname": "DeToetsStarten.test_geen_venster",
+     "kind": "method",
+     "lines": [165, 169],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: geen venster.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.publiceer", "lines": [166]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [167, 169]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".assertIsNone"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_andere_reden_typen",
+     "qualname": "DeToetsStarten.test_een_andere_reden_typen",
+     "kind": "method",
+     "lines": [171, 175],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: een andere reden typen.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [174]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [172]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.wat", "lines": [175]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.tijd.zet",
+       "lines": [173],
+       "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_toetswachtwoord",
+     "qualname": "DeToetsStarten.test_het_toetswachtwoord",
+     "kind": "method",
+     "lines": [177, 180],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: het toetswachtwoord.",
+     "calls": [
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [178]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.publiceer", "lines": [178]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [179]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.opslag.algemeen",
+       "lines": [180],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertNotIn", ".assertTrue"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_uur_komt_terwijl_het_kind_wacht",
+     "qualname": "DeToetsStarten.test_het_uur_komt_terwijl_het_kind_wacht",
+     "kind": "method",
+     "lines": [182, 186],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: het uur komt terwijl het kind wacht.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [185]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [183]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.tijd.zet",
+       "lines": [184],
+       "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertIn", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_halve_publicatie",
+     "qualname": "DeToetsStarten.test_een_halve_publicatie",
+     "kind": "method",
+     "lines": [188, 191],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: een halve publicatie.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [191]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [189]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.opslag.zet_algemeen",
+       "lines": [190],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertIsNone", "json.dumps"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "DeTijd",
+   "qualname": "DeTijd",
+   "lines": [194, 250],
+   "bases": ["Toezicht"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Tests: DeTijd.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "DeTijd.setUp",
+     "kind": "method",
+     "lines": [195, 197],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.setUp", "lines": [196]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [197]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_toets_toezicht.py::DeTijd.test_ook_in_het_overzicht_en_in_het_kader",
+       "lines": [241]
+      }
+     ]
+    },
+    {
+     "name": "test_in_minuten",
+     "qualname": "DeTijd.test_in_minuten",
+     "kind": "method",
+     "lines": [199, 203],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: in minuten.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::DeTijd.weer", "lines": [202]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [200, 202]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "weer",
+     "qualname": "DeTijd.weer",
+     "kind": "method",
+     "lines": [205, 207],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De knoppen om na een onderbreking verder te gaan.",
+     "explanation": "Helper of these tests.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_toezicht.py::DeTijd.test_de_tijd_verbergen", "lines": [227]},
+      {"caller": "tests/test_toets_toezicht.py::DeTijd.test_een_melding_bij_5_minuten", "lines": [216, 218]},
+      {"caller": "tests/test_toets_toezicht.py::DeTijd.test_in_minuten", "lines": [202]}
+     ]
+    },
+    {
+     "name": "test_het_uur_verzetten_geeft_geen_tijd",
+     "qualname": "DeTijd.test_het_uur_verzetten_geeft_geen_tijd",
+     "kind": "method",
+     "lines": [209, 211],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: het uur verzetten geeft geen tijd.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [210]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_melding_bij_5_minuten",
+     "qualname": "DeTijd.test_een_melding_bij_5_minuten",
+     "kind": "method",
+     "lines": [213, 219],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: een melding bij 5 minuten.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::DeTijd.weer", "lines": [216, 218]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [214, 216, 218]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_tijd_verbergen",
+     "qualname": "DeTijd.test_de_tijd_verbergen",
+     "kind": "method",
+     "lines": [221, 228],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: de tijd verbergen.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::DeTijd.weer", "lines": [227]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [222, 227]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.wat", "lines": [225]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertIn", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_tijd_is_om",
+     "qualname": "DeTijd.test_de_tijd_is_om",
+     "kind": "method",
+     "lines": [230, 236],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Wat getypt is, telt, ook zonder Enter. De rest is niet gemaakt.",
+     "explanation": "Test: de tijd is om.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [232]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.wat", "lines": [234]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_ook_in_het_overzicht_en_in_het_kader",
+     "qualname": "DeTijd.test_ook_in_het_overzicht_en_in_het_kader",
+     "kind": "method",
+     "lines": [238, 243],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: ook in het overzicht en in het kader.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::DeTijd.setUp", "lines": [241]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [242]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".subTest"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_zonder_limiet",
+     "qualname": "DeTijd.test_zonder_limiet",
+     "kind": "method",
+     "lines": [245, 250],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: zonder limiet.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [247]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [246]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "HetToezicht",
+   "qualname": "HetToezicht",
+   "lines": [253, 364],
+   "bases": ["Toezicht"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Tests: HetToezicht.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "HetToezicht.setUp",
+     "kind": "method",
+     "lines": [254, 256],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.setUp", "lines": [255]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [256]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_pauze",
+     "qualname": "HetToezicht.test_pauze",
+     "kind": "method",
+     "lines": [258, 263],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: pauze.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [259]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.wat", "lines": [263]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_verder_na_de_pauze_met_het_wachtwoord",
+     "qualname": "HetToezicht.test_verder_na_de_pauze_met_het_wachtwoord",
+     "kind": "method",
+     "lines": [265, 269],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: verder na de pauze met het wachtwoord.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [266]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_f9_zonder_wachtwoord_is_geen_pauze",
+     "qualname": "HetToezicht.test_f9_zonder_wachtwoord_is_geen_pauze",
+     "kind": "method",
+     "lines": [271, 274],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: f9 zonder wachtwoord is geen pauze.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [272]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.wat", "lines": [273]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_stoppen",
+     "qualname": "HetToezicht.test_stoppen",
+     "kind": "method",
+     "lines": [276, 284],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: stoppen.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [277, 279, 282]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.wat", "lines": [284]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_venster_gaat_dicht",
+     "qualname": "HetToezicht.test_het_venster_gaat_dicht",
+     "kind": "method",
+     "lines": [286, 296],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Tijd eruit = het laatste teken van leven, hoogstens 5 seconden ernaast.",
+     "explanation": "Test: het venster gaat dicht.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [289, 292]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.wat", "lines": [295]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertEqual",
+      ".assertLessEqual",
+      ".total_seconds",
+      ".voorbij",
+      "datetime.datetime.fromisoformat",
+      "next",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_hervatten_bij_dezelfde_vraag",
+     "qualname": "HetToezicht.test_hervatten_bij_dezelfde_vraag",
+     "kind": "method",
+     "lines": [298, 304],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: hervatten bij dezelfde vraag.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [299, 300, 302]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "af.standen",
+       "lines": [304],
+       "candidates": [
+        "leeravontuur/kern/toetsen/afname.py::Afname.standen",
+        "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.standen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertIsNotNone"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_toetstijd_staat_stil_tijdens_een_onderbreking",
+     "qualname": "HetToezicht.test_de_toetstijd_staat_stil_tijdens_een_onderbreking",
+     "kind": "method",
+     "lines": [306, 309],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: de toetstijd staat stil tijdens een onderbreking.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [307, 309]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".voorbij"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_computer_die_sliep",
+     "qualname": "HetToezicht.test_een_computer_die_sliep",
+     "kind": "method",
+     "lines": [311, 313],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: een computer die sliep.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [312]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_afsluiten_door_de_leraar",
+     "qualname": "HetToezicht.test_afsluiten_door_de_leraar",
+     "kind": "method",
+     "lines": [315, 322],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: afsluiten door de leraar.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [316, 317, 321]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.wat", "lines": [318, 319]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", "dict"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_f12_is_geen_gratis_pauze",
+     "qualname": "HetToezicht.test_f12_is_geen_gratis_pauze",
+     "kind": "method",
+     "lines": [324, 327],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: f12 is geen gratis pauze.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [325]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_f12_toont_geen_oplossing",
+     "qualname": "HetToezicht.test_f12_toont_geen_oplossing",
+     "kind": "method",
+     "lines": [329, 332],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: f12 toont geen oplossing.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [330]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_geen_2de_venster",
+     "qualname": "HetToezicht.test_geen_2de_venster",
+     "kind": "method",
+     "lines": [334, 349],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: geen 2de venster.",
+     "calls": [
+      {"target": "leeravontuur/kern/slot.py::bezet", "lines": [344]},
+      {"target": "leeravontuur/kern/slot.py::met_toets", "lines": [343, 346]},
+      {"target": "leeravontuur/kern/slot.py::neem", "lines": [337]},
+      {"target": "leeravontuur/kern/slot.py::zet_toets", "lines": [339, 348]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".addCleanup",
+      ".assertFalse",
+      ".assertIn",
+      ".assertTrue",
+      ".read_text",
+      ".write_text",
+      "pathlib.Path",
+      "tempfile.TemporaryDirectory",
+      "unittest.mock.patch.object"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_2de_venster_wordt_geweigerd",
+     "qualname": "HetToezicht.test_een_2de_venster_wordt_geweigerd",
+     "kind": "method",
+     "lines": [351, 355],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: een 2de venster wordt geweigerd.",
+     "calls": [
+      {"target": "leeravontuur/__main__.py::alleen_open", "lines": [354]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertFalse", ".assertIn", "str", "unittest.mock.patch", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_onleesbaar_is_geen_crash_en_geen_nieuwe_toets",
+     "qualname": "HetToezicht.test_onleesbaar_is_geen_crash_en_geen_nieuwe_toets",
+     "kind": "method",
+     "lines": [357, 364],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: onleesbaar is geen crash en geen nieuwe toets.",
+     "calls": [
+      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.__init__", "lines": [363]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [358]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "ToetsStart(self.app, self.p).open",
+       "lines": [363],
+       "candidates": [
+        "leeravontuur/kern/opslag.py::Opslag.open",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.open",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.open",
+        "leeravontuur/terminal/schermen/schrijven.py::Schrijven.open",
+        "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.open",
+        "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open"
+       ],
+       "candidates_count": 6
+      },
+      {
+       "expr": "self.app.activeer",
+       "lines": [361],
+       "candidates": ["leeravontuur/terminal/app.py::App.activeer"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.opslag.algemeen",
+       "lines": [364],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.opslag.zet_algemeen",
+       "lines": [360],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "ZolangDeToetsNietAfIs",
+   "qualname": "ZolangDeToetsNietAfIs",
+   "lines": [367, 430],
+   "bases": ["Toezicht"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Tests: ZolangDeToetsNietAfIs.",
+   "attributes": [
+    {"name": "menu", "line": 372, "scope": "instance", "value_preview": null},
+    {"name": "ander", "line": 373, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "setUp",
+     "qualname": "ZolangDeToetsNietAfIs.setUp",
+     "kind": "method",
+     "lines": [368, 373],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::van_opslag", "lines": [372]},
+      {"target": "leeravontuur/terminal/curriculum/__init__.py::zoek", "lines": [373]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.setUp", "lines": [369]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [371]},
+      {"target": "tests/test_toets_toezicht.py::Toezicht.venster", "lines": [370]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "app_nu",
+     "qualname": "ZolangDeToetsNietAfIs.app_nu",
+     "kind": "method",
+     "lines": [375, 378],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "leeravontuur/terminal/app.py::App.__init__", "lines": [376]},
+      {"target": "leeravontuur/terminal/nepscherm.py::NepScherm.__init__", "lines": [376]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.activeer",
+       "lines": [377],
+       "candidates": ["leeravontuur/terminal/app.py::App.activeer"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.scherm", "lines": [381]},
+      {
+       "caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.test_een_reeks_met_dat_onderwerp_wacht",
+       "lines": [424]
+      },
+      {
+       "caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.test_het_programma_vraagt_ze_niet",
+       "lines": [399]
+      },
+      {
+       "caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.test_na_7_dagen_vanzelf_open",
+       "lines": [408]
+      },
+      {
+       "caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.test_open_na_het_inleveren",
+       "lines": [417]
+      }
+     ]
+    },
+    {
+     "name": "scherm",
+     "qualname": "ZolangDeToetsNietAfIs.scherm",
+     "kind": "method",
+     "lines": [380, 386],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "doe", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.app_nu", "lines": [381]}
+     ],
+     "unresolved_calls": [
+      {"expr": "doe", "lines": [383], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {
+       "caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.test_de_onderwerpen_zijn_dicht",
+       "lines": [389, 391]
+      },
+      {
+       "caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.test_een_ander_onderwerp_blijft_open",
+       "lines": [404]
+      },
+      {"caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.test_leerstof_is_dicht", "lines": [395]}
+     ]
+    },
+    {
+     "name": "test_de_onderwerpen_zijn_dicht",
+     "qualname": "ZolangDeToetsNietAfIs.test_de_onderwerpen_zijn_dicht",
+     "kind": "method",
+     "lines": [388, 392],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: de onderwerpen zijn dicht.",
+     "calls": [
+      {"target": "leeravontuur/terminal/navigatie.py::start", "lines": [389, 391]},
+      {"target": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.scherm", "lines": [389, 391]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_leerstof_is_dicht",
+     "qualname": "ZolangDeToetsNietAfIs.test_leerstof_is_dicht",
+     "kind": "method",
+     "lines": [394, 396],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: leerstof is dicht.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.scherm", "lines": [395]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.leerstof",
+       "lines": [395],
+       "candidates": ["leeravontuur/terminal/app.py::App.leerstof"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_programma_vraagt_ze_niet",
+     "qualname": "ZolangDeToetsNietAfIs.test_het_programma_vraagt_ze_niet",
+     "kind": "method",
+     "lines": [398, 401],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: het programma vraagt ze niet.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.app_nu", "lines": [399]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.geleerd",
+       "lines": [401],
+       "candidates": ["leeravontuur/terminal/app.py::App.geleerd"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "app.niet_geleerd",
+       "lines": [400],
+       "candidates": [
+        "leeravontuur/terminal/app.py::App.niet_geleerd",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.niet_geleerd"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [".assertIn", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_ander_onderwerp_blijft_open",
+     "qualname": "ZolangDeToetsNietAfIs.test_een_ander_onderwerp_blijft_open",
+     "kind": "method",
+     "lines": [403, 405],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: een ander onderwerp blijft open.",
+     "calls": [
+      {"target": "leeravontuur/terminal/navigatie.py::start", "lines": [404]},
+      {"target": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.scherm", "lines": [404]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_na_7_dagen_vanzelf_open",
+     "qualname": "ZolangDeToetsNietAfIs.test_na_7_dagen_vanzelf_open",
+     "kind": "method",
+     "lines": [407, 413],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: na 7 dagen vanzelf open.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.app_nu", "lines": [408]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.toets_dicht",
+       "lines": [410, 412],
+       "candidates": ["leeravontuur/terminal/app.py::App.toets_dicht"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "self.tijd.zet",
+       "lines": [409, 411],
+       "candidates": ["leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zet"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertFalse", ".assertTrue", "datetime.timedelta"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_open_na_het_inleveren",
+     "qualname": "ZolangDeToetsNietAfIs.test_open_na_het_inleveren",
+     "kind": "method",
+     "lines": [415, 418],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: open na het inleveren.",
+     "calls": [
+      {"target": "tests/test_toets_toezicht.py::Toezicht.speel", "lines": [416]},
+      {"target": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.app_nu", "lines": [417]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.toets_dicht",
+       "lines": [418],
+       "candidates": ["leeravontuur/terminal/app.py::App.toets_dicht"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertFalse"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_reeks_met_dat_onderwerp_wacht",
+     "qualname": "ZolangDeToetsNietAfIs.test_een_reeks_met_dat_onderwerp_wacht",
+     "kind": "method",
+     "lines": [420, 425],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: een reeks met dat onderwerp wacht.",
+     "calls": [
+      {"target": "leeravontuur/kern/lopend.py::Lopend.nieuw", "lines": [423]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::Regel", "lines": [423]},
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::maak", "lines": [423]},
+      {"target": "leeravontuur/terminal/schermen/reeksen.py::open_van", "lines": [425]},
+      {"target": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.app_nu", "lines": [424]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_vreemde_gegevens_houden_niets_dicht",
+     "qualname": "ZolangDeToetsNietAfIs.test_vreemde_gegevens_houden_niets_dicht",
+     "kind": "method",
+     "lines": [427, 430],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: vreemde gegevens houden niets dicht.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/toezicht.py::onderbroken", "lines": [430]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "self.opslag.zet_algemeen",
+       "lines": [428, 429],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", "json.dumps", "len"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

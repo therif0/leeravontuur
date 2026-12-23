@@ -120,7 +120,7 @@ cd leeravontuur
 py -m pip install -r requirements.txt
 py leeravontuur.py
 ```
-Daarna start je het ook met een **dubbelklik op `leeravontuur-win.bat`**.
+Daarna start je het ook met een **dubbelklik op `leeravontuur-win.bat`**, en de toetsen met `leeravontuur-toetsen-win.bat`.
 
 ### Linux
 ```bash
@@ -128,7 +128,8 @@ git clone https://github.com/therif0/leeravontuur.git
 cd leeravontuur
 ./leeravontuur-linux.sh
 ```
-Een snelkoppeling in het startmenu maken (eenmalig): `python3 leeravontuur.py --snelkoppeling`. De wijzerklok
+Een snelkoppeling in het startmenu maken (eenmalig): `python3 leeravontuur.py --snelkoppeling`. De toetsen starten met
+`./leeravontuur-toetsen-linux.sh`. De wijzerklok
 gebruikt tkinter; installeer het zo nodig met `sudo apt install python3-tk` (Ubuntu, Debian) of
 `sudo dnf install python3-tkinter` (Fedora). Zonder tkinter tekent het programma de klok zelf.
 

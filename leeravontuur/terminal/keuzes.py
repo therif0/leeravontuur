@@ -4,6 +4,7 @@ honderdveld; de opties en de getallen komen uit de kern (kern/modellen.py: Meerk
 
 import curses
 import textwrap
+from datetime import timedelta
 
 from ..kern import klok
 from ..kern.modellen import LETTERS, juiste_opties, orden_tekst
@@ -37,6 +38,7 @@ class _Object(Plaats):
 class MeerkeuzeInvoer(_Object):
     """B1: een gewone meerkeuzevraag: de letter typen, ↑↓ en Enter, of klikken op een optie."""
     geen_tweede_kans = True  # kiezen: raden is te makkelijk
+    cursor_is_keuze = True
 
     def __init__(self, v, o):
         super().__init__(v, o)
@@ -46,6 +48,9 @@ class MeerkeuzeInvoer(_Object):
 
     def letters(self):
         return LETTERS[:len(self.m.opties)]
+
+    def al_bezig(self, seconden):   # de stippen blijven weg als het kind terugkomt
+        self.begin = klok.nu() - timedelta(seconds=seconden)
 
     def regels(self, uitslag=None):
         """[(tekst, rol, actie)] per rij: elke optie met haar letter, lange opties afgebroken."""
@@ -239,6 +244,9 @@ class OrdenInvoer(_Object):
             tekst = orden_tekst(self.items, self.m.teken)
             return tekst, tekst
         return None
+
+    def werk(self):
+        return list(self.items)
 
     def schuif(self, naar):
         """Het opgepakte getal naar plaats `naar` (de andere schuiven op)."""

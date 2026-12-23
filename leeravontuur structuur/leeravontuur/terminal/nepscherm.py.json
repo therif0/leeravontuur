@@ -43,6 +43,12 @@
   "tests/test_stopslot.py",
   "tests/test_taal_scherm.py",
   "tests/test_taal_werkwoorden.py",
+  "tests/test_toets_afname.py",
+  "tests/test_toets_automatisch.py",
+  "tests/test_toets_bouwer.py",
+  "tests/test_toets_klas.py",
+  "tests/test_toets_toezicht.py",
+  "tests/test_toets_verslag.py",
   "tests/test_vakken.py",
   "tests/test_vraagstukken.py",
   "tests/test_w5_meten.py",
@@ -164,7 +170,7 @@
     {"caller": "tests/test_licentie_demo.py::TestZonderLicentie.test_kiezen_voor_de_demo", "lines": [53]},
     {"caller": "tests/test_menu_architecture.py::TestModiStarten.start", "lines": [175]},
     {"caller": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [214]},
-    {"caller": "tests/test_ouder.py::TestStoppenOpSlot.als_ouder", "lines": [293]},
+    {"caller": "tests/test_ouder.py::TestStoppenOpSlot.als_ouder", "lines": [298]},
     {"caller": "tests/test_ouder.py::TestToegang.test_meteen_ouderdeel_met_argument", "lines": [75]},
     {"caller": "tests/test_schermen.py::Basis.speel", "lines": [130]},
     {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1173]},
@@ -178,6 +184,14 @@
      "caller": "tests/test_stopslot.py::TestOuderOpentHetSlot.test_met_ouder_slot_af_dan_een_gewone_start",
      "lines": [129]
     },
+    {"caller": "tests/test_toets_afname.py::Kind.app", "lines": [80]},
+    {"caller": "tests/test_toets_automatisch.py::Scherm.speel", "lines": [173]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.speel", "lines": [310]},
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_nakijken_toont_elke_soort_vraag", "lines": [443]},
+    {"caller": "tests/test_toets_klas.py::Gast.test_dezelfde_gast", "lines": [301]},
+    {"caller": "tests/test_toets_klas.py::Schermen.speel", "lines": [344]},
+    {"caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.app_nu", "lines": [376]},
+    {"caller": "tests/test_toets_verslag.py::Schermen.app", "lines": [283]},
     {"caller": "tests/test_vakken.py::TestBladrand.test_zonder_pijl_loopt_de_rand_door", "lines": [76]},
     {"caller": "tests/test_vakken.py::TestKader.scherm", "lines": [92]},
     {
@@ -251,7 +265,7 @@
       {"caller": "tests/test_licentie_demo.py::TestZonderLicentie.test_kiezen_voor_de_demo", "lines": [53]},
       {"caller": "tests/test_menu_architecture.py::TestModiStarten.start", "lines": [175]},
       {"caller": "tests/test_menu_architecture.py::TestNavigatie.speel", "lines": [214]},
-      {"caller": "tests/test_ouder.py::TestStoppenOpSlot.als_ouder", "lines": [293]},
+      {"caller": "tests/test_ouder.py::TestStoppenOpSlot.als_ouder", "lines": [298]},
       {"caller": "tests/test_ouder.py::TestToegang.test_meteen_ouderdeel_met_argument", "lines": [75]},
       {"caller": "tests/test_schermen.py::Basis.speel", "lines": [130]},
       {"caller": "tests/test_schermen.py::TestMenuToetsen.menu", "lines": [1173]},
@@ -268,6 +282,14 @@
        "caller": "tests/test_stopslot.py::TestOuderOpentHetSlot.test_met_ouder_slot_af_dan_een_gewone_start",
        "lines": [129]
       },
+      {"caller": "tests/test_toets_afname.py::Kind.app", "lines": [80]},
+      {"caller": "tests/test_toets_automatisch.py::Scherm.speel", "lines": [173]},
+      {"caller": "tests/test_toets_bouwer.py::Schermen.speel", "lines": [310]},
+      {"caller": "tests/test_toets_bouwer.py::Schermen.test_nakijken_toont_elke_soort_vraag", "lines": [443]},
+      {"caller": "tests/test_toets_klas.py::Gast.test_dezelfde_gast", "lines": [301]},
+      {"caller": "tests/test_toets_klas.py::Schermen.speel", "lines": [344]},
+      {"caller": "tests/test_toets_toezicht.py::ZolangDeToetsNietAfIs.app_nu", "lines": [376]},
+      {"caller": "tests/test_toets_verslag.py::Schermen.app", "lines": [283]},
       {"caller": "tests/test_vakken.py::TestBladrand.test_zonder_pijl_loopt_de_rand_door", "lines": [76]},
       {"caller": "tests/test_vakken.py::TestKader.scherm", "lines": [92]},
       {
@@ -503,7 +525,9 @@
      "unresolved_calls": [],
      "external_calls": ["curses.error", "getattr", "isinstance"],
      "dynamic": [],
-     "called_by": []
+     "called_by": [
+      {"caller": "tests/test_toets_toezicht.py::Toezicht.speel.Toezicht.speel.Scherm.get_wch", "lines": [88]}
+     ]
     },
     {
      "name": "getmouse",

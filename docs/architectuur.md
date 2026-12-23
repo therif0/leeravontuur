@@ -262,9 +262,74 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     `curriculum.gemengd_onderwerp(domein_id, label, id_=None)` (label `curriculum.GEMENGD`); sinds 0.99.8 ook onderaan
     elk domein van Wiskunde. Is `<domein>.gemengd` al bezet (Hoofdrekenen: dat is Snel gemengd, snelrekenen), dan
     krijgt het item een eigen id (`wiskunde.hoofdrekenen.door_elkaar`) en onthoudt Verder dat item via `menu`;
-  - **een examen bouwen** = de ouder kiest thema's/onderwerpen en het aantal, een `Reeksplan` met `Hulp.EXAMEN`,
-    dezelfde speler, en de `Uitslag` bewaren (dan pas een migratie). "Fris houden" (`herhaling.FRIS_HOUDEN`, na
-    `FRIS_DAGEN`) staat ook in het rapport.
+  - "fris houden" (`herhaling.FRIS_HOUDEN`, na `FRIS_DAGEN`) staat ook in het rapport.
+
+## Overhoring, toets en examen (`kern/toetsen/`, sinds 1.26.0)
+Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
+- **Een toets hangt nooit af van wat een kind deed.** Alle toeval komt uit een startgetal: `matrijs.maak(regel, leerjaar, niveau, zaad)` geeft altijd
+  dezelfde vraag. Een onderwerp gebruikt dus altijd de `rng` die het krijgt, nooit `random` zelf, en geen verzameling (`set`) waarvan de volgorde telt.
+- **`matrijs.py`**: een `Regel` = onderwerp (+ maat), aantal per niveau, punten, menu-id en domein; de kern krijgt die 2 laatste van wie het leerplan
+  kent. `niveaus` zegt welke niveaus echt bestaan (dezelfde leerstof als het niveau ernaast telt niet, behalve bij Frans: daar verandert de taal),
+  `tekort` of er genoeg verschillende vragen zijn (`keer=2` = ook voor een variant B), `oordeel` wat een aantal vragen zegt.
+- **`voorstel.py`** maakt de eerste matrijs, **`raming.py`** de duur en de tijdslimiet, **`controles.py`** de meldingen voor de leraar. Alleen een
+  dubbele titel van een nieuwe toets is een `STOP`.
+- **`automatisch.py`** (1.34.0) kiest de regels uit een vak en een duur, met `reeks.stand` en de eigen tijden van de kinderen. De keuze hangt dus af van wat ze
+  deden, de vragen niet: in de toets staat alleen de matrijs.
+- **`recept.py`**: `maak` (getypte vragen eerst, nooit 2 keer dezelfde), `naar_recept` en `van_recept` (precies dezelfde toets, of `AndereVragen` met
+  de nummers), `volgorde` per kind en `Toets.id`. Wat van buiten komt, wordt nagekeken: onzin = `ReceptFout`.
+- **`afdruk.py`**: de vingerafdruk telt alleen wat het kind ziet en wat juist is, zonder lege velden. Een nieuw veld in `Vraag` hoort er dus niet
+  vanzelf bij: ziet het kind het, zet het dan in `_zichtbaar`.
+- **Een nieuw onderwerp doet vanzelf mee.** Is het een andere manier van meten (van buiten leren), zet dan `in_toets = False`.
+- **Verandert een versie een vraag**, dan wordt `test_oude_recepten` rood (`tests/oude_recepten.json`). Dat mag: zet het in de CHANGELOG en vul bij dat
+  recept `anders_vanaf` in.
+- **Het kind maakt een toets** (1.27.0): `kern/toetsen/afname.py` bewaart, `terminal/toetsoefenaar.py` (een `Oefenaar`) toont. Alles staat in
+  `algemeen` (`toets:`, `afname:`, `toetsvraag:`); de gewone antwoorden, punten en herhaalvragen weten er niets van tot de leraar vrijgeeft.
+  - **De toetsen van het kind worden bewaard en opnieuw afgespeeld.** Zo staat elke soort vraag er weer zoals het kind ze achterliet, zonder eigen
+    code per soort. Tijdens het afspelen is `zet_alleen` waar: er wordt niets nagekeken of bewaard.
+  - **Stil** (`Hulp.TOETS`, `Plaats.stil`): geen teken van juist of fout. Een nieuw invoer-object dat tijdens de vraag iets nakijkt, laat dat weg in
+    `zet_stil()`. Neemt Enter waar de cursor staat, zet dan `cursor_is_keuze = True`: wie weggaat zonder te kiezen, koos niets.
+  - De aapjestest (`tests/test_toets_afname.py`) doet vanzelf elke nieuwe soort vraag mee.
+- **De tijd en het toezicht** (1.28.0): `kern/toetsen/publicatie.py` (de toets op deze computer, haar venster en toetswachtwoord; `start` = binnen,
+  vroeg of laat), `kern/toetsen/toezicht.py`, `terminal/toezicht.py` (wachtwoord, reden, pauze, aftellen) en `terminal/schermen/toetsstart.py`.
+  - `Toetsklok` is een wekker zoals die van de winkel (`Scherm.met_wekker`): `tik()` telt de toetstijd met de monotone klok en bewaart elke 5 seconden
+    dat het kind nog bezig is. Is ze om, dan geeft `toets()` `TijdOp`.
+  - `Afname.gebeurd` is de tijdlijn voor het verslag; alles wat de leraar moet weten, gaat langs `Afname.meld`.
+  - `App.toets_dicht()` geeft de onderwerpen van een toets die niet af is. Wie een nieuwe weg naar een oefening maakt, kijkt dat na (`navigatie.start`,
+    `App.niet_geleerd` en `reeksen.open_van` doen het al).
+  - In een toets staat `Scherm.in_toets` aan: `F12` is geen pauze en toont geen oplossing.
+- **De leraar maakt een toets** (1.29.0): `kern/toetsen/ontwerp.py` (het `Ontwerp`, na elke stap bewaard als `toetsontwerp:<id>`),
+  `terminal/schermen/toetsbouwer.py` (de 6 stappen) en `terminal/schermen/toetsdeur.py` (`--toets`, `--toetsid`, *Mijn toetsen*).
+  - Verandert de matrijs, dan houdt `recept.maak(…, houd=)` alle vragen die er nog in passen: wat nagekeken is, blijft nagekeken.
+    `recept.vervang` en `recept.zonder` veranderen één vraag (of één hele tekst).
+  - `terminal/nakijkoefenaar.py` tekent elke vraag met de code van het kind, in een smaller venster, met de uitwerking ernaast. Een nieuwe soort vraag
+    werkt daar dus vanzelf; `tests/test_toets_bouwer.py` toont ze allemaal.
+  - `kern/toetsen/nakijken.py` zoekt de denkfouten: het probeert foute antwoorden en houdt wat `Onderwerp.diagnose` herkent.
+  - Een proefrit speelt op een `Opslag` in het geheugen.
+- **Het verslag** (1.30.0): `kern/toetsen/resultaat.py` (de punten, verbeteren, vrijgeven), `kern/toetsen/verslag.py` (alle tekst en de bestanden),
+  `terminal/schermen/toetsverslag.py` en `terminal/resultaatoefenaar.py` (vraag per vraag, bovenop de nakijker).
+  - Een afname verandert nooit meer na het inleveren. Wat de leraar doet, staat ernaast: `toetsresultaat:<kind>:<ID>:<poging>`.
+  - **Vrijgeven is de enige weg naar `antwoorden`** (`Resultaat.geef_vrij`, alles of niets): modus `toets`, met het uur van toen. Half goed is daar niet
+    juist; een lege vraag komt er niet bij, want ze zegt niets over wat het kind kan.
+  - `reeks.vraagtekst` is de vraag zoals ze in elk rapport staat; `HELE_VRAAG` zegt bij welke invoer er geen vraagteken bij komt.
+- **Delen** (1.31.0): `kern/toetsen/deel.py` (deelcode `LT1-…` = het recept, toetsbestand = de vragen zelf), `terminal/klembord.py` (de opdrachten van het
+  systeem) en `terminal/schermen/toetsdelen.py`.
+  - Alles komt van buiten: onzin is altijd een `ReceptFout`, met een grens aan de grootte en zonder stuurtekens in de teksten.
+  - `tests/oude_deelcodes.json` bewaart oude codes en bestanden; de CI opent ze op Linux en Windows. Een oude code mag ooit weigeren (`anders_vanaf`, en in de
+    CHANGELOG), een oud bestand nooit.
+- **De klas** (1.32.0): `kern/toetsen/toetsmap.py` en `terminal/schermen/toetsklas.py`.
+  - In de map heeft elk bestand één schrijver: `<ID>.klas` (de leraar), `<ID>-<kind>-<poging>.werk` (de computer van het kind) en `.terug` (de leraar). Elk
+    bestand komt in één keer op zijn plaats. Er is geen slot nodig.
+  - Het werk van een kind van elders komt als *gast* in de databank van de leraar (`gast:<kind>` in `algemeen`): `Opslag.kinderen()` geeft geen gasten, dus
+    ze staan in geen keuzelijst of rapport. Een kind zonder account is op zijn eigen computer ook een gast.
+  - Elke toegang tot de map duurt hoogstens `WACHT` seconden en geeft anders `MapWeg`. `toetspost:…` onthoudt wat al verstuurd is.
+  - Wat uit de map komt, is vreemd: pas als er een verslag van te maken is, blijft het staan.
+- **Aanpassingen** (1.32.0): `kern/toetsen/aanpassing.py`. Bewaar de maatregel, nooit waarom. De toets (`Publicatie.aanpassingen`, per kind of klasnummer) gaat
+  voor op het kind (`Instellingen.aanpassing`); de afname onthoudt wat er gold.
+  - In delen (1.33.0): `recept.rustpunten` kiest de plaatsen, `Afname.is_rust` geeft elke pauze één keer.
+  - Een spelfout telt niet: `spelfout.misschien` zegt alleen *bijna juist* (`RS.SPELFOUT`, een `?`); de leraar beslist. Na het vrijgeven is wat hij niet
+    verbeterde gewoon fout. Bij *meteen* wacht het vrijgeven dan op hem.
+  - Meer lucht: `leestekst.paginas_van(model, luchtig=True)`.
+- **Het grote bewijs** (1000 toetsen per leerjaar): `LEERAVONTUUR_TOETSEN=1000 python3 -m unittest tests.test_toets_kern`.
 
 ## Taal
 - **Teksten lezen** (`kern/taal/lezen.py`): een reeks = één tekst. Sinds 1.3.1 kiest het kind eerst zelf (`keuze`: 3 teksten die het

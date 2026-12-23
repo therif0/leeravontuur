@@ -24,13 +24,16 @@ def maak_parser():
     p.add_argument("--zonder-klokvenster", action="store_true",
                    help="de wijzerklok in de terminal tekenen, niet in een eigen venster")
     p.add_argument("--ouder", action="store_true", help="meteen naar het deel ouder/leraar (rapporten, kinderen, Stoppen op slot openen)")
+    p.add_argument("--toets", action="store_true",
+                   help="de toetsen, los van het oefenen: een toets maken met een ID, of als leraar toetsen klaarzetten")
+    p.add_argument("--toetsid", metavar="ID", help="meteen de toets met dit ID openen (bv. K7M4P)")
     p.add_argument("--demo", action="store_true",
                    help="de demo: alles is open en er wordt niets bewaard (met een demokind of een democlas om te tonen)")
     p.add_argument("--wachtwoord-vergeten", action="store_true",
                    help="het wachtwoord van ouder/leraar ontgrendelen met een code van Solve It Now")
     p.add_argument("--licentie", metavar="BESTAND",
                    help="een licentiesleutel uit dit bestand invoeren en tonen of ze geldig is")
-    p.add_argument("--snelkoppeling", action="store_true", help="menu-snelkoppeling maken (Linux)")
+    p.add_argument("--snelkoppeling", action="store_true", help="snelkoppelingen in het menu maken: Leeravontuur en Leeravontuur Toetsen (Linux)")
     p.add_argument("--fouten", action="store_true", help="de laatste fouten uit het foutenlogboek tonen")
     p.add_argument("--debug", action="store_true", help="bij een fout meteen stoppen met de volledige melding")
     p.add_argument("--test", action="store_true", help="de automatische tests uitvoeren")
@@ -48,23 +51,22 @@ def snelkoppeling():
         return 1
     starter = Path(__file__).resolve().parent.parent / "leeravontuur.py"
     starter.chmod(starter.stat().st_mode | 0o111)
-    if shutil.which("konsole"):
-        exec_regel, terminal = f'konsole --hide-menubar -e python3 "{starter}"', "false"
-    else:
-        exec_regel, terminal = f'python3 "{starter}"', "true"
     map_ = Path.home() / ".local" / "share" / "applications"
     map_.mkdir(parents=True, exist_ok=True)
     oud = map_ / "eenheden-oefenen.desktop"
     if oud.exists():
         oud.unlink()
-    bestand = map_ / "leeravontuur.desktop"
-    bestand.write_text(
-        "[Desktop Entry]\nType=Application\nName=Leeravontuur\n"
-        f"Comment=Leerprogramma van {MAKER}\n"
-        f"Exec={exec_regel}\nTerminal={terminal}\nIcon=accessories-calculator\n"
-        "Categories=Education;\n", encoding="utf-8")
-    print(f"Snelkoppeling gemaakt: {bestand}")
-    print("Je vindt 'Leeravontuur' nu in het startmenu (bij Onderwijs/Education).")
+    konsole = shutil.which("konsole")
+    for bestand, naam, argument in (("leeravontuur", "Leeravontuur", ""),
+                                    ("leeravontuur-toetsen", "Leeravontuur Toetsen", " --toets")):
+        opdracht = f'python3 "{starter}"{argument}'
+        (map_ / f"{bestand}.desktop").write_text(
+            f"[Desktop Entry]\nType=Application\nName={naam}\n"
+            f"Comment=Leerprogramma van {MAKER}\n"
+            f"Exec={'konsole --hide-menubar -e ' if konsole else ''}{opdracht}\nTerminal={'false' if konsole else 'true'}\n"
+            "Icon=accessories-calculator\nCategories=Education;\n", encoding="utf-8")
+        print(f"Snelkoppeling gemaakt: {map_ / bestand}.desktop")
+    print("Je vindt 'Leeravontuur' en 'Leeravontuur Toetsen' nu in het startmenu (bij Onderwijs/Education).")
     return 0
 
 
@@ -216,6 +218,9 @@ def alleen_open():
     al_open = slot.bezet()
     if al_open:
         print(f"{NAAM} staat al open ({al_open}).")
+        if slot.met_toets():
+            print("Er loopt een toets. Maak die eerst af.")
+            return False
         print("Twee keer tegelijk openen kan antwoorden doen verloren gaan.")
         try:
             antwoord = input("Toch starten? Typ j en Enter (anders stopt het): ") if sys.stdin.isatty() else "j"
@@ -237,7 +242,7 @@ def speel(opslag, voorrang, args, demo=False):
 
     def draai(win):
         houder["app"] = app = App(win, opslag, voorrang, demo=demo)
-        houder["demo"] = app.start(ouder=args.ouder)
+        houder["demo"] = app.start(ouder=args.ouder, toets=args.toetsid or ("" if args.toets else None))
 
     mislukt = None
     try:

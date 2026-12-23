@@ -19,7 +19,7 @@ DAGEN = ["ma", "di", "wo", "do", "vr", "za", "zo"]
 MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september",
            "oktober", "november", "december"]
 MODI = {"vrij": "vrij oefenen", "reeks": "reeks van 10", "tabel": "tabel-oefening",
-        "gemengd": "gemengd oefenen", "instap": "instaptoets"}  # ook zo in de CSV (vast; alleen bijvoegen)
+        "gemengd": "gemengd oefenen", "instap": "instaptoets", "toets": "toets"}  # ook zo in de CSV (vast; alleen bijvoegen)
 MODI_RAPPORT = {**MODI, "snel60": "60 seconden", "snel20": "20 sommen"}
 SNEL = ("snel60", "snel20")
 LEZER = 72  # zoveel tekens toont de lezer per regel (80 breed); langer wordt afgebroken

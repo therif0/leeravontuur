@@ -1,0 +1,911 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/toetsen/toetsmap.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 303,
+ "source_sha256": "85a2ae12f05d1623f431da1efc965e3854d0d816366bca80bd56586db1bf7f77",
+ "purpose": "A test in a class: one shared folder for all computers.",
+ "details": "Every file has one writer (.klas and .terug: the teacher; .werk: the child's computer) and lands in one move. Every access takes at most WACHT seconds, else MapWeg. The work of a child elsewhere becomes a guest in the teacher's database.",
+ "module_docstring": "Een toets in een klas: één toetsmap voor alle computers (een gedeelde map van de school, of een USB-stick).",
+ "imports": [
+  {"module": "hashlib", "names": [], "alias": null, "line": 13, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 14, "resolves_to": [], "internal": false},
+  {"module": "os", "names": [], "alias": null, "line": 15, "resolves_to": [], "internal": false},
+  {"module": "re", "names": [], "alias": null, "line": 16, "resolves_to": [], "internal": false},
+  {"module": "threading", "names": [], "alias": null, "line": 17, "resolves_to": [], "internal": false},
+  {"module": "uuid", "names": [], "alias": null, "line": 18, "resolves_to": [], "internal": false},
+  {
+   "module": "datetime",
+   "names": ["datetime", "timedelta"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 20, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok", "leerjaren"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py", "leeravontuur/kern/leerjaren.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.bewaarvorm",
+   "names": ["Onleesbaar", "pak"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": ["leeravontuur/kern/bewaarvorm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["afname"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/afname.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["deel"],
+   "alias": null,
+   "line": 25,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/deel.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["publicatie"],
+   "alias": null,
+   "line": 26,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/publicatie.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["resultaat"],
+   "alias": null,
+   "line": 27,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/resultaat.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["verslag"],
+   "alias": null,
+   "line": 28,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/verslag.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/terminal/schermen/toetsdeur.py",
+  "leeravontuur/terminal/schermen/toetsklas.py",
+  "leeravontuur/terminal/schermen/toetsstart.py",
+  "leeravontuur/terminal/schermen/toetsverslag.py",
+  "tests/test_toets_klas.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["datetime.timedelta", "re.compile"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {"name": "MAP", "line": 30, "value_type": "Constant", "value_preview": "'toetsmap'", "explanation": ""},
+  {
+   "name": "VELDEN",
+   "line": 31,
+   "value_type": "Tuple",
+   "value_preview": "('van', 'tot', 'wachtwoord', 'gemaakt', 'versie', 'variant_van', 'met…",
+   "explanation": ""
+  },
+  {"name": "POST", "line": 32, "value_type": "Constant", "value_preview": "'toetspost'", "explanation": ""},
+  {
+   "name": "KOP",
+   "line": 33,
+   "value_type": "Constant",
+   "value_preview": "'LEERAVONTUUR-KLAS-1\\n'",
+   "explanation": ""
+  },
+  {"name": "MINSTENS", "line": 34, "value_type": "Constant", "value_preview": "10", "explanation": ""},
+  {"name": "WACHT", "line": 35, "value_type": "Constant", "value_preview": "5.0", "explanation": ""},
+  {"name": "NAAM", "line": 36, "value_type": "Constant", "value_preview": "20", "explanation": ""},
+  {
+   "name": "BLIJF_KIJKEN",
+   "line": 37,
+   "value_type": "Call",
+   "value_preview": "timedelta(days=60)",
+   "explanation": ""
+  },
+  {
+   "name": "_NAAM",
+   "line": 38,
+   "value_type": "Call",
+   "value_preview": "re.compile('([A-Z0-9]{5})-([0-9a-f-]{36})-(\\\\d{1,3})\\\\.werk')",
+   "explanation": ""
+  },
+  {
+   "name": "WEG",
+   "line": 39,
+   "value_type": "Constant",
+   "value_preview": "'De toetsmap is er nu niet. Kijk of de stick erin zit, of de computer…",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "MapWeg",
+   "qualname": "MapWeg",
+   "lines": [42, 43],
+   "bases": ["OSError"],
+   "decorators": [],
+   "docstring": "De toetsmap is niet ingesteld of niet te bereiken.",
+   "explanation": "The folder is not there.",
+   "attributes": [],
+   "instantiated_by": [
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::_op_tijd", "lines": [78, 80]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::haal_op", "lines": [260, 267]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::zet_klaar", "lines": [128]}
+   ],
+   "methods": []
+  }
+ ],
+ "functions": [
+  {
+   "name": "map_van",
+   "qualname": "map_van",
+   "kind": "function",
+   "lines": [48, 51],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het pad, of None als er geen toetsmap is ingesteld.",
+   "explanation": "The folder, or None.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen",
+     "lines": [50],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["os.environ.get", "pathlib.Path"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::haal_op", "lines": [256]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::haal_weg", "lines": [153]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::verstuur", "lines": [186]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::werk_bij", "lines": [236]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::zet_klaar", "lines": [126]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::zoek", "lines": [137]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::zoek", "lines": [64]},
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::map_info", "lines": [23]},
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::toetsmap", "lines": [29]},
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::voor_de_klas", "lines": [65, 73]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_de_map_van_ict", "lines": [287]},
+    {"caller": "tests/test_toets_klas.py::Schermen.test_de_toetsmap_kiezen", "lines": [385, 387]}
+   ]
+  },
+  {
+   "name": "van_ict",
+   "qualname": "van_ict",
+   "kind": "function",
+   "lines": [54, 55],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Set by IT?",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["bool", "os.environ.get"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::toetsmap", "lines": [30]}
+   ]
+  },
+  {
+   "name": "zet_map",
+   "qualname": "zet_map",
+   "kind": "function",
+   "lines": [58, 62],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "pad", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Set or forget the folder.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.verwijder_algemeen",
+     "lines": [62],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.verwijder_algemeen"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.zet_algemeen",
+     "lines": [60],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::toetsmap", "lines": [35, 51]},
+    {"caller": "tests/test_toets_klas.py::Klas.computer", "lines": [54]},
+    {"caller": "tests/test_toets_klas.py::Klas.setUp", "lines": [47]},
+    {"caller": "tests/test_toets_klas.py::Schermen.test_de_toetsmap_kiezen", "lines": [381]}
+   ]
+  },
+  {
+   "name": "_op_tijd",
+   "qualname": "_op_tijd",
+   "kind": "function",
+   "lines": [65, 81],
+   "params": [
+    {"name": "doe", "kind": "positional", "default": null, "annotation": null},
+    {"name": "args", "kind": "vararg", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "doe(*args) op de achtergrond, hoogstens WACHT seconden: een netwerkmap die weg is, houdt het programma niet tegen.",
+   "explanation": "Runs on a thread, with a time limit.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::MapWeg", "lines": [78, 80]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "draad.start",
+     "lines": [75],
+     "candidates": [
+      "leeravontuur/kern/toetsen/publicatie.py::Publicatie.start",
+      "leeravontuur/terminal/app.py::App.start",
+      "leeravontuur/terminal/oefenaar.py::Oefenaar.start"
+     ],
+     "candidates_count": 3
+    }
+   ],
+   "external_calls": ["threading.Thread"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::_lees", "lines": [102]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::_schrijf", "lines": [92]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::haal_weg", "lines": [155]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::probeer_map", "lines": [118]}
+   ]
+  },
+  {
+   "name": "werk",
+   "qualname": "_op_tijd.werk",
+   "kind": "nested",
+   "lines": [69, 73],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "On the thread.",
+   "calls": [],
+   "unresolved_calls": [
+    {"expr": "doe", "lines": [71], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_schrijf",
+   "qualname": "_schrijf",
+   "kind": "function",
+   "lines": [84, 92],
+   "params": [
+    {"name": "map_", "kind": "positional", "default": null, "annotation": null},
+    {"name": "naam", "kind": "positional", "default": null, "annotation": null},
+    {"name": "gegevens", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "In één keer op zijn plaats: een andere computer leest nooit een half bestand.",
+   "explanation": "Writes a file in one move.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_op_tijd", "lines": [92]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::probeer_map", "lines": [117]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::verstuur", "lines": [195]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::zet_klaar", "lines": [129]}
+   ]
+  },
+  {
+   "name": "doe",
+   "qualname": "_schrijf.doe",
+   "kind": "nested",
+   "lines": [86, 91],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The writing itself.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/deel.py::dicht", "lines": [90]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".is_dir", ".write_bytes", "FileNotFoundError", "os.getpid", "os.replace"],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_lees",
+   "qualname": "_lees",
+   "kind": "function",
+   "lines": [95, 102],
+   "params": [
+    {"name": "map_", "kind": "positional", "default": null, "annotation": null},
+    {"name": "patroon", "kind": "positional", "default": "''", "annotation": null},
+    {"name": "namen", "kind": "positional", "default": "()", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "{bestandsnaam: gegevens} van de bestanden die zo heten; None = niet te lezen.",
+   "explanation": "Reads files; None = unreadable.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_ontcijfer", "lines": [102]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_op_tijd", "lines": [102]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::haal_op", "lines": [262]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::werk_bij", "lines": [243]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::zoek", "lines": [141]}
+   ]
+  },
+  {
+   "name": "doe",
+   "qualname": "_lees.doe",
+   "kind": "nested",
+   "lines": [97, 101],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The reading itself.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".glob", ".is_dir", ".is_file", ".read_bytes", ".stat", "FileNotFoundError", "sorted"],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
+   "name": "_ontcijfer",
+   "qualname": "_ontcijfer",
+   "kind": "function",
+   "lines": [105, 111],
+   "params": [
+    {"name": "ruw", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "File bytes to data, or None.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/deel.py::gewoon", "lines": [109]},
+    {"target": "leeravontuur/kern/toetsen/deel.py::open_", "lines": [108]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["isinstance", "len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::_lees", "lines": [102]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_geen_reden_voor_een_aanpassing", "lines": [221]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_niemand_leest_het_zomaar", "lines": [212]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemd_antwoord_van_de_leraar", "lines": [259]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemde_bestanden", "lines": [231]}
+   ]
+  },
+  {
+   "name": "probeer_map",
+   "qualname": "probeer_map",
+   "kind": "function",
+   "lines": [114, 118],
+   "params": [
+    {"name": "pad", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Kan dit programma in deze map lezen en schrijven? MapWeg als het niet lukt.",
+   "explanation": "Can we read and write here?",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_op_tijd", "lines": [118]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_schrijf", "lines": [117]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".unlink", "pathlib.Path", "uuid.uuid4"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::toetsmap", "lines": [47]}
+   ]
+  },
+  {
+   "name": "zet_klaar",
+   "qualname": "zet_klaar",
+   "kind": "function",
+   "lines": [123, 131],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "publicatie", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Deze toets in de map zetten, met haar uur, wachtwoord en aanpassingen van nu, en ze hier bewaren als klastoets. MapWeg als het niet lukt: dan verandert er niets.",
+   "explanation": "Puts the test in the folder.",
+   "calls": [
+    {"target": "leeravontuur/kern/bewaarvorm.py::pak", "lines": [129]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::bewaar", "lines": [130]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::MapWeg", "lines": [128]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_schrijf", "lines": [129]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::map_van", "lines": [126]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["getattr"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::zet_klaar", "lines": [105]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_een_ander_uur_of_wachtwoord", "lines": [166]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_geen_reden_voor_een_aanpassing", "lines": [220]},
+    {"caller": "tests/test_toets_klas.py::Klas.klastoets", "lines": [67]}
+   ]
+  },
+  {
+   "name": "zoek",
+   "qualname": "zoek",
+   "kind": "function",
+   "lines": [134, 148],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "id_", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De toets met dit ID, zoals ze nu in de map staat en meteen bewaard op deze computer. Is de map er niet of staat ze er niet in, dan zoals ze hier al stond, of None. De computer van de leraar heeft zelf de laatste stand.",
+   "explanation": "The test with this ID, from the folder or this computer.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/deel.py::id_of_leeg", "lines": [138]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::bewaar", "lines": [147]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [137]},
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::lees", "lines": [144]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_lees", "lines": [141]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::map_van", "lines": [137]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["json.dumps"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::zoek", "lines": [61]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_de_map_is_weg", "lines": [177]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_dezelfde_bytes_op_windows", "lines": [200]},
+    {
+     "caller": "tests/test_toets_klas.py::DeKlas.test_een_ander_uur_of_wachtwoord",
+     "lines": [164, 167, 170, 171]
+    },
+    {"caller": "tests/test_toets_klas.py::Klas.werkt", "lines": [71]},
+    {"caller": "tests/test_toets_klas.py::Schermen.test_aanpassingen_bij_de_toets", "lines": [410]}
+   ]
+  },
+  {
+   "name": "haal_weg",
+   "qualname": "haal_weg",
+   "kind": "function",
+   "lines": [151, 155],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "publicatie", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "De toets uit de map, zodat niemand ze nog opent. Is de map er niet, dan geeft dit MapWeg.",
+   "explanation": "Takes the test out.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_op_tijd", "lines": [155]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::map_van", "lines": [153]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".unlink"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::wis", "lines": [223]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_een_ander_uur_of_wachtwoord", "lines": [169]}
+   ]
+  },
+  {
+   "name": "gast",
+   "qualname": "gast",
+   "kind": "function",
+   "lines": [160, 165],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "naam", "kind": "positional", "default": null, "annotation": null},
+    {"name": "nummer", "kind": "positional", "default": null, "annotation": null},
+    {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het kind dat hier geen account heeft: voornaam en klasnummer. Kwam het hier al, dan is het dezelfde.",
+   "explanation": "A child without an account: first name and class number.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.gast",
+     "lines": [165],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.gast"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.gasten",
+     "lines": [164],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.gasten"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["int", "len", "next"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsklas.py::wie_ben_jij", "lines": [214]},
+    {"caller": "tests/test_toets_klas.py::Aanpassingen.test_wat_voorgaat", "lines": [329]},
+    {"caller": "tests/test_toets_klas.py::Gast.test_dezelfde_gast", "lines": [297, 298, 299, 300]}
+   ]
+  },
+  {
+   "name": "_werk",
+   "qualname": "_werk",
+   "kind": "function",
+   "lines": [170, 176],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "r", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Alles van deze poging, voor het .werk-bestand.",
+   "explanation": "Everything of one attempt.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen",
+     "lines": [175, 176],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::verstuur", "lines": [187]}
+   ]
+  },
+  {
+   "name": "_terug",
+   "qualname": "_terug",
+   "kind": "function",
+   "lines": [179, 180],
+   "params": [
+    {"name": "r", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "What the teacher did.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::verstuur", "lines": [187]}
+   ]
+  },
+  {
+   "name": "verstuur",
+   "qualname": "verstuur",
+   "kind": "function",
+   "lines": [183, 199],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "r", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Zet in de map wat er sinds de vorige keer veranderde: het werk van een kind op deze computer, of wat de leraar deed bij een kind van elders. False = het lukte niet, later opnieuw.",
+   "explanation": "Sends what changed.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_schrijf", "lines": [195]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_terug", "lines": [187]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_werk", "lines": [187]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::map_van", "lines": [186]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen",
+     "lines": [190],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.van_elders",
+     "lines": [186],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.van_elders"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.zet_algemeen",
+     "lines": [198],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [".hexdigest", "hashlib.sha256", "json.dumps"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::haal_op", "lines": [266]},
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::werk_bij", "lines": [240]},
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.verstuur", "lines": [65]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_de_map_is_weg", "lines": [180]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_meteen_het_resultaat", "lines": [157]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_niets_verandert_als_er_niets_nieuws_is", "lines": [272]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.werkt_verder", "lines": [111]},
+    {"caller": "tests/test_toets_klas.py::Klas.werkt", "lines": [74]}
+   ]
+  },
+  {
+   "name": "_neem_terug",
+   "qualname": "_neem_terug",
+   "kind": "function",
+   "lines": [204, 219],
+   "params": [
+    {"name": "r", "kind": "positional", "default": null, "annotation": null},
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Wat de leraar deed met het werk van een kind op deze computer: pas nu telt het hier mee.",
+   "explanation": "Applies the teacher's result on the child's computer.",
+   "calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "r.geef_vrij",
+     "lines": [217],
+     "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "r.mag_opnieuw",
+     "lines": [219],
+     "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.mag_opnieuw"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["any", "int", "str"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::werk_bij", "lines": [247]}
+   ]
+  },
+  {
+   "name": "_wacht_nog",
+   "qualname": "_wacht_nog",
+   "kind": "function",
+   "lines": [222, 226],
+   "params": [
+    {"name": "r", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Kan er voor deze poging nog iets van de leraar komen?",
+   "explanation": "Can the teacher still send something?",
+   "calls": [
+    {"target": "leeravontuur/kern/klok.py::nu", "lines": [226]},
+    {"target": "leeravontuur/kern/toetsen/afname.py::laatste_poging", "lines": [224]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["datetime.datetime.fromisoformat"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::werk_bij", "lines": [233]}
+   ]
+  },
+  {
+   "name": "werk_bij",
+   "qualname": "werk_bij",
+   "kind": "function",
+   "lines": [229, 248],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kind_id", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Op de computer van een kind: versturen wat nog niet in de map staat, en ophalen wat de leraar deed. Voor dit kind, of voor iedereen. False = de map is er niet.",
+   "explanation": "On the child's computer: send and fetch.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::alle", "lines": [232]},
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [232]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_lees", "lines": [243]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_neem_terug", "lines": [247]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_wacht_nog", "lines": [233]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::map_van", "lines": [236]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::verstuur", "lines": [240]}
+   ],
+   "unresolved_calls": [
+    {"expr": "naam", "lines": [243, 247], "candidates": [], "candidates_count": 0},
+    {
+     "expr": "opslag.van_elders",
+     "lines": [233],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.van_elders"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::open_deur", "lines": [27]},
+    {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [31]},
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::nieuwe_resultaten", "lines": [234]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_3_computers_een_map_een_lijst", "lines": [102]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_de_map_is_weg", "lines": [181, 185]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_een_nieuwe_poging", "lines": [142, 145]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_niets_verandert_als_er_niets_nieuws_is", "lines": [273]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemd_antwoord_van_de_leraar", "lines": [263]}
+   ]
+  },
+  {
+   "name": "haal_op",
+   "qualname": "haal_op",
+   "kind": "function",
+   "lines": [253, 268],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "toetsen", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Het werk van elk kind uit de map (toetsen None = van alle klastoetsen), en terugschrijven wat de leraar deed. Geeft hoeveel bestanden niet te lezen zijn; MapWeg als de map er niet is.",
+   "explanation": "On the teacher's computer: read all work, send back.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::alle", "lines": [256]},
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::van_toets", "lines": [265]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::MapWeg", "lines": [260, 267]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_lees", "lines": [262]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_neem_werk", "lines": [264]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::map_van", "lines": [256]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::verstuur", "lines": [266]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.van_elders",
+     "lines": [266],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.van_elders"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [".fullmatch", "int"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::ververs", "lines": [42]},
+    {"caller": "tests/test_toets_klas.py::DeKlas.test_vreemde_bestanden", "lines": [244, 248]},
+    {"caller": "tests/test_toets_klas.py::Klas.lijst", "lines": [78]}
+   ]
+  },
+  {
+   "name": "_neem_werk",
+   "qualname": "_neem_werk",
+   "kind": "function",
+   "lines": [271, 295],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "p", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
+    {"name": "poging", "kind": "positional", "default": null, "annotation": null},
+    {"name": "d", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Eén .werk-bestand in de databank van de leraar. False als het niet klopt: dan blijft er niets van staan.",
+   "explanation": "One work file into the database, or nothing.",
+   "calls": [
+    {"target": "leeravontuur/kern/bewaarvorm.py::Onleesbaar", "lines": [284]},
+    {"target": "leeravontuur/kern/toetsen/resultaat.py::laad", "lines": [292]},
+    {"target": "leeravontuur/kern/toetsen/toetsmap.py::_netjes", "lines": [287, 289, 291]},
+    {"target": "leeravontuur/kern/toetsen/verslag.py::regels", "lines": [292]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "opslag.algemeen",
+     "lines": [276, 277],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.algemeen"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.gast",
+     "lines": [286],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.gast"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.kind",
+     "lines": [273],
+     "candidates": [
+      "leeravontuur/kern/opslag.py::Opslag.kind",
+      "leeravontuur/terminal/schermen/winkel.py::AvatarSchermen.kind"
+     ],
+     "candidates_count": 2
+    },
+    {
+     "expr": "opslag.samen",
+     "lines": [280],
+     "candidates": [
+      "leeravontuur/kern/opslag.py::Opslag.samen",
+      "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.samen"
+     ],
+     "candidates_count": 2
+    },
+    {
+     "expr": "opslag.van_elders",
+     "lines": [274],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.van_elders"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "opslag.zet_algemeen",
+     "lines": [287, 289, 291],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_algemeen"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["int", "set"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::haal_op", "lines": [264]}
+   ]
+  },
+  {
+   "name": "_netjes",
+   "qualname": "_netjes",
+   "kind": "function",
+   "lines": [298, 303],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Dezelfde tekst, als er alleen in staat wat een scherm mag tonen. De getypte toetsen speelt niemand hier opnieuw af.",
+   "explanation": "Refuses control characters.",
+   "calls": [
+    {"target": "leeravontuur/kern/bewaarvorm.py::Onleesbaar", "lines": [302]},
+    {"target": "leeravontuur/kern/toetsen/deel.py::gewoon", "lines": [301]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["isinstance", "json.loads"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/toetsmap.py::_neem_werk", "lines": [287, 289, 291]}
+   ]
+  }
+ ]
+}

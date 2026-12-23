@@ -1,0 +1,687 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/toetsen/controles.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 203,
+ "source_sha256": "10f526ca992db8439cca4ad63949e3f4a2b3b1e6666610e4575114d0b61739f7",
+ "purpose": "The checks before publishing: what is wrong with a test, in plain language.",
+ "details": "Only a double title of a new test stops the teacher. What cannot be checked is called not checked, never good.",
+ "module_docstring": "Klopt de toets? Elke controle zegt in gewone taal wat er scheelt (werk/toetsen.md, \"De controles kijken mee\").",
+ "imports": [
+  {"module": "math", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {
+   "module": "collections",
+   "names": ["namedtuple"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "datetime",
+   "names": ["timedelta"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.rapporten",
+   "names": ["SNEL"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/rapporten.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["afdruk"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/afdruk.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["matrijs"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/matrijs.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["raming"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/raming.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/toetsen/automatisch.py",
+  "leeravontuur/kern/toetsen/ontwerp.py",
+  "leeravontuur/kern/toetsen/resultaat.py",
+  "leeravontuur/terminal/schermen/toetsbouwer.py",
+  "tests/test_toets_bouwer.py",
+  "tests/test_toets_kern.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["collections.namedtuple"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "GOED",
+   "line": 16,
+   "value_type": "Tuple",
+   "value_preview": "('goed', 'let op', 'stop', 'niet nagekeken')",
+   "explanation": "Good."
+  },
+  {
+   "name": "LET_OP",
+   "line": 16,
+   "value_type": "Tuple",
+   "value_preview": "('goed', 'let op', 'stop', 'niet nagekeken')",
+   "explanation": "Attention; the teacher decides."
+  },
+  {
+   "name": "STOP",
+   "line": 16,
+   "value_type": "Tuple",
+   "value_preview": "('goed', 'let op', 'stop', 'niet nagekeken')",
+   "explanation": "Not possible like this."
+  },
+  {
+   "name": "NIET",
+   "line": 16,
+   "value_type": "Tuple",
+   "value_preview": "('goed', 'let op', 'stop', 'niet nagekeken')",
+   "explanation": "Not checked."
+  },
+  {
+   "name": "MEEST_MINUTEN",
+   "line": 17,
+   "value_type": "Constant",
+   "value_preview": "40",
+   "explanation": "Per part."
+  },
+  {"name": "DEZE_WEEK", "line": 18, "value_type": "Constant", "value_preview": "7", "explanation": "Days."},
+  {
+   "name": "MEEST_NAMEN",
+   "line": 19,
+   "value_type": "Constant",
+   "value_preview": "3",
+   "explanation": "More children: their number."
+  },
+  {
+   "name": "IN_ORDE",
+   "line": 21,
+   "value_type": "Dict",
+   "value_preview": "{'geleerd': 'alles is al geleerd in de klas', 'geoefend': 'alles is a…",
+   "explanation": ""
+  },
+  {
+   "name": "Controle",
+   "line": 28,
+   "value_type": "Call",
+   "value_preview": "namedtuple('Controle', 'id staat regels')",
+   "explanation": "One check: id, state, messages."
+  },
+  {
+   "name": "Kind",
+   "line": 29,
+   "value_type": "Call",
+   "value_preview": "namedtuple('Kind', 'naam tijden geoefend niet_geleerd gezien')",
+   "explanation": "What the checks know about a child."
+  }
+ ],
+ "registries": [],
+ "classes": [],
+ "functions": [
+  {
+   "name": "kind_van",
+   "qualname": "kind_van",
+   "kind": "function",
+   "lines": [34, 46],
+   "params": [
+    {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kind", "kind": "positional", "default": null, "annotation": null},
+    {"name": "regels", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Wat de controles over dit kind moeten weten, voor de onderwerpen in regels: tijden {(vaardigheid, maat): minuten per vraag}, geoefend {(vaardigheid, maat)}, niet_geleerd {menu-ids} en gezien {sleutels van de vragen van deze week}.",
+   "explanation": "What the checks need about a child: own times, practised topics, not learned yet, questions of this week.",
+   "calls": [
+    {"target": "leeravontuur/kern/klok.py::nu", "lines": [38]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::maat_van", "lines": [41]},
+    {"target": "leeravontuur/kern/toetsen/raming.py::eigen_tijd", "lines": [44]}
+   ],
+   "unresolved_calls": [
+    {"expr": "Kind", "lines": [46], "candidates": [], "candidates_count": 0},
+    {
+     "expr": "opslag.antwoorden",
+     "lines": [39],
+     "candidates": [
+      "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
+      "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+      "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+     ],
+     "candidates_count": 3
+    },
+    {
+     "expr": "opslag.instellingen_van",
+     "lines": [46],
+     "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": [".date", ".isoformat", "datetime.timedelta", "set"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/automatisch.py::kies", "lines": [37]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.ververs", "lines": [58]},
+    {"caller": "tests/test_toets_kern.py::DeControles.test_wat_een_kind_deed", "lines": [395, 403]}
+   ]
+  },
+  {
+   "name": "controleer",
+   "qualname": "controleer",
+   "kind": "function",
+   "lines": [51, 61],
+   "params": [
+    {"name": "matrijs", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kinderen", "kind": "positional", "default": "()", "annotation": null},
+    {"name": "toets", "kind": "positional", "default": "None", "annotation": null},
+    {"name": "titels", "kind": "positional", "default": "()", "annotation": null},
+    {"name": "nieuw", "kind": "positional", "default": "True", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Alle controles, in de volgorde van het plan. toets = de gemaakte vragen (nog geen: die controles heten niet nagekeken), titels = de titels die hier al bestaan, nieuw = False voor een geïmporteerde toets.",
+   "explanation": "All checks in the order of the plan.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/controles.py::_duur", "lines": [57]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_geleerd", "lines": [55]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_genoeg", "lines": [55]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_geoefend", "lines": [55]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_getypt", "lines": [56]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_gezien", "lines": [61]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_makkelijk", "lines": [56]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_titel", "lines": [61]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_verdeling", "lines": [56]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_verschillend", "lines": [58, 59]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.controleer", "lines": [200]},
+    {"caller": "tests/test_toets_kern.py::DeControles.staat", "lines": [327]},
+    {"caller": "tests/test_toets_kern.py::DeControles.test_een_goede_toets", "lines": [332]}
+   ]
+  },
+  {
+   "name": "verslag",
+   "qualname": "verslag",
+   "kind": "function",
+   "lines": [64, 69],
+   "params": [
+    {"name": "controles", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "[(staat, tekst)] voor het overzicht: eerst wat er scheelt, dan wat in orde is.",
+   "explanation": "(state, text) for the overview: problems first.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["any"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.regels", "lines": [408]},
+    {"caller": "tests/test_toets_bouwer.py::Kern.test_het_overzicht_zegt_wat_scheelt", "lines": [200, 205]}
+   ]
+  },
+  {
+   "name": "_staat",
+   "qualname": "_staat",
+   "kind": "function",
+   "lines": [72, 73],
+   "params": [
+    {"name": "id_", "kind": "positional", "default": null, "annotation": null},
+    {"name": "fout", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Good, or attention with the messages.",
+   "calls": [],
+   "unresolved_calls": [
+    {"expr": "Controle", "lines": [73], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": ["tuple"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_duur", "lines": [167, 170]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_genoeg", "lines": [129]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_getypt", "lines": [160]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_gezien", "lines": [190]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_makkelijk", "lines": [145, 147]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_per_onderwerp", "lines": [90]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_titel", "lines": [199]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verdeling", "lines": [138, 139]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verschillend", "lines": [180]}
+   ]
+  },
+  {
+   "name": "_wie",
+   "qualname": "_wie",
+   "kind": "function",
+   "lines": [76, 79],
+   "params": [
+    {"name": "kinderen", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(\"Mila\", False) of (\"Mila en Tom\", True): wie, en of het meervoud is.",
+   "explanation": "Names of children (or their number) and whether it is plural.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::opsomming", "lines": [79]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_per_onderwerp", "lines": [88]}
+   ]
+  },
+  {
+   "name": "_per_onderwerp",
+   "qualname": "_per_onderwerp",
+   "kind": "function",
+   "lines": [82, 90],
+   "params": [
+    {"name": "id_", "kind": "positional", "default": null, "annotation": null},
+    {"name": "regels", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kinderen", "kind": "positional", "default": null, "annotation": null},
+    {"name": "mist", "kind": "positional", "default": null, "annotation": null},
+    {"name": "een", "kind": "positional", "default": null, "annotation": null},
+    {"name": "meer", "kind": "positional", "default": null, "annotation": null},
+    {"name": "einde", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "One message per topic with the children who miss something.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/controles.py::_staat", "lines": [90]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_wie", "lines": [88]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [89]}
+   ],
+   "unresolved_calls": [
+    {"expr": "Controle", "lines": [84], "candidates": [], "candidates_count": 0},
+    {"expr": "mist", "lines": [87], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_geleerd", "lines": [94]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_geoefend", "lines": [100]}
+   ]
+  },
+  {
+   "name": "_geleerd",
+   "qualname": "_geleerd",
+   "kind": "function",
+   "lines": [93, 95],
+   "params": [
+    {"name": "regels", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kinderen", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Learned in class?",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/controles.py::_per_onderwerp", "lines": [94]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::controleer", "lines": [55]}
+   ]
+  },
+  {
+   "name": "_geoefend",
+   "qualname": "_geoefend",
+   "kind": "function",
+   "lines": [98, 102],
+   "params": [
+    {"name": "regels", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kinderen", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Wie het nog niet leerde, staat al bij de vorige controle.",
+   "explanation": "Practised before?",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/controles.py::_per_onderwerp", "lines": [100]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::controleer", "lines": [55]}
+   ]
+  },
+  {
+   "name": "groep_van",
+   "qualname": "groep_van",
+   "kind": "function",
+   "lines": [105, 106],
+   "params": [
+    {"name": "matrijs", "kind": "positional", "default": null, "annotation": null},
+    {"name": "regel", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The topic, or the domain in an exam.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [106]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [113]},
+    {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.groepen", "lines": [100]}
+   ]
+  },
+  {
+   "name": "groepen",
+   "qualname": "groepen",
+   "kind": "function",
+   "lines": [109, 123],
+   "params": [
+    {"name": "matrijs", "kind": "positional", "default": null, "annotation": null},
+    {"name": "toets", "kind": "positional", "default": "None", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "[(naam, losse vragen, [vragen per tekst])] waarover de toets iets zegt: per onderwerp (examen: per domein).",
+   "explanation": "Questions per topic, or per domain in an exam.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/controles.py::groep_van", "lines": [113]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [118]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::vragen_per_tekst", "lines": [120]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["enumerate", "len", "sum"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_duur", "lines": [168]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_genoeg", "lines": [128]},
+    {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.groepen", "lines": [102]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zegt", "lines": [282]}
+   ]
+  },
+  {
+   "name": "_genoeg",
+   "qualname": "_genoeg",
+   "kind": "function",
+   "lines": [126, 129],
+   "params": [
+    {"name": "matrijs", "kind": "positional", "default": null, "annotation": null},
+    {"name": "toets", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Enough questions to say something?",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/controles.py::_staat", "lines": [129]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_vragen", "lines": [127]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [128]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::oordeel", "lines": [128]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["sum"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::controleer", "lines": [55]}
+   ]
+  },
+  {
+   "name": "_verdeling",
+   "qualname": "_verdeling",
+   "kind": "function",
+   "lines": [132, 139],
+   "params": [
+    {"name": "matrijs", "kind": "positional", "default": null, "annotation": null},
+    {"name": "regels", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "About 1 in 4 Makkelijk?",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/controles.py::_staat", "lines": [138, 139]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_vragen", "lines": [139]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::een_op_vier", "lines": [135]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [133]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::niveaus", "lines": [133]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["abs", "dict", "len", "max", "sum"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::controleer", "lines": [56]}
+   ]
+  },
+  {
+   "name": "_makkelijk",
+   "qualname": "_makkelijk",
+   "kind": "function",
+   "lines": [142, 148],
+   "params": [
+    {"name": "matrijs", "kind": "positional", "default": null, "annotation": null},
+    {"name": "regels", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Topics without Makkelijk.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/controles.py::_staat", "lines": [145, 147]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [143]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [143]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::niveaus", "lines": [143]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::opsomming", "lines": [147]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["len"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::controleer", "lines": [56]}
+   ]
+  },
+  {
+   "name": "_getypt",
+   "qualname": "_getypt",
+   "kind": "function",
+   "lines": [151, 160],
+   "params": [
+    {"name": "matrijs", "kind": "positional", "default": null, "annotation": null},
+    {"name": "toets", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Not only multiple choice where typing exists?",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/controles.py::_staat", "lines": [160]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::heeft_getypt", "lines": [157]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_meerkeuze", "lines": [158]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [159]}
+   ],
+   "unresolved_calls": [
+    {"expr": "Controle", "lines": [153], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": ["all", "any", "enumerate"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::controleer", "lines": [56]}
+   ]
+  },
+  {
+   "name": "_duur",
+   "qualname": "_duur",
+   "kind": "function",
+   "lines": [163, 171],
+   "params": [
+    {"name": "matrijs", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kinderen", "kind": "positional", "default": null, "annotation": null},
+    {"name": "toets", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "At most 40 minutes per part?",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/controles.py::_staat", "lines": [167, 170]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_vragen", "lines": [171]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::groepen", "lines": [168]},
+    {"target": "leeravontuur/kern/toetsen/raming.py::minuten", "lines": [170]},
+    {"target": "leeravontuur/kern/toetsen/raming.py::van_matrijs", "lines": [164]},
+    {"target": "leeravontuur/kern/toetsen/raming.py::van_toets", "lines": [164]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["math.ceil", "sum"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::controleer", "lines": [57]}
+   ]
+  },
+  {
+   "name": "_verschillend",
+   "qualname": "_verschillend",
+   "kind": "function",
+   "lines": [174, 180],
+   "params": [
+    {"name": "id_", "kind": "positional", "default": null, "annotation": null},
+    {"name": "matrijs", "kind": "positional", "default": null, "annotation": null},
+    {"name": "keer", "kind": "positional", "default": null, "annotation": null},
+    {"name": "zin", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Enough different questions, for this test or also for a variant B?",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/controles.py::_staat", "lines": [180]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::is_tekst", "lines": [179]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [179]},
+    {"target": "leeravontuur/kern/toetsen/matrijs.py::tekort", "lines": [177]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::controleer", "lines": [58, 59]}
+   ]
+  },
+  {
+   "name": "_gezien",
+   "qualname": "_gezien",
+   "kind": "function",
+   "lines": [183, 190],
+   "params": [
+    {"name": "toets", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kinderen", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Questions a child already got this week.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/controles.py::_staat", "lines": [190]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_vragen", "lines": [189]}
+   ],
+   "unresolved_calls": [
+    {"expr": "Controle", "lines": [185], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": ["sum"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::controleer", "lines": [61]}
+   ]
+  },
+  {
+   "name": "_titel",
+   "qualname": "_titel",
+   "kind": "function",
+   "lines": [193, 199],
+   "params": [
+    {"name": "matrijs", "kind": "positional", "default": null, "annotation": null},
+    {"name": "titels", "kind": "positional", "default": null, "annotation": null},
+    {"name": "nieuw", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A new test needs a unique title; an imported one keeps its own.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/afdruk.py::nette_titel", "lines": [194, 197]},
+    {"target": "leeravontuur/kern/toetsen/controles.py::_staat", "lines": [199]}
+   ],
+   "unresolved_calls": [
+    {"expr": "Controle", "lines": [196, 198], "candidates": [], "candidates_count": 0}
+   ],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::controleer", "lines": [61]}
+   ]
+  },
+  {
+   "name": "_vragen",
+   "qualname": "_vragen",
+   "kind": "function",
+   "lines": [202, 203],
+   "params": [
+    {"name": "n", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "\"1 vraag\" or \"n vragen\".",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_duur", "lines": [171]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_genoeg", "lines": [127]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_gezien", "lines": [189]},
+    {"caller": "leeravontuur/kern/toetsen/controles.py::_verdeling", "lines": [139]}
+   ]
+  }
+ ]
+}

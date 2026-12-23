@@ -162,6 +162,19 @@ Op een kopie van je gegevens, of op een computer zonder Leeravontuur.
 - [ ] **Een bestaande installatie:** je kinderen, punten en rapporten zijn er nog. Het wachtwoord wordt eerst gevraagd.
 - [ ] **Een uitdaging** (1.0.11): maak 20 vragen van één domein op Heel moeilijk (minstens 17 juist) en een reeks af:
   ★ Voor jou toont een uitdaging. ▶ Verder gaat gewoon door met de vorige oefening.
+- [ ] **Een toets maken** (1.29.0): start *Leeravontuur Toetsen* › *Voor de leraar* › *Nieuwe toets*. Lukt het in 5 minuten, zonder uitleg? Kijk bij het
+  nakijken of de uitwerking klopt, wissel een vraag, en doe de proefrit. Open de toets daarna als kind met het ID.
+- [ ] **Automatisch een toets** (1.34.0): kies het testkind, *Automatisch*, Wiskunde, 30 minuten. Kloppen de onderwerpen met wat het nu nodig heeft?
+- [ ] **Een toets in de klas** (1.32.0): 2 of 3 computers met dezelfde toetsmap (een gedeelde map, daarna een USB-stick). Zet een toets klaar, laat een kind met
+  account en een zonder ze maken, geef vrij en start het programma van het kind opnieuw. Trek ook eens de stick of het netwerk uit. Later: op echte
+  schoolcomputers.
+- [ ] **De andere aanpassingen** (1.33.0): zet bij een kind alles aan. Komt er een pauze na een deel, staat er lucht in een leestekst, en krijgt een kleine
+  spelfout bij Frans een **?** in het verslag?
+- [ ] **Meer tijd** (1.32.0): zet bij een kind 25 % meer tijd. Krijgt het in een toets de juiste minuten, en staat het in het verslag?
+- [ ] **Een toets delen** (1.31.0): kopieer de deelcode op de ene computer, mail ze, en open ze op de andere (Linux en Windows). Is het ID hetzelfde? Doe het ook
+  met een toetsbestand.
+- [ ] **De resultaten van een toets** (1.30.0): maak een toets als kind, met een pauze (`F9`) en één keer het venster dicht. Vind je in *Resultaten* elke
+  pauze en reden terug? Reken een antwoord half goed, geef vrij, en kijk als kind wat je ziet bij de start.
 - [ ] **De korte check** (1.0.11): zet de datum van de computer 6 weken vooruit na een instaptoets en minstens 8 vragen in
   een domein: ★ Voor jou toont bovenaan "Korte check". Zet de datum daarna terug.
 - [ ] **Gebruik** (1.0.10, ook in de Windows-`.exe`): oefen enkele minuten als kind en sluit het venster met het kruisje.

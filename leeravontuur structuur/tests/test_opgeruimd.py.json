@@ -3,8 +3,8 @@
  "path": "tests/test_opgeruimd.py",
  "kind": "test",
  "layer": "tests",
- "lines": 81,
- "source_sha256": "183492f7b79473bf9289d4066f71889d3a414f04d25ed9833b34c6d273ef68c3",
+ "lines": 84,
+ "source_sha256": "49909de9168759c05155070c656f50299af47ad70ca5dc78354b2597de9518d0",
  "purpose": "Guards against dead code: every function, class, constant and import must be used somewhere.",
  "details": "Only the standard library (ast). MAG lists the few names that exist for tests and tools; `_<soort>` methods count as used when the kind occurs in the data.",
  "module_docstring": "Geen dode code: elke functie, klasse en constante van het programma wordt ergens gebruikt, en elke import ook. En geen kopieën van een functie. Alleen de standaardbibliotheek (dus geen pyflakes nodig).",
@@ -21,7 +21,7 @@
    "scope": "module",
    "calls": [],
    "unresolved_calls": [],
-   "external_calls": [".glob", ".read_text", ".resolve", ".rglob", "pathlib.Path", "sorted", "unittest.main"],
+   "external_calls": [".glob", ".read_text", ".resolve", ".rglob", "pathlib.Path", "set", "sorted", "unittest.main"],
    "dynamic": []
   }
  ],
@@ -54,9 +54,10 @@
    "value_preview": "{'maak_code', 'maak_sleutel', 'lijn_rond', 'NepKlokvenster', 'JAREN',…",
    "explanation": "Names only tests and tools use."
   },
+  {"name": "WACHT", "line": 18, "value_type": "Call", "value_preview": "set()", "explanation": ""},
   {
    "name": "LADEN",
-   "line": 17,
+   "line": 19,
    "value_type": "Tuple",
    "value_preview": "('catalogus.py',)",
    "explanation": "Files whose imports register topics."
@@ -67,7 +68,7 @@
   {
    "name": "TestOpgeruimd",
    "qualname": "TestOpgeruimd",
-   "lines": [51, 77],
+   "lines": [53, 80],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -79,7 +80,7 @@
      "name": "test_alles_wordt_gebruikt",
      "qualname": "TestOpgeruimd.test_alles_wordt_gebruikt",
      "kind": "method",
-     "lines": [52, 57],
+     "lines": [54, 60],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -88,12 +89,12 @@
      "docstring": "",
      "explanation": "Nothing in the program is defined without being used.",
      "calls": [
-      {"target": "tests/test_opgeruimd.py::gemaakt", "lines": [55]},
-      {"target": "tests/test_opgeruimd.py::namen", "lines": [53]},
-      {"target": "tests/test_opgeruimd.py::soorten_van_leerlijnen", "lines": [54]}
+      {"target": "tests/test_opgeruimd.py::gemaakt", "lines": [57]},
+      {"target": "tests/test_opgeruimd.py::namen", "lines": [55]},
+      {"target": "tests/test_opgeruimd.py::soorten_van_leerlijnen", "lines": [56]}
      ],
      "unresolved_calls": [],
-     "external_calls": [".assertEqual", "ast.parse", "collections.Counter"],
+     "external_calls": [".assertEqual", "ast.parse", "collections.Counter", "set"],
      "dynamic": [],
      "called_by": []
     },
@@ -101,7 +102,7 @@
      "name": "test_geen_kopieen",
      "qualname": "TestOpgeruimd.test_geen_kopieen",
      "kind": "method",
-     "lines": [59, 68],
+     "lines": [62, 71],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -129,7 +130,7 @@
      "name": "test_de_uitzonderingen_zijn_nodig",
      "qualname": "TestOpgeruimd.test_de_uitzonderingen_zijn_nodig",
      "kind": "method",
-     "lines": [70, 72],
+     "lines": [73, 75],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -138,7 +139,7 @@
      "docstring": "",
      "explanation": "Every exception is really used by a test or tool.",
      "calls": [
-      {"target": "tests/test_opgeruimd.py::namen", "lines": [71]}
+      {"target": "tests/test_opgeruimd.py::namen", "lines": [74]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", "set"],
@@ -149,7 +150,7 @@
      "name": "test_elke_import_wordt_gebruikt",
      "qualname": "TestOpgeruimd.test_elke_import_wordt_gebruikt",
      "kind": "method",
-     "lines": [74, 77],
+     "lines": [77, 80],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -158,7 +159,7 @@
      "docstring": "",
      "explanation": "No unused imports.",
      "calls": [
-      {"target": "tests/test_opgeruimd.py::ongebruikte_imports", "lines": [76]}
+      {"target": "tests/test_opgeruimd.py::ongebruikte_imports", "lines": [79]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -173,7 +174,7 @@
    "name": "namen",
    "qualname": "namen",
    "kind": "function",
-   "lines": [20, 21],
+   "lines": [22, 23],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -186,16 +187,16 @@
    "external_calls": ["re.findall"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_opgeruimd.py::TestOpgeruimd.test_alles_wordt_gebruikt", "lines": [53]},
-    {"caller": "tests/test_opgeruimd.py::TestOpgeruimd.test_de_uitzonderingen_zijn_nodig", "lines": [71]},
-    {"caller": "tests/test_opgeruimd.py::soorten_van_leerlijnen", "lines": [37]}
+    {"caller": "tests/test_opgeruimd.py::TestOpgeruimd.test_alles_wordt_gebruikt", "lines": [55]},
+    {"caller": "tests/test_opgeruimd.py::TestOpgeruimd.test_de_uitzonderingen_zijn_nodig", "lines": [74]},
+    {"caller": "tests/test_opgeruimd.py::soorten_van_leerlijnen", "lines": [39]}
    ]
   },
   {
    "name": "gemaakt",
    "qualname": "gemaakt",
    "kind": "function",
-   "lines": [24, 31],
+   "lines": [26, 33],
    "params": [
     {"name": "boom", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -208,34 +209,34 @@
    "external_calls": ["ast.walk", "isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_opgeruimd.py::TestOpgeruimd.test_alles_wordt_gebruikt", "lines": [55]}
+    {"caller": "tests/test_opgeruimd.py::TestOpgeruimd.test_alles_wordt_gebruikt", "lines": [57]}
    ]
   },
   {
    "name": "soorten_van_leerlijnen",
    "qualname": "soorten_van_leerlijnen",
    "kind": "function",
-   "lines": [34, 37],
+   "lines": [36, 39],
    "params": [],
    "returns": null,
    "decorators": [],
    "docstring": "`_<soort>` wordt gemaakt uit een soort in de data of in een lijst (getattr): die naam telt als gebruikt.",
    "explanation": "Method names built from a kind (getattr).",
    "calls": [
-    {"target": "tests/test_opgeruimd.py::namen", "lines": [37]}
+    {"target": "tests/test_opgeruimd.py::namen", "lines": [39]}
    ],
    "unresolved_calls": [],
    "external_calls": [".read_text", ".rglob", "re.findall", "set"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_opgeruimd.py::TestOpgeruimd.test_alles_wordt_gebruikt", "lines": [54]}
+    {"caller": "tests/test_opgeruimd.py::TestOpgeruimd.test_alles_wordt_gebruikt", "lines": [56]}
    ]
   },
   {
    "name": "ongebruikte_imports",
    "qualname": "ongebruikte_imports",
    "kind": "function",
-   "lines": [40, 48],
+   "lines": [42, 50],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -248,7 +249,7 @@
    "external_calls": ["ast.parse", "ast.walk", "collections.Counter", "isinstance"],
    "dynamic": [],
    "called_by": [
-    {"caller": "tests/test_opgeruimd.py::TestOpgeruimd.test_elke_import_wordt_gebruikt", "lines": [76]}
+    {"caller": "tests/test_opgeruimd.py::TestOpgeruimd.test_elke_import_wordt_gebruikt", "lines": [79]}
    ]
   }
  ]

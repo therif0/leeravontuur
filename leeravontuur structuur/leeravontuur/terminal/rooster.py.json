@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/rooster.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 668,
- "source_sha256": "e7de577136bc918478269a0e608e7ebabc57274df02793c0f905864eeaf3ded1",
+ "lines": 677,
+ "source_sha256": "ca6c3b1a794edc1af53a8439c960ec7a1818c1f14293b1b7bcdfacb17f83d6d8",
  "purpose": "Input objects for column arithmetic ('rooster') and long division step by step ('staart').",
  "details": "RoosterInvoer lets the child fill the cells of a column sum (add, subtract, multiply, with a carry row, typing direction, decimal comma, place-value letters E T H); StaartInvoer builds a long division by answering one small question per step (divide, multiply, subtract, bring down), with two attempts per step. Both follow the input-object protocol (hoogte, knoppen, teken, toets, hulp, rijen; attributes melding, melding_rol, fouten, diagnose, cursor_pos, hint) and check themselves (geen_tweede_kans) step by step; the Oefenaar only checks the final answer, uses `fouten` and diagnose, and in tests the rows via rijen(). The sums come from kern models (v.model: a Rooster or Staartdeling object); the explanations come from the topic (o.kolom_hulp, o.stap_fout). terminal/beta.py draws the same objects in a bordered panel (in_vak).",
  "module_docstring": "Invullen in een rooster (cijferen onder elkaar) en de staartdeling stap voor stap.",
@@ -62,24 +62,18 @@
   },
   {
    "name": "INVOER",
-   "line": 668,
+   "line": 677,
    "value_type": "Dict",
    "value_preview": "{'rooster': RoosterInvoer, 'staart': StaartInvoer}",
    "explanation": "See registries."
   }
  ],
- "registries": [
-  {
-   "name": "INVOER",
-   "line": 350,
-   "description": "Maps answer types 'rooster' and 'staart' to RoosterInvoer and StaartInvoer; merged into terminal/oefenaar.py's INVOER (and used by terminal/beta.py through that table)."
-  }
- ],
+ "registries": [],
  "classes": [
   {
    "name": "RoosterInvoer",
    "qualname": "RoosterInvoer",
-   "lines": [19, 303],
+   "lines": [19, 307],
    "bases": ["Plaats"],
    "decorators": [],
    "docstring": "",
@@ -99,8 +93,8 @@
     {"name": "niveau", "line": 36, "scope": "instance", "value_preview": null},
     {"name": "verlaten", "line": 37, "scope": "instance", "value_preview": null},
     {"name": "onth_fout", "line": 38, "scope": "instance", "value_preview": null},
-    {"name": "melding", "line": 206, "scope": "instance", "value_preview": null},
-    {"name": "melding_rol", "line": 207, "scope": "instance", "value_preview": null}
+    {"name": "melding", "line": 210, "scope": "instance", "value_preview": null},
+    {"name": "melding_rol", "line": 211, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "tests/test_cijferen.py::TestMaalHulp.rooster", "lines": [256]},
@@ -177,10 +171,30 @@
      "called_by": []
     },
     {
+     "name": "zet_stil",
+     "qualname": "RoosterInvoer.zet_stil",
+     "kind": "method",
+     "lines": [46, 48],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Silent for a test: no sign of right or wrong.",
+     "calls": [
+      {"target": "leeravontuur/terminal/invoer.py::Plaats.zet_stil", "lines": [47]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "maal",
      "qualname": "RoosterInvoer.maal",
      "kind": "method",
-     "lines": [46, 48],
+     "lines": [50, 52],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -193,9 +207,9 @@
      "external_calls": ["hasattr"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer._toets", "lines": [224]},
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.hulp", "lines": [292]},
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.nieuwe_rij", "lines": [185]},
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer._toets", "lines": [228]},
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.hulp", "lines": [296]},
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.nieuwe_rij", "lines": [189]},
       {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.zet_niveau", "lines": [43]}
      ]
     },
@@ -203,7 +217,7 @@
      "name": "hoogte",
      "qualname": "RoosterInvoer.hoogte",
      "kind": "method",
-     "lines": [51, 53],
+     "lines": [55, 57],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nagekeken", "kind": "positional", "default": "False", "annotation": null}
@@ -213,7 +227,7 @@
      "docstring": "",
      "explanation": "Height in rows: the optional place-value row, the carry row, the given numbers, the line, the rows to fill in (plus the '+' line when there are several).",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.boven", "lines": [53]}
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.boven", "lines": [57]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
@@ -224,7 +238,7 @@
      "name": "boven",
      "qualname": "RoosterInvoer.boven",
      "kind": "method",
-     "lines": [55, 57],
+     "lines": [59, 61],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -233,21 +247,21 @@
      "docstring": "In een vak staat de rij E T H … binnen de hoogte van het object (op de gewone schermen erboven).",
      "explanation": "Rows needed above for the place-value letters when drawn inside a panel (1) or 0 on the normal screens.",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.toont_plaatswaarden", "lines": [57]}
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.toont_plaatswaarden", "lines": [61]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.hoogte", "lines": [53]},
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.teken", "lines": [87]}
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.hoogte", "lines": [57]},
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.teken", "lines": [91]}
      ]
     },
     {
      "name": "randtekst",
      "qualname": "RoosterInvoer.randtekst",
      "kind": "method",
-     "lines": [59, 60],
+     "lines": [63, 64],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -265,7 +279,7 @@
      "name": "rij_y",
      "qualname": "RoosterInvoer.rij_y",
      "kind": "method",
-     "lines": [62, 68],
+     "lines": [66, 72],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "y", "kind": "positional", "default": null, "annotation": null}
@@ -279,14 +293,14 @@
      "external_calls": ["len", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.teken", "lines": [88]}
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.teken", "lines": [92]}
      ]
     },
     {
      "name": "toont_plaatswaarden",
      "qualname": "RoosterInvoer.toont_plaatswaarden",
      "kind": "method",
-     "lines": [70, 71],
+     "lines": [74, 75],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -298,7 +312,7 @@
      "unresolved_calls": [
       {
        "expr": "self.r.plaatswaarden_kloppen",
-       "lines": [71],
+       "lines": [75],
        "candidates": ["leeravontuur/kern/modellen.py::Rooster.plaatswaarden_kloppen"],
        "candidates_count": 1
       }
@@ -306,16 +320,16 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.boven", "lines": [57]},
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.teken", "lines": [92]},
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.x", "lines": [74]}
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.boven", "lines": [61]},
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.teken", "lines": [96]},
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.x", "lines": [78]}
      ]
     },
     {
      "name": "x",
      "qualname": "RoosterInvoer.x",
      "kind": "method",
-     "lines": [73, 74],
+     "lines": [77, 78],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kol", "kind": "positional", "default": null, "annotation": null}
@@ -325,7 +339,7 @@
      "docstring": "",
      "explanation": "Screen column of a grid column (a little wider with place-value letters).",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.toont_plaatswaarden", "lines": [74]}
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.toont_plaatswaarden", "lines": [78]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -333,16 +347,16 @@
      "called_by": [
       {
        "caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.teken",
-       "lines": [90, 108, 110, 118, 120, 139, 141, 143, 146]
+       "lines": [94, 112, 114, 122, 124, 143, 145, 147, 150]
       },
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.teken_plaatswaarden", "lines": [158]}
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.teken_plaatswaarden", "lines": [162]}
      ]
     },
     {
      "name": "knoppen",
      "qualname": "RoosterInvoer.knoppen",
      "kind": "method",
-     "lines": [76, 82],
+     "lines": [80, 86],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -354,7 +368,7 @@
      "unresolved_calls": [
       {
        "expr": "self.r.plaatswaarden_kloppen",
-       "lines": [80],
+       "lines": [84],
        "candidates": ["leeravontuur/kern/modellen.py::Rooster.plaatswaarden_kloppen"],
        "candidates_count": 1
       }
@@ -367,7 +381,7 @@
      "name": "teken",
      "qualname": "RoosterInvoer.teken",
      "kind": "method",
-     "lines": [85, 151],
+     "lines": [89, 155],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -380,19 +394,19 @@
      "docstring": "",
      "explanation": "Draws the sum: place-value letters, the carry row, the given numbers with the operator, the line, the answer rows with cells (and a '+' line) and the decimal comma; highlights the digits that matter for the current cell when a tip is shown; registers click zones for cells and comma positions; marks the answer row right or wrong after checking.",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.boven", "lines": [87]},
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.rij_y", "lines": [88]},
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.teken_plaatswaarden", "lines": [93]},
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.toont_plaatswaarden", "lines": [92]},
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.boven", "lines": [91]},
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.rij_y", "lines": [92]},
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.teken_plaatswaarden", "lines": [97]},
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.toont_plaatswaarden", "lines": [96]},
       {
        "target": "leeravontuur/terminal/rooster.py::RoosterInvoer.x",
-       "lines": [90, 108, 110, 118, 120, 139, 141, 143, 146]
+       "lines": [94, 112, 114, 122, 124, 143, 145, 147, 150]
       }
      ],
      "unresolved_calls": [
       {
        "expr": "r.plaats",
-       "lines": [116],
+       "lines": [120],
        "candidates": [
         "leeravontuur/kern/modellen.py::Rooster.plaats",
         "leeravontuur/terminal/invoer.py::Plaats.plaats",
@@ -403,19 +417,19 @@
       },
       {
        "expr": "r.vaste_komma",
-       "lines": [144],
+       "lines": [148],
        "candidates": ["leeravontuur/kern/modellen.py::Rooster.vaste_komma"],
        "candidates_count": 1
       },
       {
        "expr": "s.put",
-       "lines": [108, 112, 118, 120, 122, 123, 127, 128, 139, 146, 148, 151],
+       "lines": [112, 116, 122, 124, 126, 127, 131, 132, 143, 150, 152, 155],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.zones.voeg",
-       "lines": [110, 141, 143],
+       "lines": [114, 145, 147],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -433,7 +447,7 @@
      "name": "teken_plaatswaarden",
      "qualname": "RoosterInvoer.teken_plaatswaarden",
      "kind": "method",
-     "lines": [153, 164],
+     "lines": [157, 168],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -446,18 +460,18 @@
      "docstring": "De rij E T H … boven de kolommen (#18); de letter van je kolom licht op, erachter wat ze betekent.",
      "explanation": "Draws the letters E T H ... above the columns, with the column of the cursor lit and a note 'je staat bij de ...' if there is room.",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.x", "lines": [158]}
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.x", "lines": [162]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [158, 164],
+       "lines": [162, 168],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "self.r.plaats_naam",
-       "lines": [156, 160],
+       "lines": [160, 164],
        "candidates": ["leeravontuur/kern/modellen.py::Rooster.plaats_naam"],
        "candidates_count": 1
       }
@@ -465,14 +479,14 @@
      "external_calls": ["len", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.teken", "lines": [93]}
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.teken", "lines": [97]}
      ]
     },
     {
      "name": "rijen_lijst",
      "qualname": "RoosterInvoer.rijen_lijst",
      "kind": "method",
-     "lines": [167, 168],
+     "lines": [171, 172],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -485,14 +499,14 @@
      "external_calls": ["len", "list", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer._toets", "lines": [237, 241]}
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer._toets", "lines": [241, 245]}
      ]
     },
     {
      "name": "stap",
      "qualname": "RoosterInvoer.stap",
      "kind": "method",
-     "lines": [170, 173],
+     "lines": [174, 177],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "richting", "kind": "positional", "default": null, "annotation": null}
@@ -506,14 +520,14 @@
      "external_calls": ["max", "min"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer._toets", "lines": [246, 252, 281]}
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer._toets", "lines": [250, 256, 285]}
      ]
     },
     {
      "name": "toets",
      "qualname": "RoosterInvoer.toets",
      "kind": "method",
-     "lines": [175, 180],
+     "lines": [179, 184],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -523,8 +537,8 @@
      "docstring": "",
      "explanation": "Clicks move the cursor or set the comma; Enter reads the answer row (message if it cannot be read) and returns (text, number); arrows, Tab (next row, rightmost column), Backspace, Space/Delete, 'r' (flip direction), 'p' (place values, with messages), ',' (place the comma in the last row), digits (fill a cell and advance; in the carry row stay in the column).",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer._toets", "lines": [177]},
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.nieuwe_rij", "lines": [179]}
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer._toets", "lines": [181]},
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.nieuwe_rij", "lines": [183]}
      ],
      "unresolved_calls": [],
      "external_calls": ["isinstance"],
@@ -535,7 +549,7 @@
      "name": "nieuwe_rij",
      "qualname": "RoosterInvoer.nieuwe_rij",
      "kind": "method",
-     "lines": [182, 200],
+     "lines": [186, 204],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "van", "kind": "positional", "default": null, "annotation": null},
@@ -546,13 +560,13 @@
      "docstring": "Na een rijwissel bij × (#19): de verlaten maalrij onthouden (F1 kijkt ze na); op Makkelijk schuift een lege rij 2 vanzelf op, en wie naar de uitkomst gaat, krijgt de onthouden-rij nagekeken.",
      "explanation": "After a row change in ×: remembers the left row for F1; on Makkelijk an empty row 2 shifts, and going to the result checks the carry row.",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.kijk_onthouden", "lines": [200]},
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.maal", "lines": [185]}
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.kijk_onthouden", "lines": [204]},
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.maal", "lines": [189]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.o.opschuiven",
-       "lines": [198],
+       "lines": [202],
        "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.opschuiven"],
        "candidates_count": 1
       }
@@ -560,14 +574,14 @@
      "external_calls": ["len", "max", "range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.toets", "lines": [179]}
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.toets", "lines": [183]}
      ]
     },
     {
      "name": "kijk_onthouden",
      "qualname": "RoosterInvoer.kijk_onthouden",
      "kind": "method",
-     "lines": [202, 208],
+     "lines": [206, 212],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -579,7 +593,7 @@
      "unresolved_calls": [
       {
        "expr": "self.o.onthouden_fout",
-       "lines": [204],
+       "lines": [208],
        "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.onthouden_fout"],
        "candidates_count": 1
       }
@@ -587,15 +601,15 @@
      "external_calls": ["bool"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer._toets", "lines": [226]},
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.nieuwe_rij", "lines": [200]}
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer._toets", "lines": [230]},
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.nieuwe_rij", "lines": [204]}
      ]
     },
     {
      "name": "_toets",
      "qualname": "RoosterInvoer._toets",
      "kind": "method",
-     "lines": [210, 285],
+     "lines": [214, 289],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -605,18 +619,18 @@
      "docstring": "",
      "explanation": "Handles a key or click in the grid (carry row or cell rows).",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [229]},
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.kijk_onthouden", "lines": [226]},
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.maal", "lines": [224]},
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.rijen_lijst", "lines": [237, 241]},
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.stap", "lines": [246, 252, 281]},
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.zet_komma", "lines": [217, 267]}
+      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [233]},
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.kijk_onthouden", "lines": [230]},
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.maal", "lines": [228]},
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.rijen_lijst", "lines": [241, 245]},
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.stap", "lines": [250, 256, 285]},
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.zet_komma", "lines": [221, 271]}
      ],
      "unresolved_calls": [
-      {"expr": "r.lees", "lines": [220], "candidates": [], "candidates_count": 11},
+      {"expr": "r.lees", "lines": [224], "candidates": [], "candidates_count": 11},
       {
        "expr": "r.plaatswaarden_kloppen",
-       "lines": [258],
+       "lines": [262],
        "candidates": ["leeravontuur/kern/modellen.py::Rooster.plaatswaarden_kloppen"],
        "candidates_count": 1
       }
@@ -624,14 +638,14 @@
      "external_calls": ["chr", "isinstance", "len", "max", "min", "ord"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.toets", "lines": [177]}
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer.toets", "lines": [181]}
      ]
     },
     {
      "name": "zet_komma",
      "qualname": "RoosterInvoer.zet_komma",
      "kind": "method",
-     "lines": [287, 289],
+     "lines": [291, 293],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kol", "kind": "positional", "default": null, "annotation": null}
@@ -645,14 +659,14 @@
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer._toets", "lines": [217, 267]}
+      {"caller": "leeravontuur/terminal/rooster.py::RoosterInvoer._toets", "lines": [221, 271]}
      ]
     },
     {
      "name": "hulp",
      "qualname": "RoosterInvoer.hulp",
      "kind": "method",
-     "lines": [291, 296],
+     "lines": [295, 300],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null}
@@ -662,12 +676,12 @@
      "docstring": "",
      "explanation": "Column-specific hint from the topic (o.kolom_hulp) for the cell under the cursor.",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.maal", "lines": [292]}
+      {"target": "leeravontuur/terminal/rooster.py::RoosterInvoer.maal", "lines": [296]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kolom_hulp",
-       "lines": [296],
+       "lines": [300],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.kolom_hulp",
         "leeravontuur/kern/wiskunde/cijferen.py::Optellen.kolom_hulp",
@@ -678,13 +692,13 @@
       },
       {
        "expr": "o.redeneringsfout",
-       "lines": [295],
+       "lines": [299],
        "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.redeneringsfout"],
        "candidates_count": 1
       },
       {
        "expr": "o.rij_klopt",
-       "lines": [294],
+       "lines": [298],
        "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Vermenigvuldigen.rij_klopt"],
        "candidates_count": 1
       }
@@ -697,7 +711,7 @@
      "name": "rijen",
      "qualname": "RoosterInvoer.rijen",
      "kind": "method",
-     "lines": [298, 303],
+     "lines": [302, 307],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -707,7 +721,7 @@
      "explanation": "The text of every answer row as read from the cells; used by the topic to diagnose errors from the shape of the work.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "self.r.lees", "lines": [302], "candidates": [], "candidates_count": 11}
+      {"expr": "self.r.lees", "lines": [306], "candidates": [], "candidates_count": 11}
      ],
      "external_calls": ["enumerate", "len"],
      "dynamic": [],
@@ -718,31 +732,31 @@
   {
    "name": "StaartInvoer",
    "qualname": "StaartInvoer",
-   "lines": [306, 665],
+   "lines": [310, 674],
    "bases": ["Plaats"],
    "decorators": [],
    "docstring": "",
    "explanation": "Long division as a sequence of small step questions.",
    "attributes": [
-    {"name": "geen_tweede_kans", "line": 307, "scope": "class", "value_preview": "True"},
-    {"name": "x0", "line": 308, "scope": "class", "value_preview": "6"},
-    {"name": "VENSTER", "line": 309, "scope": "class", "value_preview": "7"},
-    {"name": "STAPPEN", "line": 310, "scope": "class", "value_preview": "'deel → maal → min → neer'"},
-    {"name": "i", "line": 314, "scope": "instance", "value_preview": null},
-    {"name": "buf", "line": 315, "scope": "instance", "value_preview": null},
-    {"name": "pogingen", "line": 316, "scope": "instance", "value_preview": null},
-    {"name": "hint", "line": 319, "scope": "instance", "value_preview": null},
-    {"name": "niveau", "line": 320, "scope": "instance", "value_preview": null},
-    {"name": "papier", "line": 321, "scope": "instance", "value_preview": null},
-    {"name": "fout", "line": 331, "scope": "instance", "value_preview": null},
-    {"name": "cursor_pos", "line": 387, "scope": "instance", "value_preview": null},
-    {"name": "fouten", "line": 439, "scope": "instance", "value_preview": null},
-    {"name": "diagnose", "line": 442, "scope": "instance", "value_preview": null},
-    {"name": "melding", "line": 646, "scope": "instance", "value_preview": null},
-    {"name": "links", "line": 574, "scope": "instance", "value_preview": null},
-    {"name": "komma", "line": 583, "scope": "instance", "value_preview": null},
-    {"name": "pos", "line": 617, "scope": "instance", "value_preview": null},
-    {"name": "terug", "line": 620, "scope": "instance", "value_preview": null}
+    {"name": "geen_tweede_kans", "line": 311, "scope": "class", "value_preview": "True"},
+    {"name": "x0", "line": 312, "scope": "class", "value_preview": "6"},
+    {"name": "VENSTER", "line": 313, "scope": "class", "value_preview": "7"},
+    {"name": "STAPPEN", "line": 314, "scope": "class", "value_preview": "'deel → maal → min → neer'"},
+    {"name": "i", "line": 318, "scope": "instance", "value_preview": null},
+    {"name": "buf", "line": 319, "scope": "instance", "value_preview": null},
+    {"name": "pogingen", "line": 320, "scope": "instance", "value_preview": null},
+    {"name": "hint", "line": 323, "scope": "instance", "value_preview": null},
+    {"name": "niveau", "line": 324, "scope": "instance", "value_preview": null},
+    {"name": "papier", "line": 325, "scope": "instance", "value_preview": null},
+    {"name": "fout", "line": 335, "scope": "instance", "value_preview": null},
+    {"name": "cursor_pos", "line": 396, "scope": "instance", "value_preview": null},
+    {"name": "fouten", "line": 448, "scope": "instance", "value_preview": null},
+    {"name": "diagnose", "line": 451, "scope": "instance", "value_preview": null},
+    {"name": "melding", "line": 655, "scope": "instance", "value_preview": null},
+    {"name": "links", "line": 583, "scope": "instance", "value_preview": null},
+    {"name": "komma", "line": 592, "scope": "instance", "value_preview": null},
+    {"name": "pos", "line": 626, "scope": "instance", "value_preview": null},
+    {"name": "terug", "line": 629, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {
@@ -763,7 +777,7 @@
      "name": "__init__",
      "qualname": "StaartInvoer.__init__",
      "kind": "method",
-     "lines": [312, 321],
+     "lines": [316, 325],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -796,7 +810,7 @@
      "name": "zet_niveau",
      "qualname": "StaartInvoer.zet_niveau",
      "kind": "method",
-     "lines": [323, 334],
+     "lines": [327, 338],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "niveau", "kind": "positional", "default": null, "annotation": null}
@@ -806,10 +820,33 @@
      "docstring": "Makkelijk = het stappenplan (de vraag per stap); vanaf Normaal alleen de soort stap, en je typt in de staartdeling zelf; neer = spatie (#17).",
      "explanation": "Makkelijk = the step plan; from Normaal the child types in the long division itself; down = space (#17).",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.zelf", "lines": [333]}
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.zelf", "lines": [337]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.zet_stil", "lines": [343]}
+     ]
+    },
+    {
+     "name": "zet_stil",
+     "qualname": "StaartInvoer.zet_stil",
+     "kind": "method",
+     "lines": [340, 343],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een toets: alles zelf, zoals op papier. Stap voor stap zegt het object bij elke stap of ze juist is.",
+     "explanation": "Long division on paper.",
+     "calls": [
+      {"target": "leeravontuur/terminal/invoer.py::Plaats.zet_stil", "lines": [342]},
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.zet_niveau", "lines": [343]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
      "dynamic": [],
      "called_by": []
     },
@@ -817,7 +854,7 @@
      "name": "zelf",
      "qualname": "StaartInvoer.zelf",
      "kind": "method",
-     "lines": [336, 337],
+     "lines": [345, 346],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -830,17 +867,17 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.ruimte", "lines": [453]},
-      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.teken", "lines": [359, 360, 388]},
-      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.toets", "lines": [414]},
-      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.zet_niveau", "lines": [333]}
+      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.ruimte", "lines": [462]},
+      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.teken", "lines": [368, 369, 397]},
+      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.toets", "lines": [423]},
+      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.zet_niveau", "lines": [337]}
      ]
     },
     {
      "name": "hoogte",
      "qualname": "StaartInvoer.hoogte",
      "kind": "method",
-     "lines": [339, 340],
+     "lines": [348, 349],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nagekeken", "kind": "positional", "default": "False", "annotation": null}
@@ -859,7 +896,7 @@
      "name": "knoppen",
      "qualname": "StaartInvoer.knoppen",
      "kind": "method",
-     "lines": [342, 346],
+     "lines": [351, 355],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -877,7 +914,7 @@
      "name": "randtekst",
      "qualname": "StaartInvoer.randtekst",
      "kind": "method",
-     "lines": [348, 351],
+     "lines": [357, 360],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -895,7 +932,7 @@
      "name": "teken",
      "qualname": "StaartInvoer.teken",
      "kind": "method",
-     "lines": [353, 405],
+     "lines": [362, 414],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -910,39 +947,39 @@
      "calls": [
       {
        "target": "leeravontuur/terminal/rooster.py::StaartInvoer.teken.rij",
-       "lines": [373, 374, 376, 377, 394, 395]
+       "lines": [382, 383, 385, 386, 403, 404]
       },
-      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.teken_papier", "lines": [355]},
-      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.zelf", "lines": [359, 360, 388]}
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.teken_papier", "lines": [364]},
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.zelf", "lines": [368, 369, 397]}
      ],
      "unresolved_calls": [
       {
        "expr": "m.cijfers",
-       "lines": [378],
+       "lines": [387],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.cijfers"],
        "candidates_count": 1
       },
       {
        "expr": "m.kolom",
-       "lines": [378],
+       "lines": [387],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.kolom"],
        "candidates_count": 1
       },
       {
        "expr": "m.tekening",
-       "lines": [360],
+       "lines": [369],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.tekening"],
        "candidates_count": 1
       },
       {
        "expr": "s.put",
-       "lines": [371, 374, 377, 380, 382, 383, 384, 386, 390, 401, 405],
+       "lines": [380, 383, 386, 389, 391, 392, 393, 395, 399, 410, 414],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.tekstvak",
-       "lines": [402],
+       "lines": [411],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.tekstvak",
         "leeravontuur/terminal/scherm.py::Scherm.tekstvak"
@@ -958,7 +995,7 @@
      "name": "rij",
      "qualname": "StaartInvoer.teken.rij",
      "kind": "nested",
-     "lines": [365, 366],
+     "lines": [374, 375],
      "params": [
       {"name": "r", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -973,7 +1010,7 @@
      "called_by": [
       {
        "caller": "leeravontuur/terminal/rooster.py::StaartInvoer.teken",
-       "lines": [373, 374, 376, 377, 394, 395]
+       "lines": [382, 383, 385, 386, 403, 404]
       }
      ]
     },
@@ -981,7 +1018,7 @@
      "name": "toets",
      "qualname": "StaartInvoer.toets",
      "kind": "method",
-     "lines": [407, 448],
+     "lines": [416, 457],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -991,21 +1028,21 @@
      "docstring": "",
      "explanation": "Digits and Backspace edit the number (at most 6 digits); Enter checks the step: right moves on; wrong records an error with the topic's explanation, the first time asks to retry, the second time shows the answer and moves on. Returns (text, answer) after the last step.",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.ruimte", "lines": [425]},
-      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.toets_papier", "lines": [409]},
-      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.verder", "lines": [418, 438, 446]},
-      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.zelf", "lines": [414]}
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.ruimte", "lines": [434]},
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.toets_papier", "lines": [418]},
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.verder", "lines": [427, 447, 455]},
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.zelf", "lines": [423]}
      ],
      "unresolved_calls": [
       {
        "expr": "m.cijfers",
-       "lines": [417],
+       "lines": [426],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.cijfers"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.stap_fout",
-       "lines": [440],
+       "lines": [449],
        "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Delen.stap_fout"],
        "candidates_count": 1
       }
@@ -1018,7 +1055,7 @@
      "name": "ruimte",
      "qualname": "StaartInvoer.ruimte",
      "kind": "method",
-     "lines": [450, 455],
+     "lines": [459, 464],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nu", "kind": "positional", "default": null, "annotation": null}
@@ -1028,20 +1065,20 @@
      "docstring": "Hoeveel cijfers het kind mag typen. Normaal typt in de staartdeling zelf: een cijfer van het quotiënt, of een getal dat links niet buiten het deeltal komt.",
      "explanation": "How many digits the child may type here.",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.zelf", "lines": [453]}
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.zelf", "lines": [462]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.toets", "lines": [425]}
+      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.toets", "lines": [434]}
      ]
     },
     {
      "name": "verder",
      "qualname": "StaartInvoer.verder",
      "kind": "method",
-     "lines": [457, 464],
+     "lines": [466, 473],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1054,14 +1091,14 @@
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.toets", "lines": [418, 438, 446]}
+      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.toets", "lines": [427, 447, 455]}
      ]
     },
     {
      "name": "hulp",
      "qualname": "StaartInvoer.hulp",
      "kind": "method",
-     "lines": [466, 471],
+     "lines": [475, 480],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null}
@@ -1074,11 +1111,11 @@
      "unresolved_calls": [
       {
        "expr": "o.papier_hulp",
-       "lines": [468],
+       "lines": [477],
        "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Delen.papier_hulp"],
        "candidates_count": 1
       },
-      {"expr": "o.tip", "lines": [471], "candidates": [], "candidates_count": 56}
+      {"expr": "o.tip", "lines": [480], "candidates": [], "candidates_count": 56}
      ],
      "external_calls": ["len"],
      "dynamic": [],
@@ -1088,7 +1125,7 @@
      "name": "rijen",
      "qualname": "StaartInvoer.rijen",
      "kind": "method",
-     "lines": [473, 474],
+     "lines": [482, 483],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1106,7 +1143,7 @@
      "name": "teken_papier",
      "qualname": "StaartInvoer.teken_papier",
      "kind": "method",
-     "lines": [477, 549],
+     "lines": [486, 558],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -1118,52 +1155,52 @@
      "docstring": "",
      "explanation": "Draws the paper the child writes on, scrolled so the cursor row is visible.",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.q_x", "lines": [527, 535, 539]},
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.q_x", "lines": [536, 544, 548]},
       {
        "target": "leeravontuur/terminal/rooster.py::StaartInvoer.teken_papier.rij",
-       "lines": [502, 503, 505, 507, 508, 509, 515, 517, 543]
+       "lines": [511, 512, 514, 516, 517, 518, 524, 526, 552]
       }
      ],
      "unresolved_calls": [
       {
        "expr": "m.cijfers",
-       "lines": [479],
+       "lines": [488],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.cijfers"],
        "candidates_count": 1
       },
       {
        "expr": "m.kolom",
-       "lines": [506, 512, 517, 518, 543, 545, 546],
+       "lines": [515, 521, 526, 527, 552, 554, 555],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.kolom"],
        "candidates_count": 1
       },
       {
        "expr": "m.lijn",
-       "lines": [486, 488, 508, 509, 515, 517, 543, 544, 545],
+       "lines": [495, 497, 517, 518, 524, 526, 552, 553, 554],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.lijn"],
        "candidates_count": 1
       },
       {
        "expr": "m.max_regels",
-       "lines": [514],
+       "lines": [523],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.max_regels"],
        "candidates_count": 1
       },
       {
        "expr": "m.papier",
-       "lines": [481],
+       "lines": [490],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.papier"],
        "candidates_count": 1
       },
       {
        "expr": "s.put",
-       "lines": [500, 503, 507, 510, 512, 521, 523, 524, 529, 531, 535, 548],
+       "lines": [509, 512, 516, 519, 521, 530, 532, 533, 538, 540, 544, 557],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.zones.voeg",
-       "lines": [517, 533],
+       "lines": [526, 542],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -1176,14 +1213,14 @@
      "external_calls": ["enumerate", "len", "list", "max", "min", "range", "str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.teken", "lines": [355]}
+      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.teken", "lines": [364]}
      ]
     },
     {
      "name": "rij",
      "qualname": "StaartInvoer.teken_papier.rij",
      "kind": "nested",
-     "lines": [493, 496],
+     "lines": [502, 505],
      "params": [
       {"name": "lijn", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1198,7 +1235,7 @@
      "called_by": [
       {
        "caller": "leeravontuur/terminal/rooster.py::StaartInvoer.teken_papier",
-       "lines": [502, 503, 505, 507, 508, 509, 515, 517, 543]
+       "lines": [511, 512, 514, 516, 517, 518, 524, 526, 552]
       }
      ]
     },
@@ -1206,7 +1243,7 @@
      "name": "q_x",
      "qualname": "StaartInvoer.q_x",
      "kind": "method",
-     "lines": [551, 553],
+     "lines": [560, 562],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -1220,14 +1257,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.teken_papier", "lines": [527, 535, 539]}
+      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.teken_papier", "lines": [536, 544, 548]}
      ]
     },
     {
      "name": "toets_papier",
      "qualname": "StaartInvoer.toets_papier",
      "kind": "method",
-     "lines": [555, 647],
+     "lines": [564, 656],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -1237,31 +1274,31 @@
      "docstring": "",
      "explanation": "Handles a key or click while writing on the paper.",
      "calls": [
-      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.ga", "lines": [560, 590, 596, 633]},
-      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.stap", "lines": [636, 640, 643]}
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.ga", "lines": [569, 599, 605, 642]},
+      {"target": "leeravontuur/terminal/rooster.py::StaartInvoer.stap", "lines": [645, 649, 652]}
      ],
      "unresolved_calls": [
       {
        "expr": "m.cijfers",
-       "lines": [557],
+       "lines": [566],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.cijfers"],
        "candidates_count": 1
       },
       {
        "expr": "m.max_regels",
-       "lines": [557],
+       "lines": [566],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.max_regels"],
        "candidates_count": 1
       },
       {
        "expr": "m.nakijken_papier",
-       "lines": [571],
+       "lines": [580],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.nakijken_papier"],
        "candidates_count": 1
       },
       {
        "expr": "self.o.papier_nakijken",
-       "lines": [566],
+       "lines": [575],
        "candidates": ["leeravontuur/kern/wiskunde/cijferen.py::Delen.papier_nakijken"],
        "candidates_count": 1
       }
@@ -1269,14 +1306,14 @@
      "external_calls": ["chr", "isinstance", "len", "max", "min", "ord"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.toets", "lines": [409]}
+      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.toets", "lines": [418]}
      ]
     },
     {
      "name": "ga",
      "qualname": "StaartInvoer.ga",
      "kind": "method",
-     "lines": [649, 659],
+     "lines": [658, 668],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "r", "kind": "positional", "default": null, "annotation": null},
@@ -1290,13 +1327,13 @@
      "unresolved_calls": [
       {
        "expr": "self.m.cijfers",
-       "lines": [651],
+       "lines": [660],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.cijfers"],
        "candidates_count": 1
       },
       {
        "expr": "self.m.max_regels",
-       "lines": [658],
+       "lines": [667],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.max_regels"],
        "candidates_count": 1
       }
@@ -1304,14 +1341,14 @@
      "external_calls": ["len", "max", "min", "str"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.toets_papier", "lines": [560, 590, 596, 633]}
+      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.toets_papier", "lines": [569, 599, 605, 642]}
      ]
     },
     {
      "name": "stap",
      "qualname": "StaartInvoer.stap",
      "kind": "method",
-     "lines": [661, 665],
+     "lines": [670, 674],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "richting", "kind": "positional", "default": null, "annotation": null}
@@ -1324,7 +1361,7 @@
      "unresolved_calls": [
       {
        "expr": "self.m.cijfers",
-       "lines": [665],
+       "lines": [674],
        "candidates": ["leeravontuur/kern/modellen.py::Staartdeling.cijfers"],
        "candidates_count": 1
       }
@@ -1332,7 +1369,7 @@
      "external_calls": ["len", "max", "min"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.toets_papier", "lines": [636, 640, 643]}
+      {"caller": "leeravontuur/terminal/rooster.py::StaartInvoer.toets_papier", "lines": [645, 649, 652]}
      ]
     }
    ]

@@ -26,15 +26,40 @@ python3 leeravontuur.py --help
 | `--geen-muis` | muis uitzetten (tekst selecteren werkt dan gewoon) |
 | `--zonder-klokvenster` | de wijzerklok in de terminal tekenen, niet in een eigen venster |
 | `--ouder` | meteen naar het deel ouder/leraar (rapporten, kinderen, Stoppen op slot openen) |
+| `--toets` | de toetsen, los van het oefenen: een toets maken met een ID, of als leraar toetsen klaarzetten |
+| `--toetsid` | meteen de toets met dit ID openen (bv. K7M4P) |
 | `--demo` | de demo: alles is open en er wordt niets bewaard (met een demokind of een democlas om te tonen) |
 | `--wachtwoord-vergeten` | het wachtwoord van ouder/leraar ontgrendelen met een code van Solve It Now |
 | `--licentie` | een licentiesleutel uit dit bestand invoeren en tonen of ze geldig is |
-| `--snelkoppeling` | menu-snelkoppeling maken (Linux) |
+| `--snelkoppeling` | snelkoppelingen in het menu maken: Leeravontuur en Leeravontuur Toetsen (Linux) |
 | `--fouten` | de laatste fouten uit het foutenlogboek tonen |
 | `--debug` | bij een fout meteen stoppen met de volledige melding |
 | `--test` | de automatische tests uitvoeren |
 | `--versie` | versie tonen |
 <!-- /auto -->
+
+## Toetsen: `--toets` en `--toetsid`
+
+`--toets` opent **Leeravontuur Toetsen**, los van het oefenen. Dat doet ook een dubbelklik op `leeravontuur-toetsen-win.bat` (Windows) of
+`leeravontuur-toetsen-linux.sh` (Linux). Het kind typt het ID van zijn toets; de leraar of ouder typt zijn wachtwoord en maakt een toets. Met
+`--toetsid K7M4P` staat het kind meteen bij die toets.
+
+- **Weinig tijd?** Kies bij *Waarover gaat de toets?* voor *Automatisch*: je geeft een vak en een duur, het programma kiest de onderwerpen uit wat het kind
+  oefende. Alles blijft te veranderen.
+- **De resultaten** staan bij *Voor de leraar* › *Resultaten*, en ook bij *Ouder/leraar* › *Rapporten* › *Toetsen*. Het kind ziet zijn resultaat pas als je
+  het vrijgeeft, tenzij je bij het maken van de toets iets anders koos.
+- **Delen met een collega:** *Mijn toetsen* › je toets › *Delen* geeft een deelcode of een toetsbestand. Je collega opent ze met *Toets openen*. Wie de code
+  heeft, heeft de antwoorden: kinderen krijgen alleen het ID.
+- **In een klas met meer computers:** gebruik een *toetsmap*, een gedeelde map van de school of een USB-stick.
+  1. Stel ze op elke computer één keer in: *Voor de leraar* › *De toetsmap*. ICT kan dat ook met `LEERAVONTUUR_TOETSMAP`.
+  2. *Mijn toetsen* › je toets › *Voor een klas*: kies een toetswachtwoord. Daarmee start, pauzeer en hervat je de toets op elke computer.
+  3. Een kind zonder account op zijn computer typt zijn voornaam en klasnummer.
+  4. *Resultaten* toont iedereen in één lijst. Wat je vrijgeeft, haalt de computer van het kind bij de volgende start op.
+  - Valt het netwerk weg, dan gaat er niets verloren: het programma probeert het later opnieuw.
+  - De bestanden zijn onleesbaar voor wie ze gewoon opent, maar het is geen kluis. Laat ICT de rechten van de map instellen, en ruim ze na de toets op:
+    alles wat bij het ID hoort, mag weg als de resultaten opgehaald en teruggestuurd zijn.
+- **Pauze tijdens een toets:** `F9`, en dan het wachtwoord van de leraar. Die toets staat niet op het scherm.
+- **Wat het programma niet kan:** een ander venster of de browser blokkeren. Tijdens een toets houdt de leraar dat zelf in het oog.
 
 ## Weergave: voor één keer
 
@@ -85,6 +110,7 @@ ging iets mis". Alleen nodig om een fout te zoeken.
 |---|---|
 | `LEERAVONTUUR_DATA` | Een andere map voor de gegevens (de databank, reservekopieën, het foutenlogboek, `feedback.txt`). Bv. om op een USB-stick te werken of om iets uit te proberen zonder de echte gegevens. |
 | `LEERAVONTUUR_DOCUMENTEN` | Een andere map voor geëxporteerde rapporten. |
+| `LEERAVONTUUR_TOETSMAP` | De toetsmap van de klas, ingesteld door ICT. Gaat voor op wat de leraar koos. |
 | `LEERAVONTUUR_DEBUG=1` | Hetzelfde als `--debug`. |
 | `LEERAVONTUUR_ZAAD` | Altijd dezelfde vragen (gebruikt voor de schermafdrukken van deze handleiding). |
 | `LEERAVONTUUR_AAP`, `LEERAVONTUUR_AAP_SEEDS`, `LEERAVONTUUR_AAP_RONDES` | Voor de automatische "aapjestest": hoe lang die willekeurig op toetsen drukt. |
