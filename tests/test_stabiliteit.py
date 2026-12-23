@@ -236,7 +236,7 @@ class TestAapjes(Basis):
         toetsen = list("0123456789") * 3 + list("abcdefghijklmnopqrstuvwxyz") + list("VSTZH") + list(" ?+-,/<>=r") + list(":x*().") + ["\t"] * 2 + \
             [OK] * 8 + [ESC] * 2 + ["\t", "\b", "Ą", "œ", "é"] + \
             [curses.KEY_LEFT, curses.KEY_RIGHT, curses.KEY_UP, curses.KEY_DOWN] * 4 + \
-            [curses.KEY_BACKSPACE, curses.KEY_DC, curses.KEY_HOME, curses.KEY_F1, curses.KEY_F12]
+            [curses.KEY_BACKSPACE, curses.KEY_DC, curses.KEY_HOME, curses.KEY_F1, curses.KEY_F5, curses.KEY_F12]
         uit = []
         for _ in range(n):
             r = rng.random()

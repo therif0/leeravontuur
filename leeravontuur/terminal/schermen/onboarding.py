@@ -113,6 +113,22 @@ def eerste_vragen(app, kruimel=("Leeravontuur",)):
     _bedankt(app, kruimel, MOEILIJK, niet, k)
 
 
+def intussen_geleerd(app, kruimel=("Leeravontuur",)):
+    """Om de 4 weken, vóór het hoofdmenu: heeft het kind dit intussen geleerd? Hoogstens 3 regels tegelijk."""
+    inst = app.inst
+    regels = NG.te_vragen(inst.niet_geleerd, inst.niet_geleerd_gevraagd, CU.te_leren())
+    if not regels:
+        return
+    namen = {d: naam for (d, _), (naam, _) in zip(CU.te_leren(), CU.geleerd_namen())}
+    namen |= {o: f"{naam} › {label}" for naam, lijst in CU.geleerd_namen() for o, label in lijst}
+    k = app.s.afvink([*kruimel, "Intussen geleerd?"], f"{inst.naam}, dit leerde je nog niet. Nu wel? Vink aan (nog niet = Enter).",
+                     [(i, namen[i], "") for i, _ in regels], [], ok="klaar", leeg=None)
+    ids = [o for _, onderwerpen in regels for o in onderwerpen]
+    wel = [o for i, onderwerpen in regels if i in (k or []) for o in onderwerpen]
+    niet = NG.zet(inst.niet_geleerd, weg=wel)
+    app.bewaar_velden(niet_geleerd=niet, niet_geleerd_gevraagd=NG.na_vraag(niet, inst.niet_geleerd_gevraagd, ids))
+
+
 def vraag_moeilijk(app, kruimel):
     """Bij Voor jou: aanpassen wat het kind moeilijk vindt. Wat het nog niet leerde, staat er niet bij. Esc verandert niets."""
     lijst = app.geleerd() or CU.gemengd_themas()

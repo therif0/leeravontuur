@@ -431,9 +431,12 @@ class Ouderdeel:
                                          "ze bezig waren en wat ze openden. Geen namen, antwoorden of scores."])
 
     def zegt_en_meet(self, kind):
-        """Wat het kind zegt (Wat vind je moeilijk?) naast wat het programma meet (kern/voor_jou.py)."""
+        """Wat het kind zegt (Wat vind je moeilijk?) naast wat het programma meet (kern/voor_jou.py), en wat het nog niet
+        leerde in de klas, met de datum."""
         try:
-            return VJ.rapport_regels(self.app.voor_jou(kind, self.o.instellingen_van(kind.id)), kind.naam)
+            inst = self.o.instellingen_van(kind.id)
+            return (VJ.rapport_regels(self.app.voor_jou(kind, inst), kind.naam)
+                    + NG.rapport_regels(inst.niet_geleerd, kind.naam, curriculum.geleerd_namen()))
         except Exception:  # noqa: BLE001 (het rapport moet altijd openen)
             return []
 
@@ -713,13 +716,18 @@ class Ouderdeel:
                 self.kind_beheren(kr, kind)
 
     def voor_een_klas(self, kr):
-        """De klasstand (kern/instellingen.zet_klas) voor alle kinderen samen, aan of uit."""
+        """Voor alle kinderen samen: de klasstand (kern/instellingen.zet_klas), en wat de klas nog niet of nu wel leerde."""
         k = self.s.menu(kr, "Voor alle kinderen samen:", [
             ("Klasstand aan", "avatar blijft, winkel en kast dicht, geen beweging"),
-            ("Klasstand uit", "winkel altijd open, beweging terug")], info=[
+            ("Klasstand uit", "winkel altijd open, beweging terug"),
+            ("Nog niet geleerd", "vink aan wat de klas nog niet zag: het programma vraagt het niet"),
+            ("Nu wel geleerd", "vink aan wat de klas intussen zag: het doet weer mee")], info=[
                 "De punten tellen altijd verder. Per kind aanpassen kan daarna nog.",
                 "Komt er later een kind bij? Kies dit dan nog eens."])
         if k is None:
+            return
+        if k > 1:
+            self.klas_geleerd(kr, nog_niet=k == 2)
             return
         kinderen = self.o.kinderen()
         for kind in kinderen:
@@ -729,6 +737,46 @@ class Ouderdeel:
         self.app.herlaad_kind()
         n = len(kinderen)
         self.melding("Voor een klas", [f"✔ Klasstand {'aan' if k == 0 else 'uit'} voor {n} {'kind' if n == 1 else 'kinderen'}."])
+
+    def klas_geleerd(self, kr, nog_niet):
+        """Wat de klas nog niet leerde (nog_niet) of nu wel, in één keer voor alle kinderen. Alleen wat aangevinkt is,
+        verandert; de rest blijft per kind zoals het was."""
+        titel = "Nog niet geleerd" if nog_niet else "Nu wel geleerd"
+        kinderen = [(kind, self.o.instellingen_van(kind.id)) for kind in self.o.kinderen()]
+        if nog_niet:
+            k = self.s.menu(kr + [titel], "Welk vak?", [(v.label, "") for v in curriculum.VAKKEN])
+            if k is None:
+                return
+            lijst = self.onderwerpen_van(curriculum.VAKKEN[k])
+        else:
+            lijst = [x for v in curriculum.VAKKEN for x in self.onderwerpen_van(v)
+                     if any(x[1].id in inst.niet_geleerd for _, inst in kinderen)]
+            if not lijst:
+                self.melding(titel, ["Bij geen enkel kind staat iets als nog niet geleerd."])
+                return
+        vraag = "Wat heeft de klas nog niet geleerd?" if nog_niet else "Wat heeft de klas intussen geleerd?"
+        aan = self.vink_onderwerpen(kr + [titel], vraag, lijst, [])
+        if not aan:
+            return
+        for kind, inst in kinderen:
+            inst.niet_geleerd = NG.zet(inst.niet_geleerd, erbij=aan) if nog_niet else NG.zet(inst.niet_geleerd, weg=aan)
+            inst.niet_geleerd_klaar = inst.niet_geleerd_klaar or nog_niet
+            self.o.bewaar_instellingen(kind.id, inst)
+        self.app.herlaad_kind()
+        n, m = len(aan), len(kinderen)
+        self.melding(titel, [f"✔ {n} {'onderwerp' if n == 1 else 'onderwerpen'} aangepast voor {m} "
+                             f"{'kind' if m == 1 else 'kinderen'}."])
+
+    @staticmethod
+    def onderwerpen_van(vak):
+        """[(domein, onderwerp)] van een vak: wat een kind nog niet geleerd kan hebben (curriculum.te_leren)."""
+        per_domein = dict(curriculum.te_leren())
+        return [(d, o) for d in vak.domeinen for o in d.onderwerpen if o.id in per_domein.get(d.id, ())]
+
+    def vink_onderwerpen(self, kr, vraag, lijst, aan):
+        """Onderwerpen aanvinken, met een kopje per domein. Geeft de ids, of None bij Esc."""
+        koppen = {i: curriculum.domein_naam(d).upper() for i, (d, _) in enumerate(lijst) if not i or lijst[i - 1][0] is not d}
+        return self.s.afvink(kr, vraag, [(o.id, o.label, "") for _, o in lijst], aan, koppen, ok="bewaren", leeg=None)
 
     def kind_beheren(self, kr, kind):
         sel, melding = 0, ""
@@ -894,10 +942,8 @@ class Ouderdeel:
     def niet_geleerd(self, kr, kind):
         """Wat het kind nog niet leerde (kern/niet_geleerd.py), per onderwerp: het programma vraagt het dan niet."""
         kr = kr + ["Nog niet geleerd"]
-        per_domein = dict(curriculum.te_leren())
         inst = self.o.instellingen_van(kind.id)
-        per_vak = [(v, [(d, o) for d in v.domeinen for o in d.onderwerpen if o.id in per_domein.get(d.id, ())])
-                   for v in curriculum.VAKKEN]
+        per_vak = [(v, self.onderwerpen_van(v)) for v in curriculum.VAKKEN]
         k = self.s.menu(kr, "Welk vak?", [(v.label, self.niet_geleerd_waarde(inst, {o.id for _, o in lijst}))
                                           for v, lijst in per_vak],
                         info=[f"Wat {kind.naam} nog niet leerde, komt niet in Voor jou, Herhalen of de instaptoets.",
@@ -905,9 +951,8 @@ class Ouderdeel:
         if k is None:
             return ""
         vak, lijst = per_vak[k]
-        koppen = {i: d.label.upper() for i, (d, _) in enumerate(lijst) if not i or lijst[i - 1][0] is not d}
-        aan = self.s.afvink(kr + [vak.label], f"{vak.label}: wat heeft {kind.naam} nog niet geleerd in de klas?",
-                            [(o.id, o.label, "") for _, o in lijst], inst.niet_geleerd, koppen, ok="bewaren", leeg=None)
+        aan = self.vink_onderwerpen(kr + [vak.label], f"{vak.label}: wat heeft {kind.naam} nog niet geleerd in de klas?",
+                                    lijst, inst.niet_geleerd)
         if aan is None:
             return "Er is niets veranderd."
         inst.niet_geleerd = NG.zet(inst.niet_geleerd, aan, [o.id for _, o in lijst if o.id not in aan])

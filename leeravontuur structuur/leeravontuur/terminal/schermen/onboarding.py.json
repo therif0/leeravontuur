@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/schermen/onboarding.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 132,
- "source_sha256": "cc62e2a94ad53d210735bd9e008885b5d30fe14a98d8c315d446dbf45ac3671f",
+ "lines": 148,
+ "source_sha256": "3f2d7f196b0809fa4e4f10a683279a5c9156434d43ae10b9630fb2ffe96a24fe",
  "purpose": "Screens of the first start: welcome, role, password (asked first when one exists), children; and the child's one-time 'Wat vind je moeilijk?' checklist.",
  "details": "Called from kinderen._kies_kind (eerste_start) and App.start (vraag_moeilijk). Esc on the welcome means later: it comes back at the next start.",
  "module_docstring": "De eerste start (kern/onboarding.py): welkom, ouder of leraar, het wachtwoord, de kinderen; en voor een nieuw kind één keer *Wat heb je nog niet geleerd?* en *Wat vind je moeilijk?*. Overal mag je overslaan.",
@@ -221,8 +221,8 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/schermen/onboarding.py::eerste_vragen", "lines": [98, 106, 111]},
-    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_geleerd", "lines": [128]},
-    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_moeilijk", "lines": [119]}
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_geleerd", "lines": [144]},
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_moeilijk", "lines": [135]}
    ]
   },
   {
@@ -254,8 +254,8 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/terminal/schermen/onboarding.py::eerste_vragen", "lines": [101, 113]},
-    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_geleerd", "lines": [132]},
-    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_moeilijk", "lines": [122]}
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_geleerd", "lines": [148]},
+    {"caller": "leeravontuur/terminal/schermen/onboarding.py::vraag_moeilijk", "lines": [138]}
    ]
   },
   {
@@ -295,10 +295,48 @@
    "called_by": []
   },
   {
+   "name": "intussen_geleerd",
+   "qualname": "intussen_geleerd",
+   "kind": "function",
+   "lines": [116, 129],
+   "params": [
+    {"name": "app", "kind": "positional", "default": null, "annotation": null},
+    {"name": "kruimel", "kind": "positional", "default": "('Leeravontuur',)", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Om de 4 weken, vóór het hoofdmenu: heeft het kind dit intussen geleerd? Hoogstens 3 regels tegelijk.",
+   "explanation": "Every four weeks, before the main menu: was this taught meanwhile?",
+   "calls": [
+    {"target": "leeravontuur/kern/niet_geleerd.py::na_vraag", "lines": [129]},
+    {"target": "leeravontuur/kern/niet_geleerd.py::te_vragen", "lines": [119]},
+    {"target": "leeravontuur/kern/niet_geleerd.py::zet", "lines": [128]},
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::geleerd_namen", "lines": [122, 123]},
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::te_leren", "lines": [119, 122]}
+   ],
+   "unresolved_calls": [
+    {
+     "expr": "app.bewaar_velden",
+     "lines": [129],
+     "candidates": ["leeravontuur/terminal/app.py::App.bewaar_velden"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "app.s.afvink",
+     "lines": [124],
+     "candidates": ["leeravontuur/terminal/scherm.py::Scherm.afvink"],
+     "candidates_count": 1
+    }
+   ],
+   "external_calls": ["zip"],
+   "dynamic": [],
+   "called_by": []
+  },
+  {
    "name": "vraag_moeilijk",
    "qualname": "vraag_moeilijk",
    "kind": "function",
-   "lines": [116, 122],
+   "lines": [132, 138],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kruimel", "kind": "positional", "default": null, "annotation": null}
@@ -308,21 +346,21 @@
    "docstring": "Bij Voor jou: aanpassen wat het kind moeilijk vindt. Wat het nog niet leerde, staat er niet bij. Esc verandert niets.",
    "explanation": "From Voor jou: change what is difficult.",
    "calls": [
-    {"target": "leeravontuur/kern/onboarding.py::zet_moeilijk", "lines": [121]},
-    {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [118]},
-    {"target": "leeravontuur/terminal/schermen/onboarding.py::_bedankt", "lines": [122]},
-    {"target": "leeravontuur/terminal/schermen/onboarding.py::_vink", "lines": [119]}
+    {"target": "leeravontuur/kern/onboarding.py::zet_moeilijk", "lines": [137]},
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [134]},
+    {"target": "leeravontuur/terminal/schermen/onboarding.py::_bedankt", "lines": [138]},
+    {"target": "leeravontuur/terminal/schermen/onboarding.py::_vink", "lines": [135]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.bewaar_velden",
-     "lines": [121],
+     "lines": [137],
      "candidates": ["leeravontuur/terminal/app.py::App.bewaar_velden"],
      "candidates_count": 1
     },
     {
      "expr": "app.geleerd",
-     "lines": [118],
+     "lines": [134],
      "candidates": ["leeravontuur/terminal/app.py::App.geleerd"],
      "candidates_count": 1
     }
@@ -330,14 +368,14 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.voor_jou_keuzes", "lines": [558]}
+    {"caller": "leeravontuur/terminal/app.py::App.voor_jou_keuzes", "lines": [559]}
    ]
   },
   {
    "name": "vraag_geleerd",
    "qualname": "vraag_geleerd",
    "kind": "function",
-   "lines": [125, 132],
+   "lines": [141, 148],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "kruimel", "kind": "positional", "default": null, "annotation": null}
@@ -347,17 +385,17 @@
    "docstring": "Bij Voor jou: aanpassen wat het kind nog niet leerde. Esc verandert niets.",
    "explanation": "From Voor jou: change what was not taught yet.",
    "calls": [
-    {"target": "leeravontuur/kern/niet_geleerd.py::hele_domeinen", "lines": [129]},
-    {"target": "leeravontuur/kern/onboarding.py::zet_niet_geleerd", "lines": [131]},
-    {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [128]},
-    {"target": "leeravontuur/terminal/curriculum/__init__.py::te_leren", "lines": [127]},
-    {"target": "leeravontuur/terminal/schermen/onboarding.py::_bedankt", "lines": [132]},
-    {"target": "leeravontuur/terminal/schermen/onboarding.py::_vink", "lines": [128]}
+    {"target": "leeravontuur/kern/niet_geleerd.py::hele_domeinen", "lines": [145]},
+    {"target": "leeravontuur/kern/onboarding.py::zet_niet_geleerd", "lines": [147]},
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [144]},
+    {"target": "leeravontuur/terminal/curriculum/__init__.py::te_leren", "lines": [143]},
+    {"target": "leeravontuur/terminal/schermen/onboarding.py::_bedankt", "lines": [148]},
+    {"target": "leeravontuur/terminal/schermen/onboarding.py::_vink", "lines": [144]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.bewaar_velden",
-     "lines": [131],
+     "lines": [147],
      "candidates": ["leeravontuur/terminal/app.py::App.bewaar_velden"],
      "candidates_count": 1
     }
@@ -365,7 +403,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.voor_jou_keuzes", "lines": [560]}
+    {"caller": "leeravontuur/terminal/app.py::App.voor_jou_keuzes", "lines": [561]}
    ]
   }
  ]

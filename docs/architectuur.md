@@ -610,6 +610,10 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
 - **Nog niet geleerd** (1.24.0, `kern/niet_geleerd.py`): `Instellingen.niet_geleerd` = {menu-id van een onderwerp: dag}. Alles wat het programma
   uit zichzelf voorstelt, neemt zijn thema's van `App.geleerd()` en niet van `curriculum.gemengd_themas()`; de herhaalvragen slaan
   `App.niet_geleerd()` over. Het menu blijft open (`navigatie.intussen_geleerd` vraagt of het intussen geleerd is).
+  In een oefening (1.25.0, `terminal/nog_niet.py`): F5 of de knop, voor het onderwerp van de vraag van nu (`App.onderwerp_van`; bij de maten zegt de
+  eenheid welk). Er wordt niets nagekeken of bewaard. Een oefening over één onderwerp stopt met de pot (`na_nog_niet`: leerstof, een reeks op
+  Makkelijk, het menu); Gemengd en de herhaalvragen gaan verder zonder dat onderwerp (`Lopend.schrap`, geen volle reeks meer dus geen bonus).
+  Het vangnet (`is_nieuw_en_fout`) en de vraag na 4 weken (`te_vragen`) beslist de kern.
 - Hoogstens **10 items per menu** (cijfertoetsen 1–9 en 0; test). Het hoofdmenu (0.23, de ontwikkelaar) staat in groepen
   met kopjes (`Scherm.menu(koppen=, grijs=)`): OEFENEN (▶ Verder, ★ Voor jou, Herhalen; 1.2.0) · VAKKEN (Wiskunde, Taal, Frans (0.66); grijs wat
   `CU.BINNENKORT` is; Leerstof = de spiekbrieven, met eerst "Welk vak?" als meer vakken spiekbrieven hebben) · JIJ

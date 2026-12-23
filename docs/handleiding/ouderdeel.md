@@ -118,6 +118,8 @@ Kies een kind. Met `↑` `↓` en Enter wijzig je een instelling:
 
 **Voor een klas** (onderaan de lijst met kinderen) zet voor alle kinderen samen de *klasstand* aan of uit: de avatar blijft, maar de winkel en de
 kast zijn dicht en er beweegt niets. Daarna kan je per kind nog iets veranderen. Komt er later een kind bij, kies het dan nog eens.
+Zag de klas iets nog niet, of intussen wel? Kies *Nog niet geleerd* of *Nu wel geleerd* en vink de onderwerpen aan: het
+geldt meteen voor alle kinderen. Wat je niet aanvinkt, blijft per kind zoals het was.
 
 Een nieuw kind maak je bij "Wie ben jij?" → **+ Nieuw kind**.
 
@@ -130,7 +132,8 @@ Een nieuw kind maak je bij "Wie ben jij?" → **+ Nieuw kind**.
 - **Leerjaar per vak:** bv. Wiskunde in het 6de en Taal in het 5de. *Zoals het kind* = het leerjaar hierboven.
 - **Niveau per domein:** dat niveau staat klaar bij *Hoe moeilijk?*. Het kind kan nog altijd zelf kiezen.
 - **Nog niet geleerd in de klas:** vink per vak de onderwerpen aan die de klas nog niet zag. Het programma vraagt ze dan niet
-  bij Voor jou, Herhalen of de instaptoets; het menu blijft open. Ook wat het kind zelf aanvinkte, staat hier.
+  bij Voor jou, Herhalen of de instaptoets; het menu blijft open. Ook wat het kind zelf aanvinkte, staat hier,
+  en in het rapport, met de datum. Voor alle kinderen samen: Kinderen › *Voor een klas*.
 - **De voorstellen (→):** het programma stelt een niveau hoger voor na minstens 20 antwoorden met meer dan 90 % juist, en
   een niveau lager bij minder dan 50 %. Een leerjaar hoger (of lager) stelt het voor als minstens 2/3 van de gemeten
   domeinen van een vak beheerst zijn (of nog oefenen vragen), op het leerjaar van nu. `Enter` past een voorstel aan;

@@ -25,10 +25,11 @@ NIETS = -1
 MELDEN = curses.KEY_F12  # overal: een opmerking met wat er op het scherm staat (kern/feedback.py)
 HULP = curses.KEY_F1  # de hulp-toets (tip, hulp, spiekbrief). Niet ?: dat typt het kind in zijn klad (#14, 0.21.7)
 TAAL = curses.KEY_F4  # Frans (#180): de vraag in het Frans of in het Nederlands (de schakelaar, ook de knop NL/FR)
+NIET_GELEERD = curses.KEY_F5  # tijdens een vraag: "dit leerde ik nog niet in de klas" (terminal/nog_niet.py)
 # toetsen die het klokvenster doorgeeft (terminal/venster.py)
 VENSTER_TOETSEN = {"Enter": 10, "Escape": 27, "Left": curses.KEY_LEFT, "Right": curses.KEY_RIGHT,
                    "Up": curses.KEY_UP, "Down": curses.KEY_DOWN, "BackSpace": curses.KEY_BACKSPACE, "Tab": 9,
-                   "F1": curses.KEY_F1, "F4": curses.KEY_F4, "F12": curses.KEY_F12}
+                   "F1": curses.KEY_F1, "F4": curses.KEY_F4, "F5": curses.KEY_F5, "F12": curses.KEY_F12}
 
 # het numeriek klavier (#11) geeft soms een eigen toetscode in plaats van het teken:
 # - Windows (PDCurses): vaste codes voor / * - + . en Enter (ncurses gebruikt die codes niet);

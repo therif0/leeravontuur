@@ -10,7 +10,7 @@ from dataclasses import replace
 from datetime import timedelta
 
 from .. import LICENTIE, MAKER, MOTTO, ONDERTITEL, VERSIE
-from ..kern import badges, feedback, foutlog, herhaling, klok, leerjaren, licentie, regelmaat, schermmaat, stopslot
+from ..kern import badges, feedback, foutlog, herhaling, klok, leerjaren, licentie, reeks, regelmaat, schermmaat, stopslot
 from ..kern import gebruikslog as GL
 from ..kern import instaptoets as IT
 from ..kern import niet_geleerd as NG
@@ -20,7 +20,7 @@ from ..kern.instellingen import Instellingen
 from ..kern.frans import uit_het_hoofd as UH
 from ..kern.sessie import Sessie
 from .scherm import ENTER, ENTER_TOETS, ESC, Scherm, TerugNaar, Vergrendeld
-from ..kern.wiskunde.eenheden import OMZETTEN
+from ..kern.wiskunde import eenheden as E
 from . import curriculum as CU
 from . import navigatie, vak
 from .oefenaar import Oefenaar, vorm_naam
@@ -30,7 +30,7 @@ from .schermen.demo import begin as demo_begin
 from .schermen.kinderen import kies_kind
 from .schermen import instaptoets as IS
 from .schermen.instaptoets import aanbieden as instap_aanbieden
-from .schermen.onboarding import eerste_vragen, vraag_geleerd, vraag_moeilijk
+from .schermen.onboarding import eerste_vragen, intussen_geleerd, vraag_geleerd, vraag_moeilijk
 from .schermen import reeksen as RS
 from .tekst import klein
 from .venster import Klokvenster
@@ -222,6 +222,7 @@ class App:
                 try:
                     self.log_kind()
                     self.voor_het_menu(eerste_vragen)  # één keer: "Wat heb je nog niet geleerd?" en "Wat vind je moeilijk?"
+                    self.voor_het_menu(intussen_geleerd)  # om de 4 weken: wat het nog niet leerde
                     self.voor_het_menu(instap_aanbieden)  # daarna één keer de instaptoets (vrijwillig)
                     with zonder_onderbreken(stopslot.heeft_slot(self.opslag, kind.id)):
                         self.hoofdmenu()
@@ -699,6 +700,16 @@ class App:
         d = CU.domein_van(o)
         return [HOOFD, CU.vak_van(d).label, d.label, o.label], d
 
+    def onderwerp_van(self, o, v):
+        """Het onderwerp in het menu waar deze vraag bij hoort (nog_niet.py), of None. De maten delen één bewaarde id: daar
+        zegt de eenheid welk onderwerp het is. Liter hoort bij Inhoud en bij Volume: dan telt wat het kind opende."""
+        kandidaten = CU.van_opslag(reeks.vaardigheid_van(o, v))
+        if len(kandidaten) > 1:
+            om, open_id = E.omzetting(v), self.log_id(self.laatste_oefening() or {})
+            ids = [f"wiskunde.meten.{s}" for s, lijst in E.EENHEDEN.items() if om.van in lijst and om.naar in lijst]
+            kandidaten = sorted((x for x in kandidaten if x.id in ids), key=lambda x: x.id != open_id)
+        return kandidaten[0] if kandidaten else None
+
     def _vorige_voorstel(self):
         """De vorige oefening (ook een die nog door een oudere versie bewaard is: het leerplan vindt ze via opslag)."""
         vorige = self.laatste_oefening()
@@ -738,7 +749,7 @@ class App:
             return f"gemengd oefenen · {GEMENGD_AANTAL} vragen", self.gemengd
         if vorige.get("onderwerp") == "eenheden":
             vorm = {"vrij": "vrij oefenen", "reeks": "reeks van 10", "tabel": "tabel-oefening"}[vorige["vorm"]]
-            kr = self.kruimel_van(OMZETTEN.id)[0][:-1]
+            kr = self.kruimel_van(E.OMZETTEN.id)[0][:-1]
             return (f"eenheden · {vorm} · {vorige['soort'].lower()}",
                     self.gelogd(EH.menu_id(vorige), lambda: EH.maten_oefenaar(self, kr).hervat(vorige)))
         return None

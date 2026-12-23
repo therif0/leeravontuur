@@ -211,6 +211,20 @@ class Lopend(Stand):
         self.vragen.append((o, v))
         self.bewaar_vragen()
 
+    def schrap(self, houden, kader):
+        """Het kind leerde sommige vragen nog niet in de klas: alleen deze plaatsen (nummers) blijven, met het kader dat
+        daarbij hoort. Het is geen volle reeks meer (geen bonus); blijft er niets over, dan krijgt het kind zijn pot."""
+        self.vragen = [self.vragen[i] for i in houden]
+        self.items = [self.items[i] for i in houden] if self.items else self.items
+        self.kader, self.totaal, self.volledig = dict(self.kader, **kader), len(houden), False
+        self.toetsen, self.tijd, self.fouten = [], 0, 0
+        with self.opslag.samen():
+            if self.af:
+                self.betaal_uit()
+            else:
+                self.bewaar_vragen()
+                self.bewaar()
+
     # ---- wat er tijdens de reeks gebeurt ------------------------------------------------
 
     def boek(self, punten, reden, sleutel=None):
