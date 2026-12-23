@@ -3,7 +3,12 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.10.0.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.11.0.
+
+## 0m. Nieuw in 1.11.0 (± 10 minuten, met het kind)
+- [ ] Frans › Lezen en vertalen › Korte teksten: je kiest uit drie titels met een thema. Is er een bij die het kind graag leest?
+- [ ] Lees één tekst: is het Frans niet te moeilijk voor het leerjaar? Op *Normaal* zijn de vragen Frans; `F4` toont het Nederlands.
+- [ ] Na de laatste vraag staat er *Wist je dat?*.
 
 ## 0l. Nieuw in 1.10.0 (± 15 minuten, met het kind)
 - [ ] Taal › Begrijpend lezen › Teksten lezen: bij een lange tekst staat *lang, 6 pagina's*. (Zie je er geen, ga dan terug en open de keuze opnieuw.)

@@ -41,9 +41,9 @@ def check(o, v, antwoord):
 
 
 class TestTeksten(unittest.TestCase):
-    def test_zes_teksten_per_leerjaar(self):
+    def test_vijftien_teksten_per_leerjaar(self):
         for jaar in ("4", "5", "6"):
-            self.assertEqual(len([t for t in teksten() if t["leerjaar"] == jaar]), 6, jaar)
+            self.assertEqual(len([t for t in teksten() if t["leerjaar"] == jaar]), 15, jaar)
         self.assertEqual(len({t["id"] for t in teksten()}), len(teksten()))
 
     def test_elke_vraag_is_volledig_en_eenduidig(self):
@@ -63,6 +63,22 @@ class TestTeksten(unittest.TestCase):
                         self.assertEqual(sum(q[veld] in z for z in zinnen), 1, f"{naam} {veld}")
                 if q.get("waar"):
                     self.assertTrue(q.get("bron"), naam)
+
+    def test_het_juiste_antwoord_is_niet_te_raden(self):
+        """Het juiste antwoord is niet vaker het langste dan toevallig (#242), ook niet in het Frans."""
+        qs = [q for t in teksten() for q in t["vragen"]]
+        self.assertLess(sum(len(q["juist"]) > max(map(len, q["fout"])) for q in qs), len(qs) * 0.35)
+        fr = [(q["keuzes_fr"][q["juist"]], [q["keuzes_fr"][f] for f in q["fout"]]) for q in qs]
+        self.assertLess(sum(len(j) > max(map(len, f)) for j, f in fr), len(qs) * 0.35)
+
+    def test_kiezen_uit_drie_themas_en_een_weetje(self):
+        self.assertTrue(all(t.get("thema") for t in teksten()))
+        for jaar in ("4", "5", "6"):
+            for seed in range(5):
+                rij = O.keuze(jaar, {}, random.Random(seed))
+                self.assertEqual(len({t["thema"] for t, _ in rij}), 3)
+        maan = O.zoek_tekst("f6_lune")
+        self.assertEqual(O.weetje(O.reeks_vragen("6", tekst=maan)), maan["weetje"])
 
     def test_een_reeks_is_een_tekst_van_het_juiste_leerjaar(self):
         for jaar, verwacht in (("4", {"4"}), ("5", {"5"}), ("6", {"6"}), ("m1", {"5", "6"})):
@@ -232,7 +248,7 @@ class TestScherm(Basis):
                     uit[-1].data["waar_volgt"] = True
                     uit.append(self_.vraag(t, q, random.Random(0), waar=True, leerjaar="5"))
             return uit
-        with mock.patch.object(type(O), "reeks_vragen", reeks):
+        with mock.patch.multiple(type(O), reeks_vragen=reeks, zelf_kiezen=False):   # deze tekst: niets te kiezen
             scherm, app = self.speel([*naar(O.id, "Enter", niveau=OK), *toetsen, ESC, ESC], **opties)
         for b in scherm.beelden:
             for regel in b.splitlines():
@@ -257,6 +273,18 @@ class TestScherm(Basis):
         self.assertTrue(self.ergens(scherm, "Où est la réponse?"))  # Normaal: de opdracht in het Frans (#180)
         self.assertTrue(self.ergens(scherm, "Chère mamie,"))
         self.assertTrue(a[0]["juist"], a)
+
+    def test_een_tekst_kiezen_en_daarna_een_weetje(self):
+        rij = [(O.zoek_tekst(i), 0) for i in ("f5_tour", "f5_eau", "f5_ours")]
+        t = rij[1][0]
+        toetsen = []
+        with mock.patch.object(type(O), "keuze", return_value=rij), mock.patch("random.shuffle"):
+            for v in O.reeks_vragen("5", tekst=t, rng=random.Random(0)):
+                toetsen += [curses.KEY_DOWN] * v.antwoord + [OK, OK] if v.data.get("waar") else ["a", OK]
+            scherm, _ = self.speel([*naar(O.id, "Enter", niveau=OK), curses.KEY_DOWN, OK, *toetsen, *[OK] * 4, ESC, ESC])
+        self.assertTrue(self.ergens(scherm, "Welke tekst wil je lezen?"))
+        self.assertTrue(self.ergens(scherm, "Le voyage de l'eau"))
+        self.assertTrue(self.ergens(scherm, "Wist je dat?"))
 
     def test_foute_keuze_geeft_de_franse_denkfout(self):
         t = O.zoek_tekst("f4_chat")

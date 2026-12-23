@@ -1,6 +1,6 @@
 # Frans: de dunne onderwerpen aanvullen
 
-**Status:** in aanbouw ("actie" 22/12/2026, met de aanbevelingen). Issue: therif0/leeravontuur#226. **Nu:** A1 en A2 zijn klaar (1.8.0); dan A3 (1.11). Eerst gepland voor
+**Status:** in aanbouw ("actie" 22/12/2026, met de aanbevelingen). Issue: therif0/leeravontuur#226. **Nu:** A1 en A2 (1.8.0) en A3 (1.11.0) zijn klaar; dan A4 (1.14). Eerst gepland voor
 januari 2027; de ontwikkelaar trok het naar voren (22/12).
 
 ## Waarom
@@ -51,7 +51,7 @@ Genoeg: de werkwoorden, getallen, *ce/cette*. *Van buiten leren* is met opzet ee
 ## Fasen
 - [x] **A1** (1.8.0)**:** Zinnen verbinden, *au/du*, structuren, *du/de la/des*, Antwoorden.
 - [x] **A2** (1.8.0)**:** Naar het Frans, Naar het Nederlands, Raad het woord, de drie van Cultuur.
-- [ ] **A3:** Korte teksten.
+- [x] **A3** (1.11.0)**:** Korte teksten: 15 per leerjaar, elk met een thema en (de nieuwe) een weetje; het kind kiest zelf.
 - [ ] **A4:** voornaamwoorden, vragen, ontkennen, bouwen, bijvoeglijk, woordveld.
 - [ ] **A5:** Woordenschat, na #161.
 

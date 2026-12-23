@@ -354,7 +354,7 @@ class TestCultuur(unittest.TestCase):
 
 
 class TestKorteTeksten(unittest.TestCase):
-    """Fase 4 (0.99.13): de 72 vragen van Korte teksten in het Frans; Normaal: de vraag, Moeilijk: ook de keuzes en
+    """Fase 4 (0.99.13): de vragen van Korte teksten in het Frans; Normaal: de vraag, Moeilijk: ook de keuzes en
     de uitleg; Waar staat het? in het Frans."""
     o = ONDERWERPEN["frans.lezen.teksten"]
 
@@ -371,7 +371,7 @@ class TestKorteTeksten(unittest.TestCase):
                     nl = NL | set("of met alleen op zijn haar".split())
                     for fr in q["keuzes_fr"].values():
                         self.assertFalse(set(re.findall(r"[a-zà-ÿœ']+", fr.lower())) & nl, fr)
-        self.assertEqual(n, 72)
+        self.assertGreaterEqual(n, 180)
 
     def test_niveaus_waar_staat_het_en_f4(self):
         vragen_ = self.o.reeks_vragen("5", rng=random.Random(3), tekst=self.o.zoek_tekst("f5_journee"))
