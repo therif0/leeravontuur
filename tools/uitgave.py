@@ -1,17 +1,25 @@
-"""Een uitgave maken: de ontbrekende tags zetten en de samengevoegde branches opruimen. Voor de ontwikkelaar.
+"""Een uitgave maken: de ontbrekende tags zetten, de releases nakijken en oude branches opruimen. Voor de ontwikkelaar.
 
 Starten met `bash tools/uitgave.sh` (Linux) of `powershell -ExecutionPolicy Bypass -File tools\\uitgave.ps1` (Windows).
   --proef    toont alleen wat er zou gebeuren
-  --takken   verwijdert ook op GitHub de branches die al helemaal in main zitten
+  --takken   verwijdert ook op GitHub de branches die al helemaal in main zitten, en na een aparte vraag die van een
+             pull request die gesloten is zonder samenvoegen
+  --releases kijkt of elke tag haar release met de Windows-zip heeft, en start opnieuw wat mislukte
+  --alles    --takken en --releases samen
 
-Alleen git is nodig. Een tag van een tussenversie (1.4.0) is genoeg: GitHub bouwt daarna zelf de Windows-zip en maakt de
+Voor de tags en de samengevoegde branches is alleen git nodig. De rest leest van GitHub; is die repo privé, of moet er
+iets opnieuw starten, dan is ook GitHub CLI nodig (één keer `gh auth login`), of een GH_TOKEN. Een tag van een tussenversie (1.4.0) is genoeg: GitHub bouwt daarna zelf de Windows-zip en maakt de
 release met de tekst uit CHANGELOG.md (.github/workflows/windows-release.yml). Wat al bestaat, blijft zoals het is, en
 het script vraagt eerst of het mag."""
 
 import argparse
+import json
+import os
 import re
+import shutil
 import subprocess
 import sys
+import urllib.request
 
 VANAF = (1, 3, 0)   # oudere versies hebben hun tag al, of blijven zonder
 VERSIE = re.compile(r'^VERSIE = "(\d+)\.(\d+)\.(\d+)"', re.M)
@@ -47,41 +55,157 @@ def klare_takken(map_=None):
     return sorted(t for t in uit if t not in ("main", "HEAD"))
 
 
+def sleutel():
+    """De sleutel voor GitHub: GH_TOKEN, anders die van GitHub CLI, anders None (alleen lezen, en alleen publiek)."""
+    if os.environ.get("GH_TOKEN"):
+        return os.environ["GH_TOKEN"]
+    if not shutil.which("gh"):
+        return None
+    return subprocess.run(["gh", "auth", "token"], capture_output=True, text=True).stdout.strip() or None
+
+
+class GeenGitHub(RuntimeError):
+    """GitHub antwoordt niet. Wat met git alleen kan, gaat door."""
+
+
+class GitHub:
+    """De paar vragen aan GitHub die git niet kan stellen."""
+
+    def __init__(self, map_=None):
+        m = re.search(r"github\.com[:/]([^/]+/[^/]+?)(?:\.git)?/?$", git("remote", "get-url", "origin", map_=map_))
+        if not m:
+            raise GeenGitHub("deze map hoort niet bij een repo op GitHub.")
+        self.repo, self.sleutel = m.group(1), sleutel()
+        self.repo = self.vraag("")["full_name"]   # de naam van nu: een kopie van vóór een naamswijziging heeft nog de oude
+
+    def vraag(self, pad, data=None):
+        kop = {"Accept": "application/vnd.github+json", "User-Agent": "leeravontuur-uitgave"}
+        if self.sleutel:
+            kop["Authorization"] = f"Bearer {self.sleutel}"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(
+                    f"https://api.github.com/repos/{self.repo}/{pad}".rstrip("/"), headers=kop,
+                    data=None if data is None else json.dumps(data).encode()), timeout=30) as antwoord:
+                return json.loads(antwoord.read() or "null")
+        except (OSError, ValueError) as e:   # ook HTTPError en URLError
+            raise GeenGitHub(f"GitHub antwoordt niet zoals verwacht ({e}).") from e
+
+    def gesloten(self):
+        """{branch: commit} van de pull requests die gesloten zijn zonder samenvoegen, zonder die met een open pull request."""
+        open_ = {p["head"]["ref"] for p in self.vraag("pulls?state=open&per_page=100")}
+        return {p["head"]["ref"]: p["head"]["sha"] for p in reversed(self.vraag("pulls?state=closed&per_page=100"))
+                if not p["merged_at"] and p["head"]["ref"] not in open_
+                and (p["head"]["repo"] or {}).get("full_name") == self.repo}
+
+    def met_zip(self):
+        """De tags met een release waar de Windows-zip bij zit."""
+        return {r["tag_name"] for r in self.vraag("releases?per_page=100")
+                if any(a["name"].endswith("-Windows.zip") for a in r["assets"])}
+
+    def bezig(self):
+        """De tags waarvan de release nu gebouwd wordt. None = er loopt een herstart, en die zegt niet van welke tag."""
+        runs = [r for r in self.vraag("actions/workflows/windows-release.yml/runs?per_page=100")["workflow_runs"]
+                if r["status"] != "completed"]
+        return None if any(r["event"] == "workflow_dispatch" for r in runs) else {r["head_branch"] for r in runs}
+
+    def herstart(self, tag):
+        self.vraag("actions/workflows/windows-release.yml/dispatches", {"ref": "main", "inputs": {"tag": tag}})
+
+
+def gesloten_takken(hub, map_=None):
+    """De branches van gesloten pull requests waar daarna niets meer bij kwam. Hun werk zit niet in main."""
+    nu = dict(reversed(r.split("\trefs/heads/")) for r in git("ls-remote", "--heads", "origin", map_=map_).splitlines())
+    klaar = klare_takken(map_)
+    return sorted(t for t, commit in hub.gesloten().items() if t != "main" and t not in klaar and nu.get(t) == commit)
+
+
+def zonder_release(hub, map_=None):
+    """(ontbreekt, bezig): de tags zonder release met zip, en die waarvan ze nu gebouwd wordt (None = niet te zien)."""
+    tags = {r.split("refs/tags/")[1].removesuffix("^{}") for r in
+            git("ls-remote", "--tags", "origin", map_=map_).splitlines()}
+    nummer = {t: tuple(map(int, t[1:].split("."))) for t in tags if re.fullmatch(r"v\d+\.\d+\.\d+", t)}
+    zip_, bezig = hub.met_zip(), hub.bezig()
+    kaal = sorted((t for t, n in nummer.items() if n >= VANAF and t not in zip_), key=nummer.get)
+    return [t for t in kaal if bezig is not None and t not in bezig], None if bezig is None else [t for t in kaal if t in bezig]
+
+
+def releases_nakijken(hub, mag, proef, map_=None):
+    kaal, bezig = zonder_release(hub, map_)
+    if bezig is None:
+        print("Releases: GitHub bouwt er een opnieuw. Kijk later nog eens.")
+        return
+    if bezig:
+        print(f"Releases die GitHub nu bouwt: {', '.join(bezig)}")
+    if not kaal:
+        print("Releases: geen enkele mislukte." if bezig else "Releases: elke tag heeft er een, met de Windows-zip.")
+        return
+    print(f"Tags zonder release, of zonder Windows-zip: {', '.join(kaal)}")
+    if not hub.sleutel:
+        print(f"Opnieuw starten: https://github.com/{hub.repo}/actions/workflows/windows-release.yml, knop Run workflow,"
+              " of installeer GitHub CLI en doe één keer: gh auth login")
+    elif not proef and mag("Deze opnieuw bouwen?"):
+        for tag in kaal:
+            hub.herstart(tag)
+            print(f"opnieuw gestart: {tag}")
+
+
 def vraag(tekst):
     return input(f"{tekst} [j/n] ").strip().lower() in ("j", "ja", "y", "yes")
 
 
-def main(argv=None, map_=None, mag=vraag):
-    p = argparse.ArgumentParser(description="De ontbrekende tags zetten en samengevoegde branches opruimen.")
+def takken_weg(takken, map_=None):
+    for tak in takken:
+        git("push", "origin", "--delete", tak, map_=map_)
+        print(f"weg: {tak}")
+
+
+def main(argv=None, map_=None, mag=vraag, hub=None):
+    p = argparse.ArgumentParser(description="De ontbrekende tags zetten, de releases nakijken en oude branches opruimen.")
     p.add_argument("--proef", action="store_true", help="alleen tonen wat er zou gebeuren")
-    p.add_argument("--takken", action="store_true", help="ook de samengevoegde branches op GitHub verwijderen")
+    p.add_argument("--takken", action="store_true", help="ook de oude branches op GitHub verwijderen")
+    p.add_argument("--releases", action="store_true", help="ook nakijken of elke tag haar release heeft")
+    p.add_argument("--alles", action="store_true", help="--takken en --releases samen")
     args = p.parse_args(argv)
+    met_takken, met_releases = args.takken or args.alles, args.releases or args.alles
+    code = 0
     try:
         git("fetch", "--prune", "origin", map_=map_)
+        if met_releases:   # vóór de nieuwe tags: die hebben natuurlijk nog geen release
+            try:
+                releases_nakijken(hub or GitHub(map_), mag, args.proef, map_)
+            except GeenGitHub as e:
+                print(f"De releases nakijken lukte niet. {e}", file=sys.stderr)
+                code = 1
         tags = ontbrekend(map_)
-        takken = klare_takken(map_) if args.takken else []
+        takken = klare_takken(map_) if met_takken else []
         for tag, commit in tags:
             print(f"Nieuwe uitgave {tag}: {git('log', '-1', '--format=%h %s', commit, map_=map_)}")
         for tak in takken:
             print(f"Weg op GitHub: {tak}")
         if not tags and not takken:
-            print("Er is niets te doen: elke tussenversie heeft haar tag.")
-            return 0
-        if args.proef or not mag("Dit nu doen?"):
+            print("Er is niets te doen: elke tussenversie heeft haar tag" + (
+                ", en geen enkele branch zit al in main." if met_takken else "."))
+        elif args.proef or not mag("Dit nu doen?"):
             print("Er is niets veranderd.")
-            return 0
-        for tag, commit in tags:   # rechtstreeks op GitHub: er blijft geen halve tag op deze computer staan
-            git("push", "origin", f"{commit}:refs/tags/{tag}", map_=map_)
-            print(f"✔ {tag}" if (sys.stdout.encoding or "").lower().startswith("utf") else f"ok {tag}")
-        for tak in takken:
-            git("push", "origin", "--delete", tak, map_=map_)
-            print(f"weg: {tak}")
+            tags = []
+        else:
+            for tag, commit in tags:   # rechtstreeks op GitHub: er blijft geen halve tag op deze computer staan
+                git("push", "origin", f"{commit}:refs/tags/{tag}", map_=map_)
+                print(f"✔ {tag}" if (sys.stdout.encoding or "").lower().startswith("utf") else f"ok {tag}")
+            takken_weg(takken, map_)
+        if met_takken:
+            dicht = gesloten_takken(hub or GitHub(map_), map_)
+            for tak in dicht:
+                print(f"Gesloten zonder samenvoegen, niet in main: {tak}")
+            if dicht and not args.proef and mag("Ook deze verwijderen?"):
+                takken_weg(dicht, map_)
     except RuntimeError as e:
         print(f"Het lukte niet. {e}", file=sys.stderr)
         return 1
     if tags:
-        print("Klaar. GitHub bouwt nu de Windows-zip en maakt daarna zelf de release: dat duurt ongeveer 45 minuten.")
-    return 0
+        print("Klaar. GitHub test en bouwt nu elke versie en maakt daarna zelf de release. Eén versie duurt ongeveer een uur;"
+              " veel versies samen duren uren. Kijk daarna met --releases of alles gelukt is.")
+    return code
 
 
 if __name__ == "__main__":
