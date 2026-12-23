@@ -1,0 +1,663 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_breuken_zien.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 155,
+ "source_sha256": "260955a378c0f116788e16d99ad5210636a7c6febc666eac6611bd9aee32b65d",
+ "purpose": "Tests of Breuken zien (1.20).",
+ "details": "The questions, the cutting input and the screen.",
+ "module_docstring": "Breuken zien (1.20): de breukenmuur, balken snijden, snijden tot je kan rekenen, en waarom?",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {
+   "module": "collections",
+   "names": ["Counter"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "fractions",
+   "names": ["Fraction"],
+   "alias": null,
+   "line": 7,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern.wiskunde.breuken_zien",
+   "names": ["WAAROM", "ZIEN"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/wiskunde/breuken_zien.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.balk",
+   "names": ["NOEMER_MAX", "SnijInvoer"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/terminal/balk.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.modellen",
+   "names": ["balken_hoogte"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/terminal/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ENTER_TOETS"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["ESC", "OK", "Basis"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_schermen",
+   "names": ["naar"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "Basis"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "test_schermen",
+   "names": ["naar"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": [],
+   "internal": false
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["leeravontuur.kern.wiskunde.breuken_zien.ZIEN.parameters", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "OP",
+   "line": 22,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_UP, curses.KEY_DOWN, curses.KEY_RIGHT)",
+   "explanation": "Arrow up."
+  },
+  {
+   "name": "NEER",
+   "line": 22,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_UP, curses.KEY_DOWN, curses.KEY_RIGHT)",
+   "explanation": "Arrow down."
+  },
+  {
+   "name": "RECHTS",
+   "line": 22,
+   "value_type": "Tuple",
+   "value_preview": "(curses.KEY_UP, curses.KEY_DOWN, curses.KEY_RIGHT)",
+   "explanation": "Arrow right."
+  },
+  {
+   "name": "P5",
+   "line": 23,
+   "value_type": "Tuple",
+   "value_preview": "(ZIEN.parameters('5'), ZIEN.parameters('6'))",
+   "explanation": "Parameters of the 5th year."
+  },
+  {
+   "name": "P6",
+   "line": 23,
+   "value_type": "Tuple",
+   "value_preview": "(ZIEN.parameters('5'), ZIEN.parameters('6'))",
+   "explanation": "Parameters of the 6th year."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestVragen",
+   "qualname": "TestVragen",
+   "lines": [34, 93],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The questions themselves.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "vragen",
+     "qualname": "TestVragen.vragen",
+     "kind": "method",
+     "lines": [35, 37],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "jaar", "kind": "positional", "default": null, "annotation": null},
+      {"name": "soort", "kind": "positional", "default": null, "annotation": null},
+      {"name": "n", "kind": "positional", "default": "400", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Many questions of one kind.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["leeravontuur.kern.wiskunde.breuken_zien.ZIEN.maak", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_breuken_zien.py::TestVragen.test_de_som_past_op_de_balken", "lines": [82, 85]},
+      {
+       "caller": "tests/test_breuken_zien.py::TestVragen.test_het_juiste_antwoord_wordt_gelezen",
+       "lines": [48]
+      },
+      {"caller": "tests/test_breuken_zien.py::TestVragen.test_muur_een_keuze_is_even_lang", "lines": [54]},
+      {
+       "caller": "tests/test_breuken_zien.py::TestVragen.test_waarom_het_juiste_antwoord_is_niet_het_langste",
+       "lines": [74]
+      },
+      {"caller": "tests/test_breuken_zien.py::TestVragen.test_waarom_klopt", "lines": [61]}
+     ]
+    },
+    {
+     "name": "test_genoeg_verschillende_vragen",
+     "qualname": "TestVragen.test_genoeg_verschillende_vragen",
+     "kind": "method",
+     "lines": [39, 43],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een reeks van 10 is telkens anders: per leerjaar samen minstens 35, vanaf het 4de minstens 100.",
+     "explanation": "Test: genoeg verschillende vragen.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertGreaterEqual",
+      "leeravontuur.kern.wiskunde.breuken_zien.ZIEN.maak",
+      "len",
+      "random.Random",
+      "range"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_juiste_antwoord_wordt_gelezen",
+     "qualname": "TestVragen.test_het_juiste_antwoord_wordt_gelezen",
+     "kind": "method",
+     "lines": [45, 51],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: het juiste antwoord wordt gelezen.",
+     "calls": [
+      {"target": "tests/test_breuken_zien.py::TestVragen.vragen", "lines": [48]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertIsNone",
+      ".assertTrue",
+      "leeravontuur.kern.wiskunde.breuken_zien.ZIEN.diagnose",
+      "leeravontuur.kern.wiskunde.breuken_zien.ZIEN.lees_vraag",
+      "leeravontuur.kern.wiskunde.breuken_zien.ZIEN.nakijken",
+      "leeravontuur.kern.wiskunde.breuken_zien.ZIEN.parameters",
+      "leeravontuur.kern.wiskunde.breuken_zien.ZIEN.tip",
+      "leeravontuur.kern.wiskunde.breuken_zien.ZIEN.uitleg"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_muur_een_keuze_is_even_lang",
+     "qualname": "TestVragen.test_muur_een_keuze_is_even_lang",
+     "kind": "method",
+     "lines": [53, 57],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: muur een keuze is even lang.",
+     "calls": [
+      {"target": "tests/test_breuken_zien.py::TestVragen.vragen", "lines": [54]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertFalse", "any", "fractions.Fraction"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_waarom_klopt",
+     "qualname": "TestVragen.test_waarom_klopt",
+     "kind": "method",
+     "lines": [59, 70],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Wat er in de vraag staat (langer, meer dan de helft) klopt met de balken.",
+     "explanation": "Test: waarom klopt.",
+     "calls": [
+      {"target": "tests/test_breuken_zien.py::TestVragen.vragen", "lines": [61]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertGreater", "fractions.Fraction", "len", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_waarom_het_juiste_antwoord_is_niet_het_langste",
+     "qualname": "TestVragen.test_waarom_het_juiste_antwoord_is_niet_het_langste",
+     "kind": "method",
+     "lines": [72, 79],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: waarom het juiste antwoord is niet het langste.",
+     "calls": [
+      {"target": "tests/test_breuken_zien.py::TestVragen.vragen", "lines": [74]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertLess", "collections.Counter", "len", "map", "max", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_som_past_op_de_balken",
+     "qualname": "TestVragen.test_de_som_past_op_de_balken",
+     "kind": "method",
+     "lines": [81, 85],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: de som past op de balken.",
+     "calls": [
+      {"target": "tests/test_breuken_zien.py::TestVragen.vragen", "lines": [82, 85]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertLessEqual", ".assertTrue", "all", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_gelijke_noemer_is_juist",
+     "qualname": "TestVragen.test_elke_gelijke_noemer_is_juist",
+     "kind": "method",
+     "lines": [87, 93],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: elke gelijke noemer is juist.",
+     "calls": [
+      {"target": "tests/test_breuken_zien.py::snijden", "lines": [92]},
+      {"target": "tests/test_breuken_zien.py::som", "lines": [88]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertEqual",
+      ".assertIsNone",
+      "leeravontuur.kern.wiskunde.breuken_zien.ZIEN.diagnose",
+      "leeravontuur.kern.wiskunde.breuken_zien.ZIEN.lees_vraag",
+      "leeravontuur.kern.wiskunde.breuken_zien.ZIEN.nakijken"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestSnijden",
+   "qualname": "TestSnijden",
+   "lines": [96, 118],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The cutting input.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_het_gearceerde_deel_verandert_nooit",
+     "qualname": "TestSnijden.test_het_gearceerde_deel_verandert_nooit",
+     "kind": "method",
+     "lines": [97, 104],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: het gearceerde deel verandert nooit.",
+     "calls": [
+      {"target": "leeravontuur/terminal/balk.py::SnijInvoer.__init__", "lines": [99]},
+      {"target": "tests/test_breuken_zien.py::snijden", "lines": [98]},
+      {"target": "tests/test_breuken_zien.py::som", "lines": [98]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "obj.breuken",
+       "lines": [102],
+       "candidates": ["leeravontuur/terminal/balk.py::SnijInvoer.breuken"],
+       "candidates_count": 1
+      },
+      {"expr": "obj.toets", "lines": [101], "candidates": [], "candidates_count": 27}
+     ],
+     "external_calls": [".assertEqual", ".assertLessEqual", ".choice", "fractions.Fraction", "random.Random", "range", "zip"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_klik_doet_hetzelfde_als_de_pijl",
+     "qualname": "TestSnijden.test_klik_doet_hetzelfde_als_de_pijl",
+     "kind": "method",
+     "lines": [106, 113],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: klik doet hetzelfde als de pijl.",
+     "calls": [
+      {"target": "leeravontuur/terminal/balk.py::SnijInvoer.__init__", "lines": [107]},
+      {"target": "tests/test_breuken_zien.py::som", "lines": [107]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "a.breuken",
+       "lines": [112],
+       "candidates": ["leeravontuur/terminal/balk.py::SnijInvoer.breuken"],
+       "candidates_count": 1
+      },
+      {"expr": "a.toets", "lines": [109, 113], "candidates": [], "candidates_count": 27},
+      {
+       "expr": "b.breuken",
+       "lines": [112],
+       "candidates": ["leeravontuur/terminal/balk.py::SnijInvoer.breuken"],
+       "candidates_count": 1
+      },
+      {"expr": "b.toets", "lines": [111], "candidates": [], "candidates_count": 27}
+     ],
+     "external_calls": [".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_eerst_snijden",
+     "qualname": "TestSnijden.test_eerst_snijden",
+     "kind": "method",
+     "lines": [115, 118],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: eerst snijden.",
+     "calls": [
+      {"target": "leeravontuur/terminal/balk.py::SnijInvoer.__init__", "lines": [116]},
+      {"target": "tests/test_breuken_zien.py::snijden", "lines": [116]}
+     ],
+     "unresolved_calls": [
+      {"expr": "obj.toets", "lines": [117], "candidates": [], "candidates_count": 27}
+     ],
+     "external_calls": [".assertIn", ".assertIsNone"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestScherm",
+   "qualname": "TestScherm",
+   "lines": [121, 151],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Played on the fake 120×30 screen.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "speel_een",
+     "qualname": "TestScherm.speel_een",
+     "kind": "method",
+     "lines": [122, 126],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "vararg", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Plays one question on the fake screen and gives the stored answer.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "o.antwoorden",
+       "lines": [126],
+       "candidates": [
+        "leeravontuur/kern/frans/tijden.py::TijdZin.antwoorden",
+        "leeravontuur/kern/opslag.py::Opslag.antwoorden",
+        "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.antwoorden"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "self.speel",
+       "lines": [125],
+       "candidates": [
+        "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
+        "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
+        "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel"
+       ],
+       "candidates_count": 3
+      }
+     ],
+     "external_calls": [".opslag", "test_schermen.naar", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_breuken_zien.py::TestScherm.test_aftrekken_met_twee_balken", "lines": [140]},
+      {"caller": "tests/test_breuken_zien.py::TestScherm.test_de_grootste_muur_past", "lines": [148]},
+      {"caller": "tests/test_breuken_zien.py::TestScherm.test_optellen_toont_de_uitkomst", "lines": [135]},
+      {"caller": "tests/test_breuken_zien.py::TestScherm.test_snijden_met_een_tweede_kans", "lines": [129]}
+     ]
+    },
+    {
+     "name": "test_snijden_met_een_tweede_kans",
+     "qualname": "TestScherm.test_snijden_met_een_tweede_kans",
+     "kind": "method",
+     "lines": [128, 132],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: snijden met een tweede kans.",
+     "calls": [
+      {"target": "tests/test_breuken_zien.py::TestScherm.speel_een", "lines": [129]},
+      {"target": "tests/test_breuken_zien.py::snijden", "lines": [129]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_optellen_toont_de_uitkomst",
+     "qualname": "TestScherm.test_optellen_toont_de_uitkomst",
+     "kind": "method",
+     "lines": [134, 137],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: optellen toont de uitkomst.",
+     "calls": [
+      {"target": "tests/test_breuken_zien.py::TestScherm.speel_een", "lines": [135]},
+      {"target": "tests/test_breuken_zien.py::som", "lines": [135]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_aftrekken_met_twee_balken",
+     "qualname": "TestScherm.test_aftrekken_met_twee_balken",
+     "kind": "method",
+     "lines": [139, 142],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: aftrekken met twee balken.",
+     "calls": [
+      {"target": "tests/test_breuken_zien.py::TestScherm.speel_een", "lines": [140]},
+      {"target": "tests/test_breuken_zien.py::som", "lines": [140]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", ".ergens"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_de_grootste_muur_past",
+     "qualname": "TestScherm.test_de_grootste_muur_past",
+     "kind": "method",
+     "lines": [144, 151],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het 6de heeft de hoogste muur: de vier keuzes en de tip staan op 120×30 in beeld.",
+     "explanation": "Test: de grootste muur past.",
+     "calls": [
+      {"target": "leeravontuur/terminal/modellen.py::balken_hoogte", "lines": [147]},
+      {"target": "tests/test_breuken_zien.py::TestScherm.speel_een", "lines": [148]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertEqual",
+      ".assertTrue",
+      "all",
+      "leeravontuur.kern.wiskunde.breuken_zien.ZIEN.maak_met",
+      "len",
+      "next",
+      "random.Random"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "snijden",
+   "qualname": "snijden",
+   "kind": "function",
+   "lines": [26, 27],
+   "params": [],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A fixed question: cut 1/3 into twelfths.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["leeravontuur.kern.wiskunde.breuken_zien.ZIEN.maak_met", "random.Random"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_breuken_zien.py::TestScherm.test_snijden_met_een_tweede_kans", "lines": [129]},
+    {"caller": "tests/test_breuken_zien.py::TestSnijden.test_eerst_snijden", "lines": [116]},
+    {
+     "caller": "tests/test_breuken_zien.py::TestSnijden.test_het_gearceerde_deel_verandert_nooit",
+     "lines": [98]
+    },
+    {"caller": "tests/test_breuken_zien.py::TestVragen.test_elke_gelijke_noemer_is_juist", "lines": [92]}
+   ]
+  },
+  {
+   "name": "som",
+   "qualname": "som",
+   "kind": "function",
+   "lines": [30, 31],
+   "params": [
+    {"name": "t1", "kind": "positional", "default": "1", "annotation": null},
+    {"name": "n1", "kind": "positional", "default": "3", "annotation": null},
+    {"name": "t2", "kind": "positional", "default": "2", "annotation": null},
+    {"name": "n2", "kind": "positional", "default": "9", "annotation": null},
+    {"name": "op", "kind": "positional", "default": "'+'", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "A fixed sum or difference.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": ["leeravontuur.kern.wiskunde.breuken_zien.ZIEN.maak_met", "random.Random"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_breuken_zien.py::TestScherm.test_aftrekken_met_twee_balken", "lines": [140]},
+    {"caller": "tests/test_breuken_zien.py::TestScherm.test_optellen_toont_de_uitkomst", "lines": [135]},
+    {
+     "caller": "tests/test_breuken_zien.py::TestSnijden.test_het_gearceerde_deel_verandert_nooit",
+     "lines": [98]
+    },
+    {"caller": "tests/test_breuken_zien.py::TestSnijden.test_klik_doet_hetzelfde_als_de_pijl", "lines": [107]},
+    {"caller": "tests/test_breuken_zien.py::TestVragen.test_elke_gelijke_noemer_is_juist", "lines": [88]}
+   ]
+  }
+ ]
+}

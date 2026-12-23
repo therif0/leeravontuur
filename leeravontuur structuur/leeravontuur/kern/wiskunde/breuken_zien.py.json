@@ -1,0 +1,422 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/kern/wiskunde/breuken_zien.py",
+ "kind": "python",
+ "layer": "kern",
+ "lines": 255,
+ "source_sha256": "126872e1c942c214952debc61efbe51e1241d7f800046619980a7cbe734eda76",
+ "purpose": "Wiskunde › Breuken › Breuken zien: the fraction wall, cutting bars, cutting to add or subtract, and why?",
+ "details": "No curses. The bars and the choices are models (kern/modellen.py); the cutting itself is in terminal/balk.py.",
+ "module_docstring": "Wiskunde › Breuken › Breuken zien (1.20; werk/afgewerkt/wiskunde/breuken.md, deel C). Zonder curses.",
+ "imports": [
+  {"module": "math", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {
+   "module": "fractions",
+   "names": ["Fraction"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern.getal",
+   "names": ["GetypteBreuk", "lees_breuk"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/getal.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.modellen",
+   "names": ["Breukbalk", "Breukbalken", "Snijbalken", "meerkeuze"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/modellen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.onderwerp",
+   "names": ["Vraag"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/onderwerp.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde.breuken",
+   "names": ["BALK_MAX", "_Breuken"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/wiskunde/breuken.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [
+  "leeravontuur/kern/catalogus.py",
+  "leeravontuur/terminal/curriculum/wiskunde.py",
+  "tests/test_breuken_zien.py"
+ ],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [
+    {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.__init__", "lines": [255]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "F",
+   "line": 16,
+   "value_type": "Name",
+   "value_preview": "Fraction",
+   "explanation": "Short name for Fraction."
+  },
+  {
+   "name": "NAMEN",
+   "line": 17,
+   "value_type": "Dict",
+   "value_preview": "{2: 'halven', 3: 'derden', 4: 'vierden', 5: 'vijfden', 6: 'zesden', 7…",
+   "explanation": "Name of the pieces per denominator (3 = derden)."
+  },
+  {
+   "name": "WAAROM",
+   "line": 20,
+   "value_type": "Tuple",
+   "value_preview": "('gelijk', 'noemer', 'rest', 'optellen', 'gelijknamig', 'helft')",
+   "explanation": "The six why-questions."
+  },
+  {
+   "name": "ZIEN",
+   "line": 255,
+   "value_type": "Call",
+   "value_preview": "BreukenZien()",
+   "explanation": "The topic itself (registered on import)."
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "BreukenZien",
+   "qualname": "BreukenZien",
+   "lines": [23, 252],
+   "bases": ["_Breuken"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The topic with its four kinds of questions.",
+   "attributes": [
+    {"name": "id", "line": 24, "scope": "class", "value_preview": "'wiskunde.breuken.zien'"},
+    {"name": "naam", "line": 25, "scope": "class", "value_preview": "'Breuken zien'"},
+    {"name": "spiek_kop", "line": 26, "scope": "class", "value_preview": "'BREUKEN ZIEN'"},
+    {
+     "name": "omschrijving",
+     "line": 27,
+     "scope": "class",
+     "value_preview": "'de breukenmuur, balken snijden, waarom?'"
+    },
+    {
+     "name": "denkfouten",
+     "line": 28,
+     "scope": "class",
+     "value_preview": "{'verkeerde_noemer': 'in een ander aantal stukken gesneden …"
+    }
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "maak_met",
+     "qualname": "BreukenZien.maak_met",
+     "kind": "method",
+     "lines": [33, 34],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": "None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Makes a question of one kind.",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.soort", "lines": [34]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["getattr"],
+     "dynamic": [
+      {"kind": "getattr", "line": 34, "expr": "getattr(self, '_' + self.soort(p, rng, data))"}
+     ],
+     "called_by": []
+    },
+    {
+     "name": "_muur",
+     "qualname": "BreukenZien._muur",
+     "kind": "method",
+     "lines": [38, 53],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The fraction wall: which fraction is as long as this one? Wrong choices are the closest other fractions.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Breukbalk", "lines": [48]},
+      {"target": "leeravontuur/kern/modellen.py::Breukbalk.van", "lines": [49, 50]},
+      {"target": "leeravontuur/kern/modellen.py::Breukbalken", "lines": [49, 50]},
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [47]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [52]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [43, 44, 45], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".choice", ".random", "abs", "range", "set", "sorted"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_snijden",
+     "qualname": "BreukenZien._snijden",
+     "kind": "method",
+     "lines": [57, 66],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Cut one bar into a given number of pieces.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Breukbalk.van", "lines": [66]},
+      {"target": "leeravontuur/kern/modellen.py::Snijbalken", "lines": [66]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [65]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [65], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".choice", ".randint", "math.gcd", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_som",
+     "qualname": "BreukenZien._som",
+     "kind": "method",
+     "lines": [68, 83],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Cut until two bars have equal pieces, for a sum or a difference.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Breukbalk.van", "lines": [79, 80]},
+      {"target": "leeravontuur/kern/modellen.py::Snijbalken", "lines": [79]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [81]},
+      {"target": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien.sommen", "lines": [72]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [82], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [".choice", "enumerate", "len", "math.lcm"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "sommen",
+     "qualname": "BreukenZien.sommen",
+     "kind": "method",
+     "lines": [85, 100],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Elke (t1, n1, t2, n2, op) van dit leerjaar: de uitkomst past in één balk en is niet 0. Met `beide` moeten soms beide balken gesneden worden (1/2 + 1/3); anders is de ene noemer een veelvoud van de andere.",
+     "explanation": "Every sum and difference of this school year whose result fits in one bar.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [97], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": ["math.gcd", "math.lcm", "range"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien._som", "lines": [72]}
+     ]
+    },
+    {
+     "name": "_waarom",
+     "qualname": "BreukenZien._waarom",
+     "kind": "method",
+     "lines": [104, 165],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "p", "kind": "positional", "default": null, "annotation": null},
+      {"name": "rng", "kind": "positional", "default": null, "annotation": null},
+      {"name": "data", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Why is this true? One reason and two or three misconceptions, with the bars above.",
+     "calls": [
+      {"target": "leeravontuur/kern/modellen.py::Breukbalk.van", "lines": [163]},
+      {"target": "leeravontuur/kern/modellen.py::Breukbalken", "lines": [163]},
+      {"target": "leeravontuur/kern/modellen.py::meerkeuze", "lines": [162]},
+      {"target": "leeravontuur/kern/onderwerp.py::Vraag", "lines": [165]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".choice", ".randint", "len", "math.gcd", "math.lcm", "range", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "lees_vraag",
+     "qualname": "BreukenZien.lees_vraag",
+     "kind": "method",
+     "lines": [169, 173],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Reads '3/9 en 2/9' back into fractions.",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [172]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [171]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["all", "isinstance", "super", "tuple"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "nakijken",
+     "qualname": "BreukenZien.nakijken",
+     "kind": "method",
+     "lines": [175, 185],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Snijden verandert nooit hoeveel er gearceerd is: alleen het aantal stukken telt. Bij `som` is elke gelijke noemer juist, niet alleen de kleinste.",
+     "explanation": "For cutting only the number of pieces counts; for a sum any equal denominator is right.",
+     "calls": [
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.nakijken", "lines": [179]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["len", "super"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien.diagnose", "lines": [242, 245]}
+     ]
+    },
+    {
+     "name": "uitleg",
+     "qualname": "BreukenZien.uitleg",
+     "kind": "method",
+     "lines": [187, 207],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The explanation per kind.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien._waarom_uitleg", "lines": [207]}
+     ],
+     "unresolved_calls": [
+      {"expr": "F", "lines": [202], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": ["math.lcm"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "_waarom_uitleg",
+     "qualname": "BreukenZien._waarom_uitleg",
+     "kind": "staticmethod",
+     "lines": [210, 228],
+     "params": [
+      {"name": "d", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["staticmethod"],
+     "docstring": "Eén zin die verder gaat dan het juiste antwoord (dat staat er al bij).",
+     "explanation": "One sentence that goes further than the right reason.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["math.lcm"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien.uitleg", "lines": [207]}
+     ]
+    },
+    {
+     "name": "tip",
+     "qualname": "BreukenZien.tip",
+     "kind": "method",
+     "lines": [230, 238],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A tip per kind.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "diagnose",
+     "qualname": "BreukenZien.diagnose",
+     "kind": "method",
+     "lines": [240, 252],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "getal", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Wrong number of pieces, unequal pieces, added above and below, or larger numbers taken as larger.",
+     "calls": [
+      {"target": "leeravontuur/kern/wiskunde/breuken_zien.py::BreukenZien.nakijken", "lines": [242, 245]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["isinstance"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/werkwijze.py",
  "kind": "python",
  "layer": "kern",
- "lines": 204,
- "source_sha256": "08ad99279dd7666bb6d19179f2f688f522849e2f5c862ec065a6fc80febf39d7",
+ "lines": 206,
+ "source_sha256": "bda2826812ab689a86f8976565721b92b1f53aac0ed1454a0bb48fcb8117c546",
  "purpose": "The child-facing texts of the fixed way of working, the same for every exercise: praise, the hint per input kind, the messages for unreadable or empty answers, tips and the result headings.",
  "details": "Moved word for word from the terminal in 0.43.2 so that the kern owns every sentence the child reads and the screens only draw them. Used by terminal/oefenaar.py, oefenscherm, vraag_gewoon, vraag_object, taalvakken, vraagstukvakken and tabel. tests/test_werkwijze.py checks that no copy of these texts remains in the terminal.",
  "module_docstring": "De teksten van de vaste werkwijze (docs/architectuur.md), voor elke oefening dezelfde: lof, de hint per soort invoer, wat er staat als een antwoord niet te lezen is, de tweede kans, de tips en de kop na het nakijken.",
@@ -17,7 +17,7 @@
    "module": "leeravontuur.kern.taal",
    "names": ["spelling"],
    "alias": null,
-   "line": 71,
+   "line": 73,
    "resolves_to": ["leeravontuur/kern/taal/__init__.py", "leeravontuur/kern/taal/spelling.py"],
    "internal": true
   },
@@ -25,7 +25,7 @@
    "module": "leeravontuur.kern.catalogus",
    "names": ["ONDERWERPEN"],
    "alias": null,
-   "line": 112,
+   "line": 114,
    "resolves_to": ["leeravontuur/kern/catalogus.py"],
    "internal": true
   }
@@ -48,6 +48,7 @@
   "leeravontuur/kern/wiskunde/inzicht.py",
   "leeravontuur/kern/wiskunde/verhoudingen.py",
   "leeravontuur/terminal/accentbalk.py",
+  "leeravontuur/terminal/balk.py",
   "leeravontuur/terminal/invultabel.py",
   "leeravontuur/terminal/keuzes.py",
   "leeravontuur/terminal/leestekst.py",
@@ -115,127 +116,127 @@
   },
   {
    "name": "ONLEESBAAR",
-   "line": 49,
+   "line": 51,
    "value_type": "Dict",
    "value_preview": "{'janee': 'Typ ja of nee.', 'breuk': 'Typ een breuk, bv. 3/4 (of 1 3/…",
    "explanation": "Per answer type the message when the typed text cannot be read as an answer."
   },
-  {"name": "STEEKPROEF", "line": 103, "value_type": "Constant", "value_preview": "200", "explanation": ""},
+  {"name": "STEEKPROEF", "line": 105, "value_type": "Constant", "value_preview": "200", "explanation": ""},
   {
    "name": "GEEN_GETAL",
-   "line": 137,
+   "line": 139,
    "value_type": "Constant",
    "value_preview": "'Dat is geen getal. Gebruik een komma voor kommagetallen, bv. 0,25.'",
    "explanation": ""
   },
   {
    "name": "LEEG",
-   "line": 138,
+   "line": 140,
    "value_type": "Constant",
    "value_preview": "'Typ eerst je antwoord.'",
    "explanation": ""
   },
   {
    "name": "KLAD_HINT",
-   "line": 139,
+   "line": 141,
    "value_type": "Constant",
    "value_preview": "'Rekenregel + Enter (bv. 70 : 7 = 10) · lege regel of Tab = antwoord'",
    "explanation": "Hint line shown when the klad has focus."
   },
   {
    "name": "VRAAGSTUK_HINTS",
-   "line": 142,
+   "line": 144,
    "value_type": "Dict",
    "value_preview": "{'lees': '←→ = naar een getal · spatie = aanduiden · ↓ = gevraagd · a…",
    "explanation": "The key hints of Oplossen per step and answer type (lees, lees_gevraagd, plan, reken, klok, duur, getal, getal_kort), moved here from terminal/vraagstuk.py in 0.45.1."
   },
   {
    "name": "VRAAGSTUK_ANDERE_STAP",
-   "line": 152,
+   "line": 154,
    "value_type": "Tuple",
    "value_preview": "(' · ↑↓ = andere stap', ' · ↑ = Reken')",
    "explanation": "Added to a hint when ↑↓ go to another step."
   },
   {
    "name": "VRAAGSTUK_NAAR_REKEN",
-   "line": 152,
+   "line": 154,
    "value_type": "Tuple",
    "value_preview": "(' · ↑↓ = andere stap', ' · ↑ = Reken')",
    "explanation": "Added to a hint when ↑ goes back to Reken."
   },
   {
    "name": "MEER_HULP",
-   "line": 153,
+   "line": 155,
    "value_type": "Constant",
    "value_preview": "' Nog hulp nodig? Druk nog eens F1: de leerstof.'",
    "explanation": "Suffix appended to the last tip: another F1 gives the cheat sheet."
   },
   {
    "name": "KORT_HULP",
-   "line": 154,
+   "line": 156,
    "value_type": "Constant",
    "value_preview": "' Nog eens F1: de leerstof.'",
    "explanation": "Short version of MEER_HULP for input objects."
   },
   {
    "name": "SPIEK_TIP",
-   "line": 155,
+   "line": 157,
    "value_type": "Constant",
    "value_preview": "'Kijk in de leerstof hieronder: het stuk met ▸ hoort bij deze vraag.'",
    "explanation": ""
   },
   {
    "name": "ACCENT_KLIK",
-   "line": 156,
+   "line": 158,
    "value_type": "Constant",
    "value_preview": "'Klik: '",
    "explanation": ""
   },
   {
    "name": "GEEN_TIPS",
-   "line": 157,
+   "line": 159,
    "value_type": "Constant",
    "value_preview": "'Geen tips in deze reeks.'",
    "explanation": ""
   },
   {
    "name": "BEWAARD",
-   "line": 158,
+   "line": 160,
    "value_type": "Constant",
    "value_preview": "'Je antwoord is bewaard.'",
    "explanation": ""
   },
   {
    "name": "NOG_NIET",
-   "line": 161,
+   "line": 163,
    "value_type": "Constant",
    "value_preview": "'Nog niet juist.'",
    "explanation": ""
   },
   {
    "name": "NOG_EENS",
-   "line": 162,
+   "line": 164,
    "value_type": "Constant",
    "value_preview": "' Probeer nog eens.'",
    "explanation": ""
   },
   {
    "name": "NOG_EENS_MAATJE",
-   "line": 163,
+   "line": 165,
    "value_type": "Constant",
    "value_preview": "'Probeer nog eens!'",
    "explanation": ""
   },
   {
    "name": "MAAK_KLAD",
-   "line": 164,
+   "line": 166,
    "value_type": "Constant",
    "value_preview": "' Maak eens klad (Tab): reken stap voor stap.'",
    "explanation": ""
   },
   {
    "name": "KLAD_NAKIJKEN",
-   "line": 165,
+   "line": 167,
    "value_type": "Constant",
    "value_preview": "' Kijk je klad nog eens na.'",
    "explanation": ""
@@ -248,7 +249,7 @@
    "name": "hint_voor",
    "qualname": "hint_voor",
    "kind": "function",
-   "lines": [68, 75],
+   "lines": [70, 77],
    "params": [
     {"name": "v", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -257,7 +258,7 @@
    "docstring": "De hint onder het antwoordvak (HINTS). In de ASCII-modus zonder de snelcodes van Frans: é ziet er daar uit als e en accenten tellen er niet mee, dus \"e = e'\" zou onzin zijn (#177).",
    "explanation": "The hint under the answer box; in ASCII mode without the Frans shortcuts (#177).",
    "calls": [
-    {"target": "leeravontuur/kern/werkwijze.py::soort_hint", "lines": [72]}
+    {"target": "leeravontuur/kern/werkwijze.py::soort_hint", "lines": [74]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -297,7 +298,7 @@
    "name": "zonder_verdwenen",
    "qualname": "zonder_verdwenen",
    "kind": "function",
-   "lines": [78, 81],
+   "lines": [80, 83],
    "params": [
     {"name": "v", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -317,7 +318,7 @@
    "name": "soort_hint",
    "qualname": "soort_hint",
    "kind": "function",
-   "lines": [84, 100],
+   "lines": [86, 102],
    "params": [
     {"name": "v", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -326,13 +327,13 @@
    "docstring": "De sleutel in HINTS en ONLEESBAAR voor deze vraag: de soort invoer, of \"vergelijk_gelijk\" als ≤ en ≥ mogen.",
    "explanation": "The key in HINTS and ONLEESBAAR for this question.",
    "calls": [
-    {"target": "leeravontuur/kern/werkwijze.py::getal_soorten", "lines": [97]}
+    {"target": "leeravontuur/kern/werkwijze.py::getal_soorten", "lines": [99]}
    ],
    "unresolved_calls": [],
    "external_calls": ["getattr", "hasattr", "isinstance", "str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/werkwijze.py::hint_voor", "lines": [72]},
+    {"caller": "leeravontuur/kern/werkwijze.py::hint_voor", "lines": [74]},
     {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag._stel_gewoon.toets", "lines": [170]},
     {"caller": "tests/test_bouwstenen.py::TestKern.test_vergelijken_met_gelijk", "lines": [62, 63]},
     {
@@ -353,7 +354,7 @@
    "name": "getal_soorten",
    "qualname": "getal_soorten",
    "kind": "function",
-   "lines": [107, 134],
+   "lines": [109, 136],
    "params": [
     {"name": "vaardigheid", "kind": "positional", "default": null, "annotation": null},
     {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
@@ -366,7 +367,7 @@
    "unresolved_calls": [
     {
      "expr": "o.maak",
-     "lines": [119],
+     "lines": [121],
      "candidates": [
       "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
       "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -385,14 +386,14 @@
    ],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/werkwijze.py::soort_hint", "lines": [97]}
+    {"caller": "leeravontuur/kern/werkwijze.py::soort_hint", "lines": [99]}
    ]
   },
   {
    "name": "tip_titel",
    "qualname": "tip_titel",
    "kind": "function",
-   "lines": [168, 172],
+   "lines": [170, 174],
    "params": [
     {"name": "nr", "kind": "positional", "default": null, "annotation": null},
     {"name": "aantal", "kind": "positional", "default": null, "annotation": null},
@@ -407,7 +408,7 @@
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar._tip", "lines": [327]},
+    {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar._tip", "lines": [333]},
     {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_tip", "lines": [36]},
     {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_tip_gewoon", "lines": [508]},
     {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_tip", "lines": [272]},
@@ -421,7 +422,7 @@
    "name": "tip_zonder_nummer",
    "qualname": "tip_zonder_nummer",
    "kind": "function",
-   "lines": [175, 177],
+   "lines": [177, 179],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -445,7 +446,7 @@
    "name": "kop_goed",
    "qualname": "kop_goed",
    "kind": "function",
-   "lines": [180, 181],
+   "lines": [182, 183],
    "params": [
     {"name": "lof", "kind": "positional", "default": null, "annotation": null},
     {"name": "extra", "kind": "positional", "default": null, "annotation": null}
@@ -471,7 +472,7 @@
    "name": "hoofdletter",
    "qualname": "hoofdletter",
    "kind": "function",
-   "lines": [184, 186],
+   "lines": [186, 188],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -515,7 +516,7 @@
    "name": "met_punt",
    "qualname": "met_punt",
    "kind": "function",
-   "lines": [189, 192],
+   "lines": [191, 194],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -541,14 +542,14 @@
      "lines": [396]
     },
     {"caller": "leeravontuur/kern/taal/woordenschat.py::WoordenMaken.uitleg_auto", "lines": [274]},
-    {"caller": "leeravontuur/kern/werkwijze.py::kop_fout", "lines": [199]}
+    {"caller": "leeravontuur/kern/werkwijze.py::kop_fout", "lines": [201]}
    ]
   },
   {
    "name": "kop_fout",
    "qualname": "kop_fout",
    "kind": "function",
-   "lines": [195, 199],
+   "lines": [197, 201],
    "params": [
     {"name": "verwacht", "kind": "positional", "default": null, "annotation": null},
     {"name": "extra", "kind": "positional", "default": null, "annotation": null}
@@ -558,7 +559,7 @@
    "docstring": "Na een fout antwoord; verwacht = None: het juiste antwoord staat eronder (Taal).",
    "explanation": "Heading after a wrong answer, with the expected answer or, for Taal, without it.",
    "calls": [
-    {"target": "leeravontuur/kern/werkwijze.py::met_punt", "lines": [199]}
+    {"target": "leeravontuur/kern/werkwijze.py::met_punt", "lines": [201]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -581,7 +582,7 @@
    "name": "kop_onderweg",
    "qualname": "kop_onderweg",
    "kind": "function",
-   "lines": [202, 204],
+   "lines": [204, 206],
    "params": [
     {"name": "fouten", "kind": "positional", "default": null, "annotation": null},
     {"name": "extra", "kind": "positional", "default": null, "annotation": null}

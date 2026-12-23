@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/balk.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 291,
- "source_sha256": "02bf01e7a3f87b0ee1f5072051a8ce375a9419928eb8fa5ea8795eada54ff81f",
+ "lines": 365,
+ "source_sha256": "9b2b18311779f64de15736541cced5b4b1ef418ef70760c7e05dd281a9606862",
  "purpose": "Four interactive model input objects: fraction bar (shade pieces), hundred-square (colour cells), treasure map / coordinate grid (place a cross) and analogue clock (set the hands).",
  "details": "BalkInvoer ('balk'), VeldInvoer ('veld'), CoordInvoer ('coord') and KlokInvoer ('wijzers') follow the same input-object protocol as terminal/rooster.py: hoogte, knoppen, teken, toets (returns None until the answer is submitted, then (text, number)), hulp, rijen, plus attributes melding, melding_rol, fouten, diagnose, cursor_pos, hint (and optionally naast). Drawing is delegated to terminal/modellen.py (teken_balk, teken_veld, teken_kaart, teken_klok), whose click callbacks create the click actions ('stuk', 'vak', 'rij', 'punt', 'wijzer') that toets handles. The data models (Breukbalk, Wijzerklok, kaart) come from kern/modellen.py. The table INVOER at the bottom is merged into terminal/oefenaar.py's INVOER.",
  "module_docstring": "Interactieve modellen als invoer-objecten voor terminal/oefenaar.py (zelfde vorm als terminal/rooster.py): de breukbalk (arceren, noemer kiezen, vereenvoudigen), het honderdveld (vakjes kleuren), de schatkaart (een kruisje zetten) en de wi…",
@@ -37,10 +37,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["HINTS"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.kern.wiskunde.grootheden",
    "names": ["klok_tekst"],
    "alias": null,
-   "line": 14,
+   "line": 15,
    "resolves_to": ["leeravontuur/kern/wiskunde/grootheden.py"],
    "internal": true
   },
@@ -48,7 +56,7 @@
    "module": "leeravontuur.terminal",
    "names": ["modellen"],
    "alias": null,
-   "line": 15,
+   "line": 16,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/modellen.py"],
    "internal": true
   },
@@ -56,7 +64,7 @@
    "module": "leeravontuur.terminal.invoer",
    "names": ["Plaats"],
    "alias": null,
-   "line": 16,
+   "line": 17,
    "resolves_to": ["leeravontuur/terminal/invoer.py"],
    "internal": true
   },
@@ -64,40 +72,45 @@
    "module": "leeravontuur.terminal.scherm",
    "names": ["ENTER", "ENTER_TOETS", "ESC", "HULP"],
    "alias": null,
-   "line": 17,
+   "line": 18,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/werkwijze.py", "tests/test_klok.py", "tests/test_w7_aanvullingen.py"],
+ "imported_by": [
+  "leeravontuur/terminal/werkwijze.py",
+  "tests/test_breuken_zien.py",
+  "tests/test_klok.py",
+  "tests/test_w7_aanvullingen.py"
+ ],
  "module_calls": [],
  "constants": [
   {
    "name": "NOEMER_MAX",
-   "line": 19,
+   "line": 20,
    "value_type": "Constant",
    "value_preview": "20",
    "explanation": "Largest denominator the child can pick for a bar."
   },
   {
    "name": "HINT",
-   "line": 230,
+   "line": 304,
    "value_type": "Constant",
    "value_preview": "'←→ 1 min · ↑↓ 5 min · + − 1 uur · klik of sleep de lange wijzer · En…",
    "explanation": "Hint line for the clock drawn in the terminal."
   },
   {
    "name": "HINT_VENSTER",
-   "line": 231,
+   "line": 305,
    "value_type": "Constant",
    "value_preview": "'Sleep de lange wijzer, of ←→ ↑↓ + −. Enter = klaar'",
    "explanation": "Hint line when the clock is in the clock window."
   },
   {
    "name": "INVOER",
-   "line": 291,
+   "line": 365,
    "value_type": "Dict",
-   "value_preview": "{'balk': BalkInvoer, 'veld': VeldInvoer, 'coord': CoordInvoer, 'wijze…",
+   "value_preview": "{'balk': BalkInvoer, 'snij': SnijInvoer, 'veld': VeldInvoer, 'coord':…",
    "explanation": "See registries."
   }
  ],
@@ -112,19 +125,19 @@
   {
    "name": "BalkInvoer",
    "qualname": "BalkInvoer",
-   "lines": [22, 102],
+   "lines": [23, 103],
    "bases": ["Plaats"],
    "decorators": [],
    "docstring": "",
    "explanation": "Fraction bar input: shade pieces, optionally choose the denominator or simplify.",
    "attributes": [
-    {"name": "x0", "line": 23, "scope": "class", "value_preview": "8"},
-    {"name": "noemer", "line": 27, "scope": "instance", "value_preview": null},
-    {"name": "gearceerd", "line": 28, "scope": "instance", "value_preview": null},
-    {"name": "cursor", "line": 29, "scope": "instance", "value_preview": null},
-    {"name": "vast", "line": 30, "scope": "instance", "value_preview": null},
-    {"name": "hint", "line": 33, "scope": "instance", "value_preview": null},
-    {"name": "melding", "line": 71, "scope": "instance", "value_preview": null}
+    {"name": "x0", "line": 24, "scope": "class", "value_preview": "8"},
+    {"name": "noemer", "line": 28, "scope": "instance", "value_preview": null},
+    {"name": "gearceerd", "line": 29, "scope": "instance", "value_preview": null},
+    {"name": "cursor", "line": 30, "scope": "instance", "value_preview": null},
+    {"name": "vast", "line": 31, "scope": "instance", "value_preview": null},
+    {"name": "hint", "line": 34, "scope": "instance", "value_preview": null},
+    {"name": "melding", "line": 72, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -132,7 +145,7 @@
      "name": "__init__",
      "qualname": "BalkInvoer.__init__",
      "kind": "method",
-     "lines": [25, 34],
+     "lines": [26, 35],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -152,7 +165,7 @@
      "name": "hoogte",
      "qualname": "BalkInvoer.hoogte",
      "kind": "method",
-     "lines": [36, 37],
+     "lines": [37, 38],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nagekeken", "kind": "positional", "default": "False", "annotation": null}
@@ -171,7 +184,7 @@
      "name": "knoppen",
      "qualname": "BalkInvoer.knoppen",
      "kind": "method",
-     "lines": [39, 44],
+     "lines": [40, 45],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -189,7 +202,7 @@
      "name": "teken",
      "qualname": "BalkInvoer.teken",
      "kind": "method",
-     "lines": [46, 57],
+     "lines": [47, 58],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -202,13 +215,13 @@
      "docstring": "",
      "explanation": "Draws the bar below the buddy with a click action per piece, the shaded count over the denominator, and while working a ▲ under the cursor piece and the text 'n stukken'.",
      "calls": [
-      {"target": "leeravontuur/terminal/modellen.py::stuk_grenzen", "lines": [55]},
-      {"target": "leeravontuur/terminal/modellen.py::teken_balk", "lines": [49]}
+      {"target": "leeravontuur/terminal/modellen.py::stuk_grenzen", "lines": [56]},
+      {"target": "leeravontuur/terminal/modellen.py::teken_balk", "lines": [50]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [53, 56, 57],
+       "lines": [54, 57, 58],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       }
@@ -221,7 +234,7 @@
      "name": "toets",
      "qualname": "BalkInvoer.toets",
      "kind": "method",
-     "lines": [59, 93],
+     "lines": [60, 94],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -231,14 +244,14 @@
      "docstring": "",
      "explanation": "A click on a piece selects and toggles it; Enter submits 'teller/noemer' as a GetypteBreuk (needs at least one piece shaded); ←/→ move; Space toggles; ↑/↓ change the denominator (1..20, dropping shaded pieces beyond it) unless fixed; 'v' simplifies via Breukbalk.vereenvoudig and says so.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::GetypteBreuk", "lines": [70]},
-      {"target": "leeravontuur/kern/modellen.py::Breukbalk", "lines": [85]},
-      {"target": "leeravontuur/terminal/balk.py::BalkInvoer.wissel", "lines": [63, 77]}
+      {"target": "leeravontuur/kern/getal.py::GetypteBreuk", "lines": [71]},
+      {"target": "leeravontuur/kern/modellen.py::Breukbalk", "lines": [86]},
+      {"target": "leeravontuur/terminal/balk.py::BalkInvoer.wissel", "lines": [64, 78]}
      ],
      "unresolved_calls": [
       {
        "expr": "Breukbalk(self.noemer, set(range(len(self.gearceerd)))).ver…",
-       "lines": [85],
+       "lines": [86],
        "candidates": ["leeravontuur/kern/modellen.py::Breukbalk.vereenvoudig"],
        "candidates_count": 1
       }
@@ -251,7 +264,7 @@
      "name": "wissel",
      "qualname": "BalkInvoer.wissel",
      "kind": "method",
-     "lines": [95, 96],
+     "lines": [96, 97],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -264,14 +277,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/balk.py::BalkInvoer.toets", "lines": [63, 77]}
+      {"caller": "leeravontuur/terminal/balk.py::BalkInvoer.toets", "lines": [64, 78]}
      ]
     },
     {
      "name": "hulp",
      "qualname": "BalkInvoer.hulp",
      "kind": "method",
-     "lines": [98, 99],
+     "lines": [99, 100],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null}
@@ -282,7 +295,7 @@
      "explanation": "The topic's tip for this question (the Oefenaar calls hulp(o) for every input object).",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "o.tip", "lines": [99], "candidates": [], "candidates_count": 55}
+      {"expr": "o.tip", "lines": [100], "candidates": [], "candidates_count": 56}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -292,7 +305,7 @@
      "name": "rijen",
      "qualname": "BalkInvoer.rijen",
      "kind": "method",
-     "lines": [101, 102],
+     "lines": [102, 103],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -309,19 +322,250 @@
    ]
   },
   {
+   "name": "SnijInvoer",
+   "qualname": "SnijInvoer",
+   "lines": [106, 176],
+   "bases": ["Plaats"],
+   "decorators": [],
+   "docstring": "Balken snijden (Breuken zien, 1.20): elk stuk van een balk wordt in 2, 3, 4 … stukken gesneden; het gearceerde deel blijft even lang. Bij twee balken die allebei los zijn, kiest ←→ (of een klik) de balk.",
+   "explanation": "The cutting input: every piece of a bar is cut into 2, 3, 4 ... pieces; the shaded part keeps its length.",
+   "attributes": [
+    {"name": "x0", "line": 109, "scope": "class", "value_preview": "8"},
+    {"name": "keer", "line": 113, "scope": "instance", "value_preview": null},
+    {"name": "nu", "line": 114, "scope": "instance", "value_preview": null},
+    {"name": "hint", "line": 117, "scope": "instance", "value_preview": null},
+    {"name": "melding", "line": 165, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "tests/test_breuken_zien.py::TestSnijden.test_eerst_snijden", "lines": [116]},
+    {
+     "caller": "tests/test_breuken_zien.py::TestSnijden.test_het_gearceerde_deel_verandert_nooit",
+     "lines": [99]
+    },
+    {"caller": "tests/test_breuken_zien.py::TestSnijden.test_klik_doet_hetzelfde_als_de_pijl", "lines": [107]}
+   ],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "SnijInvoer.__init__",
+     "kind": "method",
+     "lines": [111, 117],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Starts uncut, on the first bar that may be cut.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_breuken_zien.py::TestSnijden.test_eerst_snijden", "lines": [116]},
+      {
+       "caller": "tests/test_breuken_zien.py::TestSnijden.test_het_gearceerde_deel_verandert_nooit",
+       "lines": [99]
+      },
+      {
+       "caller": "tests/test_breuken_zien.py::TestSnijden.test_klik_doet_hetzelfde_als_de_pijl",
+       "lines": [107]
+      }
+     ]
+    },
+    {
+     "name": "hoogte",
+     "qualname": "SnijInvoer.hoogte",
+     "kind": "method",
+     "lines": [119, 121],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nagekeken", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Three rows per bar, plus the result after checking.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "knoppen",
+     "qualname": "SnijInvoer.knoppen",
+     "kind": "method",
+     "lines": [123, 126],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The keys in the bottom bar; the key for the other bar only when both can be cut.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "breuken",
+     "qualname": "SnijInvoer.breuken",
+     "kind": "method",
+     "lines": [128, 129],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The fractions as cut now, one per bar.",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::GetypteBreuk", "lines": [129]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["tuple", "zip"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/balk.py::SnijInvoer.teken", "lines": [133]},
+      {"caller": "leeravontuur/terminal/balk.py::SnijInvoer.toets", "lines": [163]}
+     ]
+    },
+    {
+     "name": "teken",
+     "qualname": "SnijInvoer.teken",
+     "kind": "method",
+     "lines": [131, 146],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "s", "kind": "positional", "default": null, "annotation": null},
+      {"name": "y", "kind": "positional", "default": null, "annotation": null},
+      {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "hulp", "kind": "positional", "default": "False", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Draws the bars with their fraction, and after a right answer the result bar.",
+     "calls": [
+      {"target": "leeravontuur/terminal/balk.py::SnijInvoer.breuken", "lines": [133]},
+      {"target": "leeravontuur/terminal/modellen.py::teken_balk", "lines": [135, 146]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "s.put",
+       "lines": [138, 140, 142],
+       "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": ["enumerate", "len", "range", "set", "zip"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "snijd",
+     "qualname": "SnijInvoer.snijd",
+     "kind": "method",
+     "lines": [148, 151],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "i", "kind": "positional", "default": null, "annotation": null},
+      {"name": "richting", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Elk stuk van balk i in een stukje meer (of minder); na het fijnste komt weer de hele balk.",
+     "explanation": "Cuts each piece of one bar one finer or coarser, round and round, up to 20 pieces.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/balk.py::SnijInvoer.toets", "lines": [157, 167]}
+     ]
+    },
+    {
+     "name": "toets",
+     "qualname": "SnijInvoer.toets",
+     "kind": "method",
+     "lines": [153, 170],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "k", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Arrows and clicks cut or choose a bar; Enter answers, but only after cutting.",
+     "calls": [
+      {"target": "leeravontuur/terminal/balk.py::SnijInvoer.breuken", "lines": [163]},
+      {"target": "leeravontuur/terminal/balk.py::SnijInvoer.snijd", "lines": [157, 167]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["all", "isinstance", "len", "next", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "hulp",
+     "qualname": "SnijInvoer.hulp",
+     "kind": "method",
+     "lines": [172, 173],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The tip of the topic.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "o.tip", "lines": [173], "candidates": [], "candidates_count": 56}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "rijen",
+     "qualname": "SnijInvoer.rijen",
+     "kind": "method",
+     "lines": [175, 176],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "No grid rows.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
    "name": "VeldInvoer",
    "qualname": "VeldInvoer",
-   "lines": [105, 166],
+   "lines": [179, 240],
    "bases": ["Plaats"],
    "decorators": [],
    "docstring": "Het honderdveld: vakjes kleuren met de pijltjes en spatie, een hele rij met r, of met de muis.",
    "explanation": "Hundred-square input: colour cells, whole rows or single cells.",
    "attributes": [
-    {"name": "x0", "line": 107, "scope": "class", "value_preview": "8"},
-    {"name": "gekleurd", "line": 111, "scope": "instance", "value_preview": null},
-    {"name": "cursor", "line": 112, "scope": "instance", "value_preview": null},
-    {"name": "hint", "line": 115, "scope": "instance", "value_preview": null},
-    {"name": "naast", "line": 116, "scope": "instance", "value_preview": null}
+    {"name": "x0", "line": 181, "scope": "class", "value_preview": "8"},
+    {"name": "gekleurd", "line": 185, "scope": "instance", "value_preview": null},
+    {"name": "cursor", "line": 186, "scope": "instance", "value_preview": null},
+    {"name": "hint", "line": 189, "scope": "instance", "value_preview": null},
+    {"name": "naast", "line": 190, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
@@ -329,7 +573,7 @@
      "name": "__init__",
      "qualname": "VeldInvoer.__init__",
      "kind": "method",
-     "lines": [109, 116],
+     "lines": [183, 190],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -349,7 +593,7 @@
      "name": "hoogte",
      "qualname": "VeldInvoer.hoogte",
      "kind": "method",
-     "lines": [118, 119],
+     "lines": [192, 193],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nagekeken", "kind": "positional", "default": "False", "annotation": null}
@@ -368,7 +612,7 @@
      "name": "knoppen",
      "qualname": "VeldInvoer.knoppen",
      "kind": "method",
-     "lines": [121, 123],
+     "lines": [195, 197],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -386,7 +630,7 @@
      "name": "teken",
      "qualname": "VeldInvoer.teken",
      "kind": "method",
-     "lines": [125, 132],
+     "lines": [199, 206],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -399,12 +643,12 @@
      "docstring": "",
      "explanation": "Draws the 10×10 grid with click actions per cell and per row arrow, and the count 'n van de 100 = n %'.",
      "calls": [
-      {"target": "leeravontuur/terminal/modellen.py::teken_veld", "lines": [128]}
+      {"target": "leeravontuur/terminal/modellen.py::teken_veld", "lines": [202]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [131, 132],
+       "lines": [205, 206],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       }
@@ -417,7 +661,7 @@
      "name": "toets",
      "qualname": "VeldInvoer.toets",
      "kind": "method",
-     "lines": [134, 155],
+     "lines": [208, 229],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -427,7 +671,7 @@
      "docstring": "",
      "explanation": "Click on a cell toggles it; click on a row arrow toggles the whole row; Enter submits the count as a percentage (Decimal); arrows move the cursor within the grid; Space toggles; r toggles the row.",
      "calls": [
-      {"target": "leeravontuur/terminal/balk.py::VeldInvoer.rij", "lines": [141, 154]}
+      {"target": "leeravontuur/terminal/balk.py::VeldInvoer.rij", "lines": [215, 228]}
      ],
      "unresolved_calls": [],
      "external_calls": ["decimal.Decimal", "divmod", "isinstance", "len", "max", "min", "ord"],
@@ -438,7 +682,7 @@
      "name": "rij",
      "qualname": "VeldInvoer.rij",
      "kind": "method",
-     "lines": [157, 160],
+     "lines": [231, 234],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -451,14 +695,14 @@
      "external_calls": ["range", "set"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/balk.py::VeldInvoer.toets", "lines": [141, 154]}
+      {"caller": "leeravontuur/terminal/balk.py::VeldInvoer.toets", "lines": [215, 228]}
      ]
     },
     {
      "name": "hulp",
      "qualname": "VeldInvoer.hulp",
      "kind": "method",
-     "lines": [162, 163],
+     "lines": [236, 237],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null}
@@ -469,7 +713,7 @@
      "explanation": "The topic's tip for this question (the Oefenaar calls hulp(o) for every input object).",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "o.tip", "lines": [163], "candidates": [], "candidates_count": 55}
+      {"expr": "o.tip", "lines": [237], "candidates": [], "candidates_count": 56}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -479,7 +723,7 @@
      "name": "rijen",
      "qualname": "VeldInvoer.rijen",
      "kind": "method",
-     "lines": [165, 166],
+     "lines": [239, 240],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -498,18 +742,18 @@
   {
    "name": "CoordInvoer",
    "qualname": "CoordInvoer",
-   "lines": [169, 227],
+   "lines": [243, 301],
    "bases": ["Plaats"],
    "decorators": [],
    "docstring": "De schatkaart of het assenstelsel: zet een kruisje met de pijltjes en Enter, of met een klik.",
    "explanation": "Treasure-map / coordinate-system input: place a cross.",
    "attributes": [
-    {"name": "x0", "line": 171, "scope": "class", "value_preview": "8"},
-    {"name": "kaart", "line": 175, "scope": "instance", "value_preview": null},
-    {"name": "cursor", "line": 177, "scope": "instance", "value_preview": null},
-    {"name": "gekozen", "line": 178, "scope": "instance", "value_preview": null},
-    {"name": "hint", "line": 181, "scope": "instance", "value_preview": null},
-    {"name": "naast", "line": 182, "scope": "instance", "value_preview": null}
+    {"name": "x0", "line": 245, "scope": "class", "value_preview": "8"},
+    {"name": "kaart", "line": 249, "scope": "instance", "value_preview": null},
+    {"name": "cursor", "line": 251, "scope": "instance", "value_preview": null},
+    {"name": "gekozen", "line": 252, "scope": "instance", "value_preview": null},
+    {"name": "hint", "line": 255, "scope": "instance", "value_preview": null},
+    {"name": "naast", "line": 256, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "tests/test_w7_aanvullingen.py::TestRoute.test_met_een_klik", "lines": [119]}
@@ -519,7 +763,7 @@
      "name": "__init__",
      "qualname": "CoordInvoer.__init__",
      "kind": "method",
-     "lines": [173, 182],
+     "lines": [247, 256],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -533,13 +777,13 @@
      "unresolved_calls": [
       {
        "expr": "self.kaart.xs",
-       "lines": [176],
+       "lines": [250],
        "candidates": ["leeravontuur/kern/modellen.py::Kaart.xs"],
        "candidates_count": 1
       },
       {
        "expr": "self.kaart.ys",
-       "lines": [176],
+       "lines": [250],
        "candidates": ["leeravontuur/kern/modellen.py::Kaart.ys"],
        "candidates_count": 1
       }
@@ -554,7 +798,7 @@
      "name": "hoogte",
      "qualname": "CoordInvoer.hoogte",
      "kind": "method",
-     "lines": [184, 185],
+     "lines": [258, 259],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nagekeken", "kind": "positional", "default": "False", "annotation": null}
@@ -567,7 +811,7 @@
      "unresolved_calls": [
       {
        "expr": "self.kaart.ys",
-       "lines": [185],
+       "lines": [259],
        "candidates": ["leeravontuur/kern/modellen.py::Kaart.ys"],
        "candidates_count": 1
       }
@@ -580,7 +824,7 @@
      "name": "knoppen",
      "qualname": "CoordInvoer.knoppen",
      "kind": "method",
-     "lines": [187, 188],
+     "lines": [261, 262],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -598,7 +842,7 @@
      "name": "teken",
      "qualname": "CoordInvoer.teken",
      "kind": "method",
-     "lines": [190, 200],
+     "lines": [264, 274],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -611,24 +855,24 @@
      "docstring": "",
      "explanation": "Draws the map with the cursor; after checking adds the right point (if the child missed) and marks the chosen one ✔ or ✘; while working shows 'Jij: <name of the cursor position>'.",
      "calls": [
-      {"target": "leeravontuur/terminal/modellen.py::teken_kaart", "lines": [197]}
+      {"target": "leeravontuur/terminal/modellen.py::teken_kaart", "lines": [271]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [200],
+       "lines": [274],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "self.kaart.naam",
-       "lines": [200],
+       "lines": [274],
        "candidates": ["leeravontuur/kern/modellen.py::Kaart.naam"],
        "candidates_count": 1
       },
       {
        "expr": "self.kaart.xs",
-       "lines": [200],
+       "lines": [274],
        "candidates": ["leeravontuur/kern/modellen.py::Kaart.xs"],
        "candidates_count": 1
       }
@@ -641,7 +885,7 @@
      "name": "toets",
      "qualname": "CoordInvoer.toets",
      "kind": "method",
-     "lines": [202, 216],
+     "lines": [276, 290],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -651,18 +895,18 @@
      "docstring": "",
      "explanation": "A click on a point chooses it at once; Enter chooses the cursor position; arrows move the cursor within the grid.",
      "calls": [
-      {"target": "leeravontuur/terminal/balk.py::CoordInvoer.kies", "lines": [206, 209]}
+      {"target": "leeravontuur/terminal/balk.py::CoordInvoer.kies", "lines": [280, 283]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.kaart.xs",
-       "lines": [210],
+       "lines": [284],
        "candidates": ["leeravontuur/kern/modellen.py::Kaart.xs"],
        "candidates_count": 1
       },
       {
        "expr": "self.kaart.ys",
-       "lines": [210],
+       "lines": [284],
        "candidates": ["leeravontuur/kern/modellen.py::Kaart.ys"],
        "candidates_count": 1
       }
@@ -675,7 +919,7 @@
      "name": "kies",
      "qualname": "CoordInvoer.kies",
      "kind": "method",
-     "lines": [218, 221],
+     "lines": [292, 295],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -687,7 +931,7 @@
      "unresolved_calls": [
       {
        "expr": "self.kaart.naam",
-       "lines": [220],
+       "lines": [294],
        "candidates": ["leeravontuur/kern/modellen.py::Kaart.naam"],
        "candidates_count": 1
       }
@@ -695,14 +939,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/balk.py::CoordInvoer.toets", "lines": [206, 209]}
+      {"caller": "leeravontuur/terminal/balk.py::CoordInvoer.toets", "lines": [280, 283]}
      ]
     },
     {
      "name": "hulp",
      "qualname": "CoordInvoer.hulp",
      "kind": "method",
-     "lines": [223, 224],
+     "lines": [297, 298],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null}
@@ -713,7 +957,7 @@
      "explanation": "The topic's tip for this question (the Oefenaar calls hulp(o) for every input object).",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "o.tip", "lines": [224], "candidates": [], "candidates_count": 55}
+      {"expr": "o.tip", "lines": [298], "candidates": [], "candidates_count": 56}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -723,7 +967,7 @@
      "name": "rijen",
      "qualname": "CoordInvoer.rijen",
      "kind": "method",
-     "lines": [226, 227],
+     "lines": [300, 301],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -742,17 +986,17 @@
   {
    "name": "KlokInvoer",
    "qualname": "KlokInvoer",
-   "lines": [234, 288],
+   "lines": [308, 362],
    "bases": ["Plaats"],
    "decorators": [],
    "docstring": "De wijzers van een klok zetten: ←→ per minuut, ↑↓ per 5 minuten, + en − per uur, of klik waar de lange wijzer moet staan. De uurwijzer draait mee, zoals op een echte klok.",
    "explanation": "Analogue clock input: set the hands.",
    "attributes": [
-    {"name": "x0", "line": 237, "scope": "class", "value_preview": "8"},
-    {"name": "t", "line": 241, "scope": "instance", "value_preview": null},
-    {"name": "hint", "line": 244, "scope": "instance", "value_preview": null},
-    {"name": "naast", "line": 245, "scope": "instance", "value_preview": null},
-    {"name": "h", "line": 246, "scope": "instance", "value_preview": null}
+    {"name": "x0", "line": 311, "scope": "class", "value_preview": "8"},
+    {"name": "t", "line": 315, "scope": "instance", "value_preview": null},
+    {"name": "hint", "line": 318, "scope": "instance", "value_preview": null},
+    {"name": "naast", "line": 319, "scope": "instance", "value_preview": null},
+    {"name": "h", "line": 320, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "tests/test_klok.py::TestWijzersZetten.test_toetsen_en_klikken", "lines": [126]}
@@ -762,7 +1006,7 @@
      "name": "__init__",
      "qualname": "KlokInvoer.__init__",
      "kind": "method",
-     "lines": [239, 246],
+     "lines": [313, 320],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -784,7 +1028,7 @@
      "name": "hoogte",
      "qualname": "KlokInvoer.hoogte",
      "kind": "method",
-     "lines": [248, 249],
+     "lines": [322, 323],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nagekeken", "kind": "positional", "default": "False", "annotation": null}
@@ -803,7 +1047,7 @@
      "name": "knoppen",
      "qualname": "KlokInvoer.knoppen",
      "kind": "method",
-     "lines": [251, 253],
+     "lines": [325, 327],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -821,7 +1065,7 @@
      "name": "teken",
      "qualname": "KlokInvoer.teken",
      "kind": "method",
-     "lines": [255, 261],
+     "lines": [329, 335],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -834,8 +1078,8 @@
      "docstring": "",
      "explanation": "Draws the analogue clock at the current time; after checking marks right/wrong and shows the right time; adapts height, feedback position and hint when the clock is drawn in the clock window.",
      "calls": [
-      {"target": "leeravontuur/kern/modellen.py::Wijzerklok", "lines": [256]},
-      {"target": "leeravontuur/terminal/modellen.py::teken_klok", "lines": [256]}
+      {"target": "leeravontuur/kern/modellen.py::Wijzerklok", "lines": [330]},
+      {"target": "leeravontuur/terminal/modellen.py::teken_klok", "lines": [330]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -846,7 +1090,7 @@
      "name": "toets",
      "qualname": "KlokInvoer.toets",
      "kind": "method",
-     "lines": [263, 282],
+     "lines": [337, 356],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -856,7 +1100,7 @@
      "docstring": "",
      "explanation": "A click or drag at an offset from the centre sets the minute hand from the angle (the hour follows when passing 12); ←/→ ±1 min, ↑/↓ ±5 min, + / − ±1 hour; Enter submits the time text and minutes as a Decimal.",
      "calls": [
-      {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_tekst", "lines": [281]}
+      {"target": "leeravontuur/kern/wiskunde/grootheden.py::klok_tekst", "lines": [355]}
      ],
      "unresolved_calls": [],
      "external_calls": ["decimal.Decimal", "isinstance", "math.atan2", "math.degrees", "ord", "round"],
@@ -867,7 +1111,7 @@
      "name": "hulp",
      "qualname": "KlokInvoer.hulp",
      "kind": "method",
-     "lines": [284, 285],
+     "lines": [358, 359],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null}
@@ -878,7 +1122,7 @@
      "explanation": "The topic's tip for this question (the Oefenaar calls hulp(o) for every input object).",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "o.tip", "lines": [285], "candidates": [], "candidates_count": 55}
+      {"expr": "o.tip", "lines": [359], "candidates": [], "candidates_count": 56}
      ],
      "external_calls": [],
      "dynamic": [],
@@ -888,7 +1132,7 @@
      "name": "rijen",
      "qualname": "KlokInvoer.rijen",
      "kind": "method",
-     "lines": [287, 288],
+     "lines": [361, 362],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
