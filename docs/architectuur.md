@@ -630,6 +630,11 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
 - `terminal/vak.py`: een vak met een rand en een titel in de rand (zoals btop), een toets in de onderrand (klikbaar),
   een rand in de rol `rand_focus` voor het vak waar het kind typt, en de aanduiding om te bladeren (`blad_rand`, `blad_teken`,
   `blad_stap`). In ASCII-modus worden de randen + - | (`tekens.py`).
+- **Kijk en Probeer in de Leerstof** (1.35.0, `werk/leerstof.md`): een onderwerp met `Onderwerp.les` ({soort: (naam, voorbeeld)}) krijgt in het menu
+  Leerstof (en met S) een voorbeeld per soort vraag. `kern/les.py` maakt het uit een gewone vraag en haar `oplossing(v)`: regel per regel, met per
+  regel één gat (het laatste getal dat er nieuw is). `Invullen` kijkt na. `terminal/schermen/les.py` tekent. Geen `Sessie`: het is geen oefening, er
+  wordt niets bewaard. `curriculum.Onderwerp.leerstof(app, kr)` opent de les of het blad; ze geeft True als het kind wil oefenen, en wie ze opende,
+  start dan de reeks. Een onderwerp erbij = `les` invullen; elke soort moet een `oplossing` hebben (`tests/test_les.py`).
 - **Bladeren** (1.4.2, `werk/afgewerkt/bladeren.md`): wat het kind **leest**, staat op pagina's; een lijst waarin ouder/leraar iets **opzoekt**, scrolt
   (`Scherm.lijst_lezer`), net als een lijst waaruit je kiest. `kern/bladeren.py` verdeelt regels over pagina's: hele stukken (`knippen` zegt per
   regel hoe erg een nieuwe pagina daar is), zo weinig mogelijk pagina's, ongeveer even vol. In een oefening: `OefenScherm.pagina(naam, bladen)`

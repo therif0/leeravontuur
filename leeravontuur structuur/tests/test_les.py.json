@@ -1,0 +1,565 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_les.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 167,
+ "source_sha256": "47507b99e9699e330f7e066c36b2cb1ee40ecb6b5d1f8189b76e9771e87ab4e6",
+ "purpose": "Tests of Kijk and Probeer in Leerstof (1.35.0).",
+ "details": "Every kind in every grade: the example is right, each gap is a number that is new in its line, and it fits on 120×30. On the screen: keys, clicks, asking for the number, nothing given away early, nothing stored.",
+ "module_docstring": "Kijk en Probeer in de Leerstof (1.35.0, werk/leerstof.md): kern/les.py en terminal/schermen/les.py.",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 3, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 4, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 5, "resolves_to": [], "internal": false},
+  {
+   "module": "types",
+   "names": ["SimpleNamespace"],
+   "alias": null,
+   "line": 6,
+   "resolves_to": [],
+   "internal": false
+  },
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["catalogus", "les"],
+   "alias": null,
+   "line": 9,
+   "resolves_to": [
+    "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/catalogus.py",
+    "leeravontuur/kern/les.py"
+   ],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.getal",
+   "names": ["lees_getal"],
+   "alias": null,
+   "line": 10,
+   "resolves_to": ["leeravontuur/kern/getal.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.klad",
+   "names": ["lees_regel"],
+   "alias": null,
+   "line": 11,
+   "resolves_to": ["leeravontuur/kern/klad.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.leerjaren",
+   "names": ["LEERJAREN"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": ["leeravontuur/kern/leerjaren.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.wiskunde.hoofdrekenen",
+   "names": ["SPLITSEN"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/kern/wiskunde/hoofdrekenen.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["curriculum"],
+   "alias": null,
+   "line": 14,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.navigatie",
+   "names": ["ALLES_OP_1_BLAD"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/terminal/navigatie.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["HULP", "TAB"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen",
+   "names": ["les"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["leeravontuur/terminal/schermen/__init__.py", "leeravontuur/terminal/schermen/les.py"],
+   "internal": true
+  },
+  {
+   "module": "test_schermen",
+   "names": ["ESC", "OK", "Basis", "hm"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["tests/test_schermen.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".values", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "MET_LES",
+   "line": 20,
+   "value_type": "ListComp",
+   "value_preview": "[o for o in catalogus.ONDERWERPEN.values() if o.les]",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "TestKern",
+   "qualname": "TestKern",
+   "lines": [32, 82],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "kern/les.py.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_er_is_een_les",
+     "qualname": "TestKern.test_er_is_een_les",
+     "kind": "method",
+     "lines": [33, 34],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "At least one topic has a lesson.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_soort_bestaat_en_heeft_een_oplossing",
+     "qualname": "TestKern.test_elke_soort_bestaat_en_heeft_een_oplossing",
+     "kind": "method",
+     "lines": [36, 39],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every kind in Onderwerp.les occurs in a grade.",
+     "calls": [
+      {"target": "leeravontuur/kern/les.py::soorten", "lines": [38]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "set"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elk_voorbeeld_klopt",
+     "qualname": "TestKern.test_elk_voorbeeld_klopt",
+     "kind": "method",
+     "lines": [41, 54],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Every line is right and the last gap is the answer.",
+     "calls": [
+      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [49, 51]},
+      {"target": "leeravontuur/kern/klad.py::lees_regel", "lines": [54]},
+      {"target": "tests/test_les.py::voorbeelden", "lines": [42]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertEqual",
+      ".assertGreater",
+      ".assertIsNone",
+      ".assertIsNot",
+      ".assertIsNotNone",
+      ".assertTrue",
+      ".startswith",
+      ".subTest",
+      "enumerate",
+      "len"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_het_gat_is_nieuw_in_zijn_regel",
+     "qualname": "TestKern.test_het_gat_is_nieuw_in_zijn_regel",
+     "kind": "method",
+     "lines": [56, 60],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "91 : 7 = 70 : 7 + __ : 7: het gat is de 21, niet de 7 die er al stond.",
+     "explanation": "The gap is a number that was not in the line above.",
+     "calls": [
+      {"target": "leeravontuur/kern/les.py::_regels", "lines": [58]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "types.SimpleNamespace"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_andere_getallen",
+     "qualname": "TestKern.test_andere_getallen",
+     "kind": "method",
+     "lines": [62, 67],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A new example has other numbers.",
+     "calls": [
+      {"target": "leeravontuur/kern/les.py::voorbeeld", "lines": [63, 65]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertNotEqual", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_invullen",
+     "qualname": "TestKern.test_invullen",
+     "kind": "method",
+     "lines": [69, 82],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Empty, wrong, right, in another order, and asking for the number.",
+     "calls": [
+      {"target": "leeravontuur/kern/les.py::Invullen", "lines": [70]},
+      {"target": "leeravontuur/kern/les.py::voorbeeld", "lines": [70]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "inv.kijk_na",
+       "lines": [72, 74, 76, 79],
+       "candidates": ["leeravontuur/kern/les.py::Invullen.kijk_na"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "inv.toon",
+       "lines": [81],
+       "candidates": [
+        "leeravontuur/kern/les.py::Invullen.toon",
+        "leeravontuur/kern/taal/taaldossier.py::Taaldossier.toon",
+        "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.toon",
+        "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.toon",
+        "leeravontuur/terminal/schermen/les.py::Les.toon",
+        "leeravontuur/terminal/venster.py::Klokvenster.toon"
+       ],
+       "candidates_count": 6
+      },
+      {"expr": "inv.volgende", "lines": [77, 80], "candidates": [], "candidates_count": 7}
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", "random.Random"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "TestScherm",
+   "qualname": "TestScherm",
+   "lines": [85, 163],
+   "bases": ["Basis"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The screen.",
+   "attributes": [
+    {"name": "NAAR", "line": 86, "scope": "class", "value_preview": "[OK, OK, hm('Leerstof'), '1', '2']"}
+   ],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "les",
+     "qualname": "TestScherm.les",
+     "kind": "method",
+     "lines": [88, 91],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "jaar", "kind": "positional", "default": "'5'", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Speelt toetsen in Splitsen bij :, met telkens hetzelfde eerste voorbeeld (594 : 9). Geeft (scherm, app).",
+     "explanation": "Opens the lesson Splitsen bij : and plays the keys.",
+     "calls": [
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [91]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [91]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["random.seed"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_les.py::TestScherm.test_andere_getallen_en_oefenen", "lines": [134, 137]},
+      {"caller": "tests/test_les.py::TestScherm.test_esc_en_de_broodkruimel", "lines": [142, 144, 146]},
+      {"caller": "tests/test_les.py::TestScherm.test_fout_en_het_getal_vragen", "lines": [119, 121]},
+      {"caller": "tests/test_les.py::TestScherm.test_kijk_regel_per_regel", "lines": [103]},
+      {"caller": "tests/test_les.py::TestScherm.test_probeer_verklapt_niets", "lines": [128, 130]}
+     ]
+    },
+    {
+     "name": "test_het_menu",
+     "qualname": "TestScherm.test_het_menu",
+     "kind": "method",
+     "lines": [94, 100],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The topic and the full sheet in Leerstof.",
+     "calls": [
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [95, 98]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".splitlines"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_kijk_regel_per_regel",
+     "qualname": "TestScherm.test_kijk_regel_per_regel",
+     "kind": "method",
+     "lines": [102, 106],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Enter shows one more line.",
+     "calls": [
+      {"target": "tests/test_les.py::TestScherm.les", "lines": [103]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".count"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_probeer_met_toetsen_en_klik",
+     "qualname": "TestScherm.test_probeer_met_toetsen_en_klik",
+     "kind": "method",
+     "lines": [108, 116],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Filling in by keys and clicks; nothing is stored.",
+     "calls": [
+      {"target": "leeravontuur/kern/les.py::voorbeeld", "lines": [110]},
+      {"target": "tests/test_schermen.py::Basis.opslag", "lines": [109]},
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [113]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.recente_antwoorden",
+       "lines": [116],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", "random.Random", "unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_fout_en_het_getal_vragen",
+     "qualname": "TestScherm.test_fout_en_het_getal_vragen",
+     "kind": "method",
+     "lines": [118, 124],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A wrong number, and F1.",
+     "calls": [
+      {"target": "tests/test_les.py::TestScherm.les", "lines": [119, 121]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "app.opslag.recente_antwoorden",
+       "lines": [124],
+       "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertIn", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_probeer_verklapt_niets",
+     "qualname": "TestScherm.test_probeer_verklapt_niets",
+     "kind": "method",
+     "lines": [126, 131],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het waarom van een regel (360 : 9 = 40 …) staat er bij Probeer pas na het juiste getal.",
+     "explanation": "The why appears only after the right number.",
+     "calls": [
+      {"target": "tests/test_les.py::TestScherm.les", "lines": [128, 130]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_andere_getallen_en_oefenen",
+     "qualname": "TestScherm.test_andere_getallen_en_oefenen",
+     "kind": "method",
+     "lines": [133, 139],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "N and O.",
+     "calls": [
+      {"target": "tests/test_les.py::TestScherm.les", "lines": [134, 137]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertNotEqual", ".splitlines"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_esc_en_de_broodkruimel",
+     "qualname": "TestScherm.test_esc_en_de_broodkruimel",
+     "kind": "method",
+     "lines": [141, 147],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Back by key and by click.",
+     "calls": [
+      {"target": "tests/test_les.py::TestScherm.les", "lines": [142, 144, 146]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_ook_met_s_op_het_onderwerp",
+     "qualname": "TestScherm.test_ook_met_s_op_het_onderwerp",
+     "kind": "method",
+     "lines": [149, 154],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "S on the topic opens the same menu.",
+     "calls": [
+      {"target": "tests/test_schermen.py::Basis.speel", "lines": [152]},
+      {"target": "tests/test_schermen.py::hm", "lines": [152]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".index", "next"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_les_past_op_het_kleinste_scherm",
+     "qualname": "TestScherm.test_elke_les_past_op_het_kleinste_scherm",
+     "kind": "method",
+     "lines": [156, 163],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een regel met zijn gat komt nooit tegen de uitleg, en de uitleg is hoogstens 2 regels.",
+     "explanation": "Every example fits on 120×30.",
+     "calls": [
+      {"target": "leeravontuur/terminal/tekst.py::regels", "lines": [161]},
+      {"target": "tests/test_les.py::voorbeelden", "lines": [158]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertLessEqual", "len"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "voorbeelden",
+   "qualname": "voorbeelden",
+   "kind": "function",
+   "lines": [23, 29],
+   "params": [
+    {"name": "n", "kind": "positional", "default": "60", "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "(onderwerp, leerjaar, Voorbeeld) voor elke les in elk leerjaar.",
+   "explanation": "Examples of every kind in every grade.",
+   "calls": [
+    {"target": "leeravontuur/kern/les.py::soorten", "lines": [27]},
+    {"target": "leeravontuur/kern/les.py::voorbeeld", "lines": [29]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": ["random.Random", "range"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_les.py::TestKern.test_elk_voorbeeld_klopt", "lines": [42]},
+    {"caller": "tests/test_les.py::TestScherm.test_elke_les_past_op_het_kleinste_scherm", "lines": [158]}
+   ]
+  }
+ ]
+}

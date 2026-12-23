@@ -9,6 +9,8 @@ from ..kern import niet_geleerd as NG
 from . import curriculum as CU
 from .scherm import TerugNaar
 
+ALLES_OP_1_BLAD = "Alles op 1 blad"
+
 
 def modi_voor(app, onderwerp):
     """De modi die dit kind nu kan kiezen: 60 seconden alleen als de ouder de timer zichtbaar liet."""
@@ -40,7 +42,8 @@ def start(app, onderwerp, toets, kr):
         return
     app.gebruik.onderwerp(onderwerp.id)
     if toets == CU.SPIEK_TOETS:
-        onderwerp.spiek.toon(app, kr + ["Leerstof"])
+        if onderwerp.leerstof(app, kr + ["Leerstof"]):
+            start(app, onderwerp, "Enter", kr)
         return
     modi = modi_voor(app, onderwerp)
     modus = enter_modus(modi) if toets == "Enter" else next(m for m, t in CU.TOETS.items() if t == toets)
@@ -134,6 +137,27 @@ def brieven_van(app, domein_):
     return list({o.spiek.titel: o.spiek for o in zichtbaar(app, domein_) if o.spiek}.values())
 
 
+def lessen_van(app, domein_):
+    """De onderwerpen van een domein met Kijk en Probeer (kern/les.py)."""
+    return [o for o in zichtbaar(app, domein_) if o.les]
+
+
+def _lessen(app, domein_, kr):
+    """Een domein met lessen: eerst die onderwerpen, en onderaan de bladen zoals vroeger."""
+    brieven = brieven_van(app, domein_)
+    bladen = [_SpiekKeuze(ALLES_OP_1_BLAD if len(brieven) == 1 else b.titel, "", b) for b in brieven]
+    keuzes = [_SpiekKeuze(o.label, "kijk hoe het gaat, en probeer het zelf", o) for o in lessen_van(app, domein_)] + bladen
+
+    def open_keuze(keuze, kr_):
+        if keuze in bladen:
+            _toon_brief(app, domein_, keuze.wat, kr_)
+            return
+        app.gebruik.onderwerp(keuze.wat.id)
+        if keuze.wat.leerstof(app, kr_):
+            start(app, keuze.wat, "Enter", kr_)
+    _menu(app, kr, "Welke leerstof?", keuzes, open_keuze)
+
+
 def _toon_brief(app, domein_, brief, kr):
     """Een spiekbrief uit Leerstof tonen; in het gebruikslog telt ze als het eerste onderwerp met die brief."""
     app.gebruik.onderwerp(next(o.id for o in domein_.onderwerpen if o.spiek and o.spiek.titel == brief.titel))
@@ -144,7 +168,7 @@ def _toon_brief(app, domein_, brief, kr):
 class _SpiekKeuze:
     label: str
     uitleg: str
-    domein: object
+    wat: object                   # een domein, een onderwerp met een les of een spiekbrief
 
 
 def _spiek_domeinen(app, vak_, kr):
@@ -157,11 +181,13 @@ def _spiek_domeinen(app, vak_, kr):
             keuzes.append(_SpiekKeuze(d.label, uitleg, d))
 
     def open_domein(keuze, kr_):
-        brieven = brieven_van(app, keuze.domein)
-        if len(brieven) == 1:
-            _toon_brief(app, keuze.domein, brieven[0], kr_)
+        brieven = brieven_van(app, keuze.wat)
+        if lessen_van(app, keuze.wat):
+            _lessen(app, keuze.wat, kr_)
+        elif len(brieven) == 1:
+            _toon_brief(app, keuze.wat, brieven[0], kr_)
         else:
-            _spiek_lijst(app, keuze.domein, kr_)
+            _spiek_lijst(app, keuze.wat, kr_)
     if len(keuzes) == 1:  # één domein met spiekbrieven (bv. Taal nu): meteen open
         open_domein(keuzes[0], kr + [keuzes[0].label])
         return

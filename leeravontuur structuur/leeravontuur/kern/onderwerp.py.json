@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/onderwerp.py",
  "kind": "python",
  "layer": "kern",
- "lines": 326,
- "source_sha256": "7956c4830ae93072bd74b839ecd2db41fdd476c2dd0a32844609d46b9467b77e",
+ "lines": 328,
+ "source_sha256": "1c8c3d0e78acdc48d103ae5db3e53e237faa8fade860f4c5812e130e33b8a808",
  "purpose": "The shared model of an exercise topic: Vraag (a question) and Onderwerp (the base class every topic extends).",
  "details": "A topic belongs to one skill and knows how to make a question from its leerlijn, check it, recognise thinking errors (diagnose), explain, give hints, give a worked solution in scratch-pad lines (oplossing) and make a similar question for the repeat bin. The terminal (terminal/oefenaar.py) only uses these methods, so a new topic is a subclass plus a leerlijn JSON plus an import in catalogus.py. Creating an instance registers the skill, its thinking errors and itself in ONDERWERPEN. Several methods are meant to be overridden (maak_met, uitleg, diagnose, oplossing, kolom_hulp, kies_onderwerp, onderwerp_van_sleutel).",
  "module_docstring": "Het gemeenschappelijke model voor een oefenonderwerp (vraag → antwoord).",
@@ -79,7 +79,7 @@
    "module": "leeravontuur.kern.wiskunde.inzicht",
    "names": ["lees_rest"],
    "alias": null,
-   "line": 306,
+   "line": 308,
    "resolves_to": ["leeravontuur/kern/wiskunde/inzicht.py"],
    "internal": true
   },
@@ -87,7 +87,7 @@
    "module": "leeravontuur.kern.modellen",
    "names": ["lees_raster"],
    "alias": null,
-   "line": 311,
+   "line": 313,
    "resolves_to": ["leeravontuur/kern/modellen.py"],
    "internal": true
   },
@@ -95,7 +95,7 @@
    "module": "leeravontuur.kern.modellen",
    "names": ["lees_invul"],
    "alias": null,
-   "line": 314,
+   "line": 316,
    "resolves_to": ["leeravontuur/kern/modellen.py"],
    "internal": true
   }
@@ -345,7 +345,7 @@
     {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::DubbelHelft.maak_met", "lines": [503]},
     {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::MaalDeel10.maak_met", "lines": [387, 389]},
     {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::PlusMin.maak_met", "lines": [260]},
-    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.maak_met", "lines": [609]},
+    {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Splitsen.maak_met", "lines": [614]},
     {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::Tafels.maak_met", "lines": [87, 90]},
     {"caller": "leeravontuur/kern/wiskunde/inzicht.py::maak_gelijk_verschil", "lines": [282]},
     {"caller": "leeravontuur/kern/wiskunde/inzicht.py::maak_maal_handig", "lines": [386]},
@@ -456,9 +456,9 @@
     {"caller": "tests/test_procenten.py::TestDiagnose.test_veld_en_omzetten", "lines": [97, 102, 104]},
     {"caller": "tests/test_procenten.py::TestSchermen.test_procent_van_met_strook", "lines": [157]},
     {"caller": "tests/test_procenten.py::kleur_vraag", "lines": [111]},
-    {"caller": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [727]},
-    {"caller": "tests/test_schermen.py::TestWerkwijze.test_ja_nee_zonder_tweede_kans", "lines": [1033]},
-    {"caller": "tests/test_schermen.py::TestWerkwijze.test_splitsen_eerst_het_klad", "lines": [1046]},
+    {"caller": "tests/test_schermen.py::TestWerkwijze.plusmin", "lines": [728]},
+    {"caller": "tests/test_schermen.py::TestWerkwijze.test_ja_nee_zonder_tweede_kans", "lines": [1034]},
+    {"caller": "tests/test_schermen.py::TestWerkwijze.test_splitsen_eerst_het_klad", "lines": [1047]},
     {"caller": "tests/test_verhoudingen.py::tabel_vraag", "lines": [35]}
    ],
    "methods": [
@@ -488,7 +488,7 @@
   {
    "name": "Onderwerp",
    "qualname": "Onderwerp",
-   "lines": [95, 326],
+   "lines": [95, 328],
    "bases": [],
    "decorators": [],
    "docstring": "Basis: een subklasse vult id, naam, omschrijving en maak_met() in (en liefst uitleg en diagnose).",
@@ -504,8 +504,9 @@
     {"name": "lang", "line": 106, "scope": "class", "value_preview": "False"},
     {"name": "vast", "line": 215, "scope": "class", "value_preview": "()"},
     {"name": "leerstof_tijdens_vraag", "line": 218, "scope": "class", "value_preview": "True"},
-    {"name": "spiek_kop", "line": 223, "scope": "class", "value_preview": "None"},
-    {"name": "jaar_namen", "line": 233, "scope": "class", "value_preview": "NAMEN"},
+    {"name": "les", "line": 223, "scope": "class", "value_preview": "{}"},
+    {"name": "spiek_kop", "line": 225, "scope": "class", "value_preview": "None"},
+    {"name": "jaar_namen", "line": 235, "scope": "class", "value_preview": "NAMEN"},
     {"name": "vaardigheid", "line": 109, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
@@ -610,7 +611,7 @@
       {"caller": "leeravontuur/kern/wiskunde/figuren.py::<module>", "lines": [358]},
       {"caller": "leeravontuur/kern/wiskunde/getallen.py::<module>", "lines": [1061, 1062, 1063, 1064, 1065]},
       {"caller": "leeravontuur/kern/wiskunde/grootheden.py::<module>", "lines": [623, 624, 625]},
-      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::<module>", "lines": [763, 764, 765, 766, 767]},
+      {"caller": "leeravontuur/kern/wiskunde/hoofdrekenen.py::<module>", "lines": [768, 769, 770, 771, 772]},
       {"caller": "leeravontuur/kern/wiskunde/klok.py::<module>", "lines": [371]},
       {"caller": "leeravontuur/kern/wiskunde/meetkunde.py::<module>", "lines": [796, 797, 798, 799, 800]},
       {"caller": "leeravontuur/kern/wiskunde/procenten.py::<module>", "lines": [446, 447, 448, 449]},
@@ -641,7 +642,7 @@
       {"kind": "getattr", "line": 118, "expr": "getattr(self, '_' + soort)"}
      ],
      "called_by": [
-      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.maak", "lines": [258]}
+      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.maak", "lines": [260]}
      ]
     },
     {
@@ -1060,7 +1061,7 @@
      "name": "kop_op_spiekbrief",
      "qualname": "Onderwerp.kop_op_spiekbrief",
      "kind": "method",
-     "lines": [225, 227],
+     "lines": [227, 229],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null}
@@ -1079,7 +1080,7 @@
      "name": "parameters",
      "qualname": "Onderwerp.parameters",
      "kind": "method",
-     "lines": [230, 231],
+     "lines": [232, 233],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
@@ -1089,14 +1090,14 @@
      "docstring": "",
      "explanation": "The leerlijn parameters of this topic for a year (None if not offered).",
      "calls": [
-      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [231]}
+      {"target": "leeravontuur/kern/leerlijnen.py::parameters", "lines": [233]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden", "lines": [240]},
-      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.maak", "lines": [255]},
+      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden", "lines": [242]},
+      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.maak", "lines": [257]},
       {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.op_volgorde", "lines": [318]}
      ]
     },
@@ -1104,7 +1105,7 @@
      "name": "jaar_naam",
      "qualname": "Onderwerp.jaar_naam",
      "kind": "method",
-     "lines": [235, 237],
+     "lines": [237, 239],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "jaar", "kind": "positional", "default": null, "annotation": null}
@@ -1123,7 +1124,7 @@
      "name": "aangeboden",
      "qualname": "Onderwerp.aangeboden",
      "kind": "method",
-     "lines": [239, 240],
+     "lines": [241, 242],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
@@ -1133,20 +1134,20 @@
      "docstring": "",
      "explanation": "True when the topic is offered in that year.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.parameters", "lines": [240]}
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.parameters", "lines": [242]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.jaar_voor", "lines": [245, 249]}
+      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.jaar_voor", "lines": [247, 251]}
      ]
     },
     {
      "name": "jaar_voor",
      "qualname": "Onderwerp.jaar_voor",
      "kind": "method",
-     "lines": [242, 251],
+     "lines": [244, 253],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null}
@@ -1156,13 +1157,13 @@
      "docstring": "Het leerjaar om een vraag te maken: dit leerjaar, of (als het onderwerp daar nog niet bestaat) het eerste hogere leerjaar waar het wel bestaat, anders het dichtste lagere.",
      "explanation": "The year to actually make a question in: the given year, else the first higher year where the topic exists, else the nearest lower one.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden", "lines": [245, 249]}
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.aangeboden", "lines": [247, 251]}
      ],
      "unresolved_calls": [],
      "external_calls": ["leeravontuur.kern.leerjaren.LEERJAREN.index"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.maak", "lines": [254]},
+      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.maak", "lines": [256]},
       {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.op_volgorde", "lines": [318]},
       {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.reeks_vragen", "lines": [355]}
      ]
@@ -1171,7 +1172,7 @@
      "name": "maak",
      "qualname": "Onderwerp.maak",
      "kind": "method",
-     "lines": [253, 264],
+     "lines": [255, 266],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "leerjaar", "kind": "positional", "default": null, "annotation": null},
@@ -1185,23 +1186,23 @@
      "docstring": "",
      "explanation": "Makes a question for a year, retrying up to 400 times to avoid keys in `vermijd`, optionally weighted towards harder sub-topics or based on saved repetition data; returns the last try if all collide.",
      "calls": [
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.jaar_voor", "lines": [254]},
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.kies_onderwerp", "lines": [258]},
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.maak_met", "lines": [258]},
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.parameters", "lines": [255]}
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.jaar_voor", "lines": [256]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.kies_onderwerp", "lines": [260]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.maak_met", "lines": [260]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.parameters", "lines": [257]}
      ],
      "unresolved_calls": [],
      "external_calls": ["range"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling", "lines": [274, 277]}
+      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling", "lines": [276, 279]}
      ]
     },
     {
      "name": "kies_onderwerp",
      "qualname": "Onderwerp.kies_onderwerp",
      "kind": "method",
-     "lines": [266, 268],
+     "lines": [268, 270],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "gewichten", "kind": "positional", "default": null, "annotation": null},
@@ -1217,14 +1218,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.maak", "lines": [258]}
+      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.maak", "lines": [260]}
      ]
     },
     {
      "name": "maak_herhaling",
      "qualname": "Onderwerp.maak_herhaling",
      "kind": "method",
-     "lines": [270, 277],
+     "lines": [272, 279],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "data", "kind": "positional", "default": null, "annotation": null},
@@ -1236,8 +1237,8 @@
      "docstring": "Een gelijkaardige vraag. Mag nooit crashen: past de bewaarde data niet (meer), bv. uit een oudere versie, dan komt er een gewone vraag van dit onderwerp (en een melding in het foutenlogboek).",
      "explanation": "A similar question for the repeat bin; never crashes: with unusable saved data it logs and makes an ordinary question.",
      "calls": [
-      {"target": "leeravontuur/kern/foutlog.py::schrijf", "lines": [276]},
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.maak", "lines": [274, 277]}
+      {"target": "leeravontuur/kern/foutlog.py::schrijf", "lines": [278]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.maak", "lines": [276, 279]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -1248,7 +1249,7 @@
      "name": "lees",
      "qualname": "Onderwerp.lees",
      "kind": "method",
-     "lines": [279, 280],
+     "lines": [281, 282],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
@@ -1258,13 +1259,13 @@
      "docstring": "",
      "explanation": "Reads a typed answer as a number.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [280]}
+      {"target": "leeravontuur/kern/getal.py::lees_getal", "lines": [282]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [316]},
+      {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.lees_vraag", "lines": [318]},
       {"caller": "leeravontuur/kern/wiskunde/verhoudingen.py::Verhoudingen.lees", "lines": [192]}
      ]
     },
@@ -1272,7 +1273,7 @@
      "name": "lees_vraag",
      "qualname": "Onderwerp.lees_vraag",
      "kind": "method",
-     "lines": [282, 316],
+     "lines": [284, 318],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -1283,16 +1284,16 @@
      "docstring": "Leest het antwoord voor deze vraag (getal, of ja/nee).",
      "explanation": "Reads the typed answer according to the question's input kind: yes/no words, a comparison sign, a fraction, or a number.",
      "calls": [
-      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [294]},
-      {"target": "leeravontuur/kern/modellen.py::lees_invul", "lines": [315]},
-      {"target": "leeravontuur/kern/modellen.py::lees_raster", "lines": [312]},
-      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees", "lines": [316]},
-      {"target": "leeravontuur/kern/wiskunde/inzicht.py::lees_rest", "lines": [307]}
+      {"target": "leeravontuur/kern/getal.py::lees_breuk", "lines": [296]},
+      {"target": "leeravontuur/kern/modellen.py::lees_invul", "lines": [317]},
+      {"target": "leeravontuur/kern/modellen.py::lees_raster", "lines": [314]},
+      {"target": "leeravontuur/kern/onderwerp.py::Onderwerp.lees", "lines": [318]},
+      {"target": "leeravontuur/kern/wiskunde/inzicht.py::lees_rest", "lines": [309]}
      ],
      "unresolved_calls": [
       {
        "expr": "v.model.lege",
-       "lines": [315],
+       "lines": [317],
        "candidates": ["leeravontuur/kern/modellen.py::Invultabel.lege"],
        "candidates_count": 1
       }
@@ -1327,7 +1328,7 @@
      "name": "onderwerp_van_sleutel",
      "qualname": "Onderwerp.onderwerp_van_sleutel",
      "kind": "method",
-     "lines": [318, 321],
+     "lines": [320, 323],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null}
@@ -1351,7 +1352,7 @@
      "name": "groep_van_sleutel",
      "qualname": "Onderwerp.groep_van_sleutel",
      "kind": "method",
-     "lines": [323, 326],
+     "lines": [325, 328],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "sleutel", "kind": "positional", "default": null, "annotation": null},

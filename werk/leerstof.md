@@ -1,6 +1,13 @@
 # Leerstof: zelf proberen, en hulp die vervaagt
 
-**Status:** in overleg (23/12/2026). Pas na de toetsen ([toetsen.md](toetsen.md)). Er wordt niets gebouwd vóór "actie".
+**Status:** in aanbouw ("actie" voor fase 1 op 23/12/2026).
+
+## Hervatten (na een compact: lees eerst dit)
+- **Nu:** fase 1 is gebouwd (1.35.0, branch `leerstof-kijk-probeer`): *Kijk* en *Probeer* voor *Slim × en : (splitsen)*. Hierna fase 2: vervagen,
+  als proef.
+- **Wacht op de ontwikkelaar:** fase 1 bekijken met het testkind, de open vragen 1 tot 4, en "actie" voor fase 2.
+- **Waar staat het:** `kern/les.py`, `terminal/schermen/les.py`, `Onderwerp.les`, `tests/test_les.py`.
+- **Lees ook:** *Fase 1: gebouwd* hieronder.
 
 ## Waarom
 De ontwikkelaar (23/12): de leerstof staat op de juiste plaats in het programma, maar ze is saai en niet intuïtief. Er zijn 2 problemen:
@@ -100,6 +107,13 @@ De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zo
    (10 keuzes): zet het bij *Weergave*.
 4. **Geldt dit ook in Gemengd oefenen en de herhaalvragen?** Aanbeveling: ja, met dezelfde stap per soort vraag.
 5. **Heten de 3 delen Kijk, Probeer en Speel?** Aanbeveling: ja.
+
+## Fase 1: gebouwd (1.35.0)
+- *Leerstof* › *Wiskunde* › *Hoofdrekenen* toont nu eerst het onderwerp en daaronder *Alles op 1 blad*. Met `S` op het onderwerp zelf kom je op dezelfde
+  plaats. Het kind kiest eerst een soort vraag (5 van de 6: *Welke manier?* heeft geen stappen).
+- Kleine keuzes: `K` en `P` wisselen tussen *Kijk* en *Probeer*; één gat per regel; `F1` vult het getal in; het waarom van een regel komt bij *Probeer* pas
+  na het juiste getal; *Nu oefenen* start de gewone reeks.
+- Vraag 5 is beslist: de namen zijn *Kijk*, *Probeer* en *Speel*.
 
 ## Fasen (pas na de keuzes en "actie")
 1. **Kijk en Probeer** in het menu, alleen bij *Slim × en : (splitsen)*.

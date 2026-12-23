@@ -63,12 +63,13 @@ def na_het_kader(scherm):
 
 def naar_spiekbrief(domein, nr=1):
     """Hoofdmenu › Leerstof › domein (label): heeft het domein één spiekbrief, dan staat die meteen open;
-    anders de nr-de (#20: "Welk vak?" valt weg zolang er één vak is)."""
+    anders de nr-de (#20: "Welk vak?" valt weg zolang er één vak is). Lessen (Kijk en Probeer) staan boven de bladen."""
     v = CU.VAKKEN[0]
     d = next(x for x in v.domeinen if x.label == domein)
     i = [x for x in v.domeinen if any(o.spiek for o in x.onderwerpen)].index(d) + 1
     titels = {o.spiek.titel for o in d.onderwerpen if o.spiek}
-    return [OK, OK, hm("Leerstof"), *leerstof_vak(v), str(i)] + ([str(nr)] if len(titels) > 1 else [])
+    lessen = sum(1 for o in d.onderwerpen if o.les)
+    return [OK, OK, hm("Leerstof"), *leerstof_vak(v), str(i)] + ([str(lessen + nr)] if lessen or len(titels) > 1 else [])
 
 
 def leerstof_vak(vak):

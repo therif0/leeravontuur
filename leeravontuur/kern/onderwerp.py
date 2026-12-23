@@ -220,6 +220,8 @@ class Onderwerp:
     def spiekbrief(self):
         return []
 
+    les = {}  # Kijk en Probeer in de Leerstof (kern/les.py): {soort: (naam, een voorbeeld)}, voor soorten met een oplossing(v)
+
     spiek_kop = None  # het kopje op de spiekbrief waar dit onderwerp staat (daar opent ze vanuit de oefening, #20)
 
     def kop_op_spiekbrief(self, v):

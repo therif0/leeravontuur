@@ -82,7 +82,7 @@ class NogNiet:
         x, self.nog_niet = self.nog_niet, None
         domein = self.app.kruimel_van(x.opslag[0])[1].label
         if self.uitleg_na:
-            x.spiek.toon(self.app, kr + ["Leerstof"]) if x.spiek else self.spiekbrief(kr + ["Leerstof"], self.onderwerp_nu)
+            x.leerstof(self.app, kr + ["Leerstof"]) if x.spiek else self.spiekbrief(kr + ["Leerstof"], self.onderwerp_nu)
             self.app.onthoud_oefening(self.makkelijk(x, domein))
             self.app._vorige_voorstel()[1]()
         raise TerugNaar(kr.index(domein) if domein in kr else 0)

@@ -37,6 +37,11 @@ class Onderwerp:
     opslag: tuple                 # ids in de databank
     uitleg: str = ""              # grijze tekst achter het label
     gemengd: bool = True          # mee in Gemengd oefenen (een leestekst niet: één vraag uit een lange tekst, T8)
+    les: Callable | None = None   # Kijk en Probeer (schermen/les.py), als het onderwerp dat heeft
+
+    def leerstof(self, app, kr):
+        """De leerstof van dit onderwerp. True = het kind wil nu oefenen (dat start wie de leerstof opende)."""
+        return (self.les or self.spiek.toon)(app, kr)
 
 
 @dataclass(frozen=True)
