@@ -6,7 +6,7 @@
  "lines": 212,
  "source_sha256": "0ab02c6560fa07663fb068c4d54097854cfd98bf5e1ddd562c17b2e6a173945d",
  "purpose": "Makes a release and tidies up GitHub: missing tags of X.Y.0 versions, releases that failed, old branches. Run by the developer.",
- "details": "Git does the tags and the merged branches; the tag starts the Windows workflow, which builds the zip and creates the release. --takken also offers branches of pull requests closed without merging (separate question); --releases looks for tags without a release or zip and restarts them; --alles does both. Shows everything first and asks; --proef changes nothing. Reading GitHub needs no key while the repo is public; restarting does.",
+ "details": "Git does the tags and the merged branches. Every X.Y.0 version gets its tag, the newest is pushed first, and only the newest is tested and released by the Windows workflow; an older tag stops there at once. --takken also offers branches of pull requests closed without merging (separate question); --releases checks the newest tag and restarts it if its release failed; --alles does both. Shows everything first and asks; --proef changes nothing. Reading GitHub needs no key while the repo is public; restarting does.",
  "module_docstring": "Een uitgave maken: de ontbrekende tags zetten, de releases nakijken en oude branches opruimen. Voor de ontwikkelaar.",
  "imports": [
   {"module": "argparse", "names": [], "alias": null, "line": 15, "resolves_to": [], "internal": false},
@@ -355,7 +355,7 @@
    "returns": null,
    "decorators": [],
    "docstring": "(ontbreekt, bezig): de tags zonder release met zip, en die waarvan ze nu gebouwd wordt (None = niet te zien).",
-   "explanation": "The tags without a release or zip, and those being built now.",
+   "explanation": "The newest tag if it has no release with a zip, and whether it is being built now.",
    "calls": [
     {"target": "tools/uitgave.py::git", "lines": [125]}
    ],
@@ -366,9 +366,10 @@
      "candidates": [
       "leeravontuur/kern/gebruikslog.py::Log.bezig",
       "leeravontuur/kern/sessie.py::Sessie.bezig",
+      "leeravontuur/kern/toetsen/afname.py::Afname.bezig",
       "tools/uitgave.py::GitHub.bezig"
      ],
-     "candidates_count": 3
+     "candidates_count": 4
     },
     {
      "expr": "hub.met_zip",
@@ -397,7 +398,7 @@
    "returns": null,
    "decorators": [],
    "docstring": "",
-   "explanation": "Shows which releases are missing and, after a yes, restarts them; without a key it shows the link.",
+   "explanation": "Shows whether the newest tag has its release and, after a yes, restarts it; without a key it shows the link.",
    "calls": [
     {"target": "tools/uitgave.py::zonder_release", "lines": [133]}
    ],

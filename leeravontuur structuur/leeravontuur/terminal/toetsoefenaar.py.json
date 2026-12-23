@@ -1,0 +1,785 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "leeravontuur/terminal/toetsoefenaar.py",
+ "kind": "python",
+ "layer": "terminal",
+ "lines": 249,
+ "source_sha256": "752d9ded967f2d4b45d89d8435eb756344e6f5bea05a8f4631f68b8b80e65d71",
+ "purpose": "The child takes a test: the same questions and panels as practice, but silent.",
+ "details": "Free paging, a bar with a mark per question, an overview where handing in is possible. No buddy, tips, theory, points or sign of right and wrong.",
+ "module_docstring": "Het kind maakt een toets (werk/toetsen.md, E2): dezelfde vragen en dezelfde vakken als bij het oefenen, maar stil.",
+ "imports": [
+  {"module": "curses", "names": [], "alias": null, "line": 11, "resolves_to": [], "internal": false},
+  {
+   "module": "dataclasses",
+   "names": ["replace"],
+   "alias": null,
+   "line": 12,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "types",
+   "names": ["SimpleNamespace"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": [],
+   "internal": false
+  },
+  {
+   "module": "leeravontuur.kern",
+   "names": ["reeks"],
+   "alias": null,
+   "line": 15,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/reeks.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.frans",
+   "names": ["taalniveau"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/kern/frans/__init__.py", "leeravontuur/kern/frans/taalniveau.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["afname"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/afname.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen.matrijs",
+   "names": ["opsomming"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["leeravontuur/kern/toetsen/matrijs.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["zonder_nakijken"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["vak"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/vak.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.indeling",
+   "names": ["Rechthoek", "oefenscherm"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": ["leeravontuur/terminal/indeling.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.oefenaar",
+   "names": ["HerspeelFout", "Oefenaar"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ENTER", "ENTER_TOETS", "ESC", "HULP", "NIET_GELEERD", "NIETS", "TAAL", "TAB", "teken_van"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.vraag_gewoon",
+   "names": ["REGEL_NAKIJKEN", "RUSTIG"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": ["leeravontuur/terminal/vraag_gewoon.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.werkwijze",
+   "names": ["INVOER", "KLAD"],
+   "alias": null,
+   "line": 25,
+   "resolves_to": ["leeravontuur/terminal/werkwijze.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": ["tests/test_toets_afname.py"],
+ "module_calls": [],
+ "constants": [
+  {"name": "STIL_BREED", "line": 27, "value_type": "Constant", "value_preview": "60", "explanation": ""},
+  {
+   "name": "UIT",
+   "line": 28,
+   "value_type": "Tuple",
+   "value_preview": "(HULP, NIET_GELEERD, RUSTIG)",
+   "explanation": ""
+  },
+  {
+   "name": "TEKEN",
+   "line": 29,
+   "value_type": "Dict",
+   "value_preview": "{AF.INGEVULD: '●', AF.OVERGESLAGEN: '○', AF.NIET_GEZIEN: '·'}",
+   "explanation": ""
+  },
+  {
+   "name": "WEG",
+   "line": 30,
+   "value_type": "Tuple",
+   "value_preview": "('Wil je stoppen?', 'Je toets is nog niet ingeleverd. Wat je al maakt…",
+   "explanation": ""
+  },
+  {"name": "STOP", "line": 31, "value_type": "Constant", "value_preview": "'stop'", "explanation": ""},
+  {
+   "name": "NA",
+   "line": 249,
+   "value_type": "Constant",
+   "value_preview": "'Daarna kan je niets meer veranderen.'",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "ToetsOefenaar",
+   "qualname": "ToetsOefenaar",
+   "lines": [34, 246],
+   "bases": ["Oefenaar"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "The Oefenaar for a test.",
+   "attributes": [
+    {"name": "rustig", "line": 35, "scope": "class", "value_preview": "True"},
+    {"name": "met_maatje", "line": 36, "scope": "class", "value_preview": "False"},
+    {"name": "afname", "line": 40, "scope": "instance", "value_preview": null},
+    {"name": "hulp", "line": 41, "scope": "instance", "value_preview": null},
+    {"name": "totaal", "line": 42, "scope": "instance", "value_preview": null},
+    {"name": "enter_bewaart", "line": 43, "scope": "instance", "value_preview": null},
+    {"name": "in_tekst", "line": 44, "scope": "instance", "value_preview": null},
+    {"name": "_af_te_spelen", "line": 89, "scope": "instance", "value_preview": null},
+    {"name": "met_tekst", "line": 102, "scope": "instance", "value_preview": null},
+    {"name": "blad_zicht", "line": 111, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "tests/test_toets_afname.py::Kind.maak", "lines": [88]}
+   ],
+   "methods": [
+    {
+     "name": "__init__",
+     "qualname": "ToetsOefenaar.__init__",
+     "kind": "method",
+     "lines": [38, 44],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "app", "kind": "positional", "default": null, "annotation": null},
+      {"name": "afname", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The attempt and the silent help.",
+     "calls": [
+      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [39]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_afname.py::Kind.maak", "lines": [88]}
+     ]
+    },
+    {
+     "name": "keuzes",
+     "qualname": "ToetsOefenaar.keuzes",
+     "kind": "staticmethod",
+     "lines": [49, 51],
+     "params": [
+      {"name": "inst", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["staticmethod"],
+     "docstring": "Hoe het rooster en de tabel nu staan: zo opent elke vraag van deze afname.",
+     "explanation": "How grid and table are set now.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_afname.py::Kind.maak", "lines": [86]}
+     ]
+    },
+    {
+     "name": "plaatswaarden",
+     "qualname": "ToetsOefenaar.plaatswaarden",
+     "kind": "property",
+     "lines": [54, 55],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "As at the start of the attempt.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["bool"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "zet_plaatswaarden",
+     "qualname": "ToetsOefenaar.zet_plaatswaarden",
+     "kind": "method",
+     "lines": [57, 58],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "aan", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Changes nothing for the child.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "object_app",
+     "qualname": "ToetsOefenaar.object_app",
+     "kind": "property",
+     "lines": [61, 63],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "A copy of the settings.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["dataclasses.replace", "types.SimpleNamespace"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "zet_alleen",
+     "qualname": "ToetsOefenaar.zet_alleen",
+     "kind": "property",
+     "lines": [66, 67],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": ["property"],
+     "docstring": "",
+     "explanation": "True while replaying: nothing is checked.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "maak",
+     "qualname": "ToetsOefenaar.maak",
+     "kind": "method",
+     "lines": [71, 81],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Tot het kind inlevert (True) of stopt (False).",
+     "explanation": "Until handed in (True) or stopped (False).",
+     "calls": [
+      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.een_vraag", "lines": [77]},
+      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.overzicht", "lines": [77]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "een_vraag",
+     "qualname": "ToetsOefenaar.een_vraag",
+     "kind": "method",
+     "lines": [83, 95],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "One question, with replay.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/taalniveau.py::pas_toe", "lines": [86]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "af.begin_vraag",
+       "lines": [89],
+       "candidates": [
+        "leeravontuur/kern/lopend.py::Lopend.begin_vraag",
+        "leeravontuur/kern/toetsen/afname.py::Afname.begin_vraag"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "af.opnieuw",
+       "lines": [94],
+       "candidates": ["leeravontuur/kern/lopend.py::Lopend.opnieuw", "leeravontuur/kern/toetsen/afname.py::Afname.opnieuw"],
+       "candidates_count": 2
+      },
+      {"expr": "af.vraag", "lines": [85], "candidates": [], "candidates_count": 17},
+      {
+       "expr": "self.s.bewaak",
+       "lines": [90],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.bewaak"],
+       "candidates_count": 1
+      },
+      {"expr": "stel", "lines": [92, 95], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": ["getattr", "leeravontuur.terminal.werkwijze.INVOER.get"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.maak", "lines": [77]}
+     ]
+    },
+    {
+     "name": "vraag_lus",
+     "qualname": "ToetsOefenaar.vraag_lus",
+     "kind": "method",
+     "lines": [97, 139],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "kr", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nr", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vrij", "kind": "positional", "default": null, "annotation": null},
+      {"name": "t", "kind": "positional", "default": null, "annotation": null},
+      {"name": "knoppen", "kind": "positional", "default": null, "annotation": null},
+      {"name": "teken", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toets", "kind": "positional", "default": null, "annotation": null},
+      {"name": "volgende", "kind": "positional", "default": "''", "annotation": null},
+      {"name": "eerst", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "bladert", "kind": "positional", "default": "None", "annotation": null},
+      {"name": "wacht", "kind": "positional", "default": "lambda: None", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Eén bezoek aan een vraag. Geeft STOP, of None als het kind naar een andere vraag gaat (af.nu).",
+     "explanation": "One visit to a question.",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/taalniveau.py::wissel", "lines": [117]},
+      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar._speel_af", "lines": [113]},
+      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.blader", "lines": [124]},
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [135]},
+      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.toets_knoppen", "lines": [110]},
+      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.weg", "lines": [130]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "af.ga",
+       "lines": [131, 138],
+       "candidates": [
+        "leeravontuur/kern/toetsen/afname.py::Afname.ga",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.ga",
+        "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "af.typ",
+       "lines": [125, 135],
+       "candidates": [
+        "leeravontuur/kern/datumveld.py::DatumVeld.typ",
+        "leeravontuur/kern/taal/zelf_schrijven.py::Schrijfveld.typ",
+        "leeravontuur/kern/toetsen/afname.py::Afname.typ",
+        "leeravontuur/terminal/schermen/schrijven.py::Schrijven.typ"
+       ],
+       "candidates_count": 4
+      },
+      {"expr": "knoppen", "lines": [110], "candidates": [], "candidates_count": 0},
+      {
+       "expr": "obj.al_bezig",
+       "lines": [105],
+       "candidates": [
+        "leeravontuur/terminal/invoer.py::Plaats.al_bezig",
+        "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.al_bezig"
+       ],
+       "candidates_count": 2
+      },
+      {"expr": "obj.werk", "lines": [103], "candidates": [], "candidates_count": 8},
+      {
+       "expr": "s.nieuw",
+       "lines": [110],
+       "candidates": [
+        "leeravontuur/kern/lopend.py::Lopend.nieuw",
+        "leeravontuur/kern/toetsen/afname.py::Afname.nieuw",
+        "leeravontuur/terminal/scherm.py::Scherm.nieuw"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "s.te_klein",
+       "lines": [107],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.te_klein"],
+       "candidates_count": 1
+      },
+      {"expr": "s.toets", "lines": [116], "candidates": [], "candidates_count": 27},
+      {"expr": "teken", "lines": [115], "candidates": [], "candidates_count": 0},
+      {"expr": "toets", "lines": [136], "candidates": [], "candidates_count": 0},
+      {"expr": "wacht", "lines": [116], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": ["bool", "getattr", "isinstance"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "weg",
+     "qualname": "ToetsOefenaar.weg",
+     "kind": "method",
+     "lines": [141, 158],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "t", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toets", "kind": "positional", "default": null, "annotation": null},
+      {"name": "begin", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Het kind gaat weg zonder Enter: wat er staat, telt als het een antwoord is.",
+     "explanation": "Leaving without Enter: a real answer counts.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "af.geen_antwoord",
+       "lines": [148, 156],
+       "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.geen_antwoord"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "af.sluit_vraag",
+       "lines": [157],
+       "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.sluit_vraag"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "af.terug_naar_antwoord",
+       "lines": [146],
+       "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.terug_naar_antwoord"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "obj.naar_antwoord",
+       "lines": [151],
+       "candidates": [
+        "leeravontuur/terminal/invoer.py::Plaats.naar_antwoord",
+        "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.naar_antwoord"
+       ],
+       "candidates_count": 2
+      },
+      {"expr": "obj.werk", "lines": [147], "candidates": [], "candidates_count": 8},
+      {
+       "expr": "self.s.cursor",
+       "lines": [158],
+       "candidates": [
+        "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
+        "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
+        "leeravontuur/terminal/scherm.py::Scherm.cursor"
+       ],
+       "candidates_count": 3
+      },
+      {"expr": "toets", "lines": [154], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.vraag_lus", "lines": [130]}
+     ]
+    },
+    {
+     "name": "bewaar_antwoord",
+     "qualname": "ToetsOefenaar.bewaar_antwoord",
+     "kind": "method",
+     "lines": [160, 162],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "ses", "kind": "positional", "default": null, "annotation": null},
+      {"name": "o", "kind": "positional", "default": null, "annotation": null},
+      {"name": "v", "kind": "positional", "default": null, "annotation": null},
+      {"name": "t", "kind": "positional", "default": null, "annotation": null},
+      {"name": "buf", "kind": "positional", "default": null, "annotation": null},
+      {"name": "goed", "kind": "positional", "default": null, "annotation": null},
+      {"name": "d", "kind": "positional", "default": null, "annotation": null},
+      {"name": "hulp", "kind": "positional", "default": null, "annotation": null},
+      {"name": "extra", "kind": "positional", "default": null, "annotation": null},
+      {"name": "springt", "kind": "positional", "default": "True", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Stores in the attempt instead of the practice answers.",
+     "calls": [],
+     "unresolved_calls": [
+      {"expr": "self.afname.antwoord", "lines": [161], "candidates": [], "candidates_count": 7}
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "toets_knoppen",
+     "qualname": "ToetsOefenaar.toets_knoppen",
+     "kind": "method",
+     "lines": [166, 178],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "knoppen", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De knoppen van de vraag zonder hulp, met bladeren ervoor.",
+     "explanation": "The buttons of a test.",
+     "calls": [
+      {"target": "leeravontuur/kern/werkwijze.py::zonder_nakijken", "lines": [177]},
+      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.met_taalknop", "lines": [178]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.vraag_lus", "lines": [110]}
+     ]
+    },
+    {
+     "name": "vraag_titel",
+     "qualname": "ToetsOefenaar.vraag_titel",
+     "kind": "method",
+     "lines": [180, 182],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "links", "kind": "positional", "default": null, "annotation": null},
+      {"name": "soort", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nr", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vrij", "kind": "positional", "default": null, "annotation": null},
+      {"name": "goed", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Question n of m, and whether it is saved.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "midden",
+     "qualname": "ToetsOefenaar.midden",
+     "kind": "method",
+     "lines": [184, 187],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "links", "kind": "positional", "default": null, "annotation": null},
+      {"name": "breed", "kind": "positional", "default": null, "annotation": null},
+      {"name": "hoog", "kind": "positional", "default": "0", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The question centred.",
+     "calls": [
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [187]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["max", "min"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.overzicht", "lines": [220]}
+     ]
+    },
+    {
+     "name": "teken_reeks",
+     "qualname": "ToetsOefenaar.teken_reeks",
+     "kind": "method",
+     "lines": [189, 202],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "ind", "kind": "positional", "default": null, "annotation": null},
+      {"name": "ses", "kind": "positional", "default": null, "annotation": null},
+      {"name": "nr", "kind": "positional", "default": null, "annotation": null},
+      {"name": "resultaten", "kind": "positional", "default": null, "annotation": null},
+      {"name": "vrij", "kind": "positional", "default": null, "annotation": null},
+      {"name": "goed", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Bovenaan: de titel van de toets, het kind, en de balk met een teken per vraag (een klik = naar die vraag).",
+     "explanation": "Title, child and the bar.",
+     "calls": [
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [192]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "af.standen",
+       "lines": [198],
+       "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.standen"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "s.put",
+       "lines": [194, 195, 200],
+       "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+       "candidates_count": 2
+      },
+      {
+       "expr": "s.zones.voeg",
+       "lines": [201],
+       "candidates": [
+        "leeravontuur/kern/lopend.py::Lopend.voeg",
+        "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
+        "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
+        "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
+       ],
+       "candidates_count": 4
+      }
+     ],
+     "external_calls": ["enumerate", "len"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.overzicht", "lines": [219]}
+     ]
+    },
+    {
+     "name": "overzicht",
+     "qualname": "ToetsOefenaar.overzicht",
+     "kind": "method",
+     "lines": [206, 246],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Na de laatste vraag: wat nog leeg is, en inleveren. Geeft STOP als het kind stopt.",
+     "explanation": "What is empty, and handing in.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::opsomming", "lines": [225]},
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [221]},
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [218]},
+      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.midden", "lines": [220]},
+      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.teken_reeks", "lines": [219]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [222]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "af.ga",
+       "lines": [240, 242, 244],
+       "candidates": [
+        "leeravontuur/kern/toetsen/afname.py::Afname.ga",
+        "leeravontuur/terminal/rooster.py::StaartInvoer.ga",
+        "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.ga"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "af.leeg",
+       "lines": [212],
+       "candidates": [
+        "leeravontuur/kern/frans/werkwoorden.py::Tabel.leeg",
+        "leeravontuur/kern/toetsen/afname.py::Afname.leeg"
+       ],
+       "candidates_count": 2
+      },
+      {
+       "expr": "af.lever_in",
+       "lines": [246],
+       "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.lever_in"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "s.bewaak",
+       "lines": [235],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.bewaak"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "s.cursor",
+       "lines": [215],
+       "candidates": [
+        "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
+        "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
+        "leeravontuur/terminal/scherm.py::Scherm.cursor"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "s.maat",
+       "lines": [217],
+       "candidates": [
+        "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
+        "leeravontuur/terminal/scherm.py::Scherm.maat",
+        "leeravontuur/venster/klokvenster.py::Venster.maat"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "s.nieuw",
+       "lines": [216],
+       "candidates": [
+        "leeravontuur/kern/lopend.py::Lopend.nieuw",
+        "leeravontuur/kern/toetsen/afname.py::Afname.nieuw",
+        "leeravontuur/terminal/scherm.py::Scherm.nieuw"
+       ],
+       "candidates_count": 3
+      },
+      {
+       "expr": "s.put",
+       "lines": [227, 228, 232],
+       "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
+       "candidates_count": 2
+      },
+      {
+       "expr": "s.te_klein",
+       "lines": [210],
+       "candidates": ["leeravontuur/terminal/scherm.py::Scherm.te_klein"],
+       "candidates_count": 1
+      },
+      {"expr": "s.toets", "lines": [236], "candidates": [], "candidates_count": 27},
+      {
+       "expr": "s.zones.voeg",
+       "lines": [233],
+       "candidates": [
+        "leeravontuur/kern/lopend.py::Lopend.voeg",
+        "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
+        "leeravontuur/terminal/invoer.py::_Meetvlak.voeg",
+        "leeravontuur/terminal/klikzones.py::Klikzones.voeg"
+       ],
+       "candidates_count": 4
+      }
+     ],
+     "external_calls": ["isinstance", "len", "ord", "sum"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.maak", "lines": [77]}
+     ]
+    }
+   ]
+  }
+ ],
+ "functions": []
+}

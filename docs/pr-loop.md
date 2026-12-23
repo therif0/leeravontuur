@@ -31,8 +31,9 @@ nieuw() { git diff -U0 "$BASIS...HEAD" -- "$@" | grep -E '^\+([^+]|$)'; }
 3. **Staat elke nieuwe regel over wat er na een antwoord gebeurt in `kern/`?** Juist of fout, tweede kans, tips, punten, wat
    er bewaard wordt. `terminal/` roept de regel op en toont wat eruit komt.
    `nieuw leeravontuur/terminal | grep -E 'tweede_kans|pogingen|punten|goed =|juist =|\.antwoord\('`
-4. **Bewaart dit niets nieuws als toets of plaats op het scherm?** Er zijn 2 uitzonderingen: de vraag van nu in een lopende
-   reeks (`kern/lopend.py`; een nieuwe soort vraag gaat vanzelf mee) en de plek van het klokvenster.
+4. **Bewaart dit niets nieuws als toets of plaats op het scherm?** Er zijn 3 uitzonderingen: de vraag van nu in een lopende
+   reeks (`kern/lopend.py`; een nieuwe soort vraag gaat vanzelf mee), de vragen van een toets die een kind maakt
+   (`kern/toetsen/afname.py`; het antwoord zelf staat er los van de toetsen naast) en de plek van het klokvenster.
    `nieuw leeravontuur | grep -E 'zet_algemeen|json.dumps|INSERT|UPDATE'`
 
 ## 3. De lus

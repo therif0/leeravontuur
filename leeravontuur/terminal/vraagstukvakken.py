@@ -55,6 +55,8 @@ def teken_verhaal(s, y, x, lijnen, vanaf):
             nr += 1
 
 
+LEES_B = 84  # een toets: zo breed staat een verhaal of een zin in het midden
+
 TAAL = {"zinsdelen": ZD.ZinsdelenInvoer, "woordsoorten": WS.WoordsoortenInvoer, "werkwoord": WW.WerkwoordInvoer,
         "spellingstappen": ST.SpellingInvoer}  # de invoer-objecten van Taal
 
@@ -75,10 +77,12 @@ class VraagstukVakken:
         if taal:
             obj.spiekbrief_aan = spiek
         obj.uitwerking = self.hulp.uitleg_na
+        if self.hulp.stil:
+            obj.zet_stil()
         teken = (self.teken_taal if taal else self.teken_vraagstuk if oplossen else
                  self.teken_keuzevraag)
         t = SimpleNamespace(goed=None, buf="", tip=False, gezicht="normaal", ballon="", spring=False, kop="", rol="",
-                            uitleg=[])
+                            uitleg=[], obj=obj)
         tip_gebruikt = False
         self.blad = {}
         self.herkansing = False
@@ -96,7 +100,7 @@ class VraagstukVakken:
                     self.spiekbrief(kr + ["Leerstof"], o, v)
                     return
             uit = obj.toets(k)  # ook F1 (de volgende tip) en een klik
-            if uit is None:
+            if uit is None or self.zet_alleen:
                 return
             t.buf, getal = uit
             # nakijken en bewaren zoals _stel_rooster (een object met een eigen tweede kans)
@@ -133,7 +137,7 @@ class VraagstukVakken:
         s = self.s
         h, w = s.maat()
         klok = s.klokvenster is not None and s.klokvenster.toont()
-        avatar = self.app.inst.avatar
+        avatar = self.met_maatje
         ind = I.oefenscherm(h, w, maatje=not klok and (stappen or avatar), klokvenster=klok, klad=klad,
                             vraag_b=VRAAG_B)
         kolom, maatje_r, stappen_r = ind.maatje, None, None
@@ -183,7 +187,7 @@ class VraagstukVakken:
         if not bezig:
             vraag_r = Rechthoek(links.y, links.x, vraag_h, breed)
         else:
-            vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, True, spiek)
+            vraag_r, tip_r, spiek_r = I.verdeel(links, vraag_h, True, spiek) if not self.hulp.stil else (links, None, None)
             klad_r = ind.klad
             if spiek_r:  # de spiekbrief over de hele breedte; het klad stopt erboven
                 spiek_r = Rechthoek(spiek_r.y, links.x, spiek_r.h, breed)
@@ -212,7 +216,7 @@ class VraagstukVakken:
             if not obj.uitwerking:  # een examen: wat het kind schreef, zonder ✔ of ✘
                 s.put(y + len(kop_r), x, kort("Jouw antwoord: " + obj.jouw_antwoordzin(), rechts - x), "")
         if bezig:
-            inhoud = self.vraagstuk_tip(obj, spiek, tip_r)
+            inhoud = self.vraagstuk_tip(obj, spiek)
             tip_r, spiek_r = self.groei_tip(tip_r, spiek_r, inhoud[2])
             # het klad stopt boven de spiekbrief (die kan door de tip gekrompen zijn)
             klad_r = Rechthoek(klad_r.y, klad_r.x, (spiek_r.y if spiek_r else links.onder) - klad_r.y, klad_r.w)
@@ -256,7 +260,7 @@ class VraagstukVakken:
         """De melding van Oplossen, afgebroken op de breedte van het vak Klad (de rand en een spatie aan elke kant)."""
         return regels(obj.melding, klad_w - 4) if obj.melding else []
 
-    def vraagstuk_tip(self, obj, spiek, r):
+    def vraagstuk_tip(self, obj, spiek):
         """Wat in het vak Tip komt: (titel, knop in de rand, tekst, rol); de tips van het vraagstuk, "Tip n van 4"."""
         if not self.hulp.tips:
             return "Tip", "", GEEN_TIPS, "dim"
@@ -339,7 +343,9 @@ class VraagstukVakken:
         s = self.s
         speur = hasattr(obj, "stappen_regels")
         ind, maatje_r, stappen_r = self.vraagstuk_indeling(klad=False, stappen=speur)
-        links, b = ind.links, ind.links.binnen
+        kader = ind.links
+        links = self.midden(kader, LEES_B)
+        b = links.binnen
         bezig = goed is None
         m = obj.m
         obj.plaats(b.x, b.w)
@@ -362,6 +368,8 @@ class VraagstukVakken:
         self.teken_reeks(ind, ses, nr, resultaten, vrij, goed)
         titel, niveau = self.vraag_titel(links, soort, nr, vrij, goed)
         vraag_r, tip_r, spiek_r = I.verdeel(links, min(hoogte(), links.h), bezig, spiek)
+        if self.hulp.stil:
+            vraag_r, tip_r = kader, None
         vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau)
         x, y = b.x, vraag_r.y + 1
         teken_verhaal(s, y, x, lijnen, vraag_vanaf(m.verhaal.zinnen))

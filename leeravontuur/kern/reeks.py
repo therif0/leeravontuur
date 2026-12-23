@@ -43,10 +43,12 @@ class Hulp:
     uitleg_na: bool = True     # na elke vraag: juist/fout met "Zo kan het:"
     herhaalbak: bool = True    # een fout gaat in de herhaalbak
     punten: bool = True
+    stil: bool = False         # ook tijdens de vraag nergens een teken van juist of fout (een toets, kern/toetsen/)
 
 
 Hulp.ALLES = Hulp()
 Hulp.EXAMEN = Hulp(tips=False, tweede_kans=False, spiekbrief=False, uitleg_na=False, herhaalbak=False, punten=False)
+Hulp.TOETS = replace(Hulp.EXAMEN, stil=True)
 
 
 @dataclass

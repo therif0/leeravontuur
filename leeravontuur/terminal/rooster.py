@@ -43,6 +43,10 @@ class RoosterInvoer(Plaats):
         if self.maal() and niveau == 0 and self.o.aanpak(self.v):
             self.hint = self.o.aanpak(self.v) + " · " + self.hint
 
+    def zet_stil(self):
+        super().zet_stil()
+        self.niveau = 1   # niets nakijken onderweg (Makkelijk kijkt de onthouden-rij na, #19)
+
     def maal(self):
         """× met meer rijen of niet: alleen daar is de hulp van #19."""
         return self.r.teken == "×" and hasattr(self.o, "rij_klopt")
@@ -332,6 +336,11 @@ class StaartInvoer(Plaats):
             self.hint = "Pijltjes = verplaatsen · Tab = volgende regel · , = komma · Enter = klaar"
         elif self.zelf():
             self.hint = "Typ op de plaats van de cursor en druk Enter · Neer: spatie haalt het cijfer naar beneden"
+
+    def zet_stil(self):
+        """Een toets: alles zelf, zoals op papier. Stap voor stap zegt het object bij elke stap of ze juist is."""
+        super().zet_stil()
+        self.zet_niveau(2)
 
     def zelf(self):
         return self.niveau >= 1

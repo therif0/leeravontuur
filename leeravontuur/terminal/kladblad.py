@@ -22,7 +22,8 @@ def kort(tekst, breed):
 
 
 class Kladblad:
-    def __init__(self):
+    def __init__(self, stil=False):
+        self.stil = stil  # een toets: geen ✔ of ✘, en geen melding
         self.regels = []  # (getypte tekst, KladRegel)
         self.buf = ""
         self.melding, self.melding_rol = "", ""
@@ -43,8 +44,9 @@ class Kladblad:
         eerste_nr = len(self.regels) - len(zicht)
         for i, (tekst, regel) in enumerate(zicht):
             s.put(y + i, x, kort(regel.netjes or tekst, breed - 4), "")
-            teken, rol = {True: ("✔", "goed"), False: ("✘", "fout")}.get(regel.juist, ("·", "dim"))
-            s.put(y + i, x + breed - 2, teken, rol)
+            if not self.stil:
+                teken, rol = {True: ("✔", "goed"), False: ("✘", "fout")}.get(regel.juist, ("·", "dim"))
+                s.put(y + i, x + breed - 2, teken, rol)
             s.zones.voeg(y + i, x, 1, breed, ("klad", eerste_nr + i))
         yy = y + len(zicht)
         if actief:
@@ -74,6 +76,8 @@ class Kladblad:
             regel = lees_regel(self.buf)
             self.regels.append((self.buf, regel))
             self.buf = ""
+            if self.stil:
+                return None
             if regel.vraag:  # een vraag aan zichzelf (bv. 45 x 3 = ?): geen ✘ en geen !
                 self.melding, self.melding_rol = "Een vraag voor jezelf. Reken ze uit op een volgende regel.", "info"
             elif regel.juist:

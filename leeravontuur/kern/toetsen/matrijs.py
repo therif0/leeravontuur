@@ -108,6 +108,11 @@ def _maten(regel, jaar):
     return [u for u in E.EENHEDEN[regel.maat] if u in alle] if regel.maat else alle
 
 
+def onderwerp(regel, jaar):
+    """Het onderwerp dat deze vragen nakijkt."""
+    return E.Maten(_maten(regel, jaar)) if is_maten(regel) else ONDERWERPEN[regel.vaardigheid]
+
+
 def _leerstof(regel, jaar):
     """Wat het kind in dit leerjaar bij dit onderwerp leert (om te vergelijken), of None als het er niet bestaat."""
     if not is_maten(regel):

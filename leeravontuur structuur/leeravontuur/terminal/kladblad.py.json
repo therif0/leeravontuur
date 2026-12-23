@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/kladblad.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 113,
- "source_sha256": "3649250206ffdb80f80f3cafd73a72f27ebec0a278d9c3e9aa1e3a9c019b6b1d",
+ "lines": 117,
+ "source_sha256": "0d03910e647801d7ceebe623e137c234cad4541915127213a448815518b693ea",
  "purpose": "The scratch pad as a screen component, the same everywhere (word problems and every calculation exercise of the Oefenaar).",
  "details": "The child types calculation lines as on paper; Enter checks a line at once with kern/klad.lees_regel (tick = right, cross = calculation error, dot = nothing to check) and a message that does not give the answer away. Backspace on an empty line takes the previous line back; clicking a line does too. After checking, teken_kader shows 'Jouw klad' with numbers and marks (using the analysis status).",
  "module_docstring": "Het kladblad: overal hetzelfde (in een vraagstuk en in elke rekenoefening van de Oefenaar).",
@@ -70,17 +70,18 @@
   {
    "name": "Kladblad",
    "qualname": "Kladblad",
-   "lines": [24, 113],
+   "lines": [24, 117],
    "bases": [],
    "decorators": [],
    "docstring": "",
    "explanation": "The state and drawing of one scratch pad.",
    "attributes": [
-    {"name": "regels", "line": 26, "scope": "instance", "value_preview": null},
-    {"name": "buf", "line": 27, "scope": "instance", "value_preview": null}
+    {"name": "stil", "line": 26, "scope": "instance", "value_preview": null},
+    {"name": "regels", "line": 27, "scope": "instance", "value_preview": null},
+    {"name": "buf", "line": 28, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag._stel_gewoon", "lines": [62]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag._stel_gewoon", "lines": [63]},
     {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.__init__", "lines": [45]},
     {
      "caller": "tests/test_pdca_wiskunde2.py::TestLangeRegelInEenSmalKlad.test_een_tijdregel_past",
@@ -92,9 +93,10 @@
      "name": "__init__",
      "qualname": "Kladblad.__init__",
      "kind": "method",
-     "lines": [25, 28],
+     "lines": [25, 29],
      "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "stil", "kind": "positional", "default": "False", "annotation": null}
      ],
      "returns": null,
      "decorators": [],
@@ -105,7 +107,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag._stel_gewoon", "lines": [62]},
+      {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag._stel_gewoon", "lines": [63]},
       {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.__init__", "lines": [45]},
       {
        "caller": "tests/test_pdca_wiskunde2.py::TestLangeRegelInEenSmalKlad.test_een_tijdregel_past",
@@ -117,7 +119,7 @@
      "name": "gelezen",
      "qualname": "Kladblad.gelezen",
      "kind": "property",
-     "lines": [31, 32],
+     "lines": [32, 33],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -135,7 +137,7 @@
      "name": "teksten",
      "qualname": "Kladblad.teksten",
      "kind": "property",
-     "lines": [35, 36],
+     "lines": [36, 37],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -153,7 +155,7 @@
      "name": "teken",
      "qualname": "Kladblad.teken",
      "kind": "method",
-     "lines": [38, 61],
+     "lines": [39, 63],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -169,18 +171,18 @@
      "docstring": "Tekent het klad: de laatste regels, en (actief) de regel waarin het kind typt. Geeft de cursorplek of None. hoogte = aantal rijen (met de typregel); elke regel is klikbaar ((\"klad\", nr)), net als de lege regel (leeg_actie).",
      "explanation": "Draws the last lines with their marks and, when active, the typing line; every line is a click zone; returns the cursor position or None.",
      "calls": [
-      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [45]}
+      {"target": "leeravontuur/terminal/kladblad.py::kort", "lines": [46]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [45, 47, 52, 58],
+       "lines": [46, 49, 54, 60],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.zones.voeg",
-       "lines": [48, 60],
+       "lines": [50, 62],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -198,7 +200,7 @@
      "name": "toets",
      "qualname": "Kladblad.toets",
      "kind": "method",
-     "lines": [63, 90],
+     "lines": [65, 94],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null},
@@ -210,20 +212,20 @@
      "docstring": "Een toets in het klad. Geeft LEEG_ENTER bij Enter op een lege regel, anders None.",
      "explanation": "Handles a key: Backspace edits, Enter checks the line (or returns LEEG_ENTER on an empty line, a signal to move on), other allowed characters are typed; sets the message by the result.",
      "calls": [
-      {"target": "leeravontuur/kern/klad.py::lees_regel", "lines": [74]}
+      {"target": "leeravontuur/kern/klad.py::lees_regel", "lines": [76]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "max"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/kladblad.py::Kladblad.rond_af", "lines": [108]}
+      {"caller": "leeravontuur/terminal/kladblad.py::Kladblad.rond_af", "lines": [112]}
      ]
     },
     {
      "name": "merk",
      "qualname": "Kladblad.merk",
      "kind": "method",
-     "lines": [92, 102],
+     "lines": [96, 106],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nr", "kind": "positional", "default": null, "annotation": null},
@@ -243,7 +245,7 @@
      "name": "rond_af",
      "qualname": "Kladblad.rond_af",
      "kind": "method",
-     "lines": [104, 108],
+     "lines": [108, 112],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -252,7 +254,7 @@
      "docstring": "Het kind gaat weg uit het klad (Tab, een klik): een getypte regel zonder Enter niet laten verdwijnen, maar nakijken zoals bij Enter (#22).",
      "explanation": "When the child leaves the klad, a typed line without Enter is checked as if Enter was pressed.",
      "calls": [
-      {"target": "leeravontuur/terminal/kladblad.py::Kladblad.toets", "lines": [108]}
+      {"target": "leeravontuur/terminal/kladblad.py::Kladblad.toets", "lines": [112]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -263,7 +265,7 @@
      "name": "haal_terug",
      "qualname": "Kladblad.haal_terug",
      "kind": "method",
-     "lines": [110, 113],
+     "lines": [114, 117],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nr", "kind": "positional", "default": null, "annotation": null}
@@ -300,16 +302,16 @@
    "external_calls": ["len", "max"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/kladblad.py::Kladblad.teken", "lines": [45]},
-    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.vraag_titel", "lines": [64]},
+    {"caller": "leeravontuur/terminal/kladblad.py::Kladblad.teken", "lines": [46]},
+    {"caller": "leeravontuur/terminal/oefenscherm.py::OefenScherm.vraag_titel", "lines": [86]},
     {"caller": "leeravontuur/terminal/schermen/reeksen.py::voorstel", "lines": [35]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [550, 555, 560]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [308]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_stappenvak", "lines": [294]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [213]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_klad", "lines": [558, 563, 568]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.vraag_inhoud", "lines": [311]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_stappenvak", "lines": [298]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk", "lines": [217]},
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.teken_vraagstuk_na",
-     "lines": [310, 316, 322]
+     "lines": [314, 320, 326]
     },
     {
      "caller": "tests/test_oefenscherm.py::TestKladblad.test_een_lange_regel_eindigt_op_puntjes",

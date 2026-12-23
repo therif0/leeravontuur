@@ -277,7 +277,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
             if self.bij_antwoord:
                 self.bij_antwoord(buf, goed)
         t.gezicht, t.ballon = A.reactie(goed, ses.op_rij, d[0] if d else None)
-        t.spring = goed and springt and self.app.inst.animaties and self.app.inst.avatar
+        t.spring = goed and springt and self.app.inst.animaties and self.met_maatje
         n = ses.laatste_punten
         return self.tijd_tekst(ses), ("" if not n else f"  +{n} · in de pot: {pot}" if self.lopend else
                                       f"  +{n} punten")
@@ -287,12 +287,17 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
         t.gezicht, t.ballon, t.spring = "normaal", "", False
         t.kop, t.rol = BEWAARD, "info"
 
+    @property
+    def object_app(self):
+        """De App voor een object dat een instelling van het kind verandert (de typrichting van de tabel)."""
+        return self.app
+
     def _stel_vraag_scherm(self, kr, o, v, soort, ses, nr, resultaten, vrij):
         """Een vraag met een invoer-object dat het hele scherm onder de voortgang zelf tekent (terminal/tabel.py).
         De Oefenaar tekent de voortgang en het maatje, en kijkt na, bewaart en geeft de punten."""
         obj = INVOER[v.invoer](v, o)
-        obj.app, obj.vrij = self.app, vrij
-        t = SimpleNamespace(goed=None, buf="", gezicht="normaal", ballon="", spring=False)
+        obj.app, obj.vrij = self.object_app, vrij
+        t = SimpleNamespace(goed=None, buf="", gezicht="normaal", ballon="", spring=False, obj=obj)
         self.herkansing = False
         ses.vraag_getoond()
         lof = random.choice(LOF) if obj.lof else ""
@@ -303,7 +308,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
                 obj.wil_spiekbrief = False
                 self.spiekbrief(kr + ["Leerstof"], o, v)
                 return
-            if uit is None:
+            if uit is None or self.zet_alleen:
                 return
             buf, getal = uit
             t.goed = goed = o.nakijken(v, getal)

@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/zinsdelen.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 504,
- "source_sha256": "21c564799e0b82cf6126a5379d1f97b8815dcdb6d79f5ec74c3ad15a99e8e147",
+ "lines": 518,
+ "source_sha256": "f5e5cdcc83a102c111d9fd2fa5a350215003041fdcebfd5a774587e9df95289f",
  "purpose": "The sentence parser input object (Taal › Zinsdelen): shows a sentence as word blocks and lets the child mark the parts of the sentence step by step or by free colouring.",
  "details": "ZinsdelenInvoer plugs into terminal/oefenaar.py through INVOER['zinsdelen'] and builds on StappenHulp (tips, cheat sheet, second-chance switches). Steps come from kern/taal/zinsontleding.py (pv, o, wwg/nwg, lv, mv, bwb, and optionally 'verdelen' first). Modes: step by step (default), free colouring with letter keys (Tab toggles; on Moeilijk free colouring is on from the start) and, for a sentence with several finite verbs, a special 'pick all pv' step. All checking is done in kern (Z.nakijken, Z.nakijken_vrij, Z.nakijken_verdeling, Z.diagnose); the object only collects the selection and shows messages. A sentence counts as correct if every part is correct, even after the second chance (then it enters the repeat bin). At the end it returns ('juist'/'fout') as the answer and fills `extra` and `uitleg_na`.",
  "module_docstring": "De zinsontleder: een zin als woordblokjes, de zinsdelen aanduiden (Taal, docs/taal.md). Een invoer-object voor terminal/oefenaar.py, zoals het vraagstuk (extra, uitleg_na).",
@@ -20,10 +20,18 @@
    "internal": true
   },
   {
+   "module": "leeravontuur.kern.werkwijze",
+   "names": ["KLEUR_EERST"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["leeravontuur/kern/werkwijze.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.terminal.scherm",
    "names": ["BACKSPACE", "ENTER", "ENTER_TOETS", "ESC", "HULP", "TAB", "teken_van"],
    "alias": null,
-   "line": 18,
+   "line": 19,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   },
@@ -31,7 +39,7 @@
    "module": "leeravontuur.terminal.stappenhulp",
    "names": ["StappenHulp"],
    "alias": null,
-   "line": 19,
+   "line": 20,
    "resolves_to": ["leeravontuur/terminal/stappenhulp.py"],
    "internal": true
   }
@@ -39,34 +47,35 @@
  "imported_by": [
   "leeravontuur/terminal/vraagstukvakken.py",
   "leeravontuur/terminal/werkwijze.py",
-  "tests/test_taal_scherm.py"
+  "tests/test_taal_scherm.py",
+  "tests/test_toets_afname.py"
  ],
  "module_calls": [],
  "constants": [
   {
    "name": "VERDELEN",
-   "line": 21,
+   "line": 22,
    "value_type": "Constant",
    "value_preview": "'verdelen'",
    "explanation": "Label of the optional first step 'divide the sentence into parts'."
   },
   {
    "name": "LETTERS",
-   "line": 22,
+   "line": 23,
    "value_type": "Dict",
    "value_preview": "{'p': 'pv', 'o': 'o', 'g': 'wwg', 'n': 'nwg', 'l': 'lv', 'm': 'mv', '…",
    "explanation": "Key letter → part label for free colouring (p, o, g, n, l, m, b)."
   },
   {
    "name": "VRAAG",
-   "line": 23,
+   "line": 24,
    "value_type": "Dict",
    "value_preview": "{'pv': 'Zoek de persoonsvorm (pv).', 'o': 'Zoek het onderwerp (o).', …",
    "explanation": "Part label → the question shown in a step."
   },
   {
    "name": "KAN_GEEN",
-   "line": 27,
+   "line": 28,
    "value_type": "Set",
    "value_preview": "{'lv', 'mv', 'bwb'}",
    "explanation": "Parts that need not occur in a sentence (lv, mv, bwb): the child may answer 'none'."
@@ -77,38 +86,38 @@
   {
    "name": "ZinsdelenInvoer",
    "qualname": "ZinsdelenInvoer",
-   "lines": [34, 504],
+   "lines": [35, 518],
    "bases": ["StappenHulp"],
    "decorators": [],
    "docstring": "",
    "explanation": "The input object for sentence parsing, one instance per question. Built on StappenHulp.",
    "attributes": [
-    {"name": "toon_stappen", "line": 184, "scope": "class", "value_preview": "True"},
-    {"name": "stappen_breed", "line": 239, "scope": "class", "value_preview": "None"},
-    {"name": "stappen_hoog", "line": 240, "scope": "class", "value_preview": "None"},
-    {"name": "gevraagd", "line": 38, "scope": "instance", "value_preview": null},
-    {"name": "stappen", "line": 39, "scope": "instance", "value_preview": null},
-    {"name": "stap_voor_stap", "line": 40, "scope": "instance", "value_preview": null},
-    {"name": "vrij", "line": 41, "scope": "instance", "value_preview": null},
-    {"name": "woorden", "line": 42, "scope": "instance", "value_preview": null},
-    {"name": "gekozen", "line": 44, "scope": "instance", "value_preview": null},
-    {"name": "gevonden", "line": 45, "scope": "instance", "value_preview": null},
-    {"name": "markering", "line": 46, "scope": "instance", "value_preview": null},
-    {"name": "grenzen", "line": 47, "scope": "instance", "value_preview": null},
-    {"name": "verdeeld", "line": 48, "scope": "instance", "value_preview": null},
-    {"name": "gat", "line": 49, "scope": "instance", "value_preview": null},
-    {"name": "vrij_poging", "line": 51, "scope": "instance", "value_preview": null},
-    {"name": "hint", "line": 56, "scope": "instance", "value_preview": null},
-    {"name": "melding", "line": 326, "scope": "instance", "value_preview": null},
-    {"name": "cur", "line": 304, "scope": "instance", "value_preview": null},
-    {"name": "anker", "line": 304, "scope": "instance", "value_preview": null},
-    {"name": "stap", "line": 374, "scope": "instance", "value_preview": null},
-    {"name": "melding_rol", "line": 390, "scope": "instance", "value_preview": null},
-    {"name": "eerste_fout", "line": 400, "scope": "instance", "value_preview": null},
-    {"name": "diagnose", "line": 402, "scope": "instance", "value_preview": null},
-    {"name": "mislukt", "line": 471, "scope": "instance", "value_preview": null},
-    {"name": "extra", "line": 493, "scope": "instance", "value_preview": null},
-    {"name": "uitleg_na", "line": 502, "scope": "instance", "value_preview": null}
+    {"name": "toon_stappen", "line": 194, "scope": "class", "value_preview": "True"},
+    {"name": "stappen_breed", "line": 249, "scope": "class", "value_preview": "None"},
+    {"name": "stappen_hoog", "line": 250, "scope": "class", "value_preview": "None"},
+    {"name": "gevraagd", "line": 39, "scope": "instance", "value_preview": null},
+    {"name": "stappen", "line": 40, "scope": "instance", "value_preview": null},
+    {"name": "stap_voor_stap", "line": 41, "scope": "instance", "value_preview": null},
+    {"name": "vrij", "line": 42, "scope": "instance", "value_preview": null},
+    {"name": "woorden", "line": 43, "scope": "instance", "value_preview": null},
+    {"name": "gekozen", "line": 45, "scope": "instance", "value_preview": null},
+    {"name": "gevonden", "line": 46, "scope": "instance", "value_preview": null},
+    {"name": "markering", "line": 47, "scope": "instance", "value_preview": null},
+    {"name": "grenzen", "line": 48, "scope": "instance", "value_preview": null},
+    {"name": "verdeeld", "line": 49, "scope": "instance", "value_preview": null},
+    {"name": "gat", "line": 50, "scope": "instance", "value_preview": null},
+    {"name": "vrij_poging", "line": 52, "scope": "instance", "value_preview": null},
+    {"name": "hint", "line": 57, "scope": "instance", "value_preview": null},
+    {"name": "melding", "line": 336, "scope": "instance", "value_preview": null},
+    {"name": "cur", "line": 314, "scope": "instance", "value_preview": null},
+    {"name": "anker", "line": 314, "scope": "instance", "value_preview": null},
+    {"name": "stap", "line": 384, "scope": "instance", "value_preview": null},
+    {"name": "melding_rol", "line": 400, "scope": "instance", "value_preview": null},
+    {"name": "eerste_fout", "line": 410, "scope": "instance", "value_preview": null},
+    {"name": "diagnose", "line": 412, "scope": "instance", "value_preview": null},
+    {"name": "mislukt", "line": 483, "scope": "instance", "value_preview": null},
+    {"name": "extra", "line": 505, "scope": "instance", "value_preview": null},
+    {"name": "uitleg_na", "line": 516, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "tests/test_taal_scherm.py::TestDeTekstPast.test_hints_en_legende_passen", "lines": [253]},
@@ -119,7 +128,7 @@
      "name": "__init__",
      "qualname": "ZinsdelenInvoer.__init__",
      "kind": "method",
-     "lines": [36, 58],
+     "lines": [37, 59],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "v", "kind": "positional", "default": null, "annotation": null},
@@ -130,8 +139,8 @@
      "docstring": "",
      "explanation": "Builds the exercise from the question: which parts are asked, the list of steps (with 'verdelen' first when requested), whether it is step-by-step or free colouring, the selectable word positions (punctuation excluded), cursor and anchor, and all state for found parts, marks, boundaries, attempts and failures. Initialises the shared help state and, in free mode, drops the 'verdelen' step.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::stappen", "lines": [39]},
-      {"target": "leeravontuur/terminal/stappenhulp.py::StappenHulp.begin_hulp", "lines": [52]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::stappen", "lines": [40]},
+      {"target": "leeravontuur/terminal/stappenhulp.py::StappenHulp.begin_hulp", "lines": [53]}
      ],
      "unresolved_calls": [],
      "external_calls": ["enumerate", "list", "set"],
@@ -142,10 +151,48 @@
      ]
     },
     {
+     "name": "zet_stil",
+     "qualname": "ZinsdelenInvoer.zet_stil",
+     "kind": "method",
+     "lines": [61, 65],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een toets: meteen alles kleuren; stap voor stap zegt het object bij elke stap of ze juist is.",
+     "explanation": "Free colouring.",
+     "calls": [
+      {"target": "leeravontuur/terminal/invoer.py::Plaats.zet_stil", "lines": [63]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["super"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "werk",
+     "qualname": "ZinsdelenInvoer.werk",
+     "kind": "method",
+     "lines": [67, 68],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "What the child already made, to see whether anything changed.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": ["dict"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "label",
      "qualname": "ZinsdelenInvoer.label",
      "kind": "property",
-     "lines": [62, 63],
+     "lines": [72, 73],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -163,7 +210,7 @@
      "name": "meer",
      "qualname": "ZinsdelenInvoer.meer",
      "kind": "property",
-     "lines": [66, 68],
+     "lines": [76, 78],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -181,7 +228,7 @@
      "name": "vraag",
      "qualname": "ZinsdelenInvoer.vraag",
      "kind": "method",
-     "lines": [70, 75],
+     "lines": [80, 85],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -190,22 +237,22 @@
      "docstring": "",
      "explanation": "The question text of the current step ('Zoek de persoonsvorm', 'Zoek het onderwerp bij ‘...’', or 'Zoek alle persoonsvormen (n)').",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::_pv_van", "lines": [74]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [73]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::verwacht", "lines": [72]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::_pv_van", "lines": [84]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [83]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::verwacht", "lines": [82]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.opdracht_regels", "lines": [213]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.opdracht_regels", "lines": [223]}
      ]
     },
     {
      "name": "groep",
      "qualname": "ZinsdelenInvoer.groep",
      "kind": "method",
-     "lines": [77, 79],
+     "lines": [87, 89],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -218,16 +265,16 @@
      "external_calls": ["sorted", "tuple"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kleur", "lines": [449]},
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_zin", "lines": [146]},
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [313, 318]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kleur", "lines": [459]},
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_zin", "lines": [156]},
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [323, 328]}
      ]
     },
     {
      "name": "knoppen",
      "qualname": "ZinsdelenInvoer.knoppen",
      "kind": "method",
-     "lines": [82, 97],
+     "lines": [92, 107],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -245,7 +292,7 @@
      "name": "juiste_kleuren",
      "qualname": "ZinsdelenInvoer.juiste_kleuren",
      "kind": "method",
-     "lines": [100, 107],
+     "lines": [110, 117],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -254,20 +301,20 @@
      "docstring": "positie -> label van de juiste ontleding (na het nakijken).",
      "explanation": "Position → label of the right analysis (after marking).",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::verwacht", "lines": [105]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::verwacht", "lines": [115]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_vak", "lines": [205]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_vak", "lines": [215]}
      ]
     },
     {
      "name": "kleuren_nu",
      "qualname": "ZinsdelenInvoer.kleuren_nu",
      "kind": "method",
-     "lines": [109, 120],
+     "lines": [119, 130],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -280,15 +327,15 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_vak", "lines": [203]},
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.wissel", "lines": [370]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_vak", "lines": [213]},
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.wissel", "lines": [380]}
      ]
     },
     {
      "name": "plekken",
      "qualname": "ZinsdelenInvoer.plekken",
      "kind": "method",
-     "lines": [122, 136],
+     "lines": [132, 146],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "x0", "kind": "positional", "default": null, "annotation": null},
@@ -303,15 +350,15 @@
      "external_calls": ["enumerate", "len", "sum"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_zin", "lines": [145]},
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.zin_hoogte", "lines": [139]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_zin", "lines": [155]},
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.zin_hoogte", "lines": [149]}
      ]
     },
     {
      "name": "zin_hoogte",
      "qualname": "ZinsdelenInvoer.zin_hoogte",
      "kind": "method",
-     "lines": [138, 139],
+     "lines": [148, 149],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "breed", "kind": "positional", "default": "None", "annotation": null}
@@ -321,20 +368,20 @@
      "docstring": "",
      "explanation": "The height of the sentence.",
      "calls": [
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.plekken", "lines": [139]}
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.plekken", "lines": [149]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.vak_hoogte", "lines": [197]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.vak_hoogte", "lines": [207]}
      ]
     },
     {
      "name": "teken_zin",
      "qualname": "ZinsdelenInvoer.teken_zin",
      "kind": "method",
-     "lines": [141, 181],
+     "lines": [151, 191],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -349,21 +396,21 @@
      "docstring": "De woorden (rij y), gemarkeerd als met een markeerstift in de kleur van het zinsdeel, met de afkorting eronder (y+2). Waar het kind staat (de groep die het kiest), staat een streep onder de woorden (y+1): zo lijkt de cursor niet op de gele…",
      "explanation": "Draws the sentence word by word as highlighter blocks in the colour of each part, the abbreviation under each part, a bar under the group the cursor selects, click zones for words, and in 'verdelen' the boundary marks and gap cursor.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [166, 172]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.groep", "lines": [146]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.plekken", "lines": [145]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::rol", "lines": [150, 171, 173]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [176, 182]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.groep", "lines": [156]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.plekken", "lines": [155]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::rol", "lines": [160, 181, 183]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.put",
-       "lines": [150, 152, 154, 171, 173, 180],
+       "lines": [160, 162, 164, 181, 183, 190],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.zones.voeg",
-       "lines": [156, 181],
+       "lines": [166, 191],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.voeg",
         "leeravontuur/kern/taal/zinnenmachine.py::Bouwer.voeg",
@@ -376,14 +423,14 @@
      "external_calls": ["enumerate", "len", "max", "range", "set"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_vak", "lines": [203, 205]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_vak", "lines": [213, 215]}
      ]
     },
     {
      "name": "tab_tekst",
      "qualname": "ZinsdelenInvoer.tab_tekst",
      "kind": "method",
-     "lines": [186, 190],
+     "lines": [196, 200],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -401,7 +448,7 @@
      "name": "na_regels",
      "qualname": "ZinsdelenInvoer.na_regels",
      "kind": "method",
-     "lines": [192, 194],
+     "lines": [202, 204],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "examen", "kind": "positional", "default": null, "annotation": null}
@@ -420,7 +467,7 @@
      "name": "vak_hoogte",
      "qualname": "ZinsdelenInvoer.vak_hoogte",
      "kind": "method",
-     "lines": [196, 197],
+     "lines": [206, 207],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "breed", "kind": "positional", "default": null, "annotation": null},
@@ -432,7 +479,7 @@
      "docstring": "",
      "explanation": "The height of the work in Vraag.",
      "calls": [
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.zin_hoogte", "lines": [197]}
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.zin_hoogte", "lines": [207]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -443,7 +490,7 @@
      "name": "teken_vak",
      "qualname": "ZinsdelenInvoer.teken_vak",
      "kind": "method",
-     "lines": [199, 205],
+     "lines": [209, 215],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "s", "kind": "positional", "default": null, "annotation": null},
@@ -458,9 +505,9 @@
      "docstring": "De zin in Vraag: tijdens de vraag wat er nu gekleurd is; nagekeken de juiste ontleding (een examen: zonder kleuren).",
      "explanation": "Draws the sentence: what is coloured now, or after marking the right analysis (no colours in an exam).",
      "calls": [
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.juiste_kleuren", "lines": [205]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kleuren_nu", "lines": [203]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_zin", "lines": [203, 205]}
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.juiste_kleuren", "lines": [215]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kleuren_nu", "lines": [213]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_zin", "lines": [213, 215]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -471,7 +518,7 @@
      "name": "opdracht_regels",
      "qualname": "ZinsdelenInvoer.opdracht_regels",
      "kind": "method",
-     "lines": [207, 217],
+     "lines": [217, 227],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "breed", "kind": "positional", "default": null, "annotation": null}
@@ -481,7 +528,7 @@
      "docstring": "De opdracht bovenaan het vak Vraag: [(tekst, rol)], gebroken op breed.",
      "explanation": "The task at the top of Vraag, wrapped.",
      "calls": [
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.vraag", "lines": [213]}
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.vraag", "lines": [223]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "textwrap.wrap"],
@@ -492,7 +539,7 @@
      "name": "label_nu",
      "qualname": "ZinsdelenInvoer.label_nu",
      "kind": "method",
-     "lines": [219, 225],
+     "lines": [229, 235],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -501,21 +548,21 @@
      "docstring": "Waar de tips en de spiekbrief nu over gaan: de stap van nu (vrij kleuren: het eerste zinsdeel dat nog niet juist is, of None als alles juist is).",
      "explanation": "What the tips and cheat sheet are about now (the current step, or the first part still wrong).",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::nakijken_vrij", "lines": [224]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::nakijken_vrij", "lines": [234]}
      ],
      "unresolved_calls": [],
      "external_calls": ["next"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.spiek_kop", "lines": [236]},
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.tip_aantal", "lines": [229]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.spiek_kop", "lines": [246]},
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.tip_aantal", "lines": [239]}
      ]
     },
     {
      "name": "tip_aantal",
      "qualname": "ZinsdelenInvoer.tip_aantal",
      "kind": "method",
-     "lines": [227, 232],
+     "lines": [237, 242],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -524,8 +571,8 @@
      "docstring": "Hoeveel tips de stap van nu heeft.",
      "explanation": "How many tips the current step has.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::tips", "lines": [232]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.label_nu", "lines": [229]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::tips", "lines": [242]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.label_nu", "lines": [239]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
@@ -536,7 +583,7 @@
      "name": "spiek_kop",
      "qualname": "ZinsdelenInvoer.spiek_kop",
      "kind": "method",
-     "lines": [234, 237],
+     "lines": [244, 247],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -545,7 +592,7 @@
      "docstring": "Het kopje van de spiekbrief bij de stap van nu (zoals volgende_tip het na de laatste tip zet).",
      "explanation": "The cheat-sheet heading for the current step.",
      "calls": [
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.label_nu", "lines": [236]}
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.label_nu", "lines": [246]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -556,7 +603,7 @@
      "name": "stappen_regels",
      "qualname": "ZinsdelenInvoer.stappen_regels",
      "kind": "method",
-     "lines": [242, 274],
+     "lines": [252, 284],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "uitslag", "kind": "positional", "default": "None", "annotation": null},
@@ -567,10 +614,10 @@
      "docstring": "Het vak Stappen: per stap (tekst, rol, klik): ✔ gevonden (met wat het is), ✘ niet gevonden (de uitleg kwam), ▸ nu. Vrij kleuren: de letters in de kleur van hun zinsdeel; na het nakijken ✔ of ✘ per zinsdeel.",
      "explanation": "The Stappen box: ✔ found, ✘ not found, ▸ now; after marking ✔ or ✘ per part.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::kort", "lines": [268]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::naam_van_stap", "lines": [265]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [250]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::rol", "lines": [247, 268]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::kort", "lines": [278]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::naam_van_stap", "lines": [275]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [260]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::rol", "lines": [257, 278]}
      ],
      "unresolved_calls": [],
      "external_calls": ["enumerate", "len", "sum", "textwrap.wrap", "zip"],
@@ -581,7 +628,7 @@
      "name": "hint_tekst",
      "qualname": "ZinsdelenInvoer.hint_tekst",
      "kind": "method",
-     "lines": [276, 284],
+     "lines": [286, 294],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -590,7 +637,7 @@
      "docstring": "",
      "explanation": "The grey hint line for the current mode and step.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [283]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [293]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -601,7 +648,7 @@
      "name": "toets",
      "qualname": "ZinsdelenInvoer.toets",
      "kind": "method",
-     "lines": [287, 327],
+     "lines": [297, 337],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -611,16 +658,16 @@
      "docstring": "",
      "explanation": "Key entry: clicks go to klik; F1 gives a tip; Tab switches mode; 'verdelen' and the multi-pv step have their own handlers; otherwise arrows move the cursor/anchor, Space extends the group, Backspace shrinks or erases, Enter chooses the group (or checks in free mode), N means 'there is none', letters colour the group in free mode.",
      "calls": [
-      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [320]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.groep", "lines": [313, 318]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kies", "lines": [318, 322]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kleur", "lines": [324]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.klik", "lines": [289]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.nakijken_vrij", "lines": [318]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets_meer", "lines": [300]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets_verdelen", "lines": [298]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.volgende_tip", "lines": [291]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.wissel", "lines": [295]}
+      {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [330]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.groep", "lines": [323, 328]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kies", "lines": [328, 332]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kleur", "lines": [334]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.klik", "lines": [299]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.nakijken_vrij", "lines": [328]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets_meer", "lines": [310]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets_verdelen", "lines": [308]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.volgende_tip", "lines": [301]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.wissel", "lines": [305]}
      ],
      "unresolved_calls": [],
      "external_calls": ["getattr", "isinstance", "len", "max", "min", "ord"],
@@ -631,7 +678,7 @@
      "name": "toets_meer",
      "qualname": "ZinsdelenInvoer.toets_meer",
      "kind": "method",
-     "lines": [329, 348],
+     "lines": [339, 358],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -641,20 +688,20 @@
      "docstring": "Alle persoonsvormen van een zin met meer pv's: ←→ = woord, Spatie = aanduiden of wissen, Enter = klaar.",
      "explanation": "Keys in the 'all finite verbs' step: arrows move, Space or Backspace marks or unmarks, Enter confirms (needs at least one).",
      "calls": [
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kies", "lines": [344]}
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kies", "lines": [354]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "max", "min", "ord", "sorted", "tuple"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [300]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [310]}
      ]
     },
     {
      "name": "klik",
      "qualname": "ZinsdelenInvoer.klik",
      "kind": "method",
-     "lines": [350, 365],
+     "lines": [360, 375],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -668,14 +715,14 @@
      "external_calls": ["sorted"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [289]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [299]}
      ]
     },
     {
      "name": "wissel",
      "qualname": "ZinsdelenInvoer.wissel",
      "kind": "method",
-     "lines": [367, 376],
+     "lines": [377, 386],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -684,21 +731,21 @@
      "docstring": "Tab: van stap voor stap naar vrij kleuren en terug. Wat al juist gevonden was, blijft staan.",
      "explanation": "Tab: switches between step-by-step and free colouring, converting what is found into marks (or back, skipping steps already done).",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [370]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kleuren_nu", "lines": [370]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [380]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kleuren_nu", "lines": [380]}
      ],
      "unresolved_calls": [],
      "external_calls": ["enumerate", "len", "next", "set"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [295]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [305]}
      ]
     },
     {
      "name": "kies",
      "qualname": "ZinsdelenInvoer.kies",
      "kind": "method",
-     "lines": [379, 395],
+     "lines": [389, 405],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "keuze", "kind": "positional", "default": null, "annotation": null}
@@ -708,28 +755,28 @@
      "docstring": "",
      "explanation": "Checks the chosen group for the current step through kern. Correct: stores the found positions, shows a ✔ message and moves on. Wrong: records the attempt and diagnosis; the first time (if a second chance applies) gives a hint and stays; otherwise records the step as failed, shows the explanation and moves on.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::diagnose", "lines": [386]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::kort", "lines": [383]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::naam_van_stap", "lines": [384]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::nakijken", "lines": [381]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::uitleg", "lines": [394]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::verwacht", "lines": [382, 393]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.fout", "lines": [387]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.volgende", "lines": [385, 395]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::diagnose", "lines": [396]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::kort", "lines": [393]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::naam_van_stap", "lines": [394]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::nakijken", "lines": [391]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::uitleg", "lines": [404]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::verwacht", "lines": [392, 403]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.fout", "lines": [397]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.volgende", "lines": [395, 405]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [318, 322]},
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets_meer", "lines": [344]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [328, 332]},
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets_meer", "lines": [354]}
      ]
     },
     {
      "name": "fout",
      "qualname": "ZinsdelenInvoer.fout",
      "kind": "method",
-     "lines": [397, 402],
+     "lines": [407, 412],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "label", "kind": "positional", "default": null, "annotation": null},
@@ -740,22 +787,22 @@
      "docstring": "",
      "explanation": "Records an attempt for a label: counts it, remembers the first wrong part and the first diagnosis.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [400]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [410]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kies", "lines": [387]},
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.nakijken_vrij", "lines": [465]},
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets_verdelen", "lines": [430]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kies", "lines": [397]},
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.nakijken_vrij", "lines": [477]},
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets_verdelen", "lines": [440]}
      ]
     },
     {
      "name": "volgende",
      "qualname": "ZinsdelenInvoer.volgende",
      "kind": "method",
-     "lines": [404, 411],
+     "lines": [414, 421],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -764,21 +811,21 @@
      "docstring": "",
      "explanation": "Moves to the next step: resets tip, cursor and chosen words; returns the final answer from klaar() after the last step, else None.",
      "calls": [
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.klaar", "lines": [411]}
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.klaar", "lines": [421]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "set"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kies", "lines": [385, 395]},
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets_verdelen", "lines": [429, 441]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.kies", "lines": [395, 405]},
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets_verdelen", "lines": [439, 451]}
      ]
     },
     {
      "name": "toets_verdelen",
      "qualname": "ZinsdelenInvoer.toets_verdelen",
      "kind": "method",
-     "lines": [414, 442],
+     "lines": [424, 452],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "k", "kind": "positional", "default": null, "annotation": null}
@@ -788,23 +835,23 @@
      "docstring": "",
      "explanation": "Keys in the 'divide into parts' step: ←/→ move over the gaps, Space sets or removes a boundary, Enter checks the division; a wrong first try gives a hint naming a wrong chunk; a second try shows the right division.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::nakijken_verdeling", "lines": [425]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::verdeling", "lines": [438]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.fout", "lines": [430]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.volgende", "lines": [429, 441]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::nakijken_verdeling", "lines": [435]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::verdeling", "lines": [448]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.fout", "lines": [440]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.volgende", "lines": [439, 451]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len", "max", "min", "ord", "sorted", "tuple", "zip"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [298]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [308]}
      ]
     },
     {
      "name": "kleur",
      "qualname": "ZinsdelenInvoer.kleur",
      "kind": "method",
-     "lines": [445, 455],
+     "lines": [455, 465],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "label", "kind": "positional", "default": null, "annotation": null}
@@ -814,20 +861,20 @@
      "docstring": "",
      "explanation": "Free mode: colours the selected words with a part label if the exercise asks for it (a pv is one word only).",
      "calls": [
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.groep", "lines": [449]}
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.groep", "lines": [459]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [324]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [334]}
      ]
     },
     {
      "name": "nakijken_vrij",
      "qualname": "ZinsdelenInvoer.nakijken_vrij",
      "kind": "method",
-     "lines": [457, 473],
+     "lines": [467, 485],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -836,24 +883,25 @@
      "docstring": "",
      "explanation": "Free mode check: asks kern whether every asked part is right. All right finishes; otherwise records the wrong parts, first time gives a hint naming them, second time shows the answer and finishes.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::nakijken_vrij", "lines": [458]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [467]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::verwacht", "lines": [461, 472]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.fout", "lines": [465]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.klaar", "lines": [462, 473]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::nakijken_vrij", "lines": [470]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [479]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::verwacht", "lines": [473, 484]},
+      {"target": "leeravontuur/terminal/stappenhulp.py::StappenHulp.kies_iets", "lines": [469]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.fout", "lines": [477]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.klaar", "lines": [474, 485]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [318]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [328]}
      ]
     },
     {
      "name": "volgende_tip",
      "qualname": "ZinsdelenInvoer.volgende_tip",
      "kind": "method",
-     "lines": [476, 486],
+     "lines": [488, 498],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -862,22 +910,22 @@
      "docstring": "",
      "explanation": "Gives the next tip of the current step (or of the first not-yet-correct part in free mode) from kern, with the cheat-sheet heading for the Oefenaar.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::nakijken_vrij", "lines": [479]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::tips", "lines": [484]},
-      {"target": "leeravontuur/terminal/stappenhulp.py::StappenHulp.geef_tip", "lines": [486]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::nakijken_vrij", "lines": [491]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::tips", "lines": [496]},
+      {"target": "leeravontuur/terminal/stappenhulp.py::StappenHulp.geef_tip", "lines": [498]}
      ],
      "unresolved_calls": [],
      "external_calls": ["next"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [291]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [301]}
      ]
     },
     {
      "name": "klaar",
      "qualname": "ZinsdelenInvoer.klaar",
      "kind": "method",
-     "lines": [489, 504],
+     "lines": [501, 518],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -886,23 +934,23 @@
      "docstring": "",
      "explanation": "Ends the sentence: builds `extra` (tips, first wrong part, failed parts, free mode) and the after-check explanation lines (one headline plus ✔/✘ per part). Returns ('juist' or 'fout') as typed answer and number.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [494]},
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::uitleg", "lines": [502]},
-      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.klaar.namen", "lines": [498, 500]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [506]},
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::uitleg", "lines": [516]},
+      {"target": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.klaar.namen", "lines": [512, 514]}
      ],
      "unresolved_calls": [],
-     "external_calls": ["list"],
+     "external_calls": ["list", "sorted"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.nakijken_vrij", "lines": [462, 473]},
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.volgende", "lines": [411]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.nakijken_vrij", "lines": [474, 485]},
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.volgende", "lines": [421]}
      ]
     },
     {
      "name": "namen",
      "qualname": "ZinsdelenInvoer.klaar.namen",
      "kind": "nested",
-     "lines": [491, 492],
+     "lines": [503, 504],
      "params": [
       {"name": "labels", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -911,13 +959,13 @@
      "docstring": "",
      "explanation": "Joins the unique part names of a list of labels into a comma-separated text.",
      "calls": [
-      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [492]}
+      {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [504]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.klaar", "lines": [498, 500]}
+      {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.klaar", "lines": [512, 514]}
      ]
     }
    ]
@@ -928,7 +976,7 @@
    "name": "rol",
    "qualname": "rol",
    "kind": "function",
-   "lines": [30, 31],
+   "lines": [31, 32],
    "params": [
     {"name": "label", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -937,14 +985,14 @@
    "docstring": "",
    "explanation": "Maps a label (like 'pv' or a pv-specific label) to the theme role name 'z_<soort>' used to colour that part of the sentence.",
    "calls": [
-    {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [31]}
+    {"target": "leeravontuur/kern/taal/zinsontleding.py::soort", "lines": [32]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.stappen_regels", "lines": [247, 268]},
-    {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_zin", "lines": [150, 171, 173]}
+    {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.stappen_regels", "lines": [257, 278]},
+    {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.teken_zin", "lines": [160, 181, 183]}
    ]
   }
  ]

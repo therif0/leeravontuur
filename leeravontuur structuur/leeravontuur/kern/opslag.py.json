@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/opslag.py",
  "kind": "python",
  "layer": "kern",
- "lines": 800,
- "source_sha256": "fefebad9e549b06b3edd98e2d12d716dfcd973315f30ce24deb3e8492bd08e3b",
+ "lines": 801,
+ "source_sha256": "83145c4f44372956a2f7a6eecf71375df250c3ae620008874dcf8569a8081193",
  "purpose": "The database layer (SQLite): children, settings, sessions, answers, points, avatar, shop, repeat bin, parent secrets, backups and migrations.",
  "details": "Everything that is stored goes through the Opslag class (golden rule 4). Answers are only ever added, never changed (a database trigger aborts any UPDATE on them), every record has a UUID, and the schema grows only by appending a script to MIGRATIES (currently 5 versions; a copy of the database is made before any migration). Reading uses _lees/_een (a failure gives an empty or default result and sets `probleem`), writing uses _schrijf (a failure rolls back and sets `probleem`), so the child never sees a crash or lost work. A daily backup goes to the 'reserve' folder (7 kept) and is refreshed on closing; a corrupt file is set aside and the newest good backup restored; if even opening fails the program runs on an in-memory database and warns that progress is not saved. Since 1.3.0 samen() groups writes into one transaction.",
  "module_docstring": "De databank (SQLite): kinderen, instellingen per kind, sessies en antwoorden.",
@@ -83,6 +83,7 @@
   "tests/test_reeks.py",
   "tests/test_schermen.py",
   "tests/test_stabiliteit.py",
+  "tests/test_toets_afname.py",
   "tests/test_toets_kern.py",
   "tests/test_vaardigheidspunten.py",
   "tests/test_versturen.py",
@@ -190,7 +191,7 @@
   {
    "name": "Opslag",
    "qualname": "Opslag",
-   "lines": [218, 800],
+   "lines": [218, 801],
    "bases": [],
    "decorators": [],
    "docstring": "",
@@ -237,6 +238,7 @@
     {"caller": "tests/test_reeks.py::Basis.setUp", "lines": [29]},
     {"caller": "tests/test_reeks.py::TestWieKiest.test_bewaard_en_gecontroleerd", "lines": [203]},
     {"caller": "tests/test_stabiliteit.py::TestDatabank.test_kopie_voor_migratie", "lines": [166]},
+    {"caller": "tests/test_toets_afname.py::Kind.setUp", "lines": [70]},
     {"caller": "tests/test_toets_kern.py::DeControles.test_wat_een_kind_deed", "lines": [385]},
     {"caller": "tests/test_vaardigheidspunten.py::TestTestrapport.setUp", "lines": [86]},
     {"caller": "tests/test_versturen.py::TestKern.test_te_versturen_en_markeren", "lines": [42]},
@@ -306,6 +308,7 @@
       {"caller": "tests/test_reeks.py::Basis.setUp", "lines": [29]},
       {"caller": "tests/test_reeks.py::TestWieKiest.test_bewaard_en_gecontroleerd", "lines": [203]},
       {"caller": "tests/test_stabiliteit.py::TestDatabank.test_kopie_voor_migratie", "lines": [166]},
+      {"caller": "tests/test_toets_afname.py::Kind.setUp", "lines": [70]},
       {"caller": "tests/test_toets_kern.py::DeControles.test_wat_een_kind_deed", "lines": [385]},
       {"caller": "tests/test_vaardigheidspunten.py::TestTestrapport.setUp", "lines": [86]},
       {"caller": "tests/test_versturen.py::TestKern.test_te_versturen_en_markeren", "lines": [42]},
@@ -585,7 +588,7 @@
       {"caller": "leeravontuur/kern/opslag.py::Opslag.sluit_sessie", "lines": [493]},
       {"caller": "leeravontuur/kern/opslag.py::Opslag.start_sessie", "lines": [488]},
       {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_algemeen", "lines": [416]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_kind", "lines": [789, 794, 796]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_kind", "lines": [789, 795, 797]},
       {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_outfit", "lines": [727]},
       {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_algemeen", "lines": [412]},
       {"caller": "leeravontuur/kern/opslag.py::Opslag.zet_bezit", "lines": [701]},
@@ -649,7 +652,7 @@
       {"caller": "leeravontuur/kern/opslag.py::Opslag.recente_antwoorden", "lines": [558]},
       {"caller": "leeravontuur/kern/opslag.py::Opslag.recente_antwoorden_van_sessies", "lines": [564]},
       {"caller": "leeravontuur/kern/opslag.py::Opslag.sessie_overzicht", "lines": [538]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.sessies", "lines": [799]},
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.sessies", "lines": [800]},
       {"caller": "leeravontuur/kern/opslag.py::Opslag.telling_per_leerjaar", "lines": [667]},
       {"caller": "leeravontuur/kern/opslag.py::Opslag.telling_per_vaardigheid", "lines": [660]}
      ]
@@ -736,7 +739,7 @@
      "called_by": [
       {"caller": "leeravontuur/kern/opslag.py::Opslag.ouder_pin", "lines": [772]},
       {"caller": "leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord", "lines": [762]},
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_kind", "lines": [795]}
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_kind", "lines": [796]}
      ]
     },
     {
@@ -786,7 +789,7 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_kind", "lines": [790, 793]}
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_kind", "lines": [790, 794]}
      ]
     },
     {
@@ -809,7 +812,7 @@
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_kind", "lines": [792]}
+      {"caller": "leeravontuur/kern/opslag.py::Opslag.verwijder_kind", "lines": [793]}
      ]
     },
     {
@@ -2077,7 +2080,7 @@
      "name": "verwijder_kind",
      "qualname": "Opslag.verwijder_kind",
      "kind": "method",
-     "lines": [787, 796],
+     "lines": [787, 797],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -2087,10 +2090,10 @@
      "docstring": "Wist een kind met al zijn gegevens (instellingen, sessies, antwoorden, opmerkingen).",
      "explanation": "Deletes a child with all their data (cascade) and clears the 'last child' pointer if it was this child.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [789, 794, 796]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.algemeen", "lines": [795]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.algemeen_met", "lines": [792]},
-      {"target": "leeravontuur/kern/opslag.py::Opslag.verwijder_algemeen", "lines": [790, 793]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._schrijf", "lines": [789, 795, 797]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.algemeen", "lines": [796]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.algemeen_met", "lines": [793]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.verwijder_algemeen", "lines": [790, 794]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -2101,7 +2104,7 @@
      "name": "sessies",
      "qualname": "Opslag.sessies",
      "kind": "method",
-     "lines": [798, 800],
+     "lines": [799, 801],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
@@ -2111,7 +2114,7 @@
      "docstring": "",
      "explanation": "All sessions of a child, oldest first.",
      "calls": [
-      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [799]}
+      {"target": "leeravontuur/kern/opslag.py::Opslag._lees", "lines": [800]}
      ],
      "unresolved_calls": [],
      "external_calls": ["dict"],

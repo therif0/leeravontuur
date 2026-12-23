@@ -18,6 +18,9 @@ from .scherm import TAB
 from .tekst import hint_regels, regels
 
 
+TAAL_B = 84  # een toets: zo breed staat een zin in het midden
+
+
 class TaalVakken:
     """Voor de Oefenaar (mengklasse): teken_taal (de vakken van Zinsdelen en Werkwoordspelling)."""
 
@@ -44,7 +47,9 @@ class TaalVakken:
         s = self.s
         uitleg = self.taal(list(uitleg))   # Frans op Moeilijk: de uitleg in het Frans (#180)
         ind, maatje_r, stappen_r = self.vraagstuk_indeling(klad=False, stappen=obj.toon_stappen)
-        links, b = ind.links, ind.links.binnen
+        kader = ind.links
+        links = self.midden(kader, TAAL_B)
+        b = links.binnen
         bezig = goed is None
         examen = not self.hulp.uitleg_na
         obj.plaats(b.x, b.w)
@@ -70,6 +75,8 @@ class TaalVakken:
         titel, niveau = self.vraag_titel(links, soort, nr, vrij, goed)
         open_ = spiek and (not bezig or getattr(o, "leerstof_tijdens_vraag", True))  # Frans: het rijtje verklapt het
         vraag_r, tip_r, spiek_r = I.verdeel(links, min(hoogte(), links.h), bezig, open_)
+        if self.hulp.stil:
+            vraag_r, tip_r = kader, None
         rand = obj.tab_tekst() if bezig else ""
         vak.teken(s, vraag_r.y, vraag_r.x, vraag_r.h, vraag_r.w, titel, niveau, rand, TAB if rand else None)
         y = vraag_r.y + 1
