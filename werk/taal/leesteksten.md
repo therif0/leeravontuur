@@ -103,6 +103,18 @@ pagina, niet scrollen.** Bladeren is gebouwd in 1.4.2 voor alle teksten, de zes 
 | 9. Ook de gewone teksten per pagina in plaats van scrollen? | **ja (22/12), gebouwd in 1.4.2** |
 | 8. Wat eerst? | A vóór B: A geeft het snelst dubbel zoveel leeswerk zonder nieuw scherm |
 
+## Titels voor het 6de (L3, 1.12; keuze van Claude, 23/12)
+| Thema | Teksten |
+|---|---|
+| Geschiedenis | De Berlijnse Muur · Kerstmis in de loopgraven · Vrouwen mogen stemmen · De Zijderoute |
+| Uitvinders en onderzoekers | Marie Curie · De schimmel die levens redt · Ada en de eerste computer · Mercator tekent de wereld |
+| Techniek | Hoe weet je gsm waar je bent? · Hoe leert een computer? · De zwarte doos is oranje · Een sterk wachtwoord |
+| Ruimte en aarde | Zwarte gaten · Waarom is er eb en vloed? · Het noorderlicht |
+| Dieren en lichaam | Trekvogels · Je hart, een pomp die nooit rust · Hoe werkt een vaccin? |
+| Samenleving | Waar komt je T-shirt vandaan? · De eerste Olympische Spelen |
+
+Elke tekst: 150 à 190 woorden, reeks A van 6 à 7 vragen en reeks B van 5, een weetje en minstens 2 bronnen. De 10 oudere teksten van het 6de krijgen ook een reeks B.
+
 ## Fasen (pas na "actie")
 - **L1** (gebouwd, 1.3.1): zelf kiezen, "Wist je dat?", de volgorde als alles gelezen is, de test; de eerste 10 teksten voor het 5de.
 - **L2** (gebouwd, 1.5.0): nog 10 voor het 5de.
