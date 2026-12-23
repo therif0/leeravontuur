@@ -104,7 +104,7 @@ class TestScherm(OuderBasis):
         scherm, _ = self.ouder(o)
         self.assertTrue(self.ergens(scherm, "→ Breuken"))
         self.assertTrue(self.ergens(scherm, "Normaal → Moeilijk (100 % van 20)"))
-        self.ouder(o, ("klik_op", ("kies", 5)))   # 1 + 3 vakken + Niveau per domein, dan het voorstel
+        self.ouder(o, ("klik_op", ("kies", 6)))   # na 1 + 3 vakken, Niveau per domein en Nog niet geleerd
         self.assertEqual(o.instellingen_van(kind.id).niveaus, {"wiskunde.breuken": 2})
 
     def test_leerjaar_per_vak_zet_de_niveaus_terug(self):

@@ -61,7 +61,7 @@ class TestKern(unittest.TestCase):
 
 class TestScherm(OuderBasis):
     def test_voor_jou_is_een_keuze_in_het_hoofdmenu(self):
-        o = self.opslag(("Lien", "5", {"moeilijk": ["wiskunde.breuken"]}))
+        o = self.opslag(("Lien", "5", {"moeilijk": ["wiskunde.breuken"], "niet_geleerd_klaar": True}))
         for keuze in (hm("★ Voor jou"), hm_klik("★ Voor jou")):
             scherm, _ = self.speel([OK, OK, keuze, "1", ESC, ESC, ESC], opslag=o)
             self.assertTrue(self.ergens(scherm, "2. ★ Voor jou    Breuken"))
@@ -71,7 +71,7 @@ class TestScherm(OuderBasis):
             self.assertFalse(any("zwak" in b.lower() for b in scherm.beelden))
 
     def test_verder_zonder_vorige_oefening(self):
-        o = self.opslag(("Lien", "5", {"moeilijk": ["wiskunde.breuken"]}))
+        o = self.opslag(("Lien", "5", {"moeilijk": ["wiskunde.breuken"], "niet_geleerd_klaar": True}))
         scherm, _ = self.speel([OK, OK, OK, ESC, ESC], opslag=o)
         self.assertTrue(self.ergens(scherm, "begin met wat bij jou past"))
         self.assertTrue(self.ergens(scherm, "Wat past er bij jou?"))
@@ -93,7 +93,7 @@ class TestScherm(OuderBasis):
         self.assertEqual(o.instellingen_van(kind.id).moeilijk, ["wiskunde.getallen", "wiskunde.breuken"])
 
     def test_rapport_toont_zeggen_en_meten(self):
-        o = self.met_wachtwoord(("Lien", "5", {"moeilijk": ["wiskunde.breuken"]}))
+        o = self.met_wachtwoord(("Lien", "5", {"moeilijk": ["wiskunde.breuken"], "niet_geleerd_klaar": True}))
         scherm, _ = self.speel([OK, "3", *WW, OK, "1", "1", "1", ESC, ESC, ESC, ESC], opslag=o)  # bovenaan
         self.assertTrue(self.ergens(scherm, "WAT LIEN ZEGT EN WAT HET PROGRAMMA MEET"))
         self.assertTrue(self.ergens(scherm, "nog te weinig geoefend om te meten"))
