@@ -469,10 +469,12 @@ class TestAlles(Scherm):
             ses = self.o.start_sessie(self.kind, "reeks", v.id, "5")
             self.o.bewaar_antwoord(ses, self.kind, v.id, "5", "reeks", v.id + ":x", "x", "1", True)
         fout = ["0", OK, "0", OK, OK]
-        echt = H.PLUSMIN.maak
-        # nooit een meerkeuzevraag (één kans): dan kloppen de toetsen altijd
-        with mock.patch.object(H.PLUSMIN, "maak", lambda *a, **k: next(
-                v for v in (echt(*a, **k) for _ in range(500)) if v.model is None)):
+
+        def zonder_keuze(ond):  # nooit een meerkeuzevraag (één kans): dan kloppen de toetsen altijd
+            echt = ond.maak
+            return mock.patch.object(ond, "maak", lambda *a, **k: next(
+                v for v in (echt(*a, **k) for _ in range(500)) if v.model is None))
+        with zonder_keuze(H.TAFELS), zonder_keuze(H.PLUSMIN):
             self.speel([*naar("wiskunde.hoofdrekenen.door_elkaar", "Enter"), *fout * 2], opslag=self.o)
         st, = self.standen()
         self.assertEqual((st.gedaan, st.totaal), (2, reeks.DOMEIN_AANTAL))
