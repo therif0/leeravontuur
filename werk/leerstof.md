@@ -1,0 +1,111 @@
+# Leerstof: zelf proberen, en hulp die vervaagt
+
+**Status:** in overleg (23/12/2026). Pas na de toetsen ([toetsen.md](toetsen.md)). Er wordt niets gebouwd vóór "actie".
+
+## Waarom
+De ontwikkelaar (23/12): de leerstof staat op de juiste plaats in het programma, maar ze is saai en niet intuïtief. Er zijn 2 problemen:
+
+- **In het menu Leerstof** kan een kind alleen lezen. Het wil de leerstof ook kunnen uitproberen, zonder dat het een oefening is.
+- **In een reeks** staat de leerstof er altijd, en zo geeft ze een deel van het antwoord. In het echt wil je het na een tijd zonder kunnen. Ze moet er in
+  het begin staan, beetje bij beetje verdwijnen, en terugkomen als het kind meer fouten maakt.
+
+Nagekeken in de code (1.29.0 en 1.34.0):
+- 126 onderwerpen, samen 89 verschillende bladen. Het langste heeft ongeveer 80 regels.
+- Bij 92 onderwerpen staat de leerstof open naast elke vraag, bij de eerste en bij de 200ste. Bij 34 is ze dicht
+  (`leerstof_tijdens_vraag = False`), omdat ze het antwoord verklapt.
+- Een juist antwoord met de leerstof ernaast telt als helemaal zelfstandig, ook voor de [vaardigheidspunten](vaardigheidspunten.md).
+
+## Gekozen (de ontwikkelaar, 23/12)
+1. De plaats van de leerstof in het programma blijft.
+2. In het menu wordt ze dynamisch: het kind kan er dingen uitproberen, los van het oefenen.
+3. In een reeks toont ze kort wat bij deze oefening hoort, en vervaagt ze volgens hoe het kind het doet. Bij meer fouten komt ze terug.
+4. Het kind ziet dat de hulp vervaagt; het gebeurt niet stil.
+5. De 5 bijsturingen van Claude na een blik op de code (hieronder verwerkt):
+   - terug opener pas **na 7 dagen** zonder die soort vraag, niet elke nieuwe dag. Met 20 vragen per dag krijgt een kind ongeveer 4 vragen per soort: 1 stap
+     dichter. Ging er elke ochtend 1 stap af, dan vervaagde de hulp nooit;
+   - **2 keer** juist in plaats van 3. Met 3 vraagt van open tot dicht 9 juiste antwoorden per soort, of ongeveer 45 vragen;
+   - "2 fouten na elkaar" = 2 vragen van dezelfde soort die bij de eerste poging fout waren;
+   - een vraag zonder uitwerking in stappen slaat stap 2 over;
+   - *Probeer* komt vóór het vervagen: stap 2 en *Probeer* gebruiken hetzelfde voorbeeld met gaten, dus één stuk code.
+
+## Voorstel
+
+### 1. In een reeks: 4 stappen
+
+| Stap | Wat staat er in het vak Leerstof? | Voorbeeld |
+|---|---|---|
+| 1. Open | het hele voorbeeld | `91 : 7 = 70 : 7 + 21 : 7 = 10 + 3 = 13` |
+| 2. Met gaten | hetzelfde voorbeeld, met stukken weg | `91 : 7 = 70 : 7 + __ : 7 = 10 + _ = __` |
+| 3. Geheugensteun | één zin over de aanpak | *Zoek eerst een tafel met een 0. Wat blijft er over?* |
+| 4. Dicht | alleen de knop | `[F1] toon de leerstof` |
+
+- **Per soort vraag, niet per onderwerp:** een kind kan splitsen al kennen en compenseren nog niet. De meeste vragen hebben hun soort al
+  (`v.data["soort"]`): bij *Slim × en :* zijn dat er 6. Het kopje van de vraag (`kop_op_spiekbrief`) is te grof: alle 6 staan ze onder SPLITSEN.
+- **2 keer na elkaar zelf juist:** 1 stap dichter. **2 fouten na elkaar:** 1 stap terug. Een fout = fout bij de eerste poging.
+- **Juist na een tip, na spieken of met de tweede kans** telt niet mee om dichter te gaan. Na een tip of spieken is het ook geen fout.
+- **Spieken mag altijd.** Het voorbeeld gaat dan open voor deze ene vraag.
+- **7 dagen niet geoefend:** die soort begint 1 stap opener.
+- **Geen uitwerking in stappen?** Dan van stap 1 meteen naar stap 3. Dat is zo bij *Welke manier?* en bij de verhaaltjes van *Optellen en aftrekken*.
+- **Nog 2 fouten met alles open?** Dan stelt het programma het blad in het menu Leerstof voor, zoals *Leg het me uit* na `F5`.
+- **Na het nakijken** staat de leerstof altijd open: dan verklapt ze niets meer.
+- **Het voorbeeld gebruikt nooit de getallen van de vraag.** Het komt uit een andere vraag van dezelfde soort.
+- **Wat het kind leest:** bv. *"Dit kan je al goed. De leerstof gaat een stukje dicht."* en *"Hier is de leerstof terug."* Nooit als straf.
+
+Wat niet verandert: de 34 onderwerpen waar de leerstof nu dicht is, en de toetsen (daar is er nooit leerstof).
+
+### 2. In het menu Leerstof: Kijk, Probeer, Speel
+1. **Kijk:** het voorbeeld komt regel per regel, op het tempo van het kind (`Enter` = volgende regel).
+2. **Probeer:** hetzelfde voorbeeld met gaten om in te vullen. *Andere getallen* maakt een nieuw voorbeeld.
+3. **Speel:** het kind verandert zelf een getal en ziet de stappen mee veranderen.
+
+- Geen score, geen punten, geen tijd. Een fout wordt nergens bewaard en komt niet in de herhaalbak of het rapport.
+- Het volledige blad blijft bestaan als *Alles op 1 blad*.
+- Onderaan staat een knop *Nu oefenen*, naar het onderwerp zelf.
+- Dit is het begin van een les. Komen er later lessen, dan bouwen die hierop verder: geen tweede systeem ernaast.
+
+### 3. Waar beginnen?
+Deze 12 onderwerpen van Wiskunde maken nu al een uitwerking in stappen (`oplossing(v)`) voor de meeste vragen. Gaten en *Speel* kunnen daarop steunen:
+
+Optellen en aftrekken · Verdubbelen en halveren · Slim × en : (splitsen) · Optellen en aftrekken van breuken · Breuk van een getal ·
+Procent van een getal · Korting en btw · Tijd · Geld · Snelheid · Formules · Schaal
+
+Taal en Frans vragen een andere vorm (een regel aanvullen, woorden sorteren). Dat is een later stuk.
+
+### 4. En de vaardigheidspunten?
+De [vaardigheidspunten](vaardigheidspunten.md) (het idee van de ontwikkelaar, zoals de ELO van schaken) meten hetzelfde kind op een andere schaal. Ze vullen elkaar aan:
+
+| | Vaardigheidspunten | De stap van de leerstof |
+|---|---|---|
+| Per | onderwerp | soort vraag |
+| Beweegt | traag, over weken | snel, binnen een reeks |
+| Kiest (later) | hoe moeilijk de vraag is | hoeveel hulp erbij staat |
+
+- **Nu:** los van elkaar. De punten meten sinds 1.22.0 onzichtbaar en zijn nog niet nagekeken op echte gegevens.
+- **Later:** de punten kiezen de eerste stap van een nieuw onderwerp. Wie er al sterk in staat, begint niet met alles open.
+- **Eén ding tegelijk:** wordt een vraag moeilijker, dan gaat de hulp niet tegelijk dicht. Anders weet niemand waarom het misging.
+
+## Technisch (na te kijken vóór het bouwen)
+- De regels voor de stappen horen in de kern; het scherm tekent alleen.
+- De stap is te berekenen uit de bewaarde antwoorden, zoals de vaardigheidspunten. Daarvoor moet elk antwoord 3 dingen meer onthouden: de soort,
+  de stap en of er gespiekt werd. Er is al een veld `extra` (JSON), dus wellicht zonder migratie. Is er toch een nodig: stoppen en vragen.
+  `punten.voor_antwoord` leest dat veld ook: geef de 3 een eigen naam.
+- Oude antwoorden hebben die gegevens niet: iedereen begint op stap 1.
+- De stap ligt vast zodra een vraag begint. Anders klopt het scherm niet meer als een reeks weer opengaat (`kern/lopend.py`).
+- Een kortere leerstof maakt plaats vrij. Aanbeveling: het vak blijft even groot, zodat het scherm niet verspringt.
+
+## Open vragen (met de aanbeveling van Claude)
+1. **Sturen de vaardigheidspunten mee?** Aanbeveling: nog niet, zie "En de vaardigheidspunten?".
+2. **Telt een antwoord met de leerstof open minder voor de vaardigheidspunten?** Aanbeveling: eerst alleen bewaren, daarna beslissen.
+3. **Mag ouder/leraar de leerstof altijd open laten?** Aanbeveling: ja, per kind. Nuttig voor een kind met dyscalculie. Het menu van een kind zit vol
+   (10 keuzes): zet het bij *Weergave*.
+4. **Geldt dit ook in Gemengd oefenen en de herhaalvragen?** Aanbeveling: ja, met dezelfde stap per soort vraag.
+5. **Heten de 3 delen Kijk, Probeer en Speel?** Aanbeveling: ja.
+
+## Fasen (pas na de keuzes en "actie")
+1. **Kijk en Probeer** in het menu, alleen bij *Slim × en : (splitsen)*.
+2. **Vervagen, als proef:** voor datzelfde onderwerp. Het testkind gebruikt het een week.
+3. **Speel**, voor datzelfde onderwerp.
+4. **De andere 11 onderwerpen** van Wiskunde.
+5. **De rest van Wiskunde, Taal en Frans:** eerst per soort leerstof een vorm kiezen.
+
+Na elke fase: stoppen, en kijken wat het testkind ermee doet.
