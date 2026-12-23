@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/vraagstuk.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 551,
- "source_sha256": "25e35e9f4ff270bd3b19c7232b5a2fc4a06d0c272a1afa2b949fe025a30df1d3",
+ "lines": 555,
+ "source_sha256": "16977faa6b32498270875712dbe8333cce16da3906527cbe18d1e8c13e8e207b",
  "purpose": "Input objects for word problems: the four-step solver (read, plan, calculate in the klad, check), the 'Speurneus' (find the wrong line) and the multiple-choice 'kan dat kloppen' question.",
  "details": "Three input-object classes plug into terminal/oefenaar.py through the INVOER table: VraagstukInvoer ('vraagstuk'), SpeurInvoer ('speur') and KeuzeInvoer ('keuze'). All draw their own question text (eigen_tekst), handle F1 themselves (eigen_tip) and have no generic second chance (geen_tweede_kans); VraagstukInvoer gives its own single second chance at the answer step. The story, the model and the checking logic live in kern (kern/verhaal.py, kern/wiskunde/vraagstukken.py); this file only draws the story in a frame with clickable numbers, runs the four steps (LEES, PLAN, REKEN, CONTROLE), and collects what the Oefenaar stores with the answer (`extra`: tips, klad lines, first wrong answer, which givens were marked). The Oefenaar reads these objects through duck typing (attributes such as melding, fouten, uitleg_na, extra, hint, cursor_pos), so those names must stay.",
  "module_docstring": "Een vraagstuk oplossen in 4 stappen (Oplossen): Lees (gegeven en gevraagd), Plan, Reken (klad) en Controle (antwoord).",
@@ -868,9 +868,9 @@
       {"target": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.maak_uitleg", "lines": [480]}
      ],
      "unresolved_calls": [
-      {"expr": "self.o.diagnose", "lines": [461, 473], "candidates": [], "candidates_count": 64},
+      {"expr": "self.o.diagnose", "lines": [461, 473], "candidates": [], "candidates_count": 63},
       {"expr": "self.o.lees_vraag", "lines": [450], "candidates": [], "candidates_count": 25},
-      {"expr": "self.o.nakijken", "lines": [456], "candidates": [], "candidates_count": 22}
+      {"expr": "self.o.nakijken", "lines": [456], "candidates": [], "candidates_count": 21}
      ],
      "external_calls": ["bool", "getattr", "list"],
      "dynamic": [],
@@ -1019,24 +1019,42 @@
   {
    "name": "_MetTip",
    "qualname": "_MetTip",
-   "lines": [536, 551],
+   "lines": [536, 555],
    "bases": ["Plaats"],
    "decorators": [],
-   "docstring": "",
+   "docstring": "Een invoer-object dat zelf de tip toont (onderaan) en bewaart of er een tip gebruikt werd.",
    "explanation": "Shared base of the two choice objects: remembers whether the one tip was shown and draws it. The leading underscore means 'not for use outside this file'.",
    "attributes": [
-    {"name": "uitwerking", "line": 537, "scope": "class", "value_preview": "True"},
-    {"name": "x0", "line": 538, "scope": "class", "value_preview": "X"},
+    {"name": "uitwerking", "line": 538, "scope": "class", "value_preview": "True"},
+    {"name": "x0", "line": 539, "scope": "class", "value_preview": "X"},
     {"name": "tip_aan", "line": 540, "scope": "class", "value_preview": "False"},
-    {"name": "extra", "line": 551, "scope": "instance", "value_preview": null}
+    {"name": "extra", "line": 555, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [],
    "methods": [
     {
+     "name": "knoppen",
+     "qualname": "_MetTip.knoppen",
+     "kind": "method",
+     "lines": [542, 544],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "The keys of Speurneus and Schatten: choose, ok, tip (or cheat sheet after the tip), stop.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "tips_op",
      "qualname": "_MetTip.tips_op",
      "kind": "property",
-     "lines": [543, 545],
+     "lines": [547, 549],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1054,7 +1072,7 @@
      "name": "spiekbrief_bekeken",
      "qualname": "_MetTip.spiekbrief_bekeken",
      "kind": "method",
-     "lines": [547, 548],
+     "lines": [551, 552],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1072,7 +1090,7 @@
      "name": "bewaar",
      "qualname": "_MetTip.bewaar",
      "kind": "method",
-     "lines": [550, 551],
+     "lines": [554, 555],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -1085,8 +1103,8 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schatten.py::KeuzeInvoer.klaar", "lines": [75]},
-      {"caller": "leeravontuur/terminal/speurneus.py::SpeurInvoer.klaar", "lines": [142]}
+      {"caller": "leeravontuur/terminal/schatten.py::KeuzeInvoer.klaar", "lines": [71]},
+      {"caller": "leeravontuur/terminal/speurneus.py::SpeurInvoer.klaar", "lines": [138]}
      ]
     }
    ]

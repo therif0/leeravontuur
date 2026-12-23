@@ -266,7 +266,7 @@
     "werk/afgewerkt/schermen.md",
     "werk/afgewerkt/schermgrootte.md"
    ],
-   "words": 8726
+   "words": 8736
   },
   {
    "path": "docs/bijbel.md",
@@ -6384,7 +6384,7 @@
    "path": "leeravontuur/kern/onderwerp.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 318,
+   "lines": 325,
    "explained": true,
    "purpose": "The shared model of an exercise topic: Vraag (a question) and Onderwerp (the base class every topic extends).",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/onderwerp.py.json",
@@ -6449,6 +6449,7 @@
     "tests/test_handleiding.py",
     "tests/test_hoofdrekenen.py",
     "tests/test_kaartjesmaker.py",
+    "tests/test_leerlijnen.py",
     "tests/test_lopend.py",
     "tests/test_meetkunde.py",
     "tests/test_oefenscherm.py",
@@ -6457,13 +6458,10 @@
     "tests/test_procenten.py",
     "tests/test_schermen.py",
     "tests/test_stabiliteit.py",
-    "tests/test_t2_spelling.py",
-    "tests/test_t3_spelling.py",
-    "tests/test_t4_spelling.py",
     "tests/test_verhoudingen.py",
     "tests/test_werkwijze.py"
    ],
-   "functions": 36,
+   "functions": 37,
    "classes": 2
   },
   {
@@ -7325,7 +7323,7 @@
    "path": "leeravontuur/kern/werkwijze.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 193,
+   "lines": 198,
    "explained": true,
    "purpose": "The child-facing texts of the fixed way of working, the same for every exercise: praise, the hint per input kind, the messages for unreadable or empty answers, tips and the result headings.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/werkwijze.py.json",
@@ -7335,11 +7333,22 @@
     "leeravontuur/kern/taal/spelling.py"
    ],
    "imported_by": [
+    "leeravontuur/kern/frans/accenten.py",
     "leeravontuur/kern/frans/consignes.py",
+    "leeravontuur/kern/frans/tijden.py",
+    "leeravontuur/kern/frans/werkwoorden.py",
+    "leeravontuur/kern/frans/woordenschat.py",
     "leeravontuur/kern/kaartjes.py",
     "leeravontuur/kern/onderwerp.py",
+    "leeravontuur/kern/taal/alle_tijden.py",
     "leeravontuur/kern/taal/lezen.py",
+    "leeravontuur/kern/taal/spelling.py",
+    "leeravontuur/kern/taal/werkwoorden.py",
     "leeravontuur/kern/taal/woordenschat.py",
+    "leeravontuur/kern/taal/zinnen_bouwen.py",
+    "leeravontuur/kern/taal/zinnenmachine.py",
+    "leeravontuur/kern/wiskunde/inzicht.py",
+    "leeravontuur/kern/wiskunde/verhoudingen.py",
     "leeravontuur/terminal/accentbalk.py",
     "leeravontuur/terminal/invultabel.py",
     "leeravontuur/terminal/keuzes.py",
@@ -7357,6 +7366,7 @@
     "leeravontuur/terminal/vraagstukvakken.py",
     "leeravontuur/terminal/werkwoord.py",
     "tests/test_bouwstenen.py",
+    "tests/test_f3_frans.py",
     "tests/test_f6_frans.py",
     "tests/test_f9_frans.py",
     "tests/test_oefenscherm.py",
@@ -7367,7 +7377,7 @@
     "tests/test_verhoudingen.py",
     "tests/test_werkwijze.py"
    ],
-   "functions": 9,
+   "functions": 10,
    "classes": 0
   },
   {
@@ -7488,7 +7498,7 @@
    "path": "leeravontuur/kern/wiskunde/cijferen.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 888,
+   "lines": 884,
    "explained": true,
    "purpose": "The topics of column arithmetic: adding, subtracting and multiplying under each other in a grid (with carry rows), and long division step by step.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/wiskunde/cijferen.py.json",
@@ -7509,8 +7519,8 @@
     "tests/test_pdca_wiskunde.py",
     "tests/test_w8_aanvullingen.py"
    ],
-   "functions": 62,
-   "classes": 5
+   "functions": 60,
+   "classes": 6
   },
   {
    "path": "leeravontuur/kern/wiskunde/data.py",
@@ -7917,7 +7927,7 @@
    "path": "leeravontuur/kern/wiskunde/vraagstukken.py",
    "kind": "python",
    "layer": "kern",
-   "lines": 1763,
+   "lines": 1757,
    "explained": true,
    "purpose": "The word-problem machine: a calculation structure times a world times a wording times numbers, the automatic wrong paths, the klad check, and the topics Vraagstukken, Speurneus and Schatten.",
    "counterpart": "leeravontuur structuur/leeravontuur/kern/wiskunde/vraagstukken.py.json",
@@ -7934,6 +7944,7 @@
    "imported_by": [
     "leeravontuur/kern/catalogus.py",
     "leeravontuur/kern/wiskunde/cijferen.py",
+    "leeravontuur/kern/wiskunde/inzicht.py",
     "leeravontuur/kern/wiskunde/verhoudingen.py",
     "leeravontuur/terminal/curriculum/wiskunde.py",
     "leeravontuur/terminal/schatten.py",
@@ -7951,8 +7962,8 @@
     "tests/test_w8_aanvullingen.py",
     "tests/test_werkwijze.py"
    ],
-   "functions": 101,
-   "classes": 31
+   "functions": 98,
+   "classes": 32
   },
   {
    "path": "leeravontuur/terminal/__init__.py",
@@ -9296,12 +9307,13 @@
    "path": "leeravontuur/terminal/stappenhulp.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 48,
+   "lines": 89,
    "explained": true,
    "purpose": "What input objects with their own steps (Zinsdelen, Werkwoordspelling) share: hints per step, the cheat sheet after the last hint, and the switches the Oefenaar sets from the Hulp object.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/stappenhulp.py.json",
    "imports": [
-    "leeravontuur/terminal/invoer.py"
+    "leeravontuur/terminal/invoer.py",
+    "leeravontuur/terminal/scherm.py"
    ],
    "imported_by": [
     "leeravontuur/terminal/spellingstappen.py",
@@ -9310,8 +9322,8 @@
     "leeravontuur/terminal/zinsdelen.py",
     "tests/test_invoer_objecten.py"
    ],
-   "functions": 6,
-   "classes": 1
+   "functions": 13,
+   "classes": 2
   },
   {
    "path": "leeravontuur/terminal/taalvakken.py",
@@ -9573,7 +9585,7 @@
    "path": "leeravontuur/terminal/vraagstuk.py",
    "kind": "python",
    "layer": "terminal",
-   "lines": 551,
+   "lines": 555,
    "explained": true,
    "purpose": "Input objects for word problems: the four-step solver (read, plan, calculate in the klad, check), the 'Speurneus' (find the wrong line) and the multiple-choice 'kan dat kloppen' question.",
    "counterpart": "leeravontuur structuur/leeravontuur/terminal/vraagstuk.py.json",
@@ -9595,7 +9607,7 @@
     "leeravontuur/terminal/werkwijze.py",
     "tests/test_vraagstukken.py"
    ],
-   "functions": 36,
+   "functions": 37,
    "classes": 2
   },
   {
@@ -10852,17 +10864,19 @@
    "path": "tests/test_leerlijnen.py",
    "kind": "test",
    "layer": "tests",
-   "lines": 48,
+   "lines": 55,
    "explained": true,
    "purpose": "Tests the learning-line JSON files and the school-year helpers.",
    "counterpart": "leeravontuur structuur/tests/test_leerlijnen.py.json",
    "imports": [
     "leeravontuur/kern/__init__.py",
+    "leeravontuur/kern/catalogus.py",
     "leeravontuur/kern/leerjaren.py",
-    "leeravontuur/kern/leerlijnen.py"
+    "leeravontuur/kern/leerlijnen.py",
+    "leeravontuur/kern/onderwerp.py"
    ],
    "imported_by": [],
-   "functions": 5,
+   "functions": 6,
    "classes": 2
   },
   {
@@ -11114,13 +11128,13 @@
    "path": "tests/test_opgeruimd.py",
    "kind": "test",
    "layer": "tests",
-   "lines": 69,
+   "lines": 81,
    "explained": true,
    "purpose": "Guards against dead code: every function, class, constant and import must be used somewhere.",
    "counterpart": "leeravontuur structuur/tests/test_opgeruimd.py.json",
    "imports": [],
    "imported_by": [],
-   "functions": 7,
+   "functions": 8,
    "classes": 1
   },
   {
@@ -11451,7 +11465,7 @@
    "path": "tests/test_schermen.py",
    "kind": "test",
    "layer": "tests",
-   "lines": 1218,
+   "lines": 1216,
    "explained": true,
    "purpose": "Screen tests without a real terminal: keys, mouse clicks and the scroll wheel through NepScherm, for most of the program.",
    "counterpart": "leeravontuur structuur/tests/test_schermen.py.json",
@@ -11543,7 +11557,7 @@
     "tests/test_winkel.py",
     "tests/test_wiskunde_gemengd.py"
    ],
-   "functions": 120,
+   "functions": 121,
    "classes": 13
   },
   {

@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/werkwijze.py",
  "kind": "python",
  "layer": "kern",
- "lines": 193,
- "source_sha256": "29135f7df0f7b1dbe0956fb28b4d04f97a36201943cdfd541460f21191f59e14",
+ "lines": 198,
+ "source_sha256": "debe03dab1f6c95395a6929036ad0b76487602b9918f8b0e608df16218523a4c",
  "purpose": "The child-facing texts of the fixed way of working, the same for every exercise: praise, the hint per input kind, the messages for unreadable or empty answers, tips and the result headings.",
  "details": "Moved word for word from the terminal in 0.43.2 so that the kern owns every sentence the child reads and the screens only draw them. Used by terminal/oefenaar.py, oefenscherm, vraag_gewoon, vraag_object, taalvakken, vraagstukvakken and tabel. tests/test_werkwijze.py checks that no copy of these texts remains in the terminal.",
  "module_docstring": "De teksten van de vaste werkwijze (docs/architectuur.md), voor elke oefening dezelfde: lof, de hint per soort invoer, wat er staat als een antwoord niet te lezen is, de tweede kans, de tips en de kop na het nakijken.",
@@ -31,11 +31,22 @@
   }
  ],
  "imported_by": [
+  "leeravontuur/kern/frans/accenten.py",
   "leeravontuur/kern/frans/consignes.py",
+  "leeravontuur/kern/frans/tijden.py",
+  "leeravontuur/kern/frans/werkwoorden.py",
+  "leeravontuur/kern/frans/woordenschat.py",
   "leeravontuur/kern/kaartjes.py",
   "leeravontuur/kern/onderwerp.py",
+  "leeravontuur/kern/taal/alle_tijden.py",
   "leeravontuur/kern/taal/lezen.py",
+  "leeravontuur/kern/taal/spelling.py",
+  "leeravontuur/kern/taal/werkwoorden.py",
   "leeravontuur/kern/taal/woordenschat.py",
+  "leeravontuur/kern/taal/zinnen_bouwen.py",
+  "leeravontuur/kern/taal/zinnenmachine.py",
+  "leeravontuur/kern/wiskunde/inzicht.py",
+  "leeravontuur/kern/wiskunde/verhoudingen.py",
   "leeravontuur/terminal/accentbalk.py",
   "leeravontuur/terminal/invultabel.py",
   "leeravontuur/terminal/keuzes.py",
@@ -53,6 +64,7 @@
   "leeravontuur/terminal/vraagstukvakken.py",
   "leeravontuur/terminal/werkwoord.py",
   "tests/test_bouwstenen.py",
+  "tests/test_f3_frans.py",
   "tests/test_f6_frans.py",
   "tests/test_f9_frans.py",
   "tests/test_oefenscherm.py",
@@ -378,7 +390,7 @@
     {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar._tip", "lines": [327]},
     {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_tip", "lines": [36]},
     {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_tip_gewoon", "lines": [505]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_tip", "lines": [271]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_tip", "lines": [272]},
     {
      "caller": "tests/test_werkwijze.py::TestTekstenInDeKern.test_tip_titel_en_nummer",
      "lines": [104, 105, 106]
@@ -405,7 +417,7 @@
     {"caller": "leeravontuur/terminal/taalvakken.py::TaalVakken.taal_tip", "lines": [31]},
     {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.open_tip", "lines": [382]},
     {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag.teken_tip_gewoon", "lines": [506]},
-    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_tip", "lines": [264]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_tip", "lines": [265]},
     {"caller": "tests/test_werkwijze.py::TestTekstenInDeKern.test_tip_titel_en_nummer", "lines": [108]}
    ]
   },
@@ -431,15 +443,58 @@
     {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag._stel_rooster.toets", "lines": [104]},
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken._stel_vraagstuk.toets",
-     "lines": [113]
+     "lines": [114]
     }
+   ]
+  },
+  {
+   "name": "hoofdletter",
+   "qualname": "hoofdletter",
+   "kind": "function",
+   "lines": [178, 180],
+   "params": [
+    {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Een hoofdletter vooraan (alleen de eerste letter: \"zak A\" → \"Zak A\").",
+   "explanation": "The text with a capital first letter; the rest stays as it is. The only place in the program that does this.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/kern/frans/accenten.py::oe_woord", "lines": [48]},
+    {"caller": "leeravontuur/kern/frans/tijden.py::zin_in_tijd", "lines": [229, 235]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::FrZin.vol", "lines": [185]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::FrZin.voor", "lines": [149]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::WieDoetHet.diagnose", "lines": [628, 632]},
+    {"caller": "leeravontuur/kern/frans/werkwoorden.py::WieDoetHet.maak_met", "lines": [607, 616]},
+    {"caller": "leeravontuur/kern/frans/woordenschat.py::Woorden.gat_vorm", "lines": [278]},
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::maak", "lines": [143]},
+    {"caller": "leeravontuur/kern/taal/alle_tijden.py::zin_in", "lines": [91]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::hl_fouten", "lines": [782]},
+    {"caller": "leeravontuur/kern/taal/spelling.py::zin_met_fout", "lines": [898]},
+    {"caller": "leeravontuur/kern/taal/werkwoorden.py::WwZin.vol", "lines": [186]},
+    {"caller": "leeravontuur/kern/taal/werkwoorden.py::maak_zin", "lines": [234, 236, 238, 249, 253]},
+    {"caller": "leeravontuur/kern/taal/woordenschat.py::_zin", "lines": [310]},
+    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::<module>", "lines": [65, 67, 72, 76]},
+    {"caller": "leeravontuur/kern/taal/zinnen_bouwen.py::_zin", "lines": [234]},
+    {"caller": "leeravontuur/kern/taal/zinnenmachine.py::_hoofdletter", "lines": [193]},
+    {"caller": "leeravontuur/kern/wiskunde/inzicht.py::uitleg_namen", "lines": [170]},
+    {"caller": "leeravontuur/kern/wiskunde/verhoudingen.py::Verhoudingen._relatief", "lines": [184]},
+    {"caller": "leeravontuur/kern/wiskunde/verhoudingen.py::Verhoudingen.uitleg", "lines": [271]},
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.leg_zin", "lines": [143, 145]},
+    {"caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken.vraagstuk_tip", "lines": [266]},
+    {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.leg_zin", "lines": [160]},
+    {"caller": "tests/test_f3_frans.py::TestLijst.test_wie_heeft_een_juiste_keuze", "lines": [88]}
    ]
   },
   {
    "name": "met_punt",
    "qualname": "met_punt",
    "kind": "function",
-   "lines": [178, 181],
+   "lines": [183, 186],
    "params": [
     {"name": "tekst", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -452,9 +507,9 @@
    "external_calls": ["str"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.uitleg_auto", "lines": [188]},
+    {"caller": "leeravontuur/kern/kaartjes.py::Kaartjes.uitleg_auto", "lines": [187]},
     {"caller": "leeravontuur/kern/onderwerp.py::Onderwerp.uitleg", "lines": [124]},
-    {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.uitleg", "lines": [442, 445]},
+    {"caller": "leeravontuur/kern/taal/lezen.py::TekstenLezen.uitleg", "lines": [441, 444]},
     {
      "caller": "leeravontuur/kern/taal/woordenschat.py::SynoniemenTegenstellingen.uitleg_auto",
      "lines": [178]
@@ -465,14 +520,14 @@
      "lines": [396]
     },
     {"caller": "leeravontuur/kern/taal/woordenschat.py::WoordenMaken.uitleg_auto", "lines": [274]},
-    {"caller": "leeravontuur/kern/werkwijze.py::kop_fout", "lines": [188]}
+    {"caller": "leeravontuur/kern/werkwijze.py::kop_fout", "lines": [193]}
    ]
   },
   {
    "name": "kop_fout",
    "qualname": "kop_fout",
    "kind": "function",
-   "lines": [184, 188],
+   "lines": [189, 193],
    "params": [
     {"name": "verwacht", "kind": "positional", "default": null, "annotation": null},
     {"name": "extra", "kind": "positional", "default": null, "annotation": null}
@@ -482,7 +537,7 @@
    "docstring": "Na een fout antwoord; verwacht = None: het juiste antwoord staat eronder (Taal).",
    "explanation": "Heading after a wrong answer, with the expected answer or, for Taal, without it.",
    "calls": [
-    {"target": "leeravontuur/kern/werkwijze.py::met_punt", "lines": [188]}
+    {"target": "leeravontuur/kern/werkwijze.py::met_punt", "lines": [193]}
    ],
    "unresolved_calls": [],
    "external_calls": [],
@@ -492,7 +547,7 @@
     {"caller": "leeravontuur/terminal/vraag_object.py::ObjectVraag._stel_rooster.toets", "lines": [111]},
     {
      "caller": "leeravontuur/terminal/vraagstukvakken.py::VraagstukVakken._stel_vraagstuk.toets",
-     "lines": [114]
+     "lines": [115]
     },
     {
      "caller": "tests/test_t7_zinsontleding.py::TestPunt.test_geen_dubbele_punt_na_een_zin",
@@ -505,7 +560,7 @@
    "name": "kop_onderweg",
    "qualname": "kop_onderweg",
    "kind": "function",
-   "lines": [191, 193],
+   "lines": [196, 198],
    "params": [
     {"name": "fouten", "kind": "positional", "default": null, "annotation": null},
     {"name": "extra", "kind": "positional", "default": null, "annotation": null}
