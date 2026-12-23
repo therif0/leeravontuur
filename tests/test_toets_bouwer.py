@@ -398,7 +398,7 @@ class Schermen(unittest.TestCase):
     def test_wissen_kan_niet_als_een_kind_begon(self):
         p = ontwerp(OPTELLEN).publiceer(self.opslag)
         AF.Afname.nieuw(self.opslag, self.kind.id, p.toets)
-        beelden = self.speel([*self.NAAR_LERAAR, ord("2"), ord("1"), ord("6")])
+        beelden = self.speel([*self.NAAR_LERAAR, ord("2"), ord("1"), ord("7")])
         self.assertIn("Er begonnen al kinderen aan", beelden[-1])
         self.assertTrue(PB.alle(self.opslag))
 

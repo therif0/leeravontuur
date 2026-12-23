@@ -20,6 +20,7 @@ from .demo import NIETS_BEWAARD
 from .datumkeuze import kies_datum
 from .gemengd import namen_tekst
 from .schrijven import tekst_regels
+from .toetsverslag import toetsen
 
 HOOFD = "Leeravontuur"
 KR = [HOOFD, "Ouder/leraar"]
@@ -363,9 +364,12 @@ class Ouderdeel:
     def rapporten(self):
         kr = KR + ["Rapporten"]
         while True:
-            kind = self.kies_kind(kr, "Van welk kind?")
+            kind = self.kies_kind(kr, "Van welk kind?", [("Toetsen", "per toets: wie is klaar, verbeteren, vrijgeven")])
             if kind is None:
                 return
+            if kind == 0:
+                toetsen(self.app, kr + ["Toetsen"])
+                continue
             while True:
                 periode = self.kies_periode(kr + [kind.naam], kind)
                 if periode is None:

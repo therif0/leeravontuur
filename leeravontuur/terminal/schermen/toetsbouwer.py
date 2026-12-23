@@ -34,6 +34,8 @@ NAAM_B, KOLOM_B = 36, 12     # de matrijs: zo breed is de naam, en elke kolom
 RAMING_B = 6
 RIJ = 6                      # de eerste rij van de matrijs
 
+VRIJGEVEN, METEEN = "het kind ziet het als jij het vrijgeeft", "het kind ziet het meteen na het inleveren"
+
 
 def minuten(aantal):
     return f"{aantal} {'minuut' if aantal == 1 else 'minuten'}"
@@ -299,6 +301,7 @@ class Bouwer:
                       ("Tijdslimiet", (minuten(o.limiet) if o.limiet else "geen") + f" (raming: {minuten(raming)})")]
             if o.variant_van:     # de tijdslimiet is die van de eerste toets
                 keuzes.pop()
+            keuzes.append(("Het resultaat", METEEN if o.meteen else VRIJGEVEN))
             k = self.s.menu(self.kr, "Nog iets instellen?", [*keuzes, ("Verder", "naar het overzicht")], start=len(keuzes),
                             koppen={len(keuzes): ""})
             if k is None:
@@ -308,9 +311,18 @@ class Bouwer:
             if k == 0:
                 if (nieuw := kies_venster(self.app, self.kr, o.van, o.tot)) is not None:
                     o.van, o.tot = nieuw
+            elif k == len(keuzes) - 1:
+                self.kies_meteen()
             else:
                 self.kies_limiet()
             self.bewaar()
+
+    def kies_meteen(self):
+        k = self.s.menu(self.kr, "Wanneer ziet het kind zijn resultaat?", [
+            ("Als jij het vrijgeeft", "je kijkt eerst na, en kan een antwoord nog goed of half goed rekenen"),
+            ("Meteen na het inleveren", "je kan dan niets meer verbeteren")], start=1 if self.o.meteen else 0)
+        if k is not None:
+            self.o.meteen = k == 1
 
     def kies_limiet(self):
         o = self.o
@@ -358,7 +370,8 @@ class Bouwer:
                (f"{'Soort':12}{M.SOORTEN[o.soort].naam.lower()} · {leerjaren.NAMEN[o.leerjaar]} · {hoeveel(n, 'vraag', 'vragen')} · "
                 f"{hoeveel(punten, 'punt', 'punten')}", ""),
                (f"{'Duur':12}raming {R.minuten(o.raming(self.weet))} min · tijdslimiet: {limiet}", ""),
-               (f"{'Wanneer':12}{venster(o.van, o.tot)}", ""), ("", ""),
+               (f"{'Wanneer':12}{venster(o.van, o.tot)}", ""),
+               (f"{'Resultaat':12}{METEEN if o.meteen else VRIJGEVEN}", ""), ("", ""),
                (f"{'Onderwerp':38}{'vragen':>8}   {'niveau':32}{'punten':>8}{'raming':>10}", "accent")]
         for i, r in enumerate(o.toets.matrijs.regels):
             stukken = [s for s in o.toets.stukken if s.regel == i]

@@ -3,8 +3,8 @@
  "path": "leeravontuur/terminal/nakijkoefenaar.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 148,
- "source_sha256": "5f0b59f57a43cd2af28b032ab0b172e02d88d82b76606b6f9fda7d1ed9085256",
+ "lines": 155,
+ "source_sha256": "fb56f2bdb976b188177eabcecdf14fd7924e8686ab7248e648f84cb5bdda1971",
  "purpose": "The teacher reviews a question: left as the child sees it, right the solution.",
  "details": "Draws with the child's own code in a narrower window, so new question types work by themselves.",
  "module_docstring": "De leraar kijkt een toets na vóór hij publiceert: links elke vraag precies zoals het kind ze ziet, rechts het juiste antwoord, de uitwerking en de foute antwoorden die het programma herkent (kern/toetsen/nakijken.py). Er wordt niets beantw…",
@@ -93,6 +93,7 @@
   }
  ],
  "imported_by": [
+  "leeravontuur/terminal/resultaatoefenaar.py",
   "leeravontuur/terminal/schermen/toetsbouwer.py",
   "leeravontuur/terminal/schermen/toetsdeur.py",
   "tests/test_toets_bouwer.py"
@@ -134,7 +135,7 @@
   {
    "name": "NakijkOefenaar",
    "qualname": "NakijkOefenaar",
-   "lines": [22, 136],
+   "lines": [22, 143],
    "bases": ["Oefenaar"],
    "decorators": [],
    "docstring": "",
@@ -142,15 +143,17 @@
    "attributes": [
     {"name": "rustig", "line": 23, "scope": "class", "value_preview": "True"},
     {"name": "met_maatje", "line": 24, "scope": "class", "value_preview": "False"},
-    {"name": "hulp", "line": 32, "scope": "instance", "value_preview": null},
-    {"name": "in_uitleg", "line": 33, "scope": "instance", "value_preview": null},
-    {"name": "totaal", "line": 42, "scope": "instance", "value_preview": null},
-    {"name": "regel", "line": 44, "scope": "instance", "value_preview": null},
-    {"name": "blad_zicht", "line": 80, "scope": "instance", "value_preview": null}
+    {"name": "wat", "line": 25, "scope": "class", "value_preview": "'Nakijken'"},
+    {"name": "hulp", "line": 33, "scope": "instance", "value_preview": null},
+    {"name": "in_uitleg", "line": 34, "scope": "instance", "value_preview": null},
+    {"name": "totaal", "line": 43, "scope": "instance", "value_preview": null},
+    {"name": "regel", "line": 45, "scope": "instance", "value_preview": null},
+    {"name": "blad_zicht", "line": 81, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.nakijken", "lines": [273]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bekijk", "lines": [174]},
+    {"caller": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.__init__", "lines": [14]},
+    {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.nakijken", "lines": [275]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bekijk", "lines": [169]},
     {"caller": "tests/test_toets_bouwer.py::Schermen.test_nakijken_toont_elke_soort_vraag", "lines": [445]}
    ],
    "methods": [
@@ -158,7 +161,7 @@
      "name": "__init__",
      "qualname": "NakijkOefenaar.__init__",
      "kind": "method",
-     "lines": [26, 33],
+     "lines": [27, 34],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "app", "kind": "positional", "default": null, "annotation": null},
@@ -174,14 +177,15 @@
      "docstring": "standen() = per vraag of ze al nagekeken is; zag(nr) = de leraar zag deze vraag. wissel en haal_weg: mag hij een vraag wisselen of weghalen?",
      "explanation": "For one test.",
      "calls": [
-      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [29]}
+      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.__init__", "lines": [30]}
      ],
      "unresolved_calls": [],
      "external_calls": ["super"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.nakijken", "lines": [273]},
-      {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bekijk", "lines": [174]},
+      {"caller": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.__init__", "lines": [14]},
+      {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.nakijken", "lines": [275]},
+      {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::bekijk", "lines": [169]},
       {"caller": "tests/test_toets_bouwer.py::Schermen.test_nakijken_toont_elke_soort_vraag", "lines": [445]}
      ]
     },
@@ -189,7 +193,7 @@
      "name": "zet_alleen",
      "qualname": "NakijkOefenaar.zet_alleen",
      "kind": "property",
-     "lines": [36, 37],
+     "lines": [37, 38],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -207,7 +211,7 @@
      "name": "toon",
      "qualname": "NakijkOefenaar.toon",
      "kind": "method",
-     "lines": [39, 49],
+     "lines": [40, 50],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "nr", "kind": "positional", "default": null, "annotation": null},
@@ -218,30 +222,33 @@
      "docstring": "Vraag nr (vanaf 0). Geeft (KLAAR, TERUG, ANDERE of WEG, nr), of (None, de vraag waar de leraar naartoe wil).",
      "explanation": "Shows question nr and returns what the teacher wants.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::onderwerp", "lines": [45]},
-      {"target": "leeravontuur/terminal/nakijkoefenaar.py::_Niets", "lines": [49]}
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::onderwerp", "lines": [46]},
+      {"target": "leeravontuur/terminal/nakijkoefenaar.py::_Niets", "lines": [50]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.zag",
-       "lines": [47],
+       "lines": [48],
        "candidates": [
         "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zag",
+        "leeravontuur/kern/toetsen/resultaat.py::Resultaat.zag",
         "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zag"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
-      {"expr": "stel", "lines": [49], "candidates": [], "candidates_count": 0}
+      {"expr": "stel", "lines": [50], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["getattr", "leeravontuur.terminal.werkwijze.INVOER.get", "len"],
      "dynamic": [],
-     "called_by": []
+     "called_by": [
+      {"caller": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.toon", "lines": [22]}
+     ]
     },
     {
      "name": "uitwerking_leraar",
      "qualname": "NakijkOefenaar.uitwerking_leraar",
      "kind": "method",
-     "lines": [51, 58],
+     "lines": [52, 59],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -250,22 +257,22 @@
      "docstring": "",
      "explanation": "Answer, working and known mistakes.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/nakijken.py::denkfouten", "lines": [54]},
-      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.uitwerking", "lines": [53]},
-      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.taal", "lines": [58]}
+      {"target": "leeravontuur/kern/toetsen/nakijken.py::denkfouten", "lines": [55]},
+      {"target": "leeravontuur/terminal/oefenaar.py::Oefenaar.uitwerking", "lines": [54]},
+      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.taal", "lines": [59]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_lus", "lines": [74]}
+      {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_lus", "lines": [75]}
      ]
     },
     {
      "name": "smal",
      "qualname": "NakijkOefenaar.smal",
      "kind": "method",
-     "lines": [61, 70],
+     "lines": [62, 71],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -274,13 +281,13 @@
      "docstring": "De vraag wordt getekend alsof het venster RECHTS smaller is.",
      "explanation": "Draws in a narrower window.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [68]},
-      {"target": "leeravontuur/terminal/indeling.py::blok", "lines": [66]}
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [69]},
+      {"target": "leeravontuur/terminal/indeling.py::blok", "lines": [67]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.maat",
-       "lines": [64],
+       "lines": [65],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -292,14 +299,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_lus", "lines": [81]}
+      {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_lus", "lines": [82]}
      ]
     },
     {
      "name": "vraag_lus",
      "qualname": "NakijkOefenaar.vraag_lus",
      "kind": "method",
-     "lines": [72, 106],
+     "lines": [73, 104],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "kr", "kind": "positional", "default": null, "annotation": null},
@@ -316,18 +323,20 @@
      "docstring": "",
      "explanation": "Waits for a key.",
      "calls": [
-      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.nakijk_knoppen", "lines": [79]},
-      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.smal", "lines": [81]},
-      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.uitwerking_leraar", "lines": [74]},
+      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.letters", "lines": [103]},
+      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.nakijk_knoppen", "lines": [80]},
+      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.smal", "lines": [82]},
+      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.tekens", "lines": [86]},
+      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.uitwerking_leraar", "lines": [75]},
       {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.blader", "lines": [93]},
-      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [83]},
+      {"target": "leeravontuur/terminal/oefenscherm.py::OefenScherm.teken_uitleg", "lines": [84]},
       {"target": "leeravontuur/terminal/scherm.py::teken_van", "lines": [103]},
-      {"target": "leeravontuur/terminal/toetsoefenaar.py::teken_balk", "lines": [85]}
+      {"target": "leeravontuur/terminal/toetsoefenaar.py::teken_balk", "lines": [86]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.cursor",
-       "lines": [78, 84],
+       "lines": [79, 85],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -337,7 +346,7 @@
       },
       {
        "expr": "s.nieuw",
-       "lines": [79],
+       "lines": [80],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.nieuw",
         "leeravontuur/kern/toetsen/afname.py::Afname.nieuw",
@@ -347,31 +356,72 @@
       },
       {
        "expr": "s.te_klein",
-       "lines": [76],
+       "lines": [77],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.te_klein"],
        "candidates_count": 1
       },
       {"expr": "s.toets", "lines": [87], "candidates": [], "candidates_count": 27},
-      {
-       "expr": "self.standen",
-       "lines": [86],
-       "candidates": [
-        "leeravontuur/kern/toetsen/afname.py::Afname.standen",
-        "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.standen"
-       ],
-       "candidates_count": 2
-      },
-      {"expr": "teken", "lines": [82], "candidates": [], "candidates_count": 0}
+      {"expr": "teken", "lines": [83], "candidates": [], "candidates_count": 0}
      ],
      "external_calls": ["getattr", "isinstance"],
      "dynamic": [],
      "called_by": []
     },
     {
+     "name": "letters",
+     "qualname": "NakijkOefenaar.letters",
+     "kind": "method",
+     "lines": [106, 108],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "{letter: wat toon() dan geeft}",
+     "explanation": "Letter to action.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_lus", "lines": [103]}
+     ]
+    },
+    {
+     "name": "tekens",
+     "qualname": "NakijkOefenaar.tekens",
+     "kind": "method",
+     "lines": [112, 113],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "A mark per question.",
+     "calls": [],
+     "unresolved_calls": [
+      {
+       "expr": "self.standen",
+       "lines": [113],
+       "candidates": [
+        "leeravontuur/kern/toetsen/afname.py::Afname.standen",
+        "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.standen"
+       ],
+       "candidates_count": 2
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_lus", "lines": [86]}
+     ]
+    },
+    {
      "name": "nakijk_knoppen",
      "qualname": "NakijkOefenaar.nakijk_knoppen",
      "kind": "method",
-     "lines": [110, 118],
+     "lines": [115, 122],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -379,19 +429,42 @@
      "decorators": [],
      "docstring": "",
      "explanation": "The buttons.",
+     "calls": [
+      {"target": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.letter_knoppen", "lines": [119]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_lus", "lines": [80]}
+     ]
+    },
+    {
+     "name": "letter_knoppen",
+     "qualname": "NakijkOefenaar.letter_knoppen",
+     "kind": "method",
+     "lines": [124, 125],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "wat", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Their buttons.",
      "calls": [],
      "unresolved_calls": [],
      "external_calls": ["ord"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_lus", "lines": [79]}
+      {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.nakijk_knoppen", "lines": [119]}
      ]
     },
     {
      "name": "vraag_titel",
      "qualname": "NakijkOefenaar.vraag_titel",
      "kind": "method",
-     "lines": [120, 124],
+     "lines": [127, 131],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "links", "kind": "positional", "default": null, "annotation": null},
@@ -405,21 +478,23 @@
      "docstring": "",
      "explanation": "Topic, level, points and time.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [123]},
-      {"target": "leeravontuur/kern/toetsen/raming.py::per_tekst", "lines": [121]},
-      {"target": "leeravontuur/kern/toetsen/raming.py::van_stuk", "lines": [121]},
-      {"target": "leeravontuur/terminal/nakijkoefenaar.py::_minuten", "lines": [123]}
+      {"target": "leeravontuur/kern/toetsen/matrijs.py::naam", "lines": [130]},
+      {"target": "leeravontuur/kern/toetsen/raming.py::per_tekst", "lines": [128]},
+      {"target": "leeravontuur/kern/toetsen/raming.py::van_stuk", "lines": [128]},
+      {"target": "leeravontuur/terminal/nakijkoefenaar.py::_minuten", "lines": [130]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
      "dynamic": [],
-     "called_by": []
+     "called_by": [
+      {"caller": "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.vraag_titel", "lines": [57]}
+     ]
     },
     {
      "name": "vraagstuk_indeling",
      "qualname": "NakijkOefenaar.vraagstuk_indeling",
      "kind": "method",
-     "lines": [126, 129],
+     "lines": [133, 136],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "klad", "kind": "positional", "default": "True", "annotation": null},
@@ -430,13 +505,13 @@
      "docstring": "Zonder de kolom met stappen; bij een vraagstuk een smalle klad-kolom.",
      "explanation": "A word problem without the steps.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::blok", "lines": [129]},
-      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [129]}
+      {"target": "leeravontuur/terminal/indeling.py::blok", "lines": [136]},
+      {"target": "leeravontuur/terminal/indeling.py::oefenscherm", "lines": [136]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.s.maat",
-       "lines": [128],
+       "lines": [135],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -453,7 +528,7 @@
      "name": "midden",
      "qualname": "NakijkOefenaar.midden",
      "kind": "method",
-     "lines": [131, 133],
+     "lines": [138, 140],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "links", "kind": "positional", "default": null, "annotation": null},
@@ -465,7 +540,7 @@
      "docstring": "",
      "explanation": "The question in the middle.",
      "calls": [
-      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [133]}
+      {"target": "leeravontuur/terminal/indeling.py::Rechthoek", "lines": [140]}
      ],
      "unresolved_calls": [],
      "external_calls": ["max", "min"],
@@ -476,7 +551,7 @@
      "name": "teken_reeks",
      "qualname": "NakijkOefenaar.teken_reeks",
      "kind": "method",
-     "lines": [135, 136],
+     "lines": [142, 143],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "ind", "kind": "positional", "default": null, "annotation": null},
@@ -501,23 +576,23 @@
   {
    "name": "_Niets",
    "qualname": "_Niets",
-   "lines": [139, 144],
+   "lines": [146, 151],
    "bases": [],
    "decorators": [],
    "docstring": "In plaats van een sessie: er wordt niets gemeten of bewaard.",
    "explanation": "In place of a session.",
    "attributes": [
-    {"name": "modus", "line": 141, "scope": "class", "value_preview": "'nakijken'"}
+    {"name": "modus", "line": 148, "scope": "class", "value_preview": "'nakijken'"}
    ],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.toon", "lines": [49]}
+    {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.toon", "lines": [50]}
    ],
    "methods": [
     {
      "name": "vraag_getoond",
      "qualname": "_Niets.vraag_getoond",
      "kind": "method",
-     "lines": [143, 144],
+     "lines": [150, 151],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -539,7 +614,7 @@
    "name": "_minuten",
    "qualname": "_minuten",
    "kind": "function",
-   "lines": [147, 148],
+   "lines": [154, 155],
    "params": [
     {"name": "duur", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -552,7 +627,7 @@
    "external_calls": ["float"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_titel", "lines": [123]}
+    {"caller": "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.vraag_titel", "lines": [130]}
    ]
   }
  ]

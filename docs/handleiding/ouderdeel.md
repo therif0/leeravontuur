@@ -38,7 +38,8 @@ Stonden er fouten in het foutenlogboek, dan meldt het deel ouder/leraar dat onde
 
 ## Rapporten
 
-Kies een kind en een periode. Bovenaan elk rapport staat **wat het kind zegt en wat het programma meet** (de laatste
+Kies een kind en een periode, of onderaan **Toetsen**: de resultaten van elke toets, met wat er gebeurde, om te
+verbeteren, vrij te geven of te exporteren (zie [Toetsen](startargumenten.md#toetsen---toets-en---toetsid)). Bovenaan elk rapport staat **wat het kind zegt en wat het programma meet** (de laatste
 60 dagen): per domein wat het kind moeilijk vindt (bij de eerste start), naast wat het programma meet (*beheerst*,
 *bijna*, *oefenen*, of *nog niet bekend* bij te weinig antwoorden; met *(instaptoets)* als het programma het voorlopig
 uit de instaptoets haalt), met een korte duiding: *kan meer dan het denkt*,

@@ -22,12 +22,13 @@ KLAAR, TERUG, ANDERE, WEG = "klaar", "terug", "andere", "weg"
 class NakijkOefenaar(Oefenaar):
     rustig = True
     met_maatje = False
+    wat = "Nakijken"
 
     def __init__(self, app, kruimel, toets, standen, zag, wissel=True, haal_weg=True):
         """standen() = per vraag of ze al nagekeken is; zag(nr) = de leraar zag deze vraag. wissel en haal_weg: mag hij een vraag
         wisselen of weghalen?"""
         super().__init__(app, kruimel)
-        self.toets, self.standen, self.zag = toets, standen, zag
+        self.toets, self.vragen, self.standen, self.zag = toets, toets.vragen, standen, zag   # vragen = [(vast nummer, Stuk, Vraag)]
         self.wissel, self.haal_weg, self.melding = wissel, haal_weg, ""
         self.hulp = reeks.Hulp.TOETS
         self.in_uitleg = False
@@ -39,8 +40,8 @@ class NakijkOefenaar(Oefenaar):
     def toon(self, nr, melding=""):
         """Vraag nr (vanaf 0). Geeft (KLAAR, TERUG, ANDERE of WEG, nr), of (None, de vraag waar de leraar naartoe wil)."""
         self.nr, self.melding = nr, melding
-        self.totaal = len(self.toets.vragen)
-        self.stuk, v = self.toets.vragen[nr][1]
+        self.totaal = len(self.vragen)
+        self.nummer, (self.stuk, v) = self.vragen[nr]
         self.regel = self.toets.matrijs.regels[self.stuk.regel]
         o = M.onderwerp(self.regel, v.leerjaar)
         self.niveau, self.onderwerp_nu, self.vraag_nu, self.in_uitleg = self.stuk.niveau, o, v, False
@@ -82,8 +83,7 @@ class NakijkOefenaar(Oefenaar):
                 teken()
             self.teken_uitleg(rechts, "", uitleg, getattr(self.vraag_nu, "gestapeld", False))
             s.cursor(False)
-            teken_balk(s, balk, kr[-1], self.melding or "Nakijken", f"vraag {nr + 1} van {self.totaal}",
-                       ["●" if al else "·" for al in self.standen()], nr)
+            teken_balk(s, balk, kr[-1], self.melding or self.wat, f"vraag {nr + 1} van {self.totaal}", self.tekens(), nr)
             k = s.toets()
             if k in (curses.KEY_RESIZE, NIETS):
                 continue
@@ -100,22 +100,29 @@ class NakijkOefenaar(Oefenaar):
                 return None, k[1]
             elif k == ESC:
                 return TERUG, nr
-            elif (letter := (teken_van(k) or "").lower()) == "w" and self.wissel:
-                return ANDERE, nr
-            elif letter == "x" and self.haal_weg:
-                return WEG, nr
+            elif wat := self.letters().get((teken_van(k) or "").lower()):
+                return wat, nr
+
+    def letters(self):
+        """{letter: wat toon() dan geeft}"""
+        return {letter: wat for letter, wat, mag in (("w", ANDERE, self.wissel), ("x", WEG, self.haal_weg)) if mag}
 
     # ---- tekenen ----
+
+    def tekens(self):
+        return ["●" if al else "·" for al in self.standen()]
 
     def nakijk_knoppen(self):
         laatste = self.nr == self.totaal - 1
         uit = [("PgUp", "vorige", curses.KEY_PPAGE), ("PgDn", "klaar" if laatste else "volgende", curses.KEY_NPAGE)]
         wat = "tekst" if self.stuk.tekst else "vraag"
-        uit += [("W", f"andere {wat}", ord("w"))] if self.wissel else []
-        uit += [("X", f"{wat} weg", ord("x"))] if self.haal_weg else []
+        uit += self.letter_knoppen(wat)
         if self.vraag_nu.invoer == "leestekst" or self.in_uitleg:
             uit.append(("Tab", "door de vragen bladeren" if self.in_uitleg else "door de tekst bladeren", TAB))
         return [*uit, ("Esc", "terug", ESC)]
+
+    def letter_knoppen(self, wat):
+        return [("W", f"andere {wat}", ord("w"))] * self.wissel + [("X", f"{wat} weg", ord("x"))] * self.haal_weg
 
     def vraag_titel(self, links, soort, nr, vrij, goed):
         duur = R.per_tekst(len(self.stuk.vragen)) if self.stuk.tekst else R.van_stuk(self.stuk)

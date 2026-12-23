@@ -4,7 +4,7 @@
  "kind": "test",
  "layer": "tests",
  "lines": 465,
- "source_sha256": "78bdee92788476645f6a1a7ee86969f44467b6ab4abe7f24de4f207ff7aebdd4",
+ "source_sha256": "888d75ac19f6b22f862363fe9ae84fe8bd384e556e723cf41c1bfdf0558779c6",
  "purpose": "Tests of making a test: the draft, the known mistakes and every screen.",
  "details": "Reviews every kind of question; a monkey changes drafts and presses keys.",
  "module_docstring": "De leraar maakt een toets (E4, werk/toetsen.md): kern/toetsen/ontwerp.py en nakijken.py, en de schermen van --toets.",
@@ -164,7 +164,7 @@
    "internal": true
   }
  ],
- "imported_by": [],
+ "imported_by": ["tests/test_toets_verslag.py"],
  "module_calls": [
   {
    "scope": "module",
@@ -394,9 +394,10 @@
        "lines": [84],
        "candidates": [
         "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zag",
+        "leeravontuur/kern/toetsen/resultaat.py::Resultaat.zag",
         "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zag"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertFalse", ".assertIn", ".assertNotIn", ".assertTrue", "len", "range", "set"],
@@ -606,15 +607,16 @@
       {"target": "tests/test_toets_bouwer.py::ontwerp", "lines": [151]}
      ],
      "unresolved_calls": [
-      {"expr": "o.bewaar", "lines": [154], "candidates": [], "candidates_count": 9},
+      {"expr": "o.bewaar", "lines": [154], "candidates": [], "candidates_count": 10},
       {
        "expr": "o.zag",
        "lines": [152],
        "candidates": [
         "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zag",
+        "leeravontuur/kern/toetsen/resultaat.py::Resultaat.zag",
         "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zag"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       },
       {
        "expr": "self.opslag.zet_algemeen",
@@ -646,7 +648,7 @@
       {"target": "tests/test_toets_bouwer.py::ontwerp", "lines": [163]}
      ],
      "unresolved_calls": [
-      {"expr": "o.bewaar", "lines": [164], "candidates": [], "candidates_count": 9},
+      {"expr": "o.bewaar", "lines": [164], "candidates": [], "candidates_count": 10},
       {
        "expr": "o.publiceer",
        "lines": [165],
@@ -836,9 +838,10 @@
        "lines": [204],
        "candidates": [
         "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.zag",
+        "leeravontuur/kern/toetsen/resultaat.py::Resultaat.zag",
         "leeravontuur/terminal/schermen/toetsbouwer.py::Bouwer.zag"
        ],
-       "candidates_count": 2
+       "candidates_count": 3
       }
      ],
      "external_calls": [".assertEqual", ".assertIn", "range", "set", "sum"],
@@ -995,7 +998,7 @@
      "explanation": "Helper of these tests.",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "o.bewaar", "lines": [257], "candidates": [], "candidates_count": 9},
+      {"expr": "o.bewaar", "lines": [257], "candidates": [], "candidates_count": 10},
       {
        "expr": "self.opslag.algemeen",
        "lines": [258],
@@ -1552,7 +1555,7 @@
        "expr": "ontwerp(OPTELLEN, titel='Half').bewaar",
        "lines": [407],
        "candidates": [],
-       "candidates_count": 9
+       "candidates_count": 10
       }
      ],
      "external_calls": [".assertEqual", "ord"],
@@ -1678,9 +1681,10 @@
        "candidates": [
         "leeravontuur/kern/taal/taaldossier.py::Taaldossier.toon",
         "leeravontuur/terminal/nakijkoefenaar.py::NakijkOefenaar.toon",
+        "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.toon",
         "leeravontuur/terminal/venster.py::Klokvenster.toon"
        ],
-       "candidates_count": 3
+       "candidates_count": 4
       }
      ],
      "external_calls": [".assertEqual", ".assertIn", ".assertNotIn", ".subTest", "str", "tests.test_toets_afname.SOORTEN.items"],
@@ -1743,7 +1747,11 @@
     {"caller": "tests/test_toets_bouwer.py::Schermen.test_een_eigen_tijdslimiet", "lines": [373]},
     {"caller": "tests/test_toets_bouwer.py::Schermen.test_van_begin_tot_id", "lines": [337]},
     {"caller": "tests/test_toets_bouwer.py::Schermen.test_variant_b_en_kopie", "lines": [394]},
-    {"caller": "tests/test_toets_bouwer.py::Schermen.test_zonder_wachtwoord_geen_toetsen", "lines": [423]}
+    {"caller": "tests/test_toets_bouwer.py::Schermen.test_zonder_wachtwoord_geen_toetsen", "lines": [423]},
+    {"caller": "tests/test_toets_verslag.py::<class Schermen>", "lines": [295]},
+    {"caller": "tests/test_toets_verslag.py::Schermen.test_een_nieuwe_poging", "lines": [357]},
+    {"caller": "tests/test_toets_verslag.py::Schermen.test_langs_rapporten", "lines": [322]},
+    {"caller": "tests/test_toets_verslag.py::Schermen.test_meteen_zijn_resultaat", "lines": [347]}
    ]
   },
   {

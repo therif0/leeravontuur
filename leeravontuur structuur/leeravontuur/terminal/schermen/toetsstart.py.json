@@ -3,17 +3,25 @@
  "path": "leeravontuur/terminal/schermen/toetsstart.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 151,
- "source_sha256": "e391568f770b77878d4fe1cb5b17e8e18a3297ab5529fa2fe9b8de63bec26a37",
+ "lines": 174,
+ "source_sha256": "dba5902000fc68dc879956b04afa90f363a35b96a2b864646b4fb8ec3bbc634f",
  "purpose": "A child opens a test: begin, prepare, go on, or hear that it is handed in.",
  "details": "Follows the table De toets starten in werk/toetsen.md.",
  "module_docstring": "Een kind opent een toets (werk/toetsen.md, \"De toets starten\" en \"Toezicht\"): beginnen, klaarzetten, verdergaan, inleveren.",
  "imports": [
   {
+   "module": "leeravontuur.kern",
+   "names": ["punten"],
+   "alias": null,
+   "line": 3,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/punten.py"],
+   "internal": true
+  },
+  {
    "module": "leeravontuur.kern.bewaarvorm",
    "names": ["Onleesbaar"],
    "alias": null,
-   "line": 3,
+   "line": 4,
    "resolves_to": ["leeravontuur/kern/bewaarvorm.py"],
    "internal": true
   },
@@ -21,7 +29,7 @@
    "module": "leeravontuur.kern.toetsen",
    "names": ["afname"],
    "alias": null,
-   "line": 4,
+   "line": 5,
    "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/afname.py"],
    "internal": true
   },
@@ -29,7 +37,7 @@
    "module": "leeravontuur.kern.toetsen",
    "names": ["matrijs"],
    "alias": null,
-   "line": 5,
+   "line": 6,
    "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/matrijs.py"],
    "internal": true
   },
@@ -37,15 +45,23 @@
    "module": "leeravontuur.kern.toetsen",
    "names": ["publicatie"],
    "alias": null,
-   "line": 6,
+   "line": 7,
    "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/publicatie.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["resultaat"],
+   "alias": null,
+   "line": 8,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/resultaat.py"],
    "internal": true
   },
   {
    "module": "leeravontuur.terminal",
    "names": ["digitaal", "vak"],
    "alias": null,
-   "line": 7,
+   "line": 9,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/digitaal.py", "leeravontuur/terminal/vak.py"],
    "internal": true
   },
@@ -53,7 +69,7 @@
    "module": "leeravontuur.terminal.scherm",
    "names": ["ENTER", "ENTER_TOETS", "ESC"],
    "alias": null,
-   "line": 8,
+   "line": 10,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   },
@@ -61,7 +77,7 @@
    "module": "leeravontuur.terminal.toezicht",
    "names": ["Toezicht", "grote_klok", "uur"],
    "alias": null,
-   "line": 9,
+   "line": 11,
    "resolves_to": ["leeravontuur/terminal/toezicht.py"],
    "internal": true
   },
@@ -69,30 +85,38 @@
    "module": "leeravontuur.terminal.toetsoefenaar",
    "names": ["ToetsOefenaar"],
    "alias": null,
-   "line": 10,
+   "line": 12,
    "resolves_to": ["leeravontuur/terminal/toetsoefenaar.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.schermen.toetsverslag",
+   "names": ["voor_het_kind"],
+   "alias": null,
+   "line": 13,
+   "resolves_to": ["leeravontuur/terminal/schermen/toetsverslag.py"],
    "internal": true
   }
  ],
  "imported_by": ["leeravontuur/terminal/schermen/toetsdeur.py", "tests/test_toets_toezicht.py"],
  "module_calls": [],
  "constants": [
-  {"name": "BREED", "line": 12, "value_type": "Constant", "value_preview": "66", "explanation": ""}
+  {"name": "BREED", "line": 15, "value_type": "Constant", "value_preview": "66", "explanation": ""}
  ],
  "registries": [],
  "classes": [
   {
    "name": "ToetsStart",
    "qualname": "ToetsStart",
-   "lines": [15, 151],
+   "lines": [18, 174],
    "bases": [],
    "decorators": [],
    "docstring": "",
    "explanation": "Opening a test.",
    "attributes": [
-    {"name": "matrijs", "line": 18, "scope": "instance", "value_preview": null},
-    {"name": "kr", "line": 19, "scope": "instance", "value_preview": null},
-    {"name": "toezicht", "line": 20, "scope": "instance", "value_preview": null}
+    {"name": "matrijs", "line": 21, "scope": "instance", "value_preview": null},
+    {"name": "kr", "line": 22, "scope": "instance", "value_preview": null},
+    {"name": "toezicht", "line": 23, "scope": "instance", "value_preview": null}
    ],
    "instantiated_by": [
     {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::kind_toets", "lines": [49]},
@@ -107,7 +131,7 @@
      "name": "__init__",
      "qualname": "ToetsStart.__init__",
      "kind": "method",
-     "lines": [16, 20],
+     "lines": [19, 23],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "app", "kind": "positional", "default": null, "annotation": null},
@@ -118,7 +142,7 @@
      "docstring": "",
      "explanation": "For one published test.",
      "calls": [
-      {"target": "leeravontuur/terminal/toezicht.py::Toezicht.__init__", "lines": [20]}
+      {"target": "leeravontuur/terminal/toezicht.py::Toezicht.__init__", "lines": [23]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -136,7 +160,7 @@
      "name": "open",
      "qualname": "ToetsStart.open",
      "kind": "method",
-     "lines": [22, 35],
+     "lines": [25, 43],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -145,17 +169,20 @@
      "docstring": "True als de toets nu ingeleverd is.",
      "explanation": "The whole visit; True when handed in.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.laad", "lines": [25]},
-      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.begin", "lines": [30]},
-      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.klaar", "lines": [35]},
-      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.melding", "lines": [27, 29]},
-      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.verder", "lines": [30]},
-      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.__init__", "lines": [33]}
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.laad", "lines": [28]},
+      {"target": "leeravontuur/kern/toetsen/afname.py::laatste_poging", "lines": [29]},
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.__init__", "lines": [33]},
+      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.begin", "lines": [36, 38]},
+      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.ingeleverd", "lines": [35]},
+      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.klaar", "lines": [43]},
+      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.melding", "lines": [31]},
+      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.verder", "lines": [38]},
+      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.__init__", "lines": [41]}
      ],
      "unresolved_calls": [
       {
        "expr": "ToetsOefenaar(self.app, af, self.toezicht).maak",
-       "lines": [33],
+       "lines": [41],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -173,7 +200,7 @@
      "name": "limiet",
      "qualname": "ToetsStart.limiet",
      "kind": "property",
-     "lines": [40, 41],
+     "lines": [48, 49],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -191,25 +218,27 @@
      "name": "begin",
      "qualname": "ToetsStart.begin",
      "kind": "method",
-     "lines": [45, 60],
+     "lines": [53, 68],
      "params": [
-      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "poging", "kind": "positional", "default": "1", "annotation": null},
+      {"name": "waarom", "kind": "positional", "default": "''", "annotation": null}
      ],
      "returns": null,
      "decorators": [],
-     "docstring": "Het startscherm. Geeft de nieuwe Afname, of None bij Esc.",
+     "docstring": "Het startscherm. Geeft de nieuwe Afname, of None bij Esc. waarom = de reden van een nieuwe poging.",
      "explanation": "Start screen and rules; the new attempt or None.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.nieuw", "lines": [59]},
-      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.laat", "lines": [55]},
-      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.startscherm", "lines": [48]},
-      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.vroeg", "lines": [55]},
-      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.keuzes", "lines": [59]}
+      {"target": "leeravontuur/kern/toetsen/afname.py::Afname.nieuw", "lines": [67]},
+      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.laat", "lines": [63]},
+      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.startscherm", "lines": [56]},
+      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.vroeg", "lines": [63]},
+      {"target": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.keuzes", "lines": [67]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.p.start",
-       "lines": [47, 50],
+       "lines": [55, 58],
        "candidates": [
         "leeravontuur/kern/toetsen/publicatie.py::Publicatie.start",
         "leeravontuur/terminal/app.py::App.start",
@@ -219,22 +248,25 @@
       },
       {
        "expr": "self.toezicht.mag",
-       "lines": [52],
-       "candidates": ["leeravontuur/terminal/toezicht.py::Toezicht.mag"],
-       "candidates_count": 1
+       "lines": [60],
+       "candidates": [
+        "leeravontuur/terminal/resultaatoefenaar.py::ResultaatOefenaar.mag",
+        "leeravontuur/terminal/toezicht.py::Toezicht.mag"
+       ],
+       "candidates_count": 2
       }
      ],
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [30]}
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [36, 38]}
      ]
     },
     {
      "name": "startscherm",
      "qualname": "ToetsStart.startscherm",
      "kind": "method",
-     "lines": [62, 84],
+     "lines": [70, 92],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "stand", "kind": "positional", "default": null, "annotation": null}
@@ -244,15 +276,15 @@
      "docstring": "",
      "explanation": "Title, child and the big clock.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.regels", "lines": [71]},
-      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.startscherm", "lines": [84]},
-      {"target": "leeravontuur/terminal/toezicht.py::grote_klok", "lines": [75]},
-      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [74]}
+      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.regels", "lines": [79]},
+      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.startscherm", "lines": [92]},
+      {"target": "leeravontuur/terminal/toezicht.py::grote_klok", "lines": [83]},
+      {"target": "leeravontuur/terminal/vak.py::teken", "lines": [82]}
      ],
      "unresolved_calls": [
       {
        "expr": "s.cursor",
-       "lines": [68],
+       "lines": [76],
        "candidates": [
         "leeravontuur/kern/datumveld.py::DatumVeld.cursor",
         "leeravontuur/terminal/invoer.py::_Meetvlak.cursor",
@@ -262,7 +294,7 @@
       },
       {
        "expr": "s.maat",
-       "lines": [70],
+       "lines": [78],
        "candidates": [
         "leeravontuur/terminal/invoer.py::_Meetvlak.maat",
         "leeravontuur/terminal/scherm.py::Scherm.maat",
@@ -272,7 +304,7 @@
       },
       {
        "expr": "s.nieuw",
-       "lines": [69],
+       "lines": [77],
        "candidates": [
         "leeravontuur/kern/lopend.py::Lopend.nieuw",
         "leeravontuur/kern/toetsen/afname.py::Afname.nieuw",
@@ -282,20 +314,20 @@
       },
       {
        "expr": "s.put",
-       "lines": [77],
+       "lines": [85],
        "candidates": ["leeravontuur/terminal/invoer.py::_Meetvlak.put", "leeravontuur/terminal/scherm.py::Scherm.put"],
        "candidates_count": 2
       },
       {
        "expr": "s.te_klein",
-       "lines": [66],
+       "lines": [74],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.te_klein"],
        "candidates_count": 1
       },
-      {"expr": "s.toets", "lines": [78], "candidates": [], "candidates_count": 27},
+      {"expr": "s.toets", "lines": [86], "candidates": [], "candidates_count": 27},
       {
        "expr": "self.p.start",
-       "lines": [83, 84],
+       "lines": [91, 92],
        "candidates": [
         "leeravontuur/kern/toetsen/publicatie.py::Publicatie.start",
         "leeravontuur/terminal/app.py::App.start",
@@ -307,15 +339,15 @@
      "external_calls": ["enumerate", "len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.begin", "lines": [48]},
-      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.startscherm", "lines": [84]}
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.begin", "lines": [56]},
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.startscherm", "lines": [92]}
      ]
     },
     {
      "name": "regels",
      "qualname": "ToetsStart.regels",
      "kind": "method",
-     "lines": [86, 94],
+     "lines": [94, 102],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "stand", "kind": "positional", "default": null, "annotation": null}
@@ -325,21 +357,21 @@
      "docstring": "",
      "explanation": "The lines of the start screen.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/publicatie.py::moment", "lines": [91, 93]},
-      {"target": "leeravontuur/terminal/toezicht.py::uur", "lines": [91, 93]}
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::moment", "lines": [99, 101]},
+      {"target": "leeravontuur/terminal/toezicht.py::uur", "lines": [99, 101]}
      ],
      "unresolved_calls": [],
      "external_calls": ["len"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.startscherm", "lines": [71]}
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.startscherm", "lines": [79]}
      ]
     },
     {
      "name": "vroeg",
      "qualname": "ToetsStart.vroeg",
      "kind": "method",
-     "lines": [96, 106],
+     "lines": [104, 114],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -348,13 +380,13 @@
      "docstring": "Te vroeg: (limiet, reden) om te beginnen, of None.",
      "explanation": "Too early: prepare or start now.",
      "calls": [
-      {"target": "leeravontuur/kern/toetsen/publicatie.py::moment", "lines": [101]},
-      {"target": "leeravontuur/terminal/toezicht.py::uur", "lines": [103]}
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::moment", "lines": [109]},
+      {"target": "leeravontuur/terminal/toezicht.py::uur", "lines": [111]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.s.menu",
-       "lines": [102],
+       "lines": [110],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -363,13 +395,13 @@
       },
       {
        "expr": "self.toezicht.aftellen",
-       "lines": [104],
+       "lines": [112],
        "candidates": ["leeravontuur/terminal/toezicht.py::Toezicht.aftellen"],
        "candidates_count": 1
       },
       {
        "expr": "self.toezicht.mag_met_reden",
-       "lines": [98],
+       "lines": [106],
        "candidates": ["leeravontuur/terminal/toezicht.py::Toezicht.mag_met_reden"],
        "candidates_count": 1
       }
@@ -377,14 +409,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.begin", "lines": [55]}
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.begin", "lines": [63]}
      ]
     },
     {
      "name": "laat",
      "qualname": "ToetsStart.laat",
      "kind": "method",
-     "lines": [108, 118],
+     "lines": [116, 126],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -396,13 +428,13 @@
      "unresolved_calls": [
       {
        "expr": "self.p.nog_met_de_klas",
-       "lines": [113],
+       "lines": [121],
        "candidates": ["leeravontuur/kern/toetsen/publicatie.py::Publicatie.nog_met_de_klas"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.menu",
-       "lines": [116],
+       "lines": [124],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -411,7 +443,7 @@
       },
       {
        "expr": "self.toezicht.mag_met_reden",
-       "lines": [110],
+       "lines": [118],
        "candidates": ["leeravontuur/terminal/toezicht.py::Toezicht.mag_met_reden"],
        "candidates_count": 1
       }
@@ -419,14 +451,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.begin", "lines": [55]}
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.begin", "lines": [63]}
      ]
     },
     {
      "name": "verder",
      "qualname": "ToetsStart.verder",
      "kind": "method",
-     "lines": [122, 138],
+     "lines": [130, 146],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "af", "kind": "positional", "default": null, "annotation": null}
@@ -439,7 +471,7 @@
      "unresolved_calls": [
       {
        "expr": "af.hervat",
-       "lines": [135],
+       "lines": [143],
        "candidates": [
         "leeravontuur/kern/toetsen/afname.py::Afname.hervat",
         "leeravontuur/terminal/schermen/eenheden.py::MatenOefenaar.hervat"
@@ -448,19 +480,19 @@
       },
       {
        "expr": "af.lever_in",
-       "lines": [137],
+       "lines": [145],
        "candidates": ["leeravontuur/kern/toetsen/afname.py::Afname.lever_in"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.lezer",
-       "lines": [124],
+       "lines": [132],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
        "candidates_count": 1
       },
       {
        "expr": "self.s.menu",
-       "lines": [130],
+       "lines": [138],
        "candidates": [
         "leeravontuur/terminal/scherm.py::Scherm.menu",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -469,7 +501,7 @@
       },
       {
        "expr": "self.toezicht.mag_met_reden",
-       "lines": [127],
+       "lines": [135],
        "candidates": ["leeravontuur/terminal/toezicht.py::Toezicht.mag_met_reden"],
        "candidates_count": 1
       }
@@ -477,14 +509,14 @@
      "external_calls": [],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [30]}
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [38]}
      ]
     },
     {
      "name": "klaar",
      "qualname": "ToetsStart.klaar",
      "kind": "method",
-     "lines": [142, 146],
+     "lines": [150, 162],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "af", "kind": "positional", "default": null, "annotation": null}
@@ -494,7 +526,40 @@
      "docstring": "",
      "explanation": "Handed in.",
      "calls": [
-      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.melding", "lines": [145]}
+      {"target": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.__init__", "lines": [156]},
+      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.melding", "lines": [158, 161]},
+      {"target": "leeravontuur/terminal/schermen/toetsverslag.py::voor_het_kind", "lines": [159]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "r.geef_vrij",
+       "lines": [157],
+       "candidates": ["leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [43]}
+     ]
+    },
+    {
+     "name": "ingeleverd",
+     "qualname": "ToetsStart.ingeleverd",
+     "kind": "method",
+     "lines": [164, 169],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "r", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De toets nog eens openen: het resultaat, als de leraar het vrijgaf.",
+     "explanation": "Opened again: the result if released.",
+     "calls": [
+      {"target": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.melding", "lines": [167]},
+      {"target": "leeravontuur/terminal/schermen/toetsverslag.py::voor_het_kind", "lines": [168]}
      ],
      "unresolved_calls": [],
      "external_calls": [],
@@ -507,7 +572,7 @@
      "name": "melding",
      "qualname": "ToetsStart.melding",
      "kind": "method",
-     "lines": [148, 151],
+     "lines": [171, 174],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "regels", "kind": "positional", "default": null, "annotation": null}
@@ -520,7 +585,7 @@
      "unresolved_calls": [
       {
        "expr": "self.s.lezer",
-       "lines": [149],
+       "lines": [172],
        "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
        "candidates_count": 1
       }
@@ -528,8 +593,9 @@
      "external_calls": ["enumerate"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.klaar", "lines": [145]},
-      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [27, 29]}
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.ingeleverd", "lines": [167]},
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.klaar", "lines": [158, 161]},
+      {"caller": "leeravontuur/terminal/schermen/toetsstart.py::ToetsStart.open", "lines": [31]}
      ]
     }
    ]

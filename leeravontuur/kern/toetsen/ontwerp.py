@@ -47,6 +47,7 @@ class Ontwerp:
     van: str = ""
     tot: str = ""
     variant_van: str = ""         # een variant B: het ID van de eerste toets
+    meteen: bool = False          # ziet het kind zijn resultaat meteen na het inleveren?
     gemaakt: str = ""
 
     # ---- bewaren ----
@@ -206,7 +207,7 @@ class Ontwerp:
 
     def publiceer(self, opslag):
         """De Publicatie. Het ontwerp is dan weg."""
-        p = PB.Publicatie(self.af(), self.van, self.tot, gemaakt=klok.iso(), variant_van=self.variant_van)
+        p = PB.Publicatie(self.af(), self.van, self.tot, gemaakt=klok.iso(), variant_van=self.variant_van, meteen=self.meteen)
         with opslag.samen():
             PB.bewaar(opslag, p)
             self.wis(opslag)
@@ -222,7 +223,7 @@ def nieuw(soort="toets", leerjaar="5", **velden):
 
 def _van(publicatie, **velden):
     m = publicatie.toets.matrijs
-    return nieuw(m.soort, m.leerjaar, regels=m.regels, limiet=m.limiet, eigen_limiet=True, **velden)
+    return nieuw(m.soort, m.leerjaar, regels=m.regels, limiet=m.limiet, eigen_limiet=True, meteen=publicatie.meteen, **velden)
 
 
 def kopie(publicatie, titel):

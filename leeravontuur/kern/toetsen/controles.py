@@ -109,12 +109,15 @@ def _geoefend(regels, kinderen):
                           "oefende", "oefenden", "nog niet.")
 
 
+def groep_van(matrijs, regel):
+    return regel.domein if matrijs.soort == "examen" and regel.domein else M.naam(regel)
+
+
 def groepen(matrijs, toets=None):
     """[(naam, losse vragen, [vragen per tekst])] waarover de toets iets zegt: per onderwerp (examen: per domein)."""
     uit = {}
     for i, r in enumerate(matrijs.regels):
-        wie = r.domein if matrijs.soort == "examen" and r.domein else M.naam(r)
-        los, per_tekst = uit.setdefault(wie, ([], []))
+        los, per_tekst = uit.setdefault(groep_van(matrijs, r), ([], []))
         if toets:
             for s in toets.stukken:
                 if s.regel == i:

@@ -3,6 +3,7 @@
 import unittest
 from types import SimpleNamespace
 
+from leeravontuur.kern import reeks
 from leeravontuur.terminal import werkwijze as OE
 from leeravontuur.terminal.stappenhulp import StappenHulp
 
@@ -16,10 +17,10 @@ class TestInvoerObjecten(unittest.TestCase):
     def test_vraagtekst(self):
         def v(tekst, invoer):
             return SimpleNamespace(tekst=tekst, invoer=invoer)
-        self.assertEqual(OE.vraagtekst(v("7 × 8 =", "getal")), "7 × 8 = ?")
-        self.assertEqual(OE.vraagtekst(v("Hoeveel kost het?", "vraagstuk")), "Hoeveel kost het?")
-        self.assertEqual(OE.vraagtekst(v("De juf geeft een boek.", "zinsdelen")), "De juf geeft een boek.")
-        self.assertEqual(OE.vraagtekst(v("Gisteren ___ Noor.", "werkwoord")), "Gisteren ___ Noor.")
+        self.assertEqual(reeks.vraagtekst(v("7 × 8 =", "getal")), "7 × 8 = ?")
+        self.assertEqual(reeks.vraagtekst(v("Hoeveel kost het?", "vraagstuk")), "Hoeveel kost het?")
+        self.assertEqual(reeks.vraagtekst(v("De juf geeft een boek.", "zinsdelen")), "De juf geeft een boek.")
+        self.assertEqual(reeks.vraagtekst(v("Gisteren ___ Noor.", "werkwoord")), "Gisteren ___ Noor.")
 
     def test_stappenhulp_tips_en_spiekbrief(self):
         h = StappenHulp()

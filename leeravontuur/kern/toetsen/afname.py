@@ -14,11 +14,13 @@ import time
 
 from ... import VERSIE
 from .. import klok
+from .. import punten as P
 from ..bewaarvorm import Onleesbaar, pak, pak_uit
 from . import matrijs as M
 from . import recept
 
 AFNAME, VRAAG = "afname", "toetsvraag"   # het begin van de sleutels in `algemeen`
+TOETSPUNTEN = "toets"                    # het begin van de sleutel in het puntenlogboek
 BEZIG, INGELEVERD = "bezig", "ingeleverd"
 INGEVULD, OVERGESLAGEN, NIET_GEZIEN = "ingevuld", "overgeslagen", "niet gezien"
 # wat er gebeurde, voor de tijdlijn: elk {"wat", "uur"} en soms "reden" en "duur" (seconden)
@@ -231,9 +233,26 @@ class Afname:
 
     def lever_in(self, wat=INGELEVERD_ZELF, reden=""):
         """Klaar: het kind levert in, de tijd is om, of de leraar sluit af."""
-        self._viel_stil()
-        self.staat, self.einde = INGELEVERD, klok.iso()
-        self.meld(wat, reden)
+        with self.opslag.samen():
+            if wat == AFGESLOTEN:   # de leraar, zonder dat het kind eerst weer begon
+                self._viel_stil()
+            self.staat, self.einde = INGELEVERD, klok.iso()
+            self.meld(wat, reden)
+            if self.verdient_punten:
+                self.opslag.punten_bij(self.kind_id, P.BONUS_TOETS, f"toets ingeleverd: {self.toets.matrijs.titel}", self._beloning)
+
+    @property
+    def _beloning(self):
+        return f"{TOETSPUNTEN}:{self.id}"
+
+    @property
+    def verdient_punten(self):
+        """Punten voor het inleveren, nooit voor de score: minstens de helft is ingevuld, en één keer per toets."""
+        return 2 * len(self.leeg()) <= self.aantal and not self.kreeg_punten
+
+    @property
+    def kreeg_punten(self):
+        return bool(self.opslag.punten_dagen(self.kind_id, self._beloning, "", "9"))
 
     # ---- toezicht: de tijd en wat er gebeurde ----
 
@@ -280,6 +299,17 @@ class Afname:
         self.bewaar()
 
 
+def pogingen(opslag, id_):
+    """[(kind-id, poging)] van elk kind dat deze toets begon."""
+    delen = [k.split(":") for k, _ in opslag.algemeen_met(f"{AFNAME}:")]
+    return [(kind_id, int(poging)) for _, kind_id, toets, poging in delen if toets == id_]
+
+
 def van_toets(opslag, id_):
     """De ids van de kinderen die deze toets begonnen."""
-    return {k.split(":")[1] for k, _ in opslag.algemeen_met(f"{AFNAME}:") if k.split(":")[2] == id_}
+    return {kind_id for kind_id, _ in pogingen(opslag, id_)}
+
+
+def laatste_poging(opslag, kind_id, id_):
+    """De hoogste poging van dit kind (1 als het nog niet begon)."""
+    return max((int(k.rsplit(":", 1)[1]) for k, _ in opslag.algemeen_met(f"{AFNAME}:{kind_id}:{id_}:")), default=1)

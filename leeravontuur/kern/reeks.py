@@ -16,9 +16,12 @@ from datetime import date
 from dataclasses import dataclass, field, replace
 
 from . import catalogus, herhaling, klok, selectie  # noqa: F401 (catalogus: alle onderwerpen geladen)
+from .frans import taalniveau as FT
 from .onderwerp import ONDERWERPEN
 from .wiskunde import eenheden as E
 
+# de zin zelf is de vraag ("Gisteren ___ Noor."), of ze heeft al een vraagteken ("3 km = ? m"): geen " ?" erachter
+HELE_VRAAG = ("eenheid", "tabel", "leestekst", "leestekst_zin", "zinsdelen", "woordsoorten", "werkwoord", "spellingstappen")
 GEMENGD_AANTAL = 20  # de ontwikkelaar, 7/11
 DOMEIN_AANTAL = 10   # Gemengd in het menu van een domein (Taal › Spelling › Gemengd): een reeks van 10
 MAX_LANG = 3  # hoogstens zoveel lange vragen (vraagstuk, staartdeling) in een reeks
@@ -98,6 +101,15 @@ def vaardigheid_van(o, v):
     """Onder welke vaardigheid het antwoord op vraag v komt: die van het onderwerp, behalve bij een onderwerp dat
     vragen van een ander onderwerp tussen de zijne zet (Maten gemengd met Meten in het echt, 0.50)."""
     return o.vaardigheid_van(v) if hasattr(o, "vaardigheid_van") else o.id
+
+
+def vraagtekst(v):
+    """De vraag zoals ze in het rapport en in de databank staat: '7 × 8 = ?'. Een vraagstuk eindigt zelf al op een vraagteken; bij
+    HELE_VRAAG is de tekst de vraag."""
+    tekst = FT.vaste_tekst(v)   # Frans (#180): de vraag op het niveau, ook als F4 nu het Nederlands toont
+    if (getattr(v, "data", None) or {}).get("zin_vraag"):   # de kern zegt het (F7): "Wat betekent:   J'ai un chat noir." is al een vraag
+        return tekst
+    return tekst if tekst.endswith("?") or v.invoer in HELE_VRAAG else tekst + " ?"   # de bewaarde vraag van de andere onderwerpen blijft
 
 
 def is_lang(vaardigheid):

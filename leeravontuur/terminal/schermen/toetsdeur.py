@@ -12,11 +12,11 @@ from ...kern.toetsen.recept import ID_LENGTE
 from .. import nakijkoefenaar as NO
 from ..scherm import TerugNaar
 from . import toetsbouwer as TB
+from . import toetsverslag as TV
 from .kinderen import kies_kind
 from .toetsstart import ToetsStart
 
 KR = [TB.HOOFD]
-PER_KEER = 8      # zoveel toetsen in de lijst; dan "Oudere toetsen"
 
 
 def open_deur(app, id_=""):
@@ -74,14 +74,17 @@ def leraar(app):
         n = len(ontwerpen) + len(toetsen)
         k = app.s.menu([*KR, "Voor de leraar"], "Toetsen voor de klas of voor thuis",
                        [("Nieuwe toets", "in 6 stappen, je kan altijd terug"),
-                        ("Mijn toetsen", TB.hoeveel(n, "toets", "toetsen") if n else "")], start=1 if ontwerpen else 0,
+                        ("Mijn toetsen", TB.hoeveel(n, "toets", "toetsen") if n else ""),
+                        ("Resultaten", "wat de kinderen maakten: verbeteren en vrijgeven")], start=1 if ontwerpen else 0,
                        grijs=None if n else {1: "Je hebt nog geen toetsen."})
         if k is None:
             return
         if k == 0:
             bouw(app, nieuw_ontwerp(app))
-        else:
+        elif k == 1:
             mijn_toetsen(app)
+        else:
+            TV.toetsen(app, [*KR, "Resultaten"])
 
 
 def nieuw_ontwerp(app):
@@ -101,25 +104,16 @@ def bouw(app, ontwerp):
 
 def mijn_toetsen(app):
     """Alle toetsen en ontwerpen, de nieuwste eerst; de ontwerpen bovenaan."""
-    van = 0
+    n = 0
     while True:
         lijst = [*OW.alle(app.opslag), *PB.alle(app.opslag)]
         if not lijst:
             return
-        van = min(van, (len(lijst) - 1) // PER_KEER * PER_KEER)
-        nu = lijst[van:van + PER_KEER]
-        keuzes = [(titel(x), info(app, x)) for x in nu]
-        ouder, jonger = van + PER_KEER < len(lijst), van > 0
-        keuzes += [("Oudere toetsen", "")] * ouder + [("Nieuwere toetsen", "")] * jonger
-        k = app.s.menu([*KR, "Mijn toetsen"], "Kies een toets", keuzes, koppen={len(nu): ""} if len(keuzes) > len(nu) else None)
-        if k is None:
+        n = TV.uit_lijst(app, [*KR, "Mijn toetsen"], "Kies een toets", lijst, lambda x: (titel(x), info(app, x)), n,
+                         "Oudere toetsen", "Nieuwere toetsen")
+        if n is None:
             return
-        if k >= len(nu):
-            van += PER_KEER if ouder and k == len(nu) else -PER_KEER
-        elif isinstance(nu[k], OW.Ontwerp):
-            een_ontwerp(app, nu[k])
-        else:
-            een_toets(app, nu[k])
+        (een_ontwerp if isinstance(lijst[n], OW.Ontwerp) else een_toets)(app, lijst[n])
 
 
 def titel(x):
@@ -147,14 +141,15 @@ def een_toets(app, p):
     kr = [*KR, "Mijn toetsen", PB.naam(p)]
     while True:
         begonnen = len(AF.van_toets(app.opslag, p.id))
-        keuzes = [("Vragen en oplossingen", "wat de kinderen krijgen", bekijk),
+        keuzes = [("Resultaten", TV.toets_info(app, p).split(" · ")[-1], resultaten)] * bool(begonnen) + [
+                  ("Vragen en oplossingen", "wat de kinderen krijgen", bekijk),
                   ("Wanneer", TB.venster(p.van, p.tot), wanneer),
                   ("Proefrit", "maak ze zelf; er wordt niets bewaard", proefrit),
                   ("Variant B", "zelfde onderwerpen, andere vragen: voor wie ziek was of ernaast zit", variant_b),
                   ("Kopie maken", "om iets te veranderen: een nieuwe toets met een eigen ID", kopie),
                   ("Wissen", "", wis)]
         if p.variant_van:
-            keuzes.pop(3)
+            keuzes.pop(-3)
         k = app.s.menu(kr, f"{PB.naam(p)}  ·  ID {p.id}", [x[:2] for x in keuzes],
                        grijs={len(keuzes) - 1: "Er begonnen al kinderen aan: hun werk blijft bewaard."} if begonnen else None)
         if k is None:
@@ -174,6 +169,11 @@ def bekijk(app, kr, p):
         wat, nr = NO.NakijkOefenaar(app, kr, p.toets, lambda: alle, lambda _: None, wissel=False, haal_weg=False).toon(nr)
         if wat:
             return p
+
+
+def resultaten(app, kr, p):
+    TV.een_toets(app, [*kr, "Resultaten"], p)
+    return p
 
 
 def wanneer(app, kr, p):

@@ -25,7 +25,7 @@ from .schermen.reeksen import haal, maak_plaats
 from .tekst import klein
 from .taalvakken import TaalVakken
 from .vraagstukvakken import VraagstukVakken
-from .werkwijze import INVOER, REEKS, vraagtekst
+from .werkwijze import INVOER, REEKS
 
 
 BIJREEKS = ("fouten_opnieuw", "gelijkaardig")  # een reeks na een reeks
@@ -271,7 +271,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
             raise HerspeelFout
         self.laatste_d = d
         with self.app.opslag.samen():  # het antwoord, de punten, de herhaalbak en de stand van de reeks
-            ses.antwoord(v.sleutel, vraagtekst(v), buf.strip(), goed, d[0] if d else None, hulp=hulp, extra=extra,
+            ses.antwoord(v.sleutel, reeks.vraagtekst(v), buf.strip(), goed, d[0] if d else None, hulp=hulp, extra=extra,
                          verwacht=v.verwacht, vaardigheid=reeks.vaardigheid_van(o, v), leerjaar=v.leerjaar)
             pot = ses.punten
             if self.bij_antwoord:
@@ -693,7 +693,7 @@ class Oefenaar(OefenScherm, TaalVakken, VraagstukVakken, NogNiet):
     def fout_regels(i, r):
         """De regels bij een fout in het resultaat: de vraag, wat het kind schreef, de denkfout en de uitleg."""
         o, v = r["o"], r["v"]
-        regels = [(f"Vraag {i + 1}:  {vraagtekst(v)}", "bold")]
+        regels = [(f"Vraag {i + 1}:  {reeks.vraagtekst(v)}", "bold")]
         juist = getattr(v, "verwacht", None) or o.verwacht_tekst(v)
         regels.append((f"   ✘ Jij schreef: {r['antw'].strip()}    Juist is: {juist}", "fout"))
         d = r.get("d") or o.diagnose(v, o.lees_vraag(v, r["antw"]))

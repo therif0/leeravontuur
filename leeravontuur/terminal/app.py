@@ -33,6 +33,7 @@ from .schermen import instaptoets as IS
 from .schermen.instaptoets import aanbieden as instap_aanbieden
 from .schermen.onboarding import eerste_vragen, intussen_geleerd, vraag_geleerd, vraag_moeilijk
 from .schermen import reeksen as RS
+from .schermen.toetsverslag import nieuwe_resultaten
 from .tekst import klein
 from .venster import Klokvenster
 
@@ -248,6 +249,7 @@ class App:
                     self.log_kind()
                     self.voor_het_menu(eerste_vragen)  # één keer: "Wat heb je nog niet geleerd?" en "Wat vind je moeilijk?"
                     self.voor_het_menu(intussen_geleerd)  # om de 4 weken: wat het nog niet leerde
+                    self.voor_het_menu(nieuwe_resultaten)  # een toets die de leraar vrijgaf
                     self.voor_het_menu(instap_aanbieden)  # daarna één keer de instaptoets (vrijwillig)
                     with zonder_onderbreken(stopslot.heeft_slot(self.opslag, kind.id)):
                         self.hoofdmenu()

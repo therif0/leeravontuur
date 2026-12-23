@@ -15,6 +15,7 @@ import sqlite3
 import uuid
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, replace
+from datetime import datetime
 from pathlib import Path
 
 from . import instellingen as inst_mod
@@ -483,18 +484,20 @@ class Opslag:
 
     # ---- sessies en antwoorden -----------------------------------------------
 
-    def start_sessie(self, kind_id, modus, vaardigheid, leerjaar):
+    def start_sessie(self, kind_id, modus, vaardigheid, leerjaar, uur=None):
+        """uur = wanneer ze begon (ISO), als dat niet nu is: een toets telt pas mee na het vrijgeven."""
         sessie_id = _nieuw_id()
         self._schrijf("INSERT INTO sessies (id, kind_id, modus, vaardigheid, leerjaar, start) VALUES (?, ?, ?, ?, ?, ?)",
-                      (sessie_id, kind_id, modus, vaardigheid, leerjaar, klok.iso()))
+                      (sessie_id, kind_id, modus, vaardigheid, leerjaar, uur or klok.iso()))
         return sessie_id
 
-    def sluit_sessie(self, sessie_id):
-        self._schrijf("UPDATE sessies SET einde = ? WHERE id = ? AND einde IS NULL", (klok.iso(), sessie_id))
+    def sluit_sessie(self, sessie_id, uur=None):
+        self._schrijf("UPDATE sessies SET einde = ? WHERE id = ? AND einde IS NULL", (uur or klok.iso(), sessie_id))
 
     def bewaar_antwoord(self, sessie_id, kind_id, vaardigheid, leerjaar, modus, sleutel, vraag, gegeven, juist,
-                        diagnose=None, tijd_ms=0, hulp=False, extra=None, verwacht=None):
-        t = klok.nu()
+                        diagnose=None, tijd_ms=0, hulp=False, extra=None, verwacht=None, uur=None):
+        """uur = wanneer het kind antwoordde (ISO), als dat niet nu is."""
+        t = datetime.fromisoformat(uur) if uur else klok.nu()
         return self._schrijf(
             "INSERT INTO antwoorden (id, sessie_id, kind_id, tijdstip, dag, vaardigheid, leerjaar, modus, sleutel, "
             "vraag, gegeven, juist, diagnose, tijd_ms, hulp, extra, verwacht) "
@@ -789,7 +792,7 @@ class Opslag:
         self._schrijf("DELETE FROM opmerkingen WHERE kind_id = ?", (kind_id,))
         self.verwijder_algemeen(f"laatste_oefening:{kind_id}")
         for stuk in ("reeks", "stand", "vervallen", "badge", "teller", "schrijven", "winkeltijd",
-                     "afname", "toetsvraag"):   # lopend.py, badges.py, taal/zelf_schrijven.py, winkeltijd.py, toetsen/
+                     "afname", "toetsvraag", "toetsresultaat"):   # lopend.py, badges.py, taal/zelf_schrijven.py, winkeltijd.py, toetsen/
             for sleutel, _ in self.algemeen_met(f"{stuk}:{kind_id}:"):
                 self.verwijder_algemeen(sleutel)
         self._schrijf("DELETE FROM kinderen WHERE id = ?", (kind_id,))
