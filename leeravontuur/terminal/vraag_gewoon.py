@@ -29,6 +29,7 @@ from .scherm import ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .tekst import hint_regels, melding_regels, regels, uitleg_regels, vraag_regels
 from .werkwijze import ANTWOORD, EXTRA_TEKENS, GEEN_TWEEDE_KANS, INVOER, KLAD, KLAD_BREED, vak_lengte
 
+REGEL_NAKIJKEN = "regel nakijken"   # Enter in het klad
 RUSTIG = curses.KEY_F3  # Rustig: alleen Vraag, Antwoord en Klad (de keuze van het kind wordt onthouden)
 
 
@@ -84,7 +85,7 @@ class GewoneVraag:
                          ("Enter", "hier!", ENTER_TOETS)]
             else:
                 eerst = ([("Tab", "antwoord" if t.focus == KLAD else "klad", TAB)] if kb else []) + [
-                    ("Enter", "regel nakijken" if t.focus == KLAD else "controleren", ENTER_TOETS)]
+                    ("Enter", REGEL_NAKIJKEN if t.focus == KLAD else "controleren", ENTER_TOETS)]
             return eerst + ([("F1", tip_knop, HULP)] if self.hulp.tips else []) + [
                 ("Esc", "stoppen", ESC), ("F3", "alles tonen" if rustig else "rustig", RUSTIG)]
 

@@ -2,6 +2,14 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.27.0 — Een kind maakt een toets
+De tweede stap van overhoring, toets en examen: het scherm waarop een kind de toets maakt. Openen kan nog niet, dat komt met de volgende stappen.
+- **Dezelfde oefeningen, maar stil:** geen maatje, geen punten, geen tips en nergens een ✔ of ✘, ook niet in het klad.
+- **Vrij bladeren** met `PgUp` en `PgDn`, of met een klik op de balk bovenaan: ● ingevuld, ○ overgeslagen, · nog niet gezien. Overslaan mag, en een
+  antwoord verbeteren kan tot het inleveren.
+- **Na de laatste vraag een overzicht:** wat is nog leeg? Inleveren kan alleen daar.
+- **Niets gaat verloren:** gaat het venster dicht, dan staat elke vraag er weer precies zoals het kind ze achterliet.
+
 ## 1.26.0 — De motor voor een toets
 Nog niets te zien op het scherm: dit is de eerste stap van overhoring, toets en examen.
 - **Het programma kan zelf een toets samenstellen** uit de gekozen onderwerpen, met een voorstel voor het aantal vragen, het niveau en de tijd.

@@ -16,11 +16,12 @@ from ..kern import reeks
 from ..kern.frans import taalniveau as FT
 from ..kern.toetsen import afname as AF
 from ..kern.toetsen.matrijs import opsomming
+from ..kern.werkwijze import zonder_nakijken
 from . import vak
 from .indeling import Rechthoek, oefenscherm
 from .oefenaar import HerspeelFout, Oefenaar
 from .scherm import ENTER, ENTER_TOETS, ESC, HULP, NIET_GELEERD, NIETS, TAAL, TAB, teken_van
-from .vraag_gewoon import RUSTIG
+from .vraag_gewoon import REGEL_NAKIJKEN, RUSTIG
 from .werkwijze import INVOER, KLAD
 
 STIL_BREED = 60                       # zo breed is de vraag in het midden minstens
@@ -39,6 +40,7 @@ class ToetsOefenaar(Oefenaar):
         self.afname = afname
         self.hulp = reeks.Hulp.TOETS
         self.totaal = afname.aantal
+        self.enter_bewaart = True
         self.in_tekst = False     # een leestekst: bladeren PgUp en PgDn de tekst (True) of de vragen?
 
     # ---- de keuzes van het kind zelf blijven zoals ze zijn ----
@@ -99,9 +101,12 @@ class ToetsOefenaar(Oefenaar):
         obj = t.obj
         self.met_tekst = bool(getattr(obj, "leestekst", False))
         begin = obj.werk() if obj else None
+        if obj:
+            obj.al_bezig(af.staat_nu.tijd)
         while True:
             if s.te_klein():
                 continue
+            self.enter_bewaart = obj is None or obj.enter_bewaart
             s.nieuw(kr, self.toets_knoppen(knoppen()), kader=False)
             self.blad_zicht = {}
             if self._af_te_spelen:
@@ -167,8 +172,9 @@ class ToetsOefenaar(Oefenaar):
         for label, uitleg, actie in knoppen:
             if actie in (*UIT, ESC, curses.KEY_NPAGE):
                 continue
-            uit.append((label, "bewaren" if actie == ENTER_TOETS and uitleg != "regel nakijken" else
-                        uitleg.replace("nakijken", "klaar"), actie))
+            if actie == ENTER_TOETS and uitleg != REGEL_NAKIJKEN and self.enter_bewaart:
+                uitleg = "bewaren"
+            uit.append((label, zonder_nakijken(uitleg), actie))
         return self.met_taalknop(uit + [("Esc", "stoppen", ESC)])
 
     def vraag_titel(self, links, soort, nr, vrij, goed):

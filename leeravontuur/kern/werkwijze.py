@@ -152,6 +152,13 @@ VRAAGSTUK_HINTS = {
     "getal": "Typ je antwoord (een getal, met een komma) en druk Enter.",
     "getal_kort": "Typ je antwoord (een getal, met een komma), dan Enter.",  # met vakken: "↑ = Reken" erbij
 }
+
+
+def zonder_nakijken(hint):
+    """Een hint in een toets: daar kijkt Enter niets na."""
+    return hint.replace("nakijken", "klaar")
+
+
 VRAAGSTUK_ANDERE_STAP, VRAAGSTUK_NAAR_REKEN = " · ↑↓ = andere stap", " · ↑ = Reken"
 MEER_HULP = " Nog hulp nodig? Druk nog eens F1: de leerstof."  # na de laatste tip (#20)
 KORT_HULP = " Nog eens F1: de leerstof."  # na de hulp van een invoer-object

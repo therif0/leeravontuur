@@ -17,7 +17,7 @@ import curses
 import textwrap
 
 from ..kern.taal import woordsoorten as W
-from ..kern.werkwijze import KLEUR_EERST
+from ..kern.werkwijze import KLEUR_EERST, zonder_nakijken
 from .scherm import BACKSPACE, ENTER, ENTER_TOETS, ESC, HULP, TAB, teken_van
 from .stappenhulp import StappenHulp
 
@@ -271,7 +271,8 @@ class WoordsoortenInvoer(StappenHulp):
 
     def hint_tekst(self):
         if self.kleuren:
-            return "←→ woord · cijfer: woordsoort · Backspace: wis · Enter: nakijken"
+            hint = "←→ woord · cijfer: woordsoort · Backspace: wis · Enter: nakijken"
+            return zonder_nakijken(hint) if self.stil else hint
         return "←→ woord · Spatie: aan of uit · Enter: klaar"
 
     # ---- toetsen ------------------------------------------------------------------------------------

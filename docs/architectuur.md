@@ -264,8 +264,8 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
     krijgt het item een eigen id (`wiskunde.hoofdrekenen.door_elkaar`) en onthoudt Verder dat item via `menu`;
   - "fris houden" (`herhaling.FRIS_HOUDEN`, na `FRIS_DAGEN`) staat ook in het rapport.
 
-## Overhoring, toets en examen (de kern: `kern/toetsen/`, 1.26.0)
-Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md). Er zijn nog geen schermen: alleen de motor.
+## Overhoring, toets en examen (`kern/toetsen/`, sinds 1.26.0)
+Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md).
 - **Een toets hangt nooit af van wat een kind deed.** Alle toeval komt uit een startgetal: `matrijs.maak(regel, leerjaar, niveau, zaad)` geeft altijd
   dezelfde vraag. Een onderwerp gebruikt dus altijd de `rng` die het krijgt, nooit `random` zelf, en geen verzameling (`set`) waarvan de volgorde telt.
 - **`matrijs.py`**: een `Regel` = onderwerp (+ maat), aantal per niveau, punten, menu-id en domein; de kern krijgt die 2 laatste van wie het leerplan
@@ -280,6 +280,13 @@ Het plan en de keuzes staan in [`werk/toetsen.md`](../werk/toetsen.md). Er zijn 
 - **Een nieuw onderwerp doet vanzelf mee.** Is het een andere manier van meten (van buiten leren), zet dan `in_toets = False`.
 - **Verandert een versie een vraag**, dan wordt `test_oude_recepten` rood (`tests/oude_recepten.json`). Dat mag: zet het in de CHANGELOG en vul bij dat
   recept `anders_vanaf` in.
+- **Het kind maakt een toets** (1.27.0): `kern/toetsen/afname.py` bewaart, `terminal/toetsoefenaar.py` (een `Oefenaar`) toont. Alles staat in
+  `algemeen` (`toets:`, `afname:`, `toetsvraag:`); de gewone antwoorden, punten en herhaalvragen weten er niets van tot de leraar vrijgeeft.
+  - **De toetsen van het kind worden bewaard en opnieuw afgespeeld.** Zo staat elke soort vraag er weer zoals het kind ze achterliet, zonder eigen
+    code per soort. Tijdens het afspelen is `zet_alleen` waar: er wordt niets nagekeken of bewaard.
+  - **Stil** (`Hulp.TOETS`, `Plaats.stil`): geen teken van juist of fout. Een nieuw invoer-object dat tijdens de vraag iets nakijkt, laat dat weg in
+    `zet_stil()`. Neemt Enter waar de cursor staat, zet dan `cursor_is_keuze = True`: wie weggaat zonder te kiezen, koos niets.
+  - De aapjestest (`tests/test_toets_afname.py`) doet vanzelf elke nieuwe soort vraag mee.
 - **Het grote bewijs** (1000 toetsen per leerjaar): `LEERAVONTUUR_TOETSEN=1000 python3 -m unittest tests.test_toets_kern`.
 
 ## Taal

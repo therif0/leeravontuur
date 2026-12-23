@@ -8,9 +8,11 @@ import json
 import os
 import random
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
 from leeravontuur.kern import reeks
+from leeravontuur.kern.modellen import meerkeuze
 from leeravontuur.kern.onderwerp import ONDERWERPEN
 from leeravontuur.kern.opslag import Opslag
 from leeravontuur.kern.taal import woordsoorten as W
@@ -18,6 +20,7 @@ from leeravontuur.kern.taal import zinsontleding as Z
 from leeravontuur.kern.toetsen import afname as AF
 from leeravontuur.kern.toetsen import matrijs as M
 from leeravontuur.kern.toetsen import recept
+from leeravontuur.terminal import keuzes as K
 from leeravontuur.terminal import zinsdelen as ZD
 from leeravontuur.terminal.app import App
 from leeravontuur.terminal.nepscherm import NepScherm, ToetsenOp
@@ -26,7 +29,7 @@ from leeravontuur.terminal.toetsoefenaar import ToetsOefenaar
 
 KEER = int(os.environ.get("LEERAVONTUUR_AAP_RONDES", "1"))
 VORIGE, VOLGENDE = curses.KEY_PPAGE, curses.KEY_NPAGE
-VERKLAPT = ("✔", "✘", "Tip", "[F1]", "Leerstof", "in de pot", "Maatje", "[F5]", "[F3]", "F3 ")
+VERKLAPT = ("✔", "✘", "Tip", "[F1]", "Leerstof", "in de pot", "Maatje", "[F5]", "[F3]", "F3 ", "nakijken")
 OPTELLEN = "wiskunde.breuken.optellen"
 TAFELS = "wiskunde.hoofdrekenen.tafels"
 
@@ -270,6 +273,23 @@ class TestStil(Kind):
         self.maak(t, [" ", curses.KEY_RIGHT, " ", curses.KEY_DOWN, " "])
         for woord in ("niet nodig", "heb je", "wordt er gevraagd", "✔", " van 2", " van 3"):
             self.assertNotIn(woord, self.beeld.split("Gegeven:")[1])
+
+    def test_enter_heet_bewaren_waar_het_bewaart(self):
+        t = toets_van(M.Regel("wiskunde.vraagstukken.oplossen", ((1, 1),)))
+        self.maak(t, [])
+        self.assertIn("[Enter] ok", self.beeld)
+        for sleutel, woord in ((TAFELS, "[Enter] bewaren"), ("taal.woordsoorten.aanduiden", "[Enter] bewaren")):
+            self.maak(toets_van(M.Regel(sleutel, ((1, 1),))), [])
+            self.assertIn(woord, self.beeld)
+
+    def test_de_stippen_komen_niet_terug(self):
+        """Aantal schatten: de stippen verdwijnen na enkele seconden. Terugkomen toont ze niet opnieuw."""
+        v = SimpleNamespace(**meerkeuze(("20", "40"), "20", stippen=((0, 0), (1, 1)), verdwijn_na=5))
+        obj = K.MeerkeuzeInvoer(v, None)
+        obj.al_bezig(0)
+        self.assertFalse(obj.verborgen())
+        obj.al_bezig(5)
+        self.assertTrue(obj.verborgen())
 
     def test_het_oefenen_blijft_zoals_het_was(self):
         self.assertFalse(reeks.Hulp.EXAMEN.stil or reeks.Hulp.ALLES.stil)

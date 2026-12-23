@@ -4,6 +4,7 @@ honderdveld; de opties en de getallen komen uit de kern (kern/modellen.py: Meerk
 
 import curses
 import textwrap
+from datetime import timedelta
 
 from ..kern import klok
 from ..kern.modellen import LETTERS, juiste_opties, orden_tekst
@@ -47,6 +48,9 @@ class MeerkeuzeInvoer(_Object):
 
     def letters(self):
         return LETTERS[:len(self.m.opties)]
+
+    def al_bezig(self, seconden):   # de stippen blijven weg als het kind terugkomt
+        self.begin = klok.nu() - timedelta(seconds=seconden)
 
     def regels(self, uitslag=None):
         """[(tekst, rol, actie)] per rij: elke optie met haar letter, lange opties afgebroken."""

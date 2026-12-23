@@ -1,11 +1,12 @@
 # Toetsen: overhoring, toets en examen
 
-**Status:** in aanbouw (E1; "actie" op 23/12/2026, alleen voor E1). E2 en later wachten op een nieuwe "actie".
+**Status:** in aanbouw ("actie" op 23/12/2026 voor E1, en daarna voor alle volgende fasen: na elkaar, elk een eigen versie en pull request).
 
 ## Hervatten (na een compact: lees eerst dit)
-- **Nu:** E1 is gebouwd (1.26.0, branch `toetsen-e1`, `kern/toetsen/`): de pull request wacht op de ontwikkelaar.
-- **Wacht op de ontwikkelaar:** E1 nakijken en samenvoegen, daarna "actie" voor E2.
-- **Bewijs:** `python3 -m unittest tests.test_toets_kern`, en 1000 toetsen per leerjaar met `LEERAVONTUUR_TOETSEN=1000` ervoor.
+- **Klaar:** E1 (1.26.0, de kern) en E2 (1.27.0, branch `toetsen-e2`: het kind maakt een toets).
+- **Nu:** E3 (tijd en toezicht), branch `toetsen-e3` op `toetsen-e2`. Daarna E4 tot E9. E10 vraagt echte kinderen.
+- **Bewijs:** `python3 -m unittest tests.test_toets_kern`, en 1000 toetsen per leerjaar met `LEERAVONTUUR_TOETSEN=1000` ervoor. E2:
+  `tests.test_toets_afname`, lang met `LEERAVONTUUR_AAP_RONDES=20` ervoor.
 - **Valkuilen:** een toets hangt nooit af van wat een kind deed; het toeval komt altijd uit het startgetal, nooit uit `random` zelf.
 
 ## Waarom

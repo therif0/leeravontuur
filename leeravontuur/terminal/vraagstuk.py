@@ -9,7 +9,7 @@ Meteen antwoorden mag. Is dat fout, dan krijgt het kind één keer een hulpje en
 import curses
 
 from ..kern import verhaal as V
-from ..kern.werkwijze import KLAD_NAKIJKEN, LEEG, VRAAGSTUK_ANDERE_STAP, VRAAGSTUK_HINTS, VRAAGSTUK_NAAR_REKEN
+from ..kern.werkwijze import KLAD_NAKIJKEN, LEEG, VRAAGSTUK_ANDERE_STAP, VRAAGSTUK_HINTS, VRAAGSTUK_NAAR_REKEN, zonder_nakijken
 from ..kern.wiskunde import vraagstukken as VS
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .invoer import Plaats
@@ -72,6 +72,10 @@ class VraagstukInvoer(Plaats):
     def zet_stil(self):
         super().zet_stil()
         self.kb.stil = True
+
+    @property
+    def enter_bewaart(self):
+        return self.fase == CONTROLE
 
     def naar_antwoord(self):
         self.ga(CONTROLE)
@@ -247,7 +251,7 @@ class VraagstukInvoer(Plaats):
         hint = VRAAGSTUK_HINTS[self._hint()]
         if self.vakken and self.fase != LEES:  # de schermen met vakken: ↑↓ = een andere stap
             hint += VRAAGSTUK_ANDERE_STAP if self.fase < CONTROLE else VRAAGSTUK_NAAR_REKEN
-        return hint
+        return zonder_nakijken(hint) if self.stil else hint
 
     def _hint(self):
         """Welke hint: de sleutel in VRAAGSTUK_HINTS."""

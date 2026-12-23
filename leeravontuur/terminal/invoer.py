@@ -54,8 +54,13 @@ class Plaats:
     stil = False              # geen enkel teken van juist of fout tijdens de vraag
     cursor_is_keuze = False   # Enter neemt waar de cursor staat: wie zonder Enter weggaat, koos nog niets
 
+    enter_bewaart = True      # bewaart Enter nu het antwoord, of is het een tussenstap?
+
     def zet_stil(self):
         self.stil = True
+
+    def al_bezig(self, seconden):
+        """Zo lang was het kind al bezig met deze vraag, bij een vorig bezoek."""
 
     def naar_antwoord(self):
         """Het kind gaat weg zonder Enter: naar het vak waar Enter het antwoord neemt."""

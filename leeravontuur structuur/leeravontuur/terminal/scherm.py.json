@@ -124,6 +124,7 @@
   "leeravontuur/terminal/stappenhulp.py",
   "leeravontuur/terminal/taalvakken.py",
   "leeravontuur/terminal/tabel.py",
+  "leeravontuur/terminal/toetsoefenaar.py",
   "leeravontuur/terminal/vraag_gewoon.py",
   "leeravontuur/terminal/vraag_object.py",
   "leeravontuur/terminal/vraagstuk.py",
@@ -142,6 +143,7 @@
   "tests/test_pdca_wiskunde2.py",
   "tests/test_schermen.py",
   "tests/test_stabiliteit.py",
+  "tests/test_toets_afname.py",
   "tests/test_vakken.py",
   "tests/test_vraagstukken.py",
   "tests/test_w5_meten.py",
@@ -886,12 +888,13 @@
        "lines": [296],
        "candidates": [
         "leeravontuur/kern/lopend.py::Stand.bewaar",
+        "leeravontuur/kern/toetsen/afname.py::Afname.bewaar",
         "leeravontuur/kern/winkeltijd.py::Winkeltijd.bewaar",
         "leeravontuur/terminal/app.py::App.bewaar",
         "leeravontuur/terminal/schermen/schrijven.py::Schrijven.bewaar",
         "leeravontuur/terminal/vraagstuk.py::_MetTip.bewaar"
        ],
-       "candidates_count": 5
+       "candidates_count": 6
       }
      ],
      "external_calls": [],
@@ -978,14 +981,22 @@
       {
        "expr": "b.pauze",
        "lines": [340],
-       "candidates": ["leeravontuur/kern/sessie.py::Sessie.pauze", "leeravontuur/terminal/scherm.py::Scherm.pauze"],
-       "candidates_count": 2
+       "candidates": [
+        "leeravontuur/kern/sessie.py::Sessie.pauze",
+        "leeravontuur/kern/toetsen/afname.py::Afname.pauze",
+        "leeravontuur/terminal/scherm.py::Scherm.pauze"
+       ],
+       "candidates_count": 3
       },
       {
        "expr": "b.ses.pauze",
        "lines": [338],
-       "candidates": ["leeravontuur/kern/sessie.py::Sessie.pauze", "leeravontuur/terminal/scherm.py::Scherm.pauze"],
-       "candidates_count": 2
+       "candidates": [
+        "leeravontuur/kern/sessie.py::Sessie.pauze",
+        "leeravontuur/kern/toetsen/afname.py::Afname.pauze",
+        "leeravontuur/terminal/scherm.py::Scherm.pauze"
+       ],
+       "candidates_count": 3
       }
      ],
      "external_calls": [".melder", "list", "time.monotonic"],
@@ -1014,14 +1025,22 @@
       {
        "expr": "b.pauze",
        "lines": [363],
-       "candidates": ["leeravontuur/kern/sessie.py::Sessie.pauze", "leeravontuur/terminal/scherm.py::Scherm.pauze"],
-       "candidates_count": 2
+       "candidates": [
+        "leeravontuur/kern/sessie.py::Sessie.pauze",
+        "leeravontuur/kern/toetsen/afname.py::Afname.pauze",
+        "leeravontuur/terminal/scherm.py::Scherm.pauze"
+       ],
+       "candidates_count": 3
       },
       {
        "expr": "b.ses.pauze",
        "lines": [361],
-       "candidates": ["leeravontuur/kern/sessie.py::Sessie.pauze", "leeravontuur/terminal/scherm.py::Scherm.pauze"],
-       "candidates_count": 2
+       "candidates": [
+        "leeravontuur/kern/sessie.py::Sessie.pauze",
+        "leeravontuur/kern/toetsen/afname.py::Afname.pauze",
+        "leeravontuur/terminal/scherm.py::Scherm.pauze"
+       ],
+       "candidates_count": 3
       },
       {"expr": "b.tekst", "lines": [355], "candidates": [], "candidates_count": 45}
      ],
@@ -1091,12 +1110,13 @@
        "lines": [417],
        "candidates": [
         "leeravontuur/kern/lopend.py::Stand.bewaar",
+        "leeravontuur/kern/toetsen/afname.py::Afname.bewaar",
         "leeravontuur/kern/winkeltijd.py::Winkeltijd.bewaar",
         "leeravontuur/terminal/app.py::App.bewaar",
         "leeravontuur/terminal/schermen/schrijven.py::Schrijven.bewaar",
         "leeravontuur/terminal/vraagstuk.py::_MetTip.bewaar"
        ],
-       "candidates_count": 5
+       "candidates_count": 6
       },
       {"expr": "self.wekker.tekst", "lines": [416], "candidates": [], "candidates_count": 45},
       {
@@ -1763,9 +1783,9 @@
    "called_by": [
     {"caller": "leeravontuur/terminal/invultabel.py::FransTabelInvoer.toets", "lines": [223]},
     {"caller": "leeravontuur/terminal/invultabel.py::InvultabelInvoer.toets", "lines": [122]},
-    {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.toets", "lines": [125]},
+    {"caller": "leeravontuur/terminal/keuzes.py::MeerkeuzeInvoer.toets", "lines": [130]},
     {"caller": "leeravontuur/terminal/oefenaar.py::Oefenaar.vraag_lus", "lines": [250]},
-    {"caller": "leeravontuur/terminal/schatten.py::KeuzeInvoer.toets", "lines": [39]},
+    {"caller": "leeravontuur/terminal/schatten.py::KeuzeInvoer.toets", "lines": [40]},
     {"caller": "leeravontuur/terminal/scherm.py::Scherm.bewerk", "lines": [493]},
     {"caller": "leeravontuur/terminal/scherm.py::Scherm.invoer", "lines": [863]},
     {"caller": "leeravontuur/terminal/scherm.py::Scherm.menu", "lines": [631, 632]},
@@ -1773,13 +1793,14 @@
     {"caller": "leeravontuur/terminal/schermen/datumkeuze.py::kies_datum", "lines": [46]},
     {"caller": "leeravontuur/terminal/schermen/schrijven.py::Schrijven.typ", "lines": [144, 145]},
     {"caller": "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.speel", "lines": [103, 104]},
-    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.toets", "lines": [247, 264]},
-    {"caller": "leeravontuur/terminal/speurneus.py::SpeurInvoer.toets", "lines": [42]},
-    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag._stel_gewoon.toets", "lines": [138, 152]},
-    {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [276]},
+    {"caller": "leeravontuur/terminal/spellingstappen.py::SpellingInvoer.toets", "lines": [250, 267]},
+    {"caller": "leeravontuur/terminal/speurneus.py::SpeurInvoer.toets", "lines": [43]},
+    {"caller": "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.vraag_lus", "lines": [135]},
+    {"caller": "leeravontuur/terminal/vraag_gewoon.py::GewoneVraag._stel_gewoon.toets", "lines": [139, 153]},
+    {"caller": "leeravontuur/terminal/vraagstuk.py::VraagstukInvoer.toets", "lines": [293]},
     {"caller": "leeravontuur/terminal/werkwoord.py::WerkwoordInvoer.toets", "lines": [268, 287]},
-    {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.toets", "lines": [296]},
-    {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [320]},
+    {"caller": "leeravontuur/terminal/woordsoorten.py::WoordsoortenInvoer.toets", "lines": [306]},
+    {"caller": "leeravontuur/terminal/zinsdelen.py::ZinsdelenInvoer.toets", "lines": [330]},
     {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_linux_op_naam", "lines": [1160]},
     {"caller": "tests/test_schermen.py::TestNumeriekKlavier.test_tekens_en_enter", "lines": [1129]},
     {"caller": "tests/test_stabiliteit.py::TestToetsen.test_functietoetsen_typen_niets", "lines": [125, 126]}
