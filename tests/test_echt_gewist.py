@@ -62,6 +62,7 @@ class TestEchtGewist(OuderBasis):
 
     def wis(self, naam=NAAM):
         o = Opslag.open(self.pad)
+        self.open.append(o)
         nr = [k.naam for k in o.kinderen()].index(naam) + 1
         with mock.patch.object(lopend, "open_reeksen", return_value=[]):
             scherm, _ = self.speel([OK, str(len(o.kinderen()) + 2), *WW, OK, "3", str(nr), ("klik_op", ("kies", 9)), *naam, OK, OK, ESC, ESC, ESC, ESC], opslag=o)
