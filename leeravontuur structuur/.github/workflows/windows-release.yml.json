@@ -3,8 +3,8 @@
  "path": ".github/workflows/windows-release.yml",
  "kind": "config",
  "layer": "ci",
- "lines": 160,
- "source_sha256": "3af9ca9411425503f3b0b7bc6a467a910d4c5463d0590b405fd35f407c5181c4",
- "purpose": "GitHub Actions workflow that builds the Windows executable, tests it and attaches it to a release.",
- "details": "On a pull request that touches the program it builds and checks the bundle (job `bouwen`: version, tests via tests/ci.py, PyInstaller build, tools/windows_bundle_smoke.py, release notes via tools/release_notes.py, upload as an artifact). On a pushed v* tag or a manual run with a tag it also creates or updates the GitHub release with the bundle."
+ "lines": 63,
+ "source_sha256": "7a0f5888e02e5f793f79afb4933d8c10b23664546669415edd7b59315cfa621a",
+ "purpose": "GitHub Actions workflow for a release: tests everything first, then publishes.",
+ "details": "On a pushed v* tag or a manual run with a tag. Job controle calls tests.yml with level maximum on exactly that version; job publiceren then creates or updates the GitHub release with the Windows zip and the notes."
 }

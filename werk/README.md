@@ -67,6 +67,7 @@ Per vak een submap; wat bij geen vak hoort, staat direct in `afgewerkt/`. De opr
 | [pdca.md](afgewerkt/pdca.md) | 0.99.1–0.99.7: elke module nagekeken, de handleiding herschreven; het voorstel 1.0.0 werd [naar-1.0.md](afgewerkt/naar-1.0.md) |
 | [autonoom.md](afgewerkt/autonoom.md) | 12–16/12: het zelfstandige plan (heel Taal, heel Frans, de PDCA) terwijl de ontwikkelaar weg was |
 | [verkoopklaar.md](afgewerkt/verkoopklaar.md) | 1.2.0 (1.0.1–1.0.11): de eerste start, F12, Voor jou, de instaptoets, voorstellen, opmerkingen versturen, `--demo` |
+| [ci-niveaus.md](afgewerkt/ci-niveaus.md) | 23/12: de controle op GitHub in vier niveaus, volgens wat er veranderde |
 | [motivatie.md](afgewerkt/motivatie.md) | 1.4.0, 1.6.0 en 1.9.0: het dagdoel, de badges, achtergronden en huisdieren in de winkel |
 | [avatar-ouders.md](afgewerkt/avatar-ouders.md) | 1.4.0 en 1.19.0: de winkel na het dagdoel of dicht, en de klasstand voor alle kinderen |
 | [bladeren.md](afgewerkt/bladeren.md) | 1.4.2: overal per pagina lezen in plaats van scrollen |

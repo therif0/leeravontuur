@@ -1,11 +1,71 @@
 name: tests
 
+# Hoeveel er draait, hangt af van wat er veranderde: tests/ci_niveau.py kiest Geen, Documenten, Normaal of Maximum.
+# Het label ci-maximum op een pull request zet het met de hand hoger. Samenvoegen mag als "CI klaar" groen is.
 on:
   push:
+    branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_call:
+    inputs:
+      niveau:
+        description: Een vast niveau
+        required: true
+        type: string
+      ref:
+        description: Wat getest wordt
+        required: true
+        type: string
+      tag:
+        description: De tag van de uitgave
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+# een nieuwe push in een pull request stopt de oude run; op main en bij een uitgave loopt alles door
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
+  niveau:
+    name: Niveau kiezen
+    runs-on: ubuntu-latest
+    outputs:
+      niveau: ${{ steps.kies.outputs.niveau }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - id: kies
+        env:
+          VAST: ${{ inputs.niveau || (contains(github.event.pull_request.labels.*.name, 'ci-maximum') && 'maximum') || '' }}
+          BASIS: ${{ github.event.pull_request.base.sha || github.event.before }}
+          KOP: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 tests/ci_niveau.py --vast "$VAST" --basis "$BASIS" --kop "$KOP"
+
+  documenten:
+    name: Documenten
+    needs: niveau
+    if: needs.niveau.outputs.niveau == 'documenten'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Handleiding en releasetekst
+        run: |
+          python tests/ci.py test_handleiding test_release_notes
+          python tools/release_notes.py "$(python -c 'from leeravontuur import VERSIE; print(VERSIE)')" --uitvoermap "$RUNNER_TEMP/release-notes"
+
   tests:
+    needs: niveau
+    if: needs.niveau.outputs.niveau == 'normaal' || needs.niveau.outputs.niveau == 'maximum'
     strategy:
       fail-fast: false
       matrix:
@@ -14,6 +74,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
@@ -27,3 +89,43 @@ jobs:
         run: |
           python leeravontuur.py --versie
           python oefeningen.py --versie
+
+  windows:
+    name: Windows
+    needs: niveau
+    if: needs.niveau.outputs.niveau == 'normaal' || needs.niveau.outputs.niveau == 'maximum'
+    uses: ./.github/workflows/windows-bouwen.yml
+    with:
+      ref: ${{ inputs.ref }}
+      tag: ${{ inputs.tag }}
+      met_suite: ${{ needs.niveau.outputs.niveau == 'maximum' }}
+
+  aapjes:
+    name: Lange aapjestest
+    needs: niveau
+    if: needs.niveau.outputs.niveau == 'maximum'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Aapjes
+        env:
+          LEERAVONTUUR_AAP: "3000"
+          LEERAVONTUUR_AAP_SEEDS: "20"
+          LEERAVONTUUR_AAP_RONDES: "3"
+        run: python tests/ci.py test_stabiliteit
+
+  klaar:
+    name: CI klaar
+    needs: [niveau, documenten, tests, windows, aapjes]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: python3 tests/ci_niveau.py --klaar

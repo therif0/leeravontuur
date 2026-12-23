@@ -3,8 +3,8 @@
  "path": ".github/workflows/tests.yml",
  "kind": "config",
  "layer": "ci",
- "lines": 29,
- "source_sha256": "82e701acb5cdf05fbd30164d09be4f11db0d62a63ef07e6581499234d858e9c7",
- "purpose": "GitHub Actions workflow 'tests': runs the test suite on Linux, macOS and Windows with Python 3.10 and 3.14 on every push and pull request.",
- "details": "Steps: check out, set up Python, install requirements.txt, run `python tests/ci.py` (which reports failures as annotations; PYTHONIOENCODING=utf-8 so Dutch characters print on Windows), then check that `python leeravontuur.py --versie` and `python oefeningen.py --versie` start. fail-fast is off so every combination reports. The developer merges only when this is green."
+ "lines": 131,
+ "source_sha256": "7a4dcbdc1ba1d7a2b07c01d48497c1583ad04b1546b1c10ff5e10530feb433a0",
+ "purpose": "GitHub Actions workflow 'tests': runs as much as the change needs, in four levels.",
+ "details": "On every pull request and on a push to main; also called by windows-release.yml. Job niveau asks tests/ci_niveau.py for the level; documenten, tests (Linux and Windows, Python 3.10 and 3.14), windows (windows-bouwen.yml) and aapjes run when the level needs them; klaar ('CI klaar') is the only check that counts for merging. A new push stops the older run of the same pull request; the label ci-maximum forces the highest level."
 }

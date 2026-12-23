@@ -1,10 +1,10 @@
 {
  "schema": "leeravontuur-structuur/index/1",
- "based_on_commit": "9dc2d3f",
+ "based_on_commit": "4d7d3bb",
  "note": "Every tracked file of the repository (except this folder). 'explained: false' = generated or legal text, listed only.",
  "counts": {
-  "files": 859,
-  "explained": 676,
+  "files": 863,
+  "explained": 680,
   "not_explained": 183
  },
  "files": [
@@ -21,18 +21,27 @@
    "path": ".github/workflows/tests.yml",
    "kind": "config",
    "layer": "ci",
-   "lines": 29,
+   "lines": 131,
    "explained": true,
-   "purpose": "GitHub Actions workflow 'tests': runs the test suite on Linux, macOS and Windows with Python 3.10 and 3.14 on every push and pull request.",
+   "purpose": "GitHub Actions workflow 'tests': runs as much as the change needs, in four levels.",
    "counterpart": "leeravontuur structuur/.github/workflows/tests.yml.json"
+  },
+  {
+   "path": ".github/workflows/windows-bouwen.yml",
+   "kind": "config",
+   "layer": "ci",
+   "lines": 115,
+   "explained": true,
+   "purpose": "Reusable workflow that builds and checks the Windows version.",
+   "counterpart": "leeravontuur structuur/.github/workflows/windows-bouwen.yml.json"
   },
   {
    "path": ".github/workflows/windows-release.yml",
    "kind": "config",
    "layer": "ci",
-   "lines": 160,
+   "lines": 63,
    "explained": true,
-   "purpose": "GitHub Actions workflow that builds the Windows executable, tests it and attaches it to a release.",
+   "purpose": "GitHub Actions workflow for a release: tests everything first, then publishes.",
    "counterpart": "leeravontuur structuur/.github/workflows/windows-release.yml.json"
   },
   {
@@ -59,8 +68,11 @@
     "docs/handleiding/README.md",
     "docs/plan.md",
     "docs/testlijst.md",
+    "tests/ci_niveau.py",
+    "tests/test_ci_niveau.py",
     "tools/release_notes.py",
     "tools/uitgave.py",
+    "werk/afgewerkt/ci-niveaus.md",
     "werk/afgewerkt/schermen-inventaris.md"
    ],
    "words": 26497
@@ -69,7 +81,7 @@
    "path": "CLAUDE.md",
    "kind": "markdown",
    "layer": "root",
-   "lines": 124,
+   "lines": 125,
    "explained": true,
    "purpose": "The repository's instructions for whoever works on the code (Claude): goals, architecture rules, the golden rules, testing, how to work with the developer, release procedure, handbook rules and where plans live.",
    "counterpart": "leeravontuur structuur/CLAUDE.md.json",
@@ -81,8 +93,10 @@
     "docs/plan.md",
     "docs/taal.md",
     "docs/werkwijzen.md",
+    "tests/ci_niveau.py",
     "tests/test_architectuur.py",
     "tests/test_handleiding.py",
+    "werk/afgewerkt/ci-niveaus.md",
     "werk/afgewerkt/consistentie.md",
     "werk/afgewerkt/frans/woordenschat.md",
     "werk/afgewerkt/issues.md",
@@ -97,7 +111,7 @@
     "werk/structuur.md",
     "werk/wiskunde/README.md"
    ],
-   "words": 1393
+   "words": 1404
   },
   {
    "path": "LICENSE",
@@ -166,10 +180,13 @@
     "leeravontuur/terminal/keuzes.py",
     "leeravontuur/terminal/rasterveld.py",
     "leeravontuur/terminal/woordsoorten.py",
+    "tests/ci_niveau.py",
     "tests/test_bouwstenen.py",
+    "tests/test_ci_niveau.py",
     "tests/test_getallen_c1.py",
     "tests/test_inzicht.py",
     "werk/README.md",
+    "werk/afgewerkt/ci-niveaus.md",
     "werk/afgewerkt/frans/check.md",
     "werk/afgewerkt/frans/compleet.md",
     "werk/afgewerkt/opruimen-werk.md",
@@ -248,7 +265,7 @@
    "path": "docs/architectuur.md",
    "kind": "markdown",
    "layer": "docs",
-   "lines": 628,
+   "lines": 646,
    "explained": true,
    "purpose": "The architecture in detail: the long-form rules that CLAUDE.md summarises.",
    "counterpart": "leeravontuur structuur/docs/architectuur.md.json",
@@ -259,6 +276,7 @@
     "docs/plan.md",
     "leeravontuur/kern/werkwijze.py",
     "leeravontuur/terminal/werkwijze.py",
+    "werk/afgewerkt/ci-niveaus.md",
     "werk/afgewerkt/consistentie.md",
     "werk/afgewerkt/hervatten.md",
     "werk/afgewerkt/opruimen.md",
@@ -267,13 +285,13 @@
     "werk/afgewerkt/schermen.md",
     "werk/afgewerkt/schermgrootte.md"
    ],
-   "words": 9044
+   "words": 9247
   },
   {
    "path": "docs/bijbel.md",
    "kind": "markdown",
    "layer": "docs",
-   "lines": 173,
+   "lines": 174,
    "explained": true,
    "purpose": "The Bible: why the program exists, what it believes, what may never happen, how it is built and worked on.",
    "counterpart": "leeravontuur structuur/docs/bijbel.md.json",
@@ -281,7 +299,7 @@
     "CHANGELOG.md",
     "README.md"
    ],
-   "words": 1951
+   "words": 1963
   },
   {
    "path": "docs/handleiding/README.md",
@@ -302,7 +320,8 @@
     "docs/handleiding/snelrekenen.md",
     "docs/handleiding/spiekbrieven.md",
     "docs/handleiding/startargumenten.md",
-    "docs/handleiding/zeg-het-ons.md"
+    "docs/handleiding/zeg-het-ons.md",
+    "tests/test_ci_niveau.py"
    ],
    "words": 3142
   },
@@ -2135,7 +2154,7 @@
    "path": "docs/handleiding/snelgids.html",
    "kind": "config",
    "layer": "docs",
-   "lines": 880,
+   "lines": 878,
    "explained": true,
    "purpose": "The quick guide: one page to start in ten minutes, ready to upload.",
    "counterpart": "leeravontuur structuur/docs/handleiding/snelgids.html.json"
@@ -2539,7 +2558,7 @@
    "path": "docs/todo.md",
    "kind": "markdown",
    "layer": "docs",
-   "lines": 25,
+   "lines": 27,
    "explained": true,
    "purpose": "The parked to-do list (state 7/11, version 0.24.0): things for the developer, next build steps, parked questions, maths v2 and the plan for the stop lock.",
    "counterpart": "leeravontuur structuur/docs/todo.md.json",
@@ -2552,7 +2571,7 @@
     "werk/afgewerkt/taal/begrijpend-lezen.md",
     "werk/afgewerkt/werkwoord-scherm.md"
    ],
-   "words": 262
+   "words": 288
   },
   {
    "path": "docs/tools/handleiding.py",
@@ -10339,6 +10358,7 @@
    "counterpart": "leeravontuur structuur/tests/__init__.py.json",
    "imports": [],
    "imported_by": [
+    "tests/test_ci_niveau.py",
     "tests/test_licentie_demo.py",
     "tests/test_nieuwe_schermen.py",
     "tests/test_stopslot.py"
@@ -10350,13 +10370,28 @@
    "path": "tests/ci.py",
    "kind": "test",
    "layer": "tests",
-   "lines": 30,
+   "lines": 36,
    "explained": true,
    "purpose": "Test runner for CI: like `python -m unittest discover -s tests`, but failures also appear as GitHub annotations.",
    "counterpart": "leeravontuur structuur/tests/ci.py.json",
    "imports": [],
    "imported_by": [],
    "functions": 2,
+   "classes": 0
+  },
+  {
+   "path": "tests/ci_niveau.py",
+   "kind": "test",
+   "layer": "tests",
+   "lines": 110,
+   "explained": true,
+   "purpose": "Chooses how much CI runs from the files that changed, and does the final check.",
+   "counterpart": "leeravontuur structuur/tests/ci_niveau.py.json",
+   "imports": [],
+   "imported_by": [
+    "tests/test_ci_niveau.py"
+   ],
+   "functions": 6,
    "classes": 0
   },
   {
@@ -10593,6 +10628,22 @@
    "imported_by": [],
    "functions": 19,
    "classes": 3
+  },
+  {
+   "path": "tests/test_ci_niveau.py",
+   "kind": "test",
+   "layer": "tests",
+   "lines": 148,
+   "explained": true,
+   "purpose": "Tests of the CI levels and the final check.",
+   "counterpart": "leeravontuur structuur/tests/test_ci_niveau.py.json",
+   "imports": [
+    "tests/__init__.py",
+    "tests/ci_niveau.py"
+   ],
+   "imported_by": [],
+   "functions": 18,
+   "classes": 4
   },
   {
    "path": "tests/test_cijferen.py",
@@ -13302,7 +13353,7 @@
    "path": "werk/README.md",
    "kind": "markdown",
    "layer": "werk",
-   "lines": 91,
+   "lines": 92,
    "explained": true,
    "purpose": "Explains the work-files convention: think first in a markdown file in werk/, build only after the developer says 'actie'.",
    "counterpart": "leeravontuur structuur/werk/README.md.json",
@@ -13315,7 +13366,7 @@
     "werk/structuur.md",
     "werk/zelfstandig.md"
    ],
-   "words": 1221
+   "words": 1237
   },
   {
    "path": "werk/afgewerkt/autonoom.md",
@@ -13376,6 +13427,20 @@
     "werk/afgewerkt/venstergrootte.md"
    ],
    "words": 673
+  },
+  {
+   "path": "werk/afgewerkt/ci-niveaus.md",
+   "kind": "markdown",
+   "layer": "werk",
+   "lines": 96,
+   "explained": true,
+   "purpose": "Work file (finished): four CI levels, chosen from the files that changed.",
+   "counterpart": "leeravontuur structuur/werk/afgewerkt/ci-niveaus.md.json",
+   "referenced_by": [
+    "docs/architectuur.md",
+    "tests/ci_niveau.py"
+   ],
+   "words": 1088
   },
   {
    "path": "werk/afgewerkt/consistentie.md",
@@ -14831,6 +14896,7 @@
    "counterpart": "leeravontuur structuur/werk/toetsen.md.json",
    "referenced_by": [
     "docs/todo.md",
+    "tests/test_ci_niveau.py",
     "werk/README.md"
    ],
    "words": 1535
