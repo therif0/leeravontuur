@@ -292,7 +292,7 @@ class Schermen(Basis):
             pass
         return self.scherm.beelden
 
-    NAAR = [ord("2"), *typ("geheim"), ENTER, ord("3")]     # Voor de leraar › Resultaten
+    NAAR = [ord("2"), *typ("geheim"), ENTER, ord("4")]     # Voor de leraar › Resultaten
 
     def test_verbeteren_en_vrijgeven(self):
         """De leraar rekent een antwoord alsnog goed, ook bij wie hetzelfde typte, en geeft iedereen vrij."""

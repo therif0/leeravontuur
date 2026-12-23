@@ -1,0 +1,684 @@
+{
+ "schema": "leeravontuur-structuur/1",
+ "path": "tests/test_toets_delen.py",
+ "kind": "test",
+ "layer": "tests",
+ "lines": 197,
+ "source_sha256": "758ea22491d4706b68a565e3e1f98e84e13d9e0579f6001299c14b3b108272fc",
+ "purpose": "Tests of sharing: codes, files, clipboard and screens.",
+ "details": "Opens old codes and files on every system.",
+ "module_docstring": "Een toets delen (E6, werk/toetsen.md): kern/toetsen/deel.py, terminal/klembord.py en terminal/schermen/toetsdelen.py.",
+ "imports": [
+  {"module": "base64", "names": [], "alias": null, "line": 6, "resolves_to": [], "internal": false},
+  {"module": "json", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
+  {"module": "random", "names": [], "alias": null, "line": 8, "resolves_to": [], "internal": false},
+  {"module": "subprocess", "names": [], "alias": null, "line": 9, "resolves_to": [], "internal": false},
+  {"module": "tempfile", "names": [], "alias": null, "line": 10, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": [], "alias": null, "line": 11, "resolves_to": [], "internal": false},
+  {"module": "zlib", "names": [], "alias": null, "line": 12, "resolves_to": [], "internal": false},
+  {"module": "pathlib", "names": ["Path"], "alias": null, "line": 13, "resolves_to": [], "internal": false},
+  {"module": "unittest", "names": ["mock"], "alias": null, "line": 14, "resolves_to": [], "internal": false},
+  {
+   "module": "leeravontuur.kern",
+   "names": ["klok"],
+   "alias": null,
+   "line": 16,
+   "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/klok.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.opslag",
+   "names": ["Opslag"],
+   "alias": null,
+   "line": 17,
+   "resolves_to": ["leeravontuur/kern/opslag.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["deel"],
+   "alias": null,
+   "line": 18,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/deel.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["publicatie"],
+   "alias": null,
+   "line": 19,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/publicatie.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.kern.toetsen",
+   "names": ["recept"],
+   "alias": null,
+   "line": 20,
+   "resolves_to": ["leeravontuur/kern/toetsen/__init__.py", "leeravontuur/kern/toetsen/recept.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal",
+   "names": ["klembord"],
+   "alias": null,
+   "line": 21,
+   "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/klembord.py"],
+   "internal": true
+  },
+  {
+   "module": "leeravontuur.terminal.scherm",
+   "names": ["ESC"],
+   "alias": null,
+   "line": 22,
+   "resolves_to": ["leeravontuur/terminal/scherm.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_toets_afname",
+   "names": ["OPTELLEN", "SOORTEN", "TAFELS", "toets_van"],
+   "alias": null,
+   "line": 23,
+   "resolves_to": ["tests/test_toets_afname.py"],
+   "internal": true
+  },
+  {
+   "module": "tests.test_toets_bouwer",
+   "names": ["ENTER", "Schermen", "typ"],
+   "alias": null,
+   "line": 24,
+   "resolves_to": ["tests/test_toets_bouwer.py"],
+   "internal": true
+  }
+ ],
+ "imported_by": [],
+ "module_calls": [
+  {
+   "scope": "module",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".resolve", "pathlib.Path", "unittest.main"],
+   "dynamic": []
+  }
+ ],
+ "constants": [
+  {
+   "name": "OUDE",
+   "line": 26,
+   "value_type": "BinOp",
+   "value_preview": "Path(__file__).resolve().parent / 'oude_deelcodes.json'",
+   "explanation": ""
+  },
+  {
+   "name": "GOED",
+   "line": 27,
+   "value_type": "Tuple",
+   "value_preview": "(RC.ReceptFout, RC.AndereVragen)",
+   "explanation": ""
+  }
+ ],
+ "registries": [],
+ "classes": [
+  {
+   "name": "Delen",
+   "qualname": "Delen",
+   "lines": [34, 122],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Tests: Delen.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_heen_en_terug",
+     "qualname": "Delen.test_heen_en_terug",
+     "kind": "method",
+     "lines": [35, 41],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Dezelfde titel, hetzelfde ID, dezelfde vragen; nooit het uur of het wachtwoord van de ander.",
+     "explanation": "Test: heen en terug.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [37]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::_open", "lines": [41]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::bestand", "lines": [38, 41]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::code", "lines": [38]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [38]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [38]},
+      {"target": "tests/test_toets_delen.py::publicatie", "lines": [37]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "p.toets.vingerafdruk",
+       "lines": [39],
+       "candidates": ["leeravontuur/kern/toetsen/recept.py::Toets.vingerafdruk"],
+       "candidates_count": 1
+      },
+      {
+       "expr": "terug.toets.vingerafdruk",
+       "lines": [39],
+       "candidates": ["leeravontuur/kern/toetsen/recept.py::Toets.vingerafdruk"],
+       "candidates_count": 1
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertNotIn", "len", "str"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_elke_soort_vraag_in_een_bestand",
+     "qualname": "Delen.test_elke_soort_vraag_in_een_bestand",
+     "kind": "method",
+     "lines": [43, 47],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: elke soort vraag in een bestand.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::bestand", "lines": [47]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [47]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::Publicatie", "lines": [47]},
+      {"target": "leeravontuur/kern/toetsen/recept.py::Toets", "lines": [46]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".Matrijs", ".assertEqual", ".subTest", "tests.test_toets_afname.SOORTEN.items"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_oude_codes_en_bestanden",
+     "qualname": "Delen.test_oude_codes_en_bestanden",
+     "kind": "method",
+     "lines": [49, 59],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Rood? Deze versie leest een oude code niet meer: zet dat in de CHANGELOG, en zet \"anders_vanaf\" met die versie. Een bestand moet altijd blijven werken.",
+     "explanation": "Test: oude codes en bestanden.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [54]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [59]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertRaises", ".read_text", ".subTest", "json.loads"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_code_uit_een_mail",
+     "qualname": "Delen.test_een_code_uit_een_mail",
+     "kind": "method",
+     "lines": [61, 66],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Regels afgebroken, spaties en tabs erbij: dat telt niet.",
+     "explanation": "Test: een code uit een mail.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::code", "lines": [63]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::is_code", "lines": [65]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [66]},
+      {"target": "tests/test_toets_delen.py::publicatie", "lines": [63, 66]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertTrue", "len", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_onzin_is_altijd_een_nette_fout",
+     "qualname": "Delen.test_onzin_is_altijd_een_nette_fout",
+     "kind": "method",
+     "lines": [68, 85],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een stuk weg, een letter anders, vreemde gegevens: nooit een andere fout, nooit een andere toets.",
+     "explanation": "Test: onzin is altijd een nette fout.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::_dicht", "lines": [74, 75]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::bestand", "lines": [71]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::code", "lines": [71]},
+      {"target": "tests/test_toets_delen.py::publicatie", "lines": [70]}
+     ],
+     "unresolved_calls": [
+      {"expr": "lees", "lines": [83], "candidates": [], "candidates_count": 0}
+     ],
+     "external_calls": [
+      ".assertEqual",
+      ".assertRaises",
+      ".choice",
+      ".randint",
+      ".randrange",
+      ".subTest",
+      "len",
+      "random.Random",
+      "range"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_ander_id_is_beschadigd",
+     "qualname": "Delen.test_een_ander_id_is_beschadigd",
+     "kind": "method",
+     "lines": [87, 90],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: een ander id is beschadigd.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::_dicht", "lines": [90]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::_open", "lines": [88]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::bestand", "lines": [88]},
+      {"target": "tests/test_toets_delen.py::publicatie", "lines": [88]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertRaises", "json.dumps", "json.loads", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_nieuwere_versie",
+     "qualname": "Delen.test_een_nieuwere_versie",
+     "kind": "method",
+     "lines": [92, 97],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een bestand met iets dat deze versie niet kent: zeg dat hij moet bijwerken.",
+     "explanation": "Test: een nieuwere versie.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::_dicht", "lines": [97]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::_open", "lines": [94]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::bestand", "lines": [94]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [97]},
+      {"target": "tests/test_toets_delen.py::publicatie", "lines": [94]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertRaisesRegex", "json.dumps", "json.loads", "len"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_reusachtig_bestand",
+     "qualname": "Delen.test_een_reusachtig_bestand",
+     "kind": "method",
+     "lines": [99, 102],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een kleine code die uitpakt tot gigabytes, maakt de computer niet vast.",
+     "explanation": "Test: een reusachtig bestand.",
+     "calls": [],
+     "unresolved_calls": [],
+     "external_calls": [".assertRaises", "base64.urlsafe_b64encode", "zlib.compress"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_bestanden",
+     "qualname": "Delen.test_bestanden",
+     "kind": "method",
+     "lines": [104, 113],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: bestanden.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::bestanden", "lines": [109]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::bewaar_bestand", "lines": [107]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::lees_bestand", "lines": [110]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::Publicatie", "lines": [105]},
+      {"target": "tests/test_toets_afname.py::toets_van", "lines": [105]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertEqual",
+      ".assertRaises",
+      ".write_bytes",
+      "pathlib.Path",
+      "tempfile.TemporaryDirectory",
+      "unittest.mock.patch.dict"
+     ],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_wat_er_al_staat_blijft",
+     "qualname": "Delen.test_wat_er_al_staat_blijft",
+     "kind": "method",
+     "lines": [115, 122],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Een toets die hier al staat, houdt haar uur.",
+     "explanation": "Test: wat er al staat blijft.",
+     "calls": [
+      {"target": "leeravontuur/kern/klok.py::iso", "lines": [119]},
+      {"target": "leeravontuur/kern/opslag.py::Opslag.__init__", "lines": [117]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::code", "lines": [121]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [121]},
+      {"target": "leeravontuur/kern/toetsen/deel.py::voeg_toe", "lines": [121]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::bewaar", "lines": [120]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [122]},
+      {"target": "tests/test_toets_delen.py::publicatie", "lines": [119]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".addCleanup", ".assertEqual"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "Klembord",
+   "qualname": "Klembord",
+   "lines": [125, 133],
+   "bases": ["unittest.TestCase"],
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Tests: Klembord.",
+   "attributes": [],
+   "instantiated_by": [],
+   "methods": [
+    {
+     "name": "test_zonder_klembord",
+     "qualname": "Klembord.test_zonder_klembord",
+     "kind": "method",
+     "lines": [126, 128],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: zonder klembord.",
+     "calls": [
+      {"target": "leeravontuur/terminal/klembord.py::kopieer", "lines": [128]},
+      {"target": "leeravontuur/terminal/klembord.py::lees", "lines": [128]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "unittest.mock.patch"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_opdracht_die_mislukt",
+     "qualname": "Klembord.test_een_opdracht_die_mislukt",
+     "kind": "method",
+     "lines": [130, 133],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: een opdracht die mislukt.",
+     "calls": [
+      {"target": "leeravontuur/terminal/klembord.py::kopieer", "lines": [133]},
+      {"target": "leeravontuur/terminal/klembord.py::lees", "lines": [133]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [
+      ".assertEqual",
+      "OSError",
+      "subprocess.CalledProcessError",
+      "subprocess.TimeoutExpired",
+      "unittest.mock.patch"
+     ],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  },
+  {
+   "name": "DeSchermen",
+   "qualname": "DeSchermen",
+   "lines": [136, 186],
+   "bases": ["Schermen"],
+   "decorators": [],
+   "docstring": "De tests van Schermen lopen hier niet opnieuw (load_tests).",
+   "explanation": "Tests: DeSchermen.",
+   "attributes": [
+    {"name": "gekopieerd", "line": 140, "scope": "instance", "value_preview": null}
+   ],
+   "instantiated_by": [
+    {"caller": "tests/test_toets_delen.py::load_tests", "lines": [192]}
+   ],
+   "methods": [
+    {
+     "name": "deel",
+     "qualname": "DeSchermen.deel",
+     "kind": "method",
+     "lines": [139, 143],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null},
+      {"name": "toetsen", "kind": "vararg", "default": null, "annotation": null},
+      {"name": "klembord_", "kind": "keyword-only", "default": "''", "annotation": null},
+      {"name": "kan", "kind": "keyword-only", "default": "True", "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Helper of these tests.",
+     "calls": [
+      {"target": "tests/test_toets_bouwer.py::Schermen.speel", "lines": [143]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": ["unittest.mock.patch.object"],
+     "dynamic": [],
+     "called_by": [
+      {"caller": "tests/test_toets_delen.py::DeSchermen.test_een_bestand", "lines": [173, 174, 176, 180, 182]},
+      {"caller": "tests/test_toets_delen.py::DeSchermen.test_een_code_plakken", "lines": [165, 167]},
+      {"caller": "tests/test_toets_delen.py::DeSchermen.test_kopieren", "lines": [149, 151]},
+      {"caller": "tests/test_toets_delen.py::DeSchermen.test_niet_nodig", "lines": [185]},
+      {"caller": "tests/test_toets_delen.py::DeSchermen.test_openen_van_het_klembord", "lines": [155, 159]}
+     ]
+    },
+    {
+     "name": "test_kopieren",
+     "qualname": "DeSchermen.test_kopieren",
+     "kind": "method",
+     "lines": [145, 151],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: kopieren.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [150]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::bewaar", "lines": [147]},
+      {"target": "tests/test_toets_delen.py::DeSchermen.deel", "lines": [149, 151]},
+      {"target": "tests/test_toets_delen.py::publicatie", "lines": [146]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_openen_van_het_klembord",
+     "qualname": "DeSchermen.test_openen_van_het_klembord",
+     "kind": "method",
+     "lines": [153, 159],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: openen van het klembord.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::code", "lines": [155, 159]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [158]},
+      {"target": "tests/test_toets_delen.py::DeSchermen.deel", "lines": [155, 159]},
+      {"target": "tests/test_toets_delen.py::publicatie", "lines": [154]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", ".assertIn", ".assertTrue", "any", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_code_plakken",
+     "qualname": "DeSchermen.test_een_code_plakken",
+     "kind": "method",
+     "lines": [161, 167],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "Ook in stukken: een regeleinde uit de mail opent niets half.",
+     "explanation": "Test: een code plakken.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::code", "lines": [164]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [166]},
+      {"target": "tests/test_toets_bouwer.py::typ", "lines": [165, 167]},
+      {"target": "tests/test_toets_delen.py::DeSchermen.deel", "lines": [165, 167]},
+      {"target": "tests/test_toets_delen.py::publicatie", "lines": [163]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertIsNotNone", "ord"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_een_bestand",
+     "qualname": "DeSchermen.test_een_bestand",
+     "kind": "method",
+     "lines": [169, 182],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: een bestand.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::bestanden", "lines": [179]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::bewaar", "lines": [171]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::laad", "lines": [177, 181]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::wis", "lines": [175, 178]},
+      {"target": "tests/test_toets_bouwer.py::typ", "lines": [180, 182]},
+      {"target": "tests/test_toets_delen.py::DeSchermen.deel", "lines": [173, 174, 176, 180, 182]},
+      {"target": "tests/test_toets_delen.py::publicatie", "lines": [170]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertIn", ".assertIsNotNone", "ord", "tempfile.TemporaryDirectory", "unittest.mock.patch.dict"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
+     "name": "test_niet_nodig",
+     "qualname": "DeSchermen.test_niet_nodig",
+     "kind": "method",
+     "lines": [184, 186],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "",
+     "explanation": "Test: niet nodig.",
+     "calls": [
+      {"target": "leeravontuur/kern/toetsen/deel.py::code", "lines": [185]},
+      {"target": "leeravontuur/kern/toetsen/publicatie.py::alle", "lines": [186]},
+      {"target": "tests/test_toets_delen.py::DeSchermen.deel", "lines": [185]},
+      {"target": "tests/test_toets_delen.py::publicatie", "lines": [185]}
+     ],
+     "unresolved_calls": [],
+     "external_calls": [".assertEqual", "ord"],
+     "dynamic": [],
+     "called_by": []
+    }
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "name": "publicatie",
+   "qualname": "publicatie",
+   "kind": "function",
+   "lines": [30, 31],
+   "params": [
+    {"name": "ids", "kind": "vararg", "default": null, "annotation": null},
+    {"name": "velden", "kind": "kwarg", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "",
+   "explanation": "Helper of these tests.",
+   "calls": [
+    {"target": "leeravontuur/kern/toetsen/publicatie.py::Publicatie", "lines": [31]},
+    {"target": "tests/test_toets_afname.py::toets_van", "lines": [31]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_een_bestand", "lines": [170]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_een_code_plakken", "lines": [163]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_kopieren", "lines": [146]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_niet_nodig", "lines": [185]},
+    {"caller": "tests/test_toets_delen.py::DeSchermen.test_openen_van_het_klembord", "lines": [154]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_een_ander_id_is_beschadigd", "lines": [88]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_een_code_uit_een_mail", "lines": [63, 66]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_een_nieuwere_versie", "lines": [94]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_heen_en_terug", "lines": [37]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_onzin_is_altijd_een_nette_fout", "lines": [70]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_wat_er_al_staat_blijft", "lines": [119]}
+   ]
+  },
+  {
+   "name": "load_tests",
+   "qualname": "load_tests",
+   "kind": "function",
+   "lines": [189, 193],
+   "params": [
+    {"name": "loader", "kind": "positional", "default": null, "annotation": null},
+    {"name": "_", "kind": "positional", "default": null, "annotation": null},
+    {"name": "__", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Zonder de geërfde tests van Schermen.",
+   "explanation": "Helper of these tests.",
+   "calls": [
+    {"target": "tests/test_toets_delen.py::DeSchermen", "lines": [192]}
+   ],
+   "unresolved_calls": [],
+   "external_calls": [".addTests", ".loadTestsFromTestCase", "unittest.TestSuite", "vars"],
+   "dynamic": [],
+   "called_by": []
+  }
+ ]
+}

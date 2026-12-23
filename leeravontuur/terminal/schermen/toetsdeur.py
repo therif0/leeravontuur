@@ -12,6 +12,7 @@ from ...kern.toetsen.recept import ID_LENGTE
 from .. import nakijkoefenaar as NO
 from ..scherm import TerugNaar
 from . import toetsbouwer as TB
+from . import toetsdelen as TD
 from . import toetsverslag as TV
 from .kinderen import kies_kind
 from .toetsstart import ToetsStart
@@ -75,6 +76,7 @@ def leraar(app):
         k = app.s.menu([*KR, "Voor de leraar"], "Toetsen voor de klas of voor thuis",
                        [("Nieuwe toets", "in 6 stappen, je kan altijd terug"),
                         ("Mijn toetsen", TB.hoeveel(n, "toets", "toetsen") if n else ""),
+                        ("Toets openen", "van een collega: een deelcode of een toetsbestand"),
                         ("Resultaten", "wat de kinderen maakten: verbeteren en vrijgeven")], start=1 if ontwerpen else 0,
                        grijs=None if n else {1: "Je hebt nog geen toetsen."})
         if k is None:
@@ -83,6 +85,9 @@ def leraar(app):
             bouw(app, nieuw_ontwerp(app))
         elif k == 1:
             mijn_toetsen(app)
+        elif k == 2:
+            if p := TD.openen(app, KR):
+                een_toets(app, p)
         else:
             TV.toetsen(app, [*KR, "Resultaten"])
 
@@ -98,7 +103,7 @@ def bouw(app, ontwerp):
         TB.zeg(app, [*KR, PB.naam(p)], [
             f"✔ De toets staat klaar. Haar ID is  {p.id}", "", "Zo opent een kind ze op deze computer:",
             "  1. Start Leeravontuur Toetsen.", "  2. Kies Een toets maken.", f"  3. Typ {p.id} en kies je naam.", "",
-            f"Starten: {TB.venster(p.van, p.tot)}."])
+            f"Starten: {TB.venster(p.van, p.tot)}.", "", "Delen met een collega kan bij Mijn toetsen › Delen."])
     return p
 
 
@@ -146,10 +151,11 @@ def een_toets(app, p):
                   ("Wanneer", TB.venster(p.van, p.tot), wanneer),
                   ("Proefrit", "maak ze zelf; er wordt niets bewaard", proefrit),
                   ("Variant B", "zelfde onderwerpen, andere vragen: voor wie ziek was of ernaast zit", variant_b),
+                  ("Delen", "met een collega: een deelcode of een bestand", TD.delen),
                   ("Kopie maken", "om iets te veranderen: een nieuwe toets met een eigen ID", kopie),
                   ("Wissen", "", wis)]
         if p.variant_van:
-            keuzes.pop(-3)
+            keuzes.pop(-4)
         k = app.s.menu(kr, f"{PB.naam(p)}  ·  ID {p.id}", [x[:2] for x in keuzes],
                        grijs={len(keuzes) - 1: "Er begonnen al kinderen aan: hun werk blijft bewaard."} if begonnen else None)
         if k is None:

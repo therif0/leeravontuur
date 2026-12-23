@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/klok.py",
  "kind": "python",
  "layer": "kern",
- "lines": 30,
- "source_sha256": "7e723403c280294d3ac698d0784797af6aa57cb284e424027f8ca46be21699b3",
+ "lines": 35,
+ "source_sha256": "c7a09407b705aad07cec64ad03ad005fcdf56a7b9f3ea584a92065d15837bdc2",
  "purpose": "The program's single source of time, which tests can freeze.",
  "details": "All code that needs 'now' or today's date goes through this module (a golden rule in CLAUDE.md), so a test can call zet() with a fixed datetime and get reproducible results for streaks, dates in the log, days since last practice and so on.",
  "module_docstring": "De tijd van het programma. Tests kunnen ze vastzetten met zet().",
@@ -40,6 +40,7 @@
   "leeravontuur/kern/taal/zelf_schrijven.py",
   "leeravontuur/kern/toetsen/afname.py",
   "leeravontuur/kern/toetsen/controles.py",
+  "leeravontuur/kern/toetsen/deel.py",
   "leeravontuur/kern/toetsen/ontwerp.py",
   "leeravontuur/kern/toetsen/publicatie.py",
   "leeravontuur/kern/toetsen/resultaat.py",
@@ -50,6 +51,7 @@
   "leeravontuur/terminal/keuzes.py",
   "leeravontuur/terminal/schermen/ouder.py",
   "leeravontuur/terminal/schermen/toetsbouwer.py",
+  "leeravontuur/terminal/schermen/toetsdelen.py",
   "leeravontuur/terminal/schermen/toetsdeur.py",
   "leeravontuur/terminal/schermen/toetsverslag.py",
   "leeravontuur/terminal/toezicht.py",
@@ -68,6 +70,7 @@
   "tests/test_stabiliteit.py",
   "tests/test_t8_lezen.py",
   "tests/test_toets_bouwer.py",
+  "tests/test_toets_delen.py",
   "tests/test_toets_kern.py",
   "tests/test_toets_toezicht.py",
   "tests/test_toets_verslag.py",
@@ -113,7 +116,7 @@
     {"caller": "leeravontuur/kern/herhaling.py::vandaag", "lines": [22]},
     {"caller": "leeravontuur/kern/instaptoets.py::check", "lines": [96]},
     {"caller": "leeravontuur/kern/instaptoets.py::check_later", "lines": [122]},
-    {"caller": "leeravontuur/kern/klok.py::dag", "lines": [30]},
+    {"caller": "leeravontuur/kern/klok.py::dag", "lines": [35]},
     {"caller": "leeravontuur/kern/klok.py::iso", "lines": [20]},
     {"caller": "leeravontuur/kern/licentie.py::_vandaag", "lines": [119]},
     {"caller": "leeravontuur/kern/licentie.py::controleer", "lines": [106]},
@@ -277,12 +280,16 @@
     {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.lever_in", "lines": [239]},
     {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.meld", "lines": [260, 261]},
     {"caller": "leeravontuur/kern/toetsen/afname.py::Afname.nieuw", "lines": [86, 87]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_bestand", "lines": [111]},
+    {"caller": "leeravontuur/kern/toetsen/deel.py::van_code", "lines": [78]},
     {"caller": "leeravontuur/kern/toetsen/ontwerp.py::Ontwerp.publiceer", "lines": [210]},
     {"caller": "leeravontuur/kern/toetsen/ontwerp.py::moment", "lines": [252]},
     {"caller": "leeravontuur/kern/toetsen/ontwerp.py::nieuw", "lines": [221]},
     {"caller": "leeravontuur/kern/toetsen/publicatie.py::bewaar", "lines": [56]},
     {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.geef_vrij", "lines": [146]},
     {"caller": "leeravontuur/kern/toetsen/resultaat.py::Resultaat.verbeter", "lines": [123]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_heen_en_terug", "lines": [37]},
+    {"caller": "tests/test_toets_delen.py::Delen.test_wat_er_al_staat_blijft", "lines": [119]},
     {"caller": "tests/test_toets_toezicht.py::Toezicht.publiceer", "lines": [69]},
     {"caller": "tests/test_toets_verslag.py::Basis.publiceer", "lines": [48]}
    ]
@@ -310,15 +317,36 @@
     {"caller": "leeravontuur/kern/toetsen/verslag.py::_tekst", "lines": [245]},
     {"caller": "leeravontuur/kern/toetsen/verslag.py::regels", "lines": [81]},
     {"caller": "leeravontuur/terminal/schermen/toetsbouwer.py::venster", "lines": [421]},
-    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::info", "lines": [128]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::van_bestand", "lines": [78]},
+    {"caller": "leeravontuur/terminal/schermen/toetsdeur.py::info", "lines": [133]},
     {"caller": "leeravontuur/terminal/schermen/toetsverslag.py::toets_info", "lines": [55]}
+   ]
+  },
+  {
+   "name": "van_bestand",
+   "qualname": "van_bestand",
+   "kind": "function",
+   "lines": [28, 30],
+   "params": [
+    {"name": "pad", "kind": "positional", "default": null, "annotation": null}
+   ],
+   "returns": null,
+   "decorators": [],
+   "docstring": "Wanneer dit bestand het laatst veranderde.",
+   "explanation": "When a file last changed.",
+   "calls": [],
+   "unresolved_calls": [],
+   "external_calls": [".astimezone", ".stat", "datetime.datetime.fromtimestamp"],
+   "dynamic": [],
+   "called_by": [
+    {"caller": "leeravontuur/terminal/schermen/toetsdelen.py::van_bestand", "lines": [78]}
    ]
   },
   {
    "name": "dag",
    "qualname": "dag",
    "kind": "function",
-   "lines": [28, 30],
+   "lines": [33, 35],
    "params": [
     {"name": "tijdstip", "kind": "positional", "default": "None", "annotation": null}
    ],
@@ -327,7 +355,7 @@
    "docstring": "De lokale datum als 'JJJJ-MM-DD'.",
    "explanation": "The local date as 'YYYY-MM-DD' of the given or current time.",
    "calls": [
-    {"target": "leeravontuur/kern/klok.py::nu", "lines": [30]}
+    {"target": "leeravontuur/kern/klok.py::nu", "lines": [35]}
    ],
    "unresolved_calls": [],
    "external_calls": [".date", ".isoformat"],

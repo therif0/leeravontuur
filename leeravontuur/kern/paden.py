@@ -43,3 +43,12 @@ def documenten_map():
         if k.is_dir():
             return k / "Leeravontuur"
     return thuis / "Leeravontuur"
+
+
+def vindplaatsen():
+    """Waar iemand een bestand zou zetten of downloaden: Documenten (en Leeravontuur erin), Downloads en het bureaublad."""
+    eigen, thuis = documenten_map(), Path.home()
+    if os.environ.get("LEERAVONTUUR_DOCUMENTEN"):
+        return [eigen]
+    kandidaten = [eigen, eigen.parent, *(thuis / m for m in ("Downloads", "Desktop", "Bureaublad", "OneDrive/Desktop", "OneDrive/Bureaublad"))]
+    return [m for m in kandidaten if m.is_dir()]
