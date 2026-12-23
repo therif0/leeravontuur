@@ -1,4 +1,4 @@
-"""1.37.7: exacte grenzen en kleine fouten die een ruime test niet ziet (uit een nazicht: zulke fouten werden expres in de code
+"""1.38.0: exacte grenzen en kleine fouten die een ruime test niet ziet (uit een nazicht: zulke fouten werden expres in de code
 gezet, en geen enkele test werd rood)."""
 
 import json

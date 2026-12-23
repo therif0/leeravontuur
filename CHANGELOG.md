@@ -2,7 +2,8 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
-## 1.37.7 — Kleine fouten weg
+## 1.38.0 — Veiliger bewaren, en kleine fouten weg
+De laatste van een reeks: 1.37.1 tot 1.37.6 zitten er ook in (reservekopies, een melding als bewaren niet lukt, een kind echt wissen).
 - Klad: `20:10 = 2` is een deling en geen uur meer.
 - Schatten: de schatting ligt nu altijd dicht bij de echte uitkomst (hoogstens een tiende ernaast), en de vraag is altijd een goede zin.
 - Winkel: lukt het bewaren halfweg niet, dan ben je geen punten kwijt. Staat het programma twee keer open, dan telt de pot van een reeks maar één keer.
