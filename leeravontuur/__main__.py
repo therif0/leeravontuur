@@ -177,6 +177,7 @@ def main(argv=None):
     import locale
 
     from .kern import demo as DM
+    from .kern import slot
     from .kern.opslag import Opslag
     from .terminal import venstermaat
 
@@ -204,7 +205,10 @@ def main(argv=None):
     if not demo:
         if not alleen_open():
             return 0
-        code, demo = speel(Opslag.open(), voorrang, args)
+        try:
+            code, demo = speel(Opslag.open(), voorrang, args)
+        finally:
+            slot.geef_vrij()
     if demo:
         with DM.zonder_sporen():
             code, _ = speel(Opslag(), voorrang, args, demo=True)
