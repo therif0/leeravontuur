@@ -74,6 +74,9 @@ class Instellingen:
     # de eerste start (kern/onboarding.py): wat het kind moeilijk vindt (thema-ids), en of het die vraag al kreeg
     moeilijk: list = field(default_factory=list)
     moeilijk_klaar: bool = False
+    # nog niet geleerd in de klas (kern/niet_geleerd.py): {onderwerp-id: dag}, en of het kind die vraag al kreeg
+    niet_geleerd: dict = field(default_factory=dict)
+    niet_geleerd_klaar: bool = False
     # de instaptoets (kern/instaptoets.py): {thema-id: {"staat": …, "dag": …}}, en of het kind ze nog krijgt
     instap: dict = field(default_factory=dict)
     instap_klaar: bool = False
@@ -147,6 +150,11 @@ class Instellingen:
             self.verborgen = []
         if not isinstance(self.moeilijk_klaar, bool):
             self.moeilijk_klaar = False
+        if not isinstance(self.niet_geleerd, dict):
+            self.niet_geleerd = {}
+        self.niet_geleerd = {o: d for o, d in self.niet_geleerd.items() if isinstance(o, str) and isinstance(d, str)}
+        if not isinstance(self.niet_geleerd_klaar, bool):
+            self.niet_geleerd_klaar = False
         if not isinstance(self.instap, dict):
             self.instap = {}
         self.instap = {t: w for t, w in self.instap.items() if isinstance(t, str) and isinstance(w, dict)}

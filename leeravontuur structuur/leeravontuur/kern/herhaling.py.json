@@ -3,8 +3,8 @@
  "path": "leeravontuur/kern/herhaling.py",
  "kind": "python",
  "layer": "kern",
- "lines": 84,
- "source_sha256": "5578ae6ad3318e986dd8a763f51b79e4c53f82da7d6f2252ea88f2fa6b0bdbb9",
+ "lines": 85,
+ "source_sha256": "a7ffc82e98569593c959d3e69e50d3e44c37c5ece0f2624906e87feb0ebdcec6",
  "purpose": "The repeat bin (Leitner system) and the mastery status per skill.",
  "details": "A wrong topic enters bin 1 and returns tomorrow; each correct repeat moves it to bin 2 (after 3 days) and bin 3 (after 7 days), and a correct answer after bin 3 removes it. A wrong repeat starts again in bin 1. Repeating always uses new numbers so the child learns the rule, not the answer. Mastery: at least 10 answers and at least 80 percent of the last 20 correct; a mastered skill not practised for 14 days becomes 'fris houden' (keep fresh). Storage goes through Opslag.",
  "module_docstring": "De herhaalbak (Leitner-systeem) en de beheersing per vaardigheid.",
@@ -35,6 +35,7 @@
   "tests/test_gemengd.py",
   "tests/test_herhaling.py",
   "tests/test_hoofdrekenen.py",
+  "tests/test_niet_geleerd.py",
   "tests/test_nieuwe_schermen.py",
   "tests/test_reeks.py",
   "tests/test_t8_lezen.py"
@@ -71,35 +72,35 @@
   },
   {
    "name": "NIET_GEZIEN",
-   "line": 47,
+   "line": 48,
    "value_type": "Tuple",
    "value_preview": "('nog niet gezien', 'bezig', 'beheerst')",
    "explanation": "Status text: not seen yet."
   },
   {
    "name": "BEZIG",
-   "line": 47,
+   "line": 48,
    "value_type": "Tuple",
    "value_preview": "('nog niet gezien', 'bezig', 'beheerst')",
    "explanation": "Status text: busy."
   },
   {
    "name": "BEHEERST",
-   "line": 47,
+   "line": 48,
    "value_type": "Tuple",
    "value_preview": "('nog niet gezien', 'bezig', 'beheerst')",
    "explanation": "Status text: mastered."
   },
   {
    "name": "FRIS_HOUDEN",
-   "line": 48,
+   "line": 49,
    "value_type": "Constant",
    "value_preview": "'fris houden'",
    "explanation": "Status text: mastered but not practised for FRIS_DAGEN days, so it fades."
   },
   {
    "name": "FRIS_DAGEN",
-   "line": 49,
+   "line": 50,
    "value_type": "Constant",
    "value_preview": "14",
    "explanation": "Days without practice after which a mastered skill needs freshening."
@@ -125,7 +126,7 @@
    "external_calls": [".date"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/herhaling.py::aan_de_beurt", "lines": [42]},
+    {"caller": "leeravontuur/kern/herhaling.py::aan_de_beurt", "lines": [43]},
     {"caller": "leeravontuur/kern/herhaling.py::fout", "lines": [27]},
     {"caller": "leeravontuur/kern/herhaling.py::juist", "lines": [37]}
    ]
@@ -212,22 +213,23 @@
    "name": "aan_de_beurt",
    "qualname": "aan_de_beurt",
    "kind": "function",
-   "lines": [41, 42],
+   "lines": [41, 43],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
-    {"name": "kind_id", "kind": "positional", "default": null, "annotation": null}
+    {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
+    {"name": "zonder", "kind": "positional", "default": "()", "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "",
-   "explanation": "The repeat items of this child that are due today or earlier.",
+   "docstring": "De herhaalvragen van vandaag. zonder = de vaardigheden die het kind nog niet leerde (kern/niet_geleerd.py).",
+   "explanation": "Today's repeat questions, without the skills the child was not taught yet.",
    "calls": [
-    {"target": "leeravontuur/kern/herhaling.py::vandaag", "lines": [42]}
+    {"target": "leeravontuur/kern/herhaling.py::vandaag", "lines": [43]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.herhaalbak",
-     "lines": [42],
+     "lines": [43],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.herhaalbak"],
      "candidates_count": 1
     }
@@ -236,7 +238,7 @@
    "dynamic": [],
    "called_by": [
     {"caller": "leeravontuur/kern/rapporten.py::maak_rapport", "lines": [99]},
-    {"caller": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [88]},
+    {"caller": "leeravontuur/terminal/app.py::App.aan_de_beurt", "lines": [89]},
     {
      "caller": "tests/test_gemengd.py::TestDeReeks.test_maten_in_de_reeks_en_het_resultaat_per_thema",
      "lines": [101]
@@ -247,14 +249,15 @@
     },
     {"caller": "tests/test_herhaling.py::TestHerhaalbak.test_fout_begint_opnieuw", "lines": [54]},
     {"caller": "tests/test_herhaling.py::TestHerhaalbak.test_leitner", "lines": [35, 37, 41, 43, 47]},
-    {"caller": "tests/test_hoofdrekenen.py::TestSchermen.test_herhalen_tafel", "lines": [204]}
+    {"caller": "tests/test_hoofdrekenen.py::TestSchermen.test_herhalen_tafel", "lines": [204]},
+    {"caller": "tests/test_niet_geleerd.py::TestKern.test_de_herhaalvragen_wachten", "lines": [71, 72, 74]}
    ]
   },
   {
    "name": "status",
    "qualname": "status",
    "kind": "function",
-   "lines": [52, 59],
+   "lines": [53, 60],
    "params": [
     {"name": "antwoorden", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -267,7 +270,7 @@
    "external_calls": ["len", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/herhaling.py::_beheersing", "lines": [68]},
+    {"caller": "leeravontuur/kern/herhaling.py::_beheersing", "lines": [69]},
     {"caller": "leeravontuur/kern/reeks.py::stand", "lines": [76]},
     {"caller": "tests/test_herhaling.py::TestHerhaalbak.test_status", "lines": [61, 62, 63, 64, 65]}
    ]
@@ -276,7 +279,7 @@
    "name": "_beheersing",
    "qualname": "_beheersing",
    "kind": "function",
-   "lines": [62, 71],
+   "lines": [63, 72],
    "params": [
     {"name": "rijen", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -285,22 +288,22 @@
    "docstring": "(status, aantal, laatst geoefend (date of None), juist-% van de laatste 20) uit de nieuwste antwoorden. Beheerst maar al FRIS_DAGEN niet geoefend = \"fris houden\".",
    "explanation": "Tuple (status, number of answers, last practised date or None, percent correct of the last 20); turns 'mastered' into 'fris houden' after 14 days without practice.",
    "calls": [
-    {"target": "leeravontuur/kern/herhaling.py::status", "lines": [68]},
-    {"target": "leeravontuur/kern/klok.py::nu", "lines": [69]}
+    {"target": "leeravontuur/kern/herhaling.py::status", "lines": [69]},
+    {"target": "leeravontuur/kern/klok.py::nu", "lines": [70]}
    ],
    "unresolved_calls": [],
    "external_calls": [".date", "datetime.date.fromisoformat", "len", "round", "sum"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/kern/herhaling.py::overzicht", "lines": [77]},
-    {"caller": "leeravontuur/kern/herhaling.py::overzicht_sessies", "lines": [84]}
+    {"caller": "leeravontuur/kern/herhaling.py::overzicht", "lines": [78]},
+    {"caller": "leeravontuur/kern/herhaling.py::overzicht_sessies", "lines": [85]}
    ]
   },
   {
    "name": "overzicht",
    "qualname": "overzicht",
    "kind": "function",
-   "lines": [74, 77],
+   "lines": [75, 78],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -312,12 +315,12 @@
    "docstring": "[(vaardigheid, status, aantal, laatst geoefend (date of None), juist-% van de laatste 20)]; zonder_modi: die antwoorden tellen niet mee (bv. snelrekenen, dat apart staat).",
    "explanation": "Mastery tuple per given skill for one child, optionally ignoring answers of some modes (for example speed practice).",
    "calls": [
-    {"target": "leeravontuur/kern/herhaling.py::_beheersing", "lines": [77]}
+    {"target": "leeravontuur/kern/herhaling.py::_beheersing", "lines": [78]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.recente_antwoorden",
-     "lines": [77],
+     "lines": [78],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden"],
      "candidates_count": 1
     }
@@ -332,7 +335,7 @@
    "name": "overzicht_sessies",
    "qualname": "overzicht_sessies",
    "kind": "function",
-   "lines": [80, 84],
+   "lines": [81, 85],
    "params": [
     {"name": "opslag", "kind": "positional", "default": null, "annotation": null},
     {"name": "kind_id", "kind": "positional", "default": null, "annotation": null},
@@ -343,12 +346,12 @@
    "docstring": "Hetzelfde per sessie-vaardigheid (bv. snelrekenen.tafels): [(id, status, aantal, laatst, pct)], alleen wat al geoefend werd.",
    "explanation": "The same overview per session-skill id (such as snelrekenen.tafels), only for ids that have answers.",
    "calls": [
-    {"target": "leeravontuur/kern/herhaling.py::_beheersing", "lines": [84]}
+    {"target": "leeravontuur/kern/herhaling.py::_beheersing", "lines": [85]}
    ],
    "unresolved_calls": [
     {
      "expr": "opslag.recente_antwoorden_van_sessies",
-     "lines": [83],
+     "lines": [84],
      "candidates": ["leeravontuur/kern/opslag.py::Opslag.recente_antwoorden_van_sessies"],
      "candidates_count": 1
     }

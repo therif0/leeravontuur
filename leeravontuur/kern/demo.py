@@ -55,7 +55,7 @@ def laad(opslag, themas, klas=False, rng=None, dagen=DAGEN):
             # (klopt, kan meer dan het denkt, en een blinde vlek bij het tweede zwakste)
             volgorde = [tid for tid, _ in sorted(kans.items(), key=lambda x: x[1])]
             moeilijk = [volgorde[0], volgorde[-1]] if len(volgorde) > 1 else volgorde
-            kind = opslag.nieuw_kind(naam, jaar, Instellingen(moeilijk=moeilijk, moeilijk_klaar=True,
+            kind = opslag.nieuw_kind(naam, jaar, Instellingen(moeilijk=moeilijk, moeilijk_klaar=True, niet_geleerd_klaar=True,
                                                               instap_klaar=True))
             nieuw.append(kind)
             for d in range(dagen, 0, -1):

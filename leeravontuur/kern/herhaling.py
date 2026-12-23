@@ -38,8 +38,9 @@ def juist(opslag, item):
     return False
 
 
-def aan_de_beurt(opslag, kind_id):
-    return opslag.herhaalbak(kind_id, vandaag().isoformat())
+def aan_de_beurt(opslag, kind_id, zonder=()):
+    """De herhaalvragen van vandaag. zonder = de vaardigheden die het kind nog niet leerde (kern/niet_geleerd.py)."""
+    return [i for i in opslag.herhaalbak(kind_id, vandaag().isoformat()) if i["vaardigheid"] not in zonder]
 
 
 # ---- beheersing -------------------------------------------------------------------

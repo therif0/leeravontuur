@@ -634,7 +634,8 @@ class Scherm:
     def afvink(self, kruimel, vraag, items, aan, koppen=None, ok="starten", leeg="Kies minstens één."):
         """Een afvinklijst. items = [(id, label, uitleg)], aan = de ids die aan staan, koppen = {index: "WISKUNDE"}.
         Spatie, x of een klik = aan/uit, A = alles aan (of alles uit als alles al aan stond), Enter = ok.
-        Geeft de aangevinkte ids (in de volgorde van items), of None bij Esc. Leeg kan niet (dan de melding leeg).
+        Geeft de aangevinkte ids (in de volgorde van items), of None bij Esc. Niets aanvinken kan niet (dan de melding
+        leeg), behalve met leeg=None.
         Een lange lijst (Gemengd oefenen met drie vakken) scrolt mee met de gekozen regel, met ▲/▼ als er meer is."""
         koppen = koppen or {}
         aan = {i for i, _, _ in items if i in set(aan)}
@@ -698,7 +699,7 @@ class Scherm:
                 alle = {i for i, _, _ in items}
                 aan = set() if aan == alle else alle
             elif k in ENTER:
-                if aan:
+                if aan or leeg is None:
                     return [i for i, _, _ in items if i in aan]
                 melding = leeg
             elif k in (ESC, ord("q")):

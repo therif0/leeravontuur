@@ -116,7 +116,8 @@ class Test(OuderBasis):
 
     def test_twee_domeinen_met_dezelfde_naam(self):
         """Woordenschat bestaat bij Taal en bij Frans: buiten het vak staat het vak erbij."""
-        o = self.met_wachtwoord(("Lien", "5", {"moeilijk": ["taal.woordenschat", "frans.woordenschat"]}))
+        o = self.met_wachtwoord(("Lien", "5", {"moeilijk": ["taal.woordenschat", "frans.woordenschat"],
+                                              "niet_geleerd_klaar": True}))
         scherm, _ = self.speel([OK, "1", ESC, OK, "3", *WW, OK, "1", "1", "1", *[ESC] * 6], opslag=o)
         self.assertTrue(self.ergens(scherm, "Woordenschat (Taal), Woo"))
         for naam in ("Woordenschat (Taal)", "Woordenschat (Frans)"):

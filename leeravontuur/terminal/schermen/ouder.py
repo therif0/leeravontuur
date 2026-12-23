@@ -7,6 +7,7 @@ from datetime import date
 from ...kern import (feedback, foutlog, instellingen, klok, leerjaren, licentie, rapporten, reeks, regelmaat, stopslot,
                      wachtwoord, winkeltijd)
 from ...kern import gebruikslog as GL
+from ...kern import niet_geleerd as NG
 from ...kern import voor_jou as VJ
 from ...kern import voorstel as VS
 from ...kern.frans import uit_het_hoofd as UH
@@ -847,12 +848,13 @@ class Ouderdeel:
         while True:
             inst = self.o.instellingen_van(kind.id)
             niv, jr = self.app.voorstellen(kind, inst)
-            voorstellen = (jr + niv)[:5]
+            voorstellen = (jr + niv)[:4]   # samen hoogstens 10 regels
             items = [("Leerjaar (alle vakken)", leerjaren.NAMEN[inst.leerjaar])]
             items += [(f"Leerjaar {v.label}", leerjaren.NAMEN[inst.leerjaar_vak[v.id]] if v.id in inst.leerjaar_vak
                        else "zoals hierboven") for v in curriculum.VAKKEN]
             items.append(("Niveau per domein", f"{len(inst.niveaus)} klaargezet" if inst.niveaus
                           else "overal Normaal"))
+            items.append(("Nog niet geleerd in de klas", self.niet_geleerd_waarde(inst)))
             for v in voorstellen:
                 if isinstance(v, VS.Jaar):
                     hoger = leerjaren.LEERJAREN.index(v.naar) > leerjaren.LEERJAREN.index(v.van)
@@ -878,8 +880,41 @@ class Ouderdeel:
                 melding = self.leerjaar_vak(kr, kind, curriculum.VAKKEN[sel - 1])
             elif sel == vakken + 1:
                 melding = self.niveau_per_domein(kr, kind)
+            elif sel == vakken + 2:
+                melding = self.niet_geleerd(kr, kind)
             else:
-                melding = self.pas_aan(kind, voorstellen[sel - vakken - 2])
+                melding = self.pas_aan(kind, voorstellen[sel - vakken - 3])
+
+    @staticmethod
+    def niet_geleerd_waarde(inst, onderwerpen=None):
+        """Hoeveel onderwerpen (van deze) het kind nog niet leerde."""
+        n = sum(1 for o in inst.niet_geleerd if onderwerpen is None or o in onderwerpen)
+        return f"{n} onderwerp" + ("en" if n != 1 else "") if n else "niets aangevinkt"
+
+    def niet_geleerd(self, kr, kind):
+        """Wat het kind nog niet leerde (kern/niet_geleerd.py), per onderwerp: het programma vraagt het dan niet."""
+        kr = kr + ["Nog niet geleerd"]
+        per_domein = dict(curriculum.te_leren())
+        inst = self.o.instellingen_van(kind.id)
+        per_vak = [(v, [(d, o) for d in v.domeinen for o in d.onderwerpen if o.id in per_domein.get(d.id, ())])
+                   for v in curriculum.VAKKEN]
+        k = self.s.menu(kr, "Welk vak?", [(v.label, self.niet_geleerd_waarde(inst, {o.id for _, o in lijst}))
+                                          for v, lijst in per_vak],
+                        info=[f"Wat {kind.naam} nog niet leerde, komt niet in Voor jou, Herhalen of de instaptoets.",
+                              "Het menu blijft open."])
+        if k is None:
+            return ""
+        vak, lijst = per_vak[k]
+        koppen = {i: d.label.upper() for i, (d, _) in enumerate(lijst) if not i or lijst[i - 1][0] is not d}
+        aan = self.s.afvink(kr + [vak.label], f"{vak.label}: wat heeft {kind.naam} nog niet geleerd in de klas?",
+                            [(o.id, o.label, "") for _, o in lijst], inst.niet_geleerd, koppen, ok="bewaren", leeg=None)
+        if aan is None:
+            return "Er is niets veranderd."
+        inst.niet_geleerd = NG.zet(inst.niet_geleerd, aan, [o.id for _, o in lijst if o.id not in aan])
+        inst.niet_geleerd_klaar = True   # ouder/leraar zei het al: het kind krijgt de vraag niet meer
+        self.o.bewaar_instellingen(kind.id, inst)
+        self.app.herlaad_kind()
+        return f"✔ {vak.label}: {self.niet_geleerd_waarde(inst, {o.id for _, o in lijst})} nog niet geleerd."
 
     def leerjaar_vak(self, kr, kind, vak):
         inst = self.o.instellingen_van(kind.id)
@@ -982,7 +1017,8 @@ class Ouderdeel:
             self.o.bewaar_instellingen(kind.id, inst)
             return f"{kind.naam} kiest de thema's zelf."
         items, koppen, namen, _ = themas()
-        lijst = [(t, label, "") for t, label in items]
+        geen = NG.hele_domeinen(inst.niet_geleerd, curriculum.te_leren())
+        lijst = [(t, label, "nog niet geleerd in de klas: komt pas later" if t in geen else "") for t, label in items]
         vink = self.s.afvink(kr + ["Gemengd oefenen"], f"Welke thema's oefent {kind.naam}?", lijst,
                              gekozen or [t for t, _ in items], koppen, ok="kiezen", leeg="Kies minstens één thema.")
         if vink is None:

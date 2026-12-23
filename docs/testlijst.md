@@ -3,7 +3,15 @@
 Doe dit na een nieuwe hoofd- of tussenversie (bv. 1.0.0), op je eigen computer en op een kopie van de gegevens
 (`LEERAVONTUUR_DATA`). Na een kleine herstelversie volstaat wat in de [CHANGELOG](../CHANGELOG.md) staat. Vink af wat
 klopt; schrijf op wat niet klopt (of druk **F12** in het programma). Starten: `python3 leeravontuur.py` in
-de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.23.3.
+de map van het programma. Nagekeken tegen versie 0.99.8, aangevuld tot 1.24.0.
+
+## 0z. Nieuw in 1.24.0 (± 10 minuten, met het kind)
+- [ ] **Een nieuw kind:** maak het aan en vink bij de eerste vraag Breuken aan (nog niet geleerd). Staat Breuken niet meer bij de tweede vraag, en
+  niet bij ★ Voor jou en Gemengd oefenen? In het menu Wiskunde staat er *nog niet geleerd* bij.
+- [ ] **Begrijpt het kind het verschil** tussen *nog niet geleerd* en *moeilijk*, zonder uitleg van jou?
+- [ ] Open Breuken › Herkennen en kies *Ja*: dat onderwerp doet weer mee, de rest van Breuken nog niet.
+- [ ] **Een bestaand kind** dat al iets moeilijk noemde, krijgt één keer de vraag wat het daarvan nog niet leerde.
+- [ ] **Ouder/leraar › Kinderen › je kind › Leerjaar en niveau › Nog niet geleerd in de klas:** vink iets aan en uit.
 
 ## 0y. Nieuw in 1.23.0 (± 15 minuten, met het kind)
 - [ ] **Taal › Begrijpend lezen › Zelf schrijven:** kies een opdracht en schrijf een paar zinnen. Sluit het venster met het kruisje, start opnieuw:

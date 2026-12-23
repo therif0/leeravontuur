@@ -607,14 +607,17 @@ waaraan je werkt. Uit CLAUDE.md gehaald op 16/11/2026, woord voor woord, zodat C
   **V** vrij, **S** spiekbrief, **T** 60 s (alleen als de timer zichtbaar is), **Z** 20 sommen, **H** tabel-oefening;
   ook als kleine letter; een letter die niet geldt, doet niets. De voetregel toont alleen de toetsen van het
   gemarkeerde onderwerp en is klikbaar. Na een oefening of spiekbrief sta je terug op hetzelfde onderwerp.
+- **Nog niet geleerd** (1.24.0, `kern/niet_geleerd.py`): `Instellingen.niet_geleerd` = {menu-id van een onderwerp: dag}. Alles wat het programma
+  uit zichzelf voorstelt, neemt zijn thema's van `App.geleerd()` en niet van `curriculum.gemengd_themas()`; de herhaalvragen slaan
+  `App.niet_geleerd()` over. Het menu blijft open (`navigatie.intussen_geleerd` vraagt of het intussen geleerd is).
 - Hoogstens **10 items per menu** (cijfertoetsen 1–9 en 0; test). Het hoofdmenu (0.23, de ontwikkelaar) staat in groepen
   met kopjes (`Scherm.menu(koppen=, grijs=)`): OEFENEN (▶ Verder, ★ Voor jou, Herhalen; 1.2.0) · VAKKEN (Wiskunde, Taal, Frans (0.66); grijs wat
   `CU.BINNENKORT` is; Leerstof = de spiekbrieven, met eerst "Welk vak?" als meer vakken spiekbrieven hebben) · JIJ
   (Mijn avatar, Winkel) · Stoppen (toets 0): 10 keuzes, het menu is vol. Vóór er meer bijkomt (Examens, Avontuur) eerst
   met de ontwikkelaar een oplossing kiezen. Onderaan staat de uitleg over F12 (geen keuze). In een groot venster staan
   de keuzes om de andere rij.
-  Voor jou (`App.voor_jou_keuzes`): de korte check, de domeinen (`kern/voor_jou.py`), de uitdaging, en de instaptoets en
-  *Wat vind je moeilijk?*. Verder stelt zelf niets voor: het gaat verder (eerst in
+  Voor jou (`App.voor_jou_keuzes`): de korte check, de domeinen (`kern/voor_jou.py`), de uitdaging, de instaptoets,
+  *Wat vind je moeilijk?* en *Wat heb je nog niet geleerd?*. Verder stelt zelf niets voor: het gaat verder (eerst in
   een reeks die nog niet af is, `schermen/reeksen.py`; wachten er meer, dan een lijst).
   F12 (`App.melden`): eerst een soort (`feedback.SOORTEN`; de ids staan in de opslag), dan een tekst die leeg mag zijn.
   Bij *Er klopt iets niet* toont het de stappen van de kern, **alleen na het nakijken** (anders verklapt F12 het antwoord);

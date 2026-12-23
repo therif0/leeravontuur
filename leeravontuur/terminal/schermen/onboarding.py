@@ -1,9 +1,9 @@
 """De eerste start (kern/onboarding.py): welkom, ouder of leraar, het wachtwoord, de kinderen; en voor een nieuw kind
-één keer *Wat vind je moeilijk?*. Overal mag je overslaan."""
+één keer *Wat heb je nog niet geleerd?* en *Wat vind je moeilijk?*. Overal mag je overslaan."""
 
-from dataclasses import replace
-
+from ...kern import niet_geleerd as NG
 from ...kern import onboarding as OB
+from .. import curriculum as CU
 from ..scherm import ENTER, ESC
 
 KR = ["Leeravontuur", "Welkom"]
@@ -61,34 +61,72 @@ def eerste_start(app):
     if namen:
         regels.append((f"Wie oefent: {', '.join(namen)}.", ""))
     regels += [("", ""),
-               ("Elk kind krijgt bij zijn eerste keer de vraag: Wat vind je moeilijk?", ""),
+               ("Elk kind krijgt bij zijn eerste keer twee vragen: wat het nog niet leerde, en wat het moeilijk vindt.", ""),
                ("Rapporten en instellingen: bij Wie ben jij? › Ouder/leraar.", ""),
                ("Met F12 kan iedereen overal iets melden.", "dim")]
     _lees(app, KR + ["Klaar"], regels, [("Enter", "verder", ("ok",))], {k: None for k in (*ENTER, ESC, ("ok",))})
     return True
 
 
-def vraag_moeilijk(app, kruimel=("Leeravontuur",), zelf=False):
-    """Elk kind (ook een bestaand): één keer *Wat vind je moeilijk?*. Esc = overslaan (dan vraagt het niet opnieuw).
-    zelf = het kind koos dit bij Voor jou: met wat het eerder aanvinkte, en Esc verandert niets."""
-    if not zelf and not OB.moeilijk_vragen(app.inst):
-        return
+def _vink(app, kruimel, titel, vraag, lijst, aan):
+    """Domeinen aanvinken; niets aanvinken mag. Geeft de ids, of None bij Esc. lijst = zoals curriculum.gemengd_themas."""
     from .gemengd import themas
-    items, koppen, _, _ = themas()
-    alle = [t for t, _ in items]
-    lijst = [(t, label, "") for t, label in items]
-    k = app.s.afvink([*kruimel, "Wat vind je moeilijk?"],
-                     f"Hallo {app.inst.naam}! Wat vind je nog moeilijk? Vink aan (Esc = overslaan).", lijst,
-                     [t for t in alle if zelf and t in app.inst.moeilijk],
-                     koppen, ok="klaar", leeg="Vink iets aan, of druk Esc als je niets moeilijk vindt.")
-    if zelf and k is None:
-        return
-    app.inst = replace(app.inst, **OB.zet_moeilijk(app.inst, k or [], alle))
-    app.basis = replace(app.basis, moeilijk=app.inst.moeilijk, moeilijk_klaar=True,
-                        gemengd_themas=app.inst.gemengd_themas)
-    app.bewaar()
-    if k:
-        app.s.lezer([*kruimel, "Wat vind je moeilijk?"],
-                    [("✔ Bedankt! Daar oefen je extra op in Herhalen › Gemengd oefenen.", "goed"),
-                     ("Je ouder of leraar ziet het ook.", "dim")],
+    items, koppen, _, _ = themas(lijst)
+    return app.s.afvink([*kruimel, titel], vraag, [(t, label, "") for t, label in items], aan, koppen, ok="klaar", leeg=None)
+
+
+def _bedankt(app, kruimel, titel, niet, moeilijk):
+    """Wat het programma met de antwoorden doet (niets aangevinkt = niets te zeggen)."""
+    regels = []
+    if niet:
+        regels += [("Wat je nog niet leerde, vragen we nog niet. In het menu kan je het altijd eens proberen.", "")]
+    if moeilijk:
+        regels += [("Wat je moeilijk vindt, oefen je extra in Herhalen › Gemengd oefenen.", "")]
+    if regels:
+        app.s.lezer([*kruimel, titel], [("✔ Bedankt!", "goed"), *regels, ("Je ouder of leraar ziet het ook.", "dim")],
                     [("Enter", "verder", ("ok",))], {x: None for x in (*ENTER, ESC, ("ok",))})
+
+
+NIET, MOEILIJK = "Nog niet geleerd", "Wat vind je moeilijk?"
+
+
+def eerste_vragen(app, kruimel=("Leeravontuur",)):
+    """Elk kind één keer: eerst wat het nog niet leerde in de klas, dan wat het van de rest moeilijk vindt. Esc = die vraag
+    overslaan. Wie vroeger al iets moeilijk noemde, krijgt alleen de vraag wat het daarvan nog niet leerde."""
+    if OB.geleerd_vragen(app.inst):
+        lijst = [x for x in CU.gemengd_themas() if x[1].id in app.inst.moeilijk]
+        k = _vink(app, kruimel, NIET, f"{app.inst.naam}, dit vond je moeilijk. Wat heb je nog niet geleerd in de klas?",
+                  lijst, []) if lijst else []
+        app.bewaar_velden(**OB.zet_niet_geleerd(app.inst, k or [], CU.te_leren()))
+        _bedankt(app, kruimel, NIET, k, None)
+        return
+    if not OB.moeilijk_vragen(app.inst):
+        return
+    if not app.inst.niet_geleerd_klaar:  # anders zei ouder/leraar het al
+        k = _vink(app, kruimel, NIET, f"Hallo {app.inst.naam}! Wat heb je nog niet geleerd in de klas? Vink aan "
+                  "(alles al geleerd = Enter).", CU.gemengd_themas(), [])
+        app.bewaar_velden(**OB.zet_niet_geleerd(app.inst, k or [], CU.te_leren()))
+    niet = NG.hele_domeinen(app.inst.niet_geleerd, CU.te_leren())
+    rest = [x for x in CU.gemengd_themas() if x[1].id not in niet]
+    k = _vink(app, kruimel, MOEILIJK, "En wat vind je nog moeilijk? Vink aan (niets = Enter).", rest, []) if rest else []
+    app.bewaar_velden(**OB.zet_moeilijk(app.inst, k or [], [d.id for _, d, _ in rest]))
+    _bedankt(app, kruimel, MOEILIJK, niet, k)
+
+
+def vraag_moeilijk(app, kruimel):
+    """Bij Voor jou: aanpassen wat het kind moeilijk vindt. Wat het nog niet leerde, staat er niet bij. Esc verandert niets."""
+    lijst = app.geleerd() or CU.gemengd_themas()
+    k = _vink(app, kruimel, MOEILIJK, "Wat vind je nog moeilijk? Vink aan (niets = alles uit).", lijst, app.inst.moeilijk)
+    if k is not None:
+        app.bewaar_velden(**OB.zet_moeilijk(app.inst, k, [d.id for _, d, _ in lijst]))
+        _bedankt(app, kruimel, MOEILIJK, None, k)
+
+
+def vraag_geleerd(app, kruimel):
+    """Bij Voor jou: aanpassen wat het kind nog niet leerde. Esc verandert niets."""
+    domeinen = CU.te_leren()
+    k = _vink(app, kruimel, NIET, "Wat heb je nog niet geleerd in de klas? Uitvinken = nu wel geleerd.", CU.gemengd_themas(),
+              NG.hele_domeinen(app.inst.niet_geleerd, domeinen))
+    if k is not None:
+        app.bewaar_velden(**OB.zet_niet_geleerd(app.inst, k, domeinen))
+        _bedankt(app, kruimel, NIET, k, None)

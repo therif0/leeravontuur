@@ -3,8 +3,8 @@
  "path": "tests/test_onboarding.py",
  "kind": "test",
  "layer": "tests",
- "lines": 148,
- "source_sha256": "83f22850dc2c8b4100e311ab59f1984c9fbcad565e72c1d79bfda5b759125a90",
+ "lines": 150,
+ "source_sha256": "a77b816687770a3786d60734711d77e930fbd16eb42c184bb3284e47f564b26b",
  "purpose": "Guards the first start: every installation until done, password first on an existing one, later comes back, children added, the child's difficulty question once and preselected in Gemengd.",
  "details": "Core tests for kern/onboarding.py and screen tests with the fake screen.",
  "module_docstring": "De eerste start (kern/onboarding.py, terminal/schermen/onboarding.py).",
@@ -77,7 +77,7 @@
   {
    "name": "TestKern",
    "qualname": "TestKern",
-   "lines": [20, 49],
+   "lines": [20, 51],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -148,7 +148,7 @@
      "name": "test_moeilijk",
      "qualname": "TestKern.test_moeilijk",
      "kind": "method",
-     "lines": [38, 43],
+     "lines": [38, 45],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -157,8 +157,8 @@
      "docstring": "",
      "explanation": "Moeilijk.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [40, 42, 43]},
-      {"target": "leeravontuur/kern/onboarding.py::zet_moeilijk", "lines": [40, 42, 43]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [40, 42, 44, 45]},
+      {"target": "leeravontuur/kern/onboarding.py::zet_moeilijk", "lines": [40, 42, 44, 45]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual", ".assertIsNone"],
@@ -169,7 +169,7 @@
      "name": "test_elk_kind_krijgt_de_vraag_een_keer",
      "qualname": "TestKern.test_elk_kind_krijgt_de_vraag_een_keer",
      "kind": "method",
-     "lines": [45, 49],
+     "lines": [47, 51],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -178,13 +178,13 @@
      "docstring": "",
      "explanation": "Elk kind krijgt de vraag een keer.",
      "calls": [
-      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [46, 47, 48]},
-      {"target": "leeravontuur/kern/onboarding.py::moeilijk_vragen", "lines": [46, 47]}
+      {"target": "leeravontuur/kern/instellingen.py::Instellingen", "lines": [48, 49, 50]},
+      {"target": "leeravontuur/kern/onboarding.py::moeilijk_vragen", "lines": [48, 49]}
      ],
      "unresolved_calls": [
       {
        "expr": "Instellingen(moeilijk='kapot', moeilijk_klaar='ja').gecontr…",
-       "lines": [48],
+       "lines": [50],
        "candidates": ["leeravontuur/kern/instellingen.py::Instellingen.gecontroleerd"],
        "candidates_count": 1
       }
@@ -198,7 +198,7 @@
   {
    "name": "TestScherm",
    "qualname": "TestScherm",
-   "lines": [52, 144],
+   "lines": [54, 146],
    "bases": ["OuderBasis"],
    "decorators": [],
    "docstring": "",
@@ -210,7 +210,7 @@
      "name": "leeg",
      "qualname": "TestScherm.leeg",
      "kind": "method",
-     "lines": [53, 54],
+     "lines": [55, 56],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -225,17 +225,17 @@
      "called_by": [
       {
        "caller": "tests/test_onboarding.py::TestScherm.test_later_werkt_zoals_vroeger_en_komt_terug",
-       "lines": [57]
+       "lines": [59]
       },
-      {"caller": "tests/test_onboarding.py::TestScherm.test_leraar_woorden", "lines": [113]},
-      {"caller": "tests/test_onboarding.py::TestScherm.test_ouder_stelt_in", "lines": [94]}
+      {"caller": "tests/test_onboarding.py::TestScherm.test_leraar_woorden", "lines": [115]},
+      {"caller": "tests/test_onboarding.py::TestScherm.test_ouder_stelt_in", "lines": [96]}
      ]
     },
     {
      "name": "test_later_werkt_zoals_vroeger_en_komt_terug",
      "qualname": "TestScherm.test_later_werkt_zoals_vroeger_en_komt_terug",
      "kind": "method",
-     "lines": [56, 64],
+     "lines": [58, 66],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -244,13 +244,13 @@
      "docstring": "",
      "explanation": "Later werkt zoals vroeger en komt terug.",
      "calls": [
-      {"target": "leeravontuur/kern/onboarding.py::nodig", "lines": [62]},
-      {"target": "tests/test_onboarding.py::TestScherm.leeg", "lines": [57]}
+      {"target": "leeravontuur/kern/onboarding.py::nodig", "lines": [64]},
+      {"target": "tests/test_onboarding.py::TestScherm.leeg", "lines": [59]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.kinderen",
-       "lines": [60],
+       "lines": [62],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -259,13 +259,13 @@
       },
       {
        "expr": "o.ouder_wachtwoord",
-       "lines": [61],
+       "lines": [63],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [58, 63],
+       "lines": [60, 65],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -282,7 +282,7 @@
      "name": "test_overgeslagen_vragen_komen_terug_na_de_eerste_start",
      "qualname": "TestScherm.test_overgeslagen_vragen_komen_terug_na_de_eerste_start",
      "kind": "method",
-     "lines": [66, 77],
+     "lines": [68, 79],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -291,24 +291,24 @@
      "docstring": "1.2.0: een kind dat eerder alleen begon en de vragen oversloeg, krijgt ze na de eerste start van ouder/leraar nog een keer; wie wel antwoordde, niet.",
      "explanation": "Questions skipped before the first start come back once; answered ones do not.",
      "calls": [
-      {"target": "leeravontuur/kern/onboarding.py::klaar", "lines": [74]}
+      {"target": "leeravontuur/kern/onboarding.py::klaar", "lines": [76]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.bewaar_instellingen",
-       "lines": [72],
+       "lines": [74],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.bewaar_instellingen"],
        "candidates_count": 1
       },
       {
        "expr": "o.instellingen_van",
-       "lines": [72, 75, 77],
+       "lines": [74, 77, 79],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [70],
+       "lines": [72],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -324,7 +324,7 @@
      "name": "test_bestaande_installatie_vraagt_eerst_het_wachtwoord",
      "qualname": "TestScherm.test_bestaande_installatie_vraagt_eerst_het_wachtwoord",
      "kind": "method",
-     "lines": [79, 91],
+     "lines": [81, 93],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -333,27 +333,27 @@
      "docstring": "",
      "explanation": "Bestaande installatie vraagt eerst het wachtwoord.",
      "calls": [
-      {"target": "leeravontuur/kern/onboarding.py::nodig", "lines": [85, 88]},
-      {"target": "leeravontuur/kern/onboarding.py::rol", "lines": [89]},
-      {"target": "leeravontuur/kern/wachtwoord.py::controleer", "lines": [91]},
-      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [81]}
+      {"target": "leeravontuur/kern/onboarding.py::nodig", "lines": [87, 90]},
+      {"target": "leeravontuur/kern/onboarding.py::rol", "lines": [91]},
+      {"target": "leeravontuur/kern/wachtwoord.py::controleer", "lines": [93]},
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [83]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.ouder_wachtwoord",
-       "lines": [91],
+       "lines": [93],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord"],
        "candidates_count": 1
       },
       {
        "expr": "o.zet_ouder_wachtwoord",
-       "lines": [81],
+       "lines": [83],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [84, 87],
+       "lines": [86, 89],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -370,7 +370,7 @@
      "name": "test_ouder_stelt_in",
      "qualname": "TestScherm.test_ouder_stelt_in",
      "kind": "method",
-     "lines": [93, 110],
+     "lines": [95, 112],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -379,21 +379,21 @@
      "docstring": "",
      "explanation": "Ouder stelt in.",
      "calls": [
-      {"target": "leeravontuur/kern/onboarding.py::moeilijk_vragen", "lines": [110]},
-      {"target": "leeravontuur/kern/onboarding.py::rol", "lines": [106]},
-      {"target": "leeravontuur/kern/wachtwoord.py::controleer", "lines": [105]},
-      {"target": "tests/test_onboarding.py::TestScherm.leeg", "lines": [94]}
+      {"target": "leeravontuur/kern/onboarding.py::moeilijk_vragen", "lines": [112]},
+      {"target": "leeravontuur/kern/onboarding.py::rol", "lines": [108]},
+      {"target": "leeravontuur/kern/wachtwoord.py::controleer", "lines": [107]},
+      {"target": "tests/test_onboarding.py::TestScherm.leeg", "lines": [96]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [110],
+       "lines": [112],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [104, 110],
+       "lines": [106, 112],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -402,13 +402,13 @@
       },
       {
        "expr": "o.ouder_wachtwoord",
-       "lines": [105],
+       "lines": [107],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.ouder_wachtwoord"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [103],
+       "lines": [105],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -425,7 +425,7 @@
      "name": "test_leraar_woorden",
      "qualname": "TestScherm.test_leraar_woorden",
      "kind": "method",
-     "lines": [112, 116],
+     "lines": [114, 118],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -434,13 +434,13 @@
      "docstring": "",
      "explanation": "Leraar woorden.",
      "calls": [
-      {"target": "leeravontuur/kern/onboarding.py::rol", "lines": [115]},
-      {"target": "tests/test_onboarding.py::TestScherm.leeg", "lines": [113]}
+      {"target": "leeravontuur/kern/onboarding.py::rol", "lines": [117]},
+      {"target": "tests/test_onboarding.py::TestScherm.leeg", "lines": [115]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [114],
+       "lines": [116],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -457,7 +457,7 @@
      "name": "test_het_kind_kiest_wat_moeilijk_is",
      "qualname": "TestScherm.test_het_kind_kiest_wat_moeilijk_is",
      "kind": "method",
-     "lines": [118, 132],
+     "lines": [120, 134],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -466,18 +466,18 @@
      "docstring": "",
      "explanation": "Het kind kiest wat moeilijk is.",
      "calls": [
-      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [127]}
+      {"target": "leeravontuur/kern/wachtwoord.py::maak", "lines": [129]}
      ],
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [122],
+       "lines": [124],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [122],
+       "lines": [124],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -486,13 +486,13 @@
       },
       {
        "expr": "o.zet_ouder_wachtwoord",
-       "lines": [127],
+       "lines": [129],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.zet_ouder_wachtwoord"],
        "candidates_count": 1
       },
       {
        "expr": "self.speel",
-       "lines": [120, 128, 131],
+       "lines": [122, 130, 133],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -509,7 +509,7 @@
      "name": "test_esc_slaat_de_vraag_over",
      "qualname": "TestScherm.test_esc_slaat_de_vraag_over",
      "kind": "method",
-     "lines": [134, 138],
+     "lines": [136, 140],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -521,13 +521,13 @@
      "unresolved_calls": [
       {
        "expr": "o.instellingen_van",
-       "lines": [137],
+       "lines": [139],
        "candidates": ["leeravontuur/kern/opslag.py::Opslag.instellingen_van"],
        "candidates_count": 1
       },
       {
        "expr": "o.kinderen",
-       "lines": [137],
+       "lines": [139],
        "candidates": [
         "leeravontuur/kern/opslag.py::Opslag.kinderen",
         "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.kinderen"
@@ -536,7 +536,7 @@
       },
       {
        "expr": "self.speel",
-       "lines": [136],
+       "lines": [138],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -553,7 +553,7 @@
      "name": "test_een_kind_dat_al_antwoordde_krijgt_de_vraag_niet",
      "qualname": "TestScherm.test_een_kind_dat_al_antwoordde_krijgt_de_vraag_niet",
      "kind": "method",
-     "lines": [140, 144],
+     "lines": [142, 146],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -565,7 +565,7 @@
      "unresolved_calls": [
       {
        "expr": "self.speel",
-       "lines": [142],
+       "lines": [144],
        "candidates": [
         "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
         "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",

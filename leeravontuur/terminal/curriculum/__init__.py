@@ -146,6 +146,12 @@ def indeling():
     return uit
 
 
+def te_leren():
+    """[(domein-id, [onderwerp-ids])] voor "nog niet geleerd" (kern/niet_geleerd.py): de domeinen van Gemengd oefenen, met al
+    hun onderwerpen waarvan er antwoorden bewaard worden (Gemengd zelf is geen leerstof)."""
+    return [(d.id, [o.id for o in d.onderwerpen if o.opslag]) for _, d, _ in gemengd_themas()]
+
+
 def gemengd_themas():
     """De thema's van Gemengd oefenen (kern/reeks.py): elk domein met onderwerpen die een reeks hebben, per vak.
     [(vak, domein, (bewaarde ids, ...))]. Een nieuw vak (Taal) komt er vanzelf bij."""

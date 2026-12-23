@@ -3,26 +3,18 @@
  "path": "leeravontuur/terminal/schermen/instaptoets.py",
  "kind": "python",
  "layer": "terminal",
- "lines": 144,
- "source_sha256": "5f1e0f9ae9a99dda0f75b462db31c7bd8ed20096a91d38b92339596e29a9b905",
+ "lines": 138,
+ "source_sha256": "d028819cb464a019856083e1c93aa181ab5f85ab233411453ad105c864906546",
  "purpose": "Screens of the placement check: offered once after 'Wat vind je moeilijk?' (Ja, Later, Nee), choose a subject, the questions without tips or second chance, then the result per domain in child-friendly words.",
  "details": "Reuses Oefenaar.speel with a lazy question list whose year depends on the previous answer, and an Oefenaar subclass whose verwerk only records the answer (no review box, no points).",
  "module_docstring": "De instaptoets (kern/instaptoets.py): na *Wat vind je moeilijk?* één keer aangeboden, vrijwillig, per vak.",
  "imports": [
   {"module": "random", "names": [], "alias": null, "line": 7, "resolves_to": [], "internal": false},
   {
-   "module": "dataclasses",
-   "names": ["replace"],
-   "alias": null,
-   "line": 8,
-   "resolves_to": [],
-   "internal": false
-  },
-  {
    "module": "leeravontuur.kern",
    "names": ["instaptoets"],
    "alias": null,
-   "line": 10,
+   "line": 9,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/instaptoets.py"],
    "internal": true
   },
@@ -30,7 +22,7 @@
    "module": "leeravontuur.kern",
    "names": ["reeks"],
    "alias": null,
-   "line": 11,
+   "line": 10,
    "resolves_to": ["leeravontuur/kern/__init__.py", "leeravontuur/kern/reeks.py"],
    "internal": true
   },
@@ -38,7 +30,7 @@
    "module": "leeravontuur.terminal",
    "names": ["curriculum"],
    "alias": null,
-   "line": 12,
+   "line": 11,
    "resolves_to": ["leeravontuur/terminal/__init__.py", "leeravontuur/terminal/curriculum/__init__.py"],
    "internal": true
   },
@@ -46,7 +38,7 @@
    "module": "leeravontuur.terminal.scherm",
    "names": ["ENTER", "ESC", "TerugNaar"],
    "alias": null,
-   "line": 13,
+   "line": 12,
    "resolves_to": ["leeravontuur/terminal/scherm.py"],
    "internal": true
   },
@@ -54,24 +46,29 @@
    "module": "leeravontuur.terminal.oefenaar",
    "names": ["Oefenaar"],
    "alias": null,
-   "line": 99,
+   "line": 93,
    "resolves_to": ["leeravontuur/terminal/oefenaar.py"],
    "internal": true
   }
  ],
- "imported_by": ["leeravontuur/terminal/app.py", "tests/test_instaptoets.py", "tests/test_uitdaging_en_check.py"],
+ "imported_by": [
+  "leeravontuur/terminal/app.py",
+  "tests/test_instaptoets.py",
+  "tests/test_niet_geleerd.py",
+  "tests/test_uitdaging_en_check.py"
+ ],
  "module_calls": [],
  "constants": [
   {
    "name": "KR",
-   "line": 15,
+   "line": 14,
    "value_type": "List",
    "value_preview": "['Leeravontuur', 'Instaptoets']",
    "explanation": ""
   },
   {
    "name": "WOORD",
-   "line": 16,
+   "line": 15,
    "value_type": "Dict",
    "value_preview": "{'beheerst': '✔ sterk', 'bijna': 'bijna', 'oefenen': '! hier gaan we …",
    "explanation": ""
@@ -82,21 +79,21 @@
   {
    "name": "_Vragen",
    "qualname": "_Vragen",
-   "lines": [76, 94],
+   "lines": [70, 88],
    "bases": [],
    "decorators": [],
    "docstring": "De vragen van de toets: elke vraag pas als ze aan de beurt is (het leerjaar hangt af van de vorige).",
    "explanation": "The questions of the check, made only when it is their turn (the year depends on the previous answer).",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [119]}
+    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [113]}
    ],
    "methods": [
     {
      "name": "__init__",
      "qualname": "_Vragen.__init__",
      "kind": "method",
-     "lines": [79, 80],
+     "lines": [73, 74],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "app", "kind": "positional", "default": null, "annotation": null},
@@ -111,14 +108,14 @@
      "external_calls": ["set"],
      "dynamic": [],
      "called_by": [
-      {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [119]}
+      {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [113]}
      ]
     },
     {
      "name": "__len__",
      "qualname": "_Vragen.__len__",
      "kind": "method",
-     "lines": [82, 83],
+     "lines": [76, 77],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -136,7 +133,7 @@
      "name": "__getitem__",
      "qualname": "_Vragen.__getitem__",
      "kind": "method",
-     "lines": [85, 91],
+     "lines": [79, 85],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "i", "kind": "positional", "default": null, "annotation": null}
@@ -146,13 +143,13 @@
      "docstring": "",
      "explanation": "Makes questions up to i, at the year the check gives.",
      "calls": [
-      {"target": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [88]},
-      {"target": "leeravontuur/kern/reeks.py::onderwerp_van", "lines": [90]}
+      {"target": "leeravontuur/kern/reeks.py::maak_vraag", "lines": [82]},
+      {"target": "leeravontuur/kern/reeks.py::onderwerp_van", "lines": [84]}
      ],
      "unresolved_calls": [
       {
        "expr": "self.toets.stap",
-       "lines": [87],
+       "lines": [81],
        "candidates": [
         "leeravontuur/kern/instaptoets.py::Toets.stap",
         "leeravontuur/kern/wiskunde/eenheden.py::Omzetting.stap",
@@ -171,7 +168,7 @@
      "name": "__iter__",
      "qualname": "_Vragen.__iter__",
      "kind": "method",
-     "lines": [93, 94],
+     "lines": [87, 88],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -190,21 +187,21 @@
   {
    "name": "Meten",
    "qualname": "doe.Meten",
-   "lines": [107, 109],
+   "lines": [101, 103],
    "bases": ["Oefenaar"],
    "decorators": [],
    "docstring": "",
    "explanation": "Oefenaar that only measures: verwerk records the answer in the check.",
    "attributes": [],
    "instantiated_by": [
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [111]}
+    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [105]}
    ],
    "methods": [
     {
      "name": "verwerk",
      "qualname": "doe.doe.Meten.verwerk",
      "kind": "method",
-     "lines": [108, 109],
+     "lines": [102, 103],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -220,7 +217,7 @@
      "unresolved_calls": [
       {
        "expr": "toets.antwoord",
-       "lines": [109],
+       "lines": [103],
        "candidates": [
         "leeravontuur/kern/frans/tijden.py::TijdZin.antwoord",
         "leeravontuur/kern/frans/werkwoorden.py::FrZin.antwoord",
@@ -241,47 +238,10 @@
  ],
  "functions": [
   {
-   "name": "_bewaar",
-   "qualname": "_bewaar",
-   "kind": "function",
-   "lines": [19, 22],
-   "params": [
-    {"name": "app", "kind": "positional", "default": null, "annotation": null},
-    {"name": "velden", "kind": "kwarg", "default": null, "annotation": null}
-   ],
-   "returns": null,
-   "decorators": [],
-   "docstring": "",
-   "explanation": "Updates and saves the child's settings.",
-   "calls": [],
-   "unresolved_calls": [
-    {
-     "expr": "app.bewaar",
-     "lines": [22],
-     "candidates": [
-      "leeravontuur/kern/lopend.py::Stand.bewaar",
-      "leeravontuur/kern/winkeltijd.py::Winkeltijd.bewaar",
-      "leeravontuur/terminal/app.py::App.bewaar",
-      "leeravontuur/terminal/schermen/schrijven.py::Schrijven.bewaar",
-      "leeravontuur/terminal/vraagstuk.py::_MetTip.bewaar"
-     ],
-     "candidates_count": 5
-    }
-   ],
-   "external_calls": ["dataclasses.replace"],
-   "dynamic": [],
-   "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::aanbieden", "lines": [35]},
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::check_later", "lines": [68]},
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [124]},
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::kies_vak", "lines": [50]}
-   ]
-  },
-  {
    "name": "aanbieden",
    "qualname": "aanbieden",
    "kind": "function",
-   "lines": [25, 38],
+   "lines": [18, 31],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -290,13 +250,18 @@
    "docstring": "Eén keer na de eerste start van het kind (tot het ja of nee zegt; Esc of Later = de volgende keer).",
    "explanation": "Offers the check once (Ja, Later, Nee) and lets the child pick subjects until Klaar.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/instaptoets.py::_bewaar", "lines": [35]},
-    {"target": "leeravontuur/terminal/schermen/instaptoets.py::kies_vak", "lines": [38]}
+    {"target": "leeravontuur/terminal/schermen/instaptoets.py::kies_vak", "lines": [31]}
    ],
    "unresolved_calls": [
     {
+     "expr": "app.bewaar_velden",
+     "lines": [28],
+     "candidates": ["leeravontuur/terminal/app.py::App.bewaar_velden"],
+     "candidates_count": 1
+    },
+    {
      "expr": "app.s.menu",
-     "lines": [29],
+     "lines": [22],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -312,7 +277,7 @@
    "name": "kies_vak",
    "qualname": "kies_vak",
    "kind": "function",
-   "lines": [41, 56],
+   "lines": [34, 49],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -321,14 +286,19 @@
    "docstring": "\"Welk vak?\" tot Klaar (ook langs Voor jou, voor wie eerst Nee zei).",
    "explanation": "Choose a subject for the placement test until Klaar; also reached from Voor jou.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/instaptoets.py::_bewaar", "lines": [50]},
-    {"target": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [53]},
-    {"target": "leeravontuur/terminal/schermen/instaptoets.py::domeinen", "lines": [45, 46]}
+    {"target": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [46]},
+    {"target": "leeravontuur/terminal/schermen/instaptoets.py::domeinen", "lines": [38, 39]}
    ],
    "unresolved_calls": [
     {
-     "expr": "app.gebruik.onderwerp",
+     "expr": "app.bewaar_velden",
      "lines": [43],
+     "candidates": ["leeravontuur/terminal/app.py::App.bewaar_velden"],
+     "candidates_count": 1
+    },
+    {
+     "expr": "app.gebruik.onderwerp",
+     "lines": [36],
      "candidates": [
       "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
       "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
@@ -339,7 +309,7 @@
     },
     {
      "expr": "app.s.menu",
-     "lines": [46],
+     "lines": [39],
      "candidates": [
       "leeravontuur/terminal/scherm.py::Scherm.menu",
       "leeravontuur/terminal/schermen/ouder.py::Ouderdeel.menu"
@@ -350,15 +320,15 @@
    "external_calls": ["len"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.voor_jou_keuzes", "lines": [542]},
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::aanbieden", "lines": [38]}
+    {"caller": "leeravontuur/terminal/app.py::App.voor_jou_keuzes", "lines": [557]},
+    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::aanbieden", "lines": [31]}
    ]
   },
   {
    "name": "check",
    "qualname": "check",
    "kind": "function",
-   "lines": [59, 64],
+   "lines": [52, 57],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "vak_id", "kind": "positional", "default": null, "annotation": null},
@@ -369,13 +339,13 @@
    "docstring": "De korte check na 6 weken (★ Voor jou): dezelfde toets, alleen voor deze domeinen, en daarna \"zo ben je gegroeid\". Ook na een check die meteen stopte, komt ze pas over een week terug.",
    "explanation": "The short check after 6 weeks: the same test for a few domains.",
    "calls": [
-    {"target": "leeravontuur/terminal/schermen/instaptoets.py::check_later", "lines": [63]},
-    {"target": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [64]}
+    {"target": "leeravontuur/terminal/schermen/instaptoets.py::check_later", "lines": [56]},
+    {"target": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [57]}
    ],
    "unresolved_calls": [
     {
      "expr": "app.gebruik.onderwerp",
-     "lines": [62],
+     "lines": [55],
      "candidates": [
       "leeravontuur/kern/gebruikslog.py::Log.onderwerp",
       "leeravontuur/kern/onderwerp.py::Onderwerp.onderwerp",
@@ -388,14 +358,14 @@
    "external_calls": ["next"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [528]}
+    {"caller": "leeravontuur/terminal/app.py::App.voor_jou_tips", "lines": [543]}
    ]
   },
   {
    "name": "check_later",
    "qualname": "check_later",
    "kind": "function",
-   "lines": [67, 68],
+   "lines": [60, 61],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null}
    ],
@@ -404,45 +374,59 @@
    "docstring": "",
    "explanation": "Remembers not to offer the check again for a week.",
    "calls": [
-    {"target": "leeravontuur/kern/instaptoets.py::check_later", "lines": [68]},
-    {"target": "leeravontuur/terminal/schermen/instaptoets.py::_bewaar", "lines": [68]}
+    {"target": "leeravontuur/kern/instaptoets.py::check_later", "lines": [61]}
    ],
-   "unresolved_calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "app.bewaar_velden",
+     "lines": [61],
+     "candidates": ["leeravontuur/terminal/app.py::App.bewaar_velden"],
+     "candidates_count": 1
+    }
+   ],
    "external_calls": [],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::check", "lines": [63]}
+    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::check", "lines": [56]}
    ]
   },
   {
    "name": "domeinen",
    "qualname": "domeinen",
    "kind": "function",
-   "lines": [71, 73],
+   "lines": [64, 67],
    "params": [
+    {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "vak", "kind": "positional", "default": null, "annotation": null}
    ],
    "returns": null,
    "decorators": [],
-   "docstring": "",
+   "docstring": "De domeinen van een vak met vragen die het kind al leerde: [(thema-id, label, vaardigheden)].",
    "explanation": "The domains of a subject with the skills that exist.",
    "calls": [
-    {"target": "leeravontuur/kern/reeks.py::bestaat", "lines": [72, 73]},
-    {"target": "leeravontuur/terminal/curriculum/__init__.py::gemengd_themas", "lines": [72]}
+    {"target": "leeravontuur/kern/reeks.py::bestaat", "lines": [66, 67]}
    ],
-   "unresolved_calls": [],
+   "unresolved_calls": [
+    {
+     "expr": "app.geleerd",
+     "lines": [66],
+     "candidates": ["leeravontuur/terminal/app.py::App.geleerd"],
+     "candidates_count": 1
+    }
+   ],
    "external_calls": ["any"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [102]},
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::kies_vak", "lines": [45, 46]}
+    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::doe", "lines": [96]},
+    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::kies_vak", "lines": [38, 39]},
+    {"caller": "tests/test_niet_geleerd.py::TestKind.test_het_programma_vraagt_het_niet", "lines": [112]}
    ]
   },
   {
    "name": "doe",
    "qualname": "doe",
    "kind": "function",
-   "lines": [97, 144],
+   "lines": [91, 138],
    "params": [
     {"name": "app", "kind": "positional", "default": null, "annotation": null},
     {"name": "vak", "kind": "positional", "default": null, "annotation": null},
@@ -453,19 +437,24 @@
    "docstring": "De instaptoets van één vak; bewaart de uitslag en toont ze. alleen = de thema-ids van een korte check.",
    "explanation": "Runs the check for one subject, saves the result and shows it.",
    "calls": [
-    {"target": "leeravontuur/kern/instaptoets.py::Toets.__init__", "lines": [102]},
-    {"target": "leeravontuur/kern/instaptoets.py::bewaar", "lines": [124]},
-    {"target": "leeravontuur/kern/instaptoets.py::gegroeid", "lines": [130]},
-    {"target": "leeravontuur/kern/instaptoets.py::groei", "lines": [137]},
-    {"target": "leeravontuur/terminal/schermen/instaptoets.py::_Vragen.__init__", "lines": [119]},
-    {"target": "leeravontuur/terminal/schermen/instaptoets.py::_bewaar", "lines": [124]},
-    {"target": "leeravontuur/terminal/schermen/instaptoets.py::doe.Meten", "lines": [111]},
-    {"target": "leeravontuur/terminal/schermen/instaptoets.py::domeinen", "lines": [102]}
+    {"target": "leeravontuur/kern/instaptoets.py::Toets.__init__", "lines": [96]},
+    {"target": "leeravontuur/kern/instaptoets.py::bewaar", "lines": [118]},
+    {"target": "leeravontuur/kern/instaptoets.py::gegroeid", "lines": [124]},
+    {"target": "leeravontuur/kern/instaptoets.py::groei", "lines": [131]},
+    {"target": "leeravontuur/terminal/schermen/instaptoets.py::_Vragen.__init__", "lines": [113]},
+    {"target": "leeravontuur/terminal/schermen/instaptoets.py::doe.Meten", "lines": [105]},
+    {"target": "leeravontuur/terminal/schermen/instaptoets.py::domeinen", "lines": [96]}
    ],
    "unresolved_calls": [
     {
+     "expr": "app.bewaar_velden",
+     "lines": [118],
+     "candidates": ["leeravontuur/terminal/app.py::App.bewaar_velden"],
+     "candidates_count": 1
+    },
+    {
      "expr": "app.inst.leerjaar_voor",
-     "lines": [102, 118],
+     "lines": [96, 112],
      "candidates": [
       "leeravontuur/kern/instellingen.py::Instellingen.leerjaar_voor",
       "leeravontuur/terminal/app.py::App.leerjaar_voor"
@@ -474,13 +463,13 @@
     },
     {
      "expr": "app.s.lezer",
-     "lines": [144],
+     "lines": [138],
      "candidates": ["leeravontuur/terminal/scherm.py::Scherm.lezer"],
      "candidates_count": 1
     },
     {
      "expr": "oef.speel",
-     "lines": [118],
+     "lines": [112],
      "candidates": [
       "leeravontuur/terminal/oefenaar.py::Oefenaar.speel",
       "leeravontuur/terminal/schermen/gemengd.py::Gemengd.speel",
@@ -490,7 +479,7 @@
     },
     {
      "expr": "toets.uitslag",
-     "lines": [122],
+     "lines": [116],
      "candidates": [
       "leeravontuur/kern/instaptoets.py::Toets.uitslag",
       "leeravontuur/terminal/schermen/snelrekenen.py::Snelrekenen.uitslag"
@@ -501,8 +490,8 @@
    "external_calls": ["any", "len", "range"],
    "dynamic": [],
    "called_by": [
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::check", "lines": [64]},
-    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::kies_vak", "lines": [53]}
+    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::check", "lines": [57]},
+    {"caller": "leeravontuur/terminal/schermen/instaptoets.py::kies_vak", "lines": [46]}
    ]
   }
  ]

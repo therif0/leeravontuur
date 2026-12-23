@@ -89,7 +89,7 @@ class TestScherm(OuderBasis):
         from leeravontuur.terminal.schermen import instaptoets as S
         o, k = self.kind()
         een = [("wiskunde.hoofdrekenen", "Hoofdrekenen", ["wiskunde.hoofdrekenen.tafels"])]  # altijd een getal typen
-        patch = mock.patch.object(S, "domeinen", lambda vak: een)
+        patch = mock.patch.object(S, "domeinen", lambda app, vak: een)
         patch.start()
         self.addCleanup(patch.stop)
         # Ja, Wiskunde, één antwoord ("0"), dan Esc (← = "Ja, stoppen") en Klaar
@@ -121,7 +121,7 @@ class TestScherm(OuderBasis):
         een = [("wiskunde.hoofdrekenen", "Hoofdrekenen", ["wiskunde.hoofdrekenen.tafels"])]
         for niveau, daarna in ((0, "Wat wil je doen?"), (1, "Welk vak?")):
             o, k = self.kind()
-            with mock.patch.object(S, "domeinen", lambda vak: een):
+            with mock.patch.object(S, "domeinen", lambda app, vak: een):
                 scherm, _ = self.speel([OK, OK, "1", "1", *"0", OK, OK, ("klik_op", ("kruimel", niveau)),
                                         curses.KEY_LEFT, OK], opslag=o)
             laatste = max(i for i, b in enumerate(scherm.beelden) if "Wil je stoppen" in b)
