@@ -3,8 +3,8 @@
  "path": "tests/test_f4_frans.py",
  "kind": "test",
  "layer": "tests",
- "lines": 276,
- "source_sha256": "5e5da8fb10701423df41d58162971402ba8d28dd201fa8478ea98816b661b127",
+ "lines": 289,
+ "source_sha256": "f173949314da256bc57d61fc8278b265cc123a7ade281e77bf3aba8343786806",
  "purpose": "Tests Frans F4 (0.69): the near future and the passé composé: list, checking, misconceptions, Welke tijd? (the traps), Omzetten and the screens.",
  "details": "Kern tests of participles, auxiliaries, tenses and agreement, of checking (steps with the subject, 1990 spelling, irregular participles, traps) and nepscherm tests of the step helper, Omzetten and Welke tijd?.",
  "module_docstring": "F4 · 0.69: Frans › Werkwoorden (de nabije toekomst en de passé composé): de lijst (tijden, deelwoord, hulp), nakijken en de denkfouten, Welke tijd? (de valkuilen), Omzetten, de schermen (stap voor stap, j' aan het gat).",
@@ -269,7 +269,7 @@
   {
    "name": "TestNakijken",
    "qualname": "TestNakijken",
-   "lines": [97, 226],
+   "lines": [97, 239],
    "bases": ["unittest.TestCase"],
    "decorators": [],
    "docstring": "",
@@ -500,7 +500,7 @@
      "name": "test_spelling_1990",
      "qualname": "TestNakijken.test_spelling_1990",
      "kind": "method",
-     "lines": [191, 194],
+     "lines": [191, 196],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -509,9 +509,9 @@
      "docstring": "",
      "explanation": "The 1990 spelling is accepted.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [193]},
-      {"target": "leeravontuur/kern/frans/werkwoorden.py::FrZin", "lines": [194]},
-      {"target": "leeravontuur/kern/frans/werkwoorden.py::nakijken", "lines": [194]},
+      {"target": "leeravontuur/kern/frans/tijden.py::nakijken", "lines": [195]},
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::FrZin", "lines": [193]},
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::nakijken", "lines": [196]},
       {"target": "tests/test_f4_frans.py::tz", "lines": [192]}
      ],
      "unresolved_calls": [],
@@ -520,10 +520,43 @@
      "called_by": []
     },
     {
+     "name": "test_wat_bewaard_is_heet_nog_diner_met_een_dakje",
+     "qualname": "TestNakijken.test_wat_bewaard_is_heet_nog_diner_met_een_dakje",
+     "kind": "method",
+     "lines": [198, 207],
+     "params": [
+      {"name": "self", "kind": "positional", "default": null, "annotation": null}
+     ],
+     "returns": null,
+     "decorators": [],
+     "docstring": "De groep in de herhaalbak en de antwoorden: fw/dîner/2 (een id verandert nooit), het kind ziet diner.",
+     "explanation": "",
+     "calls": [
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::FrZin", "lines": [206]},
+      {"target": "leeravontuur/kern/frans/werkwoorden.py::nakijken", "lines": [207]}
+     ],
+     "unresolved_calls": [
+      {
+       "expr": "o.maak",
+       "lines": [203],
+       "candidates": [
+        "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
+        "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
+        "leeravontuur/kern/wiskunde/eenheden.py::Maten.maak",
+        "leeravontuur/terminal/toetsoefenaar.py::ToetsOefenaar.maak"
+       ],
+       "candidates_count": 4
+      }
+     ],
+     "external_calls": [".assertEqual", ".assertTrue", ".split", "random.Random", "range"],
+     "dynamic": [],
+     "called_by": []
+    },
+    {
      "name": "test_hoofdletter_na_het_tijdwoord",
      "qualname": "TestNakijken.test_hoofdletter_na_het_tijdwoord",
      "kind": "method",
-     "lines": [196, 199],
+     "lines": [209, 212],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -532,7 +565,7 @@
      "docstring": "",
      "explanation": "No capital needed after the time word.",
      "calls": [
-      {"target": "tests/test_f4_frans.py::tz", "lines": [197, 199]}
+      {"target": "tests/test_f4_frans.py::tz", "lines": [210, 212]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertEqual"],
@@ -543,7 +576,7 @@
      "name": "test_welke_tijd_valkuilen",
      "qualname": "TestNakijken.test_welke_tijd_valkuilen",
      "kind": "method",
-     "lines": [201, 207],
+     "lines": [214, 220],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -553,10 +586,10 @@
      "explanation": "The traps (aller + a place, avoir + a thing).",
      "calls": [],
      "unresolved_calls": [
-      {"expr": "T.WELKE_TIJD.diagnose", "lines": [205, 207], "candidates": [], "candidates_count": 66},
+      {"expr": "T.WELKE_TIJD.diagnose", "lines": [218, 220], "candidates": [], "candidates_count": 66},
       {
        "expr": "T.WELKE_TIJD.maak",
-       "lines": [203],
+       "lines": [216],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -574,7 +607,7 @@
      "name": "test_omzetten",
      "qualname": "TestNakijken.test_omzetten",
      "kind": "method",
-     "lines": [209, 217],
+     "lines": [222, 230],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -583,13 +616,13 @@
      "docstring": "",
      "explanation": "Omzetten.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [211]},
-      {"target": "tests/test_f4_frans.py::tz", "lines": [215]}
+      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [224]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [228]}
      ],
      "unresolved_calls": [
       {
        "expr": "T.OMZETTEN.maak",
-       "lines": [210],
+       "lines": [223],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -607,7 +640,7 @@
      "name": "test_herhaling",
      "qualname": "TestNakijken.test_herhaling",
      "kind": "method",
-     "lines": [219, 226],
+     "lines": [232, 239],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -616,12 +649,12 @@
      "docstring": "",
      "explanation": "Repeats.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [224]}
+      {"target": "leeravontuur/kern/frans/tijden.py::zin_van", "lines": [237]}
      ],
      "unresolved_calls": [
       {
        "expr": "T.PASSE_COMPOSE.maak",
-       "lines": [220],
+       "lines": [233],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -632,7 +665,7 @@
       },
       {
        "expr": "T.PASSE_COMPOSE.maak_herhaling",
-       "lines": [223, 225],
+       "lines": [236, 238],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling",
@@ -642,13 +675,13 @@
       },
       {
        "expr": "T.PASSE_COMPOSE.onderwerp_van_sleutel",
-       "lines": [221],
+       "lines": [234],
        "candidates": [],
        "candidates_count": 24
       },
       {
        "expr": "T.WELKE_TIJD.maak_herhaling",
-       "lines": [226],
+       "lines": [239],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak_herhaling",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak_herhaling",
@@ -666,7 +699,7 @@
   {
    "name": "TestScherm",
    "qualname": "TestScherm",
-   "lines": [229, 272],
+   "lines": [242, 285],
    "bases": ["Basis"],
    "decorators": [],
    "docstring": "",
@@ -678,7 +711,7 @@
      "name": "stel",
      "qualname": "TestScherm.stel",
      "kind": "method",
-     "lines": [230, 231],
+     "lines": [243, 244],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null},
       {"name": "o", "kind": "positional", "default": null, "annotation": null},
@@ -694,13 +727,13 @@
      "unresolved_calls": [
       {
        "expr": "o.parameters",
-       "lines": [231],
+       "lines": [244],
        "candidates": ["leeravontuur/kern/onderwerp.py::Onderwerp.parameters"],
        "candidates_count": 1
       },
       {
        "expr": "o.stel",
-       "lines": [231],
+       "lines": [244],
        "candidates": [
         "leeravontuur/kern/frans/tijden.py::_Tijden.stel",
         "leeravontuur/kern/frans/werkwoorden.py::_Werkwoorden.stel"
@@ -711,17 +744,17 @@
      "external_calls": ["random.Random"],
      "dynamic": [],
      "called_by": [
-      {"caller": "tests/test_f4_frans.py::TestScherm.test_futur_stap_voor_stap", "lines": [237]},
-      {"caller": "tests/test_f4_frans.py::TestScherm.test_omzetten_toont_de_bronzin", "lines": [254]},
-      {"caller": "tests/test_f4_frans.py::TestScherm.test_past_op_elke_grootte", "lines": [268]},
-      {"caller": "tests/test_f4_frans.py::TestScherm.test_pc_met_j", "lines": [245]}
+      {"caller": "tests/test_f4_frans.py::TestScherm.test_futur_stap_voor_stap", "lines": [250]},
+      {"caller": "tests/test_f4_frans.py::TestScherm.test_omzetten_toont_de_bronzin", "lines": [267]},
+      {"caller": "tests/test_f4_frans.py::TestScherm.test_past_op_elke_grootte", "lines": [281]},
+      {"caller": "tests/test_f4_frans.py::TestScherm.test_pc_met_j", "lines": [258]}
      ]
     },
     {
      "name": "test_futur_stap_voor_stap",
      "qualname": "TestScherm.test_futur_stap_voor_stap",
      "kind": "method",
-     "lines": [233, 241],
+     "lines": [246, 254],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -730,9 +763,11 @@
      "docstring": "",
      "explanation": "The near future step by step.",
      "calls": [
-      {"target": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [235]},
-      {"target": "tests/test_f4_frans.py::TestScherm.stel", "lines": [237]},
-      {"target": "tests/test_f4_frans.py::tz", "lines": [234]}
+      {"target": "leeravontuur/kern/frans/tijden.py::stappen", "lines": [248]},
+      {"target": "tests/test_f4_frans.py::TestScherm.stel", "lines": [250]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [247]},
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [252, 253]},
+      {"target": "tests/test_schermen.py::Basis.speel_vast", "lines": [250]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens", ".speel_vast", "next", "str"],
@@ -743,7 +778,7 @@
      "name": "test_pc_met_j",
      "qualname": "TestScherm.test_pc_met_j",
      "kind": "method",
-     "lines": [243, 250],
+     "lines": [256, 263],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -752,8 +787,10 @@
      "docstring": "",
      "explanation": "Passé composé with j'.",
      "calls": [
-      {"target": "tests/test_f4_frans.py::TestScherm.stel", "lines": [245]},
-      {"target": "tests/test_f4_frans.py::tz", "lines": [244]}
+      {"target": "tests/test_f4_frans.py::TestScherm.stel", "lines": [258]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [257]},
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [260, 261, 262]},
+      {"target": "tests/test_schermen.py::Basis.speel_vast", "lines": [258]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens", ".speel_vast"],
@@ -764,7 +801,7 @@
      "name": "test_omzetten_toont_de_bronzin",
      "qualname": "TestScherm.test_omzetten_toont_de_bronzin",
      "kind": "method",
-     "lines": [252, 256],
+     "lines": [265, 269],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -773,8 +810,10 @@
      "docstring": "",
      "explanation": "Omzetten shows the source sentence.",
      "calls": [
-      {"target": "tests/test_f4_frans.py::TestScherm.stel", "lines": [254]},
-      {"target": "tests/test_f4_frans.py::tz", "lines": [253]}
+      {"target": "tests/test_f4_frans.py::TestScherm.stel", "lines": [267]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [266]},
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [268]},
+      {"target": "tests/test_schermen.py::Basis.speel_vast", "lines": [267]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertTrue", ".ergens", ".speel_vast"],
@@ -785,7 +824,7 @@
      "name": "test_welke_tijd",
      "qualname": "TestScherm.test_welke_tijd",
      "kind": "method",
-     "lines": [258, 262],
+     "lines": [271, 275],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -793,11 +832,14 @@
      "decorators": [],
      "docstring": "",
      "explanation": "'Welke tijd?' on screen.",
-     "calls": [],
+     "calls": [
+      {"target": "tests/test_schermen.py::Basis.ergens", "lines": [274]},
+      {"target": "tests/test_schermen.py::Basis.speel_vast", "lines": [273]}
+     ],
      "unresolved_calls": [
       {
        "expr": "T.WELKE_TIJD.maak",
-       "lines": [259],
+       "lines": [272],
        "candidates": [
         "leeravontuur/kern/onderwerp.py::Onderwerp.maak",
         "leeravontuur/kern/wiskunde/echt.py::MatenMetEcht.maak",
@@ -815,7 +857,7 @@
      "name": "test_past_op_elke_grootte",
      "qualname": "TestScherm.test_past_op_elke_grootte",
      "kind": "method",
-     "lines": [264, 272],
+     "lines": [277, 285],
      "params": [
       {"name": "self", "kind": "positional", "default": null, "annotation": null}
      ],
@@ -824,8 +866,9 @@
      "docstring": "",
      "explanation": "Fits every window size.",
      "calls": [
-      {"target": "tests/test_f4_frans.py::TestScherm.stel", "lines": [268]},
-      {"target": "tests/test_f4_frans.py::tz", "lines": [265]}
+      {"target": "tests/test_f4_frans.py::TestScherm.stel", "lines": [281]},
+      {"target": "tests/test_f4_frans.py::tz", "lines": [278]},
+      {"target": "tests/test_schermen.py::Basis.speel_vast", "lines": [281]}
      ],
      "unresolved_calls": [],
      "external_calls": [".assertLessEqual", ".speel_vast", ".subTest", "len"],
@@ -862,22 +905,22 @@
    "dynamic": [],
    "called_by": [
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_futur", "lines": [103]},
-    {"caller": "tests/test_f4_frans.py::TestNakijken.test_hoofdletter_na_het_tijdwoord", "lines": [197, 199]},
+    {"caller": "tests/test_f4_frans.py::TestNakijken.test_hoofdletter_na_het_tijdwoord", "lines": [210, 212]},
     {
      "caller": "tests/test_f4_frans.py::TestNakijken.test_keuze_na_aller_niet_altijd_de_eerste",
      "lines": [151]
     },
-    {"caller": "tests/test_f4_frans.py::TestNakijken.test_omzetten", "lines": [215]},
+    {"caller": "tests/test_f4_frans.py::TestNakijken.test_omzetten", "lines": [228]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_avoir", "lines": [115, 129]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_etre_akkoord", "lines": [165, 170, 173]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_pc_onregelmatig", "lines": [185]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_spelling_1990", "lines": [192]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_stap_deelwoord_accent", "lines": [179]},
     {"caller": "tests/test_f4_frans.py::TestNakijken.test_stap_met_onderwerp", "lines": [137, 142]},
-    {"caller": "tests/test_f4_frans.py::TestScherm.test_futur_stap_voor_stap", "lines": [234]},
-    {"caller": "tests/test_f4_frans.py::TestScherm.test_omzetten_toont_de_bronzin", "lines": [253]},
-    {"caller": "tests/test_f4_frans.py::TestScherm.test_past_op_elke_grootte", "lines": [265]},
-    {"caller": "tests/test_f4_frans.py::TestScherm.test_pc_met_j", "lines": [244]}
+    {"caller": "tests/test_f4_frans.py::TestScherm.test_futur_stap_voor_stap", "lines": [247]},
+    {"caller": "tests/test_f4_frans.py::TestScherm.test_omzetten_toont_de_bronzin", "lines": [266]},
+    {"caller": "tests/test_f4_frans.py::TestScherm.test_past_op_elke_grootte", "lines": [278]},
+    {"caller": "tests/test_f4_frans.py::TestScherm.test_pc_met_j", "lines": [257]}
    ]
   },
   {

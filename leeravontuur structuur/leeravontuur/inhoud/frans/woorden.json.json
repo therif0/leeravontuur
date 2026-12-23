@@ -3,10 +3,10 @@
  "path": "leeravontuur/inhoud/frans/woorden.json",
  "kind": "json",
  "layer": "inhoud",
- "lines": 5802,
- "source_sha256": "60a4fcfac44a726be3e85af27278139384dbb9950f4e60577ab71cc8728f1a46",
- "purpose": "The French word list: 380 words in 9 themes with gender, Dutch meanings and example sentences in both languages.",
- "details": "The base of Frans › Woordenschat (kern/frans/woordenschat.py) and the source for the article, possessive and word-field cards. Belgian usage is the norm. Accepted Dutch synonyms are listed per word.",
+ "lines": 9905,
+ "source_sha256": "2a1b0347a57556b0027e8884f953fbe95159fa6c012754740b33d8d2372769e0",
+ "purpose": "The French word list: 620 words in 8 themes with gender, Dutch meanings and example sentences in both languages.",
+ "details": "The base of Frans › Woordenschat (kern/frans/woordenschat.py) and the source for the article, possessive and word-field cards. The words of the official list come first; our own are marked extra. Spelling of 1990, Belgian usage. Accepted Dutch synonyms are listed per word.",
  "keys": ["_uitleg", "themas", "woorden"],
  "shape": {
   "_uitleg": "string",
@@ -15,7 +15,7 @@
    "$count": 8,
    "$values": "string"
   },
-  "woorden": {"$list": 380, "$items": "mixed"}
+  "woorden": {"$list": 620, "$items": "mixed"}
  },
  "read_by": [
   "docs/tools/scenarios.py",
@@ -38,6 +38,7 @@
   {"key": "woorden[].id", "explanation": "Stable id; part of the stored question key."},
   {"key": "woorden[].thema", "explanation": "Theme id."},
   {"key": "woorden[].leerjaar", "explanation": "First school year."},
+  {"key": "woorden[].extra", "explanation": "True: our own word, not in the official list; asked once the list goes well."},
   {"key": "woorden[].fr", "explanation": "The French word (with article for nouns)."},
   {"key": "woorden[].g", "explanation": "Gender: m, v, or - for words without gender."},
   {"key": "woorden[].nl", "explanation": "Accepted Dutch meanings; the first is shown."},
