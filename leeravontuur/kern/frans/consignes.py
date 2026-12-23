@@ -21,6 +21,8 @@ OPDRACHTEN = {
     "ontkennend": ("Mets à la forme négative:", "Maak ontkennend:"),
     "est_ce_que": ("Pose la question avec est-ce que:", "Maak er een vraag van met est-ce que:"),
     "volgorde": ("Mets les morceaux dans le bon ordre.", "Zet de stukken in de juiste volgorde."),
+    "onthoud": ("Lis, retiens et écris:", "Lees, onthoud en typ:"),
+    "plaats": ("Quel mot va à la place {w}?", "Welk woord hoort op plaats {w}?"),
     "vertaal_fr": ("Traduis en français:", "Typ in het Frans:"),
     "betekent": ("Que veut dire cette phrase?", "Wat betekent:"),
     "betekent_woord": ("Que veut dire ‘{w}’?", "Wat betekent ‘{w}’?"),

@@ -20,7 +20,7 @@ from ..kern.klad import analyseer
 from ..kern.modellen import Getallenlijn, Wijzerklok
 from ..kern.werkwijze import (GEEN_GETAL, KLAD_HINT, KLAD_NAKIJKEN, LEEG, LOF, MAAK_KLAD, MEER_HULP, NOG_EENS,
                               NOG_EENS_MAATJE, NOG_NIET, ONLEESBAAR, SPIEK_TIP, hint_voor, kop_fout, kop_goed,
-                              soort_hint, tip_titel, tip_zonder_nummer)
+                              soort_hint, tip_titel, tip_zonder_nummer, zonder_verdwenen)
 from ..kern.wiskunde.grootheden import klok_cijfers
 from .accentbalk import accentbalk
 from .invoer import _Meetvlak
@@ -64,7 +64,7 @@ class GewoneVraag:
         t = SimpleNamespace(buf="", melding="", melding_rol="fout", goed=None, tip=False, tiptekst="", tip_nr=0,
                             kb=kb, focus=KLAD if verplicht else ANTWOORD, plek=None, kop="", rol="", na=[], zo=[],
                             waarom=[], status=None, gezicht="normaal", ballon="", spring=False, lijnen=lijnen,
-                            cursor=0)
+                            cursor=0, verborgen=False)
         tips = o.tips(v)
         spiek = bool(o.spiekbrief()) and self.hulp.spiekbrief
         aantal = max(1, len(tips) + (kb is not None))  # zoals Oefenaar.volgende_tip
@@ -155,6 +155,7 @@ class GewoneVraag:
                 if v.invoer == "frans":  # e' wordt é …, ook op de laatste plaats (de kern: kern/frans/accenten.py)
                     nieuw = FA.snelcode(s.bewerk(t.buf, k, lengte + 1, extra))
                     t.buf = nieuw if len(nieuw) <= lengte else t.buf
+                    t.verborgen = t.verborgen or bool(t.buf)   # Uit het geheugen: de zin verdwijnt bij de eerste letter
                 else:
                     t.buf = s.bewerk(t.buf, k, lengte, extra)
                 t.melding = ""
@@ -186,6 +187,7 @@ class GewoneVraag:
                 t.melding, t.melding_rol = hulp, "fout"
                 if not lijnen:  # op de getallenlijn blijft de pijl staan
                     t.buf = ""
+                t.verborgen = False   # Uit het geheugen: de zin nog eens lezen
                 t.gezicht, t.ballon = "denken", NOG_EENS_MAATJE
                 return
             t.goed = goed
@@ -269,9 +271,10 @@ class GewoneVraag:
         vak_w = BR.breukvak_breedte(geheel) if breukvak else vak_b + 2
         ruimte = links.w - 7  # van links.x + 4 tot drie kolommen voor de rechterrand
         achter = (2 + vak_w + (1 + len(v.eenheid) if v.eenheid else 0)) if vakje else 0
-        tekst = vraag_ruim(tekens.markeer(v.tekst, v.nadruk))
+        getoond = zonder_verdwenen(v) if bezig and t.verborgen else v.tekst
+        tekst = vraag_ruim(tekens.markeer(getoond, v.nadruk))
         if len(tekst) + achter > ruimte:  # met lucht past het vak er niet achter: dan zonder lucht
-            tekst = tekens.markeer(v.tekst, v.nadruk)
+            tekst = tekens.markeer(getoond, v.nadruk)
         op_band = len(tekst) + achter <= ruimte
         lijnen = [tekst] if op_band else regels(tekst, ruimte)
         if stapelen:  # een regel met een breuk wordt 3 rijen (nooit breder)

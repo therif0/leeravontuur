@@ -344,6 +344,8 @@ SOORTEN = {  # de interne namen van soorten vragen → leesbaar
     "frans.lezen.naar_fr.typ_lang": "een langere zin typen",
     "frans.lezen.raden.doorzichtig": "woorden die op Nederlands of Engels lijken", "frans.lezen.raden.context": "raden uit de zin",
     "frans.lezen.raden.valse_vriend": "valse vrienden",
+    "frans.lezen.geheugen.kort": "3 tot 5 woorden", "frans.lezen.geheugen.lang": "5 tot 7 woorden",
+    "frans.lezen.aanvullen.bericht": "een bericht met vier gaten",
 }
 FRANS_TIJD = {"p": "présent", "f": "futur proche", "c": "passé composé"}
 FRANS_STAP = {1: "om de 5 woorden een gat", 2: "om de 3 woorden", 3: "om de 2 woorden",

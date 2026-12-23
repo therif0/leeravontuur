@@ -825,3 +825,20 @@ def volgens_patroon(tekst):
         if m:
             return maak(m)
     return None
+
+# ---- 1.17: Uit het geheugen, Vul de tekst aan (#168) ----
+HULP_FR.update({
+    "Lees de zin twee keer, zeg hem zacht en tel de woorden. Begin dan pas te typen.":
+        "Lis la phrase deux fois, dis-la tout bas et compte les mots. Commence à écrire après.",
+    "Onthoud wat de zin betekent. Kijk ook naar de accenten en de letters die je niet hoort.":
+        "Retiens ce que la phrase veut dire. Regarde aussi les accents et les lettres qu'on n'entend pas.",
+    "Er ontbreekt een woord. Lees de zin nog eens en tel de woorden.":
+        "Il manque un mot. Relis la phrase et compte les mots.",
+    "Eén woord is anders geschreven. Kijk goed naar elke letter.":
+        "Un mot est écrit autrement. Regarde bien chaque lettre.",
+    "Dat woord hoort op een andere plaats. Lees de zin met jouw woord erin.":
+        "Ce mot va à une autre place. Lis la phrase avec ton mot.",
+    "Lees eerst het hele bericht. Waarover gaat het?": "Lis d'abord tout le message. De quoi parle-t-il?",
+    "Welk soort woord past op het gat: iets dat je doet, een ding, of hoe iets is?":
+        "Quel mot va dans le trou: une action, une chose, ou comment est quelque chose?",
+})

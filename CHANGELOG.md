@@ -2,6 +2,11 @@
 
 In gewone taal: wat er bij elke versie veranderde voor het kind en de ouder.
 
+## 1.17.0 — Frans: onthouden en aanvullen
+- **Nieuw: Uit het geheugen** (Frans › Lezen en vertalen). Lees een Franse zin, onthoud hem en typ hem. De zin verdwijnt pas als je begint te
+  typen, dus je leest op je eigen tempo. Fout? Dan mag je nog eens kijken.
+- **Nieuw: Vul de tekst aan.** Een berichtje van een vriend of een oma met vier gaten: welk woord hoort waar?
+
 ## 1.16.0 — Ruim op, opgeruimd, op te ruimen
 - **Nieuw bij Werkwoordspelling: Bijzondere vormen** (6de leerjaar). Werkwoorden die open gaan (*Papa ruimt de keuken op*, *opgeruimd*, *op te
   ruimen*) en het voltooid deelwoord vóór een naamwoord (*de gebakken taart*, *het verbrande hout*, *een gekookt ei*). Meer dan 150 vragen.
